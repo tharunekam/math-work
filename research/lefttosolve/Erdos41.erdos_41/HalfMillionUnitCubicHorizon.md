@@ -1,0 +1,58 @@
+# A 500,000-rank finite obstruction with integer arithmetic
+
+There is no strictly increasing nonnegative ordinary $B_3$ row $a_1,\ldots,a_{500000}$ with $a_i\le i^3$ for all $i$. The following certificate gives an integer lower bound strictly above its integer upper bound, using the rank block and discrepancy estimates of [PairWeightedCubicHorizon.md](PairWeightedCubicHorizon.md). It does not enumerate rows. The unrestricted root at arbitrary cubic multipliers is still open.
+
+The complete replay is [verify_half_million_unit_horizon.js](verify_half_million_unit_horizon.js). Run it with Node.js and no packages. All numbers in the certificate are integers or explicit ratios of integers; no numerical integration, floating-point square roots or trained parameters enter the verification.
+
+## Upper bound with vertex charges
+
+Write $n=500000$ and $h=2800^3$. Give every rank a nonnegative integer charge $\lambda_i$ and every ordered pair symmetric weight $v_{ij}$ with $2v_{ij}^2\le\lambda_i+\lambda_j$. Put $L=\sum_i\lambda_i$ and $L_{\max}=\max_i\lambda_i$. As in the companion proof, let $V$ be the weighted pair sums smeared uniformly to their right over a real interval of length $h$, $H=\int V^2$, and $K_h(d)=(1-|d|/h)_+/h$.
+
+At discrepancy $d$ other than zero or an old single difference, all quadruples are primitive (no value occurs on both sides), and their total coefficient is at most $2L$. If $d=a_i-a_j\ne0$, the ordered old pair $(i,j)$ is unique. Every nontrivial pair row of this discrepancy is obtained from $\{a_i,z\},\{a_j,z\}$ with one common $z$: append the opposite old endpoint to each side and use ordinary triple uniqueness. Its total coefficient is thus at most
+\[
+           4\sum_t v_{it}v_{jt}\le 2L+n(\lambda_i+\lambda_j).
+\]
+At discrepancy zero, equal pair sums give identical unordered pairs and the total coefficient is at most $2\sum_{i,j}v_{ij}^2\le2nL$. Consequently
+\[
+       H\le 2L+2nL/h +2n L_{\max}\!
+                 \sum_{\substack{d\ne0\\d\ {\rm old\ difference}}} K_h(d).       \tag{1}
+\]
+
+Use $k=1764$ anchors from the initial segment. If $F(t)$ counts positive old differences at most the real number $t\ge0$, every such difference $x-y$ may be padded by any old anchor $z$ among the first $k$, except $y$. The integer $x-y+z$ belongs to $[1,t+k^3]$, and each output has at most two choices by uniqueness of the proper signed pair $\{x,z\}-y$. Thus $(k-1) F(t)\le2(t+k^3)$. Integrating for $0\le t\le h$ and including both signs gives
+\[
+           \sum_{d\ne0,\ {\rm old}} K_h(d)
+                  \le \frac{2(h+2k^3)}{h(k-1)}.
+\]
+This yields an explicit rational upper bound $H\le U_{\rm num}/U_{\rm den}$ with $U_{\rm den}=h(k-1)$.
+
+## Lower bound by a decreasing test
+
+Partition the ranks into blocks by taking the next right endpoint to be the larger of its predecessor plus one and $\lfloor81r/80\rfloor$, truncating at $n$. A block with right endpoint $r$ and cardinality $c$ receives vertex charge
+\[
+        \left\lfloor 10^{16}\min\{1,\,5600(n-r)^4/(rn^4)\}\right\rfloor.
+\]
+Put $v_{ij}=\lfloor\sqrt{\lfloor(\lambda_i+\lambda_j)/2\rfloor}\rfloor$. The integer Newton square root in the verifier also checks the budget $2v_{ij}^2\le\lambda_i+\lambda_j$.
+
+The physical bucket endpoints start at $h/16$ and then take successive ceilings of $81/80$ times the previous endpoint, through $2n^3+h$. For a pair of blocks with right endpoints $r,s$, split the smoothing interval into four intervals of equal length. On part $\ell$, $1\le\ell\le4$, the actual physical value is at most $r^3+s^3+\ell h/4$, by the assumed cubic deadlines. Assign its coefficient to the first bucket whose upper endpoint is at least that bound. Count both orders between different rank blocks; within one block of size $c$ there are $c^2$ ordered pairs. The resulting integer mass counts four times the lower-test weight.
+
+Merge adjacent buckets whenever the left mass divided by its width is smaller than the right ratio. After finitely many merges the ratios $g_b=M_b/W_b$ are decreasing. Use the resulting step function $g$ on $[0,\max b]$, zero above. Since each assigned portion lies physically no later than its assigned bucket endpoint, $\int Vg\ge\frac14\sum_b M_b^2/W_b$. Also $\int g^2=\sum_b M_b^2/W_b$. Cauchy–Schwarz therefore gives
+\[
+                    16H\ \ge\ \sum_b\left\lfloor M_b^2/W_b\right\rfloor
+                       = L_{16}.
+\]
+Only positivity and monotonicity of this test are needed. The search for a good test does not enter the mathematical inference.
+
+## Exact replay
+
+| Quantity | Value |
+|---|---:|
+| Number of rank blocks | 829 |
+| Physical buckets before merging | 1533 |
+| Final decreasing blocks | 435 |
+| Smoothing width $h$ | 21952000000 |
+| Total vertex charge $L$ | 192118336437995963085 |
+| $L_{16}$ | 6460766799633574947387 |
+| $U_{\rm num}$ | 15529427924349905094552328775000000 |
+| $U_{\rm den}$ | 38701376000000 |
+
+The verifier checks that the blocks account for exactly $n^2$ ordered pairs, that each physical assignment goes to its first eligible bucket, and that the final test is decreasing. It then checks $L_{16}U_{\rm den}>16U_{\rm num}$ by integer multiplication. The relative separation exceeds $6317$ parts per million. This contradicts (1) and the lower test simultaneously.
