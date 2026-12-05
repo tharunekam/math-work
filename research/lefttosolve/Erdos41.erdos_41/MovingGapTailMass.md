@@ -45,4 +45,4 @@ Choose an integer `h≥max(1,216K)`. The finite cube-root-start estimate implies
 ```
 The same lower estimate for all sufficiently large `W` follows from the first case too. Division by `W` proves the claim.
 
-As in the beginning-interval result, every superlinear nonnegative function of the normalized gap then has logarithmic average tending to infinity on every such moving interval. The widened-band and harmonic estimates in this note are mathematical proofs on paper. Pinned core Lean receipts currently cover the basic signed-window bound and the fixed-width deletion codes.
+As in the beginning-interval result, every superlinear nonnegative function of the normalized gap then has logarithmic average tending to infinity on every such moving interval. The stronger uniformity in moving rank endpoints is proved here on paper. The widened-band empty-start tiling is kernel-checked at `0eca0976adcd9bad0d474258cc0b2a0fe3516087`. The full beginning-interval finite rank-tail transfer, valid past each fixed initial rank, is checked at `1c48a9c7bcd4f59a79b21f6109838a7f795a23a6`.

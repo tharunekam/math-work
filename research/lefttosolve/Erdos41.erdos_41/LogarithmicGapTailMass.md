@@ -49,4 +49,14 @@ If `a_j≤D(j+1)³`, summation by parts gives
 ```
 Here `a_j≤8Dj³` for `j≥1` and `j^(-3)-(j+1)^(-3)≤3j^(-4)`. Hence under a cubic cap the ordinary first logarithmic moments stay bounded, while the tail contribution beyond arbitrarily high thresholds stays bounded away from zero. In probability terminology, these normalized gaps fail uniform integrability under the harmonic averaging of ranks.
 
-This is a paper result derived from the widened-band logarithmic estimate. It is separate from the pinned Lean proof of individual gap spikes at `ecb093ffa60a3b105c205533c50304d970f206d1` and the proof of the fixed-width incidence bounds at `aaee5e4c7a07817ce93b183a361140ab2b3fd24d`.
+## Pinned integer proof of the rank-tail estimate
+
+`CubicGapCharge.charge` bounds the integer reciprocal mass assigned to one rank gap by `floor(486T·(a_(j+1)−a_j)/(j+1)³)`. `CubicGapPartition.transfer` partitions the actual empty cubic starts across disjoint rank gaps. `CubicGapDyadic.all_late` proves that, for every initial rank `m` and every integer threshold `K`, each sufficiently large dyadic exponent `q` admits an integer `T>0` such that
+
+```
+qT ≤ 206640 Σ_(m≤j<2^q, D_j>K) floor(486T·(a_(j+1)−a_j)/(j+1)³).
+```
+
+The actual kernel receipt is `1c48a9c7bcd4f59a79b21f6109838a7f795a23a6`. Dividing by `T`, then comparing `2^q≤N<2^(q+1)`, gives an explicit lower limiting logarithmic mean `1/(206640·486·log 2)` from the checked inequality. The constant in the paper argument above uses a finer treatment of the outer geometric blocks.
+
+`CubicGapMoment.quadratic_divergence`, checked at `3e862d9a71542f82a521a6b77e4966e2483b3f31`, gives a corresponding lower bound by arbitrary `KqT` using `floor(486T·(a_(j+1)−a_j)²/(j+1)^5)`. This directly yields divergence of the logarithmic mean square. The real-limit formulations and the general superlinear comparison in this note follow by the displayed elementary inequalities.
