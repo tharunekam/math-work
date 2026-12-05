@@ -1,0 +1,36 @@
+name: W113 preserve accepted stratum proof receipts
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/checks/archive_official_strata.py
+      - .github/workflows/w113-retain-official-strata.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 195
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [twelve, c12]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/archive_official_strata.py
+          persist-credentials: false
+      - name: Authenticate each ZIP and the original target verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: python3 -I research/math-fleet/workers/w113/checks/archive_official_strata.py "$GROUP"
+      - name: Retain verified bundle
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-accepted-receipts-${{ matrix.group }}
+          path: receipts/
+          if-no-files-found: warn
