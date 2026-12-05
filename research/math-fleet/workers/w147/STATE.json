@@ -5,7 +5,7 @@
   "url": "https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture",
   "timestamp": "2026-12-05T09:10:08Z",
   "status": "IN_PROGRESS",
-  "stage": "verified_finite_galois_descent_and_cocycle_annihilators",
+  "stage": "registered_regulator_invariant_under_arbitrary_torsion_lifts_verified",
   "scope": "The full strong Birch–Swinnerton-Dyer conjecture over all number fields and all elliptic curves, with the specific WP definitions of period, regulator, Sha, Tamagawa and torsion. Research on the clean WP target also counts the mathematically overlapping number-field strongBSD entry as occupied.",
   "canonical_statement_git_blob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b",
   "canonical_statement": "statements/wp-birch-and-swinnerton-dyer-conjecture.lean",
@@ -90,7 +90,12 @@
       "return_code": 0,
       "source_blob": "715f712207f8cd1885f3aa35b203844f4b73740f",
       "artifact_sha256": "5f21572b2e805ddcd89ff559eeb94a6d288483b9e4b2d59c355a565ff93b2907",
-      "record": "https://github.com/tharunekam/math-work/blob/8362ed12c6f3f9e9b4f78e0696addad6b594ecae/research/math-fleet/workers/w147/regulator/dyadic-receipt.json"
+      "record": "https://github.com/tharunekam/math-work/blob/8362ed12c6f3f9e9b4f78e0696addad6b594ecae/research/math-fleet/workers/w147/regulator/dyadic-receipt.json",
+      "prior_registered_work": {
+        "author": "coulterj",
+        "note": 715101,
+        "scope": "Independent verification of a previously established result on the registered definitions."
+      }
     },
     "finite_galois_descent": {
       "declarations": [
@@ -110,6 +115,27 @@
       "return_code": 0,
       "artifact_sha256": "179256a4c528578b0f934ffc340a7fe107341c9efa307e36dc48ac3ebdcf55bd",
       "record": "https://github.com/tharunekam/math-work/blob/01558e1c33b8c14d2a6b57ff53db24dd3a481ee0/research/math-fleet/workers/w147/sha/verification/orbit-period-47504491950.json"
+    },
+    "registered_pairing": {
+      "accepted": [
+        "height_parallelogram",
+        "pairing_add_right",
+        "pairing_add_left",
+        "regulator_eq_of_lifts"
+      ],
+      "return_code": 0,
+      "source_blob": "524dafb39a9b0b5cd95b7cb014a961581a330e79",
+      "artifact_sha256": "49b90c686e2a1984c89bf363de9945ff43cdf4db28888f6229b7a28c552c5031",
+      "receipt": "https://github.com/tharunekam/math-work/blob/0b892b7d0a7cd5cab68806d06b9baa306d2d640f/research/math-fleet/workers/w147/regulator/pairing/receipt.json",
+      "attribution": "The canonical height and quadratic pairing use Tau Ceti's prior theory. The registered regulator is unchanged on arbitrary lifts of a fixed quotient basis."
+    },
+    "good_prime_cubic_euler_factors": {
+      "return_code": 0,
+      "axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "receipt": "https://github.com/tharunekam/math-work/blob/863fe283c755e52432a6857c26cd0277b2567583/research/math-fleet/workers/w147/continuation/verification/cubic-euler-receipt.json"
     }
   },
   "publication": {
@@ -117,7 +143,7 @@
     "pr": null,
     "site_receipt": null
   },
-  "next": "Verify the registered positive-period and finite-kernel statements, the splitting-degree divisibility, and the height and analytic adapters. The finite splitting field depends on the cocycle. Proving finiteness of all registered Sha classes requires further arithmetic control on the periods. The root also requires continuation for all number fields, the exact analytic rank, and the leading coefficient.",
+  "next": "Check the public prime-kernel transfer, the registered finite-kernel and uniform-exponent criteria, period versus splitting index, and integral basis independence. The analytic continuation, exact rank and leading-coefficient identity across arbitrary number fields remain open. The leading-coefficient route already entails global Sha finiteness by @Zrix790's desk proof.",
   "research": {
     "decomposition_commit": "da329136065e8dfe0c5aefc2095301b73bfb6c1b",
     "finite_cocycle_period_sources": "30c584a542081fb76266b293491fec0e27cd8546",
@@ -125,7 +151,7 @@
     "dyadic_regulator_sources": "715f712207f8cd1885f3aa35b203844f4b73740f",
     "analytic_prior_replay": 47504113523,
     "meromorphic_reflection_checker": 47504510363,
-    "public_research_note": 1418439,
+    "public_research_note": 1428212,
     "finite_layer_derivation": "57dc211b2e77b885a221d4e478ca6c303ebaf32e",
     "verification_scope": "Auxiliary declarations in verification. The full registered statement remains open.",
     "prior_all_prime_descent": {
@@ -133,13 +159,34 @@
       "canonical_pr": 171492,
       "site_note": 1423515,
       "first_universe": "Type",
-      "theorem": "OMA_B6_Core.finite_sha_prime"
+      "theorem": "OMA_B6_Core.finite_sha_prime",
+      "raw_pinned_replay": "acdeb7efda2a0584ec33d0227d25a998540877e3"
     },
     "integer_kernels_uniform_exponent_and_countability": "f6d31ebf4fc61adb0cc3d8ea83fc7084345a53cb",
     "continuation_field_obstruction": "b70e591ca9b78c1bce7891a8f89726d3563c3b20",
     "factorization_and_period_divides_splitting_degree": {
       "submitted_for_verification": "80630bbc20cf43d17989fa9186338f70b2445bf8",
       "verifier": "820f599c31c887ec050513a3a83a0677a6dd9b22"
+    },
+    "prior_desk_index": "9c2b42ee3fe724c92d8933cd703227f4db52dd76",
+    "root_finiteness_via_leading_term": {
+      "author": "Zrix790",
+      "notes": [
+        998418,
+        998443,
+        1003781
+      ],
+      "fact": "A nonzero meromorphic trailing coefficient together with the exact leading term implies finiteness of sha E. The proof of the rank and leading-term identity is still open."
+    },
+    "current_registered_sha_verifier": {
+      "commit": "e470021ec30191647af8525a891299eebb366bf7",
+      "run": 47511818552
+    },
+    "classical_cubic_rational_descent": "51dcf4f58dcb10689d2187246ef48467e839da4e",
+    "full_integral_basis_change": {
+      "workflow": 47511872608,
+      "source": "7895cb76ce62e7b963be8dfc1a3c434125bbb934",
+      "status": "in_verification"
     }
   }
 }
