@@ -1128,13 +1128,14 @@ theorem leaf_nonparent_degree (regular : ∀ x, G.degree x = 4) (square : ¬cycl
       have xy := (G.mem_neighborFinset x y).mp adj
       by_cases l : y ∈ secondLayer G v
       · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨l, xy⟩)
-      · apply Finset.mem_union_right
-        apply Finset.mem_filter.mpr
-        refine ⟨(mem_exterior G v).mpr ⟨⟨?_, ?_⟩, l⟩, xy⟩
-        · rintro rfl
-          exact (layer_away G v triangle hx).2 xy.symm
-        · intro vy
-          exact yp (unique y ⟨vy, xy.symm⟩))
+      · have apart : Away G v y := by
+          refine ⟨?_, ?_⟩
+          · intro equal
+            exact (layer_away G v triangle hx).2 (equal ▸ xy.symm)
+          · intro vy
+            exact yp (unique y ⟨vy, xy.symm⟩)
+        exact Finset.mem_union_right _
+          (Finset.mem_filter.mpr ⟨(mem_exterior G v).mpr ⟨apart, l⟩, xy⟩))
   rw [Finset.card_erase_of_mem ((G.mem_neighborFinset x p).mpr px.symm),
     card_neighborFinset_eq_degree, regular x] at sum
   exact sum

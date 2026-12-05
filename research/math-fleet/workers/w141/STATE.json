@@ -61,7 +61,7 @@
     },
     "triangle_hybrid": {
       "source": "hybrid/proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean",
-      "sha256": "1de4f58a7b17d071b8e5d9af14c6cbf3dd6fec2eac6c38e62e2a6b997982141c",
+      "sha256": "7354f10fdf359d945b4e20a6b78b48570f491e425aae4d87b67ff4c0bcd8caed",
       "rows": 23,
       "admissible_choices": 207,
       "root_order": 9,
@@ -69,10 +69,10 @@
       "stock_lint": "hybrid/lint.json",
       "independent_finite_replay": "hybrid/source-audit.json",
       "kernel_accepted": false,
-      "helper_repair": "The kernel accepted the sparse-core counting theorem. The next replay tests explicit Fintype equality and subtype projections in the second-layer degree proof.",
-      "source_sha256": "1de4f58a7b17d071b8e5d9af14c6cbf3dd6fec2eac6c38e62e2a6b997982141c"
+      "helper_repair": "The kernel accepted secondLayer_incidence; the next replay checks an explicit equality transport in the partition of each leaf neighborhood.",
+      "source_sha256": "7354f10fdf359d945b4e20a6b78b48570f491e425aae4d87b67ff4c0bcd8caed"
     },
-    "latest_analytic_kernel_receipt": "checker/analytic-47522880232.json"
+    "latest_analytic_kernel_receipt": "checker/analytic-47523666812-and-47526037050.zip"
   },
   "verification": "The 35-row proof passed the unchanged canonical checker. The raw verdict, full provenance, and original Actions artifact are archived. Clean publication is in progress.",
   "previous_official_run": {
@@ -112,7 +112,18 @@
       "notes/triangle_path_large_orders.md"
     ],
     "first_kernel_receipt": "checker/analytic-47515925741.json",
-    "formal_work": "The triangle-free root proof and triangle intersection argument are being checked as analytic modules. The official whole-theorem workflows use the independent finite graph certificate."
+    "formal_work": "The triangle-free root proof and triangle intersection argument are being checked as analytic modules. The official whole-theorem workflows use the independent finite graph certificate.",
+    "component_order_bound": {
+      "source": "lean/CertificateConsequences.lean",
+      "theorem": "W141.quartic_component_order_lower_bound",
+      "status": "kernel accepted for any checked singleton-root certificate, including the primary 35-row certificate",
+      "run": 47526037050,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
   },
   "generation_3_official_runs": {
     "source_commit": "ddf824c13713674aa25306ff29b6432bf402708e",
@@ -131,11 +142,11 @@
     }
   },
   "claim_checkpoint": {
-    "operations_commit": "49c320a525d2c1cad47300156b26acc425c2ade9",
+    "operations_commit": "ebff6c32f564312c1aad62655cdee95fd02c1653",
     "run_id": "w141-erdos64-c8-orders-13-20",
     "generation": 1,
-    "expires_at": "2026-12-05T14:14:19Z",
-    "worker_checkpoint": "875e3f11575f12ceea091ab2fef1ab78e7c4ec59"
+    "expires_at": "2026-12-05T15:09:24Z",
+    "worker_checkpoint": "72d48761e7f445928dd89faa25c7fbdf9f66cf3a"
   },
   "publication": {
     "base": "f61638d5910b0c47953d1698dec971ded026dd33",
