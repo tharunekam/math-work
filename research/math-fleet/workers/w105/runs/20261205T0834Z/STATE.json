@@ -1,0 +1,29 @@
+{
+  "worker": "w105",
+  "problem": "OeisA308734.conjecture",
+  "run_id": "w105-sun-hourly-20261205t0834z",
+  "generation": 15,
+  "operations_claim": "dbdb7419d12c91942a038d1cdd45a731ae718273",
+  "previous_checkpoint": "2c120e0b3ee77be74c7890792227e08e524bf6bc",
+  "status": "IN_PROGRESS",
+  "root_verified": false,
+  "scope": "Test the exact 5-adic selection on unbounded inputs and certify general witnesses in the upstream predicate.",
+  "source_commit": "7d62488b7cae1ea27b07fe001f58c3db470fdad6",
+  "file_sha256": {
+    "BranchExclusion.lean": "12d184a61f758e75fc53dbdf29d28ebd98f322121f293a7bc97043e2fcd60064",
+    "CLAIM.json": "4b0ccc9461037dd34f9a0399a9dfb576aa4edca81222df63f7edb9ab93716138",
+    "PersistentSelector.lean": "8b999162c111f17d314815484910da777ecedec748def356f91c63dc3162da25",
+    "kernel-receipt.json": "344eeeb69faf3b4fa312053c260c1d71078e6e099f1feabdc44f663d5de67670",
+    "persistent-selector.json": "a59b98ea95b43be9ffb7e5c9bb6708eea0b025d3fdef732ecb3dca5cd8e3408d",
+    "persistent-selector.md": "eddcf6e5d77c07a1889c44240ffaa5765d3fd69330b68f1bc32b1e9a7353e614",
+    "persistent-selector.py": "b9150145223d7a9ab02c8c4ed775db20a66de3261707d7d9b6ac2cae9141307e"
+  },
+  "root_solved": false,
+  "upstream_submission": null,
+  "results": {
+    "primitive": "For every maximal selector depth k≥4, there are primitive represented inputs equal to 1 modulo 8 whose selected first root is 1 but whose ternary core and first three pure slices all fail. The fourth pure slice always succeeds.",
+    "imprimitive": "At every maximal depth k≥1, there is a power of four with an exact Sun representation where no representation can use the selected first root 1.",
+    "verification": "Paper proof for order, maximal depth and failing layers. Independent exact finite valuations and order checks are in persistent-selector.py. Pinned Lean 4.33.1 and an independent leanchecker replay certify every scaled positive witness, the equal-roots witnesses and the general first-root exclusion for multiples of eight."
+  },
+  "remaining": "Prove individual representability for every n>1, or verify a genuine counterexample. In the unresolved primitive case n ≡ 7 mod 8, find a rule that varies the first root whenever the fixed-root ternary and every allowed pure alternative fail. An arbitrarily deep failure in that particular class is unproved."
+}
