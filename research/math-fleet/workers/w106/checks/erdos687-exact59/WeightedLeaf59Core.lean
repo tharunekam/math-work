@@ -1,4 +1,7 @@
-import Init
+prelude
+import Init.Data.List.Nat.Range
+import Init.Data.Nat.Div.Lemmas
+import Init.Omega
 
 namespace Fleet687.Exact59
 
@@ -109,7 +112,87 @@ theorem blockedFromPrimes_of_leaf (F samples caps : Profile) (ok : LeafOK F samp
   rw [total_swap] at charged
   exact (Nat.not_lt_of_ge (Nat.le_trans charged under)) gap
 
-end Fleet687.Exact59
+inductive BucketTable
+  | leaf (weight : Nat)
+  | fork (lo hi : BucketTable)
 
+namespace BucketTable
+
+def empty : Nat → BucketTable
+  | 0 => .leaf 0
+  | d + 1 => let prior := empty d; .fork prior prior
+
+def get : BucketTable → Nat → Nat
+  | .leaf v, _ => v
+  | .fork lo hi, i => if i % 2 = 0 then lo.get (i/2) else hi.get (i/2)
+
+def add : BucketTable → Nat → Nat → BucketTable
+  | .leaf v, _, w => .leaf (w + v)
+  | .fork lo hi, i, w =>
+    if i % 2 = 0 then .fork (lo.add (i/2) w) hi else .fork lo (hi.add (i/2) w)
+
+theorem get_add_self (t : BucketTable) (i w : Nat) :
+    (t.add i w).get i = w + t.get i := by
+  induction t generalizing i with
+  | leaf => rfl
+  | fork lo hi l r =>
+    by_cases h : i % 2 = 0 <;> simp [add, get, h, l, r]
+
+theorem get_le_add (t : BucketTable) (i j w : Nat) :
+    t.get i ≤ (t.add j w).get i := by
+  induction t generalizing i j with
+  | leaf => exact Nat.le_add_left .. 
+  | fork lo hi l r =>
+    by_cases a : i % 2 = 0 <;> by_cases b : j % 2 = 0 <;> simp [add, get, a, b, l, r]
+
+def bounded : BucketTable → Nat → Bool
+  | .leaf w, c => decide (w ≤ c)
+  | .fork lo hi, c => lo.bounded c && hi.bounded c
+
+theorem get_le_bound (t : BucketTable) (c : Nat) (h : t.bounded c = true) (i : Nat) :
+    t.get i ≤ c := by
+  induction t generalizing i with
+  | leaf w => exact of_decide_eq_true h
+  | fork lo hi l r =>
+    obtain ⟨hl, hr⟩ := Bool.and_eq_true_iff.mp h
+    by_cases a : i % 2 = 0
+    · simpa [get, a] using l hl (i/2)
+    · simpa [get, a] using r hr (i/2)
+
+end BucketTable
+
+def histogram (p : Nat) : Profile → BucketTable
+  | [] => BucketTable.empty 6
+  | s :: ss => (histogram p ss).add (s.1 % p) s.2
+
+private theorem rowMass_le_histogram (p r : Nat) (ss : Profile) :
+    rowMass ss p r ≤ (histogram p ss).get r := by
+  induction ss with
+  | nil => exact Nat.zero_le _
+  | cons s ss ih =>
+    by_cases e : s.1 % p = r
+    · simpa [rowMass, total, histogram, e, BucketTable.get_add_self] using Nat.add_le_add_left ih s.2
+    · simp only [rowMass, total, if_neg e, Nat.zero_add, histogram]
+      exact Nat.le_trans ih (BucketTable.get_le_add _ _ _ _)
+
+def BucketOK (F samples caps : Profile) : Bool :=
+  decide (
+    (∀ s ∈ samples, (1 ≤ s.1 ∧ s.1 ≤ 118) ∧
+        ∀ z ∈ F, s.1 % z.1 ≠ z.2) ∧
+    (∀ p ∈ primes, (∃ z ∈ F, z.1 = p) ∨ (∃ c ∈ caps, c.1 = p)) ∧
+    (∀ c ∈ caps, 0 < c.1 ∧ (histogram c.1 samples).bounded c.2 = true) ∧
+    total caps Prod.snd < total samples Prod.snd)
+
+theorem leafOK_of_bucketOK (F samples caps : Profile) (h : BucketOK F samples caps = true) :
+    LeafOK F samples caps = true := by
+  obtain ⟨sites, partition, rows, gap⟩ := of_decide_eq_true h
+  apply decide_eq_true
+  refine ⟨sites, partition, ?_, gap⟩
+  intro c hc
+  obtain ⟨hp, hB⟩ := rows c hc
+  exact ⟨hp, fun r _ => Nat.le_trans (rowMass_le_histogram _ _ _) (BucketTable.get_le_bound _ _ hB r)⟩
+
+end Fleet687.Exact59
+#print axioms Fleet687.Exact59.leafOK_of_bucketOK
 #print axioms Fleet687.Exact59.blockedFromPrimes_of_leaf
 #print axioms Fleet687.Exact59.blockedFromPrimes_of_all_residues
