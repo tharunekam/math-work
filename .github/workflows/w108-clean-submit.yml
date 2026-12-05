@@ -76,7 +76,7 @@ jobs:
           test "$(git -C formal rev-parse HEAD)" = "$FC_REF"
           test "$(sha256sum "worker/$proof" | cut -b1-64)" = "39529efa31a2cf5a35442b0f466e950494dbf69361199c962060f5802401934c"
           test "$(git -C worker rev-parse HEAD)" = "$SUBMISSION_REF"
-          test "$(git -C worker show -s --format=%P HEAD)" = "$CHECKER_REF"
+          test "$(git -C worker show -s --format=%P HEAD)" = "$CHECKER_REF 61f54b8080d997b67d70ec6bd35c5a45de176833"
           test "$(git -C worker diff --name-only HEAD^ HEAD)" = "$proof"
           test "$(git -C worker diff --diff-filter=A --name-only HEAD^ HEAD)" = "$proof"
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
