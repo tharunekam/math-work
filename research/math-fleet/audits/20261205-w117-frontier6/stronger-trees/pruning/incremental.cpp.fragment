@@ -1,0 +1,55 @@
+    std::vector<unsigned short> incoming, replacement;
+    std::vector<unsigned> first;
+    unsigned long tested=0, saved=0, impossible_branch=0, premature=0;
+    void terminate_at(unsigned i) {
+        replacement.push_back(0);
+        saved+=(i-first[i])/2;
+    }
+    void explore(unsigned i) {
+        ++tested;
+        if(!units()) {terminate_at(i);return;}
+        unsigned v=incoming[i];
+        if(!v) {++premature;throw std::logic_error("source terminal survived propagation");}
+        unsigned no=i-1,yes=first[no]-1;
+        auto mark=trail.size();
+        if(enqueue(v))explore(yes);else {++impossible_branch;terminate_at(yes);}
+        undo(mark);
+        if(enqueue(-int(v)))explore(no);else {++impossible_branch;terminate_at(no);}
+        undo(mark);
+        replacement.push_back(v);
+    }
+    void proof_input(std::istream &in) {
+        in.seekg(0,std::ios::end);auto count=static_cast<std::size_t>(in.tellg())/2;in.seekg(0);
+        incoming.reserve(count);first.reserve(count);replacement.reserve(count);
+        int a,b;
+        while((a=in.get())!=EOF) {
+            b=in.get();if(b==EOF)throw std::runtime_error("truncated incoming proof");
+            unsigned v=a+(b<<8),i=incoming.size();
+            if(v>278)throw std::domain_error("bad split");
+            incoming.push_back(v);first.push_back(v?first.at(first.at(i-1)-1):i);
+        }
+        if(first.back()!=0)throw std::runtime_error("incomplete tree");
+    }
+    void derived(std::istream &in) {
+        std::string line;
+        while(std::getline(in,line)) {
+            std::istringstream l(line);Clause r;int v;
+            while(l>>v) {
+                if(v>=0||v < -278)throw std::domain_error("bad derived literal");
+                r.xs.push_back(v);
+            }
+            if(r.xs.size()<2)throw std::domain_error("derived row too short");
+            int id=clauses.size();
+            for(int k=0;k<2;++k)watching[278+r.xs[k]].push_back(id);
+            clauses.push_back(std::move(r));
+        }
+    }
+    void prune(const std::vector<int> &guard,std::ostream &out) {
+        for(int l:guard)if(!enqueue(l))throw std::domain_error("inconsistent guard");
+        explore(incoming.size()-1);
+        if(incoming.size()-replacement.size()!=2*saved)throw std::logic_error("wrong pruning accounting");
+        for(auto op:replacement){out.put(op&255);out.put(op>>8);}
+        std::cout<<"{\"original_operations\":"<<incoming.size()<<",\"retained_operations\":"<<replacement.size()
+                 <<",\"retained_terminals\":"<<(replacement.size()+1)/2<<",\"decided_by_prior_units\":"<<impossible_branch
+                 <<",\"saved_original_terminals\":"<<saved<<",\"source_nodes_examined\":"<<tested<<"}\n";
+    }
