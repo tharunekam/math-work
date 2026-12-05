@@ -1,5 +1,5 @@
 /** Verify both all-order matching bounds from the earlier single-zero disk theorem. */
-function certify(k) {
+function certify(k, strictIncrease=false) {
   if (!Number.isInteger(k) || k<3 || k>20) throw Error("Prior single-zero disk covers exactly ranks 3–20");
   const gcd = (x,y) => y ? gcd(y,x%y) : x;
   const d = k*(k-1)/2, degree=d+2;
@@ -37,17 +37,44 @@ function certify(k) {
   // at this smaller radius, together with normalization, puts it farther away.
   const q=2*k*k, rq=BigInt(q), rp=rq+1n;
   if(!(k*(k-2)<q)) throw Error("radius does not lie inside the prior single-root disk");
-  let signed=C[d], common=1n;
-  for(let i=d-1;i>=0;--i) {common*=B*rq; signed=rp*signed+C[i]*common;}
-  if(signed<=0n) throw Error("inner circle crossed the unique positive simple zero");
-  let exponent=0;
-  while (2**exponent<=2*d) ++exponent;
-  const cutoff=q*exponent, pmax=cutoff-1;
+  let cutoff,pmax,rootUpper,separationH;
+  if (strictIncrease) {
+    // Exactly bisect the single positive numerator root inside the archived disk.
+    function signAt(top,bottom) {
+      let value=C[d], common=1n;
+      for(let i=d-1;i>=0;--i) {common*=B*bottom; value=top*value+C[i]*common;}
+      return value<0n?-1:value>0n?1:0;
+    }
+    const gap=BigInt(k*(k-2)), denom=256n*rq*gap;
+    let lo=(rq+1n)*(denom/rq), hi=(gap+1n)*(denom/gap);
+    const outside=hi;
+    if(signAt(lo,denom)<=0 || signAt(hi,denom)>=0) throw Error("failed sign bracket");
+    for(let step=0;step<8;++step) {
+      const mid=(lo+hi)/2n, sign=signAt(mid,denom);
+      if(sign===0) {lo=mid;hi=mid;break;}
+      if(sign>0) lo=mid; else hi=mid;
+    }
+    if(hi>=outside) throw Error("root not separated from other poles and zeros");
+    const separation=outside-hi;
+    const h=(hi+separation-1n)/separation;
+    let exponent=0;
+    while ((1n<<BigInt(exponent))<=3n*BigInt(d)*rp) ++exponent;
+    cutoff=Number(h)*exponent; pmax=cutoff;
+    rootUpper=hi.toString()+"/"+denom.toString(); separationH=h.toString();
+  } else {
+    let signed=C[d], common=1n;
+    for(let i=d-1;i>=0;--i) {common*=B*rq; signed=rp*signed+C[i]*common;}
+    if(signed<=0n) throw Error("inner circle crossed the unique positive simple zero");
+    let exponent=0;
+    while (2**exponent<=2*d) ++exponent;
+    cutoff=q*exponent; pmax=cutoff-1;
+  }
   const total=poles.length;
   // Fixed-point rounding errors are residuals in the Newton recurrence. The
   // analytic 1/P coefficient bound controls them jointly after all prior steps.
-  let need=64n*BigInt(cutoff)*BigInt((d+1)**2)*(rp**BigInt(d));
-  const denNeed=128n*BigInt(cutoff*total);
+  const accuracy=strictIncrease ? 1n<<144n : 64n;
+  let need=accuracy*BigInt(cutoff)*BigInt((d+1)**2)*(rp**BigInt(d));
+  const denNeed=2n*accuracy*BigInt(cutoff*total);
   if(denNeed>need) need=denNeed;
   const bits=need.toString(2).length, U=1n<<BigInt(bits);
   let bpow=1n; const coeff=[];
@@ -57,6 +84,7 @@ function certify(k) {
     throw Error("analytic tail pole bounds failed");
   }
   const poleFixed=poles.map(a=>U*a/B), powers=poles.map(()=>U);
+  let previous=0n,minIncrement=1000n*U,minOrder=0;
   const s=[0n]; let minL=1000n*U,minH=1000n*U,closestL=0,closestH=0;
   for(let p=1;p<=pmax;++p) {
     let sum=0n;
@@ -66,6 +94,12 @@ function certify(k) {
     s.push(v);
     let moment=-v;
     for(let i=0;i<total;++i) {powers[i]=powers[i]*poleFixed[i]/U; moment+=powers[i];}
+    if(strictIncrease && p>1) {
+      const diff=moment-previous;
+      if(diff<minIncrement) {minIncrement=diff; minOrder=p-1;}
+      if((diff<<140n)<=U) throw Error("insufficient strict increment at "+p);
+    }
+    previous=moment;
     let low=moment-BigInt(k)*U,high=BigInt(2*k)*U-moment;
     if(low<minL) {minL=low;closestL=p;}
     if(high<minH) {minH=high;closestH=p;}
@@ -76,11 +110,15 @@ function certify(k) {
   return {side:k,degree:d,radius:(q+1)+"/"+q,tail_from:cutoff,finite_orders:pmax,
     bits,lower_margin_order:closestL,upper_margin_order:closestH,
     lower_margin_floor_six_decimals:reported(minL),upper_margin_floor_six_decimals:reported(minH),
-    absolute_error_bound:"1/32",verified:true};
+    ...(strictIncrease ? {root_upper:rootUpper,separation_h:separationH,min_increment_order:minOrder,
+      min_increment_times_2pow128_floor:((minIncrement<<128n)/U).toString(),
+      absolute_error_bound:"2^-143",consecutive_difference_error_bound:"2^-142"} : {absolute_error_bound:"1/32"}),verified:true};
 }
 
 if (typeof module !== "undefined" && require.main === module) {
-  const requested=process.argv.slice(2).map(Number);
+  const args=process.argv.slice(2);
+  const strict=args[0]==="--strict-increase";
+  const requested=(strict ? args.slice(1) : args).map(Number);
   if (!requested.length) throw Error("Pass one or more integer ranks in 3–20");
-  for (const k of requested) console.log(JSON.stringify(certify(k)));
+  for (const k of requested) console.log(JSON.stringify(certify(k,strict)));
 }
