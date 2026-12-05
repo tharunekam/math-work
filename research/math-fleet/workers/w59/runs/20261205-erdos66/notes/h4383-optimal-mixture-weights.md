@@ -27,6 +27,10 @@ Use nonnegative weights in the original donor order, before or after a common po
 
 If $g=0$, these inequalities force $b=c=f=e=a=d=i=0$ and then $h=0$. Thus $g>0$. Now $d\ge g$, $a\le2g$ and $a+e\ge4g$ imply $e\ge2g$. Conversely $e\le b+c+f\le3g$, so $a\ge g$. Since $e\le 2b+g$, one has $b\ge g/2$. Combining $4g\le a+e\le(f+g)+(2g+f)$ gives $f\ge g/2$. The last row and $i\le h$ give $h>0$. All seven coordinates $a,b,d,e,f,g,h$ must be positive.
 
+## Minimum number of fractional memberships
+
+At every coordinate where two of the seven compulsory donors disagree, the normalized membership lies strictly between zero and one. One donor with positive weight contributes to membership and another with positive weight contributes to its complement. The union of the seven supports minus their intersection contains exactly 91 coordinates, from 3760 to 4379. Thus every feasible mixture of these nine donors, including mixtures with real weights, has at least 91 fractional memberships. The denominator-twelve solution puts all its weight on those seven donors, so it attains equality.
+
 ## Minimum integer mass
 
 Clear denominators. If $g\ge2$, summing the established bounds gives $a+b+d+e+f+g\ge6g\ge12$, with $h>0$ in addition. If $g=1$, the positive integers $b,f$ both equal one and $c$ is zero or one. Since $4d\le a+e\le5$, also $d=1$.
