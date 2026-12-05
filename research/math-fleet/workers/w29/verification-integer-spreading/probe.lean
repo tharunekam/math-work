@@ -5092,7 +5092,7 @@ theorem summable_of_coefficient_point_bound (K A : Type) [Field K] [NumberField 
     letI : IsScalarTower O k F := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact (Nat.card_congr (coefficient_fiber_points_equiv O A F p.asIdeal)).le.trans (upper F)
   have hf (p : HeightOneSpectrum O) :
-      Summable (pointWeight (coefficientQuotientRing K A p) d t) ∧
+      Summable (fun m => pointWeight (coefficientQuotientRing K A p) d t m) ∧
       0 ≤ primeFiberMass K A d t p ∧ primeFiberMass K A d t p ≤ 2 * M * primeWeight K t p := by
     letI : p.asIdeal.IsMaximal := p.isMaximal
     letI := Ideal.Quotient.field p.asIdeal
@@ -5101,14 +5101,10 @@ theorem summable_of_coefficient_point_bound (K A : Type) [Field K] [NumberField 
       coefficientQuotientRing_finiteType K A p
     simpa only [pointWeight, primeFiberMass, primeWeight, Ideal.absNorm_apply, Submodule.cardQuot_apply,
       add_comm t 1] using LowerDimensionalMass.fiber_mass_bound_at_leading_dimension
-        (O ⧸ p.asIdeal) (coefficientQuotientRing K A p) d M t ht (hu p)
+        (RingOfIntegers K ⧸ p.asIdeal) (coefficientQuotientRing K A p) d M t ht (hu p)
   exact (sum_by_coefficient_primes K A d t (fun p => (hf p).1)
     (Summable.of_nonneg_of_le (fun p => (hf p).2.1) (fun p => (hf p).2.2)
       ((primeWeight_summable K t ht).mul_left (2 * (M : ℝ))))).1
-
-private noncomputable def localized_monic_coefficient_algebra (O : Type) [CommRing O]
-    (s : O) (d : ℕ) (Q : Polynomial (MvPolynomial (Fin d) (Localization.Away s))) :
-    Algebra O (AdjoinRoot Q) := inferInstance
 
 /-- The localized monic model has an absolutely convergent closed-point series
 for every positive real shift, including at bad coefficient primes. -/
@@ -5118,12 +5114,45 @@ theorem localized_monic_model_summable (K : Type) [Field K] [NumberField K] (s :
   letI : @Algebra.FiniteType ℤ (AdjoinRoot Q) _ _ (Ring.toIntAlgebra _) :=
     number_ring_monic_adjoinRoot_int_finiteType K s d Q hQ
   letI : Algebra (RingOfIntegers K) (AdjoinRoot Q) :=
-    localized_monic_coefficient_algebra (RingOfIntegers K) (s : RingOfIntegers K) d Q
+    PointBounds.localized_monic_coefficient_algebra (RingOfIntegers K) (s : RingOfIntegers K) Q
   exact summable_of_coefficient_point_bound K (AdjoinRoot Q) d Q.natDegree
     (fun F _ _ _ => monic_localized_model_points_le (RingOfIntegers K) F (s : RingOfIntegers K) d Q hQ) t ht
+
+end ProfiniteDomain.ArithmeticGlobalMass
+
+
+namespace ProfiniteDomain.ArithmeticGlobalMass
+
+open ProfiniteDomain.Decomposition
+
+/-- Restriction to a principal open removes closed points and preserves the
+residue fields of those retained, so it preserves summability of the series. -/
+theorem summable_on_principal_open_of_summable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
+    (d : ℕ) (t : ℝ) (x : A) (h : Summable (pointWeight A d t)) :
+    Summable (pointWeight (Localization.Away x) d t) := by
+  let e := closedPointsLocalizedEquiv A x
+  have hi : Function.Injective (fun m => (e m).1) := Subtype.val_injective.comp e.injective
+  apply (h.comp_injective hi).congr
+  intro m
+  change (Nat.card (A ⧸ (e m).1.1) : ℝ) ^ (-((d : ℝ) + 1 + t)) =
+    (Nat.card (Localization.Away x ⧸ m.1) : ℝ) ^ (-((d : ℝ) + 1 + t))
+  rw [Nat.card_congr (localizedResidueEquiv A x m).toEquiv]
+
+/-- Every principal open of a localized arithmetic monic model has an
+absolutely convergent closed-point series at every exponent greater than d+1. -/
+theorem localized_monic_principal_open_summable (K : Type) [Field K] [NumberField K] (s : ℤ)
+    (d : ℕ) (Q : Polynomial (MvPolynomial (Fin d) (Localization.Away (s : NumberField.RingOfIntegers K))))
+    (hQ : Q.Monic) (t : ℝ) (ht : 0 < t) (x : AdjoinRoot Q) :
+    Summable (pointWeight (Localization.Away x) d t) := by
+  letI : @Algebra.FiniteType ℤ (AdjoinRoot Q) _ _ (Ring.toIntAlgebra _) :=
+    PointBounds.number_ring_monic_adjoinRoot_int_finiteType K s d Q hQ
+  exact summable_on_principal_open_of_summable (AdjoinRoot Q) d t x
+    (localized_monic_model_summable K s d Q hQ t ht)
 
 end ProfiniteDomain.ArithmeticGlobalMass
 
 #print axioms ProfiniteDomain.LowerDimensionalMass.fiber_mass_bound_at_leading_dimension
 #print axioms ProfiniteDomain.ArithmeticGlobalMass.summable_of_coefficient_point_bound
 #print axioms ProfiniteDomain.ArithmeticGlobalMass.localized_monic_model_summable
+#print axioms ProfiniteDomain.ArithmeticGlobalMass.summable_on_principal_open_of_summable
+#print axioms ProfiniteDomain.ArithmeticGlobalMass.localized_monic_principal_open_summable
