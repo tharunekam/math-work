@@ -19,7 +19,6 @@ std::vector<Record> outputs;
 std::vector<U> bloom;
 std::vector<I> depths;
 I input_cells = 0, output_cells = 0, first_hits = 0;
-I wide_output_rectangle = 0;
 U mix(U x) {
     x += 0x9e3779b97f4a7c15ULL;
     x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
