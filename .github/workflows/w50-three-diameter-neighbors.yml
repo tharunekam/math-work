@@ -1,0 +1,109 @@
+name: W50 kernel check for a star with three diameter neighbors
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-three-diameter-neighbors.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/ThreeDiameterNeighbors.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/LongerPairStar.lean
+permissions:
+  contents: read
+jobs:
+  cover:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-22.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    concurrency:
+      group: w50-three-diameter-neighbors-${{ matrix.runner }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi
+            research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second/proofs
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 6ffa16ccc18ff4a1c5a7936487edf812ad147c00
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+            reductions
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean toolchain and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Assemble the exact upstream geometry and diameter-star proof
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          root=Path("evidence/research/math-fleet/workers/w50/runs/20261204-erdos132")
+          folder=root/"vesztergombi"
+          sources=[Path("upstream/statements/erdos-132.lean"),Path("upstream/reductions/erdos-132.R2.lean"),root/"canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean",folder/"ExtremeLayerSupport.lean",folder/"LongerPairStar.lean",folder/"ThreeDiameterNeighbors.lean"]
+          raw=[p.read_bytes() for p in sources]
+          hashes=[hashlib.sha256(x).hexdigest() for x in raw]
+          assert hashes[2]=="263f00c8a75449567c9fabbc81d37135a3b8dc87dfb7be28b7d25bf603011777"
+          def strip_imports(s): return "\n".join(l for l in s.splitlines() if not l.startswith("import "))
+          def between(s,a,b): return s[s.index(a):s.index(b,s.index(a)+len(a))]
+          stmt,r2,canon,support,star,three=[b.decode() for b in raw]
+          core=between(canon,"namespace Erdos132.SecondDistanceCore","theorem neighbor_erase")+"\nend Erdos132.SecondDistanceCore\n"
+          plane=between(canon,"-- RankOneInner\n","-- RankOneMiddle\n")
+          support_defs="namespace Erdos132.ExtremeLayerSupport\nopen Finset Erdos132.RankOneInner\nopen OMA.S_erdos_132 (pairMultiplicity)\nopen scoped Classical\n"+between(support,"def Supports","private theorem top_two_count")+between(support,"private theorem support_multiplicity_le","/-- The rank-zero")+"\nend Erdos132.ExtremeLayerSupport\n"
+          star_core=star.split("/-- If the diameter edges share")[0]+"\nend Erdos132.ExtremeLayerSupport\n"+"\n".join(l for l in star.splitlines() if l.startswith("#print axioms") and "no_deep" not in l)
+          axes=between(canon,"namespace Erdos132.InnerThreeOuter","private theorem chart_norm")+"\nend Erdos132.InnerThreeOuter\n"
+          coords=between(canon,"namespace Erdos132.InnerTwoRed","theorem R_gt")+"\nend Erdos132.InnerTwoRed\n"
+          source="\n\n".join([stmt,strip_imports(r2),core,plane,axes,coords,support_defs,star_core,three])+"\n"
+          generated=Path("formal/DiameterStarFocused.lean")
+          generated.write_text(source)
+          Path("results/hashes.txt").write_text("\n".join(h+"  "+str(p) for h,p in zip(hashes,sources))+"\n"+hashlib.sha256(generated.read_bytes()).hexdigest()+"  "+str(generated)+"\n")
+          print(Path("results/hashes.txt").read_text())
+          PY
+          git -C upstream rev-parse HEAD | tee results/upstream.txt
+          git -C evidence rev-parse HEAD | tee results/worker.txt
+      - name: Check the strict-flank lemma, inactivity, multiplicity and rarity
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env lean --version | tee ../results/version.txt
+          echo 'lake env lean DiameterStarFocused.lean' | tee ../results/command.txt
+          lake env lean DiameterStarFocused.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          out=Path("../results/kernel.log").read_text()
+          reports=re.findall(r"'(Erdos132\.DiameterStar\.[^']+)' depends on axioms: \[([^\]]*)\]",out)
+          assert len(reports)==4,reports
+          assert all({a.strip() for a in deps.split(",")}<={"propext","Classical.choice","Quot.sound"} for _,deps in reports)
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diameter-star-${{ matrix.runner }}
+          path: results/
