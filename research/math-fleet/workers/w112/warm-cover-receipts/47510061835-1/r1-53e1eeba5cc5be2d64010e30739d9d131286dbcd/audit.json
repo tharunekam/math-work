@@ -1,0 +1,29 @@
+{
+  "source_commit": "53e1eeba5cc5be2d64010e30739d9d131286dbcd",
+  "accepted": false,
+  "commands": 6,
+  "sources": 6,
+  "declared": 4,
+  "audited": 1,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "compile-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "StoppingFamilies",
+      "exit_code": 1,
+      "stdout": "StoppingFamilies.lean:87:52: error: unexpected token ')'; expected term\nStoppingFamilies.lean:166:65: error: unexpected token ')'; expected term\nStoppingFamilies.lean:203:37: error: unexpected token ')'; expected term\nStoppingFamilies.lean:268:25: error(lean.unknownIdentifier): Unknown identifier `star_of_small`\nStoppingFamilies.lean:268:9: error: Tactic `rcases` failed: `x\u271d : ?m.111` is not an inductive datatype\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
