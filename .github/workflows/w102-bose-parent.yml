@@ -1,0 +1,142 @@
+name: W102 one-host orbit-14 census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: [.github/workflows/w102-bose-parent.yml]
+permissions:
+  contents: read
+jobs:
+  census:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, '[w102-bose-parent] ')
+    concurrency:
+      group: w102-sample-227-one-host-orbit-14
+      cancel-in-progress: false
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      BASE: b64214ec2bc8459016e98b38bdd3a4be5cb333ce
+      WORKER: research/lefttosolve/mo-460505/w102
+      WORKFLOW: .github/workflows/w102-bose-parent.yml
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - name: Check out the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Restore the immutable solver and check for an existing census
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch --quiet --no-tags --depth=1 origin "$BASE"
+          test "$(git rev-parse FETCH_HEAD)" = "$BASE"
+          inputs="$RUNNER_TEMP/w102-parent-input"
+          output="$RUNNER_TEMP/w102-parent-output"
+          mkdir -p "$inputs" "$output"
+          git archive "$BASE:$WORKER/constructions" | tar -x -C "$inputs"
+          test "$(git hash-object "$inputs/screen-one-bose-orbit.py")" = 21d6742cf5e0dd2b51230a8b48d4c002b25b1a3c
+          test "$(git hash-object "$inputs/sample-227-one-orbit.json")" = fcc2492d5e547b2799f12542ff19b9588f1b3d4c
+          git fetch --quiet --no-tags --depth=1 origin "$GITHUB_REF"
+          tip=$(git rev-parse FETCH_HEAD)
+          test "$(git rev-parse "$tip:$WORKFLOW")" = "$(git rev-parse "$GITHUB_SHA:$WORKFLOW")"
+          result="$WORKER/constructions/sample-227-orbit-14-complete.json"
+          if git cat-file -e "$tip:$result" 2>/dev/null; then
+            git show "$tip:$result" > "$output/sample-227-orbit-14-complete.json"
+          fi
+      - name: Exhaust all signed placements on orbit 14
+        shell: bash
+        run: |
+          set -euo pipefail
+          inputs="$RUNNER_TEMP/w102-parent-input"
+          result="$RUNNER_TEMP/w102-parent-output/sample-227-orbit-14-complete.json"
+          if [[ ! -s "$result" ]]; then
+            python3 "$inputs/screen-one-bose-orbit.py" --sample 227 \
+              --hosts "$inputs/sample-227-one-orbit.json" --output "$result"
+          fi
+      - name: Validate completeness and replay agreement with the first 115 placements
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, os
+          root = Path(os.environ['RUNNER_TEMP'])
+          source = root / 'w102-parent-input'
+          out = root / 'w102-parent-output'
+          result = out / 'sample-227-orbit-14-complete.json'
+          current = json.loads(result.read_bytes())
+          prefix = json.loads((source/'sample-227-one-orbit.json').read_bytes())
+          prior = json.loads((source/'sample-227-two-hosts.json').read_bytes())
+          rows = current['witnesses']
+          assert current['sample_index'] == 227
+          assert current['sample_sha256'] == prefix['sample_sha256'] == prior['sample_sha256']
+          assert current['input_hosts'] == prefix['hosts'] == prior['input_hosts']
+          assert len(current['input_hosts']) == 1 and current['selected_orbit_zero_based'] == 14
+          assert current['enumeration_exhausted'] and current['survivor_limit'] == 0
+          assert len(rows) == current['signed_placements'] == current['signed_placements_checked'] == 3792
+          assert len({tuple(r[:4]) for r in rows}) == 3792
+          assert sum(current['outcomes'].values()) == 3792
+          assert len(current['survivors']) == current['outcomes'].get('survived:0', 0)
+          assert prior['signed_placements_checked'] == len(prior['witnesses']) == 115
+          assert [r[:6] for r in rows[:115]] == [r[:6] for r in prior['witnesses']]
+          assert current['survivors'][0]['host'] == prior['survivors'][0]['host']
+          assert current['ambient_completion_proved'] is False
+          summary = {'base': os.environ['BASE'], 'sample': 227, 'input_hosts': 1, 'orbit': 14,
+              'unsigned_positions': current['unsigned_counts_by_unassigned_orbit']['14'],
+              'signed_positions': len(rows), 'surviving_placements': len(current['survivors']),
+              'outcomes': current['outcomes'], 'original_115_outcomes_reproduced': True,
+              'original_115_witnesses_identical': rows[:115] == prior['witnesses'],
+              'census_sha256': hashlib.sha256(result.read_bytes()).hexdigest(),
+              'ambient_completion_proved':False}
+          (out/'orbit-14-summary.json').write_text(json.dumps(summary, indent=2)+'\n')
+          print(json.dumps(summary,indent=2), flush=True)
+          PY
+      - name: Archive the complete census and validation summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-sample-227-orbit-14-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/w102-parent-output/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Fast-forward the W102 branch with the validated receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          out="$RUNNER_TEMP/w102-parent-output"
+          result="$WORKER/constructions/sample-227-orbit-14-complete.json"
+          summary="$WORKER/hosted-parent-orbit14/summary.json"
+          for delay in 1 2 4 8 12 15 20 25; do
+            git fetch --quiet --no-tags --depth=1 origin "$GITHUB_REF"
+            tip=$(git rev-parse FETCH_HEAD)
+            test "$(git rev-parse "$tip:$WORKFLOW")" = "$(git rev-parse "$GITHUB_SHA:$WORKFLOW")"
+            export GIT_INDEX_FILE="$RUNNER_TEMP/w102-one-host-index"
+            git read-tree "$tip"
+            for path in "$result" "$summary"; do
+              source="$out/sample-227-orbit-14-complete.json"
+              if [[ "$path" == "$summary" ]]; then source="$out/orbit-14-summary.json"; fi
+              blob=$(git hash-object -w "$source")
+              if git cat-file -e "$tip:$path" 2>/dev/null; then
+                test "$(git rev-parse "$tip:$path")" = "$blob"
+              fi
+              git update-index --add --cacheinfo "100644,$blob,$path"
+            done
+            tree=$(git write-tree)
+            if [[ "$tree" == "$(git rev-parse "$tip^{tree}")" ]]; then
+              echo "The matching census is already on W102 at $tip"
+              exit 0
+            fi
+            commit=$(git commit-tree "$tree" -p "$tip" -m 'mo-460505: complete sample 227 one-host orbit-14 census (0 new Lean placeholders)')
+            if git push --porcelain origin "$commit:$GITHUB_REF"; then
+              echo "Published $commit from $tip"
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          exit 1
