@@ -78,7 +78,7 @@ It follows from F(t)≥(log t−1)/t. After multiplication by t(t−1)², the di
 
 ## Formal and computational checks
 
-`NeighborhoodSampling.lean` proves the count `avoiding_subsets` and the cancellation step `aggregate_support` in Lean 4.33.1 (819816b2). Each theorem reports only propext, Classical.choice and Quot.sound. The SHA-256 of the module is `ca979b8a7dbf420ebaf81549c73df09832b96ec89cea226a64900415c2b742e5`. The two graph moment identities and their connection to Shearer are justified above as mathematical statements. Their end-to-end Lean implementation and the asymptotic inequality are outstanding.
+`NeighborhoodSampling.lean` proves the single count `avoiding_subsets`, the summed incidence identity `total_survivors`, and the cancellation step `aggregate_support` in Lean 4.33.1 (819816b2). All three theorems report only propext, Classical.choice and Quot.sound. The SHA-256 of the module is `74d7f6bd2ba499f2cd7a0e9ce42330ba72b5b528522e27cc1a2f5fd515728f6e`. The two graph moment identities and their connection to Shearer are justified above as mathematical statements. Their end-to-end Lean implementation and the asymptotic inequality are outstanding.
 
 `verify_sampling.py` checks both expected counts as rational identities by enumerating all samples, across 204 vertex/sample-size pairs. It computes α independently by subset enumeration. The last column is the largest value of H over all v and q, evaluated in floating-point for illustration.
 
@@ -91,3 +91,20 @@ It follows from F(t)≥(log t−1)/t. After multiplication by t(t−1)², the di
 | Circulant on 13 vertices with distances ±1, ±5 | 65 | 4 | 4.000000 |
 
 The 17-cycle exhibits a finite loss even after rounding the certificate up. It has density far below the difficult regime. The next informative obstruction would be a sequence of maximal triangle-free graphs satisfying the stated high-degree assumptions with every H at most k−1. Such a sequence would rule out this certificate as a universal argument for the prize, even if the graphs possess independent k-sets.
+
+## A homogeneous-codegree diagnostic
+
+Suppose hypothetically that G is d-regular and every nonadjacent pair has the same codegree μ. For O outside a fixed closed neighborhood, write L=|O|. Double counting gives Lμ=d(d−1). Every x in O has d−μ neighbors in O, so, when E(O) is nonempty, the moments reduce to
+
+$$
+ A=d-q+Lh_q(μ), \qquad
+ 2B=L[2μh_q(μ)+(d-μ)h_q(2μ)].
+$$
+
+Consider a hypothetical sequence in the hard parameter range with n∼(1+δ)k²/(2 log k), d∼ck, and fixed 1/2<c<1. Then μ∼2c² log k/(1+δ). For q/d→p<1 fixed, the product formula for h implies log h_q(μ)/log k → 2c² log(1−p)/(1+δ), and h_q(2μ)/h_q(μ)²→1. In the range 1+2c² log(1−p)/(1+δ)>0, A∼Lh_q(μ) and 2B/A∼d h_q(μ). Since F(t)∼log t/t, it follows that
+
+$$
+ H(v,q)/k \longrightarrow (1+δ)/(2c)+c[p+\log(1-p)].
+$$
+
+The correction is nonpositive. At q=d the bound is d when μ>0. This calculation assumes homogeneous codegrees, and does not construct a sequence of graphs with these parameters. It tests a specific obstruction to proving the missing inequality from average codegree alone. A positive argument would need to use codegree dispersion, structural constraints excluding these statistics, or another independent-set bound. The computation above covers fixed p in its stated range; it makes no assertion about all sample sizes in the transition region.
