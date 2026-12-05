@@ -1,0 +1,19 @@
+# All rational origins and twists on the Cremona source configurations
+
+The two Cremona generator cohorts contain 1,879 distinct oriented middle-root ratios $B/C\in(0,1)$ after reduction and reflection. The origin height and the quadratic twist can be varied even when no known source abscissa survives on the new model. For $a<b<c$, the ratio of the first root gap to the total gap is
+
+$$\frac BC=\frac{1/a-1/b}{1/a-1/c}=\frac{c(b-a)}{b(c-a)}.$$
+
+Thus $D=Ca-(C-B)b>0$ and $c=Bab/D$. For each $a$ there are only finitely many candidates $a<b<Ca/(C-B)$. In a long interval one can instead enumerate positive divisors $D$ of $BCa^2$: multiplying $Dc=Bab$ by $C-B$ gives $D(c(C-B)+Ba)=BCa^2$. The remaining integer tests are exact. W10 used this rational-shape principle on its seven Campbell curves; this calculation uses the two separately extracted Cremona populations.
+
+For every one of the 1,879 shapes, every primitive positive integral coefficient triple with $a\le32$ is included. There are exactly 147,121 triples, with maximum coefficient $242079252000$. Each was scanned for **every positive input through 32,768** by modular filters followed by GMP's exact square test. The sieve independently agreed with direct square roots on all $1\le x\le1100$ for 817 control triples. Exactly 2,182 models had a mark in the principal box: 2,063 with one, 107 with two, nine with three and three with four.
+
+All 2,182 positive models were then projected exhaustively through $x\le10^{100}$ with zero skips. The distribution became 2,057 with one mark, 113 with two, nine with three, two with four, and one with five. The five-mark result was the previously published $(1,5,26)$ with inputs $1,4,24,97,17480760$. A curve lacking any mark through 32,768 was not promoted by this step. The complete positive ledger, per-model wide projection and deterministic source-population hashes are included.
+
+Run `python source_shapes.py 32 curves.jsonl ../cremona-generators/cremona-small-rank.json ../cremona-generators/cremona-rank3.json` after decompressing the two numeric sources. Compile `shape_sieve.cpp` using `g++ -O3 -std=c++20 shape_sieve.cpp -lgmpxx -lgmp -o shape-sieve`, then `python shape_input.py curves.jsonl | ./shape-sieve 32768 > hits.jsonl`. Finally run `python ../harmonic-configuration/compressed_projection.py hits.jsonl wide.jsonl.gz 100 70000` with `../fixed-height` and `../square-anchor-projection` on `PYTHONPATH`.
+
+## Four source populations through smallest coefficient 64
+
+Adding both high-rank populations to both Cremona cohorts gives 2,075 oriented root ratios. Of these, 197 ratios occur among the high-rank populations. With the smallest coefficient at most 64 there are exactly 334,416 primitive triples across all four sources. The largest coefficient is 968,317,992,000. Scanning every triple and every positive input through 65,536 gives 2,822 positive models, respectively 2,702 with one input, 108 with two, nine with three, and three with four. Every one of these 2,822 was projected through $10^{120}$ with no skips. The counts for one through five inputs are 2,696, 114, nine, two, and one. The five is again $(1,5,26)$. Every recorded ordinate was independently checked by integer multiplication.
+
+The high-rank sources by themselves yield exactly 138 models under the same coefficient cutoff, including all quadratic twists and all rational origins with that coefficient bound. Every one was searched through $10^{100}$, including those with no small mark. Four have one input and 134 have none. Reproduce the combined enumeration with the two catalog files in `../reverse-normalization` and both Cremona generator files as source arguments to `source_shapes.py 64`. The decompressed SHA-256 digests in `shape64-receipt.json` identify the full regenerable coefficient set and published hit lists.
