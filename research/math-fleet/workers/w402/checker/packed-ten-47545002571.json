@@ -1,0 +1,48 @@
+{
+  "source_commit": "5cd9036aa07b9f148dbcb6813fc074be84bec967",
+  "run": 47545002571,
+  "job": 145751556267,
+  "conclusion": "success",
+  "exit": 0,
+  "log_sha256": "11db6486ed8af31650e41deae07954ec245aeb90d809b4184aa7244326426726",
+  "proof_sha256": {
+    "DegreeGrowth": "cc2c011ae24d1ff6f6ea1ceac6c086de4dcf6750a7e32a139fd28a48b2bdb6c2",
+    "RootAndDefects": "d982e453dc6389a62104c444d844034676217c76c80d84aaba8793bee8fdda71",
+    "SquareCounting": "afdfdc4c25c2ea2083e57617d52a47992b8e1b0263d6efe6ae8a0716ce93afa2",
+    "CycleWitness": "13435b292b6c43d8b116eb2b8549bf24b209e80b320a50c8d4142db1c2981679",
+    "NamedSearch": "5b533c04efa8f707e5b77df779409b1266f0a9e73d7e21b2b9a061e4c571237c",
+    "MarkedCopy": "a4b51a1bf696f926847dcdec6c6c8641165fb592c97872ff55690a422cb386d8",
+    "RowCertificate": "c85723f030cb69f8ae51144ef54ef259b16025a3af9eb2a92107a3531f0532b8",
+    "RootBall": "4febeb135b297d54c1f580508f84d56d6fc199ed8d98e34852b32fc2727c947c",
+    "PackedRows": "dffed3596a1d5c1ad5bd5f4db6cefde5217a0104ce677ca4cd14a645fba25abe",
+    "PackedTen": "8a6d8921c0a183c2d724d0c187f57284476f963cd19f44cf5ae8c6c48474a4a3"
+  },
+  "commands": [
+    "lake env lean -j1 -o .lake/build/lib/lean/RootBall.olean RootBall.lean",
+    "lake env lean -j1 -o .lake/build/lib/lean/PackedRows.olean PackedRows.lean",
+    "lake env lean -j1 -o .lake/build/lib/lean/PackedTen.olean PackedTen.lean",
+    "lake env lean -j1 AuditW402.lean"
+  ],
+  "theorems": [
+    "2026-12-05T17:09:52.6307769Z 'W402.mark_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6343566Z 'W402.missing_neighbor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6344452Z 'W402.grow_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6344997Z 'W402.root_star' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6345523Z 'W402.classify_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6346062Z 'W402.second_step_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6346607Z 'W402.weighted_degree_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6347170Z 'W402.small_orders_have_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6347709Z 'W402.resolve_row' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6348174Z 'W402.placement_copy' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T17:09:52.6348603Z 'W402.checkedCopy_sound' depends on axioms: [propext, Quot.sound]",
+    "2026-12-05T17:09:52.6349601Z 'W402.row_sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6350106Z 'W402.good_center' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6350586Z 'W402.child_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T17:09:52.6351018Z 'W402.disjoint_children' does not depend on any axioms",
+    "2026-12-05T17:09:52.6351432Z 'W402.no_adjacent_siblings' does not depend on any axioms",
+    "2026-12-05T17:09:52.6351891Z 'W402.Packed10.complete' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "linter": [
+    "2026-12-05T17:07:55.1769865Z RootBall.lean:20:6: warning: try 'simp' instead of 'simpa'"
+  ]
+}
