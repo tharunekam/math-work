@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w241/operations
-      - name: Renew the generation-2 run from the independently verified five-file receipt
+      - name: Renew the generation-2 run from the clean reduction and two accepted leaf receipts
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 research/math-fleet/workers/w241/operations/renew_existing.py | tee heartbeat.json

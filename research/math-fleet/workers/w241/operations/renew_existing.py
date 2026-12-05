@@ -13,7 +13,7 @@ TASK = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2"
 RUN = "w241-erdos107-resume-h2"
 MODERN = "research/agent-operations/CONTROL.json"
 LEGACY = "research/math-fleet/CONTROL.json"
-CHECKPOINT = "research/math-fleet/workers/w241/receipts/primary/hosted-readback.json"
+CHECKPOINT = "research/math-fleet/workers/w241/receipts/clean/group0.json"
 
 
 def api(path, data=None, method="GET"):
@@ -42,12 +42,21 @@ def head(branch):
 
 def renew():
     source = os.environ["GITHUB_SHA"]
-    saved, _ = read(source, CHECKPOINT)
-    receipt = json.loads(saved)
-    if not (receipt["run"] == 47520387459 and receipt["artifact"] == 15932818981 and
-            receipt["collector_archive_sha256"] == "8c4a9819ad08e4244e3e9ce89cc1a3d9fbf168b574826256c79e1cdf2e6cd143" and
-            len(receipt["groups"]) == 5 and receipt["matching_verdict_and_archive_bytes"] == 5):
-        raise ValueError("complete five-file primary readback mismatch")
+    files = [
+        (0, 15936907580, "6405a2f55bd6905d9752090ce7a16b11fb419262f0363bcc54cbf52f7a8cb0f4"),
+        (1, 15936633427, "f18785b40227179c83d89e415e21a53ba03d8fb745d1a759f8f7437074cbc487"),
+        (2, 15936392987, "2c3a000a59b9449e1976af91aa4730b75a828e1d9ed4bb00da5bf39b54975f22"),
+    ]
+    for group, artifact, digest in files:
+        saved, _ = read(source, CHECKPOINT.replace("group0.json", f"group{group}.json"))
+        receipt = json.loads(saved)
+        if not (receipt["accepted"] and receipt["exit_code"] == 0 and
+                receipt["workflow_run"] == 47521300367 and receipt["artifact_id"] == artifact and
+                receipt["source_sha256"] == digest and receipt["verdict"]["verdict"] == "accepted" and
+                receipt["clean_commit"] == "592e99493217be7698e0f093a2a849506065e164" and
+                receipt["clean_tree"] == "b791eaefc53c7872783357d143e54813582cb0c4" and
+                receipt["stored_zip_complete"] and receipt["archive_sha256"] == receipt["stored_zip_sha256"]):
+            raise ValueError("clean checker evidence differs for group " + str(group))
     now = dt.datetime.now(dt.UTC)
     h, old, main = head("agent-operations"), head("math-fleet-control"), head("main")
     before, blob = read(h, MODERN)
