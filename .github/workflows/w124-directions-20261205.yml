@@ -1,0 +1,110 @@
+name: W124 verify direction construction
+on:
+  push:
+    branches: [research/math-fleet/w124]
+    paths:
+      - .github/workflows/w124-directions-20261205.yml
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w124'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      WORK: research/math-fleet/workers/w124/directions
+      PACKET: research/math-fleet/workers/w124/checkpoints/20261205-directions.md
+      BASE: 91162a1487143d59820cb74037f3fc00746d30cb
+      TREE: acc892a131b7488fc77f4a74b687bc39a8808382
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: |
+            research/math-fleet/workers/w124
+      - name: Verify the original patch against its independently pinned source tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'Math fleet W124'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          python3 - <<'PY'
+          import base64, gzip, hashlib, os, pathlib, re
+          text = pathlib.Path(os.environ['PACKET']).read_text()
+          parts = re.findall(r'^\x60{3}base64\n(.*?)^\x60{3}$', text, re.M | re.S)
+          assert len(parts) == 1
+          payload = gzip.decompress(base64.b64decode(''.join(parts[0].split()), validate=True))
+          assert hashlib.sha256(payload).hexdigest() == '21a1c686a9e1dc724274ab958d097a2745b36b2bb8198dba94b63df7f80d30c2'
+          pathlib.Path(os.environ['RUNNER_TEMP'], 'directions.patch').write_bytes(payload)
+          PY
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$BASE"
+          (
+            export GIT_INDEX_FILE="$RUNNER_TEMP/original.index"
+            git read-tree "$BASE"
+            git apply --cached --binary "$RUNNER_TEMP/directions.patch"
+            test "$(git write-tree)" = "$TREE"
+          )
+          git apply --index --binary "$RUNNER_TEMP/directions.patch"
+          python3 - <<'PY'
+          import os, subprocess
+          raw = subprocess.check_output(['git','diff','--cached','--name-only','-z']).split(b'\0')
+          paths = [p.decode() for p in raw if p]
+          assert len(paths) == 75 and all(p.startswith(os.environ['WORK'] + '/') for p in paths)
+          PY
+          git commit -m 'MO460505: materialize checked local and ambient packings with both external Steiner planes'
+          git rev-parse HEAD > "$RUNNER_TEMP/source-commit"
+      - name: Check the original Lean files with the official compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/lean" "$RUNNER_TEMP/results"
+          curl -fsSL --retry 2 "https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst" -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c -
+          tar --zstd --strip-components=1 -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP/lean"
+          export PATH="$RUNNER_TEMP/lean/bin:$PATH"
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          output = pathlib.Path(os.environ['RUNNER_TEMP'], 'results')
+          src = pathlib.Path(os.environ['WORK'], 'gluing')
+          version = subprocess.check_output(['lean','--version'],text=True).strip()
+          assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
+          commit = pathlib.Path(os.environ['RUNNER_TEMP'],'source-commit').read_text().strip()
+          for name in ['ProjectionCut','Packing114']:
+              f = src / (name+'.lean')
+              cmd = ['lean','-DwarningAsError=true',str(f)]
+              run = subprocess.run(cmd,text=True,capture_output=True)
+              digest = hashlib.sha256(f.read_bytes()).hexdigest()
+              rec = json.loads((src/'receipts'/(name+'-receipt.json')).read_text())
+              assert digest == rec['source_sha256']
+              assert not re.search(r'\b(sorry|admit|axiom|native_decide)\b', f.read_text())
+              assert run.returncode == 0 and not run.stderr and run.stdout == rec['stdout'], (run.stdout,run.stderr)
+              for line in run.stdout.splitlines():
+                  if 'depends on axioms:' in line:
+                      values=line.rsplit('[',1)[1].rstrip(']').split(', ')
+                      assert set(values) <= {'propext','Classical.choice','Quot.sound'}
+                  else:
+                      assert 'does not depend on any axioms' in line
+              (output/(name+'.json')).write_text(json.dumps(dict(command=cmd,source_commit=commit,
+                  source_sha256=digest,lean=version,stdout=run.stdout,stderr=run.stderr,
+                  exit_status=run.returncode,run_id=os.environ['GITHUB_RUN_ID']),indent=2)+'\n')
+          PY
+          python3 -B "$WORK/gluing/lift.py" "$WORK/gluing/model114/directions.txt" --out "$RUNNER_TEMP/lift"
+          cmp "$RUNNER_TEMP/lift/lines133.txt" "$WORK/gluing/model114/lines133.txt"
+          cmp "$RUNNER_TEMP/lift/lifts.json" "$WORK/gluing/model114/lifts.json"
+      - name: Save the immutable compiler receipts and refresh the owned research checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/gluing/receipts/hosted"
+          cp "$RUNNER_TEMP/results/"*.json "$WORK/gluing/receipts/hosted/"
+          git add "$WORK/gluing/receipts/hosted"
+          git commit -m 'MO460505: record the independent Lean run for the exact source commit'
+          git push origin HEAD:refs/heads/research/math-fleet/w124
+          python3 -B "$WORK/coordination/checkpoint.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w124-direction-check-${{ github.sha }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: warn
