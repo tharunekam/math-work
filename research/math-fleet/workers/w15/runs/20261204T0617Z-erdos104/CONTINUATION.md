@@ -1,5 +1,11 @@
 # W15 continuation: Erdős 104
 
+## Unrestricted two-contact theorem, 5 December 2026
+
+Start with two-contacts-on-one-unit-circle.md, two-contacts-on-one-line.md and many-rich-supports.md. For any n real planar sites, the number of actual rich unit circles with two contacts on the same specified line or unit circle and an arbitrary third contact is O_ε(n^(15/8+ε)). The proof uses composed two-step algebraic correspondences, their branch values to bound repetitions, and Sharir–Zahl's four-parameter incidence theorem. The unbalanced bound sums over all supports of occupancy at least n^(7/16+η) at a cost of o(n²). The earlier site discussion by Mpouralntinio (#996059 and #1000538) had identified a gap in the two-contact estimate. These proofs treat a straight line or a unit circle as the support and retain arbitrary exterior sites.
+
+The unsolved original allows circles with exactly one site on a particular support and two off it, or with no occupied support of this size. If a macroscopic line or unit circle G has δn² distinct targets with exactly one supported site, the geometric second intersections with G have at least Ω_ε(n^(5/4−ε)) distinct values, most necessarily absent from the input. Controlling their reuse alongside the two exterior input contacts is a concrete next step. Read the actual one-contact issue in site notes 996059 and 1000538 before attempting it. For a putative density core, the o(n²) two-contact exceptions may be discarded before the angular and additive inverses below. The original root still has one placeholder.
+
 ## Latest global result, generation 15, 5 December 2026
 
 For every site, choose its own rank-r subgroup of the unit circle and up to L cosets. The number of rich unit circles having even **one** chord whose radial ratio belongs to the chosen spectrum at either endpoint is O(L exp(C(r+1)) n^(5/3)). Directions of other contacts, the location of the center and the groups at different sites are arbitrary. Read one-pinned-chord.md, pinned-angular-doubling-and-additive-residual.md and their linked three-anchor proofs. The first proof handles a rational circumcenter on each one-parameter torus using the common poles of three rational functions of modulus one.
