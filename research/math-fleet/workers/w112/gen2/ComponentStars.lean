@@ -14,11 +14,11 @@ private theorem three_stars {m n : ℕ} {C : Family m} {a b c : Face m}
   classical
   let A := (aᶜ.image (fun vertex => insert vertex a))
   let B := (bᶜ.image (fun vertex => insert vertex b))
-  let C := (cᶜ.image (fun vertex => insert vertex c))
+  let D := (cᶜ.image (fun vertex => insert vertex c))
   have hab1 : (A ∩ B).card ≤ 1 := at_most_one_overlap (hac.trans hbc.symm) hab
-  have hac1 : (A ∩ C).card ≤ 1 := at_most_one_overlap (hac.trans hcc.symm) hac'
-  have hbc1 : (B ∩ C).card ≤ 1 := at_most_one_overlap (hbc.trans hcc.symm) hbc'
-  have hsub : (A ∪ B) ∩ C ⊆ (A ∩ C) ∪ (B ∩ C) := by
+  have hac1 : (A ∩ D).card ≤ 1 := at_most_one_overlap (hac.trans hcc.symm) hac'
+  have hbc1 : (B ∩ D).card ≤ 1 := at_most_one_overlap (hbc.trans hcc.symm) hbc'
+  have hsub : (A ∪ B) ∩ D ⊆ (A ∩ D) ∪ (B ∩ D) := by
     intro t ht
     obtain ⟨htab, htc⟩ := Finset.mem_inter.mp ht
     rcases Finset.mem_union.mp htab with h | h
@@ -26,13 +26,13 @@ private theorem three_stars {m n : ℕ} {C : Family m} {a b c : Face m}
     · exact Finset.mem_union_right _ (Finset.mem_inter.mpr ⟨h, htc⟩)
   have hi := (Finset.card_le_card hsub).trans (Finset.card_union_le _ _)
   have h₁ := Finset.card_union_add_card_inter A B
-  have h₂ := Finset.card_union_add_card_inter (A ∪ B) C
-  have htotal : (A ∪ B ∪ C).card ≤ C.card :=
+  have h₂ := Finset.card_union_add_card_inter (A ∪ B) D
+  have htotal : (A ∪ B ∪ D).card ≤ C.card :=
     Finset.card_le_card (Finset.union_subset
       (Finset.union_subset sa sb) sc)
   have haC : A.card = m - (n - 1) := (card_enlargements a).trans (by rw [hac])
   have hbC : B.card = m - (n - 1) := (card_enlargements b).trans (by rw [hbc])
-  have hcC : C.card = m - (n - 1) := (card_enlargements c).trans (by rw [hcc])
+  have hcC : D.card = m - (n - 1) := (card_enlargements c).trans (by rw [hcc])
   omega
 
 /-- If one component contains a ridge sitting over an absent lower face,
