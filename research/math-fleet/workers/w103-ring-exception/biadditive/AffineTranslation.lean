@@ -17,7 +17,8 @@ private def move {C:Type v} [IntModule C] {t:Nat} (r:Fin t→C) (x:DenseTable.Ve
 
 private theorem inj {C:Type v} [IntModule C] {t:Nat} (r:Fin t→C) {x y:DenseTable.Vertex t C}
     (eq:move r x=move r y):x=y := by
-  have fst:x.1=y.1:=congrArg Prod.fst eq
+  have fst:=congrArg (fun v:DenseTable.Vertex t C=>v.1) eq
+  change x.1=y.1 at fst
   refine Prod.ext fst ?_
   have snd:=congrArg Prod.snd eq
   change x.2+r x.1=y.2+r y.1 at snd

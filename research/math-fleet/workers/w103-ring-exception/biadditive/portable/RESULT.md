@@ -1,0 +1,11 @@
+# Affine additive tables in the Erdős 552 degree bands
+
+HomRows.uncovered excludes matching-fiber graphs on every order of infinitely many scheduled even-degree bands. For each row the construction may freely choose an endomorphism of the finite abelian fiber group. It may repeat column labels, select a directed class mask, and add separate row and column translations. Under the stated density and order bounds, two distinct vertices share two distinct neighbors.
+
+The proof finds a scalar map with nonzero proper image in every abelian group of non-prime-power order. All row endomorphisms send one fixed nonzero kernel element into the same subgroup of size at most half the group. Two rows agree there. Their difference then has at most half as many values as the whole group, forcing a repeated difference on two retained common columns.
+
+For biadditive tables, BilinearTable.full_bound gives the stronger threshold 2k > q+2. The fiber may be any additive abelian group. The two labellings are independent, and the table may lack symmetry. BilinearSharp.maximum attains degree p+1 at all orders q=2p for odd primes p and bounds every biadditive table with that label group, uniformly over fiber groups. BilinearNine.maximum gives the exact maximum six on the cyclic group of order nine. ScalarExamples.obstruction instantiates a nonsymmetric map from an order-twelve group to an order-six fiber; example.py independently verifies all 20,736 label quadruples and returns explicit witnesses for 128 directed masks.
+
+Running python reproduce.py with Lean 4.33.1 rebuilds the 35 source files in a fresh empty directory, checks their source hashes and freshly imports the 99 recorded declarations. clean-receipt.json preserves compiler provenance, all object and source hashes, the raw module logs, and the checked axiom sets. The fresh probe accepted only propext, Classical.choice, and Quot.sound. The registered H2 target quantifies over arbitrary regular quadrilateral-free graphs. These results concern the named matching-fiber constructions.
+
+The classical finite-abelian-group structure theorem is background for the exponent argument. John Sullivan’s classification notes: https://ncatlab.org/nlab/files/Sullivan-FiniteAbGroups.pdf. Prior work on the cyclic multiplication and masking model: https://doi.org/10.1155/2018/5264724.

@@ -21,7 +21,7 @@ theorem dense {q t k:Nat} {A:Type u} {C:Type v} [IntModule A] [IntModule C] (N:N
 
 theorem uncovered (a b c K:Nat):
     ∃ k,K≤k ∧ 2≤k ∧ k%2=0 ∧ ∀ (n q t:Nat) (A:Type u) (C:Type v)
-      [IntModule A] [IntModule C] (N:Numbering A q), (k+c+1)^2≤n → n<(k+c+3)^2 →
+      [IntModule A] [IntModule C] (_N:Numbering A q), (k+c+1)^2≤n → n<(k+c+3)^2 →
       (k+1-a)*q≤n → n≤(q+b)^2 → k≤t → t≤q →
       ∀ (B:Map A C) (L M:Fin t→A) (E:Fin t→Fin t→Prop) [DecidableRel E],
       (∀ i,k≤(List.finRange t).countP (fun j=>decide (E i j))) → Repeated B L M E := by
