@@ -90,6 +90,78 @@ theorem localize {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
       simp [Std.Sat.CNF.eval_relabel,Std.Sat.CNF.Clause.eval,same,g,f,extend,p,q]
   exact Bool.noConfusion ((check _).symm.trans ok)
 
+/-- Replace the two colors of each central mirror pair by their Boolean conjunction. -/
+def intersection (t : Nat) (f : Nat → Bool) (n : Nat) : Bool :=
+  if t≤n ∧ n<278 ∧ t≤277-n then f n && f (277-n) else f n
+
+theorem central_gap {t : Nat} {ends : Bool} (check : (original t ends).Unsat)
+    (r : Fin 278 → Bool) (hr : RedFree r) (hb : BlueFree r)
+    (last : ends=true → bit r 276=false ∧ bit r 277=false) (bad : ¬Conclusion r) :
+    ∃ a d : Nat, 0<d ∧ a+16*d<278 ∧
+      ∀ j : Fin 17, bit r (a+j.val*d)=true →
+        t≤a+j.val*d ∧ t≤277-(a+j.val*d) ∧ bit r (277-(a+j.val*d))=false := by
+  classical
+  let f := extend (bit r) true
+  let q := intersection t f
+  have subset (n : Nat) (on : q n=true) : f n=true := by
+    unfold q intersection at on
+    split at on
+    · exact (Bool.and_eq_true_iff.mp on).1
+    · exact on
+  have red : NoAP 279 2 f true := by
+    apply extend_safe 2 (bit r) true true (fun a d hd lim => hr ⟨a,by omega⟩ ⟨d,by omega⟩ hd lim)
+    right; rintro ⟨d,hd,lim,mono⟩
+    exact bad ⟨⟨d,by omega⟩,hd,fun i => mono i.val i.isLt⟩
+  have stillRed : NoAP 279 2 q true := by
+    intro a d dp fit all
+    exact red a d dp fit (fun j => subset _ (all j))
+  have same : q ∘ label t=q := by
+    funext n
+    change q (if 139≤n ∧ n<278 ∧ t≤277-n then 277-n else n)=q n
+    split
+    · rename_i cond
+      have back : 277-(277-n)=n := by omega
+      have tn : t≤n := by omega
+      simp [q,intersection,cond.2.2,cond.2.1,tn,back,show 277-n<278 by omega,Bool.and_comm]
+    · rfl
+  have blueGap : ¬NoAP 279 16 q false := by
+    intro blue
+    have g := good279 q stillRed blue
+    have atEnd : q 278=true := by simp [q,intersection,f,extend]
+    have base : ((all279.relabel (label t)).add [(278,true)]).eval q=true := by
+      simp [Std.Sat.CNF.eval_add,Std.Sat.CNF.eval_relabel,same,g,Std.Sat.CNF.Clause.eval,atEnd]
+    have ok : (original t ends).eval q=true := by
+      cases ends with
+      | false => simpa [original] using base
+      | true =>
+        obtain ⟨p,s⟩ := last rfl
+        have a0 : q 276=false := by simp [q,intersection,f,extend,p]
+        have a1 : q 277=false := by simp [q,intersection,f,extend,s]
+        simp [original,Std.Sat.CNF.eval_add,Std.Sat.CNF.eval_relabel,same,g,Std.Sat.CNF.Clause.eval,a0,a1,atEnd]
+    exact Bool.noConfusion ((check _).symm.trans ok)
+  unfold NoAP at blueGap
+  push_neg at blueGap
+  obtain ⟨a,d,dp,fit,mono⟩ := blueGap
+  have fit' : a+16*d<278 := by
+    by_contra h
+    have eq : a+16*d=278 := by omega
+    have badLast := mono (⟨16,by decide⟩ : Fin 17)
+    change q (a+16*d)=false at badLast
+    simpa [eq,q,intersection,f,extend] using badLast
+  refine ⟨a,d,dp,fit',?_⟩
+  intro j hit
+  let n:=a+j.val*d
+  have bound : j.val*d≤16*d := Nat.mul_le_mul_right d (by have := j.isLt;omega)
+  have hn : n<278 := by dsimp [n];omega
+  have rq : q n=false := mono j
+  have rn : f n=true := by simpa [f,extend,n,show a+j.val*d≠278 by omega] using hit
+  by_cases core : t≤n ∧ n<278 ∧ t≤277-n
+  · have other : f (277-n)=false := by simpa [q,intersection,core,rn] using rq
+    exact ⟨core.1,core.2.2,by simpa [f,extend,show 277-n≠278 by omega,n] using other⟩
+  · simp [q,intersection,core,rn] at rq
+
+#print axioms central_gap
+
 #print axioms nine_exhaust
 #print axioms localize
 end Green17Mirror280.Central
