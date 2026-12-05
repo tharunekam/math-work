@@ -8,16 +8,26 @@ import re
 import subprocess
 
 MODULES = {
+    "RamseyWidthMomentTail": 1,
     "ErdosFirstMomentExternal": 0,
     "RamseyBounds": 13,
     "ErdosFirstMomentFinite": 3,
+    "ErdosFirstMomentAnalytic": 3,
+    "ErdosFirstMomentLinear": 4,
+    "ErdosFirstMomentSharp": 3,
     "RamseyTwinTree": 4,
     "RamseyTwinRefine": 4,
     "RamseyTwinForest": 4,
     "RamseyWidthMoment": 2,
     "RamseyWidthPieces": 4,
     "RamseyWidthGraph": 2,
-    "ErdosFirstMomentModular": 2
+    "ErdosFirstMomentModular": 2,
+    "RamseyWidthFinset": 2,
+    "RamseyWidthQuantile": 2,
+    "RamseyWidthDyadic": 2,
+    "ErdosFirstMomentNativeWidth": 3,
+    "ErdosFirstMomentWidthMinimum": 4,
+    "ErdosFirstMomentExponentialWidth": 2
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
@@ -39,9 +49,14 @@ def check(args):
         data = path.read_bytes()
         module = data.decode()
         dependencies = re.findall(r"^import (\w+)\s*$", module, re.M)
-        for dep in dependencies:
-            if dep not in records or not records[dep]["accepted"]:
-                raise ValueError(f"{name} imported unverified {dep}")
+        missing = [dep for dep in dependencies if dep not in records]
+        if missing:
+            raise ValueError(f"{name} has missing or unordered dependencies {missing}")
+        blocked = [dep for dep in dependencies if not records[dep]["accepted"]]
+        if blocked:
+            records[name] = {"accepted": False, "blocked": blocked, "axioms": {}, "source_sha256": digest(data)}
+            print(name, "BLOCKED", blocked, flush=True)
+            continue
         declarations = re.findall(r"^#print axioms (\S+)\s*$", module, re.M)
         if len(set(declarations)) != expected or len(declarations) != expected:
             raise ValueError(f"{name}: incorrect number of declarations")
@@ -73,8 +88,10 @@ def check(args):
         receipt = {"source_commit": args.commit, "lean_version": version, "modules": records}
         (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         print(name, len(axioms), accepted, diagnostics, flush=True)
-        if not accepted:
-            raise SystemExit(1)
+    receipt = {"source_commit": args.commit, "lean_version": version, "modules": records}
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    if not all(item["accepted"] for item in records.values()):
+        raise SystemExit(1)
     print(f"{len(records)} modules, {sum(len(r['axioms']) for r in records.values())} verified axiom audits")
 
 if __name__ == "__main__":

@@ -1,10 +1,14 @@
-name: W16 critical Ramsey modular arity bound
+name: W16 canonical first-moment and exponential modular arity bound
 on:
   push:
     branches: [verification/w16-erdos77-binary-local-20261205]
     paths:
       - '.github/workflows/w16-modular-arity.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthMomentTail.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentAnalytic.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentLinear.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentSharp.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinTree.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinRefine.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinForest.lean'
@@ -12,6 +16,12 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthPieces.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthGraph.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentModular.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthFinset.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthQuantile.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyWidthDyadic.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentNativeWidth.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentWidthMinimum.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentExponentialWidth.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_modular_arity.py'
 permissions:
   contents: read
@@ -87,7 +97,7 @@ jobs:
           printf '%s  %s\n' 1f8a9fc49f7d597c52ecdadfb27a67c4fb822468a71ac851c99b988f33162777 stage/ErdosFirstMomentExternal.lean 355fa2e3893b64436b071f82b222f5b50ab000afcf47703f6ed3fbc2894353f1 stage/RamseyBounds.lean | sha256sum --check
           cp published/lean-toolchain results/external-original-lean-toolchain
           cp published/lake-manifest.json results/external-original-lake-manifest.json
-          for mod in ErdosFirstMomentFinite RamseyTwinTree RamseyTwinRefine RamseyTwinForest RamseyWidthMoment RamseyWidthPieces RamseyWidthGraph ErdosFirstMomentModular; do
+          for mod in RamseyWidthMomentTail ErdosFirstMomentFinite ErdosFirstMomentAnalytic ErdosFirstMomentLinear ErdosFirstMomentSharp RamseyTwinTree RamseyTwinRefine RamseyTwinForest RamseyWidthMoment RamseyWidthPieces RamseyWidthGraph ErdosFirstMomentModular RamseyWidthFinset RamseyWidthQuantile RamseyWidthDyadic ErdosFirstMomentNativeWidth ErdosFirstMomentWidthMinimum ErdosFirstMomentExponentialWidth; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           sha256sum stage/*.lean > results/source.sha256
