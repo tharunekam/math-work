@@ -1,0 +1,86 @@
+{
+  "source_commit": "1f969ceaf214f7f8b7309adac6f506f10fee66c0",
+  "accepted": false,
+  "commands": 20,
+  "sources": 21,
+  "declared": 21,
+  "audited": 7,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "StoppingComponents": "passed",
+    "StoppingIncidence": "passed",
+    "MissingCoboundary": "compile-failed",
+    "TraceSaturation": "compile-failed",
+    "TraceBudget": "compile-failed",
+    "ThreeEdgeStar": "passed",
+    "TraceExceptional": "dependency-failed",
+    "TraceSmall": "dependency-failed",
+    "TraceConstant": "dependency-failed",
+    "GraphCore": "passed",
+    "ThreeDensityEquality": "dependency-failed",
+    "RelativeChains": "passed",
+    "CompletionBasis": "passed",
+    "SelectFacets": "passed",
+    "ComponentBasis": "passed"
+  },
+  "failed_commands": [
+    {
+      "command": "MissingCoboundary",
+      "exit_code": 1,
+      "stdout": "MissingCoboundary.lean:15:17: error: Invalid simp theorem: Expected a proposition, but found\n  (x_0 : \u2115) \u2192 \u2115 \u2192 Face x_0 \u2192 Family x_0\nMissingCoboundary.lean:16:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  p - 1 + 1\nin the target expression\n  t \u2208 SecondWeight.star (p - 1) r \u2227 t \u2286 T \u2194 (t \u2286 T \u2227 Finset.card t = p) \u2227 r \u2286 t\n\nm p : \u2115\nr T : Face m\nhp : 1 \u2264 p\ndr : Finset.card r = p - 1\ndt : Finset.card T = p + 1\nsub : r \u2286 T\nt : Face m\n\u22a2 t \u2208 SecondWeight.star (p - 1) r \u2227 t \u2286 T \u2194 (t \u2286 T \u2227 Finset.card t = p) \u2227 r \u2286 t\nMissingCoboundary.lean:15:40: error: This simp argument is unused:\n  Finset.mem_univ\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [star, Finset.mem_filter, true_and, Finset.mem_powersetCard]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nMissingCoboundary.lean:15:56: error: This simp argument is unused:\n  true_and\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [star, Finset.mem_filter, Finset.mem_univ, Finset.mem_powersetCard]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nMissingCoboundary.lean:68:37: error: Function expected at\n  missing\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  X\n\nHint: The identifier `missing` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\nMissingCoboundary.lean:82:75: error: Function expected at\n  missing\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  X\n\nHint: The identifier `missing` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.\n",
+      "stderr": ""
+    },
+    {
+      "command": "TraceSaturation",
+      "exit_code": 1,
+      "stdout": "TraceSaturation.lean:78:2: error: unsolved goals\ncase left\nm p : \u2115\nM : Family m\nT : Face m\nhp : 2 \u2264 p\ndt : Finset.card T = p + 1\ndegrees : \u2200 s \u2208 M, Finset.card s = p\ntight : Finset.card M \u2264 {x \u2208 M | x \u2286 T}.card + \u2211 w \u2208 T\u1d9c, Finset.card (traces M p T w) + Finset.card (pairs M T)\nremove : \u2200 s \u2208 M, 2 \u2264 Finset.card (s \\ T) \u2192 (Finset.card (s \\ T) = 2 \u2192 \u2203 t \u2208 M, t \u2260 s \u2227 t \\ T = s \\ T) \u2192 False\ns : Face m\nhs : s \u2208 M\nthis : 2 < Finset.card (s \\ T)\n\u22a2 False\nTraceSaturation.lean:21:64: error: unsolved goals\ncase right\nm p : \u2115\nM : Family m\nT : Face m\nhp : 2 \u2264 p\ndt : Finset.card T = p + 1\ndegrees : \u2200 s \u2208 M, Finset.card s = p\ntight : Finset.card M \u2264 {x \u2208 M | x \u2286 T}.card + \u2211 w \u2208 T\u1d9c, Finset.card (traces M p T w) + Finset.card (pairs M T)\nremove : \u2200 s \u2208 M, 2 \u2264 Finset.card (s \\ T) \u2192 (Finset.card (s \\ T) = 2 \u2192 \u2203 t \u2208 M, t \u2260 s \u2227 t \\ T = s \\ T) \u2192 False\n\u22a2 Set.InjOn (fun s => s \\ T) \u2191({s \u2208 M | Finset.card (s \\ T) = 2})\nTraceSaturation.lean:79:15: error: unexpected token 'over'; expected command\n",
+      "stderr": ""
+    },
+    {
+      "command": "TraceBudget",
+      "exit_code": 1,
+      "stdout": "TraceBudget.lean:19:8: error: automatically included section variable(s) unused in theorem `_private.TraceBudget.0.W112.TraceBudget.sum_min`:\n  [DecidableEq \u03b9]\n  [DecidableEq \u03b1]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq \u03b9] [DecidableEq \u03b1] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nTraceBudget.lean:47:31: error: unsolved goals\ncase this\n\u03b9 : Type u_1\n\u03b1 : Type u_2\ninst\u271d\u00b9 : DecidableEq \u03b9\ninst\u271d : DecidableEq \u03b1\nW : Finset \u03b9\nF : \u03b9 \u2192 Finset \u03b1\nP : Finset (Finset \u03b9)\nQ : Finset \u03b1\na : \u03b9\nha : a \u2208 W\nsame : \u2200 v \u2208 W, F v = F a\nminTwo : \u2200 v \u2208 W, 2 \u2264 (F v).card\nsmall : \u2200 v \u2208 W, (F v).card = 2 \u2192 F v \u2286 Q\nnotAll : \u2200 t \u2208 Q, \u00ac\u2200 v \u2208 W, t \u2208 F v\ncap : \u2211 v \u2208 W, (F v).card + P.card \u2264 3 * W.card\ndis : Disjoint (F a) Q\nlow : 2 \u2264 (F a).card\nne : (F a).card \u2260 2\nexactSum : \u2211 v \u2208 W, (F v).card = W.card * (F a).card\npos : 0 < W.card\nlarge : 3 < (F a).card\n\u22a2 ?m.219\n\n\u03b9 : Type u_1\n\u03b1 : Type u_2\ninst\u271d\u00b9 : DecidableEq \u03b9\ninst\u271d : DecidableEq \u03b1\nW : Finset \u03b9\nF : \u03b9 \u2192 Finset \u03b1\nP : Finset (Finset \u03b9)\nQ : Finset \u03b1\na : \u03b9\nha : a \u2208 W\nsame : \u2200 v \u2208 W, F v = F a\nminTwo : \u2200 v \u2208 W, 2 \u2264 (F v).card\nsmall : \u2200 v \u2208 W, (F v).card = 2 \u2192 F v \u2286 Q\nnotAll : \u2200 t \u2208 Q, \u00ac\u2200 v \u2208 W, t \u2208 F v\ncap : \u2211 v \u2208 W, (F v).card + P.card \u2264 3 * W.card\ndis : Disjoint (F a) Q\nlow : 2 \u2264 (F a).card\nne : (F a).card \u2260 2\nexactSum : \u2211 v \u2208 W, (F v).card = W.card * (F a).card\npos : 0 < W.card\nlarge : 3 < (F a).card\nthis : ?m.219\n\u22a2 False\nTraceBudget.lean:32:45: error: unsolved goals\n\u03b9 : Type u_1\n\u03b1 : Type u_2\ninst\u271d\u00b9 : DecidableEq \u03b9\ninst\u271d : DecidableEq \u03b1\nW : Finset \u03b9\nF : \u03b9 \u2192 Finset \u03b1\nP : Finset (Finset \u03b9)\nQ : Finset \u03b1\na : \u03b9\nha : a \u2208 W\nsame : \u2200 v \u2208 W, F v = F a\nminTwo : \u2200 v \u2208 W, 2 \u2264 (F v).card\nsmall : \u2200 v \u2208 W, (F v).card = 2 \u2192 F v \u2286 Q\nnotAll : \u2200 t \u2208 Q, \u00ac\u2200 v \u2208 W, t \u2208 F v\ncap : \u2211 v \u2208 W, (F v).card + P.card \u2264 3 * W.card\ndis : Disjoint (F a) Q\nlow : 2 \u2264 (F a).card\nne : (F a).card \u2260 2\nexactSum : \u2211 v \u2208 W, (F v).card = W.card * (F a).card\npos : 0 < W.card\nupper : (F a).card \u2264 3\n\u22a2 (F a).card = 3 \u2227 P = \u2205 \u2227 Disjoint (F a) Q\nTraceBudget.lean:49:9: error: unexpected token 'over'; expected command\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.StoppingIncidence.odd_in_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.cost_of_stopping_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.stopping_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.extend_of_local_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ThreeEdgeStar.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.GraphCore.no_rank_two_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ComponentBasis.extension_iff_johnson_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
