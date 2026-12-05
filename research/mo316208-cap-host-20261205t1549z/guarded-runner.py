@@ -1,12 +1,12 @@
 """One-shot guarded successor: scoped cap construction, no root or publication mutations."""
 import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, tempfile, urllib.request, traceback
 REPO="tharunekam/math-work"
-BASE="ef4d14018d99a95d253bc55eb28d74826a0ded61"
+BASE="7d2d6bf871aeb876d803bfc9dc009268d0a16ede"
 PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
-OLD_CHECKPOINT={"commit":"ef4d14018d99a95d253bc55eb28d74826a0ded61","path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261205t1419z/REPORT.md"}
+OLD_CHECKPOINT={"commit":BASE,"path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261205t1806z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261205t1806z-adic-width106"
+RUN="mo316208-cap-auto-20261205t2334z-catalogue-replay"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -164,57 +164,168 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261205t1806z"
+        out=root/"cap-search"/"successor-20261205t2334z"
         out.mkdir(exist_ok=False)
         (out/"claim.json").write_text(json.dumps(claim,indent=2)+"\n")
-        # Recover the observable result from the previous job log, not missing raw output.
-        (out/"previous-log-recovery.json").write_text(json.dumps({"run":47538656212,"job":145731706310,"source_commit":"71aa08806aaa0fe399b4ab222757310217090bf5","claim_commit":"22c83c6865497a0fe9620dc078110f6e1cae7fc1","release_commit":"215e0e6f83265ecbcd1a9c17c77675f401faa447","configuration":[98,14,24,3],"exit_code":0,"elapsed":191.219421059,"status":"BUDGET","rows":632884,"base_rows":2745,"all_poles_complete":False,"exact_upper_verified":False,"cap_full_replay":False,"formal_exclusion":False,"rows_by_arity":{"3":612,"4":2133,"5":4279,"6":8780,"7":15770,"8":26043,"9":38987,"10":55518,"11":73105,"12":87995,"13":93947,"14":86721,"15":67032,"16":41968,"17":20415,"18":7391,"19":1870,"20":296,"21":22},"raw_catalogue_available":False,"failure":"Git push returned status 1 without printing stderr; no artifact and previous checkpoint retained. Cause unconfirmed."},indent=2)+"\n")
         (out/"frozen-inputs.json").write_text(json.dumps(deps,indent=2)+"\n")
-        original=root/"cap-search/row-dlx/primitive_pole_mitm.py";assert original.is_file() and sha(original.read_bytes())==deps[str(original.relative_to(research))]
-        job=original.with_name("primitive_pole_mitm_adic.py")
-        assert not job.exists()
-        job.write_text("\"\"\"Exact whole-pole enumeration and primitive neutral-row reduction.\nEvery neutral arc set partitions into inclusion-minimal neutral subsets. Splitting a compatible row preserves slot disjointness and acyclicity. No negative theorem is claimed for a truncated or budget-limited search.\"\"\"\nimport argparse, collections, fractions, itertools, json, math, pathlib, subprocess, time\nimport run as native\nimport mixed_odd\nphys=native.phys\nfrom tile_cap_search import compatible_with_chains\ndef choices(groups):\n    if not groups:\n        yield 0,0\n        return\n    for w,e in groups[0]:\n        for t,es in choices(groups[1:]):\n            yield w+t, e|es\n\ndef masks_to_rows(masks,es):\n    for m in masks:\n        yield tuple(e for i,e in enumerate(es) if m>>i&1)\n\ndef primitive_masks(masks,n):\n    # An accepted mask is inclusion-minimal. For any new mask, intersect\n    # the primitive index with complements of missing-edge incidence sets.\n    incidence=[0]*n\n    live=0\n    kept=[]\n    full=(1<<n)-1\n    for m in sorted(set(masks),key=lambda x:(x.bit_count(),x)):\n        candidate=live\n        missing=full^m\n        while missing and candidate:\n            b=missing&-missing\n            candidate &= ~incidence[b.bit_length()-1]\n            missing ^= b\n        if candidate:\n            continue\n        idx=1<<len(kept)\n        kept.append(m)\n        live|=idx\n        for i in range(n):\n            if m>>i&1:incidence[i]|=idx\n    return kept\n\ndef prune_unique_max(es):\n    # At most one signed arc of each absolute difference is legal at a pole.\n    # A unique largest positive p-adic denominator valuation cannot occur in\n    # any zero sum: multiply by the common denominator and reduce modulo p.\n    ds={abs(b-a) for a,b in es}\n    vals={}\n    for d in ds:\n        x=d;p=2;v={}\n        while p*p<=x:\n            while x%p==0:\n                v[p]=v.get(p,0)+1;x//=p\n            p+=1\n        if x>1:v[x]=v.get(x,0)+1\n        vals[d]=v\n    while ds:\n        drop=set()\n        for p in {p for d in ds for p in vals[d]}:\n            m=max(vals[d].get(p,0) for d in ds)\n            top=[d for d in ds if vals[d].get(p,0)==m]\n            if m>0 and len(top)==1:drop.add(top[0])\n        if not drop:break\n        ds-=drop\n    return [e for e in es if abs(e[1]-e[0]) in ds]\n\ndef check_decompositions(masks,minimal,n):\n    # Exact incidence-indexed subset lookup, instead of scanning all retained\n    # primitive masks for every raw mask. Remainders must be enumerated masks.\n    index=[0]*n\n    minimal_set=set(minimal)\n    full=(1<<n)-1\n    for i,q in enumerate(minimal):\n        left=q\n        while left:\n            b=left&-left\n            index[b.bit_length()-1]|=1<<i\n            left^=b\n    allrows=(1<<len(minimal))-1\n    for m in masks:\n        left=m\n        while left and left not in minimal_set:\n            cand=allrows\n            missing=full^left\n            while missing and cand:\n                b=missing&-missing\n                cand &= ~index[b.bit_length()-1]\n                missing^=b\n            assert cand\n            q=minimal[(cand&-cand).bit_length()-1]\n            assert q and (q&left)==q\n            left^=q\n            assert not left or left in masks\n\ndef mitm(es,limit=150000,row_limit=250000):\n    es=sorted(set(prune_unique_max(es)))\n    if not es:return [],True,[1,1],0\n    L=math.lcm(*(abs(b-a) for a,b in es))\n    g=collections.defaultdict(list)\n    for i,(a,b) in enumerate(es):g[abs(b-a)].append((L//(b-a),1<<i))\n    groups=[[(0,0)]+sorted(g[k]) for k in sorted(g)]\n    halves=[[],[]]; sizes=[1,1]\n    for group in sorted(groups,key=len,reverse=True):\n        i=min(range(2),key=lambda j:sizes[j]);halves[i].append(group);sizes[i]*=len(group)\n    if max(sizes)>limit:return [],False,sizes,0\n    lookup=collections.defaultdict(list)\n    for w,e in choices(halves[0]):lookup[w].append(e)\n    masks=set()\n    complete=True\n    for w,e in choices(halves[1]):\n        for f in lookup.get(-w,()):\n            if e|f:masks.add(e|f)\n            if len(masks)>=row_limit:complete=False;break\n        if not complete:break\n    raw_count=len(masks)\n    if complete:\n        minimal=primitive_masks(masks,len(es))\n        # Independent decomposition check: every enumerated neutral row is a\n        # disjoint union of retained neutral rows. At complete poles the\n        # greedy remainder remains a member of the exact neutral universe.\n        check_decompositions(masks,minimal,len(es))\n        masks=minimal\n    return list(masks_to_rows(masks,es)),complete,sizes,raw_count\ndef control():\n    # Independent signed rational Cartesian product on small one-/two-direction domains.\n    for S in (30,31):\n        es=[((S-d)//2,(S+d)//2) for d in range(1,14) if (S-d)%2==0]\n        for rev in (False,True):\n            arcs=es+[e[::-1] for e in es if rev or e[0]%3==0]\n            g=collections.defaultdict(list)\n            for a,b in arcs:g[abs(b-a)].append((a,b))\n            want=set()\n            for rr in itertools.product(*[[None]+v for v in g.values()]):\n                row=tuple(sorted(e for e in rr if e is not None))\n                if row and sum(fractions.Fraction(1,b-a) for a,b in row)==0:want.add(row)\n            got,complete,_,count=mitm(arcs)\n            minimal={r for r in want if not any(set(q)<set(r) for q in want)}\n            assert complete and count==len(want) and set(got)==minimal and len(got)==len(minimal)\n    # Independent exact rational validation of iterative pruning across\n    # randomly generated signed denominator domains.\n    import random\n    rng=random.Random(316208)\n    count=0;removed=0\n    for _ in range(400):\n        ds=rng.sample(range(1,32),rng.randrange(1,9))\n        es=[(0,s*d) for d in ds for s in (-1,1) if rng.randrange(3)]\n        g=collections.defaultdict(list)\n        for a,b in es:g[abs(b-a)].append((a,b))\n        kept=set(prune_unique_max(es));removed+=len(es)-len(kept)\n        for rr in itertools.product(*[[None]+v for v in g.values()]):\n            row=[e for e in rr if e is not None]\n            if sum((fractions.Fraction(1,b-a) for a,b in row),fractions.Fraction())==0:\n                assert set(row)<=kept\n            count+=1\n    assert (count,removed)==(67697,2199)\n    return dict(small_pole_controls=4,random_domains=400,rational_assignments=count,removed_arcs=removed,seed=316208)\ndef run(args):\n    start=time.monotonic();out=args.out;out.parent.mkdir(parents=True,exist_ok=True)\n    info=dict(C=args.C,shift=args.s,sink=args.z,core_id=args.core,solver=\"complete-pole primitive integer MITM / rollback DLX\",scope=\"inclusion-minimal neutral subsets at complete poles; truncated poles retain every enumerated compatible row and the baseline\",formal_exclusion=False,full_problem_solved=False,exact_upper_verified=False,cap_full_replay=False,solver_incumbent=False,control=control(),source_sha256=phys.digest(__file__))\n    comp,nc,starts,ends,outs,ins=phys.free_chains(args.C,args.s,args.z,args.core)\n    tails,heads=sorted(outs),sorted(ins);n=len(tails);assert nc==n+5\n    raw=[(a,b) for a in tails for b in heads if a!=b and comp[a]!=comp[b]]\n    arcs,rounds=phys.propagate(raw)\n    by=collections.defaultdict(list)\n    for a,b in arcs:by[a+b].append((a,b))\n    baseline=native.baseline.neutral_rows(arcs,comp,args.C)+mixed_odd.odd_rows(arcs,comp)\n    rows={(S,tuple(sorted(r))) for S,r in baseline};base_count=len(rows);stats=[]\n    for S,es in sorted(by.items()):\n        found,complete,sizes,raw_count=mitm(sorted(es))\n        accepted=set()\n        for r in found:\n            if compatible_with_chains(r,comp):accepted.add((S,r))\n        prior={r for r in rows if r[0]==S}\n        if complete:\n            # Check every prior compatible row independently decomposes into\n            # retained compatible primitives. A subset of a forest is a forest.\n            for _,r in prior:\n                remaining=set(r)\n                while remaining:\n                    q=next((q for _,q in accepted if set(q)<=remaining),None)\n                    assert q\n                    remaining.difference_update(q)\n            rows.difference_update(prior)\n        rows.update(accepted)\n        stats.append(dict(S=S,arcs=len(es),pruned_arcs=len(es)-len(prune_unique_max(es)),half_sizes=sizes,enumeration_complete=complete,neutral_subsets=raw_count,retained_before_compatibility=len(found),compatible_rows=len(accepted),prior_rows=len(prior)))\n        with out.with_suffix(\".pole-progress.jsonl\").open(\"a\") as pf:\n            pf.write(json.dumps(stats[-1])+\"\\n\")\n    rows=sorted(rows,key=lambda x:(len(x[1]),x[0],x[1]))\n    for S,r in rows:\n        assert all(a+b==S for a,b in r) and len({abs(b-a) for a,b in r})==len(r)\n        assert len({a for a,b in r})==len(r)==len({b for a,b in r})\n        assert sum(fractions.Fraction(1,b-a) for a,b in r)==0\n        assert compatible_with_chains(r,comp)\n    oc={a:i for i,a in enumerate(tails)};ic={b:n+i for i,b in enumerate(heads)}\n    packet=out.with_suffix(\".dlx\")\n    with packet.open(\"w\") as f:\n        print(2*n,nc,len(rows),file=f)\n        for S,r in rows:print(2*len(r),len(r),*[oc[a] for a,b in r],*[ic[b] for a,b in r],*[c for a,b in r for c in (comp[a],comp[b])],file=f)\n    cat=out.with_suffix(\".rows.json\");phys.write_json(cat,rows)\n    info.update(raw_arcs=len(raw),supported_arcs=len(arcs),propagation_rounds=rounds,base_rows=base_count,rows=len(rows),rows_by_arity=dict(collections.Counter(len(r) for S,r in rows)),all_poles_complete=all(s[\"enumeration_complete\"] for s in stats),pole_stats=stats,free_slots=n,columns=2*n,chain_components=nc,tail_labels=tails,head_labels=heads,tail_components=[comp[a] for a in tails],head_components=[comp[b] for b in heads],packet_sha256=phys.digest(packet),row_catalog_sha256=phys.digest(cat),build_seconds=time.monotonic()-start,binary_sha256=phys.digest(args.binary))\n    phys.write_json(out.with_suffix(\".model.json\"),info)\n    proc=subprocess.run([str(args.binary.resolve()),str(packet),\"100\",\"0\",\"0\"],capture_output=True,text=True,check=True,timeout=115)\n    result=json.loads(proc.stdout);assert result[\"status\"] in (\"FOUND\",\"BUDGET\",\"EXHAUSTED\")\n    info.update(status=result[\"status\"],search=result,solver_incumbent=result[\"status\"]==\"FOUND\")\n    if info[\"solver_incumbent\"]:\n        ids=result[\"row_ids\"];assert len(set(ids))==len(ids) and all(0<=i<len(rows) for i in ids)\n        selected=[e for i in ids for e in rows[i][1]]\n        assert collections.Counter(a for a,b in selected)==collections.Counter(tails)\n        assert collections.Counter(b for a,b in selected)==collections.Counter(heads)\n        phys.save_incumbent(info,out,selected)\n    info[\"total_seconds\"]=time.monotonic()-start\n    phys.write_json(out.with_suffix(\".receipt.json\"),info)\n    print(json.dumps({k:info[k] for k in (\"status\",\"rows\",\"base_rows\",\"all_poles_complete\",\"rows_by_arity\",\"search\",\"exact_upper_verified\",\"cap_full_replay\")}),flush=True)\nif __name__==\"__main__\":\n    p=argparse.ArgumentParser()\n    for k in (\"C\",\"s\",\"z\",\"core\"):p.add_argument(k,type=int)\n    p.add_argument(\"--out\",type=pathlib.Path,required=True);p.add_argument(\"--binary\",type=pathlib.Path,required=True)\n    run(p.parse_args())\n")
-        compile(job.read_text(),str(job),"exec")
-        shutil.copyfile(job,out/"primitive_pole_mitm_adic.py")
+        # Reuse the immutable million-row catalogue; never rerun pole enumeration.
+        frozen=root/"cap-search/successor-20261205t1806z"
+        packed=json.loads((frozen/"PACKED.json").read_text())
+        import gzip
+        def unpack(entry,dest):
+            meta=packed[str(entry.relative_to(research))]
+            z=b"".join((research/p).read_bytes() for p in meta["parts"])
+            assert sha(z)==meta["gzip_sha256"]
+            import io
+            h=hashlib.sha256(); size=0
+            with gzip.GzipFile(fileobj=io.BytesIO(z)) as f,dest.open("wb") as g:
+                for chunk in iter(lambda:f.read(1024*1024),b""):
+                    h.update(chunk);size+=len(chunk);g.write(chunk)
+            assert h.hexdigest()==meta["sha256"] and size==meta["bytes"]
+        stem=frozen/"C106-core5-s20-z30"
+        info=json.loads(stem.with_suffix(".model.json").read_text())
+        assert info["rows"]==1136550 and info["C"]==106 and info["core_id"]==5
+        packet=tmp/"saved.dlx"
+        unpack(stem.with_suffix(".dlx"),packet)
+        assert packed[str(stem.with_suffix(".dlx").relative_to(research))]["sha256"]==info["packet_sha256"]
+        # Two materially different row ordering rules plus exact cycle-aware
+        # column selection. The row indices remain the original catalogue IDs.
+        original=root/"cap-search/row-dlx/row_dlx.cpp"
+        cpp=original.read_text()
+        def change(a,b):
+            global cpp
+            assert cpp.count(a)==1, a
+            cpp=cpp.replace(a,b)
+        change("size_t max_depth=0;","size_t max_depth=0, best_covered=0;\n    std::vector<int> best_ids;")
+        change("if (!a[0].r) {found=true; return;}","""size_t covered=0;
+        for(int id:chosen) covered+=rows[id].columns.size();
+        if(covered>best_covered){best_covered=covered;best_ids=chosen;}
+        if (!a[0].r) {found=true; return;}""")
+        change("if (!count[c]) return;\n        cover(c);","""if (!count[c]) return;
+        // Cycle-invalid rows cannot belong to any descendant of this state.
+        // Inspect a bounded number of low-support columns to strengthen MRV.
+        if(count[c]<=64) {
+            auto valid_count=[&](int col){
+                int n=0;
+                for(int i=a[col].d;i!=col;i=a[i].d){
+                    size_t cp=forest.checkpoint(); bool ok=true;
+                    for(auto [u,v]:rows[a[i].row].edges)
+                        if(!forest.join(u,v)){ok=false;break;}
+                    forest.rollback(cp);
+                    n+=ok;
+                }
+                return n;
+            };
+            int best=valid_count(c), inspected=0;
+            if(!best)return;
+            for(int j=a[0].r;j && inspected<12;j=a[j].r){
+                if(j==c || count[j]>64)continue;
+                ++inspected;int n=valid_count(j);
+                if(!n)return;
+                if(n<best){c=j;best=n;}
+            }
+        }
+        cover(c);""")
+        change("for(int id:order) {","""std::vector<int> freq(ncols);
+        for(const auto& row:rows)for(int col:row.columns)++freq[col];
+        std::vector<double> score(rows.size());
+        for(size_t i=0;i<rows.size();++i){
+            for(int c:rows[i].columns)score[i]+=1.0/std::sqrt(freq[c]);
+            if(seed%2==0)score[i]=rows[i].columns.size();
+        }
+        std::stable_sort(order.begin(),order.end(),[&](int i,int j){return score[i]>score[j];});
+        for(int id:order) {""")
+        change('std::cout<<"]}\\n";','''std::cout<<"],\\\"best_covered\\\":"<<best_covered<<",\\\"best_ids\\\":[";
+        for(size_t k=0;k<best_ids.size();++k){if(k)std::cout<<',';std::cout<<best_ids[k];}
+        std::cout<<"]}\\n";''')
+        variant=out/"row_dlx_cycle_mrv.cpp";variant.write_text(cpp)
+        subprocess.run(["g++","-O3","-std=c++17",str(variant),"-o",str(binary)],check=True,env=env,timeout=45)
+        # Small independent controls: a valid forest cover and a two-edge cycle.
+        controls=[]
+        for name,inp,want in [
+            ("forest","4 3 2\n2 1 0 2 0 1\n2 1 1 3 1 2\n","FOUND"),
+            ("cycle","4 2 2\n2 1 0 2 0 1\n2 1 1 3 1 0\n","EXHAUSTED"),
+            ("uncovered","4 3 1\n2 1 0 2 0 1\n","EXHAUSTED")]:
+            f=tmp/(name+".dlx");f.write_text(inp)
+            for seed in (316208,316209):
+                result=json.loads(subprocess.check_output([str(binary),str(f),"3","0",str(seed)],env=env))
+                assert result["status"]==want
+                controls.append({"name":name,"seed":seed,"result":result})
+        (out/"controls.json").write_text(json.dumps(controls,indent=2)+"\n")
         shutil.copyfile(__file__,out/"guarded-runner.py")
         results=[]
-        for C,s,z,core in [(106,20,30,5)]:
+        for seed in (316208,316209):
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
             assert head(BRANCH)==BASE
-            # Verify all source inputs immediately before each execution.
-            for rel,h in deps.items():assert sha((research/rel).read_bytes())==h
-            stem=out/f"C{C}-core{core}-s{s}-z{z}"
-            cmd=[sys.executable,str(job),str(C),str(s),str(z),str(core),"--out",str(stem),"--binary",str(binary)]
+            dest=out/f"replay-seed{seed}"
+            cmd=[str(binary),str(packet),"150","0",str(seed)]
             started=monotonic()
-            with stem.with_suffix(".stdout").open("w") as so,stem.with_suffix(".stderr").open("w") as se:
+            with dest.with_suffix(".stdout").open("w") as so,dest.with_suffix(".stderr").open("w") as se:
                 proc=subprocess.Popen(cmd,cwd=root,env=env,stdout=so,stderr=se)
                 try:
                     while proc.poll() is None:
                         try:proc.wait(timeout=12)
                         except subprocess.TimeoutExpired:
                             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
-                            if monotonic()-started>420:
+                            if monotonic()-started>240:
                                 proc.kill();proc.wait();break
                 finally:
                     if proc.poll() is None:proc.kill();proc.wait()
-            receipt=stem.with_suffix(".receipt.json")
-            row={"command":[str(x).replace(str(research)+"/","").replace(str(tmp)+"/","") for x in cmd],"exit_code":proc.returncode,"elapsed":monotonic()-started}
-            if receipt.exists():
-                v=json.loads(receipt.read_text());row.update({k:v.get(k) for k in ("status","rows","base_rows","all_poles_complete","rows_by_arity","exact_upper_verified","cap_full_replay","formal_exclusion")})
-            else:row.update(status="INTERRUPTED_OR_ERROR_NO_RECEIPT",formal_exclusion=False,exact_upper_verified=False,cap_full_replay=False)
+            row={"seed":seed,"exit_code":proc.returncode,"elapsed":monotonic()-started,"rows":info["rows"],"all_poles_complete":info["all_poles_complete"],"exact_upper_verified":False,"cap_full_replay":False,"formal_exclusion":False,"packet_sha256":info["packet_sha256"],"variant_sha256":sha(variant.read_bytes()),"binary_sha256":sha(binary.read_bytes())}
+            if proc.returncode==0:
+                result=json.loads(dest.with_suffix(".stdout").read_text());assert result["status"] in ("FOUND","EXHAUSTED","BUDGET")
+                row.update(status=result["status"],search=result)
+                # Independently read selected physical rows even for best partials.
+                ids=result["row_ids"] if result["status"]=="FOUND" else result["best_ids"]
+                assert len(ids)==len(set(ids)) and all(type(i) is int and 0<=i<info["rows"] for i in ids)
+                import collections, fractions
+                wanted=set(ids); selected={}; n=len(info["tail_labels"])
+                with packet.open() as f:
+                    cols,components,nrows=map(int,f.readline().split());assert nrows==info["rows"] and cols==2*n
+                    for i,line in enumerate(f):
+                        if i not in wanted:continue
+                        vals=list(map(int,line.split()));k,m=vals[:2]
+                        assert k==2*m and len(vals)==2+k+2*m
+                        tails=vals[2:2+m];heads=vals[2+m:2+k]
+                        assert all(0<=v<n for v in tails) and all(n<=v<2*n for v in heads)
+                        edges=[(info["tail_labels"][u],info["head_labels"][v-n]) for u,v in zip(tails,heads)]
+                        assert len({u+v for u,v in edges})==1 and sum(fractions.Fraction(1,v-u) for u,v in edges)==0
+                        expected=[c for u,v in zip(tails,heads) for c in (info["tail_components"][u],info["head_components"][v-n])]
+                        assert vals[2+k:]==expected
+                        selected[i]=edges
+                assert set(selected)==wanted
+                flat=[edge for i in ids for edge in selected[i]]
+                assert len({a for a,b in flat})==len(flat)==len({b for a,b in flat})
+                parent=list(range(info["chain_components"]))
+                def find(u):
+                    while parent[u]!=u:u=parent[u]
+                    return u
+                tails=dict(zip(info["tail_labels"],info["tail_components"]));heads=dict(zip(info["head_labels"],info["head_components"]))
+                for a,b in flat:
+                    u,v=find(tails[a]),find(heads[b]);assert u!=v;parent[u]=v
+                row["independently_replayed_slots"]=2*len(flat)
+                assert 2*len(flat)==result["best_covered"]
+                (dest.with_suffix(".selected.json")).write_text(json.dumps(selected,indent=2)+"\n")
+                if result["status"]=="FOUND":
+                    assert len(flat)==n
+                    sys.path.insert(0,str(root/"cap-search/row-dlx"))
+                    import run as native
+                    # Reuse frozen physical reconstruction and independent 48-case verifier.
+                    native.phys.save_incumbent(row,dest,flat)
+            else:row.update(status="INTERRUPTED_OR_ERROR_NO_RECEIPT")
             results.append(row);print("RESULT="+json.dumps(row),flush=True)
             if row["cap_full_replay"]:
-                q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(stem.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
+                q=subprocess.run([sys.executable,str(root/"cap-prefix-review/export_mixed_q.py"),str(dest.with_suffix(".replay.json")),"--out",str(out/"mo-316208.lean")],cwd=root,env=env,capture_output=True,text=True,timeout=50)
                 (out/"export.stdout").write_text(q.stdout);(out/"export.stderr").write_text(q.stderr)
                 row["export_exit"]=q.returncode
                 break
             if row["exact_upper_verified"]:break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pole_mitm_results"]="cap-search/successor-20261205t1806z/results.json"
+        state["latest_catalogue_replay_results"]="cap-search/successor-20261205t2334z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="C106 core5 was previously interrupted before producing a receipt. This distinct configuration uses the p-adic pruning and longer budget, with deterministic lossless packing for oversized files and explicit git failure diagnostics. C98 core3 returned BUDGET with 632884 rows in the previous log; do not repeat it. Check actual completeness and any witness; no unrestricted impossibility follows from incomplete enumeration. If a cap is found, independently replay all 48 paths and the exact official checker."
+        state["next"]="Reuse the saved C106 core5 catalogue rather than regenerate it. Compare cycle-aware MRV and larger-row or rarity-weighted row orders. Preserve best independently replayed partials. A complete cap still requires full original Lean checker and independent review; no exclusion follows from budget or truncated poles."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
-        report=" # P-adic pruned primitive neutral-row candidate search\n\nFrozen scoped checkpoint "+BASE+"; parent "+PARENT+". Every neutral row partitions into inclusion-minimal neutral rows: if it is not minimal, remove a nonempty proper neutral subset, and the remainder is neutral; induction on cardinality gives the partition. Subsets preserve the original slot disjointness and forest property, so a complete primitive catalogue suffices for physical cap construction. Iterative unique-maximal p-adic pruning deletes only denominators excluded from every legal zero sum; multiplying by the common denominator and reducing modulo the prime proves the exclusion. The independent exact controls compare 67697 rational assignments in 400 synthetic domains, and the incidence-indexed subset lookup checks each decomposition. The expanded exact integer MITM enumerates both directions; on complete poles it retains only inclusion-minimal rows and checks exact decomposition of every raw neutral mask and of prior compatible rows. On truncated poles it retains all discovered compatible rows and the old library. Rational checks validate every retained row, and four independent rational Cartesian-product controls compare the primitive sets. The existing rollback DLX chooses the least-supported remaining slot and checks physical acyclicity. No formal exclusion follows from any solver status in this packet. Exact candidate and 48-case replay, if present, are retained; no canonical proof/checker acceptance or publication is asserted.\n\nResults: \n\n"+json.dumps(results,indent=2)+"\n\nNext: "+state["next"]+"\n"
+        report="# Frozen catalogue replay: C106 core5\n\nPinned input "+BASE+". Exact hash-checked decompression of the existing DLX packet. New search order prefers larger or rarity-weighted rows, with exact cycle-aware MRV when support is small. Independent validation checks physical selected edges, signed rational residues, slot uniqueness, component mapping, and acyclicity for full or best partial covers. Original catalogue enumeration remains incomplete; solver outcomes do not prove the full theorem or its negation.\n\n"+json.dumps(results,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
         assert head(BRANCH)==BASE
@@ -235,7 +346,7 @@ with tempfile.TemporaryDirectory() as work:
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
-        git(research,"commit","-q","-m","P-adic pruned C98 core3 search and exact pole progress")
+        git(research,"commit","-q","-m","Replay frozen C106 catalogue with cycle-aware branching")
         c=git(research,"rev-parse","HEAD").stdout.strip()
         assert git(research,"rev-parse","HEAD^").stdout.strip()==BASE
         git(research,"push","origin","HEAD:refs/heads/"+BRANCH)
