@@ -1,0 +1,73 @@
+name: W383 signed corridor path reconstruction and binary driver coding
+on:
+  push:
+    branches: [research/math-fleet/w383]
+    paths:
+      - '.github/workflows/w383-driver-language.yml'
+      - 'research/math-fleet/workers/w383/left-edge/branch-language/*.lean'
+  workflow_dispatch:
+concurrency:
+  group: w383-driver-language
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w383
+      - name: Replay the mathematical certificate modules in pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          rootdir="$PWD"
+          mkdir -p receipt
+          worker=research/math-fleet/workers/w383
+          cp "$worker/left-edge/corridor/"{DyadicSwap,FiniteCorridorSpectrum,CorridorPhaseGraph}.lean "$rootdir/receipt/"
+          cp "$worker/left-edge/branch-language/"{DyadicBranching,SignedStrands}.lean "$rootdir/receipt/"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fLsS --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          cd receipt
+          export LEAN_PATH="$PWD"
+          "$lean" --version | tee toolchain.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 toolchain.txt
+          git -C "$rootdir" rev-parse HEAD > work-commit.txt
+          sha256sum *.lean > source.sha256
+          rc=0
+          for name in DyadicSwap FiniteCorridorSpectrum CorridorPhaseGraph DyadicBranching SignedStrands; do
+            git hash-object "$name.lean" > "$name.blob"
+            echo "lean -j1 -M2200 -DwarningAsError=true -o $name.olean $name.lean" > "$name.command"
+            set +e
+            "$lean" -j1 -M2200 -DwarningAsError=true -o "$name.olean" "$name.lean" > "$name.log" 2>&1
+            result=$?
+            set -e
+            echo "$result" > "$name.exit"
+            cat "$name.log"
+            if [ "$result" -ne 0 ]; then rc=1; fi
+          done
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for f in sorted(Path('.').glob('*.lean')):
+              expected = re.findall(r"^#print axioms (\S+)\s*$", f.read_text(), re.M)
+              p = f.with_suffix('.log').read_text()
+              actual = re.findall(r"'([^']+)' (?:depends on axioms: \[(.*?)\]|does not depend on any axioms)", p)
+              assert expected and [n for n, axioms in actual] == expected, (f, expected, actual)
+              assert all(not a or set(a.split(', ')) <= {'Classical.choice','propext','Quot.sound'} for n,a in actual), f
+              assert 'error:' not in p and 'warning:' not in p, f
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w383-driver-language
+          path: |
+            receipt/*
+            !receipt/*.olean
+          retention-days: 14
