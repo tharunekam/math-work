@@ -70,7 +70,7 @@ theorem six_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (n : ℕ) (positive :
     omega)
   have id : (2*n)^3=8*n^3 := by ring
   rw [id] at h
-  have pos := Nat.pow_pos (n:=3) positive
+  have pos : 0<n^3 := Nat.pow_pos positive
   omega
 
 end Erdos41.CubicCountUpper

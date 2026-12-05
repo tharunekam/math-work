@@ -97,10 +97,13 @@ private theorem upper_smooth_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (d a
     (mul_le_mul_left bd).mp (by nlinarith)
   have cap := mul_le_mul_of_nonneg_left (density_bound A B3 (a*v)) ep
   linarith
-/-- Stability under the two multiplicatively independent multipliers 2 and 3
-already gives stability under every fixed integer dilation. -/
-theorem stable_everywhere (A : Set ℕ) (B3 : NtupleCondition A 3)
-    (two : StableAt A 2) (three : StableAt A 3) (d : ℕ) (dp : 0<d) : StableAt A d := by
+def DriftOn (A : Set ℕ) (g : ℕ→ℕ) (k s : ℕ) :=
+  Tendsto (fun v => density A (s*(k*g v))-density A (k*g v)) atTop (𝓝 0)
+
+theorem stable_from_smooth_on (A : Set ℕ) (B3 : NtupleCondition A 3)
+    (g : ℕ→ℕ) (positive : ∀ᶠ v : ℕ in atTop,0<g v)
+    (smooth : ∀s k : ℕ,Smooth s → 0<k → DriftOn A g k s) (d : ℕ) (dp : 0<d) :
+    Tendsto (fun v => density A (d*g v)-density A (g v)) atTop (𝓝 0) := by
   apply Metric.tendsto_nhds.mpr
   intro ε ep
   let η := min (ε/16) (1/2:ℝ)
@@ -128,25 +131,33 @@ theorem stable_everywhere (A : Set ℕ) (B3 : NtupleCondition A 3)
     exact_mod_cast (show (q:ℝ)*(d:ℝ)≤(p:ℝ) by linarith)
   have rho : (0:ℝ)<ε/8 := by positivity
   have near (s k : ℕ) (hs : Smooth s) (kp : 0<k) :
-      ∀ᶠ v : ℕ in atTop, -(ε/8)<density A (s*(k*v))-density A (k*v) ∧
-        density A (s*(k*v))-density A (k*v)<ε/8 := by
-    have stable := stable_smooth two three s hs
-    change Tendsto (fun v : ℕ => density A (s*v)-density A v) atTop (𝓝 0) at stable
-    exact (stable.comp (mul_cofinal k kp)).eventually (Ioo_mem_nhds (neg_lt_zero.mpr rho) rho)
+      ∀ᶠ v : ℕ in atTop, -(ε/8)<density A (s*(k*g v))-density A (k*g v) ∧
+        density A (s*(k*g v))-density A (k*g v)<ε/8 := by
+    exact (smooth s k hs kp).eventually (Ioo_mem_nhds (neg_lt_zero.mpr rho) rho)
   filter_upwards [near a 1 sa (by decide),near b d sb dp,
-    near p 1 sp (by decide),near q d sq dp,eventually_ge_atTop (1:ℕ)] with v ha hb hp hq vpos
+    near p 1 sp (by decide),near q d sq dp,positive] with v ha hb hp hq vpos
   simp only [Nat.one_mul] at ha hp
-  have lower_bound := lower_smooth_bound A B3 d a b v dp (smooth_pos sa) (smooth_pos sb)
+  have lower_bound := lower_smooth_bound A B3 d a b (g v) dp (smooth_pos sa) (smooth_pos sb)
     (by omega) η ηp.le lower left_order
-  have upper_bound := upper_smooth_bound A B3 d p q v dp (smooth_pos sp) (smooth_pos sq)
+  have upper_bound := upper_smooth_bound A B3 d p q (g v) dp (smooth_pos sp) (smooth_pos sq)
     (by omega) η ηp.le upper right_order
-  change dist (density A (d*v)-density A v) 0<ε
+  change dist (density A (d*g v)-density A (g v)) 0<ε
   rw [Real.dist_eq,sub_zero,abs_lt]
   obtain ⟨al,ah⟩ := ha
   obtain ⟨bl,bh⟩ := hb
   obtain ⟨pl,ph⟩ := hp
   obtain ⟨ql,qh⟩ := hq
   constructor <;> linarith
+
+/-- Two multiplicatively independent multipliers imply stability at every
+fixed integer dilation of the counting function. -/
+theorem stable_everywhere (A : Set ℕ) (B3 : NtupleCondition A 3)
+    (two : StableAt A 2) (three : StableAt A 3) (d : ℕ) (dp : 0<d) : StableAt A d := by
+  apply stable_from_smooth_on A B3 (fun v => v) (eventually_ge_atTop 1) _ d dp
+  intro s k hs kp
+  have t := stable_smooth two three s hs
+  change Tendsto (fun v : ℕ => density A (s*v)-density A v) atTop (𝓝 0) at t
+  exact t.comp (mul_cofinal k kp)
 
 /-- A two-dilation sufficient condition for the exact upstream counting
 conclusion; in fact the entire normalized sequence tends to zero. -/

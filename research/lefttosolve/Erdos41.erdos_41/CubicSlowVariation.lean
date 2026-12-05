@@ -15,13 +15,16 @@ noncomputable def density (A : Set ℕ) (v : ℕ) : ℝ := (count A v:ℝ)/(v:�
 def StableAt (A : Set ℕ) (d : ℕ) :=
   Tendsto (fun v : ℕ => density A (d*v)-density A v) atTop (𝓝 0)
 
-private theorem eventually_linear {A : Set ℕ} {d : ℕ} (d0 : 0<d) (stable : StableAt A d) :
-    ∀ᶠ v : ℕ in atTop, LinearAt A v d := by
+theorem eventually_linear_on {A : Set ℕ} {d : ℕ} (d0 : 0<d) (g : ℕ→ℕ)
+    (positive : ∀ᶠ n : ℕ in atTop, 0<g n)
+    (stable : Tendsto (fun n => density A (d*g n)-density A (g n)) atTop (𝓝 0)) :
+    ∀ᶠ n : ℕ in atTop, LinearAt A (g n) d := by
   have dr : 0<(d:ℝ) := by exact_mod_cast d0
   have eps : 0<(1:ℝ)/d := by positivity
   have near := stable.eventually (Ioo_mem_nhds (neg_lt_zero.mpr eps) eps)
-  filter_upwards [near,eventually_ge_atTop (1:ℕ)] with v between positive
-  have vr : 0<(v:ℝ) := by exact_mod_cast (show 0<v by omega)
+  filter_upwards [near,positive] with n between pos
+  let v := g n
+  have vr : 0<(v:ℝ) := by exact_mod_cast pos
   have scale : 0<(d:ℝ)*v := mul_pos dr vr
   have id : density A (d*v)-density A v=
       ((count A (d*v):ℝ)-(d:ℝ)*(count A v:ℝ))/((d:ℝ)*v) := by
@@ -38,6 +41,10 @@ private theorem eventually_linear {A : Set ℕ} {d : ℕ} (d0 : 0<d) (stable : S
   constructor
   · exact_mod_cast (show (count A (d*v):ℝ)≤(d:ℝ)*(count A v:ℝ)+(v:ℝ) by linarith)
   · exact_mod_cast (show (d:ℝ)*(count A v:ℝ)≤(count A (d*v):ℝ)+(v:ℝ) by linarith)
+
+private theorem eventually_linear {A : Set ℕ} {d : ℕ} (d0 : 0<d) (stable : StableAt A d) :
+    ∀ᶠ v : ℕ in atTop, LinearAt A v d :=
+  eventually_linear_on d0 (fun v => v) (eventually_ge_atTop 1) stable
 
 /-- If every fixed integer multiplier changes the normalized counting function
 by an amount tending to zero, its cube-radius counts converge to zero. -/
