@@ -1,0 +1,55 @@
+name: W68 open batch changed paths
+on:
+  push:
+    branches: [research/w68-open-batch-path-index]
+    paths:
+      - research/math-fleet/workers/w68/open-batch-index/**
+      - tools/oma_publish.py
+      - .github/workflows/w68-open-batch-path-index.yml
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w68-open-batch-path-index
+  cancel-in-progress: false
+jobs:
+  inventory:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            tests
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Verify publisher and index behavior
+        run: |
+          python3 -I tests/test_oma_publish_batch_priority.py
+          python3 -I research/math-fleet/workers/w68/open-batch-index/check.py
+      - name: Restore previously verified PR revisions
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: open-batch-result/cache.sqlite
+          key: w68-open-batch-paths-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: w68-open-batch-paths-v1-
+      - name: Read open batch membership and changed paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65
+      - name: Preserve the coverage report and full path observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w68-open-batch-paths-${{ github.run_id }}-${{ github.run_attempt }}
+          path: open-batch-result/
+          retention-days: 30
+          if-no-files-found: warn
+      - name: Checkpoint immutable versions for the next run
+        if: always() && hashFiles('open-batch-result/cache.sqlite') != ''
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        with:
+          path: open-batch-result/cache.sqlite
+          key: w68-open-batch-paths-v1-${{ github.run_id }}-${{ github.run_attempt }}

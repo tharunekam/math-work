@@ -848,13 +848,13 @@ def publisher_graphql(query, **variables):
     return response["data"]
 
 
-def open_competing_batches(updated_since=None):
+def open_competing_batches(updated_since=None, observe=None, created_window=None):
     # Search caps each filter at 1,000 results. Split dense creation-time
     # windows before paginating; both halves are inclusive and disjoint.
     def date(seconds):
         return dt.datetime.fromtimestamp(seconds, dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    windows = [(0, int(time.time()))]
+    windows = [created_window if created_window is not None else (0, int(time.time()))]
     batches, seen = {}, set()
     initial_count = None
     search = BATCH_SEARCH
@@ -900,6 +900,8 @@ def open_competing_batches(updated_since=None):
                 numbers.add(number)
                 if re.match(r"^\s*\[batch\]", pr["title"], re.I):
                     batches[number] = pr
+                    if observe is not None:
+                        observe(pr)
             if not page["pageInfo"]["hasNextPage"]:
                 break
             cursor = page["pageInfo"]["endCursor"]
@@ -954,6 +956,28 @@ def rest_batch_files(pr):
     return paths
 
 
+def batch_file_nodes(group):
+    nodes = " ".join(f"p{i}: node(id:{json.dumps(pr['id'])}) {{ ... on PullRequest {{ {BATCH_FIELDS}"
+                     " files(first:100) { totalCount pageInfo { hasNextPage } nodes { path changeType } } } }"
+                     for i, pr in enumerate(group))
+    return publisher_graphql("query { " + nodes + " }")
+
+
+def complete_batch_file_paths(pr, row):
+    same_open_batch(pr, row)
+    files = row["files"]
+    if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
+            or type(files["pageInfo"]["hasNextPage"]) is not bool):
+        raise Unavailable("inconsistent open-batch changed-file count")
+    if files["pageInfo"]["hasNextPage"] or any(f["changeType"] == "RENAMED" for f in files["nodes"]):
+        paths = rest_batch_files(pr)
+    else:
+        paths = {f["path"] for f in files["nodes"]}
+        if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
+            raise Unavailable("GitHub returned an incomplete open-batch file list")
+    return paths
+
+
 def competing_batch_paths(state):
     try:
         return collect_competing_batch_paths(state)
@@ -970,23 +994,9 @@ def collect_competing_batch_paths(state):
     # revision in the same PR object, avoiding one REST request per open batch.
     for offset in range(0, len(missing), 20):
         group = missing[offset:offset + 20]
-        nodes = " ".join(f"p{i}: node(id:{json.dumps(pr['id'])}) {{ ... on PullRequest {{ {BATCH_FIELDS}"
-                         " files(first:100) { totalCount pageInfo { hasNextPage } nodes { path changeType } } } }"
-                         for i, pr in enumerate(group))
-        result = publisher_graphql("query { " + nodes + " }")
+        result = batch_file_nodes(group)
         for i, pr in enumerate(group):
-            row = result[f"p{i}"]
-            same_open_batch(pr, row)
-            files = row["files"]
-            if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
-                    or type(files["pageInfo"]["hasNextPage"]) is not bool):
-                raise Unavailable("inconsistent open-batch changed-file count")
-            if files["pageInfo"]["hasNextPage"] or any(f["changeType"] == "RENAMED" for f in files["nodes"]):
-                paths = rest_batch_files(pr)
-            else:
-                paths = {f["path"] for f in files["nodes"]}
-                if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
-                    raise Unavailable("GitHub returned an incomplete open-batch file list")
+            paths = complete_batch_file_paths(pr, result[f"p{i}"])
             cache[str(pr["number"])] = {
                 "identity": batch_identity(pr), "paths": sorted(path for path in paths if SOURCE_PATH.fullmatch(path)),
             }
