@@ -1,4 +1,4 @@
-function signedPerturbations(seed, residual, basePrime) {
+function signedPerturbations(seed, residual, basePrime, verifyCase=null) {
   function subsets(start, count, prefix, out) {
     if(!count) {out.push(prefix);return out;}
     for(let i=start;i<=9-count;i++) subsets(i+1,count-1,prefix.concat(i),out);
@@ -116,6 +116,7 @@ function signedPerturbations(seed, residual, basePrime) {
       if(result)break;
     }
     if(!result){unresolved.push([del,add]);result=["unresolved"];}
+    if (verifyCase) verifyCase(f,result);
     counts[result[0]]=(counts[result[0]]||0)+1;
     if(!examples[result[0]])examples[result[0]]={del,add,result};
   }
