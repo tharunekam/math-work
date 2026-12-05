@@ -1,0 +1,71 @@
+{
+  "base_sha256": "0309caa44d962775130f471270ba4732f6c569a7af95f667c85d79db038060f0",
+  "code_sha256": "4c1fb1a66b882dd463db97d31b9ef6f62febbb9959d105bfd268b4ea0de8d967",
+  "commands": [
+    "python depth16_anchor_prefix.py",
+    "g++ -std=c++20 -O3 -DNDEBUG depth16_anchor_prefix.cpp -o depth16_anchor_prefix",
+    "python depth16_anchor_prefix_fixture_check.py"
+  ],
+  "notes": "Recombines all rank-three subtrees and, for anchors of rank at least five, all rank-four subtrees. Checks solution counts and lexicographic first witness against the independently enumerated complete fixture.",
+  "exit_status": 0,
+  "results": [
+    {
+      "n": 5,
+      "anchor": 31,
+      "anchor_rank": 4,
+      "subtrees": 11,
+      "solutions": 85,
+      "first": [
+        0,
+        2,
+        5,
+        31,
+        40
+      ]
+    },
+    {
+      "n": 5,
+      "anchor": 60,
+      "anchor_rank": 5,
+      "subtrees": 235,
+      "solutions": 78,
+      "first": [
+        0,
+        3,
+        4,
+        13,
+        60
+      ]
+    },
+    {
+      "n": 6,
+      "anchor": 27,
+      "anchor_rank": 4,
+      "subtrees": 11,
+      "solutions": 962,
+      "first": [
+        0,
+        2,
+        5,
+        27,
+        36,
+        78
+      ]
+    },
+    {
+      "n": 6,
+      "anchor": 41,
+      "anchor_rank": 5,
+      "subtrees": 148,
+      "solutions": 58,
+      "first": [
+        0,
+        2,
+        5,
+        14,
+        41,
+        61
+      ]
+    }
+  ]
+}
