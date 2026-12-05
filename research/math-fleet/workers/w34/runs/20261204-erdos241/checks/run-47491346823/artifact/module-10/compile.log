@@ -1,0 +1,29 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34DigitBoxes.lean:82:16: error: unsolved goals
+case cons
+d : Digit
+ds : List Digit
+a : ℕ
+z : Multiset ℕ
+ih :
+  (Multiset.map (pack (d :: ds)) z).sum =
+    d.modulus * (Multiset.map (pack ds) (Multiset.map (fun a => a / d.radix) z)).sum +
+      (Multiset.map d.address (Multiset.map (fun a => a % d.radix) z)).sum
+⊢ d.modulus * pack ds (a / d.radix) + d.address (a % d.radix) +
+      (Multiset.map (fun x => d.modulus * pack ds (x / d.radix) + d.address (x % d.radix)) z).sum =
+    d.modulus * pack ds (a / d.radix) +
+          d.modulus * (Multiset.map (fun x => pack ds x) (Multiset.map (fun a => a / d.radix) z)).sum +
+        d.address (a % d.radix) +
+      (Multiset.map (fun x => d.address x) (Multiset.map (fun a => a % d.radix) z)).sum
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34DigitBoxes.lean:83:53: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Multiset.map_cons, Multiset.sum_cons, pack]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

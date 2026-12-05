@@ -1,0 +1,59 @@
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:10:43: error: Application type mismatch: The argument
+  A
+has type
+  Finset ℕ
+but is expected to have type
+  Finset ℤ
+in the application
+  Finset.image (fun a => a) A
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:20:11: error: Application type mismatch: The argument
+  a
+has type
+  ℤ
+but is expected to have type
+  ℕ
+in the application
+  Multiset.cons a
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:26:25: warning: This simp argument is unused:
+  ih
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:33:29: error: Type mismatch: After simplification, term
+  hv
+ has type
+  (do
+        let a ← v'
+        pure ↑a).card =
+    3
+but is expected to have type
+  v'.card = 3
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:34:29: error: Type mismatch: After simplification, term
+  hw
+ has type
+  (do
+        let a ← w'
+        pure ↑a).card =
+    3
+but is expected to have type
+  w'.card = 3
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:38:39: error: Application type mismatch: The argument
+  hw'
+has type
+  (Multiset.map (fun (a : ℤ) => a) do
+      let a ← w'
+      pure ↑a) =
+    w
+but is expected to have type
+  Multiset.map (fun (a : ℕ) => ↑a) w' = ?m.143
+in the application
+  Eq.trans (congrArg (Multiset.map fun a => ↑a) (hb v' w' hcv hcw hV hW hs)) hw'
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:40:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Int.instConditionallyCompleteLinearOrder', which is 'noncomputable'
+/home/runner/work/_temp/w34-lean-ur55z2pb/W34SignedResidueWindow.lean:66:41: error: Type mismatch
+  Finset.card_image_of_injective ?m.95 Int.ofNat_injective
+has type
+  (Finset.image Int.ofNat ?m.95).card = Finset.card ?m.95
+but is expected to have type
+  (intLabels A).card = A.card
