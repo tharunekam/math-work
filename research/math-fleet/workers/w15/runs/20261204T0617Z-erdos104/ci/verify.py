@@ -249,6 +249,12 @@ DECLARATIONS["SquareLatticeUnitRadius.lean"] = [
 ]
 
 
+DECLARATIONS["EqualCircleCenters.lean"] = [
+    "EqualCircleCenters.centeredAlternative",
+    "EqualCircleCenters.centerSum",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
