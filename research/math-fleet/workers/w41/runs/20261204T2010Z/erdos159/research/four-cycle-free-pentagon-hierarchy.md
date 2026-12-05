@@ -23,3 +23,5 @@ The same recursion used for triangle-free graphs now works without the triangle 
     G∈P_k implies |V(G)| ≤ 6 a^(2−1/(2·3^k)).
 
 Each k is fixed for this assertion. The unrestricted root still lacks a uniform positive exponent. No equivalence with excluding a single 17-vertex induced configuration is asserted in the presence of triangles.
+
+The exponent 3/2 for pentagon exclusion is classical. Caro, Li, Rousseau and Zhang obtained the stronger asymptotic bound R(C₅,Kₜ)=O(t^(3/2)/sqrt(log t)) without a four-cycle hypothesis. The explicit finite estimate above has a self-contained proof suited to Lean. See Benny Sudakov, “A note on odd cycle-complete graph Ramsey numbers,” Electronic Journal of Combinatorics 9 (2002), page 1. https://www.combinatorics.org/ojs/index.php/eljc/article/download/v9i1n1/pdf

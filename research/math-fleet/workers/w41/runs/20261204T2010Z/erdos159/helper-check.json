@@ -33,7 +33,10 @@
     "CanonicalDegreeBridgeAxiomGuard.lean",
     "PentagonSphereGeometryAxiomGuard.lean",
     "PentagonSphereCountingAxiomGuard.lean",
-    "GirthSixOrderAxiomGuard.lean"
+    "GirthSixOrderAxiomGuard.lean",
+    "ExactSphereMatchingAxiomGuard.lean",
+    "ExactSphereCountingAxiomGuard.lean",
+    "NoFourFiveOrderAxiomGuard.lean"
   ],
   "compile_modules": [
     "C4IndependentCounting.lean",
@@ -69,7 +72,10 @@
     "C4CanonicalDegreeBridge.lean",
     "C4PentagonSphereGeometry.lean",
     "C4PentagonSphereCounting.lean",
-    "C4GirthSixOrder.lean"
+    "C4GirthSixOrder.lean",
+    "C4ExactSphereMatching.lean",
+    "C4ExactSphereCounting.lean",
+    "C4NoFourFiveOrder.lean"
   ],
   "declarations": [
     "Erdos159Research.cycleFour_contained_of_edges",
@@ -229,7 +235,18 @@
     "Erdos159Research.independent_subset_of_hereditary_degree",
     "Erdos159Research.girth_six_finset_order_bound",
     "Erdos159Research.square_le_nine_cube_of_sqrt_bound",
-    "Erdos159Research.girth_six_order_sq_le_nine_cube"
+    "Erdos159Research.girth_six_order_sq_le_nine_cube",
+    "Erdos159Research.mem_exactSecondNeighborSphere",
+    "Erdos159Research.exactSecondNeighborSphere_subset",
+    "Erdos159Research.exactSecondNeighborSphere_unique_parent",
+    "Erdos159Research.exactSecondNeighborSphere_edge_same_parent",
+    "Erdos159Research.exactSecondNeighborSphere_degree_le_one",
+    "Erdos159Research.secondNeighborSphere_card_le_exact_add_neighbors",
+    "Erdos159Research.neighbor_card_mul_sub_two_le_exactSecondNeighborSphere_card",
+    "Erdos159Research.minimum_degree_mul_sub_two_le_exactSecondNeighborSphere_card",
+    "Erdos159Research.min_degree_sub_two_le_twice_alpha_pred",
+    "Erdos159Research.no_four_five_finset_order_bound",
+    "Erdos159Research.no_four_five_order_sq_le_sixteen_cube"
   ],
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean_compiler_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
@@ -237,7 +254,7 @@
   "manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "schema_version": 1,
-  "scope": "Erdos159 research, including the two degree implications into the canonical R2 reduction",
+  "scope": "Erdos159 research, canonical R2 equivalences and explicit order bounds with four- and five-cycle exclusion",
   "sources": [
     {
       "file": "C4IndependentCounting.lean",
@@ -510,6 +527,30 @@
     {
       "file": "GirthSixOrderAxiomGuard.lean",
       "sha256": "1220077b16f0463bcae09f8ab7e6a0be7074410e6f97dd51e89e8e9fabedadb4"
+    },
+    {
+      "file": "C4ExactSphereMatching.lean",
+      "sha256": "231843c9c4db2dd62bb9920352335bcd988ae4d4e86a4a6943418b45c82e868c"
+    },
+    {
+      "file": "ExactSphereMatchingAxiomGuard.lean",
+      "sha256": "b29d4e716c14fa785ad00c4bec93b51e9796e8786cbd4cbf771debd010eeb0c3"
+    },
+    {
+      "file": "C4ExactSphereCounting.lean",
+      "sha256": "c13f002f21a90ade03401511c9c695bd399c270898be93a2f33e356c46a3bdec"
+    },
+    {
+      "file": "ExactSphereCountingAxiomGuard.lean",
+      "sha256": "8294a32a52b02c548e19bb30153cf7f2af055b11be53b0092bc9bba04d8e0575"
+    },
+    {
+      "file": "C4NoFourFiveOrder.lean",
+      "sha256": "60b32a159658e63ad0e3785ffd67ce36e2c4bd97d8cf6ed935955a4955776c7e"
+    },
+    {
+      "file": "NoFourFiveOrderAxiomGuard.lean",
+      "sha256": "8c876fd8d08ae97895b10609a3880d7b455f0c6f38641b835b1ddc04e72eb04e"
     }
   ]
 }
