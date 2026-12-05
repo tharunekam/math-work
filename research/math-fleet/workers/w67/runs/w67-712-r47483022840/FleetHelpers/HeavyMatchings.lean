@@ -75,13 +75,11 @@ theorem exclude_ninety (pairs : List Pair) (heavy link : Pair → Bool) (d : Nat
     obtain ⟨es,hes,hp⟩ := List.mem_flatten.mp hp
     obtain ⟨sz,perm,hw⟩ := witnesses es hes
     exact matched_absent d link es sz perm total (fun e he => cuts e (hw e he)) p hp
-  have subset := filter_mono pairs link (fun e => decide (e ∉ matchings.flatten)) (by
-    intro e _ h
-    apply decide_eq_true
-    intro hm
-    rw [none e hm] at h
-    contradiction)
-  omega
+  refine (Nat.not_lt_of_ge ?_) remaining
+  rw [← count]
+  apply filter_mono
+  intro e _ h
+  exact decide_eq_true (fun hm => Bool.noConfusion ((none e hm).symm.trans h))
 
 #print axioms matched_absent
 #print axioms exclude_ninety
