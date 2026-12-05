@@ -139,18 +139,18 @@ def preserve_mirror(request, sources, fetch_source):
         head=gh_json(base+'ref/heads/'+branch)['object']['sha']
         oldtree=gh_json(base+'commits/'+head)['tree']['sha']
         existing=mirror_tree(oldtree,prefix,sources,gh_json)
-        if len(existing)==len(sources):return
+        if len(existing)==len(sources):return head
         missing=[u for u in updates if u['path'][len(prefix)+1:] not in existing]
         tree=gh_write(base+'trees','POST',{'base_tree':oldtree,'tree':missing})['sha']
-        if tree==oldtree:return
+        if tree==oldtree:return head
         commit=gh_write(base+'commits','POST',{'tree':tree,'parents':[head],
             'message':'Preserve the exact clean-fork Vega13 sources for '+request['part']})['sha']
         try:
             gh_write(base+'refs/heads/'+branch,'PATCH',{'sha':commit,'force':False})
-            return
+            return commit
         except subprocess.CalledProcessError:
             now=gh_json(base+'ref/heads/'+branch)['object']['sha']
-            if now==commit:return
+            if now==commit:return commit
             if now==head:raise
     raise RuntimeError('concurrent worker updates prevented writing the verified source mirror')
 
@@ -172,8 +172,12 @@ def source_mirror(request, sources, fetch_source=None, query=gh_json):
         cb.need(set(actual)==set(sources),'worker source mirror is incomplete')
         return {'repo':ACCOUNT,'branch':worker,'commit':head,'prefix':prefix}
     if fetch_source is not None:
-        preserve_mirror(request,sources,fetch_source)
-        return source_mirror(request,sources,query=query)
+        revision=preserve_mirror(request,sources,fetch_source)
+        prefix=prefixes[-1]
+        tree=query('repos/'+ACCOUNT+'/git/commits/'+revision)['tree']['sha']
+        verified=mirror_tree(tree,prefix,sources,query)
+        cb.need(set(verified)==set(sources),'incomplete readback of newly preserved sources')
+        return {'repo':ACCOUNT,'branch':worker,'commit':revision,'prefix':prefix}
     raise ValueError('unable to read back the registered worker source mirror')
 
 def unpack(blob, destination):

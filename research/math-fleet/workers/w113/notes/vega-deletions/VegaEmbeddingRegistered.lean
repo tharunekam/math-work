@@ -1,0 +1,7 @@
+import OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1
+import VegaEmbeddingCore
+
+namespace Vega13Embedding
+theorem registered_base_of_higher : OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1.H2 → OMA.R_Erdos128_erdos_128_R2_H2_R2_H2_R1.H1 := base_of_higher
+end Vega13Embedding
+#print axioms Vega13Embedding.registered_base_of_higher
