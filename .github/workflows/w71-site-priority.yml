@@ -1,0 +1,34 @@
+name: w71 site priority
+on:
+  push:
+    branches:
+      - research/math-fleet/w71
+    paths:
+      - .github/workflows/w71-site-priority.yml
+permissions: {}
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Read the exact path from the site's two official priority indexes
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p priority
+          query='view=earliest&paths=proofs%2FErdos241.erdos_241.R2.H2.R1.H1.lean&by=tharunekam'
+          for kind in pending queue; do
+            url="https://lefttosolve.com/api/$kind?$query"
+            printf '%s\n' "$url" > "priority/$kind.url"
+            date -u +%Y-%m-%dT%H:%M:%SZ > "priority/$kind.requested-at"
+            curl --silent --show-error --location --proto '=https' --max-time 30 --output "priority/$kind.response" --write-out '%{http_code}\n%{url_effective}\n' "$url" > "priority/$kind.status"
+          done
+          sha256sum priority/*.response
+      - name: Preserve query, HTTP status and original response bytes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w71-site-priority-${{ github.sha }}-${{ github.run_attempt }}
+          path: priority/
+          if-no-files-found: error
+          retention-days: 30
