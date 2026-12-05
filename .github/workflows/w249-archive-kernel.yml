@@ -1,0 +1,24 @@
+name: W249 archive original modular Lean checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-archive-kernel.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w249/checks/archive_kernel.py
+            /research/math-fleet/workers/w249/checks/kernel/
+      - name: Preserve the original command, exit code, source digests and module logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w249/checks/archive_kernel.py
