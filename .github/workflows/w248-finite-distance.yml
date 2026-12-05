@@ -99,7 +99,7 @@ jobs:
           fi
           if compile_module VerticalCost && compile_module MeetInMiddle; then
             hall_ok=1
-            for name in HallNineBase HallNineInside3 HallNineInside4 HallNineOutside3 HallNineOutside4 HallNine RegisteredHallNine; do
+            for name in HallNineBase HallNineGuard HallNineInside3 HallNineInside4 HallNineOutside3 HallNineOutside4 HallNine RegisteredHallNine; do
               if ! compile_module "$name"; then hall_ok=0; break; fi
             done
             if test "$hall_ok" -eq 0; then result=1; fi
