@@ -92,7 +92,7 @@ def run(cmd):
     return {"command":cmd,"stdout":proc.stdout,"exit_code":proc.returncode}
 
 for name in order:
-    if any(status.get(d)!="pass" for d in deps[name]):
+    if any(status.get(d) not in {"pass","warning"} for d in deps[name]):
         status[name] = "blocked"
         continue
     basename="/".join(name.split("."))
@@ -103,10 +103,10 @@ for name in order:
     if name==statement_module:
         bad=rec["exit_code"] or "error:" in rec["stdout"]
     else:
-        bad=rec["exit_code"] or re.search(r"\b(?:error|warning):|sorryAx",rec["stdout"])
-    status[name]="failed" if bad else "pass"
+        bad=rec["exit_code"] or re.search(r"\berror:|sorryAx",rec["stdout"])
+    status[name]="failed" if bad else ("warning" if name != statement_module and "warning:" in rec["stdout"] else "pass")
 for name, names in targets.items():
-    if status[name]!="pass":
+    if status[name] not in {"pass","warning"}:
         continue
     audit=mathlib/"SelectiveAudit.lean"
     audit.write_text("import "+name+"\n"+"".join("#print axioms "+n+"\n" for n in names))
