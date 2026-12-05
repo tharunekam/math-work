@@ -1,6 +1,5 @@
 """Check generated explicit propagation lemmas using Lean's kernel and archive every diagnostic."""
 from pathlib import Path
-from concurrent.futures import ThreadPoolExecutor
 import hashlib,json,os,subprocess,sys,time
 src=Path(sys.argv[1]).resolve();out=Path(sys.argv[2]).resolve();out.mkdir(parents=True,exist_ok=True)
 lean=os.environ['W250_LEAN'];env={**os.environ,'LEAN_PATH':str(out)+':'+os.environ['W250_CORE']}
@@ -14,7 +13,10 @@ def check(m):
         if old['accepted'] and old['source_sha256']==finger and old['olean_sha256']==sha(obj.read_bytes()):return
     cmd=[lean,'-j1','-M600','-DwarningAsError=true','--json','--root='+str(src),'-o',str(obj),str(f)]
     t=time.monotonic()
-    with log.open('wb') as fp:r=subprocess.run(cmd,env=env,stdout=fp,stderr=subprocess.STDOUT)
+    for attempt in range(3):
+        with log.open('wb') as fp:r=subprocess.run(cmd,env=env,stdout=fp,stderr=subprocess.STDOUT)
+        if r.returncode!=-9:break
+        time.sleep(4*(attempt+1))
     raw=log.read_bytes();msg=[json.loads(l) for l in raw.splitlines() if l.startswith(b'{')]
     errors=[v['data'] for v in msg if v['severity'] in ('error','warning')]
     final=[v['data'] for v in msg if v['data'].startswith("'W250Explicit.unsat'")]
@@ -26,8 +28,8 @@ def check(m):
     if not ok:raise ValueError(m)
 check(names[0])
 base=[m for m in names if m.startswith('W250Input') and m!='W250Inputs']
-with ThreadPoolExecutor(max_workers=2) as ex:list(ex.map(check,base))
+for m in base:check(m)
 for m in names[1+len(base):]:check(m)
 records=[json.loads((out/(m+'.json')).read_text()) for m in names]
-report=dict(accepted=all(x['accepted'] for x in records),lean_version=subprocess.check_output([lean,'--version'],env=env,text=True).strip(),env={k:env[k] for k in ['LD_LIBRARY_PATH','LD_PRELOAD','LEAN_PATH']},source_sha256=manifest['source_sha256'],modules=records,geometric_input_clauses=manifest['geometric_input_clauses'],learned_clauses=manifest['learned_clauses'],hint_references=manifest['used_hint_references'])
+report=dict(accepted=all(x['accepted'] for x in records),lean_version=subprocess.check_output([lean,'--version'],env=env,text=True).strip(),env={k:env[k] for k in ['LD_LIBRARY_PATH','LD_PRELOAD','LEAN_PATH'] if k in env},source_sha256=manifest['source_sha256'],modules=records,geometric_input_clauses=manifest['geometric_input_clauses'],learned_clauses=manifest['learned_clauses'],hint_references=manifest['used_hint_references'])
 (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
