@@ -10,14 +10,14 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 11:02:12 UTC",
+  "as_of": "2026-12-05 11:34:04 UTC",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
     "initial_claim": "63f448948cb88020777d17fcd0c90b124f24dc6d",
-    "expires_at": "2026-12-05T12:06:56Z",
+    "expires_at": "2026-12-05T13:03:32.803215Z",
     "public_desk_others": 0,
-    "registry_snapshot": "62a95fcc51186d484c8ef9ada2609e2d87a3edf6",
+    "registry_snapshot": "86bfec6236e22c70c9e73f2c10abb1dc046cb042",
     "latest_renewal": "175bbd41bade8a8725f4264ef82eb690be62d887"
   },
   "toolchain": {
@@ -56,30 +56,30 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47506532049,
-    "job": 145631960879,
-    "source_commit": "e4569ccdca58942c7808a90c2bde0d43ed34b41d",
-    "artifact": 15928659629,
-    "digest": "sha256:0262df764f5c0e8f14fda659f8cd3ea94873e046510ea59c78a03a938251b448",
+    "run": 47508876544,
+    "job": 145639311077,
+    "source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
+    "artifact": 15930607869,
+    "digest": "sha256:5b0bbdfe9f8d293c536969ae553d12faf092f76ca5231aacc1af4d9cb4c7f74b",
     "passed": false,
-    "verified_modules": 57,
-    "declarations": 205,
-    "total_modules": 62,
+    "verified_modules": 61,
+    "declarations": 228,
+    "total_modules": 64,
     "errors": [
-      "Rule30FixedWestAnchors",
-      "Rule30FrozenCorrection",
-      "Rule30FourErasures",
       "Rule30FactorialScales",
-      "Rule30FirstDiscrepancy"
+      "Rule30FirstDiscrepancy",
+      "Rule30EasternOddScales"
     ],
     "warnings": {
-      "Rule30FrozenCorrection": 1
+      "Rule30FirstDiscrepancy": 9
     },
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47506532049/receipt.json",
-    "receipt_source": "Actions job log, with only per-line GitHub timestamps removed from the printed JSON",
-    "original_zip_replayed": false,
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47508876544/receipt.json",
+    "receipt_source": "Exact original Actions artifact and independently byte-matched job output",
+    "original_zip_replayed": true,
+    "original_zip_bytes": 322328,
+    "independently_matched_source_blobs": 64,
     "root_proved": false,
-    "scope": "The two previously repaired primary diagnostics recurred. Only missing predecessor object files blocked FourErasures, FactorialScales, and FirstDiscrepancy."
+    "scope": "Fixed western anchors, frozen correction, four erasures, and the eastern first-arrival classification compile cleanly. Three later modules required repairs."
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
   "original_lane": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z",
@@ -122,34 +122,45 @@
     "scope": "All four erasures and the finite lag table for arbitrary onset and period."
   },
   "pending_verification": {
-    "source_commit": "6c2dcaf9eec7fbb728f9010fe6804fb076cc093a",
-    "run": 47504509154,
-    "kernel_verified": false,
-    "scope": "Complete W51 stack, fixed anchors and the finite frozen correction table; growth induction and both docstring warnings repaired.",
-    "job": 145625674026
+    "source_changes": [
+      "Rule30FrozenCorrection",
+      "Rule30FirstDiscrepancy",
+      "Rule30FactorialScales",
+      "Rule30EasternOddScales",
+      "Rule30ColumnDeadline",
+      "Rule30EasternCoordinates"
+    ],
+    "previous_run": 47508876544,
+    "previous_job": 145639311077,
+    "previous_source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
+    "coverage": "Every declared module is compiled against the same pinned dependencies. All warnings fail this check.",
+    "root_proved": false
   },
   "previous_compilation": {
-    "run": 47504766154,
-    "job": 145626439568,
-    "source_commit": "310acdba0ee7f658daac49f931841fbe985dc62b",
-    "artifact": 15928840714,
-    "digest": "sha256:0c52df6a0f06a43dfde5a9b1ebd36e959670f76c8eb0e6254dd6f02455232da2",
+    "run": 47506532049,
+    "job": 145631960879,
+    "source_commit": "e4569ccdca58942c7808a90c2bde0d43ed34b41d",
+    "artifact": 15928659629,
+    "digest": "sha256:0262df764f5c0e8f14fda659f8cd3ea94873e046510ea59c78a03a938251b448",
     "passed": false,
     "verified_modules": 57,
     "declarations": 205,
-    "independently_matched_source_blobs": 60,
+    "total_modules": 62,
     "errors": [
       "Rule30FixedWestAnchors",
       "Rule30FrozenCorrection",
-      "Rule30FourErasures"
+      "Rule30FourErasures",
+      "Rule30FactorialScales",
+      "Rule30FirstDiscrepancy"
     ],
     "warnings": {
       "Rule30FrozenCorrection": 1
     },
-    "original_artifact": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47504766154/original.zip",
-    "receipt_member": "receipt.json",
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47506532049/receipt.json",
+    "receipt_source": "Actions job log, with only per-line GitHub timestamps removed from the printed JSON",
+    "original_zip_replayed": false,
     "root_proved": false,
-    "scope": "Both prerequisite diagnostics match the earlier kernel run and were corrected in c8893946349c9133ce85b4752872ab088d8e1515. The dependent FourErasures attempt could not import FrozenCorrection. It emitted no independent mathematical diagnostic."
+    "scope": "The two previously repaired primary diagnostics recurred. Only missing predecessor object files blocked FourErasures, FactorialScales, and FirstDiscrepancy."
   },
   "new_verification_scope": {
     "kernel_verified": false,
@@ -188,18 +199,12 @@
     "claimed_full_solutions": 0
   },
   "staged_candidate": {
-    "module": "Rule30ColumnDeadline",
-    "source": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/Rule30ColumnDeadline.lean",
-    "source_sha256": "bdfb803a7ea7619c105d88f81e2da387a02b264d180f973c8e75293803819f2c",
-    "imports": [
-      "Rule30MirrorFirst"
+    "status": "CANONICAL_RESEARCH_CHECK_PENDING",
+    "module_paths": [
+      "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30ColumnDeadline.lean",
+      "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30EasternCoordinates.lean"
     ],
-    "exports": [
-      "W51.ColumnDeadline.mirrorAge",
-      "W51.ColumnDeadline.firstTime",
-      "W51.ColumnDeadline.exact_first_time"
-    ],
-    "status": "KERNEL_PENDING"
+    "root_proved": false
   },
   "hosted_renewal": {
     "status": "REQUESTED",

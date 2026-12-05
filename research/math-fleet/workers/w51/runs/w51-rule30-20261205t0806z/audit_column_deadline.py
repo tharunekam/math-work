@@ -29,7 +29,7 @@ for p, q in pairs:
         assert ((p in rows[t]) == (q in rows[t])) == (t < first), (p,q,t)
         comparisons += 1
 
-source = Path(__file__).with_name('Rule30ColumnDeadline.lean')
+source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30ColumnDeadline.lean'
 print(json.dumps({'source_sha256': sha256(source.read_bytes()).hexdigest(),
                   'distinct_site_pairs': len(pairs), 'cell_comparisons': comparisons,
                   'signed_interval': [-48,48], 'additional_mirror_radii_through': 512,

@@ -126,7 +126,8 @@ theorem firstMismatch_classifies (i j a b : ℕ) :
   rw [firstMismatch_odd_factor (2^i) a (Nat.two_pow_pos _),
     firstMismatch_odd_factor (2^j) b (Nat.two_pow_pos _)]
   constructor
-  · exact dyadic_strict.injective
+  · intro equal
+    exact dyadic_strict.injective equal
   · rintro rfl
     rfl
 

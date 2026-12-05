@@ -89,7 +89,8 @@ def prepare(run, directory):
                 assert set(exported) == set(x['axioms']), name
             assert x['argv']==['lake','env','lean','--json','-o','.lake/build/lib/lean/'+name+'.olean',name+'.lean']
             allowed = {'Classical.choice','propext','Quot.sound'}
-            assert x['passed'] == (x['exit']==0 and not errors and set(reports)==set(exported)
+            assert x['passed'] == (x['exit']==0 and not errors and (not output.get('require_warning_free') or not warnings)
+                                    and set(reports)==set(exported)
                                     and all(set(xs)<=allowed for xs in reports.values()))
             references[name] = hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
             transcript[name]={'argv':x['argv'],'exit_status':x['exit'],

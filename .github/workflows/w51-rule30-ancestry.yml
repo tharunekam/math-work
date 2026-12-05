@@ -107,7 +107,7 @@ jobs:
           receipt = {'run_id': env['GITHUB_RUN_ID'], 'attempt': env['GITHUB_RUN_ATTEMPT'],
                      'evidence_commit': env['GITHUB_SHA'], 'formal_commit': env['FORMAL_COMMIT'],
                      'mathlib_commit': env['MATHLIB_COMMIT'], 'lean_version': (out/'lean-version.txt').read_text().strip(),
-                     'scope': 'research helper declarations', 'root_proved': False, 'files': {}}
+                     'scope': 'research helper declarations', 'root_proved': False, 'require_warning_free': True, 'files': {}}
           def compile_one(name):
               declarations = files[name]
               folder = new if name in manifest else root / 'evidence' / env['SOURCES']
@@ -139,7 +139,7 @@ jobs:
                   elif message == "'" + decl + "' does not depend on any axioms": ax = []
                   else: continue
                   reports[decl] = ax
-              passed = run.returncode == 0 and not errors and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
+              passed = run.returncode == 0 and not errors and not warnings and set(reports) == set(declarations) and all(set(ax) <= allowed for ax in reports.values())
               result = {'source_sha256':hashlib.sha256(source).hexdigest(), 'argv':command,
                                         'exit':run.returncode,'axioms':reports,'errors':errors,'warnings':warnings,'passed':passed}
               print(name, 'exit', run.returncode, 'passed', passed, flush=True)

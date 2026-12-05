@@ -43,7 +43,7 @@ theorem powers_on_factorial_scales (p : ℕ) (positive : 0 < p) {k n : ℕ}
       show j+(u-i)=u+d by dsimp [d]; omega, show i+(u-i)=u by omega] at h
   have many (t : ℕ) (ht : i ≤ t) (m : ℕ) : 2^(t+m*d) ≡ 2^t [MOD p] := by
     induction m with
-    | zero => simp
+    | zero => simpa only [Nat.zero_mul, Nat.add_zero] using (Nat.ModEq.refl (n := p) (2^t))
     | succ m ih =>
       rw [Nat.succ_mul, ← Nat.add_assoc]
       exact (step _ (by omega)).trans ih
@@ -96,7 +96,7 @@ theorem stable_predecessor (p T b k n : ℕ) (positive : 0 < p) (hb : 0 < b)
 /-- Perpetual changes at a single fixed pair of western observation anchors on
 these scales suffice to settle the center-column problem. -/
 theorem root_of_factorial_changes
-    (changes : ∃ b : ℕ, 0 < b ∧ ∀ k, ∃ n ≥ k,
+    (changes : ∃ b : ℕ, 0 < b ∧ ∀ k : ℕ, ∃ n : ℕ, k ≤ n ∧
       predecessor b n.factorial ≠ predecessor b k.factorial) :
     (type_of% @Rule30.centerColumn_not_eventually_periodic) := by
   obtain ⟨b,hb,never⟩ := changes

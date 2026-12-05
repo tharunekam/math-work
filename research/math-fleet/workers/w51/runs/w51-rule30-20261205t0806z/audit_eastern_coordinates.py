@@ -62,7 +62,7 @@ for d in range(direct_limit+1):
         assert ((coordinates[d] >> k) & 1) == (d in physical[d+age])
         direct += 1
 
-source = Path(__file__).with_name('Rule30EasternCoordinates.lean')
+source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30EasternCoordinates.lean'
 print(json.dumps({
     'source_sha256': sha256(source.read_bytes()).hexdigest(),
     'sample_ages': ages,

@@ -26,20 +26,11 @@ private def front : ℕ → ℕ
   | 0 => 1
   | t + 1 => advance (front t)
 
-private theorem west_zero (t : ℕ) : west 0 t = true := by
-  simpa [west] using W51.Rule30Strip.left_edge t
-
-private theorem west_one (t : ℕ) : west 1 (t+1) = true := by
-  change Rule30.state (t+1) ((1 : ℤ) - ((t+1 : ℕ) : ℤ)) = true
-  rw [show (1 : ℤ) - ((t+1 : ℕ) : ℤ) = -(t : ℤ) by omega,
-    Rule30.state_succ, Rule30.step,
-    W51.Rule30Strip.left_exterior t (-(t : ℤ)-1) (by omega), W51.Rule30Strip.left_edge t]
-  rfl
-
-private theorem west_step (r t : ℕ) : west (r+2) (t+1) =
-    xor (west r t) (west (r+1) t || west (r+2) t) := by
-  have step := W51.WestClockPivots.singleton_follows (0 : ℤ) 0 t r
-  simpa [W51.WestClockPivots.singleton, west, sub_eq_add_neg, add_comm] using step
+private theorem advance_bit (x j : ℕ) (hj : j < 19) :
+    (advance x).testBit j =
+      xor (decide (2 ≤ j) && x.testBit (j-2)) ((decide (1 ≤ j) && x.testBit (j-1)) || x.testBit j) := by
+  simp only [advance, Nat.testBit_mod_two_pow, hj, decide_true, Bool.true_and,
+    Nat.testBit_xor, Nat.testBit_or, Nat.testBit_shiftLeft]
 
 private theorem accurate (t j : ℕ) (hj : j < 19) :
     (front t).testBit j = west j t := by
@@ -47,18 +38,23 @@ private theorem accurate (t j : ℕ) (hj : j < 19) :
   | zero => interval_cases j <;> decide +kernel
   | succ t ih =>
     have edge : (front t).testBit 0 = true := (ih 0 (by decide)).trans (west_zero t)
+    change (advance (front t)).testBit j = west j (t+1)
+    rw [advance_bit _ j hj]
     cases j with
-    | zero => simp [front, advance, edge, west_zero]
+    | zero =>
+      change (false ^^ (false || (front t).testBit 0)) = west 0 (t+1)
+      rw [edge, west_zero]
     | succ j =>
       cases j with
-      | zero => simp [front, advance, edge, west_one]
+      | zero =>
+        change (false ^^ ((front t).testBit 0 || (front t).testBit 1)) = west 1 (t+1)
+        rw [edge, west_one]
       | succ r =>
-        change (advance (front t)).testBit (r+2) = west (r+2) (t+1)
-        rw [west_step]
-        simp [advance, show r+2 < 19 by omega,
-          show 2 ≤ r+2 by omega, show 1 ≤ r+2 by omega,
-          show r+2-1=r+1 by omega, ih r (by omega), ih (r+1) (by omega),
-          ih (r+2) (by omega)]
+        rw [show decide (2 ≤ r+2) = true from decide_eq_true (by omega),
+          show decide (1 ≤ r+2) = true from decide_eq_true (by omega)]
+        change ((front t).testBit r ^^ ((front t).testBit (r+1) || (front t).testBit (r+2))) =
+          west (r+2) (t+1)
+        rw [west_step, ih r (by omega), ih (r+1) (by omega), ih (r+2) (by omega)]
 
 private theorem repeats (s : ℕ) : front (20+s+4) = front (20+s) := by
   induction s with

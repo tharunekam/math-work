@@ -62,17 +62,17 @@ private theorem periodic_drive {x : ℕ → Bool} {f : ℕ → Bool → Bool} {T
     _ = F (x s) := triple _ _
     _ = x t := one.symm.trans (congrArg x end1)
 
-private theorem west_zero (t : ℕ) : west 0 t = true := by
+theorem west_zero (t : ℕ) : west 0 t = true := by
   simpa [west] using W51.Rule30Strip.left_edge t
 
-private theorem west_one (t : ℕ) : west 1 (t+1) = true := by
+theorem west_one (t : ℕ) : west 1 (t+1) = true := by
   change Rule30.state (t+1) ((1 : ℤ) - ((t+1 : ℕ) : ℤ)) = true
   rw [show (1 : ℤ) - ((t+1 : ℕ) : ℤ) = -(t : ℤ) by omega,
     Rule30.state_succ, Rule30.step,
     W51.Rule30Strip.left_exterior t (-(t : ℤ)-1) (by omega), W51.Rule30Strip.left_edge t]
   rfl
 
-private theorem west_step (r t : ℕ) : west (r+2) (t+1) =
+theorem west_step (r t : ℕ) : west (r+2) (t+1) =
     xor (west r t) (west (r+1) t || west (r+2) t) := by
   have step := W51.WestClockPivots.singleton_follows (0 : ℤ) 0 t r
   simpa [W51.WestClockPivots.singleton, west, sub_eq_add_neg, add_comm] using step
