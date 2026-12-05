@@ -260,4 +260,31 @@ theorem cubic_enumeration_translated_window {f : ℕ → ℕ} (hf : StrictMono f
     _ ≤ 4*k^2 + (8*d^3+1)*k^2 := Nat.add_le_add hsq (Nat.div_le_of_le_mul hcap)
     _ = _ := by ring
 
+/-- Arbitrary finite families of uncancelled signed triples, including negative
+outputs, share one exact integer window budget. No common anchor bound is
+needed, so this applies to central-band triples at many different scales. -/
+theorem signed_triples_symmetric_window {A : Set ℕ} (hA : NtupleCondition A 3)
+    (S : Finset (ℕ × ℕ × ℕ)) (H : ℕ)
+    (hS : ∀ t ∈ S, t.1 ∈ A ∧ t.2.1 ∈ A ∧ t.2.2 ∈ A ∧
+      t.1 ≤ t.2.1 ∧ t.2.2 ≠ t.1 ∧ t.2.2 ≠ t.2.1 ∧
+      -(H : ℤ) ≤ (t.1 : ℤ) + t.2.1 - t.2.2 ∧
+      (t.1 : ℤ) + t.2.1 - t.2.2 ≤ (H : ℤ)) :
+    S.card ≤ 2 * H + 1 := by
+  let f (t : ℕ × ℕ × ℕ) : ℤ := (t.1 : ℤ) + t.2.1 - t.2.2
+  calc
+    S.card ≤ (Finset.Icc (-(H : ℤ)) (H : ℤ)).card := by
+      apply Finset.card_le_card_of_injOn f
+      · intro t ht
+        obtain ⟨_, _, _, _, _, _, hl, hu⟩ := hS t ht
+        exact Finset.mem_Icc.mpr ⟨hl, hu⟩
+      · rintro ⟨x,y,z⟩ ht ⟨u,v,w⟩ ht' he
+        obtain ⟨hx, hy, hz, hxy, hzx, hzy, _, _⟩ := hS (x,y,z) ht
+        obtain ⟨hu, hv, hw, huv, _, _, _, _⟩ := hS (u,v,w) ht'
+        obtain ⟨rfl,rfl,rfl⟩ := uncancelled_signed_triple_injective hA hx hy hz hu hv hw
+          hxy huv hzx hzy he
+        rfl
+    _ = 2 * H + 1 := by rw [Int.card_Icc]; omega
+
+#print axioms signed_triples_symmetric_window
+
 end Erdos41
