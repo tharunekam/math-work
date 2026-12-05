@@ -293,6 +293,13 @@ def work_commit(files,title,allowed):
             if e.code not in (409,422):raise
     raise RuntimeError('concurrent updates prevented a fast-forward work checkpoint')
 
+def equivalent_fork(head, base, tree, read=api):
+    need(cb.SHA.fullmatch(head) and cb.SHA.fullmatch(base) and cb.SHA.fullmatch(tree),'invalid fork identity')
+    obj=read(FK,'git/commits/'+head)
+    need(obj['sha']==head and [p['sha'] for p in obj['parents']]==[base] and obj['tree']['sha']==tree,
+         'published fork differs from the registered single-parent source tree')
+    return head
+
 def poll(phase,minutes,package=None):
     deadline=time.monotonic()+minutes*60
     while True:
@@ -304,7 +311,7 @@ def poll(phase,minutes,package=None):
             else:
                 manifest=load_manifest(package)
                 fork=resolve(FK,BRANCH,missing=True)
-                if fork:need(fork==manifest['head'],'published fork differs from the registered handoff')
+                if fork:equivalent_fork(fork,manifest['base'],manifest['tree'])
                 data={'phase':'fork','fork':fork,'wanted':manifest['head']};ready=bool(fork)
             data.update(checked_at=timestamp(),state='ready' if ready else 'waiting',phase=phase)
             cb.dump('watch.json',data);print(json.dumps(data),flush=True)
@@ -338,7 +345,7 @@ def preflight(args):
         repo=Path(tmp)/'upstream';out=Path(tmp)/'ready';new_repo(repo);fetch(repo,base);fetch(repo,idx['checker_base'])
         if before:cb.compare_upstream(base,repo)
         marker,binding,tree,bundle=make_bundle(repo,base,out,m,batch,files,idx,sources)
-        need(not before or before==marker['fork_commit'],'existing fork has unrelated changes')
+        if before:equivalent_fork(before,base,tree)
         pri=site_priority(batch['paths'])
         # A later upstream commit is compatible only when it retains this exact prerequisite and has no competing target.
         current=resolve(UP,'main')
@@ -375,10 +382,11 @@ def preflight(args):
 def authorize(locator):
     manifest=load_manifest(locator);marker=manifest['clean_check_request_template']
     published=resolve(FK,BRANCH,missing=True)
-    need(published==manifest['head']==marker['fork_commit'],'original fork ref has not reached the registered commit')
+    need(published is not None and marker['fork_commit']==manifest['head'],'incomplete registered fork identity')
+    equivalent_fork(published,manifest['base'],manifest['tree'])
+    marker={**marker,'fork_commit':published}
     signed=canonical();need(signed['root_blob']==BLOB,'original canonical prerequisite missing')
-    actual=api(FK,'git/commits/'+published)
-    need([p['sha'] for p in actual['parents']]==[manifest['base']] and actual['tree']['sha']==manifest['tree'],'fork ancestry/tree mismatch')
+
     targets=list(manifest['source_files'])
     delta,_=census(targets,since=manifest['github_open_pr_priority']['started'])
     pri=site_priority(targets)
