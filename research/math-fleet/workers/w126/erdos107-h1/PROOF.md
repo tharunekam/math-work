@@ -20,4 +20,17 @@ The deletion witnesses in `deletions/` assign truth values satisfying all geomet
 
 The large explicit-hint source is a research checkpoint. The immutable static-check and numerical receipts for the two compact candidates are in `receipts/compact-preflight.json`. Consult the relevant official Lean verdict and the upstream proof path for kernel acceptance and landing status.
 
+## Why both chain alternatives and both exclusions matter
+
+The four orientations in `sharpness/orientations.json` encode the 560 increasing triples in lexicographic order, with the first triple at the least significant bit. The standard-library checker in `sharpness/check.py` enumerates all 1,820 four-point packets, all five- and six-element subsets, and all pairs of endpoint-sharing chains. It checks all seven fixed signs for each witness.
+
+| Orientation | Positive five-sets | Negative five-sets | Negative six-sets | Endpoint pairs for (4,4) | Endpoint pairs for (5,3) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Only the (4,4) conclusion holds | 0 | 250 | 0 | 8 | 0 |
+| Only the (5,3) conclusion holds | 0 | 14 | 0 | 0 | 4 |
+| A positive five-set is permitted | 3,114 | 1 | 0 | 0 | 0 |
+| A negative six-set is permitted | 0 | 3,799 | 6,165 | 0 | 0 |
+
+The first two colorings meet every registered hypothesis, so neither disjunct alone follows. The last two colorings satisfy every hypothesis except the indicated exclusion and have neither joined configuration. Each exclusion is therefore necessary. The counts in the last two columns count endpoint pairs that admit a witness. Different chains on the same endpoints contribute once. Run `python3 sharpness/check.py sharpness/orientations.json` from this directory to reproduce all counts and one witness for each nonempty class.
+
 [Registered H1 statement](https://www.lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1) · [Parent reduction](https://github.com/lefttosolve2/open-math-agents/pull/168678)
