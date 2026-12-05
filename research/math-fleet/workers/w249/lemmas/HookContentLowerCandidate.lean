@@ -60,7 +60,7 @@ theorem hcRowEastOfWest {p a : Cell} {xs : List Cell} {i j : ℕ}
         rw [eb] at cols
         change z.2 ≤ j at cols
         omega
-  | later rest c edge ih =>
+  | @later rest c edge ih =>
     cases tr with
     | done => cases edge
     | @step _ b _ edgeAB tail =>
