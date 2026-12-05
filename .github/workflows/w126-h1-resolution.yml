@@ -5,7 +5,8 @@ on:
     branches: [research/math-fleet/w126]
     paths:
       - .github/workflows/w126-h1-resolution.yml
-      - research/math-fleet/workers/w126/erdos107-h1/resolution/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean
+      - research/math-fleet/workers/w126/erdos107-h1/resolution/ResolutionSmoke.lean
+      - research/math-fleet/workers/w126/erdos107-h1/resolution/blocks/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean
 
 permissions:
   contents: read
@@ -38,7 +39,7 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
-            research/math-fleet/workers/w126/erdos107-h1/resolution/proofs
+            research/math-fleet/workers/w126/erdos107-h1/resolution
             research/math-fleet/workers/w126/verification
             research/lefttosolve/oeis-a271648/checker
 
@@ -64,8 +65,8 @@ jobs:
           test -z "$(git -C canonical ls-tree "$CANONICAL" -- "$file")"
           mkdir -p result canonical/proofs
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
-          worker_blob=$(git -C evidence rev-parse "HEAD:$WORKER/erdos107-h1/resolution/$file")
-          cp "evidence/$WORKER/erdos107-h1/resolution/$file" "canonical/$file"
+          worker_blob=$(git -C evidence rev-parse "HEAD:$WORKER/erdos107-h1/resolution/blocks/$file")
+          cp "evidence/$WORKER/erdos107-h1/resolution/blocks/$file" "canonical/$file"
           test "$(git -C canonical hash-object "$file")" = "$worker_blob"
           sha256sum "canonical/$file" > result/proof.sha256
           printf 'lean_num_threads=1\ncanonical=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
@@ -126,7 +127,11 @@ jobs:
             -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -v "$PWD/evidence/$WORKER/erdos107-h1/resolution/ResolutionSmoke.lean:/smoke.lean:ro" \
             -e LEAN_NUM_THREADS=1 -w /repo w126-h1-resolution:local bash -c '
+              (cd "$OMA_FC" && timeout 180 lake env lean --json /smoke.lean) >/out/smoke.stdout 2>/out/smoke.stderr
+              smoke_rc=$?
+              printf "%s\n" "$smoke_rc" >/out/smoke.exit
               cat /sys/fs/cgroup/memory.events > /out/memory-before.txt || :
               /usr/bin/time -v -o /out/resource-usage.txt "$@"
               rc=$?
@@ -134,6 +139,7 @@ jobs:
               cat /sys/fs/cgroup/memory.peak > /out/memory-peak.txt || :
               exit "$rc"
             ' bash "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          for part in exit stdout stderr; do if [[ -f "$out/smoke.$part" ]]; then cp "$out/smoke.$part" "result/smoke.$part"; fi; done
           for measurement in resource-usage memory-before memory-after memory-peak; do
             if [[ -f "$out/$measurement.txt" ]]; then cp "$out/$measurement.txt" "result/$measurement.txt"; fi
           done
@@ -146,6 +152,7 @@ jobs:
             '.verdict == "accepted" and .ok and .errors == [] and .file == $file and .type == "step" and .theorem == "OMA.solution" and .target == $target' \
             result/verdict.json >/dev/null
           cat result/verdict.json
+          test "$(cat result/smoke.exit)" = 0
 
       - name: Require a complete warning-free Lean diagnostic log
         shell: bash
@@ -230,6 +237,7 @@ jobs:
           required = {"SHA256SUMS", "cache.log", "checker.exit", "checker.stderr", "checker.stdout",
                       "command.txt", "lean-version.txt", "lint.exit", "lint.json", "lint.stderr",
                       "resource-usage.txt", "memory-before.txt", "memory-after.txt", "memory-peak.txt",
+                      "smoke.exit", "smoke.stdout", "smoke.stderr",
                       "proof.sha256", "revisions.txt", "verdict.json"}
           if {p.name for p in root.iterdir()} != required or any(
               not p.is_file() or p.is_symlink() for p in root.iterdir()
