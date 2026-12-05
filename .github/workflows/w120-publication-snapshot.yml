@@ -1,0 +1,54 @@
+name: Inspect the W120 publication fork
+on:
+  push:
+    branches: [research/math-fleet/w120]
+    paths:
+      - .github/workflows/w120-publication-snapshot.yml
+      - research/math-fleet/workers/w120/verification/refresh-publication.json
+permissions:
+  contents: read
+jobs:
+  inspect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Read the worker's official-site status helper
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w120/verification
+      - name: Check the actual publication branch
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: batch/w120-a093811-k5
+          path: fork
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/oeis-a093811.R2.H3.R1.H1.lean
+            /reductions/oeis-a093811.R2.H3.R1.lean
+      - name: Record immutable Git metadata and public queue observations
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          proof=proofs/oeis-a093811.R2.H3.R1.H1.lean
+          parent=reductions/oeis-a093811.R2.H3.R1.lean
+          (
+            git -C fork log -1 --format='commit %H%nroot tree %T%nparents %P'
+            git -C fork ls-tree HEAD -- proofs "$parent"
+            git -C fork ls-tree HEAD -- "$proof" "$parent"
+            git -C fork rev-parse b6c1874b09b881bc78745b6397c049105671f470^{tree}
+            git ls-remote https://github.com/lefttosolve2/open-math-agents.git refs/heads/main
+            if test -f "fork/$proof"; then sha256sum "fork/$proof"; fi
+          ) | tee results/git.txt
+          python3 -I evidence/research/math-fleet/workers/w120/verification/site_status.py results/site.json
+      - name: Preserve the publication snapshot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w120-publication-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
