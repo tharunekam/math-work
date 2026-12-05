@@ -353,8 +353,12 @@ private theorem every_at (n : Nat) (p : Nat → Bool) :
     · simpa only [he] using hlast
     · exact ih hprev i (by omega)
 
-theorem denominator_pos (slot : Nat) : 0 < denominator slot := by
-  rcases slot with _ | (_ | (_ | (_ | q))) <;> decide
+theorem denominator_pos : (slot : Nat) → Nat.lt 0 (denominator slot)
+  | 0 => Nat.zero_lt_succ 0
+  | 1 => Nat.zero_lt_succ 37
+  | 2 => Nat.zero_lt_succ 27
+  | 3 => Nat.zero_lt_succ 17
+  | .succ (.succ (.succ (.succ _))) => Nat.zero_lt_succ 0
 
 theorem units_pos (slot : Nat) : 0 < units slot :=
   Nat.mul_pos (by decide : 0 < 130) (denominator_pos slot)
