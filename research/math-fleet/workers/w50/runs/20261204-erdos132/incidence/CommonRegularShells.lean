@@ -99,10 +99,10 @@ theorem signatures_card {P Q : Finset ℝ} {U : Finset ℂ}
 theorem generic_cross_card {P Q : Finset ℝ} {U : Finset ℂ}
     (posP : ∀ r∈P,0<r) (posQ : ∀ s∈Q,0<s)
     (one : 1∈U) (unit : ∀ u∈U,‖u‖=1) (quot : ∀ u∈U,∀ v∈U,v*conj u∈U)
-    {phase : ℂ} (hphase : ‖phase‖=1) (generic : phase∉exceptional (shells P U) (shells Q U)) :
+    {phase : ℂ} (hphase : ‖phase‖=1) (generic : phase∉exceptional (signatures (shells P U) (shells Q U))) :
     (cross (shells P U) (shells Q U) phase).card =
       (P.card*Q.card-(P∩Q).card.choose 2)*U.card :=
-  (exact_card hphase generic).trans (signatures_card posP posQ one unit quot)
+  (exact_card (shells P U) (shells Q U) hphase generic).trans (signatures_card posP posQ one unit quot)
 
 end Erdos132.CommonRegularShells
 
