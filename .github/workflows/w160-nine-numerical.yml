@@ -1,0 +1,55 @@
+name: Certify the weighted nine-vertex Vega support
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - .github/workflows/w160-nine-numerical.yml
+      - research/math-fleet/workers/w160/vega16/nine/exact_faces.js
+      - research/math-fleet/workers/w160/vega16/nine/portable_mixtures.py
+      - research/math-fleet/workers/w160/vega16/nine/replay_mixtures.py
+permissions:
+  contents: read
+concurrency:
+  group: w160-nine-interpolation-data
+  cancel-in-progress: true
+jobs:
+  certificates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      PACKET: research/math-fleet/workers/w160/vega16/nine
+      W160_RESULT: nine-result
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+    steps:
+      - name: Read the attributed research source at the job commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w160/vega16/nine
+      - name: Install the pinned search environment
+        run: |
+          set -euo pipefail
+          python3 -m venv shape-env
+          shape-env/bin/python -m pip install 'numpy==2.3.5' 'scipy==1.17.0' 'sympy==1.14.0'
+      - name: Reconstruct the exact polytope and all 178 simplices
+        run: |
+          set -euo pipefail
+          mkdir nine-result
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s\n' "$GITHUB_SHA" >nine-result/commit.txt
+          sha256sum "$PACKET"/exact_faces.js "$PACKET"/portable_mixtures.py "$PACKET"/replay_mixtures.py >nine-result/sources.sha256
+          node "$PACKET/exact_faces.js" >nine-result/face-certificate.json
+      - name: Discover and check each rational policy collection
+        run: shape-env/bin/python "$PACKET/portable_mixtures.py"
+      - name: Replay all quadratic coefficients from the emitted packet
+        if: always()
+        run: python3 "$PACKET/replay_mixtures.py"
+      - name: Retain all certified and incomplete cells with the independent receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w160-nine-rational-certificates
+          path: nine-result/
+          if-no-files-found: error
+          retention-days: 30
