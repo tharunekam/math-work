@@ -1,45 +1,31 @@
-import Std.Tactic
+import Init
 
 namespace FourStrip
 
-def bit (b : Bool) : Nat := if b then 1 else 0
 def white (b : Bool) : Nat := if b then 0 else 1
-def pack (a b c d e f g h : Bool) : Nat :=
-  bit a + 2 * (bit b + 2 * (bit c + 2 * (bit d + 2 * (bit e + 2 * (bit f + 2 * (bit g + 2 * bit h))))))
-def phi (i : Nat) : Nat :=
-  (#[
-    0, 0, 7, 7, 6, 6, 13, 13, 8, 8, 15, 15, 9, 9, 13, 13,
-    2, 2, 9, 9, 5, 5, 12, 12, 11, 11, 13, 13, 13, 13, 11, 11,
-    0, 0, 7, 7, 7, 7, 14, 14, 9, 9, 15, 15, 15, 15, 12, 12,
-    8, 8, 10, 10, 8, 8, 15, 15, 11, 11, 12, 12, 12, 12, 15, 15,
-    0, 0, 7, 7, 8, 8, 15, 15, 8, 8, 15, 15, 15, 15, 14, 14,
-    8, 8, 15, 15, 8, 8, 15, 15, 15, 15, 12, 12, 12, 12, 15, 15,
-    1, 1, 8, 8, 10, 10, 15, 15, 11, 11, 15, 15, 11, 11, 12, 12,
-    3, 3, 10, 10, 5, 5, 12, 12, 10, 10, 15, 15, 10, 10, 11, 11,
-    0, 0, 7, 7, 6, 6, 13, 13, 8, 8, 15, 15, 9, 9, 13, 13,
-    2, 2, 9, 9, 5, 5, 12, 12, 11, 11, 13, 13, 13, 13, 11, 11,
-    0, 0, 7, 7, 7, 7, 14, 14, 9, 9, 15, 15, 15, 15, 12, 12,
-    8, 8, 10, 10, 8, 8, 15, 15, 10, 10, 12, 12, 10, 10, 15, 15,
-    4, 4, 10, 10, 8, 8, 15, 15, 8, 8, 15, 15, 9, 9, 14, 14,
-    2, 2, 9, 9, 5, 5, 12, 12, 11, 11, 15, 15, 13, 13, 11, 11,
-    0, 0, 7, 7, 9, 9, 15, 15, 9, 9, 15, 15, 11, 11, 12, 12,
-    3, 3, 10, 10, 8, 8, 15, 15, 10, 10, 12, 12, 10, 10, 11, 11
-  ] : Array Nat).getD i 0
+
+/-- The seven rightward context bits. The potential does not use the leftmost target bit. -/
+def phi (b c d e f g h : Bool) : Nat :=
+  (if c then (if d then (if e then (if f then (if g then (if b then 11 else 10) else (if h then (if b then 15 else 10) else (if b then 15 else 12))) else (if g then (if h then (if b then 11 else 13) else (if b then 15 else 12)) else (if b then 11 else 13))) else (if f then (if g then (if b then 12 else 11) else (if b then 12 else 15)) else (if g then (if h then (if b then 14 else 9) else (if b then 14 else 15)) else (if b then 13 else 9)))) else (if e then (if f then (if g then (if h then (if b then 15 else 8) else (if b then 12 else 5)) else (if b then 15 else 8)) else (if g then (if h then (if b then 12 else 5) else (if b then 15 else 8)) else (if b then 12 else 5))) else (if f then (if g then (if h then (if b then 15 else 9) else (if b then 15 else 10)) else (if b then 14 else 7)) else (if g then (if b then 15 else 8) else (if b then 13 else 6))))) else (if d then (if e then (if f then (if g then (if h then (if b then 12 else 10) else (if b then 15 else 10)) else (if h then (if b then 12 else 10) else (if b then 12 else 11))) else (if g then (if h then (if b then 15 else 11) else (if b then 12 else 15)) else (if b then 13 else 11))) else (if f then (if g then (if h then (if b then 15 else 9) else (if b then 15 else 11)) else (if b then 15 else 9)) else (if b then 15 else 8))) else (if e then (if f then (if g then (if b then 10 else 3) else (if b then 10 else 8)) else (if g then (if h then (if b then 9 else 2) else (if b then 15 else 8)) else (if b then 9 else 2))) else (if f then (if g then (if h then (if b then 7 else 0) else (if b then 8 else 1)) else (if b then 7 else 0)) else (if g then (if h then (if b then 10 else 4) else (if b then 7 else 0)) else (if b then 7 else 0))))))
 
 def rule (a b c : Bool) : Bool := xor a (b || c)
 def mass (a b c d : Bool) : Nat := white a + white b + white c + white d
 
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 4000000 in
-theorem certificate : ∀ l a b c d e f g h r : Bool,
-    phi (pack (rule l a b) (rule a b c) (rule b c d) (rule c d e)
-      (rule d e f) (rule e f g) (rule f g h) (rule g h r)) + 11 ≤
-      phi (pack a b c d e f g h) + 7 * mass a b c d := by decide
+theorem certificate : ∀ a b c d e f g h r : Bool,
+    phi (rule a b c) (rule b c d) (rule c d e) (rule d e f)
+      (rule e f g) (rule f g h) (rule g h r) + 11 ≤
+      phi b c d e f g h + 7 * mass a b c d := by
+  intro a b c
+  cases a <;> cases b <;> cases c <;> decide
 
-theorem bounded : ∀ a b c d e f g h : Bool, phi (pack a b c d e f g h) ≤ 15 := by decide
+theorem bounded : ∀ b c d e f g h : Bool, phi b c d e f g h ≤ 15 := by
+  intro b c
+  cases b <;> cases c <;> decide
 
 def window (f : Int → Bool) (i : Int) : Nat :=
-  phi (pack (f i) (f (i+1)) (f (i+2)) (f (i+3)) (f (i+4)) (f (i+5)) (f (i+6)) (f (i+7)))
+  phi (f (i+1)) (f (i+2)) (f (i+3)) (f (i+4)) (f (i+5)) (f (i+6)) (f (i+7))
 
 def stripe (f : Int → Bool) (i : Int) := mass (f i) (f (i+1)) (f (i+2)) (f (i+3))
 
@@ -65,7 +51,7 @@ theorem window_step (x : Nat → Int → Bool)
     show (i+6)+1 = i+7 by omega,
     show (i+7)-1 = i+6 by omega,
     show (i+7)+1 = i+8 by omega]
-  exact certificate _ _ _ _ _ _ _ _ _ _
+  exact certificate _ _ _ _ _ _ _ _ _
 
 theorem cumulative (x : Nat → Int → Bool)
     (update : ∀ t j, x (t+1) j = rule (x t (j-1)) (x t j) (x t (j+1)))
@@ -84,7 +70,7 @@ theorem four_column_lower_bound (x : Nat → Int → Bool)
     (update : ∀ t j, x (t+1) j = rule (x t (j-1)) (x t j) (x t (j+1)))
     (n : Nat) (i : Int) : 11*n ≤ 7 * whiteCount x i n + 15 := by
   have step := cumulative x update n i
-  have cap : window (x 0) i ≤ 15 := bounded _ _ _ _ _ _ _ _
+  have cap : window (x 0) i ≤ 15 := bounded _ _ _ _ _ _ _
   omega
 
 end FourStrip
