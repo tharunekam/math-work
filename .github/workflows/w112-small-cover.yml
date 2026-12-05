@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w112-small-cover.yml
       - research/math-fleet/workers/w112/PrivateCover.lean
+      - research/math-fleet/workers/w112/gen2/SharedCoface.lean
       - research/math-fleet/workers/w112/gen2/SmallCover.lean
       - research/math-fleet/workers/w112/gen2/OrderedCover.lean
       - research/math-fleet/workers/w112/gen2/LocalCover.lean
@@ -100,14 +101,15 @@ jobs:
           dependencies={
             "SignedColumnBasis":[],"RelativeChains":[],"OddCofaceCount":[],"ExteriorCut":[],
             "MinimalPresentation":["RelativeChains"],"CoverChains":["RelativeChains"],
-            "CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],
+            "SharedCoface":["CoverChains"],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],
             "CoverProjection":["SignedColumnBasis","CoverChains"],"CoverAssembly":["CoverProjection","SelectFacets"],
             "CommonApex":["CoverProjection","SelectFacets"],"RidgeTransport":["RelativeChains","ExteriorCut"],
             "PrivateCover":["CoverAssembly","OddCofaceCount"],"OrderedCover":["CoverAssembly","RidgeTransport"],
             "SmallCover":["RidgeTransport","PrivateCover"],"LocalCover":["OrderedCover","OddCofaceCount"],
             "CentralCover":["OrderedCover"],"CoverBound":["SmallCover","CentralCover","CommonApex","MinimalPresentation"]}
-          under_gen2={"ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
+          under_gen2={"SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
           exports={
+            "SharedCoface":["shared_old_ambiguity","relative_coordinate_unique","actual_shared_section"],
             "MinimalPresentation":["central_presentation"],"ExteriorCut":["cut_bound","joined_of_small","tight_cut","private_vertex_of_not_joined"],
             "CoverProjection":["eval_projected","choose_avoiding_columns"],"CoverAssembly":["extend_of_cover_sections"],
             "CommonApex":["extend_of_common_apex","registered_extension_of_common_apex"],
@@ -186,7 +188,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          modules={"canonical","SignedColumnBasis","RelativeChains","OddCofaceCount","ExteriorCut","MinimalPresentation","CoverChains",
+          modules={"canonical","SharedCoface","SignedColumnBasis","RelativeChains","OddCofaceCount","ExteriorCut","MinimalPresentation","CoverChains",
               "CompletionBasis","SelectFacets","CoverProjection","CoverAssembly","CommonApex","RidgeTransport","PrivateCover",
               "OrderedCover","SmallCover","LocalCover","CentralCover","CoverBound"}
           allowed={"receipt.json","lean-version.txt","cache.log"} | {m+a+"."+c+".log" for m in modules for a in ["","-axioms"] for c in ["stdout","stderr"]}
