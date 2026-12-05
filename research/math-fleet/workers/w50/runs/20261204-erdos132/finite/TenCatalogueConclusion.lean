@@ -1,4 +1,4 @@
-import TenDeletionGeometry
+import TenDeletionSpectrum
 import NineCatalogueConclusion
 
 namespace Erdos132.TenCatalogueConclusion
@@ -17,12 +17,8 @@ theorem classification (roots : ProfileGeometry.RootCoverage) (join : ProfileGeo
 
 /-- The nine-site classification forces five distinct Euclidean distances on ten sites. -/
 theorem five_distances (classify : TenDeletionGeometry.NineClassification)
-    (A : Finset Plane) (size : A.card = 10) : 5 ≤ (NineTenReduction.spectrum A).card := by
-  by_contra! few
-  obtain ⟨p, x, d, inject, edge, _⟩ :=
-    PaletteEncoding.exists_encoding A size (by decide : 0 < 4) (by omega : (NineTenReduction.spectrum A).card ≤ 4)
-  exact TenDeletionGeometry.no_realization classify d
-    ⟨fun i => (p i).val, x, Subtype.val_injective.comp p.injective, inject, edge⟩
+    (A : Finset Plane) (size : A.card = 10) : 5 ≤ (NineTenReduction.spectrum A).card :=
+  TenDeletionSpectrum.five_distances classify A size
 
 /-- At least two Euclidean distances are rare on ten sites, subject to the same
 root coverage, nine-site join coverage, and exclusion hypotheses as the nine-site theorem. -/
