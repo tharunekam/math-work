@@ -30,6 +30,8 @@ Here 1−∏(1−x)≤Σx for x∈[0,1], and the terminal sum is bounded by the 
 
 The last comparison holds already at X=4, with the difference increasing thereafter. Combining X<2^u<4X with X=2^(2s) determines **u=2s+1**. Thus an uncharged part at d=qʲ forces the **specific** Mersenne prime 2^(2q^(j−1)+1)−1 to divide n and belong to that part. In particular 2q^(j−1)+1 must itself be prime.
 
+The canonical predecessor reduction contains the global simple-prime path estimate `path_bound` and the Mersenne estimate `mersenne_bound` in `reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean`. Applying the estimates inside one cyclotomic part with its exact rational product singles out the integer exponent above.
+
 ## Counting all prime factors of the binary half-exponent
 
 When j≥2 and s≡1 (mod 3), the proposed exponent 2s+1 is a multiple of three larger than three. Hence T_d≥1. For q≡1 (mod 3), every j≥2 has this property. For q≡2 (mod 3), it holds whenever j−1 is even. At j=1, every uncharged prime-base part would contain the same terminal 7. Since the parts are disjoint, at most one such singleton index can be uncharged. When 3∣m, S₃={13,7} is that uncharged part and v₃(m)=1.

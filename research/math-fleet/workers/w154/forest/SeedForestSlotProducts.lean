@@ -169,11 +169,19 @@ theorem component_factors (P : Finset ℕ) (a e : ℕ) (primes : ∀ p ∈ P, Na
       cases b with
       | false => exact (seeds_53_clear a e ha).1
       | true => exact (seeds_53_clear a e ha).2
-    simpa only [Nat.factorization_eq_zero_of_not_dvd h2, Nat.factorization_eq_zero_of_not_dvd h53,
-      pow_zero, one_mul, restrict_fiber P supplier c colors (Sum.inl b), slotColor, parent] using h
+    simp only [Nat.factorization_eq_zero_of_not_dvd h2, Nat.factorization_eq_zero_of_not_dvd h53,
+      pow_zero, one_mul] at h
+    refine h.trans (Finset.prod_congr ?_ (fun _ _ => rfl))
+    ext q
+    have fiber := Finset.ext_iff.mp (restrict_fiber P supplier c colors (Sum.inl b)) q
+    simpa only [Finset.mem_filter, slotColor, parent] using fiber
   · intro p hp
     have hs : Sum.inr p ∈ slots P := by simp [slots, Finset.mem_image, hp]
     have h := slot_factorization P a e primes awayTwo away53 balance supplier spec hs
-    simpa only [value, restrict_fiber P supplier c colors (Sum.inr p), slotColor, parent] using h
+    refine h.trans (congrArg (fun x : ℕ => 2^(p+1).factorization 2 * 53^(p+1).factorization 53 * x)
+      (Finset.prod_congr ?_ (fun _ _ => rfl)))
+    ext q
+    have fiber := Finset.ext_iff.mp (restrict_fiber P supplier c colors (Sum.inr p)) q
+    simpa only [Finset.mem_filter, slotColor, parent] using fiber
 
 end SeedForestSlotProducts

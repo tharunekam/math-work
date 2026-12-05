@@ -64,7 +64,7 @@ private theorem mass_mono {S T : Finset ℕ} (hsub : S ⊆ T) (hpos : ∀ p ∈ 
     exact weight_one (hpos p hp)
 
 private theorem cost_mono {S T : Finset ℕ} (hsub : S ⊆ T) : cost S ≤ cost T :=
-  Finset.sum_le_sum_of_subset_of_nonneg hsub (fun p _ _ => Nat.zero_le _)
+  Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _ => Nat.zero_le _)
 
 private theorem integer_scale {x k : ℕ}
     (hlo : 1 < (x : ℚ) / ((2^k : ℕ) : ℚ)) (hhi : (x : ℚ) / ((2^k : ℕ) : ℚ) < 2) :

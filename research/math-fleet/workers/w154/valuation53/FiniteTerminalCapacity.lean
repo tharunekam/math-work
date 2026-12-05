@@ -37,7 +37,7 @@ theorem telescope {α : Type*} [DecidableEq α] (S T : Finset α) (sub : T ⊆ S
   have lost : ∑ p ∈ S \ I, potential p ≤ T.card*K := by
     calc ∑ p ∈ S \ I, potential p ≤ ∑ _p ∈ S \ I, K :=
       Finset.sum_le_sum fun p hp => cap p (Finset.mem_sdiff.mp hp).1
-      _ = T.card*K := by simp [count, nsmul_eq_mul]
+      _ = T.card*K := by simp [count]
   have wp : (∑ p ∈ U, weight p) + ∑ p ∈ T, weight p = ∑ p ∈ S, weight p :=
     Finset.sum_sdiff sub
   have pot : (∑ p ∈ U, potential p) + ∑ p ∈ T, potential p = ∑ p ∈ S, potential p :=
@@ -52,7 +52,7 @@ theorem telescope {α : Type*} [DecidableEq α] (S T : Finset α) (sub : T ⊆ S
            intro t ht
            have bound := cap t (sub ht)
            omega
-         _ = _ := by simp [Finset.sum_add_distrib, nsmul_eq_mul]
+         _ = _ := by simp [Finset.sum_add_distrib]
   omega
 
 /-- A multiplicative drop supplies an additive drop for the floor logarithm. -/

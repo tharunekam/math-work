@@ -67,7 +67,7 @@ private theorem product_exp (S : Finset ℕ) (f : ℕ → ℕ) (x y : ℕ) (hx :
 2-adic exponent. The remaining budget is exactly the sum of the simple slots. -/
 theorem internal_two_total (P : Finset ℕ) (a e : ℕ) (ha : 0 < a)
     (primes : ∀ p ∈ P, Nat.Prime p) (away : ∀ p ∈ P, p ≠ 2)
-    (bal : (2^a+1)*(53^e+1)*(∏ p ∈ P, p+1) = 2^(a+1)*53^e*∏ p ∈ P, p) :
+    (bal : (2^a+1)*(53^e+1)*(∏ p ∈ P, (p+1)) = 2^(a+1)*53^e*∏ p ∈ P, p) :
     (∑ p ∈ P, (p+1).factorization 2) = a := by
   have clearU : ¬ 2 ∣ 2^a+1 := by
     intro d
@@ -126,9 +126,11 @@ theorem of_unitary {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n)
   have core : ({3,5,7,13,127,211,421} : Finset ℕ) ⊆ simplePrimes n := by
     intro p hp
     apply (mem_simple hn.2.ne').mpr
-    refine ⟨?_,core_dvd p hp,?_,?_⟩ <;>
-      simp only [Finset.mem_insert, Finset.mem_singleton] at hp <;>
-      rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> decide
+    have good : ∀ q ∈ ([3,5,7,13,127,211,421] : List ℕ), Nat.Prime q ∧ q ≠ 2 ∧ q ≠ 53 := by decide
+    have hm : p ∈ ([3,5,7,13,127,211,421] : List ℕ) := by
+      simpa only [List.mem_cons, List.not_mem_nil, or_false, Finset.mem_insert, Finset.mem_singleton] using hp
+    obtain ⟨pr, nt, nz⟩ := good p hm
+    exact ⟨pr, core_dvd p hp, nt, nz⟩
   have b := balance hn hr
   obtain ⟨noU,noV⟩ := SeedForestAllocation.seeds_53_clear _ (n.factorization 53) ha13
   exact ⟨hn.2, aPos, h53p.factorization_pos_of_dvd hn.2.ne' h53, prime, ht, hz, one, core,

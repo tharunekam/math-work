@@ -16,7 +16,7 @@ private theorem prime_50266033 : Nat.Prime 50266033 :=
 private theorem prime_201064133 : Nat.Prime 201064133 :=
   Repeated53Levels.prime_of_lucas 201064133 2 7 [(2,2), (50266033,1)]
     (by norm_num) (by norm_num) (by decide +kernel)
-    (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, prime_50266033⟩)
+    (by simp only [List.forall_mem_cons]; exact ⟨by norm_num, prime_50266033, by simp⟩)
     (by decide +kernel) (by decide +kernel)
 
 private theorem successor {n p x : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (hp : p.Prime)
