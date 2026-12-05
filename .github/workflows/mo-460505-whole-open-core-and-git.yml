@@ -1,0 +1,53 @@
+name: Verify MO460505 against every core-listed open PR head and base
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/mo-460505-whole-open-core-and-git.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+jobs:
+  roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 112
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/audits/20261205T0530Z-mo-460505/list_whole_open_repo.py
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/audits/20261205T0530Z-mo-460505/list_whole_open_repo.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-core-open-PR-roster
+          path: all-open-core-*.json
+  source:
+    needs: roster
+    runs-on: ubuntu-latest
+    timeout-minutes: 68
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/audits/20261205T0530Z-mo-460505/scan_whole_open_source_for_mo.py
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: canonical-core-open-PR-roster
+          path: roster
+      - env:
+          SHARD: ${{ matrix.shard }}
+        run: python3 research/math-fleet/audits/20261205T0530Z-mo-460505/scan_whole_open_source_for_mo.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: mo-individual-source-shard-${{ matrix.shard }}
+          path: |
+            mo-whole-open-*.json
+            mo-summary-*.json
