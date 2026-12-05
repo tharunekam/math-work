@@ -29,7 +29,13 @@ for source,rel in items:
     check=subprocess.run(command,cwd=src,env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
     log=check.stdout
     (result/(path.stem+".log")).write_text(log)
-    passed=check.returncode==0 and not any(x in log for x in ["sorryAx","warning:","error:"])
+    # The registered input intentionally contains its open theorem. No new proof
+    # may use that theorem; our exported declaration audits enforce this.
+    lines=log.splitlines()
+    warnings=[line for line in lines if "warning:" in line]
+    if rel=="OMAStatements/S_oeis_a401119.lean":
+        warnings=[line for line in warnings if "declaration uses 'sorry'" not in line]
+    passed=check.returncode==0 and "sorryAx" not in log and "error:" not in log and not warnings
     if rel in ("PackedWitness.lean","FiniteGold.lean","BaseEleven.lean"):
         audits=[x for x in log.splitlines() if "depends on axioms:" in x or "does not depend on any axioms" in x]
         passed=passed and len(audits)=={"PackedWitness.lean":1,"FiniteGold.lean":3,"BaseEleven.lean":2}[rel]
