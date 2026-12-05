@@ -1,0 +1,141 @@
+name: Official Lean checks for the eight H4 sign cases
+on:
+  push:
+    branches: [research/math-fleet/w129]
+    paths:
+      - '.github/workflows/w129-sign-cases.yml'
+      - 'research/math-fleet/workers/w129/split/ready/**'
+permissions:
+  contents: read
+concurrency:
+  group: w129-h4-sign-cases
+  cancel-in-progress: true
+jobs:
+  verify:
+    name: Check group ${{ matrix.group }}
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3, 4]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4
+      CANONICAL: 29235e86dcf6e605322549728cd4d97359153c25
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      GROUP: ${{ matrix.group }}
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w129/split/ready
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain the canonical checker, catalogue and H4 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the complete proof assembly and select this group's files
+        run: |
+          set -euo pipefail
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p result canonical/proofs
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          python3 - <<'PYTHON'
+          import hashlib, json, os, pathlib, shutil
+          packet=pathlib.Path("evidence/research/math-fleet/workers/w129/split/ready")
+          root=pathlib.Path("canonical")
+          record=json.loads((packet/"manifest.json").read_text())
+          assert record["canonical_base"]==os.environ["CANONICAL"]
+          assert len(record["reductions"])==3 and len(record["proofs"])==8
+          for row in record["reductions"]+record["proofs"]:
+              path=pathlib.Path(row["path"])
+              assert len(path.parts)==2 and path.parts[0] in {"proofs","reductions"}
+              data=(packet/path).read_bytes()
+              assert len(data)==row["bytes"]<=524288
+              assert hashlib.sha256(data).hexdigest()==row["sha256"]
+              if (root/path).exists(): raise RuntimeError("canonical file already present: "+str(path))
+              shutil.copyfile(packet/path,root/path)
+          group=int(os.environ["GROUP"])
+          chosen=record["reductions"] if group==0 else record["proofs"][2*(group-1):2*group]
+          pathlib.Path("result/selected").write_text("".join(row["path"]+"\n" for row in chosen))
+          PYTHON
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w129-rootfs"
+          out="$RUNNER_TEMP/w129-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w129-lts-rootfs:local >/dev/null
+          failures=0
+          while IFS= read -r file; do
+            tag=$(basename "$file" .lean)
+            dest="result/$tag"
+            mkdir -p "$dest" "$out/$tag"
+            printf '%s\n' "bash /repo/tools/check.sh $file /out/verdict.json" > "$dest/command.txt"
+            sha256sum "canonical/$file" > "$dest/source.sha256"
+            rc=0
+            timeout -k 20 3300 docker run --rm --network none --read-only --cap-drop ALL \
+              --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+              --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+              -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+              -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+              -v "$PWD/formal:$PWD/formal:rw" -v "$out/$tag:/out:rw" \
+              -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+              -w /repo w129-lts-rootfs:local bash /repo/tools/check.sh "$file" /out/verdict.json \
+              > "$dest/checker.log" 2>&1 || rc=$?
+            cat "$dest/checker.log"
+            printf '%s\n' "$rc" > "$dest/checker.exit"
+            cp -a "$out/$tag/." "$dest/"
+            if test "$rc" = 0 && jq -e '.ok and .verdict == "accepted"' "$dest/verdict.json"; then
+              echo "Accepted $file"
+            else
+              echo "::error::Upstream checker failed for $file"
+              failures=1
+            fi
+          done <result/selected
+          test "$failures" = 0
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w129-sign-cases-${{ matrix.group }}-${{ github.sha }}
+          path: result/
+          retention-days: 30
