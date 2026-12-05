@@ -1,0 +1,1 @@
+The 164 per-chart JSON certificates are stored in charts.tar.gz. Extract the archive in this directory, then run sha256sum -c SHA256SUMS. Its SHA-256 is 8448694f5164f1cb675049bf5b66bcb482600a6957087fdf71d44bf991795d0f. The original manifest and both independent verification programs accompany it.
