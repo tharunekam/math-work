@@ -178,7 +178,7 @@ theorem quadratic_bias_square (q : Cube n → Bool) (hq : Quadratic q)
       Finset.sum_congr rfl (fun h _ => derivative_sum q hq hbiased h)
     _ = ∑ _h ∈ stabilizers q, (Fintype.card (Cube n) : ℤ) := by
       simp only [stabilizers, Finset.sum_filter]
-    _ = _ := by simp [nsmul_eq_mul, mul_comm]
+    _ = _ := by simp [mul_comm]
 
 private theorem mem_stabilizers (q : Cube n → Bool) (h : Cube n) :
     h ∈ stabilizers q ↔ Stabilizes q h := by

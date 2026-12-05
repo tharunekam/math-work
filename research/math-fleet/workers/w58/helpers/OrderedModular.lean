@@ -58,7 +58,7 @@ theorem realizes_residue (n : ℕ) (hn : q - 1 ≤ n) (a : ZMod q) :
     rw [Finset.mem_range] at ht ⊢
     omega
   refine ⟨⟨Finset.range a.val, hsub⟩, ?_⟩
-  simpa [residue] using ZMod.natCast_zmod_val a
+  simp [residue]
 
 /-- Binary blocks of lengths `left`, `middle`, `right` surround two axes.
 If their consecutive slice sizes are both overfull at the same total
