@@ -94,8 +94,10 @@ theorem npsUndoPath_bands (M : ℤ) :
       have hs : -1 ≤ δ ∧ δ ≤ 1 := by unfold δ; split <;> decide
       have rec := npsUndoPath_bands M (b :: tail) (swapEntries b c rank) next (D + 1)
         (swapEntries_injective b c inj) (inverseEdge_bands b c rank fine hs h)
-      refine ⟨rec.1, fun i => inBand_mono (rec.2 i) ?_⟩
-      simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
-      omega
+      have radius : D + ((c :: b :: tail).length : ℤ) = (D+1) + ((b :: tail).length : ℤ) := by
+        simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
+        omega
+      rw [radius]
+      exact rec
 
 end TableauFleet

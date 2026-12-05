@@ -69,7 +69,11 @@ theorem npsForwardWalk_bands (s : Finset Cell) (fuel : ℕ) (c : Cell)
       ring
     cases hc : npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
     | stop =>
-      simp only [hcForwardWalk,npsForwardWalk,cEq,hc]
+      have fineStop : hcForwardWalk s (fuel+1) fine c = (fine,c) := by
+        simp only [hcForwardWalk,cEq,hc]
+      have rankStop : npsForwardWalk s (fuel+1) rank c = (rank,c) := by
+        simp only [npsForwardWalk,hc]
+      rw [fineStop, rankStop]
       exact ⟨rfl, hi, fun i => inBand_mono (h i) (by omega)⟩
     | right =>
       have Q := ih (hcRight c) (swapEntries c (hcRight c) rank)
