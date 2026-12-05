@@ -1,0 +1,48 @@
+name: Read W113 part-002 prerequisite or fork status
+on:
+  workflow_call:
+    inputs:
+      phase:
+        type: string
+        required: true
+      window:
+        type: number
+        required: true
+      package:
+        type: string
+        default: ''
+    outputs:
+      state:
+        value: ${{ jobs.observe.outputs.state }}
+permissions:
+  contents: read
+jobs:
+  observe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 128
+    outputs:
+      state: ${{ steps.poll.outputs.state }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py
+          /research/math-fleet/workers/w113/release/clean-batches/clean_batch.py
+          /research/math-fleet/workers/w113/release/clean-batches/stock_checker.py
+          /research/math-fleet/workers/w113/release/early-dependency/site/
+          /research/math-fleet/workers/w113/release/early-dependency/upstream-files/
+    - id: poll
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PHASE: ${{ inputs.phase }}
+        PACKAGE: ${{ inputs.package }}
+      run: python3 -S research/math-fleet/workers/w113/release/early-dependency/handoff/handoff.py poll "$PHASE" --package "$PACKAGE" --minutes 120
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-part002-watch-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.phase }}-${{ inputs.window }}
+        path: watch.json
+        if-no-files-found: warn
+        retention-days: 30
