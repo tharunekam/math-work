@@ -34,7 +34,7 @@ theorem product_mono {U V I J : Type*} [DecidableEq U] [DecidableEq V]
     (p.injective (congrArg Prod.fst eq)) (q.injective (congrArg Prod.snd eq))⟩
   refine ⟨e,?_⟩
   rintro ⟨i,j⟩ ⟨i',j'⟩ distinct
-  change (if p i=p i' then h (q j) (q j') else if q j=q j' then g (p i) (p i') else _) = c
+  change (if p i=p i' then h (q j) (q j') else if q j=q j' then g (p i) (p i') else f (g (p i) (p i')) (h (q j) (q j'))) = c
   by_cases first:i=i'
   · subst i'
     rw [if_pos rfl]
@@ -54,7 +54,7 @@ theorem rows_mono {U V I J : Type*} [DecidableEq U] [DecidableEq V]
   let e : I×J↪U×V := ⟨fun z=>(p z.1,q z),fun _ _ eq=>q.injective (congrArg Prod.snd eq)⟩
   refine ⟨e,?_⟩
   rintro ⟨i,j⟩ ⟨i',j'⟩ different
-  change (if p i=p i' then h (q (i,j)) (q (i',j')) else if q (i,j)=q (i',j') then _ else _) = d
+  change (if p i=p i' then h (q (i,j)) (q (i',j')) else if q (i,j)=q (i',j') then g (p i) (p i') else f (g (p i) (p i')) (h (q (i,j)) (q (i',j')))) = d
   by_cases first:i=i'
   · subst i';rw [if_pos rfl]
     exact hq i j j' (fun eq=>different (Prod.ext rfl eq))
@@ -69,7 +69,7 @@ theorem cols_mono {U V I J : Type*} [DecidableEq U] [DecidableEq V]
   let e : I×J↪U×V := ⟨fun z=>(q z,p z.1),fun _ _ eq=>q.injective (congrArg Prod.fst eq)⟩
   refine ⟨e,?_⟩
   rintro ⟨i,j⟩ ⟨i',j'⟩ different
-  change (if q (i,j)=q (i',j') then _ else if p i=p i' then _ else _) = d
+  change (if q (i,j)=q (i',j') then h (p i) (p i') else if p i=p i' then g (q (i,j)) (q (i',j')) else f (g (q (i,j)) (q (i',j'))) (h (p i) (p i'))) = d
   rw [if_neg (fun eq=>different (q.injective eq))]
   by_cases first:i=i'
   · subst i';rw [if_pos rfl]
