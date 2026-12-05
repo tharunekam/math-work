@@ -35,6 +35,6 @@ Let `D` be the number of bad indices in `[b,7b4^L]`. Dividing the total spoiled-
 ```
 In particular `D≥b/K`. Each such index produces a distinct start `k=Bi` in `E_h(A)`. All these starts lie between `M` and `C_h M` for `C_h=7B·16^L·4^L`, and `b/K≥M/K`. One may take `c_h=1/K`. For `T≥2C_h`, choosing `M=⌊T/C_h⌋` gives `|E_h(A)∩[1,T]|/T≥1/(2KC_h)`.
 
-## Verification status
+## Kernel verification
 
-The formulas for signed crossing windows and the unconditional unbounded-gap theorem have pinned kernel receipts in `CrossingWindow.lean`, `CrossingBudget.lean` and `CrossingGapSpikes.lean`. The nonquantitative existence of an empty run for each `A,h,M` has a separate kernel receipt for `CubicHoles.empty_run`. The positive-density result on this page has a complete mathematical proof above; a kernel proof of its deletion count and density conclusion is pending.
+The complete fixed-width finite counting result is kernel checked in Lean 4.33.1. `Erdos41.CubicHoleDensity.scale` proves `M≤K·(starts A h M).length`, with the same explicit constants as above, at commit `0089b142db4d79a09b20363f8cd3bb35157bdbd1`. The enumerator lists exactly the starts in the designated range. `Erdos41.CubicHoleLowerDensity.lower_density` proves the estimate through every cutoff `T≥2C_h` at commit `f2f4caa48b85377dd663b711674b2ae0385ba920`. The per-module receipts include the pinned compiler, source/object hashes, stdout, exit status, and the standard axiom sets. The constants in `UniformLogCubicHoles.md` use a different, widened comparison grid.
