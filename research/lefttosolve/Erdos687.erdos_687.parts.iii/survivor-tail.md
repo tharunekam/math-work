@@ -23,3 +23,17 @@ For fixed ε>0 and fixed 0<α<min(1,(1+ε)/2), take L proportional to x^(1+ε) a
 This estimate allows exceptional assignments. With the initial profile fixed, any one completion has probability ∏_{z<p≤x}1/p = exp(−(1+o(1))x). The exponents do not suffice to exclude such a completion. Obtaining the required lower-tail bound at every dyadic cutoff remains open in this work. No Lean proof of this probabilistic argument is claimed.
 
 [Linear sieve](https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/)
+
+## Where Fourier cancellation would have to enter
+
+Let V=φ(P)/P. For d|P let c_d(n) be the Ramanujan sum. The Chinese remainder theorem and the prime-modulus formula give the exact expansion
+
+    X_L(b)/V = L + ∑_{1<d|P} μ(d)/φ(d) ∑_{h=1}^L c_d(b+h).
+
+For each d>1, expanding c_d(n)=∑_{r|gcd(d,n)} r μ(d/r) bounds the absolute value of the inner sum by σ(d). The expected term cancels because ∑_{r|d} μ(d/r)=0; the count of multiples of r differs from L/r by less than one. For squarefree d, σ(d)/φ(d)=∏_{p|d}(1+2/(p−1)). Expanding this product and counting multiples gives
+
+    ∑_{d|P, d≤D} σ(d)/φ(d) ≤ D ∏_p (1+2/(p(p−1))) ≤ e² D.
+
+The last inequality uses ∑_{n≥2}1/(n(n−1))=1. This provides a uniform error bound for all frequencies with d≤D. For example, if D≤κL/(2e²), a uniform lower bound of −(1−κ)L on the remaining signed sum would imply X_L(b) ≥ κLV/2 for every b. Here 0<κ<1 may depend on ε. The remaining sum contains squarefree products of small primes whose product exceeds D. Separate absolute bounds on their contributions do not give this one-sided estimate.
+
+For comparison, Parseval gives a full-period variance bound. For each d, summing the squared exponential sum of [1,L] over *all nonzero* frequencies mod d gives r(d−r), where r=L mod d. This is at most Ld and bounds the sum over primitive frequencies. Hence Var(X_L) ≤ L V² ∏_{p≤x}(1+p/(p−1)²) ≤ eLV. Chebyshev's inequality then bounds the proportion of empty intervals by e/(LV). This controls typical translations while permitting the exceptional translations in the problem.
