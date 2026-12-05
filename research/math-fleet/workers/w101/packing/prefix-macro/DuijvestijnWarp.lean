@@ -17,7 +17,13 @@ theorem square_cover_of_area (K : Finset ℕ) (S : ℕ) (x y : ℕ → ℕ)
   let board := (Finset.range S).product (Finset.range S)
   have mem (k i j : ℕ) :
       (i,j) ∈ tile k ↔ x k ≤ i ∧ i < x k+k ∧ y k ≤ j ∧ j < y k+k := by
-    simp only [tile,Finset.mem_product,Finset.mem_Ico,and_assoc]
+    constructor
+    · intro cell
+      obtain ⟨hx,hy⟩ := Finset.mem_product.mp cell
+      obtain ⟨lo,hi⟩ := Finset.mem_Ico.mp hx
+      exact ⟨lo,hi,Finset.mem_Ico.mp hy⟩
+    · rintro ⟨lx,ux,ly,uy⟩
+      exact Finset.mem_product.mpr ⟨Finset.mem_Ico.mpr ⟨lx,ux⟩,Finset.mem_Ico.mpr ⟨ly,uy⟩⟩
   have disj : (K : Set ℕ).PairwiseDisjoint tile := by
     intro a ha b hb ne
     apply Finset.disjoint_left.mpr
@@ -34,8 +40,9 @@ theorem square_cover_of_area (K : Finset ℕ) (S : ℕ) (x y : ℕ → ℕ)
   have count (k : ℕ) : (tile k).card = k*k := by simp [tile,Finset.card_product]
   have all : K.biUnion tile = board := by
     apply Finset.eq_of_subset_of_card_le incl
-    rw [Finset.card_biUnion disj]
-    simp only [board,Finset.card_product,Finset.card_range,count,area,le_refl]
+    have boardCard : board.card = S*S := by simp [board,Finset.card_product]
+    rw [boardCard,Finset.card_biUnion disj]
+    simp only [count,area,le_refl]
   intro i hi j hj
   have occupied : (i,j) ∈ K.biUnion tile := by
     rw [all]
