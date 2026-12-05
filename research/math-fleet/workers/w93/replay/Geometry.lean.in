@@ -1,0 +1,84 @@
+import W93Data
+import W40SemanticBase
+
+namespace W93Geom
+open W40Coloring W40Rules W40Atoms
+
+def physical : Array Nat := #[ATOMS]
+
+def point16 (n : Nat) : Fin 16 := ⟨n % 16, Nat.mod_lt _ (by decide)⟩
+def tag12 (n : Nat) : Fin 12 := ⟨n % 12, Nat.mod_lt _ (by decide)⟩
+
+def atom (i : Nat) : Atom :=
+  let n := physical.getD i 0
+  if n < 4096 then .inl (point16 (n / 256), point16 (n / 16), point16 n)
+  else .inr (tag12 ((n - 4096) / 256), point16 (n / 16), point16 n)
+
+def asLit (v : Nat) : Atom × Bool := (atom (v / 2), decide (v % 2 = 1))
+def model (h : Coloring) (v : Nat) : Prop := atomValue h (atom (v / 2)) = decide (v % 2 = 1)
+
+theorem opposite (h : Coloring) (v : Nat) : model h v → ¬ model h (W93Proof.opp v) := by
+  intro hp hn
+  have d : (W93Proof.opp v) / 2 = v / 2 := by unfold W93Proof.opp; split <;> omega
+  have e : (W93Proof.opp v) % 2 ≠ v % 2 := by unfold W93Proof.opp; split <;> omega
+  unfold model at hp hn
+  rw [d] at hn
+  have eq := hp.symm.trans hn
+  by_cases a : v % 2 = 1 <;> by_cases b : (W93Proof.opp v) % 2 = 1 <;> simp_all <;> omega
+
+def units : List W40Rules.Unit := [((6,7,8),true),((7,8,9),false),((6,7,9),true),
+  ((6,8,9),true),((3,4,5),false),((10,11,12),false),((7,9,10),true)]
+
+/-- Recover a geometric rule from a numeric clause. Every proposed rule is tested below. -/
+def guess : AtomClause → Rule
+  | [(.inl (a,b,c), s)] => .unit a b c s
+  | [(.inr (k,a,b), _), (.inr _, _)] =>
+      if k.val = 3 then .joined44 a b else .joined35 a b
+  | [(.inl (a,x,b), _), (.inr _, _)] => .end3True a x b
+  | [(.inl (a,x,y), s), (.inl (_,_,b), _), (.inr _, _)] =>
+      if s then .end4False a x y b else .end4True a x y b
+  | [(.inl (a,x,y), _), (.inl (_,_,z), _), (.inl (_,_,b), _), (.inr _, _)] =>
+      .end5False a x y z b
+  | [(.inl (a,b,c), _), (.inl (_,_,d), _), (.inl (_,_,e), _), (.inl (_,_,f), _)] =>
+      .noFalse6 a b c d e f
+  | [(.inl (a,b,c), f), (.inl (_,y,d), m), (.inl (z,_,e), _)] =>
+      if f = m then .noTrue5 a b c d e
+      else if b = y then .packet a b c d (if z = a then 0 else 1) (!f)
+      else .packet a b y d (if c = y then 2 else 3) (!f)
+  | _ => .unit 0 0 0 false
+
+def translated (i : Nat) := (W93Proof.db i).map asLit
+
+def sourceOK (i : Nat) : Bool :=
+  let c := translated i
+  let r := guess c
+  decide (r.Valid units) && decide (r.clause = c)
+
+theorem sourceSound {h : Coloring} (hp : Packet h) (hn : ¬ Outcome h) (hu : UnitsHold h units)
+    {i : Nat} (ok : sourceOK i = true) : W93Rup.Satisfied (model h) (W93Proof.db i) := by
+  have hpair := Bool.and_eq_true_iff.mp ok
+  let r := guess (translated i)
+  have valid : r.Valid units := of_decide_eq_true hpair.1
+  have shape : r.clause = translated i := of_decide_eq_true hpair.2
+  have raw := clause_sound hp hn hu valid
+  obtain ⟨entry, hentry, hv⟩ := List.any_eq_true.mp raw
+  rw [shape] at hentry
+  obtain ⟨v, hm, rfl⟩ := List.mem_map.mp hentry
+  refine ⟨v, hm, ?_⟩
+  simpa [asLit, model] using hv
+
+def SourceSlice (a b : Nat) := ∀ i, a ≤ i → i < b → sourceOK i = true
+theorem sourceChecked {start n : Nat}
+    (h : ((List.range n).all fun k => sourceOK (start+k)) = true) : SourceSlice start (start+n) := by
+  intro i hlo hhi
+  have hmem : i-start ∈ List.range n := List.mem_range.mpr (by omega)
+  have hy := List.all_eq_true.mp h (i-start) hmem
+  have he : start + (i-start) = i := by omega
+  simpa only [he] using hy
+theorem sourceJoin {a b c : Nat} (l : SourceSlice a b) (r : SourceSlice b c) : SourceSlice a c := by
+  intro i ha hc
+  by_cases hb : i < b
+  · exact l i ha hb
+  · exact r i (Nat.le_of_not_lt hb) hc
+
+end W93Geom
