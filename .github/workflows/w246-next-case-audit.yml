@@ -1,0 +1,56 @@
+name: Audit unclaimed Erdős 107 eight-sign sibling cases
+on:
+  push:
+    branches: [research/math-fleet/w246]
+    paths:
+      - .github/workflows/w246-next-case-audit.yml
+      - research/math-fleet/workers/w246/research/next-case-audit.py
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w246/research
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: main
+          path: submission
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Fetch all worker and submission branch tips without checking out their file contents
+        run: |
+          set -euo pipefail
+          git -C work fetch --depth=1 --filter=blob:none --no-tags origin \
+            '+refs/heads/research/math-fleet/*:refs/remotes/fleet/*' \
+            '+refs/heads/agent-operations:refs/remotes/registry/agent-operations' \
+            '+refs/heads/math-fleet-control:refs/remotes/registry/math-fleet-control'
+          git -C submission fetch --depth=1 --filter=blob:none --no-tags origin \
+            '+refs/heads/*:refs/remotes/submission/*'
+      - name: Inspect every exact claim, open PR, recently merged PR, and live desk for the three adjacent cases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 work/research/math-fleet/workers/w246/research/next-case-audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: erdos107-next-case-audit-${{ github.run_id }}
+          path: scouting/
+          if-no-files-found: warn
+          retention-days: 30
