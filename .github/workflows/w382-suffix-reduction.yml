@@ -1,0 +1,41 @@
+name: Verify the two density cases and three exact span-85 completions
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-suffix-reduction.yml'
+      - 'research/math-fleet/workers/w382/span/SuffixReduction.lean'
+      - 'research/math-fleet/workers/w382/span/Survivors85.lean'
+      - 'research/math-fleet/workers/w382/span/check_suffix_reduction.py'
+permissions:
+  contents: read
+concurrency:
+  group: w382-physical-suffix-reduction
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Compile all four declarations and audit their axioms
+        run: python3 current/research/math-fleet/workers/w382/span/check_suffix_reduction.py prior/research/math-fleet/workers/w128 build
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-suffix-reduction-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*.txt
+            build/receipt.json
+          retention-days: 30
