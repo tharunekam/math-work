@@ -85,3 +85,4 @@ function nonAdjacent(cross){
 }
 const answers=[roof(),coreTriangle(),folded(),oneEdge(false),oneEdge(true),nonAdjacent(false),nonAdjacent(true)];
 if (typeof module!=="undefined"&&require.main===module)process.stdout.write(JSON.stringify(answers,null,2)+"\n");
+if (typeof module!=="undefined") module.exports={face,facets,key,same,sub,det,modRank};
