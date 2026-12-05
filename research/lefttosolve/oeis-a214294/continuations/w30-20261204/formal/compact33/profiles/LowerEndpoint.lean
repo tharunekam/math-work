@@ -205,7 +205,7 @@ def Chart (t : Access) (root cap : Nat) (ds : List D) (actual : Nat) : Prop :=
 def floor (root cap : Nat) : Nat :=
   if root/32=0 then cap+1 else min (root%32) (cap+1)
 
-theorem floor_sound {t : Table} {root cap actual : Nat} {ds : List D}
+theorem floor_sound {t : Access} {root cap actual : Nat} {ds : List D}
     (h : Chart t root cap ds actual) : floor root cap≤actual := by
   by_cases cheap : actual≤cap
   · obtain ⟨accept,cost⟩ := h cheap
