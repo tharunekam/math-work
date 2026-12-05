@@ -18,8 +18,9 @@ theorem difference_iff_not_fixed (e : ZMod M ≃+ Additive Eˣ) (σ : E ≃+* E)
     intro h
     apply hd
     apply phase_injective e
-    have h₀ := phase_nat e 0
-    simpa only [Nat.cast_zero,pow_zero] using h.trans h₀.symm
+    have h₀ : phase e (0 : ZMod M)=1 := by
+      simpa only [Nat.cast_zero,pow_zero] using phase_nat e 0
+    exact h.trans h₀.symm
   constructor
   · rintro ⟨a,ha,hb⟩ hf
     have hz := (mem_ruler e σ a).mp ha

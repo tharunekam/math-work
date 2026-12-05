@@ -47,7 +47,7 @@ theorem interval_of_primitive_point (F E : Type*) [Field F] [Fintype F] [Field E
     r+1 ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 (r^2-4)) := by
   let M := r*(r+2)
   have hM : M=(r+1)^2-1 := (Nat.sub_eq_of_eq_add (by dsimp [M]; ring)).symm
-  have hpos : 0<M := by dsimp [M]; positivity
+  have hpos : 0 < M := by dsimp [M]; positivity
   letI : NeZero M := ⟨hpos.ne'⟩
   rw [← hM] at hp
   have hx : x≠0 := by

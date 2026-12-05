@@ -20,7 +20,7 @@ private theorem unique_tail_index (w : K) (r : ℕ) (hr : 2 ≤ r) (ho : orderOf
     have he' : w^(i-(r+2))=w^j := by
       calc
         _ = w^(i-(r+2))*w^(r+2) := by rw [hw,mul_one]
-        _ = w^i := by rw [← pow_add]; congr 1 <;> omega
+        _ = w^i := by rw [← pow_add,Nat.sub_add_cancel (by omega : r+2≤i)]
         _ = w^j := he
     have hbad := inj (u := i-(r+2)) (v := j) (by omega) hj' he'
     omega
@@ -80,10 +80,9 @@ theorem three_term_sum (w : K) (A : ℕ → K) (r : ℕ) (hr : 2≤r)
   rw [← Finset.sum_subset hsub hzero]
   have hidx : r-1≠r := by omega
   have hidx' : r-1≠r+1 := by omega
-  have hidx'' : r≠r+1 := by omega
   change (∑ i ∈ ({r-1,r,r+1}:Finset ℕ), A i*homogeneous [a,b,c,w^i] r) = _
   rw [Finset.sum_insert (show r-1 ∉ ({r,r+1}:Finset ℕ) by simp [hidx,hidx']),
-    Finset.sum_insert (show r ∉ ({r+1}:Finset ℕ) by simp [hidx'']),Finset.sum_singleton]
+    Finset.sum_insert (show r ∉ ({r+1}:Finset ℕ) by simp),Finset.sum_singleton]
   change A (r-1)*homogeneous [a,b,c,a] r + (A r*homogeneous [a,b,c,b] r +
     A (r+1)*homogeneous [a,b,c,c] r) = _
   rw [hA,hB,hC]

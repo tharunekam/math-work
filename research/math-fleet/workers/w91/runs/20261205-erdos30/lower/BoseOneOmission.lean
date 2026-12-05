@@ -59,7 +59,7 @@ private theorem active_coeff (x y : E) (r : ℕ) (hr : 2≤r) (t : Finset ℕ)
     (hk : t.card≤2*r+1) :
     (expand E r (active x y t)*X^t.card).coeff (r*(r+2)) =
       if t.card=2*r then (active x y t).coeff r else 0 := by
-  have hrp : 0<r := by omega
+  have hrp : 0 < r := by omega
   have hle : t.card≤r*(r+2) := by nlinarith
   rw [coeff_mul_X_pow',if_pos hle,coeff_expand hrp]
   by_cases hk' : t.card=2*r
@@ -84,7 +84,7 @@ theorem critical_coefficient_one_omission (x y : E) (r : ℕ) (hr : 2≤r) :
     (windowPoly x y (r+1) (2*r+1)).coeff (r*(r+2)) =
     ∑ t ∈ (Finset.range (2*r+1)).powersetCard (2*r), (active x y t).coeff r := by
   classical
-  rw [active_expansion,finset_sum_coeff]
+  rw [active_expansion,finsetSum_coeff]
   calc
     ∑ t ∈ (Finset.range (2*r+1)).powerset, (expand E r (active x y t)*X^t.card).coeff (r*(r+2)) =
         ∑ t ∈ (Finset.range (2*r+1)).powerset, if t.card=2*r then (active x y t).coeff r else 0 := by

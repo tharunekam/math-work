@@ -42,8 +42,7 @@ theorem active_normalize (x y : E) (hx : x≠0) (t : Finset ℕ) (r : ℕ) :
   have hfactor (i : ℕ) :
       (-C (x^i)-C (y^i)*X) = C (-(x^i))*(1+C ((y/x)^i)*X) := by
     have h : x^i*(y/x)^i=y^i := by
-      rw [← mul_pow]
-      field_simp
+      rw [← mul_pow,mul_comm x (y/x),div_mul_cancel₀ y hx]
     have hh := congrArg (C : E→Polynomial E) h
     rw [map_mul] at hh
     rw [map_neg]

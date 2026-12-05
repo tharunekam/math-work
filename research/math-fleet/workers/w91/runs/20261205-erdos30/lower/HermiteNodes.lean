@@ -20,7 +20,11 @@ private theorem exchange (a b : K) (f : ℕ → K) (n : ℕ) :
     adjoin a (adjoin b f) n = adjoin b (adjoin a f) n ∧
     (a-b)*adjoin a (adjoin b f) n = a*adjoin a f n - b*adjoin b f n := by
   induction n with
-  | zero => constructor <;> simp [adjoin] <;> ring
+  | zero =>
+    constructor
+    · rfl
+    · change (a-b)*f 0 = a*f 0 - b*f 0
+      ring
   | succ n ih =>
     constructor
     · change f (n+1) + b*adjoin b f n + a*adjoin a (adjoin b f) n =

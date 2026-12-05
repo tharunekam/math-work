@@ -18,7 +18,7 @@ theorem windowPoly_eval (x y z : E) (q L : ℕ) :
     ∏ i ∈ Finset.range L, (1-x^i*z-y^i*z^q) := by
   simp [windowPoly,Polynomial.eval_prod]
 
-theorem windowPoly_degree (x y : E) (q L : ℕ) (hq : 0<q) :
+theorem windowPoly_degree (x y : E) (q L : ℕ) (hq : 0 < q) :
     (windowPoly x y q L).natDegree≤L*q := by
   induction L with
   | zero => simp [windowPoly]
@@ -31,7 +31,7 @@ theorem windowPoly_degree (x y : E) (q L : ℕ) (hq : 0<q) :
     rw [he,Nat.succ_mul]
     exact (Polynomial.natDegree_mul_le).trans (Nat.add_le_add ih hfactor)
 
-private theorem two_multiples (M i : ℕ) (hM : 0<M) (hi : i<2*M) :
+private theorem two_multiples (M i : ℕ) (hM : 0 < M) (hi : i < 2*M) :
     M∣i ↔ i=0 ∨ i=M := by
   constructor
   · rintro ⟨k,rfl⟩
@@ -47,8 +47,8 @@ private theorem two_multiples (M i : ℕ) (hM : 0<M) (hi : i<2*M) :
 
 /-- Below twice the order of the unit group, the constant and middle
 coefficient alone give the unit-group evaluation sum. -/
-theorem unit_moment [Fintype E] (P : Polynomial E) (M : ℕ) (hM : 0<M)
-    (hcard : Fintype.card E-1=M) (hdeg : P.natDegree<2*M) :
+theorem unit_moment [Fintype E] (P : Polynomial E) (M : ℕ) (hM : 0 < M)
+    (hcard : Fintype.card E-1=M) (hdeg : P.natDegree < 2*M) :
     ∑ z : Eˣ, P.eval (z:E) = -P.coeff 0-P.coeff M := by
   classical
   have hcoeff (i : ℕ) (hi : i∈Finset.range (2*M)) :
@@ -75,8 +75,8 @@ theorem unit_moment [Fintype E] (P : Polynomial E) (M : ℕ) (hM : 0<M)
         ((if i=0 then -P.coeff 0 else 0)+(if i=M then -P.coeff M else 0)) :=
       Finset.sum_congr rfl hcoeff
     _ = -P.coeff 0-P.coeff M := by
-      have ha : 0<2*M := by omega
-      have hb : M<2*M := by omega
+      have ha : 0 < 2*M := by omega
+      have hb : M < 2*M := by omega
       simp [Finset.sum_add_distrib,ha,hb,sub_eq_add_neg]
 
 /-- A single coefficient test produces an actual start phase in the
@@ -84,20 +84,20 @@ cyclic quadratic-field trace ruler, at the critical length 2q−1. -/
 theorem critical_coefficient_empty_arc {M : ℕ} [NeZero M]
     (F : Type*) [Field F] [Fintype F] [Fintype E] [Algebra F E]
     (hsize : Fintype.card E=(Fintype.card F)^2) (e : ZMod M ≃+ Additive Eˣ)
-    (q : ℕ) (hq : 2<q) (hcard : Fintype.card F=q) (hM : M=q^2-1)
+    (q : ℕ) (hq : 2 < q) (hcard : Fintype.card F=q) (hM : M=q^2-1)
     (x : E) (hx : x=phase e 1)
     (hcoeff : (windowPoly x (x^q) q (2*q-1)).coeff M ≠ -1) :
-    ∃ t : ZMod M, ∀ i : ℕ, i<2*q-1 → t+(i : ZMod M)∉ruler e (conjugation F E hsize) := by
+    ∃ t : ZMod M, ∀ i : ℕ, i < 2*q-1 → t+(i : ZMod M)∉ruler e (conjugation F E hsize) := by
   classical
   let P := windowPoly x (x^q) q (2*q-1)
   have hne : q≠0 := by omega
   have hzero : P.coeff 0=1 := by
     rw [Polynomial.coeff_zero_eq_eval_zero]
     simp [P,windowPoly_eval,hne]
-  have hq2 : 0<q^2 := by positivity
+  have hq2 : 0 < q^2 := by positivity
   have hMpos := NeZero.pos M
   have hs : Fintype.card E-1=M := by rw [hsize,hcard,hM]
-  have hd : P.natDegree<2*M := by
+  have hd : P.natDegree < 2*M := by
     apply (windowPoly_degree x (x^q) q (2*q-1) (by omega)).trans_lt
     have hr : 2*q-1+1=2*q := by omega
     have hr' := congrArg (fun n : ℕ => n*q) hr

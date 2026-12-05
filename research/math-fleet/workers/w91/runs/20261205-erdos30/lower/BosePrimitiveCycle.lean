@@ -23,7 +23,7 @@ private theorem directions_degree (w : E) (n : ℕ) :
 
 /-- The cyclic shift of directions is scaling the indeterminate by w.
 Primitivity forces every nonconstant coefficient below n to vanish. -/
-theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0<n) (hw : IsPrimitiveRoot w n) :
+theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiveRoot w n) :
     ∃ c : E, (∏ j ∈ Finset.range n, (1+C (w^j)*X : Polynomial E)) = 1-C c*X^n := by
   let f (j : ℕ) : Polynomial E := 1+C (w^j)*X
   have hshift : (∏ j ∈ Finset.range n, f (j+1))=∏ j ∈ Finset.range n, f j := by
@@ -51,7 +51,7 @@ theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0<n) (hw : IsPrimitiveR
   · subst i
     simp [coeff_C_mul_X_pow,h0]
   have hc : (directions w n).coeff i=0 := by
-    by_cases hi : n<i
+    by_cases hi : n < i
     · exact coeff_eq_zero_of_natDegree_lt ((directions_degree w n).trans_lt hi)
     have hpow : w^i≠1 := by
       intro h
@@ -79,7 +79,7 @@ theorem primitive_phase {M : ℕ} [NeZero M] (e : ZMod M ≃+ Additive Eˣ) :
 /-- The direction y/x = x^r in a field of size (r+1)^2 has the full
 projective cycle r+2. -/
 theorem primitive_direction {M : ℕ} [NeZero M] (e : ZMod M ≃+ Additive Eˣ)
-    (r : ℕ) (hr : 0<r) (hM : M=r*(r+2)) :
+    (r : ℕ) (hr : 0 < r) (hM : M=r*(r+2)) :
     IsPrimitiveRoot ((phase e 1)^(r+1)/(phase e 1)) (r+2) := by
   have hx : phase e 1≠0 := (Additive.toMul (e 1)).ne_zero
   have he : (phase e 1)^(r+1)/(phase e 1)=(phase e 1)^r := by
