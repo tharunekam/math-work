@@ -231,7 +231,7 @@ theorem star_of_small {m d : ℕ} (S : Family m) (deg : ∀ s ∈ S, s.card=d+1)
 def missing {m : ℕ} (X : Family m) (p : ℕ) : Family m :=
   Finset.univ.filter (fun e : Face m => e.card=p ∧ e∉X)
 
-private theorem missing_stops {m n d : ℕ} {Y : Family m} (hY : IsComplex Y)
+theorem missing_stops {m n d : ℕ} {Y : Family m} (hY : IsComplex Y)
     (hd : HasDim Y n) (ha : Acyclic Y) (size : d+1≤n)
     (maximal : ∀ Z : Family m, Y ⊂ Z → IsComplex Z → HasDim Z n → Acyclic Z → False) :
     Stopping (missing Y (d+1)) := by
