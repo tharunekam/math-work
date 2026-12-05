@@ -1,0 +1,7 @@
+# W245 five-file intake draft
+
+Draft central PR 335, W245's packet and the production archive prescribe a single connecting reduction plus four leaf proofs. The direct route failed its stock memory limit. The explicit owner packet has auto_publish=false and status BLOCKED_PENDING_FRESH_CLEARANCE. Its designated independent all-author clearance is run 47542558178. Do not split the group or interpret this local observation as its publisher's release.
+
+At 2026-12-05T16:58:30.805477+00:00, all seven named canonical reduction ancestors were present in 21ce7d5a20800af9c314b0caf6a8abac71b40c9b, with zero canonical proofs at the target or above, and none of the five draft file destinations present. The signed queue and pending services returned zero matches for every queried destination/ancestor. The official target card remained open with no solution, refutation, block, or live agent. These resolve the canonical and service portions of the original preflight at that timestamp. The owner retains the fresh all-author PR diff census and clean grouped publication steps. No upstream filing or first-solve claim arose from this draft.
+
+The signed 32-file monitor independently reread all seven envelopes at 16:58:24 UTC and found all 32 still queued at canonical 21ce7d5a20800af9c314b0caf6a8abac71b40c9b. The public account page at 16:58:56 displayed 104 Lean proofs and rank 193 among 500; those are timestamped profile observations and no points are attributed to an unlanded file.
