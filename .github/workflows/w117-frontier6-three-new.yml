@@ -1,0 +1,160 @@
+name: Verify two broader original exclusions and the full historical rTTTFT terminal
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-three-new.yml','research/math-fleet/audits/20261205-w117-frontier6/stronger-trees/second-round/three-sources.sha256']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind 7,833 terminal contradictions and 124,484 geometric row visits to the three exact original guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir receipts
+          p=evidence/research/math-fleet/audits/20261205-w117-frontier6
+          s="$p/stronger-trees"
+          u="$s/shared-units"
+          n="$s/second-round"
+          f=evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+          test "$(sha256sum "$f" | cut -d' ' -f1)" = 0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729
+          (cd "$p" && sha256sum -c stronger-trees/second-round/three-sources.sha256) | tee receipts/input-readback.txt
+          d14="$n/fourteen/compact"
+          d15="$n/fifteen/compact"
+          d28="$n/depth-five-rTTTFT/compact"
+          python3 "$u/independent.py" --formula "$f" "$d14" "$d15" "$d28" | tee receipts/original-rows.txt
+          python3 "$u/read_lean.py" "$d14/F6Shared14.lean" "$d15/F6Shared15.lean" "$d28/F6Shared28.lean" | tee receipts/emitted-lean-numerals.txt
+          (cd "$p" && sha256sum -c stronger-trees/second-round/three-sources.sha256) > receipts/generated-readback.txt
+          python3 "$u/portable_stage.py" formal "$d14/F6Shared14.lean" "$d15/F6Shared15.lean" "$d28/F6Shared28.lean" > receipts/factored-sources.json
+          cmp "$n/portable-stage-manifest.json" receipts/factored-sources.json
+          git -C evidence rev-parse HEAD > receipts/source-commit.txt
+          python3 - "$p" <<'PYDATA'
+          from pathlib import Path
+          import hashlib,io,sys,tarfile,zipfile
+          a=Path(sys.argv[1]); data=(a/"kernel-receipts/historical6-rTTTTT-47501172084.zip").read_bytes()
+          assert hashlib.sha256(data).hexdigest()=="0ec64d58468eca14e5fb1cfb34ba8376f96062de09f615bf9533a695ea2a1358"
+          z=zipfile.ZipFile(io.BytesIO(data))
+          hashes={n:h for h,n in (x.split() for x in z.read("sources.sha256").decode().splitlines())}
+          objects={n:h for h,n in (x.split() for x in z.read("oleans.sha256").decode().splitlines())}
+          with tarfile.open(fileobj=io.BytesIO(z.read("kernel-source.tar.gz")),mode="r:gz") as t:
+              for name in ("KernelBridge","ResidualCases","SparseCore"):
+                  f=name+".lean"; raw=t.extractfile(f).read(); assert hashlib.sha256(raw).hexdigest()==hashes[f]
+                  Path("formal",f).write_bytes(raw)
+          Path("receipts/expected-base-objects.sha256").write_text("".join(objects[n+".olean"]+"  "+n+".olean\n" for n in ("KernelBridge","ResidualCases","SparseCore")))
+          PYDATA
+          z="$RUNNER_TEMP/w117-strong-previous.zip"
+          if test -f "$p/kernel-receipts/strong-child-47513139978-parts/manifest.json"; then
+            cat "$p"/kernel-receipts/strong-child-47513139978-parts/part-*.bin > "$z"
+          elif test -f "$p/kernel-receipts/strong-child-47513139978.zip"; then
+            cp "$p/kernel-receipts/strong-child-47513139978.zip" "$z"
+          else
+            curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" -H 'X-GitHub-Api-Version: 2022-11-28' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/15931756344/zip" -o "$z"
+          fi
+          python3 - "$z" <<'PYOBJ'
+          from pathlib import Path
+          import hashlib,io,tarfile,sys,zipfile
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          raw=Path(sys.argv[1]).read_bytes()
+          assert len(raw)==18819462 and sha(raw)=='c4c6fbd8ec21e270f2d433494bd7ebcf153c88803dc61c58b981f11163de4224'
+          z=zipfile.ZipFile(io.BytesIO(raw))
+          assert z.read('source-commit.txt').decode().strip()=='3497749428febc74dc7ced4983234e665a048a49'
+          bundle=z.read('exact-kernel-sources-and-objects.tar.gz')
+          assert sha(bundle)=='9fe6e20d1b91bcef9b71b99b45e45b2458a8e2706c67640b40bb841292b13c75'
+          expected={n:h for h,n in (l.split() for l in Path('receipts/expected-base-objects.sha256').read_text().splitlines())}
+          found=set()
+          with tarfile.open(fileobj=io.BytesIO(bundle),mode='r|gz') as t:
+              for m in t:
+                  if m.name in expected:
+                      b=t.extractfile(m).read()
+                      assert sha(b)==expected[m.name]
+                      Path('formal',m.name).write_bytes(b);found.add(m.name)
+          assert found==set(expected) and len(found)==3
+          PYOBJ
+          cp "$p"/bit-propagation/{F6BitPropagation,F6Geometry,F6DecisionTree}.lean formal/
+          cp "$p"/bit-propagation/row-mask/{F6MaskedRows,F6HintedRows}.lean formal/
+          cp "$s"/F6OriginalModel.lean formal/
+          cp "$u"/{F6SharedPropagation,F6SharedStages}.lean formal/
+          cp "$n"/F6NewOriginalThree.lean formal/
+          python3 - <<'PYMODS'
+          from pathlib import Path
+          import json
+          groups=json.loads(Path("receipts/factored-sources.json").read_text())
+          mods="KernelBridge ResidualCases SparseCore F6BitPropagation F6Geometry F6DecisionTree F6MaskedRows F6HintedRows F6SharedPropagation F6SharedStages F6OriginalModel".split()
+          for group in groups:mods.extend(group["modules"])
+          mods.append("F6NewOriginalThree")
+          assert len(mods)==len(set(mods))==85
+          Path("receipts/modules.txt").write_text("\n".join(mods)+"\n")
+          PYMODS
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Kernel-check all 412 numerical blocks and the three unchanged original-CNF conclusions
+        run: |
+          set -euo pipefail
+          cp lean-version.txt receipts/
+          cd formal
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          test "$(cat ../receipts/mathlib-base.txt)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods=$(cat ../receipts/modules.txt)
+          export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
+          for m in $mods; do
+            case "$m" in KernelBridge|ResidualCases|SparseCore) echo "Reuse $m.olean from authenticated 47513139978" ;; *) echo "lean -j1 -o $m.olean $m.lean" ;; esac >> ../receipts/commands.txt
+            sha256sum "$m.lean" >> ../receipts/sources.sha256
+            case "$m" in
+              KernelBridge|ResidualCases|SparseCore)
+                printf 'Reused exact accepted object from run 47513139978\n' > "../receipts/$m.log"
+                ;;
+              *)
+                /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lean -j1 -o "$m.olean" "$m.lean" > "../receipts/$m.log" 2>&1
+                ;;
+            esac
+            sha256sum "$m.olean" >> ../receipts/oleans.sha256
+          done
+          sha256sum -c ../receipts/expected-base-objects.sha256 > ../receipts/base-readback.txt
+          grep -F 'Green17Bridge.FrontierSix.historical6_rFTTTT_from_fourteen' ../receipts/F6NewOriginalThree.log
+          grep -F 'Green17Bridge.FrontierSix.historical6_rTTTTT_from_fifteen' ../receipts/F6NewOriginalThree.log
+          grep -F 'Green17Bridge.FrontierSix.historical6_full_rTTTFT' ../receipts/F6NewOriginalThree.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          for m in $mods; do
+            printf '%s\n' "$m.lean" "$m.olean"
+            for e in .olean.private .olean.server .ilean; do
+              if test -f "$m$e"; then printf '%s\n' "$m$e"; fi
+            done
+          done | sort -u > ../receipts/bundle-manifest.txt
+          tar czf ../receipts/kernel-bundle.tar.gz -T ../receipts/bundle-manifest.txt
+          sha256sum ../receipts/kernel-bundle.tar.gz > ../receipts/bundle.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-new-14-15-and-third-terminal
+          path: receipts
