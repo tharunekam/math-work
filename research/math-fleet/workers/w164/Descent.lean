@@ -41,8 +41,9 @@ theorem zhu_descent {A B : ℤ} (ha : 0 < A) (hb : 0 < B)
     rcases leftUnit with h | h <;> rcases rightUnit with k | k <;> omega
   refine ⟨one, ?_⟩
   rw [one] at eq
-  have zero : (1 - B ^ 2) ^ 2 = 0 := by norm_num at eq; linarith only [eq]
-  have hz : 1 - B ^ 2 = 0 := by simpa only [sq_eq_zero_iff] using zero
+  have hz : 1 - B ^ 2 = 0 := by
+    norm_num at eq
+    exact eq
   have hb₁ : 1 ≤ B := by omega
   nlinarith only [hb₁, hz, sq_nonneg (B - 1)]
 
