@@ -11,7 +11,8 @@ root = Path.cwd()
 formal = root / "formal"
 evidence = root / "evidence" / os.environ["BRIDGE"]
 results = root / "results"
-sources = ["DiscrepancyCore.lean", "ActualRule30.lean"]
+counts = {"DiscrepancyCore.lean":3, "ActualRule30.lean":3, "ConeTransport.lean":3, "Perimeter.lean":1, "PeriodicObstruction.lean":4}
+sources = list(counts)
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 runs = []
 def run(args, name, cwd=formal):
@@ -28,16 +29,16 @@ for name in sources:
 run(["lake", "build", "FormalConjectures.Other.Rule30"], "build-registered-orbit.log")
 for name in sources:
     opts = ["-j1", "-DwarningAsError=true"]
-    if name.startswith("Discrepancy"):
-        opts += ["-o", ".lake/build/lib/lean/DiscrepancyCore.olean"]
+    if name in ["DiscrepancyCore.lean", "ActualRule30.lean"]:
+        opts += ["-o", ".lake/build/lib/lean/" + name.replace(".lean", ".olean")]
     args = ["lake", "env", "lean", *opts, name]
     out = run(args, name + ".log")
     print(out, flush=True)
     lines = [line for line in out.splitlines() if "depends on axioms" in line or "does not depend on any axioms" in line]
-    assert len(lines) == 3, lines
+    assert len(lines) == counts[name], lines
     for line in lines:
         axioms = re.findall(r"\[(.*?)\]", line)
         assert all(set(match.split(", ")) <= allowed for match in axioms), line
     assert "error:" not in out and "warning:" not in out
     runs.append({"file":name,"sha256":hashlib.sha256((formal/name).read_bytes()).hexdigest(),"args":args,"exit":0,"stdout":out})
-(results / "receipt.json").write_text(json.dumps({"scope":"Three core and three actual finite balance theorems, full density problem open","commit":os.environ["GITHUB_SHA"],"canonical":os.environ["CANONICAL"],"fc":os.environ["FORMAL"],"lean":(results/"lean-version.txt").read_text().strip(),"checks":runs},indent=2)+"\n")
+(results / "receipt.json").write_text(json.dumps({"scope":"Finite spatial balance, cone specialization, perimeter estimate, and period-four obstruction; the full infinite single-seed density remains open","commit":os.environ["GITHUB_SHA"],"canonical":os.environ["CANONICAL"],"fc":os.environ["FORMAL"],"lean":(results/"lean-version.txt").read_text().strip(),"checks":runs},indent=2)+"\n")
