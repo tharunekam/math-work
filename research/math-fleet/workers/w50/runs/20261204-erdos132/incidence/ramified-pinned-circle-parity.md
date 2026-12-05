@@ -25,3 +25,13 @@ In particular, if the p-adic valuations of all positive squared-distance labels 
 by counting the other n−1 sites from any one site. This bound also holds without a noncollinearity assumption on collinear sets, since a line meets a circle in at most two points. The preceding local implication needs no restriction on the other depths.
 
 The condition admits p=3, including subsets of a triangular lattice whose normalized Gram determinant has odd 3-adic valuation; the common-parity condition on the chosen subset must still be verified. The general Erdős 132 conjecture remains open.
+
+## A nonlinear family, including the Eisenstein case
+
+Fix an odd prime p and a positive rational D with v_p(D) odd. Suppose T is a finite subset of Q and f:T→Q satisfies
+
+    v_p(D) + 2v_p((f(x)−f(y))/(x−y)) > 0
+
+for each x≠y with f(x)≠f(y). Take the Euclidean sites (x,√D f(x)). For each pair its squared distance factors as (x−y)² times 1+D((f(x)−f(y))/(x−y))², whose second factor is an ordinary p-adic unit. Thus all squared distances have even valuation. Every nondegenerate triangle has Gram determinant equal to D times a rational area square by a two-coordinate expansion. The common-parity theorem applies, and every distance is rare.
+
+For D=p this condition includes every p-adically 1-Lipschitz function f on a finite rational domain, including functions specified only on those sites. In particular it includes every integer polynomial sampled on any finite subset of the integers, since x−y divides f(x)−f(y). This gives n−1≤2R for these families, with arbitrary degrees and coordinate heights, also when p=3. For three noncollinear sites the choice of D specifies an actual square class. When the sites are collinear the same conclusion follows from the two intersections of a line and a circle.
