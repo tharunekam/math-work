@@ -1,0 +1,43 @@
+name: Check all 1,484 low-gap boundary cases in small kernel blocks
+on:
+  push:
+    branches: [verification/w253-boundary-certificates]
+    paths: [.github/workflows/w253-tight-blocks.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6bcc13b45c5dacae96062ab74ce081bc2b2a10f0
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253/opg-exact-colorings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Compile with stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          elan="$HOME/.elan/bin/elan"
+          "$elan" toolchain install leanprover/lean4:v4.33.1
+          mkdir evidence
+          "$elan" run leanprover/lean4:v4.33.1 lean --version | tee evidence/compiler.txt
+          for name in TightFiniteTriangle CoreTriangleSizing; do
+            file=research/math-fleet/workers/w253/opg-exact-colorings/tight/$name.lean
+            sha256sum "$file" >> evidence/source.sha256
+            "$elan" run leanprover/lean4:v4.33.1 lean -DwarningAsError=true "$file" 2>&1 | tee "evidence/$name.log"
+          done
+          test "$(grep -hF 'OMA.EricksonBoundary.small_prime_' evidence/*.log | wc -l)" = 8
+          grep -hF 'OMA.EricksonBoundary.triangle_sizes' evidence/*.log
+          if grep -hF sorryAx evidence/*.log; then exit 1; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w253-1484-kernel-blocks
+          path: evidence/
