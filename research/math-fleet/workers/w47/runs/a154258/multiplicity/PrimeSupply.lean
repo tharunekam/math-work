@@ -1,6 +1,6 @@
 module
 
-public import PrimeScale
+public import IntegralPrimeScale
 public import FiberBudget
 public import Mathlib.Data.Nat.Prime.Basic
 
@@ -19,7 +19,7 @@ theorem odd_prime_supply (m : ℕ) (hm : 2 ≤ m) :
   have hp : Nat.primeCounting X = P.card+1 := by
     rw [← Nat.primesLE_card_eq_primeCounting]
     exact (Finset.card_erase_add_one h2).symm
-  have hraw := prime_scale m (by omega)
+  have hraw := integral_prime_scale m
   change X ≤ (Nat.primeCounting X+2)*m+1 at hraw
   rw [hp] at hraw
   refine ⟨P.toList,P.nodup_toList,by simpa only [Finset.length_toList] using hP,?_,?_⟩
