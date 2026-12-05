@@ -30,7 +30,7 @@ for path in sorted(base.glob('git-native-eight-*.jsonl.gz')):
 main_ref = json.loads((base/'live-canonical-ref.json').read_text())
 main_row = cache[main_ref['version']]
 canonical = main_row['paths']
-report = {'scope':scope, 'canonical_ref':main_ref, 'canonical_row':main_row,'native_sources':sources,'membership':{}}
+report = {'membership_scope':'Only open or merged PR revisions added or moved after the immutable baseline. Zero differences within these rows does not establish absence across the entire roster.', 'scope':scope, 'canonical_ref':main_ref, 'canonical_row':main_row,'native_sources':sources,'membership':{}}
 stamp = sys.argv[1] if len(sys.argv)>1 else '1002'
 for kind in ('open','merged'):
     membership = base/f'exact-{stamp}-{kind}-deltas.tsv'
