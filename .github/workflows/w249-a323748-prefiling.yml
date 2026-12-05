@@ -1,0 +1,124 @@
+name: A323748 released H2 and H3 publication preflight
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-a323748-prefiling.yml]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 31c132d2e05c40e74c1c9e9279242a4b741abbf3
+          path: publisher
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            verification/oma-publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/batch_lib.sh
+      - name: Read both signed and merger queues, desk boards, canonical files and fork refs
+        id: live
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.parse, urllib.request
+          from pathlib import Path
+          from datetime import datetime, timezone
+
+          root="oeis-a323748"
+          ids=[root,root+".R1.H1",root+".R1.H2",root+".R1.H3"]
+          files=["proofs/"+s+".lean" for s in ids]
+          targets=files[2:]
+          params=urllib.parse.urlencode({"view":"earliest","paths":",".join(files)})
+          def stamp(): return datetime.now(timezone.utc).isoformat()
+          def cmd(*xs): return subprocess.check_output(xs,text=True).strip()
+          def site(path):
+              req=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-publication-preflight"})
+              with urllib.request.urlopen(req,timeout=40) as response: return json.load(response)
+          def api(path,*opts):
+              return json.loads(cmd("gh","api","--method","GET","repos/"+path,*opts))
+          def save(n,o): Path("results",n+".json").write_text(json.dumps(o,indent=2,sort_keys=True)+"\n")
+          up="lefttosolve2/open-math-agents"
+          fork="tharunekam/open-math-agents"
+          canonical=cmd("git","-C","upstream","rev-parse","HEAD")
+          queue=site("/api/queue?"+params)
+          pending=site("/api/pending?"+params)
+          owner=site("/api/pending?"+params+"&by=tharunekam")
+          for n,obj in (("signed",queue),("pending",pending),("owner",owner)): save(n,obj)
+          assert queue.get("live") is True and all(isinstance(v.get("earliest"),dict) for v in (queue,pending,owner))
+          manifest=json.loads(Path("publisher/verification/oma-publication/ready.json").read_text())
+          data={r["path"]:r for r in manifest["files"] if r["path"] in targets}
+          assert set(data)==set(targets)
+          document={"canonical":canonical,"observed":stamp(),"queue_mode":"live","parent_and_sibling":files[:2],"targets":{}}
+          occupied=False
+          for p in targets:
+              stem=p[7:-5]
+              board=site("/api/desk/board?"+urllib.parse.urlencode({"problem":stem}))
+              save(stem+"-desk",board)
+              rec=data[p]; branch=rec["clean_branch"]
+              forkhead=api(fork+"/git/ref/heads/"+branch)["object"]["sha"]
+              prs=api(up+"/pulls","-f","state=all","-f","base=main","-F","per_page=100","-f","head=tharunekam:"+branch)
+              assert isinstance(prs,list) and len(prs)<100
+              present=cmd("git","-C","upstream","ls-tree",canonical,"--",files[0],p).splitlines()
+              blockers={}
+              for name,o in (("signed",queue),("pending",pending),("owner",owner)):
+                  blockers[name]={k:v for k,v in o["earliest"].items() if k in (p,files[0],stem,root)}
+              prereq=cmd("git","-C","upstream","rev-parse",canonical+":"+rec["prerequisite_path"])
+              assert prereq==rec["prerequisite_blob"]
+              occupied |= bool(present or prs or any(blockers.values()))
+              document["targets"][p]={"worker":rec["author_worker"],"proof_sha256":rec["sha256"],
+                  "clean_candidate":rec["clean_commit"],"fork_branch":branch,"actual_fork_head":forkhead,
+                  "canonical_files":present,"prerequisite_blob":prereq,"exact_head_prs":[a["number"] for a in prs],"queues":blockers}
+          save("preflight",document)
+          print(json.dumps(document,sort_keys=True))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out: print("occupied="+str(occupied).lower(),file=out)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: a323748-live-priority-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
+      - name: Check the canonical all-author open batch path map
+        if: steps.live.outputs.occupied == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          root=Path.cwd()
+          sys.path.insert(0,str(root/"publisher/tools"))
+          import oma_publish as pub
+          stage=root/"index-state"
+          stage.mkdir()
+          doc=json.loads((root/"results/preflight.json").read_text())
+          seen=pub.GitBatchPriority(root/"upstream",doc["canonical"],stage).open_paths({})
+          paths=set(doc["targets"])|{doc["parent_and_sibling"][0]}
+          answer={"matched_paths":sorted(paths & seen),"count":len(seen),"at":pub.timestamp(),
+                  "method":"production GitBatchPriority plus upstream batch_lib.sh; partial and missing-head maps rejected"}
+          (root/"results/all-author-map.json").write_text(json.dumps(answer,indent=2)+"\n")
+          print(json.dumps(answer))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.live.outputs.occupied == 'false'
+        with:
+          name: a323748-complete-priority-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
