@@ -61,23 +61,27 @@ theorem npsForwardWalk_bands (s : Finset Cell) (fuel : ℕ) (c : Cell)
     ∀ i, InBand M (D + fuel) ((npsForwardWalk s fuel rank c).1 i)
       ((hcForwardWalk s fuel fine c).1 i) := by
   induction fuel generalizing c rank fine D with
-  | zero => simpa [hcForwardWalk, npsForwardWalk] using And.intro rfl (And.intro hi h)
+  | zero => simpa [hcForwardWalk, npsForwardWalk] using And.intro (rfl : c = c) (And.intro hi h)
   | succ fuel ih =>
     have cEq := hcForwardChoice_coarse s c rank fine (by omega : 2 * D + 1 < M) hD hi h
-    rw [hcForwardWalk, npsForwardWalk, cEq]
+    have radius : D + ((fuel + 1 : ℕ) : ℤ) = D + 1 + (fuel : ℤ) := by
+      push_cast
+      ring
     cases hc : npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c)) with
-    | stop => exact ⟨rfl, hi, fun i => inBand_mono (h i) (by omega)⟩
+    | stop =>
+      simp only [hcForwardWalk,npsForwardWalk,cEq,hc]
+      exact ⟨rfl, hi, fun i => inBand_mono (h i) (by omega)⟩
     | right =>
       have Q := ih (hcRight c) (swapEntries c (hcRight c) rank)
         (hcSlideEdge c (hcRight c) (hc_ne_right c) 1 fine) (D := D+1) (by omega) (by omega)
         (swapEntries_injective _ _ hi)
         (hcSlideEdge_bands _ _ (hc_ne_right c) rank fine (by omega) h)
-      convert Q using 3 <;> push_cast <;> ring
+      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
     | down =>
       have Q := ih (hcDown c) (swapEntries c (hcDown c) rank)
         (hcSlideEdge c (hcDown c) (hc_ne_down c) (-1) fine) (D := D+1) (by omega) (by omega)
         (swapEntries_injective _ _ hi)
         (hcSlideEdge_bands _ _ (hc_ne_down c) rank fine (by omega) h)
-      convert Q using 3 <;> push_cast <;> ring
+      simpa only [hcForwardWalk,npsForwardWalk,cEq,hc,radius] using Q
 
 end TableauFleet
