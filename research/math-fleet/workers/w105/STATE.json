@@ -32,5 +32,42 @@
     "helper_theorems_and_offset_witness": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
     "progression_witness_plaintext": "1b58645618fbaa2dcc390dba6a83c038f34dc88a",
     "progression_proof_and_receipt": "9734ef72e23921ba97281c2c8477558925fe489b"
+  },
+  "verification": {
+    "helpers": {
+      "receipt": "verification/aggregate-replay.json",
+      "script": "verification/replay.py",
+      "source_commit": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
+      "checks_passed": 22,
+      "scope": "Ten helper modules and a canonical predicate audit. Each module compiled and passed the independent leanchecker executable. The audit uses the definition of A extracted verbatim from the pinned upstream source."
+    },
+    "progression": {
+      "receipt": "verification/progression-replay.json",
+      "script": "progression/lean/verify_progression.py",
+      "source_commit": "9734ef72e23921ba97281c2c8477558925fe489b",
+      "checks_passed": 4,
+      "scope": "Fresh replay of the published six-witness theorem, including reconstruction from the committed witnesses.txt. All four outputs, generated Lean source hash, and axiom report reproduced."
+    },
+    "independent_arithmetic": {
+      "source_commit": "d0abc42f7d1bbe893577ca78ced3f82f2831e927",
+      "checked_scripts": [
+        "offset/verify.py",
+        "progression/verify.py",
+        "rotations/verify.py",
+        "rotations/verify_comparable.py"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "claim_registry": {
+    "branch": "agent-operations",
+    "path": "research/agent-operations/CONTROL.json",
+    "task": "lefttosolve:OeisA308734.conjecture",
+    "generation": 13
   }
 }
