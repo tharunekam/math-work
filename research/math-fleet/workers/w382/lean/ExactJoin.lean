@@ -1,5 +1,6 @@
 import ParityJoin
 import TruthSelections
+import Unique45
 
 namespace Erdos142Interval90.ExactJoin
 
@@ -83,7 +84,7 @@ theorem unique_45_case {s : Nat → Bool} (free : Free s 45)
     (fixed : mask (fun j => s (2*j)) 0 23 = 5999941)
     (size : count (fun j => s (2*j+1)) 0 22 = 11) :
     mask (fun j => s (2*j+1)) 0 22 = 689079 :=
-  unique_if_singleton (p := 0) free (by intro j hj; omega) fixed size (by decide +kernel)
+  Erdos142Interval90.UniquePacking.unique_45_case free fixed size
 
 private def exampleBits (i : Nat) := (19575393196603 : Nat).testBit i
 

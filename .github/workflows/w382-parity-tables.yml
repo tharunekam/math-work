@@ -8,12 +8,16 @@ on:
       - 'research/math-fleet/workers/w382/lean/TruthColumns.lean'
       - 'research/math-fleet/workers/w382/lean/TruthSelections.lean'
       - 'research/math-fleet/workers/w382/lean/ExactJoin.lean'
+      - 'research/math-fleet/workers/w382/unique/**'
 permissions:
   contents: read
+concurrency:
+  group: w382-parity-column-integration
+  cancel-in-progress: true
 jobs:
   verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 110
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -23,48 +27,8 @@ jobs:
             research/math-fleet/workers/w382
             research/lefttosolve/oeis-a271648/checker
       - uses: ./current/research/math-fleet/workers/w382/extrema/setup
-      - name: Verify both independent mathematical components
-        run: |
-          python3 - <<'PY'
-          import os, sys, shutil, subprocess
-          from pathlib import Path
-          work = Path("current/research/math-fleet/workers/w382")
-          sys.path.insert(0, str(work / "extrema"))
-          from check import BASE, PIN, COMPILER, kernel, audit
-          original = Path("prior/research/math-fleet/workers/w128")
-          build = Path("build").resolve()
-          build.mkdir()
-          version = subprocess.check_output(["lean", "+" + PIN, "--version"], text=True).strip()
-          assert COMPILER in version
-          (build / "compiler.txt").write_text(version + "\n")
-          (build / "worker-commit.txt").write_text(os.environ["GITHUB_SHA"] + "\n")
-          for name in ("IntervalSearch", "SpanBounds", "Extrema"):
-              path, oid = BASE[name]
-              assert subprocess.check_output(["git", "hash-object", original / path], text=True).strip() == oid
-              shutil.copyfile(original / path, build / (name + ".lean"))
-              kernel(build, name)
-          targets = {"ParityJoin": ("ParityJoin", ("cannot_cover","keeps_free","covered")),
-                     "TruthColumns": ("TruthColumns", ("append_get","column_get","value_increment","population_at")),
-                     "TruthSelections": ("TruthColumns", ("select_keeps","mask_bounded","column_agrees","valid_rows_clear","valid_member","upper15")),
-                     "ExactJoin": ("ExactJoin", ("represents","unique_if_singleton","unique_45_case","realizes_unique_45_case"))}
-          failed = []
-          for module, (space, declarations) in targets.items():
-              shutil.copyfile(work / "lean" / (module + ".lean"), build / (module + ".lean"))
-              if module == "TruthSelections" and "TruthColumns" in failed:
-                  failed.append(module)
-                  continue
-              if module == "ExactJoin" and failed:
-                  continue
-              try:
-                  kernel(build, module)
-                  audit(build, "Audit" + module, [(module, "Erdos142Interval90." + space + "." + name)
-                                                  for name in declarations])
-              except RuntimeError as error:
-                  print(error, flush=True)
-                  failed.append(module)
-          if failed:
-              raise SystemExit("Failed modules: " + ", ".join(failed))
-          PY
+      - name: Check each forced bit and the attained unique selector
+        run: python3 current/research/math-fleet/workers/w382/unique/hosted.py prior/research/math-fleet/workers/w128 build
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -75,4 +39,5 @@ jobs:
             build/*.log
             build/*.jsonl
             build/*.txt
+            build/case-receipt.json
           retention-days: 30
