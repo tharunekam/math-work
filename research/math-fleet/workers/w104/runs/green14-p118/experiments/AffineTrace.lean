@@ -5,7 +5,7 @@ namespace Green14Direct
 def blankAffine : AffineMarks := ⟨0,0,0,0,0⟩
 
 theorem blankAffine_valid (c : Nat → Bool) : blankAffine.Valid c := by
-  constructor <;> intros <;> simp [blankAffine] at *
+  constructor <;> simp [tracks,blankAffine]
 
 def noteBlue (s : AffineMarks) (p : Nat) : AffineMarks :=
   {s with blue := s.blue ||| 2^p}
@@ -50,7 +50,7 @@ theorem runBits_hit (row : BoardRow) (is : List Nat) {i : Nat}
     simp only [runBits,Nat.testBit_or,Bool.or_eq_true]
     rcases List.mem_cons.mp inside with same | rest
     · subst j
-      exact Or.inl (by simp [Nat.testBit_two_pow])
+      exact Or.inl (by simp)
     · exact Or.inr (ih rest)
 
 structure AffineRow extends BoardRow where

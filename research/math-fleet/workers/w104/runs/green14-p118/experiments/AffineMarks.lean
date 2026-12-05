@@ -59,7 +59,8 @@ theorem affineBlue_sound {c : Nat → Bool} (nr : NoRedTriples c)
   have neq : q≠p := by
     intro same
     subst q
-    simp [Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_two_pow,hp] at safe
+    rw [Nat.testBit_xor,Nat.testBit_two_pow_sub_one,Nat.testBit_two_pow] at safe
+    simp [hp] at safe
   cases color : c q with
   | false => rfl
   | true =>
@@ -87,16 +88,16 @@ theorem affineRed_valid {c : Nat → Bool} (nr : NoRedTriples c)
     {s : AffineMarks} (good : s.Valid c) {p : Nat} (hp : p<218)
     (red : c p=true) : (affineRed s p).Valid c := by
   constructor
-  · exact newTrack good.mirror hp red (by dsimp; omega)
+  · exact newTrack good.mirror hp red (by omega)
   · exact newTrack good.twice hp red rfl
   · change tracks c (if p%2=0 then _ else _) _
     split
-    · exact newTrack good.evens hp red (by dsimp; omega)
+    · exact newTrack good.evens hp red (by omega)
     · exact good.evens
   · change tracks c (if p%2=0 then _ else _) _
     split
     · exact good.odds
-    · exact newTrack good.odds hp red (by dsimp; omega)
+    · exact newTrack good.odds hp red (by omega)
   · intro q hq hit
     change (s.blue ||| affineBlue s p).testBit q=true at hit
     rw [Nat.testBit_or,Bool.or_eq_true] at hit
