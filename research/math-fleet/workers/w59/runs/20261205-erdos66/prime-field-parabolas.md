@@ -6,6 +6,8 @@ Let `r_A(z)` count ordered pairs in `A × A` with sum `z`. For every sufficientl
 
 The constants are absolute. The origin is included in the maximum. The construction uses translates of an interval of slopes, then adds a small number of points to correct the origin. This is a finite-group statement.
 
+The family of parabolas, the translated slope interval and the quartic character-sum estimate are due to Cilleruelo, Ruzsa and Vinuesa, *Generalized Sidon sets*, Theorem 3.1 and its proof; their Theorem 4.1 also uses the padded cyclic embedding. Their stated conclusions are upper bounds for generalized Sidon sets. Here we keep both bounds and explicitly correct the origin to obtain a two-sided estimate on every row. [Cilleruelo, Ruzsa and Vinuesa, §§3–4](https://arxiv.org/abs/0909.5024)
+
 ## A translate with small signed sums
 
 Extend the quadratic character `χ` by `χ(0)=0`. For `b ∈ F_p` and `h=2,…,2L`, write
@@ -34,8 +36,8 @@ We need a bound on differences as well. For `z=(s,y)≠0`, the equation `(x,x²/
 
 ## Correcting the origin
 
-Choose a uniformly random `M`-element subset `R` of `A₀\{0}`, where `M=⌊(L²−1)/2⌋`. Its ambient size is `Q=L(p−1)`. Put `A=A₀∪(−R)`; this union is disjoint. In the zero row, exactly `2M` mixed pairs and no new–new pairs are added. Thus `|r_A(0)−L²|≤1`.
+Choose a subset `R` of `A₀\{0}` of size `M=⌊(L²−1)/2⌋` by the following greedy rule. This ambient set has `Q=L(p−1)` elements. Maintain that every nonzero `z` belongs to at most two translates `A₀−r` for `r∈R`, and that unordered pairs of distinct points of `R` have distinct sums. Both conditions hold at the start.
 
-Fix `z≠0`. The possible `r∈A₀\{0}` for which `a−r=z` with `a∈A₀` number at most `2L²` by the difference bound. For three distinct prescribed choices to lie in `R` has probability at most `(M/Q)³`. A union bound therefore gives probability `O((L³/p)³)` that three or more such choices lie in `R`. If this event fails, ordered mixed pairs contribute at most four new pairs to that row.
+For `r'≠r''` already selected, `(A₀−r')∩(A₀−r'')` has at most `2L²` points by the difference bound at `r'−r''`. Thus at most `2L² M²` nonzero rows have already been hit twice. Each such `z` forbids at most `2L²` future choices `r∈A₀` with `r+z∈A₀`, again by the difference bound. To preserve distinct off-diagonal sums, forbid points `r=r_j+r_k−r_i` with `r_i,r_j,r_k` already selected. This forbids at most `M³` points. Two different new off-diagonal pairs added in the same step cannot have the same sum by cancellation. Including already selected points, fewer than `M+4L⁴M²+M³=O(L⁸)` choices are forbidden. This is smaller than `Q` in the stated range for sufficiently large `p`. Taking the first remaining point in lexicographic order at each step produces the required `R`.
 
-For the pairs from `(−R)×(−R)`, the unordered distinct pairs `{r,r'}` with `r+r'=−z` form a matching of at most `L²` edges. The involution `r↦−z−r` has at most one fixed point. If there are at least two completely selected matching edges then four distinct specified elements lie in `R`; a union bound gives probability `O(L⁴(M/Q)⁴)=O(L⁸/p⁴)`. Otherwise at most two ordered off-diagonal pairs and one diagonal pair are added. Summing both bad-event probabilities over fewer than `p²` nonzero rows gives `O(L⁹/p + L⁸/p²)=o(1)` in the stated range. A choice exists with at most seven new ordered pairs per nonzero row. Together with the zero-row count this proves the claim.
+Now let `A=A₀∪(−R)`. This union is disjoint. In the zero row, precisely `2M` mixed pairs and no new–new pairs are added. Hence `|r_A(0)−L²|≤1`. At each nonzero `z`, the first greedy condition allows at most four ordered mixed pairs. Distinctness of the off-diagonal sums allows at most two ordered off-diagonal new–new pairs, and `2r=−z` has at most one solution because `p` is odd. Thus at most seven ordered pairs are added to any nonzero row. This proves the assertion. The translate `b` can likewise be selected by a finite scan.
