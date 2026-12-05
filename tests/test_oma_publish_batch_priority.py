@@ -89,17 +89,28 @@ class BatchPriority(TestCase):
         })
 
     def test_fork_sync_without_local_history_uses_a_server_verified_fast_forward(self):
-        old, canonical = "a" * 40, "b" * 40
-        for after in (old, canonical):
-            with self.subTest(after=after), ExitStack() as stack:
+        old, canonical, concurrent = (letter * 40 for letter in "abc")
+        for observed, after in ((old, old), (old, canonical), (canonical, canonical), (concurrent, concurrent)):
+            with self.subTest(observed=observed, after=after), ExitStack() as stack:
                 stack.enter_context(mock.patch.object(publisher, "fork_main_tip", side_effect=[old, after]))
                 stack.enter_context(mock.patch.object(publisher, "local_commit", return_value=False))
                 api = stack.enter_context(mock.patch.object(
                     publisher, "gh_json", side_effect=publisher.Unavailable("response lost")))
+                lookup = stack.enter_context(mock.patch.object(
+                    publisher, "github_main_ref", return_value={"id": "fork-main", "target": {"oid": observed}}))
+                graphql = stack.enter_context(mock.patch.object(
+                    publisher, "publisher_graphql", side_effect=publisher.Unavailable("response lost")))
                 git = stack.enter_context(mock.patch.object(publisher, "run"))
                 result = publisher.sync_fork_main("fork", canonical, False)
             api.assert_called_once_with("--method", "PATCH", f"repos/{publisher.FORK}/git/refs/heads/main",
                                         "-f", f"sha={canonical}", "-F", "force=false")
+            lookup.assert_called_once_with(publisher.FORK)
+            if observed == old:
+                graphql.assert_called_once()
+                self.assertIn("force: false", graphql.call_args.args[0])
+                self.assertEqual(graphql.call_args.kwargs, {"ref": "fork-main", "head": canonical})
+            else:
+                graphql.assert_not_called()
             git.assert_not_called()
             self.assertEqual(result, {"status": "current" if after == canonical else "retry",
                                       "head": after, "upstream": canonical})
