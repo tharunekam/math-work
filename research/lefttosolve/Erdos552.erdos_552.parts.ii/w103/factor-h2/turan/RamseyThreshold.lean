@@ -7,7 +7,7 @@ open SimpleGraph RamseyColorings
 
 /-- A center of large degree supplies distinct leaves of the required star. -/
 theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
-    (u : Fin N) (large : m≤G.degree u) : (Star m).IsContained G := by
+    (u : Fin N) (large : m≤G.degree u) : (RamseyColorings.Star m).IsContained G := by
   classical
   let e := Fintype.equivFinOfCardEq (G.card_neighborSet_eq_degree u)
   let ix : Fin m → Fin (G.degree u) := fun i => ⟨i.val,Nat.lt_of_lt_of_le i.isLt large⟩
@@ -21,12 +21,12 @@ theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj
     cases a with
     | inl x =>
       cases b with
-      | inl y => simp [Star,completeBipartiteGraph] at adj
+      | inl y => simp [RamseyColorings.Star,completeBipartiteGraph] at adj
       | inr j => exact edge j
     | inr i =>
       cases b with
       | inl y => exact (edge i).symm
-      | inr j => simp [Star,completeBipartiteGraph] at adj
+      | inr j => simp [RamseyColorings.Star,completeBipartiteGraph] at adj
   · intro a b eq
     cases a with
     | inl x =>
@@ -39,7 +39,7 @@ theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj
       | inr j => exact congrArg Sum.inr (distinct eq)
 
 def Forces (m N : Nat) : Prop :=
-  ∀ G : SimpleGraph (Fin N), (cycleGraph 4).IsContained G ∨ (Star m).IsContained Gᶜ
+  ∀ G : SimpleGraph (Fin N), (cycleGraph 4).IsContained G ∨ (RamseyColorings.Star m).IsContained Gᶜ
 
 /-- Nonemptiness is needed for a lower bound on the natural infimum. -/
 theorem nonempty (m : Nat) : {N | Forces m N}.Nonempty := by
@@ -84,7 +84,7 @@ theorem nonempty (m : Nat) : {N | Forces m N}.Nonempty := by
 noncomputable def threshold (m : Nat) : Nat := sInf {N | Forces m N}
 
 theorem lower {m k : Nat} (avoid : ∀ n≤m+k,
-    ∃ C : SimpleGraph (Fin n), (cycleGraph 4).Free C ∧ (Star m).Free Cᶜ) :
+    ∃ C : SimpleGraph (Fin n), (cycleGraph 4).Free C ∧ (RamseyColorings.Star m).Free Cᶜ) :
     m+k+1≤threshold m := by
   apply le_csInf (nonempty m)
   intro n hn

@@ -1,0 +1,83 @@
+name: W103 platform Ramsey graph thresholds
+on:
+  push:
+    branches: [research/math-fleet/w103-ramsey-platform-433]
+    paths:
+      - 'research/math-fleet/workers/w103-ramsey-prime-band/**'
+      - '.github/workflows/w103-ramsey-platform-433.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/Ramsey*.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w103-platform-ramsey-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - name: Check out the exact research revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          fetch-depth: 4
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
+            /research/math-fleet/workers/w103-ramsey-prime-band/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          persist-credentials: false
+      - name: Check out pinned formal-conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out pinned Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          git -C research cat-file -e 9d1f0132d956ee086a3be952533e94b569dcf444 || git -C research fetch --depth=1 origin 9d1f0132d956ee086a3be952533e94b569dcf444
+          installer=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$HOME/.elan/bin/lean" --version | tee ../receipt/lean-version.txt
+      - name: Build research modules and reimport all named theorems
+        run: |
+          set -euo pipefail
+          python3 -I research/research/math-fleet/workers/w103-ramsey-prime-band/check.py "$PWD/research" "$PWD/formal" "$PWD/mathlib" "$PWD/receipt"
+      - name: Check the additional prime-square and universal Ramsey bounds
+        run: |
+          set -euo pipefail
+          packet="$PWD/research/research/math-fleet/workers/w103-ramsey-prime-band"
+          python3 -I "$packet/check_square.py" "$packet" "$PWD/mathlib" "$PWD/receipt"
+      - name: Archive source, logs, bindings and raw verdict
+        if: always()
+        run: |
+          mkdir -p receipt
+          if [ -d receipt/objects ]; then rm -r receipt/objects; fi
+          cd receipt
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          files = sorted(p for p in Path('.').rglob('*') if p.is_file() and p.name != 'SHA256SUMS')
+          Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in files))
+          PY
+      - name: Upload verification receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w103-prime-square-ramsey-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error

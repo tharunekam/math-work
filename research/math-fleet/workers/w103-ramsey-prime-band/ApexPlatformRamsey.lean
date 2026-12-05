@@ -65,15 +65,15 @@ theorem two_deletions {p : Nat} (hp : TruncatedOrders.Prime p) (odd : p%2=1) :
       (p*p-2)+p+1 := by
   let m := p*p-2
   obtain ⟨g,avoid⟩ := ApexEndpointOrder.witness odd hp
-  have noBlue : (Star m).Free (asSimple g)ᶜ := by
+  have noBlue : (RamseyColorings.Star m).Free (asSimple g)ᶜ := by
     rintro ⟨star⟩
     apply avoid
     refine ⟨star (Sum.inl 0),fun i=>star (Sum.inr i),?_,?_⟩
     · intro i j eq
       exact Sum.inr_injective (star.injective eq)
     · intro i
-      exact star.toHom.map_adj (show (Star m).Adj (Sum.inl 0) (Sum.inr i) by
-        simp [Star,completeBipartiteGraph])
+      exact star.toHom.map_adj (show (RamseyColorings.Star m).Adj (Sum.inl 0) (Sum.inr i) by
+        simp [RamseyColorings.Star,completeBipartiteGraph])
   have bottom := RamseyThreshold.lower (m:=m) (k:=p)
     (fun n small=>RamseyColorings.restrict (asSimple g) small (native_free g) noBlue)
   rw [PlatformRamsey.threshold_eq] at bottom
