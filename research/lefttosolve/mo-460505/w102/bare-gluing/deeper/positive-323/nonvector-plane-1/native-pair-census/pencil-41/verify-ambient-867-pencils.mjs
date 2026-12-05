@@ -11,10 +11,13 @@ import {study,folder,read} from './inputs.mjs';
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const add=(x,y)=>x||y?(x+y)%3+3*add(Math.floor(x/3),Math.floor(y/3)):0;
 const neg=x=>add(x,x),rep=x=>Math.min(x,neg(x));
-const temp=mkdtempSync(join(tmpdir(),'w102-867-'));
+const precomputed=process.env.W102_867_CATALOG;
+const temp=precomputed||mkdtempSync(join(tmpdir(),'w102-867-'));
 try{
  const command=fileURLToPath(new URL('./verify-ambient-867.mjs',import.meta.url));
- execFileSync(process.execPath,['--max-old-space-size=80',command],{env:{...process.env,W102_EXPORT_867:temp},stdio:'inherit'});
+ if(!precomputed)execFileSync(process.execPath,['--max-old-space-size=80',command],{env:{...process.env,W102_EXPORT_867:temp},stdio:'inherit'});
+ assert.equal(digest(readFileSync(join(temp,'initial.txt'))),'dc53148a53f26b72b18b00a386f1908b4b27458d7278bbc2ece5fd0f8c3984bf');
+ assert.equal(digest(readFileSync(join(temp,'cases.txt'))),'91be448161dd0b7a4a23f066531f7f40dcf45c8b1176bf8b0b856c35e25f7ae3');
  const lines=(f)=>readFileSync(join(temp,f),'utf8').trim().split('\n').map(l=>l.split(' ').map(Number));
  const baseline=new Map(lines('initial.txt'));
  const rows=lines('cases.txt').map(r=>({id:r[0],space:r[1],template:r[2],pairs:Array.from({length:13},(_,j)=>r.slice(3+2*j,5+2*j))}));
@@ -45,4 +48,4 @@ try{
  }
  assert.deepEqual([...remaining],doc.remaining_design_ids);
  console.log(JSON.stringify({pencil_rejections:doc.certificates.length,replayed_operations:tally,remaining:remaining.size}));
-}finally{rmSync(temp,{recursive:true,force:true});}
+}finally{if(!precomputed)rmSync(temp,{recursive:true,force:true});}
