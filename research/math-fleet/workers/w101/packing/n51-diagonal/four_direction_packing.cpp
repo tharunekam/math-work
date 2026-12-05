@@ -45,7 +45,7 @@ struct Tile {int k,x,y,w,h;};
 struct Corner {int x=0,y=0,dx=0,dy=0,n=1000;M orient[2]{};};
 struct Search {
   int side,first,order;
-  std::uint64_t budget,nodes=0,lineCuts=0,cornerCuts=0,mandatoryCuts=0;
+  std::uint64_t budget,nodes=0,lineCuts=0,cornerCuts=0,mandatoryCuts=0,capacityCuts=0;
   bool partial=false,found=false;
   std::array<Row,cap> rows{},cols{};
   std::array<int,cap+1> edgeX{},edgeY{};
@@ -69,6 +69,55 @@ struct Search {
     const Row starts=row.ends(1);
     for(int i=0;i<3;++i)for(M b=starts.a[i];b;b&=b-1){
       int x=64*i+std::countr_zero(b);if(!spans[row.extent(x,1)])return false;
+    }
+    return true;
+  }
+  bool cellCapacity(M labels,const std::vector<int>& yc,const std::vector<int>& xc) const {
+    const int nx=static_cast<int>(xc.size())-1,ny=static_cast<int>(yc.size())-1;
+    std::array<int,cap+1> xindex{};for(int i=0;i<=nx;++i)xindex[xc[i]]=i;
+    const int largest=std::bit_width(labels),smallest=std::countr_zero(labels)+1;
+    struct Box{int l,r,b,t,cap;};
+    std::vector<Box> boxes;
+    bool fits=false;
+    for(int b=0;b<ny;++b){
+      Row common=rows[yc[b]];
+      for(int t=b;t<ny;++t){
+        if(t>b)for(int z=0;z<3;++z)common.a[z]&=rows[yc[t]].a[z];
+        if(!(common.a[0]|common.a[1]|common.a[2]))break;
+        int h=yc[t+1]-yc[b];if(h<smallest)continue;
+        Row starts=common.ends(1);
+        for(int z=0;z<3;++z)for(M bits=starts.a[z];bits;bits&=bits-1){
+          int x=64*z+std::countr_zero(bits),w=common.extent(x,1);
+          int capacity=std::min(largest,std::min(w,h)-(w==h));
+          if(capacity<smallest)continue;
+          fits|=capacity==largest;
+          boxes.push_back({xindex[x],xindex[x+w],b,t+1,capacity});
+        }
+      }
+    }
+    if(!fits)return false;
+    // Every cell of a fitting empty box admits a placement of its maximal oblong
+    // by sliding along both coordinates. Descending capacities charge each cell once.
+    std::sort(boxes.begin(),boxes.end(),[](const Box& a,const Box& b){return a.cap>b.cap;});
+    std::vector<Row> covered(ny);
+    std::array<int,52> capacities{};
+    int totalCovered=0;
+    for(const auto& box:boxes){
+      for(int y=box.b;y<box.t;++y){
+        Row& slice=covered[y];
+        for(int x=box.l;x<box.r;++x)if(!slice.bit(x)){
+          slice.a[x/64]|=M{1}<<(x%64);
+          int a=(xc[x+1]-xc[x])*(yc[y+1]-yc[y]);
+          capacities[box.cap]+=a;totalCovered+=a;
+        }
+      }
+    }
+    int full=0,available=0,demand=0;
+    for(int k=1;k<=largest;++k){if(labels&(M{1}<<(k-1)))full+=k*(k+1);}
+    if(totalCovered!=full)return false;
+    for(int k=1;k<=largest;++k) {
+      if(labels&(M{1}<<(k-1)))available+=k*(k+1);
+      demand+=capacities[k];if(demand>available)return false;
     }
     return true;
   }
@@ -207,6 +256,7 @@ struct Search {
     }
     ycuts.push_back(side);xcuts.push_back(side);
     if(!mandatory(left,lens,ycuts,xcuts)){++mandatoryCuts;return;}
+    if(!cellCapacity(left,ycuts,xcuts)){++capacityCuts;return;}
     const Corner c=choose(left,ycuts);
     if(!c.n||c.n==1000){++cornerCuts;return;}
     M options=c.orient[0]|c.orient[1];
@@ -231,7 +281,7 @@ int main(int argc,char**argv){
  int area=0;for(M v=mask;v;v&=v-1){int j=std::countr_zero(v)+1;area+=j*(j+1);}
  if(area!=side*side)return 2;
  Search s(side,k,ord,std::stoull(argv[4]));Tile first{k,0,0,k+1,k};s.place(first,1);s.fixed.push_back(first);s.dfs(mask^(M{1}<<(k-1)));
- std::cout<<"status="<<(s.found?"witness":s.partial?"partial":"exhausted")<<"\nnodes="<<s.nodes<<"\nline_cuts="<<s.lineCuts<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
+ std::cout<<"status="<<(s.found?"witness":s.partial?"partial":"exhausted")<<"\nnodes="<<s.nodes<<"\nline_cuts="<<s.lineCuts<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\ncapacity_cuts="<<s.capacityCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
  if(s.found)for(auto t:s.proof)std::cout<<"tile "<<t.k<<" "<<t.x<<" "<<t.y<<" "<<t.w<<" "<<t.h<<"\n";
  return 0;
 }
