@@ -858,7 +858,7 @@ inductive Phase | inputReverse | inputRestore | outputReverse | outputRestore
 
 instance : Fintype Phase where
   elems := {.inputReverse, .inputRestore, .outputReverse, .outputRestore}
-  complete ph := by cases ph <;> first | decide | simp
+  complete ph := by cases ph <;> decide
 
 abbrev Work (m : TM2ComputableAux A A) := Unit ⊕ m.tm.K
 abbrev Alphabet (m : TM2ComputableAux A A) : K ⊕ Work m → Type :=
@@ -941,6 +941,8 @@ theorem entry_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => 
   · rfl
   · rfl
   · funext j
+    trans base m s j
+    · cases j <;> rfl
     change base m s j =
       Transfer.data (base m s) (.inl port) (.inr (.inl ())) (s.stk port) [] j
     unfold Transfer.data
@@ -949,13 +951,14 @@ theorem entry_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => 
     cases j with
     | inl k =>
       by_cases h : k = port
-      · subst k; simp <;> rfl
+      · subst k; simp
       · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
       | inr k => simp
 
+omit [Fintype A] [Inhabited A] in
 theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List A) :
     inputCfg m port s (some (.inl .inputRestore)) [] xs =
@@ -972,16 +975,17 @@ theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =
     cases j with
     | inl k =>
       by_cases h : k = port
-      · subst k; simp <;> rfl
+      · subst k; simp
       · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
       | inr k =>
         by_cases h : k = m.tm.k₀
-        · subst k; simp <;> rfl
+        · subst k; simp
         · simp_all
 
+omit [Fintype A] [Inhabited A] in
 theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List A) :
     unloadCfg m port s (some (.inl .outputRestore)) [] xs =
@@ -998,14 +1002,14 @@ theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K 
     cases j with
     | inl k =>
       by_cases h : k = port
-      · subst k; simp <;> rfl
+      · subst k; simp
       · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
       | inr k =>
         by_cases h : k = m.tm.k₁
-        · subst k; simp <;> rfl
+        · subst k; simp
         · simp_all
 
 theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
@@ -1016,6 +1020,10 @@ theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
   · rfl
   · rfl
   · funext j
+    have hb : base m ⟨s.state, Function.update s.stk port ys⟩ j =
+        ((routine m port).boundary none ⟨s.state, Function.update s.stk port ys⟩).stk j := by
+      cases j <;> rfl
+    refine Eq.trans ?_ hb
     change Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) [] ys j =
       base m ⟨s.state, Function.update s.stk port ys⟩ j
     unfold Transfer.data clear
@@ -1024,7 +1032,7 @@ theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
     cases j with
     | inl k =>
       by_cases h : k = port
-      · subst k; simp <;> rfl
+      · subst k; simp
       · simp_all
     | inr w =>
       cases w with
@@ -1034,6 +1042,7 @@ theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
 end Lax218471Proofs.Call
 
 end
+
 -- Original module Lax218471Proofs.CallSimulation
 section
 
@@ -1073,6 +1082,7 @@ theorem embedding_cfg (m : TM2ComputableAux A A) (s : Store (fun _ : K => A) σ)
           | inl u => rfl
           | inr k => exact False.elim (hj k rfl)
 
+omit [Fintype A] [Inhabited A] in
 theorem load_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List (m.tm.Γ m.tm.k₀)) :
     loadCfg m port s (some (.inr m.tm.main)) [] xs =
@@ -1091,9 +1101,10 @@ theorem load_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A
       | inr k =>
         by_cases h : k = m.tm.k₀
         · subst k
-          simp [initList] <;> rfl
+          simp [initList]
         · simp_all [initList]
 
+omit [Fintype A] [Inhabited A] in
 theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (ys : List (m.tm.Γ m.tm.k₁)) :
     unloadCfg m port s (some (.inl .outputReverse)) ys [] =
@@ -1112,7 +1123,7 @@ theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
       | inr k =>
         by_cases h : k = m.tm.k₁
         · subst k
-          simp [haltList] <;> rfl
+          simp [haltList]
         · simp_all [haltList]
 
 theorem callee_runs (m : TM2ComputableAux A A) (port : K)

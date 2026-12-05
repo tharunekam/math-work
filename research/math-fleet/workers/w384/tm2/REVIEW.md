@@ -27,8 +27,12 @@ The exact source passed canonical lint. The reviewer also checked the official a
 
 ## Lean 4.33.1 compatibility revision
 
-The first stock checker rejected the source. Its raw diagnostic archive has SHA-256 `09f54c3acc270333286a6a4a9669b7af0712b518ca56a24af3ad5de4d66c1532`. The adjacent patch adapts dependent stack updates, output alphabet transports and finite label enumeration to this version of Lean. It also resolves the warnings recorded by that checker. The machine definitions and composition statement retain their original attribution. To reproduce the candidate from the upstream assembly, run the first assembly above, then run `cd packet && git apply ../lean-4.33.1.patch`. The revised file contains 63182 bytes and has SHA-256 `952dfffedfa3e761fef0e5fc82a29f78ade75b99e49aacc344f8a96eb80609f2`. The new candidate awaits an independent complete kernel receipt.
+The first stock checker rejected the source. Its raw diagnostic archive has SHA-256 `09f54c3acc270333286a6a4a9669b7af0712b518ca56a24af3ad5de4d66c1532`. The adjacent patch adapts dependent stack updates, output alphabet transports and finite label enumeration to this version of Lean. It also resolves the warnings recorded by that checker. The machine definitions and composition statement retain their original attribution. To reproduce the candidate from the upstream assembly, run the first assembly above, then run `cd packet && git apply ../lean-4.33.1.patch`. The current file contains 63500 bytes and has SHA-256 `1bec91e5b75df4e165c6dc6b054769c3da22e279a99ff2373f956cadf03d85de`. The new candidate awaits an independent complete kernel receipt.
 
 ## Dependent-stack diagnostics
 
 The second source package at ab99f33ffc2ac997afd68a4562d2a28dd4ceb46b triggered run 47535837398. While it queued, standalone native Lean 4.33.1 diagnostics exposed additional proof-transport goals at the source and destination stacks. The third source revision substitutes equalities before simplifying both dependent functions and their updates. The adjacent native diagnostics verify the four stack equalities from the call interface, both simulation transfer lemmas, and the underlying typed update operations. The complete composition theorem is checked separately.
+
+## Boundary stack equations
+
+Run 47539434642 elaborated the simulation transfer lemmas and reported two errors in the call module. Each error compared two dependent matches at a variable tape index. The new proof passes through the base stack and splits the tape index to reduce both matches. The remaining diagnostics concerned unused tactics and section variables. The cumulative compatibility patch reproduces the complete revised proof from the original library assembly.

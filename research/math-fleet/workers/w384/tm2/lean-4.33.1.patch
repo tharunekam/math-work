@@ -100,14 +100,16 @@
 +
 +instance : Fintype Phase where
 +  elems := {.inputReverse, .inputRestore, .outputReverse, .outputRestore}
-+  complete ph := by cases ph <;> first | decide | simp
++  complete ph := by cases ph <;> decide
  
  abbrev Work (m : TM2ComputableAux A A) := Unit ⊕ m.tm.K
  abbrev Alphabet (m : TM2ComputableAux A A) : K ⊕ Work m → Type :=
-@@ -919,12 +941,20 @@
+@@ -919,13 +941,24 @@
    · rfl
    · rfl
    · funext j
++    trans base m s j
++    · cases j <;> rfl
 +    change base m s j =
 +      Transfer.data (base m s) (.inl port) (.inr (.inl ())) (s.stk port) [] j
 +    unfold Transfer.data
@@ -119,17 +121,20 @@
 -        · subst k; simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine]
 -        · simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine, h]
 -    | inr w => cases w <;> simp [Routine.boundary, inputCfg, Transfer.cfg, Transfer.data, base, routine]
+-
 +      by_cases h : k = port
-+      · subst k; simp <;> rfl
++      · subst k; simp
 +      · simp_all
 +    | inr w =>
 +      cases w with
 +      | inl u => cases u; simp
 +      | inr k => simp
- 
++
++omit [Fintype A] [Inhabited A] in
  theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
      (xs : List A) :
-@@ -934,18 +964,23 @@
+     inputCfg m port s (some (.inl .inputRestore)) [] xs =
+@@ -934,19 +967,25 @@
    · rfl
    · rfl
    · funext j
@@ -144,7 +149,7 @@
 -        · subst k; simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, clear]
 -        · simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, clear, h]
 +      by_cases h : k = port
-+      · subst k; simp <;> rfl
++      · subst k; simp
 +      · simp_all
      | inr w =>
 -        cases w with
@@ -153,16 +158,19 @@
 -            by_cases h : k = m.tm.k₀
 -            · subst k; simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base]
 -            · simp [inputCfg, loadCfg, Transfer.cfg, Transfer.data, base, h]
+-
 +      cases w with
 +      | inl u => cases u; simp
 +      | inr k =>
 +        by_cases h : k = m.tm.k₀
-+        · subst k; simp <;> rfl
++        · subst k; simp
 +        · simp_all
- 
++
++omit [Fintype A] [Inhabited A] in
  theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
      (xs : List A) :
-@@ -955,18 +990,23 @@
+     unloadCfg m port s (some (.inl .outputRestore)) [] xs =
+@@ -955,18 +994,23 @@
    · rfl
    · rfl
    · funext j
@@ -177,7 +185,7 @@
 -        · subst k; simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base, clear]
 -        · simp [unloadCfg, outputCfg, Transfer.cfg, Transfer.data, base, clear, h]
 +      by_cases h : k = port
-+      · subst k; simp <;> rfl
++      · subst k; simp
 +      · simp_all
      | inr w =>
 -        cases w with
@@ -190,15 +198,19 @@
 +      | inl u => cases u; simp
 +      | inr k =>
 +        by_cases h : k = m.tm.k₁
-+        · subst k; simp <;> rfl
++        · subst k; simp
 +        · simp_all
  
  theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
      (ys : List A) :
-@@ -976,17 +1016,24 @@
+@@ -976,12 +1020,24 @@
    · rfl
    · rfl
    · funext j
++    have hb : base m ⟨s.state, Function.update s.stk port ys⟩ j =
++        ((routine m port).boundary none ⟨s.state, Function.update s.stk port ys⟩).stk j := by
++      cases j <;> rfl
++    refine Eq.trans ?_ hb
 +    change Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) [] ys j =
 +      base m ⟨s.state, Function.update s.stk port ys⟩ j
 +    unfold Transfer.data clear
@@ -211,7 +223,7 @@
 -        · simp [outputCfg, Transfer.cfg, Transfer.data, base, clear, Routine.boundary, routine, h]
 -    | inr w => cases w <;> simp [outputCfg, Transfer.cfg, Transfer.data, base, Routine.boundary, routine]
 +      by_cases h : k = port
-+      · subst k; simp <;> rfl
++      · subst k; simp
 +      · simp_all
 +    | inr w =>
 +      cases w with
@@ -220,12 +232,7 @@
  
  end Lax218471Proofs.Call
  
- end
--
- -- Original module Lax218471Proofs.CallSimulation
- section
- 
-@@ -1006,6 +1053,7 @@
+@@ -1006,6 +1062,7 @@
      | .inr (.inl _) => []
      | .inr (.inr k) => c.stk k
  
@@ -233,7 +240,15 @@
  theorem embedding_cfg (m : TM2ComputableAux A A) (s : Store (fun _ : K => A) σ)
      (c : m.tm.Cfg) :
      (embedding m).cfg Sum.inr (some (.inl .outputReverse)) (s.state, none) (base m s) c =
-@@ -1033,15 +1081,18 @@
+@@ -1025,6 +1082,7 @@
+           | inl u => rfl
+           | inr k => exact False.elim (hj k rfl)
+ 
++omit [Fintype A] [Inhabited A] in
+ theorem load_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
+     (xs : List (m.tm.Γ m.tm.k₀)) :
+     loadCfg m port s (some (.inr m.tm.main)) [] xs =
+@@ -1033,16 +1091,20 @@
    · rfl
    · rfl
    · funext j
@@ -249,17 +264,20 @@
 -            by_cases h : k = m.tm.k₀
 -            · subst k; simp [loadCfg, Transfer.cfg, Transfer.data, base, combined, initList]
 -            · simp [loadCfg, Transfer.cfg, Transfer.data, base, combined, initList, h]
+-
 +      cases w with
 +      | inl u => cases u; simp
 +      | inr k =>
 +        by_cases h : k = m.tm.k₀
 +        · subst k
-+          simp [initList] <;> rfl
++          simp [initList]
 +        · simp_all [initList]
- 
++
++omit [Fintype A] [Inhabited A] in
  theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
      (ys : List (m.tm.Γ m.tm.k₁)) :
-@@ -1051,15 +1102,18 @@
+     unloadCfg m port s (some (.inl .outputReverse)) ys [] =
+@@ -1051,15 +1113,18 @@
    · rfl
    · rfl
    · funext j
@@ -280,12 +298,12 @@
 +      | inr k =>
 +        by_cases h : k = m.tm.k₁
 +        · subst k
-+          simp [haltList] <;> rfl
++          simp [haltList]
 +        · simp_all [haltList]
  
  theorem callee_runs (m : TM2ComputableAux A A) (port : K)
      (s : Store (fun _ : K => A) σ) (xs : List (m.tm.Γ m.tm.k₀))
-@@ -1110,7 +1164,7 @@
+@@ -1110,7 +1175,7 @@
      (unloadCfg m port s (some (.inl .outputRestore)) []
        (((ys.map m.outputAlphabet.symm).map (id ∘ m.outputAlphabet)).reverse ++ ([] : List A)))
      ((ys.map m.outputAlphabet.symm).length + 1) at h₄
@@ -294,7 +312,7 @@
      List.map_id_fun, List.append_nil, List.length_map, output_join] at h₄
    have h₅ := Transfer.runs (Δ := Alphabet (K := K) m) (register m) (.inr (.inl ())) (.inl port) (by simp)
      id id (.inl .outputRestore) none (code m port) rfl
-@@ -1248,7 +1302,9 @@
+@@ -1248,7 +1313,9 @@
      cases j with
      | inl k =>
          by_cases h : k = input
@@ -305,7 +323,7 @@
          · simp [initList, machine, Routine.boundary, ioStore, h]
      | inr w => simp [initList, machine, Routine.boundary]
  
-@@ -1262,7 +1318,9 @@
+@@ -1262,7 +1329,9 @@
      cases j with
      | inl k =>
          by_cases h : k = output
@@ -316,7 +334,7 @@
          · simp [haltList, machine, Routine.boundary, ioStore, h]
      | inr w => simp [haltList, machine, Routine.boundary]
  
-@@ -1340,8 +1398,14 @@
+@@ -1340,8 +1409,14 @@
    intro a
    change TM2OutputsInTime (RoutineMachine.machine r input output initial)
      ((ea a).map id) (some ((eb (f a)).map id)) ((steps * overhead.comp size).eval (ea a).length)
@@ -333,7 +351,7 @@
  
  end Lax218471Proofs.Substitution
  
-@@ -1379,7 +1443,7 @@
+@@ -1379,7 +1454,7 @@
  theorem pushBudget_le_machinePushBudget (tm : FinTM2) (k : tm.K)
      (l : tm.Λ) :
      pushBudget tm k (tm.m l) ≤ machinePushBudget tm k := by
@@ -342,7 +360,7 @@
    exact Finset.le_sup (f := fun l => pushBudget tm k (tm.m l))
      (Finset.mem_univ l)
  
-@@ -1389,7 +1453,7 @@
+@@ -1389,7 +1464,7 @@
      (S : ∀ k, List (tm.Γ k)) (target : tm.K) :
      ((TM2.stepAux q s S).stk target).length ≤
        (S target).length + pushBudget tm target q := by
