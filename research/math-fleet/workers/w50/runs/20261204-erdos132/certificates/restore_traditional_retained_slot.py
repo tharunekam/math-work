@@ -17,6 +17,7 @@ from zipfile import ZipFile
 PRODUCER = "385499fdce772ede8df7d08b1eae1c8d809a4dc8"
 RUN = "47557699978"
 LEAN = "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
+PRIVATE_SOURCE_MANIFEST = "cebd131e68951572f13020904c48f174621c4841c7bd151ed62c853cdd7af23c"
 PUBLIC = {
     "RetainedSixClassification": "acbc3890959a2d19766b64cb4519c3d2f07e67aeb5b1783b435ead3cce29d5d1",
     "RetainedSixIsolated": "0a6c1f85b343caf152a7e79d3d05b8ef6f59ef09f0f34798b4984eeb2901f283",
@@ -58,6 +59,9 @@ def install(archive, output, expected_sha256):
                 "unexpected theorem endpoint")
         imports = data["import_sha256"]
         private_sources = data["private_source_sha256"]
+        canonical = json.dumps(private_sources, sort_keys=True, separators=(",", ":")).encode("ascii")
+        require(hashlib.sha256(canonical).hexdigest() == PRIVATE_SOURCE_MANIFEST,
+                "input sources differ from the twelve individually verified producer transcripts")
         seen_roots, seen_modules = set(), set()
         for shard in data["numeric_private_shards"]:
             first, last = shard["first"], shard["last"]
