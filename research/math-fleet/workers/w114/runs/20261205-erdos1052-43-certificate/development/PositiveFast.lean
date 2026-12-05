@@ -86,4 +86,15 @@ theorem derive_of_checked {l b c D : ℕ} {xs : List ℕ} {p : Prices} {cs : Lis
     Derives (l+1) b c D xs.toFinset :=
   PositiveCheck.derive_of_checked (implies_original ok) sub
 
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 8000000 in
+theorem row47 : rowCheck 47 1 268435456 [13,19,31,43,47]
+    ⟨128,1024,13,16777216,176603,[32801,223697,33894,32801,44740]⟩
+    (children 47 1 268435456 [13,19,31,43,47] 128) = true := by decide +kernel
+
+set_option maxRecDepth 65536 in
+set_option maxHeartbeats 8000000 in
+theorem row113 : rowCheck 113 1 33554432 [13,31,43,113]
+    ⟨114,912,7,16777216,176603,[36833,36833,36833,36833]⟩ [] = true := by decide +kernel
+
 end MathFleet.W114.PositiveFast
