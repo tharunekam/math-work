@@ -71,7 +71,56 @@ theorem word_model {m : ℕ} (w : List Bool) (hm : w.length=m) (t : Tip) :
   change encode (List.ofFn f) (tipOfFin (tipIndex t))=encode w t
   rw [tip_roundtrip,show List.ofFn f=w from List.ofFn_getElem]
 
+/-- The triangle indexed by one fixed binary word has exactly three sites. -/
+noncomputable def triangle {m : ℕ} (w : Fin m → Bool) : Finset Plane :=
+  univ.image (fun a : Fin 3 => embed (code m (w,a)))
+
+theorem triangle_card {m : ℕ} (w : Fin m → Bool) : (triangle w).card=3 := by
+  classical
+  have inj : Function.Injective (fun a : Fin 3 => embed (code m (w,a))) := by
+    intro a b eq
+    exact congrArg Prod.snd (code_injective m (embed_injective eq))
+  unfold triangle
+  rw [card_image_of_injective _ inj]
+  decide
+
+theorem triangles_disjoint {m : ℕ} (u v : Fin m → Bool) (uv : u≠v) :
+    Disjoint (triangle u) (triangle v) := by
+  classical
+  apply Finset.disjoint_left.mpr
+  intro x hx hy
+  obtain ⟨i,_,rfl⟩ := mem_image.mp hx
+  obtain ⟨j,_,eq⟩ := mem_image.mp hy
+  exact uv (congrArg Prod.fst (code_injective m (embed_injective eq.symm)))
+
+theorem sites_eq_union_triangles (m : ℕ) :
+    sites m=(univ : Finset (Fin m → Bool)).biUnion triangle := by
+  classical
+  ext x
+  constructor
+  · intro hx
+    obtain ⟨⟨w,i⟩,_,rfl⟩ := mem_image.mp hx
+    exact mem_biUnion.mpr ⟨w,mem_univ _,mem_image_of_mem _ (mem_univ i)⟩
+  · intro hx
+    obtain ⟨w,_,hw⟩ := mem_biUnion.mp hx
+    obtain ⟨i,_,rfl⟩ := mem_image.mp hw
+    exact mem_image_of_mem _ (mem_univ (w,i))
+
+/-- Every side of every terminal triangle has the same Euclidean length. -/
+theorem terminal_distance {m : ℕ} (w : Fin m → Bool) (a b : Fin 3) (ab : a≠b) :
+    dist (embed (code m (w,a))) (embed (code m (w,b)))=Real.sqrt ((3 : ℝ)^m) := by
+  have st : tipOfFin a≠tipOfFin b := fun h => ab (tip_injective h)
+  have norm : normSq (code m (w,a)) (code m (w,b)) = (3 : ℤ)^m := by
+    simpa [code] using equilateral (List.ofFn w) (tipOfFin a) (tipOfFin b) st
+  have sq : (dist (embed (code m (w,a))) (embed (code m (w,b))))^2=(3 : ℝ)^m := by
+    rw [← embed_norm,norm]
+    norm_cast
+  rw [← sq,Real.sqrt_sq dist_nonneg]
+
 end Erdos132.EisensteinPlanarFamily
 
 #print axioms Erdos132.EisensteinPlanarFamily.sites_card
 #print axioms Erdos132.EisensteinPlanarFamily.word_model
+
+#print axioms Erdos132.EisensteinPlanarFamily.terminal_distance
+#print axioms Erdos132.EisensteinPlanarFamily.sites_eq_union_triangles

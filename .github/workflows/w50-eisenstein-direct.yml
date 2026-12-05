@@ -78,4 +78,11 @@ jobs:
             python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
             echo "::endgroup::"
           done
+          # Check downstream interfaces independently when a prerequisite is still elaborating.
+          for name in EisensteinGradeCriterion EisensteinRowCriterion; do
+            cp "$packet/incidence/diagnostics/$name.lean" "$name.lean" || exit 1
+            echo "::group::conditional diagnostic $name"
+            lean -o "$name.olean" "$name.lean" || echo "::notice::conditional diagnostic had an elaboration error"
+            echo "::endgroup::"
+          done
           exit "$failed"
