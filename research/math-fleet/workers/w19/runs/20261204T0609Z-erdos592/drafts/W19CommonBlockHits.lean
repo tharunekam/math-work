@@ -10,7 +10,7 @@ variable {V : Type u} [LinearOrder V] [WellFoundedLT V]
 The blocks need not be neighborhoods of designated centers. -/
 def hit (G : SimpleGraph V) (R : Set V) : List (Set V) → Set V → Set V
   | [], T => T
-  | B :: L, T => hit G R L (T \\ residual G R B)
+  | B :: L, T => hit G R L (T \ residual G R B)
 
 omit [LinearOrder V] [WellFoundedLT V] in
 theorem mem_hit (G : SimpleGraph V) (R : Set V) (L : List (Set V))
@@ -64,11 +64,11 @@ theorem localized [Countable V] [Nonempty V] {γ : Ordinal.{u}}
   have small (B : Set V) (hB : B ∈ L) :
       typeLT (residual G R B) < typeLT V :=
     stop B (hL B hB).1 (hL B hB).2.1 (hL B hB).2.2
-  have hTD : typeLT (T \\ D : Set V) = typeLT V :=
+  have hTD : typeLT (T \ D : Set V) = typeLT V :=
     (W19NeighborhoodPruning.delete_small hV T (hT.trans hV) D
       (hD.trans_eq hV)).trans hV.symm
-  have hf := hit_full hV G R L small (T \\ D) hTD
-  have eq : hit G R L (T \\ D) =
+  have hf := hit_full hV G R L small (T \ D) hTD
+  have eq : hit G R L (T \ D) =
       {y : V | y ∈ T ∧ y ∉ D ∧ ∀ B ∈ L, ∃ x ∈ B, G.Adj x y} := by
     ext y
     rw [mem_hit]
@@ -83,10 +83,10 @@ theorem localized [Countable V] [Nonempty V] {γ : Ordinal.{u}}
       exact hn.2 x hx hxy
   rwa [eq] at hf
 
+omit [LinearOrder V] [WellFoundedLT V] in
 /-- If prescribed blocks are disjoint, a single endpoint hitting each
 has a distinct neighbor for each block. This allows arbitrary finite
 multiplicity, without assuming a common choice of intermediate vertex. -/
-omit [LinearOrder V] [WellFoundedLT V] in
 theorem distinct_witnesses (G : SimpleGraph V) {ι : Type*} (B : ι → Set V)
     (disj : ∀ i j, i ≠ j → Disjoint (B i) (B j))
     (y : V) (hits : ∀ i, ∃ x ∈ B i, G.Adj x y) :
