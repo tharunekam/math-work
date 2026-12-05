@@ -1,0 +1,19 @@
+# Fifteen equally weighted colours
+
+The largest ordered triple density of a tetrahedron-free fifteen-colour template is **1875/3375 = 5/9**, using Markström's historical ordinary fourteen-vertex enumeration together with the independently computed direction bounds in this run. Each point of the weight simplex with coordinates in fifteenths also satisfies this bound by cloning. The cyclic 5,5,5 construction attains it.
+
+## Fourteen-colour premise
+
+Write E for the number of ordinary triples, A for directed pairs, and B=2E+A. The fourteen-colour results establish B≤506 when E≤218 and B≤505 when E=219. The finite ordinary upper bound is 220. The 286 supplied optimum skeletons at E=220 all satisfy B≤505. The sibling directory uniform-fourteen/historical-coverage contains a separate coverage audit: the 286 masks realize pairwise distinct isomorphism types, and Markström's published census reports exactly 286 optimum types. The use of the historical enumeration is explicit.
+
+In every fourteen-colour case it follows that **6B+E≤3254**. For E≤218 use 6·506+218=3254. At 219 and 220 use 6·505+220=3250.
+
+## Deletion argument
+
+Given a template on fifteen colours, write Bᵥ,Eᵥ for the score and ordinary count after deleting colour v. Each ordinary edge survives twelve deletions; each direction survives thirteen. Consequently Σᵥ(6Bᵥ+Eᵥ)=12·13E+6·13A=78B. Therefore 78B≤15·3254=48810, which gives B≤625 by integrality. Three times this score is the numerator of the ordered density. The balanced witness has 275 ordinary triples and 75 directed pairs, hence B=625.
+
+More generally, let m≥3 and N≥m. For a uniformly random m-subset S, an ordinary triple survives with probability p₃=(m)₃/(N)₃ and a direction with probability p₂=(m)₂/(N)₂. Thus the expectation of B(S)+2(N−m)/(m−2)·E(S) is p₂ B(N). For integer cardinalities, this is a double-counting identity, requiring no randomness assumptions on the template.
+
+## Checks
+
+Run `node check.mjs` in this directory. It checks every one of the 50625 ordered quadruples of the fifteen-colour construction, the deletion arithmetic, and an independent threshold check on all 8 supplied 275-edge and 280 supplied 274-edge representatives. The universal deletion argument already covers these two cases. The finite fourteen-to-fifteen argument and the external census are separate from the fully general limiting problem in Erdős 712.
