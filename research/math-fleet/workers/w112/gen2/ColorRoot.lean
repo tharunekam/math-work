@@ -75,7 +75,7 @@ theorem registered_of_n_add_two_colors {m n k : ℕ} {X : Family m} (hn : 0<n) (
     by_contra out
     have mem : T∈C := Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,out⟩
     exact distinct ((proper T mem) vt wt same)
-  have lower := W112.RainbowFaces.lower_of_complete_pair (by omega : 2≤n) (by omega : n≤m) hY dy ay v w pair maximal
+  have lower := W112.RainbowFaces.lower_of_complete_pair (by omega : 2≤n) (by omega : n≤ m) hY dy ay v w pair maximal
   have stop : Stopping C := by
     have st := missing_stops (d:=n-1) hY dy ay (by omega) maximal
     rwa [show n-1+1=n by omega] at st
