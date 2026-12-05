@@ -1,0 +1,41 @@
+name: W48 depth-15 cubic deadline search
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-depth15-search.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/Depth15HostedRequest.json'
+permissions:
+  contents: write
+concurrency:
+  group: w48-depth15-hosted
+  cancel-in-progress: false
+env:
+  GIT_AUTHOR_NAME: w48 depth-15 search
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: w48 depth-15 search
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  exhaust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Compile exact seed verifier
+        run: c++ -std=c++17 -O3 -Wall -Wextra research/lefttosolve/Erdos41.erdos_41/depth15_seed.cpp -o depth15_seed
+      - name: Exhaust or checkpoint the assigned range
+        run: python research/lefttosolve/Erdos41.erdos_41/depth15_hosted.py --shard ${{ matrix.shard }} --minutes 75
+  tally:
+    needs: exhaust
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Verify contiguous coverage and publish a completed result
+        run: python research/lefttosolve/Erdos41.erdos_41/depth15_hosted.py
