@@ -1,0 +1,39 @@
+{
+  "source_commit": "67a7ccf88fe12b09486c770467cb44b251b90e41",
+  "file": "W19PairRamsey.lean",
+  "sha256": "ce98ce5788cac28cfe6a11a8effe71297b29675e6cc66fcc384c292dd8105fd3",
+  "version": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "--version"
+    ],
+    "stdout": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "compile": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "-o",
+      "W19PairRamsey.olean",
+      "W19PairRamsey.lean"
+    ],
+    "stdout": "",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "audit_source": "import W19PairRamsey\n#print axioms W97PairRamsey.homogeneous_pairs\n",
+  "audit": {
+    "command": [
+      "lean",
+      "+leanprover/lean4:v4.33.1",
+      "Audit.lean"
+    ],
+    "stdout": "'W97PairRamsey.homogeneous_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "exit_status": 0
+  },
+  "official_root_check": false
+}
