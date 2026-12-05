@@ -10,17 +10,25 @@ open OMA.S_mo_270482
 including a skew shape and the empty cell set. -/
 noncomputable def rowMajorTableau (s : Finset Cell) : StandardTableau s := by
   classical
-  let key : ↥s → Lex (ℕ × ℕ) := fun c => toLex c.val
-  let _ : LinearOrder ↥s := LinearOrder.lift' key (by
-    intro a b h
-    exact Subtype.ext (toLex.injective h))
-  let rank := (Fintype.orderIsoFinOfCardEq (↥s) (Fintype.card_coe s)).symm
-  refine ⟨rank.toEquiv, ?_, ?_⟩
+  let embed : Cell ↪ Lex Cell := toLex.toEmbedding
+  let ordered := s.map embed
+  let e : ↥s ≃ ↥ordered := {
+    toFun x := ⟨embed x.val, Finset.mem_map.mpr ⟨x.val, x.property, rfl⟩⟩
+    invFun y := ⟨ofLex y.val, by
+      obtain ⟨a,mem,eq⟩ := Finset.mem_map.mp y.property
+      rw [← eq]
+      exact mem⟩
+    left_inv _ := rfl
+    right_inv _ := rfl }
+  let rank := (ordered.orderIsoOfFin (show ordered.card = s.card by simp [ordered])).symm
+  refine ⟨e.trans rank.toEquiv, ?_, ?_⟩
   · intro a b hr hc
+    change rank (e a) < rank (e b)
     apply rank.strictMono
     change toLex a.val < toLex b.val
     exact Prod.Lex.toLex_lt_toLex.mpr (Or.inr ⟨hr, hc⟩)
   · intro a b _ hr
+    change rank (e a) < rank (e b)
     apply rank.strictMono
     change toLex a.val < toLex b.val
     exact Prod.Lex.toLex_lt_toLex.mpr (Or.inl hr)
