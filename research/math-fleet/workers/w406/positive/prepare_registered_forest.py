@@ -9,10 +9,13 @@ Derives proof terms are compiled from source by that checker.
 import argparse
 import hashlib
 import json
+import importlib.util
 import os
 from pathlib import Path
 import shutil
+import tempfile
 
+from audit_graph import ZERO, ZERO_BLOB, records
 from prepare import RUN, prepare
 from render_positive_forest import DIRECTORY
 from stage_forest import SOURCE
@@ -56,7 +59,7 @@ def verify(package, published):
         raise ValueError("missing or extraneous numerical olean")
     return manifest, facts
 
-def configure(workspace, package, published):
+def configure(workspace, package, published, frontier):
     manifest, facts = verify(package, published)
     evidence, formal = workspace / "evidence", workspace / "formal"
     lib = formal / ".lake/build/lib/lean"
@@ -67,9 +70,9 @@ def configure(workspace, package, published):
     req = read_json(evidence / REQUEST)
     original = {m["name"]: m for m in req["modules"]}
     sources = package / "modules"
-    def add(name, report=()):
+    def add(name, report=(), source_root=sources):
         path = Path(*name.split(".")).with_suffix(".lean")
-        src = sources / path
+        src = source_root / path
         dest = DEV / ("ForestRegistered_" + name.replace(".", "_") + ".lean")
         shutil.copyfile(src, evidence / dest)
         return {"name": name, "path": str(dest), "axioms": list(report)}
@@ -94,21 +97,51 @@ def configure(workspace, package, published):
     (evidence / final_path).write_text((SOURCE / "Complete43.lean").read_text())
     modules.append({"name": W406 + "Complete43", "path": str(final_path),
                     "axioms": [W406 + "Complete43.finish43", W406 + "Complete43.registered_of_zero_cuts"]})
+    # Parent W406 verified these precise 1,121 original terminal constructors
+    # in native run 47563825147. Recheck them with the original Mathlib predicate.
+    renderer = frontier / "render_terminals.py"
+    entrypoint = frontier / "RegisteredFrontier.lean"
+    if hash_file(renderer) != "6a868dfd70e2762ce9286999b99ba1e10349af1c743083de02d35db37e8e20ed":
+        raise ValueError("unexpected terminal frontier renderer")
+    if hash_file(entrypoint) != "593230fd4873acfdf6ff84073ea0f9fb011163bd8162d3866ee31c3f8451a1cf":
+        raise ValueError("unexpected registered terminal frontier theorem")
+    spec = importlib.util.spec_from_file_location("w406_terminal_frontier", renderer)
+    terminal = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(terminal)
+    with tempfile.TemporaryDirectory() as directory:
+        location = Path(directory)
+        report = terminal.render(records(evidence, ZERO, ZERO_BLOB), location)
+        cutpath = str(DIRECTORY / "Cuts.lean")
+        if report["source_sha256"][cutpath] != manifest["source_sha256"][cutpath]:
+            raise ValueError("zero and positive proofs supply different CutProofs")
+        if (report["terminal"], report["remaining"], report["groups"]) != (1121, 3837, 155):
+            raise ValueError("unexpected verified terminal frontier")
+        for i in range(report["groups"]):
+            modules.append(add(W406 + f"Forest47.Terminals{i:03d}", source_root=location))
+        modules.append(add(W406 + "Forest47.TerminalFrontier", [W406 + "Forest47.supplyTerminalCuts"], location))
+    frontier_path = DEV / "ForestRegistered_Frontier.lean"
+    shutil.copyfile(entrypoint, evidence / frontier_path)
+    modules.append({"name": W406 + "RegisteredFrontier", "path": str(frontier_path),
+                    "axioms": [W406 + "Complete43.registered_of_nonterminal_cuts"]})
     req["modules"] = modules
-    req["purpose"] = "All 3972 positive Derives terms for 47, then the full original 43 row conditional on exactly 4958 original zero Valid roots"
+    req["purpose"] = "All 3972 positive Derives terms for 47, the full original 43 row, and elimination of 1121 terminal roots, leaving exactly 3837 original nonterminal obligations"
     (evidence / REQUEST).write_text(json.dumps(req, indent=2) + "\n")
     for relative in sorted(facts):
         target = lib / relative
         target.parent.mkdir(exist_ok=True, parents=True)
         shutil.copyfile(sources / relative, target)
     return {"canonical_modules_to_check": len(modules), "historical_fact_oleans_verified": len(facts),
-            "actual_zero_boundary_obligations": manifest["counts"]["zero_edges"],
-            "requested_theorem": W406 + "Complete43.registered_of_zero_cuts"}
+            "original_zero_boundary_obligations": manifest["counts"]["zero_edges"],
+            "terminal_roots_discharged": report["terminal"], "remaining_zero_boundary_obligations": report["remaining"],
+            "terminal_native_run": 47563825147, "requested_theorem": W406 + "Complete43.registered_of_nonterminal_cuts"}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("workspace", type=Path)
     p.add_argument("package", type=Path)
     p.add_argument("published_receipt", type=Path)
+    p.add_argument("--frontier", type=Path, default=SOURCE.parent / "zero/frontier",
+                   help="W406 terminal frontier sources from the verified 4cdf3e8c checkout")
     args = p.parse_args()
-    print(json.dumps(configure(args.workspace.resolve(), args.package.resolve(), args.published_receipt.resolve()), indent=2))
+    print(json.dumps(configure(args.workspace.resolve(), args.package.resolve(), args.published_receipt.resolve(),
+                               args.frontier.resolve()), indent=2))
