@@ -21,7 +21,8 @@ jobs:
           set -euo pipefail
           cd research/math-fleet/workers/w160/vega16/capacity-polytope
           python3 verify.py | tee replay.json
+          python3 verify_stars.py | tee star-replay.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w160-complete-vertex-replay
-          path: research/math-fleet/workers/w160/vega16/capacity-polytope/replay.json
+          path: research/math-fleet/workers/w160/vega16/capacity-polytope/*replay.json
