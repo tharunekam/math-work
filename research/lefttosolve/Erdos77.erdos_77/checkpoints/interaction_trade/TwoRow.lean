@@ -99,7 +99,7 @@ theorem at_most_two_rows {n : Nat} {J : Type*} [Fintype J] (hn : n ≤ 2)
     by_cases h : i.val = 1
     · simp [idx, tag, h]
     · have hzero : i.val = 0 := by omega
-      simp [idx, tag, h, hzero]
+      simp [idx, tag, hzero]
   let padded (b : Bool) (j : J) : ℝ := if h : idx b < n then w ⟨idx b, h⟩ j else 1
   have hpos (b : Bool) (j : J) : 0 < padded b j := by
     unfold padded
