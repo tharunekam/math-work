@@ -1,0 +1,101 @@
+name: W102 guarded registry renewal
+on:
+  push:
+    branches:
+      - research/math-fleet/w102
+    paths:
+      - .github/workflows/w102-guarded-lease.yml
+permissions:
+  contents: write
+concurrency:
+  group: w102-guarded-registry-renewal
+  cancel-in-progress: false
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+      - name: Run official planner against pinned central and legacy snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          export REGISTRY=research/agent-operations/CONTROL.json
+          export LEGACY=research/math-fleet/CONTROL.json
+          export CHECKPOINT=3cda92bfa6908508dfff93a82ddbc52f031adeb8
+          export CHECKPOINT_PATH=research/lefttosolve/mo-460505/w102/constructions/order9-cap/ORDER9-CAP.md
+          git fetch --no-tags --depth=1 origin "$CHECKPOINT"
+          git cat-file -e "$CHECKPOINT:$CHECKPOINT_PATH"
+          work="$(mktemp -d)"
+          # A successful expired claim is followed by a fresh guarded heartbeat.
+          for attempt in 1 2 3 4 5; do
+            git fetch --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            export HEAD_OLD="$(git rev-parse refs/remotes/origin/agent-operations)"
+            export LEGACY_HEAD="$(git rev-parse refs/remotes/origin/math-fleet-control)"
+            git show "$HEAD_OLD:$REGISTRY" > "$work/central.json"
+            git show "$LEGACY_HEAD:$LEGACY" > "$work/legacy.json"
+            git show "$HEAD_OLD:tools/agent_claims.py" > "$work/agent_claims.py"
+            export BLOB="$(git rev-parse "$HEAD_OLD:$REGISTRY")"
+            export LEGACY_BLOB="$(git rev-parse "$LEGACY_HEAD:$LEGACY")"
+            python3 - "$work" <<'PY'
+          import datetime as dt, json, os, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          state = json.loads((p/"central.json").read_bytes())
+          rec = state["tasks"]["lefttosolve:mo-460505"]
+          now = dt.datetime.now(dt.timezone.utc)
+          live = rec["expires_at"] is not None and dt.datetime.fromisoformat(rec["expires_at"]) > now
+          if rec["run_id"] != "w102-geometry-continuation" or rec["phase"] != "work":
+              raise SystemExit("Different owner or phase; no write.")
+          a = dict(op="heartbeat" if live else "claim", track="lefttosolve", task="mo-460505",
+                   run_id=rec["run_id"], now=now.isoformat())
+          if live:
+              a.update(generation=rec["generation"], checkpoint=dict(commit=os.environ["CHECKPOINT"], path=os.environ["CHECKPOINT_PATH"]))
+          (p/"action.json").write_text(json.dumps(a))
+          PY
+            python3 "$work/agent_claims.py" --state "$work/central.json" --action "$work/action.json" --head "$HEAD_OLD" --blob "$BLOB" --legacy-state "$work/legacy.json" --legacy-head "$LEGACY_HEAD" --legacy-blob "$LEGACY_BLOB" > "$work/proposal.json"
+            python3 - "$work" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          proposal = json.loads((p/"proposal.json").read_bytes())
+          if not proposal["changed"]:
+              raise SystemExit("Planner refused: "+proposal["status"])
+          before = json.loads((p/"central.json").read_bytes())
+          after = json.loads(proposal["content"])
+          k = "lefttosolve:mo-460505"
+          assert after["revision"] == before["revision"]+1
+          assert {i:v for i,v in before["tasks"].items() if i!=k} == {i:v for i,v in after["tasks"].items() if i!=k}
+          assert after["tasks"][k]["run_id"] == "w102-geometry-continuation"
+          (p/"next.json").write_bytes(proposal["content"].encode())
+          print("Planner:",proposal["status"],"generation:",after["tasks"][k]["generation"])
+          PY
+            test "$(git hash-object "$work/next.json")" = "$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["new_blob"])' "$work/proposal.json")"
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$LEGACY_HEAD" || continue
+            git checkout --detach "$HEAD_OLD"
+            cp "$work/next.json" "$REGISTRY"
+            git add "$REGISTRY"
+            op="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["op"])' "$work/action.json")"
+            git commit -m "agent-operations: guarded W102 $op"
+            if ! git push origin HEAD:refs/heads/agent-operations; then
+              continue
+            fi
+            committed="$(git rev-parse HEAD)"
+            git fetch --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations
+            git show "refs/remotes/origin/agent-operations:$REGISTRY" > "$work/readback.json"
+            python3 - "$work" "$committed" <<'PY'
+          import json, pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          k="lefttosolve:mo-460505"
+          actual=json.loads((p/"readback.json").read_bytes())["tasks"][k]
+          expected=json.loads((p/"next.json").read_bytes())["tasks"][k]
+          assert actual==expected, "W102 task changed after publication; stop"
+          print("Verified registry commit:",sys.argv[2])
+          print(json.dumps(actual,sort_keys=True))
+          PY
+            if [ "$op" = heartbeat ]; then exit 0; fi
+          done
+          echo "No verified heartbeat after bounded CAS retries"
+          exit 1
