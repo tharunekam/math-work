@@ -114,3 +114,21 @@ A short arithmetic certificate avoids numerical integration. Use the maximum of 
     (λ,t) = (21/50,11/21), (141/200,27/47), (11/8,7/11).
 
 The representation follows by subtracting successive tangent slopes and intercepts, or by expanding the pieces at their crossings. For these t, upper bounds for 10⁶t^(2/3) are respectively 649804,691052,739839, each checked by cubing positive rational numbers. Thus Σ λ[1−3t^(2/3)+2t]≥33567221/200000000, giving the claimed rational bound. This optimizes the middle-point method only; it does not claim a sharp bound on B₃ counting moments.
+
+## Stability and a strict universal gap from the angular coefficient
+
+There is an absolute δ>0 for which the limsup of the cubic log-band averages over **all** integer B₃ sets and bands with log(V/U)→∞ is at most 3/(1+J/2)−δ. Here J is the angular integral above. This strictness argument does not supply a numerical δ.
+
+For a limiting invariant tangent law Π write Z=μ([0,1]) and Z_t=t^(−1/3)μ([0,t]), with common third moment M. Retaining the mixed term in the two-larger-points calculation instead of immediately applying Hölder gives
+
+    1 ≥ (2+J)M/6
+        + (1/2) ∫_(3/2)^2 [s/(s−1)³] t^(2/3) [M−E_Π(ZZ_t²)] ds,
+        t=1/s.
+
+Indeed the limiting mean of C(x)C(tx)²/x is t^(2/3)E(ZZ_t²), while both pure cubes give M and tM. Every term is bounded uniformly, so passage through the compact s-integral follows by dominated convergence. This argument applies to bands from a varying family of B₃ sets: the triple upper count is uniform, and scaled measures in the integral have subsequential empirical limits on a common compact closure. All fixed finite cutoff scales have negligible log-frequency as the bands grow. Consequently the limits are supported on accumulation points with scales going to infinity. The finite signed capacity passes to each such point by the same atom-removal and vague-limit argument as in [StationaryTangents.md](StationaryTangents.md). Dilation invariance holds by endpoint telescoping. Thus the recurrence and absolute-continuity exclusion in [UnconditionalStationaryTangents.md](UnconditionalStationaryTangents.md) apply to this varying-family law as well. The quotient tests are continuous at its atomless tangents and uniformly bounded by the triple count.
+
+The nonnegative defect admits the exact identity
+
+    3[M−E(ZZ_t²)] = E[(Z−Z_t)²(Z+2Z_t)] ≥ E|Z−Z_t|³.
+
+If there were no strict universal gap, a sequence of sets and bands approaching the angular coefficient would yield M=3/(1+J/2)>0. Its integral defect must vanish. Hence for almost every μ, r^(−1/3)μ([0,r]) equals μ([0,1]) for Lebesgue-almost every r∈[1/2,2/3]. The equality extends to every r in this interval by continuity. Invariance under each positive rational dilation, followed by continuity once again, implies that v_μ(x)=x^(−1/3)μ([0,x]) satisfies v_μ(xr)=v_μ(x) for all x>0 and all r∈[1/2,2/3]. Ratios of two such r contain an open neighborhood of 1; products of that neighborhood cover the positive half-line. Thus v_μ is constant. The corresponding tangent has cumulative mass Zx^(1/3) and, for Z>0, the absolutely continuous density Z/(3x^(2/3)). Stationary singularity forces Z=0 almost surely, contradicting M>0. This proves the strict gap. In particular any possible positive-liminf profile must have actual dilation variation at a positive set of these ratios.
