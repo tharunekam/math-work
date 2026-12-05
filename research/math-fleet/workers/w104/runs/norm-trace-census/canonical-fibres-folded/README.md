@@ -1,0 +1,5 @@
+# Canonical witnesses from the folded curve and larger fibres
+
+The 42 proposed Lean theorems are about OMA.S_oeis_a401119.diffUnif in the original GaloisField model. Each lower bound has a polynomial-basis row, with 332 derivative values in total. This run reuses the original canonical-anchor generator and checker, the SHA-protected packed arithmetic import, Lean 4.33.1 and the pinned upstream statement.
+
+The packet includes all eighteen inverse-ground exclusions from the complete outer degree-76 census, both orientations of the new degree-88 geometric witness, newly computed witnesses in degrees 84,92,100,108,116,120, and improved multiplicities in degrees 24,40,70. The eight or more points in a larger fibre are all supplied. The workflow generates each original-row theorem, transfers it through canonical_lower_bound, then imports the resulting modules again and audits the axioms. The source commit triggers verification. An actual successful checker receipt is required to call any result here kernel-certified.
