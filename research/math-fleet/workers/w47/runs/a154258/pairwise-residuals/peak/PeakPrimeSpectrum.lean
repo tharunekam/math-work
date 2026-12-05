@@ -1044,6 +1044,9 @@ theorem represented_iff (x : Nat) : Represented x ↔ x ∈ primeShifts := by
     change y=x at he
     subst y
     obtain ⟨hs,sb,ht,tb,had,he,hb,ho⟩ := valid
+    change s < 69 at sb
+    change t < 36 at tb
+    change x+3 ≤ target at hb
     have sf := tableCorrect s (by omega)
     have tf := tableCorrect t (by omega)
     change tab s + tab t ^ 2 = x at he
