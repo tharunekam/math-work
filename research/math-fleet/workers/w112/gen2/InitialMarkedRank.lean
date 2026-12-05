@@ -60,7 +60,7 @@ private theorem marked_star_even {m n : ℕ} (q T : Face m) (v : Fin m) (hn : 2�
       obtain ⟨j,_,rfl⟩ := Finset.mem_image.mp old
       exact st ((Finset.subset_insert j s).trans inside)
     rw [empty]
-    decide
+    rfl
 
 /-- A cover by full-rank initially marked charts forces the preceding layer to
 be present without acyclicity or maximality assumptions. -/
@@ -108,7 +108,12 @@ theorem complete_of_cover {m n : ℕ} {X : Family m} (hn : 2≤n) (room : n≤ m
     obtain ⟨T,_dt,yes,_away,odd⟩ := full {q} coords (Finset.singleton_nonempty q)
     by_cases inside : q⊆T
     · exact out (complex.2 _ yes q (Finset.card_pos.mp (by omega)) inside)
-    · simp [inside] at odd
+    · change ((({q} : Family m).filter (· ⊆ T)).card)%2=1 at odd
+      have pos' : 0<(({q} : Family m).filter (· ⊆ T)).card := by omega
+      obtain ⟨s,hs⟩ := Finset.card_pos.mp pos'
+      obtain ⟨sing,sub⟩ := Finset.mem_filter.mp hs
+      obtain rfl := Finset.mem_singleton.mp sing
+      exact inside sub
 
 /-- Exact binary characterization for the registered acyclic input. -/
 theorem cover_iff_previous_complete {m n : ℕ} {X : Family m} (hn : 2≤n)
