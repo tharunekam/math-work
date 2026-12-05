@@ -1,0 +1,41 @@
+name: W94 reconcile canonical proof paths
+on:
+  push:
+    branches: [research/math-fleet/w94]
+    paths: [.github/workflows/w94-reconcile-submissions.yml]
+permissions:
+  contents: read
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          sparse-checkout: research/agent-operations
+          path: coordination
+          persist-credentials: false
+      - name: Match exact paths and proof digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          git clone --depth=1 --single-branch --branch main --filter=blob:none --no-checkout https://github.com/lefttosolve2/open-math-agents upstream
+          python3 - <<'PY'
+          import json, subprocess, hashlib
+          from pathlib import Path
+          def git(*args):
+              return subprocess.check_output(["git","-C","upstream",*args])
+          j=json.loads(Path('coordination/research/agent-operations/CONTROL.json').read_text())
+          raw=git('ls-tree','-r','HEAD','proofs').decode()
+          entries={l.split('\t')[1]:l.split()[2] for l in raw.splitlines()}
+          print('upstream='+git('rev-parse','HEAD').decode().strip(), 'registry_revision='+str(j['revision']))
+          found=[]
+          for key,t in j['tasks'].items():
+              if not key.startswith('lefttosolve:') or t['phase'] not in ('submitted','ready','blocked','work'): continue
+              path='proofs/'+key.split(':',1)[1]+'.lean'
+              if path not in entries: continue
+              dig=hashlib.sha256(git('cat-file','blob',entries[path])).hexdigest()
+              found.append({'target':key,'phase':t['phase'],'blob':entries[path],'canonical_sha256':dig,'registered_sha256':t.get('proof_sha256'),'publication':t.get('submission'),'checkpoint':t.get('checkpoint')})
+          print(json.dumps(found,sort_keys=True))
+          PY
