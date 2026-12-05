@@ -59,6 +59,8 @@ theorem sparse_forest_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLConf
     then Fin.castLE cap (H.equivFin ⟨A,h⟩) else tail ∅
   have inj : Set.InjOn c (H : Set (Finset (Fin n))) := by
     intro A hA B hB eqn
+    change A ∈ H at hA
+    change B ∈ H at hB
     have labels : Fin.castLE cap (H.equivFin ⟨A,hA⟩) = Fin.castLE cap (H.equivFin ⟨B,hB⟩) := by
       simpa only [c, dif_pos hA, dif_pos hB] using eqn
     exact congrArg Subtype.val (H.equivFin.injective (Fin.castLE_injective cap labels))
