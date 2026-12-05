@@ -12,9 +12,9 @@ int size128(B x) {return popcount(uint64_t(x))+popcount(uint64_t(x>>64));}
 int bit128(B x){return uint64_t(x)?countr_zero(uint64_t(x)):64+countr_zero(uint64_t(x>>64));}
 struct Row {unsigned mask=0,pos=0;};
 struct Audit{
- int b,lower;
+ int b,lower; bool relativeTrivalent=false;
  vector<int> odd;
- unsigned long long leaf=0,fill=0,dense=0,boards=0,dependent=0,multi=0,units=0,failed=0;
+ unsigned long long leaf=0,fill=0,dense=0,boards=0,dependent=0,multi=0,units=0,failed=0,trivalent=0;
  array<int,512> tri_id{};
  vector<int> tets,fives,placement;
  vector<B> bd;
@@ -91,6 +91,12 @@ struct Audit{
    if(count<=6 && test(test,0)){units++;return;}
    multi++;return;
   }
+  if(relativeTrivalent){
+   for(Row r:oddRows)if(popcount(r.mask)!=3)abort();
+   for(int i=0;i<(int)rows.size();i++)if(i!=skip&&i!=skip2&&popcount(rows[i].mask)>3)abort();
+   if(oddRows.empty())abort();
+   trivalent++;return;
+  }
   for(Row r:oddRows)if(abs(score(r,gauges[0],all))==1){units++;return;}
   for(unsigned s=0;s<(1u<<(b-1));s++){
    bool singleton=false;
@@ -132,14 +138,16 @@ struct Audit{
    B target=0;for(int t:odd)if(!(t>>apex&1))target^=B(1)<<tri_id[inverse[t]];
    for(int g=0;9*g<=4*b;g++)choose(apex,g,0,target);
   }
-  cout<<"columns "<<b<<" lower_rows "<<lower<<" leaves "<<leaf<<" fillings "<<fill<<" dense "<<dense<<" boards "<<boards<<" binary_rank_failure "<<dependent<<" unresolved_multicomponent "<<multi<<" signed_tree_units "<<units<<" unresolved "<<failed<<"\n";
+  cout<<"columns "<<b<<" lower_rows "<<lower<<" leaves "<<leaf<<" fillings "<<fill<<" dense "<<dense<<" boards "<<boards<<" binary_rank_failure "<<dependent<<" unresolved_multicomponent "<<multi<<" relative_trivalent_connected "<<trivalent<<" signed_tree_units "<<units<<" unresolved "<<failed<<"\n";
  }
 };
 int main(int argc,char**argv){
- if(argc!=3)return 2;
+ if(argc!=3&&argc!=4)return 2;
  int b=atoi(argv[1]),m=atoi(argv[2]);if(b<1||b>15)return 2;
  int count=0,mask;vector<int> O;cin>>count;
  while(cin>>mask)O.push_back(mask);
  if(O.empty())return 2;
- Audit a(b,m,O);a.run();return (a.failed||a.multi)?1:0;
+ Audit a(b,m,O);a.relativeTrivalent=argc==4;
+ if(a.relativeTrivalent&&O.size()!=20)return 2;
+ a.run();return (a.failed||a.multi)?1:0;
 }
