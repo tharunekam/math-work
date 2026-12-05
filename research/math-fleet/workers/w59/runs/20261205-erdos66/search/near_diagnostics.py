@@ -1,4 +1,4 @@
-"""Recompute exact ordered row violations for an optimization candidate."""
+"""Recompute ordered row violations, e.g. python near_diagnostics.py experiments/doubling-candidate-8192.json."""
 import argparse
 from collections import Counter
 import hashlib
