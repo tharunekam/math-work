@@ -47,7 +47,9 @@ jobs:
                   if attempted.returncode:
                       data = json.loads(subprocess.check_output(["gh","api",endpoint]))
                       if data["status"] == "queued":
-                          raise RuntimeError(attempted.stderr)
+                          print("Queued predecessor could not be retired",run,attempted.stderr)
+                      if run == "47573316087" and data["status"] in ("queued","in_progress"):
+                          proceed = False
               elif run == "47573316087" and data["status"] == "in_progress":
                   proceed = False
               elif run == "47573316087" and data["conclusion"] == "success":
