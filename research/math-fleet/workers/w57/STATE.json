@@ -9,16 +9,17 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "e41e308899724dd5a5062acae8cc0eb8eb8f84f6",
-    "path": "research/math-fleet/workers/w57/erdos99/receipts/df60f03/helper-receipt.json"
+    "commit": "cf918661d2fb6b50d578e093b836101b13690d71",
+    "path": "research/math-fleet/workers/w57/erdos99/receipts/7c0cbb9/helper-receipt.json"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
     "path": "research/math-fleet/workers/w57/erdos41/HANDOFF.json"
   },
   "verified_helpers": {
-    "source": "df60f0385c1592367e83f4764ca5d777d2ad7ba6",
+    "source": "7c0cbb9cd8e16255cea34d02272d9f5ff167dce2",
     "modules": [
+      "W57Active.lean",
       "W57Centers.lean",
       "W57GraphBall.lean",
       "W57LatticeCount.lean",
@@ -35,6 +36,7 @@
       "W57Size.lean",
       "W57LatticeDiscrete.lean",
       "W57PatchHall.lean",
+      "W57DiameterVectors.lean",
       "W57LatticeFloor.lean",
       "W57LatticeTriangles.lean",
       "W57MeshFaces.lean",
@@ -43,13 +45,13 @@
       "W57SectorThreshold.lean"
     ],
     "all_modules_replayed": true,
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47474539409",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47475469517",
     "exit_code": 0,
     "receipt": {
-      "commit": "e41e308899724dd5a5062acae8cc0eb8eb8f84f6",
-      "path": "research/math-fleet/workers/w57/erdos99/receipts/df60f03/helper-receipt.json"
+      "commit": "cf918661d2fb6b50d578e093b836101b13690d71",
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/7c0cbb9/helper-receipt.json"
     },
-    "scope": "The n≥68 theorem for all minimizers supported on one isometric unit triangular lattice; triangular-lattice intersection bound for arbitrary triangle-free configurations; existence and uniqueness of the diameter-spanning component of any minimizer; earlier replacement and discrete lattice bounds. The unrestricted unit-triangle theorem remains open."
+    "scope": "The n≥68 theorem for all minimizers supported on one isometric unit triangular lattice; triangular-lattice intersection bound for arbitrary triangle-free configurations; existence and uniqueness of the diameter-spanning component of any minimizer; earlier replacement and discrete lattice bounds. The unrestricted unit-triangle theorem remains open. Also verifies the hereditary active-pair selection and that an oriented diameter displacement has unique endpoints."
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
@@ -82,6 +84,10 @@
         "run": "https://github.com/tharunekam/math-work/actions/runs/47473370142",
         "verified_modules": 19,
         "whole_run": "partial"
+      },
+      "receipt": {
+        "commit": "e41e308899724dd5a5062acae8cc0eb8eb8f84f6",
+        "path": "research/math-fleet/workers/w57/erdos99/receipts/df60f03/helper-receipt.json"
       }
     },
     "local_obstructions": [
@@ -99,13 +105,23 @@
       "checked_scope": "Written and independently reviewed: any diameter-spanning component of b sites at D>1 enforces a nontrivial integer relation, of height at most 2b², among 1 and the indexed pairwise unit-direction cosines."
     },
     "diameter_chords": {
-      "status": "written, independently reviewed; preliminary Lean checks in progress",
+      "status": "Written and independently reviewed in full generality; hereditary labeled selection and uniqueness of diameter vectors passed kernel replay. The hereditary row count has an independent checker in progress.",
       "scope": "Any original triangle-free optimizer has k≥D internal diameter chords. Three oriented chords have positive determinant at most π³/D. If all internal oriented diameter vectors lie in a coset of a unit-separated lattice, D≤35 and n≤1241. The packing's sites may otherwise lie anywhere. A separate elementary proof gives k≥D/2 without the second-order stress chain.",
       "source": {
-        "commit": "06fd0e3752fe70e3df26a91cc727a20f4158f95b",
+        "commit": "b848e42ab36d097afe0f3ea5557b769d15ab51ed",
         "path": "research/math-fleet/workers/w57/erdos99/DIAMETER-COUNT.md"
       },
-      "next": "Verify the hereditary row-count specialization and planar outer-walk estimate, then the determinant bound. General ring configurations can have the necessary small determinant."
+      "next": "Verify the hereditary row-count specialization and planar outer-walk estimate, then the determinant bound. General ring configurations can have the necessary small determinant.",
+      "row_job": {
+        "source": "021791ddd484cf1b78d3cb3a93beaa18bd45cbf9",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47475967271",
+        "path": "research/math-fleet/workers/w57/erdos99/row/W57LocalizedRows.lean"
+      },
+      "outer_budget": {
+        "source": "069ed43f124049527ba0ef0a7a59656612c06575",
+        "path": "research/math-fleet/workers/w57/erdos99/lean/W57OuterDiameter.lean",
+        "scope": "Separate exterior edge credits and a finite projection-cover bound. The geometric proof still has to construct these credits at generic vertical slices of the drawing."
+      }
     }
   },
   "upstream_recheck": {
