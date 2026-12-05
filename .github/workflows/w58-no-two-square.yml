@@ -32,6 +32,7 @@ jobs:
           persist-credentials: false
 
       - name: Recover the exact prior checker receipt
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -168,6 +169,32 @@ jobs:
           (output / "audited-axioms.json").write_text(json.dumps(reports, indent=2) + "\n")
           PY
           exit "$failed"
+
+      - name: Print the complete current checker receipt
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib
+          output = pathlib.Path(os.environ["GITHUB_WORKSPACE"]) / "results"
+          output.mkdir(exist_ok=True)
+          members = {}
+          for path in sorted(output.iterdir()):
+              if path.is_file() and not path.name.startswith("prior-run-"):
+                  data = path.read_bytes()
+                  members[path.name] = {"sha256": hashlib.sha256(data).hexdigest(),
+                                        "utf8": data.decode("utf-8")}
+          receipt = {"run_id": int(os.environ["GITHUB_RUN_ID"]),
+                     "run_attempt": int(os.environ["GITHUB_RUN_ATTEMPT"]),
+                     "verification_commit": os.environ["GITHUB_SHA"],
+                     "members": members}
+          encoded = json.dumps(receipt, ensure_ascii=False, sort_keys=True)
+          (output / "complete-current-receipt.json").write_text(encoded + "\n")
+          print("W58_CURRENT_RECEIPT_BEGIN")
+          print(encoded)
+          print("W58_CURRENT_RECEIPT_END")
+          PY
 
       - name: Archive kernel receipts
         if: always()
