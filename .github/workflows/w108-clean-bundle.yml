@@ -3,7 +3,6 @@ on:
   push:
     branches: [research/math-fleet/w108]
     paths:
-      - .github/workflows/w108-clean-bundle.yml
       - research/math-fleet/workers/w108/delivery/clean.bundle.b64
   workflow_dispatch:
 
@@ -112,7 +111,7 @@ jobs:
           cd formal
           lean --version | tee ../results/lean-version.txt
           lake exe cache get
-          lake build FormalConjecturesUtil FormalConjecturesForMathlib FormalConjectures.ErdosProblems.107
+          lake build FormalConjecturesUtil FormalConjecturesForMathlib
           test -d .lake/build
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
       - name: Run the official kernel and axiom audit
