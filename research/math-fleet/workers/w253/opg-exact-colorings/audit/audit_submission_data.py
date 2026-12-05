@@ -11,7 +11,9 @@ proof_path = Path(sys.argv[1])
 raw = proof_path.read_bytes()
 text = raw.decode()
 primes = [3, 5, 7, 11, 13, 17, 19, 23]
-caps = [4, 12, 32, 80, 192, 448, 1024, 2304]
+caps = [int(re.search(rf'def configuration{p} : SieveParameters {p} (\d+) where', text)[1])
+        for p in primes]
+expected_count = int(sys.argv[2]) if len(sys.argv)>2 else 3944
 
 def tuples(name):
     match = re.search(rf'def {name} : Array \w+ := #\[(.*?)\]', text, re.S)
@@ -57,9 +59,15 @@ counts=Counter()
 for index, (p,N) in enumerate(zip(primes,caps)):
     stride = prod(primes[:index])
     bound = 4*p*p*(N+1)
-    data = re.search(rf'def codes{p} : Array Nat := #\[(.*?)\]', text,re.S)[1]
-    codes = list(map(int,re.findall(r'\d+',data)))
-    assert len(codes) == 3*((bound + stride-1)//stride)
+    length = 3*((bound + stride-1)//stride)
+    array = re.search(rf'def codes{p} : Array Nat := #\[(.*?)\]', text,re.S)
+    if array:
+        codes = list(map(int,re.findall(r'\d+',array[1])))
+        assert len(codes) == length
+    else:
+        encoded = int(re.search(rf'def codes{p} \(i : Nat\) : Nat := packedCode (0x[0-9a-f]+) i', text)[1],16)
+        assert encoded >> (16*length) == 0
+        codes = [(encoded >> (16*i)) & 65535 for i in range(length)]
     tally=Counter()
     possible=0
     for i,code in enumerate(codes):
@@ -90,7 +98,7 @@ for index, (p,N) in enumerate(zip(primes,caps)):
     result['primes'].append({'p':p, 'stride':stride, 'N':N,'cutoff_exclusive':bound,
         'encoded_rows':len(codes),'valid_cases':possible,'methods':dict(sorted(tally.items()))})
 assert visited and used==set(specials)
-assert len(visited)==3944 and sum(counts.values())==3944
+assert len(visited)==expected_count and sum(counts.values())==expected_count
 result['totals'] = dict(sorted(counts.items()))
 result['distinct_cases'] = len(visited)
 result['exception_pairs_seen'] = len(used)
