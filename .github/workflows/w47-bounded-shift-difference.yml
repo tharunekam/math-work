@@ -1,0 +1,45 @@
+name: W47 bounded shift differences pinned Lean
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - research/math-fleet/workers/w47/runs/a154258/shift-difference/*.lean
+      - .github/workflows/w47-bounded-shift-difference.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and fetch Mathlib
+        working-directory: formal
+        run: |
+          set -eu
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Ring
+      - name: Verify exact source and permitted axioms
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          source="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean"
+          echo "source_commit=$GITHUB_SHA"
+          sha256sum "$source"
+          cp "$source" /tmp/NearDifference.lean
+          code=0
+          lake env lean --root=/tmp -DautoImplicit=false /tmp/NearDifference.lean 2>&1 | tee /tmp/near-difference.log || code=$?
+          echo "checker_exit=$code"
+          if grep -wq sorryAx /tmp/near-difference.log; then exit 1; fi
+          exit "$code"
