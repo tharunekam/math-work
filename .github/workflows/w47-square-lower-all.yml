@@ -1,0 +1,67 @@
+name: Check complete Fibonacci-square residue blocks below 966
+on:
+  push:
+    branches: [verification/w47-square-lower-all]
+    paths: ['.github/workflows/w47-square-lower-all.yml']
+permissions:
+  contents: read
+jobs:
+  residue:
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 92d5b0283e237c848d9c01997034d9dae46ef767
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/fifty-shifts
+            research/math-fleet/workers/w47/runs/a154258/square-progression
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 92d5b0283e237c848d9c01997034d9dae46ef767
+          mkdir -p packet receipts
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $tarball" | sha256sum -c -
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Check each pure kernel computation
+        shell: bash
+        env:
+          SHARD: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w47/runs/a154258
+          cp "$base/fifty-shifts/FiftyBase.lean" packet/
+          cp "$base/square-progression/"{SquarePrimeMask,ResidueCover,FoldedCoverage,SquareRange*}.lean packet/
+          git rev-parse HEAD > receipts/source-commit
+          lean --version > receipts/lean-version
+          cd packet
+          export LEAN_PATH="$PWD"
+          names=(FiftyBase SquarePrimeMask ResidueCover FoldedCoverage)
+          for ((i=SHARD; i<=30; i+=4)); do
+            printf -v n 'SquareRange%02d' "$i"
+            names+=("$n")
+          done
+          for n in "${names[@]}"; do
+            sha256sum "$n.lean" >> ../receipts/source-sha256
+            printf 'lean --root=. -j1 -DautoImplicit=false -o %s.olean %s.lean\n' "$n" "$n" >> ../receipts/commands
+            lean --root=. -j1 -DautoImplicit=false -o "$n.olean" "$n.lean" 2>&1 | tee "../receipts/$n.log"
+            test -s "$n.olean"
+            if grep -Eq 'sorryAx|warning:|error:' "../receipts/$n.log"; then exit 1; fi
+            echo 0 > "../receipts/$n.exit"
+            sha256sum "$n.olean" >> ../receipts/kernel-output-sha256
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: square-residues-${{ matrix.group }}
+          path: receipts/
