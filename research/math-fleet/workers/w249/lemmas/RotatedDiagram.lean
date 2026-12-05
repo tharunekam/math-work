@@ -19,7 +19,7 @@ theorem rotComplement_mem_iff (m n : ℕ) (s : Finset Cell) (c : Cell) :
   · intro hc
     obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hc
     have h := Finset.mem_sdiff.mp ha
-    exact ⟨rotateCell_mem h.1, by rwa [rotateCell_invol h.1]⟩
+    exact ⟨rotateCell_mem h.1, by rw [rotateCell_invol h.1]; exact h.2⟩
   · rintro ⟨hc,hn⟩
     exact Finset.mem_image.mpr ⟨rotateCell m n c,
       Finset.mem_sdiff.mpr ⟨rotateCell_mem hc,hn⟩,rotateCell_invol hc⟩
@@ -27,18 +27,14 @@ theorem rotComplement_mem_iff (m n : ℕ) (s : Finset Cell) (c : Cell) :
 def complementDiagram (m n : ℕ) (μ : YoungDiagram) : YoungDiagram where
   cells := rotComplement m n μ.cells
   isLowerSet := by
-    rintro ⟨i,j⟩ ⟨k,l⟩ hle hc
-    change (i,j) ∈ rotComplement m n μ.cells at hc
-    change (k,l) ∈ rotComplement m n μ.cells
+    intro a b hle hc
     have h := (rotComplement_mem_iff m n μ.cells _).1 hc
     obtain ⟨hi,hj⟩ := (rect_mem_iff m n _).1 h.1
-    have hk : k ≤ i := hle.1
-    have hl : l ≤ j := hle.2
     apply (rotComplement_mem_iff m n μ.cells _).2
-    refine ⟨(rect_mem_iff m n _).2 ⟨hk.trans_lt hi,hl.trans_lt hj⟩, ?_⟩
+    refine ⟨(rect_mem_iff m n _).2 ⟨hle.1.trans_lt hi,hle.2.trans_lt hj⟩, ?_⟩
     intro hc'
     apply h.2
-    exact μ.up_left_mem (Nat.sub_le_sub_left hk _) (Nat.sub_le_sub_left hl _) hc'
+    exact μ.up_left_mem (Nat.sub_le_sub_left hle.1 _) (Nat.sub_le_sub_left hle.2 _) hc'
 
 theorem complement_subset (m n : ℕ) (μ : YoungDiagram) :
     (complementDiagram m n μ).cells ⊆ rectangle m n :=
