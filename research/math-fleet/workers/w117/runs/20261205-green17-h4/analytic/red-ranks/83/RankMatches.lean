@@ -16,8 +16,10 @@ theorem matches_of_covers {n k : Nat} {rules : List (Nat × Nat)} {f : Nat → B
   have rp : Rank f (count f 0 p) p := ⟨red,rfl⟩
   have bound := monotone f (show p+1≤n by omega)
   rw [after rp,m.total] at bound
-  obtain ⟨q,mem,eq⟩ := cov _ (by omega)
-  simpa only [unique rp eq] using mem
+  obtain ⟨q,mem,eq⟩ := cov (count f 0 p) (by omega)
+  have same : p=q := unique rp eq
+  rw [same]
+  exact mem
 
 #print axioms matches_of_covers
 end Green17RedRanks
