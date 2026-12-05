@@ -1,0 +1,38 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -177,7 +177,7 @@
+ struct Search {
+   std::vector<Board> boards;
+   std::vector<Placement> placed;
+-  std::vector<int> path, restart, next;
++  std::vector<int> path, restart, next, fixedPrefix;
+   std::uint64_t nodes = 0, budget;
+   int first;
+   std::uint64_t fitChecks=0, fitCuts=0, lineChecks=0, lineCuts=0;
+@@ -262,7 +262,8 @@
+     if(start<0 || (resuming && depth<restart.size() && start>=static_cast<int>(moves.size()))) {
+       std::cerr<<"Invalid restart prefix at depth "<<depth<<"\n"; std::exit(2);
+     }
+-    for(int i=start;i<static_cast<int>(moves.size());++i) {
++    const int end=depth<fixedPrefix.size() ? fixedPrefix[depth]+1 : static_cast<int>(moves.size());
++    for(int i=start;i<end;++i) {
+       const Move m=moves[i];
+       const Mask remaining=left & ~(Mask{1}<<(m.k-1));
+       if(empty) b.firstCorner=m.k;
+@@ -287,9 +288,15 @@
+   Search s(fixture?std::vector<int>{16}:std::vector<int>{126,176},std::stoull(argv[3]),first);
+   Mask mask=fixture?0:(Mask{1}<<51)-1;
+   if(fixture) for(int k:{2,3,4,5,6,7,9}) mask|=Mask{1}<<(k-1);
+-  if(argc==5 && argv[4][0]) {
++  if(argc>=5 && argv[4][0]) {
+     std::istringstream in(argv[4]);std::string token;
+     while(std::getline(in,token,',')) s.restart.push_back(std::stoi(token));
++  }
++  if (argc==6) {
++    std::istringstream in(argv[5]); std::string token;
++    while(std::getline(in,token,',')) s.fixedPrefix.push_back(std::stoi(token));
++    if (s.restart.size()<s.fixedPrefix.size() ||
++        !std::equal(s.fixedPrefix.begin(),s.fixedPrefix.end(),s.restart.begin())) return 2;
+   }
+   s.dfs(mask,!s.restart.empty());
+   std::cout<<"nodes="<<s.nodes<<"\nstatus="<<(s.found?"witness":s.stopped?"partial":"exhausted")<<"\n";
