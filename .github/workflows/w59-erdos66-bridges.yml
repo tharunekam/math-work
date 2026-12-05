@@ -53,14 +53,35 @@ jobs:
           git rev-parse HEAD
           failed=0
           folder="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w59/runs/20261205-erdos66/bridges"
-          sources=()
-          for path in "$folder"/*.lean; do
-            case "$(basename "$path")" in
-              XPackedSquare.lean|Numerical4096.lean|ZFiniteWitness.lean|ZZWitness4377.lean) continue ;;
-            esac
-            sources+=("$path")
-          done
-          sources+=("$folder/XPackedSquare.lean" "$folder/Numerical4096.lean" "$folder/ZFiniteWitness.lean" "$folder/ZZWitness4377.lean")
+          python3 - "$folder" > "$RUNNER_TEMP/bridge-order" <<'PYORDER'
+          from pathlib import Path
+          import re
+          import sys
+
+          folder = Path(sys.argv[1])
+          modules = {path.stem: path for path in sorted(folder.glob("*.lean"))}
+          visited = set()
+          active = set()
+
+          def emit(name):
+              if name in visited:
+                  return
+              if name in active:
+                  raise ValueError(f"Cyclic Lean imports at {name}")
+              active.add(name)
+              for line in modules[name].read_text().splitlines():
+                  match = re.match(r"^(?:public +)?import +([A-Za-z_][A-Za-z_0-9.]*)", line)
+                  if match and match.group(1) in modules:
+                      emit(match.group(1))
+              active.remove(name)
+              visited.add(name)
+              print(modules[name])
+
+          for name in sorted(modules, key=lambda s: (s.startswith(("Numerical", "ZFinite", "ZZ")), s)):
+              emit(name)
+          assert visited == set(modules) and visited
+          PYORDER
+          mapfile -t sources < "$RUNNER_TEMP/bridge-order"
           for file in "${sources[@]}"; do
             sha256sum "$file"
             if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi

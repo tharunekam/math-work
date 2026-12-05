@@ -28,7 +28,7 @@ private theorem two_distinct_rows {A : Set ℕ} {a b n : ℕ}
   classical
   let P : Finset (ℕ × ℕ) := {(a,b),(b,a)}
   have hd : (a,b) ≠ (b,a) := fun h => hne (congrArg Prod.fst h)
-  have hc : P.card = 2 := by simp [P,hd,hne]
+  have hc : P.card = 2 := Finset.card_pair hd
   rw [← hc, sumRep_def]
   apply Finset.card_le_card
   intro p hp
@@ -206,10 +206,8 @@ private theorem sumRep_small (n : ℕ) (hn : n≤8) : sumRep S n =
 /-- The two deficient rows each miss the staircase by exactly one. -/
 theorem sharp_small_counts : sumRep S 2 = 1 ∧ sumRep S 8 = 3 := by
   constructor
-  · rw [sumRep_small 2 (by decide)]
-    decide
-  · rw [sumRep_small 8 (by decide)]
-    decide
+  · rw [sumRep_small 2 (by decide)] <;> decide
+  · rw [sumRep_small 8 (by decide)] <;> decide
 
 theorem below_staircase_iff (n : ℕ) (hn : 0<n) :
     sumRep S n < 2*(Nat.log 4 n+1) ↔ n=2 ∨ n=8 := by
@@ -219,10 +217,8 @@ theorem below_staircase_iff (n : ℕ) (hn : 0<n) :
     have hle := staircase_away_from_two_eight n hn hbad.1 hbad.2
     omega
   · rintro (rfl | rfl)
-    · rw [sharp_small_counts.1]
-      decide
-    · rw [sharp_small_counts.2]
-      decide
+    · rw [sharp_small_counts.1] <;> decide
+    · rw [sharp_small_counts.2] <;> decide
 
 end Erdos66Certificates.BaseFour
 
