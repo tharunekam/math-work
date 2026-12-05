@@ -45,16 +45,15 @@ theorem pairedRay_endpoints (t m : ℕ) : pairedRay t m =
   rw [pairedRay, a, b, xorRange_shift, xor_complements]
   simp only [rightTrace, sub_self, Rule30.centerColumn]
 
+private theorem dyadic_size (j : ℕ) : j + 1 ≤ 2^j := by
+  induction j with
+  | zero => decide
+  | succ j ih => rw [Nat.pow_succ]; omega
+
 /-- A dyadic return beyond the sampled depth removes the terminal cell. -/
 theorem pairedRay_dyadic (t k : ℕ) (positive : 0 < t) (depth : t ≤ k) :
     pairedRay t (2^k-t) = Rule30.centerColumn t := by
-  have grows : k ≤ 2^k := by
-    induction k with
-    | zero => decide
-    | succ k ih =>
-      have hp : 0 < 2^k := by positivity
-      rw [Nat.pow_succ]
-      omega
+  have grows := dyadic_size k
   have white := W51.DyadicAncestors.returned_positive k t positive depth
   change rightTrace (t : ℤ) (2^k) = false at white
   rw [pairedRay_endpoints, show t+(2^k-t)=2^k by omega, white]
@@ -68,7 +67,7 @@ theorem common_horizon_mismatch (t p k : ℕ) (positive : 0 < t) (depth : t+p �
 
 end W51.EvenClockPair
 
-/-! A monochromatic right-moving run is determined exactly by the white
+/- A monochromatic right-moving run is determined exactly by the white
 interval immediately to its east in the initial row. -/
 
 namespace W51.EastGap
@@ -180,7 +179,7 @@ theorem center_first_change (t g : ℕ) (hg : 0 < g) (black : Rule30.state t (g 
 
 end W51.EastGap
 
-/-! Sharp monochromatic-run bound on a right-moving Rule 30 diagonal.
+/- Sharp monochromatic-run bound on a right-moving Rule 30 diagonal.
 The initial vacuum realizes the maximum waiting time at every positive depth. -/
 
 namespace W51.RightRun
