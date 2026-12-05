@@ -4,7 +4,7 @@ public section
 namespace Erdos132.Coverage.CanonicalInterval
 open Catalogue CanonicalRestriction CanonicalMasks CanonicalTable
 
-def Range (P : Id → Prop) (lo hi : Nat) : Prop :=
+@[expose] def Range (P : Id → Prop) (lo hi : Nat) : Prop :=
   ∀ i, lo ≤ i.val → i.val ≤ hi → P i
 
 theorem atom (P : Id → Prop) (k : Nat) (hk : k < 5525) (h : P ⟨k,hk⟩) : Range P k k := by
@@ -19,7 +19,7 @@ theorem combine {P : Id → Prop} {lo mid hi : Nat} (a : Range P lo mid)
   · exact a i low h
   · exact b i (Nat.lt_of_not_ge h) high
 
-def Model (i : Id) : Prop := ∀ base row : List Colour,
+@[expose] def Model (i : Id) : Prop := ∀ base row : List Colour,
   Placement (codes i) base row → permits table base row = true
 
 end Erdos132.Coverage.CanonicalInterval

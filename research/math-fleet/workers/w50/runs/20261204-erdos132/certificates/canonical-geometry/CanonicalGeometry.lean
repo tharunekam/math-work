@@ -31,7 +31,7 @@ theorem six_masks (roots : RetainedSix) (models : Range Model 5359 5469) : SixMa
       min_def, max_def] using h
   exact models i lo hi _ _
     (CanonicalOrderPlacement.of_reindex (codes i) (label d) v.symm e.colour
-      (fun _ _ => v.symm.injective) (fun _ _ => e.colour.injective) edge)
+      (fun _ _ h => v.symm.injective h) (fun _ _ h => e.colour.injective h) edge)
 
 private theorem label_swap {n : Nat} (d : Colouring n 4) (a b : Fin n) :
     label d a b = label d b a := by rw [label, label, min_comm a b, max_comm a b]
@@ -85,18 +85,36 @@ theorem safe {n code : Nat} (f : Fin n → Colour) (realized : Realizable (addRo
   have old (a b : Fin 5) : label d a.castSucc b.castSucc =
       packed n code (lower (s a) (s b)) (upper (s a) (s b)) := by
     rw [show label d a.castSucc b.castSucc = label arena (incl a.castSucc) (incl b.castSucc) from pulled incl arena _ _]
-    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, CanonicalScopeSites.site_old] using
-      oldLabel code f (s a) (s b)
+    change label (addRow (packed n code) f) (CanonicalScopeSites.site s a.castSucc)
+      (CanonicalScopeSites.site s b.castSucc) = _
+    rw [CanonicalScopeSites.site_old, CanonicalScopeSites.site_old]
+    exact oldLabel code f (s a) (s b)
   have newSite (a : Fin 5) : label d a.castSucc (Fin.last 5) = f (s a) := by
     rw [show label d a.castSucc (Fin.last 5) = label arena (incl a.castSucc) (incl (Fin.last 5)) from pulled incl arena _ _]
-    simpa only [incl, includeScope, Function.Embedding.coeFn_mk, CanonicalScopeSites.site_old, CanonicalScopeSites.site_last] using
-      newLabel code f (s a)
+    change label (addRow (packed n code) f) (CanonicalScopeSites.site s a.castSucc)
+      (CanonicalScopeSites.site s (Fin.last 5)) = _
+    rw [CanonicalScopeSites.site_old, CanonicalScopeSites.site_last]
+    exact newLabel code f (s a)
   have oldView : (view (label d) id).1 = CanonicalScope.base n code s := by
     simp only [view, id_eq, CanonicalScope.base]
+    change [label d (0 : Fin 5).castSucc (1 : Fin 5).castSucc,
+      label d (0 : Fin 5).castSucc (2 : Fin 5).castSucc,
+      label d (0 : Fin 5).castSucc (3 : Fin 5).castSucc,
+      label d (0 : Fin 5).castSucc (4 : Fin 5).castSucc,
+      label d (1 : Fin 5).castSucc (2 : Fin 5).castSucc,
+      label d (1 : Fin 5).castSucc (3 : Fin 5).castSucc,
+      label d (1 : Fin 5).castSucc (4 : Fin 5).castSucc,
+      label d (2 : Fin 5).castSucc (3 : Fin 5).castSucc,
+      label d (2 : Fin 5).castSucc (4 : Fin 5).castSucc,
+      label d (3 : Fin 5).castSucc (4 : Fin 5).castSucc] = _
     rw [old 0 1, old 0 2, old 0 3, old 0 4, old 1 2, old 1 3, old 1 4,
       old 2 3, old 2 4, old 3 4]
   have rowView : (view (label d) id).2 = List.ofFn (f ∘ s) := by
-    change [label d 0 5, label d 1 5, label d 2 5, label d 3 5, label d 4 5] =
+    change [label d (0 : Fin 5).castSucc (Fin.last 5),
+      label d (1 : Fin 5).castSucc (Fin.last 5),
+      label d (2 : Fin 5).castSucc (Fin.last 5),
+      label d (3 : Fin 5).castSucc (Fin.last 5),
+      label d (4 : Fin 5).castSucc (Fin.last 5)] =
       [f (s 0),f (s 1),f (s 2),f (s 3),f (s 4)]
     rw [newSite 0,newSite 1,newSite 2,newSite 3,newSite 4]
   simpa only [oldView,rowView] using ok
