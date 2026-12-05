@@ -1,12 +1,11 @@
-name: W109 A087597 finite census and digit bounds
+name: W109 A087597 all-width one-digit gap
 
 on:
   push:
     branches: [research/math-fleet/w109]
     paths:
       - .github/workflows/w109-a087597-auxiliaries.yml
-      - research/math-fleet/workers/w109/runs/a087597/formal-next/**
-      - research/math-fleet/workers/w109/runs/a087597/formal-census/**
+      - research/math-fleet/workers/w109/runs/a087597/formal-near/**
 
 permissions:
   contents: read
@@ -17,7 +16,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     env:
-      PACKET: research/math-fleet/workers/w109/runs/a087597/formal-census
+      PACKET: research/math-fleet/workers/w109/runs/a087597/formal-near
       INSTALLER: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
     steps:
       - name: Create output directory
@@ -34,8 +33,7 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /research/math-fleet/workers/w109/runs/a087597/formal-next/
-            /research/math-fleet/workers/w109/runs/a087597/formal-census/
+            /research/math-fleet/workers/w109/runs/a087597/formal-near/
             /research/math-fleet/workers/w109/runs/a087597/formal/S_oeis_a087597.lean
 
       - name: Read the previously verified elan bootstrap
@@ -92,7 +90,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w109-a087597-census-${{ github.sha }}-${{ github.run_attempt }}
+          name: w109-a087597-near-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
