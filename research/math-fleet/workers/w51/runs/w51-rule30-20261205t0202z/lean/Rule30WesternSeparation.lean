@@ -218,12 +218,12 @@ theorem eventually_exact (p : ℕ) (positive : 0 < p) :
   refine ⟨D, ?_⟩
   intro d hd r hr
   have shifted := farther origin (d-D)
-  have prefix : Prefix d (d+p) (c-1) := by
+  have earlierWindow : Prefix d (d+p) (c-1) := by
     rwa [show D+(d-D)=d by omega, show (D+p)+(d-D)=d+p by omega] at shifted
   change r ≤ c at hr
   change trace d r = trace (d+p) r ↔ r<c
   by_cases small : r<c
-  · exact iff_of_true (prefix r (by omega)) small
+  · exact iff_of_true (earlierWindow r (by omega)) small
   · have at_end : r=c := by omega
     subst r
     refine ⟨fun matching => ?_, fun absurd => False.elim (Nat.lt_irrefl c absurd)⟩
@@ -233,7 +233,7 @@ theorem eventually_exact (p : ℕ) (positive : 0 < p) :
     refine ⟨d, ?_⟩
     intro j hj
     by_cases before : j<c
-    · exact prefix j (by omega)
+    · exact earlierWindow j (by omega)
     · simpa only [show j=c by omega] using matching
 
 /-- A later common p-step return exists at depth R exactly when R precedes
@@ -274,7 +274,8 @@ theorem extend_return {t p R : ℕ} (h : Agree t (t+p) R) :
   · exact ⟨t,twice (append h ab)⟩
   by_cases bc : b=c
   · exact ⟨t+p,twice (append h2 bc)⟩
-  have ac : a=c := by cases a <;> cases b <;> cases c <;> simp_all
+  have alternating : ∀ u v w : Bool, u≠v → v≠w → u=w := by decide
+  have ac : a=c := alternating a b c ab bc
   refine ⟨t, ?_⟩
   rw [show t+2*p=t+p+p by omega]
   exact append (fun j hj => (h j hj).trans (h2 j hj)) ac

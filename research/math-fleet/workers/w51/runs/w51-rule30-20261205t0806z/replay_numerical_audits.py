@@ -17,6 +17,7 @@ def main():
         "western_cutoffs": "western-cutoffs-receipt",
         "western_return_time": "western-return-time-receipt",
         "western_orbit": "western-orbit-receipt",
+        "western_onset": "western-onset-receipt",
         "arrival_sign": "arrival-sign-receipt",
         "frozen": "frozen-simulation",
         "factorial": "factorial-receipt",

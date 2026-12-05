@@ -30,9 +30,9 @@ private theorem twice {v p R : ℕ} (h : Agree v (v+p) R) : Agree v (v+2*p) R :=
   rw [show v+2*p = v+p+p by omega]
   exact (h j hj).trans (shifted j hj)
 
--- Once the smaller prefix repeats, one more p-step suffices to put its
--- binary extension on a 2p-cycle, whatever its three successive bits are.
-private theorem doubled_cycle {t p R : ℕ} (h : Agree t (t+p) R) :
+/-- Once the smaller prefix repeats, one more p-step suffices to put its
+binary extension on a 2p-cycle, whatever its three successive bits are. -/
+theorem doubled_cycle {t p R : ℕ} (h : Agree t (t+p) R) :
     Agree (t+p) (t+p+2*p) (R+1) := by
   have next := steps h p
   let a := west (R+1) t
@@ -42,7 +42,8 @@ private theorem doubled_cycle {t p R : ℕ} (h : Agree t (t+p) R) :
   · exact twice (steps (append h ab) p)
   by_cases bc : b=c
   · exact twice (append next bc)
-  have ac : a=c := by cases a <;> cases b <;> cases c <;> simp_all
+  have alternating : ∀ u v w : Bool, u≠v → v≠w → u=w := by decide
+  have ac : a=c := alternating a b c ab bc
   have jump : Agree t (t+2*p) (R+1) := by
     rw [show t+2*p=t+p+p by omega]
     exact append (fun j hj => (h j hj).trans (next j hj)) ac
