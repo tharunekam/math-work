@@ -107,8 +107,15 @@ private theorem two_term_small_support {α : Type*} [Fintype α] (f : α → ℤ
   obtain ⟨minus,hn⟩ := point N (by omega)
   refine ⟨plus,minus,fun a => ?_⟩
   change f a=(if plus=some a then (1 : ℤ) else 0)-(if minus=some a then 1 else 0)
-  rw [hp,hn]
-  exact showF a
+  by_cases p : plus=some a <;> by_cases n : minus=some a
+  · simpa [p,n,(hp a).mp p,(hn a).mp n] using showF a
+  · have no : a∉N := fun h => n ((hn a).mpr h)
+    simpa [p,n,(hp a).mp p,no] using showF a
+  · have no : a∉P := fun h => p ((hp a).mpr h)
+    simpa [p,n,no,(hn a).mp n] using showF a
+  · have noP : a∉P := fun h => p ((hp a).mpr h)
+    have noN : a∉N := fun h => n ((hn a).mpr h)
+    simpa [p,n,noP,noN] using showF a
 
 /-- Any single-top transfer over a common core is a signed directed-edge boundary.
 Forgetting any of the exterior labels allows one endpoint or both to disappear. -/
