@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [lower-endpoint-m6]
+        profile: [lower-endpoint-m6, lower-endpoint-bridge]
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     env:
@@ -58,7 +58,7 @@ jobs:
           for name in ("LowerEndpointActualM6.lean","AuditLowerEndpointActualM6.lean"):
               data=(root/name).read_bytes()
               m["files"][name]={"sha256":hashlib.sha256(data).hexdigest(),"bytes":len(data)}
-          m["profiles"]["lower-endpoint-m6"]={"dependencies":["GeometryTransfer","BitTransfer","LowerTransfer","LowerBand","LowerEndpoint","LowerEndpointControl"],"control":"LowerEndpointActualM6","audit":"AuditLowerEndpointActualM6"}
+          m["profiles"]["lower-endpoint-m6"]={"core":"GeometryTransfer","dependencies":["GeometryTransfer","BitTransfer","LowerTransfer","LowerBand","LowerEndpoint","LowerEndpointControl"],"control":"LowerEndpointActualM6","audit":"AuditLowerEndpointActualM6"}
           old.write_text(json.dumps(m,indent=2)+"\n")
           PY
           cp "$profiles/endpoint-layout-receipt.json" "$profiles/LowerEndpointActualM6.lean" "$profiles/AuditLowerEndpointActualM6.lean" "$profiles/profile-manifest.json" results/
@@ -144,7 +144,7 @@ jobs:
         if: always()
         shell: bash
         run: |
-          for n in LowerEndpoint LowerEndpointControl LowerEndpointActualM6 AuditLowerEndpointActualM6; do
+          for n in LowerEndpoint LowerEndpointControl LowerEndpointActualM6 AuditLowerEndpointActualM6 LowerBandBellman LowerEndpointBridge AuditLowerEndpointBridge; do
             for e in command.json jsonl stderr time.txt; do
               f="results/$n.$e"
               if test -f "$f"; then echo "$f"; cat "$f"; fi
