@@ -1,0 +1,134 @@
+name: W249 tableaux proof modules
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths:
+      - '.github/workflows/w249-tableaux.yml'
+concurrency:
+  group: w249-tableaux-modules
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/math-fleet/workers/w249
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/mo-270482.lean
+      - name: Prepare pinned Lean, Mathlib and the registered tableaux definitions
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          mkdir -p results mods
+          test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C work rev-parse HEAD > results/work.sha
+          git -C formal rev-parse HEAD > results/formal.sha
+          test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          original_path=$(lake env printenv LEAN_PATH)
+          export LEAN_PATH="$top/mods:$(python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$original_path")"
+          cd "$top/mods"
+          mkdir -p OMAStatements
+          statement=statements/mo-270482.lean
+          target=OMAStatements/S_mo_270482
+          test "$(git -C "$top/upstream" rev-parse HEAD)" = 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          test "$(git -C "$top/upstream" hash-object "$statement")" = 21affd4c5117ef605fa333e630a47c90f37c15d9
+          cp "$top/upstream/$statement" "$target.lean"
+          lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
+      - name: Replay proof module revision 1
+        id: round1
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.round1.outcome != 'skipped'
+        with:
+          name: w249-modules-${{ github.sha }}-round-1
+          path: |
+            results/
+            rounds/1/
+          retention-days: 30
+      - name: Wait for a changed proof module tree
+        id: changed2
+        if: steps.round1.outputs.result == 'failed'
+        run: |
+          set -euo pipefail
+          previous=$(tail -1 rounds/1/revision.txt)
+          for attempt in $(seq 1 12); do
+            git -C work fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w249
+            current=$(git -C work rev-parse FETCH_HEAD:research/math-fleet/workers/w249/lemmas)
+            if test "$previous" != "$current"; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 40
+          done
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+      - name: Replay proof module revision 2
+        id: round2
+        if: steps.changed2.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.round2.outcome != 'skipped'
+        with:
+          name: w249-modules-${{ github.sha }}-round-2
+          path: |
+            results/
+            rounds/2/
+          retention-days: 30
+      - name: Wait for a changed proof module tree
+        id: changed3
+        if: steps.round2.outputs.result == 'failed'
+        run: |
+          set -euo pipefail
+          previous=$(tail -1 rounds/2/revision.txt)
+          for attempt in $(seq 1 12); do
+            git -C work fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w249
+            current=$(git -C work rev-parse FETCH_HEAD:research/math-fleet/workers/w249/lemmas)
+            if test "$previous" != "$current"; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep 40
+          done
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+      - name: Replay proof module revision 3
+        id: round3
+        if: steps.changed3.outputs.changed == 'true'
+        run: python3 work/research/math-fleet/workers/w249/checks/replay_modules.py 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.round3.outcome != 'skipped'
+        with:
+          name: w249-modules-${{ github.sha }}-round-3
+          path: |
+            results/
+            rounds/3/
+          retention-days: 30
+      - name: Require a complete passing module revision
+        if: always()
+        run: |
+          for report in rounds/*/result.txt; do
+            if test -f "$report" && grep -qx passed "$report"; then exit 0; fi
+          done
+          exit 1
