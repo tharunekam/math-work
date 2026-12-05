@@ -21,7 +21,7 @@ private theorem orbit_agrees_from {P Q : E.Point} {k n : ℕ}
     (hk : (2 ^ k : ℕ) • P = (2 ^ k : ℕ) • Q) (hn : k ≤ n) :
     (2 ^ n : ℕ) • P = (2 ^ n : ℕ) • Q := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
-  rw [Nat.add_comm k m, pow_add, mul_nsmul, mul_nsmul, hk]
+  simp only [pow_add, mul_nsmul, hk]
 
 theorem height_eq_of_dyadic_orbits {P Q : E.Point}
     (h : ∃ k : ℕ, (2 ^ k : ℕ) • P = (2 ^ k : ℕ) • Q) :
