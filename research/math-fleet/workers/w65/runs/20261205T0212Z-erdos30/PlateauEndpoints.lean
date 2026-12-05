@@ -189,4 +189,47 @@ theorem uniform_iff_plateau_endpoints {L : ℕ} (positive : 0 < L) {ε C : ℝ}
 #print axioms first_plateau
 #print axioms uniform_iff_plateau_endpoints
 
+/-- The root is equivalent to checking the normalized errors at the first and
+last lengths admitting each extremal cardinality. No unboundedness hypothesis
+on the Sidon numbers is required. -/
+theorem root_iff_endpoints :
+    (type_of% @Erdos30.erdos_30) ↔
+      ∀ ε : ℝ, 0 < ε → ε ≤ 1/2 → ∃ (C : ℝ) (L : ℕ), 0 ≤ C ∧ 0 < L ∧
+        ∀ k : ℕ,
+          (h (max L (first k)) = k → |normalized k (max L (first k)) ε| ≤ C) ∧
+          (L ≤ first (k+1) - 1 → h (first (k+1) - 1) = k →
+            |normalized k (first (k+1) - 1) ε| ≤ C) := by
+  constructor
+  · intro root ε pos small
+    obtain ⟨C, bound⟩ := Asymptotics.isBigO_iff.mp (root ε pos)
+    obtain ⟨L, tail⟩ := Filter.eventually_atTop.mp bound
+    let L' := max 1 L
+    have pL : 0 < L' := lt_of_lt_of_le (by decide : 0 < 1) (le_max_left _ _)
+    refine ⟨max C 0, L', le_max_right _ _, pL, (uniform_iff_plateau_endpoints pL pos.le small).mp ?_⟩
+    intro N hN
+    have pN := pL.trans_le hN
+    have hp : 0 < (N:ℝ)^ε := Real.rpow_pos_of_pos (by exact_mod_cast pN) _
+    have t := tail N ((le_max_right 1 L).trans hN)
+    simp only [Real.norm_eq_abs, abs_of_nonneg hp.le] at t
+    rw [normalized_eq pN, abs_div, abs_of_pos hp, div_le_iff₀ hp]
+    exact t.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) hp.le)
+  · intro endpoints ε pos
+    let δ := min ε (1/2 : ℝ)
+    have pδ : 0 < δ := lt_min pos (by norm_num)
+    have sδ : δ ≤ 1/2 := min_le_right _ _
+    obtain ⟨C, L, hC, pL, ends⟩ := endpoints δ pδ sδ
+    have uniform := (uniform_iff_plateau_endpoints pL pδ.le sδ).mpr ends
+    apply Asymptotics.IsBigO.of_bound C
+    refine Filter.eventually_atTop.mpr ⟨L, fun N hN => ?_⟩
+    have pN := pL.trans_le hN
+    have hp : 0 < (N:ℝ)^δ := Real.rpow_pos_of_pos (by exact_mod_cast pN) _
+    have t := uniform N hN
+    rw [normalized_eq pN, abs_div, abs_of_pos hp, div_le_iff₀ hp] at t
+    have one : (1:ℝ) ≤ N := by exact_mod_cast pN
+    have grow := Real.rpow_le_rpow_of_exponent_le one (min_le_left ε (1/2:ℝ))
+    simp only [Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (Nat.cast_nonneg N) ε)]
+    exact t.trans (mul_le_mul_of_nonneg_left grow hC)
+
+#print axioms root_iff_endpoints
+
 end W65.PlateauEndpoints
