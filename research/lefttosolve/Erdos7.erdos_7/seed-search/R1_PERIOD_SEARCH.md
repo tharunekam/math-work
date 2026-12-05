@@ -34,3 +34,5 @@ python3 verify_r1_segments.py r1-eight-prime.json | cmp - r1-eight-prime-check.j
 ```
 
 [Exact R1.H1 target](https://lefttosolve.com/p/Erdos7.erdos_7.R1.H1)
+
+A subsequent exact calculation ruled out the entire period 1,003,917,915. For every assignment of its residues at least 341,481 cells of the period stay uncovered. The 18-hole repair budget is therefore unattainable at this period. [Independent counting proof](./LAYERED_STAR_REVIEW.md) · [Exact computation](./layered_star_receipt.json)
