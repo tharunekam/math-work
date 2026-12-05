@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/w122-mo511399.yml'
       - 'research/math-fleet/workers/w122/mo-511399/**/*.lean'
+      - 'research/math-fleet/workers/w122/mo-511399/checker/check_helpers.py'
+      - 'research/math-fleet/workers/w122/runs/mo511399/**/*.lean'
 permissions:
   contents: read
 jobs:
@@ -23,6 +25,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w122/mo-511399
+            research/math-fleet/workers/w122/runs/mo511399
             research/lefttosolve/mo-455291/solution/checker/elan-init.sh
           sparse-checkout-cone-mode: false
       - name: Read current upstream statement and checker
@@ -73,10 +76,7 @@ jobs:
           root=$PWD
           cd formal
           lake env lean "$root/canonical/statements/mo-511399.lean" 2>&1 | tee "$root/results/statement.log"
-          for file in "$root/work/$PACKET/square-anchor/AnchorIdentity.lean" "$root/work/$PACKET/gap-three/DivisorFilter.lean" "$root/work/$PACKET/product-anchor/ProductAnchor.lean"; do
-            sha256sum "$file" >> "$root/results/helpers.sha256"
-            lake env lean "$file" 2>&1 | tee "$root/results/$(basename "$file").log"
-          done
+          lake env python3 "$root/work/$PACKET/checker/check_helpers.py" "$root/work/research/math-fleet/workers/w122" "$root/results"
       - name: Run the official checker if a full-root candidate is present
         run: |
           set -euo pipefail

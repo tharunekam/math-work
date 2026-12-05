@@ -1,0 +1,7 @@
+# Rational normalization at a prescribed square input
+
+For an integral marked input t, reduce the rational ratio of the first two linear factors to the ordinate, P/Q=(1+at)(1+bt)/y. The five integer identities in `RatioAnchor.lean` show that t divides Q²−P² and recover the third coefficient. At a second input x set z=bx, m=P²+(Q²a+d)x, n=Q²(1+at), d=(Q²−P²)/t. The remaining generalized Pell equation has right side (m−n)². The positive squarefree part of 1+ax supplies k; `ScaledAnchor.lean` verifies the norm identity. The computation requires exact divisibility, then checks the original ordinate directly.
+
+The unit-numerator search used 2≤Q≤5, a≤16, x≤48, a<b≤10¹⁵. Among 4,575 resulting models, 20 had three sampled marks and one had four. Exhaustively projecting those 21 through x≤10¹⁰⁰ gave 11 with three marks, eight with four, and two with five.
+
+The nonunit numerator search used 2≤P≤6, 1≤Q≤6, coprime P,Q, a≤18, x≤56, a<b≤10¹⁵. Across 1,044 jobs it found 10,012 models with two or more marked inputs. Twelve had three marks and three had four. Exact projection of these 15 to x≤10¹⁵⁰ gave seven models with three marks, four with four, and four with five. All six occurrences of five across the two searches come from previously listed Dujella models. There was no six-mark result. Each search additionally passed a small independent direct scan. The published `square-anchor-projection/` directory supplies `pell_fibers.py` and `w10_follow.py`, and `rational-marks/` supplies `project_regular.py`.

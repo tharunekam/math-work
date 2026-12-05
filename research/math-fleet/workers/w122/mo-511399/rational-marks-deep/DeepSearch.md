@@ -1,0 +1,5 @@
+# Expanded coprime regular-cubic sweep
+
+In the regular family c=a+b+abt impose gcd(a,b)=1. For each other marked input x, let m/q be the reduced ratio (1+ax)/(1+at). The two-pass enumerator tests m≤192, q≤96 and bx≤10¹⁶. Canonical orientation suppresses duplicate incidences only when both parameterizations are within bounds. Three Bloom bits prefilter models whose mark occurs at least twice. The second pass stores actual tuple keys, rejects duplicate incidences, and checks exact ordinates. The bounded control agrees byte-for-byte with the direct implementation in `rational-marks/`.
+
+The enumeration returned 1,860,990 unique nonanchor incidences. Exactly 327 models earned at least three marks after restoring t. Of these, 301 had three and 26 four. The exact squarefree-fiber projection completed on all 327 through x≤10¹⁰⁰, yielding 270 with three, 50 with four and seven with five. All seven five-mark models already appear in the smaller sweep and in the published Dujella tables. The projections found no six-mark candidate.
