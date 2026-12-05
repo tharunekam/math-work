@@ -71,8 +71,8 @@ jobs:
           set -euo pipefail
           {
             printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean" "evidence/$PROOFS/two_weight/TwoWeightCuts.lean"
-            printf '\n#print axioms W160TwoWeight.sparse_mask_of_caps\n#print axioms W160TwoWeight.exact_partition\n'
+            awk '$1 != "import"' "evidence/$PROOFS/W160Mask.lean" "evidence/$PROOFS/RobustHalf.lean" "evidence/$PROOFS/Vega16Band.lean" "evidence/$PROOFS/two_weight/TwoWeightCuts.lean" "evidence/$PROOFS/two_weight/PairedRounding.lean" "evidence/$PROOFS/two_weight/CutTransport.lean" "evidence/$PROOFS/two_weight/TwoWeightStability.lean"
+            printf '\n#print axioms W160TwoWeight.sparse_mask_of_caps\n#print axioms W160TwoWeight.exact_partition\n#print axioms W160PairedRounding.paired_half_to_mask\n#print axioms W160TwoWeight.obstruction_separation\n'
           } > formal/TwoWeightCheck.lean
           sha256sum formal/TwoWeightCheck.lean >>result/source.sha256
           printf '%s\n' 'lake env lean TwoWeightCheck.lean' >result/command.txt

@@ -109,4 +109,23 @@ theorem exact_partition (k : Bool) (a b : ℝ) (h : a+b=1/8) :
     rw [eq,cap_energy,cap_energy]
     ring
 
+/-- Both sides attain the nominal cut cost and split every coordinate without
+dividing its capacity. These facts allow simultaneous transport of the halves. -/
+theorem reference_split (k : Bool) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hn : a+b=1/8) :
+    ∃ u v : V → ℝ, (∀ x, 0 ≤ u x) ∧ (∀ x, 0 ≤ v x) ∧
+      (∑ x, u x) = 1/2 ∧ (∑ x, v x) = 1/2 ∧
+      (∀ x, u x = 0 ∨ v x = 0) ∧ (∀ x, u x + v x = cap a b x) ∧
+      energy u + energy v = 4 * cost k a b := by
+  have hc (x : V) : 0 ≤ cap a b x := by cases x <;> assumption
+  have hp (c : Bool) (x : V) : 0 ≤ part k c (cap a b) x := by
+    by_cases e : side k x = c <;> simp [part,e,hc x]
+  have hm (c : Bool) : (∑ x, part k c (cap a b) x) = 1/2 := by rw [cap_mass]; linarith
+  refine ⟨part k true (cap a b),part k false (cap a b),hp true,hp false,hm true,hm false,?_,?_,?_⟩
+  · intro x
+    cases e : side k x <;> simp [part,e]
+  · intro x
+    cases e : side k x <;> simp [part,e]
+  · rw [cap_energy,cap_energy]
+    ring
+
 end W160TwoWeight
