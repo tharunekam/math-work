@@ -2556,6 +2556,8 @@ private theorem binary_moment_criterion : OMA.R_oeis_a401119_R1.H1 := by
 open MathFleet.W23.A401119 OMA.S_oeis_a401119
 open scoped BigOperators
 
+section
+
 private theorem card_le_uniformity (n d : ℕ) (a b : GaloisField 2 n) (ha : a ≠ 0) :
     Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} ≤ diffUnif n d := by
   unfold diffUnif
@@ -2585,6 +2587,8 @@ private theorem four_attained (n d : ℕ) (hu : diffUnif n d = 4) :
     by_contra hlt
     exact hnone ⟨a, ha, b, by omega⟩
   omega
+
+end
 
 theorem OMA.solution : OMA.R_oeis_a401119_R1.H3 := by
   intro n hn he

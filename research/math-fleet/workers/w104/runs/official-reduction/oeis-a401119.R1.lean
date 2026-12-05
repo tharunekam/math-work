@@ -64,6 +64,8 @@ def H4 : Prop := ∀ n : ℕ, 12 ≤ n → Even n →
       ∃ a : GaloisField 2 n, a ≠ 0 ∧ ¬(let m : GaloisField 2 n → ℤ := fun b => (Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} : ℤ);
         (∑ b, (m b)^3) + 8*(∑ b, m b) = 6*(∑ b, (m b)^2))
 
+section
+
 private theorem card_le_uniformity (n d : ℕ) (a b : GaloisField 2 n) (ha : a ≠ 0) :
     Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} ≤ diffUnif n d := by
   unfold diffUnif
@@ -93,6 +95,8 @@ private theorem four_attained (n d : ℕ) (hu : diffUnif n d = 4) :
     by_contra hlt
     exact hnone ⟨a, ha, b, by omega⟩
   omega
+
+end
 
 theorem main : H1 → H2 → H3 → H4 → type_of% @OMA.S_oeis_a401119.main := by
   intro h1 h2 h3 h4 n hn he
