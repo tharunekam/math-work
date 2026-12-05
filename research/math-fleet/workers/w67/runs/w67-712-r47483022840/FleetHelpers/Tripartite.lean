@@ -106,7 +106,7 @@ private def splitColors (a b c : V) (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠
   right_inv t := by
     rcases t with ⟨⟨A, B, C⟩, rest⟩
     apply Prod.ext
-    · simp [hab, hac, hbc, Ne.symm hab, Ne.symm hac, Ne.symm hbc]
+    · simp [Ne.symm hab, Ne.symm hac, Ne.symm hbc]
     · funext v
       simp [v.property.1, v.property.2.1, v.property.2.2]
 
@@ -191,5 +191,22 @@ theorem five_ninths_finite (n : ℕ) :
   rw [hsum] at hle
   by_contra hn
   exact (Nat.mul_lt_mul_of_pos_right (Nat.lt_of_not_ge hn) (Fintype.card_pos (α := C))).not_ge hle
+
+/-- The finite normalized edge density is at least 5/9 whenever triples exist. -/
+theorem five_ninths_normalized {n : ℕ} (hn : 3 ≤ n) :
+    (5 : ℝ) / 9 ≤ (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) / (n.choose 3 : ℝ) := by
+  have hpos : 0 < (n.choose 3 : ℝ) := by exact_mod_cast Nat.choose_pos hn
+  apply (le_div_iff₀ hpos).mpr
+  have h : 5 * (n.choose 3 : ℝ) ≤ 9 * (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) := by
+    exact_mod_cast five_ninths_finite n
+  linarith
+
+/-- Any limit asked for in the tetrahedron case is at least 5/9. -/
+theorem five_ninths_le_limit {d : ℝ}
+    (hd : Filter.Tendsto
+      (fun n : ℕ => (Hypergraph.cliqueExtremalNumber n 3 4 : ℝ) / (n.choose 3 : ℝ))
+      Filter.atTop (nhds d)) : (5 : ℝ) / 9 ≤ d := by
+  apply le_of_tendsto_of_tendsto tendsto_const_nhds hd
+  exact Filter.eventually_atTop.mpr ⟨3, fun _ hn => five_ninths_normalized hn⟩
 
 end FleetHelpers.Tripartite
