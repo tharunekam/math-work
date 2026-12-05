@@ -1,0 +1,61 @@
+name: Derive original Green17 parent refutations from checked frontier siblings
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-join-frontier.yml']
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        frontier: [0, 2, 5]
+    env:
+      FRONTIER: ${{ matrix.frontier }}
+      MATH_DIR: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - name: Discharge both branches of each proved split and independently replay each parent
+        run: |
+          set -euo pipefail
+          python3 -u "$MATH_DIR/frontier/join_subtrees.py" "$FRONTIER" "$RUNNER_TEMP/joined"
+          python3 -c 'import json,sys; r=json.load(open(sys.argv[1])); print([(x["parent"],x["verified_steps"]) for x in r["joined"]]); assert r["joined"] and all(x["final_clause"]==[] for x in r["joined"])' "$RUNNER_TEMP/joined/joins.json"
+      - name: Checkpoint original clauses and source-bound counts on W117
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$FRONTIER" in 0|2|5) ;; *) exit 2 ;; esac
+          export GIT_INDEX_FILE="$RUNNER_TEMP/refutation-index"
+          branch=refs/heads/research/math-fleet/w117
+          dest="$MATH_DIR/frontier/joins/$FRONTIER"
+          for attempt in {1..15}; do
+            git fetch --no-tags --quiet --depth=1 origin "$branch"
+            parent=$(git rev-parse FETCH_HEAD)
+            git read-tree "$parent"
+            for file in "$RUNNER_TEMP"/joined/case-*.json.gz "$RUNNER_TEMP"/joined/joins.json; do
+              name="$dest/${file##*/}"
+              blob=$(git hash-object -w -- "$file")
+              if old=$(git rev-parse --verify "$parent:$name" 2>/dev/null); then
+                [[ "$blob" == "$old" ]] || { echo "Preserving alternate prior proof at $name"; exit 1; }
+                continue
+              fi
+              git update-index --add --cacheinfo "100644,$blob,$name"
+            done
+            tree=$(git write-tree)
+            if [[ "$tree" == "$(git show -s --format=%T "$parent")" ]]; then exit 0; fi
+            commit=$(git -c user.name='Math Fleet W117' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit-tree "$tree" -p "$parent" -m "Green17 H4: retain replayed original parent certificates on prior frontier $FRONTIER (root open)")
+            if git push --quiet origin "$commit:$branch"; then echo "Saved $commit"; exit 0; fi
+            sleep $((2+RANDOM%6))
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: original-frontier-${{ matrix.frontier }}-parents
+          path: ${{ runner.temp }}/joined/
+          retention-days: 30
