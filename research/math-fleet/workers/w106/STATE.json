@@ -18,7 +18,7 @@
   "prior_result": "Y(23) = 39",
   "root_proved": false,
   "upstream_pr": null,
-  "utc_checkpoint": "2026-12-05 12:50:14 UTC",
+  "utc_checkpoint": "2026-12-05 13:16:11 UTC",
   "verified_source_commit": "e8a323e24484c5e713341e1375bd9c5b919567d7",
   "combined_run": "https://github.com/tharunekam/math-work/actions/runs/47488113386",
   "combined_receipt_commit": "e0b0b9b136c429f840acf225c983fba674e1f8d0",
@@ -52,7 +52,8 @@
     "Canonical Erdos687.Y 59 = 117: CI verified all 52 modules including the exact Green46/Erdos687 adapters and all 17 axiom reports; original hosted ZIP and all sources reconciled.",
     "Verified single-shift and full-period binomial moment scaling directly from integer gcd counts in actual Lean 4.33.1. The exact-source proof receipt and the original 52-module archive digest are on main.",
     "Two independent integer algorithms gave byte-identical full distributions through 101, all 743 new bins at 35 integer cutoffs and all 152 strict new interior thresholds. All 97 old R5 rows reproduced. The extended exact table has 158 rows.",
-    "All 27 passing finite R5 checks now have exact minimum sufficient degrees under the support, known integer period and binomial-moment constraints. Fixed-period competitors establish lower bounds, and an independent rational simplex and BigInt replay agree."
+    "All 27 passing finite R5 checks now have exact minimum sufficient degrees under the support, known integer period and binomial-moment constraints. Fixed-period competitors establish lower bounds, and an independent rational simplex and BigInt replay agree.",
+    "For every fixed s>=2 and eta in (0,2s), proved an integer histogram can match the true primorial period, attained upper support, parities, and all moments through floor((2s-eta)x/log x) for every sufficiently large x, while reaching the R5 failure threshold. Established a necessary asymptotic moment order for any argument using these aggregate data alone."
   ],
   "remaining": [
     "Establish the unrestricted eventual near-linear-exponent diagonal rarity."
@@ -127,7 +128,11 @@
       "merge": "577e095a2b0255bb13a895160c53424e9fb870b5",
       "artifact_id": 15931058967,
       "artifact_sha256": "8f80caafd03aa74678386cc1c96b340899d9a3e5da0739bed528d0828fc712ca",
-      "main_run": 47517689838
+      "main_run": 47517689838,
+      "hosted_main_status": "success",
+      "main_artifact_id": 15933487667,
+      "main_artifact_sha256": "f78787adea9b8b423d2f950317f5a0f93eff97cdc2c135cc1ead50725d870811",
+      "independent_archive_comparison": "All 104 archived filenames agree. 101 file contents are identical, including every named proof report and generated module. Only cache.log, evidence-commit.txt and import-build.log differ."
     },
     {
       "number": 278,
@@ -171,7 +176,8 @@
       "verification": "Seven kernel-checked Lean declarations under the standard three axioms; independent exhaustive Python and JavaScript checked 1,646,916 complete histograms.",
       "hosted_run": 47515339055,
       "main_run": 47515460030,
-      "hosted_main_status": "success"
+      "hosted_main_status": "success",
+      "hosted_branch_status": "success"
     },
     {
       "number": 305,
@@ -211,7 +217,8 @@
       "lean_source_sha256": "ea3978d67ee94e5c9d8917c7efcbdc1b6aaf081a02776df2e141e6679083626e",
       "lean_log_sha256": "bfd557fc228e4534416aa671172e74c3ccca37914f8f5e0caf1e8c51c1be96aa",
       "axiom_reports": 3,
-      "independent_merged_replay": "CRT and moment modules rebuilt byte-for-byte from the merged sources with all three moment axiom reports, 17,144 independent individual phase/period checks, and all 9 package pins verified"
+      "independent_merged_replay": "CRT and moment modules rebuilt byte-for-byte from the merged sources with all three moment axiom reports, 17,144 independent individual phase/period checks, and all 9 package pins verified",
+      "hosted_branch_status": "success"
     },
     {
       "number": 310,
@@ -243,9 +250,36 @@
       "reduced_degree": 13,
       "independent_preserved_moments": 224,
       "certificate_sha256": "adf88b45ed4621df0dd3c6e75886e369345afe2537652c374fbe7a55ff5b5d9c"
+    },
+    {
+      "number": 321,
+      "state": "merged",
+      "merge": "8a85c5629f219451180424e93bdf8a57df86b2f3",
+      "head": "8329f981455cd2edc15411b94a2d263af0127c95",
+      "purpose": "Unconditional asymptotic obstruction to R5 certificates based only on the period, attained support maximum, bin parities and aggregate moments. For fixed s>=2, liminf of the necessary moment degree divided by pi(x) is at least 2s.",
+      "status": "Mathematical proof and two standard-library verification programs",
+      "finite_examples_at_x_4096": {
+        "s2_degree": 460,
+        "s3_degree": 562
+      },
+      "exact_checks": {
+        "interpolation_systems": 6000,
+        "direct_crt_cases": 931,
+        "direct_starts": 3652092,
+        "conditional_pattern_counts": 24640,
+        "example_period": 870870,
+        "example_empty_before": 0,
+        "example_empty_after": 29,
+        "exact_root_checks": 714,
+        "large_law_atom_comparisons": 246
+      },
+      "checks_script_sha256": "afcb0d63ec93736d2d682eff29a9d71ba98c19e960859c80ff1e9cee4500219a",
+      "two_checkers_replayed_independently_from_merge": true,
+      "finite_order_checker_sha256": "36f726a484d0413b56db01862bc52edb4950fd777566385c80f1061c04abba1a",
+      "finite_order_examples": 9
     }
   ],
-  "latest_research_commit": "31ba2c29c5afa21637f8beab7f446795a49783b3",
+  "latest_research_commit": "8a85c5629f219451180424e93bdf8a57df86b2f3",
   "diagonal_run": "https://github.com/tharunekam/math-work/actions/runs/47501674452",
   "deep_chain_run": "https://github.com/tharunekam/math-work/actions/runs/47495071964",
   "upstream_root_submitted": false,
@@ -317,8 +351,27 @@
       "own_batches": 4,
       "w22_parent_receipt": 36123,
       "w22_parent_state": "queued",
-      "w22_confirmed_at_utc": "2026-12-05T12:26:03Z",
-      "w22_canonical_check": "3b80c66f41da36eb05ef8ca7f164926edea08519"
+      "w22_confirmed_at_utc": "2026-12-05T13:06:58Z",
+      "w22_canonical_check": "5039eb147221c184484a57ee1435554f3447e9bf",
+      "w22_parent_source": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
+      "w22_signed_cursor": 38783,
+      "canonical_reread": {
+        "upstream": "5039eb147221c184484a57ee1435554f3447e9bf",
+        "original_distinct_paths": 64,
+        "paths_present": 26,
+        "identical_to_registered": 13,
+        "distinct_from_registered": 13,
+        "paths_absent": 38,
+        "checked_at": "2026-12-05T13:06:58Z"
+      },
+      "w22_held_files_verified": {
+        "checked_at_merge": "8a85c5629f219451180424e93bdf8a57df86b2f3",
+        "h3_intake_blob": "399a87a7ac10fe11f5ef56341f7634fda8808ccb",
+        "h4_intake_blob": "e8ed89dd10b74c1bbed840a75b3b5f5674d58ad4",
+        "both_pinned_verdicts": "accepted",
+        "checker_run": 47316650637
+      },
+      "w106_pair_official_queue_confirmed_at": "2026-12-05T13:09:25Z"
     }
   }
 }
