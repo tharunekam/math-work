@@ -10,7 +10,9 @@ def bval (b : Bool) : ℤ := if b then 1 else 0
 theorem matched_cost (w : ℤ) (u v : Bool) :
     1 - bval u - bval (!v) + w * bval (u && !v) =
       bval (!u && v) + (w - 1) * bval (u && !v) := by
-  cases u <;> cases v <;> simp [bval] <;> omega
+  cases u <;> cases v
+  all_goals simp [bval]
+  all_goals omega
 
 theorem unmatched_even (u : Bool) : 1 - bval u = bval (!u) := by
   cases u <;> decide
@@ -30,7 +32,24 @@ theorem partition_cost {M U V : Type*}
       (w - 1) * bval (a x && !(b x)))) +
       (u.sum (fun x => bval (!(c x)))) +
       (v.sum (fun x => bval (d x))) + other := by
-  simp only [matched_cost, unmatched_even, unmatched_odd]
+  have hm : (m.sum (fun x => 1 - bval (a x) - bval (!(b x)) +
+      w * bval (a x && !(b x)))) =
+      (m.sum (fun x => bval (!(a x) && b x) +
+        (w - 1) * bval (a x && !(b x)))) := by
+    apply Finset.sum_congr rfl
+    intro x _
+    exact matched_cost w (a x) (b x)
+  have hu : (u.sum (fun x => 1 - bval (c x))) =
+      (u.sum (fun x => bval (!(c x)))) := by
+    apply Finset.sum_congr rfl
+    intro x _
+    exact unmatched_even (c x)
+  have hv : (v.sum (fun x => 1 - bval (!(d x)))) =
+      (v.sum (fun x => bval (d x))) := by
+    apply Finset.sum_congr rfl
+    intro x _
+    exact unmatched_odd (d x)
+  rw [hm, hu, hv]
 
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
