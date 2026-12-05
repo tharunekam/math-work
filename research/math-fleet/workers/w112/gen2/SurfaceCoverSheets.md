@@ -1,4 +1,4 @@
-# Physical spanning two-trees for 3-manifold sheets attached along closed surfaces
+# Physical spanning two-trees for normal 3-dimensional sheets with surface covers
 
 Suppose a finite genuine three-dimensional simplicial complex $X$ is obtained from connected compact triangulated 3-manifolds $N_i$ and pairwise disjoint connected closed triangulated surfaces $P_j$. Each boundary component of each $N_i$ is attached by a simplicially nondegenerate finite covering of one $P_j$. The interiors of the manifolds embed disjointly and there are no additional identifications. Every target surface is singular: the total covering degree $d_j$ at its triangles is at least three. Assume $\widetilde H_*(X;\mathbb Z)=0$. Then the physical signed tetrahedron boundary has a full-column unit minor. Consequently $X$ contains an integral spanning two-tree at its original triangulation. The numbers and degrees of the covers, the orientability of the manifolds and surfaces, and the lengths of their triangulations are unrestricted.
 
@@ -48,5 +48,29 @@ For each matched nonorientable pair $(N_i,P_j)$ choose a triangle $r_j$ as above
 For every orientable sheet select ordinary tree rows in its coherent gauge and one representative triangle on the matched orientable target. Their matched entries are units: the balanced/closed-orientable change of fundamental-cycle basis is unimodular, and its determinant in a forest-supported matrix is the signed product along the unique matching. On every sheet the selected ordinary rows pivot integrally. The one physical row per target on the remaining sheet columns is supported in the same incidence forest; whatever its off-matching values, the determinant is the signed product of its matched unit entries. This gives the asserted full physical minor.
 
 The level-chain estimate also applies to a general finite integral-acyclic 3-complex whose singular triangles meet at most two at each edge. If there is only one unbalanced regular sheet and $\beta_1(J;\mathbb Q)\le3$, the global separator bound suffices instead of target localization: at most one balanced group can have degree at least three, and then its degree is at most four. Restrict the level argument to the unique closed nonorientable triangle component, on which the unbalanced sheet has odd parity. Other balanced sheets are handled by the orientable triangular block in `ThinSingularBlocks.md`. This supplementary case does not require manifold sheets or boundary coverings.
+
+## Normal pseudomanifold sheets and finite branched covers
+
+The same physical theorem holds if every $N_i$ is a compact connected normal three-dimensional pseudomanifold with genuine closed surface boundary, and every boundary component maps to its target surface by a finite branched covering with finitely many branch values. Assume the same simplicial nondegeneracy and genuine quotient conditions. This permits nonmanifold vertices in the sheets and branched boundary maps. The incidence tree, the binary basis of totals, the signed integral basis comparison, and the physical gate estimates above still apply. In particular the one parity-matching entry from each nonorientable sheet is odd on each triangle of its matched component. All branch values can be taken at target vertices.
+
+Here only the upper bound on the genera needs a new argument. Double a sheet along its boundary. The double is a closed normal 3-pseudomanifold, with each vertex link a connected closed surface. For any such double $T$, counting simplices in vertex links and using $f_2(T)=2f_3(T)$ gives
+\[
+  2\chi(T)=\sum_{v\in T}(2-\chi(\operatorname{lk}v))\ge0.
+\]
+Consequently $\chi(N_i)-\chi(\partial N_i)/2\ge0$. In particular the Euler inequality survives nonorientable or higher-genus links at isolated sheet singularities.
+
+For this rational Euler estimate collapse all positive-Euler targets separately, including closed projective planes as well as spheres. Each has zero rational $H_1$, so the quotients preserve the vanishing of rational first and second homology. The corresponding connected components $Z$ with their respective old boundary preimages $F$ coned individually have rational $H_1=H_2=0$ and $\chi(Z)\le1$. This follows either from a boundary collar in the manifold case, or in general from the cofibration of the boundary subcomplex: collapsing a preimage to its own point is homotopy equivalent to attaching its cone. The identifications between different cone points are the only remaining junctions for the collapsed targets. The new cones need not be manifolds. This calculation is independent of the binary matching in the original space.
+
+For a boundary component over a retained target use Riemann–Hurwitz in its Euler-characteristic form $\chi(F)=d_{F}\chi(P)-R_F$, where $R_F\ge0$ is total ramification. Equivalently, count cell preimages away from branch vertices and count their covering deficit at each such vertex. This works for nonorientable surfaces as well. The exact decomposition is
+\[
+\chi(Z)=
+\sum_i\bigl(\chi(N_i)-\tfrac12\chi(\partial N_i)\bigr)
++\sum_{F\ {\rm coned}}\bigl(1-\tfrac12\chi(F)\bigr)
++\sum_{P\ {\rm retained}}
+\left((1-\tfrac{d_P}{2})\chi(P)+\tfrac12\sum_{F\to P} R_F\right).
+\]
+All terms are nonnegative. Each retained target has $\chi(P)\le0$ and total degree $d_P\ge3$. Thus a target of Euler characteristic less than $-2$ would itself contribute more than one. Every nonorientable target of the original space has genus at most four, including the collapsed projective planes. In particular $\beta_1(P;\mathbb Q)\le3$, exactly the bound required by the localized gate and matching argument above. The W112 fleet reviewer independently verified the signed block estimates, the geometric selections, and this Euler-defect calculation.
+
+The distinction between a branched cover and a fold can be tested at a target edge. In the disjoint closed thin singular locus, the physical link of such an edge is a simple graph. Its two singular vertices are its incident singular triangles $r,s$; ordinary link vertices have degree two. The corresponding paths between singular vertices encode the boundary adjacencies of the normalization. A path from $r$ to $s$ is a passage across the target edge. A path from $r$ back to $r$ gives a fold of two triangles over the same target side, as does an $s$-to-$s$ path. Distinct paths have disjoint interiors. The branched-cover theorem allows arbitrary point branching and requires the absence of these codimension-one folds. If different lower facet components meet at a physical vertex, or if extra lower-dimensional identifications remain after attaching the boundary surfaces, the simple graph-of-spaces incidence and the targetwise localization also require additional arguments. Those cases belong to the unrestricted problem.
 
 The results here are ordinary mathematics. W01 established the physical minor criterion for codimension-one spanning trees. W112 supplied the signed block decomposition, physical row realization and antipodal sweep. The general registered MO-364725 statement and a Lean proof of the surface-attachment theorem remain open.
