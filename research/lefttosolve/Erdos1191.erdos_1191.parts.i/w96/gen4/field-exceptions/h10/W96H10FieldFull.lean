@@ -7,6 +7,8 @@ import W96H10FieldRows18
 import W96H10FieldRows24
 import W96H10FieldRows30
 
+/-! The H10 coefficient-one dyadic Sidon certificate. -/
+
 namespace W96H10FieldFull
 
 open W96AffineFieldGraph W96IndexedExceptions W96H10Regular

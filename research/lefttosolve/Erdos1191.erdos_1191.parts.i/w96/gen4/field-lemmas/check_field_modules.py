@@ -58,33 +58,46 @@ def main():
         for line in (sources / filename).read_text().splitlines():
             if line.startswith("import ") and line[7:] + ".lean" not in manifest:
                 external.add(line)
-    Path("FieldWarm.lean").write_text("\n".join(sorted(external)) + "\n")
+    Path("FieldWarm.lean").write_text("\n".join(sorted(external)) +
+                                     "\n\n/-! Imports used by the field certificate. -/\n")
     report["warm"] = run(["lake", "lean", "FieldWarm.lean"], 480)
     save()
     if report["warm"]["exit"]:
         return 1
+    unavailable = set()
     for filename, names in manifest.items():
         source = sources / filename
         module = source.stem
         row = {"sha256": hashlib.sha256(source.read_bytes()).hexdigest(), "status": "compiling"}
         report["files"][filename] = row
+        missing = sorted(line[7:] for line in source.read_text().splitlines()
+                         if line.startswith("import ") and line[7:] in unavailable)
+        if missing:
+            row.update(status="blocked", passed=False, missing_modules=missing)
+            unavailable.add(module)
+            save()
+            print(filename, "blocked on", ", ".join(missing), flush=True)
+            continue
         save()
         shutil.copyfile(source, filename)
         row["compile"] = run(["lean", "-o", str(objects / (module + ".olean")), filename], 1200)
         if row["compile"]["exit"] == 0:
-            Path("FieldAudit.lean").write_text("import " + module + "\n\n" +
+            Path("FieldAudit.lean").write_text("import " + module +
+                "\n\n/-! Audit the declared field-certificate theorems. -/\n\n" +
+                "set_option pp.width 10000\n" +
                 "".join("#print axioms _root_." + n + "\n" for n in names))
             row["audit"] = run(["lean", "FieldAudit.lean"], 120)
             row["passed"] = (not row["compile"]["output"].strip() and row["audit"]["exit"] == 0
                              and axioms_clean(row["audit"]["output"], names))
         else:
             row["passed"] = False
+            unavailable.add(module)
         row["status"] = "passed" if row["passed"] else "failed"
         save()
         print(filename, row["status"], row["compile"]["output"], flush=True)
-        if not row["passed"]:
-            return 1
-    return 0
+        if not row["passed"] and "audit" in row:
+            print(row["audit"]["output"], flush=True)
+    return int(not all(row["passed"] for row in report["files"].values()))
 
 
 if __name__ == "__main__":

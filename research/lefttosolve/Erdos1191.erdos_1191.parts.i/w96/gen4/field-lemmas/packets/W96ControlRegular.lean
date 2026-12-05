@@ -1,5 +1,7 @@
 import W96FieldLookup
 
+/-! Checked affine field graph and membership tables for the Control witness. -/
+
 namespace W96ControlRegular
 
 open W96AffineFieldGraph W96FieldLookup

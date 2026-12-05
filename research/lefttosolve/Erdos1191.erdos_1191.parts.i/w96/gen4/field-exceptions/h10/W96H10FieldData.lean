@@ -1,6 +1,8 @@
 import W96H10Regular
 import W96IndexedExceptions
 
+/-! Packed exceptional-pair indices for the H10 Sidon witness. -/
+
 namespace W96H10FieldFull
 
 open W96AffineFieldGraph W96IndexedExceptions W96H10Regular

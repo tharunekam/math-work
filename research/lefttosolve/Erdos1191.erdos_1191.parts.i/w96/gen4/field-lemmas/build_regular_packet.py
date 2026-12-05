@@ -103,6 +103,7 @@ def create(marks, p, g, multiplier, rotation, name, chunk):
             raise ValueError(f"wrong lift for mark {i}")
     declarations = [
         "import W96FieldLookup\n",
+        f"/-! Checked affine field graph and membership tables for the {name} witness. -/\n",
         f"namespace W96{name}Regular\n\nopen W96AffineFieldGraph W96FieldLookup\n"
         "set_option maxRecDepth 3000\nset_option maxHeartbeats 4000000\n",
         f"private instance : Fact (Nat.Prime {p}) := ⟨by norm_num⟩\n",

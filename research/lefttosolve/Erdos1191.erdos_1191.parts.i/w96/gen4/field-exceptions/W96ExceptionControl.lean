@@ -1,5 +1,7 @@
 import W96IndexedExceptions
 
+/-! A three-mark control for the exceptional-pair index, including all doubles. -/
+
 namespace W96ExceptionControl
 
 open W96AffineFieldGraph W96IndexedExceptions

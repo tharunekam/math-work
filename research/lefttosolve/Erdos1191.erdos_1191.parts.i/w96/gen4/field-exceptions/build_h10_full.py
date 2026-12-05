@@ -85,7 +85,13 @@ def main():
     modules = {}
     def save(module, dependencies, blocks):
         imports = '\n'.join('import ' + d for d in dependencies)
-        modules[module] = (imports+'\n\n'+header+'\n'+'\n'.join(blocks)+'\nend W96H10FieldFull\n').encode()
+        descriptions = {
+            'W96H10FieldData': 'Packed exceptional-pair indices for the H10 Sidon witness.',
+            'W96H10FieldKeyOrder': 'Certificates for the ordering of H10 marks and exceptional sums.',
+            'W96H10FieldFull': 'The H10 coefficient-one dyadic Sidon certificate.',
+        }
+        description = descriptions.get(module, 'Checked rows of the H10 exceptional-pair table.')
+        modules[module] = (imports+'\n\n/-! '+description+' -/\n\n'+header+'\n'+'\n'.join(blocks)+'\nend W96H10FieldFull\n').encode()
     def checks(label, bound):
         return lib.render_checks(label,bound,128).replace('private theorem '+label+'_all','theorem '+label+'_all')
     data = []

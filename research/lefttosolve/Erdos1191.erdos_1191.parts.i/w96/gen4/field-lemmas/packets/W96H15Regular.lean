@@ -1,5 +1,7 @@
 import W96FieldLookup
 
+/-! Checked affine field graph and membership tables for the H15 witness. -/
+
 namespace W96H15Regular
 
 open W96AffineFieldGraph W96FieldLookup

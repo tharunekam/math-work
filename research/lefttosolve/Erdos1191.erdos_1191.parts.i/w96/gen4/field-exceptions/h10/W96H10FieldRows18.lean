@@ -1,5 +1,7 @@
 import W96H10FieldData
 
+/-! Checked rows of the H10 exceptional-pair table. -/
+
 namespace W96H10FieldFull
 
 open W96AffineFieldGraph W96IndexedExceptions W96H10Regular

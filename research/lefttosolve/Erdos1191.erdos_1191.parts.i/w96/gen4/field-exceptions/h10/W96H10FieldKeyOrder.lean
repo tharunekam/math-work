@@ -1,5 +1,7 @@
 import W96H10FieldData
 
+/-! Certificates for the ordering of H10 marks and exceptional sums. -/
+
 namespace W96H10FieldFull
 
 open W96AffineFieldGraph W96IndexedExceptions W96H10Regular
