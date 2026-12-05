@@ -27,7 +27,7 @@ theorem white_run_le_sub_eighteen (x : Nat → Int → Bool) (u : correct x) (h 
       rw [b] at zero
       contradiction
     · omega
-  obtain ⟨j,k,hj,hjk,hk,p₁,p₂,p₃,p₄⟩ := Rule30EdgeMarkers.orbit_marks x h u a ha
+  obtain ⟨j,k,hj,hjk,_,hk,p₁,p₂,p₃,p₄⟩ := Rule30EdgeMarkers.orbit_marks x h u a ha
   have locate (i : Nat) (lo : 18≤i) (hi : i<30)
       (b : x a ((i:Int)-(a:Int))=true) (c : x a ((i:Int)+1-(a:Int))=true) :
       a-(i+1)=d := by

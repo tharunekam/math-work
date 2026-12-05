@@ -40,21 +40,21 @@ def second (p : Nat) := (#[29,26,29,22,26,29,26,29] : Array Nat).getD p 0
 
 set_option maxRecDepth 4096 in
 theorem finite_marks : ∀ p : Fin 8,
-    18≤first p.val ∧ first p.val<second p.val ∧ second p.val<30 ∧
+    18≤first p.val ∧ first p.val<second p.val ∧ 22≤second p.val ∧ second p.val<30 ∧
     (row (33+p.val)).testBit (first p.val)=true ∧
     (row (33+p.val)).testBit (first p.val+1)=true ∧
     (row (33+p.val)).testBit (second p.val)=true ∧
     (row (33+p.val)).testBit (second p.val+1)=true := by decide
 
 theorem packed_marks (t : Nat) (ht : 33≤t) :
-    ∃j k, 18≤j ∧ j<k ∧ k<30 ∧ (packed t).testBit j=true ∧
+    ∃j k, 18≤j ∧ j<k ∧ 22≤k ∧ k<30 ∧ (packed t).testBit j=true ∧
     (packed t).testBit (j+1)=true ∧ (packed t).testBit k=true ∧
     (packed t).testBit (k+1)=true := by
   let p := (t-33)%8
   have m := finite_marks ⟨p,Nat.mod_lt _ (by decide)⟩
-  obtain ⟨hj,hd,hk,p₁,p₂,p₃,p₄⟩ := m
+  obtain ⟨hj,hd,lo,hk,p₁,p₂,p₃,p₄⟩ := m
   have eq : slot t = 33+p := if_neg (by omega)
-  refine ⟨first p,second p,hj,hd,hk,?_,?_,?_,?_⟩
+  refine ⟨first p,second p,hj,hd,lo,hk,?_,?_,?_,?_⟩
   · rw [low_bits t _ (by omega),eq]; exact p₁
   · rw [low_bits t _ (by omega),eq]; exact p₂
   · rw [low_bits t _ (by omega),eq]; exact p₃
@@ -65,15 +65,15 @@ left-moving-frame offsets between 18 and 30 at every time at least 33. -/
 theorem orbit_marks (x : Nat → Int → Bool) (seed : ∀i, x 0 i=decide (i=0))
     (u : ∀t i, x (t+1) i=(x t (i-1) ^^ (x t i || x t (i+1))))
     (t : Nat) (ht : 33≤t) :
-    ∃j k : Nat, 18≤j ∧ j<k ∧ k<30 ∧ x t ((j:Int)-(t:Int))=true ∧
+    ∃j k : Nat, 18≤j ∧ j<k ∧ 22≤k ∧ k<30 ∧ x t ((j:Int)-(t:Int))=true ∧
     x t ((j:Int)+1-(t:Int))=true ∧ x t ((k:Int)-(t:Int))=true ∧
     x t ((k:Int)+1-(t:Int))=true := by
   have bridge (i : Nat) : (packed t).testBit i=x t ((i:Int)-(t:Int)) := by
     have e := orbit_correct x seed u t ((i:Int)-(t:Int))
     rw [show ((i:Int)-(t:Int))+(t:Int)=(i:Int) by omega] at e
     simpa [read] using e
-  obtain ⟨j,k,hj,hd,hk,p₁,p₂,p₃,p₄⟩ := packed_marks t ht
-  refine ⟨j,k,hj,hd,hk,(bridge j).symm.trans p₁,?_,(bridge k).symm.trans p₃,?_⟩
+  obtain ⟨j,k,hj,hd,lo,hk,p₁,p₂,p₃,p₄⟩ := packed_marks t ht
+  refine ⟨j,k,hj,hd,lo,hk,(bridge j).symm.trans p₁,?_,(bridge k).symm.trans p₃,?_⟩
   · exact (bridge (j+1)).symm.trans p₂
   · exact (bridge (k+1)).symm.trans p₄
 
