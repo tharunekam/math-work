@@ -1,0 +1,59 @@
+{
+  "source_commit": "9a4eadcde140e7641eb79fca08f8dba5fe14af29",
+  "worker": "research/math-fleet/w101",
+  "geometry_commit": "75cf24df61666743f205ac68a1d6e4ad55ec7809",
+  "geometry_blob": "b5f666e729208a03623f2b1f9816dd53fc887446",
+  "upstream_commit": "2d8740180619b8907f610d79d32d9c1e39ef03b8",
+  "canonical_statement_blob": "74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_blobs": {
+    "SquareDissectionWarp": "d5a07515c5db98f42265429293f20dff959410d1",
+    "DuijvestijnWarp": "e1e9eef4b457c5de5cc1d610e99f86341d240ff1"
+  },
+  "command_for_prerequisite": [
+    "lean",
+    "-j1",
+    "-o",
+    "OMAStatements/S_mo_314229.olean",
+    "OMAStatements/S_mo_314229.lean"
+  ],
+  "prerequisite_stdout": "OMAStatements/S_mo_314229.lean:30:8: warning: declaration uses `sorry`\n",
+  "run": "47526175904",
+  "round": 2,
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "SquareDissectionWarp.olean",
+        "SquareDissectionWarp.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-o",
+        "DuijvestijnWarp.olean",
+        "DuijvestijnWarp.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "Audit.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'OblongPacking.binary_perturbation_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]\n'OblongPacking.Duijvestijn112.tiles_all_scales' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "exit_code": 0
+}
