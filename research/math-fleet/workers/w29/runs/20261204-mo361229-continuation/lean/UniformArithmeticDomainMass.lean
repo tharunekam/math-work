@@ -1,0 +1,72 @@
+namespace ProfiniteDomain.TwoComponentMass
+
+open NumberField Polynomial Filter Topology
+open ProfiniteDomain Components Decomposition RealPointMass PointBounds
+
+/-- Uniform positive-dimensional closed stalks rule out number-field fraction
+field, by comparing integer opens with the one-dimensional ring of integers. -/
+theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
+    (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((d+1)+1 : ℕ)) :
+    ¬ NumberField (FractionRing A) := by
+  intro hf
+  letI : NumberField (FractionRing A) := hf
+  let O := RingOfIntegers (FractionRing A)
+  obtain ⟨z,hz,⟨e⟩⟩ := Spreading.exists_numberRing_integer_open A (FractionRing A)
+  let T := Localization.Away (z : O)
+  have hzO : (z : O) ≠ 0 := Int.cast_ne_zero.mpr hz
+  let hreg := powers_le_nonZeroDivisors_of_noZeroDivisors hzO
+  letI : IsDomain T := IsLocalization.Away.isDomain _ hzO
+  letI : IsDedekindDomain T := IsLocalization.isDedekindDomain O hreg T
+  have hlo := (principal_open_dimension_of_uniform_closed_stalks A (((d+1)+1 : ℕ) : WithBot ℕ∞)
+    hu (z : A) (Int.cast_ne_zero.mpr hz)).2
+  have hle : ringKrullDim T ≤ 1 := Ring.krullDimLE_iff.mp (inferInstance : Ring.KrullDimLE 1 T)
+  rw [← ringKrullDim_eq_of_ringEquiv e, hlo] at hle
+  have hnat : d+1+1 ≤ 1 := by exact_mod_cast hle
+  omega
+
+/-- The intrinsic leading closed-point mass is one on a nonempty integer open
+of any positive-relative-dimensional arithmetic domain with uniform closed height. -/
+theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
+    [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
+    (hd : ringKrullDim A = ((d+1)+1 : ℕ))
+    (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((d+1)+1 : ℕ)) :
+    ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : A)) ((d+1)+1))
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  let K := FractionRing A
+  let k := algebraicClosure ℚ K
+  have hn := not_number_field_of_uniform_dimension A d hu
+  letI : NumberField k := (FiniteConstants.arithmetic_constant_field_bertini_inputs A K hn).1
+  obtain ⟨n,t,y,P,_,hP,hker,_,hgen,E,_,_,p,hind,hpar,habs⟩ :=
+    exists_arithmetic_primitive_model_with_generic_plane A K hn
+  obtain ⟨s,hs,Q,hQ,hdom,⟨α,hfrac⟩,z,hz,C,hC,hbound⟩ :=
+    exists_integral_bertini_model_of_primitive_data k K t y P hP hker hgen E p hind hpar habs
+  let L := Localization.Away (s : RingOfIntegers k)
+  let V := MvPolynomial (Fin (n+1)) L
+  let B := Polynomial V ⧸ Ideal.span {Q}
+  letI : IsDomain B := hdom
+  letI : Algebra B K := α
+  letI : IsFractionRing B K := hfrac
+  letI : Module.Finite V B := hQ.finite_quotient
+  have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
+    (A := L) inferInstance inferInstance
+  have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) ftL inferInstance
+  have ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := B) ftV inferInstance
+  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := by
+    exact (Subsingleton.elim (inferInstance : Algebra ℤ B) (Ring.toIntAlgebra B)) ▸ ftB
+  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_principal_open_of_same_fraction_field ℤ A B K
+  obtain ⟨hcl,hdB,_⟩ := number_ring_monic_quotient_dimensions k s hs (n+1) Q hQ
+  have heq := dimension_eq_of_common_principal_open a ha b hb e.toRingEquiv
+    (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
+  have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
+  have mass : ∀ w : ℤ, w ≠ 0 → Tendsto (normalizedMass (Localization.Away (w : B)) ((n+1)+1))
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+    intro w hw
+    have h := ArithmeticGlobalMass.localized_monic_model_all_open_mass_one k s hs (n+1) Q hQ z hz C hC hbound w hw
+    simpa only [RealPointMass.normalizedMass, ArithmeticGlobalMass.pointWeight, Nat.cast_add,
+      Nat.cast_one] using h
+  rw [hnat]
+  exact exists_integer_open_mass_of_common_chart exists_negligible_integer_open_of_dimension_gap
+    mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm.toRingEquiv mass
+
+end ProfiniteDomain.TwoComponentMass
