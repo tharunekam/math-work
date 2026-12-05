@@ -11,7 +11,7 @@ jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
-    timeout-minutes: 105
+    timeout-minutes: 180
     env:
       HELPERS: 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96'
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
@@ -68,15 +68,135 @@ jobs:
           diff -r "$RUNNER_TEMP/full" "$base/field-exceptions/h10"
           cmp results/full-reproduction.json "$base/field-exceptions/H10-full-receipt.json"
           python3 "$base/stage.py" "$base/field-exceptions/manifest.json" staged
-      - name: Check the control, ordered keys, row groups and final prefix
+      - name: Archive toolchain and byte-reproduction receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-inputs-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/regular-reproduction.json
+            results/full-reproduction.json
+            results/lean-version.txt
+            results/packages.tsv
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Check H10 control
+        id: control
         working-directory: formal
         run: |
           set -euo pipefail
-          python3 "../evidence/$HELPERS/gen4/field-lemmas/check_field_modules.py" ../staged ../results
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" control
+      - name: Preserve H10 control diagnostics
+        if: always() && steps.control.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w96-indexed-h10-${{ github.sha }}-${{ github.run_attempt }}
-          path: results/
-          if-no-files-found: warn
+          name: w96-indexed-h10-control-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/control/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 regular
+        id: regular
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" regular
+      - name: Preserve H10 regular diagnostics
+        if: always() && steps.regular.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-regular-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/regular/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 data
+        id: data
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" data
+      - name: Preserve H10 data diagnostics
+        if: always() && steps.data.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-data-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/data/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 order
+        id: order
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" order
+      - name: Preserve H10 order diagnostics
+        if: always() && steps.order.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-order-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/order/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 rows-0
+        id: rows_0
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" rows-0
+      - name: Preserve H10 rows-0 diagnostics
+        if: always() && steps.rows_0.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-rows-0-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/rows-0/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 rows-12
+        id: rows_12
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" rows-12
+      - name: Preserve H10 rows-12 diagnostics
+        if: always() && steps.rows_12.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-rows-12-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/rows-12/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 rows-24
+        id: rows_24
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" rows-24
+      - name: Preserve H10 rows-24 diagnostics
+        if: always() && steps.rows_24.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-rows-24-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/rows-24/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Check H10 complete
+        id: complete
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          base="../evidence/$HELPERS/gen4"
+          python3 "$base/field-exceptions/check_h10_segment.py" ../staged ../results "$base/field-lemmas/check_field_modules.py" complete
+      - name: Preserve H10 complete diagnostics
+        if: always() && steps.complete.outcome != 'skipped'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w96-indexed-h10-complete-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/complete/
+          if-no-files-found: error
           retention-days: 14
