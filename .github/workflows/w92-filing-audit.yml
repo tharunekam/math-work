@@ -1,0 +1,28 @@
+name: W92 exact proof filing audit
+on:
+  push:
+    branches: [research/math-fleet/w92]
+    paths:
+      - .github/workflows/w92-filing-audit.yml
+      - research/math-fleet/workers/w92/filing_audit.py
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w92
+      - name: Read fork branches and pull request file manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w92/filing_audit.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w92-exact-filing-audit
+          path: census-result/
