@@ -1,0 +1,52 @@
+name: W113 check sharpness under the original strictly positive Vega13 cell guards
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/registered-ray-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-original-cell-sharpness
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/
+          /research/math-fleet/workers/w113/notes/vega-deletions/
+          /research/math-fleet/workers/w113/notes/c00-sharpness/
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+          /research/math-fleet/workers/w113/transport/box/
+          /research/math-fleet/workers/w113/uniform/ray-upper/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Check source-bound modules and strict-cell sharpness on the registered graph
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/check_registered_ray.py
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-original-cell-sharpness-${{ github.sha }}
+        path: ray-verdict/
+        if-no-files-found: warn
+        retention-days: 30
