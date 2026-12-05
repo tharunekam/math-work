@@ -2,12 +2,13 @@
 from pathlib import Path
 import gzip,json,sys
 from prescribed_rank import compute,root
+from segments import rows
 
 def main(part,parts):
     data=[json.loads(s) for s in gzip.open(root.parent/'prescribed'/'wide-complete.jsonl.gz','rt')]
     assert len(data)==len({tuple(v['abc']) for v in data})==16032
     data.sort(key=lambda v:(-len(v['marks']),v['abc']))
-    dst=root/f'wide-ranks-{part}-of-{parts}.jsonl';done={tuple(json.loads(s)['abc']) for s in dst.read_text().splitlines()} if dst.exists() else set()
+    dst=root/f'wide-ranks-{part}-of-{parts}.jsonl';done={tuple(r['abc']) for r in rows(dst)}
     with dst.open('a',buffering=1) as out:
         for row in data[part::parts]:
             abc=row['abc'];known=[x for x,y in row['marks']]

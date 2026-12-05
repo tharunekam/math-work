@@ -11,7 +11,7 @@ for(let index=Number(startArg);index<Number(endArg);index++){
     const output=join(destination,model.abc.join('-')+'.json.gz');
     if(existsSync(output)) continue;
     const rank=model.rank;
-    const power=13*rank+3;
+    const power=(model.indexDigitsPerRank ?? 13)*rank+3;
     const h1=power+102, h2=power+2;
     const maxExtra=40;
     const scale1=(rank+1)*h1+12, scale2=(rank+1)*h2+12;
