@@ -1,0 +1,147 @@
+"""Restore the four verified parts of the 9/10-site proof from immutable same-repository artifacts."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path, PurePosixPath
+import re
+import shutil
+import subprocess
+import tarfile
+from tempfile import TemporaryDirectory
+from zipfile import ZipFile
+
+REPO = "tharunekam/math-work"
+NAMES = ["w50-realized-six-geometry", "w50-early-six-objects",
+         "six-index-deps", *(f"six-index-shard-{s}" for s in range(8)),
+         "six-index-final", "w50-kept-six-classification"]
+REQUIRED = {"w50-realized-six-geometry": "RetainedRootGeometry.olean",
+            "w50-early-six-objects": "EarlyGeometryApplied.olean",
+            "six-index-deps": "SixForbidden.olean", "six-index-final": "AllSixRootObstructions.olean",
+            "w50-kept-six-classification": "RetainedSixClassification.olean"}
+REQUIRED.update({f"six-index-shard-{s}": f"SixFShard{s}.olean" for s in range(8)})
+
+
+def sane(name):
+    parts = PurePosixPath(name).parts
+    if not parts or PurePosixPath(name).is_absolute() or ".." in parts:
+        raise ValueError(f"invalid archive member {name}")
+    return Path(*parts)
+
+
+def digest(path):
+    with path.open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def unpack_object_tar(archive, dest):
+    with subprocess.Popen(["zstd", "-q", "-dc", str(archive)], stdout=subprocess.PIPE) as proc:
+        with tarfile.open(fileobj=proc.stdout, mode="r|") as tar:
+            for member in tar:
+                if member.name in (".", "./") and member.isdir():
+                    continue
+                filename = dest / sane(member.name)
+                if member.isdir():
+                    filename.mkdir(parents=True, exist_ok=True)
+                    continue
+                if not member.isfile():
+                    raise ValueError(f"unexpected tar member {member.name}")
+                filename.parent.mkdir(parents=True, exist_ok=True)
+                with filename.open("xb") as output:
+                    shutil.copyfileobj(tar.extractfile(member), output)
+        if proc.wait():
+            raise ValueError("could not decompress the verified Lean objects")
+    subprocess.run(["sha256sum", "--strict", "--quiet", "-c", "SHA256SUMS"], cwd=dest, check=True)
+
+
+def restore(record, dest, temp):
+    name = record["name"]
+    ident = int(record["id"])
+    sha = record["digest"].removeprefix("sha256:")
+    if not re.fullmatch("[0-9a-f]{64}", sha) or not re.fullmatch("[0-9a-f]{40}", record["source"]):
+        raise ValueError(f"missing SHA-256 digest or immutable source for {name}")
+    endpoint = f"repos/{REPO}/actions/artifacts/{ident}"
+    live = json.loads(subprocess.check_output(["gh", "api", endpoint]))
+    if (live["name"] != name or live["expired"] or live["digest"] != "sha256:"+sha
+            or live["workflow_run"]["id"] != record["run"]
+            or live["workflow_run"]["head_sha"] != record["source"]):
+        raise ValueError(f"artifact or source identity mismatch for {name}")
+    zipped = temp / "payload.zip"
+    with zipped.open("wb") as handle:
+        subprocess.run(["gh", "api", endpoint+"/zip"], stdout=handle, check=True)
+    if digest(zipped) != sha or zipped.stat().st_size != live["size_in_bytes"]:
+        raise ValueError(f"downloaded ZIP bytes differ for {name}")
+    dest.mkdir()
+    with ZipFile(zipped) as archive:
+        if name == "w50-kept-six-classification":
+            for key in archive.namelist():
+                if key.endswith("/") or not (key.startswith("imports/") or
+                     key in ("transitive-objects.json", "transitive-sha256sums.txt")):
+                    continue
+                filename = dest / sane(key)
+                filename.parent.mkdir(parents=True, exist_ok=True)
+                with archive.open(key) as handle, filename.open("xb") as out:
+                    shutil.copyfileobj(handle, out)
+            subprocess.run(["sha256sum", "--strict", "--quiet", "-c", "transitive-sha256sums.txt"],
+                           cwd=dest, check=True)
+            location = dest/"imports"
+        else:
+            candidates = [key for key in archive.namelist() if key.endswith(".tar.zst")]
+            if len(candidates) != 1:
+                raise ValueError("expected one checked source and object bundle")
+            packed = temp/"bundle.tar.zst"
+            with archive.open(candidates[0]) as handle, packed.open("wb") as out:
+                shutil.copyfileobj(handle, out)
+            unpack_object_tar(packed, dest)
+            packed.unlink()
+            location = dest
+    zipped.unlink()
+    if not (location/REQUIRED[name]).is_file():
+        raise ValueError(f"missing checked root module for {name}")
+    print(f"{name} run={record['run']} commit={record['source']} ZIP={sha}", flush=True)
+    return location
+
+
+def main(path, dest, packet):
+    release = json.loads(path.read_text())
+    records = {r["name"]: r for r in release["artifacts"]}
+    if set(records) != set(NAMES) or len(release["artifacts"]) != len(NAMES):
+        raise ValueError("all thirteen distinct artifact bundles are required")
+    dest = dest.resolve()
+    dest.mkdir()
+    with TemporaryDirectory(dir=dest.parent) as tmp:
+        imports = [restore(records[name], dest/name, Path(tmp)) for name in NAMES]
+    shared = {}
+    for folder in imports:
+        for source in folder.rglob("*.lean"):
+            module = source.relative_to(folder).as_posix()
+            checksum = digest(source)
+            if module in shared and shared[module] != checksum:
+                raise ValueError(f"inconsistent checked source versions for module {module}")
+            shared[module] = checksum
+    env = os.environ.copy()
+    env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), env["LEAN_PATH"]])
+    for name in ("RetainedRootAssembly", "NineTenComplete"):
+        source = dest/(name+".lean")
+        shutil.copyfile(packet/"certificates/integration"/source.name, source)
+        log = dest/(name+".log")
+        cmd = ["lean", "-j1", "-o", name+".olean", source.name]
+        print("+", *cmd, "\nsource SHA256", digest(source), flush=True)
+        with log.open("w") as f:
+            status = subprocess.run(cmd, cwd=dest, env=env, stdout=f, stderr=subprocess.STDOUT)
+        print(log.read_text(), end="", flush=True)
+        status.check_returncode()
+        subprocess.run(["python", str(packet/"checks/audit_lean_log.py"), str(source), str(log)], check=True)
+        if name == "NineTenComplete":
+            for decl in ("classify", "nine_and_ten"):
+                if f"'Erdos132.NineTenComplete.{decl}' depends on axioms:" not in log.read_text():
+                    raise ValueError("missing final axiom audit")
+        print("Lean exit 0", flush=True)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("release", "output", "packet"):
+        parser.add_argument(name, type=Path)
+    options = parser.parse_args()
+    main(options.release, options.output, options.packet.resolve())
