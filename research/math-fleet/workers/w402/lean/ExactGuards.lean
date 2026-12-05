@@ -42,8 +42,12 @@ theorem crowded_mark_impossible {V : Type*} [Fintype V] (G : SimpleGraph V) [Dec
   have thin : G.degree (f m) ≤ 2 := by
     have which : m = 0 ∨ m = 1 := by omega
     rcases which with rfl | rfl
-    · simpa only [f,names.1] using atA
-    · simpa only [f,names.2] using atB
+    · change G.degree (name xs a 0) ≤ 2
+      rw [names.1]
+      exact atA
+    · change G.degree (name xs a 1) ≤ 2
+      rw [names.2]
+      exact atB
   have uv' : f u ≠ f v := fun eq => uv (placement_name_injective s hu hv eq)
   have uw' : f u ≠ f w := fun eq => uw (placement_name_injective s hu hw eq)
   have vw' : f v ≠ f w := fun eq => vw (placement_name_injective s hv hw eq)

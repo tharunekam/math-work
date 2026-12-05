@@ -4,10 +4,9 @@ namespace W402
 
 open SimpleGraph
 
-/-- A graph whose only possible degree-two vertex actually has degree two
-reduces in order: its two neighbors are the only new possible exceptions. -/
-theorem delete_single_defect {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
-    (a : V) (degree : G.degree a = 2) (ordinary : ∀ z, z ≠ a → 3 ≤ G.degree z)
+/-- Deleting a vertex of degree one or two costs each of its neighbors at most one degree. -/
+theorem delete_small_defect {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (a : V) (positive : 0 < G.degree a) (degree : G.degree a ≤ 2) (ordinary : ∀ z, z ≠ a → 3 ≤ G.degree z)
     (ih : ∀ (X : Type) [Fintype X] (H : SimpleGraph X) [DecidableRel H.Adj] (D : Finset X),
       3 ≤ Fintype.card X → Fintype.card X < Fintype.card V → D.card ≤ 2 →
       (∀ z, 2 ≤ H.degree z) → (∀ z ∉ D, 3 ≤ H.degree z) → Dyadic H) : Dyadic G := by
@@ -21,8 +20,8 @@ theorem delete_single_defect {V : Type} [Fintype V] (G : SimpleGraph V) [Decidab
       intro z hz
       obtain ⟨v,hv,rfl⟩ := Finset.mem_map.mp hz
       exact (G.mem_neighborFinset a v.val).mpr ((Finset.mem_filter.mp hv).2)
-    simpa only [Finset.card_map,SimpleGraph.card_neighborFinset_eq_degree,degree] using
-      Finset.card_le_card incl
+    exact (by simpa only [Finset.card_map,SimpleGraph.card_neighborFinset_eq_degree] using
+      Finset.card_le_card incl : D.card ≤ G.degree a).trans degree
   have floor (z : s) : 2 ≤ H.degree z := by
     have high := ordinary z.val z.property
     have loss : G.degree z.val ≤ H.degree z + 1 := loss_at_most_one G s z a (fun _ _ h => h)
@@ -35,12 +34,21 @@ theorem delete_single_defect {V : Type} [Fintype V] (G : SimpleGraph V) [Decidab
     have eq : H.degree z = G.degree z.val := SimpleGraph.degree_induce_of_neighborSet_subset closed
     rw [eq]
     exact ordinary z.val z.property
-  obtain ⟨x,ax,_⟩ := missing_neighbor G a [] (by simp [degree])
+  obtain ⟨x,ax,_⟩ := missing_neighbor G a [] (by simpa using positive)
   let x' : s := ⟨x,ax.ne.symm⟩
   have small : Fintype.card s < Fintype.card V := Fintype.card_subtype_lt (x := a) (by simp [s])
   have many : 3 ≤ Fintype.card s := (floor x').trans_lt (H.degree_lt_card_verts x')
   obtain ⟨k,hk,cycle⟩ := ih s H D many small few floor high
   exact ⟨k,hk,cycle.trans ⟨SimpleGraph.Copy.induce G s⟩⟩
+
+/-- A graph whose only possible degree-two vertex actually has degree two
+reduces in order: its two neighbors are the only new possible exceptions. -/
+theorem delete_single_defect {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
+    (a : V) (degree : G.degree a = 2) (ordinary : ∀ z, z ≠ a → 3 ≤ G.degree z)
+    (ih : ∀ (X : Type) [Fintype X] (H : SimpleGraph X) [DecidableRel H.Adj] (D : Finset X),
+      3 ≤ Fintype.card X → Fintype.card X < Fintype.card V → D.card ≤ 2 →
+      (∀ z, 2 ≤ H.degree z) → (∀ z ∉ D, 3 ≤ H.degree z) → Dyadic H) : Dyadic G :=
+  delete_small_defect G a (by omega) degree.le ordinary ih
 
 /-- If all degrees are at least four, deleting one arbitrary vertex leaves
 a smaller graph of minimum degree three. -/

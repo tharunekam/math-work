@@ -22,10 +22,10 @@ theorem reduce_no_defects {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableR
     let H := G.deleteEdges {s(a,b)}
     have atA : H.neighborFinset a = (G.neighborFinset a).erase b := by
       ext z
-      simp [H,Sym2.eq_iff,edge.ne,edge.ne.symm,and_comm]
+      simp [H,edge.ne,and_comm]
     have atB : H.neighborFinset b = (G.neighborFinset b).erase a := by
       ext z
-      simp [H,Sym2.eq_iff,edge.ne,edge.ne.symm,and_comm]
+      simp [H,edge.ne.symm,and_comm]
     have right : H.degree b = G.degree b - 1 := by
       have hb := (G.mem_neighborFinset b a).mpr edge.symm
       simpa only [SimpleGraph.card_neighborFinset_eq_degree,Finset.card_erase_of_mem hb] using
@@ -37,7 +37,7 @@ theorem reduce_no_defects {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableR
     have rest (z : V) (za : z ≠ a) (zb : z ≠ b) : 3 ≤ H.degree z := by
       have eq : H.neighborFinset z = G.neighborFinset z := by
         ext w
-        simp [H,Sym2.eq_iff,za,zb]
+        simp [H,za,zb]
       have degrees : H.degree z = G.degree z := by
         simpa only [SimpleGraph.card_neighborFinset_eq_degree] using congrArg Finset.card eq
       rw [degrees]

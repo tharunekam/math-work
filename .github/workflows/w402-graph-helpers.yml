@@ -31,6 +31,10 @@ on:
       - 'research/math-fleet/workers/w402/lean/NearDefect.lean'
       - 'research/math-fleet/workers/w402/lean/MinimalTwo.lean'
       - 'research/math-fleet/workers/w402/lean/ExactGuards.lean'
+      - 'research/math-fleet/workers/w402/lean/BridgeReduction.lean'
+      - 'research/math-fleet/workers/w402/lean/MarkedRing.lean'
+      - 'research/math-fleet/workers/w402/lean/PackedRing.lean'
+      - 'research/math-fleet/workers/w402/lean/Ring5Arc2.lean'
       - 'research/math-fleet/workers/w402/lean/Distance10.lean'
       - 'research/math-fleet/workers/w402/lean/Distance11.lean'
       - 'research/math-fleet/workers/w402/lean/Distance12.lean'
@@ -66,7 +70,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 DisconnectedReduction NoDefects NearDefect MinimalTwo ExactGuards)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 DisconnectedReduction NoDefects NearDefect MinimalTwo ExactGuards BridgeReduction MarkedRing PackedRows PackedRing Ring5Arc2)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -83,6 +87,20 @@ jobs:
           import SingleDefect
           import DistanceBound
           import GuardedRows
+          import GeodesicPlacement
+          import Distance10
+          import Distance11
+          import Distance12
+          import Distance13
+          import NoDefects
+          import NearDefect
+          #print axioms W402.geodesic_placement
+          #print axioms W402.Distance10.complete
+          #print axioms W402.Distance11.complete
+          #print axioms W402.Distance12.complete
+          #print axioms W402.Distance13.complete
+          #print axioms W402.reduce_no_defects
+          #print axioms W402.delete_defect_at_large_neighbor
           #print axioms W402.connected_reduction
           #print axioms W402.one_boundary_reduction
           #print axioms W402.order_of_marked_distance
@@ -115,6 +133,17 @@ jobs:
           import Distance13
           import MinimalTwo
           import ExactGuards
+          import BridgeReduction
+          import MarkedRing
+          import PackedRing
+          import Ring5Arc2
+          #print axioms W402.delete_small_defect
+          #print axioms W402.one_bridge_side
+          #print axioms W402.cut_side_reduce
+          #print axioms W402.longest_ring_cases
+          #print axioms W402.ring_guard_sound
+          #print axioms W402.ring_search_conclude
+          #print axioms W402.Ring5Arc2.complete
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one

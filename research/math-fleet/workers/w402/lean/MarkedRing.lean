@@ -68,7 +68,9 @@ theorem ring_guard_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableR
   | adjacent =>
     have edge := edgeBit_sound s (i := 0) (j := 1) pass
     have marks := placement_names s
-    exact apart (by simpa only [marks.1,marks.2] using edge)
+    change G.Adj (name xs a 0) (name xs a 1) at edge
+    rw [marks.1,marks.2] at edge
+    exact apart edge
   | crowd m u v w => exact crowded_mark_impossible G s atA atB pass
   | longer n arc labels =>
     simp only [ringOK,Bool.and_eq_true,decide_eq_true_eq] at pass

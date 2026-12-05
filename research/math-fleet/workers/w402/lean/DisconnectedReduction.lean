@@ -39,7 +39,8 @@ theorem reduce_disconnected {V : Type} [Fintype V] (G : SimpleGraph V) [Decidabl
     (restrictedFloor center).trans_lt (H.degree_lt_card_verts center)
   have missed : ∃ w, w ∉ C.supp := by
     by_contra! all
-    exact notConnected ⟨fun u v => C.reachable_of_mem_supp (all u) (all v),⟨r⟩⟩
+    exact notConnected ((SimpleGraph.connected_iff_exists_forall_reachable (G := G)).mpr
+      ⟨r,fun w => C.reachable_of_mem_supp center.property (all w)⟩)
   obtain ⟨w,miss⟩ := missed
   have proper : Fintype.card C.supp < Fintype.card V := Fintype.card_subtype_lt miss
   obtain ⟨k,hk,cycle⟩ := ih C.supp H S lower proper (marks.trans few)
