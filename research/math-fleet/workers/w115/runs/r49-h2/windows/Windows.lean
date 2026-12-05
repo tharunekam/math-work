@@ -1,6 +1,8 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R49_H2_R1
 import Mathlib
 
+set_option maxRecDepth 8000
+
 namespace OMA.W115.Windows
 
 /-- A lower rational cut transfers along the exact unitary-divisor balance. -/
@@ -171,4 +173,111 @@ theorem exceptional_split {e : ℕ} (he : 2 ≤ e) (no9 : ¬ 9 ∣ 65537^e+1) :
 
 theorem square_factors : 65537^2+1 = 2*5*8681*49477 := by decide
 
+/-- An odd multiple of an exponent retains the whole plus-one factor. -/
+theorem odd_power_factor (base b j : ℕ) :
+    base^b+1 ∣ base^(b*(2*j+1))+1 := by
+  have hodd : Odd (2*j+1) := ⟨j, rfl⟩
+  simpa only [pow_mul, one_pow] using hodd.nat_add_dvd_pow_add_pow (base^b) 1
+
+theorem exceptional_fermat_dvd {a : ℕ} (h : a % 32 = 16) : 65537 ∣ 2^a+1 := by
+  have e : a = 16*(2*(a/32)+1) := by omega
+  rw [e]
+  exact odd_power_factor 2 16 (a/32)
+
+/-- The exceptional exponent has at least four factors of two. The hypotheses are
+the simple-prime closure, the no-square statement at 3, and unique parenthood at 3. -/
+theorem exponent_multiple_sixteen (P : Finset ℕ) (e : ℕ)
+    (force : ∀ p : ℕ, p.Prime → p ≠ 2 → p ≠ 65537 → p ∣ 65537^e+1 → p ∈ P)
+    (no9 : ¬ 9 ∣ (65537^e+1) * ∏ p ∈ P, (p+1))
+    (unique3 : ∀ p ∈ P, ∀ q ∈ P, 3 ∣ p+1 → 3 ∣ q+1 → p=q) :
+    16 ∣ e := by
+  have propagate (b j p : ℕ) (he : e = b*(2*j+1)) (hd : p ∣ 65537^b+1) :
+      p ∣ 65537^e+1 := by
+    rw [he]
+    exact hd.trans (odd_power_factor 65537 b j)
+  have cases : e%2=1 ∨ e%4=2 ∨ e%8=4 ∨ e%16=8 ∨ 16 ∣ e := by omega
+  rcases cases with h | h | h | h | h
+  · have d := propagate 1 (e/2) 9 (by omega) (by decide)
+    exact (no9 (d.mul_right _)).elim
+  · have he : e = 2*(2*(e/4)+1) := by omega
+    have h5 := force 5 (by decide) (by decide) (by decide)
+      (propagate 2 (e/4) 5 he (by decide))
+    have h8681 := force 8681 (by norm_num) (by decide) (by decide)
+      (propagate 2 (e/4) 8681 he (by decide))
+    have hn := unique3 5 h5 8681 h8681 (by decide) (by decide)
+    omega
+  · have h17 := force 17 (by decide) (by decide) (by decide)
+      (propagate 4 (e/8) 17 (by omega) (by decide))
+    have hd : 9 ∣ 17+1 := by decide
+    have dp : 17+1 ∣ ∏ p ∈ P, (p+1) := Finset.dvd_prod_of_mem _ h17
+    exact (no9 ((hd.trans dp).mul_left _)).elim
+  · have he : e = 8*(2*(e/16)+1) := by omega
+    have h257 := force 257 (by norm_num) (by decide) (by decide)
+      (propagate 8 (e/16) 257 he (by decide))
+    have h311537 := force 311537 (by norm_num) (by decide) (by decide)
+      (propagate 8 (e/16) 311537 he (by decide))
+    have hn := unique3 257 h257 311537 h311537 (by decide) (by decide)
+    omega
+  · exact h
+
+/-- One factor p beyond the prefix charges an additional unit to its valuation. -/
+theorem prime_budget {p n m D : ℕ} (hp : p.Prime) (hn : n ≠ 0)
+    (hD : D ≠ 0) (hnD : ¬ p ∣ D) (hd : p*n ∣ p^m*D) :
+    padicValNat p n + 1 ≤ m := by
+  have h := (Nat.factorization_le_iff_dvd
+    (mul_ne_zero hp.ne_zero hn) (mul_ne_zero (pow_ne_zero _ hp.ne_zero) hD)).mpr hd
+  have hp' := h p
+  rw [Nat.factorization_mul hp.ne_zero hn,
+    Nat.factorization_mul (pow_ne_zero _ hp.ne_zero) hD] at hp'
+  simp only [Finsupp.add_apply, hp.factorization_self, Nat.factorization_pow_self hp,
+    Nat.factorization_eq_zero_of_not_dvd hnD, add_zero,
+    Nat.factorization_def n hp] at hp'
+  omega
+
+/-- A prefix of the ordinary numerator consumes at most a two-adic factors, and
+at most e-1 exceptional factors. The first factor of 65537 comes from 2^a+1. -/
+theorem prefix_exponents {a e n F D : ℕ} (ht : a % 32 = 16)
+    (balance : (2^a+1)*(1+65537^e)*F = 2^(a+1)*65537^e*D)
+    (hn : n ≠ 0) (hD : D ≠ 0) (h2 : ¬ 2 ∣ D) (hz : ¬ 65537 ∣ D)
+    (hprefix : n ∣ F) :
+    padicValNat 2 n ≤ a ∧ padicValNat 65537 n+1 ≤ e := by
+  have prime : Nat.Prime 65537 := by norm_num
+  have hz2 : ¬ 2 ∣ 65537^e := by
+    intro dvd
+    exact (by decide : ¬ 2 ∣ 65537) (Nat.prime_two.dvd_of_dvd_pow dvd)
+  have h2z : ¬ 65537 ∣ 2^(a+1) := by
+    intro dvd
+    exact (by decide : ¬ 65537 ∣ 2) (prime.dvd_of_dvd_pow dvd)
+  have heven : 2 ∣ 1+65537^e := by
+    have ho : Odd ((65537:ℕ)^e) := (show Odd (65537:ℕ) from ⟨32768, rfl⟩).pow
+    obtain ⟨k,hk⟩ := ho
+    exact ⟨k+1, by omega⟩
+  have d2 : 2*n ∣ 2^(a+1)*(65537^e*D) := by
+    rw [← mul_assoc, ← balance, mul_assoc]
+    exact (mul_dvd_mul heven hprefix).mul_left _
+  have dz : 65537*n ∣ 65537^e*(2^(a+1)*D) := by
+    have hm := (mul_dvd_mul (exceptional_fermat_dvd ht) hprefix).mul_left (1+65537^e)
+    calc
+      _ ∣ (1+65537^e)*((2^a+1)*F) := hm
+      _ = (2^a+1)*(1+65537^e)*F := by ring
+      _ = 2^(a+1)*65537^e*D := balance
+      _ = _ := by ring
+  have nd2 : ¬ 2 ∣ 65537^e*D := fun hd => (Nat.prime_two.dvd_mul.mp hd).elim hz2 h2
+  have ndz : ¬ 65537 ∣ 2^(a+1)*D := fun hd => (prime.dvd_mul.mp hd).elim h2z hz
+  have ia := prime_budget Nat.prime_two hn (mul_ne_zero (by positivity) hD) nd2 d2
+  have ie := prime_budget prime hn (mul_ne_zero (by positivity) hD) ndz dz
+  exact ⟨by omega, ie⟩
+
+/-- Least permitted a at or above x. -/
+def roundA (x : ℕ) : ℕ := 16 + 32*((x+15)/32)
+
+/-- Least multiple of sixteen at or above x. -/
+def roundE16 (x : ℕ) : ℕ := 16*((x+15)/16)
+
+theorem rounded_lower {x y a e : ℕ} (hx : x ≤ a) (hy : y ≤ e)
+    (ha : a % 32 = 16) (he : 16 ∣ e) : roundA x ≤ a ∧ roundE16 y ≤ e := by
+  unfold roundA roundE16
+  constructor <;> omega
+
 end OMA.W115.Windows
+
