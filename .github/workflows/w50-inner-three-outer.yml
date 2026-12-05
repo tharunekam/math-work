@@ -4,6 +4,9 @@ on:
     branches: [evidence/erdos-132-w50-inner-three-outer]
 permissions:
   contents: read
+concurrency:
+  group: w50-inner-three-outer-combined
+  cancel-in-progress: false
 jobs:
   kernel:
     runs-on: ubuntu-22.04
@@ -65,16 +68,21 @@ jobs:
           sha256sum "$s" "$p" "$c" "$a" "$f" "$red" "$bridge" "$equi" "$cases" | tee results/source-hashes.txt
           git -C evidence rev-parse HEAD | tee results/worker.txt
           git -C upstream rev-parse HEAD | tee results/upstream.txt
-          cp "$a" formal/InnerArcAlgebra.lean
-          cp "$red" formal/InnerRedCap.lean
-          { echo "import InnerArcAlgebra"; echo "import InnerRedCap"; cat "$s"; echo; tail -n +2 "$p"; echo; cat "$c"; echo; cat "$f"; echo; cat "$bridge"; echo; cat "$equi"; echo; cat "$cases"; } > formal/RankOneInner.lean
+          {
+            cat "$s"
+            printf '\n'
+            tail -n +2 "$p"
+            printf '\n'
+            cat "$c"
+            for module in "$a" "$red" "$f" "$bridge" "$equi" "$cases"; do
+              printf '\n'
+              sed '/^import /d' "$module"
+            done
+          } > formal/RankOneInner.lean
           cd formal
           lean --version | tee ../results/lean-version.txt
           echo "lake env lean RankOneInner.lean" | tee ../results/command.txt
-          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
-          lean -o InnerRedCap.olean InnerRedCap.lean 2>&1 | tee ../results/red-cap.log
-          lean -o InnerArcAlgebra.olean InnerArcAlgebra.lean | tee ../results/algebra.log
-          lean RankOneInner.lean 2>&1 | tee ../results/kernel.log
+          lake env lean RankOneInner.lean 2>&1 | tee ../results/kernel.log
           python3 - <<'PY'
           import re
           from pathlib import Path
@@ -87,6 +95,8 @@ jobs:
           assert len(reports)==7,reports
           reports+=re.findall(r"'(Erdos132\.InnerBoundaryLeaf\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
           assert len(reports)==10,reports
+          reports+=re.findall(r"'(Erdos132\.(?:InnerArcAlgebra|InnerRedCap)\.[^']+)' depends on axioms: \[([^\]]*)\]",s)
+          assert len(reports)==14,reports
           allowed={'propext','Classical.choice','Quot.sound'}
           for name, ax in reports:
               assert set(x.strip() for x in ax.split(',') if x.strip()) <= allowed,(name,ax)
