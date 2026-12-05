@@ -1,0 +1,138 @@
+name: Verify the odd central two-outlier result with exact canonical Altman and rigidity proofs
+on:
+  push:
+    branches: [research/w50-rational-gram-anchors-20261205]
+    paths:
+      - .github/workflows/w50-odd-central-outliers.yml
+permissions:
+  contents: read
+concurrency:
+  group: w50-odd-central-outliers
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 5d4df03d9179ca1f1523b000f28e157a05809595
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the three pinned membership and geometry repairs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9b99ab23f1220ceed67eb87d1acbee655ee5c92d
+          path: repairs
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry
+      - name: Read the antipodal hull sources for this commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: odd
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R1.lean
+            /proofs/erdos-132.R1.H1.R1.H1.lean
+            /proofs/erdos-132.R1.H1.R1.H3.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile the exact central geometry then the convex bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements OMAReductions
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          patched="$GITHUB_WORKSPACE/repairs/research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry"
+          failed=0
+          check_module() {
+            local name="$1"
+            echo "::group::$name"
+            sha256sum "$name.lean"
+            echo "+ lean -o $name.olean $name.lean"
+            set +e
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            local status=("${PIPESTATUS[@]}")
+            set -e
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            echo "::endgroup::"
+          }
+          odd="$GITHUB_WORKSPACE/odd/research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry"
+          for name in AntipodalHull AntipodalVertex AntipodalDeletion; do
+            cp "$odd/$name.lean" "$name.lean"
+            check_module "$name"
+          done
+          for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout; do
+            name="${module##*/}"
+            case "$name" in
+              AntipodalGeometry|CentralSaturation) cp "$patched/$name.lean" "$name.lean" ;;
+              *) cp "$packet/$module.lean" "$name.lean" ;;
+            esac
+            check_module "$name"
+          done
+          cp ../upstream/reductions/erdos-132.R1.lean OMAReductions/R_erdos_132_R1.lean
+          cp ../upstream/reductions/erdos-132.R1.H1.R1.lean OMAReductions/R_erdos_132_R1_H1_R1.lean
+          lean -o OMAReductions/R_erdos_132_R1.olean OMAReductions/R_erdos_132_R1.lean
+          lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean
+          cp "$odd/OddCentralConvex.lean" OddCentralConvex.lean
+          check_module OddCentralConvex
+          python - <<'PY' || exit 1
+          from pathlib import Path
+          import subprocess
+          data = [
+            ("erdos-132.R1.H1.R1.H1", "99247001612d66bd9b5ffd66090f1f4e8cea38e8", "CanonicalAltman", "canonicalAltman"),
+            ("erdos-132.R1.H1.R1.H3", "f8098743077b7d29be36e7c1849d5346c70a351a", "CanonicalRigidity", "canonicalRigidity"),
+          ]
+          for problem, blob, module, name in data:
+              raw = Path("../upstream/proofs", problem+".lean").read_bytes()
+              assert subprocess.check_output(["git","hash-object","--stdin"], input=raw).decode().strip() == blob
+              assert raw.count(b"theorem OMA.solution :") == 1
+              adapted = raw.replace(b"theorem OMA.solution :", ("theorem OMA."+name+" :").encode())
+              Path(module+".lean").write_bytes(adapted+b"\n#print axioms OMA."+name.encode()+b"\n")
+          PY
+          check_module CanonicalAltman
+          check_module CanonicalRigidity
+          cp "$odd/OddCentralTwoOutside.lean" OddCentralTwoOutside.lean
+          check_module OddCentralTwoOutside
+          exit "$failed"
