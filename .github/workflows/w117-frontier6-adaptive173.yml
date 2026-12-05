@@ -1,0 +1,35 @@
+name: Check adaptive original AP covers for 173 deconflicted historical Green17 guards
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-adaptive173.yml']
+permissions:
+  contents: read
+jobs:
+  solve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/HistoricalCover.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+          sparse-checkout-cone-mode: false
+      - name: Discharge source AP alternatives with independently verified original signed subtrees
+        run: |
+          root=evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+          formula=evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs/formula.cnf
+          node "$root/regional-adaptive173/adaptive.cjs" "$formula" "$root/regional-first-four/canonical-roster.json" "$root/regional-adaptive173/plan.json" "${{ matrix.part }}" 16 receipts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-adaptive173-source-guards-part-${{ matrix.part }}
+          path: receipts
