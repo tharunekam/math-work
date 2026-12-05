@@ -16,6 +16,11 @@ if '--extend' in sys.argv:
  # An independently solved shorter pair from the earlier branch already implies supersets.
  known=[set(d['query']) for d in json.loads((R/'short-blockers/minimal-exclusions.json').read_bytes())]
  allq=[q for q in dict.fromkeys(initial+triples) if len(q)==4 or not any(s.issubset(q) for s in known)]
+if '--residual' in sys.argv:
+ label='two-unclosed-triples';budget=180001
+ old=json.loads((D/'source-pattern-probes-extended.json').read_bytes())
+ allq=[tuple(r['extra']) for r in old if not r['result']['complete']]
+ assert set(allq)=={(185,212,222),(185,212,238)}
 aud=[]
 with tempfile.TemporaryDirectory() as td:
  temp=Path(td)/'v.u16'
