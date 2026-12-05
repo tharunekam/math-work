@@ -6,7 +6,7 @@ namespace Erdos132.Coverage.ProfileReindex
 
 open Erdos132.Coverage.TriangleJoin
 
-def old (i : Fin 6) : Fin 9 := i.castSucc.castSucc.castSucc
+@[expose] def old (i : Fin 6) : Fin 9 := i.castSucc.castSucc.castSucc
 
 def profile (g : Fin 9 → Fin 9 → Fin 4) (v : Fin 9) : Profile :=
   ⟨encodeRow 6 (fun i => g (old i) v), encodeRow_lt 6 _⟩
