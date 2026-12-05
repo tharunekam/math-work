@@ -1,0 +1,34 @@
+{
+  "scope": "Independent integer replay of the lower-order archives present at the named commit. Exact roots absent from this checkpoint can be recovered using --allow-partial, which reports each missing name.",
+  "commit": "e44dbfe19eb36e65a2072dd832450ecd0852d9b9",
+  "checker": [
+    "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/intermediate/verify_lower_certificates.py",
+    "596ce281c648f2605d73a9258cf882b6874c1852"
+  ],
+  "exit": 0,
+  "orders": [
+    {
+      "n": 10,
+      "required": 1395,
+      "verified": 1394,
+      "missing": [
+        "CensusN10E74P1364"
+      ],
+      "nodes": 42786,
+      "leaves": 22090,
+      "labeled_links": 5613,
+      "sorted_archive_hashes_sha256": "10ca876af73b5ba94e24755c40a8d14859419853aa819e6caf34c39b78461c1b"
+    },
+    {
+      "n": 11,
+      "required": 1214,
+      "verified": 1144,
+      "missing": 70,
+      "nodes": 111920,
+      "leaves": 56532,
+      "labeled_links": 5548,
+      "sorted_archive_hashes_sha256": "c4e0affb4597cd1f7ec339181cc0af12bcfbb3ebc7943ccba613981e55526c73"
+    }
+  ],
+  "command_template": "python checker.py N parents.gz --maps mapN.gz --directories casesN --allow-partial"
+}
