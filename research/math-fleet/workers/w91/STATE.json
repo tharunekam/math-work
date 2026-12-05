@@ -21,7 +21,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T05:50:13.453Z",
+  "updated_at": "2026-12-05T06:23:36Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -31,11 +31,7 @@
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean": "4.33.1"
   },
-  "remaining": [
-    "Upper side: construct compatible integer differences giving a true polynomial surplus or bound all such rulers. Degree-four equality relaxations alone permit spurious surpluses.",
-    "Lower side: obtain a subpolynomial deficit across arbitrary prime-power gaps. Single cyclic near-square parents fail in the stated large-gap range. A successful integer crop needs quadratically many complementary short and long differences, or a different construction.",
-    "Complete the exact asymptotic statement, verify it with the original upstream checker, and submit the root before moving to the next claim."
-  ],
+  "remaining": "Compile and repair the new modules; formalize the primitive-point existence and finite enumeration if helpful. To solve the original prize theorem, a subpower all-N lower bound together with its matching upper estimate is still required.",
   "excluded_overlap": [
     "Foreign PR184806 covers the Lindstrom variant.",
     "Foreign PR192800 covers a new perfect-square reduction R5 and its basic H1 bridge.",
@@ -95,9 +91,11 @@
     "primitive_quartic": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/bose-primitive-quartic.md",
     "two_omission_moment": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/bose-two-omissions.md",
     "projection_obstruction": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/projection-obstruction.md",
-    "finite_prime_witness_solver": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime_quartic_witnesses.py"
+    "finite_prime_witness_solver": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime_quartic_witnesses.py",
+    "four_extra_sites": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/four-extra-sites.md",
+    "primitive_point_interval": "research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseChosenGenerator.lean"
   },
-  "latest_mathematical_progress": "The predecessor's prime-power predecessor-square theorem compiled and its axiom guard passed in run 47453029561 with one stylistic warning. This checkpoint corrects that warning, repairs two biconditional simplifications in the affine cover, and sets up a fresh 131-declaration kernel check.",
+  "latest_mathematical_progress": "In ordinary mathematics, for every prime power q ≥ 5 a Bose ruler has q marks in an interval of length (q−1)²−4. The effective sieve and every residual finite case were replayed. For the kernel formalization, the primitive-point-to-interval sources and 222-declaration audit have been submitted for compilation. The two-sided all-N root remains open.",
   "kernel_research": {
     "status": "PASS_133",
     "theorem_count": 133,
@@ -208,7 +206,7 @@
       "url": "https://github.com/tharunekam/math-work/actions/runs/47484905890"
     },
     "passed_theorem_count": 133,
-    "pending_theorem_count": 21,
+    "pending_theorem_count": 89,
     "latest_failed_run": {
       "run": 47449293570,
       "job": 145447101353,
@@ -279,7 +277,32 @@
     "pending_modules": [
       "lower/EmptyArcExtension.lean",
       "lower/QuarticResultant.lean",
-      "lower/TwoSiteLoci.lean"
+      "lower/TwoSiteLoci.lean",
+      "lower/BoseMomentArithmetic.lean",
+      "lower/PhaseCount.lean",
+      "lower/FiniteRingCertificate.lean",
+      "lower/BinaryRingCertificate.lean",
+      "lower/QuadraticRingCertificate.lean",
+      "lower/CertifiedBoseLine.lean",
+      "lower/CertifiedTraceNorm.lean",
+      "lower/BoseQuarticBridge.lean",
+      "lower/BoseQuarticInterval.lean",
+      "lower/SmallQuarticRulers.lean",
+      "lower/BoseQuarticField.lean",
+      "lower/BoseQuarticRelative.lean",
+      "lower/OneOmissionScalar.lean",
+      "lower/HermiteNodes.lean",
+      "lower/HermitePolynomial.lean",
+      "lower/HermiteTail.lean",
+      "lower/BoseThreeWeights.lean",
+      "lower/BoseCriticalMoment.lean",
+      "lower/BoseOneOmission.lean",
+      "lower/BoseOmittedSite.lean",
+      "lower/BoseOmittedCycle.lean",
+      "lower/BosePrimitiveCycle.lean",
+      "lower/BoseQuarticCriterion.lean",
+      "lower/BoseQuarticConstruction.lean",
+      "lower/BoseChosenGenerator.lean"
     ],
     "intermediate_diagnostics": {
       "run": 47442921438,
@@ -291,7 +314,22 @@
       "count": 78,
       "scope": "This earlier build observed the two missing type annotations; both were corrected at 7ad89427efc4908dc2252a6d1cdff1ded9754da8."
     },
-    "last_repair": "The successor window index is already in add-one normal form in the pinned compiler. The proved phase-shift identity now rewrites the goal directly."
+    "last_repair": "The successor window index is already in add-one normal form in the pinned compiler. The proved phase-shift identity now rewrites the goal directly.",
+    "hosted_aggregate": {
+      "declarations": 154,
+      "head": "0ed39b8351ef26aa03b71d2393df70504014844c",
+      "run": 47486164040,
+      "job": 145568203080,
+      "artifact": 15918597572,
+      "artifact_sha256": "5af1de7b23342871a7909a9b443d296b0f2522f71a459c561592648ad3446a1e",
+      "conclusion": "success",
+      "separately_archived_full_artifact_declarations": 133
+    },
+    "submitted_aggregate": {
+      "declarations": 222,
+      "commit": "da8fc68e46e264def394405bb05da212082f3341",
+      "outcome": "awaiting kernel run"
+    }
   },
   "fleet_selection_audit": {
     "observed_at": "2026-12-05T05:31:05Z",
@@ -340,17 +378,40 @@
   "full_countermodel_checked": false,
   "current_research_workflow": ".github/workflows/w91-sidon-research.yml",
   "confirmed_construction": "For all prime powers q≥3, a q-mark Sidon set exists in [1,(q−1)²]. The exact proof is W38.PrimePowerEmptyArc.prime_power_square_predecessor. All 30 commands, all 131 axiom reports, and all source and .olean hashes were checked. Zero compiler warnings.",
-  "latest_ordinary_construction": "A joint quartic collinearity enforces three successive additional empty sites after a 2q−1-site gap. A finite-field primitive-point sieve gives h((q−1)²−4)≥q for every sufficiently large prime power. Direct enumeration covers 30 prime powers. The full quartic construction is an ordinary proof, awaiting full Lean formalization.",
+  "latest_ordinary_construction": "For every prime power q≥5, h((q−1)²−4)≥q; ordinary geometric proof with certified finite coverage. The original two-sided subpower error for all N remains open.",
   "latest_field_lemma": "The secant determinant makes the affine ratio Frobenius-fixed. Its base-field multiplier transports a trace-one hit to the interior point. Pinned verification pending.",
   "quartic_arc_bridge": "The two occupied triples and one missing subgroup difference suffice to extend 2q−1 empty sites to 2q+2. The finite combinatorial implication is now written in Lean. Verification pending.",
   "latest_numeric_projection": "Among 5,624 primitive generators in 16 odd prime fields, 5,520 admit 3q−4 empty sites. The algebraic projective-vector test certifies 5,396, with no false positives. Every one of 192 tested primitive scalar cosets contains a certified generator.",
   "finite_tail": "The effective sieve leaves 49,365 odd primes for explicit certificates, maximum 22,486,309. The prime-tail checker validates generator order by independent companion matrix arithmetic, the quartic identities and fallback gaps.",
   "residual_certification": {
-    "status": "CHECKING",
+    "status": "PASS",
     "tail_threshold": 53699584,
     "inputs": 3210380,
     "residual_primes": 49365,
     "residual_extensions": 238,
-    "workflow": ".github/workflows/w91-prime-quartic.yml"
+    "workflow": ".github/workflows/w91-prime-quartic.yml",
+    "prime_run": 47485790084,
+    "verified_extensions": 238,
+    "quartic_extensions": 236,
+    "direct_gap_extensions": [
+      8,
+      9
+    ],
+    "independent_replay": {
+      "complete": true,
+      "cutoff": 53699584,
+      "sieve_count": 3210380,
+      "prime_count": 49365,
+      "proper_prime_power_count": 238,
+      "odd_prime_rows_sha256": "72f8c40943d35de4ef953ddf359a4bc1537956e5f21522383a6c394e6d9090b7",
+      "replay_commit": "d07dd1055f8a3dedc89fd4681def3c0dc733890c",
+      "quartic_proper_powers": 236,
+      "direct_gap_cases": [
+        7,
+        8,
+        9
+      ],
+      "extension_certificate_sha256": "093914b4382d14caf416569152edeb583080a78332c010435139e43c9a6ae032"
+    }
   }
 }
