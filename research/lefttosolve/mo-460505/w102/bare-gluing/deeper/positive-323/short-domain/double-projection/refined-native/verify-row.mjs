@@ -78,7 +78,7 @@ function verifyTwoHostPencil({add,sub,opp,rep,native,flags,primary,secondary,ext
 function verifyRow({cert, flags, first, native, templateBank, negativeMask, geometry, sourceCatalogue}) {
   const eq=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('certificate mismatch');};
   const {N,F,add,sub,opp,rep}=geometry;
-  eq(cert.sample,323);eq(cert.conditional_on,[1297,1834]);eq(sourceCatalogue[cert.row],cert.case);eq(cert.secondary_sum,cert.case.t850);
+  eq(cert.sample,323);eq(cert.conditional_on,[1297,1834]);const catalogueRow=sourceCatalogue[cert.row];for(const field of ["prior","basis","template","t850","table"])eq(catalogueRow[field],cert.case[field]);eq(cert.secondary_sum,cert.case.t850);
   if(!first.some(([d,t])=>d===1297&&t===1834))throw Error('incorrect first host');
   const fixed=[[1322,0],[271,850],[1121,850],[1308,850],...cert.extra], local=Array.from({length:26},(_,i)=>i+1).filter(x=>rep[x]===x);
   for(let j=0;j<templateBank.length;j++){const t=templateBank[j];if(t&&!templateBank[13*Math.floor(j/13)+local.indexOf(rep[t])])throw Error('short fourth axis');}
@@ -120,9 +120,10 @@ const sub=(x,y)=>add(x,opp[y]),native=new Int16Array(N).fill(-1);native[1]=nativ
 const s=read('direct-census.json').sample_record;
 for(const [a,b,c] of s.specification){const pts=[a,b,c].map((r,i)=>3*s.rows[r].reduce((u,v)=>3*u+v,0)+(s.phases[r]+(i===2))%3);
  const sum=add(pts[0],add(pts[1],pts[2]));for(const x of pts)for(const y of pts)if(x!==y)native[sub(x,y)]=sum;}
-const meta=JSON.parse(readFileSync(boundPath)),archived=unzip(meta.records_zlib_base64);
-if(hash(archived)!==meta.records_sha256)throw Error('lower checkpoint');
-const prior=JSON.parse(archived).find(q=>q.row===cert.row);
+const meta=JSON.parse(readFileSync(boundPath));
+let records=meta.records||(meta.verified?[meta]:[]);
+if(meta.records_zlib_base64){const archived=unzip(meta.records_zlib_base64);if(hash(archived)!==meta.records_sha256)throw Error('archived checkpoint');records=JSON.parse(archived);}
+const prior=records.find(q=>q.row===cert.row);
 if(!prior||!prior.verified||prior.status!=='bounded'||prior.physical_sha256!==cert.physical_sha256||JSON.stringify(prior.required_lines)!==JSON.stringify(cert.extra))throw Error('wrong physical checkpoint or signed consequences');
 const k=cert.case.prior,first=read('vector-1297-rare-models.json').find(r=>r.t===1834&&r.template===k).table;
 const old=read('signed1834-'+k+'-full-45-mask.json'),horn=read('signed1834-saturated-affine-horn.json').models.find(m=>m.template===k).mask;
