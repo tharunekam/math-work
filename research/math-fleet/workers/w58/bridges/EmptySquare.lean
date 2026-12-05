@@ -106,16 +106,18 @@ def DenseEmptyObligation : Prop :=
     2 * ε ^ 2 * (n : ℝ) ^ 2 * (2 : ℝ) ^ n ≤ (emptyCount H : ℝ) →
     cycleGraph 4 ⊑ H
 
-/-- This reduction has the exact original target. A fixed positive density excess
-in a square-free graph forces a quadratic-scale rooted empty-face count. -/
-theorem reduce_to_many_empty_faces (remaining : DenseEmptyObligation) :
-    type_of% @Erdos86.erdos_86 := by
+/-- In each high-density square-free graph a positive fraction of square faces is empty. -/
+theorem dense_forces_many_empty :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in Filter.atTop, ∀ H : SimpleGraph (Fin n → Bool),
+      H ≤ hypercube n →
+      (1 / 2 + ε) * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) →
+      (¬ cycleGraph 4 ⊑ H) →
+      2 * ε ^ 2 * (n : ℝ) ^ 2 * (2 : ℝ) ^ n ≤ (emptyCount H : ℝ) := by
   intro ε hε
   have heps : 0 < 2 * ε ^ 2 := by positivity
   obtain ⟨N, hN⟩ := exists_nat_gt (1 / (2 * ε ^ 2))
-  filter_upwards [Filter.eventually_ge_atTop (N + 1), remaining ε hε] with n hn hcase
-  intro H hH he
-  by_contra hf
+  filter_upwards [Filter.eventually_ge_atTop (N + 1)] with n hn
+  intro H hH he hf
   have hp : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
   have hd : (1 : ℝ) < (n : ℝ) * (2 * ε ^ 2) :=
     (div_lt_iff₀ heps).mp (hN.trans_le (by exact_mod_cast (show N ≤ n by omega)))
@@ -135,8 +137,39 @@ theorem reduce_to_many_empty_faces (remaining : DenseEmptyObligation) :
     nlinarith only [hsize, hsq]
   have hscaled := mul_le_mul_of_nonneg_right hl (show 0 ≤ (2 : ℝ) ^ n by positivity)
   have hb := empty_square_bound H hH hf
-  apply hf (hcase H hH he ?_)
   linarith only [hscaled, hb]
+
+/-- The high-empty-square regime suffices for the exact upstream target. -/
+theorem reduce_to_many_empty_faces (remaining : DenseEmptyObligation) :
+    type_of% @Erdos86.erdos_86 := by
+  intro ε hε
+  filter_upwards [dense_forces_many_empty ε hε, remaining ε hε] with n hn hcase
+  intro H hH he
+  by_contra hf
+  exact hf (hcase H hH he (hn H hH he hf))
+
+/-- A single graph in each sufficiently large dimension can certify the whole
+upper bound even when it loses a vanishing fraction of the maximal edge count.
+The parameter controls both the allowed edge loss and the empty-square density. -/
+def SparseNearMaximizers : Prop :=
+  ∀ η : ℝ, 0 < η → ∀ᶠ n : ℕ in Filter.atTop, ∃ M : SimpleGraph (Fin n → Bool),
+    M ≤ hypercube n ∧ (¬ cycleGraph 4 ⊑ M) ∧
+    (emptyCount M : ℝ) < 2 * η ^ 2 * (n : ℝ) ^ 2 * (2 : ℝ) ^ n ∧
+    ∀ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n → (¬ cycleGraph 4 ⊑ H) →
+      (H.edgeSet.ncard : ℝ) ≤ (M.edgeSet.ncard : ℝ) + η * n * 2 ^ (n - 1 : ℕ)
+
+theorem root_of_sparse_near_maximizers (normalize : SparseNearMaximizers) :
+    type_of% @Erdos86.erdos_86 := by
+  intro ε hε
+  have hη : 0 < ε / 2 := by positivity
+  filter_upwards [dense_forces_many_empty (ε / 2) hη, normalize (ε / 2) hη] with n hforce hnear
+  intro H hH he
+  by_contra hf
+  obtain ⟨M, hM, hfree, hsparse, hdom⟩ := hnear
+  have hedge := hdom H hH hf
+  have hMsize : (1 / 2 + ε / 2) * n * 2 ^ (n - 1 : ℕ) ≤ (M.edgeSet.ncard : ℝ) := by
+    linarith only [he, hedge]
+  exact (not_lt_of_ge (hforce M hM hMsize hfree)) hsparse
 
 end MathFleet.W58.EmptySquare
 
@@ -146,3 +179,6 @@ end MathFleet.W58.EmptySquare
 #print axioms MathFleet.W58.EmptySquare.root_without_empty_faces
 
 #print axioms MathFleet.W58.EmptySquare.reduce_to_many_empty_faces
+
+#print axioms MathFleet.W58.EmptySquare.dense_forces_many_empty
+#print axioms MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers
