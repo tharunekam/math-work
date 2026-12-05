@@ -1,0 +1,67 @@
+name: Verify the exact smaller-polygon weights in the common exponent grid
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularScaledFoldWeights.lean'
+      - '.github/workflows/w50-regular-scaled-weights.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w50-regular-scaled-weights-algebra
+  cancel-in-progress: true
+jobs:
+  algebra:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean and Mathlib toolchain
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get Mathlib/Data/Fintype/Card.lean
+      - name: Verify the exponent identity and exact cross and internal fiber counts
+        run: |
+          set -euo pipefail
+          cp "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularFoldWeights.lean" "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/RegularScaledFoldWeights.lean" formal/
+          cd formal
+          git -C ../evidence rev-parse HEAD
+          lake env lean --version
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          mkdir ../checked
+          for module in RegularFoldWeights RegularScaledFoldWeights; do
+            sha256sum "$module.lean"
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/audit_lean_log.py" "$module.lean" "$module.log"
+            cp "$module.lean" "$module.log" "$module".olean* ../checked/
+          done
+          cd ../checked
+          sha256sum Regular*.lean Regular*.log Regular*.olean* > SHA256SUMS
+          echo 'Common-denominator scaled internal weight formulas passed; exit status 0'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-regular-scaled-weights
+          path: checked/
+          if-no-files-found: error
+          retention-days: 21
