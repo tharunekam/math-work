@@ -34,10 +34,12 @@ theorem left_cover (v : I → X → ℝ) (w : X → ℝ) (p q : I) (hpq : p ≠ 
           (if i = q then a p * v q x else 0) := by
       by_cases hip : i = p
       · subst i
-        simp [splitCoeff, replaceEndpoint, hpq] <;> ring
+        simp [splitCoeff, replaceEndpoint, hpq]
+        ring
       · by_cases hiq : i = q
         · subst i
-          simp [splitCoeff, replaceEndpoint, hpq.symm] <;> ring
+          simp [splitCoeff, replaceEndpoint, hpq.symm]
+          ring
         · simp [splitCoeff, replaceEndpoint, hip, hiq]
     simp_rw [term]
     simpa [Finset.sum_add_distrib, Finset.sum_sub_distrib] using hw x
