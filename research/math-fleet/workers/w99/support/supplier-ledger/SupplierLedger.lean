@@ -7,7 +7,7 @@ helper replay must be checked separately), peel all five small primes.
 The seed-floor reduction is by @alanaut24; the residual-weight argument
 is by @PianothShaveck (PR 40581). The finite route follows the W43
 certificate and earlier credited checkers. This is a research helper,
-not a proof of the registered target. No compiler receipt yet.
+not a proof of the registered target.
 -/
 namespace MathFleet.W99.SupplierLedger
 
@@ -18,7 +18,7 @@ def stripped : Finset ℕ := {5,7,11,13,19}
 /-- Cancel the five fixed prime factors without any approximation. -/
 theorem peel_five {a : ℕ} {P : Finset ℕ}
     (hsmall : stripped ⊆ P)
-    (E : (2^a+1)*256*(∏ p ∈ P,p+1) = 2^(a+1)*243*(∏ p ∈ P,p)) :
+    (E : (2^a+1)*256*(∏ p ∈ P, (p + 1)) = 2^(a+1)*243*(∏ p ∈ P,p)) :
     2^16*(2^a+1)*(∏ q ∈ P \ stripped,q+1) =
       2^a*73359*(∏ q ∈ P \ stripped,q) := by
   let S := P \ stripped
@@ -28,20 +28,20 @@ theorem peel_five {a : ℕ} {P : Finset ℕ}
   have hD2 : ∏ p ∈ stripped, p = 95095 := by
     dsimp [stripped]
     decide +kernel
-  have hu : (∏ p ∈ P, p+1) = 161280 * ∏ q ∈ S,q+1 := by
+  have hu : (∏ p ∈ P, (p + 1)) = 161280 * ∏ q ∈ S, (q + 1) := by
     rw [← Finset.prod_sdiff (f := fun p : ℕ => p+1) hsmall]
-    change (∏ q ∈ S,q+1) * (∏ p ∈ stripped,p+1) = _
+    change (∏ q ∈ S, (q + 1)) * (∏ p ∈ stripped, (p + 1)) = _
     rw [hD1, Nat.mul_comm]
   have hv : (∏ p ∈ P, p) = 95095 * ∏ q ∈ S,q := by
     rw [← Finset.prod_sdiff (f := fun p : ℕ => p) hsmall]
     change (∏ q ∈ S,q) * (∏ p ∈ stripped,p) = _
     rw [hD2, Nat.mul_comm]
   rw [hu,hv,pow_succ] at E
-  change 2^16*(2^a+1)*(∏ q ∈ S,q+1) =
+  change 2^16*(2^a+1)*(∏ q ∈ S, (q + 1)) =
     2^a*73359*(∏ q ∈ S,q)
   apply Nat.eq_of_mul_eq_mul_left (by decide : 0 < 630)
   calc
-    _ = (2^a+1)*256*(161280*∏ q ∈ S,q+1) := by ring
+    _ = (2^a+1)*256*(161280*∏ q ∈ S, (q + 1)) := by ring
     _ = 2^a*2*243*(95095*∏ q ∈ S,q) := E
     _ = _ := by ring
 
@@ -50,12 +50,12 @@ cannot occur in ANY residual successor. In particular, after 13 and 19
 supply 7 and 5, no remaining successor can contain 5 or 7. -/
 theorem forbid_successor {a l : ℕ} {S : Finset ℕ}
     (hs : ∀ q ∈ S, q.Prime)
-    (E : 2^16*(2^a+1)*(∏ q ∈ S,q+1) = 2^a*73359*(∏ q ∈ S,q))
+    (E : 2^16*(2^a+1)*(∏ q ∈ S, (q + 1)) = 2^a*73359*(∏ q ∈ S,q))
     (hl : l.Prime) (hl2 : l ≠ 2) (hlc : ¬ l ∣ 73359)
     (hlS : l ∉ S) {r : ℕ} (hr : r ∈ S) : ¬ l ∣ r+1 := by
   intro hd
-  have hsprod : r+1 ∣ ∏ q ∈ S,q+1 := Finset.dvd_prod_of_mem (fun q => q+1) hr
-  have hleft : l ∣ 2^16*(2^a+1)*(∏ q ∈ S,q+1) :=
+  have hsprod : r+1 ∣ ∏ q ∈ S, (q + 1) := Finset.dvd_prod_of_mem (fun q => q+1) hr
+  have hleft : l ∣ 2^16*(2^a+1)*(∏ q ∈ S, (q + 1)) :=
     dvd_mul_of_dvd_right (dvd_trans hd hsprod) _
   rw [E] at hleft
   rcases hl.dvd_mul.mp hleft with h | h
@@ -98,7 +98,9 @@ theorem min_supplier_11_19 {r : ℕ}
     rw [hk]
     exact dvd_mul_of_dvd_right h _
   have cert : ∀ j : Fin 16, 2 ∣ j.val → ¬ 5 ∣ j.val →
-      ¬ (209*j.val-1).Prime := by decide +kernel
+      ¬ (209*j.val-1).Prime := by
+    intro j
+    fin_cases j <;> norm_num
   have bound := lower_from_multiplier hk he h5k hp cert
   omega
 
