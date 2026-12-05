@@ -9,6 +9,7 @@ import subprocess
 
 MODULES = {
     "RamseyCriticalRows": 3,
+    "RamseyMatchingHall": 2,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,
     "RamseyTripleEnergy": 3,
