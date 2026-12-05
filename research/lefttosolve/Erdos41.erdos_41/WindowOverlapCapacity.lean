@@ -102,14 +102,14 @@ theorem paired (centers : List Int) (nd : centers.Nodup) (H : Nat) (x y : Int) :
       omega
   simpa only [List.length_map] using distinct.length_le_of_subset sub
 
-private theorem count {α : Type} (xs : List α) (p : α → Bool) :
+theorem filter_count {α : Type} (xs : List α) (p : α → Bool) :
     total (fun x => if p x then 1 else 0) xs=((xs.filter p).length:Int) := by
   induction xs with
   | nil => simp [total]
   | cons x xs ih =>
     cases h : p x <;> simp [total,List.filter_cons,h,ih,Int.add_comm]
 
-private theorem const_total {α : Type} (xs : List α) (c : Int) :
+theorem const_total {α : Type} (xs : List α) (c : Int) :
     total (fun _ => c) xs=(xs.length:Int)*c := by
   induction xs with
   | nil => simp [total]
@@ -132,7 +132,7 @@ theorem primitive {α : Type} (rows : List α) (x y w : α → Int) (centers : L
     have hi : ((hits centers H (x r) (y r)).length:Int) ≤
         ((pairs.filter (offsetMatches (x r) (y r))).length:Int) := by omega
     have point := Int.mul_le_mul_of_nonneg_left hi (pos r hr)
-    rw [←count] at point
+    rw [←filter_count] at point
     rw [←total_left] at point
     have same : (fun p => w r*(if offsetMatches (x r) (y r) p then 1 else 0))=f r := by
       funext p

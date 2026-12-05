@@ -39,12 +39,6 @@ theorem times_total {α β : Type} (xs : List α) (ys : List β) (f : α → Int
       funext x
       exact (total_left ys g (f x)).symm
 
-private theorem bool_count {α : Type} (l : List α) (p : α → Bool) :
-    total (fun x => if p x then 1 else 0) l=((l.filter p).length:Int) := by
-  induction l with
-  | nil => simp [total]
-  | cons x xs ih => cases h : p x <;> simp [total,List.filter_cons,h,ih,Int.add_comm]
-
 /-- The smoothed squared energy is the exact sum over ordered pairs of
 entries of the product weight times the number of common integer centers. -/
 theorem expansion {α : Type} (entries : List α) (value weight : α → Int)
@@ -73,7 +67,7 @@ theorem expansion {α : Type} (entries : List α) (value weight : α → Int)
         funext t
         cases h : band width (value p.1) t <;>
           cases k : band width (value p.2) t <;> simp [active,h,k]
-      simp only [same,total_left,bool_count,hits]
+      simp only [same,total_left,filter_count,hits]
 
 /-- Combining a disjoint partition of the ordered records with the primitive
 displacement bound and the unconditional bound on the exceptional mass. -/
