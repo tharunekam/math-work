@@ -1,0 +1,146 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "40b24ef41293529c4947a30c5efb34c12fdbe520",
+  "source_commit": "a2cf4b466f24ad6b83c52645bf4bf85ccb4f1380",
+  "run_id": "47538539692",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyUnionBlockerGrafting",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/UnionBlockerGrafting.lean",
+      "sha256": "1307190b7694839acb1c78b547974e770ae93ce61128e0d292a359f4ac1d5905",
+      "bytes": 9675,
+      "axiom_audit": {
+        "Erdos165.UnionBlockerGrafting.graft_triangleFree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.UnionBlockerGrafting.avoid_member": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.UnionBlockerGrafting.oversized_graft_witness": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.UnionBlockerGrafting.strongest_blockers_joint_avoidance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.UnionBlockerGrafting.two_blocker_union_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyGreedyLayerMatching",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/GreedyLayerMatching.lean",
+      "sha256": "81f3c4876732a2d4e54e136d9908d08b1a99ad3a57dcbed398fff35b606234a8",
+      "bytes": 6525,
+      "axiom_audit": {
+        "Erdos165.GreedyLayerMatching.residual_cover": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.GreedyLayerMatching.greedy_triple": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.GreedyLayerMatching.common_slots": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    },
+    {
+      "module": "RamseyRankExtremalGrafting",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/RankExtremalGrafting.lean",
+      "sha256": "c19202ca0af52c91b7f98f9762b3403bc3fcef98c66710c4e937a51f0b9a2a45",
+      "bytes": 10028,
+      "axiom_audit": {
+        "Erdos165.RankExtremalGrafting.graft_triangleFree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.RankExtremalGrafting.graft_rank": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.RankExtremalGrafting.graft_order_bound": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.RankExtremalGrafting.uniform_blocker_graft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Erdos165.RankExtremalGrafting.two_blocker_graft": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyUnionBlockerGrafting.olean",
+        "RamseyUnionBlockerGrafting.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyGreedyLayerMatching.olean",
+        "RamseyGreedyLayerMatching.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyRankExtremalGrafting.olean",
+        "RamseyRankExtremalGrafting.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "d54582314a79113e5da1ce1202850d1d3d1c3d9ff05dbe89e4e56bd5094fbac7"
+}

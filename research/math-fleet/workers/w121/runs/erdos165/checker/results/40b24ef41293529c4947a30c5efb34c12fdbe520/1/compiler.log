@@ -1,0 +1,60 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (788ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (818ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (734ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (926ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyUnionBlockerGrafting.olean RamseyUnionBlockerGrafting.lean
+RamseyUnionBlockerGrafting.lean:30:0: warning: automatically included section variable(s) unused in theorem `Erdos165.UnionBlockerGrafting.graft_triangleFree`:
+  [DecidableEq V]
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyUnionBlockerGrafting.lean:59:0: warning: automatically included section variable(s) unused in theorem `Erdos165.UnionBlockerGrafting.avoid_member`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyUnionBlockerGrafting.lean:127:0: warning: automatically included section variable(s) unused in theorem `Erdos165.UnionBlockerGrafting.empty_triangleFree`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.UnionBlockerGrafting.graft_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.UnionBlockerGrafting.avoid_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.UnionBlockerGrafting.oversized_graft_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.UnionBlockerGrafting.strongest_blockers_joint_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.UnionBlockerGrafting.two_blocker_union_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyGreedyLayerMatching.olean RamseyGreedyLayerMatching.lean
+'Erdos165.GreedyLayerMatching.residual_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.GreedyLayerMatching.greedy_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.GreedyLayerMatching.common_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseyRankExtremalGrafting.olean RamseyRankExtremalGrafting.lean
+RamseyRankExtremalGrafting.lean:30:0: warning: automatically included section variable(s) unused in theorem `Erdos165.RankExtremalGrafting.graft_triangleFree`:
+  [DecidableEq V]
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq V] [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+RamseyRankExtremalGrafting.lean:60:0: warning: automatically included section variable(s) unused in theorem `Erdos165.RankExtremalGrafting.graft_rank`:
+  [DecidableEq U]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq U] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Erdos165.RankExtremalGrafting.graft_triangleFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RankExtremalGrafting.graft_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RankExtremalGrafting.graft_order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RankExtremalGrafting.uniform_blocker_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.RankExtremalGrafting.two_blocker_graft' depends on axioms: [propext, Classical.choice, Quot.sound]
