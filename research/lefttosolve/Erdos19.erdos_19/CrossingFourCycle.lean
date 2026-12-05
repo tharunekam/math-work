@@ -39,27 +39,34 @@ theorem exists_crossing_four_cycle {V : Type*} [DecidableEq V] (P : Finset (Fins
     rcases l with rfl | rfl
     · exact r.elim us ut
     · exact r.elim vs vt
-  let e : Fin 4 → Finset V := ![{a,c},{a,d},{b,d},{b,c}]
-  refine ⟨e, ?_, ?_, opposite a c b d ab (sep ha hd) (sep hb hc).symm cd,
+  let row : Fin 4 → V := ![a,a,b,b]
+  let col : Fin 4 → V := ![c,d,d,c]
+  have row_mem (i : Fin 4) : row i ∈ B := by fin_cases i <;> assumption
+  have col_mem (i : Fin 4) : col i ∈ C := by fin_cases i <;> assumption
+  let e (i : Fin 4) : Finset V := {row i,col i}
+  have row_hit (i : Fin 4) : row i ∈ e i := mem_insert_self _ _
+  have col_hit (i : Fin 4) : col i ∈ e i := mem_insert_of_mem (mem_singleton_self _)
+  refine ⟨e, ?_, fun i => full _ (row_mem i) _ (col_mem i),
+    opposite a c b d ab (sep ha hd) (sep hb hc).symm cd,
     opposite a d b c ab (sep ha hc) (sep hb hd).symm cd.symm, ?_⟩
-  · intro i j
-    fin_cases i <;> fin_cases j <;>
-      simp [e, pairEq, ha, hb, hc, hd, ab, cd, ab.symm, cd.symm]
-  · intro i
-    fin_cases i <;> exact full _ (by assumption) _ (by assumption)
+  · intro i j h
+    obtain ⟨sameRow,sameCol⟩ := (pairEq _ _ _ _ (row_mem i) (row_mem j)
+      (col_mem i) (col_mem j)).mp h
+    fin_cases i <;> fin_cases j <;> first
+      | rfl
+      | exact (ab sameRow).elim
+      | exact (ab sameRow.symm).elim
+      | exact (cd sameCol).elim
+      | exact (cd sameCol.symm).elim
   · intro i
     fin_cases i
     · exact ⟨1,3,by decide,by decide,by decide,
-        ⟨a,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩,
-        ⟨c,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩⟩
+        ⟨a,mem_inter.mpr ⟨row_hit 0,row_hit 1⟩⟩, ⟨c,mem_inter.mpr ⟨col_hit 0,col_hit 3⟩⟩⟩
     · exact ⟨0,2,by decide,by decide,by decide,
-        ⟨a,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩,
-        ⟨d,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩⟩
+        ⟨a,mem_inter.mpr ⟨row_hit 1,row_hit 0⟩⟩, ⟨d,mem_inter.mpr ⟨col_hit 1,col_hit 2⟩⟩⟩
     · exact ⟨1,3,by decide,by decide,by decide,
-        ⟨d,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩,
-        ⟨b,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩⟩
+        ⟨d,mem_inter.mpr ⟨col_hit 2,col_hit 1⟩⟩, ⟨b,mem_inter.mpr ⟨row_hit 2,row_hit 3⟩⟩⟩
     · exact ⟨0,2,by decide,by decide,by decide,
-        ⟨c,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩,
-        ⟨b,mem_inter.mpr ⟨by simp [e],by simp [e]⟩⟩⟩
+        ⟨c,mem_inter.mpr ⟨col_hit 3,col_hit 0⟩⟩, ⟨b,mem_inter.mpr ⟨row_hit 3,row_hit 2⟩⟩⟩
 
 end W64.PairPalette
