@@ -175,13 +175,22 @@ function checkTwoPolygons() {
             };
             for(let i=1;i<forms.length;i++) for(let j=0;j<i;j++)
               if(!mode(forms[i],forms[j])){conservative[i].add(j);conservative[j].add(i);}
-            const eligible=conservative.map((ns,i)=>[i,[...ns].reduce((sum,j)=>sum+forms[j].count,0)]).filter(x=>x[1]<=n+m);
+            // First allow even the excluded radius ratios. Many witnesses
+            // already have enough spare edge capacity to cover them.
+            const unrestricted=forms.map((_,i)=>new Set([i]));
+            for(let i=1;i<forms.length;i++) for(let j=0;j<i;j++)
+              if(mode(forms[i],forms[j])!==1){unrestricted[i].add(j);unrestricted[j].add(i);}
             let witness=null;
-            for (const [i,a] of eligible) for(const [j,b] of eligible)
-              if (i<j&&!conservative[i].has(j)&&(!witness||a+b<witness[2])) witness=[i,j,a+b];
+            let pure=false;
+            for(const [matrix,isPure] of [[unrestricted,true],[conservative,false]]) {
+              const eligible=matrix.map((ns,i)=>[i,[...ns].reduce((sum,j)=>sum+forms[j].count,0)]).filter(x=>x[1]<=n+m);
+              for(const [i,a] of eligible) for(const [j,b] of eligible)
+                if(i<j&&!matrix[i].has(j)&&(!witness||a+b<witness[2])) witness=[i,j,a+b];
+              if(witness){pure=isPure;break;}
+            }
             if(witness) {
               const [i,j]=witness;
-              record.witnesses.push([fixed,inner.indexOf(chord),cross.indexOf(c),forms[i].id,forms[j].id]);
+              record.witnesses.push([fixed,inner.indexOf(chord),cross.indexOf(c),forms[i].id,forms[j].id,pure?1:0]);
               record.uniform_witnesses++;
               record.largest_witness_incidence=Math.max(record.largest_witness_incidence,witness[2]);
             } else {record.requires_branch++;record.branches.push([fixed,variable,inner.indexOf(chord),cross.indexOf(c)]);}

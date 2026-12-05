@@ -6,7 +6,12 @@ on:
       - .github/workflows/w50-cyclotomic-radius.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CyclotomicRadiusWitness.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonPolynomial.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/PolygonFieldTable.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingWitnessData.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonResiduePairs.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingSample.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingGrade.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/two_regular_polygon_small.mjs
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/regular_polygon_finite_fields.mjs
 permissions:
@@ -42,6 +47,7 @@ jobs:
           mkdir -p results
           node "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/two_regular_polygon_small.mjs" > results/exact.json
           node "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/regular_polygon_finite_fields.mjs" > results/residue.json
+          node "evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_polygon_row_witnesses.mjs" | tee results/serialized-witnesses.json
           python - <<'PY'
           import json
           from pathlib import Path
@@ -97,7 +103,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/CyclotomicRadiusWitness finite/PolygonPolynomial certificates/polygon/SmallRingWitnessData; do
+          for module in finite/CyclotomicRadiusWitness finite/PolygonPolynomial certificates/polygon/PolygonFieldTable certificates/polygon/SmallRingWitnessData finite/PolygonResiduePairs certificates/polygon/SmallRingCatalogue certificates/polygon/SmallRingGrade certificates/polygon/SmallRingSample; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
