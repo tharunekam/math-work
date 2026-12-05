@@ -31,6 +31,25 @@ theorem exists_contact_component_size {A : Finset ℝ²}
   rw [Nat.card_eq_fintype_card]
   linarith
 
+/-- In terms of total cardinality, some contact component contains at
+least half the square root of π times the number of points. -/
+theorem exists_component_sqrt_card {A : Finset ℝ²}
+    (hA : Erdos99.HasMinDist1 A)
+    (hmin : IsMinOn (fun B : Finset ℝ² => diam (B : Set ℝ²))
+      {B : Finset ℝ² | B.card = A.card ∧ Erdos99.HasMinDist1 B} A) :
+    ∃ C : (contactGraph A).ConnectedComponent,
+      Real.sqrt (Real.pi * (A.card : ℝ)) / 2 ≤ (Nat.card C : ℝ) := by
+  obtain ⟨C, hsize, _⟩ := exists_contact_component_size hA hmin
+  obtain ⟨p, hp, _, _, _⟩ := hA.2
+  have hpack := OMA.R_Erdos99_erdos_99_R2.disk_packing_lower_bound A ⟨p, hp⟩ hA.1
+  have hnon : 0 ≤ diam (A : Set ℝ²) := diam_nonneg
+  have hbound : Real.sqrt (Real.pi * (A.card : ℝ)) ≤ 2 * (diam (A : Set ℝ²) + 1) := by
+    apply le_of_pow_le_pow_left₀ (n := 2) (by decide) (by linarith)
+    rw [Real.sq_sqrt (by positivity)]
+    nlinarith only [hpack]
+  exact ⟨C, by linarith⟩
+
 end W57.Minimizer
 
 #print axioms W57.Minimizer.exists_contact_component_size
+#print axioms W57.Minimizer.exists_component_sqrt_card
