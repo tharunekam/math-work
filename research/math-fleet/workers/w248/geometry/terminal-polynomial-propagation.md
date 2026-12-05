@@ -1,6 +1,6 @@
 # Polynomially many terminal vertices forced by a nearly flat projective comparison and a long translation
 
-Let n range over odd principal levels, let F,P be the diameter-D and diameter-(D−1) spheres of Q=SL₂(ℤ/n)/{±I}, and put α=((3+√13)/2)^(1/4), φ=(1+√5)/2. The following concerns the original registered marking. Suppose every connected right predecessor component on F and P has at least as many lower vertices as high vertices (isolated lower vertices count separately). A full projective right predecessor matching is sufficient. So is the entirely local condition that each right terminal component has at most twelve high vertices, for all sufficiently large n, by the finite contour theorem.
+Let n range over odd principal levels, let F,P be the diameter-D and diameter-(D−1) spheres of Q=SL₂(ℤ/n)/{±I}, and put α=((3+√13)/2)^(1/4), φ=(1+√5)/2. The following concerns the original registered marking. Retain right generator edges between F and P and within F, with no P–P edges. Suppose every connected component of this graph has at least as many lower vertices as high vertices (isolated lower vertices count separately). A purely bipartite incidence graph omitting F–F edges refines this graph, so nonnegative surplus in every bipartite component is also sufficient. A full projective right predecessor matching is sufficient. So is the entirely local condition that each right terminal component has at most twelve high vertices, for all sufficiently large n, by the finite contour theorem.
 
 If the final signed sphere in G is larger than the preceding signed sphere, then
 
@@ -48,7 +48,7 @@ Even the elementary volume lower bound k≥(3/log φ)log n−O(1) suffices for t
 
 ## The same bound at every radius of the actual upper tail
 
-For arbitrary d≥4, let F=L_d(Q), P=L_{d−1}(Q), and U_d={x:|x|≥d}. Suppose each right predecessor component of F and P has nonnegative surplus, and the signed comparison at this radius instead satisfies h_G(d)>h_G(d−1). Then
+For arbitrary d≥4, let F=L_d(Q), P=L_{d−1}(Q), and U_d={x:|x|≥d}. Retain right edges within F and from F to P, with no P–P edges. Suppose every resulting component has nonnegative surplus, and the signed comparison at this radius instead satisfies h_G(d)>h_G(d−1). Then
 
     |U_d| ≥ n^(0.86005716 − o(1)).
 
