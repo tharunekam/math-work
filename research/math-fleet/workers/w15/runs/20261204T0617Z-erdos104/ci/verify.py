@@ -243,6 +243,12 @@ DECLARATIONS["IntegralGramShell.lean"] = [
 ]
 
 
+DECLARATIONS["SquareLatticeUnitRadius.lean"] = [
+    "SquareLatticeUnitRadius.squared_chord_cases",
+    "SquareLatticeUnitRadius.one_missing_neighbor",
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
