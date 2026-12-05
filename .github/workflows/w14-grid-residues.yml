@@ -1,0 +1,84 @@
+name: W14 cube grid residue bound
+on:
+  push:
+    branches: [research/math-fleet/w14]
+    paths:
+      - .github/workflows/w14-grid-residues.yml
+      - research/magic-cubes/20261204/root/CubeGridReduction.lean
+      - research/magic-cubes/20261204/root/crossleaf33/lean/CubeGridResidueCollision.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w14-residue-compile-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/magic-cubes/20261204/root/CubeGridReduction.lean
+            /research/magic-cubes/20261204/root/crossleaf33/lean/CubeGridResidueCollision.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Retrieve the exact Lean and Mathlib dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results modules
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get Mathlib.Data.ZMod.Basic Mathlib.Data.Finset.Card Mathlib.Tactic.Push
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env printenv LEAN_PATH > ../results/lean-path.txt
+          elan which lean > ../results/lean-bin.txt
+      - name: Kernel-check the structural bound and print its axioms
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$GITHUB_WORKSPACE/worker/research/magic-cubes/20261204/root"
+          results="$GITHUB_WORKSPACE/results"
+          modules="$GITHUB_WORKSPACE/modules"
+          exe=$(cat "$results/lean-bin.txt")
+          export LEAN_PATH="$modules:$(cat "$results/lean-path.txt")"
+          cd "$root"
+          sha256sum CubeGridReduction.lean crossleaf33/lean/CubeGridResidueCollision.lean | tee "$results/source-sha256.txt"
+          "$exe" -o "$modules/CubeGridReduction.olean" CubeGridReduction.lean 2>&1 | tee "$results/prerequisite.log"
+          set +e
+          "$exe" crossleaf33/lean/CubeGridResidueCollision.lean 2>&1 | tee "$results/structural-lemma.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > "$results/exit-code.txt"
+          echo "$GITHUB_SHA" > "$results/worker-commit.txt"
+          test "$rc" = 0
+          python3 - "$results/structural-lemma.log" <<'PY'
+          import pathlib, re, sys
+          text = pathlib.Path(sys.argv[1]).read_text()
+          for name in ["local_bounds", "axes"]:
+              line = next(line for line in text.splitlines() if "ResidueCollision." + name + "'" in line)
+              assert "does not depend on any axioms" in line or "depends on axioms" in line, line
+              if "depends on axioms" in line:
+                  axioms = set(re.findall(r"[A-Za-z.]+", line.split("[",1)[1].split("]",1)[0]))
+                  assert axioms <= {"propext","Classical.choice","Quot.sound"}, line
+          PY
+      - name: Preserve source hashes, version, proof logs and exit status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w14-grid-residues-${{ github.sha }}-attempt-${{ github.run_attempt }}
+          path: results/
