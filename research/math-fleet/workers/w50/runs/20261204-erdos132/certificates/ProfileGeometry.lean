@@ -38,10 +38,16 @@ abbrev JoinCoverage :=
       (ReducedExcluded.excluded j = true ∨ kept j = true ∧ sites j = 9) ∧
         ProfileOrbit.Embeds (ProfileOrbit.model (sites j) (codes j)) (full (codes i) t)
 
+abbrev RealizedJoinCoverage :=
+  ∀ i : Id, sites i = 6 → ReducedExcluded.excluded i = false → Realizable (packed 6 (codes i)) →
+    ∀ t : TriangleJoin.Triple, ∃ j : Id,
+      (ReducedExcluded.excluded j = true ∨ kept j = true ∧ sites j = 9) ∧
+        ProfileOrbit.Embeds (ProfileOrbit.model (sites j) (codes j)) (full (codes i) t)
+
 /-- Every realizable nine-site colouring restricts to one of the admissible
 six-site roots. Relabel that root, fix the three remaining sites, and use
 the profile join to transport a nine-site model back to the original sites. -/
-theorem nine (roots : RootCoverage) (join : JoinCoverage)
+theorem nine_of_realized_roots (roots : RootCoverage) (join : RealizedJoinCoverage)
     (exclude : ∀ i : Id, ReducedExcluded.excluded i = true → ¬Realizable (packed (sites i) (codes i)))
     (d : Colouring 9 4) (realized : Realizable d) :
     ∃ j : Id, kept j = true ∧ sites j = 9 ∧ Nonempty (Embedding (packed 9 (codes j)) d) := by
@@ -71,7 +77,8 @@ theorem nine (roots : RootCoverage) (join : JoinCoverage)
       · rw [symmetric (codes i) (triple g) a b, ProfileReindex.upper (codes i) g base b a h, symm_g b a]
     rw [equality]
     exact u.apply_symm_apply _
-  obtain ⟨j, status, f, p, fi, pi, edge⟩ := join i six allowed (triple g)
+  have actual_root := restrict_realization e (restrict_realization (takeSix d) realized)
+  obtain ⟨j, status, f, p, fi, pi, edge⟩ := join i six allowed actual_root (triple g)
   have f_inj : Function.Injective f := fun _ _ h => fi _ _ h
   have p_inj : Function.Injective p := fun _ _ h => pi _ _ h
   let result : Embedding (packed (sites j) (codes j)) d := {
@@ -88,7 +95,16 @@ theorem nine (roots : RootCoverage) (join : JoinCoverage)
   · refine ⟨j, kept', size, ?_⟩
     exact reindex_site_count size result
 
+/-- The unrestricted certificate also supplies a certificate for every realized root. -/
+theorem nine (roots : RootCoverage) (join : JoinCoverage)
+    (exclude : ∀ i : Id, ReducedExcluded.excluded i = true → ¬Realizable (packed (sites i) (codes i)))
+    (d : Colouring 9 4) (realized : Realizable d) :
+    ∃ j : Id, kept j = true ∧ sites j = 9 ∧ Nonempty (Embedding (packed 9 (codes j)) d) :=
+  nine_of_realized_roots roots (fun i hi allowed _ t => join i hi allowed t) exclude d realized
+
 end Erdos132.Coverage.ProfileGeometry
 
 #print axioms Erdos132.Coverage.ProfileGeometry.takeSix
 #print axioms Erdos132.Coverage.ProfileGeometry.nine
+
+#print axioms Erdos132.Coverage.ProfileGeometry.nine_of_realized_roots
