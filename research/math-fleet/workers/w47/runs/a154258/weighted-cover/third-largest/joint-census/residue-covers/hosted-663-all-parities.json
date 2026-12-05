@@ -1,0 +1,168 @@
+{
+  "repository": "tharunekam/math-work",
+  "run": 47544291565,
+  "commit": "64f22884e54f35efe50d46b342fb92b76cf2ce80",
+  "source_certificate": "0cfcc6072082a84a7e7ad0da8495fedbb46bee5f",
+  "verified_at": "2026-12-05 19:36:49 UTC",
+  "jobs": [
+    {
+      "parity": 0,
+      "job": 145749312527,
+      "status": "completed",
+      "conclusion": "success",
+      "command": [
+        "run=\"$RUNNER_TEMP/663-$PARITY\"",
+        "mkdir -p \"$run\"",
+        "script=\"$WORKER/weighted-cover/third-largest/joint-census/residue-covers/verify-663.py\"",
+        "test \"$(git hash-object \"$script\")\" = af6dcdcce79165c40189b1f06d6e3ee835df84ce",
+        "python \"$script\" --parity \"$PARITY\" --output \"$run\" --build-only | tee \"$run/build.json\"",
+        "c++ --version > \"$run/compiler.txt\"",
+        "if [[ \"$PARITY\" = 1 ]]; then",
+        "  c++ -O3 -std=c++17 \"$WORKER/period-upper/check-packed.cpp\" -o \"$run/check\"",
+        "  \"$run/check\" \"$run/point663-$PARITY.pack\" | tee \"$run/search.json\"",
+        "else",
+        "  source=\"$(dirname \"$script\")/weighted-proof.cpp\"",
+        "  test \"$(git hash-object \"$source\")\" = bb3bf66e2d2285fa817162b5fae3562e507ffa0e",
+        "  c++ -O3 -std=c++17 \"$source\" -o \"$run/check\"",
+        "  for label in 0 1 2; do",
+        "    \"$run/check\" \"$run/point663-$PARITY.pack\" \"$label\" \"$run/fresh-$label.log\" | tee \"$run/even-$label.json\"",
+        "  done",
+        "fi",
+        "python - \"$run\" \"$PARITY\" <<'PY'",
+        "import json, pathlib, sys",
+        "root=pathlib.Path(sys.argv[1])",
+        "expected=['13f08280131438714ed49119505e7faf677817d4f3d803ec291be725b27efa19','b01753bce4fe6d256d13a1b74de4a0b73f629c4bb0737c8d4d0142c1ffc76b0e']",
+        "build=json.loads((root/'build.json').read_text())",
+        "assert build['matrix_sha256']==expected[int(sys.argv[2])]",
+        "if int(sys.argv[2]) == 1:",
+        "    result=json.loads((root/'search.json').read_text())",
+        "    assert result['feasible'] is False and result['samples']==24576 and result['core']==108",
+        "else:",
+        "    for label in range(3):",
+        "        result=json.loads((root/f'even-{label}.json').read_text())",
+        "        assert result['first_label']==label and result['uncoverable'] is True and result['resumed']==0",
+        "PY"
+      ],
+      "stdout": [
+        {
+          "parity": 0,
+          "sample": 24576,
+          "examined": 68806,
+          "seed": 35117,
+          "stride": 1451520,
+          "retained": 108,
+          "deleted": [
+            20,
+            12
+          ],
+          "denominators": [
+            25,
+            81
+          ],
+          "max_caps": [
+            24,
+            77
+          ],
+          "matrix_sha256": "13f08280131438714ed49119505e7faf677817d4f3d803ec291be725b27efa19",
+          "sample_certificate_sha256": "b9c403ca635cd864be72589dd856f393ee5fa2129f39d46915a25c28bc3e7eae"
+        },
+        {
+          "first_label": 0,
+          "uncoverable": true,
+          "new_cuts": 3476,
+          "new_branches": 445,
+          "resumed": 0
+        },
+        {
+          "first_label": 1,
+          "uncoverable": true,
+          "new_cuts": 954,
+          "new_branches": 124,
+          "resumed": 0
+        },
+        {
+          "first_label": 2,
+          "uncoverable": true,
+          "new_cuts": 138,
+          "new_branches": 27,
+          "resumed": 0
+        }
+      ],
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47544291565/artifacts/15948193706",
+      "artifact_sha256": "da5b899ccaf88eac9816191d200583ea76b621b9a0c20eb22a31c73b3307fc6d"
+    },
+    {
+      "parity": 1,
+      "job": 145749312720,
+      "status": "completed",
+      "conclusion": "success",
+      "command": [
+        "run=\"$RUNNER_TEMP/663-$PARITY\"",
+        "mkdir -p \"$run\"",
+        "script=\"$WORKER/weighted-cover/third-largest/joint-census/residue-covers/verify-663.py\"",
+        "test \"$(git hash-object \"$script\")\" = af6dcdcce79165c40189b1f06d6e3ee835df84ce",
+        "python \"$script\" --parity \"$PARITY\" --output \"$run\" --build-only | tee \"$run/build.json\"",
+        "c++ --version > \"$run/compiler.txt\"",
+        "if [[ \"$PARITY\" = 1 ]]; then",
+        "  c++ -O3 -std=c++17 \"$WORKER/period-upper/check-packed.cpp\" -o \"$run/check\"",
+        "  \"$run/check\" \"$run/point663-$PARITY.pack\" | tee \"$run/search.json\"",
+        "else",
+        "  source=\"$(dirname \"$script\")/weighted-proof.cpp\"",
+        "  test \"$(git hash-object \"$source\")\" = bb3bf66e2d2285fa817162b5fae3562e507ffa0e",
+        "  c++ -O3 -std=c++17 \"$source\" -o \"$run/check\"",
+        "  for label in 0 1 2; do",
+        "    \"$run/check\" \"$run/point663-$PARITY.pack\" \"$label\" \"$run/fresh-$label.log\" | tee \"$run/even-$label.json\"",
+        "  done",
+        "fi",
+        "python - \"$run\" \"$PARITY\" <<'PY'",
+        "import json, pathlib, sys",
+        "root=pathlib.Path(sys.argv[1])",
+        "expected=['13f08280131438714ed49119505e7faf677817d4f3d803ec291be725b27efa19','b01753bce4fe6d256d13a1b74de4a0b73f629c4bb0737c8d4d0142c1ffc76b0e']",
+        "build=json.loads((root/'build.json').read_text())",
+        "assert build['matrix_sha256']==expected[int(sys.argv[2])]",
+        "if int(sys.argv[2]) == 1:",
+        "    result=json.loads((root/'search.json').read_text())",
+        "    assert result['feasible'] is False and result['samples']==24576 and result['core']==108",
+        "else:",
+        "    for label in range(3):",
+        "        result=json.loads((root/f'even-{label}.json').read_text())",
+        "        assert result['first_label']==label and result['uncoverable'] is True and result['resumed']==0",
+        "PY"
+      ],
+      "stdout": [
+        {
+          "parity": 1,
+          "sample": 24576,
+          "examined": 37272,
+          "seed": 35117,
+          "stride": 1451520,
+          "retained": 108,
+          "deleted": [
+            20,
+            12
+          ],
+          "denominators": [
+            25,
+            81
+          ],
+          "max_caps": [
+            24,
+            75
+          ],
+          "matrix_sha256": "b01753bce4fe6d256d13a1b74de4a0b73f629c4bb0737c8d4d0142c1ffc76b0e",
+          "sample_certificate_sha256": "144d9f616c059b75c14cf860c6f73ffdfab7652a14ccda394e023ed973f3d253"
+        },
+        {
+          "samples": 24576,
+          "core": 108,
+          "feasible": false,
+          "nodes": 3025,
+          "cuts": 2531,
+          "max_depth": 5
+        }
+      ],
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47544291565/artifacts/15949206571",
+      "artifact_sha256": "1358aaa97ea6b40f9b618bc10f29c8334c077f9e9c666a49a15f0701f8bfedd4"
+    }
+  ]
+}
