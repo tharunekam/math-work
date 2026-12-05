@@ -5,11 +5,26 @@ on:
     paths: [.github/workflows/w101-color-formulas.yml]
 permissions:
   contents: read
+  actions: write
 jobs:
   proof:
-    runs-on: macos-15
+    runs-on: ubuntu-26.04
     timeout-minutes: 18
     steps:
+      - name: Retire superseded copies that are still queued
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for run in 47575238543 47575165727; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .status)
+            if test "$state" = queued; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$run/cancel"
+              echo "Retired queued predecessor $run"
+            else
+              echo "Preserved predecessor $run with state $state"
+            fi
+          done
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: 3373b7563535087e339f63cbd6bbf96802a755fc
