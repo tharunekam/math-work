@@ -57,7 +57,7 @@ jobs:
           doc = Path('research/research/lefttosolve/mo-460505/w102/PLAN.md').read_text()
           encoded = doc.split('<summary>Compressed Git patch</summary>')[1].split('```text\n')[1].split('\n```')[0]
           patch = gzip.decompress(base64.b64decode(encoded))
-          assert hashlib.sha256(patch).hexdigest() == '5e0d257251cd8dc5ba7c8106d5128af77f9bc5f1c287f6ec38d2ee45f318834c'
+          assert hashlib.sha256(patch).hexdigest() == 'e40fec1186cc9a5dcc6347f27d3c3aaa8ea96eb445be9622a43013662cb84ffb'
           Path('worker.patch').write_bytes(patch)
           PYTHON
           git -C sourcebase apply --cached --include='research/lefttosolve/mo-460505/w102/*' ../worker.patch
@@ -109,7 +109,7 @@ jobs:
           inputs['canonical/statements/mo-460505.lean'] = hashlib.sha256(
               Path('stage/OMAStatements/S_mo_460505.lean').read_bytes()).hexdigest()
           receipt = {key:os.environ[key] for key in ['GITHUB_SHA','GITHUB_RUN_ID','GITHUB_RUN_ATTEMPT','UPSTREAM','FORMAL','MATHLIB','LEAN_COMMIT']}
-          receipt['source_patch_sha256'] = '5e0d257251cd8dc5ba7c8106d5128af77f9bc5f1c287f6ec38d2ee45f318834c'
+          receipt['source_patch_sha256'] = 'e40fec1186cc9a5dcc6347f27d3c3aaa8ea96eb445be9622a43013662cb84ffb'
           receipt['source_patch_base'] = '29e027a4ba1f4e5eb9076308ed24ce4fb85db841'
           receipt['source_sha256'] = inputs
           Path('outputs/inputs.json').write_text(json.dumps(receipt,indent=2)+'\n')
