@@ -44,7 +44,7 @@ theorem extend_nonsingle_deletion_coloring {n r : ℕ}
     · exact fill_mobile_deletion_color K x z c hx cz.2 cz.1.symm
         (card_pos.mp (by rw [uniform z cz.2]; omega)) old
         (fun A hA ax => uz A (mem_erase.mpr ⟨ax,hA⟩)) i (berth z fz)
-  · push_neg at hit
+  · push Not at hit
     obtain ⟨i, none⟩ := hit
     apply fill_free_deletion_color K x c old i
     intro A hA ax ai
