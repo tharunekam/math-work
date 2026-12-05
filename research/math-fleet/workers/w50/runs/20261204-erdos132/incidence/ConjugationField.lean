@@ -25,7 +25,8 @@ theorem conjugate_ratio (A : Finset Plane) (e f : Plane × Plane) (hf : f ∈ A.
     rw [normSq_displacement,normSq_displacement]
     exact congrArg (fun x : ℝ => x^2) hd
   have unit : Complex.normSq r = 1 := by
-    rw [r,Complex.normSq_div,norms,div_self (fun h => nz (Complex.normSq_eq_zero.mp h))]
+    dsimp only [r]
+    rw [Complex.normSq_div,norms,div_self (fun h => nz (Complex.normSq_eq_zero.mp h))]
   have both : r * conj r = 1 := by simpa [unit] using Complex.mul_conj r
   change conj r = r⁻¹
   calc

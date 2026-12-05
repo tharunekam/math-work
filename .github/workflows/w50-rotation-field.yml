@@ -8,6 +8,8 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionIncidence.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/DirectionCardinality.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ShapeField.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ConjugationField.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SignedArea.lean
 permissions:
   contents: read
 concurrency:
@@ -90,6 +92,8 @@ jobs:
           visit("RotationDirections")
           visit("RotationFrame")
           visit("ShapeField")
+          visit("ConjugationField")
+          visit("SignedArea")
           PY
           order_status=$?
           (( order_status == 0 )) || exit "$order_status"

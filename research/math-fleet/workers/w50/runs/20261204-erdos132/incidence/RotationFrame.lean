@@ -42,11 +42,9 @@ private noncomputable def frame (F : Subfield ℂ) (A : Finset Plane)
   incident := by
     intro x y
     by_cases h : x.val = y.val
-    · change coord x.val - coord y.val ∈ (pick F A defaultDirection x y).val
-      rw [h,sub_self]
+    · rw [h,sub_self]
       exact Submodule.zero_mem _
-    · change coord x.val - coord y.val ∈ (pick F A defaultDirection x y).val
-      simp only [pick,dif_pos h]
+    · simp only [pick,dif_pos h]
       exact Submodule.mem_span_singleton_self _
 
 theorem card_le_occupied_square (F : Subfield ℂ) (A : Finset Plane)

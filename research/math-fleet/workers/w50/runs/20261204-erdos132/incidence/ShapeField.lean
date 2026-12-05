@@ -54,7 +54,7 @@ theorem field_or_rare_square (A : Finset Plane) :
     obtain ⟨p,hp,q,hq,hne⟩ := one_lt_card.mp size
     by_cases on : ∀ x ∈ A, coord p - coord x ∈ direction (rotationField A) p q
     · exact Or.inl (le_antisymm (rotation_le_shape A) (shape_le_of_on_line _ A p q hne on))
-    · push_neg at on
+    · push Not at on
       obtain ⟨r,hr,hout⟩ := on
       exact Or.inr (card_le_rare_square A p q r hp hq hr hne hout)
 

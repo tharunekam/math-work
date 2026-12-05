@@ -60,7 +60,9 @@ theorem positive_extreme_pairs (p q : ℕ) (E : Finset (Fin p × Fin q))
   apply card_of_noncrossing p q E
   intro e he f hf horizontally
   by_contra hn
-  have vertically : f.2 < e.2 := lt_of_not_ge hn
+  have vertically : f.2.val < e.2.val := by
+    change ¬ e.2.val ≤ f.2.val at hn
+    omega
   obtain ⟨pₓ,pᵧ⟩ := P e.1 f.1 horizontally
   obtain ⟨qₓ,qᵧ⟩ := Q f.2 e.2 vertically
   obtain ⟨ex,ey,eD⟩ := edge e he
