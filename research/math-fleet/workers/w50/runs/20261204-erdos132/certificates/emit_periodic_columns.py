@@ -41,7 +41,7 @@ def main():
         '  have ii : '+' ∨ '.join(f'i={i}' for i in range(6))+' := by omega',
         '  have cc : '+' ∨ '.join(f'c={c}' for c in range(4))+' := by omega',
         '  rcases ii with '+' | '.join(['rfl']*6)+' <;> rcases cc with '+' | '.join(['rfl']*4),
-        '  all_goals first '+' '.join(f'| exact bit{k}_{c}' for k in range(6) for c in range(4)),
+        *[f'  · exact bit{k}_{c}' for k in range(6) for c in range(4)],
         f'end {ns}',f'#print axioms {ns}.correct'])
     args.output.write_text('\n'.join(lines)+'\n')
     if args.split_dir is not None:

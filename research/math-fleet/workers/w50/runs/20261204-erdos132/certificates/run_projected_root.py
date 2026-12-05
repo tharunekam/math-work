@@ -54,7 +54,9 @@ def main():
         for m in CORE:
             shutil.copyfile(src/(m+'.lean'),out/(m+'.lean'))
             compile_one(m)
-        call([sys.executable,src/'emit_periodic_columns.py',out/'AllProfileColumns.lean'])
+        call([sys.executable,src/'emit_periodic_columns.py',out/'AllProfileColumns.lean','--split-dir',out])
+        compile_one('ColumnLiterals')
+        for i in range(6):compile_one(f'ProfileColumn{i}')
         compile_one('AllProfileColumns')
     if args.support_only:
         print('exit status 0',flush=True)

@@ -133,8 +133,8 @@ jobs:
         with:
           name: w50-projection-range-${{ matrix.index }}
           path: |
-            range/ProjectionR*.olean*
             range/ProjectionComplete*.olean*
+            range/ProjectionComplete*.log
           retention-days: 14
           if-no-files-found: error
   aggregate:
@@ -172,13 +172,14 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           git rev-parse HEAD
           python "$CERTIFICATES/run_projected_root.py" aggregate --prepared support --aggregate
+          python "$CERTIFICATES/check_projection_import.py" support aggregate portable
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w50-projection-universal-receipt
           path: |
-            aggregate/ProjectionJoinedPage*.olean*
-            aggregate/ProjectionJoinedShard*.olean*
-            aggregate/ProjectionExhaustive.*
-            aggregate/JoinAll.*
+            portable/
+            aggregate/ProjectionExhaustive.lean
+            aggregate/ProjectionExhaustive.log
+            aggregate/JoinAll.log
           retention-days: 30
           if-no-files-found: error

@@ -60,8 +60,10 @@ def render(data,root,row_iter,out,homes):
         for ref in page:
             g,placement,palette=ref;k,pair,*_=data.groups[g][0];i=slots[ref]
             body.extend([f'@[expose] def ref{i} : Slot {str(pair).lower()} {parent} :=',
-                         f'  ⟨g{g},decoded {k} {placement} {palette},rfl,good{g},by decide⟩',
-                         f'theorem mask{i} : blocked cols ref{i} = {data.bits(*ref)} := by rfl'])
+                         f'  ⟨g{g},decoded {k} {placement} {palette},rfl,good{g},by unfold ProjectionPrefix.Static; decide⟩',
+                         f'theorem mask{i} : blocked cols ref{i} = {data.bits(*ref)} := by',
+                         f'  change region g{g} (decoded {k} {placement} {palette}) 4096 cols = _',
+                         '  rfl'])
         name=stem+f'Masks{n}'
         write(out,name,ns,[meta]+[f'ProjectionPage{p}' for p in pages],body,
               [f'mask{slots[page[-1]]}'])

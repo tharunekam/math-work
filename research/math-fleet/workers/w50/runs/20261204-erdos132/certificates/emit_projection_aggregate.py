@@ -76,14 +76,14 @@ def main():
         lines=[f'theorem all_rows : On Complete JoinShards.S{s}.pages.flatten :=',
                '  on_flatten ('+chain([f'ProjectionJoinedPages.P{n}.all_rows' for n in sorted(pages_)])+')']
         write(out,f'ProjectionJoinedShard{s}',ns,['ProjectionUniversal',f'JoinShard{s}'],lines,'all_rows',[f'ProjectionJoinedPage{n}' for n in sorted(pages_)])
-    lines=['theorem complete : On Complete JoinAll.groups.flatten :=',
+    lines=['private theorem complete : On Complete JoinAll.groups.flatten :=',
            '  on_flatten ('+chain([f'ProjectionJoinedShards.S{s}.all_rows' for s in range(a.shards)])+')',
            'theorem exhaustive (i : Id) (hi : sites i=6) (he : excluded i=false) (t : Triple) :',
            '    Classified (ambient (codes i) t) := by',
            '  apply classify_all JoinAll.groups.flatten JoinAll.checked ?_ complete i hi he t',
            '  intro j n ex','  exact JoinAll.covers j (by simp [qualifies,n,ex])']
     write(out,'ProjectionExhaustive','Erdos132.Coverage.ProjectionExhaustive',
-          ['ProjectionUniversal','JoinAll'],lines,'exhaustive',[f'ProjectionJoinedShard{s}' for s in range(a.shards)])
+          ['ProjectionUniversal'],lines,'exhaustive',['JoinAll']+[f'ProjectionJoinedShard{s}' for s in range(a.shards)])
     print(len(pages),'join pages and',sum(len(p) for p,_ in pages),'root connections')
 
 

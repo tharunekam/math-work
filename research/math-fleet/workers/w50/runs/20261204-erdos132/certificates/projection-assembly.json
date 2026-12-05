@@ -61,22 +61,25 @@
     "join_pages": 258,
     "join_shards": 12,
     "assembly": "Erdos132.Coverage.ProjectionUniversal.classify_all",
-    "generated_terminal_theorem": "Erdos132.Coverage.ProjectionExhaustive.exhaustive"
+    "generated_terminal_theorem": "Erdos132.Coverage.ProjectionExhaustive.exhaustive",
+    "portable_artifact": "w50-projection-universal-receipt"
   },
   "range_outputs": [
-    "ProjectionR*.olean*",
-    "ProjectionComplete*.olean*"
+    "ProjectionComplete*.olean*",
+    "ProjectionComplete*.log"
   ],
   "commands": [
     "python replay_projected_cover.py numerical",
     "python projected_domains.py numerical/root-projected-sets.tsv.xz",
     "python run_projected_root.py prepared --support-only",
     "python run_projected_root.py replay --prepared prepared --cover numerical/root-projected-sets.tsv.xz --shards 96 --range-index 0",
-    "python run_projected_root.py aggregate --prepared prepared --aggregate"
+    "python run_projected_root.py aggregate --prepared prepared --aggregate",
+    "python check_projection_import.py prepared aggregate portable"
   ],
   "assembly_requirements": [
     "The prepared directory supplies the core objects, AllProfileColumns, and all 118 normalized geometry pages and 258 join pages.",
     "The aggregate directory supplies the compiled range outputs for all 4925 roots. Lean checks each page-level Complete proof using only its already proved root entries.",
-    "The two source actions must finish successfully at their specified heads before importing their artifacts."
+    "The two source actions must finish successfully at their specified heads before importing their artifacts.",
+    "Each range publishes its 4.33.1 abstract root theorem objects and audit logs. An independent replay imports the final theorem from a directory containing only the public core and no geometry pages, numeric root modules, or terminal join modules."
   ]
 }
