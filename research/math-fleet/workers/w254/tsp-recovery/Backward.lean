@@ -5,9 +5,9 @@ import BlockBudget
 namespace OMA.TspRecovery
 open OMA.S_mo_515627
 
-abbrev RoundState := Bool → Nat → Nat → List Nat → List Nat → Registers → Prop
+abbrev RoundPredicate := Bool → Nat → Nat → List Nat → List Nat → Registers → Prop
 
-def RoundStep (states : RoundState) (prog : List Instruction)
+def RoundStep (states : RoundPredicate) (prog : List Instruction)
     (input h : Nat → Nat → ℝ) (o : EdgeOracle) (limit n : Nat) : Prop :=
   ∀ first a b U out s, states first a b U out s → U.Nodup → 2≤U.length →
     (first=false → TerminalSeed b U) →
@@ -15,13 +15,13 @@ def RoundStep (states : RoundState) (prog : List Instruction)
       W254.Exec prog input o limit k s t ∧ i<U.length ∧ RoundChoice h first a b U i terminal ∧
       states false (labelAt U i) terminal (swapErase U i) (out++[labelAt U i]) t
 
-def RoundFinish (states : RoundState) (prog : List Instruction)
+def RoundFinish (states : RoundPredicate) (prog : List Instruction)
     (input : Nat → Nat → ℝ) (o : EdgeOracle) (limit n : Nat) : Prop :=
   ∀ first a b U out s, states first a b U out s → U.length=1 →
     ∃ k≤104+6*n, ∃ t, W254.Exec prog input o limit k s t ∧ t.pc=217 ∧
       (List.range n).map t.natReg=out++U
 
-variable {states : RoundState} {prog : List Instruction} {input h : Nat → Nat → ℝ}
+variable {states : RoundPredicate} {prog : List Instruction} {input h : Nat → Nat → ℝ}
   {o : EdgeOracle} {limit n : Nat}
 
 private theorem uncons_seed {U suffix : List Nat} {x b i : Nat} (hi : i<U.length)
