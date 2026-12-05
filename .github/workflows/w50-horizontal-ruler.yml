@@ -1,0 +1,76 @@
+name: Verify polynomial-size Golomb velocities and finite rational trial windows
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-horizontal-ruler.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/HorizontalRuler.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ReciprocalSampling.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/horizontal-ruler-and-window.mjs
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check both proofs and replay all finite arithmetic tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir results
+          for checkout in evidence formal; do git -C "$checkout" rev-parse HEAD; done | tee results/source-commits.txt
+          node "$packet/checks/horizontal-ruler-and-window.mjs" | tee results/exact-ruler-replay.json
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          result=0
+          for module in HorizontalRuler ReciprocalSampling; do
+            cp "$packet/finite/$module.lean" .
+            sha256sum "$module.lean" | tee -a ../results/inputs.sha256
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            grade=0
+            lean -j1 -o "$module.olean" "$module.lean" > "../results/$module.log" 2>&1 || grade=$?
+            cat "../results/$module.log"
+            echo "$module Lean exit $grade" | tee -a ../results/commands.txt
+            if [ "$grade" -eq 0 ]; then
+              python "$packet/checks/audit_lean_log.py" "$module.lean" "../results/$module.log" || result=1
+            else
+              result=1
+            fi
+          done
+          exit "$result"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-horizontal-ruler-and-sampling
+          path: results/
