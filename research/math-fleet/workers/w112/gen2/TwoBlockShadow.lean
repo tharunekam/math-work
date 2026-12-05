@@ -1,4 +1,5 @@
 import Mathlib.Combinatorics.SetFamily.KruskalKatona
+import Mathlib.Order.Interval.Finset.Fin
 
 /-! The exact iterated Kruskal–Katona shadow of 2r uniform r-sets.
 Removing the last r-face from two adjacent (r+1)-simplices preserves every
