@@ -10,22 +10,22 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 15:55:40 UTC",
+  "as_of": "2026-12-05T17:52:00Z",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
     "initial_claim": "63f448948cb88020777d17fcd0c90b124f24dc6d",
-    "expires_at": "2026-12-05T17:12:19Z",
+    "expires_at": "2026-12-05T19:09:51.138382Z",
     "public_desk_others": 0,
-    "registry_snapshot": "7945ecdeb11e4659326de7ee0efaec0e71c31da7",
-    "latest_renewal": "d5adaac481554f2bf02073efe75ab5557e8f6153",
+    "registry_snapshot": "91630775bfa924a55fa29e536df53d794d9fc03e",
+    "latest_renewal": "91630775bfa924a55fa29e536df53d794d9fc03e",
     "latest_numerical_registry_commit": "1daa5e6fd8bd7baa837ca0959755297c76ce6f18",
     "numerical_checkpoint_receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/native-heartbeat-1daa5e6fd8bd/transaction.json",
-    "latest_hosted_registry_commit": "3781b2853625ce377fabec4ad7f8a09c006d271a",
-    "latest_hosted_registry_receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47522756498/transaction.jsonl",
+    "latest_hosted_registry_commit": "91630775bfa924a55fa29e536df53d794d9fc03e",
+    "latest_hosted_registry_receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/coordination/heartbeat-47548631950.json",
     "checkpoint": {
-      "commit": "28a261b351c03a3a213c1c3aeb4674e72b574045",
-      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47530002238/numerical.json"
+      "commit": "ed53993871ca9f33447be6bd1b98914d34564b4f",
+      "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/dense-periods/W51DenseReset.lean"
     }
   },
   "toolchain": {
@@ -64,34 +64,34 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47530002238,
-    "job": 145704826009,
-    "artifact": 15939904265,
-    "source_commit": "5da5976b6c4814dbafc38297da648b8d8e088753",
-    "digest": "sha256:051889af8c87967175a3c1cdb5a8ae413a368197230b0a472c38c35a000c6f7b",
+    "run": 47538031905,
+    "job": 145729765229,
+    "artifact": 15944977261,
+    "source_commit": "d7f5cfb597ed25bbe09c0c47e17621cee8591952",
+    "source_tree": "55fbfb18bace7e166a614283cc1054d4875a3719",
+    "digest": "sha256:20d81b3c836ca81af10fbd1e7b2de4a5f81a5615a38b2450cd427f3e54f08f87",
+    "original_zip_bytes": 1620214,
+    "original_zip_blob": "8ee359c57a5839a508c4d3f56d13125ef1f1bc45",
     "passed": false,
-    "verified_modules": 69,
-    "declarations": 266,
-    "total_modules": 79,
-    "errors": [
+    "verified_modules": 131,
+    "declarations": 368,
+    "total_modules": 142,
+    "strict_replay": true,
+    "receipt_sha256": "f8785d7ca71b680d05ad266c5c8d9cec16fcf20fd04e39c67f9e4541cb87d4f2",
+    "failed_modules": [
       "Rule30ColumnDeadline",
       "Rule30ArrivalSign",
       "Rule30AdaptiveSign",
-      "Rule30WesternSeparation",
       "Rule30SignedArrival",
       "Rule30WesternOddScales",
       "Rule30WesternCutoffs",
-      "Rule30WesternReturnTime",
-      "Rule30WesternRecordStructure",
-      "Rule30WesternOrbit"
+      "Rule30WesternOrbit",
+      "Rule30WesternOnset",
+      "Rule30Gap16Observers",
+      "W51BurstCanonical",
+      "W51Word13Canonical"
     ],
-    "warnings": {},
-    "original_zip_replayed": true,
-    "original_zip_bytes": 408944,
-    "receipt_exact_byte_match": true,
-    "receipt_sha256": "e1ef5badca328280f4e307ebec8fb4ce5e45ca41d56748c28d5701f6d35792f2",
-    "independently_matched_source_blobs": 79,
-    "scope": "All 79 files matched by SHA; 69 modules and 266 exported declarations checked cleanly. Fifteen independent numerical outputs matched the immutable local replay. Three primary compiler errors remain in ColumnDeadline, ArrivalSign and WesternSeparation. Seven dependent modules require these repairs. No root assertion.",
+    "scope": "The original ZIP, all 142 module Git blobs, all exported compiler diagnostics and 16 numerical outputs were replayed. Three modules exited zero with a missing module-documentation warning. Five primary errors affect eight modules through imports.",
     "root_proved": false
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
@@ -128,55 +128,51 @@
     "reason": "Their shared Lucas dependency failed in 47497411935 and the corrected source is under verification."
   },
   "latest_candidate": {
-    "source_commit": "310acdba0ee7f658daac49f931841fbe985dc62b",
-    "run": 47504766154,
-    "job": 145626439568,
-    "kernel_verified": false,
-    "scope": "All four erasures and the finite lag table for arbitrary onset and period."
+    "commit": "a8e2d08261baa4fcd6fc3cc7af047ac09afba360",
+    "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/dense-periods/W51DenseTrigger.lean",
+    "scope": "Eight consecutive black observations reset the dense-clock gate. Complete finite-state tables replayed in Python. Lean verification pending.",
+    "root_proved": false
   },
   "pending_verification": {
-    "run": 47538031905,
-    "job": 145729765229,
-    "source_commit": "d7f5cfb597ed25bbe09c0c47e17621cee8591952",
-    "required_source_tree": "55fbfb18bace7e166a614283cc1054d4875a3719",
+    "run": 47539258134,
+    "job": 145733595181,
+    "source_commit": "94912b58060a3781e47700000761a339dac76c3b",
     "total_modules": 142,
     "exported_declarations": 437,
     "require_warning_free": true,
-    "numerical_replay": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47538031905/numerical.json",
     "kernel_verified": false,
-    "root_proved": false
+    "root_proved": false,
+    "scope": "This registered revision repairs ArrivalSign and ColumnDeadline. The original 142-module output exposed additional errors in WesternOddScales, WesternCutoffs and WesternOrbit, together with three documentation warnings."
   },
   "previous_compilation": {
-    "run": 47525698942,
-    "job": 145691650047,
-    "artifact": 15939006937,
-    "source_commit": "e2dcd82471ade6ec541b0703cb95e5e9989c5707",
-    "digest": "sha256:72a9bdfc860142aa5845e5f584bd6bc1b01e54e385634b9cad0d64d45a1a5cd2",
+    "run": 47530002238,
+    "job": 145704826009,
+    "artifact": 15939904265,
+    "source_commit": "5da5976b6c4814dbafc38297da648b8d8e088753",
+    "digest": "sha256:051889af8c87967175a3c1cdb5a8ae413a368197230b0a472c38c35a000c6f7b",
     "passed": false,
-    "verified_modules": 66,
-    "declarations": 252,
-    "total_modules": 75,
+    "verified_modules": 69,
+    "declarations": 266,
+    "total_modules": 79,
     "errors": [
-      "Rule30TraceRecognition",
-      "Rule30MirrorFirst",
       "Rule30ColumnDeadline",
       "Rule30ArrivalSign",
       "Rule30AdaptiveSign",
-      "Rule30WesternEdgeWindow",
       "Rule30WesternSeparation",
       "Rule30SignedArrival",
-      "Rule30WesternOddScales"
+      "Rule30WesternOddScales",
+      "Rule30WesternCutoffs",
+      "Rule30WesternReturnTime",
+      "Rule30WesternRecordStructure",
+      "Rule30WesternOrbit"
     ],
-    "warnings": {
-      "Rule30MirrorFirst": 1,
-      "Rule30WesternEdgeWindow": 2
-    },
+    "warnings": {},
     "original_zip_replayed": true,
-    "original_zip_bytes": 385776,
+    "original_zip_bytes": 408944,
     "receipt_exact_byte_match": true,
-    "receipt_sha256": "d468292a58742ab64cafdabe3fc1d4a501ad96e7f52d0154f669aa44bbde73b5",
-    "independently_matched_source_blobs": 75,
-    "scope": "75-source strict replay. The western extension has one parser repair and one Bool cancellation repair. Previous upstream candidate addresses the previously reported timing, casts, and warning diagnostics.",
+    "receipt_sha256": "e1ef5badca328280f4e307ebec8fb4ce5e45ca41d56748c28d5701f6d35792f2",
+    "independently_matched_source_blobs": 79,
+    "scope": "All 79 files matched by SHA; 69 modules and 266 exported declarations checked cleanly. Fifteen independent numerical outputs matched the immutable local replay. Three primary compiler errors remain in ColumnDeadline, ArrivalSign and WesternSeparation. Seven dependent modules require these repairs. No root assertion.",
     "root_proved": false
   },
   "new_verification_scope": {
@@ -304,20 +300,16 @@
     "replacement_commit": "d5adaac481554f2bf02073efe75ab5557e8f6153"
   },
   "previous_pending_verification": {
+    "run": 47538031905,
+    "job": 145729765229,
+    "source_commit": "d7f5cfb597ed25bbe09c0c47e17621cee8591952",
+    "required_source_tree": "55fbfb18bace7e166a614283cc1054d4875a3719",
+    "total_modules": 142,
+    "exported_declarations": 437,
+    "require_warning_free": true,
+    "numerical_replay": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47538031905/numerical.json",
     "kernel_verified": false,
-    "root_proved": false,
-    "source_after": "4267a444891f206c059b23aa670897102a949de7",
-    "repairs_from": {
-      "run": 47515134568,
-      "job": 145658867468
-    },
-    "modules": 70,
-    "scope": "Two reported west-boundary Boolean goals and the strict eastern-coordinate warning have been repaired. The adaptive decision trees explicitly reduce their finite admissibility predicates.",
-    "run": 47522504717,
-    "job": 145681765251,
-    "source_commit": "78a037e424a709f5e0e9218fdb9e0d5cc48d5f08",
-    "numerical_count": 11,
-    "numerical_full_replay": true
+    "root_proved": false
   },
   "previous_pending": {
     "run": 47530002238,
@@ -330,5 +322,12 @@
     "required_source_tree": "1c11aacace9a2a01ee6d1a2d09efbe4c628cfa62",
     "kernel_verified": false,
     "root_proved": false
-  }
+  },
+  "active_scoped_verification": [
+    47543307068,
+    47545284865,
+    47546564918,
+    47548509833,
+    47549727278
+  ]
 }
