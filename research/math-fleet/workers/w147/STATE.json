@@ -5,7 +5,7 @@
   "url": "https://lefttosolve.com/p/wp-birch-and-swinnerton-dyer-conjecture",
   "timestamp": "2026-12-05T09:10:08Z",
   "status": "IN_PROGRESS",
-  "stage": "claimed_before_proof_work",
+  "stage": "arithmetic_and_analytic_lemmas_under_kernel_check",
   "scope": "The full strong Birch–Swinnerton-Dyer conjecture over all number fields and all elliptic curves, with the specific WP definitions of period, regulator, Sha, Tamagawa and torsion. Research on the clean WP target also counts the mathematically overlapping number-field strongBSD entry as occupied.",
   "canonical_statement_git_blob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b",
   "canonical_statement": "statements/wp-birch-and-swinnerton-dyer-conjecture.lean",
@@ -17,7 +17,9 @@
     "@natecdavis and earlier desk participants on uniqueness and the existence of lifted Mordell–Weil bases",
     "Mordell–Weil finite generation already formalized; see upstream #9131",
     "@pdxred and the contributors to formal-conjectures issue #8549 recorded the separate alias's inherited sorryAx",
-    "OpenAI October 7, 2026 preprint on low Selmer corank over the rationals"
+    "OpenAI October 7, 2026 preprint on low Selmer corank over the rationals",
+    "@carterleffen's #4069 proves absolute convergence above Re(s)=3/2 over all number fields; @joaonevess carried the argument to the current main in #143895.",
+    "@carterleffen's #3742 gives finiteness of the 2-torsion subgroup over arbitrary number fields within a rational-labelled source; @tugayabdulla applied it in #142982. The BSD/ShaTorsion section describes the finite-orbit sum."
   ],
   "prize": "Left to Solve lists the $1,000,000 Clay Millennium Prize. The WP statement strengthens the official rational rank conjecture. No prize, proof, formal submission or points are claimed.",
   "worker_guide": "FLEET_SETUP.md and AGENTS.md",
@@ -74,7 +76,8 @@
       "candidate_entries": 0
     },
     "new_workers": "W141 through W146 individually inspected. Their claims concern Erdős 1, 64, 1052, or a different Erdős 107 step.",
-    "post0848_tail": "168 additional open/merged upstream observations enumerated through 09:08:02 UTC; branch-hash verification ongoing in the selection audit."
+    "post0848_tail": "Updated heads through 09:08:02 UTC and the final 16 PR heads / 27 directory objects through 09:10:09 UTC were hash-checked. The closing audit includes the second immediately after staking.",
+    "stake_time_evidence": "https://github.com/tharunekam/math-work/commit/d3806722624d56c2a636b5d8b5b161c2c05e1311"
   },
   "verification": {
     "completed_root_proof": false,
@@ -86,5 +89,16 @@
     "pr": null,
     "site_receipt": null
   },
-  "next": "Compare the explicit Tate–Shafarevich quotient with standard cohomology, and audit the critical-line convergence and exact leading-term inputs before attempting assembly."
+  "next": "Check finite cocycle periods against the registered quotient, factor representatives over finite Galois extensions, and verify the analytic and regulator lemmas. The root still requires a continuation over every number field, equality of analytic order and rank, finiteness of the entire Sha quotient, and the leading coefficient formula.",
+  "research": {
+    "decomposition_commit": "6ede9796847cd3ca7f2b362f7257a2e0bca58b5e",
+    "finite_cocycle_period_sources": "30c584a542081fb76266b293491fec0e27cd8546",
+    "finite_galois_descent_sources": "7f7fc338aa6eccb894e16231c4cc7381f2da5f5c",
+    "dyadic_regulator_sources": "715f712207f8cd1885f3aa35b203844f4b73740f",
+    "analytic_prior_replay": 47504113523,
+    "meromorphic_reflection_checker": 47504510363,
+    "public_research_note": 1418439,
+    "finite_layer_derivation": "57dc211b2e77b885a221d4e478ca6c303ebaf32e",
+    "verification_scope": "Auxiliary declarations in verification. The full registered statement remains open."
+  }
 }
