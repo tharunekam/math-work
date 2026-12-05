@@ -295,3 +295,7 @@ The [generation-3 experiment](research/continuations/lts-w32-20261205t024814z/RE
 ## Clean three-block finite witness receipt
 
 [Run 47470111315](checks/run-47470111315/README.md) verified 379 declarations with zero errors and zero Lean warnings. The exact finite F(6) ≤ 4 certificate passes on the pinned source; no balanced asymptotic theorem or official root verdict follows.
+
+## Exact antipodal multiscale search and clipped collision budget
+
+[Generation 4 results](research/continuations/lts-w32-20261205t034849z/README.md) give five exhaustive restricted graph scopes, with a separate Python bitset recount matching the maxima and all maximum biclique counts. A six-point witness with complete squared spectrum {265,1325,2385} improves the local finite certificate to F(6) <= 3, pending Lean. Its gcd is 265; the gcd-one multiblock results did not improve the balanced scale. The [clipped prime-power collision proof](research/continuations/lts-w32-20261205t034849z/clipped-collision-excess.md) bounds simultaneous excess over the local occupancy baselines, with no additive cost proportional to alphabet size. This gives a necessary LP test for proposed supports, not a palette construction. The finite weighted clipping lemma and exact witness are staged for the 387-declaration research check. The root remains open.
