@@ -1,0 +1,54 @@
+name: Reconcile W164 signed proof 42564 with the exact verified bytes
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-w164-receipt.yml]
+permissions:
+  contents: write
+jobs:
+  signed:
+    runs-on: ubuntu-slim
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /README.md
+      - name: Verify the published signed receipt, its hash chain and submitted Git blob
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,datetime,hashlib,json,re,subprocess,time,urllib.request
+          def get(path):
+              request=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-W164-publication-reconciliation"})
+              with urllib.request.urlopen(request,timeout=15) as resp: return json.load(resp)
+          def git(*a):return subprocess.check_output(["git","-C","upstream",*a],text=True).strip()
+          p="proofs/oeis-a323748.R1.H3.lean";sha="f3b837bf836d72a268698d9c4c9ad469ce7707de18966449afe7691777555a3b";blob="eb8bb214df2df38f37a5086da5557fab4a0679b6"
+          page=get("/r/42564");u=page["submission"];assert re.fullmatch(r"/api/submissions/[0-9a-f]{24}",u)
+          record=get(u);file=next(i for i in record["receipts"] if i["seq"]==42564)
+          assert page["path"]==p and page["handle"]=="tharunekam" and file["path"]==p and file["handle"]==page["handle"]
+          assert sha==file["sha256"] and blob==file["gitBlob"] and page["entryHash"]==file["entryHash"]
+          assert hashlib.sha256(page["line"].encode()).hexdigest()==page["entryHash"]
+          main=git("rev-parse","HEAD");obj=git("ls-tree",main,"--",p);incumbent=obj.split()[2] if obj else None
+          status="MERGED" if incumbent==blob else "SUBMITTED" if file["state"] in ("queued","claimed","landed","quarantined") else "REJECTED"
+          result={"status":status,"observed":datetime.datetime.now(datetime.UTC).isoformat(),"problem":"oeis-a323748.R1.H3",
+                  "worker":"w164","release_commit":"db5d659e462bf2ee303f9c76c2f947c20bad5846",
+                  "source_commit":"282dc21234b64ced11a944b5220ba4aebf084c69","original_clean_commit":"73ec3ed74f53b46622b61fbce1e88648e2105944",
+                  "verdict_run":47519208616,"target":p,"source_sha256":sha,"source_git_blob":blob,
+                  "canonical_main":main,"canonical_blob":incumbent,"receipt_url":"https://lefttosolve.com/r/42564",
+                  "signed_submission":"https://lefttosolve.com"+u,"receipt":page,"submitted_file":file,"manifest":record.get("manifest")}
+          print("VERDICT",json.dumps({k:result[k] for k in ("status","source_sha256","source_git_blob","canonical_main","canonical_blob","signed_submission")}),flush=True)
+          branch="research/math-fleet/w249";path="research/math-fleet/workers/w249/checks/publication/w164-signed-42564.json"
+          data=(json.dumps(result,ensure_ascii=False,indent=2)+"\n").encode()
+          payload={"branch":branch,"message":"W164 A323748 H3: verify and record the real signed canonical submission 42564","content":base64.b64encode(data).decode()}
+          for k in range(8):
+              add=subprocess.run(["gh","api","-X","PUT","repos/tharunekam/math-work/contents/"+path,"--input","-"],input=json.dumps(payload).encode(),capture_output=True)
+              if add.returncode==0: print("RECEIPT_COMMIT",json.loads(add.stdout)["commit"]["sha"],flush=True);break
+              time.sleep(2+k)
+          else:raise RuntimeError("Could not persist the signed proof status")
+          PY
