@@ -17,6 +17,7 @@ allowed = {"propext", "Classical.choice", "Quot.sound"}
 groups = {
     "core": ["FiniteNeighbors", "TransfiniteSelection", "IndependentSchedule"],
     "ordinal": ["InitialOrdinal"],
+    "blocks": ["LocallyFiniteColumns", "OrdinalBlocks"],
 }
 passed = True
 for mod in groups[sys.argv[1]]:
