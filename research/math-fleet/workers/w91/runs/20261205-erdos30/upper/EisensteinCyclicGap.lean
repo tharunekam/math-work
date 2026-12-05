@@ -16,7 +16,9 @@ theorem balanced_of_surjective {G : Type*} [AddGroup G] [Fintype G] [DecidableEq
     calc
       _ = Nat.card ↥(zeroFiber π) := by simp [Nat.card_eq_fintype_card]
       _ = Nat.card π.ker := Nat.card_congr e
-  have h := AddSubgroup.card_ker_mul_card_of_surjective hπ
+  have h : Nat.card π.ker * Nat.card (ZMod 3) = Nat.card G := by
+    rw [← Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective π hπ).toEquiv]
+    exact π.ker.card_mul_index
   rw [← he] at h
   simpa [Nat.card_eq_fintype_card, ZMod.card, Nat.mul_comm] using h
 

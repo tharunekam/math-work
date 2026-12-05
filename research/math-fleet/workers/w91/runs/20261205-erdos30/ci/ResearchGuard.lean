@@ -1,3 +1,5 @@
+import SingerWeightedGram
+import SingerLagExact
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -358,3 +360,10 @@ import CyclicBoundary
 #print axioms W91.SingerLagGram.stationary_gram
 #print axioms W91.SingerLagGram.nine_stationary_lags
 #print axioms W91.SingerLagGram.nine_damped
+#print axioms W91.SingerWeightedGram.stationary_weighted_gram
+#print axioms W91.SingerWeightedGram.ten_stationary_lags
+#print axioms W91.SingerWeightedGram.ten_damped
+#print axioms W91.SingerLagExact.ten_magnitude_checks
+#print axioms W91.SingerLagExact.rational_sqrt_three_lower
+#print axioms W91.SingerLagExact.nine_upper_negative
+#print axioms W91.SingerLagExact.ten_upper_negative
