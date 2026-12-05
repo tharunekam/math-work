@@ -1,0 +1,48 @@
+{
+  "scope": "Universal four-column lower bound and construction of an honest four-column upper witness from an arbitrary initial right half. The single-seed center density remains open.",
+  "conclusion": "11/28 ≤ C4 ≤ 19/48",
+  "source_commit": "c3dba3748a3119e4955f176cd181d778f6189f71",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "verified": [
+    {
+      "module": "FourStrip",
+      "source_commit": "bd3434260bfcdd2a8a2091824dd7590fa32a66c6",
+      "receipt_commit": "fa85d8067a49dcd3f72bfe508a1fbc50d0d78366",
+      "source_sha256": "de0008e5875694a3f5ce95e382e96043d12bd12a0cef7fe03bf7fd48ccb3f142",
+      "stdout": "'FourStrip.certificate' does not depend on any axioms\n'FourStrip.window_step' depends on axioms: [propext, Quot.sound]\n'FourStrip.cumulative' depends on axioms: [propext, Quot.sound]\n'FourStrip.four_column_lower_bound' depends on axioms: [propext, Quot.sound]\n",
+      "exit_code": 0
+    },
+    {
+      "module": "HalfLineControl",
+      "source_commit": "c3dba3748a3119e4955f176cd181d778f6189f71",
+      "receipt_commit": "c29e3d8cdc58c3372838478c632019acb6775bc4",
+      "source_sha256": "3000b95e93d5d7ad88d1aa4c243e7ad434c7089f0ed525d838ba2ed47f919847",
+      "stdout": "'ControlledRule30.whole_update' depends on axioms: [propext, Quot.sound]\n'ControlledRule30.controlled_whole_update' depends on axioms: [propext, Quot.sound]\n",
+      "exit_code": 0
+    },
+    {
+      "module": "FourUpper",
+      "source_commit": "0ceda821e3e9c47c944f19901ec381971b1ef67d",
+      "path": "research/math-fleet/workers/w383/control/FourUpper.lean",
+      "git_blob": "035a7255ee822afe4a41761eeb676dfb940b2d7a",
+      "source_sha256": "87a7929ac43ec750e0212c0ad672827e1812677472bd6822e372d05f8e29f62a",
+      "working_directory": "/tmp/w383-control",
+      "environment": {
+        "LEAN_PATH": "."
+      },
+      "command": [
+        "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+        "-j1",
+        "-M",
+        "1000",
+        "-DwarningAsError=true",
+        "FourUpper.lean"
+      ],
+      "stdout": "'FourUpper.certificate' does not depend on any axioms\n'FourUpper.step' does not depend on any axioms\n'FourUpper.cumulative' depends on axioms: [propext, Quot.sound]\n'FourUpper.exists_four_column_upper' depends on axioms: [propext, Quot.sound]\n",
+      "stdout_sha256": "20a1c3a530b626352db2655569fa8e40c5ee2eed59d0f1a57b925dfcbb445b6c",
+      "exit_code": 0,
+      "warnings": 0,
+      "errors": 0
+    }
+  ]
+}
