@@ -60,7 +60,7 @@ jobs:
             echo 0 > "../receipts/$n.exit"
             sha256sum "$n.olean" >> ../receipts/kernel-output-sha256
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: square-residues-${{ matrix.group }}
