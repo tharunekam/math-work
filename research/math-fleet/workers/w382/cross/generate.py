@@ -13,7 +13,7 @@ HEAD="set_option maxHeartbeats 0\nset_option maxRecDepth 16384\n"
 
 
 def file_text(imports, declarations):
-    return "\n".join("import "+name for name in imports)+"\n\nnamespace "+NS+"\nopen Erdos142Interval90.CrossRows Erdos142Interval90.CatalogueCNF\n"+HEAD+"\n"+declarations+"\nend "+NS+"\n"
+    return "\n".join("import "+name for name in imports)+"\n\nnamespace "+NS+"\nopen Erdos142Interval90.CrossRows\n"+HEAD+"\n"+declarations+"\nend "+NS+"\n"
 
 
 def generate(dest):
@@ -42,7 +42,7 @@ def generate(dest):
             steps=[]
             for a,d in certificate:
                 assert a+3*d<90 and d%2==1
-                steps.append((" .even " if a%2==0 else " .odd ")+str(a//2)+" "+str(d//2))
+                steps.append(( "Step.even " if a%2==0 else "Step.odd ")+str(a//2)+" "+str(d//2))
             rows.append("  ("+str(m)+", ["+",".join(steps)+"])")
         text="namespace "+unique+"\n\ndef rows : List Row := [\n"+",\n".join(rows)+"]\n\n"
         text+="theorem valid : rows.all (good col 2892) = true := by decide +kernel\n\n"
@@ -59,7 +59,7 @@ def generate(dest):
     combo+="  rcases h with "+" | ".join("rfl" for g in gr)+"\n"
     combo+="".join("  · exact "+g+".checked\n" for g in gr)
     combo+="\ndef words : List Nat := supports groups\n"
-    combo+="theorem excludes {e o : Nat → Bool} (mix : Mixed e o 45) {m w : Nat} (hm : m ∈ words) (hw : w ∈ words) (ev : Contains e 45 m) (od : Contains o 45 w) : False := catalogue_exclusion checked mix hm hw ev od\n"
+    combo+="theorem excludes {e o : Nat → Bool} (mix : Mixed e o 45) {m w : Nat} (hm : m ∈ words) (hw : w ∈ words) (ev : CatalogueCNF.Contains e 45 m) (od : CatalogueCNF.Contains o 45 w) : False := catalogue_exclusion checked mix hm hw ev od\n"
     combo+="#print axioms excludes\n"
     (dest/"CrossCatalogue.lean").write_text(file_text(names,combo))
     return names
