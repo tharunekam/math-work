@@ -45,13 +45,15 @@ private theorem budget (f : Nat → Nat) (p n : Nat) (bounded : ∀ j, j<n → f
 
 private theorem mono (f : Nat → Nat) (r a b : Nat) (le : a≤b) : visits f r a≤visits f r b := by
   induction b with
-  | zero => have e : a=0 := by omega; subst a; exact Nat.le_refl _
+  | zero =>
+    have equal : a=0 := by omega
+    simpa only [equal] using (Nat.le_refl (visits f r 0))
   | succ b ih =>
     by_cases small : a≤b
     · have before := ih small
       rw [visits]; omega
-    · have e : a=b+1 := by omega
-      rw [e]
+    · have equal : a=b+1 := by omega
+      simpa only [equal] using (Nat.le_refl (visits f r (b+1)))
 
 private theorem hit (f : Nat → Nat) (r j : Nat) (e : f j=r) : 1≤visits f r (j+1) := by
   rw [visits,if_pos e]; omega

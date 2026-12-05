@@ -1,0 +1,121 @@
+{
+  "run": 47560941653,
+  "job": 145801816366,
+  "source_commit": "898cbf25456d2faf970b8266d162e0d587ac9713",
+  "source_blob": "c029afb60437496e6b5f301804417a6c7087a755",
+  "current_source_before": "c78fdd2601583c6634f5e7fcc59be86e782749f1",
+  "current_source_after": "9e5dcc813ce6a50de3d3938d3de2b1066184b291",
+  "unchanged_original_monotonicity_excerpt": true,
+  "original_job_log": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47560941653/original-job.log",
+  "diagnostics": [
+    {
+      "caption": "",
+      "data": "No goals to be solved",
+      "endPos": {
+        "column": 45,
+        "line": 48
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 38,
+        "line": 48
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase zero\nf : Nat → Nat\nr a : Nat\nle : a ≤ 0\ne : a = 0\n⊢ visits f r a ≤ visits f r 0",
+      "endPos": {
+        "column": 66,
+        "line": 48
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 9,
+        "line": 48
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\ncase neg\nf : Nat → Nat\nr a b : Nat\nih : a ≤ b → visits f r a ≤ visits f r b\nle : a ≤ b + 1\nsmall : ¬a ≤ b\ne : a = b + 1\n⊢ visits f r (b + 1) ≤ visits f r (b + 1)",
+      "endPos": {
+        "column": 12,
+        "line": 54
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 4,
+        "line": 53
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unexpected token 'matches'; expected '(', ':=', '|' or term",
+      "endPos": {
+        "column": 14,
+        "line": 119
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": true,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 7,
+        "line": 119
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "Missing cases:\n",
+      "endPos": {
+        "column": 7,
+        "line": 119
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "[anonymous]",
+      "pos": {
+        "column": 7,
+        "line": 119
+      },
+      "severity": "error"
+    },
+    {
+      "caption": "",
+      "data": "unsolved goals\nF : Nat → Nat → Prop\np N : Nat\nhp : 0 < p\ncover : ∀ (r : Nat), r < p → ∀ (d : Nat), N ≤ d → ∃ n, d ≤ n ∧ n < d + p ∧ F r n\nunique : ∀ (n : Nat), N ≤ n → ∀ (r q : Nat), r < p → q < p → F r n → F q n → r = q\neligible : Nat → Prop := fun n => ∃ r, r < p ∧ F r n\nlabel : Nat → Nat := fun n => if h : eligible n then Classical.choose h else 0\nsmall : ∀ (n : Nat), label n < p\n⊢ ∃ label,\n    (∀ (n : Nat), label n < p) ∧\n      (∀ (n : Nat), N ≤ n → label (n + p) = label n) ∧\n        (∀ (n : Nat), N ≤ n → ∀ (r : Nat), r < p → (F r n ↔ label n = r)) ∧\n          ∀ (d : Nat), N ≤ d → ∀ (a b : Nat), a < p → b < p → label (d + a) = label (d + b) → a = b",
+      "endPos": {
+        "column": 7,
+        "line": 119
+      },
+      "fileName": "W51PhaseForkSchedule.lean",
+      "isSilent": false,
+      "keepFullRange": false,
+      "kind": "Tactic.unsolvedGoals",
+      "pos": {
+        "column": 71,
+        "line": 111
+      },
+      "severity": "error"
+    }
+  ],
+  "repairs": [
+    "Give the zero-case equality its own proof block, then prove the reflexive bound explicitly.",
+    "Prove the equal-endpoint reflexive bound explicitly.",
+    "The reserved local name was already repaired in2e5b68c942cf3b28c2a9c43bffa7d072c192971e."
+  ],
+  "original_zip_replay_pending": true,
+  "kernel_verified": false
+}
