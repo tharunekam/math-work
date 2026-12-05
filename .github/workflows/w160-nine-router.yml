@@ -6,6 +6,7 @@ on:
     paths:
       - research/math-fleet/workers/w160/vega16/nine/Midpoint.lean
       - research/math-fleet/workers/w160/vega16/nine/Router.lean
+      - research/math-fleet/workers/w160/vega16/nine/NumericalMeaning.lean
       - .github/workflows/w160-nine-router.yml
 
 concurrency:
@@ -70,9 +71,12 @@ jobs:
           set -euo pipefail
           {
             printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/nine/Midpoint.lean" "evidence/$PROOFS/nine/Router.lean"
+            awk '$1 != "import"' "evidence/$PROOFS/nine/Midpoint.lean" "evidence/$PROOFS/nine/Router.lean" "evidence/$PROOFS/nine/Interpolation.lean"
+            awk '/^set_option / {exit} $1 != "import"' "evidence/$PROOFS/nine/NumericCertificates.lean"
+            printf 'end W160NinePacket\n'
+            awk '$1 != "import"' "evidence/$PROOFS/nine/NumericalMeaning.lean"
           } >formal/NineRouterCheck.lean
-          printf '\n#print axioms W160Subdivision.midpoint_covers\n#print axioms W160Router.farkas\n#print axioms W160Router.reconstruct\n' >>formal/NineRouterCheck.lean
+          printf '\n#print axioms W160Subdivision.midpoint_covers\n#print axioms W160Router.farkas\n#print axioms W160Router.reconstruct\n#print axioms W160NineMeaning.decoded_leaf\n' >>formal/NineRouterCheck.lean
           sha256sum formal/NineRouterCheck.lean >>result/source.sha256
           printf '%s\n' 'lake env lean NineRouterCheck.lean' >result/command.txt
           rc=0
