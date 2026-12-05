@@ -28,16 +28,18 @@ theorem geodesic_placement {V : Type*} {G : SimpleGraph V} {a b : V}
       name xs a i = p.getVert (pathPosition p.length i) := by
     have room : i < xs.length := by omega
     rw [name_at xs a room]
-    simp [xs,f]
+    simp only [xs,List.getElem_ofFn,f]
   refine ⟨xs,size,?_,?_,?_⟩
   · apply List.nodup_iff_injective_getElem.mpr
     intro i j eq
     have hi : i.val < p.length+1 := size ▸ i.isLt
     have hj : j.val < p.length+1 := size ▸ j.isLt
     have step : f ⟨i.val,hi⟩ = f ⟨j.val,hj⟩ := by simpa only [xs,List.getElem_ofFn] using eq
-    exact Fin.ext (congrArg Fin.val (named_path_embedding p geod positive step))
+    have equal := named_path_embedding p geod positive step
+    exact Fin.ext (congrArg (fun t : Fin (p.length+1) => t.val) equal)
   · apply List.ext_getElem
-    · simp [size, Nat.min_eq_left (show 2 ≤ xs.length by omega)]
+    · simp [size]
+      omega
     · intro i h₁ h₂
       have range : i < 2 := by simpa using h₂
       have ends := walk_end_positions p

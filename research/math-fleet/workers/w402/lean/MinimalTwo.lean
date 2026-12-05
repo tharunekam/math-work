@@ -1,6 +1,7 @@
 import DisconnectedReduction
 import LowClassification
 import NoDefects
+import NearDefect
 
 namespace W402
 
@@ -13,7 +14,8 @@ theorem suffice_two_nonadjacent
     (hard : ∀ (X : Type) [Fintype X] (H : SimpleGraph X) [DecidableRel H.Adj] (a b : X),
       H.Connected → a ≠ b → ¬ H.Adj a b → H.degree a = 2 → H.degree b = 2 →
       3 ≤ Fintype.card X → Fintype.card X ≤ 21 →
-      (∀ z, z ≠ a → z ≠ b → 3 ≤ H.degree z) → Dyadic H)
+      (∀ z, z ≠ a → z ≠ b → 3 ≤ H.degree z) →
+      (∀ w, H.Adj a w ∨ H.Adj b w → H.degree w = 3) → Dyadic H)
     (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset V)
     (many : 3 ≤ Fintype.card V) (cap : Fintype.card V ≤ 21) (few : M.card ≤ 2)
     (floor : ∀ z, 2 ≤ G.degree z) (ordinary : ∀ z ∉ M, 3 ≤ G.degree z) : Dyadic G := by
@@ -31,16 +33,30 @@ theorem suffice_two_nonadjacent
     have twoCase (J : SimpleGraph X) [DecidableRel J.Adj] (a b : X) (ab : a ≠ b)
         (far : ¬ J.Adj a b) (atA : J.degree a = 2) (atB : J.degree b = 2)
         (rest : ∀ z, z ≠ a → z ≠ b → 3 ≤ J.degree z) : Dyadic J := by
+      have base (z : X) : 2 ≤ J.degree z := by
+        by_cases za : z = a
+        · simp [za,atA]
+        by_cases zb : z = b
+        · simp [zb,atB]
+        exact (by decide : 2 ≤ 3).trans (rest z za zb)
       by_cases conn : J.Connected
-      · exact hard X J a b conn ab far atA atB lo hi rest
-      · apply reduce_disconnected J {a,b} lo conn _ _ _ small
+      · by_cases spare : ∃ w, (J.Adj a w ∨ J.Adj b w) ∧ 4 ≤ J.degree w
+        · obtain ⟨w,edge,large⟩ := spare
+          rcases edge with left | right
+          · exact delete_defect_at_large_neighbor J ab far atA left large base rest small
+          · exact delete_defect_at_large_neighbor J ab.symm (fun e => far e.symm) atB right large
+              base (fun z zb za => rest z za zb) small
+        · apply hard X J a b conn ab far atA atB lo hi rest
+          intro w edge
+          have other : w ≠ a ∧ w ≠ b := by
+            rcases edge with left | right
+            · exact ⟨left.ne.symm, fun eq => far (eq ▸ left)⟩
+            · exact ⟨fun eq => far (eq ▸ right.symm),right.ne.symm⟩
+          have low := rest w other.1 other.2
+          have upper : ¬ 4 ≤ J.degree w := fun h => spare ⟨w,edge,h⟩
+          omega
+      · apply reduce_disconnected J {a,b} lo conn _ base _ small
         · simp [ab]
-        · intro z
-          by_cases za : z = a
-          · simpa [za,atA]
-          by_cases zb : z = b
-          · simpa [zb,atB]
-          exact (by decide : 2 ≤ 3).trans (rest z za zb)
         · intro z hz
           have ne : z ≠ a ∧ z ≠ b := by simpa using hz
           exact rest z ne.1 ne.2

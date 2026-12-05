@@ -26,6 +26,11 @@ on:
       - 'research/math-fleet/workers/w402/lean/SingleDefect.lean'
       - 'research/math-fleet/workers/w402/lean/GuardedRows.lean'
       - 'research/math-fleet/workers/w402/lean/GeodesicPlacement.lean'
+      - 'research/math-fleet/workers/w402/lean/DisconnectedReduction.lean'
+      - 'research/math-fleet/workers/w402/lean/NoDefects.lean'
+      - 'research/math-fleet/workers/w402/lean/NearDefect.lean'
+      - 'research/math-fleet/workers/w402/lean/MinimalTwo.lean'
+      - 'research/math-fleet/workers/w402/lean/ExactGuards.lean'
       - 'research/math-fleet/workers/w402/lean/Distance10.lean'
       - 'research/math-fleet/workers/w402/lean/Distance11.lean'
       - 'research/math-fleet/workers/w402/lean/Distance12.lean'
@@ -61,7 +66,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 DisconnectedReduction NoDefects NearDefect MinimalTwo ExactGuards)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -73,6 +78,25 @@ jobs:
           for module in "${modules[@]}"; do
             if ! lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"; then errors=1; fi
           done
+          cat > CoreAudit.lean <<'LEAN'
+          import LowClassification
+          import SingleDefect
+          import DistanceBound
+          import GuardedRows
+          #print axioms W402.connected_reduction
+          #print axioms W402.one_boundary_reduction
+          #print axioms W402.order_of_marked_distance
+          #print axioms W402.distance_at_most_thirteen
+          #print axioms W402.delete_adjacent_pair
+          #print axioms W402.delete_pendant_triangle_high
+          #print axioms W402.delete_pendant_triangle_low
+          #print axioms W402.adjacent_defects_force_cycle
+          #print axioms W402.delete_single_defect
+          #print axioms W402.delete_from_min_four
+          #print axioms W402.shortcut_impossible
+          #print axioms W402.guarded_row_sound
+          LEAN
+          lake env lean -j1 CoreAudit.lean
           test "$errors" = 0
           cat > AuditW402.lean <<'LEAN'
           import RootAndDefects
@@ -89,6 +113,8 @@ jobs:
           import Distance11
           import Distance12
           import Distance13
+          import MinimalTwo
+          import ExactGuards
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
@@ -113,6 +139,11 @@ jobs:
           #print axioms W402.order_of_marked_distance
           #print axioms W402.distance_at_most_thirteen
           #print axioms W402.loss_at_most_one
+          #print axioms W402.reduce_disconnected
+          #print axioms W402.reduce_no_defects
+          #print axioms W402.delete_defect_at_large_neighbor
+          #print axioms W402.suffice_two_nonadjacent
+          #print axioms W402.metric_conclude
           #print axioms W402.Distance10.complete
           #print axioms W402.Distance11.complete
           #print axioms W402.Distance12.complete
