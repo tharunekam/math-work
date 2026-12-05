@@ -1,5 +1,6 @@
 """Stage W406's kernel-reducible sort in the pinned W114 one-step development."""
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -31,7 +32,11 @@ def prepare(evidence):
         raise ValueError(f"expected W114 {W114}, found {actual}")
     dev = evidence / RUN / "development"
     src = Path(__file__).resolve().parent
-    for name in ("ProofSort", "PositiveOneStep"):
+    reflection = os.environ.get("W406_REFLECTION") == "true"
+    worker_modules = (("ProofSort", "PositiveNat", "PositiveBudget", "PositiveWeights",
+                       "PositiveReflection", "PositiveReflectionRows") if reflection
+                      else ("ProofSort", "PositiveOneStep"))
+    for name in worker_modules:
         shutil.copyfile(src / (name + ".lean"), dev / (name + ".lean"))
     for name in ("PositiveCheck", "PositiveSelections"):
         path = dev / (name + ".lean")
@@ -46,14 +51,34 @@ def prepare(evidence):
         add(name)
     add("PositiveCheck", axioms=("PositiveCheck.derive_of_checked",))
     add("PositiveArithmetic", axioms=("PositiveArithmetic.charge_of_nat", "PositiveArithmetic.chargeRun_sound"))
-    add("PositiveFast", axioms=("PositiveFast.derive_of_checked", "PositiveFast.row47", "PositiveFast.row113"))
-    add("PositiveOneStep", w406=True, axioms=("PositiveOneStep.children47", "PositiveOneStep.step47", "PositiveOneStep.closes113"))
-    add("PositiveListSubsets")
-    add("PositiveSelections", axioms=("PositiveSelections.children_cover",))
-    add("PositiveGenerated", axioms=("PositiveGenerated.derive_of_checked",))
-    add("PositiveListCheck", axioms=("PositiveListCheck.derive_of_checked",))
-    add("PositiveBenchmarkData")
-    add("PositiveListBenchmark", axioms=("PositiveListBenchmark.actual_rows",))
+    if reflection:
+        # The reflected adapter uses only W114's generic soundness. Its own literal
+        # fixtures exercise 43, 47 and 113 after that bridge has been installed.
+        fast = dev / "PositiveFast.lean"
+        marker = "set_option maxRecDepth 65536 in\nset_option maxHeartbeats 8000000 in\ntheorem row47"
+        original = fast.read_text()
+        if original.count(marker) != 1:
+            raise ValueError("could not isolate W114's terminal literal fixtures")
+        fast.write_text(original.partition(marker)[0] + "end MathFleet.W114.PositiveFast\n")
+        add("PositiveFast", axioms=("PositiveFast.derive_of_checked",))
+        add("PositiveSelections", axioms=("PositiveSelections.children_cover",))
+        add("PositiveGenerated", axioms=("PositiveGenerated.derive_of_checked",))
+        add("PositiveNat", w406=True)
+        add("PositiveBudget", w406=True, axioms=("PositiveBudget.canonical",))
+        add("PositiveWeights", w406=True, axioms=("PositiveWeights.complete", "PositiveWeights.bounds"))
+        add("PositiveReflection", w406=True, axioms=("PositiveReflection.bounds", "PositiveReflection.derive"))
+        add("PositiveReflectionRows", w406=True,
+            axioms=tuple("PositiveReflectionRows." + n for n in
+                         ("row43", "row47", "row113", "step43", "step47", "closes113")))
+    else:
+        add("PositiveFast", axioms=("PositiveFast.derive_of_checked", "PositiveFast.row47", "PositiveFast.row113"))
+        add("PositiveOneStep", w406=True, axioms=("PositiveOneStep.children47", "PositiveOneStep.step47", "PositiveOneStep.closes113"))
+        add("PositiveListSubsets")
+        add("PositiveSelections", axioms=("PositiveSelections.children_cover",))
+        add("PositiveGenerated", axioms=("PositiveGenerated.derive_of_checked",))
+        add("PositiveListCheck", axioms=("PositiveListCheck.derive_of_checked",))
+        add("PositiveBenchmarkData")
+        add("PositiveListBenchmark", axioms=("PositiveListBenchmark.actual_rows",))
     request = {"upstream_base": UPSTREAM, "modules": modules, "worker_origin": W114,
                "purpose": "Closed and conditional positive-three one-step derivations; real large-row benchmark"}
     dest = evidence / "research/math-fleet/workers/w114/checker/development-request.json"

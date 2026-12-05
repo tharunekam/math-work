@@ -13,7 +13,7 @@ permissions:
 jobs:
   check:
     concurrency:
-      group: math-fleet-w406-positive
+      group: math-fleet-w406-positive-${{ contains(github.event.head_commit.message, '[reflection]') && 'reflection' || 'onestep' }}
       cancel-in-progress: true
     if: "!contains(github.event.head_commit.message, '[catalogue]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
+      W406_REFLECTION: ${{ contains(github.event.head_commit.message, '[reflection]') }}
       FORMAL_COMMIT: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       LEAN_ARCHIVE_SHA256: 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235
