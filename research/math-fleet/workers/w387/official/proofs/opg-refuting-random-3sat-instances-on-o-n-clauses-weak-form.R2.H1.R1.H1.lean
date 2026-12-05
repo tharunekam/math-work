@@ -125,7 +125,7 @@ theorem value_bits (n : ℕ) : value (Nat.bits n) = n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     by_cases hz : n=0
-    · subst n; rfl
+    · subst n; rw [Nat.zero_bits]; rfl
     · have half : n/2 < n := Nat.div_lt_self (by omega) (by decide)
       have bit : (if decide (n%2=1) then 1 else 0) = n%2 := by
         have hb := Nat.mod_lt n (by decide : 0<2)
@@ -180,7 +180,7 @@ theorem ticks_eq (fuel : ℕ) (bs : List Bool) :
       simp [ticks,h,spec]
     | some ys =>
       simp [h] at spec
-      rw [ticks,h,ih,spec.1]
+      simp only [ticks,h,ih,spec.1]
       omega
 
 def preprocess (p q : ℕ) (xs : List Bool) : List Bool :=
@@ -189,6 +189,13 @@ def preprocess (p q : ℕ) (xs : List Bool) : List Bool :=
   let t := p*ticks body.length first.1 / q
   List.replicate t true ++ [false] ++ frame first.1 ++ frame (Nat.bits t) ++ body
 
+theorem preprocess_counts (p q d n : ℕ) (body : List Bool) (nb : n ≤ body.length) :
+    preprocess p q (encNat n ++ encNat (d*n) ++ body) =
+      List.replicate (p*n/q) true ++ [false] ++ encNat n ++ encNat (p*n/q) ++ body := by
+  have enc (x : ℕ) : encNat x = frame (Nat.bits x) := rfl
+  simp only [enc, preprocess, List.append_assoc, unframe_frame, ticks_eq, value_bits,
+    Nat.min_eq_right nb]
+
 theorem preprocess_valid (δ : ℚ) (d : ℕ) (hδ : 0<δ) (hd : δ ≤ (d:ℚ))
     (n : ℕ) (body : List Bool) (hbody : d*n ≤ body.length) :
     let t := ⌊δ*n⌋.toNat
@@ -196,12 +203,10 @@ theorem preprocess_valid (δ : ℚ) (d : ℕ) (hδ : 0<δ) (hd : δ ≤ (d:ℚ))
       List.replicate t true ++ [false] ++ encNat n ++ encNat t ++ body := by
   have hdpos : 0 < (d:ℚ) := hδ.trans_le hd
   have dn : 1 ≤ d := by exact_mod_cast hdpos
-  have nb : n ≤ body.length := (show n ≤ d*n from
+  have nb : n ≤ body.length := Nat.le_trans (show n ≤ d*n from
     calc n = 1*n := by simp
-         _ ≤ d*n := Nat.mul_le_mul_right n dn).trans hbody
-  have enc (x : ℕ) : encNat x = frame (Nat.bits x) := rfl
-  simp only [enc, preprocess, List.append_assoc, unframe_frame, ticks_eq, value_bits,
-    Nat.min_eq_right nb, rat_target δ hδ n]
+         _ ≤ d*n := Nat.mul_le_mul_right n dn) hbody
+  simpa only [rat_target δ hδ n] using preprocess_counts δ.num.natAbs δ.den d n body nb
 
 end DensityHeader
 
@@ -462,17 +467,24 @@ theorem Runs.simulate {p q : ℕ} {hq : 0<q} {n ph r s dest rm sm}
 
 private theorem config_ext {m : FinTM2} {a b : m.Cfg} (labels : a.l = b.l)
     (states : a.var = b.var) (tapes : a.stk = b.stk) : a=b := by
-  cases a; cases b; simp_all
+  cases a with | mk al av ast =>
+    cases b with | mk bl bv bst =>
+      cases labels
+      cases states
+      cases tapes
+      rfl
 
 theorem init_config (p : ℕ) {q : ℕ} (hq : 0<q) (xs : List Bool) :
     initList (machine p hq) xs = config p hq (some .first) ⟨0,hq⟩ {input := xs} := by
-  apply config_ext rfl rfl
+  refine config_ext (a := initList (machine p hq) xs)
+    (b := config p hq (some .first) ⟨0,hq⟩ {input := xs}) rfl rfl ?_
   funext k
   cases k <;> rfl
 
 theorem halt_config (p : ℕ) {q : ℕ} (hq : 0<q) (r : Fin q) (xs : List Bool) :
     haltList (machine p hq) xs = config p hq none r {out := xs} := by
-  apply config_ext rfl rfl
+  refine config_ext (a := haltList (machine p hq) xs)
+    (b := config p hq none r {out := xs}) rfl rfl ?_
   funext k
   cases k <;> rfl
 
@@ -490,11 +502,16 @@ theorem polytime_of_runs (p : ℕ) {q : ℕ} (hq : 0 < q) (f : List Bool → Lis
   let r := rr.choose
   have hr := rr.choose_spec.simulate
   change TM2OutputsInTime (machine p hq) (xs.map id) (some ((f xs).map id)) (P.eval xs.length)
-  rw [List.map_id, List.map_id]
-  refine ⟨⟨n, ?_⟩, hn⟩
-  change simulate (machine p hq) n (initList (machine p hq) xs) (haltList (machine p hq) (f xs))
-  rw [init_config,halt_config p hq r]
-  exact hr
+  have transport (u v : List Bool) (hu : u = xs) (hv : v = f xs) :
+      TM2OutputsInTime (machine p hq) u (some v) (P.eval xs.length) := by
+    subst u
+    subst v
+    refine ⟨⟨n, ?_⟩, hn⟩
+    change simulate (machine p hq) n (initList (machine p hq) xs) (haltList (machine p hq) (f xs))
+    rw [init_config,halt_config p hq r]
+    exact hr
+  exact transport (xs.map (id : Bool → Bool)) ((f xs).map (id : Bool → Bool))
+    (List.map_id _) (List.map_id _)
 
 end DensityHeader
 
@@ -648,7 +665,7 @@ private theorem restore_ticks (p i : ℕ) {q : ℕ} (hq : 0<q) (s : Stacks)
     have add : ((p*i)%q+p)/q + p*i/q = p*(i+1)/q :=
       (Nat.add_comm _ _).trans (carry_step p q i hq)
     simp [step,program,Micro.eval,Micro.marks_eval,Stacks.set,Stacks.get,counterStacks,
-      remainderAt, ← List.replicate_add,rem,add]
+      remainderAt,rem,add]
   | succ z ih =>
     rw [ones_succ]
     exact Runs.next (by rfl) (ih (true::ds))
@@ -666,11 +683,11 @@ private theorem borrow_ticks (p i : ℕ) {q : ℕ} (hq : 0<q) (s : Stacks)
   | nil =>
     have hs : step p hq (.borrow,remainderAt p i hq,counterStacks p q i s [] f z) =
         (some .halvingStart,remainderAt p i hq,counterStacks p q i s [] f z) := rfl
-    exact ⟨1,by simp,by simpa using Runs.next hs Runs.zero⟩
+    exact ⟨1,by simp,by simpa [decWord] using Runs.next hs Runs.zero⟩
   | cons b ds ih =>
     cases b with
     | true =>
-      refine ⟨z+1+1,by simp; omega,?_⟩
+      refine ⟨z+1+1,by simp,?_⟩
       exact Runs.next (by rfl) (restore_ticks p i hq s (false::ds) f z)
     | false =>
       obtain ⟨k,hk,tail⟩ := ih (z+1)
@@ -869,6 +886,7 @@ private theorem copyBudgetOut (p : ℕ) {q : ℕ} (hq : 0 < q) (r : Fin q) (s : 
         (some .budgetOut, r, {s with unary := List.replicate t true, out := true :: os}) := rfl
     have push : List.replicate (t + 1) true ++ os = List.replicate t true ++ true :: os := by
       rw [List.replicate_add, List.append_assoc]
+      rfl
     rw [push]
     exact Runs.next e (ih (true :: os))
 
@@ -879,7 +897,17 @@ private theorem clearAction (p : ℕ) {q : ℕ} (hq : 0 < q) (r : Fin q) (f z d 
     step p hq (.clear, r, clearState f z d os) =
       ((if f.isEmpty && z.isEmpty && d.isEmpty then none else some .clear),
         r, clearState f.tail z.tail d.tail os) := by
-  cases f <;> cases z <;> cases d <;> (repeat' cases ‹Bool›) <;> rfl
+  have view (xs : List Bool) :
+      xs = [] ∨ (∃ tail, xs = false :: tail) ∨ ∃ tail, xs = true :: tail := by
+    cases xs with
+    | nil => exact Or.inl rfl
+    | cons b tail =>
+      cases b with
+      | false => exact Or.inr (Or.inl ⟨tail, rfl⟩)
+      | true => exact Or.inr (Or.inr ⟨tail, rfl⟩)
+  rcases view f with rfl | ⟨fs, rfl⟩ | ⟨fs, rfl⟩ <;>
+    rcases view z with rfl | ⟨zs, rfl⟩ | ⟨zs, rfl⟩ <;>
+    rcases view d with rfl | ⟨ds, rfl⟩ | ⟨ds, rfl⟩ <;> rfl
 
 private theorem clearOutput (p : ℕ) {q : ℕ} (hq : 0 < q) (r : Fin q) (os : List Bool)
     (n : ℕ) : ∀ f z d : List Bool, f.length + z.length + d.length = n →
@@ -905,11 +933,21 @@ theorem output_run (p : ℕ) {q : ℕ} (hq : 0 < q) (r : Fin q)
     (nBits tBits body f z d : List Bool) (t : ℕ) :
     ∃ k ≤ body.length + tBits.length + nBits.length + t + f.length + z.length + d.length + 5,
       Runs p hq k .bodyOut r
-        {nRev := nBits.reverse, tRev := tBits.reverse, bodyRev := body.reverse,
-         unary := List.replicate t true, fuel := f, zeros := z, digits := d}
+        { nRev := nBits.reverse
+          tRev := tBits.reverse
+          bodyRev := body.reverse
+          unary := List.replicate t true
+          fuel := f
+          zeros := z
+          digits := d }
         none r {out := List.replicate t true ++ [false] ++ frame nBits ++ frame tBits ++ body} := by
-  let s : Stacks := {nRev := nBits.reverse, tRev := tBits.reverse,
-    unary := List.replicate t true, fuel := f, zeros := z, digits := d}
+  let s : Stacks :=
+    { nRev := nBits.reverse
+      tRev := tBits.reverse
+      unary := List.replicate t true
+      fuel := f
+      zeros := z
+      digits := d }
   let s₁ : Stacks := {s with bodyRev := [], out := false :: false :: body}
   let s₂ : Stacks := {s₁ with tRev := [], out := false :: false :: (frame tBits ++ body)}
   let s₃ : Stacks := {s₂ with nRev := [], out := false :: (frame nBits ++ frame tBits ++ body)}
@@ -940,7 +978,7 @@ private theorem unframe_size : ∀ xs : List Bool,
     (unframe xs).1.length + (unframe xs).2.length ≤ xs.length
   | [] => by decide
   | [b] => by cases b <;> decide
-  | false :: _ :: xs => by simp [unframe]
+  | false :: _ :: xs => by simp [unframe]; omega
   | true :: b :: xs => by
     have ih := unframe_size xs
     simp only [unframe,List.length_cons]
@@ -950,18 +988,15 @@ private theorem bitLength (n : ℕ) : n.bits.length ≤ n := by
   induction n using Nat.strong_induction_on with
   | h n ih =>
     by_cases hn : n=0
-    · subst n; decide
+    · subst n; rw [Nat.zero_bits]; decide
     · have half := Nat.div_lt_self (by omega : 0<n) (by decide : 1<2)
       have h := ih (n/2) half
       rw [bits_halve hn,List.length_cons]
       omega
 
-open Polynomial in
-theorem preprocess_polytime (p : ℕ) {q : ℕ} (hq : 0<q) :
-    Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) id (preprocess p q)) := by
-  let P : Polynomial ℕ := C (32*(p+1)) * (X+1)^2
-  apply polytime_of_runs p hq (preprocess p q) P
-  intro xs
+private theorem bounded_trace (p : ℕ) {q : ℕ} (hq : 0<q) (xs : List Bool) :
+    ∃ n ≤ 32*(p+1)*(xs.length+1)^2, ∃ r : Fin q,
+      Runs p hq n .first ⟨0,hq⟩ {input := xs} none r {out := preprocess p q xs} := by
   let ds := (unframe xs).1
   let suffix := (unframe xs).2
   let body := (unframe suffix).2
@@ -971,10 +1006,15 @@ theorem preprocess_polytime (p : ℕ) {q : ℕ} (hq : 0<q) :
   let saved : Stacks := {nRev := ds.reverse,bodyRev := body.reverse}
   obtain ⟨a,ha,read⟩ := parse_to_tick p hq r₀ xs
   obtain ⟨b,hb,rd,f,z,hrd,hf,hz,count⟩ := counting_run p 0 hq saved ds body.length
-  have rzero : remainderAt p 0 hq = r₀ := by ext; simp [r₀,remainderAt]
+  have rzero : remainderAt p 0 hq = r₀ := by apply Fin.ext; simp [r₀,remainderAt]
   simp only [counterStacks,Nat.zero_add,Nat.mul_zero,Nat.zero_div,List.replicate_zero,rzero] at count
-  let later : Stacks := {nRev:=ds.reverse,bodyRev:=body.reverse,digits:=rd,
-    fuel:=List.replicate f true,zeros:=List.replicate z true,unary:=List.replicate t true}
+  let later : Stacks := {
+    nRev := ds.reverse
+    bodyRev := body.reverse
+    digits := rd
+    fuel := List.replicate f true
+    zeros := List.replicate z true
+    unary := List.replicate t true }
   obtain ⟨c,hc,half⟩ := halving_run p hq r later t
   simp only [later,List.append_nil] at half
   obtain ⟨d,hd,write⟩ := output_run p hq r ds (Nat.bits t) body
@@ -989,14 +1029,33 @@ theorem preprocess_polytime (p : ℕ) {q : ℕ} (hq : 0<q) :
     have bl : body.length ≤ xs.length := by omega
     have dl : ds.length ≤ xs.length := by omega
     have boundb : b ≤ (xs.length+1)*(2*xs.length+4) :=
-      hb.trans (Nat.mul_le_mul (by omega) (by omega))
-    have ticksBound : ticks body.length ds ≤ xs.length := by rw [ticks_eq]; exact (min_le_left _ _).trans bl
+      Nat.le_trans hb (Nat.mul_le_mul (by omega) (by omega))
+    have ticksBound : ticks body.length ds ≤ xs.length := by rw [ticks_eq]; exact Nat.le_trans (Nat.min_le_left _ _) bl
     have ts : t ≤ p*xs.length :=
-      (Nat.div_le_self _ _).trans (Nat.mul_le_mul_left p ticksBound)
+      Nat.le_trans (Nat.div_le_self _ _) (Nat.mul_le_mul_left p ticksBound)
     have ht := bitLength t
-    simp [P]
-    nlinarith [Nat.zero_le (p*xs.length^2)]
+    let S := (xs.length+1)^2
+    have Sdef : S = (xs.length+1)*(xs.length+1) := by simp [S,Nat.pow_succ]
+    have large : xs.length+1 ≤ S := by
+      rw [Sdef]
+      simpa only [Nat.mul_one] using Nat.mul_le_mul_left (xs.length+1) (show 1 ≤ xs.length+1 by omega)
+    have bigb : b ≤ 4*S := by
+      rw [Sdef, Nat.mul_left_comm 4]
+      exact Nat.le_trans boundb (Nat.mul_le_mul_left _ (by omega))
+    have pt : t ≤ p*S := Nat.le_trans ts (Nat.mul_le_mul_left p (by omega))
+    have total : a+b+c+d ≤ 8*(p*S)+32*S := by omega
+    apply Nat.le_trans total
+    change 8*(p*S)+32*S ≤ 32*(p+1)*S
+    rw [Nat.mul_add,Nat.mul_one,Nat.add_mul,Nat.mul_assoc]
+    omega
   · simpa only [preprocess] using seq
+
+open Polynomial in
+theorem preprocess_polytime (p : ℕ) {q : ℕ} (hq : 0<q) :
+    Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool → List Bool) id (preprocess p q)) := by
+  apply polytime_of_runs p hq (preprocess p q) (C (32*(p+1)) * (X+1)^2)
+  intro xs
+  simpa using bounded_trace p hq xs
 
 end DensityHeader
 
