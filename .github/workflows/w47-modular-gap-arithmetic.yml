@@ -1,0 +1,69 @@
+name: W47 verify Fibonacci modular-gap arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-modular-gap-arithmetic.yml
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapArithmetic.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/modular-even-gap.mjs
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps
+      - name: Replay both exact periodic certificates
+        working-directory: evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps
+        run: |
+          set -euo pipefail
+          for script in modular-even-gap modular-shift-gap; do
+            node "$script.mjs" > "$RUNNER_TEMP/$script-results.json"
+            diff -u "$script-results.json" "$RUNNER_TEMP/$script-results.json"
+          done
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify stock Lean, Mathlib, the endpoint formulas and the modular rank lemmas
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps"
+          lake env lean --version
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD
+          git hash-object "$d/ModularGapArithmetic.lean"
+          echo 'lake env lean -j1 -DautoImplicit=false --root="$d" -o "$RUNNER_TEMP/ModularGapArithmetic.olean" "$d/ModularGapArithmetic.lean"'
+          lake env lean -j1 -DautoImplicit=false --root="$d" -o "$RUNNER_TEMP/ModularGapArithmetic.olean" "$d/ModularGapArithmetic.lean" 2>&1 | tee "$RUNNER_TEMP/modular-gap-arithmetic.log"
+          test -s "$RUNNER_TEMP/ModularGapArithmetic.olean"
+          python - "$RUNNER_TEMP/modular-gap-arithmetic.log" <<'PY'
+          import re,sys
+          from pathlib import Path
+          log=Path(sys.argv[1]).read_text()
+          assert not re.search(r"\b(?:error|warning)(?:\([^)]*\))?:|sorryAx",log),log
+          for name in ("common_lower","exact_width","positive_width","prime_index_dvd_of_common_zero","double_prime_index_dvd_of_common_zero","cassini_along_six","three_next","distinct_six_states"):
+              assert "A154258.ModularGap.Arithmetic."+name in log,name
+          for axioms in re.findall(r"depends on axioms: \[([^\]]*)\]",log):
+              assert set(axioms.split(", ")) <= {"propext","Classical.choice","Quot.sound"}
+          PY
+          echo 'Lean exit status 0'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: modular-gap-arithmetic-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/modular-gap-arithmetic.log
+            ${{ runner.temp }}/modular-*-gap-results.json
