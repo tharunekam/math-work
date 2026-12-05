@@ -1,0 +1,367 @@
+{
+  "central_base": "336c2fcd24f3eaede7aba6ef273c1e0bdbbad866",
+  "pinned_central_repairs": "9b99ab23f1220ceed67eb87d1acbee655ee5c92d",
+  "upstream_repository": "lefttosolve2/open-math-agents",
+  "canonical_commit": "c65b9385b8be7e1ca05afadda6b70613c6066057",
+  "canonical_proof_inputs": [
+    {
+      "path": "proofs/erdos-132.R1.H1.R1.H1.lean",
+      "git_blob": "99247001612d66bd9b5ffd66090f1f4e8cea38e8",
+      "adaptation": "OMA.solution renamed to OMA.canonicalAltman; added axiom report"
+    },
+    {
+      "path": "proofs/erdos-132.R1.H1.R1.H3.lean",
+      "git_blob": "f8098743077b7d29be36e7c1849d5346c70a351a",
+      "adaptation": "OMA.solution renamed to OMA.canonicalRigidity; added axiom report"
+    }
+  ],
+  "source_commit": "c8e2fc5710554d2fc514d624274d6b4518539ddf",
+  "theorem": "Erdos132.CentralSaturation.near_convex_two_rare",
+  "checker_commit": "1de701b00e3accdd9fa13145e4d2c14e1b16e400",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "2026-12-05T20:59:45.3729983Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "run": 47556794075,
+  "job": 145788793064,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47556794075/job/145788793064",
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "AntipodalHull",
+      "source_sha256": "f99522064f9f6cb12cee220b766d25e636566394ccdcb3074f54bb6dac17c301",
+      "command": "lean -o AntipodalHull.olean AntipodalHull.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:00:53.2845798Z ##[group]AntipodalHull",
+        "2026-12-05T21:00:53.2854164Z f99522064f9f6cb12cee220b766d25e636566394ccdcb3074f54bb6dac17c301  AntipodalHull.lean",
+        "2026-12-05T21:00:53.2855456Z + lean -o AntipodalHull.olean AntipodalHull.lean",
+        "2026-12-05T21:00:54.2292185Z 'Erdos132.AntipodalHull.hull_pair_covered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:54.2325823Z 'Erdos132.AntipodalHull.endpoint_in_old_hull' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:54.2896660Z Lean exit 0",
+        "2026-12-05T21:00:54.3032431Z Axiom audit passed for AntipodalHull.lean",
+        "2026-12-05T21:00:54.3058462Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalVertex",
+      "source_sha256": "59ae94e5a7baacc24065cdc60fbb25110844a38675fdeb016deda5cd9364e6b0",
+      "command": "lean -o AntipodalVertex.olean AntipodalVertex.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:00:54.3069178Z ##[group]AntipodalVertex",
+        "2026-12-05T21:00:54.3077323Z 59ae94e5a7baacc24065cdc60fbb25110844a38675fdeb016deda5cd9364e6b0  AntipodalVertex.lean",
+        "2026-12-05T21:00:54.3078309Z + lean -o AntipodalVertex.olean AntipodalVertex.lean",
+        "2026-12-05T21:00:55.3252099Z 'Erdos132.AntipodalHull.center_away' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:55.3252720Z 'Erdos132.AntipodalHull.recover_erased_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:55.3831526Z Lean exit 0",
+        "2026-12-05T21:00:55.3965743Z Axiom audit passed for AntipodalVertex.lean",
+        "2026-12-05T21:00:55.3991818Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalDeletion",
+      "source_sha256": "406c27b82c3a0148343e21b8b885c6c58255671c0949a46045d11b48f94c0369",
+      "command": "lean -o AntipodalDeletion.olean AntipodalDeletion.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:00:55.4003360Z ##[group]AntipodalDeletion",
+        "2026-12-05T21:00:55.4011280Z 406c27b82c3a0148343e21b8b885c6c58255671c0949a46045d11b48f94c0369  AntipodalDeletion.lean",
+        "2026-12-05T21:00:55.4012261Z + lean -o AntipodalDeletion.olean AntipodalDeletion.lean",
+        "2026-12-05T21:00:56.3512512Z 'Erdos132.AntipodalHull.center_outside' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:56.3513070Z 'Erdos132.AntipodalHull.erase_center_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:56.4110223Z Lean exit 0",
+        "2026-12-05T21:00:56.4243842Z Axiom audit passed for AntipodalDeletion.lean",
+        "2026-12-05T21:00:56.4269487Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "PlanarGram",
+      "source_sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+      "command": "lean -o PlanarGram.olean PlanarGram.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:00:56.4279969Z ##[group]PlanarGram",
+        "2026-12-05T21:00:56.4287655Z 9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9  PlanarGram.lean",
+        "2026-12-05T21:00:56.4288394Z + lean -o PlanarGram.olean PlanarGram.lean",
+        "2026-12-05T21:00:58.1162474Z 'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:58.1163468Z 'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:58.1163980Z 'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:00:58.1683656Z Lean exit 0",
+        "2026-12-05T21:00:58.1816000Z Axiom audit passed for PlanarGram.lean",
+        "2026-12-05T21:00:58.1842026Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CollinearRare",
+      "source_sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+      "command": "lean -o CollinearRare.olean CollinearRare.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:00:58.1852947Z ##[group]CollinearRare",
+        "2026-12-05T21:00:58.1860897Z 94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971  CollinearRare.lean",
+        "2026-12-05T21:00:58.1861644Z + lean -o CollinearRare.olean CollinearRare.lean",
+        "2026-12-05T21:01:00.9016351Z 'Erdos132.CollinearRare.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:00.9017446Z 'Erdos132.CollinearRare.ordered_edges_le_twice_pred' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:00.9018521Z 'Erdos132.CollinearRare.multiplicity_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:00.9019080Z 'Erdos132.CollinearRare.rare_eq_realized' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:00.9019570Z 'Erdos132.CollinearRare.pred_card_le_rare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:01.0705818Z Lean exit 0",
+        "2026-12-05T21:01:01.0837319Z Axiom audit passed for CollinearRare.lean",
+        "2026-12-05T21:01:01.0863376Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "FrequencyBudget",
+      "source_sha256": "18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b",
+      "command": "lean -o FrequencyBudget.olean FrequencyBudget.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:01.0875743Z ##[group]FrequencyBudget",
+        "2026-12-05T21:01:01.0882198Z 18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b  FrequencyBudget.lean",
+        "2026-12-05T21:01:01.0883204Z + lean -o FrequencyBudget.olean FrequencyBudget.lean",
+        "2026-12-05T21:01:03.6300611Z 'Erdos132.FrequencyBudget.frequent_budget' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:03.6301211Z 'Erdos132.FrequencyBudget.distinct_lt_rare_add_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:03.7986862Z Lean exit 0",
+        "2026-12-05T21:01:03.8118197Z Axiom audit passed for FrequencyBudget.lean",
+        "2026-12-05T21:01:03.8143894Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "SaturatedEven",
+      "source_sha256": "19df4839383b1c6595dde8e2f52fcdf660248655ebdaaa977b94c81d8b09b359",
+      "command": "lean -o SaturatedEven.olean SaturatedEven.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:03.8154780Z ##[group]SaturatedEven",
+        "2026-12-05T21:01:03.8166237Z 19df4839383b1c6595dde8e2f52fcdf660248655ebdaaa977b94c81d8b09b359  SaturatedEven.lean",
+        "2026-12-05T21:01:03.8167332Z + lean -o SaturatedEven.olean SaturatedEven.lean",
+        "2026-12-05T21:01:06.6123063Z 'Erdos132.FrequencyBudget.saturated_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:06.6123694Z 'Erdos132.FrequencyBudget.even_saturated_counts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:06.7811296Z Lean exit 0",
+        "2026-12-05T21:01:06.7942017Z Axiom audit passed for SaturatedEven.lean",
+        "2026-12-05T21:01:06.7968160Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalRadii",
+      "source_sha256": "cfb8fe4d223f6cb8323c59e6c0774d9f3f3b3f849c6c5e01340a438d6425e6eb",
+      "command": "lean -o AntipodalRadii.olean AntipodalRadii.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:06.7979681Z ##[group]AntipodalRadii",
+        "2026-12-05T21:01:06.7990002Z cfb8fe4d223f6cb8323c59e6c0774d9f3f3b3f849c6c5e01340a438d6425e6eb  AntipodalRadii.lean",
+        "2026-12-05T21:01:06.7991078Z + lean -o AntipodalRadii.olean AntipodalRadii.lean",
+        "2026-12-05T21:01:07.8936231Z 'Erdos132.AntipodalRadii.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:07.9393984Z Lean exit 0",
+        "2026-12-05T21:01:07.9524729Z Axiom audit passed for AntipodalRadii.lean",
+        "2026-12-05T21:01:07.9550463Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "AntipodalGeometry",
+      "source_sha256": "2212fb989c76a833f9d729c934424fb4f283ee0592febc571c36fad77eb4376d",
+      "command": "lean -o AntipodalGeometry.olean AntipodalGeometry.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:07.9561501Z ##[group]AntipodalGeometry",
+        "2026-12-05T21:01:07.9569328Z 2212fb989c76a833f9d729c934424fb4f283ee0592febc571c36fad77eb4376d  AntipodalGeometry.lean",
+        "2026-12-05T21:01:07.9570270Z + lean -o AntipodalGeometry.olean AntipodalGeometry.lean",
+        "2026-12-05T21:01:09.2288181Z 'Erdos132.AntipodalGeometry.spectrum_descends' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:09.2293693Z 'Erdos132.AntipodalGeometry.card_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:09.2965724Z Lean exit 0",
+        "2026-12-05T21:01:09.3101613Z Axiom audit passed for AntipodalGeometry.lean",
+        "2026-12-05T21:01:09.3126863Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CentralAntipodalParity",
+      "source_sha256": "710038d4331f72e35c1abd58a771fc475fc0ebdea292fcf23eafdb56f9e07d83",
+      "command": "lean -o CentralAntipodalParity.olean CentralAntipodalParity.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:09.3137371Z ##[group]CentralAntipodalParity",
+        "2026-12-05T21:01:09.3145466Z 710038d4331f72e35c1abd58a771fc475fc0ebdea292fcf23eafdb56f9e07d83  CentralAntipodalParity.lean",
+        "2026-12-05T21:01:09.3146221Z + lean -o CentralAntipodalParity.olean CentralAntipodalParity.lean",
+        "2026-12-05T21:01:12.0458753Z 'Erdos132.CentralParity.even_card_without_origin' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:12.2208373Z 'Erdos132.CentralParity.antipodal_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:12.2208763Z Lean exit 0",
+        "2026-12-05T21:01:12.2337837Z Axiom audit passed for CentralAntipodalParity.lean",
+        "2026-12-05T21:01:12.2363401Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CentralSaturation",
+      "source_sha256": "cbfe4b8c5243ce7a4334d10ac6dd0f5e96ad9c1c1b3e386563bf08e80069b9de",
+      "command": "lean -o CentralSaturation.olean CentralSaturation.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:12.2373754Z ##[group]CentralSaturation",
+        "2026-12-05T21:01:12.2381186Z cbfe4b8c5243ce7a4334d10ac6dd0f5e96ad9c1c1b3e386563bf08e80069b9de  CentralSaturation.lean",
+        "2026-12-05T21:01:12.2381938Z + lean -o CentralSaturation.olean CentralSaturation.lean",
+        "2026-12-05T21:01:14.7796618Z 'Erdos132.CentralSaturation.two_rare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:14.9507418Z Lean exit 0",
+        "2026-12-05T21:01:14.9639115Z Axiom audit passed for CentralSaturation.lean",
+        "2026-12-05T21:01:14.9665548Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "RareIsometry",
+      "source_sha256": "ac6e85e77e706c173805dce15029598a45f925c7307c08ee8b2839a8182ded45",
+      "command": "lean -o RareIsometry.olean RareIsometry.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:14.9676219Z ##[group]RareIsometry",
+        "2026-12-05T21:01:14.9683365Z ac6e85e77e706c173805dce15029598a45f925c7307c08ee8b2839a8182ded45  RareIsometry.lean",
+        "2026-12-05T21:01:14.9684094Z + lean -o RareIsometry.olean RareIsometry.lean",
+        "2026-12-05T21:01:17.4462038Z 'Erdos132.RareIsometry.pairMultiplicity_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:17.4462643Z 'Erdos132.RareIsometry.rareDistances_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:17.6150688Z Lean exit 0",
+        "2026-12-05T21:01:17.6282986Z Axiom audit passed for RareIsometry.lean",
+        "2026-12-05T21:01:17.6312026Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CentralAbout",
+      "source_sha256": "69cbd563766c5cde9dd848a3e50fa0e7c71ba4328e7c108dcbed72dbc54f07c0",
+      "command": "lean -o CentralAbout.olean CentralAbout.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:17.6322722Z ##[group]CentralAbout",
+        "2026-12-05T21:01:17.6330019Z 69cbd563766c5cde9dd848a3e50fa0e7c71ba4328e7c108dcbed72dbc54f07c0  CentralAbout.lean",
+        "2026-12-05T21:01:17.6330613Z + lean -o CentralAbout.olean CentralAbout.lean",
+        "2026-12-05T21:01:20.1211653Z 'Erdos132.CentralSaturation.realized_map' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:20.1212232Z 'Erdos132.CentralSaturation.two_rare_about' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:20.2895410Z Lean exit 0",
+        "2026-12-05T21:01:20.3049621Z Axiom audit passed for CentralAbout.lean",
+        "2026-12-05T21:01:20.3077035Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "OddConvexErase",
+      "source_sha256": "3190ea18b3b85459b4f32d64bcce311aad8e188cea18c1ae88d1046cadfdc361",
+      "command": "lean -o OddConvexErase.olean OddConvexErase.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:28.1968525Z ##[group]OddConvexErase",
+        "2026-12-05T21:01:28.1977957Z 3190ea18b3b85459b4f32d64bcce311aad8e188cea18c1ae88d1046cadfdc361  OddConvexErase.lean",
+        "2026-12-05T21:01:28.1978346Z + lean -o OddConvexErase.olean OddConvexErase.lean",
+        "2026-12-05T21:01:30.8007125Z 'Erdos132.CentralSaturation.odd_of_convex_erase' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:30.9697815Z Lean exit 0",
+        "2026-12-05T21:01:30.9849840Z Axiom audit passed for OddConvexErase.lean",
+        "2026-12-05T21:01:30.9876705Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "OddCentralConvex",
+      "source_sha256": "e3efa5bcfb6ec079d180540d21c2ed444cb483bce1a06803f6452b2e97f9fd63",
+      "command": "lean -o OddCentralConvex.olean OddCentralConvex.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:30.9887277Z ##[group]OddCentralConvex",
+        "2026-12-05T21:01:30.9894904Z e3efa5bcfb6ec079d180540d21c2ed444cb483bce1a06803f6452b2e97f9fd63  OddCentralConvex.lean",
+        "2026-12-05T21:01:30.9896100Z + lean -o OddCentralConvex.olean OddCentralConvex.lean",
+        "2026-12-05T21:01:33.4869489Z 'Erdos132.CentralSaturation.near_convex_odd_of_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:33.6540527Z Lean exit 0",
+        "2026-12-05T21:01:33.6672891Z Axiom audit passed for OddCentralConvex.lean",
+        "2026-12-05T21:01:33.6699441Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CanonicalAltman",
+      "source_sha256": "bbe6db5cf469d2207fae5d75b7778209846f095795fdc70cef06ffbf8bea0ea6",
+      "command": "lean -o CanonicalAltman.olean CanonicalAltman.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:33.6920295Z ##[group]CanonicalAltman",
+        "2026-12-05T21:01:33.6926823Z bbe6db5cf469d2207fae5d75b7778209846f095795fdc70cef06ffbf8bea0ea6  CanonicalAltman.lean",
+        "2026-12-05T21:01:33.6927751Z + lean -o CanonicalAltman.olean CanonicalAltman.lean",
+        "2026-12-05T21:01:44.1327930Z 'OMA.canonicalAltman' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:01:44.3090661Z Lean exit 0",
+        "2026-12-05T21:01:44.3233933Z Axiom audit passed for CanonicalAltman.lean",
+        "2026-12-05T21:01:44.3261719Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CanonicalRigidity",
+      "source_sha256": "902fab364c305c4430f40c89df599f3984b59793a08199217433b045cbe2f8c2",
+      "command": "lean -o CanonicalRigidity.olean CanonicalRigidity.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:01:44.3261978Z ##[group]CanonicalRigidity",
+        "2026-12-05T21:01:44.3274468Z 902fab364c305c4430f40c89df599f3984b59793a08199217433b045cbe2f8c2  CanonicalRigidity.lean",
+        "2026-12-05T21:01:44.3275196Z + lean -o CanonicalRigidity.olean CanonicalRigidity.lean",
+        "2026-12-05T21:02:24.5710992Z 'OMA.canonicalRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:24.5766336Z Lean exit 0",
+        "2026-12-05T21:02:24.6068748Z Axiom audit passed for CanonicalRigidity.lean",
+        "2026-12-05T21:02:24.6096473Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "OddCentralTwoOutside",
+      "source_sha256": "934ca106c2529133a74fdd903b3f8f6d96051e8b8b5b9a86d22b8e5818a92dd6",
+      "command": "lean -o OddCentralTwoOutside.olean OddCentralTwoOutside.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:02:24.6112657Z ##[group]OddCentralTwoOutside",
+        "2026-12-05T21:02:24.6121135Z 934ca106c2529133a74fdd903b3f8f6d96051e8b8b5b9a86d22b8e5818a92dd6  OddCentralTwoOutside.lean",
+        "2026-12-05T21:02:24.6122098Z + lean -o OddCentralTwoOutside.olean OddCentralTwoOutside.lean",
+        "2026-12-05T21:02:27.0942640Z 'Erdos132.CentralSaturation.near_convex_odd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:27.2680660Z Lean exit 0",
+        "2026-12-05T21:02:27.2818714Z Axiom audit passed for OddCentralTwoOutside.lean",
+        "2026-12-05T21:02:27.2846779Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "TwoOutside",
+      "source_sha256": "3c7f982bfe8dcfac6c9e4e37654e39360c81cc8ac48bb8f01a9d3d82bdb19d19",
+      "command": "lean -o TwoOutside.olean TwoOutside.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:02:27.2859340Z ##[group]TwoOutside",
+        "2026-12-05T21:02:27.2867101Z 3c7f982bfe8dcfac6c9e4e37654e39360c81cc8ac48bb8f01a9d3d82bdb19d19  TwoOutside.lean",
+        "2026-12-05T21:02:27.2867836Z + lean -o TwoOutside.olean TwoOutside.lean",
+        "2026-12-05T21:02:29.9697280Z 'Erdos132.TwoOutside.spectrum_gain' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:29.9697865Z 'Erdos132.TwoOutside.near_convex_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:29.9698362Z 'Erdos132.TwoOutside.endpoint_in_core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:29.9753234Z Lean exit 0",
+        "2026-12-05T21:02:29.9891099Z Axiom audit passed for TwoOutside.lean",
+        "2026-12-05T21:02:29.9917784Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CentralTwoOutside",
+      "source_sha256": "3ee8ebb9c17eb4d20e2978a5508acf637346c35530522bf605a5539c0a36cbe7",
+      "command": "lean -o CentralTwoOutside.olean CentralTwoOutside.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:02:29.9929714Z ##[group]CentralTwoOutside",
+        "2026-12-05T21:02:29.9937343Z 3ee8ebb9c17eb4d20e2978a5508acf637346c35530522bf605a5539c0a36cbe7  CentralTwoOutside.lean",
+        "2026-12-05T21:02:29.9938230Z + lean -o CentralTwoOutside.olean CentralTwoOutside.lean",
+        "2026-12-05T21:02:32.5043490Z 'Erdos132.CentralSaturation.two_outside_convex' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:32.5044075Z 'Erdos132.CentralSaturation.near_convex_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:32.6776970Z Lean exit 0",
+        "2026-12-05T21:02:32.6911675Z Axiom audit passed for CentralTwoOutside.lean",
+        "2026-12-05T21:02:32.6940883Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "CentralNearConvex",
+      "source_sha256": "78e9ca8e65a6faec671ffb1b73b8380a928f8543309f428165873cdaa0daba16",
+      "command": "lean -o CentralNearConvex.olean CentralNearConvex.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T21:02:32.6951900Z ##[group]CentralNearConvex",
+        "2026-12-05T21:02:32.6961253Z 78e9ca8e65a6faec671ffb1b73b8380a928f8543309f428165873cdaa0daba16  CentralNearConvex.lean",
+        "2026-12-05T21:02:32.6961933Z + lean -o CentralNearConvex.olean CentralNearConvex.lean",
+        "2026-12-05T21:02:35.1377106Z 'Erdos132.CentralSaturation.near_convex_two_rare' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T21:02:35.3063929Z Lean exit 0",
+        "2026-12-05T21:02:35.3198113Z Axiom audit passed for CentralNearConvex.lean",
+        "2026-12-05T21:02:35.3224163Z ##[endgroup]"
+      ]
+    }
+  ]
+}
