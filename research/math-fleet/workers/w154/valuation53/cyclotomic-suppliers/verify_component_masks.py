@@ -3,6 +3,7 @@ from bisect import bisect_left, bisect_right
 from fractions import Fraction
 from math import prod
 import json
+import sys
 
 from verify_cyclotomic_suppliers import CENTRES, COMMON, EXTRAS, groups
 from verify_joint_costs import GRID, LIMIT, SCALE, TAIL, powers
@@ -34,9 +35,10 @@ class Mantissas:
         self.keys = [lo for lo, _, _ in self.rows]
         self.width = max(hi-lo for lo, hi, _ in self.rows)
 
-    def window(self, center, room, even_repeat, mint):
+    def window(self, center, room, kind, mint):
+        even_repeat = kind == 4
         lower = center if even_repeat else center / TAIL
-        ratio = center * TAIL
+        ratio = center if kind == 5 else center * TAIL
         upper = ratio * room
         points = []
         assert Fraction(1, 4) < lower <= upper < 4
@@ -64,18 +66,19 @@ class Mantissas:
         return frontier(points)
 
 
-def options(mantissas, components, room):
+def options(mantissas, components, room, powers_only):
     result = []
     for mask in range(1 << len(components)):
         primes = [p for bit, group in enumerate(components) if mask >> bit & 1 for p in group]
         weight = prod((Fraction(p+1,p) for p in primes), start=Fraction(1))
         mint = sum(valuation(p) for p in primes)
-        result.append([mantissas.window(weight*c, room, idx == 4, mint)
-                       for idx,c in enumerate([*CENTRES, Fraction(1)])])
+        centers = [*CENTRES, Fraction(1)] + ([Fraction(1)] if powers_only else [])
+        result.append([mantissas.window(weight*c, room, idx, max(1, mint) if idx == 5 else mint)
+                       for idx,c in enumerate(centers)])
     return result
 
 
-def classify(components, opts, cap, rank, three):
+def classify(components, opts, cap, rank, three, additional=4):
     used = 0
     if three:
         i = next(i for i, group in enumerate(components) if 13 in group)
@@ -106,21 +109,27 @@ def classify(components, opts, cap, rank, three):
     minima = []
     while states:
         minima.append(min(t for points in states.values() for _,t in points))
-        states = append(4)
+        states = append(additional)
     return minima
 
 
 def main():
+    powers_only = sys.argv[1:] == ['--prime-powers']
+    if sys.argv[1:] and not powers_only:
+        raise SystemExit('Accepted option: --prime-powers')
     m = Mantissas()
     refined = [EXTRAS[1]|{107773}, EXTRAS[1]|{131071}, EXTRAS[2]|{131071},
                EXTRAS[2]|{430783}, EXTRAS[2]|{524287}, EXTRAS[3]|{53887}]
     out = []
-    for i, extra in enumerate([*EXTRAS, *refined]):
+    for i, extra in enumerate(EXTRAS if powers_only else [*EXTRAS, *refined]):
         core = COMMON | extra
         comp = groups(core)
         room = 2/prod(Fraction(p+1,p) for p in core)
-        opts = options(m, comp, room)
+        opts = options(m, comp, room, powers_only)
         cap = int((room-1)*SCALE)
+        if powers_only:
+            out.append(dict(extra=sorted(extra), minima=classify(comp, opts, cap, 1, False, 5)))
+            continue
         for three in ([False, True] if i < 4 else [True]):
             rows = [classify(comp, opts, cap, r, three) for r in (2,3,4)]
             out.append(dict(extra=sorted(extra), three=three, minima=rows))

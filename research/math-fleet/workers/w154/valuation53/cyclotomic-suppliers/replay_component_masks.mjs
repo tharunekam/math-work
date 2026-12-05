@@ -1,5 +1,6 @@
 // Independent replay with normalized powers advanced one exponent at a time.
 // All mantissa and boundary comparisons use BigInt. Combined costs fit exact JS integers.
+const powersOnly = process.argv.includes('--prime-powers');
 const limit = 262144;
 const grid = 1n << 144n;
 const scale = 10n ** 12n;
@@ -39,9 +40,10 @@ function frontier(points) {
     best=g; return true;
   });
 }
-function window(center, room, even, mint) {
+function window(center, room, kind, mint) {
+  const even=kind===4;
   const min=even?center:times(center,inverse(tail));
-  const max=times(center,tail), high=times(max,room);
+  const max=kind===5?center:times(center,tail), high=times(max,room);
   if (4n*min[0]<=min[1] || high[0]>=4n*high[1]) throw Error("Shift range");
   const options=[];
   for (const shift of [fraction(1,4),fraction(1,2),fraction(1),fraction(2),fraction(4)]) {
@@ -95,11 +97,12 @@ function prepare(extra) {
         for (let z=p+1;z%53===0;z/=53) mint++;
       }
     }
-    opts.push(centers.map((c,j)=>window(times(c,weight),room,j===4,mint)));
+    const types=powersOnly?[...centers,fraction(1)]:centers;
+    opts.push(types.map((c,j)=>window(times(c,weight),room,j,j===5?Math.max(1,mint):mint)));
   }
   return {groups,cap,opts};
 }
-function solve(row,three,rank) {
+function solve(row,three,rank,additional=4) {
   const counts=three?[2**(rank-2)-1,2**(rank-2),2**(rank-2),2**(rank-2)-1]:
                        [2**(rank-1)-1,2**(rank-1),0,0];
   const idx=row.groups.findIndex(g=>g.includes(13));
@@ -127,13 +130,17 @@ function solve(row,three,rank) {
   while (states.size) {
     let best=Infinity;
     for (const frontier of states.values()) best=Math.min(best,frontier[0][0]);
-    minima.push(best); append(4);
+    minima.push(best); append(additional);
   }
   return minima;
 }
 const report=[];
-for (let i=0;i<profiles.length;i++) {
+for (let i=0;i<(powersOnly?4:profiles.length);i++) {
   const extra=profiles[i].slice().sort((a,b)=>a-b), row=prepare(extra);
+  if (powersOnly) {
+    report.push({extra,minima:solve(row,false,1,5)});
+    continue;
+  }
   for (const three of (i<4?[false,true]:[true])) {
     report.push({extra,three,minima:[2,3,4].map(r=>solve(row,three,r))});
   }
