@@ -23,6 +23,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.FOLDER }}
+      - name: Replay the minimax tables and 148-node sharpness certificate
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p spatial-results
+          python3 "$FOLDER/dense-periods/check_game.py" --verify "$FOLDER/dense-periods" | tee spatial-results/minimax.json
       - name: Install the pinned Lean release
         shell: bash
         run: |

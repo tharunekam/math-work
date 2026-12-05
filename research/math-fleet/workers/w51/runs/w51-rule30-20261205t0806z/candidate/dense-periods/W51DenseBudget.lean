@@ -1,15 +1,9 @@
-import W51DenseGate
-import W51RankClock
+import W51DenseGame
 import W51Word13Physical
 
 namespace W51.DenseGate
 
 open W51.Word13
-
-/-- Number of recorded exceptional ticks among the next n steps from A. -/
-def exceptions (bad : Nat → Bool) (A : Nat) : Nat → Nat
-  | 0 => 0
-  | n+1 => exceptions bad A n + if bad (A+n) then 1 else 0
 
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 6000000 in
@@ -30,9 +24,6 @@ private theorem telescope (r : Nat → Nat) (bad : Nat → Bool)
     cases h : bad (A+n) with
     | false => simp only [Bool.false_eq_true,if_false,Nat.add_zero]; omega
     | true => have drop := spend (A+n) h; simp only [if_true]; omega
-
-def prediction (mode : Bool) (i : Nat) : Bool :=
-  (if mode then 0x607f else 0x3f7f : Nat).testBit i
 
 /-- For any initial configuration and any admissible (even aperiodic)
 dense clock, two explicit gate responses suffice after a total budget of

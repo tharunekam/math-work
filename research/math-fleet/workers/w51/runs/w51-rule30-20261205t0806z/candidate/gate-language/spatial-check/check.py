@@ -73,7 +73,7 @@ def compile_module(name):
         'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
         'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
     print(f"{name}: {len(reports)}/{len(names)} exports, exit {check.returncode}, passed {passed}", flush=True)
-for top in ('W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity','W51DenseSchedules','W51DenseBudget'):
+for top in ('W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity','W51DenseSchedules','W51DenseBudget','W51DenseOnline','W51DenseSharp'):
     compile_module(top)
 receipt['passed'] = all(r['passed'] for r in receipt['files'].values())
 (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
