@@ -473,9 +473,10 @@ theorem count_sq {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
   have bound := CanonicalInput.sidonCount_mul_pred_le sid x
   simp only [eqn] at bound
   rcases lt_or_ge (count S x) 2 with h | h
-  · have sq := Nat.pow_le_pow_left (show count S x ≤ 1 by omega) 2
-    norm_num at sq
-    omega
+  · calc
+      count S x ^ 2 ≤ (1:ℕ)^2 := Nat.pow_le_pow_left (by omega) 2
+      _ = 1 := rfl
+      _ ≤ 4*x := by omega
   · have small : count S x ≤ 2 * (count S x-1) := by omega
     have twice := Nat.mul_le_mul_left (count S x) small
     nlinarith only [bound,twice]

@@ -127,7 +127,12 @@ jobs:
                   continue
               local = (stages / source).read_text().splitlines()
               mapping[source] = [len(lines)+1, len(lines)+len(local)]
-              lines.extend("" if x.startswith("import ") else x for x in local)
+              for line in local:
+                  if line.startswith("import "):
+                      line = ""
+                  elif line.startswith("/-!"):
+                      line = "/-" + line[3:]
+                  lines.append(line)
               lines.append("")
           Path("W96PeakSourceDiagnostics.lean").write_text("\n".join(lines)+"\n")
           (results / "combined-line-map.json").write_text(json.dumps(mapping,indent=2)+"\n")
