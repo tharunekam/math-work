@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w63-erdos7-support.yml
       - research/math-fleet/workers/w63/Erdos7Support.lean
+      - research/math-fleet/workers/w63/MixedWeightBound.lean
+      - research/math-fleet/workers/w63/DigitBox.lean
       - research/math-fleet/workers/w63/audit_support.py
 
 permissions:
@@ -12,13 +14,19 @@ permissions:
 
 jobs:
   check:
+    name: Check ${{ matrix.module }}
     if: github.repository == 'tharunekam/math-work'
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [Erdos7Support, MixedWeightBound, DigitBox]
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       PACKET: research/math-fleet/workers/w63
+      MODULE: ${{ matrix.module }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -39,13 +47,13 @@ jobs:
         run: |
           set -euo pipefail
           mkdir results
-          cp "evidence/$PACKET/Erdos7Support.lean" results/
+          cp "evidence/$PACKET/$MODULE.lean" results/
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
           test "$(jq -r '.packages[] | select(.name == "mathlib").rev' formal/lake-manifest.json)" = "$MATHLIB"
           printf 'research=%s\nformal-conjectures=%s\nmathlib=%s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" > results/revisions.txt
-          sha256sum results/Erdos7Support.lean formal/FormalConjectures/ErdosProblems/7.lean formal/lake-manifest.json > results/inputs.sha256
+          sha256sum "results/$MODULE.lean" formal/FormalConjectures/ErdosProblems/7.lean formal/lake-manifest.json > results/inputs.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl --fail --silent --show-error --location --retry 4 --retry-all-errors \
             https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
@@ -70,7 +78,7 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          cp ../results/Erdos7Support.lean .
+          cp "../results/$MODULE.lean" .
           toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
           rootfs="$RUNNER_TEMP/w63-rootfs"
           mkdir -p "$rootfs"/{usr,etc,tmp}
@@ -87,7 +95,7 @@ jobs:
             --mount "type=bind,src=$PWD,dst=$PWD,readonly"
             --workdir "$PWD" --env HOME=/tmp --env LANG=C.UTF-8
             --env "PATH=$toolchain/bin:/usr/bin:/bin" --env-file "$RUNNER_TEMP/w63-lean.env"
-            w63-lean:local "$toolchain/bin/lean" --json Erdos7Support.lean
+            w63-lean:local "$toolchain/bin/lean" --json "$MODULE.lean"
           )
           printf '%q ' "${command[@]}" > ../results/command.txt
           printf '\n' >> ../results/command.txt
@@ -96,12 +104,12 @@ jobs:
           "${command[@]}" > ../results/stdout.jsonl 2> ../results/stderr.txt || rc=$?
           printf '%s\n' "$rc" > ../results/lean.exit
           if (( rc != 0 )); then exit "$rc"; fi
-          python3 -I "../evidence/$PACKET/audit_support.py" ../results
+          python3 -I "../evidence/$PACKET/audit_support.py" ../results "$MODULE.lean"
 
       - name: Archive compiler output and axiom reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w63-erdos7-helpers-${{ github.sha }}-${{ github.run_attempt }}
+          name: w63-erdos7-${{ matrix.module }}-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           retention-days: 30

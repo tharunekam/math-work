@@ -13,8 +13,8 @@ REPORT = re.compile(
 )
 
 
-def audit(directory: Path) -> dict:
-    source = (directory / "Erdos7Support.lean").read_text()
+def audit(directory: Path, source_name: str) -> dict:
+    source = (directory / source_name).read_text()
     expected = {}
     for number, line in enumerate(source.splitlines(), start=1):
         command = COMMAND.fullmatch(line)
@@ -43,11 +43,11 @@ def audit(directory: Path) -> dict:
         checked[number] = {"declaration": name, "axioms": sorted(axioms)}
     if expected.keys() != checked.keys():
         raise ValueError(f"missing reports on lines {sorted(expected.keys() - checked.keys())}")
-    return {"helper_axiom_reports": [checked[n] for n in sorted(checked)]}
+    return {"source": source_name, "helper_axiom_reports": [checked[n] for n in sorted(checked)]}
 
 
 if __name__ == "__main__":
     result_dir = Path(sys.argv[1])
-    result = json.dumps(audit(result_dir), ensure_ascii=False, indent=2)
+    result = json.dumps(audit(result_dir, sys.argv[2]), ensure_ascii=False, indent=2)
     (result_dir / "axioms.json").write_text(result + "\n")
     print(result)

@@ -4,6 +4,13 @@ import Mathlib.Data.Int.ModEq
 import Mathlib.Data.Nat.ChineseRemainder
 import Mathlib.Tactic
 
+/-!
+# Obstructions for distinct covering systems
+
+Local prime fibres require distinct compatible classes. A family consisting only
+of powers of pairwise coprime bases leaves an integer uncovered.
+-/
+
 namespace Erdos7Research
 
 /-- Membership in one of the registered residue classes, expressed by subtraction. -/
@@ -165,7 +172,7 @@ theorem not_all_prime_power_moduli (C : StrictCoveringSystem ℤ) :
       C.moduli i = Ideal.span {((p ^ (k + 1) : ℕ) : ℤ)} := by
   classical
   intro hall
-  letI : Fintype C.ι := C.fintypeIndex
+  let _ : Fintype C.ι := C.fintypeIndex
   choose base hprime exp heq using hall
   let primes : Finset ℕ := Finset.univ.image base
   let height : ℕ := Finset.univ.sup (fun i => exp i + 1)
