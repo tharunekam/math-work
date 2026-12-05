@@ -90,6 +90,9 @@ jobs:
           sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
             env -i HOME="$RUNNER_TEMP/w67-offline-home" LANG=C.UTF-8 PATH="$COMPILER_BIN:/usr/bin:/bin" \
             python3 -I "$WORKER_ROOT/hosted-check/check.py" "$WORKER_ROOT" upstream formal results
+      - name: Show failing compiler diagnostics
+        if: failure()
+        run: python3 -I "$WORKER_ROOT/hosted-check/diagnostics.py" results
       - name: Archive the commands, actual exits and diagnostics
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
