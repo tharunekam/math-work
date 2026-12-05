@@ -2,14 +2,50 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=120000){
- const bound=Math.floor(Math.sqrt(M*(M+1)*(2*M+1)/3)),nodes=[],lookup=new Map(),edge=new Map(),squareRows=[];
+export function macroDominoCatalogue(M,sourceRectangles,prior,rounds=1,cap=120000,options={}){
+ const {inventory = null, donors = [], dimensionBound = Infinity} = options;
+ const fullMask = inventory === null ? (1n << BigInt(M)) - 1n
+   : BigInt("0x" + String(inventory).replace(/^0x/i, ""));
+ let availableArea = 0;
+ for (let label = 1; label <= M; label++) {
+   if (fullMask & (1n << BigInt(label - 1))) availableArea += 2 * label * label;
+ }
+ const bound = Math.min(dimensionBound, Math.floor(Math.sqrt(availableArea)));
+ const nodes=[],lookup=new Map(),edge=new Map(),squareRows=[];
  let cursor=0;const bit=k=>1n<<BigInt(k-1),old=new Set(prior.map(o=>BigInt(o.mask).toString(16)));
- function add(w,h,mask,base,parts){let t=w>h;if(t)[w,h]=[h,w];if(w>bound||h>bound)return false;
+ function add(w,h,mask,base,parts){if(mask & ~fullMask)return false;let t=w>h;if(t)[w,h]=[h,w];if(w>bound||h>bound)return false;
   const key=w+"/"+h+"/"+mask.toString(16);if(lookup.has(key))return false;if(nodes.length>=cap)throw Error("state budget");
   lookup.set(key,nodes.length);nodes.push({w,h,mask,t,base,parts});if(w===h)squareRows.push(nodes.length-1);return true;
  }
  for(let k=1;k<=M;k++)add(k,2*k,bit(k),[[k,0,0,k,2*k]],null);
+ for (const donor of donors) {
+   const {w, h, tiles} = donor;
+   if (!Number.isSafeInteger(w) || !Number.isSafeInteger(h) || w <= 0 || h <= 0) {
+     throw new Error("Invalid donor rectangle");
+   }
+   let mask = 0n;
+   let area = 0;
+   for (let index = 0; index < tiles.length; index++) {
+     const [label, x, y, width, height] = tiles[index];
+     if (![label, x, y, width, height].every(Number.isSafeInteger) || label < 1 ||
+         !((width === label && height === 2 * label) ||
+           (height === label && width === 2 * label)) ||
+         x < 0 || y < 0 || x + width > w || y + height > h || (mask & bit(label))) {
+       throw new Error("Invalid donor domino");
+     }
+     for (let prior = 0; prior < index; prior++) {
+       const [, left, bottom, priorWidth, priorHeight] = tiles[prior];
+       if (x < left + priorWidth && left < x + width &&
+           y < bottom + priorHeight && bottom < y + height) {
+         throw new Error("Overlapping donor dominoes");
+       }
+     }
+     mask |= bit(label);
+     area += width * height;
+   }
+   if (area !== w * h) throw new Error("Incomplete donor rectangle");
+   add(w, h, mask, tiles, null);
+ }
  let additions=0;
  for(const r of sourceRectangles){
   const mx=Math.max(...r.tiles.map(t=>t[0]));
