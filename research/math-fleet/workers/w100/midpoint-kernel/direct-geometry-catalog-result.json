@@ -1,0 +1,64 @@
+{
+  "problem": "arxiv-2609.07551",
+  "candidate_commit": "7596cf368fdbd66c4c3f80093c3224a24f5fba49",
+  "workflow_run": 47521271275,
+  "workflow_job": 145677963165,
+  "artifact_id": 15936648749,
+  "artifact_sha256": "00db11fbdb5bef66664d9dc8427ac5cb8ed6a336a1d3fbb93b112c36c16c962d",
+  "raw_log_sha256": "83797ea96042d9d85ae8d79dba366ecfb82d09009ca1e36afb7b239fb89def9e",
+  "raw_log_bytes": 199130,
+  "compressed_log": "research/math-fleet/workers/w100/midpoint-kernel/catalog-8d184-combined.jsonl.gz",
+  "compressed_log_bytes": 15126,
+  "compressed_log_sha256": "5e1fbf421f63cb34fb1dd90574e79d35628a2e05f21aaf95387115c119b56884",
+  "affected_modules": 33,
+  "rooted_audit": {
+    "checker": "independent rooted kernel audit, separate from site intake",
+    "bytes": 1296006,
+    "sha256": "8d18489933b5645aeddcde34b29deafa49dab0b9189f826aaaff8a8727c84663",
+    "guard": "example : type_of% @_root_.OMA.S_arxiv_2609_07551.main := _root_.OMA.solution",
+    "audit_line": 25730,
+    "diagnostic_limit": 1000,
+    "elapsed_seconds": 1443.509,
+    "returncode": 1,
+    "compiler_errors": 64,
+    "report": "'OMA.solution' depends on axioms: [propext,\n sorryAx,\n Classical.choice,\n EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs,\n Quot.sound]",
+    "axioms": [
+      "Classical.choice",
+      "EuclideanMidpointRigidity.sixth_obstruction_of_short_complementary_pairs",
+      "Quot.sound",
+      "propext",
+      "sorryAx"
+    ],
+    "passed": false
+  },
+  "comparison": {
+    "older_full_input_sha256": "2d2a30edcd35968e21731bc160eab2e01c98c36f707cf058897dc0da3a676e51",
+    "older_errors": 108,
+    "older_modules": 42,
+    "identical_module_source_text_and_error_kind": 60,
+    "remaining_four": [
+      {
+        "module": "JetAlgebra",
+        "cause": "The expanded continuity proof still fails. Commit 371f6e57 replaces the broad fun_prop search with eight explicitly assembled terms."
+      },
+      {
+        "module": "FrozenField",
+        "cause": "Finite numeral in an iterated differentiability index. Commit 6d11d3f0 rewrites the two concrete coercion levels."
+      },
+      {
+        "module": "AxialCurvature",
+        "cause": "The same finite numeral coercion has an explicit rewriting proof in 6d11d3f0."
+      },
+      {
+        "module": "KillingSquare",
+        "cause": "The same finite numeral coercion has an explicit rewriting proof in 6d11d3f0."
+      }
+    ],
+    "subsequent_protected_candidate": {
+      "commit": "dbda32fdea149de14295e0e7460dc37ae9b02b64",
+      "sha256": "9ee34099ebb106cd0a57dacb98c20aa7f541d0b861a6e510205d587da4aa385e",
+      "hosted_run": 47526988006,
+      "status_at_receipt": "queued; full catalog verdict pending"
+    }
+  }
+}

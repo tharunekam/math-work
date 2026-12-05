@@ -1,0 +1,7 @@
+import UniversalDirichlet
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.same_of_valuations
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.valuation_dirichlet
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.dirichlet_second_exact
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.dirichlet_endpoint_exact
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.dirichlet_checks_all
+#print axioms EuclideanMidpointRigidity.Jet.DirichletNormal.boundaryEquations_all
