@@ -47,3 +47,17 @@ $$j\log10=h(u)\ \le\ C_r=(4m)^{10000m^4}\,M_r^{50m^4}.$$
 Both $C_r$ and $M_r$ are explicitly computable integers. Since $\log10>1$, every hit in this residue satisfies the simple integer cutoff $k\le3C_r+r$. No numerical logarithms are required to implement the enumeration. [Published paper, Theorem 2.2, p. 730](https://publi.math.unideb.hu/paper/1797/download/10_5486_PMD_2013_5748.pdf#page=5) · [DOI](https://doi.org/10.5486/PMD.2013.5748)
 
 For each residue $r$, enumerate the exponents on the stabilized class satisfying $K\le k\le3C_r+r$ and $k\equiv r\pmod 3$. Test their original triangular outputs by exact integer arithmetic. Combine these finite answers with the directly tested initial exponents and the complete progressions from square-constant rows. This terminates for every rational $P$. When a practical classification is wanted, the much smaller, case-specific bounds used for [decimal repdigits](../growth/repdigit-indices/README.md) illustrate the difference between an effective cutoff and a tractable one.
+
+## Corollary for synchronized repeated-word constructions
+
+Fix decimal strings $U_0,\ldots,U_s,V_1,\ldots,V_s$, with each $V_i$ nonempty, and integers $a_i\ge0,b_i$. For the admissible $k\ge0$ at which all repeat counts are nonnegative, let $W(k)$ be
+$$U_0 V_1^{a_1k+b_1} U_1 \cdots V_s^{a_sk+b_s} U_s.$$
+The set of $k$ for which the value $N(k)$ of this word and $D(N(k))$ are both triangular is an effectively computable union of finitely many full progressions with starting points and a completely determined finite set.
+
+Indeed, merge the constant runs into the fixed strings, checking any permanently negative count directly. If any growing runs remain, choose the least admissible $K$ past which each growing repeat count is at least two. Leading zero padding can be removed effectively: discard all-zero initial strings and all-zero initial runs, and strip any initial zeros from the first nonzero fixed piece or from the explicitly separated first copy of the first nonzero repeated piece. If the entire word is zero its value and transform are constant. This ensures that the edge before the first significant digit is omitted.
+
+Write $X=10^k$ and $\ell_i=|V_i|$. Appending run $i$ multiplies the value accumulated so far by $10^{\ell_i b_i}X^{\ell_i a_i}$ and adds
+$$\operatorname{val}(V_i)\frac{10^{\ell_i b_i}X^{\ell_i a_i}-1}{10^{\ell_i}-1}.$$
+Negative $b_i$ give rational constant coefficients. Thus $N(k)=F(X)$ for an explicit rational polynomial. For the transform, retain the first copy of each nonempty run and include all edges to and from fixed pieces. Each subsequent copy contributes the same length-$\ell_i$ block of differences, starting with its boundary edge from the previous copy's last digit. Its repeat count is $a_i k+b_i-1$, so the same formula yields $D(N(k))=G(X)$ in $\mathbb Q[X]$. Removing leading zero digits from the computed edge word has no effect on its value.
+
+Apply the square-value algorithm separately to $8F+1$ and $8G+1$. Each has a nonzero constant term by the same 2-adic argument, since $F(10^k),G(10^k)$ are integers for all $k\ge K$. Intersect the two resulting finite-plus-periodic descriptions using congruence arithmetic, and test the finitely many earlier admissible $k$ directly. If a construction is intended to give infinitely many *distinct* triangular inputs, check that $F$ is nonconstant on the surviving tail. This decides every specified synchronized template, including its isolated hits. The existential search over all possible templates is a separate question.
