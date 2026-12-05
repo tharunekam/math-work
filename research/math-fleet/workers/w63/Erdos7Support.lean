@@ -1,0 +1,157 @@
+import FormalConjectures.ErdosProblems.«7»
+
+import Mathlib.Data.Int.ModEq
+import Mathlib.Data.Nat.ChineseRemainder
+import Mathlib.Tactic
+
+namespace Erdos7Research
+
+/-- Membership in one of the registered residue classes, expressed by subtraction. -/
+theorem covered (C : CoveringSystem ℤ) (z : ℤ) :
+    ∃ i, z - C.residue i ∈ C.moduli i := by
+  classical
+  have hz : z ∈ ⋃ i, C.coset i := by simp
+  obtain ⟨i, hi⟩ := Set.mem_iUnion.mp hz
+  obtain ⟨a, ha, b, hb, hab⟩ := hi
+  have har : a = C.residue i := ha
+  refine ⟨i, ?_⟩
+  have heq : z - C.residue i = b := by rw [← hab, har]; ring
+  rwa [heq]
+
+/-- If both the full period and a coprime multiple of the shorter step belong
+to an ideal, the shorter step itself belongs to it. -/
+theorem step_mem_of_coprime (I : Ideal ℤ) (s : ℤ) {p d : ℕ}
+    (hcop : p.Coprime d) (hp : (p : ℤ) * s ∈ I) (hd : (d : ℤ) * s ∈ I) :
+    s ∈ I := by
+  obtain ⟨u, v, huv⟩ := Nat.isCoprime_iff_coprime.mpr hcop
+  have h := I.add_mem (I.mul_mem_left u hp) (I.mul_mem_left v hd)
+  have heq : u * ((p : ℤ) * s) + v * ((d : ℤ) * s) = s := by
+    calc
+      _ = (u * p + v * d) * s := by ring
+      _ = s := by rw [huv, one_mul]
+  rwa [heq] at h
+
+/-- In a fibre of prime size, each covering class whose modulus does not
+contain the step can meet at most one of the lifts. -/
+theorem distinct_lifts (I : Ideal ℤ) (x r s : ℤ) {p a b : ℕ}
+    (hp : p.Prime) (hab : a < b) (hbp : b < p)
+    (hperiod : (p : ℤ) * s ∈ I) (hstep : s ∉ I)
+    (ha : x + (a : ℤ) * s - r ∈ I) (hb : x + (b : ℤ) * s - r ∈ I) : False := by
+  have hdpos : 0 < b - a := Nat.sub_pos_of_lt hab
+  have hdlt : b - a < p := lt_of_le_of_lt (Nat.sub_le _ _) hbp
+  have hcop : p.Coprime (b - a) :=
+    hp.coprime_iff_not_dvd.mpr (fun h => (Nat.le_of_dvd hdpos h).not_gt hdlt)
+  apply hstep
+  apply step_mem_of_coprime I s hcop hperiod
+  have h := I.sub_mem hb ha
+  have heq : (x + (b : ℤ) * s - r) - (x + (a : ℤ) * s - r) =
+      ((b - a : ℕ) : ℤ) * s := by
+    rw [Nat.cast_sub hab.le]
+    ring
+  rwa [heq] at h
+
+/-- A point missed by all classes invariant under translation by s forces
+p distinct, locally compatible classes when p*s is a common period. -/
+theorem prime_fibre_embedding (C : CoveringSystem ℤ) (x s : ℤ) {p : ℕ}
+    (hp : p.Prime) (hperiod : ∀ i, (p : ℤ) * s ∈ C.moduli i)
+    (hmiss : ∀ i, s ∈ C.moduli i → x - C.residue i ∉ C.moduli i) :
+    ∃ f : Fin p → C.ι, Function.Injective f ∧
+      ∀ a, s ∉ C.moduli (f a) ∧
+        x + (a.val : ℤ) * s - C.residue (f a) ∈ C.moduli (f a) := by
+  classical
+  choose f hf using fun a : Fin p => covered C (x + (a.val : ℤ) * s)
+  have hs (a : Fin p) : s ∉ C.moduli (f a) := by
+    intro ha
+    apply hmiss (f a) ha
+    have h := (C.moduli (f a)).sub_mem (hf a) ((C.moduli (f a)).mul_mem_left (a.val : ℤ) ha)
+    have heq : x + (a.val : ℤ) * s - C.residue (f a) - (a.val : ℤ) * s =
+        x - C.residue (f a) := by ring
+    rwa [heq] at h
+  have separate (a b : Fin p) (hlt : a.val < b.val) (heq : f a = f b) : False := by
+    have ha := hf a
+    rw [heq] at ha
+    exact distinct_lifts (C.moduli (f b)) x (C.residue (f b)) s hp hlt b.isLt
+      (hperiod (f b)) (hs b) ha (hf b)
+  refine ⟨f, ?_, fun a => ⟨hs a, hf a⟩⟩
+  intro a b h
+  rcases lt_trichotomy a.val b.val with hlt | heq | hgt
+  · exact (separate a b hlt h).elim
+  · exact Fin.ext heq
+  · exact (separate b a hgt h.symm).elim
+
+#print axioms covered
+#print axioms step_mem_of_coprime
+#print axioms distinct_lifts
+#print axioms prime_fibre_embedding
+
+end Erdos7Research
+
+namespace Erdos7Research
+
+/-- Avoid one integer residue class at each successive power of the same base. -/
+theorem avoidTower {p : ℕ} (hp : 2 ≤ p) (a : ℕ → ℤ) (e : ℕ) :
+    ∃ u : ℕ, u < p ^ e ∧ ∀ k < e,
+      ¬ Int.ModEq (↑(p ^ (k + 1)) : ℤ) (u : ℤ) (a k) := by
+  induction e with
+  | zero => exact ⟨0, by simp, by intro k hk; omega⟩
+  | succ e ih =>
+    obtain ⟨u, hu, havoid⟩ := ih
+    have hpos : 0 < p ^ e := pow_pos (by omega) _
+    have hu₁ : u + p ^ e < p ^ (e + 1) := by
+      rw [pow_succ]
+      nlinarith [Nat.mul_le_mul_left (p ^ e) hp]
+    have hu₀ : u < p ^ (e + 1) := by omega
+    have hstep : ∃ v : ℕ, v < p ^ (e + 1) ∧ Nat.ModEq (p ^ e) v u ∧
+        ¬ Int.ModEq (↑(p ^ (e + 1)) : ℤ) (v : ℤ) (a e) := by
+      by_cases h : Int.ModEq (↑(p ^ (e + 1)) : ℤ) (u : ℤ) (a e)
+      · refine ⟨u + p ^ e, hu₁, Nat.add_modEq_right, ?_⟩
+        intro hv
+        have hsame : Nat.ModEq (p ^ (e + 1)) (u + p ^ e) u :=
+          Int.natCast_modEq_iff.mp (hv.trans h.symm)
+        have heq := hsame.eq_of_lt_of_lt hu₁ hu₀
+        omega
+      · exact ⟨u, hu₀, Nat.ModEq.refl _, h⟩
+    obtain ⟨v, hv, hvu, hnew⟩ := hstep
+    refine ⟨v, hv, ?_⟩
+    intro k hk
+    by_cases heq : k = e
+    · simpa [heq] using hnew
+    · have hk' : k < e := by omega
+      have hreduce : Nat.ModEq (p ^ (k + 1)) v u :=
+        Nat.ModEq.of_dvd (pow_dvd_pow p (by omega)) hvu
+      intro hhit
+      exact havoid k hk' ((Int.natCast_modEq_iff.mpr hreduce).symm.trans hhit)
+
+/-- Simultaneously avoid a class at every level of each of finitely many coprime towers.
+Taking the bases to be distinct primes gives an integer missed by every prime-power class. -/
+theorem avoidCoprimeTowers (s : Finset ℕ) (height : ℕ → ℕ) (a : ℕ → ℕ → ℤ)
+    (hlarge : ∀ p ∈ s, 2 ≤ p)
+    (hcop : (s : Set ℕ).Pairwise Nat.Coprime) :
+    ∃ x : ℤ, ∀ p ∈ s, ∀ k < height p,
+      ¬ Int.ModEq (↑(p ^ (k + 1)) : ℤ) x (a p k) := by
+  classical
+  let y (p : ℕ) : ℕ :=
+    if h : p ∈ s then (avoidTower (hlarge p h) (a p) (height p)).choose else 0
+  have hy (p : ℕ) (hp : p ∈ s) (k : ℕ) (hk : k < height p) :
+      ¬ Int.ModEq (↑(p ^ (k + 1)) : ℤ) ((y p : ℕ) : ℤ) (a p k) := by
+    dsimp only [y]
+    rw [dif_pos hp]
+    exact (avoidTower (hlarge p hp) (a p) (height p)).choose_spec.2 k hk
+  let m (p : ℕ) : ℕ := p ^ height p
+  have hn (p : ℕ) (hp : p ∈ s) : m p ≠ 0 := by
+    have h := hlarge p hp
+    exact pow_ne_zero _ (by omega)
+  have hc : (s : Set ℕ).Pairwise (fun p q => (m p).Coprime (m q)) := by
+    intro p hp q hq hpq
+    exact ((hcop hp hq hpq).pow_left (height p)).pow_right (height q)
+  obtain ⟨x, hx⟩ := Nat.chineseRemainderOfFinset y m s hn hc
+  refine ⟨(x : ℤ), ?_⟩
+  intro p hp k hk hhit
+  have hxy : Nat.ModEq (p ^ (k + 1)) x (y p) :=
+    Nat.ModEq.of_dvd (pow_dvd_pow p (by omega)) (hx p hp)
+  exact hy p hp k hk ((Int.natCast_modEq_iff.mpr hxy).symm.trans hhit)
+
+#print axioms avoidTower
+#print axioms avoidCoprimeTowers
+
+end Erdos7Research
