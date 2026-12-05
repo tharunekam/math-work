@@ -299,3 +299,6 @@ Both exhaustive C++ implementations found a registered odd-prime witness for eve
 
 
 For every fixed 1≤m≤T, a positive fraction of every sufficiently high dyadic interval has exactly one witness with Catalan index at most T, at precisely index m. In particular every possible least Catalan index occurs with positive lower natural density. A stronger CRT normalization and uniform moments let the planted Fibonacci index vary over ≫log X choices; uniqueness makes the resulting sets disjoint. An alternative proof uses degree-one prime ideals in a fixed number field. Both uniformity and disjointness have independent written reviews. No full-target claim.
+
+
+An elementary digit count and prime-factor sieve give # {v≤X:v=p+C_t} ≪ X/√(log log X). Consequently a density-one set of n excludes every Fibonacci index up to any K(X)=o(√(log log X)). Combined with the prescribed-row theorem, the positive-density families can have their entire Fibonacci prefix excluded as well. This quantitatively distinguishes fixed Fibonacci rows from fixed Catalan rows.
