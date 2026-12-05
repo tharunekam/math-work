@@ -86,7 +86,8 @@ theorem sparse_matching_chromaticNumber {V : Type*} {n : ℕ} (C : Erdos19.EFLCo
           refine ⟨e,he,?_⟩
           by_contra absent
           exact not_disjoint_iff_nonempty_inter.mpr ((forbidden D hD e).1 absent) apart
-        · have positive : P.Nonempty := card_pos.mp (by omega)
+        · have countP : P.card = n := count
+          have positive : P.Nonempty := card_pos.mp (show 0 < P.card by rw [countP]; omega)
           obtain ⟨e,he⟩ := positive
           apply mem_biUnion.mpr
           refine ⟨e,he,?_⟩

@@ -75,7 +75,7 @@ private theorem augment_unused {n : ℕ} (F : Finset (Finset (Fin n))) (A B C : 
   have dc : 3 ≤ D.card := by
     by_cases tc : t ∈ C
     · simpa [D,tc] using lc
-    · exact lc.trans (card_le_card (show C ⊆ D by simpa [D,tc] using subset_insert z C))
+    · exact lc.trans (card_le_card (show C ⊆ D by simp [D,tc]))
   have bound := three_heavy_blockers_bound (insert N F) A B D
     (fun e he => (mem_insert.mp he).elim (fun h => h.symm ▸ (show N.card = 2 from card_pair tz)) (pair e))
     la lb dc ab (by rwa [narrow A za]) (by rwa [narrow B zb])
