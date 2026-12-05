@@ -6,6 +6,8 @@ on:
     paths:
       - research/math-fleet/workers/w245/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2.lean
       - research/math-fleet/workers/w245/verification/h2-clean-fork.json
+      - research/math-fleet/workers/w245/verification/observe.py
+      - .github/workflows/w245-h2-official.yml
 
 permissions:
   contents: read
@@ -171,8 +173,10 @@ jobs:
             -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
-            -w /repo w245-h2-official:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+            -v "$PWD/evidence/$WORKER/verification/observe.py:/observer.py:ro" \
+            -w /repo w245-h2-official:local python3 /observer.py "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
           printf '%s\n' "$rc" >result/checker.exit
+          if [[ -f "$out/resources.txt" ]]; then cp "$out/resources.txt" result/resources.txt; fi
           if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
           cat result/checker.stdout
           cat result/checker.stderr >&2
