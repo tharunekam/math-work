@@ -1,0 +1,297 @@
+{
+  "upstream": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "scope": "Fourteen original candidate files, with the original statement and only candidate reduction prerequisites staged for identifier resolution. This is the static lint phase.",
+  "command": [
+    "python",
+    "-I",
+    "tools/lint.py",
+    "<file>",
+    "data/catalog.json",
+    "--id-cache",
+    "<private index>"
+  ],
+  "lint_git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+  "catalog_git_blob": "a9ce8999fa8f93813d0477e74a15f82f63133996",
+  "files": {
+    "reductions/mo-361229.R1.lean": {
+      "sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
+      "source_bytes": 2475,
+      "stock_lint": {
+        "file": "reductions/mo-361229.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1",
+        "hypotheses": [
+          "\u2200 (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType \u2124 R] [Algebra.FiniteType \u2124 S] [IsDomain R],\n    (profCompl R \u2243+* profCompl S) \u2192 IsReduced S",
+          "\u2200 (p : \u2115) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType \u2124 R] [Algebra.FiniteType \u2124 S] [IsDomain R] [CharP R p],\n    (profCompl R \u2243+* profCompl S) \u2192 Nat.card (minimalPrimes S) = 1",
+          "\u2200 (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType \u2124 R] [Algebra.FiniteType \u2124 S] [IsDomain R] [CharZero R],\n    (profCompl R \u2243+* profCompl S) \u2192 Nat.card (minimalPrimes S) = 1"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1.main",
+        "imports": "OMAStatements.S_mo_361229",
+        "errors": [],
+        "target": "type_of% @OMA.S_mo_361229.main",
+        "decl": "OMA.S_mo_361229.main",
+        "prerequisite": "statements/mo-361229.lean"
+      }
+    },
+    "proofs/mo-361229.R1.H1.lean": {
+      "sha256": "d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935",
+      "source_bytes": 71648,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H1.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.lean",
+        "needsReduction": "mo-361229.R1"
+      }
+    },
+    "reductions/mo-361229.R1.H2.R1.lean": {
+      "sha256": "6d3d5002f4ebc17230f54ad7ea37bcb14dabc63ac446f5e9bda119b8a91b46f5",
+      "source_bytes": 3844,
+      "stock_lint": {
+        "file": "reductions/mo-361229.R1.H2.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1.H2.R1",
+        "hypotheses": [
+          "\u2200 (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]\n    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]\n    {z : K} (hz : Transcendental k z),\n    \u2203 (n : \u2115) (t : Fin (n + 1) \u2192 K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),\n      AlgebraicIndependent k t \u2227 P.Monic \u2227\n      (\u2200 f, eval\u2082 (MvPolynomial.aeval t).toRingHom y f = 0 \u2194 P \u2223 f) \u2227\n      eval\u2082 (MvPolynomial.aeval t).toRingHom y (derivative P) \u2260 0 \u2227\n      IntermediateField.adjoin k (Set.range t \u222a {y}) = \u22a4 \u2227\n    \u2203 (E : Type) (_ : Field E) (_ : Algebra k E) (p : Fin n \u2192 Fin 3 \u2192 E),\n      AlgebraicIndependent k (fun q : Fin n \u00d7 Fin 3 => p q.1 q.2) \u2227\n      IntermediateField.adjoin k (Set.range fun q : Fin n \u00d7 Fin 3 => p q.1 q.2) = \u22a4 \u2227\n      Irreducible ((Bivariate.equivMvPolynomial E\n        (P.map (MvPolynomial.aeval (Fin.cons Polynomial.X fun i => Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map\n          (algebraMap E (AlgebraicClosure E)))",
+          "\u2200 {k E : Type} [Field k] [Field E] [Algebra k E] {n : \u2115}\n    (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)\n    (p : Fin n \u2192 Fin 3 \u2192 E)\n    (hind : AlgebraicIndependent k (fun q : Fin n \u00d7 Fin 3 => p q.1 q.2))\n    (hgen : IntermediateField.adjoin k\n      (Set.range fun q : Fin n \u00d7 Fin 3 => p q.1 q.2) = \u22a4)\n    (habs : Irreducible ((Bivariate.equivMvPolynomial E\n      (P.map (MvPolynomial.aeval (Fin.cons Polynomial.X fun i => Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map\n        (algebraMap E (AlgebraicClosure E))))\n    {\u03b5 : \u211d} (h\u03b5 : 0 < \u03b5),\n    \u2203 M : \u2115, \u2200 (F : Type) [Field F] [Fintype F] [Algebra k F], M \u2264 Nat.card F \u2192\n      |(Nat.card ((Polynomial (MvPolynomial (Fin (n + 1)) k) \u29f8 Ideal.span {P}) \u2192\u2090[k] F) : \u211d) /\n        (Nat.card F : \u211d) ^ (n + 1) - 1| \u2264 \u03b5",
+          "(\u2200 (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]\n    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]\n    {z : K} (hz : Transcendental k z),\n    \u2203 (n : \u2115) (t : Fin (n + 1) \u2192 K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),\n      AlgebraicIndependent k t \u2227 P.Monic \u2227\n      (\u2200 f, eval\u2082 (MvPolynomial.aeval t).toRingHom y f = 0 \u2194 P \u2223 f) \u2227\n      eval\u2082 (MvPolynomial.aeval t).toRingHom y (derivative P) \u2260 0 \u2227\n      IntermediateField.adjoin k (Set.range t \u222a {y}) = \u22a4 \u2227\n      \u2200 \u03b5 : \u211d, 0 < \u03b5 \u2192 \u2203 M : \u2115, \u2200 (F : Type) [Field F] [Fintype F] [Algebra k F],\n        M \u2264 Nat.card F \u2192\n        |(Nat.card ((Polynomial (MvPolynomial (Fin (n + 1)) k) \u29f8 Ideal.span {P}) \u2192\u2090[k] F) : \u211d) /\n          (Nat.card F : \u211d) ^ (n + 1) - 1| \u2264 \u03b5) \u2192\n  \u2200 (p : \u2115) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType \u2124 R] [Algebra.FiniteType \u2124 S] [IsDomain R] [CharP R p],\n    (profCompl R \u2243+* profCompl S) \u2192 Nat.card (minimalPrimes S) = 1"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1_H2_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1_H2_R1.main",
+        "imports": "OMAReductions.R_mo_361229_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1.H2",
+        "prerequisite": "reductions/mo-361229.R1.lean",
+        "needsReduction": "mo-361229.R1"
+      }
+    },
+    "reductions/mo-361229.R1.H3.R1.lean": {
+      "sha256": "d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad",
+      "source_bytes": 2261,
+      "stock_lint": {
+        "file": "reductions/mo-361229.R1.H3.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1.H3.R1",
+        "hypotheses": [
+          "\u2200 (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType \u2124 A]\n    (k : \u2115), ringKrullDim A = ((k+1)+1 : \u2115) \u2192\n    (\u2200 m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((k+1)+1 : \u2115)) \u2192\n    \u2203 w : \u2124, w \u2260 0 \u2227\n      let T := Localization.Away (w : A)\n      Tendsto (fun t : \u211d => (\u2211' m : MaximalSpectrum T,\n        (Nat.card (T \u29f8 m.asIdeal) : \u211d) ^ (-((((k+1)+1 : \u2115) : \u211d) + t))) / Real.log (1/t))\n        (\ud835\udcdd[>] (0 : \u211d)) (\ud835\udcdd 1)",
+          "\u2200 (R S : Type) [CommRing R] [CommRing S]\n    [Algebra.FiniteType \u2124 R] [Algebra.FiniteType \u2124 S] [IsDomain R] [CharZero R],\n    (profCompl R \u2243+* profCompl S) \u2192\n    (\u2200 (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType \u2124 A],\n      ((\u2203 n : \u2124, Nonempty (A \u2243+* Localization.Away (n : R))) \u2228\n      (\u2203 (n : \u2124) (P : minimalPrimes (Localization.Away (n : S)))\n        (a : (Localization.Away (n : S)) \u29f8 P.1), Nonempty (A \u2243+* Localization.Away a))) \u2192\n      \u2200 (k : \u2115), ringKrullDim A = ((k+1)+1 : \u2115) \u2192\n    (\u2200 m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((k+1)+1 : \u2115)) \u2192\n      \u2203 w : \u2124, w \u2260 0 \u2227\n      let T := Localization.Away (w : A)\n      Tendsto (fun t : \u211d => (\u2211' m : MaximalSpectrum T,\n        (Nat.card (T \u29f8 m.asIdeal) : \u211d) ^ (-((((k+1)+1 : \u2115) : \u211d) + t))) / Real.log (1/t))\n        (\ud835\udcdd[>] (0 : \u211d)) (\ud835\udcdd 1)) \u2192\n    Nat.card (minimalPrimes S) = 1"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1_H3_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1_H3_R1.main",
+        "imports": "OMAReductions.R_mo_361229_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1.H3",
+        "prerequisite": "reductions/mo-361229.R1.lean",
+        "needsReduction": "mo-361229.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H2.R1.H1.lean": {
+      "sha256": "6a727987b0cf7b7393a27d15916c90bd49fcef2f4fc767ae55239cea49d233f2",
+      "source_bytes": 325381,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H2.R1.H1.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H2.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H2_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.H2.R1.lean",
+        "needsReduction": "mo-361229.R1.H2.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H2.R1.H2.lean": {
+      "sha256": "d1791bd0faee9e8674248a16dbb472f87ce29d89137e025f235dd5069f44a6d1",
+      "source_bytes": 294537,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H2.R1.H2.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H2.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H2_R1.H2",
+        "prerequisite": "reductions/mo-361229.R1.H2.R1.lean",
+        "needsReduction": "mo-361229.R1.H2.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H2.R1.H3.lean": {
+      "sha256": "218f4f4bb10ee0fb5551ae61f76c969d65d47d2523875187a0645973458423cc",
+      "source_bytes": 234781,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H2.R1.H3.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H2.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H2_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H2_R1.H3",
+        "prerequisite": "reductions/mo-361229.R1.H2.R1.lean",
+        "needsReduction": "mo-361229.R1.H2.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H3.R1.H2.lean": {
+      "sha256": "6ce826c0b6cb2ee695764a4c1eb0fed9a00cbba8f1bc6c26321f5486321e815c",
+      "source_bytes": 357979,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H3.R1.H2.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H3.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1.H2",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1"
+      }
+    },
+    "reductions/mo-361229.R1.H3.R1.H1.R1.lean": {
+      "sha256": "98c38955c3210815eb4474726f058a33cbe193fb92954546935e390ef9aed5a0",
+      "source_bytes": 4204,
+      "stock_lint": {
+        "file": "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1.H3.R1.H1.R1",
+        "hypotheses": [
+          "\u2200 (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType \u2124 A]\n    (k : \u2115), ringKrullDim A = ((k+1)+1 : \u2115) \u2192\n    (\u2200 m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((k+1)+1 : \u2115)) \u2192\n    \u2203 (K : Type) (_ : Field K) (_ : NumberField K) (s : \u2124), s \u2260 0 \u2227\n      \u2203 Q : Polynomial (MvPolynomial (Fin (k+1)) (Localization.Away (s : RingOfIntegers K))),\n      let O := Localization.Away (s : RingOfIntegers K)\n      let B := AdjoinRoot Q\n      Q.Monic \u2227 IsDomain B \u2227 @Algebra.FiniteType \u2124 B _ _ (Ring.toIntAlgebra B) \u2227\n      ringKrullDim B = ((k+1)+1 : \u2115) \u2227\n      (\u2203 (a : A) (b : B), a \u2260 0 \u2227 b \u2260 0 \u2227 Nonempty (Localization.Away a \u2243+* Localization.Away b)) \u2227\n      \u2203 z : \u2124, z \u2260 0 \u2227 \u2203 C : \u211d, 0 \u2264 C \u2227\n        \u2200 (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) \u2260 0 \u2192\n        let Q' := Q.map (MvPolynomial.map (algebraMap O F))\n        |(Nat.card ((Polynomial (MvPolynomial (Fin (k+1)) F) \u29f8 Ideal.span {Q'}) \u2192\u2090[F] F) : \u211d) /\n          (Nat.card F : \u211d)^(k+1) - 1| \u2264 C * (Nat.card F : \u211d)^(-(1/2 : \u211d))",
+          "\u2200 (K : Type) [Field K] [NumberField K] (s : \u2124), s \u2260 0 \u2192\n    \u2200 (k : \u2115) (Q : Polynomial (MvPolynomial (Fin (k+1)) (Localization.Away (s : RingOfIntegers K)))),\n    Q.Monic \u2192 \u2200 z : \u2124, z \u2260 0 \u2192 \u2200 C : \u211d, 0 \u2264 C \u2192\n    (\u2200 (F : Type) [Field F] [Fintype F] [Algebra (Localization.Away (s : RingOfIntegers K)) F], (z : F) \u2260 0 \u2192\n        let Q' := Q.map (MvPolynomial.map (algebraMap (Localization.Away (s : RingOfIntegers K)) F))\n        |(Nat.card ((Polynomial (MvPolynomial (Fin (k+1)) F) \u29f8 Ideal.span {Q'}) \u2192\u2090[F] F) : \u211d) /\n          (Nat.card F : \u211d)^(k+1) - 1| \u2264 C * (Nat.card F : \u211d)^(-(1/2 : \u211d))) \u2192\n    \u2200 w : \u2124, w \u2260 0 \u2192\n      let T := Localization.Away (w : AdjoinRoot Q)\n      Tendsto (fun t : \u211d => (\u2211' m : MaximalSpectrum T,\n        (Nat.card (T \u29f8 m.asIdeal) : \u211d) ^ (-(((((k+1)+1 : \u2115)) : \u211d) + t))) / Real.log (1/t))\n        (\ud835\udcdd[>] (0 : \u211d)) (\ud835\udcdd 1)",
+          "\u2200 (B A : Type) [CommRing B] [CommRing A] [IsDomain B] [IsDomain A]\n    [Algebra.FiniteType \u2124 B] [Algebra.FiniteType \u2124 A] (D : \u2115),\n    ringKrullDim B = D \u2192 ringKrullDim A = D \u2192\n    \u2200 (b : B) (a : A), b \u2260 0 \u2192 a \u2260 0 \u2192 (Localization.Away b \u2243+* Localization.Away a) \u2192\n    (\u2200 w : \u2124, w \u2260 0 \u2192\n      let T := Localization.Away (w : B)\n      Tendsto (fun t : \u211d => (\u2211' m : MaximalSpectrum T,\n        (Nat.card (T \u29f8 m.asIdeal) : \u211d) ^ (-((D : \u211d) + t))) / Real.log (1/t))\n        (\ud835\udcdd[>] (0 : \u211d)) (\ud835\udcdd 1)) \u2192\n    \u2203 w : \u2124, w \u2260 0 \u2227\n      let T := Localization.Away (w : A)\n      Tendsto (fun t : \u211d => (\u2211' m : MaximalSpectrum T,\n        (Nat.card (T \u29f8 m.asIdeal) : \u211d) ^ (-((D : \u211d) + t))) / Real.log (1/t))\n        (\ud835\udcdd[>] (0 : \u211d)) (\ud835\udcdd 1)"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1_H3_R1_H1_R1.main",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean": {
+      "sha256": "211765229d930a59ef9d076746fe848484b3a07a46c8f5a00bba3a8bf4c96005",
+      "source_bytes": 145062,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H3.R1.H1.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1_H1_R1.H2",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1.H1.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H3.R1.H1.R1.H3.lean": {
+      "sha256": "f861124ba2c4cf84a527d53cb24f9a653ea15fd598e3a261fac869ace0a8dfbc",
+      "source_bytes": 330004,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H3.R1.H1.R1.H3.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H3.R1.H1.R1.H3",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1_H1_R1.H3",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1.H1.R1"
+      }
+    },
+    "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean": {
+      "sha256": "9a5070142a67da18b1afd8cbac1837458999a5d4a607b99c59baee4a422783d7",
+      "source_bytes": 3487,
+      "stock_lint": {
+        "file": "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+        "type": "reduction",
+        "problem": "mo-361229.R1.H3.R1.H1.R1.H1.R1",
+        "hypotheses": [
+          "\u2200 (A : Type) [CommRing A] [IsDomain A] [CharZero A]\n    [Algebra.FiniteType \u2124 A] (d : \u2115)\n    (hd : ringKrullDim A = ((d+1)+1 : \u2115))\n    (hu : \u2200 m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((d+1)+1 : \u2115)),\n    \u2203 (k : Type) (_ : Field k) (_ : NumberField k) (s : \u2124), s \u2260 0 \u2227\n      \u2203 Q : Polynomial (MvPolynomial (Fin (d+1)) (Localization.Away (s : NumberField.RingOfIntegers k))),\n      let L := Localization.Away (s : NumberField.RingOfIntegers k)\n      let B := AdjoinRoot Q\n      Q.Monic \u2227 IsDomain B \u2227 @Algebra.FiniteType \u2124 B _ _ (Ring.toIntAlgebra B) \u2227\n      ringKrullDim B = ((d+1)+1 : \u2115) \u2227\n      (\u2203 (a : A) (b : B), a \u2260 0 \u2227 b \u2260 0 \u2227 Nonempty (Localization.Away a \u2243+* Localization.Away b)) \u2227\n      \u2203 (_ : Algebra L k), IsScalarTower (NumberField.RingOfIntegers k) L k \u2227 IsFractionRing L k \u2227\n      \u2203 (E : Type) (_ : Field E) (_ : Algebra k E) (p : Fin d \u2192 Fin 3 \u2192 E),\n        AlgebraicIndependent k (fun q : Fin d \u00d7 Fin 3 => p q.1 q.2) \u2227\n        IntermediateField.adjoin k (Set.range fun q : Fin d \u00d7 Fin 3 => p q.1 q.2) = \u22a4 \u2227\n        Irreducible ((Polynomial.Bivariate.equivMvPolynomial E\n          ((Q.map (MvPolynomial.map (algebraMap L k))).map\n            (MvPolynomial.aeval (Fin.cons (Polynomial.X : Polynomial E) fun i =>\n              Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map\n          (algebraMap E (AlgebraicClosure E)))",
+          "\u2200 (k : Type) [Field k] [NumberField k] (s : \u2124), s \u2260 0 \u2192\n    let L := Localization.Away (s : NumberField.RingOfIntegers k)\n    \u2200 (d : \u2115) (Q : Polynomial (MvPolynomial (Fin (d+1)) L)), Q.Monic \u2192\n    \u2200 [Algebra L k] [IsFractionRing L k] (E : Type) [Field E] [Algebra k E]\n      (p : Fin d \u2192 Fin 3 \u2192 E),\n    AlgebraicIndependent k (fun q : Fin d \u00d7 Fin 3 => p q.1 q.2) \u2192\n    IntermediateField.adjoin k (Set.range fun q : Fin d \u00d7 Fin 3 => p q.1 q.2) = \u22a4 \u2192\n        Irreducible ((Polynomial.Bivariate.equivMvPolynomial E\n          ((Q.map (MvPolynomial.map (algebraMap L k))).map\n            (MvPolynomial.aeval (Fin.cons (Polynomial.X : Polynomial E) fun i =>\n              Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map\n          (algebraMap E (AlgebraicClosure E))) \u2192\n    \u2203 z : \u2124, z \u2260 0 \u2227 \u2203 C : \u211d, 0 \u2264 C \u2227\n        \u2200 (F : Type) [Field F] [Fintype F] [Algebra L F], (z : F) \u2260 0 \u2192\n        let Q' := Q.map (MvPolynomial.map (algebraMap L F))\n        |(Nat.card ((Polynomial (MvPolynomial (Fin (d+1)) F) \u29f8 Ideal.span {Q'}) \u2192\u2090[F] F) : \u211d) /\n          (Nat.card F : \u211d)^(d+1) - 1| \u2264 C * (Nat.card F : \u211d)^(-(1/2 : \u211d))"
+        ],
+        "module": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1_H1_R1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.main",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1_H1_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1.H1.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean": {
+      "sha256": "5319f3d80b333f0534a17eb36814edd0ae4a54ca4c28960c82a11f2265903bbd",
+      "source_bytes": 461846,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H3.R1.H1.R1.H1.R1.H1",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H1",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1.H1.R1.H1.R1"
+      }
+    },
+    "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean": {
+      "sha256": "218c0df9e3f637da584eb13c7df94c29d69f8c56d3d2a7d67342a1beeab1786a",
+      "source_bytes": 316501,
+      "stock_lint": {
+        "file": "proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean",
+        "type": "step",
+        "problem": "mo-361229.R1.H3.R1.H1.R1.H1.R1.H2",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAReductions.R_mo_361229_R1_H3_R1_H1_R1_H1_R1",
+        "errors": [],
+        "target": "OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2",
+        "prerequisite": "reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+        "needsReduction": "mo-361229.R1.H3.R1.H1.R1.H1.R1"
+      }
+    }
+  }
+}
