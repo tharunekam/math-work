@@ -1,0 +1,56 @@
+name: Complete the remaining five ten-class simplices after the full depth-five pass
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - 'research/math-fleet/workers/w160/vega16/ten/last-five-assignment.json'
+      - '.github/workflows/w160-ten-last-five.yml'
+permissions:
+  contents: write
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1]
+    concurrency:
+      group: w160-ten-last-five-${{ matrix.shard }}
+      cancel-in-progress: false
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      TEN: research/math-fleet/workers/w160/vega16/ten
+    steps:
+      - name: Read the exact problem, original partial trees and integer verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w160/vega16/ten
+          persist-credentials: false
+      - name: Check out the worker branch for verified checkpoints
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w160
+          path: publish
+          sparse-checkout: research/math-fleet/workers/w160/vega16/ten/hosted-regions
+      - name: Install the numerical discovery dependencies and build the pricing routine
+        run: |
+          set -euo pipefail
+          python3 -m venv env
+          env/bin/pip install --only-binary=:all: numpy==2.2.6 scipy==1.15.3 sympy==1.13.3
+          c++ -O3 -std=c++17 -fPIC -shared "evidence/$TEN/pricing.cpp" -o "evidence/$TEN/pricing.so"
+          git -C publish config user.name 'github-actions[bot]'
+          git -C publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+      - name: Discover real half selectors and publish only independently replayed progress
+        run: |
+          set -euo pipefail
+          cp "evidence/$TEN/last-five-assignment.json" "evidence/$TEN/hosted-assignment.json"
+          env/bin/python "evidence/$TEN/hosted_search.py" "${{ matrix.shard }}" publish | tee run.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w160-ten-last-five-${{ matrix.shard }}-${{ github.run_id }}
+          path: run.log
+          if-no-files-found: ignore
