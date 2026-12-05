@@ -1,0 +1,70 @@
+name: W47 check exact cyclic Fibonacci shift geometry
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-modular-gap-geometry.yml
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapCoordinates.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapClassifier.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapCyclic.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps/ModularGapWitness.lean
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile actual signed Fibonacci shift shapes and exact interval classification
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Data.Nat.Prime.Basic Mathlib.Data.ZMod.Basic Mathlib.Tactic.Ring Mathlib.Tactic.NormNum Mathlib.Data.Int.ModEq
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps"
+          work="$RUNNER_TEMP/modular-geometry"
+          mkdir "$work"
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD
+          lake env lean --version
+          for unit in ModularGapArithmetic ModularGapReduction ModularGapCoordinates ModularGapClassifier ModularGapCyclic ModularGapWitness; do
+            git hash-object "$d/$unit.lean"
+            echo "lean -j1 -DautoImplicit=false --root=$d -o $work/$unit.olean $d/$unit.lean"
+            lake env bash -c 'export LEAN_PATH="$1:$LEAN_PATH"; lean -j1 -DautoImplicit=false --root="$2" -o "$1/$3.olean" "$2/$3.lean"' bash "$work" "$d" "$unit" 2>&1 | tee "$work/$unit.log"
+            test -s "$work/$unit.olean"
+            echo "$unit Lean exit status 0"
+          done
+          python - "$work" <<'PY'
+          import re, sys
+          from pathlib import Path
+          logs = list(Path(sys.argv[1]).glob("*.log"))
+          assert len(logs) == 6
+          data = "\n".join(f.read_text() for f in logs)
+          assert "A154258.ModularGap.Cyclic.odd_exact_window" in data
+          assert "A154258.ModularGap.Cyclic.even_exact_window" in data
+          assert not re.search(r"\b(?:warning|error)(?:\([^)]*\))?:|sorryAx",data), data
+          assert "A154258.ModularGap.Cyclic.odd_endpoint_forces_fibonacci_product" in data
+          assert "A154258.ModularGap.Cyclic.even_endpoint_forces_fibonacci_product" in data
+          for line in re.findall(r"depends on axioms: \[([^\]]*)\]",data):
+              assert set(line.split(", ")) <= {"propext","Quot.sound","Classical.choice"}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w47-modular-geometry-${{ github.run_id }}
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/modular-geometry/*.log
