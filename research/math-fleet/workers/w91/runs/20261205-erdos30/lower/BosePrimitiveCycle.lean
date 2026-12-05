@@ -24,22 +24,30 @@ private theorem directions_degree (w : E) (n : ℕ) :
     have h : (1+C (w^n)*X).natDegree≤1 := by compute_degree
     exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add ih h)
 
+private theorem product_shift {A : Type*} [CommMonoid A] (f : ℕ → A)
+    (n : ℕ) (h : f n=f 0) :
+    (∏ j ∈ Finset.range n, f (j+1))=∏ j ∈ Finset.range n, f j := by
+  cases n with
+  | zero => rfl
+  | succ k =>
+    rw [Finset.prod_range_succ (fun j => f (j+1)) k,Finset.prod_range_succ' f k,h]
+
+private def factor (w : E) (j : ℕ) : Polynomial E := 1+C (w^j)*X
+
+private theorem factor_comp (w : E) (j : ℕ) :
+    (factor w j).comp (C w*X)=factor w (j+1) := by
+  simp [factor,pow_succ,mul_assoc]
+
 private theorem directions_comp (w : E) (n : ℕ) (hpow : w^n=1) :
     (directions w n).comp (C w*X)=directions w n := by
-  let f (j : ℕ) : Polynomial E := 1+C (w^j)*X
-  have hshift : (∏ j ∈ Finset.range n, f (j+1))=∏ j ∈ Finset.range n, f j := by
-    have he : f n=f 0 := by
-      change 1+C (w^n)*X=1+C (w^0)*X
-      rw [hpow,pow_zero]
-    cases n with
-    | zero => rfl
-    | succ k =>
-      rw [Finset.prod_range_succ (fun j => f (j+1)) k,Finset.prod_range_succ' f k,he]
-  change (∏ j ∈ Finset.range n, f j).comp (C w*X)=∏ j ∈ Finset.range n, f j
-  rw [prod_comp,← hshift]
-  apply Finset.prod_congr rfl
-  intro j _
-  simp [f,pow_succ,mul_assoc]
+  have he : factor w n=factor w 0 := by
+    unfold factor
+    rw [hpow,pow_zero]
+  calc
+    (directions w n).comp (C w*X)=∏ j ∈ Finset.range n, (factor w j).comp (C w*X) :=
+      Polynomial.prod_comp (Finset.range n) (factor w) (C w*X)
+    _ = ∏ j ∈ Finset.range n, factor w (j+1) := Finset.prod_congr rfl (fun i _ => factor_comp w i)
+    _ = directions w n := product_shift (factor w) n he
 
 private theorem middle_coeff_eq_zero (P : Polynomial E) (w : E) (n i : ℕ)
     (hw : IsPrimitiveRoot w n) (hinv : P.comp (C w*X)=P)
