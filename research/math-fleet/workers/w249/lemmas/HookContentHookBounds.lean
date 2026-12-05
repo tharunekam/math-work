@@ -14,7 +14,8 @@ theorem hcArm_rowLen (shape : YoungDiagram) (i j : ℕ) :
     constructor
     · rintro ⟨h, rfl, hj⟩
       exact ⟨b, ⟨by omega, YoungDiagram.mem_iff_lt_rowLen.mp h⟩, rfl⟩
-    · rintro ⟨k, ⟨hk, hw⟩, rfl⟩
+    · rintro ⟨k, ⟨hk, hw⟩, eq⟩
+      obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
       exact ⟨YoungDiagram.mem_iff_lt_rowLen.mpr hw, rfl, by omega⟩
   unfold hcArm
   change (shape.cells.filter fun u => u.1 = i ∧ j < u.2).card = _
@@ -31,7 +32,8 @@ theorem hcLeg_colLen (shape : YoungDiagram) (i j : ℕ) :
     constructor
     · rintro ⟨h, rfl, hi⟩
       exact ⟨a, ⟨by omega, YoungDiagram.mem_iff_lt_colLen.mp h⟩, rfl⟩
-    · rintro ⟨k, ⟨hk, hw⟩, rfl⟩
+    · rintro ⟨k, ⟨hk, hw⟩, eq⟩
+      obtain ⟨rfl,rfl⟩ := Prod.mk.inj eq
       exact ⟨YoungDiagram.mem_iff_lt_colLen.mpr hw, rfl, by omega⟩
   unfold hcLeg
   change (shape.cells.filter fun u => u.2 = j ∧ i < u.1).card = _
@@ -43,7 +45,8 @@ def HCHookAdmissible (shape : YoungDiagram) (h : HCGrid) : Prop :=
 
 theorem hcZero_admissible (shape : YoungDiagram) :
     HCHookAdmissible shape (fun _ => 0) := by
-  intro c hc
+  intro c _
+  change -(hcArm shape.cells c : ℤ) ≤ 0 ∧ (0 : ℤ) ≤ hcLeg shape.cells c
   constructor <;> omega
 
 theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
@@ -54,13 +57,15 @@ theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
   rintro ⟨r,col⟩ hcell
   by_cases hj : col = j
   · subst col
-    simp only [if_pos]
+    change -(hcArm shape.cells (r,j) : ℤ) ≤ (if j = j then _ else _) ∧
+      (if j = j then _ else _) ≤ (hcLeg shape.cells (r,j) : ℤ)
+    simp only [if_pos rfl]
     by_cases hin : i ≤ r ∧ r ≤ u
     · by_cases he : r = u
       · subst r
         have wide : v < shape.rowLen u := YoungDiagram.mem_iff_lt_rowLen.mp huv
         rw [hcArm_rowLen, hcLeg_colLen]
-        simp only [hcRecord, hin, if_true]
+        simp only [hcRecord, if_pos hin, if_pos rfl]
         constructor <;> omega
       · have hm : (r+1,j) ∈ shape := shape.up_left_mem (by omega) hjv huv
         have more := hbound (r+1,j) hm
@@ -68,7 +73,9 @@ theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
         have colLen : r+1 < shape.colLen j := YoungDiagram.mem_iff_lt_colLen.mp hm
         have rowLen : j < shape.rowLen (r+1) := YoungDiagram.mem_iff_lt_rowLen.mp hm
         rw [hcArm_rowLen, hcLeg_colLen] at more ⊢
-        simp only [hcRecord, hin, if_true, he, if_false]
+        simp only [hcRecord, if_pos hin, if_neg he]
+        change -(↑(shape.rowLen r - (j+1)) : ℤ) ≤ h (r+1,j) + 1 ∧
+          h (r+1,j) + 1 ≤ (↑(shape.colLen j - (r+1)) : ℤ)
         constructor <;> omega
     · simpa only [hcRecord, hin, if_false] using hbound (r,j) hcell
   · simpa only [hj, if_false] using hbound (r,col) hcell
