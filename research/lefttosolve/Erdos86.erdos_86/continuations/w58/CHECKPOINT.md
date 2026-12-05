@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 20:45 UTC — handoff to the scheduled recovery worker
+
+The exact root still has one open obligation. The antipodal-geodesic bound, signed double-cover theorem, rooted price criterion and saturated six-axis characterization are committed and replayed. The live generation-six registry lease runs through 22:10:34 UTC. Five pinned Lean jobs remain queued. The next worker can acquire the explicit handoff and follow the signed-cycle dichotomy or repair a genuine Lean diagnostic. [Evidence, job IDs and exact next work](receipts/20261205T2045Z-live-handoff.json)
+
 ## December 5, 20:44 UTC — saturated balance is detected on six axes
 
 Replace each missing edge of an even-occupancy square by a retained three-edge detour. In a saturated graph this gives a negative retained closed walk of length at most 12 on at most six axes. Consequently a saturated graph avoiding these local cycles is exactly a fully frustrated positive-edge graph. If very few six-faces witness such cycles while density stays superhalf, a positive fraction of missing edges must have sublinear detour counts. [Proof and finite inequalities](saturated_signed_squares.md) · [Replay](short_negative_cycles.json)
