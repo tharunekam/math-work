@@ -54,10 +54,10 @@ theorem heavy_fourteen {A : Finset Plane} {u t d : ℝ}
     rw [classes]; simp [ne,mu,mt]
   have partition : (∑ k ∈ H, pairMultiplicity A k) + ∑ k ∈ rareDistances A, pairMultiplicity A k =
       ∑ k ∈ spectrum A, pairMultiplicity A k := sum_sdiff sub
-  have others := card_erase_of_mem hd
-  have lower : (∑ _k ∈ H.erase d, (14:ℕ)) ≤ ∑ k ∈ H.erase d, pairMultiplicity A k :=
-    sum_le_sum fun k hk => low k (mem_of_mem_erase hk)
-  simp only [sum_const,nsmul_eq_mul] at lower
+  have lower : 56 ≤ ∑ k ∈ H.erase d, pairMultiplicity A k := calc
+    56 = ∑ _k ∈ H.erase d, (14:ℕ) := by
+      simp [card_erase_of_mem hd,five,nsmul_eq_mul]
+    _ ≤ _ := sum_le_sum fun k hk => low k (mem_of_mem_erase hk)
   have split := sum_erase_add (s := H) (f := fun k => pairMultiplicity A k) hd
   have own := low d hd
   omega

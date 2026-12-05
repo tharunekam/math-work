@@ -85,7 +85,7 @@ theorem normalize {A : Finset Plane} {d : ℝ} (size : A.card=13)
     change g p=h (decode k) ↔ _
     rw [← old p,h.injective.eq_iff]
     exact eq_comm
-  rw [labels _ (inA _) _ (inA _) (f.injective.ne ne),fixed_codes]
+  rw [labels (f i) (inA (decode i)) (f j) (inA (decode j)) (f.injective.ne ne),fixed_codes]
   simp only [interpret]
   constructor
   · rintro ⟨k,hk|hk⟩
