@@ -1,5 +1,4 @@
-import FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite
-import Mathlib.Tactic
+import W390SingleFour
 
 /-! # Four-vertex restrictions and the edit budget for simultaneous removal -/
 
@@ -7,19 +6,13 @@ namespace W390
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
-def singleFour (H : Finset (Finset V)) : Finset (Finset V) :=
-  (Finset.univ.powersetCard 4).filter (fun S => (H.hypergraphInduce S).card = 1)
-
 def goodOn (H : Finset (Finset V)) (T : Finset V) : Prop :=
   ∀ S ⊆ T, S.card = 4 → ¬ S.powersetCard 3 ⊆ H ∧ (H.hypergraphInduce S).card ≠ 1
 
 def editCost (H G : Finset (Finset V)) : ℕ :=
   (H \ G).card + (G \ H).card
 
-theorem mem_singleFour {H : Finset (Finset V)} {S : Finset V} :
-    S ∈ singleFour H ↔ S.card = 4 ∧ (H.hypergraphInduce S).card = 1 := by
-  simp [singleFour, Finset.mem_powersetCard]
-
+omit [Fintype V] in
 theorem goodOn_mono {H : Finset (Finset V)} {T U : Finset V} (h : goodOn H U)
     (hTU : T ⊆ U) : goodOn H T := by
   intro S hST hS
@@ -68,6 +61,7 @@ theorem zero_bad_iff_good {H : Finset (Finset V)} (hfree : ¬ H.ContainsComplete
     obtain ⟨S, hS⟩ := Finset.card_pos.mp (Nat.pos_of_ne_zero hz)
     exact ((bad_sample_iff hfree _).mpr ⟨S, hS, Finset.subset_univ _⟩) h
 
+omit [Fintype V] in
 theorem editCost_comm (H G : Finset (Finset V)) : editCost H G = editCost G H := by
   simp only [editCost, Nat.add_comm]
 

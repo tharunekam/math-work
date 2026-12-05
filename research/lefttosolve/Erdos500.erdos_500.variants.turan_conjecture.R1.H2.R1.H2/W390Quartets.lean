@@ -1,6 +1,6 @@
 import W390PivotCount
 import W390Landmark
-import W390Removal
+import W390SingleFour
 
 /-! The actual bad-pivot sum is bounded by the number of induced one-edge four-sets. -/
 

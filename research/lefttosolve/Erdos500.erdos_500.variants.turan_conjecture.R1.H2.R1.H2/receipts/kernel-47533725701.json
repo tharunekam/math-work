@@ -1,0 +1,48 @@
+{
+  "commit": "dbf0d299c9ef5cd905109d3b4c7e3d8397a928ca",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W390Removal.lean": {
+      "sha256": "a52c36abcdff70291a1dd1db7b0610e6bb2b86473b1971862f1c288230a4b9ce",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Removal.olean",
+          "W390Removal.lean"
+        ],
+        "exit": 0,
+        "output": "W390Removal.lean:23:0: warning: automatically included section variable(s) unused in theorem `W390.goodOn_mono`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Removal.lean:71:0: warning: automatically included section variable(s) unused in theorem `W390.editCost_comm`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+      },
+      "passed": false,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390RemovalAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390.mem_singleFour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.goodOn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.goodOn_univ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.bad_sample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.zero_bad_iff_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.editCost_comm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.editCost_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  },
+  "passed": false
+}
