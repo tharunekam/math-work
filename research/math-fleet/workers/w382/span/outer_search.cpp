@@ -19,7 +19,8 @@ struct Edge {
 
 class Catalogue {
 public:
-    explicit Catalogue(int width, int threshold=19, bool use_verified_caps=false) : caps(width+1), triples(width), n(width) {
+    explicit Catalogue(int width, int threshold=19, bool use_verified_caps=false, std::size_t sample_stride=0)
+        : caps(width+1), triples(width), n(width), stride(sample_stride) {
         for (unsigned m=0; m<(1U<<17); ++m) {
             bool valid=true;
             for (int step=1; step<=5; ++step)
@@ -48,15 +49,20 @@ public:
         visit(0,0,threshold);
     }
     Bits profiles;
-    std::uint64_t nodes=0;
+    std::uint64_t nodes=0, exact_seen=0;
 private:
     std::vector<int> caps;
     std::vector<Bits> triples;
     int n;
+    std::size_t stride;
     void visit(int i, Mask mask, int need) {
         ++nodes;
         if (caps[n-i]<need) return;
-        if (i==n) {profiles.push_back(mask);return;}
+        if (i==n) {
+            if (!stride) profiles.push_back(mask);
+            else if (need==0 && exact_seen++ % stride==0) profiles.push_back(mask);
+            return;
+        }
         bool ok=true;
         for (Mask triple:triples[i]) if ((mask&triple)==triple) {ok=false;break;}
         if (ok) visit(i+1,mask|(Mask{1}<<i),need-1);
@@ -176,6 +182,16 @@ private:
 };
 
 int main(int argc,char **argv) {
+    if (argc==6 && std::string(argv[1])=="--sample") {
+        int width=std::stoi(argv[2]), population=std::stoi(argv[3]), stride=std::stoi(argv[4]);
+        if (width<17 || width>45 || population<1 || population>width || stride<1) return 2;
+        Catalogue catalogue(width,population,true,stride);
+        std::ofstream output(argv[5]);
+        for (Mask m:catalogue.profiles) output<<m<<'\n';
+        std::cerr<<catalogue.nodes<<" visited nodes, "<<catalogue.exact_seen
+                 <<" exact masks, "<<catalogue.profiles.size()<<" sampled\n";
+        return output?0:1;
+    }
     if (argc==5 && std::string(argv[1])=="--catalogue") {
         int width=std::stoi(argv[2]), threshold=std::stoi(argv[3]);
         if (width<17 || width>45 || threshold<1 || threshold>width) return 2;
