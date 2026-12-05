@@ -17,7 +17,7 @@
   "upstream_pr": null,
   "proof_complete": false,
   "phase": "research",
-  "as_of": "2026-12-05T21:43:49Z",
+  "as_of": "2026-12-05T21:59:04Z",
   "research": {
     "translation": "033ec43d",
     "multiplier_and_barriers": "a49879b7",
@@ -543,6 +543,24 @@
         "verify_thresholds.py": "2ae1f7924d7ead73a76bbcc8df25696569e968a4"
       },
       "full_target": "No matching asymptotic upper/lower order for Y is claimed."
+    },
+    "mixed_method_replay": {
+      "status": "ORIGINAL_FAILURE_ARCHIVED__NARROW_REPAIRS_SUBMITTED",
+      "original_run": 47551801763,
+      "job": 145772957107,
+      "original_artifact": 15955920504,
+      "original_sha256": "b28c4d5baad0c16fcb78fc6cac8580086ea9e0555556c1036b041a751425556a",
+      "original_clean_module_outputs": [
+        "DecisionLeafCount",
+        "MatchingGap"
+      ],
+      "original_problems": [
+        "CertificateBarrier was invoked before the archived WeightedCapacity dependency was copied or compiled.",
+        "PairClass.no_three_in_class timed out in the context-heavy subspan arithmetic."
+      ],
+      "corrected_head": "7300d82d8f5d60d0c43008f68155c38d24f8fd29",
+      "corrected_run": 47574185536,
+      "repairs": "Compile the pinned original WeightedCapacity first, prove the two subspan bounds and jump identities in isolated contexts, and discharge the 18 possible nonzero modulus-three cases by kernel decisions. The new gate checks all 13 named standard-axiom outputs and each module exit."
     }
   }
 }
