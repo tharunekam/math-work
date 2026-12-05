@@ -1,0 +1,11 @@
+# Central symmetry and the saturated even case of Erdős 132
+
+Let a finite centrally symmetric configuration have n = 2m ≥ 6 sites and at least m distinct lengths. If it has a single rare length, the already verified frequency budget forces exactly m lengths, the unique rare length has multiplicity 1, and every other length has multiplicity 2m+1. All multiplicities are then odd.
+
+Central inversion acts on unordered pairs. The only fixed pairs are the antipodal ones, so every odd-multiplicity length must occur on an antipodal pair. To rule out this possibility, translate the center to the origin and let T be the set of positive squared radii of sites. If r < s are two members of T, choose sites x and y with these squared radii. The lengths from x to y and to −y are both positive, so by assumption their squares are 4u and 4v for u,v in T. The parallelogram identity gives 2(u+v)=r+s. It also gives u,v<s: each squared distance is at most 2(r+s)<4s.
+
+Take the three least radii a < b < c if present. The first pair forces b=3a. The pairs (a,c) and (b,c) both use only a and b as lower radii. Consequently both a+c and b+c belong to {4a,8a,12a}, which is impossible because their difference is 2a. There are at most two positive squared radii, a and 3a.
+
+Any sites x,y of equal positive squared radius s that are distinct up to sign have positive squared lengths to y and −y. Both squares are strictly less than 4s and their sum is 4s. For s=a there are no eligible smaller radii. For s=3a both values must be 4a, and their sum 8a differs from 12a. Each radius therefore supports at most the two sites of one antipodal pair. The origin cannot coexist with a positive site when all lengths are antipodal: the distance to a site at the minimum positive squared radius a would require a positive squared radius a/4. Thus every such configuration has at most four sites. This argument uses only the parallelogram identity and also applies in higher-dimensional real inner-product spaces.
+
+The sources here target the centrally symmetric case with at least n/2 distinct lengths. The general planar Erdős 132 problem remains open. The branches are independent: ordered-edge parity is with the ramified worker, positive radius descent and the final finite cardinal bound with W50. The first module formalizes positive radius descent.
