@@ -27,7 +27,11 @@ jobs:
           leaf=Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean
           git fetch --no-tags --depth 1 --filter=blob:none origin afa62ea03b0556ffa517d73315a04252790f3ea3
           git show "FETCH_HEAD:$worker/proofs/$leaf" > "$RUNNER_TEMP/original.lean"
-          python3 "$worker/audit/pack_seed19.py" "$RUNNER_TEMP/original.lean" "$RUNNER_TEMP/packed.lean"
+          git fetch --no-tags --depth 1 --filter=blob:none origin b6e50f48747ac60f732bb04ce62b2e8624e9a1f9
+          git show "FETCH_HEAD:$worker/audit/pack_seed19.py" > "$RUNNER_TEMP/pack_seed19.py"
+          git show "FETCH_HEAD:$worker/bridge/SemanticToH3.lean" > "$RUNNER_TEMP/bridge.lean"
+          test "$(git hash-object "$RUNNER_TEMP/bridge.lean")" = a908103c64544e4950579f735ec8f1079c374d1a
+          python3 "$RUNNER_TEMP/pack_seed19.py" "$RUNNER_TEMP/original.lean" "$RUNNER_TEMP/packed.lean" --bridge "$RUNNER_TEMP/bridge.lean"
           cmp "$worker/audit/Seed19Packed.lean" "$RUNNER_TEMP/packed.lean"
       - name: Install pinned Lean
         shell: bash
