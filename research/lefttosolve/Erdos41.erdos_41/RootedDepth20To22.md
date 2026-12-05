@@ -1,6 +1,6 @@
 # Prescribed depth-fourteen optimum through ranks 20–22
 
-Fix the increasing prefix `[0,1,4,26,38,83,126,300,393,546,769,1007,1297,1566]`. For a terminal rank (N), minimize the largest one-based ratio (a_i/i^3) over all increasing (B_3) rows of length (N) extending this prefix. The following finite computational results were reproduced by exhaustive enumeration. The positive witnesses are formally proved by `Rooted20To22Upper.lean`. The concrete strict refutations still require Lean kernel receipts.
+Fix the increasing prefix `[0,1,4,26,38,83,126,300,393,546,769,1007,1297,1566]`. For a terminal rank (N), minimize the largest one-based ratio (a_i/i^3) over all increasing (B_3) rows of length (N) extending this prefix. The following finite computational results were reproduced by exhaustive enumeration. The Lean kernel has verified all three attaining witnesses in `Rooted20To22Upper`. At rank 20, `Erdos41.RootedDepth20Minimax.sharp` proves the ordinary finite minimax statement, including its universal lower bound. At ranks 21 and 22 the lower bounds in this note currently come from enumeration.
 
 | Final rank | Minimum ratio | Rank of equality | Unique tail at that ratio |
 | ---: | ---: | ---: | --- |
@@ -34,4 +34,4 @@ The lower bounds need only sound exclusions. The following strict trees omit mos
 
 For rank 22 the unrestricted one-copy tree has exactly two strict terminal rows. Its two violating adjacent pairs are (3617,4127) and (4940,5450). Both share the equation (2x+546=1566+2y) with (x=y+510). The checked generic exclusion in `FrontierExactBitset.sparse_excludes` accepts both candidates in its finite list of special entries.
 
-Run `node rooted_14_frontiers_20_22.mjs` to reproduce all strict and inclusive counts, relaxed counts, unique tails, and direct triple checks. The finite tree refutations remain to be checked under the Lean kernel. The positive B₃ proofs and their one-based deadlines are checked under the standard axioms in `Rooted20To22Upper.lean`. These results concern one fixed initial row and a finite maximum and do not yield the infinite liminf statement.
+Run `node rooted_14_frontiers_20_22.mjs` to reproduce all strict and inclusive counts, relaxed counts, unique tails, and direct triple checks. The kernel receipts for the witnesses and the rank-20 search shards are in `receipts/rooted20-to22-upper-local.txt` and `receipts/rooted20-strict-tree-local.txt`. The combined sharp statement is recorded in `receipts/rooted20-minimax-local.txt`. These results quantify a finite maximum for one fixed initial row. Erdős 41 asks about the asymptotic counting function for every infinite B₃ set.

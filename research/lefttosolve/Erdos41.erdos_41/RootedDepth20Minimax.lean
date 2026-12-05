@@ -19,10 +19,10 @@ theorem sharp :
       ∃ i : Fin 6, 7330*(14+i.val+1)^3 ≤ 6859*(xs[i.val]?.getD 0) := by
   refine ⟨Rooted20To22Upper.attained_20,?_⟩
   intro xs hl hi hb
-  have prefix : RootedDepth20Lower.reversedPrefix.reverse=Rooted20To22Upper.fixedPrefix := by decide
+  have hPrefix : RootedDepth20Lower.reversedPrefix.reverse=Rooted20To22Upper.fixedPrefix := by decide
   apply RootedCubicBridge.exists_large (q:=6859) (p:=7330) (depth:=14)
-    (by decide) RootedDepth20Lower.reversedPrefix xs _ hl (by simpa [prefix] using hi)
-    (by simpa [prefix] using hb)
+    (by decide) RootedDepth20Lower.reversedPrefix xs _ hl (by simpa [hPrefix] using hi)
+    (by simpa [hPrefix] using hb)
   intro P hP hr hx hf
   exact RootedDepth20Lower.strict_refuted hP xs hr hx hl hf
 
