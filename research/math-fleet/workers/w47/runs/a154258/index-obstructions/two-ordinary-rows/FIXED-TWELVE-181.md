@@ -1,0 +1,5 @@
+# Sharp index 181 with four prescribed small-prime residues
+
+On odd inputs fix the covering prime classes 2 mod 3, 2 mod 5, 6 mod 7 and 4 mod 11. Any eight further distinct odd prime classes leave an admissible shift in the four ordinary rows 2,4,5,7 with squared index at most 181. This remains valid for primes of any size and period. The bound is exact, by the twelve-prime progression and explicit 75-digit input in ODD-TWELVE-181.md.
+
+After removing the shifts already hit by the four fixed classes, 82 distinct shifts through t=181 remain. The independent-pairs relaxation constructs 307 remaining groups with at least three potential hits, forbids any second residue choice for the four assigned primes, and lets every unused slot cover any two points. A complete search returns infeasible in 4998 nodes (3188 capacity rejections). Run `node verify-fixed-twelve-181.mjs`. The four fixed residues are hypotheses of this upper bound; the unrestricted twelve-prime problem permits different choices or omissions.
