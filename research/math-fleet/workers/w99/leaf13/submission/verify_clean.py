@@ -43,6 +43,12 @@ receipt = {'command':cmd,'exit':rc,'source_sha256':SOURCE,'clean_branch':git(che
 verdict=json.loads((out/'verdict.json').read_text())
 if rc != 0 or verdict.get('verdict') != 'accepted' or verdict.get('target') != 'OMA.R_'+TARGET.rsplit('.',1)[0].replace('.','_')+'.H3':
     raise SystemExit('The official clean-branch verdict did not accept the exact target.')
+decision_file = Path(__file__).with_name('priority-audit.json')
+if decision_file.is_file():
+    decision = json.loads(decision_file.read_text()).get('decision')
+    if decision == 'WITHHOLD_MATHEMATICAL_OVERLAP':
+        print(f'Kernel acceptance recorded for {head}; earlier mathematical implication is documented.')
+        raise SystemExit(0)
 context={'target':TARGET,'file':FILE,'source':SOURCE,'head':head,'base':base,'formal':pin,'url':args.receipt_url,'lean':receipt['lean'],'reason':verdict['reason']}
 body = (Path(__file__).with_name('batch-body.md')).read_text()
 for key,value in context.items():
