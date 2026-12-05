@@ -69,7 +69,7 @@ theorem periodKernel_one_integral : (∫ x in 0..(1/2:ℝ), periodKernel 1 x) = 
     have hc : 0 < Real.cos (π*x/2) :=
       Real.cos_pos_of_mem_Ioo ⟨by linarith [Real.pi_pos], by linarith [Real.pi_pos]⟩
     have hv : HasDerivAt (fun u : ℝ => π*u/2) (π/2) x := by
-      convert (((hasDerivAt_id x).const_mul π).div_const 2) using 1 <;> simp
+      simpa only [id_eq, mul_one] using (((hasDerivAt_id x).const_mul π).div_const 2)
     have ha := ((Real.hasDerivAt_tan hc.ne').comp x hv).const_mul π
     have he : π * ((1 / Real.cos (π*x/2)^2) * (π/2)) = periodKernel 1 x := by
       rw [periodKernel_one hx]

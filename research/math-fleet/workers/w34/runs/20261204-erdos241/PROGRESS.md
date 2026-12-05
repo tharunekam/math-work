@@ -505,3 +505,7 @@ The original core run 47475839679 accepted 236 named declarations in 40 modules,
 ## 2026-12-05 05:41:47 UTC Reflected-root density at the scalar threshold
 
 The new written argument proves that, at scalar saturation, at least 3/5 of the limiting root intensity consists of zeros shared with the reflected conjugate, counting multiplicity. A sharper bound is the integral of the reciprocal of the spectral occupancy weight in the manuscript. The result uses a bandlimited interpolation operator and stationarity to control the density of unmatched zero jets. It strengthens the previous qualitative common-zero obstruction. The interval conjecture remains open.
+
+## 2026-12-05T05:47:07Z Late-record root reduction verified
+
+Run [47484572034](https://github.com/tharunekam/math-work/actions/runs/47484572034) compiled and audited 249 named declarations in 44 of the 52 requested modules. In particular, `W34LateRecords.root_iff_lateUpper` reduces the exact upstream interval conjecture to the late-record inequality stated in `ProofSkeleton.lean`. The signed difference expansion, positive prefix estimates and Mellin Cauchy bound also passed. Eight modules failed, five through imports. This checkpoint corrects the three first-order failures and the Mellin sequence-focus style warning. All 303 original artifact members were checked against their Git blob hashes. The root remains open with one placeholder in the excluded skeleton.

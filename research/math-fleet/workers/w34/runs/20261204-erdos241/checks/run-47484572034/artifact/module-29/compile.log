@@ -1,0 +1,22 @@
+/home/runner/work/_temp/w34-lean-7ntfgt93/W34EndpointVariation.lean:77:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∫ (a : ℝ), 3 * P a + Q a
+in the target expression
+  4 * ∫ (a : ℝ), V a ≤ ∫ (x : ℝ), ((fun x => 3 * P x) + Q) x
+
+G : ℝ → ℝ
+hG : Continuous G
+hn : ∀ (t : ℝ), 0 ≤ G t
+hi : Integrable (fun t => G t ^ 4) volume
+s : ℝ
+hs : 0 < s
+h : ℝ
+hvar : energy G ≤ ∫ (t : ℝ), G t ^ 3 * G (s * t) * mask (h * (s * t))
+P : ℝ → ℝ := fun t => G t ^ 4 * mask (h * s * t)
+Q : ℝ → ℝ := fun t => G (s * t) ^ 4 * mask (h * (s * t))
+V : ℝ → ℝ := fun t => G t ^ 3 * G (s * t) * mask (h * (s * t))
+hpi : Integrable P volume
+hqi : Integrable Q volume
+hPQ : ∀ (t : ℝ), 4 * V t ≤ 3 * P t + Q t
+hvi : Integrable V volume
+hineq : 4 * ∫ (a : ℝ), V a ≤ ∫ (x : ℝ), ((fun x => 3 * P x) + Q) x
+⊢ 3 * loss G (h * s) + s⁻¹ * loss G h ≤ (s⁻¹ - 1) * energy G

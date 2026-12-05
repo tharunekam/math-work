@@ -74,6 +74,7 @@ theorem scaled_first_variation (G : ℝ → ℝ) (hG : Continuous G) (hn : ∀ t
       change V t ≤ 3 * P t + Q t
       linarith [hPQ t]
   have hineq := integral_mono (hvi.const_mul 4) ((hpi.const_mul 3).add hqi) hPQ
+  change (∫ t : ℝ, 4 * V t) ≤ ∫ t : ℝ, 3 * P t + Q t at hineq
   rw [integral_const_mul, integral_add (hpi.const_mul 3) hqi, integral_const_mul] at hineq
   have hQs : (∫ t : ℝ, Q t) = s⁻¹ * moment G h := by
     simpa only [Q, moment, abs_of_pos (inv_pos.mpr hs), smul_eq_mul] using

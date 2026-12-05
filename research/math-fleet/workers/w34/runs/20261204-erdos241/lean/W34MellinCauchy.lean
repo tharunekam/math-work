@@ -32,7 +32,7 @@ theorem weighted_square_log (f : ℝ → ℝ) (hf : Continuous f)
       have ht' := hB.trans_le ht.1
       have he : (t * f t ^ 2 - (2 * v) * f t) + v ^ 2 * t⁻¹ = (t * f t - v) ^ 2 / t := by
         field_simp [ht'.ne']
-        <;> ring
+        ring
       rw [he]
       exact div_nonneg (sq_nonneg _) ht'.le
     rw [intervalIntegral.integral_add (h1.sub h2) h3,

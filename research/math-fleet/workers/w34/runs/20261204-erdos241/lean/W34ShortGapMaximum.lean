@@ -15,8 +15,9 @@ theorem occupancy_le {A : Finset ℕ} (h : IsB3 A) {a b T : ℕ} (hw : a-b≤T) 
     rcases Finset.mem_inter.mp hx with ⟨hxA,hxI⟩
     rcases Finset.mem_Ioo.mp hxI with ⟨hbx,hxa⟩
     apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_Icc.mpr ⟨by omega,by omega⟩,?_⟩
-    simpa only [one_mul,Nat.sub_add_cancel hbx.le] using hxA
+    change x-b ∈ Finset.Icc 1 T ∧ 1*(x-b)+b ∈ A
+    refine ⟨Finset.mem_Icc.mpr ⟨by omega, by omega⟩, ?_⟩
+    simpa only [one_mul, Nat.sub_add_cancel hbx.le] using hxA
   · intro x hx y hy heq
     rcases Finset.mem_Ioo.mp (Finset.mem_inter.mp hx).2 with ⟨hbx,_⟩
     rcases Finset.mem_Ioo.mp (Finset.mem_inter.mp hy).2 with ⟨hby,_⟩
