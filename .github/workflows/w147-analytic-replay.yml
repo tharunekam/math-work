@@ -1,0 +1,86 @@
+name: W147 credited analytic dependency and bridge
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - .github/workflows/w147-analytic-replay.yml
+      - research/math-fleet/workers/w147/analytic/WPAbsoluteConvergence.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w147-analytic-replay
+  cancel-in-progress: true
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w147/analytic
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean release and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results modules
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Reproduce the historical proof and compile the WP bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s\n' "$GITHUB_SHA" > results/worker-commit.txt
+          python3 - <<'PY'
+          import json, hashlib, pathlib, urllib.request
+          meta = json.loads(pathlib.Path("worker/research/math-fleet/workers/w147/analytic/PRIOR-WORK.json").read_text())
+          url = "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/"+meta["landingCommit"]+"/"+meta["path"]
+          with urllib.request.urlopen(url, timeout=60) as r:
+              source = r.read()
+          assert hashlib.sha256(source).hexdigest() == meta["sha256"]
+          assert hashlib.sha1(b"blob "+str(len(source)).encode()+b"\0"+source).hexdigest() == meta["blob"]
+          lines = source.splitlines(keepends=True)
+          assert lines[1] == b"import Mathlib\n"
+          assert lines[7502].startswith(b"/- ===== end BSD/AbsoluteConvergence.lean")
+          pathlib.Path("modules/AcceptedAbscissa.lean").write_bytes(b"".join(lines[1:7503])+b"\n#print axioms BSDResearch.LSeriesSummable_of_three_halves_lt_re\n")
+          PY
+          cp worker/research/math-fleet/workers/w147/analytic/WPAbsoluteConvergence.lean modules/
+          sha256sum modules/*.lean > results/source-sha256.txt
+          cd formal
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
+          cd ../modules
+          for module in AcceptedAbscissa WPAbsoluteConvergence; do
+            /usr/bin/time -v -o "../results/$module.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          for name, declarations in [('AcceptedAbscissa',['BSDResearch.LSeriesSummable_of_three_halves_lt_re']),('WPAbsoluteConvergence',['abscissa_le_three_halves','moments_of_agreement'])]:
+              lines=Path('../results/'+name+'.log').read_text().splitlines()
+              for decl in declarations:
+                  matches=[s for s in lines if decl+"'" in s and 'depends on axioms' in s]
+                  assert len(matches)==1,(decl,matches)
+                  axioms=set(matches[0].split('[')[-1].rstrip(']').split(', '))
+                  assert axioms <= {'propext','Classical.choice','Quot.sound'}, (decl,axioms)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-analytic-replay
+          path: results/
