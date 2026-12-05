@@ -1,0 +1,137 @@
+name: W47 verify W103 public reduction
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - '.github/workflows/w47-w103-clean.yml'
+      - 'research/math-fleet/workers/w47/publication/w103-clean-request.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 185
+    env:
+      REQUEST: research/math-fleet/workers/w47/publication/w103-clean-request.json
+      TARGET: reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean
+      CANONICAL: ea53d937f249c08153c7a090d0104e71ca00c4a7
+      BLOB: 85dabc01ee22d333069987f3206526bf4604fbbd
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+      OMA_FC: ${{ github.workspace }}/formal
+      OMA_CHECK_GIT_SOURCE: '1'
+    steps:
+      - name: Fetch the W47 verification request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w47/publication/w103-clean-request.json
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the immutable public source
+        id: source
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(jq -er '.fork_head | select(type == "string" and test("^[a-f0-9]{40}$"))' "evidence/$REQUEST")
+          printf 'head=%s\n' "$head" >> "$GITHUB_OUTPUT"
+      - name: Fetch the exact public fork head and its parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.source.outputs.head }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos552.*
+      - name: Verify the exact base, sole-file diff, upstream prerequisites, blob and lint
+        shell: bash
+        env:
+          HEAD_SHA: ${{ steps.source.outputs.head }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$HEAD_SHA"
+          test "$(git show -s --format=%P HEAD)" = "$CANONICAL"
+          test "$(git diff --name-status "$CANONICAL" HEAD)" = "$(printf 'A\t%s' "$TARGET")"
+          test "$(git rev-parse "HEAD:$TARGET")" = "$BLOB"
+          test "$(git hash-object "$TARGET")" = "$BLOB"
+          test "$(jq -r '.meta.upstreamCommit' data/catalog.json)" = "$FORMAL"
+          test "$(git rev-parse HEAD:tools)" = "$(git rev-parse "$CANONICAL:tools")"
+          test "$(git rev-parse HEAD:data)" = "$(git rev-parse "$CANONICAL:data")"
+          for prerequisite in reductions/Erdos552.erdos_552.parts.ii.R2.lean reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.lean; do
+            git rev-parse "$CANONICAL:$prerequisite" >> ../results/prerequisites.txt
+          done
+          git diff --name-status "$CANONICAL" HEAD > ../results/diff.txt
+          cp "$TARGET" ../results/submitted.lean
+          sha256sum "$TARGET" tools/check.sh tools/lint.py > ../results/input-sha256.txt
+          printf 'fork_head=%s\nbase=%s\npath=%s\nblob=%s\n' "$HEAD_SHA" "$CANONICAL" "$TARGET" "$BLOB" | tee ../results/git-inputs.txt
+          python3 -I tools/lint.py "$TARGET" data/catalog.json 2>&1 | tee ../results/lint.log
+      - name: Fetch the catalog's Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned runtime and obtain the Mathlib cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          exec > >(tee results/bootstrap.stdout) 2> >(tee results/bootstrap.stderr >&2)
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          success=0
+          for attempt in 1 2 3; do
+            if lake exe cache get; then success=1; break; fi
+            sleep 15
+          done
+          test "$success" = 1
+          lean --version | tee ../results/lean-version.txt
+          sha256sum "$(elan which lean)" > ../results/lean-executable.sha256
+          cp lean-toolchain lake-manifest.json ../results/
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/package-pins.tsv
+          while read -r name rev; do
+            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < ../results/package-pins.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Run the unmodified official checker on the public commit
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          verdict="$GITHUB_WORKSPACE/results/verdict.json"
+          printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%s bash tools/check.sh %s %s\n' "$OMA_FC" "$TARGET" "$verdict" | tee ../results/command.txt
+          bash tools/check.sh "$TARGET" "$verdict" 2>&1 | tee ../results/check.log
+          jq -e --arg path "$TARGET" '.file == $path and .verdict == "accepted"' "$verdict"
+          test "$(git hash-object "$TARGET")" = "$BLOB"
+          printf '0\n' > ../results/checker-exit.txt
+          {
+            printf '\x60\x60\x60text\n'
+            cat ../results/git-inputs.txt ../results/lean-version.txt ../results/command.txt "$verdict"
+            printf '\nchecker_exit=0\n\x60\x60\x60\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve the public-head checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w47-w103-clean-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
