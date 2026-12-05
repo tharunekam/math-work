@@ -1,0 +1,35 @@
+name: W113 check the exact regular Vega13 weighted cuts
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/regular-center/regular-cut-request.json
+permissions:
+  contents: read
+concurrency:
+  group: w113-regular-center-cut-classification
+  cancel-in-progress: false
+jobs:
+  cuts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 220
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: control
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-uniform/regular-center/
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard*
+      - uses: ./control/.github/actions/w113-modular-lean
+      - name: Check the weighted packing and every original binary cut
+        run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/check_regular_cuts.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-regular-center-exact-cuts-${{ github.sha }}
+          path: regular-cut-verdict/
+          if-no-files-found: warn
+          retention-days: 30
