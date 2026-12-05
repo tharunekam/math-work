@@ -92,6 +92,19 @@ theorem rare_of_bounded_directions (A : Finset Plane) (m B : ℕ) (size : m < A.
     rw [eq] at on
     exact (not_lt_of_ge on) larger
 
+/-- A division-free form makes the growth consequence immediate. -/
+theorem card_le_angular (A : Finset Plane) (B : ℕ) (pos : 0 < B)
+    (directions : ∀ d : ℝ, (axes A d).card ≤ B) :
+    A.card ≤ ((rareDistances A).card*B+1)*B := by
+  by_contra! h
+  let k := (rareDistances A).card*B+1
+  have product : k*B < A.card := h
+  have bound := rare_of_bounded_directions A k B
+    ((Nat.le_mul_of_pos_right k pos).trans_lt product) product.le directions
+  change (rareDistances A).card*B+1 ≤ (rareDistances A).card*B at bound
+  omega
+
 end Erdos132.AngularBound
 
 #print axioms Erdos132.AngularBound.rare_of_bounded_directions
+#print axioms Erdos132.AngularBound.card_le_angular
