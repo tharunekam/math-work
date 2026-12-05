@@ -1,0 +1,19 @@
+Verified in two direct tool-run shell checks on 2026-12-05 UTC. This transcript records their commands and outputs. The separate replay-check.sh writes its fresh process output to replay.log.
+
+Compiler: Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Working directory: /workspace/scratch/70f926710600/session/proof/research/lefttosolve/Erdos19.erdos_19
+LEAN_PATH=/workspace/scratch/70f926710600/lean-env/starter-build
+Compiler path: /home/agent/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean
+
+First shell (tool session 32243):
+  lean -j 1 -DwarningAsError=true -o "$LEAN_PATH/ResidualThirteenExample.olean" ResidualThirteenExample.lean && lean -j 1 -DwarningAsError=true -o "$LEAN_PATH/ThirteenStarters.olean" ThirteenStarters.lean
+  Exit: 0. Stdout/stderr: empty. Both new .oleans exist in LEAN_PATH.
+
+Second shell (tool session 69576) used the same compiler via LD_LIBRARY_PATH=/tmp/w107-starter-toolchain:
+  { cat ThirteenStarters.lean; echo '#print axioms Erdos19Packing.ThirteenStarters.certificate'; } | lean -j 1 -DwarningAsError=true --stdin
+  Exit: 0. Output:
+'Erdos19Packing.ThirteenStarters.certificate' does not depend on any axioms
+
+Source hashes:
+9fc8112691dbae9e3b1742e7b0ec2aa8863c82df371f615cf26c01ba33c985b7  session/proof/research/lefttosolve/Erdos19.erdos_19/ResidualThirteenExample.lean
+1423c37de0a4b1df432cbc22971a0d450243405a2ae0ec0779e032ce2dfbfc3d  session/proof/research/lefttosolve/Erdos19.erdos_19/ThirteenStarters.lean
