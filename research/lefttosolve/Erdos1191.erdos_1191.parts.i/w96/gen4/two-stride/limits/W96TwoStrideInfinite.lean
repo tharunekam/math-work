@@ -95,20 +95,25 @@ theorem infinite_matched (F : Finset ℕ) (sidF : IsSidon (F : Set ℕ)) :
   have step (j : ℕ) : (s j).1 ⊆ (s (j+1)).1 ∧ Matched ((s (j+1)).1 : Set ℕ) j :=
     ⟨(extend (s j).1 (s j).2 j).choose_spec.1, (extend (s j).1 (s j).2 j).choose_spec.2.2⟩
   have mono : Monotone (fun j => (s j).1) := monotone_nat_of_le_succ fun j => (step j).1
-  have into (j : ℕ) : ((s j).1 : Set ℕ) ⊆ A := Set.subset_iUnion _ j
-  have matches (j : ℕ) : Matched A j := enlarge (into (j+1)) (step j).2
-  refine ⟨A, into 0, ?_, ?_, matches⟩
+  have into (j : ℕ) : ((s j).1 : Set ℕ) ⊆ A := by
+    intro x hx
+    exact Set.mem_iUnion.mpr ⟨j, hx⟩
+  have locate {x : ℕ} (hx : x ∈ A) : ∃ j, x ∈ (s j).1 := by
+    change x ∈ ⋃ j : ℕ, ((s j).1 : Set ℕ) at hx
+    exact Set.mem_iUnion.mp hx
+  have hpeak (j : ℕ) : Matched A j := enlarge (into (j+1)) (step j).2
+  refine ⟨A, into 0, ?_, ?_, hpeak⟩
   · intro finite
     obtain ⟨m, bound⟩ := finite.bddAbove
-    obtain ⟨_, u, _, E, _, _, high, _, _, nonempty, _, marks⟩ := matches m
+    obtain ⟨_, u, _, E, _, _, high, _, _, nonempty, _, marks⟩ := hpeak m
     obtain ⟨x, hx⟩ := nonempty
     have small : u+x ≤ m := bound (marks x hx).1
     omega
   · intro a ha b hb c hc d hd eqn
-    obtain ⟨i, hi⟩ := Set.mem_iUnion.mp ha
-    obtain ⟨j, hj⟩ := Set.mem_iUnion.mp hb
-    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp hc
-    obtain ⟨l, hl⟩ := Set.mem_iUnion.mp hd
+    obtain ⟨i, hi⟩ := locate ha
+    obtain ⟨j, hj⟩ := locate hb
+    obtain ⟨k, hk⟩ := locate hc
+    obtain ⟨l, hl⟩ := locate hd
     let m := max (max i j) (max k l)
     exact (s m).2 a (mono (by dsimp [m]; omega : i ≤ m) hi)
       b (mono (by dsimp [m]; omega : j ≤ m) hj)

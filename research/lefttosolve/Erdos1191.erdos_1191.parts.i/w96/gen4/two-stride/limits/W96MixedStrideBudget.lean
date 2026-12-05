@@ -54,6 +54,7 @@ theorem population_budget {ι : Type*} (I : Finset ι) (A : Set ℕ) (sid : IsSi
         exact Prod.ext (Nat.add_right_cancel centers) rfl
       · rintro ⟨z,k⟩ hz
         obtain ⟨hk, x, hx, eqn⟩ := mem_filter.mp (mem_sigma.mp hz).2
+        change x + ratio i*k = z at eqn
         subst z
         exact ⟨(x,k), mem_product.mpr ⟨hx,hk⟩, rfl⟩
     simpa only [card_product, card_range, card_sigma, Nat.mul_comm] using bij.symm
@@ -78,11 +79,16 @@ theorem population_budget {ι : Type*} (I : Finset ι) (A : Set ℕ) (sid : IsSi
       obtain ⟨_, b, hb, bz⟩ := mem_filter.mp (mem_product.mp ix).2
       obtain ⟨_, c, hc, cw⟩ := mem_filter.mp (mem_product.mp jx).1
       obtain ⟨_, d, hd, dw⟩ := mem_filter.mp (mem_product.mp jx).2
+      change a + ratio i*k = z at az
+      change b + ratio i*l = z at bz
+      change c + ratio j*k = w at cw
+      change d + ratio j*l = w at dw
+      change k < l at kl
       have first := congrArg (step i * ·) (az.trans bz.symm)
       have second := congrArg (step j * ·) (cw.trans dw.symm)
       simp only [Nat.mul_add, ← Nat.mul_assoc, common i hi] at first
       simp only [Nat.mul_add, ← Nat.mul_assoc, common j hj] at second
-      have ordered := Nat.mul_lt_mul_of_pos_left kl hQ
+      have ordered : Q*k < Q*l := Nat.mul_lt_mul_of_pos_left kl hQ
       have sumEq : (base i+step i*a)+(base j+step j*d) = (base j+step j*c)+(base i+step i*b) := by
         omega
       rcases sid _ (marks i hi a ha) _ (marks j hj c hc) _ (marks j hj d hd)
@@ -96,11 +102,12 @@ theorem population_budget {ι : Type*} (I : Finset ι) (A : Set ℕ) (sid : IsSi
           omega
         have ac := Nat.eq_of_mul_eq_mul_left pos (Nat.add_left_cancel he.1)
         subst c
-        have zw := az.symm.trans cw
+        have zw : z = w := az.symm.trans cw
         subst w
         rfl
-      · have impossible := he.1
-        omega
+      · have same : step i*a = step i*b := Nat.add_left_cancel he.1
+        have bad : Q*k = Q*l := Nat.add_left_cancel (by simpa only [same] using first)
+        exact (Nat.ne_of_lt ordered bad).elim
   have total : (∑ i ∈ I, budget i) ≤ h.choose 2 := by
     simpa only [T, pairs, budget, card_sigma, card_product_filter_lt, card_range] using inject
   have one (i : ι) (hi : i ∈ I) :
