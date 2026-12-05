@@ -1,0 +1,81 @@
+name: W147 registered Sha prime kernels
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - .github/workflows/w147-registered-prime-kernel.yml
+      - research/math-fleet/workers/w147/sha-prior/**
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w147-registered-prime-kernel
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w147/sha-prior
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0fc25ebec133404b0ba28ea80a6abadb7f1953ee
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H1.lean
+            /reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R3*.lean
+            /statements/wp-birch-and-swinnerton-dyer-conjecture.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact historical proof and registered WP statement
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results modules
+          test "$(git -C canonical rev-parse HEAD)" = 0fc25ebec133404b0ba28ea80a6abadb7f1953ee
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          python3 worker/research/math-fleet/workers/w147/sha-prior/stage_replay.py canonical modules results
+          echo "$GITHUB_SHA" > results/worker-commit.txt
+      - name: Install pinned Lean and compile the trusted registry prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"
+          sh "$RUNNER_TEMP/elan.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjectures.Millennium.BSD
+      - name: Check the unmodified descent and transfer through the exact quotient
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
+          cd ../modules
+          while IFS= read -r module; do
+            label="${module##*/}"
+            /usr/bin/time -v -o "../results/$label.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$label.log"
+          done < ../results/order.txt
+          python3 ../worker/research/math-fleet/workers/w147/sha-prior/check_axioms.py ../results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-registered-prime-kernel
+          path: results/
