@@ -41,9 +41,19 @@ def parse(kind,raw):
   elif kind!='root' and names[kind].fullmatch(path):result[kind+'/'+path.decode()]={'mode':mode.decode(),'object':oid}
  return result
 
+def buffered_trees(kind, group):
+ from git_memory import fetch_trees
+ result={}
+ for start in range(0,len(group),10):
+  for oid,raw in fetch_trees(group[start:start+10]).items():
+   result[oid]=parse(kind,raw)
+ return result
+
 def one(kind,group):
  for attempt in range(3):
   try:
+   if kind!='commit' and (os.environ.get('W68_GIT_MEMORY_FOR_TREES')=='1' or shutil.disk_usage(here).free<8*1024*1024):
+    return buffered_trees(kind,group)
    for _ in range(18):
     if shutil.disk_usage(here).free>12*1024*1024:break
     time.sleep(4)
