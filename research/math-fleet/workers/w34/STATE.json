@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T06:18:21Z",
+  "timestamp": "2026-12-05T06:29:46Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "f4a1c3615c9dc00257ffc5826638ff6c016c2c41",
   "generation": 2,
@@ -57,7 +57,7 @@
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Prove W34LateRecords.LateUpper for regularized extremal maxima with N ≥ 200K. Recheck the short-gap estimate and the Mellin development.",
+  "next_action": "Prove the coefficient-one bound W34RecordPerturbation.MarkedUpper. Verify the analytic endpoint budgets and aggregate pair-sum count.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "ff236c248e8346265e4d7c42cffc19a2024584fd",
@@ -330,8 +330,8 @@
     }
   ],
   "verified_root_reductions": {
-    "source_commit": "8bfbf79c4007eea4c42daf6340998641feae982e",
-    "run_id": 47484572034,
+    "source_commit": "c6965e868477b098245ceca4934c9419332f0327",
+    "run_id": 47488192967,
     "status": "compiled_and_audited",
     "declarations": [
       "W34VerifiedLowerBridge.root_iff_cubic_upper",
@@ -340,7 +340,8 @@
       "W34SpreadReduction.root_iff_spreadUpper",
       "W34SeparatedRoot.root_iff_separatedUpper",
       "W34FiniteRecords.root_iff_recordUpper",
-      "W34LateRecords.root_iff_lateUpper"
+      "W34LateRecords.root_iff_lateUpper",
+      "W34RecordPerturbation.root_iff_markedUpper"
     ],
     "lower_construction": {
       "commit": "376d9f4680c31697433c5452c268a9c3feadc85c",
@@ -349,27 +350,27 @@
       "sha256": "fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a",
       "bytes": 152967
     },
-    "remaining_goal": "W34LateRecords.LateUpper: for every positive ε and every T choose K ≥ T, K > 0, so every N ≥ 200K attaining the regularized record, with a spread, separated maximum-cardinality strong B3 set and N ≤ |A|³, satisfies score K N ≤ 1 + ε.",
+    "remaining_goal": "W34RecordPerturbation.MarkedUpper: the coefficient-one bound on regularized late records among spread, Fourier-separated extremizers with binary-shift and large-subset near-collision certificates.",
     "root_status": "IN_PROGRESS",
     "official_checked": false,
     "original_lower_bridge_receipt_run": 47462831618,
-    "receipt_sha256": "b6b5910845958a1dd6e54e2c7e875148171f37ac094555c11f0945a2596a58d9"
+    "receipt_sha256": "04973cbbc65fb0bb51bd53ce6c53e7222bd75efc795a8e19b592b42485027c0f"
   },
   "excluded_root_skeleton": {
     "path": "research/math-fleet/workers/w34/runs/20261204-erdos241/ProofSkeleton.lean",
-    "source_git_blob": "633b52a45a229ceb7336d174608fe594553c39c0",
-    "sha256": "f4614265f4dac1160291925eadad22854cc0eccc20497e2f30bafd8f5807a41c",
+    "source_git_blob": "384582acca5c364f569c5fba205cc3393e6f9994",
+    "sha256": "5d86863c13a62c8890b1334361f16881f4cb36664983582d4de237a389b78eac",
     "remaining_placeholders": 1,
-    "open_declaration": "W34RootResearch.late_upper",
-    "remaining_type": "W34LateRecords.LateUpper",
+    "open_declaration": "W34RootResearch.marked_upper",
+    "remaining_type": "W34RecordPerturbation.MarkedUpper",
     "derived_root_type": "type_of% @Erdos241.erdos_241",
-    "last_verified_reduction_run": 47484572034,
+    "last_verified_reduction_run": 47488192967,
     "development_request_includes_skeleton": false,
     "official_checked": false
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-05T06:18:21Z",
+    "requested_at": "2026-12-05T06:29:46Z",
     "scope": "complete transitive source closure for the listed root reduction and independent mathematical endpoints",
     "requested_endpoints": [
       "W34LateRecords",
@@ -388,7 +389,7 @@
     ],
     "module_count": 56,
     "requested_declarations": 305,
-    "request_sha256": "bc7236e882298f37149ff8e41ad4e4213506a6a38d7a6376399301bdd940fc00",
+    "request_sha256": "555898f707bb3cd226b44fd5f7c5d3ddbd7efeef3f52b92fed73122b695b559a",
     "driver_sha256": "d828e7a3b501d9ccc8a83a5e2f5fd9863a87ddfa2f625cb758cd91f7872c6be5",
     "driver_commit": "9e0b94e5eb5e8c45e244e05ecb877e8ce6f684fd",
     "canonical_proven_lower_prerequisite": {
@@ -411,15 +412,14 @@
     "workflow_path": ".github/workflows/w34-core-development.yml",
     "request_path": "research/math-fleet/workers/w34/checker/core-request.json",
     "declaration_count": 305,
-    "previous_run_id": 47487047273,
-    "previous_source_commit": "d5c803016ffe9ffca97378eb9f0e956e822e3661",
-    "source_commit": "c6965e868477b098245ceca4934c9419332f0327"
+    "previous_run_id": 47488192967,
+    "previous_source_commit": "c6965e868477b098245ceca4934c9419332f0327"
   },
   "cumulative_source_catalog": {
     "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
     "module_count": 182,
     "declared_checks": 973,
-    "sha256": "956967baae7cf2479d6310d036f96c64c0ef32e84512b5656bd71ea38a321aa6",
+    "sha256": "f6423580ba040d88381e3b7221ea4bb6e789dc01d0df5c2493518904901806f5",
     "scope": "source inventory; not a single verification receipt"
   },
   "unreceipted_development_run": {
@@ -636,38 +636,30 @@
     ]
   },
   "latest_core_development_check": {
-    "run_id": 47487047273,
-    "source_commit": "d5c803016ffe9ffca97378eb9f0e956e822e3661",
-    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47487047273",
-    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47487047273/artifact/development-receipt.json",
-    "receipt_sha256": "e7e15189a89deb76c4e07e480df6ef0ce228ca6638c59ddeff49d28e6fb32b1e",
-    "artifact_id": 15918814288,
-    "artifact_zip_sha256": "9b967751c91aa0b5e3262f8658930bbd259ab240a7aaa969d63ddeb411d4d04c",
+    "run_id": 47488192967,
+    "source_commit": "c6965e868477b098245ceca4934c9419332f0327",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47488192967",
+    "receipt_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47488192967/artifact/development-receipt.json",
+    "receipt_sha256": "04973cbbc65fb0bb51bd53ce6c53e7222bd75efc795a8e19b592b42485027c0f",
+    "artifact_id": 15918904431,
+    "artifact_zip_sha256": "643d19c1382556aef8782946b3707bbb4a0ac40c6a59d239031c90d50bd7d2a2",
     "status": "development_failed",
-    "requested_modules": 55,
-    "requested_declarations": 304,
-    "passing_modules": 48,
-    "passed_declarations": 270,
+    "requested_modules": 56,
+    "requested_declarations": 305,
+    "passing_modules": 52,
+    "passed_declarations": 295,
     "standard_axioms_only": true,
     "official_checked": false,
     "directly_failed_modules": [
-      "W34QuarticMixture",
+      "W34MellinBudget",
       "W34MellinMass",
-      "W34RecordPerturbation",
-      "W34OrderedPairSums"
+      "W34OrderedCorrelation"
     ],
     "failed_modules": [
-      "W34QuarticMixture",
       "W34MellinBudget",
       "W34EndpointAnnulus",
       "W34MellinMass",
-      "W34RecordPerturbation",
-      "W34OrderedPairSums",
-      "W34ThreeLags"
-    ],
-    "compile_warnings": [
-      "W34MellinDyadic",
-      "W34OrderedPairSums"
+      "W34OrderedCorrelation"
     ],
     "accepted_module_names": [
       "W34Signed",
@@ -699,6 +691,7 @@
       "W34MellinIntegral",
       "W34MellinCauchy",
       "W34LateRecords",
+      "W34EndpointVariation",
       "W34Difference",
       "W34WeightedInterval",
       "W34SignedFiber",
@@ -710,17 +703,21 @@
       "W34GroupTest",
       "W34GraphMoments",
       "W34TwoLabelMoments",
+      "W34QuarticMixture",
+      "W34MellinKernel",
+      "W34MellinDyadic",
       "W34DifferenceExpansion",
       "W34DifferenceWindows",
       "W34DifferencePrefix",
       "W34NewtonFourth",
-      "W34EndpointVariation",
-      "W34MellinKernel",
-      "W34MellinDyadic",
-      "W34ShortGapMaximum"
+      "W34ShortGapMaximum",
+      "W34RecordPerturbation",
+      "W34OrderedPairSums",
+      "W34ThreeLags"
     ],
-    "original_zip_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47487047273/original-artifact.zip",
-    "archive_commit": "b139484d6ce5ed2ea6b2bb8ca67e9cb8746a4f85"
+    "original_zip_path": "research/math-fleet/workers/w34/runs/20261204-erdos241/checks/run-47488192967/original-artifact.zip",
+    "archive_commit": "b6906754c30c353ff5ba515e3aa4830ac3b96eea",
+    "receipt_git_blob": "8dede52d71c152212173bd79ce42264c0f7ecb87"
   },
   "latest_white_development_check": {
     "run_id": 47473336520,
@@ -855,13 +852,16 @@
       "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34ThreeLags.lean",
       "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34OrderedCorrelation.lean"
     ],
-    "status": "requested_unverified",
+    "status": "nineteen_compiled_and_audited_one_pending",
     "declarations": 20,
     "previous_checker_run": 47487047273,
     "research_files": [
       "RESEARCH_ORDERED_PAIR_SUM_CORRELATIONS.md",
       "numerical/ordered_pair_sums.py",
       "numerical/ordered_pair_sums.json"
-    ]
+    ],
+    "latest_run": 47488192967,
+    "accepted_declarations": 19,
+    "remaining_declaration": "W34OrderedCorrelation.total_eq"
   }
 }

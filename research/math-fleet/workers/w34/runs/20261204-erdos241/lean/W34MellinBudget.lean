@@ -13,7 +13,7 @@ namespace W34MellinBudget
 theorem continuous_loss (G : ℝ → ℝ) (hG : Continuous G)
     (hi : Integrable fun t : ℝ => G t ^ 4) : Continuous (loss G) := by
   unfold loss
-  apply continuous_of_dominated (bound := fun t : ℝ => G t ^ 4) _ _ hi
+  refine continuous_of_dominated (bound := fun t : ℝ => G t ^ 4) ?_ ?_ hi ?_
   · intro h
     apply Continuous.aestronglyMeasurable
     unfold endpointLoss
@@ -91,7 +91,7 @@ theorem reciprocal_log_budget (L : ℝ → ℝ) (hL : Continuous L) (hn : ∀ h,
     nlinarith only [hv, mul_nonneg (inv_nonneg.mpr hx'.le) (hn x⁻¹)]
   rw [intervalIntegral.integral_add (hshift.const_mul _) (hfi (by norm_num) hT1),
       intervalIntegral.integral_const_mul, intervalIntegral.integral_comp_add_right,
-      intervalIntegral.integral_const_mul, intervalIntegral.integral_inv_of_pos (by norm_num) hTp,
+      intervalIntegral.integral_const_mul, integral_inv_of_pos (by norm_num) hTp,
       div_one] at hsum
   norm_num at hsum
   have hpos : ∀ᵐ x ∂(volume : Measure ℝ), 0 ≤ f x :=

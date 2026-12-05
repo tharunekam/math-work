@@ -1,21 +1,21 @@
-import W34LateRecords
+import W34RecordPerturbation
 
-/-! # The remaining inequality for late-record extremal sets
+/-! # The open coefficient-one inequality for late records
 
-The declared target only concerns regularized record maxima attained at
-N ≥ 200K by maximum-cardinality strong B₃ sets in [1,N] with cardinality
-cubed at least N. The record-maximizer reduction additionally supplies the
-spread and Fourier separation hypotheses. A proof that the regularized
-score is at most 1 + ε along arbitrarily late cutoffs gives the precise
-upstream interval theorem. -/
+A late regularized record admits a spread, Fourier-separated extremal set.
+Every binary shift fixing 1 and moving N left forces a collision of distinct
+original triple sums at distance at most three. Every subset comprising at
+least four-fifths of the labels also contains a pair of distinct triple sums
+at that distance. The coefficient-one estimate on these sets would yield the
+exact upstream interval theorem. -/
 
 namespace W34RootResearch
 
-/-- The open coefficient-one upper bound on late-record maximizers. -/
-private theorem late_upper : W34LateRecords.LateUpper := by
+/-- The remaining open asymptotic upper bound for these extremal sets. -/
+private theorem marked_upper : W34RecordPerturbation.MarkedUpper := by
   sorry
 
 theorem interval_root : type_of% @Erdos241.erdos_241 :=
-  W34LateRecords.root_iff_lateUpper.mpr late_upper
+  W34RecordPerturbation.root_iff_markedUpper.mpr marked_upper
 
 end W34RootResearch
