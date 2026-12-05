@@ -86,7 +86,7 @@ theorem cofinal_short_gap (a : ℕ → ℝ) (L : ℝ)
     (show 0 < 2*(m : ℝ)*(k : ℝ) by positivity)
   have heq : (2*(m : ℝ)*(k : ℝ))*(ε/(4*(k : ℝ))) = (m : ℝ)*ε/2 := by
     field_simp
-    <;> ring
+    ring
   rw [heq] at hcap
   have hpos : 0 < (m : ℝ)*ε := by positivity
   linarith [htel m le_rfl]
