@@ -30,7 +30,7 @@ theorem weight_step {K d : Nat} (h : d < K) : 9 * weight K (d+1) = 5 * weight K 
   have hk : K-d = (K-(d+1))+1 := by omega
   unfold weight
   rw [hk, Nat.pow_succ, Nat.pow_succ]
-  ac_rfl
+  simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
 
 theorem band_clear {K d b : Nat} (hd : d ≤ K)
     (hb : 2 * 9^d * b ≤ 13 * 5^d * 9^K) : 2 * b ≤ 13 * weight K d := by

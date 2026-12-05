@@ -1,0 +1,38 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w119/a093811-tail/GeometricNat.lean:33:2: error: Tactic `rfl` failed: equality lhs
+  5 * (9 * (9 ^ (K - (d + 1)) * 5 ^ d))
+is not definitionally equal to rhs
+  5 * (9 * (5 ^ d * 9 ^ (K - (d + 1))))
+
+K d : ℕ
+h : d < K
+hk : K - d = K - (d + 1) + 1
+⊢ 5 * (9 * (9 ^ (K - (d + 1)) * 5 ^ d)) = 5 * (9 * (5 ^ d * 9 ^ (K - (d + 1))))
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w119/a093811-tail/GeometricNat.lean:94:26: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ 0
+  b ≥ 0
+  a ≥ 1
+  a - c ≤ -1
+  a + b - c ≥ 0
+where
+ a := ↑K
+ b := ↑(Order.succ (K - 5) - first)
+ c := ↑(Order.succ (K - 5))
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w119/a093811-tail/GeometricNat.lean:96:46: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 0
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+  a - b + c - d ≤ -1
+  a - d ≤ 0
+  a ≥ 0
+  a + c - d ≥ -5
+where
+ a := ↑(Order.succ (K - 5) - first)
+ b := ↑i
+ c := ↑(K - 5)
+ d := ↑(Order.succ (K - 5))

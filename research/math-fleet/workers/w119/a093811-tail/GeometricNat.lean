@@ -30,7 +30,7 @@ theorem weight_step {K d : Nat} (h : d < K) : 9 * weight K (d+1) = 5 * weight K 
   have hk : K-d = (K-(d+1))+1 := by omega
   unfold weight
   rw [hk, Nat.pow_succ, Nat.pow_succ]
-  ac_rfl
+  simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
 
 theorem band_clear {K d b : Nat} (hd : d ≤ K)
     (hb : 2 * 9^d * b ≤ 13 * 5^d * 9^K) : 2 * b ≤ 13 * weight K d := by
@@ -91,6 +91,7 @@ private theorem finite_bound {K first : ℕ} (f : ℕ → ℕ) (hK : first ≤ K
     (h : ∀ i ∈ Icc first (K-5), 2*9^i*f i ≤ 13*5^i*9^K) :
     8*(∑ i ∈ Icc first (K-5), f i) ≤ 117*weight K first := by
   rw [←Finset.Ico_succ_right_eq_Icc, sum_Ico_eq_sum_range, block_eq]
+  change 8 * blockSum f first ((K - 5 + 1) - first) ≤ 117 * weight K first
   apply block_bound f (by omega)
   intro i hi
   exact h (first+i) (mem_Icc.mpr ⟨by omega,by omega⟩)
