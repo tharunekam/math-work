@@ -1,0 +1,62 @@
+name: W58 ordered and radial packing replays
+
+on:
+  push:
+    branches: [research/math-fleet/w58]
+    paths:
+      - .github/workflows/w58-ordered-packing-replay.yml
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/ordered_rows.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/ordered_rows.txt
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/radial_rows.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/radial_rows.txt
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/spectral_packing.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/spectral_packing.txt
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/q7_orbit_masks.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/unit_flip.py
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+      - name: Reproduce the three finite packing checks
+        working-directory: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+        run: |
+          set -euo pipefail
+          results="$RUNNER_TEMP/packing-results"
+          mkdir -p "$results"
+          git rev-parse HEAD > "$results/commit.txt"
+          python3 --version > "$results/python.txt"
+          sha256sum ordered_rows.{py,txt} radial_rows.{py,txt} spectral_packing.{py,txt} q7_orbit_masks.json unit_flip.py > "$results/sha256.txt"
+          result=0
+          for task in ordered_rows radial_rows spectral_packing; do
+            printf 'python3 -B %s.py\n' "$task" > "$results/$task.command"
+            code=0
+            python3 -B "$task.py" > "$results/$task.stdout" 2> "$results/$task.stderr" || code=$?
+            printf '%d\n' "$code" > "$results/$task.exit"
+            if [ "$code" -ne 0 ]; then
+              cat "$results/$task.stderr" >&2
+              result=1
+            elif ! diff -u "$task.txt" "$results/$task.stdout"; then
+              result=1
+            fi
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w58-packing-replay-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/packing-results/
+          if-no-files-found: error
+          retention-days: 30
