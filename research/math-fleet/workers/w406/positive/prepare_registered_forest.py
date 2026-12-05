@@ -93,7 +93,7 @@ def configure(workspace, package, published):
     final_path = DEV / "ForestRegistered_Complete43.lean"
     (evidence / final_path).write_text((SOURCE / "Complete43.lean").read_text())
     modules.append({"name": W406 + "Complete43", "path": str(final_path),
-                    "axioms": [W406 + "Complete43.finish43"]})
+                    "axioms": [W406 + "Complete43.finish43", W406 + "Complete43.registered_of_zero_cuts"]})
     req["modules"] = modules
     req["purpose"] = "All 3972 positive Derives terms for 47, then the full original 43 row conditional on exactly 4958 original zero Valid roots"
     (evidence / REQUEST).write_text(json.dumps(req, indent=2) + "\n")
@@ -103,7 +103,7 @@ def configure(workspace, package, published):
         shutil.copyfile(sources / relative, target)
     return {"canonical_modules_to_check": len(modules), "historical_fact_oleans_verified": len(facts),
             "actual_zero_boundary_obligations": manifest["counts"]["zero_edges"],
-            "requested_theorem": W406 + "Complete43.finish43"}
+            "requested_theorem": W406 + "Complete43.registered_of_zero_cuts"}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
