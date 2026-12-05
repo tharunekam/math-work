@@ -15,7 +15,7 @@ def missing : Finset (Finset (Fin 11)) :=
    {3,8,10},{0,9,10},{1,9,10},{3,9,10},{8,9,10}}
 
 def family : Finset (Finset (Fin 11)) :=
-  univ.powersetCard 3 \\ missing
+  univ.powersetCard 3 \ missing
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
