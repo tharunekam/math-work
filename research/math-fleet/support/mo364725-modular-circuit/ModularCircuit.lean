@@ -333,4 +333,119 @@ theorem no_small_integral_circuit {R C : Type*} [Fintype R] [Fintype C] [Decidab
     (support_rank_loss (A.map fun x => (x : ZMod 3)) _ nonzero3 (reduce_relation 3 A a hrel))
     (b2 s) (b3 t)
 
+
+/-- A unimodular kernel vector over a commutative ring forces a zero
+determinant, including residue rings of composite characteristic. The
+explicit Bezout witness is not a field assumption. -/
+theorem det_zero_of_kernel_bezout {K C : Type*} [CommRing K] [Fintype C]
+    [DecidableEq C] (M : Matrix C C K) (a w : C → K)
+    (h : M.mulVec a = 0) (hbez : ∑ j, w j * a j = 1) : M.det = 0 := by
+  have hm : M.det • a = 0 := by
+    calc
+      M.det • a = (M.det • (1 : Matrix C C K)).mulVec a := by
+        rw [Matrix.smul_mulVec, Matrix.one_mulVec]
+      _ = (M.adjugate * M).mulVec a := by rw [Matrix.adjugate_mul]
+      _ = M.adjugate.mulVec (M.mulVec a) :=
+        (Matrix.mulVec_mulVec a M.adjugate M).symm
+      _ = 0 := by rw [h, Matrix.mulVec_zero]
+  have hh (i : C) : M.det * a i = 0 := congrFun hm i
+  calc
+    M.det = M.det * (∑ i, w i * a i) := by rw [hbez, mul_one]
+    _ = ∑ i, w i * (M.det * a i) := by
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro i _
+      ac_rfl
+    _ = 0 := by simp [hh]
+
+/-- A rationally independent physical rectangle with a unimodular modular
+kernel vector has a nonzero physical minor divisible by the entire modulus.
+No primality, unit entry or field rank is assumed. -/
+theorem composite_minor_of_modular_kernel {R C : Type*}
+    [Fintype R] [Fintype C] [DecidableEq C]
+    (d : ℕ) (A : Matrix R C ℤ) (a w : C → ZMod d)
+    (hq : (A.map fun x => (x : ℚ)).rank = Fintype.card C)
+    (h : (A.map fun x => (x : ZMod d)).mulVec a = 0)
+    (hbez : ∑ j, w j * a j = 1) :
+    ∃ f : C ↪ R, (A.submatrix f id).det ≠ 0 ∧
+      (d : ℤ) ∣ (A.submatrix f id).det := by
+  classical
+  obtain ⟨f, hf⟩ := full_column_minor (A.map fun x => (x : ℚ)) hq
+  let B := A.submatrix f id
+  have nz : B.det ≠ 0 := by
+    intro hz
+    apply hf
+    change (B.map fun x => (x : ℚ)).det = 0
+    rw [← Int.cast_det, hz, Int.cast_zero]
+  have inj : Function.Injective f := by
+    intro i j hij
+    by_contra hne
+    apply nz
+    apply Matrix.det_zero_of_row_eq hne
+    funext k
+    change A (f i) k = A (f j) k
+    rw [hij]
+  have hB : (B.map fun x => (x : ZMod d)).mulVec a = 0 := by
+    funext i
+    exact congrFun h (f i)
+  have hz := det_zero_of_kernel_bezout (B.map fun x => (x : ZMod d)) a w hB hbez
+  have hd : (B.det : ZMod d) = 0 := by
+    rw [Int.cast_det]
+    exact hz
+  exact ⟨⟨f, inj⟩, nz, (ZMod.intCast_zmod_eq_zero_iff_dvd B.det d).mp hd⟩
+
+/-- Restrict a primitive integral relation (given with its integral Bezout
+witness) to its nonzero support modulo any natural modulus. If that support
+is rationally independent, a nonzero physical minor on precisely those
+columns is divisible by the entire modulus. -/
+theorem composite_support_minor {R C : Type*}
+    [Fintype R] [Fintype C] [DecidableEq C]
+    (d : ℕ) (A : Matrix R C ℤ) (a w : C → ℤ)
+    (hrel : A.mulVec a = 0) (hbez : ∑ j, w j * a j = 1)
+    (hq : let s := Finset.univ.filter fun j => (a j : ZMod d) ≠ 0
+      ((A.submatrix id (Subtype.val : s → C)).map fun x => (x : ℚ)).rank =
+        Fintype.card s) :
+    let s := Finset.univ.filter fun j => (a j : ZMod d) ≠ 0
+    ∃ f : s ↪ R, (A.submatrix f (Subtype.val : s → C)).det ≠ 0 ∧
+      (d : ℤ) ∣ (A.submatrix f (Subtype.val : s → C)).det := by
+  classical
+  dsimp only at hq ⊢
+  let s := Finset.univ.filter fun j => (a j : ZMod d) ≠ 0
+  let v : s → ZMod d := fun j => (a j : ZMod d)
+  let u : s → ZMod d := fun j => (w j : ZMod d)
+  have hz := reduce_relation d A a hrel
+  have hout (j : C) (hj : j ∉ s) : (a j : ZMod d) = 0 := by
+    by_contra hn
+    exact hj (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hn⟩)
+  have hB : ((A.submatrix id (Subtype.val : s → C)).map
+      fun x => (x : ZMod d)).mulVec v = 0 := by
+    funext i
+    change (∑ j : s, (A i j : ZMod d) * (a j : ZMod d)) = 0
+    calc
+      (∑ j : s, (A i j : ZMod d) * (a j : ZMod d)) =
+          ∑ j ∈ s, (A i j : ZMod d) * (a j : ZMod d) :=
+        Finset.sum_coe_sort (s := s)
+          (f := fun j : C => (A i j : ZMod d) * (a j : ZMod d))
+      _ = ∑ j : C, (A i j : ZMod d) * (a j : ZMod d) := by
+        apply Finset.sum_subset (Finset.subset_univ s)
+        intro j _ hj
+        rw [hout j hj, mul_zero]
+      _ = 0 := congrFun hz i
+  have hbez' : ∑ j : s, u j * v j = 1 := by
+    change (∑ j : s, (w j : ZMod d) * (a j : ZMod d)) = 1
+    calc
+      (∑ j : s, (w j : ZMod d) * (a j : ZMod d)) =
+          ∑ j ∈ s, (w j : ZMod d) * (a j : ZMod d) :=
+        Finset.sum_coe_sort (s := s)
+          (f := fun j : C => (w j : ZMod d) * (a j : ZMod d))
+      _ = ∑ j : C, (w j : ZMod d) * (a j : ZMod d) := by
+        apply Finset.sum_subset (Finset.subset_univ s)
+        intro j _ hj
+        rw [hout j hj, mul_zero]
+      _ = 1 := by
+        have hmap := congrArg (Int.castRingHom (ZMod d)) hbez
+        simpa only [map_sum, map_mul, map_one] using hmap
+  exact composite_minor_of_modular_kernel d (A.submatrix id
+    (Subtype.val : s → C)) v u hq hB hbez'
+
 end W112.ModularCircuit
