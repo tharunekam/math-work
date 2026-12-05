@@ -50,7 +50,7 @@ def produce(parent_folder, leaf, pin, out, number=1):
     n=len(inherited)
     ps=['p'+str(i) for i in range(n)]
     extra='p'+str(n)
-    lines=['import OMAReductions.'+parent_module,'','-- Reduction '+target+' of step '+prior_name+'.'+leaf,
+    lines=['import OMAReductions.'+parent_module,'','/-! Split the remaining orientation at '+prior_name+'.'+leaf+'. -/',
            '','namespace '+ns,'']
     for i,bit in enumerate(('false','true'),1):
         lines += [f'def H{i} : Prop :=',prefix+'  ('+g+' = '+bit+') →\n'+conclusion,'']

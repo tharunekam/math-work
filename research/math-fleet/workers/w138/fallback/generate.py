@@ -50,7 +50,7 @@ def generate(parent_file, bridge_file, output, pins, number=1):
     bit_cases=list(product(('false','true'),repeat=len(pins)))
     files = {}
     reduction = ['import OMAReductions.'+module(PARENT), '',
-                 '-- Reduction '+target+' of step '+LEAF, '', 'namespace '+ns, '']
+                 '/-! Split the remaining Erdős 107 orientation cases for '+LEAF+'. -/', '', 'namespace '+ns, '']
     for i,bits in enumerate(bit_cases,1):
         eqs=['('+expression(pin)+' = '+bit+') →' for pin,bit in zip(pins,bits)]
         reduction += [f'def H{i} : Prop :=',prefix+'  '+' '.join(eqs)+'\n'+conclusion,'']
