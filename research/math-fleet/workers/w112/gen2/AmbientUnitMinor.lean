@@ -17,7 +17,7 @@ def includeChamber (T : DualCandidates X (p+1)) :
     Chamber (registered T.val) p ↪ Chamber (fullDual X) p where
   toFun s := ⟨s.val,Finset.mem_erase.mpr ⟨(Finset.mem_erase.mp s.property.1).1,
     T.property.2.1 (Finset.mem_erase.mp s.property.1).2⟩,s.property.2⟩
-  inj' _ _ eq := Subtype.ext (congrArg Subtype.val eq)
+  inj' _ _ eq := Subtype.ext (congrArg (fun t : Chamber (fullDual X) p => t.val) eq)
 
 /-- The augmented complex comprising the full lower skeleton and precisely
 the chambers selected by the embedding. -/
@@ -66,7 +66,7 @@ private theorem selected_bijective (k : Ridge a p ↪ Chamber (fullDual X) p) :
     Function.Bijective (selectedMap k) := by
   constructor
   · intro r t eq
-    exact k.injective (Subtype.ext (congrArg Subtype.val eq))
+    exact k.injective (Subtype.ext (congrArg (fun v : Chamber (registered (selected k)) p => v.val) eq))
   · intro t
     have member := (Finset.mem_erase.mp t.property.1).2
     rcases (mem_selected k t.val).mp member with small | ⟨r,eq⟩
