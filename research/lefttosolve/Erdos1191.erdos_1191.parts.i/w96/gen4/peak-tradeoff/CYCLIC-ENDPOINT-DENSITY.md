@@ -56,3 +56,23 @@ For the full unshifted cyclic sets with their least nonnegative representatives 
 For a direct example take $M=p(p-1)$ and the Ruzsa set with CRT coordinates $(i,g^i)$ for $0\le i<p-1$. Each group difference with both coordinates nonzero occurs once. A nonprincipal additive character sum on this set has absolute value at most $\sqrt p$. Indeed it is the finite-field Gauss sum $\sum_{x\ne0}\chi(x)e_p(bx)$, of magnitude $\sqrt p$ when both characters are nontrivial, zero when only the multiplicative character is nontrivial, and one when only the additive character is nontrivial. The usual square-and-substitute computation for the first case gives $p$ for the squared magnitude. Fourier inversion on $\mathbb Z/M$, with the interval transform bounded by $\min(|I|,O(M/\min(k,M-k)))$, gives discrepancy $O(\sqrt p\log M)$ uniformly in integer arcs. This proves the equidistribution input, including every rotation and unit multiplier. [I. Z. Ruzsa, *Solving a linear equation in a set of integers I* (1993)](https://doi.org/10.4064/aa-65-3-259-282).
 
 The regime $M/N\to0$ gives zero limiting mass directly. For Ruzsa sets with $M/N\to\infty$ and $p\log^2 M=o(N)$, the same discrepancy bound gives $o(\sqrt N)$ marks in $[0,CN]$, again giving zero mass there. Large-modulus restrictions on much shorter arcs require additional information. The theorem here concerns comparable periods, with these two separate vanishing-mass cases. The exponent in the general Airy bound for arbitrary integer Sidon rulers is $2/3$.
+
+## The relaxation changes at two components
+
+Suppose two components of the same period scale are available. The necessary continuous constraints are now $f=f_1+f_2$ with $f_i\ge0$, $\|f_i\|_\infty\le1/\sqrt c$, $\int f_i\le\sqrt c$, and the separate global Sidon condition $\|f\|_2\le1$. We still require support in $[0,C]$. The scale $c$ can depend on $C$. The first three constraints are equivalent, after allowing $c>0$ to vary, to
+$$
+ \|f\|_\infty\|f\|_1\le4 .
+$$
+Necessity follows by summing the two caps. For sufficiency take $f_1=f_2=f/2$ and choose $\sqrt c$ between $\|f\|_1/2$ and $2/\|f\|_\infty$, treating the zero function separately.
+
+The supremum $T_2(C)$ for this two-component envelope has the full Airy asymptotic from the general endpoint theorem:
+$$
+ \lim_{C\to\infty}C^{2/3}(1-T_2(C))=\kappa .
+$$
+The unrestricted upper bound applies directly. For the matching test, take the positive half-line ground state $G$ from the general theorem, normalized to unit $L^2$ norm. Its equation is $G''=6(z-\kappa)G$. Put $Q=(G')^2-6(z-\kappa)G^2$. Then $Q'=-6G^2$ and $Q$ tends to zero at infinity. Consequently $Q>0$ and $(\log G)''=-Q/G^2<0$ in the interior. If $z_0$ maximizes $G$, log concavity gives $G((z+z_0)/2)^2\ge G(z)G(z_0)$. Integrating in $z\ge0$ proves $\|G\|_\infty\|G\|_1\le 2\|G\|_2^2=2$. Nonnegative smooth cutoffs of $G$ used in the recovery argument, normalized after cutoff, hence have product strictly below four for all sufficiently large cutoffs. The product is invariant under $g(z)\mapsto\sqrt\varepsilon\,g(\varepsilon z)$. For each such fixed compact test the rescaled function obeys the two-component caps, so the variational recovery proof applies. Mutual integer difference uniqueness between the two components would impose additional constraints. [Airy recovery proof](ENDPOINT-DENSITY.md).
+
+There is also a direct integer constraint on attempts to exceed the one-template bound by adding exceptional marks. Suppose each finite Sidon ruler is the union of one comparable-period template as above and $k_N$ other marks in $[0,CN]$. Every newly counted gap has an endpoint among those $k_N$ marks. Each such mark has at most $(\sqrt2+o(1))\sqrt N$ other marks at distance at most $N$, uniformly, by the finite Sidon bound on an interval of length $2N$. For completeness, if $m$ marks lie in length $L$, their translated intervals of length $h=\lceil L^{3/4}\rceil$ have total mass $mh$, support length at most $L+h+1$, and total squared overlap count at most $mh+h(h-1)$. Cauchy–Schwarz and the elementary $m=O(\sqrt L)$ bound give $m\le(1+o(1))\sqrt L$ uniformly in the interval position. Thus, on any subsequence with fast-gap proportion tending to $\alpha>T(C)$,
+$$
+ \liminf k_N/\sqrt N\ \ge\ (\alpha-T(C))/\sqrt2 .
+$$
+In particular, reaching $1-O(C^{-2/3})$ in the fast-gap proportion along such finite constructions needs at least $(1/\sqrt2-o(1))C^{-1/2}\sqrt N$ exceptional marks in the iterated large-$N$, large-$C$ sense. This obstruction applies to actual finite integer sets. The unrestricted Airy asymptotic for two components concerns their necessary continuum conditions.
