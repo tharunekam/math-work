@@ -15,7 +15,7 @@ from check_compiled_sources import compile_files
 from prepare_kept_support import restore
 
 
-def numerical(artifact, destination, work, sources):
+def numerical(artifact, destination, work, sources, keep_original=None):
     path=work/'numeric.zip'
     with path.open('wb') as f:
         subprocess.run(['gh','api',f"repos/tharunekam/math-work/actions/artifacts/{artifact['id']}/zip"],stdout=f,check=True)
@@ -35,6 +35,10 @@ def numerical(artifact, destination, work, sources):
                 raise ValueError('ambiguous ZIP member '+name)
             seen.add(name)
             (destination/name).write_bytes(archive.read(item))
+    if keep_original is not None:
+        keep_original.mkdir(parents=True,exist_ok=True)
+        out=keep_original/(f"arithmetic-{artifact['first']}-{artifact['last']}.zip")
+        shutil.copyfile(path,out)
     path.unlink()
 
 
@@ -117,10 +121,45 @@ def archive_dependencies(work, checked, bound, support, numeric, batches, releas
     compile_files(shutil.which('lean'),smoke,[objects],smoke,{source.name:hashlib.sha256(source.read_bytes()).hexdigest()},[name])
     for suffix in ['.lean','.checked.json','.log']:
         shutil.copy2(smoke/(name+suffix),checked/(name+suffix))
+    legacy=work/'clean-legacy-import'
+    legacy.mkdir()
+    legacy_name='RetainedSixLegacyAudit'
+    legacy_source=legacy/(legacy_name+'.lean')
+    ordinary=source.read_text().replace('module\npublic import RetainedSixClassification\npublic section\n','import RetainedSixClassification\n')
+    legacy_source.write_text(ordinary.replace(name,legacy_name))
+    compile_files(shutil.which('lean'),legacy,[objects],legacy,
+                  {legacy_source.name:hashlib.sha256(legacy_source.read_bytes()).hexdigest()},[legacy_name])
+    for suffix in ['.lean','.checked.json','.log']:
+        shutil.copy2(legacy/(legacy_name+suffix),checked/(legacy_name+suffix))
+    originals=[]
+    for a in batches:
+        archived=checked/'original-numerical-source-archives'/f"arithmetic-{a['first']}-{a['last']}.zip"
+        with archived.open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=a['digest']:
+                raise ValueError('complete numerical provenance ZIP differs from its producer')
+        with ZipFile(archived) as z:
+            members=[name for name in z.namelist() if not name.endswith('/')]
+            flat={Path(name).name:name for name in members}
+            if len(flat)!=len(members):
+                raise ValueError('ambiguous paths in complete numerical archive')
+            manifest=json.loads(z.read(flat['sources.json']))
+            if (manifest['first'],manifest['last'])!=(a['first'],a['last']):
+                raise ValueError('numerical source manifest interval differs from its producer')
+            for filename,digest in manifest['source_sha256'].items():
+                if not re.fullmatch(r'[A-Za-z][A-Za-z0-9]*\.lean',filename):
+                    raise ValueError('invalid ordinary module name in source manifest')
+                if hashlib.sha256(z.read(flat[filename])).hexdigest()!=digest:
+                    raise ValueError('ordinary numerical source differs from its checked digest')
+            checksum=hashlib.sha256(z.read(flat['complete-kernel.log'])).hexdigest()
+        originals.append({'first':a['first'],'last':a['last'],'archive':str(archived.relative_to(checked)),
+                          'zip_sha256':a['digest'],'source_count':len(manifest['source_sha256']),
+                          'complete_kernel_log_sha256':checksum})
+    (checked/'binding-release.json').write_text(json.dumps(release,indent=2)+'\n')
     record={'github_run':run,'compiler':subprocess.check_output(['lean','--version'],text=True).strip(),
         'module':'RetainedSixClassification','import_path':'imports','initial_numerical_artifacts':release['numeric'],
         'geometric_and_terminal_support_artifacts':release['support'],'bound_interval_artifacts':interval_records,
-        'compiled_objects':dict(sorted(written.items())),'clean_import':name+'.checked.json'}
+        'compiled_objects':dict(sorted(written.items())),'clean_import':name+'.checked.json',
+        'traditional_import':legacy_name+'.checked.json','original_numerical_source_archives':originals}
     (checked/'transitive-objects.json').write_text(json.dumps(record,indent=2)+'\n')
     (checked/'transitive-sha256sums.txt').write_text(''.join(written[n]['sha256']+'  imports/'+n+'\n' for n in sorted(written)))
     srcs=checked/'interval-source'
@@ -167,7 +206,7 @@ def main():
             if not opt.bound_input:
                 parser.error('aggregate requires all sealed interval shards')
             for a in batches:
-                numerical(a,numeric,temp,False)
+                numerical(a,numeric,temp,False,output/'original-numerical-source-archives')
             aggregate(output,[opt.bound_input.resolve(),numeric,support],ranges)
             archive_dependencies(work,output,opt.bound_input.resolve(),support,numeric,batches,data)
             return
