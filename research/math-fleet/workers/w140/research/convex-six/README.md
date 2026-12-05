@@ -1,0 +1,11 @@
+# Every realized fifteen-point configuration avoids a convex six-set
+
+The theorem `W140Convex.noConvexSix_of_realizes` applies to arbitrary `p : W126Planar.Points`. It proves `W126Planar.Realizes p → W126Planar.NoConvexSix p` using the definitions from the W126 geometry certificate at `tharunekam/math-work` revision `4bb3e610f155513a209840af074b6364e3b5491d`. Here `NoConvexSix` means that in every six chosen labels one point lies strictly inside a triangle spanned by three others. Interior is expressed by a positive integer barycentric relation on the original coordinates.
+
+In four increasing labels, write the signs of the four triples in the usual lexicographic order. Packet monotonicity and absence of a point inside a triangle allow exactly the four sign patterns 0000, 0011, 1100 and 1111. Determinant antisymmetry and cyclic invariance identify the four other packet patterns with actual strict interior witnesses. This proves `fourMiddle`.
+
+Suppose a six-set with first and last labels (a,f) has no interior point. Apply `fourMiddle` twice to see that the sign of each triple within this six-set depends only on its middle label. Partition the four internal labels by their signs between (a) and (f). At least three positive labels give a positive five-chain, and four negative labels give a negative six-chain. Two labels of each sign give joined four-chains. One positive and three negative labels give joined chains of sizes three and five. Each case contradicts a field of `Realizes`. The argument applies to every increasing six-sublist of the original fifteen ordered labels.
+
+Both modules compiled without diagnostics other than their expected axiom reports. The complete original process receipts are included. The original W140 direct 16-point certificate and its four-file submission are separate from this general geometric consequence.
+
+To reproduce, compile `PlanarSupport.lean`, `TriangleBridge.lean` and `PlanarDeck.lean` from the pinned revision, followed by `W140ConvexMiddle.lean` and `W140ConvexSix.lean`. Set `LEAN_PATH` to their compilation directory and use Lean 4.33.1, commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`. The optional `build_six.py` expands the sixteen explicit chain cases in the submitted Lean source.
