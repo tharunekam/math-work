@@ -31,7 +31,7 @@ export function perimeterCases(side,K,E,solver,opt){
     if(r.stats.limited)limited.push(arr.map(item=>item.slice()));
     if(r.witness)witness=r.witness;
   }
-  outer(0);return {stats,limited,witness};
+  if(opt.only){for(const args of opt.only){arr.push(...args);outer(4);arr.length=0;if(witness)break;}}else outer(0);return {stats,limited,witness};
 }
 
 export function nearbyEdges(H,V,E,threshold){

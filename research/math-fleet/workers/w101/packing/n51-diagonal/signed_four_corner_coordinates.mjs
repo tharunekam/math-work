@@ -98,6 +98,28 @@ export function fourCornerSearch(side,K,hrows,vrows,opt){
       if(!colorOK()||!signed(ax+ay)||!signed(ax-ay)){stats.stripeFails++;return false;}
       let prev=null;for(const line of rows)if(line!==prev){if(spans(line)&~hw){stats.cutFails++;return false;}prev=line;}
       prev=null;for(const line of cols)if(line!==prev){if(spans(line)&~vh){stats.cutFails++;return false;}prev=line;}
+      const components=[];
+      let previous=[];
+      for(let y=0;y<side;){let yy=y+1;while(yy<side&&rows[yy]===rows[y])yy++;
+        let entries=[],q=rows[y];while(q){const x=first(q),w=first(~(q>>BigInt(x))),right=x+w,dy=yy-y;
+          const i=components.length;components.push({parent:i,area:w*dy,delta:(w%2&&dy%2)?((x+y)%2?-1:1):0,x0:x,x1:right,y0:y,y1:yy});
+          function leader(j){while(components[j].parent!==j){components[j].parent=components[components[j].parent].parent;j=components[j].parent;}return j;}
+          for(const old of previous)if(x<old.right&&old.x<right){const a=leader(i),b=leader(old.i);if(a!==b)components[b].parent=a;}
+          entries.push({x,right,i});q&=~((columnBits[w]-1n)<<BigInt(x));}
+        previous=entries;y=yy;
+      }
+      const groups=new Map();
+      for(let i=0;i<components.length;i++){let j=i;while(components[j].parent!==j)j=components[j].parent;let data=groups.get(j),z=components[i];
+        if(!data){data={area:0,delta:0,x0:side,y0:side,x1:0,y1:0};groups.set(j,data);}
+        data.area+=z.area;data.delta+=z.delta;data.x0=Math.min(data.x0,z.x0);data.y0=Math.min(data.y0,z.y0);data.x1=Math.max(data.x1,z.x1);data.y1=Math.max(data.y1,z.y1);
+      }
+      if(groups.size>1){for(const z of groups.values()){
+          if(z.delta!==0||z.area%2){stats.cutFails++;return false;}
+          let span=1n,goal=1n<<BigInt(z.area/2),gmask=(goal<<1n)-1n,max=Math.min(z.x1-z.x0,z.y1-z.y0);
+          for(let q=rem;q;q&=q-1){const j=bitIndex(q&-q),k=K[j];if(k>max||k*(k+1)>z.area)continue;
+            span=(span|(span<<BigInt(k*(k+1)/2)))&gmask;if(span&goal)break;}
+          if(!(span&goal)){stats.cutFails++;return false;}
+      }}
       // Check exact residual permutations on each exposed section of a side.
       function checkSide(tables,dir){
         if(tables.length>32)return tables;
