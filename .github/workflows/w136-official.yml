@@ -1,0 +1,144 @@
+name: Official Lean check for W136 H2
+on:
+  push:
+    branches: [research/math-fleet/w136]
+    paths:
+      - '.github/workflows/w136-official.yml'
+      - 'research/math-fleet/workers/w136/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w136-h4-official
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 145
+    env:
+      TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2
+      CANONICAL: 93c03fbf5e5c0eadb4c1dc69466c4dc9b88d331e
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - name: Check out the exact submitted source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w136/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H2.lean
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Obtain the canonical checker, catalogue and H2 ancestry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.lean
+            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.lean
+      - name: Obtain pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the single proof and run the upstream linter
+        run: |
+          set -euo pipefail
+          mkdir -p result canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          file="proofs/$TARGET.lean"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test -z "$(git -C canonical ls-tree HEAD -- "$file")"
+          test "$(find canonical/reductions -type f -name '*.lean' | wc -l)" = 7
+          git -C evidence show "$GITHUB_SHA:research/math-fleet/workers/w136/$file" > "canonical/$file"
+          cmp "evidence/research/math-fleet/workers/w136/$file" "canonical/$file"
+          cp "canonical/$file" result/submission.lean
+          git -C evidence rev-parse "$GITHUB_SHA:research/math-fleet/workers/w136/$file" > result/source.blob
+          (cd canonical && sha256sum tools/check.sh tools/lint.py data/catalog.json reductions/*.lean) > result/canonical-inputs.sha256
+          git -C canonical ls-tree HEAD -- $(find canonical/reductions -name '*.lean' -printf 'reductions/%f\n' | sort) > result/ancestor-blobs.txt
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json > result/package-pins.tsv
+          sha256sum "canonical/$file" | tee result/proof.sha256
+          printf '%s\n' "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" > result/revisions.txt
+          rc=0
+          (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.txt 2>result/lint.stderr || rc=$?
+          cat result/lint.txt result/lint.stderr
+          printf '%s\n' "$rc" > result/lint.exit
+          test "$rc" = 0
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check the proof against the canonical theorem in isolation
+        run: |
+          set -euo pipefail
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          base="$RUNNER_TEMP/w136-rootfs"
+          out="$RUNNER_TEMP/w136-out"
+          mkdir -p "$base"/{usr,etc,tmp,repo,out} "$out"
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$base/$item"; done
+          tar -C "$base" -cf - . | docker import - w136-lts-rootfs:local >/dev/null
+          printf '%s\n' "bash /repo/tools/check.sh proofs/$TARGET.lean /out/verdict.json" >result/command.txt
+          rc=0
+          timeout -k 20 6800 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -w /repo w136-lts-rootfs:local bash /repo/tools/check.sh "proofs/$TARGET.lean" /out/verdict.json \
+            >result/checker.log 2>&1 || rc=$?
+          cat result/checker.log
+          printf '%s\n' "$rc" > result/checker.exit
+          cp -a "$out/." result/
+          test "$rc" = 0
+          jq -e --arg file "proofs/$TARGET.lean" '.file == $file and .verdict == "accepted"' result/verdict.json
+          cmp "canonical/proofs/$TARGET.lean" result/submission.lean
+      - name: Bind final logs to this Action run
+        if: always()
+        run: |
+          mkdir -p result
+          printf '%s\n' "${{ job.status }}" > result/job-state.txt
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >result/run-url.txt
+          (cd result && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive the exact checker outcome
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w136-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
