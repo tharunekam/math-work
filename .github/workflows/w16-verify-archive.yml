@@ -1,0 +1,29 @@
+name: W16 verify signed archive evidence
+on:
+  push:
+    branches: [verification/w16-erdos77-binary-local-20261205]
+    paths:
+      - '.github/workflows/w16-verify-archive.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/archive-evidence.json'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_hosted_archives.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  evidence:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/archive-evidence.json
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_hosted_archives.py
+      - name: Validate the original ZIP, checker receipt and individual log digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_hosted_archives.py research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/archive-evidence.json
