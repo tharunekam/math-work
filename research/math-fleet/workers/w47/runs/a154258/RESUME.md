@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 19:15 UTC
+
+W249 now has a public three-file fork head a9a1a308 with exactly the same tree and parent as the fresh stock checker commit 620e5ca1. Stock run 47552550022 accepted all three files, with artifact 15947864851. The exact-head upstream query was still empty. The signed publication priority check is active before attempting the PR. W116's catalog repair #338 is still awaiting official CI. Math-work #340 already recorded seven genuine prior upstream landings.
+
+For A154258, fewer than Q/10^19 moduli up to any Q can have even one unsupported residue in either compatible parity (bfc6e3d8, exact rational constants). Every distinct-shift power annulus has a uniform positive fraction of shifts escaping an arbitrary set of 35 odd primes (607bb857). Each fixed supported residue of a polylogarithmic modulus admits a quantitative population of actual matched prime witnesses in short intervals (e89e603a, 201ccbb1, 3dbe669a). The native-independent 36-module occupancy run 47543009091 is green at fdeb74d0. Source for the full translated Fibonacci rectangle with strict indices is f02e7f03; stock run 47557958921 is still pending.
+
+The weight-nine exclusions now use only indices 2 through 110 for all 106 sectors, including an independent audit of all 161,280,851 pair differences (554db6cb). Weight ten remains under investigation. The odd-order construction at 496102b9 excludes infinitely many exponent layers, without any largest exponent assumption, when exponents in each q-spoke double successively. The earlier 18:24 continuation produced a distinct nested/two-spoke packet during a transient write outage; its original sources still need recovery. The universal prime assertion remains open, with a complete numerical prefix of two trillion and a Lean-checked prefix of one million.
+
 ## December 5, 18:31 UTC
 
 The 384-branch obstruction at dfe281c4 excludes 35 or fewer odd-prime classes on either parity. Independent branch, input and reference-solver checks are in d80717fb. The translated-index theorem at 0b43ed07 gives a common explicit side B=6·3^35=300189270593998242. Every two intervals of B indices furnish an escape for each assignment of 35 residues. For every n≥F_(B+1)+F_(B+1)²+3 this implies at least 36 distinct least prime factors of admissible odd residuals. The ordinary and sign-quotient Cassini fibres were exhaustively checked at 668 primes; the row gap bound is attained for two primes. The generic `LeastFactors.lean` wrapper is awaiting its own stock check. The earlier finite-height bound of 35 least factors still has the much smaller parity-specific thresholds. The separate weighted exclusion now covers all 106 sectors through normalized conductor weight nine, at c7bc300a.
