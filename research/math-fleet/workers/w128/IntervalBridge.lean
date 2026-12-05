@@ -50,7 +50,6 @@ theorem position_gap {S : Finset ℕ} {k m b : ℕ} (p : Fin k ↪o ℕ)
 
 /-- A canonical progression-free set cannot contain all terms of a positive-step progression.
 The finite-image proof is the forward direction of mucoucah's canonical R40 apFree_iff. -/
-/-- A nontrivial progression cannot lie in a progression-free set. -/
 theorem no_terms {S : Finset ℕ} {k a d : ℕ} (hfree : (S : Set ℕ).IsAPOfLengthFree k)
     (hk : 1 < k) (hd : 0 < d) : ¬ ∀ i < k, a + i*d ∈ S := by
   intro hterms
