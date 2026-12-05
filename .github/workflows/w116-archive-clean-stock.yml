@@ -1,0 +1,160 @@
+name: Preserve the five W116 exact clean stock artifacts
+on:
+  push:
+    branches: [research/math-fleet/w116]
+    paths: ['.github/workflows/w116-archive-clean-stock.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w116-preserve-clean-run-47496891057
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w116
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w116/verification/
+      - name: Authenticate complete source and log ZIPs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+          import zipfile
+          from pathlib import Path
+          
+          repo = os.environ["GITHUB_REPOSITORY"]
+          run = 47496891057
+          source = "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8"
+          base = "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5"
+          workflow = "9ea7fb3c6831652abd576d6ad870a3c4b0755a51"
+          family = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1"
+          prefix = "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H1_R1"
+          family_target = prefix + "_H2_R1"
+          expected = {
+              "H1": (145601914146, 272578, "de4c810f4f08604e3592199005535da714b78c717ee3853d95ff869872338a59"),
+              "H2": (145601914140, 268760, "f9247a71a420c8d9444335094e1700c0ec778fac29a0943d6a41b54cc0307197"),
+              "H3": (145601913948, 267408, "9edef5a7464d9ff2cd321d40f4f32ddc6ad8f4c7c33484a322f1b7365b29347e"),
+              "H4": (145601914211, 295214, "e3a8fef191a08e84273c65b6d0a823b04baa7f6c5b10b71e24f6a8d7406663a1"),
+              "reduction": (145601914163, 5839, "fca929fa59ac5fe171647129c731f47b9820cfcac1b75ac6a27f9b220fbb66b3"),
+          }
+          paths = {k: ("reductions/" + family + ".lean" if k == "reduction" else "proofs/" + family + "." + k + ".lean") for k in expected}
+          names = {f"erdos107-w116-{label}-{source}-attempt-1": label for label in expected}
+          axioms = {"propext", "Classical.choice", "Quot.sound"}
+          destination = Path("research/math-fleet/workers/w116/verification")
+          archives = destination / "clean-stock-archives"
+          archives.mkdir(parents=True, exist_ok=True)
+          sha256 = lambda data: hashlib.sha256(data).hexdigest()
+          
+          def api(endpoint):
+              cmd = ["gh", "api", "repos/" + repo + "/" + endpoint]
+              return subprocess.check_output(cmd)
+          
+          for attempt in range(45):
+              status = json.loads(api(f"actions/runs/{run}"))
+              assert status["head_sha"] == workflow, status["head_sha"]
+              if status["status"] == "completed":
+                  assert status["conclusion"] == "success", status["conclusion"]
+                  break
+              time.sleep(10)
+          else:
+              raise RuntimeError("The source checker has not completed.")
+          records = json.loads(api(f"actions/runs/{run}/artifacts?per_page=30"))["artifacts"]
+          by_label = {names[a["name"]]: a for a in records if a["name"] in names}
+          assert set(by_label) == set(expected)
+          jobs = {j["id"]: j for j in json.loads(api(f"actions/runs/{run}/jobs?per_page=30"))["jobs"]}
+          assert all(jobs[job]["conclusion"] == "success" for job, _, _ in expected.values())
+          results = []
+          for label in expected:
+              job_id, size, source_sha = expected[label]
+              entry = by_label[label]
+              binary = api(f"actions/artifacts/{entry['id']}/zip")
+              assert entry["digest"] == "sha256:" + sha256(binary), label
+              filename = archives / (label + ".zip.b64")
+              filename.write_bytes(base64.b64encode(binary) + b"\n")
+              assert base64.b64decode(filename.read_bytes(), validate=False) == binary
+              with zipfile.ZipFile(io.BytesIO(binary)) as z:
+                  members = {Path(n).name: n for n in z.namelist() if not n.endswith("/")}
+                  get = lambda n: z.read(members[n])
+                  rec, verdict, lint = [json.loads(get(n)) for n in ("receipt.json", "verdict.json", "lint.json")]
+                  path = paths[label]
+                  assert rec["checker_commit"] == base and rec["worker_commit"] == source and rec["verification_workflow_commit"] == workflow
+                  assert rec["formal_conjectures_commit"] == "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+                  assert rec["mathlib_commit"] == "0df444a360eaa60ab8c11dca51a86af692955474"
+                  assert "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" in rec["lean"] and "4.33.1" in rec["lean"]
+                  assert rec["exit_code"] == int(get("exit-code.txt")) == 0
+                  assert rec["verdict"] == verdict and verdict["file"] == lint["file"] == path
+                  assert verdict["ok"] is True and verdict["verdict"] == "accepted" and not lint["errors"]
+                  candidate = get("candidate.lean")
+                  assert rec["proof_sha256"] == sha256(candidate) == source_sha
+                  assert rec["proof_bytes"] == len(candidate) == size
+                  assert rec["command"][0:3] == ["bash", "tools/check.sh", path]
+                  assert set(get("fork-diff.tsv").decode().splitlines()) == {"A\t" + p for p in paths.values()}
+                  assert verdict["target"] == lint["target"] == (prefix + ".H2" if label == "reduction" else family_target + "." + label)
+                  assert verdict["theorem"] == (family_target + ".main" if label == "reduction" else "OMA.solution")
+                  hit = re.search(r"depends on axioms:\s*\[([^\]]*)\]", verdict["log"])
+                  assert hit and {s.strip() for s in hit[1].split(",")} == axioms and "sorryAx" not in verdict["log"]
+                  results.append({"label": label, "job_id": job_id, "job_url": jobs[job_id]["html_url"], "artifact_id": entry["id"],
+                                  "artifact_sha256": sha256(binary), "durable_zip_base64_path": str(filename), "zip_bytes": len(binary),
+                                  "exact_target": verdict["target"], "source_bytes": size, "source_sha256": source_sha,
+                                  "raw_verdict_sha256": sha256(get("verdict.json")), "raw_verdict": verdict, "exit_code": 0,
+                                  "stdout": get("check.log").decode(), "axioms": sorted(axioms), "command": rec["command"],
+                                  "member_sha256": {n: sha256(get(n)) for n in sorted(members)}})
+          report = {"result": "All five clean-fork files accepted by the unchanged stock checker.",
+                    "fork_repository": "tharunekam/open-math-agents", "fork_branch": "batch/w116-erdos107-two-positive-signs",
+                    "fork_head": source, "sole_parent_and_checker_commit": base, "fork_tree": "124dbf4dcca90b2871be459223cfe4021cb588f0",
+                    "workflow_commit": workflow, "workflow_run": run, "workflow_url": f"https://github.com/{repo}/actions/runs/{run}",
+                    "formal_conjectures_commit": rec["formal_conjectures_commit"], "mathlib_commit": rec["mathlib_commit"], "lean": rec["lean"],
+                    "per_file_6gib_checks": "f4c85d7479f9bf47a2d7458205f1ceec8b11d412", "files": results}
+          path = destination / "47496891057-exact-clean-stock.json"
+          path.write_text(json.dumps(report, indent=2) + "\n")
+          print("Cryptographically verified five complete original ZIPs and their raw stock verdicts:", sha256(path.read_bytes()))
+          PY
+      - name: Upload the verified originals and summary
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-authenticated-full-clean-stock-47496891057
+          if-no-files-found: error
+          path: |
+            research/math-fleet/workers/w116/verification/clean-stock-archives/*.zip.b64
+            research/math-fleet/workers/w116/verification/47496891057-exact-clean-stock.json
+      - name: Commit only the six verified archive files to the worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w116
+          folder=research/math-fleet/workers/w116/verification
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$folder"/clean-stock-archives/*.zip.b64 "$folder/47496891057-exact-clean-stock.json"
+          if ! git diff --cached --quiet; then
+            test "$(git diff --cached --name-only | wc -l)" -eq 6
+            git commit -m 'W116: preserve five complete clean-fork checker archives with exact verified receipt'
+            for try in 1 2 3 4; do
+              if git push origin "HEAD:refs/heads/$branch"; then break; fi
+              git fetch --no-tags origin "refs/heads/$branch"
+              git rebase FETCH_HEAD
+            done
+          fi
+          remote=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)
+          git fetch --no-tags origin "$remote"
+          git merge-base --is-ancestor HEAD FETCH_HEAD
+          echo "VERIFIED_ARCHIVE_COMMIT=$(git rev-parse HEAD)"
+          git ls-tree -r HEAD -- "$folder/clean-stock-archives/" "$folder/47496891057-exact-clean-stock.json"
