@@ -1,0 +1,109 @@
+{
+  "verdict": "accepted",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "base_source_tree_commit": "873ca02ee95798b52c6d8b9ffe5ddc60a7e234aa",
+  "base_62_source_receipt_commit": "c96038a8ebef8e3b360b9139535b51fc7aa5928c",
+  "base_receipt_sha256": "876fd274805a44fc5e5a32d08bb86051b0ab1095f95601286ffe7f69641e110b",
+  "sources": {
+    "SubsetColor": {
+      "sha256": "56562dbec27d8654612405a77e69a9831dc7b41e25140634471e16811a546837",
+      "theorems": [
+        "Ramsey552.SubsetColor.other_count",
+        "Ramsey552.SubsetColor.find"
+      ]
+    },
+    "SubsetOccupied": {
+      "sha256": "8cf73ab497b848defc9d741970898424cf419b7a53abef11a3ecb3145021fb77",
+      "theorems": [
+        "Ramsey552.SubsetOccupied.occupied_bound"
+      ]
+    },
+    "MostRowsDistance": {
+      "sha256": "c9a6111bbdaca06174b5b9ee43a19bfd24d34b9bec8851d5f392006265f108b3",
+      "theorems": [
+        "Ramsey552.MostRowsDistance.uncovered"
+      ]
+    },
+    "GlobalEdgeDistance": {
+      "sha256": "6e011c993f1238f456f38cf5b9d75dead05e1bf04deedd6a1b35551bcd92112d",
+      "theorems": [
+        "Ramsey552.GlobalEdgeDistance.aggregate",
+        "Ramsey552.GlobalEdgeDistance.uncovered"
+      ]
+    },
+    "SquareGlobalDistance": {
+      "sha256": "625e514f835547497b41a6ece8380b2685150b1ba612b4d80f1a15b373dc8cad",
+      "theorems": [
+        "Ramsey552.SquareGlobalDistance.uncovered"
+      ]
+    }
+  },
+  "objects": {
+    "SubsetColor": {
+      "size": 155232,
+      "sha256": "30b5647c9d062d48a3da453203e3729debceed5ec9d716a42b90622f8cfcc557"
+    },
+    "SubsetOccupied": {
+      "size": 195640,
+      "sha256": "b00bd721601f680d426c8117d4d79beccd81c5f0ca2d42705d216e300e56c657"
+    },
+    "MostRowsDistance": {
+      "size": 486888,
+      "sha256": "80117de1c0fb031cc45100e1821d1b29b1306cbfb37742494fbcbf78a9114a16"
+    },
+    "GlobalEdgeDistance": {
+      "size": 270136,
+      "sha256": "e8de1f8515a40a59510f1a3f6604f37e10fe0bb3b7aefb9a136c020ed6048dce"
+    },
+    "SquareGlobalDistance": {
+      "size": 120448,
+      "sha256": "53261d9ad47e2d9339326da27fdc60dbf8330de315e34ec652d5b670dc9567d6"
+    }
+  },
+  "source_logs": {
+    "SubsetColor": "'Ramsey552.SubsetColor.other_count' depends on axioms: [propext, Quot.sound]\n'Ramsey552.SubsetColor.find' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "SubsetOccupied": "'Ramsey552.SubsetOccupied.occupied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "MostRowsDistance": "'Ramsey552.MostRowsDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "GlobalEdgeDistance": "'Ramsey552.GlobalEdgeDistance.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Ramsey552.GlobalEdgeDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "SquareGlobalDistance": "'Ramsey552.SquareGlobalDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "fresh_probe": "import SubsetColor\nimport SubsetOccupied\nimport MostRowsDistance\nimport GlobalEdgeDistance\nimport SquareGlobalDistance\n#check Ramsey552.SubsetColor.other_count\n#print axioms Ramsey552.SubsetColor.other_count\n#check Ramsey552.SubsetColor.find\n#print axioms Ramsey552.SubsetColor.find\n#check Ramsey552.SubsetOccupied.occupied_bound\n#print axioms Ramsey552.SubsetOccupied.occupied_bound\n#check Ramsey552.MostRowsDistance.uncovered\n#print axioms Ramsey552.MostRowsDistance.uncovered\n#check Ramsey552.GlobalEdgeDistance.aggregate\n#print axioms Ramsey552.GlobalEdgeDistance.aggregate\n#check Ramsey552.GlobalEdgeDistance.uncovered\n#print axioms Ramsey552.GlobalEdgeDistance.uncovered\n#check Ramsey552.SquareGlobalDistance.uncovered\n#print axioms Ramsey552.SquareGlobalDistance.uncovered\n",
+  "fresh_stdout": "Ramsey552.SubsetColor.other_count {t : Nat} (i : Fin t) :\n  List.countP (fun j => decide (i \u2260 j)) (List.finRange t) = t - 1\n'Ramsey552.SubsetColor.other_count' depends on axioms: [propext, Quot.sound]\nRamsey552.SubsetColor.find {g r t : Nat} (rows : List (Fin t)) (distinct : rows.Nodup) (tag : Fin t \u2192 Fin r)\n  (many : r * (g - 1) < rows.length) : \u2203 c ys, ys.Nodup \u2227 ys.length = g \u2227 ys \u2286 rows \u2227 \u2200 (y : Fin t), y \u2208 ys \u2192 tag y = c\n'Ramsey552.SubsetColor.find' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.SubsetOccupied.occupied_bound {q t d p v g n : Nat} {A : Type} [Lean.Grind.IntModule A]\n  (N : Ramsey552.PrincipalColors.Numbering A q) (hp : Ramsey552.GroupScalar.Prime p)\n  (hv : Ramsey552.GroupScalar.Prime v) (ne : p \u2260 v) (pd : p \u2223 q) (vd : v \u2223 q) (xs : List (Fin t)) (nd : xs.Nodup)\n  (many : q / v * (g - 1) < xs.length) (rows : Fin t \u2192 Ramsey552.FiniteGroupImages.Morphism A) (L r s : Fin t \u2192 A)\n  (E : Fin t \u2192 Fin t \u2192 Prop) [DecidableRel E] (G : Fin n \u2192 Fin n \u2192 Prop) (f : Ramsey552.DenseTable.Vertex t A \u2192 Fin n)\n  (sym : Std.Symm G) (irr : Std.Irrefl G) (free : \u00acRamsey552.LiteralFour.HasFour G)\n  (inj : \u2200 (x y : Ramsey552.DenseTable.Vertex t A), f x = f y \u2192 x = y)\n  (deg :\n    \u2200 (i : Fin t),\n      i \u2208 xs \u2192\n        d \u2264\n          List.countP\n            (fun z =>\n              decide (E i z.fst) &&\n                Ramsey552.DisruptedEdges.present N\n                  (Ramsey552.AffineTranslation.translate (fun i j => (rows i).fn (L j)) r s) G f i z)\n            (Ramsey552.DisruptedEdges.slots t q)) :\n  g * d \u2264 t * q + g * g * (q * (q / p))\n'Ramsey552.SubsetOccupied.occupied_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.MostRowsDistance.uncovered (a b c h K : Nat) (twoh : 2 \u2264 h) :\n  \u2203 k,\n    K \u2264 k \u2227\n      2 \u2264 k \u2227\n        k % 2 = 0 \u2227\n          \u2200 (n q t : Nat) (A : Type) [inst : Lean.Grind.IntModule A] (N : Ramsey552.PrincipalColors.Numbering A q),\n            (k + c + 1) ^ 2 \u2264 n \u2192\n              n < (k + c + 3) ^ 2 \u2192\n                (k + 1 - a) * q \u2264 n \u2192\n                  n \u2264 (q + b) ^ 2 \u2192\n                    k \u2264 t \u2192\n                      t \u2264 q \u2192\n                        \u2200 (rows : Fin t \u2192 Ramsey552.FiniteGroupImages.Morphism A) (L r s : Fin t \u2192 A)\n                          (E : Fin t \u2192 Fin t \u2192 Prop) [inst_1 : DecidableRel E] (G : Fin n \u2192 Fin n \u2192 Prop)\n                          (f : Ramsey552.DenseTable.Vertex t A \u2192 Fin n),\n                          Std.Symm G \u2192\n                            Std.Irrefl G \u2192\n                              \u00acRamsey552.LiteralFour.HasFour G \u2192\n                                (\u2200 (x y : Ramsey552.DenseTable.Vertex t A), f x = f y \u2192 x = y) \u2192\n                                  (\u2200 (i : Fin t), k \u2264 List.countP (fun j => decide (E i j)) (List.finRange t)) \u2192\n                                    h *\n                                        List.countP\n                                          (fun i =>\n                                            decide\n                                              (h *\n                                                    Ramsey552.DisruptedEdges.lost N\n                                                      (Ramsey552.AffineTranslation.translate\n                                                        (fun v j => (rows v).fn (L j)) r s)\n                                                      G f E i +\n                                                  (a + 2 * c + 5) * q <\n                                                (h - 1) * (k * q)))\n                                          (List.finRange t) \u2264\n                                      t\n'Ramsey552.MostRowsDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.GlobalEdgeDistance.aggregate.{u_1} {A : Type u_1} (xs : List A) (loss : A \u2192 Nat) (h M C : Nat) (pos : 0 < h)\n  (bound : h * List.countP (fun i => decide (h * loss i + C < M)) xs \u2264 xs.length) :\n  (h - 1) * (xs.length * M) \u2264 h * (h * Ramsey552.FamilyUnion.sum xs loss + xs.length * C)\n'Ramsey552.GlobalEdgeDistance.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.GlobalEdgeDistance.uncovered (a b c h K : Nat) (twoh : 2 \u2264 h) :\n  \u2203 k,\n    K \u2264 k \u2227\n      2 \u2264 k \u2227\n        k % 2 = 0 \u2227\n          \u2200 (n q t : Nat) (A : Type) [inst : Lean.Grind.IntModule A] (N : Ramsey552.PrincipalColors.Numbering A q),\n            (k + c + 1) ^ 2 \u2264 n \u2192\n              n < (k + c + 3) ^ 2 \u2192\n                (k + 1 - a) * q \u2264 n \u2192\n                  n \u2264 (q + b) ^ 2 \u2192\n                    k \u2264 t \u2192\n                      t \u2264 q \u2192\n                        \u2200 (rows : Fin t \u2192 Ramsey552.FiniteGroupImages.Morphism A) (L r s : Fin t \u2192 A)\n                          (E : Fin t \u2192 Fin t \u2192 Prop) [inst_1 : DecidableRel E] (G : Fin n \u2192 Fin n \u2192 Prop)\n                          (f : Ramsey552.DenseTable.Vertex t A \u2192 Fin n),\n                          Std.Symm G \u2192\n                            Std.Irrefl G \u2192\n                              \u00acRamsey552.LiteralFour.HasFour G \u2192\n                                (\u2200 (x y : Ramsey552.DenseTable.Vertex t A), f x = f y \u2192 x = y) \u2192\n                                  (\u2200 (i : Fin t), k \u2264 List.countP (fun j => decide (E i j)) (List.finRange t)) \u2192\n                                    (h - 1) ^ 2 * (t * (k * q)) \u2264\n                                      h ^ 2 *\n                                          Ramsey552.FamilyUnion.sum (List.finRange t)\n                                            (Ramsey552.DisruptedEdges.lost N\n                                              (Ramsey552.AffineTranslation.translate (fun v j => (rows v).fn (L j)) r s)\n                                              G f E) +\n                                        h * t * ((a + 2 * c + 5) * q)\n'Ramsey552.GlobalEdgeDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\nRamsey552.SquareGlobalDistance.uncovered (h K : Nat) (two : 2 \u2264 h) :\n  \u2203 k,\n    K \u2264 k \u2227\n      2 \u2264 k \u2227\n        k % 2 = 0 \u2227\n          \u2200 (A : Type) [inst : Lean.Grind.IntModule A] (N : Ramsey552.PrincipalColors.Numbering A (k + 1))\n            (rows : Fin (k + 1) \u2192 Ramsey552.FiniteGroupImages.Morphism A) (L r s : Fin (k + 1) \u2192 A)\n            (G : Fin ((k + 1) ^ 2) \u2192 Fin ((k + 1) ^ 2) \u2192 Prop),\n            Std.Symm G \u2192\n              Std.Irrefl G \u2192\n                \u00acRamsey552.LiteralFour.HasFour G \u2192\n                  (h - 1) ^ 2 * ((k + 1) * (k * (k + 1))) \u2264\n                    h ^ 2 *\n                        Ramsey552.FamilyUnion.sum (List.finRange (k + 1))\n                          (Ramsey552.DisruptedEdges.lost N\n                            (Ramsey552.AffineTranslation.translate (fun a j => (rows a).fn (L j)) r s) G\n                            (Ramsey552.SquareEdgeDistance.place N) fun i j => i \u2260 j) +\n                      h * (k + 1) * (5 * (k + 1))\n'Ramsey552.SquareGlobalDistance.uncovered' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "fresh_exit": 0,
+  "declarations": {
+    "Ramsey552.SubsetColor.other_count": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.SubsetColor.find": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.SubsetOccupied.occupied_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.MostRowsDistance.uncovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.GlobalEdgeDistance.aggregate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.GlobalEdgeDistance.uncovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Ramsey552.SquareGlobalDistance.uncovered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  }
+}
