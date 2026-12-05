@@ -1,0 +1,1 @@
+For each prime p dividing 195 = 3 × 5 × 13, show that p ∣ n implies 225p ∣ 225n. Divisibility increases the abundancy index. The three exact ratios are 1240/675 at 675, 2028/1125 at 1125, and 5642/2925 at 2925. Each exceeds 9/5. Apply the prime-divisor criterion for coprimality.
