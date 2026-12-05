@@ -130,7 +130,9 @@ noncomputable def standardSlidesAt (shape : YoungDiagram) (M : ℕ) (pos : 0 < M
   choose g hg using standardSlide_forward_total shape M pos rows gap e
   have injective : Function.Injective g := by
     intro a b h
-    exact standardSlide_left_unique (hg a) (h ▸ hg b)
+    apply standardSlide_left_unique (hg a)
+    rw [h]
+    exact hg b
   have surjective : Function.Surjective g := by
     intro z
     obtain ⟨L,hL⟩ := standardSlide_backward_total shape M pos gap e z
