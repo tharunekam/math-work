@@ -1,0 +1,1000 @@
+﻿2026-12-05T17:47:10.9133272Z Current runner version: '2.338.2'
+2026-12-05T17:47:10.9162034Z ##[group]Runner Image Provisioner
+2026-12-05T17:47:10.9163006Z Hosted Compute Agent
+2026-12-05T17:47:10.9163611Z Version: 20261111.635
+2026-12-05T17:47:10.9164472Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T17:47:10.9165272Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T17:47:10.9166032Z Worker ID: {cb3975e4-625d-4993-9e92-ca9bb81ad691}
+2026-12-05T17:47:10.9166766Z Region: eastus2
+2026-12-05T17:47:10.9167684Z Cloud: Azure
+2026-12-05T17:47:10.9168399Z ##[endgroup]
+2026-12-05T17:47:10.9170242Z ##[group]Operating System
+2026-12-05T17:47:10.9171061Z Ubuntu
+2026-12-05T17:47:10.9171759Z 24.04.5
+2026-12-05T17:47:10.9172258Z LTS
+2026-12-05T17:47:10.9172899Z ##[endgroup]
+2026-12-05T17:47:10.9173529Z ##[group]Runner Image
+2026-12-05T17:47:10.9174206Z Image: ubuntu-24.04-arm
+2026-12-05T17:47:10.9174842Z Version: 20261129.199.1
+2026-12-05T17:47:10.9176341Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24-arm64/20261129.199/images/ubuntu/Ubuntu2404-Arm64-Readme.md
+2026-12-05T17:47:10.9178335Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24-arm64%2F20261129.199
+2026-12-05T17:47:10.9179401Z ##[endgroup]
+2026-12-05T17:47:10.9180529Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T17:47:10.9183850Z Contents: read
+2026-12-05T17:47:10.9184504Z Metadata: read
+2026-12-05T17:47:10.9185069Z ##[endgroup]
+2026-12-05T17:47:10.9188234Z Secret source: Actions
+2026-12-05T17:47:10.9189304Z Cache mode: write
+2026-12-05T17:47:10.9190698Z Prepare workflow directory
+2026-12-05T17:47:10.9573577Z Prepare all required actions
+2026-12-05T17:47:10.9646032Z Getting action download info
+2026-12-05T17:47:11.1577393Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T17:47:11.3279760Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T17:47:11.5474492Z Complete job name: incidence
+2026-12-05T17:47:11.6431591Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T17:47:11.6433310Z with:
+2026-12-05T17:47:11.6433908Z   persist-credentials: false
+2026-12-05T17:47:11.6435549Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T17:47:11.6437434Z   repository: tharunekam/math-work
+2026-12-05T17:47:11.6441355Z   token: ***
+2026-12-05T17:47:11.6442020Z   ssh-strict: true
+2026-12-05T17:47:11.6442567Z   ssh-user: git
+2026-12-05T17:47:11.6443209Z   clean: true
+2026-12-05T17:47:11.6443839Z   sparse-checkout-cone-mode: true
+2026-12-05T17:47:11.6444512Z   fetch-depth: 1
+2026-12-05T17:47:11.6445207Z   fetch-tags: false
+2026-12-05T17:47:11.6445793Z   show-progress: true
+2026-12-05T17:47:11.6446387Z   lfs: false
+2026-12-05T17:47:11.6447280Z   submodules: false
+2026-12-05T17:47:11.6447993Z   set-safe-directory: true
+2026-12-05T17:47:11.6448832Z   allow-unsafe-pr-checkout: false
+2026-12-05T17:47:11.6450092Z ##[endgroup]
+2026-12-05T17:47:11.7336845Z Syncing repository: tharunekam/math-work
+2026-12-05T17:47:11.7339995Z ##[group]Getting Git version info
+2026-12-05T17:47:11.7340910Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T17:47:11.7342434Z [command]/usr/bin/git version
+2026-12-05T17:47:11.7402730Z git version 2.56.1
+2026-12-05T17:47:11.7421178Z ##[endgroup]
+2026-12-05T17:47:11.7435555Z Temporarily overriding HOME='/home/runner/work/_temp/56ff315d-b7bf-42b4-bd39-1af00b45aef6' before making global git config changes
+2026-12-05T17:47:11.7437335Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T17:47:11.7440380Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T17:47:11.7481592Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T17:47:11.7485585Z ##[group]Initializing the repository
+2026-12-05T17:47:11.7490514Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T17:47:11.7609955Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T17:47:11.7611429Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T17:47:11.7612517Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T17:47:11.7613718Z hint: call:
+2026-12-05T17:47:11.7614305Z hint:
+2026-12-05T17:47:11.7615035Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T17:47:11.7615714Z hint:
+2026-12-05T17:47:11.7616550Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T17:47:11.7617988Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T17:47:11.7618901Z hint:
+2026-12-05T17:47:11.7619574Z hint: 	git branch -m <name>
+2026-12-05T17:47:11.7620149Z hint:
+2026-12-05T17:47:11.7621032Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T17:47:11.7622222Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T17:47:11.7624508Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T17:47:11.7680855Z ##[endgroup]
+2026-12-05T17:47:11.7682089Z ##[group]Disabling automatic garbage collection
+2026-12-05T17:47:11.7683058Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T17:47:11.7720441Z ##[endgroup]
+2026-12-05T17:47:11.7721557Z ##[group]Setting up auth
+2026-12-05T17:47:11.7726424Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T17:47:11.7757694Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T17:47:11.8139000Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T17:47:11.8169061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T17:47:11.8379420Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T17:47:11.8410753Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T17:47:11.8613797Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T17:47:11.8657175Z ##[endgroup]
+2026-12-05T17:47:11.8664095Z ##[group]Fetching the repository
+2026-12-05T17:47:11.8666052Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +773d3c2a800cd17dfbe5760a9fbbd55541e94306:refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T17:47:12.1399205Z From https://github.com/tharunekam/math-work
+2026-12-05T17:47:12.1400608Z  * [new ref]         773d3c2a800cd17dfbe5760a9fbbd55541e94306 -> origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T17:47:12.1404129Z ##[endgroup]
+2026-12-05T17:47:12.1405561Z ##[group]Determining the checkout info
+2026-12-05T17:47:12.1407079Z ##[endgroup]
+2026-12-05T17:47:12.1408294Z ##[group]Setting up sparse checkout
+2026-12-05T17:47:12.1411846Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T17:47:12.1455365Z ##[endgroup]
+2026-12-05T17:47:12.1456475Z ##[group]Checking out the ref
+2026-12-05T17:47:12.1459978Z [command]/usr/bin/git checkout --progress --force -B evidence/w50-erdos132-triangle-join-20261205-0840 refs/remotes/origin/evidence/w50-erdos132-triangle-join-20261205-0840
+2026-12-05T17:47:18.5130671Z Updating files:   0% (1/571)
+2026-12-05T17:47:18.5134575Z Updating files:   1% (6/571)
+2026-12-05T17:47:18.5135694Z Updating files:   2% (12/571)
+2026-12-05T17:47:18.5137356Z Updating files:   3% (18/571)
+2026-12-05T17:47:18.5139624Z Updating files:   4% (23/571)
+2026-12-05T17:47:18.5141270Z Updating files:   5% (29/571)
+2026-12-05T17:47:18.5150030Z Updating files:   6% (35/571)
+2026-12-05T17:47:18.5158857Z Updating files:   7% (40/571)
+2026-12-05T17:47:18.5160043Z Updating files:   8% (46/571)
+2026-12-05T17:47:18.5161059Z Updating files:   9% (52/571)
+2026-12-05T17:47:18.5162460Z Updating files:  10% (58/571)
+2026-12-05T17:47:18.5163880Z Updating files:  11% (63/571)
+2026-12-05T17:47:18.5165182Z Updating files:  12% (69/571)
+2026-12-05T17:47:18.5166509Z Updating files:  13% (75/571)
+2026-12-05T17:47:18.5168337Z Updating files:  14% (80/571)
+2026-12-05T17:47:18.5170094Z Updating files:  15% (86/571)
+2026-12-05T17:47:18.5171406Z Updating files:  16% (92/571)
+2026-12-05T17:47:18.5172572Z Updating files:  17% (98/571)
+2026-12-05T17:47:18.5174594Z Updating files:  18% (103/571)
+2026-12-05T17:47:18.5177758Z Updating files:  19% (109/571)
+2026-12-05T17:47:18.5256419Z Updating files:  20% (115/571)
+2026-12-05T17:47:18.5390522Z Updating files:  21% (120/571)
+2026-12-05T17:47:18.5524692Z Updating files:  22% (126/571)
+2026-12-05T17:47:18.5565415Z Updating files:  23% (132/571)
+2026-12-05T17:47:18.6791300Z Updating files:  24% (138/571)
+2026-12-05T17:47:18.7656265Z Updating files:  25% (143/571)
+2026-12-05T17:47:18.7661160Z Updating files:  26% (149/571)
+2026-12-05T17:47:18.7662444Z Updating files:  27% (155/571)
+2026-12-05T17:47:18.7663531Z Updating files:  28% (160/571)
+2026-12-05T17:47:18.7666070Z Updating files:  29% (166/571)
+2026-12-05T17:47:18.7671228Z Updating files:  30% (172/571)
+2026-12-05T17:47:18.7672906Z Updating files:  31% (178/571)
+2026-12-05T17:47:18.7674850Z Updating files:  32% (183/571)
+2026-12-05T17:47:18.7675866Z Updating files:  33% (189/571)
+2026-12-05T17:47:18.7689044Z Updating files:  34% (195/571)
+2026-12-05T17:47:18.7690045Z Updating files:  35% (200/571)
+2026-12-05T17:47:18.7690752Z Updating files:  36% (206/571)
+2026-12-05T17:47:18.7691200Z Updating files:  37% (212/571)
+2026-12-05T17:47:18.7691689Z Updating files:  38% (217/571)
+2026-12-05T17:47:18.7692268Z Updating files:  39% (223/571)
+2026-12-05T17:47:18.7692854Z Updating files:  40% (229/571)
+2026-12-05T17:47:18.7696436Z Updating files:  41% (235/571)
+2026-12-05T17:47:18.7698011Z Updating files:  42% (240/571)
+2026-12-05T17:47:18.7699742Z Updating files:  43% (246/571)
+2026-12-05T17:47:18.7707763Z Updating files:  44% (252/571)
+2026-12-05T17:47:18.7710275Z Updating files:  45% (257/571)
+2026-12-05T17:47:18.7711904Z Updating files:  46% (263/571)
+2026-12-05T17:47:18.7713379Z Updating files:  47% (269/571)
+2026-12-05T17:47:18.7714549Z Updating files:  48% (275/571)
+2026-12-05T17:47:18.7715741Z Updating files:  49% (280/571)
+2026-12-05T17:47:18.7718656Z Updating files:  50% (286/571)
+2026-12-05T17:47:18.7719945Z Updating files:  51% (292/571)
+2026-12-05T17:47:18.7721790Z Updating files:  52% (297/571)
+2026-12-05T17:47:18.7723559Z Updating files:  53% (303/571)
+2026-12-05T17:47:18.7725580Z Updating files:  54% (309/571)
+2026-12-05T17:47:18.7726822Z Updating files:  55% (315/571)
+2026-12-05T17:47:18.7730120Z Updating files:  56% (320/571)
+2026-12-05T17:47:18.7731436Z Updating files:  57% (326/571)
+2026-12-05T17:47:18.7773551Z Updating files:  58% (332/571)
+2026-12-05T17:47:18.7794264Z Updating files:  59% (337/571)
+2026-12-05T17:47:18.7838614Z Updating files:  60% (343/571)
+2026-12-05T17:47:18.7842244Z Updating files:  61% (349/571)
+2026-12-05T17:47:18.7860065Z Updating files:  62% (355/571)
+2026-12-05T17:47:18.7882809Z Updating files:  63% (360/571)
+2026-12-05T17:47:18.7900781Z Updating files:  64% (366/571)
+2026-12-05T17:47:18.7916823Z Updating files:  65% (372/571)
+2026-12-05T17:47:18.7936221Z Updating files:  66% (377/571)
+2026-12-05T17:47:18.7976270Z Updating files:  67% (383/571)
+2026-12-05T17:47:18.7993940Z Updating files:  68% (389/571)
+2026-12-05T17:47:18.8001954Z Updating files:  69% (394/571)
+2026-12-05T17:47:18.8004241Z Updating files:  70% (400/571)
+2026-12-05T17:47:18.8009342Z Updating files:  71% (406/571)
+2026-12-05T17:47:18.8019790Z Updating files:  72% (412/571)
+2026-12-05T17:47:18.8032655Z Updating files:  73% (417/571)
+2026-12-05T17:47:18.8044258Z Updating files:  74% (423/571)
+2026-12-05T17:47:18.8045764Z Updating files:  75% (429/571)
+2026-12-05T17:47:18.8060390Z Updating files:  76% (434/571)
+2026-12-05T17:47:18.8074958Z Updating files:  77% (440/571)
+2026-12-05T17:47:18.8077453Z Updating files:  78% (446/571)
+2026-12-05T17:47:18.8079205Z Updating files:  79% (452/571)
+2026-12-05T17:47:18.8082311Z Updating files:  80% (457/571)
+2026-12-05T17:47:18.8097233Z Updating files:  81% (463/571)
+2026-12-05T17:47:18.8099182Z Updating files:  82% (469/571)
+2026-12-05T17:47:18.8101147Z Updating files:  83% (474/571)
+2026-12-05T17:47:18.8103301Z Updating files:  84% (480/571)
+2026-12-05T17:47:18.8104987Z Updating files:  85% (486/571)
+2026-12-05T17:47:18.8106674Z Updating files:  86% (492/571)
+2026-12-05T17:47:18.8109252Z Updating files:  87% (497/571)
+2026-12-05T17:47:18.8117600Z Updating files:  88% (503/571)
+2026-12-05T17:47:18.8119528Z Updating files:  89% (509/571)
+2026-12-05T17:47:18.8122891Z Updating files:  90% (514/571)
+2026-12-05T17:47:18.8125140Z Updating files:  91% (520/571)
+2026-12-05T17:47:18.8127173Z Updating files:  92% (526/571)
+2026-12-05T17:47:18.8138285Z Updating files:  93% (532/571)
+2026-12-05T17:47:18.8138958Z Updating files:  94% (537/571)
+2026-12-05T17:47:18.8140509Z Updating files:  95% (543/571)
+2026-12-05T17:47:18.8142200Z Updating files:  96% (549/571)
+2026-12-05T17:47:18.8144447Z Updating files:  97% (554/571)
+2026-12-05T17:47:18.8146367Z Updating files:  98% (560/571)
+2026-12-05T17:47:18.8148775Z Updating files:  99% (566/571)
+2026-12-05T17:47:18.8149253Z Updating files: 100% (571/571)
+2026-12-05T17:47:18.8149909Z Updating files: 100% (571/571), done.
+2026-12-05T17:47:18.8213111Z Switched to a new branch 'evidence/w50-erdos132-triangle-join-20261205-0840'
+2026-12-05T17:47:18.8215262Z branch 'evidence/w50-erdos132-triangle-join-20261205-0840' set up to track 'origin/evidence/w50-erdos132-triangle-join-20261205-0840'.
+2026-12-05T17:47:18.8241492Z ##[endgroup]
+2026-12-05T17:47:18.8281805Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T17:47:18.8306725Z 773d3c2a800cd17dfbe5760a9fbbd55541e94306
+2026-12-05T17:47:18.8315339Z ##[group]Removing auth
+2026-12-05T17:47:18.8319237Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T17:47:18.8356021Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T17:47:18.8563377Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T17:47:18.8586159Z http.https://github.com/.extraheader
+2026-12-05T17:47:18.8592850Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T17:47:18.8628021Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T17:47:18.8839890Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T17:47:18.8867354Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T17:47:18.9083037Z ##[endgroup]
+2026-12-05T17:47:18.9306385Z ##[group]Run set -euo pipefail
+2026-12-05T17:47:18.9307432Z [36;1mset -euo pipefail[0m
+2026-12-05T17:47:18.9308222Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T17:47:18.9309077Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T17:47:18.9310289Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1[0m
+2026-12-05T17:47:18.9310975Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-05T17:47:18.9344845Z shell: /usr/bin/bash -e {0}
+2026-12-05T17:47:18.9345383Z ##[endgroup]
+2026-12-05T17:47:18.9447195Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T17:47:18.9538589Z info: downloading installer
+2026-12-05T17:47:19.1879409Z info: default toolchain set to 'leanprover/lean4:v4.33.1'
+2026-12-05T17:47:19.2098547Z ##[group]Run set -euo pipefail
+2026-12-05T17:47:19.2099238Z [36;1mset -euo pipefail[0m
+2026-12-05T17:47:19.2099649Z [36;1mgit rev-parse HEAD[0m
+2026-12-05T17:47:19.2100605Z [36;1mpython 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/grade_model_incidences.py' incidence | tee kernel-transcript.log[0m
+2026-12-05T17:47:19.2132895Z shell: /usr/bin/bash -e {0}
+2026-12-05T17:47:19.2133396Z ##[endgroup]
+2026-12-05T17:47:19.2202146Z 773d3c2a800cd17dfbe5760a9fbbd55541e94306
+2026-12-05T17:47:19.2642039Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.2643042Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.2643694Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.2644487Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.2645123Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.2646075Z warning: could not canonicalize path: '/home/runner/.elan/toolchains'
+2026-12-05T17:47:19.6076432Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+2026-12-05T17:47:27.1563576Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T17:47:34.1954614Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T17:47:34.1961696Z 0a834fbd7e32cd6a3ecaf89351473f19240539641bc312ec34f5dbc4fa02a780 CoverageCore.lean
+2026-12-05T17:47:34.1963040Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp8_j1mnxp/CoverageCore.olean /home/runner/work/math-work/math-work/incidence/source/CoverageCore.lean
+2026-12-05T17:47:34.4662341Z Axiom audit passed for CoverageCore.lean
+2026-12-05T17:47:34.4671503Z 3b7db34bc2f0de9eeaa663fb0b202d9f6d0b1d40b27d6bf55601e6dab7958379 CoverageCatalogue.lean
+2026-12-05T17:47:41.4327157Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmppshom6j5/CoverageCatalogue.olean /home/runner/work/math-work/math-work/incidence/source/CoverageCatalogue.lean
+2026-12-05T17:47:41.4328833Z 'Erdos132.Coverage.Catalogue.eligible_iff' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:41.4329444Z 'Erdos132.Coverage.Catalogue.retained_nine_entries' depends on axioms: [propext]
+2026-12-05T17:47:41.4585133Z Axiom audit passed for CoverageCatalogue.lean
+2026-12-05T17:47:41.4604843Z dc7f9721f09b8d6d54178bfefbffc2110b5fc7c4e73d35e5f2b4b4e0de18dae0 TargetCatalogue.lean
+2026-12-05T17:47:41.4606356Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpl37rord2/TargetCatalogue.olean /home/runner/work/math-work/math-work/incidence/source/TargetCatalogue.lean
+2026-12-05T17:47:41.7520637Z Axiom audit passed for TargetCatalogue.lean
+2026-12-05T17:47:41.7528693Z 1474ff78c22a37e917305ffdaccae1e27fab27ac29c5106cfff8991568375a25 InducedSearch.lean
+2026-12-05T17:47:41.7530919Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp2emxndp4/InducedSearch.olean /home/runner/work/math-work/math-work/incidence/source/InducedSearch.lean
+2026-12-05T17:47:42.1865064Z 'Erdos132.Coverage.InducedSearch.run_of_maps' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:42.1866142Z 'Erdos132.Coverage.InducedSearch.possible_of_valid' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:42.1866855Z 'Erdos132.Coverage.InducedSearch.possible_of_chain' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:42.1867846Z 'Erdos132.Coverage.InducedSearch.possible_of_seed_maps' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:42.2094910Z Axiom audit passed for InducedSearch.lean
+2026-12-05T17:47:42.2104469Z a085aff7e6ba6eac6c71f43e676209cbcaa0300e560fcc53d4fae9fa48817f75 InducedModelInterface.lean
+2026-12-05T17:47:42.2106116Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmprw958kch/InducedModelInterface.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelInterface.lean
+2026-12-05T17:47:42.4522643Z 'Erdos132.Coverage.InducedModelInterface.single' depends on axioms: [propext]
+2026-12-05T17:47:42.4523676Z 'Erdos132.Coverage.InducedModelInterface.join' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:42.4756203Z Axiom audit passed for InducedModelInterface.lean
+2026-12-05T17:47:42.4765386Z 4d9a9a1cd3b50afc04d3be3bbf9276598b0d54d093577282aaa87b3857d8663a TargetIncidences.lean
+2026-12-05T17:47:42.4766821Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpmder1xlb/TargetIncidences.olean /home/runner/work/math-work/math-work/incidence/source/TargetIncidences.lean
+2026-12-05T17:47:50.3030348Z 'Erdos132.Coverage.TargetCatalogue.edge5359_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3031397Z 'Erdos132.Coverage.TargetCatalogue.edge5359_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3032029Z 'Erdos132.Coverage.TargetCatalogue.edge5361_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3032665Z 'Erdos132.Coverage.TargetCatalogue.edge5361_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3033331Z 'Erdos132.Coverage.TargetCatalogue.edge5363_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3033885Z 'Erdos132.Coverage.TargetCatalogue.edge5363_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3034503Z 'Erdos132.Coverage.TargetCatalogue.edge5364_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3035064Z 'Erdos132.Coverage.TargetCatalogue.edge5367_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3035706Z 'Erdos132.Coverage.TargetCatalogue.edge5369_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3036308Z 'Erdos132.Coverage.TargetCatalogue.edge5369_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3036869Z 'Erdos132.Coverage.TargetCatalogue.edge5370_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3042504Z 'Erdos132.Coverage.TargetCatalogue.edge5370_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3043077Z 'Erdos132.Coverage.TargetCatalogue.edge5371_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3043686Z 'Erdos132.Coverage.TargetCatalogue.edge5371_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3044298Z 'Erdos132.Coverage.TargetCatalogue.edge5372_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3044868Z 'Erdos132.Coverage.TargetCatalogue.edge5372_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3045480Z 'Erdos132.Coverage.TargetCatalogue.edge5373_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3046058Z 'Erdos132.Coverage.TargetCatalogue.edge5374_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3046645Z 'Erdos132.Coverage.TargetCatalogue.edge5375_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3047423Z 'Erdos132.Coverage.TargetCatalogue.edge5376_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3047983Z 'Erdos132.Coverage.TargetCatalogue.edge5377_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3049047Z 'Erdos132.Coverage.TargetCatalogue.edge5378_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3049632Z 'Erdos132.Coverage.TargetCatalogue.edge5383_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3050606Z 'Erdos132.Coverage.TargetCatalogue.edge5384_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3051226Z 'Erdos132.Coverage.TargetCatalogue.edge5384_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3051782Z 'Erdos132.Coverage.TargetCatalogue.edge5385_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3052377Z 'Erdos132.Coverage.TargetCatalogue.edge5387_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3053104Z 'Erdos132.Coverage.TargetCatalogue.edge5395_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3053715Z 'Erdos132.Coverage.TargetCatalogue.edge5401_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3054352Z 'Erdos132.Coverage.TargetCatalogue.edge5403_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3054907Z 'Erdos132.Coverage.TargetCatalogue.edge5403_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3055495Z 'Erdos132.Coverage.TargetCatalogue.edge5404_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3056061Z 'Erdos132.Coverage.TargetCatalogue.edge5404_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3056639Z 'Erdos132.Coverage.TargetCatalogue.edge5410_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3057508Z 'Erdos132.Coverage.TargetCatalogue.edge5414_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3058079Z 'Erdos132.Coverage.TargetCatalogue.edge5414_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3058700Z 'Erdos132.Coverage.TargetCatalogue.edge5416_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3059268Z 'Erdos132.Coverage.TargetCatalogue.edge5417_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3059849Z 'Erdos132.Coverage.TargetCatalogue.edge5417_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3060448Z 'Erdos132.Coverage.TargetCatalogue.edge5418_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3061000Z 'Erdos132.Coverage.TargetCatalogue.edge5418_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3061576Z 'Erdos132.Coverage.TargetCatalogue.edge5419_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3062153Z 'Erdos132.Coverage.TargetCatalogue.edge5419_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3062748Z 'Erdos132.Coverage.TargetCatalogue.edge5423_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3063357Z 'Erdos132.Coverage.TargetCatalogue.edge5427_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3063913Z 'Erdos132.Coverage.TargetCatalogue.edge5428_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3064489Z 'Erdos132.Coverage.TargetCatalogue.edge5429_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3065059Z 'Erdos132.Coverage.TargetCatalogue.edge5430_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3065646Z 'Erdos132.Coverage.TargetCatalogue.edge5438_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3066232Z 'Erdos132.Coverage.TargetCatalogue.edge5438_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3066849Z 'Erdos132.Coverage.TargetCatalogue.edge5439_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3067626Z 'Erdos132.Coverage.TargetCatalogue.edge5439_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3068199Z 'Erdos132.Coverage.TargetCatalogue.edge5440_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3068789Z 'Erdos132.Coverage.TargetCatalogue.edge5441_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3069379Z 'Erdos132.Coverage.TargetCatalogue.edge5443_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3069946Z 'Erdos132.Coverage.TargetCatalogue.edge5444_5522' depends on axioms: [propext]
+2026-12-05T17:47:50.3070494Z 'Erdos132.Coverage.TargetCatalogue.edge5448_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3071091Z 'Erdos132.Coverage.TargetCatalogue.edge5448_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3071740Z 'Erdos132.Coverage.TargetCatalogue.edge5449_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3072320Z 'Erdos132.Coverage.TargetCatalogue.edge5449_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3072872Z 'Erdos132.Coverage.TargetCatalogue.edge5450_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3073710Z 'Erdos132.Coverage.TargetCatalogue.edge5450_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3074361Z 'Erdos132.Coverage.TargetCatalogue.edge5453_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3074916Z 'Erdos132.Coverage.TargetCatalogue.edge5455_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3075488Z 'Erdos132.Coverage.TargetCatalogue.edge5456_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3076193Z 'Erdos132.Coverage.TargetCatalogue.edge5456_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3076862Z 'Erdos132.Coverage.TargetCatalogue.edge5458_5522' depends on axioms: [propext]
+2026-12-05T17:47:50.3081013Z 'Erdos132.Coverage.TargetCatalogue.edge5460_5521' depends on axioms: [propext]
+2026-12-05T17:47:50.3081586Z 'Erdos132.Coverage.TargetCatalogue.edge5460_5524' depends on axioms: [propext]
+2026-12-05T17:47:50.3082175Z 'Erdos132.Coverage.TargetCatalogue.edge5462_5523' depends on axioms: [propext]
+2026-12-05T17:47:50.3082755Z 'Erdos132.Coverage.TargetCatalogue.edge5469_5522' depends on axioms: [propext]
+2026-12-05T17:47:50.3267168Z Axiom audit passed for TargetIncidences.lean
+2026-12-05T17:47:50.3276421Z 3904de4701556d4b69a5316be7c89f0b58f3dde3ade58f0f42e913d6b1af9144 InducedModelNegative0.lean
+2026-12-05T17:47:50.3277939Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpe1s2o720/InducedModelNegative0.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative0.lean
+2026-12-05T17:47:57.0582782Z 'Erdos132.Coverage.InducedModelNegative0.excluded' depends on axioms: [propext]
+2026-12-05T17:47:57.0583773Z 'Erdos132.Coverage.InducedModelNegative0.no5361' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0584459Z 'Erdos132.Coverage.InducedModelNegative0.no5363' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0585138Z 'Erdos132.Coverage.InducedModelNegative0.no5366' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0585886Z 'Erdos132.Coverage.InducedModelNegative0.no5368' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0586614Z 'Erdos132.Coverage.InducedModelNegative0.no5371' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0587596Z 'Erdos132.Coverage.InducedModelNegative0.no5372' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0588382Z 'Erdos132.Coverage.InducedModelNegative0.no5375' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0589042Z 'Erdos132.Coverage.InducedModelNegative0.no5376' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0589684Z 'Erdos132.Coverage.InducedModelNegative0.no5377' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0590471Z 'Erdos132.Coverage.InducedModelNegative0.no5378' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0591120Z 'Erdos132.Coverage.InducedModelNegative0.no5379' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0591831Z 'Erdos132.Coverage.InducedModelNegative0.no5380' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0592488Z 'Erdos132.Coverage.InducedModelNegative0.no5381' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0593165Z 'Erdos132.Coverage.InducedModelNegative0.no5383' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0593863Z 'Erdos132.Coverage.InducedModelNegative0.no5385' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0594527Z 'Erdos132.Coverage.InducedModelNegative0.no5388' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0595235Z 'Erdos132.Coverage.InducedModelNegative0.no5390' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0595878Z 'Erdos132.Coverage.InducedModelNegative0.no5391' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0596560Z 'Erdos132.Coverage.InducedModelNegative0.no5393' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0597541Z 'Erdos132.Coverage.InducedModelNegative0.no5395' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0598554Z 'Erdos132.Coverage.InducedModelNegative0.no5397' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0599289Z 'Erdos132.Coverage.InducedModelNegative0.no5398' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0599983Z 'Erdos132.Coverage.InducedModelNegative0.no5400' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0600665Z 'Erdos132.Coverage.InducedModelNegative0.no5401' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0601530Z 'Erdos132.Coverage.InducedModelNegative0.no5403' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0602211Z 'Erdos132.Coverage.InducedModelNegative0.no5404' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0602894Z 'Erdos132.Coverage.InducedModelNegative0.no5405' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0603591Z 'Erdos132.Coverage.InducedModelNegative0.no5406' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0604238Z 'Erdos132.Coverage.InducedModelNegative0.no5408' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0604954Z 'Erdos132.Coverage.InducedModelNegative0.no5409' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0605609Z 'Erdos132.Coverage.InducedModelNegative0.no5410' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0606284Z 'Erdos132.Coverage.InducedModelNegative0.no5412' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0607257Z 'Erdos132.Coverage.InducedModelNegative0.no5413' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0607958Z 'Erdos132.Coverage.InducedModelNegative0.no5414' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0608667Z 'Erdos132.Coverage.InducedModelNegative0.no5415' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0609314Z 'Erdos132.Coverage.InducedModelNegative0.no5416' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0610006Z 'Erdos132.Coverage.InducedModelNegative0.no5417' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0610709Z 'Erdos132.Coverage.InducedModelNegative0.no5418' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0611352Z 'Erdos132.Coverage.InducedModelNegative0.no5419' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0612037Z 'Erdos132.Coverage.InducedModelNegative0.no5422' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0612680Z 'Erdos132.Coverage.InducedModelNegative0.no5424' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0613328Z 'Erdos132.Coverage.InducedModelNegative0.no5427' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0614044Z 'Erdos132.Coverage.InducedModelNegative0.no5428' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0614711Z 'Erdos132.Coverage.InducedModelNegative0.no5429' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0615397Z 'Erdos132.Coverage.InducedModelNegative0.no5430' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0616045Z 'Erdos132.Coverage.InducedModelNegative0.no5431' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0616685Z 'Erdos132.Coverage.InducedModelNegative0.no5435' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0617657Z 'Erdos132.Coverage.InducedModelNegative0.no5436' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0618313Z 'Erdos132.Coverage.InducedModelNegative0.no5437' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0618999Z 'Erdos132.Coverage.InducedModelNegative0.no5438' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0619683Z 'Erdos132.Coverage.InducedModelNegative0.no5439' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0620323Z 'Erdos132.Coverage.InducedModelNegative0.no5440' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0621052Z 'Erdos132.Coverage.InducedModelNegative0.no5441' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0621709Z 'Erdos132.Coverage.InducedModelNegative0.no5442' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0622676Z 'Erdos132.Coverage.InducedModelNegative0.no5443' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0623346Z 'Erdos132.Coverage.InducedModelNegative0.no5447' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0623988Z 'Erdos132.Coverage.InducedModelNegative0.no5448' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0624733Z 'Erdos132.Coverage.InducedModelNegative0.no5449' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0625524Z 'Erdos132.Coverage.InducedModelNegative0.no5450' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0626210Z 'Erdos132.Coverage.InducedModelNegative0.no5452' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0626872Z 'Erdos132.Coverage.InducedModelNegative0.no5455' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0627758Z 'Erdos132.Coverage.InducedModelNegative0.no5456' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0628464Z 'Erdos132.Coverage.InducedModelNegative0.no5460' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0629152Z 'Erdos132.Coverage.InducedModelNegative0.no5461' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0629831Z 'Erdos132.Coverage.InducedModelNegative0.no5462' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0630495Z 'Erdos132.Coverage.InducedModelNegative0.no5464' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0631177Z 'Erdos132.Coverage.InducedModelNegative0.no5465' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0631872Z 'Erdos132.Coverage.InducedModelNegative0.no5466' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:47:57.0819561Z Axiom audit passed for InducedModelNegative0.lean
+2026-12-05T17:47:57.0827931Z e10bd6a6454b1487885f82abbefb7674c5f3de5b1c3ea72b88130d4fffae79ea InducedModelNegative1.lean
+2026-12-05T17:47:57.0829550Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpdrodk75f/InducedModelNegative1.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative1.lean
+2026-12-05T17:48:01.7122080Z 'Erdos132.Coverage.InducedModelNegative1.excluded' depends on axioms: [propext]
+2026-12-05T17:48:01.7123057Z 'Erdos132.Coverage.InducedModelNegative1.no5361' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7123722Z 'Erdos132.Coverage.InducedModelNegative1.no5363' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7124460Z 'Erdos132.Coverage.InducedModelNegative1.no5366' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7125116Z 'Erdos132.Coverage.InducedModelNegative1.no5367' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7125795Z 'Erdos132.Coverage.InducedModelNegative1.no5369' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7126552Z 'Erdos132.Coverage.InducedModelNegative1.no5371' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7127388Z 'Erdos132.Coverage.InducedModelNegative1.no5372' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7128133Z 'Erdos132.Coverage.InducedModelNegative1.no5383' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7128792Z 'Erdos132.Coverage.InducedModelNegative1.no5384' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7129472Z 'Erdos132.Coverage.InducedModelNegative1.no5385' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7130149Z 'Erdos132.Coverage.InducedModelNegative1.no5386' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7130797Z 'Erdos132.Coverage.InducedModelNegative1.no5387' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7131426Z 'Erdos132.Coverage.InducedModelNegative1.no5395' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7132130Z 'Erdos132.Coverage.InducedModelNegative1.no5401' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7132808Z 'Erdos132.Coverage.InducedModelNegative1.no5403' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7133482Z 'Erdos132.Coverage.InducedModelNegative1.no5404' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7134428Z 'Erdos132.Coverage.InducedModelNegative1.no5410' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7135069Z 'Erdos132.Coverage.InducedModelNegative1.no5414' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7135765Z 'Erdos132.Coverage.InducedModelNegative1.no5415' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7136604Z 'Erdos132.Coverage.InducedModelNegative1.no5416' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7137573Z 'Erdos132.Coverage.InducedModelNegative1.no5417' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7138229Z 'Erdos132.Coverage.InducedModelNegative1.no5418' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7138865Z 'Erdos132.Coverage.InducedModelNegative1.no5419' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7139783Z 'Erdos132.Coverage.InducedModelNegative1.no5423' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7353476Z 'Erdos132.Coverage.InducedModelNegative1.no5427' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7354712Z 'Erdos132.Coverage.InducedModelNegative1.no5429' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7355410Z 'Erdos132.Coverage.InducedModelNegative1.no5437' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7356049Z 'Erdos132.Coverage.InducedModelNegative1.no5438' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7356837Z 'Erdos132.Coverage.InducedModelNegative1.no5439' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7357685Z 'Erdos132.Coverage.InducedModelNegative1.no5441' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7358366Z 'Erdos132.Coverage.InducedModelNegative1.no5442' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7359025Z 'Erdos132.Coverage.InducedModelNegative1.no5443' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7359675Z 'Erdos132.Coverage.InducedModelNegative1.no5444' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7360406Z 'Erdos132.Coverage.InducedModelNegative1.no5448' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7361038Z 'Erdos132.Coverage.InducedModelNegative1.no5449' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7361707Z 'Erdos132.Coverage.InducedModelNegative1.no5450' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7362357Z 'Erdos132.Coverage.InducedModelNegative1.no5456' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7363003Z 'Erdos132.Coverage.InducedModelNegative1.no5459' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7363710Z 'Erdos132.Coverage.InducedModelNegative1.no5460' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7364358Z 'Erdos132.Coverage.InducedModelNegative1.no5461' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7365043Z 'Erdos132.Coverage.InducedModelNegative1.no5469' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:01.7365580Z Axiom audit passed for InducedModelNegative1.lean
+2026-12-05T17:48:01.7366163Z 2f6af219ff64a5d44627f18c5e1a5b92d924bf58f68ad0a5703820a5ac47c324 InducedModelNegative2.lean
+2026-12-05T17:48:01.7367740Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmplmk1zrmz/InducedModelNegative2.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative2.lean
+2026-12-05T17:48:06.1255326Z 'Erdos132.Coverage.InducedModelNegative2.excluded' depends on axioms: [propext]
+2026-12-05T17:48:06.1256380Z 'Erdos132.Coverage.InducedModelNegative2.no5364' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1257322Z 'Erdos132.Coverage.InducedModelNegative2.no5365' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1257987Z 'Erdos132.Coverage.InducedModelNegative2.no5366' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1258664Z 'Erdos132.Coverage.InducedModelNegative2.no5373' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1259697Z 'Erdos132.Coverage.InducedModelNegative2.no5374' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1260429Z 'Erdos132.Coverage.InducedModelNegative2.no5375' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1261084Z 'Erdos132.Coverage.InducedModelNegative2.no5376' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1261790Z 'Erdos132.Coverage.InducedModelNegative2.no5377' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1262654Z 'Erdos132.Coverage.InducedModelNegative2.no5378' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1263316Z 'Erdos132.Coverage.InducedModelNegative2.no5379' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1264009Z 'Erdos132.Coverage.InducedModelNegative2.no5380' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1264656Z 'Erdos132.Coverage.InducedModelNegative2.no5381' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1265296Z 'Erdos132.Coverage.InducedModelNegative2.no5382' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1266078Z 'Erdos132.Coverage.InducedModelNegative2.no5388' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1266729Z 'Erdos132.Coverage.InducedModelNegative2.no5391' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1267752Z 'Erdos132.Coverage.InducedModelNegative2.no5394' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1268426Z 'Erdos132.Coverage.InducedModelNegative2.no5396' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1269076Z 'Erdos132.Coverage.InducedModelNegative2.no5398' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1269828Z 'Erdos132.Coverage.InducedModelNegative2.no5399' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1270478Z 'Erdos132.Coverage.InducedModelNegative2.no5405' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1271190Z 'Erdos132.Coverage.InducedModelNegative2.no5407' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1271852Z 'Erdos132.Coverage.InducedModelNegative2.no5425' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1272496Z 'Erdos132.Coverage.InducedModelNegative2.no5426' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1273224Z 'Erdos132.Coverage.InducedModelNegative2.no5430' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1273875Z 'Erdos132.Coverage.InducedModelNegative2.no5432' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1274546Z 'Erdos132.Coverage.InducedModelNegative2.no5435' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1275213Z 'Erdos132.Coverage.InducedModelNegative2.no5436' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1275871Z 'Erdos132.Coverage.InducedModelNegative2.no5437' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1276602Z 'Erdos132.Coverage.InducedModelNegative2.no5440' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1277442Z 'Erdos132.Coverage.InducedModelNegative2.no5447' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1278143Z 'Erdos132.Coverage.InducedModelNegative2.no5452' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1278807Z 'Erdos132.Coverage.InducedModelNegative2.no5454' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1279458Z 'Erdos132.Coverage.InducedModelNegative2.no5455' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1280179Z 'Erdos132.Coverage.InducedModelNegative2.no5461' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1280861Z 'Erdos132.Coverage.InducedModelNegative2.no5462' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1281529Z 'Erdos132.Coverage.InducedModelNegative2.no5464' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1282183Z 'Erdos132.Coverage.InducedModelNegative2.no5466' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1282829Z 'Erdos132.Coverage.InducedModelNegative2.no5467' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1283869Z 'Erdos132.Coverage.InducedModelNegative2.no5468' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:06.1497696Z Axiom audit passed for InducedModelNegative2.lean
+2026-12-05T17:48:06.1506256Z 45c76bf2b81421c84e530755b9cc93471094015922f1dec08b320d6e15c5cb60 InducedModelNegative3.lean
+2026-12-05T17:48:06.1508216Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpas8x5w5r/InducedModelNegative3.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative3.lean
+2026-12-05T17:48:10.5146831Z 'Erdos132.Coverage.InducedModelNegative3.excluded' depends on axioms: [propext]
+2026-12-05T17:48:10.5147856Z 'Erdos132.Coverage.InducedModelNegative3.no5364' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5148518Z 'Erdos132.Coverage.InducedModelNegative3.no5365' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5149280Z 'Erdos132.Coverage.InducedModelNegative3.no5366' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5149970Z 'Erdos132.Coverage.InducedModelNegative3.no5373' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5150605Z 'Erdos132.Coverage.InducedModelNegative3.no5374' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5151292Z 'Erdos132.Coverage.InducedModelNegative3.no5375' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5151945Z 'Erdos132.Coverage.InducedModelNegative3.no5376' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5152632Z 'Erdos132.Coverage.InducedModelNegative3.no5377' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5153363Z 'Erdos132.Coverage.InducedModelNegative3.no5378' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5154137Z 'Erdos132.Coverage.InducedModelNegative3.no5379' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5154850Z 'Erdos132.Coverage.InducedModelNegative3.no5380' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5155509Z 'Erdos132.Coverage.InducedModelNegative3.no5381' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5156236Z 'Erdos132.Coverage.InducedModelNegative3.no5382' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5157153Z 'Erdos132.Coverage.InducedModelNegative3.no5388' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5157881Z 'Erdos132.Coverage.InducedModelNegative3.no5391' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5158615Z 'Erdos132.Coverage.InducedModelNegative3.no5394' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5159268Z 'Erdos132.Coverage.InducedModelNegative3.no5396' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5159967Z 'Erdos132.Coverage.InducedModelNegative3.no5398' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5160631Z 'Erdos132.Coverage.InducedModelNegative3.no5399' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5161279Z 'Erdos132.Coverage.InducedModelNegative3.no5405' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5161966Z 'Erdos132.Coverage.InducedModelNegative3.no5407' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5162614Z 'Erdos132.Coverage.InducedModelNegative3.no5425' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5163343Z 'Erdos132.Coverage.InducedModelNegative3.no5426' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5164003Z 'Erdos132.Coverage.InducedModelNegative3.no5430' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5164662Z 'Erdos132.Coverage.InducedModelNegative3.no5432' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5165342Z 'Erdos132.Coverage.InducedModelNegative3.no5435' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5165989Z 'Erdos132.Coverage.InducedModelNegative3.no5436' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5166663Z 'Erdos132.Coverage.InducedModelNegative3.no5437' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5167921Z 'Erdos132.Coverage.InducedModelNegative3.no5440' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5169176Z 'Erdos132.Coverage.InducedModelNegative3.no5447' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5169904Z 'Erdos132.Coverage.InducedModelNegative3.no5452' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5170555Z 'Erdos132.Coverage.InducedModelNegative3.no5454' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5171374Z 'Erdos132.Coverage.InducedModelNegative3.no5455' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5172089Z 'Erdos132.Coverage.InducedModelNegative3.no5461' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5172732Z 'Erdos132.Coverage.InducedModelNegative3.no5462' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5173474Z 'Erdos132.Coverage.InducedModelNegative3.no5464' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5174166Z 'Erdos132.Coverage.InducedModelNegative3.no5466' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5174813Z 'Erdos132.Coverage.InducedModelNegative3.no5467' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5175509Z 'Erdos132.Coverage.InducedModelNegative3.no5468' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:10.5376676Z Axiom audit passed for InducedModelNegative3.lean
+2026-12-05T17:48:10.5384674Z 55c60c48751f5ee24598f0ffaf6593306ffce619fc14425042a9c6a7625cd81b InducedModelNegative4.lean
+2026-12-05T17:48:10.5386049Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp_41eo1ie/InducedModelNegative4.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative4.lean
+2026-12-05T17:48:14.0141805Z 'Erdos132.Coverage.InducedModelNegative4.excluded' depends on axioms: [propext]
+2026-12-05T17:48:14.0142843Z 'Erdos132.Coverage.InducedModelNegative4.no5362' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0143566Z 'Erdos132.Coverage.InducedModelNegative4.no5368' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0144256Z 'Erdos132.Coverage.InducedModelNegative4.no5379' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0145086Z 'Erdos132.Coverage.InducedModelNegative4.no5381' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0145746Z 'Erdos132.Coverage.InducedModelNegative4.no5382' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0146485Z 'Erdos132.Coverage.InducedModelNegative4.no5389' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0147399Z 'Erdos132.Coverage.InducedModelNegative4.no5390' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0148055Z 'Erdos132.Coverage.InducedModelNegative4.no5391' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0148828Z 'Erdos132.Coverage.InducedModelNegative4.no5392' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0149480Z 'Erdos132.Coverage.InducedModelNegative4.no5393' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0150173Z 'Erdos132.Coverage.InducedModelNegative4.no5397' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0150838Z 'Erdos132.Coverage.InducedModelNegative4.no5402' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0151946Z 'Erdos132.Coverage.InducedModelNegative4.no5412' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0152808Z 'Erdos132.Coverage.InducedModelNegative4.no5413' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0153484Z 'Erdos132.Coverage.InducedModelNegative4.no5420' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0154177Z 'Erdos132.Coverage.InducedModelNegative4.no5435' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0154848Z 'Erdos132.Coverage.InducedModelNegative4.no5436' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0155504Z 'Erdos132.Coverage.InducedModelNegative4.no5446' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0156244Z 'Erdos132.Coverage.InducedModelNegative4.no5464' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0157498Z 'Erdos132.Coverage.InducedModelNegative4.no5465' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0158210Z 'Erdos132.Coverage.InducedModelNegative4.no5466' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:14.0383165Z Axiom audit passed for InducedModelNegative4.lean
+2026-12-05T17:48:14.0391021Z ffcdd0950939ec462edae4587a98848a945f6c578d42f3ac0b1f69cacae899e4 InducedModelNegative5.lean
+2026-12-05T17:48:14.0392907Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpjl_xn0sh/InducedModelNegative5.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative5.lean
+2026-12-05T17:48:16.5145400Z 'Erdos132.Coverage.InducedModelNegative5.excluded' depends on axioms: [propext]
+2026-12-05T17:48:16.5146210Z 'Erdos132.Coverage.InducedModelNegative5.no5359' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5147208Z 'Erdos132.Coverage.InducedModelNegative5.no5360' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5147963Z 'Erdos132.Coverage.InducedModelNegative5.no5362' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5148607Z 'Erdos132.Coverage.InducedModelNegative5.no5365' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5149340Z 'Erdos132.Coverage.InducedModelNegative5.no5370' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5150001Z 'Erdos132.Coverage.InducedModelNegative5.no5373' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5150674Z 'Erdos132.Coverage.InducedModelNegative5.no5374' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5151329Z 'Erdos132.Coverage.InducedModelNegative5.no5384' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5151969Z 'Erdos132.Coverage.InducedModelNegative5.no5386' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5152723Z 'Erdos132.Coverage.InducedModelNegative5.no5387' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5153376Z 'Erdos132.Coverage.InducedModelNegative5.no5389' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5154041Z 'Erdos132.Coverage.InducedModelNegative5.no5392' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5154690Z 'Erdos132.Coverage.InducedModelNegative5.no5394' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5155328Z 'Erdos132.Coverage.InducedModelNegative5.no5396' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5156046Z 'Erdos132.Coverage.InducedModelNegative5.no5399' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5156693Z 'Erdos132.Coverage.InducedModelNegative5.no5407' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5157641Z 'Erdos132.Coverage.InducedModelNegative5.no5434' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:16.5381497Z Axiom audit passed for InducedModelNegative5.lean
+2026-12-05T17:48:16.5389131Z 067275269e88bfdca4da016fc415fabe06d8a302e8a96cea179ed31affe807b6 InducedModelNegative6.lean
+2026-12-05T17:48:16.5391107Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmptg56k9cv/InducedModelNegative6.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative6.lean
+2026-12-05T17:48:19.1777278Z 'Erdos132.Coverage.InducedModelNegative6.excluded' depends on axioms: [propext]
+2026-12-05T17:48:19.1778075Z 'Erdos132.Coverage.InducedModelNegative6.no5362' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1778748Z 'Erdos132.Coverage.InducedModelNegative6.no5368' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1779622Z 'Erdos132.Coverage.InducedModelNegative6.no5389' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1780278Z 'Erdos132.Coverage.InducedModelNegative6.no5390' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1781032Z 'Erdos132.Coverage.InducedModelNegative6.no5392' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1781994Z 'Erdos132.Coverage.InducedModelNegative6.no5393' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1782637Z 'Erdos132.Coverage.InducedModelNegative6.no5397' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1783366Z 'Erdos132.Coverage.InducedModelNegative6.no5402' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1784076Z 'Erdos132.Coverage.InducedModelNegative6.no5412' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1788313Z 'Erdos132.Coverage.InducedModelNegative6.no5413' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1789026Z 'Erdos132.Coverage.InducedModelNegative6.no5420' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1789673Z 'Erdos132.Coverage.InducedModelNegative6.no5446' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.1790399Z 'Erdos132.Coverage.InducedModelNegative6.no5465' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:19.2009592Z Axiom audit passed for InducedModelNegative6.lean
+2026-12-05T17:48:19.2017608Z d3715e816c8b4621a62b3f81ba6b954fbba7a1de5c15a81c22b51f3e7643eb09 InducedModelNegative7.lean
+2026-12-05T17:48:19.2018964Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpwp3y8tit/InducedModelNegative7.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative7.lean
+2026-12-05T17:48:21.7920581Z 'Erdos132.Coverage.InducedModelNegative7.excluded' depends on axioms: [propext]
+2026-12-05T17:48:21.7921339Z 'Erdos132.Coverage.InducedModelNegative7.no5362' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7922241Z 'Erdos132.Coverage.InducedModelNegative7.no5368' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7922953Z 'Erdos132.Coverage.InducedModelNegative7.no5389' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7923594Z 'Erdos132.Coverage.InducedModelNegative7.no5390' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7924323Z 'Erdos132.Coverage.InducedModelNegative7.no5392' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7924969Z 'Erdos132.Coverage.InducedModelNegative7.no5393' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7925655Z 'Erdos132.Coverage.InducedModelNegative7.no5397' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7926353Z 'Erdos132.Coverage.InducedModelNegative7.no5402' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7927313Z 'Erdos132.Coverage.InducedModelNegative7.no5412' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7928045Z 'Erdos132.Coverage.InducedModelNegative7.no5413' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7928692Z 'Erdos132.Coverage.InducedModelNegative7.no5420' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7929364Z 'Erdos132.Coverage.InducedModelNegative7.no5446' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.7930065Z 'Erdos132.Coverage.InducedModelNegative7.no5465' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:21.8156709Z Axiom audit passed for InducedModelNegative7.lean
+2026-12-05T17:48:21.8164653Z d4f1bc3192fbe9957454ba1629953473818e0947715f9c5cb6c2f95a718ccab6 InducedModelNegative8.lean
+2026-12-05T17:48:21.8165994Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp6y55fu4p/InducedModelNegative8.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative8.lean
+2026-12-05T17:48:24.6451835Z 'Erdos132.Coverage.InducedModelNegative8.excluded' depends on axioms: [propext]
+2026-12-05T17:48:24.6452755Z 'Erdos132.Coverage.InducedModelNegative8.no5365' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6453482Z 'Erdos132.Coverage.InducedModelNegative8.no5380' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6454123Z 'Erdos132.Coverage.InducedModelNegative8.no5400' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6455238Z 'Erdos132.Coverage.InducedModelNegative8.no5406' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6455883Z 'Erdos132.Coverage.InducedModelNegative8.no5407' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6456553Z 'Erdos132.Coverage.InducedModelNegative8.no5421' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6457494Z 'Erdos132.Coverage.InducedModelNegative8.no5424' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6458416Z 'Erdos132.Coverage.InducedModelNegative8.no5425' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6459158Z 'Erdos132.Coverage.InducedModelNegative8.no5432' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6459797Z 'Erdos132.Coverage.InducedModelNegative8.no5433' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6460481Z 'Erdos132.Coverage.InducedModelNegative8.no5452' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6461138Z 'Erdos132.Coverage.InducedModelNegative8.no5454' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6461829Z 'Erdos132.Coverage.InducedModelNegative8.no5457' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:24.6690681Z Axiom audit passed for InducedModelNegative8.lean
+2026-12-05T17:48:24.6698507Z cbb22380c1912d09ff23dd399c9913851323535aa66ffc41e03e6f927d808161 InducedModelNegative9.lean
+2026-12-05T17:48:24.6700130Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmph1hj0bt8/InducedModelNegative9.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative9.lean
+2026-12-05T17:48:30.2739705Z 'Erdos132.Coverage.InducedModelNegative9.excluded' depends on axioms: [propext]
+2026-12-05T17:48:30.2740457Z 'Erdos132.Coverage.InducedModelNegative9.no5367' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2741329Z 'Erdos132.Coverage.InducedModelNegative9.no5369' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2742030Z 'Erdos132.Coverage.InducedModelNegative9.no5423' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2742733Z 'Erdos132.Coverage.InducedModelNegative9.no5433' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2743431Z 'Erdos132.Coverage.InducedModelNegative9.no5451' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2744077Z 'Erdos132.Coverage.InducedModelNegative9.no5453' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2744788Z 'Erdos132.Coverage.InducedModelNegative9.no5454' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2745447Z 'Erdos132.Coverage.InducedModelNegative9.no5457' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2746085Z 'Erdos132.Coverage.InducedModelNegative9.no5459' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:30.2977571Z Axiom audit passed for InducedModelNegative9.lean
+2026-12-05T17:48:30.2986171Z 24337f1eb08aa38809da08644539de5a5dcc8c79f9622e15a275135eb16e68bb InducedModelNegative10.lean
+2026-12-05T17:48:30.2988028Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp3veltdct/InducedModelNegative10.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative10.lean
+2026-12-05T17:48:32.8173076Z 'Erdos132.Coverage.InducedModelNegative10.excluded' depends on axioms: [propext]
+2026-12-05T17:48:32.8174051Z 'Erdos132.Coverage.InducedModelNegative10.no5388' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8174722Z 'Erdos132.Coverage.InducedModelNegative10.no5398' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8175443Z 'Erdos132.Coverage.InducedModelNegative10.no5399' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8176159Z 'Erdos132.Coverage.InducedModelNegative10.no5405' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8176822Z 'Erdos132.Coverage.InducedModelNegative10.no5422' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8178051Z 'Erdos132.Coverage.InducedModelNegative10.no5426' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8178703Z 'Erdos132.Coverage.InducedModelNegative10.no5431' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8179378Z 'Erdos132.Coverage.InducedModelNegative10.no5451' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:32.8399774Z Axiom audit passed for InducedModelNegative10.lean
+2026-12-05T17:48:32.8407152Z c3a9758b71026c1fc511734d78b8a666c24fdf96a9d9c459fe75269dbdf9f018 InducedModelNegative11.lean
+2026-12-05T17:48:32.8408709Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp_jtveyjf/InducedModelNegative11.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative11.lean
+2026-12-05T17:48:35.4831252Z 'Erdos132.Coverage.InducedModelNegative11.excluded' depends on axioms: [propext]
+2026-12-05T17:48:35.4832016Z 'Erdos132.Coverage.InducedModelNegative11.no5364' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4832719Z 'Erdos132.Coverage.InducedModelNegative11.no5382' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4833458Z 'Erdos132.Coverage.InducedModelNegative11.no5425' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4834179Z 'Erdos132.Coverage.InducedModelNegative11.no5426' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4834885Z 'Erdos132.Coverage.InducedModelNegative11.no5432' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4835559Z 'Erdos132.Coverage.InducedModelNegative11.no5467' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.4836229Z 'Erdos132.Coverage.InducedModelNegative11.no5468' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:35.5073670Z Axiom audit passed for InducedModelNegative11.lean
+2026-12-05T17:48:35.5082249Z c98a8f6ab19ca1bd376e2e99fe43e8134e7332bec479d1ec0892b9223fff5248 InducedModelNegative12.lean
+2026-12-05T17:48:35.5083773Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpgmpm3jln/InducedModelNegative12.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative12.lean
+2026-12-05T17:48:37.5237942Z 'Erdos132.Coverage.InducedModelNegative12.excluded' depends on axioms: [propext]
+2026-12-05T17:48:37.5238686Z 'Erdos132.Coverage.InducedModelNegative12.no5400' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5239411Z 'Erdos132.Coverage.InducedModelNegative12.no5406' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5240121Z 'Erdos132.Coverage.InducedModelNegative12.no5408' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5240776Z 'Erdos132.Coverage.InducedModelNegative12.no5442' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5241466Z 'Erdos132.Coverage.InducedModelNegative12.no5445' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5242180Z 'Erdos132.Coverage.InducedModelNegative12.no5463' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:37.5465464Z Axiom audit passed for InducedModelNegative12.lean
+2026-12-05T17:48:37.5474929Z 72521ac9778a3348abcb62627a3d3ba3359bff1028bd0936bf499e8e8fbd1ca4 InducedModelNegative13.lean
+2026-12-05T17:48:37.5476262Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpnmqy2nx6/InducedModelNegative13.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative13.lean
+2026-12-05T17:48:39.5811892Z 'Erdos132.Coverage.InducedModelNegative13.excluded' depends on axioms: [propext]
+2026-12-05T17:48:39.5812624Z 'Erdos132.Coverage.InducedModelNegative13.no5400' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.5813504Z 'Erdos132.Coverage.InducedModelNegative13.no5406' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.5814158Z 'Erdos132.Coverage.InducedModelNegative13.no5408' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.5815203Z 'Erdos132.Coverage.InducedModelNegative13.no5442' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.5815941Z 'Erdos132.Coverage.InducedModelNegative13.no5445' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.5816594Z 'Erdos132.Coverage.InducedModelNegative13.no5463' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:39.6046265Z Axiom audit passed for InducedModelNegative13.lean
+2026-12-05T17:48:39.6054840Z ae0f369cf7f04d2be79dd460f5018705318641875914d84f80abec16917510d7 InducedModelNegative14.lean
+2026-12-05T17:48:39.6056195Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmphj8k8ywx/InducedModelNegative14.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative14.lean
+2026-12-05T17:48:41.7872470Z 'Erdos132.Coverage.InducedModelNegative14.excluded' depends on axioms: [propext]
+2026-12-05T17:48:41.7873506Z 'Erdos132.Coverage.InducedModelNegative14.no5359' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:41.7874318Z 'Erdos132.Coverage.InducedModelNegative14.no5360' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:41.7875002Z 'Erdos132.Coverage.InducedModelNegative14.no5370' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:41.7875718Z 'Erdos132.Coverage.InducedModelNegative14.no5434' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:41.8111502Z Axiom audit passed for InducedModelNegative14.lean
+2026-12-05T17:48:41.8120369Z 7ca4b6780a643a2acd39df6af61e6d2877af4225c5a28c948b0944b7c91ce17c InducedModelNegative15.lean
+2026-12-05T17:48:41.8121809Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpq9s0hsd5/InducedModelNegative15.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative15.lean
+2026-12-05T17:48:43.9044227Z 'Erdos132.Coverage.InducedModelNegative15.excluded' depends on axioms: [propext]
+2026-12-05T17:48:43.9045006Z 'Erdos132.Coverage.InducedModelNegative15.no5421' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:43.9045907Z 'Erdos132.Coverage.InducedModelNegative15.no5431' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:43.9046691Z 'Erdos132.Coverage.InducedModelNegative15.no5433' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:43.9047548Z 'Erdos132.Coverage.InducedModelNegative15.no5451' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:43.9277554Z Axiom audit passed for InducedModelNegative15.lean
+2026-12-05T17:48:43.9285097Z c24273125a5eb09a0ba044a3d7d34e811e189fb5f20bc16ce497b1c42f8779d9 InducedModelNegative16.lean
+2026-12-05T17:48:43.9286653Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp7_shjeaj/InducedModelNegative16.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative16.lean
+2026-12-05T17:48:46.0117292Z 'Erdos132.Coverage.InducedModelNegative16.excluded' depends on axioms: [propext]
+2026-12-05T17:48:46.0118243Z 'Erdos132.Coverage.InducedModelNegative16.no5421' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:46.0118928Z 'Erdos132.Coverage.InducedModelNegative16.no5431' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:46.0119616Z 'Erdos132.Coverage.InducedModelNegative16.no5433' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:46.0120376Z 'Erdos132.Coverage.InducedModelNegative16.no5451' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:46.0351435Z Axiom audit passed for InducedModelNegative16.lean
+2026-12-05T17:48:46.0359757Z becc6eab7e72d4c61d86aff416d6a3cc3b3a4356afa18271b852855f1d9d22bf InducedModelNegative17.lean
+2026-12-05T17:48:46.0361522Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpon8nr1lz/InducedModelNegative17.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative17.lean
+2026-12-05T17:48:48.2903001Z 'Erdos132.Coverage.InducedModelNegative17.excluded' depends on axioms: [propext]
+2026-12-05T17:48:48.2904004Z 'Erdos132.Coverage.InducedModelNegative17.no5360' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:48.2904703Z 'Erdos132.Coverage.InducedModelNegative17.no5386' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:48.2905777Z 'Erdos132.Coverage.InducedModelNegative17.no5459' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:48.3144580Z Axiom audit passed for InducedModelNegative17.lean
+2026-12-05T17:48:48.3152480Z 4de4c6bfc31332d12838f509c7b67356be71f88acf0c9770d1330bca7472c6cf InducedModelNegative18.lean
+2026-12-05T17:48:48.3154506Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpl6dj1b7h/InducedModelNegative18.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative18.lean
+2026-12-05T17:48:50.6658627Z 'Erdos132.Coverage.InducedModelNegative18.excluded' depends on axioms: [propext]
+2026-12-05T17:48:50.6659624Z 'Erdos132.Coverage.InducedModelNegative18.no5447' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:50.6660456Z 'Erdos132.Coverage.InducedModelNegative18.no5467' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:50.6661172Z 'Erdos132.Coverage.InducedModelNegative18.no5468' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:50.6896746Z Axiom audit passed for InducedModelNegative18.lean
+2026-12-05T17:48:50.6904662Z 4346c37e5b15df76a44b8dd9fa4ba775e4fef13ce3984e97d72e8b3b28628078 InducedModelNegative19.lean
+2026-12-05T17:48:50.6906203Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpwuidypnk/InducedModelNegative19.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative19.lean
+2026-12-05T17:48:52.9212690Z 'Erdos132.Coverage.InducedModelNegative19.excluded' depends on axioms: [propext]
+2026-12-05T17:48:52.9213748Z 'Erdos132.Coverage.InducedModelNegative19.no5360' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:52.9214427Z 'Erdos132.Coverage.InducedModelNegative19.no5386' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:52.9215093Z 'Erdos132.Coverage.InducedModelNegative19.no5459' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:52.9447646Z Axiom audit passed for InducedModelNegative19.lean
+2026-12-05T17:48:52.9455442Z a22a1b121c29424fdc27793a043af60b2eeefe5e07560613a39ba8072e3785f9 InducedModelNegative20.lean
+2026-12-05T17:48:52.9457175Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp3weyuehq/InducedModelNegative20.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative20.lean
+2026-12-05T17:48:55.3056055Z 'Erdos132.Coverage.InducedModelNegative20.excluded' depends on axioms: [propext]
+2026-12-05T17:48:55.3057307Z 'Erdos132.Coverage.InducedModelNegative20.no5402' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:55.3058000Z 'Erdos132.Coverage.InducedModelNegative20.no5420' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:55.3058744Z 'Erdos132.Coverage.InducedModelNegative20.no5446' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:55.3289770Z Axiom audit passed for InducedModelNegative20.lean
+2026-12-05T17:48:55.3297541Z f3ab9506b9d121640d31dd67f82ad5f754ce6f68d04bf45c7d31ff040d390cb7 InducedModelNegative21.lean
+2026-12-05T17:48:55.3298890Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpq4rnltxl/InducedModelNegative21.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative21.lean
+2026-12-05T17:48:57.5952866Z 'Erdos132.Coverage.InducedModelNegative21.excluded' depends on axioms: [propext]
+2026-12-05T17:48:57.5954173Z 'Erdos132.Coverage.InducedModelNegative21.no5408' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:57.5955021Z 'Erdos132.Coverage.InducedModelNegative21.no5445' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:57.5955708Z 'Erdos132.Coverage.InducedModelNegative21.no5463' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:48:57.6183749Z Axiom audit passed for InducedModelNegative21.lean
+2026-12-05T17:48:57.6192186Z f1404419977e147975605c51b3b223bf56d01eb3ec075fa9a04f5021910e7aa2 InducedModelNegative22.lean
+2026-12-05T17:48:57.6193538Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmprh0ofi_6/InducedModelNegative22.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative22.lean
+2026-12-05T17:49:00.2976590Z 'Erdos132.Coverage.InducedModelNegative22.excluded' depends on axioms: [propext]
+2026-12-05T17:49:00.2977504Z 'Erdos132.Coverage.InducedModelNegative22.no5422' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:00.2978452Z 'Erdos132.Coverage.InducedModelNegative22.no5424' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:00.2979191Z 'Erdos132.Coverage.InducedModelNegative22.no5427' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:00.2979877Z 'Erdos132.Coverage.InducedModelNegative22.no5429' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:00.2980559Z 'Erdos132.Coverage.InducedModelNegative22.no5441' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:00.3220313Z Axiom audit passed for InducedModelNegative22.lean
+2026-12-05T17:49:00.3228606Z 836a13e7f16b5d9a71024200a07a788858b7339c3a976bbc1d1c6727f7879aa2 InducedModelNegative23.lean
+2026-12-05T17:49:00.3229977Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp3m4l3zsk/InducedModelNegative23.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative23.lean
+2026-12-05T17:49:02.8743410Z 'Erdos132.Coverage.InducedModelNegative23.excluded' depends on axioms: [propext]
+2026-12-05T17:49:02.8744180Z 'Erdos132.Coverage.InducedModelNegative23.no5409' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:02.8745093Z 'Erdos132.Coverage.InducedModelNegative23.no5444' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:02.8745815Z 'Erdos132.Coverage.InducedModelNegative23.no5457' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:02.8746566Z 'Erdos132.Coverage.InducedModelNegative23.no5458' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:02.8983574Z Axiom audit passed for InducedModelNegative23.lean
+2026-12-05T17:49:02.8991903Z 52c1122ab9dc726e2cd7a2b1a16c8a3fa6e68bae7ea04bb4c9b1a281d4c10eed InducedModelNegative24.lean
+2026-12-05T17:49:02.8993512Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpbyc1__ud/InducedModelNegative24.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative24.lean
+2026-12-05T17:49:05.4750933Z 'Erdos132.Coverage.InducedModelNegative24.excluded' depends on axioms: [propext]
+2026-12-05T17:49:05.4751863Z 'Erdos132.Coverage.InducedModelNegative24.no5409' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:05.4752542Z 'Erdos132.Coverage.InducedModelNegative24.no5444' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:05.4753397Z 'Erdos132.Coverage.InducedModelNegative24.no5457' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:05.4754056Z 'Erdos132.Coverage.InducedModelNegative24.no5458' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:05.4983132Z Axiom audit passed for InducedModelNegative24.lean
+2026-12-05T17:49:05.4990616Z bbbe4371017f30e9b2773699eefbafa4c86c8224eeb258935e181665f966a804 InducedModelNegative25.lean
+2026-12-05T17:49:05.4992007Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpxrwvgn2f/InducedModelNegative25.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative25.lean
+2026-12-05T17:49:08.7023657Z 'Erdos132.Coverage.InducedModelNegative25.excluded' depends on axioms: [propext]
+2026-12-05T17:49:08.7024650Z 'Erdos132.Coverage.InducedModelNegative25.no5383' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:08.7025356Z 'Erdos132.Coverage.InducedModelNegative25.no5395' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:08.7026325Z 'Erdos132.Coverage.InducedModelNegative25.no5410' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:08.7027338Z 'Erdos132.Coverage.InducedModelNegative25.no5416' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:08.7258133Z Axiom audit passed for InducedModelNegative25.lean
+2026-12-05T17:49:08.7266293Z 4e318abec4b376041736329516a834ad4d82de5a48145d8854c440775ee23580 InducedModelNegative26.lean
+2026-12-05T17:49:08.7268086Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpvfq7lt43/InducedModelNegative26.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative26.lean
+2026-12-05T17:49:11.0509683Z 'Erdos132.Coverage.InducedModelNegative26.excluded' depends on axioms: [propext]
+2026-12-05T17:49:11.0510437Z 'Erdos132.Coverage.InducedModelNegative26.no5411' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:11.0511388Z 'Erdos132.Coverage.InducedModelNegative26.no5463' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:11.0743707Z Axiom audit passed for InducedModelNegative26.lean
+2026-12-05T17:49:11.0751872Z 800f6d4153299f7ab5d0477b1d8a8ac2345caa12eba3a5bf20e1f5017d05dda0 InducedModelNegative27.lean
+2026-12-05T17:49:11.0753413Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp6p_9drcn/InducedModelNegative27.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative27.lean
+2026-12-05T17:49:13.5375046Z 'Erdos132.Coverage.InducedModelNegative27.excluded' depends on axioms: [propext]
+2026-12-05T17:49:13.5376044Z 'Erdos132.Coverage.InducedModelNegative27.no5409' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:13.5376718Z 'Erdos132.Coverage.InducedModelNegative27.no5458' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:13.5612111Z Axiom audit passed for InducedModelNegative27.lean
+2026-12-05T17:49:13.5619584Z ae7957454c02080cab055d34fd6c8eee65e62cc7fceedd99b1e639b7b1d0cb45 InducedModelNegative28.lean
+2026-12-05T17:49:13.5620933Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpi3tf0vqv/InducedModelNegative28.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative28.lean
+2026-12-05T17:49:17.8042852Z 'Erdos132.Coverage.InducedModelNegative28.excluded' depends on axioms: [propext]
+2026-12-05T17:49:17.8043818Z 'Erdos132.Coverage.InducedModelNegative28.no5387' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:17.8044557Z 'Erdos132.Coverage.InducedModelNegative28.no5443' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:17.8281434Z Axiom audit passed for InducedModelNegative28.lean
+2026-12-05T17:49:17.8289775Z a62d87ee91668352c9af954fe188dfb7a0ee13810db91fbed86601f1f0cc15ba InducedModelNegative29.lean
+2026-12-05T17:49:17.8291286Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpzyuma6nj/InducedModelNegative29.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative29.lean
+2026-12-05T17:49:20.7710846Z 'Erdos132.Coverage.InducedModelNegative29.excluded' depends on axioms: [propext]
+2026-12-05T17:49:20.7711610Z 'Erdos132.Coverage.InducedModelNegative29.no5394' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:20.7712940Z 'Erdos132.Coverage.InducedModelNegative29.no5396' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:20.7952949Z Axiom audit passed for InducedModelNegative29.lean
+2026-12-05T17:49:20.7961382Z fb7550a1e46bf80aedad1e765619a99dfa29a4fadbbb07f2e169e53beb6bc250 InducedModelNegative30.lean
+2026-12-05T17:49:20.7963070Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmprsrukfzg/InducedModelNegative30.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative30.lean
+2026-12-05T17:49:23.6322222Z 'Erdos132.Coverage.InducedModelNegative30.excluded' depends on axioms: [propext]
+2026-12-05T17:49:23.6322982Z 'Erdos132.Coverage.InducedModelNegative30.no5453' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:23.6558978Z Axiom audit passed for InducedModelNegative30.lean
+2026-12-05T17:49:23.6565785Z 562221debda684e785eab9fa06847e57f1f3e114622245d885ec39a89d9807ec InducedModelNegative31.lean
+2026-12-05T17:49:23.6567286Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp9boryivr/InducedModelNegative31.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative31.lean
+2026-12-05T17:49:25.6499758Z 'Erdos132.Coverage.InducedModelNegative31.excluded' depends on axioms: [propext]
+2026-12-05T17:49:25.6500538Z 'Erdos132.Coverage.InducedModelNegative31.no5421' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:25.6735753Z Axiom audit passed for InducedModelNegative31.lean
+2026-12-05T17:49:25.6742817Z d2ffc616178afd5d3c85e839e578335a110abaa1680342bfd804be4da4a7e7b5 InducedModelNegative32.lean
+2026-12-05T17:49:25.6744319Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmplbwdjy63/InducedModelNegative32.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative32.lean
+2026-12-05T17:49:27.3983277Z 'Erdos132.Coverage.InducedModelNegative32.excluded' depends on axioms: [propext]
+2026-12-05T17:49:27.3984235Z 'Erdos132.Coverage.InducedModelNegative32.no5415' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:27.4222247Z Axiom audit passed for InducedModelNegative32.lean
+2026-12-05T17:49:27.4230476Z 89a1f603b387141a615bedd6dd26e0a73e0ab3367736ac97610910466e5f5b14 InducedModelNegative33.lean
+2026-12-05T17:49:27.4232587Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmphe1elyg1/InducedModelNegative33.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative33.lean
+2026-12-05T17:49:29.1644577Z 'Erdos132.Coverage.InducedModelNegative33.excluded' depends on axioms: [propext]
+2026-12-05T17:49:29.1645314Z 'Erdos132.Coverage.InducedModelNegative33.no5415' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:29.1876305Z Axiom audit passed for InducedModelNegative33.lean
+2026-12-05T17:49:29.1883613Z b6f5424ebc3529aca2404cd9403ed529915222e73a71e3b470594d647d1cccb9 InducedModelNegative34.lean
+2026-12-05T17:49:29.1885023Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpl4nbgidn/InducedModelNegative34.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative34.lean
+2026-12-05T17:49:31.2122011Z 'Erdos132.Coverage.InducedModelNegative34.excluded' depends on axioms: [propext]
+2026-12-05T17:49:31.2123024Z 'Erdos132.Coverage.InducedModelNegative34.no5445' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:31.2363519Z Axiom audit passed for InducedModelNegative34.lean
+2026-12-05T17:49:31.2372229Z 55e3eddde1c95da5f80cebfa805966762dd807602af8ec9f0273bb6ea4b69a39 InducedModelNegative35.lean
+2026-12-05T17:49:31.2373853Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp1vapvy4h/InducedModelNegative35.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative35.lean
+2026-12-05T17:49:33.0761150Z 'Erdos132.Coverage.InducedModelNegative35.excluded' depends on axioms: [propext]
+2026-12-05T17:49:33.0762143Z 'Erdos132.Coverage.InducedModelNegative35.no5422' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:33.0998333Z Axiom audit passed for InducedModelNegative35.lean
+2026-12-05T17:49:33.1006553Z 8aaa351986b71877ae11ebd8e9f514b0cdbdb87649b417cc232877b61394882b InducedModelNegative36.lean
+2026-12-05T17:49:33.1008106Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpe485prch/InducedModelNegative36.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative36.lean
+2026-12-05T17:49:36.1400226Z 'Erdos132.Coverage.InducedModelNegative36.excluded' depends on axioms: [propext]
+2026-12-05T17:49:36.1401023Z 'Erdos132.Coverage.InducedModelNegative36.no5434' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:36.1635126Z Axiom audit passed for InducedModelNegative36.lean
+2026-12-05T17:49:36.1643257Z 77796f58c2cfd8a76db05488e4acba312a17e37429430421131fe2858de5356c InducedModelNegative37.lean
+2026-12-05T17:49:36.1644620Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpvmod_9j8/InducedModelNegative37.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative37.lean
+2026-12-05T17:49:39.1700865Z 'Erdos132.Coverage.InducedModelNegative37.excluded' depends on axioms: [propext]
+2026-12-05T17:49:39.1701884Z 'Erdos132.Coverage.InducedModelNegative37.no5434' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:39.1936243Z Axiom audit passed for InducedModelNegative37.lean
+2026-12-05T17:49:39.1944563Z e2c28b1861d2de736c2ba2cf5ba9eed8999265e18fa9ef0793377b656c4a069a InducedModelNegative38.lean
+2026-12-05T17:49:39.1946165Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpwlgfvybg/InducedModelNegative38.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative38.lean
+2026-12-05T17:49:41.4301836Z 'Erdos132.Coverage.InducedModelNegative38.excluded' depends on axioms: [propext]
+2026-12-05T17:49:41.4303168Z 'Erdos132.Coverage.InducedModelNegative38.no5411' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:41.4536122Z Axiom audit passed for InducedModelNegative38.lean
+2026-12-05T17:49:41.4544227Z 519229e5d0f824b40a655fe6fd5d702eb54549de7519d9c77fefdfd5a1916ec6 InducedModelNegative39.lean
+2026-12-05T17:49:41.4545587Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpmvs5u2y3/InducedModelNegative39.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative39.lean
+2026-12-05T17:49:44.2447962Z 'Erdos132.Coverage.InducedModelNegative39.excluded' depends on axioms: [propext]
+2026-12-05T17:49:44.2448720Z 'Erdos132.Coverage.InducedModelNegative39.no5428' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:44.2678675Z Axiom audit passed for InducedModelNegative39.lean
+2026-12-05T17:49:44.2685987Z beff1d0d8297b281f36b70828662bd7142596fde57e56f20c9d2ac1fd83c90d7 InducedModelNegative40.lean
+2026-12-05T17:49:44.2687494Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp_f2q1a4t/InducedModelNegative40.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative40.lean
+2026-12-05T17:49:47.1388147Z 'Erdos132.Coverage.InducedModelNegative40.excluded' depends on axioms: [propext]
+2026-12-05T17:49:47.1389109Z 'Erdos132.Coverage.InducedModelNegative40.no5428' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:47.1640546Z Axiom audit passed for InducedModelNegative40.lean
+2026-12-05T17:49:47.1649318Z d59ec9ef784a3ad6400083140b0809ad4cbcd488e4acc84554b1887b6cb0fd4c InducedModelNegative41.lean
+2026-12-05T17:49:47.1651056Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmprpbgabpr/InducedModelNegative41.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative41.lean
+2026-12-05T17:49:49.6995751Z 'Erdos132.Coverage.InducedModelNegative41.excluded' depends on axioms: [propext]
+2026-12-05T17:49:49.6996542Z 'Erdos132.Coverage.InducedModelNegative41.no5424' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:49.7233066Z Axiom audit passed for InducedModelNegative41.lean
+2026-12-05T17:49:49.7241120Z 69d8a6d88eb1d4dd4d44a762dc9972319948e8b985b81d3c85ade5d63bd4c31d InducedModelNegative42.lean
+2026-12-05T17:49:49.7242549Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmppl4b2hza/InducedModelNegative42.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative42.lean
+2026-12-05T17:49:53.9084892Z 'Erdos132.Coverage.InducedModelNegative42.excluded' depends on axioms: [propext]
+2026-12-05T17:49:53.9085606Z 'Erdos132.Coverage.InducedModelNegative42.no5469' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:53.9327894Z Axiom audit passed for InducedModelNegative42.lean
+2026-12-05T17:49:53.9336310Z be44a975617a76db8255d74b744712b7c770205f425e2cf2c79ebd58367448bf InducedModelNegative43.lean
+2026-12-05T17:49:53.9337813Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpoaob66tx/InducedModelNegative43.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative43.lean
+2026-12-05T17:49:58.1785881Z 'Erdos132.Coverage.InducedModelNegative43.excluded' depends on axioms: [propext]
+2026-12-05T17:49:58.1786849Z 'Erdos132.Coverage.InducedModelNegative43.no5469' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:49:58.2025198Z Axiom audit passed for InducedModelNegative43.lean
+2026-12-05T17:49:58.2033143Z de69e5e0dc0bdbe2f1e81d1c82c2f504ba318ab199536ee86fdf90e25e006afb InducedModelNegative44.lean
+2026-12-05T17:49:58.2034945Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmprnva9hxd/InducedModelNegative44.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative44.lean
+2026-12-05T17:50:00.6376487Z 'Erdos132.Coverage.InducedModelNegative44.excluded' depends on axioms: [propext]
+2026-12-05T17:50:00.6377414Z 'Erdos132.Coverage.InducedModelNegative44.no5367' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:00.6612713Z Axiom audit passed for InducedModelNegative44.lean
+2026-12-05T17:50:00.6620843Z 8239cb48c28b31f1f9f1a65c285956e2a44ed40c665d6de7811755e1ce3e1a0c InducedModelNegative45.lean
+2026-12-05T17:50:00.6622238Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpdo_xmhts/InducedModelNegative45.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative45.lean
+2026-12-05T17:50:04.0393293Z 'Erdos132.Coverage.InducedModelNegative45.excluded' depends on axioms: [propext]
+2026-12-05T17:50:04.0394056Z 'Erdos132.Coverage.InducedModelNegative45.no5385' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:04.0638124Z Axiom audit passed for InducedModelNegative45.lean
+2026-12-05T17:50:04.0646439Z 5fa630799472cc022d6c8c4b2c349839670a95cf9f0353034114cdefcdd12566 InducedModelNegative46.lean
+2026-12-05T17:50:04.0648262Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp2xwv9nfg/InducedModelNegative46.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative46.lean
+2026-12-05T17:50:07.4565348Z 'Erdos132.Coverage.InducedModelNegative46.excluded' depends on axioms: [propext]
+2026-12-05T17:50:07.4566108Z 'Erdos132.Coverage.InducedModelNegative46.no5401' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:07.4801959Z Axiom audit passed for InducedModelNegative46.lean
+2026-12-05T17:50:07.4810601Z 88cfc66acda3d30954316c9d87137f42cc2ae92521d337542f4e2d69eb8eb873 InducedModelNegative47.lean
+2026-12-05T17:50:07.4812371Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpehwja28s/InducedModelNegative47.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative47.lean
+2026-12-05T17:50:10.4007784Z 'Erdos132.Coverage.InducedModelNegative47.excluded' depends on axioms: [propext]
+2026-12-05T17:50:10.4008511Z 'Erdos132.Coverage.InducedModelNegative47.no5411' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:10.4242477Z Axiom audit passed for InducedModelNegative47.lean
+2026-12-05T17:50:10.4250103Z f6e47633959a1853b2a5a9f8014b56f298f1cd0db4e87d8a4752c3b48ca2d8cb InducedModelNegative48.lean
+2026-12-05T17:50:10.4251644Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpwjeonegx/InducedModelNegative48.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative48.lean
+2026-12-05T17:50:13.4278583Z 'Erdos132.Coverage.InducedModelNegative48.excluded' depends on axioms: [propext]
+2026-12-05T17:50:13.4279341Z 'Erdos132.Coverage.InducedModelNegative48.no5411' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:13.4520136Z Axiom audit passed for InducedModelNegative48.lean
+2026-12-05T17:50:13.4528316Z 32ee73f160de7241c6c00f01f0f91f39c38e7fe9711465550337eb687eaba5ad InducedModelNegative49.lean
+2026-12-05T17:50:13.4529877Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmptrfyt9pu/InducedModelNegative49.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative49.lean
+2026-12-05T17:50:18.2097462Z 'Erdos132.Coverage.InducedModelNegative49.excluded' depends on axioms: [propext]
+2026-12-05T17:50:18.2098273Z 'Erdos132.Coverage.InducedModelNegative49.no5423' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:18.2338249Z Axiom audit passed for InducedModelNegative49.lean
+2026-12-05T17:50:18.2347198Z ab53f45238f716c7edc9f247f15f4389c5bfa338a82ebd37fcaf373573ac9c4b InducedModelNegative50.lean
+2026-12-05T17:50:18.2348560Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp9bqtngwm/InducedModelNegative50.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelNegative50.lean
+2026-12-05T17:50:21.2642523Z 'Erdos132.Coverage.InducedModelNegative50.excluded' depends on axioms: [propext]
+2026-12-05T17:50:21.2643285Z 'Erdos132.Coverage.InducedModelNegative50.no5453' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:21.2890686Z Axiom audit passed for InducedModelNegative50.lean
+2026-12-05T17:50:21.2898845Z e25a9606c946447f8a913f815908893c11d1ada6f19674ffb0fcb86306fb2b80 InducedModelRows5359.lean
+2026-12-05T17:50:21.2900508Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpl3whoj9u/InducedModelRows5359.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5359.lean
+2026-12-05T17:50:22.1619971Z 'Erdos132.Coverage.InducedModelRows5359.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:22.1862610Z Axiom audit passed for InducedModelRows5359.lean
+2026-12-05T17:50:22.1871206Z 823c15343c6b6205030476660111d76c7343f378079df6942f72db95f81e4a05 InducedModelRows5375.lean
+2026-12-05T17:50:22.1872999Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpc_57tvsj/InducedModelRows5375.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5375.lean
+2026-12-05T17:50:23.0520164Z 'Erdos132.Coverage.InducedModelRows5375.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:23.0757954Z Axiom audit passed for InducedModelRows5375.lean
+2026-12-05T17:50:23.0766328Z 4356fec0aaf7a37568aeaaacf9a07283c18bef8359380608bae4a218b89fff6a InducedModelRows5391.lean
+2026-12-05T17:50:23.0767869Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmp5bri3wg3/InducedModelRows5391.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5391.lean
+2026-12-05T17:50:23.9760254Z 'Erdos132.Coverage.InducedModelRows5391.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:24.0002874Z Axiom audit passed for InducedModelRows5391.lean
+2026-12-05T17:50:24.0010693Z cd58213c276a0f7932ebe64eca256087257a8070d83524b8d460fbd1498b5b2d InducedModelRows5407.lean
+2026-12-05T17:50:24.0011977Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpnpk6xo7b/InducedModelRows5407.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5407.lean
+2026-12-05T17:50:24.8857847Z 'Erdos132.Coverage.InducedModelRows5407.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:24.9096524Z Axiom audit passed for InducedModelRows5407.lean
+2026-12-05T17:50:24.9105344Z 12c2cb20e18abe054167105ca3222353498312a13a85f43152168eff9bd7ec97 InducedModelRows5423.lean
+2026-12-05T17:50:24.9106722Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpo13y4eny/InducedModelRows5423.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5423.lean
+2026-12-05T17:50:25.7903077Z 'Erdos132.Coverage.InducedModelRows5423.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:25.8145500Z Axiom audit passed for InducedModelRows5423.lean
+2026-12-05T17:50:25.8153607Z 758b223358ed3b48c93beecebd5fb46798646da8749a38e2623886f2c5973163 InducedModelRows5439.lean
+2026-12-05T17:50:25.8155075Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpgsm6r5c3/InducedModelRows5439.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5439.lean
+2026-12-05T17:50:26.7101268Z 'Erdos132.Coverage.InducedModelRows5439.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:26.7337789Z Axiom audit passed for InducedModelRows5439.lean
+2026-12-05T17:50:26.7345562Z f08f10d017567e15bf3c7bdbb7aea5daf11fb77cf1771d4f99e8afe78cfd9e6d InducedModelRows5455.lean
+2026-12-05T17:50:26.7347059Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpqi70vlsa/InducedModelRows5455.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelRows5455.lean
+2026-12-05T17:50:27.5770535Z 'Erdos132.Coverage.InducedModelRows5455.covered' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:27.6017034Z Axiom audit passed for InducedModelRows5455.lean
+2026-12-05T17:50:27.6025375Z aa03ae7fa20551154724bfa8612c1e1c9ee48ba897b9adebf218c4bc8cfd5abc InducedModelIncidences.lean
+2026-12-05T17:50:27.6026809Z + /home/runner/.elan/bin/lean -j1 -R /home/runner/work/math-work/math-work/incidence/source -o /home/runner/work/math-work/math-work/incidence/imports/tmpzzqcsqma/InducedModelIncidences.olean /home/runner/work/math-work/math-work/incidence/source/InducedModelIncidences.lean
+2026-12-05T17:50:27.8046411Z 'Erdos132.Coverage.InducedModelIncidences.exact_incidence' depends on axioms: [propext, Quot.sound]
+2026-12-05T17:50:27.8291684Z Axiom audit passed for InducedModelIncidences.lean
+2026-12-05T17:50:27.8297492Z 65 source modules passed; exit status 0
+2026-12-05T17:50:27.8300166Z Exact induced six-in-nine incidence for all 444 pairs. 71 positive, 373 negative; exit status 0
+2026-12-05T17:50:27.8460077Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T17:50:27.8460847Z with:
+2026-12-05T17:50:27.8461131Z   name: w50-exact-444-model-incidences
+2026-12-05T17:50:27.8461559Z   path: incidence/
+kernel-transcript.log
+
+2026-12-05T17:50:27.8461875Z   retention-days: 21
+2026-12-05T17:50:27.8462118Z   if-no-files-found: error
+2026-12-05T17:50:27.8462512Z   compression-level: 6
+2026-12-05T17:50:27.8462760Z   overwrite: false
+2026-12-05T17:50:27.8463036Z   include-hidden-files: false
+2026-12-05T17:50:27.8463333Z ##[endgroup]
+2026-12-05T17:50:27.9888214Z (node:2902) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T17:50:27.9888978Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T17:50:28.0659308Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T17:50:28.0660296Z The least common ancestor is /home/runner/work/math-work/math-work. This will be the root directory of the artifact
+2026-12-05T17:50:28.0660831Z With the provided path, there will be 523 files uploaded
+2026-12-05T17:50:28.0661261Z Artifact name is valid!
+2026-12-05T17:50:28.0661462Z Root directory input is valid!
+2026-12-05T17:50:28.2534686Z Beginning upload of artifact content to blob storage
+2026-12-05T17:50:28.7624535Z (node:2902) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T17:50:28.8424395Z Uploaded bytes 2550599
+2026-12-05T17:50:28.8567667Z Finished uploading artifact content to blob storage!
+2026-12-05T17:50:28.8568576Z SHA256 digest of uploaded artifact zip is 9d86333d1d57240908517e852f93760e44533a760cd672609282ecb099c9d898
+2026-12-05T17:50:28.8570063Z Finalizing artifact upload
+2026-12-05T17:50:29.1868608Z Artifact w50-exact-444-model-incidences.zip successfully finalized. Artifact ID 15944773874
+2026-12-05T17:50:29.1869528Z Artifact w50-exact-444-model-incidences has been successfully uploaded! Final size is 2550599 bytes. Artifact ID is 15944773874
+2026-12-05T17:50:29.1874632Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47549216800/artifacts/15944773874
+2026-12-05T17:50:29.2138722Z Post job cleanup.
+2026-12-05T17:50:29.2882361Z [command]/usr/bin/git version
+2026-12-05T17:50:29.2917671Z git version 2.56.1
+2026-12-05T17:50:29.2954441Z Temporarily overriding HOME='/home/runner/work/_temp/b43d2e14-8f14-4979-88dd-0612c4c5a56b' before making global git config changes
+2026-12-05T17:50:29.2955152Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T17:50:29.2959885Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T17:50:29.3000342Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T17:50:29.3033162Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T17:50:29.3264484Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T17:50:29.3297789Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T17:50:29.3532694Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T17:50:29.3562579Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T17:50:29.3940220Z Cleaning up orphan processes
+2026-12-05T17:50:29.4322156Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
