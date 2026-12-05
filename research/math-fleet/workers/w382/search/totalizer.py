@@ -16,8 +16,8 @@ class Balanced:
         sequence=(list(range(n)) if order=='natural' else list(range(0,n,2))+list(range(1,n,2)))
         def node(xs):
             if len(xs)==1:return [True,xs[0]+1]
-            cut=len(xs)//2
-            left=node(xs[:cut]);right=node(xs[cut:])
+            middle=len(xs)//2
+            left=node(xs[:middle]);right=node(xs[middle:])
             # Capped nodes are used only on a single arithmetic progression of positions.
             # Its free cardinality is bounded by the matching finite interval result.
             arithmetic=all(xs[j]-xs[j-1]==xs[1]-xs[0] for j in range(2,len(xs)))
