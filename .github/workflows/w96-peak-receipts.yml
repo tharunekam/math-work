@@ -1,0 +1,54 @@
+name: Read W96 Lean diagnostics
+
+on:
+  push:
+    branches: [research/math-fleet/w96]
+    paths:
+      - .github/workflows/w96-peak-receipts.yml
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Verify published archive digests and print theorem diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for run in 47515684648 47516402969 47517567686; do
+            metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100")"
+            while IFS=$'\t' read -r artifact digest; do
+              if [ -z "$artifact" ]; then continue; fi
+              file="$RUNNER_TEMP/$artifact.zip"
+              gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$artifact/zip" > "$file"
+              test "${digest%%:*}" = sha256
+              echo "${digest#*:}  $file" | sha256sum --check
+              python3 - "$file" "$run" "$artifact" <<'PY'
+          import json
+          from pathlib import PurePosixPath
+          import sys
+          import zipfile
+
+          path, run, artifact = sys.argv[1:]
+          with zipfile.ZipFile(path) as archive:
+              for name in archive.namelist():
+                  leaf = PurePosixPath(name).name
+                  if leaf == "helper-receipt.json":
+                      receipt = json.loads(archive.read(name))
+                      relevant = {module: {key: row.get(key) for key in ("sha256", "passed", "compile", "audit")}
+                                  for module, row in receipt.get("files", {}).items()}
+                      print("BEGIN W96 LEAN RECEIPT")
+                      print(json.dumps({"run": run, "artifact": artifact, "commit": receipt["commit"],
+                                        "files": relevant}, ensure_ascii=False))
+                      print("END W96 LEAN RECEIPT")
+                  elif leaf in {"official-reduction.json", "official-proof.json"}:
+                      print(leaf, archive.read(name).decode())
+          PY
+            done < <(jq -r '.artifacts[] | select((.name | startswith("w96-peak-budget-")) and (.expired == false)) | [.id, .digest] | @tsv' <<< "$metadata")
+          done
