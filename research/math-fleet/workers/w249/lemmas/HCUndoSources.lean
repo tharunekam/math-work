@@ -58,12 +58,12 @@ theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a x
             exact ⟨b.1,b.2,rfl,HCWestIn.here rest⟩
           · simpa [next,hcUndoEdge,hcRight] using h
         · right; right; right
-          exact ⟨b,List.mem_cons_of_mem _ bmem,List.mem_cons_self,rfl,by simpa [next,hcUndoEdge,hcDown] using h⟩
-      · have zb : z ≠ b := fun he => free (he ▸ bmem)
+          exact ⟨b,List.mem_cons_of_mem _ bmem,(by simp),rfl,by simpa [next,hcUndoEdge,hcDown] using h⟩
+      · have zb : z ≠ b := fun he => free (he.symm ▸ bmem)
         exact Or.inr (Or.inl ⟨by simp [za,free],by simpa [next,hcUndoEdge,za,zb] using h⟩)
     · have zh : z ∈ ys := by
         obtain ⟨i,j,hpos,west⟩ := w
-        exact hpos ▸ west.high_mem
+        exact hpos.symm ▸ west.high_mem
       have same := hcUndo_source_untouched tail e (Or.inl zc) zh t
       obtain ⟨i,j,hpos,west⟩ := w
       exact Or.inr (Or.inr (Or.inl ⟨c,List.mem_cons_of_mem _ hc,zc,
@@ -71,5 +71,13 @@ theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a x
     · have same := hcUndo_source_untouched tail e (Or.inr zc) zh t
       exact Or.inr (Or.inr (Or.inr ⟨c,List.mem_cons_of_mem _ hc,List.mem_cons_of_mem _ zh,zc,
         by simpa only [next,same] using h⟩))
+
+theorem HCBackTrace.undo_pivot {p origin : Cell} {path : List Cell}
+    (tr : HCBackTrace p origin path) (t : HCGrid) : hcUndoPath path t p = t origin := by
+  induction tr generalizing t with
+  | done => rfl
+  | @step a b xs edge tail ih =>
+    rw [hcUndoPath_peel tail, ih]
+    simp [hcUndoEdge]
 
 end TableauFleet
