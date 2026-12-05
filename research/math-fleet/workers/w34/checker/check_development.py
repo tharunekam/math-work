@@ -144,7 +144,9 @@ def build_canonical_lower(work, formal, env, out, receipt, names):
                formal, env, folder, "compile", 1800)
         entry["compile_exit"] = 0
         require(compiled.is_file(), "missing canonical lower proof object")
-        check.write_text("import " + LOWER_MODULE + "\n\n#print axioms OMA.solution\n")
+        check.write_text("import " + LOWER_MODULE + "\n\n"
+                         "/-! Audit of the canonical Erdős 241 lower-bound proof. -/\n\n"
+                         "#print axioms OMA.solution\n")
         shutil.copyfile(check, folder / "AxiomAudit.lean")
         raw = invoke(["lean", "--root=" + str(work), str(check)],
                      formal, env, folder, "axioms", 900)

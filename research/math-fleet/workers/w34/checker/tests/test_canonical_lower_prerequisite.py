@@ -44,6 +44,9 @@ def main():
                 if folder.name == "prerequisite-canonical-lower":
                     assert name == "OMA.solution"
                     assert audit_source.splitlines()[0] == "import W34CanonicalLower"
+                    if "/-!" not in audit_source:
+                        return (f"'{name}' depends on axioms: [propext]\n"
+                                "warning: This file has no module docstring\n")
                 ax = "sorryAx" if case == "forbidden_axiom" and name == "OMA.solution" else "propext"
                 return f"'{name}' depends on axioms: [{ax}]\n"
             namespace["invoke"] = invoke

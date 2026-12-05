@@ -1,0 +1,53 @@
+{
+  "scope": "compiler warning regression in generated canonical axiom-audit module",
+  "source_run": 47461264889,
+  "unchanged_canonical_source": {
+    "bytes": 152967,
+    "sha256": "fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a",
+    "blob": "38dbff67cd4b942e4701b62ae5c4d418c9a4eeed"
+  },
+  "original_audit_exit": 0,
+  "original_standard_axiom_stdout": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "prior_strict_parser_result": "failed on the trailing module-docstring warning",
+  "change": "add a module docstring to the generated prerequisite audit",
+  "results": {
+    "pre_fix_reproduces": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test_canonical_lower_prerequisite.py",
+        "previous-lower.py"
+      ],
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"$FIXTURE/test_canonical_lower_prerequisite.py\", line 89, in <module>\n    main()\n  File \"$FIXTURE/test_canonical_lower_prerequisite.py\", line 57, in main\n    assert entry[\"status\"] == (\"built\" if case == \"valid\" else \"failed\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+      "exit": 1,
+      "expected_exit": 1
+    },
+    "mirror_staging": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test_canonical_lower_prerequisite.py",
+        "check_development.py"
+      ],
+      "stdout": "{\"scope\": \"synthetic lower-staging guards\", \"source_bytes\": 152967, \"fixture_read_exact_local_worker_mirror\": true, \"source_sha256\": \"fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a\", \"cases\": [\"valid\", \"changed_bytes\", \"forbidden_axiom\", \"compile_error\", \"reserved_collision\"], \"independent_module_passed_in_all_cases\": true}\n",
+      "stderr": "",
+      "exit": 0,
+      "expected_exit": 0
+    },
+    "scheduler": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test_overlap_scheduler.py",
+        "old.py",
+        "check_development.py"
+      ],
+      "stdout": "{\"fixture_modules\": 7, \"matching_text_artifacts\": 16, \"matching_invocations_except_elapsed_and_temp_paths\": 11, \"checks\": [\"pass\", \"warning\", \"direct failure\", \"dependent failure\", \"forbidden transitive axiom\", \"subprocess timeout 124\", \"success after failures\", \"adjacent compiler and prior audit proved to overlap\", \"ordered receipt and original artifact names\"]}\n",
+      "stderr": "",
+      "exit": 0,
+      "expected_exit": 0
+    }
+  },
+  "driver_sha256": "d828e7a3b501d9ccc8a83a5e2f5fd9863a87ddfa2f625cb758cd91f7872c6be5",
+  "driver_bytes": 16253,
+  "mirror_git_blob": "38dbff67cd4b942e4701b62ae5c4d418c9a4eeed",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}
