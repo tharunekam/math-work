@@ -1,0 +1,7 @@
+# Fourteen-point obstructions in three fixed physical tables
+
+The 109-rooted-block table realizes all eight designated external planes. Its exact signed table cannot be extended to a balanced (133,3,13) geometry by adding lines. The existing inventory counts 323,630 triples that already generate at least fourteen points. One explicit seed is {1,3,16}. The two 133-block physical tables likewise cannot be extended by adding lines: in both, seed {1,3,5} reaches fourteen points. The underlying direction tables and alternative physical line assignments are separate completion questions.
+
+Each certificate contains exactly eleven pair-closure steps after its three initial points. Each step is an actual line of the respective published packing and adds a previously absent point, so every plane through the seed in an extension would have to contain at least fourteen points. The seed already generates more than a line. The selected eight external Steiner systems and the enumerated rooted Steiner systems retain their positive local incidence properties.
+
+The 109 input is ../eight-endpoint-rooted-109/ambient-lines.txt. Rebuild the other two inputs using ../two-planes-133/physical/materialize.mjs and the indicated design JSON. Run `node verify.mjs 0 /path/to/109-ambient-lines.txt`, or select certificate index 1 or 2 and its corresponding ambient table. Certificate lines always mean unordered triples.

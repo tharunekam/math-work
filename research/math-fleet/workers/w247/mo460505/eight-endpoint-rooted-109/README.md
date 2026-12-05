@@ -1,6 +1,6 @@
 # All eight external sections on 109 rooted blocks
 
-This partial structure for MO-460505 has 133 points, 109 rooted Steiner planes, and eight external Steiner planes through the endpoint choices of the same three noncoplanar root directions 1, 2, 3. All 208 external plane-line incidences are supplied by the rooted planes. The packing has 2,246 physical lines, covers 6,738 of 8,778 point pairs, and leaves 2,040 pairs open. These data certify partial feasibility. Completion to the demanded linear space remains open.
+This partial structure for MO-460505 has 133 points, 109 rooted Steiner planes, and eight external Steiner planes through the endpoint choices of the same three noncoplanar root directions 1, 2, 3. All 208 external plane-line incidences are supplied by the rooted planes. The packing has 2,246 physical lines, covers 6,738 of 8,778 point pairs, and leaves 2,040 pairs open. These data certify partial feasibility. The exact signed table has triples whose hull already exceeds thirteen points. Its fixed lines cannot all belong to a full (133,3,13) geometry. A short certificate is in ../fixed-table-obstructions/. Alternative local fillings and full direction-design existence remain open.
 
 ## Coordinates and reconstruction
 
