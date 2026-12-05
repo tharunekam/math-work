@@ -40,6 +40,68 @@ theorem multiplicity_eq_of_trace_eq (f g : Nat → Nat)
     rw [lower] at same
     exact Nat.eq_of_mul_eq_mul_left hpos (Nat.add_left_cancel same)
 
+
+/-- Bounded supports give the actual Frobenius traces a common period on positive powers. -/
+private theorem prefix_period (f : Nat → Nat) (L : Nat) :
+    ∀ D, (∀ j, 0 < j → j ≤ D → j ∣ L) → ∀ m,
+      fixedPointPrefix f (m + L) D = fixedPointPrefix f m D
+  | 0, _, _ => rfl
+  | D + 1, hd, m => by
+    simp only [fixedPointPrefix]
+    rw [prefix_period f L D (fun j hj hjD => hd j hj (Nat.le_trans hjD (Nat.le_succ D))) m,
+      ← Nat.dvd_add_iff_left (m := m) (hd (D + 1) (Nat.zero_lt_succ _) (Nat.le_refl _))]
+
+private theorem prefix_stable_above_support (f : Nat → Nat) (D : Nat)
+    (hs : ∀ j, D < j → f j = 0) (m : Nat) :
+    ∀ k, D ≤ k → fixedPointPrefix f m k = fixedPointPrefix f m D := by
+  intro k
+  induction k with
+  | zero =>
+    intro hk
+    have := Nat.eq_zero_of_le_zero hk
+    subst D
+    rfl
+  | succ k ih =>
+    intro hk
+    rcases Nat.lt_or_eq_of_le hk with hlt | he
+    · have hle : D ≤ k := Nat.le_of_succ_le_succ hlt
+      simp [fixedPointPrefix, hs (k + 1) hlt, ih hle]
+    · subst D
+      rfl
+
+private theorem prefix_stable_above_power (f : Nat → Nat) {m : Nat} (hm : 0 < m) :
+    ∀ k, m ≤ k → fixedPointPrefix f m k = fixedPointTrace f m := by
+  intro k
+  induction k with
+  | zero =>
+    intro hk
+    have he := Nat.eq_zero_of_le_zero hk
+    subst m
+    exact (Nat.not_lt_zero _ hm).elim
+  | succ k ih =>
+    intro hk
+    rcases Nat.lt_or_eq_of_le hk with hlt | he
+    · have hle : m ≤ k := Nat.le_of_succ_le_succ hlt
+      have hn : ¬ k + 1 ∣ m := fun hd =>
+        (Nat.not_lt_of_ge (Nat.le_of_dvd hm hd)) hlt
+      simp [fixedPointPrefix, hn, ih hle]
+    · subst m
+      rfl
+
+private theorem trace_eq_bounded_prefix (f : Nat → Nat) (D : Nat)
+    (hs : ∀ j, D < j → f j = 0) (m : Nat) (hm : 0 < m) :
+    fixedPointTrace f m = fixedPointPrefix f m D := by
+  rcases Nat.le_total m D with h | h
+  · exact (prefix_stable_above_power f hm D h).symm
+  · exact prefix_stable_above_support f D hs m m h
+
+theorem trace_period_of_bounded_support (f : Nat → Nat) (D L : Nat)
+    (hs : ∀ j, D < j → f j = 0) (hL : ∀ j, 0 < j → j ≤ D → j ∣ L) (k : Nat) :
+    fixedPointTrace f ((k + L) + 1) = fixedPointTrace f (k + 1) := by
+  rw [trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _),
+    trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _), Nat.add_right_comm k L 1]
+  exact prefix_period f L D hL (k + 1)
+
 private theorem period_add_multiple (f : Nat → Nat) (L : Nat)
     (h : ∀ m, f (m + L) = f m) (k : Nat) :
     ∀ n, f (k + n * L) = f k
@@ -84,3 +146,4 @@ end ProfiniteDomain.FrobeniusSplitting
 #print axioms ProfiniteDomain.FrobeniusSplitting.multiplicity_eq_of_trace_eq
 #print axioms ProfiniteDomain.FrobeniusSplitting.periodic_eq_of_eventual_eq
 #print axioms ProfiniteDomain.FrobeniusSplitting.multiplicity_eq_of_common_observations
+#print axioms ProfiniteDomain.FrobeniusSplitting.trace_period_of_bounded_support
