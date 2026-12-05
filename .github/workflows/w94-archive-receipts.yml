@@ -87,8 +87,32 @@ jobs:
           listed = {a["name"]:a for a in api("runs/"+run+"/artifacts?per_page=100")["artifacts"]}
           for prefix in os.environ["VERIFY_PREFIXES"].split(","):
               name = f"{prefix}-{run}-1"
-              if name not in listed and "preflight" in prefix and status["conclusion"] != "success":
-                  manifest["preflight_missing"] = True
+              if name not in listed:
+                  assert status["conclusion"] != "success", "successful job missing a mandatory receipt"
+                  manifest.setdefault("unavailable_artifacts", []).append(name)
+                  if "preflight" not in prefix:
+                      info = {k:status.get(k) for k in ("id","run_id","head_sha","name","status","conclusion","started_at","completed_at","steps","html_url")}
+                      (dest/"job-status.json").write_text(json.dumps(info,indent=2,sort_keys=True)+"\n")
+                      logs = subprocess.run(["gh","api",f"repos/{repo}/actions/jobs/{job}/logs"],capture_output=True)
+                      diagnostic = {"logs_available":logs.returncode == 0, "logs_api_exit_code":logs.returncode,
+                          "complete_verdict_in_job_log":False, "failure_and_shutdown_messages":[]}
+                      if logs.returncode == 0:
+                          diagnostic["log_sha256"] = digest(logs.stdout)
+                          diagnostic["log_bytes"] = len(logs.stdout)
+                          if len(logs.stdout) <= 8_000_000 and not secret.search(logs.stdout):
+                              (dest/"job.log").write_bytes(logs.stdout)
+                              diagnostic["raw_log_archived"] = True
+                          for line in logs.stdout.decode(errors="replace").splitlines():
+                              payload = re.sub(r"^\d{4}-\d\d-\d\dT\S+Z\s+","",line).strip()
+                              if re.search(r"(?:##\[error\]|process completed with exit code|killed|terminat|received cancellation|lost communication|out of memory|runner shutdown|canceling|cancelling)", payload, re.I) and not secret.search(line.encode()):
+                                  diagnostic["failure_and_shutdown_messages"].append(line[:1200])
+                              if payload.startswith("{"):
+                                  try: verdict = json.loads(payload)
+                                  except ValueError: continue
+                                  if isinstance(verdict,dict) and verdict.get("verdict") in ("accepted","rejected","fault") and verdict.get("file","").startswith("proofs/"):
+                                      diagnostic["complete_verdict_in_job_log"]=True
+                          diagnostic["failure_and_shutdown_messages"]=diagnostic["failure_and_shutdown_messages"][-25:]
+                      manifest["terminal_evidence"]=diagnostic
                   continue
               artifact = listed[name]
               assert artifact["expired"] is False and artifact["workflow_run"]["head_sha"] == head
