@@ -51,7 +51,10 @@ theorem norm_nonnegative (x y : Site) : 0 ≤ normSq x y := by
   have h : 2*normSq x y=(x.1-y.1)^2+(x.2-y.2)^2+((x.1-y.1)-(x.2-y.2))^2 := by
     unfold normSq
     grind
-  grind
+  have hx := Int.sq_nonneg (x.1-y.1)
+  have hy := Int.sq_nonneg (x.2-y.2)
+  have hxy := Int.sq_nonneg ((x.1-y.1)-(x.2-y.2))
+  omega
 
 private theorem norm_shift (x y : Site) (same : digit x=digit y) :
     normSq x y=normSq (shift x) (shift y)*3 := by
