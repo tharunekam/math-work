@@ -98,3 +98,43 @@ price variation persists after every fixed two-sided logarithmically
 Lipschitz correction. The positive-frequency statement here uses the
 full dyadic population; the separate individual good-profile estimates
 are given in [IndividualGapProfileLaws.md](IndividualGapProfileLaws.md).
+
+## Corrections with unbounded logarithmic slope
+
+The bounded-slope argument also quantifies the amount of concentrated
+positive slope a correction must supply in order to erase the escape
+from (4). Let \(s_i=i(y_{i+1}-y_i)\) have bounded first absolute moments
+on the moving intervals under consideration:
+\(\sup W^{-1}\sum |s_i|/i<\infty\). In any joint subsequential weak limit
+of the weighted slope measures, let \(e(x)\) denote the mass at infinity
+of the limit measure for a nonnegative observable \(x\). Then
+\[
+ e(d)-e(s_+)\ \le\ e((v-s)_+)\ \le\ e(d)+e(s_-),
+ \qquad s_-=\max(-s,0). \tag{6}
+\]
+In particular any correction with uniformly integrable absolute logarithmic
+slope preserves all the positive escape mass, even when its slope is
+unbounded. Uniform integrability of the positive part alone suffices for
+the lower bound \(e((v-s)_+)\ge e(d)\). A correction which eliminates the
+escape must itself have at least \(\kappa\) mass in concentration of its
+positive slope.
+
+For the proof, put \(s_i^T=\max(-T,\min(T,s_i))\),
+\(w_i^T=(v_i-s_i^T)_+\), and \(z_i=(v_i-s_i)_+\). For every \(K\ge0\),
+the monotone one-Lipschitz function \(u\mapsto(u-K)_+\) gives
+\[
+ -(s_i-T)_+
+ \le (z_i-K)_+-(w_i^T-K)_+
+ \le (-s_i-T)_+ .
+\]
+The weighted quantity \(W^{-1}\sum(x_i-K)_+/i\) is exactly the integral
+against \(\mathcal M(x)\) of the continuous function
+\(u\mapsto(1-K/u)_+\), extended by zero at \(0\) for \(K>0\) and by one
+at infinity. Thus it converges along a weakly convergent subsequence.
+For the bounded corrections \(s^T\), pass if necessary to a diagonal
+further subsequence for the positive integer cutoffs \(T\); by (4) every
+\(w^T\) has escape \(e(d)\). Take limits of the displayed finite
+inequalities, first in the interval sequence, then \(K\to\infty\), and
+finally \(T\to\infty\). Bounded convergence for the continuous cutoff
+functions gives (6) with coefficient one on both sides. This argument is
+valid separately for each jointly chosen weak limit.
