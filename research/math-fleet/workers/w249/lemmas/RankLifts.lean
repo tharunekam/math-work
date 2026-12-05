@@ -91,9 +91,10 @@ def liftRankTableau (shape : YoungDiagram) (T : StandardTableau shape.cells)
     have hu := (paddedRank_inside shape.cells T.val ⟨(i,j),hc⟩).2
     have hm := mul_le_mul_of_nonneg_left hu (show 0 ≤ (spacing : ℤ) by positivity)
     change _ ≤ ((spacing * (shape.cells.card + 1) : ℕ) : ℤ)
-    push_cast
-    rw [mul_add, mul_one]
-    omega
+    calc
+      _ ≤ (spacing : ℤ) * (shape.cells.card : ℤ) := hm
+      _ ≤ ((spacing * (shape.cells.card + 1) : ℕ) : ℤ) := by
+        exact_mod_cast Nat.mul_le_mul_left spacing (Nat.le_succ shape.cells.card)
   rows {i j₁ j₂} hj h := by
     have hr : (i,j₁) ∈ shape.cells := shape.up_left_mem le_rfl hj.le h
     have hs : (i,j₂) ∈ shape.cells := h
