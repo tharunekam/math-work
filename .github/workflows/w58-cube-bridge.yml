@@ -72,8 +72,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/Transposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,AlternatingLayers,SparseEquivalence}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean AlternatingLayers.lean SparseEquivalence.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -93,7 +93,11 @@ jobs:
           check R1Reduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean "$r1"
           check PreviousCubeFaces lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean
           failed=0
-          check CofinalDimensions lake env lean -DwarningAsError=true CofinalDimensions.lean || failed=1
+          if check CofinalDimensions lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalDimensions.olean CofinalDimensions.lean; then
+            check CofinalSparse lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalSparse.olean CofinalSparse.lean || failed=1
+          else
+            failed=1
+          fi
           if check AlternatingLayers lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean; then
             check SparseEquivalence lake env lean -DwarningAsError=true SparseEquivalence.lean || failed=1
           else

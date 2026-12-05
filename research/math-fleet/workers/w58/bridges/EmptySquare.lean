@@ -151,12 +151,16 @@ theorem reduce_to_many_empty_faces (remaining : DenseEmptyObligation) :
 /-- A single graph in each sufficiently large dimension can certify the whole
 upper bound even when it loses a vanishing fraction of the maximal edge count.
 The parameter controls both the allowed edge loss and the empty-square density. -/
-def SparseNearMaximizers : Prop :=
-  ∀ η : ℝ, 0 < η → ∀ᶠ n : ℕ in Filter.atTop, ∃ M : SimpleGraph (Fin n → Bool),
+def SparseNearWitness (η : ℝ) (n : ℕ) : Prop :=
+  ∃ M : SimpleGraph (Fin n → Bool),
     M ≤ hypercube n ∧ (¬ cycleGraph 4 ⊑ M) ∧
     (emptyCount M : ℝ) < 2 * η ^ 2 * (n : ℝ) ^ 2 * (2 : ℝ) ^ n ∧
     ∀ H : SimpleGraph (Fin n → Bool), H ≤ hypercube n → (¬ cycleGraph 4 ⊑ H) →
       (H.edgeSet.ncard : ℝ) ≤ (M.edgeSet.ncard : ℝ) + η * n * 2 ^ (n - 1 : ℕ)
+
+/-- Sparse near-maximizers exist eventually for every fixed positive precision. -/
+def SparseNearMaximizers : Prop :=
+  ∀ η : ℝ, 0 < η → ∀ᶠ n : ℕ in Filter.atTop, SparseNearWitness η n
 
 theorem root_of_sparse_near_maximizers (normalize : SparseNearMaximizers) :
     type_of% @Erdos86.erdos_86 := by

@@ -1,4 +1,5 @@
 import AlternatingLayers
+import CofinalSparse
 
 /-!
 # Equivalent formulation using near-maximal graphs with few empty faces
@@ -38,6 +39,14 @@ theorem root_iff_sparse_near_maximizers :
     (type_of% @Erdos86.erdos_86) ↔ SparseNearMaximizers :=
   ⟨sparse_near_maximizers_of_root, root_of_sparse_near_maximizers⟩
 
+theorem root_iff_cofinal_sparse_witnesses :
+    (type_of% @Erdos86.erdos_86) ↔ CofinalSparseWitnesses := by
+  refine ⟨?_, root_of_cofinal_sparse_witnesses⟩
+  intro root η hη
+  exact (sparse_near_maximizers_of_root root η hη).frequently
+
 end MathFleet.W58.EmptySquare
 
 #print axioms MathFleet.W58.EmptySquare.root_iff_sparse_near_maximizers
+
+#print axioms MathFleet.W58.EmptySquare.root_iff_cofinal_sparse_witnesses
