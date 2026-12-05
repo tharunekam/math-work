@@ -65,6 +65,7 @@ theorem hcBackPath_mem (s : Finset Cell) (t : HCGrid) (pivot : Cell)
       (if 0 < start.1 then hcRead s t (start.1-1,start.2) else none) with
     | stop =>
       simp only [hcBackPath, if_neg hit, if_neg bad, ch] at h
+      contradiction
     | right =>
       have memLeft := hcCheckedStep_mem (hcBack_leftPresent ch)
       apply hcConsMap_mem (head := start) (tail := hcBackPath s t pivot n (start.1,start.2-1))
