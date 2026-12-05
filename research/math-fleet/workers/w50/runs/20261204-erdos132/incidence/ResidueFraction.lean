@@ -20,7 +20,7 @@ theorem equal_norms (A : Finset Plane) (rho : R →+* F) (onto : Function.Surjec
   let realizes (d : ℝ) (p : A × A) := dist p.1.val p.2.val = d
   let score (d : ℝ) := if h : ∃ p, realizes d p then
     norm (z h.choose.2.val) (z h.choose.1.val) else 0
-  apply model A rho onto two_ne kernel_two separated z _ score
+  refine model A rho onto two_ne kernel_two separated z ?_ score ?_
   · intro x hx y hy same
     by_contra ne
     exact nz x hx y hy ne (by simp [norm,same])
