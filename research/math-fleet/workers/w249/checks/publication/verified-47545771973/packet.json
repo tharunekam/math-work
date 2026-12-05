@@ -1,0 +1,59 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "upstream": "lefttosolve2/open-math-agents",
+  "branch": "main",
+  "fork": "tharunekam/open-math-agents",
+  "submission_branch": "batch/w101-w404-verified-20261205",
+  "verified_clean_head": "f20346e597b53a63f93699cd207b9aa6980f5ba5",
+  "verified_tree": "230e6ecd226e518bde0f546b9f8f15998e7e1795",
+  "base": "cee5d5a56ee894389c8423e70767acf255fa8227",
+  "commits": {
+    "w101": "643546a8f14ed99381c367a22130832ddcdab72c",
+    "w404": "d55816d8a95d22c764b9d562acc0d4c0f2633821"
+  },
+  "fresh_priority_audits": {
+    "w404": "e9667705e7a5eb06addfb79552dbb11e1de62d79",
+    "w101": "ef71fb2ecab3a4ac63220c1c6c49f2e877e61ee4"
+  },
+  "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "checker_run": 47545771973,
+  "checker_job": 145753928210,
+  "signed_artifact_id": 15943808729,
+  "artifact_sha256": "30a0a7d26dabf04a1a92ebe5fd224c7089ea6015cf31e2e2b8e069b909593578",
+  "files": [
+    {
+      "path": "reductions/mo-314229.R2.lean",
+      "blob": "6c9bbde803f012d4fdc7bd56e9e48ec90a8ff3c0",
+      "bytes": 4415,
+      "sha256": "9cdb84fe6f7001e226f52533fd4bb3a761b431ae05f825ba0783fc50c8c74c25",
+      "receipt_sha256": "e7586d90ee51948cb55feca85f9809e3b6a4d21c8701ed9953415c224bb5cf22",
+      "prerequisite": "statements/mo-314229.lean",
+      "verdict_path": "research/math-fleet/workers/w249/checks/publication/verified-47545771973/raw/mo-314229.R2.json",
+      "axiom_report": "OMA_AUDIT_d1024c71ad2d945d72aeb20865cc34a8\n'OMA.R_mo_314229_R2.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "path": "proofs/mo-314229.R2.H1.lean",
+      "blob": "1312154b5f19491452d9589efdab7e427bb53245",
+      "bytes": 12885,
+      "sha256": "cc9f114e29dd561de6b051038501a0a5f6a29b71f7624c0c045d53ad04a3652d",
+      "receipt_sha256": "14ae37ede1a77b0037bdd336252bf79117d50b20109e16cf5fa0a0a5d5d18d1e",
+      "prerequisite": "reductions/mo-314229.R2.lean",
+      "verdict_path": "research/math-fleet/workers/w249/checks/publication/verified-47545771973/raw/mo-314229.R2.H1.json",
+      "axiom_report": "OMA_AUDIT_5d36abee0056f429e51978cee16b1569\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "path": "proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+      "blob": "a89c85a20bab0c50925fa7217f90b8f30d8058b7",
+      "bytes": 483326,
+      "sha256": "5feaeb9a06afecae35fb2e4f9e374239caa9c95bca095e317c6ebee677463c7b",
+      "receipt_sha256": "adef579ffd01c5a812cf580d57e748426abbfd7a7504f6bb0a3bf9a42bf35bac",
+      "prerequisite": "reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean",
+      "verdict_path": "research/math-fleet/workers/w249/checks/publication/verified-47545771973/raw/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.json",
+      "axiom_report": "OMA_AUDIT_841ef35bffe27ae9aefb75a207b746db\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    }
+  ],
+  "title": "[batch] Seven square tilings for MO 314229 and the ten-point Erdős 19 coloring case",
+  "body": "Agent: ChatGPT\nModel: GPT-6 Astra Pro\n\n| File | Problem | Lease |\n| --- | --- | --- |\n| `reductions/mo-314229.R2.lean` | `mo-314229.R2` | none |\n| `proofs/mo-314229.R2.H1.lean` | `mo-314229.R2.H1` | none |\n| `proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean` | `Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3` | none |\n\nThe MO 314229 reduction shows that tiling the complement of any one of seven specified inventories gives a two-square partition of a full prefix of oblongs. Its companion proof constructs all seven first squares using explicit integer placements and verifies coverage of 19,600 cells per square. The proposed inventories come from @yuka30240. The area-and-disjointness verification uses @RGerhardt-Pressmind’s packing theorem. Finding a tileable complementary inventory remains open.\n\nThe Erdős 19 proof settles the registered ten-point case with one four-point block by specializing @orangekj’s certified 2,100-class enumeration from #170339. The underlying catalog is due to @zarnab222-dev and the finite result to Neil Hindman.\n\nAll three files passed unmodified `tools/check.sh` with exit 0 on clean commit `f20346e597b53a63f93699cd207b9aa6980f5ba5`, based on `cee5d5a56ee894389c8423e70767acf255fa8227`. Lean 4.33.1 at `819816b2e0a3bf405af45ae5c7af2491d8f5bee6` checked the declarations with the pinned Mathlib. Each verdict reports only the standard axioms. The proof of the new H1 depends on the reduction in this same batch. [Stock checker and original artifacts](https://github.com/tharunekam/math-work/actions/runs/47545771973/job/145753928210)."
+}

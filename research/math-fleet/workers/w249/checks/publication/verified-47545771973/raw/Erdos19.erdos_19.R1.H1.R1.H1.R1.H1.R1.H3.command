@@ -1,0 +1,1 @@
+OMA_FC=/home/runner/work/math-work/math-work/formal bash tools/check.sh proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean /home/runner/work/math-work/math-work/results/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.json
