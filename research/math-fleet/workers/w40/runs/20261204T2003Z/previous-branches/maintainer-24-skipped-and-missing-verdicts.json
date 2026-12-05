@@ -49,7 +49,7 @@
   "workflow_semantics": {
     "regular_check": "check-proof.yml runs on PR changes to proofs, reductions, and statements. The check job excludes batch and infra titles and can be switched off with OMA_CHECK_PROOF. Each of the two skipped regular jobs belongs to a [batch] PR.",
     "regular_batch_census": "Official batch-check.yml runs on main and publishes signed-in bv-N shard records; those runs ordinarily have main head SHAs. Their omission from a PR-head check-run response is expected. Recheck.tsv marks recovery eligibility and does not encode the earlier verdict.",
-    "batch_titled_prs": "A [batch] PR is processed by the batch-pr.yml main-branch loop or a maintainer dispatch. Six regular batch shards also yielded original verdicts for some batch-titled heads. An archive acceptance does not show that the PR has landed.",
+    "batch_titled_prs": "A [batch] PR is processed by the batch-pr.yml main-branch loop or a maintainer dispatch. The separate signed-in batch-check shard archives contain original accepted verdicts for four batch-titled heads: #177886, #179310, #179759, and #193210. An archive acceptance does not show the PR has landed.",
     "other_missing_checks": "The API gave no per-head pull-request-triggered run for the other 22. There may be omitted or expired history. No further specific trigger failure is demonstrated by the signed-in responses."
   },
   "sources": {
