@@ -25,7 +25,7 @@ theorem group_escape {ι κ : Type*} [DecidableEq ι] [DecidableEq κ]
       apply Finset.sum_le_sum
       intro p hp
       exact pair_fiber_card_le_min_slices S T (u p) (v p) (bad p) (a p) (b p) (ha p hp) (hb p hp)
-    _ < _ := by simpa only [Finset.card_product] using hbudget
+    _ < _ := lt_of_lt_of_eq hbudget (Finset.card_product S T).symm
   obtain ⟨z,hz,hgood⟩ := simultaneous_escape (S.product T) Q A hsum
   have hm := Finset.mem_product.mp hz
   exact ⟨z.1,hm.1,z.2,hm.2,fun p hp he => hgood p hp (Finset.mem_filter.mpr ⟨hz,he⟩)⟩
