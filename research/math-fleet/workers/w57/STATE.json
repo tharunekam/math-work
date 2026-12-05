@@ -9,8 +9,8 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "4b00bdffe68684ccaa5a7acd88675b5dcc43aac6",
-    "path": "research/math-fleet/workers/w57/erdos99/lean/W57Patch.lean"
+    "commit": "ad267b41e0a38919798d34081edf7bb39dc9ca03",
+    "path": "research/math-fleet/workers/w57/erdos99/lean/W57PatchHall.lean"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -22,12 +22,40 @@
       "W57Centers",
       "W57Minimizer"
     ],
-    "result": "At least one contact component fails every open half-diameter ball cover."
+    "result": "At least one contact component fails every open half-diameter ball cover.",
+    "receipt": {
+      "commit": "4365fa0b066dc02d92e47e57608fbda04c734a06",
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/70835d7/helper-receipt.json"
+    },
+    "additional": {
+      "revision": "47f509d28ca3a9ac71e5f5f865eaf89718aa755a",
+      "modules": [
+        "W57GraphBall",
+        "W57Size"
+      ],
+      "scope": "Both modules compiled, replayed and passed transitive axiom audit in a multi-module run that also reported failures in separate modules. There is a contact component of size at least D+1 and a component of size at least sqrt(pi*n)/2."
+    }
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
     "path": "research/math-fleet/workers/w57/erdos99/LOCAL-MINIMA.md",
     "scope": "Independent mathematical review; ring-and-core construction is written in ordinary mathematics."
   },
-  "open_obligation": "Force an exact equilateral unit triangle using global optimality for every sufficiently large cardinality. Triangle-free local minima with near-optimal density defeat a local rigidity or tolerance argument."
+  "open_obligation": "Force an exact equilateral unit triangle using global optimality for every sufficiently large cardinality. Triangle-free local minima with near-optimal density defeat a local rigidity or tolerance argument.",
+  "current_research": {
+    "global_replacement": "research/math-fleet/workers/w57/erdos99/PATCH-REPLACEMENT.md",
+    "ring_cap": "research/math-fleet/workers/w57/erdos99/RING-DIRECTIONS.md",
+    "pending": "Independent Hall matching, scalar-product boundary caps, rhombic lattice contact classification and Eisenstein norm rounding are being replayed at the checkpoint. The n−1 continuous diameter estimate is a prior result of the FP19 authors.",
+    "gap": "For arbitrary large triangle-free globally optimal configurations, construct a strict mixed-packing improvement or prove the FP19 bound on isolated points. Local examples can satisfy the known component and density conditions."
+  },
+  "upstream_recheck": {
+    "main": "d7c105dc7228f6f856b40d08f846b2e3b92690e4",
+    "canonical_reduction_blob": "bd10bfd35a73fa84067a2b5a98cc4164dc0570df",
+    "root_proof_present": false,
+    "new_worker_heads_checked": [
+      "w68",
+      "w69",
+      "w70"
+    ]
+  }
 }
