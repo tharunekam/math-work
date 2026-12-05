@@ -66,6 +66,8 @@ def main():
                 visit(dep)
         if 'attribute [local simp]' in source:
             source=physical_simp(source,name,canonical)
+        source=re.sub(r'(?<=[\w)\]])([≤≥<>])(?!=|>)',r' \1',source)
+        source=re.sub(r'(?<![<=>-])([≤≥<>])(?=[\w(])',r'\1 ',source)
         lines=[ln for ln in source.splitlines() if not re.match(r'^prelude\s*$|^import |^#print axioms ',ln)]
         components.append((name,'\n'.join(lines).strip()))
     visit('Finished')
