@@ -13,14 +13,45 @@ on:
 permissions:
   contents: read
 jobs:
+  select:
+    runs-on: ubuntu-24.04
+    outputs:
+      tasks: ${{ steps.select.outputs.tasks }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/workflows/w101-composite.yml
+      - id: select
+        run: |
+          python - <<'PY'
+          import json, os, subprocess
+          from pathlib import PurePosixPath
+          changed = subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','-r','HEAD'],text=True).splitlines()
+          groups = {
+              'joint_networks.py': ['pair-networks'],
+              'prefix_complements.py': ['fixed-anchors'],
+              'composite_balance.py': ['composite-recipes'],
+              'half_squares.py': ['half-squares'],
+              'deferred_square.py': ['deferred-a','deferred-b','deferred-c'],
+              'perfect_square_pairs.py': ['equal-n48','near-n50','upper-n52'],
+          }
+          tasks = sorted({job for path in changed for job in groups.get(PurePosixPath(path).name, [])})
+          with open(os.environ['GITHUB_OUTPUT'],'a') as out:
+              print('tasks='+json.dumps(tasks),file=out)
+          PY
   search:
+    needs: select
+    if: needs.select.outputs.tasks != '[]'
     name: ${{ matrix.task }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        task: [pair-networks, fixed-anchors, composite-recipes, half-squares, deferred-a, deferred-b, deferred-c, equal-n48, near-n50, upper-n52]
+        task: ${{ fromJSON(needs.select.outputs.tasks) }}
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
@@ -30,27 +61,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
           sparse-checkout: research/math-fleet/workers/w101/packing/r121
-      - name: Select affected construction
-        id: select
-        env:
-          TASK: ${{ matrix.task }}
-        run: |
-          set -euo pipefail
-          case "$TASK" in
-            pair-networks) target=joint_networks.py;;
-            fixed-anchors) target=prefix_complements.py;;
-            composite-recipes) target=composite_balance.py;;
-            half-squares) target=half_squares.py;;
-            deferred-*) target=deferred_square.py;;
-            equal-n48|near-n50|upper-n52) target=perfect_square_pairs.py;;
-          esac
-          changed=$(git diff-tree --no-commit-id --name-only -r HEAD)
-          enabled=false
-          if grep -Fxq "research/math-fleet/workers/w101/packing/r121/$target" <<< "$changed"; then enabled=true; fi
-          if [[ "$target" == perfect_square_pairs.py ]] && grep -Fxq '.github/workflows/w101-composite.yml' <<< "$changed"; then enabled=true; fi
-          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
       - name: Run exact geometry search
-        if: steps.select.outputs.enabled == 'true'
         env:
           TASK: ${{ matrix.task }}
         run: |
