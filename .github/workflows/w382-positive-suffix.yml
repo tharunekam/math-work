@@ -1,0 +1,71 @@
+name: Prove the total 40-point bound for 3506 classified 21-point prefixes
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-positive-suffix.yml'
+      - 'research/math-fleet/workers/w382/positive-cores/PositiveSuffix.lean'
+      - 'research/math-fleet/workers/w382/positive-cores/check_sparse.py'
+      - 'research/math-fleet/workers/w382/positive-cores/single-leaf-assignment.txt'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/positive-cores
+            research/math-fleet/workers/w382/unit
+            research/math-fleet/workers/w382/erasures
+            research/math-fleet/workers/w382/halves
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Regenerate complete prefix families and replay every assigned physical tree
+        run: |
+          set -euo pipefail
+          scripts=current/research/math-fleet/workers/w382/positive-cores
+          mkdir evidence
+          for data in spread21 erasures21 erasures22; do
+            kind="${data%??}"
+            population="${data:(-2)}"
+            node "$scripts/tree-domains.mjs" "$kind" "$population" "evidence/$data-domains.json" "evidence/$data-assignment.txt"
+            cmp "$scripts/$data-domains.json" "evidence/$data-domains.json"
+            cmp "$scripts/$data-assignment.txt" "evidence/$data-assignment.txt"
+            python3 "$scripts/replay_domains.py" "$kind" "$population" "evidence/$data-domains.json" "evidence/$data-assignment.txt" "evidence/$data-replay.json"
+          done
+      - name: Compile the positive-prefix implication and all 3506 exact cases
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          python3 current/research/math-fleet/workers/w382/positive-cores/check_sparse.py build prior/research/math-fleet/workers/w128 | tee sparse.stdout
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: positive-prefixes-3506-${{ github.sha }}
+          path: |
+            evidence/*-replay.json
+            build/Sparse*.lean
+            build/Sparse*.log
+            build/Sparse*.command
+            build/SparsePositive3506.olean
+            build/PositiveSuffix.*
+            build/UnitCover.*
+            sparse.stdout
+            build/AuditSparse3506.*
+            build/sparse-receipt.json
+          retention-days: 30
