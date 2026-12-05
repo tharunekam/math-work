@@ -1,0 +1,92 @@
+name: W99 next-prime-11 helper checks
+on:
+  push:
+    branches: [research/math-fleet/w99]
+    paths:
+      - 'research/math-fleet/workers/w99/next11/*.lean'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  helpers:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w99
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: formal
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Install the pinned toolchain
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore project modules from the accepted H3 run
+        id: cache
+        working-directory: formal
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          lake exe cache get
+          if ! gh api repos/tharunekam/math-work/actions/artifacts/15920554053/zip > "$RUNNER_TEMP/prerequisites.zip"; then
+            echo 'rebuild=true' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "db9700558c86cb40c693ac22b90a67880721f5916005a63e6e15b5527598a26c  $RUNNER_TEMP/prerequisites.zip" | sha256sum -c
+          mkdir -p "$RUNNER_TEMP/pinned-project" .lake/build/lib
+          unzip -q "$RUNNER_TEMP/prerequisites.zip" -d "$RUNNER_TEMP/pinned-project"
+          (cd "$RUNNER_TEMP/pinned-project" && sha256sum -c SHA256SUMS)
+          test "$(cat "$RUNNER_TEMP/pinned-project/formal-commit")" = "$(git rev-parse HEAD)"
+          tar -C .lake/build/lib -xzf "$RUNNER_TEMP/pinned-project/lean.tar.gz"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.cache.outputs.rebuild == 'true'
+        with:
+          path: canonical
+          repository: lefttosolve2/open-math-agents
+          ref: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+          sparse-checkout: |
+            tools
+            data
+          persist-credentials: false
+      - name: Recreate the upstream module closure after cache expiration
+        if: steps.cache.outputs.rebuild == 'true'
+        working-directory: canonical
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          id=Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R3.H3.R2.H3
+          mkdir -p proofs
+          gh api repos/tharunekam/math-work/git/blobs/5e19a2165fde0b00d241a7acc6b85f27d01edb5a --jq .content | base64 --decode > "proofs/$id.lean"
+          echo "0638933836795df96b80790ffe0ac9dd3716e726e1ceacd6869ab2d61b2528de  proofs/$id.lean" | sha256sum -c
+          python3 -I -c 'import runpy,sys; m=runpy.run_path("tools/proof_checkout.py"); m["restore"](m["lint_prerequisites"](sys.argv[1]),"HEAD")' "proofs/$id.lean"
+          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "proofs/$id.lean" "$RUNNER_TEMP/setup-verdict.json"
+          jq -e '.verdict=="accepted"' "$RUNNER_TEMP/setup-verdict.json"
+      - name: Check the source modules and retain each compiler result
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          worker="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99"
+          lake env python3 "$worker/verification/check_helpers.py" "$worker/next11" "$GITHUB_WORKSPACE/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w99-next11-helpers-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
