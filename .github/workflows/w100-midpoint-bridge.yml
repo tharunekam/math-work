@@ -95,6 +95,8 @@ jobs:
             git apply "../work/$PORT/catalog-root-diagnostics.patch"
             git apply --check "../work/$PORT/spectral-interface.patch"
             git apply "../work/$PORT/spectral-interface.patch"
+            git apply --check "../work/$PORT/catalog-abstract-trajectory.patch"
+            git apply "../work/$PORT/catalog-abstract-trajectory.patch"
             echo "cd9b4d372f1b583a620d94f96cc92175c9da36ff1adce101362078b5e048fd98  EuclideanMidpointRigidity/SpectralIntervals.lean" | sha256sum -c -
             sha256sum EuclideanMidpointRigidity/{JetAlgebra,SpatialTaylor,FieldJets,AxialTaylor,DilatedJets,ExponentialPrimitives,DirichletTables}.lean > ../results/repaired-modules.sha256
             cp "../work/$PORT/catalog-direct-derivatives.patch" ../results/

@@ -1,0 +1,347 @@
+--- a/EuclideanMidpointRigidity/ForceRemainder.lean
++++ b/EuclideanMidpointRigidity/ForceRemainder.lean
+@@ -16,7 +16,6 @@
+ local notation "E" => Space d
+ local notation "Coeff" => Cubic d
+ 
+-attribute [local irreducible] signedPaths forceIndices
+ 
+ private theorem residual_of_force_sum {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+     (q : ℝ) {a k full low : V} {R : ℝ} (hf : (-q) • k = full) (hl : low = a)
+@@ -38,6 +37,25 @@
+       abel
+     _ ≤ R + S := (norm_add_le _ _).trans (add_le_add hm hs)
+ 
++private theorem uniform_sixth_force_residual {ι V : Type*}
++    [NormedAddCommGroup V] [NormedSpace ℝ V] (terms : List ι) (degree : ι → ℕ)
++    (F : ι → ℝ → V) {S : Set ℝ} (compact : IsCompact S)
++    (continuous : ∀ a ∈ terms, ContinuousOn (F a) S) (q : ℝ)
++    (acc force : ℝ → ℝ → V)
++    (full : ∀ ε t : ℝ, (-q) • force ε t = (terms.map fun a ↦ ε^(degree a) • F a t).sum)
++    (low : ∀ ε t : ℝ, (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient terms degree
++      (fun a ↦ F a t) k) = acc ε t) :
++    ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ S →
++      ‖acc ε t + q • force ε t‖ ≤ T*|ε|^7 := by
++  obtain ⟨T,hT,hb⟩ := uniform_remainder_after_collection terms degree F compact 6 continuous
++  refine ⟨T,hT,?_⟩
++  intro ε t he ht
++  have bound := hb ε t he ht
++  change ‖(terms.map fun a ↦ ε^(degree a) • F a t).sum -
++    (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient terms degree (fun a ↦ F a t) k)‖ ≤
++      T*|ε|^7 at bound
++  exact residual_of_force_sum q (full ε t) (low ε t) bound
++
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
+@@ -50,21 +68,21 @@
+   let paths := signedPaths σ
+   let F := fun (a : ℕ × List ℕ) (t : ℝ) ↦
+     forceValue σ D (positionCoefficient paths f t) (velocityCoefficient paths f t) a
+-  obtain ⟨T,hT,hb⟩ := uniform_remainder_after_collection (forceIndices 6 4) forceDegree F
+-    (isCompact_Icc (a := (-1:ℝ)) (b := 1)) 6 (fun _ ha ↦ (continuous_forceValue σ paths D z ha).continuousOn)
+-  refine ⟨T,hT,?_⟩
+-  intro ε t hε ht
+-  have hlow : (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient (forceIndices 6 4) forceDegree
+-      (fun a ↦ F a t) k) = acceleration σ f ε t := by
++  refine uniform_sixth_force_residual (forceIndices 6 4) forceDegree F
++    (isCompact_Icc (a := (-1:ℝ)) (b := 1))
++    (fun _ ha ↦ (continuous_forceValue σ paths D z ha).continuousOn) (σ:ℝ)
++    (acceleration σ f)
++    (fun ε t ↦ K (taylorModel D 4 (displacement σ f ε t))
++      (velocity σ f ε t) (velocity σ f ε t)) ?_ ?_
++  · intro ε t
++    dsimp only [displacement,velocity,F,paths]
++    exact full_force_expansion σ D _ _ 6 4 ε
++  · intro ε t
+     rw [acceleration,amplitudeSum_eq_range _ _ _ (show value (forcing σ paths 0) f t=0 from rfl)]
+     apply Finset.sum_congr rfl
+     intro k hk
+     rw [forcing_value σ paths k (by have := Finset.mem_range.mp hk; omega) D z t]
+-  have hfull : (-(σ:ℝ)) • K (taylorModel D 4 (displacement σ f ε t)) (velocity σ f ε t) (velocity σ f ε t)
+-      = ((forceIndices 6 4).map fun a ↦ ε^(forceDegree a) • F a t).sum := by
+-    dsimp only [displacement,velocity,F,paths]
+-    exact full_force_expansion σ D _ _ 6 4 ε
+-  exact residual_of_force_sum (σ : ℝ) hfull hlow (hb ε t hε ht)
++
+ 
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+@@ -84,6 +102,36 @@
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
++private theorem actual_residual_for_paths (C : E → Coeff) (p : E) (model : E → Coeff) (q : ℝ)
++    (X V A : ℝ → ℝ → E) (ρ η B T : ℝ) (hρ : 0<ρ) (hη : 0≤η) (hB : 1≤B) (hT : 0≤T)
++    (hq : |q|=1)
++    (hTaylor : ∀ x : E, ‖x‖<ρ → ‖C (p+x)-model x‖ ≤ η*‖x‖^5)
++    (hsize : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖X ε t‖≤B*|ε| ∧ ‖V ε t‖≤B*|ε|)
++    (hmodel : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖A ε t+q • K (model (X ε t)) (V ε t) (V ε t)‖ ≤ T*|ε|^7) :
++    ∃ δ S : ℝ, 0<δ ∧ 0≤S ∧ ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
++      ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ S*ε^7 := by
++  have hBpos : 0<B := by linarith only [hB]
++  refine ⟨min 1 (ρ/B),T+8*η*B^7,by positivity,by positivity,?_⟩
++  intro ε t hε hδ ht
++  have hε1 : |ε|≤1 := by rw [abs_of_nonneg hε]; exact (lt_min_iff.mp hδ).1.le
++  obtain ⟨hx,hv⟩ := hsize ε t hε1 ht
++  rw [abs_of_nonneg hε] at hx hv
++  have hxρ : ‖X ε t‖<ρ := hx.trans_lt (by
++    simpa only [mul_comm] using (lt_div_iff₀ hBpos).mp (lt_min_iff.mp hδ).2)
++  have hdiff := force_error (C (p+X ε t)) (model (X ε t)) (X ε t) (V ε t) η B ε
++    hη hBpos.le hε (hTaylor _ hxρ) hx hv
++  have hlow := hmodel ε t hε1 ht
++  rw [abs_of_nonneg hε] at hlow
++  calc
++    ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ T*ε^7 + (8*η*B^7)*ε^7 :=
++      residual_of_force_error q hq hlow hdiff
++    _ = (T+8*η*B^7)*ε^7 := (add_mul _ _ _).symm
++
++set_option maxHeartbeats 2000000 in
++set_option maxRecDepth 16000 in
++set_option synthInstance.maxHeartbeats 180000 in
+ theorem actual_residual {Ω : Set E} {C : E → Coeff} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+     {p : E} (hp : p ∈ Ω) {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (z : E) :
+     let f := Tree.realize (fieldDerivatives C p) z
+@@ -94,30 +142,12 @@
+   let f := Tree.realize D z
+   obtain ⟨ρ,η,hρ,hη,hTaylor⟩ := exists_spatialTaylor_bound hΩ hC hp 4
+   obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  have hBpos : 0< B := by linarith only [hB]
+   obtain ⟨T,hT,hmodel⟩ := model_residual σ D z
+-  refine ⟨min 1 (ρ/B),T+8*η*B^7,by positivity,by positivity,?_⟩
+-  intro ε t hε hδ ht
+-  have hε1 : |ε|≤1 := by rw [abs_of_nonneg hε]; exact (lt_min_iff.mp hδ).1.le
+-  obtain ⟨hx,hv⟩ := hsize ε t hε1 ht
+-  rw [abs_of_nonneg hε] at hx hv
+-  let x := displacement σ f ε t
+-  let v := velocity σ f ε t
+-  let b := acceleration σ f ε t
+-  let a := taylorModel D 4 x
+-  have hxρ : ‖x‖<ρ := hx.trans_lt (by simpa [mul_comm] using (lt_div_iff₀ hBpos).mp (lt_min_iff.mp hδ).2)
+-  have hc : ‖C (p+x)-a‖≤η*‖x‖^5 := by simpa [a,D,taylorModel_field] using hTaylor x hxρ
+-  have hdiff := force_error (C (p+x)) a x v η B ε hη hBpos.le hε hc hx hv
+-  have habs : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
+-  have hlow : ‖b+(σ:ℝ) • K a v v‖≤ T*ε^7 := by
+-    dsimp only [b,a,x,v,f]
+-    have h := hmodel ε t hε1 ht
+-    rw [abs_of_nonneg hε] at h
+-    exact h
+-  change ‖b+(σ:ℝ) • K (C (p+x)) v v‖ ≤ _
+-  calc
+-    ‖b+(σ:ℝ) • K (C (p+x)) v v‖ ≤ T*ε^7 + (8*η*B^7)*ε^7 :=
+-      residual_of_force_error (σ:ℝ) habs hlow hdiff
+-    _ = (T+8*η*B^7)*ε^7 := (add_mul _ _ _).symm
++  have hq : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
++  have hTaylorModel (x : E) (hx : ‖x‖<ρ) : ‖C (p+x)-taylorModel D 4 x‖ ≤ η*‖x‖^5 := by
++    rw [show taylorModel D 4 x = spatialTaylor C 4 p x from taylorModel_field C p 4 x]
++    exact hTaylor x hx
++  exact actual_residual_for_paths C p (taylorModel D 4) (σ:ℝ)
++    (displacement σ f) (velocity σ f) (acceleration σ f) ρ η B T hρ hη hB hT hq hTaylorModel hsize hmodel
+ 
+ end EuclideanMidpointRigidity.Jet
+--- a/EuclideanMidpointRigidity/SixthComparison.lean
++++ b/EuclideanMidpointRigidity/SixthComparison.lean
+@@ -16,7 +16,6 @@
+ local notation "E" => Space d
+ local notation "Coeff" => Cubic d
+ 
+-attribute [local irreducible] displacement velocity acceleration signedPaths
+ 
+ private theorem scale_comparison_force (q : ℝ) (a v : E) (c : Coeff) :
+     (4 : ℝ) • a + K (q • c) ((2 : ℝ) • v) ((2 : ℝ) • v) =
+@@ -34,6 +33,92 @@
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
++private theorem sixth_comparison_for_paths (C : E → Coeff) (p z : E) (q : ℝ) (hq : |q|=1)
++    (X V A : ℝ → ℝ → E) (r M L : ℝ) (hr : 0<r) (hM : 0≤M) (hL : 0≤L)
++    (hbound : ∀ x ∈ ball p r, ‖C x‖ ≤ M)
++    (hLip : ∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x-C y‖ ≤ L*‖x-y‖)
++    (hsmall : 8*L*r^2+16*M*r < 1/2) (δ T B : ℝ) (hδ : 0<δ) (hT : 0≤T) (hB : 1≤B)
++    (herr : ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
++      ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ T*ε^7)
++    (hsize : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖X ε t‖≤B*|ε| ∧ ‖V ε t‖≤B*|ε|)
++    (dX : ∀ ε t : ℝ, HasDerivAt (X ε) (V ε t) t)
++    (dV : ∀ ε t : ℝ, HasDerivAt (V ε) (A ε t) t)
++    (endpoints : ∀ ε : ℝ, X ε (-1) = -(ε • z) ∧ X ε 1 = ε • z) :
++    ∃ δ' S : ℝ, 0<δ' ∧ 0≤S ∧ ∀ ε : ℝ, 0≤ε → ε<δ' → ∀ γ v : ℝ → E,
++      IsShortGeodesic C q p r (p-ε • z) (p+ε • z) γ v →
++      ‖γ (1/2)-(p+X ε 0)‖ ≤ S*ε^7 := by
++  have hBpos : 0< B := by linarith only [hB]
++  refine ⟨min δ (min 1 (r/(2*B))),8*T,by positivity,by positivity,?_⟩
++  intro ε hε hεsmall γ v hγ
++  obtain ⟨hεδ,hmin⟩ := lt_min_iff.mp hεsmall
++  obtain ⟨hε1,hεB⟩ := lt_min_iff.mp hmin
++  have hεabs : |ε|≤1 := by simpa only [abs_of_nonneg hε] using hε1.le
++  have hBr : 2*(B*ε)< r := by linarith only [(lt_div_iff₀ (by positivity : 0<2*B)).mp hεB]
++  let τ := fun t : ℝ ↦ 2*t-1
++  let y := fun t ↦ p+X ε (τ t)
++  let w := fun t ↦ (2:ℝ) • V ε (τ t)
++  let b := fun t ↦ (4:ℝ) • A ε (τ t)
++  let Cs := fun x ↦ q • C x
++  have hτ (t : ℝ) : HasDerivAt τ 2 t := by
++    simpa [τ] using (((hasDerivAt_id t).const_mul (2:ℝ)).sub_const (1:ℝ))
++  have hτmem (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : τ t ∈ Icc (-1:ℝ) 1 :=
++    ⟨by dsimp [τ]; linarith [ht.1], by dsimp [τ]; linarith [ht.2]⟩
++  have hy (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt y (w t) t := by
++    simpa only [y,w,Function.comp_def] using
++      (((dX ε (τ t)).scomp t (hτ t)).const_add p)
++  have hw (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt w (b t) t := by
++    simpa only [w,b,Function.comp_def,smul_smul,show (2:ℝ)*2=4 by norm_num] using
++      (((dV ε (τ t)).scomp t (hτ t)).fun_const_smul (2:ℝ))
++  have hS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
++      ‖X ε (τ t)‖≤ B*ε ∧ ‖V ε (τ t)‖≤ B*ε := by
++    simpa only [abs_of_nonneg hε] using hsize ε (τ t) hεabs (hτmem t ht)
++  have hyS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : y t ∈ ball p r := by
++    rw [mem_ball,dist_eq_norm]
++    simpa only [y,add_sub_cancel_left] using (hS t ht).1.trans_lt
++      (show B*ε< r by nlinarith [mul_nonneg hBpos.le hε])
++  have hwS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : ‖w t‖≤ r := by
++    simp only [w,norm_smul,Real.norm_ofNat]
++    linarith [(hS t ht).2]
++  have hcM (x : E) (hx : x ∈ ball p r) : ‖Cs x‖≤ M := by
++    simpa only [Cs,norm_smul,Real.norm_eq_abs,hq,one_mul] using hbound x hx
++  have hcL (x : E) (hx : x ∈ ball p r) (y : E) (hy : y ∈ ball p r) :
++      ‖Cs x-Cs y‖ ≤ L*‖x-y‖ := by
++    simpa only [Cs,← smul_sub,norm_smul,Real.norm_eq_abs,hq,one_mul] using hLip x hx y hy
++  have hend := endpoints ε
++  have hy0 : γ 0 = y 0 := by
++    change γ 0 = p + X ε (τ 0)
++    rw [show τ 0 = -1 by norm_num [τ], hend.1]
++    change γ 0 = p + -(ε • z)
++    simpa only [sub_eq_add_neg] using hγ.2.1
++  have hy1 : γ 1 = y 1 := by
++    rw [show y 1=p+X ε (τ 1) from rfl,show τ 1=1 by norm_num [τ],hend.2]
++    exact hγ.2.2.1
++  have hres (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
++      ‖b t+K (Cs (y t)) (w t) (w t)‖ ≤ (4*T)*ε^7 := by
++    have he : b t+K (Cs (y t)) (w t) (w t) =
++        (4:ℝ) • (A ε (τ t)+q •
++          K (C (y t)) (V ε (τ t)) (V ε (τ t))) := by
++      exact scale_comparison_force q (A ε (τ t)) (V ε (τ t)) (C (y t))
++    rw [he,norm_smul,Real.norm_ofNat]
++    rw [mul_assoc]
++    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ)≤4)
++    dsimp only [y]
++    exact herr ε (τ t) hε hεδ (hτmem t ht)
++  have hc := geodesic_polynomial_comparison Cs (ball p r) M L r ((4*T)*ε^7)
++    hM hL hr.le hcM hcL (by linarith only [hsmall]) γ v y w b hγ.1.1
++    (by simpa only [Cs,K_smul_coeff,neg_smul] using hγ.1.2) hy hw hy0 hy1
++    (fun t ht ↦ (hγ.2.2.2 t ht).1) hyS (fun t ht ↦ (hγ.2.2.2 t ht).2.le) hwS hres
++    (1/2) (by norm_num)
++  have hmid : τ (1/2)=0 := by norm_num [τ]
++  have hR : 0≤4*T*ε^7 := by positivity
++  have hmidBound := hc.1
++  rw [show y (1/2)=p+X ε 0 by simp only [y,hmid]] at hmidBound
++  exact hmidBound.trans (rescale_seventh_bound L M r T ε hsmall hR)
++
++set_option maxHeartbeats 2000000 in
++set_option maxRecDepth 16000 in
++set_option synthInstance.maxHeartbeats 180000 in
+ theorem sixth_geodesic_comparison {Ω : Set E} {C : E → Coeff} (hΩ : IsOpen Ω)
+     (hC : ContDiffOn ℝ ∞ C Ω) {p : E} (hp : p ∈ Ω) (z : E) {σ : ℚ} (hσ : σ=1 ∨ σ= -1)
+     (r M L : ℝ) (hr : 0< r) (hM : 0≤ M) (hL : 0≤ L)
+@@ -47,73 +132,10 @@
+   let f := Tree.realize (fieldDerivatives C p) z
+   obtain ⟨δ,T,hδ,hT,herr⟩ := actual_residual hΩ hC hp hσ z
+   obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  have hBpos : 0< B := by linarith only [hB]
+-  refine ⟨min δ (min 1 (r/(2*B))),8*T,by positivity,by positivity,?_⟩
+-  intro ε hε hεsmall γ v hγ
+-  obtain ⟨hεδ,hmin⟩ := lt_min_iff.mp hεsmall
+-  obtain ⟨hε1,hεB⟩ := lt_min_iff.mp hmin
+-  have hεabs : |ε|≤1 := by simpa only [abs_of_nonneg hε] using hε1.le
+-  have hBr : 2*(B*ε)< r := by linarith only [(lt_div_iff₀ (by positivity : 0<2*B)).mp hεB]
+-  let τ := fun t : ℝ ↦ 2*t-1
+-  let y := fun t ↦ p+displacement σ f ε (τ t)
+-  let w := fun t ↦ (2:ℝ) • velocity σ f ε (τ t)
+-  let b := fun t ↦ (4:ℝ) • acceleration σ f ε (τ t)
+-  let Cs := fun x ↦ (σ:ℝ) • C x
+-  have hτ (t : ℝ) : HasDerivAt τ 2 t := by
+-    simpa [τ] using (((hasDerivAt_id t).const_mul (2:ℝ)).sub_const (1:ℝ))
+-  have hτmem (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : τ t ∈ Icc (-1:ℝ) 1 :=
+-    ⟨by dsimp [τ]; linarith [ht.1], by dsimp [τ]; linarith [ht.2]⟩
+-  have hy (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt y (w t) t := by
+-    simpa only [y,w,Function.comp_def] using
+-      (((hasDerivAt_displacement σ f ε (τ t)).scomp t (hτ t)).const_add p)
+-  have hw (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt w (b t) t := by
+-    simpa only [w,b,Function.comp_def,smul_smul,show (2:ℝ)*2=4 by norm_num] using
+-      (((hasDerivAt_velocity hσ f ε (τ t)).scomp t (hτ t)).fun_const_smul (2:ℝ))
+-  have hS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+-      ‖displacement σ f ε (τ t)‖≤ B*ε ∧ ‖velocity σ f ε (τ t)‖≤ B*ε := by
+-    simpa only [abs_of_nonneg hε] using hsize ε (τ t) hεabs (hτmem t ht)
+-  have hyS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : y t ∈ ball p r := by
+-    rw [mem_ball,dist_eq_norm]
+-    simpa only [y,add_sub_cancel_left] using (hS t ht).1.trans_lt
+-      (show B*ε< r by nlinarith [mul_nonneg hBpos.le hε])
+-  have hwS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : ‖w t‖≤ r := by
+-    simp only [w,norm_smul,Real.norm_ofNat]
+-    linarith [(hS t ht).2]
+-  have habs : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
+-  have hcM (x : E) (hx : x ∈ ball p r) : ‖Cs x‖≤ M := by
+-    simpa only [Cs,norm_smul,Real.norm_eq_abs,habs,one_mul] using hbound x hx
+-  have hcL (x : E) (hx : x ∈ ball p r) (y : E) (hy : y ∈ ball p r) :
+-      ‖Cs x-Cs y‖ ≤ L*‖x-y‖ := by
+-    simpa only [Cs,← smul_sub,norm_smul,Real.norm_eq_abs,habs,one_mul] using hLip x hx y hy
+-  have hend := displacement_endpoints hσ f ε
+-  have hy0 : γ 0 = y 0 := by
+-    change γ 0 = p + displacement σ f ε (τ 0)
+-    rw [show τ 0 = -1 by norm_num [τ], hend.1]
+-    change γ 0 = p + -(ε • z)
+-    simpa only [sub_eq_add_neg] using hγ.2.1
+-  have hy1 : γ 1 = y 1 := by
+-    rw [show y 1=p+displacement σ f ε (τ 1) from rfl,show τ 1=1 by norm_num [τ],hend.2]
+-    exact hγ.2.2.1
+-  have hres (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+-      ‖b t+K (Cs (y t)) (w t) (w t)‖ ≤ (4*T)*ε^7 := by
+-    have he : b t+K (Cs (y t)) (w t) (w t) =
+-        (4:ℝ) • (acceleration σ f ε (τ t)+(σ:ℝ) •
+-          K (C (y t)) (velocity σ f ε (τ t)) (velocity σ f ε (τ t))) := by
+-      exact scale_comparison_force (σ : ℝ) (acceleration σ f ε (τ t)) (velocity σ f ε (τ t)) (C (y t))
+-    rw [he,norm_smul,Real.norm_ofNat]
+-    rw [mul_assoc]
+-    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ)≤4)
+-    dsimp only [y,f]
+-    exact herr ε (τ t) hε hεδ (hτmem t ht)
+-  have hc := geodesic_polynomial_comparison Cs (ball p r) M L r ((4*T)*ε^7)
+-    hM hL hr.le hcM hcL (by linarith only [hsmall]) γ v y w b hγ.1.1
+-    (by simpa only [Cs,K_smul_coeff,neg_smul] using hγ.1.2) hy hw hy0 hy1
+-    (fun t ht ↦ (hγ.2.2.2 t ht).1) hyS (fun t ht ↦ (hγ.2.2.2 t ht).2.le) hwS hres
+-    (1/2) (by norm_num)
+-  have hmid : τ (1/2)=0 := by norm_num [τ]
+-  have hR : 0≤4*T*ε^7 := by positivity
+-  have hmidBound := hc.1
+-  rw [show y (1/2)=p+displacement σ f ε 0 by simp only [y,hmid]] at hmidBound
+-  exact hmidBound.trans (rescale_seventh_bound L M r T ε hsmall hR)
++  have hq : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
++  exact sixth_comparison_for_paths C p z (σ:ℝ) hq
++    (displacement σ f) (velocity σ f) (acceleration σ f) r M L hr hM hL hbound hLip hsmall
++    δ T B hδ hT hB herr hsize (hasDerivAt_displacement σ f) (hasDerivAt_velocity hσ f)
++    (displacement_endpoints hσ f)
+ 
+ end EuclideanMidpointRigidity.Jet
+--- a/EuclideanMidpointRigidity/DifferenceLimit.lean
++++ b/EuclideanMidpointRigidity/DifferenceLimit.lean
+@@ -52,7 +52,7 @@
+     have he : (fun t ↦ lineDifference t f p)=ᶠ[𝓝 (0:ℝ)] (fun _ ↦ (0:ℝ)) := hzero
+     exact (he.iteratedDeriv_eq 3).trans (by simp)
+   have hKB : ContDiffAt ℝ 3 (differenceWeight*B) 0 := (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)).mul hB
+-  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)) hB,dA] at h0
++  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3)) hB,dA] at h0
+   have d₀ : iteratedDeriv 0 differenceWeight 0=3 := by norm_num [differenceWeight]
+   have d₁ := derivative_differenceWeight 0
+   have d₂ := derivative_differenceWeight 1
+--- a/EuclideanMidpointRigidity/ContinuedRulings.lean
++++ b/EuclideanMidpointRigidity/ContinuedRulings.lean
+@@ -57,7 +57,7 @@
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Cubic d) := FiniteDimensional.finiteDimensional_submodule (K := ℝ) (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (cubicSubspace d)
+-  exact FiniteDimensional.complete (𝕜 := ℝ) (E := Cubic d)
++  exact FiniteDimensional.complete (𝕜 := ℝ)
+ 
+ def continuedField (p : E) (s : ℝ) : Cubic d := companionSolution (n := 2*d+4)
+   (fun j ↦ (S.rulingPolynomial p).coeff j) (lineJet (fun t ↦ S.field (p+t • S.axialDirection p)) 0) s

@@ -70,6 +70,7 @@ jobs:
           (cd jones && git apply --check "../work/$PACK/catalog-finite-numerals.patch" && git apply "../work/$PACK/catalog-finite-numerals.patch" && git apply --check "../work/$PACK/catalog-scalar-followup.patch" && git apply "../work/$PACK/catalog-scalar-followup.patch")
           python "work/$PACK/repair_jet_derivatives.py" jones/EuclideanMidpointRigidity
           (cd jones && git apply --check "../work/$PACK/catalog-root-diagnostics.patch" && git apply "../work/$PACK/catalog-root-diagnostics.patch")
+          (cd jones && git apply --check "../work/$PACK/catalog-abstract-trajectory.patch" && git apply "../work/$PACK/catalog-abstract-trajectory.patch")
           python "work/$PACK/flatten.py" jones "work/$BRIDGE" JonesAdapter formal/CatalogAdapter.lean
           gzip -cd "work/$GRAPH/native-ranges.jsonl.gz" > native-ranges.jsonl
           echo "8aacabc7bf783e179d216768c179a599aa5a66ce8eff50217bec558b88bed51f  native-ranges.jsonl" | sha256sum -c -
@@ -79,7 +80,7 @@ jobs:
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/arxiv-2609.07551.lean results/arxiv-2609.07551.lean
           cp generated/source-reachability.json results/
-          echo "9ee34099ebb106cd0a57dacb98c20aa7f541d0b861a6e510205d587da4aa385e  formal/CatalogSolution.lean" | sha256sum -c -
+          echo "d9e1a10605d4cb0739713ec60be6aec48caf1e33eadf636eadd1cc26ca6e99a8  formal/CatalogSolution.lean" | sha256sum -c -
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)
@@ -109,7 +110,7 @@ jobs:
         run: |
           set -euo pipefail
           cd formal
-          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; python "../work/$GRAPH/catalog_protected_audit.py" CatalogSolution.lean ../results'
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; python "../work/$GRAPH/catalog_trajectory_audit.py" CatalogSolution.lean ../results'
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
