@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w112/VertexExtension.lean
       - research/math-fleet/workers/w112/VertexLink.lean
       - research/math-fleet/workers/w112/SparseParity.lean
+      - research/math-fleet/workers/w112/TwoMissingRidges.lean
 permissions:
   contents: read
 jobs:
@@ -75,7 +76,7 @@ jobs:
           stage("canonical","reductions/mo-364725.R1.lean","OMAReductions.R_mo_364725_R1","b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8")
           stage("canonical","reductions/mo-364725.R2.lean","OMAReductions.R_mo_364725_R2","f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258")
           stage("gluing","research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean","Gluing","f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a")
-          for m in ("VertexExtension","VertexLink","SparseParity"):
+          for m in ("VertexExtension","VertexLink","SparseParity","TwoMissingRidges"):
               stage("worker",f"research/math-fleet/workers/w112/{m}.lean",m)
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -128,17 +129,25 @@ jobs:
                   if matches[0][1] and not {v.strip() for v in matches[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}:return False
               return True
           def vertex():
-              if not run("canonical",["lake","build","OMAReductions.R_mo_364725_R1","OMAReductions.R_mo_364725_R2"]):return False
               if not compile_module("Gluing",False) or not compile_module("VertexExtension"):return False
               e=audit("VertexExtension",["W112.Vertex."+n for n in ("cone_complex","cone_acyclic","deletion_inter_cone","extend_from_deletion_and_link")])
               l=compile_module("VertexLink") and audit("VertexLink",["W112.Vertex."+n for n in ("deletion_complex","link_complex","deletion_union_cone_link","link_acyclic_of_deletion")])
               return e and l
+          def geometry():
+              if not run("canonical",["lake","build","OMAReductions.R_mo_364725_R1","OMAReductions.R_mo_364725_R2"]):
+                  return {"vertex":False,"two_missing_ridges":False}
+              def ridges():
+                  return compile_module("TwoMissingRidges") and audit("TwoMissingRidges",["W112.LocalCompletion.extend_of_local_two"])
+              with concurrent.futures.ThreadPoolExecutor() as pool:
+                  tasks={k:pool.submit(f) for k,f in (("vertex",vertex),("two_missing_ridges",ridges))}
+                  return {k:t.result() for k,t in tasks.items()}
           def parity():
               return compile_module("SparseParity") and audit("SparseParity",["W112.sparseParityUnitMinor"])
           Path(".lake/build/lib/lean").mkdir(exist_ok=True,parents=True)
           with concurrent.futures.ThreadPoolExecutor() as pool:
-              futures={k:pool.submit(f) for k,f in (("vertex",vertex),("parity",parity))}
-              result={k:f.result() for k,f in futures.items()}
+              geo=pool.submit(geometry)
+              sparse=pool.submit(parity)
+              result={**geo.result(),"parity":sparse.result()}
           (R/"results.json").write_text(json.dumps(result,indent=2)+"\n")
           sys.exit(0 if all(result.values()) else 1)
           PY
