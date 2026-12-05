@@ -51,3 +51,23 @@ A sharp Ramsey bound would need to show that in the deletion-critical rank-extre
 ## Formal scope
 
 LocalizedPuncturePools.lean reuses the finite sum-type graft construction and proves localized_bad_union, localized_pool_bound, and localized_full_deficit. The Hall injection and arbitrary-puncture corollaries are mathematical deductions from these theorems. The candidate needs its pinned Lean compilation and three-axiom audit before it can be described as kernel verified.
+
+## 4. Quantitative reserve-side avoidance
+
+The local budget also controls blockers in the retained reserve graph, not just the old graph G. Keep a feasible proposed pool J and a disjoint feasible reserve T as above, and let s=b-|J|-|T|>=0. Let A be any independent subset of G disjoint from EVERY proposed label P_j. Append s+1 independent new gadget vertices with neighborhood A to the reserve side of the complete join (no edges to reserve T, all edges to J). The triangle condition still holds. The resulting graph has order M(a)+1. Every independent set of rank greater than a lies on the reserve side of the gadget, since J is feasible. It must select at least one of the new vertices, since the original reserve T is feasible. Removing the at most s+1 selected new vertices leaves an independent set of size at least a-s in the actual original graph H[W union T], avoiding A. Therefore
+
+    alpha(H[W union T]-A) >= a-s.
+
+In particular for rank-extremal H and independent puncture Z, with T=Z-C and all proposed labels supported in C, we have the strengthened inequality
+
+    |J| + (a-alpha(H-(C union A))) <= |C|                  (2)
+
+for EVERY independent A in G disjoint from the union of the labels of a feasible J. When the local budget is saturated, every such A is exactly avoidable by a maximum independent set in H-C. Thus the union of any feasible local pool saturating C must intersect every independent set A in G that hits all maximum independent sets of H-C. This is an additional dual hitting restriction: Hall feasibility alone does not establish it.
+
+For a single full-local-deficit label P of deficit r=|C|, use r copies as the feasible J. Equation (2) then says that every independent A disjoint from P is avoidable at full rank in H-C. This forces P to intersect every independent blocker of H-C lying in G, not merely to meet the r puncture neighborhoods. The same statement for a union of labels works without assuming the union itself independent.
+
+For the exact finite formalization, reserve_side_avoidance proves the stronger witness with an original reserve subset B, an independent old set I avoiding A and the union of B's neighborhoods, and a+1<=|I|+|B|+m for m new twins whose number exceeds the remaining budget. Taking m=s+1 gives (2) by integer arithmetic. It uses localized_bad_union with the two sides interchanged.
+
+## Audit limitation
+
+The independent rank computations in localized-puncture-audit.js cover every labelled triangle-free graph through five vertices and pools of up to three labels, including repeated labels and arbitrary independent reserves. The separate targeted 8- and 13-vertex extremal circulant audit found no full-local-deficit labels supported on a nonempty proper subset of the tested independent punctures of size at least two (local support size one or two). Thus those larger targeted tests do not exercise the nontrivial distinct-label localized-full case. This absence is a finite observation only, not a theorem about larger extremal graphs.
