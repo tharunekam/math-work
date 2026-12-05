@@ -1,0 +1,144 @@
+name: W138 full batched kernel refutation
+on:
+  push:
+    branches: [verification/w138-e107-solver-20261205]
+    paths:
+      - '.github/workflows/w138-full-batch-kernel.yml'
+      - 'verification/w138-e107-solver/verify_parallel.py'
+      - 'verification/w138-e107-solver/shard_parallel.py'
+      - 'verification/w138-e107-solver/direct-parallel/*.lean'
+permissions:
+  contents: write
+jobs:
+  first-numeric-group:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Install fixed Lean kernel
+        run: |
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          test "$(git hash-object "$installer")" = ab8c346be2d665b2c77a6eba0dc2338c43413a9c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Compile the shared tables and the first 128 original learned rows
+        run: python3 verification/w138-e107-solver/verify_parallel.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w138-batch-shared
+          path: stage
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w138-batch-prepare-logs
+          path: numeric-receipts
+          if-no-files-found: ignore
+          overwrite: true
+      - name: Commit verified numerical receipt
+        run: |
+          cp stage/PREPARE.json verification/w138-e107-solver/direct-parallel/FIRST_NUMERIC_KERNEL.json
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add verification/w138-e107-solver/direct-parallel/FIRST_NUMERIC_KERNEL.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'W138: kernel-check the first 128 original learned rows and reusable numeric database'
+          git pull --rebase origin verification/w138-e107-solver-20261205
+          git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
+  remaining-groups:
+    needs: first-numeric-group
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        index: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Install fixed Lean kernel
+        run: |
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          test "$(git hash-object "$installer")" = ab8c346be2d665b2c77a6eba0dc2338c43413a9c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w138-batch-shared
+          path: stage
+      - name: Check the assigned disjoint original ranges
+        run: python3 verification/w138-e107-solver/verify_parallel.py part ${{ matrix.index }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w138-batch-part-${{ matrix.index }}
+          path: products
+          if-no-files-found: error
+          overwrite: true
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: failure()
+        with:
+          name: w138-batch-group-errors-${{ matrix.index }}
+          path: numeric-receipts
+          if-no-files-found: warn
+          overwrite: true
+  aggregate:
+    needs: remaining-groups
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w138-e107-solver/
+            /research/lefttosolve/oeis-a271648/checker/elan-init.sh
+      - name: Install fixed Lean kernel
+        run: |
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          test "$(git hash-object "$installer")" = ab8c346be2d665b2c77a6eba0dc2338c43413a9c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w138-batch-shared
+          path: stage
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w138-batch-part-*
+          merge-multiple: true
+          path: products
+      - name: Verify checksums and aggregate the full refutation
+        run: python3 verification/w138-e107-solver/verify_parallel.py aggregate
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w138-batch-numeric-refutation
+          path: |
+            stage/W138Numeric.olean
+            stage/W138Group*.olean
+            stage/W138Aggregated.olean
+            stage/W138Exact.lean
+            stage/MANIFEST.json
+            numeric-receipts
+          if-no-files-found: error
+          overwrite: true
+      - name: Commit verified numerical receipt
+        run: |
+          cp numeric-receipts/NUMERIC_KERNEL_RECEIPT.json verification/w138-e107-solver/direct-parallel/NUMERIC_KERNEL_RECEIPT.json
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add verification/w138-e107-solver/direct-parallel/NUMERIC_KERNEL_RECEIPT.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'W138: verify all 77 original RUP ranges and aggregate W93Proof.unsat with exact kernel receipts'
+          git pull --rebase origin verification/w138-e107-solver-20261205
+          git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
