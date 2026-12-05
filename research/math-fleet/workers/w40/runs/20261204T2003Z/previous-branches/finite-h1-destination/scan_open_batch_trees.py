@@ -22,7 +22,7 @@ q=[(int(r[0]),r[1]) for r in records if int(r[0])%M==shard]
 out={"shard":shard,"modulus":M,"start":iso(),"scope_ids":[n for n,_ in q],"queue_artifact":15915173602,"confirmed":{},"unknown":{},"matching":{},"declared_matching":[],"fetch_diagnostics":[]}
 for line in declared:
     v=line.split("\t")
-    if len(v)==2 and int(v[0])%M==shard and v[1].split("/")[-1].startswith(TARGET+"."):out["declared_matching"].append(line)
+    if len(v)==2 and int(v[0])%M==shard and v[1].split("/")[-1].startswith((TARGET+".","Erdos1191.erdos_1191.parts.i.")):out["declared_matching"].append(line)
 repo=pathlib.Path("objects");repo.mkdir();run(["git","-C",str(repo),"init","--bare","-q"]); run(["git","-C",str(repo),"config","gc.auto","0"])
 def cmd(args,timeout=65):
     env=dict(os.environ,GIT_NO_LAZY_FETCH="1",GIT_TERMINAL_PROMPT="0")
@@ -31,7 +31,7 @@ def cached(oid):
     return cmd(["cat-file","-e",oid+"^{commit}"]).returncode==0
 def url(repo):return "https://github.com/"+repo+".git"
 # Require a positive Git tree lookup on an exact reported commit, then search every descendant name.
-pattern=re.compile(b"(?:100644|100755|120000) ("+re.escape(TARGET.encode())+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
+pattern=re.compile(b"(?:100644|100755|120000) ("+b"(?:"+re.escape(TARGET.encode())+b"|"+re.escape(b"Erdos1191.erdos_1191.parts.i")+b")"+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
 tree_cache={}
 def family(oid):
     root=cmd(["rev-parse","--verify",oid+"^{commit}"])
@@ -51,7 +51,7 @@ def family(oid):
     return return_dict
 def fetch(repo,refs):
     if not refs:return
-    result=cmd(["-c","protocol.version=2","fetch","--quiet","--no-tags","--no-write-fetch-head","--depth=1","--filter=tree:2",url(repo),*refs],timeout=120)
+    result=cmd(["-c","protocol.version=2","fetch","--quiet","--no-tags","--no-write-fetch-head","--depth=1","--filter=blob:none",url(repo),*refs],timeout=210)
     if result.returncode:
         out["fetch_diagnostics"].append({"repo":repo,"attempted":len(refs),"reason":result.stderr.decode(errors="replace")[-350:]})
 def inspect(items,repo):
@@ -79,6 +79,7 @@ def refs():
         except Exception:pass
     return ret
 heads=refs()
+out["advertised_upstream_count"]=len(heads)
 inspect([(n,heads[n],"upstream pull ref") for n,_ in q if n in heads],UP)
 # Missing upstream synthetic refs are never treated as proof of absence. Verify the actual fork/commit.
 missing=[n for n,_ in q if str(n) not in out["confirmed"]]
@@ -98,6 +99,20 @@ fr=cmd(["ls-remote","--heads",url(FORK)],timeout=70)
 branches=[(x.split()[1][11:],x.split()[0]) for x in fr.stdout.decode().splitlines() if len(x.split())==2]
 out["fork_advertised_heads"]=len(branches);out["fork_query_exit"]=fr.returncode
 inspect([("fork:"+k,v,"fork branch ref") for idx,(k,v) in enumerate(sorted(branches)) if idx%M==shard],FORK)
+if shard==0:
+    try:
+        a=gh(UP,"actions/artifacts/15890939108/zip")
+        assert h(a)=="61d3256c61d97891aecbd85ac2bb312dcd0e05c8eb7310bff2dd8db164e06696"
+        with zipfile.ZipFile(io.BytesIO(a)) as z:
+            results=[]
+            for f in z.infolist():
+                if f.is_dir():continue
+                b=z.read(f)
+                if b"193655" in b or TARGET.encode() in b or "193655" in f.filename:
+                    if f.filename.endswith(".json") and len(b)<75000:
+                        j=json.loads(b); results.append({"entry":f.filename,"sha256":h(b),"data":j})
+            out["batch_verdict_193655"]={"artifact":15890939108,"archive_sha256":h(a),"matches":results}
+    except Exception as ex:out["batch_verdict_gap"]=str(ex)[:140]
 out["finish"]=iso();out["run"]=os.environ["GITHUB_RUN_ID"]
 data=(json.dumps(out,ensure_ascii=True,indent=2)+"\n").encode()
 pathlib.Path("full-batch-paths-"+str(shard)+".json").write_bytes(data)
