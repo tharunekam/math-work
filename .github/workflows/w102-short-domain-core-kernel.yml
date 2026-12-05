@@ -1,0 +1,117 @@
+name: W102 short-domain core Lean
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/short-domain-core/*.json']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LANE: research/lefttosolve/mo-460505/w102
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/kernel-requests/short-domain-core
+      - name: Identify the dedicated, immutable proof request
+        id: request
+        run: |
+          set -euo pipefail
+          mkdir -p stage receipts
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          lane = os.environ["LANE"]
+          prefix = lane + "/kernel-requests/short-domain-core/"
+          changed = subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","--diff-filter=A","-r","HEAD"], text=True).splitlines()
+          files = [p for p in changed if p.startswith(prefix) and p.endswith(".json")]
+          if len(files) != 1:
+              raise SystemExit("Exactly one new proof request must be added in the triggering commit.")
+          request = pathlib.Path(files[0])
+          data = json.loads(request.read_text())
+          commit, blob, digest = (data[k] for k in ("source_commit","git_blob","sha256"))
+          assert re.fullmatch("[0-9a-f]{40}",commit) and re.fullmatch("[0-9a-f]{40}",blob) and re.fullmatch("[0-9a-f]{64}",digest)
+          assert request.stem == commit and data["lean_release"] == "v4.33.1"
+          assert re.fullmatch(r"[A-Z][A-Za-z0-9_]*",data["module"])
+          assert len(data["declarations"]) > 0 and len(set(data["declarations"]))==len(data["declarations"])
+          assert all(re.fullmatch(r"(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-Za-z0-9_]*",s) for s in data["declarations"])
+          with open(os.environ["GITHUB_OUTPUT"],"a") as handle: print("pin="+commit,file=handle)
+          pathlib.Path("receipts/request.json").write_text(json.dumps(data,indent=2)+"\n")
+          PY
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.pin }}
+          path: frozen
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      - name: Verify the isolated module and declarations
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json,os,pathlib,re,subprocess
+          q=json.loads(pathlib.Path("receipts/request.json").read_text())
+          commit=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD"],text=True).strip()
+          assert commit==q["source_commit"]
+          mod=q["module"]
+          path=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/short-domain/"+mod+".lean"
+          blob=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD:"+path],text=True).strip()
+          data=(pathlib.Path("frozen")/path).read_bytes()
+          assert blob==q["git_blob"] and hashlib.sha256(data).hexdigest()==q["sha256"]
+          assert not re.search(r"\b(sorry|admit)\b|^\s*(?:private\s+)?axiom\s+",data.decode(),re.M)
+          pathlib.Path("stage",mod+".lean").write_bytes(data)
+          pathlib.Path("stage/Audit.lean").write_text("import "+mod+"\n"+"".join("#print axioms "+s+"\n" for s in q["declarations"]))
+          pathlib.Path("receipts/module").write_text(mod)
+          pathlib.Path("receipts/identity.txt").write_text("source_commit="+commit+"\ngit_blob="+blob+"\ntrigger="+os.environ["GITHUB_SHA"]+"\nrun="+os.environ["GITHUB_RUN_ID"]+"\n")
+          PY
+      - name: Check the pinned release, compile and audit
+        run: |
+          set -euo pipefail
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y elan zstd
+          fi
+          toolchain=leanprover/lean4:v4.33.1
+          elan toolchain install "$toolchain"
+          elan run "$toolchain" lean --version | tee receipts/toolchain.txt
+          elan run "$toolchain" lean --githash | tee -a receipts/toolchain.txt
+          test "$(tail -n1 receipts/toolchain.txt)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+          cd stage
+          export LEAN_PATH="$PWD"
+          module=$(cat ../receipts/module)
+          record() {
+            name=$1
+            shift
+            printf '%q ' "$@" >> ../receipts/commands.txt
+            printf '\n' >> ../receipts/commands.txt
+            if "$@" > "../receipts/$name.log" 2>&1; then rc=0; else rc=$?; fi
+            cat "../receipts/$name.log"
+            printf '%s %d\n' "$name" "$rc" | tee -a ../receipts/exit-status.txt
+            return "$rc"
+          }
+          record "$module" elan run "$toolchain" lean -j2 -R "$PWD" -o "$module.olean" "$module.lean"
+          record audit elan run "$toolchain" lean -j2 -R "$PWD" Audit.lean
+          sha256sum *.olean | tee ../receipts/olean-sha256.txt
+          python3 - <<'PY'
+          import json,pathlib,re
+          dr=pathlib.Path("../receipts")
+          names=json.loads((dr/"request.json").read_text())["declarations"]
+          rows=re.findall(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",(dr/"audit.log").read_text())
+          axs={n:[x.strip() for x in vs.split(",") if x.strip()] for n,vs in rows}
+          assert len(rows)==len(names) and set(axs)==set(names), rows
+          assert all(set(v)<={"Classical.choice","propext","Quot.sound"} for v in axs.values()),axs
+          (dr/"axioms.json").write_text(json.dumps(axs,indent=2)+"\n")
+          print(json.dumps(axs,sort_keys=True))
+          PY
+      - name: Retain the source and complete checking transcript
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w102-short-domain-core-${{ github.run_id }}
+          path: |
+            receipts/
+            stage/*.lean
+          retention-days: 90
