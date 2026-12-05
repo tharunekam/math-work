@@ -1,0 +1,47 @@
+{
+  "problem": "Erdos66.erdos_66",
+  "target": "e66-log2-v1",
+  "condition": "All rows n=64..4382 inclusive with free membership at and above 4382",
+  "reference": "search/intermediate/horizon-4382.json",
+  "reference_sha256": "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447",
+  "donor_points": 346,
+  "forced_four_seam_cores": 77520,
+  "six_deletion_presentations": 4520268720,
+  "distinct_six_deletion_sets": 3820565448,
+  "number_broken_seam_pairs": {
+    "4": 3665029320,
+    "5": 153055488,
+    "6": 2480640
+  },
+  "prior_source_of_insertion_bound": "receipts/horizon-4382-ten-edits.json",
+  "necessary_deletions": 7,
+  "necessary_insertions": 4,
+  "necessary_total_edits_below_4382": 11,
+  "minimum_distance": null,
+  "screen": {
+    "source": "search/screen_six_deletions.cc",
+    "sha256": "cecbdd33649f94457e1ae75ac6e8e73f422e498f99821d09762472c405777e0e",
+    "build": "c++ -O3 -pipe -Wall -Wextra -Werror -std=c++20 six_near.cc -o six_near",
+    "command": "six_near 0 77520 < 4382.in | gzip -2 > six-near-all.tsv.gz",
+    "stdout": "2,382 sorted six-coordinate candidate presentations, passed in full to the second program",
+    "stderr": "cores 77520 eligible maximal survivors 14609 options on rarest floor 68361 candidate pairs 9354894 surviving six presentations 2382\n",
+    "stderr_sha256": "ceaa926d42ff4b982581e2980f744118495f99567952643c7503f47b7bcc9086",
+    "pipeline_exit": 0
+  },
+  "exact": {
+    "source": "search/verify_seed_extensions.cc",
+    "sha256": "e4b30097000058d0f805d8ea5757bca67c6ddca9476e3ef380bf0a1240c816a3",
+    "build": "c++ -std=c++20 -O3 -pipe -Wall -Wextra -Werror -pedantic verify_seed_extensions.cc -o six_exact",
+    "command": "six_exact <(gzip -cd six-near-all.tsv.gz) six-all-survivors.tsv six-all-witnesses.tsv --patterns < 4382.in",
+    "stdout": "six-deletion presentations 2382, distinct sets 2036, rejected by maximal superset 506, maximal survivors 1530, maximum eligible insertions 177, Boolean search states 291738, feasible 0\n",
+    "stdout_sha256": "bc9bef0408c5b35f626aefdeb8e149a6e8a2ee21516d567d19697693dfbca542",
+    "survivors_sha256": "a6e67abb13026d5279ee1ede1dd2f2cdfea88d217d11dae59f90859737b7198b",
+    "feasible_output_bytes": 0,
+    "exit_status": 0
+  },
+  "independent_scoped_crosscheck": {
+    "previous_maximal_survivors": 767,
+    "previous_survivors_missing": 0
+  },
+  "root_open_goals": 1
+}

@@ -150,7 +150,8 @@ void verify(const Deletions &deleted) {
 
 int main(int argc, char **argv) {
     if (argc != 4 && argc != 5) return 2;
-    if (argc == 5) {
+    const bool patterns = argc == 5 && std::string(argv[4]) == "--patterns";
+    if (argc == 5 && !patterns) {
         if (std::string(argv[4]) != "--list") return 2;
         list_only = true;
     }
@@ -180,6 +181,28 @@ int main(int argc, char **argv) {
     }
     if (donor[H / 2] || donor_rows[H] != upper[H] + 8) return 2;
     std::string line, column;
+    if (patterns) {
+        std::set<Deletions> unique;
+        std::uint64_t total = 0;
+        while (std::getline(seeds,line)) {
+            std::istringstream input(line);
+            Deletions d(6);
+            for (int &x : d)
+                if (!(input >> x) || x<0 || x>=H || !donor[x]) return 2;
+            if (input >> column || !std::is_sorted(d.begin(),d.end()) ||
+                std::adjacent_find(d.begin(),d.end())!=d.end()) return 2;
+            ++total;
+            if (unique.insert(d).second) verify(d);
+        }
+        survivors.close();
+        witnesses.close();
+        if (!seeds.eof() || !survivors || !witnesses) return 2;
+        std::cout << "six-deletion presentations " << total << ", distinct sets " << cases
+                  << ", rejected by maximal superset " << root_prunes << ", maximal survivors "
+                  << cases-root_prunes << ", maximum eligible insertions " << max_free
+                  << ", Boolean search states " << nodes << ", feasible " << feasible << '\n';
+        return 0;
+    }
     if (!std::getline(seeds, line)) return 2;
     std::istringstream header(line);
     int seed_size = 0;
