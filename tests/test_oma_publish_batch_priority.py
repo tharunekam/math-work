@@ -426,6 +426,7 @@ build_open_paths() {{
                 return stack.enter_context(mock.patch.object(publisher, name, **kwargs))
             patch("fetch_context", return_value=(None, {"targets": {}}, upstream))
             patch("load_starter_batches", side_effect=lambda *args: args[-1].update({starter["branch"]: starter}))
+            patch("load_verified_fork")
             patch("sync_fork_main", return_value={})
             patch("own_open_paths", return_value=set())
             priority = patch("competing_batch_paths", return_value=set(LATIN_BATCH + OEIS_BATCH))
