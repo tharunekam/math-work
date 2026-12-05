@@ -1,8 +1,11 @@
-name: W68 replay of two merged Erdős 1 steps
+name: W68 replay of merged reduction steps
 on:
   push:
     branches: [research/w68-merged-erdos1-replay-178102-178103]
-    paths: [.github/workflows/w68-merged-erdos1-replay.yml]
+    paths:
+      - .github/workflows/w68-merged-erdos1-replay.yml
+      - .github/replays/w68-merged-steps.json
+      - tools/w68_replay_merged_steps.py
 permissions:
   contents: read
 jobs:
@@ -11,12 +14,30 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
-      UPSTREAM: 89f89bf523b696c0acb695a0682ac64e37689236
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
       MATHLIB_NO_CACHE_ON_UPDATE: '1'
     steps:
+      - name: Check out the replay manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: config
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/replays/w68-merged-steps.json
+            /tools/w68_replay_merged_steps.py
+      - name: Prepare the pinned step list and source paths
+        id: inputs
+        working-directory: config
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          cp .github/replays/w68-merged-steps.json "$GITHUB_WORKSPACE/results/replay-manifest.json"
+          python3 -I tools/w68_replay_merged_steps.py prepare .github/replays/w68-merged-steps.json "$RUNNER_TEMP/replay.tsv" "$GITHUB_OUTPUT"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -26,24 +47,14 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: ${{ env.UPSTREAM }}
+          ref: ${{ steps.inputs.outputs.canonical }}
           path: official
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /data/
-            /tools/
-            /proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4.lean
-            /proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.lean
-            /reductions/Erdos1.erdos_1.variants.least_N_9.R1.lean
-            /statements/Erdos1.erdos_1.variants.least_N_9.lean
+          sparse-checkout: ${{ steps.inputs.outputs.sparse }}
       - name: Verify and restore the toolchain
+        env:
+          UPSTREAM: ${{ steps.inputs.outputs.canonical }}
         working-directory: formal
         shell: bash
         run: |
@@ -96,6 +107,8 @@ jobs:
             cat "$stem.stderr" >&2
             return "$status"
           }
+          helper="$GITHUB_WORKSPACE/config/tools/w68_replay_merged_steps.py"
+          manifest="$out/replay-manifest.json"
           failed=0
           while read -r pr id original_head expected_blob expected_sha256 expected_prerequisite target; do
             dir="$out/$pr"
@@ -103,7 +116,6 @@ jobs:
             file="proofs/$id.lean"
             parent=${id%.*}
             prerequisite="reductions/$parent.lean"
-            module="OMAReductions.R_${parent//./_}"
             printf '%s\n' "$original_head" > "$dir/original-head.commit"
             printf '%s\n' "$target" > "$dir/registered-target.txt"
             git rev-parse "HEAD:$file" > "$dir/proof.git-blob"
@@ -120,23 +132,15 @@ jobs:
               failed=1
               continue
             fi
-            if ! jq -e --arg file "$file" --arg id "$id" --arg prereq "$prerequisite" \
-              --arg module "$module" --arg target "$target" \
-              '.file==$file and .problem==$id and .prerequisite==$prereq and .imports==$module
-               and .target==$target and .type=="step" and .kind=="known" and .polarity=="proof"
-               and .theorem=="OMA.solution" and .ok==true and .errors==[] and .verdict=="accepted"
-               and (.log | contains("OMA_AUDIT_"))' "$dir/verdict.json"; then
+            if ! record "$dir/audit" python3 -I "$helper" verify "$manifest" "$pr" "$dir/verdict.json"; then
               failed=1
             fi
-          done <<'PROOFS'
-          178102 Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4 c335e9d43398f2a02c57951a2622b2d391ca9fa1 11318fe1fd191034698ed49a5ce38f841b232c24 2cbd7785a910a31b1272e4b4efe0b79a6b816b390cba7ab417f86a419a0747a6 0b910120e2e1cfbadf0e851ca3e298d0b31721b3 OMA.R_Erdos1_erdos_1_variants_least_N_9_R1_H2_R1_H2_R1_H1_R1.H4
-          178103 Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2 a14fbe5d8be2f31db55feca53c0c8f396f983d20 12c80ea7844716560a0a8b50c023068af7ebcbf3 9148f096ee2792298529f306eff882199f4615018c525e5066df08e1223b4b76 f3300400ec87d0c44160bd0582f87e329f151a8a OMA.R_Erdos1_erdos_1_variants_least_N_9_R1_H2_R1_H1_R1_H4_R1_H1_R1.H2
-          PROOFS
+          done < "$RUNNER_TEMP/replay.tsv"
           exit "$failed"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: w68-merged-erdos1-replay-${{ github.run_id }}-${{ github.run_attempt }}
+          name: w68-merged-step-replay-${{ github.run_id }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
           retention-days: 30
