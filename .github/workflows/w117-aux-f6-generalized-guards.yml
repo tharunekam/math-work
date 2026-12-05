@@ -1,0 +1,95 @@
+name: Kernel-check stronger historical frontier 6 and rTTTTT guards
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: [.github/workflows/w117-aux-f6-generalized-guards.yml, 'research/math-fleet/audits/20261205-w117-frontier6/Frontier6Generalization.lean']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 790fe5b5b06dd87539fe97ab83aef00668909695
+          path: support
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205-w117-sparse-cases
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind source-certified guard reductions and verify ordinary Lean source
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          cd evidence/research/math-fleet/audits/20261205-w117-frontier6
+          echo "339a9d58e510f1fdce7683ccd794e0c7a55c7766ecea806967bafaebc0ef501d  Frontier6Generalization.lean" | sha256sum -c -
+          cp Frontier6Generalization.lean guards/generalized-original-guards.json "$GITHUB_WORKSPACE/receipts/"
+          python3 - <<'PYDATA'
+          import hashlib,json,pathlib
+          evidence=pathlib.Path("guards/generalized-original-guards.json"); src=json.loads(evidence.read_text())
+          projections=json.loads(pathlib.Path("projections.json").read_text())
+          assert src[0]["original"]==projections["parent"] and len(src[0]["reduced"])==18
+          assert src[1]["original"]==[185,212,215,222,238]+src[0]["original"] and len(src[1]["reduced"])==17
+          import os,sys
+          r=pathlib.Path(os.environ["GITHUB_WORKSPACE"])/"evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual"
+          sys.path.insert(0,str(r))
+          from residual_rup import read_inputs,replay
+          original,_,_=read_inputs(r/"inputs")
+          for entry in src:
+              for x,hints in entry["verified_missing"].items():
+                  replay(original,entry["reduced"]+[-int(x)],[[[],hints]])
+          print([(x["case"],len(x["reduced"]),len(x["verified_missing"])) for x in src])
+          PYDATA
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Prove both guard transfer theorems from the exact original geometric rows
+        run: |
+          set -euo pipefail
+          cp evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/{KernelBridge,ResidualCases}.lean formal/
+          cp support/research/math-fleet/audits/20261205-w117-sparse-cases/SparseCore.lean formal/
+          cp evidence/research/math-fleet/audits/20261205-w117-frontier6/Frontier6Generalization.lean formal/
+          cd formal
+          test "$(git hash-object SparseCore.lean)" = "94666ac0de86f0ab4f2d7792bf06d1576c9db661"
+          git -C ../evidence rev-parse HEAD > ../receipts/source-commit.txt
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../receipts/mathlib-base.txt
+          cp ../lean-version.txt ../receipts/
+          sha256sum {KernelBridge,ResidualCases,SparseCore,Frontier6Generalization}.lean > ../receipts/sources.sha256
+          for m in KernelBridge ResidualCases SparseCore Frontier6Generalization; do
+            echo "lake env lean -j1 -o $m.olean $m.lean" | tee -a ../receipts/commands.txt
+            /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/$m.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -j1 -o "$1.olean" "$1.lean"' bash "$m" 2>&1 | tee "../receipts/$m.log"
+          done
+          grep -F 'Green17Bridge.FrontierSix.Reduced.parent_guard_implies_original' ../receipts/Frontier6Generalization.log
+          grep -F 'Green17Bridge.FrontierSix.Reduced.child_guard_implies_original' ../receipts/Frontier6Generalization.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          sha256sum {KernelBridge,ResidualCases,SparseCore,Frontier6Generalization}.olean > ../receipts/oleans.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-frontier6-stronger-guards-kernel
+          path: receipts
