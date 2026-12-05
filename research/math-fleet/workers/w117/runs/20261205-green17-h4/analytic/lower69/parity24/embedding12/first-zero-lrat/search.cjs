@@ -13,6 +13,10 @@ function run(j,windows,dir,budget=85000){
  const proof={second:j,window:windows,sourceRows:input.rows.length,variables:input.variables,steps:out.steps.length,hints:out.hints,conflicts:out.conflicts,bytes:Buffer.byteLength(raw),SHA256:crypto.createHash('sha256').update(raw).digest('hex')};
  const name='FirstZero'+(windows?'W':'P')+'S'+j;
  fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(dir+'/'+name+'.cnf','p cnf '+input.variables+' '+input.rows.length+'\n'+input.rows.map(c=>c.join(' ')+' 0').join('\n')+'\n');fs.writeFileSync(dir+'/'+name+'.lrat',raw);fs.writeFileSync(dir+'/'+name+'.json',JSON.stringify(proof,null,2)+'\n');
+ const packed=out.steps.map(a=>'('+helpers.pack(a.c.map(x=>2*Math.abs(x)+(x<0?1:0)),12)+','+helpers.pack(a.h,20)+')'),parts=[],names=[];
+ for(let i=0;i<packed.length;i+=80){names.push('w'+i);parts.push('private def w'+i+' : Array (Nat × Nat) := #[\n  '+packed.slice(i,i+80).join(',\n  ')+'\n]')}
+ const ns='Green17FirstZero.'+name,lean='import FirstZeroRaw\nnamespace '+ns+'\nopen Std.Tactic.BVDecide.LRAT\nset_option maxRecDepth 1000000\nset_option maxHeartbeats 0\n'+parts.join('\n\n')+'\nprivate def tape : Array IntAction := expand #['+names.join(',')+']\ntheorem checked : (source '+j+' '+windows+').Unsat := by\n  exact check_sound tape _ (by decide +kernel)\n#print axioms checked\nend '+ns+'\n';
+ fs.writeFileSync(dir+'/'+name+'.lean',lean);
  console.log(JSON.stringify(proof));return proof}
 if(require.main===module)run(Number(process.argv[2]),process.argv[3]==='true',process.argv[4],Number(process.argv[5]||85000));
 module.exports={firstZeroFormula,rawLRAT,run};
