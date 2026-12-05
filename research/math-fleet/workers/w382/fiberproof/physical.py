@@ -44,8 +44,8 @@ def chain_proof(builddir,solver,checker,fixed):
         originals.append((("excluded",m),[-(i+1) for i in range(45) if m>>i&1]))
     cnf=builddir/"original.cnf";cnf.write_bytes(dimacs(tags,originals))
     proof=builddir/"positive.lrat"
-    r=subprocess.run([solver,"--plain","--lrat","--no-binary","-q",cnf,proof],capture_output=True,text=True)
-    assert r.returncode==20 and "s UNSATISFIABLE" in r.stdout
+    solved=subprocess.run([solver,"--plain","--lrat","--no-binary","-q",cnf,proof],capture_output=True,text=True)
+    assert solved.returncode==20 and "s UNSATISFIABLE" in solved.stdout
     v=subprocess.run([checker,cnf,proof],capture_output=True,text=True)
     assert v.returncode==0 and "VERIFIED" in v.stdout
     derivation,stats=convert(cnf,proof)
@@ -88,7 +88,7 @@ def chain_proof(builddir,solver,checker,fixed):
     info=dict(fixed=fixed,original_edges=len(pairs),used_edges=len(support),formula=sha256(cnf.read_bytes()).hexdigest(),
               raw_lrat_sha256=sha256(proof.read_bytes()).hexdigest(),resolution=stats,
               solver_command=[str(solver),"--plain","--lrat","--no-binary","-q",str(cnf),str(proof)],
-              solver_stdout=r.stdout,solver_exit=r.returncode,independent_checker=[str(checker),str(cnf),str(proof)],
+              solver_stdout=solved.stdout,solver_exit=solved.returncode,independent_checker=[str(checker),str(cnf),str(proof)],
               checker_stdout=v.stdout,checker_exit=v.returncode)
     return plan,info,name,ns
 
