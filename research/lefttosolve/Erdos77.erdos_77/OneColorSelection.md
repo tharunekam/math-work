@@ -34,3 +34,118 @@ Pruning any sampled H to an inclusion-minimal red transversal can only reduce bl
 ## Formalization boundary
 
 OneColorSelection draft proves the deterministic selected-pair hit property, exact opposite violation criterion, injection of selected variables into choosing indices, and disjoint index supports from opposite linearity. Product-measure argument, private fan and graph application remain written mathematics. No full convergence or value claim.
+
+## Executed finite validation
+
+Enumerate all mixed 4-cliques in the documented noncopy Paley17 replacement, deduplicate candidate rectangles, peel, and compute exact endpoint cost via exhaustive endpoint subsets and independent DPLL. In each orientation check opposite-color linearity and use uniform choices; whenever the product of choice counts is <=10000, enumerate every choice tuple and check (87) against the empirical exact ratio for each opposite-color rectangle. Compare (88) with exact optimum, fair independent paint and full-core matching. The deterministic selector assigns each opposite rectangle to its currently highest-load endpoint on each side and takes the better side. Floating comparisons use 1e-9 tolerance, not proof certificates.
+
+```json
+{
+  "counts": {
+    "cases": 1500,
+    "nonempty": 740,
+    "exactProbabilityOrientations": 2703,
+    "enumeratedSelections": 513227,
+    "strictImprovementOverFair": 517,
+    "strictImprovementOverUncapped": 439,
+    "strictImprovementOverCoreMatching": 364,
+    "exactBound": 1306
+  },
+  "examples": [
+    {
+      "es": [
+        9,
+        7,
+        1
+      ],
+      "ws": [
+        1,
+        10,
+        0
+      ],
+      "g": 1,
+      "fair": 4.3125,
+      "core": 3,
+      "raw": 2.625,
+      "charge": 1.8125,
+      "bound": 1
+    },
+    {
+      "es": [
+        5,
+        8,
+        9,
+        10
+      ],
+      "ws": [
+        9,
+        0,
+        1
+      ],
+      "g": 1,
+      "fair": 3.4375,
+      "core": 2,
+      "raw": 2,
+      "charge": 1,
+      "bound": 1
+    },
+    {
+      "es": [
+        8,
+        2,
+        9,
+        5
+      ],
+      "ws": [
+        4,
+        7,
+        2
+      ],
+      "g": 2,
+      "fair": 8.9375,
+      "core": 3,
+      "raw": 8.308641975308639,
+      "charge": 2.333333333333333,
+      "bound": 2
+    },
+    {
+      "es": [
+        6,
+        3
+      ],
+      "ws": [
+        1,
+        0,
+        6,
+        7
+      ],
+      "g": 1,
+      "fair": 5.375,
+      "core": 2,
+      "raw": 5.328125,
+      "charge": 1.65625,
+      "bound": 1
+    },
+    {
+      "es": [
+        7,
+        0,
+        8
+      ],
+      "ws": [
+        6,
+        5,
+        3
+      ],
+      "g": 2,
+      "fair": 6.625,
+      "core": 3,
+      "raw": 7.48046875,
+      "charge": 2,
+      "bound": 2
+    }
+  ]
+}
+```
+
+Strict improvement over uncapped count does not by itself guarantee improvement over core matching. Use the minimum of all valid upper bounds. These are finite Paley17 residual instances, not separated-scale evidence.
