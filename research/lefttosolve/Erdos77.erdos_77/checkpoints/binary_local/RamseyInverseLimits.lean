@@ -12,7 +12,7 @@ noncomputable def inverseLog (N : ℕ) : ℝ :=Real.log (N:ℝ)/(guaranteed N:�
 noncomputable def homogeneousRate (N : ℕ) : ℝ :=(guaranteed N:ℝ)/Real.log (N:ℝ)
 
 theorem forward_sandwich {N : ℕ} (positive : 0<guaranteed N) :
-    normalizedLog (guaranteed N)≤inverseLog N ∧
+    normalizedLog (guaranteed N)≤ inverseLog N ∧
     inverseLog N≤normalizedLog (guaranteed N+1)+Real.log 4/(guaranteed N:ℝ) :=by
   let h:=guaranteed N
   have hp : (0:ℝ)<h:=by exact_mod_cast positive
@@ -35,7 +35,7 @@ theorem forward_sandwich {N : ℕ} (positive : 0<guaranteed N) :
 theorem backward_sandwich {k : ℕ} (kp : 0<k) (big : 2≤SimpleGraph.diagonalRamsey k)
     (pp : 0<guaranteed (SimpleGraph.diagonalRamsey k-1)) :
     inverseLog (SimpleGraph.diagonalRamsey k)≤normalizedLog k ∧
-    normalizedLog k≤inverseLog (SimpleGraph.diagonalRamsey k-1)+
+    normalizedLog k≤ inverseLog (SimpleGraph.diagonalRamsey k-1)+
       Real.log 2/(guaranteed (SimpleGraph.diagonalRamsey k-1):ℝ) :=by
   let r:=SimpleGraph.diagonalRamsey k
   let p:=guaranteed (r-1)
@@ -51,7 +51,8 @@ theorem backward_sandwich {k : ℕ} (kp : 0<k) (big : 2≤SimpleGraph.diagonalRa
   have positive : (0:ℝ)<(r-1:ℕ):=by exact_mod_cast (show 0<r-1 by omega)
   have logpos : 0≤Real.log (r:ℝ):=Real.log_nonneg (by exact_mod_cast (show 1≤r by omega))
   constructor
-  · exact div_le_div_of_nonneg_left logpos kl (by exact_mod_cast htop)
+  · have hk : (k:ℝ)≤(guaranteed r:ℝ):=by exact_mod_cast htop
+    exact div_le_div_of_nonneg_left logpos kl hk
   · have logupper : Real.log (r:ℝ)≤Real.log ((r-1:ℕ):ℝ)+Real.log 2 :=by
       have h:=Real.log_le_log (by exact_mod_cast (show 0<r by omega): (0:ℝ)<r)
         (show (r:ℝ)≤((r-1:ℕ):ℝ)*2 by exact_mod_cast (show r≤(r-1)*2 by omega))
@@ -111,14 +112,16 @@ theorem ramsey_limit_iff_extremal_clique_rate {L : ℝ} (large : 1<L) :
     have logs : Tendsto normalizedLog atTop (𝓝 (Real.log L)):=by
       simpa only [Real.log_exp] using h.log lp.ne'
     have inv:=((log_limit_iff_inverse_log _).mp logs).inv₀ lg.ne'
-    simpa only [inverseLog,homogeneousRate,inv_div,one_div] using inv
+    change Tendsto (fun N : ℕ=>(guaranteed N:ℝ)/Real.log (N:ℝ)) atTop (𝓝 (1/Real.log L))
+    simpa only [inverseLog,inv_div,one_div] using inv
   · intro h
     have inv:=h.inv₀ (by simpa only [one_div] using inv_ne_zero lg.ne')
     have logs : Tendsto inverseLog atTop (𝓝 (Real.log L)):=by
-      simpa only [inverseLog,homogeneousRate,inv_div,one_div,inv_inv] using inv
+      change Tendsto (fun N : ℕ=>Real.log (N:ℝ)/(guaranteed N:ℝ)) atTop (𝓝 (Real.log L))
+      simpa only [homogeneousRate,inv_div,one_div,inv_inv] using inv
     have actual:=(log_limit_iff_inverse_log _).mpr logs
     rw [formula]
-    simpa only [Real.exp_log lp] using actual.exp
+    simpa only [Function.comp_def,Real.exp_log lp] using Real.continuous_exp.continuousAt.tendsto.comp actual
 
 noncomputable def inverseRoot (N : ℕ) : ℝ :=(N:ℝ)^(1/(guaranteed N:ℝ))
 
@@ -131,7 +134,7 @@ theorem inverseRoot_eq_exp (N : ℕ) : inverseRoot N=Real.exp (inverseLog N) :=b
   · rw [inverseRoot,Real.rpow_def_of_pos (by exact_mod_cast hn : (0:ℝ)<N),inverseLog,
       one_div,div_eq_mul_inv]
 
-theorem inverseRoot_at_least_one (N : ℕ) : 1≤inverseRoot N :=by
+theorem inverseRoot_at_least_one (N : ℕ) : 1≤ inverseRoot N :=by
   rw [inverseRoot_eq_exp,←Real.exp_zero]
   apply Real.exp_le_exp.mpr
   rcases N.eq_zero_or_pos with rfl|hn
@@ -154,7 +157,8 @@ theorem ramsey_limit_iff_inverse_root (L : ℝ) :
     have orig : Tendsto normalizedLog atTop (𝓝 (Real.log L)):=by
       simpa only [Real.log_exp] using h.log pos.ne'
     rw [gf]
-    simpa only [Real.exp_log pos] using ((log_limit_iff_inverse_log _).mp orig).exp
+    simpa only [Function.comp_def,Real.exp_log pos] using
+      Real.continuous_exp.continuousAt.tendsto.comp ((log_limit_iff_inverse_log _).mp orig)
   · intro h
     have one : 1≤L:=ge_of_tendsto h (Filter.Eventually.of_forall inverseRoot_at_least_one)
     have pos : 0<L:=lt_of_lt_of_le zero_lt_one one
@@ -162,7 +166,8 @@ theorem ramsey_limit_iff_inverse_root (L : ℝ) :
     have orig : Tendsto inverseLog atTop (𝓝 (Real.log L)):=by
       simpa only [Real.log_exp] using h.log pos.ne'
     rw [rf]
-    simpa only [Real.exp_log pos] using ((log_limit_iff_inverse_log _).mpr orig).exp
+    simpa only [Function.comp_def,Real.exp_log pos] using
+      Real.continuous_exp.continuousAt.tendsto.comp ((log_limit_iff_inverse_log _).mpr orig)
 
 end Erdos77Inverse
 
