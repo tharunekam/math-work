@@ -1,0 +1,5 @@
+python geometric_cnf.py > cert/residual.cnf
+cadical -q --no-binary --lrat --plain --stabilizeonly --no-chrono cert/residual.cnf cert/verified-candidate.lrat.gz
+gzip -dc cert/verified-candidate.lrat.gz > cert/retry.lrat
+lrat-check cert/residual.cnf cert/retry.lrat
+python cert/replay.py cert/residual.cnf cert/retry.lrat cert/trimmed.lrat

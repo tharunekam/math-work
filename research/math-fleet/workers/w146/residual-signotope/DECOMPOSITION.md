@@ -1,0 +1,9 @@
+# Residual sixteen-label signotope case
+
+Target: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H4_R1.H3. The signed input is a coloring of strictly increasing triples on Fin 16 satisfying the four-label packet rule. The central triples 678, 679 and 789 have signs positive, negative and negative. At least one of the three consecutive turns on labels 0 through 4 is positive. The same holds on labels 11 through 15.
+
+The target asks for one of four specified witnesses: a positive five-chain, a negative six-chain, or a compatible pair of opposite chains of lengths (4,4) or (3,5) with common endpoints. Szekeres and Peters, *Computer solution to the 17-point Erdős–Szekeres problem* (2006), provides the abstract-signature theorem motivating this finite step. The canonical sibling H1 supplies a checked certificate on a different sign restriction. W93 supplies the checked packet and witness-exclusion encoding on the same sixteen labels.
+
+The geometric CNF assigns 560 variables to increasing triples and 480 variables to same-endpoint chain consequences. Apart from the three central unit clauses, the only input clauses specific to this case are two disjunctions of three positive literals, directly supplied by its two negated conjunctions. Under negation of the conclusion, the packet rule and four excluded outcomes justify all other clauses. A fresh SAT proof must derive the empty clause, then a Lean kernel proof must replay it and reconstruct the original H3.
+
+The candidate has 1,040 variables and 35,749 clauses, SHA-256 2e9fbb4ceb12df6139c863b134e60417b72b0eca09da56e75e991af6e93ce866. CaDiCaL reported UNSAT. The initial uncompressed LRAT was damaged during scratch-space exhaustion. A compressed rerun, independent replay, source-size optimizations, and the canonical Lean checker are separate milestones. Full theorem remains unverified.
