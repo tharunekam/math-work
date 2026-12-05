@@ -81,6 +81,10 @@ def main():
     for r in pilot:
         for y in r['examples'].values():
             reservoir(r,y);checks+=1
+    large=json.loads((ROOT/'twenty.json').read_text())
+    for row in large:
+        reservoir(dict(m=10,chart_field=row['chart_field']),row['best'])
+        assert sum(row['histogram'].values())==row['distinct_parents']*row['translations_per_parent']
     direct=[]
     for q in [5,7]:
         for l in (ROOT/f'direct-{q}.jsonl').read_text().splitlines():
@@ -90,7 +94,8 @@ def main():
                 assert distinct(xs) and 0<=min(xs)<=max(xs)<144
                 assert all((x-z['phases'][x//36])%V in {u[x//36]*d%V for d in D} for x in xs)
             direct.append((q,z['trial'],len(z['common']['marks']),len(z['independent']['marks'])))
-    print(json.dumps(dict(checked_reservoir_witness_pairs=checks,direct_witness_pairs=len(direct),
+    print(json.dumps(dict(checked_reservoir_witness_pairs=checks,
+                          checked_exact_400_site_witness_pairs=len(large),direct_witness_pairs=len(direct),
                           strict_direct_trials=sum(c<d for a,b,c,d in direct),
                           maximum_covered_by_each_common_class=replay_cover()),indent=2))
 
