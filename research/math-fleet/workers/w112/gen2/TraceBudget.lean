@@ -21,6 +21,7 @@ private theorem sum_min (W : Finset ι) (F : ι→Finset α) (k : ℕ)
     (bounds : ∀ v∈W,k≤(F v).card) : k*W.card≤ ∑ v∈W,(F v).card := by
   simpa [Nat.nsmul_eq_mul,Nat.mul_comm] using Finset.sum_le_sum bounds
 
+omit [DecidableEq ι] [DecidableEq α] in
 /-- A constant exterior label at the three-density boundary has exactly
 three traces. No two-exterior pair remains and no eligible internal trace
 can occur in that label. -/
