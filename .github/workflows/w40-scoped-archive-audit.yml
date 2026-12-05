@@ -31,6 +31,14 @@ jobs:
             bytes: '402827'
             expected_artifact: ''
             expected_digest: ''
+          - candidate: peer-prefix-global
+            run: '47468739992'
+            job: '145520272503'
+            head: 93a8362b9f9545000e62a73930394782336f342a
+            sha: ef9eb64701b7b7abf77dfc6f42f44285d6cb18875d300fe93569301e983c6655
+            bytes: '388889'
+            expected_artifact: ''
+            expected_digest: ''
     env:
       PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2
       CANDIDATE: ${{ matrix.candidate }}
@@ -49,6 +57,7 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/verify_scoped_artifact.py
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/audit_scoped_result.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/scoped_trajectory.py
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native-lake/complete/stage-provenance.json
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/${{ matrix.candidate }}/official-request.json
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/${{ matrix.candidate }}/*.lean.xz
@@ -106,6 +115,7 @@ jobs:
               subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{a['id']}/zip"],stdout=target,check=True)
           subprocess.run(['python3',str(packet/'hosted/verify_scoped_artifact.py'),str(candidate),'source.zip','source-artifact.json',str(out),str(run),str(job),head],check=True)
           subprocess.run(['python3',str(packet/'hosted/audit_scoped_result.py'),str(out),str(out/'timeline-and-source.json')],check=True)
+          subprocess.run(['python3',str(packet/'hosted/scoped_trajectory.py'),str(out)],check=True)
           actual = json.loads((out/'timeline-and-source.json').read_bytes())
           assert actual['source_sha256'] == env['SOURCE_SHA'] and actual['source_bytes'] == int(env['SOURCE_BYTES'])
           for name in ('github-artifact.json','timeline-and-source.json','kernel-oom-events.json','systemd-final.json','batch-result.json','verdict.json'):
