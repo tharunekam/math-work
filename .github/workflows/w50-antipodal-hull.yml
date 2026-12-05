@@ -12,7 +12,7 @@ concurrency:
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -59,7 +59,9 @@ jobs:
           status=("${PIPESTATUS[@]}")
           set -e
           echo "Lean exit ${status[0]}"
-          test "${status[0]}" = 0 && test "${status[1]}" = 0
+          if (( status[0] != 0 || status[1] != 0 )); then exit 1; fi
+          test -s "$name.olean"
+          test "$(grep -c '^.Erdos132.*depends on axioms:' "$name.log")" = 2
           python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log"
           echo "::endgroup::"
           done
