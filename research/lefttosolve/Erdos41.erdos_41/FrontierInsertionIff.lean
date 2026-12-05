@@ -56,8 +56,9 @@ private theorem two (u : List Nat) (h : u.length=2) : ∃a b, u=[a,b] :=
 private theorem three (u : List Nat) (h : u.length=3) : ∃a b c, u=[a,b,c] :=
   ⟨_,_,_,List.eq_getElem_of_length_eq_three u h⟩
 
-private theorem separated (row : List Nat) (x : Nat) (above : ∀ a∈row, a<x)
-    (h₁ : (blocked row).testBit x=false) (h₂ : (FrontierExactBitset.twiceMask row).testBit (2*x)=false) :
+private theorem separated (row : List Nat) (x : Nat)
+    (h₁ : (blocked row).testBit x=false) (h₂ : (FrontierExactBitset.twiceMask row).testBit (2*x)=false)
+    (h₃ : (old3 row).testBit (3*x)=false) :
     CollisionFreeInsertion.Separated (fun a => a∈row) x := by
   intro k u v hk hl hv hu hvv eq
   obtain ⟨c,d,e,rfl⟩ := three v hv
@@ -79,11 +80,61 @@ private theorem separated (row : List Nat) (x : Nat) (above : ∀ a∈row, a<x)
   have k3 : k=3 := by omega
   have un : u=[] := List.length_eq_zero_iff.mp (by omega)
   subst k u
-  have ac := above c hc
-  have ad := above d hd
-  have ae := above e he
-  simp only [List.sum_cons,List.sum_nil,Nat.add_zero] at eq
-  omega
+  have hit := triple_hit row hc hd he
+  have equal : 3*x=c+d+e := by
+    simp only [List.sum_cons,List.sum_nil,Nat.add_zero] at eq
+    omega
+  rw [← equal,h₃] at hit
+  contradiction
+
+/-- A new value is forbidden if three copies already give an old triple sum. -/
+theorem three_excludes {P : Nat → Prop} (hp : PrefixTransplant.B3 P)
+    (row : List Nat) (sub : PrefixTransplant.Supported P row) (x : Nat)
+    (fresh : x∉row) (hit : (old3 row).testBit (3*x)=true) : ¬P x := by
+  intro existsX
+  obtain ⟨a,ha,b,hb,c,hc,e⟩ := old3_witness row (3*x) hit
+  have lhs : PrefixTransplant.Supported P [x,x,x] := by
+    intro y hy
+    simp only [List.mem_cons,List.not_mem_nil,or_false,or_self] at hy
+    exact hy ▸ existsX
+  have rhs : PrefixTransplant.Supported P [a,b,c] := by
+    intro y hy
+    rcases List.mem_cons.mp hy with rfl|hy
+    · exact sub _ ha
+    rcases List.mem_cons.mp hy with rfl|hy
+    · exact sub _ hb
+    simpa only [List.mem_singleton.mp hy] using sub _ hc
+  have perm := hp [x,x,x] [a,b,c] lhs rhs rfl rfl (by
+    simp only [List.sum_cons,List.sum_nil,Nat.add_zero]
+    omega)
+  have contains := perm.mem_iff.mp (show x∈[x,x,x] by simp)
+  simp only [List.mem_cons,List.not_mem_nil,or_false] at contains
+  rcases contains with rfl|rfl|rfl <;> exact fresh (by assumption)
+
+/-- For a nonempty old B₃ row, a fresh value can be inserted at any position
+exactly when the one-, two-, and three-copy collision bits are all clear. -/
+theorem insert_any_iff (row : List Nat) (x s : Nat) (hs : s∈row)
+    (hp : PrefixTransplant.B3 (fun a => a∈row)) (fresh : x∉row) :
+    PrefixTransplant.B3 (fun a => a∈x::row) ↔
+      (blocked row).testBit x=false ∧ (FrontierExactBitset.twiceMask row).testBit (2*x)=false ∧
+        (old3 row).testBit (3*x)=false := by
+  constructor
+  · intro h
+    have old : PrefixTransplant.Supported (fun a => a∈x::row) row :=
+      fun a ha => List.mem_cons_of_mem _ ha
+    have hnew : x∈x::row := by simp
+    refine ⟨?_,?_,?_⟩
+    · cases hb : (blocked row).testBit x with
+      | false => rfl
+      | true => exact False.elim (blocked_excludes h row old x fresh hb hnew)
+    · cases hb : (FrontierExactBitset.twiceMask row).testBit (2*x) with
+      | false => rfl
+      | true => exact False.elim (FrontierExactBitset.twice_excludes h row old x fresh hb hnew)
+    · cases hb : (old3 row).testBit (3*x) with
+      | false => rfl
+      | true => exact False.elim (three_excludes h row old x fresh hb hnew)
+  · rintro ⟨h₁,h₂,h₃⟩
+    simpa only [List.mem_cons] using CollisionFreeInsertion.b3_insert hp hs (separated row x h₁ h₂ h₃)
 
 /-- For a nonempty old B₃ row, inserting a strictly greater element preserves
 B₃ exactly when both the single-copy and double-copy collision bits are clear. -/
@@ -91,21 +142,18 @@ theorem insert_iff (row : List Nat) (x s : Nat) (hs : s∈row)
     (hp : PrefixTransplant.B3 (fun a => a∈row)) (above : ∀ a∈row, a<x) :
     PrefixTransplant.B3 (fun a => a∈x::row) ↔
       (blocked row).testBit x=false ∧ (FrontierExactBitset.twiceMask row).testBit (2*x)=false := by
-  constructor
-  · intro h
-    have old : PrefixTransplant.Supported (fun a => a∈x::row) row :=
-      fun a ha => List.mem_cons_of_mem _ ha
-    have fresh : x∉row := fun hm => Nat.lt_irrefl _ (above x hm)
-    have hnew : x∈x::row := by simp
-    constructor
-    · cases hb : (blocked row).testBit x with
-      | false => rfl
-      | true => exact False.elim (blocked_excludes h row old x fresh hb hnew)
-    · cases hb : (FrontierExactBitset.twiceMask row).testBit (2*x) with
-      | false => rfl
-      | true => exact False.elim (FrontierExactBitset.twice_excludes h row old x fresh hb hnew)
-  · rintro ⟨h₁,h₂⟩
-    simpa only [List.mem_cons] using CollisionFreeInsertion.b3_insert hp hs (separated row x above h₁ h₂)
+  have fresh : x∉row := fun h => Nat.lt_irrefl _ (above x h)
+  have triple : (old3 row).testBit (3*x)=false := by
+    cases bit : (old3 row).testBit (3*x) with
+    | false => rfl
+    | true =>
+      obtain ⟨a,ha,b,hb,c,hc,e⟩ := old3_witness row (3*x) bit
+      have i := above a ha
+      have j := above b hb
+      have k := above c hc
+      omega
+  simpa [triple] using insert_any_iff row x s hs hp fresh
 
 end Erdos41.FrontierInsertionIff
 #print axioms Erdos41.FrontierInsertionIff.insert_iff
+#print axioms Erdos41.FrontierInsertionIff.insert_any_iff
