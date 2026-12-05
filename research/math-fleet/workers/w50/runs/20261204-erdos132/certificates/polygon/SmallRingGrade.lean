@@ -34,7 +34,7 @@ def fieldFor : ℕ → FieldData
 
 def grade (s : Stratum) : Bool :=
   let f := fieldFor s.n
-  (valid f && decide (f.order = 2*s.n)) && s.cases.all (verifies f s.n s.m s.phase)
+  (valid f && decide (f.order = 2*s.n)) && s.cases.toList.all (verifies f s.n s.m s.phase)
 
 /-- An exhaustive checked table discharges any particular allowed first
 collision. Only the stored finite-spectrum data are hypotheses here. -/

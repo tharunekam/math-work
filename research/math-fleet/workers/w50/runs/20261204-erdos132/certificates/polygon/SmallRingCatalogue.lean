@@ -48,7 +48,9 @@ theorem find_family {n m p : ℕ} (size : allowed n m) (phase : p ≤ 1) :
     refine ⟨n,List.mem_range.mpr (by omega),List.mem_flatMap.mpr ⟨m,?_,?_⟩⟩
     · simp [List.mem_filter,List.mem_range,size,show m<n+1 by omega]
     · apply List.mem_map.mpr
-      exact ⟨p,by have : p=0 ∨ p=1 := by omega; simpa using this,rfl⟩
+      refine ⟨p,?_,rfl⟩
+      have two : p=0 ∨ p=1 := by omega
+      simpa using two
   rw [←family_inventory] at mem
   obtain ⟨s,hs,hk⟩ := List.mem_map.mp mem
   have eq : s.n=n ∧ s.m=m ∧ s.phase=p := by simpa [familyKey] using hk

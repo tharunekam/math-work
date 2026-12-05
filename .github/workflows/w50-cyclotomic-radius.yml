@@ -5,6 +5,10 @@ on:
     paths:
       - .github/workflows/w50-cyclotomic-radius.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/CyclotomicRadiusWitness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/grade_small_polygon_table.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_small_polygon_checks.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_polygon_row_witnesses.mjs
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingCertified.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PolygonPolynomial.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/PolygonFieldTable.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/polygon/SmallRingWitnessData.lean
@@ -22,6 +26,7 @@ concurrency:
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
+    timeout-minutes: 345
     runs-on: ubuntu-24.04-arm
     steps:
       - name: Read the exact research sources
@@ -103,7 +108,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/CyclotomicRadiusWitness finite/PolygonPolynomial certificates/polygon/PolygonFieldTable certificates/polygon/SmallRingWitnessData finite/PolygonResiduePairs certificates/polygon/SmallRingCatalogue certificates/polygon/SmallRingGrade certificates/polygon/SmallRingSample; do
+          for module in finite/CyclotomicRadiusWitness finite/PolygonPolynomial certificates/polygon/PolygonFieldTable certificates/polygon/SmallRingWitnessData finite/PolygonResiduePairs certificates/polygon/SmallRingCatalogue certificates/polygon/SmallRingGrade certificates/polygon/SmallRingCertified certificates/polygon/SmallRingSample; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
@@ -118,6 +123,14 @@ jobs:
             echo "::endgroup::"
           done
           exit "$failed"
+      - name: Kernel-check each stratum, then import the 70 proofs into one declaration
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          python "$packet/checks/grade_small_polygon_table.py" "$packet" "$GITHUB_WORKSPACE/results/strata"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
