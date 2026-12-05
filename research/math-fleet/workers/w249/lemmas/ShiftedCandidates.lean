@@ -13,8 +13,9 @@ theorem hcColumnFloor_le_vertex {p a : Cell} {xs : List Cell} (tr : HCBackTrace 
     subst z
     rfl
   | @step a b tail dir htail ih =>
-    rcases List.mem_cons.mp hz with rfl | hm
-    · have bound := (hcColumnFloor_cuts (HCBackTrace.step dir htail)).2.1 (a.2+1)
+    rcases List.mem_cons.mp hz with he | hm
+    · subst z
+      have bound := (hcColumnFloor_cuts (HCBackTrace.step dir htail)).2.1 (a.2+1)
           (Nat.lt_succ_self _)
       have mono := hcColumnFloor_mono p (a::tail) (show k ≤ a.2+1 by omega)
       omega
@@ -36,9 +37,9 @@ theorem hcShiftedCandidate_safe {μ : YoungDiagram} {t : HCGrid} {p a old : Cell
   have tr := hcBackPath_trace _ _ _ _ _ _ hx
   obtain ⟨z,hz,east,north⟩ := hcEarlier_path_east hx hy order height
   have col := (tr.le_start z hz).2
-  have floor := hcColumnFloor_le_vertex tr hz (Nat.succ_le_of_lt east)
+  have floor := hcColumnFloor_le_vertex tr hz (k := old.2+1) (by omega)
   have safeCol : old.2+1 ≤ a.2 := by omega
-  exact ⟨μ.up_left_mem (by omega) safeCol ha,safeCol,by omega⟩
+  exact ⟨μ.up_left_mem (by omega) safeCol ha, safeCol, floor.trans (Nat.succ_le_succ north)⟩
 
 /-- Such a shifted candidate is guaranteed a successful real reverse trace
 to the next cell of the pivot column; all its vertices satisfy the floor. -/
