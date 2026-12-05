@@ -1,0 +1,53 @@
+name: W102 replay the 18-point and 23-point plane contradictions
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/translated-line-search/hosted-replay-18-and-23.json
+permissions:
+  contents: read
+concurrency:
+  group: w102-one-time-p1-18-23-replay
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      PIN: 50bd40f38e56608d9ab65dac3344eb304fb57bcc
+      P: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1
+      Q: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 50bd40f38e56608d9ab65dac3344eb304fb57bcc
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Check the independent source and scientific input
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          node --version
+          sha256sum "$P"/{independent-translated-plane.mjs,verify-intrinsic-four.mjs,intrinsic-four-point-exclusion.json} "$P"/translated-line-search/{input.json,conditional-point-implications.json} "$Q"/{nonvector,bose,pencil,symmetric,implication}-forbidden-sums.json
+      - name: Count every four-point extension of the 23-point fragment
+        run: node "$P/verify-intrinsic-four.mjs" "$P/intrinsic-four-point-exclusion.json"
+      - name: Exhaust every signed first sum for the 18-point fragment
+        run: |
+          set -euo pipefail
+          node "$P/independent-translated-plane.mjs" "$P/translated-line-search/input.json" "$P/translated-line-search/conditional-point-implications.json" "$RUNNER_TEMP/plane" 0 2187 "$Q"/{nonvector,bose,pencil,symmetric,implication}-forbidden-sums.json
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          import json, os
+          root = Path(os.environ["RUNNER_TEMP"]) / "plane"
+          data = [json.loads(p.read_bytes()) for p in root.glob("t-*.json")]
+          sums = sorted(x["t"] for x in data)
+          digest = sha256(json.dumps(sums, separators=(",", ":")).encode()).hexdigest()
+          assert digest == "14ea4dcb4cf213e09a7a3b8f97196eef3d73d2a02b56188ef6f12264c65e9739"
+          assert len(set(sums)) == len(data) == 143
+          assert all(x["excluded"] is True and x["candidate"] is None for x in data)
+          visited = sum(x["visited"] for x in data)
+          assert visited == 49047 and max(x["visited"] for x in data) == 3655
+          print(json.dumps({"base": os.environ["PIN"], "signed_root_domain": 2187, "roots_searched": len(data), "nodes": visited, "all_excluded": True, "ambient_completion_proved": False}))
+          PY
