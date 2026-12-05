@@ -68,7 +68,7 @@ function arithmetic() {
   }
   // Sum the worst residue occupancy across all ordinary periods affected by each prime-power layer.
   function terminal(B,k) {
-    let ps=primes(B).slice(1),T=ps.map(q=>cycle(q).length),L=T.reduce((a,b)=>lcmB(a,BigInt(b)),6n),M=L*BigInt(k===1?2:k===2?12:360),data=[];
+    let ps=primes(B).slice(1),T=ps.map(q=>cycle(q).length),L=T.reduce((a,b)=>lcmB(a,BigInt(b)),6n),M=L*BigInt(k===1?2:k===2?12:k===3?360:15120),data=[];
     let initial=M;
     for(let p of primes(Math.max(...T))) {
       let ell=BigInt(p);
@@ -286,7 +286,7 @@ function solver(M,includeBlockResponse) {
       peaks.push([q,pk])
     }
     peaks.sort((a,b)=>a[0]<b[0]?-1:1);
-    let budget=[0,...Array(k).fill(-1e9)],mins=k===1?[2309n]:k===2?[503n,2309n]:[157n,503n,2309n];
+    let budget=[0,...Array(k).fill(-1e9)],mins=k===1?[2309n]:k===2?[503n,2309n]:k===3?[157n,503n,2309n]:[127n,257n,751n,2309n];
     for(let [q,pk] of peaks) {
       for(let i=k-1;i>=0;i--) {
         if(q>=mins[i])budget[i+1]=Math.max(budget[i+1],budget[i]+pk)
@@ -413,7 +413,32 @@ function solver(M,includeBlockResponse) {
 }
 const math=arithmetic();
 // A cover requires the Cassini union bound to succeed after preserving every proper subset.
+function fourOrbits(math,prev) {
+  let upper=1440*840,maxJoint=2*4*6*8;
+  let ds=[];
+  for(let i=1;i<=maxJoint;i++)if(upper%i===0)ds.push(i);
+  const prevSet=new Set(prev.map(z=>z.join(',')));
+  let result=[];
+  function test(a) {
+    let total=a.reduce(math.lcm,1);
+    if(a.reduce((s,d)=>s+2*(total/d),0)<total)return false;
+    for(let j=0;j<4;j++) {
+      let r=a.filter((_,i)=>j!==i).map(x=>x/math.gcd(x,a[j])).sort((x,y)=>x-y);
+      if(!prevSet.has(r.join(',')))return false
+    }
+    return true
+  }
+  for(let i=0;i<ds.length;i++)for(let j=i;j<ds.length;j++)for(let k=j;k<ds.length;k++)for(let t=k;t<ds.length;t++) {
+    let a=[ds[i],ds[j],ds[k],ds[t]];
+    if(test(a))result.push(a)
+  }
+  return {
+    initial_multiplier:upper,largest_possible_joint:maxJoint,multiplier:result.flat().reduce(math.lcm,1),arrays:result
+  }
+}
+
 function orbitCatalog(k) {
+  if(k===4)return fourOrbits(math,orbitCatalog(3).arrays);
   let U=1;
   for(let j=1;j<=k;j++) {
     let v=1;
@@ -453,7 +478,7 @@ function orbitCatalog(k) {
 // Assemble the period proof, restoration fractions and factored short-period catalog.
 function meta(B,k) {
   const orb=orbitCatalog(k);
-  if(orb.multiplier!==(k===1?2:k===2?12:360))throw Error('multiplier');
+  if(orb.multiplier!==(k===1?2:k===2?12:k===3?360:15120))throw Error('multiplier');
   const t=math.terminal(B,k),qs=math.primes(B).slice(1),rem=new Set(qs),M=BigInt(t.M),rest=[];
   for(const [ell,pk,group] of t.data) {
     const g=group.filter(q=>rem.has(q));
@@ -467,7 +492,7 @@ function meta(B,k) {
     for(let p of g)rem.delete(p)
   }
   if([...rem].join()!==t.core.join())throw Error('bad core');
-  const minimum=k===1?[2309]:k===2?[503,2309]:[157,503,2309];
+  const minimum=k===1?[2309]:k===2?[503,2309]:k===3?[157,503,2309]:[127,257,751,2309];
   const short=factoring(math).catalog(Number(M),504,minimum[0]);
   return {
     bound:B,exceptions:k,minimum_prime_factors:minimum,orbit_restriction:orb,terminal:t,ordinary_restoration:rest,short_periods:short
@@ -487,7 +512,7 @@ function paritySteps(data,par,balanced) {
   return out
 }
 function main(B,k,balanced) {
-  if(!Number.isInteger(B)||B<3||B>2300||![1,2,3].includes(k))throw Error('Expected prime cutoff B in [3,2300] and 1,2 or 3 unknown primes.');
+  if(!Number.isInteger(B)||B<3||B>2300||![1,2,3,4].includes(k))throw Error('Expected prime cutoff B in [3,2300] and one to four exceptional primes.');
   let c=meta(B,k);
   if(balanced)c.weighted_block_response=true;
   return {
