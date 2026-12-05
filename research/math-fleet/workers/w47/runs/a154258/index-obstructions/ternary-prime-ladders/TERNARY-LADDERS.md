@@ -27,7 +27,7 @@ Put m=3^(k+1). Write U=F_m/2=∏C_i and V=L_m/4=∏D_i. They are coprime and odd
 ```
 5z≡−3 mod U',   5z≡1 mod V.
 ```
-It has period 2U'V=F_m L_m/(4·109). As L_m≤(7/3)F_m for m≥4, this period is less than F_m²/4. Therefore one can take z in [F_m²/2,3F_m²/4]. For every t with F_t²≤z we have t<m. In fact F_(m−1)≤2F_m/3, so z−F_t²≥F_m²/18>2. Odd Fibonacci values thus give an even composite residual. An even Fibonacci value requires 3|t. Its valuation i is at most k and the corresponding covering prime divides z−F_t². For these t≤m−3 the lower bound improves to (1/2−1/9)F_m². All covering primes are at most D_k<5F_(m/3)² and F_m≥17F_(m/3). Thus the divisor is proper. Fibonacci values beyond m have squares exceeding z. The construction proves the claim for all k≥2, with explicit examples and elementary direct divisibility checks supplied for k≤6. The first ladder alone also gives z=897 at k=1.
+It has period 2U'V=F_m L_m/(4·109). As L_m≤(7/3)F_m for m≥4, this period is less than F_m²/4. Therefore one can take z in [F_m²/2,3F_m²/4]. For every t with F_t²≤z we have t<m. In fact F_(m−1)≤2F_m/3, so z−F_t²≥F_m²/18>2. Odd Fibonacci values thus give an even composite residual. An even Fibonacci value requires 3|t. Its valuation i is at most k and the corresponding covering prime divides z−F_t². For these t≤m−3 the lower bound improves to (1/2−1/9)F_m². All covering primes are at most D_k<5F_(m/3)² and F_m≥17F_(m/3). Thus the divisor is proper. Fibonacci values beyond m have squares exceeding z. The construction proves the claim for all k≥2, with explicit examples and elementary direct divisibility checks supplied for k≤6. At k=1 the combined two-prime congruences also give z=897.
 
 ## Quantitative density within explicit progressions
 

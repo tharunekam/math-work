@@ -18,7 +18,9 @@ theorem Forbidden.row (c : Forbidden) (r t : Nat) :
     ∃ l : Layer, ∀ i, l.safe i ↔ c.avoids (r+6*i) t := by
   let : Fact c.p.Prime := ⟨c.prime⟩
   obtain ⟨l,hl⟩ := ordinary_phase_layer r ((c.residue : ZMod c.p)-(Nat.fib t : ZMod c.p)^2)
-  exact ⟨l,fun i => by simpa only [Forbidden.avoids,eq_sub_iff_add_eq] using hl i⟩
+  refine ⟨l,?_⟩
+  intro i
+  exact (hl i).trans (not_congr eq_sub_iff_add_eq)
 
 theorem Forbidden.column (c : Forbidden) (s r : Nat) :
     ∃ l : Layer, ∀ j, l.safe j ↔ c.avoids s (r+6*j) := by
@@ -26,7 +28,8 @@ theorem Forbidden.column (c : Forbidden) (s r : Nat) :
   obtain ⟨l,hl⟩ := square_phase_layer r ((c.residue : ZMod c.p)-(Nat.fib s : ZMod c.p))
   refine ⟨l,?_⟩
   intro j
-  simpa only [Forbidden.avoids,eq_sub_iff_add_eq,add_comm ((Nat.fib s : ZMod c.p))] using hl j
+  have hh := (hl j).trans (not_congr eq_sub_iff_add_eq)
+  simpa only [Forbidden.avoids,add_comm ((Nat.fib s : ZMod c.p))] using hh
 
 theorem gap_of_layers {α : Type*} (ps : List α) (ok : α → Nat → Prop)
     (one : ∀ p, ∃ l : Layer, ∀ i, l.safe i ↔ ok p i)
