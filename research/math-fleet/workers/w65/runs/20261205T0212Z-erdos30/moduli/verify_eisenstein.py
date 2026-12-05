@@ -65,6 +65,26 @@ def residue_profile(marks):
                 residue_counts=counts, required_doubles=rho(k))
 
 
+def check_neighboring_moduli(marks):
+    k = len(marks)
+    canonical = k * (k - 1) + 1
+    differences = {b - a for a, b in combinations(marks, 2)}
+    counts = [sum(a % 3 == j for a in marks) for j in range(3)]
+    u, v = counts[0] - counts[2], counts[1] - counts[2]
+    prior = None
+    total = 0
+    for modulus in range(3, 3 * canonical + 7, 6):
+        if modulus <= marks[-1] - marks[0]:
+            continue
+        z = sum(int(t in differences) + int(modulus - t in differences) - 1
+                for t in range(3, (modulus + 1) // 2, 3))
+        assert u * u - u * v + v * v == k - 1 + 3 * z + (modulus - canonical) // 2
+        assert prior is None or z == prior - 1
+        prior = z
+        total += 1
+    return total
+
+
 def singer_marks(p):
     """Take the projective line spanned by 1 and X in F_p[X]/(X³-X-c)."""
     modulus = p * p + p + 1
@@ -130,6 +150,7 @@ def crop(p):
 
 def main():
     small = 0
+    neighboring = 0
     for k in (2, 5):
         for marks in combinations(range(17), k):
             if marks[-1] - marks[0] >= k * (k - 1) + 1:
@@ -137,12 +158,13 @@ def main():
             if len({a - b for a, b in combinations(marks, 2)}) != k * (k - 1) // 2:
                 continue
             residue_profile(marks)
+            neighboring += check_neighboring_moduli(marks)
             small += 1
     samples = [11, 983, 1193, 1913, 23087, 104021]
     for k in samples:
         assert k % 3 == 2 and prime_factors(k) == [k]
     ex = [crop(k) for k in (11, 983, 1193)]
-    print(json.dumps(dict(sidon_rulers_verified=small,
+    print(json.dumps(dict(sidon_rulers_verified=small, neighboring_moduli=neighboring,
                           norm_distances={k: rho(k) for k in samples},
                           singer_crops=ex), indent=2))
 
