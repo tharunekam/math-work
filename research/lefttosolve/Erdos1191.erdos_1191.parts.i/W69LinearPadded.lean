@@ -49,7 +49,7 @@ private theorem embed {V T R b} {G : Grammar V T R b} (z : Fin b) {v w}
     (h : Generates G v w) : Generates (padded G z) (some v) w := by
   induction h with
   | terminal t => exact Generates.terminal (G := padded G z) t
-  | wrap r _ ih => exact Generates.wrap (.inl r) ih
+  | wrap r _ ih => exact Generates.wrap (G := padded G z) (Sum.inl r) ih
 
 private theorem complete {V T R b} {G : Grammar V T R b} (z : Fin b) {w}
     (h : Generates G G.start w) (k : ℕ) :

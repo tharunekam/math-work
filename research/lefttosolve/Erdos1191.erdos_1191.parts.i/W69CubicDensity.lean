@@ -26,6 +26,7 @@ theorem language_eq :
     obtain ⟨a,b,c,rfl⟩ := (W69Grammar.mem_language_iff w).mp hw
     exact ⟨mark a b c, ⟨a,b,c,rfl⟩, canonical_digits _ _ _⟩
   · rintro ⟨_, ⟨a,b,c,rfl⟩, rfl⟩
+    change (Nat.digits 3 (mark a b c)).reverse ∈ W69Grammar.grammar.language
     rw [canonical_digits]
     exact (W69Grammar.mem_language_iff _).mpr ⟨a,b,c,rfl⟩
 

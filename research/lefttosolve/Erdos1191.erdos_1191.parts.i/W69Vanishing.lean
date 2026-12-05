@@ -38,7 +38,7 @@ theorem critical_tendsto :
   have hlin : (t : ℝ) + 3 ≤ (2/L) * Real.log n := by
     have h' : (t : ℝ) + 3 ≤ 2*t := by exact_mod_cast (by omega : t+3 ≤ 2*t)
     calc
-      _ ≤ 2*t := h'
+      _ ≤ 2*(t : ℝ) := h'
       _ ≤ 2 * Real.log n / L := (le_div_iff₀ hL).mpr (by dsimp [L]; linarith)
       _ = _ := by ring
   have hnn : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg (by exact_mod_cast (by omega : 1 ≤ n))

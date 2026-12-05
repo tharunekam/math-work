@@ -50,7 +50,7 @@ theorem critical_tendsto_of_padded_grammar {V : Type*} [Fintype V] {b : ℕ}
   have htR : (t : ℝ)+2 ≤ (2/L)*Real.log x := by
     have h : (t : ℝ)+2 ≤ 2*t := by exact_mod_cast (by omega : t+2 ≤ 2*t)
     calc
-      _ ≤ 2*t := h
+      (t : ℝ)+2 ≤ 2*(t : ℝ) := h
       _ ≤ 2*Real.log x/L := (le_div_iff₀ hL).mpr (by dsimp [L]; linarith)
       _ = _ := by ring
   have hxlog : 0 ≤ Real.log (x : ℝ) :=
