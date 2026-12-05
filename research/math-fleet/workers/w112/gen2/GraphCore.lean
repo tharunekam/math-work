@@ -169,7 +169,7 @@ theorem no_rank_two_core {m p : ℕ} {X C : Family m} {F : Face m}
         · exact False.elim (jq (vj ▸ hv))
         · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem fin)
       have eq := Finset.eq_of_subset_of_card_le includeQ
-        (by rw [edgeSize a i af ifree ia.symm,degrees q hq])
+        (by rw [edgeSize a i af ifree (Ne.symm ia),degrees q hq])
       exact False.elim ((Finset.mem_filter.mp ip).2 (eq ▸ hq))
   obtain ⟨s,old,ds,hit⟩ := detect_old_ridge hp ac lower (cutCochain F P) (degrees e he) detects
   obtain ⟨u,v,uv,uf,vf,form⟩ := two_vertices df ds (detects_core F P s hit)
