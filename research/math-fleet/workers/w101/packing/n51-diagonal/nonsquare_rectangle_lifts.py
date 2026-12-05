@@ -1,4 +1,4 @@
-"""Construct square boards with distinct oblongs by deforming nonsquare Bouwkamp networks."""
+"""Construct square boards and oblong substitution donors from nonsquare Bouwkamp networks."""
 import argparse
 from collections import Counter,defaultdict
 from functools import lru_cache
@@ -67,7 +67,7 @@ def inverse_model(boxes,width,height,axis):
     return ribs,D,nx,ny
 
 
-def models(ribs,D,nx,ny,minimum,maximum,cap,stats):
+def models(ribs,D,nx,ny,minimum,maximum,cap,gap,stats):
     m,d=D.shape
     if d>m:
         stats['underdetermined']+=1;return
@@ -80,7 +80,8 @@ def models(ribs,D,nx,ny,minimum,maximum,cap,stats):
     assert np.array_equal(A@B,den*np.eye(d,dtype=np.int64))
     # Integral cuts require left and right half sums to be opposite modulo den.
     h=d//2
-    L=signs(h)@A[:,:h].T
+    offset=gap*np.array([int(b==ny-1)-int(t==ny-1) for _,_,b,t in ribs],dtype=np.int64)
+    L=signs(h)@A[:,:h].T-A@offset[piv]
     R=signs(d-h)@A[:,h:].T
     if L[:,-1].max()+R[:,-1].max()<minimum*den:return
     buckets=defaultdict(list)
@@ -107,16 +108,16 @@ def models(ribs,D,nx,ny,minimum,maximum,cap,stats):
     for o in range(0,len(Ridx),8192):
         z=(L[Lidx[o:o+8192]]+R[Ridx[o:o+8192]])//den
         side=z[:,-1]
-        cand=(np.abs(z@D.T)==1).all(axis=1)&(side%2==0)
+        cand=(np.abs(z@D.T+offset)==1).all(axis=1)&((side*(side+gap))%2==0)
         if not cand.any():continue
         side=side[cand];z=z[cand]
         zeros=np.zeros(len(z),dtype=np.int64)
-        X=np.column_stack((zeros,z[:,:nx-2],side));Y=np.column_stack((zeros,z[:,nx-2:-1],side))
+        X=np.column_stack((zeros,z[:,:nx-2],side));Y=np.column_stack((zeros,z[:,nx-2:-1],side+gap))
         W=X[:,r]-X[:,l];H=Y[:,t]-Y[:,b]
         labs=np.minimum(W,H);ordered=np.sort(labs,axis=1)
         good=(ordered[:,0]>=1)&(ordered[:,-1]<=cap)&(np.diff(ordered)>0).all(axis=1)
-        good&=(X>=0).all(axis=1)&(Y>=0).all(axis=1)&(X<=side[:,None]).all(axis=1)&(Y<=side[:,None]).all(axis=1)
-        good&=(W*H).sum(axis=1)==side**2
+        good&=(X>=0).all(axis=1)&(Y>=0).all(axis=1)&(X<=side[:,None]).all(axis=1)&(Y<=side[:,None]+gap).all(axis=1)
+        good&=(W*H).sum(axis=1)==side*(side+gap)
         for q in np.flatnonzero(good):
             pts=[tuple(map(int,(labs[q,j],X[q,l[j]],Y[q,b[j]],W[q,j],H[q,j]))) for j in range(m)]
             if any(x<X+w2 and X<x+w and y<Y+h2 and Y<y+h for j,(_,x,y,w,h) in enumerate(pts) for _,X,Y,w2,h2 in pts[:j]):continue
@@ -126,6 +127,8 @@ def models(ribs,D,nx,ny,minimum,maximum,cap,stats):
 def main():
     p=argparse.ArgumentParser()
     p.add_argument('source');p.add_argument('output');p.add_argument('--cap',type=int,default=126)
+    p.add_argument('--outer-gap',choices=(0,1),type=int,default=0)
+    p.add_argument('--max-parent',type=int)
     p.add_argument('--start',type=int,default=0);p.add_argument('--stop',type=int)
     args=p.parse_args();stats=Counter();known=set()
     with ZipFile(args.source) as z,open(args.output,'w') as sink:
@@ -140,17 +143,19 @@ def main():
             stats['networks']+=1
             minimum=isqrt(m*(m+1)*(m+2)//3-1)+1
             maximum=isqrt(sum(k*(k+1) for k in range(args.cap-m+1,args.cap+1)))
-            if minimum*abs(width-height)>sum(sizes):continue
+            minimum-=args.outer_gap
+            if args.max_parent is not None:maximum=min(maximum,args.max_parent)
+            if minimum*abs(width-height)>sum(sizes)+args.outer_gap*width:continue
             stats['aspect_survives']+=1
             boxes=geometry(width,height,groups);seen=set()
             for axis in (0,1):
                 ribs,D,nx,ny=inverse_model(boxes,width,height,axis)
                 if ribs in seen:continue
                 seen.add(ribs);stats['models']+=1
-                for side,pts in models(ribs,D,nx,ny,minimum,maximum,args.cap,stats):
+                for side,pts in models(ribs,D,nx,ny,minimum,maximum,args.cap,args.outer_gap,stats):
                     mask=sum(1<<(k-1) for k,x,y,w,h in pts)
-                    if mask in known:continue
-                    known.add(mask);stats['unique']+=1
+                    if (side,mask) in known:continue
+                    known.add((side,mask));stats['unique']+=1
                     print(json.dumps([f'{mask:x}',side,line,axis,pts],separators=(',',':')),file=sink)
                 sink.flush()
             if line%2000==0:print(json.dumps([line,stats]),flush=True)

@@ -10,7 +10,7 @@ import numpy as np
 from nonsquare_rectangle_lifts import geometry, inverse_model
 from scipy.linalg import qr
 
-def check(source, signature_file, order, requested=None):
+def check(source, signature_file, order, requested=None,gap=0):
     raw=Path(signature_file).read_bytes()
     length=(order+1+32+7)//8
     assert len(raw)%length==0
@@ -38,25 +38,26 @@ def check(source, signature_file, order, requested=None):
                 A=np.rint(np.linalg.inv(B)*den).astype(np.int64)
                 assert den and np.array_equal(A@B,den*np.eye(d,dtype=np.int64))
                 signs=1-2*((np.array(codes,dtype=np.int64)[:,None]>>np.arange(n))&1)
-                nums=signs[:,piv]@A.T
+                offset=gap*np.array([int(b==ny-1)-int(t==ny-1) for _,_,b,t in ribs],dtype=np.int64)
+                nums=(signs-offset)[:,piv]@A.T
                 assert (nums%den==0).all()
                 z=nums//den
-                assert np.array_equal(z@D.T,signs)
+                assert np.array_equal(z@D.T+offset,signs)
                 zero=np.zeros(len(codes),dtype=np.int64);side=z[:,-1]
                 X=np.column_stack((zero,z[:,:nx-2],side))
-                Y=np.column_stack((zero,z[:,nx-2:-1],side))
+                Y=np.column_stack((zero,z[:,nx-2:-1],side+gap))
                 l,r,b,t=np.array(ribs).T
                 x,y=X[:,l],Y[:,b];w0,h0=X[:,r]-x,Y[:,t]-y
                 ks=np.minimum(w0,h0);ordered=np.sort(ks,axis=1)
                 assert (ordered[:,0]>0).all() and (ordered[:,-1]<=126).all() and (np.diff(ordered)>0).all()
                 assert (np.abs(w0-h0)==1).all() and (x>=0).all() and (y>=0).all()
-                assert (x+w0<=side[:,None]).all() and (y+h0<=side[:,None]).all()
-                assert ((w0*h0).sum(axis=1)==side**2).all()
+                assert (x+w0<=side[:,None]).all() and (y+h0<=side[:,None]+gap).all()
+                assert ((w0*h0).sum(axis=1)==side*(side+gap)).all()
                 for i in range(n):
                     for j in range(i):
                         assert ((x[:,i]+w0[:,i]<=x[:,j])|(x[:,j]+w0[:,j]<=x[:,i])|
                                 (y[:,i]+h0[:,i]<=y[:,j])|(y[:,j]+h0[:,j]<=y[:,i])).all()
-                cells+=int((side**2).sum())
+                cells+=int((side*(side+gap)).sum())
                 for i,labels in enumerate(ks):
                     mask=sum(1<<(int(k)-1) for k in labels)
                     assert mask not in masks;masks.add(mask)
@@ -69,5 +70,5 @@ def check(source, signature_file, order, requested=None):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("source");p.add_argument("signatures");p.add_argument("order",type=int)
-    p.add_argument("--mask",type=lambda s:int(s,16))
-    a=p.parse_args();print(json.dumps(check(a.source,a.signatures,a.order,a.mask)))
+    p.add_argument("--mask",type=lambda s:int(s,16));p.add_argument("--outer-gap",type=int,choices=(0,1),default=0)
+    a=p.parse_args();print(json.dumps(check(a.source,a.signatures,a.order,a.mask,a.outer_gap)))
