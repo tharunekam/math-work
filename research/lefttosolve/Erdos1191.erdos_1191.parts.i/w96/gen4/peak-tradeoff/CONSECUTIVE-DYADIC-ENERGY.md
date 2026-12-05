@@ -83,6 +83,36 @@ $$
 $$
 This contradiction proves (6). The displayed floor sum is reproduced by Python's `sum(10**6 // v for v in range(202, 400))`. A second reader independently checked the finite certificate, strict endpoints, the floor sum, and both rational margins. This is an ordinary mathematical corollary of the dyadic energy method. Even its sharp single-window coefficient in (5) gives $512(\sqrt2-1)^2\log 2=60.8897304\ldots$; increasing the coefficient to 61 would require another argument. No historical priority is asserted for the numerical attainable threshold.
 
+## An explicit range inside the remaining peak condition
+
+Let $d\ge1$, $n=\lfloor j/800\rfloor\ge100$, $2^n\ge65536d$, $H=2^j$, and $m=c(H)$. For every finite positive integer Sidon set satisfying
+$$
+  (9d-1)H\le 9d\,m^2,
+$$
+more than $1/50$ of the $792n$ consecutive integer exponents $j+4n<s\le j+796n$ satisfy $d\,s\,c(2^s)^2\le2^s$. In particular one may take the explicit starting exponent
+$$
+  J(d)=800\max(100,16+\lceil\log_2 d\rceil).
+$$
+The earlier local-peak estimate gave the $9d$ trigger with an unspecified sufficiently large $j$. The integer $1000d$ argument gives a shorter endpoint. This consequence gives a logarithmic onset and a counting proportion for the $9d$ range.
+
+Set $K=796n$, $t=2^n$, $h=2^{j-n}$ and $M=c(2^{j+K})$. Then $h/H=1/t$ and $M/h\le2/t$: the latter follows from $M^2\le4\cdot2^{j+K}$ and $j\ge800n$. Retain the prefix term in the rational version of (3), with $P=204/35$, and put $B_s=c(2^s)-m$ for $s>j$. Positivity of all terms gives
+$$
+ d\sum_{j+4n<s\le j+K}\frac{B_s^2}{2^s}
+ \le P d\left((1+t^{-1})(1+2t^{-1})-m^2/H\right)
+ \le P\left(\frac19+\frac1{16384}\right).
+$$
+Indeed $d(3/t+2/t^2)\le4/65536$. In this window $\sum m^2/2^s\le4/t^4$ by $m^2\le4H$. The inequality $(u+v)^2\le(65/64)u^2+65v^2$ therefore gives
+$$
+ d\sum_{j+4n<s\le j+K}\frac{c(2^s)^2}{2^s}
+ \le\frac{65}{64}\frac{204}{35}\left(\frac19+\frac1{16384}\right)
+       +\frac{260d}{t^4}<\frac{659}{1000}.
+$$
+Here $260d/t^4\le260/(65536t^3)$ and $t\ge 2^{100}$.
+
+The window comprises $198$ blocks $j+4n(k-1)<s\le j+4nk$, $2\le k\le199$. Since $j\le800n+799\le808n$, the block for $k$ contributes at least $1/(202+k)$ to $\sum 1/s$. Integer division gives $\sum_{v=204}^{401}\lfloor10^6/v\rfloor=679448$. On the thick indices $1/s<d\,c(2^s)^2/2^s$, so their harmonic weight is below $659/1000$. The thin indices have harmonic weight greater than $679448/10^6-659/1000>1/50$. Each index contributes at most $1/(j+4n)$, and $j+4n\ge804n>792n$. This proves the stated proportion.
+
+For the registered residual implication, it now suffices in ordinary mathematics to handle the smaller range $1/4<m^2/H<1-1/(9d)$. If $C$ works on that range, take $C'=\max(C,4J(d))$. The canonical irregularity condition $C'H<m^2j$ and $m^2\le4H$ imply $j>J(d)$. Apply the explicit result whenever the $9d$ peak condition holds. Otherwise apply the restricted residual with its original horizon $K_0$ and use $\max(K_0,j+796n)$ as the combined horizon. In the residual case restrict a set given on this larger horizon to marks at most $2^{K_0}$; all counts at the starting and returned exponents agree. The case below the $9d$ peak remains open. A second reader checked the block indexing, window ratios, uniform starting exponent and energy margin. This extension has an ordinary proof.
+
 ## Sources and verification
 
 The canonical per-interval window inequality and overlap accounting are from connoranderson's PR 18715, with the earlier dyadic input credited to Ronandt. O'Bryant uses short-difference energy to bound the counting function. The reciprocal-average theorem of antigravity-neon gives unconditional bounds at fixed thresholds on power windows. The extra term $m^2/H$ and the explicit near-saturation hypothesis are essential here. The five finite budget declarations were independently matched to their pinned compiler and axiom records. The mean-square conclusions in this document have an ordinary mathematical proof. A second reader independently checked the factors in (1)–(4), the dyadic horizon and the numerical proportion. This work leaves open the case of intermediate starting density in the registered Erdős 1191(i) step.
