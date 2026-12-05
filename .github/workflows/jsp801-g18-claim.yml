@@ -1,0 +1,36 @@
+name: JSP801 generation 18 guarded claim
+on: [push]
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-plan
+          cd /tmp/jsp801-plan
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin e682f02dc2f116f85382d07461056b02b01904b4
+          git show FETCH_HEAD:tools/agent_claims.py > /tmp/agent_claims.py
+          for attempt in $(seq 1 12); do
+            git fetch --depth=1 --no-tags origin agent-operations
+            head=$(git rev-parse FETCH_HEAD)
+            path=research/agent-operations/CONTROL.json
+            blob=$(git rev-parse "$head:$path")
+            git show "$head:$path" > /tmp/CONTROL.json
+            python3 -c 'import json,datetime as d; print(json.dumps(dict(op="claim",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261205t0455z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+            python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
+            python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); print({k:v for k,v in p.items() if k!="content"}); assert p["changed"] and p["status"]=="claim" and p["generation"]==18 and p["checkpoint"]["commit"]=="11ebd30786482c3b61ea19584983c94f40ea9ef4"; open("/tmp/next.json","w").write(p["content"])'
+            git checkout --detach "$head"
+            cp /tmp/next.json "$path"
+            git add "$path"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Claim JSP-000801 generation 18 via official planner"
+            if git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/agent-operations; then
+              git rev-parse HEAD
+              exit 0
+            fi
+          done
+          exit 1
