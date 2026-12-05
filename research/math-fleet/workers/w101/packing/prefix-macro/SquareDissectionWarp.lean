@@ -83,6 +83,28 @@ def OneWarpChange (bx byOffset : ℕ → ℕ) (x y k : ℕ) : Prop :=
   (bx (x+k) = bx x ∧ byOffset (y+k) ≠ byOffset y) ∨
   (bx (x+k) ≠ bx x ∧ byOffset (y+k) = byOffset y)
 
+
+/-- The four offset bits have odd sum precisely when one pair of opposite
+edges changes. This is the linear equation over the two-element field
+used in a coordinate-line search. -/
+theorem oneWarpChange_iff_odd (bx byOffset : ℕ → ℕ) (x y k : ℕ)
+    (xb : ∀ a, bx a ≤ 1) (yb : ∀ a, byOffset a ≤ 1) :
+    OneWarpChange bx byOffset x y k ↔
+      (bx x + bx (x+k) + byOffset y + byOffset (y+k)) % 2 = 1 := by
+  have x₀ := xb x
+  have x₁ := xb (x+k)
+  have y₀ := yb y
+  have y₁ := yb (y+k)
+  unfold OneWarpChange
+  omega
+
+/-- Every integer displacement making the two spans consecutive satisfies
+the same odd four-endpoint condition, even when the offsets are unbounded. -/
+theorem odd_endpoints_of_consecutive (side left right bottom top : ℤ)
+    (consecutive : (side+right-left)+1 = side+top-bottom ∨
+      (side+top-bottom)+1 = side+right-left) :
+    (left+right+bottom+top) % 2 = 1 := by omega
+
 theorem warpSpan_endpoint (t : ℕ) (ht : 2 ≤ t) (offset : ℕ → ℕ) (bit : ∀ a, offset a ≤ 1)
     (a k : ℕ) : stretchLine t offset a + warpSpan t offset a k = stretchLine t offset (a+k) := by
   have h := (stretchLine_strict t ht offset bit).monotone (show a ≤ a+k by omega)
