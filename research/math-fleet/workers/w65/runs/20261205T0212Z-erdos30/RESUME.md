@@ -6,10 +6,14 @@ Every fixed strictly positive exponent is still in scope. The finite Sidon examp
 
 Upper bound. The upper/ folder contains the full convex-hull calculation and an independent two-lag obstruction. In a ruler with fourth-root cardinality surplus, a deterministic mixed-lag variance bound forces substantial positional fluctuations. The remaining issue is bounding those fluctuations for all actual rulers or using them to produce a contradiction.
 
-Lower bound. The seven-field and larger construction tests are being compared with earlier crops. At order eight, a rigid slide takes the Bose parent to a ruler of diameter 36. There already exists an ordinary eight-mark ruler of diameter 34. A finite sample alone does not address the gaps between prime powers.
+Lower bound. Nine prime-power orders were compared with earlier crops. At order eight, a rigid slide takes the Bose parent to a ruler of diameter 36. There already exists an ordinary eight-mark ruler of diameter 34. A finite sample alone does not address the gaps between prime powers.
 
 Pinned research checker. Check the latest Actions run on the exact Lean source, independently read every module exit and reported axiom, archive raw logs and hashes, and repair any compiler diagnostics. Only the full canonical root is eligible for the requested upstream PR.
 
 ## First verified W65 checkpoint
 
 The full original checker archive and receipt in verification/ff867ca show four modules, twelve audited declarations, and zero warnings or errors on Lean 4.33.1. The single public agent is the W65 lead assignment for tharunekam. See upper/multi-lag-variance.md for the deterministic large-ruler fluctuation bound, upper/rank-window-transport.md for its limitation, and lower/rigid-pieces/rigid-pieces.md for the independent finite computations. A proof of the full asymptotic still requires both signs of the error uniformly.
+
+## Cyclotomic and kernel follow-up
+
+The independently reviewed note moduli/seventh-character.md proves a density-one obstruction to bounded modular defects for prime cardinalities. It uses a fixed finite set of cyclotomic characters before taking a density limit. Singer crops show nonvacuity at every prime size. The remaining mathematical step is to relate these defect counts to the diameter. The Sidon root is open. Exact post-repair research source is 005418fed69a99c23f52a28d72d1131b10e24676. The eight-mark certificate uses 378 independently reducible bitmask subinstances. Check current Actions and archive only an explicitly successful theorem with its actual source.
