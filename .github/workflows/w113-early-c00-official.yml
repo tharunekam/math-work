@@ -1,0 +1,55 @@
+name: W113 check the released C00 physical files with the original checker
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/release/physical/early-c00-request.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    outputs:
+      windows: ${{ steps.plan.outputs.windows }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/release/final/
+            /research/math-fleet/workers/w113/release/physical/early-c00-request.json
+      - id: request
+        run: python3 -S evidence/research/math-fleet/workers/w113/release/final/early_c00_producer.py request
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.package_commit }}
+          path: package
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/release/physical/C00/
+      - name: Verify every original source and allocate disjoint bounded lanes
+        id: plan
+        run: python3 -S evidence/research/math-fleet/workers/w113/release/final/early_c00_producer.py prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-early-c00-sources-${{ github.sha }}
+          path: |
+            proposal/sources.tar.xz
+            proposal/manifest.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+  check:
+    name: Official C00 verification window ${{ matrix.start }}
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.windows) }}
+    uses: ./.github/workflows/w113-early-c00-window.yml
+    with:
+      start: ${{ matrix.start }}
+      count: ${{ matrix.count }}
