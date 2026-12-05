@@ -17,7 +17,6 @@ theorem chart_dot {a t C u v x y : ℝ} (ha : a ≠ 0) (ht : t ≠ 0) :
       (t^2*u*x + (a^2*v-C*u)*(a^2*y-C*x))/(a^2*t^2) := by
   simp [dot, chart]
   field_simp
-  <;> ring
 
 theorem dot_from_minor {A B C H g u v x y : ℝ}
     (hA : 0 < A) (hH : 0 < H) (det : H = A*B-C^2)
@@ -43,7 +42,6 @@ theorem sqDist_dividePoint (p q : Plane) {k : ℝ} (hk : k ≠ 0) :
   rw [sqDist_coords, sqDist_coords]
   simp [dividePoint]
   field_simp
-  <;> ring
 
 /-- An invertible positive frame and its bordered Gram identities construct a planar realization. -/
 theorem realize {I : Type*} (D G : I → I → ℝ) (U V : I → ℝ) {A B C H k : ℝ}
