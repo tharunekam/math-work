@@ -37,7 +37,7 @@ def inspect(head, ledger, plan_directory, previous, output):
               "part002_requires":[required],"heads":[details],"frozen_head_ledger_sha256":BASELINE,
               "freshly_verified_source_directory_trees":len(set(row["dirs"].values()) - prior_dirs)}
     output.write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")
-    return details
+    return dict(details, freshly_verified_source_directory_trees=record["freshly_verified_source_directory_trees"])
 
 
 if __name__ == "__main__":
