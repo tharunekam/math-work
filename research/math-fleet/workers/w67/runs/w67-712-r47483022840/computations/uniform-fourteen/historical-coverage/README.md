@@ -7,3 +7,5 @@ The audit independently expands the archived historical14.gz and compares **ever
 Run `node audit.cjs .` to repeat the bitwise checks and the pairwise distinction. The present arithmetic and deck computations ran in V8. The original website retrieval and the dated table read are preserved in historical-receipt.json from the earlier pinned worker; the present audit uses those retrieved records. Dan Gordon's La Jolla repository independently credits Markström's 2007 enumeration of nonisomorphic optimal coverings for numerous parameters.
 
 Primary sources are listed in provenance.json. The recorded modern and 2007 table digests differ, as expected. Both report the same order-14 parameter cell.
+
+The independent predecessor generation in ../ordinary220-generation/final now proves the same 286-class result. It verifies every emitted family using explicit permutations and makes the historical count optional for the fourteen-colour bound.

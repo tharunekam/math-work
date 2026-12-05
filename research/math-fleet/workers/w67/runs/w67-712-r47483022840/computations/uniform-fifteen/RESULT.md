@@ -1,10 +1,10 @@
 # Fifteen equally weighted colours
 
-The largest ordered triple density of a tetrahedron-free fifteen-colour template is **1875/3375 = 5/9**, using Markström's historical ordinary fourteen-vertex enumeration together with the independently computed direction bounds in this run. Each point of the weight simplex with coordinates in fifteenths also satisfies this bound by cloning. The cyclic 5,5,5 construction attains it.
+The largest ordered triple density of a tetrahedron-free fifteen-colour template is **1875/3375 = 5/9**, using the exhaustive ordinary-parent generation and direction bounds in this run. Each point of the weight simplex with coordinates in fifteenths also satisfies this bound by cloning. The cyclic 5,5,5 construction attains it.
 
 ## Fourteen-colour premise
 
-Write E for the number of ordinary triples, A for directed pairs, and B=2E+A. The fourteen-colour results establish B≤506 when E≤218 and B≤505 when E=219. The finite ordinary upper bound is 220. The 286 supplied optimum skeletons at E=220 all satisfy B≤505. The sibling directory uniform-fourteen/historical-coverage contains a separate coverage audit: the 286 masks realize pairwise distinct isomorphism types, and Markström's published census reports exactly 286 optimum types. The use of the historical enumeration is explicit.
+Write E for the number of ordinary triples, A for directed pairs, and B=2E+A. The fourteen-colour results establish B≤506 when E≤218 and B≤505 when E=219. The finite ordinary upper bound is 220. The 286 supplied optimum skeletons at E=220 all satisfy B≤505. The sibling directory uniform-fourteen/historical-coverage contains a separate coverage audit: the 286 masks realize pairwise distinct isomorphism types, and Markström's published census reports exactly 286 optimum types. The later native ordinary generation over all 13,715 parents independently gives exactly the same 286 classes, as documented in ../uniform-fourteen/RESULT.md.
 
 In every fourteen-colour case it follows that **6B+E≤3254**. For E≤218 use 6·506+218=3254. At 219 and 220 use 6·505+220=3250.
 
@@ -23,3 +23,5 @@ Run `node check.mjs` in this directory. It checks every one of the 50625 ordered
 The ordinary upper bound E≤275 follows from twelve-fold incidence of each fifteen-colour ordinary triple and the fourteen-colour upper bound 220. Summing Bᵥ over all deletions gives 24E+13A=13B−2E. The sharp local bound in ../uniform-fourteen/RESULT.md gives 13B−2E≤15·505=7575. If B=625, then E≥275. Consequently every maximizer has exactly 275 ordinary triples and 75 directions. On the eight enumerated ordinary maxima, maximizers/check.cjs finds 283 direction assignments and exactly sixteen isomorphism classes. Each is a complete multipartite Fon-der-Flaass complement and attains its maximum even over arbitrary weights at the uniform value 5/9. All 865,980 direct multiset checks and the orbit sizes are in maximizers/receipt.json.
 
 The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the 4,974-parent generation of all 13,577 size-173 classes.
+
+The upper bound B≤625 and the equality implication E=275,A=75 now also follow using only the independently generated fourteen-vertex classes. The classification into sixteen orientations uses the separate eight-family fifteen-vertex roster.

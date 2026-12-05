@@ -1,0 +1,51 @@
+{
+  "schema": "w67-10-73-and-13-173-complete-native-census-v1",
+  "path_prefix": "research/math-fleet/workers/w67/near-intermediate",
+  "files": {
+    "enumerate.c": "44eed3377a81021d6c257bb5e0e62801ada9cdf7",
+    "labelled.cpp": "c099f9a5851c8e26e62de7e93b4e3ad280f7d473",
+    "canon.cpp": "29e86fa070ecb7f6b8550f919d3847d85954cb66",
+    "replay_chain.cpp": "d8e81cb8fcdb4f353848dfc2f3888173f159908c",
+    "inputs/n9.gz": "711c63db250db4cc3176622473387c159babf31d",
+    "inputs/n12.gz": "a130e4c2d3ad8a460bc8e7f9000e299c83ea7cb4",
+    "outputs/13-173.tar": "242efcc19fbba5e854758aaa7a0c65c9893f4fb3",
+    "outputs/10-73.masks.gz": "6d8c867deb962ea913711e6111a02f38068c2fb6",
+    "outputs/10-73.witness.gz.part0": "ee56f1292c959acbc8b4b8fe0362a7e3ded8c675",
+    "outputs/10-73.witness.gz.part1": "fcaad605d2321c29c873d7c1f003e3a37fb87432",
+    "outputs/10-73.witness.gz.part2": "996685ca471f3f6c4c96e4c792613093296bcc92",
+    "outputs/10-73.witness.gz.part3": "3f455f26479ae90bd863ddd59e2415e9d74660ae",
+    "outputs/10-73.witness.gz.part4": "1159de5c5bdedbe3381641dff52a91fdfeb1a791",
+    "outputs/10-73.witness.gz.part5": "8ead75cec32a27f3e17251cda34aac7f3b8cd6e3"
+  },
+  "argument": "For a target with M triples on v vertices a largest deletion has at least ceil((v-3)M/v) edges. Every candidate lifts from some maximum-deletion base via a link of M-e pairs, no parent triple fully linked, with each retained vertex of degree at least M-e. The recursive search branches on all allowed choices for a current vertex's neighbors. Pair-degree and disjoint triangle bounds reject only infeasible choices, using previously established smaller-order extrema. No root orbit pruning is used. Every positive map is independently replayed on all triples, and every child is checked on all quadruples.",
+  "inputs": {
+    "10-73": "Each 11-byte little-endian record in n9.gz is one nine-vertex lex-triple mask. Filter for popcount at least 52, retaining order (1365 masks).",
+    "13-173": "Unpack JSON dictionary in n12.gz. Append s12e134, s12e135 and s12e136 in that order, preserving each stored list order, giving 4974 sources."
+  },
+  "encoding": "Masks use little-endian bits in lex-triple order. Canonical children are sorted lexicographically by strings with bit 0 first. Each uncompressed witness is LE uint32 source ordinal, ceil(choose(v-1,2)/8) bytes for the present link, LE uint32 child ordinal, then ceil(v/2) bytes packing the source-to-child permutation in 4-bit fields with the even vertex in the low nibble. For n=10 concatenate the six compressed stream segments before gunzip. The order-13 archive contains masks.gz, witness.gz and stdout.",
+  "results": [
+    {
+      "n": 10,
+      "edges": 73,
+      "parents": 1365,
+      "nodes": 14457854,
+      "labelled": 394666,
+      "classes": 71486,
+      "uncompressed_mask_sha256": "f1a45c0a0b14b7ff46a7e232706818a719004d30398389ed8702e3d5695550dc",
+      "uncompressed_witness_sha256": "3b5c46d526848f401ba30c43b20720c5e73138460ad47ef173e8706e383c944b",
+      "concatenated_gzip_sha256": "98780cd0516371441257590660a9ce7dbb54c155746b56de51e299ecd65bb8d2"
+    },
+    {
+      "n": 13,
+      "edges": 173,
+      "parents": 4974,
+      "nodes": 41304982,
+      "labelled": 100351,
+      "classes": 13577,
+      "uncompressed_mask_sha256": "1f02276acd28521b396c01ef25d4b48f2d1b4ca859b5078ae961e2faf4c2e2c7",
+      "uncompressed_witness_sha256": "0fe51bc0bbec6b286533e392734640a25deb7d82ef19c591922fc1aa88c75b72",
+      "tar_sha256": "fb8904c4b7acd9405c9de742190149a78c33fb37420fbb5c08913cf6f9ce152d"
+    }
+  ],
+  "scope": "Native catalog-dependent classification of two finite edge levels. No new Lean kernel check is claimed."
+}

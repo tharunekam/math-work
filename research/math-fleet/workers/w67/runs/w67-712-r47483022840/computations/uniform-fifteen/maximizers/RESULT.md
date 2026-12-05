@@ -7,3 +7,5 @@ Every one of the 283 assignments has indegree five at each point, the blank rela
 Merge identical incoming-and-outgoing rows into twin classes, retaining their multiplicities. An exact backtracking test of directed adjacency in both directions and retained multiplicities gives 16 isomorphism classes. The numbers on twin quotients with 3, 6, 9, 12, 15 vertices are 1, 4, 6, 4, 1. Permutations within twin classes and every quotient automorphism are counted; orbit-stabilizer gives 680891463252 labelled tensors on fifteen vertices. Reversal of individual arcs or comparison using only the multiset of twin sizes is never used as an isomorphism test.
 
 For a fifteen-colour maximizer the exact fourteen-colour bound forces E=275 by the deletion argument in ../RESULT.md. Consequently these sixteen classes exhaust all uniform fifteen-colour maximizers, with the ordinary census assumptions recorded there.
+
+The fourteen-colour premise in the equality reduction has a complete native predecessor proof. Compare ../RESULT.md and ../../uniform-fourteen/ordinary220-generation/final.
