@@ -11,6 +11,7 @@ on:
       - research/math-fleet/workers/w112/gen2/AbsoluteGradeComplex.lean
       - research/math-fleet/workers/w112/gen2/RegisteredCochainCriterion.lean
       - research/math-fleet/workers/w112/gen2/RelativeQuotientCriterion.lean
+      - research/math-fleet/workers/w112/gen2/ComplementGrades.lean
       - research/math-fleet/workers/w112/EightVertexWitness.lean
       - research/math-fleet/workers/w112/gen2/AugmentedRelativeExact.lean
       - research/math-fleet/workers/w112/RelativeChains.lean
@@ -35,6 +36,7 @@ jobs:
             /research/math-fleet/workers/w112/gen2/AbsoluteGradeComplex.lean
             /research/math-fleet/workers/w112/gen2/RegisteredCochainCriterion.lean
             /research/math-fleet/workers/w112/gen2/RelativeQuotientCriterion.lean
+            /research/math-fleet/workers/w112/gen2/ComplementGrades.lean
             /research/math-fleet/workers/w112/EightVertexWitness.lean
             /research/math-fleet/workers/w112/RelativeChains.lean
             /research/math-fleet/workers/w112/gen2/AugmentedRelativeExact.lean
@@ -112,7 +114,7 @@ jobs:
               stage("signed",input_path,mod)
           stage("gluing","research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean","Gluing","f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a")
           stage("treework","research/math-fleet/support/mo364725-codim-one/CodimTree.lean","CodimTree","f8f5023a60a3bec92f3d20d28cd9458470ab73770821359d33181c5ad5eec45b")
-          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift"):
+          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift","gen2/ComplementGrades"):
               stage("worker","research/math-fleet/workers/w112/"+src+".lean",src.split("/")[-1])
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -170,7 +172,7 @@ jobs:
           result["RelativeChains"]=ok and compile_module("RelativeChains")
           result["Gluing"]=ok and compile_module("Gluing",strict=False)
           result["CodimTree"]=result["RelativeChains"] and compile_module("CodimTree")
-          for module in ("IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift"):
+          for module in ("IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift","ComplementGrades"):
               path=Path(module+".lean")
               if not path.exists():
                   raise RuntimeError("missing staged module")
@@ -186,6 +188,8 @@ jobs:
                   prerequisite=result["DualRelative"] and result["AugmentedRelativeExact"]
               if module=="SpanningLift":
                   prerequisite=result["Gluing"] and result["CodimTree"]
+              if module=="ComplementGrades":
+                  prerequisite=result["DualRelative"] and result["AbsoluteGradeComplex"]
               module_ok=prerequisite and compile_module(module) and audit(module,names)
               result[module]=module_ok
           (R/"results.json").write_text(json.dumps(result,indent=2)+"\n")
@@ -231,7 +235,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms") for e in (".log",".json")}
+          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms","ComplementGrades","ComplementGrades-axioms") for e in (".log",".json")}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():
