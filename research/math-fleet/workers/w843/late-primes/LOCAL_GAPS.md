@@ -1,0 +1,17 @@
+# Local witnesses at the last prime
+
+Let p be the only new prime between z and x. Every block of length G = Y(z)+1 contains a survivor of any fixed assignment of the smaller primes. Otherwise translating the block into [1,G] gives a residue cover longer than Y(z). Translation needs no coprimality assumption: for each occupied small-prime row, translate one representative and cancel the common offset.
+
+If the smaller-prime survivors in [1,y] have conflicting residues modulo p, two consecutive survivors conflict. The distance between consecutive survivors is at most G, by the translated-block observation. Thus noncoverability of [1,y] is exactly the existence of such a pair at distance at most G for every smaller-prime assignment. Lean source LocalGap.lean develops the translated-block and chain proofs for the canonical predicate.
+
+If 2 ≤ z and G < 2p, then a cover by the augmented prime set exists exactly when some smaller-prime assignment leaves at most one surviving site. To prove necessity, all older survivors of a covered interval are congruent modulo p and have equal parity. Two consecutive ones would be separated by at least 2p, contradicting the bound G. For sufficiency assign the last prime to the remaining site when it exists. Since [1,2G] contains at least two older survivors, this also gives Y(x) < 2G. The source records five Lean declarations, with full kernel checking pending.
+
+At cutoff 67 the covered lengths certified in this worker give G = 132 for the preceding cutoff 61, strictly below 134. The 144 maximal gap assignments each merge precisely two earlier consecutive gaps, with unordered lengths (50,102), (56,96), (62,90), (66,86), or (74,78). The exact oriented multiplicities are in wheel-transfer.json. All 12 maximal gap assignments at cutoff 61 also merge precisely two earlier gaps. These finite data sharpen the witness descriptions without establishing a uniform asymptotic bound.
+
+## Complete gap distributions
+
+Take the periodic list of integers coprime to an even squarefree P, and adjoin a new odd prime p not dividing P. Write H(d) for the number of adjacent gaps of size d in one old period. Across p old periods, the p possible residues of each old point occur once each. An old gap survives in p−1 copies when p divides d (its endpoints have the same residue), and in p−2 copies otherwise. For each maximal consecutive run of old survivors with constant residue modulo p, precisely one translated copy deletes the entire run. It creates a gap between its two neighbors. If J(d) counts the runs creating a gap of size d in one old period, the full new histogram is
+
+    Hnew(d) = (p−2 + [p divides d]) H(d) + J(d).
+
+The periods join at the old survivors −1 and 1, which have different residues at every odd p. Thus the calculation can start at 1 and finish at P+1. The program enumerates a single earlier wheel with a segmented sieve. The new histogram must have φ(P)(p−1) gaps, and their sum must equal pP. Every coefficient was independently checked against a direct enumeration of the full new wheel through p=23 and in three additional reordered sieves. Those additional families include deleted runs of up to four consecutive sites. The transfer also gives every coefficient at p=29 from the old 223,092,870-site wheel. Each of the 43,652 conflicts found among 63,975 small sieve profiles admits the predicted local pair. Run `node late-primes/wheel-transfer.mjs` to reproduce the JSON.
