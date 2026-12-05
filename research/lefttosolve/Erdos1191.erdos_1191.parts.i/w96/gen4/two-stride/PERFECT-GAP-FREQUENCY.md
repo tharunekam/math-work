@@ -32,7 +32,11 @@ For t>0, m=⌊T/t⌋+1 makes f and Tₘₜf disjoint. Telescoping gives √2∥f
 ```
 |E_C∩[1,N]| ≤ h + (U − U³/[3(T+U)²]) (1+(M−1)/h).
 ```
-Here ∫₀ᵁ[t/(T+t)]²dt≥U³/[3(T+U)²]. For fixed C, the elementary Sidon bound is M=O_C(√N). Taking h=⌈N^{3/4}⌉ gives the claimed upper density. This argument is a consequence of the finite common-difference budget. [Translation and overlap estimates](../peak-tradeoff/CONTINUOUS-WINDOW-MOMENT.md)
+Here ∫₀ᵁ[t/(T+t)]²dt≥U³/[3(T+U)²]. For fixed C, the elementary Sidon bound is M=O_C(√N). Taking h=⌈N^{3/4}⌉ gives the claimed upper density. There is also a fully discrete version. Write T=⌊CN⌋+h−1, U=N+h−1, and w(z)=|A∩[z−h+1,z]∩[0,CN]|. The triangular budget gives Σw²≤hM+h(h−1). Translate the support by m t where m=⌊T/t⌋+1, to handle a possible mark at zero. Summing the autocorrelation bound at t=1,…,U gives
+```
+|E_C∩[1,N]| ≤ h−1 +(1+(M−1)/h) (U−U(U+1)(2U+1)/(6(T+U)²)).
+```
+Every target gap d∈[h,N] supplies h² to that sum over shifts and ≤h−1 earlier positive gaps remain. This argument is a consequence of the finite common-difference budget. [Translation and overlap estimates](../peak-tradeoff/CONTINUOUS-WINDOW-MOMENT.md)
 
 ## The universal estimate
 
@@ -74,6 +78,16 @@ For each positive rational accuracy, integer starting horizon and rational `C>1`
 
 For any prescribed `h` and any current finite prefix `F`, choose large `N` and specify silence through `max(B,⌈max_{n≤N} h(n)⌉)`. Only differences of the old marks can now have `aₙ≤h(n)` for `n≤N`. There are at most `K` of them, with harmonic mass at most `1+log(max(1,K))`. Taking the resulting open dense conditions over all accuracies, horizons and the specified countable list proves the lower-density assertion.
 
+## Arbitrarily long runs with a prescribed small lower endpoint
+
+For any prescribed function h(n)→∞, a generic perfect difference set contains arbitrarily long consecutive runs of gaps with aₙ−n≤h(n). The starting gap can be restricted to any prescribed infinite subset of the positive integers; any countable list of such functions and starting sets is allowed. For h=o(n) the fast gaps have ordinary natural density zero for *every* perfect difference set. The generic sets nevertheless have upper Banach density one for those gaps. For bounded h the upper Banach density is zero for every ruler.
+
+To see openness and density for a run of r gaps, fix a cylinder through B with old marks F. Choose an integer L>2max(B,r). For i=0,…,r−1 insert xᵢ=L·4ⁱ and yᵢ=n+xᵢ+i. Choose n in the required starting set so large that n>2(max xᵢ+r+B) and h(n+i)≥max xᵢ throughout the run. Each unordered sum reveals the number of upper marks yᵢ by division by n. The residual has a base-L quotient of the form Σ4ⁱ, with one term per indexed mark, and remainder less than L (each old mark or index residue is at most max(B,r)). Uniqueness of the base-4 digits recovers the unordered indices and their multiplicities, including doubles. Two old marks use Sidonicity of F. With one indexed mark, the number of upper marks specifies its type and the remainder gives the old mark. With two indexed marks, only a mixed lower/upper pair could have an ambiguous assignment. Its remainder is precisely the upper mark's index. Hence every sum is unique, and the finite extension witnesses all r requested gaps. Countable intersection gives the result. Positive-density bounds in the earlier sections constrain counts starting at zero, whereas these runs may start arbitrarily far away.
+
+For h=o(n), put H_N=max(0,max_{n≤N} h(n)). Every qualifying gap through N uses a lower mark at most H_N=o(N) and an upper mark at most N+H_N. The elementary finite Sidon bound gives at most O(√(H_N+1)√(N+H_N+1))=o(N) such pairs. For fixed bounded h, on any interval of length T and for each eligible lower mark there are O(√T+1) possible upper marks by the same interval bound. Summing over the finitely many lower marks yields the upper Banach density zero assertion.
+
+The order of the quantifiers for additive h is sharp. Fix any perfect ruler A and an integer B. There are at most |A∩[0,B]|³ starting indices for which all three consecutive gaps can use lower endpoints at most B. For a fixed triple x₀,x₁,x₂ of possible lower marks, the upper marks must be n+xᵢ+i. If all three offsets xᵢ+i coincide, the lower marks form three consecutive integers in A, contradicting Sidonicity. Otherwise a fixed nonzero difference between two upper marks determines their ordered endpoints uniquely, and so determines n. Choose increasing thresholds Tⱼ, with spacings at least three, past the last such triple for B=j+1. Defining h(n)=j on [Tⱼ,Tⱼ₊₁) gives a divergent additive gauge for which no sufficiently late three-consecutive run exists on this A.
+
 ## Polynomial gauges and logarithmic density
 
 Fix `α>0` and take the far-translated cut. All represented gaps `d≥D₀=⌈(3M)^{1/(1+α)}⌉` automatically have upper endpoint at most `d^(1+α)`, for large `M`. For `D₀≤d<M`, missing modular residue classes have harmonic mass `O(log M/p)`. The expected harmonic mass lost at the cut itself is at most `Σ_{D₀≤d<M}(d/M)/d≤1`. Consequently some cut retains at least `log(M/D₀)−O(1)` harmonic mass before deletion.
@@ -103,3 +117,5 @@ Writing Lⱼ=log Mⱼ gives Lⱼ₊₁=2Lⱼ+4log j+O(1), so Lⱼ/2ʲ tends to a
 Erdős 1194 asks how large endpoints **must** get. Lev's greedy construction gives a cubic pointwise upper bound. The problem discussion records lower bounds of nearly quadratic order attained infinitely often, including Lech Mazur's formalized logarithmic refinement. Cilleruelo and Nathanson transfer anchored mark-count bounds to perfect difference sets. These are different quantitative statements from the natural- and logarithmic-density estimates for fast representations above. A targeted source search did not establish priority for those estimates. [Erdős 1194 and discussion](https://www.erdosproblems.com/forum/thread/1194) · [Cilleruelo and Nathanson](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf)
 
 The accompanying exact replay checked all 948 cyclic cuts for seven odd primes through 19, all 100,968 admissible gap/endpoint pairs, both prefix gluings, the two finite count formulas at five rational ratios, and the endpoint histogram for reciprocal averaging. [Integer verifier](verify_gap_frequency.py)
+
+An independent exact program checked all 728 tagged prefix/run instances over prefixes in [0,7] and run lengths through eight, and 133,344 discrete fixed-ratio inequalities, including sets containing zero. [Run and shift verifier](verify_gap_runs.py)
