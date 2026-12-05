@@ -90,7 +90,12 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         elif any(not n.startswith('W51Coverage') for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
-        targets.extend(['W51DenseResetPhysical','W51DensePeriods','W51DenseOnline','W51DenseSharp'])
+        dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
+        separated={'W51BlackSeparated','W51BlackBurstWitness'}
+        if dense & separated:
+            targets.append('W51BlackBurstWitness')
+        if dense - separated:
+            targets.extend(['W51DenseResetPhysical','W51DensePeriods','W51DenseOnline','W51DenseSharp'])
     if 'gate-language' in groups:
         targets.extend(['W51PhaseGrowth','W51PhysicalComplexity'])
     if not targets:
@@ -120,4 +125,12 @@ if 'W51ThreeWitness' in seen:
             print(replay.stderr.decode(),file=sys.stderr)
             raise SystemExit(replay.returncode)
         (out/filename).write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51BlackSeparated' in seen:
+    location=base.parent/'dense-periods'
+    replay=subprocess.run([sys.executable,str(location/'check_separated.py'),'--verify',str(location)],capture_output=True)
+    (out/'black-separated.stderr').write_bytes(replay.stderr)
+    if replay.returncode:
+        print(replay.stderr.decode(),file=sys.stderr)
+        raise SystemExit(replay.returncode)
+    (out/'black-separated.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)

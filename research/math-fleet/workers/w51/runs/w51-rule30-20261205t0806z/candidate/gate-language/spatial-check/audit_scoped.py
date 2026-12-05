@@ -92,7 +92,8 @@ with zipfile.ZipFile(args.archive) as z:
            ('sync.json','check_sync.py',['W51NineWitness.lean','W51EasternSynchronization.lean'],None),
            ('three-data.json','check_witness_data.py',['W51ThreeRows.lean','W51ThreeWitness.lean'],None),
            ('three-deadline.json','all_columns.py',['W51ThreeWitness.lean'],None),
-           ('three-last-driver.json','check_last_driver.py',[],None)]
+           ('three-last-driver.json','check_last_driver.py',[],None),
+           ('black-separated.json','check_separated.py',['W51BlackSeparated.lean','W51BlackBurstWitness.lean'],None)]
     for filename,script,sources,argument in tasks:
         if filename not in z.namelist():
             continue
