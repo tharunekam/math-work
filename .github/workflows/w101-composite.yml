@@ -7,6 +7,7 @@ on:
       - 'research/math-fleet/workers/w101/packing/r121/joint_networks.py'
       - 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py'
       - 'research/math-fleet/workers/w101/packing/r121/half_squares.py'
+      - 'research/math-fleet/workers/w101/packing/r121/deferred_square.py'
       - 'research/math-fleet/workers/w101/packing/r121/composite_balance.py'
 permissions:
   contents: read
@@ -18,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        task: [pair-networks, fixed-anchors, composite-recipes, half-squares]
+        task: [pair-networks, fixed-anchors, composite-recipes, half-squares, deferred-a, deferred-b, deferred-c]
     env:
       OPENBLAS_NUM_THREADS: 1
       OMP_NUM_THREADS: 1
@@ -39,11 +40,12 @@ jobs:
             fixed-anchors) target=prefix_complements.py;;
             composite-recipes) target=composite_balance.py;;
             half-squares) target=half_squares.py;;
+            deferred-*) target=deferred_square.py;;
           esac
           changed=$(git diff-tree --no-commit-id --name-only -r HEAD)
           enabled=false
           if grep -Fxq "research/math-fleet/workers/w101/packing/r121/$target" <<< "$changed"; then enabled=true; fi
-          if test "$TASK" = half-squares && grep -Fxq '.github/workflows/w101-composite.yml' <<< "$changed"; then enabled=true; fi
+          if [[ "$TASK" == deferred-* ]] && grep -Fxq '.github/workflows/w101-composite.yml' <<< "$changed"; then enabled=true; fi
           echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
       - name: Run exact geometry search
         if: steps.select.outputs.enabled == 'true'
@@ -65,6 +67,9 @@ jobs:
             fixed-anchors) args=(prefix_complements.py "$RUNNER_TEMP/w101-pack" --cap 85 --milliseconds 1000 --max-models 500);;
             composite-recipes) args=(composite_balance.py "$RUNNER_TEMP/w101-pack");;
             half-squares) args=(half_squares.py "$RUNNER_TEMP/w101-pack" --cap 92 --order 14 --leaves 18);;
+            deferred-a) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 60 --from-n 39 --to-n 57 --nodes 350000 --cases 140);;
+            deferred-b) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 78 --from-n 58 --to-n 77 --nodes 230000 --cases 100);;
+            deferred-c) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 96 --from-n 78 --to-n 96 --nodes 150000 --cases 70);;
           esac
           printf '%q ' python -u "${args[@]}" > "$top/results/command.txt"
           python -u "${args[@]}" | tee "$top/results/output.txt"
