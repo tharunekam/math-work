@@ -1,6 +1,6 @@
 {
-  "status": "VERIFIED_COVER_THEOREMS_AND_PARTIAL_LAYER_EVIDENCE",
-  "scope": "The six arbitrary-rank cover declarations have a complete successful kernel run. The separate convex-layer family is tracked here with its first verified components and its initial failing diagnostics.",
+  "status": "VERIFIED_INNER_AND_COVER_THEOREMS_WITH_LAYER_REPLAY_PENDING",
+  "scope": "All seventeen inner-neighbor declarations and six arbitrary-rank cover declarations have complete successful kernel runs. The separate convex-layer family is tracked here with its first verified components and its initial failing diagnostics.",
   "canonical_geometry": {
     "upstream": "lefttosolve2/open-math-agents",
     "kind": "Canonical geometry prerequisite",
@@ -111,7 +111,14 @@
         "Quot.sound"
       ]
     },
-    "kernel_stdout": "CoverFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nCoverFocused.lean:1412:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    "kernel_stdout": "CoverFocused.lean:55:8: warning: declaration uses `sorry`\n'Erdos132.ExtremeLayerSupport.shielded_nonleaf_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_card_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_add_one_of_longer_star' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\nCoverFocused.lean:1412:15: warning: This simp argument is unused:\n  Nat.succ_eq_add_one\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_add, Nat.one_mul, Nat.mul_one]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n'Erdos132.ExtremeLayerSupport.contacts_nonisolates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.multiplicity_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.ExtremeLayerSupport.support_le_cover_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "artifacts": [
+      {
+        "id": 15938073218,
+        "name": "longer-pair-covers",
+        "digest": "sha256:22204551c1161af2efdd716ad29a2e24579ac11b7aef8dfcfa219047ff2e58c5"
+      }
+    ]
   },
   "previously_verified_components": {
     "Erdos132.WeightedNeighbors.card_arcs": [
@@ -135,5 +142,129 @@
     "upstream_commit": "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
     "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "verified_cover_source": "ead70a711f2f83dd8a1e274fbf498fc51369db38"
+  },
+  "verified_inner_suite": {
+    "verdict": "PASS",
+    "scope": "The full inner-neighbor geometry, including the optional nonleaf and leaf-count estimates, compiled in one run with all seventeen printed declaration closures approved.",
+    "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47529630532",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47529630532/job/145703696140",
+    "runner": "kernel",
+    "exit_code": 0,
+    "command": "lake env lean RankOneInner.lean",
+    "lean": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "source_sha256": [
+      "8bc4cd828d5ce8c1eb735ea4b3e9771e7acd40d8ff26b0c9601645192123efb2  upstream/statements/erdos-132.lean",
+      "80f98b45d418c36fd18b2a82686a8db7e952c98cda8e37be8d115894336e9477  upstream/reductions/erdos-132.R2.lean",
+      "5add3fef9ba8bd181ceab72fea27d818d3b1850b4a25dfe7a7ba8704e69212b2  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneInner.lean",
+      "30a29ef9749b4174dfb967977af0b5ffdca3093e5d4028340e6367b2d780810a  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerArcAlgebra.lean",
+      "9ff398c5041b56941a52f7ddd1a646931b814bf736cfdb9471354ad1af33b34d  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerThreeOuter.lean",
+      "e73234f3c79c0c046117b6d4344c0f08e1156cf5b9a16d1ff860a47c5d3c445f  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerRedCap.lean",
+      "c5a640f09c6c18f1e8047b79f1505bc72166cb3a539db43d55afccc882beffea  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerTwoRed.lean",
+      "1b3a32fc29843f26e0975bfbd3ccfa8682b155356598e023304980f080ce3544  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerEquilateral.lean",
+      "370c0f584883ad92b566eba2e51e1150c1acdc53a61994bb696a8a903929023e  evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/InnerBoundaryLeaf.lean"
+    ],
+    "exact_repository_commits": [
+      "9262731fe16f002f2931b4c2d93f223f0ca9230d",
+      "6ffa16ccc18ff4a1c5a7936487edf812ad147c00",
+      "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+    ],
+    "checked_axioms": {
+      "Erdos132.InnerArcAlgebra.other_nonpositive": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerRedCap.two_red_cap": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerRedCap.equilateral_location": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerRedCap.equilateral_unique": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerThreeOuter.support_nonpos": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerThreeOuter.far_boundary_le_two": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerThreeOuter.short_sandwich_impossible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerTwoRed.two_red_leaf": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerEquilateral.witness_location": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerEquilateral.same_chart_distance": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerEquilateral.equilateral_leaf": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.one_red_impossible": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.exists_leaf_of_inner_three": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.subset_has_leaf": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.nonleaf_blue_degree": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.leaf_count_lower": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Erdos132.InnerBoundaryLeaf.inner_blue_degree": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "kernel_stdout": "RankOneInner.lean:55:8: warning: declaration uses `sorry`\nRankOneInner.lean:1115:5: warning: Variable name `hx` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hx\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nRankOneInner.lean:1134:32: warning: Variable name `h₂` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h₂\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'Erdos132.RankOneInner.realized_upper' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.inner_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.edge_has_outer' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.sandwich_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.exists_leaf_of_three_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.inner_degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.RankOneInner.middle_no_other_inner' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerArcAlgebra.other_nonpositive' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerRedCap.two_red_cap' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerRedCap.equilateral_location' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerRedCap.equilateral_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\nRankOneInner.lean:1482:2: warning: Try `simp at count` instead of `simpa using count`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\n'Erdos132.InnerThreeOuter.support_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerThreeOuter.far_boundary_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerThreeOuter.short_sandwich_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\nRankOneInner.lean:1511:6: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nRankOneInner.lean:1511:6: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nRankOneInner.lean:1574:41: warning: Variable name `cv` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _cv\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n'Erdos132.InnerTwoRed.two_red_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerEquilateral.witness_location' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerEquilateral.same_chart_distance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerEquilateral.equilateral_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.one_red_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.exists_leaf_of_inner_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.subset_has_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.nonleaf_blue_degree' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.leaf_count_lower' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.InnerBoundaryLeaf.inner_blue_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "artifacts": [
+      {
+        "id": 15939158994,
+        "name": "rank-one-inner-kernel-arm64",
+        "digest": "sha256:2ce326c18d3022fc80fd0039d00d7f5b06e0f4540476909b4ba94bc6a239af6e"
+      }
+    ],
+    "receipt_repository": "tharunekam/math-work",
+    "receipt_commit": "76e73896c33c61870e0892d2880044a933ea9b51",
+    "receipt_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/hosted-complete-inner-geometry-kernel.json"
   }
 }
