@@ -12,13 +12,13 @@ private theorem thirdOfTriangle {V : Type*} [DecidableEq V] {G : SimpleGraph V}
   have hlt : ({a, b} : Finset V).card < s.card := by
     simpa only [Finset.card_pair hab, hs.card_eq] using (by decide : 2 < 3)
   obtain ⟨c, hc, hout⟩ := Finset.exists_mem_notMem_of_card_lt_card hlt
-  have hca : c ≠ a ∧ c ≠ b := by simpa using hout
+  have hca : c ≠ a ∧ c ≠ b := ⟨fun h => hout (by simp [h]), fun h => hout (by simp [h])⟩
   have hac := hs.isClique ha hc hca.1.symm
   have hbc := hs.isClique hb hc hca.2.symm
   have htri : G.IsNClique 3 {a, b, c} :=
     is3Clique_triple_iff.mpr ⟨hs.isClique ha hb hab, hac, hbc⟩
   refine ⟨c, hac, hbc, (Finset.eq_of_subset_of_card_le ?_ ?_).symm⟩
-  · simpa using And.intro ha (And.intro hb hc)
+  · exact Finset.insert_subset ha (Finset.insert_subset hb (Finset.singleton_subset_iff.mpr hc))
   · exact (hs.card_eq.trans htri.card_eq.symm).le
 
 /-- An edge with a unique common neighbor belongs to a unique three-clique. -/

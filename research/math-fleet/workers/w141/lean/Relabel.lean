@@ -22,7 +22,7 @@ theorem realizes_relabel {V : Type*} {G : SimpleGraph V} {xs : List V} {fb : V}
     have hmap : j < (names.map f).length := by simpa using hj
     simp [named, getElem?_eq_getElem hmap, getElem?_eq_getElem hj, List.getElem_map]
   constructor
-  · exact List.length_map
+  · simp
   · apply List.pairwise_map.mpr
     refine List.Pairwise.imp_of_mem ?_ distinct
     intro i j hi hj hij eq
