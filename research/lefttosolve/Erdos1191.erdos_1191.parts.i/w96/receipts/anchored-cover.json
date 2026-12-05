@@ -1,0 +1,44 @@
+{
+  "commit": "f3e1011db4863a963c1b0a960c5626db6e7b14df",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W96AnchoredCover.lean": {
+      "sha256": "fd37721aa05b8ed9dee52f7e74a4bdad1b821ec6f5fe8e10e46b2a653ef7ce5e",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W96AnchoredCover.olean",
+          "W96AnchoredCover.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W96AnchoredCover.difference_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AnchoredCover.disjoint_blocks_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AnchoredCover.two_anchor_cover_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AnchoredCover.prefix_1_2_7' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    }
+  }
+}
