@@ -70,8 +70,10 @@ theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤ m-p)
         · exact ⟨a,ha,same⟩
       obtain ⟨z,hz,vz⟩ := varies
       obtain ⟨dv,dz,_,dis,_,_⟩ := W112.TraceBudget.mixed_large hv hz vz big minTwo small notAll unlike budget
+      change (traces M p T v).card=3 at dv
+      change (traces M p T z).card=2 at dz
       exact W112.TraceExceptional.no_disjoint_five hp dt degrees stop (Finset.mem_compl.mp hv)
-        (Finset.mem_compl.mp hz) (fun eq => vz (eq ▸ rfl)) (unlike v hv z hz vz) uniquePair dis (by omega)
+        (Finset.mem_compl.mp hz) (fun eq => vz (eq ▸ rfl)) (unlike v hv z hz vz) uniquePair dis (by rw [dv,dz])
     · push Not at large
       have two (w : Fin m) (hw : w∈W) : (F w).card=2 := Nat.le_antisymm (large w hw) (minTwo w hw)
       obtain ⟨allPairs,_⟩ := W112.TraceBudget.small_case ha hb (Ne.symm bDiff) two
