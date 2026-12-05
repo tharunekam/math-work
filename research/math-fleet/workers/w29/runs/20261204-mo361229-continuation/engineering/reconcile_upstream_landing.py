@@ -25,6 +25,12 @@ def main():
     if observed_statement != layout['root_statement_git_blob']:
         raise SystemExit('The registered statement changed at the selected upstream revision.')
 
+    paths = {row['upstream_path'] for row in layout['files']}
+    if (len(paths) != 14 or len(layout['files']) != 14
+            or sum(path.startswith('reductions/') for path in paths) != 5
+            or sum(path.startswith('proofs/') for path in paths) != 9):
+        raise SystemExit('Expected five distinct reductions and nine distinct proofs in the filing manifest.')
+
     observed = {}
     for directory in ('proofs', 'reductions'):
         for record in git('ls-tree', '-z', tree + ':' + directory).split(b'\0'):
