@@ -1,0 +1,21 @@
+name: Retrieve the verified clean H1 Git bundle using GitHub retry headers
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/recover_clean_bundle.py', '.github/workflows/w40-read-clean-bundle.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/recover_clean_bundle.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/recover_clean_bundle.py
