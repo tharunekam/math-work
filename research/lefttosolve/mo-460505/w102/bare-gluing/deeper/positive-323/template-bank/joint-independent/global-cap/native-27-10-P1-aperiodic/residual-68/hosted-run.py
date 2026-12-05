@@ -119,6 +119,10 @@ def main(lane,scratch):
     req=json.loads(git("show",trigger+":"+str(REQUEST)))
     if req.get("source_commit")!=PIN or req.get("roster")!=ROSTER or req.get("format")!=1:
         raise ValueError("Unrecognized source pins")
+    bound={"driver":REL/"hosted-run.py","workflow":Path(".github/workflows/w102-marked-native-ancestors.yml")}
+    if any(hashlib.sha256(git("show",trigger+":"+str(path))).hexdigest()!=req.get("sha256",{}).get(key)
+           for key,path in bound.items()):
+        raise ValueError("The manifest and the checked-out control files do not agree")
     git("fetch","--quiet","--no-tags","--depth=1","origin",PIN)
     manifest=json.loads(git("show",PIN+":"+str(REL/"roster.json")))
     all_ids=manifest["new_complete_marked_membership_screen_order"]
