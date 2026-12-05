@@ -43,5 +43,8 @@ def compare(row):
 
 
 if __name__=="__main__":
-    data=json.loads((ROOT/"heartbeat-replay-2013.json").read_bytes())
+    receipt_name = sys.argv[1] if len(sys.argv) == 2 else "heartbeat-replay-2013.json"
+    if Path(receipt_name).name != receipt_name:
+        raise ValueError("receipt must be in the operations directory")
+    data=json.loads((ROOT/receipt_name).read_bytes())
     print(json.dumps([compare(r) for r in data["transactions"]],indent=2))
