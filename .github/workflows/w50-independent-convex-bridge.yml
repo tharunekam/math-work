@@ -23,10 +23,10 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w50
             cleanup/issue84-divisor-density-proof-review/checker
-      - name: Read the three pinned membership and geometry repairs
+      - name: Read the pinned membership, geometry, and outlier-frequency repairs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9b99ab23f1220ceed67eb87d1acbee655ee5c92d
+          ref: 76475844ca685985e71ddfedb6b7ec4baeba892e
           path: repairs
           persist-credentials: false
           sparse-checkout: |
@@ -105,13 +105,14 @@ jobs:
           lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean
           cp "$patched/TwoOutside.lean" TwoOutside.lean
           check_module TwoOutside
-          python - "$packet" <<'PY'
+          python - "$packet" "$patched" <<'PY'
           from pathlib import Path
           import sys
           base = Path(sys.argv[1]) / "symmetry"
           p = " (altman : OMA.R_erdos_132_R1_H1_R1.H1) (rigidity : OMA.R_erdos_132_R1_H1_R1.H3)"
           for name, terms in [("CentralTwoOutside", ["two_outside_convex", "near_convex_even"]), ("OutlierRare", ["two_rare_of_outlier_edge", "near_convex_without_center"])]:
-              code = (base / (name+".lean")).read_text().replace("import CanonicalAltman\n", "").replace("import CanonicalRigidity\n", "")
+              source = Path(sys.argv[2]) if name == "OutlierRare" else base
+              code = (source / (name+".lean")).read_text().replace("import CanonicalAltman\n", "").replace("import CanonicalRigidity\n", "")
               code = code.replace("OMA.canonicalAltman OMA.canonicalRigidity", "altman rigidity").replace("import CentralTwoOutside\n", "import CentralTwoOutsideConditional\n").replace("exact near_convex_even A", "exact near_convex_even altman rigidity A")
               for term in terms:
                   assert code.count("theorem "+term+" ") == 1
@@ -137,7 +138,11 @@ jobs:
           check_module CanonicalAltman
           check_module CanonicalRigidity
           for name in CentralTwoOutside OutlierRare; do
-            cp "$packet/symmetry/$name.lean" "$name.lean"
+            if [[ "$name" == OutlierRare ]]; then
+              cp "$patched/$name.lean" "$name.lean"
+            else
+              cp "$packet/symmetry/$name.lean" "$name.lean"
+            fi
             check_module "$name"
           done
           exit "$failed"
