@@ -11,7 +11,7 @@ open scoped BigOperators Classical
 
 namespace MathFleet.W58.FrameSlot
 
-variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+variable {A B : Type*} [Fintype A] [Fintype B] [DecidableEq B]
 
 private def relabelFiber (a : A) (i j : B) :
     {e : A ↪ B // e a = i} ≃ {e : A ↪ B // e a = j} :=
