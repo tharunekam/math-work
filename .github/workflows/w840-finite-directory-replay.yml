@@ -1,0 +1,43 @@
+name: Verify all finite candidate and publisher paths in the completed 51,754-PR roster
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-finite-directory-replay.yml', 'research/math-fleet/workers/w840/priority/finite-current-directories.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {shard: 0, os: windows-2025}
+          - {shard: 1, os: macos-15}
+          - {shard: 2, os: windows-2022}
+          - {shard: 3, os: ubuntu-22.04}
+          - {shard: 4, os: windows-2025}
+          - {shard: 5, os: macos-15}
+          - {shard: 6, os: windows-2022}
+          - {shard: 7, os: ubuntu-24.04}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Check the frozen roster, every head and each distinct proof directory against the registered paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+        run: python -I -u research/math-fleet/workers/w840/priority/finite-current-directories.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-directories-${{ matrix.shard }}-${{ github.run_id }}
+          path: direct-filing-evidence/
+          retention-days: 30

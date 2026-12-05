@@ -47,6 +47,7 @@ def main():
         if i == 7:
             data = tail["prize-601-final-exact-root-7"]
             run_id = 47577315017
+            assert data["id"] == 15957997738 and data["digest"] == "sha256:61beb59e0eb388f42a56a933fd89b81342ac1747262e9becb2f71339a9176676"
             assert data["workflow_run"]["head_sha"] == "5066b0b06e2f340e8391c85ec8c64ca6e8443c96"
         else:
             data = archives["prize-601-exact-root-"+str(i)]

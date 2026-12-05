@@ -50,7 +50,8 @@ def hits(value, key=""):
 
 
 def run():
-    baseline = (ROOT / "cash-roots.json").read_bytes()
+    baseline_path = (ROOT / "cash-roots.json").as_posix()
+    baseline = git("show", "HEAD:"+baseline_path)
     assert digest(baseline) == "6c3fda6ef6e49109bf9a08cce4f953bbdaed7062"
     old = json.loads(baseline)
     current = refs("research/math-fleet/w*")
