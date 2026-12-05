@@ -2,6 +2,10 @@
 
 The proof filed in [PR #181096](https://github.com/lefttosolve2/open-math-agents/pull/181096) applies a reduction to two earlier Erdős 142 proofs. The proof in [PR #181461](https://github.com/lefttosolve2/open-math-agents/pull/181461) applies a reduction to four earlier Busy Beaver proofs. Both files inline those contributions before the final application. The two PR descriptions originally recorded their local Lean checks without naming the source authors.
 
+On December 5, 2026, the canonical merger integrated the original head of #181096 as its second parent and preserved the submitted proof blob `b9a981b79c5059767ecf1926879ed1759eb70980`. The public ledger credits @tharunekam for assembling the proof from the sources below. [Canonical merge](https://github.com/lefttosolve2/open-math-agents/commit/46a8ec253e07c0e5272ef27311b2b7180b4480b3) · [Original accepted check](https://github.com/lefttosolve2/open-math-agents/actions/runs/46827572397/job/143276341852) · [Public ledger](https://www.lefttosolve.com/api/ledger?pr=181096)
+
+The individual problem card still showed `solved=false` at 11:07 UTC. The merger recorded the original run and head in `done.list` and listed the PR for a credit retry. [Merger checkpoint](https://github.com/lefttosolve2/open-math-agents/tree/344cef47d31622aa63b2795dee691c58f70ed619) · [Checker and landing receipts](checks/receipts.json)
+
 ## Matched sources
 
 | Filing | Section in the filed proof | Earlier source | Aligned lines in the filed section |
