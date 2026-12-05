@@ -82,11 +82,11 @@ Both examples fail ordinary saturation. They establish that acyclicity of this l
 
 
 The cycle length is unbounded. For any $m\ge3$, take coordinates $0,1,\ldots,m$, put $\sigma(j)=j+1$ cyclically on $\{1,\ldots,m\}$, and retain, for each $j$, precisely the path
-$
+$$
  e_j\;\longleftrightarrow\;e_j+e_{\sigma(j)}
  \;\longleftrightarrow\;e_0+e_j+e_{\sigma(j)}
  \;\longleftrightarrow\;e_0+e_j.
-$
+$$
 Here vertices are subsets of axes and addition is symmetric difference. The $m$ paths have disjoint vertex sets, since the cycle has no reverse arcs. In either facet perpendicular to coordinate zero, the retained transverse edges form a matching with exactly one edge of each direction. Consequently a square not using coordinate zero has at most one retained edge. A square using coordinate zero either contains the two copies of one transverse edge and exactly one vertical edge (three edges), or contains no transverse edge. In the latter case at most one vertical edge can be retained, since all retained vertical edges have transverse endpoints of Hamming weight two. This proves the no-two and square-free conditions in every dimension.
 
 For the missing root edge $h=\{0,e_0\}$, all $m$ other axes lie in $J(h)$, and a translated root edge has a detour exactly when its two transverse labels are $j,\sigma(j)$. Thus its directed graph is precisely the directed $m$-cycle. The retained graph is a disjoint union of three-edge paths, and so is balanced. Its edge count is $3m$, with $m$ three-edge faces and $3m(m-1)$ one-edge faces.
@@ -110,29 +110,86 @@ This example still satisfies the conjectured cone inequality, with the stronger 
 
 
 The same example gives an exact limitation on a decomposition by the Perron spaces of the empty-diagonal graph. Let $C=A_K$, so $C^2=4I$ and $C\mathbf1=2\mathbf1$. Let $Q$ be the ordinary adjacency of $Q_2$, $D$ its parity diagonal, and $P$ the permutation flipping both old coordinates. Then
-$
+$$
  A_H=-Q\otimes I+D\otimes C,\qquad A_H^2=6I+2P\otimes I.
-$
+$$
 The graph $B=P\otimes I$ is a disjoint union of edges. On its Perron eigenspace, consisting of functions constant on each opposite old-corner pair, the signed adjacency is
-$
+$$
  \begin{pmatrix}C&-2I\\-2I&-C\end{pmatrix},
-$
+$$
 whose square is $8I$. The nonnegative vector $(\mathbf1,0)$ has Rayleigh quotient two in this space. Thus restricting to singular values larger than $\sqrt6$ can retain positive quadratic energy on the nonnegative cone. The replay verifies $A_H^2u=8u$ and $u^\mathsf{T}A_Hu=2\|u\|_2^2$ using integer arithmetic on all 64 vertices.
+
+
+## Classification when each vertex meets at most one empty square
+
+Suppose $H\subseteq Q_n$ has only zero-, one-, and three-edge squares, and each vertex belongs to at most one empty square. If an empty square exists, it forces $n\ge2$ and the following structure for a pair of directions $i,j$.
+
+* The empty squares are precisely all $2^{n-2}$ squares parallel to $i,j$.
+* All edges in directions $i,j$ are absent.
+* On fixing those two bits, the four remaining facets are $K,K^c,K^c,K$, where every square of $K\subseteq Q_{n-2}$ has odd edge count.
+
+To prove this, every three-cube has an even number of empty faces. Its six face-edge counts sum to twice its edge count; every nonempty face is odd, so the number of empty faces is even. Fix an empty square and one external axis. None of the four adjacent faces in this three-cube can be empty, since they share vertices with the chosen face. Its opposite face must therefore be empty. Iterating the external coordinate translations produces the full parallel family. Those faces cover every vertex, so the incidence assumption excludes every other empty square. In a mixed square using one of $i,j$, both edges in that old direction are absent; the square must now have one edge, which proves the alternating-complement assertion.
+
+Consequently the edge density is exactly
+$$
+ p(H)=\frac{n-2}{2n},
+$$
+and the signed adjacency satisfies the stronger cone bound
+$$
+ u^\mathsf{T}A_Hu\le\sqrt{n-2}\,\|u\|_2^2
+ \qquad(u\ge0).
+$$
+Indeed, the two absent directions contribute nonpositively to the quadratic form. The signed adjacency in each remaining facet squares to $(n-2)I$, since all its squares have negative sign product. Sum its spectral upper bounds over the four facets. The argument includes $n=2$, when the residual facets are points and the upper bound is zero.
+
+The degree of the empty-diagonal graph $B$ at a vertex is exactly its number of incident empty squares. Thus this also classifies every nonempty case with $\Delta(B)\le1$. The isolate-free six-cube above belongs to this complete class.
+
+The existing complete catalogues independently check the classification, including every absent old edge, every residual facet-complement identity and the exact edge count. The numbers of nonempty single-incidence cases in dimensions $1,2,3,4$ are respectively $0,1,6,48$; these appear as the field **singleEmptyIncidence** in the receipt.
+
+
+## Completion from one facet with no empty square
+
+An empty-free coordinate facet supplies an explicit completion. If a no-two square-free graph has such a facet, then it has a fully frustrated signed completion containing every retained edge. In particular it satisfies
+$$
+ u^\mathsf{T}A_Hu\le\sqrt n\,\|u\|_2^2
+ \qquad(u\ge0).
+$$
+
+Order the vertices with the chosen facet first and write
+$$
+ A_H=\begin{pmatrix}C&D\\D&E\end{pmatrix},
+$$
+where $D$ is the diagonal matrix of the rung signs. Every square of $C$ is odd, so $C^2=(n-1)I$. The mixed face condition gives
+$$
+ E\le-DCD
+$$
+entrywise. If both rungs are positive, the two horizontal signs are opposite. If one rung is positive and the other negative, the horizontal signs agree. If both rungs are negative, the horizontal edges cannot both be retained, which gives the indicated inequality. Entries outside the host edges are zero on both sides.
+
+Define the explicit completion
+$$
+ M=\begin{pmatrix}C&D\\D&-DCD\end{pmatrix}.
+$$
+It agrees with the original chosen facet and all rungs, dominates $A_H$ entrywise, and has a negative sign product on every square. Moreover $D^2=I$ and direct block multiplication gives $M^2=nI$. Entrywise domination is valid in the quadratic form for $u\ge0$, and the spectral bound for $M$ proves the displayed inequality. The argument includes $n=1$, where the facet has one vertex.
+
+The ratio of the completed signing to the standard Clifford signing has product one around every square. Products of these ratios along paths from a fixed vertex are well-defined, since consecutive coordinate flips commute across a square and repeated flips cancel. These path products give a vertex switching between the two signings, so the retained graph is balanced. Therefore an unbalanced no-two graph must contain an empty square in each of its $2n$ coordinate facets.
+
+If the original graph is ordinarily saturated, the completion cannot add any edge: adding one edge from a square-free supergraph would still be square-free. Hence every ordinarily saturated no-two graph with such a facet is already fully frustrated and has no empty square.
+
+The complete Q1--Q4 replay constructs this matrix completion for one qualifying facet of every eligible graph. It checks every completed edge, entrywise containment, preservation of the chosen facet and rungs, oddness of every completed square, and the saturation conclusion. The added **facetCompletion** receipt fields count eligible graphs, strict completions and the maximum number of added edges.
 
 ## A square-free cone counterexample with two-edge faces
 
 The three-dimensional mask $\mathtt{666}$ retains the six-cycle on vertices $1,2,3,4,5,6$. Its six faces each have two retained edges. For $u$ equal to one on these six vertices and zero on $0,7$,
-$
+$$
  u^\mathsf{T}A_Hu=12,\qquad \|u\|_2^2=6,\qquad
  \frac{u^\mathsf{T}A_Hu}{\|u\|_2^2}=2>\sqrt3.
-$
+$$
 This is an explicit failure of the cone inequality in the unrestricted square-free class.
 
 ## Reproduction
 
 Run `node no_two_spectral_checks.js` and compare stdout byte-for-byte with `no_two_spectral_checks.json`. The source contains the complete enumeration, potential check, signed-cycle search and finite constraint solver. These are executable finite certificates. Pinned Lean verification is a separate task.
 
-## A useful equivalent cone formulation
+## Equivalent cone formulation
 
 Writing the signed adjacency in parity blocks as $A_H=\begin{pmatrix}0&K\\K^\mathsf{T}&0\end{pmatrix}$, the conjecture is equivalent to
 $$

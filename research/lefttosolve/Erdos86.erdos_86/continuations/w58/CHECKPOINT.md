@@ -1,3 +1,11 @@
+## Exact completion classes in the no-two regime, 2026-12-05T23:54:54Z
+
+The updated no_two_spectral_checks note proves two all-dimensional structural statements. When every vertex belongs to at most one empty square and an empty square exists, the entire empty set is one parallel family. Its two directions are absent, the four residual facets alternate a graph and its complement, and the cone bound improves to sqrt(n−2).
+
+When any coordinate facet is empty-free, the explicit block signing [[C,D],[D,−DCD]] contains the original graph and squares to nI. This supplies a fully frustrated completion and the conjectured sqrt(n) cone bound. Ordinary saturation then forces the original graph to be covered. The proof includes the direct vertex-switching construction for the balance corollary.
+
+An independent complete Q1–4 replay checked the classification in 0,1,6,48 cases and the completion in 2,9,194,79824 cases, including 0,1,66,47056 strict completions. Every prior catalogue, cycle, bounded-search and isolate-free result is preserved. The full replay exited successfully after34.746s and stdout byte-matched its committed receipt. These are written finite proofs and executable checks. The universal no-two cone inequality and the exact Erdős 86 root remain open.
+
 ## Finite rank-transport repair, 2026-12-05T23:53:30Z
 
 Pinned run47558893811 completed with two actual elaboration errors in LinkRankTransport. The degree bound needed its local definition unfolded. The suffix reindexing needed a final reflexive equality closed explicitly. The unchanged LinkRankMinimum then failed because its prerequisite olean was absent. The full 87,267-byte job log and exact error receipt are archived. The failed module's sorryAx outputs are rejected.

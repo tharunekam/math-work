@@ -75,11 +75,74 @@ function fourMasks(three) {
   verify(new Set(out).size===out.length,'distinct facet decompositions');
   return out;
 }
+
+/* If each vertex meets at most one empty square, empties are one parallel
+   family and the four residual facets alternate with their complements. */
+function singleEmptyIncidence(c,H) {
+  const empty=c.faces.map((f,k)=>f.every(e=>!H[e])?k:-1).filter(k=>k>=0);
+  if(!empty.length)return false;
+  const incidence=Array(c.size).fill(0);
+  for(const k of empty){
+    const vertices=new Set(c.faces[k].flatMap(e=>c.edges[e].slice(0,2)));
+    verify(vertices.size===4,'four empty-square corners');
+    for(const x of vertices)++incidence[x];
+  }
+  if(incidence.some(b=>b>1))return false;
+  const pair=[...new Set(c.faces[empty[0]].map(e=>c.edges[e][2]))].sort((a,b)=>a-b);
+  verify(pair.length===2,'empty-square direction pair');
+  const [i,j]=pair;
+  verify(incidence.every(b=>b===1)&&empty.length===2**(c.n-2),'complete single-incidence coverage');
+  for(const f of c.faces){
+    const parallel=f.every(e=>c.edges[e][2]===i||c.edges[e][2]===j);
+    verify(f.every(e=>!H[e])===parallel,'precisely one parallel empty family');
+    if(!parallel)verify((f.reduce((a,e)=>a+H[e],0)&1)===1,'all other faces odd');
+  }
+  verify(c.edges.every(([, ,k],e)=>(k!==i&&k!==j)||H[e]===0),'both empty directions absent');
+  for(let x=0;x<c.size;++x)for(let k=0;k<c.n;++k)if(k!==i&&k!==j){
+    verify(H[c.id(x^(1<<i),k)]===1-H[c.id(x,k)],'first facet complement');
+    verify(H[c.id(x^(1<<j),k)]===1-H[c.id(x,k)],'second facet complement');
+  }
+  verify(H.reduce((a,h)=>a+h,0)===(c.n-2)*2**(c.n-2),'exact density of classified graphs');
+  return true;
+}
+
+
+/* Complete from one empty-free facet. The opposite horizontal sign becomes
+   -D(x)*C(x,y)*D(y), with the original rung signing D. */
+function coveredFacetCompletion(c,H) {
+  let chosen=null;
+  for(let axis=0;axis<c.n&&chosen===null;++axis)for(let side=0;side<2&&chosen===null;++side){
+    const inside=c.faces.filter(f=>f.every(e=>c.edges[e].slice(0,2).every(x=>((x>>axis)&1)===side)));
+    if(inside.every(f=>f.reduce((a,e)=>a+H[e],0)!==0))chosen={axis,side};
+  }
+  if(chosen===null)return null;
+  const {axis,side}=chosen,M=H.slice(),sign=e=>2*H[e]-1;
+  for(let e=0;e<c.edges.length;++e){
+    const[x,y,k]=c.edges[e];
+    if(k===axis||((x>>axis)&1)===side)continue;
+    const xx=x^(1<<axis),yy=y^(1<<axis);
+    const value=-sign(c.id(xx,axis))*sign(c.id(xx,k))*sign(c.id(yy,axis));
+    M[e]=(value+1)/2;
+  }
+  verify(M.every((v,e)=>v===0||v===1),'completion signs');
+  verify(M.every((v,e)=>v>=H[e]),'completion dominates the original graph');
+  verify(c.faces.every(f=>(f.reduce((a,e)=>a+M[e],0)&1)===1),'all completed squares odd');
+  verify(c.edges.every(([x,y,k],e)=>(k!==axis&&((x>>axis)&1)!==side)||M[e]===H[e]),
+    'chosen facet and rungs unchanged');
+  return {axis,side,added:M.reduce((a,v,e)=>a+v-H[e],0)};
+}
+
 function catalogue(n,masks) {
-  const c=cube(n),report={n,count:masks.length,byEdges:{},balanced:0,saturated:0,saturatedWithEmpty:0};
+  const c=cube(n),report={n,count:masks.length,byEdges:{},balanced:0,saturated:0,saturatedWithEmpty:0,singleEmptyIncidence:0,
+    facetCompletion:{eligible:0,strict:0,maxAdded:0}};
   for(const h of masks) {
     const H=bits(c,h),s=stats(c,H);
     verify(s.histogram[2]===0&&s.histogram[4]===0,'catalogue face condition');
+    if(singleEmptyIncidence(c,H))++report.singleEmptyIncidence;
+    const completed=coveredFacetCompletion(c,H);
+    if(completed){++report.facetCompletion.eligible;if(completed.added)++report.facetCompletion.strict;
+      report.facetCompletion.maxAdded=Math.max(report.facetCompletion.maxAdded,completed.added);
+      if(s.saturated)verify(completed.added===0,'saturated graph equals its odd completion');}
     report.byEdges[s.edges]=(report.byEdges[s.edges]||0)+1;
     verify(phase(c,H)!==null,'balanced through dimension four'); ++report.balanced;
     if(s.saturated) {++report.saturated;if(s.histogram[0])++report.saturatedWithEmpty;}
