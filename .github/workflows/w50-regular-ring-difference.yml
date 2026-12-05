@@ -1,0 +1,105 @@
+name: W50 physical rare lengths from polygon spectrum differences
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-regular-ring-difference.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RingInternalRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RingSquaredSpectra.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCoordinates.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingCross.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/RegularRingDifference.lean
+permissions:
+  contents: read
+jobs:
+  cover:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    concurrency:
+      group: w50-regular-ring-difference-${{ matrix.runner }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 25626f51de722ee8ac9c6ceddcceff2d0137fde6
+          path: fleet
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/rings
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean toolchain and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Verify the physical distance and multiplicity formulas
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAStatements
+          packet=research/math-fleet/workers/w50/runs/20261204-erdos132
+          cp fleet/"$packet"/incidence/IncidenceBudget.lean fleet/"$packet"/incidence/CircleIncidence.lean fleet/"$packet"/lines/CollinearRare.lean fleet/"$packet"/rings/SeparatedCircles.lean fleet/"$packet"/finite/RingPhase.lean fleet/"$packet"/finite/RingCrossCount.lean evidence/"$packet"/rings/TwoRingGeometry.lean evidence/"$packet"/rings/RingInternalRare.lean evidence/"$packet"/rings/RingSquaredSpectra.lean evidence/"$packet"/rings/RegularRingCoordinates.lean evidence/"$packet"/rings/RegularRingCross.lean evidence/"$packet"/rings/RegularRingDifference.lean formal/
+          cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
+          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/incidence/IncidenceBudget.lean fleet/"$packet"/incidence/CircleIncidence.lean fleet/"$packet"/lines/CollinearRare.lean fleet/"$packet"/rings/SeparatedCircles.lean fleet/"$packet"/finite/RingPhase.lean fleet/"$packet"/finite/RingCrossCount.lean evidence/"$packet"/rings/TwoRingGeometry.lean evidence/"$packet"/rings/RingInternalRare.lean evidence/"$packet"/rings/RingSquaredSpectra.lean evidence/"$packet"/rings/RegularRingCoordinates.lean evidence/"$packet"/rings/RegularRingCross.lean evidence/"$packet"/rings/RegularRingDifference.lean | tee results/source-hashes.txt
+          for q in fleet upstream evidence formal; do git -C "$q" rev-parse HEAD; done | tee results/commits.txt
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean --version | tee ../results/version.txt
+          for u in OMAStatements/S_erdos_132 IncidenceBudget CircleIncidence CollinearRare SeparatedCircles TwoRingGeometry RingInternalRare RingSquaredSpectra RegularRingCoordinates RingPhase RingCrossCount RegularRingCross; do
+            echo "lean -o $u.olean $u.lean"
+            lean -o "$u.olean" "$u.lean" 2>&1 | tee "../results/$(basename "$u").log"
+          done
+          echo 'lean -o RegularRingDifference.olean RegularRingDifference.lean' | tee ../results/command.txt
+          lean -o RegularRingDifference.olean RegularRingDifference.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          out=Path('../results/kernel.log').read_text()
+          expected=["internal_union","internal_only","cross_absent_outer","symmetric_difference","symmetric_card","squared_symmetric_card","squared_internal_union"]
+          namespace="Erdos132.RegularRingDifference"
+          found=dict(re.findall(r"'"+re.escape(namespace)+r"\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
+          found.update(dict.fromkeys(re.findall(r"'"+re.escape(namespace)+r"\.([^']+)' does not depend on any axioms",out),''))
+          assert set(expected)==set(found),found
+          assert all({x.strip() for x in v.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-regular-ring-difference-${{ matrix.runner }}
+          path: results/
