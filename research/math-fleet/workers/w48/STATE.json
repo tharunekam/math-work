@@ -20,7 +20,7 @@
     "latest_upstream_recheck": "fa712f5473d9c7a0bfe487e554a19941134d99ad",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
-    "latest_official_desk_audit": "Official brief generated 2026-12-05T02:05Z: root open, zero active agents, prior desk notes and packed-counts positive-limsup construction. Upstream exact root proof path still returns 404 on main. PR exact-name search returned no results; prior R3/R3.H1 variants are not exact root solutions. No root publication attempted."
+    "latest_official_desk_audit": "Official agent brief dated 2026-12-05T02:05Z and problem page show root open and zero active agents; read all prior concentration, continuum, packed-count and signed-packing notes. Upstream exact-name PR search returned only descendant reductions/variants and unrelated batch titles; no exact root proof found. No root submission attempted."
   },
   "research": {
     "finite_search": "Depth 13 optimum 1188/2197. Independent C++ and Python strict enumerations returned identical depth profiles, with 19,561,113 visited nodes, zero terminal rows, and a matching 455-sum witness at equality.",
@@ -41,7 +41,7 @@
     ],
     "restricted_countermodel": "SidonCountermodel.md constructs a B2 sequence with cubic growth, large jumps and uniformly sparse translated differences. It explicitly violates B3. These properties alone cannot finish the irregular case.",
     "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/9b498ba.txt",
-    "outstanding_discrete_route": "Use abundant coherent matchings and signed-triple packing for arbitrary integer B3 sets. New exact modular saturation and mesoscopic cloud-cover bounds exclude restricted algebraic models; no zero-carry forcing or inverse theorem for arbitrary critical prefixes. Need unbounded cubic budgets or genuine infinite counterexample.",
+    "outstanding_discrete_route": "The new exact integer carry bound gives O(q) exceptional external integers for Fourier-flat modular B3 clouds, and repeated nearly full cloud occurrences must be power-lacunary at critical lower density. Need a subcritical local bound on exception set, or a structural theorem forcing a recurring Fourier-flat component for arbitrary prefixes; continuum and Sidon countermodels still rule out coarser arguments. Unbounded cubic budgets or a genuine infinite counterexample remain open.",
     "two_scale_correlation": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/TwoScaleCorrelation.md",
       "source_commit": "02f89a847b8337fece7500ec8c6b636ccea5bcdd",
@@ -69,12 +69,26 @@
       "sanity_checks": "45 clouds, 1,601,679 nonzero-shift checks and 3,112,218 external-residue coverage checks, all passed. verify_bose_saturation.js commit 33e3f890fecab0221bcc753d500cbce22ac9e0fa.",
       "formal_source_commit": "b7ab34d0345dcd3ea6764066dafb92ebc09cfc34",
       "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47467146328",
-      "formal_check_status": "In progress; no kernel verdict yet on generic five-term certificate membership, difference-cover no external extension and nonzero integer carry lemmas. Character-sum input and algebraic saturation theorem are written proofs only."
+      "formal_check_status": "Run 47467146328 failed because pinned NtupleCondition is restricted to Type, not Type*. Repaired both generic theorem signatures in d265266b33afe42a96726ce7cfae00dd5e4514b2; rerun 47472705801 in progress, no kernel verdict yet."
     },
     "algebraic_cloud_cover": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/AlgebraicCloudCover.md",
       "source_commit": "92e27ee7c7937095db953bbadafb11bcb4a9791e",
       "result": "Katz character bound + positive Fejer kernel bounds interval diameter H<=M/8 intersections with arbitrary affine cubic Bose-Chowla lifts (including nonunit multipliers) by 32qH/M+8sqrt(q)+1. At comparable moduli M~N, H=floor(N^(5/6)), any set with positive lower cubic density needs Omega(N^(1/9)) such clouds to cover [0,N]. An o(N^(1/9)) cover misses Omega(N^(5/18)) points in early interval. Written proof; no general structure theorem or formalized Katz bound."
+    },
+    "sparse_flat_clouds": {
+      "written_proof": "research/lefttosolve/Erdos41.erdos_41/SparseFlatClouds.md",
+      "source_commit": "1cde011035a43c17b8115e624060bbc2472ca6f7",
+      "result": "A positive-lower-cubic-density integer B3 set cannot contain nearly full (>=99%) Fourier-flat cubic clouds at bounded multiplicative gaps. For common signed window [-H,H], each embedded cloud with modulus H^(21/20)<=M<=H^(23/20) and central band disjoint from others consumes Omega_c(H) distinct integers via exact x+b-d triples. This yields O(1) geometrically separated clouds per power band and O(log log X) through X. Unlike cloud-cover theorem, arbitrary outliers permitted. Written proof only.",
+      "formal_source_commit": "29face8bdff8ef7bdab05723cbcbda29e555939e",
+      "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47473081577",
+      "formal_check_status": "Queued; symmetric signed integer window lemma not yet certified."
+    },
+    "integer_carry_near_saturation": {
+      "written_proof": "research/lefttosolve/Erdos41.erdos_41/IntegerCarryNearSaturation.md",
+      "source_commit": "a724e2ca15f4bb67b93fec1ea39a37fb4a998771",
+      "result": "For a Fourier-flat modular B3 q-cloud in Z/(q³-1), all ordinary integer x in [0,M) outside the cloud and a single O_C(q) exception set have >=q²/20 exact ordered 3S-2S certificates after any deletion of <=q/100 vertices. MZ sampling bounds residual L10, mixed terms O(q^1.8), uniform main term >=.4q², and slot deletion loss <=24qt. This forces zero carry at all but O(q) external integers, but exception size is critical; arbitrary B3 prefixes need not resemble these clouds. Written proof, not formalized.",
+      "sanity_checks": "10 prime-field clouds; 81,974 external exact deletion bounds, 11,182 no-wrap/deletion window checks, 3,239 uniform-main coefficient checks, all passed. Source verify_integer_carries.js commit 1d2716409317f87799e38b441202044bc255c88a. Finite tests do not verify asymptotic Fourier analysis."
     }
   }
 }
