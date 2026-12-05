@@ -1,0 +1,33 @@
+# Sharp mixed-rank transport for every signed prefix sector and every subset
+
+Fix any shortest prefix word w of length l for the original four generators of SL₂(Z/n). Let X be any subset of its radius-d geodesic sector. Let N(X) consist of the genuine one-step right predecessors of X in the same sector, and let N²(X)=N(N(X)). For every principal level and d≥l+4,
+
+    |X| ≤ |N(X)|+|N²(X)|+2.
+
+There is one simultaneous assignment of all sector vertices to the disjoint union of the two preceding ranks, each physical vertex with capacity one, plus at most one extra slot at each of the two pure residual parents wT^(±(d−1−l)). Any assigned vertex in the older rank is an actual two-step right geodesic ancestor in the same sector. Thus the additive term for a given subset is at most the number of those pure parents in N(X). For either oriented rotation or translation edge this gives the mixed inequality for every subset of the actual strict signed side from strict radius j≥4. The preceding one-rank assignment with the same two exceptional parents is at 42ee576b38438e055107e2eaf613c13dc037ef79.
+
+## The assignments
+
+As before, choose colex least among geodesics that begin with the prescribed w. Prefer S, then S⁻¹, then the translations in a fixed order. Every canonical prefix is canonical for its vertex. At any vertex with residual length at least two, at most one assigned continuation ends in a translation. For a suffix ending in a translation its opposite cancels. For a suffix ending in translation–rotation, one sign of appended translation loses to the signed three-letter braid ending in a rotation. For a suffix ending in two rotations, the pair is central (or the original suffix was already nongeodesic). Move it after the appended translation to improve colex. Three consecutive rotations shorten, so such a parent has no canonical children at all.
+
+Assign each translation-ending child to its actual canonical parent in the first rank. This uses each such parent at most once. A child ending in two rotations has canonical residual of the form T^(εk)S², for ε=±1 and k=d−l−2≥2. Indeed three rotations anywhere including this adjacent pair would permit erasing the central pair and flipping the sign of the remaining rotation at its earlier position. The preceding translations must all have one sign, and the adjacent pair can be chosen with both rotations preferred since S²=S⁻². Assign this child to the **alternative** parent
+
+    w T^(ε(k−1)) S²,
+
+by using the actual alternate geodesic ending T^ε. The elements attached to distinct such children are distinct: the pure prefix T^(εk) is geodesic, so k≤⌊n/2⌋, and the two possible exponents ±(k−1) are different modulo n. If the two outer children coincide there is only one child to assign. The alternative parent has a geodesic residual ending in two preferred rotations. Colex therefore gives it a canonical residual with those same final letters: each is the least alphabet symbol, and they occur after the protected prefix w. It has no canonical translation child, so its first-rank slot is free. This pays every double-rotation child without an additional exceptional slot.
+
+All remaining children end in a rotation preceded by a translation. Their canonical parents end in a translation. A translation-ending parent with an earlier residual rotation can extend canonically with at most one rotation because the earlier sign can absorb the central sign of the final one. Each pure translating parent can extend with two rotations, accounting for at most one extra child at each named exceptional point. Assign one grouped child per translation-ending parent to that parent's own canonical predecessor in the older rank. The latter has residual length d−2−l≥2, so at most one of its canonical children ends in a translation. Consequently the older-rank slots have capacity one. This construction is independent of the subset X; restricting it to X yields the claim.
+
+## Sharpness on the original signed matrices
+
+In the strict signed side of the rotation at n=51, take the same six radius-23 children as in signed-sector-two-exceptions.md. They have exactly two eligible radius-22 parents, T^(±22). Those in turn have exactly two eligible radius-21 parents, T^(±21). The counts remain 6,2,2 after permitting *all* right, near-left, and far-left conjugated predecessor steps. Hence 6=2+2+2 forces the additive constant even with these expanded neighborhoods. The executable and raw output check both strict-edge distances of every neighbor at both steps.
+
+## Further separated ranks
+
+The same signed spelling analysis controls longer physical fibers. For k≥1, a non-pure canonical parent with residual length at least two has at most F_(k+2) assigned descendants k ranks later, where F₀=0,F₁=1. If the parent ends in a translation with an earlier rotation, its successors are one such translation-ending word and at most one rotation-ending word which now contains at least two rotations. A rotation-ending word with at least two rotations cannot have a following rotation in a geodesic: a central adjacent pair could be absorbed by flipping another residual rotation. It has at most one canonical translation extension by the braid or central-pair rule. These two successor types give the Fibonacci bounds F_(k+2) and F_(k+1), respectively. A non-pure parent ending in its very first rotation may also have a double-rotation child, but that child has no descendants. The one-step bound is two and at every depth k≥2 all its descendants come through the single allowed translation edge, giving at most F_(k+1).
+
+From one pure residual parent there is at most one uninterrupted translating continuation. If the first new rotation comes after j translations, there are at most two choices of that first sign and at most F_(k−j) regular continuations per sign. Across all choices at a fixed final depth there is at most one additional double-rotation leaf: its double rotation must end the path, and its two possible sign spellings have the same group product. Summing 1+2Σ_(i=1)^k F_i gives 2F_(k+2)−1, plus that one possible leaf at k≥2. Consequently if A is the set of all k-step right sector ancestors of X, all having residual length ≥2, then for k≥2
+
+    |X| ≤ F_(k+2) (|A| + number of exceptional pure parents in A).
+
+The two possible exceptional parents are now wT^(±(d−k−l)). This bound uses the actual right-sector ancestors even when n is odd. The exact additive-two mixed-rank theorem above is stronger for the first two ranks. None of these sector inequalities establishes unimodality of the complete signed spheres.
