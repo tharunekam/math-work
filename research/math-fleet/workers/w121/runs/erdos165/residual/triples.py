@@ -35,11 +35,15 @@ def check(rows, counts):
         first = sum(shared)
         second = sum(c * c for c in shared)
         assert first == sum(degree[x] - 2 for x in members(common))
+        twice_pairs = second - first
+        assert twice_pairs == 2 * sum((rows[x] & rows[y]).bit_count() - 2
+                                      for x, y in combinations(members(common), 2))
         assert len(shared) * second - first * first >= first * (len(shared) - first)
         counts['nonedge_pairs'] += 1
         if regular:
             d, mu = degree[0], co[pair]
             assert first == mu * (d - 2)
+            assert twice_pairs == mu * (mu - 1) * (mu - 2)
             assert len(shared) == n - 2 - 2 * d + mu
             for w, triple in zip(members(residual), shared):
                 new = residual & ~(rows[w] | (1 << w))
