@@ -7,7 +7,8 @@ namespace Erdos41.ThreeHalvesTail
 
 /-- The original multiset predicate has exactly the same sharp starting
 exponent for the integer parts of powers of 3/2. -/
-theorem condition_iff (m : ℕ) : NtupleCondition {n : ℕ | tail m n} 3 ↔ 11≤m :=
+theorem condition_iff (m : ℕ) :
+    Iff (NtupleCondition {n : ℕ | tail m n} 3) (Nat.le 11 m) :=
   (Erdos41.list_B3_iff_upstream (tail m)).symm.trans (b3_iff m)
 
 theorem infinite (m : ℕ) : Set.Infinite {n : ℕ | tail m n} := by
