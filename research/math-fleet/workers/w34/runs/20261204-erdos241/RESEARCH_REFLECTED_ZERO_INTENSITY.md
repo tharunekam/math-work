@@ -51,3 +51,31 @@ Using H itself, taking h=0 in the jet count and using all functions W/(z−α)^j
 Write g for the Lebesgue density of ν on [−1,1]. At scalar saturation ∫g²=c_*. Since ∫g=1, Cauchy–Schwarz applied to |t|−1/2 and g−1/2 yields D≥1/2−sqrt((c_*−1/2)/6). The uniform trial gives c_*≤2/3, hence D≥1/3. This proves the universal 3/5 lower bound without numerical input.
 
 For clarity, apply local uniform convergence in law of the entire mask fields, including their reflected conjugates, on bounded boxes. In disjoint small disks about each limiting common zero, the two approximating functions have at least the indicated minimum number of nearby zeros with multiplicity, by the argument principle. Pair the two lists injectively within the disks. Taking bounded truncations of counts, Fatou, and then expanding the allowable imaginary range, gives for every fixed proximity tolerance on the scaled frequency plane a liminf expected number per unit horizontal length at least the displayed intensity; equivalently the same holds for proportion of finite-mask degrees in one full phase period, using the shared random carrier. Boxes can use a uniformly translated unit-cell boundary to avoid zeros on it. The tolerance can subsequently decrease to zero. This is a necessary condition at λ=2/c_*. Integer resultants and irreducibility alone have not been shown to exclude it.
+
+## An upper bound from the divided kernel
+
+In the same stationary limit the shared intensity r also satisfies
+
+    r ≤ 1 − D/4.
+
+Together with the lower bound above, this places the limiting shared-root intensity in a proper interval. With c_*≤0.57465 the upper endpoint is less than 0.903. This upper bound concerns exact common multiplicities of the two limiting entire functions. It gives no uniform upper bound on pairs in finite masks at a fixed nonzero tolerance.
+
+Use the selfadjoint integral kernel
+
+    B(t,s) = [W(t) conjugate(W(s)) − conjugate(W(t)) W(s)]/[2π i(t−s)].
+
+Remove the diagonal singularity by continuity. Work on the almost-sure set of smooth paths with the tail integrability used in RESEARCH_PROJECTIVE_SIXTH_ESCAPE.md. For real s, B(·,s) belongs to PW_I. Multiplying it by a=|W|²−2 gives an L² function supported spectrally outside the interior of I. Indeed its two sideband numerators both vanish separately at s, and division by t−s preserves their respective spectral intervals. Initially this holds for a countable dense set of s. Local continuity in L² of the columns and of their products by a gives it at every s; it follows by smoothness near the diagonal and by the integrable |W|² and |W|⁶ tails against (1+t²)⁻¹ on compact s-intervals.
+
+Let U be the closed span of these columns in L². For finite linear combinations f of columns, orthogonality to a f gives ∥Wf∥²=2∥f∥². Closure extends this identity to U, since multiplication by a measurable W is closed. Every f in U vanishes to the required common multiplicities: both entire functions in each numerator have the common divisor. When the real column center s is itself a common zero the numerator vanishes identically. At all other common zeros the denominator is nonzero. Jet evaluations are continuous on PW_I.
+
+Here is a pathwise bound on the operator with kernel B. On smooth compactly supported test functions the positive-frequency orthogonal projection Q gives the difference of forms associated with M_W Q M_conjugate(W) and M_conjugate(W) Q M_W, up to the common sign determined by the Fourier convention. The delta term of the projection cancels. By Plancherel their nonnegative diagonal forms are bounded individually by ∥Wf∥². Their difference q therefore satisfies |q(f,f)|≤∥Wf∥² and is a continuous sesquilinear form for the norm of L²((1+|W|²)dt).
+
+For completeness this form yields a bounded operator on ordinary L². For each t the kernel row belongs to the conjugate of U and depends locally continuously on t in L². Thus the integral Bf(t) depends only on P_U f for every f in L². For compact smooth f, Bf is an L² integral of columns and belongs to U. Take g=P_U f, so Bg=Bf belongs to L² and Wg belongs to L². Then q(g,g)=⟨g,Bg⟩ up to the same sign. To justify extension from smooth compact functions, first keep a compact smooth outer test and approximate the inner input g in weighted L²; local uniform convergence of the kernel integrals follows from the row-norm bound. Next approximate the outer test in weighted L², using Bg in ordinary L². Consequently |⟨f,Bf⟩|≤2∥P_U f∥². Polarization and density give a selfadjoint bounded extension with range in U, zero on its orthogonal complement, and operator norm at most two.
+
+Symmetry of the carrier measure makes k(h)=∫exp(2πixh)dμ(x) real. The fourth-moment identity gives
+
+    E |B(t,s)|² = (1−k(t−s)²)/(2π²(t−s)²).
+
+Integration in s gives exactly D, since ∫(1−cos(2πxh))/h² dh=2π²|x|. Since B acts on PW_I, B applied to the sinc evaluation vector k_t is the kernel column at t. Therefore D=E∥Bk_t∥²≤4 E∥P_U k_t∥².
+
+Finally all common zero jets vanish on U. Apply the separated-jet interpolation and stationary mass-transport argument above to U orthogonal complement inside PW_I. For a common zero α of multiplicity at least j the functions W/(z−α)^i, with indices chosen for the desired jets up to order j−1 as in the full-zero argument, provide independent interpolation in PW_I; projecting these functions onto U orthogonal complement preserves every common jet. Truncating heights and multiplicities and increasing the separated selections gives r≤1−E∥P_U k_t∥². Combining proves the upper bound. The earlier projective sixth-moment manuscript already gives the associated exact Gaussian phase-contrast moments. This density estimate uses its divided-kernel geometry together with the operator norm and zero-jet count.
