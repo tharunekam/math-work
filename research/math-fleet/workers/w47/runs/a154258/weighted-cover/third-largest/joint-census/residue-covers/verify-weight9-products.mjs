@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /** Independently rebuild the conductor census and check that every pair
- * difference in each of the eleven archived point sets is a unit. */
+ * difference in each of the archived point sets is a unit. */
 import {readFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 
-const [archive, hintsFile] = process.argv.slice(2);
+const [archive, hintsFile, variant="original"] = process.argv.slice(2);
+if (!["original", "window110"].includes(variant)) throw new Error("Unknown certificate variant");
+const expected = variant === "window110" ? {lists:13,pairs:161280851} : {lists:11,pairs:82030080};
 if (!archive || !hintsFile) {
-    throw new Error("Usage: node verify-weight9-products.mjs weight9-complete.zip trial-hints.json");
+    throw new Error("Usage: node verify-weight9-products.mjs ARCHIVE trial-hints.json [original|window110]");
 }
 
 function requireTrue(value, message) {
@@ -156,7 +158,7 @@ for (const r of manifest) {
         groups.set(r.points,{modulus,parity:r.parity});
     }
 }
-requireTrue(sectorKeys.size===106 && groups.size===11, "Incomplete sector or point-list coverage");
+requireTrue(sectorKeys.size===106 && groups.size===expected.lists, "Incomplete sector or point-list coverage");
 let total=0;
 for (const name of [...groups.keys()].sort()) {
     const {modulus,parity}=groups.get(name);
@@ -164,5 +166,5 @@ for (const name of [...groups.keys()].sort()) {
     total+=receipt.pairs;
     console.log(JSON.stringify({name,...receipt}));
 }
-requireTrue(total===82030080, "Wrong global obligation count");
+requireTrue(total===expected.pairs, "Wrong global obligation count");
 console.log(JSON.stringify({sectors:sectorKeys.size,lists:groups.size,pairs:total}));
