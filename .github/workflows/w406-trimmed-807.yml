@@ -1,0 +1,63 @@
+name: Verify the reduced 807-state prime-43 certificate
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-trimmed-807.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 7154172a438d78b7e901c4ab36b0d9e2bb7c2e02
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w406/zero/direct
+            research/math-fleet/workers/w406/zero/retuned
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Reconstruct the priced tree and its Stock Lean environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          dir=research/math-fleet/workers/w406/zero
+          python3 "$dir/direct/assemble_847.py" . original "$dir/direct/FirstCut847.lean" --group-size 16
+          python3 "$dir/retuned/render_trimmed.py" "$dir/direct/FirstCut847.lean" "$dir/retuned/prices-and-successors.json" trimmed --group-size 16
+          cp original/Shared.lean trimmed/
+          sha256sum trimmed/FirstCut807.lean trimmed/Shared.lean > results/source.sha256
+          git rev-parse HEAD > results/source-commit
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Check all 807 nodes and inspect the final theorem
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee results/lean-version.txt
+          actual=$(elan which lean)
+          export LEAN_PATH="$PWD/trimmed"
+          echo "$actual -j1 -DwarningAsError=true -o trimmed/Shared.olean trimmed/Shared.lean" > results/shared.command
+          "$actual" -j1 -DwarningAsError=true --root=trimmed -o trimmed/Shared.olean trimmed/Shared.lean
+          export LEAN_MEMORY_MB=2850
+          python3 research/math-fleet/workers/w406/zero/retuned/resume.py trimmed "$actual"
+          printf '%s\n' 'import Group050' '#print axioms MathFleet.W406.DirectFirstCut.firstCut_valid' > trimmed/FinalCheck.lean
+          echo "$actual -j1 -DwarningAsError=true --root=trimmed trimmed/FinalCheck.lean" > results/final.command
+          "$actual" -j1 -DwarningAsError=true --root=trimmed trimmed/FinalCheck.lean > results/final.stdout 2> results/final.stderr
+          cat results/final.stdout
+          grep -F 'firstCut_valid' results/final.stdout
+          if grep -F 'sorryAx' results/final.stdout; then exit 1; fi
+          echo 0 > results/final.exit
+      - if: always()
+        run: |
+          mkdir -p results/modules
+          test ! -e trimmed/native-replay.tsv || cp trimmed/native-replay.tsv results/
+          find trimmed -name '*.out' -exec cp {} results/modules/ \;
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: reduced-first-cut-807
+          path: results/
