@@ -1,0 +1,63 @@
+name: W113 real L1 transfer-polytope lemma
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-local-envelope/transfer-native-request.json
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-local-envelope/
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Fetch the original cache only for the five imported modules
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib.Algebra.BigOperators.Ring.Finset Mathlib.Data.Fintype.Fin Mathlib.Data.Real.Basic Mathlib.Tactic.Linarith Mathlib.Tactic.Ring
+      - name: Check the SHA-bound source, native object and axiom list
+        shell: bash
+        run: |
+          set -euo pipefail
+          src=evidence/research/math-fleet/workers/w113/notes/vega-local-envelope
+          mkdir -p receipts
+          python3 -c 'import json,hashlib,pathlib,sys; p=pathlib.Path(sys.argv[1]); m=json.loads((p/"transfer-native-request.json").read_text()); assert hashlib.sha256((p/"TransferPolytope.lean").read_bytes()).hexdigest()==m["source_sha256"]' "$src"
+          cp "$src/TransferPolytope.lean" mathlib/TransferPolytope.lean
+          cd mathlib
+          set +e
+          lake env lean -j1 -DautoImplicit=false -o TransferPolytope.olean TransferPolytope.lean > ../receipts/native.log 2>&1
+          verdict=$?
+          set -e
+          echo "$verdict" > ../receipts/exit-code.txt
+          cat ../receipts/native.log
+          test "$verdict" -eq 0
+          ! grep -E 'error:|sorryAx|leanTrustCompiler' ../receipts/native.log
+          grep -F "VegaTransfers.l1_transfer_convex_combination" ../receipts/native.log
+          cp TransferPolytope.lean TransferPolytope.olean ../receipts/
+          git rev-parse HEAD > ../receipts/mathlib-commit.txt
+          lean --version > ../receipts/lean-version.txt
+          cd ../receipts
+          sha256sum TransferPolytope.lean TransferPolytope.olean native.log > SHA256SUMS
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-real-l1-transfer
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
