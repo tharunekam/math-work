@@ -7,7 +7,10 @@
 #include <set>
 #include <vector>
 
-constexpr int order = 10;
+#ifndef CHECK_ORDER
+#define CHECK_ORDER 10
+#endif
+constexpr int order = CHECK_ORDER;
 constexpr unsigned all_rows = (1u << order) - 1;
 using Matrix = std::array<std::array<int, order>, order>;
 
