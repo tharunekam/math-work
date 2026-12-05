@@ -1,0 +1,57 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite": {
+    "file": "SplitFive.lean",
+    "source_commit": "62937c20b9b99678f5c959a8eb0dafc15cdead35",
+    "sha256": "06900f9c2600fb5a5f711482a4387b85185f2d8ff87b06d8cac619b29e8f452d"
+  },
+  "commands": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "PersistentSelector.olean",
+        "PersistentSelector.lean"
+      ],
+      "exit": 0,
+      "source_sha256": "8b999162c111f17d314815484910da777ecedec748def356f91c63dc3162da25",
+      "object_sha256": "16df59671b94b307da8996cac96ad28dbff2612ff2df7ca057466e6c9b95b325",
+      "stdout": "'SunPersistentSelector.represented_layer_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunPersistentSelector.four_equal_roots' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "PersistentSelector"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "BranchExclusion.olean",
+        "BranchExclusion.lean"
+      ],
+      "exit": 0,
+      "source_sha256": "12d184a61f758e75fc53dbdf29d28ebd98f322121f293a7bc97043e2fcd60064",
+      "object_sha256": "4050ea912a834d7895438b653e5c115ae4337fc619e636c72a6b21414c9e7443",
+      "stdout": "'SunBranchExclusion.excludes_first_root_one' depends on axioms: [propext, Quot.sound]\n"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "BranchExclusion"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scope": "Exact infinite positive-witness families and the general first-root exclusion at multiples of eight. Maximal-depth and first-use conclusions use the accompanying paper proof and integer certificate."
+}
