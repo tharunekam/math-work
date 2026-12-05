@@ -3,6 +3,7 @@ from collections import Counter
 from itertools import combinations, permutations
 from pathlib import Path
 import json
+import sys
 
 ROOT = Path(__file__).resolve().parents[2] / "constructions"
 
@@ -60,8 +61,8 @@ def cycle_type(table):
     return sorted(out)
 
 
-def hull_histogram(table):
-    join = [[None]*27 for _ in range(27)]
+def plane_table(table):
+    join = [[i if i == j else None for j in range(27)] for i in range(27)]
     for i in range(9):
         for a,b in combinations(range(3),2):
             join[3*i+a][3*i+b] = join[3*i+b][3*i+a] = 3*i+3-a-b
@@ -71,6 +72,11 @@ def hull_histogram(table):
             L = 3*a+t,3*b+t,3*c+(t+1)%3
             for i,j in combinations(range(3),2):
                 join[L[i]][L[j]] = join[L[j]][L[i]] = L[3-i-j]
+    return join
+
+
+def hull_histogram(table):
+    join = plane_table(table)
     hist = Counter()
     for seed in combinations(range(27),3):
         ordered, seen = list(seed), set(seed)
@@ -90,10 +96,13 @@ def main():
     rows = (ROOT/"k10-factorizations.txt").read_text().splitlines()
     tests = json.loads((ROOT/"all-bose-result.json").read_text())["survivors"]
     groups = {}
+    emit_joins = sys.argv[1:] == ["--joins"]
     for factor, root in tests:
         table = table_from_factors(rows[factor],root)
         key, aut, size = canonical(table)
         if key not in groups:
+            if emit_joins:
+                print(factor, *(x for row in plane_table(table) for x in row))
             cyc = cycle_type(table)
             groups[key] = dict(roots=[], automorphisms=aut, generators=size,
                                cycles_8=cyc.count((1,8)), cycles_4_4=cyc.count((1,4,4)),
@@ -101,7 +110,8 @@ def main():
         groups[key]["roots"].append([factor,root])
     out = {"rooted_survivors":len(tests), "quasigroup_classes":len(groups),
            "classes":list(groups.values())}
-    print(json.dumps(out,indent=2))
+    if not emit_joins:
+        print(json.dumps(out,indent=2))
 
 
 if __name__ == "__main__":

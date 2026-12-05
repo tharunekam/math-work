@@ -2,7 +2,7 @@
 
 Suppose a finite rank-four candidate admits a rank-preserving representation in projective space over a commutative field K. Let k be its line size, m its plane size, s=(m−1)/(k−1) the number of lines in a plane through a point, and t=(v−k)/(m−k) the number of planes through a line. In the Lobachevsky case k≥3 and s≥k+2.
 
-**If t=s, no such representation exists.** In particular, this excludes (v,k,m)=(183,3,21), (820,4,52) and the entire analogous family, over every commutative field. The argument concerns representations. A purely abstract candidate is still possible with these parameters.
+**If t=s, no such representation exists.** In particular, this excludes (v,k,m)=(183,3,21), (820,4,52) and the entire analogous family, over every commutative field. The geometric argument concerns representations. For k=3, Doyen–Hubaut, Bruck–Ryser and Huybrechts also exclude the entire locally projective branch as an abstract incidence structure, as detailed in LocallyProjectiveTriples.md.
 
 ## The contraction at a point
 

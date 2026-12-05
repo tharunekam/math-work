@@ -25,3 +25,20 @@ Write the idempotent commutative row product as x∘y and its row permutation as
 For the pair i,j, the two star lines at eᵢⱼ(0) give (A,B,C,D)=(1,0,2,2). The completions therefore have rows u=Lᵢ⁻¹(j) and v=Lⱼ⁻¹(i). The equation v=k would give j∘k=i=l∘k, contrary to cancellation. The equation u=l is equivalent to Lₗ³(k)=k. Exchanging k,l treats the pair i,h. For the remaining pair of inverse rows j,h, both common-edge equations fail by cancellation: one would require j∘l=h, though j∘l=k, and the other would require h∘k=j, though h∘k=l.
 
 Thus a simple Bose quasigroup passes all 108 tests precisely when every row permutation avoids a three-cycle. Simplicity already excludes two-cycles, and each Lₗ fixes only l. Its action on the other eight rows must therefore consist of an eight-cycle or two four-cycles. This condition leaves genuine local planes, detailed in bose-survivors.json. It does not exclude every stabilized 27-point plane.
+
+## The nine surviving Bose planes
+
+The K₁₀ catalogue scan gives 22 rooted labelled survivors. For a generating ordered pair of quasigroup rows, repeatedly append unseen pair products in birth order. Relabelling by the resulting order produces a canonical table by taking the least encoding over all generating ordered pairs; its multiplicity gives the automorphism group order. This separates the 22 into nine classes. The same procedure with ordered triples works for their 27-point Steiner quasigroups, since all 2,808 noncollinear triples generate each of them. They remain nine distinct Steiner systems after forgetting both the root and the prescribed C₃ action. Their group orders are three times those of the row quasigroups. The known phase translations and row automorphisms commute and already account for that order. Each survivor therefore has a unique subgroup of order three: the phase translations. The row classification, local hull histograms, full-plane canonical fingerprints and input tables are in bose-survivors.json, bose-plane-classes.json and bose-plane-joins.txt.
+
+For a control in unrestricted affine dimension, realize the nine row representatives as 0 and a basis of F₃⁸, and append a ninth coordinate for the phase. Extend the 117 local lines by all translations. For every known displacement d, the value δ(d)=a+b+c is well-defined on its local line orbit, unchanged by translating all three points and identical for d and −d. The forced third point for a known pair x,y is δ(x−y)−x−y. This gives 109 lines through zero. It suffices to test all 5,886 pairs of these lines to detect a partial line hull of any three points larger than four. If the seed contains no known pair it never grows. Otherwise it contains a known line after one step, and any further step must use its third seed point and a point of that line, giving two intersecting known lines. Translate their intersection to zero.
+
+In every one of the nine models, no such partial hull exceeds 27. The actual candidate has only five or six quotient dimensions for its nine row labels. This imposes affine dependencies absent from the control, and additional global short directions and vector hosts can give further compulsory lines. The control neither constructs an ambient geometry nor establishes the feasibility of any candidate embedding.
+
+The tables can be replayed with either compiler command.
+
+    cc -O2 bose_plane_classes.c -o /tmp/bose-classes
+    /tmp/bose-classes < bose-plane-joins.txt
+    cc -O2 free_row_closures.c -o /tmp/free-rows
+    /tmp/free-rows < bose-plane-joins.txt
+
+Input labels are row times three plus phase. The algebraic four-join certificate for the excluded source plane is in BoseFourRow.lean.

@@ -1,24 +1,27 @@
-import Lean.Elab.Tactic.Omega
+prelude
+import Init.Data.AC
+import Init.Data.Nat.Div.Basic
+import Init.Data.List.Range
+import Init.Data.List.Lemmas
 
 namespace LobachevskyQSteiner13
 
 def pointsOnLine (q : Nat) := 1 + q + q * q
 def pointsInFiveSpace (q : Nat) := 1 + q + q * q + q * (q * q) + q * (q * (q * q))
 
-/-- Dimensions of a proper plane subject to the two spread partitions. -/
 theorem only_dimension :
-    ∀ n : Fin 13, 3 < n.val → 2 ∣ n.val - 1 → (n.val - 3) ∣ 10 → n.val = 5 := by
-  decide
+    (List.range 13).filter (fun n => decide (3 < n) && (n-1)%2 == 0 &&
+      10%(n-3) == 0) = [5] := by decide
 
-/-- A five-dimensional vector space has fewer projective points than the square
-of the number of projective points in a three-dimensional vector space. -/
 theorem square_bound (q : Nat) (positive : 0 < q) : pointsInFiveSpace q < pointsOnLine q ^ 2 := by
-  unfold pointsOnLine pointsInFiveSpace
-  simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul, Nat.mul_one, Nat.add_mul,
-    Nat.mul_add, Nat.mul_assoc, Nat.one_mul, Nat.mul_one]
-  omega
+  have expand : pointsOnLine q ^ 2 = pointsInFiveSpace q + (q + q*q + q*q + q*(q*q)) := by
+    unfold pointsInFiveSpace pointsOnLine
+    simp only [Nat.pow_succ, Nat.pow_zero, Nat.one_mul, Nat.mul_one, Nat.add_mul, Nat.mul_add, Nat.mul_assoc]
+    ac_rfl
+  rw [expand]
+  apply Nat.lt_add_of_pos_right
+  exact Nat.lt_of_lt_of_le positive (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)))
 
 #print axioms only_dimension
 #print axioms square_bound
-
 end LobachevskyQSteiner13

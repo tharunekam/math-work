@@ -67,7 +67,9 @@ theorem plane_eq_univ [Finite S] (hL : IsLinearSpace L) {q : ℕ} (hq : 0 < q)
     (Set.mem_univ x) hx
   rw [hv] at hout
   have hmul := Nat.mul_le_mul_right q hin
-  nlinarith [Nat.mul_pos hq hq]
+  simp only [Nat.add_mul, Nat.one_mul, pow_succ, pow_zero, Nat.mul_assoc,
+    Nat.succ_mul] at hmul hout
+  omega
 
 #print axioms exterior_pencil
 #print axioms plane_eq_univ
