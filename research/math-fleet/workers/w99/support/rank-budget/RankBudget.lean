@@ -133,4 +133,58 @@ theorem target_from_balance {A C D K t P Q : Nat}
 #print axioms no_four43
 #print axioms threshold37
 #print axioms threshold43
+/-! The scalar 2^a+1 may itself supply coefficient primes. In the
+37-present state only 11 can do so for odd a. In the 43-present state
+19 and 43 can do so. These alternatives must not be omitted. -/
+def lowerCodes {n : Nat} (rank minima : List Nat) (a b c d : Nat) (i : Fin n) : Nat :=
+  max (rank[i.val]?.getD 0)
+    (minima[(if a = i.val then 1 else 0) + (if b = i.val then 2 else 0) +
+      (if c = i.val then 4 else 0) + (if d = i.val then 8 else 0)]?.getD 0)
+
+/-- The extra index 3 means 11 was supplied by the scalar. -/
+theorem screen37_mixed3 : ∀ (a : Fin 4) (b c d : Fin 3),
+    1000 * succProd (lowerCodes rank37 min37 a.val b.val c.val d.val : Fin 3 → Nat) <
+    1055 * prod (lowerCodes rank37 min37 a.val b.val c.val d.val : Fin 3 → Nat) := by
+  decide +kernel
+
+/-- In the 43-present state, 43 may be supplied by the scalar. The 19
+scalar case is discharged separately by the ternary valuation budget. -/
+theorem screen43_mixed4_no19 : ∀ (a b c : Fin 4) (d : Fin 5),
+    1000 * succProd (lowerCodes rank43 min43 a.val b.val c.val d.val : Fin 4 → Nat) <
+    1059 * prod (lowerCodes rank43 min43 a.val b.val c.val d.val : Fin 4 → Nat) := by
+  decide +kernel
+
+/-- If 19 divides the scalar, the exponent is 9 mod 18, hence the scalar
+already uses all three powers of 3. In that case every residual successor
+is prime to 3. The weaker rank vector [61,103,103,103] already suffices
+for the four-member bound (the rank derivation remains an antecedent). -/
+def rank43_scalar19 (i : Fin 4) : Nat := if i.val = 0 then 61 else 103
+
+theorem screen43_scalar19 :
+    1000 * succProd rank43_scalar19 < 1059 * prod rank43_scalar19 := by decide +kernel
+
+theorem no_four43_scalar19 {r : Fin 4 → Nat}
+    (h : ∀ i, rank43_scalar19 i ≤ r i)
+    (positive : ∀ i, 0 < r i)
+    (target : 1059 * prod r ≤ 1000 * succProd r) : False :=
+  prune h positive screen43_scalar19 target
+
+/-- Exact finite odd-residue checks used by the scalar split. The modular
+period reduction for arbitrary a is an integration obligation. -/
+theorem odd_no13 : ∀ i : Fin 12, i.val % 2 = 1 → (2^i.val+1)%13 ≠ 0 := by decide +kernel
+theorem odd_no31 : ∀ i : Fin 10, i.val % 2 = 1 → (2^i.val+1)%31 ≠ 0 := by decide +kernel
+theorem odd_no37 : ∀ i : Fin 36, i.val % 2 = 1 → (2^i.val+1)%37 ≠ 0 := by decide +kernel
+theorem scalar19_residue : ∀ i : Fin 18, (2^i.val+1)%19 = 0 → i.val = 9 := by decide +kernel
+theorem scalar27_period : 2^18 % 27 = 1 ∧ (2^9+1)%27 = 0 := by decide +kernel
+
+#print axioms screen37_mixed3
+#print axioms screen43_mixed4_no19
+#print axioms screen43_scalar19
+#print axioms no_four43_scalar19
+#print axioms odd_no13
+#print axioms odd_no31
+#print axioms odd_no37
+#print axioms scalar19_residue
+#print axioms scalar27_period
+
 end W99.RankBudget
