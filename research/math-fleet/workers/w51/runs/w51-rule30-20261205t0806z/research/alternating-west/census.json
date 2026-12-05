@@ -1,0 +1,108 @@
+{
+  "driver": "10",
+  "black_time_law": "X(t,0)=true at every even t",
+  "initial_support": "X(0,j)=false for j at least width",
+  "method": "Reconstruct the initial western prefix from the first width near-wall observations. Even readings are fixed by the black-time law and all odd readings are enumerated. Replay every full observation word under the forward half-line recurrence before checking its first violation.",
+  "direct_enumeration_crosscheck": {
+    "width": 16,
+    "initial_words": 65536,
+    "exact_feasible_set_size": 256
+  },
+  "records": [
+    {
+      "width": 16,
+      "free_observations": 8,
+      "feasible_initial_words": 256,
+      "maximum_first_violation": 32,
+      "witness": "0x2b4b",
+      "histogram": {
+        "16": 144,
+        "18": 49,
+        "20": 29,
+        "22": 15,
+        "24": 3,
+        "26": 3,
+        "28": 5,
+        "30": 5,
+        "32": 3
+      },
+      "complete_observation_words_reproduced": 256
+    },
+    {
+      "width": 24,
+      "free_observations": 12,
+      "feasible_initial_words": 4096,
+      "maximum_first_violation": 42,
+      "witness": "0xf39e43",
+      "histogram": {
+        "24": 2088,
+        "26": 978,
+        "28": 475,
+        "30": 269,
+        "32": 107,
+        "34": 102,
+        "36": 39,
+        "38": 15,
+        "40": 17,
+        "42": 6
+      },
+      "complete_observation_words_reproduced": 4096
+    },
+    {
+      "width": 32,
+      "free_observations": 16,
+      "feasible_initial_words": 65536,
+      "maximum_first_violation": 66,
+      "witness": "0x4e5e5cab",
+      "histogram": {
+        "32": 32686,
+        "34": 16865,
+        "36": 8591,
+        "38": 3739,
+        "40": 1820,
+        "42": 983,
+        "44": 422,
+        "46": 237,
+        "48": 99,
+        "50": 54,
+        "52": 9,
+        "54": 18,
+        "66": 13
+      },
+      "complete_observation_words_reproduced": 65536
+    },
+    {
+      "width": 40,
+      "free_observations": 20,
+      "feasible_initial_words": 1048576,
+      "maximum_first_violation": 76,
+      "witness": "0xe6fc24ab4b",
+      "histogram": {
+        "40": 524238,
+        "42": 260970,
+        "44": 132266,
+        "46": 65228,
+        "48": 32540,
+        "50": 16130,
+        "52": 8478,
+        "54": 4030,
+        "56": 2166,
+        "58": 1395,
+        "60": 598,
+        "62": 295,
+        "64": 77,
+        "66": 75,
+        "68": 19,
+        "70": 28,
+        "72": 32,
+        "74": 5,
+        "76": 6
+      },
+      "complete_observation_words_reproduced": 1048576
+    }
+  ],
+  "kernel_verified": false,
+  "universal_H2_proved": false,
+  "root_proved": false,
+  "command": "node research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/alternating-west/census.mjs"
+}
