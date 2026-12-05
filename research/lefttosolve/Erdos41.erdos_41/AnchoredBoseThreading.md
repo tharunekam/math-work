@@ -26,7 +26,7 @@ In characteristic two f(X)=(X+1)³+1. Substituting Y=X+1, the condition becomes
 
     ((1+Y)^b−1)/Y ∈ F₂[Y³].
 
-For b>0 the nonzero binomial coefficients modulo two occur exactly at the subset sums of the powers of two appearing in the binary expansion of b. This also follows immediately by multiplying the factors 1+Y^(2^j) for its nonzero binary digits. Every nonempty subset sum must therefore be 1 modulo 3. Each binary summand is 1 modulo 3, and two summands would have subset sum 2 modulo 3. Thus b is a single power of two with even binary position, meaning b=4^n. Every such b satisfies the polynomial identity.
+For b>0 the nonzero binomial coefficients modulo two occur exactly at the subset sums of the powers of two appearing in the binary expansion of b. This also follows immediately by multiplying the factors 1+Y^(2^j) for its nonzero binary digits. Every nonempty subset sum must therefore be 1 modulo 3. Each binary summand is 1 modulo 3, and two summands would have subset sum 2 modulo 3. Thus b is a single power of two with even binary position, meaning b=4^n. Every such b satisfies the polynomial identity. The core Lean module AnchoredBinaryPowers.lean proves both directions of the nonempty-subset criterion on any finite list of binary digit positions, and proves that its value is zero or a power of four. Its pinned checker receipt is receipts/anchored-binary-powers-kernel.json. The finite-field and recurrence parts of this note are mathematical arguments.
 
 ## Characteristic three is impossible for primitive x
 
