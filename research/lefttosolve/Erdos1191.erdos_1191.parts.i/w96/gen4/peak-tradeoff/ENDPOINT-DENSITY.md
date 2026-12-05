@@ -135,11 +135,11 @@ The adjoint Volterra integration operator $Vh(u)=\int_u^1h(y)\,dy$ has $L^2[0,1]
 
 ## Growing slopes at every cutoff
 
-The constant $\kappa$ also gives a uniform integer estimate when the slope increases with the cutoff. For any real $C=C_N\to\infty$ with $C^{11/3}=o(N)$, every sequence of finite Sidon rulers satisfies
-$
+The constant $\kappa$ gives a uniform integer estimate when the slope increases with the cutoff. For any real $C=C_N\to\infty$ with $C^3\log C=o(N)$, every sequence of finite Sidon rulers satisfies
+$$
  H_C(N)/N\ \le\ 1-(\kappa-o(1))C^{-2/3}.
-$
-Consequently for every fixed $0<\alpha<3/11$ and every sufficiently large cutoff $N$, a perfect difference set has at least $(\kappa-o(1))N^{1-2\alpha/3}$ distinct $d\le N$ with $a_d>d^{1+\alpha}$. The error is uniform in the ruler. This controls the count at every cutoff. The earlier nearly quadratic lower bounds address the size of individual exceptionally large endpoints.
+$$
+Consequently for every fixed $0<\alpha<1/3$ and every sufficiently large cutoff $N$, a perfect difference set has at least $(\kappa-o(1))N^{1-2\alpha/3}$ distinct $d\le N$ with $a_d>d^{1+\alpha}$. The error is uniform in the ruler. For example, taking $C=(N/(\log N)^2)^{1/3}$ gives at least $(\kappa-o(1))N^{7/9}(\log N)^{4/9}$ indices with $a_d>d^{4/3}/(\log d)^{2/3}$, discarding the bounded range where $d/(\log d)^2$ is undefined or fails to increase. The earlier nearly quadratic lower bounds address the size of individual exceptionally large endpoints.
 
 Here is a finite comparison with the same integral as before. Fix $0<\eta\le1$, set $C'=(1+\eta)C$, and take an integer $h\ge1$. Let $S=A\cap[0,CN]$, $m=|S|$, and $N'=N+h$. Smooth the marks of $S$ with windows $[y/N',(y+h)/N')$ and multiplier $\sqrt{N'}/h$ to obtain $F$. As above $\|F\|_2^2\le1+(m-1)/h$. Its support is contained in $[0,C']$ since $CN+h\le C'(N+h)$.
 
@@ -152,9 +152,29 @@ $
  H_C(N)\le\frac{(C'+1)h}{C'-C}
        +(N+h)\bigl(1+(m-1)/h\bigr)S(C').
 $
-Using $m\le1+\sqrt{2CN}$, choose $h=\lceil\sqrt\eta\,N^{3/4}C^{1/4}\rceil$. In the stated range $C=o(N^{3/11})$, choose $\eta\to0$ slowly enough that $\eta^{-1/2}(C^{11/3}/N)^{1/4}\to0$ and $1/(\eta N)=o(C^{-2/3})$. Then $h/N=o(1)$ and the additive normalized error is $O(\eta^{-1/2}(C/N)^{1/4}+1/(\eta N))=o(C^{-2/3})$. Apply the Airy asymptotic at $C'$ and use $C'/C\to1$. The polynomial corollary follows since $N^\alpha d\ge d^{1+\alpha}$ for $d\le N$.
+To control the finite errors, write $\delta=1-H_C(N)/N$ and $u=m/h$. We may assume $\delta\le 2\kappa C^{-2/3}$ since larger deficits already suffice. Choose $\eta\downarrow0$ slowly and integers $h$ such that
+$$
+ \sqrt N\, C^{5/6}\sqrt{\log C}=o(h),\qquad
+ h=o(\eta N C^{-2/3}).
+$$
+Such choices exist since $C^3\log C=o(N)$. In particular $N'\sim N$. The lower bound on the window-product mass just proved gives $J_{C'}(F)\ge 1-\delta-O(h/(\eta N))$. With $\|F\|_2^2\le1+u$, the first-moment inequality above, now applied homogeneously, yields
+$$
+ \int_0^{C'}xF(x)^2\,dx
+ \le2C'\bigl(\|F\|_2^2-J_{C'}(F)\bigr)
+ \ll C(u+C^{-2/3}).
+$$
+Cauchy–Schwarz on $[0,1]$ and its weighted version on $[1,C']$ now bound the number of smoothed marks:
+$$
+ \frac m{\sqrt{N'}}=\int F
+ \ll\sqrt{1+u}+\sqrt{C\log C}\sqrt{u+C^{-2/3}} .
+$$
+Put $a=\sqrt{N'}/h$ and $b=a\sqrt{C\log C}$. The choice of $h$ gives $a=o(C^{-2/3})$ and $b=o(C^{-1/3})$. Dividing the preceding bound by $h/\sqrt{N'}$ yields
+$$
+ u\ll a+b C^{-1/3}+(a+b)\sqrt u .
+$$
+Absorbing the last term using the elementary quadratic inequality gives $u=O(a+bC^{-1/3}+(a+b)^2)=o(C^{-2/3})$. The finite comparison with $S(C')$ therefore has normalized error $o(C^{-2/3})$. Apply its Airy asymptotic and $C'/C\to1$.
 
-The critical exponent also gives a version with absolute, unoptimized constants. Take $\eta=1$ and $C=\lambda N^{3/11}$. The normalized comparison error divided by $C^{-2/3}$ is $O(\lambda^{11/12})+o(1)$, while $1-S(2C)\sim2^{-2/3}\kappa C^{-2/3}$. For some fixed sufficiently small $\lambda>0$ and $b>0$, every perfect difference set therefore has at least $bN^{9/11}$ indices $d\le N$ such that $a_d>\lambda d^{14/11}$ at every sufficiently large cutoff.
+For comparison, directly inserting the elementary bound $m\le1+\sqrt{2CN}$ with $h\asymp\sqrt\eta\,N^{3/4}C^{1/4}$ gives the same conclusion for $C^{11/3}=o(N)$. The first-moment estimate removes that more restrictive hypothesis by bounding the actual population of a ruler which nearly attains the proposed proportion.
 
 ## Relation to Erdős 1194
 
