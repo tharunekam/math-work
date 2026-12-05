@@ -297,3 +297,9 @@ The preceding checker accepted all three order-four modules with empty compiler 
 ## Hole counts for order-four characters and the two-label Parseval calculation, 2026-12-05T00:43:26Z
 
 `RESEARCH_TWO_PRIMARY_HOLE_EQUIDISTRIBUTION.md` records the written bounds and exact character identities for the hole set. Its original Python replay and receipt check 2,007 character identities across 632 B3 sets. `RESEARCH_TWO_LABEL_PARSEVAL.md` gives the integer Parseval congruence used to analyze opposite labels in the two-label fibers. The 110-module Lean run remains tied to the preceding source commit.
+
+## Development checker results at 2026-12-05T00:53:11Z
+
+[Run 47455673576](https://github.com/tharunekam/math-work/actions/runs/47455673576) accepted 499 of 635 declarations in 82 of 110 modules. Direct compiler errors occurred in W34BalancedGap, W34FiveTransportAlgebra, W34GroupTest, W34HallCharacters. The compiler reported style warnings in W34HallReduction. The original 585 files, receipt and provenance are archived in `checks/run-47455673576`. Written analysis and replay files added in this checkpoint are `RESEARCH_MODULAR_SPATIAL_MOMENTS.md`. The root asymptotic theorem remains in progress with one explicit placeholder in the excluded skeleton.
+
+`W34FourTwoOrderedGap.fourTwo_unconditional_bound` now proves that the ordered four-positive/two-negative representation count at every integer shift is at most `(72/37) m³ + 78 m²`, where `m` is the cardinality of the B3 set. `W34SmoothedEnergy.smoothed_energy_bound` also passed for every nonnegative smoothing function on a finite abelian group and every nonempty B3 set. The reviewed `RESEARCH_MODULAR_SPATIAL_MOMENTS.md` gives explicit finite penalties for the additional spatial moment restrictions. It remains a written derivation.

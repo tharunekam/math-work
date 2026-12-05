@@ -1,0 +1,64 @@
+/home/runner/work/_temp/w34-lean-funivdjz/W34FiveTransportAlgebra.lean:111:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if a + b - c = x then ?m.205 else ?m.206
+in the target expression
+  1 = if a + b - c = x then 1 else 0
+
+case pos
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+x : G
+T : Finset ((G × G) × G) := (A ×ˢ A) ×ˢ A
+a : G
+a✝² : a ∈ A
+b : G
+a✝¹ : b ∈ A
+c : G
+a✝ : c ∈ A
+heq : x + -a + -b + c = 0 ↔ a + b - c = x
+hs : a + b - c = x
+⊢ 1 = if a + b - c = x then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    inst✝ (signedValue ((a, b), c)) x
+  has type
+    Decidable (signedValue ((a, b), c) = x)
+  but is expected to have type
+    Decidable (a + b - c = x)
+  in the application
+    @ite ℤ (a + b - c = x) (inst✝ (signedValue ((a, b), c)) x)
+/home/runner/work/_temp/w34-lean-funivdjz/W34FiveTransportAlgebra.lean:112:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if a + b - c = x then ?m.219 else ?m.220
+in the target expression
+  0 = if a + b - c = x then 1 else 0
+
+case neg
+G : Type u_1
+inst✝¹ : AddCommGroup G
+inst✝ : DecidableEq G
+A : Finset G
+x : G
+T : Finset ((G × G) × G) := (A ×ˢ A) ×ˢ A
+a : G
+a✝² : a ∈ A
+b : G
+a✝¹ : b ∈ A
+c : G
+a✝ : c ∈ A
+heq : x + -a + -b + c = 0 ↔ a + b - c = x
+hs : ¬a + b - c = x
+⊢ 0 = if a + b - c = x then 1 else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    inst✝ (signedValue ((a, b), c)) x
+  has type
+    Decidable (signedValue ((a, b), c) = x)
+  but is expected to have type
+    Decidable (a + b - c = x)
+  in the application
+    @ite ℤ (a + b - c = x) (inst✝ (signedValue ((a, b), c)) x)
