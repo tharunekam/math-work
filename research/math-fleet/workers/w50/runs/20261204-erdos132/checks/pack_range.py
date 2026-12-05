@@ -1,5 +1,6 @@
 """Assemble the verified 5–8 theorem for the precise H1 proposed in upstream PR 125812."""
 import argparse
+import re
 from pathlib import Path
 from pack_seven import IMPORT, single_file_body, specialize
 
@@ -32,6 +33,13 @@ def pack(packet, output):
         # Retain the unrestricted 5–8 proof. Only replace decision-enabled
         # numeric simplification as in the accepted seven-site proof.
         source = specialize("Range" + name, source)
+        if name == "FiveCycle":
+            # FiveColors and FiveCycle each define 32 module-private case splits
+            # in Erdos132.FiveColors. Give the latter its own names when inlined.
+            blocks = set(re.findall(r"\bprivate theorem (block\d+)\b", source))
+            if blocks != {f"block{i}" for i in range(32)}:
+                raise ValueError("FiveCycle case partition has changed")
+            source = re.sub(r"\bblock(\d+)\b", r"fiveCycleBlock\1", source)
         for dep in IMPORT.findall(source):
             if dep in paths:
                 visit(dep)

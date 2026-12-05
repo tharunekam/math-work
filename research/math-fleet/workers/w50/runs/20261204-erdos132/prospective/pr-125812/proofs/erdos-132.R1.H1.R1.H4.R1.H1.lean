@@ -1286,162 +1286,162 @@ instance (f : Fin 10 → Bool) : Decidable (cycleWitness f) :=
 
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block0 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock0 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, false, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, false, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block1 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock1 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, false, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, false, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block2 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock2 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, false, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, false, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block3 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock3 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, false, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, false, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block4 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock4 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, true, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, true, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block5 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock5 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, true, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, true, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block6 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock6 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, true, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, true, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block7 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock7 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, false, true, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, false, true, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block8 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock8 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, false, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, false, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block9 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock9 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, false, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, false, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block10 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock10 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, false, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, false, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block11 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock11 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, false, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, false, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block12 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock12 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, true, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, true, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block13 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock13 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, true, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, true, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block14 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock14 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, true, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, true, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block15 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock15 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![false, true, true, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![false, true, true, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block16 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock16 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, false, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, false, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block17 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock17 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, false, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, false, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block18 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock18 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, false, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, false, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block19 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock19 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, false, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, false, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block20 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock20 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, true, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, true, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block21 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock21 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, true, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, true, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block22 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock22 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, true, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, true, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block23 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock23 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, false, true, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, false, true, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block24 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock24 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, false, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, false, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block25 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock25 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, false, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, false, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block26 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock26 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, false, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, false, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block27 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock27 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, false, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, false, true, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block28 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock28 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, true, false, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, true, false, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block29 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock29 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, true, false, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, true, false, true, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block30 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock30 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, true, true, false, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, true, true, false, f, g, h, i, j] := by decide
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 8000000 in
-private theorem block31 : ∀ f g h i j : Bool,
+private theorem fiveCycleBlock31 : ∀ f g h i j : Bool,
     ((univ : Finset (Fin 10)).filter (fun k => ![true, true, true, true, true, f, g, h, i, j] k = true)).card = 5 →
     cycleWitness ![true, true, true, true, true, f, g, h, i, j] := by decide
 
@@ -1453,38 +1453,38 @@ theorem cycle_exhaustive (f : Fin 10 → Bool)
       ((univ : Finset (Fin 10)).filter (fun k => ![a, b, c, d, e, f, g, h, i, j] k = true)).card = 5 →
       cycleWitness ![a, b, c, d, e, f, g, h, i, j] := by
     cases a <;> cases b <;> cases c <;> cases d <;> cases e
-    · exact block0 f g h i j
-    · exact block1 f g h i j
-    · exact block2 f g h i j
-    · exact block3 f g h i j
-    · exact block4 f g h i j
-    · exact block5 f g h i j
-    · exact block6 f g h i j
-    · exact block7 f g h i j
-    · exact block8 f g h i j
-    · exact block9 f g h i j
-    · exact block10 f g h i j
-    · exact block11 f g h i j
-    · exact block12 f g h i j
-    · exact block13 f g h i j
-    · exact block14 f g h i j
-    · exact block15 f g h i j
-    · exact block16 f g h i j
-    · exact block17 f g h i j
-    · exact block18 f g h i j
-    · exact block19 f g h i j
-    · exact block20 f g h i j
-    · exact block21 f g h i j
-    · exact block22 f g h i j
-    · exact block23 f g h i j
-    · exact block24 f g h i j
-    · exact block25 f g h i j
-    · exact block26 f g h i j
-    · exact block27 f g h i j
-    · exact block28 f g h i j
-    · exact block29 f g h i j
-    · exact block30 f g h i j
-    · exact block31 f g h i j
+    · exact fiveCycleBlock0 f g h i j
+    · exact fiveCycleBlock1 f g h i j
+    · exact fiveCycleBlock2 f g h i j
+    · exact fiveCycleBlock3 f g h i j
+    · exact fiveCycleBlock4 f g h i j
+    · exact fiveCycleBlock5 f g h i j
+    · exact fiveCycleBlock6 f g h i j
+    · exact fiveCycleBlock7 f g h i j
+    · exact fiveCycleBlock8 f g h i j
+    · exact fiveCycleBlock9 f g h i j
+    · exact fiveCycleBlock10 f g h i j
+    · exact fiveCycleBlock11 f g h i j
+    · exact fiveCycleBlock12 f g h i j
+    · exact fiveCycleBlock13 f g h i j
+    · exact fiveCycleBlock14 f g h i j
+    · exact fiveCycleBlock15 f g h i j
+    · exact fiveCycleBlock16 f g h i j
+    · exact fiveCycleBlock17 f g h i j
+    · exact fiveCycleBlock18 f g h i j
+    · exact fiveCycleBlock19 f g h i j
+    · exact fiveCycleBlock20 f g h i j
+    · exact fiveCycleBlock21 f g h i j
+    · exact fiveCycleBlock22 f g h i j
+    · exact fiveCycleBlock23 f g h i j
+    · exact fiveCycleBlock24 f g h i j
+    · exact fiveCycleBlock25 f g h i j
+    · exact fiveCycleBlock26 f g h i j
+    · exact fiveCycleBlock27 f g h i j
+    · exact fiveCycleBlock28 f g h i j
+    · exact fiveCycleBlock29 f g h i j
+    · exact fiveCycleBlock30 f g h i j
+    · exact fiveCycleBlock31 f g h i j
   have hfun : f = ![f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7, f 8, f 9] := by funext i; fin_cases i <;> rfl
   rw [hfun] at hl ⊢
   exact cases10 _ _ _ _ _ _ _ _ _ _ hl
