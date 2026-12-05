@@ -150,6 +150,26 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
     return !!(areaLow[low] & areaHigh[high]);
   }
 
+  // Initial-row choices use labels in increasing index order. Before the first
+  // event, every index at or beyond start remains available. This suffix table
+  // counts entire first-row subtrees, so resumption can skip them exactly.
+  let firstRowCounts = null;
+  if (!twoBoards && firstRowStart > 0) {
+    firstRowCounts = Array.from({ length: count + 1 }, () => Array(width + 1).fill(0n));
+    firstRowCounts[count][0] = 1n;
+    for (let index = count - 1; index >= 0; index--) {
+      const label = labels[index];
+      const longer = longSide(label);
+      const current = firstRowCounts[index];
+      const later = firstRowCounts[index + 1];
+      for (let gap = 0; gap <= width; gap++) {
+        current[gap] = later[gap];
+        if (gap >= label) current[gap] += later[gap - label];
+        if (index > 0 && gap >= longer) current[gap] += later[gap - longer];
+      }
+    }
+  }
+
   function fill(y, gap, remaining, start) {
     if (twoBoards && y < width && !canLeaveSecondBoard(remaining)) return false;
     if (!gap) {
@@ -167,6 +187,13 @@ export function eventsFrom(width, height, mask, cap, wideFirst = false, tileKind
       const found = nextEvent(y, remaining);
       if (!found && !stopped) rootsExhausted++;
       return found;
+    }
+    if (y === 0 && firstRowCounts && firstRows < firstRowStart) {
+      const countHere = firstRowCounts[start][gap];
+      if (countHere <= BigInt(firstRowStart - firstRows)) {
+        firstRows += Number(countHere);
+        return false;
+      }
     }
     const allowed = remaining - remaining % 2 ** start;
     if (start >= count || !canFillWidth(allowed, gap)) return false;
