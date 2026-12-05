@@ -13,7 +13,7 @@ def git(*args,timeout=220):
  return r.stdout
 git("init","--bare","-q");git("config","gc.auto","0")
 U="https://github.com/lefttosolve2/open-math-agents.git";F="https://github.com/tharunekam/open-math-agents.git"
-out={"run":os.environ["GITHUB_RUN_ID"],"start":iso(),"roster_sha256":indata,"shard":shard,"global_distinct_roots":len(allroots),"scope":len(roots),"root_bindings":{},"families":{},"missing_roots":{},"missing_directories":{},"fetch_faults":[]}
+out={"targets":os.environ["EXACT_TARGETS"].split(","),"run":os.environ["GITHUB_RUN_ID"],"start":iso(),"roster_sha256":indata,"shard":shard,"global_distinct_roots":len(allroots),"scope":len(roots),"root_bindings":{},"families":{},"missing_roots":{},"missing_directories":{},"fetch_faults":[]}
 def fetch(ids,url):
  if not ids:return
  try:git("-c","protocol.version=2","fetch","--quiet","--no-tags","--no-write-fetch-head","--filter=tree:0",url,*ids)
@@ -44,7 +44,9 @@ for root in roots:
   out["root_bindings"][root]=parsed
  except Exception as e:out["missing_roots"][root]=str(e)
 bulk(sorted(dirs),U)
-roots_rx=b"(?:mo\\-361229|oeis\\-a353709)"
+targets=os.environ["EXACT_TARGETS"].split(",")
+assert all(re.fullmatch(r"[A-Za-z0-9_.-]+",t) for t in targets)
+roots_rx=b"(?:"+b"|".join(re.escape(t.encode()) for t in targets)+b")"
 rx=re.compile(rb"(?:100644|100755|120000) ("+roots_rx+rb"(?:\.[RH][0-9]+)*\.lean)\x00(.{20})",re.S)
 for tr in sorted(dirs):
  try:
