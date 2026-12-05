@@ -6,7 +6,8 @@ namespace W112.PhysicalIndexDescent
 
 open W112.PhysicalMinorDivisors
 open OMA.S_mo_364725 W112.DualShape W112.FinitePhysicalSelection
-open W112.PhysicalIncidenceMatrix W112.DualPhysicalSurjectivity (fullDual)
+open W112.PhysicalIncidenceMatrix
+open W112.DualPhysicalSurjectivity (fullDual)
 
 variable {R C : Type*}
 
@@ -35,8 +36,8 @@ private theorem injective_of_nonzero [Fintype R] [DecidableEq R] (A : Matrix R C
 def Descent [Fintype R] [DecidableEq R] (A : Matrix R C ℤ) : Prop :=
   ∀ k : R ↪ C, 1 < (A.submatrix id k).det.natAbs →
     ∃ (t : C) (j : R),
-      let m := (A.submatrix id (Function.update (k : R → C) j t)).det.natAbs
-      0<m ∧ m<(A.submatrix id k).det.natAbs
+      0 < (A.submatrix id (Function.update (k : R → C) j t)).det.natAbs ∧
+        (A.submatrix id (Function.update (k : R → C) j t)).det.natAbs < (A.submatrix id k).det.natAbs
 
 theorem unit_of_descent [Fintype R] [DecidableEq R] [Fintype C] (A : Matrix R C ℤ)
     (onto : Function.Surjective A.mulVec) (step : Descent A) :

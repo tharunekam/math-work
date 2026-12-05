@@ -35,15 +35,20 @@ theorem face_sizes : (∀ i,(rows i).card=4) ∧ (∀ j,(chambers j).card=5) := 
 theorem distinct_faces : Function.Injective rows ∧ Function.Injective chambers := by decide
 
 private theorem entries : physical=table := by
-  exact Matrix.ext (by decide : ∀ i j,physical i j=table i j)
+  apply Matrix.ext
+  intro i j
+  fin_cases i <;> fin_cases j <;> decide
 
 private theorem certificate :
     left*inverseLeft=1 ∧ inverseLeft*left=1 ∧ right*inverseRight=1 ∧ inverseRight*right=1 ∧
     left*table*right=diag := by
-  refine ⟨Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_⟩ <;> decide
+  refine ⟨Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_,Matrix.ext ?_⟩
+  all_goals
+    intro i j
+    fin_cases i <;> fin_cases j <;> decide
 
 private theorem diag_det : diag.det=5 :=
-  (Matrix.det_diagonal _).trans (by decide)
+  Matrix.det_diagonal.trans (by decide)
 
 /-- The magnitude of the registered signed boundary determinant is five. -/
 theorem physical_determinant_five : physical.det=5 ∨ physical.det= -5 := by

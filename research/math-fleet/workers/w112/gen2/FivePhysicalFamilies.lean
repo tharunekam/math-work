@@ -216,7 +216,8 @@ theorem distinct : (∀ p, Function.Injective (rows p)) ∧
 
 private theorem true_entries (p : Pattern) : physical p = table p := by
   apply Matrix.ext
-  exact (by decide : ∀ (q : Pattern) i j, physical q i j = table q i j) p
+  intro i j
+  fin_cases p <;> fin_cases i <;> fin_cases j <;> decide
 
 private theorem scaled (p : Pattern) : numerator p * physical p = (5 : ℤ) • (1 : Square) := by
   rw [true_entries]
@@ -227,12 +228,14 @@ private theorem scaled (p : Pattern) : numerator p * physical p = (5 : ℤ) • 
 private theorem anchor_unit (p : Pattern) : IsUnit ((physical p).updateCol 0 (e p)) := by
   rw [true_entries]
   change IsUnit (neighbor p)
-  have right : neighbor p * inverseNeighbor p = 1 := Matrix.ext
-    ((by decide : ∀ (q : Pattern) i j,
-      (neighbor q * inverseNeighbor q) i j = (1 : Square) i j) p)
-  have left : inverseNeighbor p * neighbor p = 1 := Matrix.ext
-    ((by decide : ∀ (q : Pattern) i j,
-      (inverseNeighbor q * neighbor q) i j = (1 : Square) i j) p)
+  have right : neighbor p * inverseNeighbor p = 1 := by
+    apply Matrix.ext
+    intro i j
+    fin_cases p <;> fin_cases i <;> fin_cases j <;> decide
+  have left : inverseNeighbor p * neighbor p = 1 := by
+    apply Matrix.ext
+    intro i j
+    fin_cases p <;> fin_cases i <;> fin_cases j <;> decide
   exact ⟨⟨neighbor p, inverseNeighbor p, right, left⟩, rfl⟩
 
 theorem determinant_five (p : Pattern) : (physical p).det = 5 ∨ (physical p).det = -5 :=

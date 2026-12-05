@@ -5,7 +5,8 @@ vectors in the actual selected rows. -/
 namespace W112.SignedCoordinateLifts
 
 open OMA.S_mo_364725 W112.DualShape W112.FinitePhysicalSelection
-open W112.PhysicalIncidenceMatrix W112.DualPhysicalSurjectivity (fullDual)
+open W112.PhysicalIncidenceMatrix
+open W112.DualPhysicalSurjectivity (fullDual)
 open W112.PhysicalMinorDivisors
 
 variable {I : Type*} [Fintype I] [DecidableEq I]
@@ -37,7 +38,7 @@ theorem unit_of_lifts (B : Matrix I I ℤ) (lifts : Lifts B) : IsUnit B.det := b
       rcases sign with h | h <;> simp [h]
     · have even : (B.mulVec (x i)) j % 2 ≠ 1 := fun odd => same (parity.mp odd)
       have zero : (B.mulVec (x i)) j = 0 := by omega
-      simp [zero, Matrix.one_apply, same]
+      simp [zero, same]
   apply (Matrix.isUnit_iff_isUnit_det _).mp
   apply Matrix.mulVec_surjective_iff_isUnit.mp
   intro v

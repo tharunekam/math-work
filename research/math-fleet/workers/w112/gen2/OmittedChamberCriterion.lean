@@ -40,8 +40,11 @@ theorem lift_selected {I : Type*} [Fintype R] [Fintype C] (A : Matrix I C ℤ)
   have on (i : R) : v (k i)=x i := by
     have mem : k i ∈ Set.range k := ⟨i,rfl⟩
     have eq : Classical.choose mem=i := k.injective (Classical.choose_spec mem)
-    simp [v,mem,eq]
-  have off (t : C) (absent : t∉Set.range k) : v t=0 := by simp [v,absent]
+    unfold v
+    rw [dif_pos mem, eq]
+  have off (t : C) (absent : t∉Set.range k) : v t=0 := by
+    unfold v
+    exact dif_neg absent
   refine ⟨v,off,?_⟩
   rw [←selected_sum A k v off,show (fun i => v (k i))=x from funext on]
 
