@@ -8,6 +8,14 @@ on:
       previous:
         required: true
         type: number
+      source_run:
+        required: false
+        type: number
+        default: 0
+      source_commit:
+        required: false
+        type: string
+        default: ''
     outputs:
       complete:
         value: ${{ jobs.read.outputs.complete }}
@@ -32,7 +40,9 @@ jobs:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         if: inputs.previous >= 0
         with:
-          name: w241-actual-pr-files-${{ inputs.previous }}-${{ github.sha }}
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.source_run || github.run_id }}
+          name: w241-actual-pr-files-${{ inputs.previous }}-${{ inputs.source_commit || github.sha }}
           path: filings/
       - id: census
         name: Read and validate immutable file lists from the recorded cursor

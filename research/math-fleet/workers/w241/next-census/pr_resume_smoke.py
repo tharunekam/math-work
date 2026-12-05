@@ -29,6 +29,7 @@ def graph(query,vars,deadline):
     else:data=[second,first]
     return {"pullRequests":{"totalCount":2,"nodes":data,"pageInfo":{"hasNextPage":next_ is not None,"endCursor":next_}}}
 m.graph=graph
+m.current_count=lambda owner,state,phase,cut: None
 with tempfile.TemporaryDirectory() as folder:
     m.ROOT=pathlib.Path(folder); m.STATE=m.ROOT/"state.json.gz"
     with contextlib.redirect_stdout(io.StringIO()):m.main()

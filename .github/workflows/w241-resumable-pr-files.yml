@@ -14,7 +14,9 @@ jobs:
     uses: ./.github/workflows/w241-pr-page-part.yml
     with:
       slot: 0
-      previous: -1
+      previous: 0
+      source_run: 47536975446
+      source_commit: 2fc3459c83dd811492e59086764205f2a129da11
   part1:
     needs: part0
     if: needs.part0.result == 'success' && needs.part0.outputs.complete == 'false' && needs.part0.outputs.progress == 'true'
