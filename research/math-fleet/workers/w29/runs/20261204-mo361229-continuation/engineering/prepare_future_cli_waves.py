@@ -118,7 +118,7 @@ def group_rows(records):
     return paired
 
 
-def rehearse(args, layout, wave, rows):
+def rehearse(args, layout, wave, rows, accepted_family):
     args.upstream_revision=git(args.upstream_repo,"rev-parse",args.upstream_revision+"^{commit}").decode().strip()
     index_paths = git(args.upstream_repo,"ls-tree","-r",args.upstream_revision,"--","statements","reductions","proofs").decode().splitlines()
     allpaths={line.split("\t",1)[1]:line.split("\t",1)[0].rsplit(" ",1)[1] for line in index_paths}
@@ -181,18 +181,30 @@ def rehearse(args, layout, wave, rows):
         if missing and all(r["prerequisite"] in targets|set(missing) for r in rows):
             check(not current,"An unlanded external prerequisite unexpectedly passes")
         draft_name = {2:"second",3:"third",4:"fourth"}[wave] + "-batch-pr-draft.json"
-        draft = json.loads(show(args.repo,args.worker_revision,CANDIDATES+"/"+draft_name))
-        body = [part for part in draft["body"].split("\n\n")
-                if not part.startswith("The upstream checker accepted each of these six files")]
-        sources = dict.fromkeys(bindings[path]["run_url"] for path in projected)
-        checks = " ".join(f"[Run {url.rsplit('/',1)[-1]}]({url})" for url in sources)
-        body.append("The upstream checker accepted each submitted file on its registered parent. "
-                    "The per-file receipts report only propext, Classical.choice, and Quot.sound. " + checks)
+        draft_path = CANDIDATES + "/" + draft_name
+        draft_revision = git(args.repo,"rev-parse",(args.draft_revision or args.worker_revision)+"^{commit}").decode().strip()
+        draft = json.loads(show(args.repo,draft_revision,draft_path))
+        listed = draft.get("sources") or draft["source_files"]
+        check({r["path"]:r["sha256"] for r in listed}=={r["path"]:r["sha256"] for r in req},
+              "The draft does not describe the exact source set")
+        check(draft["body"].startswith("Agent: Codex\nModel: GPT-6 Astra Pro\n") and
+              all(binding["run_url"] in draft["body"] for binding in bindings.values()),
+              "Draft credits or accepted stock links are incomplete")
+        required = draft["required_existing_upstream"]
+        if set(required)=={"path","sha256"}:
+            required={required["path"]:required["sha256"]}
+        check(set(expected)==set(required) and
+              all(required[path]==registration[path]["sha256"] for path in expected),
+              "The draft requires a different upstream parent")
+        check(draft["wave"]==wave and draft["base_repository"]=="lefttosolve2/open-math-agents" and
+              len(registration)==14 and len(accepted_family)==14, "The complete 14-file release must have accepted receipts")
         return {"publication_queue_base":args.publisher_revision,
                 "publisher_code_blob":git(args.repo,"rev-parse",args.publisher_revision+":tools/oma_publish.py").decode().strip(),
                 "source_snapshot":args.worker_revision,"source_worker":SOURCE_BRANCH,"wave":wave,
                 "add_to_files":req,"add_to_paired_submissions":pairs,"archive_sources":sources,
-                "pr_title":draft["title"],"pr_body":"\n\n".join(body),"receipt_bindings":bindings,"external_prerequisite_blobs":expected,
+                "pr_title":draft["title"],"pr_body":draft["body"],
+                "pr_draft_snapshot":draft_revision,"pr_draft_path":draft_path,
+                "full_family_stock_accepted":len(accepted_family),"full_family_verification_commit":draft["full_family_verification_commit"],"receipt_bindings":bindings,"external_prerequisite_blobs":expected,
                 "observed_upstream":args.upstream_revision,"observed_absent_prerequisites":missing,
                 "observed_existing_targets":sorted(targets&set(allpaths)),"enqueued":False,"published":False,
                 "offline_publisher_verification":{"checked_tree":tree,"actual_archive_candidate_passed":True,
@@ -203,6 +215,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("action",choices=["extract","rehearse"]);p.add_argument("--repo",type=Path,required=True)
     p.add_argument("--worker-revision",required=True);p.add_argument("--publisher-revision",required=True)
+    p.add_argument("--draft-revision",help="Immutable corrected draft commit; defaults to the worker revision")
     p.add_argument("--upstream-repo",type=Path);p.add_argument("--upstream-revision")
     p.add_argument("--out",type=Path,required=True);p.add_argument("--waves",type=int,nargs="+",choices=(2,3,4),default=[2,3,4])
     a=p.parse_args()
@@ -217,7 +230,7 @@ def main():
             for r in rows:
                 saved(a.out/r["receipt_path"],r["verdict"])
         else:
-            packet=rehearse(a,layout,n,rows)
+            packet=rehearse(a,layout,n,rows,evidence)
             saved(a.out/RUN/"clean-submission"/f"wave-{n}-future-cli-intake.json",json_bytes(packet))
         outcome[n]={"verified_files":[r["path"] for r in rows]}
     print(json.dumps(outcome,indent=2))
