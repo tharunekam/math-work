@@ -19,6 +19,7 @@ theorem floor_spec (n : Nat) : (height n)^3≤n ∧ n<(height n+1)^3 := by
     · rw [height,if_pos grow]
       have eq : (height n+1)^3=n+1 := by omega
       have next := Nat.pow_lt_pow_left (Nat.lt_succ_self (height n+1)) (by decide : 3≠0)
+      change (height n+1)^3<(height n+1+1)^3 at next
       exact ⟨grow,by omega⟩
     · rw [height,if_neg grow]
       exact ⟨by omega,by omega⟩
@@ -104,10 +105,12 @@ theorem macroscopic (f : Nat → Nat) (inc : Increasing f)
     have late : N≤j := by
       by_cases low : j≤N
       · have lesser := SlowMinorantRanks.mono (p:=t) (increasing_height f inc) low
-        have mult := Nat.mul_le_mul_left q (Nat.le_trans (Nat.sub_le _ _) lesser)
+        have mult := Nat.mul_le_mul_left q (Nat.le_trans (Nat.sub_le (t j) (t i+(j-i)*L)) lesser)
         omega
       · omega
-    exact ⟨i,j,late,ij,by omega⟩
+    refine ⟨i,j,late,ij,?_⟩
+    change j<q*(t j-(t i+(j-i)*L))
+    omega
   · exact False.elim (stop (fun impossible => False.elim (ij impossible)))
 
 end Erdos41.CubicHeightExcess
