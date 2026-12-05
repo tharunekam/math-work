@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/w110-compose-heavy.yml
       - research/math-fleet/workers/w110/native/compose.py
+concurrency:
+  group: w110-native-heavy-proof
+  cancel-in-progress: true
 permissions:
   contents: read
   actions: read

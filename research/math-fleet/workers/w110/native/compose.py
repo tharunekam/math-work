@@ -55,13 +55,17 @@ def env_for(ws):
     vars=json.loads((ws/"support/runtime.json").read_text())["vars"]
     env=os.environ.copy()
     for k,v in vars.items():env[k]=v.replace("@WORK@",str(ws)).replace("@TEMP@",os.environ["RUNNER_TEMP"])
-    env["LEAN_PATH"]=str(ws/"formal")+":"+env["LEAN_PATH"]
     return env
 def compile_all(ws,records):
     formal=ws/"formal";receipt=ws/"heavy-verdict";receipt.mkdir(exist_ok=True)
     modules=["OMAReductions/R_"+SPLIT.replace(".","_"),*(f"W110Child{i}" for i in range(1,5)),"W110Whole"]
+    built=formal/".lake/build/lib/lean"
+    outputs={}
     for name in modules:
-        cmd=["lean","-j1","-DautoImplicit=false","-o",name+".olean",name+".lean"]
+        out=built/(name+".olean") if name.startswith("OMAReductions/") else formal/(name+".olean")
+        out.parent.mkdir(parents=True,exist_ok=True)
+        cmd=["lean","-j1","-DautoImplicit=false","-o",str(out.relative_to(formal)),name+".lean"]
+        outputs[name]=out
         now=time.monotonic();log=receipt/(Path(name).name+".log")
         with log.open("w") as out:q=subprocess.run(cmd,cwd=formal,env=env_for(ws),stdout=out,stderr=subprocess.STDOUT)
         record=records.setdefault(name,{})
@@ -69,7 +73,7 @@ def compile_all(ws,records):
                       seconds=round(time.monotonic()-now,2))
         (receipt/"compilation.json").write_text(json.dumps(records,indent=2)+"\n")
         if q.returncode: raise RuntimeError(name+" failed: "+log.read_text()[-2000:])
-        if not (formal/(name+".olean")).is_file():raise RuntimeError("missing checked Lean object")
+        if not out.is_file():raise RuntimeError("missing checked Lean object")
     log=(receipt/"W110Whole.log").read_text()
     ax={}
     for target in ("W110Vega13.pentagonHeavy","W110Vega13.parent_of_pentagonLight"):
@@ -81,7 +85,7 @@ def compile_all(ws,records):
     (receipt/"positive.json").write_text(json.dumps({"fork":FORK,"reduction_sha256":RED_SHA,
        "heavy_type":PARENT+".H2","parent_conditional_on":PARENT+".H1","axioms":ax,
        "version":subprocess.check_output(["lean","--version"],text=True).strip()},indent=2)+"\n")
-    objects=[str(p.relative_to(ws)) for name in modules for p in (formal/Path(name).parent).glob(Path(name).name+".*")
+    objects=[str(p.relative_to(ws)) for name,out in outputs.items() for p in out.parent.glob(out.stem+".*")
              if p.suffix!=".lean" and p.is_file()]
     subprocess.run(["tar","-I","zstd -T2 -3","-cf",str(receipt/"heavy-objects.tar.zst"),*objects],cwd=ws,check=True)
 if __name__=="__main__":
