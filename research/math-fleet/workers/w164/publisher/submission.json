@@ -1,0 +1,74 @@
+{
+  "problem": "oeis-a323748.R1.H3",
+  "status": "AWAITING_PINNED_CHECK",
+  "submission": {
+    "upstream": "lefttosolve2/open-math-agents",
+    "base_branch": "main",
+    "fork": "tharunekam/open-math-agents",
+    "branch": "batch/w164-a323748-r1-h3",
+    "base": "3afccaadc63f660d7fec0d6b826f78f96c3624ce",
+    "head": "73ec3ed74f53b46622b61fbce1e88648e2105944",
+    "tree": "aff44ad20d072251fd944fd4cf9698b183ffe76f",
+    "proofs_tree": "6f4c5758905a36047c15f8d92ed3ef249314fca4",
+    "path": "proofs/oeis-a323748.R1.H3.lean",
+    "diff_name_status": "A\tproofs/oeis-a323748.R1.H3.lean",
+    "commit_object": "tree aff44ad20d072251fd944fd4cf9698b183ffe76f\nparent 3afccaadc63f660d7fec0d6b826f78f96c3624ce\nauthor Math fleet verifier <math-fleet@users.noreply.github.com> 1796468203 -0800\ncommitter Math fleet verifier <math-fleet@users.noreply.github.com> 1796468203 -0800\n\nProve the Nagell-Ljunggren classification for A323748.R1.H3\n"
+  },
+  "source": {
+    "repo": "tharunekam/math-work",
+    "commit": "282dc21234b64ced11a944b5220ba4aebf084c69",
+    "path": "research/math-fleet/workers/w164/proofs/oeis-a323748.R1.H3.lean",
+    "git_blob": "eb8bb214df2df38f37a5086da5557fab4a0679b6",
+    "sha256": "f3b837bf836d72a268698d9c4c9ad469ce7707de18966449afe7691777555a3b",
+    "bytes": 78852
+  },
+  "verified_input_equivalence": {
+    "checker_pin": "e6a5dcd8c97cf230313979c17229f5e22cdee442",
+    "staging_base": "3afccaadc63f660d7fec0d6b826f78f96c3624ce",
+    "identical_objects": {
+      "data": "1460dfedbaa0ca9f67d022e6f603c0ee098aa4dc",
+      "tools": "ff744ae408df214f4bc01bdc9f7de86c2468d33c",
+      "reductions/oeis-a323748.R1.lean": "91f256ca2326bb4735f7501aed39b0bf155b4243",
+      "statements/oeis-a323748.lean": "cfc7d68281e5daa4c1da6dee7da769242fd8c378"
+    }
+  },
+  "bundle": {
+    "format": "Git bundle v2",
+    "prerequisite": "3afccaadc63f660d7fec0d6b826f78f96c3624ce",
+    "verified_local_bytes": 24226,
+    "verified_local_sha256": "9d1464a4e34df7e56cf20a984a0e0454d5a85981addd3a4627e41394965c4c32",
+    "native_verification_command": "git bundle verify w164-clean-submission.bundle",
+    "native_verification_exit": 0,
+    "repository_path": "research/math-fleet/workers/w164/publisher/clean-submission-bundle.json"
+  },
+  "verification": {
+    "independent": {
+      "toolchain": "Lean 4.36 stable",
+      "warnings": 0,
+      "errors": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "receipt": "https://github.com/tharunekam/math-work/blob/664f9ae534821ab8e9164c91da595d32cb76e1f1/research/math-fleet/workers/w164/receipts/complete-stable-kernel.json"
+    },
+    "canonical": {
+      "toolchain": "Lean 4.33.1",
+      "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47511689155",
+      "attempt": 1,
+      "workflow_head": "cb04388b50c695a9e75cdc34ebacb96245f45770",
+      "command": "bash tools/check.sh proofs/oeis-a323748.R1.H3.lean ../results/verdict.json",
+      "receipt_path": "research/math-fleet/workers/w164/receipts/47511689155-1/verdict.json",
+      "status_at_assembly": "queued"
+    }
+  },
+  "publication": {
+    "gate": "Require a canonical accepted verdict for this source and recheck the exact proof path, both queues, upstream/fork PRs, active site workers, and fleet claims immediately before posting. If another exact proof has priority, yield and record the existing submission. After any 502 or timeout, look for the existing PR by head and target path before retrying.",
+    "pr_title": "[batch] Prove the perfect-power classification for oeis-a323748.R1.H3",
+    "pr_body": "Proves step `oeis-a323748.R1.H3` for every natural exponent `m ≥ 3`. The proof classifies the unscaled and triple-scaled powers of `x² + x + 1` by reducing the exponent to an odd prime or four. The cubic descent follows Tzanakis. The prime-exponent and cubic formalizations reuse @laurilehtinen’s work in #157864 and #157886. The scaled fourth-power argument follows Zhu Huilin’s 2008 factorization.\n\nThe submission adds only `proofs/oeis-a323748.R1.H3.lean`. The pinned Lean 4.33.1 checker invokes `bash tools/check.sh proofs/oeis-a323748.R1.H3.lean ../results/verdict.json`. [Checker run](https://github.com/tharunekam/math-work/actions/runs/47511689155) · [Archived verdict](https://github.com/tharunekam/math-work/blob/research/math-fleet/w164/research/math-fleet/workers/w164/receipts/47511689155-1/verdict.json).",
+    "fork_observation": "At staging the target branch was absent. Fork branch creation returned HTTP 422 despite the base commit being accessible. Native git push had no interactive credentials. A connector blob write timed out and immediate fork blob readback returned 404."
+  }
+}
