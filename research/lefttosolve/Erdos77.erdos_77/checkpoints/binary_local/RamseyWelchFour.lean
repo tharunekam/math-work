@@ -71,6 +71,38 @@ theorem anchors_force_four {s n : Nat} (hs : 0<s) (a : Nat → Nat → Int) (T :
     rw [symm (anchor i) (tail i+2)] at big
     simpa only [anchor,if_pos j0,if_neg i0] using big
 
+/-- In an n-by-n sign table (n≥9), a square correlation greater than n/4
+must occur at a pair or at four distinct rows through either specified anchor.
+The displayed conclusion applies when every pair stays within the cutoff. -/
+theorem square_order_four {n : Nat} (hn : 9≤n) (a : Nat → Nat → Int) (T : Int)
+    (nonneg : 0≤T) (small : 4*T≤(n:Int))
+    (sg : ∀i, i<n → ∀x, x<n → a i x=1 ∨ a i x= -1)
+    (pair : ∀i, i<n → ∀j, j<n → i≠j → dot n (a i) (a j)*dot n (a i) (a j)≤T) :
+    ∃ u, u<n-2 ∧ ∃ v, v<n-2 ∧ u≠v ∧
+      T<four n a 0 (u+2) 1 (v+2)*four n a 0 (u+2) 1 (v+2) := by
+  let N : Int:=n
+  have positive : 0<N := by dsimp only [N]; omega
+  have bound : 2*T<N-4 := by dsimp only [N]; omega
+  have a1 : (2*N-5)*T≤(2*N)*T := Int.mul_le_mul_of_nonneg_right (by omega) nonneg
+  have a2 : N*(2*T)<N*(N-4) := Int.mul_lt_mul_of_pos_left bound positive
+  have swap : (2*N)*T=N*(2*T) := by simp only [Int.mul_assoc,Int.mul_left_comm,Int.mul_comm]
+  rw [swap] at a1
+  have less := Int.lt_of_le_of_lt a1 a2
+  have sz : ((2*(n-2):Nat):Int)=2*N-4 := by dsimp only [N]; omega
+  have gap : (n:Int)*(n:Int)+(((2*(n-2):Nat):Int)-1)*T < (n:Int)*((2*(n-2):Nat):Int) := by
+    rw [sz]
+    change N*N+(2*N-4-1)*T<N*(2*N-4)
+    have pred : 2*N-4-1=2*N-5 := by omega
+    have twice : N*(2*N)=N*N+N*N := by rw [show 2*N=N+N by omega, Int.mul_add]
+    rw [pred,Int.mul_sub,twice]
+    rw [Int.mul_sub] at less
+    omega
+  have dims : n-2+2=n := by omega
+  exact anchors_force_four (s:=n-2) (by omega) a T
+    (fun i hi => sg i (dims ▸ hi)) (fun i hi j hj ne => pair i (dims ▸ hi) j (dims ▸ hj) ne) gap
+
 end Erdos77Welch
 
 #print axioms Erdos77Welch.anchors_force_four
+
+#print axioms Erdos77Welch.square_order_four

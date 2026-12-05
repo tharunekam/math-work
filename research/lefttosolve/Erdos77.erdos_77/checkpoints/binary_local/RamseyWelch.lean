@@ -98,7 +98,8 @@ theorem rectangular_bound {m n : Nat} (hm : 0<m) (a : Nat → Nat → Int) (T : 
   rw [total_constant] at lo hi
   have id : total m (fun i => total m (fun j => R i j*R i j)) =
       total n (fun x => total n (fun y => C x y*C x y)) := gram_energy m n a
-  have combined : N*(M*M)≤M*B := Int.le_trans lo (id ▸ hi)
+  rw [id] at hi
+  have combined : N*(M*M)≤M*B := Int.le_trans lo hi
   have comm : M*(N*M)=N*(M*M) := Int.mul_left_comm _ _ _
   rw [←comm] at combined
   exact cancel_pos combined (Int.ofNat_lt.mpr hm)
