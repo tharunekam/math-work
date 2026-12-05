@@ -1,4 +1,4 @@
-"""Read the complete fleet and submission-fork snapshots for two registered H4 siblings."""
+"""Read every Erdős 107 target in full fleet and submission-fork snapshots."""
 import argparse
 import collections
 import gzip
@@ -8,8 +8,7 @@ import re
 import subprocess
 import tempfile
 
-PREFIX = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1"
-CANDIDATES = [PREFIX + ".H2", PREFIX + ".H4"]
+CANDIDATES = json.loads((Path(__file__).parent / "registered-107.json").read_text())
 IDS = re.compile(r"Erdos107\.erdos_107(?:\.(?:R|H)\d+)*")
 ANCESTORS = set()
 for candidate in CANDIDATES:
@@ -84,7 +83,7 @@ def tree_entries(raw):
         raise ValueError("truncated Git tree")
 
 def interesting(id):
-    return id in ANCESTORS or any(id.startswith(c+".") for c in CANDIDATES)
+    return id == "Erdos107.erdos_107" or id.startswith("Erdos107.erdos_107.")
 
 def manifest(path):
     n = path.rsplit("/",1)[-1].lower()
