@@ -40,7 +40,7 @@ theorem nine_maximizing_deletions (h13 : Hypergraph.cliqueExtremalNumber 13 3 4 
   have cap (v : Fin 14) : d v ≤ 174 :=
     (Blowup.card_le_extremal_of_equiv (Equiv.refl _) _ (eraseVertex_uniform v H) (eraseVertex_free v H hf)).trans h13
   have totals : ∑ v : Fin 14, d v = 2431 := by
-    simpa only [d,sum_deletions H hu,hc] using (show 221*(13+1-3)=2431 by decide)
+    simp [d,sum_deletions H hu,hc]
   have each (v : Fin 14) : d v + (if d v ≠ 174 then 1 else 0) ≤ 174 := by
     have hv := cap v
     split <;> omega
@@ -48,7 +48,13 @@ theorem nine_maximizing_deletions (h13 : Hypergraph.cliqueExtremalNumber 13 3 4 
     sum_le_sum fun v _ => each v
   rw [sum_add_distrib,totals] at all
   have split := (univ : Finset (Fin 14)).card_filter_add_card_filter_not (fun v => d v = 174)
-  rw [card_filter (p := fun v => ¬d v = 174)] at split
+  have bits : (univ.filter (fun v : Fin 14 => ¬d v = 174)).card =
+      ∑ v : Fin 14, (if d v ≠ 174 then 1 else 0) := by
+    rw [card_filter]
+    apply sum_congr rfl
+    intro i _
+    by_cases h : d i = 174 <;> simp [h]
+  rw [bits] at split
   simp only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] at all
   simp only [card_univ,Fintype.card_fin] at split
   change 9 ≤ (univ.filter fun v => d v = 174).card
