@@ -27,3 +27,9 @@ The kernel checks the following pieces of the exact elimination and the diameter
 New candidate modules (not included in the green receipt): IrrationalPairObstructions, IrrationalCodeTables, IrrationalChartTriples, IndependentFour. Their checking and integration are the next step.
 
 The exhaustive ordinary proof is in [seven-certificate.md](seven-certificate.md). To complete the algebraic Lean route, prove that four anchors exist under a seven-site failure, represent every remaining site by a code, and supply a checked finite exclusion for the remaining ratios 3, 2+√3, and (3+√5)/2. The Python search computes over exact fields, but its stdout is not a Lean proof of exhaustive coverage. The alternative [diameter graph argument](diameter-graphs.md) gives a route that avoids polynomial enumeration; its finite graph and convex-geometric case splits also require formal proofs.
+
+## Subsequent checkpoint
+
+- Full green job 47463191067: 66 modules, 358 distinct axiom reports; rhombus table, all 243 rational certificates and golden disjointness verified.
+- Partial job 47463513346: 68 modules, 369 distinct allowed-axiom reports. IrrationalPairObstructions and IrrationalCodeTables individually green; chart comparison elaboration failed. Repair cec551e uses decidable simplification.
+- Candidate integration: IrrationalGeometry (three irrational point exclusions), IndependentFour (40 representatives, 418 insertion entries), EquilateralMatching (exceptional graph obstruction), SevenEdgeBridge (upstream multiplicity and conditional anchor extraction). Check all before claiming closure.
