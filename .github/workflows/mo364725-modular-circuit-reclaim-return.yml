@@ -1,0 +1,137 @@
+name: MO364725 reclaim expired modular circuit support and return verified receipt
+on:
+  push:
+    branches: [research/mo364725-modular-circuit-receipt-recovery-20261205t2006z]
+    paths: [.github/workflows/mo364725-modular-circuit-reclaim-return.yml]
+permissions:
+  contents: write
+jobs:
+  reclaim-return:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/support/mo364725-modular-circuit/recovery/
+      - name: Reclaim only the expired existing task, verify receipt and return
+        shell: bash
+        run: |
+          set -euo pipefail
+          run=mo364725-modular-circuit-20261205t1439z
+          target=support-35243ee147306fe8dfbaa9fd4f825632b7dfc8964d24399c8c9c8bef71080761
+          key=cleanup:$target
+          state=research/agent-operations/CONTROL.json
+          oldstate=research/math-fleet/CONTROL.json
+          held=research/mo364725-modular-circuit-20261205t1439z
+          scope=research/math-fleet/support/mo364725-modular-circuit
+          source=e573fc31d26452ae1cadb441e4c988f3e5e0a22c
+          work=$(mktemp -d)
+          cp "$scope/recovery/checker.zip" "$scope/recovery/VERIFIED-REVIEW.md" "$work/"
+          printf '%s  %s\n' ca5f39710523b66ee0bcd3102553ad7d17792f72f722cdb89a3cca6d134cc549 "$work/checker.zip" | sha256sum -c
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_INDEX_FILE="$work/index"
+          refresh() {
+            git fetch -q --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$work/modern"
+            git show "$old:$oldstate" > "$work/legacy"
+            git show "$base:tools/agent_claims.py" > "$work/planner.py"
+          }
+          plan() {
+            python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
+            jq 'del(.content,.earlier_tasks)' "$work/plan"
+          }
+          apply_plan() {
+            blob=$(jq -j .content "$work/plan" | git hash-object -w --stdin)
+            test "$blob" = "$(jq -r .new_blob "$work/plan")"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$blob,$state"
+            registry_commit=$(git commit-tree "$(git write-tree)" -p "$base" -m "$1")
+            test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" = "$old" || return 1
+            git push -q origin "$registry_commit:refs/heads/agent-operations"
+          }
+          acquired=
+          for attempt in 1 2 3 4; do
+            refresh
+            jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .generation==1 and .phase=="work" and .expires_at=="2026-12-05T20:03:19Z" and .checkpoint.commit=="e573fc31d26452ae1cadb441e4c988f3e5e0a22c")' "$work/modern" >/dev/null || { echo 'Existing lease changed; stop without mutating held branch'; exit 0; }
+            jq -n --arg task "$target" --arg run "$run" --arg now "$(date -u +%FT%TZ)" '{op:"claim",track:"cleanup",task:$task,run_id:$run,now:$now}' > "$work/action"
+            plan
+            jq -e --arg r "$run" '.changed and .status=="claim" and .generation==2 and .run_id==$r' "$work/plan" >/dev/null || { echo 'No fresh generation granted'; exit 0; }
+            if apply_plan 'MO364725: reclaim expired modular circuit scope for exact verified return'; then acquired="$registry_commit"; break; fi
+          done
+          test -n "$acquired"
+          refresh
+          jq -e --arg k "$key" --arg r "$run" '.tasks[$k] | select(.run_id==$r and .generation==2 and .phase=="work")' "$work/modern" > "$work/lease.json"
+          jq -r .revision "$work/modern" > "$work/revision"
+          export ACQUIRED="$acquired" PACKET="$work" SCOPE="$scope"
+          python3 - <<'PY'
+          import hashlib,json,os,re,zipfile
+          from pathlib import Path
+          p=Path(os.environ["PACKET"]); z=zipfile.ZipFile(p/"checker.zip")
+          assert json.loads(z.read("results.json"))=={"canonical_dependencies":True,"ModularCircuit":True}
+          for name in ("canonical","ModularCircuit","ModularCircuit-axioms"):
+              rec=json.loads(z.read(name+".json"))
+              assert rec["exit_code"]==0 and hashlib.sha256(z.read(name+".log")).hexdigest()==rec["stdout_sha256"]
+          assert z.read("ModularCircuit.log")==b""
+          src,=[s for s in json.loads(z.read("sources.json")) if s["repository"]=="worker"]
+          assert src["commit"]=="e573fc31d26452ae1cadb441e4c988f3e5e0a22c" and src["git_blob"]=="82ff4d82c203192d8a73f7857068f271fb129a3f" and src["sha256"]=="90614e29f2e2a0e54adcb6a3c45bafa7e4e36f02f71290119ab4ffb442691d87"
+          lines=z.read("ModularCircuit-axioms.log").decode().splitlines()
+          assert len(lines)==19
+          names=[]
+          for line in lines:
+              m=re.fullmatch(r"'(W112[.]ModularCircuit[.][A-Za-z_0-9]+)' depends on axioms: \[([^\]]*)\]",line)
+              assert m and set(m[2].split(", "))<={"propext","Classical.choice","Quot.sound"}
+              names.append(m[1])
+          assert len(set(names))==19
+          dest=p/"receipt";dest.mkdir()
+          for name in z.namelist():
+              assert name in {"sources.json","results.json","lean-version.txt","cache.log"}|{s+e for s in ("canonical","ModularCircuit","ModularCircuit-axioms") for e in (".log",".json")}
+              if name!="cache.log":(dest/name).write_bytes(z.read(name))
+          (dest/"checker.zip").write_bytes((p/"checker.zip").read_bytes())
+          (dest/"artifact.json").write_text(json.dumps(dict(artifact_id=15946845744,sha256="ca5f39710523b66ee0bcd3102553ad7d17792f72f722cdb89a3cca6d134cc549",bytes=4783,run_id="47551324109",attempt="1",head_sha=src["commit"]),indent=2)+"\n")
+          PY
+          returned=
+          for attempt in 1 2 3 4; do
+            refresh
+            jq -e --arg k "$key" --arg r "$run" --arg now "$(date -u +%FT%TZ)" '.tasks[$k] | select(.run_id==$r and .generation==2 and .phase=="work" and .expires_at>$now)' "$work/modern" >/dev/null
+            git fetch -q --no-tags --depth=1 origin "refs/heads/$held"
+            h=$(git rev-parse FETCH_HEAD)
+            test "$(git rev-parse "$h:$scope/ModularCircuit.lean")" = 82ff4d82c203192d8a73f7857068f271fb129a3f
+            if git cat-file -e "$h:$scope/RETURN.md" 2>/dev/null; then echo 'RETURN exists; reconcile independently'; exit 0; fi
+            git show "$h:$scope/CLAIM.json" > "$work/claim-old.json"
+            jq -e --arg r "$run" '.owner==$r and .generation==1 and .status=="IN_PROGRESS"' "$work/claim-old.json" >/dev/null
+            stamp=$(date -u +%FT%TZ)
+            jq --arg acquisition "$acquired" --arg expires "$(jq -r .expires_at "$work/lease.json")" --argjson rev "$(cat "$work/revision")" --arg source "$source" --arg stamp "$stamp" '. + {generation:2,status:"RETURNED",prior_generation:1,renewal:$acquisition,confirmed_revision:$rev,expires:$expires,proof_source:$source,checker_source:$source,receipt_path:"research/math-fleet/support/mo364725-modular-circuit/receipts/47551324109-1/checker.zip",returned_at:$stamp}' "$work/claim-old.json" > "$work/CLAIM.json"
+            sed '/^This is an independent receipt\/review prepared/,$d' "$work/VERIFIED-REVIEW.md" > "$work/RETURN.md"
+            printf '\nSigned by %s, generation 2, %s. Source and native verification were produced in generation 1; official reclaim %s. Parent acceptance remains pending.\n' "$run" "$stamp" "$acquired" >> "$work/RETURN.md"
+            git read-tree "$h"
+            for f in "$work/receipt/"*; do
+              dest="$scope/receipts/47551324109-1/$(basename "$f")"
+              b=$(git hash-object -w "$f")
+              if git cat-file -e "$h:$dest" 2>/dev/null; then test "$(git rev-parse "$h:$dest")" = "$b"; fi
+              git update-index --add --cacheinfo "100644,$b,$dest"
+            done
+            for f in CLAIM.json RETURN.md; do
+              b=$(git hash-object -w "$work/$f")
+              git update-index --add --cacheinfo "100644,$b,$scope/$f"
+            done
+            c=$(git commit-tree "$(git write-tree)" -p "$h" -m 'MO364725: sign 19 strictly verified modular circuit exports and retain exact native receipt')
+            if git push -q origin "$c:refs/heads/$held"; then returned="$c"; break; fi
+          done
+          test -n "$returned"
+          echo "signed_return=$returned"
+          for attempt in 1 2 3 4; do
+            refresh
+            jq -n --arg task "$target" --arg run "$run" --arg now "$(date -u +%FT%TZ)" --arg c "$returned" --arg p "$scope/RETURN.md" '{op:"heartbeat",track:"cleanup",task:$task,run_id:$run,generation:2,now:$now,checkpoint:{commit:$c,path:$p}}' > "$work/action"
+            plan
+            jq -e --arg r "$run" '.changed and .status=="heartbeat" and .generation==2 and .run_id==$r' "$work/plan" >/dev/null
+            if apply_plan 'MO364725: checkpoint signed modular circuit return pending independent acceptance'; then
+              refresh
+              jq -e --arg k "$key" --arg c "$returned" --arg r "$run" '.tasks[$k] | select(.generation==2 and .run_id==$r and .checkpoint.commit==$c)' "$work/modern"
+              exit 0
+            fi
+          done
+          exit 1
