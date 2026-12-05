@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "worker_id": "w125",
+  "worker_branch": "research/math-fleet/w125",
+  "problem_id": "oeis-a087597",
+  "root": "OMA.S_oeis_a087597.main",
+  "goal": "a087597Set.Infinite",
+  "status": "IN_PROGRESS",
+  "root_proved": false,
+  "root_submitted": false,
+  "updated_at_utc": "2026-12-05 09:50:40 UTC",
+  "claim_file": "CLAIM.json",
+  "results": "RESULTS.md",
+  "complete_input_prefix": {
+    "through": "150000000000",
+    "members": 138,
+    "count_includes_zero": true,
+    "unique_positive_22_digit_member": "2240209770490429892560",
+    "proof": "census/FULL_150_BILLION.md",
+    "hosted_sweep": 47499889371
+  },
+  "extra_members": {
+    "verified_inputs": [
+      "153373459223",
+      "333098297181",
+      "333395920254"
+    ],
+    "global_lower_bound": 141,
+    "prior_oeis_minimum": "153373459223",
+    "provenance": "growth/repdigit-neighborhoods/OEIS_COMPARISON.md"
+  },
+  "kernel": {
+    "canonical_138_passed": {
+      "run": 47501450507,
+      "receipt": "census/CENSUS75_HOSTED.json"
+    },
+    "axiom_free_140_rows": "census/CHECKED_WORDS_KERNEL.json",
+    "lengths_1_to_23": "census/KNOWN_LENGTHS_KERNEL.json",
+    "cumulative_canonical_140_run": 47504085454,
+    "canonical_H2_rerun_initial_corrected": 47503911949
+  },
+  "work_in_progress": {
+    "complete_23_digit_layer": {
+      "from": "141421356237",
+      "to": "447213595499",
+      "run": 47504493574,
+      "prior_covered_through": "150000000000",
+      "finish": "Audit every disjoint shard, match the known A087599(23) minimum and high positive controls, reconcile reused coverage and obtain the exact maximum. Ancillary GitHub Media lookup returned 404. OEIS's official LFS endpoint supplied the 460 exact bytes."
+    },
+    "constructive_route": "Seek a positive exact polynomial-square identity with cyclic upper digit differences 2 and a square constant-term discriminant. Explicit cubic candidates with an uncancelled denominator 11 at the constant term have been ruled out. Mixed lower-degree candidates are under exact test.",
+    "registered_two_block": "A nonconstant rational upper and lower endpoint satisfying both triangular identities and all shared boundary conditions would prove R1.H2. Primitive widths through 200 have been eliminated.",
+    "local_density": "distribution/five-adic/README.md"
+  },
+  "fleet_publication": {
+    "reconciled_upstream_step": {
+      "worker": "w11",
+      "problem": "oeis-a164735.R1.H2.R1.H2",
+      "state": "MERGED",
+      "receipt": 15208,
+      "commit": "1f724c56d02e6d1f5cdb53468017b92ad5859bf3"
+    },
+    "signed_step": {
+      "worker": "w95",
+      "problem": "Erdos1052.erdos_1052.R49.H2.R1.H3",
+      "state": "SUBMITTED",
+      "receipt": 36280,
+      "submission": "f33e8b473e6d4780e48d40d8",
+      "source_sha256": "c49402d23892491bef5a4d1960701c65c7848e1a195ac7b9518367ad6deabb63"
+    }
+  },
+  "files_are_research_work": true
+}
