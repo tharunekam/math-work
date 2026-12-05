@@ -136,13 +136,39 @@ Give the light labels in order $0,1,2,3$ the multiplicities $q(564,1081,1081,690
 
 Fix the original values on all ten triples of heavy labels. Each light label can have 28 neighborhoods on the heavy pairs compatible with the quartets containing that label and three heavy labels. For a choice of four neighborhoods, sum the products of the three displayed integer weights on the changed triples with one light label and two heavy labels. Of the $28^4=614656$ choices, 12 cost strictly less than $A=122974560$. None extends to a clean graph. Eight choices cost exactly $A$. Seven of these extend, giving 105 clean graphs. A changed triple with three heavy labels costs at least $6740280M^3$, which exceeds $AqM^2$ whenever $M\ge19q>0$. Averaging the weighted counts over all transversals therefore gives a lower bound of $AqM^2$ on every clean repair, including repairs which differ between vertices of a class.
 
-For $M\ge319q>0$ the exact edit distance is
+For all $M\ge q>0$ the exact edit distance is
 
 \[
 122974560qM^2+353551860q^2M+420681960q^3.
 \]
 
-Toggling $023,134,234,345,346,347$ in the labeled graph attains this distance. Replacing $023$ by $013$ gives the other minimizer of the coefficient vector in lexicographic order. Among neighborhood choices of cost above $A$, the next possible cost is $124089408$. At primary cost $A$, the smallest higher coefficient on $q^2M$ exceeds the minimum by $67986252$. Put $x=M/q$. The three ways to exceed one of the minimizing coefficients have costs at least $6740280x^3$, $124089408x^2$, or $Ax^2+(353551860+67986252)x$ in units of $q^3$. At $x=319$, all three exceed the displayed polynomial in the same units. Dividing each comparison by its first excess power of $x$ shows that it persists for larger $x$. When the first two coefficients equal their minima, enumeration gives the last coefficient directly. Every transversal obeys this lower bound. A blowup of either exhibited repair attains it.
+Toggling $023,134,234,345,346,347$ in the labeled graph attains this distance. Each clean graph on the nine labels has nonnegative coefficients $(d,a,b,c)$ obtained by summing the products of the fixed multiplicities on the changed triples with respectively three, two, one and zero heavy labels. In units of $q^3$, its cost at $x=M/q$ is $dx^3+ax^2+bx+c$. Write $A=122974560$, $B=353551860$, $C=420681960$ and $F(x)=dx^3+(a-A)x^2+(b-B)x+c-C$. The exceptional all-light quartet forces $c\ge C$ because $C$ is the least weight of any of its four triples.
+
+The finite certificate checks the following inequalities for every clean labeled graph. The stated repair attains every right-hand side.
+
+| Linear expression | Lower bound |
+| --- | ---: |
+| $d+a+b+c$ | $A+B+C$ |
+| $3d+2a+b$ | $2A+B$ |
+| $12d+8a+5b+3c$ | $8A+5B+3C$ |
+| $4d+a$ | $A$ |
+| $4d+2a+b$ | $2A+B$ |
+
+The verifier enumerates all 173 clean graphs on the five heavy labels. It builds each light vertex's neighborhood on heavy pairs, then assigns the heavy neighbors of the six light pairs. Only the four inner faces remain. It discards a partial choice only when its nonnegative costs and the unavoidable $c\ge C$ already reach the inequality being checked. For the first inequality 100539 four-row choices survive the initial bound. The five integer tests and their counts are recorded in `verification/all_scale_distance.json`.
+
+For $x\ge2$, the last two inequalities show that every term in
+
+\[
+F(x)=x\left[d(x-2)^2+(4d+a-A)(x-2)+(4d+2a+b-2A-B)\right]+c-C
+\]
+
+is nonnegative. For $1\le x\le2$ put $t=x-1$ and $u=2-x$. The first three inequalities are $F(1)\ge0$, $F'(1)\ge0$ and $3F(2)-F'(2)\ge0$, respectively. The preceding identity gives $F(2)\ge0$. The cubic identity
+
+\[
+F(x)=F(1)u^3+(3F(1)+F'(1))tu^2+(3F(2)-F'(2))t^2u+F(2)t^3
+\]
+
+now gives $F(x)\ge0$ on the whole interval. Every transversal of an arbitrary clean repair obeys this lower bound, whether or not vertices with the same label are edited identically. Averaging over all transversals proves the host lower bound. Blowing up the six displayed toggles proves equality.
 
 For $r=q/M$, let $N(r)=1277+3416r$, $E(r)=6Ar/N(r)^3$ and $P(r)=24\cdot454757198760r^4/N(r)^4$. Multiplying all classes by the same arbitrarily large integer shows that $\eta<E(r)$ implies $\delta(\eta)\le P(r)$ on positive rational $r\le1/19$. The function $E$ increases strictly near zero. For each sufficiently small positive $\eta$, approximate the solution of $E(r)=\eta$ by rationals from above. The estimate applies to each $\eta$ independently, giving
 
