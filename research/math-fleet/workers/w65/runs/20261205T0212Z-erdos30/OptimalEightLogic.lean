@@ -25,7 +25,10 @@ theorem differenceMask_bit (used : List Nat) (j : Nat) :
   induction used with
   | nil => simp [differenceMask]
   | cons d ds ih =>
-    simp [differenceMask, Nat.testBit_two_pow, ih, eq_comm]
+    change (2 ^ d ||| differenceMask ds).testBit j = true ↔ j ∈ d :: ds
+    rw [Nat.testBit_or, Bool.or_eq_true_iff, Nat.testBit_two_pow,
+      decide_eq_true_eq, ih, List.mem_cons]
+    exact or_congr eq_comm Iff.rfl
 
 theorem differenceMask_append (xs ys : List Nat) :
     differenceMask (xs ++ ys) = differenceMask xs ||| differenceMask ys := by
@@ -68,7 +71,7 @@ theorem extract_gaps (cap fuel last : Nat) (earlier used : List Nat)
   | succ n ih =>
     rw [completes, List.any_eq_true] at hc
     obtain ⟨x, hx, hgood⟩ := hc
-    obtain ⟨ok, rec⟩ := Bool.and_eq_true.mp hgood
+    obtain ⟨ok, rec⟩ := Bool.and_eq_true_iff.mp hgood
     obtain ⟨i,hi,he⟩ := List.mem_range'.mp hx
     simp only [Nat.one_mul] at he
     have hlt : last < x := by omega
@@ -115,7 +118,7 @@ theorem extract_gaps (cap fuel last : Nat) (earlier used : List Nat)
       omega
     · change gapWalk (A.map (fun a => last-a)) used (g::w) = true
       rw [gapWalk,hrel]
-      apply Bool.and_eq_true.mpr
+      apply Bool.and_eq_true_iff.mpr
       constructor
       · simpa [fresh,A,List.all_map] using ok
       · simpa [A,fresh] using haccept
@@ -164,9 +167,9 @@ theorem tryGaps_complete (w allowed previous used : List Nat)
   | nil => rfl
   | cons g gs ih =>
     obtain ⟨hnot,hnd⟩ := List.nodup_cons.mp hn
-    rw [gapWalk,Bool.and_eq_true] at h
+    rw [gapWalk,Bool.and_eq_true_iff] at h
     rw [List.length_cons,tryGaps,List.any_eq_true]
-    refine ⟨g,ha g (by simp),Bool.and_eq_true.mpr ⟨h.1,?_⟩⟩
+    refine ⟨g,ha g (by simp),Bool.and_eq_true_iff.mpr ⟨h.1,?_⟩⟩
     apply ih _ _ _ hnd _ h.2
     intro a ham
     have ne : a ≠ g := by rintro rfl; exact hnot ham
@@ -241,7 +244,7 @@ theorem completes_of_sidon (S : Finset Nat) (hS : IsSidon (S : Set Nat))
     rw [completes]
     apply List.any_eq_true.mpr
     refine ⟨x, List.mem_range'.mpr ⟨x-first, by omega, by simp only [Nat.one_mul]; omega⟩, ?_⟩
-    apply Bool.and_eq_true.mpr
+    apply Bool.and_eq_true_iff.mpr
     constructor
     · apply List.all_eq_true.mpr
       intro a ha'
