@@ -50,7 +50,9 @@ arth=unique(arith)
 add('W29ArithmeticMass',codefiles[-1],arth)
 modelnames=['UniformArithmeticIncidence','ArithmeticSpecialization','LocalizedNumberRingSpecialization','ArithmeticMonicModelEstimate','NumberFieldPolynomialModel','IntegralMonicFractionField','FractionFieldOfIntegralParameters','IntegralBertiniPointEstimate','IntegralPrimitiveBertiniModel','ArithmeticFiberPointEquiv','MonicFiberUpperBound','MonicModelAlgebra','LocalizedMonicPoints','LocalizedMonicMass','ArithmeticModelIntegerOpens','ArithmeticMassIdentification','ArithmeticBoundaryBaseChange','BirationalIntegerOpenMass','CommonArithmeticPrincipalOpen','IntegerCommonChart','ArithmeticBertiniInputs','ArithmeticMonicDimension']
 extras=[unique(raw(n)) for n in modelnames]
-add('W29ArithmeticModels',codefiles[-1],'\n\n'.join(extras))
+integer_equiv=crop('NumberFieldTargetModels','noncomputable def integerOpenCongr','\n\n')
+spreading='namespace ProfiniteDomain.Spreading\n\n'+integer_equiv+'\n\nend ProfiniteDomain.Spreading'
+add('W29ArithmeticModels',codefiles[-1],spreading+'\n\n'+'\n\n'.join(extras).strip())
 body=clean(raw('PrimeCharacteristicDomain'))+'\n\n'+clean(raw('UniformArithmeticDomainMass'))+'\n\n'+clean(raw('AllDomainTransfer'))
 roots=['ProfiniteDomain.TwoComponentMass.uniform_arithmetic_domain_mass','ProfiniteDomain.profinite_completion_domain_transfer']
 main='import OMAStatements.S_mo_361229\nimport '+codefiles[-1]+'\n\n'+body+'\n'+'\n'.join('#print axioms '+r for r in roots)+'\n'
