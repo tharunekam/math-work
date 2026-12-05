@@ -18,7 +18,6 @@ theorem blocks (f : Nat → Bool) (start width floor blocks : Nat)
 /-- Three consecutive groups of full windows bracket a displaced interval. The skipped
     and doubly counted pieces have the same length. -/
 theorem move_gap (f : Nat → Bool) (s a b c t width floor : Nat)
-    (fit : t≤c*width)
     (before : ∀ i : Nat, i<a → floor≤count f (s+i*width) width)
     (middle : ∀ i : Nat, i<b → floor≤count f (s+a*width+t+i*width) width)
     (after : ∀ i : Nat, i<c → floor≤count f (s+a*width+b*width+i*width) width) :
@@ -48,11 +47,16 @@ theorem middle_pair (f : Nat → Bool) (cap : count f 0 68≤5)
     (low : ∀ a : Nat, a+17≤68 → 1≤count f a 17)
     (r34 : f 34=true) (r35 : f 35=true) :
     f 51=true ∨ f 52=true := by
-  have shift := move_gap f 0 2 1 1 2 17 1 (by decide)
+  have shift := move_gap f 0 2 1 1 2 17 1
     (fun i hi => low _ (by omega)) (fun i hi => low _ (by omega)) (fun i hi => low _ (by omega))
   change 4+count f 34 2 ≤ count f 0 68 + count f 51 2 at shift
   have center : count f 34 2=2 := by simp [count,r34,r35]
-  cases x : f 51 <;> cases y : f 52 <;> simp_all [count] <;> omega
+  cases x : f 51
+  · cases y : f 52
+    · have overlap : count f 51 2=0 := by simp [count,x,y]
+      omega
+    · exact Or.inr rfl
+  · exact Or.inl rfl
 
 #print axioms blocks
 #print axioms move_gap
