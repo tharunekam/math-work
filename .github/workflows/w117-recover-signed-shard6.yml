@@ -1,0 +1,74 @@
+name: W117 recover original signed shard six after proof-word cap
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-recover-signed-shard6.yml']
+permissions:
+  contents: read
+jobs:
+  original:
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [6]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: fc89582857ee23f8ad6bb5b0d32a4eebf8e78f44
+          path: source
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/hosted_signed_gaps.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/signed_native.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/search.cpp
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/verify_failed617_archive.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-primary-1078-and-union-1188.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/global-exact-1454.json
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/positive-cohorts/verify_ordinal.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/lean/exact87/github_checkpoint.py
+            /research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions/primary1078-pass1/recovered-47543956188/recovery.json
+      - name: Authenticate original CNF and the exact enumeration of 2191 genuine signed guards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/847b54a4a54febbc231c93c302fc62b76d9af2ba" --jq .content | base64 -d > original.cnf
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/55ec4d35b8e115fd3353a1cdf7dd6318b1e97a7d" --jq .content | base64 -d > roots.json.gz
+          gzip -dc roots.json.gz > roots.json
+          echo "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729  original.cnf" | sha256sum -c -
+          echo "31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612  roots.json" | sha256sum -c -
+      - name: Recover old archive and exercise the native bounded-output path
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15947639855/zip" > old-partial.zip
+          gh api "repos/$GITHUB_REPOSITORY/git/blobs/631f183927ef4f8d4f6cfae97664c1a53d66870f" --jq .content | base64 -d > old-search.cpp
+          test "$(git hash-object old-search.cpp)" = "631f183927ef4f8d4f6cfae97664c1a53d66870f"
+          code="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions"
+          python3 "$code/verify_failed617_archive.py" "$code" original.cnf roots.json old-partial.zip old-search.cpp diagnostic
+      - name: Produce and independently replay every retained signed AP tree
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: ${{ matrix.shard }}
+          W117_PRIOR_FAILED_JOB: '145748244709'
+          W117_RECOVERY_BASELINE: global-exact-1454.json
+          W117_RECOVERY_BASELINE_SHA256: b240d97db3dcdae5e819250b78d5bd9845ed8bb7921c5c6abfdd3d92e5a5d828
+        run: |
+          set -euo pipefail
+          code="$PWD/source/research/math-fleet/workers/w117/ap-only-eight/spectrum/reductions"
+          export GITHUB_SHA="$(git -C source rev-parse HEAD)"
+          python3 "$code/hosted_signed_gaps.py" "$code" "$PWD/original.cnf" "$PWD/roots.json" "$PWD/out" "$SHARD" 20
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-recovered-ordinary-signed-${{ matrix.shard }}
+          path: |
+            out/block-*.zip
+            out/complete.json
+            diagnostic/boundary-and-archive.json
