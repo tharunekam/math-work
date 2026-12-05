@@ -2,6 +2,7 @@ module
 
 prelude
 public import StructuralUpstream
+public import CountingPriceBridge
 public import DecidablePrefixes
 public import CofinalCubicViolation
 
@@ -91,34 +92,12 @@ theorem price (f : ℕ → ℕ) (inc : StrictMono f) (B3 : NtupleCondition (Set.
 It holds arbitrarily far out and includes rows that contain zero. -/
 theorem counts (A : Set ℕ) (B3 : NtupleCondition A 3) (infinite : A.Infinite) (n : ℕ) :
     ∃N,n≤N ∧ 1089*(A∩Set.Icc 1 N).ncard^3<1000*N := by
-  classical
+  apply CountingPriceBridge.counts A infinite 1089 1000 (by decide)
   let f := Nat.nth (·∈A)
   have inc : StrictMono f := Nat.nth_strictMono infinite
   have range : Set.range f=A := Nat.range_nth_of_infinite infinite
   have condition : NtupleCondition (Set.range f) 3 := range.symm ▸ B3
-  obtain ⟨j,late,violate⟩ := price f inc condition n
-  have grows (i : ℕ) : i≤f i := by
-    induction i with
-    | zero => exact Nat.zero_le _
-    | succ i ih => have h := inc (Nat.lt_succ_self i); omega
-  let N := f j-1
-  have pos := grows j
-  have cover : A∩Set.Icc 1 N ⊆ Set.range (fun i : Fin j => f i.val) := by
-    intro x hx
-    have member : x∈Set.range f := range.symm ▸ hx.1
-    obtain ⟨i,rfl⟩ := member
-    have less : f i<f j := by have := hx.2.2; unfold N at this; omega
-    have ij : i<j := inc.lt_iff_lt.mp less
-    exact ⟨⟨i,ij⟩,rfl⟩
-  have sub := Set.ncard_le_ncard cover (Set.finite_range _)
-  have fi : Function.Injective (fun i : Fin j => f i.val) := fun x y eq => Fin.ext (inc.injective eq)
-  rw [Set.ncard_range_of_injective fi] at sub
-  have card : (A∩Set.Icc 1 N).ncard≤j := by simpa using sub
-  have c := Nat.mul_le_mul_left 1089 (Nat.pow_le_pow_left card 3)
-  have gap := Nat.pow_lt_pow_left (Nat.lt_succ_self j) (by decide : (3:ℕ)≠0)
-  refine ⟨N,by unfold N; omega,?_⟩
-  unfold N at *
-  omega
+  exact price f inc condition
 
 end Erdos41.CubicThresholdUpstream
 #print axioms Erdos41.CubicThresholdUpstream.empty
