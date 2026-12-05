@@ -1,5 +1,11 @@
 # A154258 research checkpoint
 
+## December 5, 15:21 UTC
+
+Both parities now have explicit, locally supported progressions on whose repeated macroscopic windows **every** prime witness has p>0.99n. See the exact residues and window endpoints in index-obstructions/STRONG-PRIME-WINDOWS.md and EVEN-99-WINDOW.md. The finite pairs are removed by distinct prime pairs after full axis exclusions. The pinned Lean kernel verified that arbitrarily large inputs have logarithmically many distinct large odd-prime witnesses, and separately verified the even Fibonacci gap, the fourth modular family, the obstruction at 966, and the folded residue-witness extraction. Complete Lean verification that every smaller modulus has an actual prime-plus-Fibonacci-square witness in every class is being assembled. See the exact source receipts in research_and_publication_1521 in STATE.json.
+
+The canonical registry has enrolled W241's exact five clean files as one group. Its publisher is reconciling actual signed/PR outcomes. W164's signed receipt is #42564. W22/W29/W129 still lacked exact parent reductions in the 15:06 native upstream tree. The registered universal A154258 theorem remains open.
+
 ## December 5, 15:01 UTC
 
 The universal target remains open. Start with the proof-specific receipts in STATE.json and research_and_publication_1501. The exact parity-dependent limsup of the smallest admissible odd integer residual divided by n is (12−7φ)/3 for even inputs and 7φ−11 for odd inputs. An additional completely enumerated pair of fixed progressions forces *every prime witness* above 94.4% and 96.5% of the input on the respective repeated macroscopic intervals; see index-obstructions/EXPLICIT-PRIME-SHARES.md. Computational classification establishes least step 966 for the two-summand prime-plus-Fibonacci-square subproblem. The independent integer witness bound, prime-shift recurrence and other native Lean results have individual receipts. Hosted checker 47532448551 checks the remaining ten-module packet. The second-trillion preflight passed; all ten range shards were queued.
