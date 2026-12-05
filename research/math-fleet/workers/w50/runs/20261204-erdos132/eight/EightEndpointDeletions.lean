@@ -6,7 +6,7 @@ open Erdos132.PlanarGram Finset EuclideanGeometry
 open OMA.S_erdos_132 (pairMultiplicity)
 open scoped Classical
 
-private theorem multiplicity_mono {A B : Finset Plane} (h : A⊆B) (d : ℝ) :
+theorem multiplicity_mono {A B : Finset Plane} (h : A⊆B) (d : ℝ) :
     pairMultiplicity A d ≤ pairMultiplicity B d := by
   unfold pairMultiplicity
   apply Nat.div_le_div_right
@@ -18,7 +18,7 @@ private theorem multiplicity_mono {A B : Finset Plane} (h : A⊆B) (d : ℝ) :
 
 /-- An unordered distance class with multiplicity one has exactly one edge.
 Four directed pairs would already force multiplicity at least two. -/
-private theorem unique_pair (A : Finset Plane) {d : ℝ} (h : pairMultiplicity A d=1)
+theorem unique_pair (A : Finset Plane) {d : ℝ} (h : pairMultiplicity A d=1)
     (o u : Plane) (ho : o∈A) (hu : u∈A) (ne : o≠u) (edge : dist o u=d)
     (x y : Plane) (hx : x∈A) (hy : y∈A) (xy : x≠y) (he : dist x y=d) :
     (x=o ∧ y=u) ∨ (x=u ∧ y=o) := by
