@@ -2,6 +2,20 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Worker handoff on December 5 at 17:42 UTC
+
+The present foreground execution released the W58 writer token. The fleet problem remains in progress on the same generation. The existing hourly recovery reads this checkpoint. Take the W58 state by expected-head compare-and-swap before writing.
+
+The next pinned job is [47548331817](https://github.com/tharunekam/math-work/actions/runs/47548331817) at 031dc12b6222e6aec1bac75fb4bf382c111e9ad6. It contains both complete canonical conditional reductions and the corrected price arithmetic. A preceding attempt failed while fetching an immutable upstream source with HTTP 429, before compiling the bridge. The verifier now checks byte-identical prerequisites from its checkout. Inspect exact per-file exits and axiom reports in each archive. Q5 LRAT job 145722388703 failed without a downloadable log or artifact, after its kernel-check step had begun. A single retry is queued. The other queued runs and source repairs are recorded in [the handoff receipt](receipts/20261205T1740Z-handoff.json).
+
+The original pinned checker archive at 37556c708a1a09c297344bbbf450f7859943c5ef directly records exit zero for `RegularPairs` and `CofinalBalance`, empty stderr, and only standard axioms in their public reports. Its `SquarePrices` compilation exited one. Run 47536890511 independently reproduced all three fixed-edge programs with exact matching output. The reported price error was fixed in b29c564b8ce9bab5e6298bb877312ac3f70c9e9a.
+
+The mathematical records include [bounded-read row formulas](bounded_read_rows.md), [circuit sensitivity](row_sensitivity_classes.md), [sparse quotient instructions](group_program_barriers.md), and [superpolynomial lower bounds for distinct literal-term queries](literal_term_programs.md). The latter proves that XORs or nilpotent products of a polynomial number of distinct literal conjunctions can supply at most a subpolynomial number of individually high rows. The underlying fixed-group dichotomy was already in [the preceding program note](group_program_rows.md).
+
+[The Fourier extension](query_fourier_programs.md) proves the analogous half bound for a fixed nilpotent group program on polynomially many fixed-depth AND/OR circuits. The argument uses the Linial–Mansour–Nisan tail bound for the individual queries.
+
+The outstanding unrestricted task is to prove `MathFleet.W58.EmptySquare.CofinalSparseWitnesses`, equivalently the canonical root. The deterministic pair-padding proof offers the narrower target of an eventual upper bound on excess minus fixed nonnegative price times vacancy for every graph in one fixed positive vertex-degree band. Existing row-complexity classes impose hypotheses absent in the unrestricted conjecture. Preserve the root as unverified until a clean checker can certify the exact upstream theorem.
+
 ## Bounded-read rows and canonical odd dilation
 
 The proof in *bounded_read_rows.md* shows that for each fixed input read multiplicity and each fixed positive surplus, only boundedly many rows can exceed that surplus with formulas of the given multiplicity. The gates may be arbitrary binary Boolean functions and the formula trees have no depth bound. The pointwise polynomial subrows preserve square-freeness. Commit 972798431991a5ed3712ad235790ca2c51c14dd3 includes the independent finite replay.
