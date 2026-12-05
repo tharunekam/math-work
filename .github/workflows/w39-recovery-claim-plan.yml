@@ -1,0 +1,57 @@
+name: W39 read-only recovery claim planner
+on:
+  push:
+    branches: [research/w39-recovery-claim-plan-20261205t0435z]
+    paths: [.github/workflows/w39-recovery-claim-plan.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run unchanged original planner against fresh immutable snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init -q planning
+          cd planning
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch -q --no-tags --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w39:refs/remotes/origin/w39 17c4c9496f6429470c40f2a172460496da0a8a90
+          head=$(git rev-parse refs/remotes/origin/agent-operations)
+          legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
+          worker=$(git rev-parse refs/remotes/origin/w39)
+          test "$worker" = b4e69e8d077c167e53c6e9579c4a040d2187e0fb
+          git show "$head:research/agent-operations/CONTROL.json" > state.json
+          git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
+          git show 17c4c9496f6429470c40f2a172460496da0a8a90:tools/agent_claims.py > agent_claims.py
+          test "$(git hash-object agent_claims.py)" = 64238cfd456f6017c3e78dbf0747b44ac0cb435d
+          python3 - <<'PY'
+          import datetime, json
+          from pathlib import Path
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t0435z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          Path("action.json").write_text(json.dumps(action)+"\n")
+          PY
+          python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
+          python3 - <<'PY'
+          import base64, hashlib, json
+          from pathlib import Path
+          raw=Path("proposal.json").read_bytes()
+          result=json.loads(raw)
+          print("PLAN_SUMMARY "+json.dumps({k:v for k,v in result.items() if k!="content"}))
+          print("PLAN_SHA256 "+hashlib.sha256(raw).hexdigest())
+          encoded=base64.b64encode(raw).decode()
+          for i in range(0,len(encoded),2000):
+              print(f"PLAN_CHUNK {i//2000:04d} "+encoded[i:i+2000])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w39-claim-plan
+          path: |
+            planning/state.json
+            planning/legacy.json
+            planning/action.json
+            planning/agent_claims.py
+            planning/proposal.json
+          if-no-files-found: error
