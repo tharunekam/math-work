@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: w29-official-tree-probe
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   probe:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w29'
@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        case: ["mo-361229.R1.H2.R1.H1", "mo-361229.R1.H2.R1.H2", "mo-361229.R1.H2.R1.H3", "mo-361229.R1.H3.R1.H2", "mo-361229.R1.H3.R1.H1.R1.H2", "mo-361229.R1.H3.R1.H1.R1.H3", "mo-361229.R1.H3.R1.H1.R1.H1.R1.H1", "mo-361229.R1.H3.R1.H1.R1.H1.R1.H2"]
+        case: ["mo-361229.R1", "mo-361229.R1.H1", "mo-361229.R1.H2.R1", "mo-361229.R1.H3.R1", "mo-361229.R1.H3.R1.H1.R1", "mo-361229.R1.H3.R1.H1.R1.H1.R1", "mo-361229.R1.H2.R1.H1", "mo-361229.R1.H2.R1.H2", "mo-361229.R1.H2.R1.H3", "mo-361229.R1.H3.R1.H2", "mo-361229.R1.H3.R1.H1.R1.H2", "mo-361229.R1.H3.R1.H1.R1.H3", "mo-361229.R1.H3.R1.H1.R1.H1.R1.H1", "mo-361229.R1.H3.R1.H1.R1.H1.R1.H2"]
     name: ${{ matrix.case }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
