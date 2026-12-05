@@ -1,0 +1,7 @@
+# Cubic deadlines above the unique depth-fourteen optimizer
+
+Prescribe the first fourteen entries as 0, 1, 4, 26, 38, 83, 126, 300, 393, 546, 769, 1007, 1297, 1566. Write cost for the maximum of a_i / i³ over all one-based positions of a finite row. At cost at most 1 the numbers of valid extensions at depths 14 through 19 are respectively 1, 43, 129, 36, 3 and 0. Cost 1 therefore supports length 18 and fails at length 19 above this particular prefix.
+
+The exact minimum cost at length 19 for this prefix is 5090/4913. The suffix 3313, 3722, 5090, 5665, 7016 attains it, with the binding coordinate at position 17. Enforcing a strict inequality at every coordinate leaves counts 1, 81, 305, 162, 20 and 0. The source checks every possible candidate in each integer interval. It checks the witness separately by comparing all unordered triple sums, including repetitions.
+
+For an increasing B₃ row, the exclusions when appending x are x+a+b=c+d+e and 2x+a=c+d+e with old entries. Cancellation of any shared x reduces to old two-sum or one-sum uniqueness, or an old two-sum equals x+a, already excluded after padding with an old term. Three copies of x exceed every other triple. The one-x exclusion alone already forces zero at depth 19 at cost 1, with frontier widths 1, 43, 146, 71, 6 and 0. This weaker filter gives a small formal certificate. The minimum above is specific to the prescribed prefix. The original liminf problem quantifies over all finite coefficients.
