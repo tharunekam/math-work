@@ -31,7 +31,7 @@ theorem upper (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.U
   have each := StretchSums.mono ws (fun w => credit X (number f K w))
     (fun w => 32768*d*T w+128*sq w+(1024*d+130)*lin w) (fun w hw => scale f dp w (volume w hw))
   rw [StretchSums.add,StretchSums.add,measure_mul,measure_mul,measure_mul] at each
-  have mul : 4*K*X+1≤(4*K+1)*X := by rw [Nat.succ_mul]; omega
+  have mul : 4*K*X+1≤(4*K+1)*X := by rw [Nat.succ_mul (4*K) X]; omega
   have a := Nat.mul_le_mul_left (32768*d) (Nat.le_trans spent mul)
   have b := Nat.mul_le_mul_left 128 roundSq
   have c := Nat.mul_le_mul_left (1024*d+130) roundLin
@@ -39,12 +39,12 @@ theorem upper (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.U
   have tidy : 32768*d*((4*K+1)*X)+128*(2*X)+(1024*d+130)*(2*X)=
       (131072*d*K+34816*d+516)*X := by grind only
   rw [tidy] at total
-  have coeff : 131072*d*K+34816*d+516≤131072*d*(K+1) := by rw [Nat.mul_succ]; omega
+  have coeff : 131072*d*K+34816*d+516≤131072*d*(K+1) := by rw [Nat.mul_succ (131072*d) K]; omega
   exact Nat.le_trans total (Nat.mul_le_mul_right X coeff)
 
 theorem credit_covers (X b p : Nat) (small : b≤p) : X≤(p+1)*credit X b := by
   have rem := Nat.mod_add_div (X+b) (b+1)
-  have short := Nat.mod_lt (X+b) (Nat.succ_pos b)
+  have short : (X+b)%(b+1)<b+1 := Nat.mod_lt _ (by omega)
   change (X+b)%(b+1)+(b+1)*credit X b=X+b at rem
   have yes : X≤(b+1)*credit X b := by omega
   exact Nat.le_trans yes (Nat.mul_le_mul_right _ (by omega))
@@ -60,7 +60,7 @@ theorem few (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.Uni
   classical
   let P := fun w : Scale => number f K w≤p
   let Z := fun w => credit X (number f K w)
-  have first := upper f inc valid dp xp cap ws nd separate volume roundSq roundLin
+  have first := upper (K:=K) f inc valid dp xp cap ws nd separate volume roundSq roundLin
   have monotone := StretchSums.mono ws (StretchSums.indicator P (fun _ => X))
     (fun w => (p+1)*Z w) (by
       intro w hw
