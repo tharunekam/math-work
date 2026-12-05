@@ -3,7 +3,8 @@ The construction of the color-support graph and extraction of the graph on
 Fin n adapt Juan Pablo Traverso Gianini's LocalLemmaLib/LocalLemma.lean,
 Copyright (c) 2026 Juan Pablo Traverso Gianini, Apache License 2.0,
 jtraverso/lovasz-local-lemma@9d020fa8fb20e9426c2d6780a3cfab4a68794d89.
-The exact intersection count and closed-neighborhood calculation are new here.
+The finite Ramsey criterion formalizes Igal Sason (2026), Theorem 4.5,
+DOI 10.3934/math.2026798.
 -/
 import LocalLemmaLib.LocalLemma
 import ErdosSpencerExactCount
