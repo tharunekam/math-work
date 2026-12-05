@@ -1,0 +1,38 @@
+name: Verify six original 278-cell exclusions for exact twelve-red parity shapes
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/selection.json']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/93/install93.sh
+      - run: mkdir results && bash 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/93/install93.sh'
+      - name: Verify original geometric clauses and six exact parity exclusions
+        run: |
+          set -eu
+          cp 'research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12'/*.lean results/
+          cd results
+          export LEAN_PATH="$PWD"
+          for f in Embed12Rules Embed12N9 Embed12N15 Embed12N22; do
+            /usr/bin/time -f 'seconds=%e max_kib=%M' -o "$f.time" lean -o "$f.olean" "$f.lean" > "$f.log" 2>&1 || { cat "$f.log"; exit 1; }
+            cat "$f.log"
+          done
+          sha256sum *.lean *.olean > objects.sha256
+          tar -cJf embed12-objects.tar.xz *.olean
+          rm -- *.olean
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-embed12-six
+          path: results
