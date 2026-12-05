@@ -1,0 +1,132 @@
+name: W93 one-time lease renewal
+on:
+  push:
+    branches: [research/math-fleet/w93]
+    paths: [.github/workflows/w93-heartbeat-20261205t0630.yml]
+permissions:
+  contents: write
+jobs:
+  heartbeat:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Renew the recorded W93 generation and retain the receipt
+        shell: python
+        run: |
+          import datetime
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import tempfile
+          import time
+          
+          worker = "research/math-fleet/w93"
+          registry = "agent-operations"
+          legacy = "math-fleet-control"
+          control = "research/agent-operations/CONTROL.json"
+          legacy_control = "research/math-fleet/CONTROL.json"
+          record_path = "research/math-fleet/workers/w93/ops/heartbeat-20261205T0630Z.json"
+          problem = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3"
+          key = "lefttosolve:" + problem
+          run = "w93-c9e7-signotope-h3"
+          checkpoint = "18f3fabfb06514a866378bb26f5098eecd2e0c65"
+          known = datetime.datetime.fromisoformat("2026-12-05T07:16:32+00:00")
+          assert os.environ["GITHUB_REPOSITORY"] == "tharunekam/math-work"
+          assert os.environ["GITHUB_REF"] == "refs/heads/" + worker
+          
+          def git(*args, data=None, env=None):
+              return subprocess.check_output(["git", *args], input=data, env=env)
+          
+          def snap(branch, path):
+              dest = "refs/remotes/origin/w93-snapshot-" + branch.split("/")[-1]
+              git("fetch", "--quiet", "--no-tags", "--depth=1", "origin", "+refs/heads/" + branch + ":" + dest)
+              head = git("rev-parse", dest).decode().strip()
+              spec = head + ":" + path
+              return head, git("rev-parse", spec).decode().strip(), git("show", spec)
+          
+          def publish(branch, parent, path, content, message):
+              blob = git("hash-object", "-w", "--stdin", data=content).decode().strip()
+              with tempfile.TemporaryDirectory() as td:
+                  env = dict(os.environ, GIT_INDEX_FILE=str(pathlib.Path(td)/"index"))
+                  git("read-tree", parent, env=env)
+                  git("update-index", "--add", "--cacheinfo", "100644," + blob + "," + path, env=env)
+                  tree = git("write-tree", env=env).decode().strip()
+              commit = git("commit-tree", tree, "-p", parent, "-m", message).decode().strip()
+              ref = "refs/heads/" + branch
+              push = subprocess.run(["git", "push", "--quiet", "--force-with-lease=" + ref + ":" + parent,
+                                     "origin", commit + ":" + ref])
+              return commit if push.returncode == 0 else None
+          
+          git("config", "user.name", "github-actions[bot]")
+          git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+          
+          def check_owner(r):
+              assert r["run_id"] == run and r["generation"] == 1 and r["phase"] == "work", r
+              assert r.get("worker_branch") in (None, worker), r
+          
+          for attempt in range(8):
+              old, blob, raw = snap(registry, control)
+              prior = json.loads(raw)
+              rec = prior["tasks"][key]
+              check_owner(rec)
+              now = datetime.datetime.now(datetime.UTC)
+              expiration = datetime.datetime.fromisoformat(rec["expires_at"].replace("Z","+00:00"))
+              if expiration <= now:
+                  raise RuntimeError("The authorized generation already expired")
+              if expiration >= known:
+                  new, updated, newblob, changed = old, rec, blob, False
+                  break
+              lh, lb, lr = snap(legacy, legacy_control)
+              payload = {"op":"heartbeat", "track":"lefttosolve", "task":problem,
+                         "generation":1, "run_id":run, "now":now.isoformat(),
+                         "checkpoint":{"commit":checkpoint,"path":"research/math-fleet/workers/w93/STATE.json"}}
+              with tempfile.TemporaryDirectory() as td:
+                  d = pathlib.Path(td)
+                  (d/"ctl").write_bytes(raw); (d/"legacy").write_bytes(lr)
+                  (d/"action").write_text(json.dumps(payload))
+                  proposal = json.loads(subprocess.check_output([
+                      "python3","tools/agent_claims.py","--state",str(d/"ctl"),"--action",str(d/"action"),
+                      "--head",old,"--blob",blob,"--legacy-state",str(d/"legacy"),
+                      "--legacy-head",lh,"--legacy-blob",lb]))
+              assert proposal["changed"] and proposal["status"] == "heartbeat", proposal
+              assert proposal["expected_head"] == old
+              body = proposal["content"].encode()
+              revised = json.loads(body)
+              updated = revised["tasks"][key]
+              check_owner(updated)
+              assert set(prior["tasks"]) == set(revised["tasks"])
+              assert all(prior["tasks"][k] == revised["tasks"][k] for k in prior["tasks"] if k != key)
+              assert updated["expires_at"] > rec["expires_at"]
+              new = publish(registry, old, control, body, "Renew W93 generation 1 for Erdős 107 H3")
+              if new:
+                  newblob = git("rev-parse",new+":"+control).decode().strip()
+                  assert newblob == proposal["new_blob"]
+                  changed = True
+                  break
+              time.sleep(2 + attempt)
+          else:
+              raise RuntimeError("Registry changed throughout eight fresh proposals")
+          
+          receipt = {"problem":problem,"run_id":run,"worker_branch":worker,"generation":1,
+                     "expires_at":updated["expires_at"],"registry_commit":new,"registry_blob":newblob,
+                     "renewed_by_this_action":changed,"checkpoint":updated.get("checkpoint"),
+                     "workflow_run":os.environ["GITHUB_RUN_ID"]}
+          print(json.dumps(receipt,indent=2),flush=True)
+          for attempt in range(8):
+              wh, _, _ = snap(worker,"research/math-fleet/workers/w93/STATE.json")
+              if subprocess.run(["git","cat-file","-e",wh+":"+record_path],stderr=subprocess.DEVNULL).returncode==0:
+                  existing=json.loads(git("show",wh+":"+record_path))
+                  assert existing["run_id"] == run and existing["generation"] == 1
+                  break
+              published = publish(worker, wh, record_path, (json.dumps(receipt,indent=2)+"\n").encode(),
+                                  "Record W93 heartbeat through " + receipt["expires_at"] + " at " + new)
+              if published:
+                  print("Worker receipt commit",published)
+                  break
+              time.sleep(2 + attempt)
+          else:
+              raise RuntimeError("Could not record the renewal receipt on the worker branch")
+          
