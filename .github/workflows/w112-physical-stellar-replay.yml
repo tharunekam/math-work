@@ -1,0 +1,72 @@
+name: W112 physical stellar and small-core replay
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-physical-stellar-replay.yml
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+      - name: Check the physical stellar witness and all first closed tetrahedral families
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_dir="$GITHUB_WORKSPACE/research/lefttosolve/mo-364725/stellar-coarse"
+          receipt="$RUNNER_TEMP/verified"
+          mkdir -p "$receipt"
+          cd "$source_dir"
+          {
+            git rev-parse HEAD
+            python3 --version
+            node --version
+            g++ --version | head -1
+          } > "$receipt/environment.txt"
+          node emit_degree3_tetrahedra.js > "$RUNNER_TEMP/tetrahedra.json"
+          python3 physical_descent.py "$RUNNER_TEMP/tetrahedra.json" degree3_local_defect.json --replay > "$receipt/physical-stellar.json"
+          python3 minimum_star_links.py 11 "$RUNNER_TEMP/links.json" > "$receipt/links.log"
+          python3 - "$RUNNER_TEMP/links.json" <<'PY' > "$RUNNER_TEMP/input.txt"
+          import json, sys
+          for link in sorted(json.load(open(sys.argv[1])),key=len):
+              if len(link)>=6:
+                  print(len(link),*link)
+          PY
+          g++ -O3 -std=c++20 minimum_star.cpp -o "$RUNNER_TEMP/minimum_star"
+          "$RUNNER_TEMP/minimum_star" 23 < "$RUNNER_TEMP/input.txt" > "$receipt/rooted.log" 2> "$receipt/presentations.txt"
+          python3 classify_cores.py "$receipt/presentations.txt" > "$receipt/certificates.jsonl"
+          cmp "$receipt/certificates.jsonl" cores23.jsonl
+          test "$(wc -l < "$receipt/presentations.txt")" -eq 33
+          test "$(wc -l < "$receipt/certificates.jsonl")" -eq 6
+          (
+            cd "$receipt"
+            sha256sum environment.txt physical-stellar.json links.log rooted.log presentations.txt certificates.jsonl > sha256.txt
+          )
+          wc -l "$receipt/"*
+          cat "$receipt/physical-stellar.json"
+      - name: Archive exact successful inputs, environment, output, and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w112
+          rel="research/lefttosolve/mo-364725/stellar-coarse/receipts/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5; do
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git checkout -q --detach FETCH_HEAD
+            if test -f "$rel/sha256.txt"; then exit 0; fi
+            mkdir -p "$rel"
+            cp "$RUNNER_TEMP/verified/"* "$rel/"
+            git add "$rel"
+            git commit -m "MO364725: archive exact 4863-square stellar unit and exhaustive 23-cell checker receipts; 0 new Lean holes"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1
