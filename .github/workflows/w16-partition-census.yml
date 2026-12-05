@@ -38,6 +38,14 @@ jobs:
           sparse-checkout: |
             /lean-toolchain
             /lake-manifest.json
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: afe518111ea702c7d57beedf2217add50a3b6f80
+          path: prerequisite
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTripleEnergy.lean
       - name: Verify the pinned Lean distribution
         run: |
           set -euo pipefail
@@ -56,9 +64,12 @@ jobs:
         run: |
           set -euo pipefail
           lean=$(cd formal && "$HOME/.elan/bin/elan" which lean)
-          for mod in RamseyCriticalRows RamseySpliceTools RamseyPivotSplice RamseyPivotThreshold RamseyCriticalJoin RamseyPartitionSlack BinaryFibers RamseyCubeWalk RamseyTripleEnergy RamseyCycleGap BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPropertyBCensus RamseyPropertyBStrict RamseyLexCoefficients RamseyOscillatoryArray; do
+          for mod in RamseyCriticalRows RamseySpliceTools RamseyPivotSplice RamseyPivotThreshold RamseyCriticalJoin RamseyPartitionSlack BinaryFibers RamseyCubeWalk RamseyCycleGap BinaryGraphCaps BinaryBent BinaryTripleException RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyHarris RamseyTwoClosures RamseyAnchorCylinder RamseySlicedDensity RamseyPropertyBCensus RamseyPropertyBStrict RamseyLexCoefficients RamseyOscillatoryArray; do
             cp "evidence/$PACKET/$mod.lean" build/
           done
+          test "$(git -C prerequisite rev-parse HEAD)" = afe518111ea702c7d57beedf2217add50a3b6f80
+          cp "prerequisite/$PACKET/RamseyTripleEnergy.lean" build/
+          test "$(git hash-object build/RamseyTripleEnergy.lean)" = 9af94adcaeaa0daeebb0d840c130191a8199de8c
           python3 "evidence/$PACKET/check_partition_census.py" --lean "$lean" --commit "$GITHUB_SHA" --source build --output result
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
