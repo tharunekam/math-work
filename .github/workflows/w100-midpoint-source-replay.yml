@@ -62,7 +62,7 @@ jobs:
           python "work/$PACK/source_graph.py" jones "work/$BRIDGE" generated broad
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/source-reachability.json results/
-          echo "69e80c8b1a7189a7d3be7ab7e1872b0333de5923f9b41ed232526bae5bb54bdb  formal/CatalogSolution.lean" | sha256sum -c -
+          echo "e4fd720b79c0bf722a70aeddab1f1ff83855560cbacc22720648e827b51a9c81  formal/CatalogSolution.lean" | sha256sum -c -
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)

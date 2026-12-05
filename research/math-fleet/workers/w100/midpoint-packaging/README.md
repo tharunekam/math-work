@@ -23,3 +23,9 @@ Use a disposable copy of the Jones checkout for the patch and a disposable worki
 ## Arithmetic reconstruction
 
 The latest replay also computes Jones's nine mixed-gradient spectral rows from their original weights, reconstructs the 27 sign polynomials by exact division, and integrates the signed Taylor forcing lists at orders two through six. The midpoint-intervals packet contains the input hashes, kernel equality checks, and generators. The two replacements and the improved finite-dimensional catalog lift yield the ordinary file identified in compact-arithmetic.json. Its 1,280,822 bytes exceed ordinary intake. The hosted job checks the Green and endpoint interface before replaying the exact catalog conclusion on the matching Mathlib version.
+
+## Catalog adapter replay and native dependency ranges
+
+The four helpers in `BridgeCore.lean` compiled against the unchanged registered statement on Lean 4.33.1 and 4.36 in run 47508327162. The next catalog backport spells out the first derivative composition, uses the operator norm on a difference, reduces a dependent conditional with its actual branch, and proves continuity after applying the connection tensor to the velocity twice. That source measures 1,281,737 bytes. `catalog-adapter-repair.json` records its digest and official static result.
+
+`kernel_overlay.py` takes Jones's original source, a separately patched catalog source, the catalog bridge packet, and a native Lean range index. It removes unused declarations only from files identical on both toolchains. It preserves the adapter's boundary-value import cone, all ported modules and both arithmetic reconstructions. Its output includes the modules, removed declaration counts and source digests needed to audit the next geometric replay.
