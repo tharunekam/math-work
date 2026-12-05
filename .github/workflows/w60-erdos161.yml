@@ -1,0 +1,51 @@
+name: Erdős 161(i) research lemmas
+on:
+  push:
+    branches: [research/math-fleet/w60]
+    paths:
+      - 'research/lefttosolve/Erdos161.erdos_161.parts.i/*.lean'
+      - '.github/workflows/w60-erdos161.yml'
+permissions:
+  contents: read
+concurrency:
+  group: erdos161-w60
+  cancel-in-progress: true
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/Erdos161.erdos_161.parts.i
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and build the catalog module
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          installer=../evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«161»'
+      - name: Check research lemmas and print dependencies
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          for src in ../evidence/research/lefttosolve/Erdos161.erdos_161.parts.i/*.lean; do
+            sha256sum "$src"
+            lake env lean -DwarningAsError=true "$src"
+          done
