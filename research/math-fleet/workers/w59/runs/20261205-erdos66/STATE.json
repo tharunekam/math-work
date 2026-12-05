@@ -2,7 +2,7 @@
   "problem_id": "Erdos66.erdos_66",
   "worker_branch": "research/math-fleet/w59",
   "status": "IN_PROGRESS",
-  "as_of": "2026-12-05 04:14:15 UTC",
+  "as_of": "2026-12-05 04:16:44 UTC",
   "claim_commit": "bb23a85f8deddcb3ff3d7305224a036f083edcf1",
   "site_claim": {
     "role": "lead",
@@ -101,7 +101,8 @@
     "two_sided_rows": "All large rows except at most sqrt(N) * exp(O(sqrt(log N))) through N.",
     "failure_of_candidate": "Upper bound fails infinitely often; candidate cannot solve the root.",
     "sharper_file": "exact-off-exceptions.md",
-    "sharper_result": "A second explicit S has r_S(n) ≥ 2 floor(log2(n+1)) − O(1) on all large rows and equals 2 floor(log2(n+1)) exactly outside sqrt(N) exp(O(sqrt(log N))) exceptions through N."
+    "sharper_result": "A second explicit S has r_S(n) ≥ 2 floor(log2(n+1)) − O(1) on all large rows and equals 2 floor(log2(n+1)) exactly outside sqrt(N) exp(O(sqrt(log N))) exceptions through N.",
+    "formal_ingredients": "Direct and mixed representation counts, the exact formula off both self-sums, and the quantitative finite parity obstruction are Lean-verified. The full infinite construction is recorded as a written argument."
   },
   "bridges_verified": {
     "commit": "ce253cd9c53d242dc878bc41fff6bf6ef863b63d",
@@ -185,5 +186,21 @@
     "job_id": 145534528183,
     "receipt": "receipts/4096-kernel.log",
     "combined_exit_code": 0
+  },
+  "expanded_bridge_suite": {
+    "evidence_commit": "11509e17bd4fa5a0cfd55197bcfa983143a3e79a",
+    "run_id": 47477069593,
+    "job_id": 145538953681,
+    "modules": 14,
+    "combined_exit_code": 0,
+    "receipt": "receipts/sparse-and-finite-clean.log",
+    "new_theorems": [
+      "sumRep_off_self_of_complements",
+      "sumRep_mod_two",
+      "sumRep_double_mod_two",
+      "sumRep_double_add_one_mod_two",
+      "double_mem_forces_exception",
+      "card_le_even_formula_exceptions"
+    ]
   }
 }
