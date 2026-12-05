@@ -34,8 +34,10 @@ theorem impossible_large (N M p d c : ℝ)
   have hmul := mul_le_mul_of_nonneg_left hbig hNp.le
   have hscaled : (4 * p ^ 2) * (N * (p + 2)) ≤ (4 * p ^ 2) * d ^ 2 := by
     nlinarith only [hs, hmul]
-  have hd2 : N * (p + 2) ≤ d ^ 2 :=
-    (mul_le_mul_left₀ (show 0 < 4 * p ^ 2 by positivity)).mp hscaled
+  have hd2 : N * (p + 2) ≤ d ^ 2 := by
+    by_contra! h
+    have hlt := mul_lt_mul_of_pos_left h (show 0 < 4 * p ^ 2 by positivity)
+    exact (not_lt_of_ge hscaled) hlt
   have hineq : N * (M * (p + 2)) ≤ N * ((N - 1) / 2 + (M - 1) * p) := by
     calc
       N * (M * (p + 2)) = M * (N * (p + 2)) := by ring
@@ -44,7 +46,10 @@ theorem impossible_large (N M p d c : ℝ)
       _ ≤ N * ((N - 1) / 2 + (M - 1) * p) :=
         mul_le_mul_of_nonneg_left
           (add_le_add hhi (mul_le_mul_of_nonneg_left hc hMm)) hNp.le
-  have hf := (mul_le_mul_left₀ hNp).mp hineq
+  have hf : M * (p + 2) ≤ (N - 1) / 2 + (M - 1) * p := by
+    by_contra! h
+    have hlt := mul_lt_mul_of_pos_left h hNp
+    exact (not_lt_of_ge hineq) hlt
   nlinarith [hp, hM, hf]
 
 #print axioms common_color_balance
