@@ -2,6 +2,8 @@
 
 Let $m,n\ge3$ be integers. Write $F(t)=\mathbb E\exp(tC_{3,m,n})$ in its domain of convergence and continue the rational function in $t$. Use $s=3t/(mn)$ for the scale on which the first pole is 1. This is a refinement of Wästlund's Proposition 15, which proves a zero-free unit disk. Section 4.1 of the same paper illustrates an unreduced common factor at a noninteger parameter. The facts below determine the smallest zero for every integer rank-three board and exclude all cancellations at this rank.
 
+The project had previously derived the reciprocal cubic from Wästlund’s physical recurrence and represented it exactly by a nonnegative three-state matrix. Its positive diagonal and directed cycle give a simple dominant Perron eigenvalue. Its entries decrease as either dimension grows, so Perron comparison also implies the positivity, simplicity, and dimension monotonicity of the inverse first numerator root. The direct product computation here identifies that root, treats every possible integer pole cancellation, and quantifies its distance from $mn/2$. [Archived three-state realization](https://github.com/tharunekam/math-work/blob/a00fe06841c40cc826f974d8b40b4fc6578be442/research/lefttosolve/arxiv-2602.07563/three_state_realization.py).
+
 ## The nearest complex zero is real, positive, and simple
 
 Set $J(t)=(mn-2t)((m-1)n-t)(m(n-1)-t)$ and $P(t)=J(t)-t^2$. The denominator $Q(t)$ is the six-factor expression (36) in Wästlund. Recurrence (41) gives the exact identity
