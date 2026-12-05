@@ -64,7 +64,7 @@ theorem transverse_state (H : SimpleGraph (Cube n)) (s : Frame n) (g : Fin 4096)
       (toggle {s.2 (p j)} (toggle {s.2 (p 0)} (label s w))) then 1 else 0) = _
   unfold Realizes at hg
   simp only [← label_step, maskState, hg, firstAt]
-  rw [step_interchange w (p j) (p 0)]
+  simp only [step_interchange w (p j) (p 0)]
 
 /-- The twelve source positions of the integer certificate now evaluate to
 actual edge and face statistics of the original graph. -/
