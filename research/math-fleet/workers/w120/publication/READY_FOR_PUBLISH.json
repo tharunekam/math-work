@@ -1,5 +1,5 @@
 {
-  "state": "READY_FOR_PUBLISH",
+  "state": "BLOCKED_BY_SIGNED_PRIORITY",
   "target": "oeis-a093811.R2.H3.R1.H1",
   "worker": "w120",
   "path": "proofs/oeis-a093811.R2.H3.R1.H1.lean",
@@ -103,7 +103,22 @@
     "base": "lefttosolve2/open-math-agents:main"
   },
   "publisher": {
-    "repository": "tharunekam/math-work",
-    "branch": "publication/w120-a093811-k5"
+    "prior_snapshot": {
+      "repository": "tharunekam/math-work",
+      "branch": "publication/w120-a093811-k5"
+    },
+    "active": false,
+    "withdrawal_pr": "https://github.com/tharunekam/math-work/pull/281",
+    "withdrawal_merge": "328b78144d68e5c96d50cfef11a66f1c3e7c7aa9",
+    "reason": "Earlier signed submission from another contributor for the exact path"
+  },
+  "previous_ready_checkpoint": "6bb7efb5a17899241cbe3672628d84fee5285684",
+  "competing_receipt": {
+    "url": "https://www.lefttosolve.com/r/37131",
+    "handle": "mt211211",
+    "received_at": "2026-12-05T10:29:39.946Z",
+    "state": "queued",
+    "sha256": "07d66043cf3e880df848866dae5efb9eb522bd04b08ad0da5f7db01eae9ed6fd",
+    "git_blob": "d1e1f4631d74b09caf2026b7ccdc614df63ae126"
   }
 }
