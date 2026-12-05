@@ -27,6 +27,8 @@ theorem six_parameter_counts :
     conflicts (sixPairs ∪ sixHeavy) = ∅ ∧
     (sixPairs.biUnion (supportList sixHeavy sixColor)).card = 2 := by decide
 
+set_option maxRecDepth 16384 in
+set_option maxHeartbeats 2500000 in
 /-- At n=13, twelve pairs between two disjoint heavy supports share only
 eleven available colors. The n−2 distinct-representative bound is sharp. -/
 theorem thirteen_parameter_counts :
@@ -53,6 +55,8 @@ theorem six_no_distinct_representatives :
 theorem thirteen_no_distinct_representatives :
     ¬ ∃ f : thirteenPairs → Fin 13, Function.Injective f ∧
       ∀ e, f e ∈ supportList thirteenHeavy thirteenColor e.val :=
-  no_representatives thirteenPairs thirteenHeavy thirteenColor (by decide)
+  no_representatives thirteenPairs thirteenHeavy thirteenColor (by
+    obtain ⟨count,_,_,_,colors⟩ := thirteen_parameter_counts
+    omega)
 
 end W64.PairPalette.Examples
