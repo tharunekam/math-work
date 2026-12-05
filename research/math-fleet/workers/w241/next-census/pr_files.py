@@ -11,7 +11,7 @@ from census import ANCESTORS, CANDIDATES, interesting
 FIELDS = """number state url title headRefOid createdAt updatedAt mergedAt changedFiles
   author { login }
   files(first:100) { nodes { path } pageInfo { hasNextPage endCursor } }"""
-PAGES = """query($owner:String!,$name:String!,$state:PullRequestState!,$order:PullRequestOrderField!,
+PAGES = """query($owner:String!,$name:String!,$state:PullRequestState!,$order:IssueOrderField!,
   $direction:OrderDirection!,$after:String,$size:Int!) {
   rateLimit { remaining cost resetAt }
   repository(owner:$owner,name:$name) {

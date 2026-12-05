@@ -15,7 +15,7 @@ STAGES = [(owner,state,order,direction,delta) for owner in OWNERS for state,orde
           [("OPEN","CREATED_AT","ASC",None),("MERGED","UPDATED_AT","DESC","merged"),("OPEN","UPDATED_AT","DESC","updated")]]
 FIELDS = """id number state headRefOid createdAt updatedAt mergedAt changedFiles author{login}
   files(first:100){nodes{path} pageInfo{hasNextPage endCursor}}"""
-PAGES = """query($o:String!,$r:String!,$s:PullRequestState!,$order:PullRequestOrderField!,$dir:OrderDirection!,$after:String){
+PAGES = """query($o:String!,$r:String!,$s:PullRequestState!,$order:IssueOrderField!,$dir:OrderDirection!,$after:String){
   repository(owner:$o,name:$r){pullRequests(first:100,after:$after,states:[$s],orderBy:{field:$order,direction:$dir}){
   totalCount pageInfo{hasNextPage endCursor} nodes{"""+FIELDS+"""}}} rateLimit{remaining cost resetAt}}"""
 EXTRA = """query($o:String!,$r:String!,$n:Int!,$after:String!){repository(owner:$o,name:$r){pullRequest(number:$n){
@@ -44,6 +44,8 @@ def graph(query,variables,deadline):
                     raise TimeoutError("API budget; retry after "+rate["resetAt"])
                 return data["data"]["repository"]
         last=result.stderr.decode(errors="replace")[:220]+" "+result.stdout.decode(errors="replace")[:220]
+        if "variableMismatch" in last or "Type mismatch on variable" in last:
+            raise ValueError("invalid query schema: "+last)
     raise ValueError("GraphQL did not return complete data: "+last)
 def rest_paths(owner,p,deadline):
     if time.monotonic()+60>deadline:
