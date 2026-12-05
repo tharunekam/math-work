@@ -10,7 +10,7 @@ def firstRedCubes : List Nat → List (List (Literal Nat))
 theorem firstRedCubes_cover (f : Nat → Bool) (cells : List Nat)
     (hs : ∃ a ∈ cells, f a = true) : ∃ cube ∈ firstRedCubes cells, MatchesCube f cube := by
   induction cells with
-  | nil => simpa using hs
+  | nil => simp at hs
   | cons a cells ih =>
     cases ha : f a with
     | true =>
