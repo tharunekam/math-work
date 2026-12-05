@@ -1,0 +1,19 @@
+# The sharp odd-level subset obstruction on the signed rotation sector
+
+Keep exactly the signed strict side A_d of the oriented rotation edge and the allowed right, near-left and far-left predecessors from optimal-signed-sector-at-even-levels.md. The sharp universal constant for *arbitrary* levels in |X|≤C|N(X)|, d≥3, is 3. The first modulus where capacity 2 can fail is n=51. For all even moduli the sharply smaller F_(d+1)/F_d always suffices. The first modulus where that Fibonacci comparison can fail is n=19. These are counterexamples for subsets of the original signed edge sector; the all-modulus optimal Hall theorem for the complete signed spheres uses their full predecessor spheres.
+
+At n=51 and d=23 take the following three actual matrices modulo 51:
+
+    T^23 = [1,23;0,1],
+    T^22 S = [22,50;1,0],
+    T^22 S⁻¹ = [29,1;50,0].
+
+Each has signed near/far distances (23,24). All three together have exactly one eligible predecessor, T^22=[1,22;0,1] with near/far distances (22,23). This remains their full neighborhood when both left and right marked moves and both far-left transvections are included. Thus any universal capacity below 3 fails concretely. Conversely every child has a shortest right-geodesic prefix; by the far-distance triangle inequality this is a strict parent. Each parent already has a nearer neighbor and hence at most three distinct right children. Assign each child to any of its right prefixes. This proves the matching bound with parent capacity 3 everywhere, even using only right steps. The three exact witnesses rule out any improvement to this constant globally.
+
+There is a sharper optimal constant after the central transitions. For n>2 write δ_j=2 up through A, δ_j=1 on A<j≤B, and δ_j=0 thereafter. For d≥max(3,A+2,B+1) every subset of the true signed strict sector has
+
+    |X|≤2|N_right(X)|.
+
+At these radii all strict children project to projective strict points and all required signed lifts above strict parents are present. Indeed, the possible extra strict signed children are at delay-two radius j+1≤A+1 or delay-one radius j≤B. A missing lift of a projective strict parent can only occur at a pure delay-two radius j≤A; the delay-one projective axis is horizontal. The rotation-square description of folded-edge-sharp-ratio.md gives these facts directly. Choose a single s-first shortlex spelling per strict projective child. All right prefixes are canonical, and strictness passes to the prefix by the far-distance triangle inequality. Each canonical parent of positive length has at most two admissible right continuations in the integral language: after a translation it can repeat that translation or append s; after an interior rotation its next translation sign is prescribed. A strict projective word starts with a translation. Hence its canonical prefix of length d−1≥2 always contains a translation. Each fixed right deletion acts bijectively on the two signed lifts. The two allowed right continuations give parent load at most two, without any left correction or multiplicity over initial signs.
+
+At n=19, d=14 the eight signed matrices stored in odd-sector-cuts.json have precisely four eligible parents even allowing all three move types. The cut is in the late range A=B=9. Thus 2 is optimal there and 377·8>610·4 rules out the Fibonacci comparison (F₁₄=377, F₁₅=610). The eight and four actual matrices and the complete initial n=51 cut are stored verbatim. Direct exhaustive signed BFS and integer max-flow exclude any earlier odd modulus for the respective violations, n=3,5,…,17 for the Fibonacci cut and n=3,5,…,49 for the capacity-two cut. The even theorem excludes every smaller even modulus. The checker reconstructs all true neighbors from each supplied child, rather than merely exhibiting a deficient selection of possible parents. No loss of adjacency unimodality on the original full signed spheres is implied by these sector cuts.
