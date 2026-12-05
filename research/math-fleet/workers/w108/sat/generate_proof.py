@@ -1,0 +1,160 @@
+"""Construct the checked W108 proof from the seven anchored central-packet constraints.
+
+The geometric chain and bit-index lemmas are adapted from the public sibling
+proof at lefttosolve2/open-math-agents PR 177692 (blob 3f0f3134f0b5d8bfdc6ad5ebfc51c77e001cfd15).
+The clause validation, certificate packing, and ordinary RUP replay are specific to this proof.
+"""
+from pathlib import Path
+from itertools import combinations
+from math import comb
+import json,sys,hashlib,urllib.request
+WORK=Path(__file__).resolve().parent
+TARGET='Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1'
+NS='OMA.E107Joined44W108'
+PARENT='OMA.R_'+TARGET.rsplit('.',1)[0].replace('.','_')
+TEMPLATE_SHA = '3f0f3134f0b5d8bfdc6ad5ebfc51c77e001cfd15'
+TEMPLATE_FILE = 'proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H1.R1.H4.lean'
+TEMPLATE_COMMIT = '7aef0e461ec16b0d73796db8759a35dec73cdb99'
+def read_template():
+    cache = Path('/tmp/fleet107-template0.lean')
+    if cache.is_file():
+        data = cache.read_bytes()
+    else:
+        url = f'https://raw.githubusercontent.com/lefttosolve2/open-math-agents/{TEMPLATE_COMMIT}/{TEMPLATE_FILE}'
+        with urllib.request.urlopen(url, timeout=60) as response:
+            data = response.read()
+    digest = hashlib.sha1(b'blob ' + str(len(data)).encode() + bytes([0]) + data).hexdigest()
+    if digest != TEMPLATE_SHA:
+        raise ValueError(f'Public geometric template identity mismatch: {digest}')
+    return data.decode().splitlines()
+T=read_template()
+A=[(6,7,8,1),(6,7,9,1),(6,8,9,0),(7,8,9,0),(4,5,6,0),(9,10,11,0),(5,6,8,0)]
+def lines(lo,hi):
+    return '\n'.join(T[lo-1:hi])+'\n'
+def funcs():
+    quad=['abc','abd','acd','bcd']
+    rules=[]
+    for sub in combinations(quad,3):
+        for sig in ((-1,1,-1),(1,-1,1)):
+            rules.append(('pkt',list(zip(sub,sig)),['ab','bc','cd']))
+    rules.extend([('m5',[(x,-1)for x in ['abc','bcd','cde']],['ab','bc','cd','de']),
+                 ('m6',[(x,1)for x in ['abc','bcd','cde','def']],['ab','bc','cd','de','ef']),
+                 ('j44',[('acd',-1),('cdb',-1),('aef',1),('efb',1)],['ac','cd','db','ae','ef','fb']),
+                 ('j53',[('acb',-1),('ade',1),('def',1),('efb',1)],['ac','cb','ad','de','ef','fb'])])
+    def term(t):return 'tri '+' '.join(z+'.val'for z in t)
+    def make_mask(mask):return ' ||| '.join('pt ('+term(t)+')'for t in mask) or '0'
+    defin=['private def rule (tag : Nat) (a b c d e f : P) : Clause :=','  match tag with']
+    proof=['private theorem rule_sound (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : NoMono6 g)',
+           '    (hj44 : NoJoined44 g) (hj53 : NoJoined53 g) (ha : Anchors g)',
+           '    (tag : Nat) (a b c d e f : P) : Holds (val g) (rule tag a b c d e f) := by','  match tag with']
+    for idx,(kind,terms,orders) in enumerate(rules):
+        order=' ∧ '.join(x+' < '+y for x,y in orders)
+        defin.append(f'  | {idx} => if {order} then ({make_mask([t for t,s in terms if s>0])}, {make_mask([t for t,s in terms if s<0])}) else tautClause')
+        proof+= [f'  | {idx} =>','    simp only [rule]','    split','    · rename_i hs','      rcases hs with ⟨'+', '.join('h'+o for o in orders)+'⟩','      by_contra hh']
+        for k,(t,sgn) in enumerate(terms):
+            bad='false' if sgn>0 else 'true';at='Or.inl'if sgn>0 else'Or.inr'
+            def order_proof(pair):
+                if pair in orders:
+                    return 'h'+pair
+                for left in orders:
+                    right=left[1]+pair[1]
+                    if left[0]==pair[0] and right in orders:
+                        return '(lt_trans h'+left+' h'+right+')'
+                raise ValueError((kind,pair))
+            mask_simp = 'simp' if sum(1 for _,sign in terms if sign==sgn)==1 else 'simp [Nat.testBit_or]'
+            proof+=['      have h'+str(k)+' : g '+' '.join(t)+' = '+bad+' := by',
+                    '        rw [← val_tri g '+' '.join(t)+' '+order_proof(t[:2])+' '+order_proof(t[1:])+']',
+                    '        cases hv : val g ('+term(t)+')']
+            badcase='        · exact (hh ⟨_, '+at+' ⟨by '+mask_simp+', hv⟩⟩).elim'
+            proof+=['        · rfl',badcase] if sgn>0 else [badcase,'        · rfl']
+        if kind=='pkt':
+            proof+=['      rcases hp a b c d hab hbc hcd with hh|hh|hh <;> simp_all']
+        else:
+            name,n={'m5':('hm5',5),'m6':('hm6',6),'j44':('hj44',6),'j53':('hj53',6)}[kind]
+            proof+=['      exact '+name+' '+' '.join('abcdef'[:n])+' '+' '.join('h'+o for o in orders)+' ⟨'+', '.join('h'+str(i)for i in range(len(terms)))+'⟩']
+        proof+=['    · exact holds_taut _']
+    for j,(a,b,c,sgn) in enumerate(A):
+        t=f'pt (tri {a} {b} {c})'; pair=f'({t}, 0)'if sgn else f'(0, {t})'
+        defin.append(f'  | {12+j} => {pair}')
+        proof += [f'  | {12+j} =>','    rcases ha with ⟨'+', '.join('h'+str(k)for k in range(7))+'⟩',
+                  f'    have hv := val_tri g {a} {b} {c} (by decide) (by decide)',
+                  '    exact ⟨_, '+('Or.inl' if sgn else 'Or.inr')+f' ⟨by simp [rule], hv.trans h{j}⟩⟩']
+    defin+=['  | _ => tautClause']
+    proof+=['  | _ + 19 => exact holds_taut _']
+    return '\n'.join(defin+['']+proof)+'\n'
+def preamble():
+    return ('import OMAReductions.'+PARENT[4:]+'\n'+lines(2,3)+
+      '\n/-! Finite Erdős–Szekeres signotope lemma. The reduction is due to @paulogeyer.\n'
+      'The chain lemmas and colex index follow @bajisci’s public sibling proof in PR #177692.\n'
+      'This certificate proves the asymmetric branch with g 5 6 8 = false. -/\n\nnamespace '+NS+'\n'+
+      lines(13,36)+'private def Anchors (g : Table) : Prop :=\n  '+' ∧ '.join(f'g {a} {b} {c} = '+('true' if t else 'false')for a,b,c,t in A)+'\n'+
+      lines(41,193)+lines(711,716)+funcs()+ (WORK/'checker.lean.in').read_text())
+def endmatter():
+    end=lines(1639,len(T));end=end.split('  have hanc :')[0].replace('OMA.E107H1R1H4',NS).replace('OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H1_R1.H4',PARENT+'.H1').replace('intro g hp hno5 _ hno6 hcent hflank','intro g hp hno5 _ hno6 hcent hflank h568')
+    return lines(1362,1386)+lines(1519,1636)+'end '+NS+'\n\n'+end+'  exact core_false g hp hm5 hm6 hj44 hj53 ⟨hcent.1, hcent.2.1, hcent.2.2.1, hcent.2.2.2, hflank.1, hflank.2, h568⟩\n'
+if __name__=='__main__':
+    if sys.argv[-1]=='--bridge':
+        (WORK/'Bridge.lean').write_text(preamble().replace('import OMAReductions.'+PARENT[4:]+'\n','')+f'\nend {NS}\n')
+
+def pack(values, width):
+    return sum(x << (i*width) for i,x in enumerate(values))
+
+def ttree(name,values):
+    n=0
+    pow8=8
+    while pow8<len(values):
+        n+=3;pow8*=8
+    def go(v,height):
+        if not v or not any(v): return 'z'
+        if height==0:
+            return '(l '+' '.join('0x'+format(i,'x') if i else '0' for i in v+[0]*(8-len(v)))+')'
+        step=8**(height//3)
+        return '(n '+' '.join(go(v[i*step:(i+1)*step],height-3)for i in range(8))+')'
+    return 'open T8 in\nprivate def '+name+' : T8 := '+go(values,n)+'\n',n
+
+def canonical_orig(rec):
+    pts=rec['points'];lits=rec['lits'];kd=rec['kind']
+    def var(q):return 1+comb(q[2],3)+comb(q[1],2)+q[0]
+    if kd=='anchor':
+        return ((12+A.index(tuple(pts)+(int(lits[0]>0),)))<<24)
+    if kd=='packet':
+        quad=list(combinations(pts,3)); sub=list(combinations(range(4),3)).index(tuple([var(x)for x in quad].index(abs(k))for k in lits)); tag=2*sub+int(lits[0]>0)
+    else: tag={'mono5':8,'mono6':9,'join44':10,'join53':11}[kd]
+    return (tag<<24)|sum(v<<(20-4*i)for i,v in enumerate(pts))
+
+def make_data(data_dir):
+    orig=[json.loads(row)for row in (data_dir/'original_core.jsonl').read_text().splitlines()]
+    labels=[canonical_orig(r)for r in orig]
+    idx={q['id']:i for i,q in enumerate(orig)}; learned=[];hints=[];max_hint=0;max_lits=0
+    for row in (data_dir/'trim.lrat').read_text().splitlines():
+        x=[int(item)for item in row.split()];k=x.index(0); lits=x[1:k]; hs=x[k+1:-1]; assert all(z>0 for z in hs) and all(z in idx for z in hs)
+        hints.append(pack([idx[a]+1 for a in hs],14));max_hint=max(max_hint,len(hs));max_lits=max(max_lits,len(lits));idx[x[0]]=len(orig)+len(learned)
+        learned.append(pack([(abs(a)<<1)+int(a>0)for a in lits],11))
+    assert learned[-1]==0 and max(idx.values())<16383
+    output=[]; tree_lookup=[]
+    for key,d in [('originalTable',labels),('learnedTable',learned),('hintTable',hints)]:
+        tree,height=ttree(key,d);output.append(tree);tree_lookup.append(f'{key}.get {height}')
+    output.extend(['private def original (i : Nat) := decodeRule (('+tree_lookup[0]+') i)',
+                   f'private def learned (i : Nat) := decodeLearn {max_lits} (('+tree_lookup[1]+') i) (0,0)',
+                   'private def hints := '+tree_lookup[2],
+                   f'private abbrev batch := checkRows original learned hints {len(orig)} {max_hint}'])
+    chunks=[];chunk=32
+    for start in range(0,len(learned),chunk):
+        count=min(chunk,len(learned)-start);chunks.append((start,count));output+=['set_option maxRecDepth 10000 in','set_option maxHeartbeats 8000000 in',f'private theorem row{start} : batch {count} {start} = true := by decide +kernel']
+    output+=['private theorem core_false (g : Table) (hp : Packet g) (hm5 : NoMono5 g) (hm6 : NoMono6 g)',
+             '    (hj44 : NoJoined44 g) (hj53 : NoJoined53 g) (ha : Anchors g) : False := by',
+             '  have hinit : ∀ i, Holds (val g) (original i) := fun i => rule_sound g hp hm5 hm6 hj44 hj53 ha _ _ _ _ _ _ _',
+             '  have start : ∀ i < 0, Holds (val g) (learned i) := fun i hi => (Nat.not_lt_zero _ hi).elim',
+             f'  have step := rows_sound (v := val g) original learned hints {len(orig)} {max_hint} hinit']
+    for j,(start,cnt)in enumerate(chunks):
+        prev='start' if j==0 else 's'+str(chunks[j-1][0])
+        output.append(f'  have s{start} := step {cnt} {start} {prev} row{start}')
+    output +=[f'  have he := s{chunks[-1][0]} {len(learned)-1} (by decide)',
+               f'  have hz : learned {len(learned)-1} = (0,0) := by decide +kernel',
+               '  rw [hz] at he','  exact not_holds_empty _ he']
+    return '\n'.join(output)+'\n'
+if __name__=='__main__' and len(sys.argv)>1 and sys.argv[-1]!='--bridge':
+    extra=make_data(Path(sys.argv[1]))
+    output=WORK/(TARGET+'.lean')
+    output.write_text(preamble()+extra+endmatter())
+    print(output,output.stat().st_size)
