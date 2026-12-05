@@ -115,6 +115,16 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
             independent[filename]=fresh
+    if 'black-wave.json' in z.namelist():
+        with tempfile.TemporaryDirectory() as temporary:
+            script=Path(temporary)/'check_wave.py'
+            p=scope+'/seven-history/check_wave.py'
+            data=git('show',args.commit+':'+p)
+            assert oid(data)==git('rev-parse',args.commit+':'+p).decode().strip()
+            script.write_bytes(data)
+            fresh=json.loads(subprocess.check_output([sys.executable,script]))
+            assert fresh==json.loads(z.read('black-wave.json'))
+            independent['black-wave.json']=fresh
     if 'black-shield.json' in z.namelist():
         with tempfile.TemporaryDirectory() as temporary:
             folder=Path(temporary)

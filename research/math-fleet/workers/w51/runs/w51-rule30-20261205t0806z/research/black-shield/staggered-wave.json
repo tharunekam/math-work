@@ -1,0 +1,115 @@
+{
+  "claim": "For j≥1, a black run of length at least 7j+2 ending white synchronizes the first east trace for the next 4j ticks for every pair of physical diagrams with the same subsequent driver.",
+  "application": "For a singleton center period P and a black run r<P ending in white, 7*ceil((P-r)/4)+2≤r is impossible. This excludes every tail of length ≤4j after any run r≥7j+2 that ends immediately in white.",
+  "proof": "At the white endpoint T the first two eastern sites are white,black. One further tick gives black,black. At the following tick the second eastern site is white. Its black interval began no later than nine ticks into the original run, giving a new white-ended run of length r−7. Repeating places paired resets at (T+2k,c+2k); agreement expands to width 2j by T+2j and then the ordinary shrinking right cone carries the first-site trace to T+4j−1. During the rest of the period the center is black, so masked Jen's adjacent-column obstruction suffices.",
+  "credit": {
+    "baseline": "https://github.com/WolframInstitute/Rule30PrizeKit/blob/b388c9f17e1091323cd7f8d31d58ca67730a2c6e/lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+    "baseline_blob": "3bccf9411072fdbf89ce53931c05dd0a468e3c43",
+    "named": "nine_black, black_shield, SelfShielded.wbAt_agree_four, no_long_black_run_quarter",
+    "special_case": "The case r≥16 and tail length ≤8 is already proved for configurations with a leftmost black cell in Rule30BlackRunsLe8.no_black_run_ge16_len_le8_leftmost.",
+    "special_case_link": "https://github.com/WolframInstitute/Rule30PrizeKit/blob/b388c9f17e1091323cd7f8d31d58ca67730a2c6e/lean/Ruliology/CellularAutomata/Rule30BlackRunsLe8.lean",
+    "special_case_blob": "c7f063adeb8ff9c9213099c64a0d228073dcf9b0"
+  },
+  "finite": {
+    "exact_signatures_width16": [
+      [
+        9,
+        4
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        37,
+        20
+      ],
+      [
+        44,
+        24
+      ]
+    ],
+    "exact_signatures_width18": [
+      [
+        9,
+        4
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        36,
+        20
+      ],
+      [
+        43,
+        24
+      ],
+      [
+        50,
+        28
+      ]
+    ],
+    "exact_signatures_width21": [
+      [
+        9,
+        4
+      ],
+      [
+        16,
+        8
+      ],
+      [
+        23,
+        12
+      ],
+      [
+        30,
+        16
+      ],
+      [
+        36,
+        20
+      ],
+      [
+        43,
+        24
+      ],
+      [
+        50,
+        28
+      ],
+      [
+        57,
+        32
+      ],
+      [
+        64,
+        36
+      ]
+    ],
+    "independent_synchronous_product_widths": [
+      8,
+      10
+    ]
+  },
+  "status": "mathematics and independent finite computations recorded; Lean check pending",
+  "root_proved": false
+}
