@@ -3,7 +3,7 @@
   "upstream": "ddcec1dc226f213b248f851b08e1c305b81e7c17",
   "source_dir": "runs/w67-712-r47483022840",
   "imports": [
-    "Mathlib.Tactic"
+    "FormalConjecturesForMathlib.Combinatorics.Hypergraph.Finite"
   ],
   "expected_environment": {
     "upstream": "ddcec1dc226f213b248f851b08e1c305b81e7c17",
@@ -12,35 +12,244 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check the sharp four-color weighted-template inequalities in the real numbers on three exact representative cone proofs, including both subdivision methods.",
+  "purpose": "Recheck both failed base elaborations for pair dictionaries and two-vertex deletion cuts, including all actual dependent canonical cuts.",
   "helpers": [
     {
-      "module": "FleetHelpers.FourColorScore",
-      "git_blob": "0bc017506dae38310494548dd63a4c4c7a0768d8",
+      "module": "FleetHelpers.DualCertificate",
+      "git_blob": "91bdd765585a7aa3c6ea25e1c1afe4cc2df5d2ff",
       "exports": [
-        "FleetHelpers.FourColorScore.score",
-        "FleetHelpers.FourColorScore.SortedBound"
+        "FleetHelpers.DualCertificate.sound"
       ]
     },
     {
-      "module": "FleetHelpers.FourColorCase0000",
-      "git_blob": "9186fb81e55838f4c3b9520843cf4155db5dc704",
+      "module": "FleetHelpers.LinkCertificate",
+      "git_blob": "93488725c6882436c2eb6e5ea219f28aa76deba5",
       "exports": [
-        "FleetHelpers.FourColorCase0000.bound"
+        "FleetHelpers.LinkCertificate.holds_of_hits",
+        "FleetHelpers.LinkCertificate.forced_link"
       ]
     },
     {
-      "module": "FleetHelpers.FourColorCase0321",
-      "git_blob": "10dc8a669d7d26453aa04daa430a1594a5a1e60e",
+      "module": "FleetHelpers.LinkCases",
+      "git_blob": "d62e49d493542cfc5b457fe9329138fea4baacdb",
       "exports": [
-        "FleetHelpers.FourColorCase0321.bound"
+        "FleetHelpers.LinkCases.Case0.reject",
+        "FleetHelpers.LinkCases.Case1.reject",
+        "FleetHelpers.LinkCases.Case2.reject",
+        "FleetHelpers.LinkCases.Case3.reject",
+        "FleetHelpers.LinkCases.Case4.reject",
+        "FleetHelpers.LinkCases.Case5.reject",
+        "FleetHelpers.LinkCases.Case6.reject",
+        "FleetHelpers.LinkCases.Case7.reject",
+        "FleetHelpers.LinkCases.Case8.reject",
+        "FleetHelpers.LinkCases.Case9.reject",
+        "FleetHelpers.LinkCases.Case10.reject",
+        "FleetHelpers.LinkCases.Case11.reject",
+        "FleetHelpers.LinkCases.Case12.reject",
+        "FleetHelpers.LinkCases.reject"
       ]
     },
     {
-      "module": "FleetHelpers.FourColorCase1059",
-      "git_blob": "8df9a7c3377d4f2bd5075f8f96eba76b4811fd3c",
+      "module": "FleetHelpers.LinkGeometry",
+      "git_blob": "ba10121f29b318d4bb23bdbcad4176b3864ac9ae",
       "exports": [
-        "FleetHelpers.FourColorCase1059.bound"
+        "FleetHelpers.LinkGeometry.checked",
+        "FleetHelpers.LinkGeometry.classify",
+        "FleetHelpers.LinkGeometry.next",
+        "FleetHelpers.LinkGeometry.no_link_on_nine"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MaskFamilies",
+      "git_blob": "97a22f410bbb8694441dd286265997b8e440aa6e",
+      "exports": [
+        "FleetHelpers.MaskFamilies.encode_at",
+        "FleetHelpers.MaskFamilies.map_present",
+        "FleetHelpers.MaskFamilies.selected_encode",
+        "FleetHelpers.MaskFamilies.encoded_card",
+        "FleetHelpers.MaskFamilies.relabel_comp",
+        "FleetHelpers.MaskFamilies.relabel_injective_edge",
+        "FleetHelpers.MaskFamilies.relabel_card",
+        "FleetHelpers.MaskFamilies.relabel_uniform",
+        "FleetHelpers.MaskFamilies.relabel_safe",
+        "FleetHelpers.MaskFamilies.place_extend"
+      ]
+    },
+    {
+      "module": "FleetHelpers.RegisteredLinkDefs",
+      "git_blob": "995468be3797106da5af2922979dde3bf96b9f54",
+      "exports": [
+        "FleetHelpers.RegisteredLinks.canonical_of_registered",
+        "FleetHelpers.RegisteredLinks.labelled_of_registered"
+      ]
+    },
+    {
+      "module": "FleetHelpers.RegistrationBasis",
+      "git_blob": "e04c05bb20c9b72de9b47f9f3614b6f8662cc73a",
+      "exports": [
+        "FleetHelpers.RegistrationBasis.corners",
+        "FleetHelpers.RegistrationBasis.assemble"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MaskMembership",
+      "git_blob": "915ec7a6fc17d441cd4645fd0388bad0df59c33a",
+      "exports": [
+        "FleetHelpers.MaskMembership.selected_get",
+        "FleetHelpers.MaskMembership.selected_lookup",
+        "FleetHelpers.MaskMembership.rank_lookup",
+        "FleetHelpers.MaskMembership.family_iff_bit",
+        "FleetHelpers.MaskMembership.pair_family_iff_bit"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MaskRenaming",
+      "git_blob": "3c155ba42e0c02e0c45c8eea042300587b239aba",
+      "exports": [
+        "FleetHelpers.MaskRenaming.mem_rename",
+        "FleetHelpers.MaskRenaming.permFn_val",
+        "FleetHelpers.MaskRenaming.triple_labels_lt",
+        "FleetHelpers.MaskRenaming.image_asEdge",
+        "FleetHelpers.MaskRenaming.image_triple"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DictionaryBasis",
+      "git_blob": "83161550ad633498b93533166800642b08daef26",
+      "exports": [
+        "FleetHelpers.DictionaryBasis.triple_card",
+        "FleetHelpers.DictionaryBasis.basis_of_pair_table"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PairDictionary",
+      "git_blob": "9adfd669a475854eb0e589bf4db3a7861a481207",
+      "exports": [
+        "FleetHelpers.PairDictionary.pair_rows_nodup",
+        "FleetHelpers.PairDictionary.pair_rows_table",
+        "FleetHelpers.PairDictionary.basis"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Deletion",
+      "git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
+      "exports": [
+        "FleetHelpers.Deletion.deletion_count",
+        "FleetHelpers.Deletion.upper_eight_of_seven",
+        "FleetHelpers.Deletion.upper_nine_of_eight"
+      ]
+    },
+    {
+      "module": "FleetHelpers.VertexDeletion",
+      "git_blob": "177f54b462361f3e8521103bb523e1af5e0dc976",
+      "exports": [
+        "FleetHelpers.VertexDeletion.absent_from_map",
+        "FleetHelpers.VertexDeletion.eraseVertex_image",
+        "FleetHelpers.VertexDeletion.card_eraseVertex",
+        "FleetHelpers.VertexDeletion.eraseVertex_uniform",
+        "FleetHelpers.VertexDeletion.eraseVertex_free",
+        "FleetHelpers.VertexDeletion.sum_deletions",
+        "FleetHelpers.VertexDeletion.exists_large_deletion"
+      ]
+    },
+    {
+      "module": "FleetHelpers.VertexLinks",
+      "git_blob": "07040812db068159279a1e4aaad65a2dd244ad99",
+      "exports": [
+        "FleetHelpers.VertexLinks.link_uniform",
+        "FleetHelpers.VertexLinks.image_link",
+        "FleetHelpers.VertexLinks.reconstruct",
+        "FleetHelpers.VertexLinks.card_decomposition",
+        "FleetHelpers.VertexLinks.no_complete_link"
+      ]
+    },
+    {
+      "module": "FleetHelpers.MaximumDeletion",
+      "git_blob": "7a89459a1f6b19fc9dedba409bae1c29b5170a1c",
+      "exports": [
+        "FleetHelpers.MaximumDeletion.card_link_eq_degree",
+        "FleetHelpers.MaximumDeletion.split_degree",
+        "FleetHelpers.MaximumDeletion.minimum_link_degree"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PairDeletionCuts",
+      "git_blob": "db5321e54b304751480ae40a09eda2c2b7a8613d",
+      "exports": [
+        "FleetHelpers.PairDeletionCuts.jointDegree",
+        "FleetHelpers.PairDeletionCuts.inclusion_exclusion",
+        "FleetHelpers.PairDeletionCuts.avoid_two_le",
+        "FleetHelpers.PairDeletionCuts.split_joint",
+        "FleetHelpers.PairDeletionCuts.joint_of_pairs",
+        "FleetHelpers.PairDeletionCuts.pair_degree_cut"
+      ]
+    },
+    {
+      "module": "FleetHelpers.IncidenceDegree",
+      "git_blob": "d05b94e17238e2567e5ccbeb8a49c222b3cd939b",
+      "exports": [
+        "FleetHelpers.IncidenceDegree.filtered_selected_card",
+        "FleetHelpers.IncidenceDegree.degree_decoded",
+        "FleetHelpers.IncidenceDegree.pair_family_degree",
+        "FleetHelpers.IncidenceDegree.triple_family_degree",
+        "FleetHelpers.IncidenceDegree.encoded_pair_degree"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DegreeCertificate",
+      "git_blob": "9cbe19800bfe21d5da359150e9d2c075373c2d9e",
+      "exports": [
+        "FleetHelpers.DegreeCertificate.degreeCount_eq_present",
+        "FleetHelpers.DegreeCertificate.degreeRow_eval",
+        "FleetHelpers.DegreeCertificate.holds_if_unlisted",
+        "FleetHelpers.DegreeCertificate.forced_link"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CanonicalDegreeCuts",
+      "git_blob": "c47feeb2e9879510b24f1cc99360ac58a12c3330",
+      "exports": [
+        "FleetHelpers.CanonicalDegreeCuts.degree_relabel",
+        "FleetHelpers.CanonicalDegreeCuts.degree_link_bound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CanonicalPairCuts",
+      "git_blob": "85b86a72d9b01b3b88181da13959142de13f371b",
+      "exports": [
+        "FleetHelpers.CanonicalPairCuts.touching",
+        "FleetHelpers.CanonicalPairCuts.touching_cut",
+        "FleetHelpers.CanonicalPairCuts.starUnion",
+        "FleetHelpers.CanonicalPairCuts.touching_decoded",
+        "FleetHelpers.CanonicalPairCuts.canonical_pair_minimum"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CoreDegreeFrontier",
+      "git_blob": "b8d0057a99dc46325e9fd002d72743c3629ff694",
+      "exports": [
+        "FleetHelpers.CoreDegreeFrontier.pairs",
+        "FleetHelpers.CoreDegreeFrontier.triples",
+        "FleetHelpers.CoreDegreeFrontier.triangleClauses",
+        "FleetHelpers.CoreDegreeFrontier.star",
+        "FleetHelpers.CoreDegreeFrontier.Legal",
+        "FleetHelpers.CoreDegreeFrontier.minimumCuts",
+        "FleetHelpers.CoreDegreeFrontier.MeetsMinimum",
+        "FleetHelpers.CoreDegreeFrontier.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DegreeFrontier",
+      "git_blob": "8b6ce333927e272f67d626e3a950e5919239673f",
+      "exports": [
+        "FleetHelpers.DegreeFrontier.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DegreeFrontierBridge",
+      "git_blob": "7fd2588f29d11ef7ad980fa3e50588be1e12345c",
+      "exports": [
+        "FleetHelpers.DegreeFrontierBridge.transfer"
       ]
     }
   ]

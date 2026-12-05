@@ -1,4 +1,5 @@
 import FleetHelpers.WordRelabelBounds
+import FleetHelpers.WordFamilyCheck
 import FleetHelpers.NumericRegistrationDerive
 
 namespace FleetHelpers.WordRelabelFinite
@@ -112,4 +113,25 @@ theorem registered_relabel (n base link target w : Nat) (ok : check n base link 
   exact same_materialization _ (of_decide_eq_true graphBits)
 
 #print axioms registered_relabel
+
+/-- A checked same-order permutation word gives an actual equivalence of
+the complete finite hypergraphs, including both edge inclusions. -/
+theorem family_transport (n source target w : Nat) (ok : familyCheck n source target w = true) :
+    ∃ π : Equiv.Perm (Fin (n+1)),
+      relabel π (family (n+1) source) = family (n+1) target := by
+  obtain ⟨permBits,graphBits⟩ := Bool.and_eq_true_iff.mp ok
+  have hp : (permutation (n+1) w).Perm (List.range (n+1)) := of_decide_eq_true permBits
+  let π := Equiv.ofBijective (permFn n (permutation (n+1) w)) (permFn_bijective n _ hp)
+  refine ⟨π,?_⟩
+  change relabel (permFn n (permutation (n+1) w))
+    (selected ∅ ((triples (n+1)).map (asEdge (n+1))) source) =
+    selected ∅ ((triples (n+1)).map (asEdge (n+1))) target
+  rw [selected_active,selected_active]
+  unfold relabel
+  rw [push_rows (active (triples (n+1)) source)
+    (fun e => e.image (permFn n (permutation (n+1) w))) (fun t => t.map (digit w))
+    (fun t ht => word_image n w t hp (triple_bounded ht))]
+  exact same_materialization _ (of_decide_eq_true graphBits)
+
+#print axioms family_transport
 end FleetHelpers.WordRelabelFinite

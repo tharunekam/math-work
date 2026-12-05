@@ -78,7 +78,7 @@ theorem joint_of_pairs {V : Type*} [DecidableEq V] (P : Finset (Finset V)) (hu :
       e = {i,j} := by
     symm
     apply Finset.eq_of_subset_of_card_le
-    · simp [hi,hj]
+    · exact Finset.insert_subset_iff.mpr ⟨hi,Finset.singleton_subset_iff.mpr hj⟩
     · simp [hu e he,hne]
   by_cases hp : ({i,j} : Finset V) ∈ P
   · have eq : (P.filter fun e => i ∈ e ∧ j ∈ e) = {{i,j}} := by
