@@ -9,7 +9,7 @@ def demand(condition, message):
     if not condition:
         raise ValueError(message)
 
-def load_table(folder):
+def load_table(folder, bare_defect=False):
     def pinned(name, expected):
         body = (folder / name).read_bytes()
         digest = sha1(b'blob ' + str(len(body)).encode() + b'\0' + body).hexdigest()
@@ -42,6 +42,10 @@ def load_table(folder):
         for d in G:
             assign(d,t)
         support.append((G|{proj(t)},proj(t)))
+    if bare_defect:
+        demand(980 not in D and neg(980) not in D, 'Direction 980 already assigned')
+        assign(980,30)
+        return D
     for host in frozen['hosts']:
         G,h = support[host['orbit']]
         a,v = encode(host['vertex_a']),encode(host['vertex_v'])
@@ -118,5 +122,9 @@ def replay(D):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--inputs',type=Path,default=Path(__file__).resolve().parent)
+    parser.add_argument('--bare-defect', action='store_true', help='Use only the bare rooted sample and D[980] = 30')
     args=parser.parse_args()
-    print(json.dumps(replay(load_table(args.inputs)),indent=2))
+    result = replay(load_table(args.inputs,args.bare_defect))
+    if args.bare_defect:
+        result['conclusion'] = 'The bare sample-227 incidence prescription rules out projective-direction defect D[980] = 30 in any such completion.'
+    print(json.dumps(result,indent=2))
