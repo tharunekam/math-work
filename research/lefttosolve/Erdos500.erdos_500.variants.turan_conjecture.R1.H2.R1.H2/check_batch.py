@@ -77,9 +77,9 @@ def main():
         key = digest(json.dumps([hashes[file], manifest[file], [keys[d] for d in dependencies[file]]]).encode())
         keys[file] = key
         obj = objects / (module + ".olean")
-        if any(not records[d]["passed"] for d in dependencies[file]):
-            return {"sha256": hashes[file], "passed": False, "skipped_dependencies": [
-                d for d in dependencies[file] if not records[d]["passed"]]}
+        blocked = [d for d in dependencies[file] if not records[d].get("importable", records[d]["passed"])]
+        if blocked:
+            return {"sha256": hashes[file], "passed": False, "importable": False, "skipped_dependencies": blocked}
         if cache.get(file, {}).get("key") == key and obj.exists():
             return cache[file]["record"]
         obj.unlink(missing_ok=True)
@@ -90,8 +90,9 @@ def main():
             audit_path.write_text(f"import {module}\n\n/-! # Axiom audit -/\n\n" +
                                   "".join(f"#print axioms _root_.{n}\n" for n in manifest[file]))
             audit = command(env_cmd + [str(audit_path)])
-            record.update(audit=audit, passed=not cmp["output"].strip() and clean_audit(manifest[file], audit))
-        if record["passed"]:
+            audited = clean_audit(manifest[file], audit)
+            record.update(audit=audit, importable=audited, passed=audited and not cmp["output"].strip())
+        if record.get("importable", False):
             cache[file] = {"key": key, "record": record}
         return record
 

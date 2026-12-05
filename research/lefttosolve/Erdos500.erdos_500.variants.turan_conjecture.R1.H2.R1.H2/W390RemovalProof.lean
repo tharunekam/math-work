@@ -34,7 +34,7 @@ private theorem few_relative_to_block (n D s b : ℕ) (hD : 0 < D) (hs : 0 < s)
     calc
       (b:ℝ) ≤ (1/(8*A^4))*(n.choose 4 : ℝ) := h
       _ ≤ (1/(8*A^4))*(A*(s:ℝ))^4 := mul_le_mul_of_nonneg_left (hc.trans hpow) hp
-      _ = _ := by rw [mul_pow]; field_simp [hA.ne'] <;> ring
+      _ = _ := by rw [mul_pow]; field_simp [hA.ne']; ring
   have sp : 0 < (s:ℝ)^4 := by positivity
   linarith
 

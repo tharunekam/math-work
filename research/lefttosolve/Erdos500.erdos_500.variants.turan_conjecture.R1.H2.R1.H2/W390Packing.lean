@@ -36,7 +36,7 @@ theorem card_collisions {n : ℕ} (q : ℕ) (r s : Finset (Fin n)) :
     ext f
     simp only [collisions, agreements, Finset.mem_filter, Finset.mem_univ, true_and,
       Fintype.mem_piFinset, Finset.ext_iff, mem_trace]
-  simp only [he, Fintype.card_piFinset_const, card_agreements, Fintype.card_fin]
+  simp only [he, Fintype.card_piFinset_const, card_agreements]
 
 noncomputable def separatingSamples {m n : ℕ} (rows : Fin m → Finset (Fin n)) (q : ℕ) :
     Finset (Fin q → Fin n) := by
@@ -71,7 +71,7 @@ theorem column_sample_density {m n : ℕ} (rows : Fin m → Finset (Fin n)) (q d
       intro h
       exact (Finset.mem_sdiff.mp hf).2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
     change ¬ ∀ ⦃i j⦄, trace f (rows i) = trace f (rows j) → i = j at hni
-    push_neg at hni
+    push Not at hni
     obtain ⟨i, j, heq, hne⟩ := hni
     exact Finset.mem_biUnion.mpr ⟨(i, j), Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩,
       Finset.mem_filter.mpr ⟨Finset.mem_univ _, heq⟩⟩
@@ -161,7 +161,7 @@ theorem packing_forces_shattering {m n : ℕ} (rows : Fin m → Finset (Fin n)) 
   obtain ⟨f, hf⟩ := exists_separating_sample rows q d hsep hcoll
   let A := Finset.univ.image rows
   have hcard : (A.image (trace f)).card = m := by
-    simpa only [A, Finset.image_image, Finset.card_univ, Fintype.card_fin] using
+    simpa only [A, Finset.image_image, Function.comp_def, Finset.card_univ, Fintype.card_fin] using
       Finset.card_image_of_injective (Finset.univ : Finset (Fin m)) hf
   obtain ⟨S, hS, hsh⟩ := exists_shattered_of_card (A.image (trace f)) (by rwa [hcard])
   obtain ⟨hsize, himage⟩ := shatters_image f A hsh

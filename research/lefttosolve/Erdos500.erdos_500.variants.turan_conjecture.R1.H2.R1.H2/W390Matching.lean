@@ -20,11 +20,13 @@ def oneEdgeSets (k : ℕ) : Finset (Finset (Vertex k)) :=
   (Finset.univ.powersetCard 4).filter (fun S => ((matching k).hypergraphInduce S).card = 1)
 
 theorem mem_block {k : ℕ} (i : Fin k) (x : Vertex k) : x ∈ block i ↔ x.1 = i := by
-  simp [block]
+  rcases x with ⟨j, a⟩
+  simp only [block, Finset.mem_product, Finset.mem_singleton, Finset.mem_univ, and_true]
 
 theorem mem_edge {k : ℕ} (i : Fin k) (x : Vertex k) :
     x ∈ edge i ↔ x.1 = i ∧ x.2 ≠ 3 := by
-  simp [edge]
+  rcases x with ⟨j, a⟩
+  simp only [edge, Finset.mem_product, Finset.mem_singleton, Finset.mem_erase, Finset.mem_univ, and_true]
 
 theorem block_card {k : ℕ} (i : Fin k) : (block i).card = 4 := by
   simp [block]
@@ -36,7 +38,9 @@ theorem edge_mem_matching {k : ℕ} (i : Fin k) : edge i ∈ matching k :=
   Finset.mem_image_of_mem _ (Finset.mem_univ i)
 
 theorem edge_zero {k : ℕ} (i : Fin k) : (i, (0 : Fin 4)) ∈ edge i :=
-  (mem_edge i _).mpr ⟨rfl, by decide⟩
+  (mem_edge i _).mpr ⟨rfl, by
+    change (0 : Fin 4) ≠ 3
+    decide⟩
 
 theorem edge_injective {k : ℕ} : Function.Injective (edge (k := k)) := by
   intro i j h

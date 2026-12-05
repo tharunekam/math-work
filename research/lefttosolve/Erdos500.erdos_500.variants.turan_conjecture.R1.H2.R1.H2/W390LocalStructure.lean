@@ -13,6 +13,7 @@ def Clean (G : Finset (Finset V)) : Prop :=
 
 section FlexiblePairs
 
+omit [DecidableEq V] in
 private theorem count_if (s : Finset V) (P : V → Prop) [DecidablePred P] :
     (∑ x ∈ s, if P x then 1 else 0) = (s.filter P).card := by
   rw [← Finset.sum_filter]

@@ -54,6 +54,7 @@ variable {V I : Type*} [Fintype V] [Fintype I] [DecidableEq V] [DecidableEq I]
 def edgeValue (G : Finset (Finset V)) (x y z : V) : ℝ :=
   if ({x,y,z} : Finset V) ∈ G then 1 else 0
 
+omit [Fintype V] in
 theorem edgeValue_interval (G : Finset (Finset V)) (x y z : V) :
     0 ≤ edgeValue G x y z ∧ edgeValue G x y z ≤ 1 := by
   unfold edgeValue
@@ -73,8 +74,14 @@ private theorem sum_ordered_edges (G : Finset (Finset V)) (hG : G ⊆ Finset.uni
     _ = ∑ t : LabelTriple V, w (tupleEquiv V t) := by
       apply Finset.sum_congr rfl
       intro t _
-      simp [w, show (Finset.univ : Finset (Fin 3)) = {0,1,2} by decide, tupleEquiv, atTriple,
-        edgeValue]
+      have atZero : tupleEquiv V t 0 = t.1 := rfl
+      have atOne : tupleEquiv V t 1 = t.2.1 := rfl
+      have atTwo : tupleEquiv V t 2 = t.2.2 := rfl
+      have entire : (Finset.univ : Finset (Fin 3)) = {0, 1, 2} := by decide
+      change (if ({t.1, t.2.1, t.2.2} : Finset V) ∈ G then (1 : ℝ) else 0) =
+        (if Finset.univ.image (tupleEquiv V t) ∈ G then 1 else 0)
+      rw [entire, Finset.image_insert, Finset.image_insert, Finset.image_singleton,
+        atZero, atOne, atTwo]
     _ = ∑ f : Fin 3 → V, w f := Equiv.sum_comp (tupleEquiv V) w
     _ = ∑ f : Fin 3 → V, ∑ e ∈ G, if Finset.univ.image f = e then (1 : ℝ) else 0 := by
       apply Finset.sum_congr rfl
@@ -133,6 +140,7 @@ theorem edgeValue_pull (G : Finset (Finset V)) (hG : G ⊆ Finset.univ.powersetC
     (if ({f x,f y,f z} : Finset V) ∈ G then 1 else 0)
   simp only [member, image_eq]
 
+omit [Fintype I] [DecidableEq I] in
 theorem orderedError_eq_edits (c : V → I) (G : Finset (Finset V))
     (hG : G ⊆ Finset.univ.powersetCard 3) (r : Choice c) :
     orderedError c (edgeValue G) r =

@@ -39,9 +39,10 @@ theorem prediction_change (c d : V → I) (T : I → I → I → Bool) (E : Fins
         Finset.sum_le_sum (fun z _ => point a b z)))
     _ = _ := by
       simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ,
-        nsmul_eq_mul, ← Finset.mul_sum, sumMark]
+        nsmul_eq_mul, ← Finset.mul_sum, sumMark, Nat.cast_id]
       ring
 
+omit [Fintype V] in
 private theorem absolute_error_as_bit (G : Finset (Finset V)) (a b z : V) (y : Bool) :
     |edgeValue G a b z - (y.toNat : ℝ)| =
       (disagreement (W390Quartets.color G a b z) y : ℝ) := by

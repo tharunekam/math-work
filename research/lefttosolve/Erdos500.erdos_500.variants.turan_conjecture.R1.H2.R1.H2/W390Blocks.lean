@@ -18,6 +18,7 @@ theorem mem_remainder (P : Finset (Finset V)) (v : V) :
     v ∈ remainder P ↔ ∀ b ∈ P, v ∉ b := by
   simp [remainder]
 
+omit [Fintype I] [DecidableEq V] [DecidableEq I] in
 theorem exists_maximal (c : V → I) (s : ℕ) :
     ∃ P : Finset (Finset V), Valid c s P ∧ ∀ Q, Valid c s Q → Q.card ≤ P.card := by
   classical
@@ -54,13 +55,13 @@ theorem remainder_color_lt (c : V → I) {s : ℕ} (hs : 0 < s) (P : Finset (Fin
       · exact ⟨hsize, i, fun x hx => (Finset.mem_filter.mp (hb hx)).2⟩
       · exact hv.1 d inP
     · intro d hd e he hde
-      rcases Finset.mem_insert.mp hd with rfl | hd
-      · rcases Finset.mem_insert.mp he with rfl | he
-        · exact (hde rfl).elim
-        · exact hdisj e he
-      · rcases Finset.mem_insert.mp he with rfl | he
-        · exact (hdisj d hd).symm
-        · exact hv.2 d hd e he hde
+      rcases Finset.mem_insert.mp hd with hdNew | hdOld
+      · rcases Finset.mem_insert.mp he with heNew | heOld
+        · exact (hde (hdNew.trans heNew.symm)).elim
+        · simpa only [hdNew] using hdisj e heOld
+      · rcases Finset.mem_insert.mp he with heNew | heOld
+        · simpa only [heNew] using (hdisj d hdOld).symm
+        · exact hv.2 d hdOld e heOld hde
   have impossible := hm _ larger
   rw [Finset.card_insert_of_notMem hnew] at impossible
   omega
@@ -81,6 +82,7 @@ noncomputable def label (P : Finset (Finset V)) (fallback : ↥P) (v : V) : ↥P
   classical
   exact if h : ∃ b : ↥P, v ∈ b.val then Classical.choose h else fallback
 
+omit [Fintype V] [Fintype I] [DecidableEq I] in
 private theorem label_of_mem {c : V → I} {s : ℕ} {P : Finset (Finset V)}
     (hv : Valid c s P) (fallback b : ↥P) {x : V} (hx : x ∈ b.val) :
     label P fallback x = b := by
@@ -117,7 +119,7 @@ theorem fiber_bounds {c : V → I} {s : ℕ} {P : Finset (Finset V)} (hv : Valid
       exact Finset.mem_union_left _ (eq ▸ hxd)
   have card := (hv.1 b.val b.property).1
   rw [count, ← card]
-  exact ⟨Finset.card_le_card lower, (Finset.card_le_card upper).trans Finset.card_union_le⟩
+  exact ⟨Finset.card_le_card lower, (Finset.card_le_card upper).trans (Finset.card_union_le _ _)⟩
 
 /-- Every vertex outside the bounded remainder still has its original color. -/
 theorem original_color {c : V → I} {s : ℕ} {P : Finset (Finset V)} (hv : Valid c s P)

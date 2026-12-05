@@ -9,10 +9,12 @@ variable {V W : Type*} [Fintype V] [DecidableEq V] [DecidableEq W]
 def pull (f : V → W) (G : Finset (Finset W)) : Finset (Finset V) :=
   (Finset.univ.powersetCard 3).filter (fun e => e.image f ∈ G)
 
+omit [DecidableEq V] in
 theorem mem_pull (f : V → W) (G : Finset (Finset W)) (e : Finset V) :
     e ∈ pull f G ↔ e.card = 3 ∧ e.image f ∈ G := by
   simp only [pull, Finset.mem_filter, Finset.mem_powersetCard, Finset.subset_univ, true_and]
 
+omit [DecidableEq V] in
 theorem pull_uniform (f : V → W) (G : Finset (Finset W)) :
     pull f G ⊆ Finset.univ.powersetCard 3 := by
   intro e he
@@ -23,6 +25,7 @@ theorem mem_induced_pull (f : V → W) (G : Finset (Finset W)) (S e : Finset V) 
   rw [Finset.hypergraphInduce, Finset.mem_filter, mem_pull]
   tauto
 
+omit [Fintype V] [DecidableEq V] in
 private theorem subset_of_image_subset {f : V → W} {S e t : Finset V}
     (hf : Set.InjOn f (↑S : Set V)) (he : e ⊆ S) (ht : t ⊆ S)
     (h : e.image f ⊆ t.image f) : e ⊆ t := by

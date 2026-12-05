@@ -13,6 +13,7 @@ def value {c : V → I} (r : Choice c) (i : I) : V := (r i).1
 
 def selected {c : V → I} (r : Choice c) : Finset V := Finset.univ.image (value r)
 
+omit [Fintype V] [DecidableEq I] in
 theorem mem_selected {c : V → I} (r : Choice c) (x : V) :
     x ∈ selected r ↔ value r (c x) = x := by
   constructor
@@ -27,6 +28,7 @@ noncomputable def allowed (c : V → I) (S : Finset V) (i : I) : Finset (Fiber c
   classical
   exact Finset.univ.filter (fun x => ∀ v ∈ S, c v = i → x.1 = v)
 
+omit [Fintype I] in
 theorem mem_allowed (c : V → I) (S : Finset V) (i : I) (x : Fiber c i) :
     x ∈ allowed c S i ↔ ∀ v ∈ S, c v = i → x.1 = v := by
   classical
@@ -162,6 +164,7 @@ theorem badChoices_bound (c : V → I) (B : Finset (Finset V))
       Finset.sum_le_sum (fun S hS => card_containing_bound c S (hB S hS) m hmin)
     _ = _ := by simp
 
+omit [DecidableEq V] in
 theorem card_choice_pos (c : V → I) (hpos : ∀ i, 0 < Fintype.card (Fiber c i)) :
     0 < Fintype.card (Choice c) := by
   classical
@@ -199,6 +202,7 @@ abbrev Active (c : V → I) := ↥(Finset.univ.image c)
 def activeLabel (c : V → I) (v : V) : Active c :=
   ⟨c v, Finset.mem_image_of_mem c (Finset.mem_univ v)⟩
 
+omit [Fintype I] [DecidableEq V] in
 theorem active_fiber_pos (c : V → I) (i : Active c) :
     0 < Fintype.card (Fiber (activeLabel c) i) := by
   obtain ⟨v, _, hv⟩ := Finset.mem_image.mp i.property

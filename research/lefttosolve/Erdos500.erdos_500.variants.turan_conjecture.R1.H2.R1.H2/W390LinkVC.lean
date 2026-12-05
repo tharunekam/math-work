@@ -89,6 +89,7 @@ def HomSet (A : V → V → Bool) (S : Finset V) (bit : Bool) : Prop :=
 def HasHomSet (A : V → V → Bool) (S : Finset V) (k : ℕ) (bit : Bool) : Prop :=
   ∃ T ⊆ S, T.card = k ∧ HomSet A T bit
 
+omit [DecidableEq V] in
 private theorem singleton_hom (A : V → V → Bool) {S : Finset V} (hn : 0 < S.card)
     (bit : Bool) : HasHomSet A S 1 bit := by
   obtain ⟨v, hv⟩ := Finset.card_pos.mp hn
@@ -96,6 +97,7 @@ private theorem singleton_hom (A : V → V → Bool) {S : Finset V} (hn : 0 < S.
   intro x hx y hy hne
   exact (hne ((Finset.mem_singleton.mp hx).trans (Finset.mem_singleton.mp hy).symm)).elim
 
+omit [DecidableEq V] in
 private theorem hom_mono {A : V → V → Bool} {S T : Finset V} (h : T ⊆ S)
     {k : ℕ} {bit : Bool} (hT : HasHomSet A T k bit) : HasHomSet A S k bit := by
   obtain ⟨U, hU, hc, hmono⟩ := hT
@@ -110,13 +112,15 @@ private theorem extend_hom {A : V → V → Bool} (symm : ∀ x y, A x y = A y x
   refine ⟨insert v U, Finset.insert_subset hv (fun x hx => (Finset.mem_erase.mp (hT (hU hx))).2),
     (Finset.card_insert_of_notMem hnot).trans (by rw [hc]), ?_⟩
   intro x hx y hy hxy
-  rcases Finset.mem_insert.mp hx with rfl | hx
-  · rcases Finset.mem_insert.mp hy with rfl | hy
-    · exact (hxy rfl).elim
-    · exact hcol _ (hU hy)
-  · rcases Finset.mem_insert.mp hy with rfl | hy
-    · exact (symm x v).trans (hcol x (hU hx))
-    · exact hmono x hx y hy hxy
+  rcases Finset.mem_insert.mp hx with hxv | hxU
+  · subst x
+    rcases Finset.mem_insert.mp hy with hyv | hyU
+    · exact (hxy hyv.symm).elim
+    · exact hcol y (hU hyU)
+  · rcases Finset.mem_insert.mp hy with hyv | hyU
+    · subst y
+      exact (symm x v).trans (hcol x (hU hxU))
+    · exact hmono x hxU y hyU hxy
 
 /-- The Pascal recursion gives the usual binomial upper bound on two-color Ramsey numbers. -/
 theorem ramsey_binomial (A : V → V → Bool) (symm : ∀ x y, A x y = A y x) (r b : ℕ) :
@@ -268,7 +272,10 @@ theorem clean_avoidsSplit {e : V → V → V → Fin 2} (hc : CleanLaw e) (p : V
   have hlaw : W390SplitLink.LocallyClean f := fun i j k l _ _ _ => hc (t i) (t j) (t k) (t l)
   apply W390SplitLink.split_link_forbidden hlaw
   intro i j hi hij
-  fin_cases i <;> fin_cases j <;> first | (exfalso; omega) | assumption
+  fin_cases i <;> fin_cases j <;>
+    first
+    | exfalso; revert hi hij; decide
+    | dsimp [f, t, W390SplitLink.splitBit]; assumption
 
 theorem clean_unshattered [DecidableEq V] {e : V → V → V → Fin 2} (hc : CleanLaw e) (p : V)
     (symm : ∀ x y, link e p x y = link e p y x) {S : Finset V} (hs : 252 ≤ S.card) :

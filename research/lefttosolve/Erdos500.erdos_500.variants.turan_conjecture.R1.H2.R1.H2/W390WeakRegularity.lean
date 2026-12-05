@@ -35,7 +35,7 @@ theorem weak_regularity [Nonempty X] (F : X → ℝ) (hF : ∀ x, |F x| ≤ 1)
       ∃ G', Update tests ε G G' ∧ I G' ∧ energy F G' + ε ^ 2 * N ≤ energy F G := by
     intro G _ hbad
     change ¬ ∀ T ∈ tests, |correlation F G T| ≤ ε * N at hbad
-    push_neg at hbad
+    push Not at hbad
     obtain ⟨T, hmem, hlarge⟩ := hbad
     obtain ⟨s, hs, hdecr⟩ := step_of_correlation F G T hε.le hF (hT T hmem) hlarge.le
     exact ⟨_, ⟨T, hmem, s, hs, rfl⟩, fun x => clip_bounded _, hdecr⟩

@@ -131,8 +131,11 @@ theorem mean_orderedError_bound (c : V → I) (hpos : ∀ i, 0 < Fintype.card (F
   let R : ℝ := Fintype.card (Choice c)
   let L := originalTableError c signal table
   let C : ℝ := ((3 * ((Fintype.card V)^2 * M) : ℕ) : ℝ)
-  let sample := sampleDiscrepancy (distinctCells I) (populationWeight c) signal table
-  have hR : 0 < R := by exact_mod_cast card_choice_pos c hpos
+  let sample : Choice c → ℝ :=
+    sampleDiscrepancy (c := c) (distinctCells I) (populationWeight c) signal table
+  have hR : 0 < R := by
+    change 0 < (Fintype.card (Choice c) : ℝ)
+    exact_mod_cast card_choice_pos c hpos
   have expect : (∑ r : Choice c, sample r) / R = L :=
     (weighted_discrepancy_mean c hpos (distinctCells I)
       (fun _ h => (Finset.mem_filter.mp h).2) (populationWeight c) signal table).trans

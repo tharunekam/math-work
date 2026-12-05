@@ -1,0 +1,724 @@
+{
+  "commit": "5b74a5ac1a440a2a3654f889dba3a3a35725a235",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W390Removal.lean": {
+      "sha256": "c2f1bca5da75a6ccd213f12754192e1498fcb66f3cd8903e56e893abcd2e6a60",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Removal.olean",
+          "W390Removal.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390RemovalAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390.goodOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.editCost' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.goodOn_mono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.goodOn_univ_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.bad_sample_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.zero_bad_iff_good' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.editCost_comm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.editCost_self' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390Sampling.lean": {
+      "sha256": "74e19c01bcbe2ad5ed2fcf52327a0b949e9e20b26e37c076741d37e7074d3914",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Sampling.olean",
+          "W390Sampling.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390SamplingAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Sampling.card_samples_containing_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Sampling.card_badSamples_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Sampling.badSamples_sampling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390PullInjective.lean": {
+      "sha256": "0f1b713f76c7d5fffb126fb17dd2d2e9646f3f620d0b02e00c7d85dbb5c21766",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390PullInjective.olean",
+          "W390PullInjective.lean"
+        ],
+        "exit": 0,
+        "output": "W390PullInjective.lean:12:0: warning: automatically included section variable(s) unused in theorem `W390Clone.mem_pull`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390PullInjective.lean:16:0: warning: automatically included section variable(s) unused in theorem `W390Clone.pull_uniform`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390PullInjective.lean:26:8: warning: automatically included section variable(s) unused in theorem `_private.W390PullInjective.0.W390Clone.subset_of_image_subset`:\n  [Fintype V]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+      },
+      "passed": false,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390PullInjectiveAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Clone.pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Clone.mem_pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Clone.pull_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Clone.mem_induced_pull' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Clone.induced_card_of_injOn' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390Structure.lean": {
+      "sha256": "25ae72f2272f4056fd47231efb657dc3d16fdf32dbc8de523b075a93c634eb29",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390LocalStructure.lean"
+      ]
+    },
+    "W390Tester.lean": {
+      "sha256": "8687a2b45c8c0c3d5cb528b6595fa992192fa8c7dd6503bd7e89cc5ae8f8ecad",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Tester.olean",
+          "W390Tester.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390TesterAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390.failingSamples' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.failingSamples_eq_badSamples' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.OneSidedTestable' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.failingSamples_lt_of_few' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.removal_of_oneSidedTestable' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390Clone.lean": {
+      "sha256": "6a5e1ae90ac70b0147cfd59d625afbb5ca989016cfbe0c7f16ba4deb92c32b4f",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PullClean.lean"
+      ]
+    },
+    "W390Counting.lean": {
+      "sha256": "f4e268cd4a3bb8603d63d19a68bf51e4aeec38f3240fb176c2678e6d853e5c07",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Counting.olean",
+          "W390Counting.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390CountingAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Counting.Face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.cutBound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.fourCount' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.fourCount_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.one_face' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Counting.four_faces' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390CloneBridge.lean": {
+      "sha256": "77327903a591798f1152b33516ea220607db4419533d24a5e93eee2fdb6e4a05",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Clone.lean",
+        "W390CleanFacts.lean"
+      ]
+    },
+    "W390Iteration.lean": {
+      "sha256": "970672646c6fbfc793e32183f643eb05fa1c6af1ac667af3b906ae16542afd99",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Iteration.olean",
+          "W390Iteration.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390IterationAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Iteration.Chain' does not depend on any axioms\n'W390Iteration.Chain.reachable' does not depend on any axioms\n'W390Iteration.Chain.complexity_le_iterate' does not depend on any axioms\n'W390Iteration.exists_good_with_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Iteration.exists_good_of_energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390SparseRepair.lean": {
+      "sha256": "ecf5efcbc3ecc2c8febec8830a7e30895063774e28f364f8e39ea67540b3b96c",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390CloneBridge.lean"
+      ]
+    },
+    "W390Energy.lean": {
+      "sha256": "74968b2c653b930a0af2bfd08c2d501d4019eabea13d6967c400435dd6819835",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Energy.olean",
+          "W390Energy.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390EnergyAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Energy.energy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.correlation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.clip' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.clip_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.clip_loss_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.square_mass_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.energy_update' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Energy.step_of_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390WeakRegularity.lean": {
+      "sha256": "abf5d4cc6c31f01f4a55caccef459063334981ac5548e411cfa32a96a9f5b9e0",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390WeakRegularity.olean",
+          "W390WeakRegularity.lean"
+        ],
+        "exit": 0,
+        "output": "W390WeakRegularity.lean:38:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\n"
+      },
+      "passed": false,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390WeakRegularityAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390WeakRegularity.Update' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390WeakRegularity.weak_regularity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390Matching.lean": {
+      "sha256": "c6011b96ec281c7556c0496b890fcc69fb3359d25cb042892b9d2be040e8d54a",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Matching.olean",
+          "W390Matching.lean"
+        ],
+        "exit": 1,
+        "output": "W390Matching.lean:22:80: error: unsolved goals\nk : ℕ\ni : Fin k\nx : Vertex k\n⊢ (∃ a, (i, a) = x) ↔ x.1 = i\nW390Matching.lean:26:38: error: unsolved goals\nk : ℕ\ni : Fin k\nx : Vertex k\n⊢ (¬x = (i, 3) ∧ ∃ a, (i, a) = x) ↔ x.1 = i ∧ ¬x.2 = 3\nW390Matching.lean:39:30: error: Expected type must not contain free variables\n  (i, 0).2 ≠ 3\n\nHint: Use the `+revert` option to automatically clean up and revert free variables\n"
+      },
+      "passed": false
+    },
+    "W390MatchingOptimal.lean": {
+      "sha256": "dee22e22ca85e8b0ac7495d770ec88cc168fd4311d78eed81d5b2f7a9f952577",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Matching.lean"
+      ]
+    },
+    "W390SignTests.lean": {
+      "sha256": "921dd71a44ca36acdce2802a60f5009ce15e2c4afda22913119364d32b6cc489",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390SignTests.olean",
+          "W390SignTests.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390SignTestsAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390SignTests.signValued' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390SignTests.round_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390SignTests.trilinear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390SignTests.round_three' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390SignTests.bound_of_sign_tests' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390SplitLink.lean": {
+      "sha256": "5d94f0e9e1d0e37f141f1df6a127e530afe9168a447040f496845c3daebb8255",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390SplitLink.olean",
+          "W390SplitLink.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390SplitLinkAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390SplitLink.Faces' does not depend on any axioms\n'W390SplitLink.sumFour' does not depend on any axioms\n'W390SplitLink.Legal' does not depend on any axioms\n'W390SplitLink.LocallyClean' does not depend on any axioms\n'W390SplitLink.splitBit' depends on axioms: [propext]\n'W390SplitLink.HasSplitLink' depends on axioms: [propext]\n'W390SplitLink.split_link_forbidden' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    "W390SignPartition.lean": {
+      "sha256": "1c2c60875c3213cc4cd47bdf1aef019706ccb4462b0c2f2f4cde546fa9b09202",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390WeakRegularity.lean"
+      ]
+    },
+    "W390Representatives.lean": {
+      "sha256": "45cc16ff9e0521af92a06f146e6cc898d487c47a9bf060bd487847711942e46a",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Representatives.olean",
+          "W390Representatives.lean"
+        ],
+        "exit": 0,
+        "output": "W390Representatives.lean:16:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.mem_selected`:\n  [Fintype V]\n  [DecidableEq I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] [DecidableEq I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Representatives.lean:30:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.mem_allowed`:\n  [Fintype I]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Representatives.lean:165:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.card_choice_pos`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390Representatives.lean:202:0: warning: automatically included section variable(s) unused in theorem `W390Representatives.active_fiber_pos`:\n  [Fintype I]\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype I] [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+      },
+      "passed": false,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390RepresentativesAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Representatives.Fiber' does not depend on any axioms\n'W390Representatives.Choice' does not depend on any axioms\n'W390Representatives.value' does not depend on any axioms\n'W390Representatives.selected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.mem_selected' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.allowed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.mem_allowed' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.containing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.containing_iff_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.mem_containing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.card_containing' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.card_containing_mul_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.card_containing_of_collision' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.card_containing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.badChoices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.mem_badChoices' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.badChoices_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.card_choice_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.containing_probability' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.badChoices_probability_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.Active' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.activeLabel' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Representatives.active_fiber_pos' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390Packing.lean": {
+      "sha256": "55984cad7602ede155191d1c553dd6287a9ad5baae6882fe096a8c3cd56248f2",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390Packing.olean",
+          "W390Packing.lean"
+        ],
+        "exit": 1,
+        "output": "W390Packing.lean:39:63: warning: This simp argument is unused:\n  Fintype.card_fin\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [he, Fintype.card_piFinset_const, card_agreements]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nW390Packing.lean:74:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.\nIf you'd rather continue using `push_neg` in your project, you can implement it as follows:\n```\nopen Lean.Parser.Tactic in\nmacro \"push_neg\" cfg:optConfig loc:(location)? : tactic =>\n  `(tactic| push $cfg:optConfig Not $[$loc]?)\n```\nW390Packing.lean:164:4: error: Type mismatch: After simplification, term\n  Finset.card_image_of_injective Finset.univ hf\n has type\n  @Eq ℕ (Finset.image (fun i => trace f (rows i)) Finset.univ).card m\nbut is expected to have type\n  @Eq ℕ (Finset.image (trace f ∘ rows) Finset.univ).card m\n"
+      },
+      "passed": false
+    },
+    "W390LinkVC.lean": {
+      "sha256": "dc1d6e2035d51a8f0d56400f408734984a95346007b665c16faf6100d5fd2c16",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390LinkVC.olean",
+          "W390LinkVC.lean"
+        ],
+        "exit": 1,
+        "output": "W390LinkVC.lean:92:8: warning: automatically included section variable(s) unused in theorem `_private.W390LinkVC.0.W390LinkVC.singleton_hom`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390LinkVC.lean:99:8: warning: automatically included section variable(s) unused in theorem `_private.W390LinkVC.0.W390LinkVC.hom_mono`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nW390LinkVC.lean:118:20: error(lean.unknownIdentifier): Unknown identifier `v`\nW390LinkVC.lean:118:41: error: Application type mismatch: The argument\n  hx\nhas type\n  x ∈ insert y U\nbut is expected to have type\n  x ∈ U\nin the application\n  hU hx\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«2»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨2, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«3»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨3, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«4»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨4, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«5»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨5, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨5, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨5, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «0».«6»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨0, ⋯⟩\nhij : (fun i => i) ⟨0, ⋯⟩ < (fun i => i) ⟨6, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨6, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨6, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «1».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨1, ⋯⟩\nhij : (fun i => i) ⟨1, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨1, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «2».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨2, ⋯⟩\nhij : (fun i => i) ⟨2, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨2, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨2, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «2».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨2, ⋯⟩\nhij : (fun i => i) ⟨2, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨2, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨2, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «3».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨3, ⋯⟩\nhij : (fun i => i) ⟨3, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «3».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨3, ⋯⟩\nhij : (fun i => i) ⟨3, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «3».«2»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨3, ⋯⟩\nhij : (fun i => i) ⟨3, ⋯⟩ < (fun i => i) ⟨2, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨3, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «4».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨4, ⋯⟩\nhij : (fun i => i) ⟨4, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «4».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨4, ⋯⟩\nhij : (fun i => i) ⟨4, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «4».«2»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨4, ⋯⟩\nhij : (fun i => i) ⟨4, ⋯⟩ < (fun i => i) ⟨2, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «4».«3»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨4, ⋯⟩\nhij : (fun i => i) ⟨4, ⋯⟩ < (fun i => i) ⟨3, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨4, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «5».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨5, ⋯⟩\nhij : (fun i => i) ⟨5, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «5».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨5, ⋯⟩\nhij : (fun i => i) ⟨5, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «5».«2»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨5, ⋯⟩\nhij : (fun i => i) ⟨5, ⋯⟩ < (fun i => i) ⟨2, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «5».«3»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨5, ⋯⟩\nhij : (fun i => i) ⟨5, ⋯⟩ < (fun i => i) ⟨3, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «5».«4»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨5, ⋯⟩\nhij : (fun i => i) ⟨5, ⋯⟩ < (fun i => i) ⟨4, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨5, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«0»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨0, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«1»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨1, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«2»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨2, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨2, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«3»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨3, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨3, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«4»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨4, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨4, ⋯⟩)\nW390LinkVC.lean:271:61: error: Tactic `assumption` failed\n\ncase «6».«5»\nV : Type u_1\ne : V → V → V → Fin 2\nhc : CleanLaw e\np : V\nsymm : ∀ (x y : V), link e p x y = link e p y x\na b c d x y : V\nhab : link e p a b = true\nhac : link e p a c = true\nhad : link e p a d = true\nhbc : link e p b c = true\nhbd : link e p b d = true\nhcd : link e p c d = true\nhxy : link e p x y = false\nhxa : link e p x a = true\nhxb : link e p x b = true\nhxc : link e p x c = false\nhxd : link e p x d = false\nhya : link e p y a = false\nhyb : link e p y b = false\nhyc : link e p y c = true\nhyd : link e p y d = true\nbab : ↑(e p a b) = 1\nbac : ↑(e p a c) = 1\nbad : ↑(e p a d) = 1\nbax : ↑(e p a x) = 1\nbay : ↑(e p a y) = 0\nbbc : ↑(e p b c) = 1\nbbd : ↑(e p b d) = 1\nbbx : ↑(e p b x) = 1\nbby : ↑(e p b y) = 0\nbcd : ↑(e p c d) = 1\nbcx : ↑(e p c x) = 0\nbcy : ↑(e p c y) = 1\nbdx : ↑(e p d x) = 0\nbdy : ↑(e p d y) = 1\nbxy : ↑(e p x y) = 0\nt : Fin 7 → V := ![p, a, b, c, d, x, y]\nf : W390SplitLink.Faces := fun i j k => e (t i) (t j) (t k)\nhlaw : W390SplitLink.LocallyClean f\nhi : 0 < (fun i => i) ⟨6, ⋯⟩\nhij : (fun i => i) ⟨6, ⋯⟩ < (fun i => i) ⟨5, ⋯⟩\n⊢ ↑(f 0 ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨5, ⋯⟩)) =\n    W390SplitLink.splitBit ((fun i => i) ⟨6, ⋯⟩) ((fun i => i) ⟨5, ⋯⟩)\n"
+      },
+      "passed": false
+    },
+    "W390Landmark.lean": {
+      "sha256": "2ab7fa0a1b82583ff8b292a532fa2f892bf23cccc6b567de8538ecf284163255",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390LocalStructure.lean"
+      ]
+    },
+    "W390Selection.lean": {
+      "sha256": "0da507e7e7538b3b390b17cd73292555a9e6d8a8b3cf2aad140e6b8694afb27f",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Representatives.lean",
+        "W390CleanFacts.lean"
+      ]
+    },
+    "W390FaceLaw.lean": {
+      "sha256": "21aa206708f5165cce69f6d393560d305c93a61a2e905717caf76d1c260a128a",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390LinkVC.lean",
+        "W390PullClean.lean"
+      ]
+    },
+    "W390Blocks.lean": {
+      "sha256": "85726916b7589dcea8212b7e368ae935433f80fa26746c96636b54b293c5b7d3",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Representatives.lean"
+      ]
+    },
+    "W390PackingDensity.lean": {
+      "sha256": "65b600283e33a0908d9d207e144ddd3c2b285374bdac476a1e339389b8989402",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Packing.lean"
+      ]
+    },
+    "W390PackingParameters.lean": {
+      "sha256": "64f72670fcca6195e455c8db7b86bab3cbccd67f0185238d994f26ba7d5b7a19",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PackingDensity.lean"
+      ]
+    },
+    "W390PackingBridge.lean": {
+      "sha256": "d5c738b0abd91571b5793c670504e41339bba7feb9dfecd9de600f81b9598f3f",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PackingDensity.lean",
+        "W390FaceLaw.lean",
+        "W390CleanFacts.lean"
+      ]
+    },
+    "W390RepresentativeCost.lean": {
+      "sha256": "ec99994c1ef22f9c35cd23a099c713b5993a2c9067806b2d8b882406e19ad5de",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Representatives.lean"
+      ]
+    },
+    "W390LabelCounts.lean": {
+      "sha256": "810fbd297920103807484dd5b86fefcc2863fa67298b12e088955a652a657bc4",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390RepresentativeCost.lean"
+      ]
+    },
+    "W390TupleCover.lean": {
+      "sha256": "b98dfbcc8bb3f690cf3fd451703cd621bd876cd2f2f5cfa1751444604d592979",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PackingBridge.lean"
+      ]
+    },
+    "W390PivotCount.lean": {
+      "sha256": "d56f80f864b4826711ddda32e3eeaad838bc0d22f0268923d75d5deec219c7b4",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PackingParameters.lean",
+        "W390TupleCover.lean"
+      ]
+    },
+    "W390AnchorBlocks.lean": {
+      "sha256": "d269e41e5c5384ba4896b5ad531efda1cd0761cbf46cdd1ae34eccc48705ec5f",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Landmark.lean",
+        "W390PackingDensity.lean"
+      ]
+    },
+    "W390Quartets.lean": {
+      "sha256": "2905758639f611e44e16fc50fe46871bdc4356a43f22dbf32daa6ba312f0f020",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PivotCount.lean",
+        "W390Landmark.lean"
+      ]
+    },
+    "W390Approximation.lean": {
+      "sha256": "b160d2deeef6677a0bfa561b98bea49bdac2d83af74bda02affbdc219c3716c6",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Quartets.lean",
+        "W390AnchorBlocks.lean"
+      ]
+    },
+    "W390AggregateError.lean": {
+      "sha256": "c1d1dc73a36dd17c716a011c4bec4f843d00f4f1f1ea69b5aab404a2154d7a4c",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390LabelCounts.lean"
+      ]
+    },
+    "W390OrderedEdits.lean": {
+      "sha256": "409c4e1ca475055274c5731356680133fd53242bc245ee82ad1f8e49afe3e932",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390AggregateError.lean",
+        "W390PullInjective.lean"
+      ]
+    },
+    "W390CleanRepair.lean": {
+      "sha256": "a272adcaae7ae8fceb06764adef217b2d7fb7490acc97333e9858187d65a672e",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390OrderedEdits.lean",
+        "W390Selection.lean",
+        "W390PivotCount.lean"
+      ]
+    },
+    "W390ApproximateLinks.lean": {
+      "sha256": "39f8b285d6a2089e07eee214f720f0789a0fdba3d8cee91977fd2b676c8ff4a8",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PivotCount.lean"
+      ]
+    },
+    "W390LandmarkParameters.lean": {
+      "sha256": "e20c4fcd3a4eef4594eebf2a150fea675a98375cb597fd0797701ca1e5990076",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390ApproximateLinks.lean"
+      ]
+    },
+    "W390Bounded.lean": {
+      "sha256": "66c465d54ce578ad79d1017c4a67a545ccea75447892087f6d226468a7e40a0f",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Approximation.lean",
+        "W390LandmarkParameters.lean"
+      ]
+    },
+    "W390RefinedTable.lean": {
+      "sha256": "96cdca04f21b66a967ac51f817dd37ba0f920b2ba545b984525d57f947cba3ec",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Blocks.lean",
+        "W390OrderedEdits.lean",
+        "W390Approximation.lean"
+      ]
+    },
+    "W390RemovalProof.lean": {
+      "sha256": "b13c8886244e25490138f14f8c10a3dd06602c06858c39f68b4cce5fc8d58127",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390CleanRepair.lean",
+        "W390RefinedTable.lean"
+      ]
+    },
+    "W390Canonical.lean": {
+      "sha256": "317a89475d3f9b84fd64479e55d15bc1a6fd81017000bc3fdd2340ac6010edee",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390Bounded.lean",
+        "W390RemovalProof.lean"
+      ]
+    },
+    "W390PullClean.lean": {
+      "sha256": "83d310990d05ec1dae4c534e1eab20d5fd4aa1b622927517f226e123f508da08",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PullInjective.lean"
+      ]
+    },
+    "W390LocalStructure.lean": {
+      "sha256": "c3c978c5c7e32118bb04823a2c74fbad266ec9b96fdcee12082b0400c94fc2b5",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390LocalStructure.olean",
+          "W390LocalStructure.lean"
+        ],
+        "exit": 0,
+        "output": "W390LocalStructure.lean:16:8: warning: automatically included section variable(s) unused in theorem `_private.W390LocalStructure.0.W390Structure.count_if`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\n"
+      },
+      "passed": false,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390LocalStructureAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390Structure.Clean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Structure.minority_from_charges' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390Structure.flexible_extension_minority' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W390CleanFacts.lean": {
+      "sha256": "bead2b7f39967f953a7e0f53b3190cf495d808bc4feb2559ff0832406405651a",
+      "passed": false,
+      "skipped_dependencies": [
+        "W390PullClean.lean",
+        "W390LocalStructure.lean"
+      ]
+    },
+    "W390SingleFour.lean": {
+      "sha256": "d77ee49a0bf9fa2eecdabd7fc6fa2df320ef3056d428714e8d4c0a3931d942df",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/W390Objects/W390SingleFour.olean",
+          "W390SingleFour.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "passed": true,
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W390Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean \"$@\"",
+          "check",
+          "/home/runner/work/math-work/math-work/formal/W390Audits/W390SingleFourAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W390.singleFour' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W390.mem_singleFour' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  },
+  "passed": false
+}

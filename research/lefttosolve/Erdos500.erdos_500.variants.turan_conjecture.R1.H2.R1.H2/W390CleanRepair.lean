@@ -29,7 +29,9 @@ theorem repair_of_balanced_table {n : ℕ} (hn : 6 ≤ n) (η : ℝ) (hη : 0 < 
   let cost := fun r : Choice c => ((G \ W390Clone.pull (f r) G).card : ℝ) +
     ((W390Clone.pull (f r) G \ G).card : ℝ)
   have hpos : ∀ i, 0 < Fintype.card (Fiber c i) := fun i => hs.trans_le (hmin i)
-  have rpos : 0 < R := by exact_mod_cast card_choice_pos c hpos
+  have rpos : 0 < R := by
+    change 0 < (Fintype.card (Choice c) : ℝ)
+    exact_mod_cast card_choice_pos c hpos
   have spos : (0 : ℝ) < s := by exact_mod_cast hs
   have sspos := pow_pos spos 4
   have bprob : B / R ≤ ((W390.singleFour G).card : ℝ) / (s : ℝ)^4 := by
