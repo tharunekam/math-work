@@ -24,7 +24,10 @@ theorem first_on (f : Nat → Bool) (n : Nat) (h : f n=true) :
 theorem outside (x : Nat → Int → Bool) (u : correct x) (h : single x)
     (t : Nat) (i : Int) (hi : i < -(t:Int) ∨ (t:Int)<i) : x t i=false := by
   induction t generalizing i with
-  | zero => have ne : i≠0 := by omega; simp [h i,ne]
+  | zero =>
+    have ne : i≠0 := by omega
+    rw [h i]
+    simp [ne]
   | succ t ih =>
     rw [u,ih (i-1) (by omega),ih i (by omega),ih (i+1) (by omega)]
     rfl
@@ -78,7 +81,11 @@ theorem condrey_bound (x : Nat → Int → Bool) (u : correct x) (h : single x)
   obtain ⟨d,hd,front⟩ := first_on (fun j : Nat => x a (j:Int)) a (edges x u h a).2
   have hdpos : 0<d := by
     by_cases e : d=0
-    · subst d; have b := front.2; have w := zeros 0 (by omega); simp_all
+    · subst d
+      have b : x a 0=true := front.2
+      have w : x a 0=false := zeros 0 (by omega)
+      rw [b] at w
+      contradiction
     · omega
   let m := 2*((a+1)/2)+1
   have above : a<m := by dsimp [m]; omega
@@ -102,14 +109,23 @@ theorem single_seed_bound (x : Nat → Int → Bool) (u : correct x) (h : single
   simp only [Nat.add_zero] at z
   have ha : 2≤a := by
     by_cases a0 : a=0
-    · subst a; have b := h 0; simp_all
+    · subst a
+      have b : x 0 0=true := h 0
+      rw [b] at z
+      contradiction
     by_cases a1 : a=1
-    · subst a; have b := left_inner x u h 0; simp_all
+    · subst a
+      have b : x 1 0=true := left_inner x u h 0
+      rw [b] at z
+      contradiction
     · omega
   obtain ⟨d,hd,fs⟩ := first_on (fun j : Nat => x a (j:Int)) a (edges x u h a).2
   have hdpos : 0<d := by
     by_cases e : d=0
-    · subst d; have b := fs.2; simp_all
+    · subst d
+      have b : x a 0=true := fs.2
+      rw [b] at z
+      contradiction
     · omega
   let m := 2*(a/2)
   have me : m%2=0 := by dsimp [m]; omega
