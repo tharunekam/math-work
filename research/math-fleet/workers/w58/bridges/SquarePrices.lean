@@ -93,7 +93,7 @@ private theorem lower_half (n : ℕ) (a b : ℝ) (ha : 0 ≤ a) (j : ℕ) (hj : 
     exact_mod_cast (show n-j ≤ j by omega)
   unfold vertexCost
   rw [href, neg_sq]
-  exact add_le_add_right (mul_le_mul_of_nonneg_left hsmall ha) _
+  linarith only [mul_le_mul_of_nonneg_left hsmall ha]
 
 /-- An explicit regular graph realizes the best scalar degree cost, and
 minimizes the graph price among all square-free subgraphs of the cube. -/
