@@ -22,7 +22,7 @@ The cube case takes \(S=\{e_1,\ldots,e_n\}\). The terminal recursion may also us
 
 **Stability under order changes.** For any reference order \(\prec_0\) as in the theorem, count \(I_2\) unordered pairs at Hamming distance two with different relative order in a given order \(\prec\). Then \(\sum_v\omega(J_v^\prec)\le 2^{n-1}(n+1)/2+I_2\). Sort one order into the other by adjacent interchanges of inversions, each inverted pair interchanged once. At distance two exactly one of the two affected local graphs gains the coordinate-pair edge while the other loses it, so the sum increases by at most one. At other distances no local graph changes.
 
-This supplies an exact finite result for a class of orders in the acyclic square-free cube problem and a separate order-only inequality. The unqualified bound for arbitrary orders is only computationally established through five coordinate labels.
+This supplies an exact finite result for a class of orders in the acyclic square-free cube problem and a separate order-only inequality. The unqualified bound for arbitrary orders holds through five coordinate labels. A six-cube order and actual acyclic square-free graph with 113 edges violate its unqualified six-dimensional prediction of 112. See the accompanying acyclic_q6_insertion.md certificate.
 
 ## Exact nonnegative directional support
 
