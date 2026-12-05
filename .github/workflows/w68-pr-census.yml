@@ -1,0 +1,31 @@
+name: W68 read-only exact proof path census
+on:
+  push:
+    branches:
+      - research/math-fleet/w68
+    paths:
+      - research/math-fleet/workers/w68/preflight.py
+      - .github/workflows/w68-pr-census.yml
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w68
+      - name: Read proof paths on GitHub
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w68/preflight.py
+      - name: Preserve census receipt and observations
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w68-path-census-${{ github.run_id }}-${{ github.run_attempt }}
+          path: census-receipt/
+          if-no-files-found: error
