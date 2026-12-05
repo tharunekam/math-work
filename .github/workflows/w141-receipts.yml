@@ -1,0 +1,78 @@
+name: Read the W141 stock checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w141]
+    paths: ['.github/workflows/w141-receipts.yml']
+permissions:
+  actions: read
+jobs:
+  receipt:
+    name: Read ${{ matrix.route }} receipt
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - route: full
+            run: 47507185208
+            artifact: w141-official-5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0
+            proof: 1fb2d4c25816ba930b8c18f28120760ce2bbdff78ef043983c131126646c542e
+          - route: quotient
+            run: 47507185245
+            artifact: w141-quotient-5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0
+            proof: 0b1b361c55ca4bc4de44f09f3362ab6581a7a0dce03481b73adf43a67ae626eb
+    steps:
+      - name: Validate the immutable artifact and report Lean diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STOCK_RUN: ${{ matrix.run }}
+          ARTIFACT_NAME: ${{ matrix.artifact }}
+          SOURCE_SHA256: ${{ matrix.proof }}
+        run: |
+          python3 - <<'PYTHON'
+          import hashlib, io, json, os, subprocess, time, zipfile
+          repo = os.environ['GITHUB_REPOSITORY']
+          run = os.environ['STOCK_RUN']
+          expect = os.environ['ARTIFACT_NAME']
+          expect_source = os.environ['SOURCE_SHA256']
+          def api(path):
+              return subprocess.check_output(['gh', 'api', f'repos/{repo}/actions/{path}'])
+          for attempt in range(40):
+              hits = [a for a in json.loads(api(f'runs/{run}/artifacts'))['artifacts'] if a['name'] == expect]
+              if hits: break
+              time.sleep(18)
+          if len(hits) != 1: raise ValueError('expected one completed stock artifact')
+          artifact = hits[0]
+          archive = api(f"artifacts/{artifact['id']}/zip")
+          actual = 'sha256:' + hashlib.sha256(archive).hexdigest()
+          if actual != artifact['digest']: raise ValueError('archive digest mismatch')
+          target = 'proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean'
+          with zipfile.ZipFile(io.BytesIO(archive)) as z:
+              def read(name): return z.read(name).decode()
+              if read('proof.sha256').split() != [expect_source, 'canonical/' + target]:
+                  raise ValueError('unexpected proof')
+              if read('revisions.txt').splitlines() != [
+                  '91fb9c2dc8174c34f345dc48e8310df4a6f527dc',
+                  '9097e2f90e66d2f6244209cb1c07f7120d17ec53',
+                  '0df444a360eaa60ab8c11dca51a86af692955474',
+                  '5213b367e7e7f4b5be87cea084ed4a7bdaebe3f0']:
+                  raise ValueError('unexpected pinned input')
+              command = 'bash /repo/tools/check.sh ' + target + ' /out/verdict.json'
+              if read('command.txt').strip() != command: raise ValueError('unexpected command')
+              record = {'artifact_id': artifact['id'], 'archive_digest': actual, 'proof': expect_source,
+                        'lean_version': read('lean-version.txt').strip(), 'command': command,
+                        'exit': int(read('checker.exit')), 'stdout': read('checker.log'),
+                        'verdict': json.loads(read('verdict.json'))}
+              print('W141_OFFICIAL_RECORD ' + json.dumps(record, ensure_ascii=False))
+              if 'lean-diagnostics.jsonl' in z.namelist():
+                  print('W141_ELABORATION_EXIT ' + read('lean-diagnostics.exit').strip())
+                  print('W141_ELABORATION_STDERR ' + read('lean-diagnostics.stderr')[:10000])
+                  for line in read('lean-diagnostics.jsonl').splitlines():
+                      try: entry = json.loads(line)
+                      except json.JSONDecodeError:
+                          print('W141_RAW_LINE ' + line[:1000])
+                          continue
+                      if entry.get('severity') == 'error':
+                          print('W141_ELABORATION_ERROR ' + json.dumps(entry, ensure_ascii=False))
+          PYTHON
