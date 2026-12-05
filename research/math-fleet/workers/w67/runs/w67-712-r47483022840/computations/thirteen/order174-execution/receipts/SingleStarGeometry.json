@@ -1,0 +1,60 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "TwelveStarTable": {
+      "source_blob": "457e642f266d1fb64a9d50c14006aad718a61452",
+      "source_sha256": "085038eeb53cf65d14964aabc7f8395ae504b99bd0c63a823352297a0f668f94",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/TwelveStarTable.olean",
+        "FleetHelpers/TwelveStarTable.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 3.787,
+      "user_cpu_s": 0.876035,
+      "system_cpu_s": 0.218855,
+      "peak_rss_kib": 810548,
+      "olean_sha256": "383789bb483bea9d4020c47261e25a348441eb928310193f5c2b91197c08b196"
+    },
+    "TwelveDegreeBitmap": {
+      "source_blob": "fb264c142bc93767b15e2e957043111d513a25f4",
+      "source_sha256": "1b996586eea0adce0d5773947fb0c61550012f0904dc1dcf541d356a332a7e75",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/TwelveDegreeBitmap.olean",
+        "FleetHelpers/TwelveDegreeBitmap.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.391,
+      "user_cpu_s": 0.530202,
+      "system_cpu_s": 0.130336,
+      "peak_rss_kib": 788912,
+      "olean_sha256": "301873fc9fab830c9bef91f0970af529e69097a4c929461026d2787802ba1a5b"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-TwelveDegreeBitmap.lean"
+    ],
+    "source": "import FleetHelpers.TwelveStarTable\nimport FleetHelpers.TwelveDegreeBitmap\n#print axioms FleetHelpers.DegreeStarTable.Twelve.table_eq\n#print axioms FleetHelpers.DegreeStarTable.Twelve.cuts_eq\n#print axioms FleetHelpers.DegreeBitmap.Twelve.pack_eq\n#print axioms FleetHelpers.DegreeBitmap.Twelve.minimumCuts_eq\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.DegreeStarTable.Twelve.table_eq' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.DegreeStarTable.Twelve.cuts_eq' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.DegreeBitmap.Twelve.pack_eq' depends on axioms: [propext]\n'FleetHelpers.DegreeBitmap.Twelve.minimumCuts_eq' depends on axioms: [propext, Quot.sound]\n"
+  }
+}

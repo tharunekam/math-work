@@ -1,0 +1,39 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "SparseNormalized": {
+      "source_blob": "32ba9253219c22f888c023e98b5b3e3bd27f2f70",
+      "source_sha256": "8d6535779cea140913884db2e658031c8038f11a2f8266c0405044270abf4936",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/SparseNormalized.olean",
+        "FleetHelpers/SparseNormalized.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.142,
+      "user_cpu_s": 0.487901,
+      "system_cpu_s": 0.185326,
+      "peak_rss_kib": 784472,
+      "olean_sha256": "b34b66185959d49b48f4a1973e4bb25612616ee5ba9131dc1e8adf095db03e36"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-SparseNormalized.lean"
+    ],
+    "source": "import FleetHelpers.SparseNormalized\n#print axioms FleetHelpers.SparseNormalized.normalize_eq\n#print axioms FleetHelpers.SparseNormalized.table_eq\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.SparseNormalized.normalize_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.SparseNormalized.table_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
