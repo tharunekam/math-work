@@ -16,7 +16,7 @@ concurrency:
 jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-22.04
     steps:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -71,7 +71,7 @@ jobs:
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
           failed=0
-          for module in finite/PlanarGram incidence/IntrinsicGramAnchors incidence/RationalOddSquareClass incidence/GramDeterminantParity incidence/RamifiedChord incidence/RamifiedGramResidue incidence/RamifiedPinnedGeometry; do
+          for module in finite/PlanarGram incidence/IntrinsicGramAnchors incidence/RationalOddSquareClass incidence/GramDeterminantParity incidence/RamifiedChord incidence/RamifiedGramResidue incidence/RamifiedPinnedGeometry lines/CollinearRare incidence/RamifiedPinnedCounting; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
