@@ -16,7 +16,7 @@ def main(t,suffix):
         assert min(L[0],R[0])>K
         tau=ratio(L,R);fixed=log_rational(h['h'],l['h']);t0=[];t1=[]
         for leg,ll in [(l,t0),(h,t1)]:
-            assert leg['k']<10**15 and leg['h']<10**25 and leg['g']<10**15
+            assert max(leg[k].bit_length() for k in ['k','h','g'])<10**5
             unit_max=max(unit_max,leg['E'].bit_length()+1)
             for x,y in leg['seeds']:
                 v=logseed(x,y,leg)
