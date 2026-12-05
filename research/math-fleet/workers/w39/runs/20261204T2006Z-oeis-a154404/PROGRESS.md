@@ -275,3 +275,6 @@ Reserve the complete interval 50,000,000,000,001 through 50,004,294,967,296 incl
 
 
 Exact rational weighting of Fibonacci index classes modulo 840 rules out any whole-progression obstruction using ≤17 odd primes on odd targets or ≤25 on even targets. A new period-by-period bound handles every unenumerated prime. Separately, all five Lean modules for the universal, sharp double-decomposition bound passed cleanly, with 18 declaration audits.
+
+
+For every fixed odd-target progression with at most 17 distinct odd prime factors and each even-target progression with at most 25, a positive fraction of each sufficiently high dyadic interval has at least c_M log log X distinct odd prime witnesses. The weighted certificate supplies a fixed index with at most two hits. The support constructions give logarithmically many favorable Catalan indices by index height. Fixed-modulus prime distribution and Lee's second moment then count actual registered representations.
