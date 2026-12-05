@@ -405,100 +405,190 @@ end W40Rules
 
 
 namespace W93Rup
-
 abbrev Clause := List Nat
+def Satisfied (p : Nat → Prop) (clause : Clause) : Prop := ∃ l ∈ clause, p l
+end W93Rup
 
-def Satisfied (p : Nat → Prop) (clause : Clause) : Prop :=
-  ∃ l ∈ clause, p l
+namespace WUnitOpp
 
-def Compatible (p : Nat → Prop) (mask : Nat) : Prop :=
-  ∀ l, mask.testBit l = true → ¬ p l
+def flip (l : Nat) := if l % 2 = 0 then l + 1 else l - 1
+def opposite (w : Nat) := if w % 3 = 1 then w <<< 1 else w >>> 1
 
-def mark (mask l : Nat) : Nat := mask ||| 2 ^ l
+theorem singleton : ∀ w : Nat, w ≠ 0 → w &&& (w-1) = 0 → ∃ n : Nat, w=2^n := by
+  intro w
+  induction w using Nat.strongRecOn with
+  | ind w ih =>
+    intro nz eq
+    have div := congrArg (fun n : Nat => n/2) eq
+    change (w &&& (w-1))/2=0 at div
+    rw [Nat.and_div_two] at div
+    by_cases even : w%2=0
+    · have h : (w-1)/2=w/2-1 := by omega
+      rw [h] at div
+      obtain ⟨n,hn⟩ := ih (w/2) (by omega) (by omega) div
+      exact ⟨n+1,by rw [Nat.pow_succ,←hn]; omega⟩
+    · have h : (w-1)/2=w/2 := by omega
+      rw [h,Nat.and_self] at div
+      exact ⟨0, by simp; omega⟩
 
-theorem compatible_mark {p : Nat → Prop} {mask l : Nat}
-    (hm : Compatible p mask) (hl : ¬ p l) : Compatible p (mark mask l) := by
+theorem modThree (n : Nat) : (2^n)%3 = (if n%2=0 then 1 else 2) := by
+  induction n with
+  | zero => decide
+  | succ n ih =>
+    rw [Nat.pow_succ, Nat.mul_mod, ih]
+    split <;> split <;> simp_all <;> omega
+
+theorem opposite_power (n : Nat) : opposite (1 <<< n) = 1 <<< flip n := by
+  simp only [Nat.one_shiftLeft, opposite, modThree, flip]
+  cases n with
+  | zero => decide
+  | succ n =>
+    by_cases h : (n+1)%2=0
+    · simp [h,Nat.shiftLeft_eq,Nat.pow_succ]
+    · simp [h,Nat.pow_succ, Nat.shiftRight_eq_div_pow]
+
+end WUnitOpp
+
+namespace WFastRup
+
+def clauseMask : List Nat → Nat
+  | [] => 0
+  | l :: ls => (1 <<< l) ||| clauseMask ls
+
+theorem mem_clauseMask (xs : List Nat) (l : Nat) :
+    (clauseMask xs).testBit l = true ↔ l ∈ xs := by
+  induction xs with
+  | nil => simp [clauseMask]
+  | cons v vs ih =>
+    simp only [clauseMask, Nat.testBit_or, Bool.or_eq_true, Nat.one_shiftLeft, Nat.testBit_two_pow, decide_eq_true_eq, ih, List.mem_cons]
+    exact or_congr eq_comm Iff.rfl
+
+def Compatible (p : Nat → Prop) (mask : Nat) := ∀ l, mask.testBit l = true → ¬ p l
+def Satisfied (p : Nat → Prop) (word : Nat) := ∃ l, word.testBit l = true ∧ p l
+def AllGood (p : Nat → Prop) (words : List Nat) := ∀ w ∈ words, Satisfied p w
+
+theorem mark_ok {p : Nat → Prop} {m l : Nat} (hm : Compatible p m) (hl : ¬ p l) :
+    Compatible p (m ||| (1 <<< l)) := by
   intro j hj
-  by_cases h : l = j
-  · subst j
-    exact hl
+  by_cases e : l = j
+  · subst j; exact hl
   · apply hm j
-    simpa [mark, Nat.testBit_two_pow, h] using hj
+    simpa [Nat.one_shiftLeft, Nat.testBit_two_pow, e] using hj
 
-theorem compatible_seed {p : Nat → Prop} (xs : Clause) (mask : Nat)
-    (hm : Compatible p mask) (hn : ∀ l ∈ xs, ¬ p l) :
-    Compatible p (xs.foldl mark mask) := by
-  induction xs generalizing mask with
-  | nil => exact hm
-  | cons x xs ih =>
-    exact ih (mark mask x) (compatible_mark hm (hn x (by simp)))
-      (fun l hl => hn l (by simp [hl]))
+def freeBits (c m : Nat) := c ^^^ (c &&& m)
 
-def run (db : Nat → Clause) (opp : Nat → Nat) (bound : Nat) (mask : Nat) :
-    List Nat → Bool
-  | [] => false
-  | j :: js =>
-    if j < bound then
-      match (db j).filter (fun l => !(mask.testBit l)) with
-      | [] => true
-      | [v] => run db opp bound (mark mask (opp v)) js
-      | _ => false
-    else false
+theorem live {p : Nat → Prop} {m c l : Nat} (hm : Compatible p m)
+    (hl : c.testBit l = true) (hp : p l) : (freeBits c m).testBit l = true := by
+  have hf : m.testBit l = false := by
+    cases ht : m.testBit l with
+    | false => rfl
+    | true => exact False.elim (hm l ht hp)
+  simp [freeBits, hl, hf]
 
-theorem run_conflict {p : Nat → Prop} {db : Nat → Clause} {opp : Nat → Nat}
-    (hop : ∀ l, p l → ¬ p (opp l)) {bound : Nat}
-    (earlier : ∀ j, j < bound → Satisfied p (db j)) (hints : List Nat) (mask : Nat)
-    (hm : Compatible p mask) (ok : run db opp bound mask hints = true) : False := by
-  induction hints generalizing mask with
-  | nil => simp [run] at ok
-  | cons j js ih =>
-    by_cases hj : j < bound
-    · obtain ⟨l, hl, hp⟩ := earlier j hj
-      have hfree : l ∈ (db j).filter (fun t => !(mask.testBit t)) := by
-        apply List.mem_filter.mpr
-        refine ⟨hl, ?_⟩
-        cases hb : mask.testBit l with
-        | false => rfl
-        | true => exact False.elim (hm l hb hp)
-      cases hs : (db j).filter (fun t => !(mask.testBit t)) with
-      | nil => simp [hs] at hfree
-      | cons x xs =>
-        cases xs with
-        | nil =>
-          have he : l = x := by simpa [hs] using hfree
-          subst l
-          apply ih (mark mask (opp x)) (compatible_mark hm (hop x hp))
-          simpa only [run, if_pos hj, hs] using ok
-        | cons y ys => simp [run, hj, hs] at ok
-    · simp [run, hj] at ok
+inductive Step where
+  | hit
+  | next (mask : Nat) (todo : List Nat)
 
-theorem consequence {p : Nat → Prop} {db : Nat → Clause} {opp : Nat → Nat}
-    (hop : ∀ l, p l → ¬ p (opp l)) {bound : Nat}
-    (earlier : ∀ j, j < bound → Satisfied p (db j)) (claim hints : Clause)
-    (ok : run db opp bound (claim.foldl mark 0) hints = true) : Satisfied p claim := by
-  apply Classical.byContradiction
-  intro hn
-  have none : ∀ l ∈ claim, ¬ p l := fun l hl hp => hn ⟨l, hl, hp⟩
-  have zero : Compatible p 0 := by intro l h; simp at h
-  exact run_conflict hop earlier hints _ (compatible_seed claim 0 zero none) ok
+def Step.valid (p : Nat → Prop) : Step → Prop
+  | .hit => False
+  | .next m xs => Compatible p m ∧ AllGood p xs
 
-/-- An increasing row number makes an externally supplied proof trace acyclic. -/
-theorem replay {p : Nat → Prop} {db hints : Nat → Clause} {opp : Nat → Nat}
-    (hop : ∀ l, p l → ¬ p (opp l)) {base last : Nat}
-    (inputs : ∀ i, i < base → Satisfied p (db i))
-    (checks : ∀ i, base ≤ i → i ≤ last →
-      run db opp i ((db i).foldl mark 0) (hints i) = true) :
-    ∀ i, i ≤ last → Satisfied p (db i) := by
+def pass (opp : Nat → Nat) (m : Nat) (later : List Nat) : List Nat → Step
+  | [] => .next m later
+  | c :: cs =>
+    let remaining := freeBits c m
+    if remaining = 0 then .hit else
+    if remaining &&& (remaining-1) = 0 then pass opp (m ||| WUnitOpp.opposite remaining) later cs
+    else pass opp m (c :: later) cs
+
+theorem pass_sound {p : Nat → Prop} {opp : Nat → Nat} (hop : ∀ l, p l → ¬ p (WUnitOpp.flip l))
+    (cs : List Nat) (m : Nat) (later : List Nat) (hm : Compatible p m)
+    (good : AllGood p cs) (old : AllGood p later) :
+    (pass opp m later cs).valid p := by
+  induction cs generalizing m later with
+  | nil => exact ⟨hm,old⟩
+  | cons c cs ih =>
+    have hcs : AllGood p cs := fun w hw => good w (List.mem_cons_of_mem c hw)
+    obtain ⟨l,hl,hp⟩ := good c (List.mem_cons_self ..)
+    have seen := live hm hl hp
+    dsimp only [pass]
+    split
+    · rename_i e; rw [e] at seen; simp at seen
+    · rename_i nz
+      split
+      · rename_i one
+        obtain ⟨n,power⟩ := WUnitOpp.singleton _ nz one
+        have atLit := seen
+        rw [power,Nat.testBit_two_pow] at atLit
+        have eqn : n=l := of_decide_eq_true atLit
+        have shape : WUnitOpp.opposite (freeBits c m) = 1 <<< WUnitOpp.flip l := by
+          rw [power,← Nat.one_shiftLeft, WUnitOpp.opposite_power,eqn]
+        rw [shape]
+        exact ih _ _ (mark_ok hm (hop _ hp)) hcs old
+      · apply ih _ _ hm hcs
+        intro w hw
+        rcases List.mem_cons.mp hw with rfl | hw
+        · exact ⟨l,hl,hp⟩
+        · exact old _ hw
+
+def loop (opp : Nat → Nat) : Nat → Nat → List Nat → Bool
+  | 0, _, _ => false
+  | n+1, m, cs =>
+    match pass opp m [] cs with
+    | .hit => true
+    | .next m' later => if m = m' then false else loop opp n m' later
+
+theorem loop_conflict {p : Nat → Prop} {opp : Nat → Nat} (hop : ∀ l, p l → ¬ p (WUnitOpp.flip l))
+    (fuel m : Nat) (cs : List Nat) (hm : Compatible p m) (good : AllGood p cs)
+    (checked : loop opp fuel m cs = true) : False := by
+  induction fuel generalizing m cs with
+  | zero => simp [loop] at checked
+  | succ n ih =>
+    have next := pass_sound (opp := opp) hop cs m [] hm good (by simp [AllGood])
+    cases hv : pass opp m [] cs with
+    | hit => rw [hv] at next; exact next
+    | next m' cs' =>
+      rw [hv] at next
+      rcases next with ⟨hm', hg'⟩
+      by_cases e : m = m'
+      · simp only [loop, hv, if_pos e, Bool.false_eq_true] at checked
+      · apply ih m' cs' hm' hg'
+        simpa only [loop,hv,if_neg e] using checked
+
+theorem consequence {p : Nat → Prop} {opp : Nat → Nat} (hop : ∀ l, p l → ¬ p (WUnitOpp.flip l))
+    (fuel : Nat) (claim : List Nat) (words : List Nat) (good : AllGood p words)
+    (checked : loop opp fuel (clauseMask claim) words = true) : ∃ l ∈ claim, p l := by
+  apply Classical.byContradiction; intro h
+  apply loop_conflict hop fuel (clauseMask claim) words _ good checked
+  intro l hl hp
+  exact h ⟨l,(mem_clauseMask claim l).mp hl,hp⟩
+
+def rowCheck (db candidates : Nat → List Nat) (opp : Nat → Nat) (i : Nat) : Bool :=
+  let js := candidates i
+  loop opp 179 (clauseMask (db i)) (js.map fun j => clauseMask (db j))
+
+theorem replay {p : Nat → Prop} {db candidates : Nat → List Nat} {opp : Nat → Nat}
+    (hop : ∀ l, p l → ¬ p (WUnitOpp.flip l)) (earlier : ∀ i j, j ∈ candidates i → j < i)
+    (base last : Nat) (inputs : ∀ i, i < base → ∃ l ∈ db i, p l)
+    (checks : ∀ i, base ≤ i → i ≤ last → rowCheck db candidates opp i = true) :
+    ∀ i, i ≤ last → ∃ l ∈ db i, p l := by
   intro i
   induction i using Nat.strongRecOn with
   | ind i ih =>
     intro hi
     by_cases hb : i < base
     · exact inputs i hb
-    · exact consequence hop (fun j hj => ih j hj (Nat.le_trans (Nat.le_of_lt hj) hi))
-        (db i) (hints i) (checks i (Nat.le_of_not_lt hb) hi)
+    · have h := checks i (Nat.le_of_not_lt hb) hi
+      apply consequence hop _ _ _ _ h
+      intro w hw
+      obtain ⟨j, hj, rfl⟩ := List.mem_map.mp hw
+      have lt := earlier i j hj
+      obtain ⟨l,hl,hp⟩ := ih j lt (Nat.le_trans (Nat.le_of_lt lt) hi)
+      exact ⟨l, (mem_clauseMask _ _).mpr hl, hp⟩
 
-end W93Rup
+end WFastRup
+
+
 
 
 
@@ -624,7 +714,8 @@ def reasonGroup (i : Nat) : Nat := (groupIndexRead (i/16) >>> (11*(i%16))) % 204
 def setEntries (k : Nat) : Nat → Nat → Nat → Nat → List Nat
   | 0, _, _, _ => []
   | n+1, j, hi, lo =>
-    let pos := Nat.log2 (hi ^^^ (hi-1))
+    let lowbit := hi ^^^ (hi &&& (hi-1))
+    let pos := (0x71729f737ca02974cd7d8da1ae2aaa75d4ce417e578e93a287af192b79ab5476bbd534cfbe42007f1258258fd89469a3c38820b0371a982c6f7acbacd2558577b9bc10d6c1356dd0b7bfb54345004f80471360590026a79051d96695826a4ca449c407891521c7b162383c1b5b990a2d00709e7b28cc8cada9d340569286187853ba33bddb1124d768c21f36976ecad184b80fc06cb6b4444e465f00a65065814b480614c6613b5a09009d278ba83f91175232da23671e96c9830e6bb34d5ea5644a05c53a089c8a3e1631221dc80db25d6304399b3d301c0c5c039a2f0b022e010000 >>> (8 * (lowbit % 227))) % 256
     (((pos-j) <<< k) + (lo % (2^k))) ::
       setEntries k n (j+1) (hi &&& (hi-1)) (lo >>> k)
 def reasonSet (w : Nat) : List Nat :=
@@ -646,34 +737,11 @@ def setExpand : Nat → Nat → List Nat → List Nat
 def db (i : Nat) : List Nat := (litTokens 16 (litRead i)).foldr (litExpand 7) []
 def opp (l : Nat) : Nat := if l % 2 = 0 then l + 1 else l - 1
 
-/-- Reconstruct a unit-propagation order for the strict RUP checker.
-If a clause has several unmarked literals, defer it to the next pass.
-The original sound checker subsequently replays every selected reason. -/
-def reasonPass (mask : Nat) (used : List Nat) (later : List (Nat × List Nat)) :
-    List (Nat × List Nat) → Nat × List Nat × List (Nat × List Nat) × Bool
-  | [] => (mask, used, later, false)
-  | (j,c) :: js =>
-    match c.filter (fun l => !(mask.testBit l)) with
-    | [] => (mask, j::used, [], true)
-    | [l] =>
-      if mask.testBit (opp l) then reasonPass mask used later js else
-        reasonPass (W93Rup.mark mask (opp l)) (j::used) later js
-    | _ => reasonPass mask used ((j,c)::later) js
-
-def reasonOrder : Nat → Nat → List Nat → List (Nat × List Nat) → List Nat
-  | 0, _, used, _ => used.reverse
-  | n+1, mask, used, rows =>
-    let (next, out, later, done) := reasonPass mask used [] rows
-    if done || next == mask then out.reverse else
-      reasonOrder n next out later
-
-def hints (i : Nat) : List Nat :=
+def candidates (i : Nat) : List Nat :=
   let words := reasonSet (reasonRead (reasonGroup (i - 4611)))
-  let ids := (words.foldr (setExpand 4) []).filter (fun j => j < i)
-  reasonOrder (ids.length+1) ((db i).foldl W93Rup.mark 0) []
-    (ids.map (fun j => (j, db j)))
+  (words.foldr (setExpand 4) []).filter (fun j => j < i)
 
-def rowOK (i : Nat) : Bool := W93Rup.run db opp i ((db i).foldl W93Rup.mark 0) (hints i)
+def rowOK (i : Nat) : Bool := WFastRup.rowCheck db candidates opp i
 def rangeOK (start len : Nat) := (List.range len).all fun t => rowOK (start + t)
 def Slice (start stop : Nat) := ∀ i, start ≤ i → i < stop → rowOK i = true
 theorem sliceOfCheck {start n : Nat} (h : rangeOK start n = true) : Slice start (start+n) := by
@@ -686,343 +754,683 @@ theorem joinSlices {a b c : Nat} (p : Slice a b) (q : Slice b c) : Slice a c := 
   intro i ha hc; by_cases hb : i < b
   · exact p i ha hb
   · exact q i (Nat.le_of_not_lt hb) hc
-theorem splitCheck {start n : Nat}
-    (h0 : rangeOK start n = true)
-    (h1 : rangeOK (start+n) n = true)
-    (h2 : rangeOK ((start+n)+n) n = true)
-    (h3 : rangeOK (((start+n)+n)+n) n = true)
-    (h4 : rangeOK ((((start+n)+n)+n)+n) n = true)
-    (h5 : rangeOK (((((start+n)+n)+n)+n)+n) n = true)
-    (h6 : rangeOK ((((((start+n)+n)+n)+n)+n)+n) n = true)
-    (h7 : rangeOK (((((((start+n)+n)+n)+n)+n)+n)+n) n = true) : Slice start ((((((((start+n)+n)+n)+n)+n)+n)+n)+n) :=
-  (joinSlices (joinSlices (joinSlices (sliceOfCheck h0) (sliceOfCheck h1)) (joinSlices (sliceOfCheck h2) (sliceOfCheck h3))) (joinSlices (joinSlices (sliceOfCheck h4) (sliceOfCheck h5)) (joinSlices (sliceOfCheck h6) (sliceOfCheck h7))))
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice4611 : PLift (Slice 4611 4691) := by
-  refine ⟨splitCheck (start := 4611) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice4691 : PLift (Slice 4691 4771) := by
-  refine ⟨splitCheck (start := 4691) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice4771 : PLift (Slice 4771 4851) := by
-  refine ⟨splitCheck (start := 4771) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice4851 : PLift (Slice 4851 4931) := by
-  refine ⟨splitCheck (start := 4851) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice4931 : PLift (Slice 4931 5011) := by
-  refine ⟨splitCheck (start := 4931) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5011 : PLift (Slice 5011 5091) := by
-  refine ⟨splitCheck (start := 5011) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5091 : PLift (Slice 5091 5171) := by
-  refine ⟨splitCheck (start := 5091) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5171 : PLift (Slice 5171 5251) := by
-  refine ⟨splitCheck (start := 5171) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5251 : PLift (Slice 5251 5331) := by
-  refine ⟨splitCheck (start := 5251) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5331 : PLift (Slice 5331 5411) := by
-  refine ⟨splitCheck (start := 5331) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5411 : PLift (Slice 5411 5491) := by
-  refine ⟨splitCheck (start := 5411) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5491 : PLift (Slice 5491 5571) := by
-  refine ⟨splitCheck (start := 5491) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5571 : PLift (Slice 5571 5651) := by
-  refine ⟨splitCheck (start := 5571) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5651 : PLift (Slice 5651 5731) := by
-  refine ⟨splitCheck (start := 5651) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5731 : PLift (Slice 5731 5811) := by
-  refine ⟨splitCheck (start := 5731) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5811 : PLift (Slice 5811 5891) := by
-  refine ⟨splitCheck (start := 5811) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5891 : PLift (Slice 5891 5971) := by
-  refine ⟨splitCheck (start := 5891) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice5971 : PLift (Slice 5971 6051) := by
-  refine ⟨splitCheck (start := 5971) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6051 : PLift (Slice 6051 6131) := by
-  refine ⟨splitCheck (start := 6051) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6131 : PLift (Slice 6131 6211) := by
-  refine ⟨splitCheck (start := 6131) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6211 : PLift (Slice 6211 6291) := by
-  refine ⟨splitCheck (start := 6211) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6291 : PLift (Slice 6291 6371) := by
-  refine ⟨splitCheck (start := 6291) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6371 : PLift (Slice 6371 6451) := by
-  refine ⟨splitCheck (start := 6371) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6451 : PLift (Slice 6451 6531) := by
-  refine ⟨splitCheck (start := 6451) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6531 : PLift (Slice 6531 6611) := by
-  refine ⟨splitCheck (start := 6531) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6611 : PLift (Slice 6611 6691) := by
-  refine ⟨splitCheck (start := 6611) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6691 : PLift (Slice 6691 6771) := by
-  refine ⟨splitCheck (start := 6691) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6771 : PLift (Slice 6771 6851) := by
-  refine ⟨splitCheck (start := 6771) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6851 : PLift (Slice 6851 6931) := by
-  refine ⟨splitCheck (start := 6851) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice6931 : PLift (Slice 6931 7011) := by
-  refine ⟨splitCheck (start := 6931) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7011 : PLift (Slice 7011 7091) := by
-  refine ⟨splitCheck (start := 7011) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7091 : PLift (Slice 7091 7171) := by
-  refine ⟨splitCheck (start := 7091) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7171 : PLift (Slice 7171 7251) := by
-  refine ⟨splitCheck (start := 7171) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7251 : PLift (Slice 7251 7331) := by
-  refine ⟨splitCheck (start := 7251) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7331 : PLift (Slice 7331 7411) := by
-  refine ⟨splitCheck (start := 7331) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7411 : PLift (Slice 7411 7491) := by
-  refine ⟨splitCheck (start := 7411) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7491 : PLift (Slice 7491 7571) := by
-  refine ⟨splitCheck (start := 7491) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7571 : PLift (Slice 7571 7651) := by
-  refine ⟨splitCheck (start := 7571) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7651 : PLift (Slice 7651 7731) := by
-  refine ⟨splitCheck (start := 7651) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7731 : PLift (Slice 7731 7811) := by
-  refine ⟨splitCheck (start := 7731) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7811 : PLift (Slice 7811 7891) := by
-  refine ⟨splitCheck (start := 7811) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7891 : PLift (Slice 7891 7971) := by
-  refine ⟨splitCheck (start := 7891) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice7971 : PLift (Slice 7971 8051) := by
-  refine ⟨splitCheck (start := 7971) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8051 : PLift (Slice 8051 8131) := by
-  refine ⟨splitCheck (start := 8051) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8131 : PLift (Slice 8131 8211) := by
-  refine ⟨splitCheck (start := 8131) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8211 : PLift (Slice 8211 8291) := by
-  refine ⟨splitCheck (start := 8211) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8291 : PLift (Slice 8291 8371) := by
-  refine ⟨splitCheck (start := 8291) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8371 : PLift (Slice 8371 8451) := by
-  refine ⟨splitCheck (start := 8371) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8451 : PLift (Slice 8451 8531) := by
-  refine ⟨splitCheck (start := 8451) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8531 : PLift (Slice 8531 8611) := by
-  refine ⟨splitCheck (start := 8531) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8611 : PLift (Slice 8611 8691) := by
-  refine ⟨splitCheck (start := 8611) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8691 : PLift (Slice 8691 8771) := by
-  refine ⟨splitCheck (start := 8691) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8771 : PLift (Slice 8771 8851) := by
-  refine ⟨splitCheck (start := 8771) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8851 : PLift (Slice 8851 8931) := by
-  refine ⟨splitCheck (start := 8851) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice8931 : PLift (Slice 8931 9011) := by
-  refine ⟨splitCheck (start := 8931) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9011 : PLift (Slice 9011 9091) := by
-  refine ⟨splitCheck (start := 9011) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9091 : PLift (Slice 9091 9171) := by
-  refine ⟨splitCheck (start := 9091) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9171 : PLift (Slice 9171 9251) := by
-  refine ⟨splitCheck (start := 9171) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9251 : PLift (Slice 9251 9331) := by
-  refine ⟨splitCheck (start := 9251) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9331 : PLift (Slice 9331 9411) := by
-  refine ⟨splitCheck (start := 9331) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9411 : PLift (Slice 9411 9491) := by
-  refine ⟨splitCheck (start := 9411) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9491 : PLift (Slice 9491 9571) := by
-  refine ⟨splitCheck (start := 9491) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9571 : PLift (Slice 9571 9651) := by
-  refine ⟨splitCheck (start := 9571) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9651 : PLift (Slice 9651 9731) := by
-  refine ⟨splitCheck (start := 9651) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9731 : PLift (Slice 9731 9811) := by
-  refine ⟨splitCheck (start := 9731) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9811 : PLift (Slice 9811 9891) := by
-  refine ⟨splitCheck (start := 9811) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9891 : PLift (Slice 9891 9971) := by
-  refine ⟨splitCheck (start := 9891) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice9971 : PLift (Slice 9971 10051) := by
-  refine ⟨splitCheck (start := 9971) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10051 : PLift (Slice 10051 10131) := by
-  refine ⟨splitCheck (start := 10051) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10131 : PLift (Slice 10131 10211) := by
-  refine ⟨splitCheck (start := 10131) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10211 : PLift (Slice 10211 10291) := by
-  refine ⟨splitCheck (start := 10211) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10291 : PLift (Slice 10291 10371) := by
-  refine ⟨splitCheck (start := 10291) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10371 : PLift (Slice 10371 10451) := by
-  refine ⟨splitCheck (start := 10371) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10451 : PLift (Slice 10451 10531) := by
-  refine ⟨splitCheck (start := 10451) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10531 : PLift (Slice 10531 10611) := by
-  refine ⟨splitCheck (start := 10531) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10611 : PLift (Slice 10611 10691) := by
-  refine ⟨splitCheck (start := 10611) (n := 10) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-def slice10691 : PLift (Slice 10691 10731) := by
-  refine ⟨splitCheck (start := 10691) (n := 5) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_⟩ <;> decide +kernel
+def boundary (n j : Nat) := j*n/16
+
+theorem boundary_zero (n : Nat) : boundary n 0 = 0 := by simp [boundary]
+theorem boundary_end (n : Nat) : boundary n 16 = n := by simp [boundary,Nat.mul_comm 16 n]
+
+theorem checkedPiece (a n j : Nat)
+    (c : rangeOK (a+boundary n j) (boundary n (j+1)-boundary n j) = true) :
+    Slice (a+boundary n j) (a+boundary n (j+1)) := by
+  have mono : boundary n j ≤ boundary n (j+1) :=
+    Nat.div_le_div_right (Nat.mul_le_mul_right n (Nat.le_succ j))
+  have e : (a+boundary n j)+(boundary n (j+1)-boundary n j)=a+boundary n (j+1) := by omega
+  simpa only [e] using sliceOfCheck c
+
+def certifySub (a n : Nat)
+    (c0 : rangeOK (a+boundary n 0) (boundary n 1-boundary n 0) = true := by decide +kernel)
+    (c1 : rangeOK (a+boundary n 1) (boundary n 2-boundary n 1) = true := by decide +kernel)
+    (c2 : rangeOK (a+boundary n 2) (boundary n 3-boundary n 2) = true := by decide +kernel)
+    (c3 : rangeOK (a+boundary n 3) (boundary n 4-boundary n 3) = true := by decide +kernel)
+    (c4 : rangeOK (a+boundary n 4) (boundary n 5-boundary n 4) = true := by decide +kernel)
+    (c5 : rangeOK (a+boundary n 5) (boundary n 6-boundary n 5) = true := by decide +kernel)
+    (c6 : rangeOK (a+boundary n 6) (boundary n 7-boundary n 6) = true := by decide +kernel)
+    (c7 : rangeOK (a+boundary n 7) (boundary n 8-boundary n 7) = true := by decide +kernel)
+    (c8 : rangeOK (a+boundary n 8) (boundary n 9-boundary n 8) = true := by decide +kernel)
+    (c9 : rangeOK (a+boundary n 9) (boundary n 10-boundary n 9) = true := by decide +kernel)
+    (c10 : rangeOK (a+boundary n 10) (boundary n 11-boundary n 10) = true := by decide +kernel)
+    (c11 : rangeOK (a+boundary n 11) (boundary n 12-boundary n 11) = true := by decide +kernel)
+    (c12 : rangeOK (a+boundary n 12) (boundary n 13-boundary n 12) = true := by decide +kernel)
+    (c13 : rangeOK (a+boundary n 13) (boundary n 14-boundary n 13) = true := by decide +kernel)
+    (c14 : rangeOK (a+boundary n 14) (boundary n 15-boundary n 14) = true := by decide +kernel)
+    (c15 : rangeOK (a+boundary n 15) (boundary n 16-boundary n 15) = true := by decide +kernel)
+    : PLift (Slice a (a+n)) := by
+  refine ⟨?_⟩
+  simpa only [show 15+1=16 from rfl,boundary_zero,boundary_end,Nat.add_zero] using (joinSlices (joinSlices (joinSlices (joinSlices (checkedPiece a n 0 c0) (checkedPiece a n 1 c1)) (joinSlices (checkedPiece a n 2 c2) (checkedPiece a n 3 c3))) (joinSlices (joinSlices (checkedPiece a n 4 c4) (checkedPiece a n 5 c5)) (joinSlices (checkedPiece a n 6 c6) (checkedPiece a n 7 c7)))) (joinSlices (joinSlices (joinSlices (checkedPiece a n 8 c8) (checkedPiece a n 9 c9)) (joinSlices (checkedPiece a n 10 c10) (checkedPiece a n 11 c11))) (joinSlices (joinSlices (checkedPiece a n 12 c12) (checkedPiece a n 13 c13)) (joinSlices (checkedPiece a n 14 c14) (checkedPiece a n 15 c15)))))
+
+def merge {a b c : Nat} (l : PLift (Slice a b)) (r : PLift (Slice b c)) : PLift (Slice a c) :=
+  ⟨joinSlices l.down r.down⟩
+
+def b0 := certifySub 4611 45
+def b1 := certifySub 4656 45
+def b2 := certifySub 4701 45
+def b3 := certifySub 4746 45
+def b4 := certifySub 4791 45
+def b5 := certifySub 4836 45
+def b6 := certifySub 4881 45
+def b7 := certifySub 4926 45
+def b8 := certifySub 4971 45
+def b9 := certifySub 5016 45
+def b10 := certifySub 5061 45
+def b11 := certifySub 5106 45
+def b12 := certifySub 5151 45
+def b13 := certifySub 5196 45
+def b14 := certifySub 5241 45
+def b15 := certifySub 5286 33
+def b16 := certifySub 5319 11
+def b17 := certifySub 5330 27
+def b18 := certifySub 5357 16
+def b19 := certifySub 5373 15
+def b20 := certifySub 5388 11
+def b21 := certifySub 5399 11
+def b22 := certifySub 5410 11
+def b23 := certifySub 5421 10
+def b24 := certifySub 5431 11
+def b25 := certifySub 5442 9
+def b26 := certifySub 5451 11
+def b27 := certifySub 5462 9
+def b28 := certifySub 5471 11
+def b29 := certifySub 5482 12
+def b30 := certifySub 5494 7
+def b31 := certifySub 5501 7
+def b32 := certifySub 5508 15
+def b33 := certifySub 5523 8
+def b34 := certifySub 5531 9
+def b35 := certifySub 5540 8
+def b36 := certifySub 5548 7
+def b37 := certifySub 5555 12
+def b38 := certifySub 5567 11
+def b39 := certifySub 5578 7
+def b40 := certifySub 5585 11
+def b41 := certifySub 5596 12
+def b42 := certifySub 5608 11
+def b43 := certifySub 5619 6
+def b44 := certifySub 5625 12
+def b45 := certifySub 5637 7
+def b46 := certifySub 5644 10
+def b47 := certifySub 5654 14
+def b48 := certifySub 5668 10
+def b49 := certifySub 5678 7
+def b50 := certifySub 5685 12
+def b51 := certifySub 5697 10
+def b52 := certifySub 5707 6
+def b53 := certifySub 5713 8
+def b54 := certifySub 5721 8
+def b55 := certifySub 5729 7
+def b56 := certifySub 5736 5
+def b57 := certifySub 5741 12
+def b58 := certifySub 5753 7
+def b59 := certifySub 5760 8
+def b60 := certifySub 5768 7
+def b61 := certifySub 5775 6
+def b62 := certifySub 5781 8
+def b63 := certifySub 5789 5
+def b64 := certifySub 5794 12
+def b65 := certifySub 5806 13
+def b66 := certifySub 5819 11
+def b67 := certifySub 5830 8
+def b68 := certifySub 5838 10
+def b69 := certifySub 5848 8
+def b70 := certifySub 5856 7
+def b71 := certifySub 5863 9
+def b72 := certifySub 5872 6
+def b73 := certifySub 5878 10
+def b74 := certifySub 5888 9
+def b75 := certifySub 5897 8
+def b76 := certifySub 5905 7
+def b77 := certifySub 5912 3
+def b78 := certifySub 5915 6
+def b79 := certifySub 5921 7
+def b80 := certifySub 5928 4
+def b81 := certifySub 5932 6
+def b82 := certifySub 5938 12
+def b83 := certifySub 5950 9
+def b84 := certifySub 5959 10
+def b85 := certifySub 5969 7
+def b86 := certifySub 5976 12
+def b87 := certifySub 5988 10
+def b88 := certifySub 5998 10
+def b89 := certifySub 6008 5
+def b90 := certifySub 6013 7
+def b91 := certifySub 6020 10
+def b92 := certifySub 6030 9
+def b93 := certifySub 6039 13
+def b94 := certifySub 6052 6
+def b95 := certifySub 6058 6
+def b96 := certifySub 6064 12
+def b97 := certifySub 6076 6
+def b98 := certifySub 6082 9
+def b99 := certifySub 6091 8
+def b100 := certifySub 6099 8
+def b101 := certifySub 6107 10
+def b102 := certifySub 6117 9
+def b103 := certifySub 6126 9
+def b104 := certifySub 6135 7
+def b105 := certifySub 6142 7
+def b106 := certifySub 6149 7
+def b107 := certifySub 6156 11
+def b108 := certifySub 6167 7
+def b109 := certifySub 6174 9
+def b110 := certifySub 6183 13
+def b111 := certifySub 6196 7
+def b112 := certifySub 6203 19
+def b113 := certifySub 6222 7
+def b114 := certifySub 6229 8
+def b115 := certifySub 6237 6
+def b116 := certifySub 6243 6
+def b117 := certifySub 6249 8
+def b118 := certifySub 6257 12
+def b119 := certifySub 6269 8
+def b120 := certifySub 6277 9
+def b121 := certifySub 6286 12
+def b122 := certifySub 6298 14
+def b123 := certifySub 6312 11
+def b124 := certifySub 6323 6
+def b125 := certifySub 6329 9
+def b126 := certifySub 6338 8
+def b127 := certifySub 6346 7
+def b128 := certifySub 6353 9
+def b129 := certifySub 6362 9
+def b130 := certifySub 6371 5
+def b131 := certifySub 6376 5
+def b132 := certifySub 6381 7
+def b133 := certifySub 6388 4
+def b134 := certifySub 6392 2
+def b135 := certifySub 6394 7
+def b136 := certifySub 6401 9
+def b137 := certifySub 6410 4
+def b138 := certifySub 6414 6
+def b139 := certifySub 6420 8
+def b140 := certifySub 6428 8
+def b141 := certifySub 6436 9
+def b142 := certifySub 6445 9
+def b143 := certifySub 6454 7
+def b144 := certifySub 6461 8
+def b145 := certifySub 6469 7
+def b146 := certifySub 6476 6
+def b147 := certifySub 6482 13
+def b148 := certifySub 6495 9
+def b149 := certifySub 6504 8
+def b150 := certifySub 6512 10
+def b151 := certifySub 6522 10
+def b152 := certifySub 6532 9
+def b153 := certifySub 6541 8
+def b154 := certifySub 6549 6
+def b155 := certifySub 6555 9
+def b156 := certifySub 6564 6
+def b157 := certifySub 6570 4
+def b158 := certifySub 6574 9
+def b159 := certifySub 6583 7
+def b160 := certifySub 6590 11
+def b161 := certifySub 6601 12
+def b162 := certifySub 6613 7
+def b163 := certifySub 6620 12
+def b164 := certifySub 6632 10
+def b165 := certifySub 6642 8
+def b166 := certifySub 6650 6
+def b167 := certifySub 6656 7
+def b168 := certifySub 6663 9
+def b169 := certifySub 6672 9
+def b170 := certifySub 6681 10
+def b171 := certifySub 6691 10
+def b172 := certifySub 6701 8
+def b173 := certifySub 6709 15
+def b174 := certifySub 6724 12
+def b175 := certifySub 6736 7
+def b176 := certifySub 6743 9
+def b177 := certifySub 6752 13
+def b178 := certifySub 6765 7
+def b179 := certifySub 6772 9
+def b180 := certifySub 6781 8
+def b181 := certifySub 6789 7
+def b182 := certifySub 6796 10
+def b183 := certifySub 6806 11
+def b184 := certifySub 6817 9
+def b185 := certifySub 6826 9
+def b186 := certifySub 6835 10
+def b187 := certifySub 6845 9
+def b188 := certifySub 6854 14
+def b189 := certifySub 6868 8
+def b190 := certifySub 6876 6
+def b191 := certifySub 6882 7
+def b192 := certifySub 6889 10
+def b193 := certifySub 6899 10
+def b194 := certifySub 6909 13
+def b195 := certifySub 6922 8
+def b196 := certifySub 6930 11
+def b197 := certifySub 6941 9
+def b198 := certifySub 6950 12
+def b199 := certifySub 6962 6
+def b200 := certifySub 6968 10
+def b201 := certifySub 6978 13
+def b202 := certifySub 6991 10
+def b203 := certifySub 7001 6
+def b204 := certifySub 7007 5
+def b205 := certifySub 7012 8
+def b206 := certifySub 7020 9
+def b207 := certifySub 7029 9
+def b208 := certifySub 7038 7
+def b209 := certifySub 7045 10
+def b210 := certifySub 7055 6
+def b211 := certifySub 7061 5
+def b212 := certifySub 7066 6
+def b213 := certifySub 7072 8
+def b214 := certifySub 7080 8
+def b215 := certifySub 7088 7
+def b216 := certifySub 7095 7
+def b217 := certifySub 7102 9
+def b218 := certifySub 7111 6
+def b219 := certifySub 7117 5
+def b220 := certifySub 7122 7
+def b221 := certifySub 7129 8
+def b222 := certifySub 7137 7
+def b223 := certifySub 7144 10
+def b224 := certifySub 7154 9
+def b225 := certifySub 7163 4
+def b226 := certifySub 7167 7
+def b227 := certifySub 7174 8
+def b228 := certifySub 7182 9
+def b229 := certifySub 7191 11
+def b230 := certifySub 7202 10
+def b231 := certifySub 7212 10
+def b232 := certifySub 7222 11
+def b233 := certifySub 7233 8
+def b234 := certifySub 7241 6
+def b235 := certifySub 7247 7
+def b236 := certifySub 7254 3
+def b237 := certifySub 7257 2
+def b238 := certifySub 7259 1
+def b239 := certifySub 7260 3
+def b240 := certifySub 7263 11
+def b241 := certifySub 7274 7
+def b242 := certifySub 7281 10
+def b243 := certifySub 7291 8
+def b244 := certifySub 7299 7
+def b245 := certifySub 7306 8
+def b246 := certifySub 7314 10
+def b247 := certifySub 7324 7
+def b248 := certifySub 7331 5
+def b249 := certifySub 7336 5
+def b250 := certifySub 7341 6
+def b251 := certifySub 7347 7
+def b252 := certifySub 7354 6
+def b253 := certifySub 7360 10
+def b254 := certifySub 7370 9
+def b255 := certifySub 7379 9
+def b256 := certifySub 7388 10
+def b257 := certifySub 7398 7
+def b258 := certifySub 7405 9
+def b259 := certifySub 7414 13
+def b260 := certifySub 7427 8
+def b261 := certifySub 7435 5
+def b262 := certifySub 7440 11
+def b263 := certifySub 7451 7
+def b264 := certifySub 7458 7
+def b265 := certifySub 7465 9
+def b266 := certifySub 7474 9
+def b267 := certifySub 7483 8
+def b268 := certifySub 7491 11
+def b269 := certifySub 7502 9
+def b270 := certifySub 7511 8
+def b271 := certifySub 7519 6
+def b272 := certifySub 7525 11
+def b273 := certifySub 7536 6
+def b274 := certifySub 7542 6
+def b275 := certifySub 7548 11
+def b276 := certifySub 7559 7
+def b277 := certifySub 7566 5
+def b278 := certifySub 7571 7
+def b279 := certifySub 7578 6
+def b280 := certifySub 7584 9
+def b281 := certifySub 7593 8
+def b282 := certifySub 7601 7
+def b283 := certifySub 7608 7
+def b284 := certifySub 7615 13
+def b285 := certifySub 7628 14
+def b286 := certifySub 7642 9
+def b287 := certifySub 7651 12
+def b288 := certifySub 7663 10
+def b289 := certifySub 7673 10
+def b290 := certifySub 7683 6
+def b291 := certifySub 7689 12
+def b292 := certifySub 7701 12
+def b293 := certifySub 7713 6
+def b294 := certifySub 7719 7
+def b295 := certifySub 7726 7
+def b296 := certifySub 7733 7
+def b297 := certifySub 7740 8
+def b298 := certifySub 7748 10
+def b299 := certifySub 7758 9
+def b300 := certifySub 7767 7
+def b301 := certifySub 7774 8
+def b302 := certifySub 7782 8
+def b303 := certifySub 7790 10
+def b304 := certifySub 7800 8
+def b305 := certifySub 7808 7
+def b306 := certifySub 7815 9
+def b307 := certifySub 7824 8
+def b308 := certifySub 7832 10
+def b309 := certifySub 7842 11
+def b310 := certifySub 7853 8
+def b311 := certifySub 7861 9
+def b312 := certifySub 7870 12
+def b313 := certifySub 7882 6
+def b314 := certifySub 7888 7
+def b315 := certifySub 7895 10
+def b316 := certifySub 7905 13
+def b317 := certifySub 7918 12
+def b318 := certifySub 7930 14
+def b319 := certifySub 7944 12
+def b320 := certifySub 7956 16
+def b321 := certifySub 7972 11
+def b322 := certifySub 7983 9
+def b323 := certifySub 7992 8
+def b324 := certifySub 8000 7
+def b325 := certifySub 8007 7
+def b326 := certifySub 8014 9
+def b327 := certifySub 8023 8
+def b328 := certifySub 8031 7
+def b329 := certifySub 8038 5
+def b330 := certifySub 8043 17
+def b331 := certifySub 8060 13
+def b332 := certifySub 8073 11
+def b333 := certifySub 8084 7
+def b334 := certifySub 8091 10
+def b335 := certifySub 8101 10
+def b336 := certifySub 8111 8
+def b337 := certifySub 8119 9
+def b338 := certifySub 8128 13
+def b339 := certifySub 8141 8
+def b340 := certifySub 8149 10
+def b341 := certifySub 8159 13
+def b342 := certifySub 8172 11
+def b343 := certifySub 8183 10
+def b344 := certifySub 8193 12
+def b345 := certifySub 8205 14
+def b346 := certifySub 8219 9
+def b347 := certifySub 8228 11
+def b348 := certifySub 8239 9
+def b349 := certifySub 8248 10
+def b350 := certifySub 8258 10
+def b351 := certifySub 8268 8
+def b352 := certifySub 8276 11
+def b353 := certifySub 8287 9
+def b354 := certifySub 8296 10
+def b355 := certifySub 8306 9
+def b356 := certifySub 8315 9
+def b357 := certifySub 8324 9
+def b358 := certifySub 8333 6
+def b359 := certifySub 8339 6
+def b360 := certifySub 8345 11
+def b361 := certifySub 8356 6
+def b362 := certifySub 8362 10
+def b363 := certifySub 8372 2
+def b364 := certifySub 8374 3
+def b365 := certifySub 8377 11
+def b366 := certifySub 8388 9
+def b367 := certifySub 8397 5
+def b368 := certifySub 8402 4
+def b369 := certifySub 8406 7
+def b370 := certifySub 8413 12
+def b371 := certifySub 8425 10
+def b372 := certifySub 8435 12
+def b373 := certifySub 8447 11
+def b374 := certifySub 8458 11
+def b375 := certifySub 8469 5
+def b376 := certifySub 8474 10
+def b377 := certifySub 8484 9
+def b378 := certifySub 8493 10
+def b379 := certifySub 8503 9
+def b380 := certifySub 8512 7
+def b381 := certifySub 8519 9
+def b382 := certifySub 8528 9
+def b383 := certifySub 8537 14
+def b384 := certifySub 8551 10
+def b385 := certifySub 8561 9
+def b386 := certifySub 8570 13
+def b387 := certifySub 8583 8
+def b388 := certifySub 8591 9
+def b389 := certifySub 8600 8
+def b390 := certifySub 8608 8
+def b391 := certifySub 8616 12
+def b392 := certifySub 8628 6
+def b393 := certifySub 8634 6
+def b394 := certifySub 8640 8
+def b395 := certifySub 8648 6
+def b396 := certifySub 8654 12
+def b397 := certifySub 8666 13
+def b398 := certifySub 8679 10
+def b399 := certifySub 8689 10
+def b400 := certifySub 8699 10
+def b401 := certifySub 8709 9
+def b402 := certifySub 8718 7
+def b403 := certifySub 8725 5
+def b404 := certifySub 8730 9
+def b405 := certifySub 8739 9
+def b406 := certifySub 8748 12
+def b407 := certifySub 8760 9
+def b408 := certifySub 8769 3
+def b409 := certifySub 8772 4
+def b410 := certifySub 8776 8
+def b411 := certifySub 8784 13
+def b412 := certifySub 8797 14
+def b413 := certifySub 8811 11
+def b414 := certifySub 8822 8
+def b415 := certifySub 8830 10
+def b416 := certifySub 8840 10
+def b417 := certifySub 8850 9
+def b418 := certifySub 8859 8
+def b419 := certifySub 8867 3
+def b420 := certifySub 8870 4
+def b421 := certifySub 8874 4
+def b422 := certifySub 8878 8
+def b423 := certifySub 8886 11
+def b424 := certifySub 8897 14
+def b425 := certifySub 8911 17
+def b426 := certifySub 8928 10
+def b427 := certifySub 8938 7
+def b428 := certifySub 8945 3
+def b429 := certifySub 8948 6
+def b430 := certifySub 8954 8
+def b431 := certifySub 8962 11
+def b432 := certifySub 8973 8
+def b433 := certifySub 8981 10
+def b434 := certifySub 8991 7
+def b435 := certifySub 8998 12
+def b436 := certifySub 9010 8
+def b437 := certifySub 9018 8
+def b438 := certifySub 9026 13
+def b439 := certifySub 9039 8
+def b440 := certifySub 9047 10
+def b441 := certifySub 9057 12
+def b442 := certifySub 9069 12
+def b443 := certifySub 9081 7
+def b444 := certifySub 9088 12
+def b445 := certifySub 9100 6
+def b446 := certifySub 9106 8
+def b447 := certifySub 9114 8
+def b448 := certifySub 9122 9
+def b449 := certifySub 9131 8
+def b450 := certifySub 9139 8
+def b451 := certifySub 9147 8
+def b452 := certifySub 9155 13
+def b453 := certifySub 9168 9
+def b454 := certifySub 9177 8
+def b455 := certifySub 9185 9
+def b456 := certifySub 9194 5
+def b457 := certifySub 9199 7
+def b458 := certifySub 9206 11
+def b459 := certifySub 9217 4
+def b460 := certifySub 9221 13
+def b461 := certifySub 9234 8
+def b462 := certifySub 9242 8
+def b463 := certifySub 9250 10
+def b464 := certifySub 9260 9
+def b465 := certifySub 9269 10
+def b466 := certifySub 9279 7
+def b467 := certifySub 9286 10
+def b468 := certifySub 9296 10
+def b469 := certifySub 9306 6
+def b470 := certifySub 9312 7
+def b471 := certifySub 9319 7
+def b472 := certifySub 9326 4
+def b473 := certifySub 9330 5
+def b474 := certifySub 9335 5
+def b475 := certifySub 9340 9
+def b476 := certifySub 9349 14
+def b477 := certifySub 9363 12
+def b478 := certifySub 9375 5
+def b479 := certifySub 9380 10
+def b480 := certifySub 9390 5
+def b481 := certifySub 9395 8
+def b482 := certifySub 9403 16
+def b483 := certifySub 9419 10
+def b484 := certifySub 9429 8
+def b485 := certifySub 9437 13
+def b486 := certifySub 9450 11
+def b487 := certifySub 9461 12
+def b488 := certifySub 9473 13
+def b489 := certifySub 9486 10
+def b490 := certifySub 9496 8
+def b491 := certifySub 9504 7
+def b492 := certifySub 9511 10
+def b493 := certifySub 9521 8
+def b494 := certifySub 9529 14
+def b495 := certifySub 9543 11
+def b496 := certifySub 9554 7
+def b497 := certifySub 9561 15
+def b498 := certifySub 9576 5
+def b499 := certifySub 9581 14
+def b500 := certifySub 9595 11
+def b501 := certifySub 9606 11
+def b502 := certifySub 9617 11
+def b503 := certifySub 9628 12
+def b504 := certifySub 9640 10
+def b505 := certifySub 9650 9
+def b506 := certifySub 9659 7
+def b507 := certifySub 9666 8
+def b508 := certifySub 9674 12
+def b509 := certifySub 9686 13
+def b510 := certifySub 9699 10
+def b511 := certifySub 9709 12
+def b512 := certifySub 9721 8
+def b513 := certifySub 9729 10
+def b514 := certifySub 9739 6
+def b515 := certifySub 9745 10
+def b516 := certifySub 9755 9
+def b517 := certifySub 9764 9
+def b518 := certifySub 9773 9
+def b519 := certifySub 9782 7
+def b520 := certifySub 9789 8
+def b521 := certifySub 9797 10
+def b522 := certifySub 9807 12
+def b523 := certifySub 9819 11
+def b524 := certifySub 9830 12
+def b525 := certifySub 9842 8
+def b526 := certifySub 9850 13
+def b527 := certifySub 9863 10
+def b528 := certifySub 9873 8
+def b529 := certifySub 9881 8
+def b530 := certifySub 9889 5
+def b531 := certifySub 9894 11
+def b532 := certifySub 9905 12
+def b533 := certifySub 9917 9
+def b534 := certifySub 9926 12
+def b535 := certifySub 9938 8
+def b536 := certifySub 9946 8
+def b537 := certifySub 9954 8
+def b538 := certifySub 9962 11
+def b539 := certifySub 9973 7
+def b540 := certifySub 9980 6
+def b541 := certifySub 9986 10
+def b542 := certifySub 9996 8
+def b543 := certifySub 10004 8
+def b544 := certifySub 10012 9
+def b545 := certifySub 10021 11
+def b546 := certifySub 10032 9
+def b547 := certifySub 10041 9
+def b548 := certifySub 10050 18
+def b549 := certifySub 10068 8
+def b550 := certifySub 10076 9
+def b551 := certifySub 10085 9
+def b552 := certifySub 10094 9
+def b553 := certifySub 10103 9
+def b554 := certifySub 10112 12
+def b555 := certifySub 10124 8
+def b556 := certifySub 10132 9
+def b557 := certifySub 10141 4
+def b558 := certifySub 10145 4
+def b559 := certifySub 10149 9
+def b560 := certifySub 10158 8
+def b561 := certifySub 10166 9
+def b562 := certifySub 10175 11
+def b563 := certifySub 10186 10
+def b564 := certifySub 10196 7
+def b565 := certifySub 10203 8
+def b566 := certifySub 10211 10
+def b567 := certifySub 10221 13
+def b568 := certifySub 10234 9
+def b569 := certifySub 10243 6
+def b570 := certifySub 10249 11
+def b571 := certifySub 10260 7
+def b572 := certifySub 10267 12
+def b573 := certifySub 10279 11
+def b574 := certifySub 10290 8
+def b575 := certifySub 10298 9
+def b576 := certifySub 10307 8
+def b577 := certifySub 10315 8
+def b578 := certifySub 10323 8
+def b579 := certifySub 10331 11
+def b580 := certifySub 10342 6
+def b581 := certifySub 10348 8
+def b582 := certifySub 10356 8
+def b583 := certifySub 10364 6
+def b584 := certifySub 10370 10
+def b585 := certifySub 10380 13
+def b586 := certifySub 10393 16
+def b587 := certifySub 10409 10
+def b588 := certifySub 10419 7
+def b589 := certifySub 10426 14
+def b590 := certifySub 10440 9
+def b591 := certifySub 10449 13
+def b592 := certifySub 10462 7
+def b593 := certifySub 10469 5
+def b594 := certifySub 10474 6
+def b595 := certifySub 10480 7
+def b596 := certifySub 10487 22
+def b597 := certifySub 10509 11
+def b598 := certifySub 10520 13
+def b599 := certifySub 10533 9
+def b600 := certifySub 10542 6
+def b601 := certifySub 10548 8
+def b602 := certifySub 10556 7
+def b603 := certifySub 10563 6
+def b604 := certifySub 10569 4
+def b605 := certifySub 10573 7
+def b606 := certifySub 10580 7
+def b607 := certifySub 10587 6
+def b608 := certifySub 10593 5
+def b609 := certifySub 10598 11
+def b610 := certifySub 10609 5
+def b611 := certifySub 10614 12
+def b612 := certifySub 10626 9
+def b613 := certifySub 10635 3
+def b614 := certifySub 10638 5
+def b615 := certifySub 10643 11
+def b616 := certifySub 10654 8
+def b617 := certifySub 10662 45
+def b618 := certifySub 10707 24
+
 theorem unsat (p : Nat → Prop) (hop : ∀ l, p l → ¬ p (opp l)) (inputs : ∀ j, j < 4611 → W93Rup.Satisfied p (db j)) : False := by
-  have hx := W93Rup.replay (last := 10730) hop inputs (fun i lo hi => (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices slice4611.down slice4691.down) (joinSlices slice4771.down slice4851.down)) (joinSlices (joinSlices slice4931.down slice5011.down) (joinSlices slice5091.down slice5171.down))) (joinSlices (joinSlices (joinSlices slice5251.down slice5331.down) (joinSlices slice5411.down slice5491.down)) (joinSlices (joinSlices slice5571.down slice5651.down) (joinSlices slice5731.down slice5811.down)))) (joinSlices (joinSlices (joinSlices (joinSlices slice5891.down slice5971.down) (joinSlices slice6051.down slice6131.down)) (joinSlices (joinSlices slice6211.down slice6291.down) (joinSlices slice6371.down slice6451.down))) (joinSlices (joinSlices (joinSlices slice6531.down slice6611.down) (joinSlices slice6691.down slice6771.down)) (joinSlices (joinSlices slice6851.down slice6931.down) (joinSlices slice7011.down slice7091.down))))) (joinSlices (joinSlices (joinSlices (joinSlices (joinSlices slice7171.down slice7251.down) (joinSlices slice7331.down slice7411.down)) (joinSlices (joinSlices slice7491.down slice7571.down) (joinSlices slice7651.down slice7731.down))) (joinSlices (joinSlices (joinSlices slice7811.down slice7891.down) (joinSlices slice7971.down slice8051.down)) (joinSlices (joinSlices slice8131.down slice8211.down) (joinSlices slice8291.down slice8371.down)))) (joinSlices (joinSlices (joinSlices (joinSlices slice8451.down slice8531.down) (joinSlices slice8611.down slice8691.down)) (joinSlices (joinSlices slice8771.down slice8851.down) (joinSlices slice8931.down slice9011.down))) (joinSlices (joinSlices (joinSlices slice9091.down slice9171.down) (joinSlices slice9251.down slice9331.down)) (joinSlices (joinSlices slice9411.down slice9491.down) (joinSlices slice9571.down slice9651.down)))))) (joinSlices (joinSlices (joinSlices (joinSlices slice9731.down slice9811.down) (joinSlices slice9891.down slice9971.down)) (joinSlices (joinSlices slice10051.down slice10131.down) (joinSlices slice10211.down slice10291.down))) (joinSlices (joinSlices (joinSlices slice10371.down slice10451.down) (joinSlices slice10531.down slice10611.down)) slice10691.down))) i lo (by omega)) 10730 (by decide)
+  have earlier : ∀ i j, j ∈ candidates i → j < i := fun _ _ h => of_decide_eq_true (List.mem_filter.mp h).2
+  have hx := WFastRup.replay hop earlier 4611 10730 inputs
+    (fun i lo hi => (merge (merge (merge (merge (merge (merge (merge (merge (merge b0 b1) (merge b2 b3)) (merge (merge b4 b5) (merge b6 (merge b7 b8)))) (merge (merge (merge b9 b10) (merge b11 (merge b12 b13))) (merge (merge b14 b15) (merge b16 (merge b17 b18))))) (merge (merge (merge (merge b19 b20) (merge b21 b22)) (merge (merge b23 b24) (merge b25 (merge b26 b27)))) (merge (merge (merge b28 b29) (merge b30 (merge b31 b32))) (merge (merge b33 b34) (merge b35 (merge b36 b37)))))) (merge (merge (merge (merge (merge b38 b39) (merge b40 b41)) (merge (merge b42 b43) (merge b44 (merge b45 b46)))) (merge (merge (merge b47 b48) (merge b49 (merge b50 b51))) (merge (merge b52 b53) (merge b54 (merge b55 b56))))) (merge (merge (merge (merge b57 b58) (merge b59 (merge b60 b61))) (merge (merge b62 b63) (merge b64 (merge b65 b66)))) (merge (merge (merge b67 b68) (merge b69 (merge b70 b71))) (merge (merge b72 b73) (merge b74 (merge b75 b76))))))) (merge (merge (merge (merge (merge (merge b77 b78) (merge b79 b80)) (merge (merge b81 b82) (merge b83 (merge b84 b85)))) (merge (merge (merge b86 b87) (merge b88 (merge b89 b90))) (merge (merge b91 b92) (merge b93 (merge b94 b95))))) (merge (merge (merge (merge b96 b97) (merge b98 b99)) (merge (merge b100 b101) (merge b102 (merge b103 b104)))) (merge (merge (merge b105 b106) (merge b107 (merge b108 b109))) (merge (merge b110 b111) (merge b112 (merge b113 b114)))))) (merge (merge (merge (merge (merge b115 b116) (merge b117 b118)) (merge (merge b119 b120) (merge b121 (merge b122 b123)))) (merge (merge (merge b124 b125) (merge b126 (merge b127 b128))) (merge (merge b129 b130) (merge b131 (merge b132 b133))))) (merge (merge (merge (merge b134 b135) (merge b136 (merge b137 b138))) (merge (merge b139 b140) (merge b141 (merge b142 b143)))) (merge (merge (merge b144 b145) (merge b146 (merge b147 b148))) (merge (merge b149 b150) (merge b151 (merge b152 b153)))))))) (merge (merge (merge (merge (merge (merge (merge b154 b155) (merge b156 b157)) (merge (merge b158 b159) (merge b160 (merge b161 b162)))) (merge (merge (merge b163 b164) (merge b165 (merge b166 b167))) (merge (merge b168 b169) (merge b170 (merge b171 b172))))) (merge (merge (merge (merge b173 b174) (merge b175 b176)) (merge (merge b177 b178) (merge b179 (merge b180 b181)))) (merge (merge (merge b182 b183) (merge b184 (merge b185 b186))) (merge (merge b187 b188) (merge b189 (merge b190 b191)))))) (merge (merge (merge (merge (merge b192 b193) (merge b194 b195)) (merge (merge b196 b197) (merge b198 (merge b199 b200)))) (merge (merge (merge b201 b202) (merge b203 (merge b204 b205))) (merge (merge b206 b207) (merge b208 (merge b209 b210))))) (merge (merge (merge (merge b211 b212) (merge b213 (merge b214 b215))) (merge (merge b216 b217) (merge b218 (merge b219 b220)))) (merge (merge (merge b221 b222) (merge b223 (merge b224 b225))) (merge (merge b226 b227) (merge b228 (merge b229 b230))))))) (merge (merge (merge (merge (merge (merge b231 b232) (merge b233 b234)) (merge (merge b235 b236) (merge b237 (merge b238 b239)))) (merge (merge (merge b240 b241) (merge b242 (merge b243 b244))) (merge (merge b245 b246) (merge b247 (merge b248 b249))))) (merge (merge (merge (merge b250 b251) (merge b252 (merge b253 b254))) (merge (merge b255 b256) (merge b257 (merge b258 b259)))) (merge (merge (merge b260 b261) (merge b262 (merge b263 b264))) (merge (merge b265 b266) (merge b267 (merge b268 b269)))))) (merge (merge (merge (merge (merge b270 b271) (merge b272 b273)) (merge (merge b274 b275) (merge b276 (merge b277 b278)))) (merge (merge (merge b279 b280) (merge b281 (merge b282 b283))) (merge (merge b284 b285) (merge b286 (merge b287 b288))))) (merge (merge (merge (merge b289 b290) (merge b291 (merge b292 b293))) (merge (merge b294 b295) (merge b296 (merge b297 b298)))) (merge (merge (merge b299 b300) (merge b301 (merge b302 b303))) (merge (merge b304 b305) (merge b306 (merge b307 b308))))))))) (merge (merge (merge (merge (merge (merge (merge (merge b309 b310) (merge b311 b312)) (merge (merge b313 b314) (merge b315 (merge b316 b317)))) (merge (merge (merge b318 b319) (merge b320 (merge b321 b322))) (merge (merge b323 b324) (merge b325 (merge b326 b327))))) (merge (merge (merge (merge b328 b329) (merge b330 b331)) (merge (merge b332 b333) (merge b334 (merge b335 b336)))) (merge (merge (merge b337 b338) (merge b339 (merge b340 b341))) (merge (merge b342 b343) (merge b344 (merge b345 b346)))))) (merge (merge (merge (merge (merge b347 b348) (merge b349 b350)) (merge (merge b351 b352) (merge b353 (merge b354 b355)))) (merge (merge (merge b356 b357) (merge b358 (merge b359 b360))) (merge (merge b361 b362) (merge b363 (merge b364 b365))))) (merge (merge (merge (merge b366 b367) (merge b368 (merge b369 b370))) (merge (merge b371 b372) (merge b373 (merge b374 b375)))) (merge (merge (merge b376 b377) (merge b378 (merge b379 b380))) (merge (merge b381 b382) (merge b383 (merge b384 b385))))))) (merge (merge (merge (merge (merge (merge b386 b387) (merge b388 b389)) (merge (merge b390 b391) (merge b392 (merge b393 b394)))) (merge (merge (merge b395 b396) (merge b397 (merge b398 b399))) (merge (merge b400 b401) (merge b402 (merge b403 b404))))) (merge (merge (merge (merge b405 b406) (merge b407 (merge b408 b409))) (merge (merge b410 b411) (merge b412 (merge b413 b414)))) (merge (merge (merge b415 b416) (merge b417 (merge b418 b419))) (merge (merge b420 b421) (merge b422 (merge b423 b424)))))) (merge (merge (merge (merge (merge b425 b426) (merge b427 b428)) (merge (merge b429 b430) (merge b431 (merge b432 b433)))) (merge (merge (merge b434 b435) (merge b436 (merge b437 b438))) (merge (merge b439 b440) (merge b441 (merge b442 b443))))) (merge (merge (merge (merge b444 b445) (merge b446 (merge b447 b448))) (merge (merge b449 b450) (merge b451 (merge b452 b453)))) (merge (merge (merge b454 b455) (merge b456 (merge b457 b458))) (merge (merge b459 b460) (merge b461 (merge b462 b463)))))))) (merge (merge (merge (merge (merge (merge (merge b464 b465) (merge b466 b467)) (merge (merge b468 b469) (merge b470 (merge b471 b472)))) (merge (merge (merge b473 b474) (merge b475 (merge b476 b477))) (merge (merge b478 b479) (merge b480 (merge b481 b482))))) (merge (merge (merge (merge b483 b484) (merge b485 b486)) (merge (merge b487 b488) (merge b489 (merge b490 b491)))) (merge (merge (merge b492 b493) (merge b494 (merge b495 b496))) (merge (merge b497 b498) (merge b499 (merge b500 b501)))))) (merge (merge (merge (merge (merge b502 b503) (merge b504 b505)) (merge (merge b506 b507) (merge b508 (merge b509 b510)))) (merge (merge (merge b511 b512) (merge b513 (merge b514 b515))) (merge (merge b516 b517) (merge b518 (merge b519 b520))))) (merge (merge (merge (merge b521 b522) (merge b523 (merge b524 b525))) (merge (merge b526 b527) (merge b528 (merge b529 b530)))) (merge (merge (merge b531 b532) (merge b533 (merge b534 b535))) (merge (merge b536 b537) (merge b538 (merge b539 b540))))))) (merge (merge (merge (merge (merge (merge b541 b542) (merge b543 b544)) (merge (merge b545 b546) (merge b547 (merge b548 b549)))) (merge (merge (merge b550 b551) (merge b552 (merge b553 b554))) (merge (merge b555 b556) (merge b557 (merge b558 b559))))) (merge (merge (merge (merge b560 b561) (merge b562 (merge b563 b564))) (merge (merge b565 b566) (merge b567 (merge b568 b569)))) (merge (merge (merge b570 b571) (merge b572 (merge b573 b574))) (merge (merge b575 b576) (merge b577 (merge b578 b579)))))) (merge (merge (merge (merge (merge b580 b581) (merge b582 b583)) (merge (merge b584 b585) (merge b586 (merge b587 b588)))) (merge (merge (merge b589 b590) (merge b591 (merge b592 b593))) (merge (merge b594 b595) (merge b596 (merge b597 b598))))) (merge (merge (merge (merge b599 b600) (merge b601 (merge b602 b603))) (merge (merge b604 b605) (merge b606 (merge b607 b608)))) (merge (merge (merge b609 b610) (merge b611 (merge b612 b613))) (merge (merge b614 b615) (merge b616 (merge b617 b618)))))))))).down i lo (by omega)) 10730 (by decide)
   have he : db 10730 = [] := by decide +kernel
   rw [he] at hx
-  obtain ⟨i,hi,_⟩ := hx
-  simp at hi
-
+  obtain ⟨i,hi,_⟩ := hx; simp at hi
 end W137Proof
 
 namespace W137Geom
 open W40Coloring W40Rules W40Atoms
 
-def physical : Array Nat := #[18,19,20,21,22,25,26,27,28,35,36,37,38,41,42,43,44,52,53,54,55,56,57,58,59,60,69,70,72,86,103,105,106,107,108,154,155,156,171,172,188,291,292,293,294,295,296,297,298,299,300,301,308,309,310,311,312,313,314,315,316,317,325,326,327,328,329,330,342,343,344,345,346,359,360,361,362,363,364,365,410,411,412,413,427,428,429,444,445,461,564,565,566,567,568,569,570,571,572,573,574,581,582,583,584,585,586,587,588,598,599,600,601,602,603,604,615,616,617,618,619,620,621,622,632,633,634,635,636,649,650,651,652,666,667,668,669,670,683,684,685,686,700,701,702,717,718,734,837,838,839,840,841,842,843,844,854,855,856,857,858,859,860,871,872,873,874,875,876,877,878,879,888,889,890,891,892,893,894,905,906,907,908,909,922,923,924,925,926,927,939,940,941,942,943,956,957,958,959,973,974,975,990,991,1007,1110,1111,1112,1113,1114,1115,1116,1117,1127,1128,1129,1130,1131,1132,1144,1145,1146,1147,1148,1149,1161,1162,1163,1164,1165,1178,1179,1180,1181,1195,1196,1197,1212,1213,1229,1383,1384,1385,1386,1387,1388,1389,1390,1391,1400,1401,1402,1403,1404,1405,1417,1418,1419,1420,1421,1434,1435,1436,1437,1438,1451,1452,1453,1454,1468,1469,1470,1485,1486,1502,1656,1657,1658,1659,1660,1661,1662,1673,1674,1675,1676,1677,1690,1691,1692,1693,1694,1695,1707,1708,1709,1710,1711,1724,1725,1726,1727,1741,1742,1743,1758,1759,1775,1929,1930,1931,1932,1933,1946,1947,1948,1949,1950,1951,1963,1964,1965,1966,1980,1981,1982,1983,1997,1998,1999,2014,2015,2031,2202,2203,2204,2205,2206,2219,2220,2221,2222,2223,2236,2237,2238,2239,2253,2254,2255,2270,2475,2476,2477,2478,2479,2492,2493,2494,2495,2509,2510,2511,2526,2527,2543,2748,2749,2750,2751,2765,2766,2767,2782,2783,2799,3021,3022,3023,3038,3039,3055,3294,3295,3311,3567,4358,4359,4361,4362,4363,4364,4374,4375,4377,4378,4379,4380,4381,4391,4392,4393,4394,4395,4396,4397,4398,4409,4410,4411,4412,4413,4414,4415,4444,4445,4446,4447,4460,4461,4462,4463,4476,4477,4478,4479,4510,4511,4527,4613,4614,4615,4616,4617,4618,4630,4631,4632,4633,4634,4635,4648,4649,4650,4651,4652,4653,4664,4666,4667,4668,4669,4682,4683,4684,4685,4686,4699,4700,4701,4702,4703,4716,4717,4718,4719,4732,4733,4734,4735,4749,4750,4751,4766,4767,4783,4869,4870,4871,4872,4873,4874,4886,4887,4888,4889,4890,4891,4904,4905,4906,4907,4908,4909,4920,4922,4923,4924,4925,4938,4939,4940,4941,4942,4955,4956,4957,4958,4959,4972,4973,4974,4975,4988,4989,4990,4991,5005,5006,5007,5022,5023,5039,5126,5127,5129,5130,5131,5132,5142,5143,5145,5146,5147,5148,5149,5159,5160,5161,5162,5163,5164,5165,5166,5177,5178,5179,5180,5181,5182,5183,5212,5213,5214,5215,5228,5229,5230,5231,5244,5245,5246,5247,5278,5279,5295]
+def physicalRead (i : Nat) : Nat :=
+  if i < 566 then ((if i < 256 then (if i < 128 then (if i < 64 then 0xa3051427a13c09d84e827213809b84d826a13409684b025612a09484a024e12609284902460bc05602ac13809b04d01b00d606a034819c0ac048023011407803b01d00e407003701b00d406802c01580a8052026012809004601c00d806803201600a8050026012 else 0x13d89e84f227813709b44d826b13509a44d026712e096c4b425912c095c4ac24c1258928492248123891848a23e11e88f047623a11c88e046e23611a88d039a1bd0de06b43581ab0ce867033619a0b685b02d616a0b485a02ce15a0ac85602ae1560a50524290147) else (if i < 192 then 0x1d60eac73e39e1ce8e7073639a1c68e3071638a1c48df86fa37c1bd8de86f23781b78db86da36c1b58da86d23681b38d706b635a1ac8d606ae3561a60d2c6943491a40d1c68c34516f0b3859a2be15e8af055c2ad1560aac53c29d14e0a6c53428c1458a2851227c else 0x2c495f4af857b2bd15e4af056f2b715b4ad856b2b515a4ad056726692f49784ad25612ac93a49c24d926891a48c245922891247d23e11ec8f447923c11b08d646a23491a08ce45d22e116c8b445922c115c8ac3ef1ef8f7879e3ce1e68efc77c3bd1de0ebc75c3ad)) else (if i < 384 then (if i < 320 then 0x3d59e7cf3c79d3ce1e6cf3478d3c61e2cf147893779b7cdbc6cf3671b34d7e6be35e9af0d5e6ae3569ab0d5669f34f1a74d3869b34d1a34d1868b3451a24cfc67d33e19eccf467933c1778b9c5cd2df16f4b785ae2d696b0b5659e2ce9670b3659a2c69630b1658a else 0x66fb3797debdf5ef2f3d79cbcd577ab7d5bcacf5672b3557eabe55eaaf13de9df4ef273d39c9cd4dfa6f937a9bc4d7a6b935a9ac4d5a37919e8ce466a2fd17c8bd45e22bd15c8ad45622ad13c89d44e226d1347ef3ef9f78f9e7ce3e69efcf7c7bd3de1eb8f5a7ac) else (if i < 448 then 0x91c48b645922b91548a645121b90d486643121790b482a413208903c81a40b1af8cfc67a2ff17e8bec5f22df16e8b6c5b22bf15e8aec57227f13e89ec4f227713a89cc4ba25b12c895c4aa253128893c47623911b88d446622f116886442e215109883c419bdecef else (if i < 512 then 0x9b74db66d935f9af4d766b935b9a74d3669934b9a54cf667933b99d4ce265b32c995ccaa65332898dcc6a63331898bcc5a6153099844c1e60d305957ca7e53d28f9474a364ff27e93ec9f24df26e936c9b24bf25e92ec9724b724e926c93249724a91ec8f247723a else 0x295f49fa4f51fe8fd47da3e51be8dd46da36517e8bd45da2e50fe87d43da1e50ee875439a1750b685942ba1550a6851427a0ed07283741aa0cd05e82d40ca05d02a813407a034ebe73f39e9c7ce3a71b37f9bf4df66f936f)))) >>> (13*(i%64))) % 8192 else 0
 
 def point16 (n : Nat) : Fin 16 := ⟨n % 16, Nat.mod_lt _ (by decide)⟩
 def tag12 (n : Nat) : Fin 12 := ⟨n % 12, Nat.mod_lt _ (by decide)⟩
 
 def atom (i : Nat) : Atom :=
-  let n := physical.getD i 0
+  let n := physicalRead i
   if n < 4096 then .inl (point16 (n / 256), point16 (n / 16), point16 n)
   else .inr (tag12 ((n - 4096) / 256), point16 (n / 16), point16 n)
 
@@ -1095,180 +1503,97 @@ theorem sourceJoin {a b c : Nat} (l : SourceSlice a b) (r : SourceSlice b c) : S
 end W137Geom
 
 namespace W137Geom
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source0 : PLift (SourceSlice 0 80) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source80 : PLift (SourceSlice 80 160) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source160 : PLift (SourceSlice 160 240) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source240 : PLift (SourceSlice 240 320) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source320 : PLift (SourceSlice 320 400) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source400 : PLift (SourceSlice 400 480) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source480 : PLift (SourceSlice 480 560) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source560 : PLift (SourceSlice 560 640) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source640 : PLift (SourceSlice 640 720) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source720 : PLift (SourceSlice 720 800) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source800 : PLift (SourceSlice 800 880) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source880 : PLift (SourceSlice 880 960) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source960 : PLift (SourceSlice 960 1040) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1040 : PLift (SourceSlice 1040 1120) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1120 : PLift (SourceSlice 1120 1200) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1200 : PLift (SourceSlice 1200 1280) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1280 : PLift (SourceSlice 1280 1360) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1360 : PLift (SourceSlice 1360 1440) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1440 : PLift (SourceSlice 1440 1520) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1520 : PLift (SourceSlice 1520 1600) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1600 : PLift (SourceSlice 1600 1680) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1680 : PLift (SourceSlice 1680 1760) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1760 : PLift (SourceSlice 1760 1840) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1840 : PLift (SourceSlice 1840 1920) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source1920 : PLift (SourceSlice 1920 2000) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2000 : PLift (SourceSlice 2000 2080) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2080 : PLift (SourceSlice 2080 2160) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2160 : PLift (SourceSlice 2160 2240) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2240 : PLift (SourceSlice 2240 2320) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2320 : PLift (SourceSlice 2320 2400) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2400 : PLift (SourceSlice 2400 2480) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2480 : PLift (SourceSlice 2480 2560) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2560 : PLift (SourceSlice 2560 2640) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2640 : PLift (SourceSlice 2640 2720) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2720 : PLift (SourceSlice 2720 2800) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2800 : PLift (SourceSlice 2800 2880) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2880 : PLift (SourceSlice 2880 2960) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source2960 : PLift (SourceSlice 2960 3040) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3040 : PLift (SourceSlice 3040 3120) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3120 : PLift (SourceSlice 3120 3200) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3200 : PLift (SourceSlice 3200 3280) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3280 : PLift (SourceSlice 3280 3360) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3360 : PLift (SourceSlice 3360 3440) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3440 : PLift (SourceSlice 3440 3520) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3520 : PLift (SourceSlice 3520 3600) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3600 : PLift (SourceSlice 3600 3680) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3680 : PLift (SourceSlice 3680 3760) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3760 : PLift (SourceSlice 3760 3840) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3840 : PLift (SourceSlice 3840 3920) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source3920 : PLift (SourceSlice 3920 4000) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4000 : PLift (SourceSlice 4000 4080) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4080 : PLift (SourceSlice 4080 4160) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4160 : PLift (SourceSlice 4160 4240) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4240 : PLift (SourceSlice 4240 4320) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4320 : PLift (SourceSlice 4320 4400) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4400 : PLift (SourceSlice 4400 4480) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4480 : PLift (SourceSlice 4480 4560) := ⟨sourceChecked (n := 80) (by decide +kernel)⟩
-set_option maxRecDepth 50000 in
-set_option maxHeartbeats 0 in
-def source4560 : PLift (SourceSlice 4560 4611) := ⟨sourceChecked (n := 51) (by decide +kernel)⟩
+open W137Proof (boundary boundary_zero boundary_end)
+
+def geomRange (a n : Nat) := (List.range n).all fun k => sourceOK (a+k)
+
+theorem geomPiece (a n j : Nat)
+    (c : geomRange (a+boundary n j) (boundary n (j+1)-boundary n j) = true) :
+    SourceSlice (a+boundary n j) (a+boundary n (j+1)) := by
+  have mono : boundary n j ≤ boundary n (j+1) :=
+    Nat.div_le_div_right (Nat.mul_le_mul_right n (Nat.le_succ j))
+  have e : (a+boundary n j)+(boundary n (j+1)-boundary n j)=a+boundary n (j+1) := by omega
+  simpa only [e] using sourceChecked c
+
+def certifyGeom (a n : Nat)
+    (c0 : geomRange (a+boundary n 0) (boundary n 1-boundary n 0) = true := by decide +kernel)
+    (c1 : geomRange (a+boundary n 1) (boundary n 2-boundary n 1) = true := by decide +kernel)
+    (c2 : geomRange (a+boundary n 2) (boundary n 3-boundary n 2) = true := by decide +kernel)
+    (c3 : geomRange (a+boundary n 3) (boundary n 4-boundary n 3) = true := by decide +kernel)
+    (c4 : geomRange (a+boundary n 4) (boundary n 5-boundary n 4) = true := by decide +kernel)
+    (c5 : geomRange (a+boundary n 5) (boundary n 6-boundary n 5) = true := by decide +kernel)
+    (c6 : geomRange (a+boundary n 6) (boundary n 7-boundary n 6) = true := by decide +kernel)
+    (c7 : geomRange (a+boundary n 7) (boundary n 8-boundary n 7) = true := by decide +kernel)
+    (c8 : geomRange (a+boundary n 8) (boundary n 9-boundary n 8) = true := by decide +kernel)
+    (c9 : geomRange (a+boundary n 9) (boundary n 10-boundary n 9) = true := by decide +kernel)
+    (c10 : geomRange (a+boundary n 10) (boundary n 11-boundary n 10) = true := by decide +kernel)
+    (c11 : geomRange (a+boundary n 11) (boundary n 12-boundary n 11) = true := by decide +kernel)
+    (c12 : geomRange (a+boundary n 12) (boundary n 13-boundary n 12) = true := by decide +kernel)
+    (c13 : geomRange (a+boundary n 13) (boundary n 14-boundary n 13) = true := by decide +kernel)
+    (c14 : geomRange (a+boundary n 14) (boundary n 15-boundary n 14) = true := by decide +kernel)
+    (c15 : geomRange (a+boundary n 15) (boundary n 16-boundary n 15) = true := by decide +kernel)
+    : PLift (SourceSlice a (a+n)) := by
+  refine ⟨?_⟩
+  simpa only [show 15+1=16 from rfl,boundary_zero,boundary_end,Nat.add_zero] using (sourceJoin (sourceJoin (sourceJoin (sourceJoin (geomPiece a n 0 c0) (geomPiece a n 1 c1)) (sourceJoin (geomPiece a n 2 c2) (geomPiece a n 3 c3))) (sourceJoin (sourceJoin (geomPiece a n 4 c4) (geomPiece a n 5 c5)) (sourceJoin (geomPiece a n 6 c6) (geomPiece a n 7 c7)))) (sourceJoin (sourceJoin (sourceJoin (geomPiece a n 8 c8) (geomPiece a n 9 c9)) (sourceJoin (geomPiece a n 10 c10) (geomPiece a n 11 c11))) (sourceJoin (sourceJoin (geomPiece a n 12 c12) (geomPiece a n 13 c13)) (sourceJoin (geomPiece a n 14 c14) (geomPiece a n 15 c15)))))
+
+def source0 := certifyGeom 0 80
+def source80 := certifyGeom 80 80
+def source160 := certifyGeom 160 80
+def source240 := certifyGeom 240 80
+def source320 := certifyGeom 320 80
+def source400 := certifyGeom 400 80
+def source480 := certifyGeom 480 80
+def source560 := certifyGeom 560 80
+def source640 := certifyGeom 640 80
+def source720 := certifyGeom 720 80
+def source800 := certifyGeom 800 80
+def source880 := certifyGeom 880 80
+def source960 := certifyGeom 960 80
+def source1040 := certifyGeom 1040 80
+def source1120 := certifyGeom 1120 80
+def source1200 := certifyGeom 1200 80
+def source1280 := certifyGeom 1280 80
+def source1360 := certifyGeom 1360 80
+def source1440 := certifyGeom 1440 80
+def source1520 := certifyGeom 1520 80
+def source1600 := certifyGeom 1600 80
+def source1680 := certifyGeom 1680 80
+def source1760 := certifyGeom 1760 80
+def source1840 := certifyGeom 1840 80
+def source1920 := certifyGeom 1920 80
+def source2000 := certifyGeom 2000 80
+def source2080 := certifyGeom 2080 80
+def source2160 := certifyGeom 2160 80
+def source2240 := certifyGeom 2240 80
+def source2320 := certifyGeom 2320 80
+def source2400 := certifyGeom 2400 80
+def source2480 := certifyGeom 2480 80
+def source2560 := certifyGeom 2560 80
+def source2640 := certifyGeom 2640 80
+def source2720 := certifyGeom 2720 80
+def source2800 := certifyGeom 2800 80
+def source2880 := certifyGeom 2880 80
+def source2960 := certifyGeom 2960 80
+def source3040 := certifyGeom 3040 80
+def source3120 := certifyGeom 3120 80
+def source3200 := certifyGeom 3200 80
+def source3280 := certifyGeom 3280 80
+def source3360 := certifyGeom 3360 80
+def source3440 := certifyGeom 3440 80
+def source3520 := certifyGeom 3520 80
+def source3600 := certifyGeom 3600 80
+def source3680 := certifyGeom 3680 80
+def source3760 := certifyGeom 3760 80
+def source3840 := certifyGeom 3840 80
+def source3920 := certifyGeom 3920 80
+def source4000 := certifyGeom 4000 80
+def source4080 := certifyGeom 4080 80
+def source4160 := certifyGeom 4160 80
+def source4240 := certifyGeom 4240 80
+def source4320 := certifyGeom 4320 80
+def source4400 := certifyGeom 4400 80
+def source4480 := certifyGeom 4480 80
+def source4560 := certifyGeom 4560 51
 theorem finiteOutcome (h : W40Coloring.Coloring) (hp : W40Coloring.Packet h)
     (hu : W40Rules.UnitsHold h units) : W40Coloring.Outcome h := by
   apply Classical.byContradiction
