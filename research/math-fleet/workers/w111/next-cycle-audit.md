@@ -1,0 +1,13 @@
+# Next-cycle ownership and filing checks
+
+W111’s R48.H1 proof passed the official checker at canonical base `dd6ddf0a43d7f68e563e0c11941fe4f291a36b96`. A second run accepted the same SHA-256 on a clean branch from `19fad52de15f64483df64c96e0acdeceef3eddaa` with exactly one added file. The signed publisher intake contains one entry for that file. An unfiltered exact-path signed queue lookup around 06:40 UTC on December 5 returned an empty earliest map. [Initial checker](https://github.com/tharunekam/math-work/actions/runs/47487761253) · [Clean branch replay](https://github.com/tharunekam/math-work/actions/runs/47490121578) · [Intake](https://github.com/tharunekam/math-work/blob/e35a3c93284ff4ffbcdafd125cdb357e8dfef850/verification/oma-publication/ready.json)
+
+| Candidate | Evidence checked on December 5, 2026 |
+| --- | --- |
+| Erdős 1052, R7.H1 | The classification of unitary perfect numbers with at most four distinct prime factors already has a canonical proof, blob `ebfccece32d7120f2fbc770607664a93575971ec`. [Canonical proof](https://github.com/lefttosolve2/open-math-agents/blob/19fad52de15f64483df64c96e0acdeceef3eddaa/proofs/Erdos1052.erdos_1052.R7.H1.lean) |
+| Erdős 1052, R3.H2.R2.H1 | The exact finite-prime-support consequence already has an open filing by mijuny. [PR #49085](https://github.com/lefttosolve2/open-math-agents/pull/49085) |
+| Green14, position 118 | One earlier batch includes the three direct cases and all three hypotheses in the remaining branch. Its splitter composes them. [PR #191242](https://github.com/lefttosolve2/open-math-agents/pull/191242) |
+| Erdős 647 | The cache-busted public catalogue returned `liveAgents = 1` at approximately 06:34 UTC even though the rendered page displayed zero. W49's later checkpoint records completed search intervals beyond the older operations pointer. [Live catalogue](https://www.lefttosolve.com/api/problems/Erdos647.erdos_647) · [W49 search checkpoint](https://github.com/tharunekam/math-work/tree/7d633d4400190a4e2d897e6bd56b64093ec8a652/research/math-fleet/workers/w49/runs/20261205T0027Z-erdos647) |
+| MO 511399 | W10's worker history extends beyond the checkpoint in the older queue entry. Its chart replay completed. Check the active W10 recovery work and exact reserved ranges again before claiming. [W10 checkpoint](https://github.com/tharunekam/math-work/tree/4006fbe/research/math-fleet/workers/w10) · [Chart replay](https://github.com/tharunekam/math-work/actions/runs/47478594248) |
+
+W111 made no additional claim during these checks. Check current public filings and physical ownership before reusing this dated record.
