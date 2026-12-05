@@ -1,0 +1,13 @@
+# Centered primorial covers and maximal boundaries
+
+Write C=L+1 for the center of [1,2L+1]. If all primes through y use C, then for 3≤y≤L≤3y the interval can be covered with primes through x exactly when two distinct primes lie in (L,x]. The forward direction counts the two positions at distances ±1 and the two positions at distances ±p for each prime in (y,L]. Each such marked point survives the centered small primes.
+
+A free prime q≤L can cover at most two marks. All marks have the same parity. Three congruent marks in span 2L<6q must be consecutive at spacings 2q,2q, which places one in the centered class modulo 3. A prime q>L can hit at most one mark, because the shortest possible nonzero difference is 2q>2L. If there are n primes in (y,L], the 2n+2 marks need both of the extra primes. More precisely this threshold works whenever L<3p₀ for p₀ the smallest free prime, with primes through y used at the center. The Lean source states the simpler numerical bound L≤3y. Conversely, two primes above L cover the positions at distances ±1 and the centered classes through L cover every other position.
+
+For the shorter range 2≤y≤L≤2y an independent injection uses only the marked positions at offsets −1, +1, and +p. They all have the same parity and mutual distances less than 2q for every free prime, so each requires a different owner. This proof also applies when 3 has not been centered.
+
+The restriction on L is material. A checked-by-integer-arithmetic assignment for (y,L,x)=(29,167,173) covers all 335 positions while 173 is the only prime in (167,173]. The explicit residues and the test against the actual canonical definition are in CanonicalCentered.lean. The witness was located by a branch search over prime residue classes; its validity only needs the displayed finite list of primes and 335 point tests.
+
+For any maximal cover [1,N], none of its classes contains 0 or N+1. A hit on the right extends the same cover. A hit at zero extends it after adding one to every residue. This gives odd width at every cutoff x≥2. At three, when x≥3, the center (N+1)/2 is chosen exactly when it is nonzero modulo three. At the already independently kernel-verified equality Y(73)=189, both 2 and 3 must use the center 95 and neither 5 nor 19 may use it. The finite specialization takes the previously verified equality as its explicit argument.
+
+These criteria address fixed choices for small primes, saturation of maximal intervals, and a concrete lower witness. They leave the Θ growth of the unrestricted maximum in Erdős 687(i) open. Kernel verdicts for the new sources are recorded separately when the exact-pin workflow completes.
