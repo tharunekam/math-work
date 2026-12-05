@@ -33,7 +33,7 @@ jobs:
           file=Path('trigger/research/math-fleet/workers/w113/notes/vega-uniform/regular-center/real-native-request.json')
           q=json.loads(file.read_bytes())
           assert re.fullmatch('[a-f0-9]{40}',q['recipe_commit']) and re.fullmatch('[a-f0-9]{64}',q['plan_sha256'])
-          assert q['producer_run']==47558382022 and q['producer_head']=='82beeab57bbaf7c2ec5260b9a564ba28973f7e8b'
+          assert q['producer_run']==47582979398 and q['producer_head']=='a78ba0f11d65e34ab720774521c63cfce9644708'
           def get(path):
               return json.loads(subprocess.check_output(['gh','api','repos/tharunekam/math-work/actions/'+path]))
           run=get('runs/'+str(q['producer_run']))
