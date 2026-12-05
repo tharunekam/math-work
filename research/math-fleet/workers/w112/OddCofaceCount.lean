@@ -1,0 +1,116 @@
+import Mathlib
+
+/-!
+# Support of a nonzero binary simplicial coboundary
+
+Every selected ridge inside an enlarged simplex belongs to exactly two of its
+facets. An odd facet therefore has another odd neighbor for each outside vertex.
+-/
+
+namespace W112
+
+def oddCofaces {m : ℕ} (n : ℕ) (M : Finset (Finset (Fin m))) :
+    Finset (Finset (Fin m)) :=
+  Finset.univ.filter fun t =>
+    t.card = n + 1 ∧ (M.filter (fun s => s ⊆ t)).card % 2 = 1
+
+private theorem cardAsSum {α : Type*} (A : Finset α) (p : α → Prop) [DecidablePred p] :
+    (A.filter p).card = ∑ x ∈ A, if p x then 1 else 0 := by
+  rw [← Finset.sum_filter]
+  simp
+
+theorem eraseCofaceIncidences {n m : ℕ} (M : Finset (Finset (Fin m)))
+    (hM : ∀ s ∈ M, s.card = n) (U : Finset (Fin m)) (hU : U.card = n + 2) :
+    (∑ w ∈ U, (M.filter (fun s => s ⊆ U.erase w)).card) =
+      2 * (M.filter (fun s => s ⊆ U)).card := by
+  classical
+  calc
+    _ = ∑ w ∈ U, ∑ s ∈ M, if s ⊆ U.erase w then 1 else 0 := by
+      apply Finset.sum_congr rfl
+      intro w _
+      exact cardAsSum M _
+    _ = ∑ s ∈ M, ∑ w ∈ U, if s ⊆ U.erase w then 1 else 0 := Finset.sum_comm
+    _ = ∑ s ∈ M, if s ⊆ U then 2 else 0 := by
+      apply Finset.sum_congr rfl
+      intro s hs
+      by_cases hsub : s ⊆ U
+      · have hfilter : U.filter (fun w => s ⊆ U.erase w) = U \ s := by
+          ext w
+          simp only [Finset.mem_filter, Finset.mem_sdiff]
+          constructor
+          · rintro ⟨hw, hi⟩
+            exact ⟨hw, fun h => (Finset.mem_erase.mp (hi h)).1 rfl⟩
+          · rintro ⟨hw, hws⟩
+            refine ⟨hw, ?_⟩
+            intro x hx
+            refine Finset.mem_erase.mpr ⟨?_, hsub hx⟩
+            rintro rfl
+            exact hws hx
+        rw [← cardAsSum, hfilter, Finset.card_sdiff_of_subset hsub, hU, hM s hs,
+          if_pos hsub] <;> omega
+      · rw [if_neg hsub]
+        apply Finset.sum_eq_zero
+        intro w _
+        exact if_neg fun hh => hsub (Finset.Subset.trans hh (Finset.erase_subset w U))
+    _ = _ := by
+      rw [cardAsSum, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro s _
+      split <;> simp_all
+
+private theorem oddNeighbor {n m : ℕ} (M : Finset (Finset (Fin m)))
+    (hM : ∀ s ∈ M, s.card = n) {t : Finset (Fin m)} (ht : t ∈ oddCofaces n M)
+    (w : Fin m) (hw : w ∉ t) :
+    ∃ q ∈ oddCofaces n M, w ∈ q ∧ q ⊆ insert w t := by
+  classical
+  obtain ⟨htc, hto⟩ := (Finset.mem_filter.mp ht).2
+  let U := insert w t
+  have hwU : w ∈ U := Finset.mem_insert_self _ _
+  have hUc : U.card = n + 2 := by simp [U, hw, htc, Nat.add_assoc]
+  have heq : U.erase w = t := by simp [U, hw]
+  let count := fun v : Fin m => (M.filter (fun s => s ⊆ U.erase v)).card
+  have hodd : count w % 2 = 1 := by simpa [count, heq] using hto
+  have hex : ∃ v ∈ U.erase w, count v % 2 = 1 := by
+    by_contra h
+    have hev : 2 ∣ ∑ v ∈ U.erase w, count v := by
+      apply Finset.dvd_sum
+      intro v hv
+      have hne : count v % 2 ≠ 1 := fun h1 => h ⟨v, hv, h1⟩
+      omega
+    have hsum := Finset.sum_erase_add U count hwU
+    have htotal := eraseCofaceIncidences M hM U hUc
+    change (∑ v ∈ U, count v) = _ at htotal
+    omega
+  obtain ⟨v, hv, ho⟩ := hex
+  obtain ⟨hvw, hvU⟩ := Finset.mem_erase.mp hv
+  refine ⟨U.erase v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ho⟩,
+    Finset.mem_erase.mpr ⟨Ne.symm hvw, hwU⟩, Finset.erase_subset _ _⟩
+  rw [Finset.card_erase_of_mem hvU, hUc] <;> omega
+
+theorem oddCofaceCount {n m : ℕ} (M : Finset (Finset (Fin m)))
+    (hM : ∀ s ∈ M, s.card = n) (hne : (oddCofaces n M).Nonempty) :
+    m - n ≤ (oddCofaces n M).card := by
+  classical
+  obtain ⟨t, ht⟩ := hne
+  have htc := (Finset.mem_filter.mp ht).2.1
+  let f (w : Fin m) := if h : w ∉ t then (oddNeighbor M hM ht w h).choose else t
+  have hf (w : Fin m) (hw : w ∉ t) :
+      f w ∈ oddCofaces n M ∧ w ∈ f w ∧ f w ⊆ insert w t := by
+    simpa only [f, dif_pos hw] using (oddNeighbor M hM ht w hw).choose_spec
+  have hcard : ((Finset.univ : Finset (Fin m)) \ t).card ≤ ((oddCofaces n M).erase t).card := by
+    apply Finset.card_le_card_of_injOn f
+    · intro w hw
+      have hwt := (Finset.mem_sdiff.mp hw).2
+      obtain ⟨h1, h2, _⟩ := hf w hwt
+      exact Finset.mem_erase.mpr ⟨fun h => hwt (h ▸ h2), h1⟩
+    · intro w hw v hv h
+      have hwt := (Finset.mem_sdiff.mp hw).2
+      have hvt := (Finset.mem_sdiff.mp hv).2
+      have hmem : w ∈ f v := h ▸ (hf w hwt).2.1
+      exact (Finset.mem_insert.mp ((hf v hvt).2.2 hmem)).resolve_right hwt
+  rw [Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+    Fintype.card_fin, htc, Finset.card_erase_of_mem ht] at hcard
+  have hpos := Finset.card_pos.mpr ⟨t, ht⟩
+  omega
+
+end W112
