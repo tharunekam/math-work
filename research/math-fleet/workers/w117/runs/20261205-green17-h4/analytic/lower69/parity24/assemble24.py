@@ -38,10 +38,26 @@ selected=[(numbers['green17-sparse24-base'],'prepare-objects.tar.xz')]
 selected += [(numbers[f'green17-sparse24-shard-{i}'],f'shard{i}-objects.tar.xz') for i in range(24)]
 selected += [(numbers['green17-sparse24-final-derivation'],'link-objects.tar.xz')]
 records=[];counts={};seen_pages=set();seen_facts=set();tmp=Path(tempfile.mkdtemp())
+receipt_dir=results/'signed-module-evidence'
+receipt_dir.mkdir(exist_ok=True)
+def save_receipts(z,item):
+    target=receipt_dir/str(item['id'])
+    target.mkdir(exist_ok=True)
+    for member in z.namelist():
+        name=Path(member)
+        if member.endswith('/') or name.is_absolute() or '..' in name.parts:continue
+        if name.suffix not in {'.json','.log','.txt'}:continue
+        if z.getinfo(member).file_size>16777216 and name.suffix!='.log':continue
+        if name.name.lower() in {'cache.log','cache-download.log'}:continue
+        out=target/name
+        out.parent.mkdir(parents=True,exist_ok=True)
+        with z.open(member) as src,out.open('wb') as dst:shutil.copyfileobj(src,dst)
+
 for item,member in selected:
     archive=tmp/'download.zip';download(item,archive)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
+        save_receipts(z,item)
         if member=='prepare-objects.tar.xz':
             manifest=json.loads(z.read('manifest.json'))
             assert (manifest['base'],manifest['all_steps'],manifest['all_hints'],manifest['empty'],manifest['original_inputs_used'])==(34494,141069,6429216,203288,8053)
@@ -64,6 +80,7 @@ assert seen_facts=={f"BoolFacts{pg['page']:04}" for pg in manifest['pages']}
 item=geo['green17-sparse24-original'];archive=tmp/'geom.zip';download(item,archive)
 with zipfile.ZipFile(archive) as z:
     assert z.testzip() is None
+    save_receipts(z,item)
     checked={n:h for h,n in (ln.split() for ln in z.read('module-checksums.txt').decode().splitlines())}
     unpack(z,'original24-receipt.tar.xz',checked,lambda name:name.endswith('.olean'))
     for i in range(126):
@@ -72,3 +89,7 @@ with zipfile.ZipFile(archive) as z:
     records.append((item['id'],item['digest'],126))
 archive.unlink()
 (results/'assembly-record.json').write_text(json.dumps({'signed_archives':records,'proof_modules':len(seen_pages),'fact_modules':len(seen_facts),'original_groups':126,'used_original':8053},indent=2)+'\n')
+
+with tarfile.open(results/'signed-module-evidence.tar.xz','w:xz') as archive:
+    archive.add(receipt_dir,arcname='signed-module-evidence')
+shutil.rmtree(receipt_dir)
