@@ -1,0 +1,90 @@
+name: W104 A401119 child checks after upstream parent landing
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-official-reduction-landed.yml'
+      - 'research/math-fleet/workers/w104/runs/official-reduction-landed/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact W104 candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/official-reduction-held
+            research/math-fleet/workers/w104/runs/official-reduction-landed
+            research/math-fleet/workers/w104/runs/official-reduction-steps
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out upstream checker and canonical prerequisite
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a401119.lean
+            /reductions/oeis-a401119.R1.lean
+      - name: Bind the live upstream commit, parent and formal-conjectures pin
+        id: upstream
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd checker
+          current_commit=$(git rev-parse HEAD)
+          parent_blob=$(git rev-parse HEAD:reductions/oeis-a401119.R1.lean)
+          [[ "$parent_blob" == fca9c3e9901d6656f5808efe1e2b0d30591d28d9 ]]
+          formal_commit=$(python3 -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')
+          [[ "$formal_commit" =~ ^[a-f0-9]{40}$ ]]
+          echo "head=$current_commit" >> "$GITHUB_OUTPUT"
+          echo "formal=$formal_commit" >> "$GITHUB_OUTPUT"
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.upstream.outputs.formal }}
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and download Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/bootstrap"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-before-cache.log"
+          lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
+          df -h . >"$GITHUB_WORKSPACE/bootstrap/disk-after-cache.log"
+      - name: Check all three proof files against the merged reduction
+        shell: bash
+        env:
+          CHECKER_HEAD: ${{ steps.upstream.outputs.head }}
+        run: |
+          set -euo pipefail
+          runs="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs"
+          python3 -I "$runs/official-reduction-landed/verify-landed-children.py" --canonical-commit "$CHECKER_HEAD" --checker checker --formal formal --manifest "$runs/official-reduction-held/HELD.json" --proofs "$runs/official-reduction-steps/proofs" --results results
+      - name: Preserve exact egress-independent checker receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-official-reduction-landed-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            bootstrap/
