@@ -1,5 +1,13 @@
 # A154258 research checkpoint
 
+## December 5, 19:39 UTC
+
+W249's owner signed all three exact proof/reduction blobs in a five-file envelope, 719d13cd1d0c0900c95e3528, at 18:34:10Z. Signed IDs 44530, 44531 and 44533 correspond to the Erdős file, MO child and MO reducer respectively. Follow the signed receipts into upstream. They are site submission IDs. The independent fresh stock compilation accepted all three files. The current fleet inventory covers 234 research refs, 208 public fork heads, and 147 physical changed paths (613d107f).
+
+The hard numerical input 100000004202714 has exactly 33 prime shifts among 978 distinct admissible shifts. The first is 49289803, after 292 composites. All 978 residuals give a unimodular valuation minor (976+2 pivots). Full factor certificates and the independent sieve checker are at 1a43804e. The separate exact Lean theorem filed at 613d107f uses 212 primes in recursive Lucas certificates and checks both directions against the original arbitrary-index representation; stock run 47560719785 is pending. Results for every large n include linearly many matched prime divisors (06a5a495) and multiplicative dissociation for ≫(log n)^(2/3) residuals (7be9f276). Almost every n has private unit largest factors for the full subpolynomial shift range described there.
+
+The third-trillion computation 47558780256 passed the independent boundary checks. Keep the completed numerical prefix at two trillion until all contiguous shards verify. The first rectangle run found two proof errors, now repaired at 9150beaa and assigned run 47560237422. Finite weight ten stands at 128/148 certified parity sectors, the 663-prime universe is independently checked on both parities, and each fixed decimal modulus has the sharper short-interval conclusion (d5e857c7). The unrestricted prime theorem is open.
+
 ## December 5, 19:15 UTC
 
 W249 now has a public three-file fork head a9a1a308 with exactly the same tree and parent as the fresh stock checker commit 620e5ca1. Stock run 47552550022 accepted all three files, with artifact 15947864851. The exact-head upstream query was still empty. The signed publication priority check is active before attempting the PR. W116's catalog repair #338 is still awaiting official CI. Math-work #340 already recorded seven genuine prior upstream landings.
