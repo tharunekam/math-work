@@ -1,0 +1,45 @@
+name: W113 native core-deletion threshold
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-deletions/check-minimum.json
+      - research/math-fleet/workers/w113/notes/vega-deletions/ColumnDeletionMinimum.lean
+      - research/math-fleet/workers/w113/notes/vega-deletions/verify_deletion_minimum.py
+permissions:
+  contents: read
+jobs:
+  threshold:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/notes/vega-deletions/
+      - uses: ./.github/actions/w113-modular-lean
+      - name: Verify both registered imports and the exact core-deletion minimum
+        shell: bash
+        run: |
+          set -euo pipefail
+          marker=research/math-fleet/workers/w113/notes/vega-deletions/check-minimum.json
+          test -f "$marker"
+          python3 -c 'import hashlib,json,pathlib,sys; p=pathlib.Path(sys.argv[1]); m=json.loads(p.read_text()); assert m["source_sha256"] == hashlib.sha256(p.with_name("ColumnDeletionMinimum.lean").read_bytes()).hexdigest()' "$marker"
+          mkdir -p "$RUNNER_TEMP/column-threshold"
+          python3 -S research/math-fleet/workers/w113/notes/vega-deletions/verify_deletion_minimum.py --work-dir "$RUNNER_TEMP/column-threshold" 2>&1 | tee "$RUNNER_TEMP/column-threshold/native-check.txt"
+      - name: Preserve original compiler output and native object
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-native-deletion-threshold
+          path: |
+            ${{ runner.temp }}/column-threshold/native-check.txt
+            ${{ runner.temp }}/column-threshold/native-deletion-minimum.json
+            ${{ runner.temp }}/column-threshold/native-deletion-minimum.log
+            ${{ runner.temp }}/column-threshold/ColumnDeletionMinimum.olean
+            ${{ runner.temp }}/column-threshold/ColumnDeletionMinimum.lean
+          if-no-files-found: warn
+          retention-days: 30
