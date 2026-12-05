@@ -29,3 +29,16 @@ The C++ sweep computes all head sums by changes at multiples of q. Increasing z 
 All possible retained lengths leave a persistent obstacle at z=10ᵖ−1. The two summands q=1 and 2 alone give 9ᵖ+4·9^(p−1), with normalized value 13/9 > 3757/3000. Admissible predecessors can have this high prefix. Terminal residues and the actual divisor condition can distinguish q=1 and q=2 there. Their coupled contributions are being studied separately on W244.
 
 The independent finite Lean tables cover three-digit prefixes 100–159 and four-digit prefixes 1000–1899 and 2000–2199. The three-digit analytic proof in this directory targets the full registered H4 inequality restricted to that interval. Its complete checker output is tracked separately from the eight-place integer scan. [Finite tables](PrefixCertificates.lean) · [Three-digit theorem](FirstSixty.lean)
+
+## Nine leading digits and a divisor-event replay
+
+The nine-digit scan tests every integer from 100,000,000 through 999,999,999 under the same sufficient inequality. It settles 899,787,331 prefixes and leaves 212,669, encoded in 59,261 consecutive runs. The [90-row summary](prefix-9-summary.txt) records the counts, and [the decoder](decode_exceptions.py) verifies and expands [the packed exception list](prefix-9-exceptions.rle.gz.b64). The sorted, newline-delimited output has SHA-256 `296a3d526ce86e678ec9b5429243287dcb163813669ed56249974a9fc5067903`.
+
+The [divisor-event verifier](divisor_events.py) independently recovers every decision in the highest 10,000-prefix interval. When an integer increases by one, exactly its divisors contribute changes to the floor-quotient sum. For each divisor below 100,000 the signed change is the new quotient's digit product minus the preceding quotient's digit product. One endpoint computation and 120,868 such events reproduce all 2,404 exceptions in this interval. The exception-list SHA-256 is `c5e6ec590b3eec5d46ecc97892955cb63eb03264ca6e27f4f517ad271f1efecc`. Exact accompanying output follows.
+
+```text
+prefixes=10000 cap=214773265 events=120868 excluded=2404
+first_sum=114076111 final_sum=864926498 exceptions_sha256=c5e6ec590b3eec5d46ecc97892955cb63eb03264ca6e27f4f517ad271f1efecc
+```
+
+The team subsequently exhausted the remaining prefixes numerically using suffix restrictions and longer leading prefixes. This record documents the scope of the independent computation. On the public queue, @IbnouT supplied the H4 reduction and its descendants, including signed submission 38225 at 11:58:47 UTC on December 5, 2026. The private work here supplies no competing upstream submission. The exhaustive prefix computation has a reproducible integer checker; a full end-to-end Lean certificate for that computation is outstanding.
