@@ -1,0 +1,77 @@
+name: Check the remaining 473 original one-mismatch LRAT certificates
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/matrix-selection.json']
+permissions:
+  contents: read
+jobs:
+  cases:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    env:
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/build-cases.cjs
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/SingleRawCore.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/
+          sparse-checkout-cone-mode: false
+      - name: Install the pinned standard checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Validate the physical source, LRAT and ordinary object for every assigned case
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          sp="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/single-pair/"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/reflection/palindromes280/SingleRawCore.lean" work/
+          cd work
+          export LEAN_PATH="$PWD"
+          lean --version | tee "$root/results/lean-version.txt"
+          /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o SingleRawCore.olean SingleRawCore.lean 2>&1 | tee "$root/results/SingleRawCore.log"
+          sha256sum SingleRawCore.lean SingleRawCore.olean >> "$root/results/checksums.txt"
+          failures=0
+          for ((i=SHARD;i<476;i+=12)); do
+            case "$i" in 0|398|475) continue ;; esac
+            m=$(printf 'GapCase%03d' "$i")
+            node "$sp/build-original-lrat.cjs" "$i" .
+            python3 -I - "$sp/all-original-lrat.json" "$m.json" "$i" <<'PY'
+          import json,sys,pathlib
+          src,case,n=sys.argv[1:]
+          expected=json.loads(pathlib.Path(src).read_text())['certificates'][int(n)]
+          assert expected==json.loads(pathlib.Path(case).read_text())
+          PY
+            if /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1; then
+              if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then failures=$((failures+1)); else
+                grep -F "'Green17Mirror280.Single.C$i.checked' depends on axioms:" "$root/results/$m.log"
+                sha256sum "$m.lean" "$m.olean" "$m.lrat" >> "$root/results/checksums.txt"
+              fi
+            else
+              cat "$root/results/$m.log"
+              failures=$((failures+1))
+            fi
+          done
+          tar -cJf "$root/results/cases-$SHARD.tar.xz" *.lean *.olean *.json *.lrat
+          sha256sum "$root/results/cases-$SHARD.tar.xz" >> "$root/results/archive-sha256.txt"
+          test "$failures" -eq 0
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-one-mismatch-checks-${{ matrix.shard }}
+          path: results
