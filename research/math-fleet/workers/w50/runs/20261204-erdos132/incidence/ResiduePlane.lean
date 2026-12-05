@@ -10,6 +10,7 @@ variable {R F : Type*} [CommRing R] [IsDomain R] [Field F] [CharP F 2] [LinearOr
 
 def norm (z w : R × R) : R := (z.1-w.1)^2 + (z.2-w.2)^2
 
+omit [IsDomain R] [LinearOrder F] in
 /-- A prefix through an even index gives the first formula for the norm.
 If the even digit agrees too, its vanishing sum in the residue field yields
 the extra factor of two in the odd-index formula. -/
@@ -41,6 +42,7 @@ theorem has_leading (rho : R →+* F) (lift : F → R) (tail : R → R)
     rw [score, odd, ←val]
     exact LeadingNorm.odd rho k a b c hc
 
+omit [IsDomain R] [CharP F 2] [LinearOrder F] in
 /-- If the powers of two separate ring elements, then alternating sum
 and second-coordinate digits separate distinct ordered pairs. -/
 theorem digits_separate (rho : R →+* F) (lift : F → R) (tail : R → R)
