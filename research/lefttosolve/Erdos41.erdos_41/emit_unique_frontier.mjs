@@ -78,7 +78,7 @@ function emitFile(name,imports,body,last) {
   const src='module\nprelude\n'+headers+'\n\n@[expose] public section\nnamespace '+space+'\n'+
     'set_option maxRecDepth 65536\nset_option maxHeartbeats 1200000000\n'+
     'set_option exponentiation.threshold 65536\nset_option Elab.async false\n\n'+
-    body.join('\n\n')+'\n\nend '+space+'\n#print axioms '+space+'.'+last+'\n';
+    body.join('\n\n')+'\n\nend '+space+'\n'+[last].flat().map(t=>'#print axioms '+space+'.'+t).join('\n')+'\n';
   writeFileSync(join(directory,name+'.lean'),src);
   modules.push(name);
 }
@@ -143,6 +143,30 @@ prove(root,[0],{append(_,s){main.push(s)}},skipped);
 const nodes=target.slice(1).map((_,i)=>declName(target.slice(0,i+1),true));
 main.push('theorem '+witnessName+' : FrontierUniquePath.Check '+cap+' '+deadline+' 1 [0] '+list(target.slice(1))+
   ' :=\n  ⟨'+[...nodes,'trivial'].join(',')+'⟩');
-emitFile(moduleName,rootImports,main,witnessName);
+const qString=String(q), pString=String(p);
+main.push('def row : List Nat := '+list(target));
+main.push('theorem unique (f : Fin '+n+' → Nat) (strict : ∀i j,i<j → f i<f j)\n'+
+  '    (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))\n'+
+  '    (caps : ∀i,'+qString+'*f i≤'+pString+'*(i.val+1)^3) : List.ofFn f=row := by\n'+
+  '  have first : '+qString+'*f 0≤'+pString+' := caps 0\n'+
+  '  have lim (i : Fin '+n+') : f i≤'+pString+'*(i.val+1)^3/'+qString+' := by\n'+
+  '    apply (Nat.le_div_iff_mul_le (by decide : 0<'+qString+')).mpr\n'+
+  '    simpa only [Nat.mul_comm '+qString+'] using caps i\n'+
+  '  exact FrontierUniquePath.indexed '+cap+' '+deadline+' '+(n-1)+' _ rfl certificate (by decide) f (by omega) strict valid lim');
+const binding=target.findIndex((x,i)=>BigInt(q)*BigInt(x)===BigInt(p)*BigInt(i+1)**3n);
+const audited=[witnessName,'unique'];
+if(binding>=0) {
+  rootImports.push('GlobalCubicRigidity');
+  const type='GlobalCubicCertificate.Attains row '+n+' '+pString+' '+qString+' '+binding;
+  main.push('theorem attained : '+type+' :=\n'+
+    '  ⟨by decide,by decide,SortedTripleMask.b3_of_pass _ (by decide +kernel),by decide,by decide,by decide⟩');
+  main.push('theorem sharp : (∀f : Fin '+n+' → Nat, (∀i j,i<j → f i<f j) →\n'+
+    '    PrefixTransplant.B3 (fun a => ∃i,f i=a) → ∃i,'+pString+'*(i.val+1)^3≤'+qString+'*f i) ∧\n'+
+    '    '+type+' := ⟨GlobalCubicRigidity.lower_of_unique attained unique,attained⟩');
+  main.push('theorem optimizer : FrontierMinimax.numerator '+qString+' '+n+'='+pString+' :=\n'+
+    '  GlobalCubicRigidity.exact_of_unique (by decide) attained unique');
+  audited.push('attained','sharp','optimizer');
+}
+emitFile(moduleName,rootImports,main,audited);
 writeFileSync(join(directory,moduleName+'.frontier.json'),JSON.stringify({...profile,modules},null,2)+'\n');
 console.log(JSON.stringify({module:moduleName,states:root.work,modules:modules.length,lanes:phases.length}));
