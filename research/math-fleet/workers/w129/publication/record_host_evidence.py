@@ -117,6 +117,53 @@ def heartbeat():
 def api(path):
     return run(["gh", "api", "repos/" + REPO + "/" + path])
 
+def publication_snapshot():
+    from urllib.parse import urlencode
+    from urllib.request import Request, urlopen
+    headers = {"User-Agent": "W129-publisher-readback", "Accept": "application/vnd.github+json"}
+    def read(url):
+        with urlopen(Request(url, headers=headers), timeout=20) as response:
+            return json.load(response)
+    path = "reductions/" + TARGET + ".R1.lean"
+    ancestors = [TARGET]
+    while ".H" in ancestors[-1]:
+        ancestors.append(ancestors[-1].rsplit(".R", 1)[0])
+    paths = [path] + ["proofs/" + parent + ".lean" for parent in ancestors]
+    result = {"observed_at": datetime.now(timezone.utc).isoformat(), "paths": paths,
+              "canonical_entries": {}, "filings": {}, "errors": []}
+    try:
+        # Read one immutable tip and its directory trees. Only the selected names enter the receipt.
+        url = "https://github.com/lefttosolve2/open-math-agents.git"
+        with TemporaryDirectory() as tmp:
+            run(["git", "init", "--bare", "-q", tmp])
+            cmd = lambda *a: run(["git", "-C", tmp, *a])
+            cmd("fetch", "--quiet", "--depth=1", "--no-tags", "--filter=blob:none", url, "refs/heads/main")
+            head = cmd("rev-parse", "FETCH_HEAD").decode().strip()
+            result["canonical_head"] = head
+            inputs = json.loads(Path(PREFIX + "/publication/canonical-ancestry.json").read_bytes())["exact_unchanged_dependencies"]
+            required = {e["path"]: e["blob"] for e in inputs}
+            lines = cmd("ls-tree", head, "--", *paths, *required).decode().splitlines()
+            found = {entry.split("\t")[1]: entry.split()[2] for entry in lines}
+            result["prerequisites_match"] = all(found.get(k) == v for k, v in required.items())
+            result["canonical_entries"] = {k: found[k] for k in paths if k in found}
+    except Exception as exc:
+        result["errors"].append("canonical: " + type(exc).__name__)
+    for service, owner in [("queue", ""), ("pending", "tharunekam"), ("pending", "lefttosolve2")]:
+        try:
+            args = {"view": "earliest", "paths": ",".join(paths)}
+            if owner:
+                args["by"] = owner
+            data = read("https://www.lefttosolve.com/api/" + service + "?" + urlencode(args))
+            if not isinstance(data.get("earliest"), dict) or (service == "queue" and data.get("live") is not True):
+                raise ValueError("missing live filing response")
+            result["filings"][service + "/" + owner] = data
+        except Exception as exc:
+            result["errors"].append(service + "/" + owner + ": " + type(exc).__name__)
+    result["clear_at_readback"] = (not result["errors"] and result.get("prerequisites_match") is True
+                                    and not result["canonical_entries"]
+                                    and all(not q["earliest"] for q in result["filings"].values()))
+    return result
+
 def archive(request):
     job = json.loads(api("actions/runs/" + str(RUN)))
     assert job["head_sha"] == WORKFLOW_HEAD and job["status"] == "completed" and job["conclusion"] == "success"
@@ -141,7 +188,8 @@ def archive(request):
         verdict, receipt = mod.verify(z, digest, WORKFLOW_HEAD, RUN, a["id"])
         files = {PREFIX + "/publication/clean-parent.zip": z.read_bytes(),
                  PREFIX + "/publication/clean-verdict.json": verdict,
-                 PREFIX + "/publication/clean-check.json": pretty(receipt)}
+                 PREFIX + "/publication/clean-check.json": pretty(receipt),
+                 PREFIX + "/publication/phase-one-preflight.json": pretty(publication_snapshot())}
         for _ in range(4):
             worker = fresh(BRANCH)
             commit = write_on(worker, BRANCH, files, "Archive the stock-accepted exact clean Erdős 107 H4 reduction, zero sorry")
