@@ -17,7 +17,7 @@
   "upstream_pr": null,
   "proof_complete": false,
   "phase": "research",
-  "as_of": "2026-12-05T19:02:04Z",
+  "as_of": "2026-12-05T19:15:36Z",
   "research": {
     "translation": "033ec43d",
     "multiplier_and_barriers": "a49879b7",
@@ -266,22 +266,26 @@
     "canonical_lower_73_verdict": "ACCEPTED on d301d351903c5dae729c88c9c566506f2934f9d7; see research.weighted_finite_73.official_lower_receipt",
     "centered_displacement_asymptotic": {
       "status": "PROVED_ON_PAPER",
-      "source_commit": "6bdc6ffbc6323fd49eaa9d509fafc0fcbfa4fce4",
+      "source_commit": "fb4d064f8ae406a5d460831cff38589230a10265",
       "path": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/CENTERED-DISPLACEMENT.md",
-      "blob": "c61e485b862d8d980adfecca173e4616bc1003f0",
+      "blob": "c55bee4404495cf862aaee12b475ef286b182cad",
       "statement": "Each point c of a length N prime residue cover differs on k assigned classes at primes ≤z. Uniformly for √x≤z≤x, min(max(c−min I,max I−c),x²) ≤ A x (x/z)^512 exp(C k). The published bound (1.2) of FGKMT forces Ω(log log x) displaced primes below x/(log x)^(1/1024) for every actual optimizer and every c in it.",
       "lean_kernel_checked": false,
-      "root_asymptotic_solved": false
+      "root_asymptotic_solved": false,
+      "scope": "Independent derivation of a consequence of Brunel’s earlier and stronger anchor-displacement results.",
+      "prior_art": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/PRIOR-ART-AND-SCOPE.md"
     },
     "large_cover_displacement_exponent": {
       "status": "PROVED_ON_PAPER",
-      "source_commit": "be1491df3e6ec779e8b7ee6e619b212b7349deaa",
+      "source_commit": "fb4d064f8ae406a5d460831cff38589230a10265",
       "path": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/DISPLACEMENT-EXPONENTS.md",
-      "blob": "a667158ab9d9640d885547255eeec3b5ee64fbe0",
+      "blob": "c39f014a5deea560b7209f44348dba0406a0570c",
       "assumption": "N ≥ x(log x)^(1−o(1)), including the established maximizing length Y(x).",
       "statement": "Whenever u≥1,v≥0 satisfy u(1+v)<sqrt(e), every c of such an interval disagrees with more than (log log x)^u assigned primes q≤x/(log x)^v; e.g. u=3/2,v=1/16.",
       "lean_kernel_checked": false,
-      "root_asymptotic_solved": false
+      "root_asymptotic_solved": false,
+      "scope": "Independent derivation of a consequence of Brunel’s earlier and stronger anchor-displacement results.",
+      "prior_art": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/PRIOR-ART-AND-SCOPE.md"
     },
     "canonical_symmetric_repaired": {
       "status": "ACCEPTED",
@@ -319,9 +323,9 @@
     },
     "two_sieve_displaced_primes": {
       "status": "PROVED_ON_PAPER",
-      "source_commit": "c82c4f44a13d7e70208377a2d2dfc0c0f9a2584d",
+      "source_commit": "fb4d064f8ae406a5d460831cff38589230a10265",
       "path": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/TWO-SIEVE-DISPLACEMENT.md",
-      "blob": "5b5515305c1be91e1393f5d779be798f8d6d8e21",
+      "blob": "13eb68d69250597305ca6d3f88122f4b5aeffefa",
       "linear_length": "For each γ<1/4 and every interval N≥8x+1, every c displaces >x^γ primes through x, for all sufficiently large x (0<γ).",
       "localized": "For each fixed β∈(0,1] and N≥4x sqrt(log x)+1, every c displaces >exp(c_β(log log x)^2) primes through βx, for all sufficiently large x.",
       "inputs": [
@@ -333,7 +337,18 @@
       ],
       "independent_review": "Localized proof reviewed by a separate fleet worker, including both levels, class densities, CRT, and remainder bounds.",
       "lean_kernel_checked": false,
-      "root_asymptotic_solved": false
+      "root_asymptotic_solved": false,
+      "scope": "Independent derivation of a consequence of Brunel’s earlier and stronger anchor-displacement results.",
+      "prior_art": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/PRIOR-ART-AND-SCOPE.md"
+    },
+    "prior_anchor_reconciliation": {
+      "source_commit": "fb4d064f8ae406a5d460831cff38589230a10265",
+      "path": "research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/continuation/PRIOR-ART-AND-SCOPE.md",
+      "prior_work": "François Brunel, 12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2, couverture_par_echelles_687.tex Git blob 385b3ab5286eff964816bf4b40c9d9a9abc1ffc2. The global, fixed-fraction and weaker displacement estimates below are prior consequences. Finite two-sided charging likewise appears in AncresLocales687.lean.",
+      "existing_FGKMT_submission": "https://github.com/lefttosolve2/open-math-agents/pull/186582",
+      "existing_FGKMT_size_exception": "https://github.com/lefttosolve2/open-math-agents/pull/186487",
+      "external_check_status": "Open direct submission; accepted local checker results reported by its author, no independent acceptance asserted.",
+      "root_status": "IN_PROGRESS"
     }
   }
 }

@@ -1,5 +1,7 @@
 # A stronger displacement count on intervals of Rankin scale
 
+François Brunel previously obtained stronger anchor-displacement results with the same prime-mark method. This note records an independent derivation. See [the precise prior-art comparison](PRIOR-ART-AND-SCOPE.md).
+
 Suppose that a contiguous interval \(I\) of \(N\ge x(\log x)^{1-o(1)}\) integers is covered by one residue \(a_q\bmod q\) at each prime \(q\le x\). Fix \(u\ge1\), \(v\ge0\) such that
 \[
  u(1+v)<\sqrt e .

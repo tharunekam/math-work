@@ -1,5 +1,7 @@
 # Prime marks and displaced covering residues
 
+François Brunel previously obtained stronger anchor-displacement results with the same prime-mark method. This note records an independent derivation. See [the precise prior-art comparison](PRIOR-ART-AND-SCOPE.md).
+
 Let every prime \(q\le x\) carry one residue \(a_q\bmod q\), and suppose their union covers all integers of a nonempty interval \(I\) of length \(N\). Fix **any** integer \(c\in I\). Put \(L=\max(c-\min I,\max I-c)\), \(T=\min(L,\lfloor x^2\rfloor)\), and
 \[
  D(z,c)=\{q\le z:q\text{ prime},\quad a_q\not\equiv c\pmod q\},\qquad k=|D(z,c)|.
