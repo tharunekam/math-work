@@ -34,7 +34,7 @@ theorem no_bound (f : Nat → Nat) (G : Nat) (inc : Increasing f)
     have ex : j+(L-j)=L := by omega
     calc
       m j*m j*r j=(base*base)*((4^j*4^j)*16^(L-j)) := by dsimp [m,r]; ac_rfl
-      _=n := by rw [pair,←Nat.pow_add,ex]
+      _=n := by rw [pair,←Nat.pow_add 16 j (L-j),ex]
   have disjoint (i j : Nat) (lt : i<j) : 2*m i≤m j := by
     have b : 4^(i+1)≤4^j := power_mono (by decide) (by omega)
     rw [Nat.pow_succ] at b
