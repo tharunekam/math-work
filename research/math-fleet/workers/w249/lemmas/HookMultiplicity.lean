@@ -43,7 +43,7 @@ theorem colPosition_inj {μ : YoungDiagram} {m n i j : ℕ}
 theorem boundary_of_hook {μ : YoungDiagram} {m n d i j : ℕ} (hs : μ.cells ⊆ rectangle m n)
     (hc : (i,j) ∈ μ) (hd : hookLength μ.cells (i,j) = d) :
     rowPosition μ m i = colPosition μ m j + d := by
-  have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hc)).1
+  have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hc)).1
   have he := hookLength_position hs hi hc
   have hl := boundary_cell_lt hs hi hc
   omega
@@ -57,14 +57,14 @@ theorem count_shape_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆ r
   apply Finset.card_bij (fun c _ => colPosition μ m c.2)
   · rintro ⟨i,j⟩ hc
     obtain ⟨hm,hh⟩ := Finset.mem_filter.mp hc
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
-    have hj := (Finset.mem_product.mp (hs hm)).2
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hm)).1
+    have hj : j ∈ Finset.range n := (Finset.mem_product.mp (hs hm)).2
     have he := boundary_of_hook hs hm hh
     have hl := rowPosition_lt hs hi
     have hj' : colPosition μ m j ∈ horizontalPositions μ m n :=
       Finset.mem_image.mpr ⟨j,hj,rfl⟩
     apply Finset.mem_filter.mpr
-    refine ⟨Finset.mem_range.mpr (by omega), ?_, ?_⟩
+    refine ⟨Finset.mem_range.mpr (by change colPosition μ m j < m+n-d; omega), ?_, ?_⟩
     · exact (horizontal_iff_not_vertical hs (colPosition_lt (Finset.mem_range.mp hj))).1 hj'
     · exact Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr hi,he⟩
   · rintro ⟨i,j⟩ ha ⟨k,l⟩ hb h
@@ -73,9 +73,10 @@ theorem count_shape_hooks {μ : YoungDiagram} {m n d : ℕ} (hs : μ.cells ⊆ r
     have eqcol : j=l := colPosition_inj hs h
     have h₁ := boundary_of_hook hs hai had
     have h₂ := boundary_of_hook hs hbi hbd
-    have hi := Finset.mem_range.mp (Finset.mem_product.mp (hs hai)).1
-    have hk := Finset.mem_range.mp (Finset.mem_product.mp (hs hbi)).1
-    have eqrow : i=k := rowPosition_inj hi hk (by simpa only [h₁,h₂,eqcol])
+    have hi : i < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hai)).1
+    have hk : k < m := Finset.mem_range.mp (Finset.mem_product.mp (hs hbi)).1
+    have eqrow : i=k := rowPosition_inj (μ := μ) hi hk
+      (h₁.trans ((congrArg (fun q => colPosition μ m q + d) eqcol).trans h₂.symm))
     exact Prod.ext eqrow eqcol
   · intro u hu
     obtain ⟨hr,hn,hv⟩ := Finset.mem_filter.mp hu
