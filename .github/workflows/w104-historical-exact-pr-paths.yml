@@ -1,0 +1,41 @@
+name: W104 byte-level historical PR priority for 122 fleet destinations
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-historical-exact-pr-paths.yml'
+      - 'research/math-fleet/workers/w104/runs/publication-audit/join_historical_pr_paths.py'
+permissions:
+  contents: read
+jobs:
+  priority:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/publication-audit
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d9702a4d39864f3f6a06aaa3d9f0923da5bda8ec
+          path: history
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w119/path-index/portable
+      - name: Verify both XZ archives and join all 7,664 historical PR snapshots
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="worker/research/math-fleet/workers/w104/runs/publication-audit"
+          idx="history/research/math-fleet/workers/w119/path-index/portable"
+          python3 "$src/join_historical_pr_paths.py" "$src/HISTORICAL-122-SCOPE.json" "$idx" evidence
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-122-destinations-pr-inventories
+          path: evidence
+          if-no-files-found: error
