@@ -122,7 +122,8 @@ def main():
         prereq = row["verdict"]["prerequisite"]
         prereq_blob = PARENT_BLOB if prereq == PARENT else records[prereq]["blob"]
         assert git(args.fork_repo, "rev-parse", clean + ":" + prereq).decode().strip() == prereq_blob
-        assert row["checked"] == clean
+        checked_tree = row["record"]["files"]["clean.commit"].splitlines()[0].removeprefix("tree ")
+        assert git(args.fork_repo, "rev-parse", clean + "^{tree}").decode().strip() == checked_tree
         assert row["record"]["base"] == base
         source = ROOT + "/" + path
         receipt = ROOT + "/receipts/" + Path(path).stem + ".json"
@@ -130,7 +131,8 @@ def main():
         write_exact(intake / receipt, row["raw"])
         run = str(row["record"]["workflow_run"])
         registry["files"].append({
-            "author_worker":"w844", "blob":row["blob"], "checked_against":clean,
+            "author_worker":"w844", "blob":row["blob"], "checked_against":row["checked"],
+            "submission_commit":clean, "verified_tree":checked_tree,
             "checker_run":"https://github.com/tharunekam/math-work/actions/runs/"+run,
             "formal_commit":FC, "kind":"new reduction" if path.startswith("reductions/") else "new exact proof",
             "source_branch":"research/math-fleet/w844", "source_commit":row["record"]["worker"],
