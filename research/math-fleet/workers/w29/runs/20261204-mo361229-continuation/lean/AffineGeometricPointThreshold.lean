@@ -27,6 +27,7 @@ theorem affine_point_threshold_of_monic_model
   obtain ⟨hQ, a, b, ha, hb, ⟨e⟩⟩ :=
     Field.exists_common_principal_open_of_hypersurface_model ht hP hker hgen A
   letI : IsDomain Q := hQ
+  letI : Nontrivial (AdjoinRoot P) := (inferInstance : Nontrivial Q)
   have hdimQ : ringKrullDim Q = (d : WithBot ℕ∞) + 1 := ringKrullDim_monic_model k d P hP
   have hdimA := (ringKrullDim_eq_of_common_principal_open k A Q a b ha hb e).trans hdimQ
   refine ⟨hdimA, fun ε hε => ?_⟩
