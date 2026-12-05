@@ -1,0 +1,7 @@
+# Eight-section continuation for MO 460505
+
+The construction starts with W124's 117-block direction packing at `2db8c94d9a0cf5660590a4fc1a28d9fe4ad6573f:research/math-fleet/workers/w124/directions/five-sections/model-eight-planes`. Its first four disjoint sets of 13 directions support Steiner triple systems. Taking both opposite signs on each set gives eight disjoint external planes. W102 retains the original geometry.
+
+The 104 required physical secants have distinct triples in the four projected systems. Any additional block must meet each of those sets in at most one point, because each pair of directions in a prescribed set already has its unique secant. Removing a secant and changing its three outside points preserves its required triple, provided the resulting block still meets each other prescribed set in at most one direction and repeats no pair in the retained packing. For each line of a projected system the two prescribed signed triples can then be glued in a 13-point rooted plane. This reduces an enlargement to joint packing of the altered secants and additional six-cliques in the residual direction-pair graph.
+
+The support claim is generation 2 at `af5fce2b08921b4181f74c20c37483f75876b282`, scope `noncyclic-direction-design-positive-gluing`, operations key `cleanup:support-7539accd38e1c1da72cf9f68ef53e9a2f13d3ff5d6f41d511065173c5b4e8a7f`. Candidate tables will be checked on their actual 66 directions and 133 points. Full local pair coverage requires 143 direction blocks.
