@@ -41,7 +41,10 @@ private theorem center_shift (s : Nat → Int → Bool) (N p : Nat) (clock : Rep
     (t : Nat) (late : N≤t) (j : Nat) : s (t+p*j) 0=s t 0 := by
   induction j with
   | zero => simp
-  | succ j ih => rw [Nat.mul_succ,←Nat.add_assoc,clock (t+p*j) (by omega),ih]
+  | succ j ih =>
+    rw [Nat.mul_succ,←Nat.add_assoc]
+    have h : s (t+p*j+p) 0=s (t+p*j) 0 := clock (t+p*j) (by omega)
+    exact h.trans ih
 
 /-- At every prescribed center-clock phase, a fixed eastern prefix of any
 width d occurs arbitrarily late with two distinct extensions to width d+p.

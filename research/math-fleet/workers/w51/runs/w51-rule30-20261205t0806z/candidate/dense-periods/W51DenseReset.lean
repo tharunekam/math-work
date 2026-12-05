@@ -35,26 +35,31 @@ set_option maxHeartbeats 10000000 in
 private theorem table : ∀ (mode : Bool) (i : Fin 15) (x : Fin 64), Certified mode i.val x.val :=
   by decide +kernel
 
+private theorem certified (mode : Bool) (i x : Nat) (hi : i<15) (hx : x<64) : Certified mode i x :=
+  table mode ⟨i,hi⟩ ⟨x,hx⟩
+
 theorem lower (mode : Bool) (n i x : Nat) (hi : i<15) (hx : x<64)
     (witness : Reaches mode n i x) : 0<mark mode i x ∧ mark mode i x≤n+1 := by
   induction n generalizing i x with
   | zero =>
-    have e := (table mode ⟨i,hi⟩ ⟨x,hx⟩).1.mpr witness
-    omega
+    have e : mark mode i x=1 := (certified mode i x hi hx).1.mpr witness
+    rw [e]
+    decide
   | succ n ih =>
     obtain ⟨w,z,reaches⟩ := witness
-    obtain ⟨a,b,bounds⟩ := (table mode ⟨i,hi⟩ ⟨x,hx⟩).2.1 w z
+    obtain ⟨a,b,bounds⟩ := (certified mode i x hi hx).2.1 w z
     obtain ⟨pos,short⟩ := ih _ _ a b reaches
     obtain ⟨here,distance⟩ := bounds pos
-    exact ⟨here,by omega⟩
+    exact ⟨here,Nat.le_trans distance (Nat.succ_le_succ short)⟩
 
 theorem attain (mode : Bool) (n i x : Nat) (hi : i<15) (hx : x<64)
     (price : mark mode i x=n+1) : Reaches mode n i x := by
   induction n generalizing i x with
-  | zero => exact (table mode ⟨i,hi⟩ ⟨x,hx⟩).1.mp price
+  | zero => exact (certified mode i x hi hx).1.mp price
   | succ n ih =>
-    have checked := table mode ⟨i,hi⟩ ⟨x,hx⟩
-    obtain ⟨w,z,decreases⟩ := checked.2.2.1 (by omega)
+    have checked := certified mode i x hi hx
+    have above : 1<mark mode i x := by rw [price]; omega
+    obtain ⟨w,z,decreases⟩ := checked.2.2.1 above
     obtain ⟨a,b,_⟩ := checked.2.1 w z
     exact ⟨w,z,ih _ _ a b (by omega)⟩
 
@@ -91,7 +96,7 @@ theorem characterization (mode : Bool) (i x : Nat) (hi : i<15) (hx : x<64) :
 can force its first mismatch in at most ten ticks from every state. -/
 theorem secondary (i x : Nat) (hi : i<15) (hx : x<64) :
     ∃ n, n≤10 ∧ Reaches true n i x ∧ ∀ k, k<n → ¬Reaches true k i x := by
-  have bounds : 0<mark true i x ∧ mark true i x≤11 := (table true ⟨i,hi⟩ ⟨x,hx⟩).2.2.2
+  have bounds : 0<mark true i x ∧ mark true i x≤11 := (certified true i x hi hx).2.2.2
   cases h : mark true i x with
   | zero => omega
   | succ n => exact ⟨n,by omega,((characterization true i x hi hx).2 n).mp h⟩
@@ -123,15 +128,15 @@ theorem permanent (mode : Bool) (phase row : Nat → Nat)
     | zero => exact initial
     | succ t ih =>
       obtain ⟨w,z,ep,er⟩ := path t
-      have h := ((table mode ⟨phase t,bound t⟩ ⟨row t,fits t⟩).2.1 w z).2.2
+      have h := ((certified mode (phase t) (row t) (bound t) (fits t)).2.1 w z).2.2
       rw [←ep,←er] at h
       exact Nat.eq_zero_of_not_pos (fun pos => by have := (h pos).1; omega)
   intro t
   apply Classical.byContradiction
   intro mismatch
-  have yes := (table mode ⟨phase t,bound t⟩ ⟨row t,fits t⟩).1.mpr mismatch
-  have no := stays t
-  omega
+  have yes := (certified mode (phase t) (row t) (bound t) (fits t)).1.mpr mismatch
+  rw [stays t] at yes
+  contradiction
 
 #print axioms mark
 #print axioms Reaches

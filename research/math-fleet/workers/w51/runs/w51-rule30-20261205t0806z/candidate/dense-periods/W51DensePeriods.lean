@@ -15,8 +15,14 @@ private theorem phase_bound (a b n : Nat) : blockPhase a b n<15 := by
 
 private theorem emits (a b n : Nat) :
     centerBit (blockPhase a b n)=decide (n<a ∨ n=a+b) := by
-  simp only [centerBit,blockPhase,Nat.min_def]
-  repeat' first | apply congrArg decide | apply propext | omega | split
+  have parts : (blockPhase a b n<7 ∨ blockPhase a b n=13) ↔ (n<a ∨ n=a+b) := by
+    unfold blockPhase
+    simp only [Nat.min_def]
+    repeat' split <;> omega
+  unfold centerBit
+  by_cases yes : n<a ∨ n=a+b
+  · rw [decide_eq_true (parts.mpr yes),decide_eq_true yes]
+  · rw [decide_eq_false (fun h => yes (parts.mp h)),decide_eq_false yes]
 
 set_option maxHeartbeats 400000 in
 private theorem inside (a b n : Nat) (ha : 7≤a) (hb : b=4 ∨ 6≤b) (away : n+1<a+b+2) :
@@ -38,9 +44,9 @@ private theorem tick (a b t : Nat) (ha : 7≤a) (hb : b=4 ∨ 6≤b) :
   by_cases last : t%P+1=P
   · refine ⟨false,?_⟩
     have endAt : blockPhase a b (t%P)=14 := by
-      unfold blockPhase
-      dsimp [P] at last
-      repeat' first | omega | split
+      change t%P+1=a+b+2 at last
+      have index : t%P=a+b+1 := by omega
+      rw [index,blockPhase,if_neg (by omega),if_neg (by omega),if_neg (by omega)]
     rw [step,last,Nat.mod_self,starts a b ha,endAt]
     decide
   · have lower : t%P+1<P := by omega
