@@ -19,6 +19,7 @@ def check(path):
     A = set(cert['elements'])
     coeff = [0] * (1 + max(WEIGHTS))
     rhs = 0
+    raw_rhs = 0
     for s, weight in WEIGHTS.items():
         n = H+s
         level = (n+1).bit_length()-1
@@ -27,6 +28,7 @@ def check(path):
         lower = (2*level-radius-old+1)//2
         upper = (2*level+radius-old)//2
         rhs += weight * (upper if weight > 0 else lower)
+        raw_rhs += weight * (2*level + (radius if weight > 0 else -radius) - old)
         for i in A:
             if i <= s:
                 coeff[s-i] += weight
@@ -35,6 +37,9 @@ def check(path):
     if least <= rhs:
         raise ValueError(f"No contradiction: minimum {least}, upper bound {rhs}")
     print(f"{len(WEIGHTS)} rows imply sum(w_j*x_j) <= {rhs}; the minimum is {least}.")
+    if 2*least <= raw_rhs:
+        raise ValueError("Raw real-relaxation contradiction failed")
+    print(f"Even before integer rounding, twice that sum is <= {raw_rhs}; its minimum is {2*least}.")
     print(f"Fixed prefix [0,{H}) cannot satisfy all constraints through n={H+max(WEIGHTS)}.")
 
 
