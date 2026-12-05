@@ -15,7 +15,7 @@ theorem exact_of_covered {A : Finset Plane} {n k word : ℕ} (data : Encoding A 
     (all_pairs : ∀ p ∈ A.offDiag, ∃ i < k, dist p.1 p.2=data.length i) :
     (rareDistances A).card=rareCount n k word := by
   classical
-  apply Nat.le_antisymm _ (Erdos132.ExtensionCensus.frequency_transport data)
+  refine Nat.le_antisymm ?_ (Erdos132.ExtensionCensus.frequency_transport data)
   let ids := (List.range k).filter fun i => decide
     (0 < occurrences i (n*(n-1)/2) word ∧ occurrences i (n*(n-1)/2) word ≤ n)
   have subset : rareDistances A ⊆ ids.toFinset.map data.length := by
@@ -25,7 +25,7 @@ theorem exact_of_covered {A : Finset Plane} {n k word : ℕ} (data : Encoding A 
     obtain ⟨i,ik,tag⟩ := all_pairs p within
     change dist p.1 p.2=t at len
     have eq : t=data.length i := len.symm.trans tag
-    subst t
+    rw [eq] at rare ⊢
     change 1 ≤ (A.offDiag.filter _).card / 2 ∧ (A.offDiag.filter _).card / 2 ≤ A.card at rare
     rw [data.counts i ik,data.size] at rare
     have limits : 0 < occurrences i (n*(n-1)/2) word ∧ occurrences i (n*(n-1)/2) word ≤ n := by omega
