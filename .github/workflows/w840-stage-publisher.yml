@@ -1,0 +1,193 @@
+name: Stage the verified three-file W840 publisher batch
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-stage-publisher.yml']
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+jobs:
+  stage:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w840
+          path: worker
+          fetch-depth: 8
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w840/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: intake
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /verification/oma-publication/ready.json
+      - name: Check both source archives and stage exactly three files for the existing publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from datetime import datetime,timezone
+          from hashlib import sha1,sha256
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from zipfile import ZipFile
+          from urllib.parse import urlencode
+          from urllib.request import Request,urlopen
+          import importlib.util,json,os,re,shutil,subprocess,sys,time
+          
+          repo='tharunekam/math-work'
+          worker_branch='research/math-fleet/w840'
+          intake_branch='publication/w840-erdos107-outer-signs-verified'
+          worker=Path('worker').resolve()
+          main=Path('intake').resolve()
+          prefix=Path('research/math-fleet/workers/w840')
+          root=worker/prefix
+          src='1bdbc9240743b239e5461b39bd4ff536f5f94a04'
+          clean='b6512fbf92343521d726da268528e0428482a1cf'
+          base='aea43bd210544914c18d683be6f5a83ca2930849'
+          formal='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+          mathlib='0df444a360eaa60ab8c11dca51a86af692955474'
+          run_bases={'47549075739':'02f4dd58bdab95aa79e2b9f306a5c000e8f84775','47549642816':base}
+          roles=['reducer','H1','H2']
+          dump=lambda obj:json.dumps(obj,indent=2,ensure_ascii=False)+'\n'
+          digest=lambda data:sha256(data).hexdigest()
+          def blob(data):
+              return sha1(f'blob {len(data)}\0'.encode()+data).hexdigest()
+          def call(args,cwd=None):
+              return subprocess.check_output(args,cwd=cwd,timeout=210)
+          def git(tree,*args):
+              return call(['git',*map(str,args)],tree)
+          def api(path):
+              return json.loads(call(['gh','api','repos/'+path]))
+          def configure(tree):
+              git(tree,'config','user.name','math-work verification')
+              git(tree,'config','user.email','41898282+github-actions[bot]@users.noreply.github.com')
+          def save(tree,path,data):
+              p=tree/path;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
+          
+          for iteration in range(70):
+              git(worker,'fetch','--no-tags','origin',worker_branch)
+              git(worker,'merge','--ff-only','FETCH_HEAD')
+              if all((root/f'checks/stock/{run}/{role}.zip').is_file() for run in run_bases for role in roles):break
+              print('Waiting for the six source-bound archives',flush=True);time.sleep(45)
+          else:raise RuntimeError('Stock archives pending; do not enroll')
+          receipt_commit=git(worker,'rev-parse','HEAD').decode().strip()
+          state=json.loads((root/'STATE.json').read_bytes())
+          if state['status'] in ('SUBMITTED','MERGED'):
+              print('Submission already recorded on worker');sys.exit()
+          assert state['worker']=='w840'
+          checkout=json.loads((root/'clean/checkout.json').read_bytes())
+          assert (checkout['source_commit'],checkout['submission_commit'],checkout['upstream_base'])==(src,clean,base)
+          specs=checkout['sources']
+          assert len(specs)==3
+          role_paths={('reducer' if p.startswith('reductions/') else p.split('.')[-2]):p for p in specs}
+          assert set(role_paths)==set(roles)
+          group=[role_paths[r] for r in roles]
+          basename=lambda path:path.split('/',1)[1].removesuffix('.lean')
+          report={};rows=[];raw={}
+          for run,canonical in run_bases.items():
+              jobs=api(repo+'/actions/runs/'+run+'/jobs')['jobs']
+              assert len(jobs)==3 and all(j['conclusion']=='success' for j in jobs)
+              arts=api(repo+'/actions/runs/'+run+'/artifacts')['artifacts'];assert len(arts)==3
+              report[run]=[]
+              for role in roles:
+                  path=role_paths[role];spec=specs[path];target=basename(path)
+                  record=prefix/f'checks/stock/{run}/{role}'
+                  def local(ext):return worker/(str(record)+ext)
+                  meta=json.loads(local('.json').read_bytes());verdict=local('.verdict.json').read_bytes()
+                  with ZipFile(local('.zip')) as z:
+                      proof=z.read('submission.lean')
+                      assert z.read('verdict.json')==verdict and z.read('checker.exit').strip()==z.read('lint.exit').strip()==b'0'
+                      assert z.read('checker.log')==b'' and json.loads(z.read('lint.txt'))['ok']
+                      assert z.read('revisions.txt').decode().split()[:3]==[canonical,formal,mathlib]
+                      if run=='47549642816':
+                          assert z.read('submission-commit.txt').decode().strip()==clean
+                          assert z.read('clean-diff.txt')==(root/'clean/clean-diff.txt').read_bytes()
+                  assert proof==(root/'packet'/path).read_bytes() and blob(proof)==spec['git_blob'] and digest(proof)==spec['sha256']
+                  assert meta['source']==path and meta['kernel_exit']==meta['lint_exit']==0
+                  assert set(meta['axioms'])<={'propext','Quot.sound','Classical.choice'}
+                  assert json.loads(verdict)['file']==path and json.loads(verdict)['verdict']=='accepted' and json.loads(verdict)['ok']
+                  job=next(j for j in jobs if j['name'].endswith(' '+target))
+                  art=next(a for a in arts if '-'+target+'-' in a['name'])
+                  assert art['digest']=='sha256:'+digest(local('.zip').read_bytes())=='sha256:'+meta['zip_sha256']
+                  report[run].append(dict(**meta,job=job['html_url'],artifact_id=art['id'],official_archive=str(record)+'.zip',verdict_path=str(record)+'.verdict.json'))
+                  if run=='47549075739':
+                      dest='verification/oma-publication/'+path
+                      receipt='verification/oma-publication/receipts/'+target+'.json'
+                      raw[dest]=proof;raw[receipt]=verdict
+                      rows.append(dict(author_worker='w840',path=path,kind='new reduction' if role=='reducer' else 'new exact proof',blob=spec['git_blob'],sha256=spec['sha256'],source=dest,source_branch=worker_branch,source_commit=src,source_path=str(prefix/'packet'/path),receipt=receipt,receipt_sha256=digest(verdict),receipt_source_commit=receipt_commit,receipt_source_path=str(record)+'.verdict.json',checked_against=canonical,formal_commit=formal,checker_run=job['html_url'],prerequisite_path=state['prerequisite'] if role=='reducer' else group[0],prerequisite_blob=state['prerequisite_git_blob'] if role=='reducer' else specs[group[0]]['git_blob']))
+          assert [row['path'] for row in rows]==group
+          target=state['problem_id']
+          anc=[target.rsplit('.',2*n)[0] for n in range(1,target.count('.R')+1)]
+          cover=set(group+[f'proofs/{p}.lean' for p in [target,*anc]])
+          cover.update(p.removesuffix('.lean')+'.disproof.lean' for p in list(cover) if p.startswith('proofs/'))
+          def priority():
+              found={}
+              paths=sorted(cover)
+              for kind in ('queue','pending'):
+                  for i in range(0,len(paths),10):
+                      args={'view':'earliest','paths':','.join(paths[i:i+10])}
+                      if kind=='pending':args['by']='tharunekam'
+                      url='https://www.lefttosolve.com/api/'+kind+'?'+urlencode(args)
+                      with urlopen(Request(url,headers={'User-Agent':'Verified three-file contribution priority'}),timeout=35) as response:part=json.load(response)['earliest']
+                      assert isinstance(part,dict);found.update(part)
+              assert not found,('Earlier filing exists',found)
+              dest='batch-w840-e107-fourth-orientation-012'
+              fork='https://github.com/tharunekam/open-math-agents.git'
+              assert not call(['git','ls-remote','--heads',fork,'refs/heads/'+dest]).strip(),'Coordinate with the existing fork branch'
+              q=api('lefttosolve2/open-math-agents/pulls?state=open&head=tharunekam%3A'+dest)
+              assert q==[],'Upstream PR already exists'
+          priority()
+          up=Path(os.environ['RUNNER_TEMP'])/'canonical'
+          call(['git','clone','--filter=blob:none','--no-checkout','--depth=1','--single-branch','--branch','main','https://github.com/lefttosolve2/open-math-agents.git',str(up)])
+          up_head=git(up,'rev-parse','HEAD').decode().strip()
+          assert not git(up,'ls-tree','-r','HEAD','--',*sorted(cover)).strip()
+          check=git(up,'rev-parse','HEAD:'+state['prerequisite']).decode().strip()
+          assert check==state['prerequisite_git_blob']
+          configure(main);configure(worker)
+          manifest_path='verification/oma-publication/ready.json'
+          manifest=json.loads((main/manifest_path).read_bytes())
+          existing={a['path']:a for a in manifest['files']}
+          if all(p in existing and existing[p]['blob']==specs[p]['git_blob'] for p in group):
+              assert group in manifest['submission_groups']
+              print('All three checked files are already on publisher main');sys.exit()
+          assert not (set(group)&set(existing))
+          stage_ref='refs/heads/'+intake_branch
+          remote_head=git(main,'ls-remote','--heads','origin',stage_ref).decode().split()
+          if remote_head:
+              git(main,'fetch','--no-tags','origin',intake_branch)
+              previous=json.loads(git(main,'show','FETCH_HEAD:'+manifest_path))
+              by_path={r['path']:r for r in previous['files']}
+              assert group in previous['submission_groups'] and all(by_path[p]['blob']==specs[p]['git_blob'] for p in group)
+              stage=remote_head[0]
+          else:
+              git(main,'switch','-c',intake_branch)
+              for path,data in raw.items():
+                  assert not git(main,'ls-tree','HEAD','--',path).strip(),path
+                  save(main,path,data)
+              manifest['files'].extend(rows);manifest.setdefault('submission_groups',[]).append(group)
+              save(main,manifest_path,dump(manifest).encode())
+              git(main,'add','--sparse','--',manifest_path,*raw)
+              assert set(git(main,'diff','--cached','--name-only').decode().splitlines())==set(raw)|{manifest_path}
+              git(main,'commit','-m','Erdos107 W840: enroll one checked reduction and two verified finite orientation proofs')
+              stage=git(main,'rev-parse','HEAD').decode().strip()
+              git(main,'push','--force-with-lease='+stage_ref+':','origin','HEAD:'+stage_ref)
+          pr_title=(root/'publication/PR-title.txt').read_text().strip()
+          pr_body=(root/'publication/PR-body.md').read_text()
+          ready={'status':'READY_FOR_PUBLISH','timestamp':datetime.now(timezone.utc).isoformat(),'problem_id':target,'worker':'w840','source_commit':src,'upstream':'lefttosolve2/open-math-agents:main','clean_submission_commit':clean,'upstream_base':base,'pr_title':pr_title,'pr_body':pr_body,'clean_bundle':{'commit':'7317a3839708f2ca83810d6e14485019f148e49f','path':str(prefix/'clean/submission.bundle'),'sha256':checkout['bundle_sha256']},'signed_batch':None,'upstream_pr':None,'prerequisite':state['prerequisite'],'prerequisite_blob':check,'coverage_checked_at_upstream_commit':up_head,'checker_runs':report,'files':rows,'submission_group':group,'staged_branch':intake_branch,'staged_commit':stage}
+          state.update(status='READY_FOR_PUBLISH',phase='publication',proof_complete=True,verification_status='six accepted stock checks',official_checker_verdict={'original':47549075739,'clean':47549642816,'accepted':6},publication={'packet':str(prefix/'publication/READY_FOR_PUBLISH.json'),'staged_branch':intake_branch,'staged_commit':stage,'signed_batch':None,'upstream_pr':None})
+          (root/'publication/READY_FOR_PUBLISH.json').write_text(dump(ready))
+          (root/'STATE.json').write_text(dump(state))
+          git(worker,'add','--sparse',str(prefix/'publication/READY_FOR_PUBLISH.json'),str(prefix/'STATE.json'))
+          if subprocess.run(['git','diff','--cached','--quiet'],cwd=worker).returncode:
+              git(worker,'commit','-m','Erdos107 W840: six stock checks passed; seal exact grouped publisher intake (0 sorry)')
+              git(worker,'fetch','--no-tags','origin',worker_branch);git(worker,'rebase','FETCH_HEAD')
+              git(worker,'push','origin','HEAD:refs/heads/'+worker_branch)
+          print('READY_FOR_PUBLISH',stage,up_head,flush=True)
+          PY
