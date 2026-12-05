@@ -142,4 +142,5 @@ function main() {
     fields
   };
 }
-console.log(JSON.stringify(main(),null,2));
+module.exports = {gcd, quadraticField, longestEmpty, recurrenceStep};
+if (require.main===module) console.log(JSON.stringify(main(),null,2));
