@@ -50,18 +50,22 @@ theorem transport (check : Nat → Bool) (t x : Nat)
   (congrArg check h).trans ok
 """ + f'\nend {namespace}\n')
 for group, first in enumerate(range(0, len(anchors), 4), 1):
-    module = f'Rule30Gap16ArrivalAnchors{group:02d}'
-    lines = [f'import {prev}', header]
-    for time in list(anchors)[first:first+4]:
-        t = anchors[time]
-        ref, proof = refs[t]
-        lines += [f'def row{time} : Nat := {hex(values[time])}',
-                  settings + f'private theorem block{time} : ticks cap {time-t} {ref}=row{time} := by decide +kernel',
-                  f'theorem at{time} : ticks cap {time} 1=row{time} :=',
-                  f'  (advanceFrom {t} {time-t} {ref} {proof}).trans block{time}', '']
-    lines += [f'#print axioms at{time}', f'end {namespace}']
-    save(module, '\n'.join(lines))
-    prev = module
+    base_name = f'Rule30Gap16ArrivalAnchors{group:02d}'
+    group_times = list(anchors)[first:first+4]
+    batches = [group_times] if group <= 2 else [[t] for t in group_times]
+    for i, batch in enumerate(batches):
+        module = base_name if i+1 == len(batches) else base_name + chr(65+i)
+        lines = [f'import {prev}', header]
+        for time in batch:
+            t = anchors[time]
+            ref, proof = refs[t]
+            lines += [f'def row{time} : Nat := {hex(values[time])}',
+                      settings + f'private theorem block{time} : ticks cap {time-t} {ref}=row{time} := by decide +kernel',
+                      f'theorem at{time} : ticks cap {time} 1=row{time} :=',
+                      f'  (advanceFrom {t} {time-t} {ref} {proof}).trans block{time}', '']
+        lines += [f'#print axioms at{time}', f'end {namespace}']
+        save(module, '\n'.join(lines))
+        prev = module
 checks = [(w['reference_time'], w['last_age'], 'lowMatch', 'match'+str(i))
           for i,w in enumerate(cover)]
 checks.append((onset-1+witness,witness,'differs','predecessor'))
