@@ -50,3 +50,9 @@ For the usual projective interpretation set u^(−1)=z^(p−1). The equation bec
 Every j>99 gives a true B₃ extension of the five-site row. Their exact natural density of integral decoder completions is therefore 1−(p+1)/(p²+p+1).
 
 The [replay](verify_five_log_line.mjs) verifies the inverse-Frobenius identity, cubic, trace normalization, five projective memberships and exact failure at 54. The [native certificate](receipts/five-log-line-singer.json) records the field data. This determines one obstruction family and does not settle the unrestricted growth of integer B₃ sequences.
+
+## The exact first continuation
+
+The next nonnegative exponent after 33 on the unique projective model is **24,368,045**. Thus the smallest rank-six cubic price with this prescribed five-site opening in a single projective chart of degree at least three is 24,368,045/216. Its unrestricted ordinary integer B₃ extension first succeeds at 54. Every extension beyond 99 preserves the original row’s B₃ property, so the projective bound is attained even when ordinary B₃ is also required.
+
+The [two-algorithm replay](verify_five_projective_gap.js) tests the entire interval [0,24368045]. In the basis 1,w,w², multiplication by w maps (a,b,c) to (1606226c,a−c,b+c) modulo p. The first traversal retains precisely the states with c=0. The independent block traversal writes j=4937m+r, computes every baby power by binary exponentiation and advances the giant powers with full polynomial multiplication over ℱ_p. For giant (A,B,C), the test for baby (a,b,c) is Ca+(B+C)b+(A+B)c=0 modulo p. Both algorithms produce the same six hits, and the [receipt](receipts/five-projective-first-gap.json) records both lists. All scalar products used with the ECMAScript numeric type stay below 2⁵³; the field power routine uses BigInt.
