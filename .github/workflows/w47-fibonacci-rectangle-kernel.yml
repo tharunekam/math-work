@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 9150beaabeb14cd7da07e600abd61abfd19938e0
+          ref: fe09574f017564b67a91b55db9ed8b7eec7e932c
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -28,7 +28,7 @@ jobs:
       - name: Stage exact committed sources
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 9150beaabeb14cd7da07e600abd61abfd19938e0
+          test "$(git -C research-checkout rev-parse HEAD)" = fe09574f017564b67a91b55db9ed8b7eec7e932c
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/OddCenteredFibonacci index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD; do
@@ -36,7 +36,7 @@ jobs:
           done
           python3 "$base/index-obstructions/translated-gaps/rare-modulus-constants.py" | tee results/rare-unweighted.json
           python3 "$base/index-obstructions/translated-gaps/rare-modulus-weighted.py" | tee results/rare-weighted.json
-          python3 "$base/pairwise-residuals/peak/check_peak.py" | tee results/peak-full-valutions.txt
+          python3 "$base/pairwise-residuals/peak/check_peak.py" | tee results/peak-full-valuations.txt
           sha256sum packet/*.lean > results/source-sha256
           git -C research-checkout rev-parse HEAD > results/source-commit
       - name: Install the pinned toolchain and compiled dependencies
