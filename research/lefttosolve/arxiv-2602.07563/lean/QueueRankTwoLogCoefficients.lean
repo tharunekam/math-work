@@ -35,12 +35,17 @@ theorem log_physical_series (x : ℝ) (hx : |x| < 1) :
   have H := A.sub B
   rw [physical_two x hx,Complex.ofReal_re,Real.log_div h2.ne' (pow_ne_zero _ h1.ne'),
     Real.log_pow]
-  convert H using 1
-  · funext n
-    simp only [coeff, Pi.sub_apply, div_pow, one_div_pow]
+  have hterms : (fun n : ℕ => coeff n * x^(n+1)) =
+      (fun n : ℕ => (3 : ℝ) * (x^(n+1)/((n:ℝ)+1)) -
+        (x/2)^(n+1)/((n:ℝ)+1)) := by
+    funext n
+    simp only [coeff, div_eq_mul_inv, one_mul, mul_pow]
     ring
-  · push_cast
-    ring
+  have hlogs : Real.log (1-x/2) - ((3 : ℕ) : ℝ) * Real.log (1-x) =
+      (3 : ℝ) * -Real.log (1-x) - -Real.log (1-x/2) := by
+    norm_num <;> ring
+  rw [hterms, hlogs]
+  exact H
 
 /-- The middle coefficient of degrees one to three violates log-concavity. -/
 theorem physical_log_not_concave :
