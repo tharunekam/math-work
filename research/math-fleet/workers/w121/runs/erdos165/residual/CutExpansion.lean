@@ -30,7 +30,7 @@ theorem deletion_bound_of_anticomplete (E : V → V → Prop)
     have hd : Disjoint I J := by
       rw [Finset.disjoint_left]
       intro u hu huv
-      exact (Finset.mem_sdiff.mp (hJ huv)).2 (Finset.mem_union_left _ (hI hu))
+      exact (Finset.mem_sdiff.mp (hJ huv)).2 (Finset.mem_union.mpr (Or.inl (hI hu)))
     have hsub : I ∪ J ⊆ W := Finset.union_subset (hI.trans hA)
       (hJ.trans Finset.sdiff_subset)
     have hind : Independent E (I ∪ J) := by
@@ -47,7 +47,10 @@ theorem deletion_bound_of_anticomplete (E : V → V → Prop)
     omega
   have h := hcrit (A ∪ X) hD (a - I.card) hcap
   have hcard : ((A ∪ X).card : ℝ) ≤ (A.card : ℝ) + (X.card : ℝ) := by
-    exact_mod_cast Finset.card_union_le A X
+    have hnat : (A ∪ X).card ≤ A.card + X.card := by
+      have h := Finset.card_union_add_card_inter A X
+      omega
+    exact_mod_cast hnat
   linarith
 
 /-- A cut cover of cardinality m leaves at least q-m vertices on both sides,
@@ -56,11 +59,17 @@ theorem cut_cover_deficit {A B X : Finset V} :
     min A.card B.card ≤ X.card + min (A \ X).card (B \ X).card := by
   have hA : A.card ≤ X.card + (A \ X).card := by
     have h := Finset.card_sdiff_add_card_inter A X
-    have hle := Finset.card_le_card (Finset.inter_subset_right (s := A) (t := X))
+    have hsub : A ∩ X ⊆ X := by
+      intro v hv
+      exact (Finset.mem_inter.mp hv).2
+    have hle := Finset.card_le_card hsub
     omega
   have hB : B.card ≤ X.card + (B \ X).card := by
     have h := Finset.card_sdiff_add_card_inter B X
-    have hle := Finset.card_le_card (Finset.inter_subset_right (s := B) (t := X))
+    have hsub : B ∩ X ⊆ X := by
+      intro v hv
+      exact (Finset.mem_inter.mp hv).2
+    have hle := Finset.card_le_card hsub
     omega
   rcases le_total (A \ X).card (B \ X).card with h | h
   · rw [min_eq_left h]
