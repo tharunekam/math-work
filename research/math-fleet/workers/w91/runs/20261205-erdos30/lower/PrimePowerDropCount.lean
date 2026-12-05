@@ -32,41 +32,29 @@ theorem at_least_fourteen : 14 ≤ (drops 16).card := by
   rw [hc] at h
   exact h
 
-/-- Include the starts supplied by the two dyadic endpoints, counting each
-root once even when an odd prime power supplies the same start. -/
+/-- A start belongs if either of its two consecutive orders is a prime power.
+This includes both endpoint powers of two, and counts each common start once. -/
 def covered (Y : ℕ) : Finset ℕ :=
-  insert Y (insert (2*Y-1) (oddPrimePowers Y ∪ (oddPrimePowers Y).image (fun q => q-1)))
+  (Finset.Ico Y (2*Y)).filter fun m => IsPrimePow m ∨ IsPrimePow (m+1)
 
 theorem covered_le_drops (a : ℕ) (ha : 1 ≤ a) :
     (covered (2^a)).card ≤ (drops (2^a)).card := by
-  let Y := 2^a
-  have hY : 2 ≤ Y :=
+  have hY : 2 ≤ 2^a :=
     show (2:ℕ)^1 ≤ 2^a from Nat.pow_le_pow_right (by decide) ha
-  have put {x : ℕ} (hlo : Y ≤ x) (hhi : x < 2*Y) (hs : x+1 ≤ squareSize x) :
-      x ∈ starts Y 0 :=
-    Finset.mem_filter.mpr ⟨Finset.mem_Ico.mpr ⟨hlo,hhi⟩,by simpa only [Nat.add_zero] using hs⟩
-  have hS : covered Y ⊆ starts Y 0 := by
-    intro x hx
-    rcases Finset.mem_insert.mp hx with rfl | hx
-    · exact put le_rfl (by omega)
-        (W38.BoseChowlaField.primePower_square_lower 2 a Nat.prime_two (by omega))
-    rcases Finset.mem_insert.mp hx with rfl | hx
-    · have he : 2^(a+1)=2*Y := by dsimp [Y]; rw [pow_succ, Nat.mul_comm]
-      have h := W38.PrimePowerEmptyArc.prime_power_square_predecessor 2 (a+1)
-        Nat.prime_two (by omega) (by rw [he]; omega)
-      rw [he] at h
-      exact put (by omega) (by omega) (by omega)
-    rcases Finset.mem_union.mp hx with hx | hx
-    · obtain ⟨hr,_,hpow⟩ := Finset.mem_filter.mp hx
-      obtain ⟨hl,hu⟩ := Finset.mem_Ioo.mp hr
-      obtain ⟨p,e,hp,he,rfl⟩ := (isPrimePow_nat_iff x).mp hpow
-      exact put hl.le hu (W38.BoseChowlaField.primePower_square_lower p e hp he.ne')
-    · obtain ⟨q,hq,rfl⟩ := Finset.mem_image.mp hx
-      obtain ⟨hr,_,hpow⟩ := Finset.mem_filter.mp hq
-      obtain ⟨hl,hu⟩ := Finset.mem_Ioo.mp hr
-      obtain ⟨p,e,hp,he,rfl⟩ := (isPrimePow_nat_iff q).mp hpow
+  have hS : covered (2^a) ⊆ starts (2^a) 0 := by
+    intro m hm
+    obtain ⟨hr,hpow⟩ := Finset.mem_filter.mp hm
+    have hlow := (Finset.mem_Ico.mp hr).1
+    refine Finset.mem_filter.mpr ⟨hr,?_⟩
+    change m+1+0 ≤ squareSize m
+    rw [Nat.add_zero]
+    rcases hpow with hleft | hright
+    · obtain ⟨p,e,hp,he,rfl⟩ := (isPrimePow_nat_iff m).mp hleft
+      exact W38.BoseChowlaField.primePower_square_lower p e hp he.ne'
+    · obtain ⟨p,e,hp,he,heq⟩ := (isPrimePow_nat_iff (m+1)).mp hright
       have h := W38.PrimePowerEmptyArc.prime_power_square_predecessor p e hp he.ne' (by omega)
-      exact put (by omega) (by omega) (by omega)
+      rw [heq, Nat.add_sub_cancel] at h
+      exact h
   exact (Finset.card_le_card hS).trans (starts_le_drops a 0 ha)
 
 /-- At Y=32 both endpoints add a start. The seven primes and the prime square 49

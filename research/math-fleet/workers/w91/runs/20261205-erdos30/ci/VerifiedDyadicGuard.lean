@@ -25,3 +25,5 @@ import PrimePowerDropCount
 #print axioms W91.DoublePrimeDropCount.twice_prime_count_le_drops
 #print axioms W91.PrimePowerDropCount.twice_odd_prime_power_count_le_drops
 #print axioms W91.PrimePowerDropCount.at_least_fourteen
+#print axioms W91.PrimePowerDropCount.covered_le_drops
+#print axioms W91.PrimePowerDropCount.at_least_eighteen

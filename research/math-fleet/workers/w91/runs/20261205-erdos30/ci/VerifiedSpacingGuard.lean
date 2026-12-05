@@ -9,6 +9,7 @@ import SingerScoreEnvelope
 import SingerTerminalBound
 import FiniteSidonSpacing
 import CyclicGapInterval
+import Singer707Interval
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -70,3 +71,6 @@ import CyclicGapInterval
 #print axioms W91.CyclicGapInterval.bose_large
 #print axioms W91.CyclicGapInterval.bose_all_orders
 #print axioms W91.CyclicGapInterval.two_pow_24
+#print axioms W91.Singer707Interval.residue_ruler
+#print axioms W91.Singer707Interval.prime_power_modular_ruler
+#print axioms W91.Singer707Interval.prime_power_interval

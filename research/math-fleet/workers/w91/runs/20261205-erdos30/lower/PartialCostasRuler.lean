@@ -3,7 +3,7 @@ import PrimePowerIntervals
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic
 
-/-! A partial function with distinct derivatives along each nonzero shift
+/-! A function on selected columns with distinct derivatives along each nonzero shift
 gives an integer Sidon set after the Chinese remainder isomorphism. -/
 
 namespace W91.PartialCostasRuler
@@ -68,7 +68,7 @@ theorem integer_interval {m n : ℕ} [NeZero (m*n)] (hcop : Nat.Coprime m n)
     (Nat.zero_le _) 0 (fun _ hi => (Nat.not_lt_zero _ hi).elim)
   simpa only [S, Finset.card_map, Nat.sub_zero] using hb
 
-/-- A partial graph missing at most d of the n−1 columns gives a lower
+/-- A graph missing at most d of the n−1 columns gives a lower
 approximation to sqrt(N), uniformly throughout the indicated interval. -/
 theorem floor_error {n N d : ℕ} [NeZero ((n-1)*n)] (hcop : Nat.Coprime (n-1) n)
     (hl : (n-1)*n ≤ N) (hu : N < (n+1)^2)
@@ -80,5 +80,18 @@ theorem floor_error {n N d : ℕ} [NeZero ((n-1)*n)] (hcop : Nat.Coprime (n-1) n
   have hn' : (n:ℝ) ≤ (Finset.maxSidonSubsetCard (Finset.Icc 1 N):ℝ)+d+1 := by exact_mod_cast hn
   have hN : (N:ℝ) < ((n:ℝ)+1)^2 := by exact_mod_cast hu
   linarith [(Real.sqrt_lt' (by positivity : 0 < (n:ℝ)+1)).mpr hN]
+
+/-- Consecutive domain and codomain sizes are automatically coprime.
+The floor estimate has an additive loss of one beyond the missing columns. -/
+theorem consecutive_floor_error (k N d : ℕ) [NeZero (k*(k+1))]
+    (hl : k*(k+1) ≤ N) (hu : N < (k+1)*(k+2))
+    (X : Finset (ZMod k)) (f : ZMod k → ZMod (k+1))
+    (hf : distinctDerivatives (X : Set (ZMod k)) f) (hcover : k ≤ X.card+d) :
+    N.sqrt ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 N)+d+1 := by
+  have hcop : k.Coprime (k+1) := Nat.coprime_self_add_right.mpr (by simp)
+  have hX := (integer_interval hcop X f hf).trans (W38.PrimePowerIntervals.max_interval_mono hl)
+  have hsq : N < (k+2)^2 := by nlinarith
+  have hroot : N.sqrt < k+2 := Nat.sqrt_lt'.2 hsq
+  omega
 
 end W91.PartialCostasRuler

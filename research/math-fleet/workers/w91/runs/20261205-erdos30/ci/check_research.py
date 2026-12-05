@@ -38,9 +38,6 @@ actual_mathlib = subprocess.check_output(
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
 source_paths = (root / 'ci/research-modules.txt').read_text().splitlines()
-source_text = '\n'.join((root / path).read_text() for path in source_paths)
-if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
-    raise SystemExit('Forbidden source token')
 env = os.environ.copy()
 env['LEAN_PATH'] = ':'.join([str(out), str(fc / '.lake/build/lib/lean')] + [str(p / '.lake/build/lib/lean')
     for p in sorted((fc / '.lake/packages').iterdir()) if p.is_dir()])
@@ -117,6 +114,11 @@ if args.guard != 'ResearchGuard':
             pending.update((imports(by_name[name][0]) & by_name.keys()) - required)
     modules = [row for row in modules if row[2] in required]
     modules.append((guard_file, root / 'ci', guard_name))
+
+for source, _, module in modules:
+    if source.parent != root / 'ci' and re.search(
+            r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source.read_text()):
+        raise SystemExit('Forbidden source token in ' + module)
 
 ok = True
 save()

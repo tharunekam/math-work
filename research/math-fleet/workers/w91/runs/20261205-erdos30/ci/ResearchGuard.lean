@@ -106,6 +106,7 @@ import DoublePrimeDropCount
 import SidonProduct
 import PrimePowerDropCount
 import PartialCostasRuler
+import Singer707Interval
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -519,3 +520,9 @@ import PartialCostasRuler
 #print axioms W91.PartialCostasRuler.graph_sidon
 #print axioms W91.PartialCostasRuler.integer_interval
 #print axioms W91.PartialCostasRuler.floor_error
+#print axioms W91.Singer707Interval.residue_ruler
+#print axioms W91.Singer707Interval.prime_power_modular_ruler
+#print axioms W91.Singer707Interval.prime_power_interval
+#print axioms W91.PrimePowerDropCount.covered_le_drops
+#print axioms W91.PrimePowerDropCount.at_least_eighteen
+#print axioms W91.PartialCostasRuler.consecutive_floor_error
