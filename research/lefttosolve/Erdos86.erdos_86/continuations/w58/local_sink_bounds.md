@@ -33,3 +33,23 @@ The sum of the four-bit moments is \(-n(n-1)/12\). An \(S\)-face that is a USO h
  \frac{n(n-1)}{12{n\choose4}}=\frac{2}{(n-2)(n-3)}.
 \]
 If \(\delta_j\) denotes the fraction of \(j\)-faces that themselves have a number of sinks different from one, pairwise local uniqueness and a union bound inside the four-face give \(8\delta_3+\delta_4\ge2/((n-2)(n-3))\). The root theorem concerns arbitrary square-free graphs and has no local unique-sink premise.
+
+
+## The sharp three-dimensional condition
+
+The local condition through dimension three still permits the covered-square maximum in every dimension \(4^j\). Start with the regular four-cube of edge mask \(\mathtt{e7dbe77e}\) in axis-major compressed endpoint order. Every vertex has degree three. All 24 squares and all eight three-faces have one sink, as verified directly in *local_sink_bounds.js*. Its signed degree is 2.
+
+The signed product from *covered_square_prices.md* preserves local unique sink orientations through any common dimension \(d\). Indeed, in blocks \(x_i\) of input bits put \(y_i=|x_i|\pmod2\) and multiply the outer retained sign \(A_i(y)\) by the inner retained sign \(B_j(x_i)\). In outgoing-sign coordinates \(U_i(y),V_j(x_i)\in\{-1,1\}\), the product outmap is
+\[
+      U_i(y)(-1)^{|x_i|} V_j(x_i).
+\]
+For distinct inputs at Hamming distance at most \(d\), first compare the parity vectors \(y,y'\). If these are equal, any changed block has identical prefactor on both inputs, so inner separation gives a witness on a changed coordinate. If they differ, outer separation gives a changed block \(i\) on which \(U_i\) also flips, since the parity vectors differ in at most \(d\) bits. The two sign changes cancel in the prefactor, and inner separation again gives a witness. This is precisely separation on every face of dimension at most \(d\).
+
+Constant signed degrees multiply under this product, by summing over each inner block first. Iterating the four-cube yields dimension \(4^j\), degree deviation \(D=\sqrt n\) everywhere and exact density \(1/2+1/(2\sqrt n)\), while all faces of dimension up to three have one sink. This attains the pairwise upper bound. The four-face defect estimate above explains why the same regular construction cannot satisfy the four-dimensional condition.
+
+If all four-faces are USOs, one already obtains a strict finite gap. With \(W=Z^2/n\), the second and fourth moments give \(\mathbb E W=1\) and \(\mathbb E(W-1)^2=2-2/n\). If \(|D|\le C\sqrt n\) everywhere, then
+\[
+ 2-2/n\le(C+1)^2\mathbb E(\sqrt W-1)^2
+       =2(C+1)^2(1-\mathbb E\sqrt W).
+\]
+Consequently \(\sqrt n\,|2p-1|\le 1-(1-1/n)/(C+1)^2\). The unconditional finite version takes \(C=\sqrt n\). A uniform bound on \(C\) gives a gap bounded away from zero.
