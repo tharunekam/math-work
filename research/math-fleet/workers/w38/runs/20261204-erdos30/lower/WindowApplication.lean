@@ -10,11 +10,11 @@ namespace W38.WindowOscillation
 
 variable {M : ℕ} [NeZero M]
 
-private def windowCount (S : Finset (ZMod M)) (L : ℕ) (t : ZMod M) : ℕ :=
+def windowCount (S : Finset (ZMod M)) (L : ℕ) (t : ZMod M) : ℕ :=
   ((Finset.range L).filter fun (i : ℕ) => t + (i : ZMod M) ∈ S).card
 
 omit [NeZero M] in
-private theorem window_count_le_extremum (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
+theorem window_count_le_extremum (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
     (L : ℕ) (hL : L ≤ M) (t : ZMod M) :
     windowCount S L t ≤ Finset.maxSidonSubsetCard (Finset.Icc 1 L) := by
   classical
