@@ -1,0 +1,36 @@
+name: Refresh the entire fleet and fork for the exact Erdős 687 cash handoff
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-e687-refs.yml'
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  trees:
+    strategy:
+      fail-fast: false
+      matrix:
+        kind: [workers, fork]
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+      - name: Read complete Git trees and exact candidate or ancestor records
+        env:
+          KIND: ${{ matrix.kind }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh auth setup-git >/dev/null
+          python3 research/math-fleet/workers/w241/next-census/e687_refs.py "$KIND" result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-e687-refs-${{ matrix.kind }}-${{ github.sha }}
+          path: result/
+          retention-days: 30
