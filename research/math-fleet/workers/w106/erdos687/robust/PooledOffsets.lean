@@ -24,7 +24,7 @@ theorem individual_and_pooled_bounds :
   decide
 
 def survivors (c : Int) (sites : List Nat) : Nat :=
-  sites.countP fun t => Int.gcd (c + (t : Int)) 210 == 1
+  sites.countP fun (t : Nat) => Int.gcd (c + (t : Int)) 210 == 1
 
 private def testResidue (n : Nat) : Bool :=
   let c : Int := n
@@ -70,7 +70,9 @@ theorem two_survivors (c : Int) (h2 : 2 ∣ c) (h3 : ¬ 3 ∣ c)
     exact ⟨Int.dvd_iff_emod_eq_zero.mp h2, fun e => h3 (Int.dvd_of_emod_eq_zero e),
       fun e => h5 (Int.dvd_of_emod_eq_zero e), fun e => h7 (Int.dvd_of_emod_eq_zero e)⟩
   have hcount : 2 ≤ survivors (n : Int) pooled := by
-    simpa only [testResidue, good, if_true, decide_eq_true_eq] using hc
+    unfold testResidue at hc
+    rw [if_pos good] at hc
+    exact of_decide_eq_true hc
   rw [reduce_centre c, ← hr]
   exact hcount
 
