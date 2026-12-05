@@ -28,15 +28,11 @@ def original_line(prefix):
 
 
 # The native theorem imports the original module. Here its steps, constructors and
-# booleans are copied literally. Only Valid.base needs Mathlib's list product;
-# the standalone Nat product implements it for that unused constructor.
+# booleans are copied literally, including Valid.base and its core List.prod.
 preamble = """import Std
 
 local notation "ℕ" => Nat
 
-namespace List
-private def prod (xs : List Nat) : Nat := xs.foldr Nat.mul 1
-end List
 
 set_option maxRecDepth 32768
 """

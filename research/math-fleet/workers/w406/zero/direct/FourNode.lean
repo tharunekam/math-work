@@ -27,6 +27,7 @@ private theorem valid846 :
     Valid 35 57853 18446744073709551616 [57853, 15607, 6007, 43, 13183] := by
   apply Valid.step node846
   intro s hs
+  change s ∈ successorList 57853 18446744073709551616 [57853, 15607, 6007, 43, 13183] 57854 at hs
   rw [children846] at hs
   cases hs
 
@@ -44,6 +45,7 @@ private theorem valid845 :
     Valid 36 28927 9223372036854775808 [28927, 13183, 43, 6007, 15607] := by
   apply Valid.step node845
   intro s hs
+  change s ∈ successorList 28927 9223372036854775808 [28927, 13183, 43, 6007, 15607] 57854 at hs
   rw [children845] at hs
   cases hs with
   | head => exact valid846
@@ -63,6 +65,7 @@ private theorem valid844 :
     Valid 37 15607 36028797018963968 [15607, 6007, 113, 43, 13183] := by
   apply Valid.step node844
   intro s hs
+  change s ∈ successorList 15607 36028797018963968 [15607, 6007, 113, 43, 13183] 28928 at hs
   rw [children844] at hs
   cases hs with
   | head => exact valid845
@@ -83,6 +86,7 @@ theorem valid843 :
     Valid 38 13183 4503599627370496 [13183, 1951, 43, 113, 6007] := by
   apply Valid.step node843
   intro s hs
+  change s ∈ successorList 13183 4503599627370496 [13183, 1951, 43, 113, 6007] 15608 at hs
   rw [children843] at hs
   cases hs with
   | head => exact valid844
