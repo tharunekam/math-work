@@ -411,6 +411,80 @@ def nonlinear_stage(group,counts,cache,budget,errors):
             except (ValueError,subprocess.TimeoutExpired) as exc:
                 errors[n]=str(exc)[:240]
 
+def full_merge_pair(repo, base, head):
+    """Require closed, non-shallow commit ancestry and a unique merge base."""
+    if git(repo, ["rev-parse", "--is-shallow-repository"]).strip() != b"false":
+        raise ValueError("a complete-DAG certificate cannot use a shallow repository")
+    git(repo, ["rev-list", "--count", base, head], seconds=45)
+    bases = git(repo, ["merge-base", "--all", base, head]).decode().split()
+    if len(bases) != 1 or not oma.GIT_SHA.fullmatch(bases[0]):
+        raise ValueError("no unique merge base in complete history")
+    ahead = int(git(repo, ["rev-list", "--count", head, "^" + base], seconds=45))
+    return bases[0], ahead
+
+
+def full_history_stage(rows, cache, budget, repo):
+    errors = {}
+    pending = [p for _, p in sorted(rows.items()) if cache.get(p) is None]
+    if not pending:
+        return errors
+    if not (repo / "HEAD").exists():
+        repo.mkdir(parents=True, exist_ok=True)
+        git(repo, ["init", "-q", "--bare"])
+        git(repo, ["remote", "add", "origin", f"https://github.com/{oma.UPSTREAM}.git"])
+        git(repo, ["config", "remote.origin.promisor", "true"])
+        git(repo, ["config", "remote.origin.partialclonefilter", "tree:0"])
+    base_fetch = ["-c", "protocol.version=2", "fetch", "-q", "--no-tags", "--no-write-fetch-head",
+                  "--no-auto-maintenance", "--recurse-submodules=no"]
+    for start in range(0, len(pending), 24):
+        budget.check()
+        group = pending[start:start+24]
+        refs = sorted({p[k] for p in group for k in ("headRefOid", "baseRefOid")})
+        try:
+            git(repo, [*base_fetch, "--filter=tree:0", "--stdin", "origin"],
+                data=("\n".join(refs)+"\n").encode(), seconds=210)
+            updates = "".join(f"update refs/observed/{oid} {oid}\n" for oid in refs).encode()
+            git(repo, ["update-ref", "--stdin"], data=updates)
+        except (ValueError, subprocess.TimeoutExpired) as exc:
+            errors.update({p["number"]: str(exc)[:240] for p in group})
+            continue
+        pairs = []
+        trees = set()
+        for p in group:
+            budget.check()
+            n, base, head = version(p)
+            try:
+                mb, ahead = full_merge_pair(repo, base, head)
+                pair_trees = []
+                for oid in (mb, head):
+                    line = git(repo, ["cat-file", "commit", oid]).split(b"\n", 1)[0]
+                    if not line.startswith(b"tree ") or not oma.GIT_SHA.fullmatch(line[5:].decode()):
+                        raise ValueError("invalid root tree")
+                    pair_trees.append(line[5:].decode())
+                trees.update(pair_trees)
+                pairs.append((p, mb, ahead))
+            except (ValueError, subprocess.TimeoutExpired) as exc:
+                errors[n] = str(exc)[:240]
+        if trees:
+            try:
+                git(repo, [*base_fetch, "--filter=blob:none", "--stdin", "origin"],
+                    data=("\n".join(sorted(trees))+"\n").encode(), seconds=180)
+            except (ValueError, subprocess.TimeoutExpired) as exc:
+                errors.update({p["number"]: str(exc)[:240] for p, _, _ in pairs})
+                continue
+        for p, mb, ahead in pairs:
+            try:
+                _, paths, derived = changed_paths(repo, mb, p["headRefOid"])
+                cache.put(dict(p, changedFiles=derived), paths, method="git-complete-dag",
+                          merge_base=mb, commits=ahead)
+                errors.pop(p["number"], None)
+            except (ValueError, subprocess.TimeoutExpired) as exc:
+                errors[p["number"]] = str(exc)[:240]
+        print("complete DAG", start+len(group), "of", len(pending), "current slice verified",
+              sum(cache.get(p) is not None for p in group), "of", len(group), flush=True)
+    return errors
+
+
 def native_stage(rows,cache,budget):
     errors={}
     pending=[p for _,p in sorted(rows.items()) if cache.get(p) is None]
@@ -584,7 +658,7 @@ def watch_function(config):
     exact = set(config["exact_paths"])
     ids = "|".join(re.escape(i) for i in config["target_roots"])
     root_file = re.compile(r"(proofs|statements)/(" + ids + r")\.lean")
-    reduction = re.compile(r"reductions/(" + ids + r")\.R[1-9][0-9]*\.lean")
+    reduction = re.compile(r"reductions/(" + ids + r")\.R0*[1-9][0-9]*\.lean")
     def watch(path):
         keys = [path] if path in exact else []
         match = root_file.fullmatch(path)
@@ -669,15 +743,15 @@ def restore_inventory(directory):
     if directory is None:
         return None
     info=json.loads((directory/"summary.json").read_text())
-    assert info["schema"]==SCHEMA and info["repository"]==oma.UPSTREAM and info["source"]=="4cc2be833fa1bd1d631adbd4b7836ef50e6dc980"
-    assert str(info["run"])=="47494196156" and str(info["attempt"])=="1"
+    assert info["schema"]==SCHEMA and info["repository"]==oma.UPSTREAM and info["source"]=="503a9243e87f5ae60f9e1c77f7bd8a29577dd1dc"
+    assert str(info["run"])=="47503080553" and str(info["attempt"])=="1"
     receipt=info["inventories"]["terminal"]
     if receipt["complete"] is not True:
         raise ValueError("the saved membership is partial")
     path=directory/"terminal-inventory.jsonl.gz"
     with path.open("rb") as f:
         digest=hashlib.file_digest(f,"sha256").hexdigest()
-    if digest!=info["checksums"][path.name] or digest!="40caa593ea0ad8c58154cc9cb2b78be121578452b11df6cf904b21ae47506c5a":
+    if digest!=info["checksums"][path.name] or digest!="232ec4bac7a57d06cccef52301cab1965b221a27ecc223c1db1baf88a9df1b2a":
         raise ValueError("saved membership checksum changed")
     rows={}
     with gzip.open(path,"rt") as f:
@@ -687,9 +761,9 @@ def restore_inventory(directory):
             if n in rows or pr["state"]!="OPEN" or pr["baseRefName"]!="main" or not BATCH_TITLE.match(pr["title"]):
                 raise ValueError("invalid saved open batch")
             rows[n]=pr
-    if len(rows)!=receipt["observed"] or len(rows)!=6039:
+    if len(rows)!=receipt["observed"] or len(rows)!=6211:
         raise ValueError("saved membership incomplete")
-    return rows,{**receipt,"reused_from_run":47494196156}
+    return rows,{**receipt,"reused_from_run":47503080553}
 
 
 class InitialBudget:
@@ -732,6 +806,8 @@ def run(out, minutes, prior=None, probe=False):
                 raise Paused(info["pause"])
             phase_budget=InitialBudget(budget) if label=="initial" and not probe else budget
             try:
+                if os.environ.get("W68_COMPLETE_DAG") == "1":
+                    errors.update(full_history_stage(rows, cache, phase_budget, out.parent / "pending-commit-graph.git"))
                 errors.update(native_stage(rows,cache,phase_budget))
                 errors.update(hydrate(rows,cache,phase_budget))
             except InitialFinished:

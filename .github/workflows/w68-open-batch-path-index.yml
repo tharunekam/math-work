@@ -29,23 +29,23 @@ jobs:
         run: |
           python3 -I tests/test_oma_publish_batch_priority.py
           python3 -I research/math-fleet/workers/w68/open-batch-index/check.py
-      - name: Restore the 4,085 verified path inventories from the previous run
-        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
-        with:
-          name: w68-open-batch-paths-47495522049-1
-          github-token: ${{ github.token }}
-          run-id: 47495522049
-          path: previous-index
-      - name: Verify the immutable SQLite checkpoint
-        run: |
-          cd previous-index
-          echo '3c343562cef934e8b2637618f36bc023d1259efc62971caa8e58facc8930725f  cache.sqlite' | sha256sum -c -
-          mkdir -p ../open-batch-result
-          cp cache.sqlite ../open-batch-result/cache.sqlite
-      - name: Refresh open membership and verify only unobserved changes
+      - name: Verify and replay the 6,102 immutable revisions from the previous job
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 75
+        run: |
+          gh api repos/tharunekam/math-work/actions/artifacts/15929127821/zip > previous-index.zip
+          echo 'f706a93d1df72e7cff249804bcd087b4fd7f5a34802043d031424ea48169dfa0  previous-index.zip' | sha256sum -c -
+          mkdir -p previous-index open-batch-result
+          python3 -I -m zipfile -e previous-index.zip previous-index
+          python3 -I research/math-fleet/workers/w68/open-batch-index/replay.py previous-index
+          cp previous-index/cache.sqlite open-batch-result/cache.sqlite
+      - name: Verify only missing revisions, then refresh the terminal roster
+        env:
+          GH_TOKEN: ${{ github.token }}
+          W68_COMPLETE_DAG: '1'
+        run: |
+          python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 75 --prior previous-index
+          python3 -I research/math-fleet/workers/w68/open-batch-index/replay.py open-batch-result
       - name: Preserve the coverage report and full path observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

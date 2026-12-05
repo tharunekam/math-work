@@ -132,6 +132,7 @@ class TestBatchIndex(TestCase):
             self.assertIsNone(audit.linear_paths(repo,{**current,"headRefOid":merge},1))
             main_tip=commit(tree("main"),[base])
             divergent={**current,"baseRefOid":main_tip,"headRefOid":merge}
+            self.assertEqual(audit.full_merge_pair(repo, main_tip, merge), (base, 3))
             self.assertEqual(audit.certified_merge_base(repo,divergent,3),base)
             self.assertIsNone(audit.certified_merge_base(repo,divergent,2))
             self.assertEqual(audit.certified_merge_base(repo,divergent,None),base)
@@ -139,6 +140,8 @@ class TestBatchIndex(TestCase):
             # parent. The complete-edges test must reject that truncated graph.
             shallow=repo/"shallow"
             shallow.write_text(other+"\n")
+            with self.assertRaisesRegex(ValueError, "shallow"):
+                audit.full_merge_pair(repo, main_tip, merge)
             self.assertEqual(audit.certified_merge_base(repo,divergent,None),base)
             visible=commit(tree("visible"),[base])
             hidden=commit(tree("hidden"),[other])
@@ -161,6 +164,8 @@ class TestBatchIndex(TestCase):
     def test_exact_watched_roots(self):
         match = audit.watch_function({"exact_paths":["proofs/leaf.lean"],"target_roots":["a.b"]})
         self.assertEqual(match("reductions/a.b.R104.lean"),["a.b"])
+        self.assertEqual(match("reductions/a.b.R01.lean"),["a.b"])
+        self.assertEqual(match("reductions/a.b.R00.lean"),[])
         self.assertEqual(match("reductions/a.b.R104.H1.R1.lean"),[])
         self.assertEqual(match("statements/a.b.lean"),["a.b"])
         self.assertEqual(match("proofs/leaf.lean"),["proofs/leaf.lean"])
