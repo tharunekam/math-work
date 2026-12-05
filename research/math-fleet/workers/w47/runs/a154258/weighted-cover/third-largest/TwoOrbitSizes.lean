@@ -1,4 +1,12 @@
-import Lean.Elab.Tactic.Omega
+prelude
+import Init.Data.Nat.Gcd
+import Init.Data.Nat.Lemmas
+import Init.Data.Nat.Dvd
+import Init.Data.Fin.Lemmas
+import Init.TacticsExtra
+import Init.ByCases
+import Init.RCases
+import Init.Omega
 
 namespace A154258.ThirdFactor
 

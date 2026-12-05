@@ -1,5 +1,5 @@
 'use strict';
-const {generate,search} = require('./finite-cover.js');
+const {generate,search} = require('./finite-cover-sharing.js');
 const {leastPeriod,applyWholeProgressionCondition} = require('./ap-only.js');
 const [parity,budget,three,five] = process.argv.slice(2).map(Number);
 if(![0,1].includes(parity)||!Number.isInteger(budget)||budget<3||budget>40||

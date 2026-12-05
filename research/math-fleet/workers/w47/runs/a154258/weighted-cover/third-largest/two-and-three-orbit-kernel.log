@@ -1,0 +1,29 @@
+W47 A154258 — local pinned arithmetic verification, 2026-12-05 UTC
+
+Compiler
+/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Git blobs for the exact source inputs
+4e2793bef986de3048648ed9c086326b7d4bb72f  research/third-largest/TwoOrbitSizes.lean (1861 bytes)
+f93f0d33c16e8e749cf485d9f9f8c2c9b6acf461  research/third-largest/ThreeOrbitSizes.lean (3342 bytes)
+
+This was a stand-alone pinned Lean kernel test. The first command produced the TwoOrbitSizes.olean consumed by the second. The core search directory contained unchanged files from the installed toolchain.
+
+Shell reproduction of the two local commands
+D=/tmp/w47-third-regenerated/light
+L=/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean
+export LEAN_PATH="$D:/dev/shm/w47-rank-corelibs"
+"$L" -j1 --root="$D" -DautoImplicit=false -o "$D/TwoOrbitSizes.olean" "$D/TwoOrbitSizes.lean"
+"$L" -j1 --root="$D" -DautoImplicit=false -o "$D/ThreeOrbitSizes.olean" "$D/ThreeOrbitSizes.lean"
+
+Observed output and exit statuses for these commands
+starting TwoOrbitSizes at 09:25:40
+'A154258.ThirdFactor.allowed_of_reduced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A154258.ThirdFactor.periods_dvd_twelve' depends on axioms: [propext]
+lean_exit=0 module=TwoOrbitSizes
+starting ThreeOrbitSizes at 09:25:53
+'A154258.ThirdFactor.three_orbit_sizes_dvd' depends on axioms: [propext, Quot.sound]
+lean_exit=0 module=ThreeOrbitSizes
+
+Scope: auxiliary arithmetic theorems for the A154258 research branch. This receipt does not certify the catalog conjecture or the optional NormalizedOrbitSizes module.
