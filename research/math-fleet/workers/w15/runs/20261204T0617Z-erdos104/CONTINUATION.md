@@ -1,5 +1,14 @@
 # W15 continuation: Erdős 104
 
+## Current entry, generation 15, 5 December 2026
+
+The exact original remains unresolved, with one placeholder in Erdos104.lean. Read the new global bound first. For n points in any fixed-rank real generalized arithmetic progression with polynomially bounded coefficient ranges, all chords of three-rich unit circles together occupy n^o(1) displacement vectors. The number of rich circles and even of labelled cocircular radius-one triples is at most n^(1+o(1)). The proof uses bounded-variable real algebraic sampling, then two integral norm equations in a bounded-degree field, and permits nonreal conjugate embeddings. It applies to arbitrary fixed small-doubling planar sets. A per-pin refinement bounds all circles with two contacts in a bounded-rank cover, even for arbitrary locations of their third contacts. Read bounded-parameter-rich-circle-bound.md and progression-cover-and-fixed-pin.md, with the adjacent sampling and number-field reviews. The original sites have no known additive structure of this strength.
+
+The common-direction-coset theorem in global-finite-rank-contact-directions.md proves the subquadratic estimate without any coordinate heights when selected radial unit vectors have sufficiently small common multiplicative rank, or satisfy its few-coset extension. The normalized split-nodal parameter exceptions have also been eliminated by two exact sign computations. All finite nondegenerate full grids of sufficiently large size satisfy the local coincidence theorem conditional on the previous ordinary geometric ingredients. See split-nodal-all-parameters.md and arbitrary-grid-cubic-propagation.md. Arbitrarily-close approximate incidences can still miss every exact triple: see random-tolerance-obstruction.md and transverse-grid-precision-and-exact-snapping.md. The live PROGRESS.json lists exact hosted receipts. Read its latest status before starting any verification.
+
+The next research priority is the regime left open by both global results. Explore a mechanism forcing low rank, or eliminate the residual having large additive doubling and large multiplicative rank using exact repeated-witness and scale constraints. Any new argument must connect explicitly to arbitrary P. Formalization of the arithmetic count remains a separate substantial task. Public checker work on other inverse methods should retain its attribution. The older instructions below are a historical record; in particular the old finite split-nodal parameter gap is closed.
+
+
 Updated 2026-12-04T08:37:32Z. Read the latest worker STATE and PROGRESS.json on `research/math-fleet/w15`; branch-head readback is authoritative.
 
 ## Exact mission and current status
