@@ -29,3 +29,7 @@ The independent-four reduction uses 40 graph representatives and 418 insertion e
 ## Open work
 
 No argument yet excludes bounded rare counts when an early convex layer contains a positive fraction of sites but the set lacks a dense bounded-degree curve or a covered arithmetic structure. Large sumsets, many different displacement directions, and a large convex layer do not by themselves imply the needed conclusion. The finite classification has no unrestricted induction step. Until these gaps close, the exact root has no proof file, checker verdict, or publishable batch.
+
+## Subsequent seven-site composition
+
+[Partial checker receipt](receipts/47469524144-partial.txt) for ed2bd7e records 72 successful compiler exits and 396 distinct clean axiom reports. IndependentFour and EquilateralMatching now pass individually. ScaledIrrational failed on reversed finite-index distances and normalized composition elaboration; SevenEdgeBridge failed on an unsimplified empty-list membership; SevenFrequency failed on ordering of implicit proof goals. These were repaired in ce3fd0d. The new SevenMain module in fae8d7c constructs the disjoint four-plus-three partition, joins its finite enumerations, and composes the square, both irrational orbits and both ratio-three cases into the candidate seven-site theorem. It is not yet checked. [Repair CI](https://github.com/tharunekam/math-work/actions/runs/47474741178); [composition CI](https://github.com/tharunekam/math-work/actions/runs/47474878665). Both unrestricted root assertions remain open.
