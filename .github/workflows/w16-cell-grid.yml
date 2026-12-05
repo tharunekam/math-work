@@ -12,6 +12,10 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridBinomial.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellSufficient.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellFortyTwo.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellExponent.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCellCritical.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/port_first_moment.py'
 permissions:
   contents: read
 concurrency:
@@ -49,6 +53,17 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: yidiq7/ProbMethodCombinatorics
+          ref: 12a1781f83ae71745f9bf2ca67afb717125508e5
+          path: published
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /ProbMethodCombinatorics/Ramsey.lean
+            /lean-toolchain
+            /lake-manifest.json
       - name: Verify toolchain and frozen dependency sources
         run: |
           set -euo pipefail
@@ -73,10 +88,19 @@ jobs:
           for mod in BinaryFibers RamseyTripleEnergy BinaryGraphCaps BinaryBent BinaryTripleException; do
             cp "prerequisite/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
-          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid RamseyGridBinomial RamseyCellSufficient RamseyCellFortyTwo; do
+          for mod in RamseyCriticalRows RamseyCubeWalk RamseyCycleGap RamseySwitchRigidity RamseySwitchGraph RamseySwitchKernel RamseyCubeFamily RamseyCriticalDensity RamseyCriticalNative RamseySpliceTools RamseyPivotSplice RamseyNativeThreshold RamseyGridRules RamseyGridPacking ErdosGridRulesNative RamseyCellDensity RamseyCellGraph RamseyCellBooks RamseyCellGrid RamseyGridBinomial RamseyCellSufficient RamseyCellFortyTwo RamseyCellExponent RamseyCellCritical; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           cp "evidence/$RESEARCH/checkpoints/binary_local/pivot-drafts/RamseyPivotThreshold.lean" stage/
+          test "$(git -C published rev-parse HEAD)" = 12a1781f83ae71745f9bf2ca67afb717125508e5
+          cp published/ProbMethodCombinatorics/Ramsey.lean stage/ErdosFirstMomentExternal.lean
+          python3 "evidence/$RESEARCH/checkpoints/binary_local/port_first_moment.py" stage/ErdosFirstMomentExternal.lean results/external-lean4331-port.json
+          first="evidence/$RESEARCH/checkpoints/binary_local/ErdosFirstMomentFinite.lean"
+          printf '%s  %s\n' 1654de6cde0533ba24cb55f621b517851b03fb5abe3306dcb2aec01036cf8fee "$first" | sha256sum --check
+          sed 's/^import RamseyBounds$/import Support/' "$first" > stage/ErdosCellFirstMoment.lean
+          printf '%s  %s\n' afb7b294cb2a7d40119b2c46b058c680f7caa22bf867b2a3046929d52b78df30 stage/ErdosCellFirstMoment.lean | sha256sum --check
+          cp published/lean-toolchain results/external-original-lean-toolchain
+          cp published/lake-manifest.json results/external-original-lake-manifest.json
           sha256sum stage/*.lean > results/source.sha256
           cp formal/lake-manifest.json results/
       - name: Compile and audit the frozen Ramsey and switching modules
