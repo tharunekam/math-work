@@ -1,0 +1,246 @@
+name: Resume all 4835 indexed proofs from the verified geometry foundation
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-resume-indexed-six.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/receipts/indexed-six-resume.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-resume-indexed-six
+  cancel-in-progress: true
+jobs:
+  shard:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 220
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 0
+            runner: ubuntu-24.04-arm
+          - shard: 1
+            runner: ubuntu-22.04
+          - shard: 2
+            runner: ubuntu-24.04-arm
+          - shard: 3
+            runner: ubuntu-22.04
+          - shard: 4
+            runner: ubuntu-24.04-arm
+          - shard: 5
+            runner: ubuntu-22.04
+          - shard: 6
+            runner: ubuntu-24.04-arm
+          - shard: 7
+            runner: ubuntu-22.04
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Restore the digest-pinned completed foundation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p inputs
+          d="$RUNNER_TEMP/index-foundation.zip"
+          gh api repos/tharunekam/math-work/actions/artifacts/15942669615/zip > "$d"
+          echo "0bbe7dee92159aff907b370ece65aa5b25c0899668732add681b6a62e4aff46f  $d" | sha256sum -c
+          unzip -j "$d" six-index-deps.tar.zst six-index-deps.tar.zst.sha256 -d inputs
+      - name: Emit and check every assigned catalogue index
+        shell: bash
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export PACKET="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          export PYTHONPATH="$PACKET/checks:$PACKET/certificates"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          check_one() {
+            local name="$1"
+            sha256sum "$name.lean"
+            echo "+ lean -j1 -o $name.olean $name.lean"
+            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }
+            cat "$name.log"
+            python "$PACKET/checks/audit_lean_log.py" "$name.lean" "$name.log"
+          }
+          export -f check_one
+          unpack_checked() {
+            local archive="$1" scratch
+            scratch=$(mktemp -d)
+            ( cd "$(dirname "$archive")" && sha256sum -c "$(basename "$archive").sha256" )
+            tar --zstd -xf "$archive" -C "$scratch"
+            ( cd "$scratch" && sha256sum --quiet -c SHA256SUMS )
+            rm "$scratch/SHA256SUMS"
+            cp "$scratch/"* .
+          }
+          unpack_checked "$GITHUB_WORKSPACE/inputs/six-index-deps.tar.zst"
+          for rel in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction certificates/CoverageCore certificates/CoverageRows certificates/CoverageCatalogue certificates/CoverageRooted certificates/EarlyCoverage certificates/ReducedExcluded certificates/AlgebraicCatalogue certificates/SixForbidden certificates/SixBounds; do cmp "$PACKET/$rel.lean" "${rel##*/}.lean"; done
+          python "$PACKET/certificates/emit_indexed_six.py" "$PACKET/certificates" "$RUNNER_TEMP/proofs" "$SHARD"
+          cp "$RUNNER_TEMP/proofs/"*.lean .
+          xargs -P 2 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/proofs/pages.txt"
+          check_one "SixFShard$SHARD"
+          cat "$RUNNER_TEMP/proofs/pages.txt" > export.txt
+          echo "SixFShard$SHARD" >> export.txt
+          dest="$RUNNER_TEMP/checked"
+          mkdir -p "$dest"
+          while read -r name; do
+            test -s "$name.olean"
+            for file in "$name.lean" "$name.log" "$name".olean* "$name".ir*; do
+              if test -f "$file"; then cp "$file" "$dest/"; fi
+            done
+          done < export.txt
+          cd "$dest"
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          cp "$RUNNER_TEMP/SHA256SUMS" .
+          tar -cf - . | zstd -q -T2 -5 -o "$GITHUB_WORKSPACE/six-index-shard-$SHARD.tar.zst"
+          cd "$GITHUB_WORKSPACE"
+          sha256sum six-index-shard-$SHARD.tar.zst > six-index-shard-$SHARD.tar.zst.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-index-shard-${{ matrix.shard }}
+          path: six-index-shard-*.tar.zst*
+          if-no-files-found: error
+          compression-level: 0
+  assemble:
+    needs: shard
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 220
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: six-index-*
+          path: inputs
+          merge-multiple: true
+      - name: Restore the digest-pinned completed foundation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p inputs
+          d="$RUNNER_TEMP/index-foundation.zip"
+          gh api repos/tharunekam/math-work/actions/artifacts/15942669615/zip > "$d"
+          echo "0bbe7dee92159aff907b370ece65aa5b25c0899668732add681b6a62e4aff46f  $d" | sha256sum -c
+          unzip -j "$d" six-index-deps.tar.zst six-index-deps.tar.zst.sha256 -d inputs
+      - name: Check the single ID-indexed impossibility theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export PACKET="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          export PYTHONPATH="$PACKET/checks:$PACKET/certificates"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          check_one() {
+            local name="$1"
+            sha256sum "$name.lean"
+            echo "+ lean -j1 -o $name.olean $name.lean"
+            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }
+            cat "$name.log"
+            python "$PACKET/checks/audit_lean_log.py" "$name.lean" "$name.log"
+          }
+          export -f check_one
+          unpack_checked() {
+            local archive="$1" scratch
+            scratch=$(mktemp -d)
+            ( cd "$(dirname "$archive")" && sha256sum -c "$(basename "$archive").sha256" )
+            tar --zstd -xf "$archive" -C "$scratch"
+            ( cd "$scratch" && sha256sum --quiet -c SHA256SUMS )
+            rm "$scratch/SHA256SUMS"
+            cp "$scratch/"* .
+          }
+          unpack_checked "$GITHUB_WORKSPACE/inputs/six-index-deps.tar.zst"
+          for rel in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction certificates/CoverageCore certificates/CoverageRows certificates/CoverageCatalogue certificates/CoverageRooted certificates/EarlyCoverage certificates/ReducedExcluded certificates/AlgebraicCatalogue certificates/SixForbidden certificates/SixBounds; do cmp "$PACKET/$rel.lean" "${rel##*/}.lean"; done
+          for shard in {0..7}; do unpack_checked "$GITHUB_WORKSPACE/inputs/six-index-shard-$shard.tar.zst"; done
+          python "$PACKET/certificates/emit_indexed_six.py" "$PACKET/certificates" "$RUNNER_TEMP/proofs" all
+          cp "$RUNNER_TEMP/proofs/AllSixRootObstructions.lean" .
+          check_one AllSixRootObstructions
+          grep -F "Erdos132.Coverage.SixForbidden.all_impossible" AllSixRootObstructions.log
+          printf '%s\n' AllSixRootObstructions > export.txt
+          dest="$RUNNER_TEMP/checked"
+          mkdir -p "$dest"
+          while read -r name; do
+            test -s "$name.olean"
+            for file in "$name.lean" "$name.log" "$name".olean* "$name".ir*; do
+              if test -f "$file"; then cp "$file" "$dest/"; fi
+            done
+          done < export.txt
+          cd "$dest"
+          sha256sum * > "$RUNNER_TEMP/SHA256SUMS"
+          cp "$RUNNER_TEMP/SHA256SUMS" .
+          tar -cf - . | zstd -q -T2 -5 -o "$GITHUB_WORKSPACE/six-index-final.tar.zst"
+          cd "$GITHUB_WORKSPACE"
+          sha256sum six-index-final.tar.zst > six-index-final.tar.zst.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: six-index-final
+          path: six-index-final.tar.zst*
+          if-no-files-found: error
+          compression-level: 0
