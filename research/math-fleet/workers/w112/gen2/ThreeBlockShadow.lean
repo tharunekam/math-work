@@ -61,4 +61,103 @@ private theorem count_segment {m j : ℕ} {U P : Face m} (pu : P⊆U) (fit : j�
   simp only [Finset.card_powersetCard] at le
   omega
 
+
+/-- Exact iterated shadow lower bound for every family with at least 3r
+uniform r-sets. The three binomial terms are attained by the colex segment. -/
+theorem shadow_bound {m r i : ℕ} (S : Family m) (uniform : (S : Set (Face m)).Sized r)
+    (many : 3*r≤S.card) (room : r+2≤m) (pos : 1≤r) (hi : i≤r) :
+    (r+1).choose (i+1)+r.choose (i+1)+(r-1).choose (i+1) ≤
+      ((Finset.shadow^[i]) S).card := by
+  classical
+  let a : Fin m := ⟨r-1,by omega⟩
+  let b : Fin m := ⟨r+1,by omega⟩
+  let P := Finset.Iio a
+  let U := insert b (Finset.Iio b)
+  have va : a.val=r-1 := rfl
+  have vb : b.val=r+1 := rfl
+  have pSize : P.card=r-1 := by change (Finset.Iio a).card=_;rw [Fin.card_Iio,va]
+  have uSize : U.card=r+2 := by
+    change (insert b (Finset.Iio b)).card=_
+    rw [Finset.card_insert_of_notMem (by simp),Fin.card_Iio,vb]
+  have inU (x : Fin m) : x∈U ↔ x.val≤b.val := by
+    change x∈insert b (Finset.Iio b) ↔ _
+    rw [Finset.mem_insert,Finset.mem_Iio]
+    constructor
+    · rintro (eq|lt)
+      · exact eq ▸ le_rfl
+      · exact le_of_lt lt
+    · intro le
+      rcases lt_or_eq_of_le le with lt|eq
+      · exact Or.inr lt
+      · exact Or.inl (Fin.ext eq)
+  have pu : P⊆U := by
+    intro x hx
+    have lt : x.val<a.val := Finset.mem_Iio.mp hx
+    exact (inU x).mpr (by omega)
+  have count (j : ℕ) (fit : j+1≤r+2) :
+      (segment U P (r+2-(j+1))).card =
+        (r+1).choose j+r.choose j+(r-1).choose j := by
+    have eq := count_segment (j:=j+1) pu (by omega)
+    rw [uSize,pSize] at eq
+    have x := Nat.choose_succ_succ (r+1) j
+    have y := Nat.choose_succ_succ r j
+    have z := Nat.choose_succ_succ (r-1) j
+    rw [show r-1+1=r by omega] at z
+    omega
+  let D := segment U P r
+  have dSize : D.card=3*r := by
+    have v := count 1 (by omega)
+    rw [show r+2-(1+1)=r by omega] at v
+    simp only [Nat.choose_one_right] at v
+    change (segment U P r).card=_
+    omega
+  have initial : Finset.Colex.IsInitSeg D r := by
+    refine ⟨fun s hs => (Finset.mem_powersetCard.mp (Finset.mem_filter.mp hs).1).2,?_⟩
+    intro s t hs low
+    obtain ⟨mem,avoid⟩ := Finset.mem_filter.mp hs
+    have su := (Finset.mem_powersetCard.mp mem).1
+    have order := Finset.Colex.toColex_le_toColex.mp low.1.le
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_powersetCard.mpr ⟨?_,low.2⟩,?_⟩
+    · intro x hx
+      apply (inU x).mpr
+      by_contra! large
+      have ns : x∉s := fun h => (not_le_of_gt large) ((inU x).mp (su h))
+      obtain ⟨y,hy,_,xy⟩ := order hx ns
+      have bound := (inU y).mp (su hy)
+      exact (not_le_of_gt large) ((show x.val≤y.val from xy).trans bound)
+    · intro allTop
+      obtain ⟨x,top,ns⟩ := Finset.not_subset.mp avoid
+      obtain ⟨y,hy,no,xy⟩ := order (allTop top) ns
+      apply no
+      apply allTop
+      refine Finset.mem_sdiff.mpr ⟨su hy,?_⟩
+      intro yp
+      have ya : y.val<a.val := Finset.mem_Iio.mp yp
+      exact (Finset.mem_sdiff.mp top).2 (Finset.mem_Iio.mpr ((show x.val≤y.val from xy).trans_lt ya))
+  have shadows : segment U P (r-i) ⊆ ((Finset.shadow^[i]) D) := by
+    intro t ht
+    obtain ⟨tm,avoid⟩ := Finset.mem_filter.mp ht
+    obtain ⟨tu,dt⟩ := Finset.mem_powersetCard.mp tm
+    obtain ⟨y,top,yt⟩ := Finset.not_subset.mp avoid
+    have yu := (Finset.mem_sdiff.mp top).1
+    let Q := U.erase y
+    have dq : Q.card=r+1 := by change (U.erase y).card=_;rw [Finset.card_erase_of_mem yu,uSize]
+    have tq : t⊆Q := fun x hx => Finset.mem_erase.mpr ⟨fun eq => yt (eq ▸ hx),tu hx⟩
+    have out : 0<(Q \ t).card := by rw [Finset.card_sdiff_of_subset tq,dq,dt];omega
+    obtain ⟨z,hz⟩ := Finset.card_pos.mp out
+    obtain ⟨zq,zt⟩ := Finset.mem_sdiff.mp hz
+    have dr : (Q.erase z).card=r := by rw [Finset.card_erase_of_mem zq,dq];omega
+    have incl : t⊆Q.erase z := fun x hx => Finset.mem_erase.mpr ⟨fun eq => zt (eq ▸ hx),tq hx⟩
+    have member : Q.erase z∈D := Finset.mem_filter.mpr
+      ⟨Finset.mem_powersetCard.mpr ⟨(Finset.erase_subset _ _).trans (Finset.erase_subset _ _),dr⟩,
+        fun full => Finset.notMem_erase y U (Finset.mem_of_mem_erase (full top))⟩
+    exact Finset.mem_shadow_iterate_iff_exists_sdiff.mpr ⟨Q.erase z,member,incl,by
+      rw [Finset.card_sdiff_of_subset incl,dr,dt];omega⟩
+  have bound := (Finset.card_le_card shadows).trans
+    (Finset.iterated_kk (k:=i) uniform (dSize ▸ many) initial)
+  have eq := count (i+1) (by omega)
+  rw [show r+2-(i+1+1)=r-i by omega] at eq
+  rwa [eq] at bound
+
 end W112.ThreeBlockShadow
