@@ -15,10 +15,10 @@ def masks : Array Nat := #[300,312,593,579,1158,3139,4268,2384,4739,3340,4656,47
 def G (i j : Fin 13) : Prop := ((masks[i.val]?).getD 0).testBit j.val = true
 instance : DecidableRel G := fun i j => inferInstanceAs (Decidable (_ = true))
 
-def vector (d : Nat) (x : Array Nat) (i : Fin 13) : ℝ := (coord x i.val : ℝ) / d
+noncomputable def vector (d : Nat) (x : Array Nat) (i : Fin 13) : ℝ := (coord x i.val : ℝ) / d
 
 private theorem sum13 {T : Type*} [AddCommMonoid T] (f : Fin 13 → T) : (∑ i, f i) = f 0 + f 1 + f 2 + f 3 + f 4 + f 5 + f 6 + f 7 + f 8 + f 9 + f 10 + f 11 + f 12 := by
-  simp [Fin.sum_univ_succ] <;> ac_rfl
+  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, add_assoc] <;> rfl
 
 private theorem vector_mass (d : Nat) (x : Array Nat) :
     (∑ i, vector d x i) = (mass x : ℝ) / d := by
@@ -81,8 +81,20 @@ private theorem vector_cost (d : Nat) (x : Array Nat) :
     VegaTransport.form G (vector d x) (vector d x) = (orderedCost x : ℝ) / (d : ℝ)^2 := by
   unfold VegaTransport.form
   rw [sum13, row0, row1, row2, row3, row4, row5, row6, row7, row8, row9, row10, row11, row12]
-  simp only [vector, orderedCost, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]
-  simp only [div_eq_mul_inv, inv_pow]
+  have v0 : vector d x 0 = (coord x 0 : ℝ) / d := rfl
+  have v1 : vector d x 1 = (coord x 1 : ℝ) / d := rfl
+  have v2 : vector d x 2 = (coord x 2 : ℝ) / d := rfl
+  have v3 : vector d x 3 = (coord x 3 : ℝ) / d := rfl
+  have v4 : vector d x 4 = (coord x 4 : ℝ) / d := rfl
+  have v5 : vector d x 5 = (coord x 5 : ℝ) / d := rfl
+  have v6 : vector d x 6 = (coord x 6 : ℝ) / d := rfl
+  have v7 : vector d x 7 = (coord x 7 : ℝ) / d := rfl
+  have v8 : vector d x 8 = (coord x 8 : ℝ) / d := rfl
+  have v9 : vector d x 9 = (coord x 9 : ℝ) / d := rfl
+  have v10 : vector d x 10 = (coord x 10 : ℝ) / d := rfl
+  have v11 : vector d x 11 = (coord x 11 : ℝ) / d := rfl
+  have v12 : vector d x 12 = (coord x 12 : ℝ) / d := rfl
+  simp only [v0, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12, orderedCost, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, div_eq_mul_inv]
   ring
 
 theorem sparse_half_near_anchor {g : List Anchor} (hg : g ∈ groups) {a : Anchor} (ha : a ∈ g)

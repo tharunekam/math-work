@@ -4,6 +4,7 @@ import H1Bridge
 open scoped BigOperators
 
 namespace N3Anchor
+set_option maxRecDepth 100000 in
 private theorem graph_agrees : ∀ i j : Fin 13, G i j ↔ W113Vega13.FlatVega.graph i j := by
   decide +kernel
 

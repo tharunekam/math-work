@@ -21,10 +21,10 @@ def masks : Array Nat := #[300,312,593,579,1158,3139,4268,2384,4739,3340,4656,47
 def G (i j : Fin 13) : Prop := ((masks[i.val]?).getD 0).testBit j.val = true
 instance : DecidableRel G := fun i j => inferInstanceAs (Decidable (_ = true))
 
-def vector (d : Nat) (x : Array Nat) (i : Fin 13) : ℝ := (coord x i.val : ℝ) / d
+noncomputable def vector (d : Nat) (x : Array Nat) (i : Fin 13) : ℝ := (coord x i.val : ℝ) / d
 
 """
-body += 'private theorem sum13 {T : Type*} [AddCommMonoid T] (f : Fin 13 → T) : (∑ i, f i) = '+ ' + '.join(f'f {i}' for i in range(13))+' := by\n  simp [Fin.sum_univ_succ] <;> ac_rfl\n\n'
+body += 'private theorem sum13 {T : Type*} [AddCommMonoid T] (f : Fin 13 → T) : (∑ i, f i) = '+ ' + '.join(f'f {i}' for i in range(13))+' := by\n  simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, add_zero, add_assoc] <;> rfl\n\n'
 body += """private theorem vector_mass (d : Nat) (x : Array Nat) :
     (∑ i, vector d x i) = (mass x : ℝ) / d := by
   simp only [sum13, vector, mass, Nat.cast_add, add_div] <;> rfl
@@ -37,7 +37,11 @@ for i in range(13):
     for j in range(13):
         rw.append(f'if_pos (by decide : G {i} {j})' if masks[i]>>j&1 else f'if_neg (by decide : ¬ G {i} {j})')
     body+='  rw [sum13]\n  simp only ['+', '.join(rw)+']\n  ring\n'
-body += '\nprivate theorem vector_cost (d : Nat) (x : Array Nat) :\n    VegaTransport.form G (vector d x) (vector d x) = (orderedCost x : ℝ) / (d : ℝ)^2 := by\n  unfold VegaTransport.form\n  rw [sum13, '+', '.join('row'+str(i) for i in range(13))+']\n  simp only [vector, orderedCost, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat]\n  simp only [div_eq_mul_inv, inv_pow]\n  ring\n'
+body += '\nprivate theorem vector_cost (d : Nat) (x : Array Nat) :\n    VegaTransport.form G (vector d x) (vector d x) = (orderedCost x : ℝ) / (d : ℝ)^2 := by\n  unfold VegaTransport.form\n  rw [sum13, '+', '.join('row'+str(i) for i in range(13))+']\n'
+# Fix the Fin indices before ring reifies each coordinate as a polynomial variable.
+for i in range(13):
+    body += f'  have v{i} : vector d x {i} = (coord x {i} : ℝ) / d := rfl\n'
+body += '  simp only [' + ', '.join('v' + str(i) for i in range(13)) + ', orderedCost, Nat.cast_mul, Nat.cast_add, Nat.cast_ofNat, div_eq_mul_inv]\n  ring\n'
 body += """
 theorem sparse_half_near_anchor {g : List Anchor} (hg : g ∈ groups) {a : Anchor} (ha : a ∈ g)
     (v : Fin 13 → ℝ) (hv : ∀ i, 0 ≤ v i) (hm : ∑ i, v i = 1)
