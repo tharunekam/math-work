@@ -1,0 +1,61 @@
+name: Kernel-check the largest shared 23-point parity family on 90 positions
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-shared-parity-anchor.yml'
+      - 'research/math-fleet/workers/w382/fiberproof/**'
+permissions:
+  contents: read
+concurrency:
+  group: w382-shared-parity-anchor
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          path: cadical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: drat-trim
+          persist-credentials: false
+      - name: Regenerate the positive-LRAT proof and check the physical theorem
+        run: |
+          set -euo pipefail
+          (cd cadical && ./configure && make -j2)
+          make -C drat-trim lrat-check
+          python3 current/research/math-fleet/workers/w382/fiberproof/physical.py prior/research/math-fleet/workers/w128 build cadical/build/cadical drat-trim/lrat-check 31512205329045
+          tar -czf physical-fiber.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sharp-parity-anchor-${{ github.sha }}
+          path: |
+            physical-fiber.tar.gz
+            build/result.json
+            build/AuditPhysical.*
+          retention-days: 30
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: anchor-replay-diagnostics
+          path: |
+            build/*.log
+            build/*.command
+            build/*.jsonl
+          retention-days: 10
