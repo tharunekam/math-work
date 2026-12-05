@@ -47,34 +47,21 @@ theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq
       · rw [if_neg (fun z=>second (q.injective z)),pg i i' first,qh j j' second,fixed]
   · exact ((opposite_free H hr hb c) D bad).elim
 
-theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
+theorem arbitrary_cell_atom_weighted {Label : Type*} [DecidableEq Label] (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
     (small : 2*q*L≤N) (ht : t+1≤A) (hA : A≤L)
     (rowR : SimpleGraph.classicalRamsey (t+1) k≤A) (colR : SimpleGraph.classicalRamsey s k≤B)
     (disjoint : B+((t+1)-1)*s≤L)
     (mass : 2*q*((B-1)*(N.choose (t+1))*(A.choose (t+1)))*(t+1)<(N*N)*L.choose t)
     (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
     (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
-    (lab : Fin N×Fin N→Fin q) (f : Fin q→Fin q→Bool→Bool→Bool) :
+    (lab : Fin N×Fin N→Label) (f : Label→Label→Bool→Bool→Bool) (a : Label)
+    (density : N*N ≤ q*(∑ w : Fin N, (univ.filter (fun v : Fin N => lab (v,w)=a)).card)) :
     ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
   classical
-  let col (a : Fin q) (w : Fin N):=univ.filter (fun v=>lab (v,w)=a)
-  let row (a : Fin q) (v : Fin N):=univ.filter (fun w=>lab (v,w)=a)
-  let freq (a : Fin q):=∑w,(col a w).card
-  have partition (w : Fin N) : N=∑a,(col a w).card :=by
-    simpa only [col,card_univ,Fintype.card_fin] using
-      card_eq_sum_card_fiberwise (s:=(univ:Finset (Fin N))) (t:=(univ:Finset (Fin q)))
-        (f:=fun v=>lab (v,w)) (fun _ _=>mem_univ _)
-  have total : N*N=∑a,freq a :=by
-    calc
-      N*N = ∑_w : Fin N,N :=by simp
-      _ = ∑w : Fin N,∑a,(col a w).card :=sum_congr rfl (fun w _=>partition w)
-      _ = ∑a,freq a :=sum_comm
-  have populated : (univ:Finset (Fin q)).Nonempty:=⟨⟨0,qp⟩,mem_univ _⟩
-  obtain ⟨a,_,maximal⟩:=exists_max_image univ freq populated
-  have frequent : N*N≤q*(freq a) :=by
-    rw [total]
-    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using
-      sum_le_sum (s:=univ) (fun b hb=>maximal b hb)
+  let col (a : Label) (w : Fin N):=univ.filter (fun v=>lab (v,w)=a)
+  let row (a : Label) (v : Fin N):=univ.filter (fun w=>lab (v,w)=a)
+  let freq (a : Label) := ∑ w, (col a w).card
+  have frequent : N*N≤q*(freq a) := density
   let X:=univ.filter (fun v=>L≤(row a v).card)
   let Y:=univ.filter (fun w=>L≤(col a w).card)
   have count : (∑v,(row a v).card)=freq a:=
@@ -103,7 +90,39 @@ theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0
       (fun w hw=>(Nat.add_le_add_right colR _).trans (roomY w hw)) gr gb hr hb
       (fun _ _ _ hv=>(mem_filter.mp hv).2)⟩
 
+theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
+    (small : 2*q*L≤N) (ht : t+1≤A) (hA : A≤L)
+    (rowR : SimpleGraph.classicalRamsey (t+1) k≤A) (colR : SimpleGraph.classicalRamsey s k≤B)
+    (disjoint : B+((t+1)-1)*s≤L)
+    (mass : 2*q*((B-1)*(N.choose (t+1))*(A.choose (t+1)))*(t+1)<(N*N)*L.choose t)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N×Fin N→Fin q) (f : Fin q→Fin q→Bool→Bool→Bool) :
+    ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+  classical
+  let col (a : Fin q) (w : Fin N):=univ.filter (fun v=>lab (v,w)=a)
+  let row (a : Fin q) (v : Fin N):=univ.filter (fun w=>lab (v,w)=a)
+  let freq (a : Fin q):=∑w,(col a w).card
+  have partition (w : Fin N) : N=∑a,(col a w).card :=by
+    simpa only [col,card_univ,Fintype.card_fin] using
+      card_eq_sum_card_fiberwise (s:=(univ:Finset (Fin N))) (t:=(univ:Finset (Fin q)))
+        (f:=fun v=>lab (v,w)) (fun _ _=>mem_univ _)
+  have total : N*N=∑a,freq a :=by
+    calc
+      N*N = ∑_w : Fin N,N :=by simp
+      _ = ∑w : Fin N,∑a,(col a w).card :=sum_congr rfl (fun w _=>partition w)
+      _ = ∑a,freq a :=sum_comm
+  have populated : (univ:Finset (Fin q)).Nonempty:=⟨⟨0,qp⟩,mem_univ _⟩
+  obtain ⟨a,_,maximal⟩:=exists_max_image univ freq populated
+  have frequent : N*N≤q*(freq a) :=by
+    rw [total]
+    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using
+      sum_le_sum (s:=univ) (fun b hb=>maximal b hb)
+  exact arbitrary_cell_atom_weighted N q k t s A B L pos qp small ht hA rowR colR disjoint mass
+    G H gr gb hr hb lab f a frequent
+
 end Erdos77WeightedCells
 
 #print axioms Erdos77WeightedCells.diagonal_rectangle_weighted
 #print axioms Erdos77WeightedCells.arbitrary_cell_grid_weighted
+#print axioms Erdos77WeightedCells.arbitrary_cell_atom_weighted
