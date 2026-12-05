@@ -1,0 +1,30 @@
+{
+  "source_commit": "6a88848fcd7e231ef2f788c9f887d47c95be3ef7",
+  "workflow_run_id": 47494190492,
+  "job_id": 145593477794,
+  "artifacts_sha256": "a670514cb8564716c666a5fc5d536aaf612a36c58661eaa30e22d927ac3376db",
+  "base": "fa859800816d3f5a8265d736c5c347aeea86adab",
+  "purpose": "Research only. LordMike’s earlier refutation of the ancestor rules out an affirmative path here. This verdict verifies an implication between propositions.",
+  "verdict": {
+    "file": "reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "type": "reduction",
+    "problem": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1",
+    "hypotheses": [
+      "∀ θ : ℝ, 0 < θ → θ < 1 → ∀ ε : ℝ, 0 < ε → ε < 1 →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let P := (Finset.range (x + 1)).filter Nat.Prime\n      let Q := ∏ p ∈ P, p\n      let m := ∏ p ∈ P.filter (fun p => p ≤ x / (Nat.log 2 x + 1)), p\n      let T := fun M : ℕ =>\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ))\n      ∀ a < Q, ∀ b < Q, a % m = b % m → |T a - T b| < θ * (L : ℝ) / 4",
+      "∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ η : ℝ, 0 < η →\n    ∀ᶠ x : ℕ in Filter.atTop,\n      let L := ⌈(x : ℝ) ^ (1 + ε)⌉₊ / 2\n      let D := L / (Nat.log 2 L + 1)\n      let P := (Finset.range (x + 1)).filter Nat.Prime\n      let Q := ∏ p ∈ P, p\n      let m := ∏ p ∈ P.filter (fun p => p ≤ x / (Nat.log 2 x + 1)), p\n      let T := fun M : ℕ =>\n        ∑ d ∈ Q.divisors.filter (fun d => D < d),\n          ((ArithmeticFunction.moebius d : ℝ) / (Nat.totient d : ℝ)) *\n            ∑ r ∈ (Finset.range d).filter (fun r => Nat.Coprime r d),\n              Real.cos (2 * Real.pi * (r : ℝ) * ((M + L : ℕ) : ℝ) / (d : ℝ)) *\n                (‖∑ u ∈ Finset.range L,\n                  Complex.exp (((2 * Real.pi * (r : ℝ) * (u : ℝ) / (d : ℝ) : ℝ) : ℂ) * Complex.I)‖ ^ 2 /\n                  (L : ℝ))\n      let A := (Finset.range Q).filter fun M => T M < -((3 * θ / 4) * (L : ℝ))\n      (Q : ℝ) ^ η ≤ A.card →\n        (m : ℝ) / Real.sqrt (L : ℝ) ≤ (A.image (fun a => a % m)).card"
+    ],
+    "module": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_Erdos687_erdos_687_parts_iii_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main",
+    "imports": "OMAReductions.R_Erdos687_erdos_687_parts_iii_R1_H2_R1_H2_R1_H2_R1_H2_R1",
+    "errors": [],
+    "target": "OMA.R_Erdos687_erdos_687_parts_iii_R1_H2_R1_H2_R1_H2_R1_H2_R1.H2",
+    "prerequisite": "reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean",
+    "needsReduction": "Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMASubmission_3053.lean:8:0: warning: This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nOMA_AUDIT_284dc5405af368bf975e9f24dd692dda\n'OMA.R_Erdos687_erdos_687_parts_iii_R1_H2_R1_H2_R1_H2_R1_H2_R1_H2_R1.main' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]"
+  }
+}
