@@ -84,6 +84,7 @@ set_option maxRecDepth 50000 in
 set_option maxHeartbeats 0 in
 private theorem packed_eq : packedSupport frozen (2^{width}) ^ 2 = square := by decide +kernel
 
+set_option maxRecDepth 50000 in
 private theorem room : frozen.card < 2^{width} := by decide +kernel
 
 private theorem old_eq (n : ℕ) : oldCount frozen n = old n := by

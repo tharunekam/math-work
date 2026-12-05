@@ -69,8 +69,9 @@ private theorem offset_dot (A : Set ℕ) (F : Finset ℕ) {H L : ℕ} (s : Fin L
   rw [Finset.card_filter, Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro j _
-  by_cases hp : j.val ≤ s.val ∧ s.val-j.val ∈ F <;> by_cases ha : H+j.val∈A <;>
-    simp [coefficient,BooleanRowDual.bit,hp,ha]
+  by_cases hp : j.val ≤ s.val ∧ s.val-j.val ∈ F
+  · by_cases ha : H+j.val∈A <;> simp [coefficient,BooleanRowDual.bit,hp,ha]
+  · simp [coefficient,hp]
 
 /-- All rows of one extension produce a single feasible Boolean vector.
 The same new bits enter every row. -/
