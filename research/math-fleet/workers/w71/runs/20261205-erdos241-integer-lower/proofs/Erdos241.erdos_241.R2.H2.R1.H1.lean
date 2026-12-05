@@ -3,7 +3,9 @@ import Mathlib.FieldTheory.Finite.GaloisField
 import Mathlib.FieldTheory.PrimitiveElement
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 
-/-
+/-!
+# Integer Bose–Chowla lower bound for Erdős 241
+
 Step Erdos241.erdos_241.R2.H2.R1.H1.
 This file adapts the already merged proof of Erdos241.erdos_241.R1.H1 to the new
 integer lower-bound step. It changes the required import and the endpoint argument,
@@ -22,7 +24,7 @@ PrimeNumberTheoremAnd, commit 55270df807, by Alex Kontorovich, Terence Tao and
 contributors, under the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).
 The earlier port removed blueprint annotations, attributes and unused declarations,
 and adapted several proofs. Here the unrelated Sidon-set construction and upper-bound
-sections are omitted. The reused prime-interval sections are unchanged. The license text follows the proof.
+sections are omitted. Two simplifier names in the reused prime-interval sections have been updated for the pinned Mathlib. The license text follows the proof.
 -/
 
 section PNTX_Base
@@ -2554,7 +2556,7 @@ theorem WeakPNT : Tendsto (fun N ↦ cumsum Λ N / N) atTop (𝓝 1) := by
     simp only [F, this, vonMangoldt.residueClass, Nat.totient_one, Nat.cast_one, inv_one, one_div, sub_left_inj]
     apply LSeries_congr
     intro n _
-    simp only [ofReal_inj, indicator_apply_eq_self, mem_setOf_eq]
+    simp only [ofReal_inj, indicator_apply_eq_self, mem_ofPred_eq]
     exact fun hn ↦ absurd (Subsingleton.eq_one _) hn
   have l3 : ContinuousOn F {s | 1 ≤ s.re} := vonMangoldt.continuousOn_LFunctionResidueClassAux 1
   have l4 : cheby Λ := vonMangoldt_cheby
@@ -2611,7 +2613,7 @@ theorem WeakPNT'' : ψ ~[atTop] (fun x ↦ x) := by
         infer_instance
       rw [eventually_iff]
       simp only [ne_eq, cast_eq_zero, floor_eq_zero, not_lt, mem_atTop_sets,
-        Set.mem_setOf_eq]
+        Set.mem_ofPred_eq]
       use 1
       simp only [imp_self, implies_true]
     apply IsLittleO.isEquivalent
@@ -2934,7 +2936,8 @@ theorem OMA.solution : OMA.R_Erdos241_erdos_241_R2_H2_R1.H1 := by
   intro N hN
   have hfactor : ((k : ℝ) * OMA.BoseChowla.cubeRoot N) / ((k : ℝ) + 1) =
       (1 - 1 / ((k : ℝ) + 1)) * OMA.BoseChowla.cubeRoot N := by
-    field_simp [hk.ne'] <;> ring
+    field_simp [hk.ne']
+    ring
   have hmul := (div_le_iff₀ hk).mp (hfactor.le.trans (hM N hN))
   have hn : 0 ≤ OMA.BoseChowla.cubeRoot N :=
     Real.rpow_nonneg (Nat.cast_nonneg _) _
