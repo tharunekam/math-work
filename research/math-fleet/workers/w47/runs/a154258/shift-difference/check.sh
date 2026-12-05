@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -uo pipefail
+packet=$1
+build=$(mktemp -d)
+trap 'rm -rf -- "$build"' EXIT
+export LEAN_PATH="$build:${LEAN_PATH:-}"
+for name in NearDifference FiniteGap98; do
+  cp "$packet/$name.lean" "$build/$name.lean" || exit 1
+  sha256sum "$build/$name.lean"
+  lean --root="$build" -o "$build/$name.olean" -DautoImplicit=false "$build/$name.lean" 2>&1 | tee "$build/$name.log"
+  code=${PIPESTATUS[0]}
+  echo "lean_exit=$code path=$name.lean"
+  if [ "$code" -ne 0 ] || grep -wq sorryAx "$build/$name.log"; then exit 1; fi
+done

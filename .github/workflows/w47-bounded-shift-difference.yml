@@ -29,17 +29,11 @@ jobs:
           sudo apt-get install -y elan
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
-          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Ring
-      - name: Verify exact source and permitted axioms
+          lake exe cache get Mathlib.Data.Nat.Fib.Basic Mathlib.Tactic.Ring Mathlib.Algebra.Ring.Parity
+      - name: Verify exact sources and permitted axioms
         working-directory: formal
         run: |
           set -euo pipefail
-          source="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/shift-difference/NearDifference.lean"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/shift-difference"
           echo "source_commit=$GITHUB_SHA"
-          sha256sum "$source"
-          cp "$source" /tmp/NearDifference.lean
-          code=0
-          lake env lean --root=/tmp -DautoImplicit=false /tmp/NearDifference.lean 2>&1 | tee /tmp/near-difference.log || code=$?
-          echo "checker_exit=$code"
-          if grep -wq sorryAx /tmp/near-difference.log; then exit 1; fi
-          exit "$code"
+          lake env bash "$packet/check.sh" "$packet"

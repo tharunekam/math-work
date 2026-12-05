@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Ring.Parity
 
 public section
 namespace A154258.ShiftDifference
@@ -187,7 +188,7 @@ private theorem linear_cap (K H x y : Nat) (hK : 6≤K)
   have m2 := Nat.fib_mono (show 2*K-1≤j by omega)
   omega
 
-private theorem odd_two : Odd (Nat.fib 2) := by decide
+private theorem odd_two : Odd (Nat.fib 2) := Nat.odd_iff.mpr (by decide)
 
 private theorem rectangle_small (K H d s t b u : Nat)
     (hK : 6≤K) (hH : H<Nat.fib (K-3)) (hdH : d≤H)
