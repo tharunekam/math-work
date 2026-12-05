@@ -72,7 +72,7 @@ return;
       if(!left){split(H);return}
       for(let j=start;j<=fi.length-left;j++){R.push(fi[j]);walk(left-1,j+1,H^fb[j],cap);R.pop()}
     }
-    for(let r=0;r<=(both?B-10:4);r++)if(part<0||r===part)walk(r,0,target,r);
+    for(let r=0;r<=(both?B-10:4);r++)walk(r,0,target,r);
   }
 
 }
