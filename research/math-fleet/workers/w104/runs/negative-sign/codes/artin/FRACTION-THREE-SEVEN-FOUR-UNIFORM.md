@@ -1,0 +1,9 @@
+# The four-uniform degrees of the fraction 3/7
+
+Write d for the positive representative of 3/7 modulo 2^m−1 when 3∤m, and take d=1 for m=1. The only binary extension degrees with differential uniformity four are **7 and 8**. The map is a permutation in degree 7. In degree 8 the numerator 3 divides 255. Thus this fixed fraction contributes no four-uniform permutation in any even degree. Degree 7 gives d=73.
+
+The exact small uniformities for m=1,2,4,5,7,8,10,11,13,14 are respectively 2,2,2,2,4,4,6,6,6,10. All remaining eligible fields give at least six. The separate genus-39 code proof gives the identical set of APN degrees without searching a derivative. The general positive-rational theorem in W104 research commit ccb285504b5b45547170d103bb6d3cdecab2767e applies with a=3,b=7 and M=18. Its condition 2^m≥25·18^6 holds for m≥30. The finite residual interval is covered by the explicit input rows, with independent direct replay.
+
+To obtain a row without enumerating a large field, write z=u²+u and w=(u+1)/u. Then F(z)=(1+z)^7/(1+z+z³)^3 is the seventh power of the physical derivative. For a sampled target v extract the rational roots of the monic-normalized F(z)=v numerator by computing its gcd with z^Q−z. Binary trace functionals separate all distinct rational linear factors. For each trace-zero tag recover both u, set x=w^7/(1+w^7), and check x^d+(x+1)^d directly. Every positive witness in uniformity.json contains the actual field polynomial, canonical exponent, common physical derivative and all listed distinct input words; the independent Python verifier needs no folded-map code.
+
+Run `python3 verify-uniformity.py` to verify every receipt and the exhaustive small values. Run `node find-uniformity.js` to reconstruct the input rows. The earlier exact code-weight formulas in this folder and the power's permutation status have distinct hypotheses.
