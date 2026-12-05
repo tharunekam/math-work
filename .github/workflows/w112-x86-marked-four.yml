@@ -1,0 +1,353 @@
+name: W112 bounded x86 replay of the original four-defect vertex theorem
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-x86-marked-four.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w112/*.lean
+            /research/math-fleet/workers/w112/gen2/*.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c64b6e141e4e73bdbc760ae10020d764f2b39ed6
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w35/hosted/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/mo-364725.lean
+            /reductions/mo-364725.R1.lean
+            /reductions/mo-364725.R2.lean
+      - name: Install pinned compiler and cached dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          p="bootstrap/research/math-fleet/workers/w35/hosted/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$p" | sha256sum --check
+          sh "$p" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 lake-manifest.json | sha256sum --check
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1
+      - name: Prepare immutable verifier and bounded read-only refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/w112-warm-env"
+          cp results/lean-version.txt results/cache.log "$RUNNER_TEMP/w112-warm-env/"
+          cat > "$RUNNER_TEMP/w112-warm-refresh.py" <<'PY'
+          import json,os,subprocess,time
+          from pathlib import Path
+          branch="refs/heads/research/math-fleet/w112"
+          repo="https://github.com/tharunekam/math-work.git"
+          assert os.environ["GITHUB_REPOSITORY"]=="tharunekam/math-work" and os.environ["GITHUB_REF"]==branch
+          first=os.environ["ROUND"]=="1"
+          last=None if first else json.loads(Path("results/receipt.json").read_text())
+          watched={} if first else {source["path"]:source["blob"] for source in last["sources"].values() if source["origin"]=="worker"}
+          if not first:assert watched
+          def git(*args):
+              return subprocess.check_output(["git","-C","worker",*args],text=True).strip()
+          def branch_tip():
+              record=git("ls-remote","--exit-code",repo,branch).split()
+              assert len(record)==2 and record[1]==branch and len(record[0])==40
+              return record[0]
+          end=time.monotonic()+(75 if first else 600)
+          while True:
+              tip=branch_tip()
+              if first or tip!=last["source_commit"]:
+                  git("fetch","--quiet","--no-tags","--depth","1","--filter=blob:none",repo,branch)
+                  candidate=git("rev-parse","FETCH_HEAD")
+                  if candidate==branch_tip() and (first or any(git("rev-parse",candidate+":"+p)!=h for p,h in watched.items())):
+                      git("checkout","--quiet","--force","--detach",candidate)
+                      assert git("rev-parse","HEAD")==candidate
+                      if candidate!=branch_tip():continue
+                      with open(os.environ["GITHUB_OUTPUT"],"a") as output:
+                          print("picked=yes",file=output);print("sha="+candidate,file=output)
+                      print("Pinned current W112 proof tree",candidate,flush=True)
+                      break
+              if time.monotonic()>=end:
+                  print("No changed proof inputs in the bounded polling window",flush=True)
+                  if first:raise SystemExit(1)
+                  break
+              time.sleep(12)
+          PY
+          cat > "$RUNNER_TEMP/w112-warm-verify.py" <<'PY'
+          import hashlib,json,os,platform,re,shutil,subprocess
+          from pathlib import Path
+          def git(where,*args):
+              return subprocess.check_output(["git","-C",where,*args],text=True).strip()
+          info=dict(source_commit=git("worker","rev-parse","HEAD"),canonical_commit=git("canonical","rev-parse","HEAD"),
+              formal_commit=git("formal","rev-parse","HEAD"),sources={},commands=[])
+          info.update(runner_arch=platform.machine(),workflow_commit=os.environ["GITHUB_SHA"],run_id=os.environ["GITHUB_RUN_ID"],round=int(os.environ["ROUND"]),
+              observed_worker_ref="refs/heads/research/math-fleet/w112",toolchain=Path("formal/lean-toolchain").read_text().strip(),
+              mathlib_revision=next(p["rev"] for p in json.loads(Path("formal/lake-manifest.json").read_text())["packages"] if p["name"]=="mathlib"))
+          assert info["source_commit"]==os.environ["PICKED_SHA"] and info["runner_arch"]=="x86_64"
+          def stage(repo,path,module,expected=None):
+              data=Path(repo,path).read_bytes();sha=hashlib.sha256(data).hexdigest()
+              assert expected is None or expected==sha
+              assert git(repo,"hash-object",path)==git(repo,"rev-parse","HEAD:"+path)
+              dest=Path("formal").joinpath(*module.split(".")).with_suffix(".lean")
+              dest.parent.mkdir(exist_ok=True,parents=True);dest.write_bytes(data)
+              snapshot=Path("sources",repo,module+".lean")
+              (Path("results")/snapshot).parent.mkdir(parents=True,exist_ok=True)
+              (Path("results")/snapshot).write_bytes(data)
+              info["sources"][module]=dict(origin=repo,commit=git(repo,"rev-parse","HEAD"),path=path,snapshot=str(snapshot),sha256=sha,blob=git(repo,"hash-object",path))
+          def call(label,argv):
+              proc=subprocess.run(argv,cwd="formal",capture_output=True)
+              for channel,b in (("stdout",proc.stdout),("stderr",proc.stderr)):
+                  Path("results",label+"."+channel+".log").write_bytes(b)
+                  print(b.decode(errors="replace"),flush=True)
+              info["commands"].append(dict(label=label,argv=argv,exit_code=proc.returncode))
+              return proc.returncode
+          stage("canonical","statements/mo-364725.lean","OMAStatements.S_mo_364725","ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c")
+          stage("canonical","reductions/mo-364725.R2.lean","OMAReductions.R_mo_364725_R2","f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258")
+          Path("formal/lakefile.toml").write_bytes(subprocess.check_output(["git","-C","formal","show","HEAD:lakefile.toml"]))
+          with Path("formal/lakefile.toml").open("a") as f:
+              for lib in ["OMAStatements","OMAReductions"]:
+                  f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"MarkedVertex":["MissingCoboundary"],"MarkedVertexFive":["MarkedVertex"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","MarkedVertex","MarkedVertexFive"}
+          exports={"MarkedVertex":["odd_present_row","present_row_has_mate","three_at_vertex","marked_shadow","registered_of_marked_cutoff","registered_at_two_missing"],"MarkedVertexFive":["five_at_vertex","registered_at_four_missing"]}
+          for m in dependencies:
+              sub="gen2/" if m in under_gen2 else ""
+              stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
+              Path("formal/.lake/build/lib/lean",m+".olean").unlink(missing_ok=True)
+          info["declarations"]=["W112."+("SecondWeight" if m in {"SecondWeightApplication","SecondWeightBound"} else m)+"."+n for m in exports for n in exports[m]]
+          checked=info["checked"]={}
+          try:
+              if call("canonical",["lake","build","OMAReductions.R_mo_364725_R2"]):raise SystemExit(1)
+              for m,deps in dependencies.items():
+                  if any(checked.get(d) in {"compile-failed","dependency-failed",None} for d in deps):
+                      checked[m]="dependency-failed"; continue
+                  if call(m,["lake","env","lean","-DwarningAsError=true","-o",".lake/build/lib/lean/"+m+".olean",m+".lean"]):
+                      checked[m]="compile-failed"; continue
+                  checked[m]="passed"
+                  names=["W112."+("SecondWeight" if m in {"SecondWeightApplication","SecondWeightBound"} else m)+"."+n for n in exports.get(m,[])]
+                  if not names:continue
+                  Path("formal/Audit.lean").write_text("import "+m+"\n"+"".join("#print axioms _root_."+n+"\n" for n in names))
+                  if call(m+"-axioms",["lake","env","lean","-DwarningAsError=true","Audit.lean"]):
+                      checked[m]="audit-failed";continue
+                  logs=Path("results",m+"-axioms.stdout.log").read_text()
+                  for n in names:
+                      pattern=r"'"+re.escape(n)+r"' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+                      hits=list(re.finditer(pattern,logs))
+                      if len(hits)!=1 or (hits[0][1] and not {s.strip() for s in hits[0][1].split(",")} <= {"propext","Classical.choice","Quot.sound"}):
+                          checked[m]="audit-failed"
+              info["accepted"]=all(v=="passed" for v in checked.values())
+              if not info["accepted"]:raise SystemExit(1)
+          finally:
+              Path("results/receipt.json").write_text(json.dumps(info,indent=2)+"\n")
+          PY
+      - name: Resolve W112 source for round 1
+        id: refresh1
+        env:
+          ROUND: '1'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 1
+        id: check1
+        if: steps.refresh1.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '1'
+          PICKED_SHA: ${{ steps.refresh1.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh1.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r1-${{ steps.refresh1.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Resolve W112 source for round 2
+        id: refresh2
+        if: steps.check1.outcome == 'failure'
+        env:
+          ROUND: '2'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 2
+        id: check2
+        if: steps.refresh2.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '2'
+          PICKED_SHA: ${{ steps.refresh2.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh2.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r2-${{ steps.refresh2.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Resolve W112 source for round 3
+        id: refresh3
+        if: steps.check2.outcome == 'failure'
+        env:
+          ROUND: '3'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 3
+        id: check3
+        if: steps.refresh3.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '3'
+          PICKED_SHA: ${{ steps.refresh3.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh3.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r3-${{ steps.refresh3.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Resolve W112 source for round 4
+        id: refresh4
+        if: steps.check3.outcome == 'failure'
+        env:
+          ROUND: '4'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 4
+        id: check4
+        if: steps.refresh4.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '4'
+          PICKED_SHA: ${{ steps.refresh4.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh4.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r4-${{ steps.refresh4.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 40
+      - name: Resolve W112 source for round 5
+        id: refresh5
+        if: steps.check4.outcome == 'failure'
+        env:
+          ROUND: '5'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 5
+        id: check5
+        if: steps.refresh5.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '5'
+          PICKED_SHA: ${{ steps.refresh5.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh5.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r5-${{ steps.refresh5.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 50
+      - name: Resolve W112 source for round 6
+        id: refresh6
+        if: steps.check5.outcome == 'failure'
+        env:
+          ROUND: '6'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 6
+        id: check6
+        if: steps.refresh6.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '6'
+          PICKED_SHA: ${{ steps.refresh6.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh6.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r6-${{ steps.refresh6.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
+      - name: Report final verified outcome
+        if: always()
+        env:
+          ROUND1: ${{ steps.check1.outcome }}
+          ROUND2: ${{ steps.check2.outcome }}
+          ROUND3: ${{ steps.check3.outcome }}
+          ROUND4: ${{ steps.check4.outcome }}
+          ROUND5: ${{ steps.check5.outcome }}
+          ROUND6: ${{ steps.check6.outcome }}
+        shell: bash
+        run: |
+          for outcome in "$ROUND1" "$ROUND2" "$ROUND3" "$ROUND4" "$ROUND5" "$ROUND6"; do
+            if test "$outcome" = success; then exit 0; fi
+          done
+          exit 1
