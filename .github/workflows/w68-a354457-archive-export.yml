@@ -1,0 +1,36 @@
+name: W68 recover verified endpoint archive
+on:
+  push:
+    branches: [verification/w68-oeis-a354457-exact-endpoints-20261205]
+    paths:
+      - .github/workflows/w68-a354457-archive-export.yml
+permissions:
+  actions: read
+  contents: read
+jobs:
+  export:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 174561dd2e2281deda9e69ea5f480b1e967ab17b
+          sparse-checkout: verification/oeis-a354457/endpoints-20261205
+          path: pinned
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: verification/oeis-a354457/endpoints-20261205
+          path: helper
+          persist-credentials: false
+      - name: Verify the original ZIP, process exits, declarations, and file digests
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15929970074"
+          curl --retry 3 --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "$endpoint" -o metadata.json
+          curl --retry 3 --fail --silent --show-error --location -H "Authorization: Bearer $GH_TOKEN" "$endpoint/zip" -o endpoint.zip
+          python3 -I "$GITHUB_WORKSPACE/helper/verification/oeis-a354457/endpoints-20261205/export_receipt.py"
