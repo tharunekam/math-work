@@ -40,3 +40,22 @@ In particular, the convex hull of the finite set of achievable signed directiona
  2^{-n}\sum_{y\in\{0,1\}^n}[-v(y),v(y)],\qquad v_i(y)=2y_i-1.
 \]
 Both convex bodies have the displayed support function in every direction. The construction realizes every generic homogeneous linear threshold function as the parity of a separating bijection on the Boolean cube. It also characterizes the equality cases for a price vector: vertices must have parity that agrees, up to the fixed choice of sign, with the weighted sum of their outgoing signs at every nontie.
+
+
+## Explicit edge rule and a second proof by face contraction
+
+Here is a direct construction requiring only signed finite sums to decide an edge. Put \(z_i=(-1)^{x_i}\), indices cyclically, and assume first that the weights have no signed cancellation. Retain the edge of axis \(i\) exactly when
+\[
+ W_i(z)=a_i+\sum_{h=1}^{n-1}a_{i-h}\prod_{d=1}^{h}z_{i-d}>0 .
+\]
+The expression is independent of \(z_i\), nonzero, and applies to signed as well as positive real weights. The \(n-1\) cumulative products in a fixed row form independent uniform signs: successive quotients recover the original transverse signs. Hence its mean sign is \(\mathbb E\,\operatorname{sgn}(a_i+\sum_{j\ne i}a_j\xi_j)\). This equals \(\mathbb E[\xi_i\,\operatorname{sgn}(\sum_j a_j\xi_j)]\), since the signs \(\xi_i\xi_j\) for \(j\ne i\) again have the uniform product law. Summing with the weights obtains the sharp support function directly.
+
+Fix a nonempty free set \(S\), in cyclic order. For each free axis \(i\) let \(j\) be its preceding free axis. Form \(A_i\) by taking the initial terms in \(W_i\) from axes in the arc \((j,i]\), with their original fixed-sign coefficients. Let \(b_j\) be the product of the fixed \(z\)'s strictly between \(j\) and \(i\). When \(S\) is a singleton the single arc is the whole circle. Grouping the terms of each \(W_i\) by arcs gives exactly the same expression on \(S\), with effective weights \(A_i\) and free inputs \(z'_j=b_jz_j\). The effective weights admit no signed cancellation: a signed sum of the \(A_i\)'s is a signed sum of all original weights on disjoint arcs. Also \(\prod_{j\in S}z'_j=\prod_j z_j\), so the outgoing signs on the face are exactly the retained signs multiplied by the parity in the reduced coordinates. Thus the sink count on any face is the sink count on a full cube with new generic weights.
+
+It remains to count full-cube sinks. Put \(P=\prod_i z_i\). The cyclic formula gives
+\[
+ W_i=(1-P)a_i+z_{i-1}W_{i-1}.
+\]
+A sink with \(P=+1\) has all \(W_i<0\). The recurrence forces all \(z_i=+1\); this yields one such sink precisely when \(A=\sum_i a_i<0\). A sink with \(P=-1\) must have all \(W_i>0\). Reading backwards around the circle it obeys \(W_{i-1}=|W_i-2a_i|\). A full lap of these folds is nonexpansive, takes nonnegative values, and sends sufficiently large \(R\) to \(R-2A\). If \(A<0\), a large point moves strictly away from any putative fixed point, which is impossible. If \(A>0\), continuity gives a fixed point between zero and a sufficiently large \(R\). Its orbit never meets zero, since unrolling such a lap from zero would give a zero signed sum of all \(2a_i\). There is only one such fixed point. Two distinct periodic trajectories would have constant distance. Each fold would then agree with one common affine isometry on their interval. The full composition would fix both points, whereas it is a reflection or a translation by a nonzero signed sum. Along the fixed orbit define \(z_{i-1}=\operatorname{sgn}(W_i-2a_i)\), which is well-defined because the preceding state is positive. Their product is negative: product \(+1\) would again produce a nonzero translation fixing the orbit. Unrolling the resulting linear recurrence identifies these positive states with the displayed finite sums \(W_i\). There is precisely one sink. The zero-dimensional face is a single vertex.
+
+The construction also has an additional local property. On a square with free axes \(i,j\), the two effective weights are \(A,B\), and the score pairs are \(A\pm B\) for axis \(i\) and \(B\pm A\) for axis \(j\). Since \(|A|\ne|B|\), exactly one direction changes sign across the square. Every square therefore has **one or three** retained edges. Every exposed directional optimum above can be attained simultaneously in the global unique sink class and in the fully frustrated signing class. The one- or three-edge condition alone can admit higher densities, as discussed in *covered_square_prices.md*.

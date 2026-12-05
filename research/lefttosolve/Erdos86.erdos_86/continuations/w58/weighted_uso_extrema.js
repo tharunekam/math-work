@@ -40,6 +40,21 @@ function folded(weights,y) {
   must(lap(lo,false)===lo,"integral doubled fixed point");
   return lap(lo,true);
 }
+function directRow(weights, x) {
+  const n=weights.length;
+  let row=0;
+  for(let i=0;i<n;++i) {
+    let score=weights[i], phase=1;
+    for(let d=1;d<n;++d) {
+      const j=(i+n-d)%n;
+      if(x&(1<<j)) phase=-phase;
+      score+=phase*weights[j];
+    }
+    must(score!==0,"generic cyclic score");
+    if(score>0) row|=1<<i;
+  }
+  return row;
+}
 function run(original,checkBrackets) {
   const n=original.length,N=1<<n;
   const generic=original.every(Number.isInteger) && Array.from({length:N},(_,y)=>
@@ -63,18 +78,29 @@ function run(original,checkBrackets) {
     ++pairChecks;
   }
   let signedSum=0,retained=0,minDegree=n;
-  const rawRows=Array(n).fill(0);
+  const rawRows=Array(n).fill(0), rows=new Uint16Array(N);
   for(let x=0;x<N;++x) {
     const row=O[x]^((pop(x)%2) ? N-1 : 0);
+    must(row===directRow(weights,x^1),"explicit cyclic edge rule"); rows[x]=row;
     minDegree=Math.min(minDegree,pop(row));retained+=pop(row);
     for(let i=0;i<n;++i) {
       const sign=(row&(1<<i))?1:-1;
       rawRows[i]+=sign; signedSum+=sign*original[i];
     }
   }
+  let oneEdgeSquares=0,threeEdgeSquares=0;
+  for(let i=0;i<n;++i) for(let j=0;j<i;++j) {
+    const a=1<<i,b=1<<j;
+    for(let x=0;x<N;++x) if(!(x&(a|b))) {
+      const sides=Number(Boolean(rows[x]&a))+Number(Boolean(rows[x^b]&a))+
+                  Number(Boolean(rows[x]&b))+Number(Boolean(rows[x^a]&b));
+      must(sides===1||sides===3,"fully frustrated squares");
+      if(sides===1) ++oneEdgeSquares; else ++threeEdgeSquares;
+    }
+  }
   must(signedSum===sumAbs,"sharp objective");
   return {weights:original,phasePerturbed:!generic,vertices:N,pairChecks,
-          retainedEdges:retained/2,minDegree,signedSum,uniformSignAbsoluteSum:sumAbs,rawRows};
+          retainedEdges:retained/2,minDegree,oneEdgeSquares,threeEdgeSquares,signedSum,uniformSignAbsoluteSum:sumAbs,rawRows};
 }
 const homogeneous=Array.from({length:11},(_,j)=>run(Array(j+1).fill(1),j%2===0));
 const mixed=[[2,-3,7,1,0],[0,0,0,0],[1,1,2,3,5,8,13],
