@@ -1,0 +1,34 @@
+name: W47 live public receipt reconciliation for owner-released fleet proofs
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-public-site-receipts.yml
+      - research/math-fleet/workers/w47/publication/landings/live-site.py
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/publication/landings/
+            research/math-fleet/workers/w47/publication/w116-final-handoff
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 806513dcd09920f69ce2afce4c58c53e27dc255b
+          path: record
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/reconciliation/2026-12-05
+      - name: Read the current public receipt and priority records
+        run: python3 -I -u research/math-fleet/workers/w47/publication/landings/live-site.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: fleet-live-receipts-${{ github.run_id }}
+          path: fleet-signed-live.json
+          if-no-files-found: warn
