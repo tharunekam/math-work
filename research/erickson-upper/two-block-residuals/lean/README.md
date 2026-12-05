@@ -1,0 +1,13 @@
+# Sparse finite dispatch for the 432 Erickson palette targets
+
+`Palette432Dispatch.lean` exports the polymorphic theorem `Erickson432.dispatch all77 sixteen shift hom hm mc`. The hypotheses are the all-orders 77-palette result, the generic avoidance of sixteen, applicability of a two-block shift, and soundness of a homogeneous template. The conclusion is `Q c m` for any `m∈EricksonFamily.FourSix.targets` and `m<c`. Its formal statement spells out the four hypotheses.
+
+The proof candidate uses the exact homogeneous role order of `EricksonSevenFinite.Template` in the W842 blocks suite at `219ee495`. It imports the genuine four-/six-block arithmetic at `0962a293df3482263a8cdcdf8a35bb422a9d356b`. At export the 77-target list, 432 shifted target list and 226 internal gaps were compared verbatim by numerical entries with the pinned Lean definitions. A failure of both shifts gives `c∈targets` by the arithmetic's `shifted_iff`. The remaining branch therefore needs only 432 row keys.
+
+`Palette432Masks` has four bit masks based on whether `c−1` and `c−2` are gaps. Its closed proof checks each of the four masks once on all 432 targets. Reducing its mask modulo `2^c` removes exactly the targets at or above the full palette size. `Palette432Rows` collects 417 nonempty row proofs from 58 parts and 15 empty rows. Every nonempty row consists of finite `checked` proofs combined by `union`. These are ordinary `by decide +kernel` expressions. Together their 1,583 templates cover 31,046 residual pairs, using 764,609 occupancy triples. The registered upper subregion and a complete independent JavaScript certificate are in the parent directory. The homogeneous marked-color construction follows @ordinarybob's earlier work.
+
+## Replay
+
+From this directory, `node generate.mjs` regenerates masks, rows, and the occupancy-balanced parts from the parent tables. `node audit-emitted.mjs` parses actual numeric literals out of the Lean proofs, independently recomputes all 764,609 occupancies and every row union, and checks the four sparse masks. `arithmetic-audit.json` records that replay. No graph transfer or official admission is inferred from a JavaScript computation.
+
+For pinned Lean, first make `SevenFiniteCore`, `FourSixData`, and `FourSixClassification` and their transitive dependencies available on `LEAN_PATH`. Set `LEAN_BIN` to the pinned Lean 4.33.1 executable and run `sh check.sh OUTPUT_DIRECTORY`. The script compiles serially and fresh-imports the dispatcher. This checkpoint contains the exact candidate source and a numerical audit. Its native Lean replay was pending while the scratch runtime was offline.
