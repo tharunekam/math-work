@@ -32,8 +32,7 @@ theorem exists_connected_pullback {A B S : Finset ℝ²} (hAB : W57.Active.Domin
       obtain ⟨p,hp,rfl⟩ := Finset.mem_image.mp hzB
       exact Finset.mem_image.mpr ⟨p,Finset.mem_filter.mpr ⟨hp,hz⟩,rfl⟩
   have lifts (z : ↥S) : ∃ w : ↥C, f w.val = z.val := by
-    have hz := z.property
-    rw [← hCS] at hz
+    have hz : z.val ∈ C.image f := hCS.ge z.property
     obtain ⟨w,hw,he⟩ := Finset.mem_image.mp hz
     exact ⟨⟨w,hw⟩,he⟩
   choose g hg using lifts
