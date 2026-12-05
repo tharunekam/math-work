@@ -105,7 +105,7 @@ private def atRank (i : Fin 1025) : ℕ :=
 
 private theorem atRank_mem (i : Fin 1025) : atRank i ∈ marks.toList := by
   have h : i.val < marks.size := by rw [marks_size]; exact i.isLt
-  exact Array.getElem_mem (xs := marks) h
+  exact Array.getElem_mem_toList (xs := marks) h
 
 /-- All 524,800 positive differences of this tuple determine their endpoints. -/
 theorem sidon : IsSidon {a : ℕ | a ∈ marks.toList} :=
