@@ -1,0 +1,7 @@
+# Clean submission and checker archive
+
+The unchanged upstream checker accepted `cec897049ae35215cc7c43bf9c66903bad1a0bf5` in 1591.321 seconds on Lean 4.33.1. Its parent is `145237ebffad5a6fe10a978467ad068304e4df12`. The one changed path is `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean`. [Original job](https://github.com/tharunekam/math-work/actions/runs/47481148458/job/145552141354).
+
+`original-guarded-archive.zip` is the original GitHub Actions artifact 15917452443, SHA-256 `fd2d1077fb390fd49697c400e350bd92d936f4077cc7e2580c072ca2c43bbb88`. It contains the actual submitted source, checker command, Lean version, lint result, axiom report, sandbox verdict and measured counters. `original-guarded-receipt.json` reproduces its original textual checker outputs. `finite-h1.bundle` matches the original checker-run bundle byte for byte, SHA-256 `eb3e12c6300942314e98fae67275a120adbd91fd3d3d5ce572378edfcbf15227`. Its clean commit and one-file diff are recorded in `verified-branch.json`. With the parent present in a clone of upstream, run `git bundle verify /path/to/finite-h1.bundle` and `git fetch /path/to/finite-h1.bundle refs/heads/w40-verified-finite-h1` to inspect the exact verified commit.
+
+The earlier upstream PR [#183529](https://github.com/lefttosolve2/open-math-agents/pull/183529) proposes a reduction for this finite H1. The canonical registry put publication on hold at `dd8d524eccaa310ce2cbaadebb1fef94b7646dc0` and released the active lease. The independent result concerns this finite step of Erdős 107.
