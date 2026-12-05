@@ -1,0 +1,56 @@
+name: W104 original trace-pencil power identities
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-trace-pencil-identities.yml'
+      - 'research/math-fleet/workers/w104/runs/norm-trace-census/trace-identities/*.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/norm-trace-census/trace-identities
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Install the original pinned Lean binary
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan default leanprover/lean4:v4.33.1
+      - name: Compile source and freshly import every theorem
+        run: |
+          set -euo pipefail
+          mkdir original-proof
+          cp research/math-fleet/workers/w104/runs/norm-trace-census/trace-identities/*.lean original-proof/
+          cd original-proof
+          export LEAN_PATH="$PWD"
+          lean --version | tee version.txt
+          for n in TracePencil MixedNine Reimport; do
+            lean -j1 -o "$n.olean" "$n.lean" 2>&1 | tee "$n.log"
+            test -s "$n.olean"
+            if grep -E 'error:|warning:|sorryAx' "$n.log"; then exit 1; fi
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          for name,expected in [('TracePencil',5),('MixedNine',10),('Reimport',15)]:
+              lines=[x for x in Path(name+'.log').read_text().splitlines() if 'axioms' in x]
+              assert len(lines)==expected,(name,lines)
+              for row in lines:
+                  if 'depends on axioms:' in row: assert set(row.rsplit('[',1)[1].rstrip(']').split(', ')) <= {'propext','Classical.choice','Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w104-trace-identity-kernel
+          path: original-proof/
