@@ -1,0 +1,103 @@
+name: W113 Vega13 regional Lean proofs
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-vega13-regions.yml
+      - research/math-fleet/workers/w113/bridge/*.lean.xz.b64
+permissions:
+  contents: read
+concurrency:
+  group: w113-vega13-regional-lean
+  cancel-in-progress: true
+jobs:
+  check:
+    name: Regional proof compiler
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - name: Get the frozen sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/bridge/
+      - name: Get the unmodified upstream checker and prerequisites
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - name: Get the exact Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify input and install checked Lean archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          url=https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          curl --fail --location --retry 3 "$url" --output "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check -
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore official Mathlib artifacts for the pinned revision
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Build original prerequisite chain and local helper modules
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results OMAReductions
+          lean --version > ../results/lean.txt
+          git -C ../checker rev-parse HEAD > ../results/upstream.txt
+          git -C ../evidence rev-parse HEAD > ../results/evidence.txt
+          git rev-parse HEAD > ../results/formal.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../results/mathlib.txt
+          printf '\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' >> lakefile.toml
+          for src in ../checker/reductions/*.lean; do
+            stem=$(basename "$src" .lean | tr . _)
+            cp "$src" "OMAReductions/R_$stem.lean"
+          done
+          lake build OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1 | tee ../results/build.log
+          for src in "$GITHUB_WORKSPACE"/evidence/research/math-fleet/workers/w113/bridge/*.lean.xz.b64; do
+            name=$(basename "$src" .lean.xz.b64)
+            base64 -d "$src" | xz -d > "$name.lean"
+            sha256sum "$name.lean" >> ../results/inputs.txt
+          done
+          status=0
+          for file in H1Bridge.lean H1Cell*.lean H1Assembly.lean; do
+            test -f "$file" || continue
+            name="${file%.lean}"
+            rc=0
+            LEAN_PATH="$PWD:${LEAN_PATH:-}" lake env lean -DautoImplicit=false -o "$name.olean" "$file" > "../results/$name.log" 2>&1 || rc=$?
+            echo "$rc" > "../results/$name.exit"
+            cat "../results/$name.log"
+            if test "$rc" != 0; then status=1; fi
+          done
+          exit "$status"
+      - name: Retain exact regional receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-lean-regions-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
