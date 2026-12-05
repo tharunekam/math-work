@@ -363,7 +363,7 @@ theorem shifted_injective {n t e ceiling : ℕ} {s : Finset ℕ}
     (hsep : t=0 ∨ 10^t*(ceiling*ceiling) ≤ n) :
     Set.InjOn (shifted t e) (↑s : Set ℕ) := by
   have inc {a b : ℕ} (ha : a∈s) (hb : b∈s) (hab : a<b) : shifted t e a < shifted t e b := by
-    have prefix : a/10^t < b/10^t := by
+    have orderedHeads : a/10^t < b/10^t := by
       rcases hsep with ht | hgap
       · simpa [ht] using hab
       · obtain ⟨hp,he,hu⟩ := hdata a ha
@@ -374,7 +374,7 @@ theorem shifted_injective {n t e ceiling : ℕ} {s : Finset ℕ}
         omega
     have left := appendNines_size e (a/10^t)
     have right := appendNines_size e (b/10^t)
-    have lt := Nat.mul_lt_mul_of_pos_right (Nat.succ_lt_succ prefix) (by positivity : 0 < 10^e)
+    have lt := Nat.mul_lt_mul_of_pos_right (Nat.succ_lt_succ orderedHeads) (by positivity : 0 < 10^e)
     unfold shifted
     omega
   intro a ha b hb eq
