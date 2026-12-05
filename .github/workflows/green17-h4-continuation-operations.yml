@@ -1,0 +1,49 @@
+name: Inspect recovery of the previous Green17 H4 finite-certificate branch
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths:
+      - research/math-fleet/discovery/20261205-green17-h4/operations-action.json
+      - .github/workflows/green17-h4-continuation-operations.yml
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/discovery/20261205-green17-h4/operations-action.json
+      - name: Run the unmodified planner on the two immutable registry inputs
+        env:
+          ACTION_PATH: research/math-fleet/discovery/20261205-green17-h4/operations-action.json
+        run: |
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, runpy, subprocess, tempfile
+          branches=("main","agent-operations","math-fleet-control")
+          refspecs=["+refs/heads/"+branch+":refs/fleet-plan/"+branch for branch in branches]
+          subprocess.run(["git","fetch","--no-tags","--depth=1","--filter=blob:none","origin",*refspecs],check=True)
+          def snap(branch,path):
+              ref="refs/fleet-plan/"+branch
+              head=subprocess.check_output(["git","rev-parse",ref]).decode().strip()
+              blob=subprocess.check_output(["git","rev-parse",head+":"+path]).decode().strip()
+              raw=subprocess.check_output(["git","cat-file","blob",blob])
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()==blob
+              return head,blob,raw
+          _,pin,src=snap("main","tools/agent_claims.py")
+          assert pin=="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+          head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
+          legacy,legacy_blob,old=snap("math-fleet-control","research/math-fleet/CONTROL.json")
+          action=json.loads(pathlib.Path(os.environ["ACTION_PATH"]).read_bytes())
+          assert action["task"]=="Green14.W_3_17.R1.H1.R1.H4" and action["run_id"]=="green17-h4-cont-3a5d"
+          action["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          with tempfile.TemporaryDirectory() as tmp:
+              script=pathlib.Path(tmp)/"planner.py"
+              script.write_bytes(src)
+              planned=runpy.run_path(str(script))["plan"](state,action,head,blob,legacy_raw=old,legacy_head=legacy,legacy_blob=legacy_blob)
+          print("GREEN17_CANONICAL_PLAN="+json.dumps({k:v for k,v in planned.items() if k!="content"},separators=(",",":")),flush=True)
+          PY
