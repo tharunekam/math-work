@@ -20,6 +20,19 @@ For a hypothetical counterexample fix c,C>0 with cX^(1/3)≤A(X)≤CX^(1/3) for 
 
 It follows that each such shell [T,3BT] contains at least c₁ T^(2/3)H^(1/3) distinct integers in empty runs of length at least c₂ L T^(2/3). There are also at least c₃ (T/H)^(2/3) disjoint sparse H-windows, each containing ≥H integers in long empty runs. Thus, for any R≥1, either there are at least R distinct maximal gaps meeting this shell and having length at least c₂ L T^(2/3), or one empty run inside the shell has length at least c₁ T^(2/3)H^(1/3)/R. The constants can depend on the original growth bounds, base and δ.
 
+## A stronger alternative for distinct maximal gaps and their limiting locations
+
+On each of the typical growing-band scales let I₁,...,I_q be the intersections with [T,3BT] of all maximal gaps that contain a run of the indicated length g≈LT^(2/3) inside some selected W_s. Write ℓ_j for the integer cardinality of I_j. Then, with absolute-to-the-construction constants,
+
+    sum_j (ℓ_j+2H+1)^(2/3) ≥ c₅ T^(2/3),                    (3)
+    q ≥ c₆ (T/(G_max+2H+1))^(2/3).
+
+Indeed every good center is within H of some I_j. For an arbitrary interval I of integer cardinality d between H and (3B+3)T, choose the lower prefix P_d=A∩[0,min(d,floor(T/2))]. It is disjoint from Q and has at least c_B d^(1/3) elements for all sufficiently large scales uniformly in this range. Adding P_d to centers in I produces distinct integers, all in an interval of cardinality at most 2d. Thus I contains at most C_B d^(2/3) pair centers. Apply this with I the H-enlargement of each clipped gap and sum. There are at least cT^(2/3) good centers. This proves both inequalities.
+
+In particular, if q≤R and R is small compared with (T/H)^(2/3), a genuine maximal gap must contribute at least c T/R^(3/2)−2H−1 consecutive missing integers inside the shell. Thus a bounded number of maximal gaps forces one of macroscopic length. If all shell gaps are o(T), the number of distinct maximal gaps of length at least cLT^(2/3) tends to infinity on these scales. Concavity also yields sum_j ℓ_j ≥ c T/sqrt(q)−(2H+1)q, complementing the direct union-length lower bound when q is small.
+
+More geometrically, choose one point x_s of a length-g empty run within each W_s and form the normalized measure ν_k=T^(−2/3) sum_{s∈G} δ_(x_s/T). Its total mass on [1,3B] is bounded below and above by positive constants. For every fixed interval I of normalized length h≤1, the corresponding centers lie within H of the unscaled interval of length hT. The same prefix argument gives ν_k(I)≤C_B(h+(2H+2)/T)^(2/3), uniformly in I. Along any subsequence of typical growing-band scales there is a weakly converging further subsequence. Its limit is a nonzero measure satisfying ν(I)≤C_B |I|^(2/3), by using open intervals and then shrinking their endpoints. Thus the accumulation set of the normalized positions of actual long gaps has Hausdorff dimension at least 2/3 by the elementary mass-distribution principle. This also allows gaps that are themselves macroscopic.
+
 ## A tail bound that occupies a macroscopic fraction of most shells
 
 Fix K≥1 and 0<η≤1/2. There is J=O_(c,C,B)((K+1)/η²) such that in every sufficiently late band L<k≤L+J, at least (1−η)J scales obey the following property: at least c₄ B^(−J/3) T integers in [T,3BT] belong to empty runs of length at least K T^(2/3). Thus for every fixed K a positive fraction of the shell's length is covered, with a quantitative dependence on K, and the specified lower frequency holds in every sufficiently late band.
