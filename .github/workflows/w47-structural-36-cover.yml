@@ -1,0 +1,51 @@
+name: Check the 36-slot full arithmetic progression obstruction
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: [.github/workflows/w47-structural-36-cover.yml]
+permissions:
+  contents: read
+env:
+  ROOT: research/math-fleet/workers/w47/runs/a154258/weighted-cover/structural36
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/structural36
+          persist-credentials: false
+      - name: Compile the integer search and test small direct enumerations
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 "$ROOT/structural-count.cpp" -o "$RUNNER_TEMP/structural36"
+          python "$ROOT/check-structural.py" "$RUNNER_TEMP/structural36" "$RUNNER_TEMP/regression.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: structural36-regression
+          path: ${{ runner.temp }}/regression.json
+  search:
+    needs: regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        slice: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/structural36
+          persist-credentials: false
+      - name: Enumerate one slice of fixed residue choices
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 "$ROOT/structural-count.cpp" -o "$RUNNER_TEMP/structural36"
+          python "$ROOT/run-shards.py" "$RUNNER_TEMP/structural36" results --shard ${{ matrix.slice }} --total 16
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: structural36-slice-${{ matrix.slice }}
+          path: results/
