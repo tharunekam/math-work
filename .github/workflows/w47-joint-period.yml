@@ -10,8 +10,9 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
-      CAPACITY_SOURCE: d773aa67a8787c5dd33bca53b5cfcd4048589e72
-      SOURCE: a4d8efa3a56ac91c67bc2eba5d314e6780f41a91
+      INCIDENCE_SOURCE: dc581065f4a018ac4ad479ffbefebc54a052677a
+      CAPACITY_SOURCE: 6bc3e99b87e2fa80cd3d4f431343a82a8fdbe4a4
+      SOURCE: 1ae317dcf0f7227237806b63d274d05ace30eddc
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,7 +28,9 @@ jobs:
           test "$(git hash-object JointPeriodBound.lean)" = "$SOURCE"
           gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/$CAPACITY_SOURCE" >JointPeriodCapacity.lean
           test "$(git hash-object JointPeriodCapacity.lean)" = "$CAPACITY_SOURCE"
-          sha256sum JointPeriodBound.lean JointPeriodCapacity.lean
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/$INCIDENCE_SOURCE" >JointPeriodIncidence.lean
+          test "$(git hash-object JointPeriodIncidence.lean)" = "$INCIDENCE_SOURCE"
+          sha256sum JointPeriodBound.lean JointPeriodCapacity.lean JointPeriodIncidence.lean
           bash research/lefttosolve/oeis-a271648/checker/elan-init.sh -y --no-modify-path --default-toolchain none
           "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
       - name: Check the generic factorial and divisibility bounds
@@ -37,3 +40,4 @@ jobs:
           "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version
           "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -j1 -DautoImplicit=false -DwarningAsError=true -o JointPeriodBound.olean JointPeriodBound.lean
           "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -j1 -DautoImplicit=false -DwarningAsError=true -o JointPeriodCapacity.olean JointPeriodCapacity.lean
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -j1 -DautoImplicit=false -DwarningAsError=true -o JointPeriodIncidence.olean JointPeriodIncidence.lean
