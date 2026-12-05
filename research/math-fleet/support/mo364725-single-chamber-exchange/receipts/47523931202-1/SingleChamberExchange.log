@@ -1,0 +1,23 @@
+SingleChamberExchange.lean:32:2: error: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+SingleChamberExchange.lean:39:8: error(lean.unknownIdentifier): Unknown constant `Matrix.isUnit_iff_isUnit_det.mp`
+SingleChamberExchange.lean:40:2: error: No goals to be solved
+SingleChamberExchange.lean:53:10: error: This simp argument is unused:
+  Matrix.updateCol_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+SingleChamberExchange.lean:54:10: error: This simp argument is unused:
+  Matrix.updateCol_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Function.update, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
