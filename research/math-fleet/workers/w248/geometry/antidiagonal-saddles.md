@@ -1,0 +1,48 @@
+# Noncentral strict maxima, translation saddles, and their exact distances
+
+Let $G_n=\mathrm{SL}_2(\mathbb Z/n\mathbb Z)$ have the four registered generators and $Q_n=G_n/\{I,-I\}$. Put $D=\operatorname{diag}(1,-1)$ and $J=\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$. The matrices $D,J$ act as integral auxiliaries of determinant minus one. For every root $u^2=-1\bmod n$, both $uD$ and $uJ$ lie in the original determinant-one group.
+
+## Every negative square root gives a noncentral full local maximum
+
+For every $n>2$, the element $x=uD$ is a strict local maximum of distance in $G_n$ and in $Q_n$: each generator neighbour is one step nearer to the identity. Indeed, conjugation by $x$ agrees with conjugation by $D$ and sends both $S$ and $T$ to their inverses. A word for $x$ must contain a rotation and a translation. A pure translation has diagonal entries one, and pure rotations give $\pm I,\pm S$; none gives $\pm uD$. If a shortest spelling is $a w=x$, the equally long spelling $w\,(x^{-1}ax)=x$ moves that letter to its end. Iterating brings letters of both types to the end of shortest spellings. Conjugating the entire word by $D$ fixes $x$ and interchanges each generator with its inverse. Thus all four generator directions occur as final letters. The same argument works after quotienting by $\pm I$.
+
+This accounts for every original-group inner automorphism preserving the signed marking. Since $n>2$, the traces $0$ and $2$ distinguish the rotations from the translations. If a matrix $A$ conjugates $T$ to $T^\epsilon$ and $S$ to $S^\delta$ with $\epsilon,\delta\in\{1,-1\}$, the first equation gives $A=\left(\begin{smallmatrix}a&b\\0&\epsilon a\end{smallmatrix}\right)$. The second forces $b=0$ and $\epsilon a=\delta a$. The determinant makes $a$ a unit. Therefore the full set of such conjugating matrices is $aI$ with $a^2=1$ together with $aD$ with $a^2=-1$. The nontrivial mixed scalar members yield the previously established central maxima. The $aD$ members give the noncentral ones.
+
+## An exact adjacent pair
+
+Write $C=T^3J=\left(\begin{smallmatrix}3&1\\1&0\end{smallmatrix}\right)$, $B=C^2$, $\lambda=(3+\sqrt{13})/2$ and $\alpha=\lambda^{1/4}$. Define $F_0=0$, $F_1=1$, $F_{i+1}=3F_i+F_{i-1}$. For odd $k\ge3$ let $n=F_k$ and $u=F_{k-1}\bmod n$. Cayley–Hamilton gives $C^k=F_k C+F_{k-1}I$, so $C^k\equiv uI\bmod n$ and $u^2\equiv-1\bmod n$. In both groups, the exact radii are
+
+| Element | Radius | Rotation neighbours | Translation neighbours |
+|---|---:|---:|---:|
+| $uJ$ | $4k-1$ | $4k$ | $4k-2$ |
+| $uD$ | $4k$ | $4k-1$ | $4k-1$ |
+
+To prove the first length lower bound, take any integral lift $M$ of $uJ$. The determinant-minus-one matrix $MJ$ reduces to $uI$. Determinant-minus-one lifts of the same invertible scalar have congruent traces modulo $n^2$: expand both determinants at $uI$, subtract, divide by $n$, and cancel the unit $u$ modulo $n$. The trace of $C^k$ is $3F_k+2F_{k-1}<4n<n^2/2$ for $n\ge10$, as $F_{k-1}<n/3$. Hence every $MJ$ has trace of absolute value at least $\operatorname{tr} C^k$. The eigenvalues of a determinant-minus-one matrix are real of opposite signs. Its spectral radius increases with the absolute trace and here is at least $\rho(C^k)=\lambda^k=\alpha^{4k}$.
+
+The Euclidean operator norm of a spelling of length $L$ is at most $\alpha^{L+1}$. Each translation run of length $j$ contributes at most $(j+\sqrt{j^2+4})/2\le\alpha^{j+1}$, with equality only for $j=3$. The number of translation runs exceeds the number of rotation letters by at most one. Right multiplication by $J$ preserves the operator norm. We obtain $L\ge4k-1$. Conversely $C^kJ=B^{(k-1)/2}T^3$ has a spelling of exactly $4k-1$ letters using $B=T^3ST^{-3}S^{-1}$. The bounds persist in $Q_n$ by choosing the sign of a lift before applying the trace estimate.
+
+## All shortest spellings and the two distinct local shapes
+
+To attain the open-word norm bound, the word must start and end in translations, with each run consisting of exactly three equal translations and the intervening separators consisting of one rotation each. Successive translation runs have opposite signs. Indeed, the Frobenius norm of $T^3 S T^3$ (or the sign-conjugate pattern) is $\sqrt{83}<\alpha^8$, whereas the product of the two maximum block norms is $\alpha^8$. A same-sign adjacent pair would make the global norm inequality strict.
+
+There are thus just two projective candidates, with the two possible signs of the initial translation run. The displayed spelling gives one, and conjugation by $D$ gives the other since it takes $uJ$ to $-uJ$. Both last translation signs occur, so the two translation neighbours have radius $4k-2$. These two geodesics have distinct first and distinct last letters. If they met at an intermediate vertex, one could join the prefix of either to the suffix of the other at that vertex, producing another shortest spelling. Consequently every strictly intermediate layer of the projective shortest-path interval contains exactly two vertices. Each of the $k-1$ rotations has two lifts; toggling one negates the endpoint. Each original signed target has exactly $2^{k-1}$ shortest spellings.
+
+The rotation neighbours are $\pm uD$. For any lift $L$ of $uD$, the matrix $LD$ has the same determinant-minus-one trace lower bound, giving length at least $4k-1$. Equality would force one of the same two globally norm-optimal projected spellings, both of which end at the class of $uJ$. That class differs from $uD$. The one-step upper bound from $uJ$ proves that the diagonal neighbour has radius $4k$. Its four-neighbour conclusion also follows from the general twisted-rotation argument above.
+
+For completeness, the diagonal target has exactly eight projective geodesics and $2^{k+2}$ original spellings to each signed lift. Twisted cyclic rotation permits placing the cut just after a rotation letter. The resulting spelling still gives $uD$, and every translation run now has an available rotation; the sharpened norm bound is $\alpha^{4k}$. Equality forces $k$ length-three runs separated by single rotations. The signs alternate across each rotation away from the cut and reverse under the twist across the cut. Since $k$ is odd these rules are consistent. There are at most four possible positions of the initial letter in a three-translation/one-rotation block and two translation signs. All eight occur: take a known length-$4k$ spelling from $uJ$ followed by $S$, twist-rotate to the four cut positions, and conjugate by $D$. The initial translation directions (or the direction immediately after an initial rotation) distinguish the pairs. The $k$ original rotation signs have $2^{k-1}$ choices for either endpoint, independently for each projected word.
+
+The examples $(n,u)=(10,3),(109,33),(1189,360)$ give saddle radii $11,19,27$ and neighbouring full maxima at $12,20,28$. At the first two moduli, an independent breadth-first shortest-spelling count gives respectively $2,2$ projective and $4,16$ original saddle spellings, and $8,8$ projective and $32,128$ original diagonal spellings.
+
+## Noncentral maxima and saddles at the diameter lower-bound scale
+
+The same proof works for any divisor $n>2$ of $F_k$ satisfying $\operatorname{tr}C^k<n^2/2$. This permits choosing a substantially smaller modulus than $F_k$. Fix odd $d>1$ with $2\varphi(d)>d$, and let $j$ tend to infinity through odd integers. Put $k=dj$, $\mu=-1/\lambda$ and use the homogeneous cyclotomic polynomial to define
+
+$$
+N_j=\Phi_d(\lambda^j,\mu^j).
+$$
+
+The polynomial is reciprocal for $d>1$, hence symmetric in its two variables. The two inputs are conjugate algebraic integers. Therefore $N_j$ is a rational integer, positive for large $j$. The cyclotomic factorization of $(\lambda^{dj}-\mu^{dj})/(\lambda^j-\mu^j)$ shows that $N_j$ divides $F_{dj}/F_j$, since the other homogeneous factors are also integers. As $\mu^j/\lambda^j\to0$, monicity gives $\log N_j=j\varphi(d)\log\lambda+o(1)$. The condition $2\varphi(d)>d$ gives $\operatorname{tr}C^{dj}<N_j^2/2$ eventually. The saddle and strict diagonal maximum hence have exact radii $4dj-1$ and $4dj$, respectively, at $n=N_j$.
+
+The quotient $\varphi(d)/d$ for odd squarefree $d$ can approach $1/2$ from above. Indeed the product of $1-1/p$ over all primes beyond any threshold converges to zero, whereas the individual factors approach one. Stop immediately before that partial product first drops below $1/2$. Equality with $1/2$ is impossible since $d$ is odd. Taking the threshold to infinity gives the claim. It follows that the limsup of the maximum saddle depth divided by $\log n$, and the limsup for the noncentral diagonal strict maxima, are both at least $2/\log\alpha$. The explicit choice $d=255$ already gives the lower bound $255/(128\log\alpha)$.
+
+[The mixed-scalar central family and sharp norm constant](https://github.com/tharunekam/math-work/tree/cd66962c9be444028751b45477078a45f80a3ec6/research/math-fleet/workers/w248/structure/scalar-extrema) · [All shortest spellings for the central family](https://github.com/tharunekam/math-work/blob/9abc1848134380d8c2b8ce059652e0d2fe414832/research/math-fleet/workers/w248/structure/scalar-extrema/all-shortest-spellings.md)
