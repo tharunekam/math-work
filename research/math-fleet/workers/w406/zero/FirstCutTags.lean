@@ -272,12 +272,165 @@ private def tags38 : List Nat := [3, 0, 3, 0, 3, 0, 3, 3, 3, 0]
 private theorem block38 : readTags tags38 3665 = some 3685 := by
   decide +kernel
 
-def tags : List Nat :=
-  tags0 ++ tags1 ++ tags2 ++ tags3 ++ tags4 ++ tags5 ++ tags6 ++ tags7 ++ tags8 ++ tags9 ++ tags10 ++ tags11 ++ tags12 ++ tags13 ++ tags14 ++ tags15 ++ tags16 ++ tags17 ++ tags18 ++ tags19 ++ tags20 ++ tags21 ++ tags22 ++ tags23 ++ tags24 ++ tags25 ++ tags26 ++ tags27 ++ tags28 ++ tags29 ++ tags30 ++ tags31 ++ tags32 ++ tags33 ++ tags34 ++ tags35 ++ tags36 ++ tags37 ++ tags38
+private def suffix38 := tags38
+private theorem finish38 : readTags suffix38 3665 = some 3685 := block38
+
+private def suffix37 := tags37 ++ suffix38
+private theorem finish37 : readTags suffix37 3630 = some 3685 :=
+  @join tags37 suffix38 3630 3665 3685 block37 finish38
+
+private def suffix36 := tags36 ++ suffix37
+private theorem finish36 : readTags suffix36 3592 = some 3685 :=
+  @join tags36 suffix37 3592 3630 3685 block36 finish37
+
+private def suffix35 := tags35 ++ suffix36
+private theorem finish35 : readTags suffix35 3547 = some 3685 :=
+  @join tags35 suffix36 3547 3592 3685 block35 finish36
+
+private def suffix34 := tags34 ++ suffix35
+private theorem finish34 : readTags suffix34 3506 = some 3685 :=
+  @join tags34 suffix35 3506 3547 3685 block34 finish35
+
+private def suffix33 := tags33 ++ suffix34
+private theorem finish33 : readTags suffix33 3469 = some 3685 :=
+  @join tags33 suffix34 3469 3506 3685 block33 finish34
+
+private def suffix32 := tags32 ++ suffix33
+private theorem finish32 : readTags suffix32 3424 = some 3685 :=
+  @join tags32 suffix33 3424 3469 3685 block32 finish33
+
+private def suffix31 := tags31 ++ suffix32
+private theorem finish31 : readTags suffix31 3388 = some 3685 :=
+  @join tags31 suffix32 3388 3424 3685 block31 finish32
+
+private def suffix30 := tags30 ++ suffix31
+private theorem finish30 : readTags suffix30 3348 = some 3685 :=
+  @join tags30 suffix31 3348 3388 3685 block30 finish31
+
+private def suffix29 := tags29 ++ suffix30
+private theorem finish29 : readTags suffix29 3306 = some 3685 :=
+  @join tags29 suffix30 3306 3348 3685 block29 finish30
+
+private def suffix28 := tags28 ++ suffix29
+private theorem finish28 : readTags suffix28 3264 = some 3685 :=
+  @join tags28 suffix29 3264 3306 3685 block28 finish29
+
+private def suffix27 := tags27 ++ suffix28
+private theorem finish27 : readTags suffix27 3221 = some 3685 :=
+  @join tags27 suffix28 3221 3264 3685 block27 finish28
+
+private def suffix26 := tags26 ++ suffix27
+private theorem finish26 : readTags suffix26 3165 = some 3685 :=
+  @join tags26 suffix27 3165 3221 3685 block26 finish27
+
+private def suffix25 := tags25 ++ suffix26
+private theorem finish25 : readTags suffix25 3127 = some 3685 :=
+  @join tags25 suffix26 3127 3165 3685 block25 finish26
+
+private def suffix24 := tags24 ++ suffix25
+private theorem finish24 : readTags suffix24 3090 = some 3685 :=
+  @join tags24 suffix25 3090 3127 3685 block24 finish25
+
+private def suffix23 := tags23 ++ suffix24
+private theorem finish23 : readTags suffix23 3036 = some 3685 :=
+  @join tags23 suffix24 3036 3090 3685 block23 finish24
+
+private def suffix22 := tags22 ++ suffix23
+private theorem finish22 : readTags suffix22 3001 = some 3685 :=
+  @join tags22 suffix23 3001 3036 3685 block22 finish23
+
+private def suffix21 := tags21 ++ suffix22
+private theorem finish21 : readTags suffix21 2961 = some 3685 :=
+  @join tags21 suffix22 2961 3001 3685 block21 finish22
+
+private def suffix20 := tags20 ++ suffix21
+private theorem finish20 : readTags suffix20 2923 = some 3685 :=
+  @join tags20 suffix21 2923 2961 3685 block20 finish21
+
+private def suffix19 := tags19 ++ suffix20
+private theorem finish19 : readTags suffix19 2883 = some 3685 :=
+  @join tags19 suffix20 2883 2923 3685 block19 finish20
+
+private def suffix18 := tags18 ++ suffix19
+private theorem finish18 : readTags suffix18 2846 = some 3685 :=
+  @join tags18 suffix19 2846 2883 3685 block18 finish19
+
+private def suffix17 := tags17 ++ suffix18
+private theorem finish17 : readTags suffix17 2798 = some 3685 :=
+  @join tags17 suffix18 2798 2846 3685 block17 finish18
+
+private def suffix16 := tags16 ++ suffix17
+private theorem finish16 : readTags suffix16 2758 = some 3685 :=
+  @join tags16 suffix17 2758 2798 3685 block16 finish17
+
+private def suffix15 := tags15 ++ suffix16
+private theorem finish15 : readTags suffix15 2720 = some 3685 :=
+  @join tags15 suffix16 2720 2758 3685 block15 finish16
+
+private def suffix14 := tags14 ++ suffix15
+private theorem finish14 : readTags suffix14 2677 = some 3685 :=
+  @join tags14 suffix15 2677 2720 3685 block14 finish15
+
+private def suffix13 := tags13 ++ suffix14
+private theorem finish13 : readTags suffix13 2641 = some 3685 :=
+  @join tags13 suffix14 2641 2677 3685 block13 finish14
+
+private def suffix12 := tags12 ++ suffix13
+private theorem finish12 : readTags suffix12 2594 = some 3685 :=
+  @join tags12 suffix13 2594 2641 3685 block12 finish13
+
+private def suffix11 := tags11 ++ suffix12
+private theorem finish11 : readTags suffix11 2556 = some 3685 :=
+  @join tags11 suffix12 2556 2594 3685 block11 finish12
+
+private def suffix10 := tags10 ++ suffix11
+private theorem finish10 : readTags suffix10 2517 = some 3685 :=
+  @join tags10 suffix11 2517 2556 3685 block10 finish11
+
+private def suffix9 := tags9 ++ suffix10
+private theorem finish9 : readTags suffix9 2481 = some 3685 :=
+  @join tags9 suffix10 2481 2517 3685 block9 finish10
+
+private def suffix8 := tags8 ++ suffix9
+private theorem finish8 : readTags suffix8 2434 = some 3685 :=
+  @join tags8 suffix9 2434 2481 3685 block8 finish9
+
+private def suffix7 := tags7 ++ suffix8
+private theorem finish7 : readTags suffix7 2395 = some 3685 :=
+  @join tags7 suffix8 2395 2434 3685 block7 finish8
+
+private def suffix6 := tags6 ++ suffix7
+private theorem finish6 : readTags suffix6 2354 = some 3685 :=
+  @join tags6 suffix7 2354 2395 3685 block6 finish7
+
+private def suffix5 := tags5 ++ suffix6
+private theorem finish5 : readTags suffix5 2313 = some 3685 :=
+  @join tags5 suffix6 2313 2354 3685 block5 finish6
+
+private def suffix4 := tags4 ++ suffix5
+private theorem finish4 : readTags suffix4 2242 = some 3685 :=
+  @join tags4 suffix5 2242 2313 3685 block4 finish5
+
+private def suffix3 := tags3 ++ suffix4
+private theorem finish3 : readTags suffix3 2206 = some 3685 :=
+  @join tags3 suffix4 2206 2242 3685 block3 finish4
+
+private def suffix2 := tags2 ++ suffix3
+private theorem finish2 : readTags suffix2 2166 = some 3685 :=
+  @join tags2 suffix3 2166 2206 3685 block2 finish3
+
+private def suffix1 := tags1 ++ suffix2
+private theorem finish1 : readTags suffix1 2103 = some 3685 :=
+  @join tags1 suffix2 2103 2166 3685 block1 finish2
+
+private def suffix0 := tags0 ++ suffix1
+private theorem finish0 : readTags suffix0 2060 = some 3685 :=
+  @join tags0 suffix1 2060 2103 3685 block0 finish1
+
+def tags : List Nat := suffix0
 
 theorem tag_count : tags.length = 618 := by decide +kernel
 
-theorem end_cursor : readTags tags 2060 = some 3685 :=
-  join block0 (join block1 (join block2 (join block3 (join block4 (join block5 (join block6 (join block7 (join block8 (join block9 (join block10 (join block11 (join block12 (join block13 (join block14 (join block15 (join block16 (join block17 (join block18 (join block19 (join block20 (join block21 (join block22 (join block23 (join block24 (join block25 (join block26 (join block27 (join block28 (join block29 (join block30 (join block31 (join block32 (join block33 (join block34 (join block35 (join block36 (join block37 (block38))))))))))))))))))))))))))))))))))))))
+theorem end_cursor : readTags tags 2060 = some 3685 := finish0
 
 end MathFleet.W406.FirstCut
