@@ -1,0 +1,30 @@
+name: Verify all 1008 missing publisher heads at their filing forks
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/prior-missing-batch-fork-trees.yml]
+permissions:
+  contents: read
+jobs:
+  collect:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/finite-h1-destination/scan_missing_filed_heads.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/finite-h1-destination/missing-batch-source-heads.json
+          persist-credentials: false
+      - env:
+          SHARD: ${{ matrix.shard }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/finite-h1-destination/scan_missing_filed_heads.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authenticated-fork-trees-${{ matrix.shard }}
+          path: filed-source-shard-*.json
