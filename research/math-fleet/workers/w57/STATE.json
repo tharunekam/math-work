@@ -9,8 +9,8 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "430afd98b357599322ff3a933259421723249d47",
-    "path": "research/math-fleet/workers/w57/erdos99/receipts/exterior-9504d6e/partial-receipt.json"
+    "commit": "31b57d561b04977bab5917ad9398cedf8ad277a4",
+    "path": "research/math-fleet/workers/w57/erdos99/receipts/exterior-4d4d51c/exterior-receipt.json"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
@@ -59,7 +59,7 @@
     "path": "research/math-fleet/workers/w57/erdos99/LOCAL-MINIMA.md",
     "scope": "Independent mathematical review; ring-and-core construction is written in ordinary mathematics."
   },
-  "open_obligation": "Force an exact equilateral unit triangle using global optimality for every sufficiently large cardinality. Triangle-free local minima with near-optimal density defeat a local rigidity or tolerance argument.",
+  "open_obligation": "Show that every sufficiently large diameter-minimizing planar configuration with minimum distance one contains an equilateral triangle of side one. Unit-chord multiplicity, angular spread and asymptotic packing density alone also occur in triangle-free local optima. The remaining gap is an exact global comparison at fixed cardinality or another proof forcing an exact triangle without assuming lattice support.",
   "current_research": {
     "diameter_path": {
       "file": "research/math-fleet/workers/w57/erdos99/DIAMETER-PATH.md",
@@ -106,13 +106,13 @@
       "checked_scope": "Written and independently reviewed: any diameter-spanning component of b sites at D>1 enforces a nontrivial integer relation, of height at most 2b², among 1 and the indexed pairwise unit-direction cosines."
     },
     "diameter_chords": {
-      "status": "The hereditary row-count theorem for every triangle-free minimizer is kernel-checked. The deduction k≥D, the small nonzero determinant, the uniform width lower bound and the 1242-site diameter-vector lattice case are written; the exterior-walk estimate and the circle calculations await full kernel integration.",
+      "status": "VERIFIED: every original triangle-free global optimizer with at least three sites has a connected unit-contact subset of the full diameter D carrying at least ceil(D) distinct unordered diameter chords. Original sites outside that subset are arbitrary. Angular determinant, covolume and width consequences have written proofs only.",
       "scope": "Any original triangle-free optimizer has k≥D internal diameter chords. Three oriented chords have positive determinant at most π³/D. If all internal oriented diameter vectors lie in a coset of a unit-separated lattice, D≤35 and n≤1241. The packing's sites may otherwise lie anywhere. A separate elementary proof gives k≥D/2 without the second-order stress chain.",
       "source": {
-        "commit": "bb991e45798a947cd3cb6f5b744ca61cb1a18e6d",
+        "commit": "fe4982837309e33874e221f461fe0a91ee9d96ae",
         "path": "research/math-fleet/workers/w57/erdos99/DIAMETER-COUNT.md"
       },
-      "next": "Verify the hereditary row-count specialization and planar outer-walk estimate, then the determinant bound. General ring configurations can have the necessary small determinant.",
+      "next": "Formalize the small nonzero determinant and width consequences if they assist a global comparison. The proved many-diameter condition is consistent with large odd rings, including rings with asymptotically dense loose cores.",
       "row_job": {
         "source": "021791ddd484cf1b78d3cb3a93beaa18bd45cbf9",
         "url": "https://github.com/tharunekam/math-work/actions/runs/47475967271",
@@ -133,15 +133,23 @@
         "commit": "4d4d51c452be24b16d749b9b1dd01d0c961268aa",
         "file": "research/math-fleet/workers/w57/erdos99/outer/W57ChordCount.lean",
         "run": "https://github.com/tharunekam/math-work/actions/runs/47478956837",
-        "status": "checking",
+        "status": "passed: the full geometric-to-original-chord theorem compiled, kernel replayed and passed the transitive axiom audit.",
         "theorem": "W57.ChordCount.exists_connected_core_with_many_diameters",
-        "source_credits": "Eppstein (2018), Theorem 2, already gives the stronger graph-distance edge bound. The new work transfers the estimate to original minimizing configurations via hereditary active-pair selection."
+        "source_credits": "Eppstein (2018), Theorem 2, already gives the stronger graph-distance edge bound. The new work transfers the estimate to original minimizing configurations via hereditary active-pair selection.",
+        "receipt": {
+          "commit": "31b57d561b04977bab5917ad9398cedf8ad277a4",
+          "path": "research/math-fleet/workers/w57/erdos99/receipts/exterior-4d4d51c/exterior-receipt.json"
+        }
       },
       "degree_core": {
         "commit": "4d4d51c452be24b16d749b9b1dd01d0c961268aa",
         "file": "research/math-fleet/workers/w57/erdos99/row/W57DegreeCore.lean",
         "run": "https://github.com/tharunekam/math-work/actions/runs/47478956846",
-        "status": "checking"
+        "status": "passed: independently compiled and kernel-replayed with transitive axiom audit",
+        "receipt": {
+          "commit": "2b8ed5a6eb3200b79d0d613d1ba3277ec9b1f16a",
+          "path": "research/math-fleet/workers/w57/erdos99/receipts/row-4d4d51c/row-receipt.json"
+        }
       },
       "degree_three": {
         "theorem": "W57.DegreeRows.diameter_le_twice_chords_add_three",
@@ -175,5 +183,17 @@
     ],
     "canonical_reduction_sha256": "7d08a62b386703402ddcb543812589ef0195a9272b1764fa71f4b07e07e852bd",
     "fork_branches_observed": 151
+  },
+  "continuation": {
+    "state": "READY_TO_RESUME",
+    "worker": "w57",
+    "run_id": "w57-erdos99-20261205",
+    "updated_at": "2026-12-05T04:48:51Z",
+    "mode": "hourly substantive continuation in this chat",
+    "automation_id": "Automation_15e52d1d9f7c8191ad1b4c77325298fd",
+    "foreground": "Work on both independently verified milestones saved; control is available to the next substantive w57 session.",
+    "ownership": "The persistent branch claim remains IN_PROGRESS. Check the coordinator and for newer foreground work before restarting. Use the existing logical owner under the coordinator rules, then reacquire a short-lived site desk. The foreground website desk was released with HTTP 200 after the receipts were pushed.",
+    "priority": "Attack the remaining unrestricted global comparison; preserve the verified 68-point lattice theorem and the unrestricted internal-chord necessary condition as established inputs. Check the live root and prior claims before any new target.",
+    "upstream_submission": "No full root proof or new upstream PR. Submit only on exact full verification."
   }
 }
