@@ -1,0 +1,35 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/CompactCheck.lean:77:8: error: Tactic `apply` failed: could not unify the conclusion of `fun sound children => checkChildren_sound sound children next`
+  ?m.183 ?c
+with the goal
+  ∀ s ∈ MathFleet.W114.ZeroThree.genChildren✝ b D xs r.cutoff, Valid l s.1 s.2.1 s.2.2
+
+Note: The full type of `fun sound children => checkChildren_sound sound children next` is
+  (∀ (child : Child) (cursor : σ),
+      (checkPolicy cuts policy l child.1 child.2.1 child.2.2 r.cutoff cursor).1 = true → ?m.183 child) →
+    ∀ (children : List Child),
+      (checkChildren (fun child reader => checkPolicy cuts policy l child.1 child.2.1 child.2.2 r.cutoff reader)
+              children next).1 =
+          true →
+        ∀ c ∈ children, ?m.183 c
+
+case neg.mk.true
+σ : Type
+cuts : List State
+cutValid : ∀ s ∈ cuts, StateValid s
+policy : Policy σ
+l : ℕ
+ih :
+  ∀ (b D : ℕ) (xs : List ℕ) (prior : ℕ) (cursor : σ),
+    (checkPolicy cuts policy l b D xs prior cursor).1 = true → Valid l b D xs
+b D : ℕ
+xs : List ℕ
+prior : ℕ
+cursor : σ
+ok : (checkPolicy cuts policy (l + 1) b D xs prior cursor).1 = true
+hc : (l + 1, b, D, xs) ∉ cuts
+ht : ¬6 * xs.prod ≤ D
+r : LocalPrices
+next : σ
+hp : policy (l + 1, b, D, xs) prior cursor = (r, next)
+hj : nodeTest b D xs r.cutoff r.horizon r.denominator r.numerators = true
+⊢ ∀ s ∈ MathFleet.W114.ZeroThree.genChildren✝ b D xs r.cutoff, Valid l s.1 s.2.1 s.2.2
