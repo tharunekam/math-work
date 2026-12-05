@@ -4,7 +4,9 @@ import hashlib
 import json
 
 
-def corner_masks(side, first, maxpieces=None):
+def corner_masks(side, first, maxpieces=None, allowed_labels=None):
+    small=range(side-1,0,-1) if allowed_labels is None else sorted((k for k in allowed_labels if k<side),reverse=True)
+    allow_large=allowed_labels is None or any(k>=side for k in allowed_labels)
     # In a side by side patch based at a physical square corner, every tile
     # of label >= side that meets the patch contains its opposite cell. Its
     # clipped intersection is therefore a single upper-right quadrant.
@@ -29,11 +31,11 @@ def corner_masks(side, first, maxpieces=None):
         end=x+1
         while end<side and heights[end]==y:
             end+=1
-        if mask and not large and end==side:
+        if mask and not large and end==side and allow_large:
             dfs(heights[:x]+(side,)*(side-x),mask,True)
         if maxpieces is not None and mask.bit_count()>=maxpieces:
             return
-        labels=(first,) if not mask else range(side-1,0,-1)
+        labels=(first,) if not mask else small
         for k in labels:
             bit=1<<(k-1)
             if mask&bit:continue
