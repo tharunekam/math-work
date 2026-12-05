@@ -111,7 +111,7 @@ theorem mass_support (m c d : Nat) (x y z : ℝ) :
   have countC (e : Nat) : (∑ i : Fin 13,(pick e i.val : ℝ)) = (overlap m e : ℝ) := by
     exact_mod_cast sum_fin 13 (pick e)
   calc
-    _ = ∑ v,term (FlatVega.flatten v) := by simp only [support,Finset.sum_filter]; rfl
+    _ = ∑ v,term (FlatVega.flatten v) := by simp only [support,Finset.sum_filter,term,weighting]
     _ = ∑ i,term i := FlatVega.flatten.sum_comp _
     _ = _ := by
       simp only [form,Finset.sum_add_distrib,← Finset.sum_mul,count,countC,VegaFaceMass.value,profile]
