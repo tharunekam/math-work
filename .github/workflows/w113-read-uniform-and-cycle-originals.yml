@@ -1,0 +1,57 @@
+name: W113 read the original uniform endpoint and 66 physical ball outputs
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-read-uniform-and-cycle-originals.yml]
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w113-read-two-originals-15950837478-15950227580
+  cancel-in-progress: false
+jobs:
+  readback:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reader
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/checks/original-readback/read_uniform_cycle.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: uniform
+          ref: b6416c34b89a5b885279e51bd470d4348ccacc35
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w113/uniform-two/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: static
+          ref: 1008bd33d20f5525d20694022cf0d94774689b55
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-ball-request.json
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/CycleControlSound.lean
+      - name: Authenticate both original ZIPs, native objects, source bytes and complete logs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -m py_compile reader/research/math-fleet/workers/w113/checks/original-readback/read_uniform_cycle.py
+          python3 -S reader/research/math-fleet/workers/w113/checks/original-readback/read_uniform_cycle.py
+      - name: Retain both exact original archives and numerical and native receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-two-original-native-readbacks-${{ github.sha }}
+          path: ${{ runner.temp }}/uniform-cycle-readback/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Publish authenticated original evidence to W113
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S reader/research/math-fleet/workers/w113/checks/original-readback/read_uniform_cycle.py publish
