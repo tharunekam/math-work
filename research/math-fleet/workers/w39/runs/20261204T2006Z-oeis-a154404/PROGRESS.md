@@ -293,3 +293,6 @@ For each m≥1 a written sieve argument constructs infinitely many represented i
 
 
 For a uniquely represented shift F_a+C_m, infinitely many n attain both coordinate minima at (a,m). For each fixed m this holds for all but O_m(A^(2/3)) of a≤A. The early Fibonacci rows have zero relative density in the chosen prime translates by Kummer's criterion and the uniform prime-pair sieve. The 17,933-bit ECPP retry stopped after 1,080.181 seconds without a completed curve. It used about 3.4 GiB peak RSS and recorded no OOM; that candidate stays probable only.
+
+
+Both exhaustive C++ implementations found a registered odd-prime witness for every integer from 50,000,000,000,001 through 50,004,294,967,296. Eight shards and their exact union passed; 1,024 primary and 4,096 independent chunks covered the range. All 107,963 primary full-search cases and all 1,145 independent fallback cases were represented. The reported interval begins immediately after McNeil's OEIS bound. Separately, strengthen the prescribed-index theorem to isolate any finite prefix, preserving its forced equal-shift witnesses.
