@@ -1,4 +1,4 @@
-import SquarePlatformRamsey
+import SquarePlatformUpper
 import ApexPlatformRamsey
 
 namespace Ramsey552.SquarePlatformRamsey
