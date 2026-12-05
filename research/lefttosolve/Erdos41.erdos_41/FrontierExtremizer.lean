@@ -5,14 +5,14 @@ public import FrontierRationalMinimax
 @[expose] public section
 namespace Erdos41.FrontierExtremizer
 
-/-- Every row attaining an actual optimal rational bound starts at zero.
-Subtracting a positive first term would strictly improve every coordinate. -/
-theorem first_eq_zero (n p q : Nat) (hn : 0<n) (hq : 0<q)
+/-- Any sharp lower bound can be strengthened by the row's whole first
+entry, since translating to zero preserves all triple-sum constraints. -/
+theorem translated_lower (n p q : Nat) (hn : 0<n)
     (lower : ∀g : Fin n → Nat, (∀i j,i<j → g i<g j) →
       PrefixTransplant.B3 (fun a => ∃i,g i=a) → ∃i,p*(i.val+1)^3≤q*g i)
     (f : Fin n → Nat) (strict : ∀i j,i<j → f i<f j)
-    (hb : PrefixTransplant.B3 (fun a => ∃i,f i=a))
-    (bounds : ∀i, q*f i≤p*(i.val+1)^3) : f ⟨0,hn⟩=0 := by
+    (hb : PrefixTransplant.B3 (fun a => ∃i,f i=a)) :
+    ∃i, p*(i.val+1)^3+q*f ⟨0,hn⟩≤q*f i := by
   let s := f ⟨0,hn⟩
   let g := fun i => f i-s
   have low (i : Fin n) : s≤f i := by
@@ -33,11 +33,21 @@ theorem first_eq_zero (n p q : Nat) (hn : 0<n) (hq : 0<q)
     exact FrontierNormalization.pullback_add s hb l v (fun a ha => back a (hl a ha))
       (fun a ha => back a (hv a ha))
   obtain ⟨i,forced⟩ := lower g grows valid
-  have equalOrLess : f i≤g i := Nat.le_of_mul_le_mul_left (Nat.le_trans (bounds i) forced) hq
-  have fs:=low i
-  change f i≤f i-s at equalOrLess
-  change s=0
-  omega
+  refine ⟨i,?_⟩
+  have eq : q*g i+q*s=q*f i := by rw [← Nat.mul_add]; exact congrArg (q*·) (Nat.sub_add_cancel (low i))
+  exact eq ▸ Nat.add_le_add_right forced (q*s)
+
+/-- Every row attaining an actual optimal rational bound starts at zero. -/
+theorem first_eq_zero (n p q : Nat) (hn : 0<n) (hq : 0<q)
+    (lower : ∀g : Fin n → Nat, (∀i j,i<j → g i<g j) →
+      PrefixTransplant.B3 (fun a => ∃i,g i=a) → ∃i,p*(i.val+1)^3≤q*g i)
+    (f : Fin n → Nat) (strict : ∀i j,i<j → f i<f j)
+    (hb : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (bounds : ∀i, q*f i≤p*(i.val+1)^3) : f ⟨0,hn⟩=0 := by
+  obtain ⟨i,h⟩ := translated_lower n p q hn lower f strict hb
+  have b := bounds i
+  have zero : q*f ⟨0,hn⟩≤q*0 := by simp; omega
+  exact Nat.eq_zero_of_le_zero (Nat.le_of_mul_le_mul_left zero hq)
 
 /-- When just one rank has an integral equality value, every optimum row
 contains the prescribed value at that rank. -/
@@ -67,7 +77,26 @@ theorem optimal_first (n : Nat) (hn : 0<n) (f : Fin n → Nat)
   first_eq_zero _ _ _ hn (FrontierRationalMinimax.common_pos _) (FrontierRationalMinimax.lower _ _
     (FrontierRationalMinimax.common_pos _) hn (FrontierRationalMinimax.cube_divides n)) f strict hb bound
 
+/-- Every consecutive block in an infinite B₃ sequence inherits the exact
+finite minimax lower bound measured from the block's own first entry. -/
+theorem consecutive_block (n : Nat) (hn : 0<n) (f : Nat → Nat)
+    (strict : ∀i j,i<j → f i<f j) (hb : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (start : Nat) :
+    ∃i : Fin n, FrontierMinimax.numerator (FrontierRationalMinimax.common n) n*(i.val+1)^3+
+      FrontierRationalMinimax.common n*f start≤FrontierRationalMinimax.common n*f (start+i.val) := by
+  let g := fun i : Fin n => f (start+i.val)
+  have sub (a : Nat) (h : ∃i,g i=a) : ∃j,f j=a := by
+    obtain ⟨i,rfl⟩ := h
+    exact ⟨start+i.val,rfl⟩
+  have valid : PrefixTransplant.B3 (fun a => ∃i,g i=a) := by
+    intro l r hl hr
+    exact hb l r (fun a ha => sub a (hl a ha)) (fun a ha => sub a (hr a ha))
+  have grows (i j : Fin n) (h : i<j) : g i<g j := strict _ _ (Nat.add_lt_add_left h start)
+  simpa [g] using translated_lower n _ _ hn (FrontierRationalMinimax.lower _ _
+    (FrontierRationalMinimax.common_pos _) hn (FrontierRationalMinimax.cube_divides n)) g grows valid
+
 end Erdos41.FrontierExtremizer
 #print axioms Erdos41.FrontierExtremizer.first_eq_zero
 #print axioms Erdos41.FrontierExtremizer.optimal_first
 #print axioms Erdos41.FrontierExtremizer.forced_coordinate
+#print axioms Erdos41.FrontierExtremizer.consecutive_block
