@@ -86,8 +86,10 @@ theorem central_local_maximum {n D : ℕ} {z : SL(2, ZMod n)}
     · obtain ⟨d, equ, _, hminus, _, lminus⟩ :=
         ScalarWords.both_predecessors (closed_inv n) letters product central invol h lo
       refine ⟨d, hw ▸ equ, ?_, ?_⟩
-      · simpa using hminus
-      · simpa using lminus
+      · rw [inv_inv] at hminus
+        exact hminus
+      · rw [inv_inv] at lminus
+        exact lminus
   intro a ha
   rcases listed.mp ha with rfl | rfl | rfl | rfl
   · exact step _ hS
