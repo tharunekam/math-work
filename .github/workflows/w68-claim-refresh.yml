@@ -1,0 +1,42 @@
+name: Worker claim and explicit handoff audit
+on:
+  push:
+    branches: [research/w68-claim-refresh-20261205]
+    paths: [.github/workflows/w68-claim-refresh.yml, audit/worker-claim-snapshot.py]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: audit
+      - name: Read immutable Git coordination records
+        run: python3 audit/worker-claim-snapshot.py > audit.log
+      - name: Print bounded evidence index
+        run: |
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          raw=Path('receipt/claims-audit.json').read_bytes(); d=json.loads(raw)
+          def line(key,x): print(key,json.dumps(x,ensure_ascii=True,separators=(',',':')))
+          line('AUDIT_TOP',{k:v for k,v in d.items() if k not in ('candidate_evidence','candidate_paths','explicit_new_ready','refs','baseline','ref_changes_during_read')})
+          line('AUDIT_DIGEST',hashlib.sha256(raw).hexdigest())
+          line('AUDIT_REFS',d['refs'])
+          line('AUDIT_CHANGED',d['ref_changes_during_read'])
+          for key,items in d['candidate_evidence'].items():
+              for item in items:
+                  path=min(item['paths'],key=len)
+                  refs=item['refs'];example=next((r for r in refs if '/'+r.rsplit('/',1)[-1]+'/' in path),refs[0])
+                  line('AUDIT_HIT',[key,item['oid'],path,example,len(refs),item['head_fields'],item['examples']])
+          for item in d['explicit_new_ready']:
+              line('AUDIT_READY',[item['oid'],min(item['paths'],key=len),item['refs'][:4],item['head_fields']])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: worker-claims-${{ github.run_id }}
+          path: receipt/claims-audit.json
+          if-no-files-found: error
