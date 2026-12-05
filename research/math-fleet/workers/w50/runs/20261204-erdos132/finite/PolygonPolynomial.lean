@@ -32,7 +32,7 @@ noncomputable def Expr.poly : Expr → ℤ[X]
 
 theorem Expr.aeval {K : Type*} [CommRing K] (z : K) (x : Expr) :
     Polynomial.aeval z x.poly = x.value z := by
-  induction x <;> simp [Expr.poly,Expr.value,*]
+  induction x <;> simp [Expr.poly,Expr.value, *]
 
 theorem Expr.nonzero {N : ℕ} (hN : 0 < N) {z : ℂ} (hz : IsPrimitiveRoot z N)
     {S : Type*} [CommRing S] (w : S) (zeroRoot : Polynomial.aeval w (cyclotomic N ℤ)=0)
@@ -104,7 +104,7 @@ private theorem monomial_sound {K : Type*} [CommRing K] (z : K) (k : ℕ) :
 theorem Expr.coeffs_sound {K : Type*} [CommRing K] (z : K) (x : Expr) :
     evalCoeffs z x.coeffs = x.value z := by
   induction x <;> simp [Expr.coeffs,Expr.value,evalCoeffs,plus_sound,scale_sound,product_sound,
-    monomial_sound,sub_eq_add_neg,*]
+    monomial_sound,sub_eq_add_neg, *]
 
 private theorem all_zero {K : Type*} [CommRing K] (z : K) (v : List ℤ)
     (cert : v.all (fun i => i == 0) = true) : evalCoeffs z v = 0 := by
@@ -126,7 +126,7 @@ theorem Expr.zero {K : Type*} [CommRing K] (z : K) (x : Expr) (relation quotient
   exact eq
 
 /-- The characteristic-independent, finite check for a primitive residue. -/
-theorem primitive_of_bounded {K : Type*} [Monoid K] {w : K} {n : ℕ} (positive : 0 < n)
+theorem primitive_of_bounded {K : Type*} [CommMonoid K] {w : K} {n : ℕ} (positive : 0 < n)
     (power : w^n = 1) (bounded : ∀ j : Fin n, 0 < j.val → w^j.val ≠ 1) :
     IsPrimitiveRoot w n := by
   refine ⟨power,?_⟩

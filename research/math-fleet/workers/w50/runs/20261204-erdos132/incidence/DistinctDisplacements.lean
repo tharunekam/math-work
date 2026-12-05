@@ -21,7 +21,7 @@ theorem exceptional_card (A B : Finset ℂ) :
     (exceptional A B).card ≤ (A ×ˢ B).offDiag.card := card_image_le
 
 theorem injOn {A B : Finset ℂ} {u : ℂ} (outside : u∉exceptional A B) :
-    Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (A ×ˢ B) := by
+    Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (↑(A ×ˢ B : Finset (ℂ × ℂ)) : Set (ℂ × ℂ)) := by
   intro e he f hf eq
   change e.1-u*e.2=f.1-u*f.2 at eq
   by_cases h : e.2=f.2
@@ -40,7 +40,7 @@ theorem injOn {A B : Finset ℂ} {u : ℂ} (outside : u∉exceptional A B) :
 /-- At a nonzero orientation, the explicit list records exactly the possible
 collisions, even when the original templates contain the rotation center. -/
 theorem exceptional_iff {A B : Finset ℂ} {u : ℂ} (nonzero : u≠0) :
-    u∈exceptional A B ↔ ¬Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (A ×ˢ B) := by
+    u∈exceptional A B ↔ ¬Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (↑(A ×ˢ B : Finset (ℂ × ℂ)) : Set (ℂ × ℂ)) := by
   constructor
   · intro member injective
     obtain ⟨⟨e,f⟩,off,phase⟩ := mem_image.mp member
@@ -67,7 +67,7 @@ theorem card_image (A B : Finset ℂ) {u : ℂ} (outside : u∉exceptional A B) 
 orientation has no two equal cross displacements. -/
 theorem rational_orientation (A B : Finset ℂ) :
     ∃ k : ℕ, k≤(A ×ˢ B).offDiag.card ∧
-      Set.InjOn (fun e : ℂ × ℂ => e.1-RationalRotation.rationalPhase k*e.2) (A ×ˢ B) := by
+      Set.InjOn (fun e : ℂ × ℂ => e.1-RationalRotation.rationalPhase k*e.2) (↑(A ×ˢ B : Finset (ℂ × ℂ)) : Set (ℂ × ℂ)) := by
   obtain ⟨k,small,good⟩ := RationalRotation.rational_phase_outside (exceptional A B)
   exact ⟨k,small.trans (exceptional_card A B),injOn good⟩
 

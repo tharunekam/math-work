@@ -13,9 +13,9 @@ open scoped Classical
 /-- Distinct complex displacements are exactly the distinct incoming planar
 displacements required by the translation theorem. -/
 theorem placed_displacements (A B : Finset ℂ) (u : ℂ)
-    (inj : Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (A ×ˢ B)) :
+    (inj : Set.InjOn (fun e : ℂ × ℂ => e.1-u*e.2) (↑(A ×ˢ B : Finset (ℂ × ℂ)) : Set (ℂ × ℂ))) :
     Set.InjOn (fun e : EuclideanSpace ℝ (Fin 2) × EuclideanSpace ℝ (Fin 2) => e.2-e.1)
-      (place 0 1 A ×ˢ place 0 u B) := by
+      (↑(place 0 1 A ×ˢ place 0 u B : Finset _) : Set _) := by
   intro e he f hf eq
   obtain ⟨x,y⟩ := e
   obtain ⟨v,w⟩ := f
