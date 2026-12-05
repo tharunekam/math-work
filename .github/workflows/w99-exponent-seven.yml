@@ -8,6 +8,8 @@ on:
       - 'research/math-fleet/workers/w99/leaf13/submission/clean-submission.bundle'
       - 'research/math-fleet/workers/w99/six47after43/candidate/*.lean'
       - 'research/math-fleet/workers/w99/six43other/candidate/*.lean'
+      - 'research/math-fleet/workers/w99/six43other/submission/clean-submission.bundle'
+      - 'research/math-fleet/workers/w99/six47after43/submission/clean-submission.bundle'
   workflow_dispatch:
 permissions:
   contents: read
@@ -67,14 +69,17 @@ jobs:
           path: formal
           persist-credentials: false
       - name: Restore the exact one-file clean submission commit
-        if: matrix.case == 'clean-next-prime-13'
+        if: matrix.bundle != ''
+        env:
+          CLEAN_BUNDLE: ${{ matrix.bundle }}
+          CLEAN_COMMIT: ${{ matrix.commit }}
         working-directory: canonical
         run: |
           set -euo pipefail
-          bundle="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99/leaf13/submission/clean-submission.bundle"
+          bundle="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w99/$CLEAN_BUNDLE"
           git bundle verify "$bundle"
           git bundle unbundle "$bundle"
-          git -c advice.detachedHead=false checkout --detach 2f9e858849ab3f24fdbc1339ae13e93cb3ee6407
+          git -c advice.detachedHead=false checkout --detach "$CLEAN_COMMIT"
           test "$(git rev-parse HEAD^)" = "$CANONICAL"
           test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "proofs/$ID.lean")"
           git restore --source=HEAD --worktree --ignore-skip-worktree-bits -- "proofs/$ID.lean"

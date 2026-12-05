@@ -21,12 +21,24 @@ else:
     paths = None
 selected = [dict(case=case,folder=folder,id=target) for case,folder,target in cases
             if paths is None or f'research/math-fleet/workers/w99/{folder}/{target}.lean' in paths]
-# Select the clean one-file commit only when its archived branch changes.
-clean_bundle = 'research/math-fleet/workers/w99/leaf13/submission/clean-submission.bundle'
-if paths is None or clean_bundle in paths:
-    selected.append(dict(case='clean-next-prime-13',folder='leaf13/candidate',
-                         id=parent+'.R1.H1.R3.H3.R2.H3',
-                         canonical='ae568002c0bd5eb8381202e51f474277ce66d6df'))
+# A clean replay is selected when its verified packet is deposited.
+clean_cases = [
+    ('next-prime-13', 'leaf13', parent+'.R1.H1.R3.H3.R2.H3',
+     'ae568002c0bd5eb8381202e51f474277ce66d6df',
+     '2f9e858849ab3f24fdbc1339ae13e93cb3ee6407'),
+    ('six-budget-47-after43', 'six47after43', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1',
+     'fa859800816d3f5a8265d736c5c347aeea86adab',
+     '854bcdc44a84f7d03d53339444246f53a3ef0797'),
+    ('six-budget-43-other', 'six43other', parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H4',
+     'fa859800816d3f5a8265d736c5c347aeea86adab',
+     '19104582f33bd88668e17a7e95f6a8ad971ce2bc'),
+]
+for case, area, target, base, head in clean_cases:
+    bundle = f'{area}/submission/clean-submission.bundle'
+    full_path = f'research/math-fleet/workers/w99/{bundle}'
+    if (paths is not None and full_path in paths) or (paths is None and Path(full_path).is_file()):
+        selected.append(dict(case='clean-'+case, folder=area+'/candidate', id=target,
+                             canonical=base, commit=head, bundle=bundle))
 with Path(os.environ['GITHUB_OUTPUT']).open('a') as output:
     print('matrix='+json.dumps({'include':selected},separators=(',',':')),file=output)
     print('count='+str(len(selected)),file=output)
