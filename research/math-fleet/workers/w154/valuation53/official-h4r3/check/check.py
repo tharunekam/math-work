@@ -125,6 +125,11 @@ def verify(req):
             result['accepted']=False;result['error']=str(error)
         save(RESULTS/'summary.json',summary)
         print(path,result['accepted'],result.get('error',''),flush=True)
+        if not result['accepted']:
+            for name in ('verdict.json','checker.stderr','checker.stdout','checkout.stderr','lint.stderr'):
+                diagnostic=dest/name
+                if diagnostic.is_file():
+                    print(name,diagnostic.read_text(errors='replace')[-16000:],flush=True)
     summary['all_passed']=all(x['accepted'] for x in summary['files']);save(RESULTS/'summary.json',summary)
     check(summary['all_passed'],'one or more official checks failed')
 

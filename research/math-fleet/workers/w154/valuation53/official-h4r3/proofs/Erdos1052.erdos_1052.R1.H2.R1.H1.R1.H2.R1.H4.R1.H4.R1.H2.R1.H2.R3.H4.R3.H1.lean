@@ -297,6 +297,8 @@ theorem chain_step {n p r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
 variable {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
     (unique : ∀ p, p.Prime ∧ p ≠ 2 ∧ p^2 ∣ n ↔ p = 53)
 
+include h unique
+
 private theorem square {p r : ℕ} (pp : p.Prime) (p2 : p ≠ 2) (pz : p ≠ 53) (pn : p ∣ n)
     (rp : r.Prime) (r2 : r ≠ 2) (rz : r ≠ 53) (factor : r^2 ∣ p+1) : False := by
   have pm := mem_pf h.2.ne' pp pn
