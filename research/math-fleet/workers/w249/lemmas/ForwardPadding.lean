@@ -1,5 +1,6 @@
 import RankLifts
 import HookContentTrace
+import HookContentBounds
 
 namespace TableauFleet
 
@@ -85,6 +86,6 @@ theorem hcForward_gridPad (s : Finset Cell) (outside t : HCGrid) :
     hcForward s (gridPad s outside t) = gridPadState s outside (hcForward s t) := by
   apply hcInsert_fold_gridPad s outside (hcColumnOrder s).reverse _ (t, fun _ => 0)
   intro c hc
-  simpa [hcColumnOrder] using hc
+  exact hcColumnOrder_mem.mp (List.mem_reverse.mp hc)
 
 end TableauFleet
