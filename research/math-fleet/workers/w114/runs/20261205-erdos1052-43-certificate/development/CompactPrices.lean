@@ -50,6 +50,10 @@ private def raiseMask (amount : ℕ) : List ℕ → ℕ → List ℕ
   | [], _ => []
   | x::xs, m => (if m%2=1 then max amount x else x) :: raiseMask amount xs (m/2)
 
+private def addMask (amount : ℕ) : List ℕ → ℕ → List ℕ
+  | [], _ => []
+  | x::xs, m => (if m%2=1 then x+amount else x) :: addMask amount xs (m/2)
+
 private def extremeIndex (largest : Bool) : List ℕ → ℕ → ℕ → Option (ℕ × ℕ) → ℕ
   | [], _, _, best => (best.getD (0,0)).2
   | x::xs, mask, i, best =>
@@ -94,7 +98,9 @@ private def priceLoop (xs : List ℕ) (H target mode : ℕ) :
         priceLoop xs H target mode fuel {rest with back := back} a
       else
         let updated := if mode=0 then raiseMask (ceilQuot target ((g.q-1)*g.count)) a g.mask
-          else increaseAt (ceilQuot target (g.q-1) - paid) (extremeIndex (mode==3) xs g.mask 0 none) a
+          else if mode=4 then addMask (ceilQuot (ceilQuot target (g.q-1)-paid) g.count) a g.mask
+          else increaseAt (ceilQuot target (g.q-1) - paid)
+            (extremeIndex (mode==3 || mode==5) xs g.mask 0 none) a
         priceLoop xs H target mode fuel rest updated
 
 def recoverPrices (xs : List ℕ) (z H scale mode : ℕ) : List ℕ :=
@@ -111,6 +117,7 @@ def recoverPrices (xs : List ℕ) (z H scale mode : ℕ) : List ℕ :=
 abbrev firstCandidate := firstUse
 abbrev maskTotal := totalAtMask
 abbrev maskRaise := raiseMask
+abbrev maskAdd := addMask
 abbrev maskExtreme := extremeIndex
 abbrev addPrice := increaseAt
 

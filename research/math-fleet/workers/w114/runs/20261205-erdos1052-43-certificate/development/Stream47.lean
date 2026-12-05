@@ -79,16 +79,20 @@ private def extra (packet : Packet) (length : ℕ) (p : Position) : Extra × Pos
   else
     let read := packetByte packet.sparse
     let (op,i) := varint read p.byte
-    let (v,j) := if op%4=3 then
+    let (mode,v,j) := if op%4=3 then
       let (mask,j) := varint read i
-      let (ds,k) := readDeltas read length mask j
-      (some ds,k)
-    else (none,i)
+      let bound := 2^length
+      if mask=bound then (4,none,j)
+      else if mask=bound+1 then (5,none,j)
+      else
+        let (ds,k) := readDeltas read length mask j
+        (3,some ds,k)
+    else (op%4,none,i)
     let (next,k) := if j≥packet.sparseBytes then (endIndex,j)
       else
         let (distance,k) := varint read j
         (p.next+1+distance,k)
-    (⟨op%4, op/4, v⟩, ⟨p.bit,k,p.index+1,next⟩)
+    (⟨mode, op/4, v⟩, ⟨p.bit,k,p.index+1,next⟩)
 
 private def decodeZ (p : Packet) (b c prior H : ℕ) (xs : List ℕ) (bit : ℕ) : ℕ × ℕ :=
   let (tag,next) := readSymbol p.cut p.tagBook bit
@@ -132,7 +136,7 @@ def rowWith (positive : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
       let order := xs.mergeSort Nat.ble
       (rate,xs.map fun f => lookupPrice f floor order cs)
     | none =>
-      let mode := if x.mode=0 then 0 else if x.mode=1 then 3 else 2
+      let mode := if x.mode=0 then 0 else if x.mode=1 then 3 else if x.mode=2 then 2 else x.mode
       if c=0 then (floor,recoverPrices xs z H scale mode) else positive xs c z H scale mode
   (⟨z,H,exponent z,scale,rate,a⟩,{r with bit := afterBit})
 

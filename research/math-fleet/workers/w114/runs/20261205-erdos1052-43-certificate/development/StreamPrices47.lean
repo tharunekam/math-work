@@ -32,10 +32,15 @@ private def raiseUsed (xs : List ℕ) (target mode : ℕ) (a : ℕ × List ℕ) 
   else if mode=0 then
     let amount := ceilQuot need (u.threes+u.factors)
     (if u.threes=0 then a.1 else max a.1 amount, maskRaise amount a.2 u.mask)
+  else if mode=4 then
+    let increment := ceilQuot (need-paid) (u.threes+u.factors)
+    (if u.threes=0 then a.1 else a.1+increment,maskAdd increment a.2 u.mask)
+  else if mode=5 && 0<u.threes then
+    (a.1+ceilQuot (need-paid) u.threes,a.2)
   else if u.factors=0 then
     (a.1+ceilQuot (need-paid) u.threes,a.2)
   else
-    let i := maskExtreme (mode==3) xs u.mask 0 none
+    let i := maskExtreme (mode==3 || mode==5) xs u.mask 0 none
     (a.1,addPrice (need-paid) i a.2)
 
 def recoverWithThrees (xs : List ℕ) (c z H scale mode : ℕ) : ℕ × List ℕ :=
