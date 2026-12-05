@@ -247,3 +247,5 @@ The [two-cardinality minimum source](research/unequal-modules/14-general-small-s
 The [independent-translation proof](audit/second-quadratic-norm-real-translations.md) also handles separate real translates of the same Gaussian mesh and checks frequency separation over every torus wrap. The [fixed-proportion reduction](research/unequal-modules/15-fixed-imbalance-equivalence.lean) stages the quantifier gap precisely. A single fixed positive color proportion good at every accuracy would suffice for the balanced root. Run 47452104549 found seven errors in the first joint unequal candidate. Its complete failing diagnostics are retained.
 
 Repair all seven unequal construction diagnostics and check every prescribed smaller side The new aggregate contains 360 audited declaration names and awaits its pinned result.
+
+Remove the lone linter warning and check the fixed-proportion characterization The new aggregate contains 361 audited declaration names and awaits its pinned result.
