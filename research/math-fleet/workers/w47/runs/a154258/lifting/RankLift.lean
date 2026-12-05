@@ -803,3 +803,60 @@ end A154258.Lifting
 #print axioms A154258.Lifting.pair_fiber_card_le_slice_left
 #print axioms A154258.Lifting.pair_fiber_card_le_slice_right
 #print axioms A154258.Lifting.pair_fiber_card_le_min_slices
+
+namespace A154258.Lifting
+
+/-- The exact period test for the squared Fibonacci sequence: evaluating
+at zero and one recovers a scalar state, and a scalar state whose square is
+one propagates to every subsequent coordinate. -/
+theorem square_period_iff_scalar {R : Type*} [CommRing R] [IsDomain R]
+    (d : ℕ) :
+    (∀ a : ℕ, (Nat.fib (a+d) : R)^2 = (Nat.fib a : R)^2) ↔
+      ((Nat.fib d : R) = 0 ∧ (Nat.fib (d+1) : R)^2 = 1) := by
+  constructor
+  · intro h
+    have hz := h 0
+    have ho := h 1
+    have hzero : (Nat.fib d : R)^2 = 0 := by simpa using hz
+    have hone : (Nat.fib (d+1) : R)^2 = 1 := by
+      simpa [Nat.add_comm] using ho
+    exact ⟨(by exact (mul_eq_zero.mp (by simpa [pow_two] using hzero)).elim id id), hone⟩
+  · rintro ⟨hz, hs⟩ a
+    have h := state_add_first (R := R) a d
+    rw [hz, mul_zero, zero_add] at h
+    rw [h, mul_pow, hs, mul_one]
+
+/-- A square-sequence period reduces modulo the minimal full-state period
+to zero or to the unique negative half-state. This needs no fixed-parity
+restriction on the index being squared. -/
+theorem square_period_mod_classification {R : Type*} [CommRing R] [IsDomain R]
+    (T d : ℕ) (hT : 0 < T) (hchar : (1 : R) ≠ -1)
+    (h0 : (Nat.fib T : R) = 0) (h1 : (Nat.fib (T+1) : R) = 1)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T)) :
+    (∀ a : ℕ, (Nat.fib (a+d) : R)^2 = (Nat.fib a : R)^2) ↔
+      (d%T = 0 ∨ (d%T = T/2 ∧
+        (Nat.fib (T/2) : R) = 0 ∧ (Nat.fib (T/2+1) : R) = -1)) := by
+  rw [square_period_iff_scalar]
+  constructor
+  · rintro ⟨hz,hs⟩
+    have hp : ((Nat.fib (d+1) : R)-1)*((Nat.fib (d+1) : R)+1) = 0 := by
+      linear_combination hs
+    rcases mul_eq_zero.mp hp with h | h
+    · exact Or.inl (positive_state_mod_zero T d hT h0 h1 hinj hz (sub_eq_zero.mp h))
+    · have hn : (Nat.fib (d+1) : R) = -1 := by linear_combination h
+      exact Or.inr (negative_state_mod_half T d hT hchar h0 h1 hinj hz hn)
+  · intro h
+    obtain ⟨m0,m1⟩ := state_period_mod T d h0 h1
+    rcases h with he | ⟨he,hz,hn⟩
+    · rw [he] at m0 m1
+      have z : (Nat.fib d : R) = 0 := by simpa using m0.symm
+      have o : (Nat.fib (d+1) : R) = 1 := by simpa using m1.symm
+      exact ⟨z, by rw [o]; simp⟩
+    · rw [he,hz] at m0
+      rw [he,hn] at m1
+      exact ⟨m0.symm, by rw [← m1]; simp⟩
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.square_period_iff_scalar
+#print axioms A154258.Lifting.square_period_mod_classification
