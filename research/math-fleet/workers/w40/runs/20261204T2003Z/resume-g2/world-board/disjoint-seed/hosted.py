@@ -47,6 +47,49 @@ def run(stage, name, cmd, env):
     return row
 
 
+def restore_verified_pieces(stage):
+    """Reuse exactly the completed 60 leaves and 59 joins from the preceding authenticated run."""
+    from zipfile import ZipFile
+
+    artifact_id = 15911057701
+    expected_digest = "9af87e6444ed0108d0e449635e1ad00c009eb239d8b97e632aabbafacb42d7cd"
+    api = "repos/tharunekam/math-work/actions/artifacts/" + str(artifact_id)
+    meta = json.loads(subprocess.check_output(["gh","api",api]))
+    if (meta["id"] != artifact_id or meta["digest"] != "sha256:"+expected_digest
+            or meta["size_in_bytes"] != 31047523 or meta["workflow_run"]["id"] != 47469743997
+            or meta["workflow_run"]["head_sha"] != "038f8b4860366571d0416e49a67cfb2bcf2bc07d"):
+        raise ValueError("Unexpected prior seed artifact")
+    archive = stage / "previous.zip"
+    with archive.open("wb") as output:
+        subprocess.run(["gh","api",api+"/zip"],stdout=output,check=True)
+    if digest(archive.read_bytes()) != expected_digest:
+        raise ValueError("Prior archive bytes do not match the pinned digest")
+    with ZipFile(archive) as z:
+        files = {Path(n).name:n for n in z.namelist()}
+        progress = json.loads(z.read(files["progress.json"]))
+        receipts = progress["results"]
+        if len(receipts) != 122 or receipts[-1]["module"] != "Joined0x1899":
+            raise ValueError("The preserved kernel has a different module inventory")
+        for row in receipts:
+            module = row["module"]
+            if not re.fullmatch(r"(?:Union|SeedChunks|Intervals|Disjoint\d+x\d+|Joined\d+x\d+)",module):
+                raise ValueError("Unexpected restored module " + module)
+            if row["exit_code"] or row["stderr"] or row["common_sha256"] != COMMON_OBJECT or row["lean_version"] != VERSION:
+                raise ValueError("Unverified cached module " + module)
+            for suffix, key in [(".lean","source_sha256"),(".olean","olean_sha256")]:
+                filename = module + suffix
+                raw = z.read(files[filename])
+                if digest(raw) != row[key]:
+                    raise ValueError("Incorrect restored "+filename)
+                (stage / filename).write_bytes(raw)
+            dump(stage / (module + ".json"), row)
+        old = json.loads(z.read(files["DisjointInitial.json"]))
+        dump(stage / "previous-final-diagnostic.json",old)
+        print("Original wrapper diagnostic:",old["stdout"],old["stderr"],flush=True)
+    archive.unlink()
+    dump(stage / "restored-pieces.json",{"artifact":artifact_id,"digest":expected_digest,"modules":len(receipts)})
+
+
 def main():
     stage = Path(sys.argv[1]).resolve()
     stage.mkdir(parents=True, exist_ok=True)
@@ -76,8 +119,13 @@ def main():
         raise ValueError("Recompiled geometric object differs from the original pinned object")
     if common_receipt["stdout"].strip() != "'W40Joint.tableModels' depends on axioms: [propext, Classical.choice, Quot.sound]":
         raise ValueError("Unexpected geometry axiom audit")
+    restore_verified_pieces(stage)
+    wrapper = stage / "range-lean"
+    wrapper.write_text("#!/bin/sh\nfor arg do\n  if [ \"$arg\" = DisjointInitial.lean ]; then\n    exec \"$W40_REAL_LEAN\" -DmaxRecDepth=100000 -DmaxHeartbeats=80000000 \"$@\"\n  fi\ndone\nexec \"$W40_REAL_LEAN\" \"$@\"\n")
+    wrapper.chmod(0o755)
+    os.environ["W40_REAL_LEAN"] = lean
     subprocess.run([sys.executable, str(HERE / "build.py"), str(stage), str(RESEARCH / "reflection/rotated-pairs.txt"),
-                    "--lean", lean, "--group", "32", "--jobs", "2"], check=True)
+                    "--lean", str(wrapper), "--group", "32", "--jobs", "2"], check=True)
     runs = json.loads((stage / "progress.json").read_text())["results"]
     if len(runs) != 123 or runs[-1]["module"] != "DisjointInitial":
         raise ValueError("Incomplete interval construction")

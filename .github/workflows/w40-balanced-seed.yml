@@ -8,6 +8,7 @@ on:
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/hosted.py
 permissions:
   contents: read
+  actions: read
 jobs:
   seed:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
@@ -37,7 +38,9 @@ jobs:
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
           "$HOME/.elan/bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
-      - name: Kernel-check 60 disjoint seed intervals and all 59 joins
+      - name: Authenticate all seed intervals and joins, then check the exact final wrapper
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p stage
