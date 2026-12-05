@@ -45,7 +45,7 @@ theorem every_quad_contains_triple_needs_six {chosen : List (List Nat)}
         obtain ⟨m, hm, ht⟩ := List.any_eq_true.mp h
         obtain ⟨e, he, rfl⟩ := List.mem_map.mp hm
         have hpow : 2^15 ≤ 2^i := Nat.pow_le_pow_right (by decide) (by omega)
-        have hfalse := Nat.testBit_lt_two_pow ((small_masks e (hs.subset he)).trans_le hpow)
+        have hfalse := Nat.testBit_lt_two_pow (Nat.lt_of_lt_of_le (small_masks e (hs.subset he)) hpow)
         simp [hfalse] at ht
     simp [hi, ha]
 

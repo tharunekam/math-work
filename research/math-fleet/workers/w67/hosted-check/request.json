@@ -7,12 +7,28 @@
   ],
   "helpers": [
     {
-      "module": "FleetHelpers.Density",
+      "module": "FleetHelpers.CyclicPattern",
       "exports": [
-        "FleetHelpers.Erdos712.density_unique",
-        "FleetHelpers.Erdos712.tetrahedron_of_answer",
-        "FleetHelpers.Erdos712.density_le_of_finite_counts",
-        "FleetHelpers.Erdos712.le_density_of_finite_counts"
+        "FleetHelpers.CyclicPattern.four_colors",
+        "FleetHelpers.CyclicPattern.orderedTriples_length",
+        "FleetHelpers.CyclicPattern.acceptedTriples_count"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SixVertex",
+      "exports": [
+        "FleetHelpers.SixVertex.encoding_correct",
+        "FleetHelpers.SixVertex.canCover_complete",
+        "FleetHelpers.SixVertex.no_five_cover",
+        "FleetHelpers.SixVertex.minimum_cover_lower",
+        "FleetHelpers.SixVertex.six_triples_suffice"
+      ]
+    },
+    {
+      "module": "FleetHelpers.SixVertexSets",
+      "exports": [
+        "FleetHelpers.SixVertex.every_quad_contains_triple_needs_six",
+        "FleetHelpers.SixVertex.six_witness_covers_every_quad"
       ]
     },
     {
@@ -27,12 +43,105 @@
       ]
     },
     {
+      "module": "FleetHelpers.Blowup",
+      "exports": [
+        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
+        "FleetHelpers.Blowup.clique_projects",
+        "FleetHelpers.Blowup.liftFamily_clique_free"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupCount",
+      "exports": [
+        "FleetHelpers.Blowup.mem_sectionEdge",
+        "FleetHelpers.Blowup.card_sectionEdge",
+        "FleetHelpers.Blowup.image_sectionEdge",
+        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
+        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
+        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
+        "FleetHelpers.Blowup.balanced_count_le_extremal"
+      ]
+    },
+    {
+      "module": "FleetHelpers.BlowupDensity",
+      "exports": [
+        "FleetHelpers.exists_cliqueExtremalNumber_family",
+        "FleetHelpers.extremal_mul_pow_le_extremal_mul",
+        "FleetHelpers.family_factorial_mul_choose_le_extremal",
+        "FleetHelpers.blowupDensity_le_of_tendsto",
+        "FleetHelpers.extremalDensity_le_of_tendsto"
+      ]
+    },
+    {
+      "module": "FleetHelpers.PartiteDensity",
+      "exports": [
+        "FleetHelpers.factorial_mul_choose_le_pow_mul_cliqueExtremalNumber",
+        "FleetHelpers.partiteDensity_le_normalized_mul",
+        "FleetHelpers.partiteDensity_le_of_tendsto"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Multicolour",
+      "exports": [
+        "FleetHelpers.choose_mul_pow_le_cliqueExtremalNumber",
+        "FleetHelpers.factorial_mul_choose_mul_choose_le_extremal",
+        "FleetHelpers.multicolourDensity_le_of_tendsto",
+        "FleetHelpers.turanPartiteDensity_le_of_tendsto"
+      ]
+    },
+    {
+      "module": "FleetHelpers.OneMore",
+      "exports": [
+        "FleetHelpers.cliqueExtremalNumber_one_more_le",
+        "FleetHelpers.cliqueExtremalNumber_one_more",
+        "FleetHelpers.cliqueExtremalNumber_five_three_four"
+      ]
+    },
+    {
+      "module": "FleetHelpers.CertificateBridge",
+      "exports": [
+        "FleetHelpers.CertificateBridge.spansTetrahedron_iff",
+        "FleetHelpers.CertificateBridge.cliqueExtremalNumber_eq_edge_max",
+        "FleetHelpers.CertificateBridge.density_eq_of_edge_max"
+      ]
+    },
+    {
+      "module": "FleetHelpers.Density",
+      "exports": [
+        "FleetHelpers.Erdos712.density_unique",
+        "FleetHelpers.Erdos712.tetrahedron_of_answer",
+        "FleetHelpers.Erdos712.density_le_of_finite_counts",
+        "FleetHelpers.Erdos712.le_density_of_finite_counts"
+      ]
+    },
+    {
       "module": "FleetHelpers.MissingDensity",
       "exports": [
         "FleetHelpers.Erdos712.edgeDensity_succ_le",
         "FleetHelpers.Erdos712.density_le_finite",
         "FleetHelpers.Erdos712.density_le_one_sub_inv_choose",
         "FleetHelpers.Erdos712.tetrahedron_density_le_three_quarters"
+      ]
+    },
+    {
+      "module": "FleetHelpers.DensityError",
+      "exports": [
+        "FleetHelpers.Erdos712.falling_factorial_collision_bound",
+        "FleetHelpers.Erdos712.extremal_le_choose",
+        "FleetHelpers.Erdos712.density_error_le"
+      ]
+    },
+    {
+      "module": "FleetHelpers.LargeClique",
+      "exports": [
+        "FleetHelpers.Erdos712.density_near_one_of_large_clique",
+        "FleetHelpers.Erdos712.density_tends_to_one_in_clique_order"
+      ]
+    },
+    {
+      "module": "FleetHelpers.OneMoreDensity",
+      "exports": [
+        "FleetHelpers.Erdos712.density_le_one_more"
       ]
     },
     {
@@ -67,44 +176,11 @@
         "FleetHelpers.Codegree.columnDegree_pair",
         "FleetHelpers.Codegree.pair_weighted_row",
         "FleetHelpers.Codegree.pair_sum_triple",
-        "FleetHelpers.Codegree.nine_mul_card_le"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Blowup",
-      "exports": [
-        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges",
-        "FleetHelpers.Blowup.clique_projects",
-        "FleetHelpers.Blowup.liftFamily_clique_free"
-      ]
-    },
-    {
-      "module": "FleetHelpers.BlowupCount",
-      "exports": [
-        "FleetHelpers.Blowup.mem_sectionEdge",
-        "FleetHelpers.Blowup.card_sectionEdge",
-        "FleetHelpers.Blowup.image_sectionEdge",
-        "FleetHelpers.Blowup.sectionEdge_mem_liftFamily",
-        "FleetHelpers.Blowup.card_mul_pow_le_liftFamily",
-        "FleetHelpers.Blowup.card_le_extremal_of_equiv",
-        "FleetHelpers.Blowup.balanced_count_le_extremal"
-      ]
-    },
-    {
-      "module": "FleetHelpers.PartiteDensity",
-      "exports": [
-        "FleetHelpers.factorial_mul_choose_le_pow_mul_cliqueExtremalNumber",
-        "FleetHelpers.partiteDensity_le_normalized_mul",
-        "FleetHelpers.partiteDensity_le_of_tendsto"
-      ]
-    },
-    {
-      "module": "FleetHelpers.Multicolour",
-      "exports": [
-        "FleetHelpers.choose_mul_pow_le_cliqueExtremalNumber",
-        "FleetHelpers.factorial_mul_choose_mul_choose_le_extremal",
-        "FleetHelpers.multicolourDensity_le_of_tendsto",
-        "FleetHelpers.turanPartiteDensity_le_of_tendsto"
+        "FleetHelpers.Codegree.nine_mul_card_le",
+        "FleetHelpers.Codegree.nine_mul_extremal_le",
+        "FleetHelpers.Codegree.scaled_extremal_le",
+        "FleetHelpers.Codegree.normalized_extremal_le",
+        "FleetHelpers.Codegree.limiting_density_le_two_thirds"
       ]
     },
     {
@@ -113,6 +189,15 @@
         "FleetHelpers.Erdos712.five_ninths_le_tetrahedron_density",
         "FleetHelpers.Erdos712.exists_density",
         "FleetHelpers.Erdos712.tetrahedron_limit_in_interval"
+      ]
+    },
+    {
+      "module": "FleetHelpers.TwoMorePairCover",
+      "exports": [
+        "FleetHelpers.TwoMorePairCover.pair_cover_incidence_bound",
+        "FleetHelpers.TwoMorePairCover.cliqueExtremalNumber_two_more_le",
+        "FleetHelpers.TwoMorePairCover.six_three_four_le",
+        "FleetHelpers.TwoMorePairCover.seven_four_five_le"
       ]
     }
   ]

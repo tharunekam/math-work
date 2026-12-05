@@ -78,12 +78,13 @@ def check_helpers(request, source_dir, upstream, formal, out):
         if module.split(".")[0] != "Mathlib":
             run(out, f"build-{i}", formal, ["timeout", "3000", "lake", "build", module])
 
-    imports, names = [], []
+    imports, names, failures = [], [], []
+    seen = set()
     for i, helper in enumerate(modules):
         module = helper["module"]
         require(re.fullmatch(r"FleetHelpers(?:\.[A-Za-z_][A-Za-z0-9_]*)+", module), f"Invalid helper module: {module}")
-        require(module not in imports and helper["exports"], f"Repeated or empty helper entry: {module}")
-        imports.append(module)
+        require(module not in seen and helper["exports"], f"Repeated or empty helper entry: {module}")
+        seen.add(module)
         filename = module.replace(".", "/") + ".lean"
         data = verified_source(source_dir, filename, out)
         no_placeholders(data.decode())
@@ -93,8 +94,13 @@ def check_helpers(request, source_dir, upstream, formal, out):
         path.write_bytes(data)
         compiled = (formal / ".lake/build/lib/lean" / filename).with_suffix(".olean")
         compiled.parent.mkdir(parents=True, exist_ok=True)
-        run(out, f"helper-{i}", formal,
-            ["lake", "env", "lean", "-DwarningAsError=true", "--json", "-o", compiled, filename])
+        try:
+            run(out, f"helper-{i}", formal,
+                ["lake", "env", "lean", "-DwarningAsError=true", "--json", "-o", compiled, filename])
+        except ValueError as exc:
+            failures.append({"module": module, "diagnostic": str(exc)})
+            continue
+        imports.append(module)
         for name in helper["exports"]:
             require(all(s.isidentifier() for s in name.split(".")) and name not in names,
                     f"Duplicate or invalid exported declaration: {name}")
@@ -118,7 +124,11 @@ def check_helpers(request, source_dir, upstream, formal, out):
         require(match, f"Unexpected axiom report for {name}: {reports[0]}")
         axioms = {a.strip() for a in match[1].split(",")}
         require(axioms <= {"propext", "Classical.choice", "Quot.sound"}, f"{name} uses {axioms}")
-    return {"mode": "helpers", "verified_exports": names}
+    summary = {"mode": "helpers", "verified_exports": names, "compiled_modules": imports,
+               "failed_modules": failures}
+    (out / "helper-results.json").write_text(json.dumps(summary, indent=2) + "\n")
+    require(not failures, f"{len(failures)} helper modules failed; see helper-results.json and per-module diagnostics")
+    return summary
 
 
 def check_final(request, source_dir, upstream, formal, out):

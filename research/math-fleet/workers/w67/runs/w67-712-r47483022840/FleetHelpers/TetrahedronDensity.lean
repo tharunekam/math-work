@@ -1,5 +1,6 @@
 import FleetHelpers.MissingDensity
 import FleetHelpers.Tripartite
+import FleetHelpers.CodegreeSum
 
 open Filter
 open scoped Topology
@@ -35,8 +36,8 @@ theorem exists_density (k r : ℕ) : ∃ d : ℝ, HasDensity k r d := by
       (edgeDensity_succ_le (k := k) (n := m + r) (r := r) (by omega))) hbelow
 
 theorem tetrahedron_limit_in_interval :
-    ∃ d ∈ Set.Icc (5 / 9 : ℝ) (3 / 4), HasDensity 4 3 d := by
+    ∃ d ∈ Set.Icc (5 / 9 : ℝ) (2 / 3), HasDensity 4 3 d := by
   obtain ⟨d, hd⟩ := exists_density 4 3
-  exact ⟨d, ⟨five_ninths_le_tetrahedron_density hd, tetrahedron_density_le_three_quarters hd⟩, hd⟩
+  exact ⟨d, ⟨five_ninths_le_tetrahedron_density hd, FleetHelpers.Codegree.limiting_density_le_two_thirds hd⟩, hd⟩
 
 end FleetHelpers.Erdos712
