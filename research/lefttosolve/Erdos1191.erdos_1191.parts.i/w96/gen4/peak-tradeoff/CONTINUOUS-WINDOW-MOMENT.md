@@ -7,37 +7,43 @@ $$
 $$
 In particular, the entire integral tends to zero along any sequence of progressions with $m^2/H\to1$. The integrand is the square of $A(x)/\sqrt{x/\log x}$ in the measure $dx/(x\log x)$.
 
-## Proof of the joint bound
+## An exact finite bound
 
-Choose $\lambda/2<\rho<\min(1,\gamma-\theta)$ and $\rho+\theta<\sigma<\gamma$. Set $h=\lfloor H^\rho\rfloor$. Fix a real mesh ratio $b>1$, independent of $H$. Let $X_i=H^\sigma b^i$ for $i\ge0$, and stop at the least $K$ for which $X_K\ge H^\lambda$. In particular $X_K<bH^\lambda$ for large $H$.
+Fix real $1\le X\le Y$ and a positive integer $h$. Let $E$ be the marked $H$-term progression, and let $R=(A\cap[1,Y])\setminus E$. Write
+$$
+ D=1+\frac{m+|R|-1}{h}-\frac{m^2}{H+h-1}.
+$$
+Then $D\ge0$ and
+$$
+ \left(\int_X^Y\frac{A(x)^2}{x^2}\,dx\right)^{1/2}
+ \le m\sqrt{X^{-1}-Y^{-1}}+
+ 2\left(1+\frac{qh}{X}\right)\sqrt D. \tag{2}
+$$
+The same statement allows any subset $E$ of the marks on the progression, including the empty subset.
 
-Reserve the set $E$ of $m$ progression marks. Its support in progression coordinates lies in an integer interval of length $H$. From the other marks take those in the mutually disjoint shells $(X_{i-1},X_i]$, $1\le i\le K$. Write $u_i$ for their populations and $L_i=X_i-X_{i-1}=(1-1/b)X_i$. Split each shell by residue modulo $q$. Any one residue class fits in at most $L_i/q+1$ consecutive integer positions in its progression coordinates.
+For each residue $r\bmod q$ take the function
+$$
+ f_r(t)=\frac1{qh}\sum_{\substack{a\in R\\a\equiv r\bmod q}}\mathbf 1_{[a,a+qh)}(t),
+ \qquad f=\sum_{r\bmod q} f_r, \qquad F(x)=\int_0^x f(t)\,dt .
+$$
+By Cauchy–Schwarz, $f^2\le q\sum_r f_r^2$. Every diagonal overlap has length $qh$. Marks in one residue class at distance $qd$ have overlap $q(h-d)$ if $0<d<h$, and zero otherwise. Thus
+$$
+ \int_0^\infty f(t)^2\,dt\le\frac{|R|}{h}+\frac{2W_R}{h^2},
+$$
+where $W_R$ counts $h-d$ once for every such unordered pair.
 
-For $z$ marks in an integer interval of length $w$, count every integer window of $h$ consecutive positions meeting the interval. The populations sum to $hz$ and their squared sum is $hz+2R$, where each realized positive index difference $d<h$ contributes $h-d$ to $R$. Cauchy–Schwarz gives $(hz)^2/(w+h-1)\le hz+2R$. Apply this to $E$ and each residue class of each shell, using $\sum_{r\bmod q} u_{i,r}^2\ge u_i^2/q$. All charged differences in original coordinates are $qd$. Each positive $qd$ is realized by at most one pair in the entire set $A$, and the charged mark sets are pairwise disjoint. Hence $2\sum R\le h(h-1)$. With $M=m+\sum_i u_i$ this yields
-$$
- \frac{m^2}{H+h}+\sum_{i=1}^K\frac{u_i^2}{L_i+qh}\le1+\frac M h.
-$$
-The elementary difference bound in a length-$w$ interval is $z^2\le4w$ for $w\ge1$. Therefore $M=O(\sqrt H+\sqrt{X_K})=o(h)$, uniformly for fixed $b$. Also $h/H\to0$ and $qh/\min_i L_i=O_b(H^{\theta+\rho-\sigma})=o(1)$. Consequently,
-$$
- \frac{m^2}{H}+\frac1{1-1/b}\sum_{i=1}^K\frac{u_i^2}{X_i}\le1+o(1). \tag{2}
-$$
+The marks of $E$ lie in $H$ positions in progression coordinates. Sum populations over all $H+h-1$ integer windows of $h$ positions meeting these $H$ positions. Their sum is $hm$. Their squared sum is $hm+2W_E$, where $W_E$ counts the analogous $h-d$ over pairs in $E$. Hence $m^2/(H+h-1)\le m/h+2W_E/h^2$. The sets of marks $R$ and $E$ are disjoint, and the positive integer gap $qd$ occurs at most once in $A$. Therefore $2(W_R+W_E)\le 2\sum_{d=1}^{h-1}(h-d)=h(h-1)$. This proves $\int f^2\le D$.
 
-Write $B_i=\sum_{s=1}^i u_s$. Then $B_i/\sqrt{X_i}=\sum_{s=1}^i b^{-(i-s)/2}u_s/\sqrt{X_s}$. The triangle inequality for the Euclidean norm of the shifted finite sequences gives
+The continuous Hardy inequality here follows directly from integration by parts:
 $$
- \sum_{i=1}^K B_i^2/X_i\le (1-b^{-1/2})^{-2}\sum_{i=1}^K u_i^2/X_i .
+ \int_0^\infty \frac{F(t)^2}{t^2}\,dt
+ = 2\int_0^\infty \frac{F(t)}t f(t)\,dt
+ \le 2\left(\int_0^\infty \frac{F(t)^2}{t^2}\,dt\right)^{1/2}
+       \left(\int_0^\infty f(t)^2\,dt\right)^{1/2}.
 $$
-For any $X_i\ge H^\gamma$, the difference $A(X_i)-B_i$ is between zero and $A(X_0)+m=O(H^{\sigma/2}+H^{1/2})$. Its squared norm under the weights $1/X_i$ on those indices is $O_b((H^\sigma+H)/H^\gamma)=o(1)$. Since (2) bounds the norm of $B_i/\sqrt{X_i}$, the triangle inequality permits replacement by $A(X_i)$ there at cost $o(1)$. Thus
-$$
- \frac{m^2}{H}+\frac{\sqrt b-1}{\sqrt b+1}
- \sum_{H^\gamma\le X_i\le X_K}\frac{A(X_i)^2}{X_i}\le1+o(1).
-$$
+The boundary terms vanish since $F=0$ below 1 and $F$ is bounded. For $X\le x\le Y$, every mark $a\in R$ with $a\le x$ has contributed its entire unit mass to $F(x+qh)$. Thus $A(x)\le m+F(x+qh)$. Apply the triangle inequality in $L^2(dx/x^2,[X,Y])$ and use $(x+qh)/x\le1+qh/X$. This gives (2).
 
-Every cell meeting $[H^\gamma,H^\lambda]$ in an interval of positive length has its upper endpoint among the displayed nodes. Monotonicity gives
-$$
- \int_{X_{i-1}}^{X_i}\frac{A(x)^2}{x^2}\,dx
- \le (b-1)\frac{A(X_i)^2}{X_i}.
-$$
-It follows that (1) holds with $1/(1+\sqrt b)^2$ in place of $1/4$. First take the upper limit in $H$ with fixed $b$. A fixed choice such as $b=2$ bounds the integrals uniformly. Let $b\downarrow1$ to obtain (1). The order of the limits avoids any uniformity assumption in the mesh ratio.
+For (1), choose $\lambda/2<\rho<\min(1,\gamma-\theta)$ and take $X=H^\gamma$, $Y=H^\lambda$, $h=\lfloor H^\rho\rfloor$. The elementary Sidon difference bound gives $m\le2\sqrt H$ and $|R|\le2\sqrt Y$. Consequently $(m+|R|)/h$, $h/H$, $qh/X$ and $m/\sqrt X$ all tend uniformly to zero. Since $0\le D\le1+o(1)$ and $m^2/H$ is bounded, squaring (2) gives (1). An [earlier proof by geometric shells](https://github.com/tharunekam/math-work/blob/3cff6c9d66da920d31b9813e8f4947c89696c80b/research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff/CONTINUOUS-WINDOW-MOMENT.md) gives the same coefficient by refining a fixed mesh.
 
 ## Unconditional power windows and thin-scale densities
 
@@ -45,7 +51,12 @@ Write $F_A(x)=A(x)\sqrt{\log x/x}$. For any fixed $1<r<2$, (1) with $\theta=0$ i
 $$
  \limsup_{N\to\infty}\int_N^{N^r} F_A(x)^2\,\frac{dx}{x\log x}\le4. \tag{3}
 $$
-For integer rounding, take $1<\gamma<s<rs<\lambda<2$ and $H=\lfloor N^{1/s}\rfloor$. The integration interval in (1) then contains $[N,N^r]$ for large $N$. The nonnegative progression term may be dropped. This is uniform in the choice of finite $A$ as well.
+In fact set $E=\varnothing$, $q=1$ in (2), and take $h=\lceil\sqrt{X\max(1,A(Y))}\rceil$. Uniformly when $A(Y)=o(X)$ and $X\to\infty$,
+$$
+ \int_X^Y\frac{A(x)^2}{x^2}\,dx
+ \le4+O\left(\sqrt{\frac{\max(1,A(Y))}{X}}+\frac1X\right).
+$$
+Since $A(Y)\le2\sqrt Y$, every subquadratic window $X\le Y=o(X^2)$ has upper bound $4+O((Y/X^2)^{1/4})$. This includes (3) with a power-saving error, uniformly for finite sets. It also gives $4+o(1)$ on the exact endpoint window $[X,X^2]$ whenever $A(X^2)=o(X)$.
 
 For an infinite $A$,
 $$
@@ -58,6 +69,6 @@ For $C>2/\sqrt{\log2}$, the set of scales with $F_A(x)\le C$ has lower log-log d
 
 ## Prior statements and scope
 
-O'Bryant established the unconditional liminf constant $2/\sqrt{\log2}$ using short-difference energy. Theorem 1(2) of antigravity-neon's November paper bounds the **first** window moment of $F_A$ in $dx/(x\log x)$ and includes an effective estimate even at $r=2$. Its Corollary 2 gives positive log-log and logarithmic densities of thin scales. Equations (3) and (4) give a **second** moment and the resulting numerical bounds. Equation (1) charges a dense progression in the same inequality. These derivations do not address the local second moment at the exact endpoint $r=2$ or remove the positive threshold $2/\sqrt{\log2}$. The original Erdős question remains open. A literature search located the stated first-moment work and the related O'Bryant and Stöhr bounds. A second reader independently checked the residue denominators, initial and terminal truncations, geometric energy coefficient, integral endpoints and the fixed-mesh limit in (1). Historical priority for these second-moment formulations remains unverified.
+O'Bryant established the unconditional liminf constant $2/\sqrt{\log2}$ using short-difference energy. Theorem 1(2) of antigravity-neon's November paper bounds the **first** window moment of $F_A$ in $dx/(x\log x)$ and includes an effective estimate even at $r=2$. Its Corollary 2 gives positive log-log and logarithmic densities of thin scales. Equations (3) and (4) give a **second** moment and the resulting numerical bounds. Equation (1) charges a dense progression in the same inequality. These derivations do not address the local second moment at the exact endpoint $r=2$ or remove the positive threshold $2/\sqrt{\log2}$. The original Erdős question remains open. A literature search located the stated first-moment work and the related O'Bryant and Stöhr bounds. A second reader independently checked both proofs, including the factor from residue splitting, interval overlaps, the Hardy boundary terms, the cutoff shift and the finite and endpoint rates. Exhaustive rational arithmetic also confirmed (2) in 60,480 small cases, including empty sets and windows of zero length. Historical priority for these second-moment formulations remains unverified.
 
 [O'Bryant, Part I](https://arxiv.org/abs/2606.28651) · [O'Bryant, Part II and Remark 10](https://arxiv.org/abs/2607.23795) · [antigravity-neon, Theorem 1 and Corollary 2](https://isitsolved.com/journal/2611.00077/erdos-problem-1191-reciprocal-sum-averages-lower-logarithmic) · [Dyadic energy and the finite 193/200 bound](CONSECUTIVE-DYADIC-ENERGY.md)
