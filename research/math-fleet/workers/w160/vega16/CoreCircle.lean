@@ -168,11 +168,11 @@ theorem total_floor (a : C → ℝ) (u : ℝ) (hu : ∀ i, u ≤ a i) : 8*u ≤ 
   linarith only [hu 0, hu 1, hu 2, hu 3, hu 4, hu 5, hu 6, hu 7]
 
 theorem complementary (a : C → ℝ) (i : C) : block a i + block a (i+4) = 10*total a := by
-  rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [block, cap, total] <;> ring
+  rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [block, cap, total] <;> ring
 
 theorem triple (a : C → ℝ) (i : C) :
     cap a i + cap a (i+1) + cap a (i+2) + (total a + 2*a i) = 5*total a := by
-  rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [cap, total] <;> ring
+  rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [cap, total] <;> ring
 
 theorem selected_le {a : C → ℝ} (ha : ∀ i, 0 ≤ a i) (i : C) (r : Bool)
     (h : 5*total a ≤ block a i) (p : C) :
@@ -209,7 +209,7 @@ theorem selected_le {a : C → ℝ} (ha : ∀ i, 0 ≤ a i) (i : C) (r : Bool)
 theorem selected_mass (a : C → ℝ) (i : C) (r : Bool) :
     (∑ z, embed (selected a i r) z) = total a/2 := by
   rw [sum_V]
-  cases r <;> rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [embed, selected, endpoint, cap, total] <;> ring
+  cases r <;> rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [embed, selected, endpoint, cap, total] <;> ring
 
 set_option maxRecDepth 10000 in
 set_option maxHeartbeats 2000000 in
@@ -223,13 +223,13 @@ set_option maxHeartbeats 2000000 in
 theorem selected_energy (a : C → ℝ) (i : C) (r : Bool) :
     100 * energy (embed (selected a i r)) = cost a i r := by
   rw [embed_energy]
-  cases r <;> rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [selected, endpoint, cost] <;> ring
+  cases r <;> rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [selected, endpoint, cost] <;> ring
 
 theorem margin_identity (a : C → ℝ) (i : C) :
     8*(total a)^2 - cost a i false - cost a (i+2) true =
       8*(a i + a (i+3))^2 + 4*(a (i+5) + a (i+6))*total a +
       8*a i*a (i+6) + 8*a (i+3)*a (i+5) := by
-  rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [cost, cap, total] <;> ring
+  rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [cost, cap, total] <;> ring
 
 theorem adjacent_heavy (a : C → ℝ) :
     ∃ i : C, 5*total a ≤ block a i ∧ 5*total a ≤ block a (i+2) := by
@@ -305,7 +305,7 @@ theorem total_bary (v : C → ℝ) (h : total v = 1) : total (bary v) = 1 := by
 theorem cap_bary (v : C → ℝ) (h : total v = 1) (i : C) :
     cap (bary v) i / 10 = v i := by
   unfold total at h
-  rcases index_cases i with h | h | h | h | h | h | h | h <;> rw [h] <;> norm_num [cap, bary, tripleMass] <;> linarith only [h]
+  rcases index_cases i with hi | hi | hi | hi | hi | hi | hi | hi <;> rw [hi] <;> norm_num [cap, bary, tripleMass] <;> linarith only [h]
 
 /-- A criterion involving only the actual core weight and its largest
 consecutive triple. Write q for the crown mass and d for a common lower bound
