@@ -6,6 +6,7 @@ import {inflateSync} from 'node:zlib';
 import {allTemplateTables} from '../../../nonvector-plane-1/native-pair-census/pencil-41/verify-through-vector-spaces.mjs';
 import {geometry, selectedAxes, project} from './two-native-waves.mjs';
 import {verifyAdditionalNativeHosts,verifyTwoHostPencil} from './verify-row.mjs';
+import {reverseProject} from './reverse-native-waves.mjs';
 import {verifyPhysicalStatusPath} from './verify-physical-status-path.mjs';
 const [data,geometryPath,classPath,flagPath,recordPath]=process.argv.slice(2);
 if(!recordPath)throw Error('Usage: node verify-native-first.mjs SHORT_DOMAIN GEOMETRY45 PRIMARY_FIXED_CLASSES PRIMARY_FIXED_FLAGS RECORD');
@@ -27,9 +28,10 @@ if(JSON.stringify(focus)!==JSON.stringify(cert.focus))throw Error('pencil subset
 let state={K:new Uint32Array(classes.buffer,classes.byteOffset,g.N*g.F),flags};
 const extra=[[1322,0],[271,850],[1121,850],[1308,850]];
 const failure=cert.direct_contradiction;
+const makeWave=process.env.W102_REVERSE_OWNER_AUDIT==='1' ? reverseProject : project;
 if(cert.extra.length||cert.wave_hashes.length!==(failure?failure.wave-1:2)||failure&&![1,2].includes(failure.wave))throw Error('unapproved antecedents');
 for(const digest of cert.wave_hashes){
- state=project(g,{...state,hosts,extra,only:new Set(focus)});
+ state=makeWave(g,{...state,hosts,extra,only:new Set(focus)});
  if(state.failure||sha(state.flags)!==digest)throw Error('failed to reproduce actual conditional ledger');
 }
 if(failure){
