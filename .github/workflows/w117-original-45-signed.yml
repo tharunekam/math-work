@@ -1,0 +1,89 @@
+name: W117 ordinary Lean check of 45 previously open signed W02 guards
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-original-45-signed.yml']
+permissions:
+  contents: read
+jobs:
+  signed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0580b8003c356d054262c3aa84efc7b980c7812b
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Authenticate the original W02 proof checker and verify all 45 exact original-model exclusions
+        run: |
+          set -euo pipefail
+          P=evidence/research/math-fleet/workers/w117/ap-only-eight
+          C="$P/spectrum/reductions/lean"
+          H=evidence/research/math-fleet/workers/w117/chunk-verification/verified/linked-eight/original
+          echo "913a0ecd8d292d90211b4edde9b944cf37199d99768d7003e2bafa4e2ab77d90  $C/small-sources.zip" | sha256sum -c -
+          echo "c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755  $H/eight.zip" | sha256sum -c -
+          echo "782a1589756b39f84fa651c63e19d1b29a3ac86974e59ffec22c59eae4ceab1d  $H/signed.zip" | sha256sum -c -
+          cp "$P/compile_module.py" "$C/SignedOriginal.lean" "$C/SignedReplay.lean" formal/
+          unzip -oq "$C/small-sources.zip" -d formal
+          python3 - "$H" <<'PY'
+          import io,pathlib,sys,tarfile,zipfile,hashlib,json
+          f=pathlib.Path('formal');path=pathlib.Path(sys.argv[1])
+          with zipfile.ZipFile(path/'eight.zip') as z:
+              for name in ['KernelBridge.olean','OriginalBridge.olean']:
+                  (f/name).write_bytes(z.read('formal/'+name))
+              b=z.read('evidence/link-evidence/linked-cut-objects.tar.xz')
+              with tarfile.open(fileobj=io.BytesIO(b),mode='r:xz') as arc:
+                  (f/'PureCut.olean').write_bytes(arc.extractfile('PureCut.olean').read())
+          with zipfile.ZipFile(path/'signed.zip') as z:
+              (f/'SignedOfCut.olean').write_bytes(z.read('SignedOfCut.olean'))
+          h=lambda p:hashlib.sha256((f/p).read_bytes()).hexdigest()
+          expect={'KernelBridge.olean':'1818330f7b47f09acad552fdeab9356fe8306fb8b86b42e1fae7add6e8f5555a','OriginalBridge.olean':'af612603f4c2669cd0d867b6cb03b1dd1f90bbe8eec3399d0ff87cea3b2a3ab2','PureCut.olean':'d97b12e32ef29dda4b7d7710139cefb83e500cd0fa860ea63c8bbab6bf02124e','SignedOfCut.olean':'f43a359ca92cb6e76404ee77b827cd2d6a8112c26dabd5e2eaea2449e2cbaecb'}
+          m=json.loads((f/'small-manifest.json').read_bytes());assert len(m['selections'])==45 and all(h(n)==v for n,v in (expect|m['sha256']).items())
+          PY
+          export GITHUB_SHA="$(git -C evidence rev-parse HEAD)"
+          cd formal
+          mapfile -t mods < <(jq -r '.modules[]' small-manifest.json)
+          lake env python3 compile_module.py SignedReplay SignedOriginal "${mods[@]}"
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('.')
+          m=json.loads((p/'small-manifest.json').read_bytes())
+          s='\n'.join(pathlib.Path(q+'.log').read_text() for q in m['modules'])
+          for v in m['selections']:
+              assert ("'W117Guard"+str(v["id"])+".original' depends on axioms:") in s
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-45-original-guard-checks
+          path: |
+            formal/W117Small*
+            formal/SignedOriginal.*
+            formal/SignedReplay.*
+            formal/small-manifest.json
+            derived/lean-version.txt
