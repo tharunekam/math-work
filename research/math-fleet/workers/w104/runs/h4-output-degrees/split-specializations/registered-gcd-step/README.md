@@ -1,0 +1,9 @@
+# A proposed next reduction of the H4 polynomial-degree obstruction
+
+The held step H4.R1.H2 concerns all nonstandard unit exponents. The classification of cyclic intervals settles an unbounded subfamily and leaves exponents with at least two separated runs in both an exponent and its reciprocal. The proposed first child uses the exact four-fibre threshold over the binary polynomial ring. Its conclusion identifies the unique possible orbit as the ordinary inverse. The other child asks for a monic irreducible h witnessing gcd degree at least six times its own positive degree for the multi-run candidates once the four-fibre threshold is crossed.
+
+In degree 12 the new first child applies to the admitted last run 2047, whose maximum fibre size is four. The ordinary run 31 has 16 inputs at output one. The residual case 11 and its reciprocal have multiple separated runs and lie outside the Bracken–Leander, reciprocal Bracken–Leander and ordinary inverse orbits. For exponent 11 the output one has ten inputs. Hence the polynomial X+1 witnesses a gcd of degree ten. The complete field enumeration and all the individual inputs at that output are recorded in `scope.json`.
+
+The research diagnostic uses the exact stage identifiers in `scope.json`. Eligibility for submitting the proposed reduction requires both canonical ancestor files and an available reduction slot on the H2 residual. The proposed child additionally requires its own reduction on canonical main. Existing signed or pending attempts and existing solutions must be rechecked against their exact destination before release.
+
+The kernel replay for the underlying registered theorem is at `../native-registered-runs/`. The target-specific standalone includes the determinant, Frobenius/cyclic classification, W23 canonical prerequisites and W104 polynomial-gcd bridge. New checker receipts can be attached once the exact upstream run produces them.
