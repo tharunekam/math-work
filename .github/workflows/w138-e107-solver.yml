@@ -1,0 +1,49 @@
+name: W138 finite Erdős 107 certificates
+on:
+  push:
+    branches: [verification/w138-e107-solver-20261205]
+    paths:
+      - '.github/workflows/w138-e107-solver.yml'
+      - 'verification/w138-e107-solver/solve.py'
+permissions:
+  contents: write
+jobs:
+  certificate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            verification/w138-e107-solver
+            research/math-fleet/workers/w93
+      - name: Build CaDiCaL release 2.1.2
+        run: |
+          git clone --quiet --depth=1 --branch rel-2.1.2 https://github.com/arminbiere/cadical.git "$RUNNER_TEMP/cadical"
+          cd "$RUNNER_TEMP/cadical"
+          ./configure
+          make -j3
+          build/cadical --version
+      - name: Search seed variants and replay their final contradiction
+        run: python3 verification/w138-e107-solver/solve.py --cadical "$RUNNER_TEMP/cadical/build/cadical"
+      - name: Archive all independent trials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w138-checked-boolean-certificates
+          path: verification/w138-e107-solver/results
+          if-no-files-found: warn
+      - name: Save finite certificate and digest on the solver branch
+        if: always()
+        run: |
+          cd verification/w138-e107-solver/results
+          test -s SAT_RECEIPT.json
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add SAT_RECEIPT.json
+          if test -f best.lrat.gz; then git add best.lrat.gz; fi
+          for item in model-*.json; do if test -f "$item"; then git add "$item"; fi; done
+          git diff --cached --quiet && exit 0
+          git commit -m 'Erdős 107 H1: archive independently replayed solver outcomes; Lean statement pending'
+          git pull --rebase origin verification/w138-e107-solver-20261205
+          git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
