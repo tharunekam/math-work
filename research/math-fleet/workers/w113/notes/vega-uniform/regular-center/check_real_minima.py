@@ -201,41 +201,8 @@ def main():
     reused=optional_box(it,plan)
     imports={i for m in plan['modules'] for i in m['imports']}
     for name in plan['restored']:
-        imports.update(re.findall(r'^import\s+([\w.]+)\s*
-    accepted,errors={},{}
-    ordered=sorted(plan['modules'],key=lambda m:m['group']!='cyclic')
-    for m in ordered:
-        name=m['name']
-        missing=[i for i in m['imports'] if i in errors]
-        if missing:
-            errors[name]={'missing_predecessors':missing}
-        elif name in reused:
-            accepted[name]={'reused_original':reused[name]}
-            shutil.copyfile(FORMAL/(name+'.olean'),OUT/(name+'.olean'))
-        else:
-            shutil.copyfile(SOURCE/m['source'],FORMAL/(name+'.lean'))
-            try:
-                accepted[name]=native.compile_module(env,name,m['theorems'])
-                shutil.copyfile(FORMAL/(name+'.olean'),OUT/(name+'.olean'))
-            except (AssertionError,OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
-                errors[name]={'diagnostic':repr(exc)}
-                print(name,errors[name],flush=True)
-        record('module-status.json',{'accepted':accepted,'errors':errors})
-        for group,target in plan['targets'].items():
-            if target not in m['theorems']:continue
-            passed=name in accepted and target in accepted[name]['axioms']
-            record(group+'-verdict.json',{'verified':passed,'theorem':target,'target_module':name,
-                'group':group,'trigger_commit':os.environ['GITHUB_SHA'],'recipe_commit':marker['recipe_commit'],
-                'cut_artifact':marker['artifact_id'],'cut_archive_sha256':marker['artifact_sha256'],
-                'formal':checks['formal'],'mathlib':checks['mathlib'],'registered_bridge_olean':checks['registered_bridge_object_sha256'],
-                'supplemented_mathlib':supplements,'modules':{m['name']:accepted[m['name']] for m in ordered
-                    if m['group']==group and m['name'] in accepted},'errors':{m['name']:errors[m['name']] for m in ordered
-                    if m['group']==group and m['name'] in errors}})
-    assert all(read(OUT/(group+'-verdict.json'))['verified'] for group in plan['targets']),errors
-
-if __name__=='__main__':
-    main()
-,(FORMAL/(name+'.lean')).read_text(),re.M))
+        code=(FORMAL/(name+'.lean')).read_text()
+        imports.update(re.findall(r'^import\s+([\w.]+)\s*$',code,re.M))
     supplements=cache.complete_mathlib(env,imports)
     accepted,errors={},{}
     ordered=sorted(plan['modules'],key=lambda m:m['group']!='cyclic')
