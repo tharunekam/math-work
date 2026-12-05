@@ -1,4 +1,4 @@
-"""Partition all h<=31 below the uniform geometric threshold, at m>=6."""
+"""Partition all odd offsets below the uniform geometric threshold, at m>=6."""
 from math import gcd
 from pathlib import Path
 import sys,runpy
@@ -11,7 +11,7 @@ def low(m):
         try:v['check_mod'](m,a);return a
         except AssertionError:pass
     raise ValueError(m)
-def cases(upper=31):
+def cases(upper=255):
     for h in range(1,upper+1,2):
         m=6
         while (1<<m)<h**8:
@@ -25,5 +25,5 @@ def cases(upper=31):
             yield m,h,tag
             m+=1
 if __name__=='__main__':
-    for m,h,tag in cases(int(sys.argv[1]) if len(sys.argv)>1 else 31):
+    for m,h,tag in cases(int(sys.argv[1]) if len(sys.argv)>1 else 255):
         if tag=='search':print(m,h,low(m))

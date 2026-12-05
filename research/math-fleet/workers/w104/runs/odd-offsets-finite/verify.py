@@ -78,7 +78,7 @@ def verify(upper):
         if tag not in ('nonunit','subfield Frobenius','antipodal cubic','q+11','search'):named.append(dict(m=m,h=h,d=(1<<m)+h,family=tag))
         if tag=='antipodal cubic':
             j=(h-1).bit_length()-1
-            assert h==1+2**j and 0<j<m and 2*j!=m
+            assert h==1+2**j and j%m!=0 and 2*(j%m)!=m
         if tag=='q+11':assert h==11 and m%2==1 and m>=5
     return dict(maximum_odd_offset=upper,minimum_half_degree=6,finite_cases=len(registry),class_counts=dict(Counter(registry.values())),six_input_witnesses=len(got),checked_input_values=6*len(got),named=named)
 if __name__=='__main__':
