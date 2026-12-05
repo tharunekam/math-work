@@ -59,7 +59,9 @@ private theorem path_opposites {s t i j : PhysicalFace m} (hne : i ≠ j)
     · exact (hne (by rw [h])).elim
     · exact (hw h).elim
   subst w
-  have huv : u ≠ v := fun eq => hv (eq ▸ Finset.mem_insert_self u s)
+  have huv : u ≠ v := by
+    rintro rfl
+    exact hv (Finset.mem_insert_self u s)
   have hu' : u ∉ insert v s := by simp [hu, huv]
   have hlast : simplexEntry (insert v s) (insert v (insert u s)) =
       sgn (insert u (insert v s)) u := by
@@ -87,7 +89,7 @@ private theorem twoTerm_of_unique_signs {α : Type*} (f : α → ℤ)
         · rintro rfl
           exact hh
         · intro hi
-          exact uniq _ _ (hh ▸ hv) (hh.trans hi.symm)
+          exact uniq _ _ (fun hz => hv (hh.symm.trans hz)) (hh.trans hi.symm)
       simp [mark, h, eqv]
     · have hn : f i ≠ v := fun hi => h ⟨i, hi⟩
       simp [mark, h, hn]
