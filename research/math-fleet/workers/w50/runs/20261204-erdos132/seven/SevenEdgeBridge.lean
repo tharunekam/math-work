@@ -155,7 +155,7 @@ theorem four_anchors_of_small_rare_graph (A : Finset Plane) (p : Fin 7 → Plane
       (hrare 3 4 (by decide) (by decide))
       (P ∘ other) (Pi.comp oi)
     · intro i z hz
-      simp only [List.mem_cons,List.mem_singleton] at hz
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hz
       rcases hz with rfl|rfl|rfl <;> fin_cases i <;>
         first | exact hcommon _ _ (by decide) (by decide)
     · exact (hrare 0 6 (by decide) (by decide)).trans

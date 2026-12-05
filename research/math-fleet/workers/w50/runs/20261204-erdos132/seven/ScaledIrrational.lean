@@ -30,15 +30,27 @@ theorem fourAdj_distance_labels (q : Fin 4 → Plane) (x : ℝ)
   · exact h 0 1 (by decide)
   · exact h 0 2 (by decide)
   · exact h 0 3 (by decide)
-  · simpa only [sqDist, dist_comm (q 1) (q 0)] using h 0 1 (by decide)
+  · change sqDist (q 1) (q 0) = weight (lab 0 1) x
+    rw [show sqDist (q 1) (q 0) = sqDist (q 0) (q 1) from by unfold sqDist; rw [dist_comm]]
+    exact h 0 1 (by decide)
   · exact h 1 2 (by decide)
   · exact h 1 3 (by decide)
-  · simpa only [sqDist, dist_comm (q 2) (q 0)] using h 0 2 (by decide)
-  · simpa only [sqDist, dist_comm (q 2) (q 1)] using h 1 2 (by decide)
+  · change sqDist (q 2) (q 0) = weight (lab 0 2) x
+    rw [show sqDist (q 2) (q 0) = sqDist (q 0) (q 2) from by unfold sqDist; rw [dist_comm]]
+    exact h 0 2 (by decide)
+  · change sqDist (q 2) (q 1) = weight (lab 1 2) x
+    rw [show sqDist (q 2) (q 1) = sqDist (q 1) (q 2) from by unfold sqDist; rw [dist_comm]]
+    exact h 1 2 (by decide)
   · exact h 2 3 (by decide)
-  · simpa only [sqDist, dist_comm (q 3) (q 0)] using h 0 3 (by decide)
-  · simpa only [sqDist, dist_comm (q 3) (q 1)] using h 1 3 (by decide)
-  · simpa only [sqDist, dist_comm (q 3) (q 2)] using h 2 3 (by decide)
+  · change sqDist (q 3) (q 0) = weight (lab 0 3) x
+    rw [show sqDist (q 3) (q 0) = sqDist (q 0) (q 3) from by unfold sqDist; rw [dist_comm]]
+    exact h 0 3 (by decide)
+  · change sqDist (q 3) (q 1) = weight (lab 1 3) x
+    rw [show sqDist (q 3) (q 1) = sqDist (q 1) (q 3) from by unfold sqDist; rw [dist_comm]]
+    exact h 1 3 (by decide)
+  · change sqDist (q 3) (q 2) = weight (lab 2 3) x
+    rw [show sqDist (q 3) (q 2) = sqDist (q 2) (q 3) from by unfold sqDist; rw [dist_comm]]
+    exact h 2 3 (by decide)
 
 /-- A canonical mask carries the corresponding six normalized lengths. -/
 theorem renumber_distance_labels (q : Fin 4 → Plane) (x : ℝ)
@@ -74,10 +86,12 @@ theorem irrational_ratio_seven_impossible (q : Fin 4 → Plane) (p : Fin 3 → P
   have labels (i j : Fin 4) (ne : i≠j) :
       sqDist (Q i) (Q j)=weight (lab i j) x := by
     rcases anchor i j ne with h | h
-    · simpa [lab,h,weight] using normal h
+    · change sqDist (normalizePlane a (q i)) (normalizePlane a (q j)) = _
+      simpa [lab,h,weight] using normal h
     · have hn : sqDist (q i) (q j)≠a := by
         rw [h]
         nlinarith
+      change sqDist (normalizePlane a (q i)) (normalizePlane a (q j)) = _
       simpa [lab,hn,weight] using norm h
   let raw := fourAdj (lab 0 1) (lab 0 2) (lab 0 3) (lab 1 2) (lab 1 3) (lab 2 3)
   let σ := quadraticRenumber (lab 0 1) (lab 0 2) (lab 0 3) (lab 1 2) (lab 1 3) (lab 2 3)

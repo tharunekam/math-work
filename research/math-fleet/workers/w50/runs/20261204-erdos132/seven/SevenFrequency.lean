@@ -18,12 +18,12 @@ theorem seven_not_two_lengths (A : Finset Plane) (hn : A.card=7)
   let S := A.erase z
   have hs : S.card=6 := by rw [show S=A.erase z by rfl,card_erase_of_mem hz,hn]
   obtain ⟨u,hu,v,hv,huv⟩ := one_lt_card.mp (by omega : 1<S.card)
-  apply Erdos132.SixGeometry.no_six_almost_two ?_ hs hu hv huv ha hb hab
-  · intro T c d ht hc hd _ hT x hx
+  have reg : Erdos132.SixGeometry.RegularFive := by
+    intro T c d ht hc hd _ hT x hx
     exact Erdos132.CycleOnSet.classifier_to_finset Erdos132.FiveColors.no_five_pattern
       Erdos132.FiveColors.cycle_of_five_light T c d ht hc hd hT x hx
-  · intro x hx y hy hxy _ _
-    exact htwo x (mem_of_mem_erase hx) y (mem_of_mem_erase hy) hxy
+  exact Erdos132.SixGeometry.no_six_almost_two reg hs hu hv huv ha hb hab
+    (fun x hx y hy hxy _ _ => htwo x (mem_of_mem_erase hx) y (mem_of_mem_erase hy) hxy)
 
 /-- A seven-site counterexample has exactly three positive distances.
 The unique rare length is the diameter, with at most five unordered pairs;
