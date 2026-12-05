@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 DECLARATIONS = {
-    "NamedSearch": ["abbrev EdgeList","def required"],
+    "NamedSearch": ["abbrev EdgeList","def name","def required"],
     "RowCertificate": ["def edgeBit","def closed","inductive Outcome","structure SearchRow",
                        "def checkedCopy","def actionValid","def SearchRow.action"],
     "Shortcuts": ["def followsTo","def shortcutOK"],
@@ -35,7 +35,7 @@ def declarations(source):
 
 def extract(inputs, output):
     output.mkdir(parents=True,exist_ok=True)
-    items = ["import Std", "", 'local notation "ℕ" => Nat', "", "namespace W402", ""]
+    items = ["import Mathlib.Data.List.Chain", "import Mathlib.Data.List.Rotate", "", 'local notation "ℕ" => Nat', "", "namespace W402", ""]
     for name, keys in DECLARATIONS.items():
         ds = list(declarations((inputs/(name+".lean")).read_text()))
         for key in keys:

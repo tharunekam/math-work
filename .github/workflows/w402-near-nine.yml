@@ -20,6 +20,13 @@ jobs:
             research/math-fleet/workers/w402
             research/lefttosolve/oeis-a271648/checker/elan-init.sh
           sparse-checkout-cone-mode: false
+      - name: Obtain the exact upstream Mathlib definitions of list chains and rotations
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
       - name: Rebuild the numerical checker from the worker's exact Lean definitions
         run: |
           set -euo pipefail
@@ -37,8 +44,11 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           cd replay
-          export LEAN_PATH="$PWD"
           mkdir -p receipts
+          git -C ../mathlib rev-parse HEAD > receipts/mathlib-commit
+          (cd ../mathlib && lake exe cache get Mathlib.Data.List.Chain Mathlib.Data.List.Rotate) > receipts/cache.log 2>&1 || { tail -c 5000 receipts/cache.log; exit 1; }
+          mathlib_path=$(cd ../mathlib && lake env printenv LEAN_PATH)
+          export LEAN_PATH="$PWD:$mathlib_path"
           git rev-parse HEAD | tee receipts/worker-head
           lean --version | tee receipts/lean-version
           while read -r module; do
