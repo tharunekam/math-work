@@ -114,4 +114,77 @@ private theorem detects_core {m : ℕ} (F P s : Face m)
     exact ns ((Finset.subset_insert i F).trans (eq ▸ Finset.erase_subset x s))
   simp [cutCochain,no]
 
+
+/-- There is no nonempty stopping family of missing p-ridges with a common
+(p-2)-face, even if it spans every vertex and has arbitrarily many members.
+The complement of its link graph is a union of cliques, yielding an excluded cut. -/
+theorem no_rank_two_core {m p : ℕ} {X C : Family m} {F : Face m}
+    (hp : 2 ≤ p) (ac : Acyclic X) (lower : ∀ s : Face m, s.card=p-1 → s∈X)
+    (sub : C ⊆ missing X p) (stop : Stopping C) (ne : C.Nonempty)
+    (df : F.card+2=p) (common : ∀ s∈C, F⊆s) : False := by
+  classical
+  have degrees (s : Face m) (hs : s∈C) : s.card=p := (Finset.mem_filter.mp (sub hs)).2.1
+  have edgeSize (u v : Fin m) (uf : u∉F) (vf : v∉F) (uv : u≠v) :
+      (insert u (insert v F)).card=p := by
+    rw [Finset.card_insert_of_notMem (by simp [uf,uv]),Finset.card_insert_of_notMem vf]
+    omega
+  obtain ⟨e,he⟩ := ne
+  obtain ⟨a,b,ab,af,bf,shape⟩ := two_vertices df (degrees e he) (common e he)
+  have marked : insert a (insert b F)∈C := shape ▸ he
+  let P := Finset.univ.filter (fun i : Fin m => insert a (insert i F)∉C)
+  have ap : a∈P := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_univ _,?_⟩
+    intro h
+    have ds := degrees _ h
+    simp only [Finset.insert_idem,Finset.card_insert_of_notMem af] at ds
+    omega
+  have bp : b∉P := fun h => (Finset.mem_filter.mp h).2 marked
+  have detects : (∑v∈e,cutCochain F P (e.erase v))≠0 := by
+    rw [shape,cut_edge F P af bf ab]
+    simp [ap,bp]
+  have cross (i j : Fin m) (ifree : i∉F) (jfree : j∉F) (ip : i∈P) (jp : j∉P) :
+      insert i (insert j F)∈C := by
+    have ij : i≠j := fun eq => jp (eq ▸ ip)
+    have aj : insert a (insert j F)∈C := by
+      by_contra out
+      exact jp (Finset.mem_filter.mpr ⟨Finset.mem_univ _,out⟩)
+    by_cases ia : i=a
+    · simpa only [ia] using aj
+    have free : i∉insert a (insert j F) := by simp [ia,ij,ifree]
+    obtain ⟨q,hq,iq,qs⟩ := stop _ aj i free
+    have fq := common q hq
+    by_cases jq : j∈q
+    · have eq := Finset.eq_of_subset_of_card_le
+          (Finset.insert_subset iq (Finset.insert_subset jq fq))
+          (by rw [edgeSize i j ifree jfree ij,degrees q hq])
+      exact eq ▸ hq
+    · have includeQ : q⊆insert a (insert i F) := by
+        intro v hv
+        rcases Finset.mem_insert.mp (qs hv) with vi | rest
+        · exact Finset.mem_insert_of_mem (Finset.mem_insert.mpr (Or.inl vi))
+        rcases Finset.mem_insert.mp rest with va | rest
+        · exact Finset.mem_insert.mpr (Or.inl va)
+        rcases Finset.mem_insert.mp rest with vj | fin
+        · exact False.elim (jq (vj ▸ hv))
+        · exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem fin)
+      have eq := Finset.eq_of_subset_of_card_le includeQ
+        (by rw [edgeSize a i af ifree ia.symm,degrees q hq])
+      exact False.elim ((Finset.mem_filter.mp ip).2 (eq ▸ hq))
+  obtain ⟨s,old,ds,hit⟩ := detect_old_ridge hp ac lower (cutCochain F P) (degrees e he) detects
+  obtain ⟨u,v,uv,uf,vf,form⟩ := two_vertices df ds (detects_core F P s hit)
+  rw [form,cut_edge F P uf vf uv] at hit
+  have equalOnes : (1 : ZMod 2)+1=0 := by decide
+  have markedOld : s∈C := by
+    rw [form]
+    by_cases up : u∈P
+    · by_cases vp : v∈P
+      · simp [up,vp,equalOnes] at hit
+      · exact cross u v uf vf up vp
+    · by_cases vp : v∈P
+      · rw [Finset.insert_comm]
+        exact cross v u vf uf vp up
+      · simp [up,vp] at hit
+  exact (Finset.mem_filter.mp (sub markedOld)).2.2 old
+
 end W112.GraphCore
