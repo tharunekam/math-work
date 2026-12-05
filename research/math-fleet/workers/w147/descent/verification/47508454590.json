@@ -1,0 +1,29 @@
+{
+  "result": "failed",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47508454590",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47508454590/job/145637997857",
+  "worker_commit": "89e94a43f839ac5202b548b4e70bf84a0577d9bb",
+  "original_factor_blob": "ad4f41f19a7f4ec6d1e906747f18d112c3e2d014",
+  "artifact": {
+    "id": 15930257342,
+    "sha256": "e4df62938c44f561817259c42c386e7a2b7b01251448f529b03470df879ec0b1"
+  },
+  "errors": [
+    {
+      "file": "BSDResearch/RegisteredShaFactor.lean",
+      "line": 26,
+      "column": 10,
+      "message": "The choose tactic cleared the surjectivity hypothesis named onto."
+    },
+    {
+      "file": "BSDResearch/RegisteredShaFactor.lean",
+      "line": 35,
+      "column": 2,
+      "message": "Simplification did not establish the needed dependent equality for the chosen lift."
+    }
+  ],
+  "previously_verified": "47505143540",
+  "corrective_commit": "53c90390fbebbaa4e7d8ed5683f9018752c92a28",
+  "corrected_factor_blob": "256ad40e5f7e68d9b4a10ba610f6e9110a40ce54",
+  "correction": "Use Function.surjInv with an explicit type, type the restriction homomorphism identically in the statement and proof, and rewrite the specific group equality before using symmetry."
+}
