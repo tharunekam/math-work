@@ -6,7 +6,12 @@ out=$2
 metrics() {
   local phase=$1 name
   {
-    for name in memory.events memory.events.local memory.peak memory.max pids.events; do
+    grep -E '^(MemTotal|MemAvailable|SwapTotal|SwapFree):' /proc/meminfo || true
+    grep -E '^oom_kill ' /proc/vmstat || true
+    cat /proc/self/cgroup || true
+    for name in memory.events memory.events.local memory.peak memory.max memory.swap.max pids.events \
+        memory/memory.max_usage_in_bytes memory/memory.limit_in_bytes \
+        memory/memory.usage_in_bytes memory/memory.failcnt memory/memory.oom_control; do
       if [[ -r /sys/fs/cgroup/$name ]]; then
         printf '[%s]\n' "$name"
         cat "/sys/fs/cgroup/$name"
