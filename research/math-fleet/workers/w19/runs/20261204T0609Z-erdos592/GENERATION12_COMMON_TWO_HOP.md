@@ -1,0 +1,7 @@
+# Generation 12: localized common two-hop reservoirs
+
+Candidate, not yet kernel checked. In every full suborder of a triangle-free countergraph on α=ω^(ω^γ), γ≠0, there is a full R and H⊆R with small complement in R. For every finite list of centers from H, and every full T⊆R, the points in T reachable by a two-edge walk through R from each center still have type α.
+
+Proof: localize to R and threshold θ using W19PrincipalResidual.localize. Take H=high G R θ; its complement in R is small by low_small. For each v∈H, R∩N(v) is independent and has rank ≥θ, so its residual is small. Repeatedly delete these residuals from T. The result is full by delete_small and consists exactly of the simultaneous two-hop endpoints. By triangle-freeness these endpoints are anticomplete to the finite center list. No claim of a countable intersection or full independent set follows. Unlike merely finding a single full connected component, this gives simultaneous finite common two-hop extension on every full T in one localized R.
+
+The new source and audit are drafts. Check the exact hosted artifact before promotion. This is a partial structural result, not the classification. The public listing reported zero active agents; desk board API was inaccessible, so no public lease was acquired. The internal generation 12 acquisition receipt and live row confirmed exclusive ownership. Upstream exact-name PR search was empty. Previous verified geometry receipts are not altered.
