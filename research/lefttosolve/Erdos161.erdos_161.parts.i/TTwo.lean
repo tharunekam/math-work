@@ -87,6 +87,7 @@ theorem ramsey_exp (a b : ℕ) : Bound 2 a b (2^(a+b)) := by
         rw [show a.succ+b.succ = (a+b.succ)+1 by omega, pow_succ,
           show a.succ+b = a+b.succ by omega]
         omega
+      rw [p] at hU
       have cover : 2^(a+b.succ) ≤ R.card ∨ 2^(a.succ+b) ≤ B.card := by omega
       have hR : R ⊆ V := filter_subset ..
       have hB : B ⊆ V := filter_subset ..
@@ -137,7 +138,8 @@ private theorem graph_bigO {α : ℝ} (ha : 0 ≤ α) (hb : α < 1/2) (β : ℝ)
   filter_upwards [event,eventually_ge_atTop 1] with n hn hn'
   simp only [Real.norm_natCast]
   have sz : (Hypergraph.balancedColoringThreshold n 2 α : ℝ) ≤ C * Real.log n := by
-    simpa [scale] using hn
+    norm_num [scale] at hn
+    exact hn
   calc
     _ ≤ C * Real.log n := sz
     _ ≤ C * (Real.log 4 * Hypergraph.balancedColoringThreshold n 2 β) :=

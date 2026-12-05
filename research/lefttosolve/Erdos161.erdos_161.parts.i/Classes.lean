@@ -21,7 +21,7 @@ theorem classify {t : ℕ} (ht : 3 ≤ t) {α β : ℝ}
     OMA.solution t ht x (1/4) hx hy (by norm_num) (by norm_num)
   by_cases a : α = 0 <;> by_cases b : β = 0
   · subst α; subst β
-    exact ⟨fun _ => Or.inl Iff.rfl, fun _ => Asymptotics.IsTheta.refl _ _⟩
+    exact ⟨fun _ => Or.inl Iff.rfl, fun _ => ⟨isBigO_refl _ _, isBigO_refl _ _⟩⟩
   · subst α
     have h := pos (lt_of_le_of_ne hb.1 (Ne.symm b)) hb.2
     exact ⟨fun e => Or.inr (e.trans h), fun e => e.elim
