@@ -21,3 +21,23 @@ Let (Aₙ) be finite weak sets, each with at most r chosen directions of at leas
 After deletion at least ⌈kₙ/2⌉ entries remain. Its i-th entry occurs at original rank at most 2i, hence is ≤8MD i³+4^(r−1) for fixed M. These B₃ rows have a common cubic deadline at every rank. Finite branching and subsequence diagonalization give an infinite ordinary B₃ row with that deadline. A single large final-count estimate without all the intermediate deadlines would not support this compactness passage.
 
 Conversely any ordinary positive-lower-growth B₃ set gives the established one-color example {4b,4b+1}. Thus even the varying finite-palette condition under these uniform deadlines is equivalent to existence of a counterexample to Erdős 41. The earlier 11/16 support-ratio condition is a sufficient way to find one fixed persistent direction; the present statement allows several colors and imposes its density hypothesis on their union.
+
+## Sharpness of the 11/16 threshold for detecting one fixed direction
+
+Start with any infinite ordinary B₃ set B and any coloring of its base points by finitely many colors j. Choose distinct positive odd shifts hⱼ and an integer M>3 max hⱼ. Make the two-sheet weak set
+
+    A={M b, M b+h_(color(b)) : b∈B}.
+
+A triple equality identifies the three underlying bases as a multiset by division by M and B₃. A comparison involving six different vertices must therefore have three distinct bases on each side, with opposite sheet choices over each corresponding base. Equal sheet sums are impossible: together the two sheet sums add to a sum of three odd numbers. Thus A is weak. Its pairs occur consecutively in the ordinary ordering. For an old gap between different fibers, writing it as M(b'−b) plus a correction of absolute value at most max hⱼ determines b'−b uniquely. A Sidon base has at most one ordered pair realizing this positive difference, so at most four actual inter-fiber edges give that gap. Every rich shift is a designated color shift.
+
+On a prefix of m complete fibers with color counts mⱼ, its restricted triple-sum support is exactly
+
+    8 binom(m,3) − 2 Σⱼ binom(mⱼ,2)(m−mⱼ) − 4 Σⱼ binom(mⱼ,3) + 2m(m−1).
+
+A triple of distinct bases has eight sheet sums if all three colors are different, six with exactly two equal colors, and four if all are equal. For three distinct positive odd shifts the subset sums are different: the only nontrivial three-way alternative would equate one shift with the sum of two, ruled out by parity. With exactly two equal shifts the only additional potential merging would be equality of the third shift and twice the repeated one, again impossible. A doubled base i with another base j must use both i sheets and has two choices at j. Different base multisets give different encoded values. One partial fiber changes all counts by O(m²).
+
+Take two shifts, for example 1 and 3 with M=10, and color alternately in rank blocks whose successive lengths tend to infinity relative to the number of all preceding ranks. Write p for the first color's proportion. The support ratio satisfies
+
+    R=1/2+(3/4)p(1−p)+O(1/m).
+
+At the ends of successive blocks p alternates between values tending to zero and one, and it passes arbitrarily close to 1/2 at every transition. Hence limsup R=11/16 and liminf R=1/2, while both rich directions have zero lower relative endpoint frequencies. This example is unconditional by taking a sparse B₃ base such as powers of four. If a cubically dense B₃ base exists, the same bounded-modulus construction retains positive lower cubic growth. Since every B₃ base also has the uniform upper estimate B(N)=O(N^(1/3)) by elementary triple counting, each individual shift has zero lower cubic growth along its vanishing-frequency subsequence. At the endpoint 11/16 the union of the two low-endpoint sets still has positive lower cubic growth. This shows why strict inequality is necessary for the earlier one-direction detection statement.
