@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T06:56:45Z",
+  "updated_at": "2026-12-05T07:11:05Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2128,10 +2128,110 @@
         ],
         "run": 47490775169,
         "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47490775169.json"
+      },
+      "arithmetic_uniform_sqrt_bound": {
+        "source_commit": "30a85d941c92658bc62dc6740968e3e8013a5ab0",
+        "source_sha256": "743f4fc5624517914dd328cb2ac329ca457ab8810a9c984a9c2ce38058094071",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "97e1f0cfb2c8716708bf52ed0740c41801cb4bb780b0408b62ef1d7a0a0369e6",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.PointBounds.monic_model_sqrt_bound_of_specialization",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.PointBounds.number_field_monic_model_sqrt_bound",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.PointBounds.localized_number_field_monic_sqrt_bound",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47491705773,
+        "run_url": "https://github.com/tharunekam/math-work/actions/runs/47491705773",
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47491705773.json"
+      },
+      "fraction_field_of_integral_parameters": {
+        "source_commit": "2b3a3542d45a56263b2ee35fddc7e6a4e64ab82b",
+        "source_sha256": "10d62c407973699b5ba2fe031d39f790121c9d6120aaf1a97288fc2bea7c13d2",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "f5211f08cc46971c098e8c77d86198e1c1a0d328096a1c120575d23a1466e7bb",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.Spreading.fraction_ring_before_localization",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.Spreading.fraction_ring_of_integral_parameters",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47491379980,
+        "run_url": "https://github.com/tharunekam/math-work/actions/runs/47491379980",
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47491379980.json"
+      },
+      "number_field_source_domain_transfer": {
+        "source_commit": "211cfeb995545744e9f624382e574349ae3f47c7",
+        "source_sha256": "68f803b9557df36543df411f2165f2e3052daeb4658c7077edc74916558bd3fd",
+        "compiler_exit_code": 0,
+        "error_count": 0,
+        "receipt_sha256": "cf2a40e3dbdb1962b78a03ed8d451fabe487d0d4e6dde7c5bcbdb25f6316ef30",
+        "axiom_reports": [
+          {
+            "declaration": "ProfiniteDomain.FiniteProductMass.domain_of_number_field_fraction",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.FiniteProductMass.domain_of_number_field_embedding",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          },
+          {
+            "declaration": "ProfiniteDomain.FiniteProductMass.domain_of_charZero_dimension_one",
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        ],
+        "run": 47491211305,
+        "run_url": "https://github.com/tharunekam/math-work/actions/runs/47491211305",
+        "receipt_commit": "ab6f45a192157d1b1c8be2c6dc74f76ba6c026f6"
       }
     },
     "pending_integrations": {
-      "characteristic_zero": "Number-field case under integration; higher-dimensional mass comparison requires the integral model and lower-dimensional boundaries."
+      "characteristic_zero": "Number-field/dimension-one source case is verified. Remaining case has positive relative transcendence degree. Integral monic model, uniform closed-stalk dimension, closed boundaries on integer opens and transfer of arithmetic mass are under combined checking."
     }
   },
   "next_action": "Finish the characteristic-zero branch using arithmetic models over localized rings of integers, quantitative estimates and negligible boundaries. Positive characteristic is proved in all dimensions. Audit single-file size and exact-target acceptance before submitting upstream."
