@@ -109,6 +109,78 @@ theorem independent_core_cyclic_interval {d : Nat} (hd : 2 ≤ d)
     rw [registered_core_gap z.isLt p.isLt] at forbidden
     omega
 
+
+def coreIndependent {d : Nat} (members : List (Fin (3*d-1))) : Prop :=
+  ∀ p∈members, ∀ q∈members, ¬coreEdge d p.val q.val
+
+private theorem short_interval_no_edge {d u v : Nat} (hu : u<d) (hv : v<d) :
+    ¬(d ≤ arcGap (3*d-1) u v ∧ arcGap (3*d-1) u v ≤ 2*d-1) := by
+  unfold arcGap
+  split <;> omega
+
+theorem interval_core_independent {d : Nat} (start : Fin (3*d-1)) (members : List (Fin (3*d-1)))
+    (fits : ∀ p∈members, arcGap (3*d-1) start.val p.val < d) : coreIndependent members := by
+  intro p hp q hq edge
+  have bounds := (registered_core_gap p.isLt q.isLt).mp edge
+  rw [← gap_rotated start.isLt p.isLt q.isLt] at bounds
+  exact short_interval_no_edge (fits p hp) (fits q hq) bounds
+
+theorem core_independent_iff_interval {d : Nat} (hd : 2 ≤ d) (members : List (Fin (3*d-1))) :
+    coreIndependent members ↔ ∃ start : Fin (3*d-1), ∀ p∈members, arcGap (3*d-1) start.val p.val < d := by
+  constructor
+  · intro h
+    cases members with
+    | nil => exact ⟨⟨0,by omega⟩, by simp⟩
+    | cons p ps =>
+      obtain ⟨s,_,hs⟩ := independent_core_cyclic_interval hd (p::ps) p (by simp) h
+      exact ⟨s,hs⟩
+  · rintro ⟨start,fit⟩; exact interval_core_independent start members fit
+
+private theorem gap_inj {N : Nat} (start x y : Fin N)
+    (h : arcGap N start.val x.val=arcGap N start.val y.val) : x=y := by
+  apply Fin.ext
+  have := start.isLt
+  have := x.isLt
+  have := y.isLt
+  by_cases a : start.val≤x.val <;> by_cases b : start.val≤y.val <;>
+    simp [arcGap,a,b] at h <;> omega
+
+private theorem nodup_image {α β : Type} (xs : List α) (hn : xs.Nodup) (f : α → β)
+    (inj : ∀ x y, f x=f y → x=y) : (xs.map f).Nodup := by
+  apply List.pairwise_map.mpr
+  exact hn.imp (fun h e => h (inj _ _ e))
+
+theorem independent_core_cardinality {d : Nat} (hd : 2 ≤ d) (members : List (Fin (3*d-1)))
+    (distinct : members.Nodup) (ind : coreIndependent members) : members.length ≤ d := by
+  obtain ⟨start,h⟩ := (core_independent_iff_interval hd members).mp ind
+  let f (p : Fin (3*d-1)) := arcGap (3*d-1) start.val p.val
+  have nd := nodup_image members distinct f (gap_inj start)
+  have sub : members.map f ⊆ List.range d := by
+    intro t ht
+    obtain ⟨p,hp,rfl⟩ := List.mem_map.mp ht
+    exact List.mem_range.mpr (h p hp)
+  simpa using nd.length_le_of_subset sub
+
+theorem core_independence_number {d : Nat} (hd : 2 ≤ d) :
+    (∃ members : List (Fin (3*d-1)), members.Nodup ∧ coreIndependent members ∧ members.length=d) ∧
+    (∀ members : List (Fin (3*d-1)), members.Nodup → coreIndependent members → members.length≤d) := by
+  constructor
+  · let lift (j : Fin d) : Fin (3*d-1) := ⟨j.val, by have := j.isLt; omega⟩
+    let start : Fin (3*d-1) := ⟨0,by omega⟩
+    refine ⟨(List.finRange d).map lift, ?_, ?_, by simp⟩
+    · apply nodup_image _ (List.nodup_finRange d) lift
+      intro x y eq
+      exact Fin.ext (congrArg (fun z : Fin (3*d-1) => z.val) eq)
+    · apply interval_core_independent start
+      intro p hp
+      obtain ⟨j,_,rfl⟩ := List.mem_map.mp hp
+      simp [arcGap,start,lift]
+  · exact independent_core_cardinality hd
+
 end VegaColumns
 #print axioms VegaColumns.registered_core_gap
 #print axioms VegaColumns.independent_core_cyclic_interval
+#print axioms VegaColumns.interval_core_independent
+#print axioms VegaColumns.core_independent_iff_interval
+#print axioms VegaColumns.independent_core_cardinality
+#print axioms VegaColumns.core_independence_number
