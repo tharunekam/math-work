@@ -1,0 +1,199 @@
+{
+  "format": "Little-endian uint16 original positive-AP ordinal preorder. Concatenate parts in order, then slice each trial by byte_offset,bytes. The independent verifier checks every positive edge index, branch, conflict and final word count. Model arrays list all red cells in an exact SAT coloring.",
+  "domain": 256,
+  "premise_positive": [
+    90,
+    111,
+    114,
+    118,
+    148
+  ],
+  "forced_red": 137,
+  "forced_blue": [
+    75,
+    165
+  ],
+  "model_witness": "pure1443-six75-third-conditioned",
+  "external_proofs": [
+    {
+      "directory": "ap256-six-75",
+      "receipt_sha256": "e4a24975f13e00f7749c049c4250b51a950ee8f8966aafc0a86e80ff8f3af03d",
+      "kind": "direct",
+      "local_name": "pure1443-six75-drop62-90",
+      "alias": "forces-75-blue",
+      "commit": "f951789f00dacca30e1d12a1863496ffb2f2f934"
+    },
+    {
+      "directory": "all-seven-deletions-256",
+      "receipt_sha256": "f2e6df208456b5c5333e8cb65de9665b8621ba5c9123b3018eab8cc1c8238ac5",
+      "kind": "derived",
+      "local_name": "second-six",
+      "alias": "forces-165-blue",
+      "commit": "a6be0cf063851f4d1c63354b81eedc215e38e272"
+    }
+  ],
+  "conditional_resolutions": [
+    {
+      "name": "five-red-implies-137",
+      "guarded_signed": [
+        90,
+        111,
+        114,
+        118,
+        148,
+        -137
+      ],
+      "forced_blue": [
+        {
+          "variable": 75,
+          "witness": "forces-75-blue"
+        },
+        {
+          "variable": 165,
+          "witness": "forces-165-blue"
+        }
+      ],
+      "residual": "pure1443-five75-all-three-blue"
+    }
+  ],
+  "safe_signed_clause": [
+    -90,
+    -111,
+    -114,
+    -118,
+    -148,
+    137
+  ],
+  "original278_translations_and_reflections": 46,
+  "whole_H4_proved": false,
+  "parts": [
+    {
+      "name": "tapes-000.bin",
+      "bytes": 340000,
+      "sha256": "b74e548172f49c0766ba790a0e99d45de2f6f4a227552c5a9fe3e5b9b5e11805",
+      "git_blob": "29a08570494e1f54f273722cd9b60fd0228457cf"
+    },
+    {
+      "name": "tapes-001.bin",
+      "bytes": 340000,
+      "sha256": "71b93eb5c0743061612ca633a39c6070b6811e364f27646b84cbfd9fdbb13944",
+      "git_blob": "0bcdcf8cb421b1802030df155752452323e5ce39"
+    },
+    {
+      "name": "tapes-002.bin",
+      "bytes": 340000,
+      "sha256": "62526490ddb834f696e43320421dd4204c86a99fd4922756e8913f11d488efdc",
+      "git_blob": "0ef9f7fbb48709110da6aa99b9bb57c8a4f72800"
+    },
+    {
+      "name": "tapes-003.bin",
+      "bytes": 340000,
+      "sha256": "02ecbe79bcf97233250d5cbd763a6404ccd98abdc3de438478e61df9c8f99884",
+      "git_blob": "a548c190be3a7ddfe0bb48f014b50b7008cee101"
+    },
+    {
+      "name": "tapes-004.bin",
+      "bytes": 340000,
+      "sha256": "975a82c8d3f13a98eacdd26e13c017ab320b7e3be7585d4357c8df2a1d541ab4",
+      "git_blob": "b86cdae9293bed5f674b0634732d72cd92eb0872"
+    },
+    {
+      "name": "tapes-005.bin",
+      "bytes": 340000,
+      "sha256": "126c2fcc276fec585c4a245125c7a14543a184d9b0dbb7f58c5235c0783a7068",
+      "git_blob": "06a51bcafc405dce50318bc69d7009e734788ddd"
+    },
+    {
+      "name": "tapes-006.bin",
+      "bytes": 143160,
+      "sha256": "e90023de058d37ecf2d96af2ea6edbbf0aabd876c25ea2d001060a36d3775313",
+      "git_blob": "4469a9d56cd48d6992c8ed861bedc6698136aed1"
+    }
+  ],
+  "total_bytes": 2183160,
+  "pack_sha256": "57d7ddb0d9f3e075ce6aa5da71c3d7da9b366977a0cd5f80c25ebd017ab68a26",
+  "trials": [
+    {
+      "tag": "pure1443-five75-all-three-blue",
+      "n": 256,
+      "g": [
+        90,
+        111,
+        114,
+        118,
+        148,
+        -75,
+        -137,
+        -165
+      ],
+      "cap": 3500000,
+      "visits": 1091580,
+      "capped": false,
+      "model": null,
+      "conflicts": 327033,
+      "replay": {
+        "nodes": 1091580,
+        "conflicts": 327033,
+        "forced": 456149,
+        "branch": 308398
+      },
+      "sha256": "57d7ddb0d9f3e075ce6aa5da71c3d7da9b366977a0cd5f80c25ebd017ab68a26",
+      "byte_offset": 0,
+      "bytes": 2183160
+    },
+    {
+      "tag": "pure1443-six75-third-conditioned",
+      "n": 256,
+      "g": [
+        90,
+        111,
+        114,
+        118,
+        148,
+        137,
+        -75,
+        -165
+      ],
+      "cap": 2200000,
+      "visits": 907479,
+      "capped": false,
+      "model": [
+        90,
+        111,
+        114,
+        118,
+        148,
+        137,
+        98,
+        120,
+        166,
+        58,
+        152,
+        200,
+        52,
+        33,
+        95,
+        187,
+        73,
+        168,
+        139,
+        81,
+        171,
+        29,
+        230,
+        217,
+        27,
+        47,
+        173,
+        45,
+        219,
+        250,
+        20,
+        236,
+        239,
+        16
+      ],
+      "conflicts": 273546
+    }
+  ]
+}

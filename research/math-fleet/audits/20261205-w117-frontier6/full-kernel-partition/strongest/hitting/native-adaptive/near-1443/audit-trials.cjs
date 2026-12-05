@@ -81,12 +81,30 @@ if(receipt.frontier_forest){
   }
 }
 
+if(receipt.external_proofs){
+  const exec=require('node:child_process').execFileSync;
+  for(const ref of receipt.external_proofs){
+    assert(path.basename(ref.directory)===ref.directory,'unexpected linked directory');
+    const real=path.join(directory,'..',ref.directory),bytes=fs.readFileSync(path.join(real,'results.json'));
+    assert(hash(bytes)===ref.receipt_sha256,'altered linked receipt');
+    const input=JSON.parse(bytes),log=exec(process.execPath,[__filename,real],{encoding:'utf8'});
+    if(ref.kind==='direct'){
+      const t=input.trials.find(z=>z.tag===ref.local_name);
+      assert(t && t.n===receipt.domain && log.includes(t.tag+' UNSAT '),'unproved direct link');
+      verified.set(ref.alias,t.g);
+    }else{
+      const q=input.conditional_resolutions.find(z=>z.name===ref.local_name);
+      assert(q && input.domain===receipt.domain && log.includes('DERIVED '+q.name+' '+q.guarded_red.join(',')),'unproved resolved link');
+      verified.set(ref.alias,q.guarded_red);
+    }
+  }
+}
 if(receipt.conditional_resolutions){
   const n=receipt.domain;
   assert(receipt.trials.every(t=>t.n===n),'mixed domain in conditional proof');
   for(const recipe of receipt.conditional_resolutions){
-    const target=recipe.guarded_red, seen=new Set(target);
-    assert(target.every(x=>x>0) && seen.size===target.length,'malformed all-red target');
+    const target=recipe.guarded_red || recipe.guarded_signed, seen=new Set(target.map(Math.abs));
+    assert(target.every(x=>Number.isInteger(x) && x!==0 && Math.abs(x)<=n) && seen.size===target.length,'malformed signed target');
     const blues=[];
     for(const premise of recipe.forced_blue){
       const scope=new Set([...target,premise.variable]), certificate=verified.get(premise.witness);
