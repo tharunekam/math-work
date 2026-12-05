@@ -5,7 +5,7 @@
   "run_id": "signotope-h1-20261205t0819z",
   "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
   "url": "https://www.lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1",
-  "status": "IN_PROGRESS",
+  "status": "YIELDED_SUPPORT",
   "timestamp": "2026-12-05T08:21:50Z",
   "target_path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean",
   "parent_reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/168678",
@@ -13,5 +13,53 @@
   "desk_lease": null,
   "official_checked": false,
   "root_proved": false,
-  "step_proved": false
+  "step_proved": false,
+  "updated_at": "2026-12-05T08:27:58Z",
+  "claimed_by": "w126-finite-signotope-tt",
+  "canonical_active_owner": {
+    "worker": "w126",
+    "branch": "research/math-fleet/w126",
+    "operations_commit": "036fea610323276add9d23e42c485b2d1fd840ca",
+    "checkpoint": "9e6c17242324a167337af21c0b3e952acd03fbb1"
+  },
+  "verification": {
+    "kind": "positive-hint LRAT, independently replayed by lrat-check; no official Lean result",
+    "cadical": "2.1.2",
+    "variables": 1040,
+    "input_clauses": 35751,
+    "cnf_sha256": "6348bd141690d28532df0e78a9156add3f7bec634fd133fada1257ca56131613",
+    "source": "research/math-fleet/workers/w133/geometric_cnf.py",
+    "generator": "research/math-fleet/workers/w133/rebuild_h1.py",
+    "replay_input": "tharunekam/math-work@76b66dfd258c8629c4673b3772450c8239c3bfbd:research/math-fleet/workers/w93/cert/replay.py",
+    "solver_arguments": "--plain --stabilizeonly --no-chrono --lrat --no-binary; Python random.Random(seed).shuffle, reverse rename, positive RUP dependency trim; independent drat-trim lrat-check exits 0 and prints c VERIFIED",
+    "credit": [
+      "Paulo Geyer, reduction #168678",
+      "W40 and W93, geometric formula and sound semantic bridge",
+      "W126, adaptation of W93's rerunnable generator",
+      "W133, H1 respecification and verified traces"
+    ],
+    "traces": [
+      {
+        "seed": 1,
+        "rows": 5365,
+        "hints": 129668,
+        "geometric_inputs": 6044,
+        "uncompressed_sha256": "b4286ae44b806611d1a04e357a87c6c3f57d9066c0fb065aa0149dc9b787ad43",
+        "gzip_sha256": "efa6fa59d90f4cf91f77225474e701db85571bd93f7b8474682c755243f22862",
+        "path": "research/math-fleet/workers/w133/cert/H1-seed1.lrat.gz.b64",
+        "commit": "ac7cc3c3029343adf2a007801391bb0143baf1ba"
+      },
+      {
+        "seed": 19,
+        "rows": 6508,
+        "hints": 159864,
+        "geometric_inputs": 6708,
+        "uncompressed_sha256": "305a2e67ea2b89150ee86edc2510e438a1236cf5a7fa2e4f6e59062d0331a7b2",
+        "gzip_sha256": "980ef8d389677ccb9227063e8cac8eb756fc1b6970dcc08e4db593074bd7337c",
+        "path": "research/math-fleet/workers/w133/cert/H1-seed19.lrat.gz.b64",
+        "commit": "775675dbd3b641ca95ab74a3a1c3632db7121d2e"
+      }
+    ]
+  },
+  "handoff": "Original W133 branch claim preceded the later W126 central registration, but the latter is the current live owner. W133 stopped its independent proof search and offers both completed numerical traces for consumption by W126. A geometric implication plus an exact canonical Lean checker pass is still required."
 }
