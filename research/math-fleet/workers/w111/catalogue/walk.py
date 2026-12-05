@@ -1,6 +1,16 @@
-"""Walk a frozen root roster and its exact canonical children. Run from the snapshot directory."""
+"""Walk a frozen root roster and its exact canonical children. Run from the snapshot directory.
+
+A local directory flock covers the complete journal read/modify/append operation. Independent
+clones must fetch the authoritative branch before editing, build on that exact tip, and push
+with an explicit expected-tip lease. Check that the expected tip is an ancestor of HEAD, then
+use git push --force-with-lease=REF:EXPECTED origin HEAD:REF. On a rejected lease, discard
+the conflicting local decision and replay it against the newly fetched journal. Treat a claim
+as owned only after the remote ref and its recorded owner are read back. Do not merge divergent
+journal histories. Set WALK_OWNER or pass --owner on active and subsequent owned transitions.
+"""
 import argparse
 import csv
+import fcntl
 import gzip
 import hashlib
 import json
@@ -8,6 +18,7 @@ import os
 import re
 import sys
 from collections import Counter, defaultdict
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
@@ -86,58 +97,129 @@ def read_index():
             yield child, status(child)
 
 
-def load():
-    order = list(read_index())
-    ids = [key for key, _ in order]
-    set_ids = set(ids)
-    if len(ids) != len(set_ids):
-        raise ValueError("duplicate target in frozen order")
-    digest = hashlib.sha256("".join(f"{k}\t{s}\n" for k, s in order).encode()).hexdigest()
+ELIGIBLE = {"needs-proof", "needs-statement"}
+PENDING = {"active", "ready", "submitted"}
+
+
+def snapshot_epoch():
+    # Bind decisions to exact contents and upstream revision, including changes that
+    # leave the list of problem IDs and the derived status labels unchanged.
+    capsule = {"upstream": json.loads(Path("graph-meta.json").read_text())["upstream"]}
+    for name in ["roots.tsv.gz", "graph.tsv.gz"]:
+        with open(name, "rb") as source:
+            capsule[name] = hashlib.file_digest(source, "sha256").hexdigest()
+    return hashlib.sha256(json.dumps(capsule, sort_keys=True).encode()).hexdigest()
+
+
+@contextmanager
+def locked(write):
+    # A directory lock has a stable inode even through atomic journal replacement.
+    descriptor = os.open(JOURNAL.parent, os.O_RDONLY)
+    try:
+        fcntl.flock(descriptor, fcntl.LOCK_EX if write else fcntl.LOCK_SH)
+        yield
+    finally:
+        os.close(descriptor)
+
+
+def append_event(entry):
+    entry["utc"] = datetime.now(timezone.utc).isoformat()
+    with JOURNAL.open("a", encoding="utf8") as journal:
+        journal.write(json.dumps(entry, ensure_ascii=False) + "\n")
+        journal.flush()
+        os.fsync(journal.fileno())
+
+
+def journal_state():
     ledger = {}
+    epoch = None
     if JOURNAL.exists():
-        for line in JOURNAL.read_text().splitlines():
-            event = json.loads(line)
-            if event["id"] not in set_ids:
-                raise ValueError("decision outside roster")
-            ledger[event["id"]] = event
-    return order, digest, ledger
+        with JOURNAL.open(encoding="utf8") as journal:
+            for number, line in enumerate(journal, 1):
+                event = json.loads(line)
+                if not line.endswith("\n"):
+                    raise ValueError(f"unfinished journal row {number}; recover it from the authoritative ref")
+                if event.get("action") == "migrate":
+                    if epoch != event["from"] or epoch == event["snapshot"]:
+                        raise ValueError(f"discontinuous journal migration at row {number}")
+                    mode = event.get("mode", "new-epoch")
+                    if mode not in {"new-epoch", "legacy-projection"}:
+                        raise ValueError(f"unknown journal migration mode at row {number}")
+                    carry = sorted(ledger) if mode == "legacy-projection" else sorted(k for k, row in ledger.items() if row["decision"] in PENDING)
+                    if event["carry"] != carry:
+                        raise ValueError(f"incorrect migration carry set at row {number}")
+                    ledger = {key: ledger[key] for key in carry}
+                    epoch = event["snapshot"]
+                else:
+                    if epoch is not None and event["snapshot"] != epoch:
+                        raise ValueError(f"journal epoch switch without migration at row {number}")
+                    previous = ledger.get(event["id"], {})
+                    if previous.get("decision") in PENDING and previous.get("owner") and previous["owner"] != event.get("owner"):
+                        raise ValueError(f"conflicting owners for {event['id']} at journal row {number}")
+                    epoch = event["snapshot"]
+                    ledger[event["id"]] = event
+    active = [key for key, row in ledger.items() if row["decision"] == "active"]
+    if len(active) > 1:
+        raise ValueError("conflicting active journal entries; reconcile the authoritative ref before resuming")
+    return epoch, ledger, active
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    sub = parser.add_subparsers(dest="action", required=True)
-    sub.add_parser("audit")
-    listing = sub.add_parser("next")
-    listing.add_argument("--limit", type=int, default=1)
-    listing.add_argument("--deferred", action="store_true", help="Revisit temporary dispositions in roster order")
-    update = sub.add_parser("record")
-    update.add_argument("id")
-    update.add_argument("decision", choices=["deferred", "active", "ready", "submitted", "merged", "superseded", "reopen"])
-    update.add_argument("reason", help="Concrete scope or reason")
-    update.add_argument("evidence", nargs="+", help="Exact evidence URLs or immutable repository references")
-    args = parser.parse_args()
-    order, digest, ledger = load()
+def dispatch(args, parser):
+    order = list(read_index())
+    statuses = dict(order)
+    if len(statuses) != len(order):
+        raise ValueError("duplicate target in frozen order")
+    epoch = snapshot_epoch()
+    digest = hashlib.sha256("".join(f"{k}\t{s}\n" for k, s in order).encode()).hexdigest()
+    prior_epoch, ledger, active = journal_state()
+    if args.action == "migrate":
+        if not prior_epoch or prior_epoch != args.from_snapshot:
+            parser.error(f"recorded journal epoch is {prior_epoch}; source epoch does not match")
+        if prior_epoch == epoch:
+            parser.error("journal already matches the current snapshot")
+        if args.same_legacy_roster and prior_epoch != digest:
+            parser.error("legacy projection does not match this exact ordered list of IDs and statuses")
+        mode = "legacy-projection" if args.same_legacy_roster else "new-epoch"
+        carry = sorted(ledger) if args.same_legacy_roster else sorted(k for k, row in ledger.items() if row["decision"] in PENDING)
+        absent = [key for key in carry if key not in statuses]
+        ineligible = [key for key in active if statuses.get(key) not in ELIGIBLE]
+        missing_owner = [key for key in active if not ledger[key].get("owner")]
+        if absent or ineligible or missing_owner:
+            parser.error(f"reconcile pending entries on the old snapshot before migration: missing={absent}, ineligible_active={ineligible}, unnamed_active={missing_owner}")
+        append_event(dict(action="migrate", mode=mode, snapshot=epoch, **{"from": prior_epoch}, carry=carry, evidence=args.evidence))
+        print(f"Migrated to {epoch}; carried {len(carry)} dispositions")
+        return
+    if prior_epoch and prior_epoch != epoch:
+        parser.error(f"journal epoch {prior_epoch} differs from current {epoch}; review the new snapshot then run migrate --from-snapshot {prior_epoch} --evidence REF")
+    if not ledger.keys() <= statuses.keys():
+        raise ValueError("decision outside roster")
     if args.action == "audit":
-        print(json.dumps({"targets": len(order), "ordered_id_status_sha256": digest,
+        print(json.dumps({"targets": len(order), "ordered_id_status_sha256": digest, "snapshot_epoch": epoch,
                           "snapshot_classes": Counter(s for _,s in order),
                           "recorded_latest": Counter(row["decision"] for row in ledger.values())}, indent=2))
         return
-    active = [key for key, event in ledger.items() if event["decision"] == "active"]
     if args.action == "record":
-        if args.id not in dict(order):
+        if args.id not in statuses:
             parser.error("target absent from this snapshot")
-        if args.decision == "active" and any(key != args.id for key in active):
-            parser.error("finish the current proof before activating another")
-        entry = dict(id=args.id, decision=args.decision, reason=args.reason, evidence=args.evidence)
         previous = ledger.get(args.id, {})
+        owner = args.owner or os.environ.get("WALK_OWNER", "")
+        if previous.get("decision") in PENDING and previous.get("owner") and previous["owner"] != owner:
+            parser.error(f"target already owned by {previous['owner']}; use the recorded owner for this transition")
+        if args.decision == "active":
+            if not owner.strip():
+                parser.error("specify the worker with --owner or WALK_OWNER")
+            if statuses[args.id] not in ELIGIBLE:
+                parser.error(f"target is ineligible: {statuses[args.id]}")
+            if active and active[0] != args.id:
+                parser.error("finish the current proof before activating another")
+            if previous.get("decision") not in {None, "deferred", "reopen", "active"}:
+                parser.error("explicitly reopen the previous disposition before activating this target")
+        entry = dict(id=args.id, decision=args.decision, reason=args.reason, evidence=args.evidence)
+        if owner:
+            entry["owner"] = owner
         if all(previous.get(k) == v for k,v in entry.items()):
             return
-        entry["utc"] = datetime.now(timezone.utc).isoformat()
-        entry["snapshot"] = digest
-        with JOURNAL.open("a", encoding="utf8") as journal:
-            journal.write(json.dumps(entry, ensure_ascii=False) + "\n")
-            journal.flush()
-            os.fsync(journal.fileno())
+        append_event({**entry, "snapshot": epoch})
         return
     if args.limit < 1:
         parser.error("limit must be positive")
@@ -148,11 +230,36 @@ def main():
     for ordinal, (key, status) in enumerate(order, 1):
         decision = ledger.get(key, {}).get("decision")
         if args.deferred and decision == "deferred" or (not args.deferred and
-                status in {"needs-proof", "needs-statement"} and decision in {None, "reopen"}):
+                status in ELIGIBLE and decision in {None, "reopen"}):
             print(f"{ordinal}\t{key}\t{status}")
             shown += 1
             if shown == args.limit:
                 return
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = parser.add_subparsers(dest="action", required=True)
+    sub.add_parser("audit")
+    listing = sub.add_parser("next")
+    listing.add_argument("--limit", type=int, default=1)
+    listing.add_argument("--deferred", action="store_true", help="Review deferred dispositions in roster order")
+    update = sub.add_parser("record")
+    update.add_argument("id")
+    update.add_argument("decision", choices=["deferred", "active", "ready", "submitted", "merged", "superseded", "reopen"])
+    update.add_argument("reason", help="Concrete scope or reason")
+    update.add_argument("evidence", nargs="+", help="Exact evidence URLs or immutable repository references")
+    update.add_argument("--owner", help="Worker name; defaults to WALK_OWNER")
+    rollover = sub.add_parser("migrate", help="Carry active, ready, and submitted entries; revisit other dispositions under the new snapshot")
+    rollover.add_argument("--from-snapshot", required=True)
+    rollover.add_argument("--same-legacy-roster", action="store_true", help="One-time upgrade of the old projection-only format; keep all dispositions after checking its ordered ID/status digest and reviewing exact pinned files")
+    rollover.add_argument("--evidence", nargs="+", required=True, help="Evidence that the snapshot and pending work were reviewed")
+    args = parser.parse_args()
+    try:
+        with locked(args.action in {"record", "migrate"}):
+            dispatch(args, parser)
+    except (ValueError, KeyError) as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
