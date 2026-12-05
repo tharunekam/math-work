@@ -39,7 +39,11 @@ theorem sizes {d len r : Nat} (dp : 0<d) (long : 32*r+256*d+32≤len) : SizeBoun
   have upper : t≤(8*d)*e := by
     have eq : (8*d)*e=2*((4*d)*e) := by grind only
     rw [eq]; omega
-  exact ⟨ep,by omega,by omega,by omega,by omega,upper⟩
+  refine ⟨ep,?_,?_,?_,?_,upper⟩
+  · change r≤t; omega
+  · change 16*t≤len; omega
+  · change (4*d)*e≤t; omega
+  · change len≤32*t; omega
 
 /-- Squared smooth length bounded by a constant multiple of the actual
 number of issued anchor-middle-offset tickets. -/

@@ -73,7 +73,7 @@ theorem transfer (f : Nat → Nat) (inc : Increasing f)
   have width_for (k j : Nat) (w : eligible k j) : 2≤span f j ∧ 54*K<span f j := by
     obtain ⟨_,_,lo,hi⟩ := w
     dsimp only [floorBase] at lo
-    dsimp only [span]
+    dsimp only [CubicGapCharge.span]
     omega
   have tag_in (k : Nat) (hk : k∈xs) : tag k∈js := by
     have w := tag_spec k hk
