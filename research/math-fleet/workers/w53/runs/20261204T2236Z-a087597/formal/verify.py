@@ -19,6 +19,9 @@ FILES["LiftParity.lean"] = ("914dcedd5e08bdf0d5f3088ecfc07f6f7375293b4557aff5a73
 FILES["PrefixOrbit.lean"] = ("e08f238d889d6c252fd1907ae0618b3c9cad9ad2362cce8e69b8251ac754b9b3", [
     "A087597.PrefixOrbit.prefix_span", "A087597.PrefixOrbit.no_two_in_prefix"
 ])
+FILES["MovingCRT.lean"] = ("03c36af1c60b5bacc192bc847ff90dd22775f85ede91dbd29e1d12a10ea8cf4e", [
+    "A087597.MovingCRT.mixed_shift", "A087597.MovingCRT.scaled_difference"
+])
 
 
 def main():
