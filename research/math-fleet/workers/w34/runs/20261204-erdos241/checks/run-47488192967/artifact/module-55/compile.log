@@ -1,0 +1,24 @@
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34OrderedCorrelation.lean:41:39: error: unsolved goals
+A : Finset ℕ
+hA : IsB3 A
+a b : ℕ
+ha : a ∈ A
+hb : b ∈ A.erase a
+hs : ((A.erase a).erase b).card = A.card - 2
+⊢ ↑(A.card - 2) * (A.card - 1) = (A.card - 2) * (A.card - 1)
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34OrderedCorrelation.lean:56:60: error: unsolved goals
+A : Finset ℕ
+hA : IsB3 A
+a : ℕ
+ha : a ∈ A
+⊢ ↑(A.card - 1) * ((A.card - 2) * (A.card - 1)) = (A.card - 1) * ((A.card - 2) * (A.card - 1))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34OrderedCorrelation.lean:58:52: error: unsolved goals
+A : Finset ℕ
+hA : IsB3 A
+⊢ ↑A.card * (A.card - 1) ^ 2 * (A.card - 2) = (A.card - 1) ^ 2 * (A.card - 2) * A.card

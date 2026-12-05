@@ -1,0 +1,12 @@
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinMass.lean:65:6: error: Type mismatch: After simplification, term
+  Tendsto.pow (Tendsto.comp (ContinuousAt.tendsto (Continuous.continuousAt continuous_sinc)) hz) 2
+ has type
+  @Tendsto ℕ ℝ (fun x_1 => (sinc ∘ fun j => π * x / 2 ^ j) x_1 ^ 2) atTop (𝓝 1)
+but is expected to have type
+  @Tendsto ℕ ℝ (fun j => sinc (π * x / 2 ^ j) ^ 2) atTop (𝓝 1)
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinMass.lean:67:6: error: Type mismatch: After simplification, term
+  Tendsto.div tendsto_const_nhds hl one_ne_zero
+ has type
+  @Tendsto ℕ ℝ ((fun x_1 => kernel x) / fun j => sinc (π * x / 2 ^ j) ^ 2) atTop (𝓝 (kernel x))
+but is expected to have type
+  @Tendsto ℕ ℝ (fun j => kernel x / sinc (π * x / 2 ^ j) ^ 2) atTop (𝓝 (kernel x))

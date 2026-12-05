@@ -1,0 +1,47 @@
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinBudget.lean:17:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+G : ℝ → ℝ
+hG : Continuous G
+hi : Integrable (fun t => G t ^ 4) volume
+⊢ ∀ᵐ (a : ℝ), Continuous fun x => G a ^ 4 * endpointLoss (x * a)
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinBudget.lean:22:4: error: Tactic `apply` failed: could not unify the conclusion of `@Filter.Eventually.of_forall`
+  ∀ᶠ (x : ?α) in ?f, ?p x
+with the goal
+  AEStronglyMeasurable (fun a => G a ^ 4 * endpointLoss (h * a)) volume
+
+Note: The full type of `@Filter.Eventually.of_forall` is
+  ∀ {α : Type ?u.32} {p : α → Prop} {f : Filter α}, (∀ (x : α), p x) → ∀ᶠ (x : α) in f, p x
+
+G : ℝ → ℝ
+hG : Continuous G
+hi : Integrable (fun t => G t ^ 4) volume
+h : ℝ
+⊢ AEStronglyMeasurable (fun a => G a ^ 4 * endpointLoss (h * a)) volume
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinBudget.lean:28:4: error: Tactic `apply` failed: could not unify the conclusion of `@Filter.Eventually.of_forall`
+  (∀ (x : ?α), ?p x) → ∀ᶠ (x : ?α) in ?f, ?p x
+with the goal
+  ∀ (x : ℝ), ∀ᵐ (a : ℝ), ‖G a ^ 4 * endpointLoss (x * a)‖ ≤ G a ^ 4
+
+Note: The full type of `@Filter.Eventually.of_forall` is
+  ∀ {α : Type ?u.33} {p : α → Prop} {f : Filter α}, (∀ (x : α), p x) → ∀ᶠ (x : α) in f, p x
+
+G : ℝ → ℝ
+hG : Continuous G
+hi : Integrable (fun t => G t ^ 4) volume
+⊢ ∀ (x : ℝ), ∀ᵐ (a : ℝ), ‖G a ^ 4 * endpointLoss (x * a)‖ ≤ G a ^ 4
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinBudget.lean:94:43: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.integral_inv_of_pos`
+/home/runner/work/_temp/w34-lean-4a0jv4j5/W34MellinBudget.lean:63:57: error: unsolved goals
+L : ℝ → ℝ
+hL : Continuous L
+hn : ∀ (h : ℝ), 0 ≤ L h
+c T : ℝ
+hT : 2 ≤ T
+hb : ∀ (h : ℝ), 0 < h → 3 * L (h / (1 + h)) + (1 + h) * L h ≤ h * c
+hTp : 0 < T
+hT1 : 1 ≤ T
+f : ℝ → ℝ := fun x => L x⁻¹
+hfi : ∀ {a b : ℝ}, 0 < a → a ≤ b → IntervalIntegrable f volume a b
+hshift : IntervalIntegrable (fun x => f (x + 1)) volume 1 T
+hinvi : IntervalIntegrable (fun x => x⁻¹) volume 1 T
+hsum : (3 * ∫ (x : ℝ) in 1 + 1..T + 1, f x) + ∫ (x : ℝ) in 1..T, f x ≤ c * ∫ (x : ℝ) in 1..T, x⁻¹
+⊢ 4 * ∫ (h : ℝ) in T⁻¹..2⁻¹, L h / h ^ 2 ≤ c * Real.log T
