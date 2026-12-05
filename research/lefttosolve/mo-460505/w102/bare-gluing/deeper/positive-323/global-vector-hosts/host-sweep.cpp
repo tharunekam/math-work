@@ -14,6 +14,7 @@ static int16_t plus3[n][n],neg3[n],rep3[n];
 static Bits incidence[13][27];
 static unsigned char forbidden[(n*n+7)/8],possible[(n*n+7)/8];
 struct Pair {int d,s;};
+struct Incident {uint16_t fragment,x,y,sum;};
 static int add(int x,int y){return plus3[x][y];}
 static int sub(int x,int y){return add(x,neg3[y]);}
 static int line_id(int x,int y){array<int,4> p{rep3[x],rep3[y],rep3[add(x,y)],rep3[sub(x,y)]};sort(p.begin(),p.end());return p[0]*n+p[1];}
@@ -21,7 +22,7 @@ static bool test(const unsigned char*bits,int d,int s){int k=n*d+s;return (bits[
 static void set_cell(unsigned char*bits,int d,int s){int k=n*d+s;bits[k>>3]|=1<<(k%8);}
 static int combine(int old,int s){return old==-1||old==s?s:-2;}
 int main(int argc,char**argv){
- if(argc!=5){cerr<<"usage: host-sweep directory begin end output-prefix\n";return 2;}
+ if(argc!=5&&argc!=6){cerr<<"usage: host-sweep directory begin end output-prefix [canonical-labels.bin]\n";return 2;}
  string dir=argv[1],out=argv[4];int begin=stoi(argv[2]),end=stoi(argv[3]);if(begin<0||end>925771||begin>=end)return 2;
  for(int x=0;x<n;x++)for(int y=0;y<n;y++)plus3[x][y]=(x+y)%3+3*plus3[x/3][y/3];
  vector<int> localAxes;for(int x=0;x<n;x++){neg3[x]=add(x,x);rep3[x]=min(x,int(neg3[x]));if(x>0&&x<27&&x==rep3[x])localAxes.push_back(x);}
@@ -34,9 +35,18 @@ int main(int argc,char**argv){
  ifstream mask(dir+"/forbidden.bin",ios::binary);mask.read(reinterpret_cast<char*>(forbidden),sizeof(forbidden));if(mask.gcount()!=sizeof(forbidden)||mask.peek()!=EOF)throw runtime_error("bad signed mask");
  ifstream tmpl(dir+"/templates.txt");for(int i=0;i<m;i++)for(int a=0;a<13;a++){if(!(tmpl>>s)||s<0||s>=27)throw runtime_error("bad intrinsic template");incidence[a][s][i/64]|=1ULL<<(i%64);}
  if(tmpl>>s)throw runtime_error("too many templates");
+ vector<uint32_t> labels;vector<uint32_t> seen;vector<uint16_t> firstCell;
+ if(argc==6){
+  const size_t count=3481ULL*n;labels.resize(count);seen.assign(count,0);firstCell.resize(count);
+  ifstream lb(argv[5],ios::binary);lb.read(reinterpret_cast<char*>(labels.data()),count*4);
+  if(lb.gcount()!=static_cast<streamsize>(count*4)||lb.peek()!=EOF||*max_element(labels.begin(),labels.end())>=count)throw runtime_error("invalid membership labels");
+ }
+ vector<vector<Incident>> pairIncidence(n);
  unordered_map<int,vector<Pair>> two;
  ifstream ff(dir+"/fragments.txt");int id,len,fc=0;
  while(ff>>id>>len){if(id!=fc++||len<3||len>27)throw runtime_error("fragment framing");vector<int> F(len);for(int&x:F)ff>>x;
+  if(!labels.empty())for(int i=1;i<len;i++)for(int j=0;j<i;j++){int x=F[i],y=F[j],d=rep3[sub(x,y)];
+   pairIncidence[d].push_back({uint16_t(id),uint16_t(x),uint16_t(y),uint16_t(add(x,y))});}
   for(int i=2;i<len;i++)for(int j=1;j<i;j++)for(int k=0;k<j;k++){
    int x=F[i],y=F[j],z=F[k],u=rep3[sub(x,y)],v=rep3[sub(x,z)],w=rep3[sub(y,z)],ss=add(x,add(y,z));
    if(u==v){if(ss)throw runtime_error("invalid affine triple");one[u]=combine(one[u],ss);continue;}
@@ -72,7 +82,20 @@ int main(int argc,char**argv){
       const auto& b=incidence[a][v];for(int j=0;j<words;j++)allow[j]&=~b[j];
     }
    }
-   long long nvalid=0;for(auto v:allow)nvalid+=__builtin_popcountll(v);if(!nvalid)continue;legal++;tables+=nvalid;
+   long long nvalid=0;for(auto v:allow)nvalid+=__builtin_popcountll(v);if(!nvalid)continue;
+   if(!labels.empty()){
+    array<uint16_t,351> parent{};for(int c=0;c<351;c++)parent[c]=c;
+    auto root=[&](int c){while(parent[c]!=c){parent[c]=parent[parent[c]];c=parent[c];}return c;};
+    for(int a=0;a<13;a++)for(Incident e:pairIncidence[axes[a]])for(int t=0;t<27;t++){
+     int z=sub(pts[t],e.sum);if(z==e.x||z==e.y)continue;uint32_t group=labels[e.fragment*n+z];int cell=27*a+t;
+     if(seen[group]!=uint32_t(tag)){seen[group]=tag;firstCell[group]=cell;continue;}
+     int u=root(cell),v=root(firstCell[group]);if(u!=v)parent[max(u,v)]=min(u,v);
+    }
+    for(int cell=0;cell<351;cell++){int other=root(cell);if(cell==other)continue;const auto& a=incidence[cell/27][cell%27];const auto& b=incidence[other/27][other%27];
+     for(int j=0;j<words;j++)allow[j]&=~(a[j]^b[j]);}
+    nvalid=0;for(auto v:allow)nvalid+=__builtin_popcountll(v);if(!nvalid)continue;
+   }
+   legal++;tables+=nvalid;
    for(int a=0;a<13;a++)for(int v=0;v<27;v++){int dd=axes[a],ss=pts[v];if(test(possible,dd,ss))continue;
     const auto& b=incidence[a][v];for(int j=0;j<words;j++)if(allow[j]&b[j]){set_cell(possible,dd,ss);break;}}
   }
