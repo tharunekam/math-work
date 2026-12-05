@@ -1,5 +1,5 @@
 import SixFromSlopes
-import FleetResearch.W23.A401119.ModelBridge
+import FleetResearch.W23.A401119.Subfield
 import FleetResearch.W23.A401119.AbsoluteArtinSchreier
 
 namespace MathFleet.W104.Mersenne
@@ -41,8 +41,14 @@ theorem canonical_six_of_collision {m : ℕ} (hm : m ≠ 0) (t : ℕ)
   obtain ⟨points,hi,hpoints⟩ := indexed_six_from_slopes t (f u) (f v) (f b)
     ((map_ne_zero f).mpr hu) ((map_ne_zero f).mpr hv)
     (fun e => hd (f.injective e)) (transfer u eu) (transfer v ev) (lift u) (lift v)
-  exact model_witness_le_diffUnif (GaloisField.card 2 (m+m) hN) (2^t-1)
-    1 (f b) one_ne_zero points hi hpoints
+  have hsub : Set.range points ⊆ differenceFiber (2^t-1) 1 (f b) := by
+    rintro _ ⟨i, rfl⟩
+    exact hpoints i
+  have hcard : 6 ≤ (differenceFiber (2^t-1) 1 (f b)).ncard := by
+    simpa only [Set.ncard_range_of_injective hi, Nat.card_fin] using
+      (Set.ncard_le_ncard hsub)
+  exact hcard.trans (ncard_differenceFiber_le_diffUnif (m+m) (2^t-1)
+    1 (f b) one_ne_zero)
 
 #print axioms canonical_six_of_collision
 end MathFleet.W104.Mersenne
