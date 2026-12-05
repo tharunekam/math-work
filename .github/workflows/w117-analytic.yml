@@ -112,6 +112,15 @@ jobs:
           check H4Twenty
           check Local73
           check Local85
+          cp "$code/upper"/{UpperBase,Upper23,UpperGlobal,H4Range}.lean .
+          cp "$code/upper/fast/UpperRollup.lean" .
+          python3 -I "$code/upper/generate_upper_parts.py"
+          check UpperBase
+          check UpperRollup
+          for first in $(seq 0 13); do check "UpperPart$first"; done
+          check Upper23
+          check UpperGlobal
+          check H4Range
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

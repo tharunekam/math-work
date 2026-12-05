@@ -58,17 +58,20 @@ theorem max110 (nine : ShortBound) (r : Fin 278 → Bool) (hr : RedFree r) :
     tally (color r) 0 278 ≤ 110 := by
   have a := first276 nine r hr
   have b := tally_le (color r) 276 2
-  have eq := join_tally (color r) 0 276 2
+  have eq : tally (color r) 0 278 = tally (color r) 0 276 + tally (color r) 276 2 :=
+    join_tally (color r) 0 276 2
   omega
 
 theorem max108_blue_tail (nine : ShortBound) (r : Fin 278 → Bool) (hr : RedFree r)
     (last : r (Fin.ofNat 278 277) = false) (penult : r (Fin.ofNat 278 276) = false) :
     tally (color r) 0 278 ≤ 108 := by
-  have eq := join_tally (color r) 0 276 2
+  have eq : tally (color r) 0 278 = tally (color r) 0 276 + tally (color r) 276 2 :=
+    join_tally (color r) 0 276 2
   have emptyTail : tally (color r) 276 2 = 0 := by
     change (if r (Fin.ofNat 278 276) then 1 else 0) +
       ((if r (Fin.ofNat 278 277) then 1 else 0) + 0) = 0
-    simp [last,penult]
+    rw [last,penult]
+    decide
   have a := first276 nine r hr
   omega
 

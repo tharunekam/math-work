@@ -21,6 +21,7 @@ jobs:
           work="$RUNNER_TEMP/upper"
           mkdir -p "$work" "$root/upper-results"
           cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/"*.lean "$work/"
+          cp "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/fast/UpperRollup.lean" "$work/"
           cd "$work"
           curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
           printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
@@ -31,7 +32,7 @@ jobs:
           lean --version | tee "$root/upper-results/version.txt"
           export LEAN_PATH="$PWD"
           python3 -I "$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/upper/generate_upper_parts.py"
-          for name in UpperBase $(printf 'UpperPart%s ' {0..13}) Upper23 UpperGlobal; do
+          for name in UpperBase UpperRollup $(printf 'UpperPart%s ' {0..13}) Upper23 UpperGlobal; do
             /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$name.olean" "$name.lean" 2>&1 | tee "$root/upper-results/$name.log"
             sha256sum "$name.lean" "$name.olean" | tee -a "$root/upper-results/hashes.txt"
           done
