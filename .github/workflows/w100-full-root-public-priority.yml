@@ -1,0 +1,35 @@
+name: W100 read full-root filing priority and the current size allowance
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-full-root-public-priority.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10/
+      - name: Read the canonical proof and live signed submission queues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I work/research/math-fleet/workers/w100/midpoint-packaging/compact-f7/full-root-f10/audit_priority.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-full-root-priority-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
