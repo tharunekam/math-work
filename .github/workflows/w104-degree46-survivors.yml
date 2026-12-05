@@ -59,7 +59,11 @@ jobs:
           set -euo pipefail
           g++ -std=c++17 -O3 -mpclmul "$ROOT/degree46-finished/sparse_norm.cpp" -o "$RUNNER_TEMP/sparse"
           g++ -std=c++17 -O3 -mpclmul "$ROOT/quadratic-census/lowmem_collision.cpp" -o "$RUNNER_TEMP/general"
-          python3 "$ROOT/degree46-finished/resolve_slice.py" ${{ matrix.index }} screen outcome "$RUNNER_TEMP/sparse" "$RUNNER_TEMP/general"
+          g++ -std=c++17 -O3 -mpclmul "$ROOT/degree46-finished/general_cubic.cpp" -o "$RUNNER_TEMP/cubic"
+          printf '2051 2047 16779265 16779265\n' > "$RUNNER_TEMP/control.tsv"
+          "$RUNNER_TEMP/cubic" "$RUNNER_TEMP/control.tsv" 250000 | tee "$RUNNER_TEMP/control.csv"
+          test "$(wc -l < "$RUNNER_TEMP/control.csv")" -eq 2
+          python3 "$ROOT/degree46-finished/resolve_slice.py" ${{ matrix.index }} screen outcome "$RUNNER_TEMP/sparse" "$RUNNER_TEMP/general" "$RUNNER_TEMP/cubic"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

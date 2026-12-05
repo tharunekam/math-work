@@ -12,6 +12,7 @@ assert sel['index']==idx and sel['m']==23
 s=sel['s']
 with (src/'survivors.csv').open() as f:surv=list(csv.DictReader(f))
 assert surv and all(int(r['subfield'])==s for r in surv)
+print('BEGIN screen-survivors.csv\n'+(src/'survivors.csv').read_text()+'END screen-survivors.csv',flush=True)
 targets={}
 for row in surv:
     r=int(row['torus'])
@@ -35,6 +36,19 @@ for r,t in targets.items():
     if r in done:continue
     v=witness(*t[:3])
     if v:record(dict(zip(keys,v)))
+if len(sys.argv)>6:
+    pending=[]
+    for r in sorted(targets.keys()-done.keys()):
+        s1,r1,d,*_=targets[r]
+        inverse=pow(d,-1,(1<<46)-1)
+        exponent=next((x for x in (d,inverse) if x.bit_count()==3),None)
+        if exponent is not None:pending.append((s1,r1,d,exponent))
+    if pending:
+        inv=out/'cubic-input.tsv'
+        inv.write_text(''.join(' '.join(map(str,t))+'\n' for t in pending))
+        with (out/'cubic.csv').open('w') as f:subprocess.run([sys.argv[6],str(inv),'750000'],stdout=f,check=True)
+        with (out/'cubic.csv').open() as f:
+            for row in csv.DictReader(f):record(row)
 def search(label,cond,exe,args):
     missing=[targets[r] for r in sorted(targets.keys()-done.keys()) if cond(r)]
     if not missing:return
