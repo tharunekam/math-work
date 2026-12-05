@@ -1,0 +1,59 @@
+name: Profile W134 H2 bounded incidence blocks
+on:
+  push:
+    branches: [research/math-fleet/w134]
+    paths:
+      - '.github/workflows/w134-index-profile.yml'
+      - 'research/math-fleet/workers/w134/index-profile/**'
+permissions:
+  contents: read
+concurrency:
+  group: w134-index-profile
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w134/index-profile
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version | tee ../result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../result/lean-version.txt
+          lake exe cache get >../result/cache.log 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check golden incidence signatures in fresh constrained kernel processes
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          grep -E 'MemAvailable|MemTotal' /proc/meminfo | tee result/host-memory-before.txt
+          cat /sys/fs/cgroup/memory.max | tee result/cgroup-limit.txt
+          ulimit -v 6291456
+          ulimit -v | tee result/process-limit-kib.txt
+          python3 evidence/research/math-fleet/workers/w134/index-profile/bench.py formal result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w134-index-profile-${{ github.sha }}
+          path: result/
+          retention-days: 30
