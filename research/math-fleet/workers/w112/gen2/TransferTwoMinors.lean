@@ -97,8 +97,10 @@ theorem rectangle_factors (u : Finset (PhysicalFace m)) (s t h g : PhysicalFace 
       (sT : T.card=k+2) (nz : transfer u r T ≠ 0) :
       transfer u r T = (if mid∈u then (1:ℤ) else -1) *
         (simplexEntry r mid * simplexEntry mid T) := by
+    have left : simplexEntry r mid ≠ 0 := adjacent_entry rm (by omega)
+    have right : simplexEntry mid T ≠ 0 := adjacent_entry mT (by omega)
     exact signed_by_membership _ (simplex_boundary_two_term (Function.Embedding.refl _) r T)
-      u mid (mul_ne_zero (adjacent_entry rm (by omega)) (adjacent_entry mT (by omega))) nz
+      u mid (mul_ne_zero left right) nz
   rw [fact s h sm mh ss hs a,fact t g tm mg ts gs d,
     fact s g sm mg ss gs b,fact t h tm mh ts hs c]
   ring
