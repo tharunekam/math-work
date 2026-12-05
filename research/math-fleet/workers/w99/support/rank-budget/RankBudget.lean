@@ -102,6 +102,24 @@ theorem threshold37 {t : Nat} (ht : 2048 ≤ t) :
 theorem threshold43 {t : Nat} (ht : 2048 ≤ t) :
     1059 * 8388608 * (t+1) ≤ 1000 * 8889777 * t := by omega
 
+/-- Generic division-free transfer of a scalar threshold through the
+normalized balance. The full support enumeration supplies P and Q. -/
+theorem target_from_balance {A C D K t P Q : Nat}
+    (hpos : 0 < A * (t+1))
+    (threshold : C * (A * (t+1)) ≤ D * (t*K))
+    (balance : A * (t+1) * P = t*K*Q) : C*Q ≤ D*P := by
+  by_contra! bad
+  have strict := Nat.mul_lt_mul_of_pos_left bad hpos
+  have weak : (A*(t+1))*(C*Q) ≤ (A*(t+1))*(D*P) := by
+    calc
+      _ = (C*(A*(t+1)))*Q := by ac_rfl
+      _ ≤ (D*(t*K))*Q := Nat.mul_le_mul_right Q threshold
+      _ = D*(t*K*Q) := by ac_rfl
+      _ = D*(A*(t+1)*P) := by rw [balance]
+      _ = _ := by ac_rfl
+  exact (Nat.not_lt_of_ge weak) strict
+
+#print axioms target_from_balance
 #print axioms ratio_mono
 #print axioms prune
 #print axioms screen37_1
