@@ -48,10 +48,12 @@ private theorem near_step {P : Family m} {r : Face m} (hr : r.card=n)
   · intro v w av aw
     have pv : Allowed L r v := ⟨av.1,fun s hs => av.2 s (sub hs)⟩
     have pw : Allowed L r w := ⟨aw.1,fun s hs => aw.2 s (sub hs)⟩
-    have h := joined v w pv pw
-    induction h with
-    | refl => exact .refl
-    | tail _ e ih => exact ih.tail (promote_edge e)
+    have lift {u x : Fin m} (path : Relation.ReflTransGen (GoodEdge L r) u x) :
+        Relation.ReflTransGen (GoodEdge P r) u x := by
+      induction path with
+      | refl => exact .refl
+      | tail _ e ih => exact ih.tail (promote_edge e)
+    exact lift (joined v w pv pw)
   · have degrees (s : Face m) (hs : s ∈ insert r L) : s.card=n := by
       rcases Finset.mem_insert.mp hs with rfl | old
       · exact hr

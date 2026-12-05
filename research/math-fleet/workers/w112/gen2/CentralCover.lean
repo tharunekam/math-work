@@ -85,7 +85,7 @@ theorem central_order (R : Family m) (Y : Face m) (ne : R.Nonempty)
             · rcases Finset.mem_insert.mp inner with xa | xr
               · exact ha.2 t ht (xa ▸ nested i j same)
               · exact nox i j ji xr
-          · exact absent (ts (seen i j same.symm))
+          · exact absent (ts (seen i j (fun e => same e.symm)))
       have joined : Joined (insert Y P) r := by
         intro a b ha hb
         by_cases eq : a=b
@@ -109,7 +109,7 @@ theorem central_order (R : Family m) (Y : Face m) (ne : R.Nonempty)
           by_cases same : y l=y i
           · have xeq := (Finset.mem_insert.mp (ts (oldx l))).resolve_right (nox i l li)
             exact distinct ((congrArg y (injective xeq)).symm.trans same)
-          · exact absent (ts (seen i l same.symm))
+          · exact absent (ts (seen i l (fun e => same e.symm)))
       have seenOrder := PivotOrder.insert (ih small) joined ⟨x j,pivot⟩
       simpa only [Finset.insert_comm r Y P] using seenOrder
   exact build R Finset.Subset.rfl
