@@ -1,0 +1,39 @@
+name: Recover original absolute middle evaluator diagnostics
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-middle-diagnostics.yml
+permissions:
+  contents: write
+  actions: read
+jobs:
+  recover:
+    runs-on: macos-15
+    steps:
+      - name: Publish the complete output and exact source mapping from the original run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15952865445/zip" > check.zip
+          python3 - <<'PY'
+          import base64, hashlib, json, os, re, subprocess, zipfile
+          raw=open('check.zip','rb').read()
+          assert hashlib.sha256(raw).hexdigest()=='d578ec8bdcd0e083bb5f4f4f914dced5b5969faf7a0c2d8fb1a90f9d3efc72f4'
+          with zipfile.ZipFile('check.zip') as archive:
+              paths=archive.namelist()
+              source=archive.read(next(p for p in paths if p.endswith('ExactMiddle.lean'))).decode().splitlines()
+              result={p:archive.read(p).decode(errors='replace') for p in paths if not p.endswith('/') and '/results/' in '/'+p and not p.endswith('cache.log')}
+          errors=[]
+          for path,output in result.items():
+              if path.endswith(('check.stdout','check.stderr')):
+                  for m in re.finditer(r'ExactMiddle\.lean:(\d+):(\d+): error:',output):
+                      line=int(m[1])
+                      errors.append({'line':line,'source':source[max(0,line-2):line+1],'message':output[m.start():m.start()+1000]})
+                  print(path,output[-10000:])
+          note={'original_run':47566120127,'artifact':15952865445,'sha256':hashlib.sha256(raw).hexdigest(),'result':result,'errors':errors}
+          filename='research/math-fleet/workers/w844/verification/middle-exact-47566120127-recovered.json'
+          body={'branch':'research/math-fleet/w844','message':'A247824: archive original exact special-leaf kernel diagnostics','content':base64.b64encode((json.dumps(note,indent=2)+'\n').encode()).decode()}
+          subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+filename,'--input','-'],input=json.dumps(body),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY
