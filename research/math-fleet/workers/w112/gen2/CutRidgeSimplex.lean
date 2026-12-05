@@ -141,11 +141,13 @@ theorem simplex_positive_periods_eq_one {U V J K H : Type*}
     (ha : period A p) (hb : period B q) : p = 1 ∧ q = 1 := by
   apply positive_periods_eq_one hex _ hp hq ha hb
   intro h
-  convert simplex_boundary_two_term select z (coface h) using 1
-  congr 1
-  funext j
-  cases j with
-  | inl j => exact congrArg₂ (· * ·) (cutL j) (nextL h j)
-  | inr k => exact congrArg₂ (· * ·) (cutR k) (nextR h k)
+  have heq : Sum.elim (fun j => A.cut j * d h j) (fun k => B.cut k * e h k) =
+      fun i => simplexEntry z (select i) * simplexEntry (select i) (coface h) := by
+    funext i
+    cases i with
+    | inl j => exact congrArg₂ (· * ·) (cutL j) (nextL h j)
+    | inr k => exact congrArg₂ (· * ·) (cutR k) (nextR h k)
+  rw [heq]
+  exact simplex_boundary_two_term select z (coface h)
 
 end W112.CutRidgeExactness
