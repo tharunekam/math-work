@@ -3,7 +3,9 @@ import Mathlib
 
 /-! Finite graph-growth semantics for the Erdős 64 triangle case through order sixteen.
 The named-vertex and recorded-edge lemmas adapt W141's four-regular graph checker
-from math-work commit 0e5c0461829a7165e4342af83c4b0047935cb988. The cycle-from-list lemma
+from math-work commit 0e5c0461829a7165e4342af83c4b0047935cb988. The bounded candidate filter
+and sorted range enumeration follow W141 commit ddf824c13713674aa25306ff29b6432bf402708e.
+The cycle-from-list lemma
 is credited to the canonical Erdős 64 reduction R4 (blob b95f27cb00fe32aad7e3e1dc6079854615a4ed93).
 The small-order assertion was previously checked by Daniel Garcia (Zenodo 10.5281/zenodo.22180583).
 -/
@@ -143,7 +145,7 @@ structure Realizes {W : Type*} (G : SimpleGraph W) (xs : List W) (fb : W)
 
 /-- Add the pivot's old neighbors in increasing order, then its freshly named neighbors. -/
 def growEdges (E : Edges) (i k : ℕ) (B : Finset ℕ) : Edges :=
-  E ++ (B.sort (· ≤ ·)).map (fun j => (i, j)) ++
+  E ++ ((List.range k).filter (fun j => decide (j ∈ B))).map (fun j => (i, j)) ++
     (List.range (3 - B.card)).map (fun j => (i, k + j))
 
 theorem named_append_old {W : Type*} {xs : List W} (ys : List W) (fb : W) {j : ℕ}
@@ -255,7 +257,7 @@ theorem realize_growth {W : Type*} [Fintype W] (G : SimpleGraph W) [DecidableRel
   · obtain ⟨first, second, hedge⟩ := state.edge e he
     exact ⟨by omega, by omega, by rwa [old e.1 first, old e.2 second]⟩
   · obtain ⟨j, hj, rfl⟩ := List.mem_map.mp he
-    have hjB : j ∈ B := (Finset.mem_sort (· ≤ ·)).mp hj
+    have hjB : j ∈ B := of_decide_eq_true (List.mem_filter.mp hj).2
     obtain ⟨jl, hadj⟩ := (oldNeighborIds_spec G xs fb (named xs fb i) j).mp (actual hjB)
     have jk : j < k := state.length_eq ▸ jl
     exact ⟨by change i < k + (3 - B.card); omega,
@@ -329,7 +331,9 @@ def allowed (k i : ℕ) (blocks : Blockers) : Finset ℕ :=
 def oldChoices (k : ℕ) (E : Edges) (i : ℕ) (blocks : Blockers) : Finset (Finset ℕ) :=
   let K := neighbors k E i
   let extras := allowed k i blocks \ K
-  ((extras.powerset.image (fun S => K ∪ S)).filter (fun B => B.card ≤ 3 ∧ k + (3-B.card) ≤ 16))
+  (extras.powerset.filter (fun S =>
+    let B := K ∪ S
+    B.card ≤ 3 ∧ k + (3 - B.card) ≤ 16)).image (fun S => K ∪ S)
 
 theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj]
     (h4 : ¬cycleGraph 4 ⊑ G) (h8 : ¬cycleGraph 8 ⊑ G)
@@ -354,7 +358,9 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W) [Decidab
   have hKB : K ⊆ B := retain
   have hs : B \ K ⊆ allowed k i blocks \ K := sdiff_subset_sdiff hallow (Subset.rfl)
   have decomp : K ∪ (B \ K) = B := by ext a; simp only [mem_union, mem_sdiff]; grind
-  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, atMost, capacity⟩
+  refine mem_image.mpr ⟨B \ K, mem_filter.mpr ⟨mem_powerset.mpr hs, ?_⟩, decomp⟩
+  change (K ∪ (B \ K)).card ≤ 3 ∧ k + (3 - (K ∪ (B \ K)).card) ≤ 16
+  simpa only [decomp] using And.intro atMost capacity
 
 
 def wordLen (w : ℕ) : ℕ := if 2 ^ 40 ≤ w then 8 else 4
