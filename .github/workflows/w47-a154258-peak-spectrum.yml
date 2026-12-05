@@ -1,4 +1,4 @@
-name: Verify the exact prime spectrum at A154258 input 100000004202714
+name: Check translated rectangles, 33 exact prime shifts and sharp 50-shift matchings
 on:
   push:
     branches: [verification/w47-fibonacci-rectangle-kernel]
@@ -18,21 +18,28 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 613d107f8dab8af43a7a5ac60d30ed05648bd17d
+          ref: 3bae6ffa5502e63c2d2a5b1c6bbeebed3faeffe9
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/translated-gaps
+            research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
             research/math-fleet/workers/w47/runs/a154258/pairwise-residuals/peak
-            research/math-fleet/workers/w47/runs/a154258/factorial-block/LucasCheck.lean
-          sparse-checkout-cone-mode: false
-      - name: Check the immutable certificates and stage the two Lean modules
+            research/math-fleet/workers/w47/runs/a154258/compact-cover/fifty-shifts
+            research/math-fleet/workers/w47/runs/a154258/factorial-block
+      - name: Stage exact committed sources
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 613d107f8dab8af43a7a5ac60d30ed05648bd17d
+          test "$(git -C research-checkout rev-parse HEAD)" = 3bae6ffa5502e63c2d2a5b1c6bbeebed3faeffe9
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
-          cp "$base/factorial-block/LucasCheck.lean" "$base/pairwise-residuals/peak/PeakPrimeSpectrum.lean" packet/
-          python3 "$base/pairwise-residuals/peak/check_peak.py" | tee results/factor-verification.txt
+          for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/OddCenteredFibonacci index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD weighted-cover/pointwise36/RectangleRecurrence factorial-block/LucasCheck pairwise-residuals/peak/PeakPrimeSpectrum compact-cover/fifty-shifts/FiftyIndexMatching; do
+            cp "$base/$module.lean" packet/
+          done
+          python3 "$base/index-obstructions/translated-gaps/rare-modulus-constants.py" | tee results/rare-unweighted.json
+          python3 "$base/index-obstructions/translated-gaps/rare-modulus-weighted.py" | tee results/rare-weighted.json
+          python3 "$base/pairwise-residuals/peak/check_peak.py" | tee results/peak-full-valuations.txt
+          python3 "$base/compact-cover/fifty-shifts/check_index_matching.py" | tee results/matching50-audit.txt
           sha256sum packet/*.lean > results/source-sha256
           git -C research-checkout rev-parse HEAD > results/source-commit
       - name: Install the pinned toolchain and compiled dependencies
@@ -62,7 +69,7 @@ jobs:
             cd ../packet
             export LEAN_PATH="$PWD:$abs_paths"
             result=0
-            for name in LucasCheck PeakPrimeSpectrum; do
+            for name in ZeroRank PhaseWindow ModulusConstants CassiniFibers CenteredOrigin FibonacciReflection OddCenteredFibonacci ExponentialGap TernaryProduct CongruenceGap OrbitLayers FibonacciLayers FibonacciRectangle AdmissibleRectangle ThreeHitGCD RectangleRecurrence LucasCheck PeakPrimeSpectrum FiftyIndexMatching; do
               printf "lean -j2 --root=. -DautoImplicit=false -o %s.olean %s.lean\n" "$name" "$name" | tee -a ../results/commands
               if lean -j2 --root=. -DautoImplicit=false -o "$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log" && test -s "$name.olean" && ! grep -Eq "sorryAx|warning:|error:" "../results/$name.log"; then
                 echo 0 > "../results/$name.exit"
@@ -78,5 +85,5 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w47-a154258-peak-spectrum
+          name: w47-spectrum-and-matching
           path: results/
