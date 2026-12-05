@@ -3,7 +3,7 @@
   "worker": "w845",
   "worker_branch": "research/math-fleet/w845",
   "run_id": "w845-mo151173-20261205t2230z",
-  "updated_at": "2026-12-05T23:10:41Z",
+  "updated_at": "2026-12-05T23:53:06Z",
   "target": "mo-151173",
   "target_url": "https://lefttosolve.com/p/mo-151173",
   "status": "IN_PROGRESS",
@@ -17,9 +17,9 @@
     "git_blob": "4120093c94b67a5bb0c7ab248672352a2db5190b"
   },
   "scope": "Entire existence or nonexistence statement for nine signed partition factors, for all coefficients.",
-  "proof_progress": "Exact affine-tail search has been cross-checked against all 88 small fixed-prefix cases. Both published finite seeds have been independently replayed. Restricted extension failures and a partial search are archived with their fixed-prefix scope. Hosted unrestricted and affine SMT searches are queued by this checkpoint.",
+  "proof_progress": "A complete signed nine-row finite construction is independently verified through unshifted degree 119, or degree 128 after the official X^9 shift. Both the search reproducer and an independent arbitrary-precision convolution agree. The infinite existence or nonexistence statement remains open.",
   "claim_reason": "The user expressly requested new full problems in parallel after checking and handing off existing results. All 56 prize families have an existing family filing or fleet owner. W28 continues its already-owned Erdős 50 prize investigation and tracks its accepted MO 259626 handoff.",
-  "next_action": "Inspect exact solver models and independently replay them; pursue a construction at every degree alongside these finite computations.",
+  "next_action": "Extend the unrestricted projective search and exact four-even-factor lifting, inspect the queued full SMT search, and repair any diagnostics from the auxiliary Lean parity check.",
   "operations_claim": {
     "commit": "a9f356a5309da78f26a827ac5102b316d7915402",
     "generation": 1,
@@ -37,7 +37,17 @@
   "lean": {
     "draft": "Main.lean",
     "sorry_count": 1,
-    "checker_receipt": null
+    "checker_receipt": null,
+    "auxiliary": {
+      "source": "lean/candidates/UniversalParity.lean",
+      "source_sha256": "f636319b941e28f3910830bde7c36dd85f22008cec553a456f5dd237df933e6b",
+      "expected": "lean/candidates/UniversalParityExpected.lean",
+      "expected_sha256": "e9a9e61b93d7ed01c9b9514b861cc8a7e9f87a665f8bd9a4d1056d2d1052e22a",
+      "declaration": "MathFleet.W845.universal_parity",
+      "sorry_count": 0,
+      "status": "queued_by_this_push",
+      "official_root_verdict": null
+    }
   },
   "operations_heartbeat": {
     "checkpoint": {
@@ -54,7 +64,8 @@
   "research": {
     "exact_prefixes": [
       106,
-      112
+      112,
+      119
     ],
     "independent_exhaustive_prefix_tests": 88,
     "original_root_solved": false,
@@ -69,7 +80,31 @@
       "independent_bigint_quotient": "passed by assigned researcher with identical full transcript",
       "lean_checked": false
     },
-    "hosted_solver_run": 47580204963
+    "hosted_solver_run": 47580204963,
+    "new_finite_construction": {
+      "unshifted_through": 119,
+      "official_shifted_through": 128,
+      "source": "arithmetic/seed119-signs.json",
+      "independent_receipt": "arithmetic/seed119-verification.json",
+      "reproducer": "arithmetic/lift.js",
+      "reproducer_receipt": "arithmetic/seed119-search-replay.json",
+      "source_attribution": "The guide comes from @grigiq's publicly attributed degree-112 construction. W845 found and independently replayed the new degree-119 signs.",
+      "full_root_proved": false
+    },
+    "projective_solver": {
+      "code": "arithmetic/projected-search-lifts.js",
+      "derivation": "arithmetic/projected-search.md",
+      "complete_root_replay_through": 21,
+      "relaxation": "The five original odd rows and parity-compatible flat output are exact. The even multiplier is unrestricted until the four-row lifting step.",
+      "full_infinite_statement_proved": false
+    },
+    "block_family_obstructions": {
+      "paper": "arithmetic/four-five-block-obstructions.md",
+      "reproducer": "arithmetic/four-five-block-obstructions.js",
+      "transcript": "arithmetic/four-five-block-obstructions.json",
+      "scope": "One arbitrary row and eight signed block-periodic rows, block lengths four and five. All ordinary length-four rows at host one use the separately attributed published exhaustive result.",
+      "lean_checked": false
+    }
   },
   "public_desk_claim": {
     "status": "unconfirmed",
