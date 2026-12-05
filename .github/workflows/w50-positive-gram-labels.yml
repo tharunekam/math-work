@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-positive-gram-labels.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PositiveGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/NineExcludedOrbits.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramIdentityCore.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/label_separations.py
@@ -123,7 +124,7 @@ jobs:
           git -C ../evidence rev-parse HEAD
           set -e
           cp "$packet/finite/AnchorAreaCore.lean" "$packet/finite/GramIdentityCore.lean" .
-          cp "$packet/finite/PlanarGram.lean" "$packet/finite/PositiveGram.lean" "$RUNNER_TEMP/rank-checks/"*.lean .
+          cp "$packet/finite/PlanarGram.lean" "$packet/finite/PositiveGram.lean" "$packet/finite/NineExcludedOrbits.lean" "$RUNNER_TEMP/rank-checks/"*.lean .
           export packet
           grade() {
             local name="$1"
@@ -140,8 +141,9 @@ jobs:
           grade AllLabelSeparations
           grade PlanarGram
           grade PositiveGram
+          grade NineExcludedOrbits
           mkdir "$RUNNER_TEMP/checked-gram"
-          for obj in LabelSeparation*.olean GramIdentityCore.olean AnchorAreaCore.olean AllLabelSeparations.olean PlanarGram.olean PositiveGram.olean; do
+          for obj in LabelSeparation*.olean GramIdentityCore.olean AnchorAreaCore.olean AllLabelSeparations.olean PlanarGram.olean PositiveGram.olean NineExcludedOrbits.olean; do
             mod=${obj%.olean}
             cp "$mod.lean" "$mod.log" "$mod".olean* "$RUNNER_TEMP/checked-gram/"
           done
