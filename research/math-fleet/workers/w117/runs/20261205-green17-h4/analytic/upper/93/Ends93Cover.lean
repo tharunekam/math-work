@@ -45,7 +45,7 @@ theorem upper_of_two (short : Short46) (old : WindowBound 92 28)
     have join1 : tally g 0 93=tally g 0 92+tally g 92 1 := join_tally g 0 92 1
     have first : g 0=true := by
       cases v : g 0
-      · simp [tally,v] at join0
+      · have t : tally g 0 1=0 := by simp [tally,v]
         omega
       · rfl
     have last : g 92=true := by

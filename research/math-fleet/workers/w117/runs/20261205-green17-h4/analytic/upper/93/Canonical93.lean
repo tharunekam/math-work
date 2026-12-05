@@ -69,8 +69,9 @@ theorem tally_agrees {r : Fin 278 → Bool} (n s : Nat) (fits : s+n≤278) :
   induction n generalizing s with
   | zero => rfl
   | succ n ih =>
-    simp only [tally,withEndpoint,if_neg (show s≠278 by omega)]
-    exact congrArg _ (ih (s+1) (by omega))
+    change (if withEndpoint r s then 1 else 0)+tally (withEndpoint r) (s+1) n =
+      (if color r s then 1 else 0)+tally (color r) (s+1) n
+    rw [show withEndpoint r s=color r s by simp [withEndpoint,show s≠278 by omega],ih (s+1) (by omega)]
 
 theorem upper83_if_missing (checked : Segments.WindowBound 93 28) (r : Fin 278 → Bool)
     (hr : Green17Dyadic.RedFree r) (missing : ¬Green17Dyadic.Conclusion r) : (redPoints r).card≤83 := by
