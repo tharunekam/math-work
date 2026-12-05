@@ -22,11 +22,15 @@ theorem exists_integer_open_negligible_mass (A : Type) [CommRing A] [IsDomain A]
         (𝓝[>] 0) (𝓝 (0 : ℝ)) := by
   obtain ⟨z, hz, d, M, hdim, hbound⟩ := PointBounds.intrinsic_integer_open_point_bound A
   let T := Localization.Away (z : A)
-  letI : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  let alg : Algebra ℤ T := inferInstance
+  have fg : @Algebra.FiniteType ℤ T _ _ alg :=
+    Algebra.FiniteType.trans (S := A) inferInstance inferInstance
+  have forAlg (u : Algebra ℤ T) : @Algebra.FiniteType ℤ T _ _ u := by
+    exact (Subsingleton.elim alg u) ▸ fg
   letI : Algebra (RingOfIntegers ℚ) T :=
     ((algebraMap ℤ T).comp Rat.ringOfIntegersEquiv.toRingHom).toAlgebra
-  refine ⟨z, hz, d, hdim, lower_dimensional_mass_order_zero ℚ T d M ?_⟩
+  refine ⟨z, hz, d, hdim, @lower_dimensional_mass_order_zero ℚ T _ _ _ _ (forAlg _) d M ?_⟩
   intro p F _ _ _
-  exact (coefficient_points_le_ambient ℚ T p F).trans (hbound F).2
+  exact (@coefficient_points_le_ambient ℚ T _ _ _ _ (forAlg _) p F _ _ _).trans (hbound F).2
 
 end ProfiniteDomain.ArithmeticGlobalMass
