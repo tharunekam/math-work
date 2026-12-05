@@ -1,0 +1,32 @@
+name: Check the 181 remaining canonical Green17 guards in positions 1200 through 1800
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-frontier6]
+    paths: ['.github/workflows/w117-frontier6-uncovered181.yml']
+permissions:
+  contents: read
+jobs:
+  solve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting
+            research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/historical-six/HistoricalCover.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/inputs
+          sparse-checkout-cone-mode: false
+      - name: Replay every successful original AP tree and save complete mixed-sign inputs
+        run: python3 evidence/research/math-fleet/audits/20261205-w117-frontier6/full-kernel-partition/strongest/hitting/direct-1200-1800/only_uncovered.py evidence "${{ matrix.part }}" 12
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-181-exact-source-guards-part-${{ matrix.part }}
+          path: receipts
