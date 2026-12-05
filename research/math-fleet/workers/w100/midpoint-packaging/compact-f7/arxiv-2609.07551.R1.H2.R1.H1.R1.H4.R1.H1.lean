@@ -36,6 +36,922 @@ open scoped ContDiff InnerProductSpace
 
 namespace EuclideanMidpointRigidity
 
+abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+def cubicSubspace (d : ℕ) :
+    Submodule ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) where
+  carrier := {B | (∀ u v, B u v = B v u) ∧
+    ∀ u v w, ⟪B u v, w⟫_ℝ = ⟪v, B u w⟫_ℝ}
+  zero_mem' := by simp
+  add_mem' := by
+    rintro B D ⟨hB, hB'⟩ ⟨hD, hD'⟩
+    exact ⟨fun u v ↦ by simp [hB u v, hD u v],
+      fun u v w ↦ by simp [inner_add_left, inner_add_right, hB', hD']⟩
+  smul_mem' := by
+    rintro a B ⟨hB, hB'⟩
+    exact ⟨fun u v ↦ by simp [hB u v],
+      fun u v w ↦ by simp [real_inner_smul_left, real_inner_smul_right, hB']⟩
+
+abbrev Cubic (d : ℕ) : Type := cubicSubspace d
+
+section
+
+instance cubicNormedAddCommGroup (d : ℕ) : NormedAddCommGroup (Cubic d) :=
+  Submodule.normedAddCommGroup (𝕜 := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicNormedSpace (d : ℕ) : NormedSpace ℝ (Cubic d) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicMulAction (d : ℕ) : MulAction ℝ (Cubic d) :=
+  (cubicNormedSpace d).toModule.toDistribMulAction.toMulAction
+
+end
+
+variable {d : ℕ}
+
+def K (c : (Cubic d)) (u v : (Space d)) : (Space d) := c.val u v
+
+noncomputable abbrev midpointTime : ℝ := 1 / 2
+
+def obstruction (c : (Cubic d)) (J : (Space d) →L[ℝ] (Cubic d)) (h : (Space d)) : (Space d) :=
+  2 • K c h (K (J h) h h) + 5 • K (J (K c h h)) h h - 4 • K (J h) h (K c h h)
+
+@[simp] theorem K_add_coeff (c a : (Cubic d)) (u v : (Space d)) :
+    K (c + a) u v = K c u v + K a u v := rfl
+
+@[simp] theorem K_add_left (c : (Cubic d)) (u v w : (Space d)) :
+    K c (u + v) w = K c u w + K c v w := by simp [K]
+
+@[simp] theorem K_smul_left (c : (Cubic d)) (r : ℝ) (u v : (Space d)) :
+    K c (r • u) v = r • K c u v := by simp [K]
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+
+open Set MeasureTheory
+open scoped Interval
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+
+theorem velocity_secant_bound (x v a : ℝ → V) (M : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t‖ ≤ M)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ‖v t - (x 1 - x 0)‖ ≤ M := by
+  have hM : 0 ≤ M := (norm_nonneg (a 0)).trans (ha 0 (by norm_num))
+  have hvc : ContinuousOn v (Icc (0 : ℝ) 1) :=
+    fun s hs ↦ (hv s hs).continuousAt.continuousWithinAt
+  have hvi : IntervalIntegrable v volume 0 1 :=
+    hvc.intervalIntegrable_of_Icc (by norm_num)
+  have hFTC : (∫ s in (0 : ℝ)..1, v s) = x 1 - x 0 := by
+    apply intervalIntegral.integral_eq_sub_of_hasDerivAt _ hvi
+    simpa only [uIcc_of_le (show (0 : ℝ) ≤ 1 by norm_num)] using hx
+  have hid : (∫ s in (0 : ℝ)..1, (v t - v s)) = v t - (x 1 - x 0) := by
+    rw [intervalIntegral.integral_sub intervalIntegrable_const hvi,
+      intervalIntegral.integral_const, hFTC]
+    simp
+  rw [← hid]
+  have hbound : ∀ s ∈ Ι (0 : ℝ) 1, ‖v t - v s‖ ≤ M := by
+    intro s hs
+    have hs' : s ∈ Icc (0 : ℝ) 1 := by
+      have hs'' : s ∈ Ioc (0 : ℝ) 1 := by simpa using hs
+      exact ⟨le_of_lt hs''.1, hs''.2⟩
+    have hmean := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
+      (fun u hu ↦ (hv u hu).hasDerivWithinAt) ha (convex_Icc (0 : ℝ) 1) hs' ht
+    have hdist : ‖t - s‖ ≤ (1 : ℝ) := by
+      rw [Real.norm_eq_abs]
+      exact abs_le.mpr ⟨by linarith [ht.1, hs'.2], by linarith [ht.2, hs'.1]⟩
+    exact hmean.trans ((mul_le_mul_of_nonneg_left hdist hM).trans_eq (mul_one M))
+  simpa using intervalIntegral.norm_integral_le_of_norm_le_const hbound
+
+theorem position_chord_bound (x v a : ℝ → V) (M : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t‖ ≤ M)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ‖x t - ((1 - t) • x 0 + t • x 1)‖ ≤ M := by
+  have hM : 0 ≤ M := (norm_nonneg (a 0)).trans (ha 0 (by norm_num))
+  let y : ℝ → V := fun s ↦ x s - (x 0 + s • (x 1 - x 0))
+  have hy : ∀ s ∈ Icc (0 : ℝ) 1,
+      HasDerivWithinAt y (v s - (x 1 - x 0)) (Icc (0 : ℝ) 1) s := by
+    intro s hs
+    simpa [y] using ((hx s hs).fun_sub ((hasDerivAt_id s).smul_const (x 1 - x 0) |>.const_add (x 0))).hasDerivWithinAt
+  have hb : ∀ s ∈ Icc (0 : ℝ) 1, ‖v s - (x 1 - x 0)‖ ≤ M :=
+    fun s hs ↦ velocity_secant_bound x v a M hx hv ha s hs
+  have hmean := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le hy hb
+    (convex_Icc (0 : ℝ) 1) (show (0 : ℝ) ∈ Icc (0 : ℝ) 1 by norm_num) ht
+  have hform : y t - y 0 = x t - ((1 - t) • x 0 + t • x 1) := by
+    dsimp [y]
+    module
+  rw [hform] at hmean
+  have hdist : ‖t - 0‖ ≤ (1 : ℝ) := by simpa [Real.norm_eq_abs, abs_of_nonneg ht.1] using ht.2
+  exact hmean.trans ((mul_le_mul_of_nonneg_left hdist hM).trans_eq (mul_one M))
+
+theorem dirichlet_velocity_bound (x v a : ℝ → V) (M : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t‖ ≤ M)
+    (hx0 : x 0 = 0) (hx1 : x 1 = 0)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : ‖v t‖ ≤ M := by
+  simpa only [hx0, hx1, sub_self, sub_zero] using
+    velocity_secant_bound x v a M hx hv ha t ht
+
+theorem dirichlet_position_bound (x v a : ℝ → V) (M : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t‖ ≤ M)
+    (hx0 : x 0 = 0) (hx1 : x 1 = 0)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : ‖x t‖ ≤ M := by
+  simpa only [hx0, hx1, smul_zero, add_zero, sub_zero] using
+    position_chord_bound x v a M hx hv ha t ht
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set MeasureTheory
+
+noncomputable section
+
+namespace EuclideanMidpointRigidity
+
+abbrev UnitInterval := Icc (0 : ℝ) 1
+abbrev AccelerationCurve (dim : ℕ) := C(UnitInterval, Space dim)
+abbrev PhaseCurve (dim : ℕ) := C(UnitInterval, Space dim × Space dim)
+
+variable {dim : ℕ}
+
+def pathExtend (f : (AccelerationCurve dim)) (t : ℝ) : (Space dim) :=
+  f (projIcc 0 1 (by norm_num) t)
+
+theorem continuous_pathExtend (f : (AccelerationCurve dim)) : Continuous (pathExtend f) :=
+  f.continuous.comp continuous_projIcc
+
+theorem pathExtend_mem (f : (AccelerationCurve dim)) (t : ℝ) (ht : t ∈ UnitInterval) :
+    pathExtend f t = f ⟨t, ht⟩ := by simp [pathExtend, projIcc_of_mem, ht]
+
+def pathPrimitive (f : (AccelerationCurve dim)) (t : ℝ) : (Space dim) := ∫ s in (0 : ℝ)..t, pathExtend f s
+
+theorem hasDerivAt_pathPrimitive (f : (AccelerationCurve dim)) (t : ℝ) :
+    HasDerivAt (pathPrimitive f) (pathExtend f t) t := by
+  exact intervalIntegral.integral_hasDerivAt_right
+    ((continuous_pathExtend f).intervalIntegrable _ _)
+    (continuous_pathExtend f).aestronglyMeasurable.stronglyMeasurableAtFilter
+    (continuous_pathExtend f).continuousAt
+
+theorem continuous_pathPrimitive (f : (AccelerationCurve dim)) : Continuous (pathPrimitive f) :=
+  continuous_iff_continuousAt.mpr fun t => (hasDerivAt_pathPrimitive f t).continuousAt
+
+def pathSecondPrimitive (f : (AccelerationCurve dim)) (t : ℝ) : (Space dim) :=
+  ∫ s in (0 : ℝ)..t, pathPrimitive f s
+
+theorem hasDerivAt_pathSecondPrimitive (f : (AccelerationCurve dim)) (t : ℝ) :
+    HasDerivAt (pathSecondPrimitive f) (pathPrimitive f t) t := by
+  exact intervalIntegral.integral_hasDerivAt_right
+    ((continuous_pathPrimitive f).intervalIntegrable _ _)
+    (continuous_pathPrimitive f).aestronglyMeasurable.stronglyMeasurableAtFilter
+    (continuous_pathPrimitive f).continuousAt
+
+def greenPosition (f : (AccelerationCurve dim)) (t : ℝ) : (Space dim) :=
+  pathSecondPrimitive f t - t • pathSecondPrimitive f 1
+
+def greenVelocity (f : (AccelerationCurve dim)) (t : ℝ) : (Space dim) :=
+  pathPrimitive f t - pathSecondPrimitive f 1
+
+theorem hasDerivAt_greenPosition (f : (AccelerationCurve dim)) (t : ℝ) :
+    HasDerivAt (greenPosition f) (greenVelocity f t) t := by
+  convert! (hasDerivAt_pathSecondPrimitive f t).fun_sub
+    ((hasDerivAt_id t).smul_const (pathSecondPrimitive f 1)) using 1
+  simp [greenVelocity]
+
+theorem hasDerivAt_greenVelocity (f : (AccelerationCurve dim)) (t : ℝ) :
+    HasDerivAt (greenVelocity f) (pathExtend f t) t :=
+  (hasDerivAt_pathPrimitive f t).sub_const _
+
+@[simp] theorem greenPosition_zero (f : (AccelerationCurve dim)) : greenPosition f 0 = 0 := by
+  simp [greenPosition, pathSecondPrimitive]
+
+@[simp] theorem greenPosition_one (f : (AccelerationCurve dim)) : greenPosition f 1 = 0 := by
+  simp [greenPosition]
+
+def greenPath (f : (AccelerationCurve dim)) : (PhaseCurve dim) :=
+  ⟨fun t => (greenPosition f t, greenVelocity f t),
+    ((continuous_iff_continuousAt.mpr fun t => (hasDerivAt_greenPosition f t).continuousAt).prodMk
+    (continuous_iff_continuousAt.mpr fun t => (hasDerivAt_greenVelocity f t).continuousAt)).comp
+      continuous_subtype_val⟩
+
+theorem norm_greenPath_le (f : (AccelerationCurve dim)) : ‖greenPath f‖ ≤ ‖f‖ := by
+  apply (ContinuousMap.norm_le _ (norm_nonneg _)).mpr
+  intro t
+  change max ‖greenPosition f t‖ ‖greenVelocity f t‖ ≤ ‖f‖
+  apply max_le
+  · exact dirichlet_position_bound (greenPosition f) (greenVelocity f) (pathExtend f) ‖f‖
+      (fun t _ => hasDerivAt_greenPosition f t) (fun t _ => hasDerivAt_greenVelocity f t)
+      (fun t ht => by rw [pathExtend_mem f t ht]; exact f.norm_coe_le_norm _)
+      (greenPosition_zero f) (greenPosition_one f) t t.property
+  · exact dirichlet_velocity_bound (greenPosition f) (greenVelocity f) (pathExtend f) ‖f‖
+      (fun t _ => hasDerivAt_greenPosition f t) (fun t _ => hasDerivAt_greenVelocity f t)
+      (fun t ht => by rw [pathExtend_mem f t ht]; exact f.norm_coe_le_norm _)
+      (greenPosition_zero f) (greenPosition_one f) t t.property
+
+theorem pathPrimitive_add (f g : (AccelerationCurve dim)) (t : ℝ) :
+    pathPrimitive (f+g) t = pathPrimitive f t + pathPrimitive g t := by
+  exact intervalIntegral.integral_add
+    ((continuous_pathExtend f).intervalIntegrable _ _) ((continuous_pathExtend g).intervalIntegrable _ _)
+
+theorem pathPrimitive_smul (r : ℝ) (f : (AccelerationCurve dim)) (t : ℝ) :
+    pathPrimitive (r • f) t = r • pathPrimitive f t := by
+  exact intervalIntegral.integral_smul r _
+
+theorem pathSecondPrimitive_add (f g : (AccelerationCurve dim)) (t : ℝ) :
+    pathSecondPrimitive (f+g) t = pathSecondPrimitive f t + pathSecondPrimitive g t := by
+  simp only [pathSecondPrimitive, pathPrimitive_add]
+  exact intervalIntegral.integral_add
+    ((continuous_pathPrimitive f).intervalIntegrable _ _) ((continuous_pathPrimitive g).intervalIntegrable _ _)
+
+theorem pathSecondPrimitive_smul (r : ℝ) (f : (AccelerationCurve dim)) (t : ℝ) :
+    pathSecondPrimitive (r • f) t = r • pathSecondPrimitive f t := by
+  simp only [pathSecondPrimitive, pathPrimitive_smul, intervalIntegral.integral_smul]
+
+def greenLinear : (AccelerationCurve dim) →ₗ[ℝ] (PhaseCurve dim) where
+  toFun := greenPath
+  map_add' f g := by
+    ext t : 1
+    apply Prod.ext <;> simp [greenPath, greenPosition, greenVelocity,
+      pathPrimitive_add, pathSecondPrimitive_add] <;> module
+  map_smul' r f := by
+    ext t : 1
+    apply Prod.ext <;> simp [greenPath, greenPosition, greenVelocity,
+      pathPrimitive_smul, pathSecondPrimitive_smul] <;> module
+
+def greenOperator : (AccelerationCurve dim) →L[ℝ] (PhaseCurve dim) :=
+  greenLinear.mkContinuous 1 (fun f => by
+    change ‖greenPath f‖ ≤ 1 * ‖f‖
+    simpa using norm_greenPath_le f)
+
+@[simp] theorem greenOperator_apply (f : (AccelerationCurve dim)) (t : UnitInterval) :
+    greenOperator f t = (greenPosition f t, greenVelocity f t) := rfl
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+open Set Metric
+
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+def IsGeodesicSegment (C : (Space d) → (Cubic d)) (σ : ℝ) (γ v : ℝ → (Space d)) : Prop :=
+  (∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt γ (v t) t) ∧
+  (∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (-σ • K (C (γ t)) (v t) (v t)) t)
+
+def IsShortGeodesic (C : (Space d) → (Cubic d)) (σ : ℝ) (p : (Space d)) (r : ℝ)
+    (P Q : (Space d)) (γ v : ℝ → (Space d)) : Prop :=
+  IsGeodesicSegment C σ γ v ∧ γ 0 = P ∧ γ 1 = Q ∧
+    ∀ t ∈ Icc (0 : ℝ) 1, ‖γ t - p‖ < r ∧ ‖v t‖ < r
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set Metric
+open scoped NNReal
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+noncomputable section
+
+section PathContraction
+
+variable {T V W : Type*} [TopologicalSpace T] [CompactSpace T]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+  [NormedAddCommGroup W] [NormedSpace ℝ W]
+
+end PathContraction
+
+def affinePhase (P Q : (Space dim)) : (PhaseCurve dim) :=
+  ⟨fun t => (P + (t : ℝ) • (Q - P), Q - P), by fun_prop⟩
+
+end
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+open Set
+open scoped ContDiff InnerProductSpace
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+def liftStep (a : ℝ) (J : (Space d) →L[ℝ] (Cubic d)) (e : (Space d)) : (Space d) := (2*a)⁻¹ • K (J e) e e
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+open Set
+
+variable {d : ℕ} {Ω : Set (Space d)} {C : Space d → Cubic d}
+
+def QuarticOn (Ω : Set (Space d)) (C : Space d → Cubic d) : Prop :=
+  ∀ ⦃p⦄, p ∈ Ω → ∀ h, obstruction (C p) (fderiv ℝ C p) h = 0
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+def sectionValue (C : (Space d) → (Cubic d)) (e : (Space d) → (Space d)) (p : (Space d)) : ℝ :=
+  ⟪K (C p) (e p) (e p),e p⟫_ℝ
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff InnerProductSpace Topology
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+def directionProfile (z : (Space d)) : (Cubic d) →L[ℝ] ℝ :=
+  (innerSL ℝ z).comp (((ContinuousLinearMap.apply ℝ (Space d) z).comp
+    (ContinuousLinearMap.apply ℝ ((Space d) →L[ℝ] (Space d)) z)).comp (cubicSubspace d).subtypeL)
+
+theorem directionProfile_apply (z : (Space d)) (c : (Cubic d)) :
+    directionProfile z c = ⟪K c z z,z⟫_ℝ := by
+  change ⟪z,K c z z⟫_ℝ = _
+  exact real_inner_comm _ _
+
+def amplitude (c : (Cubic d)) : ℝ :=
+  sSup ((fun z : (Space d) ↦ directionProfile z c) '' closedBall 0 1)
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+abbrev SpatialForm (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (n : ℕ) :=
+  ContinuousMultilinearMap ℝ (fun _ : Fin n ↦ U) V
+
+def symmetricPart {n : ℕ} (B : SpatialForm U V n) : SpatialForm U V n :=
+  (Fintype.card (Equiv.Perm (Fin n)) : ℝ)⁻¹ •
+    ∑ σ : Equiv.Perm (Fin n), B.domDomCongr σ
+
+def listForm (B : ∀ k, SpatialForm U V k) (vs : List U) : V :=
+  symmetricPart (B vs.length) vs.get
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+inductive Tree where
+  | direction
+  | k (u v : Tree)
+  | j (p u v : Tree)
+  | hess (p q u v : Tree)
+  | third (p q r u v : Tree)
+  | fourth (p q r s u v : Tree)
+  deriving DecidableEq, Inhabited, Repr
+
+def Tree.code : Tree → List ℕ
+  | .direction => [0]
+  | .k u v => 1 :: (u.code ++ v.code)
+  | .j p u v => 2 :: (p.code ++ u.code ++ v.code)
+  | .hess p q u v => 3 :: (p.code ++ q.code ++ u.code ++ v.code)
+  | .third p q r u v => 4 :: (p.code ++ q.code ++ r.code ++ u.code ++ v.code)
+  | .fourth p q r s u v => 5 :: (p.code ++ q.code ++ r.code ++ s.code ++ u.code ++ v.code)
+
+def lexLE : List ℕ → List ℕ → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a = b then lexLE as bs else decide (a < b)
+
+def insertTree (x : Tree) : List Tree → List Tree
+  | [] => [x]
+  | y :: ys => if lexLE x.code y.code then x :: y :: ys else y :: insertTree x ys
+
+def branch (spatial : List Tree) (l r : Tree) : Option Tree :=
+  match spatial with
+  | [] => some (.k l r)
+  | [a] => some (.j a l r)
+  | [a,b] => some (.hess a b l r)
+  | [a,b,c] => some (.third a b c l r)
+  | [a,b,c,d] => some (.fourth a b c d l r)
+  | _ => none
+
+def product (spatial : List Tree) (u v : Tree) : Option Tree :=
+  let args := spatial.foldr insertTree []
+  if lexLE u.code v.code then branch args u v else branch args v u
+
+structure Term where
+  tree : Tree
+  power : ℕ
+  coeff : ℚ
+  deriving DecidableEq, Inhabited, Repr
+
+abbrev TimePolynomial := List Term
+
+def scale (s : ℚ) (p : TimePolynomial) : TimePolynomial :=
+  p.map (fun m ↦ {m with coeff := s*m.coeff})
+
+section Evaluation
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+def Term.value (m : Term) (f : Tree → V) (t : ℝ) : V :=
+  ((m.coeff:ℝ)*t^m.power) • f m.tree
+
+def value (p : TimePolynomial) (f : Tree → V) (t : ℝ) : V :=
+  (p.map (fun m ↦ m.value f t)).sum
+
+end Evaluation
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+def canonical : Tree → Tree
+  | .direction => .direction
+  | t@(.k u v) => (product [] (canonical u) (canonical v)).getD t
+  | t@(.j p u v) => (product [canonical p] (canonical u) (canonical v)).getD t
+  | t@(.hess p q u v) => (product [canonical p,canonical q] (canonical u) (canonical v)).getD t
+  | t@(.third p q r u v) =>
+    (product [canonical p,canonical q,canonical r] (canonical u) (canonical v)).getD t
+  | t@(.fourth p q r s u v) =>
+    (product [canonical p,canonical q,canonical r,canonical s] (canonical u) (canonical v)).getD t
+
+def literal (rows : List (ℚ × Tree)) : TimePolynomial :=
+  rows.map fun (q,t) ↦ ⟨canonical t,0,q⟩
+
+def affineSixth : TimePolynomial :=
+  let h := Tree.direction
+  let k := Tree.k h h
+  let l := Tree.k h k
+  let m := Tree.k h l
+  let n := Tree.k k k
+  let L := Tree.k h
+  let U := Tree.j h k h
+  let V := Tree.j k h h
+  let T := Tree.j h h h
+  scale (1/180) (literal [
+    (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
+    (2,L (.k k T)), (4,L (.j h l h)), (12,L (.j h k k)),
+    (-18,L (.j k k h)), (-6,L (.j l h h)),
+    (12,.k k (L T)), (-16,.k k U), (26,.k k V), (-12,.k l T),
+    (24,.j h m h), (-8,.j h n h), (-4,.j h l k),
+    (-32,.j k l h), (9,.j k k k), (12,.j l k h),
+    (-22,.j m h h), (14,.j n h h)])
+
+def higherSixth : TimePolynomial :=
+  let h := Tree.direction
+  let k := Tree.k h h
+  let U := Tree.j h h h
+  let V := Tree.hess h h h h
+  let W := Tree.third h h h h h
+  literal [
+    (1/90,.k h W), (-1/45,.j h h V), (7/180,.j V h h),
+    (-1/180,.hess h h h U), (1/60,.hess h U h h),
+    (-1/45,.third h h h h k), (1/40,.third h h k h h)]
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+abbrev Derivatives (d : ℕ) := ∀ k, SpatialForm (Space d) (Cubic d) k
+
+def Tree.realize (D : Derivatives d) (z : (Space d)) : Tree → (Space d)
+  | .direction => z
+  | .k u v => K (listForm D []) (u.realize D z) (v.realize D z)
+  | .j p u v => K (listForm D [p.realize D z]) (u.realize D z) (v.realize D z)
+  | .hess p q u v => K (listForm D [p.realize D z,q.realize D z]) (u.realize D z) (v.realize D z)
+  | .third p q r u v => K (listForm D [p.realize D z,q.realize D z,r.realize D z])
+      (u.realize D z) (v.realize D z)
+  | .fourth p q r s u v => K (listForm D [p.realize D z,q.realize D z,r.realize D z,s.realize D z])
+      (u.realize D z) (v.realize D z)
+
+def fieldDerivatives (C : (Space d) → (Cubic d)) (p : (Space d)) : Derivatives d :=
+  fun k ↦ iteratedFDeriv ℝ k C p
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
+
+def directional (f : E → F) (w : E) (p : E) := fderiv ℝ f p w
+
+def directions (f : E → F) : List E → E → F
+  | [] => f
+  | w::ws => directional (directions f ws) w
+
+namespace directions
+
+end directions
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def dirichletInput (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (y : (C(I,E))) : (C(I,E)) := y-G (f.comp y)
+
+variable [CompleteSpace E]
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Metric Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+def geodesicForce (C : (Space d) → Cubic d) (σ : ℝ) (z : ((Space d) × (Space d))) := -σ • K (C z.1) z.2 z.2
+
+structure SmoothEndpointFamily (C : (Space d) → Cubic d) (σ : ℝ) (p : (Space d)) (r : ℝ) where
+  domain : Set ((Space d) × (Space d))
+  isOpen : IsOpen domain
+  center : (p,p) ∈ domain
+  phase : ((Space d) × (Space d)) → (PhaseCurve d)
+  smooth : ContDiffOn ℝ ∞ phase domain
+  rest : phase (p,p)=ContinuousMap.const UnitInterval (p,0)
+  force : C(((Space d) × (Space d)),(Space d))
+  smoothForce : ContDiff ℝ ∞ (force : ((Space d) × (Space d)) → (Space d))
+  forceGerm : ∀ q ∈ domain, ∀ t : UnitInterval, (force : ((Space d) × (Space d)) → (Space d)) =ᶠ[𝓝 (phase q t)] geodesicForce C σ
+  equation : ∀ q ∈ domain, phase q=affinePhase q.1 q.2+greenOperator (force.comp (phase q))
+  regular : ∀ q ∈ domain, (fderiv ℝ (dirichletInput greenOperator force) (phase q)).IsInvertible
+  small : ∀ q ∈ domain, dist (phase q) (ContinuousMap.const UnitInterval (p,0))< r
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+def middleParameter : UnitInterval := ⟨midpointTime,by constructor <;> norm_num [midpointTime]⟩
+
+namespace SmoothEndpointFamily
+variable {C : Space d → Cubic d} {σ r : ℝ} {p : Space d} (F : SmoothEndpointFamily C σ p r)
+
+end SmoothEndpointFamily
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+open Jet
+
+variable {d : ℕ}
+
+structure MidpointJetEquations (Ω : Set (Space d)) (C : Space d → Cubic d) : Prop where
+  quartic : QuarticOn Ω C
+  sixth : ∀ ⦃p⦄, p ∈ Ω → ∀ z : Space d,
+    let f := Tree.realize (fieldDerivatives C p) z
+    value affineSixth f 0 + value higherSixth f 0 = 0
+
+theorem MidpointJetEquations.mono {Ω V : Set (Space d)} {C : Space d → Cubic d}
+    (h : MidpointJetEquations Ω C) (hV : V ⊆ Ω) : MidpointJetEquations V C :=
+  ⟨fun _ hp ↦ h.quartic (hV hp),fun _ hp ↦ h.sixth (hV hp)⟩
+
+end EuclideanMidpointRigidity
+
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+structure LiftedSection (d : ℕ) where
+  domain : Set (Space d)
+  field : Space d → Cubic d
+  axis : Space d → Space d
+  isOpen : IsOpen domain
+  smooth : ContDiffOn ℝ ∞ field domain
+  smoothAxis : ContDiffOn ℝ ∞ axis domain
+  equations : MidpointJetEquations domain field
+  unit : ∀ p ∈ domain, ‖axis p‖=1
+  critical : ∀ p ∈ domain, K (field p) (axis p) (axis p)=sectionValue field axis p • axis p
+  positive : ∀ p ∈ domain, 0< sectionValue field axis p
+  lift : ∀ p ∈ domain, fderiv ℝ axis p (axis p)=liftStep (sectionValue field axis p) (fderiv ℝ field p) (axis p)
+  fixedHeight : ∃ a : ℝ, ∀ p ∈ domain, amplitude (field p) = a
+
+namespace LiftedSection
+variable (S : LiftedSection d)
+
+def a := sectionValue S.field S.axis
+end LiftedSection
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped Topology ContDiff InnerProductSpace
+namespace EuclideanMidpointRigidity.LiftedSection
+variable {d : ℕ} (S : LiftedSection d)
+
+def Maximizes (p : (Space d)) : Prop := ∀ z : (Space d), ‖z‖=1 → ⟪K (S.field p) z z,z⟫_ℝ ≤ S.a p
+
+end EuclideanMidpointRigidity.LiftedSection
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+structure OrientedEndpointChart (C : (Space d) → Cubic d) (p : (Space d)) where
+  plusRadius : ℝ
+  minusRadius : ℝ
+  positivePlus : 0< plusRadius
+  positiveMinus : 0< minusRadius
+  plus : SmoothEndpointFamily C 1 p plusRadius
+  minus : SmoothEndpointFamily C (-1) p minusRadius
+  domain : Set ((Space d) × (Space d))
+  isOpen : IsOpen domain
+  center : (p,p) ∈ domain
+  plusDomain : ∀ q ∈ domain, q ∈ plus.domain
+  minusDomain : ∀ q ∈ domain, q.swap ∈ minus.domain
+  plusUnique : ∀ q ∈ domain, ∀ x v, IsShortGeodesic C 1 p plusRadius q.1 q.2 x v →
+    ∀ t : UnitInterval, plus.phase q t=(x t,v t)
+  minusUnique : ∀ q ∈ domain, ∀ x v, IsShortGeodesic C (-1) p minusRadius q.2 q.1 x v →
+    ∀ t : UnitInterval, minus.phase q.swap t=(x t,v t)
+  law : ∀ q ∈ domain, (plus.phase q middleParameter).1 + (minus.phase q.swap middleParameter).1=q.1+q.2
+
+namespace OrientedEndpointChart
+variable {C : Space d → Cubic d} {p : Space d} (D : OrientedEndpointChart C p)
+
+end OrientedEndpointChart
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.Horizontal
+variable {d : ℕ}
+
+def doubleShift (c : (Cubic d)) (h : (Space d)) (a : ℝ) (v : (Space d)) := (2:ℝ) • K c h v+a • v
+def tenShift (c : (Cubic d)) (h : (Space d)) (a : ℝ) (v : (Space d)) := (10:ℝ) • K c h v-(2*a) • v
+def transport (c : (Cubic d)) (h : (Space d)) (a : ℝ) (l : (Space d)) := tenShift c h a (doubleShift c h a l)
+
+end EuclideanMidpointRigidity.Horizontal
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+structure HorizontalPatch (S : LiftedSection d) : Prop where
+  maximizes : ∀ q ∈ S.domain, S.Maximizes q
+  charts : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)
+  horizontal : ∀ q ∈ S.domain, ∀ l, fderiv ℝ S.axis q (Horizontal.transport (S.field q) (S.axis q) (S.a q) l)=0
+  rawAxial : ∀ q ∈ S.domain, fderiv ℝ S.field q (S.axis q) = 0
+
+namespace HorizontalPatch
+variable {S : LiftedSection d} (H : HorizontalPatch S)
+include H
+
+end HorizontalPatch
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.LiftedSection
+variable {d : ℕ} (S : LiftedSection d)
+
+def idempotent (p : (Space d)) := (S.a p)⁻¹ • S.axis p
+
+end EuclideanMidpointRigidity.LiftedSection
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+namespace HorizontalPatch
+variable {S : LiftedSection d} (H : HorizontalPatch S)
+
+def InactiveThrough (S : LiftedSection d) (n : ℕ) := ∀ xs : List (Space d), xs.length≤ n →
+  ∀ q ∈ S.domain, fderiv ℝ S.field q (directions S.axis xs q)=0
+
+end HorizontalPatch
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+def fixedDirections (C : (Space d) → (Cubic d)) (W : Set (Space d)) : Submodule ℝ (Space d) where
+  carrier := {z | ∀ p ∈ W, fderiv ℝ C p z=0 ∧ ∀ l v, K (fderiv ℝ C p l) z v=0}
+  zero_mem' := by simp [K]
+  add_mem' := by
+    intro a b ha hb p hp
+    obtain ⟨h₁,h₂⟩ := ha p hp
+    obtain ⟨h₃,h₄⟩ := hb p hp
+    exact ⟨(LinearMap.ker (fderiv ℝ C p).toLinearMap).add_mem h₁ h₃, fun l v ↦ by rw [K_add_left,h₂,h₄,add_zero]⟩
+  smul_mem' := by
+    intro a b hb p hp
+    obtain ⟨h₁,h₂⟩ := hb p hp
+    exact ⟨(LinearMap.ker (fderiv ℝ C p).toLinearMap).smul_mem a h₁, fun l v ↦ by rw [K_smul_left,h₂,smul_zero]⟩
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+class ScalarJetAmplitude : Prop where
+  constant : ∀ (n : ℕ) (U : Set (Space n)) (G : Space n → Cubic n),
+    IsOpen U → IsPreconnected U → ContDiffOn ℝ ∞ G U → MidpointJetEquations U G →
+    ∃ a : ℝ, ∀ p ∈ U, amplitude (G p) = a
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+open OMA.S_arxiv_2609_07551
+
+namespace MidpointCatalogBridge
+
+theorem symmetric_tensor {d : ℕ} {B : ConnectionTensor d} (h : CubicSymmetric B) :
+    (∀ u v, B u v = B v u) ∧
+      ∀ u v w, inner ℝ (B u v) w = inner ℝ v (B u w) := by
+  refine ⟨fun u v => ext_inner_right ℝ (fun w => (h u v w).1), ?_⟩
+  intro u v w
+  exact (h u v w).2.trans (real_inner_comm v (B u w))
+
+theorem smooth_lift {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (S : Submodule ℝ W) {Ω : Set V} {B : V → W}
+    (hB : ContDiffOn ℝ ∞ B Ω) (hS : ∀ x ∈ Ω, B x ∈ S) :
+    ∃ C : V → S, ContDiffOn ℝ ∞ C Ω ∧ ∀ x ∈ Ω, (C x : W) = B x := by
+  obtain ⟨T,hT⟩ := S.exists_isCompl
+  let L := (S.projectionOnto T hT).toContinuousLinearMap
+  refine ⟨L ∘ B, L.contDiff.comp_contDiffOn hB, ?_⟩
+  intro x hx
+  change ((S.projectionOnto T hT (B x) : S) : W) = B x
+  rw [Submodule.projectionOnto_apply_of_mem_left hT (hS x hx)]
+
+theorem two_derivatives {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {X V₁ A : ℝ → V} (hX : ∀ t, HasDerivAt X (V₁ t) t)
+    (hV : ∀ t, HasDerivAt V₁ (A t) t) (hA : Continuous A) : ContDiff ℝ 2 X := by
+  have dX : deriv X = V₁ := funext fun t => (hX t).deriv
+  have dV : deriv V₁ = A := funext fun t => (hV t).deriv
+  change ContDiff ℝ (1 + 1) X
+  apply contDiff_succ_iff_deriv.mpr
+  refine ⟨fun t => (hX t).differentiableAt, by simp, ?_⟩
+  rw [dX]
+  exact contDiff_one_iff_deriv.mpr ⟨fun t => (hV t).differentiableAt, dV.symm ▸ hA⟩
+
+theorem registered_geodesic {d : ℕ} {Ω : Set (Space d)}
+    {B : Space d → ConnectionTensor d} {X V A : ℝ → Space d}
+    (hX : ∀ t, HasDerivAt X (V t) t) (hV : ∀ t, HasDerivAt V (A t) t)
+    (hA : Continuous A) (hΩ : MapsTo X (Icc 0 1) Ω)
+    (hforce : ∀ t ∈ Ioo (0:ℝ) 1, A t = -(B (X t) (V t) (V t))) :
+    Geodesic Ω B X := by
+  refine ⟨hΩ, fun _ _ => (two_derivatives hX hV hA).contDiffAt, ?_⟩
+  have dX : deriv X = V := funext fun t => (hX t).deriv
+  intro t ht
+  rw [dX, (hV t).deriv, hforce t ht, neg_add_cancel]
+
+end MidpointCatalogBridge
+end
+
+section
+
+noncomputable section
+
+open Set Metric
+open scoped ContDiff InnerProductSpace
+
+namespace EuclideanMidpointRigidity
+
 section
 
 end
@@ -44,16 +960,10 @@ variable {d : ℕ}
 
 theorem K_symm (c : (Cubic d)) (u v : (Space d)) : K c u v = K c v u := c.property.1 u v
 
-theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
-    ⟪K c u v, w⟫_ℝ = ⟪v, K c u w⟫_ℝ := c.property.2 u v w
-
 @[simp] theorem K_sub_coeff (c a : (Cubic d)) (u v : (Space d)) :
     K (c - a) u v = K c u v - K a u v := rfl
 
 @[simp] theorem K_neg_coeff (c : (Cubic d)) (u v : (Space d)) : K (-c) u v = -K c u v := rfl
-
-@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
-    K (r • c) u v = r • K c u v := rfl
 
 @[simp] theorem K_add_right (c : (Cubic d)) (u v w : (Space d)) :
     K c u (v + w) = K c u v + K c u w := by simp [K]
@@ -67,6 +977,31 @@ theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
 
 end EuclideanMidpointRigidity
 end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+theorem hasStrictFDerivAt_acceleration_zero {C : (Space d) → Cubic d} {p : (Space d)}
+    (hC : ContDiffAt ℝ 1 C p) (σ : ℝ) :
+    HasStrictFDerivAt (𝕜 := ℝ) (fun z : (Space d) × (Space d) ↦ -σ • K (C z.1) z.2 z.2) 0 (p, 0) := by
+  let z₀ : (Space d) × (Space d) := (p, 0)
+  let inc : Cubic d →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
+  have hinc := ContinuousLinearMap.hasStrictFDerivAt (𝕜 := ℝ) («E» := Cubic d)
+    (F := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) (x := C p) inc
+  have hc₀ := HasStrictFDerivAt.comp (𝕜 := ℝ) (f := C)
+    (g := fun c : Cubic d => inc c) (f' := fderiv ℝ C p) (g' := inc)
+    p hinc (hC.hasStrictFDerivAt one_ne_zero)
+  have hc := hc₀.comp (f := fun z : (Space d) × (Space d) => z.1) z₀ (hasStrictFDerivAt_fst (𝕜 := ℝ))
+  have hv := hasStrictFDerivAt_snd (𝕜 := ℝ) (p := z₀)
+  apply (((hc.clm_apply hv).clm_apply hv).const_smul (-σ)).congr_fderiv
+  apply ContinuousLinearMap.ext
+  intro z
+  simp [z₀, inc]
+
+end EuclideanMidpointRigidity
 end
 
 section
@@ -101,6 +1036,12 @@ namespace EuclideanMidpointRigidity
 
 variable {dim : ℕ}
 
+theorem norm_greenOperator_le : ‖greenOperator (dim := dim)‖ ≤ 1 := by
+  apply ContinuousLinearMap.opNorm_le_bound _ (by norm_num)
+  intro f
+  change ‖greenPath f‖ ≤ 1 * ‖f‖
+  simpa using norm_greenPath_le f
+
 end EuclideanMidpointRigidity
 end
 end
@@ -111,6 +1052,27 @@ open Set Metric
 
 namespace EuclideanMidpointRigidity
 variable {d : ℕ}
+
+def IsCanonicalLocalMidpoint (Ω : Set (Space d)) (C : (Space d) → (Cubic d)) (σ : ℝ)
+    (p : (Space d)) (r : ℝ) (W : Set ((Space d) × (Space d))) (A : (Space d) → (Space d) → (Space d)) : Prop :=
+  0 < r ∧ ball p r ⊆ Ω ∧ IsOpen W ∧ (p, p) ∈ W ∧
+  ∀ P Q, (P, Q) ∈ W → ∃ γ v,
+    IsShortGeodesic C σ p r P Q γ v ∧ A P Q = γ midpointTime ∧
+    ∀ γ' v', IsShortGeodesic C σ p r P Q γ' v' →
+      ∀ t ∈ Icc (0 : ℝ) 1, γ' t = γ t ∧ v' t = v t
+
+def LocalMidpointInvariance (Ω : Set (Space d)) (C : (Space d) → (Cubic d)) : Prop :=
+  ∀ p ∈ Ω, ∃ rPlus rMinus W APlus AMinus,
+    IsCanonicalLocalMidpoint Ω C 1 p rPlus W APlus ∧
+    IsCanonicalLocalMidpoint Ω C (-1) p rMinus W AMinus ∧
+    ∀ P Q, (P, Q) ∈ W → APlus P Q + AMinus P Q = P + Q
+
+def ArbitrarilyShortComplementaryPairs (C : (Space d) → (Cubic d)) (p : (Space d)) : Prop :=
+  ∀ r > (0 : ℝ), ∃ δ > (0 : ℝ), ∀ P Q,
+    P ∈ ball p δ → Q ∈ ball p δ → ∃ γPlus vPlus γMinus vMinus,
+      IsShortGeodesic C 1 p r P Q γPlus vPlus ∧
+      IsShortGeodesic C (-1) p r P Q γMinus vMinus ∧
+      γPlus (1/2) + γMinus (1/2) = P + Q
 
 end EuclideanMidpointRigidity
 end
@@ -132,7 +1094,107 @@ variable {T V W : Type*} [TopologicalSpace T] [CompactSpace T]
   [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
 
+def BallPath (p : V) (r : ℝ) := closedBall (ContinuousMap.const T p) r
+
+omit [NormedSpace ℝ V] [CompleteSpace V] in
+theorem path_mem_ball {p : V} {r : ℝ} (y : BallPath (T := T) p r) (t : T) :
+    y.1 t ∈ closedBall p r := by
+  exact (ContinuousMap.dist_apply_le_dist t).trans y.2
+
+def composeBallPath {p : V} {r : ℝ} {F : V → W} {L : ℝ≥0}
+    (hF : LipschitzOnWith L F (closedBall p r)) (y : BallPath (T := T) p r) : C(T, W) :=
+  ⟨F ∘ y.1, hF.continuousOn.comp_continuous y.1.continuous (path_mem_ball y)⟩
+
+omit [NormedSpace ℝ W] [NormedSpace ℝ V] [CompleteSpace V] in
+private theorem composeBallPath_dist {p : V} {r : ℝ} {F : V → W} {L : ℝ≥0}
+    (hF : LipschitzOnWith L F (closedBall p r)) (y z : BallPath (T := T) p r) :
+    dist (composeBallPath hF y) (composeBallPath hF z) ≤ L * dist y z := by
+  apply (ContinuousMap.dist_le (mul_nonneg L.coe_nonneg (dist_nonneg))).mpr
+  intro t
+  exact (hF.dist_le_mul (y.1 t) (path_mem_ball y t) (z.1 t) (path_mem_ball z t)).trans
+    (mul_le_mul_of_nonneg_left (ContinuousMap.dist_apply_le_dist t) L.coe_nonneg)
+
+omit [NormedSpace ℝ W] [NormedSpace ℝ V] [CompleteSpace V] in
+private theorem composeBallPath_norm {p : V} {r : ℝ} (hr : 0 ≤ r)
+    {F : V → W} {L : ℝ≥0} (hF : LipschitzOnWith L F (closedBall p r)) (hFp : F p = 0)
+    (y : BallPath (T := T) p r) : ‖composeBallPath hF y‖ ≤ L * r := by
+  apply (ContinuousMap.norm_le _ (mul_nonneg L.coe_nonneg hr)).mpr
+  intro t
+  have h := hF.dist_le_mul (y.1 t) (path_mem_ball y t) p (mem_closedBall_self hr)
+  have h' : ‖F (y.1 t)‖ ≤ L * dist (y.1 t) p := by simpa [hFp] using h
+  exact h'.trans (mul_le_mul_of_nonneg_left (path_mem_ball y t) L.coe_nonneg)
+
+theorem exists_unique_green_path
+    (G : C(T, W) →L[ℝ] C(T, V)) (p : V) (r : ℝ) (hr : 0 ≤ r)
+    (F : V → W) (L : ℝ≥0) (hF : LipschitzOnWith L F (closedBall p r))
+    (hFp : F p = 0) (hsmall : ‖G‖ * (L : ℝ) ≤ 1 / 2)
+    (a : C(T, V)) (ha : dist a (ContinuousMap.const T p) ≤ r / 2) :
+    ∃! y : BallPath (T := T) p r, y.1 = a + G (composeBallPath hF y) := by
+  have hmaps (y : BallPath (T := T) p r) :
+      a + G (composeBallPath hF y) ∈ closedBall (ContinuousMap.const T p) r := by
+    have hb := G.le_opNorm (composeBallPath hF y)
+    have hc := composeBallPath_norm hr hF hFp y
+    have hbound : ‖G (composeBallPath hF y)‖ ≤ r / 2 := by
+      calc
+        ‖G (composeBallPath hF y)‖ ≤ ‖G‖ * ‖composeBallPath hF y‖ := hb
+        _ ≤ ‖G‖ * (L * r) := mul_le_mul_of_nonneg_left hc (norm_nonneg G)
+        _ ≤ r / 2 := by nlinarith [mul_le_mul_of_nonneg_right hsmall hr]
+    calc
+      dist (a + G (composeBallPath hF y)) (ContinuousMap.const T p)
+          ≤ dist (a + G (composeBallPath hF y)) a + dist a (ContinuousMap.const T p) :=
+        dist_triangle _ _ _
+      _ = ‖G (composeBallPath hF y)‖ + dist a (ContinuousMap.const T p) := by simp
+      _ ≤ r := by linarith
+  let f : BallPath (T := T) p r → BallPath (T := T) p r := fun y =>
+    ⟨a + G (composeBallPath hF y), hmaps y⟩
+  have hf : ContractingWith (1 / 2 : ℝ≥0) f := by
+    refine ⟨by norm_num, LipschitzWith.of_dist_le_mul ?_⟩
+    intro y z
+    change dist (a + G (composeBallPath hF y)) (a + G (composeBallPath hF z)) ≤
+      ((1 / 2 : ℝ≥0) : ℝ) * dist y z
+    rw [dist_add_left]
+    calc
+      dist (G (composeBallPath hF y)) (G (composeBallPath hF z))
+          ≤ ‖G‖ * dist (composeBallPath hF y) (composeBallPath hF z) := by
+            simpa only [dist_eq_norm, map_sub] using
+              G.le_opNorm (composeBallPath hF y - composeBallPath hF z)
+      _ ≤ ‖G‖ * (L * dist y z) :=
+        mul_le_mul_of_nonneg_left (composeBallPath_dist hF y z) (norm_nonneg G)
+      _ ≤ ((1 / 2 : ℝ≥0) : ℝ) * dist y z := by
+        norm_num
+        nlinarith [mul_le_mul_of_nonneg_right hsmall (dist_nonneg (x := y) (y := z))]
+  let : Nonempty (BallPath (T := T) p r) := ⟨⟨ContinuousMap.const T p, mem_closedBall_self hr⟩⟩
+  let : CompleteSpace (BallPath (T := T) p r) := isClosed_closedBall.completeSpace_coe
+  refine ⟨hf.fixedPoint f, ?_, ?_⟩
+  · exact (congrArg Subtype.val hf.fixedPoint_isFixedPt).symm
+  · intro y hy
+    apply hf.fixedPoint_unique
+    apply Subtype.ext
+    exact hy.symm
+
 end PathContraction
+
+theorem affinePhase_near (p P Q : (Space dim)) {r : ℝ} (hr : 0 ≤ r)
+    (hP : dist P p ≤ r / 8) (hQ : dist Q p ≤ r / 8) :
+    dist (affinePhase P Q) (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) ≤ r / 2 := by
+  have hd : ‖Q - P‖ ≤ r / 4 := by
+    calc
+      ‖Q - P‖ = dist Q P := (dist_eq_norm Q P).symm
+      _ ≤ dist Q p + dist p P := dist_triangle _ _ _
+      _ ≤ r / 4 := by rw [dist_comm p P]; linarith
+  apply (ContinuousMap.dist_le (by positivity : 0 ≤ r / 2)).mpr
+  intro t
+  change max (dist (P + (t : ℝ) • (Q - P)) p) (dist (Q-P) 0) ≤ r / 2
+  apply max_le
+  · calc
+      dist (P + (t : ℝ) • (Q - P)) p
+          ≤ dist (P + (t : ℝ) • (Q - P)) P + dist P p := dist_triangle _ _ _
+      _ = (t : ℝ) * ‖Q - P‖ + dist P p := by
+        simp [norm_smul, abs_of_nonneg t.property.1]
+      _ ≤ r / 2 := by
+        have ht := mul_le_mul_of_nonneg_right t.property.2 (norm_nonneg (Q-P))
+        nlinarith
+  · simpa using hd.trans (by linarith : r / 4 ≤ r / 2)
 
 def bvpPosition (P Q : (Space dim)) (a : (AccelerationCurve dim)) (t : ℝ) : (Space dim) :=
   P + t • (Q-P) + greenPosition a t
@@ -159,9 +1221,4335 @@ theorem hasDerivAt_bvpVelocity (P Q : (Space dim)) (a : (AccelerationCurve dim))
   simpa only [zero_add] using
     (hasDerivAt_const t (Q-P)).fun_add (hasDerivAt_greenVelocity a t)
 
+theorem fixed_green_isGeodesic (C : (Space dim) → (Cubic dim)) (σ : ℝ) (p P Q : (Space dim)) (r : ℝ)
+    {L : ℝ≥0}
+    (hF : LipschitzOnWith L (fun z : (Space dim × Space dim) => -σ • K (C z.1) z.2 z.2)
+      (closedBall (p, (0 : (Space dim))) r))
+    (y : BallPath (T := UnitInterval) (p, (0 : (Space dim))) r)
+    (hy : y.1 = affinePhase P Q + greenOperator (composeBallPath hF y)) :
+    IsGeodesicSegment C σ (bvpPosition P Q (composeBallPath hF y))
+      (bvpVelocity P Q (composeBallPath hF y)) ∧
+    ∀ t (ht : t ∈ UnitInterval),
+      (bvpPosition P Q (composeBallPath hF y) t,
+        bvpVelocity P Q (composeBallPath hF y) t) = y.1 ⟨t, ht⟩ := by
+  have hpath (t : ℝ) (ht : t ∈ UnitInterval) :
+      (bvpPosition P Q (composeBallPath hF y) t,
+        bvpVelocity P Q (composeBallPath hF y) t) = y.1 ⟨t, ht⟩ := by
+    simpa [affinePhase, bvpPosition, bvpVelocity, greenOperator_apply] using
+      (congrArg (fun z : (PhaseCurve dim) => z ⟨t, ht⟩) hy).symm
+  refine ⟨⟨fun t _ => hasDerivAt_bvpPosition P Q _ t, ?_⟩, hpath⟩
+  intro t ht
+  have hacc : pathExtend (composeBallPath hF y) t =
+      -σ • K (C (bvpPosition P Q (composeBallPath hF y) t))
+        (bvpVelocity P Q (composeBallPath hF y) t)
+        (bvpVelocity P Q (composeBallPath hF y) t) := by
+    rw [pathExtend_mem _ t ht]
+    change -σ • K (C (y.1 ⟨t, ht⟩).1) (y.1 ⟨t, ht⟩).2 (y.1 ⟨t, ht⟩).2 = _
+    rw [← hpath t ht]
+  simpa only [hacc] using hasDerivAt_bvpVelocity P Q (composeBallPath hF y) t
+
+def segmentPhasePath {C : (Space dim) → (Cubic dim)} {σ : ℝ} {γ v : ℝ → (Space dim)}
+    (hg : IsGeodesicSegment C σ γ v) : (PhaseCurve dim) :=
+  ⟨fun t => (γ t, v t),
+    (continuousOn_iff_continuous_domRestrict.mp
+      (show ContinuousOn γ UnitInterval from fun t ht => (hg.1 t ht).continuousAt.continuousWithinAt)).prodMk
+    (continuousOn_iff_continuous_domRestrict.mp
+      (show ContinuousOn v UnitInterval from fun t ht => (hg.2 t ht).continuousAt.continuousWithinAt))⟩
+
+theorem short_path_mem {C : (Space dim) → (Cubic dim)} {σ : ℝ} {p P Q : (Space dim)} {r : ℝ}
+    (hr : 0 ≤ r) {γ v : ℝ → (Space dim)} (h : IsShortGeodesic C σ p r P Q γ v) :
+    segmentPhasePath h.1 ∈ closedBall (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) r := by
+  apply (ContinuousMap.dist_le hr).mpr
+  intro t
+  change max (dist (γ t) p) (dist (v t) 0) ≤ r
+  apply max_le
+  · simpa only [dist_eq_norm] using (h.2.2.2 t t.property).1.le
+  · simpa using (h.2.2.2 t t.property).2.le
+
+theorem actual_geodesic_is_fixed {C : (Space dim) → (Cubic dim)} {σ : ℝ} {p P Q : (Space dim)} {r : ℝ}
+    (hr : 0 ≤ r) {L : ℝ≥0}
+    (hF : LipschitzOnWith L (fun z : (Space dim × Space dim) => -σ • K (C z.1) z.2 z.2)
+      (closedBall (p, (0 : (Space dim))) r))
+    {γ v : ℝ → (Space dim)} (h : IsShortGeodesic C σ p r P Q γ v) :
+    let y : BallPath (T := UnitInterval) (p, (0 : (Space dim))) r :=
+      ⟨segmentPhasePath h.1, short_path_mem hr h⟩
+    y.1 = affinePhase P Q + greenOperator (composeBallPath hF y) := by
+  let y : BallPath (T := UnitInterval) (p, (0 : (Space dim))) r :=
+    ⟨segmentPhasePath h.1, short_path_mem hr h⟩
+  let a := composeBallPath hF y
+  let xdiff := fun t => γ t - bvpPosition P Q a t
+  let vdiff := fun t => v t - bvpVelocity P Q a t
+  have hx (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt xdiff (vdiff t) t :=
+    (h.1.1 t ht).fun_sub (hasDerivAt_bvpPosition P Q a t)
+  have hv (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt vdiff 0 t := by
+    have he : pathExtend a t = -σ • K (C (γ t)) (v t) (v t) := by
+      rw [pathExtend_mem a t ht]
+      rfl
+    simpa only [he, sub_self, vdiff, Pi.sub_apply] using (h.1.2 t ht).fun_sub (hasDerivAt_bvpVelocity P Q a t)
+  have h0 : xdiff 0 = 0 := by simp [xdiff, h.2.1]
+  have h1 : xdiff 1 = 0 := by simp [xdiff, h.2.2.1]
+  have hpos (t : ℝ) (ht : t ∈ UnitInterval) : γ t = bvpPosition P Q a t := by
+    exact sub_eq_zero.mp (dirichlet_unique xdiff vdiff hx hv h0 h1 t ht)
+  have hvel (t : ℝ) (ht : t ∈ UnitInterval) : v t = bvpVelocity P Q a t := by
+    have hb := dirichlet_velocity_bound xdiff vdiff (fun _ => (0 : (Space dim))) 0
+      hx hv (by simp) h0 h1 t ht
+    exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hb (norm_nonneg _)))
+  change y.1 = _
+  ext t : 1
+  apply Prod.ext
+  · change γ t = bvpPosition P Q a t
+    exact hpos t t.property
+  · change v t = bvpVelocity P Q a t
+    exact hvel t t.property
+
+theorem exists_unique_short_geodesic {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hC : ContDiffAt ℝ 1 C p) (σ : ℝ) (η : ℝ) (hη : 0 < η) :
+    ∃ r > (0 : ℝ), r ≤ η ∧ ∃ δ > (0 : ℝ), ∀ P Q,
+      P ∈ ball p δ → Q ∈ ball p δ → ∃ γ v,
+        IsShortGeodesic C σ p r P Q γ v ∧
+        ∀ γ' v', IsShortGeodesic C σ p r P Q γ' v' →
+          ∀ t ∈ UnitInterval, γ' t = γ t ∧ v' t = v t := by
+  let F : (Space dim × Space dim) → (Space dim) := fun z => -σ • K (C z.1) z.2 z.2
+  have hFp : F (p, 0) = 0 := by simp [F, K]
+  obtain ⟨S, hS, hLip⟩ := (hasStrictFDerivAt_acceleration_zero hC σ).exists_lipschitzOnWith_of_nnnorm_lt (1 / 4 : ℝ≥0) (by norm_num)
+  obtain ⟨ε, hε, hεS⟩ := Metric.mem_nhds_iff.mp hS
+  let r := min (ε / 2) η
+  have hr : 0 < r := lt_min (by positivity) hη
+  have hrε : r < ε := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hrη : r ≤ η := min_le_right _ _
+  have hFr : LipschitzOnWith (1 / 4 : ℝ≥0) F (closedBall (p, (0 : (Space dim))) r) :=
+    hLip.mono (fun z hz => hεS (lt_of_le_of_lt hz hrε))
+  refine ⟨r, hr, hrη, r / 16, by positivity, ?_⟩
+  intro P Q hP hQ
+  have ha : dist (affinePhase P Q) (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) ≤ r / 4 := by
+    have h := affinePhase_near p P Q (r := r / 2) (by positivity)
+      (by change dist P p < r / 16 at hP; linarith)
+      (by change dist Q p < r / 16 at hQ; linarith)
+    linarith
+  have hsmall : ‖greenOperator (dim := dim)‖ * ((1 / 4 : ℝ≥0) : ℝ) ≤ 1 / 2 := by
+    norm_num
+    nlinarith [norm_greenOperator_le (dim := dim)]
+  obtain ⟨y, hy, huniq⟩ := exists_unique_green_path greenOperator (p, (0 : (Space dim))) r hr.le
+    F (1 / 4) hFr hFp hsmall (affinePhase P Q) (ha.trans (by linarith))
+  let a := composeBallPath hFr y
+  let γ := bvpPosition P Q a
+  let v := bvpVelocity P Q a
+  obtain ⟨hgeom, hpath⟩ := fixed_green_isGeodesic C σ p P Q r hFr y hy
+  have hGbound : ‖greenOperator a‖ ≤ r / 4 := by
+    have hn := composeBallPath_norm hr.le hFr hFp y
+    have hg := norm_greenPath_le a
+    change ‖greenPath a‖ ≤ r / 4
+    norm_num at hn
+    exact hg.trans (by simpa [a, div_eq_mul_inv, mul_comm] using hn)
+  have hnear : dist y.1 (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) ≤ r / 2 := by
+    rw [hy]
+    calc
+      dist (affinePhase P Q + greenOperator a) (ContinuousMap.const UnitInterval (p, (0 : (Space dim))))
+          ≤ dist (affinePhase P Q + greenOperator a) (affinePhase P Q) +
+            dist (affinePhase P Q) (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) := dist_triangle _ _ _
+      _ = ‖greenOperator a‖ + dist (affinePhase P Q) (ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) := by simp
+      _ ≤ r / 2 := by linarith
+  have hshort : IsShortGeodesic C σ p r P Q γ v := by
+    refine ⟨hgeom, bvpPosition_zero P Q a, bvpPosition_one P Q a, ?_⟩
+    intro t ht
+    have hb := (ContinuousMap.dist_apply_le_dist (f := y.1)
+      (g := ContinuousMap.const UnitInterval (p, (0 : (Space dim)))) ⟨t, ht⟩).trans hnear
+    rw [← hpath t ht] at hb
+    change max (dist (γ t) p) (dist (v t) 0) ≤ r / 2 at hb
+    have hb1 := (max_le_iff.mp hb).1
+    have hb2 := (max_le_iff.mp hb).2
+    constructor
+    · rw [dist_eq_norm] at hb1
+      linarith
+    · rw [dist_zero_right] at hb2
+      linarith
+  refine ⟨γ, v, hshort, ?_⟩
+  intro γ' v' hg' t ht
+  let y' : BallPath (T := UnitInterval) (p, (0 : (Space dim))) r :=
+    ⟨segmentPhasePath hg'.1, short_path_mem hr.le hg'⟩
+  have hfix : y'.1 = affinePhase P Q + greenOperator (composeBallPath hFr y') :=
+    actual_geodesic_is_fixed hr.le hFr hg'
+  have he : y' = y := huniq y' hfix
+  have heval := congrArg (fun z : BallPath (T := UnitInterval) (p, (0 : (Space dim))) r => z.1 ⟨t, ht⟩) he
+  change (γ' t, v' t) = y.1 ⟨t, ht⟩ at heval
+  rw [← hpath t ht] at heval
+  exact ⟨congrArg Prod.fst heval, congrArg Prod.snd heval⟩
+
 end
 end EuclideanMidpointRigidity
 end
+
+section
+
+open Set Metric
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+theorem IsShortGeodesic.mono_radius {C : (Space dim) → (Cubic dim)} {σ r s : ℝ}
+    {p P Q : (Space dim)} {γ v : ℝ → (Space dim)}
+    (h : IsShortGeodesic C σ p r P Q γ v) (hrs : r ≤ s) :
+    IsShortGeodesic C σ p s P Q γ v := by
+  obtain ⟨hg,h0,h1,hb⟩ := h
+  refine ⟨hg,h0,h1,fun t ht => ?_⟩
+  exact ⟨(hb t ht).1.trans_le hrs, (hb t ht).2.trans_le hrs⟩
+
+theorem arbitrarilyShortPairs_of_canonical
+    {Ω : Set (Space dim)} {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hlocal : LocalMidpointInvariance Ω C) (hp : p ∈ Ω)
+    (hexists : ∀ σ ∈ ({1,-1} : Set ℝ), ∀ r > (0 : ℝ),
+      ∃ δ > (0 : ℝ), ∀ P Q, P ∈ ball p δ → Q ∈ ball p δ →
+        ∃ γ v, IsShortGeodesic C σ p r P Q γ v) :
+    ArbitrarilyShortComplementaryPairs C p := by
+  obtain ⟨rp,rm,W,Ap,Am,hAp,hAm,hcomp⟩ := hlocal p hp
+  obtain ⟨hrp,_,hW,hpp,hplus⟩ := hAp
+  obtain ⟨hrm,_,_,_,hminus⟩ := hAm
+  obtain ⟨e,he,hball⟩ := Metric.isOpen_iff.mp hW (p,p) hpp
+  intro r hr
+  let s := min r (min rp rm)
+  have hs : 0 < s := lt_min hr (lt_min hrp hrm)
+  obtain ⟨dp,hdp,hpSol⟩ := hexists 1 (by simp) s hs
+  obtain ⟨dm,hdm,hmSol⟩ := hexists (-1) (by simp) s hs
+  refine ⟨min e (min dp dm),lt_min he (lt_min hdp hdm),?_⟩
+  intro P Q hP hQ
+  have hPe : P ∈ ball p e := mem_ball.mpr ((mem_ball.mp hP).trans_le (min_le_left _ _))
+  have hQe : Q ∈ ball p e := mem_ball.mpr ((mem_ball.mp hQ).trans_le (min_le_left _ _))
+  have hPQ : (P,Q) ∈ W := hball (by
+    rw [mem_ball, Prod.dist_eq]
+    exact max_lt (mem_ball.mp hPe) (mem_ball.mp hQe))
+  have hPp : P ∈ ball p dp := mem_ball.mpr
+    ((mem_ball.mp hP).trans_le ((min_le_right _ _).trans (min_le_left _ _)))
+  have hQp : Q ∈ ball p dp := mem_ball.mpr
+    ((mem_ball.mp hQ).trans_le ((min_le_right _ _).trans (min_le_left _ _)))
+  have hPm : P ∈ ball p dm := mem_ball.mpr
+    ((mem_ball.mp hP).trans_le ((min_le_right _ _).trans (min_le_right _ _)))
+  have hQm : Q ∈ ball p dm := mem_ball.mpr
+    ((mem_ball.mp hQ).trans_le ((min_le_right _ _).trans (min_le_right _ _)))
+  obtain ⟨γp,vp,hgp⟩ := hpSol P Q hPp hQp
+  obtain ⟨γm,vm,hgm⟩ := hmSol P Q hPm hQm
+  obtain ⟨γp',vp',_,hmp,hup⟩ := hplus P Q hPQ
+  obtain ⟨γm',vm',_,hmm,hum⟩ := hminus P Q hPQ
+  have heqp := (hup γp vp (hgp.mono_radius ((min_le_right _ _).trans (min_le_left _ _)))
+    (1/2) (by norm_num)).1
+  have heqm := (hum γm vm (hgm.mono_radius ((min_le_right _ _).trans (min_le_right _ _)))
+    (1/2) (by norm_num)).1
+  refine ⟨γp,vp,γm,vm,hgp.mono_radius (min_le_left _ _),
+    hgm.mono_radius (min_le_left _ _),?_⟩
+  rw [heqp,heqm,←hmp,←hmm]
+  exact hcomp P Q hPQ
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+
+noncomputable section
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+theorem exists_arbitrarily_short_geodesic {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hC : ContDiffAt ℝ 1 C p) (σ : ℝ) (r : ℝ) (hr : 0 < r) :
+    ∃ δ > (0 : ℝ), ∀ P Q, P ∈ ball p δ → Q ∈ ball p δ →
+      ∃ γ v, IsShortGeodesic C σ p r P Q γ v := by
+  obtain ⟨s,hs,hsr,δ,hδ,hsol⟩ := exists_unique_short_geodesic hC σ r hr
+  refine ⟨δ,hδ,fun P Q hP hQ => ?_⟩
+  obtain ⟨γ,v,hg,_⟩ := hsol P Q hP hQ
+  exact ⟨γ,v,hg.mono_radius hsr⟩
+
+theorem localMidpointInvariance_arbitrarilyShort
+    {Ω : Set (Space dim)} {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hΩ : IsOpen Ω) (hp : p ∈ Ω) (hC : ContDiffOn ℝ 2 C Ω)
+    (hlocal : LocalMidpointInvariance Ω C) : ArbitrarilyShortComplementaryPairs C p := by
+  apply arbitrarilyShortPairs_of_canonical hlocal hp
+  intro σ _ r hr
+  apply exists_arbitrarily_short_geodesic _ σ r hr
+  exact ((hC p hp).contDiffAt (hΩ.mem_nhds hp)).of_le (by norm_num)
+
+theorem exists_canonical_local_midpoint {Ω : Set (Space dim)} {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hΩ : IsOpen Ω) (hp : p ∈ Ω) (hC : ContDiffAt ℝ 1 C p) (σ : ℝ) :
+    ∃ r W A, IsCanonicalLocalMidpoint Ω C σ p r W A := by
+  classical
+  obtain ⟨η,hη,hηΩ⟩ := Metric.isOpen_iff.mp hΩ p hp
+  obtain ⟨r,hr,hrη,δ,hδ,hsol⟩ := exists_unique_short_geodesic hC σ η hη
+  let W : Set ((Space dim) × (Space dim)) := ball p δ ×ˢ ball p δ
+  let A : (Space dim) → (Space dim) → (Space dim) := fun P Q =>
+    if h : (P,Q) ∈ W then (Classical.choose (hsol P Q h.1 h.2)) (1/2) else 0
+  refine ⟨r,W,A,hr,fun x hx => hηΩ (ball_subset_ball hrη hx),
+    isOpen_ball.prod isOpen_ball,⟨mem_ball_self hδ,mem_ball_self hδ⟩,?_⟩
+  intro P Q hPQ
+  let sol := hsol P Q hPQ.1 hPQ.2
+  refine ⟨Classical.choose sol,Classical.choose (Classical.choose_spec sol),
+    (Classical.choose_spec (Classical.choose_spec sol)).1,?_,
+    (Classical.choose_spec (Classical.choose_spec sol)).2⟩
+  simp only [A, dif_pos hPQ]
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+open Set Metric Filter
+open scoped ContDiff Topology
+
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+theorem IsCanonicalLocalMidpoint.restrict {Ω : Set (Space d)} {C : (Space d) → Cubic d}
+    {σ r : ℝ} {p : (Space d)} {W U : Set ((Space d) × (Space d))} {A : (Space d) → (Space d) → (Space d)}
+    (h : IsCanonicalLocalMidpoint Ω C σ p r W A)
+    (hU : IsOpen U) (hpp : (p,p) ∈ U) (hsub : U ⊆ W) :
+    IsCanonicalLocalMidpoint Ω C σ p r U A :=
+  ⟨h.1, h.2.1, hU, hpp, fun P Q hPQ ↦ h.2.2.2.2 P Q (hsub hPQ)⟩
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+theorem localMidpointInvariance_of_pairs {Ω : Set (Space d)} {C : (Space d) → Cubic d}
+    (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (h : ∀ p ∈ Ω, ArbitrarilyShortComplementaryPairs C p) :
+    LocalMidpointInvariance Ω C := by
+  intro p hp
+  have hd : ContDiffAt ℝ 1 C p := (hC.contDiffAt (hΩ.mem_nhds hp)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
+  obtain ⟨r,U,A,hA⟩ := exists_canonical_local_midpoint hΩ hp hd 1
+  obtain ⟨s,V,B,hB⟩ := exists_canonical_local_midpoint hΩ hp hd (-1)
+  obtain ⟨δ,hδ,hs⟩ := h p hp (min r s) (lt_min hA.1 hB.1)
+  let W := (U ∩ V) ∩ ball p δ ×ˢ ball p δ
+  have hW : IsOpen W := (hA.2.2.1.inter hB.2.2.1).inter (isOpen_ball.prod isOpen_ball)
+  have hpp : (p,p) ∈ W := ⟨⟨hA.2.2.2.1,hB.2.2.2.1⟩,mem_ball_self hδ,mem_ball_self hδ⟩
+  refine ⟨r,s,W,A,B,hA.restrict hW hpp (fun _ h ↦ h.1.1),hB.restrict hW hpp (fun _ h ↦ h.1.2),?_⟩
+  intro P Q hPQ
+  obtain ⟨γ,v,η,w,h₁,h₂,hm⟩ := hs P Q hPQ.2.1 hPQ.2.2
+  obtain ⟨_,_,_,ha,hu⟩ := hA.2.2.2.2 P Q hPQ.1.1
+  obtain ⟨_,_,_,hb,hv⟩ := hB.2.2.2.2 P Q hPQ.1.2
+  have ht : midpointTime ∈ Icc (0:ℝ) 1 := by constructor <;> norm_num [midpointTime]
+  rw [ha,hb,← (hu γ v (h₁.mono_radius (min_le_left _ _)) _ ht).1,← (hv η w (h₂.mono_radius (min_le_right _ _)) _ ht).1]
+  exact hm
+
+end EuclideanMidpointRigidity
+
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+open OMA.S_arxiv_2609_07551
+
+noncomputable section
+namespace MidpointCatalogBridge
+open EuclideanMidpointRigidity (Cubic IsShortGeodesic IsGeodesicSegment
+  AccelerationCurve UnitInterval pathExtend pathExtend_mem continuous_pathExtend
+  bvpPosition bvpVelocity hasDerivAt_bvpPosition hasDerivAt_bvpVelocity
+  dirichlet_unique dirichlet_velocity_bound)
+
+theorem short_registered {d : ℕ} {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
+    {C : Space d → Cubic d} {p P Q : Space d} {r σ : ℝ} {γ v : ℝ → Space d}
+    (h : IsShortGeodesic C σ p r P Q γ v) (hb : ball p r ⊆ Ω)
+    (continuous_force : ∀ g w : ℝ → Space d, ContinuousOn g UnitInterval →
+      ContinuousOn w UnitInterval → MapsTo g UnitInterval Ω →
+      ContinuousOn (fun t => -(B (g t) (w t) (w t))) UnitInterval)
+    (force : ∀ x ∈ Ω, ∀ u, -σ • EuclideanMidpointRigidity.K (C x) u u = -(B x u u)) :
+    ∃ X, Geodesic Ω B X ∧ (∀ t ∈ UnitInterval, X t = γ t) ∧
+      ∀ t ∈ UnitInterval, deriv X t = v t := by
+  have hγΩ (t : ℝ) (ht : t ∈ UnitInterval) : γ t ∈ Ω :=
+    hb (by simpa [mem_ball, dist_eq_norm] using (h.2.2.2 t ht).1)
+  have hγ : ContinuousOn γ UnitInterval := fun t ht => (h.1.1 t ht).continuousAt.continuousWithinAt
+  have hv : ContinuousOn v UnitInterval := fun t ht => (h.1.2 t ht).continuousAt.continuousWithinAt
+  let a : AccelerationCurve d :=
+    ⟨fun t => -(B (γ t) (v t) (v t)), continuousOn_iff_continuous_domRestrict.mp
+      (continuous_force γ v hγ hv hγΩ)⟩
+  have ha (t : ℝ) (ht : t ∈ UnitInterval) :
+      pathExtend a t = -(B (γ t) (v t) (v t)) := by rw [pathExtend_mem a t ht]; rfl
+  let X := bvpPosition P Q a
+  let V := bvpVelocity P Q a
+  let xd := fun t => γ t - X t
+  let vd := fun t => v t - V t
+  have hx (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt xd (vd t) t :=
+    (h.1.1 t ht).fun_sub (hasDerivAt_bvpPosition P Q a t)
+  have hy (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt vd 0 t := by
+    have hh := (h.1.2 t ht).fun_sub (hasDerivAt_bvpVelocity P Q a t)
+    simpa only [vd, V, ha t ht, force (γ t) (hγΩ t ht) (v t), sub_self] using hh
+  have hz : xd 0 = 0 := by simp [xd, X, h.2.1]
+  have ho : xd 1 = 0 := by simp [xd, X, h.2.2.1]
+  have hpos (t : ℝ) (ht : t ∈ UnitInterval) : X t = γ t :=
+    (sub_eq_zero.mp (dirichlet_unique xd vd hx hy hz ho t ht)).symm
+  have hvel (t : ℝ) (ht : t ∈ UnitInterval) : V t = v t := by
+    have hbnd := dirichlet_velocity_bound xd vd (fun _ => 0) 0 hx hy (by simp) hz ho t ht
+    exact (sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hbnd (norm_nonneg _)))).symm
+  refine ⟨X, registered_geodesic (hasDerivAt_bvpPosition P Q a)
+    (hasDerivAt_bvpVelocity P Q a) (continuous_pathExtend a) ?_ ?_, hpos, ?_⟩
+  · intro t ht
+    rw [hpos t ht]
+    exact hγΩ t ht
+  · intro t ht
+    have ht' : t ∈ UnitInterval := ⟨ht.1.le,ht.2.le⟩
+    change pathExtend a t = -(B (X t) (V t) (V t))
+    rw [hpos t ht', hvel t ht', ha t ht']
+  · intro t ht
+    exact (hasDerivAt_bvpPosition P Q a t).deriv.trans (hvel t ht)
+
+theorem canonical_of_registered {d : ℕ} {Ω : Set (Space d)}
+    {B : Space d → ConnectionTensor d} {C : Space d → Cubic d}
+    (hΩ : IsOpen Ω) (hB : ContinuousOn B Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+    (agree : ∀ x ∈ Ω, (C x : ConnectionTensor d) = B x)
+    (hm : MidpointInvariant Ω B) :
+    EuclideanMidpointRigidity.LocalMidpointInvariance Ω C := by
+  apply EuclideanMidpointRigidity.localMidpointInvariance_of_pairs hΩ hC
+  intro p hp r hr
+  obtain ⟨δ,s,hδ,hs,hmid⟩ := hm p hp
+  obtain ⟨e,he,hball⟩ := Metric.isOpen_iff.mp hΩ p hp
+  let ρ := min r (min s e)
+  have hρ : 0 < ρ := lt_min hr (lt_min hs he)
+  have hrρ : ρ ≤ r := min_le_left _ _
+  have hsρ : ρ ≤ s := (min_le_right _ _).trans (min_le_left _ _)
+  have heρ : ρ ≤ e := (min_le_right _ _).trans (min_le_right _ _)
+  have hd : ContDiffAt ℝ 1 C p := (hC.contDiffAt (hΩ.mem_nhds hp)).of_le (by simp)
+  obtain ⟨dp,hdp,sp⟩ := EuclideanMidpointRigidity.exists_arbitrarily_short_geodesic hd 1 ρ hρ
+  obtain ⟨dm,hdm,sm⟩ := EuclideanMidpointRigidity.exists_arbitrarily_short_geodesic hd (-1) ρ hρ
+  let ε := min δ (min dp dm)
+  have hεδ : ε ≤ δ := min_le_left _ _
+  have hεp : ε ≤ dp := (min_le_right _ _).trans (min_le_left _ _)
+  have hεm : ε ≤ dm := (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨ε,lt_min hδ (lt_min hdp hdm),?_⟩
+  intro P Q hP hQ
+  obtain ⟨γ,v,hγ⟩ := sp P Q (ball_subset_ball hεp hP) (ball_subset_ball hεp hQ)
+  obtain ⟨η,w,hη⟩ := sm P Q (ball_subset_ball hεm hP) (ball_subset_ball hεm hQ)
+  have hinside : ball p ρ ⊆ Ω := (ball_subset_ball heρ).trans hball
+  have applied (g w : ℝ → Space d) (hg : ContinuousOn g UnitInterval)
+      (hw : ContinuousOn w UnitInterval) (hgΩ : MapsTo g UnitInterval Ω) :
+      ContinuousOn (fun t => B (g t) (w t) (w t)) UnitInterval :=
+    ((hB.comp hg hgΩ).clm_apply hw).clm_apply hw
+  obtain ⟨X,Xgeo,Xpos,Xvel⟩ := short_registered hγ hinside
+    (fun g w hg hw hgΩ => (applied g w hg hw hgΩ).neg) (fun x hx u => by
+    simp [EuclideanMidpointRigidity.K, agree x hx])
+  obtain ⟨Y,Ygeo,Ypos,Yvel⟩ := short_registered (B := -B) hη hinside
+    (fun g w hg hw hgΩ => by
+      change ContinuousOn (fun t => -(-(B (g t) (w t) (w t)))) UnitInterval
+      simpa only [neg_neg] using applied g w hg hw hgΩ) (fun x hx u => by
+    simp [EuclideanMidpointRigidity.K, agree x hx])
+  have hz : (0:ℝ) ∈ UnitInterval := by constructor <;> norm_num
+  have ho : (1:ℝ) ∈ UnitInterval := by constructor <;> norm_num
+  have hhalf : (1/2:ℝ) ∈ UnitInterval := by constructor <;> norm_num
+  have Xz := (Xpos 0 hz).trans hγ.2.1
+  have Xo := (Xpos 1 ho).trans hγ.2.2.1
+  have Yz := (Ypos 0 hz).trans hη.2.1
+  have Yo := (Ypos 1 ho).trans hη.2.2.1
+  have hmid' := hmid X Y Xgeo Ygeo (Xz.symm ▸ ball_subset_ball hεδ hP)
+    (Xz.trans Yz.symm) (Xo.trans Yo.symm)
+    (by rw [Xvel 0 hz]; exact (hγ.2.2.2 0 hz).2.trans_le hsρ)
+    (by rw [Yvel 0 hz]; exact (hη.2.2.2 0 hz).2.trans_le hsρ)
+  refine ⟨γ,v,η,w,hγ.mono_radius hrρ,hη.mono_radius hrρ,?_⟩
+  simpa only [Xpos _ hhalf, Ypos _ hhalf, Xz, Xo] using hmid'
+
+end MidpointCatalogBridge
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+
+variable {d : ℕ}
+
+theorem norm_K_le_opNorm (c : Cubic d) (u v : (Space d)) :
+    ‖K c u v‖ ≤ ‖c‖ * ‖u‖ * ‖v‖ :=
+  ((c.val u).le_opNorm v).trans
+    (mul_le_mul_of_nonneg_right (c.val.le_opNorm u) (norm_nonneg v))
+
+theorem norm_K_le (c : Cubic d) (u v : (Space d)) :
+    ‖K c u v‖ ≤ 8 * ‖c‖ * ‖u‖ * ‖v‖ := by
+  apply (norm_K_le_opNorm c u v).trans
+  nlinarith [mul_nonneg (mul_nonneg (norm_nonneg c) (norm_nonneg u)) (norm_nonneg v)]
+
+theorem K_diagonal_sub (c a : Cubic d) (v w : (Space d)) :
+    K c v v - K a w w =
+      K (c-a) v v + K a (v-w) v + K a w (v-w) := by
+  simp [K, map_sub]
+
+theorem norm_K_diagonal_sub_le (c a : Cubic d) (v w : (Space d)) :
+    ‖K c v v - K a w w‖ ≤
+      8 * ‖c-a‖ * ‖v‖ ^ 2 + 8 * ‖a‖ * (‖v‖ + ‖w‖) * ‖v-w‖ := by
+  rw [K_diagonal_sub]
+  calc
+    _ ≤ ‖K (c-a) v v‖ + ‖K a (v-w) v‖ + ‖K a w (v-w)‖ := norm_add₃_le
+    _ ≤ 8 * ‖c-a‖ * ‖v‖ * ‖v‖ + 8 * ‖a‖ * ‖v-w‖ * ‖v‖ +
+        8 * ‖a‖ * ‖w‖ * ‖v-w‖ :=
+      add_le_add (add_le_add (norm_K_le _ _ _) (norm_K_le _ _ _)) (norm_K_le _ _ _)
+    _ = _ := by ring
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+theorem obstruction_neg (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) :
+    obstruction (-c) (-J) h = obstruction c J h := by
+  simp [obstruction, K_neg_coeff, K_neg_right]
+
+def fourthDirichlet (B₀ B₂ : (Space dim)) (t : ℝ) : (Space dim) :=
+  (((t - 1 / 2) ^ 2 - 1 / 4) / 2) • B₀ +
+    (((t - 1 / 2) ^ 4 - 1 / 16) / 12) • B₂
+
+@[simp] theorem fourthDirichlet_zero (B₀ B₂ : (Space dim)) :
+    fourthDirichlet B₀ B₂ 0 = 0 := by
+  norm_num [fourthDirichlet]
+
+@[simp] theorem fourthDirichlet_one (B₀ B₂ : (Space dim)) :
+    fourthDirichlet B₀ B₂ 1 = 0 := by
+  norm_num [fourthDirichlet]
+
+theorem fourthDirichlet_midpoint (B₀ B₂ : (Space dim)) :
+    fourthDirichlet B₀ B₂ (1 / 2) = -(1 / 8 : ℝ) • B₀ - (1 / 192 : ℝ) • B₂ := by
+  norm_num [fourthDirichlet, sub_eq_add_neg, ← neg_smul]
+
+theorem hasDerivAt_fourthDirichlet (B₀ B₂ : (Space dim)) (t : ℝ) :
+    HasDerivAt (fourthDirichlet B₀ B₂)
+      ((t - 1 / 2) • B₀ + ((t - 1 / 2) ^ 3 / 3) • B₂) t := by
+  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
+    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
+  have h₂ : HasDerivAt (fun s : ℝ ↦ ((s - 1 / 2) ^ 2 - 1 / 4) / 2)
+      (t - 1 / 2) t := by
+    apply (((hs.pow 2).sub_const (1 / 4)).div_const 2).congr_deriv
+    norm_num <;> ring
+  have h₄ : HasDerivAt (fun s : ℝ ↦ ((s - 1 / 2) ^ 4 - 1 / 16) / 12)
+      ((t - 1 / 2) ^ 3 / 3) t := by
+    apply (((hs.pow 4).sub_const (1 / 16)).div_const 12).congr_deriv
+    norm_num <;> ring
+  exact (h₂.smul_const B₀).add (h₄.smul_const B₂)
+
+theorem hasDerivAt_fourthDirichlet_velocity (B₀ B₂ : (Space dim)) (t : ℝ) :
+    HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) • B₀ + ((s - 1 / 2) ^ 3 / 3) • B₂)
+      (B₀ + (t - 1 / 2) ^ 2 • B₂) t := by
+  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
+    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
+  have h₀ : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) • B₀) B₀ t := by
+    simpa only [one_smul] using hs.smul_const B₀
+  have h₃ : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) ^ 3 / 3)
+      ((t - 1 / 2) ^ 2) t := by
+    apply ((hs.pow 3).div_const 3).congr_deriv
+    norm_num <;> ring
+  exact h₀.add (h₃.smul_const B₂)
+
+def fourthMidpointCoefficient (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (Cubic dim)) (h : (Space dim)) : (Space dim) :=
+  (1 / 384 : ℝ) •
+    (-4 • K c h (K c h (K c h h)) + 2 • K c (K c h h) (K c h h) +
+      K H h h + obstruction c J h)
+
+def cubicJetVector (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) : (Space dim) :=
+  2 • K c h (K c h h) - K (J h) h h
+
+def fourthAccelerationZero (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) : (Space dim) :=
+  (1 / 12 : ℝ) • K c h (cubicJetVector c J h) -
+    (1 / 8 : ℝ) • K (J (K c h h)) h h
+
+def fourthAccelerationTwo (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (Cubic dim)) (h : (Space dim)) : (Space dim) :=
+  -K c h (cubicJetVector c J h) - K c (K c h h) (K c h h) +
+    2 • K (J h) h (K c h h) + (1 / 2 : ℝ) • K (J (K c h h)) h h -
+      (1 / 2 : ℝ) • K H h h
+
+theorem fourthDirichlet_coefficient (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (Cubic dim)) (h : (Space dim)) :
+    fourthDirichlet (fourthAccelerationZero c J h)
+      (fourthAccelerationTwo c J H h) (1 / 2) = fourthMidpointCoefficient c J H h := by
+  rw [fourthDirichlet_midpoint]
+  simp only [fourthAccelerationZero, fourthAccelerationTwo, fourthMidpointCoefficient,
+    cubicJetVector, obstruction, sub_eq_add_neg, K, map_add, map_nsmul, map_neg]
+  module
+
+theorem fourthMidpointCoefficient_add_opposite (c : (Cubic dim))
+    (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (Cubic dim)) (h : (Space dim)) :
+    fourthMidpointCoefficient c J H h + fourthMidpointCoefficient (-c) (-J) (-H) h =
+      (1 / 192 : ℝ) • obstruction c J h := by
+  simp only [fourthMidpointCoefficient, K_neg_coeff, K_neg_left,
+    K_neg_right, neg_neg, obstruction_neg]
+  module
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+abbrev SpatialHessian (dim : ℕ) := Space dim →L[ℝ] Space dim →L[ℝ] Cubic dim
+
+variable {dim : ℕ}
+
+def forceTail (c c₁ c₂ c₃ : (Cubic dim)) (v₁ v₂ v₃ v₄ : (Space dim)) (ε : ℝ) : (Space dim) :=
+  let W₃ := v₃ + ε • v₄
+  let W₂ := v₂ + ε • W₃
+  let U := v₁ + ε • W₂
+  2 • K c v₁ v₄ + 2 • K c v₂ W₃ + ε • K c W₃ W₃ +
+    2 • K c₁ v₁ W₃ + K c₁ W₂ W₂ +
+    2 • K c₂ v₁ W₂ + ε • K c₂ W₂ W₂ + K c₃ U U
+
+theorem force_expansion (c c₁ c₂ c₃ : (Cubic dim)) (v₁ v₂ v₃ v₄ : (Space dim)) (ε : ℝ) :
+    K (c + ε • c₁ + ε ^ 2 • c₂ + ε ^ 3 • c₃)
+      (ε • v₁ + ε ^ 2 • v₂ + ε ^ 3 • v₃ + ε ^ 4 • v₄)
+      (ε • v₁ + ε ^ 2 • v₂ + ε ^ 3 • v₃ + ε ^ 4 • v₄) =
+    ε ^ 2 • K c v₁ v₁ +
+      ε ^ 3 • (2 • K c v₁ v₂ + K c₁ v₁ v₁) +
+      ε ^ 4 • (2 • K c v₁ v₃ + K c v₂ v₂ + 2 • K c₁ v₁ v₂ + K c₂ v₁ v₁) +
+      ε ^ 5 • forceTail c c₁ c₂ c₃ v₁ v₂ v₃ v₄ ε := by
+  simp only [forceTail, K_add_coeff, K_smul_coeff, K_add_left, K_add_right,
+    K_smul_left, K_smul_right, K_symm]
+  module
+
+def coefficientTail (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (d₁ d₂ d₃ d₄ : (Space dim)) (ε : ℝ) : (Cubic dim) :=
+  let D := d₂ + ε • d₃ + ε ^ 2 • d₄
+  J (d₃ + ε • d₄) + (1 / 2 : ℝ) • (H d₁ D + H D d₁) +
+    (ε / 2) • H D D
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+
+theorem coefficient_expansion (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (d₁ d₂ d₃ d₄ : (Space dim)) (ε : ℝ) :
+    let δ := ε • d₁ + ε ^ 2 • d₂ + ε ^ 3 • d₃ + ε ^ 4 • d₄
+    c + J δ + (1 / 2 : ℝ) • H δ δ =
+      c + ε • J d₁ + ε ^ 2 • (J d₂ + (1 / 2 : ℝ) • H d₁ d₁) +
+        ε ^ 3 • coefficientTail J H d₁ d₂ d₃ d₄ ε := by
+  simp only [coefficientTail, map_add, map_smul, ContinuousLinearMap.add_apply,
+    ContinuousLinearMap.smul_apply]
+  module
+
+def secondJet (c : (Cubic dim)) (h : (Space dim)) (t : ℝ) : (Space dim) :=
+  (1 / 8 - (1 / 2) * (t - 1 / 2) ^ 2 : ℝ) • K c h h
+
+def thirdJet (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) (t : ℝ) : (Space dim) :=
+  ((t - 1 / 2) ^ 3 / 6 - (t - 1 / 2) / 24) • cubicJetVector c J h
+
+def secondJetVelocity (c : (Cubic dim)) (h : (Space dim)) (t : ℝ) : (Space dim) :=
+  (-(t - 1 / 2)) • K c h h
+
+def thirdJetVelocity (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) (t : ℝ) : (Space dim) :=
+  ((t - 1 / 2) ^ 2 / 2 - 1 / 24) • cubicJetVector c J h
+
+def fourthJet (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) (h : (Space dim)) : ℝ → (Space dim) :=
+  fourthDirichlet (fourthAccelerationZero c J h) (fourthAccelerationTwo c J (H h h) h)
+
+def fourthJetVelocity (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (t : ℝ) : (Space dim) :=
+  (t - 1 / 2) • fourthAccelerationZero c J h +
+    ((t - 1 / 2) ^ 3 / 3) • fourthAccelerationTwo c J (H h h) h
+
+def approxDisplacement (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  ε • ((t - 1 / 2) • h) + ε ^ 2 • secondJet c h t +
+    ε ^ 3 • thirdJet c J h t + ε ^ 4 • fourthJet c J H h t
+
+def approxVelocity (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  ε • h + ε ^ 2 • secondJetVelocity c h t +
+    ε ^ 3 • thirdJetVelocity c J h t + ε ^ 4 • fourthJetVelocity c J H h t
+
+def approxAcceleration (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  ε ^ 2 • (-K c h h) + ε ^ 3 • ((t - 1 / 2) • cubicJetVector c J h) +
+    ε ^ 4 • (fourthAccelerationZero c J h +
+      (t - 1 / 2) ^ 2 • fourthAccelerationTwo c J (H h h) h)
+
+@[simp] theorem secondJet_zero (c : (Cubic dim)) (h : (Space dim)) : secondJet c h 0 = 0 := by
+  norm_num [secondJet]
+@[simp] theorem secondJet_one (c : (Cubic dim)) (h : (Space dim)) : secondJet c h 1 = 0 := by
+  norm_num [secondJet]
+@[simp] theorem thirdJet_zero (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) :
+    thirdJet c J h 0 = 0 := by norm_num [thirdJet]
+@[simp] theorem thirdJet_one (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) :
+    thirdJet c J h 1 = 0 := by norm_num [thirdJet]
+
+@[simp] theorem approxDisplacement_zero (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε : ℝ) :
+    approxDisplacement c J H h ε 0 = (-ε / 2) • h := by
+  norm_num [approxDisplacement, fourthJet]
+  module
+
+@[simp] theorem approxDisplacement_one (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε : ℝ) :
+    approxDisplacement c J H h ε 1 = (ε / 2) • h := by
+  norm_num [approxDisplacement, fourthJet]
+  module
+
+theorem hasDerivAt_secondJet (c : (Cubic dim)) (h : (Space dim)) (t : ℝ) :
+    HasDerivAt (secondJet c h) (secondJetVelocity c h t) t := by
+  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
+    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
+  have hd : HasDerivAt (fun s : ℝ ↦ 1 / 8 - (1 / 2) * (s - 1 / 2) ^ 2)
+      (-(t - 1 / 2)) t := by
+    apply (((hs.pow 2).const_mul (1 / 2)).const_sub (1 / 8)).congr_deriv
+    norm_num <;> ring
+  exact hd.smul_const (K c h h)
+
+theorem hasDerivAt_secondJetVelocity (c : (Cubic dim)) (h : (Space dim)) (t : ℝ) :
+    HasDerivAt (secondJetVelocity c h) (-K c h h) t := by
+  have hs := (hasDerivAt_id t).sub_const (1 / 2 : ℝ)
+  change HasDerivAt (fun s ↦ secondJetVelocity c h s) _ t
+  simpa [secondJetVelocity] using hs.neg.smul_const (K c h h)
+
+theorem hasDerivAt_thirdJet (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) (t : ℝ) :
+    HasDerivAt (thirdJet c J h) (thirdJetVelocity c J h t) t := by
+  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
+    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
+  have hd : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) ^ 3 / 6 - (s - 1 / 2) / 24)
+      ((t - 1 / 2) ^ 2 / 2 - 1 / 24) t := by
+    apply (((hs.pow 3).div_const 6).sub (hs.div_const 24)).congr_deriv
+    norm_num <;> ring
+  exact hd.smul_const (cubicJetVector c J h)
+
+theorem hasDerivAt_thirdJetVelocity (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) (t : ℝ) :
+    HasDerivAt (thirdJetVelocity c J h) ((t - 1 / 2) • cubicJetVector c J h) t := by
+  have hs : HasDerivAt (fun s : ℝ ↦ s - 1 / 2) 1 t :=
+    (hasDerivAt_id' t).sub_const (1 / 2 : ℝ)
+  have hd : HasDerivAt (fun s : ℝ ↦ (s - 1 / 2) ^ 2 / 2 - 1 / 24)
+      (t - 1 / 2) t := by
+    apply (((hs.pow 2).div_const 2).sub_const (1 / 24)).congr_deriv
+    norm_num <;> ring
+  exact hd.smul_const (cubicJetVector c J h)
+
+theorem hasDerivAt_approxDisplacement (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε t : ℝ) :
+    HasDerivAt (approxDisplacement c J H h ε) (approxVelocity c J H h ε t) t := by
+  have h₁ := (((hasDerivAt_id t).sub_const (1 / 2 : ℝ)).smul_const h).const_smul ε
+  have h₂ := (hasDerivAt_secondJet c h t).const_smul (ε ^ 2)
+  have h₃ := (hasDerivAt_thirdJet c J h t).const_smul (ε ^ 3)
+  have h₄ := (hasDerivAt_fourthDirichlet (fourthAccelerationZero c J h)
+    (fourthAccelerationTwo c J (H h h) h) t).const_smul (ε ^ 4)
+  change HasDerivAt (fun s ↦ approxDisplacement c J H h ε s) _ t
+  simpa [approxDisplacement, approxVelocity, fourthJet, fourthJetVelocity] using
+    ((h₁.fun_add h₂).fun_add h₃).fun_add h₄
+
+theorem hasDerivAt_approxVelocity (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε t : ℝ) :
+    HasDerivAt (approxVelocity c J H h ε) (approxAcceleration c J H h ε t) t := by
+  have h₁ := hasDerivAt_const t (ε • h)
+  have h₂ := (hasDerivAt_secondJetVelocity c h t).const_smul (ε ^ 2)
+  have h₃ := (hasDerivAt_thirdJetVelocity c J h t).const_smul (ε ^ 3)
+  have h₄ := (hasDerivAt_fourthDirichlet_velocity (fourthAccelerationZero c J h)
+    (fourthAccelerationTwo c J (H h h) h) t).const_smul (ε ^ 4)
+  change HasDerivAt (fun s ↦ approxVelocity c J H h ε s) _ t
+  simpa [approxVelocity, approxAcceleration, fourthJetVelocity] using
+    ((h₁.fun_add h₂).fun_add h₃).fun_add h₄
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem cubic_force_coefficient (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (h : (Space dim)) (t : ℝ) :
+    2 • K c h (secondJetVelocity c h t) + K (J ((t - 1 / 2) • h)) h h =
+      -((t - 1 / 2) • cubicJetVector c J h) := by
+  simp [secondJetVelocity, cubicJetVector, sub_eq_add_neg, K]
+  module
+
+set_option synthInstance.maxHeartbeats 100000 in
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem quartic_force_coefficient (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (t : ℝ) :
+    2 • K c h (thirdJetVelocity c J h t) +
+      K c (secondJetVelocity c h t) (secondJetVelocity c h t) +
+      2 • K (J ((t - 1 / 2) • h)) h (secondJetVelocity c h t) +
+      K (J (secondJet c h t) + (1 / 2 : ℝ) • H ((t - 1 / 2) • h) ((t - 1 / 2) • h)) h h =
+      -(fourthAccelerationZero c J h +
+        (t - 1 / 2) ^ 2 • fourthAccelerationTwo c J (H h h) h) := by
+  letI : AddMonoid (Cubic dim) := (cubicSubspace dim).addCommMonoid.toAddMonoid
+  simp only [secondJetVelocity, thirdJetVelocity, secondJet, fourthAccelerationZero,
+    fourthAccelerationTwo, cubicJetVector, sub_eq_add_neg, ← Nat.cast_smul_eq_nsmul ℝ,
+    map_smul, ContinuousLinearMap.smul_apply, K_add_coeff, K_neg_coeff, K_smul_coeff,
+    K_add_left, K_add_right, K_neg_left, K_neg_right, K_smul_left, K_smul_right]
+  module
+
+def approxResidualTail (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  forceTail c (J ((t - 1 / 2) • h))
+    (J (secondJet c h t) + (1 / 2 : ℝ) • H ((t - 1 / 2) • h) ((t - 1 / 2) • h))
+    (coefficientTail J H ((t - 1 / 2) • h) (secondJet c h t)
+      (thirdJet c J h t) (fourthJet c J H h t) ε)
+    h (secondJetVelocity c h t) (thirdJetVelocity c J h t) (fourthJetVelocity c J H h t) ε
+
+theorem approx_residual_exact (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) :
+    let δ := approxDisplacement c J H h ε t
+    approxAcceleration c J H h ε t +
+      K (c + J δ + (1 / 2 : ℝ) • H δ δ)
+        (approxVelocity c J H h ε t) (approxVelocity c J H h ε t) =
+      ε ^ 5 • approxResidualTail c J H h ε t := by
+  dsimp only
+  unfold approxDisplacement approxVelocity
+  rw [coefficient_expansion, force_expansion, cubic_force_coefficient, quartic_force_coefficient]
+  unfold approxAcceleration approxResidualTail
+  module
+
+def approxDisplacementScaled (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  (t - 1 / 2) • h + ε • secondJet c h t +
+    ε ^ 2 • thirdJet c J h t + ε ^ 3 • fourthJet c J H h t
+
+def approxVelocityScaled (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) : (Space dim) :=
+  h + ε • secondJetVelocity c h t +
+    ε ^ 2 • thirdJetVelocity c J h t + ε ^ 3 • fourthJetVelocity c J H h t
+
+theorem approxDisplacement_factor (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) :
+    approxDisplacement c J H h ε t = ε • approxDisplacementScaled c J H h ε t := by
+  unfold approxDisplacement approxDisplacementScaled
+  module
+
+theorem approxVelocity_factor (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim))
+    (h : (Space dim)) (ε t : ℝ) :
+    approxVelocity c J H h ε t = ε • approxVelocityScaled c J H h ε t := by
+  unfold approxVelocity approxVelocityScaled
+  module
+
+theorem continuous_approxDisplacementScaled (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) :
+    Continuous (fun p : ℝ × ℝ ↦ approxDisplacementScaled c J H h p.1 p.2) := by
+  unfold approxDisplacementScaled secondJet thirdJet fourthJet fourthDirichlet
+  fun_prop
+
+theorem continuous_approxVelocityScaled (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) :
+    Continuous (fun p : ℝ × ℝ ↦ approxVelocityScaled c J H h p.1 p.2) := by
+  unfold approxVelocityScaled secondJetVelocity thirdJetVelocity fourthJetVelocity
+  fun_prop
+
+theorem continuous_K_family {X : Type*} [TopologicalSpace X]
+    {c : X → (Cubic dim)} {u v : X → (Space dim)} (hc : Continuous c) (hu : Continuous u)
+    (hv : Continuous v) : Continuous (fun x ↦ K (c x) (u x) (v x)) := by
+  exact ((continuous_subtype_val.comp hc).clm_apply hu).clm_apply hv
+
+theorem continuous_approxResidualTail (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) :
+    Continuous (fun p : ℝ × ℝ ↦ approxResidualTail c J H h p.1 p.2) := by
+  let D₁ (p : ℝ × ℝ) : (Space dim) := (p.2 - 1 / 2) • h
+  let D₂ (p : ℝ × ℝ) : (Space dim) := secondJet c h p.2
+  let D₃ (p : ℝ × ℝ) : (Space dim) := thirdJet c J h p.2
+  let D₄ (p : ℝ × ℝ) : (Space dim) := fourthJet c J H h p.2
+  have hD₁ : Continuous D₁ := by unfold D₁; fun_prop
+  have hD₂ : Continuous D₂ := by unfold D₂ secondJet; fun_prop
+  have hD₃ : Continuous D₃ := by unfold D₃ thirdJet; fun_prop
+  have hD₄ : Continuous D₄ := by unfold D₄ fourthJet fourthDirichlet; fun_prop
+  let V₂ (p : ℝ × ℝ) : (Space dim) := secondJetVelocity c h p.2
+  let V₃ (p : ℝ × ℝ) : (Space dim) := thirdJetVelocity c J h p.2
+  let V₄ (p : ℝ × ℝ) : (Space dim) := fourthJetVelocity c J H h p.2
+  have hV₂ : Continuous V₂ := by unfold V₂ secondJetVelocity; fun_prop
+  have hV₃ : Continuous V₃ := by unfold V₃ thirdJetVelocity; fun_prop
+  have hV₄ : Continuous V₄ := by unfold V₄ fourthJetVelocity; fun_prop
+  have hε : Continuous (fun p : ℝ × ℝ ↦ p.1) := continuous_fst
+  have hH {f g : ℝ × ℝ → (Space dim)} (hf : Continuous f) (hg : Continuous g) :
+      Continuous (fun p ↦ H (f p) (g p)) := (H.continuous.comp hf).clm_apply hg
+  let D (p : ℝ × ℝ) : (Space dim) := D₂ p + p.1 • D₃ p + p.1 ^ 2 • D₄ p
+  have hD : Continuous D := (hD₂.add (hε.smul hD₃)).add ((hε.pow 2).smul hD₄)
+  let C₁ (p : ℝ × ℝ) : (Cubic dim) := J (D₁ p)
+  let C₂ (p : ℝ × ℝ) : (Cubic dim) := J (D₂ p) + (1 / 2 : ℝ) • H (D₁ p) (D₁ p)
+  let C₃ (p : ℝ × ℝ) : (Cubic dim) := coefficientTail J H (D₁ p) (D₂ p) (D₃ p) (D₄ p) p.1
+  have hC₁ : Continuous C₁ := J.continuous.comp hD₁
+  have hC₂ : Continuous C₂ :=
+    (J.continuous.comp hD₂).add ((hH hD₁ hD₁).const_smul (1 / 2 : ℝ))
+  have hhalf : Continuous (fun p : ℝ × ℝ ↦ p.1 / 2) := by fun_prop
+  have hC₃ : Continuous C₃ :=
+    ((J.continuous.comp (hD₃.add (hε.smul hD₄))).add
+      (((hH hD₁ hD).add (hH hD hD₁)).const_smul (1 / 2 : ℝ))).add
+      (hhalf.smul (hH hD hD))
+  let W₃ (p : ℝ × ℝ) : (Space dim) := V₃ p + p.1 • V₄ p
+  let W₂ (p : ℝ × ℝ) : (Space dim) := V₂ p + p.1 • W₃ p
+  let U (p : ℝ × ℝ) : (Space dim) := h + p.1 • W₂ p
+  have hW₃ : Continuous W₃ := hV₃.add (hε.smul hV₄)
+  have hW₂ : Continuous W₂ := hV₂.add (hε.smul hW₃)
+  have hh : Continuous (fun _ : ℝ × ℝ ↦ h) := continuous_const
+  have hc : Continuous (fun _ : ℝ × ℝ ↦ c) := continuous_const
+  have hU : Continuous U := hh.add (hε.smul hW₂)
+  have a₁ := (continuous_K_family hc hh hV₄).const_smul (2 : ℕ)
+  have a₂ := (continuous_K_family hc hV₂ hW₃).const_smul (2 : ℕ)
+  have a₃ := hε.smul (continuous_K_family hc hW₃ hW₃)
+  have a₄ := (continuous_K_family hC₁ hh hW₃).const_smul (2 : ℕ)
+  have a₅ := continuous_K_family hC₁ hW₂ hW₂
+  have a₆ := (continuous_K_family hC₂ hh hW₂).const_smul (2 : ℕ)
+  have a₇ := hε.smul (continuous_K_family hC₂ hW₂ hW₂)
+  have a₈ := continuous_K_family hC₃ hU hU
+  exact ((((((a₁.add a₂).add a₃).add a₄).add a₅).add a₆).add a₇).add a₈
+
+theorem approx_uniform_bounds (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) (h : (Space dim)) :
+    ∃ B : ℝ, 1 ≤ B ∧ ∃ R : ℝ, 0 ≤ R ∧
+      ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Set.Icc (0 : ℝ) 1 →
+        ‖approxDisplacement c J H h ε t‖ ≤ B * |ε| ∧
+        ‖approxVelocity c J H h ε t‖ ≤ B * |ε| ∧
+        ‖approxResidualTail c J H h ε t‖ ≤ R := by
+  let S : Set (ℝ × ℝ) := Set.Icc (-1 : ℝ) 1 ×ˢ Set.Icc (0 : ℝ) 1
+  have hS : IsCompact S := isCompact_Icc.prod isCompact_Icc
+  obtain ⟨D, hD⟩ := hS.exists_bound_of_continuousOn
+    (continuous_approxDisplacementScaled c J H h).continuousOn
+  obtain ⟨V, hV⟩ := hS.exists_bound_of_continuousOn
+    (continuous_approxVelocityScaled c J H h).continuousOn
+  obtain ⟨T, hT⟩ := hS.exists_bound_of_continuousOn
+    (continuous_approxResidualTail c J H h).continuousOn
+  let B := max 1 (max D V)
+  have hDB : D ≤ B := (le_max_left D V).trans (le_max_right 1 (max D V))
+  have hVB : V ≤ B := (le_max_right D V).trans (le_max_right 1 (max D V))
+  refine ⟨B, le_max_left _ _, max 0 T, le_max_left _ _, ?_⟩
+  intro ε t hε ht
+  have hp : (ε,t) ∈ S := ⟨abs_le.mp hε, ht⟩
+  refine ⟨?_, ?_, (hT (ε,t) hp).trans (le_max_right _ _)⟩
+  · rw [approxDisplacement_factor, norm_smul, Real.norm_eq_abs]
+    calc
+      |ε| * ‖approxDisplacementScaled c J H h ε t‖ ≤ |ε| * B :=
+        mul_le_mul_of_nonneg_left ((hD (ε,t) hp).trans hDB) (abs_nonneg ε)
+      _ = B * |ε| := mul_comm _ _
+  · rw [approxVelocity_factor, norm_smul, Real.norm_eq_abs]
+    calc
+      |ε| * ‖approxVelocityScaled c J H h ε t‖ ≤ |ε| * B :=
+        mul_le_mul_of_nonneg_left ((hV (ε,t) hp).trans hVB) (abs_nonneg ε)
+      _ = B * |ε| := mul_comm _ _
+
+theorem approxDisplacement_midpoint (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε : ℝ) :
+    approxDisplacement c J H h ε (1 / 2) =
+      (ε ^ 2 / 8) • K c h h + ε ^ 4 • fourthMidpointCoefficient c J (H h h) h := by
+  simp only [approxDisplacement, secondJet, thirdJet, fourthJet,
+    fourthDirichlet_coefficient]
+  norm_num
+  module
+
+theorem approxDisplacement_add_opposite_midpoint (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim))
+    (H : (SpatialHessian dim)) (h : (Space dim)) (ε : ℝ) :
+    approxDisplacement c J H h ε (1 / 2) +
+      approxDisplacement (-c) (-J) (-H) h ε (1 / 2) =
+      (ε ^ 4 / 192) • obstruction c J h := by
+  have hk : K (-c) h h = -K c h h := by
+    exact K_neg_coeff c h h
+  rw [approxDisplacement_midpoint, approxDisplacement_midpoint]
+  simp only [ContinuousLinearMap.neg_apply, hk]
+  calc
+    (ε ^ 2 / 8) • K c h h + ε ^ 4 • fourthMidpointCoefficient c J (H h h) h +
+        ((ε ^ 2 / 8) • -K c h h + ε ^ 4 • fourthMidpointCoefficient (-c) (-J) (-(H h h)) h) =
+      ε ^ 4 • (fourthMidpointCoefficient c J (H h h) h +
+        fourthMidpointCoefficient (-c) (-J) (-(H h h)) h) := by module
+    _ = _ := by
+      rw [fourthMidpointCoefficient_add_opposite]
+      module
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+open Set Filter
+open scoped Topology
+
+namespace EuclideanMidpointRigidity
+
+set_option maxHeartbeats 800000 in
+theorem second_order_line_remainder {V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {x v a : ℝ → V} {M : ℝ} (hM : 0 ≤ M)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (ha : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t - a 0‖ ≤ M) :
+    ‖x 1 - x 0 - v 0 - (1 / 2 : ℝ) • a 0‖ ≤ M := by
+  let vErr : ℝ → V := fun t ↦ v t - t • a 0
+  have hvErr (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt vErr (a t - a 0) t := by
+    simpa only [vErr, one_smul] using
+      (hv t ht).fun_sub ((hasDerivAt_id' t).smul_const (a 0))
+  have hvBound (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      ‖vErr t - vErr 0‖ ≤ M := by
+    have h := norm_image_sub_le_of_norm_deriv_le_segment'
+      (fun s hs ↦ (hvErr s hs).hasDerivWithinAt)
+      (fun s hs ↦ ha s (Ico_subset_Icc_self hs)) t ht
+    exact h.trans (by simpa only [sub_zero] using mul_le_of_le_one_right hM ht.2)
+  let xErr : ℝ → V := fun t ↦ x t - t • v 0 - (t ^ 2 / 2) • a 0
+  have hxErr (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt xErr (vErr t - vErr 0) t := by
+    have hp : HasDerivAt (fun s : ℝ ↦ s ^ 2 / 2) t t := by
+      apply (((hasDerivAt_id' t).pow 2).div_const 2).congr_deriv
+      norm_num <;> ring
+    apply (((hx t ht).fun_sub ((hasDerivAt_id' t).smul_const (v 0))).fun_sub
+      (hp.smul_const (a 0))).congr_deriv
+    simp only [vErr, one_smul, zero_smul, sub_zero]
+    abel
+  have h := norm_image_sub_le_of_norm_deriv_le_segment_01'
+    (fun s hs ↦ (hxErr s hs).hasDerivWithinAt)
+    (fun s hs ↦ hvBound s (Ico_subset_Icc_self hs))
+  simpa [xErr, sub_eq_add_neg, add_comm, add_left_comm, add_assoc] using h
+
+set_option maxHeartbeats 800000 in
+theorem second_order_spatial_remainder {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f : U → V} {J : U → U →L[ℝ] V} {H : U → U →L[ℝ] U →L[ℝ] V}
+    {S : Set U} {p d : U} {η : ℝ} (hη : 0 ≤ η)
+    (hseg : ∀ t ∈ Icc (0 : ℝ) 1, p + t • d ∈ S)
+    (hf : ∀ y ∈ S, HasFDerivAt f (J y) y)
+    (hJ : ∀ y ∈ S, HasFDerivAt J (H y) y)
+    (hH : ∀ y ∈ S, ‖H y - H p‖ ≤ η) :
+    ‖f (p + d) - f p - J p d - (1 / 2 : ℝ) • H p d d‖ ≤ η * ‖d‖ ^ 2 := by
+  have hline (t : ℝ) : HasDerivAt (fun s : ℝ ↦ p + s • d) d t := by
+    simpa only [zero_add, one_smul] using
+      (hasDerivAt_const t p).fun_add ((hasDerivAt_id' t).smul_const d)
+  have hfline (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt (fun s : ℝ ↦ f (p + s • d)) (J (p + t • d) d) t :=
+    (hf _ (hseg t ht)).comp_hasDerivAt t (hline t)
+  have hJline (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      HasDerivAt (fun s : ℝ ↦ J (p + s • d) d) (H (p + t • d) d d) t := by
+    apply (((hJ _ (hseg t ht)).comp_hasDerivAt t (hline t)).clm_apply
+      (hasDerivAt_const t d)).congr_deriv
+    simp only [Function.comp_apply, map_zero, add_zero]
+  have hvar (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      ‖H (p + t • d) d d - H (p + (0 : ℝ) • d) d d‖ ≤ η * ‖d‖ ^ 2 := by
+    simp only [zero_smul, add_zero]
+    calc
+      ‖H (p + t • d) d d - H p d d‖ = ‖((H (p + t • d) - H p) d) d‖ := by rfl
+      _ ≤ ‖(H (p + t • d) - H p) d‖ * ‖d‖ := ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (‖H (p + t • d) - H p‖ * ‖d‖) * ‖d‖ := by
+        gcongr
+        exact ContinuousLinearMap.le_opNorm _ _
+      _ ≤ (η * ‖d‖) * ‖d‖ := by
+        gcongr
+        exact hH _ (hseg t ht)
+      _ = η * ‖d‖ ^ 2 := by ring
+  have h := second_order_line_remainder (mul_nonneg hη (sq_nonneg ‖d‖))
+    hfline hJline hvar
+  simpa using h
+
+set_option maxHeartbeats 800000 in
+theorem exists_second_order_spatial_remainder {U V : Type*}
+    [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V]
+    {f : U → V} {Ω : Set U} {p : U}
+    (hΩ : IsOpen Ω) (hp : p ∈ Ω) (hf : ContDiffOn ℝ 2 f Ω)
+    {η : ℝ} (hη : 0 < η) :
+    ∃ r > (0 : ℝ), Metric.ball p r ⊆ Ω ∧ ∀ d : U, ‖d‖ < r →
+      ‖f (p + d) - f p - fderiv ℝ f p d -
+        (1 / 2 : ℝ) • fderiv ℝ (fderiv ℝ f) p d d‖ ≤ η * ‖d‖ ^ 2 := by
+  have hJ : ContDiffOn ℝ 1 (fderiv ℝ f) Ω := hf.fderiv_of_isOpen hΩ (by norm_num)
+  have hHc : ContinuousAt (fderiv ℝ (fderiv ℝ f)) p :=
+    (hJ.continuousOn_fderiv_of_isOpen hΩ (by norm_num)).continuousAt (hΩ.mem_nhds hp)
+  have hsmall : ∀ᶠ y in nhds p,
+      ‖fderiv ℝ (fderiv ℝ f) y - fderiv ℝ (fderiv ℝ f) p‖ < η := by
+    have h : ∀ᶠ y in nhds p, fderiv ℝ (fderiv ℝ f) y ∈
+        Metric.ball (fderiv ℝ (fderiv ℝ f) p) η :=
+      hHc.eventually (Metric.ball_mem_nhds (fderiv ℝ (fderiv ℝ f) p) hη)
+    filter_upwards [h] with y hy
+    rw [Metric.mem_ball] at hy
+    rw [← dist_eq_norm (fderiv ℝ (fderiv ℝ f) y) (fderiv ℝ (fderiv ℝ f) p)]
+    exact hy
+  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff.mp
+    (hsmall.and (hΩ.mem_nhds hp))
+  refine ⟨r, hr, fun y hy ↦ (hball hy).2, ?_⟩
+  intro d hd
+  have hseg (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : p + t • d ∈ Metric.ball p r := by
+    rw [Metric.mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_eq_abs,
+      abs_of_nonneg ht.1]
+    exact (mul_le_of_le_one_left (norm_nonneg d) ht.2).trans_lt hd
+  exact second_order_spatial_remainder hη.le hseg
+    (fun y hy ↦ ((hf.contDiffAt (hΩ.mem_nhds (hball hy).2)).differentiableAt
+      (by norm_num)).hasFDerivAt)
+    (fun y hy ↦ ((hJ.contDiffAt (hΩ.mem_nhds (hball hy).2)).differentiableAt
+      (by norm_num)).hasFDerivAt)
+    (fun y hy ↦ (hball hy).1.le)
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+
+open Set
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
+
+theorem dirichlet_stability (x v a : ℝ → V) (R Lx Lv : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (hx0 : x 0 = 0) (hx1 : x 1 = 0)
+    (hLx : 0 ≤ Lx) (hLv : 0 ≤ Lv) (hsmall : Lx + Lv < 1)
+    (hres : ∀ t ∈ Icc (0 : ℝ) 1, ‖a t‖ ≤ R + Lx * ‖x t‖ + Lv * ‖v t‖)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ‖x t‖ ≤ R / (1-Lx-Lv) ∧ ‖v t‖ ≤ R / (1-Lx-Lv) := by
+  have hxc : ContinuousOn x (Icc (0 : ℝ) 1) :=
+    fun s hs ↦ (hx s hs).continuousAt.continuousWithinAt
+  have hvc : ContinuousOn v (Icc (0 : ℝ) 1) :=
+    fun s hs ↦ (hv s hs).continuousAt.continuousWithinAt
+  obtain ⟨s, hs, hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (show (Icc (0 : ℝ) 1).Nonempty from ⟨0, by norm_num⟩) (hxc.norm.sup hvc.norm)
+  let M := max ‖x s‖ ‖v s‖
+  have hxM : ∀ u ∈ Icc (0 : ℝ) 1, ‖x u‖ ≤ M :=
+    fun u hu ↦ (le_max_left _ _).trans (hmax hu)
+  have hvM : ∀ u ∈ Icc (0 : ℝ) 1, ‖v u‖ ≤ M :=
+    fun u hu ↦ (le_max_right _ _).trans (hmax hu)
+  have haM : ∀ u ∈ Icc (0 : ℝ) 1, ‖a u‖ ≤ R + Lx * M + Lv * M := by
+    intro u hu
+    have h1 := mul_le_mul_of_nonneg_left (hxM u hu) hLx
+    have h2 := mul_le_mul_of_nonneg_left (hvM u hu) hLv
+    linarith [hres u hu]
+  have hMx : ‖x s‖ ≤ R + Lx * M + Lv * M :=
+    dirichlet_position_bound x v a _ hx hv haM hx0 hx1 s hs
+  have hMv : ‖v s‖ ≤ R + Lx * M + Lv * M :=
+    dirichlet_velocity_bound x v a _ hx hv haM hx0 hx1 s hs
+  have hMM : M ≤ R + Lx * M + Lv * M := max_le hMx hMv
+  have hd : 0 < 1-Lx-Lv := by linarith
+  have hfinal : M ≤ R / (1-Lx-Lv) := by
+    apply (le_div_iff₀ hd).mpr
+    nlinarith
+  exact ⟨(hxM t ht).trans hfinal, (hvM t ht).trans hfinal⟩
+
+theorem bvp_stability (x v a y w b : ℝ → V) (R Lx Lv : ℝ)
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt v (a t) t)
+    (hy : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt y (w t) t)
+    (hw : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt w (b t) t)
+    (h0 : x 0 = y 0) (h1 : x 1 = y 1)
+    (hLx : 0 ≤ Lx) (hLv : 0 ≤ Lv) (hsmall : Lx + Lv < 1)
+    (hres : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖a t - b t‖ ≤ R + Lx * ‖x t - y t‖ + Lv * ‖v t - w t‖)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ‖x t - y t‖ ≤ R / (1-Lx-Lv) ∧ ‖v t - w t‖ ≤ R / (1-Lx-Lv) := by
+  exact dirichlet_stability (fun s ↦ x s - y s) (fun s ↦ v s - w s)
+    (fun s ↦ a s - b s) R Lx Lv
+    (fun s hs ↦ (hx s hs).fun_sub (hy s hs))
+    (fun s hs ↦ (hv s hs).fun_sub (hw s hs))
+    (sub_eq_zero.mpr h0) (sub_eq_zero.mpr h1) hLx hLv hsmall hres t ht
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+open Set
+
+theorem force_difference_bound (C : (Space dim) → (Cubic dim)) (S : Set (Space dim)) (M L r : ℝ)
+    (hM : 0 ≤ M) (hL : 0 ≤ L) (hr : 0 ≤ r)
+    (hbound : ∀ x ∈ S, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ S, ∀ y ∈ S, ‖C x - C y‖ ≤ L * ‖x-y‖)
+    {x y v w : (Space dim)} (hx : x ∈ S) (hy : y ∈ S) (hv : ‖v‖ ≤ r) (hw : ‖w‖ ≤ r) :
+    ‖K (C x) v v - K (C y) w w‖ ≤
+      (8 * L * r ^ 2) * ‖x-y‖ + (16 * M * r) * ‖v-w‖ := by
+  calc
+    ‖K (C x) v v - K (C y) w w‖ ≤
+        8 * ‖C x-C y‖ * ‖v‖ ^ 2 + 8 * ‖C y‖ * (‖v‖+‖w‖) * ‖v-w‖ :=
+      norm_K_diagonal_sub_le _ _ _ _
+    _ ≤ 8 * (L * ‖x-y‖) * r ^ 2 + 8 * M * (r+r) * ‖v-w‖ := by
+      gcongr
+      · exact hLip x hx y hy
+      · exact hbound y hy
+    _ = _ := by ring
+
+theorem geodesic_polynomial_comparison
+    (C : (Space dim) → (Cubic dim)) (S : Set (Space dim)) (M L r R : ℝ)
+    (hM : 0 ≤ M) (hL : 0 ≤ L) (hr : 0 ≤ r)
+    (hbound : ∀ x ∈ S, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ S, ∀ y ∈ S, ‖C x-C y‖ ≤ L * ‖x-y‖)
+    (hsmall : 8 * L * r ^ 2 + 16 * M * r < 1)
+    (x v y w b : ℝ → (Space dim))
+    (hx : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt x (v t) t)
+    (hv : ∀ t ∈ Icc (0 : ℝ) 1,
+      HasDerivAt v (-K (C (x t)) (v t) (v t)) t)
+    (hy : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt y (w t) t)
+    (hw : ∀ t ∈ Icc (0 : ℝ) 1, HasDerivAt w (b t) t)
+    (h0 : x 0 = y 0) (h1 : x 1 = y 1)
+    (hxS : ∀ t ∈ Icc (0 : ℝ) 1, x t ∈ S)
+    (hyS : ∀ t ∈ Icc (0 : ℝ) 1, y t ∈ S)
+    (hvsmall : ∀ t ∈ Icc (0 : ℝ) 1, ‖v t‖ ≤ r)
+    (hwsmall : ∀ t ∈ Icc (0 : ℝ) 1, ‖w t‖ ≤ r)
+    (hres : ∀ t ∈ Icc (0 : ℝ) 1, ‖b t + K (C (y t)) (w t) (w t)‖ ≤ R)
+    (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+    ‖x t-y t‖ ≤ R / (1-8*L*r^2-16*M*r) ∧
+      ‖v t-w t‖ ≤ R / (1-8*L*r^2-16*M*r) := by
+  apply bvp_stability x v (fun s ↦ -K (C (x s)) (v s) (v s)) y w b
+    R (8*L*r^2) (16*M*r) hx hv hy hw h0 h1
+    (by positivity) (by positivity) hsmall _ t ht
+  intro s hs
+  have hforce := force_difference_bound C S M L r hM hL hr hbound hLip
+    (hxS s hs) (hyS s hs) (hvsmall s hs) (hwsmall s hs)
+  calc
+    ‖-K (C (x s)) (v s) (v s) - b s‖ =
+        ‖-(K (C (x s)) (v s) (v s) - K (C (y s)) (w s) (w s)) -
+          (b s + K (C (y s)) (w s) (w s))‖ := by congr 1; module
+    _ ≤ ‖K (C (x s)) (v s) (v s) - K (C (y s)) (w s) (w s)‖ +
+        ‖b s + K (C (y s)) (w s) (w s)‖ := by
+      simpa only [norm_neg] using norm_sub_le
+        (-(K (C (x s)) (v s) (v s) - K (C (y s)) (w s) (w s)))
+        (b s + K (C (y s)) (w s) (w s))
+    _ ≤ R + (8*L*r^2)*‖x s-y s‖ + (16*M*r)*‖v s-w s‖ := by
+      linarith [hres s hs]
+
+theorem force_taylor_error_bound (c d : (Cubic dim)) (x v : (Space dim)) (η B ε : ℝ)
+    (hη : 0 ≤ η) (hB : 0 ≤ B) (hε : 0 ≤ ε)
+    (hcoeff : ‖c-d‖ ≤ η * ‖x‖ ^ 2)
+    (hx : ‖x‖ ≤ B * ε) (hv : ‖v‖ ≤ B * ε) :
+    ‖K c v v - K d v v‖ ≤ 8 * η * B ^ 4 * ε ^ 4 := by
+  have he : K c v v - K d v v = K (c-d) v v := by
+    exact (K_sub_coeff c d v v).symm
+  rw [he]
+  calc
+    ‖K (c-d) v v‖ ≤ 8 * ‖c-d‖ * ‖v‖ * ‖v‖ := norm_K_le _ _ _
+    _ ≤ 8 * (η * (B*ε) ^ 2) * (B*ε) * (B*ε) := by
+      gcongr
+      exact hcoeff.trans (by gcongr)
+    _ = _ := by ring
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+open Set
+
+theorem approx_actual_residual_bound (C : (Space dim) → (Cubic dim)) (p : (Space dim))
+    (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) (h : (Space dim))
+    (η B T ε t : ℝ) (hη : 0 ≤ η) (hB : 0 ≤ B) (hε : 0 ≤ ε)
+    (hd : ‖approxDisplacement c J H h ε t‖ ≤ B*ε)
+    (hv : ‖approxVelocity c J H h ε t‖ ≤ B*ε)
+    (htail : ‖approxResidualTail c J H h ε t‖ ≤ T)
+    (hcoeff : let d := approxDisplacement c J H h ε t
+      ‖C (p+d) - c - J d - (1/2 : ℝ) • H d d‖ ≤ η * ‖d‖ ^ 2) :
+    ‖approxAcceleration c J H h ε t +
+      K (C (p + approxDisplacement c J H h ε t))
+        (approxVelocity c J H h ε t) (approxVelocity c J H h ε t)‖ ≤
+      (8*η*B^4+T*ε)*ε^4 := by
+  let d := approxDisplacement c J H h ε t
+  let v := approxVelocity c J H h ε t
+  let a := approxAcceleration c J H h ε t
+  let cTaylor := c + J d + (1/2 : ℝ) • H d d
+  have hcoeff' : ‖C (p+d)-cTaylor‖ ≤ η * ‖d‖^2 := by
+    convert! hcoeff using 1 <;> congr 1 <;> dsimp [cTaylor] <;> module
+  have hforce := force_taylor_error_bound (C (p+d)) cTaylor d v η B ε
+    hη hB hε hcoeff' hd hv
+  have hpoly : a + K cTaylor v v = ε^5 • approxResidualTail c J H h ε t :=
+    approx_residual_exact c J H h ε t
+  change ‖a + K (C (p+d)) v v‖ ≤ _
+  calc
+    ‖a + K (C (p+d)) v v‖ = ‖(a+K cTaylor v v) +
+        (K (C (p+d)) v v-K cTaylor v v)‖ := by congr 1; module
+    _ ≤ ‖a+K cTaylor v v‖ + ‖K (C (p+d)) v v-K cTaylor v v‖ := norm_add_le _ _
+    _ ≤ T*ε^5 + 8*η*B^4*ε^4 := by
+      apply add_le_add _ hforce
+      rw [hpoly, norm_smul, Real.norm_eq_abs, abs_of_nonneg (pow_nonneg hε 5)]
+      simpa only [mul_comm] using mul_le_mul_of_nonneg_left htail (pow_nonneg hε 5)
+    _ = _ := by ring
+
+theorem short_geodesic_approximation
+    (C : (Space dim) → (Cubic dim)) (p : (Space dim)) (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) (h : (Space dim))
+    (r M L η B T ε ρ : ℝ)
+    (hM : 0 ≤ M) (hL : 0 ≤ L) (hr : 0 < r) (hη : 0 ≤ η) (hB : 0 ≤ B)
+    (hT : 0 ≤ T) (hε : 0 ≤ ε)
+    (hbound : ∀ x ∈ Metric.ball p r, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ Metric.ball p r, ∀ y ∈ Metric.ball p r,
+      ‖C x-C y‖ ≤ L*‖x-y‖)
+    (hsmall : 8*L*r^2+16*M*r < 1/2)
+    (hcoeff : ∀ d : (Space dim), ‖d‖ < ρ →
+      ‖C (p+d)-c-J d-(1/2 : ℝ)•H d d‖ ≤ η*‖d‖^2)
+    (hsize : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖approxDisplacement c J H h ε t‖ ≤ B*ε ∧
+      ‖approxVelocity c J H h ε t‖ ≤ B*ε ∧
+      ‖approxResidualTail c J H h ε t‖ ≤ T)
+    (hεr : B*ε < r) (hερ : B*ε < ρ)
+    (γ v : ℝ → (Space dim))
+    (hγ : IsShortGeodesic C 1 p r (p-(ε/2)•h) (p+(ε/2)•h) γ v) :
+    ‖γ (1/2) - (p+approxDisplacement c J H h ε (1/2))‖ ≤
+      2*(8*η*B^4+T*ε)*ε^4 := by
+  let y : ℝ → (Space dim) := fun t ↦ p+approxDisplacement c J H h ε t
+  let w := approxVelocity c J H h ε
+  let b := approxAcceleration c J H h ε
+  have hy (t : ℝ) (_ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt y (w t) t := by
+    simpa only [y,w,zero_add] using
+      (hasDerivAt_const t p).fun_add (hasDerivAt_approxDisplacement c J H h ε t)
+  have hw (t : ℝ) (_ht : t ∈ Icc (0 : ℝ) 1) : HasDerivAt w (b t) t :=
+    hasDerivAt_approxVelocity c J H h ε t
+  have hyS (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) : y t ∈ Metric.ball p r := by
+    change ‖p+approxDisplacement c J H h ε t-p‖ < r
+    simpa only [add_sub_cancel_left] using ((hsize t ht).1.trans_lt hεr)
+  have hres (t : ℝ) (ht : t ∈ Icc (0 : ℝ) 1) :
+      ‖b t+K (C (y t)) (w t) (w t)‖ ≤ (8*η*B^4+T*ε)*ε^4 :=
+    approx_actual_residual_bound C p c J H h η B T ε t hη hB hε
+      (hsize t ht).1 (hsize t ht).2.1 (hsize t ht).2.2
+      (hcoeff _ ((hsize t ht).1.trans_lt hερ))
+  have hcmp := geodesic_polynomial_comparison C (Metric.ball p r) M L r
+    ((8*η*B^4+T*ε)*ε^4) hM hL hr.le hbound hLip (by linarith)
+    γ v y w b hγ.1.1 (by simpa using hγ.1.2) hy hw
+    (by simpa [y, approxDisplacement_zero, sub_eq_add_neg, neg_div, neg_smul] using hγ.2.1)
+    (by simpa [y, approxDisplacement_one] using hγ.2.2.1)
+    (fun t ht ↦ hγ.2.2.2 t ht |>.1) hyS
+    (fun t ht ↦ (hγ.2.2.2 t ht).2.le)
+    (fun t ht ↦ (hsize t ht).2.1.trans hεr.le) hres (1/2) (by norm_num)
+  have hden : 0 < 1-8*L*r^2-16*M*r := by linarith
+  have hR : 0 ≤ (8*η*B^4+T*ε)*ε^4 := by positivity
+  refine hcmp.1.trans ?_
+  apply (div_le_iff₀ hden).mpr
+  nlinarith
+
+theorem exists_short_geodesic_approximation
+    (C : (Space dim) → (Cubic dim)) (p : (Space dim)) (c : (Cubic dim)) (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) (h : (Space dim))
+    (r M L : ℝ) (hr : 0 < r) (hM : 0 ≤ M) (hL : 0 ≤ L)
+    (hbound : ∀ x ∈ Metric.ball p r, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ Metric.ball p r, ∀ y ∈ Metric.ball p r,
+      ‖C x-C y‖ ≤ L*‖x-y‖)
+    (hsmall : 8*L*r^2+16*M*r < 1/2)
+    (hTaylor : ∀ η > (0 : ℝ), ∃ ρ > (0 : ℝ), ∀ d : (Space dim), ‖d‖ < ρ →
+      ‖C (p+d)-c-J d-(1/2 : ℝ)•H d d‖ ≤ η*‖d‖^2)
+    (κ : ℝ) (hκ : 0 < κ) :
+    ∃ δ > (0 : ℝ), ∀ ε : ℝ, 0 ≤ ε → ε < δ → ∀ γ v : ℝ → (Space dim),
+      IsShortGeodesic C 1 p r (p-(ε/2)•h) (p+(ε/2)•h) γ v →
+      ‖γ (1/2) - (p+approxDisplacement c J H h ε (1/2))‖ ≤ κ*ε^4 := by
+  obtain ⟨B,hB,T,hT,hsize⟩ := approx_uniform_bounds c J H h
+  have hBpos : 0 < B := lt_of_lt_of_le zero_lt_one hB
+  let η := κ / (32*B^4)
+  have hη : 0 < η := by dsimp [η]; positivity
+  obtain ⟨ρ,hρ,hcoeff⟩ := hTaylor η hη
+  let δ := min 1 (min (r/B) (min (ρ/B) (κ/(4*(T+1)))))
+  have hδ : 0 < δ := by dsimp [δ]; positivity
+  refine ⟨δ,hδ,?_⟩
+  intro ε hε hεδ γ v hγ
+  have hε1 : ε < 1 := lt_of_lt_of_le hεδ (min_le_left _ _)
+  have hεr : ε < r/B := lt_of_lt_of_le hεδ
+    ((min_le_left _ _).trans' (min_le_right _ _))
+  have hερ : ε < ρ/B := lt_of_lt_of_le hεδ
+    ((min_le_left _ _).trans' ((min_le_right _ _).trans' (min_le_right _ _)))
+  have hεT : ε < κ/(4*(T+1)) := lt_of_lt_of_le hεδ
+    ((min_le_right _ _).trans' ((min_le_right _ _).trans' (min_le_right _ _)))
+  have hBr : B*ε < r := by nlinarith [(lt_div_iff₀ hBpos).mp hεr]
+  have hBρ : B*ε < ρ := by nlinarith [(lt_div_iff₀ hBpos).mp hερ]
+  have hεabs : |ε| ≤ 1 := by simpa only [abs_of_nonneg hε] using hε1.le
+  have hsizeε : ∀ t ∈ Icc (0 : ℝ) 1,
+      ‖approxDisplacement c J H h ε t‖ ≤ B*ε ∧
+      ‖approxVelocity c J H h ε t‖ ≤ B*ε ∧
+      ‖approxResidualTail c J H h ε t‖ ≤ T := by
+    intro t ht
+    simpa only [abs_of_nonneg hε] using (hsize ε t hεabs ht)
+  have happrox := short_geodesic_approximation C p c J H h r M L η B T ε ρ
+    hM hL hr hη.le hBpos.le hT hε hbound hLip hsmall hcoeff
+    hsizeε
+    hBr hBρ γ v hγ
+  have hηeq : 16*η*B^4 = κ/2 := by
+    dsimp [η]
+    field_simp [ne_of_gt hBpos]
+    ring
+  have hTε : 4*T*ε ≤ κ := by
+    have := (lt_div_iff₀ (show 0 < 4*(T+1) by positivity)).mp hεT
+    nlinarith
+  refine happrox.trans ?_
+  have hc : 2*(8*η*B^4+T*ε) ≤ κ := by nlinarith
+  exact mul_le_mul_of_nonneg_right hc (pow_nonneg hε 4)
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+theorem local_coefficient_bounds {Ω : Set (Space dim)} {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hΩ : IsOpen Ω) (hp : p ∈ Ω) (hC : ContDiffOn ℝ 2 C Ω) :
+    ∃ r > (0 : ℝ), ∃ M ≥ (0 : ℝ), ∃ L ≥ (0 : ℝ),
+      ball p r ⊆ Ω ∧
+      (∀ x ∈ ball p r, ‖C x‖ ≤ M) ∧
+      (∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x - C y‖ ≤ L * ‖x-y‖) ∧
+      8 * L * r^2 + 16 * M * r < 1/2 := by
+  have hc : ContDiffAt ℝ 1 C p :=
+    ((hC p hp).contDiffAt (hΩ.mem_nhds hp)).of_le (by norm_num)
+  obtain ⟨L,U,hU,hLip⟩ := hc.exists_lipschitzOnWith
+  obtain ⟨e,he,heU⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem hU (hΩ.mem_nhds hp))
+  let M : ℝ := ‖C p‖ + L
+  have hM : 0 ≤ M := add_nonneg (norm_nonneg _) L.coe_nonneg
+  have hs : 0 < (L : ℝ) + M + 1 := by positivity
+  let r := min e (min 1 ((64*((L : ℝ)+M+1))⁻¹))
+  have hr : 0 < r := lt_min he (lt_min (by norm_num) (inv_pos.mpr (by positivity)))
+  have hre : r ≤ e := min_le_left _ _
+  have hr1 : r ≤ 1 := (min_le_right _ _).trans (min_le_left _ _)
+  have hri : r ≤ (64*((L : ℝ)+M+1))⁻¹ := (min_le_right _ _).trans (min_le_right _ _)
+  have hsub : ball p r ⊆ U ∩ Ω := fun x hx => heU (ball_subset_ball hre hx)
+  refine ⟨r,hr,M,hM,L,L.coe_nonneg,fun x hx => (hsub hx).2,?_,?_,?_⟩
+  · intro x hx
+    have hpU : p ∈ U := (heU (mem_ball_self he)).1
+    have hb := hLip.norm_sub_le (hsub hx).1 hpU
+    have hd : ‖x-p‖ ≤ 1 := (mem_ball.mp hx).le.trans hr1
+    calc
+      ‖C x‖ ≤ ‖C x-C p‖+‖C p‖ := norm_le_norm_sub_add _ _
+      _ ≤ (L : ℝ)*‖x-p‖+‖C p‖ := add_le_add hb le_rfl
+      _ ≤ M := by dsimp [M]; nlinarith [mul_le_mul_of_nonneg_left hd L.coe_nonneg]
+  · intro x hx y hy
+    exact hLip.norm_sub_le (hsub hx).1 (hsub hy).1
+  · have hi : r * (64*((L : ℝ)+M+1)) ≤ 1 := by
+      rw [inv_eq_one_div] at hri
+      exact (le_div_iff₀ (by positivity)).mp hri
+    have hrs : r^2 ≤ r := by nlinarith
+    have hLr := mul_le_mul_of_nonneg_left hrs L.coe_nonneg
+    have hL0 := mul_nonneg L.coe_nonneg hr.le
+    nlinarith
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+
+theorem neg_coeff_taylor_remainder (C : (Space dim) → (Cubic dim)) (p d : (Space dim)) (c : (Cubic dim))
+    (J : (Space dim) →L[ℝ] (Cubic dim)) (H : (SpatialHessian dim)) :
+    ‖(-C) (p+d) - (-c) - (-J) d - (1 / 2 : ℝ) • (-H) d d‖ =
+      ‖C (p+d) - c - J d - (1 / 2 : ℝ) • H d d‖ := by
+  simp only [Pi.neg_apply, neg_apply]
+  rw [show -C (p+d) - (-c) - (-J d) - (1 / 2 : ℝ) • (-H d d) =
+    -(C (p+d) - c - J d - (1 / 2 : ℝ) • H d d) by module]
+  exact norm_neg _
+
+theorem norm_neg_coeff_sub (C : (Space dim) → (Cubic dim)) (p q : (Space dim)) :
+    ‖(-C) p - (-C) q‖ = ‖C p - C q‖ := by
+  simp only [Pi.neg_apply, neg_sub_neg, norm_sub_rev]
+
+theorem isGeodesicSegment_neg (C : (Space dim) → (Cubic dim)) (γ v : ℝ → (Space dim)) :
+    IsGeodesicSegment C (-1) γ v ↔ IsGeodesicSegment (-C) 1 γ v := by
+  have hk (c : (Cubic dim)) (u : (Space dim)) : K (-c) u u = -K c u u := by
+    exact K_neg_coeff c u u
+  simp only [IsGeodesicSegment, Pi.neg_apply, hk, neg_neg, one_smul,
+    neg_smul, neg_one_smul]
+
+theorem isShortGeodesic_neg (C : (Space dim) → (Cubic dim)) (p : (Space dim)) (r : ℝ) (P Q : (Space dim)) (γ v : ℝ → (Space dim)) :
+    IsShortGeodesic C (-1) p r P Q γ v ↔ IsShortGeodesic (-C) 1 p r P Q γ v := by
+  simp only [IsShortGeodesic, isGeodesicSegment_neg]
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+variable {dim : ℕ}
+open Set Metric
+
+theorem obstruction_of_short_complementary_pairs {Ω : Set (Space dim)} {C : (Space dim) → (Cubic dim)} {p : (Space dim)}
+    (hΩ : IsOpen Ω) (hp : p ∈ Ω) (hC : ContDiffOn ℝ 2 C Ω)
+    (hpairs : ArbitrarilyShortComplementaryPairs C p) (h : (Space dim)) :
+    obstruction (C p) (fderiv ℝ C p) h = 0 := by
+  let c := C p
+  let J := fderiv ℝ C p
+  let H : (SpatialHessian dim) := fderiv ℝ (fderiv ℝ C) p
+  let e := obstruction c J h
+  change e = 0
+  by_contra he
+  have hne : 0 < ‖e‖ := norm_pos_iff.mpr he
+  let κ := ‖e‖ / 1000
+  have hκ : 0 < κ := by dsimp [κ]; positivity
+  obtain ⟨r,hr,M,hM,L,hL,_hsub,hbound,hLip,hsmall⟩ := local_coefficient_bounds hΩ hp hC
+  have hTaylor : ∀ η > (0 : ℝ), ∃ ρ > (0 : ℝ), ∀ d : (Space dim), ‖d‖ < ρ →
+      ‖C (p+d)-c-J d-(1/2 : ℝ)•H d d‖ ≤ η*‖d‖^2 := by
+    intro η hη
+    obtain ⟨ρ,hρ,_hsub,herr⟩ := exists_second_order_spatial_remainder hΩ hp hC hη
+    exact ⟨ρ,hρ,herr⟩
+  have hTaylorMinus : ∀ η > (0 : ℝ), ∃ ρ > (0 : ℝ), ∀ d : (Space dim), ‖d‖ < ρ →
+      ‖(-C) (p+d)-(-c)-(-J) d-(1/2 : ℝ)•(-H) d d‖ ≤ η*‖d‖^2 := by
+    intro η hη
+    obtain ⟨ρ,hρ,herr⟩ := hTaylor η hη
+    refine ⟨ρ,hρ,?_⟩
+    intro d hd
+    rw [neg_coeff_taylor_remainder]
+    exact herr d hd
+  obtain ⟨δPlus,hδPlus,hPlus⟩ := exists_short_geodesic_approximation
+    C p c J H h r M L hr hM hL hbound hLip hsmall hTaylor κ hκ
+  obtain ⟨δMinus,hδMinus,hMinus⟩ := exists_short_geodesic_approximation
+    (-C) p (-c) (-J) (-H) h r M L hr hM hL
+    (fun x hx ↦ by simpa only [Pi.neg_apply, norm_neg] using hbound x hx)
+    (fun x hx y hy ↦ by simpa only [norm_neg_coeff_sub] using hLip x hx y hy)
+    hsmall hTaylorMinus κ hκ
+  obtain ⟨δPair,hδPair,hPair⟩ := hpairs r hr
+  obtain ⟨ε,hε,hεδ⟩ := exists_between
+    (show 0 < min δPlus (min δMinus (δPair/(‖h‖+1))) by positivity)
+  have hεPlus : ε < δPlus := lt_of_lt_of_le hεδ (min_le_left _ _)
+  have hεMinus : ε < δMinus := lt_of_lt_of_le hεδ
+    ((min_le_right _ _).trans (min_le_left _ _))
+  have hεEnd : ε < δPair/(‖h‖+1) := lt_of_lt_of_le hεδ
+    ((min_le_right _ _).trans (min_le_right _ _))
+  have hscalar : (ε/2)*‖h‖ < δPair := by
+    have hh := (lt_div_iff₀ (show 0 < ‖h‖+1 by positivity)).mp hεEnd
+    nlinarith [norm_nonneg h]
+  have hP : p-(ε/2)•h ∈ ball p δPair := by
+    rw [mem_ball, dist_eq_norm]
+    have hh : p-(ε/2)•h-p = -((ε/2)•h) := by module
+    rw [hh, norm_neg, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    exact hscalar
+  have hQ : p+(ε/2)•h ∈ ball p δPair := by
+    rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_smul,
+      Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    exact hscalar
+  obtain ⟨γPlus,vPlus,γMinus,vMinus,hγPlus,hγMinus,hcomp⟩ := hPair _ _ hP hQ
+  have herrPlus := hPlus ε hε.le hεPlus γPlus vPlus hγPlus
+  have herrMinus := hMinus ε hε.le hεMinus γMinus vMinus
+    ((isShortGeodesic_neg C p r _ _ γMinus vMinus).mp hγMinus)
+  let dPlus := approxDisplacement c J H h ε (1/2)
+  let dMinus := approxDisplacement (-c) (-J) (-H) h ε (1/2)
+  have hdefect : ‖dPlus+dMinus‖ ≤ 2*κ*ε^4 := by
+    calc
+      ‖dPlus+dMinus‖ = ‖(p+dPlus-γPlus (1/2))+(p+dMinus-γMinus (1/2))‖ := by
+        congr 1
+        have hsum : p+p = γPlus (1/2)+γMinus (1/2) := by
+          calc
+            p+p = (p-(ε/2)•h)+(p+(ε/2)•h) := by module
+            _ = _ := hcomp.symm
+        calc
+          dPlus+dMinus = (p+dPlus)+(p+dMinus)-(p+p) := by module
+          _ = _ := by rw [hsum]; module
+      _ ≤ ‖p+dPlus-γPlus (1/2)‖+‖p+dMinus-γMinus (1/2)‖ := norm_add_le _ _
+      _ ≤ κ*ε^4+κ*ε^4 := add_le_add
+        (by simpa only [norm_sub_rev] using herrPlus)
+        (by simpa only [norm_sub_rev] using herrMinus)
+      _ = _ := by ring
+  have hpoly : dPlus+dMinus = (ε^4/192)•e :=
+    approxDisplacement_add_opposite_midpoint c J H h ε
+  rw [hpoly, norm_smul, Real.norm_eq_abs, abs_of_nonneg (by positivity)] at hdefect
+  have hε4 : 0 < ε^4 := pow_pos hε 4
+  have hnorm : ‖e‖/192 ≤ 2*κ := by
+    apply le_of_mul_le_mul_right (a := ε^4) _ hε4
+    nlinarith
+  dsimp [κ] at hnorm
+  linarith
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+open Set
+
+variable {d : ℕ} {Ω : Set (Space d)} {C : Space d → Cubic d}
+
+theorem obstruction_of_localMidpointInvariance (hΩ : IsOpen Ω) (hc : ContDiffOn ℝ 2 C Ω)
+    (hm : LocalMidpointInvariance Ω C) {p : Space d} (hp : p ∈ Ω) (h : Space d) :
+    obstruction (C p) (fderiv ℝ C p) h = 0 :=
+  obstruction_of_short_complementary_pairs hΩ hp hc
+    (localMidpointInvariance_arbitrarilyShort hΩ hp hc hm) h
+
+theorem QuarticOn.of_midpoint (hΩ : IsOpen Ω) (hc : ContDiffOn ℝ 2 C Ω)
+    (hm : LocalMidpointInvariance Ω C) : QuarticOn Ω C :=
+  fun _ hp h ↦ obstruction_of_localMidpointInvariance hΩ hc hm hp h
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
+
+theorem smooth_implicit_patch {f : E × F → G} {O : Set (E × F)} (hO : IsOpen O)
+    (hf : ContDiffOn ℝ ∞ f O) (hinv : ∀ v ∈ O, (fderiv ℝ f v ∘L .inr ℝ E F).IsInvertible)
+    {u : E × F} (hu : u ∈ O) :
+    ∃ (V : Set E) (D : Set (E × F)) (s : E → F), IsOpen V ∧ IsOpen D ∧ u ∈ D ∧
+      ContDiffOn ℝ ∞ s V ∧ (∀ x ∈ V, f (x,s x)=f u) ∧
+      ∀ y ∈ D, y.1 ∈ V ∧ (f y=f u → s y.1=y.2) := by
+  have hc := hf.contDiffAt (hO.mem_nhds hu)
+  have h₁ : (∞ : ℕ∞ω)≠0 := by decide
+  let s := hc.implicitFunction h₁ (hinv u hu)
+  have hs : s u.1=u.2 := hc.implicitFunction_apply_self h₁ _
+  have hsc : ContDiffAt ℝ ∞ s u.1 := hc.contDiffAt_implicitFunction h₁ _
+  have hgraph : Tendsto (fun x ↦ (x,s x)) (𝓝 u.1) (𝓝 u) := by
+    simpa only [id_eq,hs,Prod.mk.eta] using (tendsto_id (x := 𝓝 u.1)).prodMk_nhds hsc.continuousAt
+  obtain ⟨D,hD,hDo,huD⟩ := mem_nhds_iff.mp (hc.eventually_apply_eq_iff_implicitFunction h₁ (hinv u hu))
+  have hnear : ∀ᶠ x in 𝓝 u.1, (x,s x) ∈ O ∩ D ∧ f (x,s x)=f u :=
+    (hgraph.eventually ((hO.inter hDo).mem_nhds ⟨hu,huD⟩)).and
+      (hc.eventually_apply_implicitFunction h₁ (hinv u hu))
+  obtain ⟨V,hV,hVo,huV⟩ := mem_nhds_iff.mp hnear
+  refine ⟨V,D ∩ Prod.fst ⁻¹' V,s,hVo,hDo.inter (hVo.preimage continuous_fst),⟨huD,huV⟩,?_,
+    fun x hx ↦ (hV hx).2,?_⟩
+  · intro x hx
+    let v := (x,s x)
+    have hvO : v ∈ O := (hV hx).1.1
+    have hvD : v ∈ D := (hV hx).1.2
+    have hcv := hf.contDiffAt (hO.mem_nhds hvO)
+    let g := hcv.implicitFunction h₁ (hinv v hvO)
+    have hgs : g x=s x := hcv.implicitFunction_apply_self h₁ _
+    have hgc : ContDiffAt ℝ ∞ g x := hcv.contDiffAt_implicitFunction h₁ _
+    have ht : Tendsto (fun y ↦ (y,g y)) (𝓝 x) (𝓝 v) := by
+      simpa only [id_eq,hgs,v] using (tendsto_id (x := 𝓝 x)).prodMk_nhds hgc.continuousAt
+    apply ContDiffAt.contDiffWithinAt
+    apply hgc.congr_of_eventuallyEq
+    filter_upwards [ht.eventually (hDo.mem_nhds hvD),
+      hcv.eventually_apply_implicitFunction h₁ (hinv v hvO)] with y hy he
+    exact (hD hy).mp (he.trans (hV hx).2)
+  · intro y hy
+    exact ⟨hy.2,(hD hy.1).mp⟩
+
+end EuclideanMidpointRigidity
+
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+
+theorem smooth_spatial_inverse {W : Set E} (hW : IsOpen W) {f : E → F} (hf : ContDiffOn ℝ ∞ f W)
+    {p : E} (hp : p ∈ W) (hinv : (fderiv ℝ f p).IsInvertible) :
+    ∃ (V : Set F) (r : F → E), IsOpen V ∧ f p ∈ V ∧ r (f p)=p ∧ ContDiffOn ℝ ∞ r V ∧
+      ∀ q ∈ V, r q ∈ W ∧ f (r q)=q ∧ (fderiv ℝ f (r q)).IsInvertible := by
+  let W' := W ∩ fderiv ℝ f ⁻¹' {T : E →L[ℝ] F | T.IsInvertible}
+  have hW' : IsOpen W' := (hf.continuousOn_fderiv_of_isOpen hW (by simp)).isOpen_inter_preimage hW
+    ContinuousLinearEquiv.isOpen
+  let O := (univ : Set F) ×ˢ W'
+  have hO : IsOpen O := isOpen_univ.prod hW'
+  let G := fun v : F × E ↦ f v.2-v.1
+  have hmaps : MapsTo (Prod.snd : F × E → E) O W := fun v hv ↦ hv.2.1
+  have hg : ContDiffOn ℝ ∞ G O :=
+    (hf.comp contDiffOn_snd hmaps).sub contDiffOn_fst
+  have hreg (v : F × E) (hv : v ∈ O) : (fderiv ℝ G v ∘L .inr ℝ F E).IsInvertible := by
+    have hcomp := ((hg.contDiffAt (hO.mem_nhds hv)).differentiableAt (by simp)).hasFDerivAt.comp
+      v.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) v.1 v.2)
+    have hd := ((hf.contDiffAt (hW.mem_nhds hv.2.1)).differentiableAt (by simp)).hasFDerivAt.sub_const v.1
+    have he : fderiv ℝ G v ∘L .inr ℝ F E=fderiv ℝ f v.2 := hcomp.unique hd
+    exact he ▸ hv.2.2
+  have hbase : (f p,p) ∈ O := ⟨trivial,hp,hinv⟩
+  obtain ⟨V,D,r,hV,_,hD,hr,hsol,hgraph⟩ := smooth_implicit_patch hO hg hreg hbase
+  obtain ⟨hpV,hrp⟩ := hgraph (f p,p) hD
+  have he : r (f p)=p := hrp rfl
+  let U := V ∩ r ⁻¹' W'
+  have hU : IsOpen U := hr.continuousOn.isOpen_inter_preimage hV hW'
+  refine ⟨U,r,hU,⟨hpV,by change r (f p) ∈ W'; rw [he]; exact hbase.2⟩,he,hr.mono inter_subset_left,?_⟩
+  intro q hq
+  refine ⟨hq.2.1,?_,hq.2.2⟩
+  have h := hsol q hq.1
+  change f (r q)-q=f p-f p at h
+  exact sub_eq_zero.mp (h.trans (sub_self _))
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Metric Filter
+open scoped Topology ContDiff
+namespace EuclideanMidpointRigidity
+
+variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem iteratedDeriv_spatial_line {Ω : Set U} {f : U → V} (hΩ : IsOpen Ω)
+    (hf : ContDiffOn ℝ ∞ f Ω) (p v : U) (t : ℝ) (ht : p+t • v ∈ Ω) (k : ℕ) :
+    iteratedDeriv k (fun s : ℝ ↦ f (p+s • v)) t =
+      iteratedFDeriv ℝ k f (p+t • v) (fun _ ↦ v) := by
+  let A := (fun y : U ↦ p+y) ⁻¹' Ω
+  let L := ContinuousLinearMap.toSpanSingleton ℝ v
+  have hA : IsOpen A := hΩ.preimage (continuous_const.add continuous_id)
+  have hB : IsOpen (L ⁻¹' A) := hA.preimage L.continuous
+  have hshift : ContDiffOn ℝ ∞ (fun y : U ↦ f (p+y)) A :=
+    hf.comp (contDiff_const.add contDiff_id).contDiffOn (fun _ hx ↦ hx)
+  have hcomp := L.iteratedFDerivWithin_comp_right hshift hA.uniqueDiffOn hB.uniqueDiffOn
+    (show L t ∈ A from ht) (i := k) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)
+  rw [iteratedFDerivWithin_of_isOpen k hB (show t ∈ L ⁻¹' A from ht),
+    iteratedFDerivWithin_of_isOpen k hA (show L t ∈ A from ht),
+    iteratedFDeriv_comp_add_left] at hcomp
+  rw [iteratedDeriv_eq_iteratedFDeriv]
+  change (iteratedFDeriv ℝ k ((fun y : U ↦ f (p+y)) ∘ L) t) (fun _ ↦ (1:ℝ)) = _
+  rw [hcomp]
+  simp [L]
+
+def spatialTaylor (f : U → V) (n : ℕ) (p v : U) : V :=
+  ∑ k ∈ Finset.range (n+1), ((k.factorial:ℝ)⁻¹) •
+    iteratedFDeriv ℝ k f p (fun _ ↦ v)
+
+theorem exists_spatialTaylor_bound {Ω : Set U} {f : U → V} (hΩ : IsOpen Ω)
+    (hf : ContDiffOn ℝ ∞ f Ω) {p : U} (hp : p ∈ Ω) (n : ℕ) :
+    ∃ ρ M : ℝ, 0 < ρ ∧ 0 ≤ M ∧ ∀ v : U, ‖v‖ < ρ →
+      ‖f (p+v) - spatialTaylor f n p v‖ ≤ M*‖v‖^(n+1) := by
+  let M := ‖iteratedFDeriv ℝ (n+1) f p‖+1
+  have hM : 0 ≤ M := by dsimp [M]; positivity
+  have horder : (n : WithTop ℕ∞) + 1 ≤ ∞ := by
+    simpa only [Nat.cast_add, Nat.cast_one] using
+      (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n+1))
+  have hcont := (hf.contDiffAt (hΩ.mem_nhds hp)).continuousAt_iteratedFDeriv
+    (k := n+1) (by simpa only [Nat.cast_add, Nat.cast_one] using horder)
+  have hb : ∀ᶠ x in 𝓝 p, ‖iteratedFDeriv ℝ (n+1) f x‖ < M :=
+    hcont.norm (Iio_mem_nhds (show ‖iteratedFDeriv ℝ (n+1) f p‖ < M by dsimp [M]; linarith))
+  obtain ⟨ρ,hρ,hball⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem (hΩ.mem_nhds hp) hb)
+  refine ⟨ρ,M/(n.factorial:ℝ),hρ,by positivity,?_⟩
+  intro v hv
+  let line := fun t : ℝ ↦ p+t • v
+  let F := f ∘ line
+  have hseg {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : line t ∈ ball p ρ := by
+    rw [Metric.mem_ball, dist_eq_norm]
+    simp only [line, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht.1]
+    exact (mul_le_of_le_one_left (norm_nonneg v) ht.2).trans_lt hv
+  have hF {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : ContDiffAt ℝ ∞ F t :=
+    (hf.contDiffAt (hΩ.mem_nhds (hball (hseg ht)).1)).comp t
+      (contDiffAt_const.add (contDiffAt_id.smul contDiffAt_const))
+  have heval (k : ℕ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
+      iteratedDerivWithin k F (Icc (0:ℝ) 1) t =
+        iteratedFDeriv ℝ k f (line t) (fun _ ↦ v) := by
+    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one)
+      ((hF ht).of_le (m := (k : ℕ)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)) ht]
+    exact iteratedDeriv_spatial_line hΩ hf p v t (hball (hseg ht)).1 k
+  have hder (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+      ‖iteratedDerivWithin (n+1) F (Icc (0:ℝ) 1) t‖ ≤ M*‖v‖^(n+1) := by
+    rw [heval _ ht]
+    have h := (iteratedFDeriv ℝ (n+1) f (line t)).le_opNorm (fun _ ↦ v)
+    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h
+    exact h.trans (mul_le_mul_of_nonneg_right (hball (hseg ht)).2.le (by positivity))
+  have hT := taylor_mean_remainder_bound (n := n) (show (0:ℝ) ≤ 1 from zero_le_one)
+    (fun t (ht : t ∈ Icc (0:ℝ) 1) ↦ ((hF ht).of_le horder).contDiffWithinAt)
+    (show (1:ℝ) ∈ Icc 0 1 by simp) hder
+  rw [taylor_within_apply] at hT
+  simp only [sub_zero, one_pow, mul_one, heval _ (show (0:ℝ) ∈ Icc 0 1 by simp),
+    F, Function.comp_apply, line, zero_smul, one_smul, add_zero] at hT
+  unfold spatialTaylor
+  convert hT using 1
+  ring
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem symmetricPart_apply {n : ℕ} (B : SpatialForm U V n) (v : Fin n → U) :
+    symmetricPart B v = (Fintype.card (Equiv.Perm (Fin n)):ℝ)⁻¹ •
+      ∑ σ : Equiv.Perm (Fin n), B (v ∘ σ) := by
+  classical
+  simp [symmetricPart, ContinuousMultilinearMap.domDomCongr_apply, Function.comp_def]
+
+theorem symmetricPart_perm {n : ℕ} (B : SpatialForm U V n) (v : Fin n → U)
+    (τ : Equiv.Perm (Fin n)) : symmetricPart B (v ∘ τ) = symmetricPart B v := by
+  classical
+  rw [symmetricPart_apply, symmetricPart_apply]
+  congr 1
+  exact Equiv.sum_comp (Equiv.mulLeft τ) (fun σ : Equiv.Perm (Fin n) ↦ B (v ∘ σ))
+
+theorem symmetricPart_diagonal {n : ℕ} (B : SpatialForm U V n) (v : U) :
+    symmetricPart B (fun _ ↦ v) = B (fun _ ↦ v) := by
+  rw [symmetricPart_apply]
+  have hn : (Fintype.card (Equiv.Perm (Fin n)) : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
+  simp [Function.comp_def, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, hn]
+
+private theorem perm_get_equiv {α : Type*} {xs ys : List α} (h : xs.Perm ys) :
+    ∃ σ : Fin xs.length ≃ Fin ys.length, ∀ i, xs.get i = ys.get (σ i) := by
+  induction h with
+  | nil => exact ⟨Equiv.refl _, fun i ↦ Fin.elim0 i⟩
+  | @cons x l l' _ ih =>
+    obtain ⟨σ,hσ⟩ := ih
+    let e := (finSuccEquiv l.length).trans (σ.optionCongr.trans (finSuccEquiv l'.length).symm)
+    refine ⟨e,?_⟩
+    intro i
+    refine Fin.cases ?_ (fun j ↦ ?_) i
+    · simp [e]
+    · simpa [e] using hσ j
+  | swap a b l =>
+    let σ : Equiv.Perm (Fin (l.length+2)) := Equiv.swap 0 1
+    refine ⟨σ,?_⟩
+    intro i
+    refine Fin.cases ?_ (fun j ↦ Fin.cases ?_ (fun k ↦ ?_) j) i
+    · simp [σ]
+    · simp [σ]
+    · have h0 : k.succ.succ ≠ 0 := Fin.succ_ne_zero _
+      have h1 : k.succ.succ ≠ 1 := by
+        change k.succ.succ ≠ (0 : Fin (l.length+1)).succ
+        exact fun h ↦ Fin.succ_ne_zero k (Fin.succ_inj.mp h)
+      simp [σ, Equiv.swap_apply_of_ne_of_ne h0 h1]
+  | trans _ _ ih₁ ih₂ =>
+    obtain ⟨σ,hσ⟩ := ih₁
+    obtain ⟨τ,hτ⟩ := ih₂
+    exact ⟨σ.trans τ, fun i ↦ (hσ i).trans (hτ (σ i))⟩
+
+private theorem form_congr (B : ∀ k, SpatialForm U V k) {n m : ℕ} (hlen : n=m)
+    (u : Fin n → U) (v : Fin m → U) (σ : Fin n ≃ Fin m) (hσ : ∀ i, u i = v (σ i)) :
+    symmetricPart (B n) u = symmetricPart (B m) v := by
+  subst m
+  exact (congrArg (symmetricPart (B n)) (funext hσ)).trans
+    (symmetricPart_perm _ _ σ)
+
+theorem listForm_perm (B : ∀ k, SpatialForm U V k) {xs ys : List U} (h : xs.Perm ys) :
+    listForm B xs = listForm B ys := by
+  obtain ⟨σ,hσ⟩ := perm_get_equiv h
+  exact form_congr B h.length_eq xs.get ys.get σ hσ
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+def combine (m : Term) : TimePolynomial → TimePolynomial
+  | [] => if m.coeff = 0 then [] else [m]
+  | n :: ns =>
+    if m.tree = n.tree ∧ m.power = n.power then
+      if m.coeff + n.coeff = 0 then ns else {m with coeff := m.coeff+n.coeff} :: ns
+    else n :: combine m ns
+
+def collect (p : TimePolynomial) : TimePolynomial := p.foldr combine []
+
+def same (p q : TimePolynomial) : Bool := (collect (p ++ scale (-1) q)).isEmpty
+
+def differentiate (p : TimePolynomial) : TimePolynomial :=
+  p.filterMap fun m ↦ if m.power = 0 then none else
+    some {m with power := m.power-1, coeff := m.coeff*m.power}
+
+def atTime (p : TimePolynomial) (t : ℚ) : TimePolynomial :=
+  collect (p.map (fun m ↦ {m with power := 0, coeff := m.coeff*t^m.power}))
+
+def dirichlet (p : TimePolynomial) : TimePolynomial :=
+  collect (p.flatMap fun m ↦
+    let k : ℕ := m.power+2
+    let a := m.coeff/((k:ℚ)*(k-1))
+    [⟨m.tree,k,a⟩,⟨m.tree,k%2,-a⟩])
+
+section Evaluation
+variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+private theorem value_combine (m : Term) (p : TimePolynomial) (f : Tree → V) (t : ℝ) :
+    value (combine m p) f t = m.value f t + value p f t := by
+  induction p with
+  | nil =>
+    by_cases hm : m.coeff = 0 <;> simp [combine, value, Term.value, hm]
+  | cons n ns ih =>
+    by_cases ht : m.tree = n.tree ∧ m.power = n.power
+    · by_cases hc : m.coeff + n.coeff = 0
+      · have h' : m.coeff = -n.coeff := eq_neg_of_add_eq_zero_left hc
+        simp [combine, ht, value, Term.value, h']
+      · simp [combine, ht, hc, value, Term.value, add_mul, add_smul, add_assoc]
+    · simp only [combine, if_neg ht, value, List.map_cons, List.sum_cons] at ih ⊢
+      rw [ih]
+      abel
+
+theorem value_collect (p : TimePolynomial) (f : Tree → V) (t : ℝ) :
+    value (collect p) f t = value p f t := by
+  induction p with
+  | nil => rfl
+  | cons m ms ih =>
+    change value (combine m (collect ms)) f t = m.value f t + value ms f t
+    rw [value_combine, ih]
+
+theorem value_scale (s : ℚ) (p : TimePolynomial) (f : Tree → V) (t : ℝ) :
+    value (scale s p) f t = (s:ℝ) • value p f t := by
+  induction p with
+  | nil => simp [scale,value]
+  | cons m ms ih =>
+    change ({m with coeff := s*m.coeff}:Term).value f t + value (scale s ms) f t =
+      (s:ℝ) • (m.value f t + value ms f t)
+    simp [Term.value, ih, smul_add, smul_smul, mul_assoc]
+
+theorem same_sound {p q : TimePolynomial} (h : same p q = true) (f : Tree → V) (t : ℝ) :
+    value p f t = value q f t := by
+  have hc : collect (p ++ scale (-1) q) = [] := List.isEmpty_iff.mp h
+  have hv := congrArg (fun s ↦ value s f t) hc
+  change value (collect (p ++ scale (-1) q)) f t = 0 at hv
+  rw [value_collect] at hv
+  have happ (a b : TimePolynomial) : value (a++b) f t = value a f t+value b f t := by
+    simp [value]
+  rw [happ, value_scale] at hv
+  apply sub_eq_zero.mp
+  simpa [sub_eq_add_neg] using hv
+
+end Evaluation
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+def compositions : ℕ → ℕ → List (List ℕ)
+  | n, 0 => if n = 0 then [[]] else []
+  | n, k+1 => (List.range n).flatMap fun i ↦
+      (compositions (n-(i+1)) k).map ((i+1) :: ·)
+
+def choices {α : Type*} : List (List α) → List (List α)
+  | [] => [[]]
+  | p :: ps => p.flatMap fun m ↦ (choices ps).map (m :: ·)
+
+def productTerm (ps : List Term) (u v : Term) : Option Term := do
+  let tree ← product (ps.map Term.tree) u.tree v.tree
+  return ⟨tree,(ps.map Term.power).sum+u.power+v.power,(ps.map Term.coeff).prod*u.coeff*v.coeff⟩
+
+def applyProduct (positions : List TimePolynomial) (left right : TimePolynomial) : TimePolynomial :=
+  (choices positions).flatMap fun ps ↦
+    left.flatMap fun u ↦ right.filterMap (productTerm ps u)
+
+def forcing (σ : ℚ) (paths : List TimePolynomial) (n : ℕ) : TimePolynomial :=
+  collect ((List.range (n-1)).flatMap fun s ↦
+    (compositions n (s+2)).flatMap fun ds ↦
+      let positions := (ds.take s).map (fun j ↦ paths[j]?.getD [])
+      match ds.drop s with
+      | [i,j] => scale (-σ/(s.factorial:ℚ))
+          (applyProduct positions (differentiate (paths[i]?.getD [])) (differentiate (paths[j]?.getD [])))
+      | _ => [])
+
+def signedPaths (σ : ℚ) : List TimePolynomial :=
+  [2,3,4,5,6].foldl (fun paths n ↦ paths ++ [dirichlet (forcing σ paths n)])
+    [[],[⟨.direction,1,1⟩]]
+
+def midpointCoefficient (n : ℕ) : TimePolynomial :=
+  collect (atTime ((signedPaths 1)[n]?.getD []) 0 ++ atTime ((signedPaths (-1))[n]?.getD []) 0)
+
+def boundaryEquations (σ : ℚ) : Bool :=
+  let paths := signedPaths σ
+  [2,3,4,5,6].all fun n ↦
+    let p := paths[n]?.getD []
+    same (differentiate (differentiate p)) (forcing σ paths n) &&
+      same (atTime p (-1)) [] && same (atTime p 1) []
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem value_append (p q : TimePolynomial) (f : Tree → V) (t : ℝ) :
+    value (p++q) f t = value p f t+value q f t := by simp [value]
+
+theorem value_atTime (p : TimePolynomial) (f : Tree → V) (s : ℚ) (t : ℝ) :
+    value (atTime p s) f t = value p f (s:ℝ) := by
+  rw [atTime,value_collect]
+  induction p with
+  | nil => rfl
+  | cons m ms ih =>
+    exact congrArg₂ (·+·) (show ({m with power := 0, coeff := m.coeff*s^m.power}:Term).value f t =
+      m.value f (s:ℝ) by simp [Term.value]) ih
+
+private theorem hasDerivAt_term (m : Term) (f : Tree → V) (t : ℝ) :
+    HasDerivAt (m.value f) (((m.coeff:ℝ)*m.power*t^(m.power-1)) • f m.tree) t := by
+  have h := ((hasDerivAt_pow m.power t).const_mul (m.coeff:ℝ)).smul_const (f m.tree)
+  change HasDerivAt (fun x : ℝ ↦ ((m.coeff:ℝ)*x^m.power) • f m.tree) _ t
+  simpa only [mul_assoc] using h
+
+theorem hasDerivAt_value (p : TimePolynomial) (f : Tree → V) (t : ℝ) :
+    HasDerivAt (value p f) (value (differentiate p) f t) t := by
+  induction p with
+  | nil => exact hasDerivAt_const _ _
+  | cons m ms ih =>
+    have h := (hasDerivAt_term m f t).fun_add ih
+    change HasDerivAt (fun x ↦ m.value f x + value ms f x) _ t
+    by_cases hz : m.power = 0
+    · simpa [differentiate, hz] using h
+    · simp only [differentiate, List.filterMap_cons, hz, reduceIte]
+      change HasDerivAt _ (({m with power := m.power-1, coeff := m.coeff*m.power}:Term).value f t +
+        value (differentiate ms) f t) t
+      simpa [Term.value] using h
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+private theorem insertTree_perm (x : Tree) (xs : List Tree) :
+    (insertTree x xs).Perm (x::xs) := by
+  induction xs with
+  | nil => rfl
+  | cons y ys ih =>
+    simp only [insertTree]
+    split
+    · rfl
+    · exact (ih.cons y).trans (List.Perm.swap _ _ _)
+
+private theorem sorted_perm (xs : List Tree) : (xs.foldr insertTree []).Perm xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih => exact (insertTree_perm x _).trans (ih.cons x)
+
+private theorem branch_realize {ps : List Tree} {u v w : Tree} (hw : branch ps u v = some w)
+    (D : Derivatives d) (z : (Space d)) :
+    w.realize D z = K (listForm D (ps.map (Tree.realize D z))) (u.realize D z) (v.realize D z) := by
+  unfold branch at hw
+  split at hw <;> simp_all <;> subst w <;> rfl
+
+theorem product_realize {ps : List Tree} {u v w : Tree} (hw : product ps u v = some w)
+    (D : Derivatives d) (z : (Space d)) :
+    w.realize D z = K (listForm D (ps.map (Tree.realize D z))) (u.realize D z) (v.realize D z) := by
+  have hs := listForm_perm D ((sorted_perm ps).map (Tree.realize D z))
+  unfold product at hw
+  split at hw
+  · simpa only [hs] using branch_realize hw D z
+  · rw [K_symm]
+    simpa only [hs] using branch_realize hw D z
+
+private theorem branch_exists (ps : List Tree) (u v : Tree) (hs : ps.length ≤ 4) :
+    ∃ w, branch ps u v = some w := by
+  rcases ps with _ | ⟨a,ps⟩
+  · exact ⟨_,rfl⟩
+  rcases ps with _ | ⟨b,ps⟩
+  · exact ⟨_,rfl⟩
+  rcases ps with _ | ⟨c,ps⟩
+  · exact ⟨_,rfl⟩
+  rcases ps with _ | ⟨d,ps⟩
+  · exact ⟨_,rfl⟩
+  rcases ps with _ | ⟨e,ps⟩
+  · exact ⟨_,rfl⟩
+  simp at hs
+  omega
+
+theorem product_exists (ps : List Tree) (u v : Tree) (hs : ps.length ≤ 4) :
+    ∃ w, product ps u v = some w := by
+  have hl := (sorted_perm ps).length_eq.trans_le hs
+  unfold product
+  split <;> exact branch_exists _ _ _ hl
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+def taylorModel (D : Derivatives d) (n : ℕ) (v : (Space d)) : (Cubic d) :=
+  ((List.range (n+1)).map fun s ↦ (s.factorial:ℝ)⁻¹ • listForm D (List.replicate s v)).sum
+
+theorem listForm_replicate (D : Derivatives d) (n : ℕ) (v : (Space d)) :
+    listForm D (List.replicate n v) = D n (fun _ ↦ v) := by
+  have hv : (List.replicate n v).get = fun _ ↦ v := by
+    funext i
+    simp
+  rw [listForm, hv, symmetricPart_diagonal]
+  exact congrArg (fun k ↦ D k (fun _ ↦ v)) (List.length_replicate (n := n) (a := v))
+
+theorem sum_map_range {V : Type*} [AddCommMonoid V] (f : ℕ → V) (n : ℕ) :
+    ((List.range n).map f).sum = ∑ j ∈ Finset.range n, f j := by
+  induction n with
+  | zero => simp
+  | succ n ih => simp [List.range_succ, Finset.sum_range_succ, ih]
+
+theorem taylorModel_field (C : (Space d) → (Cubic d)) (p : (Space d)) (n : ℕ) (v : (Space d)) :
+    taylorModel (fieldDerivatives C p) n v = spatialTaylor C n p v := by
+  simp only [taylorModel, listForm_replicate, sum_map_range, fieldDerivatives, spatialTaylor]
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+
+variable {U V α : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
+  [NormedAddCommGroup V] [NormedSpace ℝ V] (D : ∀ k, SpatialForm U V k)
+
+omit [NormedAddCommGroup U] [NormedSpace ℝ U] in
+private theorem get_cons_eq (a : U) (xs : List U) :
+    (a::xs).get = Fin.cons a xs.get := by
+  funext i
+  exact Fin.cases rfl (fun _ ↦ rfl) i
+
+private theorem listForm_head_add (a b : U) (xs : List U) :
+    listForm D ((a+b)::xs) = listForm D (a::xs) + listForm D (b::xs) := by
+  simpa only [listForm, List.length_cons, get_cons_eq] using
+    (symmetricPart (D (xs.length+1))).cons_add xs.get a b
+
+private theorem listForm_head_smul (a : U) (s : ℝ) (xs : List U) :
+    listForm D ((s • a)::xs) = s • listForm D (a::xs) := by
+  simpa only [listForm, List.length_cons, get_cons_eq] using
+    (symmetricPart (D (xs.length+1))).cons_smul xs.get s a
+
+private theorem listForm_middle (pre post : List U) (a : U) :
+    listForm D (pre ++ a::post) = listForm D (a::(pre++post)) :=
+  listForm_perm D List.perm_middle
+
+theorem listForm_middle_add (pre post : List U) (a b : U) :
+    listForm D (pre ++ (a+b)::post) =
+      listForm D (pre ++ a::post) + listForm D (pre ++ b::post) := by
+  simp only [listForm_middle D pre post, listForm_head_add]
+
+theorem listForm_middle_smul (pre post : List U) (s : ℝ) (a : U) :
+    listForm D (pre ++ (s • a)::post) = s • listForm D (pre ++ a::post) := by
+  simp only [listForm_middle D pre post, listForm_head_smul]
+
+private theorem listForm_middle_sum (pre post : List U) (vs : List α) (f : α → U) :
+    listForm D (pre ++ (vs.map f).sum::post) =
+      (vs.map (fun a ↦ listForm D (pre ++ (f a)::post))).sum := by
+  induction vs with
+  | nil => simpa using listForm_middle_smul D pre post 0 (0:U)
+  | cons m ms ih => simp only [List.map_cons, List.sum_cons, listForm_middle_add, ih]
+
+theorem listForm_product_scalars (xs : List α) (s : α → ℝ) (f : α → U) :
+    listForm D (xs.map fun a ↦ s a • f a) = (xs.map s).prod • listForm D (xs.map f) := by
+  suffices ∀ pre : List U, listForm D (pre ++ xs.map fun a ↦ s a • f a) =
+        (xs.map s).prod • listForm D (pre ++ xs.map f) by simpa using this []
+  induction xs with
+  | nil => intro pre; simp
+  | cons a xs ih =>
+    intro pre
+    simp only [List.map_cons, List.prod_cons, listForm_middle_smul, mul_smul]
+    simpa using congrArg (fun v : V ↦ s a • v) (ih (pre ++ [f a]))
+
+theorem sum_flatMap_eq {γ δ : Type*} [AddMonoid δ] (l : List γ) (F : γ → List δ) :
+    (l.flatMap F).sum = (l.map fun a ↦ (F a).sum).sum := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [List.flatMap_cons,ih]
+
+theorem listForm_choices (xss : List (List α)) (f : α → U) :
+    listForm D (xss.map fun vs ↦ (vs.map f).sum) =
+      ((Jet.choices xss).map fun args ↦ listForm D (args.map f)).sum := by
+  suffices ∀ pre : List U, listForm D (pre ++ xss.map fun vs ↦ (vs.map f).sum) =
+      ((Jet.choices xss).map fun args ↦ listForm D (pre ++ args.map f)).sum by simpa using this []
+  induction xss with
+  | nil => intro pre; simp [Jet.choices]
+  | cons vs ss ih =>
+    intro pre
+    simp only [List.map_cons, listForm_middle_sum, Jet.choices, List.map_flatMap, sum_flatMap_eq]
+    apply congrArg List.sum
+    apply List.map_congr_left
+    intro a _
+    simpa [List.map_map, Function.comp_def] using ih (pre ++ [f a])
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped Topology ContDiff
+namespace EuclideanMidpointRigidity
+
+variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+def pathApply : C(I,E →L[ℝ] F) →L[ℝ] C(I,E) →L[ℝ] C(I,F) := by
+  let ev := fun (a : C(I,E →L[ℝ] F)) (h : C(I,E)) ↦
+    (⟨fun i ↦ a i (h i),a.continuous.clm_apply h.continuous⟩ : C(I,F))
+  let B := LinearMap.mk₂ ℝ ev (by intros; ext; rfl) (by intros; ext; rfl)
+    (by intro a h k; ext i; exact (a i).map_add _ _) (by intro r a h; ext i; exact (a i).map_smul r _)
+  refine LinearMap.mkContinuous₂ (E := C(I,E →L[ℝ] F)) (F := C(I,E)) (G := C(I,F))
+    (σ₁₃ := RingHom.id ℝ) (σ₂₃ := RingHom.id ℝ) B 1 ?_
+  intro a h
+  apply (ContinuousMap.norm_le _ (by positivity)).mpr
+  intro i
+  change ‖a i (h i)‖ ≤ _
+  rw [one_mul]
+  exact ((a i).le_opNorm (h i)).trans (mul_le_mul (a.norm_coe_le_norm i) (h.norm_coe_le_norm i)
+    (norm_nonneg (h i)) (norm_nonneg a))
+
+theorem postcomp_hasFDerivAt {f : E → F} (hf : ContDiff ℝ 1 f) (g : C(I,E)) :
+    HasFDerivAt (ContinuousMap.comp (⟨f,hf.continuous⟩ : C(E,F)))
+      (pathApply ((⟨fderiv ℝ f,hf.continuous_fderiv (by decide)⟩ : C(E,E →L[ℝ] F)).comp g)) g := by
+  let D : C(E,E →L[ℝ] F) := ⟨fderiv ℝ f,hf.continuous_fderiv (by decide)⟩
+  let A : C(I,E) → C(I,E →L[ℝ] F) := ContinuousMap.comp D
+  have ha : Continuous A := ContinuousMap.continuous_postcomp D
+  rw [hasFDerivAt_iff_isLittleO_nhds_zero,Asymptotics.isLittleO_iff]
+  intro ε hε
+  obtain ⟨δ,hδ,hnear⟩ := (Metric.continuousAt_iff (f := A) (a := g)).mp ha.continuousAt ε hε
+  filter_upwards [Metric.ball_mem_nhds (0 : C(I,E)) hδ] with h hh
+  have hh' : ‖h‖<δ := by simpa [Metric.mem_ball,dist_zero_right] using hh
+  apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg h))).mpr
+  intro i
+  let q := fun s : ℝ ↦ g i+s • h i
+  let R := fun s : ℝ ↦ f (q s)-s • (fderiv ℝ f (g i) (h i))
+  let R' := fun s : ℝ ↦ (fderiv ℝ f (q s)-fderiv ℝ f (g i)) (h i)
+  have hd (s : ℝ) : HasDerivAt R (R' s) s := by
+    have hq : HasDerivAt q (h i) s := by simpa [q] using ((hasDerivAt_id s).smul_const (h i)).const_add (g i)
+    have h₁ := ((hf.differentiable (by decide) (q s)).hasFDerivAt.comp_hasDerivAt s hq)
+    have h₂ := (hasDerivAt_id s).smul_const (fderiv ℝ f (g i) (h i))
+    simpa [R,R',Function.comp_def] using h₁.fun_sub h₂
+  have hb (s : ℝ) (hs : s ∈ Ico (0:ℝ) 1) : ‖R' s‖≤ε*‖h‖ := by
+    have hgs : dist (g+s • h) g<δ := by
+      rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
+      exact (mul_le_of_le_one_left (norm_nonneg h) hs.2.le).trans_lt hh'
+    have hclose := hnear hgs
+    have hpoint := (ContinuousMap.dist_apply_le_dist (f := A (g+s • h)) (g := A g) i).trans hclose.le
+    change dist (fderiv ℝ f (q s)) (fderiv ℝ f (g i)) ≤ ε at hpoint
+    have hnorm : ‖fderiv ℝ f (q s)-fderiv ℝ f (g i)‖≤ε := by
+      rwa [dist_eq_norm (fderiv ℝ f (q s)) (fderiv ℝ f (g i))] at hpoint
+    exact ((fderiv ℝ f (q s)-fderiv ℝ f (g i)).le_opNorm _).trans
+      (mul_le_mul hnorm (h.norm_coe_le_norm i) (norm_nonneg _) hε.le)
+  have he := norm_image_sub_le_of_norm_deriv_le_segment_01' (fun s _ ↦ (hd s).hasDerivWithinAt) hb
+  change ‖f (g i+h i)-f (g i)-fderiv ℝ f (g i) (h i)‖≤ε*‖h‖
+  simpa [R,q,sub_sub_sub_comm,sub_right_comm] using he
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open scoped Topology ContDiff
+namespace EuclideanMidpointRigidity
+
+variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem postcomp_contDiff_nat (n : ℕ) (f : C(E,F)) (hf : ContDiff ℝ n (f : E → F)) :
+    ContDiff ℝ n (f.comp : C(I,E) → C(I,F)) := by
+  induction n generalizing F with
+  | zero => exact contDiff_zero.mpr (ContinuousMap.continuous_postcomp f)
+  | succ n ih =>
+    have hs : ContDiff ℝ ((n:ℕ∞ω)+1) (f : E → F) := hf
+    obtain ⟨hfd,_,hDs⟩ := contDiff_succ_iff_fderiv.mp hs
+    have h₁ : ContDiff ℝ 1 (f : E → F) := hf.of_le (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n))
+    let D : C(E,E →L[ℝ] F) := ⟨fderiv ℝ f,hDs.continuous⟩
+    let A := fun g : C(I,E) ↦ pathApply (D.comp g)
+    have he (g : C(I,E)) : HasFDerivAt f.comp (A g) g := postcomp_hasFDerivAt h₁ g
+    have heq : fderiv ℝ (f.comp : C(I,E) → C(I,F))=A := funext (fun g ↦ (he g).fderiv)
+    change ContDiff ℝ ((n:ℕ∞ω)+1) (f.comp : C(I,E) → C(I,F))
+    apply (contDiff_succ_iff_fderiv (𝕜 := ℝ) (n := (n:ℕ∞ω)) (f := (f.comp : C(I,E) → C(I,F)))).mpr
+    refine ⟨fun g ↦ (he g).differentiableAt,by simp,?_⟩
+    rw [heq]
+    exact (pathApply (I := I) (E := E) (F := F)).contDiff.comp (ih D hDs)
+
+theorem postcomp_contDiff (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) :
+    ContDiff ℝ ∞ (f.comp : C(I,E) → C(I,F)) :=
+  contDiff_infty.mpr fun n ↦ postcomp_contDiff_nat n f (contDiff_infty.mp hf n)
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem contDiff_dirichletInput (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) :
+    ContDiff ℝ ∞ (dirichletInput G f) :=
+  contDiff_id.sub (G.contDiff.comp (postcomp_contDiff f hf))
+
+theorem hasFDerivAt_dirichletInput_rest (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F))
+    (p : E) (hDf : fderiv ℝ (f : E → F) p=0) :
+    HasFDerivAt (dirichletInput G f) (ContinuousLinearMap.id ℝ (C(I,E))) (ContinuousMap.const I p) := by
+  let u := ContinuousMap.const I p
+  have hd := postcomp_hasFDerivAt (hf.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp) : ContDiff ℝ 1 (f : E → F)) u
+  have hz : HasFDerivAt (𝕜 := ℝ) (fun y : (C(I,E)) ↦ f.comp y) 0 u := by
+    apply hd.congr_fderiv
+    ext v i
+    change fderiv ℝ (f : E → F) p (v i)=0
+    rw [hDf,zero_apply]
+  have h := (hasFDerivAt_id u).fun_sub (G.hasFDerivAt.comp u hz)
+  rw [ContinuousLinearMap.comp_zero,sub_zero] at h
+  exact h
+
+variable [CompleteSpace E]
+
+theorem smooth_green_response (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F))
+    {p : E} (hfp : f p=0) (hDf : fderiv ℝ (f : E → F) p=0)
+    {U : Set (C(I,E))} (hU : IsOpen U) (hpU : ContinuousMap.const I p ∈ U) :
+    ∃ (V : Set (C(I,E))) (s : (C(I,E)) → (C(I,E))), IsOpen V ∧ ContinuousMap.const I p ∈ V ∧
+      s (ContinuousMap.const I p)=ContinuousMap.const I p ∧ ContDiffOn ℝ ∞ s V ∧
+      ∀ a ∈ V, s a ∈ U ∧ s a=a+G (f.comp (s a)) ∧ (fderiv ℝ (dirichletInput G f) (s a)).IsInvertible := by
+  let u := ContinuousMap.const I p
+  have hf₀ : f.comp u=0 := by ext i; exact hfp
+  have hR : dirichletInput G f u=u := by rw [dirichletInput,hf₀,map_zero,sub_zero]
+  have hi : (fderiv ℝ (dirichletInput G f) u).IsInvertible := by
+    rw [(hasFDerivAt_dirichletInput_rest G f hf p hDf).fderiv]
+    exact ⟨ContinuousLinearEquiv.refl ℝ (C(I,E)),rfl⟩
+  obtain ⟨V,s,hV,hV₀,hs₀,hs,hq⟩ := smooth_spatial_inverse hU (contDiff_dirichletInput G f hf).contDiffOn hpU hi
+  rw [hR] at hV₀ hs₀
+  refine ⟨V,s,hV,hV₀,hs₀,hs,?_⟩
+  intro a ha
+  obtain ⟨h₁,h₂,h₃⟩ := hq a ha
+  change s a-G (f.comp (s a))=a at h₂
+  exact ⟨h₁,sub_eq_iff_eq_add.mp h₂,h₃⟩
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+
+variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+
+theorem local_smooth_representative {W : Set E} (hW : IsOpen W) {f : E → F} (hf : ContDiffOn ℝ ∞ f W)
+    {p : E} (hp : p ∈ W) : ∃ g : E → F, ContDiff ℝ ∞ g ∧ g =ᶠ[𝓝 p] f := by
+  obtain ⟨b,hb,_,hs,_,hb₀⟩ := exists_contDiff_tsupport_subset (n := (⊤:ℕ∞)) (hW.mem_nhds hp)
+  let k := fun x ↦ Real.smoothTransition (2*b x)
+  have hk : ContDiff ℝ ∞ k := Real.smoothTransition.contDiff.comp (contDiff_const.mul hs)
+  refine ⟨fun x ↦ k x • f x,?_,?_⟩
+  · apply contDiff_iff_contDiffAt.mpr
+    intro x
+    by_cases hx : x ∈ W
+    · exact hk.contDiffAt.smul (hf.contDiffAt (hW.mem_nhds hx))
+    · have hnb : x ∉ tsupport b := fun h ↦ hx (hb h)
+      apply (contDiffAt_const (c := (0:F))).congr_of_eventuallyEq
+      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hnb] with y hy
+      simp [k,show b y=0 from hy,Real.smoothTransition.zero]
+  · have htwo : Continuous (fun x ↦ (2:ℝ)*b x) := continuous_const.mul hs.continuous
+    have hnear : ∀ᶠ x in 𝓝 p, 1<2*b x :=
+      htwo.continuousAt (Ioi_mem_nhds (show 1<2*b p by rw [hb₀]; norm_num))
+    filter_upwards [hnear] with x hx
+    simp [k,Real.smoothTransition.one_of_one_le hx.le]
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Metric Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+theorem contDiff_geodesicForce {C : (Space d) → Cubic d} (hC : ContDiff ℝ ∞ C) (σ : ℝ) :
+    ContDiff ℝ ∞ (geodesicForce C σ) := by
+  let inc : Cubic d →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
+  have hi := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) («E» := Cubic d) (F := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) inc
+  have h : ContDiff ℝ ∞ (fun z : ((Space d) × (Space d)) ↦ inc (C z.1)) := (hi.comp hC).comp contDiff_fst
+  exact (((h.clm_apply contDiff_snd).clm_apply contDiff_snd).const_smul (-σ))
+
+def affinePhaseMap : ((Space d) × (Space d)) →L[ℝ] (PhaseCurve d) := by
+  let L : ((Space d) × (Space d)) →ₗ[ℝ] (PhaseCurve d) := {
+    toFun := fun q ↦ affinePhase q.1 q.2
+    map_add' := by
+      intro a b
+      ext t : 1
+      apply Prod.ext <;> simp [affinePhase] <;> module
+    map_smul' := by
+      intro r a
+      ext t : 1
+      apply Prod.ext <;> simp [affinePhase,smul_sub,smul_add,smul_comm r] }
+  exact LinearMap.toContinuousLinearMap L
+
+@[simp] theorem affinePhaseMap_apply (q : ((Space d) × (Space d))) : affinePhaseMap q=affinePhase q.1 q.2 := rfl
+
+@[simp] theorem affinePhase_diagonal (p : (Space d)) : affinePhase p p=ContinuousMap.const UnitInterval (p,(0:(Space d))) := by
+  ext t : 1; simp [affinePhase]
+
+theorem exists_smooth_endpoint_family {Ω : Set (Space d)} (hΩ : IsOpen Ω) {C : (Space d) → Cubic d}
+    (hC : ContDiffOn ℝ ∞ C Ω) {p : (Space d)} (hp : p ∈ Ω) (σ : ℝ) {r : ℝ} (hr : 0< r) :
+    Nonempty (SmoothEndpointFamily C σ p r) := by
+  obtain ⟨g,hg,heq⟩ := local_smooth_representative hΩ hC hp
+  obtain ⟨W,hWg,hW,hpW⟩ := _root_.mem_nhds_iff.mp heq
+  obtain ⟨ε,hε,hεW⟩ := Metric.mem_nhds_iff.mp (hW.mem_nhds hpW)
+  let ρ := min r ε
+  have hρ : 0<ρ := lt_min hr hε
+  let u : (PhaseCurve d) := ContinuousMap.const UnitInterval (p,0)
+  let f : C(((Space d) × (Space d)),(Space d)) := ⟨geodesicForce g σ,(contDiff_geodesicForce hg σ).continuous⟩
+  have hf : ContDiff ℝ ∞ (f : ((Space d) × (Space d)) → (Space d)) := contDiff_geodesicForce hg σ
+  have hfp : f (p,0)=0 := by simp [f,geodesicForce,K]
+  have hDf : fderiv ℝ (f : ((Space d) × (Space d)) → (Space d)) (p,0)=0 :=
+    (hasStrictFDerivAt_acceleration_zero (hg.contDiffAt.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) σ).hasFDerivAt.fderiv
+  obtain ⟨V,s,hV,hV₀,hs₀,hs,hsol⟩ := smooth_green_response greenOperator f hf hfp hDf isOpen_ball (mem_ball_self hρ : u ∈ ball u ρ)
+  let D := (affinePhaseMap : ((Space d) × (Space d)) → (PhaseCurve d)) ⁻¹' V
+  have hD : IsOpen D := hV.preimage affinePhaseMap.continuous
+  have hpp : affinePhaseMap (p,p)=u := by rw [affinePhaseMap_apply,affinePhase_diagonal]
+  have hpD : (p,p) ∈ D := by change affinePhaseMap (p,p) ∈ V; rwa [hpp]
+  let Y := s ∘ affinePhaseMap
+  have hYs : ContDiffOn ℝ ∞ Y D := hs.comp affinePhaseMap.contDiff.contDiffOn (fun _ h ↦ h)
+  have hYr : Y (p,p)=u := by change s (affinePhaseMap (p,p))=u; rw [hpp]; exact hs₀
+  refine ⟨⟨D,hD,hpD,Y,hYs,hYr,f,hf,?_,fun q hq ↦ (hsol _ hq).2.1,
+    fun q hq ↦ (hsol _ hq).2.2,fun q hq ↦ lt_of_lt_of_le (hsol _ hq).1 (min_le_left _ _)⟩⟩
+  intro q hq t
+  have hd := (ContinuousMap.dist_apply_le_dist (f := Y q) (g := u) t).trans_lt (show dist (Y q) u<ρ from (hsol _ hq).1)
+  have hfst : dist (Y q t).1 p≤ dist (Y q t) (p,0) := le_max_left _ _
+  have hx : (Y q t).1 ∈ W := hεW (hfst.trans_lt (hd.trans_le (min_le_right _ _)))
+  have hn : ∀ᶠ z in 𝓝 (Y q t), z.1 ∈ W := continuous_fst.continuousAt (hW.mem_nhds hx)
+  filter_upwards [hn] with z hz
+  change -σ • K (g z.1) z.2 z.2= -σ • K (C z.1) z.2 z.2
+  rw [show g z.1=C z.1 from hWg hz]
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+namespace SmoothEndpointFamily
+variable {C : Space d → Cubic d} {σ r : ℝ} {p : Space d} (F : SmoothEndpointFamily C σ p r)
+
+def source (q : ((Space d) × (Space d))) : AccelerationCurve d := F.force.comp (F.phase q)
+def position (q : ((Space d) × (Space d))) := bvpPosition q.1 q.2 (F.source q)
+def velocity (q : ((Space d) × (Space d))) := bvpVelocity q.1 q.2 (F.source q)
+
+theorem phase_eq {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (t : UnitInterval) :
+    (F.position q t,F.velocity q t)=F.phase q t := by
+  simpa only [position,velocity,source,bvpPosition,bvpVelocity,ContinuousMap.add_apply,affinePhase,
+    ContinuousMap.coe_mk,Prod.mk_add_mk,greenOperator_apply] using
+    (congrArg (fun y : (PhaseCurve d) ↦ y t) (F.equation q hq)).symm
+
+theorem short {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) :
+    IsShortGeodesic C σ p r q.1 q.2 (F.position q) (F.velocity q) := by
+  refine ⟨⟨fun t _ ↦ hasDerivAt_bvpPosition _ _ _ t,?_⟩,bvpPosition_zero _ _ _,bvpPosition_one _ _ _,?_⟩
+  · intro t ht
+    have h := hasDerivAt_bvpVelocity q.1 q.2 (F.source q) t
+    rw [pathExtend_mem _ t ht] at h
+    have hacc := (F.forceGerm q hq ⟨t,ht⟩).self_of_nhds
+    change F.force (F.phase q ⟨t,ht⟩)=geodesicForce C σ (F.phase q ⟨t,ht⟩) at hacc
+    rw [← F.phase_eq hq ⟨t,ht⟩] at hacc
+    change HasDerivAt (F.velocity q) ((F.force.comp (F.phase q)) ⟨t,ht⟩) t at h
+    have hforce : (F.force.comp (F.phase q)) ⟨t,ht⟩= -σ • K (C (F.position q t)) (F.velocity q t) (F.velocity q t) := by
+      change F.force (F.phase q ⟨t,ht⟩)=_
+      rw [← F.phase_eq hq ⟨t,ht⟩]
+      exact hacc
+    rwa [hforce] at h
+  · intro t ht
+    have h := (ContinuousMap.dist_apply_le_dist (f := F.phase q) (g := ContinuousMap.const UnitInterval (p,0)) ⟨t,ht⟩).trans_lt (F.small q hq)
+    rw [← F.phase_eq hq ⟨t,ht⟩] at h
+    change max (dist (F.position q t) p) (dist (F.velocity q t) 0)< r at h
+    simpa only [dist_eq_norm,sub_zero] using max_lt_iff.mp h
+
+theorem midpoint_eq {Ω : Set (Space d)} {W : Set ((Space d) × (Space d))} {A : (Space d) → (Space d) → (Space d)}
+    (hA : IsCanonicalLocalMidpoint Ω C σ p r W A) {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (hw : q ∈ W) :
+    (F.phase q middleParameter).1=A q.1 q.2 := by
+  obtain ⟨γ,v,_,ha,hu⟩ := hA.2.2.2.2 q.1 q.2 hw
+  rw [← F.phase_eq hq middleParameter,ha]
+  exact (hu _ _ (F.short hq) _ middleParameter.property).1
+
+end SmoothEndpointFamily
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+private theorem coeff_product (ps : List Term) (t : ℝ) :
+    ((ps.map Term.coeff).prod:ℝ) * t^(ps.map Term.power).sum =
+      (ps.map (fun a ↦ (a.coeff:ℝ)*t^a.power)).prod := by
+  induction ps with
+  | nil => simp
+  | cons a ps ih =>
+    simp only [List.map_cons, List.prod_cons, List.sum_cons, Rat.cast_mul, pow_add, ← ih]
+    ring
+
+private theorem productTerm_value (ps : List Term) (u v : Term) (hs : ps.length ≤ 4)
+    (D : Derivatives d) (h : (Space d)) (t : ℝ) :
+    let f := Tree.realize D h
+    ∃ w, productTerm ps u v = some w ∧
+      w.value f t = K (listForm D (ps.map (fun a ↦ a.value f t))) (u.value f t) (v.value f t) := by
+  let f := Tree.realize D h
+  obtain ⟨tree,ht⟩ := product_exists (ps.map Term.tree) u.tree v.tree (by simpa using hs)
+  refine ⟨⟨tree,(ps.map Term.power).sum+u.power+v.power,(ps.map Term.coeff).prod*u.coeff*v.coeff⟩,
+    by simp [productTerm,ht],?_⟩
+  simp only [Term.value, Rat.cast_mul, pow_add]
+  rw [product_realize ht D h, listForm_product_scalars (D := D)]
+  simp only [K_smul_coeff, K_smul_left, K_smul_right, smul_smul, List.map_map, Function.comp_def]
+  rw [← coeff_product ps t]
+  congr 1
+  ring
+
+private theorem value_right (ps : List Term) (u : Term) (right : TimePolynomial)
+    (hs : ps.length ≤ 4) (D : Derivatives d) (h : (Space d)) (t : ℝ) :
+    let f := Tree.realize D h
+    value (right.filterMap (productTerm ps u)) f t =
+      K (listForm D (ps.map (fun a ↦ a.value f t))) (u.value f t) (value right f t) := by
+  dsimp only
+  induction right with
+  | nil => simp [value,K]
+  | cons v vs ih =>
+    obtain ⟨w,hw,hval⟩ := productTerm_value ps u v hs D h t
+    simp only [List.filterMap_cons,hw]
+    change w.value _ t + value (vs.filterMap _) _ t = K _ _ (v.value _ t+value vs _ t)
+    rw [hval,ih,K_add_right]
+
+private theorem value_pair (ps : List Term) (left right : TimePolynomial)
+    (hs : ps.length ≤ 4) (D : Derivatives d) (h : (Space d)) (t : ℝ) :
+    let f := Tree.realize D h
+    value (left.flatMap fun u ↦ right.filterMap (productTerm ps u)) f t =
+      K (listForm D (ps.map (fun a ↦ a.value f t))) (value left f t) (value right f t) := by
+  dsimp only
+  induction left with
+  | nil => simp [value,K]
+  | cons u us ih =>
+    simp only [List.flatMap_cons, value_append, value_right _ _ _ hs D h t, ih]
+    exact (K_add_left _ _ _ _).symm
+
+theorem length_of_mem_choices {α : Type*} {ps : List α} {vs : List (List α)}
+    (hp : ps ∈ choices vs) : ps.length = vs.length := by
+  induction vs generalizing ps with
+  | nil => simpa [choices] using hp
+  | cons ys vs ih =>
+    simp only [choices, List.mem_flatMap, List.mem_map] at hp
+    obtain ⟨a,_,p,hp,rfl⟩ := hp
+    simp [ih hp]
+
+theorem value_applyProduct (ps : List TimePolynomial) (left right : TimePolynomial)
+    (hs : ps.length ≤ 4) (D : Derivatives d) (h : (Space d)) (t : ℝ) :
+    let f := Tree.realize D h
+    value (applyProduct ps left right) f t =
+      K (listForm D (ps.map (fun p ↦ value p f t))) (value left f t) (value right f t) := by
+  let f := Tree.realize D h
+  have hsum (args : List (List Term)) (hsize : ∀ a ∈ args, a.length ≤ 4) :
+      value (args.flatMap fun a ↦ left.flatMap fun u ↦ right.filterMap (productTerm a u)) f t =
+      K ((args.map fun a ↦ listForm D (a.map (fun m ↦ m.value f t))).sum)
+        (value left f t) (value right f t) := by
+    induction args with
+    | nil => simp [value,K]
+    | cons a args ih =>
+      simp only [List.flatMap_cons, List.map_cons, List.sum_cons, value_append, K_add_coeff]
+      rw [value_pair a left right (hsize a (by simp)) D h t, ih (fun b hb ↦ hsize b (by simp [hb]))]
+  dsimp only
+  unfold applyProduct
+  rw [hsum (choices ps) (fun a ha ↦ (length_of_mem_choices ha).trans_le hs)]
+  congr 1
+  exact (listForm_choices D ps (fun m ↦ m.value f t)).symm
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+def positiveOrders (m : ℕ) := (List.range m).map (·+1)
+
+def boundedChoices (m k : ℕ) := choices (List.replicate k (positiveOrders m))
+
+private theorem filter_prepend_sum (ds : List (List ℕ)) (a n : ℕ) :
+    ((ds.map (a::·)).filter (fun l ↦ decide (l.sum=n))) =
+      if a ≤ n then (ds.filter (fun l ↦ decide (l.sum=n-a))).map (a::·) else [] := by
+  rw [List.filter_map]
+  by_cases h : a ≤ n
+  · rw [if_pos h]
+    congr 1
+    apply List.filter_congr
+    intro x _
+    change decide (a+x.sum=n) = decide (x.sum=n-a)
+    by_cases hx : x.sum=n-a
+    · simp [hx, Nat.add_sub_of_le h]
+    · simp [hx, show ¬ a+x.sum=n by omega]
+  · simp only [if_neg h, Function.comp_def, List.sum_cons]
+    have hx (x : List ℕ) : ¬a+x.sum=n := by omega
+    simp [hx]
+
+theorem boundedChoices_filter (m n k : ℕ) (hn : n ≤ m) :
+    (boundedChoices m k).filter (fun ds ↦ decide (ds.sum=n)) = compositions n k := by
+  induction k generalizing n with
+  | zero =>
+    by_cases h : n=0 <;> simp [boundedChoices,choices,compositions,h,eq_comm]
+  | succ k ih =>
+    change (((positiveOrders m).flatMap fun i ↦ (boundedChoices m k).map (i::·)).filter
+      (fun ds ↦ decide (ds.sum=n))) = _
+    simp only [positiveOrders, List.flatMap_map, List.filter_flatMap,
+      filter_prepend_sum]
+    have hr : List.range m = List.range n ++ (List.range (m-n)).map (n+·) := by
+      rw [← List.range_add, Nat.add_sub_of_le hn]
+    rw [hr,List.flatMap_append]
+    have hexcess : ((List.range (m-n)).map (n+·)).flatMap (fun a ↦
+        if a+1 ≤ n then ((boundedChoices m k).filter (fun l ↦ decide (l.sum=n-(a+1)))).map ((a+1)::·)
+        else []) = [] := by
+      apply List.flatMap_eq_nil_iff.mpr
+      intro x hx
+      obtain ⟨j,_,rfl⟩ := List.mem_map.mp hx
+      rw [if_neg (by omega)]
+    rw [hexcess,List.append_nil]
+    apply List.flatMap_congr
+    intro i hi
+    have hlt := List.mem_range.mp hi
+    rw [if_pos (by omega), ih _ (by omega)]
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+def amplitudeSum {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    (m : ℕ) (ε : ℝ) (X : ℕ → V) : V :=
+  ((positiveOrders m).map (fun i ↦ ε^i • X i)).sum
+
+def tupleValue (D : Derivatives d) (X V : ℕ → (Space d)) (s : ℕ) (ds : List ℕ) : (Space d) :=
+  match ds.drop s with
+  | [i,j] => K (listForm D ((ds.take s).map X)) (V i) (V j)
+  | _ => 0
+
+theorem choices_append {α : Type*} (xs ys : List (List α)) :
+    choices (xs++ys) = (choices xs).flatMap (fun a ↦ (choices ys).map (a++·)) := by
+  induction xs with
+  | nil => simp [choices]
+  | cons ss xs ih =>
+    simp [choices,ih,List.flatMap_assoc,List.map_flatMap,List.flatMap_map,
+      List.map_map,Function.comp_def]
+
+private theorem boundedChoices_two_right (m s : ℕ) :
+    boundedChoices m (s+2) = (boundedChoices m s).flatMap (fun pos ↦
+      (positiveOrders m).flatMap fun i ↦ (positiveOrders m).map fun j ↦ pos ++ [i,j]) := by
+  unfold boundedChoices
+  rw [List.replicate_add, choices_append]
+  simp [choices,List.replicate_succ,List.map_flatMap,← List.map_eq_flatMap,Function.comp_def]
+
+private theorem tupleValue_append (D : Derivatives d) (X V : ℕ → (Space d))
+    (s : ℕ) (p : List ℕ) (hl : p.length=s) (i j : ℕ) :
+    tupleValue D X V s (p++[i,j]) = K (listForm D (p.map X)) (V i) (V j) := by
+  subst s
+  simp [tupleValue]
+
+private theorem K_sum_right {α : Type*} (c : (Cubic d)) (x : (Space d)) (vs : List α) (Y : α → (Space d)) :
+    K c x (vs.map Y).sum = (vs.map (fun v ↦ K c x (Y v))).sum := by
+  induction vs with
+  | nil => simp [K]
+  | cons v vs ih => simp [ih]
+
+private theorem K_sum_left {α : Type*} (c : (Cubic d)) (x : (Space d)) (vs : List α) (Y : α → (Space d)) :
+    K c (vs.map Y).sum x = (vs.map (fun v ↦ K c (Y v) x)).sum := by
+  induction vs with
+  | nil => simp [K]
+  | cons v vs ih => simp [ih]
+
+theorem K_sum_coeff {α : Type*} (u v : (Space d)) (as : List α) (C : α → (Cubic d)) :
+    K (as.map C).sum u v = (as.map (fun a ↦ K (C a) u v)).sum := by
+  induction as with
+  | nil => simp [K]
+  | cons a as ih => simp [ih]
+
+theorem box_product (D : Derivatives d) (X V : ℕ → (Space d)) (m s : ℕ) :
+    K (listForm D (List.replicate s ((positiveOrders m).map X).sum))
+      ((positiveOrders m).map V).sum ((positiveOrders m).map V).sum =
+      ((boundedChoices m (s+2)).map (tupleValue D X V s)).sum := by
+  have hs := listForm_choices D (List.replicate s (positiveOrders m)) X
+  simp only [List.map_replicate] at hs
+  rw [hs,K_sum_coeff,boundedChoices_two_right]
+  simp only [List.map_flatMap,sum_flatMap_eq,List.map_map,Function.comp_def]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro p hp
+  rw [K_sum_left]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro i _
+  rw [K_sum_right]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro j _
+  exact (tupleValue_append D X V s p
+    (by simpa [boundedChoices] using length_of_mem_choices hp) i j).symm
+
+private theorem prod_powers (p : List ℕ) (ε : ℝ) : (p.map fun i ↦ ε^i).prod = ε^p.sum := by
+  induction p with
+  | nil => simp
+  | cons i p ih => simp [ih,pow_add]
+
+theorem tupleValue_scaled (D : Derivatives d) (X V : ℕ → (Space d)) (s : ℕ) (ds : List ℕ) (ε : ℝ) :
+    tupleValue D (fun n ↦ ε^n • X n) (fun n ↦ ε^n • V n) s ds =
+      ε^ds.sum • tupleValue D X V s ds := by
+  unfold tupleValue
+  generalize he : ds.drop s = tail
+  rcases tail with _ | ⟨i,tail⟩
+  · simp
+  rcases tail with _ | ⟨j,tail⟩
+  · simp
+  rcases tail with _ | ⟨k,tail⟩
+  · have hadd : ds.sum = (ds.take s).sum+i+j := by
+      have hh := congrArg List.sum (List.take_append_drop s ds)
+      simp [he] at hh
+      omega
+    simp only [listForm_product_scalars,prod_powers,K_smul_coeff,K_smul_left,K_smul_right,
+      smul_smul,hadd,pow_add,mul_assoc,mul_left_comm,mul_comm]
+  · simp
+
+theorem amplitude_box_product (D : Derivatives d) (X V : ℕ → (Space d)) (m s : ℕ) (ε : ℝ) :
+    K (listForm D (List.replicate s (amplitudeSum m ε X)))
+      (amplitudeSum m ε V) (amplitudeSum m ε V) =
+      ((boundedChoices m (s+2)).map (fun ds ↦ ε^ds.sum • tupleValue D X V s ds)).sum := by
+  unfold amplitudeSum
+  rw [box_product D (fun i ↦ ε^i • X i) (fun i ↦ ε^i • V i) m s]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro ds _
+  exact tupleValue_scaled D X V s ds ε
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped Topology
+namespace EuclideanMidpointRigidity
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+theorem compact_power_sum_bound {α : Type*} (terms : List α) (deg : α → ℕ)
+    (f : α → ℝ → V) {S : Set ℝ} (hs : IsCompact S) (k : ℕ)
+    (hk : ∀ a ∈ terms, k ≤ deg a) (hf : ∀ a ∈ terms, ContinuousOn (f a) S) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (ε t : ℝ), |ε| ≤ 1 → t ∈ S →
+      ‖(terms.map (fun a ↦ ε^(deg a) • f a t)).sum‖ ≤ M*|ε|^k := by
+  induction terms with
+  | nil => exact ⟨0,le_rfl,by simp⟩
+  | cons a terms ih =>
+    obtain ⟨B,hB⟩ := hs.exists_bound_of_continuousOn (hf a (by simp))
+    obtain ⟨M,hM,hrest⟩ := ih (fun i hi ↦ hk i (by simp [hi])) (fun i hi ↦ hf i (by simp [hi]))
+    refine ⟨max B 0+M,by positivity,?_⟩
+    intro ε t hε ht
+    have hpow := pow_le_pow_of_le_one (abs_nonneg ε) hε (hk a (by simp))
+    have hterm : ‖ε^(deg a) • f a t‖ ≤ |ε|^k * max B 0 := by
+      rw [norm_smul, Real.norm_eq_abs, abs_pow]
+      exact mul_le_mul hpow ((hB t ht).trans (le_max_left _ _)) (norm_nonneg _) (by positivity)
+    simp only [List.map_cons, List.sum_cons]
+    calc
+      _ ≤ _ := norm_add_le _ _
+      _ ≤ |ε|^k * max B 0 + M*|ε|^k := add_le_add hterm (hrest ε t hε ht)
+      _ = _ := by ring
+
+def horner : List V → ℝ → V
+  | [], _ => 0
+  | a :: p, t => a+t • horner p t
+
+theorem continuous_horner (p : List V) : Continuous (horner p) := by
+  induction p with
+  | nil => exact continuous_const
+  | cons a p ih => exact continuous_const.add (continuous_id.smul ih)
+
+theorem horner_coefficients_zero (p : List V) {δ M : ℝ} (hδ : 0 < δ)
+    (hb : ∀ t : ℝ, 0< t → t<δ → ‖horner p t‖ ≤ M*t^p.length) :
+    ∀ a ∈ p, a=0 := by
+  induction p with
+  | nil => simp
+  | cons a p ih =>
+    have hpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0< t := self_mem_nhdsWithin
+    have hsmall : ∀ᶠ t : ℝ in 𝓝[>] 0, t<δ :=
+      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hδ)
+    have hnorm : Tendsto (fun x : ℝ ↦ ‖horner (a::p) x‖) (𝓝[>] 0) (𝓝 ‖horner (a::p) 0‖) :=
+      (continuous_horner (a::p)).norm.continuousAt.continuousWithinAt
+    have hlim : Tendsto (fun t : ℝ ↦ M*t^(a::p).length) (𝓝[>] 0) (𝓝 (M*(0:ℝ)^(a::p).length)) :=
+      (continuous_const.mul (continuous_id.pow _)).continuousAt.continuousWithinAt
+    have hle := le_of_tendsto_of_tendsto hnorm hlim
+      ((hpos.and hsmall).mono fun t ht ↦ hb t ht.1 ht.2)
+    have ha : a=0 := by simpa [horner] using hle
+    have htail (t : ℝ) (ht : 0< t) (htδ : t<δ) : ‖horner p t‖ ≤ M*t^p.length := by
+      have h := hb t ht htδ
+      simp only [horner, ha, zero_add, norm_smul, Real.norm_eq_abs, abs_of_pos ht,
+        List.length_cons, pow_succ] at h
+      apply le_of_mul_le_mul_right (a := t) _ ht
+      linarith only [h]
+    intro b hb'
+    rcases List.mem_cons.mp hb' with rfl | hm
+    · exact ha
+    · exact ih htail b hm
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity
+open Set
+variable {α V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+def degreeCoefficient (terms : List α) (degree : α → ℕ) (f : α → V) (k : ℕ) : V :=
+  ((terms.filter (fun a ↦ decide (degree a=k))).map f).sum
+
+private theorem degreeCoefficient_cons (a : α) (terms : List α) (degree : α → ℕ)
+    (f : α → V) (k : ℕ) :
+    degreeCoefficient (a::terms) degree f k =
+      (if degree a=k then f a else 0) + degreeCoefficient terms degree f k := by
+  by_cases h : degree a=k <;> simp [degreeCoefficient,h]
+
+theorem collect_amplitude_degrees (terms : List α) (degree : α → ℕ) (f : α → V)
+    (cut : ℕ) (ε : ℝ) :
+    (terms.map (fun a ↦ ε^(degree a) • f a)).sum =
+      (∑ k ∈ Finset.range (cut+1), ε^k • degreeCoefficient terms degree f k) +
+      (((terms.filter (fun a ↦ decide (cut< degree a))).map fun a ↦ ε^(degree a) • f a).sum) := by
+  induction terms with
+  | nil => simp [degreeCoefficient]
+  | cons a terms ih =>
+    have hsingle : (∑ k ∈ Finset.range (cut+1), ε^k • (if degree a=k then f a else 0)) =
+        if degree a≤ cut then ε^(degree a) • f a else 0 := by
+      simp [smul_ite,Nat.lt_succ_iff]
+    simp only [List.map_cons,List.sum_cons,degreeCoefficient_cons,smul_add,Finset.sum_add_distrib,
+      hsingle,ih]
+    by_cases h : cut< degree a
+    · simp [h,(not_le.mpr h)]
+      abel
+    · simp [h,le_of_not_gt h,add_assoc]
+
+theorem uniform_remainder_after_collection (terms : List α) (degree : α → ℕ)
+    (f : α → ℝ → V) {S : Set ℝ} (hS : IsCompact S) (cut : ℕ)
+    (hf : ∀ a ∈ terms, ContinuousOn (f a) S) :
+    ∃ M : ℝ, 0 ≤ M ∧ ∀ (ε t : ℝ), |ε|≤1 → t ∈ S →
+      ‖(terms.map (fun a ↦ ε^(degree a) • f a t)).sum -
+        (∑ k ∈ Finset.range (cut+1), ε^k • degreeCoefficient terms degree (fun a ↦ f a t) k)‖
+        ≤ M*|ε|^(cut+1) := by
+  let high := terms.filter (fun a ↦ decide (cut< degree a))
+  have hi {a : α} (ha : a ∈ high) : a ∈ terms ∧ cut< degree a := by
+    simpa [high] using ha
+  obtain ⟨M,hM,hb⟩ := compact_power_sum_bound high degree f hS (cut+1)
+    (fun _ h ↦ (hi h).2) (fun _ h ↦ hf _ (hi h).1)
+  refine ⟨M,hM,?_⟩
+  intro ε t hε ht
+  rw [collect_amplitude_degrees terms degree (fun a ↦ f a t) cut ε,add_sub_cancel_left]
+  exact hb ε t hε ht
+
+end EuclideanMidpointRigidity
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+def forceIndexEnumeration (m arity : ℕ) :
+    {xs : List (ℕ × List ℕ) // xs =
+      (List.range (arity+1)).flatMap fun s ↦ (boundedChoices m (s+2)).map (s,·)} := 
+  Classical.choice ⟨⟨_,rfl⟩⟩
+
+def forceIndices (m arity : ℕ) : List (ℕ × List ℕ) := (forceIndexEnumeration m arity).1
+
+theorem forceIndices_eq (m arity : ℕ) : forceIndices m arity =
+    (List.range (arity+1)).flatMap fun s ↦ (boundedChoices m (s+2)).map (s,·) :=
+  (forceIndexEnumeration m arity).2
+
+def forceDegree (a : ℕ × List ℕ) := a.2.sum
+
+def forceValue (σ : ℚ) (D : Derivatives d) (X V : ℕ → (Space d)) (a : ℕ × List ℕ) : (Space d) :=
+  (-(σ:ℝ)/(a.1.factorial:ℝ)) • tupleValue D X V a.1 a.2
+
+theorem full_force_expansion (σ : ℚ) (D : Derivatives d) (X V : ℕ → (Space d))
+    (m arity : ℕ) (ε : ℝ) :
+    (-(σ:ℝ)) • K (taylorModel D arity (amplitudeSum m ε X)) (amplitudeSum m ε V)
+      (amplitudeSum m ε V) =
+      ((forceIndices m arity).map fun a ↦ ε^(forceDegree a) • forceValue σ D X V a).sum := by
+  simp only [taylorModel, K_sum_coeff, K_smul_coeff, amplitude_box_product, List.smul_sum,
+    List.map_map, Function.comp_def, forceIndices_eq, List.map_flatMap, sum_flatMap_eq,
+    forceDegree, forceValue, smul_smul, div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+
+theorem compositions_eq_nil_of_lt (n k : ℕ) (hk : n< k) : compositions n k = [] := by
+  induction k generalizing n with
+  | zero => omega
+  | succ k ih =>
+    apply List.flatMap_eq_nil_iff.mpr
+    intro i hi
+    have hi' := List.mem_range.mp hi
+    simp [ih (n-(i+1)) (by omega)]
+
+theorem degreeCoefficient_force {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (f : ℕ × List ℕ → V) (n : ℕ) (hn : n≤6) :
+    degreeCoefficient (forceIndices 6 4) forceDegree f n =
+      ((List.range (n-1)).map (fun s ↦ ((compositions n (s+2)).map (fun ds ↦ f (s,ds))).sum)).sum := by
+  simp only [degreeCoefficient, forceIndices_eq, forceDegree, List.filter_flatMap, List.filter_map,
+    List.map_flatMap, sum_flatMap_eq, List.map_map, Function.comp_def]
+  change ((List.range (4+1)).map fun s ↦
+    (((boundedChoices 6 (s+2)).filter (fun ds ↦ decide (ds.sum=n))).map
+      (fun ds ↦ f (s,ds))).sum).sum = _
+  have hfilter (s : ℕ) := boundedChoices_filter 6 n (s+2) hn
+  simp only [hfilter]
+  have hr : List.range 5 = List.range (n-1) ++ (List.range (5-(n-1))).map ((n-1)+·) := by
+    rw [← List.range_add, Nat.add_sub_of_le (by omega : n-1≤5)]
+  rw [show 4+1=5 by decide, hr,List.map_append,List.sum_append]
+  suffices (((List.range (5-(n-1))).map ((n-1)+·)).map
+      (fun s ↦ ((compositions n (s+2)).map (fun ds ↦ f (s,ds))).sum)).sum=0 by rw [this,add_zero]
+  apply List.sum_eq_zero
+  intro a ha
+  obtain ⟨s,hs,rfl⟩ := List.mem_map.mp ha
+  obtain ⟨i,_,rfl⟩ := List.mem_map.mp hs
+  simp [compositions_eq_nil_of_lt n (n-1+i+2) (by omega)]
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet.DirichletTables
+open EuclideanMidpointRigidity.Jet.Tree (direction)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def withSign (negative : Bool) (q : ℚ) : ℚ := if negative then -q else q
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree1 : Tree := .k direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree2 : Tree := .j direction direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree3 : Tree := .k direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree4 : Tree := .hess direction direction direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree5 : Tree := .j tree1 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree6 : Tree := .j direction direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree7 : Tree := .k direction tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree8 : Tree := .k direction tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree9 : Tree := .k tree1 tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree10 : Tree := .third direction direction direction direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree11 : Tree := .hess direction tree1 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree12 : Tree := .hess direction direction direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree13 : Tree := .j tree2 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree14 : Tree := .j tree3 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree15 : Tree := .j tree1 direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree16 : Tree := .j direction direction tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree17 : Tree := .j direction direction tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree18 : Tree := .j direction tree1 tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree19 : Tree := .k direction tree4
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree20 : Tree := .k direction tree5
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree21 : Tree := .k direction tree6
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree22 : Tree := .k direction tree7
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree23 : Tree := .k direction tree8
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree24 : Tree := .k direction tree9
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree25 : Tree := .k tree1 tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree26 : Tree := .k tree1 tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree27 : Tree := .fourth direction direction direction direction direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree28 : Tree := .third direction direction tree1 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree29 : Tree := .third direction direction direction direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree30 : Tree := .hess direction tree2 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree31 : Tree := .hess direction tree3 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree32 : Tree := .hess tree1 tree1 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree33 : Tree := .hess direction tree1 direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree34 : Tree := .hess direction direction direction tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree35 : Tree := .hess direction direction direction tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree36 : Tree := .hess direction direction tree1 tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree37 : Tree := .j tree4 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree38 : Tree := .j tree5 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree39 : Tree := .j tree6 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree40 : Tree := .j tree7 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree41 : Tree := .j tree8 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree42 : Tree := .j tree9 direction direction
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree43 : Tree := .j tree2 direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree44 : Tree := .j tree3 direction tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree45 : Tree := .j tree1 direction tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree46 : Tree := .j tree1 direction tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree47 : Tree := .j tree1 tree1 tree1
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree48 : Tree := .j direction direction tree4
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree49 : Tree := .j direction direction tree5
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree50 : Tree := .j direction direction tree6
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree51 : Tree := .j direction direction tree7
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree52 : Tree := .j direction direction tree8
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree53 : Tree := .j direction direction tree9
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree54 : Tree := .j direction tree1 tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree55 : Tree := .j direction tree1 tree3
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree56 : Tree := .k direction tree10
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree57 : Tree := .k direction tree11
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree58 : Tree := .k direction tree12
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree59 : Tree := .k direction tree13
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree60 : Tree := .k direction tree14
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree61 : Tree := .k direction tree15
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree62 : Tree := .k direction tree16
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree63 : Tree := .k direction tree17
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree64 : Tree := .k direction tree18
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree65 : Tree := .k direction tree19
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree66 : Tree := .k direction tree20
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree67 : Tree := .k direction tree21
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree68 : Tree := .k direction tree22
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree69 : Tree := .k direction tree23
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree70 : Tree := .k direction tree24
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree71 : Tree := .k direction tree25
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree72 : Tree := .k direction tree26
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree73 : Tree := .k tree1 tree4
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree74 : Tree := .k tree1 tree5
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree75 : Tree := .k tree1 tree6
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree76 : Tree := .k tree1 tree7
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree77 : Tree := .k tree1 tree8
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree78 : Tree := .k tree1 tree9
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree79 : Tree := .k tree2 tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree80 : Tree := .k tree3 tree2
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def tree81 : Tree := .k tree3 tree3
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def force2 (negative : Bool) : TimePolynomial :=
+  [⟨tree1, 0, withSign negative (-1)⟩]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def path2 (negative : Bool) : TimePolynomial := dirichlet (force2 negative)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def force3 (negative : Bool) : TimePolynomial :=
+  [⟨tree2, 1, withSign negative (-1)⟩, ⟨tree3, 1, 2⟩]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def path3 (negative : Bool) : TimePolynomial := dirichlet (force3 negative)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def force4 (negative : Bool) : TimePolynomial :=
+  [⟨tree4, 2, withSign negative (-1/2)⟩, ⟨tree5, 2, 1/2⟩, ⟨tree5, 0, -1/2⟩,
+    ⟨tree6, 2, 2⟩, ⟨tree7, 2, 1⟩, ⟨tree7, 0, -1/3⟩,
+    ⟨tree8, 2, withSign negative (-2)⟩, ⟨tree8, 0, withSign negative (2/3)⟩, ⟨tree9, 2, withSign negative (-1)⟩]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def path4 (negative : Bool) : TimePolynomial := dirichlet (force4 negative)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def force5 (negative : Bool) : TimePolynomial :=
+  [⟨tree10, 3, withSign negative (-1/6)⟩, ⟨tree11, 3, 1/2⟩, ⟨tree11, 1, -1/2⟩,
+    ⟨tree12, 3, 1⟩, ⟨tree13, 3, 1/6⟩, ⟨tree13, 1, -1/6⟩,
+    ⟨tree14, 3, withSign negative (-1/3)⟩, ⟨tree14, 1, withSign negative (1/3)⟩, ⟨tree15, 3, withSign negative (-1)⟩,
+    ⟨tree15, 1, withSign negative (1)⟩, ⟨tree16, 3, 1⟩, ⟨tree16, 1, -1/3⟩,
+    ⟨tree17, 3, withSign negative (-2)⟩, ⟨tree17, 1, withSign negative (2/3)⟩, ⟨tree18, 3, withSign negative (-1)⟩,
+    ⟨tree19, 3, 1/3⟩, ⟨tree20, 3, withSign negative (-1/3)⟩, ⟨tree20, 1, withSign negative (1)⟩,
+    ⟨tree21, 3, withSign negative (-4/3)⟩, ⟨tree22, 3, withSign negative (-2/3)⟩, ⟨tree22, 1, withSign negative (2/3)⟩,
+    ⟨tree23, 3, 4/3⟩, ⟨tree23, 1, -4/3⟩, ⟨tree24, 3, 2/3⟩,
+    ⟨tree25, 3, withSign negative (-1)⟩, ⟨tree25, 1, withSign negative (1/3)⟩, ⟨tree26, 3, 2⟩,
+    ⟨tree26, 1, -2/3⟩]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def path5 (negative : Bool) : TimePolynomial := dirichlet (force5 negative)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def force6 (negative : Bool) : TimePolynomial :=
+  [⟨tree27, 4, withSign negative (-1/24)⟩, ⟨tree28, 4, 1/4⟩, ⟨tree28, 2, -1/4⟩,
+    ⟨tree29, 4, 1/3⟩, ⟨tree30, 4, 1/6⟩, ⟨tree30, 2, -1/6⟩,
+    ⟨tree31, 4, withSign negative (-1/3)⟩, ⟨tree31, 2, withSign negative (1/3)⟩, ⟨tree32, 4, withSign negative (-1/8)⟩,
+    ⟨tree32, 2, withSign negative (1/4)⟩, ⟨tree32, 0, withSign negative (-1/8)⟩, ⟨tree33, 4, withSign negative (-1)⟩,
+    ⟨tree33, 2, withSign negative (1)⟩, ⟨tree34, 4, 1/2⟩, ⟨tree34, 2, -1/6⟩,
+    ⟨tree35, 4, withSign negative (-1)⟩, ⟨tree35, 2, withSign negative (1/3)⟩, ⟨tree36, 4, withSign negative (-1/2)⟩,
+    ⟨tree37, 4, 1/24⟩, ⟨tree37, 0, -1/24⟩, ⟨tree38, 4, withSign negative (-1/24)⟩,
+    ⟨tree38, 2, withSign negative (1/4)⟩, ⟨tree38, 0, withSign negative (-5/24)⟩, ⟨tree39, 4, withSign negative (-1/6)⟩,
+    ⟨tree39, 0, withSign negative (1/6)⟩, ⟨tree40, 4, withSign negative (-1/12)⟩, ⟨tree40, 2, withSign negative (1/6)⟩,
+    ⟨tree40, 0, withSign negative (-1/12)⟩, ⟨tree41, 4, 1/6⟩, ⟨tree41, 2, -1/3⟩,
+    ⟨tree41, 0, 1/6⟩, ⟨tree42, 4, 1/12⟩, ⟨tree42, 0, -1/12⟩,
+    ⟨tree43, 4, withSign negative (-1/3)⟩, ⟨tree43, 2, withSign negative (1/3)⟩, ⟨tree44, 4, 2/3⟩,
+    ⟨tree44, 2, -2/3⟩, ⟨tree45, 4, withSign negative (-1/2)⟩, ⟨tree45, 2, withSign negative (2/3)⟩,
+    ⟨tree46, 4, 1⟩, ⟨tree46, 2, -4/3⟩, ⟨tree45, 0, withSign negative (-1/6)⟩,
+    ⟨tree46, 0, 1/3⟩, ⟨tree47, 4, 1/2⟩, ⟨tree47, 2, -1/2⟩,
+    ⟨tree48, 4, 1/3⟩, ⟨tree49, 4, withSign negative (-1/3)⟩, ⟨tree49, 2, withSign negative (1)⟩,
+    ⟨tree50, 4, withSign negative (-4/3)⟩, ⟨tree51, 4, withSign negative (-2/3)⟩, ⟨tree51, 2, withSign negative (2/3)⟩,
+    ⟨tree52, 4, 4/3⟩, ⟨tree52, 2, -4/3⟩, ⟨tree53, 4, 2/3⟩,
+    ⟨tree54, 4, withSign negative (-1)⟩, ⟨tree54, 2, withSign negative (1/3)⟩, ⟨tree55, 4, 2⟩,
+    ⟨tree55, 2, -2/3⟩, ⟨tree56, 4, 1/12⟩, ⟨tree56, 0, -1/60⟩,
+    ⟨tree57, 4, withSign negative (-1/4)⟩, ⟨tree57, 2, withSign negative (1/2)⟩, ⟨tree57, 0, withSign negative (-7/60)⟩,
+    ⟨tree58, 4, withSign negative (-1/2)⟩, ⟨tree58, 0, withSign negative (1/10)⟩, ⟨tree59, 4, withSign negative (-1/12)⟩,
+    ⟨tree59, 2, withSign negative (1/6)⟩, ⟨tree59, 0, withSign negative (-7/180)⟩, ⟨tree60, 4, 1/6⟩,
+    ⟨tree60, 2, -1/3⟩, ⟨tree60, 0, 7/90⟩, ⟨tree61, 4, 1/2⟩,
+    ⟨tree61, 2, -1⟩, ⟨tree61, 0, 7/30⟩, ⟨tree62, 4, withSign negative (-1/2)⟩,
+    ⟨tree62, 2, withSign negative (1/3)⟩, ⟨tree62, 0, withSign negative (-1/90)⟩, ⟨tree63, 4, 1⟩,
+    ⟨tree63, 2, -2/3⟩, ⟨tree63, 0, 1/45⟩, ⟨tree64, 4, 1/2⟩,
+    ⟨tree64, 0, -1/10⟩, ⟨tree65, 4, withSign negative (-1/6)⟩, ⟨tree65, 0, withSign negative (1/30)⟩,
+    ⟨tree66, 4, 1/6⟩, ⟨tree66, 2, -1⟩, ⟨tree66, 0, 3/10⟩,
+    ⟨tree67, 4, 2/3⟩, ⟨tree67, 0, -2/15⟩, ⟨tree68, 4, 1/3⟩,
+    ⟨tree68, 2, -2/3⟩, ⟨tree68, 0, 7/45⟩, ⟨tree69, 4, withSign negative (-2/3)⟩,
+    ⟨tree69, 2, withSign negative (4/3)⟩, ⟨tree69, 0, withSign negative (-14/45)⟩, ⟨tree70, 4, withSign negative (-1/3)⟩,
+    ⟨tree70, 0, withSign negative (1/15)⟩, ⟨tree71, 4, 1/2⟩, ⟨tree71, 2, -1/3⟩,
+    ⟨tree71, 0, 1/90⟩, ⟨tree72, 4, withSign negative (-1)⟩, ⟨tree72, 2, withSign negative (2/3)⟩,
+    ⟨tree72, 0, withSign negative (-1/45)⟩, ⟨tree73, 4, withSign negative (-1/3)⟩, ⟨tree74, 4, 1/3⟩,
+    ⟨tree74, 2, -1⟩, ⟨tree75, 4, 4/3⟩, ⟨tree76, 4, 2/3⟩,
+    ⟨tree76, 2, -2/3⟩, ⟨tree77, 4, withSign negative (-4/3)⟩, ⟨tree77, 2, withSign negative (4/3)⟩,
+    ⟨tree78, 4, withSign negative (-2/3)⟩, ⟨tree79, 4, withSign negative (-1/4)⟩, ⟨tree79, 2, withSign negative (1/6)⟩,
+    ⟨tree80, 4, 1⟩, ⟨tree80, 2, -2/3⟩, ⟨tree79, 0, withSign negative (-1/36)⟩,
+    ⟨tree80, 0, 1/9⟩, ⟨tree81, 4, withSign negative (-1)⟩, ⟨tree81, 2, withSign negative (2/3)⟩,
+    ⟨tree81, 0, withSign negative (-1/9)⟩]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def path6 (negative : Bool) : TimePolynomial := dirichlet (force6 negative)
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def paths (negative : Bool) : List TimePolynomial :=
+  [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative, path6 negative]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force2_prefix (negative : Bool) :
+    forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩]] 2 = force2 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem integrate2 (negative : Bool) : dirichlet (force2 negative) = path2 negative := rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem step2 (negative : Bool) :
+    [[], [⟨direction, 1, 1⟩]] ++ [dirichlet (forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩]] 2)] =
+      [[], [⟨direction, 1, 1⟩], path2 negative] := by
+  rw [force2_prefix, integrate2]
+  simp only [List.cons_append, List.nil_append]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force3_prefix (negative : Bool) :
+    forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative] 3 = force3 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem integrate3 (negative : Bool) : dirichlet (force3 negative) = path3 negative := rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem step3 (negative : Bool) :
+    [[], [⟨direction, 1, 1⟩], path2 negative] ++ [dirichlet (forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative] 3)] =
+      [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative] := by
+  rw [force3_prefix, integrate3]
+  simp only [List.cons_append, List.nil_append]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force4_prefix (negative : Bool) :
+    forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative] 4 = force4 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem integrate4 (negative : Bool) : dirichlet (force4 negative) = path4 negative := rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem step4 (negative : Bool) :
+    [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative] ++ [dirichlet (forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative] 4)] =
+      [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative] := by
+  rw [force4_prefix, integrate4]
+  simp only [List.cons_append, List.nil_append]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force5_prefix (negative : Bool) :
+    forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative] 5 = force5 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem integrate5 (negative : Bool) : dirichlet (force5 negative) = path5 negative := rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem step5 (negative : Bool) :
+    [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative] ++ [dirichlet (forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative] 5)] =
+      [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative] := by
+  rw [force5_prefix, integrate5]
+  simp only [List.cons_append, List.nil_append]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force6_prefix (negative : Bool) :
+    forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative] 6 = force6 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem integrate6 (negative : Bool) : dirichlet (force6 negative) = path6 negative := rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem step6 (negative : Bool) :
+    [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative] ++ [dirichlet (forcing (withSign negative 1) [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative] 6)] =
+      [[], [⟨direction, 1, 1⟩], path2 negative, path3 negative, path4 negative, path5 negative, path6 negative] := by
+  rw [force6_prefix, integrate6]
+  simp only [List.cons_append, List.nil_append]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem paths_checked (negative : Bool) : signedPaths (withSign negative 1) = paths negative := by
+  unfold signedPaths paths
+  rw [List.foldl_cons, step2, List.foldl_cons, step3, List.foldl_cons, step4, List.foldl_cons, step5, List.foldl_cons, step6]
+  rfl
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem lookup_after_prefix {α : Type} (beforeList suffix : List α) (value fallback : α) :
+    ((beforeList ++ value :: suffix)[beforeList.length]?).getD fallback = value := by
+  induction beforeList with
+  | nil => rfl
+  | cons a l ih =>
+    simpa only [List.cons_append, List.length_cons, List.getElem?_cons_succ] using ih
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private def boundaryTest (negative : Bool) (n : ℕ) : Bool :=
+  let p := (paths negative)[n]?.getD []
+  same (differentiate (differentiate p)) (forcing (withSign negative 1) (paths negative) n) &&
+    same (atTime p (-1)) [] && same (atTime p 1) []
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force2_full (negative : Bool) :
+    forcing (withSign negative 1) (paths negative) 2 = force2 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundary2 (negative : Bool) : boundaryTest negative 2 = true := by
+  have hindex : ((paths negative)[2]?).getD [] = path2 negative := by
+    exact lookup_after_prefix [[], [⟨Tree.direction,1,1⟩]]
+      [path3 negative, path4 negative, path5 negative, path6 negative] (path2 negative) []
+  simp only [boundaryTest, hindex]
+  rw [force2_full]
+  simp only [Bool.and_eq_true]
+  repeat' apply And.intro
+  all_goals cases negative <;> as_aux_lemma => decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force3_full (negative : Bool) :
+    forcing (withSign negative 1) (paths negative) 3 = force3 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundary3 (negative : Bool) : boundaryTest negative 3 = true := by
+  have hindex : ((paths negative)[3]?).getD [] = path3 negative := by
+    exact lookup_after_prefix [[], [⟨Tree.direction,1,1⟩], path2 negative]
+      [path4 negative, path5 negative, path6 negative] (path3 negative) []
+  simp only [boundaryTest, hindex]
+  rw [force3_full]
+  simp only [Bool.and_eq_true]
+  repeat' apply And.intro
+  all_goals cases negative <;> as_aux_lemma => decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force4_full (negative : Bool) :
+    forcing (withSign negative 1) (paths negative) 4 = force4 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundary4 (negative : Bool) : boundaryTest negative 4 = true := by
+  have hindex : ((paths negative)[4]?).getD [] = path4 negative := by
+    exact lookup_after_prefix [[], [⟨Tree.direction,1,1⟩], path2 negative, path3 negative]
+      [path5 negative, path6 negative] (path4 negative) []
+  simp only [boundaryTest, hindex]
+  rw [force4_full]
+  simp only [Bool.and_eq_true]
+  repeat' apply And.intro
+  all_goals cases negative <;> as_aux_lemma => decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force5_full (negative : Bool) :
+    forcing (withSign negative 1) (paths negative) 5 = force5 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundary5 (negative : Bool) : boundaryTest negative 5 = true := by
+  have hindex : ((paths negative)[5]?).getD [] = path5 negative := by
+    exact lookup_after_prefix [[], [⟨Tree.direction,1,1⟩], path2 negative, path3 negative, path4 negative]
+      [path6 negative] (path5 negative) []
+  simp only [boundaryTest, hindex]
+  rw [force5_full]
+  simp only [Bool.and_eq_true]
+  repeat' apply And.intro
+  all_goals cases negative <;> as_aux_lemma => decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem force6_full (negative : Bool) :
+    forcing (withSign negative 1) (paths negative) 6 = force6 negative := by
+  cases negative <;> decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundary6 (negative : Bool) : boundaryTest negative 6 = true := by
+  have hindex : ((paths negative)[6]?).getD [] = path6 negative := by
+    exact lookup_after_prefix [[], [⟨Tree.direction,1,1⟩], path2 negative, path3 negative, path4 negative, path5 negative]
+      [] (path6 negative) []
+  simp only [boundaryTest, hindex]
+  rw [force6_full]
+  simp only [Bool.and_eq_true]
+  repeat' apply And.intro
+  all_goals cases negative <;> as_aux_lemma => decide +kernel
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+private theorem boundaries (negative : Bool) : boundaryEquations (withSign negative 1) = true := by
+  unfold boundaryEquations
+  rw [paths_checked]
+  change [2, 3, 4, 5, 6].all (boundaryTest negative) = true
+  simp only [List.all_cons, List.all_nil, boundary2, boundary3, boundary4, boundary5, boundary6, Bool.and_self]
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem positiveBoundary : boundaryEquations 1 = true := boundaries false
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem negativeBoundary : boundaryEquations (-1) = true := boundaries true
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem sixthCoefficient : same (midpointCoefficient 6) (affineSixth ++ higherSixth) = true := by
+  have hp : signedPaths 1 = paths false := paths_checked false
+  have hm : signedPaths (-1) = paths true := paths_checked true
+  rw [midpointCoefficient, hp, hm]
+  decide +kernel
+
+end EuclideanMidpointRigidity.Jet.DirichletTables
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem positive_boundary_equations : boundaryEquations 1 = true :=
+  DirichletTables.positiveBoundary
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem negative_boundary_equations : boundaryEquations (-1) = true :=
+  DirichletTables.negativeBoundary
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem sixth_recursion : same (midpointCoefficient 6) (affineSixth ++ higherSixth) = true :=
+  DirichletTables.sixthCoefficient
+
+set_option maxHeartbeats 5000000 in
+set_option maxRecDepth 100000 in
+theorem sixth_value {V : Type*} [AddCommGroup V] [Module ℝ V] (f : Tree → V) :
+    value (midpointCoefficient 6) f 0 = value affineSixth f 0 + value higherSixth f 0 := by
+  rw [same_sound sixth_recursion]
+  simp [value]
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+namespace EuclideanMidpointRigidity.Jet
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+def pathTerm (σ : ℚ) (n : ℕ) : TimePolynomial := (signedPaths σ)[n]?.getD []
+
+theorem dirichlet_equations {σ : ℚ} (hσ : σ = 1 ∨ σ = -1)
+    {n : ℕ} (hn : n ∈ [2,3,4,5,6]) (f : Tree → V) :
+    let p := pathTerm σ n
+    value p f (-1) = 0 ∧ value p f 1 = 0 ∧
+    ∀ t : ℝ, HasDerivAt (value p f) (value (differentiate p) f t) t ∧
+      HasDerivAt (value (differentiate p) f) (value (forcing σ (signedPaths σ) n) f t) t := by
+  have hb : boundaryEquations σ = true := hσ.elim
+    (fun h ↦ h ▸ positive_boundary_equations) (fun h ↦ h ▸ negative_boundary_equations)
+  unfold boundaryEquations at hb
+  have hall := List.all_eq_true.mp hb n hn
+  simp only [Bool.and_eq_true] at hall
+  obtain ⟨⟨hode,hl⟩,hr⟩ := hall
+  have hl' := same_sound hl f 0
+  have hr' := same_sound hr f 0
+  simp only [value_atTime, Rat.cast_neg, Rat.cast_one] at hl' hr'
+  refine ⟨hl',hr',fun t ↦ ⟨hasDerivAt_value _ _ _,?_⟩⟩
+  rw [← same_sound hode f t]
+  exact hasDerivAt_value _ _ _
+
+theorem summed_sixth_midpoint (f : Tree → V) :
+    value (pathTerm 1 6) f 0 + value (pathTerm (-1) 6) f 0 =
+      value affineSixth f 0 + value higherSixth f 0 := by
+  have h := sixth_value f
+  simpa only [midpointCoefficient, pathTerm, value_collect, value_append, value_atTime,
+    Rat.cast_zero] using h
+
+end EuclideanMidpointRigidity.Jet
+end
+
+section
+
+noncomputable section
+open Set
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+def positionCoefficient (paths : List TimePolynomial) (f : Tree → (Space d)) (t : ℝ) (j : ℕ) : (Space d) :=
+  value (paths[j]?.getD []) f t
+
+def velocityCoefficient (paths : List TimePolynomial) (f : Tree → (Space d)) (t : ℝ) (j : ℕ) : (Space d) :=
+  value (differentiate (paths[j]?.getD [])) f t
+
+def displacement (σ : ℚ) (f : Tree → (Space d)) (ε t : ℝ) : (Space d) :=
+  amplitudeSum 6 ε (positionCoefficient (signedPaths σ) f t)
+
+def velocity (σ : ℚ) (f : Tree → (Space d)) (ε t : ℝ) : (Space d) :=
+  amplitudeSum 6 ε (velocityCoefficient (signedPaths σ) f t)
+
+def acceleration (σ : ℚ) (f : Tree → (Space d)) (ε t : ℝ) : (Space d) :=
+  amplitudeSum 6 ε (fun j ↦ value (forcing σ (signedPaths σ) j) f t)
+
+theorem pathTerm_one (σ : ℚ) : pathTerm σ 1 = [⟨.direction,1,1⟩] := rfl
+
+theorem position_one (σ : ℚ) (f : Tree → (Space d)) (t : ℝ) :
+    positionCoefficient (signedPaths σ) f t 1 = t • f .direction := by
+  change value (pathTerm σ 1) f t = _
+  rw [pathTerm_one]
+  simp [value,Term.value]
+
+theorem velocity_one (σ : ℚ) (f : Tree → (Space d)) (t : ℝ) :
+    velocityCoefficient (signedPaths σ) f t 1 = f .direction := by
+  change value (differentiate (pathTerm σ 1)) f t = _
+  rw [pathTerm_one]
+  simp [differentiate,value,Term.value]
+
+private theorem hasDerivAt_weightedSum (ns : List ℕ) (ε t : ℝ) (X Y : ℕ → ℝ → (Space d))
+    (h : ∀ i ∈ ns, HasDerivAt (X i) (Y i t) t) :
+    HasDerivAt (fun s ↦ (ns.map fun i ↦ ε^i • X i s).sum)
+      ((ns.map fun i ↦ ε^i • Y i t).sum) t := by
+  induction ns with
+  | nil => exact hasDerivAt_const _ _
+  | cons i ns ih =>
+    exact ((h i (by simp)).const_smul (ε^i)).fun_add (ih (fun j hj ↦ h j (by simp [hj])))
+
+theorem hasDerivAt_displacement (σ : ℚ) (f : Tree → (Space d)) (ε t : ℝ) :
+    HasDerivAt (displacement σ f ε) (velocity σ f ε t) t := by
+  exact hasDerivAt_weightedSum (positiveOrders 6) ε t
+    (fun i s ↦ positionCoefficient (signedPaths σ) f s i)
+    (fun i s ↦ velocityCoefficient (signedPaths σ) f s i) (fun _ _ ↦ hasDerivAt_value _ f t)
+
+theorem hasDerivAt_velocity {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (f : Tree → (Space d)) (ε t : ℝ) :
+    HasDerivAt (velocity σ f ε) (acceleration σ f ε t) t := by
+  refine hasDerivAt_weightedSum (positiveOrders 6) ε t
+    (fun i s ↦ velocityCoefficient (signedPaths σ) f s i)
+    (fun i s ↦ value (forcing σ (signedPaths σ) i) f s) ?_
+  intro i hi
+  change i ∈ ([1,2,3,4,5,6] : List ℕ) at hi
+  rcases List.mem_cons.mp hi with rfl | hmem
+  · change HasDerivAt (fun s ↦ velocityCoefficient (signedPaths σ) f s 1) (0:(Space d)) t
+    simp only [velocity_one]
+    exact hasDerivAt_const t (f .direction)
+  · exact ((dirichlet_equations hσ hmem f).2.2 t).2
+
+theorem displacement_endpoints {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (f : Tree → (Space d)) (ε : ℝ) :
+    displacement σ f ε (-1) = -(ε • f .direction) ∧ displacement σ f ε 1 = ε • f .direction := by
+  have hend (t : ℝ) (ht : ∀ i ∈ ([2,3,4,5,6] : List ℕ), positionCoefficient (signedPaths σ) f t i=0) :
+      displacement σ f ε t = ε • (t • f .direction) := by
+    simp only [displacement, amplitudeSum, show positiveOrders 6=[1,2,3,4,5,6] from rfl,
+      List.map_cons, List.map_nil, List.sum_cons, List.sum_nil, position_one, ht 2 (by decide),
+      ht 3 (by decide), ht 4 (by decide), ht 5 (by decide), ht 6 (by decide), smul_zero,
+      add_zero,pow_one]
+  exact ⟨by simpa using hend (-1) (fun _ hi ↦ (dirichlet_equations hσ hi f).1),
+    by simpa using hend 1 (fun _ hi ↦ (dirichlet_equations hσ hi f).2.1)⟩
+
+theorem trajectory_size (σ : ℚ) (f : Tree → (Space d)) :
+    ∃ B : ℝ, 1≤ B ∧ ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖displacement σ f ε t‖ ≤ B*|ε| ∧ ‖velocity σ f ε t‖ ≤ B*|ε| := by
+  have hp (i : ℕ) (hi : i ∈ positiveOrders 6) : 1 ≤ i := by
+    obtain ⟨j,_,rfl⟩ := List.mem_map.mp hi
+    omega
+  have bound (P : ℕ → TimePolynomial) := compact_power_sum_bound (positiveOrders 6) id
+    (fun i ↦ value (P i) f) (isCompact_Icc (a := (-1:ℝ)) (b := 1)) 1 hp
+    (fun i _ ↦ (continuous_iff_continuousAt.mpr fun t ↦ (hasDerivAt_value (P i) f t).continuousAt).continuousOn)
+  obtain ⟨B₁,h₁,hX⟩ := bound (pathTerm σ)
+  obtain ⟨B₂,h₂,hV⟩ := bound (fun i ↦ differentiate (pathTerm σ i))
+  refine ⟨max 1 (max B₁ B₂), le_max_left _ _,?_⟩
+  intro ε t hε ht
+  have hx := hX ε t hε ht
+  have hv := hV ε t hε ht
+  simp only [pow_one,id_eq,pathTerm] at hx hv
+  dsimp only [displacement,velocity,amplitudeSum,positionCoefficient,velocityCoefficient]
+  exact ⟨hx.trans (mul_le_mul_of_nonneg_right
+    ((le_max_left B₁ B₂).trans (le_max_right 1 _)) (abs_nonneg ε)),
+    hv.trans (mul_le_mul_of_nonneg_right
+    ((le_max_right B₁ B₂).trans (le_max_right 1 _)) (abs_nonneg ε))⟩
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+def forceTerm (σ : ℚ) (paths : List TimePolynomial) (s : ℕ) (ds : List ℕ) : TimePolynomial :=
+  let ps := (ds.take s).map fun j ↦ paths[j]?.getD []
+  match ds.drop s with
+  | [i,j] => scale (-σ/(s.factorial:ℚ))
+      (applyProduct ps (differentiate (paths[i]?.getD [])) (differentiate (paths[j]?.getD [])))
+  | _ => []
+
+theorem forceTerm_value (σ : ℚ) (paths : List TimePolynomial) (s : ℕ) (ds : List ℕ)
+    (hs : s≤4) (D : Derivatives d) (z : (Space d)) (t : ℝ) :
+    let f := Tree.realize D z
+    value (forceTerm σ paths s ds) f t =
+      forceValue σ D (positionCoefficient paths f t) (velocityCoefficient paths f t) (s,ds) := by
+  have hlen : ((ds.take s).map fun j ↦ paths[j]?.getD []).length ≤ 4 :=
+    (List.length_map ..).le.trans ((List.length_take_le ..).trans hs)
+  simp only [forceTerm,forceValue,tupleValue]
+  generalize ds.drop s = tail
+  rcases tail with _ | ⟨i,tail⟩
+  · simp [value]
+  rcases tail with _ | ⟨j,tail⟩
+  · simp [value]
+  rcases tail with _ | ⟨k,tail⟩
+  · rw [value_scale, value_applyProduct _ _ _ hlen D z t]
+    simp [List.map_map, Function.comp_def, velocityCoefficient]
+    rfl
+  · simp [value]
+
+theorem value_flatMap {V α : Type*} [AddCommGroup V] [Module ℝ V]
+    (items : List α) (g : α → TimePolynomial) (f : Tree → V) (t : ℝ) :
+    value (items.flatMap g) f t = (items.map (fun a ↦ value (g a) f t)).sum := by
+  simp [value,List.map_flatMap,sum_flatMap_eq]
+
+theorem forcing_value (σ : ℚ) (paths : List TimePolynomial) (n : ℕ) (hn : n≤6)
+    (D : Derivatives d) (z : (Space d)) (t : ℝ) :
+    let f := Tree.realize D z
+    value (forcing σ paths n) f t = degreeCoefficient (forceIndices 6 4) forceDegree
+      (forceValue σ D (positionCoefficient paths f t) (velocityCoefficient paths f t)) n := by
+  let f := Tree.realize D z
+  change value (collect ((List.range (n-1)).flatMap fun s ↦
+    (compositions n (s+2)).flatMap (forceTerm σ paths s))) f t = _
+  rw [value_collect, value_flatMap, degreeCoefficient_force _ n hn]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro s hs
+  rw [value_flatMap]
+  apply congrArg List.sum
+  apply List.map_congr_left
+  intro ds _
+  exact forceTerm_value σ paths s ds (by have := List.mem_range.mp hs; omega) D z t
+
+theorem continuous_forceValue (σ : ℚ) (paths : List TimePolynomial) (D : Derivatives d)
+    (z : (Space d)) {a : ℕ × List ℕ} (ha : a ∈ forceIndices 6 4) :
+    let f := Tree.realize D z
+    Continuous (fun t ↦ forceValue σ D (positionCoefficient paths f t) (velocityCoefficient paths f t) a) := by
+  rcases a with ⟨s,ds⟩
+  rw [forceIndices_eq] at ha
+  obtain ⟨s',hs',hds⟩ := List.mem_flatMap.mp ha
+  obtain ⟨ds',_,he⟩ := List.mem_map.mp hds
+  have hs : s≤4 := by
+    have heq := congrArg Prod.fst he
+    change s'=s at heq
+    have := List.mem_range.mp hs'
+    omega
+  apply continuous_iff_continuousAt.mpr
+  intro t
+  simpa only [← forceTerm_value σ paths s ds hs D z] using
+    (hasDerivAt_value (forceTerm σ paths s ds) (Tree.realize D z) t).continuousAt
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+theorem amplitudeSum_eq_range {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    (m : ℕ) (ε : ℝ) (X : ℕ → V) (h0 : X 0 = 0) :
+    amplitudeSum m ε X = ∑ k ∈ Finset.range (m+1), ε^k • X k := by
+  rw [Finset.sum_range_succ']
+  simp only [amplitudeSum, positiveOrders, List.map_map, Function.comp_def, sum_map_range,
+    h0,smul_zero,add_zero]
+
+theorem amplitudeSum_add {V : Type*} [AddCommMonoid V] [Module ℝ V]
+    (m : ℕ) (t : ℝ) (X Y : ℕ → V) :
+    amplitudeSum m t (fun i ↦ X i+Y i) = amplitudeSum m t X+amplitudeSum m t Y := by
+  simp only [amplitudeSum,positiveOrders,List.map_map,Function.comp_def,sum_map_range,
+    smul_add,Finset.sum_add_distrib]
+
+variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+
+private theorem horner_range (X : ℕ → V) (n : ℕ) (t : ℝ) :
+    horner ((List.range n).map X) t = ∑ i ∈ Finset.range n, t^i • X i := by
+  induction n generalizing X with
+  | zero => simp [horner]
+  | succ n ih =>
+    rw [List.range_succ_eq_map,List.map_cons,List.map_map,horner,ih,
+      Finset.sum_range_succ' (fun i ↦ t^i • X i) n,Finset.smul_sum]
+    simp only [Function.comp_def, pow_zero, one_smul, pow_succ', smul_smul]
+    rw [add_comm]
+
+theorem last_coefficient_zero (m : ℕ) (X : ℕ → V) (h0 : X 0=0) {δ M : ℝ} (hδ : 0<δ)
+    (hb : ∀ t : ℝ, 0< t → t<δ → ‖amplitudeSum m t X‖ ≤ M*t^(m+1)) : X m=0 := by
+  let cs := (List.range (m+1)).map X
+  refine horner_coefficients_zero cs (M := M) hδ ?_ (X m)
+    (List.mem_map.mpr ⟨m,List.mem_range.mpr (Nat.lt_succ_self m),rfl⟩)
+  intro t ht htd
+  simpa only [cs,List.length_map,List.length_range,horner_range,← amplitudeSum_eq_range _ t X h0]
+    using hb t ht htd
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+private theorem residual_of_force_sum {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (q : ℝ) {a k full low : V} {R : ℝ} (hf : (-q) • k = full) (hl : low = a)
+    (hb : ‖full - low‖ ≤ R) : ‖a + q • k‖ ≤ R := by
+  rw [← hf, hl, norm_sub_rev, neg_smul, sub_neg_eq_add] at hb
+  exact hb
+
+private theorem residual_of_force_error {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (q : ℝ) {b realForce modelForce : V} {R S : ℝ} (hq : |q| = 1)
+    (hm : ‖b + q • modelForce‖ ≤ R) (he : ‖realForce - modelForce‖ ≤ S) :
+    ‖b + q • realForce‖ ≤ R + S := by
+  have hs : ‖q • (realForce - modelForce)‖ ≤ S := by
+    rw [norm_smul, Real.norm_eq_abs, hq, one_mul]
+    exact he
+  calc
+    ‖b + q • realForce‖ = ‖(b + q • modelForce) + q • (realForce - modelForce)‖ := by
+      apply congrArg (fun x : V ↦ ‖x‖)
+      rw [smul_sub]
+      abel
+    _ ≤ R + S := (norm_add_le _ _).trans (add_le_add hm hs)
+
+private theorem uniform_sixth_force_residual {ι V : Type*}
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (terms : List ι) (degree : ι → ℕ)
+    (F : ι → ℝ → V) {S : Set ℝ} (compact : IsCompact S)
+    (continuous : ∀ a ∈ terms, ContinuousOn (F a) S) (q : ℝ)
+    (acc force : ℝ → ℝ → V)
+    (full : ∀ ε t : ℝ, (-q) • force ε t = (terms.map fun a ↦ ε^(degree a) • F a t).sum)
+    (low : ∀ ε t : ℝ, (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient terms degree
+      (fun a ↦ F a t) k) = acc ε t) :
+    ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ S →
+      ‖acc ε t + q • force ε t‖ ≤ T*|ε|^7 := by
+  obtain ⟨T,hT,hb⟩ := uniform_remainder_after_collection terms degree F compact 6 continuous
+  refine ⟨T,hT,?_⟩
+  intro ε t he ht
+  have bound := hb ε t he ht
+  change ‖(terms.map fun a ↦ ε^(degree a) • F a t).sum -
+    (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient terms degree (fun a ↦ F a t) k)‖ ≤
+      T*|ε|^7 at bound
+  exact residual_of_force_sum q (full ε t) (low ε t) bound
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem model_residual_on_paths (σ : ℚ) (D : Derivatives d) (z : Space d)
+    (paths : List TimePolynomial) :
+    let f := Tree.realize D z
+    ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t) +
+        (σ:ℝ) • K (taylorModel D 4 (amplitudeSum 6 ε (positionCoefficient paths f t)))
+          (amplitudeSum 6 ε (velocityCoefficient paths f t))
+          (amplitudeSum 6 ε (velocityCoefficient paths f t))‖ ≤ T*|ε|^7 := by
+  let f := Tree.realize D z
+  let X := fun t : ℝ ↦ positionCoefficient paths f t
+  let V := fun t : ℝ ↦ velocityCoefficient paths f t
+  have low (ε t : ℝ) :
+      (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient (forceIndices 6 4) forceDegree
+        (forceValue σ D (X t) (V t)) k) =
+          amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t) := by
+    refine Eq.trans ?_ (amplitudeSum_eq_range 6 ε (fun k ↦ value (forcing σ paths k) f t) ?_).symm
+    · apply Finset.sum_congr rfl
+      intro k hk
+      have hk' : k ≤ 6 := by have := Finset.mem_range.mp hk; omega
+      exact congrArg (fun u : Space d ↦ ε^k • u) (forcing_value σ paths k hk' D z t).symm
+    · rfl
+  exact uniform_sixth_force_residual (forceIndices 6 4) forceDegree
+    (fun a t ↦ forceValue σ D (X t) (V t) a) (isCompact_Icc (a := (-1:ℝ)) (b := 1))
+    (fun _ ha ↦ (continuous_forceValue σ paths D z ha).continuousOn) (σ:ℝ)
+    (fun ε t ↦ amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t))
+    (fun ε t ↦ K (taylorModel D 4 (amplitudeSum 6 ε (X t)))
+      (amplitudeSum 6 ε (V t)) (amplitudeSum 6 ε (V t)))
+    (fun ε t ↦ full_force_expansion σ D (X t) (V t) 6 4 ε) low
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem model_residual (σ : ℚ) (D : Derivatives d) (z : (Space d)) :
+    let f := Tree.realize D z
+    ∃ T : ℝ, 0≤ T ∧ ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖acceleration σ f ε t + (σ:ℝ) • K (taylorModel D 4 (displacement σ f ε t))
+        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*|ε|^7 := by
+  unfold acceleration displacement velocity
+  exact model_residual_on_paths σ D z (signedPaths σ)
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem force_error (c a : (Cubic d)) (x v : (Space d)) (η B ε : ℝ)
+    (hη : 0≤η) (hB : 0≤ B) (hε : 0≤ε) (hc : ‖c-a‖ ≤ η*‖x‖^5)
+    (hx : ‖x‖≤ B*ε) (hv : ‖v‖≤ B*ε) :
+    ‖K c v v-K a v v‖ ≤ 8*η*B^7*ε^7 := by
+  rw [← K_sub_coeff]
+  calc
+    _ ≤ 8*‖c-a‖*‖v‖*‖v‖ := norm_K_le _ _ _
+    _ ≤ 8*(η*(B*ε)^5)*(B*ε)*(B*ε) := by
+      gcongr
+      exact hc.trans (by gcongr)
+    _ = _ := by ring
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem actual_residual_for_paths (C : (Space d) → (Cubic d)) (p : (Space d)) (model : (Space d) → (Cubic d)) (q : ℝ)
+    (X V A : ℝ → ℝ → (Space d)) (ρ η B T : ℝ) (hρ : 0<ρ) (hη : 0≤η) (hB : 1≤B) (hT : 0≤T)
+    (hq : |q|=1)
+    (hTaylor : ∀ x : (Space d), ‖x‖<ρ → ‖C (p+x)-model x‖ ≤ η*‖x‖^5)
+    (hsize : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖X ε t‖≤B*|ε| ∧ ‖V ε t‖≤B*|ε|)
+    (hmodel : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖A ε t+q • K (model (X ε t)) (V ε t) (V ε t)‖ ≤ T*|ε|^7) :
+    ∃ δ S : ℝ, 0<δ ∧ 0≤S ∧ ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ S*ε^7 := by
+  have hBpos : 0<B := by linarith only [hB]
+  refine ⟨min 1 (ρ/B),T+8*η*B^7,by positivity,by positivity,?_⟩
+  intro ε t hε hδ ht
+  have hε1 : |ε|≤1 := by rw [abs_of_nonneg hε]; exact (lt_min_iff.mp hδ).1.le
+  obtain ⟨hx,hv⟩ := hsize ε t hε1 ht
+  rw [abs_of_nonneg hε] at hx hv
+  have hxρ : ‖X ε t‖<ρ := hx.trans_lt (by
+    simpa only [mul_comm] using (lt_div_iff₀ hBpos).mp (lt_min_iff.mp hδ).2)
+  have hdiff := force_error (C (p+X ε t)) (model (X ε t)) (X ε t) (V ε t) η B ε
+    hη hBpos.le hε (hTaylor _ hxρ) hx hv
+  have hlow := hmodel ε t hε1 ht
+  rw [abs_of_nonneg hε] at hlow
+  calc
+    ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ T*ε^7 + (8*η*B^7)*ε^7 :=
+      residual_of_force_error q hq hlow hdiff
+    _ = (T+8*η*B^7)*ε^7 := (add_mul _ _ _).symm
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem actual_residual_of_estimates (C : Space d → Cubic d) (p : Space d)
+    (model spatial : Space d → Cubic d) (q : ℝ) (X V A : ℝ → ℝ → Space d)
+    (agree : ∀ x, model x = spatial x) (hq : |q| = 1)
+    (spatialBound : ∃ ρ η : ℝ, 0 < ρ ∧ 0 ≤ η ∧ ∀ x : Space d, ‖x‖ < ρ →
+      ‖C (p+x) - spatial x‖ ≤ η*‖x‖^5)
+    (sizeBound : ∃ B : ℝ, 1 ≤ B ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖X ε t‖ ≤ B*|ε| ∧ ‖V ε t‖ ≤ B*|ε|)
+    (modelBound : ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖A ε t + q • K (model (X ε t)) (V ε t) (V ε t)‖ ≤ T*|ε|^7) :
+    ∃ δ S : ℝ, 0 < δ ∧ 0 ≤ S ∧ ∀ ε t : ℝ, 0 ≤ ε → ε < δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖A ε t + q • K (C (p + X ε t)) (V ε t) (V ε t)‖ ≤ S*ε^7 := by
+  obtain ⟨ρ,η,hρ,hη,ht⟩ := spatialBound
+  obtain ⟨B,hB,hs⟩ := sizeBound
+  obtain ⟨T,hT,hm⟩ := modelBound
+  exact actual_residual_for_paths C p model q X V A ρ η B T hρ hη hB hT hq
+    (fun x hx ↦ by rw [agree x]; exact ht x hx) hs hm
+
+private theorem cast_sign_abs_one {σ : ℚ} (hσ : σ = 1 ∨ σ = -1) : |(σ : ℝ)| = 1 := by
+  rcases hσ with rfl | rfl <;> norm_num
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem actual_residual_with_evaluator {Ω : Set (Space d)} {C : Space d → Cubic d}
+    (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) {p : Space d} (hp : p ∈ Ω)
+    {σ : ℚ} (hσ : σ = 1 ∨ σ = -1) (f : Tree → Space d)
+    (modelBound : ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖acceleration σ f ε t + (σ:ℝ) • K
+          (taylorModel (fieldDerivatives C p) 4 (displacement σ f ε t))
+          (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*|ε|^7) :
+    ∃ δ T : ℝ, 0 < δ ∧ 0 ≤ T ∧ ∀ ε t : ℝ, 0 ≤ ε → ε < δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p + displacement σ f ε t))
+        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7 :=
+  actual_residual_of_estimates C p (taylorModel (fieldDerivatives C p) 4) (spatialTaylor C 4 p)
+    (σ : ℝ) (displacement σ f) (velocity σ f) (acceleration σ f)
+    (taylorModel_field C p 4) (cast_sign_abs_one hσ)
+    (exists_spatialTaylor_bound hΩ hC hp 4) (trajectory_size σ f) modelBound
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem actual_residual {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+    {p : (Space d)} (hp : p ∈ Ω) {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (z : (Space d)) :
+    let f := Tree.realize (fieldDerivatives C p) z
+    ∃ δ T : ℝ, 0<δ ∧ 0≤ T ∧ ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p+displacement σ f ε t))
+        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7 :=
+  @actual_residual_with_evaluator d Ω C hΩ hC p hp σ hσ (Tree.realize (fieldDerivatives C p) z)
+    (@model_residual d σ (fieldDerivatives C p) z)
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set Metric
+open scoped ContDiff
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+private theorem scale_comparison_force (q : ℝ) (a v : (Space d)) (c : (Cubic d)) :
+    (4 : ℝ) • a + K (q • c) ((2 : ℝ) • v) ((2 : ℝ) • v) =
+    (4 : ℝ) • (a + q • K c v v) := by
+  simp only [K_smul_coeff, K_smul_left, K_smul_right, smul_add, smul_smul]
+  ring_nf
+
+private theorem rescale_seventh_bound (L M r T ε : ℝ)
+    (hsmall : 8*L*r^2+16*M*r < 1/2) (hR : 0 ≤ 4*T*ε^7) :
+    (4*T)*ε^7/(1-8*L*r^2-16*M*r) ≤ (8*T)*ε^7 := by
+  have hgap : 0 ≤ (1-8*L*r^2-16*M*r)-(1/2) := by linarith only [hsmall]
+  apply (div_le_iff₀ (by linarith only [hsmall] : 0 < 1-8*L*r^2-16*M*r)).mpr
+  nlinarith only [mul_nonneg hR hgap]
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem sixth_comparison_for_paths (C : (Space d) → (Cubic d)) (p z : (Space d)) (q : ℝ) (hq : |q|=1)
+    (X V A : ℝ → ℝ → (Space d)) (r M L : ℝ) (hr : 0<r) (hM : 0≤M) (hL : 0≤L)
+    (hbound : ∀ x ∈ ball p r, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x-C y‖ ≤ L*‖x-y‖)
+    (hsmall : 8*L*r^2+16*M*r < 1/2) (δ T B : ℝ) (hδ : 0<δ) (hT : 0≤T) (hB : 1≤B)
+    (herr : ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖A ε t+q • K (C (p+X ε t)) (V ε t) (V ε t)‖ ≤ T*ε^7)
+    (hsize : ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+      ‖X ε t‖≤B*|ε| ∧ ‖V ε t‖≤B*|ε|)
+    (dX : ∀ ε t : ℝ, HasDerivAt (X ε) (V ε t) t)
+    (dV : ∀ ε t : ℝ, HasDerivAt (V ε) (A ε t) t)
+    (endpoints : ∀ ε : ℝ, X ε (-1) = -(ε • z) ∧ X ε 1 = ε • z) :
+    ∃ δ' S : ℝ, 0<δ' ∧ 0≤S ∧ ∀ ε : ℝ, 0≤ε → ε<δ' → ∀ γ v : ℝ → (Space d),
+      IsShortGeodesic C q p r (p-ε • z) (p+ε • z) γ v →
+      ‖γ (1/2)-(p+X ε 0)‖ ≤ S*ε^7 := by
+  have hBpos : 0< B := by linarith only [hB]
+  refine ⟨min δ (min 1 (r/(2*B))),8*T,by positivity,by positivity,?_⟩
+  intro ε hε hεsmall γ v hγ
+  obtain ⟨hεδ,hmin⟩ := lt_min_iff.mp hεsmall
+  obtain ⟨hε1,hεB⟩ := lt_min_iff.mp hmin
+  have hεabs : |ε|≤1 := by simpa only [abs_of_nonneg hε] using hε1.le
+  have hBr : 2*(B*ε)< r := by linarith only [(lt_div_iff₀ (by positivity : 0<2*B)).mp hεB]
+  let τ := fun t : ℝ ↦ 2*t-1
+  let y := fun t ↦ p+X ε (τ t)
+  let w := fun t ↦ (2:ℝ) • V ε (τ t)
+  let b := fun t ↦ (4:ℝ) • A ε (τ t)
+  let Cs := fun x ↦ q • C x
+  have hτ (t : ℝ) : HasDerivAt τ 2 t := by
+    simpa [τ] using (((hasDerivAt_id t).const_mul (2:ℝ)).sub_const (1:ℝ))
+  have hτmem (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : τ t ∈ Icc (-1:ℝ) 1 :=
+    ⟨by dsimp [τ]; linarith [ht.1], by dsimp [τ]; linarith [ht.2]⟩
+  have hy (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt y (w t) t := by
+    simpa only [y,w,Function.comp_def] using
+      (((dX ε (τ t)).scomp t (hτ t)).const_add p)
+  have hw (t : ℝ) (_ : t ∈ Icc (0:ℝ) 1) : HasDerivAt w (b t) t := by
+    simpa only [w,b,Function.comp_def,smul_smul,show (2:ℝ)*2=4 by norm_num] using
+      (((dV ε (τ t)).scomp t (hτ t)).fun_const_smul (2:ℝ))
+  have hS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+      ‖X ε (τ t)‖≤ B*ε ∧ ‖V ε (τ t)‖≤ B*ε := by
+    simpa only [abs_of_nonneg hε] using hsize ε (τ t) hεabs (hτmem t ht)
+  have hyS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : y t ∈ ball p r := by
+    rw [mem_ball,dist_eq_norm]
+    simpa only [y,add_sub_cancel_left] using (hS t ht).1.trans_lt
+      (show B*ε< r by nlinarith [mul_nonneg hBpos.le hε])
+  have hwS (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : ‖w t‖≤ r := by
+    simp only [w,norm_smul,Real.norm_ofNat]
+    linarith [(hS t ht).2]
+  have hcM (x : (Space d)) (hx : x ∈ ball p r) : ‖Cs x‖≤ M := by
+    simpa only [Cs,norm_smul,Real.norm_eq_abs,hq,one_mul] using hbound x hx
+  have hcL (x : (Space d)) (hx : x ∈ ball p r) (y : (Space d)) (hy : y ∈ ball p r) :
+      ‖Cs x-Cs y‖ ≤ L*‖x-y‖ := by
+    simpa only [Cs,← smul_sub,norm_smul,Real.norm_eq_abs,hq,one_mul] using hLip x hx y hy
+  have hend := endpoints ε
+  have hy0 : γ 0 = y 0 := by
+    change γ 0 = p + X ε (τ 0)
+    rw [show τ 0 = -1 by norm_num [τ], hend.1]
+    change γ 0 = p + -(ε • z)
+    simpa only [sub_eq_add_neg] using hγ.2.1
+  have hy1 : γ 1 = y 1 := by
+    rw [show y 1=p+X ε (τ 1) from rfl,show τ 1=1 by norm_num [τ],hend.2]
+    exact hγ.2.2.1
+  have hres (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+      ‖b t+K (Cs (y t)) (w t) (w t)‖ ≤ (4*T)*ε^7 := by
+    have he : b t+K (Cs (y t)) (w t) (w t) =
+        (4:ℝ) • (A ε (τ t)+q •
+          K (C (y t)) (V ε (τ t)) (V ε (τ t))) := by
+      exact scale_comparison_force q (A ε (τ t)) (V ε (τ t)) (C (y t))
+    rw [he,norm_smul,Real.norm_ofNat]
+    rw [mul_assoc]
+    apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ)≤4)
+    dsimp only [y]
+    exact herr ε (τ t) hε hεδ (hτmem t ht)
+  have hc := geodesic_polynomial_comparison Cs (ball p r) M L r ((4*T)*ε^7)
+    hM hL hr.le hcM hcL (by linarith only [hsmall]) γ v y w b hγ.1.1
+    (by simpa only [Cs,K_smul_coeff,neg_smul] using hγ.1.2) hy hw hy0 hy1
+    (fun t ht ↦ (hγ.2.2.2 t ht).1) hyS (fun t ht ↦ (hγ.2.2.2 t ht).2.le) hwS hres
+    (1/2) (by norm_num)
+  have hmid : τ (1/2)=0 := by norm_num [τ]
+  have hR : 0≤4*T*ε^7 := by positivity
+  have hmidBound := hc.1
+  rw [show y (1/2)=p+X ε 0 by simp only [y,hmid]] at hmidBound
+  exact hmidBound.trans (rescale_seventh_bound L M r T ε hsmall hR)
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+private theorem sixth_comparison_with_tree (C : Space d → Cubic d) (p z : Space d)
+    (σ : ℚ) (hσ : σ = 1 ∨ σ = -1) (f : Tree → Space d) (direction : f .direction = z)
+    (r M L : ℝ) (hr : 0 < r) (hM : 0 ≤ M) (hL : 0 ≤ L)
+    (bound : ∀ x ∈ ball p r, ‖C x‖ ≤ M)
+    (lip : ∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x-C y‖ ≤ L*‖x-y‖)
+    (small : 8*L*r^2 + 16*M*r < 1/2)
+    (residual : ∃ δ T : ℝ, 0 < δ ∧ 0 ≤ T ∧ ∀ ε t : ℝ, 0 ≤ ε → ε < δ → t ∈ Icc (-1:ℝ) 1 →
+      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p+displacement σ f ε t))
+        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7) :
+    ∃ δ T : ℝ, 0 < δ ∧ 0 ≤ T ∧ ∀ ε : ℝ, 0 ≤ ε → ε < δ → ∀ γ v : ℝ → Space d,
+      IsShortGeodesic C (σ:ℝ) p r (p-ε • z) (p+ε • z) γ v →
+      ‖γ (1/2)-(p+displacement σ f ε 0)‖ ≤ T*ε^7 := by
+  obtain ⟨δ,T,hδ,hT,error⟩ := residual
+  obtain ⟨B,hB,size⟩ := trajectory_size σ f
+  have sign : |(σ:ℝ)| = 1 := by rcases hσ with rfl | rfl <;> norm_num
+  have endpoints (ε : ℝ) : displacement σ f ε (-1) = -(ε • z) ∧ displacement σ f ε 1 = ε • z := by
+    simpa only [direction] using displacement_endpoints hσ f ε
+  exact sixth_comparison_for_paths C p z (σ:ℝ) sign
+    (displacement σ f) (velocity σ f) (acceleration σ f) r M L hr hM hL bound lip small
+    δ T B hδ hT hB error size (hasDerivAt_displacement σ f) (hasDerivAt_velocity hσ f) endpoints
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+theorem sixth_geodesic_comparison {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω)
+    (hC : ContDiffOn ℝ ∞ C Ω) {p : (Space d)} (hp : p ∈ Ω) (z : (Space d)) {σ : ℚ} (hσ : σ=1 ∨ σ= -1)
+    (r M L : ℝ) (hr : 0< r) (hM : 0≤ M) (hL : 0≤ L)
+    (hbound : ∀ x ∈ ball p r, ‖C x‖ ≤ M)
+    (hLip : ∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x-C y‖ ≤ L*‖x-y‖)
+    (hsmall : 8*L*r^2+16*M*r < 1/2) :
+    let f := Tree.realize (fieldDerivatives C p) z
+    ∃ δ T : ℝ, 0<δ ∧ 0≤ T ∧ ∀ ε : ℝ, 0≤ε → ε<δ → ∀ γ v : ℝ → (Space d),
+      IsShortGeodesic C (σ:ℝ) p r (p-ε • z) (p+ε • z) γ v →
+      ‖γ (1/2)-(p+displacement σ f ε 0)‖ ≤ T*ε^7 :=
+  sixth_comparison_with_tree C p z σ hσ (Tree.realize (fieldDerivatives C p) z) rfl
+    r M L hr hM hL hbound hLip hsmall
+    (actual_residual (Ω := Ω) (C := C) hΩ hC (p := p) hp (σ := σ) hσ z)
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
+section
+
+noncomputable section
+open Set Metric
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+open Jet
+
+variable {d : ℕ}
+
+theorem sixth_obstruction_of_short_complementary_pairs {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}
+    (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) {p : (Space d)} (hp : p ∈ Ω)
+    (hpairs : ArbitrarilyShortComplementaryPairs C p) (z : (Space d)) :
+    let f := Tree.realize (fieldDerivatives C p) z
+    value affineSixth f 0 + value higherSixth f 0 = 0 := by
+  let f := Tree.realize (fieldDerivatives C p) z
+  let X := fun i ↦ positionCoefficient (signedPaths 1) f 0 i +
+    positionCoefficient (signedPaths (-1)) f 0 i
+  change value affineSixth f 0 + value higherSixth f 0 = 0
+  rw [← summed_sixth_midpoint]
+  change X 6=0
+  have h0 : X 0=0 := by change (0:(Space d))+0=0; exact add_zero _
+  obtain ⟨r,hr,M,hM,L,hL,_,hbound,hLip,hsmall⟩ :=
+    local_coefficient_bounds hΩ hp (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp))
+  obtain ⟨δ₁,T₁,hδ₁,hT₁,hPlus⟩ := sixth_geodesic_comparison hΩ hC hp z
+    (σ := 1) (Or.inl rfl) r M L hr hM hL hbound hLip hsmall
+  obtain ⟨δ₂,T₂,hδ₂,hT₂,hMinus⟩ := sixth_geodesic_comparison hΩ hC hp z
+    (σ := -1) (Or.inr rfl) r M L hr hM hL hbound hLip hsmall
+  obtain ⟨ρ,hρ,hpairs'⟩ := hpairs r hr
+  let δ := min δ₁ (min δ₂ (ρ/(‖z‖+1)))
+  have hδ : 0<δ := by dsimp [δ]; positivity
+  apply last_coefficient_zero 6 X h0 (M := T₁+T₂) hδ
+  intro ε hε hεδ
+  obtain ⟨hε₁,hεrest⟩ := lt_min_iff.mp hεδ
+  obtain ⟨hε₂,hεend⟩ := lt_min_iff.mp hεrest
+  have hz : ε*‖z‖<ρ := by
+    nlinarith only [(lt_div_iff₀ (by positivity : 0<‖z‖+1)).mp hεend,hε]
+  have hP : p-ε • z ∈ ball p ρ := by
+    rwa [mem_ball,dist_eq_norm,show p-ε • z-p = -(ε • z) by abel,
+      norm_neg,norm_smul,Real.norm_eq_abs,abs_of_pos hε]
+  have hQ : p+ε • z ∈ ball p ρ := by
+    rwa [mem_ball,dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_pos hε]
+  obtain ⟨γ,v,η,w,hγ,hη,hcomp⟩ := hpairs' _ _ hP hQ
+  let x := displacement 1 f ε 0
+  let y := displacement (-1) f ε 0
+  have hx : ‖γ (1/2)-(p+x)‖≤ T₁*ε^7 :=
+    hPlus ε hε.le hε₁ γ v (by simpa only [Rat.cast_one] using hγ)
+  have hy : ‖η (1/2)-(p+y)‖≤ T₂*ε^7 :=
+    hMinus ε hε.le hε₂ η w (by simpa only [Rat.cast_neg,Rat.cast_one] using hη)
+  have hxy : amplitudeSum 6 ε X = x+y :=
+    amplitudeSum_add 6 ε (positionCoefficient (signedPaths 1) f 0)
+      (positionCoefficient (signedPaths (-1)) f 0)
+  have hsum : γ (1/2)+η (1/2)=p+p := by rw [hcomp]; abel
+  have hdef : x+y = (p+x-γ (1/2))+(p+y-η (1/2)) := by
+    calc
+      _ = (p+x)+(p+y)-(p+p) := by abel
+      _ = _ := by rw [← hsum]; abel
+  rw [hxy,hdef,add_mul]
+  exact (norm_add_le _ _).trans (add_le_add
+    (by simpa only [norm_sub_rev] using hx) (by simpa only [norm_sub_rev] using hy))
+
+theorem sixth_obstruction_of_localMidpointInvariance {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}
+    (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (hm : LocalMidpointInvariance Ω C)
+    {p : (Space d)} (hp : p ∈ Ω) (z : (Space d)) :
+    let f := Tree.realize (fieldDerivatives C p) z
+    value affineSixth f 0 + value higherSixth f 0 = 0 :=
+  sixth_obstruction_of_short_complementary_pairs hΩ hC hp
+    (localMidpointInvariance_arbitrarilyShort hΩ hp (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm) z
+
+end EuclideanMidpointRigidity
+end
+end
+
+section
+
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+open Jet
+
+variable {d : ℕ}
+
+theorem MidpointJetEquations.of_midpoint {Ω : Set (Space d)} {C : Space d → Cubic d}
+    (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (hm : LocalMidpointInvariance Ω C) :
+    MidpointJetEquations Ω C :=
+  ⟨QuarticOn.of_midpoint hΩ (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm,
+    fun _ hp z ↦ sixth_obstruction_of_localMidpointInvariance hΩ hC hm hp z⟩
+
+end EuclideanMidpointRigidity
+
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+theorem IsShortGeodesic.reverse {C : (Space d) → Cubic d} {σ r : ℝ} {p L R : (Space d)} {x v : ℝ → (Space d)}
+    (h : IsShortGeodesic C σ p r L R x v) :
+    IsShortGeodesic C σ p r R L (fun t ↦ x (1-t)) (fun t ↦ -v (1-t)) := by
+  have rev {t : ℝ} (ht : t ∈ UnitInterval) : 1-t ∈ UnitInterval := ⟨by linarith [ht.2],by linarith [ht.1]⟩
+  refine ⟨⟨?_,?_⟩,by simpa only [sub_zero] using h.2.2.1,by simpa only [sub_self] using h.2.1,?_⟩
+  · intro t ht
+    simpa [Function.comp_def] using (h.1.1 (1-t) (rev ht)).scomp t ((hasDerivAt_id t).const_sub 1)
+  · intro t ht
+    simpa [Function.comp_def] using ((h.1.2 (1-t) (rev ht)).scomp t ((hasDerivAt_id t).const_sub 1)).fun_neg
+  · intro t ht
+    simpa only [norm_neg] using h.2.2.2 _ (rev ht)
+
+theorem IsCanonicalLocalMidpoint.swap {Ω : Set (Space d)} {C : (Space d) → Cubic d} {σ r : ℝ} {p : (Space d)}
+    {W : Set ((Space d) × (Space d))} {A : (Space d) → (Space d) → (Space d)} (ha : IsCanonicalLocalMidpoint Ω C σ p r W A)
+    {q : ((Space d) × (Space d))} (hq : q ∈ W) (hr : q.swap ∈ W) : A q.2 q.1=A q.1 q.2 := by
+  obtain ⟨x,v,h,hm,_⟩ := ha.2.2.2.2 q.1 q.2 hq
+  obtain ⟨y,w,_,hn,hu⟩ := ha.2.2.2.2 q.2 q.1 hr
+  have he := (hu _ _ h.reverse middleParameter middleParameter.property).1
+  rw [hn,hm]
+  change x (1-1/2)=y (1/2) at he
+  rw [show (1:ℝ)-1/2=1/2 by norm_num] at he
+  exact he.symm
+
+theorem SmoothEndpointFamily.phase_unique {Ω : Set (Space d)} {C : (Space d) → Cubic d} {σ r : ℝ} {p : (Space d)}
+    (F : SmoothEndpointFamily C σ p r) {W : Set ((Space d) × (Space d))} {A : (Space d) → (Space d) → (Space d)} (ha : IsCanonicalLocalMidpoint Ω C σ p r W A)
+    {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (hw : q ∈ W) {x v : ℝ → (Space d)} (h : IsShortGeodesic C σ p r q.1 q.2 x v) (t : UnitInterval) :
+    F.phase q t=(x t,v t) := by
+  obtain ⟨γ,u,_,_,hu⟩ := ha.2.2.2.2 q.1 q.2 hw
+  obtain ⟨h₁,h₂⟩ := hu _ _ (F.short hq) _ t.property
+  obtain ⟨h₃,h₄⟩ := hu _ _ h _ t.property
+  rw [← F.phase_eq hq t,h₁,h₂,h₃,h₄]
+
+theorem oriented_endpoint_chart {Ω : Set (Space d)} {C : (Space d) → Cubic d} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+    (hm : LocalMidpointInvariance Ω C) {p : (Space d)} (hp : p ∈ Ω) : Nonempty (OrientedEndpointChart C p) := by
+  obtain ⟨r,s,W,A,B,hA,hB,hlaw⟩ := hm p hp
+  obtain ⟨F⟩ := exists_smooth_endpoint_family hΩ hC hp 1 hA.1
+  obtain ⟨G⟩ := exists_smooth_endpoint_family hΩ hC hp (-1) hB.1
+  let D := (W ∩ F.domain) ∩ Prod.swap ⁻¹' (W ∩ G.domain)
+  have hD : IsOpen D := (hA.2.2.1.inter F.isOpen).inter ((hB.2.2.1.inter G.isOpen).preimage continuous_swap)
+  refine ⟨⟨r,s,hA.1,hB.1,F,G,D,hD,⟨⟨hA.2.2.2.1,F.center⟩,hB.2.2.2.1,G.center⟩,fun _ h ↦ h.1.2,fun _ h ↦ h.2.2,
+    fun _ h _ _ hg ↦ F.phase_unique hA h.1.2 h.1.1 hg,fun _ h _ _ hg ↦ G.phase_unique hB h.2.2 h.2.1 hg,?_⟩⟩
+  intro q hq
+  rw [F.midpoint_eq hA hq.1.2 hq.1.1,G.midpoint_eq hB hq.2.2 hq.2.1]
+  exact (congrArg (fun v ↦ A q.1 q.2+v) (hB.swap hq.1.1 hq.2.1)).trans (hlaw _ _ hq.1.1)
+
+namespace OrientedEndpointChart
+variable {C : Space d → Cubic d} {p : Space d} (D : OrientedEndpointChart C p)
+
+end OrientedEndpointChart
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+
+open Set Metric
+open scoped ContDiff InnerProductSpace
+
+namespace EuclideanMidpointRigidity
+
+section
+
+end
+
+variable {d : ℕ}
+
+theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
+    ⟪K c u v, w⟫_ℝ = ⟪v, K c u w⟫_ℝ := c.property.2 u v w
+
+@[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
+    K (r • c) u v = r • K c u v := rfl
+
+end EuclideanMidpointRigidity
+end
+end
+
+
+
+
 
 section
 
@@ -264,18 +5652,6 @@ end EuclideanMidpointRigidity
 end
 end
 
-section
-
-noncomputable section
-open Set
-open scoped ContDiff InnerProductSpace
-namespace EuclideanMidpointRigidity
-
-variable {d : ℕ}
-
-end EuclideanMidpointRigidity
-end
-end
 
 section
 
@@ -307,14 +5683,69 @@ end EuclideanMidpointRigidity
 end
 end
 
+
 section
 
+noncomputable section
+open Set Filter
+open scoped InnerProductSpace Topology
 namespace EuclideanMidpointRigidity
-open Set
 
-variable {d : ℕ} {Ω : Set (Space d)} {C : Space d → Cubic d}
+variable {d : ℕ}
+
+private theorem K_zero_left' (c : (Cubic d)) (h : (Space d)) : K c 0 h = 0 := by simp [K]
+private theorem K_zero_right' (c : (Cubic d)) (h : (Space d)) : K c h 0 = 0 := by simp [K]
+
+theorem hasDerivAt_obstruction {c : ℝ → (Cubic d)} {j : ℝ → (Space d) →L[ℝ] (Cubic d)}
+    {c' : (Cubic d)} {j' : (Space d) →L[ℝ] (Cubic d)} {t : ℝ}
+    (hc : HasDerivAt c c' t) (hj : HasDerivAt j j' t) (h : (Space d)) :
+    HasDerivAt (fun s ↦ obstruction (c s) (j s) h)
+      (obstruction (c t) j' h + obstruction c' (j t) h) t := by
+  have hh := hasDerivAt_const t h
+  have hjh : HasDerivAt (fun s ↦ j s h) (j' h) t := by simpa using hj.clm_apply hh
+  have hq : HasDerivAt (fun s ↦ K (c s) h h) (K c' h h) t := by
+    simpa only [K_zero_left', K_zero_right', add_zero] using hasDerivAt_K hc hh hh
+  have hu : HasDerivAt (fun s ↦ K (j s h) h h) (K (j' h) h h) t := by
+    simpa only [K_zero_left', K_zero_right', add_zero] using hasDerivAt_K hjh hh hh
+  have h₁ := (hasDerivAt_K hc hh hu).const_smul (2:ℝ)
+  have h₂ := (hasDerivAt_K (hj.clm_apply hq) hh hh).const_smul (5:ℝ)
+  have h₃ := (hasDerivAt_K hjh hh hq).const_smul (4:ℝ)
+  have hv := (h₁.add h₂).sub h₃
+  simp only [obstruction, ← Nat.cast_smul_eq_nsmul ℝ]
+  convert! hv using 1
+  simp only [K_zero_left', K_zero_right', K_add_coeff, add_zero]
+  push_cast
+  module
+
+set_option maxHeartbeats 2000000 in
+set_option maxRecDepth 16000 in
+set_option synthInstance.maxHeartbeats 180000 in
+
+theorem prolongation_of_quartic {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}
+    (hΩ : IsOpen Ω) (smooth : ContDiffOn ℝ 2 C Ω) (hm : QuarticOn Ω C)
+    {p : (Space d)} (hp : p ∈ Ω) (l h : (Space d)) :
+    obstruction (C p) ((fderiv ℝ (fderiv ℝ C) p) l) h +
+      obstruction ((fderiv ℝ C p) l) (fderiv ℝ C p) h = 0 := by
+  let line := fun s : ℝ ↦ p+s • l
+  have hline : HasDerivAt line l 0 := by
+    simpa [line] using ((hasDerivAt_id (0:ℝ)).smul_const l).const_add p
+  have h₀ : line 0 = p := by simp [line]
+  have hC := smooth.contDiffAt (hΩ.mem_nhds hp)
+  have hJ : ContDiffAt ℝ 1 (fderiv ℝ C) p := hC.fderiv_right (by norm_num)
+  have hc := (hC.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq
+    0 hline h₀.symm
+  have hj := (hJ.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq
+    0 hline h₀.symm
+  have hd := hasDerivAt_obstruction hc hj h
+  have hnear : ∀ᶠ s in 𝓝 (0:ℝ), line s ∈ Ω :=
+    hline.continuousAt (h₀ ▸ hΩ.mem_nhds hp)
+  have hz : HasDerivAt (fun s ↦ obstruction (C (line s)) (fderiv ℝ C (line s)) h) 0 0 :=
+    (hasDerivAt_const 0 (0:(Space d))).congr_of_eventuallyEq
+      (hnear.mono fun s hs ↦ hm hs h)
+  simpa only [Function.comp_apply, h₀] using hd.unique hz
 
 end EuclideanMidpointRigidity
+end
 end
 
 section
@@ -532,9 +5963,6 @@ theorem continuous_directionProfile :
   simp only [directionProfile_apply]
   exact ((h.clm_apply continuous_snd).clm_apply continuous_snd).inner continuous_snd
 
-theorem continuous_amplitude : Continuous (amplitude (d := d)) :=
-  (isCompact_closedBall (0:(Space d)) 1).continuous_sSup continuous_directionProfile
-
 theorem exists_maximizing_direction (c : (Cubic d)) :
     ∃ z ∈ closedBall (0:(Space d)) 1, amplitude c=directionProfile z c ∧
       ∀ w ∈ closedBall (0:(Space d)) 1, directionProfile w c ≤ directionProfile z c := by
@@ -592,57 +6020,13 @@ end EuclideanMidpointRigidity
 end
 end
 
-section
 
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
 
-variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
-  [NormedAddCommGroup G] [NormedSpace ℝ G] [CompleteSpace G]
 
-theorem smooth_implicit_patch {f : E × F → G} {O : Set (E × F)} (hO : IsOpen O)
-    (hf : ContDiffOn ℝ ∞ f O) (hinv : ∀ v ∈ O, (fderiv ℝ f v ∘L .inr ℝ E F).IsInvertible)
-    {u : E × F} (hu : u ∈ O) :
-    ∃ (V : Set E) (D : Set (E × F)) (s : E → F), IsOpen V ∧ IsOpen D ∧ u ∈ D ∧
-      ContDiffOn ℝ ∞ s V ∧ (∀ x ∈ V, f (x,s x)=f u) ∧
-      ∀ y ∈ D, y.1 ∈ V ∧ (f y=f u → s y.1=y.2) := by
-  have hc := hf.contDiffAt (hO.mem_nhds hu)
-  have h₁ : (∞ : ℕ∞ω)≠0 := by decide
-  let s := hc.implicitFunction h₁ (hinv u hu)
-  have hs : s u.1=u.2 := hc.implicitFunction_apply_self h₁ _
-  have hsc : ContDiffAt ℝ ∞ s u.1 := hc.contDiffAt_implicitFunction h₁ _
-  have hgraph : Tendsto (fun x ↦ (x,s x)) (𝓝 u.1) (𝓝 u) := by
-    simpa only [id_eq,hs,Prod.mk.eta] using (tendsto_id (x := 𝓝 u.1)).prodMk_nhds hsc.continuousAt
-  obtain ⟨D,hD,hDo,huD⟩ := mem_nhds_iff.mp (hc.eventually_apply_eq_iff_implicitFunction h₁ (hinv u hu))
-  have hnear : ∀ᶠ x in 𝓝 u.1, (x,s x) ∈ O ∩ D ∧ f (x,s x)=f u :=
-    (hgraph.eventually ((hO.inter hDo).mem_nhds ⟨hu,huD⟩)).and
-      (hc.eventually_apply_implicitFunction h₁ (hinv u hu))
-  obtain ⟨V,hV,hVo,huV⟩ := mem_nhds_iff.mp hnear
-  refine ⟨V,D ∩ Prod.fst ⁻¹' V,s,hVo,hDo.inter (hVo.preimage continuous_fst),⟨huD,huV⟩,?_,
-    fun x hx ↦ (hV hx).2,?_⟩
-  · intro x hx
-    let v := (x,s x)
-    have hvO : v ∈ O := (hV hx).1.1
-    have hvD : v ∈ D := (hV hx).1.2
-    have hcv := hf.contDiffAt (hO.mem_nhds hvO)
-    let g := hcv.implicitFunction h₁ (hinv v hvO)
-    have hgs : g x=s x := hcv.implicitFunction_apply_self h₁ _
-    have hgc : ContDiffAt ℝ ∞ g x := hcv.contDiffAt_implicitFunction h₁ _
-    have ht : Tendsto (fun y ↦ (y,g y)) (𝓝 x) (𝓝 v) := by
-      simpa only [id_eq,hgs,v] using (tendsto_id (x := 𝓝 x)).prodMk_nhds hgc.continuousAt
-    apply ContDiffAt.contDiffWithinAt
-    apply hgc.congr_of_eventuallyEq
-    filter_upwards [ht.eventually (hDo.mem_nhds hvD),
-      hcv.eventually_apply_implicitFunction h₁ (hinv v hvO)] with y hy he
-    exact (hD hy).mp (he.trans (hV hx).2)
-  · intro y hy
-    exact ⟨hy.2,(hD hy.1).mp⟩
 
-end EuclideanMidpointRigidity
 
-end
+
+
 
 section
 
@@ -650,444 +6034,46 @@ noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 namespace EuclideanMidpointRigidity
-variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
+variable {E F G : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem smooth_spatial_inverse {W : Set E} (hW : IsOpen W) {f : E → F} (hf : ContDiffOn ℝ ∞ f W)
-    {p : E} (hp : p ∈ W) (hinv : (fderiv ℝ f p).IsInvertible) :
-    ∃ (V : Set F) (r : F → E), IsOpen V ∧ f p ∈ V ∧ r (f p)=p ∧ ContDiffOn ℝ ∞ r V ∧
-      ∀ q ∈ V, r q ∈ W ∧ f (r q)=q ∧ (fderiv ℝ f (r q)).IsInvertible := by
-  let W' := W ∩ fderiv ℝ f ⁻¹' {T : E →L[ℝ] F | T.IsInvertible}
-  have hW' : IsOpen W' := (hf.continuousOn_fderiv_of_isOpen hW (by simp)).isOpen_inter_preimage hW
-    ContinuousLinearEquiv.isOpen
-  let O := (univ : Set F) ×ˢ W'
-  have hO : IsOpen O := isOpen_univ.prod hW'
-  let G := fun v : F × E ↦ f v.2-v.1
-  have hmaps : MapsTo (Prod.snd : F × E → E) O W := fun v hv ↦ hv.2.1
-  have hg : ContDiffOn ℝ ∞ G O :=
-    (hf.comp contDiffOn_snd hmaps).sub contDiffOn_fst
-  have hreg (v : F × E) (hv : v ∈ O) : (fderiv ℝ G v ∘L .inr ℝ F E).IsInvertible := by
-    have hcomp := ((hg.contDiffAt (hO.mem_nhds hv)).differentiableAt (by simp)).hasFDerivAt.comp
-      v.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) v.1 v.2)
-    have hd := ((hf.contDiffAt (hW.mem_nhds hv.2.1)).differentiableAt (by simp)).hasFDerivAt.sub_const v.1
-    have he : fderiv ℝ G v ∘L .inr ℝ F E=fderiv ℝ f v.2 := hcomp.unique hd
-    exact he ▸ hv.2.2
-  have hbase : (f p,p) ∈ O := ⟨trivial,hp,hinv⟩
-  obtain ⟨V,D,r,hV,_,hD,hr,hsol,hgraph⟩ := smooth_implicit_patch hO hg hreg hbase
-  obtain ⟨hpV,hrp⟩ := hgraph (f p,p) hD
-  have he : r (f p)=p := hrp rfl
-  let U := V ∩ r ⁻¹' W'
-  have hU : IsOpen U := hr.continuousOn.isOpen_inter_preimage hV hW'
-  refine ⟨U,r,hU,⟨hpV,by change r (f p) ∈ W'; rw [he]; exact hbase.2⟩,he,hr.mono inter_subset_left,?_⟩
-  intro q hq
-  refine ⟨hq.2.1,?_,hq.2.2⟩
-  have h := hsol q hq.1
-  change f (r q)-q=f p-f p at h
-  exact sub_eq_zero.mp (h.trans (sub_self _))
+namespace directions
 
+theorem smooth {W : Set E} {f : E → F} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (xs : List E) :
+    ContDiffOn ℝ ∞ (directions f xs) W := by
+  induction xs with
+  | nil => exact hf
+  | cons w ws ih => exact (ih.fderiv_of_isOpen hW (by simp)).clm_apply contDiffOn_const
+
+theorem add {W : Set E} {f g : E → F} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (hg : ContDiffOn ℝ ∞ g W)
+    (xs : List E) : EqOn (directions (fun x ↦ f x+g x) xs) (fun x ↦ directions f xs x+directions g xs x) W := by
+  induction xs with
+  | nil => exact fun _ _ ↦ rfl
+  | cons w ws ih =>
+    intro p hp
+    have hn := (show ∀ᶠ q in 𝓝 p, q ∈ W from hW.mem_nhds hp).mono fun _ h ↦ ih h
+    have df := (((smooth hW hf ws).contDiffAt (hW.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+    have dg := (((smooth hW hg ws).contDiffAt (hW.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt
+    exact DFunLike.congr_fun ((Filter.EventuallyEq.fderiv_eq (𝕜 := ℝ) hn).trans (df.fun_add dg).fderiv) w
+
+theorem zero (xs : List E) : directions (fun _ : E ↦ (0:F)) xs=fun _ ↦ 0 := by
+  induction xs with
+  | nil => rfl
+  | cons w ws ih => funext p; simp [directions,ih,directional]
+
+end directions
 end EuclideanMidpointRigidity
 
 end
 end
 
-section
 
-noncomputable section
-open Set Metric Filter
-open scoped Topology ContDiff
-namespace EuclideanMidpointRigidity
 
-variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
-  [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-theorem iteratedDeriv_spatial_line {Ω : Set U} {f : U → V} (hΩ : IsOpen Ω)
-    (hf : ContDiffOn ℝ ∞ f Ω) (p v : U) (t : ℝ) (ht : p+t • v ∈ Ω) (k : ℕ) :
-    iteratedDeriv k (fun s : ℝ ↦ f (p+s • v)) t =
-      iteratedFDeriv ℝ k f (p+t • v) (fun _ ↦ v) := by
-  let A := (fun y : U ↦ p+y) ⁻¹' Ω
-  let L := ContinuousLinearMap.toSpanSingleton ℝ v
-  have hA : IsOpen A := hΩ.preimage (continuous_const.add continuous_id)
-  have hB : IsOpen (L ⁻¹' A) := hA.preimage L.continuous
-  have hshift : ContDiffOn ℝ ∞ (fun y : U ↦ f (p+y)) A :=
-    hf.comp (contDiff_const.add contDiff_id).contDiffOn (fun _ hx ↦ hx)
-  have hcomp := L.iteratedFDerivWithin_comp_right hshift hA.uniqueDiffOn hB.uniqueDiffOn
-    (show L t ∈ A from ht) (i := k) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)
-  rw [iteratedFDerivWithin_of_isOpen k hB (show t ∈ L ⁻¹' A from ht),
-    iteratedFDerivWithin_of_isOpen k hA (show L t ∈ A from ht),
-    iteratedFDeriv_comp_add_left] at hcomp
-  rw [iteratedDeriv_eq_iteratedFDeriv]
-  change (iteratedFDeriv ℝ k ((fun y : U ↦ f (p+y)) ∘ L) t) (fun _ ↦ (1:ℝ)) = _
-  rw [hcomp]
-  simp [L]
 
-def spatialTaylor (f : U → V) (n : ℕ) (p v : U) : V :=
-  ∑ k ∈ Finset.range (n+1), ((k.factorial:ℝ)⁻¹) •
-    iteratedFDeriv ℝ k f p (fun _ ↦ v)
 
-theorem exists_spatialTaylor_bound {Ω : Set U} {f : U → V} (hΩ : IsOpen Ω)
-    (hf : ContDiffOn ℝ ∞ f Ω) {p : U} (hp : p ∈ Ω) (n : ℕ) :
-    ∃ ρ M : ℝ, 0 < ρ ∧ 0 ≤ M ∧ ∀ v : U, ‖v‖ < ρ →
-      ‖f (p+v) - spatialTaylor f n p v‖ ≤ M*‖v‖^(n+1) := by
-  let M := ‖iteratedFDeriv ℝ (n+1) f p‖+1
-  have hM : 0 ≤ M := by dsimp [M]; positivity
-  have horder : (n : WithTop ℕ∞) + 1 ≤ ∞ := by
-    simpa only [Nat.cast_add, Nat.cast_one] using
-      (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n+1))
-  have hcont := (hf.contDiffAt (hΩ.mem_nhds hp)).continuousAt_iteratedFDeriv
-    (k := n+1) (by simpa only [Nat.cast_add, Nat.cast_one] using horder)
-  have hb : ∀ᶠ x in 𝓝 p, ‖iteratedFDeriv ℝ (n+1) f x‖ < M :=
-    hcont.norm (Iio_mem_nhds (show ‖iteratedFDeriv ℝ (n+1) f p‖ < M by dsimp [M]; linarith))
-  obtain ⟨ρ,hρ,hball⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem (hΩ.mem_nhds hp) hb)
-  refine ⟨ρ,M/(n.factorial:ℝ),hρ,by positivity,?_⟩
-  intro v hv
-  let line := fun t : ℝ ↦ p+t • v
-  let F := f ∘ line
-  have hseg {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : line t ∈ ball p ρ := by
-    rw [Metric.mem_ball, dist_eq_norm]
-    simp only [line, add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_nonneg ht.1]
-    exact (mul_le_of_le_one_left (norm_nonneg v) ht.2).trans_lt hv
-  have hF {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) : ContDiffAt ℝ ∞ F t :=
-    (hf.contDiffAt (hΩ.mem_nhds (hball (hseg ht)).1)).comp t
-      (contDiffAt_const.add (contDiffAt_id.smul contDiffAt_const))
-  have heval (k : ℕ) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
-      iteratedDerivWithin k F (Icc (0:ℝ) 1) t =
-        iteratedFDeriv ℝ k f (line t) (fun _ ↦ v) := by
-    rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one)
-      ((hF ht).of_le (m := (k : ℕ)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)) ht]
-    exact iteratedDeriv_spatial_line hΩ hf p v t (hball (hseg ht)).1 k
-  have hder (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
-      ‖iteratedDerivWithin (n+1) F (Icc (0:ℝ) 1) t‖ ≤ M*‖v‖^(n+1) := by
-    rw [heval _ ht]
-    have h := (iteratedFDeriv ℝ (n+1) f (line t)).le_opNorm (fun _ ↦ v)
-    simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h
-    exact h.trans (mul_le_mul_of_nonneg_right (hball (hseg ht)).2.le (by positivity))
-  have hT := taylor_mean_remainder_bound (n := n) (show (0:ℝ) ≤ 1 from zero_le_one)
-    (fun t (ht : t ∈ Icc (0:ℝ) 1) ↦ ((hF ht).of_le horder).contDiffWithinAt)
-    (show (1:ℝ) ∈ Icc 0 1 by simp) hder
-  rw [taylor_within_apply] at hT
-  simp only [sub_zero, one_pow, mul_one, heval _ (show (0:ℝ) ∈ Icc 0 1 by simp),
-    F, Function.comp_apply, line, zero_smul, one_smul, add_zero] at hT
-  unfold spatialTaylor
-  convert hT using 1
-  ring
 
-end EuclideanMidpointRigidity
-end
-end
 
-section
-
-noncomputable section
-namespace EuclideanMidpointRigidity
-
-variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
-  [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-theorem symmetricPart_apply {n : ℕ} (B : SpatialForm U V n) (v : Fin n → U) :
-    symmetricPart B v = (Fintype.card (Equiv.Perm (Fin n)):ℝ)⁻¹ •
-      ∑ σ : Equiv.Perm (Fin n), B (v ∘ σ) := by
-  classical
-  simp [symmetricPart, ContinuousMultilinearMap.domDomCongr_apply, Function.comp_def]
-
-end EuclideanMidpointRigidity
-end
-end
-
-section
-
-namespace EuclideanMidpointRigidity.Jet
-
-section Evaluation
-variable {V : Type*} [AddCommGroup V] [Module ℝ V]
-
-end Evaluation
-end EuclideanMidpointRigidity.Jet
-end
-
-section
-
-namespace EuclideanMidpointRigidity.Jet
-
-end EuclideanMidpointRigidity.Jet
-end
-
-section
-
-noncomputable section
-namespace EuclideanMidpointRigidity.Jet
-
-variable {d : ℕ}
-end EuclideanMidpointRigidity.Jet
-end
-end
-
-section
-
-noncomputable section
-open Set
-namespace EuclideanMidpointRigidity.Endpoint
-
-def chordDensity (h t : ℝ) := Real.exp (-h)+t*(Real.exp h-Real.exp (-h))
-def chordParameter (h t : ℝ) := Real.log (chordDensity h t)
-def chordSpeed (h t : ℝ) := (Real.exp h-Real.exp (-h))/chordDensity h t
-
-theorem chordDensity_bounds {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (0:ℝ) 1) :
-    Real.exp (-h)≤ chordDensity h t ∧ chordDensity h t≤ Real.exp h := by
-  have he : Real.exp (-h)≤ Real.exp h := Real.exp_le_exp.mpr (by linarith)
-  dsimp only [chordDensity]
-  constructor
-  · linarith only [mul_nonneg ht.1 (sub_nonneg.mpr he)]
-  · nlinarith only [mul_nonneg (sub_nonneg.mpr ht.2) (sub_nonneg.mpr he)]
-
-theorem chordParameter_bounds {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (0:ℝ) 1) :
-    -h≤ chordParameter h t ∧ chordParameter h t≤ h := by
-  obtain ⟨hl,hu⟩ := chordDensity_bounds hh ht
-  have hp := (Real.exp_pos (-h)).trans_le hl
-  exact ⟨by simpa only [Real.log_exp,chordParameter] using Real.log_le_log (Real.exp_pos _) hl,
-    by simpa only [Real.log_exp,chordParameter] using Real.log_le_log hp hu⟩
-
-@[simp] theorem chordParameter_zero (h : ℝ) : chordParameter h 0= -h := by simp [chordParameter,chordDensity]
-@[simp] theorem chordParameter_one (h : ℝ) : chordParameter h 1=h := by simp [chordParameter,chordDensity]
-theorem chordParameter_half (h : ℝ) : chordParameter h (1/2)=Real.log (Real.cosh h) := by
-  unfold chordParameter chordDensity; rw [Real.cosh_eq]; congr 1; ring
-
-theorem hasDerivAt_chordDensity (h t : ℝ) : HasDerivAt (chordDensity h) (Real.exp h-Real.exp (-h)) t := by
-  change HasDerivAt (fun t : ℝ ↦ Real.exp (-h)+t*(Real.exp h-Real.exp (-h))) _ t
-  simpa only [id_eq,one_mul] using ((hasDerivAt_id t).mul_const (Real.exp h-Real.exp (-h))).const_add (Real.exp (-h))
-
-theorem hasDerivAt_chordParameter {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (0:ℝ) 1) :
-    HasDerivAt (chordParameter h) (chordSpeed h t) t := by
-  have hp := (Real.exp_pos (-h)).trans_le (chordDensity_bounds hh ht).1
-  exact (hasDerivAt_chordDensity h t).log hp.ne'
-
-theorem hasDerivAt_chordSpeed {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (0:ℝ) 1) :
-    HasDerivAt (chordSpeed h) (-(chordSpeed h t)^2) t := by
-  have hp := (Real.exp_pos (-h)).trans_le (chordDensity_bounds hh ht).1
-  have hd := (hasDerivAt_const t (Real.exp h-Real.exp (-h))).fun_div (hasDerivAt_chordDensity h t) hp.ne'
-  change HasDerivAt (fun s ↦ (Real.exp h-Real.exp (-h))/chordDensity h s) _ t
-  convert hd using 1 <;> first | rfl | (simp only [chordSpeed,zero_mul,zero_sub,div_pow]; ring)
-
-theorem chordSpeed_bounds {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (0:ℝ) 1) :
-    0≤ chordSpeed h t ∧ chordSpeed h t≤ Real.exp (2*h)-1 := by
-  obtain ⟨hl,_⟩ := chordDensity_bounds hh ht
-  have he := Real.exp_le_exp.mpr (show -h≤ h by linarith)
-  have hp := (Real.exp_pos (-h)).trans_le hl
-  refine ⟨div_nonneg (sub_nonneg.mpr he) hp.le,?_⟩
-  change _/chordDensity h t≤_
-  calc
-    _ ≤ (Real.exp h-Real.exp (-h))/Real.exp (-h) :=
-      div_le_div_of_nonneg_left (sub_nonneg.mpr he) (Real.exp_pos _) hl
-    _ = Real.exp (2*h)-1 := by
-      rw [show 2*h=h-(-h) by ring,Real.exp_sub]
-      field_simp
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped Topology ContDiff
-namespace EuclideanMidpointRigidity
-
-variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-def pathApply : C(I,E →L[ℝ] F) →L[ℝ] C(I,E) →L[ℝ] C(I,F) := by
-  let ev := fun (a : C(I,E →L[ℝ] F)) (h : C(I,E)) ↦
-    (⟨fun i ↦ a i (h i),a.continuous.clm_apply h.continuous⟩ : C(I,F))
-  let B := LinearMap.mk₂ ℝ ev (by intros; ext; rfl) (by intros; ext; rfl)
-    (by intro a h k; ext i; exact (a i).map_add _ _) (by intro r a h; ext i; exact (a i).map_smul r _)
-  refine LinearMap.mkContinuous₂ (E := C(I,E →L[ℝ] F)) (F := C(I,E)) (G := C(I,F))
-    (σ₁₃ := RingHom.id ℝ) (σ₂₃ := RingHom.id ℝ) B 1 ?_
-  intro a h
-  apply (ContinuousMap.norm_le _ (by positivity)).mpr
-  intro i
-  change ‖a i (h i)‖ ≤ _
-  rw [one_mul]
-  exact ((a i).le_opNorm (h i)).trans (mul_le_mul (a.norm_coe_le_norm i) (h.norm_coe_le_norm i)
-    (norm_nonneg (h i)) (norm_nonneg a))
-
-theorem postcomp_hasFDerivAt {f : E → F} (hf : ContDiff ℝ 1 f) (g : C(I,E)) :
-    HasFDerivAt (ContinuousMap.comp (⟨f,hf.continuous⟩ : C(E,F)))
-      (pathApply ((⟨fderiv ℝ f,hf.continuous_fderiv (by decide)⟩ : C(E,E →L[ℝ] F)).comp g)) g := by
-  let D : C(E,E →L[ℝ] F) := ⟨fderiv ℝ f,hf.continuous_fderiv (by decide)⟩
-  let A : C(I,E) → C(I,E →L[ℝ] F) := ContinuousMap.comp D
-  have ha : Continuous A := ContinuousMap.continuous_postcomp D
-  rw [hasFDerivAt_iff_isLittleO_nhds_zero,Asymptotics.isLittleO_iff]
-  intro ε hε
-  obtain ⟨δ,hδ,hnear⟩ := (Metric.continuousAt_iff (f := A) (a := g)).mp ha.continuousAt ε hε
-  filter_upwards [Metric.ball_mem_nhds (0 : C(I,E)) hδ] with h hh
-  have hh' : ‖h‖<δ := by simpa [Metric.mem_ball,dist_zero_right] using hh
-  apply (ContinuousMap.norm_le _ (mul_nonneg hε.le (norm_nonneg h))).mpr
-  intro i
-  let q := fun s : ℝ ↦ g i+s • h i
-  let R := fun s : ℝ ↦ f (q s)-s • (fderiv ℝ f (g i) (h i))
-  let R' := fun s : ℝ ↦ (fderiv ℝ f (q s)-fderiv ℝ f (g i)) (h i)
-  have hd (s : ℝ) : HasDerivAt R (R' s) s := by
-    have hq : HasDerivAt q (h i) s := by simpa [q] using ((hasDerivAt_id s).smul_const (h i)).const_add (g i)
-    have h₁ := ((hf.differentiable (by decide) (q s)).hasFDerivAt.comp_hasDerivAt s hq)
-    have h₂ := (hasDerivAt_id s).smul_const (fderiv ℝ f (g i) (h i))
-    simpa [R,R',Function.comp_def] using h₁.fun_sub h₂
-  have hb (s : ℝ) (hs : s ∈ Ico (0:ℝ) 1) : ‖R' s‖≤ε*‖h‖ := by
-    have hgs : dist (g+s • h) g<δ := by
-      rw [dist_eq_norm,add_sub_cancel_left,norm_smul,Real.norm_eq_abs,abs_of_nonneg hs.1]
-      exact (mul_le_of_le_one_left (norm_nonneg h) hs.2.le).trans_lt hh'
-    have hclose := hnear hgs
-    have hpoint := (ContinuousMap.dist_apply_le_dist (f := A (g+s • h)) (g := A g) i).trans hclose.le
-    change dist (fderiv ℝ f (q s)) (fderiv ℝ f (g i)) ≤ ε at hpoint
-    have hnorm : ‖fderiv ℝ f (q s)-fderiv ℝ f (g i)‖≤ε := by
-      rwa [dist_eq_norm (fderiv ℝ f (q s)) (fderiv ℝ f (g i))] at hpoint
-    exact ((fderiv ℝ f (q s)-fderiv ℝ f (g i)).le_opNorm _).trans
-      (mul_le_mul hnorm (h.norm_coe_le_norm i) (norm_nonneg _) hε.le)
-  have he := norm_image_sub_le_of_norm_deriv_le_segment_01' (fun s _ ↦ (hd s).hasDerivWithinAt) hb
-  change ‖f (g i+h i)-f (g i)-fderiv ℝ f (g i) (h i)‖≤ε*‖h‖
-  simpa [R,q,sub_sub_sub_comm,sub_right_comm] using he
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open scoped Topology ContDiff
-namespace EuclideanMidpointRigidity
-
-variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem postcomp_contDiff_nat (n : ℕ) (f : C(E,F)) (hf : ContDiff ℝ n (f : E → F)) :
-    ContDiff ℝ n (f.comp : C(I,E) → C(I,F)) := by
-  induction n generalizing F with
-  | zero => exact contDiff_zero.mpr (ContinuousMap.continuous_postcomp f)
-  | succ n ih =>
-    have hs : ContDiff ℝ ((n:ℕ∞ω)+1) (f : E → F) := hf
-    obtain ⟨hfd,_,hDs⟩ := contDiff_succ_iff_fderiv.mp hs
-    have h₁ : ContDiff ℝ 1 (f : E → F) := hf.of_le (by exact_mod_cast Nat.succ_le_succ (Nat.zero_le n))
-    let D : C(E,E →L[ℝ] F) := ⟨fderiv ℝ f,hDs.continuous⟩
-    let A := fun g : C(I,E) ↦ pathApply (D.comp g)
-    have he (g : C(I,E)) : HasFDerivAt f.comp (A g) g := postcomp_hasFDerivAt h₁ g
-    have heq : fderiv ℝ (f.comp : C(I,E) → C(I,F))=A := funext (fun g ↦ (he g).fderiv)
-    change ContDiff ℝ ((n:ℕ∞ω)+1) (f.comp : C(I,E) → C(I,F))
-    apply (contDiff_succ_iff_fderiv (𝕜 := ℝ) (n := (n:ℕ∞ω)) (f := (f.comp : C(I,E) → C(I,F)))).mpr
-    refine ⟨fun g ↦ (he g).differentiableAt,by simp,?_⟩
-    rw [heq]
-    exact (pathApply (I := I) (E := E) (F := F)).contDiff.comp (ih D hDs)
-
-theorem postcomp_contDiff (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) :
-    ContDiff ℝ ∞ (f.comp : C(I,E) → C(I,F)) :=
-  contDiff_infty.mpr fun n ↦ postcomp_contDiff_nat n f (contDiff_infty.mp hf n)
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
-  [NormedAddCommGroup E] [NormedSpace ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-variable [CompleteSpace E]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-
-variable {E F : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-  [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-theorem local_smooth_representative {W : Set E} (hW : IsOpen W) {f : E → F} (hf : ContDiffOn ℝ ∞ f W)
-    {p : E} (hp : p ∈ W) : ∃ g : E → F, ContDiff ℝ ∞ g ∧ g =ᶠ[𝓝 p] f := by
-  obtain ⟨b,hb,_,hs,_,hb₀⟩ := exists_contDiff_tsupport_subset (n := (⊤:ℕ∞)) (hW.mem_nhds hp)
-  let k := fun x ↦ Real.smoothTransition (2*b x)
-  have hk : ContDiff ℝ ∞ k := Real.smoothTransition.contDiff.comp (contDiff_const.mul hs)
-  refine ⟨fun x ↦ k x • f x,?_,?_⟩
-  · apply contDiff_iff_contDiffAt.mpr
-    intro x
-    by_cases hx : x ∈ W
-    · exact hk.contDiffAt.smul (hf.contDiffAt (hW.mem_nhds hx))
-    · have hnb : x ∉ tsupport b := fun h ↦ hx (hb h)
-      apply (contDiffAt_const (c := (0:F))).congr_of_eventuallyEq
-      filter_upwards [notMem_tsupport_iff_eventuallyEq.mp hnb] with y hy
-      simp [k,show b y=0 from hy,Real.smoothTransition.zero]
-  · have htwo : Continuous (fun x ↦ (2:ℝ)*b x) := continuous_const.mul hs.continuous
-    have hnear : ∀ᶠ x in 𝓝 p, 1<2*b x :=
-      htwo.continuousAt (Ioi_mem_nhds (show 1<2*b p by rw [hb₀]; norm_num))
-    filter_upwards [hnear] with x hx
-    simp [k,Real.smoothTransition.one_of_one_le hx.le]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Metric Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {d : ℕ}
-
-def affinePhaseMap : ((Space d) × (Space d)) →L[ℝ] (PhaseCurve d) := by
-  let L : ((Space d) × (Space d)) →ₗ[ℝ] (PhaseCurve d) := {
-    toFun := fun q ↦ affinePhase q.1 q.2
-    map_add' := by
-      intro a b
-      ext t : 1
-      apply Prod.ext <;> simp [affinePhase] <;> module
-    map_smul' := by
-      intro r a
-      ext t : 1
-      apply Prod.ext <;> simp [affinePhase,smul_sub,smul_add,smul_comm r] }
-  exact LinearMap.toContinuousLinearMap L
-
-@[simp] theorem affinePhaseMap_apply (q : ((Space d) × (Space d))) : affinePhaseMap q=affinePhase q.1 q.2 := rfl
-
-@[simp] theorem affinePhase_diagonal (p : (Space d)) : affinePhase p p=ContinuousMap.const UnitInterval (p,(0:(Space d))) := by
-  ext t : 1; simp [affinePhase]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {d : ℕ}
-
-namespace SmoothEndpointFamily
-variable {C : Space d → Cubic d} {σ r : ℝ} {p : Space d} (F : SmoothEndpointFamily C σ p r)
-
-end SmoothEndpointFamily
-
-end EuclideanMidpointRigidity
-
-end
-end
 
 section
 
@@ -1107,95 +6093,8 @@ end EuclideanMidpointRigidity
 end
 end
 
-section
 
-noncomputable section
-open Set Filter
-open scoped Topology
-namespace EuclideanMidpointRigidity
 
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-def horner : List V → ℝ → V
-  | [], _ => 0
-  | a :: p, t => a+t • horner p t
-
-theorem continuous_horner (p : List V) : Continuous (horner p) := by
-  induction p with
-  | nil => exact continuous_const
-  | cons a p ih => exact continuous_const.add (continuous_id.smul ih)
-
-theorem horner_coefficients_zero (p : List V) {δ M : ℝ} (hδ : 0 < δ)
-    (hb : ∀ t : ℝ, 0< t → t<δ → ‖horner p t‖ ≤ M*t^p.length) :
-    ∀ a ∈ p, a=0 := by
-  induction p with
-  | nil => simp
-  | cons a p ih =>
-    have hpos : ∀ᶠ t : ℝ in 𝓝[>] 0, 0< t := self_mem_nhdsWithin
-    have hsmall : ∀ᶠ t : ℝ in 𝓝[>] 0, t<δ :=
-      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hδ)
-    have hnorm : Tendsto (fun x : ℝ ↦ ‖horner (a::p) x‖) (𝓝[>] 0) (𝓝 ‖horner (a::p) 0‖) :=
-      (continuous_horner (a::p)).norm.continuousAt.continuousWithinAt
-    have hlim : Tendsto (fun t : ℝ ↦ M*t^(a::p).length) (𝓝[>] 0) (𝓝 (M*(0:ℝ)^(a::p).length)) :=
-      (continuous_const.mul (continuous_id.pow _)).continuousAt.continuousWithinAt
-    have hle := le_of_tendsto_of_tendsto hnorm hlim
-      ((hpos.and hsmall).mono fun t ht ↦ hb t ht.1 ht.2)
-    have ha : a=0 := by simpa [horner] using hle
-    have htail (t : ℝ) (ht : 0< t) (htδ : t<δ) : ‖horner p t‖ ≤ M*t^p.length := by
-      have h := hb t ht htδ
-      simp only [horner, ha, zero_add, norm_smul, Real.norm_eq_abs, abs_of_pos ht,
-        List.length_cons, pow_succ] at h
-      apply le_of_mul_le_mul_right (a := t) _ ht
-      linarith only [h]
-    intro b hb'
-    rcases List.mem_cons.mp hb' with rfl | hm
-    · exact ha
-    · exact ih htail b hm
-
-end EuclideanMidpointRigidity
-end
-end
-
-section
-
-open Set
-open scoped ContDiff
-namespace EuclideanMidpointRigidity
-open Jet
-
-variable {d : ℕ}
-
-end EuclideanMidpointRigidity
-
-end
-
-section
-
-noncomputable section
-open scoped ContDiff
-namespace EuclideanMidpointRigidity
-
-variable {d : ℕ}
-
-def firstProduct (C : (Space d) → (Cubic d)) (x l u v : (Space d)) : (Space d) := K (fderiv ℝ C x l) u v
-
-def secondProduct (C : (Space d) → (Cubic d)) (x l m u v : (Space d)) : (Space d) :=
-  K (fderiv ℝ (fderiv ℝ C) x l m) u v
-
-theorem hasDerivAt_firstProduct (C : (Space d) → (Cubic d)) {t : ℝ} {x l u v : ℝ → (Space d)}
-    {x' l' u' v' : (Space d)} (hc : ContDiffAt ℝ ∞ C (x t)) (hx : HasDerivAt x x' t)
-    (hl : HasDerivAt l l' t) (hu : HasDerivAt u u' t) (hv : HasDerivAt v v' t) :
-    HasDerivAt (fun s ↦ firstProduct C (x s) (l s) (u s) (v s))
-      (secondProduct C (x t) x' (l t) (u t) (v t) + firstProduct C (x t) l' (u t) (v t) +
-       firstProduct C (x t) (l t) u' (v t) + firstProduct C (x t) (l t) (u t) v') t := by
-  have hJ : ContDiffAt ℝ 1 (fderiv ℝ C) (x t) := hc.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
-  have hj := (hJ.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hx
-  simpa only [firstProduct,secondProduct,Function.comp_apply,K_add_coeff] using
-    hasDerivAt_K (hj.clm_apply hl) hu hv
-
-end EuclideanMidpointRigidity
-end
-end
 
 section
 
@@ -1599,6 +6498,15 @@ theorem jetEntry_swap₁ (J : (Space d) →L[ℝ] (Cubic d)) (l i j k : (Space d
 theorem jetEntry_swap₂ (J : (Space d) →L[ℝ] (Cubic d)) (l i j k : (Space d)) : jetEntry J l i j k=jetEntry J l i k j :=
   cubicEntry_swap₂ _ _ _ _
 
+def row31 {V : Type*} (F : V → V → V → V → ℝ) (a b : V) :=
+  F a a a b+F a a b a+F a b a a+F b a a a
+
+theorem row31_zero {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} (hE : ∀ z, obstruction c J z=0) (o a b : (Space d)) :
+    row31 (term c J o) a b=0 := by
+  have h := row211_zero hE o a a b
+  dsimp only [row211,row31] at h ⊢
+  linear_combination h/3
+
 end EuclideanMidpointRigidity.Quartic
 end
 end
@@ -1611,24 +6519,13 @@ open scoped Topology ContDiff InnerProductSpace
 namespace EuclideanMidpointRigidity.LiftedSection
 variable {d : ℕ} (S : LiftedSection d)
 
-theorem gradient_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hmax : ∀ᶠ q in 𝓝 p, S.Maximizes q) : gradient S.a p=0 := by
-  obtain ⟨r, hr, sub⟩ := Metric.mem_nhds_iff.mp (S.isOpen.mem_nhds hp)
-  obtain ⟨a, hc⟩ := ScalarJetAmplitude.constant d (Metric.ball p r) S.field
-    Metric.isOpen_ball (convex_ball _ _).isPreconnected (S.smooth.mono sub) (S.equations.mono sub)
+theorem gradient_zero {p : (Space d)} (hp : p ∈ S.domain) (hmax : ∀ᶠ q in 𝓝 p, S.Maximizes q) : gradient S.a p=0 := by
+  obtain ⟨a, hc⟩ := S.fixedHeight
   have agree : S.a =ᶠ[𝓝 p] fun _ ↦ a := by
-    filter_upwards [Metric.ball_mem_nhds p hr, hmax] with q hq hqmax
-    have h := amplitude_eq_of_unit_max (S.unit q (sub hq)) (S.positive q (sub hq)).le hqmax rfl
+    filter_upwards [S.isOpen.mem_nhds hp, hmax] with q hq hqmax
+    have h := amplitude_eq_of_unit_max (S.unit q hq) (S.positive q hq).le hqmax rfl
     exact h.symm.trans (hc q hq)
   exact agree.gradient_eq.trans (gradient_fun_const p a)
-
-theorem amplitude_constant [ScalarJetAmplitude] (hconn : IsPreconnected S.domain) (hmax : ∀ p ∈ S.domain, S.Maximizes p) :
-    ∃ a : ℝ, ∀ p ∈ S.domain, S.a p=a := by
-  apply S.isOpen.exists_is_const_of_fderiv_eq_zero hconn ((contDiffOn_sectionValue S.smooth S.smoothAxis).differentiableOn (by simp))
-  intro p hp
-  have hm := (show ∀ᶠ q in 𝓝 p, q ∈ S.domain from S.isOpen.mem_nhds hp).mono hmax
-  have h := S.gradient_zero hp hm
-  change fderiv ℝ S.a p=0
-  rw [← toDual_gradient (f := S.a),h,map_zero]
 
 end EuclideanMidpointRigidity.LiftedSection
 
@@ -1659,16 +6556,16 @@ theorem differentiableAlongLine {F : Type*} [NormedAddCommGroup F] [NormedSpace 
 namespace LiftedSection
 variable (S : LiftedSection d)
 
-theorem stationary_value [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem stationary_value {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     fderiv ℝ S.a p=0 := by
   rw [← toDual_gradient (f := S.a), S.gradient_zero hp ((show ∀ᶠ q in 𝓝 p, q ∈ S.domain from S.isOpen.mem_nhds hp).mono hm), map_zero]
 
-theorem stationary_axial_component [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
+theorem stationary_axial_component {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
     ⟪K (fderiv ℝ S.field p l) (S.axis p) (S.axis p),S.axis p⟫_ℝ =0 := by
   rw [← sectionValue_gradient S.isOpen S.smooth S.smoothAxis S.unit hp (S.critical _ hp),inner_gradient_left]
   exact congrArg (fun f : (Space d) →L[ℝ] ℝ ↦ f l) (S.stationary_value hp hm)
 
-theorem stationary_axial_source [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem stationary_axial_source {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     K (fderiv ℝ S.field p (S.axis p)) (S.axis p) (S.axis p)=0 := by
   let U := K (fderiv ℝ S.field p (S.axis p)) (S.axis p) (S.axis p)
   have h := critical_axis_source (S.positive p hp).ne' (S.critical _ hp) (S.equations.quartic hp)
@@ -1676,7 +6573,7 @@ theorem stationary_axial_source [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈
   rw [S.stationary_axial_component hp hm U] at h
   exact inner_self_eq_zero.mp (show ⟪U,U⟫_ℝ =0 by linarith)
 
-theorem straight_axis [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem straight_axis {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     fderiv ℝ S.axis p (S.axis p)=0 := by
   rw [S.lift p hp,liftStep,S.stationary_axial_source hp hm,smul_zero]
 
@@ -1696,7 +6593,7 @@ theorem axis_derivative_transverse {p : (Space d)} (hp : p ∈ S.domain) (l : (S
   rw [real_inner_comm]
   linarith only [h]
 
-theorem axis_riccati [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
+theorem axis_riccati {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
     fderiv ℝ (fderiv ℝ S.axis) p (S.axis p) l = -fderiv ℝ S.axis p (fderiv ℝ S.axis p l) := by
   let line := displacementLine p l
   have h₀ : line 0=p := displacementLine_zero p l
@@ -1879,15 +6776,15 @@ theorem normalizedJet_obstruction {p : (Space d)} (hp : p ∈ S.domain) (w : (Sp
   simp only [obstruction,normalizedJet,smul_apply,K_smul_coeff,K_smul_right]
   module
 
-theorem normalizedJet_axial [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem normalizedJet_axial {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     K (S.normalizedJet p (S.axis p)) (S.axis p) (S.axis p)=0 := by
   simp only [normalizedJet,smul_apply,K_smul_coeff,S.stationary_axial_source hp hm,smul_zero]
 
-theorem normalizedJet_axial_inner [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
+theorem normalizedJet_axial_inner {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
     ⟪K (S.normalizedJet p l) (S.axis p) (S.axis p),S.axis p⟫_ℝ =0 := by
   simp only [normalizedJet,smul_apply,K_smul_coeff,real_inner_smul_left,S.stationary_axial_component hp hm,mul_zero]
 
-theorem normalized_critical_derivative [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
+theorem normalized_critical_derivative {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
     K (S.normalizedJet p l) (S.axis p) (S.axis p) =
       fderiv ℝ S.axis p l - (2:ℝ) • S.axisSlice p (fderiv ℝ S.axis p l) := by
   have ha : S.a p≠0 := (S.positive _ hp).ne'
@@ -1898,7 +6795,7 @@ theorem normalized_critical_derivative [ScalarJetAmplitude] {p : (Space d)} (hp 
   simp only [normalizedJet,smul_apply,K_smul_coeff,cubic,← h,smul_sub,smul_smul,inv_mul_cancel₀ ha,one_smul]
   rw [mul_comm (S.a p)⁻¹]
 
-theorem normalized_entry_gap [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
+theorem normalized_entry_gap {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
     (l x : (Space d)) {b : ℝ} (hx : S.axisSlice p x=b • x) :
     ⟪K (S.normalizedJet p l) (S.axis p) (S.axis p),x⟫_ℝ =(1-2*b)*⟪x,fderiv ℝ S.axis p l⟫_ℝ := by
   rw [S.normalized_critical_derivative hp hm,inner_sub_left,real_inner_smul_left]
@@ -1907,7 +6804,7 @@ theorem normalized_entry_gap [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.
   rw [K_selfAdjoint,hx,real_inner_smul_right,real_inner_comm x]
   ring
 
-theorem ruling_low_pair [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
+theorem ruling_low_pair {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
     (x y : (Space d)) {b c : ℝ} (hx : S.axisSlice p x=b • x) (hy : S.axisSlice p y=c • y) :
     LowPair b c ((1-2*b)*⟪x,fderiv ℝ S.axis p y⟫_ℝ) ((1-2*c)*⟪y,fderiv ℝ S.axis p x⟫_ℝ)
       ⟪x,S.sliceRate p y⟫_ℝ := by
@@ -2141,11 +7038,11 @@ theorem symm_rate (i j : ι) : F.rate i j=F.rate j i := by
   change ⟪F.basis i,K _ _ (F.basis j)⟫_ℝ =⟪F.basis j,K _ _ (F.basis i)⟫_ℝ
   rw [← K_selfAdjoint,real_inner_comm]
 
-theorem pair_equations [ScalarJetAmplitude] (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i j : ι) :
+theorem pair_equations (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i j : ι) :
     LowPair (F.value i) (F.value j) ((1-2*F.value i)*F.slope i j) ((1-2*F.value j)*F.slope j i) (F.rate i j) :=
   S.ruling_low_pair hp hm _ _ (F.eigen i) (F.eigen j)
 
-theorem axial_entries [ScalarJetAmplitude] (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i : ι) :
+theorem axial_entries (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i : ι) :
     F.slope F.axial i=0 ∧ F.slope i F.axial=0 ∧ F.rate i F.axial=0 := by
   constructor
   · change ⟪F.basis F.axial,fderiv ℝ S.axis p (F.basis i)⟫_ℝ =0
@@ -2156,13 +7053,13 @@ theorem axial_entries [ScalarJetAmplitude] (hp : p ∈ S.domain) (hm : ∀ q ∈
   · change ⟪F.basis i,K (S.normalizedJet p (S.axis p)) (S.axis p) (F.basis F.axial)⟫_ℝ =0
     rw [F.axis_eq,S.normalizedJet_axial hp hm,inner_zero_right]
 
-theorem weighted_diagonal_zero [ScalarJetAmplitude] (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i : ι) :
+theorem weighted_diagonal_zero (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i : ι) :
     traceWeight (F.value i)*F.slope i i=0 := by
   by_cases hi : i=F.axial
   · subst i; rw [(F.axial_entries hp hm F.axial).1,mul_zero]
   · exact (F.pair_equations hp hm i i).trace_diagonal (F.bounds i hi).1 (F.bounds i hi).2
 
-theorem pair_sign [ScalarJetAmplitude] (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i j : ι) :
+theorem pair_sign (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (i j : ι) :
     let t := tracePair (F.value i) (F.value j) (F.slope i j) (F.slope j i) (F.rate i j)
     0≤ t ∧ (t=0 → (1-2*F.value i)*F.slope i j=0 ∧ (1-2*F.value j)*F.slope j i=0 ∧ F.rate i j=0) := by
   dsimp only
@@ -2195,7 +7092,7 @@ variable {d : ℕ} (S : LiftedSection d)
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 140000 in
-theorem hasDerivAt_normalized_cubic [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
+theorem hasDerivAt_normalized_cubic {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (l : (Space d)) :
     HasDerivAt (S.cubic ∘ displacementLine p l) (S.normalizedJet p l) 0 := by
   let line := displacementLine p l
   have ha : ContDiffAt ℝ ∞ S.a p := (contDiffOn_sectionValue S.smooth S.smoothAxis).contDiffAt (S.isOpen.mem_nhds hp)
@@ -2213,7 +7110,7 @@ theorem hasDerivAt_normalized_cubic [ScalarJetAmplitude] {p : (Space d)} (hp : p
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 140000 in
-theorem hasDerivAt_axisSlice [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem hasDerivAt_axisSlice {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     HasDerivAt (S.axisSlice ∘ displacementLine p (S.axis p)) (S.sliceRate p) 0 := by
   let e := S.axis p
   let line := displacementLine p e
@@ -2232,7 +7129,7 @@ theorem hasDerivAt_axisSlice [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 140000 in
-theorem hasDerivAt_axisSlope [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem hasDerivAt_axisSlope {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     let A := fderiv ℝ S.axis p
     HasDerivAt (fderiv ℝ S.axis ∘ displacementLine p (S.axis p)) (-(A.comp A)) 0 := by
   dsimp only
@@ -2269,7 +7166,7 @@ theorem operator_zero_of_entries (F : OrthonormalBasis ι ℝ (Space d)) {A : ((
 namespace LiftedSection
 variable (S : LiftedSection d)
 
-theorem weighted_trace_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem weighted_trace_zero {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     operatorTrace ((weightedOperator (S.axisSlice p)).comp (fderiv ℝ S.axis p))=0 := by
   obtain ⟨n,⟨F⟩⟩ := S.exists_ruling_frame hp (hm p hp)
   rw [operatorTrace_in_basis F.basis]
@@ -2278,7 +7175,7 @@ theorem weighted_trace_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.d
   rw [operatorEntry_weight_left F.basis (S.axisSlice p) (fderiv ℝ S.axis p) F.value (fun x y ↦ (K_selfAdjoint _ _ x y).symm) F.eigen]
   exact F.weighted_diagonal_zero hp hm i
 
-theorem weighted_trace_derivative_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem weighted_trace_derivative_zero {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     let B := S.axisSlice p
     let Z := S.sliceRate p
     let A := fderiv ℝ S.axis p
@@ -2297,7 +7194,7 @@ theorem weighted_trace_derivative_zero [ScalarJetAmplitude] {p : (Space d)} (hp 
     (hasDerivAt_const 0 (0:ℝ)).congr_of_eventuallyEq <| hn.mono fun _ ht ↦ S.weighted_trace_zero ht hm
   simpa only [B,A,Function.comp_apply,h₀] using h.unique hz
 
-theorem ruling_entries_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
+theorem ruling_entries_zero {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
     (F : RulingFrame S p ι) (i j : ι) : (1-2*F.value i)*F.slope i j=0 ∧ F.rate i j=0 := by
   let t := fun i j ↦ tracePair (F.value i) (F.value j) (F.slope i j) (F.slope j i) (F.rate i j)
   have hpos (i j : ι) : 0≤ t i j := (F.pair_sign hp hm i j).1
@@ -2308,7 +7205,7 @@ theorem ruling_entries_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.d
   have h := (F.pair_sign hp hm i j).2 hentry
   exact ⟨h.1,h.2.2⟩
 
-theorem weighted_ruling [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem weighted_ruling {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     (∀ l, K (fderiv ℝ S.field p l) (S.axis p) (S.axis p)=0) ∧
     (∀ l, S.axisSlice p (fderiv ℝ S.axis p l)=(1/2:ℝ) • fderiv ℝ S.axis p l) ∧
     S.sliceRate p=0 := by
@@ -2645,12 +7542,12 @@ theorem contDiffOn_axisSlice : ContDiffOn ℝ ∞ S.axisSlice S.domain := by
     («E» := (Space d)) (F := Cubic d) (G := (Space d) →L[ℝ] ((Space d) →L[ℝ] (Space d))) hh hc
   exact hinc.clm_apply S.smoothAxis
 
-theorem axial_slice_derivative_zero [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem axial_slice_derivative_zero {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     fderiv ℝ S.axisSlice p (S.axis p)=0 := by
   have d₁ := differentiableAlongLine ((S.contDiffOn_axisSlice.contDiffAt (S.isOpen.mem_nhds hp)).differentiableAt (by simp)) (S.axis p)
   exact (d₁.unique (S.hasDerivAt_axisSlice hp hm)).trans (S.weighted_ruling hp hm).2.2
 
-theorem local_straight_rulings [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
+theorem local_straight_rulings {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
     ∃ (U : Set (Space d)) (δ : ℝ), IsOpen U ∧ p ∈ U ∧ 0<δ ∧ ∀ y ∈ U, ∀ t ∈ ball (0:ℝ) δ,
       let z := displacementLine y (S.axis y) t
       z ∈ S.domain ∧ S.axis z=S.axis y ∧ S.axisSlice z=S.axisSlice y ∧ S.a z=S.a y := by
@@ -2695,594 +7592,16 @@ end EuclideanMidpointRigidity
 end
 end
 
-section
 
-noncomputable section
-open Set Metric
-open scoped ContDiff
-namespace EuclideanMidpointRigidity
-open Endpoint
-variable {d : ℕ}
 
-structure AxialChord (Ω : Set (Space d)) (C : (Space d) → Cubic d) (σ : ℝ) (p u : (Space d)) (h : ℝ) (B : ((Space d) →L[ℝ] (Space d))) : Prop where
-  positive : 0< h
-  inside : ∀ s ∈ Icc (-h) h, p+s • u ∈ Ω
-  direction : B u=u
-  slice : ∀ s ∈ Icc (-h) h, ∀ v, σ • K (C (p+s • u)) u v=B v
-  stationary : ∀ s ∈ Icc (-h) h, ∀ l, K (fderiv ℝ C (p+s • u) l) u u=0
 
-def axialPosition (p u : (Space d)) (h t : ℝ) := p+chordParameter h t • u
-def axialVelocity (u : (Space d)) (h t : ℝ) := chordSpeed h t • u
 
-namespace AxialChord
-variable {Ω : Set (Space d)} {C : Space d → Cubic d} {σ : ℝ} {p u : Space d} {h : ℝ}
-  {B : Space d →L[ℝ] Space d} (J : AxialChord Ω C σ p u h B)
-include J
 
-theorem geodesic : IsGeodesicSegment C σ (axialPosition p u h) (axialVelocity u h) := by
-  constructor
-  · intro t ht
-    exact ((hasDerivAt_chordParameter J.positive.le ht).smul_const u).const_add p
-  · intro t ht
-    have he := (J.slice _ (chordParameter_bounds J.positive.le ht) u).trans J.direction
-    have hd := (hasDerivAt_chordSpeed J.positive.le ht).smul_const u
-    change HasDerivAt (fun s ↦ chordSpeed h s • u) (-σ • K (C (p+chordParameter h t • u)) (chordSpeed h t • u) (chordSpeed h t • u)) t
-    apply hd.congr_deriv
-    symm
-    simp only [K_smul_left,K_smul_right,smul_smul]
-    change _=(-(chordSpeed h t)^2) • u
-    conv_rhs => rw [← he]
-    module
 
-theorem short {r : ℝ} (hx : h*‖u‖< r) (hv : (Real.exp (2*h)-1)*‖u‖< r) :
-    IsShortGeodesic C σ p r (p+(-h) • u) (p+h • u) (axialPosition p u h) (axialVelocity u h) := by
-  refine ⟨J.geodesic,by simp [axialPosition],by simp [axialPosition],?_⟩
-  intro t ht
-  obtain ⟨h₁,h₂⟩ := chordParameter_bounds J.positive.le ht
-  obtain ⟨h₃,h₄⟩ := chordSpeed_bounds J.positive.le ht
-  constructor
-  · simpa only [axialPosition,add_sub_cancel_left,norm_smul,Real.norm_eq_abs] using
-      (mul_le_mul_of_nonneg_right (abs_le.mpr ⟨h₁,h₂⟩) (norm_nonneg u)).trans_lt hx
-  · simpa only [axialVelocity,norm_smul,Real.norm_eq_abs,abs_of_nonneg h₃] using
-      (mul_le_mul_of_nonneg_right h₄ (norm_nonneg u)).trans_lt hv
 
-end AxialChord
 
-namespace LiftedSection
-variable (S : LiftedSection d)
 
-theorem small_axial_chords [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
-    ∃ R>0, ∀ h ∈ Ioo (0:ℝ) R, ∀ σ : ℝ, σ=1 ∨ σ= -1 →
-      AxialChord S.domain S.field σ p ((σ*(S.a p)⁻¹) • S.axis p) h (S.axisSlice p) := by
-  obtain ⟨U,δ,_,hpU,hδ,hr⟩ := S.local_straight_rulings hp hm
-  have ha : 0< S.a p := S.positive p hp
-  refine ⟨δ*S.a p,mul_pos hδ ha,?_⟩
-  intro h hh σ hσ
-  let c := σ*(S.a p)⁻¹
-  have hc : |c|=(S.a p)⁻¹ := by
-    rcases hσ with h₁|h₁ <;> rw [show c=σ*(S.a p)⁻¹ from rfl,h₁] <;> simp [abs_of_pos ha]
-  have hline (s : ℝ) (hs : s ∈ Icc (-h) h) :=
-    hr p hpU (s*c) (show s*c ∈ ball (0:ℝ) δ by
-      rw [mem_ball,Real.dist_0_eq_abs,abs_mul,hc,← div_eq_mul_inv]
-      exact (div_lt_iff₀ ha).mpr ((abs_le.mpr hs).trans_lt hh.2))
-  let y := fun s : ℝ ↦ p+s • (c • S.axis p)
-  have hyd (s : ℝ) : displacementLine p (S.axis p) (s*c)=y s := by simp only [displacementLine,y,smul_smul]
-  have hrule (s : ℝ) (hs : s ∈ Icc (-h) h) : y s ∈ S.domain ∧ S.axis (y s)=S.axis p ∧
-      S.axisSlice (y s)=S.axisSlice p ∧ S.a (y s)=S.a p := by simpa only [hyd] using hline s hs
-  refine ⟨hh.1,fun s hs ↦ (hrule s hs).1,?_,?_,?_⟩
-  · rw [map_smul]
-    exact congrArg (fun z : (Space d) ↦ (σ*(S.a p)⁻¹) • z) (by simpa only [one_smul] using S.normalized_axis hp :
-      K (S.cubic p) (S.axis p) (S.axis p)=S.axis p)
-  · intro s hs v
-    obtain ⟨_,he,hB,ha'⟩ := hrule s hs
-    have hsquare : σ*c=(S.a p)⁻¹ := by rcases hσ with h₁|h₁ <;> simp [c,h₁]
-    change σ • K (S.field (y s)) (c • S.axis p) v=S.axisSlice p v
-    rw [K_smul_left,smul_smul,hsquare,← hB]
-    change _=K (S.cubic (y s)) (S.axis (y s)) v
-    rw [cubic,K_smul_coeff,he,ha']
-  · intro s hs l
-    obtain ⟨hy,he,_,_⟩ := hrule s hs
-    change K (fderiv ℝ S.field (y s) l) (c • S.axis p) (c • S.axis p)=0
-    rw [K_smul_left,K_smul_right,← he,(S.weighted_ruling hy hm).1 l,smul_zero,smul_zero]
 
-end LiftedSection
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {I E F : Type} [TopologicalSpace I] [CompactSpace I]
-  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
-
-def pathForceDerivative (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) (y : (C(I,E))) : (C(I,E)) →L[ℝ] (C(I,F)) :=
-  pathApply ((⟨fderiv ℝ (f : E → F),hf.continuous_fderiv (by decide)⟩ : C(E,E →L[ℝ] F)).comp y)
-
-theorem hasFDerivAt_pathForce (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) (y : (C(I,E))) :
-    HasFDerivAt f.comp (pathForceDerivative f hf y) y := postcomp_hasFDerivAt (hf.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) y
-
-theorem dirichletInput_derivative (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) (y : (C(I,E))) :
-    fderiv ℝ (dirichletInput G f) y = ContinuousLinearMap.id ℝ (C(I,E))-G.comp (pathForceDerivative f hf y) := by
-  exact ((hasFDerivAt_id y).fun_sub (G.hasFDerivAt.comp y (hasFDerivAt_pathForce f hf y))).fderiv
-
-theorem linearized_green_unique (G : (C(I,F)) →L[ℝ] (C(I,E))) (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F)) {y : (C(I,E))}
-    (hreg : (fderiv ℝ (dirichletInput G f) y).IsInvertible) {a u v : (C(I,E))}
-    (hu : u=a+G (pathForceDerivative f hf y u)) (hv : v=a+G (pathForceDerivative f hf y v)) : u=v := by
-  obtain ⟨e,he⟩ := hreg
-  apply e.injective
-  change (e : (C(I,E)) →L[ℝ] (C(I,E))) u=(e : (C(I,E)) →L[ℝ] (C(I,E))) v
-  rw [he,dirichletInput_derivative G f hf,sub_apply,sub_apply,ContinuousLinearMap.id_apply,
-    ContinuousLinearMap.id_apply,ContinuousLinearMap.comp_apply,ContinuousLinearMap.comp_apply]
-  exact (sub_eq_iff_eq_add.mpr hu).trans (sub_eq_iff_eq_add.mpr hv).symm
-
-theorem hasDerivAt_pathForceDerivative_apply (f : C(E,F)) (hf : ContDiff ℝ ∞ (f : E → F))
-    {y v : ℝ → (C(I,E))} {y' v' : (C(I,E))} {t : ℝ} (dy : HasDerivAt y y' t) (dv : HasDerivAt v v' t) :
-    HasDerivAt (fun s ↦ pathForceDerivative f hf (y s) (v s))
-      (pathApply (pathForceDerivative (⟨fderiv ℝ (f : E → F),hf.continuous_fderiv (by decide)⟩ : C(E,E →L[ℝ] F))
-        (hf.fderiv_right (by simp)) (y t) y') (v t)+pathForceDerivative f hf (y t) v') t := by
-  let D : C(E,E →L[ℝ] F) := ⟨fderiv ℝ (f : E → F),hf.continuous_fderiv (by decide)⟩
-  have hD : ContDiff ℝ ∞ (D : E → E →L[ℝ] F) := hf.fderiv_right (by simp)
-  have h₁ := (hasFDerivAt_pathForce D hD (y t)).comp_hasDerivAt t dy
-  let A : C(I,E →L[ℝ] F) →L[ℝ] ((C(I,E)) →L[ℝ] (C(I,F))) := pathApply
-  have h₂ : HasDerivAt (fun s ↦ A (D.comp (y s))) (A (pathForceDerivative D hD (y t) y')) t :=
-    A.hasFDerivAt.comp_hasDerivAt t h₁
-  exact h₂.clm_apply dv
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.SmoothEndpointFamily
-variable {d : ℕ} {C : Space d → Cubic d} {σ r : ℝ} {p : Space d} (F : SmoothEndpointFamily C σ p r)
-
-def variation (q u : ((Space d) × (Space d))) : (PhaseCurve d) := fderiv ℝ F.phase q u
-def mixedVariation (q u v : ((Space d) × (Space d))) : (PhaseCurve d) := fderiv ℝ (fun a ↦ F.variation a u) q v
-
-def linearForce (q : ((Space d) × (Space d))) : (PhaseCurve d) →L[ℝ] (AccelerationCurve d) := pathForceDerivative F.force F.smoothForce (F.phase q)
-
-def secondForce (q : ((Space d) × (Space d))) (u v : (PhaseCurve d)) : (AccelerationCurve d) :=
-  let D : C(((Space d) × (Space d)),((Space d) × (Space d)) →L[ℝ] (Space d)) := ⟨fderiv ℝ (F.force : ((Space d) × (Space d)) → (Space d)),F.smoothForce.continuous_fderiv (by decide)⟩
-  pathApply (pathForceDerivative D (F.smoothForce.fderiv_right (by simp)) (F.phase q) v) u
-
-theorem secondForce_apply (q : ((Space d) × (Space d))) (u v : (PhaseCurve d)) (s : UnitInterval) : F.secondForce q u v s=
-    fderiv ℝ (fderiv ℝ (F.force : ((Space d) × (Space d)) → (Space d))) (F.phase q s) (v s) (u s) := rfl
-
-theorem smooth_variation {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (u : ((Space d) × (Space d))) : ContDiffAt ℝ ∞ (fun x ↦ F.variation x u) q :=
-  ((F.smooth.contDiffAt (F.isOpen.mem_nhds hq)).fderiv_right (by simp)).clm_apply contDiffAt_const
-
-theorem variation_equation {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (u : ((Space d) × (Space d))) :
-    F.variation q u=affinePhaseMap u+greenOperator (F.linearForce q (F.variation q u)) := by
-  have dy := ((F.smooth.contDiffAt (F.isOpen.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt
-  have df := (hasFDerivAt_pathForce F.force F.smoothForce (F.phase q)).comp q dy
-  have rhs := (affinePhaseMap (d := d)).hasFDerivAt (x := q) |>.fun_add (greenOperator.hasFDerivAt.comp q df)
-  have hn : ∀ᶠ a in 𝓝 q, a ∈ F.domain := F.isOpen.mem_nhds hq
-  have h := dy.unique (rhs.congr_of_eventuallyEq (hn.mono fun a ha ↦ F.equation a ha))
-  exact congrArg (fun L : ((Space d) × (Space d)) →L[ℝ] (PhaseCurve d) ↦ L u) h
-
-theorem variation_unique {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (u : ((Space d) × (Space d))) {z : (PhaseCurve d)}
-    (hz : z=affinePhaseMap u+greenOperator (F.linearForce q z)) : z=F.variation q u :=
-  linearized_green_unique greenOperator F.force F.smoothForce (F.regular q hq) hz (F.variation_equation hq u)
-
-theorem mixed_variation_equation {q : ((Space d) × (Space d))} (hq : q ∈ F.domain) (u v : ((Space d) × (Space d))) :
-    F.mixedVariation q u v=greenOperator (F.secondForce q (F.variation q u) (F.variation q v)+
-      F.linearForce q (F.mixedVariation q u v)) := by
-  let line := fun t : ℝ ↦ q+t • v
-  have h₀ : line 0=q := by simp [line]
-  have dl : HasDerivAt line v 0 := by simpa [line] using ((hasDerivAt_id (0:ℝ)).smul_const v).const_add q
-  have hn : ∀ᶠ t in 𝓝 (0:ℝ), line t ∈ F.domain := dl.continuousAt (h₀ ▸ F.isOpen.mem_nhds hq)
-  have dy : HasDerivAt (F.phase ∘ line) (F.variation q v) 0 :=
-    ((F.smooth.contDiffAt (F.isOpen.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 dl h₀.symm
-  have dw : HasDerivAt ((fun a ↦ F.variation a u) ∘ line) (F.mixedVariation q u v) 0 :=
-    ((F.smooth_variation hq u).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 dl h₀.symm
-  have ds := hasDerivAt_pathForceDerivative_apply F.force F.smoothForce dy dw
-  have drhs := (greenOperator.hasFDerivAt.comp_hasDerivAt 0 ds).const_add (affinePhaseMap u)
-  have h := dw.unique (drhs.congr_of_eventuallyEq (hn.mono fun _ ht ↦ F.variation_equation ht u))
-  simpa only [Function.comp_apply,h₀,secondForce,linearForce] using h
-
-end EuclideanMidpointRigidity.SmoothEndpointFamily
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {d : ℕ}
-
-def midpointEvaluation : (PhaseCurve d) →L[ℝ] (Space d) := (ContinuousLinearMap.fst ℝ (Space d) (Space d)).comp (ContinuousMap.evalCLM ℝ middleParameter)
-
-namespace OrientedEndpointChart
-variable {C : Space d → Cubic d} {p : Space d} (D : OrientedEndpointChart C p)
-
-theorem variation_law {q : ((Space d) × (Space d))} (hq : q ∈ D.domain) (u : ((Space d) × (Space d))) :
-    midpointEvaluation (D.plus.variation q u)+midpointEvaluation (D.minus.variation q.swap u.swap)=u.1+u.2 := by
-  let S : ((Space d) × (Space d)) →L[ℝ] ((Space d) × (Space d)) := (ContinuousLinearMap.snd ℝ (Space d) (Space d)).prod (ContinuousLinearMap.fst ℝ (Space d) (Space d))
-  let L : ((Space d) × (Space d)) →L[ℝ] (Space d) := ContinuousLinearMap.fst ℝ (Space d) (Space d)+ContinuousLinearMap.snd ℝ (Space d) (Space d)
-  have df := ((D.plus.smooth.contDiffAt (D.plus.isOpen.mem_nhds (D.plusDomain _ hq))).differentiableAt (by simp)).hasFDerivAt
-  have dg := ((D.minus.smooth.contDiffAt (D.minus.isOpen.mem_nhds (D.minusDomain _ hq))).differentiableAt (by simp)).hasFDerivAt
-  have h₁ := (midpointEvaluation (d := d)).hasFDerivAt.comp q df
-  have h₂ := (midpointEvaluation (d := d)).hasFDerivAt.comp q ((dg.comp q S.hasFDerivAt))
-  have he : ∀ᶠ a in 𝓝 q, L a=midpointEvaluation (D.plus.phase a)+midpointEvaluation (D.minus.phase (S a)) :=
-    (show ∀ᶠ a in 𝓝 q, a ∈ D.domain from D.isOpen.mem_nhds hq).mono fun a ha ↦ (D.law a ha).symm
-  have h := (h₁.fun_add h₂).congr_of_eventuallyEq he
-  exact congrArg (fun A : ((Space d) × (Space d)) →L[ℝ] (Space d) ↦ A u) (h.unique L.hasFDerivAt)
-
-theorem mixed_variation_law {q : ((Space d) × (Space d))} (hq : q ∈ D.domain) (u v : ((Space d) × (Space d))) :
-    midpointEvaluation (D.plus.mixedVariation q u v)+midpointEvaluation (D.minus.mixedVariation q.swap u.swap v.swap)=0 := by
-  let S : ((Space d) × (Space d)) →L[ℝ] ((Space d) × (Space d)) := (ContinuousLinearMap.snd ℝ (Space d) (Space d)).prod (ContinuousLinearMap.fst ℝ (Space d) (Space d))
-  have df := ((D.plus.smooth_variation (D.plusDomain q hq) u).differentiableAt (by simp)).hasFDerivAt
-  have dg := ((D.minus.smooth_variation (D.minusDomain q hq) u.swap).differentiableAt (by simp)).hasFDerivAt
-  have h₁ := (midpointEvaluation (d := d)).hasFDerivAt.comp q df
-  have h₂ := (midpointEvaluation (d := d)).hasFDerivAt.comp q (dg.comp q S.hasFDerivAt)
-  have he : ∀ᶠ a in 𝓝 q, (fun _ : ((Space d) × (Space d)) ↦ u.1+u.2) a=
-      midpointEvaluation (D.plus.variation a u)+midpointEvaluation (D.minus.variation (S a) u.swap) :=
-    (show ∀ᶠ a in 𝓝 q, a ∈ D.domain from D.isOpen.mem_nhds hq).mono fun a ha ↦ (D.variation_law ha u).symm
-  have h := (h₁.fun_add h₂).congr_of_eventuallyEq he
-  exact congrArg (fun A : ((Space d) × (Space d)) →L[ℝ] (Space d) ↦ A v) (h.unique (hasFDerivAt_const _ _))
-
-end OrientedEndpointChart
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-variable {d : ℕ}
-
-def firstForceJet (C : (Space d) → Cubic d) (σ : ℝ) (z u : ((Space d) × (Space d))) : (Space d) :=
-  -σ • (firstProduct C z.1 u.1 z.2 z.2+(2:ℝ) • K (C z.1) z.2 u.2)
-
-def secondForceJet (C : (Space d) → Cubic d) (σ : ℝ) (z v u : ((Space d) × (Space d))) : (Space d) :=
-  -σ • (secondProduct C z.1 v.1 u.1 z.2 z.2+
-    (2:ℝ) • firstProduct C z.1 u.1 z.2 v.2+
-    (2:ℝ) • firstProduct C z.1 v.1 z.2 u.2+
-    (2:ℝ) • K (C z.1) v.2 u.2)
-
-theorem contDiffAt_geodesicForce {C : (Space d) → Cubic d} {z : ((Space d) × (Space d))} (hC : ContDiffAt ℝ ∞ C z.1) (σ : ℝ) :
-    ContDiffAt ℝ ∞ (geodesicForce C σ) z := by
-  let inc : Cubic d →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
-  have hi := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) («E» := Cubic d) (F := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) inc
-  have h : ContDiffAt ℝ ∞ (fun q : ((Space d) × (Space d)) ↦ inc (C q.1)) z := (hi.contDiffAt.comp z.1 hC).comp z contDiffAt_fst
-  exact ((h.clm_apply contDiffAt_snd).clm_apply contDiffAt_snd).const_smul (-σ)
-
-theorem fderiv_geodesicForce_apply {C : (Space d) → Cubic d} (σ : ℝ) (z u : ((Space d) × (Space d))) (hC : ContDiffAt ℝ ∞ C z.1) :
-    fderiv ℝ (geodesicForce C σ) z u=firstForceJet C σ z u := by
-  let x := fun t : ℝ ↦ z.1+t • u.1
-  let v := fun t : ℝ ↦ z.2+t • u.2
-  let line := fun t ↦ (x t,v t)
-  have hx : HasDerivAt x u.1 0 := by simpa [x] using ((hasDerivAt_id (0:ℝ)).smul_const u.1).const_add z.1
-  have hv : HasDerivAt v u.2 0 := by simpa [v] using ((hasDerivAt_id (0:ℝ)).smul_const u.2).const_add z.2
-  have hl : HasDerivAt line u 0 := hx.prodMk hv
-  have h₀ : line 0=z := by simp [line,x,v]
-  have hx₀ : x 0=z.1 := by simp [x]
-  have hv₀ : v 0=z.2 := by simp [v]
-  have dc := (hC.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hx hx₀.symm
-  have df := ((contDiffAt_geodesicForce hC σ).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hl h₀.symm
-  have h := df.unique ((hasDerivAt_K dc hv hv).fun_const_smul (-σ))
-  simp only [Function.comp_apply,hx₀,hv₀,K_symm (C z.1) u.2 z.2] at h
-  rw [h]
-  unfold firstForceJet firstProduct
-  module
-
-theorem fderiv_geodesicForce_second {Ω : Set (Space d)} (hΩ : IsOpen Ω) {C : (Space d) → Cubic d}
-    (hC : ContDiffOn ℝ ∞ C Ω) (σ : ℝ) (z v u : ((Space d) × (Space d))) (hz : z.1 ∈ Ω) :
-    fderiv ℝ (fderiv ℝ (geodesicForce C σ)) z v u=secondForceJet C σ z v u := by
-  let x := fun t : ℝ ↦ z.1+t • v.1
-  let w := fun t : ℝ ↦ z.2+t • v.2
-  let line := fun t ↦ (x t,w t)
-  have hx : HasDerivAt x v.1 0 := by simpa [x] using ((hasDerivAt_id (0:ℝ)).smul_const v.1).const_add z.1
-  have hw : HasDerivAt w v.2 0 := by simpa [w] using ((hasDerivAt_id (0:ℝ)).smul_const v.2).const_add z.2
-  have hl : HasDerivAt line v 0 := hx.prodMk hw
-  have h₀ : line 0=z := by simp [line,x,w]
-  have hx₀ : x 0=z.1 := by simp [x]
-  have hw₀ : w 0=z.2 := by simp [w]
-  have hn : ∀ᶠ t in 𝓝 (0:ℝ), x t ∈ Ω := hx.continuousAt (hx₀ ▸ hΩ.mem_nhds hz)
-  have hc := hC.contDiffAt (hΩ.mem_nhds hz)
-  have hD : ContDiffAt ℝ 1 (fderiv ℝ (geodesicForce C σ)) z := (contDiffAt_geodesicForce hc σ).fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
-  have dD := (hD.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hl h₀.symm
-  have lhs := dD.clm_apply (hasDerivAt_const (0:ℝ) u)
-  have dc := (hc.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hx hx₀.symm
-  have d₁ := hasDerivAt_firstProduct C (hx₀ ▸ hc) hx (hasDerivAt_const (0:ℝ) u.1) hw hw
-  have d₂ := hasDerivAt_K dc hw (hasDerivAt_const (0:ℝ) u.2)
-  have rhs := (d₁.fun_add (d₂.fun_const_smul (2:ℝ))).fun_const_smul (-σ)
-  have h := lhs.unique (rhs.congr_of_eventuallyEq (hn.mono fun t ht ↦ fderiv_geodesicForce_apply σ (line t) u (hC.contDiffAt (hΩ.mem_nhds ht))))
-  simp only [Function.comp_apply,hx₀,hw₀,map_zero,add_zero] at h
-  have hj₀ : firstProduct C z.1 0 z.2 z.2=0 := by simp [firstProduct,K]
-  have hk₀ : K (C z.1) z.2 0=0 := by simp [K]
-  rw [h,secondForceJet,hj₀,hk₀]
-  simp only [firstProduct,add_zero,K_symm (fderiv ℝ C z.1 u.1) v.2 z.2]
-  module
-
-end EuclideanMidpointRigidity
-end
-end
-
-section
-
-noncomputable section
-open Set
-namespace EuclideanMidpointRigidity
-variable {d : ℕ}
-
-theorem green_phase_eq {y : (PhaseCurve d)} {a : (AccelerationCurve d)} {L R : (Space d)} (hy : y=affinePhase L R+greenOperator a) (t : UnitInterval) :
-    (bvpPosition L R a t,bvpVelocity L R a t)=y t := by
-  simpa only [bvpPosition,bvpVelocity,ContinuousMap.add_apply,affinePhase,ContinuousMap.coe_mk,
-    Prod.mk_add_mk,greenOperator_apply] using (congrArg (fun z : (PhaseCurve d) ↦ z t) hy).symm
-
-theorem green_phase_of_derivatives {y : (PhaseCurve d)} {a : (AccelerationCurve d)} {L R : (Space d)} {x v : ℝ → (Space d)}
-    (hphase : ∀ t : UnitInterval, y t=(x t,v t))
-    (hx : ∀ t ∈ UnitInterval, HasDerivAt x (v t) t)
-    (hv : ∀ t ∈ UnitInterval, HasDerivAt v (pathExtend a t) t) (h₀ : x 0=L) (h₁ : x 1=R) :
-    y=affinePhase L R+greenOperator a := by
-  let X := fun t ↦ x t-bvpPosition L R a t
-  let V := fun t ↦ v t-bvpVelocity L R a t
-  have dX (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt X (V t) t :=
-    (hx t ht).fun_sub (hasDerivAt_bvpPosition L R a t)
-  have dV (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt V 0 t := by
-    simpa only [V,sub_self] using (hv t ht).fun_sub (hasDerivAt_bvpVelocity L R a t)
-  have hX₀ : X 0=0 := by simp [X,h₀]
-  have hX₁ : X 1=0 := by simp [X,h₁]
-  ext t : 1
-  rw [hphase]
-  apply Prod.ext
-  · change x t=bvpPosition L R a t
-    exact sub_eq_zero.mp (dirichlet_unique X V dX dV hX₀ hX₁ t t.property)
-  · change v t=bvpVelocity L R a t
-    have hb := dirichlet_velocity_bound X V (fun _ ↦ 0) 0 dX dV (by simp) hX₀ hX₁ t t.property
-    exact sub_eq_zero.mp (norm_eq_zero.mp (le_antisymm hb (norm_nonneg _)))
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-namespace EuclideanMidpointRigidity.Endpoint
-
-structure ChordProfile (κ : ℝ) where
-  value : ℝ → ℝ
-  slope : ℝ → ℝ
-  first : ∀ s, HasDerivAt value (slope s) s
-  second : ∀ s, HasDerivAt slope (κ*slope s) s
-
-def tiltFactor (κ h : ℝ) := if κ=0 then (2*h)⁻¹ else κ/(Real.exp (κ*h)-Real.exp (-κ*h))
-def tiltValue (κ h s : ℝ) := if κ=0 then (s+h)/(2*h) else
-  (Real.exp (κ*s)-Real.exp (-κ*h))/(Real.exp (κ*h)-Real.exp (-κ*h))
-
-def rightTilt (κ h : ℝ) : ChordProfile κ where
-  value := tiltValue κ h
-  slope := fun s ↦ tiltFactor κ h*Real.exp (κ*s)
-  first s := by
-    by_cases hκ : κ=0
-    · subst κ
-      rw [show tiltValue 0 h=fun s ↦ (s+h)/(2*h) by funext s; simp [tiltValue]]
-      simp only [tiltFactor,ite_true,zero_mul,Real.exp_zero,mul_one]
-      simpa only [id_eq,one_div] using ((hasDerivAt_id s).add_const h).div_const (2*h)
-    · have he := (Real.hasDerivAt_exp (κ*s)).comp s ((hasDerivAt_id s).const_mul κ)
-      have hd := (he.sub_const (Real.exp (-κ*h))).div_const (Real.exp (κ*h)-Real.exp (-κ*h))
-      rw [show tiltValue κ h=fun s ↦ (Real.exp (κ*s)-Real.exp (-κ*h))/(Real.exp (κ*h)-Real.exp (-κ*h)) by funext s; simp [tiltValue,hκ]]
-      simp only [tiltFactor,if_neg hκ]
-      convert hd using 1 <;> first | rfl | ring
-  second s := by
-    have he := (Real.hasDerivAt_exp (κ*s)).comp s ((hasDerivAt_id s).const_mul κ)
-    convert he.const_mul (tiltFactor κ h) using 1 <;> first | rfl | ring
-
-def ChordProfile.complement {κ : ℝ} (J : ChordProfile κ) : ChordProfile κ where
-  value := fun s ↦ 1-J.value s
-  slope := fun s ↦ -J.slope s
-  first s := (J.first s).const_sub 1
-  second s := by simpa only [mul_neg] using (J.second s).fun_neg
-
-theorem tiltFactor_ne_zero {κ h : ℝ} (hh : 0< h) : tiltFactor κ h≠0 := by
-  by_cases hκ : κ=0
-  · simp [tiltFactor,hκ,hh.ne']
-  · have hne : Real.exp (κ*h)≠Real.exp (-κ*h) := by
-      intro he
-      have heq := Real.exp_injective he
-      exact mul_ne_zero hκ hh.ne' (by linarith : κ*h=0)
-    exact by simpa only [tiltFactor,if_neg hκ] using div_ne_zero hκ (sub_ne_zero.mpr hne)
-
-@[simp] theorem tiltValue_left (κ h : ℝ) : tiltValue κ h (-h)=0 := by
-  by_cases hκ : κ=0 <;> simp [tiltValue,hκ]
-
-@[simp] theorem tiltValue_right (κ : ℝ) {h : ℝ} (hh : 0< h) : tiltValue κ h h=1 := by
-  by_cases hκ : κ=0
-  · rw [tiltValue,if_pos hκ,← two_mul,div_self (mul_ne_zero (by norm_num) hh.ne')]
-  · have hfac := tiltFactor_ne_zero (κ := κ) hh
-    rw [tiltFactor,if_neg hκ] at hfac
-    have hden : Real.exp (κ*h)-Real.exp (-κ*h)≠0 := fun hz ↦ hfac (by rw [hz,div_zero])
-    simpa only [tiltValue,if_neg hκ] using div_self hden
-
-theorem ChordProfile.time_derivatives {κ h : ℝ} (J : ChordProfile κ) (hh : 0≤ h) {t : ℝ} (ht : t ∈ Icc (0:ℝ) 1) :
-    HasDerivAt (fun s ↦ J.value (chordParameter h s)) (chordSpeed h t*J.slope (chordParameter h t)) t ∧
-    HasDerivAt (fun s ↦ chordSpeed h s*J.slope (chordParameter h s))
-      ((κ-1)*(chordSpeed h t)^2*J.slope (chordParameter h t)) t := by
-  have hd := hasDerivAt_chordParameter hh ht
-  refine ⟨?_,?_⟩
-  · simpa only [Function.comp_def,mul_comm] using (J.first _).comp t hd
-  · have h₂ := (hasDerivAt_chordSpeed hh ht).fun_mul ((J.second _).comp t hd)
-    simp only [Function.comp_apply] at h₂
-    convert h₂ using 1 <;> first | rfl | ring
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology InnerProductSpace
-namespace EuclideanMidpointRigidity
-open Endpoint
-variable {d : ℕ}
-
-def chordEnds (p u : (Space d)) (h : ℝ) : ((Space d) × (Space d)) := (p+(-h) • u,p+h • u)
-
-structure RealizedChord (Ω : Set (Space d)) (C : (Space d) → Cubic d) (σ : ℝ) (p u : (Space d)) (h : ℝ) (B : ((Space d) →L[ℝ] (Space d))) {r : ℝ}
-    (F : SmoothEndpointFamily C σ p r) : Prop extends AxialChord Ω C σ p u h B where
-  mem : chordEnds p u h ∈ F.domain
-  path_eq : ∀ t : UnitInterval, F.phase (chordEnds p u h) t=(axialPosition p u h t,axialVelocity u h t)
-
-namespace RealizedChord
-variable {Ω : Set (Space d)} {C : Space d → Cubic d} {σ r : ℝ} {p u : Space d} {h : ℝ} {B : Space d →L[ℝ] Space d}
-  {F : SmoothEndpointFamily C σ p r} (J : RealizedChord Ω C σ p u h B F)
-include J
-
-theorem force_on_chord (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (Y : (PhaseCurve d)) (t : UnitInterval) :
-    F.linearForce (chordEnds p u h) Y t=(-(2*chordSpeed h t)) • B (Y t).2 := by
-  let z := p+chordParameter h t • u
-  have hs := chordParameter_bounds J.positive.le t.property
-  have hc : ContDiffAt ℝ ∞ C z := hC.contDiffAt (hΩ.mem_nhds (J.inside _ hs))
-  change fderiv ℝ (F.force : ((Space d) × (Space d)) → (Space d)) (F.phase (chordEnds p u h) t) (Y t)=_
-  rw [(F.forceGerm _ J.mem t).fderiv_eq,J.path_eq t,fderiv_geodesicForce_apply σ _ _ hc]
-  have h₀ : K (fderiv ℝ C z (Y t).1) u u=0 := J.stationary _ hs _
-  have hB : σ • K (C z) u (Y t).2=B (Y t).2 := J.slice _ hs _
-  change -σ • (K (fderiv ℝ C z (Y t).1) (chordSpeed h t • u) (chordSpeed h t • u)+
-    (2:ℝ) • K (C z) (chordSpeed h t • u) (Y t).2)=_
-  simp only [K_smul_left,K_smul_right,h₀,smul_zero,zero_add,← hB]
-  module
-
-theorem translation (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (l : (Space d)) :
-    F.variation (chordEnds p u h) (l,l)=ContinuousMap.const UnitInterval (l,(0:(Space d))) := by
-  let y : (PhaseCurve d) := ContinuousMap.const UnitInterval (l,0)
-  apply Eq.symm
-  apply F.variation_unique J.mem
-  have hz : F.linearForce (chordEnds p u h) y=0 := by
-    ext t : 1
-    rw [J.force_on_chord hΩ hC]; simp [y]
-  change y=affinePhaseMap (l,l)+greenOperator (F.linearForce _ y)
-  rw [hz,map_zero,add_zero,affinePhaseMap_apply,affinePhase_diagonal]
-
-theorem profile (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (w : (Space d)) {b : ℝ} (heig : B w=b • w)
-    (T : ChordProfile (1-2*b)) (t : UnitInterval) :
-    F.variation (chordEnds p u h) (T.value (-h) • w,T.value h • w) t =
-      (T.value (chordParameter h t) • w,(chordSpeed h t*T.slope (chordParameter h t)) • w) := by
-  let x := fun s ↦ T.value (chordParameter h s) • w
-  let v := fun s ↦ (chordSpeed h s*T.slope (chordParameter h s)) • w
-  let a := fun s ↦ (((1-2*b)-1)*(chordSpeed h s)^2*T.slope (chordParameter h s)) • w
-  have dx (s : ℝ) (hs : s ∈ UnitInterval) : HasDerivAt x (v s) s :=
-    ((T.time_derivatives J.positive.le hs).1).smul_const w
-  have dv (s : ℝ) (hs : s ∈ UnitInterval) : HasDerivAt v (a s) s :=
-    ((T.time_derivatives J.positive.le hs).2).smul_const w
-  let Y : (PhaseCurve d) := ⟨fun s ↦ (x s,v s),
-    (continuousOn_iff_continuous_domRestrict.mp (HasDerivAt.continuousOn dx)).prodMk
-      (continuousOn_iff_continuous_domRestrict.mp (HasDerivAt.continuousOn dv))⟩
-  let A := F.linearForce (chordEnds p u h) Y
-  have ha (s : ℝ) (hs : s ∈ UnitInterval) : pathExtend A s=a s := by
-    rw [pathExtend_mem A s hs]
-    change F.linearForce (chordEnds p u h) Y ⟨s,hs⟩=a s
-    rw [J.force_on_chord hΩ hC]
-    change (-(2*chordSpeed h s)) • B ((chordSpeed h s*T.slope (chordParameter h s)) • w)=a s
-    rw [map_smul,heig]
-    dsimp only [a]
-    module
-  have hY := green_phase_of_derivatives (a := A) (y := Y) (x := x) (v := v) (fun _ ↦ rfl)
-    dx (fun s hs ↦ ha s hs ▸ dv s hs) (show x 0=T.value (-h) • w by simp [x]) (show x 1=T.value h • w by simp [x])
-  have hy := F.variation_unique J.mem (T.value (-h) • w,T.value h • w) hY
-  exact congrArg (fun y : (PhaseCurve d) ↦ y t) hy.symm
-
-set_option synthInstance.maxHeartbeats 110000 in
-set_option maxHeartbeats 1000000 in
-theorem second_force_on_chord (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (l w : (Space d)) {b : ℝ}
-    (heig : B w=b • w) (T : ChordProfile (1-2*b)) (t : UnitInterval) :
-    let q := chordEnds p u h
-    let s := chordParameter h t
-    let v := chordSpeed h t
-    let z := p+s • u
-    F.secondForce q (F.variation q (l,l)) (F.variation q (T.value (-h) • w,T.value h • w)) t=
-      -σ • ((v^2*T.value s) • secondProduct C z w l u u+
-        (2*v^2*T.slope s) • firstProduct C z l u w) := by
-  dsimp only
-  rw [F.secondForce_apply,J.translation hΩ hC,J.profile hΩ hC w heig T]
-  have hs := chordParameter_bounds J.positive.le t.property
-  have hg := F.forceGerm _ J.mem t
-  rw [(hg.fderiv (𝕜 := ℝ)).fderiv_eq,J.path_eq t,fderiv_geodesicForce_second hΩ hC σ _ _ _ (J.inside _ hs)]
-  let z := p+chordParameter h t • u
-  have hz₁ : ∀ m n, K (fderiv ℝ C z m) n 0=0 := by simp [K]
-  have hz₂ : ∀ n, K (C z) n 0=0 := by simp [K]
-  change secondForceJet C σ (z,chordSpeed h t • u)
-    (T.value (chordParameter h t) • w,(chordSpeed h t*T.slope (chordParameter h t)) • w) (l,0)=_
-  simp only [secondForceJet,secondProduct,firstProduct,Prod.fst,Prod.snd,K_smul_left,K_smul_right,
-    map_smul,smul_apply,K_smul_coeff,hz₁,hz₂,smul_zero,add_zero]
-  module
-
-end RealizedChord
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-namespace EuclideanMidpointRigidity.Endpoint
-
-def chordTime (h s : ℝ) := (Real.exp s-Real.exp (-h))/(Real.exp h-Real.exp (-h))
-def chordTimeSpeed (h s : ℝ) := Real.exp s/(Real.exp h-Real.exp (-h))
-
-theorem chordDifference_pos {h : ℝ} (hh : 0< h) : 0< Real.exp h-Real.exp (-h) :=
-  sub_pos.mpr (Real.exp_lt_exp.mpr (by linarith))
-
-theorem chordTime_mem {s h : ℝ} (hh : 0< h) (hs : s ∈ Icc (-h) h) : chordTime h s ∈ Icc (0:ℝ) 1 := by
-  have hd := chordDifference_pos hh
-  refine ⟨div_nonneg (sub_nonneg.mpr (Real.exp_le_exp.mpr hs.1)) hd.le,?_⟩
-  exact (div_le_one hd).mpr (sub_le_sub_right (Real.exp_le_exp.mpr hs.2) _)
-
-@[simp] theorem chordTime_left (h : ℝ) : chordTime h (-h)=0 := by simp [chordTime]
-@[simp] theorem chordTime_right {h : ℝ} (hh : 0< h) : chordTime h h=1 := div_self (chordDifference_pos hh).ne'
-
-theorem hasDerivAt_chordTime (h s : ℝ) : HasDerivAt (chordTime h) (chordTimeSpeed h s) s :=
-  ((Real.hasDerivAt_exp s).sub_const (Real.exp (-h))).div_const _
-theorem hasDerivAt_chordTimeSpeed (h s : ℝ) : HasDerivAt (chordTimeSpeed h) (chordTimeSpeed h s) s :=
-  (Real.hasDerivAt_exp s).div_const _
-
-theorem chordDensity_at_time {h : ℝ} (hh : 0< h) (s : ℝ) : chordDensity h (chordTime h s)=Real.exp s := by
-  unfold chordDensity chordTime
-  rw [div_mul_cancel₀ _ (chordDifference_pos hh).ne']
-  ring
-
-theorem chordParameter_at_time {h : ℝ} (hh : 0< h) (s : ℝ) : chordParameter h (chordTime h s)=s := by
-  rw [chordParameter,chordDensity_at_time hh,Real.log_exp]
-
-theorem chordSpeed_timeSpeed {h : ℝ} (hh : 0< h) (s : ℝ) :
-    chordSpeed h (chordTime h s)*chordTimeSpeed h s=1 := by
-  rw [chordSpeed,chordTimeSpeed,chordDensity_at_time hh]
-  field_simp [(chordDifference_pos hh).ne',(Real.exp_pos s).ne']
-
-theorem chordTime_midpoint {h : ℝ} (hh : 0< h) : chordTime h (Real.log (Real.cosh h))=1/2 := by
-  rw [chordTime,Real.exp_log (Real.cosh_pos _),Real.cosh_eq]
-  field_simp [(chordDifference_pos hh).ne']
-  ring
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
 
 section
 
@@ -3305,25 +7624,6 @@ def v₄ (η f₁ f₂ f₃ f₄ : ℝ) : ℝ[X] :=
     C (η^3*f₁/144) * (X^4-1) +
     C (7*η^3*f₁/720 - η^2*f₂/120 - η*f₃/40) * (X^2-1)
 
-theorem coefficient_equations (η f₁ f₂ f₃ f₄ : ℝ) :
-    (v₁ f₁).derivative.derivative = C f₁ * X ∧
-    (v₂ η f₁ f₂).derivative.derivative = C η * (v₁ f₁).derivative + C f₂ * X^2 ∧
-    (v₃ η f₁ f₂ f₃).derivative.derivative =
-      C η * (v₂ η f₁ f₂).derivative + C f₃ * X^3 ∧
-    (v₄ η f₁ f₂ f₃ f₄).derivative.derivative =
-      C η * (v₃ η f₁ f₂ f₃).derivative + C f₄ * X^4 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> ext n <;>
-    simp only [coeff_derivative, v₁, v₂, v₃, v₄, coeff_add, coeff_sub, coeff_C_mul,
-      coeff_X_pow, coeff_X, coeff_one] <;>
-    (by_cases h : n < 6
-     · interval_cases n <;> norm_num <;> ring
-     · split_ifs <;> first | omega | simp_all)
-
-theorem coefficient_endpoints (η f₁ f₂ f₃ f₄ x : ℝ) (hx : x = -1 ∨ x = 1) :
-    (v₁ f₁).eval x = 0 ∧ (v₂ η f₁ f₂).eval x = 0 ∧
-    (v₃ η f₁ f₂ f₃).eval x = 0 ∧ (v₄ η f₁ f₂ f₃ f₄).eval x = 0 := by
-  rcases hx with rfl | rfl <;> norm_num [v₁, v₂, v₃, v₄]
-
 def fourth (η f₁ f₂ : ℝ) : ℝ :=
   (v₁ f₁).coeff 1 / 2 + (v₂ η f₁ f₂).coeff 0
 
@@ -3331,19 +7631,6 @@ def sixth (η f₁ f₂ f₃ f₄ : ℝ) : ℝ :=
   -(v₁ f₁).coeff 1 / 12 + (v₁ f₁).coeff 3 / 8 +
     (v₂ η f₁ f₂).coeff 2 / 4 + (v₃ η f₁ f₂ f₃).coeff 1 / 2 +
     (v₄ η f₁ f₂ f₃ f₄).coeff 0
-
-theorem fourth_eq (η f₁ f₂ : ℝ) :
-    fourth η f₁ f₂ = (f₁*(η-2) - 2*f₂)/24 := by
-  norm_num [fourth, v₁, v₂, coeff_sub, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one]
-  ring
-
-theorem sixth_eq (η f₁ f₂ f₃ f₄ : ℝ) :
-    sixth η f₁ f₂ f₃ f₄ =
-      ((-3*η^3+7*η^2-15*η+25)*f₁ + (4*η^2-6*η)*f₂ +
-        (12*η-18)*f₃ - 24*f₄)/720 := by
-  simp only [sixth, v₁, v₂, v₃, v₄, coeff_sub, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X, coeff_one]
-  norm_num
-  ring
 
 end EuclideanMidpointRigidity.Endpoint
 end
@@ -3373,111 +7660,57 @@ theorem ScalarDirichlet.add {η h : ℝ} {f g x y v w : ℝ → ℝ}
 
 def VanishingResponse (η h : ℝ) (f : ℝ → ℝ) : Prop := ∃ x v, ScalarDirichlet η h f x v ∧ x (Real.log (Real.cosh h))=0
 
-theorem scalar_response_in_line_coordinate {h b : ℝ} (hh : 0< h) {f x v : ℝ → ℝ}
-    (dx : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt x (v t) t)
-    (dv : ∀ t ∈ Icc (0:ℝ) 1, HasDerivAt v
-      ((chordSpeed h t)^2*f (chordParameter h t)-2*b*chordSpeed h t*v t) t)
-    (h₀ : x 0=0) (h₁ : x 1=0) :
-    ∃ X V, ScalarDirichlet (1-2*b) h f X V ∧ X (Real.log (Real.cosh h))=x (1/2) := by
-  let X := x ∘ chordTime h
-  let V := fun s ↦ chordTimeSpeed h s*v (chordTime h s)
-  refine ⟨X,V,⟨?_,?_,?_,?_⟩,?_⟩
-  · intro s hs
-    simpa only [X,V,mul_comm] using (dx _ (chordTime_mem hh hs)).comp s (hasDerivAt_chordTime h s)
-  · intro s hs
-    let c := chordSpeed h (chordTime h s)
-    let d := chordTimeSpeed h s
-    let g := v (chordTime h s)
-    have hcd : c*d=1 := chordSpeed_timeSpeed hh s
-    have h := (hasDerivAt_chordTimeSpeed h s).fun_mul ((dv _ (chordTime_mem hh hs)).comp s (hasDerivAt_chordTime h s))
-    rw [chordParameter_at_time hh] at h
-    change HasDerivAt V (d*g+d*((c^2*f s-2*b*c*g)*d)) s at h
-    have he : d*g+d*((c^2*f s-2*b*c*g)*d)=(1-2*b)*V s+f s := by
-      change _=(1-2*b)*(d*g)+f s
-      calc
-        _ = (1-2*b*(c*d))*(d*g)+(c*d)^2*f s := by ring
-        _ = _ := by rw [hcd]; ring
-    rwa [he] at h
-  · simpa only [X,Function.comp_apply,chordTime_left] using h₀
-  · simpa only [X,Function.comp_apply,chordTime_right hh] using h₁
-  · exact congrArg x (chordTime_midpoint hh)
-
 end EuclideanMidpointRigidity.Endpoint
 
 end
 end
 
+
+
 section
 
 noncomputable section
-open Set
-open scoped ContDiff InnerProductSpace
+open Set Filter
+open scoped ContDiff Topology
 namespace EuclideanMidpointRigidity
-open Endpoint
 variable {d : ℕ}
 
-def translationSource (C : (Space d) → Cubic d) (p u l w o : (Space d)) (s : ℝ) :=
-  ⟪o,secondProduct C (p+s • u) w l u u⟫_ℝ
-def tiltSource (C : (Space d) → Cubic d) (p u l w o : (Space d)) (s : ℝ) :=
-  ⟪o,firstProduct C (p+s • u) l u w⟫_ℝ
+structure PhaseProduct (d : ℕ) where
+  spatial : List (Space d)
+  left : Option (Space d)
+  right : Option (Space d)
 
-namespace RealizedChord
-variable {Ω : Set (Space d)} {C : Space d → Cubic d} {σ r : ℝ} {p u : Space d} {h : ℝ} {B : Space d →L[ℝ] Space d}
-  {F : SmoothEndpointFamily C σ p r} (J : RealizedChord Ω C σ p u h B F)
-include J
+namespace PhaseProduct
 
-theorem symmetric_slice (o v : (Space d)) : ⟪o,B v⟫_ℝ =⟪B o,v⟫_ℝ := by
-  have ht : 0 ∈ Icc (-h) h := ⟨neg_nonpos.mpr J.positive.le,J.positive.le⟩
-  rw [← J.slice 0 ht v,← J.slice 0 ht o,real_inner_smul_right,real_inner_smul_left,K_selfAdjoint]
+def value (s : PhaseProduct d) (D : (Space d) → (Cubic d)) (q : ((Space d) × (Space d))) :=
+  K (directions D s.spatial q.1) (s.left.getD q.2) (s.right.getD q.2)
 
-theorem projected_response (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (l w o : (Space d)) {b c : ℝ}
-    (hw : B w=b • w) (ho : B o=c • o) (T : ChordProfile (1-2*b)) :
-    let q := chordEnds p u h
-    let f := fun s ↦ -σ*(T.value s*translationSource C p u l w o s + 2*T.slope s*tiltSource C p u l w o s)
-    ∃ X V, ScalarDirichlet (1-2*c) h f X V ∧
-      X (Real.log (Real.cosh h))=⟪o,midpointEvaluation (F.mixedVariation q (l,l) (T.value (-h) • w,T.value h • w))⟫_ℝ := by
-  let q := chordEnds p u h
-  let j : ((Space d) × (Space d)) := (T.value (-h) • w,T.value h • w)
-  let Y := F.mixedVariation q (l,l) j
-  let N := F.secondForce q (F.variation q (l,l)) (F.variation q j)
-  let A := N+F.linearForce q Y
-  let x := bvpPosition (0:(Space d)) 0 A
-  let v := bvpVelocity (0:(Space d)) 0 A
-  let f := fun s ↦ -σ*(T.value s*translationSource C p u l w o s+2*T.slope s*tiltSource C p u l w o s)
-  have hy : Y=affinePhase 0 0+greenOperator A := by
-    have hz : affinePhase (0:(Space d)) 0=0 := by ext t : 1; simp [affinePhase]
-    rw [hz,zero_add]
-    exact F.mixed_variation_equation J.mem (l,l) j
-  have hpath (t : UnitInterval) : (x t,v t)=Y t := green_phase_eq hy t
-  have hf (t : UnitInterval) :
-      ⟪o,A t⟫_ℝ =(chordSpeed h t)^2*f (chordParameter h t)-2*c*chordSpeed h t*⟪o,v t⟫_ℝ := by
-    let s := chordParameter h t
-    let k := chordSpeed h t
-    have hN : N t= -σ • ((k^2*T.value s) • secondProduct C (p+s • u) w l u u+
-      (2*k^2*T.slope s) • firstProduct C (p+s • u) l u w) := J.second_force_on_chord hΩ hC l w hw T t
-    have hL : F.linearForce q Y t=(-(2*k)) • B (v t) := by
-      rw [J.force_on_chord hΩ hC,← hpath]
-    change ⟪o,N t+F.linearForce q Y t⟫_ℝ =k^2*f s-2*c*k*⟪o,v t⟫_ℝ
-    rw [hN,hL]
-    simp only [f,translationSource,tiltSource,inner_add_right,real_inner_smul_right,J.symmetric_slice o (v t),ho,real_inner_smul_left]
-    ring
-  let «π» : (Space d) →L[ℝ] ℝ := innerSL ℝ o
-  have dx (t : ℝ) (_ : t ∈ UnitInterval) : HasDerivAt (π ∘ x) (π (v t)) t := π.hasFDerivAt.comp_hasDerivAt t (hasDerivAt_bvpPosition _ _ _ t)
-  have dv (t : ℝ) (ht : t ∈ UnitInterval) : HasDerivAt (π ∘ v)
-      ((chordSpeed h t)^2*f (chordParameter h t)-2*c*chordSpeed h t*π (v t)) t := by
-    have hv := π.hasFDerivAt.comp_hasDerivAt t (hasDerivAt_bvpVelocity (0:(Space d)) 0 A t)
-    rw [pathExtend_mem _ t ht] at hv
-    exact hf ⟨t,ht⟩ ▸ hv
-  obtain ⟨X,V,hsol,he⟩ := scalar_response_in_line_coordinate J.positive (v := π ∘ v) dx dv
-    (show (π ∘ x) 0=0 by simp [x]) (show (π ∘ x) 1=0 by simp [x])
-  refine ⟨X,V,hsol,he.trans ?_⟩
-  exact congrArg (fun z : (Space d) × (Space d) ↦ π z.1) (hpath middleParameter)
+def derivative (s : PhaseProduct d) (w : ((Space d) × (Space d))) : List (PhaseProduct d) :=
+  [{s with spatial := w.1::s.spatial}]++
+  (if s.left.isNone then [{s with left := some w.2}] else [])++
+  (if s.right.isNone then [{s with right := some w.2}] else [])
 
-end RealizedChord
+private theorem slot_smooth (o : Option (Space d)) : ContDiff ℝ ∞ (fun q : ((Space d) × (Space d)) ↦ o.getD q.2) := by
+  cases o with
+  | none => exact contDiff_snd
+  | some z => exact contDiff_const
+
+theorem smooth {W : Set (Space d)} {D : (Space d) → (Cubic d)} (hW : IsOpen W) (hD : ContDiffOn ℝ ∞ D W) (s : PhaseProduct d) :
+    ContDiffOn ℝ ∞ (s.value D) (Prod.fst ⁻¹' W : Set ((Space d) × (Space d))) := by
+  let L : (Cubic d) →L[ℝ] (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d) := (cubicSubspace d).subtypeL
+  have hc := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) («E» := (Cubic d)) (F := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) L
+  have h := ContDiff.comp_contDiffOn («E» := (Space d)) (F := (Cubic d)) (G := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) hc (directions.smooth hW hD s.spatial)
+  have hh := h.comp (contDiffOn_fst (s := (Prod.fst ⁻¹' W : Set ((Space d) × (Space d))))) (fun _ hv ↦ hv)
+  exact (hh.clm_apply (slot_smooth s.left).contDiffOn).clm_apply (slot_smooth s.right).contDiffOn
+
+end PhaseProduct
 end EuclideanMidpointRigidity
 
 end
 end
+
+
+
 
 section
 
@@ -3516,526 +7749,147 @@ end
 section
 
 noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-def sourceTaylor (a b c d x : ℝ) := a*x+b*x^2+c*x^3+d*x^4
-
-def HasFourCoefficients (f : ℝ → ℝ) (a b c d : ℝ) : Prop :=
-  ∃ ρ M : ℝ, 0<ρ ∧ 0≤ M ∧ ∀ x, |x|<ρ → |f x-sourceTaylor a b c d x|≤ M*|x|^5
-
-theorem hasFourCoefficients_of_derivatives {W : Set ℝ} {f : ℝ → ℝ} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W)
-    (hp : 0 ∈ W) {a b c d : ℝ} (h₀ : f 0=0) (h₁ : iteratedDeriv 1 f 0=a)
-    (h₂ : iteratedDeriv 2 f 0=2*b) (h₃ : iteratedDeriv 3 f 0=6*c) (h₄ : iteratedDeriv 4 f 0=24*d) :
-    HasFourCoefficients f a b c d := by
-  obtain ⟨ρ,M,hρ,hM,hb⟩ := exists_spatialTaylor_bound hW hf hp 4
-  refine ⟨ρ,M,hρ,hM,?_⟩
-  intro x hx
-  have ht : spatialTaylor f 4 0 x=sourceTaylor a b c d x := by
-    simp only [spatialTaylor,Finset.sum_range_succ,Finset.range_zero,Finset.sum_empty,
-      iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod,Finset.prod_const,Finset.card_univ,Fintype.card_fin,
-      iteratedDeriv_zero,h₀,h₁,h₂,h₃,h₄,smul_eq_mul,sourceTaylor]
-    norm_num [Nat.factorial]
-    ring
-  simpa only [zero_add,Real.norm_eq_abs,ht] using hb x hx
-
-theorem log_cosh_coefficients : HasFourCoefficients (fun x : ℝ ↦ Real.log (Real.cosh x)) 0 (1/2) 0 (-1/12) := by
-  let m := fun x : ℝ ↦ Real.log (Real.cosh x)
-  let T := Real.tanh
-  have hm : ContDiff ℝ ∞ m := Real.contDiff_cosh.log (fun x ↦ (Real.cosh_pos x).ne')
-  have d₁ (x : ℝ) : HasDerivAt m (T x) x := by
-    simpa only [m,T,Real.tanh_eq_sinh_div_cosh] using (Real.hasDerivAt_cosh x).log (Real.cosh_pos x).ne'
-  have d₂ (x : ℝ) : HasDerivAt T (1-(T x)^2) x := by
-    have h := (Real.hasDerivAt_sinh x).fun_div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
-    rw [show T=fun u ↦ Real.sinh u/Real.cosh u from funext Real.tanh_eq_sinh_div_cosh]
-    apply h.congr_deriv
-    field_simp [(Real.cosh_pos x).ne'] <;> ring
-  have d₃ (x : ℝ) : HasDerivAt (fun u ↦ 1-(T u)^2) (-2*T x*(1-(T x)^2)) x := by
-    convert ((d₂ x).fun_pow 2).const_sub 1 using 1 <;> first | rfl | ring
-  have t₀ : T 0=0 := Real.tanh_zero
-  have d₄ : HasDerivAt (fun u ↦ -2*T u*(1-(T u)^2)) (-2) 0 := by
-    simpa only [t₀,zero_pow (by norm_num : 2≠0),sub_zero,mul_one,mul_zero,zero_mul,add_zero] using
-      ((d₂ 0).const_mul (-2)).fun_mul (d₃ 0)
-  have h₁ : iteratedDeriv 1 m=T := by rw [iteratedDeriv_one]; exact funext fun x ↦ (d₁ x).deriv
-  have h₂ : iteratedDeriv 2 m=fun x ↦ 1-(T x)^2 := by rw [iteratedDeriv_succ,h₁]; exact funext fun x ↦ (d₂ x).deriv
-  have h₃ : iteratedDeriv 3 m=fun x ↦ -2*T x*(1-(T x)^2) := by rw [iteratedDeriv_succ,h₂]; exact funext fun x ↦ (d₃ x).deriv
-  apply hasFourCoefficients_of_derivatives isOpen_univ hm.contDiffOn (mem_univ 0)
-  · simp [m]
-  · rw [h₁,t₀]
-  · norm_num [h₂,t₀]
-  · norm_num [h₃,t₀]
-  · change iteratedDeriv 4 m 0=_
-    rw [iteratedDeriv_succ,h₃,d₄.deriv]
-    norm_num
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
 open Set
-open scoped ContDiff
 namespace EuclideanMidpointRigidity.Endpoint
 
-def oddTilt (κ : ℝ) (f : ℝ → ℝ) (p s : ℝ) := Real.exp (κ*s)*(f (p+s)-f (p-s))
+structure LinePrimitive (η : ℝ) (f : ℝ → ℝ) where
+  value : ℝ → ℝ
+  slope : ℝ → ℝ
+  position : ∀ s, HasDerivAt value (slope s) s
+  velocity : ∀ s, HasDerivAt slope (η*slope s+f s) s
 
-theorem oddTilt_coefficients {W : Set ℝ} {f : ℝ → ℝ} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W)
-    {p : ℝ} (hp : p ∈ W) (κ : ℝ) :
-    let a := iteratedDeriv 1 f p
-    let c := iteratedDeriv 3 f p
-    HasFourCoefficients (oddTilt κ f p) (2*a) (2*κ*a) (κ^2*a+c/3) ((κ^3*a+κ*c)/3) := by
-  let u := fun s : ℝ ↦ p+s
-  let v := fun s : ℝ ↦ p-s
-  let D := u ⁻¹' W ∩ v ⁻¹' W
-  have hu : ContDiff ℝ ∞ u := contDiff_const.add contDiff_id
-  have hv : ContDiff ℝ ∞ v := contDiff_const.sub contDiff_id
-  have hD : IsOpen D := (hW.preimage hu.continuous).inter (hW.preimage hv.continuous)
-  have h₀ : 0 ∈ D := by simp [D,u,v,hp]
-  have h₁ : ContDiffOn ℝ ∞ (f ∘ u) D := hf.comp hu.contDiffOn (fun _ hx ↦ hx.1)
-  have h₂ : ContDiffOn ℝ ∞ (f ∘ v) D := hf.comp hv.contDiffOn (fun _ hx ↦ hx.2)
-  let F := (f ∘ u)-(f ∘ v)
-  let G := fun s : ℝ ↦ Real.exp (κ*s)
-  have hF : ContDiffOn ℝ ∞ F D := h₁.sub h₂
-  have hG : ContDiff ℝ ∞ G := by dsimp [G]; fun_prop
-  have hsol : ContDiffOn ℝ ∞ (oddTilt κ f p) D := hG.contDiffOn.mul hF
-  have dF (n : ℕ) : iteratedDeriv n F 0=(1-(-1:ℝ)^n)*iteratedDeriv n f p := by
-    rw [show F=(f ∘ u)-(f ∘ v) from rfl,iteratedDeriv_sub ((h₁.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
-      ((h₂.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
-    change iteratedDeriv n (fun s ↦ f (p+s)) 0-iteratedDeriv n (fun s ↦ f (p-s)) 0=_
-    simp only [iteratedDeriv_comp_const_add,iteratedDeriv_comp_const_sub,add_zero,sub_zero,smul_eq_mul]
+def LinePrimitive.add {η : ℝ} {f g : ℝ → ℝ} (P : LinePrimitive η f) (Q : LinePrimitive η g) :
+    LinePrimitive η (fun s ↦ f s+g s) where
+  value s := P.value s+Q.value s
+  slope s := P.slope s+Q.slope s
+  position s := (P.position s).fun_add (Q.position s)
+  velocity s := by
+    apply ((P.velocity s).fun_add (Q.velocity s)).congr_deriv
     ring
-  have dG (n : ℕ) : iteratedDeriv n G 0=κ^n := by simp [G,iteratedDeriv_exp_const_mul]
-  have calcD (n : ℕ) : iteratedDeriv n (oddTilt κ f p) 0=
-      ∑ i ∈ Finset.range (n+1), (n.choose i : ℝ)*κ^i*((1-(-1:ℝ)^(n-i))*iteratedDeriv (n-i) f p) := by
-    change iteratedDeriv n (G*F) 0=_
-    rw [iteratedDeriv_mul (hG.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hF.contDiffAt (hD.mem_nhds h₀)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))]
-    simp only [dG,dF]
-  apply hasFourCoefficients_of_derivatives hD hsol h₀
-  · simp [oddTilt]
-  all_goals rw [calcD] <;> norm_num [Finset.sum_range_succ,Nat.choose] <;> ring
+
+def LinePrimitive.scale {η : ℝ} {f : ℝ → ℝ} (P : LinePrimitive η f) (a : ℝ) :
+    LinePrimitive η (fun s ↦ a*f s) where
+  value s := a*P.value s
+  slope s := a*P.slope s
+  position s := (P.position s).const_mul a
+  velocity s := by
+    apply ((P.velocity s).const_mul a).congr_deriv
+    ring
 
 end EuclideanMidpointRigidity.Endpoint
 
 end
 end
 
-section
 
-noncomputable section
-open Set
-open scoped ContDiff
-namespace EuclideanMidpointRigidity.Endpoint
 
-theorem smooth_line_derivative {W : Set ℝ} {f : ℝ → ℝ} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (n : ℕ) :
-    ContDiffOn ℝ ∞ (iteratedDeriv n f) W := by
-  induction n with
-  | zero => simpa only [iteratedDeriv_zero] using hf
-  | succ n ih => rw [iteratedDeriv_succ]; exact ih.deriv_of_isOpen hW (by simp)
 
-theorem hasDerivAt_line_derivative {W : Set ℝ} {f : ℝ → ℝ} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W)
-    {x : ℝ} (hx : x ∈ W) (n : ℕ) : HasDerivAt (iteratedDeriv n f) (iteratedDeriv (n+1) f x) x := by
-  rw [iteratedDeriv_succ]
-  exact (((smooth_line_derivative hW hf n).contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp)).hasDerivAt
-
-theorem exponential_form_of_third {W : Set ℝ} {f : ℝ → ℝ} {r p : ℝ} (hW : IsOpen W) (hc : IsPreconnected W)
-    (hf : ContDiffOn ℝ ∞ f W) (hp : p ∈ W) (hr : r≠0) (hode : ∀ x ∈ W, iteratedDeriv 3 f x=r^2*iteratedDeriv 1 f x) :
-    ∃ a b c : ℝ, ∀ x ∈ W, f x=a+b*Real.exp (r*x)+c*Real.exp (-(r*x)) := by
-  let g := iteratedDeriv 1 f
-  let k := iteratedDeriv 2 f
-  let A := fun x ↦ r^2*f x-k x
-  let B := fun x ↦ Real.exp (-(r*x))*(k x+r*g x)
-  let C := fun x ↦ Real.exp (r*x)*(k x-r*g x)
-  have constancy (F : ℝ → ℝ) (hF : ∀ x ∈ W, HasDerivAt F 0 x) : ∀ x ∈ W, F x=F p :=
-    fun x hx ↦ hW.is_const_of_deriv_eq_zero hc (fun y hy ↦ (hF y hy).differentiableAt.differentiableWithinAt)
-      (fun y hy ↦ (hF y hy).deriv) hx hp
-  have d0 (x : ℝ) (hx : x ∈ W) : HasDerivAt f (g x) x := by simpa [g] using hasDerivAt_line_derivative hW hf hx 0
-  have d1 (x : ℝ) (hx : x ∈ W) : HasDerivAt g (k x) x := hasDerivAt_line_derivative hW hf hx 1
-  have d2 (x : ℝ) (hx : x ∈ W) : HasDerivAt k (r^2*g x) x := (hode x hx) ▸ hasDerivAt_line_derivative hW hf hx 2
-  have dplus (x : ℝ) : HasDerivAt (fun s ↦ Real.exp (r*s)) (Real.exp (r*x)*r) x := by
-    simpa only [Function.comp_def,id_eq,mul_one] using (Real.hasDerivAt_exp (r*x)).comp x ((hasDerivAt_id x).const_mul r)
-  have dminus (x : ℝ) : HasDerivAt (fun s ↦ Real.exp (-(r*s))) (Real.exp (-(r*x))*(-r)) x := by
-    simpa only [Function.comp_def,id_eq,mul_one] using (Real.hasDerivAt_exp (-(r*x))).comp x ((hasDerivAt_id x).const_mul r).fun_neg
-  have hA := constancy A (fun x hx ↦ by convert ((d0 x hx).const_mul (r^2)).fun_sub (d2 x hx) using 1 <;> first | rfl | ring)
-  have hB := constancy B (fun x hx ↦ by
-    convert (dminus x).fun_mul ((d2 x hx).fun_add ((d1 x hx).const_mul r)) using 1 <;> first | rfl | ring)
-  have hC := constancy C (fun x hx ↦ by
-    convert (dplus x).fun_mul ((d2 x hx).fun_sub ((d1 x hx).const_mul r)) using 1 <;> first | rfl | ring)
-  refine ⟨A p/r^2,B p/(2*r^2),C p/(2*r^2),?_⟩
-  intro x hx
-  rw [← hA x hx,← hB x hx,← hC x hx]
-  dsimp only [A,B,C]
-  rw [Real.exp_neg]
-  field_simp [hr,(Real.exp_pos (r*x)).ne']
-  <;> ring
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
 
 section
 
 noncomputable section
 open Set Filter
 open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.Endpoint
+
+structure RationalJet where
+  value : ℝ → ℝ
+  coeff : ℕ → ℚ
+  smooth : ContDiff ℝ ∞ value
+  correct : ∀ n, iteratedDeriv n value 0=(coeff n:ℝ)
+
+namespace RationalJet
+
+def const (c : ℚ) : RationalJet where
+  value _ := c
+  coeff n := if n=0 then c else 0
+  smooth := contDiff_const
+  correct n := by cases n <;> simp [iteratedDeriv_const]
+
+def time : RationalJet where
+  value x := x
+  coeff n := if n=1 then 1 else 0
+  smooth := contDiff_id
+  correct n := by rw [iteratedDeriv_fun_id_zero]; split <;> norm_num
+
+def add (f g : RationalJet) : RationalJet where
+  value x := f.value x+g.value x
+  coeff n := f.coeff n+g.coeff n
+  smooth := f.smooth.add g.smooth
+  correct n := by
+    rw [iteratedDeriv_fun_add (f.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (g.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),f.correct,g.correct]
+    push_cast
+    rfl
+
+def scale (c : ℚ) (f : RationalJet) : RationalJet where
+  value x := c*f.value x
+  coeff n := c*f.coeff n
+  smooth := contDiff_const.mul f.smooth
+  correct n := by rw [iteratedDeriv_const_mul_field]; simp [f.correct]
+
+def sub (f g : RationalJet) : RationalJet where
+  value x := f.value x-g.value x
+  coeff n := f.coeff n-g.coeff n
+  smooth := f.smooth.sub g.smooth
+  correct n := by
+    rw [iteratedDeriv_fun_sub (f.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) (g.smooth.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),f.correct,g.correct]
+    push_cast
+    rfl
+
+end RationalJet
+end EuclideanMidpointRigidity.Endpoint
+
+end
+end
+
+
+section
+
+noncomputable section
+open Set
+open scoped ContDiff InnerProductSpace
 namespace EuclideanMidpointRigidity
 variable {d : ℕ}
 
-theorem chordEnds_swap (p u : (Space d)) (h : ℝ) : (chordEnds p u h).swap=chordEnds p (-u) h := by
-  apply Prod.ext <;> simp [chordEnds,smul_neg,neg_smul]
+structure TiltData where
+  q : ℝ
+  p₁ : ℝ
+  p₂ : ℝ
+  p₃ : ℝ
+  r₁ : ℝ
+  r₂ : ℝ
+  r₃ : ℝ
 
-theorem LiftedSection.eventually_realized_chords [ScalarJetAmplitude] (S : LiftedSection d) {p : (Space d)} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (D : OrientedEndpointChart S.field p) :
-    let u := (S.a p)⁻¹ • S.axis p
-    ∀ᶠ h in 𝓝[>] (0:ℝ), chordEnds p u h ∈ D.domain ∧
-      RealizedChord S.domain S.field 1 p u h (S.axisSlice p) D.plus ∧
-      RealizedChord S.domain S.field (-1) p (-u) h (S.axisSlice p) D.minus := by
-  let u := (S.a p)⁻¹ • S.axis p
-  obtain ⟨R,hR,hs⟩ := S.small_axial_chords hp hm
-  let ρ := min D.plusRadius D.minusRadius
-  have hρ : 0<ρ := lt_min D.positivePlus D.positiveMinus
-  have h₁ : Continuous (fun h : ℝ ↦ h*‖u‖) := continuous_id.mul continuous_const
-  have h₂ : Continuous (fun h : ℝ ↦ (Real.exp (2*h)-1)*‖u‖) := by fun_prop
-  have h₃ : Continuous (fun h : ℝ ↦ chordEnds p u h) := by unfold chordEnds; fun_prop
-  have hnear₁ : ∀ᶠ h in 𝓝 (0:ℝ), h*‖u‖<ρ := h₁.continuousAt (Iio_mem_nhds (by simpa using hρ : 0*‖u‖<ρ))
-  have hnear₂ : ∀ᶠ h in 𝓝 (0:ℝ), (Real.exp (2*h)-1)*‖u‖<ρ :=
-    h₂.continuousAt (Iio_mem_nhds (by simpa using hρ : (Real.exp (2*0)-1)*‖u‖<ρ))
-  have hD : ∀ᶠ h in 𝓝 (0:ℝ), chordEnds p u h ∈ D.domain :=
-    h₃.continuousAt (D.isOpen.mem_nhds (by simpa [chordEnds] using D.center))
-  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hR),
-    mem_nhdsWithin_of_mem_nhds hnear₁,mem_nhdsWithin_of_mem_nhds hnear₂,mem_nhdsWithin_of_mem_nhds hD] with h hh hsmall hpos hvel hd
-  have hc := hs h ⟨hh,hsmall⟩
-  have hplus : AxialChord S.domain S.field 1 p u h (S.axisSlice p) := by simpa only [one_mul,u] using hc 1 (Or.inl rfl)
-  have hminus : AxialChord S.domain S.field (-1) p (-u) h (S.axisSlice p) := by simpa [u,neg_smul] using hc (-1) (Or.inr rfl)
-  have hP := hplus.short (hpos.trans_le (min_le_left _ _)) (hvel.trans_le (min_le_left _ _))
-  have hM := hminus.short (by simpa only [norm_neg] using hpos.trans_le (min_le_right _ _))
-    (by simpa only [norm_neg] using hvel.trans_le (min_le_right _ _))
-  refine ⟨hd,⟨hplus,D.plusDomain _ hd,D.plusUnique _ hd _ _ hP⟩,⟨hminus,?_,?_⟩⟩
-  · rw [← chordEnds_swap]; exact D.minusDomain _ hd
-  · have hq : IsShortGeodesic S.field (-1) p D.minusRadius (chordEnds p u h).2 (chordEnds p u h).1
-        (axialPosition p (-u) h) (axialVelocity (-u) h) := by simpa only [chordEnds,smul_neg,neg_smul,neg_neg] using hM
-    rw [← chordEnds_swap]
-    exact D.minusUnique _ hd _ _ hq
+namespace TiltData
 
+def eval (D : TiltData) (a b c x y z : ℝ) :=
+  D.q*a*b*c+2*(D.p₁*x*b*c+D.p₂*a*y*c+D.p₃*a*b*z)+2*(D.r₁*a*y*z+D.r₂*x*b*z+D.r₃*x*y*c)
+
+end TiltData
 end EuclideanMidpointRigidity
 
 end
 end
 
-section
 
-noncomputable section
-open Set Filter Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-def lineSpace (W : Set ℝ) (V : Type*) [NormedAddCommGroup V] [NormedSpace ℝ V] : Submodule ℝ (ℝ → V) where
-  carrier := {f | ContDiffOn ℝ ∞ f W ∧ ∀ x ∉ W, f x=0}
-  zero_mem' := ⟨contDiffOn_const,fun _ _ ↦ rfl⟩
-  add_mem' := fun hf hg ↦ ⟨hf.1.add hg.1,fun x hx ↦ by simp only [Pi.add_apply,hf.2 x hx,hg.2 x hx,add_zero]⟩
-  smul_mem' := fun r _ hf ↦ ⟨contDiffOn_const.smul hf.1,fun x hx ↦ by simp only [Pi.smul_apply,hf.2 x hx,smul_zero]⟩
-
-namespace LineSpace
-variable {W : Set ℝ}
-
-def restrict (f : ℝ → V) (hf : ContDiffOn ℝ ∞ f W) : lineSpace W V :=
-  ⟨W.indicator f,hf.congr (fun _ hx ↦ indicator_of_mem hx f),fun _ hx ↦ indicator_of_notMem hx f⟩
-
-@[simp] theorem restrict_apply {f : ℝ → V} (hf : ContDiffOn ℝ ∞ f W) {x : ℝ} (hx : x ∈ W) :
-    (restrict f hf).val x=f x := indicator_of_mem hx f
-
-theorem ext_on {F G : lineSpace W V} (h : EqOn F.val G.val W) : F=G := by
-  apply Subtype.ext
-  funext x
-  by_cases hx : x ∈ W
-  · exact h hx
-  · exact (F.property.2 x hx).trans (G.property.2 x hx).symm
-
-def derivative (hW : IsOpen W) : Module.End ℝ (lineSpace W V) where
-  toFun F := restrict (deriv F.val) (F.property.1.deriv_of_isOpen hW (by simp))
-  map_add' F G := by
-    apply ext_on
-    intro x hx
-    change W.indicator (deriv (F.val+G.val)) x=W.indicator (deriv F.val) x+W.indicator (deriv G.val) x
-    simp only [indicator_of_mem hx]
-    exact deriv_add ((F.property.1.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp))
-      ((G.property.1.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp))
-  map_smul' r F := by
-    apply ext_on
-    intro x hx
-    change W.indicator (deriv (r • F.val)) x=r • W.indicator (deriv F.val) x
-    simp only [indicator_of_mem hx]
-    exact deriv_const_smul r ((F.property.1.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp))
-
-@[simp] theorem derivative_apply (hW : IsOpen W) (F : lineSpace W V) {x : ℝ} (hx : x ∈ W) :
-    ((derivative hW) F).val x=deriv F.val x := indicator_of_mem hx _
-
-theorem pow_derivative_apply (hW : IsOpen W) (F : lineSpace W V) (n : ℕ) {x : ℝ} (hx : x ∈ W) :
-    (((derivative hW)^n) F).val x=iteratedDeriv n F.val x := by
-  induction n generalizing x with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ',Module.End.mul_apply,derivative_apply hW _ hx,iteratedDeriv_succ]
-    have he : (((derivative hW)^n) F).val =ᶠ[𝓝 x] iteratedDeriv n F.val :=
-      (show ∀ᶠ y in 𝓝 x, y ∈ W from hW.mem_nhds hx).mono fun _ hy ↦ ih hy
-    exact he.deriv_eq
-
-def operator (hW : IsOpen W) : ℝ[X] →ₐ[ℝ] Module.End ℝ (lineSpace W V) := aeval (derivative hW)
-
-theorem operator_X_pow (hW : IsOpen W) (F : lineSpace W V) (n : ℕ) {x : ℝ} (hx : x ∈ W) :
-    ((operator hW (X^n)) F).val x=iteratedDeriv n F.val x := by
-  simpa only [operator,map_pow,aeval_X] using pow_derivative_apply hW F n hx
-
-end LineSpace
-
-structure SolvesOn {W : Set ℝ} (hW : IsOpen W) (A : ℝ[X]) (f : ℝ → V) : Prop where
-  smooth : ContDiffOn ℝ ∞ f W
-  equation : LineSpace.operator hW A (LineSpace.restrict f smooth)=0
-
-theorem SolvesOn.of_dvd {W : Set ℝ} {hW : IsOpen W} {A B : ℝ[X]} {f : ℝ → V}
-    (H : SolvesOn hW A f) (h : A ∣ B) : SolvesOn hW B f := by
-  obtain ⟨C,rfl⟩ := h
-  refine ⟨H.smooth,?_⟩
-  rw [mul_comm,map_mul,Module.End.mul_apply,H.equation,map_zero]
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {W U : Set ℝ}
-
-namespace LineSpace
-
-theorem operator_monomial (hW : IsOpen W) (F : lineSpace W V) (r : ℝ) (n : ℕ) {x : ℝ} (hx : x ∈ W) :
-    ((operator hW (C r*X^n)) F).val x=r • iteratedDeriv n F.val x := by
-  rw [map_mul,Module.End.mul_apply]
-  rw [show operator hW (C r)=(algebraMap ℝ (Module.End ℝ (lineSpace W V))) r from aeval_C _ r]
-  change r • ((operator hW (X^n)) F).val x=_
-  rw [operator_X_pow hW F n hx]
-
-theorem operator_sum (hW : IsOpen W) (F : lineSpace W V) (A : ℝ[X]) {N : ℕ} (hN : A.natDegree< N) {x : ℝ} (hx : x ∈ W) :
-    ((operator hW A) F).val x=∑ i ∈ Finset.range N, A.coeff i • iteratedDeriv i F.val x := by
-  let e : lineSpace W V →ₗ[ℝ] V := (LinearMap.proj x).comp (lineSpace W V).subtype
-  let L := (e.comp (LinearMap.applyₗ (R := ℝ) F)).comp (operator hW).toLinearMap
-  have he := congrArg L (A.as_sum_range_C_mul_X_pow' hN)
-  rw [map_sum] at he
-  refine he.trans (Finset.sum_congr rfl (fun n _ ↦ ?_))
-  exact operator_monomial hW F _ n hx
-
-theorem iteratedDeriv_restrict (hW : IsOpen W) {f : ℝ → V} (hf : ContDiffOn ℝ ∞ f W) {x : ℝ} (hx : x ∈ W) (n : ℕ) :
-    iteratedDeriv n (restrict f hf).val x=iteratedDeriv n f x := by
-  have he : (restrict f hf).val =ᶠ[𝓝 x] f :=
-    (show ∀ᶠ t in 𝓝 x, t ∈ W from hW.mem_nhds hx).mono fun _ ht ↦ LineSpace.restrict_apply hf ht
-  exact he.iteratedDeriv_eq n
-
-end LineSpace
-open LineSpace
-
-theorem solvesOn_iff_sum {hW : IsOpen W} {f : ℝ → V} {A : ℝ[X]} (hf : ContDiffOn ℝ ∞ f W) {N : ℕ} (hN : A.natDegree< N) :
-    SolvesOn hW A f ↔ ∀ x ∈ W, ∑ i ∈ Finset.range N, A.coeff i • iteratedDeriv i f x=0 := by
-  have he (x : ℝ) (hx : x ∈ W) := operator_sum hW (restrict f hf) A hN hx
-  constructor
-  · intro H x hx
-    simpa only [H.equation,Submodule.coe_zero,Pi.zero_apply,iteratedDeriv_restrict hW hf hx] using (he x hx).symm
-  · intro H
-    refine ⟨hf,ext_on (fun x hx ↦ ?_)⟩
-    rw [he x hx]
-    change _=(0:V)
-    simpa only [iteratedDeriv_restrict hW hf hx] using H x hx
-
-theorem SolvesOn.mono {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (H : SolvesOn hW A f) (hU : IsOpen U) (hs : U ⊆ W) :
-    SolvesOn hU A f := by
-  apply (solvesOn_iff_sum (H.smooth.mono hs) (Nat.lt_succ_self _)).mpr
-  exact fun x hx ↦ (solvesOn_iff_sum H.smooth (Nat.lt_succ_self _)).mp H x (hs hx)
-
-theorem SolvesOn.congr {hW : IsOpen W} {A : ℝ[X]} {f g : ℝ → V} (H : SolvesOn hW A f) (he : EqOn f g W) :
-    SolvesOn hW A g := by
-  refine ⟨H.smooth.congr (fun _ hx ↦ (he hx).symm),?_⟩
-  have eq : restrict g (H.smooth.congr (fun _ hx ↦ (he hx).symm))=restrict f H.smooth := ext_on (fun x hx ↦ by simp only [LineSpace.restrict_apply _ hx,he hx])
-  rw [eq,H.equation]
-
-theorem SolvesOn.add {hW : IsOpen W} {A : ℝ[X]} {f g : ℝ → V} (H : SolvesOn hW A f) (J : SolvesOn hW A g) :
-    SolvesOn hW A (fun x ↦ f x+g x) := by
-  refine ⟨H.smooth.add J.smooth,?_⟩
-  have e : restrict (fun x ↦ f x+g x) (H.smooth.add J.smooth)=restrict f H.smooth+restrict g J.smooth := by
-    apply ext_on
-    intro x hx
-    simp only [Submodule.coe_add,Pi.add_apply,LineSpace.restrict_apply _ hx]
-  rw [e,map_add,H.equation,J.equation,add_zero]
-
-theorem SolvesOn.smul {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (H : SolvesOn hW A f) (c : ℝ) :
-    SolvesOn hW A (fun x ↦ c • f x) := by
-  refine ⟨contDiffOn_const.smul H.smooth,?_⟩
-  have e : restrict (fun x ↦ c • f x) (contDiffOn_const.smul H.smooth)=c • restrict f H.smooth := by
-    apply ext_on
-    intro x hx
-    simp only [Submodule.coe_smul_of_tower,Pi.smul_apply,LineSpace.restrict_apply _ hx]
-  rw [e,map_smul,H.equation,smul_zero]
-
-theorem solvesOn_zero (hW : IsOpen W) (A : ℝ[X]) : SolvesOn hW A (fun _ ↦ (0:V)) := by
-  refine ⟨contDiffOn_const,?_⟩
-  have hz : restrict (fun _ ↦ (0:V)) (contDiffOn_const (s := W))=0 :=
-    ext_on (fun x hx ↦ LineSpace.restrict_apply _ hx)
-  rw [hz,map_zero]
-
-theorem SolvesOn.integrate {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (hf : ContDiffOn ℝ ∞ f W)
-    (H : SolvesOn hW A (deriv f)) : SolvesOn hW (A*X) f := by
-  have he : derivative hW (restrict f hf)=restrict (deriv f) H.smooth := by
-    apply ext_on
-    intro x hx
-    rw [derivative_apply hW _ hx,LineSpace.restrict_apply _ hx]
-    simpa only [iteratedDeriv_one] using iteratedDeriv_restrict hW hf hx 1
-  refine ⟨hf,?_⟩
-  rw [map_mul,Module.End.mul_apply]
-  rw [show operator hW X=derivative (V := V) hW from aeval_X _,he,H.equation]
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {n : ℕ}
-
-abbrev JetState (n : ℕ) (V : Type*) := Fin (n+1) → V
-
-def companion (c : Fin (n+1) → ℝ) : JetState n V →L[ℝ] JetState n V :=
-  ContinuousLinearMap.pi (Fin.lastCases (-(∑ j, c j • ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n+1) ↦ V) j))
-    (fun i : Fin n ↦ ContinuousLinearMap.proj i.succ))
-
-def lineJet (f : ℝ → V) (s : ℝ) : JetState n V := fun i ↦ iteratedDeriv i.val f s
-
-theorem hasDerivAt_lineJet {W : Set ℝ} {f : ℝ → V} {A : ℝ[X]} {hW : IsOpen W}
-    (H : SolvesOn hW A f) (hA : A.Monic) (hdeg : A.natDegree=n+1) {s : ℝ} (hs : s ∈ W) :
-    HasDerivAt (lineJet (n := n) f) ((companion (fun j : Fin (n+1) ↦ A.coeff j)) (lineJet f s)) s := by
-  have hsm (m : ℕ) : ContDiffOn ℝ ∞ (iteratedDeriv m f) W := by
-    induction m with
-    | zero => simpa only [iteratedDeriv_zero] using H.smooth
-    | succ m ih => rw [iteratedDeriv_succ]; exact ih.deriv_of_isOpen hW (by simp)
-  have hd (m : ℕ) : HasDerivAt (iteratedDeriv m f) (iteratedDeriv (m+1) f s) s := by
-    rw [iteratedDeriv_succ]; exact (((hsm m).contDiffAt (hW.mem_nhds hs)).differentiableAt (by simp)).hasDerivAt
-  apply hasDerivAt_pi.mpr
-  intro i
-  induction i using Fin.lastCases with
-  | cast j =>
-    simpa only [companion,ContinuousLinearMap.pi_apply,Fin.lastCases_castSucc,ContinuousLinearMap.proj_apply,lineJet,Fin.val_castSucc,Fin.val_succ] using hd j.val
-  | last =>
-    have h := (solvesOn_iff_sum H.smooth (show A.natDegree<(n+1)+1 by omega)).mp H s hs
-    have hlead : A.coeff (n+1)=1 := hdeg ▸ hA.coeff_natDegree
-    rw [Finset.sum_range_succ,hlead,one_smul] at h
-    have he : iteratedDeriv (n+1) f s= -(∑ j : Fin (n+1), A.coeff j • iteratedDeriv j f s) := by
-      rw [Fin.sum_univ_eq_sum_range (fun k : ℕ ↦ A.coeff k • iteratedDeriv k f s)]
-      exact eq_neg_of_add_eq_zero_right h
-    simpa only [companion,ContinuousLinearMap.pi_apply,Fin.lastCases_last,neg_apply,ContinuousLinearMap.sum_apply,
-      smul_apply,ContinuousLinearMap.proj_apply,lineJet,Fin.val_last] using he ▸ hd n
-
-variable [CompleteSpace V]
-
-def companionSolution (c : Fin (n+1) → ℝ) (v : JetState n V) (s : ℝ) : V :=
-  (NormedSpace.exp (s • companion c) v) 0
-
-theorem linear_flow_eq {Y : ℝ → V} {W : Set ℝ} (hW : IsOpen W) (hc : IsPreconnected W)
-    (h₀ : 0 ∈ W) (A : V →L[ℝ] V) (hY : ∀ s ∈ W, HasDerivAt Y (A (Y s)) s) {s : ℝ} (hs : s ∈ W) :
-    Y s=NormedSpace.exp (s • A) (Y 0) := by
-  let B := fun t : ℝ ↦ NormedSpace.exp (t • (-A))
-  let F := fun t ↦ B t (Y t)
-  have dF (t : ℝ) (ht : t ∈ W) : HasDerivAt F 0 t := by
-    have h := (hasDerivAt_exp_smul_const (𝕂 := ℝ) (-A) t).clm_apply (hY t ht)
-    convert h using 1
-    change (0:V)=(B t*(-A)) (Y t)+B t (A (Y t))
-    simp only [mul_apply_eq_comp,neg_apply,map_neg,neg_add_cancel]
-  have H := hW.is_const_of_deriv_eq_zero hc (fun t ht ↦ (dF t ht).differentiableAt.differentiableWithinAt)
-    (fun t ht ↦ (dF t ht).deriv) hs h₀
-  have e₀ : F 0=Y 0 := by simp [F,B,NormedSpace.exp_zero]
-  have hmul : NormedSpace.exp (s • A)*B s=1 := by
-    have hr (L : V →L[ℝ] V) : L ∈ Metric.eball 0 (NormedSpace.expSeries ℝ (V →L[ℝ] V)).radius := by
-      rw [NormedSpace.expSeries_radius_eq_top,Metric.eball_top_eq_univ]; exact mem_univ _
-    dsimp only [B]; rw [smul_neg,← NormedSpace.exp_add_of_commute_of_mem_ball (Commute.refl _).neg_right (hr _) (hr _),add_neg_cancel,NormedSpace.exp_zero]
-  calc
-    Y s = (NormedSpace.exp (s • A)*B s) (Y s) := by rw [hmul]; rfl
-    _ = NormedSpace.exp (s • A) (F s) := rfl
-    _ = _ := by rw [H,e₀]
-
-theorem SolvesOn.eventually_companionSolution {W : Set ℝ} {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V} (H : SolvesOn hW A f)
-    (h₀ : 0 ∈ W) (hA : A.Monic) (hdeg : A.natDegree=n+1) :
-    ∀ᶠ s in 𝓝 (0:ℝ), f s=companionSolution (fun j : Fin (n+1) ↦ A.coeff j) (lineJet f 0) s := by
-  obtain ⟨δ,hδ,hB⟩ := Metric.mem_nhds_iff.mp (hW.mem_nhds h₀)
-  filter_upwards [ball_mem_nhds (0:ℝ) hδ] with s hs
-  have eq := linear_flow_eq (Y := lineJet (n := n) f) isOpen_ball (convex_ball (0:ℝ) δ).isPreconnected (mem_ball_self hδ)
-    (companion (fun j : Fin (n+1) ↦ A.coeff j)) (fun t ht ↦ hasDerivAt_lineJet H hA hdeg (hB ht)) hs
-  exact congrArg (fun z : JetState n V ↦ z 0) eq
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
 
 section
 
 noncomputable section
 open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-variable {Y V : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y] [NormedAddCommGroup V] [NormedSpace ℝ V]
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity.Horizontal
+variable {d : ℕ}
 
-def timeJet (F : Y × ℝ → V) : ℕ → Y × ℝ → V
-  | 0 => F
-  | n+1 => fun z ↦ fderiv ℝ (timeJet F n) z (0,1)
+theorem hasDerivAt_profile {c : ℝ → (Cubic d)} {h : ℝ → (Space d)} {t : ℝ} {b : (Cubic d)} {v : (Space d)}
+    (hc : HasDerivAt c b t) (hh : HasDerivAt h v t) : HasDerivAt (fun s ↦ directionProfile (h s) (c s))
+      (directionProfile (h t) b+3*⟪v,K (c t) (h t) (h t)⟫_ℝ) t := by
+  simp only [directionProfile_apply]
+  convert! (hasDerivAt_K hc hh hh).inner ℝ hh using 1
+  simp only [inner_add_left,K_symm (c t) v (h t),K_selfAdjoint (c t) (h t) v (h t)]
+  linarith only [real_inner_comm (K (c t) (h t) (h t)) v]
 
-theorem smooth_timeJet {D : Set (Y × ℝ)} {F : Y × ℝ → V} (hD : IsOpen D) (hF : ContDiffOn ℝ ∞ F D) (n : ℕ) :
-    ContDiffOn ℝ ∞ (timeJet F n) D := by
-  induction n with
-  | zero => exact hF
-  | succ n ih => exact (ih.fderiv_of_isOpen hD (by simp)).clm_apply contDiffOn_const
-
-theorem timeJet_eq {D : Set (Y × ℝ)} {F : Y × ℝ → V} (hD : IsOpen D) (hF : ContDiffOn ℝ ∞ F D)
-    (n : ℕ) {y : Y} {t : ℝ} (hz : (y,t) ∈ D) : timeJet F n (y,t)=iteratedDeriv n (fun s ↦ F (y,s)) t := by
-  induction n generalizing t with
-  | zero => rfl
-  | succ n ih =>
-    have hd : HasDerivAt (fun s : ℝ ↦ (y,s)) (0,1) t := (hasDerivAt_const t y).prodMk (hasDerivAt_id t)
-    have dh := (((smooth_timeJet hD hF n).contDiffAt (hD.mem_nhds hz)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t hd
-    have near : ∀ᶠ s in 𝓝 t, (y,s) ∈ D := (continuous_const.prodMk continuous_id).continuousAt (hD.mem_nhds hz)
-    have he : (fun s ↦ timeJet F n (y,s))=ᶠ[𝓝 t] iteratedDeriv n (fun s ↦ F (y,s)) :=
-      near.mono fun s hs ↦ ih hs
-    exact dh.deriv.symm.trans (he.deriv_eq.trans (by rw [iteratedDeriv_succ]))
-
-theorem smooth_line_initial_jet {Ω : Set Y} {C : Y → V} {u : Y → Y} (hΩ : IsOpen Ω)
-    (hC : ContDiffOn ℝ ∞ C Ω) (hu : ContDiffOn ℝ ∞ u Ω) (n : ℕ) :
-    ContDiffOn ℝ ∞ (fun y ↦ lineJet (n := n) (fun t ↦ C (y+t • u y)) 0) Ω := by
-  let V₀ : Set (Y × ℝ) := Prod.fst ⁻¹' Ω
-  let L := fun z : Y × ℝ ↦ z.1+z.2 • u z.1
-  let D := V₀ ∩ L ⁻¹' Ω
-  let F := C ∘ L
-  have hV : IsOpen V₀ := hΩ.preimage continuous_fst
-  have hL : ContDiffOn ℝ ∞ L V₀ := contDiffOn_fst.add (contDiffOn_snd.smul (hu.comp contDiffOn_fst (fun _ hx ↦ hx)))
-  have hD : IsOpen D := hL.continuousOn.isOpen_inter_preimage hV hΩ
-  have hF : ContDiffOn ℝ ∞ F D := hC.comp (hL.mono inter_subset_left) (fun _ hx ↦ hx.2)
-  have h0 (y : Y) (hy : y ∈ Ω) : (y,(0:ℝ)) ∈ D := ⟨hy,by simpa [L] using hy⟩
-  apply contDiffOn_pi.mpr
-  intro i
-  apply ((smooth_timeJet hD hF i.val).comp (contDiffOn_id.prodMk contDiffOn_const) h0).congr
-  exact fun y hy ↦ (timeJet_eq hD hF i.val (h0 y hy)).symm
-
-end EuclideanMidpointRigidity.Endpoint
+end EuclideanMidpointRigidity.Horizontal
 
 end
 end
@@ -4148,1411 +8002,13 @@ end EuclideanMidpointRigidity
 end
 end
 
-section
 
-noncomputable section
-open scoped InnerProductSpace
-namespace EuclideanMidpointRigidity
-open Quartic
-variable {d : ℕ}
 
-private theorem axial_quartic_pair {C : Cubic d} {J : (Space d) →L[ℝ] Cubic d} {u x y z : (Space d)} {a b c : ℝ}
-    (h₄ : ∀ v, obstruction C J v=0) (hu : K C u u=u)
-    (hJ : ∀ v, K (J v) u u=0) (hU : ∀ v, K (J u) u v=0)
-    (hx : K C u x=a • x) (hy : K C u y=b • y) (hz : K C u z=c • z) :
-    (4*c+10-8*a-8*b)*jetEntry J u x y z+
-    (4*c+20*a-8*b-4)*jetEntry J x u y z+(4*c+20*b-8*a-4)*jetEntry J y u x z=0 := by
-  have h := row211_zero h₄ z u x y
-  have trans (v : (Space d)) : ⟪K C u v,z⟫_ℝ =c*⟪v,z⟫_ℝ := by rw [K_selfAdjoint,hz,real_inner_smul_right]
-  have hz₀ (v : (Space d)) : K C v 0=0 := map_zero _
-  simp only [row211,term,K_symm C x u,K_symm C y u,hu,hx,hy,trans,map_smul,K_smul_coeff,K_smul_right,
-    K_symm (J u) y u,K_symm (J u) x u,K_symm (J x) y u,K_symm (J y) x u,K_symm (J u) y x,
-    hU,hJ,hz₀,inner_zero_left,real_inner_smul_left,mul_zero,zero_mul,add_zero,zero_add,sub_zero] at h
-  dsimp only [jetEntry,cubicEntry]
-  linarith only [h]
 
-theorem axial_quartic_recovery {C : Cubic d} {J : (Space d) →L[ℝ] Cubic d} {u x y z : (Space d)} {a b c : ℝ}
-    (h₄ : ∀ v, obstruction C J v=0) (hu : K C u u=u)
-    (hJ : ∀ v, K (J v) u u=0) (hU : ∀ v, K (J u) u v=0)
-    (hx : K C u x=a • x) (hy : K C u y=b • y) (hz : K C u z=c • z) :
-    3*(5-2*(a+b+c))*jetEntry J u x y z+
-      (20*a-2*b-2*c-4)*jetEntry J x u y z+
-      (20*b-2*c-2*a-4)*jetEntry J y u z x+
-      (20*c-2*a-2*b-4)*jetEntry J z u x y=0 := by
-  have h₁ := axial_quartic_pair h₄ hu hJ hU hx hy hz
-  have h₂ := axial_quartic_pair h₄ hu hJ hU hy hz hx
-  have h₃ := axial_quartic_pair h₄ hu hJ hU hz hx hy
-  have cyc (l i j k : (Space d)) : jetEntry J l j k i=jetEntry J l i j k := by
-    rw [jetEntry_swap₂ J l j k i,jetEntry_swap₁ J l j i k]
-  rw [cyc u x y z] at h₂
-  rw [← cyc u z x y] at h₃
-  rw [jetEntry_swap₂ J y u x z] at h₁
-  rw [jetEntry_swap₂ J z u y x] at h₂
-  rw [jetEntry_swap₂ J x u z y] at h₃
-  linarith only [h₁,h₂,h₃]
 
-end EuclideanMidpointRigidity
 
-end
-end
 
-section
 
-noncomputable section
-open Set Filter
-open scoped ContDiff InnerProductSpace Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-variable {d : ℕ}
-
-theorem translationSource_neg (C : (Space d) → Cubic d) (p u l w o : (Space d)) (s : ℝ) :
-    translationSource C p (-u) l w o s=translationSource C p u l w o (-s) := by
-  simp only [translationSource,secondProduct,smul_neg,neg_smul,K_neg_left,K_neg_right,neg_neg]
-
-theorem tiltSource_neg (C : (Space d) → Cubic d) (p u l w o : (Space d)) (s : ℝ) :
-    tiltSource C p (-u) l w o s= -tiltSource C p u l w o (-s) := by
-  simp only [tiltSource,firstProduct,smul_neg,neg_smul,K_neg_left,inner_neg_right]
-
-theorem OrientedEndpointChart.reflected_response {Ω : Set (Space d)} {C : (Space d) → Cubic d} {p u : (Space d)} {h : ℝ}
-    {B : (Space d) →L[ℝ] (Space d)} (D : OrientedEndpointChart C p) (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
-    (hd : chordEnds p u h ∈ D.domain) (J : RealizedChord Ω C 1 p u h B D.plus)
-    (L : RealizedChord Ω C (-1) p (-u) h B D.minus)
-    (l w o : (Space d)) {b c : ℝ} (hw : B w=b • w) (ho : B o=c • o)
-    (T R : ChordProfile (1-2*b)) (h₁ : R.value (-h)=T.value h) (h₂ : R.value h=T.value (-h)) :
-    let Q := translationSource C p u l w o
-    let P := tiltSource C p u l w o
-    VanishingResponse (1-2*c) h (fun s ↦ -T.value s*Q s+R.value s*Q (-s)-
-      2*(T.slope s*P s+R.slope s*P (-s))) := by
-  obtain ⟨x,v,hx,ex⟩ := J.projected_response hΩ hC l w o hw ho T
-  obtain ⟨y,z,hy,ey⟩ := L.projected_response hΩ hC l w o hw ho R
-  refine ⟨fun s ↦ x s+y s,fun s ↦ v s+z s,?_,?_⟩
-  · convert hx.add hy using 1
-    funext s
-    rw [translationSource_neg,tiltSource_neg]
-    ring
-  · change x _+y _=0
-    rw [ex,ey,h₁,h₂,← chordEnds_swap,← inner_add_right]
-    have he := D.mixed_variation_law hd (l,l) (T.value (-h) • w,T.value h • w)
-    simp only [Prod.swap_prod_mk] at he
-    rw [he,inner_zero_right]
-
-def Endpoint.constantProfile (κ : ℝ) : ChordProfile κ where
-  value := fun _ ↦ 1
-  slope := fun _ ↦ 0
-  first s := hasDerivAt_const s 1
-  second s := by simpa only [mul_zero] using hasDerivAt_const s (0:ℝ)
-
-theorem LiftedSection.eventually_reflected_responses [ScalarJetAmplitude] (S : LiftedSection d) {p : (Space d)}
-    (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) (D : OrientedEndpointChart S.field p)
-    (l w o : (Space d)) {b c : ℝ} (hw : S.axisSlice p w=b • w) (ho : S.axisSlice p o=c • o) :
-    let u := (S.a p)⁻¹ • S.axis p
-    let Q := translationSource S.field p u l w o
-    let P := tiltSource S.field p u l w o
-    let κ := 1-2*b
-    ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse (1-2*c) h (fun s ↦ -Q s+Q (-s)) ∧
-      VanishingResponse (1-2*c) h (fun s ↦ -tiltValue κ h s*Q s+(1-tiltValue κ h s)*Q (-s)-
-        2*(tiltFactor κ h*Real.exp (κ*s))*(P s-P (-s))) := by
-  dsimp only
-  filter_upwards [S.eventually_realized_chords hp hm D] with h ⟨hd,J,L⟩
-  have hp₁ := D.reflected_response S.isOpen S.smooth hd J L l w o hw ho
-    (constantProfile _) (constantProfile _) rfl rfl
-  let T := rightTilt (1-2*b) h
-  have hleft : T.value (-h)=0 := tiltValue_left _ _
-  have hright : T.value h=1 := tiltValue_right _ J.positive
-  have hp₂ := D.reflected_response S.isOpen S.smooth hd J L l w o hw ho T T.complement
-    (by simp [ChordProfile.complement,hleft,hright]) (by simp [ChordProfile.complement,hleft,hright])
-  refine ⟨?_,?_⟩
-  · simpa only [constantProfile,neg_mul,one_mul,zero_mul,add_zero,sub_zero,mul_zero] using hp₁
-  · convert hp₂ using 1
-    funext s
-    dsimp only [T,rightTilt,ChordProfile.complement]
-    ring
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Polynomial
-namespace EuclideanMidpointRigidity.Endpoint
-
-def responsePolynomial (η a b c d h : ℝ) : ℝ[X] :=
-  C (h^3)*v₁ a+C (h^4)*v₂ η a b+C (h^5)*v₃ η a b c+C (h^6)*v₄ η a b c d
-
-theorem responsePolynomial_endpoint (η a b c d h x : ℝ) (hx : x= -1 ∨ x=1) :
-    (responsePolynomial η a b c d h).eval x=0 := by
-  obtain ⟨h₁,h₂,h₃,h₄⟩ := coefficient_endpoints η a b c d x hx
-  simp [responsePolynomial,h₁,h₂,h₃,h₄]
-
-theorem responsePolynomial_equation (η a b c d h x : ℝ) :
-    let p := responsePolynomial η a b c d h
-    p.derivative.derivative.eval x=h*η*p.derivative.eval x+h^2*sourceTaylor a b c d (h*x)-
-      h^7*η*(v₄ η a b c d).derivative.eval x := by
-  obtain ⟨h₁,h₂,h₃,h₄⟩ := coefficient_equations η a b c d
-  simp only [responsePolynomial,derivative_add,derivative_C_mul,h₁,h₂,h₃,h₄,eval_add,eval_mul,
-    eval_C,eval_X,eval_pow,sourceTaylor]
-  ring
-
-theorem polynomial_interval_bound (p : ℝ[X]) : ∃ L : ℝ, 0≤ L ∧ ∀ x ∈ Icc (-1:ℝ) 1, |p.eval x|≤ L := by
-  obtain ⟨x,_,hx⟩ := isCompact_Icc.exists_isMaxOn (show (Icc (-1:ℝ) 1).Nonempty from ⟨0,by norm_num⟩)
-    p.continuous.continuousOn.abs
-  exact ⟨_,abs_nonneg _,fun t ht ↦ hx ht⟩
-
-theorem responsePolynomial_slope_bound (η a b c d : ℝ) :
-    ∃ L : ℝ, 0≤ L ∧ ∀ h ∈ Icc (0:ℝ) 1, ∀ x ∈ Icc (-1:ℝ) 1,
-      |(responsePolynomial η a b c d h).derivative.eval x|≤ L*h^3 := by
-  obtain ⟨L₁,h₁,e₁⟩ := polynomial_interval_bound (v₁ a).derivative
-  obtain ⟨L₂,h₂,e₂⟩ := polynomial_interval_bound (v₂ η a b).derivative
-  obtain ⟨L₃,h₃,e₃⟩ := polynomial_interval_bound (v₃ η a b c).derivative
-  obtain ⟨L₄,h₄,e₄⟩ := polynomial_interval_bound (v₄ η a b c d).derivative
-  refine ⟨L₁+L₂+L₃+L₄,by positivity,?_⟩
-  intro h hh x hx
-  have hp (n : ℕ) (hn : 3≤ n) (v L : ℝ) (hv : |v|≤ L) : |h^n*v|≤ L*h^3 := by
-    rw [abs_mul,abs_of_nonneg (pow_nonneg hh.1 n),mul_comm]
-    exact mul_le_mul hv (pow_le_pow_of_le_one hh.1 hh.2 hn) (pow_nonneg hh.1 _) ((abs_nonneg _).trans hv)
-  simp only [responsePolynomial,derivative_add,derivative_C_mul,eval_add,eval_mul,eval_C]
-  apply (abs_add_le _ _).trans
-  apply (add_le_add (abs_add_le _ _) (le_refl _)).trans
-  apply (add_le_add (add_le_add (abs_add_le _ _) (le_refl _)) (le_refl _)).trans
-  simp only [add_mul]
-  exact add_le_add (add_le_add (add_le_add (hp 3 (by decide) _ _ (e₁ x hx)) (hp 4 (by decide) _ _ (e₂ x hx)))
-    (hp 5 (by decide) _ _ (e₃ x hx))) (hp 6 (by decide) _ _ (e₄ x hx))
-
-theorem responsePolynomial_midpoint (η a b c d : ℝ) :
-    ∃ r : ℝ → ℝ, Continuous r ∧ ∀ h : ℝ,
-      (responsePolynomial η a b c d h).eval (h/2-h^3/12)=
-        h^4*fourth η a b+h^6*sixth η a b c d+h^8*r h := by
-  let A := a/6
-  let B := η*a/24+b/12
-  let D := η*a/12
-  let F := η^2*a/120+η*b/60+c/20
-  let G := η^2*a/36
-  let H := η^3*a/720+η^2*b/360+η*c/120+d/30
-  let I := η^3*a/144
-  let J := 7*η^3*a/720-η^2*b/120-η*c/40
-  let r := fun h : ℝ ↦
-    let g := 1/2-h^2/12;
-    -(A*(g^2+g/2+1/4)-D*(g+1/2)-F+G)/12+
-      B*g^4-G*g^3+J*g^2+h^2*(F*g^5-I*g^4)+h^4*H*g^6
-  refine ⟨r,by dsimp [r]; fun_prop,?_⟩
-  intro h
-  simp only [responsePolynomial,eval_add,eval_sub,eval_mul,eval_pow,eval_C,eval_X,eval_one,v₁,v₂,v₃,v₄,
-    fourth_eq,sixth_eq,r,A,B,D,F,G,H,I,J]
-  ring
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-namespace EuclideanMidpointRigidity.Endpoint
-
-theorem scalar_dirichlet_small_drift {y v f : ℝ → ℝ} {k R : ℝ} (hk : |k|≤1/4)
-    (dy : ∀ t ∈ Icc (-1:ℝ) 1, HasDerivAt y (v t) t)
-    (dv : ∀ t ∈ Icc (-1:ℝ) 1, HasDerivAt v (k*v t+f t) t)
-    (hf : ∀ t ∈ Icc (-1:ℝ) 1, |f t|≤ R) (hl : y (-1)=0) (hr : y 1=0) :
-    ∀ t ∈ Icc (-1:ℝ) 1, |y t|≤8*R := by
-  let T := Icc (-1:ℝ) 1
-  have hne : T.Nonempty := ⟨0,by norm_num [T]⟩
-  obtain ⟨c,hc,hm⟩ := isCompact_Icc.exists_isMaxOn hne (HasDerivAt.continuousOn dv).abs
-  have hV (t : ℝ) (ht : t ∈ T) : |v t|≤|v c| := hm ht
-  obtain ⟨z,hz,dz⟩ := exists_hasDerivAt_eq_zero (by norm_num : (-1:ℝ)<1)
-    (HasDerivAt.continuousOn dy) (hl.trans hr.symm) (fun x hx ↦ dy x (Ioo_subset_Icc_self hx))
-  have hTz : z ∈ T := Ioo_subset_Icc_self hz
-  have diam {a b : ℝ} (ha : a ∈ T) (hb : b ∈ T) : ‖a-b‖≤2 := by
-    rw [Real.norm_eq_abs]; exact abs_le.mpr ⟨by linarith [ha.1,hb.2],by linarith [ha.2,hb.1]⟩
-  have hd (t : ℝ) (ht : t ∈ T) : ‖k*v t+f t‖≤|k| * |v c|+R := by
-    rw [Real.norm_eq_abs]
-    exact (abs_add_le _ _).trans (add_le_add (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left (hV t ht) (abs_nonneg _)) (hf t ht))
-  have hR : 0≤ R := (abs_nonneg (f c)).trans (hf c hc)
-  have slope := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (fun t ht ↦ (dv t ht).hasDerivWithinAt) hd
-    (convex_Icc (-1:ℝ) 1) hTz hc
-  rw [dz,sub_zero,Real.norm_eq_abs] at slope
-  have hvc := slope.trans (mul_le_mul_of_nonneg_left (diam hc hTz) (by positivity))
-  have hb : |v c|≤4*R := by nlinarith only [hvc,mul_le_mul_of_nonneg_right hk (abs_nonneg (v c))]
-  intro t ht
-  have hpos := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le (fun s hs ↦ (dy s hs).hasDerivWithinAt)
-    (fun s hs ↦ (show ‖v s‖≤|v c| from hV s hs)) (convex_Icc (-1:ℝ) 1) (left_mem_Icc.mpr (by norm_num)) ht
-  rw [hl,sub_zero,Real.norm_eq_abs] at hpos
-  have hdist := diam ht (left_mem_Icc.mpr (by norm_num) : (-1:ℝ) ∈ T)
-  linarith only [hpos.trans (mul_le_mul_of_nonneg_left hdist (abs_nonneg _)),hb]
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-theorem scaled_line_mem {h t : ℝ} (hh : 0≤ h) (ht : t ∈ Icc (-1:ℝ) 1) : h*t ∈ Icc (-h) h := by
-  exact ⟨by simpa using mul_le_mul_of_nonneg_left ht.1 hh,by simpa using mul_le_mul_of_nonneg_left ht.2 hh⟩
-
-theorem scaled_midpoint_mem {h : ℝ} (hh : 0< h) : Real.log (Real.cosh h)/h ∈ Icc (-1:ℝ) 1 := by
-  have hb := chordParameter_bounds hh.le (show (1/2:ℝ) ∈ Icc 0 1 by norm_num)
-  rw [chordParameter_half] at hb
-  exact ⟨(le_div_iff₀ hh).mpr (by simpa using hb.1),(div_le_iff₀ hh).mpr (by simpa using hb.2)⟩
-
-theorem dirichlet_polynomial_comparison {f : ℝ → ℝ} {a b c d : ℝ} (hf : HasFourCoefficients f a b c d) (η : ℝ) :
-    ∃ M : ℝ, 0≤ M ∧ ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h f →
-      |(responsePolynomial η a b c d h).eval (Real.log (Real.cosh h)/h)|≤ M*h^7 := by
-  obtain ⟨ρ,K,hρ,hK,hf⟩ := hf
-  obtain ⟨L,hL,hl⟩ := polynomial_interval_bound (v₄ η a b c d).derivative
-  let M := K+|η| * L
-  have hM : 0≤ M := by dsimp [M]; positivity
-  refine ⟨8*M,by positivity,?_⟩
-  have near : ∀ᶠ h in 𝓝 (0:ℝ), |h*η|<1/4 :=
-    (continuous_id.mul continuous_const).abs.continuousAt (Iio_mem_nhds (by norm_num : |0*η|<(1:ℝ)/4))
-  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hρ),mem_nhdsWithin_of_mem_nhds near] with h hpos hsmall hη
-  intro ⟨X,V,hsol,hmid⟩
-  have hh : 0< h := hpos
-  let p := responsePolynomial η a b c d h
-  let y := fun t ↦ X (h*t)-p.eval t
-  let v := fun t ↦ h*V (h*t)-p.derivative.eval t
-  let g := fun t ↦ h^2*(f (h*t)-sourceTaylor a b c d (h*t))+h^7*η*(v₄ η a b c d).derivative.eval t
-  have dh (t : ℝ) : HasDerivAt (fun s ↦ h*s) h t := by simpa using (hasDerivAt_id t).const_mul h
-  have dy (t : ℝ) (ht : t ∈ Icc (-1:ℝ) 1) : HasDerivAt y (v t) t := by
-    have H := ((hsol.position _ (scaled_line_mem hh.le ht)).comp t (dh t)).fun_sub (p.hasDerivAt t)
-    convert H using 1 <;> first | rfl | dsimp [v]; ring
-  have dv (t : ℝ) (ht : t ∈ Icc (-1:ℝ) 1) : HasDerivAt v (h*η*v t+g t) t := by
-    have H := (((hsol.velocity _ (scaled_line_mem hh.le ht)).comp t (dh t)).const_mul h).fun_sub (p.derivative.hasDerivAt t)
-    change HasDerivAt v (h*((η*V (h*t)+f (h*t))*h)-p.derivative.derivative.eval t) t at H
-    convert H using 1
-    change _=h*((η*V (h*t)+f (h*t))*h)-p.derivative.derivative.eval t
-    have he := responsePolynomial_equation η a b c d h t
-    change p.derivative.derivative.eval t=_ at he
-    rw [he]
-    dsimp only [v,g,p]
-    ring
-  have hg (t : ℝ) (ht : t ∈ Icc (-1:ℝ) 1) : |g t|≤ M*h^7 := by
-    have ht' := scaled_line_mem hh.le ht
-    have hab : |h*t|≤ h := abs_le.mpr ht'
-    have hsource := (hf _ (hab.trans_lt hsmall)).trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) hab 5) hK)
-    apply (abs_add_le _ _).trans
-    simp only [abs_mul,abs_of_nonneg (pow_nonneg hh.le 2),abs_of_nonneg (pow_nonneg hh.le 7)]
-    calc
-      _ ≤ h^2*(K*h^5)+(h^7*|η|)*L := add_le_add (mul_le_mul_of_nonneg_left hsource (sq_nonneg _))
-        (mul_le_mul_of_nonneg_left (hl t ht) (by positivity))
-      _ = _ := by dsimp [M]; ring
-  have hlft : y (-1)=0 := by simp only [y,p,mul_neg_one,hsol.left,responsePolynomial_endpoint _ _ _ _ _ _ _ (Or.inl rfl),sub_self]
-  have hrgt : y 1=0 := by simp only [y,p,mul_one,hsol.right,responsePolynomial_endpoint _ _ _ _ _ _ _ (Or.inr rfl),sub_self]
-  let z := Real.log (Real.cosh h)/h
-  have hz : h*z=Real.log (Real.cosh h) := by dsimp [z]; field_simp
-  have H := scalar_dirichlet_small_drift hη.le dy dv hg hlft hrgt z (scaled_midpoint_mem hh)
-  change |X (h*z)-p.eval z|≤_ at H
-  rw [hz,hmid,zero_sub,abs_neg] at H
-  simpa only [mul_assoc] using H
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-private theorem midpoint_evaluation_error (η a b c d : ℝ) :
-    ∃ M : ℝ, 0≤ M ∧ ∀ᶠ h in 𝓝[>] (0:ℝ),
-      let p := responsePolynomial η a b c d h
-      |p.eval (h/2-h^3/12)-p.eval (Real.log (Real.cosh h)/h)|≤ M*h^7 := by
-  obtain ⟨ρ,K,hρ,hK,hlog⟩ := log_cosh_coefficients
-  obtain ⟨L,hL,hder⟩ := responsePolynomial_slope_bound η a b c d
-  refine ⟨L*K,by positivity,?_⟩
-  filter_upwards [self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hρ),
-    mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0:ℝ)<1))] with h hpos hsmall hsmall₁
-  have hh : 0< h := hpos
-  have h₁ : h≤1 := hsmall₁.le
-  let z := Real.log (Real.cosh h)/h
-  let t := h/2-h^3/12
-  let p := responsePolynomial η a b c d h
-  have hz : z ∈ Icc (-1:ℝ) 1 := scaled_midpoint_mem hh
-  have ht : t ∈ Icc (-1:ℝ) 1 := by
-    have hb : h^3≤1 := pow_le_one₀ hh.le h₁
-    dsimp only [t]; constructor <;> nlinarith only [hh,h₁,hb,pow_nonneg hh.le 3]
-  have hlog' := hlog h (by rwa [abs_of_pos hh])
-  rw [abs_of_pos hh] at hlog'
-  have he : Real.log (Real.cosh h)-sourceTaylor 0 (1/2) 0 (-1/12) h=h*(z-t) := by
-    dsimp [z,t,sourceTaylor]; field_simp; ring
-  rw [he,abs_mul,abs_of_pos hh] at hlog'
-  have hdist : |t-z|≤ K*h^4 := by
-    rw [abs_sub_comm]
-    apply le_of_mul_le_mul_left (a := h) _ hh
-    nlinarith only [hlog']
-  have hd := Convex.norm_image_sub_le_of_norm_hasDerivWithin_le
-    (fun x (_ : x ∈ Icc (-1:ℝ) 1) ↦ (p.hasDerivAt x).hasDerivWithinAt)
-    (fun x hx ↦ (show ‖p.derivative.eval x‖≤ L*h^3 from hder h ⟨hh.le,h₁⟩ x hx))
-    (convex_Icc (-1:ℝ) 1) hz ht
-  change |p.eval t-p.eval z|≤_
-  rw [Real.norm_eq_abs,Real.norm_eq_abs] at hd
-  exact (hd.trans (mul_le_mul_of_nonneg_left hdist (by positivity))).trans_eq (by ring)
-
-theorem vanishing_response_coefficients {f : ℝ → ℝ} {a b c d η : ℝ} (hf : HasFourCoefficients f a b c d)
-    (hvan : ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h f) : fourth η a b=0 ∧ sixth η a b c d=0 := by
-  obtain ⟨A,hA,ha⟩ := dirichlet_polynomial_comparison hf η
-  obtain ⟨B,hB,hb⟩ := midpoint_evaluation_error η a b c d
-  obtain ⟨r,hr,he⟩ := responsePolynomial_midpoint η a b c d
-  obtain ⟨L,hL⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Icc (0:ℝ) 1) hr.continuousOn
-  let V := fourth η a b
-  let W := sixth η a b c d
-  have bound : ∀ᶠ h in 𝓝[>] (0:ℝ), |h^4*V+h^6*W|≤(A+B+L)*h^7 := by
-    filter_upwards [ha,hb,hvan,self_mem_nhdsWithin,
-      mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds (by norm_num : (0:ℝ)<1))] with h hsol herr hvan hpos hsmall
-    have hh : 0< h := hpos
-    let p := responsePolynomial η a b c d h
-    let t := h/2-h^3/12
-    let z := Real.log (Real.cosh h)/h
-    have hterms : h^4*V+h^6*W=(p.eval t-p.eval z)+p.eval z-h^8*r h := by
-      rw [sub_add_cancel]; dsimp only [p,t,V,W]; rw [he]; ring
-    have hlr : |r h|≤ L := hL h ⟨hh.le,hsmall.le⟩
-    have rem : |h^8*r h|≤ L*h^7 := by
-      rw [abs_mul,abs_of_nonneg (pow_nonneg hh.le 8),mul_comm]
-      exact mul_le_mul hlr (pow_le_pow_of_le_one hh.le hsmall.le (by decide : 7≤8)) (pow_nonneg hh.le _) ((abs_nonneg _).trans hlr)
-    rw [hterms]
-    apply (abs_sub _ _).trans
-    apply (add_le_add (abs_add_le _ _) (le_refl _)).trans
-    change _≤_
-    have hv := add_le_add (add_le_add herr (hsol hvan)) rem
-    exact hv.trans_eq (by ring)
-  obtain ⟨δ,hδ,hb⟩ := mem_nhdsGT_iff_exists_Ioo_subset.mp bound
-  have hcs := horner_coefficients_zero ([0,0,0,0,V,0,W] : List ℝ) (M := A+B+L) hδ (by
-    intro h hh hd
-    have hbound := hb (show h ∈ Ioo 0 δ from ⟨hh,hd⟩)
-    change |h^4*V+h^6*W|≤(A+B+L)*h^7 at hbound
-    change |horner [0,0,0,0,V,0,W] h|≤(A+B+L)*h^7
-    rwa [show horner [0,0,0,0,V,0,W] h=h^4*V+h^6*W by simp only [horner,smul_eq_mul]; ring])
-  exact ⟨hcs V (by simp),hcs W (by simp)⟩
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-def tiltRate (κ : ℝ) := 21*κ^2+42*κ+1
-
-theorem tiltRate_pos {κ : ℝ} (hκ : 0≤κ) : 0< tiltRate κ := by unfold tiltRate; positivity
-
-theorem oddTilt_rate_conditions {W : Set ℝ} {f : ℝ → ℝ} {η κ p : ℝ} (hW : IsOpen W)
-    (hf : ContDiffOn ℝ ∞ f W) (hp : p ∈ W)
-    (hv : ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h (oddTilt κ f p)) :
-    (η-2*κ-2)*iteratedDeriv 1 f p=0 ∧
-    (η=2*κ+2 → iteratedDeriv 3 f p=tiltRate κ*iteratedDeriv 1 f p) := by
-  obtain ⟨h₄,h₆⟩ := vanishing_response_coefficients (oddTilt_coefficients hW hf hp κ) hv
-  rw [fourth_eq] at h₄
-  rw [sixth_eq] at h₆
-  refine ⟨by linarith only [h₄],?_⟩
-  rintro rfl
-  unfold tiltRate
-  linarith only [h₆]
-
-theorem oddTilt_differential_equation {W : Set ℝ} {f : ℝ → ℝ} {η κ : ℝ} (hW : IsOpen W)
-    (hf : ContDiffOn ℝ ∞ f W)
-    (hv : ∀ p ∈ W, ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h (oddTilt κ f p)) :
-    ∀ p ∈ W, iteratedDeriv 3 f p=tiltRate κ*iteratedDeriv 1 f p := by
-  have hr (p : ℝ) (hp : p ∈ W) := oddTilt_rate_conditions hW hf hp (hv p hp)
-  by_cases hη : η=2*κ+2
-  · exact fun p hp ↦ (hr p hp).2 hη
-  have hn : η-2*κ-2≠0 := fun hz ↦ hη (by linarith)
-  have hd (q : ℝ) (hq : q ∈ W) : deriv f q=0 := by
-    simpa only [iteratedDeriv_one] using (mul_eq_zero.mp (hr q hq).1).resolve_left hn
-  intro p hp
-  have he : deriv f =ᶠ[𝓝 p] (fun _ ↦ (0:ℝ)) := (show ∀ᶠ q in 𝓝 p, q ∈ W from hW.mem_nhds hp).mono (fun q hq ↦ hd q hq)
-  change iteratedDeriv (2+1) f p=_
-  rw [iteratedDeriv_succ',he.iteratedDeriv_eq 2,iteratedDeriv_one,hd p hp,mul_zero]
-  simp
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-open scoped ContDiff
-namespace EuclideanMidpointRigidity
-
-variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
-
-def smoothCoefficients (W : Set X) : Subring (X → ℝ) where
-  carrier := {f | ContDiffOn ℝ ∞ f W}
-  add_mem' := fun hf hg ↦ ContDiffOn.add hf hg
-  zero_mem' := contDiffOn_const
-  neg_mem' := fun hf ↦ ContDiffOn.neg hf
-  mul_mem' := fun hf hg ↦ ContDiffOn.mul hf hg
-  one_mem' := contDiffOn_const
-
-abbrev SmoothCoefficient (W : Set X) : Type _ := smoothCoefficients W
-
-namespace SmoothPolynomial
-variable {W : Set X} {n : ℕ}
-
-def evaluateCoefficient (x : X) : (SmoothCoefficient W) →+* ℝ :=
-  (Pi.evalRingHom (fun _ : X ↦ ℝ) x).comp (smoothCoefficients W).subtype
-
-end SmoothPolynomial
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-open scoped ContDiff InnerProductSpace
-namespace EuclideanMidpointRigidity
-open SmoothPolynomial
-
-variable {d : ℕ}
-
-theorem contDiffOn_cubic_entry {W : Set (Space d)} {C : (Space d) → (Cubic d)} (hc : ContDiffOn ℝ ∞ C W) (u v w : (Space d)) :
-    ContDiffOn ℝ ∞ (fun p ↦ ⟪K (C p) u v,w⟫_ℝ) W := by
-  let inc : (Cubic d) →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
-  have hinc := ContinuousLinearMap.contDiff (𝕜 := ℝ) (n := ∞) («E» := (Cubic d))
-    (F := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) inc
-  have hi : ContDiffOn ℝ ∞ (inc ∘ C) W := ContDiff.comp_contDiffOn
-    («E» := (Space d)) (F := (Cubic d)) (G := (Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) hinc hc
-  exact ((hi.clm_apply contDiffOn_const).clm_apply contDiffOn_const).inner ℝ contDiffOn_const
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff InnerProductSpace Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-variable {d : ℕ}
-
-def Endpoint.reflectedTilt (κ h : ℝ) (Q P : ℝ → ℝ) (p s : ℝ) :=
-  -tiltValue κ h s*Q (p+s)+(1-tiltValue κ h s)*Q (p-s)-
-    2*(tiltFactor κ h*Real.exp (κ*s))*(P (p+s)-P (p-s))
-
-structure RulingResponseLaws (W : Set ℝ) (η κ : ℝ) (Q P : ℝ → ℝ) : Prop where
-  smoothQ : ContDiffOn ℝ ∞ Q W
-  smoothP : ContDiffOn ℝ ∞ P W
-  translation : ∀ p ∈ W, ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h (oddTilt 0 Q p)
-  tilt : ∀ p ∈ W, ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h (reflectedTilt κ h Q P p)
-
-theorem RulingResponseLaws.translation_equation {W : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ}
-    (H : RulingResponseLaws W η κ Q P) (hW : IsOpen W) :
-    ∀ x ∈ W, iteratedDeriv 3 Q x=iteratedDeriv 1 Q x := by
-  simpa only [tiltRate,zero_pow (by decide : 2≠0),mul_zero,add_zero,zero_add,one_mul] using
-    oddTilt_differential_equation hW H.smoothQ H.translation
-
-theorem LiftedSection.ruling_responses [ScalarJetAmplitude] (S : LiftedSection d) {p : (Space d)} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) :
-    let u := (S.a p)⁻¹ • S.axis p
-    ∃ W : Set ℝ, IsOpen W ∧ 0 ∈ W ∧ ∀ (l w o : (Space d)) (b c : ℝ),
-      S.axisSlice p w=b • w → S.axisSlice p o=c • o →
-      RulingResponseLaws W (1-2*c) (1-2*b) (translationSource S.field p u l w o) (tiltSource S.field p u l w o) := by
-  let u := (S.a p)⁻¹ • S.axis p
-  let line := displacementLine p u
-  obtain ⟨U,δ,_,hpU,hδ,hr⟩ := S.local_straight_rulings hp hm
-  let W := (fun t : ℝ ↦ t*(S.a p)⁻¹) ⁻¹' ball 0 δ
-  have hW : IsOpen W := isOpen_ball.preimage (continuous_id.mul continuous_const)
-  have h₀ : 0 ∈ W := by simpa only [W,mem_preimage,zero_mul,mem_ball,dist_self] using hδ
-  have hline : ContDiff ℝ ∞ line := by change ContDiff ℝ ∞ (fun t : ℝ ↦ p+t • u); fun_prop
-  have rul (t : ℝ) (ht : t ∈ W) : line t ∈ S.domain ∧ S.axis (line t)=S.axis p ∧
-      S.axisSlice (line t)=S.axisSlice p ∧ S.a (line t)=S.a p := by
-    simpa only [line,u,displacementLine,smul_smul] using hr p hpU (t*(S.a p)⁻¹) ht
-  have maps : MapsTo line W S.domain := fun t ht ↦ (rul t ht).1
-  refine ⟨W,hW,h₀,?_⟩
-  intro l w o b c hw ho
-  have hJ : ContDiffOn ℝ ∞ (fderiv ℝ S.field) S.domain := S.smooth.fderiv_of_isOpen S.isOpen (by simp)
-  have hK : ContDiffOn ℝ ∞ (fderiv ℝ (fderiv ℝ S.field)) S.domain := hJ.fderiv_of_isOpen S.isOpen (by simp)
-  have hQ := contDiffOn_cubic_entry ((hK.clm_apply (g := fun _ ↦ w) contDiffOn_const).clm_apply (g := fun _ ↦ l) contDiffOn_const) u u o
-  have hP := contDiffOn_cubic_entry (hJ.clm_apply (g := fun _ ↦ l) contDiffOn_const) u w o
-  have hsources (t : ℝ) (ht : t ∈ W) :
-      ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse (1-2*c) h (oddTilt 0 (translationSource S.field p u l w o) t) ∧
-        VanishingResponse (1-2*c) h (reflectedTilt (1-2*b) h (translationSource S.field p u l w o) (tiltSource S.field p u l w o) t) := by
-    obtain ⟨htd,he,hB,ha⟩ := rul t ht
-    obtain ⟨D⟩ := hc _ htd
-    have e := S.eventually_reflected_responses htd hm D l w o (hB ▸ hw) (hB ▸ ho)
-    dsimp only at e
-    rw [ha,he] at e
-    rw [show (S.a p)⁻¹ • S.axis p=u from rfl] at e
-    have hl (s : ℝ) : line t+s • u=p+(t+s) • u := by simp [line,displacementLine,add_smul,add_assoc]
-    filter_upwards [e] with h ⟨e₁,e₂⟩
-    constructor
-    · apply (e₁.smul (-1)).congr
-      intro s _
-      simp only [oddTilt,zero_mul,Real.exp_zero,one_mul,translationSource,hl,sub_eq_add_neg]
-      ring
-    · apply e₂.congr
-      intro s _
-      simp only [reflectedTilt,translationSource,tiltSource,hl,sub_eq_add_neg]
-  refine ⟨?_,?_,fun t ht ↦ (hsources t ht).mono fun _ e ↦ e.1,fun t ht ↦ (hsources t ht).mono fun _ e ↦ e.2⟩
-  · change ContDiffOn ℝ ∞ (fun x ↦ ⟪o,K (fderiv ℝ (fderiv ℝ S.field) (line x) w l) u u⟫_ℝ) W
-    simpa only [Function.comp_def,real_inner_comm o] using hQ.comp hline.contDiffOn maps
-  · change ContDiffOn ℝ ∞ (fun x ↦ ⟪o,K (fderiv ℝ S.field (line x) l) u w⟫_ℝ) W
-    simpa only [Function.comp_def,real_inner_comm o] using hP.comp hline.contDiffOn maps
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff InnerProductSpace Topology
-namespace EuclideanMidpointRigidity
-open Quartic
-variable {d : ℕ}
-
-def lineEntry (C : (Space d) → Cubic d) (p u x y z : (Space d)) (s : ℝ) := cubicEntry (C (p+s • u)) x y z
-
-theorem hasDerivAt_lineEntry {Ω : Set (Space d)} {C : (Space d) → Cubic d} (hΩ : IsOpen Ω) (hc : ContDiffOn ℝ ∞ C Ω)
-    (p u x y z : (Space d)) (t : ℝ) (ht : p+t • u ∈ Ω) :
-    HasDerivAt (lineEntry C p u x y z) (jetEntry (fderiv ℝ C (p+t • u)) u x y z) t := by
-  have dl : HasDerivAt (displacementLine p u) u t := by
-    change HasDerivAt (fun s : ℝ ↦ p+s • u) u t
-    simpa only [id_eq,one_smul] using ((hasDerivAt_id t).smul_const u).const_add p
-  have dc := ((hc.contDiffAt (hΩ.mem_nhds ht)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t dl
-  have dK := hasDerivAt_K dc (hasDerivAt_const t x) (hasDerivAt_const t y)
-  have h := dK.inner ℝ (hasDerivAt_const t z)
-  change HasDerivAt (fun s ↦ ⟪K (C (p+s • u)) x y,z⟫_ℝ) ⟪K (fderiv ℝ C (p+t • u) u) x y,z⟫_ℝ t
-  simpa only [K,Function.comp_def,displacementLine,map_zero,zero_apply,zero_add,add_zero,inner_zero_right] using h
-
-namespace LiftedSection
-variable (S : LiftedSection d)
-
-def axialDirection (p : (Space d)) := (S.a p)⁻¹ • S.axis p
-
-theorem product_axialDirection (p : (Space d)) (v : (Space d)) : K (S.field p) (S.axialDirection p) v=S.axisSlice p v := by
-  change _=K (S.cubic p) (S.axis p) v
-  rw [axialDirection,K_smul_left,cubic,K_smul_coeff]
-
-theorem normalized_line_data [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
-    let u := S.axialDirection p
-    K (S.field p) u u=u ∧ (∀ l, K (fderiv ℝ S.field p l) u u=0) ∧
-      ∀ v, K (fderiv ℝ S.field p u) u v=0 := by
-  obtain ⟨hj,_,hRate⟩ := S.weighted_ruling hp hm
-  refine ⟨?_,?_,?_⟩
-  · rw [S.product_axialDirection]
-    change S.axisSlice p ((S.a p)⁻¹ • S.axis p)=_
-    rw [map_smul]
-    have he : S.axisSlice p (S.axis p)=S.axis p := by
-      change K (S.cubic p) (S.axis p) (S.axis p)=S.axis p
-      simpa only [one_smul] using S.normalized_axis hp
-    rw [he]
-    rfl
-  · intro l
-    simp only [axialDirection,K_smul_left,K_smul_right,hj,smul_zero]
-  · intro v
-    have h := congrArg (fun B : (Space d) →L[ℝ] (Space d) ↦ B v) hRate
-    change K (S.normalizedJet p (S.axis p)) (S.axis p) v=0 at h
-    simp only [normalizedJet,smul_apply,K_smul_coeff] at h
-    simp only [axialDirection,map_smul,K_smul_coeff,K_smul_left,h,smul_zero]
-
-theorem local_normalized_line [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
-    let u := S.axialDirection p
-    ∃ W : Set ℝ, IsOpen W ∧ 0 ∈ W ∧ ∀ t ∈ W, p+t • u ∈ S.domain ∧
-      S.axialDirection (p+t • u)=u ∧ S.axisSlice (p+t • u)=S.axisSlice p := by
-  obtain ⟨U,δ,_,hpU,hδ,hr⟩ := S.local_straight_rulings hp hm
-  let W := (fun t : ℝ ↦ t*(S.a p)⁻¹) ⁻¹' ball 0 δ
-  refine ⟨W,isOpen_ball.preimage (continuous_id.mul continuous_const),by simpa [W] using hδ,?_⟩
-  intro t ht
-  have hh := hr p hpU (t*(S.a p)⁻¹) ht
-  change _ ∈ S.domain ∧ _ ∧ _ at hh
-  simp only [displacementLine,← smul_smul] at hh
-  exact ⟨hh.1,by simp only [axialDirection,hh.2.1,hh.2.2.2],hh.2.2.1⟩
-
-theorem line_recovery [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q) :
-    let u := S.axialDirection p
-    ∃ W : Set ℝ, IsOpen W ∧ 0 ∈ W ∧ ∀ t ∈ W, ∀ (x y z : (Space d)) (a b c : ℝ),
-      S.axisSlice p x=a • x → S.axisSlice p y=b • y → S.axisSlice p z=c • z →
-      3*(5-2*(a+b+c))*deriv (lineEntry S.field p u x y z) t+
-      (20*a-2*b-2*c-4)*tiltSource S.field p u x y z t+
-      (20*b-2*c-2*a-4)*tiltSource S.field p u y z x t+
-      (20*c-2*a-2*b-4)*tiltSource S.field p u z x y t=0 := by
-  let u := S.axialDirection p
-  obtain ⟨W,hW,h₀,hr⟩ := S.local_normalized_line hp hm
-  refine ⟨W,hW,h₀,?_⟩
-  intro t ht x y z a b c hx hy hz
-  let q := p+t • u
-  obtain ⟨hd,hu,hB⟩ := hr t ht
-  obtain ⟨he,hJ,hU⟩ := S.normalized_line_data hd hm
-  rw [hu] at he hJ hU
-  have huq : S.axialDirection q=u := hu
-  have hbq : S.axisSlice q=S.axisSlice p := hB
-  have ev (v : (Space d)) : K (S.field q) u v=S.axisSlice p v := by rw [← huq,S.product_axialDirection,hbq]
-  have r := axial_quartic_recovery (S.equations.quartic hd) he hJ hU ((ev x).trans hx) ((ev y).trans hy) ((ev z).trans hz)
-  rw [(hasDerivAt_lineEntry S.isOpen S.smooth p u x y z t hd).deriv]
-  simpa only [tiltSource,firstProduct,jetEntry,cubicEntry,real_inner_comm z,real_inner_comm x,real_inner_comm y] using r
-
-end LiftedSection
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set
-open scoped ContDiff
-namespace EuclideanMidpointRigidity.Endpoint
-
-def differenceWeight (t : ℝ) := 1+Real.exp t+Real.exp (-t)
-
-def lineDifference (t : ℝ) (f : ℝ → ℝ) (x : ℝ) :=
-  f (x+3*t)-f x-differenceWeight t*(f (x+2*t)-f (x+t))
-
-def differenceDomain (W : Set ℝ) (t : ℝ) : Set ℝ :=
-  ((W ∩ (fun x ↦ x+t) ⁻¹' W) ∩ (fun x ↦ x+2*t) ⁻¹' W) ∩ (fun x ↦ x+3*t) ⁻¹' W
-
-theorem isOpen_differenceDomain {W : Set ℝ} (hW : IsOpen W) (t : ℝ) : IsOpen (differenceDomain W t) :=
-  ((hW.inter (hW.preimage (continuous_id.add continuous_const))).inter
-    (hW.preimage (continuous_id.add continuous_const))).inter (hW.preimage (continuous_id.add continuous_const))
-
-theorem smooth_lineDifference {W : Set ℝ} {f : ℝ → ℝ} (hf : ContDiffOn ℝ ∞ f W) (t : ℝ) :
-    ContDiffOn ℝ ∞ (lineDifference t f) (differenceDomain W t) := by
-  have shift (a : ℝ) (hm : ∀ x ∈ differenceDomain W t, x+a ∈ W) :
-      ContDiffOn ℝ ∞ (fun x ↦ f (x+a)) (differenceDomain W t) :=
-    hf.comp (contDiff_id.add contDiff_const).contDiffOn hm
-  exact ((shift (3*t) fun _ hx ↦ hx.2).sub (hf.mono (fun _ hx ↦ hx.1.1.1))).sub
-    (contDiffOn_const.mul ((shift (2*t) fun _ hx ↦ hx.1.2).sub (shift t fun _ hx ↦ hx.1.1.2)))
-
-theorem iteratedDeriv_lineDifference {W : Set ℝ} {f : ℝ → ℝ} {x t : ℝ}
-    (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (hx : x ∈ differenceDomain W t) (n : ℕ) :
-    iteratedDeriv n (lineDifference t f) x=lineDifference t (iteratedDeriv n f) x := by
-  let g := fun a : ℝ ↦ fun y ↦ f (y+a)
-  have hs (a : ℝ) (ha : x+a ∈ W) : ContDiffAt ℝ n (g a) x :=
-    ((hf.contDiffAt (hW.mem_nhds ha)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)).comp x (contDiffAt_id.add contDiffAt_const)
-  have h₀ : ContDiffAt ℝ n f x := (hf.contDiffAt (hW.mem_nhds hx.1.1.1)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)
-  have h₁ := hs t hx.1.1.2
-  have h₂ := hs (2*t) hx.1.2
-  have h₃ := hs (3*t) hx.2
-  have ha : ContDiffAt ℝ n (g (3*t)-f) x := h₃.sub h₀
-  have hb : ContDiffAt ℝ n (g (2*t)-g t) x := h₂.sub h₁
-  have hz : ContDiffAt ℝ n (fun y ↦ differenceWeight t*((g (2*t)-g t) y)) x := contDiffAt_const.mul hb
-  change iteratedDeriv n ((g (3*t)-f)-(fun y ↦ differenceWeight t*((g (2*t)-g t) y))) x=_
-  rw [iteratedDeriv_sub ha hz,iteratedDeriv_sub h₃ h₀,
-    iteratedDeriv_const_mul_field,iteratedDeriv_sub h₂ h₁]
-  simp only [g,iteratedDeriv_comp_add_const,lineDifference]
-
-theorem lineDifference_exponential {W : Set ℝ} {f : ℝ → ℝ} {x t a b c : ℝ}
-    (hx : x ∈ differenceDomain W t) (he : ∀ z ∈ W, f z=a+b*Real.exp z+c*Real.exp (-z)) :
-    lineDifference t f x=0 := by
-  rw [lineDifference,he _ hx.2,he _ hx.1.1.1,he _ hx.1.2,he _ hx.1.1.2]
-  have he₂ : Real.exp (2*t)=(Real.exp t)^2 := by rw [two_mul,Real.exp_add,pow_two]
-  have he₃ : Real.exp (3*t)=(Real.exp t)^3 := by rw [show 3*t=2*t+t by ring,Real.exp_add,he₂]; ring
-  simp only [differenceWeight,Real.exp_neg,Real.exp_add,he₂,he₃]
-  field_simp [(Real.exp_pos x).ne',(Real.exp_pos t).ne']
-  <;> ring
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-
-private theorem reflectedTilt_difference (κ h t x s : ℝ) (Q P : ℝ → ℝ) :
-    lineDifference t (fun y ↦ reflectedTilt κ h Q P y s) x=
-      reflectedTilt κ h (lineDifference t Q) (lineDifference t P) x s := by
-  have ha (a : ℝ) : x+a+s=x+s+a := by ring
-  have hs (a : ℝ) : x+a-s=x-s+a := by ring
-  dsimp only [lineDifference,reflectedTilt]
-  rw [ha (3*t),hs (3*t),ha (2*t),hs (2*t),ha t,hs t]
-  ring
-
-theorem RulingResponseLaws.mono {W U : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ} (H : RulingResponseLaws W η κ Q P) (hU : U ⊆ W) :
-    RulingResponseLaws U η κ Q P :=
-  ⟨H.smoothQ.mono hU,H.smoothP.mono hU,fun x hx ↦ H.translation x (hU hx),fun x hx ↦ H.tilt x (hU hx)⟩
-
-theorem RulingResponseLaws.difference_tilt {W : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ}
-    (H : RulingResponseLaws W η κ Q P) (hW : IsOpen W) (hc : IsPreconnected W) (t : ℝ) :
-    ∀ x ∈ differenceDomain W t, ∀ᶠ h in 𝓝[>] (0:ℝ), VanishingResponse η h (oddTilt κ (lineDifference t P) x) := by
-  intro x hx
-  have hode (y : ℝ) (hy : y ∈ W) : iteratedDeriv 3 Q y=(1:ℝ)^2*iteratedDeriv 1 Q y := by simpa using H.translation_equation hW y hy
-  obtain ⟨a,b,c,he⟩ := exponential_form_of_third hW hc H.smoothQ hx.1.1.1 one_ne_zero hode
-  have he' (y : ℝ) (hy : y ∈ W) : Q y=a+b*Real.exp y+c*Real.exp (-y) := by simpa using he y hy
-  have hq (y : ℝ) (hy : y ∈ differenceDomain W t) := lineDifference_exponential hy he'
-  obtain ⟨δ,hδ,hball⟩ := Metric.mem_nhds_iff.mp ((isOpen_differenceDomain hW t).mem_nhds hx)
-  filter_upwards [H.tilt x hx.1.1.1,H.tilt (x+t) hx.1.1.2,H.tilt (x+2*t) hx.1.2,H.tilt (x+3*t) hx.2,
-    self_mem_nhdsWithin,mem_nhdsWithin_of_mem_nhds (Iio_mem_nhds hδ)] with h h₀ h₁ h₂ h₃ hpos hsmall
-  have hh : 0< h := hpos
-  have hshift (hval : ℝ) (habs : |hval|≤ h) : x+hval ∈ differenceDomain W t := by
-    apply hball
-    simpa only [mem_ball,Real.dist_eq,add_sub_cancel_left] using habs.trans_lt hsmall
-  have hd := (h₃.add (h₀.smul (-1))).add (((h₂.add (h₁.smul (-1))).smul (-differenceWeight t)))
-  apply (hd.smul ((-2*tiltFactor κ h)⁻¹)).congr
-  intro s hs
-  have eQ₁ := hq _ (hshift s (abs_le.mpr hs))
-  have eQ₂ := hq _ (hshift (-s) (by simpa only [abs_neg] using abs_le.mpr hs))
-  let ea := fun y ↦ reflectedTilt κ h Q P y s
-  have hcomb : ea (x+3*t)+(-1)*ea x+(-differenceWeight t)*(ea (x+2*t)+(-1)*ea (x+t))=
-      reflectedTilt κ h (lineDifference t Q) (lineDifference t P) x s := by
-    rw [← reflectedTilt_difference]
-    change _=ea (x+3*t)-ea x-differenceWeight t*(ea (x+2*t)-ea (x+t))
-    ring
-  change (-2*tiltFactor κ h)⁻¹*(ea (x+3*t)+(-1)*ea x+(-differenceWeight t)*(ea (x+2*t)+(-1)*ea (x+t)))=_
-  rw [hcomb]
-  dsimp only [reflectedTilt,oddTilt]
-  rw [eQ₁,show x-s=x+(-s) by ring,eQ₂]
-  field_simp [tiltFactor_ne_zero (κ := κ) hh]
-  <;> ring
-
-theorem RulingResponseLaws.difference_equation {W : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ}
-    (H : RulingResponseLaws W η κ Q P) (hW : IsOpen W) (hc : IsPreconnected W) {x t : ℝ}
-    (hx : x ∈ differenceDomain W t) :
-    lineDifference t (fun y ↦ iteratedDeriv 3 P y-tiltRate κ*iteratedDeriv 1 P y) x=0 := by
-  have he := oddTilt_differential_equation (isOpen_differenceDomain hW t) (smooth_lineDifference H.smoothP t)
-    (H.difference_tilt hW hc t) x hx
-  rw [iteratedDeriv_lineDifference hW H.smoothP hx,iteratedDeriv_lineDifference hW H.smoothP hx] at he
-  dsimp only [lineDifference] at he ⊢
-  linarith only [he]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-
-private theorem derivative_differenceWeight (n : ℕ) :
-    iteratedDeriv (n+1) differenceWeight 0=1+(-1:ℝ)^(n+1) := by
-  let A := fun s : ℝ ↦ Real.exp (1*s)
-  let B := fun s : ℝ ↦ Real.exp ((-1)*s)
-  have hA : ContDiff ℝ ∞ A := by dsimp [A]; fun_prop
-  have hB : ContDiff ℝ ∞ B := by dsimp [B]; fun_prop
-  have he : differenceWeight=(fun s ↦ 1+(A+B) s) := by funext s; simp [A,B,differenceWeight,add_assoc]
-  rw [he,iteratedDeriv_const_add (by omega) 1,iteratedDeriv_add (hA.contDiffAt.of_le (by simpa only [Nat.cast_add, Nat.cast_one] using ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n + 1)))
-    (hB.contDiffAt.of_le (by simpa only [Nat.cast_add, Nat.cast_one] using ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n + 1)))]
-  simp only [A,B,iteratedDeriv_exp_const_mul,mul_zero,Real.exp_zero,mul_one,one_pow]
-
-theorem differential_equation_of_difference {W : Set ℝ} {f : ℝ → ℝ} {p : ℝ}
-    (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (hp : p ∈ W)
-    (hzero : ∀ᶠ t in 𝓝 (0:ℝ), lineDifference t f p=0) : iteratedDeriv 3 f p=iteratedDeriv 1 f p := by
-  let F := fun a : ℝ ↦ fun t ↦ f (p+t*a)
-  let A := F 3-F 0
-  let B := F 2-F 1
-  have hs (a : ℝ) : ContDiffAt ℝ ∞ (F a) 0 := by
-    have h := hf.contDiffAt (hW.mem_nhds hp)
-    exact (show ContDiffAt ℝ ∞ f (p+0*a) by simpa using h).comp 0
-      (contDiffAt_const.add (contDiffAt_id.mul contDiffAt_const))
-  have dF (a : ℝ) (n : ℕ) : iteratedDeriv n (F a) 0=a^n*iteratedDeriv n f p := by
-    simpa only [F,smul_eq_mul,zero_mul,add_zero,iteratedFDeriv_apply_eq_iteratedDeriv_mul_prod,
-      Finset.prod_const,Finset.card_univ,Fintype.card_fin] using
-      iteratedDeriv_spatial_line hW hf p a 0 (by simpa using hp) n
-  have dA (n : ℕ) : iteratedDeriv n A 0=(3^n-0^n)*iteratedDeriv n f p := by
-    rw [show A=F 3-F 0 from rfl,iteratedDeriv_sub ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),dF,dF]
-    ring
-  have dB (n : ℕ) : iteratedDeriv n B 0=(2^n-1^n)*iteratedDeriv n f p := by
-    rw [show B=F 2-F 1 from rfl,iteratedDeriv_sub ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)) ((hs _).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)),dF,dF]
-    ring
-  have hA : ContDiffAt ℝ 3 A 0 := ((hs 3).sub (hs 0)).of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)
-  have hB : ContDiffAt ℝ 3 B 0 := ((hs 2).sub (hs 1)).of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)
-  have hK : ContDiff ℝ ∞ differenceWeight := by change ContDiff ℝ ∞ (fun t : ℝ ↦ 1+Real.exp t+Real.exp (-t)); fun_prop
-  have hfun : (fun t ↦ lineDifference t f p)=A-differenceWeight*B := by
-    funext t
-    simp only [lineDifference,A,B,F,Pi.sub_apply,Pi.mul_apply,mul_zero,add_zero,mul_one,mul_comm t]
-  have h0 : iteratedDeriv 3 (A-differenceWeight*B) 0=0 := by
-    rw [← hfun]
-    have he : (fun t ↦ lineDifference t f p)=ᶠ[𝓝 (0:ℝ)] (fun _ ↦ (0:ℝ)) := hzero
-    exact (he.iteratedDeriv_eq 3).trans (by simp)
-  have hKB : ContDiffAt ℝ 3 (differenceWeight*B) 0 := (hK.contDiffAt.of_le (by rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top)).mul hB
-  rw [iteratedDeriv_sub hA hKB,iteratedDeriv_mul (hK.contDiffAt.of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3)) hB,dA] at h0
-  have d₀ : iteratedDeriv 0 differenceWeight 0=3 := by norm_num [differenceWeight]
-  have d₁ := derivative_differenceWeight 0
-  have d₂ := derivative_differenceWeight 1
-  have d₃ := derivative_differenceWeight 2
-  norm_num [Finset.sum_range_succ,Nat.choose,dB,d₀,d₁,d₂,d₃] at h0
-  rw [iteratedDeriv_one]
-  linarith only [h0]
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-
-theorem Endpoint.iteratedDeriv_iterated (n m : ℕ) (f : ℝ → ℝ) :
-    iteratedDeriv n (iteratedDeriv m f)=iteratedDeriv (n+m) f := by
-  simp only [iteratedDeriv_eq_iterate,Function.iterate_add_apply]
-
-theorem RulingResponseLaws.tilt_equation {W : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ}
-    (H : RulingResponseLaws W η κ Q P) (hW : IsOpen W) {p : ℝ} (hp : p ∈ W) :
-    iteratedDeriv 6 P p=(tiltRate κ+1)*iteratedDeriv 4 P p-tiltRate κ*iteratedDeriv 2 P p := by
-  obtain ⟨δ,hδ,hsub⟩ := Metric.mem_nhds_iff.mp (hW.mem_nhds hp)
-  let U := ball p δ
-  have hpU : p ∈ U := mem_ball_self hδ
-  let F := iteratedDeriv 3 P
-  let G := iteratedDeriv 1 P
-  let r := tiltRate κ
-  let V := F-(fun y ↦ r*G y)
-  have hF := smooth_line_derivative hW H.smoothP 3
-  have hG := smooth_line_derivative hW H.smoothP 1
-  have smooth : ContDiffOn ℝ ∞ V W := hF.sub (contDiffOn_const.mul hG)
-  have near (a : ℝ) : ∀ᶠ t in 𝓝 (0:ℝ), p+a*t ∈ U :=
-    (continuous_const.add (continuous_const.mul continuous_id)).continuousAt (isOpen_ball.mem_nhds (by simpa using hpU : p+a*0 ∈ U))
-  have he : ∀ᶠ t in 𝓝 (0:ℝ), lineDifference t V p=0 := by
-    filter_upwards [near 1,near 2,near 3] with t h₁ h₂ h₃
-    exact (H.mono hsub).difference_equation isOpen_ball (convex_ball p δ).isPreconnected
-      (show p ∈ differenceDomain U t from ⟨⟨⟨hpU,by simpa using h₁⟩,h₂⟩,h₃⟩)
-  have heq := differential_equation_of_difference hW smooth hp he
-  have dV (n : ℕ) : iteratedDeriv n V p=iteratedDeriv (n+3) P p-r*iteratedDeriv (n+1) P p := by
-    have h₁ : ContDiffAt ℝ n F p := (hF.contDiffAt (hW.mem_nhds hp)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)
-    have h₂ : ContDiffAt ℝ n (fun y ↦ r*G y) p := contDiffAt_const.mul ((hG.contDiffAt (hW.mem_nhds hp)).of_le (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
-    rw [show V=F-(fun y ↦ r*G y) from rfl,iteratedDeriv_sub h₁ h₂,iteratedDeriv_const_mul_field]
-    simp only [F,G,iteratedDeriv_iterated]
-  rw [dV,dV] at heq
-  change iteratedDeriv 6 P p-r*iteratedDeriv 4 P p=iteratedDeriv 4 P p-r*iteratedDeriv 2 P p at heq
-  change _=(r+1)*_-r*_
-  linarith only [heq]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Polynomial
-open scoped ContDiff InnerProductSpace
-namespace EuclideanMidpointRigidity
-open Endpoint
-variable {d : ℕ}
-
-namespace LiftedSection
-variable (S : LiftedSection d)
-
-def tiltOperator (p : (Space d)) : (Space d) →L[ℝ] (Space d) := ContinuousLinearMap.id ℝ (Space d)-
-  (2:ℝ) • (S.axisSlice p-InnerProductSpace.rankOne ℝ (S.axis p) (S.axis p))
-
-def rateOperator (p : (Space d)) : (Space d) →L[ℝ] (Space d) := (21:ℝ) • (S.tiltOperator p).comp (S.tiltOperator p)+
-  (42:ℝ) • S.tiltOperator p+ContinuousLinearMap.id ℝ (Space d)
-
-theorem smooth_tiltOperator_apply {v : (Space d) → (Space d)} (hv : ContDiffOn ℝ ∞ v S.domain) :
-    ContDiffOn ℝ ∞ (fun p ↦ S.tiltOperator p (v p)) S.domain := by
-  change ContDiffOn ℝ ∞ (fun p ↦ v p-(2:ℝ) • (S.axisSlice p (v p)-⟪S.axis p,v p⟫_ℝ • S.axis p)) S.domain
-  exact hv.sub ((contDiffOn_const (c := (2:ℝ))).smul ((S.contDiffOn_axisSlice.clm_apply hv).sub ((S.smoothAxis.inner ℝ hv).smul S.smoothAxis)))
-
-theorem smooth_rateOperator_apply (v : (Space d)) : ContDiffOn ℝ ∞ (fun p ↦ S.rateOperator p v) S.domain := by
-  have ha := S.smooth_tiltOperator_apply (v := fun _ ↦ v) contDiffOn_const
-  change ContDiffOn ℝ ∞ (fun p ↦ (21:ℝ) • S.tiltOperator p (S.tiltOperator p v)+(42:ℝ) • S.tiltOperator p v+v) S.domain
-  exact (((contDiffOn_const (c := (21:ℝ))).smul (S.smooth_tiltOperator_apply ha)).add ((contDiffOn_const (c := (42:ℝ))).smul ha)).add contDiffOn_const
-
-def rateMatrix : Matrix (Fin d) (Fin d) (SmoothCoefficient S.domain) :=
-  fun i j ↦ ⟨fun p ↦ ⟪(EuclideanSpace.basisFun (Fin d) ℝ) i,S.rateOperator p ((EuclideanSpace.basisFun (Fin d) ℝ) j)⟫_ℝ,contDiffOn_const.inner ℝ (S.smooth_rateOperator_apply _)⟩
-
-theorem specialized_rateMatrix (p : (Space d)) : S.rateMatrix.map (SmoothPolynomial.evaluateCoefficient p)=
-    LinearMap.toMatrix ((EuclideanSpace.basisFun (Fin d) ℝ)).toBasis ((EuclideanSpace.basisFun (Fin d) ℝ)).toBasis (S.rateOperator p).toLinearMap := by
-  ext i j
-  simp only [LinearMap.toMatrix_apply,OrthonormalBasis.coe_toBasis,OrthonormalBasis.coe_toBasis_repr_apply,
-    OrthonormalBasis.repr_apply_apply]
-  rfl
-
-def rulingPolynomial (p : (Space d)) : ℝ[X] :=
-  X^3*(X^2-1)*((S.rateOperator p).toLinearMap.charpoly.comp (X^2))
-
-def smoothRulingPolynomial : Polynomial (SmoothCoefficient S.domain) :=
-  X^3*(X^2-1)*(S.rateMatrix.charpoly.comp (X^2))
-
-theorem specialize_rulingPolynomial (p : (Space d)) :
-    S.smoothRulingPolynomial.map (SmoothPolynomial.evaluateCoefficient p)=S.rulingPolynomial p := by
-  simp only [smoothRulingPolynomial,rulingPolynomial,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_sub,
-    Polynomial.map_one,Polynomial.map_X,Polynomial.map_comp,← Matrix.charpoly_map,S.specialized_rateMatrix,
-    LinearMap.charpoly_toMatrix]
-
-theorem smooth_rulingPolynomial_coeff (n : ℕ) : ContDiffOn ℝ ∞ (fun p ↦ (S.rulingPolynomial p).coeff n) S.domain := by
-  have he (p : (Space d)) : (S.rulingPolynomial p).coeff n=(S.smoothRulingPolynomial.coeff n).val p := by
-    rw [← S.specialize_rulingPolynomial,Polynomial.coeff_map]; rfl
-  simp only [he]
-  exact (S.smoothRulingPolynomial.coeff n).property
-
-end LiftedSection
-
-namespace LiftedSection.RulingFrame
-variable {S : LiftedSection d} {p : Space d} {ι : Type*} [Fintype ι] [DecidableEq ι] (F : RulingFrame S p ι)
-
-def exponentSquare (i : ι) := if i=F.axial then tiltRate 1 else tiltRate (1-2*F.value i)
-
-theorem exponentSquare_pos (i : ι) : 0< F.exponentSquare i := by
-  by_cases hi : i=F.axial
-  · simp only [exponentSquare,if_pos hi]; apply tiltRate_pos; norm_num
-  · simp only [exponentSquare,if_neg hi]; apply tiltRate_pos; linarith [(F.bounds i hi).2]
-
-theorem rate_eigen (hp : p ∈ S.domain) (i : ι) : S.rateOperator p (F.basis i)=F.exponentSquare i • F.basis i := by
-  let r := if i=F.axial then 1 else 1-2*F.value i
-  have htilt : S.tiltOperator p (F.basis i)=r • F.basis i := by
-    change F.basis i-(2:ℝ) • (S.axisSlice p (F.basis i)-⟪S.axis p,F.basis i⟫_ℝ • S.axis p)=_
-    by_cases hi : i=F.axial
-    · subst i
-      simp only [r,if_pos rfl,F.axis_eq,real_inner_self_eq_norm_sq,S.unit p hp,one_pow,one_smul]
-      have he : S.axisSlice p (S.axis p)=S.axis p := by
-        change K (S.cubic p) (S.axis p) (S.axis p)=S.axis p
-        simpa only [one_smul] using S.normalized_axis hp
-      simp [he]
-    · have hz : ⟪S.axis p,F.basis i⟫_ℝ =0 := by rw [← F.axis_eq]; exact F.basis.orthonormal.inner_eq_zero (Ne.symm hi)
-      rw [F.eigen,hz,zero_smul,sub_zero]
-      simp only [r,if_neg hi]
-      module
-  have her : F.exponentSquare i=tiltRate r := by by_cases hi : i=F.axial <;> simp [r,exponentSquare,hi]
-  change (21:ℝ) • S.tiltOperator p (S.tiltOperator p (F.basis i))+(42:ℝ) • S.tiltOperator p (F.basis i)+F.basis i=_
-  rw [htilt,map_smul,htilt,her]
-  dsimp only [tiltRate]
-  module
-
-theorem charpoly_rates (hp : p ∈ S.domain) :
-    (S.rateOperator p).toLinearMap.charpoly=∏ i, (X-C (F.exponentSquare i)) := by
-  have e : LinearMap.toMatrix F.basis.toBasis F.basis.toBasis (S.rateOperator p).toLinearMap=Matrix.diagonal F.exponentSquare := by
-    ext i j
-    rw [LinearMap.toMatrix_apply]
-    simp only [OrthonormalBasis.coe_toBasis,ContinuousLinearMap.coe_coe,F.rate_eigen hp,
-      map_smul,F.basis.toBasis.repr_self,Finsupp.smul_single,smul_eq_mul,mul_one,Finsupp.single_apply,Matrix.diagonal_apply]
-    by_cases h : i=j <;> simp [h,Ne.symm]
-  rw [← LinearMap.charpoly_toMatrix _ F.basis.toBasis,e,Matrix.charpoly_diagonal]
-
-end LiftedSection.RulingFrame
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Polynomial
-open scoped ContDiff
-namespace EuclideanMidpointRigidity
-open Endpoint
-
-def Endpoint.tiltPolynomial (κ : ℝ) : ℝ[X] := X^2*(X^2-1)*(X^2-C (tiltRate κ))
-
-theorem RulingResponseLaws.solves_tilt {W : Set ℝ} {η κ : ℝ} {Q P : ℝ → ℝ} (H : RulingResponseLaws W η κ Q P)
-    (hW : IsOpen W) : SolvesOn hW (tiltPolynomial κ) P := by
-  let F := LineSpace.restrict P H.smoothP
-  have ep : tiltPolynomial κ=X^6-C (tiltRate κ+1)*X^4+C (tiltRate κ)*X^2 := by
-    simp only [tiltPolynomial,map_add,map_one]
-    ring
-  refine ⟨H.smoothP,LineSpace.ext_on (fun x hx ↦ ?_)⟩
-  change ((LineSpace.operator hW (tiltPolynomial κ)) F).val x=0
-  rw [ep,map_add,map_sub]
-  simp only [LinearMap.add_apply,LinearMap.sub_apply,Submodule.coe_add,Submodule.coe_sub,Pi.add_apply,Pi.sub_apply,
-    LineSpace.operator_X_pow hW F _ hx,LineSpace.operator_monomial hW F _ _ hx,F,
-    LineSpace.iteratedDeriv_restrict hW H.smoothP hx,smul_eq_mul]
-  linarith only [H.tilt_equation hW hx]
-
-namespace LiftedSection
-variable {d : ℕ} (S : LiftedSection d)
-
-def entryDerivativePolynomial (p : Space d) : ℝ[X] :=
-  X^2*(X^2-1)*((S.rateOperator p).toLinearMap.charpoly.comp (X^2))
-
-theorem entryDerivativePolynomial_mul_X (p : Space d) :
-    S.entryDerivativePolynomial p*X=S.rulingPolynomial p := by
-  dsimp only [entryDerivativePolynomial,rulingPolynomial]; ring
-
-theorem rulingPolynomial_monic (p : Space d) : (S.rulingPolynomial p).Monic := by
-  have h : (X^2-1 : ℝ[X]).Monic := by simpa using monic_X_pow_sub_C (R := ℝ) (1:ℝ) (by decide : 2≠0)
-  exact ((monic_X_pow 3).mul h).mul ((S.rateOperator p).toLinearMap.charpoly_monic.comp (monic_X_pow 2) (by simp))
-
-theorem rulingPolynomial_degree (p : Space d) : (S.rulingPolynomial p).natDegree=2*d+5 := by
-  have ht : (X^2-1 : ℝ[X]).natDegree=2 := by simpa using natDegree_X_pow_sub_C (R := ℝ) (n := 2) (r := 1)
-  have hn : (X^2-1 : ℝ[X])≠0 := fun hz ↦ by simp [hz] at ht
-  have hpoly := (S.rateOperator p).toLinearMap.charpoly_monic.ne_zero
-  have hcomp : ((S.rateOperator p).toLinearMap.charpoly.comp (X^2)).Monic :=
-    (S.rateOperator p).toLinearMap.charpoly_monic.comp (monic_X_pow 2) (by simp)
-  rw [rulingPolynomial,natDegree_mul (mul_ne_zero (pow_ne_zero _ X_ne_zero) hn) hcomp.ne_zero,
-    natDegree_mul (pow_ne_zero _ X_ne_zero) hn,ht,natDegree_X_pow,natDegree_comp,natDegree_X_pow,
-    LinearMap.charpoly_natDegree]
-  simp [Space]
-  <;> omega
-
-namespace RulingFrame
-variable {S : LiftedSection d} {p : Space d} {ι : Type*} [Fintype ι] [DecidableEq ι] (F : RulingFrame S p ι)
-
-theorem derivative_factors (hp : p ∈ S.domain) :
-    S.entryDerivativePolynomial p=X^2*(X^2-1)*∏ i, (X^2-C (F.exponentSquare i)) := by
-  simp only [entryDerivativePolynomial,F.charpoly_rates hp,Polynomial.prod_comp,sub_comp,X_comp,C_comp]
-
-theorem tilt_dvd (hp : p ∈ S.domain) {i : ι} (hi : i≠F.axial) :
-    tiltPolynomial (1-2*F.value i) ∣ S.entryDerivativePolynomial p := by
-  rw [tiltPolynomial,F.derivative_factors hp]
-  apply mul_dvd_mul_left
-  have h := Finset.dvd_prod_of_mem (fun j ↦ (X^2-C (F.exponentSquare j) : ℝ[X])) (Finset.mem_univ i)
-  simpa only [exponentSquare,if_neg hi] using h
-
-private theorem splits_quadratic {a : ℝ} (ha : 0≤ a) : (X^2-C a : ℝ[X]).Splits := by
-  let r := Real.sqrt a
-  have he : C a=(C r)^2 := by rw [← map_pow,Real.sq_sqrt ha]
-  rw [he,show X^2-(C r)^2=(X-C r)*(X-C (-r)) by rw [map_neg]; ring]
-  exact (Splits.X_sub_C _).mul (Splits.X_sub_C _)
-
-include F in
-theorem rulingPolynomial_splits (hp : p ∈ S.domain) : (S.rulingPolynomial p).Splits := by
-  rw [← S.entryDerivativePolynomial_mul_X,F.derivative_factors hp]
-  have h₁ : (X^2-1 : ℝ[X]).Splits := by simpa using splits_quadratic (by norm_num : (0:ℝ)≤1)
-  exact ((((Splits.X (R := ℝ)).pow 2).mul h₁).mul (Splits.prod (fun i _ ↦ splits_quadratic (F.exponentSquare_pos i).le))).mul Splits.X
-
-end RulingFrame
-end LiftedSection
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Polynomial
-open scoped ContDiff InnerProductSpace Topology
-namespace EuclideanMidpointRigidity
-open Endpoint Quartic
-variable {d : ℕ}
-
-def entryFunctional (x y z : (Space d)) : Cubic d →L[ℝ] ℝ :=
-  (innerSL ℝ z).comp ((ContinuousLinearMap.apply ℝ (Space d) y).comp
-    ((ContinuousLinearMap.apply ℝ ((Space d) →L[ℝ] (Space d)) x).comp (cubicSubspace d).subtypeL))
-
-theorem entryFunctional_eq (x y z : (Space d)) (A : Cubic d) : entryFunctional x y z A=cubicEntry A x y z := by
-  change ⟪z,K A x y⟫_ℝ =⟪K A x y,z⟫_ℝ
-  exact real_inner_comm _ _
-
-theorem cubic_zero_of_frame {ι : Type*} [Fintype ι] (B : OrthonormalBasis ι ℝ (Space d)) {A : Cubic d}
-    (h : ∀ i j k, entryFunctional (B i) (B j) (B k) A=0) : A=0 := by
-  have he (i : ι) : A.val (B i)=0 := operator_zero_of_entries B (fun k j ↦ h i j k)
-  apply Subtype.ext
-  ext x : 1
-  change A.val x=0
-  rw [← B.sum_repr' x,map_sum]
-  apply Finset.sum_eq_zero
-  intro i _
-  rw [map_smul,he]
-  ext v : 1
-  change ⟪B i,x⟫_ℝ • (0:(Space d))=0
-  exact smul_zero _
-
-theorem solvesOn_of_separating {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ι : Type*}
-    {W : Set ℝ} {f : ℝ → V} {A : ℝ[X]} (hW : IsOpen W) (hf : ContDiffOn ℝ ∞ f W) (L : ι → V →L[ℝ] ℝ)
-    (hsep : ∀ v, (∀ i, L i v=0) → v=0) (h : ∀ i, SolvesOn hW A (L i ∘ f)) : SolvesOn hW A f := by
-  apply (solvesOn_iff_sum hf (Nat.lt_succ_self _)).mpr
-  intro t ht
-  apply hsep
-  intro i
-  have h' := (solvesOn_iff_sum (h i).smooth (Nat.lt_succ_self _)).mp (h i) t ht
-  have he (n : ℕ) : iteratedDeriv n (L i ∘ f) t=L i (iteratedDeriv n f t) := by
-    rw [iteratedDeriv_eq_iteratedFDeriv,(L i).iteratedFDeriv_comp_left (hf.contDiffAt (hW.mem_nhds ht)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n)]
-    rfl
-  simpa only [map_sum,map_smul,he] using h'
-
-theorem LiftedSection.tensor_ruling_ode [ScalarJetAmplitude] (S : LiftedSection d) {p : (Space d)} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) :
-    (S.rulingPolynomial p).Splits ∧ ∃ W : Set ℝ, ∃ hW : IsOpen W, 0 ∈ W ∧
-      SolvesOn hW (S.rulingPolynomial p) (fun t ↦ S.field (p+t • S.axialDirection p)) := by
-  obtain ⟨n,⟨F⟩⟩ := S.exists_ruling_frame hp (hm p hp)
-  let ι := Unit ⊕ Fin n
-  let u := S.axialDirection p
-  let line := fun t : ℝ ↦ p+t • u
-  obtain ⟨U,hU,h₁,hr⟩ := S.ruling_responses hp hm hc
-  obtain ⟨V,hV,h₂,hj⟩ := S.line_recovery hp hm
-  obtain ⟨Z,hZ,h₃,hz⟩ := S.local_normalized_line hp hm
-  let W := (U ∩ V) ∩ Z
-  have hW : IsOpen W := (hU.inter hV).inter hZ
-  have hC : ContDiffOn ℝ ∞ (fun t ↦ S.field (line t)) W :=
-    S.smooth.comp (contDiff_const.add (contDiff_id.smul contDiff_const)).contDiffOn (fun t ht ↦ (hz t ht.2).1)
-  refine ⟨F.rulingPolynomial_splits hp,W,hW,⟨⟨h₁,h₂⟩,h₃⟩,?_⟩
-  let A := S.entryDerivativePolynomial p
-  let φ := fun i j k : ι ↦ lineEntry S.field p u (F.basis i) (F.basis j) (F.basis k)
-  let P := fun i j k : ι ↦ tiltSource S.field p u (F.basis i) (F.basis j) (F.basis k)
-  have hP (i j k : ι) (hne : j≠F.axial) : SolvesOn hW A (P i j k) := by
-    have H := hr (F.basis i) (F.basis j) (F.basis k) _ _ (F.eigen j) (F.eigen k)
-    exact ((H.solves_tilt hU).of_dvd (F.tilt_dvd hp hne)).mono hW (fun _ ht ↦ ht.1.1)
-  have hφ (i j k : ι) : SolvesOn hW (S.rulingPolynomial p) (φ i j k) := by
-    let L := entryFunctional (F.basis i) (F.basis j) (F.basis k)
-    have eφ : φ i j k=L ∘ (fun t ↦ S.field (line t)) := funext fun t ↦ (entryFunctional_eq _ _ _ _).symm
-    have hsm : ContDiffOn ℝ ∞ (φ i j k) W := eφ ▸ L.contDiff.comp_contDiffOn hC
-    rw [← S.entryDerivativePolynomial_mul_X]
-    apply SolvesOn.integrate hsm
-    by_cases hav : i=F.axial ∨ j=F.axial ∨ k=F.axial
-    · apply (solvesOn_zero hW A).congr
-      intro t ht
-      obtain ⟨hdom,hu,_⟩ := hz t ht.2
-      have hder := (hasDerivAt_lineEntry S.isOpen S.smooth p u (F.basis i) (F.basis j) (F.basis k) t hdom).deriv
-      change 0=deriv (lineEntry S.field p u (F.basis i) (F.basis j) (F.basis k)) t
-      rw [hder]
-      let J := fderiv ℝ S.field (line t)
-      have hrule := (S.normalized_line_data hdom hm).2.2
-      rw [hu] at hrule
-      have hex : F.basis F.axial=S.a p • u := by
-        rw [F.axis_eq]
-        change S.axis p=S.a p • ((S.a p)⁻¹ • S.axis p)
-        have ha : S.a p≠0 := (S.positive p hp).ne'
-        rw [smul_smul,mul_inv_cancel₀ ha,one_smul]
-      have zero (v w : (Space d)) : jetEntry J u (F.basis F.axial) v w=0 := by
-        simp only [jetEntry,cubicEntry,hex,K_smul_left,show ∀ v, K (J u) u v=0 from hrule,smul_zero,inner_zero_left]
-      change 0=jetEntry J u _ _ _
-      rcases hav with hi|hj|hk
-      · rw [hi,zero]
-      · rw [jetEntry_swap₁ J u (F.basis i),hj,zero]
-      · rw [jetEntry_swap₂ J u (F.basis i),jetEntry_swap₁ J u (F.basis i),hk,zero]
-    · have hi : i≠F.axial := fun e ↦ hav (Or.inl e)
-      have hj' : j≠F.axial := fun e ↦ hav (Or.inr (Or.inl e))
-      have hk : k≠F.axial := fun e ↦ hav (Or.inr (Or.inr e))
-      let a := F.value i
-      let b := F.value j
-      let c := F.value k
-      let D := 3*(5-2*(a+b+c))
-      let r := 20*a-2*b-2*c-4
-      let s := 20*b-2*c-2*a-4
-      let v := 20*c-2*a-2*b-4
-      have hD : 0< D := by dsimp [D,a,b,c]; linarith [(F.bounds i hi).2,(F.bounds j hj').2,(F.bounds k hk).2]
-      apply ((((hP i j k hj').smul r).add ((hP j k i hk).smul s)).add ((hP k i j hi).smul v)).smul (-(D⁻¹)) |>.congr
-      intro t ht
-      have h := hj t ht.1.2 (F.basis i) (F.basis j) (F.basis k) _ _ _ (F.eigen i) (F.eigen j) (F.eigen k)
-      change D*deriv (φ i j k) t+r*P i j k t+s*P j k i t+v*P k i j t=0 at h
-      change -(D⁻¹)*(r*P i j k t+s*P j k i t+v*P k i j t)=deriv (φ i j k) t
-      field_simp [hD.ne']
-      linarith only [h]
-  let L := fun a : ι × ι × ι ↦ entryFunctional (F.basis a.1) (F.basis a.2.1) (F.basis a.2.2)
-  apply solvesOn_of_separating hW hC L (fun v hv ↦ cubic_zero_of_frame F.basis (fun i j k ↦ hv (i,j,k)))
-  intro i
-  apply (hφ i.1 i.2.1 i.2.2).congr
-  exact fun _ _ ↦ (entryFunctional_eq _ _ _ _).symm
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-namespace Endpoint
-variable {n : ℕ} {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V]
-
-theorem analytic_companion : ContDiff ℝ ω (companion (n := n) (V := V)) := by
-  let L : Fin (n+1) → ((JetState n V) →L[ℝ] (JetState n V)) := fun j : Fin (n+1) ↦ ContinuousLinearMap.pi (Fin.lastCases
-    (-(ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n+1) ↦ V) j)) (fun _ : Fin n ↦ (0 : (JetState n V) →L[ℝ] V)))
-  have he : companion (V := V) = fun c : Fin (n+1) → ℝ ↦ companion (fun _ ↦ (0:ℝ))+∑ j, c j • L j := by
-    funext c
-    ext v : 1
-    funext i
-    induction i using Fin.lastCases with
-    | cast i =>
-      simp only [companion,L,add_apply,sum_apply,smul_apply,ContinuousLinearMap.pi_apply,Fin.lastCases_castSucc,
-        ContinuousLinearMap.proj_apply,Pi.smul_apply,Pi.add_apply,Finset.sum_apply,zero_apply,smul_zero,Finset.sum_const_zero,add_zero]
-    | last =>
-      simp only [companion,L,add_apply,sum_apply,smul_apply,ContinuousLinearMap.pi_apply,Fin.lastCases_last,
-        ContinuousLinearMap.proj_apply,Pi.smul_apply,Pi.add_apply,Finset.sum_apply,zero_smul,Finset.sum_const_zero,neg_zero,zero_add,neg_apply,zero_apply,smul_neg,Finset.sum_neg_distrib]
-  rw [he]
-  apply contDiff_const.add
-  exact ContDiff.sum fun i _ ↦ (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n+1) ↦ ℝ) i).contDiff.smul (contDiff_const (c := L i))
-
-variable [CompleteSpace V]
-
-theorem analytic_companionSolution : ContDiff ℝ ω
-    (fun q : ((Fin (n+1) → ℝ) × (JetState n V)) × ℝ ↦ companionSolution q.1.1 q.1.2 q.2) := by
-  have hE : ContDiff ℝ ω (NormedSpace.exp : ((JetState n V) →L[ℝ] (JetState n V)) → ((JetState n V) →L[ℝ] (JetState n V))) :=
-    contDiff_omega_iff_analyticOnNhd.mpr fun x _ ↦ NormedSpace.exp_analytic (𝕂 := ℝ) x
-  have hA : ContDiff ℝ ω (fun q : ((Fin (n+1) → ℝ) × (JetState n V)) × ℝ ↦ q.2 • (companion q.1.1 : (JetState n V) →L[ℝ] (JetState n V))) :=
-    contDiff_snd.smul (analytic_companion.comp (contDiff_fst.comp contDiff_fst))
-  have h := (hE.comp hA).clm_apply (contDiff_snd.comp contDiff_fst)
-  exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin (n+1) ↦ V) 0).contDiff.comp h
-
-end Endpoint
-
-namespace LiftedSection
-variable {d : ℕ}
-variable (S : LiftedSection d)
-
-instance cubicCompleteSpace (d : ℕ) : CompleteSpace (Cubic d) := by
-  haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
-  haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
-  haveI : FiniteDimensional ℝ (Cubic d) := FiniteDimensional.finiteDimensional_submodule (K := ℝ) (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (cubicSubspace d)
-  exact FiniteDimensional.complete ℝ (Cubic d)
-
-def continuedField (p : (Space d)) (s : ℝ) : Cubic d := companionSolution (n := 2*d+4)
-  (fun j ↦ (S.rulingPolynomial p).coeff j) (lineJet (fun t ↦ S.field (p+t • S.axialDirection p)) 0) s
-
-theorem smooth_axialDirection : ContDiffOn ℝ ∞ S.axialDirection S.domain :=
-  ((contDiffOn_sectionValue S.smooth S.smoothAxis).inv (fun p hp ↦ (S.positive p hp).ne')).smul S.smoothAxis
-
-def continuedFamily : AnalyticLineFamily S.domain S.continuedField where
-  Parameter := (Fin (2*d+4+1) → ℝ) × JetState (2*d+4) (Cubic d)
-  parameter := fun p ↦ ((fun j ↦ (S.rulingPolynomial p).coeff j),lineJet (fun t ↦ S.field (p+t • S.axialDirection p)) 0)
-  smooth := (contDiffOn_pi.mpr (fun j : Fin (2*d+4+1) ↦ S.smooth_rulingPolynomial_coeff j.val)).prodMk
-    (smooth_line_initial_jet S.isOpen S.smooth S.smooth_axialDirection (2*d+4))
-  evaluate := fun q ↦ companionSolution q.1.1 q.1.2 q.2
-  analytic := analytic_companionSolution
-  equals _ _ _ := rfl
-
-theorem continuedField_germ [ScalarJetAmplitude] {p : (Space d)} (hp : p ∈ S.domain) (hm : ∀ q ∈ S.domain, S.Maximizes q)
-    (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) :
-    ∀ᶠ s in 𝓝 (0:ℝ), S.continuedField p s=S.field (p+s • S.axialDirection p) := by
-  obtain ⟨_,W,hW,h₀,H⟩ := S.tensor_ruling_ode hp hm hc
-  exact (H.eventually_companionSolution h₀ (S.rulingPolynomial_monic p) (S.rulingPolynomial_degree p)).mono (fun _ he ↦ he.symm)
-
-end LiftedSection
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped Topology
-namespace EuclideanMidpointRigidity
-
-theorem uniform_line_germ_subpatch {Y Z : Type*} [TopologicalSpace Y] [BaireSpace Y] [TopologicalSpace Z] [T2Space Z]
-    {W : Set Y} (hW : IsOpen W) (hn : W.Nonempty) {δ : ℝ} (hδ : 0<δ) (f g : Y → ℝ → Z)
-    (hf : ∀ s ∈ ball (0:ℝ) δ, ContinuousOn (fun y ↦ f y s) W)
-    (hg : ∀ s ∈ ball (0:ℝ) δ, ContinuousOn (fun y ↦ g y s) W)
-    (he : ∀ y ∈ W, f y =ᶠ[𝓝 (0:ℝ)] g y) :
-    ∃ (U : Set Y) (r : ℝ), IsOpen U ∧ U.Nonempty ∧ U ⊆ W ∧ 0< r ∧ r≤δ ∧
-      ∀ y ∈ U, ∀ s ∈ ball (0:ℝ) r, f y s=g y s := by
-  let _ : BaireSpace W := hW.baireSpace
-  let _ : Nonempty W := hn.to_subtype
-  let r := fun n : ℕ ↦ min δ (1/(n+1:ℝ))
-  let T := fun n : ℕ ↦ {y : W | ∀ s ∈ ball (0:ℝ) (r n), f y.val s=g y.val s}
-  have hT (n : ℕ) : IsClosed (T n) := by
-    have e : T n=⋂ s : ball (0:ℝ) (r n), {y : W | f y.val s.val=g y.val s.val} := by ext y; simp [T]
-    rw [e]
-    apply isClosed_iInter
-    intro s
-    have hs : s.val ∈ ball (0:ℝ) δ := ball_subset_ball (min_le_left _ _) s.property
-    exact isClosed_eq (continuousOn_iff_continuous_restrict.mp (hf _ hs)) (continuousOn_iff_continuous_restrict.mp (hg _ hs))
-  have hall : ⋃ n, T n=univ := by
-    apply eq_univ_of_forall
-    intro y
-    obtain ⟨ρ,hρ,hr⟩ := Metric.mem_nhds_iff.mp (he y.val y.property)
-    obtain ⟨n,hn⟩ := exists_nat_one_div_lt hρ
-    exact mem_iUnion.mpr ⟨n,fun _ hs ↦ hr ((ball_subset_ball (le_trans (min_le_right _ _) hn.le)) hs)⟩
-  obtain ⟨n,hi⟩ := nonempty_interior_of_iUnion_of_closed hT hall
-  let U := ((↑) : W → Y) '' interior (T n)
-  have hUW : U ⊆ W := by rintro _ ⟨x,_,rfl⟩; exact x.property
-  refine ⟨U,r n,hW.isOpenMap_subtype_val _ isOpen_interior,hi.image _,hUW,lt_min hδ (by positivity),min_le_left _ _,?_⟩
-  rintro _ ⟨y,hy,rfl⟩
-  exact interior_subset hy
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.LiftedSection
-variable {d : ℕ}
-
-structure RulingStrip (S : LiftedSection d) (U : Set (Space d)) (r : ℝ) : Prop where
-  isOpen : IsOpen U
-  inside : U ⊆ S.domain
-  positive : 0< r
-  maps : ∀ y ∈ U, ∀ s ∈ ball (0:ℝ) r, y+s • S.axialDirection y ∈ S.domain
-  agrees : ∀ y ∈ U, ∀ s ∈ ball (0:ℝ) r, S.continuedField y s=S.field (y+s • S.axialDirection y)
-
-theorem exists_ruling_strip [ScalarJetAmplitude] (S : LiftedSection d) {U : Set (Space d)} (hU : IsOpen U) (hn : U.Nonempty) (hUS : U ⊆ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) :
-    ∃ V r, V.Nonempty ∧ V ⊆ U ∧ RulingStrip S V r := by
-  obtain ⟨p,hp⟩ := hn
-  let L := fun q : (Space d) × ℝ ↦ q.1+q.2 • S.axialDirection q.1
-  have hdir : ContinuousAt S.axialDirection p := (S.smooth_axialDirection.contDiffAt (S.isOpen.mem_nhds (hUS hp))).continuousAt
-  have hu : ContinuousAt (fun q : (Space d) × ℝ ↦ S.axialDirection q.1) (p,0) := by
-    change ContinuousAt (S.axialDirection ∘ (Prod.fst : (Space d) × ℝ → (Space d))) (p,(0:ℝ))
-    exact ContinuousAt.comp (g := S.axialDirection) (f := Prod.fst) (x := (p,(0:ℝ))) hdir continuousAt_fst
-  have hL : ContinuousAt L (p,0) := continuousAt_fst.add (continuousAt_snd.smul hu)
-  have hb : L ⁻¹' S.domain ∈ 𝓝 (p,(0:ℝ)) := hL (S.isOpen.mem_nhds (by simpa only [L,zero_smul,add_zero] using hUS hp))
-  obtain ⟨M,hM,N,hN,hMN⟩ := mem_nhds_prod_iff.mp hb
-  obtain ⟨W,hWM,hW,hpW⟩ := _root_.mem_nhds_iff.mp (inter_mem hM (hU.mem_nhds hp))
-  obtain ⟨δ,hδ,hδN⟩ := Metric.mem_nhds_iff.mp hN
-  have hWU : W ⊆ U := fun _ hw ↦ (hWM hw).2
-  have maps (s : ℝ) (hs : s ∈ ball (0:ℝ) δ) (y : (Space d)) (hy : y ∈ W) :
-      y+s • S.axialDirection y ∈ S.domain := hMN (show (y,s) ∈ M ×ˢ N from ⟨(hWM hy).1,hδN hs⟩)
-  have hf (s : ℝ) : ContinuousOn (fun y ↦ S.continuedField y s) W := (S.continuedFamily.smooth_space s).continuousOn.mono (hWU.trans hUS)
-  have hg (s : ℝ) (hs : s ∈ ball (0:ℝ) δ) : ContinuousOn (fun y ↦ S.field (y+s • S.axialDirection y)) W :=
-    S.smooth.continuousOn.comp (continuousOn_id.add ((continuousOn_const (c := s)).smul (S.smooth_axialDirection.continuousOn.mono (hWU.trans hUS)))) (maps s hs)
-  obtain ⟨V,r,hV,hnV,hVW,hr,hrδ,he⟩ := uniform_line_germ_subpatch hW ⟨p,hpW⟩ hδ _ _
-    (fun s _ ↦ hf s) hg (fun y hy ↦ S.continuedField_germ (hUS (hWU hy)) hm hc)
-  exact ⟨V,r,hnV,hVW.trans hWU,⟨hV,(hVW.trans hWU).trans hUS,hr,
-    fun y hy s hs ↦ maps s (ball_subset_ball hrδ hs) y (hVW hy),he⟩⟩
-
-theorem RulingStrip.translate [ScalarJetAmplitude] {S : LiftedSection d} {U : Set (Space d)} {r : ℝ} (R : RulingStrip S U r)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) {p : Space d} (hp : p ∈ U) :
-    ∀ᶠ h in 𝓝 (0:ℝ), p+h • S.axialDirection p ∈ U ∧ ∀ t : ℝ,
-      S.continuedField (p+h • S.axialDirection p) t=S.continuedField p (h+t) := by
-  let u := S.axialDirection p
-  obtain ⟨W,hW,h₀,hdata⟩ := S.local_normalized_line (R.inside hp) hm
-  have hline : Continuous (fun h : ℝ ↦ p+h • u) := continuous_const.add (continuous_id.smul continuous_const)
-  have near : ∀ᶠ h in 𝓝 (0:ℝ), p+h • u ∈ U := hline.continuousAt (R.isOpen.mem_nhds (by simpa using hp : p+(0:ℝ) • u ∈ U))
-  filter_upwards [hW.mem_nhds h₀,ball_mem_nhds (0:ℝ) R.positive,near] with h hw hsmall hU
-  refine ⟨hU,?_⟩
-  let q := p+h • u
-  have hu : S.axialDirection q=u := (hdata h hw).2.1
-  have hs : ∀ᶠ s in 𝓝 (0:ℝ), h+s ∈ ball (0:ℝ) r :=
-    (continuous_const.add continuous_id).continuousAt (isOpen_ball.mem_nhds (by simpa using hsmall : h+0 ∈ ball (0:ℝ) r))
-  have he : S.continuedField q=ᶠ[𝓝 (0:ℝ)] (fun s ↦ S.continuedField p (h+s)) := by
-    filter_upwards [hs,ball_mem_nhds (0:ℝ) R.positive] with s h₁ h₂
-    rw [R.agrees q hU s h₂,R.agrees p hp (h+s) h₁,hu,add_smul]
-    simp only [q,u,add_assoc]
-  have e := (S.continuedFamily.analytic_time (R.inside hU)).analyticOnNhd.eq_of_eventuallyEq
-    ((S.continuedFamily.analytic_time (R.inside hp)).comp (contDiff_const.add contDiff_id)).analyticOnNhd he
-  exact fun t ↦ congrFun e t
-
-end EuclideanMidpointRigidity.LiftedSection
-
-end
-end
 
 section
 
@@ -5561,110 +8017,10 @@ open Set Filter Polynomial
 open scoped ContDiff Topology Matrix.Norms.Elementwise
 namespace EuclideanMidpointRigidity.JacobianPencil
 variable {d : ℕ}
-abbrev coordinateBasis (d : ℕ) := (EuclideanSpace.basisFun (Fin d) ℝ).toBasis
-
-def matrixEquiv (d : ℕ) : (Matrix (Fin d) (Fin d) ℝ) ≃ₗ[ℝ] (Space d →L[ℝ] Space d) :=
-  (Matrix.toLin (EuclideanSpace.basisFun (Fin d) ℝ).toBasis (EuclideanSpace.basisFun (Fin d) ℝ).toBasis).trans LinearMap.toContinuousLinearMap
-
-def fromMatrix (d : ℕ) : (Matrix (Fin d) (Fin d) ℝ) →L[ℝ] (Space d →L[ℝ] Space d) :=
-  LinearMap.toContinuousLinearMap (matrixEquiv d).toLinearMap
-
-def toMatrix (d : ℕ) : (Space d →L[ℝ] Space d) →L[ℝ] (Matrix (Fin d) (Fin d) ℝ) := by
-  have : FiniteDimensional ℝ (Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
-  exact LinearMap.toContinuousLinearMap (matrixEquiv d).symm.toLinearMap
-
-theorem toMatrix_eq (L : (Space d) →L[ℝ] (Space d)) : toMatrix d L=LinearMap.toMatrix (coordinateBasis d) (coordinateBasis d) L.toLinearMap := rfl
-
-def entry (i j : Fin d) : (Matrix (Fin d) (Fin d) ℝ) →L[ℝ] ℝ := LinearMap.toContinuousLinearMap
-  { toFun := fun m ↦ m i j, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
-
-theorem analytic_det : ContDiff ℝ ω (fun m : (Matrix (Fin d) (Fin d) ℝ) ↦ Matrix.det m) := by
-  simp_rw [Matrix.det_apply']
-  apply ContDiff.sum
-  intro σ _
-  apply contDiff_const.mul
-  exact contDiff_prod fun i _ ↦ (entry (σ i) i).contDiff
-
-theorem analytic_adjugate : ContDiff ℝ ω (fun m : (Matrix (Fin d) (Fin d) ℝ) ↦ (Matrix.adjugate m : (Matrix (Fin d) (Fin d) ℝ))) := by
-  apply contDiff_pi.mpr
-  intro i
-  apply contDiff_pi.mpr
-  intro j
-  simp_rw [Matrix.adjugate_apply]
-  apply analytic_det.comp
-  apply contDiff_pi.mpr
-  intro k
-  apply contDiff_pi.mpr
-  intro l
-  by_cases h : k=j
-  · subst k
-    simp only [Matrix.updateRow_self]
-    exact contDiff_const
-  · simp only [Matrix.updateRow_ne h]
-    exact (entry k l).contDiff
-
 def jacobian (u : (Space d) → (Space d)) (p : (Space d)) (t : ℝ) : (Space d) →L[ℝ] (Space d) := ContinuousLinearMap.id ℝ (Space d)+t • fderiv ℝ u p
-def determinant (u : (Space d) → (Space d)) (p : (Space d)) (t : ℝ) : ℝ := Matrix.det (toMatrix d (jacobian u p t))
-def adjugate (u : (Space d) → (Space d)) (p : (Space d)) (t : ℝ) : (Space d) →L[ℝ] (Space d) := fromMatrix d (Matrix.adjugate (toMatrix d (jacobian u p t)))
-
-def jacobianFamily {W : Set (Space d)} (hW : IsOpen W) {u : (Space d) → (Space d)} (hu : ContDiffOn ℝ ∞ u W) : AnalyticLineFamily W (jacobian u) :=
-  ((AnalyticLineFamily.spatial (hu.fderiv_of_isOpen hW (by simp))).prod (AnalyticLineFamily.time W)).map
-    (fun q ↦ ContinuousLinearMap.id ℝ (Space d)+q.2 • q.1) (contDiff_const.add (contDiff_snd.smul contDiff_fst))
-
-def determinantFamily {W : Set (Space d)} (hW : IsOpen W) {u : (Space d) → (Space d)} (hu : ContDiffOn ℝ ∞ u W) : AnalyticLineFamily W (determinant u) :=
-  ((jacobianFamily hW hu).map (toMatrix d) (toMatrix d).contDiff).map _ analytic_det
-
-def adjugateFamily {W : Set (Space d)} (hW : IsOpen W) {u : (Space d) → (Space d)} (hu : ContDiffOn ℝ ∞ u W) : AnalyticLineFamily W (adjugate u) :=
-  (((jacobianFamily hW hu).map (toMatrix d) (toMatrix d).contDiff).map _ analytic_adjugate).map (fromMatrix d) (fromMatrix d).contDiff
-
-theorem fromMatrix_apply (m : (Matrix (Fin d) (Fin d) ℝ)) (v : (Space d)) : fromMatrix d m v=Matrix.toLin (coordinateBasis d) (coordinateBasis d) m v := rfl
-
-theorem adjugate_identity (u : (Space d) → (Space d)) (p : (Space d)) (t : ℝ) (v : (Space d)) :
-    jacobian u p t (adjugate u p t v)=determinant u p t • v := by
-  let J := jacobian u p t
-  let m : Matrix (Fin d) (Fin d) ℝ := toMatrix d J
-  have hj : Matrix.toLin (coordinateBasis d) (coordinateBasis d) m=J.toLinearMap := by dsimp only [m]; rw [toMatrix_eq,Matrix.toLin_toMatrix]
-  change J (fromMatrix d m.adjugate v)=m.det • v
-  rw [fromMatrix_apply]
-  calc
-    _ = Matrix.toLin (coordinateBasis d) (coordinateBasis d) m (Matrix.toLin (coordinateBasis d) (coordinateBasis d) m.adjugate v) := by rw [hj]; rfl
-    _ = Matrix.toLin (coordinateBasis d) (coordinateBasis d) (m*m.adjugate) v := by rw [Matrix.toLin_mul (coordinateBasis d) (coordinateBasis d) (coordinateBasis d)]; rfl
-    _ = m.det • v := by rw [Matrix.mul_adjugate,map_smul,LinearMap.smul_apply,Matrix.toLin_one,LinearMap.id_apply]
-
 theorem hasFDerivAt_chart {W : Set (Space d)} (hW : IsOpen W) {u : (Space d) → (Space d)} (hu : ContDiffOn ℝ ∞ u W) {p : (Space d)} (hp : p ∈ W) (t : ℝ) :
     HasFDerivAt (fun y ↦ y+t • u y) (jacobian u p t) p :=
   (hasFDerivAt_id p).add (((hu.contDiffAt (hW.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.const_smul t)
-
-theorem determinant_zero_time (u : (Space d) → (Space d)) (p : (Space d)) : determinant u p 0=1 := by
-  have he : jacobian u p 0=ContinuousLinearMap.id ℝ (Space d) := by
-    ext v : 1
-    change v+(0:ℝ) • (fderiv ℝ u p v)=v
-    rw [zero_smul,add_zero]
-  rw [determinant,he,toMatrix_eq]
-  change Matrix.det (LinearMap.toMatrix (coordinateBasis d) (coordinateBasis d) LinearMap.id)=1
-  rw [LinearMap.toMatrix_id,Matrix.det_one]
-
-theorem regular {u : (Space d) → (Space d)} {p : (Space d)} {t : ℝ} (h : determinant u p t≠0) : (jacobian u p t).IsInvertible := by
-  let J := jacobian u p t
-  have hd : J.det≠0 := by simpa only [determinant,toMatrix_eq,LinearMap.det_toMatrix] using h
-  exact ⟨J.toContinuousLinearEquivOfDetNeZero hd,J.coe_toContinuousLinearEquivOfDetNeZero hd⟩
-
-theorem determinant_polynomial (u : (Space d) → (Space d)) (p : (Space d)) :
-    ∃ P : ℝ[X], P.eval 0=1 ∧ ∀ t, P.eval t=determinant u p t := by
-  let N : Matrix (Fin d) (Fin d) ℝ := toMatrix d (fderiv ℝ u p)
-  let m : Matrix (Fin d) (Fin d) ℝ[X] := fun i j ↦ C ((1 : Matrix (Fin d) (Fin d) ℝ) i j)+X*C (N i j)
-  have he (t : ℝ) : m.map (evalRingHom t)=toMatrix d (jacobian u p t) := by
-    rw [jacobian,map_add,map_smul]
-    have hid : toMatrix d (ContinuousLinearMap.id ℝ (Space d))=(1 : Matrix (Fin d) (Fin d) ℝ) := by
-      rw [toMatrix_eq]; exact LinearMap.toMatrix_id (coordinateBasis d)
-    rw [hid]
-    ext i j
-    change (C ((1 : (Matrix (Fin d) (Fin d) ℝ)) i j)+X*C (N i j)).eval t=(1 : (Matrix (Fin d) (Fin d) ℝ)) i j+t*(N i j)
-    simp only [eval_add,eval_C,eval_mul,eval_X]
-  have hs (t : ℝ) : m.det.eval t=determinant u p t := by
-    change (evalRingHom t) m.det=_
-    rw [RingHom.map_det,show (evalRingHom t).mapMatrix m=m.map (evalRingHom t) from rfl,he]; rfl
-  exact ⟨m.det,(hs 0).trans (determinant_zero_time u p),hs⟩
 
 end EuclideanMidpointRigidity.JacobianPencil
 
@@ -5906,54 +8262,6 @@ end
 section
 
 noncomputable section
-open Set Filter Metric
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.LiftedSection
-variable {d : ℕ}
-
-def lineChart (S : LiftedSection d) : LineChart (Space d) (Cubic d) where
-  domain := S.domain
-  isOpen := S.isOpen
-  position := fun t y ↦ y+t • S.axialDirection y
-  jacobian := JacobianPencil.jacobian S.axialDirection
-  hasJacobian := fun _ hy ↦ JacobianPencil.hasFDerivAt_chart S.isOpen S.smooth_axialDirection hy
-  determinant := JacobianPencil.determinant S.axialDirection
-  detFamily := JacobianPencil.determinantFamily S.isOpen S.smooth_axialDirection
-  adjugate := JacobianPencil.adjugate S.axialDirection
-  adjFamily := JacobianPencil.adjugateFamily S.isOpen S.smooth_axialDirection
-  adjIdentity := fun y _ ↦ JacobianPencil.adjugate_identity S.axialDirection y
-  field := S.continuedField
-  fieldFamily := S.continuedFamily
-
-theorem smooth_position (S : LiftedSection d) (t : ℝ) : ContDiffOn ℝ ∞ (S.lineChart.position t) S.domain :=
-  contDiffOn_id.add ((contDiffOn_const (c := t)).smul S.smooth_axialDirection)
-
-theorem RulingStrip.extend_expression {S : LiftedSection d} {U : Set (Space d)} {r : ℝ} (R : RulingStrip S U r)
-    {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {f : ((Space d) → Cubic d) → (Space d) → Z}
-    (F : Represented S.lineChart f) (hz : ∀ q ∈ S.domain, f S.field q=0)
-    {Ω : Set (Space d)} {G : (Space d) → Cubic d} {y : (Space d)} {t : ℝ} (hΩ : IsOpen Ω) (hG : ContDiffOn ℝ ∞ G Ω)
-    (hy : y ∈ U) (hx : S.lineChart.position t y ∈ Ω) (hd : S.lineChart.determinant y t≠0)
-    (he : (fun z ↦ S.continuedField z t) =ᶠ[𝓝 y] (G ∘ S.lineChart.position t)) :
-    f G (S.lineChart.position t y)=0 := by
-  let N := F.some
-  have hzero : N.numerator y =ᶠ[𝓝 (0:ℝ)] (fun _ ↦ 0) := by
-    filter_upwards [ball_mem_nhds (0:ℝ) R.positive] with s hs
-    have hn : (fun z ↦ S.lineChart.field z s) =ᶠ[𝓝 y] (S.field ∘ S.lineChart.position s) :=
-      (show ∀ᶠ z in 𝓝 y, z ∈ U from R.isOpen.mem_nhds hy).mono (fun z h ↦ R.agrees z h s hs)
-    have hdom : S.lineChart.position s y ∈ S.domain := R.maps y hy s hs
-    rw [N.correct S.isOpen S.smooth (R.inside hy) hdom hn,hz _ hdom,smul_zero]
-  have hh := N.family.extend_zero (R.inside hy) hzero t
-  rw [N.correct hΩ hG (R.inside hy) hx he] at hh
-  exact (smul_eq_zero.mp hh).resolve_left (pow_ne_zero _ hd)
-
-end EuclideanMidpointRigidity.LiftedSection
-
-end
-end
-
-section
-
-noncomputable section
 open Set Filter
 open scoped ContDiff Topology
 namespace EuclideanMidpointRigidity
@@ -6077,18 +8385,209 @@ end EuclideanMidpointRigidity
 end
 end
 
+
 section
 
 noncomputable section
-open Set
-open scoped ContDiff
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
 namespace EuclideanMidpointRigidity
 variable {d : ℕ}
 
-theorem MidpointJetEquations.amplitude_constant [ScalarJetAmplitude] {Ω : Set (Space d)} {C : (Space d) → (Cubic d)}
-    (hQ : MidpointJetEquations Ω C) (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω) (hC : ContDiffOn ℝ ∞ C Ω) :
-    ∃ a : ℝ, ∀ p ∈ Ω, amplitude (C p)=a := by
-  exact ScalarJetAmplitude.constant d Ω C hΩ hconn hC hQ
+theorem Horizontal.transport_eigen {c : (Cubic d)} {h v : (Space d)} {a b : ℝ} (he : K c h v=b • v) :
+    Horizontal.transport c h a v=((2*b+a)*(10*b-2*a)) • v := by
+  simp only [transport,tenShift,doubleShift,K_add_right,K_smul_right,he,smul_add,smul_smul]
+  module
+
+namespace HorizontalPatch
+variable {S : LiftedSection d} (H : HorizontalPatch S)
+include H
+
+theorem annihilates_eigen {p : (Space d)} (hp : p ∈ S.domain) {v : (Space d)} {b : ℝ} (he : K (S.field p) (S.axis p) v=b • v)
+    (hn : (2*b+S.a p)*(10*b-2*S.a p)≠0) : fderiv ℝ S.axis p v=0 := by
+  have hh := H.horizontal p hp v
+  rw [Horizontal.transport_eigen he,map_smul] at hh
+  exact (smul_eq_zero.mp hh).resolve_left hn
+
+theorem square_zero {p : (Space d)} (hp : p ∈ S.domain) (l : (Space d)) : fderiv ℝ S.axis p (fderiv ℝ S.axis p l)=0 := by
+  let v := fderiv ℝ S.axis p l
+  have he := (S.weighted_ruling hp H.maximizes).2.1 l
+  change K ((S.a p)⁻¹ • S.field p) (S.axis p) v=(1/2:ℝ) • v at he
+  rw [K_smul_coeff] at he
+  have h := congrArg (fun z : (Space d) ↦ S.a p • z) he
+  have ha : 0< S.a p := S.positive p hp
+  simp only [smul_smul,mul_inv_cancel₀ ha.ne',one_smul] at h
+  exact H.annihilates_eigen (v := v) (b := S.a p*(1/2)) hp h (by apply mul_ne_zero <;> nlinarith)
+
+end HorizontalPatch
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.HorizontalPatch
+variable {d : ℕ} {S : LiftedSection d} (H : HorizontalPatch S)
+
+def position (S : LiftedSection d) (t : ℝ) (y : (Space d)) := y+t • S.axis y
+
+include H
+
+theorem cancel_shear {y : (Space d)} (hy : y ∈ S.domain) (t : ℝ) (v : (Space d)) :
+    ((ContinuousLinearMap.id ℝ (Space d))+t • fderiv ℝ S.axis y) (((ContinuousLinearMap.id ℝ (Space d))-t • fderiv ℝ S.axis y) v)=v := by
+  simp only [add_apply,sub_apply,smul_apply,
+    ContinuousLinearMap.id_apply,map_sub,map_smul,H.square_zero hy,smul_zero,sub_zero,add_zero,sub_add_cancel,add_sub_cancel_right]
+
+def shearChart : LineChart (Space d) (Cubic d) where
+  domain := S.domain
+  isOpen := S.isOpen
+  position := position S
+  jacobian := JacobianPencil.jacobian S.axis
+  hasJacobian := fun _ hy ↦ JacobianPencil.hasFDerivAt_chart S.isOpen S.smoothAxis hy
+  determinant := fun _ _ ↦ 1
+  detFamily := AnalyticLineFamily.const _ 1
+  adjugate := fun y t ↦ (ContinuousLinearMap.id ℝ (Space d))-t • fderiv ℝ S.axis y
+  adjFamily := (AnalyticLineFamily.const _ (ContinuousLinearMap.id ℝ (Space d))).sub ((AnalyticLineFamily.time _).smul
+    (AnalyticLineFamily.spatial (S.smoothAxis.fderiv_of_isOpen S.isOpen (by simp))))
+  adjIdentity := fun y hy t v ↦ (H.cancel_shear hy t v).trans (one_smul ℝ v).symm
+  field := fun y _ ↦ S.field y
+  fieldFamily := AnalyticLineFamily.spatial S.smooth
+
+theorem invariant_strip {p : (Space d)} (hp : p ∈ S.domain) :
+    ∃ (U : Set (Space d)) (r : ℝ), IsOpen U ∧ p ∈ U ∧ 0< r ∧ ∀ y ∈ U, ∀ t ∈ ball (0:ℝ) r,
+      position S t y ∈ S.domain ∧ S.field (position S t y)=S.field y := by
+  obtain ⟨U,r,hU,hpU,hr,hline⟩ := S.local_straight_rulings hp H.maximizes
+  refine ⟨U,r,hU,hpU,hr,?_⟩
+  intro y hy t ht
+  let f := fun s ↦ position S s y
+  have hg (s : ℝ) (hs : s ∈ ball (0:ℝ) r) := hline y hy s hs
+  have hd (s : ℝ) (hs : s ∈ ball (0:ℝ) r) : HasDerivAt (S.field ∘ f) 0 s := by
+    have h : HasDerivAt f (S.axis y) s := by
+      simpa only [f,position,one_smul,zero_add,id_eq] using (hasDerivAt_const s y).fun_add ((hasDerivAt_id s).smul_const (S.axis y))
+    have hmem : f s ∈ S.domain := (hg s hs).1
+    have hdir : S.axis (f s)=S.axis y := (hg s hs).2.1
+    have hz := H.rawAxial _ hmem
+    rw [hdir] at hz
+    exact hz ▸ ((S.smooth.contDiffAt (S.isOpen.mem_nhds hmem)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt s h
+  refine ⟨(hg t ht).1,?_⟩
+  have he := isOpen_ball.is_const_of_deriv_eq_zero (convex_ball _ _).isPreconnected
+    (fun s hs ↦ (hd s hs).differentiableAt.differentiableWithinAt) (fun {s} hs ↦ (hd s hs).deriv) ht (mem_ball_self hr)
+  simpa only [Function.comp_apply,f,position,zero_smul,add_zero] using he
+
+theorem extend_shear {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {f : ((Space d) → Cubic d) → (Space d) → Z}
+    (F : Represented H.shearChart f) (hz : ∀ q ∈ S.domain, f S.field q=0) {p : (Space d)} (hp : p ∈ S.domain)
+    {t : ℝ} {V : Set (Space d)} {G : (Space d) → Cubic d} (hV : IsOpen V) (hG : ContDiffOn ℝ ∞ G V)
+    (hv : position S t p ∈ V) (hg : S.field =ᶠ[𝓝 p] G ∘ position S t) :
+    f G (position S t p)=0 := by
+  obtain ⟨U,r,hU,hpU,hr,hstrip⟩ := H.invariant_strip hp
+  let N := F.some
+  have hnear : N.numerator p =ᶠ[𝓝 (0:ℝ)] (fun _ ↦ 0) := by
+    filter_upwards [ball_mem_nhds (0:ℝ) hr] with s hs
+    have he : S.field =ᶠ[𝓝 p] S.field ∘ position S s :=
+      (show ∀ᶠ y in 𝓝 p, y ∈ U from hU.mem_nhds hpU).mono fun y hy ↦ (hstrip y hy s hs).2.symm
+    have h := N.correct S.isOpen S.smooth hp (hstrip p hpU s hs).1 he
+    change N.numerator p s=(1:ℝ)^N.weight • f S.field (position S s p) at h
+    rwa [hz _ (hstrip p hpU s hs).1,smul_zero] at h
+  have h := N.family.extend_zero hp hnear t
+  rw [N.correct hV hG hp hv hg] at h
+  simpa only [shearChart,one_pow,one_smul] using h
+
+end EuclideanMidpointRigidity.HorizontalPatch
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
+
+theorem smooth_shear_paths {W : Set E} {e : E → E} (hW : IsOpen W) (he : ContDiffOn ℝ ∞ e W)
+    (hA : ∀ x ∈ W, ∀ z, fderiv ℝ e x (fderiv ℝ e x z)=0) {p : E} (hp : p ∈ W) :
+    ∃ (U : Set (ℝ × E)) (g : ℝ × E → E), IsOpen U ∧ (0,0) ∈ U ∧ ContDiffOn ℝ ∞ g U ∧ MapsTo g U W ∧
+      (∀ ρ, (ρ,0) ∈ U → g (ρ,0)=p) ∧
+      ∀ q ∈ U, q.1 • g q+e (g q)=q.1 • p+e p+q.1^2 • q.2 := by
+  let A := fderiv ℝ e
+  let D := W ×ˢ (univ : Set (ℝ × E))
+  let V := fun q : E × (ℝ × E) ↦ (q.2.1 • q.2.2-A q.1 q.2.2,(0 : ℝ × E))
+  have hV : ContDiffOn ℝ ∞ V D := by
+    have hpr : MapsTo (Prod.fst : E × (ℝ × E) → E) D W := fun _ h ↦ h.1
+    have hder : ContDiffOn ℝ ∞ (fun q : E × (ℝ × E) ↦ A q.1) D := (he.fderiv_of_isOpen hW (by simp)).comp contDiffOn_fst hpr
+    exact ((contDiffOn_snd.fst.smul contDiffOn_snd.snd).sub (hder.clm_apply contDiffOn_snd.snd)).prodMk contDiffOn_const
+  let i := fun q : ℝ × E ↦ (p,q)
+  have hi : ContDiff ℝ ∞ i := contDiff_const.prodMk contDiff_id
+  obtain ⟨O,φ,hO,hpO,hφ,hm,h₀,hd⟩ := smooth_local_flow (hW.prod isOpen_univ) hV (show i (0,0) ∈ D from ⟨hp,mem_univ _⟩)
+  let j := fun q : (ℝ × E) × ℝ ↦ (i q.1,q.2)
+  have hj : ContDiff ℝ ∞ j := (hi.comp contDiff_fst).prodMk contDiff_snd
+  have hnb := (hO.preimage hj.continuous).mem_nhds (show ((0,0),(0:ℝ)) ∈ j ⁻¹' O from hpO)
+  obtain ⟨M,hM,N,hN,hMN⟩ := mem_nhds_prod_iff.mp hnb
+  obtain ⟨U,hUM,hU,h₀U⟩ := _root_.mem_nhds_iff.mp hM
+  obtain ⟨r,hr,hrN⟩ := Metric.mem_nhds_iff.mp hN
+  let B := ball (0:ℝ) r
+  have h₀B : (0:ℝ) ∈ B := mem_ball_self hr
+  let γ := fun (q : ℝ × E) (s : ℝ) ↦ φ (i q,s)
+  have hg (q : ℝ × E) (hq : q ∈ U) (s : ℝ) (hs : s ∈ B) : (i q,s) ∈ O := hMN (show (q,s) ∈ M ×ˢ N from ⟨hUM hq,hrN hs⟩)
+  have hpar (q : ℝ × E) (hq : q ∈ U) (s : ℝ) (hs : s ∈ B) : (γ q s).2=q := by
+    have dh (t : ℝ) (ht : t ∈ B) : HasDerivAt (fun t ↦ (γ q t).2) 0 t :=
+      ((ContinuousLinearMap.snd ℝ E (ℝ × E)).hasFDerivAt).comp_hasDerivAt t (hd _ (hg q hq t ht))
+    have H := isOpen_ball.is_const_of_deriv_eq_zero (convex_ball _ _).isPreconnected
+      (fun t ht ↦ (dh t ht).differentiableAt.differentiableWithinAt) (fun {t} ht ↦ (dh t ht).deriv) hs h₀B
+    exact H.trans (congrArg Prod.snd (h₀ (i q) (hg q hq 0 h₀B)))
+  let x := fun (q : ℝ × E) (s : ℝ) ↦ (γ q s).1
+  have hx (q : ℝ × E) (hq : q ∈ U) (s : ℝ) (hs : s ∈ B) : x q s ∈ W := (hm (hg q hq s hs)).1
+  have dx (q : ℝ × E) (hq : q ∈ U) (s : ℝ) (hs : s ∈ B) :
+      HasDerivAt (x q) (q.1 • q.2-A (x q s) q.2) s := by
+    have H := (ContinuousLinearMap.fst ℝ E (ℝ × E)).hasFDerivAt.comp_hasDerivAt s (hd _ (hg q hq s hs))
+    change HasDerivAt (x q) ((γ q s).2.1 • (γ q s).2.2-A (x q s) (γ q s).2.2) s at H
+    rwa [hpar q hq s hs] at H
+  have hx₀ (q : ℝ × E) (hq : q ∈ U) : x q 0=p := congrArg Prod.fst (h₀ (i q) (hg q hq 0 h₀B))
+  let s := r/2
+  have hs₁ : 0< s := half_pos hr
+  have hs : s ∈ B := by simpa only [B,mem_ball,Real.dist_eq,sub_zero,abs_of_pos hs₁] using half_lt_self hr
+  let L := fun q : ℝ × E ↦ (q.1,s⁻¹ • q.2)
+  have hL : ContDiff ℝ ∞ L := contDiff_fst.prodMk (contDiff_const.smul contDiff_snd)
+  let G := fun q : ℝ × E ↦ x (L q) s
+  have hj' : ContDiff ℝ ∞ (fun q ↦ (i (L q),s)) := (hi.comp hL).prodMk contDiff_const
+  refine ⟨L ⁻¹' U,G,hU.preimage hL.continuous,by simpa only [mem_preimage,L,smul_zero] using h₀U,
+    (hφ.comp hj'.contDiffOn (fun q hq ↦ hg (L q) hq s hs)).fst,fun q hq ↦ hx (L q) hq s hs,?_,?_⟩
+  · intro ρ hρ
+    let q := L (ρ,0)
+    have hq : q ∈ U := hρ
+    have dz (t : ℝ) (ht : t ∈ B) : HasDerivAt (x q) 0 t := by
+      have H := dx q hq t ht
+      simpa only [q,L,smul_zero,map_zero,sub_self] using H
+    have H := isOpen_ball.is_const_of_deriv_eq_zero (convex_ball _ _).isPreconnected
+      (fun t ht ↦ (dz t ht).differentiableAt.differentiableWithinAt) (fun {t} ht ↦ (dz t ht).deriv) hs h₀B
+    exact H.trans (hx₀ q hq)
+  · intro z hz
+    let q := L z
+    let u := fun t ↦ q.1 • x q t+e (x q t)-t • (q.1^2 • q.2)
+    have hq : q ∈ U := hz
+    have dz (t : ℝ) (ht : t ∈ B) : HasDerivAt u 0 t := by
+      have H := dx q hq t ht
+      have H' := ((he.contDiffAt (hW.mem_nhds (hx q hq t ht))).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt t H
+      have HH := ((H.const_smul q.1).add H').fun_sub ((hasDerivAt_id t).smul_const (q.1^2 • q.2))
+      change HasDerivAt u (q.1 • (q.1 • q.2-A (x q t) q.2)+A (x q t) (q.1 • q.2-A (x q t) q.2)-1 • (q.1^2 • q.2)) t at HH
+      simp only [A,map_sub,map_smul,hA _ (hx q hq t ht),sub_zero,smul_sub,smul_smul,one_smul,sq] at HH
+      convert HH using 1 <;> module
+    have H := isOpen_ball.is_const_of_deriv_eq_zero (convex_ball _ _).isPreconnected
+      (fun t ht ↦ (dz t ht).differentiableAt.differentiableWithinAt) (fun {t} ht ↦ (dz t ht).deriv) hs h₀B
+    change u s=u 0 at H
+    simp only [u,hx₀ q hq,zero_smul,sub_zero] at H
+    have hsc : s • (q.1^2 • q.2)=z.1^2 • z.2 := by
+      change s • (z.1^2 • (s⁻¹ • z.2))=z.1^2 • z.2
+      simp only [smul_smul]
+      congr 1
+      field_simp
+    rw [← hsc]
+    exact sub_eq_iff_eq_add.mp H
 
 end EuclideanMidpointRigidity
 
@@ -6100,48 +8599,995 @@ section
 noncomputable section
 open Set Filter Metric
 open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.LiftedSection
+namespace EuclideanMidpointRigidity
+variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
+
+theorem eq_at_zero_of_punctured {F : Type} [TopologicalSpace F] [T2Space F] {f g : ℝ → F}
+    (hf : ContinuousAt f 0) (hg : ContinuousAt g 0) (he : ∀ᶠ t in 𝓝 (0:ℝ), t≠0 → f t=g t) : f 0=g 0 := by
+  have H : f =ᶠ[𝓝[≠] (0:ℝ)] g := by
+    filter_upwards [he.filter_mono nhdsWithin_le_nhds,self_mem_nhdsWithin] with t ht hn
+    exact ht hn
+  exact tendsto_nhds_unique_of_eventuallyEq (hf.tendsto.mono_left nhdsWithin_le_nhds) (hg.tendsto.mono_left nhdsWithin_le_nhds) H
+
+structure ShearInverse (e : E → E) (W : Set E) (p : E) where
+  domain : Set (ℝ × E)
+  isOpen : IsOpen domain
+  origin : (0,0) ∈ domain
+  inverse : ℝ × E → E
+  smooth : ContDiffOn ℝ ∞ inverse domain
+  maps : MapsTo inverse domain W
+  center : ∀ r, (r,0) ∈ domain → inverse (r,0)=p
+  physical : ∀ q ∈ domain, q.1 • inverse q+e (inverse q)=q.1 • p+e p+q.1^2 • q.2
+  spatial : ∀ q ∈ domain, HasFDerivAt (fun z ↦ inverse (q.1,z)) (q.1 • (ContinuousLinearMap.id ℝ E)-fderiv ℝ e (inverse q)) q.2
+
+theorem exists_shear_inverse {W : Set E} {e : E → E} (hW : IsOpen W) (he : ContDiffOn ℝ ∞ e W)
+    (hA : ∀ x ∈ W, ∀ z, fderiv ℝ e x (fderiv ℝ e x z)=0) {p : E} (hp : p ∈ W) :
+    Nonempty (ShearInverse e W p) := by
+  obtain ⟨U,g,hU,h₀,hg,hm,hc,hphysical⟩ := smooth_shear_paths hW he hA hp
+  let J := fun q ↦ (fderiv ℝ g q).comp (ContinuousLinearMap.inr ℝ ℝ E)
+  let A := fderiv ℝ e
+  have hJ : ContinuousOn J U := (hg.continuousOn_fderiv_of_isOpen hU (by simp)).clm_comp continuousOn_const
+  have hJ' (q : ℝ × E) (hq : q ∈ U) : HasFDerivAt (fun z ↦ g (q.1,z)) (J q) q.2 :=
+    ((hg.contDiffAt (hU.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) q.1 q.2)
+  have hzero (q : ℝ × E) (hq : q ∈ U) (hn : q.1≠0) : J q=q.1 • (ContinuousLinearMap.id ℝ E)-A (g q) := by
+    let f := fun z ↦ g (q.1,z)
+    have gj := hJ' q hq
+    have ej := ((he.contDiffAt (hW.mem_nhds (hm hq))).differentiableAt (by simp)).hasFDerivAt.comp q.2 gj
+    have H := (gj.const_smul q.1).add ej
+    have L : HasFDerivAt (fun z ↦ q.1 • p+e p+q.1^2 • z) (q.1^2 • (ContinuousLinearMap.id ℝ E)) q.2 := by
+      simpa only [zero_add,Pi.smul_apply,id_eq] using (hasFDerivAt_const (q.1 • p+e p) q.2).fun_add ((hasFDerivAt_id q.2).const_smul (q.1^2))
+    have hh : (fun z ↦ q.1 • f z+e (f z)) =ᶠ[𝓝 q.2] (fun z ↦ q.1 • p+e p+q.1^2 • z) :=
+      (show ∀ᶠ z in 𝓝 q.2, (q.1,z) ∈ U from (continuous_const.prodMk continuous_id).continuousAt (hU.mem_nhds hq)).mono (fun z hz ↦ hphysical (q.1,z) hz)
+    have eqn := H.unique (L.congr_of_eventuallyEq hh)
+    ext v : 1
+    have hv := DFunLike.congr_fun eqn v
+    change q.1 • J q v+A (g q) (J q v)=q.1^2 • v at hv
+    have hav := congrArg (A (g q)) hv
+    simp only [map_add,map_smul,show A (g q) (A (g q) (J q v))=0 from hA _ (hm hq) _,add_zero] at hav
+    have hb := congrArg (fun u : E ↦ q.1 • u) hv
+    simp only [smul_add,hav,smul_smul,← sq] at hb
+    change J q v=q.1 • v-A (g q) v
+    apply (smul_right_injective E (pow_ne_zero 2 hn))
+    change q.1^2 • J q v=q.1^2 • (q.1 • v-A (g q) v)
+    rw [smul_sub,smul_smul,mul_comm (q.1^2) q.1]
+    exact eq_sub_of_add_eq hb
+  refine ⟨⟨U,hU,h₀,g,hg,hm,hc,hphysical,?_⟩⟩
+  intro q hq
+  convert hJ' q hq using 1
+  symm
+  by_cases hn : q.1=0
+  · rcases q with ⟨r,z⟩
+    change r=0 at hn
+    subst r
+    let i := fun r : ℝ ↦ (r,z)
+    have hi : Continuous i := continuous_id.prodMk continuous_const
+    have hJ₀ : ContinuousAt (J ∘ i) 0 := ContinuousAt.comp (f := i) (x := (0:ℝ)) (hJ.continuousAt (hU.mem_nhds hq)) hi.continuousAt
+    have hA₀ : ContinuousAt (fun r : ℝ ↦ r • (ContinuousLinearMap.id ℝ E)-A (g (r,z))) 0 :=
+      (continuousAt_id.smul continuousAt_const).sub (((he.continuousOn_fderiv_of_isOpen hW (by simp)).comp hg.continuousOn hm).continuousAt
+        (hU.mem_nhds hq) |>.comp (f := i) (x := (0:ℝ)) hi.continuousAt)
+    exact eq_at_zero_of_punctured hJ₀ hA₀ ((show ∀ᶠ r in 𝓝 (0:ℝ), (r,z) ∈ U from hi.continuousAt (hU.mem_nhds hq)).mono fun r hr hn ↦ hzero (r,z) hr hn)
+  · exact hzero q hq hn
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.HorizontalPatch
+variable {d : ℕ} {S : LiftedSection d} (H : HorizontalPatch S)
+include H
+
+theorem physical_chart {y : (Space d)} (hy : y ∈ S.domain) (t : ℝ) :
+    ∃ (V : Set (Space d)) (G : (Space d) → Cubic d), IsOpen V ∧ position S t y ∈ V ∧ ContDiffOn ℝ ∞ G V ∧
+      MidpointJetEquations V G ∧ S.field =ᶠ[𝓝 y] G ∘ position S t := by
+  let Φ := position S t
+  have hΦ : ContDiffOn ℝ ∞ Φ S.domain := contDiffOn_id.add ((contDiffOn_const (c := t)).smul S.smoothAxis)
+  let J := H.shearChart.jacobian y t
+  have hs : Function.Surjective J := fun v ↦ ⟨H.shearChart.adjugate y t v,H.cancel_shear hy t v⟩
+  let L := (LinearEquiv.ofBijective J.toLinearMap ⟨LinearMap.injective_iff_surjective.mpr hs,hs⟩).toContinuousLinearEquiv
+  have hi : (fderiv ℝ Φ y).IsInvertible := by
+    change (fderiv ℝ (H.shearChart.position t) y).IsInvertible
+    rw [(H.shearChart.hasJacobian y hy t).fderiv]
+    exact ⟨L,ContinuousLinearMap.ext (fun _ ↦ rfl)⟩
+  obtain ⟨V,g,hV,hpV,hgp,hg,hInv⟩ := smooth_inverse_germs S.isOpen hΦ hy hi
+  let G := S.field ∘ g
+  have hG : ContDiffOn ℝ ∞ G V := S.smooth.comp hg (fun q hq ↦ (hInv q hq).1)
+  have hgerm (q : (Space d)) (hq : q ∈ V) : S.field =ᶠ[𝓝 (g q)] G ∘ Φ :=
+    ((hInv q hq).2.2).mono fun z hz ↦ congrArg S.field hz.symm
+  have hres {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {f : ((Space d) → Cubic d) → (Space d) → Z}
+      (F : Represented H.shearChart f) (hz : ∀ q ∈ S.domain, f S.field q=0) (q : (Space d)) (hq : q ∈ V) : f G q=0 := by
+    obtain ⟨hb,hi,_⟩ := hInv q hq
+    have hV' : Φ (g q) ∈ V := by rwa [hi]
+    have h := H.extend_shear F hz hb hV hG hV' (hgerm q hq)
+    change f G (Φ (g q))=0 at h
+    rwa [hi] at h
+  refine ⟨V,G,hV,hpV,hG,⟨fun q hq v ↦ hres (Represented.quartic _ v) (fun x hx ↦ S.equations.quartic hx v) q hq,
+    fun q hq v ↦ hres (Represented.sixth _ v) (fun x hx ↦ S.equations.sixth hx v) q hq⟩,?_⟩
+  simpa only [hgp] using hgerm (Φ y) hpV
+
+theorem rescaled_chart {p : (Space d)} (R : ShearInverse S.axis S.domain p) {q : ℝ × (Space d)} (hq : q ∈ R.domain) (hn : q.1≠0) :
+    ∃ (V : Set (Space d)) (G : (Space d) → Cubic d), IsOpen V ∧ position S q.1⁻¹ p+q.1 • q.2 ∈ V ∧ ContDiffOn ℝ ∞ G V ∧
+      MidpointJetEquations V G ∧ (fun z ↦ S.field (R.inverse (q.1,z))) =ᶠ[𝓝 q.2] (fun z ↦ G (position S q.1⁻¹ p+q.1 • z)) := by
+  let b := position S q.1⁻¹ p
+  have hpos (z : (Space d)) (hz : (q.1,z) ∈ R.domain) : position S q.1⁻¹ (R.inverse (q.1,z))=b+q.1 • z := by
+    have h := congrArg (fun v : (Space d) ↦ q.1⁻¹ • v) (R.physical (q.1,z) hz)
+    simp only [smul_add,smul_smul,inv_mul_cancel₀ hn,one_smul,sq,← mul_assoc] at h
+    simpa only [one_mul,b,position] using h
+  obtain ⟨V,G,hV,hpV,hG,hQ,he⟩ := H.physical_chart (R.maps hq) q.1⁻¹
+  refine ⟨V,G,hV,(hpos q.2 hq) ▸ hpV,hG,hQ,?_⟩
+  have hi : ContinuousAt (fun z : (Space d) ↦ (q.1,z)) q.2 := continuousAt_const.prodMk continuousAt_id
+  have hs := (R.smooth.contDiffAt (R.isOpen.mem_nhds hq)).continuousAt
+  have hi' := ContinuousAt.comp (f := fun z : (Space d) ↦ (q.1,z)) (x := q.2) hs hi
+  have hv : ∀ᶠ z in 𝓝 q.2, (q.1,z) ∈ R.domain := hi (R.isOpen.mem_nhds hq)
+  filter_upwards [hi'.tendsto.eventually he,hv] with z H' hz
+  exact H'.trans (congrArg G (hpos z hz))
+
+end EuclideanMidpointRigidity.HorizontalPatch
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.Jet
+variable {d : ℕ}
+local instance (d : ℕ) : AddMonoid (Cubic d) :=
+  (cubicNormedAddCommGroup d).toAddCommGroup.toAddCommMonoid.toAddMonoid
+
+set_option maxHeartbeats 750000 in
+theorem dilation_jets {U : Set (Space d)} {G F : (Space d) → Cubic d} {b z : (Space d)} {r : ℝ} (hU : IsOpen U)
+    (hG : ContDiffOn ℝ ∞ G U) (hp : b+r • z ∈ U) (hF : F =ᶠ[𝓝 z] (fun w ↦ G (b+r • w))) (n : ℕ) :
+    fieldDerivatives F z n=r^n • fieldDerivatives G (b+r • z) n := by
+  obtain ⟨g,hg,he⟩ := local_smooth_representative hU hG hp
+  have hl : ContinuousAt (fun w : (Space d) ↦ b+r • w) z := by fun_prop
+  have hf : F =ᶠ[𝓝 z] (fun w ↦ g (b+r • w)) :=
+    hF.trans (he.symm.comp_tendsto hl.tendsto)
+  have hd := (hf.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds
+  have hT : ContDiff ℝ n (fun x ↦ g (b+x)) :=
+    contDiff_infty.mp (hg.comp (contDiff_const.add contDiff_id)) n
+  have hs := congrFun (iteratedFDeriv_comp_const_smul r hT) z
+  rw [iteratedFDeriv_comp_add_left] at hs
+  exact hd.trans (hs.trans (by rw [(he.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds]; rfl))
+
+set_option maxHeartbeats 750000 in
+def Tree.spatialOrder : Tree → ℕ
+  | .direction => 0
+  | .k u v => u.spatialOrder+v.spatialOrder
+  | .j p u v => 1+p.spatialOrder+u.spatialOrder+v.spatialOrder
+  | .hess p q u v => 2+p.spatialOrder+q.spatialOrder+u.spatialOrder+v.spatialOrder
+  | .third p q s u v => 3+p.spatialOrder+q.spatialOrder+s.spatialOrder+u.spatialOrder+v.spatialOrder
+  | .fourth p q s t u v => 4+p.spatialOrder+q.spatialOrder+s.spatialOrder+t.spatialOrder+u.spatialOrder+v.spatialOrder
+
+set_option maxHeartbeats 750000 in
+private theorem list_dilate {D' D : Derivatives d} {r : ℝ} (hd : ∀ n, D' n=r^n • D n) (xs : List (Space d)) :
+    listForm D' xs=r^xs.length • listForm D xs := by
+  simp only [listForm,symmetricPart_apply,hd,smul_apply,← Finset.smul_sum]
+  rw [smul_comm]
+
+set_option maxHeartbeats 750000 in
+private theorem slot0 (D : Derivatives d) (v : (Space d)) (s : ℝ) (xs : List (Space d)) :
+    listForm D ((s • v)::xs)=s • listForm D (v::xs) :=
+  listForm_middle_smul D [] xs s v
+
+set_option maxHeartbeats 750000 in
+private theorem slot1 (D : Derivatives d) (x0 v : (Space d)) (s : ℝ) (xs : List (Space d)) :
+    listForm D (x0::(s • v)::xs)=s • listForm D (x0::v::xs) :=
+  listForm_middle_smul D [x0] xs s v
+
+set_option maxHeartbeats 750000 in
+private theorem slot2 (D : Derivatives d) (x0 x1 v : (Space d)) (s : ℝ) (xs : List (Space d)) :
+    listForm D (x0::x1::(s • v)::xs)=s • listForm D (x0::x1::v::xs) :=
+  listForm_middle_smul D [x0,x1] xs s v
+
+set_option maxHeartbeats 750000 in
+private theorem slot3 (D : Derivatives d) (x0 x1 x2 v : (Space d)) (s : ℝ) (xs : List (Space d)) :
+    listForm D (x0::x1::x2::(s • v)::xs)=s • listForm D (x0::x1::x2::v::xs) :=
+  listForm_middle_smul D [x0,x1,x2] xs s v
+
+set_option maxHeartbeats 750000 in
+theorem Tree.realize_dilation {D' D : Derivatives d} {r : ℝ} (hd : ∀ n, D' n=r^n • D n) (h : (Space d)) (t : Tree) :
+    t.realize D' h=r^t.spatialOrder • t.realize D h := by
+  induction t <;> simp only [Tree.realize,Tree.spatialOrder, *, list_dilate hd,slot0,slot1,slot2,slot3,
+    List.length_nil,List.length_cons,K_smul_coeff,K_smul_left,K_smul_right,smul_smul,pow_add,pow_zero,one_smul]
+    <;> first | rfl | (congr 1 <;> ring)
+
+set_option maxHeartbeats 750000 in
+theorem value_dilation {D' D : Derivatives d} {r : ℝ} (hd : ∀ n, D' n=r^n • D n) (h : (Space d)) (P : TimePolynomial)
+    (k : ℕ) (hk : ∀ m ∈ P, m.tree.spatialOrder=k) :
+    value P (Tree.realize D' h) 0=r^k • value P (Tree.realize D h) 0 := by
+  induction P with
+  | nil => simp [value]
+  | cons m ms ih =>
+    change m.value _ 0+value ms _ 0=r^k • (m.value _ 0+value ms _ 0)
+    rw [ih (fun n hn ↦ hk n (List.mem_cons_of_mem _ hn)),smul_add]
+    congr 1
+    simp only [Term.value,Tree.realize_dilation hd h m.tree,hk m List.mem_cons_self]
+    rw [smul_comm]
+
+set_option maxHeartbeats 750000 in
+theorem affineSixth_spatialOrder : ∀ m ∈ affineSixth, m.tree.spatialOrder=1 := by decide
+set_option maxHeartbeats 750000 in
+theorem higherSixth_spatialOrder : ∀ m ∈ higherSixth, m.tree.spatialOrder=3 := by decide
+
+end EuclideanMidpointRigidity.Jet
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity
+open Jet
+variable {d : ℕ}
+local instance (d : ℕ) : AddMonoid (Cubic d) :=
+  (cubicNormedAddCommGroup d).toAddCommGroup.toAddCommMonoid.toAddMonoid
+
+theorem obstruction_dilation {U : Set (Space d)} {G F : (Space d) → (Cubic d)} {b z : (Space d)} {r : ℝ} (hU : IsOpen U)
+    (hG : ContDiffOn ℝ ∞ G U) (hp : b+r • z ∈ U) (hF : F =ᶠ[𝓝 z] (fun w ↦ G (b+r • w))) (v : (Space d)) :
+    obstruction (F z) (fderiv ℝ F z) v=r • obstruction (G (b+r • z)) (fderiv ℝ G (b+r • z)) v := by
+  have hd : HasFDerivAt (fun y : (Space d) ↦ b+r • y) (r • ContinuousLinearMap.id ℝ (Space d)) z := by
+    simpa only [Pi.smul_apply,id_eq,zero_add] using (hasFDerivAt_const b z).fun_add ((hasFDerivAt_id z).const_smul r)
+  have hg := ((hG.contDiffAt (hU.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.comp z hd
+  have hf : fderiv ℝ F z=r • fderiv ℝ G (b+r • z) := by
+    rw [(hg.congr_of_eventuallyEq hF).fderiv]
+    ext w : 1
+    simp
+  rw [hF.eq_of_nhds,hf]
+  simp only [obstruction,smul_apply,K_smul_coeff,K_smul_right]
+  module
+
+namespace HorizontalPatch
+def sampled (S : LiftedSection d) {p : (Space d)} (R : ShearInverse S.axis S.domain p) (q : ℝ × (Space d)) := S.field (R.inverse q)
+
+theorem smooth_sampled {S : LiftedSection d} {p : Space d} (R : ShearInverse S.axis S.domain p) : ContDiffOn ℝ ∞ (sampled S R) R.domain := S.smooth.comp R.smooth R.maps
+
+def sixthPart (F : ℝ × (Space d) → (Cubic d)) (P : TimePolynomial) (q : ℝ × (Space d)) (v : (Space d)) :=
+  value P (Tree.realize (fieldDerivatives (fun z ↦ F (q.1,z)) q.2) v) 0
+
+def quarticPart (F : ℝ × (Space d) → (Cubic d)) (q : ℝ × (Space d)) (v : (Space d)) :=
+  obstruction (F q) (fderiv ℝ (fun z ↦ F (q.1,z)) q.2) v
+
+theorem sampled_equations {S : LiftedSection d} (H : HorizontalPatch S) {p : Space d} (R : ShearInverse S.axis S.domain p) {q : ℝ × (Space d)} (hq : q ∈ R.domain) (hn : q.1≠0) (v : (Space d)) :
+    quarticPart (sampled S R) q v=0 ∧
+    sixthPart (sampled S R) higherSixth q v+q.1^2 • sixthPart (sampled S R) affineSixth q v=0 := by
+  obtain ⟨U,G,hU,hy,hG,hQ,hF⟩ := H.rescaled_chart R hq hn
+  let y := position S q.1⁻¹ p+q.1 • q.2
+  have hd := dilation_jets hU hG hy hF
+  have ha := value_dilation hd v affineSixth 1 affineSixth_spatialOrder
+  have hh := value_dilation hd v higherSixth 3 higherSixth_spatialOrder
+  let f := Tree.realize (fieldDerivatives G y) v
+  have h := hQ.sixth hy v
+  change value affineSixth f 0+value higherSixth f 0=0 at h
+  constructor
+  · have h₄ := obstruction_dilation hU hG hy hF v
+    rw [hQ.quartic hy v,smul_zero] at h₄
+    exact h₄
+  · change sixthPart (sampled S R) higherSixth q v=q.1^3 • value higherSixth f 0 at hh
+    change sixthPart (sampled S R) affineSixth q v=q.1^1 • value affineSixth f 0 at ha
+    rw [hh,ha,pow_one,smul_smul,← pow_succ,← smul_add,add_comm,h,smul_zero]
+
+end HorizontalPatch
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.Jet
 variable {d : ℕ}
 
-theorem RulingStrip.regular_amplitude [ScalarJetAmplitude] {S : LiftedSection d} {U : Set (Space d)} {r : ℝ} (R : RulingStrip S U r)
-    {p : (Space d)} (hp : p ∈ U) {t : ℝ} (hd : S.lineChart.determinant p t≠0) :
-    (fun y ↦ amplitude (S.continuedField y t)) =ᶠ[𝓝 p] (fun _ ↦ amplitude (S.continuedField p t)) := by
-  let A := S.lineChart
-  let Φ := A.position t
-  let W := U ∩ (fun y ↦ A.determinant y t) ⁻¹' ({0} : Set ℝ)ᶜ
-  have hW : IsOpen W := ((A.detFamily.smooth_space t).continuousOn.mono R.inside).isOpen_inter_preimage R.isOpen isClosed_singleton.isOpen_compl
-  have hpW : p ∈ W := ⟨hp,hd⟩
-  have hΦ : ContDiffOn ℝ ∞ Φ W := (S.smooth_position t).mono (inter_subset_left.trans R.inside)
-  have hInv : (fderiv ℝ Φ p).IsInvertible := by
-    rw [(A.hasJacobian p (R.inside hp) t).fderiv]
-    exact JacobianPencil.regular hd
-  obtain ⟨V,ψ,hV,hpV,hψp,hψ,hinv⟩ := smooth_inverse_germs hW hΦ hpW hInv
-  let G := fun x ↦ S.continuedField (ψ x) t
-  have hG : ContDiffOn ℝ ∞ G V := (S.continuedFamily.smooth_space t).comp hψ (fun x hx ↦ R.inside (hinv x hx).1.1)
-  have hgerm (x : (Space d)) (hx : x ∈ V) : (fun y ↦ S.continuedField y t) =ᶠ[𝓝 (ψ x)] G ∘ Φ := by
-    filter_upwards [(hinv x hx).2.2] with y hy
-    change ψ (Φ y)=y at hy
-    change S.continuedField y t=S.continuedField (ψ (Φ y)) t
-    rw [hy]
-  have hPhysical {Z : Type} [NormedAddCommGroup Z] [NormedSpace ℝ Z] {f : ((Space d) → Cubic d) → (Space d) → Z}
-      (F : Represented A f) (hz : ∀ q ∈ S.domain, f S.field q=0) : ∀ x ∈ V, f G x=0 := by
-    intro x hx
-    obtain ⟨hw,he,_⟩ := hinv x hx
-    have hmem : Φ (ψ x) ∈ V := he.symm ▸ hx
-    have H := R.extend_expression F hz hV hG hw.1 hmem hw.2 (hgerm x hx)
-    change f G (Φ (ψ x))=0 at H
-    rwa [he] at H
-  have hEq : MidpointJetEquations V G := ⟨fun p hp z ↦ hPhysical (Represented.quartic A z) (fun q hq ↦ S.equations.quartic hq z) p hp,
-    fun p hp z ↦ hPhysical (Represented.sixth A z) (fun q hq ↦ S.equations.sixth hq z) p hp⟩
-  obtain ⟨δ,hδ,hB⟩ := Metric.mem_nhds_iff.mp (hV.mem_nhds hpV)
-  obtain ⟨c,hc⟩ := (hEq.mono hB).amplitude_constant isOpen_ball (convex_ball _ _).isPreconnected (hG.mono hB)
-  have hg := hgerm (Φ p) hpV
-  rw [hψp] at hg
-  have hnear : ∀ᶠ y in 𝓝 p, Φ y ∈ ball (Φ p) δ := (A.hasJacobian p (R.inside hp) t).continuousAt (ball_mem_nhds _ hδ)
-  have he := hg.eq_of_nhds
-  filter_upwards [hg,hnear] with y hy hb
-  rw [hy,he]
-  exact (hc _ hb).trans (hc _ (mem_ball_self hδ)).symm
+set_option maxHeartbeats 800000 in
+theorem smooth_family_spatial_jets {U : Set (ℝ × (Space d))} {F : ℝ × (Space d) → (Cubic d)} (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F U) (n : ℕ) :
+    ContinuousOn (fun q : ℝ × (Space d) ↦ fieldDerivatives (fun z ↦ F (q.1,z)) q.2 n) U := by
+  let L := ContinuousLinearMap.inr ℝ ℝ (Space d)
+  let M : SpatialForm (ℝ × (Space d)) (Cubic d) n →L[ℝ] SpatialForm (Space d) (Cubic d) n := ContinuousMultilinearMap.compContinuousLinearMapL (fun _ ↦ L)
+  have hc : ContinuousOn (fun q ↦ M (iteratedFDeriv ℝ n F q)) U :=
+    M.continuous.comp_continuousOn (ContinuousOn.continuousOn_iteratedFDeriv hF hU (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n))
+  apply hc.congr
+  intro q hq
+  obtain ⟨g,hg,he⟩ := local_smooth_representative hU hF hq
+  let b : ℝ × (Space d) := (q.1,0)
+  have hi : ContinuousAt (fun z : (Space d) ↦ (q.1,z)) q.2 := continuousAt_const.prodMk continuousAt_id
+  have hh : (fun z ↦ g (q.1,z)) =ᶠ[𝓝 q.2] (fun z ↦ F (q.1,z)) := he.comp_tendsto hi.tendsto
+  change iteratedFDeriv ℝ n (fun z ↦ F (q.1,z)) q.2=M (iteratedFDeriv ℝ n F q)
+  rw [← (hh.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds,← (he.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds]
+  have hb (z : (Space d)) : b+L z=(q.1,z) := by ext <;> simp [b,L]
+  have heq : (fun z ↦ g (q.1,z))=(fun x ↦ g (b+x)) ∘ L := funext fun z ↦ congrArg g (hb z).symm
+  have hshift : ContDiff ℝ ∞ (fun x ↦ g (b+x)) := hg.comp (contDiff_const.add contDiff_id)
+  rw [heq,L.iteratedFDeriv_comp_right hshift _ (i := n) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl n),iteratedFDeriv_comp_add_left,hb]
+  rfl
+
+set_option maxHeartbeats 800000 in
+theorem continuous_realizations {Y : Type} [TopologicalSpace Y] {W : Set Y} {D : Y → Derivatives d}
+    (hD : ∀ n, ContinuousOn (fun y ↦ D y n) W) (v : (Space d)) (t : Tree) : ContinuousOn (fun y ↦ t.realize (D y) v) W := by
+  have hK {a : Y → (Cubic d)} {b c : Y → (Space d)} (ha : ContinuousOn a W) (hb : ContinuousOn b W) (hc : ContinuousOn c W) :
+      ContinuousOn (fun y ↦ K (a y) (b y) (c y)) W := by
+    let I : (Cubic d) →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
+    exact ((I.continuous.comp_continuousOn ha).clm_apply hb).clm_apply hc
+  have hlist {n : ℕ} (f : Fin n → Y → (Space d)) (hf : ∀ i, ContinuousOn (f i) W) :
+      ContinuousOn (fun y ↦ symmetricPart (D y n) (fun i ↦ f i y)) W := by
+    simp only [symmetricPart_apply]
+    apply (continuousOn_const (c := (Fintype.card (Equiv.Perm (Fin n)):ℝ)⁻¹)).smul
+    apply continuousOn_finsetSum
+    intro σ _
+    apply (hD n).eval
+    exact continuousOn_pi.mpr fun i ↦ hf (σ i)
+  induction t with
+  | direction => exact continuousOn_const
+  | k a b ha hb =>
+    apply hK _ ha hb
+    exact hlist (n := 0) (fun i _ ↦ ([] : List (Space d)).get i) (fun i ↦ Fin.elim0 i)
+  | j p a b hp ha hb =>
+    apply hK _ ha hb
+    apply hlist (n := 1) (fun i y ↦ [p.realize (D y) v].get i)
+    intro i; fin_cases i; assumption
+  | hess p q a b hp hq ha hb =>
+    apply hK _ ha hb
+    apply hlist (n := 2) (fun i y ↦ [p.realize (D y) v,q.realize (D y) v].get i)
+    intro i; fin_cases i <;> assumption
+  | third p q s a b hp hq hs ha hb =>
+    apply hK _ ha hb
+    apply hlist (n := 3) (fun i y ↦ [p.realize (D y) v,q.realize (D y) v,s.realize (D y) v].get i)
+    intro i; fin_cases i <;> assumption
+  | fourth p q s t a b hp hq hs ht ha hb =>
+    apply hK _ ha hb
+    apply hlist (n := 4) (fun i y ↦ [p.realize (D y) v,q.realize (D y) v,s.realize (D y) v,t.realize (D y) v].get i)
+    intro i; fin_cases i <;> assumption
+
+set_option maxHeartbeats 800000 in
+theorem smooth_family_spatial_value {U : Set (ℝ × (Space d))} {F : ℝ × (Space d) → (Cubic d)} (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F U)
+    (P : TimePolynomial) (v : (Space d)) : ContinuousOn (fun q : ℝ × (Space d) ↦ value P (Tree.realize (fieldDerivatives (fun z ↦ F (q.1,z)) q.2) v) 0) U := by
+  induction P with
+  | nil => exact continuousOn_const
+  | cons m ms ih => exact ((continuousOn_const (c := (m.coeff:ℝ)*(0:ℝ)^m.power)).smul (continuous_realizations (smooth_family_spatial_jets hU hF) v m.tree)).add ih
+
+end EuclideanMidpointRigidity.Jet
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.HorizontalPatch
+open Jet
+variable {d : ℕ}
+
+theorem continuous_quarticPart {U : Set (ℝ × (Space d))} {F : ℝ × (Space d) → (Cubic d)} (hU : IsOpen U) (hF : ContDiffOn ℝ ∞ F U) (v : (Space d)) :
+    ContinuousOn (fun q ↦ quarticPart F q v) U := by
+  let J := fun q ↦ (fderiv ℝ F q).comp (ContinuousLinearMap.inr ℝ ℝ (Space d))
+  have hJ : ContinuousOn J U := (hF.continuousOn_fderiv_of_isOpen hU (by simp)).clm_comp continuousOn_const
+  have hK {c : ℝ × (Space d) → (Cubic d)} {x y : ℝ × (Space d) → (Space d)} (hc : ContinuousOn c U) (hx : ContinuousOn x U) (hy : ContinuousOn y U) :
+      ContinuousOn (fun q ↦ K (c q) (x q) (y q)) U := by
+    let L : (Cubic d) →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
+    exact ((L.continuous.comp_continuousOn hc).clm_apply hx).clm_apply hy
+  have hv : ContinuousOn (fun _ : ℝ × (Space d) ↦ v) U := continuousOn_const
+  have hb := hK hF.continuousOn hv hv
+  have h₁ := hK hF.continuousOn hv (hK (hJ.clm_apply hv) hv hv)
+  have h₂ := hK (hJ.clm_apply hb) hv hv
+  have h₃ := hK (hJ.clm_apply hv) hv hb
+  have hsp (q : ℝ × (Space d)) (hq : q ∈ U) : fderiv ℝ (fun z ↦ F (q.1,z)) q.2=J q :=
+    (((hF.contDiffAt (hU.mem_nhds hq)).differentiableAt (by simp)).hasFDerivAt.comp q.2 (hasFDerivAt_prodMk_right (𝕜 := ℝ) q.1 q.2)).fderiv
+  apply ((((continuousOn_const (c := (2:ℝ))).smul h₁).add ((continuousOn_const (c := (5:ℝ))).smul h₂)).sub ((continuousOn_const (c := (4:ℝ))).smul h₃)).congr
+  intro q hq
+  simp only [quarticPart,hsp q hq,obstruction,Pi.add_apply,Pi.sub_apply,Pi.smul_apply,← Nat.cast_smul_eq_nsmul ℝ]
+  norm_num
+
+theorem limit_equations {S : LiftedSection d} (H : HorizontalPatch S) {p : Space d} (R : ShearInverse S.axis S.domain p) {z : (Space d)} (hz : (0,z) ∈ R.domain) (v : (Space d)) :
+    quarticPart (sampled S R) (0,z) v=0 ∧ sixthPart (sampled S R) higherSixth (0,z) v=0 := by
+  let i := fun r : ℝ ↦ (r,z)
+  have hi : Continuous i := continuous_id.prodMk continuous_const
+  have hver : ∀ᶠ r in 𝓝 (0:ℝ), i r ∈ R.domain := hi.continuousAt (R.isOpen.mem_nhds hz)
+  let F := sampled S R
+  have hF : ContDiffOn ℝ ∞ F R.domain := smooth_sampled R
+  have h₄ : ContinuousAt (fun r ↦ quarticPart F (i r) v) 0 := ContinuousAt.comp (f := i) (x := (0:ℝ))
+    ((continuous_quarticPart R.isOpen hF v).continuousAt (R.isOpen.mem_nhds hz)) hi.continuousAt
+  have h₆ (P : TimePolynomial) : ContinuousAt (fun r ↦ sixthPart F P (i r) v) 0 :=
+    ContinuousAt.comp (f := i) (x := (0:ℝ)) ((smooth_family_spatial_value R.isOpen hF P v).continuousAt (R.isOpen.mem_nhds hz)) hi.continuousAt
+  constructor
+  · exact eq_at_zero_of_punctured h₄ continuousAt_const (hver.mono fun r hr hn ↦ (H.sampled_equations R hr hn v).1)
+  · have hc : ContinuousAt (fun r ↦ sixthPart F higherSixth (i r) v+r^2 • sixthPart F affineSixth (i r) v) 0 :=
+      (h₆ higherSixth).add ((continuousAt_id.pow 2).smul (h₆ affineSixth))
+    have h := eq_at_zero_of_punctured hc (continuousAt_const (y := (0:(Space d)))) (hver.mono fun r hr hn ↦ (H.sampled_equations R hr hn v).2)
+    simpa only [zero_pow (by decide : 2≠0),zero_smul,add_zero] using h
+
+theorem fixed_limit_axis {S : LiftedSection d} (H : HorizontalPatch S) {p : Space d} (R : ShearInverse S.axis S.domain p) {r : ℝ} (hr : 0< r) (hB : ∀ z ∈ ball (0:(Space d)) r, (0,z) ∈ R.domain) {z : (Space d)} (hz : z ∈ ball (0:(Space d)) r) :
+    S.axis (R.inverse (0,z))=S.axis p := by
+  have hder (y : (Space d)) (hy : y ∈ ball (0:(Space d)) r) : HasFDerivAt (𝕜 := ℝ) (fun w ↦ S.axis (R.inverse (0,w))) 0 y := by
+    have hh := ((S.smoothAxis.contDiffAt (S.isOpen.mem_nhds (R.maps (hB y hy)))).differentiableAt (by simp)).hasFDerivAt.comp y (R.spatial (0,y) (hB y hy))
+    let A := fderiv ℝ S.axis (R.inverse (0,y))
+    change HasFDerivAt (𝕜 := ℝ) (fun w ↦ S.axis (R.inverse (0,w))) (A.comp ((0:ℝ) • ContinuousLinearMap.id ℝ (Space d)-A)) y at hh
+    have hz : A.comp ((0:ℝ) • ContinuousLinearMap.id ℝ (Space d)-A)=0 := by
+      ext v : 1
+      change A ((0:ℝ) • v-A v)=0
+      rw [zero_smul,zero_sub,map_neg,show A (A v)=0 from H.square_zero (R.maps (hB y hy)) v,neg_zero]
+    rwa [hz] at hh
+  have h := isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball _ _).isPreconnected
+    (fun y hy ↦ (hder y hy).differentiableAt.differentiableWithinAt) (fun {y} hy ↦ (hder y hy).fderiv) hz (mem_ball_self hr)
+  rwa [R.center 0 R.origin] at h
+
+end EuclideanMidpointRigidity.HorizontalPatch
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Polynomial
+open scoped Topology Polynomial
+namespace EuclideanMidpointRigidity
+
+def PolynomialGerm (f : ℝ → ℝ) : Prop := ∃ P : ℝ[X], f =ᶠ[𝓝 0] P.eval
+
+namespace PolynomialGerm
+
+theorem congr {f g : ℝ → ℝ} (hf : PolynomialGerm f) (he : g =ᶠ[𝓝 0] f) : PolynomialGerm g := by
+  obtain ⟨P,hP⟩ := hf
+  exact ⟨P,he.trans hP⟩
+
+theorem quadratic (a b c : ℝ) : PolynomialGerm (fun t ↦ a+t*b+t^2*c) := by
+  refine ⟨C a+X*C b+X^2*C c,Eventually.of_forall fun t ↦ ?_⟩
+  simp; ring
+
+theorem sub {f g : ℝ → ℝ} (hf : PolynomialGerm f) (hg : PolynomialGerm g) : PolynomialGerm (fun t ↦ f t-g t) := by
+  obtain ⟨P,hP⟩ := hf; obtain ⟨Q,hQ⟩ := hg
+  refine ⟨P-Q,?_⟩
+  filter_upwards [hP,hQ] with t hp hq
+  simp [hp,hq]
+
+theorem add {f g : ℝ → ℝ} (hf : PolynomialGerm f) (hg : PolynomialGerm g) : PolynomialGerm (fun t ↦ f t+g t) := by
+  obtain ⟨P,hP⟩ := hf; obtain ⟨Q,hQ⟩ := hg
+  refine ⟨P+Q,?_⟩
+  filter_upwards [hP,hQ] with t hp hq
+  simp [hp,hq]
+
+theorem scale {f : ℝ → ℝ} (hf : PolynomialGerm f) (c : ℝ) : PolynomialGerm (fun t ↦ c*f t) := by
+  obtain ⟨P,hP⟩ := hf
+  refine ⟨C c*P,hP.mono fun t ht ↦ ?_⟩
+  simp [ht]
+
+theorem eval_constant_of_bounded (P : ℝ[X]) (M : ℝ) (hb : ∀ t, |P.eval t|≤ M) (t : ℝ) : P.eval t=P.eval 0 := by
+  have h : P.natDegree≤0 := by
+    by_contra! h
+    have hd := natDegree_pos_iff_degree_pos.mp h
+    rcases le_total 0 P.leadingCoeff with hp|hn
+    · obtain ⟨x,hx⟩ := ((P.tendsto_atTop_of_leadingCoeff_nonneg hd hp).eventually_gt_atTop M).exists
+      exact (not_lt_of_ge ((le_abs_self _).trans (hb x))) hx
+    · obtain ⟨x,hx⟩ := ((P.tendsto_atBot_of_leadingCoeff_nonpos hd hn).eventually_lt_atBot (-M)).exists
+      linarith [neg_le_abs (P.eval x),hb x]
+  rw [eq_C_of_natDegree_le_zero h,eval_C,eval_C]
+
+theorem constant_of_square_sum {ι : Type*} [Fintype ι] (f : ι → ℝ → ℝ) (hf : ∀ i, PolynomialGerm (f i))
+    (c : ℝ) (hc : ∀ᶠ t in 𝓝 (0:ℝ), ∑ i, (f i t)^2=c) (i : ι) :
+    f i =ᶠ[𝓝 0] (fun _ ↦ f i 0) := by
+  classical
+  choose P hP using hf
+  let Q := ∑ j, (P j)^2
+  have he (t : ℝ) : Q.eval t=∑ j, ((P j).eval t)^2 := by simp [Q,Polynomial.eval_finsetSum]
+  have hp : ∀ᶠ t in 𝓝 (0:ℝ), ∀ j, f j t=(P j).eval t := eventually_all.mpr hP
+  have hn : ∀ᶠ t in 𝓝 (0:ℝ), Q.eval t=(C c).eval t := by
+    filter_upwards [hc,hp] with t ht h
+    simpa only [he,eval_C,← h] using ht
+  have hQ := Q.eq_of_infinite_eval_eq (C c) (infinite_of_mem_nhds 0 hn)
+  have hsum (t : ℝ) : ∑ j, ((P j).eval t)^2=c := by rw [← he,hQ,eval_C]
+  have hbound (t : ℝ) : |(P i).eval t|≤|c|+1 := by
+    have hh : ((P i).eval t)^2≤ c := (Finset.single_le_sum (fun j _ ↦ sq_nonneg ((P j).eval t)) (Finset.mem_univ i)).trans_eq (hsum t)
+    have hc' := le_abs_self c
+    by_cases h : 0≤(P i).eval t
+    · rw [abs_of_nonneg h]; nlinarith [sq_nonneg ((P i).eval t-1/2)]
+    · rw [abs_of_neg (lt_of_not_ge h)]; nlinarith [sq_nonneg ((P i).eval t+1/2)]
+  exact (hP i).mono fun t ht ↦ ht.trans ((eval_constant_of_bounded (P i) _ hbound t).trans (hP i).eq_of_nhds.symm)
+
+end PolynomialGerm
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+variable {d : ℕ}
+
+def squareValue (B : ((Space d) →L[ℝ] (Space d))) (w : (Space d)) := ⟪B w,w⟫_ℝ
+
+theorem killing_chord {W : Set (Space d)} {B : (Space d) → ((Space d) →L[ℝ] (Space d))} (hW : IsOpen W) (hv : Convex ℝ W) (hB : DifferentiableOn ℝ B W)
+    (hK : ∀ x ∈ W, ∀ w, squareValue (fderiv ℝ B x w) w=0) {x y : (Space d)} (hx : x ∈ W) (hy : y ∈ W) :
+    squareValue (B y) (y-x)=squareValue (B x) (y-x) := by
+  let w := y-x
+  let L := fun t : ℝ ↦ x+t • w
+  let f := fun t : ℝ ↦ squareValue (B (L t)) w
+  have hL (t : ℝ) : HasDerivAt L w t := by
+    simpa only [L,zero_add,one_smul,id_eq] using (hasDerivAt_const t x).fun_add ((hasDerivAt_id t).smul_const w)
+  have hm (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : L t ∈ W := by
+    have h := hv hx hy (sub_nonneg.mpr ht.2) ht.1 (sub_add_cancel 1 t)
+    convert h using 1
+    dsimp only [L,w]
+    module
+  have hd (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) : HasDerivAt f 0 t := by
+    have h := ((hB.differentiableAt (hW.mem_nhds (hm t ht))).hasFDerivAt.comp_hasDerivAt t (hL t)).clm_apply (hasDerivAt_const t w)
+    have h' := h.inner ℝ (hasDerivAt_const t w)
+    have hz : ⟪(fderiv ℝ B (L t) w) w,w⟫_ℝ =0 := hK _ (hm t ht) w
+    simpa only [f,squareValue,Function.comp_apply,map_zero,add_zero,zero_add,inner_zero_right,hz] using h'
+  obtain ⟨t,ht,he⟩ := exists_deriv_eq_slope f (by norm_num : (0:ℝ)<1)
+    (fun s hs ↦ (hd s hs).continuousAt.continuousWithinAt)
+    (fun s hs ↦ (hd s ⟨hs.1.le,hs.2.le⟩).differentiableAt.differentiableWithinAt)
+  rw [(hd t ⟨ht.1.le,ht.2.le⟩).deriv,sub_zero,div_one] at he
+  have hh : f 1=f 0 := sub_eq_zero.mp he.symm
+  simpa only [f,L,w,one_smul,zero_smul,add_zero,add_sub_cancel] using hh
+
+private theorem quadratic_line (A : ((Space d) →L[ℝ] (Space d))) (b v : (Space d)) :
+    PolynomialGerm (fun t : ℝ ↦ squareValue A (b+t • v)) := by
+  apply (PolynomialGerm.quadratic (squareValue A b) (⟪A b,v⟫_ℝ +⟪A v,b⟫_ℝ) (squareValue A v)).congr
+  apply Eventually.of_forall; intro t
+  simp only [squareValue,map_add,map_smul,inner_add_left,inner_add_right,real_inner_smul_left,real_inner_smul_right]
+  ring
+
+theorem polynomial_direction {W : Set (Space d)} {B : (Space d) → ((Space d) →L[ℝ] (Space d))} (hW : IsOpen W)
+    (hc : ∀ x ∈ W, ∀ y ∈ W, squareValue (B y) (y-x)=squareValue (B x) (y-x))
+    {p : (Space d)} (hp : p ∈ W) (v w : (Space d)) : PolynomialGerm (fun t : ℝ ↦ squareValue (B (p+t • v)) w) := by
+  have hnear (b : (Space d)) : ∀ᶠ t in 𝓝 (0:ℝ), p+t • b ∈ W := (continuous_const.add (continuous_id.smul continuous_const)).continuousAt
+    (hW.mem_nhds (by simpa using hp : p+(0:ℝ) • b ∈ W))
+  have hm : ∀ᶠ t in 𝓝 (0:ℝ), p-t • w ∈ W := by
+    simpa only [smul_neg,← sub_eq_add_neg] using hnear (-w)
+  have hpos : ∀ᶠ t in 𝓝[>] (0:ℝ), 0< t := self_mem_nhdsWithin
+  obtain ⟨s,hs,ha,hb⟩ := (hpos.and (((hnear w).and hm).filter_mono nhdsWithin_le_nhds)).exists
+  let Q := fun (x : (Space d)) (t : ℝ) ↦ squareValue (B x) ((p-x)+t • v)
+  have hQ (x : (Space d)) : PolynomialGerm (Q x) := quadratic_line _ _ _
+  let a := p+s • w
+  let b := p-s • w
+  apply ((((hQ a).add (hQ b)).sub ((hQ p).scale 2)).scale (2*s^2)⁻¹).congr
+  filter_upwards [hnear v] with t ht
+  let y := p+t • v
+  have h (x : (Space d)) (hx : x ∈ W) : Q x t=squareValue (B y) (y-x) := by
+    have e : p-x+t • v=y-x := by dsimp only [y]; abel
+    exact (congrArg (squareValue (B x)) e).trans (hc x hx y ht).symm
+  have hya : y-a=t • v-s • w := by dsimp only [y,a]; abel
+  have hyb : y-b=t • v+s • w := by dsimp only [y,b]; abel
+  have hyp : y-p=t • v := by dsimp only [y]; abel
+  change squareValue (B y) w=(2*s^2)⁻¹*((Q a t+Q b t)-2*Q p t)
+  rw [h a ha,h b hb,h p hp,hya,hyb,hyp]
+  simp only [squareValue,map_sub,map_add,map_smul,inner_add_left,inner_add_right,inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right]
+  field_simp [hs.ne']
+  ring
+
+theorem polynomial_entry {W : Set (Space d)} {B : (Space d) → ((Space d) →L[ℝ] (Space d))} (hW : IsOpen W)
+    (hc : ∀ x ∈ W, ∀ y ∈ W, squareValue (B y) (y-x)=squareValue (B x) (y-x))
+    (hB : ∀ x ∈ W, ∀ v w, ⟪B x v,w⟫_ℝ =⟪v,B x w⟫_ℝ) {p : (Space d)} (hp : p ∈ W) (v a b : (Space d)) :
+    PolynomialGerm (fun t : ℝ ↦ ⟪B (p+t • v) a,b⟫_ℝ) := by
+  have H := polynomial_direction hW hc hp v
+  apply ((((H (a+b)).sub (H a)).sub (H b)).scale (1/2)).congr
+  have ht : ∀ᶠ t in 𝓝 (0:ℝ), p+t • v ∈ W := (continuous_const.add (continuous_id.smul continuous_const)).continuousAt
+    (hW.mem_nhds (by simpa using hp : p+(0:ℝ) • v ∈ W))
+  filter_upwards [ht] with t ht
+  simp only [squareValue,map_add,inner_add_left,inner_add_right,hB _ ht b a,real_inner_comm b (B (p+t • v) a)]
+  ring
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+open Quartic
+variable {d : ℕ}
+
+def entry (J : (Space d) →L[ℝ] (Cubic d)) (u l x y : (Space d)) := ⟪K (J l) u x,y⟫_ℝ
+
+theorem entry_swap (J : (Space d) →L[ℝ] (Cubic d)) (u l x y : (Space d)) : entry J u l x y=entry J u l y x :=
+  jetEntry_swap₂ J l u x y
+
+theorem inner_slot (c : (Cubic d)) (x y z : (Space d)) : ⟪K c x y,z⟫_ℝ =⟪K c z x,y⟫_ℝ :=
+  (cubicEntry_swap₂ c x y z).trans (cubicEntry_swap₁ c x z y)
+
+theorem scalar_rows {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)} (hE : ∀ v, obstruction c J v=0) (hu : K c u u=u)
+    (hJ : ∀ l, K (J l) u u=0) (hU : J u=0) (v : (Space d)) :
+    let B := K c u
+    let A := entry J u
+    2*A v v v-4*A v v (B v)+10*A (B v) v v=0 ∧
+      -4*A v v v-4*A v v (B v)+20*A (B v) v v=0 := by
+  let B := K c u
+  let A := entry J u
+  have hK (x y : (Space d)) : K (0:(Cubic d)) x y=0 := rfl
+  have hR (l x y : (Space d)) : ⟪K (J l) x y,u⟫_ℝ =A l x y := inner_slot _ _ _ _
+  have hA (l x : (Space d)) : A l u x=0 := by simp only [A,entry,hJ,inner_zero_left]
+  have hv (w : (Space d)) : ⟪K c v w,u⟫_ℝ =⟪w,B v⟫_ℝ := by rw [K_selfAdjoint,K_symm c v u]
+  have he (w : (Space d)) : ⟪K c u w,u⟫_ℝ =⟪w,u⟫_ℝ := by rw [K_selfAdjoint,hu]
+  have hw (w : (Space d)) : ⟪K c u w,v⟫_ℝ =⟪w,B v⟫_ℝ := K_selfAdjoint _ _ _ _
+  have htor (l x : (Space d)) : ⟪K (J l) u x,B v⟫_ℝ =A l x (B v) := rfl
+  have htv (l x : (Space d)) : ⟪K (J l) u x,v⟫_ℝ =A l x v := rfl
+  have h₀ (w : (Space d)) : K c w 0=0 := map_zero _
+  have ha := row31_zero hE u v u
+  have hb := row22_zero hE v u v
+  simp only [row31,row22,term,K_symm c v u,hu,hU,hK,hJ,h₀,hv,he,hw,hR,htor,htv,hA,
+    K_symm (J v) v u,inner_zero_left,mul_zero,zero_mul,add_zero,zero_add,sub_zero] at ha hb
+  change 2*A v v v-4*A v v (B v)+10*A (B v) v v=0 ∧ -4*A v v v-4*A v v (B v)+20*A (B v) v v=0
+  dsimp only [A,B,entry] at ha hb ⊢
+  have hz (l : (Space d)) : ⟪K (J l) u v,u⟫_ℝ =0 := by rw [K_selfAdjoint,hJ,inner_zero_right]
+  have hswap : ⟪K (J v) u (K c u v),v⟫_ℝ =⟪K (J v) u v,K c u v⟫_ℝ := jetEntry_swap₂ J v u _ _
+  simp only [hz,K_symm (J (K c u v)) v u,hswap,mul_zero] at ha hb
+  constructor <;> linarith only [ha,hb]
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+abbrev RealTrilinear (E : Type*) [AddCommGroup E] [Module ℝ E] := E →ₗ[ℝ] E →ₗ[ℝ] E →ₗ[ℝ] ℝ
+
+namespace RealTrilinear
+
+def six (A : RealTrilinear E) (x y z : E) :=
+  A x y z+A x z y+A y x z+A y z x+A z x y+A z y x
+
+def symmetrize (A : RealTrilinear E) : RealTrilinear E where
+  toFun x := LinearMap.mk₂ ℝ (six A x)
+    (by intros; simp only [six,map_add,LinearMap.add_apply,add_apply]; ring)
+    (by intros; simp only [six,map_smul,LinearMap.smul_apply,smul_apply,smul_eq_mul]; ring)
+    (by intros; simp only [six,map_add,LinearMap.add_apply,add_apply]; ring)
+    (by intros; simp only [six,map_smul,LinearMap.smul_apply,smul_apply,smul_eq_mul]; ring)
+  map_add' x y := by ext v w; simp only [LinearMap.mk₂_apply,six,map_add,LinearMap.add_apply,add_apply]; ring
+  map_smul' r x := by ext v w; simp only [LinearMap.mk₂_apply,six,map_smul,LinearMap.smul_apply,smul_apply,smul_eq_mul,RingHom.id_apply]; ring
+
+private def defect (A : RealTrilinear E) (B : E →ₗ[ℝ] E) (v : E) :=
+  5*(A (B v) v v+A v (B v) v+A v v (B v))-23*A v v v
+
+set_option maxHeartbeats 1600000 in
+theorem six_zero {A : RealTrilinear E} {B : E →ₗ[ℝ] E}
+    (h : ∀ v, 5*(A (B v) v v+A v (B v) v+A v v (B v))=23*A v v v)
+    {x y z : E} {a b c : ℝ} (hx : B x=a • x) (hy : B y=b • y) (hz : B z=c • z)
+    (hbound : a+b+c≤3) : six A x y z=0 := by
+  let f := defect A B
+  have hzero (v : E) : f v=0 := sub_eq_zero.mpr (h v)
+  have hpolar : (5*(a+b+c)-23)*six A x y z=
+      f (x+y+z)-f (x+y)-f (x+z)-f (y+z)+f x+f y+f z := by
+    simp only [f,defect,six,map_add,LinearMap.add_apply,add_apply,hx,hy,hz,map_smul,LinearMap.smul_apply,smul_apply,smul_eq_mul]
+    ring
+  simp only [hzero,sub_self,add_zero] at hpolar
+  exact (mul_eq_zero.mp hpolar).resolve_left (by linarith)
+
+theorem diagonal_zero {ι : Type*} (B : Module.Basis ι ℝ E) (L : E →ₗ[ℝ] E) (b : ι → ℝ)
+    (he : ∀ i, L (B i)=b i • B i) (hb : ∀ i, b i≤1) (A : RealTrilinear E)
+    (h : ∀ v, 5*(A (L v) v v+A v (L v) v+A v v (L v))=23*A v v v) (v : E) : A v v v=0 := by
+  have hz : symmetrize A=0 := by
+    apply B.ext; intro i
+    apply B.ext; intro j
+    apply B.ext; intro k
+    change six A (B i) (B j) (B k)=0
+    exact six_zero h (he i) (he j) (he k) (by linarith [hb i,hb j,hb k])
+  have hh : six A v v v=0 := DFunLike.congr_fun (DFunLike.congr_fun (DFunLike.congr_fun hz v) v) v
+  dsimp only [six] at hh
+  linarith
+
+end RealTrilinear
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+open Quartic
+variable {d : ℕ}
+
+def entryForm (J : (Space d) →L[ℝ] (Cubic d)) (u : (Space d)) : RealTrilinear (Space d) where
+  toFun l := LinearMap.mk₂ ℝ (entry J u l)
+    (by intros; simp [entry,K_add_right,inner_add_left])
+    (by intros; simp [entry,K_smul_right,real_inner_smul_left])
+    (by intros; simp [entry,inner_add_right])
+    (by intros; simp [entry,real_inner_smul_right])
+  map_add' x y := by
+    ext v w
+    change entry J u (x+y) v w = entry J u x v w + entry J u y v w
+    simp only [entry,map_add,K_add_coeff,inner_add_left]
+  map_smul' r x := by
+    ext v w
+    change entry J u (r • x) v w = r * entry J u x v w
+    simp only [entry,map_smul,K_smul_coeff,real_inner_smul_left]
+
+structure SliceFrame (c : (Cubic d)) (u : (Space d)) where
+  n : ℕ
+  basis : OrthonormalBasis (Unit ⊕ Fin n) ℝ (Space d)
+  eigenvalue : Unit ⊕ Fin n → ℝ
+  eigen : ∀ i, K c u (basis i)=eigenvalue i • basis i
+  bound : ∀ i, eigenvalue i≤1
+
+theorem diagonal_identities {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)} (F : SliceFrame c u)
+    (hE : ∀ v, obstruction c J v=0) (hu : K c u u=u) (hJ : ∀ l, K (J l) u u=0) (hU : J u=0) (v : (Space d)) :
+    entry J u v v v=0 ∧ entry J u (K c u v) v v=0 := by
+  let B := (c.val u).toLinearMap
+  let A := entryForm J u
+  have h (w : (Space d)) : 5*(A (B w) w w+A w (B w) w+A w w (B w))=23*A w w w := by
+    change 5*(entry J u (K c u w) w w+entry J u w (K c u w) w+entry J u w w (K c u w))=23*entry J u w w w
+    rw [entry_swap J u w (K c u w) w]
+    obtain ⟨h₁,h₂⟩ := scalar_rows hE hu hJ hU w
+    linarith only [h₁,h₂]
+  have hp : entry J u v v v=0 := RealTrilinear.diagonal_zero F.basis.toBasis B F.eigenvalue F.eigen F.bound A h v
+  obtain ⟨h₁,h₂⟩ := scalar_rows hE hu hJ hU v
+  exact ⟨hp,by linarith only [h₁,h₂,hp]⟩
+
+private theorem repeated_row {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u x y : (Space d)} {b s : ℝ}
+    (hE : ∀ v, obstruction c J v=0) (hu : K c u u=u) (hJ : ∀ l, K (J l) u u=0) (hU : J u=0)
+    (hx : K c u x=b • x) (hy : K c u y=s • y) :
+    (4*s+12*b-4)*entry J u x x y=0 := by
+  have h := row22_zero hE y u x
+  have hK (v w : (Space d)) : K (0:(Cubic d)) v w=0 := rfl
+  have h₀ (w : (Space d)) : K c w 0=0 := map_zero _
+  have he (w : (Space d)) : ⟪K c u w,y⟫_ℝ =s*⟪w,y⟫_ℝ := by rw [K_selfAdjoint,hy,real_inner_smul_right]
+  simp only [row22,term,K_symm c x u,hu,hJ,hU,hK,h₀,he,hx,map_smul,K_smul_coeff,K_smul_right,K_symm (J x) x u,
+    inner_zero_left,real_inner_smul_left,mul_zero,add_zero,zero_add,sub_zero] at h
+  dsimp only [entry]
+  linarith only [h]
+
+theorem weighted_diagonal {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)} (F : SliceFrame c u)
+    (hE : ∀ v, obstruction c J v=0) (hu : K c u u=u) (hJ : ∀ l, K (J l) u u=0) (hU : J u=0)
+    {x y : (Space d)} {b s : ℝ} (hx : K c u x=b • x) (hy : K c u y=s • y) :
+    (1/2-2*b)*entry J u y x x=0 := by
+  let A := entryForm J u
+  let B := (c.val u).toLinearMap
+  have h₁ (v : (Space d)) : A v v v=0 := (diagonal_identities F hE hu hJ hU v).1
+  have h₂ (v : (Space d)) : A (B v) v v=0 := (diagonal_identities F hE hu hJ hU v).2
+  have he₁ : B x=b • x := hx
+  have he₂ : B y=s • y := hy
+  have hswap : A x y x=A x x y := entry_swap J u x y x
+  have ht : 2*A x x y+A y x x=0 := by
+    have hp := h₁ (x+y)
+    have hm := h₁ (x-y)
+    simp only [map_add,map_sub,LinearMap.add_apply,LinearMap.sub_apply,h₁,hswap] at hp hm
+    linarith only [hp,hm]
+  have hs : 2*b*A x x y+s*A y x x=0 := by
+    have hp := h₂ (x+y)
+    have hm := h₂ (x-y)
+    simp only [map_add,map_sub,he₁,he₂,map_smul,LinearMap.add_apply,LinearMap.sub_apply,LinearMap.smul_apply,smul_eq_mul,h₁,hswap] at hp hm
+    linarith only [hp,hm]
+  have hdiff : (s-b)*A y x x=0 := by linear_combination hs-b*ht
+  by_cases he : s=b
+  · subst s
+    have hr : (4*b+12*b-4)*A x x y=0 := repeated_row hE hu hJ hU hx hy
+    change (1/2-2*b)*A y x x=0
+    linear_combination (1/2-2*b)*ht+hr/4
+  · change (1/2-2*b)*A y x x=0
+    rw [(mul_eq_zero.mp hdiff).resolve_left (sub_ne_zero.mpr he),mul_zero]
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open scoped ContDiff InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+open Quartic
+variable {d : ℕ}
+
+def sliceMap (u : (Space d)) : (Cubic d) →L[ℝ] ((Space d) →L[ℝ] (Space d)) := (ContinuousLinearMap.apply ℝ ((Space d) →L[ℝ] (Space d)) u).comp (cubicSubspace d).subtypeL
+
+theorem trace_rate_zero {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)} (F : SliceFrame c u)
+    (hE : ∀ v, obstruction c J v=0) (hu : K c u u=u) (hJ : ∀ l, K (J l) u u=0) (hU : J u=0) (v : (Space d)) :
+    operatorTrace (weightDerivative (sliceMap u c) (sliceMap u (J v)))=0 := by
+  rw [operatorTrace_in_basis F.basis]
+  apply Finset.sum_eq_zero
+  intro i _
+  have he : ∀ j, sliceMap u c (F.basis j)=F.eigenvalue j • F.basis j := F.eigen
+  have hs : ∀ x y, ⟪x,sliceMap u c y⟫_ℝ =⟪sliceMap u c x,y⟫_ℝ := fun x y ↦ (K_selfAdjoint c u x y).symm
+  rw [operatorEntry_weight_rate F.basis (sliceMap u c) (sliceMap u (J v)) F.eigenvalue hs he]
+  let x := F.basis i
+  let b := F.eigenvalue i
+  change (1/2-b-b)*⟪x,K (J v) u x⟫_ℝ =0
+  let M := ((1/2-2*b) : ℝ) • ((innerSL ℝ x).comp (((ContinuousLinearMap.apply ℝ (Space d) x).comp (sliceMap u)).comp J))
+  have hm (j) : M (F.basis j)=0 := by
+    change (1/2-2*b)*⟪x,K (J (F.basis j)) u x⟫_ℝ =0
+    rw [show ⟪x,K (J (F.basis j)) u x⟫_ℝ =⟪K (J (F.basis j)) u x,x⟫_ℝ from real_inner_comm _ _]
+    exact weighted_diagonal F hE hu hJ hU (F.eigen i) (F.eigen j)
+  rw [show 1/2-b-b=1/2-2*b by ring]
+  change M v=0
+  rw [← F.basis.sum_repr v,map_sum]
+  exact Finset.sum_eq_zero fun j _ ↦ by rw [map_smul,hm,smul_zero]
+
+theorem shifted_trace (B : ((Space d) →L[ℝ] (Space d))) :
+    operatorTrace ((B-(1/4:ℝ) • ContinuousLinearMap.id ℝ (Space d)).comp (B-(1/4:ℝ) • ContinuousLinearMap.id ℝ (Space d)))=
+      operatorTrace ((1/16:ℝ) • ContinuousLinearMap.id ℝ (Space d))-operatorTrace (weightedOperator B) := by
+  have he : (B-(1/4:ℝ) • ContinuousLinearMap.id ℝ (Space d)).comp (B-(1/4:ℝ) • ContinuousLinearMap.id ℝ (Space d))=
+      (1/16:ℝ) • ContinuousLinearMap.id ℝ (Space d)-weightedOperator B := by
+    ext w : 1
+    simp only [weightedOperator,ContinuousLinearMap.comp_apply,smul_apply,sub_apply,ContinuousLinearMap.id_apply,map_sub,map_smul]
+    module
+  rw [he]
+  exact map_sub (LinearMap.trace ℝ (Space d)) _ _
+
+theorem square_sum_trace {ι : Type*} [Fintype ι] (F : OrthonormalBasis ι ℝ (Space d)) (L : ((Space d) →L[ℝ] (Space d)))
+    (hs : ∀ v w, ⟪L v,w⟫_ℝ =⟪v,L w⟫_ℝ) :
+    (∑ i : ι × ι, (operatorEntry F L i.1 i.2)^2)=operatorTrace (L.comp L) := by
+  have he (i j : ι) : operatorEntry F L j i=operatorEntry F L i j := by
+    change ⟪F j,L (F i)⟫_ℝ =⟪F i,L (F j)⟫_ℝ
+    rw [← hs,real_inner_comm]
+  rw [operatorTrace_in_basis F,Fintype.sum_prod_type]
+  apply Finset.sum_congr rfl
+  intro i _
+  rw [operatorEntry_comp]
+  apply Finset.sum_congr rfl
+  intro j _
+  rw [he j i,sq]
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+variable {d : ℕ}
+
+theorem killing_trace_rigidity {W : Set (Space d)} {B : (Space d) → ((Space d) →L[ℝ] (Space d))} (hW : IsOpen W) (hB : DifferentiableOn ℝ B W)
+    (hs : ∀ x ∈ W, ∀ a b, ⟪B x a,b⟫_ℝ =⟪a,B x b⟫_ℝ)
+    (hk : ∀ x ∈ W, ∀ v, squareValue (fderiv ℝ B x v) v=0)
+    (htr : ∀ x ∈ W, ∀ v, operatorTrace (weightDerivative (B x) (fderiv ℝ B x v))=0)
+    {p : (Space d)} (hp : p ∈ W) : fderiv ℝ B p=0 := by
+  let D : ((Space d) →L[ℝ] (Space d)) := (1/4:ℝ) • ContinuousLinearMap.id ℝ (Space d)
+  let L := fun x ↦ B x-D
+  have dL (x : (Space d)) (hx : x ∈ W) : HasFDerivAt L (fderiv ℝ B x) x := (hB.differentiableAt (hW.mem_nhds hx)).hasFDerivAt.sub_const D
+  have hL (x : (Space d)) (hx : x ∈ W) (a b : (Space d)) : ⟪L x a,b⟫_ℝ =⟪a,L x b⟫_ℝ := by
+    simp only [L,D,sub_apply,smul_apply,ContinuousLinearMap.id_apply,inner_sub_left,inner_sub_right,real_inner_smul_left,real_inner_smul_right,hs x hx]
+  obtain ⟨δ,hδ,hδW⟩ := Metric.mem_nhds_iff.mp (hW.mem_nhds hp)
+  let V := ball p δ
+  have hpV : p ∈ V := mem_ball_self hδ
+  have hc (x : (Space d)) (hx : x ∈ V) (y : (Space d)) (hy : y ∈ V) : squareValue (L y) (y-x)=squareValue (L x) (y-x) :=
+    killing_chord isOpen_ball (convex_ball _ _) (fun q hq ↦ (dL q (hδW hq)).differentiableAt.differentiableWithinAt)
+      (fun q hq v ↦ by rw [(dL q (hδW hq)).fderiv]; exact hk q (hδW hq) v) hx hy
+  let F := EuclideanSpace.basisFun (Fin d) ℝ
+  ext v : 1
+  let ℓ := fun t : ℝ ↦ p+t • v
+  have dl (t : ℝ) : HasDerivAt ℓ v t := by
+    simpa only [ℓ,zero_add,one_smul,id_eq] using (hasDerivAt_const t p).fun_add ((hasDerivAt_id t).smul_const v)
+  have hl₀ : ℓ 0=p := by simp [ℓ]
+  have hnear : ∀ᶠ t in 𝓝 (0:ℝ), ℓ t ∈ V := (dl 0).continuousAt (isOpen_ball.mem_nhds (hl₀.symm ▸ hpV))
+  obtain ⟨r,hr,hrV⟩ := Metric.mem_nhds_iff.mp hnear
+  have hrW (t : ℝ) (ht : t ∈ ball (0:ℝ) r) : ℓ t ∈ W := hδW (hrV ht)
+  let T := fun t ↦ operatorTrace (weightedOperator (B (ℓ t)))
+  have hdt (t : ℝ) (ht : t ∈ ball (0:ℝ) r) : HasDerivAt T 0 t := by
+    have h := (hB.differentiableAt (hW.mem_nhds (hrW t ht))).hasFDerivAt.comp_hasDerivAt t (dl t)
+    have H := hasDerivAt_operatorTrace F (hasDerivAt_weightedOperator h)
+    change HasDerivAt T (operatorTrace (weightDerivative (B (ℓ t)) (fderiv ℝ B (ℓ t) v))) t at H
+    rwa [htr _ (hrW t ht) v] at H
+  have hT (t : ℝ) (ht : t ∈ ball (0:ℝ) r) : T t=T 0 :=
+    isOpen_ball.is_const_of_deriv_eq_zero (convex_ball _ _).isPreconnected
+      (fun s hs ↦ (hdt s hs).differentiableAt.differentiableWithinAt) (fun {s} hs ↦ (hdt s hs).deriv) ht (mem_ball_self hr)
+  let f := fun (i : Fin d × Fin d) (t : ℝ) ↦ operatorEntry F (L (ℓ t)) i.1 i.2
+  have hf (i : Fin d × Fin d) : PolynomialGerm (f i) :=
+    (polynomial_entry isOpen_ball hc (fun x hx ↦ hL x (hδW hx)) hpV v (F i.2) (F i.1)).congr
+      (Eventually.of_forall fun _ ↦ real_inner_comm _ _)
+  have hc' : ∀ᶠ t in 𝓝 (0:ℝ), ∑ i, (f i t)^2=operatorTrace ((1/16:ℝ) • ContinuousLinearMap.id ℝ (Space d))-T 0 := by
+    filter_upwards [ball_mem_nhds (0:ℝ) hr] with t ht
+    change (∑ i : Fin d × Fin d, (operatorEntry F (L (ℓ t)) i.1 i.2)^2)=_
+    rw [square_sum_trace F _ (hL _ (hrW t ht)),shifted_trace]
+    exact congrArg (_-·) (hT t ht)
+  have he : ∀ᶠ t in 𝓝 (0:ℝ), ∀ i, f i t=f i 0 := eventually_all.mpr fun i ↦ PolynomialGerm.constant_of_square_sum f hf _ hc' i
+  have hconst : (L ∘ ℓ) =ᶠ[𝓝 (0:ℝ)] (fun _ ↦ L p) := by
+    filter_upwards [he] with t ht
+    apply sub_eq_zero.mp
+    apply operator_zero_of_entries F
+    intro i j
+    have h := ht (i,j)
+    change operatorEntry F (L (ℓ t)) i j=operatorEntry F (L (ℓ 0)) i j at h
+    rw [hl₀] at h
+    simpa only [operatorEntry,sub_apply,inner_sub_right,sub_eq_zero,Function.comp_apply] using h
+  have h' : HasDerivAt (L ∘ ℓ) (fderiv ℝ B p v) 0 := by
+    have H := (dL (ℓ 0) (hl₀.symm ▸ hp)).comp_hasDerivAt (0:ℝ) (dl 0)
+    simpa only [hl₀] using H
+  exact h'.unique ((hasDerivAt_const 0 (L p)).congr_of_eventuallyEq hconst)
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.FixedAxis
+variable {d : ℕ}
+
+theorem constant_slice {W : Set (Space d)} {C : (Space d) → (Cubic d)} {u : (Space d)} (hW : IsOpen W) (hC : ContDiffOn ℝ ∞ C W)
+    (hQ : QuarticOn W C) (he : ∀ x ∈ W, K (C x) u u=u)
+    (hU : ∀ x ∈ W, fderiv ℝ C x u=0) (hF : ∀ x ∈ W, Nonempty (SliceFrame (C x) u))
+    {p : (Space d)} (hp : p ∈ W) (v w : (Space d)) : K (fderiv ℝ C p v) u w=0 := by
+  let B := fun x ↦ sliceMap u (C x)
+  have dB (x : (Space d)) (hx : x ∈ W) : HasFDerivAt B ((sliceMap u).comp (fderiv ℝ C x)) x :=
+    (sliceMap u).hasFDerivAt.comp x ((hC.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+  have hJ (x : (Space d)) (hx : x ∈ W) (l : (Space d)) : K (fderiv ℝ C x l) u u=0 := by
+    let L := (ContinuousLinearMap.apply ℝ (Space d) u).comp (sliceMap u)
+    have h : HasFDerivAt (L ∘ C) (L.comp (fderiv ℝ C x)) x :=
+      L.hasFDerivAt.comp x ((hC.contDiffAt (hW.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
+    have hh : L ∘ C =ᶠ[𝓝 x] (fun _ ↦ u) := (show ∀ᶠ y in 𝓝 x, y ∈ W from hW.mem_nhds hx).mono fun y hy ↦ he y hy
+    exact DFunLike.congr_fun (h.unique ((hasFDerivAt_const u x).congr_of_eventuallyEq hh)) l
+  have hk (x : (Space d)) (hx : x ∈ W) (l : (Space d)) : squareValue (fderiv ℝ B x l) l=0 := by
+    rw [(dB x hx).fderiv]
+    exact (diagonal_identities (hF x hx).some (hQ hx) (he x hx) (hJ x hx) (hU x hx) l).1
+  have htr (x : (Space d)) (hx : x ∈ W) (l : (Space d)) : operatorTrace (weightDerivative (B x) (fderiv ℝ B x l))=0 := by
+    rw [(dB x hx).fderiv]
+    exact trace_rate_zero (hF x hx).some (hQ hx) (he x hx) (hJ x hx) (hU x hx) l
+  have hz := killing_trace_rigidity hW (fun x hx ↦ (dB x hx).differentiableAt.differentiableWithinAt)
+    (fun x _ a b ↦ K_selfAdjoint (C x) u a b) hk htr hp
+  rw [(dB p hp).fderiv] at hz
+  exact DFunLike.congr_fun (DFunLike.congr_fun hz v) w
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.LiftedSection
+variable {d : ℕ} (S : LiftedSection d)
+
+theorem idempotent_slice (p w : (Space d)) : K (S.field p) (S.idempotent p) w=S.axisSlice p w := by
+  change K (S.field p) ((S.a p)⁻¹ • S.axis p) w=K ((S.a p)⁻¹ • S.field p) (S.axis p) w
+  rw [K_smul_left,K_smul_coeff]
+
+theorem idempotent_square {p : (Space d)} (hp : p ∈ S.domain) :
+    K (S.field p) (S.idempotent p) (S.idempotent p)=S.idempotent p := by
+  rw [S.idempotent_slice,idempotent,map_smul]
+  change (S.a p)⁻¹ • K (S.cubic p) (S.axis p) (S.axis p)=(S.a p)⁻¹ • S.axis p
+  rw [S.normalized_axis hp,one_smul]
+
+theorem idempotent_frame {p : (Space d)} (hp : p ∈ S.domain) (hm : S.Maximizes p) :
+    Nonempty (FixedAxis.SliceFrame (S.field p) (S.idempotent p)) := by
+  obtain ⟨n,⟨F⟩⟩ := S.exists_ruling_frame hp hm
+  refine ⟨n,F.basis,F.value,fun i ↦ (S.idempotent_slice p _).trans (F.eigen i),?_⟩
+  intro i
+  by_cases hi : i=F.axial
+  · subst i
+    have h := (F.eigen F.axial).symm
+    rw [F.axis_eq] at h
+    change F.value F.axial • S.axis p=K (S.cubic p) (S.axis p) (S.axis p) at h
+    rw [S.normalized_axis hp] at h
+    have hz : (F.value F.axial-1) • S.axis p=0 := by rw [sub_smul,h,sub_self]
+    have hn : S.axis p≠0 := norm_ne_zero_iff.mp (by rw [S.unit p hp]; norm_num)
+    exact (sub_eq_zero.mp ((smul_eq_zero.mp hz).resolve_right hn)).le
+  · linarith [(F.bounds i hi).2]
 
 end EuclideanMidpointRigidity.LiftedSection
 
@@ -6149,317 +9595,717 @@ end
 end
 
 section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.FixedAxis
+variable {E : Type*} [AddCommGroup E] [Module ℝ E]
+
+def mixedWeight (a b c d x y z : ℝ) :=
+  (4*d+20*a-8*b-8*c)*x+(4*d+20*b-8*c-8*a)*y+(4*d+20*c-8*a-8*b)*z
+
+set_option maxHeartbeats 1600000 in
+theorem polar_weight (A : RealTrilinear E) (B : E →ₗ[ℝ] E) (d : ℝ)
+    (hs : ∀ l i j, A l i j=A l j i)
+    (h : ∀ v, 2*d*A v v v+10*A (B v) v v-8*A v v (B v)=0)
+    {x y z : E} {a b c : ℝ} (hx : B x=a • x) (hy : B y=b • y) (hz : B z=c • z) :
+    mixedWeight a b c d (A x y z) (A y x z) (A z x y)=0 := by
+  let f := fun v ↦ 2*d*A v v v+10*A (B v) v v-8*A v v (B v)
+  have he : mixedWeight a b c d (A x y z) (A y x z) (A z x y)=
+      f (x+y+z)-f (x+y)-f (x+z)-f (y+z)+f x+f y+f z := by
+    simp only [f,mixedWeight,map_add,LinearMap.add_apply,add_apply,hx,hy,hz,
+      map_smul,LinearMap.smul_apply,smul_apply,smul_eq_mul,hs]
+    ring
+  simpa only [f,h,sub_self,add_zero] using he
+
+private theorem single_weight {a b c d x y z w : ℝ}
+    (h : mixedWeight a b c d x y z=0) (hW : a*x+b*y+c*z+d*w=0)
+    (hL : a+b+c+d=0) (hz : d=0 → w=0) :
+    10*w=if d=0 then 0 else 3*(x+y+z+w) := by
+  split_ifs with hd
+  · rw [hz hd,mul_zero]
+  · have eqn : d*(10*w-3*(x+y+z+w))=0 := by
+      dsimp only [mixedWeight] at h
+      linear_combination (-h+28*hW-8*(x+y+z)*hL)/4
+    exact sub_eq_zero.mp ((mul_eq_zero.mp eqn).resolve_left hd)
+
+theorem four_weights {a b c d x y z w : ℝ}
+    (h₁ : mixedWeight a b c d x y z=0) (h₂ : mixedWeight b c d a y z w=0)
+    (h₃ : mixedWeight c d a b z w x=0) (h₄ : mixedWeight d a b c w x y=0)
+    (hW : a*x+b*y+c*z+d*w=0)
+    (hx : a=0 → x=0) (hy : b=0 → y=0) (hz : c=0 → z=0) (hw : d=0 → w=0) :
+    x+y+z+w=0 := by
+  by_contra hs
+  have hprod : (a+b+c+d)*(x+y+z+w)=0 := by
+    dsimp only [mixedWeight] at h₁ h₂ h₃ h₄
+    linear_combination 6*hW-(h₁+h₂+h₃+h₄)/12
+  have hL := (mul_eq_zero.mp hprod).resolve_right hs
+  have e₁ := single_weight h₁ hW hL hw
+  have e₂ := single_weight h₂ (by linarith only [hW]) (by linarith only [hL]) hx
+  have e₃ := single_weight h₃ (by linarith only [hW]) (by linarith only [hL]) hy
+  have e₄ := single_weight h₄ (by linarith only [hW]) (by linarith only [hL]) hz
+  apply hs
+  split_ifs at e₁ e₂ e₃ e₄ <;> linarith only [e₁,e₂,e₃,e₄]
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+open Quartic
+variable {d : ℕ}
+
+theorem factor_rows {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)}
+    (hQ : ∀ v, obstruction c J v=0) (hu : J u=0) (hJ : ∀ l v, K (J l) u v=0) (y o : (Space d)) :
+    let B := K c u
+    ⟪K (J y) y y,B y⟫_ℝ =0 ∧
+    2*⟪K (J y) y y,B o⟫_ℝ +10*jetEntry J (B y) y y o-8*jetEntry J y y (B y) o=0 := by
+  have hlast (l x z : (Space d)) : ⟪K (J l) x z,u⟫_ℝ =0 := by rw [inner_slot,hJ,inner_zero_left]
+  have hK (x z : (Space d)) : K (0:(Cubic d)) x z=0 := rfl
+  have hzero (x : (Space d)) : K c x 0=0 := map_zero _
+  have hscalar := congrArg (fun z : (Space d) ↦ ⟪z,u⟫_ℝ) (hQ y)
+  simp only [obstruction,inner_add_left,inner_sub_left,← Nat.cast_smul_eq_nsmul ℝ,real_inner_smul_left,
+    inner_zero_left,hlast,K_selfAdjoint c y _ u,K_symm c y u] at hscalar
+  have hv := row31_zero hQ o y u
+  simp only [row31,term,hu,hK,K_symm (J _) y u,hJ,hzero,K_symm c y u,K_selfAdjoint c u _ o,
+    inner_zero_left,mul_zero,zero_add,add_zero,sub_zero] at hv
+  dsimp only [jetEntry,cubicEntry]
+  constructor
+  · norm_num at hscalar
+    linarith only [hscalar]
+  · linarith only [hv]
+
+theorem weighted_killing {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)}
+    (hQ : ∀ v, obstruction c J v=0) (hu : J u=0) (hJ : ∀ l v, K (J l) u v=0) (y : (Space d)) :
+    directionProfile y (J (K c u y))=0 := by
+  obtain ⟨h₁,h₂⟩ := factor_rows hQ hu hJ y y
+  rw [jetEntry_swap₂ J y y (K c u y) y] at h₂
+  dsimp only [jetEntry,cubicEntry] at h₂
+  rw [directionProfile_apply]
+  linarith only [h₁,h₂]
+
+theorem weighted_row {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u o : (Space d)} {b : ℝ}
+    (hQ : ∀ v, obstruction c J v=0) (hu : J u=0) (hJ : ∀ l v, K (J l) u v=0)
+    (ho : K c u o=b • o) (y : (Space d)) :
+    let A := entryForm J o
+    let B := K c u
+    2*b*A y y y+10*A (B y) y y-8*A y y (B y)=0 := by
+  have hh := (factor_rows hQ hu hJ y o).2
+  rw [ho,real_inner_smul_right,inner_slot,jetEntry_swap₂ J (K c u y) y y o,
+    jetEntry_swap₁ J (K c u y) y o y,jetEntry_swap₂ J y y (K c u y) o,jetEntry_swap₁ J y y o (K c u y)] at hh
+  change 2*b*entry J o y y y+10*entry J o (K c u y) y y-8*entry J o y y (K c u y)=0
+  dsimp only [entry,jetEntry,cubicEntry] at hh ⊢
+  linarith only [hh]
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology InnerProductSpace
+namespace EuclideanMidpointRigidity
+variable {d : ℕ}
+
+theorem polarize_killing_jet {J : (Space d) →L[ℝ] (Cubic d)} (he : ∀ v, directionProfile v (J v)=0) (h l : (Space d)) :
+    directionProfile h (J l)+3*⟪l,K (J h) h h⟫_ℝ =0 := by
+  let v := fun t : ℝ ↦ h+t • l
+  have hv : HasDerivAt v l 0 := by simpa only [v,id_eq,one_smul] using ((hasDerivAt_id (0:ℝ)).smul_const l).const_add h
+  have h₀ : v 0=h := by simp [v]
+  have hd := Horizontal.hasDerivAt_profile (J.hasFDerivAt.comp_hasDerivAt 0 hv) hv
+  have hz : HasDerivAt (fun t ↦ directionProfile (v t) (J (v t))) 0 0 :=
+    (hasDerivAt_const 0 (0:ℝ)).congr_of_eventuallyEq (Eventually.of_forall fun t ↦ he (v t))
+  simpa only [Function.comp_apply,h₀] using hd.unique hz
+
+theorem killing_cubic_rigidity {W : Set (Space d)} {C : (Space d) → (Cubic d)} (hW : IsOpen W) (hC : ContDiffOn ℝ 2 C W)
+    (hQ : QuarticOn W C) (hK : ∀ x ∈ W, ∀ h, directionProfile h (fderiv ℝ C x h)=0) {p : (Space d)} (hp : p ∈ W) :
+    fderiv ℝ C p=0 := by
+  let J := fderiv ℝ C
+  let H := fderiv ℝ J p
+  have hc := hC.contDiffAt (hW.mem_nhds hp)
+  have hj : DifferentiableAt ℝ J p := (hc.fderiv_right (m := 1) (by norm_num)).differentiableAt (by simp)
+  have hd (l h : (Space d)) : directionProfile h (H l h)=0 := by
+    let L := (directionProfile h).comp (ContinuousLinearMap.apply ℝ (Cubic d) h)
+    have hf : HasFDerivAt (L ∘ J) (L.comp H) p := L.hasFDerivAt.comp p hj.hasFDerivAt
+    have he : (L ∘ J) =ᶠ[𝓝 p] (fun _ ↦ 0) :=
+      (show ∀ᶠ x in 𝓝 p, x ∈ W from hW.mem_nhds hp).mono fun x hx ↦ hK x hx h
+    have hz := hf.unique ((hasFDerivAt_const (0:ℝ) p).congr_of_eventuallyEq he)
+    exact DFunLike.congr_fun hz l
+  have hus (h : (Space d)) : K (J p h) h h=0 := by
+    let q := K (C p) h h
+    let u := K (J p h) h h
+    have hH : H h q=H q h := (hc.isSymmSndFDerivAt (by norm_num)) h q
+    have h₂ : directionProfile h (H h q)=0 := hH ▸ hd q h
+    have dH := polarize_killing_jet (hd h) h q
+    have dJ := polarize_killing_jet (hK p hp) h u
+    have he := congrArg (fun z : (Space d) ↦ ⟪z,h⟫_ℝ) (prolongation_of_quartic hW hC hQ hp h h)
+    simp only [inner_add_left,inner_zero_left,contract_obstruction] at he
+    rw [← directionProfile_apply,← directionProfile_apply] at he
+    change 5*directionProfile h (H h q)-2*⟪q,K (H h h) h h⟫_ℝ +
+      (5*directionProfile h (J p u)-2*⟪u,u⟫_ℝ)=0 at he
+    change directionProfile h (J p u)+3*⟪u,u⟫_ℝ =0 at dJ
+    have hz : ⟪u,u⟫_ℝ =0 := by linarith only [h₂,dH,dJ,he]
+    exact inner_self_eq_zero.mp hz
+  ext l : 1
+  apply (amplitude_eq_zero_iff _).mp
+  obtain ⟨h,_,he,_⟩ := exists_maximizing_direction (J p l)
+  rw [he]
+  have hh := polarize_killing_jet (hK p hp) h l
+  change directionProfile h (J p l)+3*⟪l,K (J p h) h h⟫_ℝ =0 at hh
+  simpa only [hus,inner_zero_right,mul_zero,add_zero] using hh
+
+end EuclideanMidpointRigidity
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.Quartic
+variable {d : ℕ}
+
+def symJet (J : (Space d) →L[ℝ] (Cubic d)) (w x y z : (Space d)) :=
+  jetEntry J w x y z+jetEntry J x w y z+jetEntry J y w x z+jetEntry J z w x y
+
+private theorem rotate (J : (Space d) →L[ℝ] (Cubic d)) (w x y z : (Space d)) : symJet J w x y z=symJet J x y z w := by
+  simp only [symJet,jetEntry_swap₁,jetEntry_swap₂]; ring
+
+private theorem add_first (J : (Space d) →L[ℝ] (Cubic d)) (a b x y z : (Space d)) :
+    symJet J (a+b) x y z=symJet J a x y z+symJet J b x y z := by
+  simp only [symJet,jetEntry,cubicEntry,map_add,K_add_coeff,K_add_left,inner_add_left]; ring
+
+private theorem smul_first (J : (Space d) →L[ℝ] (Cubic d)) (r : ℝ) (a x y z : (Space d)) :
+    symJet J (r • a) x y z=r*symJet J a x y z := by
+  simp only [symJet,jetEntry,cubicEntry,map_smul,K_smul_coeff,K_smul_left,real_inner_smul_left]; ring
+
+private theorem add_second (J : (Space d) →L[ℝ] (Cubic d)) (w a b y z : (Space d)) :
+    symJet J w (a+b) y z=symJet J w a y z+symJet J w b y z := by
+  rw [rotate,add_first,← rotate J w a y z,← rotate J w b y z]
+
+private theorem add_third (J : (Space d) →L[ℝ] (Cubic d)) (w x a b z : (Space d)) :
+    symJet J w x (a+b) z=symJet J w x a z+symJet J w x b z := by
+  rw [rotate,add_second,← rotate J w x a z,← rotate J w x b z]
+
+private theorem add_last (J : (Space d) →L[ℝ] (Cubic d)) (w x y a b : (Space d)) :
+    symJet J w x y (a+b)=symJet J w x y a+symJet J w x y b := by
+  rw [rotate,add_third,← rotate J w x y a,← rotate J w x y b]
+
+private theorem swap_middle (J : (Space d) →L[ℝ] (Cubic d)) (w x y z : (Space d)) :
+    symJet J w x y z=symJet J w y x z := by simp only [symJet,jetEntry_swap₁,jetEntry_swap₂]; ring
+
+private theorem swap_last (J : (Space d) →L[ℝ] (Cubic d)) (w x y z : (Space d)) :
+    symJet J w x y z=symJet J w x z y := by simp only [symJet,jetEntry_swap₁,jetEntry_swap₂]; ring
+
+theorem symJet_of_killing {J : (Space d) →L[ℝ] (Cubic d)} (h : ∀ v, directionProfile v (J v)=0) (w x y z : (Space d)) :
+    symJet J w x y z=0 := by
+  have diag (v : (Space d)) : symJet J w v v v=0 := by
+    have hh := polarize_killing_jet h v w
+    have hslot : ⟪w,K (J v) v v⟫_ℝ =jetEntry J v w v v := by
+      exact (real_inner_comm _ _).trans ((jetEntry_swap₂ J v v v w).trans (jetEntry_swap₁ J v v w v))
+    rw [directionProfile_apply,hslot] at hh
+    dsimp only [symJet,jetEntry,cubicEntry] at hh ⊢
+    linarith only [hh]
+  have e := diag (x+y+z)
+  have exy := diag (x+y)
+  have exz := diag (x+z)
+  have eyz := diag (y+z)
+  simp only [add_second,add_third,add_last,swap_middle,swap_last] at e exy exz eyz ⊢
+  linarith only [e,exy,exz,eyz,diag x,diag y,diag z]
+
+theorem killing_of_symJet_basis {ι : Type*} (B : Module.Basis ι ℝ (Space d)) {J : (Space d) →L[ℝ] (Cubic d)}
+    (h : ∀ i j k l, symJet J (B i) (B j) (B k) (B l)=0) (v : (Space d)) :
+    directionProfile v (J v)=0 := by
+  have extend (x y z : (Space d)) (hh : ∀ i, symJet J (B i) x y z=0) (w : (Space d)) : symJet J w x y z=0 := by
+    let L : (Space d) →ₗ[ℝ] ℝ := ⟨⟨fun q ↦ symJet J q x y z,fun a b ↦ add_first _ _ _ _ _ _⟩,fun r a ↦ smul_first _ _ _ _ _ _⟩
+    have hL : L=0 := B.ext hh
+    exact DFunLike.congr_fun hL w
+  have mixed (w x y z : (Space d)) : symJet J w x y z=0 := by
+    apply extend
+    intro i
+    rw [rotate]
+    apply extend
+    intro j
+    rw [rotate]
+    apply extend
+    intro k
+    rw [rotate]
+    exact extend _ _ _ (fun l ↦ h l i j k) _
+  have hz := mixed v v v v
+  rw [directionProfile_apply]
+  dsimp only [symJet,jetEntry,cubicEntry] at hz
+  linarith only [hz]
+
+end EuclideanMidpointRigidity.Quartic
+
+end
+end
+
+section
+
+noncomputable section
+open scoped InnerProductSpace
+namespace EuclideanMidpointRigidity.FixedAxis
+open Quartic
+variable {d : ℕ}
+
+theorem eigen_mixed {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u x y z w : (Space d)} {a b s t : ℝ}
+    (hQ : ∀ v, obstruction c J v=0) (hu : J u=0) (hJ : ∀ l v, K (J l) u v=0)
+    (hx : K c u x=a • x) (hy : K c u y=b • y) (hz : K c u z=s • z) (hw : K c u w=t • w) :
+    mixedWeight a b s t (jetEntry J x y z w) (jetEntry J y x z w) (jetEntry J z x y w)=0 := by
+  have h := polar_weight (entryForm J w) (c.val u).toLinearMap t (entry_swap J w)
+    (weighted_row hQ hu hJ hw) hx hy hz
+  change mixedWeight a b s t (jetEntry J x w y z) (jetEntry J y w x z) (jetEntry J z w x y)=0 at h
+  simpa only [jetEntry_swap₁,jetEntry_swap₂] using h
+
+theorem killing_of_slice_kernel {c : (Cubic d)} {J : (Space d) →L[ℝ] (Cubic d)} {u : (Space d)} (F : SliceFrame c u)
+    (hQ : ∀ v, obstruction c J v=0) (hu : J u=0) (hJ : ∀ l v, K (J l) u v=0)
+    (hk : ∀ l, K c u l=0 → J l=0) (v : (Space d)) : directionProfile v (J v)=0 := by
+  apply killing_of_symJet_basis F.basis.toBasis _ v
+  intro i j k l
+  let x := F.basis i
+  let y := F.basis j
+  let z := F.basis k
+  let w := F.basis l
+  let a := F.eigenvalue i
+  let b := F.eigenvalue j
+  let s := F.eigenvalue k
+  let t := F.eigenvalue l
+  have hx : K c u x=a • x := F.eigen i
+  have hy : K c u y=b • y := F.eigen j
+  have hz : K c u z=s • z := F.eigen k
+  have hw : K c u w=t • w := F.eigen l
+  have he := symJet_of_killing (J := J.comp (c.val u)) (weighted_killing hQ hu hJ) x y z w
+  have eigen_zero {q : ℝ} {n : (Space d)} (hn : K c u n=q • n) (hq : q=0) (i j k : (Space d)) :
+      jetEntry J n i j k=0 := by
+    have h₀ := hk n (by simpa only [hq,zero_smul] using hn)
+    simp [jetEntry,cubicEntry,h₀,K]
+  change jetEntry J x y z w+jetEntry J y x z w+jetEntry J z x y w+jetEntry J w x y z=0
+  apply four_weights (a := a) (b := b) (c := s) (d := t)
+  · exact eigen_mixed hQ hu hJ hx hy hz hw
+  · simpa only [jetEntry_swap₁,jetEntry_swap₂] using eigen_mixed hQ hu hJ hy hz hw hx
+  · simpa only [jetEntry_swap₁,jetEntry_swap₂] using eigen_mixed hQ hu hJ hz hw hx hy
+  · simpa only [jetEntry_swap₁,jetEntry_swap₂] using eigen_mixed hQ hu hJ hw hx hy hz
+  · change jetEntry J (K c u x) y z w+jetEntry J (K c u y) x z w+
+      jetEntry J (K c u z) x y w+jetEntry J (K c u w) x y z=0 at he
+    rw [hx,hy,hz,hw] at he
+    simpa only [jetEntry,cubicEntry,map_smul,K_smul_coeff,real_inner_smul_left] using he
+  · exact fun h ↦ eigen_zero hx h _ _ _
+  · exact fun h ↦ eigen_zero hy h _ _ _
+  · exact fun h ↦ eigen_zero hz h _ _ _
+  · exact fun h ↦ eigen_zero hw h _ _ _
+
+end EuclideanMidpointRigidity.FixedAxis
+
+end
+end
+
+section
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology
+namespace EuclideanMidpointRigidity.HorizontalPatch
+variable {d : ℕ}
+
+private theorem fixed_idempotent {S : LiftedSection d} (H : HorizontalPatch S) {p : Space d}
+    (R : ShearInverse S.axis S.domain p) {r : ℝ} (hr : 0< r) (hB : ∀ z ∈ ball (0:(Space d)) r, (0,z) ∈ R.domain)
+    {z : (Space d)} (hz : z ∈ ball (0:(Space d)) r) : S.idempotent (R.inverse (0,z))=S.idempotent p := by
+  have ha : ContDiffOn ℝ ∞ S.a S.domain := contDiffOn_sectionValue S.smooth S.smoothAxis
+  have hd (y : (Space d)) (hy : y ∈ ball (0:(Space d)) r) : HasFDerivAt (𝕜 := ℝ) (fun v ↦ S.a (R.inverse (0,v))) 0 y := by
+    have h := ((ha.contDiffAt (S.isOpen.mem_nhds (R.maps (hB y hy)))).differentiableAt (by simp)).hasFDerivAt.comp y (R.spatial (0,y) (hB y hy))
+    rw [S.stationary_value (R.maps (hB y hy)) H.maximizes,ContinuousLinearMap.zero_comp] at h
+    exact h
+  have h := isOpen_ball.is_const_of_fderiv_eq_zero (convex_ball _ _).isPreconnected
+    (fun y hy ↦ (hd y hy).differentiableAt.differentiableWithinAt) (fun {y} hy ↦ (hd y hy).fderiv) hz (mem_ball_self hr)
+  rw [R.center 0 R.origin] at h
+  simp only [LiftedSection.idempotent,h,H.fixed_limit_axis R hr hB hz]
+
+theorem inactive_slope {S : LiftedSection d} (H : HorizontalPatch S) {p : (Space d)} (hp : p ∈ S.domain) (v : (Space d)) :
+    fderiv ℝ S.field p (fderiv ℝ S.axis p v)=0 := by
+  obtain ⟨R⟩ := exists_shear_inverse S.isOpen S.smoothAxis (fun q h ↦ H.square_zero h) hp
+  let i := fun z : (Space d) ↦ ((0:ℝ),z)
+  have hi : ContDiff ℝ ∞ i := contDiff_const.prodMk contDiff_id
+  obtain ⟨r,hr,hB⟩ := Metric.mem_nhds_iff.mp (hi.continuous.continuousAt (R.isOpen.mem_nhds R.origin) : i ⁻¹' R.domain ∈ 𝓝 0)
+  let W := ball (0:(Space d)) r
+  let f := fun z : (Space d) ↦ R.inverse (0,z)
+  let F := S.field ∘ f
+  let u := S.idempotent p
+  have hmem (z : (Space d)) (hz : z ∈ W) : f z ∈ S.domain := R.maps (hB hz)
+  have hid (z : (Space d)) (hz : z ∈ W) : S.idempotent (f z)=u := H.fixed_idempotent R hr (fun _ hy ↦ hB hy) hz
+  have hF : ContDiffOn ℝ ∞ F W := S.smooth.comp (R.smooth.comp hi.contDiffOn hB) hmem
+  have hQ : QuarticOn W F := fun z hz w ↦ (H.limit_equations R (hB hz) w).1
+  have hdiff (z : (Space d)) (hz : z ∈ W) (w : (Space d)) :
+      fderiv ℝ F z w= -fderiv ℝ S.field (f z) (fderiv ℝ S.axis (f z) w) := by
+    have hh := ((S.smooth.contDiffAt (S.isOpen.mem_nhds (hmem z hz))).differentiableAt (by simp)).hasFDerivAt.comp z (R.spatial (0,z) (hB hz))
+    rw [show fderiv ℝ F z=_ from hh.fderiv]
+    change fderiv ℝ S.field (f z) ((0:ℝ) • w-fderiv ℝ S.axis (f z) w)=_
+    rw [zero_smul,zero_sub,map_neg]
+  have hframe (z : (Space d)) (hz : z ∈ W) : Nonempty (FixedAxis.SliceFrame (F z) u) := by
+    rw [← hid z hz]
+    exact S.idempotent_frame (hmem z hz) (H.maximizes _ (hmem z hz))
+  have he (z : (Space d)) (hz : z ∈ W) : K (F z) u u=u := by
+    rw [← hid z hz]; exact S.idempotent_square (hmem z hz)
+  have hU (z : (Space d)) (hz : z ∈ W) : fderiv ℝ F z u=0 := by
+    rw [hdiff z hz,← hid z hz,LiftedSection.idempotent,map_smul,S.straight_axis (hmem z hz) H.maximizes,smul_zero,map_zero,neg_zero]
+  have hk (z : (Space d)) (hz : z ∈ W) (l : (Space d)) (hl : K (F z) u l=0) : fderiv ℝ F z l=0 := by
+    rw [← hid z hz,LiftedSection.idempotent,K_smul_left] at hl
+    have ha : 0< S.a (f z) := S.positive (f z) (hmem z hz)
+    have hl' : K (S.field (f z)) (S.axis (f z)) l=(0:ℝ) • l := by
+      rw [zero_smul]; exact (smul_eq_zero.mp hl).resolve_left (inv_ne_zero ha.ne')
+    rw [hdiff z hz,H.annihilates_eigen (hmem z hz) hl' (by apply mul_ne_zero <;> nlinarith),map_zero,neg_zero]
+  have hK (z : (Space d)) (hz : z ∈ W) : ∀ w, directionProfile w (fderiv ℝ F z w)=0 :=
+    FixedAxis.killing_of_slice_kernel (hframe z hz).some (hQ hz) (hU z hz)
+      (FixedAxis.constant_slice isOpen_ball hF hQ he hU hframe hz) (hk z hz)
+  have h₀ : (0:(Space d)) ∈ W := mem_ball_self hr
+  have hJ := killing_cubic_rigidity isOpen_ball (hF.of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)) hQ hK h₀
+  have h := hdiff 0 h₀ v
+  rw [hJ,zero_apply,show f 0=p from R.center 0 R.origin] at h
+  exact neg_eq_zero.mp h.symm
+
+end EuclideanMidpointRigidity.HorizontalPatch
+
+end
+end
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+open OMA.S_arxiv_2609_07551 (Space ConnectionTensor)
+open EuclideanMidpointRigidity (Cubic cubicNormedAddCommGroup cubicNormedSpace)
+namespace MidpointCatalogJets
+private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (read : F → G)
+    (add : ∀ x y, read (x+y) = read x + read y)
+    (smul : ∀ (r : ℝ) x, read (r • x) = r • read x)
+    (bound : ∀ x, ‖read x‖ ≤ ‖x‖) : F →L[ℝ] G :=
+  let L : F →ₗ[ℝ] G := { toFun := read, map_add' := add, map_smul' := smul }
+  L.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
+
+
+private def tensorMap (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
+  @boundedReadout (Cubic d) (ConnectionTensor d) (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _
+    (fun c ↦ c.val) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ le_rfl)
+
+
+private theorem linear_fderiv_value {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : F →L[ℝ] V) (G : E → F) (p v : E) (smooth : ContDiffAt ℝ ∞ G p) :
+    fderiv ℝ (L ∘ G) p v = L (fderiv ℝ G p v) :=
+  DFunLike.congr_fun (L.hasFDerivAt.comp p (smooth.differentiableAt (by simp)).hasFDerivAt).fderiv v
+
+
+end MidpointCatalogJets
+end
+
+noncomputable section
+open Set Metric
+open scoped ContDiff InnerProductSpace
+open OMA.S_arxiv_2609_07551
+namespace MidpointCatalogJets
+
+/-- Symmetrized spatial derivative at a list of directions. -/
+def symmetricJet {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (F : E → V) (p : E) (dirs : List E) : V :=
+  (Fintype.card (Equiv.Perm (Fin dirs.length)) : ℝ)⁻¹ •
+    ∑ π : Equiv.Perm (Fin dirs.length), iteratedFDeriv ℝ dirs.length F p (dirs.get ∘ π)
+
+/-- Sixth-order vector for the four operation arities in the midpoint expansion. -/
+def sixthValue {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (node : List E → E → E → E) (h : E) : E :=
+  let opK := node []
+  let opJ := fun p ↦ node [p]
+  let opH := fun p q ↦ node [p,q]
+  let opT := fun p q r ↦ node [p,q,r]
+  let affineRows : List (ℚ × E) :=
+    let k := opK h h
+    let l := opK h k
+    let m := opK h l
+    let n := opK k k
+    let L := opK h
+    let U := opJ h k h
+    let V := opJ k h h
+    let T := opJ h h h
+    [
+      (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
+      (2,L (opK k T)), (4,L (opJ h l h)), (12,L (opJ h k k)),
+      (-18,L (opJ k k h)), (-6,L (opJ l h h)),
+      (12,opK k (L T)), (-16,opK k U), (26,opK k V), (-12,opK l T),
+      (24,opJ h m h), (-8,opJ h n h), (-4,opJ h l k),
+      (-32,opJ k l h), (9,opJ k k k), (12,opJ l k h),
+      (-22,opJ m h h), (14,opJ n h h)]
+  let higherRows : List (ℚ × E) :=
+    let k := opK h h
+    let U := opJ h h h
+    let V := opH h h h h
+    let W := opT h h h h h
+    [
+      (1/90,opK h W), (-1/45,opJ h h V), (7/180,opJ V h h),
+      (-1/180,opH h h h U), (1/60,opH h U h h),
+      (-1/45,opT h h h h k), (1/40,opT h h k h h)]
+
+  ((1 / 180 : ℚ) : ℝ) • (affineRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum +
+    (higherRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum
+
+def sixthTensor {d : ℕ}
+    (B : OMA.S_arxiv_2609_07551.Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (p h : OMA.S_arxiv_2609_07551.Space d) : OMA.S_arxiv_2609_07551.Space d :=
+  sixthValue (fun dirs u v ↦ symmetricJet B p dirs u v) h
+
+def quarticTensor {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) : Space d :=
+  2 • B p h ((fderiv ℝ B p h) h h) + 5 • (fderiv ℝ B p (B p h h)) h h -
+    4 • (fderiv ℝ B p h) h (B p h h)
+
+end MidpointCatalogJets
+
+end
+
+section
+
+noncomputable section
+namespace EuclideanMidpointRigidity.Jet
+
+variable {d : ℕ}
+
+private theorem realize_product_default (D : Derivatives d) (z : (Space d))
+    (ps : List Tree) (u v fallback : Tree) (hs : ps.length ≤ 4) :
+    ((product ps u v).getD fallback).realize D z =
+      K (listForm D (ps.map (Tree.realize D z))) (u.realize D z) (v.realize D z) := by
+  obtain ⟨w,hw⟩ := product_exists ps u v hs
+  simpa only [hw,Option.getD_some] using product_realize hw D z
+
+theorem canonical_realize (t : Tree) (D : Derivatives d) (z : (Space d)) :
+    (canonical t).realize D z = t.realize D z := by
+  induction t <;> simp [canonical, realize_product_default, Tree.realize, *]
+
+theorem value_literal (rows : List (ℚ × Tree)) (D : Derivatives d) (z : (Space d)) (t : ℝ) :
+    value (literal rows) (Tree.realize D z) t =
+      (rows.map (fun q ↦ (q.1:ℝ) • q.2.realize D z)).sum := by
+  simp [literal,value,Term.value,List.map_map,Function.comp_def,canonical_realize]
+
+end EuclideanMidpointRigidity.Jet
+end
+end
+
 
 noncomputable section
 open Set
-namespace EuclideanMidpointRigidity.Endpoint
+open scoped ContDiff
+namespace MidpointCatalogJets
 
-private theorem translate_supremum {f : ℝ → ℝ} {a b h : ℝ} (ha : 0< a) (hb : BddAbove (range f))
-    (he : ∀ x, f (x+h)=a*f x+b) : a*sSup (range f)+b=sSup (range f) := by
-  let M := sSup (range f)
-  have hM (x : ℝ) : f x≤ M := le_csSup hb (mem_range_self x)
-  change a*M+b=M
-  apply le_antisymm
-  · have hupper : M≤(M-b)/a := csSup_le (range_nonempty f) (by
-      rintro _ ⟨x,rfl⟩
-      apply (le_div_iff₀ ha).mpr
-      linarith only [he x,hM (x+h)])
-    linarith only [(le_div_iff₀ ha).mp hupper]
-  · apply csSup_le (range_nonempty f)
-    rintro _ ⟨x,rfl⟩
-    have hz := he (x-h)
-    rw [sub_add_cancel] at hz
-    linarith only [hz,mul_le_mul_of_nonneg_left (hM (x-h)) ha.le]
+theorem symmetricJet_map {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (L : V →L[ℝ] W) {F : E → V} {p : E} (hF : ContDiffAt ℝ ∞ F p) (dirs : List E) :
+    symmetricJet (L ∘ F) p dirs = L (symmetricJet F p dirs) := by
+  classical
+  unfold symmetricJet
+  rw [map_smul, map_sum, L.iteratedFDeriv_comp_left hF (by
+    first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | simp)] <;> rfl
 
-theorem bounded_affine_translates {f : ℝ → ℝ} {K : ℝ} (hb : ∀ x, |f x|≤ K)
-    (he : ∀ h, ∃ a b : ℝ, 0< a ∧ ∀ x, f (x+h)=a*f x+b) : ∀ x y, f x=f y := by
-  let M := sSup (range f)
-  let N := sSup (range (fun x ↦ -f x))
-  have hup : BddAbove (range f) := ⟨K,by rintro _ ⟨x,rfl⟩; exact (le_abs_self _).trans (hb x)⟩
-  have hlo : BddAbove (range (fun x ↦ -f x)) := ⟨K,by rintro _ ⟨x,rfl⟩; exact (neg_le_abs _).trans (hb x)⟩
-  have bound (x : ℝ) : f x≤ M ∧ -f x≤ N := ⟨le_csSup hup (mem_range_self x),le_csSup hlo (mem_range_self x)⟩
-  intro x y
-  obtain ⟨a,b,ha,hab⟩ := he (y-x)
-  have hM : a*M+b=M := translate_supremum ha hup hab
-  have hN : a*N+(-b)=N := translate_supremum ha hlo (fun z ↦ by change -f (z+(y-x))=a*(-f z)+(-b); rw [hab]; ring)
-  have hh : (a-1)*(M+N)=0 := by linarith only [hM,hN]
-  rcases mul_eq_zero.mp hh with hr|hr
-  · have ha1 : a=1 := by linarith
-    rw [ha1,one_mul] at hM
-    have hz := hab x
-    rw [show x+(y-x)=y by ring,ha1,one_mul] at hz
-    linarith
-  · linarith only [hr,(bound x).1,(bound x).2,(bound y).1,(bound y).2]
-
-theorem homogeneous_scalar_translation {g : ℝ → ℝ} {a : ℝ} (dg : ∀ x, HasDerivAt g (a*g x) x) (x h : ℝ) :
-    g (x+h)=Real.exp (a*h)*g x := by
-  let F := fun z ↦ Real.exp (-(a*z))*g z
-  have hd (z : ℝ) : HasDerivAt F 0 z := by
-    have ds := (Real.hasDerivAt_exp (-(a*z))).comp z ((hasDerivAt_id z).const_mul a).fun_neg
-    convert ds.fun_mul (dg z) using 1 <;> first | rfl | dsimp; ring
-  have eq := isOpen_univ.is_const_of_deriv_eq_zero isPreconnected_univ
-    (fun z _ ↦ (hd z).differentiableAt.differentiableWithinAt) (fun z _ ↦ (hd z).deriv)
-    (mem_univ (x+h)) (mem_univ x)
-  change Real.exp (-(a*(x+h)))*g (x+h)=Real.exp (-(a*x))*g x at eq
-  rw [mul_add,neg_add,Real.exp_add,Real.exp_neg,Real.exp_neg] at eq
-  field_simp [(Real.exp_pos (a*x)).ne',(Real.exp_pos (a*h)).ne'] at eq
-  linarith only [eq]
-
-end EuclideanMidpointRigidity.Endpoint
-
+end MidpointCatalogJets
 end
-end
-
-section
 
 noncomputable section
-open Set Filter Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.Endpoint
-open LineSpace
-private abbrev B := lineSpace (univ : Set ℝ) ℝ
-
-private def shift (h : ℝ) (F : B) : B :=
-  ⟨fun x ↦ F.val (x+h),F.property.1.comp (contDiff_id.add contDiff_const).contDiffOn (fun _ _ ↦ mem_univ _),by simp⟩
-
-private theorem operator_shift (A : ℝ[X]) (F : B) (h x : ℝ) :
-    ((operator isOpen_univ A) (shift h F)).val x=((operator isOpen_univ A) F).val (x+h) := by
-  rw [operator_sum _ _ A (Nat.lt_succ_self _) (mem_univ x),operator_sum _ _ A (Nat.lt_succ_self _) (mem_univ (x+h))]
-  apply Finset.sum_congr rfl
-  intro i _
-  change _ • iteratedDeriv i (fun z ↦ F.val (z+h)) x=_
-  rw [iteratedDeriv_comp_add_const]
-
-private theorem bounded_root_product (m : Multiset ℝ) {F : B} {K : ℝ} (hb : ∀ x, |F.val x|≤ K)
-    (ha : (operator isOpen_univ (m.map (fun r ↦ X-C r)).prod) F=0) : ∀ x y, F.val x=F.val y := by
-  induction m using Multiset.induction_on generalizing F K with
-  | empty =>
-    have hF : F=0 := by simpa using ha
-    simp [hF]
-  | cons r m ih =>
-    let A := (m.map (fun r ↦ X-C r)).prod
-    let G := (operator isOpen_univ A) F
-    have hg : ((operator isOpen_univ (X-C r)) G)=0 := by
-      simpa only [Multiset.map_cons,Multiset.prod_cons,map_mul,Module.End.mul_apply,A,G] using ha
-    have hdG (x : ℝ) : HasDerivAt G.val (r*G.val x) x := by
-      have e := congrArg (fun H : B ↦ H.val x) hg
-      rw [map_sub,show operator isOpen_univ X=LineSpace.derivative (V := ℝ) isOpen_univ from aeval_X _,
-        show operator isOpen_univ (C r)=algebraMap ℝ (Module.End ℝ B) r from aeval_C _ _] at e
-      change ((LineSpace.derivative isOpen_univ) G).val x-r*G.val x=0 at e
-      rw [derivative_apply _ _ (mem_univ x)] at e
-      rw [← sub_eq_zero.mp e]
-      exact ((G.property.1.contDiffAt (univ_mem (f := 𝓝 x))).differentiableAt (by simp)).hasDerivAt
-    apply bounded_affine_translates hb
-    intro h
-    let a := Real.exp (r*h)
-    let T : B := shift h F-a • F
-    have hT (x : ℝ) : |T.val x|≤ K+a*K := by
-      change |F.val (x+h)-a*F.val x|≤_
-      apply (abs_sub _ _).trans
-      rw [abs_mul,abs_of_pos (Real.exp_pos _)]
-      exact add_le_add (hb _) (mul_le_mul_of_nonneg_left (hb _) (Real.exp_pos _).le)
-    have hzero : operator isOpen_univ A T=0 := by
-      apply ext_on
-      intro x _
-      simp only [T,map_sub,map_smul,Submodule.coe_sub,Pi.sub_apply,Submodule.coe_smul_of_tower,Pi.smul_apply,
-        operator_shift,smul_eq_mul]
-      change G.val (x+h)-a*G.val x=0
-      exact sub_eq_zero.mpr (homogeneous_scalar_translation hdG x h)
-    have H := ih hT hzero
-    refine ⟨a,T.val 0,Real.exp_pos _,fun x ↦ ?_⟩
-    have he := H x 0
-    change F.val (x+h)-a*F.val x=T.val 0 at he
-    linarith
-
-theorem SolvesOn.bounded_entire_constant {A : ℝ[X]} {f : ℝ → ℝ} (H : SolvesOn isOpen_univ A f)
-    (hm : A.Monic) (hs : A.Splits) {K : ℝ} (hb : ∀ x, |f x|≤ K) : ∀ x y, f x=f y := by
-  let F := restrict f H.smooth
-  have hF (x : ℝ) : F.val x=f x := LineSpace.restrict_apply _ (mem_univ x)
-  have ha : (operator isOpen_univ (A.roots.map (fun r ↦ X-C r)).prod) F=0 := by
-    rw [← hs.eq_prod_roots_of_monic hm]; exact H.equation
-  intro x y
-  exact (hF x).symm.trans ((bounded_root_product _ (fun t ↦ (hF t).symm ▸ hb t) ha x y).trans (hF y))
-
-end EuclideanMidpointRigidity.Endpoint
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity
-open Endpoint
-namespace Endpoint
-variable {V Z : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup Z] [NormedSpace ℝ Z]
-
-theorem SolvesOn.apply_linear {W : Set ℝ} {hW : IsOpen W} {A : ℝ[X]} {f : ℝ → V}
-    (H : SolvesOn hW A f) (L : V →L[ℝ] Z) : SolvesOn hW A (L ∘ f) := by
-  apply (solvesOn_iff_sum (L.contDiff.comp_contDiffOn H.smooth) (Nat.lt_succ_self _)).mpr
-  intro x hx
-  have he (i : ℕ) : iteratedDeriv i (L ∘ f) x=L (iteratedDeriv i f x) := by
-    rw [iteratedDeriv_eq_iteratedFDeriv,L.iteratedFDeriv_comp_left (H.smooth.contDiffAt (hW.mem_nhds hx)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl i)]
-    rfl
-  simpa only [he,map_sum,map_smul,map_zero] using congrArg L ((solvesOn_iff_sum H.smooth (Nat.lt_succ_self _)).mp H x hx)
-
-theorem SolvesOn.analytic_extension {W : Set ℝ} {hW : IsOpen W} {A : ℝ[X]} {f g : ℝ → V}
-    (H : SolvesOn hW A f) {x : ℝ} (hx : x ∈ W) (hg : ContDiff ℝ ω g) (he : g =ᶠ[𝓝 x] f) :
-    SolvesOn isOpen_univ A g := by
-  let R := fun t ↦ ∑ i ∈ Finset.range (A.natDegree+1), A.coeff i • iteratedDeriv i g t
-  have ha (i : ℕ) : ContDiff ℝ ω (iteratedDeriv i g) := by
-    induction i with
-    | zero => simpa using hg
-    | succ i ih =>
-      rw [iteratedDeriv_succ]
-      apply ContDiff.deriv'
-      simpa using ih
-  have hr : ContDiff ℝ ω R := ContDiff.sum fun i _ ↦ contDiff_const.smul (ha i)
-  have hzero : R =ᶠ[𝓝 x] (fun _ ↦ 0) := by
-    filter_upwards [hW.mem_nhds hx,eventually_eventually_nhds.mpr he] with t ht heq
-    have eq : g =ᶠ[𝓝 t] f := heq
-    change ∑ i ∈ _, _ • iteratedDeriv i g t=0
-    simpa only [fun i ↦ eq.iteratedDeriv_eq i] using (solvesOn_iff_sum H.smooth (Nat.lt_succ_self _)).mp H t ht
-  have hz := hr.analyticOnNhd.eq_of_eventuallyEq (contDiff_const (c := (0:V)) (n := ω)).analyticOnNhd hzero
-  apply (solvesOn_iff_sum ((hg.of_le (show (∞:WithTop ℕ∞)≤ω by simp)).contDiffOn) (Nat.lt_succ_self _)).mpr
-  exact fun t _ ↦ congrFun hz t
-
-end Endpoint
-
-theorem LiftedSection.continued_equation [ScalarJetAmplitude] {d : ℕ} (S : LiftedSection d) {p : Space d} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) :
-    SolvesOn isOpen_univ (S.rulingPolynomial p) (S.continuedField p) := by
-  obtain ⟨_,_,_,h₀,H⟩ := S.tensor_ruling_ode hp hm hc
-  exact H.analytic_extension h₀ (S.continuedFamily.analytic_time hp) (S.continuedField_germ hp hm hc)
-
-theorem LiftedSection.bounded_observation_constant [ScalarJetAmplitude] {d : ℕ} (S : LiftedSection d) {p : Space d} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q))
-    (L : Cubic d →L[ℝ] ℝ) {K : ℝ} (hK : ∀ t, |L (S.continuedField p t)|≤ K) :
-    ∀ s t, L (S.continuedField p s)=L (S.continuedField p t) :=
-  ((S.continued_equation hp hm hc).apply_linear L).bounded_entire_constant
-    (S.rulingPolynomial_monic p) (S.tensor_ruling_ode hp hm hc).1 hK
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Polynomial Metric
-open scoped ContDiff Topology InnerProductSpace
-namespace EuclideanMidpointRigidity
-open Endpoint
-
-theorem bounded_of_locally_constant_off_roots {f : ℝ → ℝ} (hf : Continuous f) {P : ℝ[X]} (hP : P≠0)
-    (h : ∀ x, ¬P.IsRoot x → f =ᶠ[𝓝 x] (fun _ ↦ f x)) : ∃ K, ∀ t, f t≤ K := by
-  have hc {W : Set ℝ} (hW : IsOpen W) (hw : IsPreconnected W) (hr : ∀ x ∈ W, ¬P.IsRoot x) :
-      ∃ a, ∀ x ∈ W, f x=a := by
-    have hd (x : ℝ) (hx : x ∈ W) : HasDerivAt f 0 x :=
-      (hasDerivAt_const x (f x)).congr_of_eventuallyEq (h x (hr x hx))
-    exact hW.exists_is_const_of_deriv_eq_zero hw (fun x hx ↦ (hd x hx).differentiableAt.differentiableWithinAt)
-      (fun {x} hx ↦ (hd x hx).deriv)
-  obtain ⟨a,ha⟩ := eventually_atBot.mp (eventually_atBot_not_isRoot P hP)
-  obtain ⟨b,hb⟩ := eventually_atTop.mp (eventually_atTop_not_isRoot P hP)
-  obtain ⟨u,hu⟩ := hc (W := Iio a) isOpen_Iio isPreconnected_Iio (fun x hx ↦ ha x hx.le)
-  obtain ⟨v,hv⟩ := hc (W := Ioi b) isOpen_Ioi isPreconnected_Ioi (fun x hx ↦ hb x hx.le)
-  obtain ⟨w,hw⟩ := ((isCompact_Icc (a := a) (b := b)).image hf).bddAbove
-  refine ⟨max (max u v) w,fun t ↦ ?_⟩
-  by_cases h₁ : t< a
-  · rw [hu t h₁]; exact (le_max_left _ _).trans (le_max_left _ _)
-  by_cases h₂ : b< t
-  · rw [hv t h₂]; exact (le_max_right _ _).trans (le_max_left _ _)
-  exact (hw (mem_image_of_mem f ⟨le_of_not_gt h₁,le_of_not_gt h₂⟩)).trans (le_max_right _ _)
-
-theorem LiftedSection.continued_constant_of_regular_maximum [ScalarJetAmplitude] {d : ℕ} (S : LiftedSection d) {p : Space d} (hp : p ∈ S.domain)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q))
-    {P : ℝ[X]} (hP : P≠0) (h : ∀ x, ¬P.IsRoot x → (fun t ↦ amplitude (S.continuedField p t)) =ᶠ[𝓝 x] (fun _ ↦ amplitude (S.continuedField p x))) :
-    ∀ s t, S.continuedField p s=S.continuedField p t := by
-  obtain ⟨K,hK⟩ := bounded_of_locally_constant_off_roots (continuous_amplitude.comp (S.continuedFamily.analytic_time hp).continuous) hP h
-  have hbound (z : Space d) (hz : z ∈ closedBall 0 1) (t : ℝ) : |directionProfile z (S.continuedField p t)|≤ K := by
-    have hn : -z ∈ closedBall 0 1 := by simpa only [mem_closedBall,dist_zero_right,norm_neg] using hz
-    have hl := (directionProfile_le_amplitude hn (S.continuedField p t)).trans (hK t)
-    have hr := (directionProfile_le_amplitude hz (S.continuedField p t)).trans (hK t)
-    have he (c : Cubic d) : directionProfile (-z) c= -directionProfile z c := by simp [directionProfile_apply,EuclideanMidpointRigidity.K]
-    rw [he] at hl
-    exact abs_le.mpr ⟨by linarith,hr⟩
-  intro s t
-  apply sub_eq_zero.mp
-  apply (amplitude_eq_zero_iff _).mp
-  obtain ⟨z,hz,he,_⟩ := exists_maximizing_direction (S.continuedField p s-S.continuedField p t)
-  rw [he,map_sub,S.bounded_observation_constant hp hm hc (directionProfile z) (hbound z hz) s t,sub_self]
-
-end EuclideanMidpointRigidity
-
-end
-end
-
-section
-
-noncomputable section
-open Set Filter Metric Polynomial
-open scoped ContDiff Topology
-namespace EuclideanMidpointRigidity.LiftedSection
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity.Jet
 variable {d : ℕ}
 
-theorem RulingStrip.constant_line [ScalarJetAmplitude] {S : LiftedSection d} {U : Set (Space d)} {r : ℝ} (R : RulingStrip S U r)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q))
-    {p : (Space d)} (hp : p ∈ U) : ∀ s t, S.continuedField p s=S.continuedField p t := by
-  obtain ⟨P,hP,hdet⟩ := JacobianPencil.determinant_polynomial S.axialDirection p
-  have hn : P≠0 := by intro h; simp [h] at hP
-  apply S.continued_constant_of_regular_maximum (R.inside hp) hm hc hn
-  intro x hx
-  have hd : S.lineChart.determinant p x≠0 := by
-    change JacobianPencil.determinant S.axialDirection p x≠0
-    rw [← hdet x]
-    exact hx
-  let u := S.axialDirection p
-  have hd₀ : Tendsto (fun h : ℝ ↦ p+h • u) (𝓝 0) (𝓝 p) := by
-    change Tendsto (displacementLine p u) (𝓝 0) (𝓝 p)
-    simpa only [displacementLine_zero] using (hasDerivAt_displacementLine p u).continuousAt.tendsto
-  have h₀ : ∀ᶠ h in 𝓝 (0:ℝ), amplitude (S.continuedField p (h+x))=amplitude (S.continuedField p x) := by
-    filter_upwards [R.translate hm hp,hd₀.eventually (R.regular_amplitude hp hd)] with h ht he
-    rw [← ht.2 x]
-    exact he
-  have hs : Tendsto (fun s : ℝ ↦ s-x) (𝓝 x) (𝓝 0) := by
-    have hs' : Continuous (fun s : ℝ ↦ s-x) := continuous_id.sub continuous_const
-    simpa only [sub_self] using hs'.continuousAt.tendsto (x := x)
-  exact (hs.eventually h₀).mono (fun s h ↦ by simpa only [sub_add_cancel] using h)
+theorem sixth_value_as_tensor_table (D : Derivatives d) (h : Space d) :
+    value affineSixth (Tree.realize D h) 0 + value higherSixth (Tree.realize D h) 0 =
+      MidpointCatalogJets.sixthValue (fun ps u v ↦ K (listForm D ps) u v) h := by
+  rw [affineSixth, value_scale, value_literal, higherSixth, value_literal] <;> rfl
 
-theorem RulingStrip.stationary_axis [ScalarJetAmplitude] {S : LiftedSection d} {U : Set (Space d)} {r : ℝ} (R : RulingStrip S U r)
-    (hm : ∀ q ∈ S.domain, S.Maximizes q) (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q))
-    {p : (Space d)} (hp : p ∈ U) : fderiv ℝ S.field p (S.axis p)=0 := by
-  have hh := R.constant_line hm hc hp
-  have hg := S.continuedField_germ (R.inside hp) hm hc
-  have he : S.field ∘ displacementLine p (S.axialDirection p) =ᶠ[𝓝 (0:ℝ)] (fun _ ↦ S.continuedField p 0) :=
-    hg.mono fun t ht ↦ ht.symm.trans (hh t 0)
-  have hd := differentiableAlongLine ((S.smooth.contDiffAt (S.isOpen.mem_nhds (R.inside hp))).differentiableAt (by simp)) (S.axialDirection p)
-  have hz := hd.unique ((hasDerivAt_const 0 (S.continuedField p 0)).congr_of_eventuallyEq he)
-  change fderiv ℝ S.field p ((S.a p)⁻¹ • S.axis p)=0 at hz
-  rw [map_smul] at hz
-  exact (smul_eq_zero.mp hz).resolve_left (inv_ne_zero (S.positive _ (R.inside hp)).ne')
+theorem listForm_eq_symmetricJet (F : Space d → Cubic d) (p : Space d) (dirs : List (Space d)) :
+    listForm (fieldDerivatives F p) dirs = MidpointCatalogJets.symmetricJet F p dirs :=
+  symmetricPart_apply (iteratedFDeriv ℝ dirs.length F p) dirs.get
 
-theorem stationary_field_along_axis [ScalarJetAmplitude] (S : LiftedSection d) (hm : ∀ q ∈ S.domain, S.Maximizes q)
-    (hc : ∀ q ∈ S.domain, Nonempty (OrientedEndpointChart S.field q)) {p : (Space d)} (hp : p ∈ S.domain) :
-    fderiv ℝ S.field p (S.axis p)=0 := by
-  let D := fun q ↦ fderiv ℝ S.field q (S.axis q)
-  have hd : ContinuousOn D S.domain := (S.smooth.continuousOn_fderiv_of_isOpen S.isOpen (by simp)).clm_apply S.smoothAxis.continuousOn
-  by_contra hn
-  let V := S.domain ∩ D ⁻¹' ({0} : Set (Cubic d))ᶜ
-  have hV : IsOpen V := hd.isOpen_inter_preimage S.isOpen isClosed_singleton.isOpen_compl
-  obtain ⟨U,r,⟨q,hq⟩,hUV,R⟩ := S.exists_ruling_strip hV ⟨p,hp,hn⟩ inter_subset_left hm hc
-  exact (hUV hq).2 (R.stationary_axis hm hc hq)
+set_option maxHeartbeats 1600000 in
+theorem native_catalog_node_eq
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    (fun (ds : List (Space d)) (u v : Space d) ↦ K (listForm (fieldDerivatives F p) ds) u v) =
+      (fun ds u v ↦ MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v) := by
+  funext ds u v
+  let J := MidpointCatalogJets.symmetricJet F p ds
+  have hm :
+      MidpointCatalogJets.symmetricJet (L ∘ F) p ds = L J :=
+    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
+      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+      (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _ L F p smooth ds
+  calc
+    K (listForm (fieldDerivatives F p) ds) u v = K J u v :=
+      congrArg (fun c : Cubic d ↦ K c u v) (listForm_eq_symmetricJet F p ds)
+    _ = L J u v := (evaluate J u v).symm
+    _ = MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v :=
+      congrArg (fun c : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ c u v) hm.symm
 
-end EuclideanMidpointRigidity.LiftedSection
+set_option maxHeartbeats 1600000 in
+theorem sixth_value_as_catalog_tensor
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p h : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
+        MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
+  (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
+    (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
+      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq L evaluate F p smooth))
 
+end EuclideanMidpointRigidity.Jet
 end
+
+noncomputable section
+open Set Filter
+open scoped ContDiff Topology
+open OMA.S_arxiv_2609_07551 (Space ConnectionTensor)
+namespace MidpointCatalogJets
+private theorem symmetricJet_congr {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {F G : E → V} {p : E}
+    (same : F =ᶠ[𝓝 p] G) (ds : List E) : symmetricJet F p ds = symmetricJet G p ds := by
+  unfold symmetricJet
+  rw [(same.iteratedFDeriv (𝕜 := ℝ) ds.length).eq_of_nhds]
+
+private theorem sixthTensor_congr {d : ℕ} {F G : Space d → ConnectionTensor d} {p : Space d}
+    (same : F =ᶠ[𝓝 p] G) (h : Space d) : sixthTensor F p h = sixthTensor G p h :=
+  congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦ sixthValue node h)
+    (funext fun ds ↦ funext fun u ↦ funext fun v ↦
+      congrArg (fun c : ConnectionTensor d ↦ c u v) (symmetricJet_congr same ds))
+
+end MidpointCatalogJets
 end
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+open OMA.S_arxiv_2609_07551 (Space ConnectionTensor CubicSymmetric MidpointInvariant)
+open EuclideanMidpointRigidity (Cubic K amplitude directionProfile_apply sectionValue liftStep LiftedSection HorizontalPatch MidpointJetEquations)
+private theorem linear_readout_calculus {V F G : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
+    (read : F → G) (hadd : ∀ x y, read (x+y) = read x + read y)
+    (hsmul : ∀ (a : ℝ) x, read (a • x) = a • read x)
+    (bound : ∀ x, ‖read x‖ ≤ ‖x‖) {Ω : Set V} {C : V → F} (smooth : ContDiffOn ℝ ∞ C Ω) :
+    ContDiffOn ℝ ∞ (fun q ↦ read (C q)) Ω ∧
+    ∀ y, Ω ∈ 𝓝 y → ∀ v : V, read (fderiv ℝ C y v) = fderiv ℝ (fun q ↦ read (C q)) y v := by
+  let A : F →ₗ[ℝ] G := { toFun := read, map_add' := hadd, map_smul' := hsmul }
+  let L := A.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
+  refine ⟨L.contDiff.comp_contDiffOn smooth, ?_⟩
+  intro y near v
+  have hy := ((smooth.contDiffAt near).differentiableAt (by simp)).hasFDerivAt
+  exact DFunLike.congr_fun (L.hasFDerivAt.comp y hy).fderiv.symm v
+
+theorem cubic_readout {n d : ℕ} {Ω : Set (Space n)} {C : Space n → Cubic d}
+    (smooth : ContDiffOn ℝ ∞ C Ω) :
+    ContDiffOn ℝ ∞ (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) Ω ∧
+    ∀ y, Ω ∈ 𝓝 y → ∀ v : Space n,
+      ((fderiv ℝ C y v : Cubic d) : ConnectionTensor d) =
+        fderiv ℝ (fun q ↦ ((C q : Cubic d) : ConnectionTensor d)) y v :=
+  @linear_readout_calculus (Space n) (Cubic d) (ConnectionTensor d) _ _
+    (EuclideanMidpointRigidity.cubicNormedAddCommGroup d)
+    (EuclideanMidpointRigidity.cubicNormedSpace d) _ _
+    (fun c ↦ c.val) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ le_rfl) Ω C smooth
+
 
 
 
 theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1_H4_R1.H1 := by
-  intro scalar
-  letI : EuclideanMidpointRigidity.ScalarJetAmplitude := scalar
-  exact ⟨fun _ S hm hc p hp ↦ S.stationary_field_along_axis hm hc hp⟩
+  change ∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),
+    (IsOpen Ω ∧ ContDiffOn ℝ ∞ B Ω ∧ ∀ q ∈ Ω, CubicSymmetric (B q)) → MidpointInvariant Ω B → _
+  intro d Ω B regular midpoint V e a openV nonemptyV subV smoothE positive height axis low
+  obtain ⟨openΩ,smooth,symmetric⟩ := regular
+  obtain ⟨C,smoothC,agree⟩ := MidpointCatalogBridge.smooth_lift
+    (EuclideanMidpointRigidity.cubicSubspace d) smooth
+    (fun q hq ↦ MidpointCatalogBridge.symmetric_tensor (symmetric q hq))
+  have canonical := MidpointCatalogBridge.canonical_of_registered openΩ smooth.continuousOn smoothC agree midpoint
+  have coeff (q : Space d) (hq : q ∈ Ω) (v : Space d) :
+      (fderiv ℝ C q v : Cubic d).val = fderiv ℝ B q v := by
+    have same : (fun x ↦ ((C x : Cubic d) : ConnectionTensor d)) =ᶠ[𝓝 q] B :=
+      (show ∀ᶠ x in 𝓝 q, x ∈ Ω from openΩ.mem_nhds hq).mono fun x hx ↦ agree x hx
+    exact ((cubic_readout smoothC).2 q (openΩ.mem_nhds hq) v).trans
+      (DFunLike.congr_fun (same.fderiv_eq (𝕜 := ℝ)) v)
+  have jets := EuclideanMidpointRigidity.MidpointJetEquations.of_midpoint openΩ smoothC canonical
+  have ampC (q : Space d) (hq : q ∈ V) : amplitude (C q) = a := by
+    simpa only [amplitude, directionProfile_apply, K, agree q (subV hq)] using height q hq
+  have crit (q : Space d) (hq : q ∈ V) : K (C q) (e q) (e q) = a • e q := by
+    simpa only [K, agree q (subV hq)] using (axis q hq).2.1
+  have val (q : Space d) (hq : q ∈ V) : sectionValue C e q = a := by
+    simp only [sectionValue, crit q hq, real_inner_smul_left, real_inner_self_eq_norm_sq,
+      (axis q hq).1, one_pow, mul_one]
+  have zero_iff (q : Space d) (hq : q ∈ V) (v : Space d) :
+      fderiv ℝ C q v = 0 ↔ fderiv ℝ B q v = 0 := by
+    constructor
+    · intro h
+      exact (coeff q (subV hq) v).symm.trans (congrArg (fun c : Cubic d ↦ c.val) h)
+    · intro h
+      exact Subtype.ext ((coeff q (subV hq) v).trans h)
+  let S : LiftedSection d := {
+    domain := V, field := C, axis := e, isOpen := openV, smooth := smoothC.mono subV,
+    smoothAxis := smoothE, equations := jets.mono subV, unit := fun q hq ↦ (axis q hq).1,
+    critical := fun q hq ↦ (val q hq).symm ▸ crit q hq,
+    positive := fun q hq ↦ (val q hq).symm ▸ positive,
+    lift := by
+      intro q hq
+      simpa only [liftStep, val q hq, K, coeff q (subV hq)] using (axis q hq).2.2.1,
+    fixedHeight := ⟨a,ampC⟩ }
+  have patch : HorizontalPatch S := {
+    maximizes := by
+      intro q hq z hz
+      change inner ℝ (K (C q) z z) z ≤ sectionValue C e q
+      simpa only [K, agree q (subV hq), val q hq] using (axis q hq).2.2.2.1 z hz,
+    charts := fun q hq ↦ EuclideanMidpointRigidity.oriented_endpoint_chart
+      openΩ smoothC canonical (subV hq),
+    horizontal := by
+      intro q hq l
+      change fderiv ℝ e q (EuclideanMidpointRigidity.Horizontal.transport (C q) (e q) (sectionValue C e q) l) = 0
+      simpa only [EuclideanMidpointRigidity.Horizontal.transport, EuclideanMidpointRigidity.Horizontal.tenShift,
+        EuclideanMidpointRigidity.Horizontal.doubleShift, val q hq, K, agree q (subV hq)]
+        using (axis q hq).2.2.2.2 l,
+    rawAxial := fun q hq ↦ (zero_iff q hq (e q)).2 (low q hq) }
+  let L := MidpointCatalogJets.tensorMap d
+  constructor
+  · intro p hp h
+    constructor
+    · change MidpointCatalogJets.quarticTensor B p h = 0
+      simp only [MidpointCatalogJets.quarticTensor, ← coeff p hp, ← agree p hp]
+      exact jets.quartic hp h
+    · change MidpointCatalogJets.sixthTensor B p h = 0
+      have germ : L ∘ C =ᶠ[𝓝 p] B :=
+        (show ∀ᶠ x in 𝓝 p, x ∈ Ω from openΩ.mem_nhds hp).mono fun x hx ↦ agree x hx
+      exact (MidpointCatalogJets.sixthTensor_congr germ h).symm.trans
+        ((EuclideanMidpointRigidity.Jet.sixth_value_as_catalog_tensor L (fun _ _ _ ↦ rfl)
+          C p h (smoothC.contDiffAt (openΩ.mem_nhds hp))).symm.trans (jets.sixth hp h))
+  · intro v q hq
+    exact (zero_iff q hq _).1 (patch.inactive_slope hq v)
+
+end

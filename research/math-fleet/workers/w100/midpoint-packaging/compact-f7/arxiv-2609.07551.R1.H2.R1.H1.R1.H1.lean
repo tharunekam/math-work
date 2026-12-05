@@ -27,6 +27,98 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -/
 
+noncomputable section
+open Set Metric
+open scoped ContDiff InnerProductSpace
+open OMA.S_arxiv_2609_07551
+namespace MidpointCatalogJets
+
+/-- Symmetrized spatial derivative at a list of directions. -/
+def symmetricJet {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (F : E → V) (p : E) (dirs : List E) : V :=
+  (Fintype.card (Equiv.Perm (Fin dirs.length)) : ℝ)⁻¹ •
+    ∑ π : Equiv.Perm (Fin dirs.length), iteratedFDeriv ℝ dirs.length F p (dirs.get ∘ π)
+
+/-- Sixth-order vector for the four operation arities in the midpoint expansion. -/
+def sixthValue {E : Type*} [AddCommGroup E] [Module ℝ E]
+    (node : List E → E → E → E) (h : E) : E :=
+  let opK := node []
+  let opJ := fun p ↦ node [p]
+  let opH := fun p q ↦ node [p,q]
+  let opT := fun p q r ↦ node [p,q,r]
+  let affineRows : List (ℚ × E) :=
+    let k := opK h h
+    let l := opK h k
+    let m := opK h l
+    let n := opK k k
+    let L := opK h
+    let U := opJ h k h
+    let V := opJ k h h
+    let T := opJ h h h
+    [
+      (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
+      (2,L (opK k T)), (4,L (opJ h l h)), (12,L (opJ h k k)),
+      (-18,L (opJ k k h)), (-6,L (opJ l h h)),
+      (12,opK k (L T)), (-16,opK k U), (26,opK k V), (-12,opK l T),
+      (24,opJ h m h), (-8,opJ h n h), (-4,opJ h l k),
+      (-32,opJ k l h), (9,opJ k k k), (12,opJ l k h),
+      (-22,opJ m h h), (14,opJ n h h)]
+  let higherRows : List (ℚ × E) :=
+    let k := opK h h
+    let U := opJ h h h
+    let V := opH h h h h
+    let W := opT h h h h h
+    [
+      (1/90,opK h W), (-1/45,opJ h h V), (7/180,opJ V h h),
+      (-1/180,opH h h h U), (1/60,opH h U h h),
+      (-1/45,opT h h h h k), (1/40,opT h h k h h)]
+
+  ((1 / 180 : ℚ) : ℝ) • (affineRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum +
+    (higherRows.map (fun q ↦ (q.1 : ℝ) • q.2)).sum
+
+def sixthTensor {d : ℕ}
+    (B : OMA.S_arxiv_2609_07551.Space d → OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (p h : OMA.S_arxiv_2609_07551.Space d) : OMA.S_arxiv_2609_07551.Space d :=
+  sixthValue (fun dirs u v ↦ symmetricJet B p dirs u v) h
+
+def quarticTensor {d : ℕ} (B : Space d → ConnectionTensor d) (p h : Space d) : Space d :=
+  2 • B p h ((fderiv ℝ B p h) h h) + 5 • (fderiv ℝ B p (B p h h)) h h -
+    4 • (fderiv ℝ B p h) h (B p h h)
+
+end MidpointCatalogJets
+
+end
+
+section
+
+open Set Metric
+open scoped ContDiff
+open OMA.S_arxiv_2609_07551
+
+namespace MidpointCatalogBridge
+
+theorem symmetric_tensor {d : ℕ} {B : ConnectionTensor d} (h : CubicSymmetric B) :
+    (∀ u v, B u v = B v u) ∧
+      ∀ u v w, inner ℝ (B u v) w = inner ℝ v (B u w) := by
+  refine ⟨fun u v => ext_inner_right ℝ (fun w => (h u v w).1), ?_⟩
+  intro u v w
+  exact (h u v w).2.trans (real_inner_comm v (B u w))
+
+theorem smooth_lift {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
+    [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W]
+    (S : Submodule ℝ W) {Ω : Set V} {B : V → W}
+    (hB : ContDiffOn ℝ ∞ B Ω) (hS : ∀ x ∈ Ω, B x ∈ S) :
+    ∃ C : V → S, ContDiffOn ℝ ∞ C Ω ∧ ∀ x ∈ Ω, (C x : W) = B x := by
+  obtain ⟨T,hT⟩ := S.exists_isCompl
+  let L := (S.projectionOnto T hT).toContinuousLinearMap
+  refine ⟨L ∘ B, L.contDiff.comp_contDiffOn hB, ?_⟩
+  intro x hx
+  change ((S.projectionOnto T hT (B x) : S) : W) = B x
+  rw [Submodule.projectionOnto_apply_of_mem_left hT (hS x hx)]
+
+end MidpointCatalogBridge
+end
+
 section
 
 noncomputable section
@@ -36,24 +128,67 @@ open scoped ContDiff InnerProductSpace
 
 namespace EuclideanMidpointRigidity
 
+abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
+
+def cubicSubspace (d : ℕ) :
+    Submodule ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) where
+  carrier := {B | (∀ u v, B u v = B v u) ∧
+    ∀ u v w, ⟪B u v, w⟫_ℝ = ⟪v, B u w⟫_ℝ}
+  zero_mem' := by simp
+  add_mem' := by
+    rintro B D ⟨hB, hB'⟩ ⟨hD, hD'⟩
+    exact ⟨fun u v ↦ by simp [hB u v, hD u v],
+      fun u v w ↦ by simp [inner_add_left, inner_add_right, hB', hD']⟩
+  smul_mem' := by
+    rintro a B ⟨hB, hB'⟩
+    exact ⟨fun u v ↦ by simp [hB u v],
+      fun u v w ↦ by simp [real_inner_smul_left, real_inner_smul_right, hB']⟩
+
+abbrev Cubic (d : ℕ) : Type := cubicSubspace d
+
 section
+
+instance cubicNormedAddCommGroup (d : ℕ) : NormedAddCommGroup (Cubic d) :=
+  Submodule.normedAddCommGroup (𝕜 := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicNormedSpace (d : ℕ) : NormedSpace ℝ (Cubic d) :=
+  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
+    (cubicSubspace d)
+
+instance cubicMulAction (d : ℕ) : MulAction ℝ (Cubic d) :=
+  (cubicNormedSpace d).toModule.toDistribMulAction.toMulAction
 
 end
 
 variable {d : ℕ}
+
+def K (c : (Cubic d)) (u v : (Space d)) : (Space d) := c.val u v
+
+def obstruction (c : (Cubic d)) (J : (Space d) →L[ℝ] (Cubic d)) (h : (Space d)) : (Space d) :=
+  2 • K c h (K (J h) h h) + 5 • K (J (K c h h)) h h - 4 • K (J h) h (K c h h)
 
 theorem K_symm (c : (Cubic d)) (u v : (Space d)) : K c u v = K c v u := c.property.1 u v
 
 theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :
     ⟪K c u v, w⟫_ℝ = ⟪v, K c u w⟫_ℝ := c.property.2 u v w
 
+@[simp] theorem K_add_coeff (c a : (Cubic d)) (u v : (Space d)) :
+    K (c + a) u v = K c u v + K a u v := rfl
+
 @[simp] theorem K_neg_coeff (c : (Cubic d)) (u v : (Space d)) : K (-c) u v = -K c u v := rfl
 
 @[simp] theorem K_smul_coeff (r : ℝ) (c : (Cubic d)) (u v : (Space d)) :
     K (r • c) u v = r • K c u v := rfl
 
+@[simp] theorem K_add_left (c : (Cubic d)) (u v w : (Space d)) :
+    K c (u + v) w = K c u w + K c v w := by simp [K]
+
 @[simp] theorem K_add_right (c : (Cubic d)) (u v w : (Space d)) :
     K c u (v + w) = K c u v + K c u w := by simp [K]
+
+@[simp] theorem K_smul_left (c : (Cubic d)) (r : ℝ) (u v : (Space d)) :
+    K c (r • u) v = r • K c u v := by simp [K]
 
 @[simp] theorem K_smul_right (c : (Cubic d)) (r : ℝ) (u v : (Space d)) :
     K c u (r • v) = r • K c u v := by simp [K]
@@ -190,6 +325,7 @@ namespace EuclideanMidpointRigidity
 
 variable {d : ℕ}
 
+def liftStep (a : ℝ) (J : (Space d) →L[ℝ] (Cubic d)) (e : (Space d)) : (Space d) := (2*a)⁻¹ • K (J e) e e
 def liftDefect (a : ℝ) (c : (Cubic d)) (e : (Space d)) : (Space d) := K c e e-a • e
 def liftDefectRate (a : ℝ) (J : (Space d) →L[ℝ] (Cubic d)) (e v : (Space d)) : (Space d) :=
   (2*a)⁻¹ • ((4:ℝ) • K (J e) e v - (5:ℝ) • K (J v) e e)
@@ -336,6 +472,9 @@ open Set
 
 variable {d : ℕ} {Ω : Set (Space d)} {C : Space d → Cubic d}
 
+def QuarticOn (Ω : Set (Space d)) (C : Space d → Cubic d) : Prop :=
+  ∀ ⦃p⦄, p ∈ Ω → ∀ h, obstruction (C p) (fderiv ℝ C p) h = 0
+
 end EuclideanMidpointRigidity
 end
 
@@ -411,6 +550,9 @@ open scoped ContDiff Topology InnerProductSpace
 namespace EuclideanMidpointRigidity
 
 variable {d : ℕ}
+
+def sectionValue (C : (Space d) → (Cubic d)) (e : (Space d) → (Space d)) (p : (Space d)) : ℝ :=
+  ⟪K (C p) (e p) (e p),e p⟫_ℝ
 
 theorem contDiffOn_sectionValue {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} {e : (Space d) → (Space d)}
     (hC : ContDiffOn ℝ ∞ C Ω) (he : ContDiffOn ℝ ∞ e Ω) : ContDiffOn ℝ ∞ (sectionValue C e) Ω := by
@@ -714,12 +856,24 @@ namespace EuclideanMidpointRigidity
 
 variable {d : ℕ}
 
+def directionProfile (z : (Space d)) : (Cubic d) →L[ℝ] ℝ :=
+  (innerSL ℝ z).comp (((ContinuousLinearMap.apply ℝ (Space d) z).comp
+    (ContinuousLinearMap.apply ℝ ((Space d) →L[ℝ] (Space d)) z)).comp (cubicSubspace d).subtypeL)
+
+theorem directionProfile_apply (z : (Space d)) (c : (Cubic d)) :
+    directionProfile z c = ⟪K c z z,z⟫_ℝ := by
+  change ⟪z,K c z z⟫_ℝ = _
+  exact real_inner_comm _ _
+
 theorem continuous_directionProfile :
     Continuous (fun p : (Cubic d) × (Space d) ↦ directionProfile p.2 p.1) := by
   let inc : (Cubic d) →L[ℝ] ((Space d) →L[ℝ] (Space d) →L[ℝ] (Space d)) := (cubicSubspace d).subtypeL
   have h : Continuous (fun p : (Cubic d) × (Space d) ↦ inc p.1) := inc.continuous.comp continuous_fst
   simp only [directionProfile_apply]
   exact ((h.clm_apply continuous_snd).clm_apply continuous_snd).inner continuous_snd
+
+def amplitude (c : (Cubic d)) : ℝ :=
+  sSup ((fun z : (Space d) ↦ directionProfile z c) '' closedBall 0 1)
 
 theorem continuous_amplitude : Continuous (amplitude (d := d)) :=
   (isCompact_closedBall (0:(Space d)) 1).continuous_sSup continuous_directionProfile
@@ -1001,6 +1155,14 @@ namespace EuclideanMidpointRigidity
 variable {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
+abbrev SpatialForm (U V : Type*) [NormedAddCommGroup U] [NormedSpace ℝ U]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] (n : ℕ) :=
+  ContinuousMultilinearMap ℝ (fun _ : Fin n ↦ U) V
+
+def symmetricPart {n : ℕ} (B : SpatialForm U V n) : SpatialForm U V n :=
+  (Fintype.card (Equiv.Perm (Fin n)) : ℝ)⁻¹ •
+    ∑ σ : Equiv.Perm (Fin n), B.domDomCongr σ
+
 theorem symmetricPart_apply {n : ℕ} (B : SpatialForm U V n) (v : Fin n → U) :
     symmetricPart B v = (Fintype.card (Equiv.Perm (Fin n)):ℝ)⁻¹ •
       ∑ σ : Equiv.Perm (Fin n), B (v ∘ σ) := by
@@ -1019,6 +1181,9 @@ theorem symmetricPart_diagonal {n : ℕ} (B : SpatialForm U V n) (v : U) :
   rw [symmetricPart_apply]
   have hn : (Fintype.card (Equiv.Perm (Fin n)) : ℝ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   simp [Function.comp_def, ← Nat.cast_smul_eq_nsmul ℝ, smul_smul, hn]
+
+def listForm (B : ∀ k, SpatialForm U V k) (vs : List U) : V :=
+  symmetricPart (B vs.length) vs.get
 
 private theorem perm_get_equiv {α : Type*} {xs ys : List α} (h : xs.Perm ys) :
     ∃ σ : Fin xs.length ≃ Fin ys.length, ∀ i, xs.get i = ys.get (σ i) := by
@@ -1069,8 +1234,64 @@ section
 
 namespace EuclideanMidpointRigidity.Jet
 
+inductive Tree where
+  | direction
+  | k (u v : Tree)
+  | j (p u v : Tree)
+  | hess (p q u v : Tree)
+  | third (p q r u v : Tree)
+  | fourth (p q r s u v : Tree)
+  deriving DecidableEq, Inhabited, Repr
+
+def Tree.code : Tree → List ℕ
+  | .direction => [0]
+  | .k u v => 1 :: (u.code ++ v.code)
+  | .j p u v => 2 :: (p.code ++ u.code ++ v.code)
+  | .hess p q u v => 3 :: (p.code ++ q.code ++ u.code ++ v.code)
+  | .third p q r u v => 4 :: (p.code ++ q.code ++ r.code ++ u.code ++ v.code)
+  | .fourth p q r s u v => 5 :: (p.code ++ q.code ++ r.code ++ s.code ++ u.code ++ v.code)
+
+def lexLE : List ℕ → List ℕ → Bool
+  | [], _ => true
+  | _ :: _, [] => false
+  | a :: as, b :: bs => if a = b then lexLE as bs else decide (a < b)
+
+def insertTree (x : Tree) : List Tree → List Tree
+  | [] => [x]
+  | y :: ys => if lexLE x.code y.code then x :: y :: ys else y :: insertTree x ys
+
+def branch (spatial : List Tree) (l r : Tree) : Option Tree :=
+  match spatial with
+  | [] => some (.k l r)
+  | [a] => some (.j a l r)
+  | [a,b] => some (.hess a b l r)
+  | [a,b,c] => some (.third a b c l r)
+  | [a,b,c,d] => some (.fourth a b c d l r)
+  | _ => none
+
+def product (spatial : List Tree) (u v : Tree) : Option Tree :=
+  let args := spatial.foldr insertTree []
+  if lexLE u.code v.code then branch args u v else branch args v u
+
+structure Term where
+  tree : Tree
+  power : ℕ
+  coeff : ℚ
+  deriving DecidableEq, Inhabited, Repr
+
+abbrev TimePolynomial := List Term
+
+def scale (s : ℚ) (p : TimePolynomial) : TimePolynomial :=
+  p.map (fun m ↦ {m with coeff := s*m.coeff})
+
 section Evaluation
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
+
+def Term.value (m : Term) (f : Tree → V) (t : ℝ) : V :=
+  ((m.coeff:ℝ)*t^m.power) • f m.tree
+
+def value (p : TimePolynomial) (f : Tree → V) (t : ℝ) : V :=
+  (p.map (fun m ↦ m.value f t)).sum
 
 theorem value_scale (s : ℚ) (p : TimePolynomial) (f : Tree → V) (t : ℝ) :
     value (scale s p) f t = (s:ℝ) • value p f t := by
@@ -1089,6 +1310,49 @@ section
 
 namespace EuclideanMidpointRigidity.Jet
 
+def canonical : Tree → Tree
+  | .direction => .direction
+  | t@(.k u v) => (product [] (canonical u) (canonical v)).getD t
+  | t@(.j p u v) => (product [canonical p] (canonical u) (canonical v)).getD t
+  | t@(.hess p q u v) => (product [canonical p,canonical q] (canonical u) (canonical v)).getD t
+  | t@(.third p q r u v) =>
+    (product [canonical p,canonical q,canonical r] (canonical u) (canonical v)).getD t
+  | t@(.fourth p q r s u v) =>
+    (product [canonical p,canonical q,canonical r,canonical s] (canonical u) (canonical v)).getD t
+
+def literal (rows : List (ℚ × Tree)) : TimePolynomial :=
+  rows.map fun (q,t) ↦ ⟨canonical t,0,q⟩
+
+def affineSixth : TimePolynomial :=
+  let h := Tree.direction
+  let k := Tree.k h h
+  let l := Tree.k h k
+  let m := Tree.k h l
+  let n := Tree.k k k
+  let L := Tree.k h
+  let U := Tree.j h k h
+  let V := Tree.j k h h
+  let T := Tree.j h h h
+  scale (1/180) (literal [
+    (-12,L (L (L T))), (16,L (L U)), (-26,L (L V)),
+    (2,L (.k k T)), (4,L (.j h l h)), (12,L (.j h k k)),
+    (-18,L (.j k k h)), (-6,L (.j l h h)),
+    (12,.k k (L T)), (-16,.k k U), (26,.k k V), (-12,.k l T),
+    (24,.j h m h), (-8,.j h n h), (-4,.j h l k),
+    (-32,.j k l h), (9,.j k k k), (12,.j l k h),
+    (-22,.j m h h), (14,.j n h h)])
+
+def higherSixth : TimePolynomial :=
+  let h := Tree.direction
+  let k := Tree.k h h
+  let U := Tree.j h h h
+  let V := Tree.hess h h h h
+  let W := Tree.third h h h h h
+  literal [
+    (1/90,.k h W), (-1/45,.j h h V), (7/180,.j V h h),
+    (-1/180,.hess h h h U), (1/60,.hess h U h h),
+    (-1/45,.third h h h h k), (1/40,.third h h k h h)]
+
 end EuclideanMidpointRigidity.Jet
 end
 
@@ -1098,6 +1362,18 @@ noncomputable section
 namespace EuclideanMidpointRigidity.Jet
 
 variable {d : ℕ}
+abbrev Derivatives (d : ℕ) := ∀ k, SpatialForm (Space d) (Cubic d) k
+
+def Tree.realize (D : Derivatives d) (z : (Space d)) : Tree → (Space d)
+  | .direction => z
+  | .k u v => K (listForm D []) (u.realize D z) (v.realize D z)
+  | .j p u v => K (listForm D [p.realize D z]) (u.realize D z) (v.realize D z)
+  | .hess p q u v => K (listForm D [p.realize D z,q.realize D z]) (u.realize D z) (v.realize D z)
+  | .third p q r u v => K (listForm D [p.realize D z,q.realize D z,r.realize D z])
+      (u.realize D z) (v.realize D z)
+  | .fourth p q r s u v => K (listForm D [p.realize D z,q.realize D z,r.realize D z,s.realize D z])
+      (u.realize D z) (v.realize D z)
+
 private theorem insertTree_perm (x : Tree) (xs : List Tree) :
     (insertTree x xs).Perm (x::xs) := by
   induction xs with
@@ -1149,6 +1425,9 @@ theorem product_exists (ps : List Tree) (u v : Tree) (hs : ps.length ≤ 4) :
   have hl := (sorted_perm ps).length_eq.trans_le hs
   unfold product
   split <;> exact branch_exists _ _ _ hl
+
+def fieldDerivatives (C : (Space d) → (Cubic d)) (p : (Space d)) : Derivatives d :=
+  fun k ↦ iteratedFDeriv ℝ k C p
 
 end EuclideanMidpointRigidity.Jet
 end
@@ -1522,6 +1801,16 @@ namespace EuclideanMidpointRigidity
 open Jet
 
 variable {d : ℕ}
+
+structure MidpointJetEquations (Ω : Set (Space d)) (C : Space d → Cubic d) : Prop where
+  quartic : QuarticOn Ω C
+  sixth : ∀ ⦃p⦄, p ∈ Ω → ∀ z : Space d,
+    let f := Tree.realize (fieldDerivatives C p) z
+    value affineSixth f 0 + value higherSixth f 0 = 0
+
+theorem MidpointJetEquations.mono {Ω V : Set (Space d)} {C : Space d → Cubic d}
+    (h : MidpointJetEquations Ω C) (hV : V ⊆ Ω) : MidpointJetEquations V C :=
+  ⟨fun _ hp ↦ h.quartic (hV hp),fun _ hp ↦ h.sixth (hV hp)⟩
 
 end EuclideanMidpointRigidity
 
@@ -2418,9 +2707,23 @@ namespace EuclideanMidpointRigidity
 
 variable {d : ℕ}
 
+structure LiftedSection (d : ℕ) where
+  domain : Set (Space d)
+  field : Space d → Cubic d
+  axis : Space d → Space d
+  isOpen : IsOpen domain
+  smooth : ContDiffOn ℝ ∞ field domain
+  smoothAxis : ContDiffOn ℝ ∞ axis domain
+  equations : MidpointJetEquations domain field
+  unit : ∀ p ∈ domain, ‖axis p‖=1
+  critical : ∀ p ∈ domain, K (field p) (axis p) (axis p)=sectionValue field axis p • axis p
+  positive : ∀ p ∈ domain, 0< sectionValue field axis p
+  lift : ∀ p ∈ domain, fderiv ℝ axis p (axis p)=liftStep (sectionValue field axis p) (fderiv ℝ field p) (axis p)
+
 namespace LiftedSection
 variable (S : LiftedSection d)
 
+def a := sectionValue S.field S.axis
 def u (p : (Space d)) := ‖negativeComponent S.field S.axis p‖
 def v (p : (Space d)) := ‖positiveComponent S.field S.axis p‖
 def x (p : (Space d)) := (S.u p)⁻¹ • negativeComponent S.field S.axis p
@@ -7666,6 +7969,8 @@ open scoped Topology ContDiff InnerProductSpace
 namespace EuclideanMidpointRigidity.LiftedSection
 variable {d : ℕ} (S : LiftedSection d)
 
+def Maximizes (p : (Space d)) : Prop := ∀ z : (Space d), ‖z‖=1 → ⟪K (S.field p) z z,z⟫_ℝ ≤ S.a p
+
 theorem gradient_zero {p : (Space d)} (hp : p ∈ S.domain) (hmax : ∀ᶠ q in 𝓝 p, S.Maximizes q) : gradient S.a p=0 := by
   by_contra hg
   have hn : ∀ᶠ q in 𝓝 p, q ∈ S.domain := S.isOpen.mem_nhds hp
@@ -10040,6 +10345,183 @@ theorem scalar_amplitude_of_midpoint_jets {d : ℕ} {Ω : Set (Space d)} {C : Sp
 end EuclideanMidpointRigidity
 end
 
-theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H1 :=
-  fun _ _ _ hΩ connected smooth jets ↦
+noncomputable section
+open Set
+open scoped ContDiff
+namespace MidpointCatalogJets
+
+theorem symmetricJet_map {E V W : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup W] [NormedSpace ℝ W]
+    (L : V →L[ℝ] W) {F : E → V} {p : E} (hF : ContDiffAt ℝ ∞ F p) (dirs : List E) :
+    symmetricJet (L ∘ F) p dirs = L (symmetricJet F p dirs) := by
+  classical
+  unfold symmetricJet
+  rw [map_smul, map_sum, L.iteratedFDeriv_comp_left hF (by
+    first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | simp)] <;> rfl
+
+end MidpointCatalogJets
+end
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity.Jet
+variable {d : ℕ}
+
+theorem sixth_value_as_tensor_table (D : Derivatives d) (h : Space d) :
+    value affineSixth (Tree.realize D h) 0 + value higherSixth (Tree.realize D h) 0 =
+      MidpointCatalogJets.sixthValue (fun ps u v ↦ K (listForm D ps) u v) h := by
+  rw [affineSixth, value_scale, value_literal, higherSixth, value_literal] <;> rfl
+
+theorem listForm_eq_symmetricJet (F : Space d → Cubic d) (p : Space d) (dirs : List (Space d)) :
+    listForm (fieldDerivatives F p) dirs = MidpointCatalogJets.symmetricJet F p dirs :=
+  symmetricPart_apply (iteratedFDeriv ℝ dirs.length F p) dirs.get
+
+set_option maxHeartbeats 1600000 in
+theorem native_catalog_node_eq
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    (fun (ds : List (Space d)) (u v : Space d) ↦ K (listForm (fieldDerivatives F p) ds) u v) =
+      (fun ds u v ↦ MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v) := by
+  funext ds u v
+  let J := MidpointCatalogJets.symmetricJet F p ds
+  have hm :
+      MidpointCatalogJets.symmetricJet (L ∘ F) p ds = L J :=
+    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
+      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+      (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _ L F p smooth ds
+  calc
+    K (listForm (fieldDerivatives F p) ds) u v = K J u v :=
+      congrArg (fun c : Cubic d ↦ K c u v) (listForm_eq_symmetricJet F p ds)
+    _ = L J u v := (evaluate J u v).symm
+    _ = MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v :=
+      congrArg (fun c : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ c u v) hm.symm
+
+set_option maxHeartbeats 1600000 in
+theorem sixth_value_as_catalog_tensor
+    (L : Cubic d →L[ℝ] OMA.S_arxiv_2609_07551.ConnectionTensor d)
+    (evaluate : ∀ c u v, L c u v = K c u v)
+    (F : Space d → Cubic d) (p h : Space d) (smooth : ContDiffAt ℝ ∞ F p) :
+    value affineSixth (Tree.realize (fieldDerivatives F p) h) 0 +
+      value higherSixth (Tree.realize (fieldDerivatives F p) h) 0 =
+        MidpointCatalogJets.sixthTensor (L ∘ F) p h :=
+  (sixth_value_as_tensor_table (fieldDerivatives F p) h).trans
+    (congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦
+      MidpointCatalogJets.sixthValue node h) (native_catalog_node_eq L evaluate F p smooth))
+
+end EuclideanMidpointRigidity.Jet
+end
+
+noncomputable section
+open Set
+open scoped ContDiff
+namespace EuclideanMidpointRigidity
+def JetScalarAmplitudeLaw : Prop :=
+  ∀ (n : ℕ) (U : Set (Space n)) (G : Space n → Cubic n),
+    IsOpen U → IsPreconnected U → ContDiffOn ℝ ∞ G U → MidpointJetEquations U G →
+    ∃ a : ℝ, ∀ p ∈ U, amplitude (G p) = a
+
+end EuclideanMidpointRigidity
+end
+
+noncomputable section
+open Set Filter Metric
+open scoped ContDiff Topology InnerProductSpace
+open OMA.S_arxiv_2609_07551 (Space ConnectionTensor CubicSymmetric)
+open EuclideanMidpointRigidity (Cubic K MidpointJetEquations amplitude directionProfile_apply
+  JetScalarAmplitudeLaw cubicNormedAddCommGroup cubicNormedSpace)
+namespace MidpointCatalogJets
+
+/-- The universal scalar amplitude law stated with the catalog's unbundled tensors. -/
+def RawScalarJetAmplitudeLaw : Prop :=
+  ∀ (d : ℕ) (Ω : Set (Space d)) (B : Space d → ConnectionTensor d),
+    IsOpen Ω → IsPreconnected Ω → ContDiffOn ℝ ∞ B Ω → (∀ p ∈ Ω, CubicSymmetric (B p)) →
+    (∀ p ∈ Ω, ∀ h : Space d, quarticTensor B p h = 0) →
+    (∀ p ∈ Ω, ∀ h : Space d, sixthTensor B p h = 0) →
+    ∃ a : ℝ, ∀ p ∈ Ω, sSup ((fun z : Space d ↦ inner ℝ (B p z z) z) '' closedBall 0 1) = a
+
+private def boundedReadout {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [NormedAddCommGroup G] [NormedSpace ℝ G] (read : F → G)
+    (add : ∀ x y, read (x+y) = read x + read y)
+    (smul : ∀ (r : ℝ) x, read (r • x) = r • read x)
+    (bound : ∀ x, ‖read x‖ ≤ ‖x‖) : F →L[ℝ] G :=
+  let L : F →ₗ[ℝ] G := { toFun := read, map_add' := add, map_smul' := smul }
+  L.mkContinuous 1 (fun x ↦ by
+    change ‖read x‖ ≤ (1 : ℝ) * ‖x‖
+    simpa only [one_mul] using bound x)
+
+private def tensorMap (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
+  @boundedReadout (Cubic d) (ConnectionTensor d) (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _
+    (fun c ↦ c.val) (fun _ _ ↦ rfl) (fun _ _ ↦ rfl) (fun _ ↦ le_rfl)
+
+private theorem linear_fderiv_value {E F V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup V] [NormedSpace ℝ V]
+    (L : F →L[ℝ] V) (G : E → F) (p v : E) (smooth : ContDiffAt ℝ ∞ G p) :
+    fderiv ℝ (L ∘ G) p v = L (fderiv ℝ G p v) :=
+  DFunLike.congr_fun (L.hasFDerivAt.comp p (smooth.differentiableAt (by simp)).hasFDerivAt).fderiv v
+
+private theorem symmetricJet_congr {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    [NormedAddCommGroup V] [NormedSpace ℝ V] {F G : E → V} {p : E}
+    (same : F =ᶠ[𝓝 p] G) (ds : List E) : symmetricJet F p ds = symmetricJet G p ds := by
+  unfold symmetricJet
+  rw [(same.iteratedFDeriv (𝕜 := ℝ) ds.length).eq_of_nhds]
+
+private theorem sixthTensor_congr {d : ℕ} {F G : Space d → ConnectionTensor d} {p : Space d}
+    (same : F =ᶠ[𝓝 p] G) (h : Space d) : sixthTensor F p h = sixthTensor G p h :=
+  congrArg (fun node : List (Space d) → Space d → Space d → Space d ↦ sixthValue node h)
+    (funext fun ds ↦ funext fun u ↦ funext fun v ↦
+      congrArg (fun c : ConnectionTensor d ↦ c u v) (symmetricJet_congr same ds))
+
+/-- Lift an arbitrary raw symmetric field locally, including its Fréchet derivatives.
+The scalar envelope law for bundled cubic-valued fields then applies to the catalog field. -/
+theorem raw_scalar_law_of_native (native : JetScalarAmplitudeLaw) : RawScalarJetAmplitudeLaw := by
+  intro d Ω B hΩ connected smooth sym fourth sixth
+  obtain ⟨F, smoothF, agree⟩ :=
+    MidpointCatalogBridge.smooth_lift (EuclideanMidpointRigidity.cubicSubspace d)
+      smooth (fun q hq ↦ MidpointCatalogBridge.symmetric_tensor (sym q hq))
+  let L := tensorMap d
+  have germ (p : Space d) (hp : p ∈ Ω) : L ∘ F =ᶠ[𝓝 p] B :=
+    (show ∀ᶠ x in 𝓝 p, x ∈ Ω from hΩ.mem_nhds hp).mono fun x hx ↦ agree x hx
+  have coeff (p : Space d) (hp : p ∈ Ω) (v : Space d) :
+      fderiv ℝ B p v = (fderiv ℝ F p v : Cubic d).val :=
+    (DFunLike.congr_fun ((germ p hp).fderiv_eq (𝕜 := ℝ)).symm v).trans
+      (@linear_fderiv_value (Space d) (Cubic d) (ConnectionTensor d) _ _
+        (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _ L F p v
+        (smoothF.contDiffAt (hΩ.mem_nhds hp)))
+  have nativeFourth : EuclideanMidpointRigidity.QuarticOn Ω F := by
+    intro p hp h
+    have eq := fourth p hp h
+    simp only [quarticTensor, coeff p hp] at eq
+    rw [← agree p hp] at eq
+    exact eq
+  have jets : MidpointJetEquations Ω F :=
+    ⟨nativeFourth, fun {p} hp h ↦
+      (EuclideanMidpointRigidity.Jet.sixth_value_as_catalog_tensor L
+        (fun _ _ _ ↦ rfl) F p h (smoothF.contDiffAt (hΩ.mem_nhds hp))).trans
+        ((sixthTensor_congr (germ p hp) h).trans (sixth p hp h))⟩
+  obtain ⟨a, height⟩ := native d Ω F hΩ connected smoothF jets
+  refine ⟨a, ?_⟩
+  intro p hp
+  have level : amplitude (F p) =
+      sSup ((fun z : Space d ↦ inner ℝ (B p z z) z) '' closedBall 0 1) := by
+    simp only [amplitude, directionProfile_apply, K, agree p hp]
+  exact level.symm.trans (height p hp)
+
+/-- The quartic and sixth-order catalog identities force constant scalar amplitude
+on every open preconnected domain. -/
+theorem raw_scalar_amplitude_of_midpoint_jets : RawScalarJetAmplitudeLaw :=
+  raw_scalar_law_of_native fun _ _ _ hΩ connected smooth jets ↦
     EuclideanMidpointRigidity.scalar_amplitude_of_midpoint_jets hΩ connected smooth jets
+
+end MidpointCatalogJets
+end
+
+noncomputable section
+
+theorem OMA.solution : OMA.R_arxiv_2609_07551_R1_H2_R1_H1_R1.H1 := by
+  intro d Ω B regular connected jets
+  exact MidpointCatalogJets.raw_scalar_amplitude_of_midpoint_jets d Ω B regular.1 connected
+    regular.2.1 regular.2.2 (fun p hp h ↦ (jets p hp h).1) (fun p hp h ↦ (jets p hp h).2)
+
+end
