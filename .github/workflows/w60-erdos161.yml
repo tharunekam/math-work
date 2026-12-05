@@ -8,8 +8,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: erdos161-w60
-  cancel-in-progress: true
+  group: erdos161-w60-${{ github.sha }}
+  cancel-in-progress: false
 jobs:
   compile:
     runs-on: ubuntu-24.04
@@ -28,6 +28,14 @@ jobs:
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 802b8a9d29a44bcc9e05ec49acf4a8005fa24a87
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /proofs/Erdos161.erdos_161.parts.ii.lean
       - name: Restore pinned Lean and build the catalog module
         working-directory: formal
         run: |
@@ -45,7 +53,14 @@ jobs:
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
+          prior=../canonical/proofs/Erdos161.erdos_161.parts.ii.lean
+          test "$(git hash-object "$prior")" = 8bf06b32b48724f393d5fd08409f2b779b353ebb
+          cp "$prior" PartTwo.lean
+          lake env lean -o .lake/build/lib/lean/PartTwo.olean PartTwo.lean
+          result=0
           for src in ../evidence/research/lefttosolve/Erdos161.erdos_161.parts.i/*.lean; do
             sha256sum "$src"
-            lake env lean -DwarningAsError=true "$src"
+            if ! lake env lean -DwarningAsError=true "$src" 2>&1 | tee compile.log; then result=1; continue; fi
+            python3 -c 'import re,sys; s=open("compile.log").read(); matches=re.findall(r"depends on axioms:\s*\[([^]]*)\]",s); sys.exit(0 if (matches or "does not depend on any axioms" in s) and all(set(x.strip() for x in group.split(",") if x.strip()) <= {"propext","Classical.choice","Quot.sound"} for group in matches) else 1)' || result=1
           done
+          exit "$result"
