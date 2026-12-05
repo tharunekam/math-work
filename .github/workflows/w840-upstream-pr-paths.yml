@@ -1,0 +1,51 @@
+name: Check all current PR heads and recent merges for ten Erdős 107 cases
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths:
+      - .github/workflows/w840-upstream-pr-paths.yml
+      - research/math-fleet/workers/w840/priority/all-pr-paths.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 115
+    steps:
+      - name: Read the worker census
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Read the W68 verified inventory implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          path: w68
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Recover pinned changed-file inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15947588488/zip > w245.zip
+          echo 'f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28  w245.zip' | sha256sum -c -
+      - name: Check published routes, complete versions and live deltas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -u research/math-fleet/workers/w840/priority/all-pr-paths.py
+      - name: Preserve all current changed-file lists and exact exclusions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w840-all-upstream-pr-heads-${{ github.run_id }}-${{ github.run_attempt }}
+          path: filing-coverage
+          if-no-files-found: warn
+          retention-days: 30
