@@ -834,7 +834,7 @@ noncomputable def principalOpenPoints (a : A) :
   have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
     apply AlgHom.ext
     intro x
-    exact IsLocalization.Away.lift_eq a _ x
+    exact IsLocalization.Away.lift_eq a (g := f.1.toRingHom) (isUnit_iff_ne_zero.mpr f.2) x
   exact
     { toFun := restrict
       invFun := extend
@@ -918,8 +918,8 @@ theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A]
   refine ⟨max c c', ?_⟩
   intro K _ _ _
   have hopen := Nat.card_congr (pointsCongr (K := K) e)
-  have hleft := point_count_open_add_closed (K := K) a
-  have hright := point_count_open_add_closed (K := K) b
+  have hleft := point_count_open_add_closed (k := k) (K := K) a
+  have hright := point_count_open_add_closed (k := k) (K := K) b
   have lc := (hc K).trans (Nat.mul_le_mul_right _ (le_max_left c c'))
   have rc := (hc' K).trans (Nat.mul_le_mul_right _ (le_max_right c c'))
   exact ⟨by omega, by omega⟩
