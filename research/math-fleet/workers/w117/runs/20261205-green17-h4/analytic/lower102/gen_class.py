@@ -42,7 +42,8 @@ theorem denied_of_entry (x y z code : Nat) (ok : certified x y z code = true)
     · let a := (code-39)%51
       let d := (code-39)/51+1
       change (decide (a+16*d < 51) && (row a d).all (fun j => !([x,y,z].contains j))) = true at ok
-      rcases Bool.and_eq_true.mp ok with ⟨lim,miss⟩
+      rw [Bool.and_eq_true] at ok
+      rcases ok with ⟨lim,miss⟩
       rw [decide_eq_true_eq] at lim
       obtain ⟨t,tt,r⟩ := m.hit a d (by dsimp [d];omega) (by omega)
       have mt := Nat.mul_le_mul_right d (show t ≤ 16 by omega)

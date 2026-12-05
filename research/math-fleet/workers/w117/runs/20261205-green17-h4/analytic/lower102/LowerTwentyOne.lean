@@ -1,5 +1,4 @@
-import LowerLocal
-import NoSparse
+import allLocal102
 import Bands
 
 /-! Eight red cells per 102-cell interval and twenty-one in the first 277 cells. -/
