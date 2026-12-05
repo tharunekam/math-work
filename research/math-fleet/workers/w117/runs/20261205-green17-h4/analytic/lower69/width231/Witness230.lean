@@ -1,4 +1,4 @@
-import Long69Rules
+import Long69Cover
 import BitSharp230T15
 import BitSharp230T16
 

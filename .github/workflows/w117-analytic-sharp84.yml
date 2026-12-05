@@ -1,0 +1,68 @@
+name: Verify the sharp eighty-four-cell six-red bound from six hundred eighteen rank cases
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/red-ranks/84-selection.json']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/red-ranks
+          research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower62/verified-ranks-62-and-24
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/verified-interval-kernels
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/canonical-139-archive
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/verified-sparse-endpoints
+      - name: Set up Lean 4.33.1
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tgz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tgz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check every rank branch, the original progression transfer, and a sharp 83-cell counterexample
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          cd work
+          curl -fLsS --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15930132825/zip -o "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          cat "$code"/lower138/verified-interval-kernels/part-* > "$RUNNER_TEMP/intervals.tar.xz"
+          printf '%s  %s\n' b2dbd99d4d1dcb94d9b4cf6152ce4b9740e26cd999bdd924d4a7e9628ff62c81 "$RUNNER_TEMP/intervals.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/intervals.tar.xz"
+          cat "$code"/lower138/canonical-139-archive/part-* > "$RUNNER_TEMP/boundaries.zip"
+          printf '%s  %s\n' 1fa8fd449d9b7b82aeb88b348f912b2cdcef461af4323125f0bbf1f516440582 "$RUNNER_TEMP/boundaries.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/boundaries.zip" PrefixSemantics.olean TypedClauses.olean Formula204.olean Window204.olean
+          cat "$code"/lower69/verified-sparse-endpoints/part-* > "$RUNNER_TEMP/sharp.tar.xz"
+          printf '%s  %s\n' 87a14e158589c04637196e296e134168fc3d86a9f884c7a9db9ced53110ea367 "$RUNNER_TEMP/sharp.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/sharp.tar.xz" BitSharp69.olean
+          cat "$code"/lower62/verified-ranks-62-and-24/part-* > "$RUNNER_TEMP/ranksbase.tar.xz"
+          printf '%s  %s\n' a64056ca33f0963bf35ef6d102392db619f9ffd2a5740d346cdc0aeed4eb2ec4 "$RUNNER_TEMP/ranksbase.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/ranksbase.tar.xz"
+          cp "$code"/red-ranks/{RankRows,True84,Sharp83}.lean .
+          python3 -I "$code/red-ranks/rank_certificate.py" 84 5 .
+          export LEAN_PATH="$PWD"
+          python3 -I "$code/red-ranks/check-rank.py" "$PWD" "$root/results" 84
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-sharp84
+          path: results
