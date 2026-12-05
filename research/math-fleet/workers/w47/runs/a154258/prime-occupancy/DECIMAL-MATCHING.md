@@ -51,6 +51,23 @@ indices gives $F_s\equiv z\bmod 2^k5^j$. Every such target occurs on
 an entire arithmetic progression of indices. If $M$ is odd, fix one
 lift of the input residue to modulo $2M$ and work there.
 
+### Exact frequencies of the odd suffixes
+
+For $a\ge3$, $b\ge1$ and every odd $r\bmod 2^a5^b$, the number of occurrences of $F_n\equiv r$ in one period of length $T=3\cdot2^{a-1}5^b$ is
+\[
+ \begin{cases}
+  3,& r\equiv1\pmod4,\\
+  1,& r\equiv3\pmod4.
+ \end{cases}
+\]
+In particular a prescribed odd target of the second type can be absent from $T-1$ consecutive indices. For $10^j$ with $j\ge3$ one has $T=3\cdot10^j/2$. This shows the scale of the complete-index-block argument for decimal moduli up to a constant times $\log X$.
+
+In the six entries modulo 4, the odd residues 1 and 3 occur three times and once respectively. Moving an odd binary entry by the binary period toggles its next bit, so each lifting step gives each of its two child residues the same count that its parent had in the preceding period. On the quinary side, the distinguished map
+\[
+ n\longmapsto(n\bmod4,F_n\bmod5^b)
+\]
+from $0\le n<4\cdot5^b$ onto the product of the two residue sets is surjective by the preceding lifting proof and periodicity. Both sets have the same cardinality, so each pair occurs exactly once. For each binary index class modulo $3\cdot2^{a-1}$, exactly one quinary index modulo $4\cdot5^b$ is compatible with that class modulo 4 and has the required value. The periods have gcd 4, so the index CRT gives one solution per compatible pair in a full period $T$. This proves the formula. In the small cases $a=2$ or $a=1$, $b\ge1$, the binary and quinary periods have gcd 2 or 1 respectively. For $a=2$ this yields counts six or two in the period $12\cdot5^b$; for $a=1$ every odd target occurs eight times in that same period.
+
 ## Counting the witnesses
 
 Choose exponents $0<v_1<v_2<\min(0.525,\eta/2)$ and
