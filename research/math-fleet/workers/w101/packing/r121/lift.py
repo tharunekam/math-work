@@ -28,14 +28,16 @@ def axis_segments(side, geometry, axis, split_cross):
     return [order[root(i)] for i in range(len(e))],len(classes)
 
 def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_labels=True):
+    original_width=max(x+w for _,x,y,w,h in geometry)
+    original_height=max(y+h for _,x,y,w,h in geometry)
     if split_axis is None:
-        xs=sorted({0,side} | {u for _,x,y,w,h in geometry for u in (x,x+w)})
-        ys=sorted({0,side} | {v for _,x,y,w,h in geometry for v in (y,y+h)})
+        xs=sorted({0,original_width} | {u for _,x,y,w,h in geometry for u in (x,x+w)})
+        ys=sorted({0,original_height} | {v for _,x,y,w,h in geometry for v in (y,y+h)})
         ribs=[(xs.index(x),xs.index(x+w),ys.index(y),ys.index(y+h)) for _,x,y,w,h in geometry]
         x_length,y_length=len(xs),len(ys)
     else:
-        x_edges,x_length=axis_segments(side,geometry,0,split_axis==0)
-        y_edges,y_length=axis_segments(side,geometry,1,split_axis==1)
+        x_edges,x_length=axis_segments(original_width,geometry,0,split_axis==0)
+        y_edges,y_length=axis_segments(original_height,geometry,1,split_axis==1)
         ribs=[(x_edges[2*i],x_edges[2*i+1],y_edges[2*i],y_edges[2*i+1]) for i in range(len(geometry))]
     nx=x_length-2
     dim=nx+y_length-2
