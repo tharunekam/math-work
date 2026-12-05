@@ -1,4 +1,13 @@
-# Coloring mixed families by labeling heavy supports as intervals
+# The interval-coloring route is already in the upstream reduction
+
+Upstream commit `0b319a3eeccd7cad1847713dd73934b8cfca56a4` contains
+this construction in `reductions/Erdos19.erdos_19.R1.lean`.
+`EFLInterval.reflect_support` and `EFLInterval.endpoint_sums_ne` give the
+modular step. `EFLInterval.color_shared` and `EFLInterval.color_family`
+already color simultaneously intervalizable heavy supports alongside all
+legal pairs. `EFLInterval.relabel_two_sets` and `relabel_at_most_two`
+also construct the ordering for up to two heavy supports. The surviving
+`OMA.R_Erdos19_erdos_19_R1.H1` explicitly excludes intervalization.
 
 Let K be a linear family on n points with all supports of size at least two.
 Suppose its supports of size at least three are intervals in a single linear
@@ -23,7 +32,5 @@ the consecutive-ones property above. In an EFL configuration it applies to
 shared supports; the standard private-vertex extension then colors the graph.
 For n=0 or n=1 a support family with all sizes at least two is empty.
 
-The proof uses only a common ordering of the heavy supports. Extending it
-to arbitrary intersecting heavy supports needs a different labeling argument.
-This note records a proof on paper; its Lean implementation and its relation
-to the existing reduction tree are tracked separately.
+The disjoint-block ordering is an application of the upstream theorem. Further
+work on the mixed-rank residual must handle families without any such ordering.
