@@ -38,6 +38,24 @@ theorem strict_threshold : 4*100000000 < 71*layerSum 67 := by
   rw [layer_sum_exact]
   decide
 
+/-- Rational upper bounds for the three real cube-root comparisons, after
+clearing positive denominators and cubing. -/
+theorem three_root_bounds :
+    11^2*1000000^3 ≤ 649804^3*21^2 ∧
+    27^2*1000000^3 ≤ 691052^3*47^2 ∧
+    7^2*1000000^3 ≤ 739839^3*11^2 := by decide
+
+/-- The lower sum times 200,000,000, after the exact three cancellations of
+the threshold denominators against the numerator of the tangent weights. -/
+theorem three_weighted_hinges :
+    4*(43*1000000-3*21*649804)+3*(101*1000000-3*47*691052)+
+      25*(25*1000000-3*11*739839) = 33567221 := by decide
+
+theorem final_rational_bound : 400000000*1000 < 2768*144522407 := by decide
+
 end Erdos41.HarmonicMomentCertificate
 #print axioms Erdos41.HarmonicMomentCertificate.layer_sum_exact
 #print axioms Erdos41.HarmonicMomentCertificate.strict_threshold
+#print axioms Erdos41.HarmonicMomentCertificate.three_root_bounds
+#print axioms Erdos41.HarmonicMomentCertificate.three_weighted_hinges
+#print axioms Erdos41.HarmonicMomentCertificate.final_rational_bound
