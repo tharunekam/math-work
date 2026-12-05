@@ -1,0 +1,31 @@
+{
+  "calculation": "Finite prefix experiment for the necessary 17/30 test",
+  "command": "python3 exact-smaller-prefix.py 5 13",
+  "exit_status": 0,
+  "integer_arithmetic": true,
+  "h": "2^-k",
+  "cutoff": "largest integer Y with Y^30 <= 2^(17*k)",
+  "centres": [
+    "3/4",
+    "5/8",
+    "1/2"
+  ],
+  "interval_convention": [
+    "[x-h,x)",
+    "[x,x+h)"
+  ],
+  "checks": [
+    "Each row uses exact rational event probabilities. The denominator for all selected-prime configurations combined is the primorial.",
+    "Built-in direct recomputation for up to 12 primes.",
+    "Independent integer-defect enumeration reproduced all 36 displayed one-sided counts for k=5 through 10, including all 32768 squarefree patterns for k=10."
+  ],
+  "largest_case": {
+    "k": 13,
+    "primes": 38,
+    "configurations": "274877906944",
+    "counting_method": "Split prime sets in half, sort right-side rational products, and sum exact cumulative weights over the translated interval for each left product."
+  },
+  "source_sha256": "0699cbf44d010b2fad8e3778450ccb1b585a6389565a5389eb7aeebe057e88f8",
+  "output_sha256": "81906489f3f6af499a19ec3f2c90fb424851faeeddef2963640541a96e1062c2",
+  "interpretation": "At x=3/4 the counts change relative size across these scales. Their limiting behavior and the root derivative remain undetermined. This is an exact finite numerical calculation, not a Lean verdict."
+}
