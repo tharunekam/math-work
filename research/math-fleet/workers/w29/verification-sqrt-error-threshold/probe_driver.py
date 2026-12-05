@@ -59,7 +59,16 @@ def request_at(packet):
     require(COMMON["SHA256"].fullmatch(request["source_sha256"]) is not None, "missing actual research source digest")
     source = relative(packet, request["source_input"])
     require(identity(source)["sha256"] == request["source_sha256"], "research source digest differs")
-    require(source.stat().st_size <= 524288, "research source exceeds 512 KiB")
+    # A complete positive-characteristic research proof is already larger than
+    # 512 KiB. Measure its real compilability as a single file independently of
+    # official admission. Restrict the exception to the named research endpoint.
+    cap = 524288
+    if request.get("research_large_source_measurement") is True:
+        require(request.get("requested_helper_axiom_reports") == [
+            "ProfiniteDomain.PrimeEndgame.prime_characteristic_domain_transfer"
+        ] and request.get("research_modules") is None, "unexpected large-source research measurement")
+        cap = 768 * 1024
+    require(source.stat().st_size <= cap, "research source exceeds its measurement budget")
     module = request["import_module"]
     require(re.fullmatch(r"(?:Mathlib(?:\.[A-Za-z0-9_]+)*|OMAReductions\.[A-Za-z0-9_]+|OMAStatements\.[A-Za-z0-9_]+|FormalConjectures\.[A-Za-z0-9_.]+)", module), "invalid import module")
     require(source.read_text(encoding="utf-8").lstrip().startswith("import " + module + "\n"), "first source line must import the requested module")
