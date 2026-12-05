@@ -1,0 +1,7 @@
+# Native certificate for the eight signed endpoint choices
+
+The official Lean 4.33.1 kernel verified the complete 2126-line model. CubeData stores every line from the sibling ambient-lines.txt, in that file's numeric order. Each row (u,v,w) is encoded as u+256v+65536w. Sixteen 24-bit rows form a single chunk. Every point queried in the closure definition is checked to lie in 0..132. The final chunk may have fewer than sixteen rows and the line lookup checks the exact length.
+
+The theorem eightEndpointHulls quantifies over all three Boolean endpoint choices and every arbitrary predicate closed under the model's lines. Whenever that predicate contains the three selected points, it contains all thirteen points of the corresponding external plane. cubePlaneSize and eightPlanesDistinct certify the lengths, absence of repeated points and distinction of the eight systems. noThirteenPointPlaneThroughTheThreeRootLines gives fourteen distinct members of any closed predicate containing the root and one fixed endpoint on each of the distinguished directions. The closure implications use propext alone. The finite cardinality and distinction results use no axioms. The exhaustive geometric verifier in the parent directory separately confirms the closedness of these point sets and the full model's incidence properties.
+
+Run bash verify.sh with the pinned Lean executable on PATH or set LEAN to its absolute path. The receipt binds each source and checked object to its SHA-256.
