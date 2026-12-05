@@ -1,0 +1,7 @@
+# Binary outgoing-arc refutations
+
+The three JSON files contain one complete preorder tree for each ordinary family, in the unchanged order of the three input rosters used by `../check.mjs`. Each tree concerns a fixed directed-arc target. The targets are 51 arcs on twelve vertices with 134 ordinary edges, 59 arcs on thirteen vertices with 173 ordinary edges, and 57 arcs on thirteen vertices with 174 ordinary edges.
+
+Initially a vertex can send an arc to any other vertex. Token 0 is a leaf. For every row, compute the independence number of the ordinary link graph on its currently permitted targets. Their sum must be smaller than the target arc count. A positive token is 1+i*n+j with 0≤i<j<n. The left subtree removes i→j and the right subtree removes j→i. Every admissible orientation survives at least one branch because opposite directions on a pair are incompatible. A verifier must consume the entire tape.
+
+The independent verifier `node ../certificates.mjs` recomputes each independence number using a maximum-degree pivot in its induced graph. The generator makes different choices using a least-index pivot and returns an explicit optimal independent set. Run `node ../certificates.mjs --generate` to reproduce the tapes. Across the three rosters the replay consumed 139,466 tokens, including 79,031 leaves for 18,596 families. The seven-token pilot is the first row in the thirteen-vertex 173-edge roster.

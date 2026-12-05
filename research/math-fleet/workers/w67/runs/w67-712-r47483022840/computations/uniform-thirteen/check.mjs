@@ -1,5 +1,5 @@
 // Exact arc feasibility by incompatible pairs of independently optimal rows.
-function testFamilies(words,n,score) {
+export function testFamilies(words,n,score,certificateSink) {
   const lim=1<<n, full=lim-1, first=s=>31-Math.clz32(s&-s);
   const pop=new Uint8Array(lim);for(let i=1;i<lim;i++)pop[i]=pop[i>>1]+(i&1);
   let nodes=0, maxnodes=0, idx=-1, hit=[], counts={};
@@ -27,11 +27,12 @@ function testFamilies(words,n,score) {
     }
     const available=Array.from({length:n},(_,i)=>full^(1<<i));
     const goal=score-2*edges;let visits=0;
+    const tape=certificateSink?[]:null;
     function branch(){
       visits++;let total=0;
       const opt=available.map((s,i)=>optimal(i,s));
       for(const h of opt)total+=h>>n;
-      if(total<goal)return false;
+      if(total<goal){if(tape)tape.push(0);return false;}
       let ai=-1,aj=-1,priority=-1;
       for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){
         if(!(opt[i]>>j&1)||!(opt[j]>>i&1))continue;
@@ -40,20 +41,21 @@ function testFamilies(words,n,score) {
         if(rank>priority){priority=rank;ai=i;aj=j;}
       }
       if(ai<0){hit.push({index,edges,arcs:total,rows:opt.map(x=>x&full)});return true;}
+      if(tape)tape.push(1+ai*n+aj);
       available[ai]^=1<<aj;if(branch())return true;available[ai]^=1<<aj;
       available[aj]^=1<<ai;if(branch())return true;available[aj]^=1<<ai;
       return false;
     }
-    branch();nodes+=visits;if(visits>maxnodes){maxnodes=visits;idx=index;}
+    const feasible=branch();if(certificateSink){if(feasible)throw Error('feasible orientation has no refutation');certificateSink(index,tape);}
+    nodes+=visits;if(visits>maxnodes){maxnodes=visits;idx=index;}
   }
   return {n,score,counts,nodes,maxnodes,heaviest:idx,hits:hit};
 }
-
 import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
-import {dirname,join} from 'node:path';
+import {dirname,join,resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 const here=dirname(fileURLToPath(import.meta.url));
 const sha=x=>createHash('sha256').update(x).digest('hex');
@@ -68,13 +70,7 @@ for(let p=0;p<raw13.length;p+=36){
   size173.push(word);
 }
 const size174=readFileSync(join(here,'ordinary174.txt'),'utf8').trim().split(/\s+/);
-const cases=[[order12.s12e134,12,319,134,4881],[size173,13,405,173,13577],[size174,13,405,174,138]];
-const batches=cases.map(([words,n,threshold,e,count])=>{
-  if(words.length!==count)throw Error('incomplete roster');
-  const out=testFamilies(words,n,threshold);
-  if(out.counts[e]!==count||out.hits.length)throw Error(JSON.stringify(out));
-  return {...out,input_sha256:sha(words.join('\n')+'\n')};
-});
+export const cases=[[order12.s12e134,12,319,134,4881],[size173,13,405,173,13577],[size174,13,405,174,138]];
 function witness(){
   const blocks=[0,0,0,0,1,1,1,1,2,2,2,2,2];let ordered=0;
   const arc=(i,j)=>(blocks[i]+1)%3===blocks[j];
@@ -87,4 +83,12 @@ function witness(){
   if(ordered!==1212)throw Error('numerator');
   return {blocks:[4,4,5],ordered,quadruples:13**4};
 }
+if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url)) {
+const batches=cases.map(([words,n,threshold,e,count])=>{
+  if(words.length!==count)throw Error('incomplete roster');
+  const out=testFamilies(words,n,threshold);
+  if(out.counts[e]!==count||out.hits.length)throw Error(JSON.stringify(out));
+  return {...out,input_sha256:sha(words.join('\n')+'\n')};
+});
 console.log(JSON.stringify({source_sha256:sha(source),node:process.version,roster12_sha256:sha(packet12),batches,witness:witness(),maximum:'1212/2197'}));
+}
