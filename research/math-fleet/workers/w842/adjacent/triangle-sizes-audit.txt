@@ -1,0 +1,21 @@
+TriangleStrip.triangle_sizes {c m g p N d b L e : Nat} (hp : 3 ≤ p) (large : 4 * p ^ 2 * (N + 1) ≤ g)
+  (threshold : 145 ≤ g) (hd : d < p * N) (gap : g = c - m) (ct : c = p * b + d + 1) (bt : b = 3 * L + e) (he : e ≤ 5)
+  (strip : 2 * c ≤ 5 * m) : d ≤ L ∧ b + d + 1 < m ∧ p * (L + e) + d + 1 < m
+'TriangleStrip.triangle_sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+TriangleStrip.sharp_counterexample :
+  have p := 3;
+  have N := 3;
+  have d := 8;
+  have e := 5;
+  have L := 24;
+  have b := 77;
+  have c := 240;
+  have m := 96;
+  have g := 144;
+  3 ≤ p ∧
+    4 * p ^ 2 * (N + 1) ≤ g ∧
+      d < p * N ∧
+        g = c - m ∧ c = p * b + d + 1 ∧ b = 3 * L + e ∧ e ≤ 5 ∧ 2 * m < c ∧ 2 * c ≤ 5 * m ∧ ¬p * (L + e) + d + 1 < m
+'TriangleStrip.sharp_counterexample' does not depend on any axioms
+TriangleStrip.large_prime_cut {p N g : Nat} (hp : 29 ≤ p) (large : 4 * p ^ 2 * (N + 1) ≤ g) : 145 ≤ g
+'TriangleStrip.large_prime_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
