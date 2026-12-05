@@ -1,0 +1,82 @@
+name: W40 finite H1 independent directed waves
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-directed-boundary.yml
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  certificate:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, seed, final, prepare]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/schedules/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/sliced8779/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/sliced8779/RowAudit.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/
+      - name: Check certificate
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          installer="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          package="$PACKET/resume-g2/world-board"
+          driver="$package/schedules/independent/wave.py"
+          if [[ "$PART" =~ ^[0-9]+$ ]]; then
+            python3 "$driver" "$package" stage wave --wave "$PART" --emit-objects
+          else
+            python3 "$driver" "$package" stage "$PART" --emit-objects
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-directed-boundary-${{ matrix.part }}
+          path: stage/report/
+          retention-days: 30
+  geometric:
+    needs: certificate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w40-directed-boundary-*
+          path: components
+      - name: Link all wave equalities to the finite geometric H1 statement
+        run: |
+          set -euo pipefail
+          installer="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          package="$PACKET/resume-g2/world-board"
+          python3 "$package/schedules/independent/wave.py" "$package" stage root --restore components --emit-objects
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-directed-geometric-root-${{ github.sha }}
+          path: stage/report/
+          retention-days: 30

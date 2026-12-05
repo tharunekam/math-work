@@ -44,7 +44,9 @@ for n,(x,y) in enumerate(zip(actual,pinned,strict=True)):
 for name,folder in [("DirectedBlocks",here.parent),("DirectedChunks",here.parent)]:copy(name,folder)
 for name in ["Common","DirectedBlocks","DirectedChunks"]:check(name,own=a.mode=="prepare")
 for n in wanted:check("WaveBoundary"+str(n))
-if a.mode=="seed":
+if a.mode=="prepare":
+    copy("RowAudit",base/"sliced8779");check("RowAudit")
+elif a.mode=="seed":
     copy("SeedChunks",base/"trie");check("SeedChunks")
     with zipfile.ZipFile(base/"trie/global-seed-checkpoints.zip") as z:
         for i in range(15):
@@ -89,7 +91,7 @@ elif a.mode=="root":
     raw=raw[:raw.index("theorem W40FullCover.exactTarget")];raw=raw.replace("W40FullPairs.Passed","W40BoundPairs.Passed").replace("W40FullPairs.pair_target","W40BoundPairs.pair_target").replace("namespace W40FullCover","namespace W40BoundCover").replace("end W40FullCover","end W40BoundCover")
     raw=raw.replace("(passes : Passed)","(passes : W40BoundPairs.Passed)").replace("exact pair_target ","exact W40BoundPairs.pair_target ").replace("apply pair_target ","apply W40BoundPairs.pair_target ")
     imports="import BoundaryInitial\nimport BoundaryFinal\nimport RowAudit\n"+"".join(f"import WaveTransfer{i}\n" for i in range(22))
-    body=(here/"RootBody.lean.txt").read_text();(w/"WaveRoot.lean").write_text(imports+body+"\n"+raw+'\n#print axioms W40BoundCover.cover\n')
+    body=(here/"RootBody.lean.txt").read_text();(w/"WaveRoot.lean").write_text(imports+body+"\n"+raw+'\ntheorem W40BoundCover.solved : ∀ h : W40Coloring.Coloring, W40Reflection.Target h := W40BoundCover.cover W40BoundPairs.solved\n#print axioms W40BoundCover.solved\n')
     check("WaveRoot")
 if not a.generate_only:
     (report/"receipts.json").write_text(json.dumps({name:json.loads((w/(name+".json")).read_bytes()) for name in receipts},separators=(',',':'))+'\n')

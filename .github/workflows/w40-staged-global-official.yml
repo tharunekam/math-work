@@ -36,7 +36,7 @@ jobs:
           python3 - <<'PY'
           import json, os, re
           from pathlib import Path
-          root = Path('evidence') / os.environ['PACKET'] / 'resume-g2/world-board/sliced8779'
+          root = Path('evidence') / os.environ['PACKET'] / 'resume-g2/world-board/staged-global'
           request = json.loads((root / 'official-request.json').read_bytes())
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               for key in ('upstream_base', 'formal_conjectures', 'cache_commit'):

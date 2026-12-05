@@ -1,0 +1,23 @@
+{
+  "run": 47466185440,
+  "job": 145503458771,
+  "checkpoint": [
+    {
+      "step": "Read the pinned revisions from the candidate request",
+      "conclusion": "failure"
+    },
+    {
+      "step": "Run upstream batch_check.sh with an external cgroup observer",
+      "conclusion": "skipped"
+    },
+    {
+      "step": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "conclusion": "failure"
+    }
+  ],
+  "workflow_commit": "8cd22d0ef83e89fb6fcaa3298cebdd36ba983abe",
+  "classification": "WORKFLOW_FAILED_BEFORE_THE_CHECKER",
+  "diagnosis": "The sparse checkout includes staged-global/official-request.json, but the revision-reader step still opens sliced8779/official-request.json. The genuine Lean command was skipped.",
+  "proof_verdict": null,
+  "artifacts": 0
+}
