@@ -2,7 +2,7 @@ import Mathlib
 
 /-! Exact inclusion counts for a uniformly chosen fixed-size set of directions.
 All identities use natural numbers, also when the sample size is zero or the
-family of samples is empty. The labels in a support family may repeat a support. -/
+family of samples is empty. The labels may repeat a support. -/
 
 open scoped BigOperators
 
@@ -15,9 +15,8 @@ def selected (labels : Finset L) (support : L → Finset I) (weight : L → ℕ)
     (s : Finset I) : ℕ :=
   ∑ e ∈ labels, if support e ⊆ s then weight e else 0
 
-/-- Count the incidences between fixed-size samples and a weighted uniform family
-of supports. The factors are the numbers of possible choices of the support
-and the sample, respectively. -/
+/-- Count incidences between fixed-size samples and a weighted uniform family
+of supports. The factors count the possible supports and the possible samples. -/
 theorem weighted_incidence (d : Finset I) (labels : Finset L) (support : L → Finset I)
     (weight : L → ℕ) (m k : ℕ)
     (h : ∀ e ∈ labels, support e ⊆ d ∧ (support e).card = m) :
@@ -106,6 +105,7 @@ theorem averaged_budget (d : Finset I) (labels : Finset L) (u v : L → I)
   let vertexSum (s : Finset I) := ∑ i ∈ d, if i ∈ s then vertex i else 0
   let pairSum (s : Finset I) :=
     ∑ e ∈ labels, if u e ∈ s ∧ v e ∈ s then pair e else 0
+  have hf : family.card = d.card.choose k := Finset.card_powersetCard k d
   have hv : d.card * (∑ s ∈ family, vertexSum s) =
       d.card.choose k * k * ∑ i ∈ d, vertex i :=
     vertex_incidence d vertex k
@@ -116,9 +116,8 @@ theorem averaged_budget (d : Finset I) (labels : Finset L) (u v : L → I)
       d.card.choose k * cost + ∑ s ∈ family, pairSum s := by
     calc
       _ ≤ ∑ s ∈ family, (cost + pairSum s) := Finset.sum_le_sum localBudget
-      _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul,
-        Finset.card_powersetCard]
-  apply Nat.le_of_mul_le_mul_left (c := d.card.choose k) _ (Nat.choose_pos hk)
+      _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_const, nsmul_eq_mul, hf]
+  refine Nat.le_of_mul_le_mul_left (c := d.card.choose k) ?_ (Nat.choose_pos hk)
   calc
     _ = (d.card - 1) * (d.card * ∑ s ∈ family, vertexSum s) := by rw [hv]; ring
     _ ≤ (d.card - 1) * (d.card *
