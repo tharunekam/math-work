@@ -1,0 +1,92 @@
+name: W58 cofinal gap check
+
+on:
+  push:
+    branches: [research/math-fleet/w58]
+    paths:
+      - .github/workflows/w58-cofinal-gap.yml
+      - research/math-fleet/workers/w58/helpers/CofinalGap.lean
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w58
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          jq -e '.packages[] | select(.name == "mathlib" and .rev == "0df444a360eaa60ab8c11dca51a86af692955474")' lake-manifest.json
+          installer="$RUNNER_TEMP/elan-init.sh"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/tharunekam/math-work/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/verification/inputs/runtime/elan-init.sh \
+            --output "$installer"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+
+      - name: Compile standalone helpers
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          mkdir -p "$results"
+          git -C ../evidence rev-parse HEAD | tee "$results/worker-commit.txt"
+          git rev-parse HEAD | tee "$results/formal-conjectures-commit.txt"
+          lean --version | tee "$results/lean-version.txt"
+          sources=(../evidence/research/math-fleet/workers/w58/helpers/CofinalGap.lean)
+          failed=0
+          for source in "${sources[@]}"; do
+            name=$(basename "$source" .lean)
+            sha256sum "$source" >> "$results/source-sha256.txt"
+            args=(lake env lean -DwarningAsError=true "$source")
+            case "$name" in
+              Q3Certificate|Q3SamplingBridge|Q3GramBound|Q3MaskLayout|Q3EncodingTable|Q3MaskGeometry|Q3MaskEncode)
+                cp "$source" "$name.lean"
+                mkdir -p .lake/build/lib/lean
+                args=(lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean")
+                ;;
+            esac
+            printf '%q ' "${args[@]}" > "$results/$name.command.txt"
+            printf '\n' >> "$results/$name.command.txt"
+            rc=0
+            "${args[@]}" > "$results/$name.stdout.log" 2> "$results/$name.stderr.log" || rc=$?
+            printf '%s\n' "$rc" > "$results/$name.exit-status.txt"
+            cat "$results/$name.stdout.log"
+            cat "$results/$name.stderr.log" >&2
+            if (( rc != 0 )); then failed=1; fi
+          done
+          exit "$failed"
+
+      - name: Save helper receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w58-cofinal-gap-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
