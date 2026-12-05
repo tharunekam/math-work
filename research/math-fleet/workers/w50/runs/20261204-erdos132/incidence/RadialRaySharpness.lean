@@ -7,7 +7,7 @@ open Erdos132.GenericRotationSpectrum (signature signatures cross exceptional ex
 open scoped Classical ComplexConjugate
 
 /-- Place one site of the complex plane at each real coordinate of a palette. -/
-noncomputable def ray (P : Finset ℝ) : Finset ℂ := P.image (fun r => (r:ℂ))
+noncomputable def ray (P : Finset ℝ) : Finset ℂ := P.image (fun r : ℝ => (r:ℂ))
 
 theorem levels_ray (P : Finset ℝ) (positive : ∀ r∈P,0≤r) : levels (ray P)=P := by
   ext r

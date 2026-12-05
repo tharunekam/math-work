@@ -17,8 +17,12 @@ theorem cross_square_weight {n p : ℕ} {r s : ℝ}
     _ = (rowFiber n p i.val).card := by
       apply congrArg Finset.card
       ext k
-      simp only [rowFiber,foldIndex,mem_filter,mem_univ,true_and]
-      exact square_eq_representative_iff hn hp hr hs k.isLt i
+      have eq := square_eq_representative_iff hn hp hr hs k.isLt i
+      constructor
+      · intro hk
+        exact mem_filter.mpr ⟨mem_univ _,eq.mp (mem_filter.mp hk).2⟩
+      · intro hk
+        exact mem_filter.mpr ⟨mem_univ _,eq.mpr (mem_filter.mp hk).2⟩
     _ = _ := cross_row_card hn hp i
 
 /-- Number of nonidentity sectors producing a specified internal chord.
@@ -33,8 +37,14 @@ theorem internal_square_weight {n : ℕ} {r : ℝ}
     _ = (internalRowFiber n (i.val+1)).card := by
       apply congrArg Finset.card
       ext k
-      simp only [internalRowFiber,foldIndex,mem_filter,mem_univ,true_and]
-      exact and_congr_right (fun _ => square_eq_representative_iff hn (by decide) hr hr k.isLt j)
+      have eq := square_eq_representative_iff hn (by decide : 0 ≤ 1) hr hr k.isLt j
+      constructor
+      · intro hk
+        obtain ⟨nz,same⟩ := (mem_filter.mp hk).2
+        exact mem_filter.mpr ⟨mem_univ _,nz,eq.mp same⟩
+      · intro hk
+        obtain ⟨nz,same⟩ := (mem_filter.mp hk).2
+        exact mem_filter.mpr ⟨mem_univ _,nz,eq.mpr same⟩
     _ = _ := internal_row_card hn i
 
 end Erdos132.RegularChordOrder
