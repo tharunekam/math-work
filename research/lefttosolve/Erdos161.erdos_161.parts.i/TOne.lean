@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«161»
 
+/-! The two vertex colour classes bound the singleton threshold within a factor of two. -/
+
 namespace Erdos161One
 
 open Filter Asymptotics Finset

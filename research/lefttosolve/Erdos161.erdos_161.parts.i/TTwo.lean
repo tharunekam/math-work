@@ -1,4 +1,6 @@
 import PartTwo
+
+/-! The graph Ramsey recurrence and the random colouring upper bound give one density class in uniformity two. -/
 /- Append to the definitions in proofs/Erdos161.erdos_161.parts.ii.lean,
    Git blob 8bf06b32b48724f393d5fd08409f2b779b353ebb, on canonical main.
    The graph recurrence is the elementary Erdős–Szekeres argument. -/

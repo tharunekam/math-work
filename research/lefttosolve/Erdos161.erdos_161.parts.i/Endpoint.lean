@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«161»
 
+/-! The zero-density threshold is the inverse crossing of the finite diagonal Ramsey property. -/
+
 namespace Erdos161Endpoint
 
 /-- At zero density the only constraint on a set of size exactly `k` is that

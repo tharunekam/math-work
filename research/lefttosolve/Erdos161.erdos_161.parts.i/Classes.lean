@@ -1,5 +1,7 @@
 import PartTwo
 
+/-! Mubayi’s positive-density theorem reduces mixed pairs to comparison at one fixed positive density. -/
+
 namespace Erdos161Classes
 
 open Filter Asymptotics
