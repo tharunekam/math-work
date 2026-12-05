@@ -12,4 +12,6 @@ At any order up to 20, a vertex in no triangle is impossible by the [radius-two 
 
 The triangle-case counts can also be checked separately for [orders 15 through 17](triangle_path_orders.md) and [orders 18 through 20](triangle_path_large_orders.md).
 
-These arguments prove the stated bounded step mathematically. The separate reflected Lean proof and the stock checker receipts record progress toward formal acceptance.
+The upstream Lean checker accepted the exact bounded step using an independent certificate with 35 configurations. The certificate starts from any vertex, so every nonempty four-regular graph with neither a four-cycle nor an eight-cycle has at least 21 vertices. Each connected component inherits all four neighbors of each of its vertices. Summing over the components gives $21c \leq n$ for a graph with $c$ components and $n$ vertices. [Exact checker receipt](../checker/subgraph-47517817297.json)
+
+A second Lean proof establishes the radius-two argument for every triangle-free vertex and then checks 23 configurations for graphs that contain a triangle. The pinned kernel accepted the resulting theorem on all orders 13 through 20. [Analytic and finite certificate replay](../hybrid/kernel-47526713825.json)

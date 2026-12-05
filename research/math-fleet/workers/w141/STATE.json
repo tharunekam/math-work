@@ -68,11 +68,13 @@
       "largest_row": 64,
       "stock_lint": "hybrid/lint.json",
       "independent_finite_replay": "hybrid/source-audit.json",
-      "kernel_accepted": false,
-      "helper_repair": "The kernel accepted secondLayer_incidence; the next replay checks an explicit equality transport in the partition of each leaf neighborhood.",
-      "source_sha256": "7354f10fdf359d945b4e20a6b78b48570f491e425aae4d87b67ff4c0bcd8caed"
+      "kernel_accepted": true,
+      "helper_repair": "The repaired neighborhood partition and the complete triangle-free-root theorem passed the kernel.",
+      "source_sha256": "7354f10fdf359d945b4e20a6b78b48570f491e425aae4d87b67ff4c0bcd8caed",
+      "verification_method": "All 22 pinned Lean modules exited zero. The final W141.Hybrid.finiteCase matches the exact canonical bounded theorem; the assembled source assigns it directly to OMA.solution.",
+      "kernel_receipt": "hybrid/kernel-47526713825.json"
     },
-    "latest_analytic_kernel_receipt": "checker/analytic-47523666812-and-47526037050.zip"
+    "latest_analytic_kernel_receipt": "hybrid/kernel-47526713825.zip"
   },
   "verification": "The 35-row proof passed the unchanged canonical checker. The raw verdict, full provenance, and original Actions artifact are archived. Clean publication is in progress.",
   "previous_official_run": {
@@ -112,7 +114,7 @@
       "notes/triangle_path_large_orders.md"
     ],
     "first_kernel_receipt": "checker/analytic-47515925741.json",
-    "formal_work": "The triangle-free root proof and triangle intersection argument are being checked as analytic modules. The official whole-theorem workflows use the independent finite graph certificate.",
+    "formal_work": "The pinned kernel accepted the analytic triangle-free-root case, triangle intersection/counting modules, and the separate 23-row proof of the entire bounded step. The primary fork submission uses the stock-accepted 35-row certificate.",
     "component_order_bound": {
       "source": "lean/CertificateConsequences.lean",
       "theorem": "W141.quartic_component_order_lower_bound",

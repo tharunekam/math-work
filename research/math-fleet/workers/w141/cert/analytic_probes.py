@@ -56,7 +56,7 @@ def render(canonical, helpers, project):
         'import W141CanonicalStatement\n'+'\n'.join(lines[2:])+'\n\n#print axioms W141.completeOfQuotient\n')
     print('Canonical target definition file SHA-256:',sha256(statement.read_bytes()).hexdigest())
     print('Quotient proof source SHA-256:',sha256(proof.read_bytes()).hexdigest())
-    modules = [('CertificateConsequences','W141','quartic_component_order_lower_bound'),
+    modules = [('CertificateConsequences','W141','quartic_component_count_bound'),
                ('TriangleDetour','Erdos64C8.TrianglePath','no_short_fan'),
                ('LeafPaths','W141.LeafPaths','exterior_path_closes'),
                ('LeafCore','W141.LeafPaths','no_propagating_leaf_degrees'),

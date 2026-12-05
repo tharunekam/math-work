@@ -7,6 +7,7 @@ arbitrary graph embeddings, and individual connected components. -/
 namespace W141
 
 open SimpleGraph
+open scoped BigOperators
 
 section
 
@@ -50,6 +51,27 @@ theorem quartic_component_order_lower_bound {V : Type*} [Fintype V]
     exact same.trans (regular x.val)
   exact quartic_copy_order_lower_bound db total root within unitOrder empty checked K G localRegular
     ⟨SimpleGraph.Copy.induce G C.supp⟩ noSquare noEight
+
+theorem quartic_component_count_bound {V : Type*} [Fintype V]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (regular : ∀ v, G.degree v = 4)
+    (noSquare : ¬cycleGraph 4 ⊑ G) (noEight : ¬cycleGraph 8 ⊑ G) :
+    21 * Nat.card G.ConnectedComponent ≤ Fintype.card V := by
+  classical
+  letI : Fintype G.ConnectedComponent := Fintype.ofFinite _
+  rw [Nat.card_eq_fintype_card]
+  let q := G.connectedComponentMk
+  have size (C : G.ConnectedComponent) : 21 ≤ Fintype.card {v : V // q v = C} := by
+    have lower := quartic_component_order_lower_bound db total root within unitOrder empty checked
+      G regular noSquare noEight C
+    change 21 ≤ Nat.card {v : V // q v = C} at lower
+    rwa [Nat.card_eq_fintype_card] at lower
+  calc
+    21 * Fintype.card G.ConnectedComponent = ∑ _ : G.ConnectedComponent, 21 := by simp [Nat.mul_comm]
+    _ ≤ ∑ C : G.ConnectedComponent, Fintype.card {v : V // q v = C} :=
+      Finset.sum_le_sum fun C _ => size C
+    _ = Fintype.card V := by
+      symm
+      rw [← Fintype.card_congr (Equiv.sigmaFiberEquiv q), Fintype.card_sigma]
 
 end
 
