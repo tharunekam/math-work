@@ -12,6 +12,8 @@ integer lines. They can be extended linearly between these lines, giving
 a product bijection of the entire original square onto the new square.
 The images are disjoint oblongs. Their shorter sides are ts or ts−1,
 which are distinct when the original square sizes s are distinct. For
+imperfect squared dissections, two copies of the same original size can yield
+opposite shorter-side corrections; this is checked per family. For
 t=1 this script instead checks every proposed concrete geometry directly.
 
 Input data: C. J. Bouwkamp / A. J. W. Duijvestijn et al., as catalogued
@@ -28,7 +30,7 @@ function squareLayout(side,sizes) {
     tiles.push([s,x,y]);
     skyline.fill(y+s,x,x+s);
   }
-  if(skyline.some(y=>y!==side)||new Set(sizes).size!==sizes.length)throw Error("Invalid perfect square dissection");
+  if(skyline.some(y=>y!==side))throw Error("Invalid perfect square dissection");
   return tiles;
 }
 
@@ -71,6 +73,7 @@ function makeBinaryBoards(rows,maxLabel) {
     for(const [option,model] of options.entries())for(const sx of [1,-1])for(const sy of [1,-1]){
       if(sx*model.outer!==sy*model.outer)continue;
       const deltas=model.deltas.map(([s,x,y,dx,dy,dw,dh])=>[s,x,y,sx*dx,sy*dy,sx*dw,sy*dh]);
+      if(new Set(deltas.map(([s,x,y,dx,dy,dw,dh])=>2*s+Math.min(dw,dh))).size!==deltas.length)continue;
       const family={order:row.order,sourceLine:row.line,originalSide:row.side,option,
         signs:[sx,sy],outer:sx*model.outer,deltas};
       const fi=families.length;families.push(family);
@@ -94,12 +97,17 @@ function makeBinaryBoards(rows,maxLabel) {
   }
   return {families,boards:[...inventory.values()]};
 }
+
 async function main() {
-  const orders=process.argv.slice(2).map(Number);
-  if(!orders.length)orders.push(21,22,23,24);
+  const args=process.argv.slice(2);
+  const imperfect=args[0]==="--imperfect";
+  if(imperfect)args.shift();
+  const orders=args.map(Number);
+  if(!orders.length)orders.push(...(imperfect?[13,15,16,17,18,19,20]:[21,22,23,24]));
   const rows=[],sources=[];
   for(const order of orders) {
-    const url="https://squaring.net/sq/ss/spss/o"+order+"/spsso"+order+".txt";
+    const url=imperfect?"https://www.squaring.net/sq/ss/siss/o"+order+"/o"+order+"siss.bkp":
+      "https://squaring.net/sq/ss/spss/o"+order+"/spsso"+order+".txt";
     const response=await fetch(url);
     if(!response.ok)throw Error(response.status+" "+url);
     const source=await response.text();
@@ -107,8 +115,8 @@ async function main() {
     for(const [line,text] of source.split(/\r?\n/).entries()){
       if(!text.trim())continue;
       const [code,credit]=text.split("*");
-      const [number,width,height,...sizes]=code.trim().split(/\s+/).map(Number);
-      if(number!==order||number!==sizes.length||width!==height)throw Error("Invalid "+url+" line "+line);
+      const [number,width,height,...sizes]=code.match(/\d+/g).map(Number);
+      if(number!==order||number!==sizes.length||width!==height||(!imperfect&&new Set(sizes).size!==sizes.length))throw Error("Invalid "+url+" line "+line);
       rows.push({order,side:width,sizes,line,credit:credit.trim()});
       count++;
     }
