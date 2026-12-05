@@ -71,7 +71,7 @@ theorem globalNormalization (all : Enumeration (Tok P Q)) (start : Tok P Q → P
     induction xs with
     | nil =>
       have eq : filled start t [] = start := by funext z; simp [filled]
-      rw [eq]; exact Nat.le_refl _
+      simpa only [eq] using (Nat.le_refl (score G all start))
     | cons x xs ih =>
       let live := filled start t xs
       have has (z) (hz : start z) : live z := Or.inl hz

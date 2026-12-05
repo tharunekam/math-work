@@ -2180,7 +2180,7 @@ theorem globalNormalization (all : Enumeration (Tok P Q)) (start : Tok P Q → P
     induction xs with
     | nil =>
       have eq : filled start t [] = start := by funext z; simp [filled]
-      rw [eq]; exact Nat.le_refl _
+      simpa only [eq] using (Nat.le_refl (score G all start))
     | cons x xs ih =>
       let live := filled start t xs
       have has (z) (hz : start z) : live z := Or.inl hz
@@ -4200,9 +4200,12 @@ theorem few_components (free : ¬ (cycleGraph 4).IsContained G) (d : Nat)
   classical
   have iso := Nat.card_congr (SimpleGraph.induceUnivIso G).connectedComponentEquiv
   by_contra! h
-  have two : 2 ≤ Nat.card (G.induce (↑((∅ : Finset V)ᶜ) : Set V)).ConnectedComponent := by
-    have full : 2 ≤ Nat.card (G.induce (Set.univ : Set V)).ConnectedComponent := by omega
-    simpa only [Finset.compl_empty, Finset.coe_univ] using full
+  have all_vertices : (↑((∅ : Finset V)ᶜ : Finset V) : Set V) = Set.univ := by
+    ext v
+    simp
+  have two : 2 ≤ Nat.card (G.induce (↑((∅ : Finset V)ᶜ : Finset V) : Set V)).ConnectedComponent := by
+    rw [all_vertices]
+    omega
   have bad := GraphToughness.component_bound G free d lower ∅ scale two
   simp only [Finset.card_empty] at bad
   omega
