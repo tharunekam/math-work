@@ -179,3 +179,5 @@ import CyclicBoundary
 #print axioms W91.EmptyArcExtension.two_phases_extend
 #print axioms W91.EmptyArcExtension.extend_of_interior_mark
 #print axioms W91.EmptyArcExtension.conjugate_secant_identity
+#print axioms W91.EmptyArcExtension.affine_secant_preserves_hit
+#print axioms W91.EmptyArcExtension.secant_ratio_fixed

@@ -87,4 +87,27 @@ theorem conjugate_secant_identity {F : Type*} [CommRing F] (x y : F) :
     (y^2-1)*(x*y^2-1) - (x^2-1)*(y*x^2-1) =
       (y-x)*((x*y)*(x+y)^2-(x*y)^2-x*y-(x+y)) := by ring
 
+/-- A base-field multiple of the secant joining two trace-one points lies
+on the same affine level set. -/
+theorem affine_secant_preserves_hit {F E : Type*} [Field F] [Field E] [Algebra F E]
+    (f : E →ₗ[F] F) (z A B : E) (c : F)
+    (hc : B-1 = algebraMap F E c * (A-1)) (h₀ : f z=1) (hA : f (z*A)=1) :
+    f (z*B)=1 := by
+  have hB : B = 1 + algebraMap F E c * (A-1) := by linear_combination hc
+  have hv : z*B = z+c • (z*A-z) := by rw [hB, Algebra.smul_def]; ring
+  rw [hv, map_add, map_smul, map_sub, hA, h₀, sub_self, smul_zero, add_zero]
+
+/-- A quadratic Frobenius determinant detects when the secant ratio
+is fixed by the conjugation automorphism. -/
+theorem secant_ratio_fixed {E : Type*} [Field E] (σ : E ≃+* E) (A B : E)
+    (hA : A ≠ 1) (hdet : (B-1)*(σ A-1)=(σ B-1)*(A-1)) :
+    σ ((B-1)/(A-1)) = (B-1)/(A-1) := by
+  have ha : A-1 ≠ 0 := sub_ne_zero.mpr hA
+  have hs : σ A-1 ≠ 0 := by
+    rw [← map_one σ, ← map_sub]
+    exact (map_ne_zero σ).mpr ha
+  rw [map_div₀, map_sub, map_sub, map_one, div_eq_div_iff hs ha]
+  exact hdet.symm
+
+
 end W91.EmptyArcExtension
