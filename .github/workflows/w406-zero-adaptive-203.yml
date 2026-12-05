@@ -1,0 +1,57 @@
+name: Prove 203 further prime-43 zero roots with adaptive exact prices
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-zero-adaptive-203.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 270
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 6fc6a2c17026dbce7144d765a60d3b10d5becef2
+          sparse-checkout: |
+            research/math-fleet/workers/w406/zero
+            research/math-fleet/workers/w406/positive
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Construct 13890 checked states at 203 distinct original roots above 32 rows
+        run: |
+          set -euo pipefail
+          mkdir -p native/MathFleet/W114 results
+          original=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean
+          directory=research/math-fleet/workers/w406/zero
+          python3 "$directory/retuned/make_shared.py" "$original" native/MathFleet/W114/ZeroThree.lean
+          python3 "$directory/frontier/render_terminals.py" . native > results/base-inventory.json
+          node "$directory/frontier/render_adaptive.cjs" . native "$directory/frontier/adaptive-profile.json" > results/complete-inventory.json
+          jq -e 'length == 203 and (map(.checked_states)|add) == 13890 and (map(.original_rows)|add) == 14548' results/complete-inventory.json
+          git rev-parse HEAD > results/source-commit
+          find native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/source.sha256
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Reconstruct every zero root without the historical price stream
+        run: |
+          set -euo pipefail
+          directory=research/math-fleet/workers/w406/zero/frontier
+          node "$directory/rebuild_adaptive.cjs" . > results/complete-adaptive.tsv 2> results/complete-adaptive.json
+          cmp "$directory/complete-adaptive-profile.tsv" results/complete-adaptive.tsv
+          cat results/complete-adaptive.json
+      - name: Compile every root using the original Valid constructor and check the final axiom report
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee results/lean-version.txt
+          python3 research/math-fleet/workers/w406/zero/frontier/check_small.py native results "$(elan which lean)" adaptive
+          cat results/AdaptiveFrontier.json
+          tar -C native -czf results/verified-modules.tar.gz MathFleet
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: zero-203-additional-adaptive-trees
+          path: results/
