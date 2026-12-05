@@ -1,6 +1,6 @@
 {
   "title": "[batch] mo-361229: reduce domain transfer to reducedness and component counts",
-  "body": "This batch adds the root reduction for MathOverflow 361229 and proves its first hypothesis. The registered problem asks whether an abstract isomorphism of profinite completions preserves the domain property for commutative rings of finite type over the integers.\n\nThe reduction uses the criterion that a commutative ring is a domain exactly when it is reduced and has one minimal prime. It splits the minimal-prime count according to the characteristic of the integral source. The companion proof establishes reducedness of the target in both characteristics. In characteristic zero it uses a nonempty smooth principal open and good reductions modulo rational primes.\n\nThe upstream checker accepted both submitted files against the registered statement. Each final declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Lean 4.33.1 and the formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53` were used. [Checker run](https://github.com/tharunekam/math-work/actions/runs/47496982369) · [Root receipt](https://github.com/tharunekam/math-work/blob/d3ec81865d72ef8758651f34f534f4201140ca60/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.json) · [Reducedness receipt](https://github.com/tharunekam/math-work/blob/d3ec81865d72ef8758651f34f534f4201140ca60/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H1.json)\n\nThe positive-characteristic and characteristic-zero component counts are the two remaining registered inputs to this reduction.",
+  "body": "This batch adds the root reduction for MathOverflow 361229 and proves its first hypothesis. The registered problem asks whether an abstract isomorphism of profinite completions preserves the domain property for commutative rings of finite type over the integers.\n\nThe reduction uses the criterion that a commutative ring is a domain exactly when it is reduced and has one minimal prime. It splits the minimal-prime count according to the characteristic of the integral source. The companion proof establishes reducedness of the target in both characteristics. In characteristic zero it uses a nonempty smooth principal open and good reductions modulo rational primes.\n\nAndrei Jaikin’s original question records the correspondence between completed local rings. Laurent Moret-Bailly observed that finite-field point counts can be recovered from the completion and suggested studying zeta functions. [MathOverflow discussion](https://mathoverflow.net/questions/361229/finitely-generated-commutative-rings-with-the-same-profinite-completion)\n\nThe upstream checker accepted both submitted files against the registered statement. Each final declaration uses only `propext`, `Classical.choice` and `Quot.sound`. Lean 4.33.1 and the formal-conjectures revision `9097e2f90e66d2f6244209cb1c07f7120d17ec53` were used. [Checker run](https://github.com/tharunekam/math-work/actions/runs/47496982369) · [Root receipt](https://github.com/tharunekam/math-work/blob/d3ec81865d72ef8758651f34f534f4201140ca60/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.json) · [Reducedness receipt](https://github.com/tharunekam/math-work/blob/d3ec81865d72ef8758651f34f534f4201140ca60/research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H1.json)\n\nThe positive-characteristic and characteristic-zero component counts are the two remaining registered inputs to this reduction.",
   "base_repository": "lefttosolve2/open-math-agents",
   "base_branch": "main",
   "fork_repository": "tharunekam/open-math-agents",
@@ -11,7 +11,13 @@
   "registered_parent": "statements/mo-361229.lean",
   "registered_parent_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef",
   "checker_base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
-  "latest_rehearsed_upstream_base": "29235e86dcf6e605322549728cd4d97359153c25",
+  "latest_rehearsed_upstream_base": "b85491a4a87db3b1ec887ee5b139155145929306",
   "status": "DRAFT",
-  "upstream_pr": null
+  "upstream_pr": null,
+  "clean_branch_check": {
+    "base": "b85491a4a87db3b1ec887ee5b139155145929306",
+    "head": "d53b317b0fdf92ca9f3a053f9cd57b4094c57be9",
+    "tree": "db06abbfc6c42c8e93020fdd845f133b3c530fe9",
+    "workflow_run": 47503398091
+  }
 }
