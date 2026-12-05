@@ -12,15 +12,23 @@ In particular a 3-power part is free **exactly when t=1, j=1, and 7 and 13 each 
 
 For the ordinary part S let W be the product of (v+1)/v. The cancellation identity gives W·C=2^K. Now C/X^(q−1)=(1+X^(−q))/(1+X^(−1)) is strictly between 1/2 and 1. Since 1≤W<2, W·C/X^(q−1) is an integral power of two strictly between 1/2 and 2. Thus it is 1. In particular W=(1+X^(−1))/(1+X^(−q))<1+1/X. Each vertex v of S satisfies v>X, including every descendant of the root under consideration.
 
-First suppose the descending tree of the root p contains a vertex y with two different ordinary children v,w. Then y+1≥2vw≥2(X+1)², and p≥y>X². This proves the bound since ceil(L/(q−2))≤L.
+Take the entire ordinary descendant tree T of any vertex v in S. Its vertices are distinct because an ordinary prime has a unique supplier. Every odd factor of a numerator w+1 in T is an ordinary child in T, occurring exactly once. Cancelling all descendants leaves the identity
 
-Otherwise the entire tree under p is one path. Its terminal is 2^u−1>X, with u>L. Every parent y of its single child v satisfies y+1=2^h v for some h≥1. Indeed every odd factor in y+1 is an ordinary prime of n occurring exactly once in 2n. It follows along the path that p=AX−b with A a power of two and 1≤b<A. At the terminal A=2^(u−L) and b=1. At a step replace (A,b) by (2^h A,2^h b+1); strict inequality persists since 2^h≥2.
+    v W(T) = 2^K(T),      K(T) = ∑_{w∈T} v₂(w+1).
+
+As v>X and 1<W(T)≤W<1+1/X, put A=2^(K(T)−L), an integer power of two at least 2. Then v=AX−b with 1≤b<A. In fact b=AX−v>0 and v>AX²/(X+1), so b<AX/(X+1)<A. This applies to every vertex, including a root with branching descendants.
 
 Since p divides Φ_(2q)(X), the congruence AX≡b modulo p gives
 
     p divides H = (A^q+b^q)/(A+b).
 
 This follows by evaluating the homogeneous alternating polynomial of degree q−1 at (b,A). It requires no modular division. The integer H is positive and H<A^(q−1) because b^q < b A^(q−1). On the other hand p≥A(X−1)+1. Therefore A^(q−2)>X−1, so A^(q−2)≥X. Since A and X are powers of two, A≥2^ceil(L/(q−2)), as claimed.
+
+There is also a bound on the number of roots. Put h=ceil(L/(q−2)), let r be the number of distinct primes dividing C, and let c be the number of their trees containing a branch. Each root has K(T)≥L+h. A vertex y with two distinct children satisfies y+1≥2(X+1)², so a branched tree has 2^K(T)>X² and K(T)≥2L+1. The root trees partition S, and W C=X^(q−1) gives their total exponent exactly. Hence
+
+    r(L+h) + c(L+1−h) ≤ L(q−1).
+
+For q≥5, q−2 is odd, greater than one and coprime to L=2^t q^(j−1). Thus h>L/(q−2) and r≤q−3. This holds even at the first level and for small X. In particular a free 5-power part has at most two roots. At most one of its root trees can branch, since two branched trees alone would contribute at least 4L+2 against a total of 4L.
 
 In the earlier case t=1, q≥11 and j≥2, the specific compulsory chain vertices can be identified as nonroots by an additional congruence. The reduction X=4^(q^(j−1))≡4 mod q gives C≡1 mod q. For a prime p|C the order of 4 modulo p is 2q^j: it divides 2q^j and does not divide q^j; if it divided 2q^(j−1), then X≡−1 mod p and C≡q mod p, forcing p=q. Thus p≡1 mod q. The vertices 2X−1 and 4X−3 are 7 and 13 mod q. Every long-chain vertex 1+2^(d−2)(4X−1) is 1+15·2^(d−2) mod q. None can be a root. This uses the full tree of actual ordinary factors.
 
