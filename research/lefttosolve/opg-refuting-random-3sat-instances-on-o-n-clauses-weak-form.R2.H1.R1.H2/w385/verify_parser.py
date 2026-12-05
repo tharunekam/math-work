@@ -42,11 +42,29 @@ def machine(word):
     raw+=1
     return list(reversed(inp)),raw
 
+def reference(word):
+    word=list(word)
+    try: budget=word.index(0)
+    except ValueError: return []
+    start=budget+1
+    def field_end(i):
+        while i<len(word):
+            head=word[i]
+            i=min(i+2,len(word))
+            if head==0:break
+        return i
+    end=field_end(field_end(start))
+    for _ in range(budget):
+        for _ in range(3):
+            if end==len(word):return word[start:end]
+            end=field_end(end+1)
+    return word[start:end]
+
 def run():
-    tally={'all_short_words':0,'valid_instances':0,'max_short_length':15,'maximum_time_bound_slack':0}
-    for k in range(16):
+    tally={'all_short_words':0,'valid_instances':0,'max_short_length':17,'maximum_time_bound_slack':0}
+    for k in range(18):
         for xs in product([0,1],repeat=k):
-            out,m=machine(xs);assert m<=3*k+3 and len(out)<=k
+            out,m=machine(xs);assert out==reference(xs) and m<=3*k+3 and len(out)<=k
             tally['all_short_words']+=1
             tally['maximum_time_bound_slack']=max(tally['maximum_time_bound_slack'],3*k+3-m)
     rng=random.Random(385);H=hashlib.sha256()
