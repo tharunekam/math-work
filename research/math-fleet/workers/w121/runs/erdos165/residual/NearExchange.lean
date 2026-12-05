@@ -107,7 +107,7 @@ theorem near_independent_meets_closed (E : V → V → Prop) {S I C : Finset V} 
   have hMcard : M.card = (I \ S).card := by
     dsimp [M]
     rw [Finset.card_image_of_injective _ hf]
-    exact Finset.card_attach _
+    exact Finset.card_attach
   have hT : S ∩ C ⊆ S \ I := by
     intro u hu
     obtain ⟨hus, huc⟩ := Finset.mem_inter.mp hu
