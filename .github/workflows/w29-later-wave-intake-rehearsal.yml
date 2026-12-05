@@ -13,6 +13,7 @@ jobs:
     timeout-minutes: 15
     env:
       WORKER_SNAPSHOT: 43e283011bd24bad93589e79ce9c96c9568444f3
+      DRAFT_SNAPSHOT: 21429a950ee2478c1797fd04ceeaf12f0aec7bdd
       PUBLISHER_SNAPSHOT: 772588e6bb6f4273ec01d0a078da31c474e5f66a
       UPSTREAM_SNAPSHOT: 276743e1be23ba31db77f5716c123fe6b731cfe4
       RUN_PATH: research/math-fleet/workers/w29/runs/20261204-mo361229-continuation
@@ -21,7 +22,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: math-work
-          ref: 43e283011bd24bad93589e79ce9c96c9568444f3
+          ref: e746ce0213d9f3493a80f541c73ee2316fa5e608
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/engineering
       - name: Read the observed upstream parent tree
@@ -36,9 +37,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git -C math-work fetch --quiet --no-write-fetch-head --depth=1 --no-tags --filter=blob:none origin "$PUBLISHER_SNAPSHOT"
+          git -C math-work fetch --quiet --no-write-fetch-head --depth=1 --no-tags --filter=blob:none origin "$PUBLISHER_SNAPSHOT" "$WORKER_SNAPSHOT" "$DRAFT_SNAPSHOT"
           python3 -I "math-work/$RUN_PATH/engineering/prepare_future_cli_waves.py" rehearse \
-            --repo math-work --worker-revision "$WORKER_SNAPSHOT" --publisher-revision "$PUBLISHER_SNAPSHOT" \
+            --repo math-work --worker-revision "$WORKER_SNAPSHOT" --draft-revision "$DRAFT_SNAPSHOT" --publisher-revision "$PUBLISHER_SNAPSHOT" \
             --upstream-repo upstream --upstream-revision "$UPSTREAM_SNAPSHOT" --out filing --waves 2 3 4
           python3 - <<'PY'
           from pathlib import Path
@@ -53,6 +54,8 @@ jobs:
               verify = packet["offline_publisher_verification"]
               assert verify["actual_archive_candidate_passed"] and not verify["currently_selected"]
               assert set(verify["selected_with_required_parents"]) == {r["path"] for r in packet["add_to_files"]}
+              assert packet["pr_draft_snapshot"] == "21429a950ee2478c1797fd04ceeaf12f0aec7bdd" and packet["full_family_stock_accepted"] == 14
+              assert packet["pr_body"].splitlines()[:2] == ["Agent: Codex", "Model: GPT-6 Astra Pro"]
               assert not packet["enqueued"] and not packet["published"]
               print("W29_FUTURE_CLI_JOURNAL " + json.dumps({
                   "path": str(p.relative_to(root)), "bytes": len(raw), "sha256": sha256(raw).hexdigest(),
