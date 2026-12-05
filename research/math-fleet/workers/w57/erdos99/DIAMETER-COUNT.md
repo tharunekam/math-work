@@ -43,4 +43,12 @@ If the internal diameter displacement vectors are contained in a translate of a 
 
 **For D>35, a minimizer whose internal diameter displacement vectors belong to a translate of any one-separated lattice contains a unit triangle.** Indeed, k³≤π³D²/Δ and D≤k imply k≤π³/Δ≤2π³/√3<36. The integer k is then at most 35, contradicting D>35. The same conclusion follows for n≥1242: the finite packing bound n≤κ(D+2)² with κ=π/(2√3)<0.907 gives n≤0.907·37²<1242 if D≤35. Only the vectors of the internal diameters have a lattice hypothesis. Arbitrarily many sites, including sites of the critical component, can lie off that lattice. Using only the independent elementary bound k≥D/2 in this circle argument gives Δ≤8π³/D and the weaker cutoff D≥287.
 
+## Width of the critical endpoints without a lattice hypothesis
+
+Let E be the endpoints of the internal diameter chords of the original A. In every direction its width W (largest projection minus smallest projection) satisfies
+
+$$W \ge D\sin((D-1)/(2D)).$$
+
+Indeed, the endpoint inequality above shows that distinct oriented diameter vectors v,w have |v−w|≥1. At least one of their two matched endpoint pairs is distinct, and A is one-separated. In a direction of width W, every oriented vector has normal projection of magnitude at most W. If W<D, its possible orientations on the circle therefore lie on two antipodal arcs, each of angular length 2 arcsin(W/D). Each arc contains exactly k oriented vectors, one from each antipodal pair. Successive points on an arc are at chord distance at least one, so their arc distances are at least one. Consequently 2D arcsin(W/D)≥k−1≥D−1. This gives the inequality; the case W=D is immediate. In particular, the minimum width of the convex hull of these endpoints is at least (sin(1/2)−o(1))D as D grows. Freely located points outside the component play no role.
+
 Without a lattice hypothesis the small determinant can be positive and arbitrarily close to zero. For example, the diameter vectors of regular odd rings have many neighboring directions. The determinant constraint alone does not settle the unrestricted conjecture.
