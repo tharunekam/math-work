@@ -1,0 +1,121 @@
+import Mathlib
+
+open Finset
+
+namespace Erdos19Packing
+
+/-- Lines through a point that meet a transverse set inject into that set. -/
+private theorem pencil_le_transversal {n : ℕ}
+    (S : Finset (Finset (Fin n))) (v : Fin n) (T : Finset (Fin n))
+    (hv : v ∉ T) (hcenter : ∀ A ∈ S, v ∈ A)
+    (hmeet : ∀ A ∈ S, (T ∩ A).Nonempty)
+    (hlin : ∀ A ∈ S, ∀ B ∈ S, A ≠ B → (A ∩ B).card ≤ 1) :
+    S.card ≤ T.card := by
+  classical
+  let pick (A : Finset (Fin n)) := if h : A ∈ S then (hmeet A h).choose else v
+  have picked (A) (hA : A ∈ S) : pick A ∈ T ∧ pick A ∈ A := by
+    simpa only [pick, dif_pos hA, mem_inter] using (hmeet A hA).choose_spec
+  apply card_le_card_of_injOn pick
+  · intro A hA
+    exact (picked A hA).1
+  · intro A hA B hB heq
+    by_contra hne
+    have hxy : v ≠ pick A := fun h => hv (h.symm ▸ (picked A hA).1)
+    have hboth : ({v, pick A} : Finset (Fin n)) ⊆ A ∩ B := by
+      rw [insert_subset_iff, singleton_subset_iff]
+      exact ⟨mem_inter.mpr ⟨hcenter A hA, hcenter B hB⟩,
+        mem_inter.mpr ⟨(picked A hA).2, heq.symm ▸ (picked B hB).2⟩⟩
+    have h := (card_le_card hboth).trans (hlin A hA B hB hne)
+    simpa [card_pair hxy] using h
+
+/-- More than n linear lines of rank at least two cannot all go through one point. -/
+private theorem exists_avoiding {n : ℕ} (W : Finset (Finset (Fin n)))
+    (hrank : ∀ A ∈ W, 2 ≤ A.card)
+    (hlin : ∀ A ∈ W, ∀ B ∈ W, A ≠ B → (A ∩ B).card ≤ 1)
+    (hbig : n < W.card) (v : Fin n) : ∃ B ∈ W, v ∉ B := by
+  classical
+  by_contra! hall
+  let T : Finset (Fin n) := univ.erase v
+  have hv : v ∉ T := by simp [T]
+  have meet (A) (hA : A ∈ W) : (T ∩ A).Nonempty := by
+    obtain ⟨x, hx⟩ := card_pos.mp (show 0 < (A.erase v).card by
+      rw [card_erase_of_mem (hall A hA)]
+      have := hrank A hA
+      omega)
+    exact ⟨x, mem_inter.mpr ⟨mem_erase.mpr ⟨(mem_erase.mp hx).1, mem_univ _⟩,
+      mem_of_mem_erase hx⟩⟩
+  have bound := (pencil_le_transversal W v T hv hall meet hlin).trans (card_le_univ T)
+  have : W.card ≤ n := by simpa using bound
+  omega
+
+/-- A nonpencil pairwise-intersecting family of uniform linear lines has at most
+r(r-1)+1 members. Count the lines through each point of one fixed line. -/
+private theorem nonpencil_bound {n r : ℕ} (I : Finset (Finset (Fin n)))
+    (hunif : ∀ A ∈ I, A.card = r)
+    (hlin : ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).card ≤ 1)
+    (hinter : ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).Nonempty)
+    (hmiss : ∀ v : Fin n, ∃ B ∈ I, v ∉ B) :
+    I.card ≤ r * (r - 1) + 1 := by
+  classical
+  by_cases he : I = ∅
+  · simp [he]
+  obtain ⟨A, hA⟩ := nonempty_iff_ne_empty.mpr he
+  have degree (v : Fin n) : (I.filter (fun B => v ∈ B)).card ≤ r := by
+    obtain ⟨T, hT, hv⟩ := hmiss v
+    have bound := pencil_le_transversal (I.filter (fun B => v ∈ B)) v T hv
+      (fun _ h => (mem_filter.mp h).2)
+      (fun B hB => hinter T hT B (mem_filter.mp hB).1 (by
+        intro h
+        exact hv (h.symm ▸ (mem_filter.mp hB).2)))
+      (fun B hB C hC => hlin B (mem_filter.mp hB).1 C (mem_filter.mp hC).1)
+    simpa only [hunif T hT] using bound
+  let F (v : Fin n) := (I.erase A).filter fun B => v ∈ B
+  have cover : I.erase A ⊆ A.biUnion F := by
+    intro B hB
+    obtain ⟨v, hv⟩ := hinter A hA B (mem_of_mem_erase hB) (mem_erase.mp hB).1.symm
+    exact mem_biUnion.mpr ⟨v, (mem_inter.mp hv).1, mem_filter.mpr ⟨hB, (mem_inter.mp hv).2⟩⟩
+  have localBound (v : Fin n) (hv : v ∈ A) : (F v).card ≤ r - 1 := by
+    have eqn : F v = (I.filter fun B => v ∈ B).erase A := by
+      ext B
+      simp only [F, mem_filter, mem_erase]
+      tauto
+    rw [eqn, card_erase_of_mem (mem_filter.mpr ⟨hA, hv⟩)]
+    have := degree v
+    omega
+  have count : (I.erase A).card ≤ r * (r - 1) := by
+    calc
+      (I.erase A).card ≤ (A.biUnion F).card := card_le_card cover
+      _ ≤ ∑ v ∈ A, (F v).card := card_biUnion_le
+      _ ≤ ∑ _v ∈ A, (r - 1) := sum_le_sum localBound
+      _ = r * (r - 1) := by simp [hunif A hA]
+  rw [card_erase_of_mem hA] at count
+  omega
+
+/-- In a deficient packing, U consists of uncovered lines meeting all of W,
+where W is the union of U and the leaders. For every intersecting subfamily I
+of W containing U, a large U rules out the pencil exception. -/
+theorem clique_extension_bound {n r : ℕ} (W U I : Finset (Finset (Fin n)))
+    (hr : 2 ≤ r) (hunif : ∀ A ∈ W, A.card = r)
+    (hlin : ∀ A ∈ W, ∀ B ∈ W, A ≠ B → (A ∩ B).card ≤ 1)
+    (hbig : n < W.card) (hUI : U ⊆ I) (hIW : I ⊆ W)
+    (huniversal : ∀ A ∈ W, ∀ B ∈ U, A ≠ B → (A ∩ B).Nonempty)
+    (hinter : ∀ A ∈ I, ∀ B ∈ I, A ≠ B → (A ∩ B).Nonempty) :
+    U.card ≤ r ∨ I.card ≤ r * (r - 1) + 1 := by
+  classical
+  by_cases hsmall : U.card ≤ r
+  · exact Or.inl hsmall
+  right
+  apply nonpencil_bound I (fun A hA => hunif A (hIW hA))
+    (fun A hA B hB => hlin A (hIW hA) B (hIW hB)) hinter
+  intro v
+  by_contra! hall
+  obtain ⟨T, hT, hv⟩ := exists_avoiding W (fun A hA => by rw [hunif A hA]; exact hr) hlin hbig v
+  have center (A) (hA : A ∈ U) : v ∈ A := hall A (hUI hA)
+  have bound := pencil_le_transversal U v T hv center
+    (fun A hA => huniversal T hT A hA (by
+      intro eqn
+      exact hv (eqn.symm ▸ center A hA)))
+    (fun A hA B hB => hlin A (hIW (hUI hA)) B (hIW (hUI hB)))
+  exact hsmall (by simpa only [hunif T hT] using bound)
+
+end Erdos19Packing
