@@ -1,0 +1,119 @@
+name: Prove that every four-term-progression-free subset of 78 consecutive sites has at most 40 points
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-short78.yml'
+      - 'research/math-fleet/workers/w382/short/check_short.py'
+      - 'research/math-fleet/workers/w382/short/Short78Base.lean.in'
+      - 'research/math-fleet/workers/w382/short/generate.py'
+      - 'research/math-fleet/workers/w382/short/physical39.jsonl.gz'
+      - 'research/math-fleet/workers/w382/short/words39.json'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w382-short78-kernel
+  cancel-in-progress: false
+env:
+  SOURCE: current/research/math-fleet/workers/w382/short/check_short.py
+jobs:
+  prepare:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - &checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/short
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/math-fleet/workers/w382/span
+            research/lefttosolve/oeis-a271648/checker
+      - &compiler
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: adjacent-base
+          run-id: 47539218474
+          github-token: ${{ github.token }}
+      - name: Verify the small-interval bounds and reconstruct the 359 half profiles
+        run: |
+          printf '%s  %s\n' b528043a918fabe178ecba93f395b82407e0d922fc5eeaf8587e8dd6f7f2b1a5 adjacent-base.tar.gz | sha256sum -c -
+          mkdir build
+          tar -xzf adjacent-base.tar.gz -C build
+          python3 "$SOURCE" prepare build --prior prior/research/math-fleet/workers/w128
+          tar --exclude='AdjacentPackedGroup*.lean' -czf short78-base.tar.gz -C build .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: short78-base
+          path: short78-base.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - &diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: short78-diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.command
+            build/*.log
+            build/*.jsonl
+          retention-days: 10
+  cases:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - *checkout
+      - *compiler
+      - &base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: short78-base
+      - &unpack
+        run: mkdir build && tar -xzf short78-base.tar.gz -C build
+      - run: python3 "$SOURCE" lane build --index "${{ matrix.lane }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: short78-shard-${{ matrix.lane }}
+          path: short78-lane-*.tar.gz
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics
+  join:
+    needs: cases
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *checkout
+      - *compiler
+      - *base
+      - *unpack
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: short78-shard-*
+          merge-multiple: true
+      - name: Join every classification branch and audit the unconditional interval bound
+        run: |
+          for proof in short78-lane-*.tar.gz; do tar -xzf "$proof" -C build; done
+          python3 "$SOURCE" join build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: unconditional-width78-${{ github.sha }}
+          path: |
+            build/Short78Base.*
+            build/Short78Classified.*
+            build/Short78Complete.*
+            build/AuditShort78Complete.*
+            build/short78-*.json
+          if-no-files-found: error
+          retention-days: 30
+      - *diagnostics

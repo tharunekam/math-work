@@ -1,0 +1,88 @@
+import Dense33Base
+import AdjacentBank
+import DigitCover
+import Orientation
+import IntervalMonotone
+
+namespace Erdos142Interval90.Short78
+open FourTermInterval FourTermInterval.Extrema FourTermInterval.Endpoint FourTermInterval.AffineCover
+open Erdos142Interval90.AdjacentHalves Erdos142Interval90.Orientation
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+def words : List Nat := TARGET_WORDS
+def caps (n : Nat) := (CAP_TABLE : List Nat)[n]?.getD n
+private def pieces (n : Nat) := (PIECE_TABLE : List (List Nat))[n]?.getD [n]
+
+private theorem count_join (s : Nat → Bool) (i a b : Nat) :
+    count s i (a+b) = count s i a + count s (i+a) b := by
+  induction b with
+  | zero => simp [count]
+  | succ b ih =>
+    rw [Nat.add_succ,count_snoc,ih,count_snoc,Nat.add_assoc i a b,Nat.add_assoc]
+
+private theorem tabulated : ∀ n : Fin 40, (pieces n.val).sum = n.val ∧
+    ((pieces n.val).map Dense33.caps).sum = caps n.val := by decide +kernel
+
+theorem caps_sound {s : Nat → Bool} (free : Free s 39) (j n : Nat) (inside : j+n ≤ 39) :
+    count s j n ≤ caps n := by
+  have byPieces (xs : List Nat) (start : Nat) (limit : start+xs.sum ≤ 39) :
+      count s start xs.sum ≤ (xs.map Dense33.caps).sum := by
+    induction xs generalizing start with
+    | nil => simp [count]
+    | cons a xs ih =>
+      simp only [List.sum_cons] at limit
+      simp only [List.sum_cons,List.map_cons]
+      rw [count_join]
+      exact Nat.add_le_add (Dense33.caps_sound free start a (by omega)) (ih (start+a) (by omega))
+  obtain ⟨length,value⟩ := tabulated ⟨n,by omega⟩
+  have bound := byPieces (pieces n) j (by simpa only [length] using inside)
+  simpa only [length,value] using bound
+
+theorem fork {i n need code : Nat} {p : List Nat}
+    (off : classify caps words n (i+1) p code need = true)
+    (on : (!allowed p i || classify caps words n (i+1) (i::p) (code+2^i) (need-1)) = true) :
+    classify caps words (n+1) i p code need = true := by
+  change (_ || (_ && _)) = true
+  exact Bool.or_eq_true_iff.mpr (Or.inr (Bool.and_eq_true_iff.mpr ⟨off,on⟩))
+
+def sites39 (m : Nat) (v : Bool) := (List.range 39).filter (fun i => m.testBit i == v)
+
+theorem known_site {s : Nat → Bool} {m : Nat} (hm : mask s 0 39 = m) {b : Bool} {i : Nat}
+    (site : i ∈ sites39 m b) : s i = b := by
+  obtain ⟨small,bit⟩ := List.mem_filter.mp site
+  have eq := mask_testBit s 0 39 i (List.mem_range.mp small)
+  rw [hm,Nat.zero_add] at eq
+  exact eq.symm.trans (beq_iff_eq.mp bit)
+
+def Family (xs : List Nat) : Prop :=
+  ∀ {s : Nat → Bool}, Free s 78 → mask s 0 39 ∈ xs → count s 0 78 ≤ 40
+
+theorem unite {a b : List Nat} (left : Family a) (right : Family b) : Family (a++b) := by
+  intro s free member
+  rcases List.mem_append.mp member with h | h
+  · exact left free h
+  · exact right free h
+
+theorem finish (classified : ∀ s : Nat → Bool, Free s 39 → 21 ≤ count s 0 39 → mask s 0 39 ∈ words)
+    (localCases : Family words) : Upper 78 40 := by
+  have half {s : Nat → Bool} (free : Free s 78) (dense : 21 ≤ count s 0 39) : count s 0 78 ≤ 40 := by
+    exact localCases free (classified s (fun a d hd hi => free a d hd (by omega)) dense)
+  intro s free
+  apply Nat.le_of_not_lt
+  intro large
+  have sum := count_join s 0 39 39
+  change count s 0 78 = count s 0 39 + count s 39 39 at sum
+  by_cases dense : 21 ≤ count s 0 39
+  · exact (Nat.not_le_of_lt large) (half free dense)
+  · have flip := count_reflect s 78 0 39 (by decide)
+    have whole := count_reflect s 78 0 78 (by decide)
+    change count (reflect 78 s) 0 39 = count s 39 39 at flip
+    change count (reflect 78 s) 0 78 = count s 0 78 at whole
+    have result := half (free_reflect free) (by omega)
+    omega
+
+#print axioms caps_sound
+#print axioms finish
+end Erdos142Interval90.Short78
