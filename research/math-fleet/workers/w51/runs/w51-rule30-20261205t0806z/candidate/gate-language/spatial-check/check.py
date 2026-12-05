@@ -83,7 +83,9 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
         if any(n.startswith('W51Coverage') for n in seven):
             targets.extend(['W51CoveragePhysical','W51CoverageTrial'])
-        if any(not n.startswith('W51Coverage') for n in seven):
+        if seven & {'W51EasternSynchronization','W51NineWitness'}:
+            targets.append('W51NineWitness')
+        elif any(not n.startswith('W51Coverage') for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         targets.extend(['W51DenseResetPhysical','W51DensePeriods','W51DenseOnline','W51DenseSharp'])
@@ -97,4 +99,12 @@ for top in targets:
     compile_module(top)
 receipt['passed'] = all(r['passed'] for r in receipt['files'].values())
 (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
+if 'W51EasternSynchronization' in seen:
+    location = base.parent / 'seven-history'
+    replay = subprocess.run([sys.executable, str(location/'check_sync.py'), '--verify', str(location)], capture_output=True)
+    (out / 'sync.stderr').write_bytes(replay.stderr)
+    if replay.returncode != 0:
+        print(replay.stderr.decode(), file=sys.stderr)
+        raise SystemExit(replay.returncode)
+    (out / 'sync.json').write_text(json.dumps(json.loads(replay.stdout), sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)

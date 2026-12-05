@@ -88,7 +88,8 @@ with zipfile.ZipFile(args.archive) as z:
     tasks=[('minimax.json','check_game.py',['W51DenseOnline.lean','W51DenseSharp.lean'],None),
            ('reset.json','check_reset.py',['W51DenseReset.lean'],'W51DenseReset.lean'),
            ('trigger.json','check_trigger.py',['W51DenseReset.lean','W51DenseTrigger.lean'],None),
-           ('seven-history.json','check_history.py',['W51SevenCatalogue.lean'],None)]
+           ('seven-history.json','check_history.py',['W51SevenCatalogue.lean'],None),
+           ('sync.json','check_sync.py',['W51NineWitness.lean','W51EasternSynchronization.lean'],None)]
     for filename,script,sources,argument in tasks:
         if filename not in z.namelist():
             continue
@@ -102,7 +103,7 @@ with zipfile.ZipFile(args.archive) as z:
                 if name[:-5]+'.source.lean' in z.namelist():
                     assert z.read(name[:-5]+'.source.lean')==raw
                 (folder/name).write_bytes(raw)
-            collection='seven-history' if script=='check_history.py' else 'dense-periods'
+            collection='seven-history' if script in ('check_history.py','check_sync.py') else 'dense-periods'
             (folder/script).write_bytes(git('show',args.commit+':'+scope+'/'+collection+'/'+script))
             fresh=json.loads(subprocess.check_output(['python',folder/script,'--verify',folder/argument if argument else folder]))
             assert fresh==numerical
