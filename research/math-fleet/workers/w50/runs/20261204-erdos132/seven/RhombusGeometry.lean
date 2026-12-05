@@ -17,12 +17,36 @@ theorem rhombus_code_chart (a b c d : ℝ)
      (a=4 ∧ b=1 ∧ c=3 ∧ d=3)) :
     ∃ i : Fin 6, a-b+1=(rhombusX i : ℝ) ∧ d-c=(rhombusY i : ℝ) := by
   rcases h with h|h|h|h|h|h <;> obtain ⟨ha,hb,hc,hd⟩ := h
-  · exact ⟨0,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
-  · exact ⟨1,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
-  · exact ⟨2,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
-  · exact ⟨3,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
-  · exact ⟨4,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
-  · exact ⟨5,by norm_num [ha,hb,rhombusX],by norm_num [hc,hd,rhombusY]⟩
+  · refine ⟨0, ?_, ?_⟩
+    · change a-b+1 = ((-2 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((0 : ℤ) : ℝ)
+      norm_num [hc,hd]
+  · refine ⟨1, ?_, ?_⟩
+    · change a-b+1 = ((-1 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((-3 : ℤ) : ℝ)
+      norm_num [hc,hd]
+  · refine ⟨2, ?_, ?_⟩
+    · change a-b+1 = ((-1 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((3 : ℤ) : ℝ)
+      norm_num [hc,hd]
+  · refine ⟨3, ?_, ?_⟩
+    · change a-b+1 = ((3 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((-3 : ℤ) : ℝ)
+      norm_num [hc,hd]
+  · refine ⟨4, ?_, ?_⟩
+    · change a-b+1 = ((3 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((3 : ℤ) : ℝ)
+      norm_num [hc,hd]
+  · refine ⟨5, ?_, ?_⟩
+    · change a-b+1 = ((4 : ℤ) : ℝ)
+      norm_num [ha,hb]
+    · change d-c = ((0 : ℤ) : ℝ)
+      norm_num [hc,hd]
 
 /-- Canonical chart for the complete seven-site configuration, indexed
 by the three extension-code indices. -/
@@ -123,8 +147,14 @@ theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
     fin_cases i
     · norm_num [U,V,zero,sym 0 1,sym 0 3,sym 0 2,h01,h03,h02,rhombusSevenX,rhombusSevenY]
     · norm_num [U,V,zero,sym 1 3,sym 1 2,h01,h13,h12,rhombusSevenX,rhombusSevenY]
-    · norm_num [U,V,zero,sym 2 3,h02,h12,h23,rhombusSevenX,rhombusSevenY]
-    · norm_num [U,V,zero,h03,h13,h23,rhombusSevenX,rhombusSevenY]
+    · change sqDist (P 0) (P 2)-sqDist (P 1) (P 2)+1=1 ∧
+        sqDist (P 3) (P 2)-sqDist (P 2) (P 2)=3
+      rw [h02,h12,sym 2 3,h23,zero]
+      norm_num
+    · change sqDist (P 0) (P 3)-sqDist (P 1) (P 3)+1=1 ∧
+        sqDist (P 3) (P 3)-sqDist (P 2) (P 3) = -3
+      rw [h03,h13,h23,zero]
+      norm_num
     · exact ⟨hx 0,hy' 0⟩
     · exact ⟨hx 1,hy' 1⟩
     · exact ⟨hx 2,hy' 2⟩
