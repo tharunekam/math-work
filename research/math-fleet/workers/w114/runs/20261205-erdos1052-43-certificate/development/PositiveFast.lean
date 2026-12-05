@@ -12,7 +12,7 @@ open PositiveCheck
 
 private abbrev comp := ZeroThree.compositeTest
 
-private def FastBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
+def FastBounds (b c D : ℕ) (xs : List ℕ) (p : Prices) : Prop :=
   let X := xs.toFinset
   let z := p.cutoff
   let H := p.horizon
