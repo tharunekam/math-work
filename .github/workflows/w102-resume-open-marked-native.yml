@@ -1,0 +1,57 @@
+name: W102 resume open marked native ancestors
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68/resume-requests/*.json'
+permissions: {}
+env:
+  W102_DIR: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68'
+  MALLOC_ARENA_MAX: '1'
+  UV_THREADPOOL_SIZE: '1'
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work' && startsWith(github.event.head_commit.message, '[w102-open-ancestors] ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      cases: ${{ steps.select.outputs.cases }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          sparse-checkout: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68'
+      - name: Verify prior ownership and exact live cases
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 "$W102_DIR/resume-marked.py" plan
+  case:
+    if: needs.plan.outputs.cases != '[]'
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    permissions:
+      actions: read
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        native_case: ${{ fromJSON(needs.plan.outputs.cases) }}
+    concurrency:
+      group: w102-marked-native-27-10-19-${{ matrix.native_case }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          sparse-checkout: 'research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap/native-27-10-P1-aperiodic/residual-68'
+      - name: Check one scientific ancestor and retain its immutable result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NATIVE_CASE: ${{ matrix.native_case }}
+        run: python3 "$W102_DIR/resume-marked.py" case "$NATIVE_CASE"
