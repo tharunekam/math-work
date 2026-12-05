@@ -1,6 +1,6 @@
 // Run with Node from any directory; optional arguments contain higher-order
 // signed lifts in the NDJSON format emitted by high_order_square_lifts.mjs.
-import {readFileSync} from "node:fs";
+import {readFileSync,writeFileSync} from "node:fs";
 import {knownSquareInventories} from "./known_square_inventories.mjs";
 import {coverPrefixes} from "./catalogue_prefix_exact_cover.mjs";
 
@@ -94,6 +94,8 @@ while (pending.length) {
 const control=coverPrefixes(["3","c","30"],3,6).rows.filter(row=>row.result);
 if (control.length!==2 || control[0].result.length!==2 || control[1].result.length!==3)
   throw new Error("exact cover control failed");
-const result=coverPrefixes([...known].map(mask=>mask.toString(16)));
+const squareMasks=[...known].map(mask=>mask.toString(16));
+if (process.env.SQUARE_MASK_OUTPUT) writeFileSync(process.env.SQUARE_MASK_OUTPUT,squareMasks.join("\n")+"\n");
+const result=coverPrefixes(squareMasks);
 console.log(JSON.stringify({coordinateChecks,coordinateArea,independentCoordinateRecipes,recipeCount,
   seeds,rounds,known:known.size,prefixes:result.rows},null,2));
