@@ -81,14 +81,14 @@ theorem pinned_answer (hp : endpointStep) {U : List Nat} (hu : U.Nodup)
             pathCost_reverse w symm, pathCost_vertices]
         unfold completion
         rw [hb]
-        ac_rfl
+        rw [add_comm (r.cost w + w a b) (w a r.finish), ← add_assoc]
     · have hf : r.finish = b := ends.resolve_left hb
       simp only [oriented,if_neg hb]
       refine ⟨best.1, by simpa [hf] using rl, ?_⟩
       rw [cost_cons_head w a r.start _ rh,pathCost_vertices]
       unfold completion
       rw [hf]
-      ac_rfl
+      rw [add_comm (r.cost w) (w a r.start)]
   refine ⟨form.1,form.2.1,?_⟩
   intro s hs last
   have len : 2 ≤ s.length := by
@@ -106,7 +106,7 @@ theorem pinned_answer (hp : endpointStep) {U : List Nat} (hu : U.Nodup)
     rw [cost_cons_head w a q.start _ qh, ← hq,pathCost_vertices]
     unfold completion
     rw [qe]
-    ac_rfl
+    rw [add_comm (q.cost w) (w a q.start)]
   rw [form.2.2,cost] at hle
   exact le_of_add_le_add_right hle
 
