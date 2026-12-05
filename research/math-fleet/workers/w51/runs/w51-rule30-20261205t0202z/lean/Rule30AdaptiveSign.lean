@@ -142,17 +142,21 @@ private theorem certify (p : Plan) (hp : p.bounded)
     (right : ∀ i : Fin 256, p.answer (e i.val) = false) : Correct p :=
   ⟨fun d hd => reduceLeft p hp d hd left, fun d => reduceRight p hp d right⟩
 
+private theorem query_bounds :
+    anyOrder.bounded ∧ chronological.bounded ∧ chronological.fromAge 0 := by
+  dsimp only [anyOrder, chronological, q, E, W, Plan.bounded, Plan.fromAge] <;> decide
+
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
 theorem five_suffice : Correct anyOrder ∧ anyOrder.bounded ∧ anyOrder.depth = 5 := by
-  exact ⟨certify anyOrder (by decide +kernel) (by decide +kernel) (by decide +kernel), by decide, by decide⟩
+  exact ⟨certify anyOrder query_bounds.1 (by decide +kernel) (by decide +kernel), query_bounds.1, by decide⟩
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
 theorem six_chronological : Correct chronological ∧ chronological.bounded ∧ chronological.fromAge 0 ∧
     chronological.depth = 6 := by
-  exact ⟨certify chronological (by decide +kernel) (by decide +kernel) (by decide +kernel),
-    by decide, by decide, by decide⟩
+  exact ⟨certify chronological query_bounds.2.1 (by decide +kernel) (by decide +kernel),
+    query_bounds.2.1, query_bounds.2.2, by decide⟩
 
 private def keys : List ℕ := [7,12,14,16,18]
 

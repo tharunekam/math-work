@@ -1,0 +1,46 @@
+{
+  "run": 47515134568,
+  "job": 145658867468,
+  "pinned_source": "91a8520f512e5d061dfc80eec91e6ebd6acd012d",
+  "verified_modules": 63,
+  "verified_declarations": 239,
+  "primary": [
+    [
+      "Rule30FirstDiscrepancy.lean",
+      {
+        "column": 11,
+        "line": 44
+      },
+      "error",
+      "unsolved goals\ncase succ.zero\nt : ℕ\nih : ∀ j < 19, (front t).testBit j = west j t\nedge : (front t).testBit 0 = true\nhj : 0 < 19\n⊢ (false ^^ (false || true)) = true"
+    ],
+    [
+      "Rule30FirstDiscrepancy.lean",
+      {
+        "column": 13,
+        "line": 49
+      },
+      "error",
+      "unsolved goals\ncase succ.succ.zero\nt : ℕ\nih : ∀ j < 19, (front t).testBit j = west j t\nedge : (front t).testBit 0 = true\nhj : 0 + 1 < 19\n⊢ (false ^^ (true || (front t).testBit 1)) = true"
+    ],
+    [
+      "Rule30EasternCoordinates.lean",
+      {
+        "column": 10,
+        "line": 83
+      },
+      "warning",
+      "This simp argument is unused:\n  Fintype.card_fun\n\nHint: Omit it from the simp argument list.\n  [apply] simp\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`"
+    ]
+  ],
+  "newly_clean": [
+    "Rule30FactorialScales",
+    "Rule30EasternOddScales"
+  ],
+  "fixes": [
+    "Close the reported two Boolean edge cases by finite elimination.",
+    "Remove the unused Fintype.card_fun simplification.",
+    "Expose the closed concrete decision-tree propositions before decidability synthesis."
+  ],
+  "root_proved": false
+}

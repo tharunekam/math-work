@@ -82,7 +82,7 @@ theorem window_bijective (start k : ℕ) :
   · intro word
     obtain ⟨m, hm, equal⟩ := realize start k word
     exact ⟨⟨m, hm⟩, equal⟩
-  · simp [Fintype.card_fun]
+  · simp
 
 private theorem code_mod (k n : ℕ) : code k n = code k (n % 2^k) := by
   have blocks (a m : ℕ) : code k (a+m*2^k) = code k a := by
