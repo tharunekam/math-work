@@ -1,0 +1,104 @@
+name: Check the complete W253 Erickson boundary proof
+on:
+  push:
+    branches: [verification/w253-boundary-certificates]
+    paths: [.github/workflows/w253-complete.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          fetch-depth: 2
+          ref: 16386934cd1e1a7e398a5d117c072908fe37523f
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 537ea1a3e423375a3ed295f35fcbedb8759e3049
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Verify the three canonical source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          paths=(statements/opg-exact-colorings-of-graphs.lean reductions/opg-exact-colorings-of-graphs.R2.lean reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)
+          for path in "${paths[@]}"; do
+            test "$(git -C canonical hash-object "$path")" = "$(git -C canonical rev-parse "HEAD:$path")"
+            (cd canonical && sha256sum "$path") >> results/ancestors.sha256
+          done
+          test "$(git -C canonical hash-object reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean)" = 32cb1c706f3a56bff32507b37aed4762defc0199
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = 16386934cd1e1a7e398a5d117c072908fe37523f
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the official proof checker when the certificate is present
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/check.exit"' EXIT
+          worker=research/math-fleet/workers/w253/opg-exact-colorings
+          proof=proofs/opg-exact-colorings-of-graphs.R2.H1.R1.H1.lean
+          python "evidence/$worker/assemble.py" evidence/research/math-fleet/workers/w253 "$RUNNER_TEMP/reproduced.lean"
+          cmp "evidence/$worker/$proof" "$RUNNER_TEMP/reproduced.lean"
+          mkdir -p canonical/proofs
+          cp "evidence/$worker/$proof" "canonical/$proof"
+          test "$(git -C evidence rev-parse "HEAD:$worker/$proof")" = "$(git -C canonical hash-object "$proof")"
+          (cd canonical && sha256sum "$proof") | tee results/proof.sha256
+          cd canonical
+          status=0
+          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || status=$?
+          cat "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+          test "$status" = 0
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w253-erickson-boundary-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
