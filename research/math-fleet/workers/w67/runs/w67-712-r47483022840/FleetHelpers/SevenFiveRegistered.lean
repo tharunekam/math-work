@@ -65,7 +65,8 @@ theorem upper_seven : Hypergraph.cliqueExtremalNumber 7 3 5 ≤ 30 := by
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hsub,hfree⟩ := Finset.mem_filter.mp hH
+  simp only [Finset.mem_filter] at hH
+  obtain ⟨hsub,hfree⟩ := hH
   exact card_le_thirty H (fun e he =>
     (mem_powersetCard.mp (mem_powerset.mp hsub he)).2) hfree
 

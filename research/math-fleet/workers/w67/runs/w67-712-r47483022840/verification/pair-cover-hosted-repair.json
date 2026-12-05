@@ -1,0 +1,21 @@
+{
+  "run_id": 47526889798,
+  "commit": "f61402bf12c56095af66ac3fe29b74eb44ad8b60",
+  "artifact_id": 15938935783,
+  "sha256": "e6a93176b8cfbc384ba1f20ac02be8c420fd88a3844cf76b0d34ae22fec69026",
+  "files": {
+    "helper-3.command.json": "{\"cwd\": \"/home/runner/work/math-work/math-work/formal\", \"argv\": [\"lake\", \"env\", \"lean\", \"-j1\", \"-DElab.async=false\", \"-DwarningAsError=true\", \"--json\", \"-o\", \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/SevenFiveRegistered.olean\", \"FleetHelpers/SevenFiveRegistered.lean\"]}\n",
+    "helper-3.exit": "1\n",
+    "helper-3.stderr": "",
+    "helper-3.stdout": "{\"caption\":\"\",\"data\":\"failed to synthesize instance of type class\\n  DecidablePred fun H => ¬H.ContainsCompleteHypergraph 3 5\\n\\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.\",\"endPos\":{\"column\":48,\"line\":68},\"fileName\":\"FleetHelpers/SevenFiveRegistered.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.synthInstanceFailed._namedError\",\"pos\":{\"column\":25,\"line\":68},\"severity\":\"error\"}\n",
+    "helper-4.command.json": "{\"cwd\": \"/home/runner/work/math-work/math-work/formal\", \"argv\": [\"lake\", \"env\", \"lean\", \"-j1\", \"-DElab.async=false\", \"-DwarningAsError=true\", \"--json\", \"-o\", \"/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/TwoMorePairCover.olean\", \"FleetHelpers/TwoMorePairCover.lean\"]}\n",
+    "helper-4.exit": "1\n",
+    "helper-4.stderr": "",
+    "helper-4.stdout": "{\"caption\":\"\",\"data\":\"synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized\\n  fun a => instDecidableNot\\ninferred\\n  fun a => Classical.propDecidable ((fun H => ¬H.ContainsCompleteHypergraph r k) a)\",\"endPos\":{\"column\":49,\"line\":72},\"fileName\":\"FleetHelpers/TwoMorePairCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":26,\"line\":72},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"omega could not prove the goal:\\na possible counterexample may satisfy the constraints\\n  j ≤ -1\\n  i ≥ 0\\n  h ≥ 0\\n  g ≥ 0\\n  g - h ≥ 0\\n  f ≥ 0\\n  f - i ≤ 0\\n  e ≥ 1\\n  c ≥ 0\\n  b ≥ 0\\n  b - c ≥ 0\\n  b - f ≥ 0\\n  a ≥ 0\\n  a + e ≥ 1\\nwhere\\n a := ↑r\\n b := ↑D.card * ↑d\\n c := ↑(Fintype.card (Fin (k + 2))) * ↑((Fintype.card (Fin (k + 2)) - 2) / (d - 1) + 1)\\n e := ↑(k + 1 - r)\\n f := ↑(k + 2) * ↑q\\n g := ↑M.card\\n h := ↑D.card\\n i := ↑M.card * ↑d\\n j := ↑k / ↑(k + 1 - r)\",\"endPos\":{\"column\":76,\"line\":110},\"fileName\":\"FleetHelpers/TwoMorePairCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":71,\"line\":110},\"severity\":\"error\"}\n{\"caption\":\"\",\"data\":\"This simp argument is unused:\\n  U\\n\\nHint: Omit it from the simp argument list.\\n  [apply] simp\\n\\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\",\"endPos\":{\"column\":13,\"line\":89},\"fileName\":\"FleetHelpers/TwoMorePairCover.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"linter.unusedSimpArgs\",\"pos\":{\"column\":12,\"line\":89},\"severity\":\"error\"}\n"
+  },
+  "changes": [
+    "Preserve the filter's elaborated DecidablePred using simp only before destructuring membership.",
+    "Use positivity of successors for both factors and remove an unused simp lemma."
+  ],
+  "rerun": "pending"
+}

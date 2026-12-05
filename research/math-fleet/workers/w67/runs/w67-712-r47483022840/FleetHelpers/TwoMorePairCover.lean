@@ -69,7 +69,8 @@ theorem cliqueExtremalNumber_two_more_le {k r : ℕ} (hr : r ≤ k) :
   unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hpow, hfree⟩ := Finset.mem_filter.mp hH
+  simp only [Finset.mem_filter] at hH
+  obtain ⟨hpow, hfree⟩ := hH
   have hsub : H ⊆ E := Finset.mem_powerset.mp hpow
   let M := E \ H
   let D := M.image (fun e => U \ e)
@@ -86,7 +87,7 @@ theorem cliqueExtremalNumber_two_more_le {k r : ℕ} (hr : r ≤ k) :
       dsimp [S]
       rw [Finset.card_erase_of_mem hb,
         Finset.card_erase_of_mem (Finset.mem_univ a)]
-      simp [U]
+      simp
     have hm : ∃ e ∈ S.powersetCard r, e ∉ H := by
       by_contra! hh
       exact hfree ⟨S, hS, hh⟩
@@ -107,7 +108,7 @@ theorem cliqueExtremalNumber_two_more_le {k r : ℕ} (hr : r ≤ k) :
   have hDM : D.card ≤ M.card := by simpa [D] using (Finset.card_image_le
     (s := M) (f := fun e => U \ e))
   have hprod := hbnd'.trans (Nat.mul_le_mul_right d hDM)
-  have hpos : 0 < (k + 2) * q := Nat.mul_pos (by omega) (by dsimp [q]; omega)
+  have hpos : 0 < (k + 2) * q := Nat.mul_pos (Nat.succ_pos _) (Nat.succ_pos _)
   have hlt : ((k + 2) * q - 1) / d < M.card :=
     (Nat.div_lt_iff_lt_mul (by omega : 0 < d)).mpr (by omega)
   have hM : M.card = (k + 2).choose r - H.card := by
