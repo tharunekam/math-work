@@ -80,7 +80,7 @@ $$
 =\frac{u_q a^2+v_q b^2}{u_q a^2+v_q b^2+2qab}.
 $$
 
-At $q=1$ its minimum over all positive $a,b$ is $2\sqrt3-3$, attained at $a/b=\sqrt3/2$ by minimizing $a/b+3b/(4a)$. For example retain the exponents $j^2$ for $E$ and take $\lfloor 4j^2/3\rfloor$ for $D$. Adjoining 0 in the matched case preserves all three fractions, since it changes only a sparse set of rows and adds lower-order mass.
+At $q=1$ its minimum over all positive $a,b$ is $2\sqrt3-3$, attained at $a/b=\sqrt3/2$ by minimizing $a/b+3b/(4a)$. For example retain the exponents $j^2$ for $E$ and take $\lfloor 4j^2/3\rfloor$ for $D$. Adjoining 0 in the matched case preserves all three fractions. The modified disagreement set is contained in $T\cup A\cup\{0\}$, where the total baseline remains $o(mM)$. The change in total mass is only $O(2^m\sqrt m)$. Applying the same subtraction of the baseline proves the claim.
 
 ## Finite cross-checks
 
