@@ -15,6 +15,7 @@ on:
       - research/math-fleet/workers/w58/bridges/ReplacementEdgePolynomial.lean
       - research/math-fleet/workers/w58/bridges/ReplacementVacancies.lean
       - research/math-fleet/workers/w58/bridges/ReplacementBound.lean
+      - research/math-fleet/workers/w58/bridges/ParityVacancy.lean
       - research/math-fleet/workers/w58/helpers/UniformDirections.lean
       - research/math-fleet/workers/w58/helpers/MultilinearRounding.lean
 
@@ -82,8 +83,8 @@ jobs:
           cp ../evidence/research/math-fleet/workers/w58/helpers/{Transposition,RowContraction,MultilinearRounding,UniformDirections}.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,ReplacementEdgePolynomial,ReplacementVacancies,ReplacementBound,PartialCoverage}.lean .
-          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean ReplacementEdgePolynomial.lean ReplacementVacancies.lean ReplacementBound.lean MultilinearRounding.lean UniformDirections.lean PartialCoverage.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,CofinalSparse,AlternatingLayers,SparseEquivalence,CofinalBalance,ParityVacancy,RegularPairs,SquarePrices,VacancyPrice,RowReplacement,RowReplacementEdges,ReplacementEdgePolynomial,ReplacementVacancies,ReplacementBound,PartialCoverage}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean CofinalSparse.lean AlternatingLayers.lean SparseEquivalence.lean CofinalBalance.lean ParityVacancy.lean RegularPairs.lean SquarePrices.lean RowContraction.lean VacancyPrice.lean RowReplacement.lean RowReplacementEdges.lean ReplacementEdgePolynomial.lean ReplacementVacancies.lean ReplacementBound.lean MultilinearRounding.lean UniformDirections.lean PartialCoverage.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -122,6 +123,7 @@ jobs:
             check ReplacementBound lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementBound.olean ReplacementBound.lean || failed=1
             check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1
             check CofinalBalance lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean || failed=1
+            check ParityVacancy lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ParityVacancy.olean ParityVacancy.lean || failed=1
             check SquarePrices lake env lean -DwarningAsError=true SquarePrices.lean || failed=1
           else
             failed=1
