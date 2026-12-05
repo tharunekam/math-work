@@ -64,7 +64,7 @@ theorem two_on_coface {m p : ℕ} {C : Family m} (color : Fin m → Fin p)
 
 /-- A maximal extension has complete preceding layer as soon as all target
 faces containing one fixed pair are already present. -/
-theorem lower_of_complete_pair {m n : ℕ} {Y : Family m} (hn : 2≤n) (room : n≤m)
+theorem lower_of_complete_pair {m n : ℕ} {Y : Family m} (hn : 2≤n) (room : n≤ m)
     (complex : IsComplex Y) (dim : HasDim Y n) (ac : Acyclic Y) (a b : Fin m)
     (pair : ∀ T : Face m,T.card=n → a∈T → b∈T → T∈Y)
     (maximal : ∀ Z : Family m,Y ⊂ Z → IsComplex Z → HasDim Z n → Acyclic Z → False)
@@ -131,7 +131,7 @@ theorem registered_of_n_colors {m n : ℕ} {X : Family m} (hn : 0<n)
     by_contra missingT
     have mt : T∈missing Y n := Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,missingT⟩
     exact ne ((proper T (monotone mt)) atT bt ab)
-  have lower := lower_of_complete_pair (by omega : 2≤n) (by omega : n≤m) hY dy ay a b pair maximal
+  have lower := lower_of_complete_pair (by omega : 2≤n) (by omega : n≤ m) hY dy ay a b pair maximal
   refine ⟨Y,grow,hY,dy,ay,?_⟩
   intro e de
   by_contra miss
