@@ -44,7 +44,7 @@ theorem hcExtract_after_insert (s : Finset Cell) (t h : HCGrid) (p : Cell)
   have head : path.head? = some (hcForwardWalk s (hcFuel s) t p).2 := by
     obtain ⟨tail,eq⟩ := trace.head
     simp [eq]
-  simpa only [hcExtract,pick,head,Option.some_bind,undo,
-    hcInsert_unrecord s t h p hp zero]
+  have bindSome {α β : Type} (v : α) (f : α → Option β) : (some v >>= f) = f v := rfl
+  simp only [hcExtract, pick, bindSome, head, undo, hcInsert_unrecord s t h p hp zero]
 
 end TableauFleet
