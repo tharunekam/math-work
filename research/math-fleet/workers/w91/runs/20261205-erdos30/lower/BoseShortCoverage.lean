@@ -23,7 +23,7 @@ theorem index_dvd_of_base {U G : Type*} [AddCommGroup U] [AddCommGroup G] [Finty
   rw [← hM] at hd
   exact Nat.dvd_of_mul_dvd_mul_left hk hd
 
-private theorem predecessor_product (q : ℕ) : (q-1)*(q+1)=q^2-1 := by
+theorem predecessor_product (q : ℕ) : (q-1)*(q+1)=q^2-1 := by
   cases q with
   | zero => rfl
   | succ n =>
@@ -31,14 +31,15 @@ private theorem predecessor_product (q : ℕ) : (q-1)*(q+1)=q^2-1 := by
     ring_nf
     omega
 
-theorem shifted_ruler {F E : Type*} [Field F] [Field E] [Algebra F E] [Fintype F] [Fintype E]
+theorem shifted_ruler_fixed {F E : Type*} [Field F] [Field E] [Algebra F E] [Fintype F] [Fintype E]
     {M : ℕ} (hq : 2<Fintype.card F) (hsize : Fintype.card E=(Fintype.card F)^2)
     (hM : M=(Fintype.card F)^2-1) (e : ZMod M ≃+ Additive Eˣ)
     (θ : E) (hθ : θ ∉ Set.range (algebraMap F E)) :
-    ∃ S : Finset (ZMod M), IsSidon (S : Set (ZMod M)) ∧ S.card=Fintype.card F ∧ covers S (Fintype.card F) := by
+    let S := Finset.univ.image (fun x : F => e.symm (shifted θ hθ x))
+    IsSidon (S : Set (ZMod M)) ∧ S.card=Fintype.card F ∧ covers S (Fintype.card F) := by
   classical
   let S := Finset.univ.image (fun x : F => e.symm (shifted θ hθ x))
-  refine ⟨S,?_,?_,?_⟩
+  refine ⟨?_,?_,?_⟩
   · intro x hx y hy z hz w hw he
     have hmem {g : ZMod M} (hg : g∈S) : e g ∈ Set.range (shifted θ hθ) := by
       obtain ⟨a,_,ha⟩ := Finset.mem_image.mp hg
@@ -66,6 +67,32 @@ theorem shifted_ruler {F E : Type*} [Field F] [Field E] [Algebra F E] [Fintype F
     rw [map_sub,e.apply_symm_apply,e.apply_symm_apply]
     exact hxy
 
+theorem shifted_ruler {F E : Type*} [Field F] [Field E] [Algebra F E] [Fintype F] [Fintype E]
+    {M : ℕ} (hq : 2<Fintype.card F) (hsize : Fintype.card E=(Fintype.card F)^2)
+    (hM : M=(Fintype.card F)^2-1) (e : ZMod M ≃+ Additive Eˣ)
+    (θ : E) (hθ : θ ∉ Set.range (algebraMap F E)) :
+    ∃ S : Finset (ZMod M), IsSidon (S : Set (ZMod M)) ∧ S.card=Fintype.card F ∧ covers S (Fintype.card F) := by
+  exact ⟨Finset.univ.image (fun x : F => e.symm (shifted θ hθ x)),shifted_ruler_fixed hq hsize hM e θ hθ⟩
+
+/-- A cyclic equivalence and a non-base element in the same quadratic field. -/
+theorem quadratic_parameters {F E : Type*} [Field F] [Field E] [Algebra F E] [Fintype F] [Fintype E]
+    {M : ℕ} (hq' : 2<Fintype.card F) (hsiz : Fintype.card E=(Fintype.card F)^2)
+    (hM : M=(Fintype.card F)^2-1) :
+    ∃ _ : ZMod M ≃+ Additive Eˣ, ∃ θ : E, θ∉Set.range (algebraMap F E) := by
+  classical
+  have hlt : Fintype.card F < Fintype.card E := by
+    rw [hsiz,pow_two]
+    simpa only [Nat.mul_one] using Nat.mul_lt_mul_of_pos_left (show 1<Fintype.card F by omega) (Fintype.card_pos)
+  obtain ⟨θ,hθ⟩ : ∃ θ : E, θ∉Set.range (algebraMap F E) := by
+    by_contra! h
+    exact (not_le_of_gt hlt) (Fintype.card_le_of_surjective _ h)
+  have horder : Nat.card (Additive Eˣ)=M := by
+    rw [Nat.card_eq_fintype_card,Fintype.card_additive,Fintype.card_units,hsiz,hM]
+  have e : ZMod M ≃+ Additive Eˣ := by
+    rw [← horder]
+    exact zmodAddCyclicAddEquiv (G := Additive Eˣ) inferInstance
+  exact ⟨e,θ,hθ⟩
+
 theorem finite_field_ruler (F : Type*) [Field F] [Finite F] (p M : ℕ)
     [Fact p.Prime] [CharP F p] [NeZero M] (hq : 2<Nat.card F) (hM : M=(Nat.card F)^2-1) :
     ∃ S : Finset (ZMod M), IsSidon (S : Set (ZMod M)) ∧ S.card=Nat.card F ∧ covers S (Nat.card F) := by
@@ -76,18 +103,8 @@ theorem finite_field_ruler (F : Type*) [Field F] [Finite F] (p M : ℕ)
   have hE : Nat.card E = (Nat.card F)^2 := FiniteField.natCard_extension F p 2
   have hsiz : Fintype.card E=(Fintype.card F)^2 := by simpa only [← Nat.card_eq_fintype_card] using hE
   have hq' : 2<Fintype.card F := by simpa only [← Nat.card_eq_fintype_card] using hq
-  have hlt : Fintype.card F < Fintype.card E := by
-    rw [hsiz,pow_two]
-    simpa only [Nat.mul_one] using Nat.mul_lt_mul_of_pos_left (show 1<Fintype.card F by omega) (Fintype.card_pos)
-  obtain ⟨θ,hθ⟩ : ∃ θ : E, θ∉Set.range (algebraMap F E) := by
-    by_contra! h
-    exact (not_le_of_gt hlt) (Fintype.card_le_of_surjective _ h)
-  have horder : Nat.card (Additive Eˣ)=M := by
-    rw [hM,← hE,Nat.card_eq_fintype_card,Fintype.card_additive,Fintype.card_units,Nat.card_eq_fintype_card]
-  have e : ZMod M ≃+ Additive Eˣ := by
-    rw [← horder]
-    exact zmodAddCyclicAddEquiv (G := Additive Eˣ) inferInstance
   have hM' : M=(Fintype.card F)^2-1 := by simpa only [← Nat.card_eq_fintype_card] using hM
+  obtain ⟨e,θ,hθ⟩ := quadratic_parameters (F := F) (E := E) hq' hsiz hM'
   simpa only [Nat.card_eq_fintype_card] using shifted_ruler hq' hsiz hM' e θ hθ
 
 theorem prime_power_ruler (p e M : ℕ) [NeZero M]
