@@ -19,7 +19,7 @@ jobs:
         with:
           path: evidence
           fetch-depth: 2
-          ref: 4d704aceebd509f2636cb30b659192e7c201ccce
+          ref: deada10f5a17e9d3ed064da9a09960920b7df9f0
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w253
@@ -64,7 +64,7 @@ jobs:
           exec > >(tee results/setup.log) 2>&1
           trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
           for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
-          test "$(git -C evidence rev-parse HEAD)" = 4d704aceebd509f2636cb30b659192e7c201ccce
+          test "$(git -C evidence rev-parse HEAD)" = deada10f5a17e9d3ed064da9a09960920b7df9f0
           test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
           installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
           echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
