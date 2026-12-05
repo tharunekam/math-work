@@ -115,6 +115,17 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
             independent[filename]=fresh
+    if 'black-shield.json' in z.namelist():
+        with tempfile.TemporaryDirectory() as temporary:
+            folder=Path(temporary)
+            for name in ('check_shield.py','W51ShieldTable.lean'):
+                p=scope+'/seven-history/'+name
+                data=git('show',args.commit+':'+p)
+                assert oid(data)==git('rev-parse',args.commit+':'+p).decode().strip()
+                (folder/name).write_bytes(data)
+            fresh=json.loads(subprocess.check_output([sys.executable,folder/'check_shield.py',folder/'W51ShieldTable.lean']))
+            assert fresh==json.loads(z.read('black-shield.json'))
+            independent['black-shield.json']=fresh
     if 'short-memory.json' in z.namelist():
         original=json.loads(z.read('short-memory.json'))
         location='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/short-memory/'
