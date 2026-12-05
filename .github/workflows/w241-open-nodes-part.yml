@@ -42,7 +42,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           run-id: ${{ inputs.source_run || github.run_id }}
-          name: ${{ inputs.source_run && 'w241-direct-state' || 'w241-open-nodes' }}-${{ inputs.previous }}-${{ inputs.source_commit || github.sha }}
+          name: w241-open-nodes-${{ inputs.previous }}-${{ inputs.source_commit || github.sha }}
           path: filings/
       - id: census
         name: Read and validate immutable file lists from the recorded cursor

@@ -26,6 +26,31 @@ def page(s,owner):
     if not cursor or cursor==scope["cursor"]:raise ValueError("nonadvancing open-PR cursor")
     scope["cursor"]=cursor;return False
 
+def direct_absent_or_current(s,owner):
+    todo=s["direct_todo"][owner]
+    if not todo:return True
+    n=todo[0];repo=owner+"/open-math-agents"
+    def api(route):
+        result=subprocess.run(["gh","api",route],capture_output=True,timeout=60)
+        body=json.loads(result.stdout or b"{}")
+        if result.returncode==0:return 200,body
+        if body.get("status")=="404" or "(HTTP 404)" in result.stderr.decode(errors="replace"):return 404,body
+        raise RuntimeError(result.stderr.decode(errors="replace")[:360])
+    code,obj=api("repos/"+repo+"/pulls/"+n)
+    if code==404:
+        other,issue=api("repos/"+repo+"/issues/"+n)
+        if other!=404 or n in s["open_scans"][owner]["ids"]:raise ValueError("inconsistent PR visibility")
+        prior=list(s["records"][owner][n])
+        s.setdefault("no_longer_public",{}).setdefault(owner,{})[n]={"previous":prior,"pull":code,"issue":other,"read":fmt(now())}
+        s["records"][owner][n][0]="NO_LONGER_PUBLIC"
+    else:
+        if str(obj["number"])!=n:raise ValueError("not the requested direct PR")
+        entry={"number":obj["number"],"id":obj["node_id"],"state":"MERGED" if obj["merged_at"] else obj["state"].upper(),
+             "title":obj["title"],"headRefOid":obj["head"]["sha"],"updatedAt":obj["updated_at"],"mergedAt":obj["merged_at"]}
+        record(s,owner,entry)
+    del todo[0]
+    return not todo
+
 def main():
     s=json.loads(gzip.decompress(STATE.read_bytes()))
     if "open_scans" not in s:
@@ -36,7 +61,7 @@ def main():
         while s["open_stage"]<7 and time.monotonic()<until:
             k=s["open_stage"];owner=OWNERS[k%2]
             if k<2:done=page(s,owner)
-            elif k<4:done=exact(s,owner)
+            elif k<4:done=direct_absent_or_current(s,owner)
             elif k<6:done=updated(s,owner,10+k,fmt(parse(s["open_begin"])-timedelta(minutes=2)))
             else:population(s);done=True
             if done:s["open_stage"]+=1
