@@ -42,7 +42,8 @@ theorem cellValueFiber_card {A : Type*} (s : Finset A) (f : A → ℕ) (k : ℕ)
         (Finset.mem_filter.mp x.property).2.symm⟩
       left_inv := fun _ => rfl
       right_inv := fun _ => rfl }
-  rw [Fintype.card_congr e, Fintype.card_coe, Multiset.count_map] <;> rfl
+  rw [Fintype.card_congr e, Fintype.card_coe, Multiset.count_map]
+  rfl
 
 /-- Match the j-th index of a given weight to the j-th index of that same
 weight in the second enumeration. Then transport the actual entry in its
