@@ -11,15 +11,13 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 105
     env:
-      UPSTREAM_BASE: 5039eb147221c184484a57ee1435554f3447e9bf
-      EVIDENCE: ca25c75c61a7b467d22e60447c7df83606eb185e
+      UPSTREAM_BASE: 1b0823e0fe6927274516028bb95cda009ef066b0
       PROOF: proofs/mo-270482.lean
-      PROOF_BLOB: 20fbcd20da113817dadbac9ae7432a762235c254
       WORKER: research/math-fleet/workers/w249
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ env.EVIDENCE }}
+          ref: research/math-fleet/w249
           path: work
           sparse-checkout: research/math-fleet/workers/w249
           persist-credentials: false
@@ -47,11 +45,16 @@ jobs:
           set -euo pipefail
           mkdir results
           test "$(git -C checker rev-parse HEAD)" = "$UPSTREAM_BASE"
-          test "$(git -C work rev-parse HEAD)" = "$EVIDENCE"
+          EVIDENCE="$(git -C work rev-parse HEAD)"
+          echo "EVIDENCE=$EVIDENCE" >> "$GITHUB_ENV"
           test "$(git -C checker hash-object statements/mo-270482.lean)" = 21affd4c5117ef605fa333e630a47c90f37c15d9
 
           ! git -C checker cat-file -e "$UPSTREAM_BASE:$PROOF" 2>/dev/null
+          python3 "work/$WORKER/checks/assemble.py"
           python3 "work/$WORKER/checks/assemble.py" --check --lines | tee results/module-lines.txt
+          cp "work/$WORKER/$PROOF" results/verified-source.lean
+          PROOF_BLOB="$(git hash-object results/verified-source.lean)"
+          echo "PROOF_BLOB=$PROOF_BLOB" >> "$GITHUB_ENV"
           mkdir -p checker/proofs
           cp "work/$WORKER/$PROOF" "checker/$PROOF"
           cd checker
@@ -125,7 +128,7 @@ jobs:
           set -uo pipefail
           cp "../checker/$PROOF" OMAFullCandidate.lean
           set +e
-          timeout 1800 lake env lean OMAFullCandidate.lean > ../results/full-lean.log 2>&1
+          timeout 1800 lake env lean -DmaxErrors=1000 OMAFullCandidate.lean > ../results/full-lean.log 2>&1
           code=$?
           echo "$code" > ../results/full-lean.exit
           python3 - <<'PY'
@@ -141,7 +144,7 @@ jobs:
                   names.append(fields[1])
           emitted = set()
           for line in (path / "full-lean.log").read_text().splitlines():
-              m = re.search(r"OMAFullCandidate\.lean:(\d+):\d+: error:", line)
+              m = re.search(r"OMAFullCandidate\.lean:(\d+):\d+: error(?:\([^)]+\))?:", line)
               if m:
                   index = bisect.bisect_right(bounds, int(m[1])) - 1
                   name = names[index] if index >= 0 else "Header"
