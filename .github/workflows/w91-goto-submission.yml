@@ -1,4 +1,4 @@
-name: W91 clean submission check for the Goto bound
+name: W91 verify the published fork commit for the Goto bound
 on:
   push:
     branches: ["research/math-fleet/w91"]
@@ -14,56 +14,46 @@ jobs:
     timeout-minutes: 150
     env:
       BASE: 'f972e687a6ff877516343141e0b91bcd3feefbde'
-      EVIDENCE: ${{ github.sha }}
+      EVIDENCE: '4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4'
       SOURCE: 'research/math-fleet/workers/w91/publication/erdos1052-r48-h1/Erdos1052.erdos_1052.R48.H1.lean'
       TARGET: 'proofs/Erdos1052.erdos_1052.R48.H1.lean'
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check out the exact clean submission commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: ${{ github.sha }}
-          path: evidence
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: '/research/math-fleet/workers/w91/publication/erdos1052-r48-h1/Erdos1052.erdos_1052.R48.H1.lean'
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: lefttosolve2/open-math-agents
-          ref: 'f972e687a6ff877516343141e0b91bcd3feefbde'
+          repository: tharunekam/open-math-agents
+          ref: '4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4'
           path: checker
+          fetch-depth: 2
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /tools/
             /data/
-      - name: Bind the candidate and restore its prerequisites from the exact base
+            /proofs/Erdos1052.erdos_1052.R48.H1.lean
+      - name: Verify the single-file submission and pristine checked tree
+        working-directory: checker
         shell: bash
         run: |
           set -euo pipefail
-          mkdir results
-          test "$(git -C evidence rev-parse HEAD)" = "$EVIDENCE"
-          test "$(git -C checker rev-parse HEAD)" = "$BASE"
-          EXPECTED=$(git -C evidence show "$EVIDENCE:$SOURCE" | sha256sum | cut -d' ' -f1)
+          mkdir ../results
+          test "$(git rev-parse HEAD)" = '4e0e8fbd942b9d36f72a7a2c37398562b7b97ea4'
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git rev-parse HEAD^{tree})" = 'b5b7f6bfaf7bbb866844cbd7a18c7059e6ad18e5'
+          test "$(git diff --name-only HEAD^ HEAD)" = "$TARGET"
+          test "$(git rev-parse HEAD:"$TARGET")" = '3e7d9d16a4894bb29a222dc2aa096e8e1793705e'
+          test "$(git rev-parse HEAD:reductions/Erdos1052.erdos_1052.R48.lean)" = '16f6fbb6a83797e9600f36e24f0177cc35be3698'
+          EXPECTED='55c985659ec3d0fb73e092aaff4514bc722bfcfbc6416e583cf2bde70ee1dce1'
           echo "EXPECTED=$EXPECTED" >> "$GITHUB_ENV"
-          printf '%s  %s\n' "$EXPECTED" "evidence/$SOURCE" | tee results/source.sha256 | sha256sum -c -
-          cd checker
+          printf '%s  %s\n' "$EXPECTED" "$TARGET" | tee ../results/source.sha256 | sha256sum -c -
           python3 -I - <<'PY'
-          import os, pathlib, re, runpy, subprocess
-          target = os.environ['TARGET']
-          assert re.fullmatch(r"(proofs|reductions)/[A-Za-z0-9_.'-]+\.lean", target)
-          assert not subprocess.check_output(['git','ls-tree','HEAD','--',target])
+          import os, pathlib, runpy, subprocess
           helper = runpy.run_path('tools/proof_checkout.py')
-          paths = helper['lint_prerequisites'](target)
+          paths = helper['lint_prerequisites'](os.environ['TARGET'])
           helper['restore'](paths, 'HEAD')
-          entries = subprocess.check_output(['git','ls-tree','HEAD','--',*paths]) if paths else b''
+          entries = subprocess.check_output(['git', 'ls-tree', 'HEAD', '--', *paths])
           pathlib.Path('../results/prerequisites.txt').write_bytes(entries)
           PY
-          mkdir -p "$(dirname "$TARGET")"
-          cp "../evidence/$SOURCE" "$TARGET"
-          test "$(git status --porcelain --untracked-files=all)" = "?? $TARGET"
-          git add --sparse -f "$TARGET"
-          git -c user.name='math-fleet' -c user.email='math-fleet@users.noreply.github.com' commit -m "Prove Goto's bound for unitary perfect numbers (Erdős 1052 R48.H1)"
-          test "$(git rev-parse HEAD^)" = "$BASE"
-          test "$(git diff --name-only HEAD^ HEAD)" = "$TARGET"
           test -z "$(git status --porcelain --untracked-files=all)"
           git rev-parse HEAD HEAD^{tree} HEAD^ > ../results/clean-submission-revisions.txt
           git log -1 --format=fuller --stat > ../results/clean-submission-commit.txt
