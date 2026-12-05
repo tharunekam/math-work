@@ -1,0 +1,102 @@
+name: W382 certify the complete 22-point contiguous catalogue
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-complete-suffix22.yml'
+      - 'research/math-fleet/workers/w382/affine/complete22.py'
+permissions:
+  contents: read
+concurrency:
+  group: w382-complete-suffix22
+  cancel-in-progress: false
+env:
+  WORKER: research/math-fleet/workers/w382
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      runner: ${{ steps.plan.outputs.runner }}
+      minutes: ${{ steps.plan.outputs.minutes }}
+      lanes: ${{ steps.plan.outputs.lanes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w382
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - id: plan
+        run: |
+          g++ -std=c++20 -O2 "$WORKER/span/outer_search.cpp" -o enum45
+          ./enum45 --catalogue 45 22 words.bin
+          python "$WORKER/affine/complete22.py" calibrate words.bin plan.json
+          gzip -n -2 -c words.bin > words.bin.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: suffix22-inputs
+          path: |
+            plan.json
+            words.bin.gz
+          if-no-files-found: error
+  certificates:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ${{ needs.plan.outputs.runner }}
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.minutes) }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w382/affine
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: suffix22-inputs
+      - name: Generate and independently check every retained integer certificate
+        run: |
+          gzip -dc words.bin.gz > words.bin
+          python "$WORKER/affine/complete22.py" lane words.bin certified --index "${{ matrix.lane }}" --lanes "${{ needs.plan.outputs.lanes }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: suffix22-certified-${{ matrix.lane }}
+          path: certified/
+          if-no-files-found: error
+  join:
+    needs: [plan, certificates]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w382/affine
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --only-binary=:all: numpy==2.3.5 scipy==1.17.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: suffix22-inputs
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: suffix22-certified-*
+          path: certified/
+          merge-multiple: true
+      - run: |
+          gzip -dc words.bin.gz > words.bin
+          python "$WORKER/affine/complete22.py" join certified plan.json --catalogue words.bin
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: suffix22-complete-${{ github.sha }}
+          path: certified/all-22-result.json
+          if-no-files-found: error
