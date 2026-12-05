@@ -29,32 +29,44 @@ private theorem fiber_le_piece (S : Set Host) (i : ℕ) :
   rw [hy,hy]
   exact hxz
 
-private theorem rank_strict : StrictMono (fun n : ℕ => typeLT (Row n)) := by
+private abbrev rank (n : ℕ) : Ordinal.{0} := typeLT (Row n)
+private abbrev sliceRank (S : Set Host) (n : ℕ) : Ordinal.{0} := typeLT (piece S n)
+
+private theorem rank_eq (n : ℕ) :
+    rank n = (typeLT Alphabet) ^ (n : Ordinal.{0}) :=
+  (tupleType Alphabet n).trans (opow_natCast (typeLT Alphabet) n).symm
+
+private theorem fitPiece (S : Set Host) (n i : ℕ) (h : rank n ≤ sliceRank S i) :
+    ∃ g : Row n → piece S i, StrictMono g :=
+  Erdos591Proof.fit (X := Row n) (Y := piece S i) h
+
+private theorem rank_strict : StrictMono rank := by
   intro i j hij
-  rw [tupleType,tupleType,← opow_natCast,← opow_natCast]
+  rw [rank_eq i,rank_eq j]
   exact (opow_lt_opow_iff_right (one_lt_two.trans_le Fact.out)).mpr (Nat.cast_lt.mpr hij)
 
 theorem late_slice (S : Set Host) (full : typeLT S = target) (n k : ℕ) :
     ∃ i ≥ k, typeLT (Row n) ≤ typeLT (piece S i) := by
-  let m := max n k + 1
-  have high : ∃ i, typeLT (Row m) ≤ typeLT (piece S i) := by
+  let m : ℕ := max n k + 1
+  have high : ∃ i : ℕ, rank m ≤ sliceRank S i := by
     by_contra! low
     have mono : Monotone (fun x : S => x.val.len) := by
       intro x y hxy
       by_contra! h
       exact (not_lt_of_ge (show x.val ≤ y.val from hxy))
         ((Word.lt_iff _ _).mpr (Or.inl h))
-    have bound := W19PinningSuccessor.type_le_of_monotone_small_fibers (typeLT (Row m))
-      (by rw [row_type]; exact opow_pos _ omega0_pos)
-      (by rw [row_type]; exact isPrincipal_add_omega0_opow _)
+    have bound := W19PinningSuccessor.type_le_of_monotone_small_fibers (V := S) (rank m)
+      (by rw [show rank m = _ from row_type m]; exact opow_pos _ omega0_pos)
+      (by rw [show rank m = _ from row_type m]; exact isPrincipal_add_omega0_opow _)
       (fun x : S => x.val.len) mono
       (fun i => (fiber_le_piece S i).trans_lt (low i))
-    have below : typeLT (Row m) < target := by
-      rw [← host_type,Word.orderType,tupleType,← opow_natCast]
+    have below : rank m < target := by
+      rw [rank_eq m,← host_type,Word.orderType]
       exact (opow_lt_opow_iff_right (one_lt_two.trans_le Fact.out)).mpr (natCast_lt_omega0 m)
     exact (not_lt_of_ge (full.ge.trans bound)) below
   obtain ⟨i,hi⟩ := high
-  have hmi : m ≤ i := rank_strict.le_iff_le.mp (hi.trans (type_set_le _))
+  have sliceBound (j : ℕ) : sliceRank S j ≤ rank j := type_set_le _
+  have hmi : m ≤ i := rank_strict.le_iff_le.mp (hi.trans (sliceBound i))
   have hnm : n ≤ m := (Nat.le_max_left _ _).trans (Nat.le_succ _)
   have hkm : k ≤ m := (Nat.le_max_right _ _).trans (Nat.le_succ _)
   exact ⟨i,hkm.trans hmi,(rank_strict.monotone hnm).trans hi⟩
@@ -68,12 +80,12 @@ theorem cofinal_copies (S : Set Host) (full : typeLT S = target) :
   choose p bound big using late_slice S full
   let f : ℕ → ℕ := Nat.rec (p 0 0) (fun n prev => p (n+1) (prev+1))
   have inc : StrictMono f := strictMono_nat_of_lt_succ (fun n => bound (n+1) (f n+1))
-  have fit (n : ℕ) : typeLT (Row n) ≤ typeLT (piece S (f n)) := by
+  have fit (n : ℕ) : rank n ≤ sliceRank S (f n) := by
     cases n with
     | zero => exact big 0 0
     | succ n => exact big (n+1) (f n+1)
-  let e (n : ℕ) := Classical.choice (type_le_iff'.mp (fit n))
-  exact ⟨f,inc,fun n x => (e n x).val,fun n _ _ h => (e n).map_rel_iff.mpr h,
+  choose e he using fun n : ℕ => fitPiece S n (f n) (fit n)
+  exact ⟨f,inc,fun n x => (e n x).val,fun n _ _ h => he n h,
     fun n x => (e n x).property⟩
 
 /-- A graph on the cubic host has a full independent set precisely when it
