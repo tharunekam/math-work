@@ -32,3 +32,4 @@ for line in sys.stdin:
         if max(sum(map(abs,c)) for c in zip(*m))<3:continue
         bins[det(m)]+=1
 print("families",families,"histogram",dict(sorted(bins.items())))
+
