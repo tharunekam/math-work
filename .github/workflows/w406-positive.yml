@@ -14,6 +14,7 @@ on:
       - research/math-fleet/workers/w406/positive/PositiveReflectionRows.lean
       - research/math-fleet/workers/w406/positive/render_outer.py
       - research/math-fleet/workers/w406/positive/build_forest_facts.py
+      - research/math-fleet/workers/w406/positive/fallback/**
 permissions:
   contents: read
 jobs:
@@ -48,7 +49,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && !contains(github.event.head_commit.message, '[fallback]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -484,3 +485,101 @@ jobs:
             if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
           done
           exit 1
+
+  fallback:
+    if: contains(github.event.head_commit.message, '[fallback]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    concurrency:
+      group: math-fleet-w406-fallback
+      cancel-in-progress: true
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    env:
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: research/math-fleet/workers/w406/positive/fallback
+      PROOF: reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.R1.lean
+    steps:
+      - name: Read the claimed worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/fallback/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Read the upstream checker and the registered reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Construct and lint the exact clean four-file fallback
+        run: python3 "work/$WORKER/check_fallback.py" stage "$GITHUB_WORKSPACE"
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run the untouched stock checker on the reduction and all three child proofs
+        run: python3 "work/$WORKER/check_fallback.py" check "$GITHUB_WORKSPACE"
+      - name: Commit the checker evidence to the claimed worker
+        if: always() && hashFiles('results/verdict.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          from datetime import datetime, timezone
+          results = pathlib.Path("results")
+          files = {p.name: p.read_text() for p in results.iterdir() if p.name != "cache.log" and p.is_file()}
+          verdict = json.loads(files["verdict.json"])["verdict"]
+          receipt = {"verified_at": datetime.now(timezone.utc).isoformat(), "worker_commit": os.environ["GITHUB_SHA"], "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"], "mathlib": os.environ["MATHPIN"], "target": os.environ["PROOF"], "workflow_run": os.environ["GITHUB_RUN_ID"], "files": files}
+          encoded = base64.b64encode((json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode()).decode()
+          path = f"{os.environ['WORKER']}/verification/{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          data = {"branch": "research/math-fleet/w406", "message": f"Erdos1052 prime-43: record fallback stock checker {verdict} and exact source hashes (0 sorry)", "content": encoded}
+          subprocess.run(["gh", "api", "--method", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}", "--input", "-"], input=json.dumps(data), text=True, stdout=subprocess.DEVNULL, check=True)
+          PY
+      - name: Preserve complete checker diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-fallback-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
