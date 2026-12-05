@@ -56,19 +56,21 @@
     "site_exact_path_present": false
   },
   "verified_helpers": {
-    "unique_declarations": 11,
+    "unique_declarations": 14,
     "source_commits": [
       "ef73485f77b5a1149d997273f6fab459d566fec1",
       "e117a964ab564ead93998bcdbd8fe26fc29d9be1",
-      "e29617a010353f68f03f1b093dc5ea87ed187b62"
+      "e29617a010353f68f03f1b093dc5ea87ed187b62",
+      "88bc184cf1a008542c3e6f38defc4fac58fe8b98"
     ],
     "runs": [
       "https://github.com/tharunekam/math-work/actions/runs/47485576722",
       "https://github.com/tharunekam/math-work/actions/runs/47487592101",
-      "https://github.com/tharunekam/math-work/actions/runs/47489908222"
+      "https://github.com/tharunekam/math-work/actions/runs/47489908222",
+      "https://github.com/tharunekam/math-work/actions/runs/47490332160"
     ],
     "receipt": "research/math-fleet/workers/w92/STATE.json#checker_receipts",
-    "latest_warnings": 1,
+    "latest_warnings": 0,
     "axioms": "propext, Quot.sound, Classical.choice only",
     "declarations": [
       "W92.FiniteExclusion.avoid_finite_weird_of_infinite",
@@ -77,6 +79,9 @@
       "W92.FiniteExclusion.weird_divisor_eq_of_primitive",
       "W92.FloorPrime.infinitude_of_unbounded_primePairs",
       "W92.FloorPrime.primitiveWeird_of_primePair",
+      "W92.Pseudoperfect.composite_cofactor",
+      "W92.Pseudoperfect.positive_multiple",
+      "W92.Pseudoperfect.twoPow_mul_small_prime",
       "W92.R2Arithmetic.evenFloorPartner",
       "W92.R2Arithmetic.excessComplement",
       "W92.R2Arithmetic.floorFamilyCutoff",
@@ -88,7 +93,7 @@
   "checker_receipts": {
     "problem_id": "Erdos470.erdos_470.parts.ii",
     "worker": "w92",
-    "scope": "Exploratory Lean compilation of nine distinct helper declarations. Checker output was read from the original GitHub jobs.",
+    "scope": "Exploratory Lean compilation of 14 distinct helper declarations. The linked per-run archives preserve the original checker output and axiom reports.",
     "command": "lake env lean --json FleetExplore_<source_index>.lean",
     "research_root_sorry_count": 1,
     "root_proved": false,
@@ -819,19 +824,182 @@
         ],
         "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47489908222/explore-0.stdout.log",
         "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47489908222"
+      },
+      {
+        "run": 47490332160,
+        "job": 145581363748,
+        "artifact_id": 15920441593,
+        "artifact_zip_sha256": "78a825a3187d04f2770994d3a1b71fd29ca46013a5a09e3512b80b0814328644",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47490332160",
+        "checker_result": {
+          "axiom_audits": [
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.twoPow_mul_small_prime",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.positive_multiple",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.Pseudoperfect.composite_cofactor",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "checker_commit": "ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc",
+          "compile_exit_codes": [
+            0
+          ],
+          "evidence_commit": "88bc184cf1a008542c3e6f38defc4fac58fe8b98",
+          "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "github_run_attempt": "1",
+          "github_run_id": "47490332160",
+          "github_sha": "88bc184cf1a008542c3e6f38defc4fac58fe8b98",
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "mode": "explore",
+          "official_checked": false,
+          "schema_version": 1,
+          "status": "exploratory_compile_passed",
+          "upstream_merged": false
+        },
+        "displayed_lean_diagnostics": [
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_796c068ca6ea4902393709c4d495b5b2",
+            "endPos": {
+              "column": 6,
+              "line": 118
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 118
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.twoPow_mul_small_prime' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 119
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 119
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_ce36cacf597f8a14c2d0523844624a94",
+            "endPos": {
+              "column": 6,
+              "line": 120
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 120
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.positive_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 121
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 121
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_f7f098c8561cda79b44db2aa141b862f",
+            "endPos": {
+              "column": 6,
+              "line": 122
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 122
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.Pseudoperfect.composite_cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 123
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 123
+            },
+            "severity": "information"
+          }
+        ],
+        "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490332160/explore-0.stdout.log",
+        "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47490332160"
       }
     ]
   },
   "raw_checker_receipts": {
     "index": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/original-replay-index.json",
     "replay_run_id": 47489369948,
-    "artifacts": 5,
-    "verified_raw_checksum_rows": 153,
+    "artifacts": 6,
+    "verified_raw_checksum_rows": 176,
     "official_checked": false,
-    "latest_replay_run_id": 47490360557,
+    "latest_replay_run_id": 47490640492,
     "replay_run_ids": [
       47489369948,
-      47490360557
+      47490360557,
+      47490640492
     ]
   }
 }
