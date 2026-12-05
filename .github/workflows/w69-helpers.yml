@@ -1,8 +1,8 @@
-name: Check w69 standalone Lean helpers
+name: Verify sharp regular Sidon growth in every base
 
 'on':
   push:
-    branches: ['research/math-fleet/w69']
+    branches: ['verification/w69-regular-sharpness']
     paths:
       - '.github/workflows/w69-helpers.yml'
       - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/*.lean'
@@ -10,7 +10,7 @@ name: Check w69 standalone Lean helpers
       - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/helpers.json'
 
 concurrency:
-  group: w69-standalone-research-proofs
+  group: w69-regular-sharpness
   cancel-in-progress: true
 
 permissions:
