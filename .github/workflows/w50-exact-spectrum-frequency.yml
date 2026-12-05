@@ -1,0 +1,97 @@
+name: W50 check exact census frequencies and word recognition
+on:
+  push:
+    branches: [evidence/erdos-132-w50-extreme-layer-count]
+    paths:
+      - .github/workflows/w50-exact-spectrum-frequency.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExactSpectrumFrequency.lean
+permissions:
+  contents: read
+jobs:
+  cover:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    concurrency:
+      group: w50-exact-spectrum-frequency-${{ matrix.runner }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 71b418381e3de606ae9de79f9fdb6e726c7c22f8
+          path: fleet
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout: |
+            statements
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the exact Lean toolchain and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lake exe cache get
+      - name: Verify the exact W50 modules and indexed realization bridge
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAStatements
+          packet=research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+          units=(ExtensionCensusCore ThirteenCutCore ExtensionCensusGeometry)
+          for u in "${units[@]}"; do cp "fleet/$packet/$u.lean" formal/; done
+          cp "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/ExactSpectrumFrequency.lean" formal/
+          cp upstream/statements/erdos-132.lean formal/OMAStatements/S_erdos_132.lean
+          sha256sum upstream/statements/erdos-132.lean fleet/"$packet"/{ExtensionCensusCore,ThirteenCutCore,ExtensionCensusGeometry}.lean "evidence/$packet/IndexedOctalEncoding.lean" "evidence/$packet/PackedTriangle.lean" "evidence/$packet/FinitePaletteCensus.lean" "evidence/$packet/SpectrumPacking.lean" "evidence/$packet/ExactSpectrumFrequency.lean" | tee results/source-hashes.txt
+          for q in fleet upstream evidence formal; do git -C "$q" rev-parse HEAD; done | tee results/commits.txt
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean --version | tee ../results/version.txt
+          for u in OMAStatements/S_erdos_132 "${units[@]}" IndexedOctalEncoding FinitePaletteCensus PackedTriangle SpectrumPacking; do
+            echo "lean -o $u.olean $u.lean"
+            lean -o "$u.olean" "$u.lean" 2>&1 | tee "../results/$(basename "$u").log"
+          done
+          echo 'lean -o ExactSpectrumFrequency.olean ExactSpectrumFrequency.lean' | tee ../results/command.txt
+          lean -o ExactSpectrumFrequency.olean ExactSpectrumFrequency.lean 2>&1 | tee ../results/kernel.log
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          out=Path('../results/kernel.log').read_text()
+          expected={'ExtensionCensus.frequency_exact','SpectrumPacking.Presentation.exact_count','SpectrumPacking.Presentation.seven_count','PackedTriangle.ext_octalDigits','PackedTriangle.ext_colours','PackedTriangle.packLabels_eq_of_colours'}
+          found=dict(re.findall(r"'Erdos132\.([^']+)' depends on axioms: \[([^\]]*)\]",out))
+          found.update(dict.fromkeys(re.findall(r"'Erdos132\.([^']+)' does not depend on any axioms",out),''))
+          assert expected==set(found),found
+          assert all({x.strip() for x in v.split(',') if x.strip()} <= {'propext','Classical.choice','Quot.sound'} for v in found.values()),found
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-spectrum-frequency-${{ matrix.runner }}
+          path: results/
