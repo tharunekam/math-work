@@ -34,7 +34,8 @@ theorem exists_finiteGalois_zero_restriction
   letI := hfin
   letI := hnormal
   letI : IsGalois K F := ⟨⟩
-  have hdegree := F.finrank_eq_fixingSubgroup_index
+  have hdegree : Module.finrank K F = F.fixingSubgroup.index :=
+    IntermediateField.finrank_eq_fixingSubgroup_index (F := K) (E' := AlgebraicClosure K) (L := F)
   exact ⟨F, hfin, inferInstance, F.fixingSubgroup_isOpen, inferInstance,
     ⟨by rw [← hdegree]; exact Module.finrank_pos.ne'⟩, hdegree.symm, fun _ h => hzero h⟩
 
