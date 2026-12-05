@@ -1,0 +1,39 @@
+name: Check forced supplier arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w154]
+    paths:
+      - '.github/workflows/w154-supplier-arithmetic.yml'
+      - 'research/math-fleet/workers/w154/valuation53/ForcedSupplierArithmetic.lean'
+      - 'research/math-fleet/workers/w154/valuation53/CunninghamSupplierFactors.lean'
+      - 'research/math-fleet/workers/w154/valuation53/check_supplier_arithmetic.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SRC: research/math-fleet/workers/w154/valuation53
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53
+      - name: Restore the pinned Lean 4.33.1 compiler
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Compile each module and check every named axiom report
+        run: |
+          python3 "$SRC/check_supplier_arithmetic.py" "$SRC" "$RUNNER_TEMP/supplier-results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 'supplier-arithmetic-${{ github.sha }}-${{ github.run_attempt }}'
+          path: '${{ runner.temp }}/supplier-results'
+          if-no-files-found: warn
