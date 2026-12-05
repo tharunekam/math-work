@@ -101,12 +101,15 @@ def run():
     previous=None
     for round_id in range(1,13):
         if previous is not None:
+            seen=sha
             for poll in range(120):
                 candidate=api("git/ref/heads/"+BRANCH)["object"]["sha"]
-                now=source(candidate)
-                if any(now[n][0]!=previous[n][0] for n in FILES):
-                    sha=candidate
-                    break
+                if candidate!=seen:
+                    seen=candidate
+                    now=source(candidate)
+                    if any(now[n][0]!=previous[n][0] for n in FILES):
+                        sha=candidate
+                        break
                 time.sleep(20)
             else:
                 raise SystemExit("No changed proof source after 40 minutes")
