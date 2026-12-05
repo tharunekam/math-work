@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
-DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares', 'Infinite.lean': 'MO511399.Three.unbounded'}
+DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares', 'Infinite.lean': 'MO511399.Three.unbounded', 'Five.lean': 'MO511399.Sadowski.unbounded_five'}
 
 def main():
     project, out = map(Path, sys.argv[1:])
