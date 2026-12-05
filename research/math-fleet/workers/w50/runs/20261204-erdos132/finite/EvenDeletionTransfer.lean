@@ -104,7 +104,8 @@ theorem even_of_balanced_deletions (A : Finset Plane) (m : ℕ) (atLeast : 3 ≤
   have om : o∈A.erase u := mem_erase.mpr ⟨ou,ho⟩
   have cs : S.card=2*m-2 := by
     change ((A.erase o).erase u).card=2*m-2
-    rw [card_erase_of_mem um,card_erase_of_mem ho,size] <;> omega
+    rw [card_erase_of_mem um,card_erase_of_mem ho,size]
+    omega
   have iU : insert u S = A.erase o := insert_erase um
   have iO : insert o S = A.erase u := by
     change insert o ((A.erase o).erase u)=A.erase u
