@@ -31,16 +31,15 @@ theorem cross_translation (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1) {n i j : �
 
 /-- For any fixed width, small upper averages at each nonzero lag simultaneously
 bound every off-diagonal entry of the actual signed window correlation table. -/
-theorem uniform_cross (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1)
-    (decay : ∀ d A : ℕ, 0<d → 0<A → ∃ m : ℕ, ∀ n : ℕ, m≤n → (A:ℤ)*lag f n d ≤ n)
-    (h A : ℕ) (hA : 0<A) :
+theorem uniform_cross_bounded (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1)
+    (h A : ℕ) (decay : ∀ d : ℕ, 0<d → d<h → ∃ m : ℕ, ∀ n : ℕ, m≤n → ((2*A:ℕ):ℤ)*lag f n d ≤ n) :
     ∃ m : ℕ, ∀ n : ℕ, m≤n → ∀ i j : ℕ, i<h → j<h → i≠j → (A:ℤ)*cross f n i j ≤ n := by
   classical
-  have each (d : ℕ) : ∃ m : ℕ, ∀ n : ℕ, m≤n → 0<d → ((2*A:ℕ):ℤ)*lag f n d ≤ n := by
-    by_cases hd : 0<d
-    · obtain ⟨m,hm⟩ := decay d (2*A) hd (by omega)
-      exact ⟨m,fun n hn _ => hm n hn⟩
-    · exact ⟨0,fun _ _ hp => False.elim (hd hp)⟩
+  have each (d : ℕ) : ∃ m : ℕ, ∀ n : ℕ, m≤n → 0<d → d<h → ((2*A:ℕ):ℤ)*lag f n d ≤ n := by
+    by_cases good : 0<d ∧ d<h
+    · obtain ⟨m,hm⟩ := decay d good.1 good.2
+      exact ⟨m,fun n hn _ _ => hm n hn⟩
+    · exact ⟨0,fun _ _ hd dh => False.elim (good ⟨hd,dh⟩)⟩
   choose M cert using each
   refine ⟨max ((range h).sup M) (4*A*h),?_⟩
   intro n hn
@@ -48,7 +47,7 @@ theorem uniform_cross (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1)
   have ordered (i j : ℕ) (ij : i<j) (jh : j<h) : (A:ℤ)*cross f n i j ≤ n := by
     have dist : j-i ∈ range h := mem_range.mpr (by omega)
     have before : M (j-i)≤n := le_trans (Finset.le_sup (f := M) dist) (le_trans (le_max_left ..) hn)
-    have small := cert (j-i) n before (by omega)
+    have small := cert (j-i) n before (by omega) (mem_range.mp dist)
     push_cast at small
     have e := (abs_le.mp (cross_translation f unit (n:=n) (Nat.le_of_lt ij))).2
     have scaled := mul_le_mul_of_nonneg_left e (show (0:ℤ)≤2*A by positivity)
@@ -59,6 +58,12 @@ theorem uniform_cross (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1)
   rcases lt_or_gt_of_ne diff with a|a
   · exact ordered i j a hj
   · rw [cross_swap]; exact ordered j i a hi
+
+theorem uniform_cross (f : ℕ → ℤ) (unit : ∀ t, |f t|≤1)
+    (decay : ∀ d A : ℕ, 0<d → 0<A → ∃ m : ℕ, ∀ n : ℕ, m≤n → (A:ℤ)*lag f n d ≤ n)
+    (h A : ℕ) (ha : 0<A) :
+    ∃ m : ℕ, ∀ n : ℕ, m≤n → ∀ i j : ℕ, i<h → j<h → i≠j → (A:ℤ)*cross f n i j ≤ n :=
+  uniform_cross_bounded f unit h A (fun d hd _ => decay d (2*A) hd (by omega))
 
 theorem diagonal_column (n i : ℕ) : cross column n i i = (n:ℤ) := by
   unfold cross
@@ -109,6 +114,42 @@ theorem registered_of_lags (decay : ∀ d A : ℕ, 0<d → 0<A → ∃ m : ℕ, 
   rw [←val]
   exact hm n hn i j hi hj ne
 
+/-- At resolution k, the discrepancy bound needs only the first 8k²−1 positive lags.
+The upper correlation threshold is the reciprocal of 16k². -/
+theorem finite_lags_at_precision (k : ℕ) (hk : 1≤k)
+    (small : ∀ d : ℕ, 0<d → d<2*(2*k)^2 → ∃ m : ℕ, ∀ n : ℕ, m≤n →
+      ((2*(2*(2*k)^2):ℕ):ℤ)*lag column n d ≤ n) :
+    ∃ m : ℕ, ∀ n : ℕ, m≤n → (k:ℤ)*|shift column n 0| ≤ n := by
+  let h := 2*(2*k)^2
+  have pos : 0<h := by dsimp [h]; positivity
+  obtain ⟨m,hm⟩ := uniform_cross_bounded column column_unit h h small
+  refine ⟨max m (4*k*h),?_⟩
+  intro n hn
+  have m0 : m≤n := le_trans (le_max_left ..) hn
+  have edge : 4*k*h≤n := le_trans (le_max_right ..) hn
+  have val : (h:ℤ)=2*(2*(k:ℤ))^2 := by simp [h]
+  apply finite_discrepancy pos (by exact_mod_cast edge)
+  apply pair_budget (by positivity) val.ge
+  intro i j hi hj ne
+  rw [←val]
+  exact hm n m0 i j hi hj ne
+
+/-- Recurring failure at resolution k forces recurring positive correlation at one
+fixed, explicit-range lag. The lag cannot vary with the growing observation horizon. -/
+theorem recurring_bias_forces_fixed_lag (k : ℕ) (hk : 1≤k)
+    (bias : ∀ m : ℕ, ∃ n : ℕ, m≤n ∧ (n:ℤ)<(k:ℤ)*|shift column n 0|) :
+    ∃ d : ℕ, 0<d ∧ d<2*(2*k)^2 ∧ ∀ m : ℕ, ∃ n : ℕ, m≤n ∧
+      (n:ℤ)<((2*(2*(2*k)^2):ℕ):ℤ)*lag column n d := by
+  classical
+  by_contra h
+  have small (d : ℕ) (hd : 0<d) (dh : d<2*(2*k)^2) :
+      ∃ m : ℕ, ∀ n : ℕ, m≤n → ((2*(2*(2*k)^2):ℕ):ℤ)*lag column n d ≤ n := by
+    by_contra! large
+    exact h ⟨d,hd,dh,large⟩
+  obtain ⟨m,bound⟩ := finite_lags_at_precision k hk small
+  obtain ⟨n,hn,gt⟩ := bias m
+  exact (not_lt_of_ge (bound n hn)) gt
+
 end Rule30Temporal
 
 #print axioms Rule30Temporal.cross_swap
@@ -117,3 +158,7 @@ end Rule30Temporal
 #print axioms Rule30Temporal.diagonal_column
 #print axioms Rule30Temporal.pair_budget
 #print axioms Rule30Temporal.registered_of_lags
+
+#print axioms Rule30Temporal.uniform_cross_bounded
+#print axioms Rule30Temporal.finite_lags_at_precision
+#print axioms Rule30Temporal.recurring_bias_forces_fixed_lag
