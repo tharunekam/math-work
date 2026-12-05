@@ -1,0 +1,122 @@
+name: W67 full weighted four-color template bound
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/four-color-lean/request.json]
+permissions:
+  contents: read
+env:
+  TASK: worker/research/math-fleet/workers/w67/four-color-lean
+  PACKET: worker/research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/four-color-templates/lean-1733-source.tar.zst
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/four-color-lean/
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/four-color-templates/lean-1733-source.tar.zst
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib tactic imports
+        run: bash "$TASK/setup.sh"
+      - name: Compile selected modules and audit their exported axioms
+        run: |
+          set -euo pipefail
+          python3 -I "$TASK/check_fourcolor.py" gate "$PACKET" build --formal formal --out result
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-four-color-gate
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  part:
+    needs: gate
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/four-color-lean/
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/four-color-templates/lean-1733-source.tar.zst
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib tactic imports
+        run: bash "$TASK/setup.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w67-four-color-gate
+          path: restored/w67-four-color-gate
+      - name: Compile selected modules and audit their exported axioms
+        run: |
+          set -euo pipefail
+          python3 -I "$TASK/check_fourcolor.py" part${{ matrix.shard }} "$PACKET" build --formal formal --out result --inputs restored/w67-four-color-*
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-four-color-part${{ matrix.shard }}
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
+  final:
+    needs: [gate, part]
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/four-color-lean/
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/four-color-templates/lean-1733-source.tar.zst
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore pinned Lean and Mathlib tactic imports
+        run: bash "$TASK/setup.sh"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w67-four-color-*
+          path: restored
+      - name: Compile selected modules and audit their exported axioms
+        run: |
+          set -euo pipefail
+          python3 -I "$TASK/check_fourcolor.py" final "$PACKET" build --formal formal --out result --inputs restored/w67-four-color-*
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-four-color-final
+          path: result/
+          if-no-files-found: warn
+          retention-days: 30
