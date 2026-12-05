@@ -18,19 +18,19 @@ jobs:
           git init -q planning
           cd planning
           git remote add origin https://github.com/tharunekam/math-work.git
-          git fetch -q --no-tags --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w39:refs/remotes/origin/w39 8a85c5629f219451180424e93bdf8a57df86b2f3
+          git fetch -q --no-tags --depth=1 origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w39:refs/remotes/origin/w39 b3d1c02df19ff611f09db16196e825ef6adc1072
           head=$(git rev-parse refs/remotes/origin/agent-operations)
           legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
           worker=$(git rev-parse refs/remotes/origin/w39)
           test "$worker" = 017cf353a99e432d1e423070d9b0c46962afcdcd
           git show "$head:research/agent-operations/CONTROL.json" > state.json
           git show "$legacy:research/math-fleet/CONTROL.json" > legacy.json
-          git show 8a85c5629f219451180424e93bdf8a57df86b2f3:tools/agent_claims.py > agent_claims.py
+          git show b3d1c02df19ff611f09db16196e825ef6adc1072:tools/agent_claims.py > agent_claims.py
           test "$(git hash-object agent_claims.py)" = 542477b7681c3b2c082689038e4fd6d59bc5a66b
           python3 - <<'PY'
           import datetime, json
           from pathlib import Path
-          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t1310z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+          action = {"op":"claim","track":"lefttosolve","task":"oeis-a154404","run_id":"w39-recovery-20261205t2232z","now":datetime.datetime.now(datetime.timezone.utc).isoformat()}
           Path("action.json").write_text(json.dumps(action)+"\n")
           PY
           python3 agent_claims.py --state state.json --action action.json --head "$head" --blob "$(git hash-object state.json)" --legacy-state legacy.json --legacy-head "$legacy" --legacy-blob "$(git hash-object legacy.json)" > proposal.json
