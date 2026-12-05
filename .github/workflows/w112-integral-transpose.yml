@@ -16,6 +16,7 @@ on:
       - research/math-fleet/workers/w112/gen2/RegisteredDualTreeCriterion.lean
       - research/math-fleet/workers/w112/gen2/PhysicalSpanningRows.lean
       - research/math-fleet/workers/w112/gen2/MooreSectorTrees.lean
+      - research/math-fleet/workers/w112/gen2/DualPhysicalSurjectivity.lean
       - research/math-fleet/workers/w112/gen2/RegisteredPhysicalCriterion.lean
       - research/math-fleet/workers/w112/EightVertexWitness.lean
       - research/math-fleet/workers/w112/gen2/AugmentedRelativeExact.lean
@@ -46,6 +47,7 @@ jobs:
             /research/math-fleet/workers/w112/gen2/RegisteredDualTreeCriterion.lean
             /research/math-fleet/workers/w112/gen2/PhysicalSpanningRows.lean
             /research/math-fleet/workers/w112/gen2/MooreSectorTrees.lean
+            /research/math-fleet/workers/w112/gen2/DualPhysicalSurjectivity.lean
             /research/math-fleet/workers/w112/gen2/RegisteredPhysicalCriterion.lean
             /research/math-fleet/workers/w112/EightVertexWitness.lean
             /research/math-fleet/workers/w112/RelativeChains.lean
@@ -143,7 +145,7 @@ jobs:
           stage("shapework","research/math-fleet/support/mo364725-dual-shape/DualShape.lean","DualShape","ed16e844b10c4006feb86e2e167cffd2c9a7d5cb9b97b544473774c3a7aeab40")
           stage("gluing","research/math-fleet/workers/w01/runs/20261203-9b970b7031c0-mo364725/general-phase3/gluing/Gluing.lean","Gluing","f100d646632a7f265e223a82df7bcb8645966262f749f1e864894513689f167a")
           stage("treework","research/math-fleet/support/mo364725-codim-one/CodimTree.lean","CodimTree","f8f5023a60a3bec92f3d20d28cd9458470ab73770821359d33181c5ad5eec45b")
-          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift","gen2/ComplementGrades","gen2/RegisteredAlexanderDual","gen2/RegisteredDualTreeCriterion","gen2/PhysicalSpanningRows","gen2/RegisteredPhysicalCriterion","gen2/MooreSectorTrees"):
+          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift","gen2/ComplementGrades","gen2/RegisteredAlexanderDual","gen2/RegisteredDualTreeCriterion","gen2/PhysicalSpanningRows","gen2/RegisteredPhysicalCriterion","gen2/MooreSectorTrees","gen2/DualPhysicalSurjectivity"):
               stage("worker","research/math-fleet/workers/w112/"+src+".lean",src.split("/")[-1])
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -201,7 +203,7 @@ jobs:
           result["RelativeChains"]=ok and compile_module("RelativeChains")
           result["Gluing"]=ok and compile_module("Gluing",strict=False)
           result["CodimTree"]=result["RelativeChains"] and compile_module("CodimTree")
-          for module in ("IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift","ComplementGrades","SignedFaceIncidence","SignedFaceTranspose","DualShape","RegisteredAlexanderDual","RegisteredDualTreeCriterion","PhysicalSpanningRows","RegisteredPhysicalCriterion","MooreSectorTrees"):
+          for module in ("IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift","ComplementGrades","SignedFaceIncidence","SignedFaceTranspose","DualShape","RegisteredAlexanderDual","RegisteredDualTreeCriterion","PhysicalSpanningRows","RegisteredPhysicalCriterion","MooreSectorTrees","DualPhysicalSurjectivity"):
               path=Path(module+".lean")
               if not path.exists():
                   raise RuntimeError("missing staged module")
@@ -230,6 +232,8 @@ jobs:
               if module=="PhysicalSpanningRows":
                   prerequisite=result["AugmentedRelativeExact"]
               if module=="RegisteredPhysicalCriterion":
+                  prerequisite=result["PhysicalSpanningRows"] and result["RegisteredDualTreeCriterion"]
+              if module=="DualPhysicalSurjectivity":
                   prerequisite=result["PhysicalSpanningRows"] and result["RegisteredDualTreeCriterion"]
               module_ok=prerequisite and compile_module(module) and audit(module,names)
               result[module]=module_ok
@@ -276,7 +280,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms","ComplementGrades","ComplementGrades-axioms","SignedFaceIncidence","SignedFaceIncidence-axioms","SignedFaceTranspose","SignedFaceTranspose-axioms","DualShape","DualShape-axioms","RegisteredAlexanderDual","RegisteredAlexanderDual-axioms","RegisteredDualTreeCriterion","RegisteredDualTreeCriterion-axioms","PhysicalSpanningRows","PhysicalSpanningRows-axioms","RegisteredPhysicalCriterion","RegisteredPhysicalCriterion-axioms","MooreSectorTrees","MooreSectorTrees-axioms") for e in (".log",".json")}
+          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms","ComplementGrades","ComplementGrades-axioms","SignedFaceIncidence","SignedFaceIncidence-axioms","SignedFaceTranspose","SignedFaceTranspose-axioms","DualShape","DualShape-axioms","RegisteredAlexanderDual","RegisteredAlexanderDual-axioms","RegisteredDualTreeCriterion","RegisteredDualTreeCriterion-axioms","PhysicalSpanningRows","PhysicalSpanningRows-axioms","RegisteredPhysicalCriterion","RegisteredPhysicalCriterion-axioms","MooreSectorTrees","MooreSectorTrees-axioms","DualPhysicalSurjectivity","DualPhysicalSurjectivity-axioms") for e in (".log",".json")}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():
