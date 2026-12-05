@@ -37,7 +37,7 @@ theorem weighted_rectangle_in_label {V W A : Type*} [DecidableEq V] [DecidableEq
     change gridRule (colorOf G) (colorOf H) (f (lab (p i,q j)) (lab (p i',q j'))) (p i,q j) (p i',q j')=c
     rw [fill,fill]
     unfold gridRule
-    change (if p i=p i' then colorOf H (q j) (q j') else if q j=q j' then colorOf G (p i) (p i') else _)=c
+    change (if p i=p i' then colorOf H (q j) (q j') else if q j=q j' then colorOf G (p i) (p i') else f a a (colorOf G (p i) (p i')) (colorOf H (q j) (q j')))=c
     by_cases first:i=i'
     · subst i'
       rw [if_pos rfl]
