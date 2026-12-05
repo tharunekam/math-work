@@ -136,7 +136,10 @@ private theorem score_parity [Fintype G] (c : G → ℤ) (x : G → ℤ)
   classical
   refine ⟨∑ g, if x g = -1 then -c g else 0,?_⟩
   have h (g : G) : c g * x g = c g + 2*(if x g = -1 then -c g else 0) := by
-    rcases hx g with a | a <;> rw [a] <;> norm_num <;> ring
+    rcases hx g with a | a
+    · simp [a]
+    · rw [a]
+      norm_num <;> ring
   unfold score
   simp only [id_eq,h,Finset.sum_add_distrib,Finset.mul_sum]
 
