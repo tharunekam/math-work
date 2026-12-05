@@ -1,0 +1,119 @@
+name: Prove the complete six-site geometric root theorem
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-six-site-root.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/MixedGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternSoundness.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PatternRestriction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRooted.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBase.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyCoverage.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ReducedExcluded.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyPolicy.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBaseEncode.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageExtension.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCubes.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CubeEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageInduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageBaseGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/RootedEmbedding.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/RootedRangeInduction.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/AlgebraicCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_actual_exclusions.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_pattern_certificate.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four_colour_kernel.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four-colour-small.jsonl
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/four-6.jsonl.gz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/relaxed-nine-selected.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_early.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_level.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witness-manifest.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-5.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-6.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/integration/EarlyGeometryApplied.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-six-site-root-integration
+  cancel-in-progress: true
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - name: Read certificate sources and checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Prove four-to-six-site coverage with the actual algebraic exclusions and both full extension tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          export PACKET="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          check_one() {
+            local name="$1"
+            sha256sum "$name.lean"
+            echo "+ lean -j1 -o $name.olean $name.lean"
+            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }
+            cat "$name.log"
+            python "$PACKET/checks/audit_lean_log.py" "$name.lean" "$name.log" || return 1
+          }
+          for rel in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction certificates/CoverageCore certificates/CoverageRows certificates/CoverageCatalogue certificates/CoverageRooted certificates/CoverageBase certificates/EarlyCoverage certificates/ReducedExcluded certificates/EarlyPolicy certificates/CoverageBaseEncode certificates/CoverageEmbedding certificates/CoverageExtension certificates/CoverageCubes certificates/CubeEmbedding certificates/CoverageInduction certificates/CoverageBaseGeometry certificates/RootedEmbedding certificates/RootedRangeInduction certificates/EarlyGeometry certificates/AlgebraicCatalogue; do
+            name="${rel##*/}"
+            cp "$PACKET/$rel.lean" "$name.lean"
+            check_one "$name"
+          done
+          export -f check_one
+          PYTHONPATH="$PACKET/checks:$PACKET/certificates" python "$PACKET/certificates/emit_actual_exclusions.py" "$PACKET/certificates" "$RUNNER_TEMP/proofs"
+          cp "$RUNNER_TEMP/proofs/"*.lean .
+          xargs -P 2 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/proofs/exclusion-modules.txt"
+          check_one AllActualExclusions
+          for sites in 5 6; do
+            (cd "$PACKET/certificates" && python emit_early.py "$sites" "$RUNNER_TEMP/early-$sites")
+            cp "$RUNNER_TEMP/early-$sites/"*.lean .
+            xargs -P 4 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/early-$sites/roots.txt"
+            check_one "AllEarly$sites"
+          done
+          cp "$PACKET/certificates/integration/EarlyGeometryApplied.lean" .
+          check_one EarlyGeometryApplied
+          grep -F 'Erdos132.Coverage.EarlyGeometry.six_site_root' EarlyGeometryApplied.log

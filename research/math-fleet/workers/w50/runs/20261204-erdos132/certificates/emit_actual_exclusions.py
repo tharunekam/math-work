@@ -2,6 +2,7 @@
 import argparse
 import gzip
 import json
+import re
 from pathlib import Path
 
 from emit_pattern_certificate import emit_compact
@@ -50,6 +51,10 @@ for start in range(0, len(ids), 8):
         proof = emit_compact(row)
         if not proof.startswith(HEADER):
             raise ValueError("unrecognized import header")
+        for binder in ("hp", "hx"):
+            symbol = rf"\b{binder}\b"
+            if len(re.findall(symbol, proof)) == 1:
+                proof = re.sub(symbol, "_" + binder, proof)
         lines.append(proof.removeprefix(HEADER))
         n, pattern = row["n"], row["pattern"]
         k = 1 + max(pattern)
