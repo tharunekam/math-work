@@ -27,6 +27,10 @@ jobs:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w101/packing/r121
       - name: Run exact geometry search
+        if: >-
+          matrix.task == 'pair-networks' ||
+          (matrix.task == 'fixed-anchors' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py'))) ||
+          (matrix.task == 'composite-recipes' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py')))
         env:
           TASK: ${{ matrix.task }}
         run: |
@@ -41,7 +45,7 @@ jobs:
           python -c 'import ctypes; ctypes.CDLL("libz3.so.4")' || { sudo apt-get update -qq && sudo apt-get install -y libz3-4; }
           g++ -std=c++17 -O3 pack.cpp -o "$RUNNER_TEMP/w101-pack"
           case "$TASK" in
-            pair-networks) args=(joint_networks.py --milliseconds 650 --max-models 500);;
+            pair-networks) args=(joint_networks.py --milliseconds 90000 --max-models 16);;
             fixed-anchors) args=(prefix_complements.py "$RUNNER_TEMP/w101-pack" --cap 85 --milliseconds 1000 --max-models 500);;
             composite-recipes) args=(composite_balance.py "$RUNNER_TEMP/w101-pack");;
           esac
@@ -53,5 +57,5 @@ jobs:
         with:
           name: w101-composite-${{ matrix.task }}-${{ github.sha }}
           path: results/
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 30
