@@ -1,4 +1,4 @@
-import RegisteredTwisted
+import OMAStatements.S_mo_515077
 
 open scoped MatrixGroups
 open OMA.S_mo_515077
@@ -22,10 +22,6 @@ def atLevel (n : ℕ) (a : Letter) : SL(2, ZMod n) :=
 
 def IsTranslation (a : Letter) := a = t ∨ a = ti
 def IsRotation (a : Letter) := a = s ∨ a = si
-
-def isRot : Letter → Bool
-  | s | si => true
-  | t | ti => false
 
 inductive Rewrite
   | cancel (step keep : Letter)
