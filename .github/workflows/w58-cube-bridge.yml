@@ -63,11 +63,17 @@ jobs:
           reduction=OMAReductions/R_Erdos86_erdos_86_R2.lean
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$base/reductions/Erdos86.erdos_86.R2.lean" -o "$reduction"
           test "$(git hash-object "$reduction")" = 209a0b86384547bb6285d239afe6b11b314ab2cb
+          r1=OMAReductions/R_Erdos86_erdos_86_R1.lean
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/$base/reductions/Erdos86.erdos_86.R1.lean" -o "$r1"
+          test "$(git hash-object "$r1")" = 32b9ae3fc0b56a17c44ec4e67d87f6c4712a432f
+          curl -fsSL --retry 3 'https://raw.githubusercontent.com/tharunekam/math-work/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/verification/sources/CubeFaceBridge.lean' -o CubeFaceBridge.lean
+          test "$(git hash-object CubeFaceBridge.lean)" = a6d1d1ed5ead2f66f7dc0d11310a0a0c587d3ede
           printf '%s\n' "$base" > "$results/upstream-base.txt"
           cp ../evidence/research/math-fleet/workers/w58/helpers/Transposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/CanonicalTransposition.lean .
           cp ../evidence/research/math-fleet/workers/w58/bridges/EmptySquare.lean .
-          sha256sum "$reduction" Transposition.lean EmptySquare.lean CanonicalTransposition.lean > "$results/source-sha256.txt"
+          cp ../evidence/research/math-fleet/workers/w58/bridges/{CofinalDimensions,AlternatingLayers,SparseEquivalence}.lean .
+          sha256sum "$reduction" "$r1" CubeFaceBridge.lean Transposition.lean EmptySquare.lean CanonicalTransposition.lean CofinalDimensions.lean AlternatingLayers.lean SparseEquivalence.lean > "$results/source-sha256.txt"
           check() {
             local name="$1" rc=0
             shift
@@ -81,9 +87,19 @@ jobs:
           }
           check OfficialStatement lake build 'FormalConjectures.ErdosProblems.«86»'
           check UpstreamReduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean "$reduction"
-          check EmptySquare lake env lean -DwarningAsError=true EmptySquare.lean
+          check EmptySquare lake env lean -DwarningAsError=true -o .lake/build/lib/lean/EmptySquare.olean EmptySquare.lean
           check Transposition lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Transposition.olean Transposition.lean
           check CanonicalTransposition lake env lean -DwarningAsError=true CanonicalTransposition.lean
+          check R1Reduction lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean "$r1"
+          check PreviousCubeFaces lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean
+          failed=0
+          check CofinalDimensions lake env lean -DwarningAsError=true CofinalDimensions.lean || failed=1
+          if check AlternatingLayers lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean; then
+            check SparseEquivalence lake env lean -DwarningAsError=true SparseEquivalence.lean || failed=1
+          else
+            failed=1
+          fi
+          exit "$failed"
 
       - name: Save cube bridge receipts
         if: always()
