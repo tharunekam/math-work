@@ -1,0 +1,33 @@
+{
+  "source": "3a88e88218af7f12eca27c7a0ff41b62b04b0bc7",
+  "run": 47522009313,
+  "job": 145680223085,
+  "artifact_id": 15933794314,
+  "verdict": {
+    "file": "proofs/erdos-132.R2.H1.R1.H1.lean",
+    "type": "step",
+    "problem": "erdos-132.R2.H1.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_erdos_132_R2_H1_R1",
+    "errors": [],
+    "target": "OMA.R_erdos_132_R2_H1_R1.H1",
+    "prerequisite": "reductions/erdos-132.R2.H1.R1.lean",
+    "needsReduction": "erdos-132.R2.H1.R1",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_3243.lean:133:39: warning: This simp argument is unused:\n  and_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [E, arcs, Finset.mem_offDiag, and_left_comm, and_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nOMASubmission_3243.lean:174:6: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  c ≥ 0\n  b ≥ 0\n  2*b - c ≥ 0\n  3*b - e ≤ -1\n  0 ≤ a ≤ 1\nwhere\n a := ↑{r ∈ Finset.image (fun p => dist p.1 p.2) S.offDiag | d < r}.card\n b := ↑T.card\n c := ↑{p ∈ T.offDiag | dist p.1 p.2 = d}.card\n e := ↑{p ∈ T.offDiag | dist p.1 p.2 = d}.card\nOMASubmission_3243.lean:296:5: warning: Variable name `hx` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hx\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_3243.lean:315:32: warning: Variable name `h₂` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _h₂\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_3243.lean:596:2: warning: Try `simp at count` instead of `simpa using count`\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_3243.lean:698:6: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\nOMASubmission_3243.lean:698:6: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nOMASubmission_3243.lean:761:41: warning: Variable name `cv` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _cv\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nOMASubmission_3243.lean:1146:2: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  c ≥ 0\n  c - e ≤ 2\n  c ≥ 3\n  0 ≤ b ≤ 2\n  0 ≤ a ≤ 1\nwhere\n a := ↑(#(upper S d))\n b := ↑(#({z ∈ neighbors S d v | neighbors S d z ≠ {v}}))\n c := ↑(#({a ∈ neighbors S d v | ¬neighbors S d a = {v}}))\n e := ↑(#(neighbors S d v) - 2)\nOMASubmission_3243.lean:1633:48: error: Unknown identifier `u`\nOMA_AUDIT_1dd276405b7141ccce29b3a9401e3007\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "direct_error_lines": [
+    174,
+    1146,
+    1633
+  ],
+  "repairs": [
+    "Transport rank-zero filter membership directly across the two decision procedures.",
+    "Keep the needed inner-degree theorem and leave the optional quantitative leaf counts in their research module.",
+    "Rewrite the singleton membership without substituting away the centre."
+  ]
+}

@@ -130,7 +130,7 @@ theorem arcs_le_of_degree_le_three (S : Finset Plane) (d : ℝ)
   let E := arcs (fun x y => dist x y = d) S
   have eqn : E.filter (fun p => p.1 ∈ S) = E := by
     ext ⟨x,y⟩
-    simp [E, arcs, Finset.mem_offDiag, and_assoc, and_left_comm, and_comm]
+    simp [E, arcs, Finset.mem_offDiag, and_left_comm, and_comm]
   have fiber (v : Plane) : (E.filter (fun p => p.1 = v)).card ≤
       (neighbors (fun x y => dist x y = d) S v).card := by
     refine Finset.card_le_card_of_injOn Prod.snd ?_ ?_
@@ -171,7 +171,10 @@ theorem second_distance_of_core
     by_cases hzero : (larger T d).card = 0
     · have h := offDiag_dist_card_le_of_upper_rank T.card T d 0 rfl hd (by exact hzero.le)
       change (T.offDiag.filter (fun p => dist p.1 p.2 = d)).card ≤ 3 * T.card
-      omega
+      refine le_trans ?_ (h.trans (Nat.mul_le_mul_right T.card (by decide : 2 * (4 * 0 + 1) ≤ 3)))
+      apply Finset.card_le_card
+      intro p hp
+      exact Finset.mem_filter.mpr (Finset.mem_filter.mp hp)
     by_cases high : ∃ v ∈ T, 4 ≤ (neighbors R T v).card
     · exact geometric T d hd (by omega) low independent high
     push Not at high
@@ -290,96 +293,8 @@ theorem inner_dist_le {S : Finset Plane} {d : ℝ} (hd : 0 < d)
     Finset.one_lt_card.mpr ⟨_, ha, _, hb, ne_of_lt hgt⟩
   omega
 
-/- Every rank-zero or rank-one edge has an extreme endpoint. -/
-theorem edge_has_outer {S : Finset Plane} {d : ℝ} (hd : 0 < d)
-    (hrank : (upper S d).card ≤ 1) {x y : Plane}
-    (hx : x ∈ S) (hy : y ∈ S) (hxy : dist x y = d) :
-    ¬ Inner S x ∨ ¬ Inner S y := by
-  by_cases hix : Inner S x
-  · right
-    intro hiy
-    obtain ⟨z, hz, hgt⟩ := exists_dist_gt_of_mem_convexHull_erase hix
-    have hle := inner_dist_le hd hrank hy (Finset.mem_of_mem_erase hz) hiy
-    rw [dist_comm y z] at hle
-    linarith
-  · exact Or.inl hix
-
 noncomputable def neighbors (S : Finset Plane) (d : ℝ) (v : Plane) : Finset Plane :=
   S.filter (fun w => dist w v = d)
-noncomputable def innerNeighbors (S : Finset Plane) (d : ℝ) (v : Plane) : Finset Plane :=
-  S.filter (fun w => dist w v = d ∧ Inner S w)
-
-/- If the two flanking neighbors are inner, the middle neighbor is a leaf. -/
-theorem sandwich_leaf {S : Finset Plane} {d : ℝ} (hd : 0 < d)
-    (hrank : (upper S d).card ≤ 1) {v a₁ a₂ a₃ : Plane}
-    (hv : v ∈ S) (h₁ : a₁ ∈ S) (h₂ : a₂ ∈ S) (h₃ : a₃ ∈ S)
-    (hi₁ : Inner S a₁) (hi₃ : Inner S a₃)
-    (hd₁ : dist a₁ v = d) (hd₂ : dist a₂ v = d) (hd₃ : dist a₃ v = d)
-    (hdet₁ : (a₂.ofLp 0 - v.ofLp 0) * (a₁.ofLp 1 - v.ofLp 1) -
-      (a₂.ofLp 1 - v.ofLp 1) * (a₁.ofLp 0 - v.ofLp 0) < 0)
-    (hdet₃ : 0 < (a₂.ofLp 0 - v.ofLp 0) * (a₃.ofLp 1 - v.ofLp 1) -
-      (a₂.ofLp 1 - v.ofLp 1) * (a₃.ofLp 0 - v.ofLp 0)) :
-    neighbors S d a₂ = {v} := by
-  ext w
-  constructor
-  · intro hw
-    have hwf : w ∈ S ∧ dist w a₂ = d := Finset.mem_filter.mp hw
-    apply Finset.mem_singleton.mpr
-    by_contra hne
-    rcases three_neighbor_gt hd hd₁ hd₂ hd₃ hwf.2 hne hdet₁ hdet₃ with h | h
-    · have hle := inner_dist_le hd hrank h₁ hwf.1 hi₁
-      rw [dist_comm a₁ w] at hle
-      exact (not_lt_of_ge hle) h
-    · have hle := inner_dist_le hd hrank h₃ hwf.1 hi₃
-      rw [dist_comm a₃ w] at hle
-      exact (not_lt_of_ge hle) h
-  · intro hw
-    have heq : w = v := Finset.mem_singleton.mp hw
-    subst w
-    exact Finset.mem_filter.mpr ⟨hv, (dist_comm v a₂).trans hd₂⟩
-
-/- An excess of inner neighbors exhibits a deletable degree-one vertex. -/
-theorem exists_leaf_of_three_inner {S : Finset Plane} {d : ℝ} (hd : 0 < d)
-    (hrank : (upper S d).card ≤ 1) {v : Plane} (hv : v ∈ S)
-    (hcard : 3 ≤ (innerNeighbors S d v).card) :
-    ∃ a ∈ S, Inner S a ∧ neighbors S d a = {v} := by
-  let T := innerNeighbors S d v
-  have hT : ∀ a ∈ T, dist a v = d := fun a ha => (Finset.mem_filter.mp ha).2.1
-  obtain ⟨a₁, ha₁, a₂, ha₂, a₃, ha₃, hdet₁, hdet₃⟩ :=
-    exists_sandwich_of_three_on_circle hd T hcard hT
-  have h₁ : a₁ ∈ S ∧ dist a₁ v = d ∧ Inner S a₁ := Finset.mem_filter.mp ha₁
-  have h₂ : a₂ ∈ S ∧ dist a₂ v = d ∧ Inner S a₂ := Finset.mem_filter.mp ha₂
-  have h₃ : a₃ ∈ S ∧ dist a₃ v = d ∧ Inner S a₃ := Finset.mem_filter.mp ha₃
-  exact ⟨a₂, h₂.1, h₂.2.2, sandwich_leaf hd hrank hv h₁.1 h₂.1 h₃.1
-    h₁.2.2 h₃.2.2 (hT a₁ ha₁) (hT a₂ ha₂) (hT a₃ ha₃) hdet₁ hdet₃⟩
-
-theorem inner_degree_le_two {S : Finset Plane} {d : ℝ} (hd : 0 < d)
-    (hrank : (upper S d).card ≤ 1)
-    (hmin : ∀ a ∈ S, 2 ≤ (neighbors S d a).card)
-    {v : Plane} (hv : v ∈ S) :
-    (innerNeighbors S d v).card ≤ 2 := by
-  by_contra! h
-  obtain ⟨a, ha, _, hleaf⟩ := exists_leaf_of_three_inner hd hrank hv (by omega)
-  have hm := hmin a ha
-  rw [hleaf, Finset.card_singleton] at hm
-  omega
-
-/- A second useful restriction: a middle neighbor cannot have two inner
-    neighbors if the center is itself inner. No angular position of w is needed. -/
-theorem middle_no_other_inner {S : Finset Plane} {d : ℝ} (hd : 0 < d)
-    (hrank : (upper S d).card ≤ 1) {v a₁ a₂ a₃ w : Plane}
-    (h₁ : a₁ ∈ S) (h₃ : a₃ ∈ S) (hw : w ∈ S) (hiw : Inner S w)
-    (hd₁ : dist a₁ v = d) (hd₂ : dist a₂ v = d) (hd₃ : dist a₃ v = d)
-    (hdw : dist w a₂ = d)
-    (hdet₁ : (a₂.ofLp 0 - v.ofLp 0) * (a₁.ofLp 1 - v.ofLp 1) -
-      (a₂.ofLp 1 - v.ofLp 1) * (a₁.ofLp 0 - v.ofLp 0) < 0)
-    (hdet₃ : 0 < (a₂.ofLp 0 - v.ofLp 0) * (a₃.ofLp 1 - v.ofLp 1) -
-      (a₂.ofLp 1 - v.ofLp 1) * (a₃.ofLp 0 - v.ofLp 0)) :
-    w = v := by
-  by_contra hne
-  rcases three_neighbor_gt hd hd₁ hd₂ hd₃ hdw hne hdet₁ hdet₃ with h | h
-  · exact (not_lt_of_ge (inner_dist_le hd hrank hw h₁ hiw)) h
-  · exact (not_lt_of_ge (inner_dist_le hd hrank hw h₃ hiw)) h
 
 end Erdos132.RankOneInner
 end
@@ -593,7 +508,7 @@ theorem short_sandwich_impossible {S : Finset Plane} {d : ℝ} (hd : 0<d)
   have ac : a≠c := fun h => (not_lt_of_ge posC.le) (h ▸ negA)
   have bc : b≠c := fun h => lt_irrefl (0:ℝ) (by simpa only [←h,yb] using posC)
   have count := (card_le_card inc).trans (far_boundary_le_two hd rank v z zS zv.symm)
-  simpa [ab,ac,bc] using count
+  simp [ab,ac,bc] at count
 
 end Erdos132.InnerThreeOuter
 end
@@ -695,7 +610,6 @@ theorem chart {v b : Plane} {d : ℝ} (hd : 0<d) (bv : dist b v=d) (z t : Plane)
   unfold P Q R
   rw [←sub_div,←sub_div,div_pow,div_pow,←add_div,raw,bv,div_pow]
   field_simp
-  <;> ring
 
 theorem chart_origin (v b : Plane) (d : ℝ) : P v b v d=0 ∧ Q v b v d=0 := by
   simp [P,Q,X,Y]
@@ -758,7 +672,7 @@ theorem reflect {v b a c : Plane} {d : ℝ} (hd : 0<d) (bv : dist b v=d)
 private theorem secondary_forbidden {S : Finset Plane} {d : ℝ}
     (hd : 0<d) (rk : (upper S d).card≤1) {v b a c w : Plane}
     (vS : v∈S) (bS : b∈S) (aS : a∈S) (cS : c∈S) (wS : w∈S) (inn : Inner S v)
-    (bv : dist b v=d) (av : dist a v=d) (cv : dist c v=d) (bw : dist w b=d)
+    (bv : dist b v=d) (av : dist a v=d) (_cv : dist c v=d) (bw : dist w b=d)
     (short : dist a c≤d) (redB : d<dist a b) (redW : d<dist w a)
     (px : P v b c d=P v b a d) (qy : Q v b c d= -Q v b a d) : False := by
   let u := P v b a d
@@ -1024,13 +938,13 @@ open scoped Classical
 
 private theorem ordered_dot {a s b t : ℝ}
     (au : a^2+s^2=1) (bu : b^2+t^2=1)
-    (ah : 1/2≤a) (bh : 1/2≤b) (ab : b≤a) (positive : 0≤ s*t) :
+    (ah : 1/2≤a) (bh : 1/2≤b) (ab : b≤a) (positive : 0 ≤ s * t) :
     1/2≤a*b+s*t := by
   have a0 : 0≤a := by linarith
   have b0 : 0≤b := by linarith
   have a1 : a≤1 := (sq_le_sq₀ a0 (by norm_num : (0:ℝ)≤1)).mp (by nlinarith only [au,sq_nonneg s])
   have ss : s^2≤t^2 := by linarith only [(sq_le_sq₀ b0 a0).mpr ab,au,bu]
-  have lower : s^2≤ s*t := (sq_le_sq₀ (sq_nonneg s) positive).mp (by
+  have lower : s^2 ≤ s*t := (sq_le_sq₀ (sq_nonneg s) positive).mp (by
     nlinarith only [mul_le_mul_of_nonneg_left ss (sq_nonneg s)])
   nlinarith only [au,lower,bh,a1,mul_nonneg (sub_nonneg.mpr a1) (sub_nonneg.mpr ab)]
 
@@ -1038,7 +952,7 @@ private theorem ordered_dot {a s b t : ℝ}
 have a short mutual chord. -/
 theorem short_side_dot {a s b t : ℝ}
     (au : a^2+s^2=1) (bu : b^2+t^2=1)
-    (ah : 1/2≤a) (bh : 1/2≤b) (positive : 0≤ s*t) :
+    (ah : 1/2≤a) (bh : 1/2≤b) (positive : 0 ≤ s * t) :
     1/2≤a*b+s*t := by
   rcases le_total b a with h|h
   · exact ordered_dot au bu ah bh h positive
@@ -1123,27 +1037,6 @@ theorem exists_leaf_of_inner_three {S : Finset Plane} {d : ℝ} (hd : 0<d)
     (deg : 3≤(neighbors S d v).card) : ∃ z∈S, neighbors S d z={v} := by
   obtain ⟨z,hz,leaf⟩ := subset_has_leaf hd rk vS inn (fun _ h => h) deg
   exact ⟨z,(mem_filter.mp hz).1,leaf⟩
-
-/- At most two neighbors of an inner vertex can fail to be leaves,
-regardless of the degrees of sites elsewhere in the configuration. -/
-theorem nonleaf_blue_degree {S : Finset Plane} {d : ℝ} (hd : 0<d)
-    (rk : (upper S d).card≤1) {v : Plane} (vS : v∈S) (inn : Inner S v) :
-    ((neighbors S d v).filter (fun z => neighbors S d z≠{v})).card≤2 := by
-  classical
-  let T := (neighbors S d v).filter (fun z => neighbors S d z≠{v})
-  change T.card≤2
-  by_contra! h
-  have subset : T ⊆ neighbors S d v := filter_subset _ _
-  obtain ⟨z,hz,leaf⟩ := subset_has_leaf hd rk vS inn subset (by omega)
-  exact (mem_filter.mp hz).2 leaf
-
-theorem leaf_count_lower {S : Finset Plane} {d : ℝ} (hd : 0<d)
-    (rk : (upper S d).card≤1) {v : Plane} (vS : v∈S) (inn : Inner S v) :
-    (neighbors S d v).card-2≤((neighbors S d v).filter (fun z => neighbors S d z={v})).card := by
-  classical
-  have h := nonleaf_blue_degree hd rk vS inn
-  have split := card_filter_add_card_filter_not (s:=neighbors S d v) (fun z => neighbors S d z={v})
-  omega
 
 /- In a minimum-blue-degree-two configuration, an inner vertex has
 blue degree at most two. -/
@@ -1629,7 +1522,8 @@ theorem five_middle_leaf {S : Finset Plane} {d D : ℝ} (top : TopTwo S d D)
     have h := split_red top hu hwS ha hc extreme hac hbu hwb hau hcu ra rc
     exact (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos la.le lc.le)) h
   · intro hw
-    obtain rfl := Finset.mem_singleton.mp hw
+    have hwu : w = u := Finset.mem_singleton.mp hw
+    rw [hwu]
     exact Finset.mem_filter.mpr ⟨hu, (dist_comm u b).trans hbu⟩
 
 end Erdos132.OuterFanCharge

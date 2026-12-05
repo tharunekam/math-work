@@ -7,13 +7,13 @@ open scoped Classical
 
 private theorem ordered_dot {a s b t : ℝ}
     (au : a^2+s^2=1) (bu : b^2+t^2=1)
-    (ah : 1/2≤a) (bh : 1/2≤b) (ab : b≤a) (positive : 0≤s*t) :
+    (ah : 1/2≤a) (bh : 1/2≤b) (ab : b≤a) (positive : 0 ≤ s * t) :
     1/2≤a*b+s*t := by
   have a0 : 0≤a := by linarith
   have b0 : 0≤b := by linarith
   have a1 : a≤1 := (sq_le_sq₀ a0 (by norm_num : (0:ℝ)≤1)).mp (by nlinarith only [au,sq_nonneg s])
   have ss : s^2≤t^2 := by linarith only [(sq_le_sq₀ b0 a0).mpr ab,au,bu]
-  have lower : s^2≤s*t := (sq_le_sq₀ (sq_nonneg s) positive).mp (by
+  have lower : s^2 ≤ s*t := (sq_le_sq₀ (sq_nonneg s) positive).mp (by
     nlinarith only [mul_le_mul_of_nonneg_left ss (sq_nonneg s)])
   nlinarith only [au,lower,bh,a1,mul_nonneg (sub_nonneg.mpr a1) (sub_nonneg.mpr ab)]
 
@@ -21,7 +21,7 @@ private theorem ordered_dot {a s b t : ℝ}
 have a short mutual chord. -/
 theorem short_side_dot {a s b t : ℝ}
     (au : a^2+s^2=1) (bu : b^2+t^2=1)
-    (ah : 1/2≤a) (bh : 1/2≤b) (positive : 0≤s*t) :
+    (ah : 1/2≤a) (bh : 1/2≤b) (positive : 0 ≤ s * t) :
     1/2≤a*b+s*t := by
   rcases le_total b a with h|h
   · exact ordered_dot au bu ah bh h positive
@@ -124,8 +124,17 @@ theorem leaf_count_lower {S : Finset Plane} {d : ℝ} (hd : 0<d)
     (rk : (upper S d).card≤1) {v : Plane} (vS : v∈S) (inn : Inner S v) :
     (neighbors S d v).card-2≤((neighbors S d v).filter (fun z => neighbors S d z={v})).card := by
   classical
-  have h := nonleaf_blue_degree hd rk vS inn
-  have split := card_filter_add_card_filter_not (s:=neighbors S d v) (fun z => neighbors S d z={v})
+  let B := neighbors S d v
+  let L := B.filter (fun z => neighbors S d z={v})
+  have contained : L ⊆ B := filter_subset _ _
+  have small : (B \ L).card≤2 := by
+    apply le_trans _ (nonleaf_blue_degree hd rk vS inn)
+    apply card_le_card
+    intro z hz
+    obtain ⟨inB,outside⟩ := mem_sdiff.mp hz
+    exact mem_filter.mpr ⟨inB,fun eq => outside (mem_filter.mpr ⟨inB,eq⟩)⟩
+  have split : (B \ L).card+L.card=B.card := card_sdiff_add_card_eq_card contained
+  change B.card-2≤L.card
   omega
 
 /-- In a minimum-blue-degree-two configuration, an inner vertex has

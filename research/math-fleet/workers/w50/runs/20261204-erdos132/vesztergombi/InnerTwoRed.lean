@@ -19,7 +19,6 @@ theorem chart {v b : Plane} {d : ℝ} (hd : 0<d) (bv : dist b v=d) (z t : Plane)
   unfold P Q R
   rw [←sub_div,←sub_div,div_pow,div_pow,←add_div,raw,bv,div_pow]
   field_simp
-  <;> ring
 
 theorem chart_origin (v b : Plane) (d : ℝ) : P v b v d=0 ∧ Q v b v d=0 := by
   simp [P,Q,X,Y]
@@ -82,7 +81,7 @@ theorem reflect {v b a c : Plane} {d : ℝ} (hd : 0<d) (bv : dist b v=d)
 private theorem secondary_forbidden {S : Finset Plane} {d : ℝ}
     (hd : 0<d) (rk : (upper S d).card≤1) {v b a c w : Plane}
     (vS : v∈S) (bS : b∈S) (aS : a∈S) (cS : c∈S) (wS : w∈S) (inn : Inner S v)
-    (bv : dist b v=d) (av : dist a v=d) (cv : dist c v=d) (bw : dist w b=d)
+    (bv : dist b v=d) (av : dist a v=d) (_cv : dist c v=d) (bw : dist w b=d)
     (short : dist a c≤d) (redB : d<dist a b) (redW : d<dist w a)
     (px : P v b c d=P v b a d) (qy : Q v b c d= -Q v b a d) : False := by
   let u := P v b a d

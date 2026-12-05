@@ -108,7 +108,8 @@ theorem five_middle_leaf {S : Finset Plane} {d D : ℝ} (top : TopTwo S d D)
     have h := split_red top hu hwS ha hc extreme hac hbu hwb hau hcu ra rc
     exact (not_lt_of_ge (mul_nonneg_of_nonpos_of_nonpos la.le lc.le)) h
   · intro hw
-    obtain rfl := Finset.mem_singleton.mp hw
+    have hwu : w = u := Finset.mem_singleton.mp hw
+    rw [hwu]
     exact Finset.mem_filter.mpr ⟨hu, (dist_comm u b).trans hbu⟩
 
 #print axioms Erdos132.OuterFanCharge.four_middle_degree

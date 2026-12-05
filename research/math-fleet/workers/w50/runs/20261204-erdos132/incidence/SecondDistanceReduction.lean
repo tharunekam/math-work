@@ -27,7 +27,7 @@ theorem arcs_le_of_degree_le_three (S : Finset Plane) (d : ℝ)
   let E := arcs (fun x y => dist x y = d) S
   have eqn : E.filter (fun p => p.1 ∈ S) = E := by
     ext ⟨x,y⟩
-    simp [E, arcs, Finset.mem_offDiag, and_assoc, and_left_comm, and_comm]
+    simp [E, arcs, Finset.mem_offDiag, and_left_comm, and_comm]
   have fiber (v : Plane) : (E.filter (fun p => p.1 = v)).card ≤
       (neighbors (fun x y => dist x y = d) S v).card := by
     refine Finset.card_le_card_of_injOn Prod.snd ?_ ?_
@@ -68,7 +68,10 @@ theorem second_distance_of_core
     by_cases hzero : (larger T d).card = 0
     · have h := offDiag_dist_card_le_of_upper_rank T.card T d 0 rfl hd (by exact hzero.le)
       change (T.offDiag.filter (fun p => dist p.1 p.2 = d)).card ≤ 3 * T.card
-      omega
+      refine le_trans ?_ (h.trans (Nat.mul_le_mul_right T.card (by decide : 2 * (4 * 0 + 1) ≤ 3)))
+      apply Finset.card_le_card
+      intro p hp
+      exact Finset.mem_filter.mpr (Finset.mem_filter.mp hp)
     by_cases high : ∃ v ∈ T, 4 ≤ (neighbors R T v).card
     · exact geometric T d hd (by omega) low independent high
     push Not at high
