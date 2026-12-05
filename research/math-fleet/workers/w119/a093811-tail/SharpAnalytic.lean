@@ -16,7 +16,7 @@ private theorem envelope_digits (k x : ℕ) : A093811.ThreeDigitEnvelope.digitP 
 private theorem prefix_sum_eq (y : ℕ) (hy : y<1000) (M : ℕ) :
     (∑ q∈Icc 1 M,weight (y/q))=A093811.ThreeDigitEnvelope.sumAt y M := by
   rw [←Ico_succ_right_eq_Icc,sum_Ico_eq_sum_range]
-  rw [show M+1-1=M by omega]
+  rw [show Order.succ M-1=M from rfl]
   induction M with
   | zero => simp [A093811.ThreeDigitEnvelope.sumAt]
   | succ M ih =>
@@ -55,6 +55,7 @@ theorem sharp_large (cert : ThreeDigitBounds) {L n : ℕ}
       linarith only [hm]
     exact_mod_cast hq
   have head := sharp_prefix (L:=L) (n:=n) (M:=99) (C:=2076) (by omega) hmax (fun y hy => (cert y hy).1)
+  change (∑ q∈n.divisors.filter (·<100),weight (n/q))≤9^(L-3)*2076 at head
   have rem := smallRemainder (by omega : 5≤L) hmax
   have cover : decadeTail n 2 = (∑ d∈Icc 2 (L-5),band d) +
       ∑ v∈remainderSet L n,weight v := by
