@@ -1554,7 +1554,11 @@ noncomputable def integerOpenCongr {A B : Type} [CommRing A] [CommRing B]
     (e : A ≃+* B) (w : ℤ) : Localization.Away (w : A) ≃+* Localization.Away (w : B) :=
   IsLocalization.ringEquivOfRingEquiv (M := Submonoid.powers (w : A))
     (T := Submonoid.powers (w : B)) _ _ e (by
-      simpa only [Submonoid.map_powers] using congrArg Submonoid.powers (map_intCast e w))
+      calc
+        _ = Submonoid.powers (e.toMonoidHom (w : A)) :=
+          Submonoid.map_powers e.toMonoidHom (w : A)
+        _ = _ := congrArg Submonoid.powers
+          ((show e.toMonoidHom (w : A) = e (w : A) from rfl).trans (map_intCast e w)))
 
 theorem localized_target_dimension_le_one {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
@@ -1590,6 +1594,8 @@ theorem regular_integers_on_target_open {R S : Type} [CommRing R] [CommRing S]
     intro x hx
     exact Reducedness.charZero_int_mul_injective e w (mem_nonZeroDivisors_iff_ne_zero.mp hw)
       (hx.trans (mul_zero _).symm)
+  rw [show algebraMap ℤ (Localization.Away (z : S)) =
+    Int.castRingHom (Localization.Away (z : S)) from Subsingleton.elim _ _]
   change (w : Localization.Away (z : S)) ∈ nonZeroDivisors _
   rw [← map_intCast (algebraMap S (Localization.Away (z : S))) w]
   exact IsLocalization.nonZeroDivisors_le_comap (Submonoid.powers (z : S))
@@ -1625,7 +1631,8 @@ theorem exists_numberRing_models_of_dimension_one (A : Type) [CommRing A]
   have hfd (i : I) : Module.Finite ℚ (T ⧸ i.asIdeal) := inferInstance
   letI (i : I) : Field (F i) := Ideal.Quotient.field i.asIdeal
   letI (i : I) : CharZero (F i) := charZero_of_injective_ringHom (algebraMap ℚ (F i)).injective
-  letI (i : I) : NumberField (F i) := { to_charZero := inferInstance,
+  letI (i : I) : NumberField (F i) := {
+    to_charZero := inferInstance
     to_finiteDimensional := finite_rational_quotient_module (F i) (hfd i) }
   exact ⟨I, inferInstance, F, inferInstance, inferInstance,
     exists_numberRing_product_integer_open A T (IsLocalization.injective T hr)
