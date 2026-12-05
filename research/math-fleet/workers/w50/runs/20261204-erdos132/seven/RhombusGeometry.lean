@@ -147,12 +147,12 @@ theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
     fin_cases i
     · norm_num [U,V,zero,sym 0 1,sym 0 3,sym 0 2,h01,h03,h02,rhombusSevenX,rhombusSevenY]
     · norm_num [U,V,zero,sym 1 3,sym 1 2,h01,h13,h12,rhombusSevenX,rhombusSevenY]
-    · change sqDist (P 0) (P 2)-sqDist (P 1) (P 2)+1=1 ∧
-        sqDist (P 3) (P 2)-sqDist (P 2) (P 2)=3
+    · change U (P 2) = ((1 : ℤ) : ℝ) ∧ V (P 2) = ((3 : ℤ) : ℝ)
+      dsimp only [U,V]
       rw [h02,h12,sym 2 3,h23,zero]
       norm_num
-    · change sqDist (P 0) (P 3)-sqDist (P 1) (P 3)+1=1 ∧
-        sqDist (P 3) (P 3)-sqDist (P 2) (P 3) = -3
+    · change U (P 3) = ((1 : ℤ) : ℝ) ∧ V (P 3) = ((-3 : ℤ) : ℝ)
+      dsimp only [U,V]
       rw [h03,h13,h23,zero]
       norm_num
     · exact ⟨hx 0,hy' 0⟩
