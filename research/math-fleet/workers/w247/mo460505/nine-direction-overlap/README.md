@@ -1,0 +1,13 @@
+# Two exterior planes with exactly nine common directions
+
+There is a partial 133-point geometry with 112 rooted Steiner planes and two exterior Steiner planes whose distinct projected supports meet in exactly nine directions. The same direction packing has three physical realizations in which the two exterior planes share zero points, one point, or one entire three-point line. Thus the nine-direction upper bound for distinct supports in the sibling projected-direction-supports note is attained by partial configurations for every possible physical intersection type.
+
+The roots of the direction packing have six rays each. The 112 blocks cover exactly 1680 of 2,145 direction pairs with no repetition. In each realization there are 114 checked physical STS(13) planes on 133 labeled points, 2306 different physical triples and 6918 different physical pairs covered by those triples. Every direction is used. Each line of either exterior plane already lies on a specified root plane. Intersections of all pairs of specified planes are empty, a point, or a common line. Finishing the original geometry requires all 143 root planes and all 1,320 exterior planes.
+
+## Witness construction and verification
+
+The two projected STS(13) use respective direction sets 0–12 and 4–16. Their common nine directions are 4–12. Start from the 26 prescribed triples in each STS. For every common pair whose respective projected triples differ, merge those triples into one four-direction root-block precursor. Equal triples merge as three-direction precursors. The resulting 32 precursors have no repeated direction pairs. The full data extends these to six-direction blocks and appends compatible blocks on the 66 directions.
+
+Physical points are root 0 and endpoints 1+2d and 2+2d of direction d. The first exterior plane always uses endpoint 1+2d. The second uses endpoint 2+2d except on the listed agreement directions, where it uses 1+2d. The three agreement sets are empty, {12}, and {4,5,12}; the third is a common intrinsic triple. For each root block independently the verifier fills an STS on six fixed ray pairs subject to the required exterior lines, by exact cover of the other sixty endpoint pairs. It then directly verifies each of the three complete lists of physical planes, the uniqueness of every covered physical line and all pairwise plane intersections.
+
+Run `node verify.cjs` next to the witness. Pass `--all-lines` to print the complete physical triple lists for all three variants. The file contains every one of the 112 six-direction blocks and the 26 triples of each exterior projection. No source catalogue or external dependency is used.
