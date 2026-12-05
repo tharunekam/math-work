@@ -1,4 +1,4 @@
-name: Verify exact physical rotation spectra and bounded rigid placements of finite templates
+name: Verify physical rotation spectra, overlapping radial palettes and bounded rigid placements
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 38ebfd0c91741bdb14ad9d89f84344e4220c8d72
+          ref: b0d49d2d643704f3b1f005878bb8314cf059e530
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -26,7 +26,7 @@ jobs:
       - name: Read the exact template placement and planar chart
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 5892e2cbff0ba49b83e3d935404f6536f9a6275f
+          ref: 2d9d6f3f59df07673733e0f4df0e3acf837ffe0f
           path: placement
           persist-credentials: false
           sparse-checkout: |
@@ -95,7 +95,7 @@ jobs:
           sha256sum OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
           source_dir="research/math-fleet/workers/w50/runs/20261204-erdos132"
-          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement; do
+          for entry in placement:incidence/IncidenceBudget placement:incidence/CircleIncidence placement:lines/CollinearRare placement:rings/SeparatedCircles placement:rings/TwoRingGeometry placement:rings/RegularRingCoordinates evidence:incidence/RotationRationalParameters evidence:incidence/DistinctDisplacements evidence:incidence/RotationExceptions evidence:incidence/RotationCoincidence evidence:incidence/GenericRotationSpectrum placement:incidence/TemplateRotation placement:incidence/TemplatePlacement placement:rings/TemplateCrossRarity translation:rings/TranslationParabola translation:rings/GenericTranslation translation:rings/TranslationParameterBudget evidence:incidence/PhysicalRotationSpectrum evidence:incidence/GenericRigidPlacement evidence:incidence/RotationRadialPalettes evidence:incidence/RadialPaletteOverlap placement:rings/PinInsertion placement:incidence/GenericTemplateRarity placement:incidence/RotationSignatureRarity evidence:incidence/RadialPaletteRarity; do
             source_repo="${entry%%:*}"
             module="${entry#*:}"
             name="${module##*/}"
