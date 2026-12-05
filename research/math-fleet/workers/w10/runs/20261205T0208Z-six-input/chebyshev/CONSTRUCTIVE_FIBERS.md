@@ -1,0 +1,25 @@
+# Integral fibers of the directed formula
+
+Set u=(cx+1)/(bx+1). On c>b this is a rational u>1, and the Chebyshev mark is X=[4(b−a)u(u−1)−a]/(ab). The first radicand F(c,x) equals (ax+1)(bx+1)²u. For x=1, choose b=2a+1 and u=a+1=T. Then c=2T²−1 and X=2T+1. Substitution gives F(c,1)=4T⁴ and F(c,X)=8(T+1)T⁴(2T−1)². Choosing T=2s²−1 with integer s≥2 gives ordinary square roots 2T² and 4sT²(2T−1) respectively. These witnesses are positive and distinct; the three positive coefficients are T−1, 2T−1, 2T²−1. The universal section (c−a−b)/(ab) in this family is exactly 1.
+
+## Exact search with an unrestricted denominator
+
+Write u=m/n in positive coprime integers with m>n. Integrality of c implies n|(bx+1). Integrality of X implies n²|4(b−a), since gcd(m(m−n),n)=1. Together they imply n|4(ax+1). Also b|a(2m−n)² from the numerator of abn²X after reducing modulo b. The first square condition is that (ax+1)mn be square. Thus enumerate every n|4(ax+1), take m=squarefree_part((ax+1)n)v² in the numerator range, and try every b|a(2m−n)². The extra filter m≡n mod x is necessary since (bx+1)m=(cx+1)n. Exact integer divisions and square roots finish the test. No coefficient b or c cutoff is needed. The positivity condition c>b is part of this search.
+
+For 1≤a≤24, 1≤x≤48, m≤30000, this gives 67,170 first-anchor shapes, 385,311 integral coefficient candidates and 92,850 distinct positive integral X tests. Six pass the second ordinary square check; all have n=1, and their data are in rational.json. The earlier integer-u run appears in exceptional.json. A direct enumeration in a≤6,x≤7,c≤150,m≤80 independently recovered the same two small control hits as the rational-divisor enumeration. Another direct comparison to 210 archived models considered each of three coefficient orientations at each recorded marked input, for 2,142 tests. Ten had a positive integral Chebyshev mark and none gave a square there; see checks.json.
+
+## All mark polynomials of degree at most two on the varying family
+
+Here the parameter is s, T=2s²−1, and N is a mark in Q[s] eventually positive for positive s. A "section" means that F(T,N) is a square *as a function*. The only sections of degree at most two in s are 1 and 2T+1. This conclusion does not give a uniform bound for new isolated integral specializations.
+
+First consider a constant w>0. The polynomial (1+(T−1)w)(1+(2T−1)w)(1+(2T²−1)w) has even degree four in T; in Q(s)=Q(T)(√(2(T+1))) it can be a square only if it was already a square in Q(T), by parity at infinity. The simple zero i=(w−1)/w of its first factor belongs to its second factor only if w=1; it belongs to the third only if (w−1)(w−2)=0. At w=2 the factorization (2T−1)²(2T+1)(4T−1) excludes a square. At w=1 it is 4T⁴.
+
+A nonconstant even mark of degree at most two is N=K(T+1)+δ with K>0. Denote its factors by A=1+(T−1)N, B=1+(2T−1)N, C=1+(2T²−1)N. The radicand has odd degree seven. Being a square after adjoining √(2(T+1)) requires that F/[2(T+1)] be a rational square, so at least one factor vanishes at T=−1. This forces respectively δ=1/2,1/3,−1. The three pairs A/B, A/C, B/C can only meet at T in {0}, {0,1/2}, {0,1}, by subtracting their definitions. In the first branch B has no zero at −1. It must have a double root or a zero at 0 or 1; otherwise both its simple roots survive uncancelled. This gives just K=1/2 among rational positive candidates. In the second and third branches use A instead: it must have a double root or a zero at 0 or 1/2. The second gives K=2/3 or 10/9; the third gives K=2. Exact factorization in family_sections.json leaves only K=2,δ=−1; in that case F/[2(T+1)]=4T⁴(2T−1)².
+
+For a non-even mark, write N(s)=E(s²)+sO(s²) with O≠0. More generally, any polynomial section of this type must satisfy
+
+    O(1/2)·O(3/4)·O(1)=0.
+
+Indeed suppose this product is nonzero. The only possible intersections involving A are at s²=1/2 or 3/4. At the two conjugate points above either rational number, N(s) is irrational, whereas any zero of A there would require the rational value 1 or 2. Thus A is coprime to B and C. It has only even root multiplicities, and A(1)=1 means that it is the square of a rational polynomial. Its degree, hence also deg N, is even. The only remaining intersections of B and C are at s=±1. These cannot both occur because N(1)≠N(−1) and an intersection there would require N=−1. The even-degree B thus has at most one possible odd zero; by parity it has none. Since its leading coefficient is twice the leading coefficient of A, this implies B=2R(s)² for some R∈Q[s]. Yet B(√3/2)=1, which would make 2 square in Q(√3). It is not: squaring p+q√3 for rational p,q would require pq=0 and either p²=2 or 3q²=2. This proves the necessary product condition. For a non-even mark of degree at most two, O is a nonzero constant, excluding every such case.
+
+A finite direct specialization check tested this family for s=2,...,150 and all other x from 2 through 25,000. It yielded no third positive mark in the tested intervals. Neither the finite check nor the degree bound exhausts all marked inputs of individual elliptic curves.
