@@ -23,7 +23,7 @@ theorem constant_on_cosets {f : B → C} (hB3 : IsB3 (labels f))
   have hk : (2*(Fintype.card B:ℤ)-2) • y=0 := by
     dsimp [y]
     rw [smul_sub,constant_on_double_coset hB3 hS b a,sub_self]
-  have hc : (Fintype.card C:ℤ) • y=0 := by simpa using card_nsmul_eq_zero (x:=y)
+  have hc : (Fintype.card C:ℤ) • y=0 := by simp
   have hz : (4:ℤ)=4*(Fintype.card C:ℤ)-
       (Fintype.card B:ℤ)*(2*(Fintype.card B:ℤ)-2) := by
     nlinarith only [target_order hB3 hS]

@@ -11,6 +11,7 @@ open W34TwoLabelConstraint W34HallInduction
 variable {B C : Type*} [AddCommGroup B] [AddCommGroup C] [Fintype B]
   [DecidableEq B] [DecidableEq C]
 
+omit [AddCommGroup B] [AddCommGroup C] [Fintype B] in
 theorem exists_pair_over_fst (A : Finset (B × C)) (b : B)
     (h : (A.filter (fun p => p.1=b)).card=2) :
     ∃ x y : C, x≠y ∧ ∀ c, (b,c)∈A ↔ c=x ∨ c=y := by
@@ -78,7 +79,7 @@ theorem double_bijective_of_odd (hodd : ¬2 ∣ Fintype.card B) :
       calc
         _ = (x+x)-(y+y) := by abel
         _ = 0 := sub_eq_zero.mpr h
-    exact double_ne_zero_of_odd_annihilator hodd (card_nsmul_eq_zero (x-y))
+    exact double_ne_zero_of_odd_annihilator hodd (card_nsmul_eq_zero (x := x-y))
       (sub_ne_zero.mpr hn) hh
   exact ⟨hinj,Finite.injective_iff_surjective.mp hinj⟩
 

@@ -24,6 +24,7 @@ theorem mem_labels_iff (x : B → C) (p : B × C) :
   · intro h
     exact Finset.mem_image.mpr ⟨p.1, Finset.mem_univ _, Prod.ext rfl h.symm⟩
 
+omit [AddCommGroup B] [AddCommGroup C] in
 theorem sum_twoLabels {D : Type*} [AddCommMonoid D] (x y : B → C)
     (hxy : ∀ i, x i ≠ y i) (w : B × C → D) :
     (∑ a ∈ twoLabels x y, w a) = ∑ i : B, (w (i,x i)+w (i,y i)) := by
@@ -66,6 +67,7 @@ theorem doubled_ledger (x y : B → C) (hxy : ∀ i, x i ≠ y i)
   simp_rw [sum_last_label x y hxy]
   simp only [sum_twoLabels x y hxy, doubledAt, pairEval]
 
+omit [AddCommGroup B] in
 theorem sum_label_weight (x y : B → C) (hxy : ∀ i, x i ≠ y i)
     (l : C →+ K) (r : B) (n : ℕ) :
     (∑ a ∈ twoLabels x y, weight l r n a) = (l (x r))^n+(l (y r))^n := by

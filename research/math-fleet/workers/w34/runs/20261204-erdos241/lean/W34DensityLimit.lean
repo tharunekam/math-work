@@ -9,7 +9,7 @@ namespace W34DensityLimit
 
 open W34B3 W34IntervalRoot
 
-def density (A : Finset ℕ) (N : ℕ) : ℝ := (A.card:ℝ)^3/(N:ℝ)
+noncomputable def density (A : Finset ℕ) (N : ℕ) : ℝ := (A.card:ℝ)^3/(N:ℝ)
 
 theorem finite_cubic_bound {N : ℕ} (hN : 0<N) {A : Finset ℕ}
     (hs : A ⊆ Finset.Icc 1 N) (hb : IsBh A 3) : A.card^3≤12*N := by
@@ -48,9 +48,9 @@ theorem unbounded_witnesses (h : ¬ UniformCubicUpper) :
   exact hL N hN A hs hb
 
 def LimitsAtMostOne : Prop :=
-  ∀ (N : ℕ → ℕ) (A : ℕ → Finset ℕ) (λ : ℝ), Tendsto N atTop atTop →
+  ∀ (N : ℕ → ℕ) (A : ℕ → Finset ℕ) (z : ℝ), Tendsto N atTop atTop →
     (∀ i, A i ⊆ Finset.Icc 1 (N i)) → (∀ i, IsBh (A i) 3) →
-    Tendsto (fun i => density (A i) (N i)) atTop (𝓝 λ) → λ≤1
+    Tendsto (fun i => density (A i) (N i)) atTop (𝓝 z) → z≤1
 
 theorem uniform_upper_of_limits (hlim : LimitsAtMostOne) : UniformCubicUpper := by
   classical

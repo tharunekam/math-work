@@ -9,6 +9,7 @@ open W34GroupSigned W34HallProduct
 
 variable {B C : Type*} [AddCommGroup B] [AddCommGroup C] [DecidableEq B] [DecidableEq C]
 
+omit [DecidableEq B] [DecidableEq C] in
 theorem derivative_injective {A : Finset (B × C)} (hB3 : IsB3 A)
     (f : B → C) (hf : ∀ i, (i,f i) ∈ A) {t : B} (ht : t≠0) :
     Function.Injective (fun i => f (i+t)-f i) := by

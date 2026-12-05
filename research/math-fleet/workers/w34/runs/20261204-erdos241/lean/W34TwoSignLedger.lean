@@ -70,7 +70,7 @@ theorem not_power_two_of_four_dvd (m k : ℤ) (hm : 6 ≤ m) (hk : k^2=m-2)
     refine ⟨32*t^4+6*t^2, ?_⟩
     rw [hmeq]
     ring
-  have hlarge : (4:ℤ)<m^2-m+2 := by nlinarith [sq_nonneg (m-3)]
+  have hlarge : (4 : ℤ) < m^2-m+2 := by nlinarith [sq_nonneg (m-3)]
   have hn : 3 ≤ n := by
     by_contra! h
     interval_cases n <;> norm_num at horder <;> omega

@@ -55,6 +55,7 @@ theorem sign_positive {ξ : AddChar C ℂ} (h2 : ξ+ξ=0) (c : C) :
 
 variable [Fintype B] [DecidableEq B] [DecidableEq C]
 
+omit [AddCommGroup B] [AddCommGroup C] in
 theorem label_card (x y : B → C) (hxy : ∀ i, x i ≠ y i) :
     (twoLabels x y).card=2*Fintype.card B := by
   have h := sum_twoLabels x y hxy (fun _ => (1:ℕ))

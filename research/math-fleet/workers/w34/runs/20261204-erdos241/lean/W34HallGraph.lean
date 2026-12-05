@@ -11,6 +11,7 @@ open W34GroupSigned W34HallFibers W34GraphMoments
 
 variable {B C : Type*} [DecidableEq B] [DecidableEq C] [Fintype B]
 
+omit [DecidableEq C] [Fintype B] in
 theorem existsUnique_over_fst (A : Finset (B × C))
     (h : ∀ b, (A.filter (fun p => p.1=b)).card=1) (b : B) :
     ∃! c : C, (b,c) ∈ A := by

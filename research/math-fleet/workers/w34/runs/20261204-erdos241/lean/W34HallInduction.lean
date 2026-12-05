@@ -71,7 +71,7 @@ theorem amplitude_vanish_of_smooth_annihilator {A : Finset G} (hB3 : IsB3 A)
         refine ⟨ih q hql hq hqs β hb hb0, ?_⟩
         exact ih q hql hq hqs (β+β) (by rw [smul_add,hb,zero_add])
           (double_ne_zero_of_odd_annihilator h2q hb hb0)
-    letI : Fact p.Prime := ⟨hp⟩
+    let _ : Fact p.Prime := ⟨hp⟩
     rw [← hab]
     exact amplitude_vanish_of_prime_twist hB3 hS (hs p hp hpn).1 (hs p hp hpn).2 ha
       (hab.symm ▸ hχ) hβ

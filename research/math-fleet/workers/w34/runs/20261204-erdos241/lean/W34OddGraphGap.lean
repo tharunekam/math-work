@@ -13,7 +13,7 @@ theorem surjective_double {B : Type*} [AddCommGroup B] [Fintype B]
   intro b
   obtain ⟨k,hk⟩ := hodd
   have h := card_nsmul_eq_zero (x:=b)
-  rw [hk,add_nsmul,one_nsmul,mul_nsmul,two_nsmul] at h
+  rw [hk,add_nsmul,one_nsmul,mul_nsmul,two_nsmul,smul_add] at h
   refine ⟨-(k • b),?_⟩
   change -(k • b) + -(k • b) = b
   calc
@@ -28,13 +28,13 @@ theorem signedSupport_ne_univ_of_odd_graph {f : B → C} (hB3 : IsB3 (labels f))
     signedSupport (labels f) ≠ Finset.univ := by
   classical
   intro hS
-  have hp : IsAddPGroup 2 C := by
+  have hp : IsPGroup 2 (Multiplicative C) := by
     intro y
     refine ⟨2,?_⟩
-    have h := W34GraphExponent.four_smul_eq_zero hB3 hS (surjective_double hodd) y
-    norm_num only [show (2:ℕ)^2=4 by decide]
-    exact_mod_cast h
+    change (4:ℕ) • y.toAdd = 0
+    exact_mod_cast W34GraphExponent.four_smul_eq_zero hB3 hS (surjective_double hodd) y.toAdd
   obtain ⟨s,hs⟩ := hp.exists_card_eq
+  change Nat.card C=2^s at hs
   have ht : Fintype.card C=2^s := by simpa only [Nat.card_eq_fintype_card] using hs
   have horder := W34GraphExponent.target_order hB3 hS
   have hs0 : s≠0 := by

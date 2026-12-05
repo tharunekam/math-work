@@ -52,7 +52,10 @@ theorem value_histogram (A : Finset G) (ψ : AddChar G ℂ) (n : ℕ)
       if ψ a=ψ b then (n:ℂ) else 0 := by
     have hpow : (ψ (a-b))^n=1 := by
       rw [← AddChar.nsmul_apply,hn,AddChar.zero_apply]
-    rw [geom_average hpow, char_difference_one]
+    rw [geom_average hpow]
+    by_cases h : ψ a=ψ b
+    · rw [if_pos ((char_difference_one ψ a b).mpr h), if_pos h]
+    · rw [if_neg (fun he => h ((char_difference_one ψ a b).mp he)), if_neg h]
   have hcoeff (k : ℕ) (hk : k ∈ Finset.range n) :
       (∑ a ∈ A, (ψ (a-b))^k) = if k • ψ=0 then (A.card:ℂ) else 0 := by
     calc

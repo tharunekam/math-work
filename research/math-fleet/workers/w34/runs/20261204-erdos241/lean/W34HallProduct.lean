@@ -61,7 +61,7 @@ theorem coprime_card (G : Type*) [AddCommGroup G] [Finite G] {u v : ℕ} (hc : u
     (Nat.card (torsion G u)).Coprime v := by
   apply Nat.coprime_of_dvd'
   intro p hp hpa hpv
-  letI : Fact p.Prime := ⟨hp⟩
+  let _ : Fact p.Prime := ⟨hp⟩
   obtain ⟨x,hx⟩ := exists_prime_addOrderOf_dvd_card' (G := torsion G u) p hpa
   have hx0 : u • x=0 := Subtype.ext x.property
   have hpu := addOrderOf_dvd_of_nsmul_eq_zero hx0

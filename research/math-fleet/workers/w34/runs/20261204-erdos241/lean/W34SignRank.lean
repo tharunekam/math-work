@@ -32,7 +32,7 @@ theorem card_torsion_eq :
       _ = _ := by simp only [AddChar.sum_eq_ite,sum_cond,Y,twoTorsionChars]
   have hn : X.card=Y.card := by
     exact_mod_cast mul_right_cancel₀ (show (Fintype.card C:ℂ)≠0 by exact_mod_cast Fintype.card_ne_zero) h
-  letI : Fintype (torsion C 2) := Fintype.ofFinite _
+  change Nat.card {x : C // (2 : ℕ) • x = 0} = _
   rw [Nat.card_eq_fintype_card]
   calc
     _ = (Finset.univ.filter (fun x : C => (2:ℕ) • x=0)).card :=
@@ -40,6 +40,7 @@ theorem card_torsion_eq :
     _ = X.card := by simp only [X,two_nsmul]
     _ = _ := hn
 
+omit [Fintype C] [DecidableEq C] in
 theorem at_most_one (s t : C)
     (hop : ∀ χ : AddChar C ℂ, χ≠0 → χ+χ=0 → χ s≠χ t)
     {χ ψ : AddChar C ℂ} (hn : χ≠0) (hn' : ψ≠0) (h2 : χ+χ=0) (h2' : ψ+ψ=0) :
@@ -72,7 +73,7 @@ theorem card_torsion_le_two (s t : C)
       · simp [h0]
       · have he := at_most_one s t hop h0 hn (Finset.mem_filter.mp hχ).2 (Finset.mem_filter.mp hψ).2
         simp [he]
-    exact (Finset.card_le_card hs).trans (by simp [hn,Ne.symm hn])
+    exact (Finset.card_le_card hs).trans (by simp [Ne.symm hn])
   · have hs : twoTorsionChars C ⊆ {0} := by
       intro χ hχ
       have : χ=0 := by by_contra hh; exact h ⟨χ,hχ,hh⟩

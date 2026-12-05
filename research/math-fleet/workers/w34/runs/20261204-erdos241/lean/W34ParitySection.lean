@@ -22,8 +22,10 @@ def sectionMap (l : C →+ ZMod 2) (x y : B → C) (p : B × ZMod 2) : B × C :=
   (p.1, pick l x y p)
 
 theorem two_cases (x y r : ZMod 2) (h : x≠y) : x=r ∨ y=r := by
-  fin_cases x <;> fin_cases y <;> fin_cases r <;> decide +revert
+  fin_cases x <;> fin_cases y <;> fin_cases r <;>
+    first | exact Or.inl rfl | exact Or.inr rfl | exact (h rfl).elim
 
+omit [Fintype B] [DecidableEq B] [Fintype C] [DecidableEq C] in
 theorem left_inverse (l : C →+ ZMod 2) (x y : B → C) (hxy : ∀ i, l (x i) ≠ l (y i))
     (p : B × ZMod 2) : π l (sectionMap l x y p)=p := by
   apply Prod.ext
@@ -33,6 +35,7 @@ theorem left_inverse (l : C →+ ZMod 2) (x y : B → C) (hxy : ∀ i, l (x i) �
     · exact h
     · exact (two_cases _ _ _ (hxy p.1)).resolve_left h
 
+omit [AddCommGroup B] [Fintype C] in
 theorem image_section (l : C →+ ZMod 2) (x y : B → C) (hxy : ∀ i, l (x i) ≠ l (y i)) :
     twoLabels x y=Finset.univ.image (sectionMap l x y) := by
   classical
@@ -52,6 +55,7 @@ theorem image_section (l : C →+ ZMod 2) (x y : B → C) (hxy : ∀ i, l (x i) 
     · exact Finset.mem_union_left _ ((mem_labels_iff x _).mpr (by simp [sectionMap,pick,h]))
     · exact Finset.mem_union_right _ ((mem_labels_iff y _).mpr (by simp [sectionMap,pick,h]))
 
+omit [DecidableEq C] in
 theorem sum_fiber (l : C →+ ZMod 2) (b : B) (e : ZMod 2) :
     (∑ g : B × C, fiberWeight (π l) (AddMonoidHom.snd B C) (b,e) g) =
       ∑ c : C, if l c=e then c else 0 := by

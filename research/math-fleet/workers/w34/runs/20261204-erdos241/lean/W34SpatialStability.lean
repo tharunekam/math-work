@@ -4,7 +4,7 @@ import Mathlib
 
 namespace W34SpatialStability
 
-theorem quartic_remainder {a s v r : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 2) (hr : r^2 ≤ s * v) :
+theorem quartic_remainder {a s v r : ℝ} (_ha : 0 ≤ a) (ha' : a ≤ 2) (hr : r^2 ≤ s * v) :
     a*s*v + ((2-a)/(6-a))*v^2 ≤ (s+2*r+v)^2-s^2-4*s*r := by
   have hd : 0 < 6-a := by linarith
   have hp := mul_nonneg (mul_nonneg hd.le (sub_nonneg.mpr ha')) (sub_nonneg.mpr hr)
@@ -24,7 +24,8 @@ theorem cartesian_remainder (a x y u v : ℝ) (ha : 0 ≤ a) (ha' : a ≤ 2) :
     ((x+u)^2+(y+v)^2)^2-(x^2+y^2)^2-4*(x^2+y^2)*(x*u+y*v) := by
   have hr : (x*u+y*v)^2 ≤ (x^2+y^2)*(u^2+v^2) := by nlinarith [sq_nonneg (x*v-y*u)]
   have h := quartic_remainder ha ha' hr
-  convert h using 1 <;> ring
+  convert h using 1
+  ring
 
 theorem spatial_bessel {E d v : ℝ}
     (h : ∀ j k : ℝ, 0 ≤ E-2*j*d-2*k*v+(2/3)*j^2+(8/45)*k^2) :
