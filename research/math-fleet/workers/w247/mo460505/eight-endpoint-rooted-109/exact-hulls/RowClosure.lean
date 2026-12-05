@@ -34,6 +34,7 @@ theorem validSectionRow {s : List Nat} (r : Option Nat) (h : goodSection s r = t
     let b := word / 256 % 256
     let c := word / 65536
     change decide ((a ∈ s → b ∈ s → c ∈ s) ∧ (a ∈ s → c ∈ s → b ∈ s) ∧ (b ∈ s → c ∈ s → a ∈ s)) = true at h
+    change (a ∈ s → b ∈ s → c ∈ s) ∧ (a ∈ s → c ∈ s → b ∈ s) ∧ (b ∈ s → c ∈ s → a ∈ s)
     exact of_decide_eq_true h
 
 def checkPrefix (f : Nat → Bool) : Nat → Bool
@@ -44,7 +45,9 @@ theorem checkPrefixEntry (f : Nat → Bool) : ∀ (n : Nat), checkPrefix f n = t
     ∀ (i : Nat), i < n → f i = true
   | 0, _, i, hi => False.elim (Nat.not_lt_zero i hi)
   | n+1, h, i, hi => by
-    have both : checkPrefix f n = true ∧ f n = true := Bool.and_eq_true.mp h
+    have both : checkPrefix f n = true ∧ f n = true := by
+      change (checkPrefix f n && f n) = true at h
+      cases hp : checkPrefix f n <;> cases hf : f n <;> simp_all
     have h' := Nat.le_of_lt_succ hi
     rcases Nat.lt_or_eq_of_le h' with lt | eq
     · exact checkPrefixEntry f n both.1 i lt
