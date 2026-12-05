@@ -1,0 +1,156 @@
+name: W113 sharded regional Lean kernel
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-modular-kernel.yml
+      - research/math-fleet/workers/w113/bridge/kernel/request.json
+permissions:
+  contents: read
+env:
+  CHECK: evidence/research/math-fleet/workers/w113/bridge/kernel/kernel.py
+jobs:
+  prepare:
+    name: Verify sources and build shared Lean imports
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/bridge/
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore official Mathlib objects once
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          command -v strace || { sudo apt-get update -qq && sudo apt-get install -y strace; }
+          lake exe cache get
+      - name: Authenticate proof inputs, compile bridge and contexts, collect real imported objects
+        run: python3 -I "$CHECK" prepare
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-kernel-shared
+          path: kernel-shared.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Retain preparation logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-kernel-preparation
+          path: |
+            receipts/*.json
+            receipts/*.log
+            support/*.json
+          if-no-files-found: warn
+          retention-days: 7
+  prove:
+    name: Check subtree lane ${{ matrix.lane }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/bridge/kernel/
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: artifacts
+      - name: Check assigned proof modules against the shared imports
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          tar --zstd -xf artifacts/kernel-shared.tar.zst
+          python3 -I "$CHECK" leaf --lane "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-kernel-lane-${{ matrix.lane }}
+          path: kernel-lane-*.tar.zst
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 1
+      - name: Retain kernel diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-kernel-failure-${{ matrix.lane }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 7
+  join:
+    name: Assemble the regional theorem and verify its exact type and axioms
+    needs: prove
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/bridge/kernel/
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: artifacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w113-kernel-lane-*
+          path: artifacts
+          merge-multiple: true
+      - name: Check the join after authenticating all eight lanes
+        run: |
+          set -euo pipefail
+          tar --zstd -xf artifacts/kernel-shared.tar.zst
+          for k in {0..7}; do tar --zstd -xf "artifacts/kernel-lane-$k.tar.zst"; done
+          python3 -I "$CHECK" join
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-kernel-verdict-${{ github.sha }}
+          path: |
+            receipts/
+            support/*.json
+            proofs/manifest.json
+          if-no-files-found: error
+          retention-days: 30

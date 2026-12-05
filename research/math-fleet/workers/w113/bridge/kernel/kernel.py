@@ -1,0 +1,164 @@
+"""Stage and check the frozen W113 Lean source proof using a shared imported environment."""
+import argparse
+import base64
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import json
+import lzma
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import time
+
+WS=Path(os.environ.get('GITHUB_WORKSPACE',os.getcwd())).resolve()
+FORMAL=WS/'formal'
+SH=WS/'support'
+RECEIPTS=WS/'receipts'
+STAGE=WS/'proofs'
+ORIGIN='cf897bde0934deb069a1b2205766a03c07f71a5c'
+FORMAL_PIN='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
+MATHLIB='0df444a360eaa60ab8c11dca51a86af692955474'
+ROOT='OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1'
+LANES=8
+
+def digest(p):
+    h=hashlib.sha256()
+    with p.open('rb') as f:
+        while block:=f.read(1024*1024):h.update(block)
+    return h.hexdigest()
+def write(p,obj):
+    p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,sort_keys=True,indent=2)+'\n')
+def read(p):return json.loads(p.read_bytes())
+def run(cmd,cwd=None,env=None):
+    return subprocess.check_output(cmd,cwd=cwd,env=env,text=True).strip()
+def leanenv():
+    d=read(SH/'runtime.json')
+    env=os.environ.copy()
+    for k,t in d['vars'].items():
+        env[k]=t.replace('@WORK@',str(WS)).replace('@TEMP@',os.environ['RUNNER_TEMP'])
+    return env
+def setup():
+    bridge=WS/'evidence'/'research/math-fleet/workers/w113/bridge'
+    request=read(bridge/'kernel/request.json')
+    archive=bridge/request['archive'];assert archive.parent==bridge and digest(archive)==request['archive_sha256']
+    STAGE.mkdir(exist_ok=True)
+    with tarfile.open(archive) as t:
+        assert all(m.isfile() and re.fullmatch(r'(?:\w+\.lean|manifest\.json)',m.name) for m in t.getmembers())
+        t.extractall(STAGE,filter='data')
+    manifest=read(STAGE/'manifest.json')
+    assert manifest['original_sha256']==request['source_sha256'] and manifest['namespace']==request['namespace']
+    assert manifest['leaves']==request['leaves'] and len(manifest['modules'])==manifest['leaf_modules']
+    assert set(x.name for x in STAGE.glob('*.lean'))==set(manifest['file_sha256'])
+    for f,sha in manifest['file_sha256'].items():assert digest(STAGE/f)==sha
+    validation=run([sys.executable,'-I',str(bridge/'verify_emitted.py'),str(STAGE)])
+    typed=json.loads(validation);cell=request['namespace'].rsplit('.',1)[1];counts=typed['checked'][cell]
+    assert counts['leaves']==request['leaves'] and counts['policies']==request['policies']
+    assert typed['lean_sha256']==request['source_sha256']
+    SH.mkdir(exist_ok=True);write(SH/'arithmetic.json',typed);write(SH/'request.json',request)
+    assert run(['git','rev-parse','HEAD'],WS/'checker')==ORIGIN
+    assert run(['git','rev-parse','HEAD'],FORMAL)==FORMAL_PIN
+    assert run(['git','rev-parse','HEAD'],FORMAL/'.lake/packages/mathlib')==MATHLIB
+    (FORMAL/'OMAReductions').mkdir(exist_ok=True)
+    with (FORMAL/'lakefile.toml').open('a') as f:f.write('\n[[lean_lib]]\nname = "OMAReductions"\nglobs = ["OMAReductions.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n')
+    for file in (WS/'checker/reductions').glob('*.lean'):
+        shutil.copyfile(file,FORMAL/'OMAReductions'/('R_'+file.stem.replace('.','_')+'.lean'))
+    subprocess.run(['lake','build',ROOT],cwd=FORMAL,check=True)
+    vars={}
+    for key in ('LEAN_PATH','LD_LIBRARY_PATH'):
+        text=run(['lake','env','sh','-c',f'printf %s "${key}"'],FORMAL)
+        if key=='LEAN_PATH':text=str(FORMAL)+':'+text
+        vars[key]=text.replace(str(WS),'@WORK@').replace(os.environ['RUNNER_TEMP'],'@TEMP@')
+    write(SH/'runtime.json',{'vars':vars,'formal':FORMAL_PIN,'mathlib':MATHLIB,'upstream':ORIGIN,
+        'lean':run(['lean','--version']),'github_sha':os.environ['GITHUB_SHA'],'archive':digest(archive)})
+    (FORMAL/'H1Bridge.lean').write_bytes(lzma.decompress(base64.b64decode((bridge/'H1Bridge.lean.xz.b64').read_bytes())))
+    assert digest(FORMAL/'H1Bridge.lean')==request['bridge_sha256']
+    for p in STAGE.glob('*.lean'):shutil.copyfile(p,FORMAL/p.name)
+    compile_one('H1Bridge');compile_one(manifest['context'])
+    probe=max(manifest['modules'],key=lambda n:manifest['modules'][n]['bytes'])
+    compile_one(probe,trace=True);write(SH/'probe.json',{'name':probe})
+    paths=set()
+    for line in (SH/'trace.txt').open(errors='replace'):
+        match=re.search(r' = [0-9]+<(/[^<>]+)>\s*$',line)
+        if not match:continue
+        p=Path(match[1])
+        if not p.is_relative_to(FORMAL) or not p.is_file():continue
+        paths.add(p)
+        if '.olean' in p.name:
+            stem=p.name.split('.olean',1)[0]
+            for sibling in p.parent.glob(stem+'.*'):
+                if sibling.is_file() and ('.olean' in sibling.name or sibling.suffix in ('.ir','.so')):paths.add(sibling)
+    assert len(paths)>150 and (FORMAL/'H1Bridge.olean') in paths and (FORMAL/(manifest['context']+'.olean')) in paths
+    (SH/'trace.txt').unlink()
+    for name in ('H1Bridge',manifest['context'],probe):
+        paths.update(outputs(name))
+    paths.update(FORMAL.glob('H1*.lean'));paths.update(SH.glob('*.json'));paths.update(STAGE.glob('manifest.json'))
+    paths.add(RECEIPTS/(probe+'.json'))
+    paths.add(RECEIPTS/'H1Bridge.json');paths.add(RECEIPTS/(manifest['context']+'.json'))
+    listing=WS/'shared-paths.txt'
+    listing.write_text('\n'.join(sorted(str(p.relative_to(WS)) for p in paths))+'\n')
+    subprocess.run(['tar','-I','zstd -T2 -3','-cf','kernel-shared.tar.zst','-T',str(listing)],cwd=WS,check=True)
+    print('common dependencies',len(paths),'compressed bytes',(WS/'kernel-shared.tar.zst').stat().st_size,flush=True)
+def outputs(name):
+    return [p for p in FORMAL.glob(name+'.*') if p.is_file() and (p.name.startswith(name+'.olean') or p.suffix in ('.ir','.ilean'))]
+def compile_one(name,trace=False):
+    assert re.fullmatch(r'H1\w+',name)
+    RECEIPTS.mkdir(exist_ok=True)
+    cmd=['lean','-j1','-DautoImplicit=false','-o',name+'.olean',name+'.lean']
+    if trace:cmd=['strace','-f','-yy','-e','trace=openat,openat2','-s','4096','-o',str(SH/'trace.txt'),*cmd]
+    t=time.monotonic();log=RECEIPTS/(name+'.log')
+    with log.open('w') as output:
+        p=subprocess.run(cmd,cwd=FORMAL,env=leanenv(),stdout=output,stderr=subprocess.STDOUT)
+    record={'module':name,'source_sha256':digest(FORMAL/(name+'.lean')),'exit':p.returncode,
+            'seconds':round(time.monotonic()-t,2),'outputs':{f.name:digest(f) for f in outputs(name)}}
+    write(RECEIPTS/(name+'.json'),record)
+    if p.returncode or name+'.olean' not in record['outputs']:
+        raise ValueError(f'{name} failed: '+log.read_text()[-3500:])
+    print(name,record['seconds'],'seconds',flush=True)
+    return record
+def division(manifest):
+    loads=[0]*LANES;groups=[[] for _ in loads]
+    for name,info in sorted(manifest['modules'].items(),key=lambda a:(-a[1]['bytes'],a[0])):
+        k=min(range(LANES),key=loads.__getitem__);groups[k].append(name);loads[k]+=info['bytes']
+    return groups
+def leaf(lane):
+    man=read(STAGE/'manifest.json');probe=read(SH/'probe.json')['name'];names=division(man)[lane]
+    def comp(n):
+        assert digest(FORMAL/(n+'.lean'))==man['file_sha256'][n+'.lean']
+        if n==probe:
+            r=read(RECEIPTS/(n+'.json'));assert r['exit']==0 and digest(FORMAL/(n+'.olean'))==r['outputs'][n+'.olean'];return
+        compile_one(n)
+    with ThreadPoolExecutor(max_workers=2) as pool:list(pool.map(comp,names))
+    nameset=[]
+    for n in names:
+        nameset.extend(p.relative_to(WS) for p in outputs(n));nameset.append((RECEIPTS/(n+'.json')).relative_to(WS))
+    write(RECEIPTS/f'lane{lane}.json',{'github_sha':os.environ['GITHUB_SHA'],'lane':lane,'modules':names})
+    nameset.append((RECEIPTS/f'lane{lane}.json').relative_to(WS))
+    subprocess.run(['tar','-I','zstd -T2 -3','-cf',f'kernel-lane-{lane}.tar.zst',*map(str,nameset)],cwd=WS,check=True)
+def join():
+    man=read(STAGE/'manifest.json');req=read(SH/'request.json');allnames=[]
+    for lane,names in enumerate(division(man)):
+        p=read(RECEIPTS/f'lane{lane}.json');assert p['modules']==names and p['github_sha']==os.environ['GITHUB_SHA'];allnames+=names
+    assert len(set(allnames))==len(allnames)==man['leaf_modules'] and set(allnames)==set(man['modules'])
+    for n in allnames:
+        r=read(RECEIPTS/(n+'.json'));assert r['exit']==0 and r['source_sha256']==man['file_sha256'][n+'.lean']
+        assert r['outputs'] and all(digest(FORMAL/f)==sha for f,sha in r['outputs'].items())
+    e=man['entry'];compile_one(e);target=man['namespace']+'.solved';code=int(man['namespace'].rsplit('.C',1)[1])
+    smoke=FORMAL/'H1KernelTarget.lean';smoke.write_text(f'import {e}\nexample : W113Vega13.ChildRouter.SolvesCell {code} := {target}\n#print axioms {target}\n')
+    compile_one('H1KernelTarget');log=(RECEIPTS/'H1KernelTarget.log').read_text()
+    match=re.search(re.escape(target)+r"""'? depends on axioms:\s*\[([^\]]*)\]""",log,re.S)
+    if match:
+        ax=sorted(x.strip() for x in match[1].split(',') if x.strip());assert set(ax)<={'propext','Classical.choice','Quot.sound'}
+    else:assert target in log and 'does not depend on any axioms' in log;ax=[]
+    result={'target':target,'type':f'W113Vega13.ChildRouter.SolvesCell {code}','axioms':ax,'verified':True,'runtime':read(SH/'runtime.json'),
+            'archive':req['archive_sha256'],'source':man['original_sha256'],'leaves':man['leaves'],'policies':req['policies'],
+            'independent_modules':man['leaf_modules'],'module_seconds':sum(read(RECEIPTS/(n+'.json'))['seconds'] for n in allnames)}
+    write(RECEIPTS/'verdict.json',result);print(json.dumps(result),flush=True)
+if __name__=='__main__':
+    ap=argparse.ArgumentParser();ap.add_argument('phase',choices=('prepare','leaf','join'));ap.add_argument('--lane',type=int);a=ap.parse_args()
+    if a.phase=='prepare':setup()
+    elif a.phase=='leaf':leaf(a.lane)
+    else:join()
