@@ -1,0 +1,27 @@
+name: Record the verified W93 delivery as ready
+on:
+  push:
+    branches: [research/math-fleet/w93-queue-audit-20261205t0641]
+    paths: [.github/workflows/w93-ready-d3cffaf.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  ready:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Confirm the official success and record the verified digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECKED: d3cffaf895e56f4a83b7e9acce23544fde6ae18f
+          PROOF_PATH: research/math-fleet/workers/w93/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean
+          DIGEST: a54f8f786691aebd4417c28b8680467b42e1a58cc816d94bf9c7769b0926530a
+        run: |
+          gh api repos/tharunekam/math-work/actions/runs/47490213537 > /tmp/w93-official-verdict.json
+          jq -e --arg c "$CHECKED" '.head_sha == $c and .status == "completed" and .conclusion == "success" and .path == ".github/workflows/w93-official.yml"' /tmp/w93-official-verdict.json >/dev/null
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          proof="$CHECKED:$PROOF_PATH"
+          python3 research/math-fleet/workers/w93/ops/plan_delivery.py ready --generation 1 --checkpoint "$proof" --proof "$proof" --sha256 "$DIGEST" --apply
