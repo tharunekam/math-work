@@ -1,0 +1,53 @@
+name: W245 all-author exact publication census
+on:
+  push:
+    branches:
+      - research/math-fleet/w245
+      - research/w245-all-author-clearance
+    paths:
+      - .github/workflows/w245-publication-clearance.yml
+      - research/math-fleet/workers/w245/publication/check_census.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  census:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - name: Read the worker census
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w245/publication
+      - name: Read the W68 verified inventory implementation
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          path: w68
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Recover pinned changed-file inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15929127821/zip > previous-w68.zip
+          echo 'f706a93d1df72e7cff249804bcd087b4fd7f5a34802043d031424ea48169dfa0  previous-w68.zip' | sha256sum -c -
+      - name: Check published routes, complete versions and live deltas
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I -u research/math-fleet/workers/w245/publication/check_census.py
+      - name: Preserve all current changed-file lists and exact exclusions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w245-all-author-clearance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: w245-clearance
+          if-no-files-found: warn
+          retention-days: 30
