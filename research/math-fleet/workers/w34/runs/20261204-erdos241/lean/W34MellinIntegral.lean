@@ -77,14 +77,18 @@ theorem mellin_rectangle (g k : ℝ → ℝ) (hg : Continuous g) (hk : Continuou
         dsimp [F]
         rw [max_eq_right hh.1]
         ring
+      change (∫ w in u..v, k w / w ^ 2) * (x * g x) ≤ ∫ h in a..b, F x h
       rw [he]
-      nlinarith [mul_nonneg (hgn x) (sub_nonneg.mpr hwin)]
+      calc
+        _ = g x * (x * (∫ w in u..v, k w / w ^ 2)) := by ring
+        _ ≤ _ := mul_le_mul_of_nonneg_left hwin (hgn x)
     _ = ∫ h in a..b, ∫ x in B..R, F x h :=
       MeasureTheory.intervalIntegral_intervalIntegral_swap hiF
     _ = _ := by
       apply intervalIntegral.integral_congr
       intro h hh
       rw [uIcc_of_le hab] at hh
+      change (∫ x in B..R, F x h) = (∫ x in B..R, g x * k (x * h)) / h ^ 2
       rw [div_eq_mul_inv, ← intervalIntegral.integral_mul_const]
       apply intervalIntegral.integral_congr
       intro x _

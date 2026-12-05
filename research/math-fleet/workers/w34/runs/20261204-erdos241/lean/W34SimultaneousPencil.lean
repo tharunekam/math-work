@@ -34,7 +34,6 @@ theorem reciprocal_value (A B C a b c t : K) (ht : t ≠ 0) :
       t^4 * disc (A-a/t) (B-b/t) (C-c/t) := by
   unfold reciprocalDisc disc
   field_simp [ht]
-  ring
 
 theorem quartic_leading (A B C a b c : K) :
     reciprocalDisc A B C a b c 0 = a^2*(b^2-4*a*c) := by

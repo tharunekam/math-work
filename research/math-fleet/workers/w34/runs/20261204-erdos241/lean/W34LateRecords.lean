@@ -12,7 +12,7 @@ open Filter Topology
 
 namespace W34LateRecords
 
-open W34B3 W34Maximum W34UpstreamBridge W34RootLimsup W34FiniteRecords
+open W34B3 W34Maximum W34UpstreamBridge W34ExtremalRestriction W34RootLimsup W34FiniteRecords
 open W34IntervalRoot W34SpreadReduction W34SeparatedRoot
 
 theorem spread_of_late_record {K N : ℕ} (hk : 0<K) (hl : 200*K≤N) (hr : IsRecord K N)
@@ -59,7 +59,7 @@ theorem lateUpper_of_uniform (hu : UniformCubicUpper) : LateUpper := by
 theorem limsup_le_one_of_late (hh : LateUpper) : upperLimit≤1 := by
   by_contra! hbig
   have hpos : 0<upperLimit := lt_trans zero_lt_one hbig
-  let y := max ((1+upperLimit)/2) ((999/1000:ℝ)*upperLimit)
+  let y : ℝ := max ((1+upperLimit)/2) ((999/1000:ℝ)*upperLimit)
   have hy : y<upperLimit := max_lt (by linarith only [hbig]) (by linarith only [hpos])
   have h1y : (1:ℝ)≤y := (show 1≤(1+upperLimit)/2 by linarith only [hbig]).trans (le_max_left _ _)
   obtain ⟨T,hT⟩ := Filter.eventually_atTop.mp

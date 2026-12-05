@@ -37,7 +37,8 @@ theorem numerical_ceiling {c pival : ℝ} (hc : (0.5746 : ℝ) ≤ c)
     calc
       _ = 32/(243*c*pival^2) := by
         rw [mul_pow, hs]
-        field_simp <;> ring
+        field_simp
+        ring
       _ < _ := (div_lt_iff₀ (by positivity)).mpr (by linarith only [hcoef])
   by_contra! h
   have hh := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 0.153) h 2
