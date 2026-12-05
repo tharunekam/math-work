@@ -163,7 +163,8 @@ theorem omittedIso_iff_unit_det (X Q : Family m) (p : ℕ)
     · intro h
       have eq : reindex.symm ∘ A.mulVec = (physicalTopMatrix X Q p).mulVec := by
         funext x
-        exact reindex.symm_apply_apply _
+        simpa only [reindexed, Function.comp_apply] using
+          reindex.symm_apply_apply ((physicalTopMatrix X Q p).mulVec x)
       rw [← eq]
       exact reindex.symm.bijective.comp h
   rw [omittedIso_iff_physical_bijective, bij]
