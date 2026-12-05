@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 3bae6ffa5502e63c2d2a5b1c6bbeebed3faeffe9
+          ref: 894164560801f1988d5c4c0135f5d51a8ea7d967
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -30,7 +30,7 @@ jobs:
       - name: Stage exact committed sources
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 3bae6ffa5502e63c2d2a5b1c6bbeebed3faeffe9
+          test "$(git -C research-checkout rev-parse HEAD)" = 894164560801f1988d5c4c0135f5d51a8ea7d967
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           for module in index-obstructions/translated-gaps/ZeroRank index-obstructions/translated-gaps/PhaseWindow index-obstructions/translated-gaps/ModulusConstants index-obstructions/translated-gaps/CassiniFibers index-obstructions/translated-gaps/CenteredOrigin index-obstructions/translated-gaps/FibonacciReflection index-obstructions/translated-gaps/OddCenteredFibonacci index-obstructions/translated-gaps/ExponentialGap index-obstructions/translated-gaps/TernaryProduct index-obstructions/translated-gaps/CongruenceGap index-obstructions/translated-gaps/OrbitLayers index-obstructions/translated-gaps/FibonacciLayers index-obstructions/translated-gaps/FibonacciRectangle index-obstructions/translated-gaps/AdmissibleRectangle weighted-cover/pointwise36/ThreeHitGCD weighted-cover/pointwise36/RectangleRecurrence factorial-block/LucasCheck pairwise-residuals/peak/PeakPrimeSpectrum compact-cover/fifty-shifts/FiftyIndexMatching; do
