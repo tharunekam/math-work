@@ -199,4 +199,59 @@ theorem acyclic_iff_omitted_boundary_bijective {X Q : Family m} (hX : IsComplex 
   ⟨omitted_iso_of_acyclic hX dimX acX hq,
     acyclic_of_omitted_iso hX acX (fun r hr => (hq r hr).2)⟩
 
+/-- Acyclicity of the retained skeleton forces its exact dimension, since the
+nonzero boundary of an old ridge must have a filling in the retained family. -/
+theorem retained_hasDim {X Q : Family m} (hX : IsComplex X) (dimX : HasDim X (p+2))
+    (qdeg : ∀ r ∈ Q, r.card = p+2) (tree : Acyclic (retained X Q p)) :
+    HasDim (retained X Q p) (p+1) := by
+  classical
+  refine ⟨?_, fun _ hr => cap_retained hr⟩
+  obtain ⟨top, htop, hsize⟩ := dimX.1
+  obtain ⟨a, ha⟩ := Finset.card_pos.mp (show 0 < top.card by omega)
+  let r := top.erase a
+  have hrsize : r.card = p+2 := by
+    change (top.erase a).card = p+2
+    rw [Finset.card_erase_of_mem ha, hsize]
+    omega
+  obtain ⟨v, hv⟩ := Finset.card_pos.mp (show 0 < r.card by omega)
+  have hrX := hX.2 top htop r ⟨v, hv⟩ (Finset.erase_subset a top)
+  let unit : Face m → ℤ := fun s => if r = s then 1 else 0
+  have hb : IsChain (retained X Q p) p (bd unit) := by
+    intro t ht
+    obtain ⟨hsub, hd⟩ := bd_unit_support ht
+    have deg : t.card = p+1 := by omega
+    have tx := hX.2 r hrX t (Finset.card_pos.mp (by omega)) hsub
+    exact ⟨lower_mem qdeg tx (by omega), deg⟩
+  obtain ⟨w, hw, fill⟩ := tree p (bd unit) hb (bd_bd unit)
+  have nonzero : ∃ t, w t ≠ 0 := by
+    by_contra hn
+    have zero : w = fun _ => (0 : ℤ) := by
+      funext t
+      by_contra ht
+      exact hn ⟨t, ht⟩
+    have hz := fill (r.erase v)
+    rw [zero, zeroBd] at hz
+    have sign := bd_unit_insert (r.erase v) (u := v) (by simp)
+    rw [Finset.insert_erase hv] at sign
+    exact sign_ne_zero r v (sign.symm.trans hz.symm)
+  obtain ⟨s, hs⟩ := nonzero
+  exact ⟨s, hw s hs⟩
+
+/-- This states both the integral criterion and the geometric spanning
+subcomplex conclusions at the exact preceding dimension. -/
+theorem integral_spanning_tree_iff {X Q : Family m} (hX : IsComplex X)
+    (dimX : HasDim X (p+2)) (acX : Acyclic X)
+    (hq : ∀ r ∈ Q, r ∈ X ∧ r.card = p+2) :
+    (retained X Q p ⊆ X ∧ IsComplex (retained X Q p) ∧
+      HasDim (retained X Q p) (p+1) ∧ Acyclic (retained X Q p) ∧
+      ∀ r ∈ X, r.card ≤ p+1 → r ∈ retained X Q p) ↔ OmittedIso X Q p := by
+  have qdeg := fun r hr => (hq r hr).2
+  constructor
+  · rintro ⟨_, _, _, tree, _⟩
+    exact omitted_iso_of_acyclic hX dimX acX hq tree
+  · intro iso
+    have tree := acyclic_of_omitted_iso hX acX qdeg iso
+    exact ⟨retained_sub, retained_complex hX qdeg, retained_hasDim hX dimX qdeg tree, tree,
+      fun _ hx hg => lower_mem qdeg hx (by omega)⟩
+
 end W112.CodimTree
