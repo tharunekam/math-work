@@ -12,172 +12,271 @@
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6"
   },
   "archive_oleans": true,
-  "purpose": "Check the finite, arbitrary-arity tournament upper bound at 5/9, simplex stationarity, template compression and concrete six-color examples directly against main.",
+  "purpose": "Repair the actual failures in pair deletion and induced-subset cardinality and rerun all three affected entry points, including arbitrary labelings of the 16 largest parents.",
   "helpers": [
     {
-      "module": "FleetHelpers.TournamentWeights",
-      "git_blob": "84fe9242523d2440c9c21775410d69f0e022987e",
+      "module": "FleetHelpers.Deletion",
+      "git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
       "exports": [
-        "FleetHelpers.TournamentWeights.heavy_bound",
-        "FleetHelpers.TournamentWeights.heavy_strict",
-        "FleetHelpers.TournamentWeights.square_identity",
-        "FleetHelpers.TournamentWeights.diffuse_bound"
+        "FleetHelpers.Deletion.deletion_count",
+        "FleetHelpers.Deletion.upper_eight_of_seven",
+        "FleetHelpers.Deletion.upper_nine_of_eight"
       ]
     },
     {
-      "module": "FleetHelpers.TournamentPattern",
-      "git_blob": "f38281622de205cbc0694c3fc69677f8efaf9b40",
+      "module": "FleetHelpers.VertexDeletion",
+      "git_blob": "177f54b462361f3e8521103bb523e1af5e0dc976",
       "exports": [
-        "FleetHelpers.TournamentPattern.flag",
-        "FleetHelpers.TournamentPattern.flag_and",
-        "FleetHelpers.TournamentPattern.score",
-        "FleetHelpers.TournamentPattern.slice",
-        "FleetHelpers.TournamentPattern.top",
-        "FleetHelpers.TournamentPattern.allowed",
-        "FleetHelpers.TournamentPattern.entries",
-        "FleetHelpers.TournamentPattern.outMass",
-        "FleetHelpers.TournamentPattern.entries_formula",
-        "FleetHelpers.TournamentPattern.triple_rotate",
-        "FleetHelpers.TournamentPattern.score_rotate",
-        "FleetHelpers.TournamentPattern.score_one",
-        "FleetHelpers.TournamentPattern.score_mono",
-        "FleetHelpers.TournamentPattern.score_top",
-        "FleetHelpers.TournamentPattern.score_identity",
-        "FleetHelpers.TournamentPattern.pair_identity"
+        "FleetHelpers.VertexDeletion.absent_from_map",
+        "FleetHelpers.VertexDeletion.eraseVertex_image",
+        "FleetHelpers.VertexDeletion.card_eraseVertex",
+        "FleetHelpers.VertexDeletion.eraseVertex_uniform",
+        "FleetHelpers.VertexDeletion.eraseVertex_free",
+        "FleetHelpers.VertexDeletion.sum_deletions",
+        "FleetHelpers.VertexDeletion.exists_large_deletion"
       ]
     },
     {
-      "module": "FleetHelpers.SimplexStationarity",
-      "git_blob": "7e79782bc4c02ad621655e02606a52eea37b489c",
+      "module": "FleetHelpers.VertexLinks",
+      "git_blob": "07040812db068159279a1e4aaad65a2dd244ad99",
       "exports": [
-        "FleetHelpers.SimplexStationarity.linear_nonpos",
-        "FleetHelpers.SimplexStationarity.moment",
-        "FleetHelpers.SimplexStationarity.conditional",
-        "FleetHelpers.SimplexStationarity.conditional_le",
-        "FleetHelpers.SimplexStationarity.conditional_eq"
+        "FleetHelpers.VertexLinks.link_uniform",
+        "FleetHelpers.VertexLinks.image_link",
+        "FleetHelpers.VertexLinks.reconstruct",
+        "FleetHelpers.VertexLinks.card_decomposition",
+        "FleetHelpers.VertexLinks.no_complete_link"
       ]
     },
     {
-      "module": "FleetHelpers.TournamentUpper",
-      "git_blob": "2a527aeaa430eac502ee4b4950117d474c5ec398",
+      "module": "FleetHelpers.MaximumDeletion",
+      "git_blob": "7a89459a1f6b19fc9dedba409bae1c29b5170a1c",
       "exports": [
-        "FleetHelpers.TournamentPattern.entries_le_one",
-        "FleetHelpers.TournamentPattern.cap_entry",
-        "FleetHelpers.TournamentPattern.massOf",
-        "FleetHelpers.TournamentPattern.pairScore",
-        "FleetHelpers.TournamentPattern.pair_product",
-        "FleetHelpers.TournamentPattern.slice_le",
-        "FleetHelpers.TournamentPattern.out_le",
-        "FleetHelpers.TournamentPattern.entries_swap12",
-        "FleetHelpers.TournamentPattern.entries_swap23",
-        "FleetHelpers.TournamentPattern.upper"
+        "FleetHelpers.MaximumDeletion.card_link_eq_degree"
       ]
     },
     {
-      "module": "FleetHelpers.TemplateCompression",
-      "git_blob": "677b9a8542f063b6df4d40535cc4be22b34be834",
+      "module": "FleetHelpers.Blowup",
+      "git_blob": "e20876a0800f7d797e62a7e361572462cc7ce255",
       "exports": [
-        "FleetHelpers.TemplateCompression.faceValue",
-        "FleetHelpers.TemplateCompression.chord",
-        "FleetHelpers.TemplateCompression.endpoint_of_chord",
-        "FleetHelpers.TemplateCompression.face_endpoint",
-        "FleetHelpers.TemplateCompression.compatible_columns",
-        "FleetHelpers.TemplateCompression.merge",
-        "FleetHelpers.TemplateCompression.support",
-        "FleetHelpers.TemplateCompression.merge_nonneg",
-        "FleetHelpers.TemplateCompression.merge_mass",
-        "FleetHelpers.TemplateCompression.merge_support_lt",
-        "FleetHelpers.TemplateCompression.compress_to_clique"
+        "FleetHelpers.Blowup.injOn_clique_of_injOn_edges"
       ]
     },
     {
-      "module": "FleetHelpers.StrictSixGeometry",
-      "git_blob": "a6e1d44a64de5a38944da226da3ea1e6b62a1776",
+      "module": "FleetHelpers.BlowupCount",
+      "git_blob": "0f7876ac6032e629ae79fd2115f5c1aef1e08edf",
       "exports": [
-        "FleetHelpers.StrictSixGeometry.words",
-        "FleetHelpers.StrictSixGeometry.code",
-        "FleetHelpers.StrictSixGeometry.accepts",
-        "FleetHelpers.StrictSixGeometry.tetra",
-        "FleetHelpers.StrictSixGeometry.code_table",
-        "FleetHelpers.StrictSixGeometry.tetrahedron_free",
-        "FleetHelpers.StrictSixGeometry.image",
-        "FleetHelpers.StrictSixGeometry.witness",
-        "FleetHelpers.StrictSixGeometry.all_identifications_blocked",
-        "FleetHelpers.StrictSixGeometry.covered_pair"
+        "FleetHelpers.Blowup.mem_sectionEdge"
       ]
     },
     {
-      "module": "FleetHelpers.StrictSixTemplate",
-      "git_blob": "5633829dbac815586f164a2188127d495727861b",
+      "module": "FleetHelpers.BlowupDensity",
+      "git_blob": "9079ee9ac01a3ad26e885c056d013de6f05cf077",
       "exports": [
-        "FleetHelpers.StrictSixTemplate.cyclic",
-        "FleetHelpers.StrictSixTemplate.cyclic_upper",
-        "FleetHelpers.StrictSixTemplate.mass",
-        "FleetHelpers.StrictSixTemplate.exact_chord",
-        "FleetHelpers.StrictSixTemplate.boundary",
-        "FleetHelpers.StrictSixTemplate.sharp_upper",
-        "FleetHelpers.StrictSixTemplate.sharp_attained",
-        "FleetHelpers.StrictSixTemplate.listedMass",
-        "FleetHelpers.StrictSixTemplate.listed_mass",
-        "FleetHelpers.StrictSixTemplate.listed_upper"
+        "FleetHelpers.exists_cliqueExtremalNumber_family"
       ]
     },
     {
-      "module": "FleetHelpers.TemplateTensor",
-      "git_blob": "408890d7247da8c10e6de11e0dd06ca9234a4879",
+      "module": "FleetHelpers.CensusInduction",
+      "git_blob": "7caa65e623a6ca4003d432f2f07ad1b68a23a64a",
       "exports": [
-        "FleetHelpers.TemplateTensor.Word",
-        "FleetHelpers.TemplateTensor.value",
-        "FleetHelpers.TemplateTensor.quad",
-        "FleetHelpers.TemplateTensor.directional_chord",
-        "FleetHelpers.TemplateTensor.unit",
-        "FleetHelpers.TemplateTensor.direction",
-        "FleetHelpers.TemplateTensor.endpoint_vectors",
-        "FleetHelpers.TemplateTensor.quad_add",
-        "FleetHelpers.TemplateTensor.quad_smul",
-        "FleetHelpers.TemplateTensor.basis_sum",
-        "FleetHelpers.TemplateTensor.compatible",
-        "FleetHelpers.TemplateTensor.admissible_endpoint",
-        "FleetHelpers.TemplateTensor.obstruction_support",
-        "FleetHelpers.TemplateTensor.upper_of_cliques"
+        "FleetHelpers.CensusInduction.upper_of_excluded_size"
       ]
     },
     {
-      "module": "FleetHelpers.TemplateShadow",
-      "git_blob": "c32d469261198da8d2fa01ec1f99a12a9cd1f4a9",
+      "module": "FleetHelpers.Tripartite",
+      "git_blob": "7336f048293d9be8e7786934a4618765f4a83375",
       "exports": [
-        "FleetHelpers.TemplateShadow.sparseAt",
-        "FleetHelpers.TemplateShadow.sparse_zero",
-        "FleetHelpers.TemplateShadow.sparse_compatible",
-        "FleetHelpers.TemplateShadow.sparse_support",
-        "FleetHelpers.TemplateShadow.fullSix",
-        "FleetHelpers.TemplateShadow.six_squares",
-        "FleetHelpers.TemplateShadow.six_upper"
+        "FleetHelpers.Tripartite.four_colors"
       ]
     },
     {
-      "module": "FleetHelpers.SixColourWeights",
-      "git_blob": "2dfdfe768116f62a7e719f43a8c92cd7255801f9",
+      "module": "FleetHelpers.CyclicBlocks",
+      "git_blob": "26244b22f02b2c90e4b32b89ccebb3077b78495d",
       "exports": [
-        "FleetHelpers.SixColourWeights.density",
-        "FleetHelpers.SixColourWeights.exact_chord",
-        "FleetHelpers.SixColourWeights.boundary_reduction",
-        "FleetHelpers.SixColourWeights.sharp_witness",
-        "FleetHelpers.SixColourWeights.upper_of_both_faces"
+        "FleetHelpers.CyclicBlocks.layer_card"
       ]
     },
     {
-      "module": "FleetHelpers.CyclicWeightEquality",
-      "git_blob": "8fa48f9b2de5d6e12eb2e36295c7387eac4057ba",
+      "module": "FleetHelpers.PairDeletionCuts",
+      "git_blob": "db5321e54b304751480ae40a09eda2c2b7a8613d",
       "exports": [
-        "FleetHelpers.CyclicWeightEquality.forward",
-        "FleetHelpers.CyclicWeightEquality.reverse",
-        "FleetHelpers.CyclicWeightEquality.gap",
-        "FleetHelpers.CyclicWeightEquality.gap_eq_zero",
-        "FleetHelpers.CyclicWeightEquality.forward_gap",
-        "FleetHelpers.CyclicWeightEquality.reverse_gap",
-        "FleetHelpers.CyclicWeightEquality.forward_eq",
-        "FleetHelpers.CyclicWeightEquality.reverse_eq"
+        "FleetHelpers.PairDeletionCuts.inclusion_exclusion"
+      ]
+    },
+    {
+      "module": "FleetHelpers.InducedSubsetCuts",
+      "git_blob": "e8386474aa23a8b458a02e677fa4eeed4b921217",
+      "exports": [
+        "FleetHelpers.InducedSubsetCuts.induced_card_le",
+        "FleetHelpers.InducedSubsetCuts.link_subset_bound",
+        "FleetHelpers.InducedSubsetCuts.extension_le",
+        "FleetHelpers.InducedSubsetCuts.one_new",
+        "FleetHelpers.InducedSubsetCuts.two_new",
+        "FleetHelpers.InducedSubsetCuts.separate_new"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenReduction",
+      "git_blob": "8b4d08c3f99bb182da90561183b0b336da9aa38f",
+      "exports": [
+        "FleetHelpers.NineteenReduction.lower_nineteen",
+        "FleetHelpers.NineteenReduction.regular_486",
+        "FleetHelpers.NineteenReduction.upper_575_of_catalog",
+        "FleetHelpers.NineteenReduction.upper_574_of_two_frontiers",
+        "FleetHelpers.NineteenReduction.predecessor_485"
+      ]
+    },
+    {
+      "module": "FleetHelpers.HeavyMatchings",
+      "git_blob": "c910dcab9608e578bad5420d6e7cc44ab16eb64a",
+      "exports": [
+        "FleetHelpers.HeavyMatchings.sum_cuts"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenMatchingGeometry",
+      "git_blob": "ee1feae60498b37edde50961214d2af39884ffc5",
+      "exports": [
+        "FleetHelpers.NineteenMatchingGeometry.legalMatching_sound"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenLabels",
+      "git_blob": "8faf416d277b178fa2910dc35dc4a4ea4e0a9a81",
+      "exports": [
+        "FleetHelpers.NineteenLabels.bare_distinct",
+        "FleetHelpers.NineteenLabels.link_count",
+        "FleetHelpers.NineteenLabels.total_degree",
+        "FleetHelpers.NineteenLabels.heavy_joint",
+        "FleetHelpers.NineteenLabels.blocks_of_mask"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed00",
+      "git_blob": "098ca93646840dd9b2780b08ec530d81a85d4152",
+      "exports": [
+        "FleetHelpers.NineteenSeed00.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed01",
+      "git_blob": "2a49cd6b09abc719f6e0e8efefc76e771efb21fb",
+      "exports": [
+        "FleetHelpers.NineteenSeed01.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed02",
+      "git_blob": "31de6d1a65534884fd361a539d5fe43267a8a189",
+      "exports": [
+        "FleetHelpers.NineteenSeed02.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed03",
+      "git_blob": "72fa2bd76a4eb495fa1083877c3f413575f6b84f",
+      "exports": [
+        "FleetHelpers.NineteenSeed03.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed04",
+      "git_blob": "23d3e4a7a39f7f77c19c4c1f430a1c8ac0709b5a",
+      "exports": [
+        "FleetHelpers.NineteenSeed04.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed05",
+      "git_blob": "5e17d3fb765e4801146cbd2f1be70a4ae49a60bb",
+      "exports": [
+        "FleetHelpers.NineteenSeed05.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed06",
+      "git_blob": "b34ad18bfe21254d5faec56f1dffe4341a6c6b9f",
+      "exports": [
+        "FleetHelpers.NineteenSeed06.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed07",
+      "git_blob": "50381b22246b2c29a004c40a52d27b7c73c49d4c",
+      "exports": [
+        "FleetHelpers.NineteenSeed07.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed08",
+      "git_blob": "ea72b4e11dd481c66768493c5fd8ef3a2cdaf818",
+      "exports": [
+        "FleetHelpers.NineteenSeed08.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed09",
+      "git_blob": "63982ec8283e33637d9dcb724734adcab4854cb0",
+      "exports": [
+        "FleetHelpers.NineteenSeed09.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed10",
+      "git_blob": "1fd9b3b97a55c85ef993ff53b20b36e52e89a748",
+      "exports": [
+        "FleetHelpers.NineteenSeed10.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed11",
+      "git_blob": "e4c81652144284a198ca6d6726fde35a5724b3e4",
+      "exports": [
+        "FleetHelpers.NineteenSeed11.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed12",
+      "git_blob": "dabcb648ef712bbf6ecadba355420bfeb5cd2194",
+      "exports": [
+        "FleetHelpers.NineteenSeed12.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed13",
+      "git_blob": "40104fdba76df317d0be121161fc3d135b47d565",
+      "exports": [
+        "FleetHelpers.NineteenSeed13.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed14",
+      "git_blob": "11e865aff1addea188d7da0f571091e12e1f6a35",
+      "exports": [
+        "FleetHelpers.NineteenSeed14.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenSeed15",
+      "git_blob": "99cc0dafddd47f7c992be30a144d66851c3a3c40",
+      "exports": [
+        "FleetHelpers.NineteenSeed15.blocks"
+      ]
+    },
+    {
+      "module": "FleetHelpers.NineteenCatalogue",
+      "git_blob": "ab25782abf876a4555fc7112dfb3d46aa5432ffe",
+      "exports": [
+        "FleetHelpers.NineteenCatalogue.numeric",
+        "FleetHelpers.NineteenCatalogue.nineteen_bounds"
+      ]
+    },
+    {
+      "module": "FleetHelpers.FractionalSubsetCover",
+      "git_blob": "5887382620271c4af4d96870dc0a96376d4947a5",
+      "exports": [
+        "FleetHelpers.FractionalSubsetCover.covers",
+        "FleetHelpers.FractionalSubsetCover.excludes"
       ]
     }
   ]

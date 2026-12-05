@@ -65,7 +65,9 @@ theorem link_subset_bound {n : Nat} (v : Fin (n+1)) (H : Finset (Finset (Fin (n+
   have link : edgeLink v K = (edgeLink v H).filter (fun p => p ⊆ S) := by
     ext p
     simp only [K,edgeLink,mem_filter,plus,and_assoc]
-  have size : W.card = S.card+1 := by simp [W,absent_from_map]
+  have size : W.card = S.card+1 := by
+    change (insert v (S.map v.succAboveEmb)).card = S.card+1
+    rw [card_insert_of_notMem (absent_from_map v S),card_map]
   rw [←del,←link,card_decomposition _ _ uniform,←size]
   exact induced_card_le H hu hf W
 
@@ -81,10 +83,12 @@ theorem extension_le {α : Type*} [LinearOrder α] (H : Finset (Finset α)) (S U
     intro e he
     obtain ⟨heH,heS⟩ := mem_filter.mp he
     exact mem_filter.mpr ⟨heH,heS.trans hSU⟩
-  have split := card_sdiff_add_card_eq_card sub
-  have bound := induced_card_le H hu hf U
   unfold gained
-  omega
+  calc
+    _ = (H.hypergraphInduce U).card := (Nat.add_comm _ _).trans (card_sdiff_add_card_eq_card sub)
+    _ ≤ _ := by
+      change (H.filter fun e => e ⊆ U).card ≤ _
+      exact induced_card_le H hu hf U
 
 theorem one_new {α : Type*} [LinearOrder α] (H : Finset (Finset α)) (S : Finset α)
     (v : α) (hv : v ∉ S) {r k : ℕ} (hu : H.IsUniform r)
