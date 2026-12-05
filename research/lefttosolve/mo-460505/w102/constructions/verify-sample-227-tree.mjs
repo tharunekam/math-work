@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 
 const sources = {
   "rigid-bose-screen.json": "5ef40b2fcd50d12856f7ec68df99b7134bb1e2ce",
@@ -18,7 +19,7 @@ const sources = {
 
 // Verify the fixed two-host subtree using arithmetic in F_3^7 and the catalogue.
 // Input files must come from the constructions directory of the recorded source revision.
-function verifySample227Tree(files) {
+export function verifySample227Tree(files, inspectSecondary) {
   const get = name => JSON.parse(files[name]);
   const require = (value, message) => { if (!value) throw new Error(message); };
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -144,7 +145,15 @@ function verifySample227Tree(files) {
       visited.add(key);
       if(stage==='survived' && status===0){survivors.push(key); continue;}
       require(status!==0,'Unrecognized positive row');
-      if(stage!=='mandatory triangle' || status!==1){other++;continue;}
+      if(stage!=='mandatory triangle' || status!==1){
+        other++;
+        if (inspectSecondary) {
+          const table=base.slice();
+          applyHost(table,placement,pg[ai],pg[vi],sa,sv);
+          inspectSecondary({file:name,key,stage,status,w,table});
+        }
+        continue;
+      }
       const table=base.slice();
       applyHost(table,placement,pg[ai],pg[vi],sa,sv);
       const pts=[0,w[0],w[1]];
@@ -171,11 +180,17 @@ function verifySample227Tree(files) {
   return {nodes:counts,signed_placements:sum('signed_placements'),direct_28_point_contradictions:sum('direct_triangle_contradictions'),other_recorded_rejections:sum('other_recorded_rejections'),linked_children:sum('children')};
 }
 
-const files = {};
-for (const [name, pinned] of Object.entries(sources)) {
-  const bytes = readFileSync(new URL(name, import.meta.url));
-  const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
-  if (blob !== pinned) throw new Error('File differs from the pinned Git object: ' + name);
-  files[name] = bytes.toString('utf8');
+export function loadInputs() {
+  const files = {};
+  for (const [name, pinned] of Object.entries(sources)) {
+    const bytes = readFileSync(new URL(name, import.meta.url));
+    const blob = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+    if (blob !== pinned) throw new Error('File differs from the pinned Git object: ' + name);
+    files[name] = bytes.toString('utf8');
+  }
+  return files;
 }
-console.log(JSON.stringify(verifySample227Tree(files), null, 2));
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  console.log(JSON.stringify(verifySample227Tree(loadInputs()), null, 2));
+}
