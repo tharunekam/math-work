@@ -226,6 +226,10 @@ theorem main : H1 → H2 → OMA.R_mo_361229_R1_H3_R1_H1_R1.H1 := by
 end OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1
 
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
+noncomputable section
+
 
 
 /-!
@@ -272,8 +276,6 @@ namespace Polynomial.Bivariate
 variable {R : Type*} [CommRing R]
 
 /-- `g` has weighted degree at most `n` for the weights `1` on `X` and `w` on `Y`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def WeightedDegreeLE (w n : ℕ) (g : R[X][Y]) : Prop :=
   ∀ j, g.coeff j ≠ 0 → (g.coeff j).natDegree + w * j ≤ n
 
@@ -282,19 +284,13 @@ namespace WeightedDegreeLE
 variable {w n n' : ℕ} {g h : R[X][Y]}
 
 /-- The zero polynomial has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem zero : WeightedDegreeLE w n (0 : R[X][Y]) := fun j hj => absurd (by simp) hj
 
 /-- Weighted degree at most `n` implies weighted degree at most `n'` for `n ≤ n'`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem mono (hg : WeightedDegreeLE w n g) (hn : n ≤ n') : WeightedDegreeLE w n' g :=
   fun j hj => (hg j hj).trans hn
 
 /-- A sum of polynomials of weighted degree at most `n` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem add (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n h) :
     WeightedDegreeLE w n (g + h) := by
   intro j hj
@@ -309,23 +305,17 @@ theorem add (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n h) :
   omega
 
 /-- The negation of a polynomial of weighted degree at most `n` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem neg (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (-g) := by
   intro j hj
   rw [coeff_neg, natDegree_neg]
   exact hg j (by simpa using hj)
 
 /-- A difference of polynomials of weighted degree at most `n` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sub (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n h) :
     WeightedDegreeLE w n (g - h) := by
   rw [sub_eq_add_neg]; exact hg.add hh.neg
 
 /-- If `deg a + w j ≤ n`, then `C a * Y ^ j` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem C_mul_X_pow {a : R[X]} {j : ℕ} (ha : a.natDegree + w * j ≤ n) :
     WeightedDegreeLE w n (C a * X ^ j) := by
   intro j' hj'
@@ -335,23 +325,17 @@ theorem C_mul_X_pow {a : R[X]} {j : ℕ} (ha : a.natDegree + w * j ≤ n) :
   · exact absurd rfl hj'
 
 /-- If `deg a ≤ n`, then the constant `C a` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem C {a : R[X]} (ha : a.natDegree ≤ n) : WeightedDegreeLE w n (C a : R[X][Y]) := by
   simpa using C_mul_X_pow (w := w) (j := 0) (a := a) (by simpa using ha)
 
 /-- A scalar multiple of a polynomial of weighted degree at most `n` has weighted degree at most
 `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem smul (hg : WeightedDegreeLE w n g) (c : R) : WeightedDegreeLE w n (c • g) := by
   intro j hj
   rw [coeff_smul] at hj ⊢
   exact (Nat.add_le_add_right (natDegree_smul_le c _) _).trans (hg j fun h => by simp [h] at hj)
 
 /-- A finite sum of polynomials of weighted degree at most `n` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum {ι : Type*} (s : Finset ι) {f : ι → R[X][Y]}
     (hf : ∀ i ∈ s, WeightedDegreeLE w n (f i)) : WeightedDegreeLE w n (∑ i ∈ s, f i) := by
   classical
@@ -364,8 +348,6 @@ theorem sum {ι : Type*} (s : Finset ι) {f : ι → R[X][Y]}
 
 /-- If `g` and `h` have weighted degrees at most `n` and `n'`, then `g * h` has weighted degree at
 most `n + n'`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem mul (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n' h) :
     WeightedDegreeLE w (n + n') (g * h) := by
   intro j hj
@@ -389,14 +371,10 @@ theorem mul (hg : WeightedDegreeLE w n g) (hh : WeightedDegreeLE w n' h) :
   omega
 
 /-- The polynomial `1` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem one : WeightedDegreeLE w n (1 : R[X][Y]) := by
   simpa using C (w := w) (n := n) (a := (1 : R[X])) (by simp)
 
 /-- If `g` has weighted degree at most `n`, then `g ^ k` has weighted degree at most `k * n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem pow (hg : WeightedDegreeLE w n g) (k : ℕ) : WeightedDegreeLE w (k * n) (g ^ k) := by
   induction k with
   | zero => simpa using one
@@ -404,8 +382,6 @@ theorem pow (hg : WeightedDegreeLE w n g) (k : ℕ) : WeightedDegreeLE w (k * n)
 
 /-- The `Y`-derivative of a polynomial of weighted degree at most `n` has weighted degree at most
 `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivative (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (derivative g) := by
   intro j hj
   rw [coeff_derivative] at hj ⊢
@@ -418,16 +394,12 @@ theorem derivative (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (derivat
   omega
 
 /-- Every `Y`-coefficient of a polynomial of weighted degree at most `n` has degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coeff_natDegree_le (hg : WeightedDegreeLE w n g) (j : ℕ) : (g.coeff j).natDegree ≤ n := by
   by_cases hj : g.coeff j = 0
   · simp [hj]
   · exact (Nat.le_add_right _ _).trans (hg j hj)
 
 /-- Reduction modulo a monic `Ψ` of weighted degree `w · deg_Y Ψ` preserves weighted degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem modByMonic {Ψ : R[X][Y]} (hΨ : Ψ.Monic) (hΨw : WeightedDegreeLE w (w * Ψ.natDegree) Ψ)
     (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (g %ₘ Ψ) := by
   rcases subsingleton_or_nontrivial R with hR | hR
@@ -472,14 +444,10 @@ theorem modByMonic {Ψ : R[X][Y]} (hΨ : Ψ.Monic) (hΨw : WeightedDegreeLE w (w
 end WeightedDegreeLE
 
 /-- The monomial `Xⁱ Yʲ` of `R[X][Y]`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def monomialXY (ij : ℕ × ℕ) : R[X][Y] := Polynomial.C (X ^ ij.1) * X ^ ij.2
 
 /-- The coefficient of `Xⁱ Yʲ` in the monomial `monomialXY ij` is `1` if `ij = (i, j)` and `0`
 otherwise. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coeff_coeff_monomialXY (ij : ℕ × ℕ) (i j : ℕ) :
     ((monomialXY ij : R[X][Y]).coeff j).coeff i = if ij = (i, j) then 1 else 0 := by
   obtain ⟨i', j'⟩ := ij
@@ -489,15 +457,11 @@ theorem coeff_coeff_monomialXY (ij : ℕ × ℕ) (i j : ℕ) :
   · simp [hj, Ne.symm hj]
 
 /-- If `i + w j ≤ n`, then the monomial `Xⁱ Yʲ` has weighted degree at most `n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem WeightedDegreeLE.monomialXY {w n : ℕ} {ij : ℕ × ℕ} (h : ij.1 + w * ij.2 ≤ n) :
     WeightedDegreeLE w n (monomialXY ij : R[X][Y]) :=
   WeightedDegreeLE.C_mul_X_pow ((Nat.add_le_add_right (natDegree_X_pow_le _) _).trans h)
 
 /-- Distinct monomials `Xⁱ Yʲ` are linearly independent. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eq_zero_of_sum_smul_monomialXY_eq_zero {K : Type*} [Field K] {s : Finset (ℕ × ℕ)}
     {c : ℕ × ℕ → K} (h : ∑ ij ∈ s, c ij • (monomialXY ij : K[X][Y]) = 0) {ij : ℕ × ℕ}
     (hij : ij ∈ s) : c ij = 0 := by
@@ -508,8 +472,6 @@ theorem eq_zero_of_sum_smul_monomialXY_eq_zero {K : Type*} [Field K] {s : Finset
 
 /-- A polynomial of `Y`-degree `< m` whose coefficients all have degree `≤ N` lies in the span of
 the monomials `Xⁱ Yʲ` with `i ≤ N` and `j < m`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem mem_span_monomialXY_of_natDegree_lt {K : Type*} [Field K] [DecidableEq K[X][Y]]
     {g : K[X][Y]} {m N : ℕ} (hm : g.natDegree < m) (hN : ∀ j, (g.coeff j).natDegree ≤ N) :
     g ∈ Submodule.span K
@@ -560,8 +522,6 @@ namespace Polynomial
 
 /-- The determinant of a square matrix of polynomials whose entries have degree at most `D`
 has degree at most `D` times the size of the matrix. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_det_le_card_mul {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     (M : Matrix n n R[X]) {D : ℕ} (h : ∀ i j, (M i j).natDegree ≤ D) :
     M.det.natDegree ≤ Fintype.card n * D := by
@@ -577,8 +537,6 @@ theorem natDegree_det_le_card_mul {n R : Type*} [Fintype n] [DecidableEq n] [Com
 
 /-- The resultant of two polynomials over `R[X]` whose coefficients have degree at most `D` has
 degree at most `(m + n) D`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_resultant_le_add_mul {R : Type*} [CommRing R] (f g : R[X][Y]) (m n : ℕ)
     {D : ℕ} (hf : ∀ i, (f.coeff i).natDegree ≤ D) (hg : ∀ i, (g.coeff i).natDegree ≤ D) :
     (resultant f g m n).natDegree ≤ (m + n) * D := by
@@ -595,8 +553,6 @@ variable {K : Type*} [Field K]
 
 /-- The fibre of a bivariate polynomial `h` over `x = a` vanishes identically if and only if
 `X - a` divides `h`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_evalRingHom_eq_zero_iff {h : K[X][Y]} {a : K} :
     h.map (evalRingHom a) = 0 ↔ C (X - C a) ∣ h := by
   rw [C_dvd_iff_dvd_coeff, Polynomial.ext_iff]
@@ -604,8 +560,6 @@ theorem map_evalRingHom_eq_zero_iff {h : K[X][Y]} {a : K} :
 
 /-- If `f` is irreducible and `f ∤ g`, the fibres of `f` and `g` over a point never both vanish
 identically. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_evalRingHom_ne_zero_or {f g : K[X][Y]} (hf : Irreducible f) (hfg : ¬ f ∣ g) (a : K) :
     f.map (evalRingHom a) ≠ 0 ∨ g.map (evalRingHom a) ≠ 0 := by
   by_contra! h
@@ -615,16 +569,12 @@ theorem map_evalRingHom_ne_zero_or {f g : K[X][Y]} (hf : Irreducible f) (hfg : �
   exact hfg (Units.mul_right_dvd.mp (hu' ▸ h.2))
 
 /-- A polynomial of degree at most `D` has at most `D` distinct roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem card_roots_toFinset_le [DecidableEq K] (p : K[X]) {D : ℕ} (h : p.natDegree ≤ D) :
     p.roots.toFinset.card ≤ D :=
   (Multiset.toFinset_card_le _).trans ((card_roots' _).trans h)
 
 /-- A finite set of points, each lying over a point of `A` and on the zero set of a nonzero
 polynomial of degree at most `D` attached to that point, has at most `#A * D` elements. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_le_card_mul_of_fibres [DecidableEq K] (A : Finset K) (T : Finset (K × K))
     (h : K → K[X]) {D : ℕ} (hA : ∀ P ∈ T, P.1 ∈ A ∧ h P.1 ≠ 0 ∧ (h P.1).IsRoot P.2)
     (hD : ∀ a ∈ A, (h a).natDegree ≤ D) : T.card ≤ A.card * D := by
@@ -648,8 +598,6 @@ variable {K : Type*} [Field K]
 
 /-- If `f` is irreducible of positive `Y`-degree and `f ∤ g`, the resultant `Res_Y(f, g)` is
 nonzero. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem resultant_ne_zero_of_irreducible_of_not_dvd {f g : K[X][Y]} (hf : Irreducible f)
     (hpos : f.natDegree ≠ 0) (hfg : ¬ f ∣ g) : resultant f g ≠ 0 := by
   let L := FractionRing K[X]
@@ -668,8 +616,6 @@ theorem resultant_ne_zero_of_irreducible_of_not_dvd {f g : K[X][Y]} (hf : Irredu
 /-- **A weak Bézout bound.** Let `f, g ∈ K[X][Y]` with `f` irreducible and `f ∤ g`, and suppose
 that `f` and `g` have `Y`-degree at most `D` and coefficients of degree at most `D`. Then any
 finite set of common zeros of `f` and `g` in `K²` has at most `2 D³` elements. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_le_of_evalEval_eq_zero_of_not_dvd [DecidableEq K] {f g : K[X][Y]}
     (hf : Irreducible f) (hfg : ¬ f ∣ g) {D : ℕ} (hfD : ∀ i, (f.coeff i).natDegree ≤ D)
     (hgD : ∀ i, (g.coeff i).natDegree ≤ D) (hfn : f.natDegree ≤ D) (hgn : g.natDegree ≤ D)
@@ -722,8 +668,6 @@ namespace Polynomial.Bivariate
 variable {R : Type*} [CommRing R]
 
 /-- Evaluating `equivMvPolynomial R f` at `p` is evaluating `f` at `(p 0, p 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_equivMvPolynomial (f : R[X][Y]) (p : Fin 2 → R) :
     MvPolynomial.eval p (equivMvPolynomial R f) = f.evalEval (p 0) (p 1) := by
   induction f using Polynomial.induction_on' with
@@ -737,8 +681,6 @@ theorem eval_equivMvPolynomial (f : R[X][Y]) (p : Fin 2 → R) :
 
 /-- The coefficient of `X₀ⁱ X₁ʲ` in `equivMvPolynomial R f` is the coefficient of `Xⁱ` in the
 coefficient of `Yʲ` in `f`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
     MvPolynomial.coeff (Finsupp.single 0 i + Finsupp.single 1 j) (equivMvPolynomial R f) =
       (f.coeff j).coeff i := by
@@ -766,8 +708,6 @@ theorem coeff_equivMvPolynomial (f : R[X][Y]) (i j : ℕ) :
 
 /-- The coefficients of `f`, and its `Y`-degree, are bounded by the total degree of the
 corresponding polynomial in two variables. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff j ≠ 0) :
     (f.coeff j).natDegree + j ≤ (equivMvPolynomial R f).totalDegree := by
   have h := coeff_equivMvPolynomial f (f.coeff j).natDegree j
@@ -781,8 +721,6 @@ theorem natDegree_coeff_add_le_totalDegree (f : R[X][Y]) (j : ℕ) (hj : f.coeff
 
 /-- The degree of each coefficient of `f` is at most the total degree of the corresponding
 polynomial in two variables. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_coeff_le_totalDegree (f : R[X][Y]) (j : ℕ) :
     (f.coeff j).natDegree ≤ (equivMvPolynomial R f).totalDegree := by
   by_cases hj : f.coeff j = 0
@@ -791,8 +729,6 @@ theorem natDegree_coeff_le_totalDegree (f : R[X][Y]) (j : ℕ) :
 
 /-- The `Y`-degree of `f` is at most the total degree of the corresponding polynomial in two
 variables. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_le_totalDegree (f : R[X][Y]) :
     f.natDegree ≤ (equivMvPolynomial R f).totalDegree := by
   by_cases hf : f = 0
@@ -811,8 +747,6 @@ variable {K : Type*} [Field K]
 /-- **A weak Bézout bound.** If `f, g ∈ K[X₀, X₁]` have total degree at most `d`, `f` is
 irreducible and `f ∤ g`, then `f` and `g` have finitely many common zeros in `K²`, at most
 `2 d³` of them. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_zeroSet_inter_of_not_dvd {f g : MvPolynomial (Fin 2) K} (hf : Irreducible f)
     (hfg : ¬ f ∣ g) {d : ℕ} (hdf : f.totalDegree ≤ d) (hdg : g.totalDegree ≤ d) :
     {p : Fin 2 → K | eval p f = 0 ∧ eval p g = 0}.Finite ∧
@@ -897,8 +831,6 @@ variable {σ R : Type*} [CommRing R] [NoZeroDivisors R] (p : ℕ) [CharP R p]
 
 /-- In characteristic `p`, if every partial derivative of `f` vanishes then every exponent of
 every monomial of `f` is divisible by `p`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, pderiv i f = 0)
     {m : σ →₀ ℕ} (hm : m ∈ f.support) (i : σ) : p ∣ m i := by
   classical
@@ -916,8 +848,6 @@ theorem dvd_of_forall_pderiv_eq_zero {f : MvPolynomial σ R} (h : ∀ i, pderiv 
 
 /-- Over a perfect ring of characteristic `p`, a polynomial all of whose partial derivatives
 vanish is a `p`-th power. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_pow_eq_of_forall_pderiv_eq_zero [Fact p.Prime] [PerfectRing R p]
     {f : MvPolynomial σ R} (h : ∀ i, pderiv i f = 0) : ∃ g : MvPolynomial σ R, g ^ p = f := by
   classical
@@ -943,22 +873,16 @@ section Shear
 variable {R : Type*} [CommRing R]
 
 /-- The shear `(x, y) ↦ (x + a y, y)` of the plane, as an automorphism of `R[x, y]`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def shear (a : R) : MvPolynomial (Fin 2) R ≃ₐ[R] MvPolynomial (Fin 2) R :=
   AlgEquiv.ofAlgHom (aeval ![X 0 + C a * X 1, X 1]) (aeval ![X 0 - C a * X 1, X 1])
     (by ext i : 1; fin_cases i <;> simp) (by ext i : 1; fin_cases i <;> simp)
 
 /-- The shear substitutes `x + a y` for `x` and `y` for `y`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem shear_apply (a : R) (f : MvPolynomial (Fin 2) R) :
     shear a f = aeval ![X 0 + C a * X 1, X 1] f := rfl
 
 /-- Evaluating a sheared polynomial at `(x₀, x₁)` is evaluating the original polynomial at
 `(x₀ + a x₁, x₁)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_shear (a : R) (f : MvPolynomial (Fin 2) R) (x : Fin 2 → R) :
     eval x (shear a f) = eval ![x 0 + a * x 1, x 1] f := by
   induction f using MvPolynomial.induction_on with
@@ -967,8 +891,6 @@ theorem eval_shear (a : R) (f : MvPolynomial (Fin 2) R) (x : Fin 2 → R) :
   | mul_X p n hp => rw [map_mul, map_mul, hp]; fin_cases n <;> simp [shear_apply]
 
 /-- The shear commutes with mapping the coefficients along a ring homomorphism `φ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_shear {S : Type*} [CommRing S] (φ : R →+* S) (a : R) (f : MvPolynomial (Fin 2) R) :
     map φ (shear a f) = shear (φ a) (map φ f) := by
   rw [shear_apply, shear_apply, aeval_eq_bind₁, aeval_eq_bind₁, map_bind₁]
@@ -976,8 +898,6 @@ theorem map_shear {S : Type*} [CommRing S] (φ : R →+* S) (a : R) (f : MvPolyn
   fin_cases i <;> simp
 
 /-- The chain rule for the shear: `∂/∂y (f (x + a y, y)) = (a ∂f/∂x + ∂f/∂y) (x + a y, y)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem pderiv_one_shear (a : R) (f : MvPolynomial (Fin 2) R) :
     pderiv 1 (shear a f) = shear a (C a * pderiv 0 f + pderiv 1 f) := by
   induction f using MvPolynomial.induction_on with
@@ -988,8 +908,6 @@ theorem pderiv_one_shear (a : R) (f : MvPolynomial (Fin 2) R) :
     fin_cases n <;> simp [shear_apply] <;> ring
 
 /-- The shear is a linear change of variables, so it preserves homogeneity of every degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isHomogeneous_shear (a : R) {f : MvPolynomial (Fin 2) R} {n : ℕ}
     (hf : f.IsHomogeneous n) : (shear a f).IsHomogeneous n := by
   have h := hf.aeval (![X 0 + C a * X 1, X 1] : Fin 2 → MvPolynomial (Fin 2) R) (n := 1) fun i => by
@@ -1001,8 +919,6 @@ theorem isHomogeneous_shear (a : R) {f : MvPolynomial (Fin 2) R} {n : ℕ}
 
 /-- The shear does not increase the total degree: it sends each homogeneous component of `f` to a
 homogeneous polynomial of the same degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem totalDegree_shear_le (a : R) (f : MvPolynomial (Fin 2) R) :
     (shear a f).totalDegree ≤ f.totalDegree := by
   conv_lhs => rw [← sum_homogeneousComponent f]
@@ -1012,8 +928,6 @@ theorem totalDegree_shear_le (a : R) (f : MvPolynomial (Fin 2) R) :
     (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))
 
 /-- The dehomogenization `G(t, 1)` of `G`, evaluated at `a`, is `G(a, 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_aeval_X_one (a : R) (G : MvPolynomial (Fin 2) R) :
     (aeval ![Polynomial.X, 1] G).eval a = eval ![a, 1] G := by
   rw [← Polynomial.coe_aeval_eq_eval, comp_aeval_apply,
@@ -1023,8 +937,6 @@ theorem eval_aeval_X_one (a : R) (G : MvPolynomial (Fin 2) R) :
 
 /-- The coefficient of `y ^ d` in a homogeneous polynomial of degree `d` in `x, y` is its value
 at `(0, 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem IsHomogeneous.coeff_single_one_eq_eval {G : MvPolynomial (Fin 2) R} {d : ℕ}
     (hG : G.IsHomogeneous d) : coeff (Finsupp.single 1 d) G = eval ![0, 1] G := by
   conv_lhs => rw [← Polynomial.homogenize_eq_of_isHomogeneous hG rfl]
@@ -1034,8 +946,6 @@ theorem IsHomogeneous.coeff_single_one_eq_eval {G : MvPolynomial (Fin 2) R} {d :
 
 /-- The coefficient of `y ^ d` after the shear is the top homogeneous component evaluated at
 `(a, 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coeff_single_one_shear (a : R) (f : MvPolynomial (Fin 2) R) (d : ℕ) :
     coeff (Finsupp.single 1 d) (shear a f) = eval ![a, 1] (homogeneousComponent d f) := by
   conv_lhs => rw [← sum_homogeneousComponent f]
@@ -1059,8 +969,6 @@ namespace Polynomial.Bivariate
 variable {R : Type*} [CommRing R]
 
 /-- `equivMvPolynomial` commutes with change of coefficients. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem equivMvPolynomial_map {S : Type*} [CommRing S] (φ : R →+* S) (q : R[X][Y]) :
     equivMvPolynomial S (q.map (mapRingHom φ)) =
       MvPolynomial.map φ (equivMvPolynomial R q) := by
@@ -1077,8 +985,6 @@ namespace MvPolynomial
 open Polynomial.Bivariate
 
 /-- A polynomial over a field which is irreducible over an extension is irreducible. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem irreducible_of_irreducible_map {σ K L : Type*} [Field K] [Field L] (φ : K →+* L)
     {f : MvPolynomial σ K} (hf : Irreducible (map φ f)) : Irreducible f := by
   classical
@@ -1108,8 +1014,6 @@ let `f ∈ F[x, y]` be irreducible over an algebraic closure of `F`, with `deg f
 after a shear `(x, y) ↦ (x + a y, y)` and a rescaling, `f` becomes `g ∈ F[X][Y]`, monic in `Y`
 of degree `deg f > 0`, of weighted degree at most `deg f` for the weights `1, 1`, with nonzero
 `Y`-derivative, still irreducible over the algebraic closure, and with as many zeros in `F²`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_monic_normalization {F : Type*} [Field F] [Fintype F]
     (f : MvPolynomial (Fin 2) F)
     (hf : Irreducible (f.map (algebraMap F (AlgebraicClosure F))))
@@ -1297,49 +1201,33 @@ namespace GaloisResolvent
 variable (m : ℕ)
 
 /-- The ring `ℤ[γ₁, …, γₘ]` of the universal coefficients of the linear form. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev CoeffRing := MvPolynomial (Fin m) ℤ
 
 /-- The ring `ℤ[γ][u₁, …, uₘ]` of the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev RootRing := MvPolynomial (Fin m) (CoeffRing m)
 
 /-- The universal value of the linear form `∑ γᵢ u_{π i}`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def t (π : Equiv.Perm (Fin m)) : RootRing m :=
   ∑ i, MvPolynomial.C (MvPolynomial.X i) * MvPolynomial.X (π i)
 
 /-- Permuting the universal roots by `e` sends `t(π)` to `t(e π)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem rename_t (e π : Equiv.Perm (Fin m)) :
     MvPolynomial.rename e (t m π) = t m (e * π) := by
   simp [t, map_sum, Equiv.Perm.mul_apply]
 
 /-- The universal resolvent `∏_π (T - t(π))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def Φ : (RootRing m)[X] := ∏ π : Equiv.Perm (Fin m), (X - C (t m π))
 
 /-- The universal discriminant `∏_{π ≠ π'} (t(π) - t(π'))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def Δ : RootRing m := ∏ π : Equiv.Perm (Fin m), ∏ π' ∈ univ.erase π, (t m π - t m π')
 
 /-- The universal Lagrange-type polynomial with `R_τ(t(π)) = Δ · t(π τ)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def R (τ : Equiv.Perm (Fin m)) : (RootRing m)[X] :=
   ∑ π : Equiv.Perm (Fin m), C (t m (π * τ) * ∏ ρ ∈ univ.erase π, ∏ ρ' ∈ univ.erase ρ,
     (t m ρ - t m ρ')) * ∏ π' ∈ univ.erase π, (X - C (t m π'))
 
 /-- Reindexing by left multiplication by `e`: the product of `F` over the permutations other than
 `e π` equals the product of `F (e ρ)` over the permutations `ρ` other than `π`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem prod_erase_mul_left {M : Type*} [CommMonoid M] (e π : Equiv.Perm (Fin m))
     (F : Equiv.Perm (Fin m) → M) :
     ∏ ρ ∈ univ.erase (e * π), F ρ = ∏ ρ ∈ univ.erase π, F (e * ρ) := by
@@ -1353,20 +1241,14 @@ theorem prod_erase_mul_left {M : Type*} [CommMonoid M] (e π : Equiv.Perm (Fin m
   · simp
 
 /-- The universal discriminant with the factor of index `π` removed. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def discOff (π : Equiv.Perm (Fin m)) : RootRing m :=
   ∏ ρ ∈ univ.erase π, ∏ ρ' ∈ univ.erase ρ, (t m ρ - t m ρ')
 
 /-- The Lagrange basis numerator `∏_{π' ≠ π} (T - t(π'))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def lagNum (π : Equiv.Perm (Fin m)) : (RootRing m)[X] :=
   ∏ π' ∈ univ.erase π, (X - C (t m π'))
 
 /-- Permuting the universal roots by `e` sends `discOff m π` to `discOff m (e * π)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem rename_discOff (e π : Equiv.Perm (Fin m)) :
     MvPolynomial.rename e (discOff m π) = discOff m (e * π) := by
   simp only [discOff, map_prod, map_sub, rename_t]
@@ -1375,8 +1257,6 @@ theorem rename_discOff (e π : Equiv.Perm (Fin m)) :
   rw [prod_erase_mul_left]
 
 /-- Permuting the universal roots by `e` sends `lagNum m π` to `lagNum m (e * π)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_rename_lagNum (e π : Equiv.Perm (Fin m)) :
     (lagNum m π).map (MvPolynomial.rename e).toRingHom = lagNum m (e * π) := by
   simp only [lagNum, Polynomial.map_prod, Polynomial.map_sub, map_X, map_C,
@@ -1384,8 +1264,6 @@ theorem map_rename_lagNum (e π : Equiv.Perm (Fin m)) :
   rw [prod_erase_mul_left]
 
 /-- The universal resolvent `Φ m` is invariant under permutations of the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_rename_Φ (e : Equiv.Perm (Fin m)) :
     (Φ m).map (MvPolynomial.rename e).toRingHom = Φ m := by
   simp only [Φ, Polynomial.map_prod, Polynomial.map_sub, map_X, map_C, AlgHom.toRingHom_eq_coe,
@@ -1393,23 +1271,17 @@ theorem map_rename_Φ (e : Equiv.Perm (Fin m)) :
   exact Fintype.prod_equiv (Equiv.mulLeft e) _ _ (fun _ => rfl)
 
 /-- The universal discriminant `Δ m` is invariant under permutations of the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem rename_Δ (e : Equiv.Perm (Fin m)) : MvPolynomial.rename e (Δ m) = Δ m := by
   simp only [Δ, map_prod, map_sub, rename_t]
   exact Fintype.prod_equiv (Equiv.mulLeft e) _ _ fun π => (prod_erase_mul_left m e π
     (fun π' => t m (e * π) - t m π')).symm
 
 /-- `R m τ = ∑_π t(π τ) · discOff m π · lagNum m π`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem R_eq (τ : Equiv.Perm (Fin m)) :
     R m τ = ∑ π, C (t m (π * τ) * discOff m π) * lagNum m π := rfl
 
 /-- The universal Lagrange-type polynomial `R m τ` is invariant under permutations of the
 universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_rename_R (e τ : Equiv.Perm (Fin m)) :
     (R m τ).map (MvPolynomial.rename e).toRingHom = R m τ := by
   rw [R_eq, Polynomial.map_sum]
@@ -1419,20 +1291,14 @@ theorem map_rename_R (e τ : Equiv.Perm (Fin m)) :
     rename_discOff, Equiv.coe_mulLeft, mul_assoc]
 
 /-- Every coefficient of the universal resolvent `Φ m` is symmetric in the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isSymmetric_coeff_Φ (k : ℕ) : (Φ m |>.coeff k).IsSymmetric := fun e => by
   have := congrArg (fun P => P.coeff k) (map_rename_Φ m e)
   simpa using this
 
 /-- The universal discriminant `Δ m` is symmetric in the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isSymmetric_Δ : (Δ m).IsSymmetric := rename_Δ m
 
 /-- Every coefficient of `R m τ` is symmetric in the universal roots. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem isSymmetric_coeff_R (τ : Equiv.Perm (Fin m)) (k : ℕ) : ((R m τ).coeff k).IsSymmetric :=
   fun e => by
     have := congrArg (fun P => P.coeff k) (map_rename_R m e τ)
@@ -1440,14 +1306,10 @@ theorem isSymmetric_coeff_R (τ : Equiv.Perm (Fin m)) (k : ℕ) : ((R m τ).coef
 
 /-- Write a symmetric polynomial in the universal roots as a polynomial in the elementary
 symmetric polynomials (the fundamental theorem of symmetric polynomials). -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def desym (s : RootRing m) (hs : s.IsSymmetric) : MvPolynomial (Fin m) (CoeffRing m) :=
   (MvPolynomial.esymmAlgEquiv (Fin m) (CoeffRing m) (Fintype.card_fin m)).symm ⟨s, hs⟩
 
 /-- Substituting the elementary symmetric polynomials into `desym m s hs` recovers `s`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem aeval_desym (s : RootRing m) (hs : s.IsSymmetric) :
     MvPolynomial.aeval (fun i : Fin m => MvPolynomial.esymm (Fin m) (CoeffRing m) (i + 1))
       (desym m s hs) = s := by
@@ -1460,29 +1322,21 @@ variable {m} {A B : Type*} [CommRing A] [CommRing B]
 
 /-- Specialize the elementary symmetric polynomials to the signed coefficients of `f` and keep the
 coefficients of the linear form as variables. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def κ (f : A[X]) : MvPolynomial (Fin m) (CoeffRing m) →+* MvPolynomial (Fin m) A :=
   MvPolynomial.eval₂Hom (MvPolynomial.map (Int.castRingHom A))
     (fun j : Fin m => MvPolynomial.C ((-1) ^ ((j : ℕ) + 1) * f.coeff (m - ((j : ℕ) + 1))))
 
 /-- Evaluation of the universal roots at `b` and of the universal coefficients at `ψ ∘ c`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def evalRoot (ψ : A →+* B) (c : Fin m → A) (b : Fin m → B) : RootRing m →+* B :=
   MvPolynomial.eval₂Hom (MvPolynomial.eval₂Hom (Int.castRingHom B) fun i => ψ (c i)) b
 
 /-- `evalRoot ψ c b` sends `t(π)` to `∑ᵢ ψ (c i) * b (π i)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem evalRoot_t (ψ : A →+* B) (c : Fin m → A) (b : Fin m → B) (π : Equiv.Perm (Fin m)) :
     evalRoot ψ c b (t m π) = ∑ i, ψ (c i) * b (π i) := by
   simp [evalRoot, t]
 
 /-- Evaluating the `n`-th elementary symmetric polynomial at `b` gives the `n`-th elementary
 symmetric function of the values of `b`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval₂_esymm {σ R S : Type*} [CommSemiring R] [CommSemiring S] [Fintype σ]
     (g : R →+* S) (b : σ → S) (n : ℕ) :
     MvPolynomial.eval₂ g b (MvPolynomial.esymm σ R n) = (univ.val.map b).esymm n := by
@@ -1491,8 +1345,6 @@ theorem eval₂_esymm {σ R S : Type*} [CommSemiring R] [CommSemiring S] [Fintyp
 
 /-- **The specialization of a symmetric function.** If `f` maps to `∏ (X - b i)`, then evaluating
 the specialization of a symmetric polynomial `s` at `c` is evaluating `s` at the roots `b`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_eval_κ_desym (f : A[X]) (ψ : A →+* B) (b : Fin m → B)
     (hb : f.map ψ = ∏ i, (X - C (b i))) (c : Fin m → A) (s : RootRing m) (hs : s.IsSymmetric) :
     ψ (MvPolynomial.eval c (κ f (desym m s hs))) = evalRoot ψ c b s := by
@@ -1529,23 +1381,17 @@ theorem map_eval_κ_desym (f : A[X]) (ψ : A →+* B) (b : Fin m → B)
 
 variable (m) in
 /-- The universal resolvent `Φ m` is monic. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem monic_Φ : (Φ m).Monic :=
   monic_prod_of_monic _ _ fun _ _ => monic_X_sub_C _
 
 variable (m) in
 /-- The universal resolvent `Φ m` has degree `m !`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_Φ : (Φ m).natDegree = m ! := by
   rw [Φ, natDegree_prod_of_monic _ _ fun π _ => monic_X_sub_C _]
   simp [Fintype.card_perm]
 
 variable (m) in
 /-- The universal Lagrange-type polynomial `R m τ` has degree at most `m !`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_R_le (τ : Equiv.Perm (Fin m)) : (R m τ).natDegree ≤ m ! := by
   rw [R_eq]
   refine natDegree_sum_le_of_forall_le _ _ fun π _ => ?_
@@ -1558,16 +1404,12 @@ theorem natDegree_R_le (τ : Equiv.Perm (Fin m)) : (R m τ).natDegree ≤ m ! :=
 variable (m) in
 /-- `Δ m` is the product of the factor `∏_{π' ≠ π} (t(π) - t(π'))` of index `π` and
 `discOff m π`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem Δ_eq_mul_discOff (π : Equiv.Perm (Fin m)) :
     Δ m = (∏ π' ∈ univ.erase π, (t m π - t m π')) * discOff m π := by
   rw [Δ, discOff, ← Finset.mul_prod_erase _ _ (Finset.mem_univ π)]
 
 variable (m) in
 /-- `R_τ(t(π)) = Δ · t(π τ)` for the universal polynomials. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_R (τ π : Equiv.Perm (Fin m)) : (R m τ).eval (t m π) = Δ m * t m (π * τ) := by
   rw [R_eq, eval_finset_sum, Finset.sum_eq_single π]
   · rw [eval_mul, eval_C, lagNum, eval_prod, Δ_eq_mul_discOff m π]
@@ -1580,16 +1422,12 @@ theorem eval_R (τ π : Equiv.Perm (Fin m)) : (R m τ).eval (t m π) = Δ m * t 
 
 /-- The specialization of a universal polynomial with symmetric coefficients of degree at most
 `m !`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def specPoly (f : A[X]) (c : Fin m → A) (P : (RootRing m)[X])
     (hP : ∀ k, (P.coeff k).IsSymmetric) : A[X] :=
   ∑ k ∈ range (m ! + 1), C (MvPolynomial.eval c (κ f (desym m _ (hP k)))) * X ^ k
 
 /-- If `f` maps to `∏ (X - b i)` under `ψ`, then the image under `ψ` of `specPoly f c P hP` is
 `P` with its coefficients evaluated by `evalRoot ψ c b`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_specPoly (f : A[X]) (ψ : A →+* B) (b : Fin m → B)
     (hb : f.map ψ = ∏ i, (X - C (b i))) (c : Fin m → A) (P : (RootRing m)[X])
     (hP : ∀ k, (P.coeff k).IsSymmetric) (hdeg : P.natDegree ≤ m !) :
@@ -1602,8 +1440,6 @@ theorem map_specPoly (f : A[X]) (ψ : A →+* B) (b : Fin m → B)
   simp [coeff_map, C_mul_X_pow_eq_monomial]
 
 /-- The `k`-th coefficient of `specPoly f c P hP`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem coeff_specPoly (f : A[X]) (c : Fin m → A) (P : (RootRing m)[X])
     (hP : ∀ k, (P.coeff k).IsSymmetric) (k : ℕ) :
     (specPoly f c P hP).coeff k =
@@ -1620,34 +1456,24 @@ variable {m : ℕ} {A B : Type*} [CommRing A] [CommRing B]
 /-- The **Galois resolvent** `Φ(T) = ∏_π (T - ∑ᵢ cᵢ b_{π i})` of `f` for the linear form with
 coefficients `c`, where the `b i` are the roots of `f`; its coefficients are polynomials in the
 coefficients of `f` and in `c`, by the fundamental theorem of symmetric polynomials. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def galoisResolvent (f : A[X]) (c : Fin m → A) : A[X] :=
   specPoly f c (Φ m) (isSymmetric_coeff_Φ m)
 
 variable (m) in
 /-- The discriminant of the Galois resolvent as a polynomial in the coefficients `c` of the linear
 form. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def resolventDiscPoly (f : A[X]) : MvPolynomial (Fin m) A :=
   κ f (desym m (Δ m) (isSymmetric_Δ m))
 
 /-- The **resolvent discriminant** `∏_{π ≠ π'} (t(π) - t(π'))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def resolventDisc (f : A[X]) (c : Fin m → A) : A :=
   MvPolynomial.eval c (resolventDiscPoly m f)
 
 /-- The **Lagrange-type polynomial** `R_τ`, with `R_τ(t(π)) = Δ · t(π τ)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def resolventPerm (f : A[X]) (c : Fin m → A) (τ : Equiv.Perm (Fin m)) : A[X] :=
   specPoly f c (R m τ) (isSymmetric_coeff_R m τ)
 
 /-- The twisted composite `Δ^{deg Ψ} Ψ^{fr}(R / Δ)`, written without denominators. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def twistedComp (fr : A →+* A) (Ψ : A[X][X]) (R : A[X][X]) (Δ : A[X]) : A[X][X] :=
   ∑ k ∈ Finset.range (Ψ.natDegree + 1), C (Δ ^ (Ψ.natDegree - k) * (Ψ.coeff k).map fr) * R ^ k
 
@@ -1655,8 +1481,6 @@ def twistedComp (fr : A →+* A) (Ψ : A[X][X]) (R : A[X][X]) (Δ : A[X]) : A[X]
 `galoisResolvent f c` is `∏_π (X - t(π))`, the image of `resolventDisc f c` is
 `Δ = ∏_{π ≠ π'} (t(π) - t(π'))`, and the image of `resolventPerm f c τ` takes the value
 `Δ · t(π τ)` at `t(π)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem galoisResolvent_spec (f : A[X]) (c : Fin m → A) (ψ : A →+* B) (b : Fin m → B)
     (hb : f.map ψ = ∏ i, (X - C (b i))) :
     (galoisResolvent f c).map ψ = ∏ π : Equiv.Perm (Fin m), (X - C (∑ i, ψ (c i) * b (π i))) ∧
@@ -1673,8 +1497,6 @@ theorem galoisResolvent_spec (f : A[X]) (c : Fin m → A) (ψ : A →+* B) (b : 
       eval_map, eval₂_at_apply, eval_R, map_mul, hΔ, evalRoot_t]
 
 /-- The Galois resolvent `galoisResolvent f c` is monic. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem galoisResolvent_monic (f : A[X]) (c : Fin m → A) : (galoisResolvent f c).Monic := by
   nontriviality A
   have hdeg : (galoisResolvent f c).natDegree ≤ m ! := by
@@ -1697,8 +1519,6 @@ namespace GaloisResolvent
 
 /-- Evaluating a multivariate polynomial at polynomials of degree at most `d`, with constant
 coefficients, gives a polynomial of degree at most `totalDegree * d`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_eval₂_le {σ S R : Type*} [CommSemiring S] [CommSemiring R] (g : S →+* R[X])
     (hg : ∀ s, (g s).natDegree = 0) (x : σ → R[X]) (d : ℕ) (hx : ∀ i, (x i).natDegree ≤ d)
     (P : MvPolynomial σ S) : (MvPolynomial.eval₂ g x P).natDegree ≤ P.totalDegree * d := by
@@ -1715,8 +1535,6 @@ theorem natDegree_eval₂_le {σ S R : Type*} [CommSemiring S] [CommSemiring R] 
 
 /-- If the coefficients of `f ∈ R[X][X]` have degree at most `d`, then evaluating `κ f P` at
 constants `C (c i)` gives a polynomial of degree at most `P.totalDegree * d`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_eval_κ_le {R : Type*} [CommRing R] (f : R[X][X]) (c : Fin m → R) (d : ℕ)
     (hf : ∀ j, (f.coeff j).natDegree ≤ d) (P : MvPolynomial (Fin m) (CoeffRing m)) :
     (MvPolynomial.eval (fun i => C (c i)) (κ f P)).natDegree ≤ P.totalDegree * d := by
@@ -1735,8 +1553,6 @@ theorem natDegree_eval_κ_le {R : Type*} [CommRing R] (f : R[X][X]) (c : Fin m �
 
 /-- The coefficients of `specPoly` at constant `c` have degree at most `S * d`, if the total
 degrees of the `desym` of the coefficients of `P` are at most `S`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem natDegree_coeff_specPoly_le {R : Type*} [CommRing R] (f : R[X][X]) (c : Fin m → R)
     (d : ℕ) (hf : ∀ j, (f.coeff j).natDegree ≤ d) (P : (RootRing m)[X])
     (hP : ∀ k, (P.coeff k).IsSymmetric) (S : ℕ)
@@ -1754,8 +1570,6 @@ open GaloisResolvent in
 of degree `m` whose coefficients have degree at most `d` and every `c` with constant coordinates,
 the coefficients of `galoisResolvent f c`, the discriminant `resolventDisc f c`, and each
 `resolventPerm f c τ` and its coefficients have degree at most `D`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_natDegree_resolvent_le (m d : ℕ) : ∃ D : ℕ, ∀ (R : Type*) [CommRing R]
     (f : R[X][X]) (c : Fin m → R), f.Monic → f.natDegree = m → (∀ j, (f.coeff j).natDegree ≤ d) →
       (∀ k, ((galoisResolvent f (fun i => C (c i))).coeff k).natDegree ≤ D) ∧
@@ -1793,8 +1607,6 @@ namespace GaloisResolvent
 
 /-- Specializing along `f` viewed with constant coefficients in `MvPolynomial (Fin m) A` and then
 evaluating at the variables gives the specialization `κ f P`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_X_κ_map_C {A : Type*} [CommRing A] (f : A[X])
     (P : MvPolynomial (Fin m) (CoeffRing m)) :
     MvPolynomial.eval MvPolynomial.X (κ (f.map (MvPolynomial.C : A →+* MvPolynomial (Fin m) A)) P) =
@@ -1807,8 +1619,6 @@ theorem eval_X_κ_map_C {A : Type*} [CommRing A] (f : A[X])
   · funext j; simp [coeff_map]
 
 /-- Mapping the coefficients along an injective ring homomorphism preserves the total degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem totalDegree_map_of_injective {σ R S : Type*} [CommSemiring R] [CommSemiring S]
     {g : R →+* S} (hg : Function.Injective g) (p : MvPolynomial σ R) :
     (MvPolynomial.map g p).totalDegree = p.totalDegree := by
@@ -1822,8 +1632,6 @@ open GaloisResolvent in
 /-- For a monic `f` of degree `m` over a domain, separable over the fraction field, and a finite
 set `S` with more than `(m !) ^ 2` elements, some `c` with coordinates in `S` has
 `resolventDisc f c ≠ 0`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_resolventDisc_ne_zero {A : Type*} [CommRing A] [IsDomain A] (f : A[X])
     (hf : f.Monic) (hm : f.natDegree = m)
     (hsep : (f.map (algebraMap A (FractionRing A))).Separable) (S : Finset A)
@@ -1952,8 +1760,6 @@ namespace Polynomial
 namespace GaloisResolventFactors
 
 /-- Conjugating a permutation does not change its number of fixed points. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_fixed_conj {n : ℕ} (α ρ : Equiv.Perm (Fin n)) :
     (univ.filter fun i => (ρ⁻¹ * α * ρ) i = i).card = (univ.filter fun i => α i = i).card := by
   refine Finset.card_bij (fun i _ ↦ ρ i) (fun i hi ↦ ?_) (fun i _ j _ h ↦ ρ.injective h)
@@ -1967,8 +1773,6 @@ theorem card_fixed_conj {n : ℕ} (α ρ : Equiv.Perm (Fin n)) :
 
 /-- **Twisted Burnside.** If a finite group acts transitively on `Fin n` (`n > 0`) through `σ`,
 then for every permutation `π` the elements `π σ(h)` have `|H|` fixed points in total. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_card_fixed_mul {H : Type*} [Group H] [Fintype H] {n : ℕ} (hn : 0 < n)
     (σ : H →* Equiv.Perm (Fin n)) (htrans : ∀ i j, ∃ h, σ h i = j) (π : Equiv.Perm (Fin n)) :
     ∑ h : H, (univ.filter fun i => (π * σ h) i = i).card = Fintype.card H := by
@@ -2012,8 +1816,6 @@ variable {K : Type*} [Field K]
 
 /-- An element `x` of `L` lies in the root set of `p` exactly when it is a root of the image of
 `p` in `L[X]`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem mem_rootSet_iff_mem_roots_map {F L : Type*} [Field F] [Field L] [Algebra F L]
     (p : F[X]) (x : L) : x ∈ p.rootSet L ↔ x ∈ (p.map (algebraMap F L)).roots := by
   classical
@@ -2021,8 +1823,6 @@ theorem mem_rootSet_iff_mem_roots_map {F L : Type*} [Field F] [Field L] [Algebra
 
 /-- The roots of a monic separable `f ∈ K[X][Y]` in the splitting field of its image over `K(X)`,
 labelled by `Fin m`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_roots_labelling {m : ℕ} (f : K[X][X]) (hf : f.Monic) (hm : f.natDegree = m)
     (hsep : (f.map (algebraMap K[X] (FractionRing K[X]))).Separable) :
     ∃ e : Fin m ≃ (f.map (algebraMap K[X] (FractionRing K[X]))).rootSet
@@ -2052,8 +1852,6 @@ theorem exists_roots_labelling {m : ℕ} (f : K[X][X]) (hf : f.Monic) (hm : f.na
   · exact Multiset.mem_toFinset.mpr ((mem_rootSet_iff_mem_roots_map fF _).mp (e i).2)
 
 /-- `L` with its `F`-algebra structure twisted by a ring endomorphism `tw` of `F`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def TwistedField (F L : Type*) [Field F] [Field L] [Algebra F L] (_tw : F →+* F) : Type _ := L
 
 /-- `TwistedField F L tw` is a field, namely `L`. -/
@@ -2065,8 +1863,6 @@ instance {F L : Type*} [Field F] [Field L] [Algebra F L] (tw : F →+* F) :
     Algebra F (TwistedField F L tw) := ((algebraMap F L).comp tw).toAlgebra
 
 /-- A ring endomorphism of `F` fixing `p` extends to the splitting field of `p`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_ringHom_extend {F L : Type*} [Field F] [Field L] [Algebra F L] (p : F[X])
     [IsSplittingField F L p] (tw : F →+* F) (hp : p.map tw = p) :
     ∃ σt : L →+* L, ∀ x, σt (algebraMap F L x) = algebraMap F L (tw x) := by
@@ -2087,8 +1883,6 @@ open scoped Classical in
 irreducible polynomials `Ψ`, the permutations `τ` with
 `Ψ ∣ twistedComp fr Ψ (resolventPerm f c τ) (resolventDisc f c)` number `m !` in total over
 `Ψ ∈ 𝒪`, and the fixed points of these permutations also number `m !` in total. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_factors_galoisResolvent {K : Type*} [Field K] {m : ℕ} (f : K[X][X])
     (hf : f.Monic) (hm : f.natDegree = m) (hirr : Irreducible f)
     (hsep : (f.map (algebraMap K[X] (FractionRing K[X]))).Separable)
@@ -2380,8 +2174,6 @@ open scoped Polynomial.Bivariate
 
 /-- **Fixed points of the Frobenius are rational.** In an extension `L` of a finite field `F`
 with `q` elements, an element `x` with `x ^ q = x` lies in the image of `F`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem FiniteField.exists_algebraMap_eq_of_pow_card_eq {F L : Type*} [Field F] [Fintype F]
     [Field L] [Algebra F L] {x : L} (hx : x ^ Fintype.card F = x) :
     ∃ a : F, algebraMap F L a = x := by
@@ -2415,8 +2207,6 @@ variable {R : Type*} [CommRing R]
 
 /-- If `g` has weighted degree at most `T` for the weights `1` on `X` and `1` on `Y`, then the
 total degree of `equivMvPolynomial R g` is at most `T`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem totalDegree_equivMvPolynomial_le_of_weightedDegreeLE {g : R[X][Y]} {T : ℕ}
     (hg : WeightedDegreeLE 1 T g) : (equivMvPolynomial R g).totalDegree ≤ T := by
   rw [MvPolynomial.totalDegree]
@@ -2433,16 +2223,12 @@ theorem totalDegree_equivMvPolynomial_le_of_weightedDegreeLE {g : R[X][Y]} {T : 
 
 /-- A polynomial `g` has weighted degree, for the weights `1` on `X` and `1` on `Y`, at most the
 total degree of `equivMvPolynomial R g`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem weightedDegreeLE_one_totalDegree (g : R[X][Y]) :
     WeightedDegreeLE 1 (equivMvPolynomial R g).totalDegree g := fun j hj => by
   simpa using natDegree_coeff_add_le_totalDegree g j hj
 
 /-- A divisor of a nonzero polynomial of total degree at most `T` has total degree at most
 `T`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem WeightedDegreeLE.of_dvd {K : Type*} [Field K] {Ψ Φ : K[X][X]} (hΦ : Φ ≠ 0) (h : Ψ ∣ Φ)
     {T : ℕ} (hT : WeightedDegreeLE 1 T Φ) : WeightedDegreeLE 1 T Ψ := by
   obtain ⟨Q, rfl⟩ := h
@@ -2461,8 +2247,6 @@ namespace Polynomial.Bivariate
 /-- **Each root lies on exactly one factor, simply.** If `∏_{Ψ ∈ 𝒪} Ψ = Φ` and the fibre of `Φ`
 over `a` splits into distinct linear factors `X - t i`, then each `t i` is a root of exactly one
 `Ψ(a, ·)`, and a simple one. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem existsUnique_factor_root {K : Type*} [Field K] {𝒪 : Finset K[X][X]} {Φ : K[X][X]}
     (hΦ : ∏ Ψ ∈ 𝒪, Ψ = Φ) {a : K} {ι : Type*} [Fintype ι] {t : ι → K}
     (ht : Function.Injective t) (hspl : Φ.map (evalRingHom a) = ∏ i, (X - C (t i))) (i : ι) :
@@ -2530,8 +2314,6 @@ namespace Polynomial
 /-- **The twisted composite at a point.** If `fr a = a` and `R(a, u) = Δ(a) fr(u)`, then the
 twisted composite `Δ^{deg Ψ} Ψ^{fr}(R / Δ)` takes the value `Δ(a)^{deg Ψ} fr(Ψ(a, u))` at
 `(a, u)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem evalEval_twistedComp {K : Type*} [Field K] (fr : K →+* K) (Ψ R : K[X][X]) (Δ : K[X])
     {a u : K} (ha : fr a = a) (hR : R.evalEval a u = Δ.eval a * fr u) :
     (twistedComp fr Ψ R Δ).evalEval a u = Δ.eval a ^ Ψ.natDegree * fr (Ψ.evalEval a u) := by
@@ -2555,8 +2337,6 @@ namespace Polynomial.Bivariate
 /-- **Coefficient degrees of the twisted composite.** If the coefficients of `Ψ` and `R` have
 degree at most `DΨ` and `DR` and `Δ` has degree at most `DΔ`, then the coefficients of
 `twistedComp fr Ψ R Δ` have degree at most `Ψ.natDegree * (DΔ + DR) + DΨ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem weightedDegreeLE_zero_twistedComp {K : Type*} [Field K] (fr : K →+* K) {Ψ R : K[X][X]}
     {Δ : K[X]} {DΨ DR DΔ : ℕ} (hΨ : WeightedDegreeLE 0 DΨ Ψ) (hR : WeightedDegreeLE 0 DR R)
     (hΔ : Δ.natDegree ≤ DΔ) :
@@ -2579,8 +2359,6 @@ namespace Polynomial
 
 /-- **The `Y`-degree of the twisted composite.** The degree of `twistedComp fr Ψ R Δ` is at most
 `Ψ.natDegree * R.natDegree`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_twistedComp_le {K : Type*} [Field K] (fr : K →+* K) (Ψ R : K[X][X])
     (Δ : K[X]) : (twistedComp fr Ψ R Δ).natDegree ≤ Ψ.natDegree * R.natDegree := by
   refine natDegree_sum_le_of_forall_le _ _ fun k hk => ?_
@@ -2629,15 +2407,11 @@ section CommRing
 variable {R : Type*} [CommRing R]
 
 /-- The partial derivative of a bivariate polynomial with respect to the inner variable `X`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def derivX (g : R[X][Y]) : R[X][Y] :=
   ∑ j ∈ g.support, monomial j (derivative (g.coeff j))
 
 /-- The `j`-th coefficient of `∂_X g` is the derivative of the `j`-th coefficient of `g`. -/
 @[simp]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem coeff_derivX (g : R[X][Y]) (j : ℕ) : (derivX g).coeff j = derivative (g.coeff j) := by
   rw [derivX, finset_sum_coeff]
   simp only [coeff_monomial]
@@ -2647,26 +2421,18 @@ theorem coeff_derivX (g : R[X][Y]) (j : ℕ) : (derivX g).coeff j = derivative (
     rw [notMem_support_iff.mp hj, derivative_zero]
 
 /-- `∂_X` is additive. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_add (g h : R[X][Y]) : derivX (g + h) = derivX g + derivX h := by
   ext1 j; simp
 
 /-- `∂_X` commutes with subtraction. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_sub (g h : R[X][Y]) : derivX (g - h) = derivX g - derivX h := by
   ext1 j; simp
 
 /-- `∂_X` commutes with scalar multiplication by `R`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_smul (c : R) (g : R[X][Y]) : derivX (c • g) = c • derivX g := by
   ext1 j; simp
 
 /-- The Leibniz rule for `∂_X`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_mul (g h : R[X][Y]) : derivX (g * h) = derivX g * h + g * derivX h := by
   ext1 j
   simp only [coeff_derivX, coeff_mul, coeff_add, derivative_sum, derivative_mul,
@@ -2674,36 +2440,26 @@ theorem derivX_mul (g h : R[X][Y]) : derivX (g * h) = derivX g * h + g * derivX 
 
 /-- `∂_X` of a constant `C a` in `Y` is `C a'`. -/
 @[simp]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_C (a : R[X]) : derivX (C a : R[X][Y]) = C (derivative a) := by
   ext1 j; simp [coeff_C]; split_ifs <;> simp
 
 /-- `∂_X` of the outer variable `Y` vanishes. -/
 @[simp]
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX_X : derivX (X : R[X][Y]) = 0 := by
   ext1 j; simp [coeff_X]; split_ifs <;> simp
 
 /-- `∂_X` as an `R`-linear map. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def derivXLinear : R[X][Y] →ₗ[R] R[X][Y] where
   toFun := derivX
   map_add' := derivX_add
   map_smul' := derivX_smul
 
 /-- The derivation `δ_Ψ = Ψ_Y ∂_X - Ψ_X ∂_Y` along the curve `Ψ = 0`, as an `R`-linear map. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def curveDeriv (Ψ : R[X][Y]) : R[X][Y] →ₗ[R] R[X][Y] :=
   LinearMap.mulLeft R (derivative Ψ) ∘ₗ derivXLinear -
     LinearMap.mulLeft R (derivX Ψ) ∘ₗ (derivative : R[X][Y] →ₗ[R[X]] R[X][Y]).restrictScalars R
 
 /-- `δ_Ψ g = Ψ_Y · ∂_X g - Ψ_X · ∂_Y g`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem curveDeriv_apply (Ψ g : R[X][Y]) :
     curveDeriv Ψ g = derivative Ψ * derivX g - derivX Ψ * derivative g := rfl
 
@@ -2712,8 +2468,6 @@ namespace WeightedDegreeLE
 variable {w n : ℕ} {g : R[X][Y]}
 
 /-- `∂_X` does not increase the `w`-weighted degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivX (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (derivX g) := by
   intro j hj
   rw [coeff_derivX] at hj ⊢
@@ -2723,8 +2477,6 @@ theorem derivX (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w n (derivX g) :
 
 /-- If `Ψ` has weighted degree at most `nΨ` and `g` at most `n`, then `δ_Ψ g` has weighted
 degree at most `n + nΨ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem curveDeriv {Ψ : R[X][Y]} {nΨ : ℕ} (hΨ : WeightedDegreeLE w nΨ Ψ)
     (hg : WeightedDegreeLE w n g) : WeightedDegreeLE w (n + nΨ) (curveDeriv Ψ g) := by
   rw [curveDeriv_apply, add_comm n]
@@ -2732,8 +2484,6 @@ theorem curveDeriv {Ψ : R[X][Y]} {nΨ : ℕ} (hΨ : WeightedDegreeLE w nΨ Ψ)
 
 /-- If `Ψ` has weighted degree at most `nΨ` and `g` at most `n`, then `δ_Ψ^j g` has weighted
 degree at most `n + j * nΨ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem iterate_curveDeriv {Ψ : R[X][Y]} {nΨ : ℕ} (hΨ : WeightedDegreeLE w nΨ Ψ)
     (hg : WeightedDegreeLE w n g) (j : ℕ) :
     WeightedDegreeLE w (n + j * nΨ) ((Polynomial.Bivariate.curveDeriv Ψ)^[j] g) := by
@@ -2752,14 +2502,10 @@ section Branch
 variable {K : Type*} [Field K]
 
 /-- Evaluation of a bivariate polynomial along the power-series curve `s ↦ (a + s, β)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def branchEval (a : K) (β : PowerSeries K) : K[X][Y] →+* PowerSeries K :=
   (eval₂RingHom (aeval (R := K) (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom β)
 
 /-- `branchEval a β g` is `g`, with `a + s` substituted for `X`, evaluated at `Y = β`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem branchEval_apply (a : K) (β : PowerSeries K) (g : K[X][Y]) :
     branchEval a β g =
       (g.map (aeval (R := K)
@@ -2767,8 +2513,6 @@ theorem branchEval_apply (a : K) (β : PowerSeries K) (g : K[X][Y]) :
   rw [branchEval, coe_eval₂RingHom, eval_map]
 
 /-- Evaluation along a branch commutes with scalar multiplication by `K`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem branchEval_smul (a : K) (β : PowerSeries K) (c : K) (g : K[X][Y]) :
     branchEval a β (c • g) = c • branchEval a β g := by
   rw [Algebra.smul_def, map_mul, Algebra.smul_def]
@@ -2776,8 +2520,6 @@ theorem branchEval_smul (a : K) (β : PowerSeries K) (c : K) (g : K[X][Y]) :
   simp [branchEval, Polynomial.algebraMap_apply]
 
 /-- The derivative of `h(a + s)` is `h'(a + s)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivative_aeval_C_add_X (a : K) (h : K[X]) :
     PowerSeries.derivative K (aeval (PowerSeries.C a + PowerSeries.X : PowerSeries K) h) =
       aeval (PowerSeries.C a + PowerSeries.X : PowerSeries K) (derivative h) := by
@@ -2794,8 +2536,6 @@ theorem derivative_aeval_C_add_X (a : K) (h : K[X]) :
 
 /-- **The chain rule along a branch**: the derivative of `g(a + s, β(s))` is
 `g_X(a + s, β(s)) + g_Y(a + s, β(s)) β'(s)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem derivative_branchEval (a : K) (β : PowerSeries K) (g : K[X][Y]) :
     PowerSeries.derivative K (branchEval a β g) =
       branchEval a β (derivX g) + branchEval a β (derivative g) * PowerSeries.derivative K β := by
@@ -2812,8 +2552,6 @@ theorem derivative_branchEval (a : K) (β : PowerSeries K) (g : K[X][Y]) :
     ring
 
 /-- On a branch of the curve `Ψ = 0`, the derivation `δ_Ψ` becomes `Ψ_Y · d/ds`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem branchEval_curveDeriv {Ψ : K[X][Y]} {a : K} {β : PowerSeries K}
     (hβ : branchEval a β Ψ = 0) (g : K[X][Y]) :
     branchEval a β (curveDeriv Ψ g) =
@@ -2826,8 +2564,6 @@ theorem branchEval_curveDeriv {Ψ : K[X][Y]} {a : K} {β : PowerSeries K}
 
 /-- On a branch of the curve `Ψ = 0`, the iterates of `δ_Ψ` become the iterates of
 `u · d/ds`, with `u = Ψ_Y` along the branch. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem branchEval_iterate_curveDeriv {Ψ : K[X][Y]} {a : K} {β : PowerSeries K}
     (hβ : branchEval a β Ψ = 0) (g : K[X][Y]) (j : ℕ) :
     branchEval a β ((curveDeriv Ψ)^[j] g) =
@@ -2872,8 +2608,6 @@ namespace Polynomial
 variable {K : Type*} [Field K]
 
 /-- The constant coefficient of `r(a + s)` is `r(a)`, as an equality of ring homomorphisms. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem constantCoeff_comp_aeval_C_add_X (a : K) :
     PowerSeries.constantCoeff.comp
       (aeval (R := K) (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom =
@@ -2881,8 +2615,6 @@ private theorem constantCoeff_comp_aeval_C_add_X (a : K) :
   ext <;> simp
 
 /-- The constant coefficient of `Ψ(a + s, β(s))` is `Ψ(a, β(0))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem constantCoeff_eval_map_aeval_C_add_X (Ψ : K[X][X]) (a : K) (β : PowerSeries K) :
     PowerSeries.constantCoeff
         ((Ψ.map (aeval (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom).eval β) =
@@ -2891,8 +2623,6 @@ theorem constantCoeff_eval_map_aeval_C_add_X (Ψ : K[X][X]) (a : K) (β : PowerS
 
 /-- **Hensel's lemma along a branch.** If `b` is a simple root of `Ψ(a, Y)` for `Ψ ∈ K[X][Y]`
 monic in `Y`, then there is a power series `β(s)` with `β(0) = b` and `Ψ(a + s, β(s)) = 0`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_powerSeries_root_of_simple_root {Ψ : K[X][X]} (hΨ : Ψ.Monic) {a b : K}
     (h0 : Ψ.evalEval a b = 0) (h1 : (derivative Ψ).evalEval a b ≠ 0) :
     ∃ β : PowerSeries K, PowerSeries.constantCoeff β = b ∧
@@ -2922,8 +2652,6 @@ namespace Polynomial
 variable {K : Type*} [Field K]
 
 /-- The order at `s = 0` of `r(a + s)` is the multiplicity of `a` as a root of `r`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem order_aeval_C_add_X {r : K[X]} (hr : r ≠ 0) (a : K) :
     (aeval (R := K) (PowerSeries.C a + PowerSeries.X : PowerSeries K) r).order =
       r.rootMultiplicity a := by
@@ -2942,8 +2670,6 @@ theorem order_aeval_C_add_X {r : K[X]} (hr : r ≠ 0) (a : K) :
 
 /-- The multiplicities of finitely many roots of a nonzero polynomial add up to at most its
 degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_rootMultiplicity_le_natDegree {p : K[X]} (hp : p ≠ 0) (A : Finset K) :
     ∑ a ∈ A, p.rootMultiplicity a ≤ p.natDegree := by
   classical
@@ -2965,8 +2691,6 @@ variable {K : Type*} [Field K]
 /-- **The branches over one point.** Fix `a`. If the power series `β t` for `t ∈ T` are pairwise
 distinct roots of `Ψ(a + s, Y)`, then the orders of `g(a + s, β t)` add up to at most the
 multiplicity of `a` as a root of `Res_Y(Ψ, g)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_order_le_rootMultiplicity_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic)
     (hres : resultant Ψ g ≠ 0) (a : K) (T : Finset (PowerSeries K))
     (hT : ∀ t ∈ T,
@@ -3012,8 +2736,6 @@ theorem sum_order_le_rootMultiplicity_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic
 of points `P = (P.1, P.2)` together with power series branches `β P` through them, i.e. roots of
 `Ψ(P.1 + s, Y)` with `β P (0) = P.2`. Then the orders of vanishing of `g(P.1 + s, β P(s))` add up
 to at most the `X`-degree of the resultant `Res_Y(Ψ, g)`, provided it is nonzero. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_order_le_natDegree_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic)
     (S : Finset (K × K)) (β : K × K → PowerSeries K)
     (hβ : ∀ P ∈ S, PowerSeries.constantCoeff (β P) = P.2 ∧
@@ -3077,8 +2799,6 @@ namespace Polynomial
 
 /-- If every nonzero entry `M i j` of a square matrix of polynomials has degree at most
 `a i + b j`, then the determinant has degree at most `∑ i, a i + ∑ j, b j`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_det_le_of_natDegree_le_add {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
     [DecidableEq ι] (M : Matrix ι ι R[X]) (a b : ι → ℤ)
     (hM : ∀ i j, M i j ≠ 0 → ((M i j).natDegree : ℤ) ≤ a i + b j) :
@@ -3107,8 +2827,6 @@ namespace Polynomial
 /-- **Weighted degree bound for the resultant.** Let `Ψ, g ∈ R[X][Y]`. If the coefficient of `Yⁱ`
 in `Ψ` has `X`-degree at most `w (deg_Y Ψ - i)` and that of `Yʲ` in `g` has `X`-degree at most
 `n - w j`, then `Res_Y(Ψ, g)` has `X`-degree at most `deg_Y Ψ * n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem natDegree_resultant_le_of_weightedDegree_le {R : Type*} [CommRing R] {Ψ g : R[X][X]}
     (hΨ : Ψ.Monic) {w n : ℕ}
     (hΨw : ∀ i, Ψ.coeff i ≠ 0 → (Ψ.coeff i).natDegree + w * i ≤ w * Ψ.natDegree)
@@ -3174,8 +2892,6 @@ variable {K : Type*} [Field K]
 
 /-- If `F` has order `t + 1` and `t + 1 ≠ 0` in `K`, then `u * F'` has order `t` for any `u`
 with nonzero constant term. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem order_mul_derivative_eq {u F : K⟦X⟧} (hu : constantCoeff u ≠ 0) {t : ℕ}
     (hF : F.order = (t + 1 : ℕ)) (ht : ((t + 1 : ℕ) : K) ≠ 0) :
     (u * d⁄dX K F).order = t := by
@@ -3192,8 +2908,6 @@ theorem order_mul_derivative_eq {u F : K⟦X⟧} (hu : constantCoeff u ≠ 0) {t
 /-- **Vanishing order from iterated twisted derivatives.** Let `u` have nonzero constant term and
 let `D F = u * F'`. If `1, …, k - 1` are nonzero in `K` and the constant terms of
 `F, D F, …, D^{k-1} F` vanish, then `F` has order at least `k`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem nat_le_order_of_constantCoeff_iterate_eq_zero {u : K⟦X⟧} (hu : constantCoeff u ≠ 0)
     (F : K⟦X⟧) {k : ℕ} (hk : ∀ t : ℕ, 0 < t → t < k → (t : K) ≠ 0)
     (h : ∀ j < k, constantCoeff ((fun G => u * d⁄dX K G)^[j] F) = 0) :
@@ -3246,15 +2960,11 @@ namespace PowerSeries
 
 variable {K : Type*} [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma eq_of_add_mul_eq {σ o₁ o₂ t₁ t₂ : ℕ} (h₁ : o₁ < σ) (h₂ : o₂ < σ)
     (h : o₁ + σ * t₁ = o₂ + σ * t₂) : o₁ = o₂ := by
   have := congrArg (· % σ) h
   simpa [Nat.add_mul_mod_self_left, Nat.mod_eq_of_lt h₁, Nat.mod_eq_of_lt h₂] using this
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma aux (a : ℕ) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧} (hy : LinearIndependent K y) :
     ∀ (n : ℕ) (U : Submodule K K⟦X⟧) [FiniteDimensional K U], Module.finrank K U = n →
       (∀ u ∈ U, u ≠ 0 → u.order < (p ^ a : ℕ)) →
@@ -3375,8 +3085,6 @@ private lemma aux (a : ℕ) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧} (hy 
 `U ⊆ K⟦X⟧` be a finite-dimensional subspace whose nonzero elements have order `< p ^ a`, and let
 `y : ι → K⟦X⟧` be linearly independent over `K`. If `∑ uᵢ yᵢ ^ (p ^ a) = 0` with all `uᵢ ∈ U`,
 then every `uᵢ` vanishes. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eq_zero_of_sum_mul_pow_eq_zero (a : ℕ) (U : Submodule K K⟦X⟧) [FiniteDimensional K U]
     (hU : ∀ u ∈ U, u ≠ 0 → u.order < (p ^ a : ℕ)) {ι : Type*} [Fintype ι] {y : ι → K⟦X⟧}
     (hy : LinearIndependent K y) {u : ι → K⟦X⟧} (hu : ∀ i, u i ∈ U)
@@ -3417,22 +3125,16 @@ variable {K : Type*} [Field K]
 
 /-- If the power series `β` has constant coefficient `b`, then the constant coefficient of
 `branchEval a β g` is the value `g(a, b)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem constantCoeff_branchEval {a b : K} {β : PowerSeries K}
     (hβ0 : PowerSeries.constantCoeff β = b) (g : K[X][Y]) :
     PowerSeries.constantCoeff (branchEval a β g) = g.evalEval a b := by
   rw [branchEval_apply, constantCoeff_eval_map_aeval_C_add_X, hβ0]
 
 /-- The twisted derivative `G ↦ u * G'` as a `K`-linear map. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def twistedDerivative (u : PowerSeries K) : PowerSeries K →ₗ[K] PowerSeries K :=
   LinearMap.mulLeft K u ∘ₗ (PowerSeries.derivative K).toLinearMap
 
 /-- The `j`-th iterate of `G ↦ u * G'` is the `j`-th power of `twistedDerivative u`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem iterate_twistedDerivative (u : PowerSeries K) (j : ℕ) (G : PowerSeries K) :
     (fun G => u * PowerSeries.derivative K G)^[j] G = (twistedDerivative u ^ j) G := by
   rw [Module.End.pow_apply]; rfl
@@ -3440,8 +3142,6 @@ theorem iterate_twistedDerivative (u : PowerSeries K) (j : ℕ) (G : PowerSeries
 variable (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectRing K p]
 
 /-- The inverse of the `e`-fold Frobenius is a `p ^ e`-th root. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem pow_iterateFrobeniusEquiv_symm (e : ℕ) (x : K) :
     ((iterateFrobeniusEquiv K p e).symm x) ^ p ^ e = x := by
   have := (iterateFrobeniusEquiv K p e).apply_symm_apply x
@@ -3452,8 +3152,6 @@ private theorem pow_iterateFrobeniusEquiv_symm (e : ℕ) (x : K) :
 `σ = p ^ b`, and suppose `F i (P) = λ · W i (P) ^ q` with `λ ≠ 0`. If for every `j < k`
 (`k ≤ p`, `k ρ ≤ q`) the combination `∑ (δ_Ψ ^ j v i) ^ ρ F i` vanishes at `P`, then
 `∑ v i · W i ^ σ` vanishes to order at least `k` along the branch. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem le_order_branchEval_sum_mul_pow {Ψ : K[X][Y]} {a₀ b₀ : K} {β : PowerSeries K}
     (hβ0 : PowerSeries.constantCoeff β = b₀) (hβ : branchEval a₀ β Ψ = 0)
     (hP : (derivative Ψ).evalEval a₀ b₀ ≠ 0) {ι : Type*} [Fintype ι] (v W F : ι → K[X][Y])
@@ -3549,8 +3247,6 @@ section Auxiliary
 
 /-- Elements of the span of monomials `Xⁱ Yʲ` with `j < m` and `i + w j ≤ n` have `Y`-degree
 `< m` and weighted degree `≤ n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem degree_lt_and_weightedDegreeLE_of_mem_span {ι : Type*} {f : ι → ℕ × ℕ} {m w n : ℕ}
     (hf : ∀ i, (f i).2 < m ∧ (f i).1 + w * (f i).2 ≤ n) {h : K[X][Y]}
     (hh : h ∈ Submodule.span K (Set.range fun i => (monomialXY (f i) : K[X][Y]))) :
@@ -3567,8 +3263,6 @@ theorem degree_lt_and_weightedDegreeLE_of_mem_span {ι : Type*} {f : ι → ℕ 
   | smul c x _ hx => exact ⟨(degree_smul_le _ _).trans_lt hx.1, hx.2.smul c⟩
 
 /-- Monomials attached to an injective family of exponents are linearly independent. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eq_zero_of_sum_smul_monomialXY_eq_zero' {ι : Type*} [Fintype ι] {f : ι → ℕ × ℕ}
     (hf : Function.Injective f) {c : ι → K}
     (h : ∑ i, c i • (monomialXY (f i) : K[X][Y]) = 0) (i : ι) : c i = 0 := by
@@ -3580,8 +3274,6 @@ theorem eq_zero_of_sum_smul_monomialXY_eq_zero' {ι : Type*} [Fintype ι] {f : �
 
 /-- A monic irreducible `Ψ ∈ K[X][Y]` with `∂Ψ/∂Y ≠ 0` over an algebraically closed field has a
 point where `∂Ψ/∂Y` does not vanish. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_simple_point [IsAlgClosed K] {Ψ : K[X][Y]} (hΨ : Ψ.Monic) (hirr : Irreducible Ψ)
     (hder : derivative Ψ ≠ 0) :
     ∃ a b : K, Ψ.evalEval a b = 0 ∧ (derivative Ψ).evalEval a b ≠ 0 := by
@@ -3605,8 +3297,6 @@ theorem exists_simple_point [IsAlgClosed K] {Ψ : K[X][Y]} (hΨ : Ψ.Monic) (hir
 
 /-- Along a branch of `Ψ = 0`, a polynomial `g` with `Res_Y(Ψ, g) ≠ 0` vanishes to order at most
 `deg Res_Y(Ψ, g)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem order_branchEval_le {Ψ g : K[X][Y]} (hΨ : Ψ.Monic) {a b : K} {β : PowerSeries K}
     (hβ0 : PowerSeries.constantCoeff β = b) (hβ : branchEval a β Ψ = 0)
     (hres : resultant Ψ g ≠ 0) :
@@ -3624,14 +3314,10 @@ end Auxiliary
 section Construction
 
 /-- The monomial `Xⁱ Yʲ` indexed by `(i, j) ∈ Fin (A + 1) × Fin m`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable abbrev monoFin {A m : ℕ} (x : Fin (A + 1) × Fin m) : K[X][Y] :=
   monomialXY ((x.1 : ℕ), (x.2 : ℕ))
 
 /-- The map `Fin (A + 1) × Fin m → ℕ × ℕ` taking `(i, j)` to `((i : ℕ), (j : ℕ))` is injective. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem injective_val_prod {A m : ℕ} :
     Function.Injective fun x : Fin (A + 1) × Fin m => ((x.1 : ℕ), (x.2 : ℕ)) := by
   intro x y h
@@ -3639,8 +3325,6 @@ theorem injective_val_prod {A m : ℕ} :
   exact Prod.ext (Fin.ext h.1) (Fin.ext h.2)
 
 /-- The exponents of a `monoFin` monomial satisfy `i + w j ≤ A + w (m - 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem fin_add_mul_le {A m : ℕ} (w : ℕ) (x : Fin (A + 1) × Fin m) :
     (x.1 : ℕ) + w * (x.2 : ℕ) ≤ A + w * (m - 1) := by
   have := x.1.2; have := x.2.2
@@ -3649,8 +3333,6 @@ private theorem fin_add_mul_le {A m : ℕ} (w : ℕ) (x : Fin (A + 1) × Fin m) 
 
 /-- Elements of the span of the `monoFin` monomials have `Y`-degree `< m` and weighted degree
 `≤ A + w (m - 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem degree_lt_and_weightedDegreeLE_of_mem_span_monoFin {A m : ℕ} (w : ℕ)
     {h : K[X][Y]}
     (hh : h ∈ Submodule.span K (Set.range fun x : Fin (A + 1) × Fin m => (monoFin x : K[X][Y]))) :
@@ -3660,15 +3342,11 @@ private theorem degree_lt_and_weightedDegreeLE_of_mem_span_monoFin {A m : ℕ} (
 
 /-- The polynomial `Xⁱ Rʲ D^{m-1-j}`, whose value at a twisted Frobenius point `P` is
 `D(P)^{m-1} (Xⁱ Yʲ)(P)^q`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def frobModel (R D : K[X][Y]) (m : ℕ) (x : ℕ × ℕ) : K[X][Y] :=
   C (X ^ x.1) * R ^ x.2 * D ^ (m - 1 - x.2)
 
 /-- If `R` and `D` have weighted degree at most `r`, `x.2 < m` and `x.1 ≤ A`, then
 `frobModel R D m x` has weighted degree at most `A + r (m - 1)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem WeightedDegreeLE.frobModel {R D : K[X][Y]} {w r m : ℕ} (hR : WeightedDegreeLE w r R)
     (hD : WeightedDegreeLE w r D) {x : ℕ × ℕ} (hx : x.2 < m) {A : ℕ} (hA : x.1 ≤ A) :
     WeightedDegreeLE w (A + r * (m - 1)) (frobModel R D m x) := by
@@ -3683,8 +3361,6 @@ set_option maxHeartbeats 2000000 in
 /-- **The auxiliary polynomial.** If the number of unknowns exceeds the number of linear
 conditions, there are `v ι` in the span of the monomials `Xⁱ Yʲ` (`i ≤ aV`, `j < m`), not all
 zero, such that `Ψ` divides `∑ (δ_Ψ ^ j v ι) ^ ρ · Xⁱ Rʲ D^{m-1-j}` for every `j < k`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm : Ψ.natDegree = m)
     (hm0 : 0 < m) (hΨw : WeightedDegreeLE w (w * m) Ψ) (hR : WeightedDegreeLE w r R)
     (hD : WeightedDegreeLE w r D) {a k aV aW : ℕ}
@@ -3778,8 +3454,6 @@ theorem exists_auxiliary {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic) {m w r : ℕ} (hm :
 monomials `Xⁱ Yʲ` (`i ≤ aV`, `j < m`), are not all zero, and `m (aV + w (m - 1)) < σ = p ^ b`,
 then `Ψ` does not divide `∑ v ι · (Xⁱ Yʲ) ^ σ`, so their resultant is nonzero. This is
 Bombieri's independence argument at a simple point of the curve. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem resultant_ne_zero_auxiliary [IsAlgClosed K] {Ψ : K[X][Y]} (hΨ : Ψ.Monic)
     (hirr : Irreducible Ψ) (hder : derivative Ψ ≠ 0) {m w : ℕ} (hm : Ψ.natDegree = m)
     (hΨw : WeightedDegreeLE w (w * m) Ψ) {b aV aW : ℕ} (hV : m * (aV + w * (m - 1)) < p ^ b)
@@ -3852,8 +3526,6 @@ theorem resultant_ne_zero_auxiliary [IsAlgClosed K] {Ψ : K[X][Y]} (hΨ : Ψ.Mon
 `q = ρ σ`, `k ≤ p`, `k ρ ≤ q`, the degree bounds `aV`, `aW` subject to `m (aV + w (m-1)) < σ`
 and to the dimension count `hcount`, every finite set `S` of twisted Frobenius points of `Ψ = 0`
 at which `∂Ψ/∂Y ≠ 0` satisfies `k · #S ≤ m (aV + w (m - 1) + σ (aW + w (m - 1)))`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_mul_le_of_stepanov [IsAlgClosed K] {Ψ R D : K[X][Y]} (hΨ : Ψ.Monic)
     (hirr : Irreducible Ψ) (hder : derivative Ψ ≠ 0) {m w r : ℕ} (hm : Ψ.natDegree = m)
     (hΨw : WeightedDegreeLE w (w * m) Ψ) (hR : WeightedDegreeLE w r R)
@@ -3953,8 +3625,6 @@ variable {K : Type*} [Field K]
 
 /-- **The trivial bound.** Points of `Ψ = 0` whose first coordinate satisfies `a ^ q = a`
 (`q ≥ 2`) number at most `q · deg_Y Ψ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_le_mul_of_frobenius {Ψ : K[X][Y]} (hΨ : Ψ.Monic) {q : ℕ} (hq : 1 < q)
     (S : Finset (K × K)) (hS : ∀ P ∈ S, Ψ.evalEval P.1 P.2 = 0 ∧ P.1 ^ q = P.1) :
     S.card ≤ q * Ψ.natDegree := by
@@ -3972,16 +3642,12 @@ theorem card_le_mul_of_frobenius {Ψ : K[X][Y]} (hΨ : Ψ.Monic) {q : ℕ} (hq :
       (FiniteField.X_pow_card_sub_X_natDegree_eq K hq).le)
 
 /-- Floor division by `m > 0` is sandwiched: `m * (n / m) ≤ n < m * (n / m) + m`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private theorem mul_div_bounds {m : ℕ} (hm : 0 < m) (n : ℕ) :
     m * (n / m) ≤ n ∧ n < m * (n / m) + m :=
   ⟨Nat.mul_div_le _ _, by simpa [mul_add_one] using Nat.lt_mul_div_succ n hm⟩
 
 /-- The arithmetic behind the choice of parameters: for `σ` large and `k² ρ ≤ σ`, suitable
 `aV`, `aW` exist. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_stepanov_parameters (m w r : ℕ) (hm : 0 < m) :
     ∃ σ₀ C₀ : ℕ, ∀ ρ σ k : ℕ, 1 ≤ k → 1 ≤ ρ → k ^ 2 * ρ ≤ σ → σ₀ ≤ σ → ∃ aV aW : ℕ,
       m * (aV + w * (m - 1)) < σ ∧
@@ -4068,8 +3734,6 @@ theorem exists_stepanov_parameters (m w r : ℕ) (hm : 0 < m) :
 
 /-- The choice `k = 1` (`e` even) or `k = ⌊√p⌋` (`e` odd), with `ρ = p ^ ⌊e/2⌋`,
 `σ = p ^ (e - ⌊e/2⌋)`: then `k ≤ p`, `k² ρ ≤ σ ≤ 4 k² ρ`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_stepanov_k (p e : ℕ) (hp : p.Prime) :
     ∃ k : ℕ, 1 ≤ k ∧ k ≤ p ∧ k ^ 2 * p ^ (e / 2) ≤ p ^ (e - e / 2) ∧
       p ^ (e - e / 2) ≤ 4 * k ^ 2 * p ^ (e / 2) := by
@@ -4099,8 +3763,6 @@ over every algebraically closed field `K` of characteristic `p` and for every `q
 `e ≥ 1`, every finite set `S` of twisted Frobenius points of a monic irreducible `Ψ` of
 `Y`-degree `m` and weight `w` with `∂Ψ/∂Y ≠ 0`, at which `∂Ψ/∂Y` does not vanish, has
 `#S ≤ q + C √q`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_le_add_mul_sqrt (m w r : ℕ) :
     ∃ C : ℝ, ∀ (K : Type*) [Field K] [IsAlgClosed K] (p : ℕ) [Fact p.Prime] [CharP K p] (e : ℕ),
       0 < e → ∀ Ψ R D : K[X][Y], Ψ.Monic → Irreducible Ψ → derivative Ψ ≠ 0 →
@@ -4225,8 +3887,6 @@ namespace Polynomial.Bivariate
 
 /-- **The bookkeeping.** Let `sᵢ ≤ eᵢ q + U` (`i ∈ I`), with `∑ sᵢ = M · n` and `q - D ≤ n`,
 `∑ eᵢ = M`, `∑ fᵢ eᵢ = M` and `0 ≤ fᵢ ≤ μ`. Then `∑ fᵢ sᵢ ≥ M q - μ (#I U + M D)`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem le_of_twisted_counts {ι : Type*} (I : Finset ι) (s e f : ι → ℝ) {q U M n D μ : ℝ}
     (hs : ∀ i ∈ I, s i ≤ e i * q + U) (hf : ∀ i ∈ I, 0 ≤ f i ∧ f i ≤ μ)
     (hsum : ∑ i ∈ I, s i = M * n) (hn : q - D ≤ n) (he : ∑ i ∈ I, e i = M)
@@ -4254,8 +3914,6 @@ theorem le_of_twisted_counts {ι : Type*} (I : Finset ι) (s e f : ι → ℝ) {
 one `Ψ ∈ 𝒪` (through `Z Ψ π`), and let `α ∈ S_m`. Counting, for each `Ψ` and `τ`, the `π` attached
 to `Ψ` with `α π = π τ`, the totals are `m!`, and `m!` times the number of fixed points of `α`
 when each `τ` is weighted by its number of fixed points. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fiber_twisted_count {m : ℕ} {X : Type*} (𝒪 : Finset X)
     (Z : X → Equiv.Perm (Fin m) → Prop) [∀ Ψ π, Decidable (Z Ψ π)]
     (hZ : ∀ π, ∃! Ψ, Ψ ∈ 𝒪 ∧ Z Ψ π) (α : Equiv.Perm (Fin m)) :
@@ -4306,8 +3964,6 @@ theorem fiber_twisted_count {m : ℕ} {X : Type*} (𝒪 : Finset X)
 
 /-- A monic polynomial of degree `n` over an algebraically closed field is a product of `n`
 linear factors, labelled by `Fin n`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_eq_prod_X_sub_C {K : Type*} [Field K] [IsAlgClosed K] :
     ∀ (n : ℕ) {p : K[X]}, p.Monic → p.natDegree = n → ∃ b : Fin n → K, p = ∏ i, (X - C (b i)) := by
   intro n
@@ -4335,8 +3991,6 @@ variable {Ω : Type*} [Field Ω]
 `c : Fin m → Ω`, and let `α ∈ Ω` with `Δ(α) ≠ 0`. Then the roots `b` of `f(α, Y)` are distinct,
 the values `t_π = ∑ cᵢ b_{π i}` are distinct and are the roots of `Φ(α, T)`, and
 `R_τ(α, t_π) = Δ(α) t_{π τ}`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Polynomial (Polynomial Ω)} (hf : f.Monic)
     (hm : f.natDegree = m) (c : Fin m → Ω) {α : Ω}
     (hα : (resolventDisc f fun i => C (c i)).eval α ≠ 0) :
@@ -4377,8 +4031,6 @@ theorem exists_fibre_labelling [IsAlgClosed Ω] {m : ℕ} {f : Polynomial (Polyn
 /-- **Frobenius permutes the roots of a fibre.** If a ring automorphism `fr` of `Ω` fixes `f`,
 the point `α` and the `cᵢ`, it permutes the roots `b` of `f(α, Y)` by some `π_α`, and then
 `fr (t_π) = t_{π_α π}`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_frobenius_perm {m : ℕ} {f : Polynomial (Polynomial Ω)} (fr : Ω ≃+* Ω)
     (hfr : f.map (mapRingHom (fr : Ω →+* Ω)) = f) {α : Ω} (hα : fr α = α) {b : Fin m → Ω}
     (hb : f.map (evalRingHom α) = ∏ i, (X - C (b i))) (hbinj : Function.Injective b)
@@ -4415,8 +4067,6 @@ open scoped Classical in
 are fixed by the twisted Frobenius `(a, t) ↦ (a, R(a, t) / Δ(a))`: if `Ψ` divides its twisted
 composite `G`, Stepanov's bound gives `#S ≤ q + C √q`; otherwise `S` lies on `Ψ = G = 0` and
 Bézout gives `#S ≤ 2 D³`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_le_of_twisted_points [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [CharP Ω p] {e : ℕ}
     (fr : Ω ≃+* Ω) (hfr : ∀ x, fr x = x ^ p ^ e) {Ψ R : Polynomial (Polynomial Ω)} {Δ : Polynomial Ω}
     (hirr : Irreducible Ψ) {Dz : ℕ} {C : ℝ} (hC0 : 0 ≤ C)
@@ -4449,8 +4099,6 @@ theorem card_le_of_twisted_points [IsAlgClosed Ω] (p : ℕ) [Fact p.Prime] [Cha
     linarith
 
 /-- **The counting identities over all good fibres**, from `fiber_twisted_count`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem global_twisted_count {m : ℕ} {A X : Type*} (good : Finset A) (𝒪 : Finset X)
     (Z : A → X → Equiv.Perm (Fin m) → Prop) [∀ a Ψ π, Decidable (Z a Ψ π)]
     (hZ : ∀ a ∈ good, ∀ π, ∃! Ψ, Ψ ∈ 𝒪 ∧ Z a Ψ π) (πF : A → Equiv.Perm (Fin m)) :
@@ -4479,8 +4127,6 @@ theorem global_twisted_count {m : ℕ} {A X : Type*} (good : Finset A) (𝒪 : F
     exact (fiber_twisted_count 𝒪 (Z a) (hZ a ha) (πF a)).2
 
 /-- The final arithmetic of the lower bound. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sub_mul_sqrt_le_of_twisted_counts {M m q S N I C B D s : ℝ} (hM : 0 < M) (hm : 0 ≤ m)
     (hs : 1 ≤ s) (hC : 0 ≤ C) (hB : 0 ≤ B) (hD : 0 ≤ D) (hI : I ≤ M * M)
     (key : M * q - m * (I * (C * s + B) + M * D) ≤ M * S) (hSN : S ≤ N) :
@@ -4501,8 +4147,6 @@ universe u
 `m` there is `c` such that for every finite field `𝔽_q` and every `g ∈ 𝔽_q[X][Y]` monic of
 `Y`-degree and total degree `m`, with `∂g/∂Y ≠ 0` and `g` irreducible over `𝔽̄_q`, the curve
 `g = 0` has at least `q - c √q` points in `𝔽_q²`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_ge_of_monic (m : ℕ) :
     ∃ c : ℝ, ∀ (F : Type u) [Field F] [Fintype F] (g : F[X][Y]), g.Monic → g.natDegree = m →
       WeightedDegreeLE 1 m g → derivative g ≠ 0 →
@@ -4873,8 +4517,6 @@ open Polynomial.Bivariate
 only on `d`, such that over every finite field `F` with `q` elements every `f ∈ F[x, y]` of total
 degree at most `d` which is irreducible over an algebraic closure of `F` has at least `q - c √q`
 zeros in `F²`. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_zeroSet_ge_of_absolutelyIrreducible (d : ℕ) :
     ∃ c : ℝ, ∀ (F : Type u) [Field F] [Fintype F] (f : MvPolynomial (Fin 2) F),
       f.totalDegree ≤ d → Irreducible (f.map (algebraMap F (AlgebraicClosure F))) →
@@ -4927,8 +4569,6 @@ universe u
 namespace Polynomial.Bivariate
 
 /-- Add the singular points to the ordinary Frobenius upper bound. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_all_frobenius_le_add_mul_sqrt (m : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (K : Type u) [Field K] [IsAlgClosed K]
       (p : ℕ) [Fact p.Prime] [CharP K p] (e : ℕ), 0 < e →
@@ -4980,8 +4620,6 @@ theorem exists_card_all_frobenius_le_add_mul_sqrt (m : ℕ) :
   nlinarith
 
 /-- The upper estimate for every point of a monic absolutely irreducible plane curve. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_le_of_monic (m : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (F : Type u) [Field F] [Fintype F] (g : F[X][Y]),
       g.Monic → g.natDegree = m → WeightedDegreeLE 1 m g → derivative g ≠ 0 →
@@ -5049,8 +4687,6 @@ namespace MvPolynomial
 open Polynomial.Bivariate
 
 /-- A uniform upper bound depending only on the total degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_card_zeroSet_le_of_absolutelyIrreducible (d : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (F : Type u) [Field F] [Fintype F]
       (f : MvPolynomial (Fin 2) F), f.totalDegree ≤ d →
@@ -5091,8 +4727,6 @@ theorem exists_card_zeroSet_le_of_absolutelyIrreducible (d : ℕ) :
     nlinarith
 
 /-- The absolute point-count error is bounded by a degree-dependent multiple of sqrt(q). -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_abs_card_zeroSet_sub_card_le_sqrt_of_absolutelyIrreducible (d : ℕ) :
     ∃ c : ℝ, 0 ≤ c ∧ ∀ (F : Type u) [Field F] [Fintype F]
       (f : MvPolynomial (Fin 2) F), f.totalDegree ≤ d →
@@ -5121,14 +4755,10 @@ end FleetWholePlaneBounds
 namespace ProfiniteDomain.PointBounds
 
 /-- The actual generic-line family, retaining nonzero denominator parameters. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledLineCoordinates {K : Type*} [Field K] {n : ℕ}
     (c : Fin n → Kˣ) (a b : Fin n → K) (t : K) : Fin (n + 1) → K :=
   Fin.cons t (fun i => (a i + b i * t) / (c i : K))
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem scaledLineCoordinates_recover {K : Type*} [Field K] {n : ℕ}
     (x : Fin (n + 1) → K) (c : Fin n → Kˣ) (b : Fin n → K) :
     scaledLineCoordinates c (fun i => (c i : K) * x i.succ - b i * x 0) b (x 0) = x := by
@@ -5139,8 +4769,6 @@ theorem scaledLineCoordinates_recover {K : Type*} [Field K] {n : ℕ}
     field_simp [Units.ne_zero] <;> ring
 
 /-- Every point lies on exactly one line for each choice of denominators and slopes. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def scaledLineIncidenceEquiv {K : Type*} [Field K] {n : ℕ}
     (P : (Fin (n + 1) → K) × K → Prop) :
     (Σ v : (Fin n → Kˣ) × ((Fin n → K) × (Fin n → K)),
@@ -5175,8 +4803,6 @@ noncomputable def scaledLineIncidenceEquiv {K : Type*} [Field K] {n : ℕ}
     simp only [scaledLineCoordinates_recover]
 
 open scoped Classical in
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_card_scaledLineFibers {K : Type*} [Field K] [Fintype K] {n : ℕ}
     (P : (Fin (n + 1) → K) × K → Prop) :
     (∑ v : (Fin n → Kˣ) × ((Fin n → K) × (Fin n → K)),
@@ -5187,8 +4813,6 @@ theorem sum_card_scaledLineFibers {K : Type*} [Field K] [Fintype K] {n : ℕ}
     Nat.card_prod, Nat.card_prod, Nat.card_fun, Nat.card_fin, Nat.card_fun, Nat.card_fin]
 
 /-- Incidence normalization with separate base size A and incidence multiplicity L. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem relative_error_of_general_incidence
     (N A L q B ε δ D : ℝ) (hA : 0 < A) (hL : 0 < L) (hq : 0 < q) (hD : 0 ≤ D)
     (hB : B ≤ δ * (A * L))
@@ -5214,8 +4838,6 @@ theorem relative_error_of_general_incidence
 
 /-- A uniform lower bound on coordinate-set sizes controls the exceptional fraction.
 For denominator coordinates take nonzero elements, and for other coordinates take the full field. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem schwartzZippel_of_card_lower_bound {R : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
     {n : ℕ} {p : MvPolynomial (Fin n) R} (hp : p ≠ 0)
     (S : Fin n → Finset R) (q : ℕ) (hq : 0 < q)
@@ -5238,8 +4860,6 @@ end ProfiniteDomain.PointBounds
 
 namespace ProfiniteDomain.PointBounds
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_error_le_good_bad {I : Type*} [Fintype I]
     (bad : Finset I) (N : I → ℝ) (q E D : ℝ)
     (hE : 0 ≤ E)
@@ -5274,8 +4894,6 @@ namespace ProfiniteDomain.PointBounds
 
 /-- Every line fiber of a monic hypersurface has at most degree times field size points.
 This applies to every parameter, including exceptional parameters. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_monic_scaledLineFiber_le
     {k F : Type*} [Field k] [Field F] [Fintype F] [Algebra k F] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
@@ -5317,8 +4935,6 @@ open scoped Classical
 noncomputable section
 
 /-- The Schwartz--Zippel grid bound with an arbitrary finite variable index. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem schwartzZippel_fintype_card_lower_bound
     {R ι : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
     [Fintype ι] [DecidableEq ι] {p : MvPolynomial ι R} (hp : p ≠ 0)
@@ -5373,26 +4989,18 @@ theorem schwartzZippel_fintype_card_lower_bound
   have h := schwartzZippel_of_card_lower_bound hp' S' q hq (fun j => hS (e.symm j))
   rwa [← hz, hprod, hdeg] at h
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 abbrev ScaledLineParameters (F : Type*) [Field F] (n : ℕ) :=
   (Fin n → Fˣ) × ((Fin n → F) × (Fin n → F))
 
 /-- Bertini coordinates are ordered (denominator, slope, intercept). -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledParameterVector {F : Type*} [Field F] {n : ℕ}
     (v : ScaledLineParameters F n) : (Fin n × Fin 3) → F :=
   fun i => ![(v.1 i.1 : F), v.2.2 i.1, v.2.1 i.1] i.2
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledParameterCoordinateSet (F : Type*) [Field F] [Fintype F] (n : ℕ)
     (i : Fin n × Fin 3) : Finset F :=
   if i.2 = 0 then Finset.univ.erase 0 else Finset.univ
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem scaledParameterVector_mem {F : Type*} [Field F] [Fintype F] {n : ℕ}
     (v : ScaledLineParameters F n) :
     scaledParameterVector v ∈ Fintype.piFinset (scaledParameterCoordinateSet F n) := by
@@ -5401,8 +5009,6 @@ theorem scaledParameterVector_mem {F : Type*} [Field F] [Fintype F] {n : ℕ}
   fin_cases j <;> simp [scaledParameterVector, scaledParameterCoordinateSet, Units.ne_zero]
 
 /-- Exact parametrization of the mixed product grid, including nonzero denominators. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledParameterEquiv (F : Type*) [Field F] [Fintype F] (n : ℕ) :
     ScaledLineParameters F n ≃
       {p : (Fin n × Fin 3) → F //
@@ -5427,8 +5033,6 @@ def scaledParameterEquiv (F : Type*) [Field F] [Fintype F] (n : ℕ) :
     fin_cases j <;> rfl
 
 /-- A nonzero polynomial cuts out at most degree-sum/(q-1) of the scaled line parameters. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem scaledParameter_bad_fraction
     {k F : Type*} [Field k] [Field F] [Fintype F] [Algebra k F] {n : ℕ}
     (B : MvPolynomial (Fin n × Fin 3) k) (hB : B ≠ 0) :
@@ -5510,8 +5114,6 @@ noncomputable section
 
 /-- The actual point count of a monic hypersurface, from good scaled-line curve estimates.
 The exceptional polynomial uses the Bertini parameter order (c,b,a). -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem monic_hypersurface_relative_error_of_scaled_lines
     {k F : Type*} [Field k] [Field F] [Fintype F] [Algebra k F] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
@@ -5605,8 +5207,6 @@ end ProfiniteDomain.PointBounds
 
 namespace ProfiniteDomain.GenericLine
 open Polynomial
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def genericLinePolynomialCoordinates {E : Type*} [Field E] {n : ℕ}
     (p : Fin n → Fin 3 → E) : Fin (n + 1) → E[X] :=
   Fin.cons X fun i => C (p i 2 / p i 0) + C (p i 1 / p i 0) * X
@@ -5622,8 +5222,6 @@ open scoped Classical
 noncomputable section
 
 /-- The literal plane polynomial associated to one scaled line. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledLinePlanePolynomial {k F : Type*} [Field k] [Field F] [Algebra k F] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k))
     (c : Fin n → Fˣ) (a b : Fin n → F) : MvPolynomial (Fin 2) F :=
@@ -5632,8 +5230,6 @@ def scaledLinePlanePolynomial {k F : Type*} [Field k] [Field F] [Algebra k F] {n
       (fun i j => scaledParameterVector (c, a, b) (i, j)))).toRingHom)
 
 /-- Evaluation of that plane equation agrees with the actual line fiber equation. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_scaledLinePlanePolynomial {k F : Type*} [Field k] [Field F] [Algebra k F] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k))
     (c : Fin n → Fˣ) (a b : Fin n → F) (z : Fin 2 → F) :
@@ -5664,8 +5260,6 @@ theorem eval_scaledLinePlanePolynomial {k F : Type*} [Field k] [Field F] [Algebr
 
 /-- A cardinality-preserving identification of the actual line fiber with the
 zero set of the literal plane polynomial. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 def scaledLineFiber_equiv_planeZeros
     {k F : Type*} [Field k] [Field F] [Algebra k F] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k))
@@ -5688,8 +5282,6 @@ def scaledLineFiber_equiv_planeZeros
 
 /-- A degree-only constant for the actual good line-fiber error, over every finite
 target field. This is the curve estimate in the exact incidence-counting interface. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_scaledLineFiber_error_of_absolutelyIrreducible (d : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (k F : Type u) [Field k] [Field F] [Fintype F] [Algebra k F]
@@ -5733,8 +5325,6 @@ namespace MvPolynomial
 
 noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @MvPolynomial.algebraMvPolynomial
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma exists_nonzero_constant_mem
     (A K L τ : Type*) [CommRing A] [IsDomain A]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -5762,8 +5352,6 @@ private lemma exists_nonzero_constant_mem
   obtain ⟨f, hf, rfl⟩ := hm
   exact ⟨f, mem_nonZeroDivisors_iff_ne_zero.mp hf, by simpa using hmI⟩
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma exists_nonzero_coeff_of_not_isUnit
     {R ι : Type*} [Field R] {p : MvPolynomial ι R}
     (hp : p ≠ 0) (hu : ¬ IsUnit p) :
@@ -5783,8 +5371,6 @@ private lemma exists_nonzero_coeff_of_not_isUnit
   apply hp
   rw [he, hc, map_zero]
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma not_isUnit_of_coeff_ne_zero
     {R ι : Type*} [CommRing R] [IsReduced R]
     {p : MvPolynomial ι R} {d : ι →₀ ℕ}
@@ -5793,8 +5379,6 @@ private lemma not_isUnit_of_coeff_ne_zero
   obtain ⟨a, _, rfl⟩ := isUnit_iff_eq_C_of_isReduced.mp hu
   exact hc (coeff_C_of_ne_zero hd a)
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma support_subset_Iic_of_totalDegree_le
     {R ι : Type*} [CommSemiring R] [Finite ι] [DecidableEq ι]
     (p : MvPolynomial ι R) {N : ℕ} (hp : p.totalDegree ≤ N) :
@@ -5804,16 +5388,12 @@ private lemma support_subset_Iic_of_totalDegree_le
   exact fun i => (le_degreeOf_of_mem_support i hd).trans
     ((degreeOf_le_totalDegree p i).trans hp)
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private noncomputable def genericPolynomial
     {ι β : Type*} (R : Type*) [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (i : β) :
     MvPolynomial ι (MvPolynomial (β × s) R) :=
   ∑ d : s, monomial d.val (X (i, d))
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma coeff_genericPolynomial
     {ι β : Type*} (R : Type*) [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (i : β) (d : s) :
@@ -5821,8 +5401,6 @@ private lemma coeff_genericPolynomial
   classical
   simp [genericPolynomial, coeff_sum, coeff_monomial]
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma map_genericPolynomial
     {R S ι β : Type*} [CommSemiring R] [CommSemiring S]
     (s : Finset (ι →₀ ℕ)) (i : β) (φ : R →+* S)
@@ -5832,8 +5410,6 @@ private lemma map_genericPolynomial
   classical
   simp [genericPolynomial, map_sum, map_monomial]
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma sum_monomial_subtype_coeff
     {R ι : Type*} [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (p : MvPolynomial ι R) (hp : p.support ⊆ s) :
@@ -5849,8 +5425,6 @@ private lemma sum_monomial_subtype_coeff
       simp [notMem_support_iff.mp hd]
     _ = p := support_sum_monomial_coeff p
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma map_genericPolynomial_eq
     {R S ι β : Type*} [CommSemiring R] [CommSemiring S]
     (s : Finset (ι →₀ ℕ)) (i : β) (φ : R →+* S) (x : β × s → S)
@@ -5859,8 +5433,6 @@ private lemma map_genericPolynomial_eq
   rw [map_genericPolynomial]
   simpa [hx] using sum_monomial_subtype_coeff s p hp
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private noncomputable def nonconstantCertificate
     {ι β : Type*} (R : Type*) [CommSemiring R]
     (s : Finset (ι →₀ ℕ)) (i j : β) :
@@ -5868,8 +5440,6 @@ private noncomputable def nonconstantCertificate
   classical
   exact ∑ d : s, if d.val = 0 then 0 else X (j, d) * X (i, d)
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma not_isUnit_map_genericPolynomial
     {R S ι β : Type*} [CommSemiring R] [CommRing S] [IsReduced S] [Nontrivial S]
     (s : Finset (ι →₀ ℕ)) (i j : β) (φ : R →+* S)
@@ -5892,8 +5462,6 @@ private lemma not_isUnit_map_genericPolynomial
     · simp [hd, hx d hd]
   exact zero_ne_one (hz.symm.trans h)
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma eval_nonconstantCertificate
     {R S ι β : Type*} [CommSemiring R] [Field S] [DecidableEq ι]
     (s : Finset (ι →₀ ℕ)) (i j : β) (φ : R →+* S)
@@ -5910,8 +5478,6 @@ private lemma eval_nonconstantCertificate
     simp [he]
   · simp
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private noncomputable def factorizationIdeal
     {A ι : Type*} [CommRing A] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ)) :
     Ideal (MvPolynomial (Fin 4 × s) A) :=
@@ -5919,8 +5485,6 @@ private noncomputable def factorizationIdeal
       (P.map C - genericPolynomial A s (0 : Fin 4) * genericPolynomial A s 1).coeff d) ∪
     {nonconstantCertificate A s (0 : Fin 4) 2 - 1, nonconstantCertificate A s (1 : Fin 4) 3 - 1})
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma not_forall_eval_factorizationIdeal
     {A L ι : Type*} [CommRing A] [Field L] (P : MvPolynomial ι A) (c : A →+* L)
     (hP : Irreducible (P.map c)) (s : Finset (ι →₀ ℕ)) (x : Fin 4 × s → L) :
@@ -5945,8 +5509,6 @@ private lemma not_forall_eval_factorizationIdeal
   · exact not_isUnit_map_genericPolynomial s 0 2 c x hU hQ
   · exact not_isUnit_map_genericPolynomial s 1 3 c x hV hR
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma exists_factorizationIdeal_le_ker
     {A S ι : Type*} [CommRing A] [Field S] (P : MvPolynomial ι A) (s : Finset (ι →₀ ℕ))
     (φ : A →+* S) {q r : MvPolynomial ι S} (hqs : q.support ⊆ s) (hrs : r.support ⊆ s)
@@ -5987,8 +5549,6 @@ private lemma exists_factorizationIdeal_le_ker
   · simpa only [SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one, sub_eq_zero] using hU
   · simpa only [SetLike.mem_coe, RingHom.mem_ker, map_sub, map_one, sub_eq_zero] using hV
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 private lemma exists_nonzero_no_bounded_factorization
     (A K L ι : Type*) [CommRing A] [IsDomain A]
     [Field K] [Algebra A K] [IsFractionRing A K]
@@ -6006,8 +5566,6 @@ private lemma exists_nonzero_no_bounded_factorization
   obtain ⟨x, hx⟩ := exists_factorizationIdeal_le_ker P s φ hqs hrs hq0 hr0 hu.1 hu.2 hqr
   exact hφ (by simpa only [RingHom.mem_ker, eval₂Hom_C] using hx hfI)
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_irreducible_map
     (A : Type u) [CommRing A] [IsDomain A]
     (K : Type v) [Field K] [Algebra A K] [IsFractionRing A K]
@@ -6057,8 +5615,6 @@ open Polynomial
 universe w
 
 /-- Mapping coefficients commutes with the bivariate coordinate identification. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_planePolynomial {A B : Type*} [CommRing A] [CommRing B]
     (ψ : A →+* B) (p : A[X][X]) :
     (Bivariate.equivMvPolynomial A p).map ψ =
@@ -6074,16 +5630,12 @@ theorem map_planePolynomial {A B : Type*} [CommRing A] [CommRing B]
     · simp
   exact RingHom.congr_fun h p
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem totalDegree_map_le {A B σ : Type*} [CommSemiring A] [CommSemiring B]
     (ψ : A →+* B) (p : MvPolynomial σ A) :
     (p.map ψ).totalDegree ≤ p.totalDegree :=
   Finset.sup_mono (MvPolynomial.support_map_subset ψ p)
 
 /-- The generic polynomial coordinates satisfy their literal scaled-line equation. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem genericLinePolynomialCoordinates_scaled
     {E : Type*} [Field E] {n : ℕ} (p : Fin n → Fin 3 → E)
     (hp : ∀ i, p i 0 ≠ 0) (i : Fin n) :
@@ -6099,8 +5651,6 @@ theorem genericLinePolynomialCoordinates_scaled
 /-- A single nonzero coefficient-ring element excludes all bad specializations of
 the entire generic line equation. The degree bound is uniform over every target
 field and every specialization of the parameter ring. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_away_genericLine_absolutelyIrreducible
     {k D E : Type*} [CommRing k] [CommRing D] [IsDomain D] [Algebra k D]
     [Field E] [Algebra k E] [Algebra D E] [IsScalarTower k D E] [IsFractionRing D E]
@@ -6256,8 +5806,6 @@ end ProfiniteDomain.GenericLine
 namespace ProfiniteDomain.PointBounds
 
 /-- A uniform numerical threshold for the explicit curve-plus-exceptional error. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_nat_threshold_sqrt_error (C D : ℝ) (hC : 0 ≤ C) (_hD : 0 ≤ D)
     {ε : ℝ} (hε : 0 < ε) :
     ∃ M : ℕ, ∀ q : ℕ, M ≤ q →
@@ -6301,8 +5849,6 @@ namespace ProfiniteDomain.PointBounds
 open scoped Classical
 
 /-- The actual hypersurface count is uniformly within epsilon once the finite field is large. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_monic_hypersurface_relative_error_threshold
     {k : Type*} [Field k] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
@@ -6342,8 +5888,6 @@ variable {ι : Type*}
 
 /-- The evaluations of the coefficient variables and the adjoined root satisfy
 the defining polynomial for every algebra homomorphism out of its quotient. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
     (φ : AdjoinRoot P →ₐ[k] F) :
     Polynomial.eval₂
@@ -6368,8 +5912,6 @@ theorem hypersurface_hom_relation (P : Polynomial (MvPolynomial ι k))
 
 /-- Actual algebra maps from the hypersurface quotient correspond bijectively
 to its full coordinate/root zero set. No field-size or smoothness assumption is needed. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def hypersurface_hom_equiv_zeroSet
     (P : Polynomial (MvPolynomial ι k)) :
     (AdjoinRoot P →ₐ[k] F) ≃
@@ -6403,8 +5945,6 @@ noncomputable def hypersurface_hom_equiv_zeroSet
 
 /-- The coordinate count used by the line-incidence estimate is exactly the
 field-valued algebra-hom count of the affine hypersurface. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_hypersurface_hom_eq_zeroSet
     (P : Polynomial (MvPolynomial ι k)) :
     Nat.card (AdjoinRoot P →ₐ[k] F) =
@@ -6414,8 +5954,6 @@ theorem card_hypersurface_hom_eq_zeroSet
 
 /-- The same equality in the literal quotient notation used by the primitive
 principal-open chart. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem card_hypersurface_quotient_hom_eq_zeroSet
     (P : Polynomial (MvPolynomial ι k)) :
     Nat.card ((Polynomial (MvPolynomial ι k) ⧸ Ideal.span {P}) →ₐ[k] F) =
@@ -6437,8 +5975,6 @@ noncomputable section
 /-- A monic hypersurface has the expected number of field-valued points up to
 any prescribed relative error whenever all line sections outside one proper
 parameter locus are absolutely irreducible of uniformly bounded degree. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_monic_quotient_point_threshold_of_good_lines
     {k : Type u} [Field k] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
@@ -6468,8 +6004,6 @@ theorem exists_monic_quotient_point_threshold_of_good_lines
 Bertini parameters and apply the point-count theorem over every large finite
 extension. The hypotheses on the parameters themselves identify their fraction
 field, so no separate integral model or exceptional-locus data are required. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_monic_quotient_point_threshold_of_generic_plane
     {k E : Type u} [Field k] [Field E] [Algebra k E] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hP : P.Monic)
@@ -6529,8 +6063,6 @@ universe u
 
 /-- The exceptional-locus error O(1/q) may be absorbed into the curve error
 O(1/sqrt q) with a constant independent of the characteristic. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sqrt_error_uniform {q C D : ℝ} (hq : 2 ≤ q) (hD : 0 ≤ D) :
     C / Real.sqrt q + D / (q - 1) ≤ (C + 2*D) * q ^ (-(1/2 : ℝ)) := by
   have hq0 : 0 < q := by linarith
@@ -6547,8 +6079,6 @@ theorem sqrt_error_uniform {q C D : ℝ} (hq : 2 ≤ q) (hD : 0 ≤ D) :
 /-- One square-root bound covers every finite residue characteristic and every
 monic polynomial family with the given degree and exceptional-locus bounds.
 The bound is uniform even as the field and the polynomial vary together. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem uniform_monic_incidence_sqrt_error (d : ℕ) (H : ℝ) (hH : 0 ≤ H) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (F : Type u) [Field F] [Fintype F] (n : ℕ)
       (P : Polynomial (MvPolynomial (Fin (n + 1)) F)) (hP : P.Monic)
@@ -6585,8 +6115,6 @@ namespace ProfiniteDomain.ArithmeticSpecialization
 open NumberField
 
 /-- The norm of the principal ideal gives a nonzero rational integer divisible by x. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_nonzero_integer_multiple (K : Type*) [Field K] [NumberField K]
     (x : RingOfIntegers K) (hx : x ≠ 0) :
     ∃ z : ℤ, z ≠ 0 ∧ x ∣ (z : RingOfIntegers K) := by
@@ -6604,8 +6132,6 @@ theorem exists_nonzero_integer_multiple (K : Type*) [Field K] [NumberField K]
   change (Ideal.absNorm I : RingOfIntegers K) ∈ Ideal.span {x} at hz
   simpa only [Int.cast_natCast] using Ideal.mem_span_singleton.mp hz
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem map_ne_zero_of_dvd_integer (K : Type*) [Field K] [NumberField K]
     (x : RingOfIntegers K) (z : ℤ) (hdiv : x ∣ (z : RingOfIntegers K))
     (F : Type*) [Field F] (φ : RingOfIntegers K →+* F) (hz : (z : F) ≠ 0) :
@@ -6618,8 +6144,6 @@ theorem map_ne_zero_of_dvd_integer (K : Type*) [Field K] [NumberField K]
 
 /-- Finitely many nonzero coefficients or denominators survive every field map
 whose characteristic avoids one fixed nonzero integer. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_preserving_finite_nonzero (K : Type*) [Field K] [NumberField K]
     (s : Finset (RingOfIntegers K)) (hs : ∀ x ∈ s, x ≠ 0) :
     ∃ z : ℤ, z ≠ 0 ∧
@@ -6632,8 +6156,6 @@ theorem exists_integer_preserving_finite_nonzero (K : Type*) [Field K] [NumberFi
   exact map_ne_zero_of_dvd_integer K x z
     ((Finset.dvd_prod_of_mem (fun y => y) hx).trans hdiv) F φ hzF
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_preserving_polynomial_nonzero (K : Type*) [Field K] [NumberField K]
     {ι : Type*} (P : MvPolynomial ι (RingOfIntegers K)) (hP : P ≠ 0) :
     ∃ z : ℤ, z ≠ 0 ∧
@@ -6653,8 +6175,6 @@ theorem exists_integer_preserving_polynomial_nonzero (K : Type*) [Field K] [Numb
 
 /-- An irreducibility certificate on one algebraic-integer open also holds away
 from one rational integer, with the identical specialized polynomial. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_irreducible_specializations_of_away
     (K : Type*) [Field K] [NumberField K] {ι : Type*}
     (P : MvPolynomial ι (RingOfIntegers K))
@@ -6680,8 +6200,6 @@ open NumberField
 
 /-- Every nonzero coefficient in a principal open of a number ring stays nonzero
 under all field specializations away from one rational integer. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem preserve_nonzero_localized_coefficient (K : Type*) [Field K] [NumberField K]
     (s : RingOfIntegers K) (c : Localization.Away s) (hc : c ≠ 0) :
     ∃ z : ℤ, z ≠ 0 ∧ ∀ (F : Type*) [Field F] (φ : Localization.Away s →+* F),
@@ -6703,8 +6221,6 @@ theorem preserve_nonzero_localized_coefficient (K : Type*) [Field K] [NumberFiel
 
 /-- Clearing one nonzero coefficient keeps the whole exceptional-locus polynomial
 nonzero over every remaining finite residue field, uniformly in the chosen map. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem preserve_nonzero_localized_polynomial (K : Type*) [Field K] [NumberField K]
     (s : RingOfIntegers K) {ι : Type*} (B : MvPolynomial ι (Localization.Away s)) (hB : B ≠ 0) :
     ∃ z : ℤ, z ≠ 0 ∧ ∀ (F : Type*) [Field F] (φ : Localization.Away s →+* F),
@@ -6727,8 +6243,6 @@ open scoped Classical
 
 /-- Evaluating polynomial coordinates after coefficient reduction agrees with
 evaluation in the coefficient tower, even when reduction changes characteristic. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem aeval_comp_scalar_map {O F T σ : Type*} [CommRing O] [Field F] [CommRing T]
     [Algebra O F] [Algebra F T] [Algebra O T] [IsScalarTower O F T] (v : σ → T) :
     ((MvPolynomial.aeval v : MvPolynomial σ F →ₐ[F] T).toRingHom.comp
@@ -6740,8 +6254,6 @@ theorem aeval_comp_scalar_map {O F T σ : Type*} [CommRing O] [Field F] [CommRin
   simp only [MvPolynomial.aeval_def, MvPolynomial.eval₂_map, ← IsScalarTower.algebraMap_eq O F T]
 
 /-- A monic model over a domain admitting integer control of specialization has uniform square-root point error. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem monic_model_sqrt_bound_of_specialization
     (O : Type) [CommRing O] [IsDomain O] {n : ℕ}
     (keep : ∀ (B : MvPolynomial (Fin n × Fin 3) O), B ≠ 0 → ∃ z : ℤ, z ≠ 0 ∧
@@ -6802,8 +6314,6 @@ theorem monic_model_sqrt_bound_of_specialization
     exact h
 
 /-- Quantitative point estimate for an integral model over a number ring. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem number_field_monic_model_sqrt_bound
     (K : Type) [Field K] [NumberField K] {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n+1)) (RingOfIntegers K))) (hP : P.Monic)
@@ -6824,8 +6334,6 @@ theorem number_field_monic_model_sqrt_bound
     (fun B hB => ArithmeticSpecialization.exists_integer_preserving_polynomial_nonzero K B hB) P hP E habs
 
 /-- Quantitative point estimate after choosing a principal open of the number ring for coefficients. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem localized_number_field_monic_sqrt_bound
     (K : Type) [Field K] [NumberField K] (s : RingOfIntegers K) (hs : s ≠ 0) {n : ℕ}
     (P : Polynomial (MvPolynomial (Fin (n+1)) (Localization.Away s))) (hP : P.Monic)
@@ -6854,8 +6362,6 @@ open scoped nonZeroDivisors
 
 /-- A fraction field of a localization at regular elements is a fraction field
 of the original domain too, compatibly with the specified algebra maps. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fraction_ring_before_localization (R S K : Type*) [CommRing R] [IsDomain R]
     [CommRing S] [Field K] [Algebra R S] [Algebra R K] [Algebra S K] [IsScalarTower R S K]
     (M : Submonoid R) [IsLocalization M S] (hM : M ≤ R⁰) [IsFractionRing S K] :
@@ -6877,8 +6383,6 @@ noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @Mv
 /-- The generic parameter field over the number field is also the fraction field
 of the integral parameter ring. This permits spreading Bertini over all residual
 characteristics using the original integral equation. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem fraction_ring_of_integral_parameters
     (O k E : Type*) [CommRing O] [IsDomain O] [Field k] [Field E] [Algebra O k]
     [IsFractionRing O k] (ι : Type*) [Algebra (MvPolynomial ι k) E]
@@ -6902,8 +6406,6 @@ noncomputable local instance : type_of% @MvPolynomial.algebraMvPolynomial := @Mv
 
 /-- Move the generic plane condition on the original number-field equation to
 its actual integral equation and its polynomial ring of Bertini parameters. -/
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem sqrt_bound_of_integral_primitive_bertini_data
     (O k E : Type) [CommRing O] [IsDomain O] [Field k] [Field E]
     [Algebra O k] [IsFractionRing O k] [Algebra k E] {n : ℕ}
@@ -6954,8 +6456,6 @@ theorem sqrt_bound_of_integral_primitive_bertini_data
 end ProfiniteDomain.PointBounds
 
 
-set_option maxHeartbeats 2000000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2 := by
   intro k _ _ s hs d Q hQ _ frac E _ _ p hi hg ha
   let O := NumberField.RingOfIntegers k
@@ -6964,6 +6464,8 @@ theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2 := by
   exact ProfiniteDomain.PointBounds.sqrt_bound_of_integral_primitive_bertini_data L k E
     (fun B hB => ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_polynomial k (s : O) B hB)
     Q hQ p hi hg ha
+
+end
 
 #print axioms OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.main
 #print axioms OMA.solution
