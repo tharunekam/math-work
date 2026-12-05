@@ -63,25 +63,10 @@ def pull_scan(owner, state, since=None, delta=False):
             if since and pr["updatedAt"]<since:
                 after=True;break
             if state=="MERGED" and pr["mergedAt"]<since:continue
-            paths = []
             candidate = any(term.lower() in pr["title"].lower() for term in relevant) or (owner == "lefttosolve2" and pr["number"] in filed)
             if candidate:
-                file_cursor = None
-                while True:
-                    query_files = 'query($o:String!,$p:Int!,$c:String){repository(owner:$o,name:"open-math-agents"){pullRequest(number:$p){changedFiles files(first:100,after:$c){nodes{path changeType} pageInfo{endCursor hasNextPage}}}}}'
-                    detail = graphql(query_files, {"o":owner, "p":pr["number"], "c":file_cursor})["repository"]["pullRequest"]
-                    files = detail["files"]
-                    paths.extend(files["nodes"])
-                    if not files["pageInfo"]["hasNextPage"]:
-                        break
-                    file_cursor = files["pageInfo"]["endCursor"]
-                if len(paths) != detail["changedFiles"]:
-                    raise RuntimeError("changed-file count mismatch for "+str(pr["number"]))
-                for file in paths:
-                    if file["changeType"] != "DELETED":
-                        observe(owner, pr["number"], state, file["path"], pr["headRefOid"])
-                REPORT["shortlist"].append([owner, pr["number"], len(paths)])
-            inventory.write(json.dumps([label,pr["number"],pr["headRefOid"],pr["title"],len(paths) if candidate else None])+"\n")
+                REPORT["shortlist"].append([owner, pr["number"], state, pr["headRefOid"]])
+            inventory.write(json.dumps([label, pr["number"], pr["headRefOid"], pr["title"], candidate])+"\n")
             record["count"]+=1
         if (record["pages"] == 1 or record["pages"] % 10 == 0):save();inventory.flush();print(label,record["count"],flush=True)
         if after or not page["pageInfo"]["hasNextPage"]:break
@@ -118,6 +103,30 @@ def branches():
     print("Fork scanned", len(refs), "branches at", len(matches), "distinct commits", flush=True)
     save()
 
+def inspect_shortlist():
+    """Use one public Git transfer per repository for immutable candidate head trees."""
+    cmd = ["git", "--git-dir", "fork-census.git"]
+    inspected = {}
+    for owner in ("tharunekam", "lefttosolve2"):
+        rows = [row for row in REPORT.get("shortlist", []) if row[0] == owner]
+        oids = sorted({row[3] for row in rows})
+        if not oids:
+            continue
+        remote = f"https://github.com/{owner}/open-math-agents.git"
+        subprocess.run(cmd + ["fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none",
+                                    "--stdin", remote], input="\n".join(oids)+"\n", text=True,
+                                    check=True, timeout=1200)
+        for oid in oids:
+            found = subprocess.check_output(cmd + ["ls-tree", "--full-tree", oid, "--", ROOT], text=True)
+            inspected[oid] = found.strip().endswith("\t" + ROOT)
+        for actor, number, state, oid in rows:
+            if inspected[oid]:
+                observe(actor, number, state, ROOT, oid)
+    REPORT["shortlist_head_count"] = len(inspected)
+    (OUT / "shortlist-path-results.json").write_text(json.dumps(inspected))
+    save()
+
+
 try:
     branches()
     pull_scan("tharunekam","OPEN")
@@ -125,6 +134,7 @@ try:
     pull_scan("lefttosolve2","OPEN")
     pull_scan("lefttosolve2","OPEN",START,True)
     pull_scan("lefttosolve2","MERGED",START,True)
+    inspect_shortlist()
     branches()
     queue_url = "https://www.lefttosolve.com/api/pending?view=earliest&by=tharunekam&paths=" + ROOT
     with urllib.request.urlopen(queue_url, timeout=30) as response:
@@ -132,7 +142,7 @@ try:
     if "earliest" not in indexed or "asOf" not in indexed:
         raise RuntimeError("official earliest-filing index is unavailable")
     REPORT["official_queue"] = indexed
-    REPORT["coverage"] = "All open PR titles and heads; merged titles and heads since cutoff; exact changed files for family candidates; independent official exact-path filing index; all fork branch heads checked at the exact path."
+    REPORT["coverage"] = "All open PR titles and heads; merged titles and heads since cutoff; exact proof-path tree presence at every shortlisted head; independent official exact-path filing index; all fork branch heads checked at the exact path."
     REPORT["complete"]=True
 finally:
     inventory.close();save()
