@@ -1,0 +1,136 @@
+name: W100 replay the combined midpoint proof using the upstream checker
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-combined-f10.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PROBLEM: arxiv-2609.07551
+      SOURCE: research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/force-evaluator-f9.patch
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/sixth-comparison-and-completeness.patch
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the exact upstream sources and ordinary intake result
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          (
+            cd work
+            echo "d9e1a10605d4cb0739713ec60be6aec48caf1e33eadf636eadd1cc26ca6e99a8  $SOURCE" | sha256sum -c -
+            for patch in research/math-fleet/workers/w100/midpoint-packaging/compact-f7/force-evaluator-f9.patch research/math-fleet/workers/w100/midpoint-packaging/compact-f7/sixth-comparison-and-completeness.patch; do
+              git apply --check "$patch"
+              git apply "$patch"
+            done
+          )
+          cp "work/$SOURCE" "canonical/proofs/$PROBLEM.lean"
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          cd canonical
+          python3 -I - <<'PY'
+          import hashlib, json, pathlib, subprocess
+          objects = {"data/catalog.json":"9c9b1d20803851094031450fef9edfa7c1ff393a","data/extra.json":"59b2553869490d189666e27e2829ef474745ade8","data/extra2.json":"f1023327246b38c6ee483d1b18d4270071dc0b2d","data/extra3.json.gz":"7668ef6da2e272c866a4a99fba4a81da7de9c635","data/placeholders.json":"c7e3a90b0b2fa2534c58799709dbd2416c98ab3a","tools/check.sh":"86418813a1ec40ac6f59c89920c7201c5788af1a","tools/large_proofs.txt":"6b81caa744f8df65222a8262aace22bb90e7dd09","tools/lint.py":"1de1860775096b64aa201a05483e73a5b8309d61","tools/oma_audit.lean":"9015b86e89b0de2725b18088f46a3bdc330b3a7b","tools/oma_stage.lean":"e0e6064c6c70e6e184a9186571a4a4131bfc128b","tools/proof_checkout.py":"a13369755aaf056681e56e446673c55d7fbd145d","statements/arxiv-2609.07551.lean":"e7ce661d79053557b2c5fc5dfc5137a9b8785100"}
+          measured = {}
+          for path, expected in objects.items():
+              got = subprocess.check_output(["git", "hash-object", path], text=True).strip()
+              if got != expected:
+                  raise ValueError((path, expected, got))
+              raw = pathlib.Path(path).read_bytes()
+              measured[path] = {"git_blob": got, "sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw)}
+          pathlib.Path("../results/upstream-inputs.json").write_text(json.dumps(measured, indent=2) + "\n")
+          PY
+          echo "7bbd09343fc7fb6f4d70a9b2549b7024c7271bff10a2ed48829f63934b2f3fa9  proofs/$PROBLEM.lean" | sha256sum -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          test "$(wc -c < "proofs/$PROBLEM.lean")" -eq 1312985
+          set +e
+          bash tools/check.sh "proofs/$PROBLEM.lean" ../results/ordinary.json
+          rc=$?
+          set -e
+          test "$rc" -eq 1
+          python3 -I - <<'PY'
+          import json, pathlib
+          result = json.loads(pathlib.Path("../results/ordinary.json").read_text())
+          assert result["verdict"] == "rejected" and result["type"] == "proof"
+          assert result["problem"] == "arxiv-2609.07551" and result["theorem"] == "OMA.solution"
+          assert result["errors"] == ["file larger than 512 KiB"], result
+          PY
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the unchanged checker against the one-line owner proposal
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          printf '%s %s\n' "$PROBLEM" 1283 >> tools/large_proofs.txt
+          test "$(git diff --name-only)" = tools/large_proofs.txt
+          git diff -- tools/large_proofs.txt > ../results/proposed-owner-allowance.patch
+          python3 -I tools/lint.py "proofs/$PROBLEM.lean" data/catalog.json > ../results/proposed-lint.json
+          set +e
+          /usr/bin/time -v -o ../results/resources.txt env BASH_XTRACEFD=3 bash -x tools/check.sh "proofs/$PROBLEM.lean" ../results/verdict.json > ../results/check.log 2>&1 3>../results/check-trace.log
+          rc=$?
+          set -e
+          gzip -f ../results/check-trace.log
+          cat ../results/verdict.json
+          cat ../results/resources.txt
+          test "$rc" -eq 0
+          python3 -I - <<'PY'
+          import json, pathlib
+          result = json.loads(pathlib.Path("../results/verdict.json").read_text())
+          assert result["verdict"] == "accepted" and result["ok"], result
+          assert result["theorem"] == "OMA.solution" and result["problem"] == "arxiv-2609.07551"
+          assert result["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", result
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-combined-f10-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
