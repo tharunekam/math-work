@@ -1,0 +1,129 @@
+name: W115 H2 research module check
+on:
+  push:
+    branches: [research/math-fleet/w115]
+    paths: [research/math-fleet/workers/w115/runs/r49-h2/checker/request.json]
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w115'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      DRIVER: harness/research/math-fleet/workers/w115/runs/r49-h2/checker/compile.py
+      GIT_TERMINAL_PROMPT: "0"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: harness
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w115/runs/r49-h2/checker
+
+      - name: Validate the pinned module request
+        id: request
+        run: |
+          mkdir -p results
+          cp harness/research/math-fleet/workers/w115/runs/r49-h2/checker/request.json results/request.json
+          python3 "$DRIVER" request
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ steps.request.outputs.source_commit }}
+          path: archive
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w115/runs/r49-h2
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 7c6c8686d01a27dda1b6734c048d231cad5a6285
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos1052.erdos_1052.R49.lean
+            /reductions/Erdos1052.erdos_1052.R49.H2.R1.lean
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Install the pinned toolchain and prebuilt Mathlib cache
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          tarball="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 3 -o "$tarball" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$tarball" | sha256sum --check
+          tar --zstd -xf "$tarball" -C "$RUNNER_TEMP"
+          rm "$tarball"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version | tee "$GITHUB_WORKSPACE/results/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$GITHUB_WORKSPACE/results/lean-version.txt"
+          lake exe cache get > "$GITHUB_WORKSPACE/results/cache.log" 2>&1
+
+      - name: Compile the H2 parent and requested modules
+        run: python3 "$DRIVER" compile
+
+      - name: Record the immutable research artifact
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w115-h2-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
+          if-no-files-found: error
+
+  archive:
+    needs: compile
+    if: always() && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w115'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w115
+          sparse-checkout: research/math-fleet/workers/w115/runs/r49-h2/checker
+
+      - name: Archive run logs under the immutable request SHA and attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMPILE_RESULT: ${{ needs.compile.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="research/math-fleet/workers/w115/runs/r49-h2/checker/results/$GITHUB_SHA/$GITHUB_RUN_ATTEMPT"
+          rmtemp="$RUNNER_TEMP/module-result"
+          gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "w115-h2-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" --dir "$rmtemp"
+          mkdir -p "$out"
+          for f in receipt.json request.json compiler.log lean-version.txt; do
+            if [[ -f "$rmtemp/$f" && ! -L "$rmtemp/$f" ]]; then cp -- "$rmtemp/$f" "$out/$f"; fi
+          done
+          if [[ -f "$rmtemp/cache.log" && ! -L "$rmtemp/cache.log" && ! -f "$out/receipt.json" ]]; then
+            tail -c 24000 "$rmtemp/cache.log" > "$out/cache-tail.log"
+          fi
+          jq -n --arg sha "$GITHUB_SHA" --arg outcome "$COMPILE_RESULT" --arg run "$GITHUB_RUN_ID" --arg attempt "$GITHUB_RUN_ATTEMPT" '{request_sha:$sha,compile_job:$outcome,run:$run,attempt:$attempt}' > "$out/run.json"
+          git config user.name "W115 Lean research checker"
+          git config user.email "w115-lean-research-checker@users.noreply.github.com"
+          git add --sparse -- "$out"
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "W115 H2 Lean modules: $COMPILE_RESULT on request $GITHUB_SHA"
+          for round in 1 2 3; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w115
+            git rebase FETCH_HEAD
+            if git push origin HEAD:refs/heads/research/math-fleet/w115; then exit 0; fi
+          done
+          exit 1
