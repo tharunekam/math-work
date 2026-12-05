@@ -57,7 +57,7 @@ theorem frequent_occupancy_between_limits (lo hi : ℝ) (hhi : 0 < hi)
     numerator numerator_monotone lo hi hhi highs lows N
   refine ⟨m, hNm, bound.trans ?_⟩
   apply mul_le_mul_of_nonneg_left _ hhi.le
-  apply add_le_add_right
+  rw [add_le_add_iff_right]
   exact_mod_cast (Finset.card_le_card (s := (Finset.range m).filter
     (fun n : ℕ => lo * (n : ℝ) < numerator n ∧ numerator n < hi * (n : ℝ)))
     (t := (Finset.range m).filter (fun n : ℕ => lo < normalizedLog n ∧ normalizedLog n < hi))
