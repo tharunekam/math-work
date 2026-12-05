@@ -1,0 +1,130 @@
+name: W67 Erdős 448 canonical proof recheck
+
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [.github/workflows/w67-erdos448-landing-recheck.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    env:
+      UPSTREAM: fc6cfbb83c1ea06bb63d69419c51388d7cfef9f3
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROOF: proofs/Erdos448.erdos_448.variants.erdos_tenenbaum.lean
+      PROOF_BLOB: 1ac874aa7591458a9a3248375681c79cca1bd856
+      PROOF_SHA256: 65e07786c73c8df675681ebb1d294672145fd8c75dc5db8c42a6be40ad0e26f2
+    steps:
+      - name: Check out the canonical proof and checker together
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.UPSTREAM }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /${{ env.PROOF }}
+
+      - name: Check out the matching Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Bind the inputs and run the official linter
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$out"
+          cd upstream
+          test "$(git rev-parse HEAD)" = "$UPSTREAM"
+          test "$(git -C ../formal rev-parse HEAD)" = "$FORMAL"
+          test "$(jq -r .meta.upstreamCommit data/catalog.json)" = "$FORMAL"
+          test "$(cat ../formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -er '.packages[] | select(.name == "mathlib") | .rev' ../formal/lake-manifest.json)" = "$MATHLIB"
+          test "$(git rev-parse "HEAD:$PROOF")" = "$PROOF_BLOB"
+          test "$(git hash-object "$PROOF")" = "$PROOF_BLOB"
+          printf '%s  %s\n' "$PROOF_SHA256" "$PROOF" | sha256sum --check -
+          sha256sum "$PROOF" tools/lint.py tools/check.sh data/catalog.json ../formal/lake-manifest.json > "$out/inputs.sha256"
+          printf 'workflow\t%s\nupstream\t%s\nformal-conjectures\t%s\nproof-blob\t%s\n' \
+            "$GITHUB_SHA" "$UPSTREAM" "$FORMAL" "$PROOF_BLOB" > "$out/revisions.tsv"
+          cp ../formal/lean-toolchain ../formal/lake-manifest.json "$out/"
+          printf 'python3 -I tools/lint.py %s data/catalog.json\n' "$PROOF" > "$out/lint.command"
+          rc=0
+          python3 -I tools/lint.py "$PROOF" data/catalog.json > "$out/lint.json" 2> "$out/lint.stderr" || rc=$?
+          printf '%s\n' "$rc" > "$out/lint.exit"
+          cat "$out/lint.json" "$out/lint.stderr"
+          test "$rc" -eq 0
+          jq -e --arg file "$PROOF" '.ok and .file == $file and .theorem == "OMA.solution"' "$out/lint.json"
+
+      - name: Restore pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl --fail --show-error --silent --location --retry 3 --max-time 600 \
+            https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee "$out/lean-version.txt"
+          grep -F 'version 4.33.1,' "$out/lean-version.txt"
+          grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' "$out/lean-version.txt"
+          lake --version > "$out/lake-version.txt"
+          lake exe cache get > "$out/cache.log" 2>&1
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+          printf 'mathlib\t%s\n' "$MATHLIB" >> "$out/revisions.tsv"
+          timeout 3000 lake build 'FormalConjectures.ErdosProblems.«448»' > "$out/import-build.log" 2>&1
+
+      - name: Run the pinned checker against the canonical file
+        run: |
+          set -euo pipefail
+          cd upstream
+          out="$GITHUB_WORKSPACE/results"
+          mkdir -p "$RUNNER_TEMP/erdos448-check-home"
+          printf 'OMA_FC=%q tools/check.sh %q %q\n' "$GITHUB_WORKSPACE/formal" "$PROOF" "$out/verdict.json" > "$out/checker.command"
+          sandbox_rc=0
+          sudo unshare --net -- setpriv --reuid="$(id -u)" --regid="$(id -g)" --clear-groups \
+            env -i HOME="$RUNNER_TEMP/erdos448-check-home" LANG=C.UTF-8 \
+            PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:/usr/bin:/bin" OMA_FC="$GITHUB_WORKSPACE/formal" \
+            bash -c '
+              out=$1
+              shift
+              rc=0
+              "$@" > "$out/checker.stdout" 2> "$out/checker.stderr" || rc=$?
+              printf "%s\n" "$rc" > "$out/checker.exit"
+              exit "$rc"
+            ' bash "$out" tools/check.sh "$PROOF" "$out/verdict.json" || sandbox_rc=$?
+          printf '%s\n' "$sandbox_rc" > "$out/sandbox.exit"
+          test -f "$out/checker.exit"
+          cat "$out/checker.stdout" "$out/checker.stderr"
+          if test -f "$out/verdict.json"; then cat "$out/verdict.json"; fi
+          test "$sandbox_rc" -eq 0
+          test "$(cat "$out/checker.exit")" -eq 0
+          jq -e --arg file "$PROOF" \
+            '.ok and .file == $file and .theorem == "OMA.solution" and .verdict == "accepted"' "$out/verdict.json"
+          sha256sum --check "$out/inputs.sha256"
+
+      - name: Preserve raw evidence and setup diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-erdos448-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
