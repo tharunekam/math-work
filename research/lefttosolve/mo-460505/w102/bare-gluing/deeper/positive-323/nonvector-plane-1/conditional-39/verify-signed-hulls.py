@@ -22,6 +22,7 @@ def main():
     for k in ('geometry','canonical','fragments','initial','physical','output'):
         p.add_argument('--'+k,type=Path,required=True)
     p.add_argument('--mask',type=Path,action='append',required=True)
+    p.add_argument('--native-models',type=Path)
     
     a=p.parse_args();sys.path.insert(0,str(a.geometry.resolve()))
     import verify_wide as V
@@ -33,6 +34,16 @@ def main():
     outside=(set(range(2187))-numeric_allowed)|expected_out
     need(cert['newly_excluded_by_proved_p1_exterior']==[p for p in base+inp['eligible_points'] if p in expected_out] and len(numeric_allowed)==659,'Corrupt plane domain')
     need(cert['sample']==323 and cert['plane']==1 and cert['dir']==1334 and 0<=t<2187, 'Incorrect conditional root')
+    if a.native_models is not None or 'native_id' in cert:
+        need(a.native_models is not None and 'native_id' in cert,'Missing native catalogue binding')
+        table=read(a.native_models)
+        found=[r for g in table['groups'] if g['signed_sum']==t for r in g['rows'] if r['signed_id']==cert['native_id']]
+        need(len(found)==1 and len(found[0]['signed_native_table'])==13,'Unregistered conditional native model')
+        for axis,total in found[0]['signed_native_table']:
+            need(rep(axis)==axis,'Noncanonical native direction')
+            for sign in (axis,neg(axis)):
+                need(sign not in D or D[sign]==total,'Conflicting native signed total')
+                D[sign]=total
     x,y=1132,530
     need({x,y}<=set(base) and sub(x,y)==1334, 'Missing mandatory root pair')
     z=sub(t,plus(x,y));need(len({x,y,z})==3,'Degenerate assumed line')
