@@ -114,8 +114,8 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
       (𝓝[>] (0 : ℝ)) (𝓝 1) := by
     intro w hw
     have h := ArithmeticGlobalMass.localized_monic_model_all_open_mass_one k s hs (n+1) Q hQ z hz C hC hbound w hw
-    simpa only [RealPointMass.normalizedMass, ArithmeticGlobalMass.pointWeight, Nat.cast_add,
-      Nat.cast_one] using h
+    rw [RealPointMass.normalizedMass_succ_eq_model_mass]
+    exact h
   rw [hnat]
   exact exists_integer_open_mass_of_common_chart exists_negligible_integer_open_of_dimension_gap
     mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm mass

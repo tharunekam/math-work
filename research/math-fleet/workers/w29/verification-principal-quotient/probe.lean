@@ -33,6 +33,18 @@ noncomputable def normalizedMass (A : Type) [CommRing A] (d : ℕ) (t : ℝ) : �
 
 end ProfiniteDomain.RealPointMass
 
+namespace ProfiniteDomain.RealPointMass
+
+/-- With one arithmetic base dimension, the model weight is the intrinsic
+closed-point weight in the successor dimension. -/
+theorem normalizedMass_succ_eq_model_mass (T : Type) [CommRing T] (d : ℕ) :
+    normalizedMass T (d+1) = (fun t : ℝ =>
+      (∑' m : MaximalSpectrum T, ArithmeticGlobalMass.pointWeight T d t m) / Real.log (1/t)) := by
+  funext t
+  simp only [normalizedMass, ArithmeticGlobalMass.pointWeight, Nat.cast_add, Nat.cast_one]
+
+end ProfiniteDomain.RealPointMass
+
 namespace ProfiniteDomain
 namespace EndpointTest
 open NumberField Polynomial RealPointMass Decomposition GenericLine Filter Topology OMA.S_mo_361229
@@ -235,8 +247,8 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
       (𝓝[>] (0 : ℝ)) (𝓝 1) := by
     intro w hw
     have h := h_localized_monic_model_all_open_mass_one k s hs (n+1) Q hQ z hz C hC hbound w hw
-    simpa only [RealPointMass.normalizedMass, ArithmeticGlobalMass.pointWeight, Nat.cast_add,
-      Nat.cast_one] using h
+    rw [RealPointMass.normalizedMass_succ_eq_model_mass]
+    exact h
   rw [hnat]
   exact h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap
     h_mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm mass
