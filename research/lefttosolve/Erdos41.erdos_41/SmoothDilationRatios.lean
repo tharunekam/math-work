@@ -72,8 +72,9 @@ theorem between (l h : ℝ) (lp : 0<l) (lt : l<h) :
     ∃a b : ℕ,Smooth a ∧ Smooth b ∧ l<(a:ℝ)/b ∧ (a:ℝ)/b<h := by
   have dense : Dense (↑(AddSubgroup.closure {Real.log 3,Real.log 2}) : Set ℝ) :=
     dense_addSubgroupClosure_pair_iff.mpr log_ratio_irrational
-  have interval : (Ioo (Real.log l) (Real.log h)).Nonempty :=
-    Set.nonempty_Ioo.mpr (Real.log_lt_log lp lt)
+  have interval : (Ioo (Real.log l) (Real.log h)).Nonempty := by
+    obtain ⟨z,left,right⟩ := exists_between (Real.log_lt_log lp lt)
+    exact ⟨z,left,right⟩
   obtain ⟨x,hx,range⟩ := dense.exists_mem_open isOpen_Ioo interval
   obtain ⟨a,b,ha,hb,e⟩ := representation hx
   have pa : (0:ℝ)<a := by exact_mod_cast smooth_pos ha
