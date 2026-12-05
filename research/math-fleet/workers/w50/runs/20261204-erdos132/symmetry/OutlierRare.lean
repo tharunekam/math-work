@@ -16,10 +16,18 @@ theorem two_rare_of_outlier_edge (A C : Finset Plane) (inside : C ⊆ A)
       (p = a ∧ q = b) ∨ (p = b ∧ q = a)) : 2 ≤ (rareDistances A).card := by
   by_contra! few
   have total := Erdos132.FrequencyBudget.distinct_lt_rare_add_half A (by omega)
+  let D := A.offDiag.image (fun p => dist p.1 p.2)
+  have totalD : D.card < (rareDistances A).card + A.card/2 := by
+    refine lt_of_le_of_lt (card_le_card ?_) total
+    intro d hd
+    simpa only [D,mem_image,mem_offDiag] using hd
+  have bound : D.card ≤ C.card/2+1 := by omega
   exact outside (endpoint_in_core OMA.canonicalAltman OMA.canonicalRigidity
     A C inside convex size even (by
       change (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card/2+1
-      omega) aa ba ab xa xc ax unique)
+      refine (card_le_card ?_).trans bound
+      intro d hd
+      simpa only [D,mem_image,mem_offDiag] using hd) aa ba ab xa xc ax unique)
 
 end Erdos132.TwoOutside
 
