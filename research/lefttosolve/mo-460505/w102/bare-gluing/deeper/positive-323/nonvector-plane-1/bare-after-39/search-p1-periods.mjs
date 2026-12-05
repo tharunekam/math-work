@@ -69,7 +69,7 @@ export function properHulls(P,frame){
 }
 export function periodicSearch(ctx,model,budget,prior) {
  const {E,allowed,banks,mk}=ctx,period=model.period;
- const checkSubsystem=Function('return '+ctx.hullFunction)();
+ const checkSubsystem=ctx.checkSubsystem;
  const pending=prior?prior.pending.slice():[[]],records=prior?prior.records.slice():[],candidates=prior?prior.candidates.slice():[];
  const cache=new Map(),key=p=>JSON.stringify(p);let processed=0;
  function visit(path){
