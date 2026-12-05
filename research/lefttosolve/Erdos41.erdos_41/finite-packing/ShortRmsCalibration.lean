@@ -6,7 +6,8 @@ public import IntegerBinRounding
 
 @[expose] public section
 namespace Erdos41.ShortRmsCalibration
-open GeometricBinPowers GeometricBinLedger RmsGeometricScalar (A B J)
+open GeometricBinPowers GeometricBinLedger
+open RmsGeometricScalar (A B J)
 open IntegerBinRounding (shrink)
 
 abbrev sourceGrid := RmsCubicPrice.grid
