@@ -4,12 +4,13 @@
 const size = x => { let n=0; for (;x;x&=x-1) ++n; return n; };
 const bits = x => { const a=[]; for (;x;x&=x-1) a.push(x&-x); return a; };
 const choices = (n,k) => Array.from({length:1<<n},(_,i)=>i).filter(x=>size(x)===k);
-function verify(h) {
-  const n=5,p=n-1,T=(1<<n)-1,A=7,K=T^A,k=h+1;
+function verify(h,n=5) {
+  const p=n-1,T=(1<<n)-1,A=7,K=T^A,k=h+1;
   const edges=choices(n,2), triples=choices(n,3), all=choices(n+h,p-1);
   const eligible=edges.reduce((m,e,i)=>m|((e&A)===e?1<<i:0),0);
   const profiles=[];
-  for(let L=1;L<(1<<edges.length);++L) {
+  function* labelMasks(start,left,mask){ if(!left){yield mask;return;} for(let i=start;i<=edges.length-left;++i) yield* labelMasks(i+1,left-1,mask|(1<<i)); }
+  for(const L of [2,3,4].flatMap(d=>[...labelMasks(0,d,0)])) {
     const es=edges.filter((e,i)=>(L>>i)&1),d=es.length;
     if(d<2||d>4) continue;
     const deg=Array.from({length:n},(_,i)=>es.filter(e=>e&(1<<i)).length);
@@ -93,6 +94,6 @@ function verify(h) {
   pick([],[],0,h,0,0);
   return {h,p,m:n+h,k,multisets,covered,proofCounts,bad};
 }
-const data=[3,4,5,6,7].map(verify);
+const data=[4,5,6,7].flatMap(n=>[3,4,5,6,7].map(h=>verify(h,n)));
 if(data.some(r=>r.bad.length))throw Error(JSON.stringify(data.filter(r=>r.bad.length)));
 console.log(JSON.stringify(data,null,2));
