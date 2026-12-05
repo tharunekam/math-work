@@ -1,0 +1,38 @@
+name: Preserve the verified one-file Git branch and original fresh-base kernel receipt
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/archive_clean_original.py', 'research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/verify_bundle.py', '.github/workflows/w40-clean-final-packet.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bundle:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/verify_bundle.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/verify_bundle.py
+  final:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 52
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/archive_clean_original.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/clean-verified/archive_clean_original.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-original-guarded-checker-zip-and-receipt
+          path: |
+            original-guarded-archive.zip
+            original-guarded-receipt.json
