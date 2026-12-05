@@ -74,8 +74,21 @@ def prepare(req):
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(data)
         git(CHECKER, "add", "--sparse", "--", target)
-        git(CHECKER, "-c", "user.name=Lean verifier", "-c", "user.email=math-fleet@users.noreply.github.com",
-            "commit", "-m", "Verify " + req["id"])
+        if "replay_commit" in req:
+            raw_commit = req["replay_commit_raw"].encode("utf-8")
+            require(len(raw_commit) < 2048 and re.fullmatch("[0-9a-f]{40}", req["replay_commit"]),
+                    "Invalid clean commit metadata")
+            tree = git(CHECKER, "write-tree")
+            require(raw_commit.startswith(f"tree {tree}\nparent {base}\n".encode()),
+                    "The staged proof and clean commit have different trees or parents")
+            stored = subprocess.check_output(
+                ["git", "-C", str(CHECKER), "hash-object", "-w", "-t", "commit", "--stdin"],
+                input=raw_commit).decode().strip()
+            require(stored == req["replay_commit"], "The staged commit differs from the checked branch")
+            git(CHECKER, "update-ref", "HEAD", stored, base)
+        else:
+            git(CHECKER, "-c", "user.name=Lean verifier", "-c", "user.email=math-fleet@users.noreply.github.com",
+                "commit", "-m", "Verify " + req["id"])
 
     clean_head = git(CHECKER, "rev-parse", "HEAD")
     require(git(CHECKER, "show", "-s", "--format=%P", clean_head) == base, "Wrong submission parent")
