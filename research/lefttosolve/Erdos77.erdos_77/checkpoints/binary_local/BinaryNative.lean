@@ -41,12 +41,16 @@ theorem graph_complement (n : ℕ) : graph n false = (graph n true)ᶜ := by
 private theorem total_eq_sum (n : ℕ) (f : Cube n → ℤ) : total n f = ∑ u, f u := by
   induction n with
   | zero =>
-    change f () = ∑ u : Unit, f u
-    simp
+    exact (Fintype.sum_unique (fun x : Unit => f x)).symm
   | succ n ih =>
-    change total n (fun x => f (false,x)) + total n (fun x => f (true,x)) =
-      ∑ z : Bool × Cube n, f z
-    rw [Fintype.sum_prod_type, Fintype.sum_bool, ih, ih, add_comm]
+    let g : Bool × Cube n → ℤ := fun z => f z
+    let h (b : Bool) := ∑ x : Cube n, g (b,x)
+    calc
+      total (n+1) f = h false + h true :=
+        congrArg₂ (·+·) (ih (fun x => g (false,x))) (ih (fun x => g (true,x)))
+      _ = h true + h false := add_comm _ _
+      _ = ∑ b : Bool, h b := (Fintype.sum_bool h).symm
+      _ = ∑ z : Bool × Cube n, g z := (Fintype.sum_prod_type g).symm
 
 theorem mass_eq_card (n : ℕ) (P : Cube n → Prop) [Fintype {u : Cube n // P u}] :
     mass n P = (Fintype.card {u : Cube n // P u} : ℤ) := by
