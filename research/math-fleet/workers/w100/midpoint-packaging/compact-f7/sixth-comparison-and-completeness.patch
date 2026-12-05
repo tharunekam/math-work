@@ -1,0 +1,62 @@
+--- a/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
++++ b/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+@@ -6130,6 +6130,30 @@
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
++private theorem sixth_comparison_with_tree (C : Space d → Cubic d) (p z : Space d)
++    (σ : ℚ) (hσ : σ = 1 ∨ σ = -1) (f : Tree → Space d) (direction : f .direction = z)
++    (r M L : ℝ) (hr : 0 < r) (hM : 0 ≤ M) (hL : 0 ≤ L)
++    (bound : ∀ x ∈ ball p r, ‖C x‖ ≤ M)
++    (lip : ∀ x ∈ ball p r, ∀ y ∈ ball p r, ‖C x-C y‖ ≤ L*‖x-y‖)
++    (small : 8*L*r^2 + 16*M*r < 1/2)
++    (residual : ∃ δ T : ℝ, 0 < δ ∧ 0 ≤ T ∧ ∀ ε t : ℝ, 0 ≤ ε → ε < δ → t ∈ Icc (-1:ℝ) 1 →
++      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p+displacement σ f ε t))
++        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7) :
++    ∃ δ T : ℝ, 0 < δ ∧ 0 ≤ T ∧ ∀ ε : ℝ, 0 ≤ ε → ε < δ → ∀ γ v : ℝ → Space d,
++      IsShortGeodesic C (σ:ℝ) p r (p-ε • z) (p+ε • z) γ v →
++      ‖γ (1/2)-(p+displacement σ f ε 0)‖ ≤ T*ε^7 := by
++  obtain ⟨δ,T,hδ,hT,error⟩ := residual
++  obtain ⟨B,hB,size⟩ := trajectory_size σ f
++  have sign : |(σ:ℝ)| = 1 := by rcases hσ with rfl | rfl <;> norm_num
++  have endpoints (ε : ℝ) : displacement σ f ε (-1) = -(ε • z) ∧ displacement σ f ε 1 = ε • z := by
++    simpa only [direction] using displacement_endpoints hσ f ε
++  exact sixth_comparison_for_paths C p z (σ:ℝ) sign
++    (displacement σ f) (velocity σ f) (acceleration σ f) r M L hr hM hL bound lip small
++    δ T B hδ hT hB error size (hasDerivAt_displacement σ f) (hasDerivAt_velocity hσ f) endpoints
++
++set_option maxHeartbeats 2000000 in
++set_option maxRecDepth 16000 in
++set_option synthInstance.maxHeartbeats 180000 in
+ theorem sixth_geodesic_comparison {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω)
+     (hC : ContDiffOn ℝ ∞ C Ω) {p : (Space d)} (hp : p ∈ Ω) (z : (Space d)) {σ : ℚ} (hσ : σ=1 ∨ σ= -1)
+     (r M L : ℝ) (hr : 0< r) (hM : 0≤ M) (hL : 0≤ L)
+@@ -6139,15 +6163,10 @@
+     let f := Tree.realize (fieldDerivatives C p) z
+     ∃ δ T : ℝ, 0<δ ∧ 0≤ T ∧ ∀ ε : ℝ, 0≤ε → ε<δ → ∀ γ v : ℝ → (Space d),
+       IsShortGeodesic C (σ:ℝ) p r (p-ε • z) (p+ε • z) γ v →
+-      ‖γ (1/2)-(p+displacement σ f ε 0)‖ ≤ T*ε^7 := by
+-  let f := Tree.realize (fieldDerivatives C p) z
+-  obtain ⟨δ,T,hδ,hT,herr⟩ := actual_residual hΩ hC hp hσ z
+-  obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  have hq : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
+-  exact sixth_comparison_for_paths C p z (σ:ℝ) hq
+-    (displacement σ f) (velocity σ f) (acceleration σ f) r M L hr hM hL hbound hLip hsmall
+-    δ T B hδ hT hB herr hsize (hasDerivAt_displacement σ f) (hasDerivAt_velocity hσ f)
+-    (displacement_endpoints hσ f)
++      ‖γ (1/2)-(p+displacement σ f ε 0)‖ ≤ T*ε^7 :=
++  sixth_comparison_with_tree C p z σ hσ (Tree.realize (fieldDerivatives C p) z) rfl
++    r M L hr hM hL hbound hLip hsmall
++    (actual_residual (Ω := Ω) (C := C) hΩ hC (p := p) hp (σ := σ) hσ z)
+ 
+ end EuclideanMidpointRigidity.Jet
+ end
+@@ -18213,7 +18232,7 @@
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) := ContinuousLinearMap.finiteDimensional
+   haveI : FiniteDimensional ℝ (Cubic d) := FiniteDimensional.finiteDimensional_submodule (K := ℝ) (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (cubicSubspace d)
+-  exact FiniteDimensional.complete (𝕜 := ℝ)
++  exact FiniteDimensional.complete ℝ (Cubic d)
+ 
+ def continuedField (p : (Space d)) (s : ℝ) : Cubic d := companionSolution (n := 2*d+4)
+   (fun j ↦ (S.rulingPolynomial p).coeff j) (lineJet (fun t ↦ S.field (p+t • S.axialDirection p)) 0) s
