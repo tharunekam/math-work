@@ -5,7 +5,7 @@
   "worker": "w34",
   "worker_branch": "research/math-fleet/w34",
   "run_id": "w34-20261204-autonomous",
-  "timestamp": "2026-12-05T02:15:16Z",
+  "timestamp": "2026-12-05T02:21:55Z",
   "status": "IN_PROGRESS",
   "operations_claim_commit": "a3042624134d40448caba51a03c5761c717a6943",
   "generation": 1,
@@ -57,7 +57,7 @@
   ],
   "current_packet": "research/math-fleet/workers/w34/runs/20261204-erdos241",
   "candidate_sorry_count": 1,
-  "next_action": "Inspect the 789-declaration development request and continue work on the coefficient-one asymptotic.",
+  "next_action": "Archive final GitHub job metadata and any original logs for the unreceipted run, then inspect the focused development request.",
   "latest_development_check": {
     "status": "development_passed",
     "commit": "ff236c248e8346265e4d7c42cffc19a2024584fd",
@@ -362,50 +362,20 @@
   },
   "pending_development_check": {
     "status": "requested_unverified",
-    "requested_at": "2026-12-05T01:54:28Z",
-    "module_count": 142,
-    "requested_declarations": 789,
-    "request_sha256": "7a3f6a3f47f1e9567b7c69d76a9365662a9a3b36dc8b998364cd61f300b62004",
-    "new_modules": [
-      "W34LatticeStrip",
-      "W34ResidueUnionCodes",
-      "W34StripCollinearity",
-      "W34ExplicitResidueCodes",
+    "requested_at": "2026-12-05T02:21:55Z",
+    "scope": "complete transitive source closure for six named finite/reduction targets",
+    "requested_endpoints": [
+      "W34PerfectClassification",
       "W34RootLimsup",
-      "W34ArcInverse",
-      "W34B3ArcInverse"
+      "W34B3ArcInverse",
+      "W34FourierPeakInverse",
+      "W34SeparatedRoot",
+      "W34FiniteRecords"
     ],
-    "repairs": [
-      "W34HallMixed",
-      "W34TwoSignSector",
-      "W34FourHallGraph",
-      "W34OddPerfectGap",
-      "W34PairQuotientOrder",
-      "W34PairPerfectGap",
-      "W34CyclicRelabel"
-    ],
-    "source_sha256": {
-      "W34HallMixed": "1e7b18515ee7fb57d3377a30a029942228bccf05e29cd6b2e532b37bde763074",
-      "W34LatticeStrip": "a9f9179dc87919c2b4e352a4d0fdc82974aa235932bb4a5285654fdd31a99e15",
-      "W34ResidueUnionCodes": "58b2429e0dc2322947b52d94b3e1c876fa5d52e321ba4597373c0759fb8834f9",
-      "W34StripCollinearity": "cd741aa99770d813a72d6ba934e3c33809f6783348f6c80ffebbb45c6494dc20",
-      "W34ExplicitResidueCodes": "6344e75e7d670b521fdfddc2384761f625607e5122862d3dc90150b9d23ef88f",
-      "W34RootLimsup": "8833bfe0a6249d168b778f8eb66f395c1e1cac9f190923dc8bc7499881aa35a7",
-      "W34ArcInverse": "197a3dbc7c8ab3b64f88f9c1b7d1a3ea80933dbaff8cbbd8fb079c9c3ab59413",
-      "W34B3ArcInverse": "47a038cf9b456f51a063f855b8fc02366808ef1402dce3e4e2bb4f2c1e767d44",
-      "W34TwoSignSector": "d1675db9106c3a066072f6fca7eca208d151f40dcebe1e3d4f2c79a9d00cba2d",
-      "W34FourHallGraph": "00038f63c9d5c3b19fd817374d0b0b63506809144b49df4134a03778acb81849",
-      "W34OddPerfectGap": "48baf8c106a4c07001c7ba0b10d5da525c181b714d71a316e6b7f5517c8b45ae",
-      "W34PairQuotientOrder": "2a1e1df6c7b8fec70b89ab8b31b8b1425c5129a10e3cf8b8f7a81a33fd78abae",
-      "W34PairPerfectGap": "1ab04e3740312164aa3d4861700d49cd6e0a0c0b6e2ce18e601100f478e0a59c",
-      "W34CyclicRelabel": "e2e860d56abb3a7b11a3f9f7fa61d8a643ceb69d7839c54da24ce693e5bb88f5"
-    },
-    "prior_development_run_id": 47462831618,
-    "prior_failed_run_id": 47462831618,
+    "module_count": 70,
+    "requested_declarations": 335,
+    "request_sha256": "82868669f866c1ede304f3932321f6f0edbca38a8bf126b3884b325322c07e77",
     "driver_sha256": "d828e7a3b501d9ccc8a83a5e2f5fd9863a87ddfa2f625cb758cd91f7872c6be5",
-    "upstream_prerequisite": "FormalConjectures.ErdosProblems.«241»",
-    "prerequisite_scope": "Definition-only import at the pinned upstream commit.",
-    "official_checked": false,
     "driver_commit": "9e0b94e5eb5e8c45e244e05ecb877e8ce6f684fd",
     "canonical_proven_lower_prerequisite": {
       "bytes": 152967,
@@ -420,20 +390,43 @@
         "Classical.choice",
         "Quot.sound"
       ]
-    }
-  },
-  "unverified_queued_sources": {
-    "parked": {
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34DigitBoxes.lean": "0df11087ac48dca09df221558a12e2eda8e0771a",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34FourierPeak.lean": "e2757aa1f8229a322ac56c792b85595c39a18355",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34FourierPeakInverse.lean": "94fded5662be5d442a3dc494f7f1688a8c9f4f2b",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34ResidueCompression.lean": "6d59ba124e20068906932d80c6d0ca67d8820cb0",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SpreadReduction.lean": "f4d0dbfc98ebe7d2c7c3cecc49f26cd50066ddfb",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34SpreadPeak.lean": "f1f236330d52e2ca7f65553b4203644e78856d58",
-      "research/math-fleet/workers/w34/runs/20261204-erdos241/lean/W34FiniteRecords.lean": "db74be8fce88eb8c501a544279a83bfb4522bf2a"
     },
-    "source_status": "candidate; outside the currently running request",
-    "active_request_source": "37f8f3c960fcef11912f393e52668925695cafce",
-    "active_run": 47464307530
+    "prior_observed_run": 47464307530,
+    "official_checked": false
+  },
+  "cumulative_source_catalog": {
+    "path": "research/math-fleet/workers/w34/checker/development-catalog.json",
+    "module_count": 151,
+    "declared_checks": 830,
+    "sha256": "7994930917c814b6d1d1b4e4661e07764380602d8078ebb180ef202617983c98",
+    "scope": "source inventory; not a single verification receipt"
+  },
+  "unreceipted_development_run": {
+    "run_id": 47464307530,
+    "job_id": 145497179518,
+    "source_commit": "37f8f3c960fcef11912f393e52668925695cafce",
+    "workflow_status": "in_progress",
+    "workflow_conclusion": null,
+    "compile_step": {
+      "name": "Compile requested modules and audit their declarations",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 5,
+      "started_at": "2026-12-05T01:56:05Z",
+      "completed_at": "2026-12-05T02:18:16Z"
+    },
+    "artifact_step": {
+      "name": "Preserve diagnostics and development receipt",
+      "status": "completed",
+      "conclusion": "skipped",
+      "number": 6,
+      "started_at": "2026-12-05T02:18:16Z",
+      "completed_at": "2026-12-05T02:18:16Z"
+    },
+    "artifact_count": 0,
+    "observed_at_utc": "2026-12-05T02:21:55Z",
+    "development_receipt_available": false,
+    "individual_declarations_from_this_run_verified": 0,
+    "final_logs_pending": true
   }
 }
