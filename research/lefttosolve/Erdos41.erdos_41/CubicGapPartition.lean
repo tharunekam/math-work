@@ -18,7 +18,8 @@ theorem bracket (f : Nat → Nat) (inc : Increasing f) (m n x : Nat) (before : f
     · obtain ⟨j,mj,jn,lo,top⟩ := ih early
       exact ⟨j,mj,by omega,lo,top⟩
     · have mn : m≤n := by
-        by_contra wrong
+        apply Classical.byContradiction
+        intro wrong
         have below := mono inc (i:=n+1) (j:=m) (by omega)
         omega
       exact ⟨n,mn,Nat.lt_succ_self _,by omega,after⟩
@@ -31,10 +32,12 @@ theorem interval (f : Nat → Nat) (j h k : Nat)
   have right := (floor_spec (f (j+1))).2
   have hit := miss (f (j+1)) ⟨j+1,rfl⟩ after
   constructor
-  · by_contra wrong
+  · apply Classical.byContradiction
+    intro wrong
     have cmp := Nat.pow_le_pow_left (show k≤height (f j) by dsimp [floorBase] at wrong; omega) 3
     omega
-  · by_contra wrong
+  · apply Classical.byContradiction
+    intro wrong
     have cmp := Nat.pow_le_pow_left (show height (f (j+1))+1≤k+h by omega) 3
     omega
 
