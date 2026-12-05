@@ -17,6 +17,7 @@ theorem sum_omitted_site {A : Type*} [AddCommMonoid A] (n : ℕ) (f : Finset ℕ
   have hc : S.card=n+1 := Finset.card_range _
   have hinj : Set.InjOn (fun i => S.erase i) (S : Set ℕ) := by
     intro i hi j _ he
+    change S.erase i = S.erase j at he
     by_contra hne
     have hh : i∈S.erase j := Finset.mem_erase.mpr ⟨hne,hi⟩
     rw [← he] at hh
@@ -26,7 +27,7 @@ theorem sum_omitted_site {A : Type*} [AddCommMonoid A] (n : ℕ) (f : Finset ℕ
     obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp ht
     exact Finset.mem_powersetCard.mpr ⟨Finset.erase_subset _ _,by rw [Finset.card_erase_of_mem hi,hc]; omega⟩
   have hcard : (n+1).choose n=n+1 := by
-    simpa using Nat.choose_symm (show 1≤n+1 by omega)
+    simp
   have he : S.image (fun i => S.erase i)=S.powersetCard n := by
     apply Finset.eq_of_subset_of_card_le hsub
     rw [Finset.card_powersetCard,Finset.card_image_of_injOn hinj,hc,hcard]
