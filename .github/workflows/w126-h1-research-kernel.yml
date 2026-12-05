@@ -1,0 +1,234 @@
+name: Research kernel check for the oversized W126 Erdős 107 H1 proof
+
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - .github/workflows/w126-h1-research-kernel.yml
+      - research/math-fleet/workers/w126/research/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean
+      - research/math-fleet/workers/w126/research/check-h1-kernel.sh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w126-h1-research-kernel-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1
+  EXPECTED: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H1
+  CANONICAL: 5ca2da20c286d0f09e642c6d8fb11550d03ec1c3
+  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  LEAN_COMMIT: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+  WORKER: research/math-fleet/workers/w126
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    outputs:
+      artifact_id: ${{ steps.upload.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload.outputs.artifact-digest }}
+    steps:
+      - name: Read the exact worker research revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w126/research
+            research/lefttosolve/oeis-a271648/checker
+
+      - name: Read trusted checker, catalogue and reduction ancestors
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos107.erdos_107*.lean
+
+      - name: Bind the oversized candidate and the real checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result canonical/proofs
+          file="proofs/$TARGET.lean"
+          src="$WORKER/research/$TARGET.lean"
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C canonical rev-parse HEAD)" = "$CANONICAL"
+          jq -e --arg c "$FORMAL" '.meta.upstreamCommit == $c' canonical/data/catalog.json >/dev/null
+          cp "evidence/$src" "canonical/$file"
+          blob=$(git -C evidence rev-parse "HEAD:$src")
+          test "$(git -C canonical hash-object "$file")" = "$blob"
+          sha256sum "canonical/$file" > result/proof.sha256
+          (cd canonical && sha256sum tools/lint.py tools/check.sh tools/oma_stage.lean data/catalog.json) > result/trusted-inputs.sha256
+          sha256sum "evidence/$WORKER/research/check-h1-kernel.sh" >result/driver.sha256
+          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nproof_blob=%s\n' \
+            "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$blob" >result/revisions.txt
+
+      - name: Read pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+
+      - name: Install pinned Lean and restore upstream Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd formal && lean --version) | tee result/lean-version.txt
+          grep -F "$LEAN_COMMIT" result/lean-version.txt
+          (cd formal && lake exe cache get) >result/cache.log 2>&1 || { tail -80 result/cache.log; exit 1; }
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+
+      - name: Run the official preflight and separate research kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$bin")")
+          fs="$RUNNER_TEMP/w126-research-rootfs"
+          mkdir -p "$fs"/{usr,etc,tmp,repo,out,driver}
+          for item in bin sbin lib lib64; do ln -s "usr/$item" "$fs/$item"; done
+          tar -C "$fs" -cf - . | docker import - w126-research:local >/dev/null
+          rc=0
+          timeout -k 30 9150 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=3g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
+            -v "$PWD/evidence/$WORKER/research/check-h1-kernel.sh:/driver/check-kernel.sh:ro" \
+            -v "$PWD/formal:$PWD/formal:rw" -v "$PWD/result:/out:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
+            -e TARGET -e EXPECTED -w /repo w126-research:local bash /driver/check-kernel.sh \
+            >result/driver.stdout 2>result/driver.stderr || rc=$?
+          printf '%s\n' "$rc" >result/driver.exit
+          cat result/driver.stdout
+          cat result/driver.stderr >&2
+          test "$rc" = 0
+          jq -e '.kind == "research_kernel_only" and .kernel == "accepted" and .official_submission_verdict == "rejected"' \
+            result/research-verdict.json >/dev/null
+
+      - name: Hash receipt files
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          (cd result && find . -maxdepth 1 -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 -r sha256sum) > result/SHA256SUMS
+
+      - name: Archive original checker outputs
+        id: upload
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w126-h1-research-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+
+  retain-receipt:
+    needs: verify
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w126'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Retrieve and authenticate the successful run's exact ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ needs.verify.outputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ needs.verify.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$ARTIFACT_ID" =~ ^[0-9]+$ && "$ARCHIVE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          curl --fail --silent --show-error --location --retry 3 --max-time 120 \
+            -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" -o original.zip
+          printf '%s  original.zip\n' "$ARCHIVE_SHA256" | sha256sum --check
+          mkdir original
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          with ZipFile("original.zip") as archive:
+              names = archive.namelist()
+              if len(names) != len(set(names)) or any(Path(n).name != n or n in {".", ".."} for n in names):
+                  raise ValueError("Unexpected paths in the checker artifact")
+              for name in names:
+                  Path("original", name).write_bytes(archive.read(name))
+          PY
+
+      - name: Validate the research receipt
+        env:
+          ARTIFACT_ID: ${{ needs.verify.outputs.artifact_id }}
+          ARCHIVE_SHA256: ${{ needs.verify.outputs.artifact_digest }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd original && sha256sum --check --strict SHA256SUMS)
+          jq -e --arg target "$EXPECTED" \
+            '.kernel == "accepted" and .kind == "research_kernel_only" and .target == $target and .official_submission_verdict == "rejected"' \
+            original/research-verdict.json >/dev/null
+          jq -e '.verdict == "rejected" and .errors == ["file larger than 512 KiB"]' original/official-verdict.json >/dev/null
+          test "$(cat original/compile.exit)" = 0
+          test "$(cat original/audit.exit)" = 0
+          grep -Fx "worker_commit=$GITHUB_SHA" original/revisions.txt
+          grep -Fx "canonical=$CANONICAL" original/revisions.txt
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --arg attempt "$GITHUB_RUN_ATTEMPT" --arg digest "$ARCHIVE_SHA256" --arg id "$ARTIFACT_ID" \
+            --arg source "$GITHUB_SHA" --arg base "$CANONICAL" \
+            '{kind:"research_kernel_only",run:$run,run_attempt:($attempt|tonumber),artifact_id:($id|tonumber),artifact_sha256:$digest,verified_worker_commit:$source,canonical:$base}' >artifact.json
+
+      - name: Check out the W126 lane only
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w126
+          path: lane
+          sparse-checkout: research/math-fleet/workers/w126/verification
+
+      - name: Append the original receipt to the public worker branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w126
+          destination="$WORKER/verification/h1-research-kernel-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          git -C lane config user.name 'github-actions[bot]'
+          git -C lane config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git -C lane fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git -C lane reset --hard FETCH_HEAD
+            if [[ -d "lane/$destination" ]]; then
+              diff -qr original "lane/$destination/checker"
+              cmp artifact.json "lane/$destination/artifact.json"
+              cmp original.zip "lane/$destination/original.zip"
+              exit 0
+            fi
+            mkdir -p "lane/$destination/checker"
+            cp -a original/. "lane/$destination/checker/"
+            cp artifact.json original.zip "lane/$destination/"
+            git -C lane add -- "$destination"
+            git -C lane commit -m "Erdos107 H1: archive separate W126 research-kernel run $GITHUB_RUN_ID (official size rejection)"
+            if git -C lane push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          echo 'W126 changed during every attempt to append the receipt' >&2
+          exit 1
