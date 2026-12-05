@@ -45,9 +45,9 @@ private theorem decode {base : Nat} {row : Nat × Nat × Nat} (mem : row∈tripl
   obtain ⟨a,ha,rest⟩ := List.mem_flatMap.mp mem
   obtain ⟨j,hj,inner⟩ := List.mem_flatMap.mp rest
   obtain ⟨i,hi,rfl⟩ := List.mem_map.mp inner
-  obtain ⟨b,hb,hx⟩ := List.mem_flatMap.mp ha
-  obtain ⟨x,hx,rfl⟩ := List.mem_map.mp hx
-  exact ⟨b,x,i,j,by simpa [starts,Borders] using hb,List.mem_range.mp hx,List.mem_range.mp hi,
+  obtain ⟨b,hb,hmap⟩ := List.mem_flatMap.mp ha
+  obtain ⟨x,hxrange,rfl⟩ := List.mem_map.mp hmap
+  exact ⟨b,x,i,j,by simpa [starts,Borders] using hb,List.mem_range.mp hxrange,List.mem_range.mp hi,
     List.mem_range.mp hj,rfl⟩
 
 theorem all_tail_rows (f : Nat → Bool) (m : Original278 f) (cap : Green17Prefix204.count f 0 278≤21)
