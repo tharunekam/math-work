@@ -27,23 +27,28 @@ private theorem init_one (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [20,21,22,23,24,25]
   let t := follow tour w o limit pcs s
   refine ⟨t,follow_sound tour w o limit pcs s (by decide) (by
-    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter]),?_⟩
+    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter] <;> omega),?_⟩
   constructor
   · simp (disch := omega) [t,pcs,follow,advance]
-  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu]
+  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu] <;> omega
   · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.realCount,hr]
   · intro a ha h7 h9
     have h := old.controls a ha h7 h9
-    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h]
+    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h] <;> omega
   · intro k hk
     by_cases eq : k=i
     · subst k
-      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb]
+      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb] <;> omega
     · have prior := old.labels k (by omega)
-      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior]
+      have n7 : base+k ≠ 7 := by omega
+      have n9 : base+k ≠ 9 := by omega
+      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior,n7,n9,eq]
   · intro a high
     have prior := old.output a high
-    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior]
+    have n7 : a ≠ 7 := by omega
+    have n9 : a ≠ 9 := by omega
+    have fresh : a ≠ base+i := by omega
+    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior,n7,n9,fresh]
   · intro a h
     simp [t,pcs,follow,advance,Function.update,h,old.realControls a h]
   · exact old.query
@@ -54,7 +59,7 @@ theorem initialize_array (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
     (realUnit : start.realReg 1=1) (counter : start.natReg 7=0) (zero : start.realReg 3=0) :
     ∃ t, W254.Exec (program tour) w o limit (6*m+1) start {t with pc:=26} ∧
       InitPrefix start base m m t := by
-  have rounds : ∀ i, i≤m → ∃ t, W254.Exec (program tour) w o limit (6*i) start t ∧
+  have rounds : ∀ i, i ≤ m → ∃ t, W254.Exec (program tour) w o limit (6*i) start t ∧
       InitPrefix start base m i t := by
     intro i
     induction i with
