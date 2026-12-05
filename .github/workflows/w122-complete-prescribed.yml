@@ -1,0 +1,91 @@
+name: W122 complete prescribed curves and verify the five-input fiber
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths: [.github/workflows/w122-complete-prescribed.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w122-prescribed-all-height
+  cancel-in-progress: false
+env:
+  FIBERS: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONINTMAXSTRDIGITS: '0'
+jobs:
+  verify-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install python-flint==0.8.0 sympy==1.14.0
+      - name: Verify every squareclass of parameter 100831
+        run: |
+          set -eo pipefail
+          cd "$FIBERS"
+          python verify_source_100831.py | tee "$RUNNER_TEMP/source-fiber.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: source-100831-replay
+          path: ${{ runner.temp }}/source-fiber.log
+  remaining-census:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/math-fleet/w122
+          sparse-checkout: |
+            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+            research/math-fleet/workers/w122/mo-511399/prescribed-inputs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install arithmetic libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install --no-install-recommends -y pari-gp libgmp-dev
+          python -m pip install python-flint==0.8.0 sympy==1.14.0
+          g++ -std=c++17 -O3 "$FIBERS/norm_streams.cpp" -lgmpxx -lgmp -o "$FIBERS/norm_streams"
+      - name: Check and publish remaining curve packets
+        env:
+          WIDE_NATIVE_NORMS: '1'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for j in $(seq 1400 50 2000); do
+            git pull --rebase origin research/math-fleet/w122
+            python "$FIBERS/resume_prescribed.py" "$j"
+            printf -v suffix '%04d' "$j"
+            git add "$FIBERS/wide-global/"shard-*-from-"$suffix".json.gz.b64
+            if git diff --cached --quiet; then continue; fi
+            git commit -m "mo-511399: verify prescribed curve packets at shard offset $j"
+            for retry in $(seq 1 8); do
+              if git push origin HEAD:refs/heads/research/math-fleet/w122; then break; fi
+              if [ "$retry" = 8 ]; then exit 1; fi
+              git pull --rebase origin research/math-fleet/w122
+            done
+          done
+      - name: Audit all 16032 models including the 41 exceptional curves
+        run: |
+          cd "$FIBERS"
+          sha=$(git rev-parse HEAD)
+          python audit_wide.py "$sha" 16032 --offline wide-global >wide-audit-16032.json
+          python audit_prefix.py 16032
+          cp wide-audit-16032.json complete-prefix-16032.json "$RUNNER_TEMP/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: complete-prescribed-census
+          path: |
+            ${{ runner.temp }}/wide-audit-16032.json
+            ${{ runner.temp }}/complete-prefix-16032.json

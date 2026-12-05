@@ -3,7 +3,7 @@ from fractions import Fraction
 from hashlib import sha256
 from math import prod
 from pathlib import Path
-import json,sys,time
+import json,sys,time,os
 from flint import fmpz_mat,ctx
 from check_archimedean_9932 import angles_and_period,verify_lattice
 from census_height import verified_model
@@ -39,7 +39,14 @@ def proof(row):
     ctx.prec=4*(s1+170);angles,period=angles_and_period(abc,m['points']);assert period*10**8>1
     first=lattice(angles,s1,h1);second=lattice(angles,s2,h2);cuts=[2*(p+8+a['scaleDigits']-a['heightDigits']) for a in [first,second]];assert cuts[0]<(8000 if index_power==15 else 4000)
     bound=10**cuts[1];w10_follow.records=fast_project.fast_records;scan=w10_follow.search(abc,bound,10**8);assert scan['status']=='completed'
-    w10_follow.records=pell_fibers.records;ind=w10_follow.search(abc,bound,10**8);assert ind['status']=='completed' and ind['marks']==scan['marks'];assert all(x>0 and y*y==prod(1+a*x for a in abc) for x,y in scan['marks'])
+    use_native=os.environ.get('WIDE_NATIVE_NORMS')=='1' and (root/'norm_streams').is_file() and w10_follow.plan(abc)[0]*cuts[1]>30000
+    if use_native:
+        from native_records import records as native_records
+        w10_follow.records=native_records
+    else:w10_follow.records=pell_fibers.records
+    ind=w10_follow.search(abc,bound,10**8)
+    assert ind['status']=='completed' and ind['marks']==scan['marks'] and ind['norms']==scan['norms']
+    assert all(x>0 and y*y==prod(1+a*x for a in abc) for x,y in scan['marks'])
     k,words=lower_rank(abc,m['points'],m['delta_factors']);raw=json.dumps([first,second],separators=(',',':')).encode()
     return dict(abc=abc,rank=r,kummer=k,good_primes=m['good_primes'],height_factor=index_power,scale=[first['scaleDigits'],second['scaleDigits']],cuts=cuts,lattice_sha256=sha256(raw).hexdigest(),norms=scan['norms'],marks=scan['marks'])
 
