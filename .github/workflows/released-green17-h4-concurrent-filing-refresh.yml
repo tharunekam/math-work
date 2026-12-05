@@ -1,4 +1,4 @@
-name: Refresh concurrent filings for released Green17 H4
+name: Recheck new Green17 H4 filings after W117 acquisition
 on:
   push:
     branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
@@ -30,7 +30,7 @@ jobs:
           marker="assert len(rows)==47244"
           assert s.count(marker)==1 and s.count('2026-12-05T04:40:00Z')==1
           s=s.replace(marker,marker+"\nrows.clear()  # Inspect only incoming changes, preserving established immutable commit bindings.")
-          exec(compile(s.replace("2026-12-05T04:40:00Z","2026-12-05T06:48:00Z"),str(p),"exec"))
+          exec(compile(s.replace("2026-12-05T04:40:00Z","2026-12-05T07:09:00Z"),str(p),"exec"))
           PY
       - name: Compare all distinct new head, base, merged and current fork trees
         env:
