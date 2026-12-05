@@ -29,6 +29,8 @@ def main():
     assert "4.33.1" in version and "819816b2" in version
     modules=["PeriodicMask","ShiftBits","BitSieveData","BitFactors","CorePrefix",
              f"BitData{args.limit}",f"Core{args.limit}"]
+    if (args.source_dir/f"BitWords{args.limit}.lean").exists():
+        modules.insert(-2,f"BitWords{args.limit}")
     report={"source_commit":args.source_commit,"source_path":"research/math-fleet/workers/w47/runs/a154258/bit-prefix",
             "lean_version":version,"exact_integer_interval":[5,args.limit],"modules":[]}
     with tempfile.TemporaryDirectory() as raw:
