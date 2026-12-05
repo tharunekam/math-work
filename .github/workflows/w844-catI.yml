@@ -73,8 +73,8 @@ jobs:
           set -uo pipefail
           echo 'lake env lean ExactCatI.lean' > ../results/command.txt
           date -u +%FT%TZ > ../results/elaboration-start.txt
-          lake env lean ExactCatI.lean > ../results/check.stdout 2> ../results/check.stderr
-          rc=$?
+          rc=0
+          lake env lean ExactCatI.lean > ../results/check.stdout 2> ../results/check.stderr || rc=$?
           date -u +%FT%TZ > ../results/elaboration-finish.txt
           echo "$rc" > ../results/check.exit
           cat ../results/check.stdout
