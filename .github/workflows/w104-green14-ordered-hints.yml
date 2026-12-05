@@ -1,0 +1,86 @@
+name: W104 Green14 ordered-hint verification
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-green14-ordered-hints.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/green14-p118
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8f5b6503f8af31609951af0518e069a684882a9a
+          path: archive
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w04/runs/20261201T2227Z-h4-balanced-full-check
+            research/math-fleet/workers/w04/runs/20261203T0708Z-green14-h4-check/independent-leaf-replay
+            research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/bitparallel-v1
+            research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118/kernel-stage2-20261203T1445
+      - name: Install the pinned Lean distribution
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan default leanprover/lean4:v4.33.1
+          echo "LEAN_BIN=$(elan which lean)" >> "$GITHUB_ENV"
+      - name: Prove the lane geometry and branch cover equations
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/green14-p118"
+          prior="$GITHUB_WORKSPACE/archive/research/math-fleet/workers/w04/runs/20261203T135709Z-green14-p118"
+          mkdir -p build "$packet/upstream"
+          past="$GITHUB_WORKSPACE/archive/research/math-fleet/workers/w04/runs"
+          cp "$past/20261201T2227Z-h4-balanced-full-check/candidate.lean" "$packet/upstream/original-board.lean"
+          cp "$past/20261203T0708Z-green14-h4-check/independent-leaf-replay/replay.py" "$packet/upstream/state_replay.py"
+          cp "$prior/bitparallel-v1/"{adaptive,packed}.py "$packet/upstream/"
+          python3 "$packet/recover_states.py" "$RUNNER_TEMP/green14"
+          python3 "$packet/core_replay.py" --lean "$LEAN_BIN" --build build --w04 "$prior/kernel-stage2-20261203T1445" \
+            BitWindowSound LaneGeometry PropagationSound LaneIteration BranchCover PackedCover PinnedStart StagedSweep StripeCover
+          cp "$packet/experiments/SplitPins.lean" build/
+      - name: Check the geometric rule, archive induction and original residuals
+        timeout-minutes: 65
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w104/runs/green14-p118"
+          checker="$packet/experiments/chunks/check_module.py"
+          cp "$packet/experiments/UnitHints.lean" build/
+          cp "$packet/experiments/ordered-hints/"*.lean build/
+          for module in SplitPins UnitHints RUPArchive GeometryRUP ExtendedRUP; do
+            python3 "$checker" --lean "$LEAN_BIN" --build build --memory-mb 1800 "$module"
+          done
+          python3 "$packet/experiments/ordered-hints/check_pins.py" "$RUNNER_TEMP/green14/paths.json" build 1146 1651 745 317 1656
+          result=0
+          for original in 1146 1651 745 317 1656; do
+            python3 "$checker" --lean "$LEAN_BIN" --build build --memory-mb 2400 "RawRUP$original" || result=1
+          done
+          exit "$result"
+      - name: Preserve complete kernel results and exact input sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: green14-ordered-hints-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            build/*.lean
+            build/*.json
+            build/*.log

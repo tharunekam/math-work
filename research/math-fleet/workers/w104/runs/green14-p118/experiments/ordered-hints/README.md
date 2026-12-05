@@ -1,0 +1,4 @@
+Ordered propagation on five original residuals
+============================================
+
+RUPArchive.lean proves soundness of a sequence of learned clauses over an arbitrary initial set of valid clauses. Its stored Lean 4.33.1 check reports only propext, Classical.choice and Quot.sound. GeometryRUP describes the actual 218-point arithmetic-progression rows and connects the certificate format to SolvedPins. ExtendedRUP adds individually justified unit consequences of the original pins and decodes a compact numeric proof. The five RawRUP sources preserve the W04 original path order. Independently replayed ordered unit and conflict hints were used to produce each source. Each concrete Lean theorem requires a separate stock-kernel check. The research ledger reports verified cases separately.
