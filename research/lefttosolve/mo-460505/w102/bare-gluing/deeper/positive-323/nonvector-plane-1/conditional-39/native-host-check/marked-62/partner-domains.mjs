@@ -87,11 +87,11 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     }
     return viable;
   }
-  function check(optional, allowed, append = [], assumptions = []) {
+  function check(optional, allowed, append = [], assumptions = [], nativeScreen = null) {
     if(exterior)allowed=allowed.slice();
     const state = signed.slice();
     const inside = new Uint8Array(n), points = [];
-    let terminal;
+    let terminal, nativeResult;
     function point(x) {
       if (inside[x] || terminal) return;
       if (!allowed[x]) { terminal = ['outside', x]; return; }
@@ -316,9 +316,14 @@ export function engine(root, physical, implications, model, mask, {periods: useP
         if(lasts && !lasts.length){terminal=[packing?'exact-completions':'exact-tail',points.length];break;}
         if(lasts)for(const x of lasts[0])if(lasts.every(xs=>xs.includes(x)))point(x);
       }
+      if(nativeScreen && !terminal && !changed && oldCount===points.length){
+        nativeResult=nativeScreen({points,inside,allowed,state,axis,plus,minus,legal,implications,cascade});
+        if(nativeResult.terminal){terminal=nativeResult.terminal;break;}
+        for(const x of nativeResult.mandatory)point(x);
+      }
       if (oldCount !== points.length) changed = true;
     }
-    return {terminal: terminal || null, points, passes, partner_deletions:partnerDeletions,...(partition?{best}:{})};
+    return {...(nativeResult?{native:nativeResult}:{}),terminal: terminal || null, points, passes, partner_deletions:partnerDeletions,...(partition?{best}:{})};
   }
   return {original, base, check};
 }
