@@ -25,7 +25,7 @@ def make_rows():
     return clauses
 
 
-def emit(inputs, batches, key, template, target):
+def emit(inputs, batches, key, template, target, import_core=False):
     formula = (inputs / "formula.cnf").read_bytes()
     assert hashlib.sha256(formula).hexdigest() == "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729"
     rows = make_rows()
@@ -42,7 +42,8 @@ def emit(inputs, batches, key, template, target):
     names = {h:j for j,h in enumerate(used,1)}
     for j in range(1,len(steps)+1):
         names[base+j] = len(used)+j
-    content = template.read_text()
+    namespace = f"Green17Bridge.Sparse.Case{key}" if import_core else "Green17Bridge.Sparse"
+    content = f"import SparseCore\n\nnamespace {namespace}\n\n" if import_core else template.read_text()
     content += f"set_option maxRecDepth 100000\nset_option maxHeartbeats 0\n\n"
     content += f"def cube{key} : List (Literal Nat) :=\n  "+lean_list(map(literal,cube))+"\n\n"
     origins = ",\n    ".join(", ".join(rows[h-1][0] for h in used[i:i+8]) for i in range(0,len(used),8))
@@ -59,7 +60,7 @@ theorem excludes{key} (f : Nat → Bool) (hs : counterexampleCNF.eval f = true)
 
 #print axioms excludes{key}
 
-end Green17Bridge.Sparse
+end {namespace}
 """
     target.write_text(content)
     print("case",key,"original",base,"compact rows",len(used),"cube",len(cube),"steps",len(steps),"hints",sum(len(h) for _,h in steps))
@@ -72,5 +73,6 @@ if __name__ == "__main__":
     p.add_argument("output",type=Path)
     p.add_argument("key",type=int)
     p.add_argument("batches",type=Path,nargs="+")
+    p.add_argument("--import-core", action="store_true", help="Import the common SparseCore module and use a case-specific namespace.")
     a=p.parse_args()
-    emit(a.inputs,a.batches,a.key,a.template,a.output)
+    emit(a.inputs,a.batches,a.key,a.template,a.output,a.import_core)

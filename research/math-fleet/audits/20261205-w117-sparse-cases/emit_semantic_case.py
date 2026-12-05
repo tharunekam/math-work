@@ -11,14 +11,16 @@ parser.add_argument('template',type=Path)
 parser.add_argument('output',type=Path)
 parser.add_argument('key',type=int)
 parser.add_argument('batches',type=Path,nargs='+')
+parser.add_argument("--import-core", action="store_true", help="Import SparseCore and emit into a case-specific namespace.")
 options=parser.parse_args()
 key=options.key
+namespace=f"Green17Bridge.Sparse.Case{key}" if options.import_core else "Green17Bridge.Sparse"
 record=next(r for f in options.batches for r in json.loads(f.read_bytes()) if r['ledger_index']==key)
 cube=record['cube'];steps=record['steps'];rows=make_rows()+[(f'.guard {literal(v)}',[v]) for v in cube]
 used=sorted({h for c,hs in steps for h in hs if h<=len(rows)})
 with tempfile.TemporaryDirectory() as tmp:
  dst=Path(tmp)/'Sparse.lean'
- emit(options.inputs,options.batches,key,options.template,dst)
+ emit(options.inputs,options.batches,key,options.template,dst,options.import_core)
  s=dst.read_text()
 s=s[:s.index(f'theorem replay{key}')]
 s+="""/-- Derive each retained concrete clause from its semantic origin. -/
@@ -61,7 +63,7 @@ s+=f"""theorem excludes{key} (f : Nat → Bool) (hs : counterexampleCNF.eval f =
 
 #print axioms excludes{key}
 
-end Green17Bridge.Sparse
+end {namespace}
 """
 options.output.write_text(s)
 print(len(s.encode()),len(used),len(steps))
