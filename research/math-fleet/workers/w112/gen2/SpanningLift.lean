@@ -51,29 +51,60 @@ theorem excluded_simplex {A B : Family m} (inc : A ⊆ B) (aa : Acyclic A)
   have eq := bf s
   simp [ef,bd,w,u,vs] at eq
 
+/-- Any two acyclic enlargements with this spanning condition meet in exactly
+the common subcomplex: every missing face at the smaller top grade already
+has all its boundary in the common lattice. The old complex can be of any
+higher dimension. -/
+theorem spanning_intersection {A X B : Family m} (cx : IsComplex X)
+    (ax : A ⊆ X) (ab : A ⊆ B) (aa : Acyclic A) (acyc : Acyclic B)
+    (lower : ∀ s∈X, s.card≤p+1 → s∈A) (cap : ∀ s∈B, s.card≤p+2) : X ∩ B = A := by
+  ext s
+  constructor
+  · intro hs
+    obtain ⟨old,mem⟩ := Finset.mem_inter.mp hs
+    by_cases low : s.card≤p+1
+    · exact lower s old low
+    have bound := cap s mem
+    have sz : s.card=p+2 := by omega
+    by_contra absent
+    apply excluded_simplex ab aa acyc cap sz absent _ mem
+    intro t sub dt
+    have pos : t.Nonempty := Finset.card_pos.mp (by omega)
+    exact lower t (cx.2 s old t pos sub) dt.le
+  · intro hs
+    exact Finset.mem_inter.mpr ⟨ax hs,ab hs⟩
+
+/-- A same-ground extension of a spanning subcomplex can be lifted in any
+higher original dimension. All new faces have at most p+2 vertices. -/
+theorem attach_spanning_extension {n : ℕ} {A X B : Family m}
+    (cx : IsComplex X) (dx : HasDim X n) (ax : Acyclic X)
+    (old : A ⊆ X) (added : A ⊆ B) (aa : Acyclic A) (cb : IsComplex B) (ab : Acyclic B)
+    (lower : ∀ s∈X, s.card≤p+1 → s∈A) (cap : ∀ s∈B, s.card≤p+2)
+    (room : p+1≤n) (a : Fin m) (ha : {a}∈A) :
+    X ⊆ X∪B ∧ IsComplex (X∪B) ∧ HasDim (X∪B) n ∧ Acyclic (X∪B) ∧
+      ∀ s∈X∪B, p+2 < s.card → s∈X := by
+  have overlap := spanning_intersection cx old added aa ab lower cap
+  refine ⟨Finset.subset_union_left,isComplex_union cx cb,
+    hasDim_union_of_card_le dx (fun s hs => by have h := cap s hs;omega),
+    acyclic_union_of_inter cx cb a (old ha) (added ha) ax ab (by rw [overlap];exact aa),?_⟩
+  intro s hs large
+  rcases Finset.mem_union.mp hs with yes | new
+  · exact yes
+  · have h := cap s new
+    omega
+
 /-- An arbitrary same-dimensional acyclic enlargement of the retained tree
 meets the old complex in exactly the tree. -/
 theorem retained_intersection {X Q B : Family m} (cx : IsComplex X)
     (qdeg : ∀ r∈Q, r.card=p+2) (tree : Acyclic (retained X Q p))
     (inc : retained X Q p ⊆ B) (ab : Acyclic B) (cap : ∀ r∈B, r.card≤p+2) :
     X ∩ B = retained X Q p := by
-  ext s
-  constructor
-  · intro hs
-    obtain ⟨old,mem⟩ := Finset.mem_inter.mp hs
-    refine Finset.mem_filter.mpr ⟨old,cap s mem,?_⟩
-    intro hq
-    have ds := qdeg s hq
-    have absent : s∉retained X Q p := fun h => (Finset.mem_filter.mp h).2.2 hq
-    apply excluded_simplex inc tree ab cap ds absent _ mem
-    intro t sub sz
-    have pos : t.Nonempty := Finset.card_pos.mp (by omega)
-    refine Finset.mem_filter.mpr ⟨cx.2 s old t pos sub,by omega,?_⟩
-    intro ht
-    have eq := qdeg t ht
-    omega
-  · intro hs
-    exact Finset.mem_inter.mpr ⟨(Finset.mem_filter.mp hs).1,inc hs⟩
+  apply spanning_intersection cx (Finset.filter_subset _ _) inc tree ab _ cap
+  intro s hs low
+  refine Finset.mem_filter.mpr ⟨hs,by omega,?_⟩
+  intro h
+  have ds := qdeg s h
+  omega
 
 /-- An extension of any codimension-one integral tree restores the original
 lower skeleton. No new original top simplices need to be introduced. -/
