@@ -1,0 +1,104 @@
+name: W34 archive checked development receipts
+on:
+  push:
+    branches: [research/math-fleet/w34]
+    paths: [research/math-fleet/workers/w34/checker/archive-request.json]
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: w34-development-receipt-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w34
+      - name: Verify and preserve the requested original artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST_COMMIT: ${{ github.sha }}
+        run: |
+          set -eu
+          python - <<'PY'
+          import hashlib
+          import io
+          import json
+          import os
+          import pathlib
+          import re
+          import subprocess
+          import zipfile
+
+          worker = pathlib.Path("research/math-fleet/workers/w34")
+          packet = worker / "runs/20261204-erdos241/checks"
+          request_path = worker / "checker/archive-request.json"
+          request = json.loads(subprocess.check_output(
+              ["git", "show", os.environ["REQUEST_COMMIT"] + ":" + str(request_path)]))
+          repo = os.environ["GITHUB_REPOSITORY"]
+          assert repo == "tharunekam/math-work"
+          for spec in request["artifacts"]:
+              rid, aid = spec["run_id"], spec["artifact_id"]
+              commit, digest = spec["source_commit"], spec["zip_sha256"]
+              assert type(rid) is int and type(aid) is int and rid > 0 and aid > 0
+              assert re.fullmatch("[0-9a-f]{40}", commit) and re.fullmatch("[0-9a-f]{64}", digest)
+              run = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/actions/runs/{rid}"]))
+              assert run["head_branch"] == "research/math-fleet/w34"
+              assert run["path"] == ".github/workflows/w34-core-development.yml"
+              assert run["head_sha"] == commit and run["status"] == "completed"
+              item = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/{repo}/actions/artifacts/{aid}"]))
+              assert item["workflow_run"]["id"] == rid
+              assert item["digest"] == "sha256:" + digest
+              payload = subprocess.check_output(["gh", "api", f"repos/{repo}/actions/artifacts/{aid}/zip"])
+              assert hashlib.sha256(payload).hexdigest() == digest
+              base = packet / f"run-{rid}"
+              base.mkdir(parents=True, exist_ok=True)
+              def preserve(path, data):
+                  path.parent.mkdir(parents=True, exist_ok=True)
+                  if path.exists() and path.read_bytes() != data:
+                      raise ValueError(f"refusing to change existing evidence at {path}")
+                  path.write_bytes(data)
+              with zipfile.ZipFile(io.BytesIO(payload)) as archive:
+                  assert archive.testzip() is None
+                  receipt = archive.read("development-receipt.json")
+                  data = json.loads(receipt)
+                  assert str(data["run_id"]) == str(rid) and data["evidence_commit"] == commit
+                  assert data["official_checked"] is False
+                  preserve(base / "original-artifact.zip", payload)
+                  preserve(base / "artifact/development-receipt.json", receipt)
+                  for member in archive.namelist():
+                      if re.fullmatch(r"module-[0-9]+/compile\.log", member):
+                          log = archive.read(member)
+                          if log.strip():
+                              preserve(base / "artifact" / member, log)
+                  summary = {
+                      "run_url": run["html_url"], "run_id": rid, "source_commit": commit,
+                      "conclusion": run["conclusion"], "artifact_id": aid,
+                      "zip_sha256": digest, "receipt_sha256": hashlib.sha256(receipt).hexdigest(),
+                      "archive_members": len(archive.namelist()), "lean_version": data["lean_version"],
+                      "passing_modules": sum(m["status"] == "compiled_and_audited" for m in data["modules"]),
+                      "passing_declarations": sum(len(m["axioms"]) for m in data["modules"]
+                                                  if m["status"] == "compiled_and_audited"),
+                      "failed_modules": [m["module"] for m in data["modules"]
+                                         if m["status"] != "compiled_and_audited"],
+                      "official_checked": False,
+                  }
+                  preserve(base / "provenance.json", (json.dumps(summary, indent=2) + "\n").encode())
+                  print(json.dumps(summary, indent=2))
+              subprocess.run(["git", "add", "-f", "--", str(base)], check=True)
+          PY
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Erdos241: archive verified original checker receipts and compiler diagnostics (1 root sorry)"
+            git pull --rebase origin research/math-fleet/w34
+            git push origin HEAD:research/math-fleet/w34
+          fi
