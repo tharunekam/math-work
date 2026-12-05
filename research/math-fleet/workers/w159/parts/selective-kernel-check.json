@@ -1,0 +1,66 @@
+{
+  "status": "SUPPLEMENTARY_KERNEL_CHECK_PASSED",
+  "checked_at": "2026-12-05T10:00:50Z",
+  "worker": "w159",
+  "target": "Green69.green_69.R5.H1",
+  "declaration": "OMA.solution",
+  "expected_type": "OMA.R_Green69_green_69_R5.H1",
+  "worker_commit": "a9be434cc293e35936c88366b4489895465abaa8",
+  "upstream_base": "afca2931cc3318b338d22628b34657912da3fb03",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "proof": {
+    "source": "research/math-fleet/workers/w159/proofs/Green69.green_69.R5.H1.lean",
+    "git_blob": "899270376fc3d466412c8fb7e176d90bd862f10a",
+    "sha256": "e8c1a8b866e8ef7a96629252af525e40bc316261fdff61e2497c6c48cd820e5d",
+    "bytes": 18504
+  },
+  "scope": "The original proof bytes were elaborated and compiled under a selective Mathlib umbrella. The diagnostic parent reproduces the canonical definitions used by H1. The stock checker uses its full imports and complete parent.",
+  "diagnostic_modules": {
+    "Mathlib.lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Tactic.ByContra\nimport Mathlib.Tactic.SplitIfs\nimport Lean.Elab.Tactic.Omega\n\nimport Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\n",
+    "OMAReductions/R_Green69_green_69_R5.lean": "import Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Prod\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Algebra.Order.BigOperators.Group.Finset\nimport Mathlib.Algebra.BigOperators.Ring.Finset\nimport Mathlib.Tactic.ByContra\nimport Mathlib.Tactic.SplitIfs\nimport Lean.Elab.Tactic.Omega\n\nimport Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional\nimport Mathlib.Data.Real.Basic\nimport Mathlib.Data.Finset.Prod\nimport Mathlib.Data.Set.Card\nimport Mathlib.Data.Fin.VecNotation\nimport Mathlib.Tactic.FinCases\n\nopen scoped Finset\nnamespace Green69\ndef AtMostOnLine (k : ℕ) (A : Finset (ℝ × ℝ)) : Prop :=\n  ∀ S ⊆ A, Collinear ℝ (S : Set (ℝ × ℝ)) → #S ≤ k\nopen scoped Classical in\n/--\n`numPairsWithThird A` is the number of ordered pairs $(x, y) \\in A \\times A$ of distinct points\nsuch that the line $xy$ contains a third point of `A`.\n-/\nnoncomputable def numPairsWithThird (A : Finset (ℝ × ℝ)) : ℕ :=\n  #{p ∈ A ×ˢ A | p.1 ≠ p.2 ∧ ∃ z ∈ A, z ≠ p.1 ∧ z ≠ p.2 ∧ z ∈ line[ℝ, p.1, p.2]}\ndef tripleLines (A : Finset (ℝ × ℝ)) : Set (AffineSubspace ℝ (ℝ × ℝ)) :=\n  {L | ∃ x ∈ A, ∃ y ∈ A, ∃ z ∈ A,\n    x ≠ y ∧ z ≠ x ∧ z ≠ y ∧ z ∈ line[ℝ, x, y] ∧ L = line[ℝ, x, y]}\n\nend Green69\nnamespace OMA.R_Green69_green_69_R5\n\nopen scoped Finset Classical\nopen Green69\n\n/-- 3-rich line equivalence and 2/9 probabilistic extraction of a tripartite collinear\npartial quasigroup. -/\ndef H1 : Prop :=\n  ∀ k : ℕ, 3 ≤ k → ∀ A : Finset (ℝ × ℝ), Green69.AtMostOnLine k A →\n    (Green69.tripleLines A).Finite ∧\n    6 * (Green69.tripleLines A).ncard ≤ Green69.numPairsWithThird A ∧\n    Green69.numPairsWithThird A ≤ k * (k - 1) * (Green69.tripleLines A).ncard ∧\n    ∃ A₁ A₂ A₃ : Finset (ℝ × ℝ), ∃ T : Finset ((ℝ × ℝ) × (ℝ × ℝ) × (ℝ × ℝ)),\n      A₁ ⊆ A ∧ A₂ ⊆ A ∧ A₃ ⊆ A ∧\n      Disjoint A₁ A₂ ∧ Disjoint A₁ A₃ ∧ Disjoint A₂ A₃ ∧\n      T ⊆ A₁ ×ˢ (A₂ ×ˢ A₃) ∧\n      2 * (Green69.tripleLines A).ncard ≤ 9 * T.card ∧\n      (∀ t ∈ T, t.2.2 ∈ line[ℝ, t.1, t.2.1]) ∧\n      (∀ a b c₁ c₂, (a, b, c₁) ∈ T → (a, b, c₂) ∈ T → c₁ = c₂) ∧\n      (∀ a b₁ b₂ c, (a, b₁, c) ∈ T → (a, b₂, c) ∈ T → b₁ = b₂) ∧\n      (∀ a₁ a₂ b c, (a₁, b, c) ∈ T → (a₂, b, c) ∈ T → a₁ = a₂)\n\nend OMA.R_Green69_green_69_R5\n",
+    "exact-axioms.lean": "import OMA.Submission\n\n#check (OMA.solution : OMA.R_Green69_green_69_R5.H1)\n#print axioms OMA.solution\n#print axioms Green69Fleet.exists_rainbow_coloring\n"
+  },
+  "canonical_excerpts": {
+    "FormalConjectures/GreensOpenProblems/69.lean": [
+      "41–42",
+      "44–50",
+      "70–72"
+    ],
+    "reductions/Green69.green_69.R5.lean": [
+      "45–65"
+    ]
+  },
+  "verification": [
+    {
+      "command": "lean -j1 -o OMA/Submission.olean OMA/Submission.lean",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "command": "lean -j1 exact-axioms.lean",
+      "exit_code": 0,
+      "stdout_and_stderr": "OMA.solution : OMA.R_Green69_green_69_R5.H1\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Green69Fleet.exists_rainbow_coloring' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ],
+  "standalone_helper_checks": [
+    {
+      "name": "LineMultiplicity",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "name": "GeometricSelection",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    },
+    {
+      "name": "RainbowColoring",
+      "exit_code": 0,
+      "stdout_and_stderr": ""
+    }
+  ],
+  "reproduction": "From the pinned Mathlib and its manifest's dependencies, download cache artifacts for the listed imports. Put the diagnostic directory, Mathlib build lib/lean, and dependencies' build lib/lean directories on LEAN_PATH. The diagnostic directory's Mathlib subdirectory must resolve to the pinned cached Mathlib modules. Compile the parent module and the selective umbrella with lean -j1 -o, copy the exact worker proof to OMA/Submission.lean, and run the two verification commands.",
+  "official_checker_run": "https://github.com/tharunekam/math-work/actions/runs/47506754475"
+}
