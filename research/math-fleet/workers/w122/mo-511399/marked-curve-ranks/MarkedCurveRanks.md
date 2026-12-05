@@ -1,6 +1,6 @@
 # Mordell–Weil ranks of the 381 marked source curves
 
-For the 381 primitive high-hit source curves $Y^2=(X+ab)(X+ac)(X+bc)$, exact ranks are certified on 380. They have ranks two (38 curves), three (189), four (130), five (22) and six (one). The remaining curve $(1,22861,38406481)$ has rational rank three or four. All seven source curves with five positive integral inputs have exact ranks.
+For the 381 primitive high-hit source curves $Y^2=(X+ab)(X+ac)(X+bc)$, all 381 rational ranks are now certified. They have ranks two (38 curves), three (189), four (131), five (22) and six (one). All seven source curves with five positive integral inputs have exact ranks.
 
 | Coefficients | Rational rank |
 | --- | ---: |
@@ -26,7 +26,7 @@ The script computes the full local Kummer image at 2 and at every prime dividing
 
 Two independent binary calculations intersect the allowed images. The first imposes their annihilating characters as equations. The second starts with the permitted prime supports and takes successive kernels modulo the individual local images. The candidate dimension minus two bounds the rational rank. The second program also verifies all the original rational classes individually, including the primes, signs and rational squares remaining after division by their encoded class.
 
-For 364 curves this already gives equality with the rational-height search. On the remaining 17, the scripts enumerate the 1,008 locally allowed class triples outside the known group. The intersection of the two quadrics $X-e_i=d_i(s/q)^2$ supplies rational points beyond the original height box. The first search gives 228 witnesses on 13 curves. Parametrizing one conic through a rational point produces a binary quartic for the remaining condition. Thirty exact quartic lifts supply the missing direction on $(1,5544,1330561)$. The compact certificates list the additional independent points and their good-reduction witnesses.
+For 364 curves this already gives equality with the rational-height search. On the remaining 17, the scripts enumerate the 1,008 locally allowed class triples outside the known group. The intersection of the two quadrics $X-e_i=d_i(s/q)^2$ supplies rational points beyond the original height box. The first search gives 228 witnesses on 13 curves. Parametrizing one conic through a rational point produces a binary quartic for the remaining condition. Thirty exact quartic lifts supply the missing direction on $(1,5544,1330561)$. The final rank-four curve $(1,22861,38406481)$ has an additional rational point of square class $(1,1905,1905)$. This is the previously unrepresented coset in the computed two-Selmer group. The [exact coordinate certificate](LastRank.md) supplies the rational point, its three branch square roots and a standalone integer verifier. The compact certificates list the additional independent points and their good-reduction witnesses.
 
 ## Two nontrivial Cassels pairings
 

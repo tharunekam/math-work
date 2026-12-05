@@ -14,7 +14,7 @@ def main():
     third={tuple(r['abc']):r for r in json.load(open('extension-witnesses.json'))}
     bounds={tuple(r['abc']):r for r in map(json.loads,open('all-rank-full.jsonl'))}
     cand=defaultdict(set)
-    for name in ['covering-first.jsonl','covering-deep.jsonl','covering-quartic-points.jsonl']:
+    for name in ['covering-first.jsonl','covering-deep.jsonl','covering-quartic-points.jsonl','last-pari-point.jsonl']:
         if not Path(name).exists():continue
         for abc,cos,d,i,s,q,N,Y in map(json.loads,open(name)):
             a,b,c=abc;e=(-a*b,-a*c,-b*c)
