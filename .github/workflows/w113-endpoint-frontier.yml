@@ -1,0 +1,74 @@
+name: W113 exact endpoint frontiers
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-endpoint-frontier.yml
+      - research/math-fleet/workers/w113/search/endpoint_frontier.py
+      - research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+permissions:
+  contents: write
+concurrency:
+  group: w113-endpoint-frozen-065437
+  cancel-in-progress: false
+env:
+  SCRIPT: research/math-fleet/workers/w113/search/endpoint_frontier.py
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 205
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        cell: [0, 4, 8, 12]
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/endpoint_frontier.py
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+      - name: Configure worker checkpoint commits and search dependencies
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 -m venv "$RUNNER_TEMP/endpoint-env"
+          "$RUNNER_TEMP/endpoint-env/bin/pip" install 'numpy==2.2.6' 'scipy==1.15.3' 'sympy==1.14.0'
+      - name: Resume the assigned roots and persist verified frontiers
+        run: |
+          "$RUNNER_TEMP/endpoint-env/bin/python" "$SCRIPT" search --cell ${{ matrix.cell }} --shard ${{ matrix.shard }} --seconds 10800 --interval 900 --output artifacts --publish
+      - name: Retain exact certificates and remaining frontier
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: endpoint-cell${{ matrix.cell }}-shard${{ matrix.shard }}-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
+  replay:
+    needs: search
+    if: always() && github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/endpoint_frontier.py
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+      - name: Replay all durable shards against the original four full cell partitions
+        run: python3 "$SCRIPT" summary --output artifacts --publish
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: endpoint-global-replay-${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
