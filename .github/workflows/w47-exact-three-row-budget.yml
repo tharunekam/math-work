@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 7a3b5d69584b71c7dc936b0e60a832d8628d367e
+          ref: ce0888b734fcfcd79e0ccc342a5948bdbbb7d076
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -27,7 +27,7 @@ jobs:
       - name: Check the two independent covering searches and stage the Lean declarations
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 7a3b5d69584b71c7dc936b0e60a832d8628d367e
+          test "$(git -C research-checkout rev-parse HEAD)" = ce0888b734fcfcd79e0ccc342a5948bdbbb7d076
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           node "$base/index-obstructions/two-ordinary-rows/verify-ten-prime.mjs" | tee results/ten-prime.log
