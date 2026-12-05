@@ -1,0 +1,55 @@
+{
+  "upstream": "lefttosolve2/open-math-agents",
+  "commit": "cf897bde0934deb069a1b2205766a03c07f71a5c",
+  "original_parent_file": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean",
+  "original_parent_file_sha256": "42bb19617e0b30b6ae2ff801969fccc22b39ec055e804e52c8983607510eedbb",
+  "registered_child_reduction_file": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean",
+  "registered_child_reduction_file_sha256": "8383e1dd64f1b50db0b7e30f715d65d03540c4020a48ac61fd888e3dcee08e3e",
+  "unchanged_implementation_bytes": 5193,
+  "unchanged_implementation_sha256": "8c229edf1632aae12d5cc0f722641aeae4235de58a5056d818f0a2482a3d407b",
+  "discarded_hypotheses": [
+    "    0 < w (Sum.inr 0) + w (Sum.inr 1) →",
+    "    0 < w (Sum.inr 3) + w (Sum.inr 4) →",
+    "    0 < w (Sum.inr 1) + w (Sum.inr 6) →",
+    "    0 < w (Sum.inr 4) + w (Sum.inr 7) →",
+    "    w (Sum.inr 0) + w (Sum.inr 2) + w (Sum.inr 4) + w (Sum.inr 7) < 2 / 5 →",
+    "    w (Sum.inr 1) + w (Sum.inr 3) + w (Sum.inr 5) + w (Sum.inr 6) < 2 / 5 →"
+  ],
+  "original_intro": "intro h1 h2 w hw0 hwsum _ _ _ _ _ _",
+  "strengthened_intro": "intro h1 h2 w hw0 hwsum",
+  "imported_original_private_helpers": [
+    "v8Adj",
+    "random_half_sparse",
+    "continuous_razborov_two_fifths",
+    "hom_pullback_sparse_half",
+    "wagner8_sparse_half",
+    "vega13Adj",
+    "vega13Adj_symm",
+    "vega13Adj_tf",
+    "foldP4",
+    "foldP4_hom",
+    "vega13Auto",
+    "vega13Auto_adj",
+    "vega13Auto_fix_p4",
+    "vega13_match_eq_ite"
+  ],
+  "expected_outputs": {
+    "conditional": {
+      "module": "Vega13AllWeightsOfCases",
+      "declaration": "Vega13Weighted.allWeightsOfCases",
+      "source_sha256": "8fa509026e95fb639d37dbe25f7fb39059d9308280c273a6a8b31fde8ec149c8"
+    },
+    "closed": {
+      "module": "Vega13AllWeights",
+      "declaration": "Vega13Weighted.allWeights",
+      "source_sha256": "c3592ceeeae67c6e17a129e00fffd487b53cb2a0ac610c590b891f2f0650ff22"
+    },
+    "homomorphism": {
+      "module": "Vega13SparseHalfOfMap",
+      "declaration": "Vega13Weighted.sparseHalfOfMap",
+      "source_sha256": "d77232c737e444e54b13691b540b7cc8fa7dbf70df93c7d410f4f4be7d5946c5",
+      "finite_lift": "Uses the registered upstream hom_lift_fractional lemma on the normalized original vertex-fibre sizes."
+    }
+  },
+  "native_state": "Source-only until actual Lean output validates the stronger statement and both accepted inputs."
+}

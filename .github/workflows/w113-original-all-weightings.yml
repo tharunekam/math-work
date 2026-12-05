@@ -1,0 +1,58 @@
+name: W113 check the unrestricted fixed Vega13 reducer and finite-graph transfer
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-original-all-weightings.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w113-original-all-weightings
+  cancel-in-progress: false
+jobs:
+  check:
+    name: Check the two original real and finite consequences in pinned Lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/release/all-weightings/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the matching Mathlib objects
+        working-directory: formal
+        run: lake exe cache get
+      - name: Compile the strengthened original reduction and graph transfer
+        run: |
+          d=evidence/research/math-fleet/workers/w113/release/all-weightings
+          echo "295e900e7e3e6b7e66244a6b7d985e20ad37b91570d4f53ed35113ba15bc8839  $d/source-registry.json" | sha256sum --check
+          python3 -S "$d/check_strengthened.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-all-original-weightings-${{ github.sha }}
+          path: all-weightings-verdict/
+          retention-days: 30
+          if-no-files-found: warn
