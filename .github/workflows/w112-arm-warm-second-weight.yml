@@ -147,9 +147,11 @@ jobs:
             "SmallCover":["RidgeTransport","PrivateCover"],"LocalCover":["OrderedCover","OddCofaceCount"],
             "CentralCover":["OrderedCover"],"CoverBound":["SmallCover","CentralCover","CommonApex","MinimalPresentation"],
             "SecondWeightApplication":["SecondWeightInterface","CoverBound","TwoStar","MaximalObstruction"],
-            "SecondWeightBound":["BinarySecondWeight","SecondWeightApplication"]}
-          under_gen2={"BinarySecondWeight","SecondWeightBound","QuadraticLower","SecondWeightInterface","SecondWeightApplication","MaximalObstruction","TwoStar","SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
+            "SecondWeightBound":["BinarySecondWeight","SecondWeightApplication"],
+            "ResidualReduction":["SecondWeightBound","QuadraticLower"]}
+          under_gen2={"ResidualReduction","BinarySecondWeight","SecondWeightBound","QuadraticLower","SecondWeightInterface","SecondWeightApplication","MaximalObstruction","TwoStar","SharedCoface","ExteriorCut","RidgeTransport","SmallCover","OrderedCover","LocalCover","CentralCover","CoverBound"}
           exports={
+            "ResidualReduction":["lower_to_R2","top_to_R2","main"],
             "BinarySecondWeight":["classification"],"SecondWeightBound":["registered_extension_of_second_weight_bound"],
             "QuadraticLower":["all_exterior_pairs_bad","extend_lower_of_no_bad_pair_star","extend_lower_of_binomial_bound","missing_ridge_bound_of_bad_pair_star","extend_lower_of_missing_ridge_count"],
             "SecondWeightApplication":["registered_extension_of_second_weight"],
