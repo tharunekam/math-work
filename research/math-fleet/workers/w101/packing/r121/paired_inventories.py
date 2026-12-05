@@ -61,7 +61,15 @@ def main():
     # This positive, ten-domino case is obtained by independent guillotine DP.
     st,_,_=solve(48,599227,1000000)
     assert st=='WITNESS',st
-    for s,t in [(14,98),(70,70)]:
+    total=2*sum(k*k for k in range(1,25))
+    from math import isqrt
+    pairs=[]
+    for s in range(2,isqrt(total//2)+1,2):
+        t=isqrt(total-s*s)
+        if t%2==0 and s*s+t*t==total:pairs.append((s,t))
+    assert pairs==[(14,98),(70,70)]
+    assert sum(1 for _ in allocations(24,70*70//2,True))==5419
+    for s,t in pairs:
         for idx,m in enumerate(allocations(24,s*s//2,s==t)):
             if idx%a.shards!=a.index:continue
             stats['bipartitions']+=1
