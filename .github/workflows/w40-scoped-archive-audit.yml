@@ -1,0 +1,123 @@
+name: W40 verify final checker archives and memory journals
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths: [.github/workflows/w40-scoped-archive-audit.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - candidate: staged-global
+            run: '47466344470'
+            job: '145503997481'
+            head: 2697583c7da9449684938a8250ddaa0be8777404
+            sha: 1837fb98288861769159542083ac3e81adcc858b4d6eadcf203fe4bb774dc68c
+            bytes: '503452'
+            expected_artifact: '15910224171'
+            expected_digest: b626750db2a05d58cd42644adf92c7a94cd7031a1006b6a6ab5ee5a6dcd98b0b
+          - candidate: retimed-global
+            run: '47467805479'
+            job: '145508844539'
+            head: 1509b4255599469b3b8990abb8dd53419880c760
+            sha: 6db3ea72e7c23ba2cc27c8c5fb75df26300a54f15cb49826a419147b9a11f4da
+            bytes: '402827'
+            expected_artifact: ''
+            expected_digest: ''
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2
+      CANDIDATE: ${{ matrix.candidate }}
+      SOURCE_RUN: ${{ matrix.run }}
+      SOURCE_JOB: ${{ matrix.job }}
+      SOURCE_HEAD: ${{ matrix.head }}
+      SOURCE_SHA: ${{ matrix.sha }}
+      SOURCE_BYTES: ${{ matrix.bytes }}
+      EXPECTED_ARTIFACT: ${{ matrix.expected_artifact }}
+      EXPECTED_DIGEST: ${{ matrix.expected_digest }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/verify_scoped_artifact.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/audit_scoped_result.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native-lake/complete/stage-provenance.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/${{ matrix.candidate }}/official-request.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/${{ matrix.candidate }}/*.lean.xz
+      - name: Bind the completed official job and verify its downloadable artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          env = os.environ
+          run = int(env['SOURCE_RUN'])
+          job = int(env['SOURCE_JOB'])
+          head = env['SOURCE_HEAD']
+          repo = env['GITHUB_REPOSITORY']
+          packet = Path(env['PACKET'])
+          candidate = packet / 'world-board' / env['CANDIDATE']
+          expected = json.loads((candidate/'official-request.json').read_bytes())
+          assert expected['submission_sha256'] == env['SOURCE_SHA'] and expected['submission_bytes'] == int(env['SOURCE_BYTES'])
+          def api(suffix):
+              return json.loads(subprocess.check_output(['gh','api','repos/'+repo+'/actions/'+suffix]))
+          def write(path, record):
+              path.write_text(json.dumps(record,indent=2)+'\n')
+          out = Path('authenticated')
+          out.mkdir()
+          for attempt in range(135):
+              try:
+                  job_meta = api('jobs/'+str(job))
+                  run_meta = api('runs/'+str(run))
+              except subprocess.CalledProcessError:
+                  time.sleep(30)
+                  continue
+              assert run_meta['id'] == run and run_meta['head_sha'] == head and run_meta['head_branch'] == 'research/math-fleet/w40'
+              assert job_meta['id'] == job and job_meta['run_id'] == run and job_meta['name'] == 'verify'
+              if job_meta['status'] == 'completed' and run_meta['status'] == 'completed':
+                  break
+              time.sleep(30)
+          else:
+              raise RuntimeError('Original official run has not completed')
+          artifact_name = 'w40-'+env['CANDIDATE']+'-official-'+head
+          for attempt in range(8):
+              listing = api('runs/'+str(run)+'/artifacts?per_page=100')
+              candidates = [a for a in listing['artifacts'] if a['name'] == artifact_name]
+              if candidates:
+                  break
+              time.sleep(10)
+          assert len(candidates) == 1
+          a = candidates[0]
+          assert a['workflow_run']['id'] == run and a['workflow_run']['head_sha'] == head
+          if env['EXPECTED_ARTIFACT']:
+              assert a['id'] == int(env['EXPECTED_ARTIFACT']) and a['digest'] == 'sha256:'+env['EXPECTED_DIGEST']
+          write(Path('source-artifact.json'),a)
+          with open('source.zip','wb') as target:
+              subprocess.run(['gh','api',f"repos/{repo}/actions/artifacts/{a['id']}/zip"],stdout=target,check=True)
+          subprocess.run(['python3',str(packet/'hosted/verify_scoped_artifact.py'),str(candidate),'source.zip','source-artifact.json',str(out),str(run),str(job),head],check=True)
+          subprocess.run(['python3',str(packet/'hosted/audit_scoped_result.py'),str(out),str(out/'timeline-and-source.json')],check=True)
+          actual = json.loads((out/'timeline-and-source.json').read_bytes())
+          assert actual['source_sha256'] == env['SOURCE_SHA'] and actual['source_bytes'] == int(env['SOURCE_BYTES'])
+          for name in ('github-artifact.json','timeline-and-source.json','kernel-oom-events.json','systemd-final.json','batch-result.json','verdict.json'):
+              payload = json.loads((out/name).read_bytes())
+              print('W40_AUTHENTICATED_JSON '+name+' '+json.dumps(payload,separators=(',',':')),flush=True)
+          PY
+      - name: Retain the fully authenticated archive and checked JSON
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-journal-${{ matrix.run }}-${{ github.sha }}
+          path: |
+            authenticated/
+            source-artifact.json
+          if-no-files-found: error
+          retention-days: 30
