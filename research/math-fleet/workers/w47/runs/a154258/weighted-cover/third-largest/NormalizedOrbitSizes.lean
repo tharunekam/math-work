@@ -21,11 +21,11 @@ theorem allowed_of_gcd (d e : Nat) (hd : 0 < d) (hde : d ≤ e)
   have hab : a ≤ b := Nat.div_le_div_right hde
   have hb : b ≤ 2 := hq
   have hc : g*(g*a*b) ≤ g*(2*(a+b)) := calc
-    g*(g*a*b) = (g*a)*(g*b) := by simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+    g*(g*a*b) = (g*a)*(g*b) := by simp only [Nat.mul_left_comm, Nat.mul_comm]
     _ ≤ 2*(g*a+g*b) := by simpa only [h₁,h₂] using hsum
     _ = g*(2*(a+b)) := by
       simp only [Nat.mul_add]
-      simp only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      simp only [Nat.mul_assoc, Nat.mul_comm]
   have h := allowed_of_reduced g a b hg ha hab hb (Nat.le_of_mul_le_mul_left hc hg)
   simpa only [h₁,h₂] using h
 
