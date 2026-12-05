@@ -1,0 +1,60 @@
+name: Check three ten-class sparse-half theorems over the real simplex
+on:
+  push:
+    branches: [research/math-fleet/w160]
+    paths:
+      - research/math-fleet/workers/w160/vega16/ten/lean/**
+      - .github/workflows/w160-ten-leaves.yml
+concurrency:
+  group: w160-ten-leaves
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w160/vega16
+      - name: Rebuild every submitted region source and replay its original integer packet
+        run: |
+          set -euo pipefail
+          core="$PWD/evidence/research/math-fleet/workers/w160/vega16/ten"
+          mkdir -p result
+          for id in 227 361 902; do
+            packet=priced-regions-1
+            if test "$id" = 227; then packet=subdivided-regions-1; fi
+            node "$core/lean/emit.cjs" "$core/$packet.json" "$id" "$RUNNER_TEMP/Root$id.lean" >>result/regeneration.jsonl
+            cmp "$RUNNER_TEMP/Root$id.lean" "$core/lean/Root$id.lean"
+          done
+          cd "$core"
+          python compact.py priced-regions-1.json subdivided-regions-1.json | tee "$GITHUB_WORKSPACE/result/compact.log"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/actions/w113-modular-lean/
+      - uses: ./runtime/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: common
+          run-id: 47496871673
+          github-token: ${{ github.token }}
+      - name: Restore the pinned Lean and Mathlib imports
+        run: tar --zstd -xf common/kernel-shared.tar.zst
+      - name: Check exact Lean sources and audit all theorem dependencies
+        run: python evidence/research/math-fleet/workers/w160/vega16/ten/lean/kernel.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w160-ten-continuum-kernel
+          path: result
+          if-no-files-found: error
