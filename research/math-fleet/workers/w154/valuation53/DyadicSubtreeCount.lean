@@ -35,7 +35,7 @@ theorem gap_bound (coins : List Nat) (budget : Nat)
     calc
       budget ≤ 2 * (budget - coin) := half
       _ ≤ 2 * (2^rest.length * (budget - (coin + rest.sum))) := Nat.mul_le_mul_left 2 next
-      _ = _ := by simp [Nat.pow_succ, Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+      _ = _ := by simp [Nat.pow_succ, Nat.mul_left_comm, Nat.mul_comm]
 
 /-- If the gap is less than one part in 2^r of the initial budget, more
 than r coins were spent. -/

@@ -7,7 +7,7 @@ namespace ThreePowerSupplierArithmetic
 private theorem odd_quotient (a : Int) (z : Nat) :
     ∃ t : Int, a^(2*z+1)+1=(a+1)*t := by
   induction z with
-  | zero => exact ⟨1, by simp⟩
+  | zero => exact ⟨1, by simp [Int.pow_one]⟩
   | succ z ih =>
     obtain ⟨t, ht⟩ := ih
     refine ⟨a*a*t+1-a, ?_⟩
