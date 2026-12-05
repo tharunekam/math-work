@@ -1,7 +1,7 @@
 """Build ordinary Lean proofs for a source-bound set of canonical guards against the inherited CNF."""
 from pathlib import Path
 import gzip,hashlib,io,json,os,re,shutil,subprocess,sys,tarfile,tempfile,zipfile
-root=Path(sys.argv[1]).resolve();id=int(sys.argv[2]);assert id in [1201,1202,1203,1204,1211,1218,1705]
+root=Path(sys.argv[1]).resolve();id=int(sys.argv[2]);assert 0 <= id < 2191
 source=root/'full-kernel-partition/strongest/hitting/direct-1200-1800'
 hist=root/'full-kernel-partition/strongest/historical-six'
 shared=source.parent/'regional-first-four'
