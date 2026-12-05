@@ -1,0 +1,25 @@
+name: Retain the W103 finite ring run 47549233995
+on:
+  push:
+    branches: [research/math-fleet/w103]
+    paths: ['.github/workflows/w103-ring-receipt-47549233995.yml']
+concurrency:
+  group: w103-retain-ring-47549233995
+  cancel-in-progress: false
+permissions:
+  actions: read
+  contents: write
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Check out the immutable audit inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/ring-retention-47549233995
+      - name: Verify and retain the original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/ring-retention-47549233995/audit.py --archive
