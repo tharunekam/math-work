@@ -1,0 +1,57 @@
+{
+  "source_commit": "490d81dfc89b13e2aa2528a586235e51a11550c8",
+  "accepted": false,
+  "commands": 14,
+  "sources": 14,
+  "declared": 10,
+  "audited": 5,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "StoppingComponents": "passed",
+    "StoppingIncidence": "passed",
+    "GraphCore": "compile-failed",
+    "GraphCoreLayers": "dependency-failed",
+    "RelativeChains": "passed",
+    "CompletionBasis": "passed",
+    "SelectFacets": "passed",
+    "ComponentBasis": "passed"
+  },
+  "failed_commands": [
+    {
+      "command": "GraphCore",
+      "exit_code": 1,
+      "stdout": "GraphCore.lean:172:41: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression\n  ia\nof type `i = a \u2192 False`\nGraphCore.lean:172:9: error: unsolved goals\nm p : \u2115\nX C : Family m\nF : Face m\nhp : 2 \u2264 p\nac : Acyclic X\nlower : \u2200 (s : Face m), Finset.card s = p - 1 \u2192 s \u2208 X\nsub : C \u2286 missing X p\nstop : Stopping C\ndf : Finset.card F + 2 = p\ncommon : \u2200 s \u2208 C, F \u2286 s\ndegrees : \u2200 s \u2208 C, Finset.card s = p\nedgeSize : \u2200 (u v : Fin m), u \u2209 F \u2192 v \u2209 F \u2192 u \u2260 v \u2192 Finset.card (insert u (insert v F)) = p\ne : Face m\nhe : e \u2208 C\na b : Fin m\nab : a \u2260 b\naf : a \u2209 F\nbf : b \u2209 F\nshape : e = insert a (insert b F)\nmarked : insert a (insert b F) \u2208 C\nP : Finset (Fin m) := {i | insert a (insert i F) \u2209 C}\nap : a \u2208 P\nbp : b \u2209 P\ndetects : \u2211 v \u2208 e, cutCochain F P (Finset.erase e v) \u2260 0\ni j : Fin m\nifree : i \u2209 F\njfree : j \u2209 F\nip : i \u2208 P\njp : j \u2209 P\nij : i \u2260 j\naj : insert a (insert j F) \u2208 C\nia : \u00aci = a\nfree : i \u2209 insert a (insert j F)\nq : Face m\nhq : q \u2208 C\niq : i \u2208 q\nqs : q \u2286 insert i (insert a (insert j F))\nfq : F \u2286 q\njq : j \u2209 q\nincludeQ : q \u2286 insert a (insert i F)\n\u22a2 Finset.card (insert a (insert i F)) \u2264 Finset.card q\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.StoppingIncidence.odd_in_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.cost_of_stopping_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.stopping_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.extend_of_local_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ComponentBasis.extension_iff_johnson_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
