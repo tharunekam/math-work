@@ -69,7 +69,7 @@ theorem hcWalk_stops_of_room (s : Finset Cell) (fuel : ℕ) (t : HCGrid) (c : Ce
     omega
   | succ n ih =>
     cases ch : hcForwardChoice (t c) (hcRead s t (hcRight c)) (hcRead s t (hcDown c)) with
-    | stop => simpa only [hcForwardWalk, ch, hcSettled] using ch
+    | stop => simp only [hcForwardWalk, ch, hcSettled]
     | right =>
       simp only [hcForwardWalk, ch]
       apply ih _ _ (hcRightSupported s t c ch)
