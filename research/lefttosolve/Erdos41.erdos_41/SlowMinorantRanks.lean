@@ -21,7 +21,7 @@ theorem lower_linear_minorant {t : Nat → Nat} {L : Nat} (linear : LowerLinear 
     calc
       K*t j=K*(envelope t L j+(t j-envelope t L j)) := congrArg (fun v => K*v) split
       _=_ := Nat.mul_add _ _ _
-  have a := lagbound j
+  have a : (2*K)*(t j-envelope t L j)≤j+A := lagbound j
   have b := base j
   rw [decomp] at b
   rw [Nat.mul_assoc] at a ⊢
@@ -126,6 +126,7 @@ theorem select {t : Nat → Nat} {L : Nat} (mon : ∀j,t j≤t (j+1)) (linear : 
     have e : t (s n)-(L+1)*n≤(t (s n)-p (s n))+(p 0+L) := by omega
     have scaled := Nat.mul_le_mul_left q e
     rw [Nat.mul_add] at scaled
+    change q*(t (s n)-(L+1)*n)≤n+(A+q*(p 0+L))
     omega
 
 end Erdos41.SlowMinorantRanks
