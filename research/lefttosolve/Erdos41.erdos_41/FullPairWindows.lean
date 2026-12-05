@@ -98,6 +98,90 @@ theorem difference_window (P : Nat → Prop) (hP : ListTripleBridge.Unique P)
       omega
   exact Nat.le_trans (size _) (by simpa only [List.length_range] using nd.length_le_of_subset cover)
 
+private def rankOf (x u v : Nat) : Nat := if x≤u then 0 else if x≤v then 1 else 2
+
+private theorem rank_spec (x u v : Nat) (_h : u≤v) :
+    (rankOf x u v=0 ∧ x≤u) ∨ (rankOf x u v=1 ∧ u<x ∧ x≤v) ∨
+    (rankOf x u v=2 ∧ v<x) := by
+  rcases Classical.em (x≤u) with hu | hu
+  · exact Or.inl ⟨by simp [rankOf, hu], hu⟩
+  · rcases Classical.em (x≤v) with hv | hv
+    · exact Or.inr (Or.inl ⟨by simp [rankOf, hu, hv], by omega, hv⟩)
+    · exact Or.inr (Or.inr ⟨by simp [rankOf, hu, hv], by omega⟩)
+
+/-- Each distinct pair sum has at most three choices of distinguished old
+summand. Its two component values may coincide with each other or that summand. -/
+theorem sum_window (P : Nat → Prop) (hP : ListTripleBridge.Unique P)
+    (old : List Nat) (pairs : List (Nat × Nat)) (L W H : Nat) (D : Int)
+    (od : old.Nodup) (pd : pairs.Nodup)
+    (os : ∀ x ∈ old, P x ∧ L≤x ∧ x≤L+W)
+    (ps : ∀ r ∈ pairs, P r.1 ∧ P r.2 ∧ r.1≤r.2 ∧
+      D≤(r.1:Int)+r.2 ∧ (r.1:Int)+r.2≤D+H) :
+    old.length*pairs.length ≤ 3*(W+H+1) := by
+  let code (x : Nat) (r : Nat × Nat) :=
+    3*((x:Int)+r.1+r.2-L-D).toNat+rankOf x r.1 r.2
+  let codes (x : Nat) := pairs.map (code x)
+  have key {x y : Nat} {r s : Nat × Nat} (hx : x∈old) (hy : y∈old)
+      (hr : r∈pairs) (hs : s∈pairs) (he : code x r=code y s) : x=y ∧ r=s := by
+    obtain ⟨u,v⟩ := r
+    obtain ⟨p,q⟩ := s
+    obtain ⟨px,xl,xh⟩ := os _ hx
+    obtain ⟨py,yl,yh⟩ := os _ hy
+    obtain ⟨pu,pv,huv,lo,hi⟩ := ps _ hr
+    obtain ⟨pp,pq,hpq,lo',hi'⟩ := ps _ hs
+    change u≤v at huv
+    change p≤q at hpq
+    change D≤(u:Int)+v at lo
+    change D≤(p:Int)+q at lo'
+    have rankX := rank_spec x u v huv
+    have rankY := rank_spec y p q hpq
+    change 3*((x:Int)+u+v-L-D).toNat+rankOf x u v=
+           3*((y:Int)+p+q-L-D).toNat+rankOf y p q at he
+    have align : x+(u+v)=y+(p+q) ∧ rankOf x u v=rankOf y p q := by omega
+    have same := hP [x,u,v] [y,p,q] (support _ px pu pv) (support _ py pp pq) rfl rfl
+      (by simpa only [List.sum_cons,List.sum_nil,Nat.add_zero] using align.1)
+    have xm := same.mem_iff.mp (show x∈[x,u,v] by simp)
+    have ym := same.mem_iff.mpr (show y∈[y,p,q] by simp)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at xm ym
+    have xy : x=y := by omega
+    subst y
+    have tail := same.cons_inv
+    have um := tail.mem_iff.mp (show u∈[u,v] by simp)
+    have pm := tail.mem_iff.mpr (show p∈[p,q] by simp)
+    simp only [List.mem_cons,List.not_mem_nil,or_false] at um pm
+    exact ⟨rfl,Prod.ext (by omega) (by omega)⟩
+  have nd : (old.flatMap codes).Nodup := by
+    apply List.pairwise_flatMap.mpr
+    constructor
+    · intro x hx
+      apply List.pairwise_map.mpr
+      apply List.Pairwise.imp_of_mem _ pd
+      intro r s hr hs ne he
+      exact ne (key hx hx hr hs he).2
+    · apply List.Pairwise.imp_of_mem _ od
+      intro x y hx hy ne a ha b hb he
+      obtain ⟨r,hr,rfl⟩ := List.mem_map.mp ha
+      obtain ⟨s,hs,rfl⟩ := List.mem_map.mp hb
+      exact ne (key hx hy hr hs he).1
+  have cover : old.flatMap codes ⊆ List.range (3*(W+H+1)) := by
+    intro n hn
+    obtain ⟨x,hx,hm⟩ := List.mem_flatMap.mp hn
+    obtain ⟨r,hr,rfl⟩ := List.mem_map.mp hm
+    have xs := os _ hx
+    have rs := ps _ hr
+    have bound := rank_spec x r.1 r.2 rs.2.2.1
+    apply List.mem_range.mpr
+    change 3*((x:Int)+r.1+r.2-L-D).toNat+rankOf x r.1 r.2<3*(W+H+1)
+    omega
+  have size (xs : List Nat) : (xs.flatMap codes).length=xs.length*pairs.length := by
+    induction xs with
+    | nil => simp
+    | cons x rest ih =>
+      simp only [List.flatMap_cons,List.length_append,codes,List.length_map,
+        List.length_cons,Nat.succ_mul] at ih ⊢
+      omega
+  simpa only [size,List.length_range] using nd.length_le_of_subset cover
+
 /-- The sharp Hilbert-space coefficient is the top eigenvalue of [[1,1],[1,3]].
 This square identity checks the discriminant inequality without radicals. -/
 theorem mixed_norm_discriminant (a b : Int) :
@@ -107,4 +191,5 @@ theorem mixed_norm_discriminant (a b : Int) :
 end Erdos41.FullPairWindows
 #print axioms Erdos41.FullPairWindows.signed_fiber
 #print axioms Erdos41.FullPairWindows.difference_window
+#print axioms Erdos41.FullPairWindows.sum_window
 #print axioms Erdos41.FullPairWindows.mixed_norm_discriminant
