@@ -64,8 +64,7 @@ theorem diagonal_lift (k : Nat) :
     let u := seq k
     mul (cpow (k+1)) D = ⟨3*n+u,-n,n,-u⟩ := by
   rw [entries]
-  simp only [mul,D,Int.mul_zero,Int.mul_one,Int.zero_add,Int.add_zero,Int.mul_neg,
-    Int.neg_mul,Int.one_mul]
+  simp only [mul,D,Int.mul_zero,Int.mul_one,Int.zero_add,Int.add_zero,Int.mul_neg]
 
 theorem seq_growth (k : Nat) : 0 ≤ seq k ∧ 3*seq k ≤ seq (k+1) ∧ 1 ≤ seq (k+1) := by
   induction k with
