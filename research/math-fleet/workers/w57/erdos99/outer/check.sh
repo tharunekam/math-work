@@ -1,0 +1,67 @@
+#!/usr/bin/env bash
+set -euo pipefail
+out="$GITHUB_WORKSPACE/results"
+source_dir="$GITHUB_WORKSPACE/evidence/$SOURCE"
+prior="$GITHUB_WORKSPACE/prior"
+work="$RUNNER_TEMP/w57-exterior"
+mkdir -p "$out" "$work"
+exec > >(tee "$out/exterior-check.log") 2>&1
+set -x
+test "$(git -C "$prior" rev-parse HEAD)" = "$PRIOR"
+test "$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)" = "$GITHUB_SHA"
+python3 "$source_dir/outer/compile_order.py" "$source_dir" "$prior" > "$out/compile-order.tsv"
+lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > "$out/lake-lean-path.txt"
+export LEAN_PATH="$work:$(cat "$out/lake-lean-path.txt")"
+cd "$work"
+while IFS=$'\t' read -r module source; do
+  target="${module//.//}"
+  mkdir -p "$(dirname "$target")"
+  cp "$source" "$target.lean"
+  if [[ "$module" == W57* ]]; then
+    cp "$source" "$out/"
+  fi
+  if ! lean --root=. -o "$target.olean" "$target.lean"; then
+    if [[ "$module" == W57* ]]; then
+      python3 - "$out" <<'DIAG'
+from pathlib import Path
+import sys
+out = Path(sys.argv[1])
+workers = [(name, Path(path)) for name, path in (line.split("\t") for line in (out / "compile-order.tsv").read_text().splitlines()) if name.startswith("W57")]
+sources = {name: path.read_text().splitlines() for name, path in workers}
+imports = sorted({line for lines in sources.values() for line in lines if line.startswith("import ") and line[7:] not in sources})
+joined = list(imports)
+labels = []
+for name, lines in sources.items():
+    labels.append(f"{name} line 1 is diagnostic line {len(joined) + 1}")
+    joined.extend("" if line.startswith("import ") else line for line in lines)
+(out / "diagnostic-offsets.txt").write_text("\n".join(labels) + "\n")
+Path("ExteriorDiagnostics.lean").write_text("\n".join(joined) + "\n")
+DIAG
+      lean --root=. ExteriorDiagnostics.lean > "$out/exterior-diagnostics.log" 2>&1 || true
+    fi
+    exit 1
+  fi
+  leanchecker "$module"
+  sha256sum "$target.lean" >> "$out/sources.sha256"
+  if [[ "$module" == W57* ]]; then
+    sed "s/HELPER_MODULE/$module/g" "$source_dir/row/AxiomAudit.template" > "${module}Audit.lean"
+    cp "${module}Audit.lean" "$out/"
+    lean --root=. "${module}Audit.lean"
+  fi
+done < "$out/compile-order.tsv"
+python3 - "$out" <<'PYTHON'
+import json, os, sys
+from pathlib import Path
+out = Path(sys.argv[1])
+receipt = {
+    "scope": "Erdős 99 exterior projection and face-incidence helper declarations",
+    "status": "passed", "exit_code": 0, "evidence_commit": os.environ["GITHUB_SHA"],
+    "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+    "formal_commit": os.environ["FORMAL"], "mathlib_commit": os.environ["MATHLIB"],
+    "prior_commit": os.environ["PRIOR"], "lean_version": (out / "lean-version.txt").read_text().strip(),
+    "source_sha256": {name: h for h, name in (line.split() for line in (out / "sources.sha256").read_text().splitlines())},
+    "axiom_allowlist": ["propext", "Classical.choice", "Quot.sound"]
+}
+(out / "exterior-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+print(json.dumps(receipt))
+PYTHON
