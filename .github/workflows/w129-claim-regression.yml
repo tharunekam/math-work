@@ -1,0 +1,37 @@
+name: Check the W129 fleet-claim repair
+on:
+  push:
+    branches: [research/math-fleet/w129]
+    paths:
+      - '.github/workflows/w129-claim-regression.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    env:
+      CANDIDATE: e1a360f14a16a3bcdc18617a20a6599acc354139
+      BASE: 485c781e2176aaea2a8fd16be507939b5a0d99a3
+    steps:
+      - name: Read the clean repair and complete test fixtures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            tests
+            verification/oma-recovery-20261203
+            verification/oma-publication
+      - name: Verify the exact changed files and run all repository tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git show -s --format=%P HEAD)" = "$BASE"
+          printf '%s\n' tests/test_agent_claims.py tools/agent_claims.py > "$RUNNER_TEMP/expected"
+          git diff --name-only "$BASE" HEAD | diff - "$RUNNER_TEMP/expected"
+          test "$(git hash-object tools/agent_claims.py)" = 542477b7681c3b2c082689038e4fd6d59bc5a66b
+          test "$(git hash-object tests/test_agent_claims.py)" = 7560b5e077c52c1d5143c287f310aca8335be38a
+          python3 -m unittest discover -s tests -v
