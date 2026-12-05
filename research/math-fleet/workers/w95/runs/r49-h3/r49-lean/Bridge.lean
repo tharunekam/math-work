@@ -427,3 +427,130 @@ theorem window (C : OMA.W95.SimplePart 167772161) :
   · simpa only [pow_succ, Nat.add_comm 1 (167772161 ^ C.e), mul_comm (2 ^ C.a) 2] using C.balance
 
 end OMA.W95.SimplePart
+namespace OMA.W95.SimplePart
+
+/-- Unconsumed ordinary prime divisors available after the prefix. -/
+def roots (P : Finset ℕ) : Finset ℕ := P.filter fun q => ∀ s ∈ P, ¬ q ∣ s+1
+
+/-- Odd prime factors of a successor, after removing the exceptional prime. -/
+def children (z p : ℕ) : Finset ℕ := ((p+1).primeFactors.erase 2).erase z
+
+theorem child_spec {z p q : ℕ} (C : OMA.W95.SimplePart z) (hp : p ∈ C.primes)
+    (hq : q ∈ children z p) :
+    q ∈ C.primes ∧ q < p ∧ q ∣ p+1 ∧ (p+1).factorization q = 1 ∧
+      ∀ s ∈ C.primes, s < p → ¬q ∣ s+1 := by
+  obtain ⟨hqz, hq0⟩ := Finset.mem_erase.mp hq
+  obtain ⟨hq2,hq'⟩ := Finset.mem_erase.mp hq0
+  have prime := Nat.prime_of_mem_primeFactors hq'
+  have dvd := Nat.dvd_of_mem_primeFactors hq'
+  have hs := C.close_next prime hq2 hqz hp dvd
+  have hpp := C.elementary p hp
+  have h1 := OMA.W95.two_mul_le prime hq2 hpp.1 hpp.2 dvd
+  have h2 := prime.two_le
+  refine ⟨hs, by omega, dvd, ?_, ?_⟩
+  · have hpos := prime.factorization_pos_of_dvd (by omega : p+1 ≠ 0) dvd
+    have hn : ¬ 2 ≤ (p+1).factorization q := by
+      intro h
+      have sq := (prime.pow_dvd_iff_le_factorization (by omega : p+1 ≠ 0)).mpr h
+      have rules := OMA.W95.facts C.elementary C.prime_in_kernel C.balance
+      exact rules.2.2.2.2.2.1 q prime hq2 (by simpa using hqz) p hp (by simpa [pow_two] using sq)
+    omega
+  · intro s hs' hsp hd
+    exact (ne_of_lt hsp) (C.unique_parent prime hq2 hqz hs' hp hd dvd)
+
+theorem children_eq_roots {z p : ℕ} (C : OMA.W95.SimplePart z) (hp : p ∈ C.primes)
+    (P : Finset ℕ) (hP : ∀ q, q ∈ P ↔ q ∈ C.primes ∧ q < p) :
+    children z p = (roots P).filter (fun q => q ∣ p+1) := by
+  ext q
+  constructor
+  · intro hq
+    obtain ⟨hs, hlt, hd, _, unused⟩ := C.child_spec hp hq
+    refine Finset.mem_filter.mpr ⟨Finset.mem_filter.mpr ⟨(hP q).mpr ⟨hs,hlt⟩, ?_⟩, hd⟩
+    intro s hs'
+    obtain ⟨hs1, hs2⟩ := (hP s).mp hs'
+    exact unused s hs1 hs2
+  · intro hq
+    obtain ⟨hr, hd⟩ := Finset.mem_filter.mp hq
+    have hs := ((hP q).mp (Finset.mem_filter.mp hr).1).1
+    obtain ⟨prime, hne⟩ := C.elementary q hs
+    have hqz : q ≠ z := fun h => C.disjoint (h ▸ hs)
+    exact Finset.mem_erase.mpr ⟨hqz, Finset.mem_erase.mpr ⟨hne, Nat.mem_primeFactors.mpr
+      ⟨prime, hd, by omega⟩⟩⟩
+
+theorem factor_children {z p : ℕ} (C : OMA.W95.SimplePart z) (hz2 : z ≠ 2) (hp : p ∈ C.primes) :
+    1 ≤ (p+1).factorization 2 ∧
+    p+1 = 2 ^ (p+1).factorization 2 * z ^ (p+1).factorization z * ∏ q ∈ children z p, q := by
+  let n := p+1
+  have hn : n ≠ 0 := by dsimp [n]; omega
+  have hpp := C.elementary p hp
+  have heven : 2 ∣ n := by
+    rcases hpp.1.eq_two_or_odd with heq | hodd
+    · exact (hpp.2 heq).elim
+    · dsimp [n]; omega
+  have h2mem := Nat.mem_primeFactors.mpr ⟨Nat.prime_two, heven, hn⟩
+  refine ⟨(Nat.prime_two.dvd_iff_one_le_factorization hn).mp heven, ?_⟩
+  let f : ℕ → ℕ := fun q => q ^ n.factorization q
+  have root : n = 2 ^ n.factorization 2 * ∏ q ∈ n.primeFactors.erase 2, f q := by
+    calc
+      n = ∏ q ∈ n.primeFactors, f q := (OMA.W95.prod_primeFactors_pow_self hn).symm
+      _ = _ := (Finset.mul_prod_erase n.primeFactors f h2mem).symm
+  have next : (∏ q ∈ n.primeFactors.erase 2, f q) = f z * ∏ q ∈ children z p, f q := by
+    by_cases hz : z ∈ n.primeFactors.erase 2
+    · exact (Finset.mul_prod_erase (n.primeFactors.erase 2) f hz).symm
+    · have hzn : ¬ z ∣ n := fun h => hz <| Finset.mem_erase.mpr
+        ⟨hz2,Nat.mem_primeFactors.mpr ⟨C.exceptional_prime, h, hn⟩⟩
+      have hfz : f z = 1 := by simp [f,Nat.factorization_eq_zero_of_not_dvd hzn]
+      change _ = f z * ∏ q ∈ (n.primeFactors.erase 2).erase z, f q
+      simp [hfz, Finset.erase_eq_of_notMem hz]
+  have hprod : (∏ q ∈ children z p, f q) = ∏ q ∈ children z p, q := by
+    apply Finset.prod_congr rfl
+    intro q hq
+    have hq1 := (C.child_spec hp hq).2.2.2.1
+    dsimp [f, n]
+    rw [hq1,pow_one]
+  change n = 2 ^ n.factorization 2 * f z * ∏ q ∈ children z p, q
+  calc
+    n = _ := root
+    _ = _ := by rw [next, hprod, mul_assoc]
+
+end OMA.W95.SimplePart
+namespace OMA.W95.SimplePart
+
+theorem roots_insert {z p : ℕ} (C : OMA.W95.SimplePart z) (hp : p ∈ C.primes)
+    (P : Finset ℕ) (hP : ∀ q, q ∈ P ↔ q ∈ C.primes ∧ q < p) :
+    roots (insert p P) = insert p (roots P \ children z p) := by
+  have hp_prime := C.elementary p hp
+  have hpnew : p ∈ roots (insert p P) := by
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_insert_self p P, ?_⟩
+    intro s hs hd
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · have := OMA.W95.two_mul_le hp_prime.1 hp_prime.2 hp_prime.1 hp_prime.2 hd
+      have := hp_prime.1.two_le
+      omega
+    · obtain ⟨hs', hsp⟩ := (hP s).mp hs
+      have hps := C.elementary s hs'
+      have := OMA.W95.two_mul_le hp_prime.1 hp_prime.2 hps.1 hps.2 hd
+      omega
+  ext q
+  by_cases hqp : q = p
+  · subst q
+    exact iff_of_true hpnew (Finset.mem_insert_self _ _)
+  rw [Finset.mem_insert, or_iff_right hqp, Finset.mem_sdiff]
+  rw [C.children_eq_roots hp P hP]
+  constructor
+  · intro h
+    obtain ⟨hmember, hfree⟩ := Finset.mem_filter.mp h
+    have hqP : q ∈ P := (Finset.mem_insert.mp hmember).resolve_left hqp
+    refine ⟨Finset.mem_filter.mpr ⟨hqP, fun s hs => hfree s (Finset.mem_insert_of_mem hs)⟩, ?_⟩
+    exact fun hbad => hfree p (Finset.mem_insert_self _ _) (Finset.mem_filter.mp hbad).2
+  · rintro ⟨hr, hnc⟩
+    obtain ⟨hqP, hfree⟩ := Finset.mem_filter.mp hr
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_insert_of_mem hqP, ?_⟩
+    intro s hs
+    rcases Finset.mem_insert.mp hs with rfl | hs
+    · exact fun hd => hnc (Finset.mem_filter.mpr ⟨hr,hd⟩)
+    · exact hfree _ hs
+
+end OMA.W95.SimplePart
