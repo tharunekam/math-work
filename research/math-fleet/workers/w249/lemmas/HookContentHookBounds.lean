@@ -50,7 +50,7 @@ theorem hcZero_admissible (shape : YoungDiagram) :
   constructor <;> omega
 
 theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
-    (i j u v : ℕ) (hij : i ≤ u) (hjv : j ≤ v) (huv : (u,v) ∈ shape)
+    (i j u v : ℕ) (_hij : i ≤ u) (hjv : j ≤ v) (huv : (u,v) ∈ shape)
     (hbound : HCHookAdmissible shape h) :
     HCHookAdmissible shape (fun c => if c.2 = j then
       hcRecord i u ((v : ℤ) - j) (fun r => h (r,j)) c.1 else h c) := by
