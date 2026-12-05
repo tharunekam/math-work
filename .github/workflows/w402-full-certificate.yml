@@ -1,0 +1,46 @@
+name: Generate the full W402 marked graph certificate
+on:
+  push:
+    branches: [research/math-fleet/w402]
+    paths:
+      - '.github/workflows/w402-full-certificate.yml'
+      - 'research/math-fleet/workers/w402/search/build_primary.py'
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w402/search
+      - name: Exhaust the positive-edge states with checkable subgraph injections
+        run: |
+          set -euo pipefail
+          source=research/math-fleet/workers/w402/search
+          c++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -shared -fPIC "$source/marked_embedding.cpp" -o "$source/marked_embedding.so"
+          python -u "$source/build_primary.py" --bound 21 --minutes 300 --out result
+      - name: Record construction and input identity
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p result
+          printf '%s\n' "$GITHUB_SHA" > result/worker-commit.txt
+          if [[ -f result/BoundTwentyOne.lean ]]; then
+            sha256sum result/BoundTwentyOne.lean > result/lean.sha256
+            gzip -n result/BoundTwentyOne.lean
+            gzip -n result/certificate.json
+          fi
+          if [[ -f result/rows.ndjson.gz ]]; then
+            gzip -t result/rows.ndjson.gz
+            rm -f result/rows.ndjson
+          fi
+      - name: Preserve the completed rows and construction status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-primary-certificate-${{ github.sha }}
+          path: result/
+          retention-days: 30

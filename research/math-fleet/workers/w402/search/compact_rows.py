@@ -30,6 +30,7 @@ class Compiler:
             words=ctypes.POINTER(ctypes.c_uint32)
             self.lib.find_row.argtypes=[ctypes.c_int,words,ctypes.POINTER(ctypes.c_int),ctypes.c_int]
             self.lib.register_row.argtypes=[ctypes.c_int,ctypes.c_int,words]
+            self.lib.blocking_path.argtypes=[words,ctypes.c_int,ctypes.c_int,ctypes.POINTER(ctypes.c_int)]
         self.rows = []
         self.needed = []
         self.memo = {}
@@ -67,6 +68,15 @@ class Compiler:
         if short is not None:
             self.stats["reuse"] += 1
             return short
+        if self.lib:
+            adjacency=(ctypes.c_uint32*n)(*graph)
+            path_buffer=(ctypes.c_int*16)()
+            def path_between(i,j):
+                length=self.lib.blocking_path(adjacency,i,j,path_buffer)
+                return tuple(path_buffer[:length]) if length else None
+        else:
+            def path_between(i,j):
+                return blocking_path(graph,i,j)
         proposals = []
         for i, mask in enumerate(graph):
             minimum = 2 if i < 2 else 3
@@ -79,10 +89,10 @@ class Compiler:
             for j in range(n):
                 if j != i and j not in blocked:
                     if self.fast:
-                        witness=blocking_path(graph,i,j)
+                        witness=path_between(i,j)
                     else:
                         ref = self.contained(n, current | {edge(i, j)})
-                        witness = ref if ref is not None else blocking_path(graph, i, j)
+                        witness = ref if ref is not None else path_between(i,j)
                     witnesses[j] = witness
                     if witness is None:
                         candidates.append(j)
