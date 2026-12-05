@@ -17,7 +17,7 @@ theorem hcColumnFloor_atWest {p a : Cell} {xs : List Cell} {i j : ℕ}
       subst b
       have cut := (hcColumnFloor_cuts tail).2.1 (j+1) (by omega)
       simpa only [hcColumnFloor,lt_self_iff_false,false_and,if_false,Nat.add_zero] using cut
-  | later xs c edge ih =>
+  | @later xs c edge ih =>
     cases tr with
     | done => cases edge
     | @step _ b _ _ tail =>
@@ -53,9 +53,7 @@ theorem hcForward_strictly_above_old_west (shape : YoungDiagram) (t : HCGrid) (p
   have nonterminal : ¬ a.2 ≤ j := by omega
   have floorJ := hcColumnFloor_atWest tr edge
   have baseRow := (hcColumnFloor_cuts tr).1 p.2 (by rfl)
-  have pivotCol := tr.pivot_le.2
   have hcol : p.2 ≤ j := by
-    have xy := tr.pivot_le
     -- Every west edge ends weakly to the right of the path's pivot.
     have go {q : Cell} {ps : List Cell} (ht : HCBackTrace p q ps)
         (w : HCWestIn i j ps) : p.2 ≤ j := by
@@ -65,8 +63,9 @@ theorem hcForward_strictly_above_old_west (shape : YoungDiagram) (t : HCGrid) (p
         | @step _ b _ _ tail =>
           obtain ⟨rs,hr⟩ := tail.head
           have e : b = (i,j) := (List.cons.inj hr).1.symm
-          exact e ▸ tail.pivot_le.2
-      | later _ _ w ih =>
+          subst b
+          exact tail.pivot_le.2
+      | later _ w ih =>
         cases ht with
         | done => cases w
         | step _ tail => exact ih tail
