@@ -1,0 +1,69 @@
+name: Erdős 552 graph and factor lemmas
+on:
+  push:
+    branches: [research/math-fleet/w103]
+    paths:
+      - '.github/workflows/w103-graph-lemmas.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/Graph*.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/FactorCut.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/ExpansionThreshold.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+    steps:
+      - name: Check out the graph lemmas
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out the required Formal Conjectures revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore Lean and mathlib
+        run: |
+          set -euo pipefail
+          mkdir -p result build
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          for attempt in 1 2 3; do lake exe cache get && break; test "$attempt" -lt 3; sleep 15; done
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lean --version | tee ../result/lean-version.txt
+      - name: Compile the actual graph statements and record axioms
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$GITHUB_WORKSPACE/build:$(lake env printenv LEAN_PATH)"
+          folder="$GITHUB_WORKSPACE/evidence/$PACKET"
+          for m in CutIncidence ExpansionThreshold DegreeThreshold FactorArithmetic FactorCut GraphCut GraphExpansion GraphToughness; do
+            cp "$folder/$m.lean" "$m.lean"
+            sha256sum "$m.lean" >> ../result/source.sha256
+            lean -o "../build/$m.olean" "$m.lean" 2>&1 | tee "../result/$m.log"
+            if grep -Eq 'sorryAx|warning: declaration uses .sorry.|: error:' "../result/$m.log"; then exit 1; fi
+          done
+      - name: Archive the source digests and compiler diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w103-graph-lemmas-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
