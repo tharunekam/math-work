@@ -1,0 +1,91 @@
+name: Archive six W840 stock checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-archive-receipts.yml']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 3
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w840/clean/
+            /research/math-fleet/workers/w840/checks/stock/
+      - name: Authenticate each source, checker digest, upstream pin, and proof verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import hashlib,json,os,re,subprocess,sys,time
+          root=Path('research/math-fleet/workers/w840')
+          source_snapshot='7317a3839708f2ca83810d6e14485019f148e49f'
+          clean=root/'clean'/'checkout.json'
+          packet=json.loads(clean.read_bytes())
+          assert packet['source_commit']=='1bdbc9240743b239e5461b39bd4ff536f5f94a04'
+          assert packet['submission_commit']=='b6512fbf92343521d726da268528e0428482a1cf'
+          assert len(packet['sources'])==3
+          scratch=Path(os.environ['RUNNER_TEMP'])/'receipt-validation'
+          scratch.mkdir()
+          program=scratch/'validate.py'
+          program.write_text("\"\"\"Verify a downloaded official W840 artifact against the exact three-file submission.\"\"\"\nimport os\nfrom hashlib import sha1, sha256\nimport json\nfrom pathlib import Path\nimport re\nimport sys\nfrom zipfile import ZipFile\n\narchive_path, packet_path, expected_digest, report_path = map(str, sys.argv[1:])\nraw = Path(archive_path).read_bytes()\ndigest = sha256(raw).hexdigest()\nassert digest == expected_digest.removeprefix(\"sha256:\")\npacket = json.loads(Path(packet_path).read_bytes())\nwith ZipFile(archive_path) as archive:\n    entries = {item.filename: archive.read(item) for item in archive.infolist() if not item.is_dir()}\nassert len(entries) > 10\nfor row in entries[\"SHA256SUMS\"].decode().splitlines():\n    fingerprint, name = row.split(maxsplit=1)\n    assert sha256(entries[name.removeprefix(\"./\")]).hexdigest() == fingerprint, name\nverdict = json.loads(entries[\"verdict.json\"])\npath = verdict[\"file\"]\nspec = packet[\"sources\"][path]\nsource = entries[\"submission.lean\"]\nactual_blob = sha1(f\"blob {len(source)}\\0\".encode() + source).hexdigest()\nassert actual_blob == spec[\"git_blob\"] == entries[\"source.blob\"].decode().strip()\nassert sha256(source).hexdigest() == spec[\"sha256\"]\nassert len(source) == spec[\"bytes\"]\nassert verdict[\"ok\"] is True and verdict[\"verdict\"] == \"accepted\" and not verdict[\"errors\"]\nassert entries[\"checker.exit\"].strip() == entries[\"lint.exit\"].strip() == b\"0\"\nassert json.loads(entries[\"lint.txt\"])[\"ok\"] is True\nassert b\"Lean (version 4.33.1\" in entries[\"lean-version.txt\"]\nassert b\"0df444a360eaa60ab8c11dca51a86af692955474\" in entries[\"package-pins.tsv\"]\nlog = verdict[\"log\"]\nassert \"OMA_AUDIT_\" in log and \"sorryAx\" not in log\naudit = re.search(r\"depends on axioms:\\s*\\[([^\\]]*)\\]\", log)\nassert audit is not None or \"does not depend on any axioms\" in log\naxioms = sorted(x.strip() for x in audit.group(1).split(\",\") if x.strip()) if audit else []\nassert set(axioms) <= {\"propext\", \"Quot.sound\", \"Classical.choice\"}\nassert entries[\"checker.log\"] == b\"\"\n\nrun = Path(archive_path).parent.name\nruns = {\"47549075739\": (\"02f4dd58bdab95aa79e2b9f306a5c000e8f84775\",\"1bdbc9240743b239e5461b39bd4ff536f5f94a04\"),\n        \"47549642816\": (\"aea43bd210544914c18d683be6f5a83ca2930849\",\"7317a3839708f2ca83810d6e14485019f148e49f\")}\nbase,source_commit = runs[run]\nassert entries[\"revisions.txt\"].decode().split() == [base,\"9097e2f90e66d2f6244209cb1c07f7120d17ec53\",\"0df444a360eaa60ab8c11dca51a86af692955474\",source_commit]\nassert entries[\"command.txt\"].decode().strip() == \"bash /repo/tools/check.sh \"+path+\" /out/verdict.json\"\nassert entries[\"run-url.txt\"].decode().strip().startswith(\"https://github.com/tharunekam/math-work/actions/runs/\"+run+\"/attempts/\")\nrole = Path(archive_path).stem\nassert (path.startswith(\"reductions/\") and role==\"reducer\") or path.endswith(\".\"+role+\".lean\")\nif run==\"47549642816\":\n    assert entries[\"submission-commit.txt\"].decode().strip()==\"b6512fbf92343521d726da268528e0428482a1cf\"\n    assert entries[\"clean-diff.txt\"]==Path(os.environ[\"W840_CLEAN_DIFF\"]).read_bytes()\n\nreport = dict(source=path, blob=actual_blob, source_sha256=spec[\"sha256\"],\n              official_result=verdict[\"verdict\"], target=verdict[\"target\"], axioms=axioms,\n              lint_exit=0, kernel_exit=0, command=entries[\"command.txt\"].decode().strip(),\n              version=entries[\"lean-version.txt\"].decode().strip(), checker_stdout=\"\",\n              hashes=entries[\"revisions.txt\"].decode().split(), zip_sha256=digest,\n              artifact_bytes=len(raw), run_url=entries[\"run-url.txt\"].decode().strip())\nPath(report_path).write_text(json.dumps(report, indent=2) + \"\\n\")\n")
+          os.environ['W840_CLEAN_DIFF']=str(root/'clean'/'clean-diff.txt')
+          def api(endpoint):
+              return json.loads(subprocess.check_output(['gh','api','repos/tharunekam/math-work/'+endpoint]))
+          runs={'47549075739':('packet',packet['source_commit']),'47549642816':('clean',source_snapshot)}
+          missing={(r,role) for r in runs for role in ('reducer','H1','H2')}
+          for attempt in range(65):
+              for run,(kind,sha) in runs.items():
+                  if not any(k[0]==run for k in missing):continue
+                  jobs=api('actions/runs/'+run+'/jobs')['jobs']
+                  assert len(jobs)==3
+                  assert all(j['conclusion'] in (None,'success') for j in jobs),[(j['name'],j['conclusion']) for j in jobs]
+                  artifacts={a['name']:a for a in api('actions/runs/'+run+'/artifacts')['artifacts']}
+                  for path,expected in packet['sources'].items():
+                      role='reducer' if path.startswith('reductions/') else path.split('.')[-2]
+                      if (run,role) not in missing:continue
+                      target=Path(path).stem
+                      job=[j for j in jobs if j['name'].endswith(' '+target)]
+                      assert len(job)==1
+                      if job[0]['conclusion']!='success':continue
+                      name=f'w840-{kind}-{target}-{sha}-1'
+                      if name not in artifacts:continue
+                      art=artifacts[name]
+                      assert re.fullmatch('sha256:[0-9a-f]{64}',art['digest'])
+                      out=root/'checks'/'stock'/run;out.mkdir(parents=True,exist_ok=True)
+                      temp=scratch/run;temp.mkdir(exist_ok=True)
+                      archive=temp/(role+'.zip');report=temp/(role+'.json')
+                      with archive.open('wb') as f:
+                          subprocess.run(['gh','api','repos/tharunekam/math-work/actions/artifacts/'+str(art['id'])+'/zip'],check=True,stdout=f)
+                      subprocess.run([sys.executable,program,archive,clean,art['digest'][7:],report],check=True)
+                      with ZipFile(archive) as z:verdict=z.read('verdict.json')
+                      items=[(out/archive.name,archive.read_bytes()),(out/report.name,report.read_bytes()),(out/(role+'.verdict.json'),verdict)]
+                      for dest,data in items:
+                          if dest.exists():assert dest.read_bytes()==data,dest
+                          else:dest.write_bytes(data)
+                      missing.remove((run,role))
+                      print('Validated',run,role,'artifact',art['id'],art['digest'],flush=True)
+              if not missing:break
+              print('Awaiting',sorted(missing),flush=True);time.sleep(45)
+          assert not missing,missing
+          branch='research/math-fleet/w840'
+          subprocess.run(['git','config','user.name','math-work verification'],check=True)
+          subprocess.run(['git','config','user.email','41898282+github-actions[bot]@users.noreply.github.com'],check=True)
+          subprocess.run(['git','add','--sparse',str(root/'checks'/'stock')],check=True)
+          if subprocess.run(['git','diff','--cached','--quiet']).returncode:
+              subprocess.run(['git','commit','-m','Erdos107 W840: preserve all six accepted stock artifacts and signed-source hashes (0 sorry)'],check=True)
+              for retry in range(4):
+                  subprocess.run(['git','fetch','--no-tags','origin',branch],check=True)
+                  subprocess.run(['git','rebase','FETCH_HEAD'],check=True)
+                  if subprocess.run(['git','push','origin','HEAD:refs/heads/'+branch]).returncode==0:break
+              else:raise RuntimeError('worker ref changed repeatedly')
+          PY
