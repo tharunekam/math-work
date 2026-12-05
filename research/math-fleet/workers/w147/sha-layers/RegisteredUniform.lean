@@ -85,6 +85,24 @@ theorem finite_registered_integer_kernel
     (finite_killed_of_prime_kernels (finite_subgroup_prime_kernels E hp) n hn).to_subtype
   exact Finite.of_equiv _ (killedEquiv E n).symm
 
+/-- Each representative has a positive annihilator. Its class can therefore be
+encoded by a positive integer and a member of the finite kernel at that integer. -/
+theorem countable_registered_sha_of_finite_prime_kernels
+    (hp : ∀ p : ℕ, p.Prime → Finite {x : sha E // scaleClass E p x = zeroClass E}) :
+    Countable (sha E) := by
+  classical
+  let Pos := {n : ℕ // 0 < n}
+  let Killed (n : Pos) := {x : sha E // scaleClass E n.val x = zeroClass E}
+  letI (n : Pos) : Finite (Killed n) := finite_registered_integer_kernel E hp n.val n.property.ne'
+  let n (x : sha E) := (sha_class_has_positive_annihilator E x).choose
+  have hn (x : sha E) : 0 < n x ∧ scaleClass E (n x) x = zeroClass E :=
+    (sha_class_has_positive_annihilator E x).choose_spec
+  let encode : sha E → (Σ m : Pos, Killed m) := fun x =>
+    ⟨⟨n x, (hn x).1⟩, ⟨x, (hn x).2⟩⟩
+  have injective : Function.Injective encode := fun _ _ h =>
+    congrArg (fun t : Σ m : Pos, Killed m => t.2.val) h
+  exact injective.countable
+
 /-- Once prime kernels are known to be finite, the remaining finiteness clause
 of the WP statement is equivalent to a single positive uniform annihilator. -/
 theorem finite_registered_sha_iff_uniform
@@ -108,4 +126,5 @@ end
 end BSDResearch
 
 #print axioms BSDResearch.finite_registered_integer_kernel
+#print axioms BSDResearch.countable_registered_sha_of_finite_prime_kernels
 #print axioms BSDResearch.finite_registered_sha_iff_uniform
