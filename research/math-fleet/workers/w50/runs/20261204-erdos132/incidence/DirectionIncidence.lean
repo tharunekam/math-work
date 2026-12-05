@@ -35,7 +35,8 @@ theorem inject_into_direction_pairs (p q r : α) (distinct : p ≠ q)
     exact outside (I.trans hx (I.symm hrx))
   have leftOff (x : α) (hx : ¬ onLine x) : I.direction p x ≠ δ := by
     intro same
-    exact hx (same ▸ I.incident p x)
+    have hpx : I.line δ p x := same ▸ I.incident p x
+    exact hx hpx
   have rightOff (x : α) (hx : ¬ onLine x) : I.direction q x ≠ δ := by
     intro same
     have hqx : I.line δ q x := same ▸ I.incident q x
