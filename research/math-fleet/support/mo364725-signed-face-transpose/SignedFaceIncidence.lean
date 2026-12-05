@@ -22,7 +22,7 @@ theorem coboundary_delta_insert (s : Face m) {v : Fin m} (fresh : v∉s) :
   · intro w _ ne
     have stays : v∈(insert v s).erase w :=
       Finset.mem_erase.mpr ⟨Ne.symm ne,Finset.mem_insert_self _ _⟩
-    have eq : s≠(insert v s).erase w := fun h => fresh (h ▸ stays)
+    have eq : s≠(insert v s).erase w := fun h => fresh (by rw [h];exact stays)
     simp [delta,eq]
   · intro h
     exact False.elim (h (Finset.mem_insert_self _ _))
