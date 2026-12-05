@@ -39,6 +39,8 @@ def make(out):
     first,body=text.split("\n",1)
     text=first+"\n\n"+DOC+"\n\n"+body
     assert text.count("/-!")==1 and re.search(r"\bvariables\b",text) is None
+    assert text.count("simp [physicalColumn,Nat.and_assoc]")==1
+    text=text.replace("simp [physicalColumn,Nat.and_assoc]", "simp [physicalColumn]")
     raw=text.encode();packed=lzma.compress(raw)
     (out/"repaired").mkdir(exist_ok=True)
     (out/"repaired"/NAME).write_bytes(raw);(out/"repaired"/(NAME+".xz")).write_bytes(packed)
@@ -52,10 +54,9 @@ def make(out):
     m=dict(original_bytes=len(original),original_sha256=sha(original),original_git_blob=blob(original),
        fixed_bytes=len(raw),fixed_sha256=sha(raw),fixed_git_blob=blob(raw),
        fixed_xz_bytes=len(packed),fixed_xz_sha256=sha(packed),fixed_xz_git_blob=blob(packed),
-       renamed=before,module_docs=1,converted_secondary_docs=2,lint=rs,upstream="08673a086d873c7356819d670227d6bc3c7516d8")
+       renamed=before,removed_unused_simp_argument="Nat.and_assoc in clipped",module_docs=1,converted_secondary_docs=2,lint=rs,upstream="08673a086d873c7356819d670227d6bc3c7516d8")
     (out/'repair.json').write_text(json.dumps(m,indent=2)+'\n')
     print('W40_REPAIRED_SOURCE '+json.dumps(m,separators=(',',':')),flush=True)
-    emit('W40_READABLE_ORIGINAL',original)
     emit('W40_CORRECTED_XZ',packed)
 
 
