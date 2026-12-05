@@ -39,6 +39,9 @@ def check(name,source):
     log=diag / (name+".log"); log.write_text(p.stdout)
     print(name,"exit",p.returncode,"seconds",round(os.times().elapsed-start,1),"max-RSS-KiB",resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,flush=True)
     if p.stdout: print(p.stdout[:5800],flush=True)
+    if p.returncode:
+        for suffix in [".olean", ".olean.server", ".olean.private", ".ir", ".ir.sig"]:
+            dest.with_suffix(suffix).unlink(missing_ok=True)
     return p.returncode == 0
 def space():
     return round(shutil.disk_usage(work).free/2**20)
@@ -71,6 +74,10 @@ if step=="probe":
     if not check("PublicProbe","module\npublic import Lean.Elab.Tactic.Omega\n@[expose] public section\ntheorem publicProbe (n : Nat) : n+1>n := by omega\n#print axioms publicProbe\n"):sys.exit(1)
 elif step=="expand": expand()
 elif step=="check":
+    failed = []
     for m in sys.argv[2:]:
-        s=modules[m]
-        if not check(m,diagnostic(s)):print("Review",m,flush=True)
+        if not check(m, diagnostic(modules[m])):
+            failed.append(m)
+    if failed:
+        print("Failed modules:", ", ".join(failed), flush=True)
+        sys.exit(1)
