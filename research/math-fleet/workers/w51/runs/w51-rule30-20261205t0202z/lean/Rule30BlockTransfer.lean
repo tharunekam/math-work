@@ -16,17 +16,17 @@ structure Certificate (M : Type*) where
   positive : ∀ m, 0 < length m
   bit : M → ℕ → Bool
   warmup : ℕ
-  admit : ℕ → M → ℕ → ℕ → Prop
-  initial : ∀ m t, admit 0 m 0 t
+  allowed : ℕ → M → ℕ → ℕ → Prop
+  initial : ∀ m t, allowed 0 m 0 t
   tick : ∀ b m j t, j < length m → Rule30.centerColumn t = bit m j →
-    admit b m j t → admit b m (j+1) (t+1)
-  restart : ∀ b m m' t, admit b m (length m) t → admit (b+1) m' 0 t
-  idle : ∀ b m t, Rule30.centerColumn t = false → admit b m 0 t → admit b m 0 (t+1)
+    allowed b m j t → allowed b m (j+1) (t+1)
+  restart : ∀ b m m' t, allowed b m (length m) t → allowed (b+1) m' 0 t
+  idle : ∀ b m t, Rule30.centerColumn t = false → allowed b m 0 t → allowed b m 0 (t+1)
   visible : M → ℕ → Bool
-  stable : ∀ b m j t, warmup ≤ b → j < length m → admit b m j t →
+  stable : ∀ b m j t, warmup ≤ b → j < length m → allowed b m j t →
     (bit m j || Rule30.state t 1) = visible m j
   idleBit : Bool
-  stable_idle : ∀ b m t, warmup ≤ b → admit b m 0 t → Rule30.state t 1 = idleBit
+  stable_idle : ∀ b m t, warmup ≤ b → allowed b m 0 t → Rule30.state t 1 = idleBit
 
 /-- Initial physical offset of the indicated block. -/
 def offset (lens : ℕ → ℕ) : ℕ → ℕ
@@ -77,8 +77,8 @@ local notation "atBlock" => age (N := N) (C := C) (label := label) (extra := ext
 
 include hc
 
-private theorem core (b : ℕ) (entry : C.admit b (label b) 0 (atBlock b)) (j : ℕ) (hj : j ≤ C.length (label b)) :
-    C.admit b (label b) j (atBlock b+j) := by
+private theorem core (b : ℕ) (entry : C.allowed b (label b) 0 (atBlock b)) (j : ℕ) (hj : j ≤ C.length (label b)) :
+    C.allowed b (label b) j (atBlock b+j) := by
   induction j with
   | zero => exact entry
   | succ j ih =>
@@ -87,8 +87,8 @@ private theorem core (b : ℕ) (entry : C.admit b (label b) 0 (atBlock b)) (j : 
     rw [if_pos hj'] at wall
     exact C.tick b (label b) j _ hj' wall (ih (by omega))
 
-private theorem pad (b : ℕ) (entry : C.admit b (label b) 0 (atBlock b)) (k : ℕ) (hk : k ≤ extra b) :
-    C.admit (b+1) (label (b+1)) 0
+private theorem pad (b : ℕ) (entry : C.allowed b (label b) 0 (atBlock b)) (k : ℕ) (hk : k ≤ extra b) :
+    C.allowed (b+1) (label (b+1)) 0
       (atBlock b + C.length (label b) + k) := by
   induction k with
   | zero =>
@@ -100,7 +100,7 @@ private theorem pad (b : ℕ) (entry : C.admit b (label b) 0 (atBlock b)) (k : �
     · simpa only [age, Nat.add_assoc] using wall
     · exact ih (by omega)
 
-private theorem starts (b : ℕ) : C.admit b (label b) 0
+private theorem starts (b : ℕ) : C.allowed b (label b) 0
     (atBlock b) := by
   induction b with
   | zero => exact C.initial _ _

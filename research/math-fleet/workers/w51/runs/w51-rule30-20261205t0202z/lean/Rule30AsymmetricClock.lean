@@ -94,7 +94,7 @@ def supported : Transfer.Certificate Bool where
   positive := by intro m; cases m <;> decide
   bit := symbol
   warmup := 4
-  admit b m j t := allowed (level b) m j (take9 t) = true
+  allowed b m j t := allowed (level b) m j (take9 t) = true
   initial := fun m t => initial9 m (take9 t)
   tick := by
     intro b m j t hj hw hx

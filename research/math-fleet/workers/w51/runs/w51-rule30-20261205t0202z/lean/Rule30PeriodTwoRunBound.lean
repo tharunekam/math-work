@@ -48,7 +48,7 @@ private theorem pack_spec (f : ℕ → Bool) (n s j : ℕ) (bound : j < n) :
   | zero => omega
   | succ n ih =>
     cases j with
-    | zero => rw [pack, Nat.testBit_bit_zero]
+    | zero => rw [pack, Nat.testBit_bit_zero, Nat.add_zero]
     | succ j =>
       rw [pack, Nat.testBit_bit_succ, ih (s+1) j (by omega),
         show s+1+j = s+(j+1) by omega]
