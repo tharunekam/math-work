@@ -5,6 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 import gzip
 import json
 from math import isqrt
+from functools import lru_cache
 from pathlib import Path
 import subprocess
 
@@ -70,12 +71,13 @@ def enumerate_residuals(atlas,lo,hi,maxres=24,depth=5,exclude=()):
         bits=m
         while bits:
             b=bits&-bits;by_label[b.bit_length()-1]|=1<<i;bits^=b
-    allrows=(1<<nrows)-1;lpos=1;compat=[]
-    for i,(m,s) in enumerate(rows):
-        conflict=0;bits=m
+    allrows=(1<<nrows)-1
+    @lru_cache(maxsize=2048)
+    def compatible(i):
+        conflict=0;bits=rows[i][0]
         while bits:
             b=bits&-bits;conflict|=by_label[b.bit_length()-1];bits^=b
-        lpos<<=1;compat.append(allrows&~(conflict|(lpos-1)))
+        return ~conflict
     area=defaultdict(list)
     for n in range(lo,hi+1):
         if n%4==1:continue
@@ -97,7 +99,7 @@ def enumerate_residuals(atlas,lo,hi,maxres=24,depth=5,exclude=()):
         while candidates:
             bit=candidates&-candidates;i=bit.bit_length()-1;candidates^=bit
             m,s=rows[i]
-            path.append(i);walk(candidates&compat[i],mass+s*s,used|m);path.pop()
+            path.append(i);walk(candidates&compatible(i),mass+s*s,used|m);path.pop()
     walk(allrows,0,0)
     return cases,counts
 
@@ -135,7 +137,7 @@ def main():
     ordered=sorted(cases.items(),key=lambda row:(row[0][1].bit_count(),row[0]))[:args.cases]
     summary.update(lo=args.lo,hi=args.hi,depth=args.depth,max_residual=args.max_tiles,
                    visited_by_depth=dict(levels),unique_candidates=len(cases),scheduled=len(ordered),
-                   rotor_budget=args.budget,previously_reserved=len(skip))
+                   nodes_per_case=args.budget,previously_reserved=len(skip))
     print(json.dumps(summary),flush=True)
     args.out.mkdir(exist_ok=True,parents=True)
     (args.out/'scope.json').write_text(json.dumps(summary,indent=2)+'\n')
