@@ -27,4 +27,21 @@ The tree summand is zero when fewer than two sides are positive. The chosen gene
 
 For an onto chart, block deletion can preserve surjectivity throughout. If the removed leaf realizes the cut unit, delete its private rows and the shared row. Surjectivity onto the remaining coordinates follows by projection. If its period is zero, keep the shared row. A preimage of any target vanishing on the leaf's private rows receives zero cut contribution from that leaf. Hence the surviving literal matrix is onto its private rows together with the cut row. The two-case exactness argument then applies inductively.
 
+## Saturated charts and transposition
+
+The surjectivity conclusion about periods only needs the image $L=\operatorname{im}A$ to be saturated in its coordinate lattice. A positive period gives a nonzero multiple of $e_z$ in $L$, hence $e_z$ itself lies in $L$. Its preimage supplies side traces summing to one. Together with the transfer graph argument, every side period is zero or one.
+
+Both exact reductions preserve saturation of the surviving image. Write the private coordinates as $U,V$. If the removed side realizes $e_z$, every side vector can have its cut coordinate subtracted in $L$. Thus $L$ is the direct sum of its two private projected images in $\mathbb Z^U,\mathbb Z^V$ and $\mathbb Z e_z$. Each private image is saturated in its coordinate summand. If instead the removed side has zero period, the two literal side images meet trivially even over $\mathbb Q$. Each is a direct summand of the saturated group $L$ and hence saturated in the whole ambient lattice. Retaining $z$ on the remainder preserves that saturation in its smaller coordinate ambient.
+
+There is also an exact dual entrance to the block criterion. For any finite integral pair with $\operatorname{im}D=\ker A$, the following two conditions are equivalent.
+
+* The columns of $A$ on a set of labels complementary to $S$ form an integral basis of $\operatorname{im}A$.
+* The columns of $D^{\mathsf T}$ on $S$ form an integral basis of $\operatorname{im}D^{\mathsf T}$.
+
+Indeed the first condition says precisely that projection $\ker A\to\mathbb Z^S$ is an isomorphism. The rows of $D$ restricted to $S$ are its actual coordinate functionals. Because $\operatorname{im}D=\ker A$ is a direct summand in the intermediate coordinate group, restriction of all physical coordinate functionals generates the full dual $(\ker A)^*$. Pullback through the surjection $D\colon\mathbb Z^H\to\ker A$ is injective. Thus the second condition says exactly that the dual of the same projection is an isomorphism. Finite free duality gives the equivalence.
+
+If $L$ is saturated, there is an integral equality $\ker D^{\mathsf T}=\operatorname{im}A^{\mathsf T}$. Every functional killing $\ker A$ factors through $L$, and every functional on $L$ extends to its ambient coordinate group because $L$ is a direct summand. The image of $D^{\mathsf T}$ is saturated as well, since $D$ surjects onto the direct summand $\ker A$ and admits a section there. The two-term property is unchanged when the two physical boundary matrices are transposed and their order is reversed. Complementing simplex labels and switching their orientation signs identifies a simplex coboundary with an ordinary signed simplex boundary.
+
+Consequently a block-size criterion can be applied to the row graph of $D^{\mathsf T}$ even if the row graph of $A$ has large blocks. Its integral column basis selects the complement of an integral column basis for $A$. The decision between the two orientations can be made again on each exact surviving remainder, since saturation is preserved. In the double-positive case the removed leaf retaining $z$ still needs its separate column-basis proof. Its unmodified projected next columns can have nonzero transfer, so the exactness assertion used to continue the recursion concerns the remainder with $z$ deleted.
+
 This is an ordinary integral proof. Its two-side specialization and the signed simplex calculation are implemented in the W112 Lean modules. The unrestricted MO-364725 problem remains open.
