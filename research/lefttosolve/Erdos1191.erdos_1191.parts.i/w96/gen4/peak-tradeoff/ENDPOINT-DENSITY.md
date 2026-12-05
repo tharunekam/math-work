@@ -86,8 +86,22 @@ $$
 $$
 The lower bound extends to $H_0^1$ functions of finite first moment by cutoff and approximation. The Airy solution has a simple zero at the origin and decays exponentially at infinity together with its derivative. Smooth cutoffs of $G$ away from zero and infinity converge in the form norm and can be kept nonnegative. Their normalized form values tend to $\kappa$. These cutoffs give the matching upper bound in (1), proving the stated limit. [NIST DLMF, Airy differential equation](https://dlmf.nist.gov/9.2), [asymptotics](https://dlmf.nist.gov/9.7), [zeros](https://dlmf.nist.gov/9.9).
 
+## Slopes just above one
+
+The same relaxation determines the leading bound for fast endpoints when the allowed relative excess $s=C-1$ is small:
+$
+ S(1+s)=\frac{\sqrt{s}}{\pi}+O(s) \qquad (s\downarrow0).
+$
+For $C=1$ the admissible region has planar measure zero. For $0<s<1$ rewrite its inequalities in terms of the smaller endpoint $x$ as $0\le x\le s$ and $(1+s)x/s\le y\le1+x$. Put $x=su$, $g(u)=\sqrt{s}\,f(su)$ on $[0,1]$, and $h(y)=f(y){\bf1}_{[s,1]}(y)$. Then $\|g\|_2^2+\|h\|_2^2\le1$, since these functions use disjoint pieces of $f$ up to a null endpoint. Exactly,
+$
+ J_{1+s}(f)/\sqrt{s}=\int_0^1 g(u)\int_{(1+s)u}^{1+su} f(y)\,dy\,du .
+$
+Replacing the inner integral by $\int_u^1 h(y)\,dy$ has uniform absolute error at most $3\sqrt{s}$. To see this, trim $y<s$ and $y>1$, and account for the strip from $u$ to $(1+s)u$. Each affected interval has length at most $s$, so contributes at most $\sqrt{s}\|f\|_2$. Integrating the error against $g$ preserves that bound since $\|g\|_1\le1$.
+
+The adjoint Volterra integration operator $Vh(u)=\int_u^1h(y)\,dy$ has $L^2[0,1]$ norm $2/\pi$. Thus $\langle g,Vh\rangle\le(2/\pi)\|g\|_2\|h\|_2\le1/\pi$. For the reverse bound take $f(su)=s^{-1/2}\cos(\pi u/2)$ on $0\le su\le s$, $f(y)=\sin(\pi y/2)$ on $s<y\le1$, and zero elsewhere. Before normalization its squared norm is $1-O(s^3)$, since both untrimmed singular vectors have squared norm $1/2$. The identity $V(\sin(\pi\,\cdot/2))(u)=(2/\pi)\cos(\pi u/2)$ gives $\langle g,Vh\rangle=1/\pi+O(s^{3/2})$, so the same uniform estimate supplies the matching bound with absolute error $O(s)$ for $S(1+s)$. This proves the small-slope asymptotic for the relaxation and hence an upper bound on the frequency in every integer ruler. [Classical Volterra norm](https://doi.org/10.1216/jiea/1181074282).
+
 ## Relation to Erdős 1194
 
-Erdős 1194 asks how rapidly the larger endpoint must grow. The problem discussion includes substantially larger lower bounds along infinitely many individual differences, including a logarithmic refinement by Lech Mazur. Here the threshold is linear and the conclusion counts a positive proportion in the limit inferior over cutoffs, with a quantified loss as the slope increases. Cilleruelo and Nathanson's construction transfers dense Sidon sets to perfect difference sets. The companion W96 note treats fast subsequences, endpoint sums and constructions. [Erdős 1194 discussion](https://www.erdosproblems.com/forum/thread/1194), [Cilleruelo and Nathanson (2008)](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf), [companion note](../two-stride/limits/PERFECT-GAP-FREQUENCY.md).
+Erdős 1194 asks how rapidly the larger endpoint must grow. The problem discussion includes substantially larger lower bounds along infinitely many individual differences, including a logarithmic refinement by Lech Mazur. Here the threshold is linear and the conclusion counts a positive proportion in the limit inferior over cutoffs, with a quantified loss as the slope increases. Cilleruelo and Nathanson's construction transfers dense Sidon sets to perfect difference sets. The companion W96 note treats fast subsequences, endpoint sums and constructions. [Erdős 1194 discussion](https://www.erdosproblems.com/forum/thread/1194), [Cilleruelo and Nathanson (2008)](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf), [companion note](../two-stride/PERFECT-GAP-FREQUENCY.md).
 
 This is an ordinary mathematical proof with a second reading of the scaling, tightness, boundary trace and variational constant. The endpoint theorem and limiting argument have no Lean kernel receipt in this packet.
