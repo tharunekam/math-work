@@ -1,5 +1,7 @@
 import ActualRule30
 
+/-! Transport of signed pair counts along the Rule 30 cone. -/
+
 namespace Rule30Frequency
 
 theorem white_left_of_cone (t : ℕ) (i : ℤ) (hi : i < -(t : ℤ)) :

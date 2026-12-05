@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import DiscrepancyCore
 
+/-! Signed pattern balance for the registered single-seed orbit. -/
+
 namespace Rule30Frequency
 
 theorem actual_prefix_eq_sum (f : ℕ → ℤ) (n : ℕ) :

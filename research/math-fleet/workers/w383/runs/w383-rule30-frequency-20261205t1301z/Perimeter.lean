@@ -1,5 +1,7 @@
 import DiscrepancyCore
 
+/-! Summation of the Rule 30 pair-balance laws over a finite rectangle. -/
+
 namespace Rule30Frequency
 
 theorem sign_bounds (b : Bool) : -1 ≤ sign b ∧ sign b ≤ 1 := by

@@ -1,5 +1,7 @@
 import DiscrepancyCore
 
+/-! Periodic configurations distinguishing strip constraints from seed-specific density. -/
+
 namespace Rule30Frequency.RingSeven
 
 def mask (phase : Nat) : Nat :=

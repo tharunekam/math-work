@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import WhiteGap
 
+/-! White-run duration bounds for the registered single-black-cell Rule 30 orbit. -/
+
 namespace Rule30WhiteGap
 
 /-- Condrey's support-radius upper bound, specialized to the genuine lone seed. -/
