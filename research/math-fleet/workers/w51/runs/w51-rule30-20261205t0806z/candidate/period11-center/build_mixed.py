@@ -83,7 +83,8 @@ for group,chunk in enumerate(chunks,1):
     d+=f'#print axioms {tag}\nend {namespace}';emit(name,d);prev=name
 outtext=f'import {prev}\n\n'+prefix
 for i in range(phases):
-    outtext+=f'private theorem row{i} (q : Nat) (hq : q<10) (x : Fin 256) (z : Bool) : Good {i} (nextPhase {i} q) x.val z := by\n'
+    bound='hq' if i in ends else '_hq'
+    outtext+=f'private theorem row{i} (q : Nat) ({bound} : q<10) (x : Fin 256) (z : Bool) : Good {i} (nextPhase {i} q) x.val z := by\n'
     if i not in ends:
         outtext+=f'  have stop : atEnd {i}=false := by decide\n  simp only [nextPhase,stop,Bool.false_eq_true,if_false]\n  exact p{i} x z\n\n'
     else:
