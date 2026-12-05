@@ -140,7 +140,10 @@ def run():
 if __name__ == '__main__':
     if plan.get('mode') == 'lp-refit':
         refit = plan['lp_refit']
-        subprocess.run([sys.executable, '-u', str(search / 'hosted_lp_refits.py'),
+        runner = search / 'hosted_lp_refits.py'
+        if hashlib.sha256(runner.read_bytes()).hexdigest() != refit['solver_sha256']:
+            raise ValueError('LP refit source differs from the experiment configuration')
+        subprocess.run([sys.executable, '-u', str(runner),
                         '--budget', str(refit['seconds']), '--target', str(refit['target']),
                         '--seed', str(refit['seed']), '--jobs', str(refit['jobs']),
                         '--lp-seconds', str(refit['lp_seconds']), '--walk-seconds', str(refit['walk_seconds']),

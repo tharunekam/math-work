@@ -150,7 +150,7 @@ def run(args):
                     # The first successful path refit 9% to 36% of each donor.
                     distance = rng.choice((.09,.10,.12,.13,.14,.16,.19,.22,.26,.30,.36))
                     cut = max(64, (target+1)//2, round(h*(1-distance)))
-                    if cut >= target:
+                    if cut > h or cut >= target:
                         continue
                     jobs.append(pool.submit(attempt, binary, parent, cut, target,
                                             rng.randrange(1, 2**30), args, deadline))
@@ -160,13 +160,14 @@ def run(args):
                         continue
                     witness, step = outcome
                     horizon, points = witness
-                    bank[step['result_sha256']] = witness
                     if horizon <= best:
                         continue
                     output = scratch / f'horizon-{horizon}.json'
                     output.write_bytes(payload_bytes(horizon, points))
                     packed_check.verify(output)
                     print('REPLAY ' + json.dumps(step, separators=(',', ':')), flush=True)
+                    # Every in-memory donor is either durable or has a complete replay step.
+                    bank[step['result_sha256']] = witness
                     experiment.publish_improvements(output, None, force=True)
                     best = experiment.horizon(experiment.best_global())
                 if len(bank) > 32:
