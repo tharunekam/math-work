@@ -75,6 +75,15 @@ theorem forceFalse {a : Bool} (h : a=true → False) : a=false := by
                 rows.append('  let '+name+' : '+fact(var,bit)+' := '+('forceTrue' if bit else 'forceFalse')+' (fun hc => '+ref+args+')')
                 a[var]=(bit,name);uses+=1
             assert ended,(r,'no conflict')
+            proof = '\n'.join(rows[1:])
+            names = re.findall(r'\b[at][0-9]+\b', proof)
+            unused_args = {f'a{j}' for j in range(len(c))} - set(names)
+            if unused_args:
+                rows[0] = re.sub(r'\ba[0-9]+\b', lambda m: '_'+m[0] if m[0] in unused_args else m[0], rows[0])
+            for k in range(1,len(rows)-1):
+                introduced = re.match(r'  let (t[0-9]+) :', rows[k])
+                if introduced and names.count(introduced[1])==1:
+                    rows[k] = rows[k].replace('let '+introduced[1]+' :','let _'+introduced[1]+' :',1)
             body.append('\n'.join(rows))
         name=mod(n);emit(name,[mods[-1]],'\n\n'.join(body)+'\n');mods.append(name)
     emit('W250NaturalUnsat',[mods[-1]],'theorem unsat (v : Nat → Bool) : ¬Inputs v := r9034 v\n\n#print axioms W250Explicit.unsat\n')
