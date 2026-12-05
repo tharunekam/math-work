@@ -32,7 +32,7 @@ jobs:
             git show "$base:$state" > "$work/modern"
             git show "$old:$oldstate" > "$work/legacy"
             git show "$base:tools/agent_claims.py" > "$work/planner.py"
-            if ! jq -e --arg key "$key" --arg run "$run" '.tasks[$key] | (.phase=="offered" and .generation==0 and .run_id==null) or (.run_id==$run and .phase=="active" and .generation==1)' "$work/modern" >/dev/null; then exit 2; fi
+            if ! jq -e --arg key "$key" --arg run "$run" '.tasks[$key] | (.phase=="work" and .generation==0 and .run_id==null) or (.run_id==$run and .phase=="work" and .generation==1)' "$work/modern" >/dev/null; then exit 2; fi
             jq -n --arg task "$target" --arg run "$run" --arg now "$(date -u +%FT%TZ)" '{op:"claim",track:"cleanup",task:$task,run_id:$run,now:$now}' > "$work/action"
             python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
             jq 'del(.content,.earlier_tasks)' "$work/plan"
