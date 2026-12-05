@@ -12,7 +12,7 @@ structure HCSuffixLayout (μ : YoungDiagram) (xs : List Cell) : Prop where
 
 theorem hcColumnOrder_layout (μ : YoungDiagram) : HCSuffixLayout μ (hcColumnOrder μ.cells) :=
   ⟨hcColumnOrder_pairwise _, fun _ h => hcColumnOrder_mem.mp h,
-    fun _ _ c hc _ => hcColumnOrder_mem.mpr hc⟩
+    fun _ _ _ hc _ => hcColumnOrder_mem.mpr hc⟩
 
 theorem HCSuffixLayout.tail {μ : YoungDiagram} {p : Cell} {xs : List Cell}
     (h : HCSuffixLayout μ (p::xs)) : HCSuffixLayout μ xs := by
