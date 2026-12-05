@@ -1,8 +1,10 @@
 """Reassemble and check the exact 694 native C00 input modules for independent object verification."""
 import argparse
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
+import lzma
 from pathlib import Path
 import tempfile
 import urllib.request
@@ -14,6 +16,7 @@ PROOF_COMMIT = RUNS[REGION][2]
 SOURCE = "research/math-fleet/workers/w113/bridge/H1C00-hosted-modules.tar.xz"
 RAW = "https://raw.githubusercontent.com/tharunekam/math-work/" + PROOF_COMMIT + "/"
 SIZE = 13305848
+BRIDGE_SOURCE = "research/math-fleet/workers/w113/bridge/H1Bridge.lean.xz.b64"
 
 
 def download(path):
@@ -58,12 +61,16 @@ def reconstruct(dest):
 def check(dest,report):
     reconstruct(dest)
     manifest,bindings=sources(dest,REGION)
+    encoded_bridge=download(BRIDGE_SOURCE).strip()
+    bridge=lzma.decompress(base64.b64decode(encoded_bridge,validate=True))
+    if hashlib.sha256(bridge).hexdigest()!=BRIDGE:
+        raise ValueError("The registered independent H1Bridge source differs")
     assert len(bindings)==697 and len(manifest["modules"])==694 and bindings["H1Bridge"]==BRIDGE
     assert {"H1Cell00","H1C00Contexts","H1Bridge"}<=bindings.keys()
     rec={"caller_run":RUNS[REGION][0],"caller_commit":RUNS[REGION][1],"registered_proof_commit":PROOF_COMMIT,
          "registered_inputs_sha256":ARCHIVES[REGION],"original_lean_source_sha256":manifest["original_sha256"],
          "independent_leaf_modules":694,"physical_endpoint_leaves":9428,"certified_policies":138923,
-         "expected_native_object_count":697,"source_sha256":bindings}
+         "expected_native_object_count":697,"independent_bridge_source":{"path":BRIDGE_SOURCE,"bytes":len(bridge),"sha256":BRIDGE},"source_sha256":bindings}
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(rec,sort_keys=True,indent=2)+"\n")
     return rec
