@@ -1,3 +1,4 @@
+import FiniteSidonFamily
 import CheckpointPowerCertificate
 import PrimeRow29989
 import PrimeRow315589
@@ -18,3 +19,9 @@ import SortedSidonExamples
 #print axioms W91.SortedSidonExamples.ruler37_bound
 #print axioms W91.SortedSidonCertificate.sidon_of_bitmap
 #print axioms W91.SortedSidonCertificate.interval_of_bitmap
+#print axioms W91.RowSidonCertificate.sidon_of_rows
+#print axioms W91.RowSidonCertificate.sidon_of_translated_sublist
+#print axioms W91.FiniteSidonSources.sourceQ199_sidon
+#print axioms W91.FiniteSidonFamily.size199
+#print axioms W91.FiniteSidonFamily.all_sizes
+#print axioms W91.FiniteSidonFamily.all_intervals
