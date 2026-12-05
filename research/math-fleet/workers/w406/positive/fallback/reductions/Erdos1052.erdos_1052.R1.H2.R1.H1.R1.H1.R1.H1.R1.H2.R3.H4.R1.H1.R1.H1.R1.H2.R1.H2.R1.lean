@@ -138,7 +138,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
       (fun f => if f=19 then (223697/16777216 : ℚ) else (65665/16777216 : ℚ)),
       (176603/16777216 : ℚ),
       by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-    intro k j U hU hk hlo hhi hy hn
+    intro k j U hU
+    dsimp only [v]
+    intro hk hlo hhi hy hn
     have hmem : (2^k.val*3^j.val*(∏f∈U,f)-1=47 ∧ (2-j.val)=1 ∧ (16777216*2^k.val)=268435456 ∧
         insert (2^k.val*3^j.val*(∏f∈U,f)-1) ({13,19,31,43} \ U)={13,19,31,43,47}) ∨
       (2^k.val*3^j.val*(∏f∈U,f)-1=61 ∧ (2-j.val)=2 ∧ (16777216*2^k.val)=33554432 ∧
@@ -170,7 +172,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
   have step113 (W : Family) : step W 44 113 1 33554432 {13,31,43,113} := by
     refine Or.inr ⟨114,912,7,(fun _ => (36833/16777216 : ℚ)),(176603/16777216 : ℚ),
       by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-    intro k j U hU hk hlo hhi hy hn
+    intro k j U hU
+    dsimp only [v]
+    intro hk hlo hhi hy hn
     omega
   have step127 (W : Family) : step W 44 127 2 2147483648 {13,19,31,43,127} := by
     refine Or.inr ⟨128,1024,13,
@@ -178,7 +182,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
         else if f=31 then (33894/16777216 : ℚ) else (32801/16777216 : ℚ)),
       (176603/16777216 : ℚ),
       by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_⟩
-    intro k j U hU hk hlo hhi hy hn
+    intro k j U hU
+    dsimp only [v]
+    intro hk hlo hhi hy hn
     omega
   let Finite : Family := fun l b c D X =>
     (l=46 ∧ b=43 ∧ c=2 ∧ D=16777216 ∧ X={13,19,31,43}) ∨
@@ -191,7 +197,9 @@ theorem main : H1 → H2 → H3 → H4 → OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H
     rcases h with h | ⟨z,H,e,cost,rate,he,hH,aff,base,hcost,hm,hs,hp,ht,hsub⟩
     · exact Or.inl h
     · refine Or.inr ⟨z,H,e,cost,rate,he,hH,aff,base,hcost,hm,hs,hp,ht,?_⟩
-      intro k j U hU hk hlo hhi hy hn
+      intro k j U hU
+      dsimp only [v]
+      intro hk hlo hhi hy hn
       exact hin _ _ _ _ _ (hsub k j U hU hk hlo hhi hy hn)
   refine ⟨V, Or.inl (Or.inl ⟨rfl,rfl,rfl,rfl,rfl⟩), ?_, ?_⟩
   · intro b c D X h
