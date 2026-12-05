@@ -27,6 +27,7 @@ def stage(canonical, inputs, evidence, staged, result):
         assert mod not in order
         (staged/(mod.replace(".","/")+".lean")).write_bytes(data)
         order.append(mod)
+    write("E107Geometry",(evidence/"E107Geometry.lean").read_bytes())
     for path,oid in packet["canonical_reductions"].items():
         data=(canonical/path).read_bytes()
         assert git_blob(data)==oid
@@ -55,11 +56,28 @@ def stage(canonical, inputs, evidence, staged, result):
             marker=src.index("namespace W93Sem")
             wrapped=src[:marker]+"namespace "+mod+"\n\n"+src[marker:].replace("theorem OMA.solution :","theorem closed :",1)+"\nend "+mod+"\n"
         wrapped+="\n#print axioms "+decl+"\n"
+        if entry["worker"]=="w245":
+            # Replay the public terminal tactic with the unused five-point witness removed.
+            # Keep the original theorem above and audit both in the same Lean module.
+            original_ns="OMA.E107JoinedW245Sub"+hyp[1:]
+            marker="  intro g hp hno5 _ hno6 hbase hbranch hcut0 hcut1\n"
+            assert src.count(marker)==1 and src.count("open "+original_ns+" in")==1
+            tactic=src.split(marker,1)[1]
+            assert tactic.startswith("  by_contra hnj\n")
+            sig=("open "+original_ns+" in\n"
+                 +"theorem OMA.noWitnessW245"+hyp+" (g : E107Geometry.Coloring 16) (hp : E107Geometry.Packet g)\n"
+                 +"    (hno5 : ¬ E107Geometry.Mono g true 5) (hno6 : ¬ E107Geometry.Mono g false 6)\n"
+                 +"    (hbase : E107Geometry.Base g) (hbranch : g 8 10 11 = true ∧ g 11 12 13 = false)\n"
+                 +"    (hcut0 : g 10 11 12 = "+("true" if hyp in ("H3","H4") else "false")+")\n"
+                 +"    (hcut1 : g 13 14 15 = "+("true" if hyp in ("H2","H4") else "false")+") :\n"
+                 +"    E107Geometry.Joined g 4 4 ∨ E107Geometry.Joined g 5 3 := by\n  classical\n")
+            wrapped="import E107Geometry\n"+wrapped+"\n"+sig+tactic+"\n#print axioms OMA.noWitnessW245"+hyp+"\n"
         write(mod,wrapped.encode())
     composite=(evidence/"Complete.lean").read_bytes()
     assert not re.search(rb"(?m)^\s*(?:axiom|sorry|admit)\b",composite)
     write("Complete",composite)
-    assert len(order)==21 and len(sources)==20
+    write("ThreeSigns",(evidence/"ThreeSigns.lean").read_bytes())
+    assert len(order)==23 and len(sources)==20
     manifest={"registered_target":packet["registered_target"],"modules":order,
               "source_files":sources,"canonical_modules":originals,
               "generated":{m:digest((staged/(m.replace(".","/")+".lean")).read_bytes()) for m in order}}
@@ -80,8 +98,10 @@ def check(staged, out, compiler):
         expected=re.findall(r"(?m)^#print axioms ([\w.]+)\s*$",source.read_text())
         if mod == "Complete":
             assert len(expected) == 5
+        elif mod in ("E107Geometry","ThreeSigns"):
+            assert len(expected) == (5 if mod=="E107Geometry" else 3)
         elif mod.startswith("Case"):
-            assert len(expected) == 1
+            assert len(expected) == (2 if mod.startswith("Case245_") else 1)
         log=out/(mod+".log")
         start=time.monotonic()
         with log.open("wb") as f:

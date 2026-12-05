@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   verify:
-    name: Verify ten terminal proofs and all four branches of the parent reduction
+    name: Verify all four parent branches and the three-sign theorem for every finite ambient size
     runs-on: ubuntu-22.04
     timeout-minutes: 300
     env:
@@ -150,9 +150,9 @@ jobs:
           printf '%s\n' "$rc" > result/compiler.exit
           cat result/compile-console.log
           test "$rc" = 0
-          jq -e '.all_accepted and (.modules | length == 21) and ([.modules[].accepted]|all)' result/integrated-receipt.json
-          cp stage/Complete.lean evidence/research/math-fleet/workers/w389/joint-parent/sources.json result/
-          sha256sum "$out/Complete.olean" > result/final-olean.sha256
+          jq -e '.all_accepted and (.modules | length == 23) and ([.modules[].accepted]|all)' result/integrated-receipt.json
+          cp stage/Complete.lean stage/E107Geometry.lean stage/ThreeSigns.lean evidence/research/math-fleet/workers/w389/joint-parent/sources.json result/
+          sha256sum "$out/Complete.olean" "$out/ThreeSigns.olean" > result/final-olean.sha256
       - name: Bind final logs to this Action run
         if: always()
         run: |
