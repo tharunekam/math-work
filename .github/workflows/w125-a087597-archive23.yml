@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   replay:
     name: Replay all receipts and authenticate the published minimum
@@ -19,6 +20,12 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w125/census
+      - name: Match the original checksummed GitHub science artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          base=research/math-fleet/workers/w125/census
+          python3 "$base/verify_layer23_sources.py" "$base/layer23" --download
       - name: Check the official OEIS content-addressed object and the complete archive
         run: |
           set -euo pipefail

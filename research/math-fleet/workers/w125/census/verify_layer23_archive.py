@@ -32,6 +32,13 @@ def main():
     table=dict(tuple(map(int,line.split())) for line in raw.splitlines() if line and not line.startswith(b"#"))
     check(sorted(table)==list(range(1,24)),"OEIS table not complete through 23 digits")
     check(table[22]==MINIMUM22 and table[23]==MINIMUM23,"Published row mismatch")
+    check(hashlib.sha256((root/"prefix.json").read_bytes()).hexdigest() ==
+          "c327082edc27dbac4d210241c6b8321adb736617c367dddb1cd71c1365875dfd",
+          "The earlier genuine hosted prefix receipt changed")
+    for path in (root/"shards").rglob("receipt.json"):
+        controls=load(path)["controls"]
+        check(controls["small"]==14 and controls["high"]==[list(witness(333098297181))],
+              "A shard is missing its independently verified control")
     prior=load(root/"prefix.json")
     check(prior["inclusive_indices"]==[125000000001,150000000000]
           and prior["tested_indices"]==25000000000
