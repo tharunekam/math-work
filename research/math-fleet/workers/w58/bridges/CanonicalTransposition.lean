@@ -1,6 +1,12 @@
 import Transposition
 import OMAReductions.R_Erdos86_erdos_86_R2
 
+/-!
+# Coordinate-symmetric subgraphs of the upstream hypercube
+
+This file translates the directed-incidence bound into the canonical edge count.
+-/
+
 open scoped BigOperators Classical SimpleGraph
 open SimpleGraph
 

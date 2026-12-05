@@ -93,7 +93,28 @@ theorem card_le_factor_choose {I K : Type*} [Fintype I] [Fintype K]
         simp [diag]
       · simp [e, off i j e]
 
+/-- Taking coordinates in the image gives the bound directly in terms of the
+ordinary real rank, including in dimension zero. -/
+theorem card_le_rank_choose {I : Type*} [Fintype I] (M : Matrix I I ℝ)
+    (diag : ∀ i, M i i = 1)
+    (off : ∀ i j, i ≠ j → M i j * M j i = 0) :
+    Fintype.card I ≤ (M.rank + 1).choose 2 := by
+  classical
+  let f := M.mulVecLin
+  let b := Pi.basisFun ℝ I
+  let e := Module.finBasis ℝ (LinearMap.range f)
+  let A := LinearMap.toMatrix e b (LinearMap.range f).subtype
+  let B := LinearMap.toMatrix b e f.rangeRestrict
+  have factor : A * B = M := by
+    dsimp only [A, B]
+    rw [← LinearMap.toMatrix_comp]
+    exact M.toMatrix'_mulVecLin
+  have result := card_le_factor_choose A B
+    (by simpa only [factor] using diag) (by simpa only [factor] using off)
+  simpa only [Fintype.card_fin] using result
+
 end Erdos86.SymmetricFooling
 
 #print axioms Erdos86.SymmetricFooling.card_le_symmetric_coordinates
 #print axioms Erdos86.SymmetricFooling.card_le_factor_choose
+#print axioms Erdos86.SymmetricFooling.card_le_rank_choose

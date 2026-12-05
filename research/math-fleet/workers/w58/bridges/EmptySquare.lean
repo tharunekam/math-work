@@ -1,5 +1,12 @@
 import OMAReductions.R_Erdos86_erdos_86_R2
 
+/-!
+# Empty squares and the Erdős 86 density threshold
+
+The pinned R2 face-count identity gives the original density conclusion for
+subgraphs that meet every coordinate square.
+-/
+
 open Finset SimpleGraph
 open scoped Classical BigOperators
 
