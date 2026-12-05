@@ -1,0 +1,58 @@
+{
+  "scope": "Independent checks of the W102 13-family quotient calculation and the three-family rank-four restriction.",
+  "replayed_commit": "54fd029851041014a572b4283e93e6291b974363",
+  "python_replay": "python quotient-bose-obstruction.py --check quotient-bose-obstruction.json",
+  "kernel_check": {
+    "method": "Enumerate every pair of independent projective points in F_3^6. Deduplicate the nine-element vector subspaces they span by sorted vector list. Enumerate one-dimensional kernels as {0,v,-v}. Work with minimum coset representatives for each prescribed direction and defect, independently of RREF projection matrices. Reject collapsed pairs first, then differing image defects on the same image direction.",
+    "outcomes": {
+      "rank5": {
+        "collapsed": 37,
+        "inconsistent": 290,
+        "consistent": 37
+      },
+      "rank4": {
+        "collapsed": 3888,
+        "inconsistent": 7123
+      }
+    }
+  },
+  "finite_check": {
+    "method": "Enumerate the actual 81 translates of each of the three rank-four triples. Build the third-point dictionary of their unordered pairs and replay the ordered finite certificate directly, independently of the defect implementation.",
+    "rank": 4,
+    "coordinate_order": "ternary integer, least-significant trit first",
+    "line_families": [
+      [
+        0,
+        32,
+        21
+      ],
+      [
+        0,
+        47,
+        19
+      ],
+      [
+        0,
+        36,
+        35
+      ]
+    ],
+    "prescribed_distinct_blocks": 243,
+    "prescribed_distinct_pairs": 729,
+    "conflicting_pairs": 0,
+    "seed": [
+      14,
+      5,
+      54
+    ],
+    "first_join": [
+      5,
+      54,
+      75
+    ],
+    "distinct_certified_blocks": 25,
+    "points_forced_by_certificate": 28,
+    "points_in_full_closure": 81
+  },
+  "conclusion": "In every Steiner triple system containing an injective incidence-preserving copy of the displayed 25-block finite partial system, the displayed noncollinear seed generates at least 28 points. The case with every generated plane of cardinality 27 excludes this finite configuration. No ambient translation action is assumed. This rank-four positive example restricts first to original families 6,7,11; no rank-four quotient preserving all 13 line families consistently and nondegenerately exists."
+}
