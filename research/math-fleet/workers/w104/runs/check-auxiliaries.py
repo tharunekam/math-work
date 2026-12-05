@@ -19,10 +19,11 @@ modules = {
     "derivative-moments": [
         "PairMomentGap", "FibreEnumeration", "FibreMomentCriterion",
         "PackedDerivative", "Packed42Witness", "SlicePigeonhole", "ReflectedBudget",
-        "DerivativeMoments",
+        "DerivativeMoments", "FourSubmasks",
     ],
     "fixed-exponents": ["CompatibleDegree", "CubicFixedOutput"],
-    "quadratic-census/two-q-plus-three": ["SliceObstruction"],
+    "quadratic-census/two-q-plus-three": ["SliceObstruction", "AntipodalParameters", "CubicBaseFour", "ProjectiveRoots"],
+    "quadratic-census/cubic-lcm": ["SupportGluing"],
 }
 allowed_axioms = {"Quot.sound", "propext", "Classical.choice"}
 failed = []
@@ -41,15 +42,15 @@ with tempfile.TemporaryDirectory() as directory:
             (receipt_dir / f"{name}.stdout").write_text(stdout)
             (receipt_dir / f"{name}.stderr").write_text(stderr)
             declarations = re.findall(r"^#print axioms (\S+)", source.read_text(), re.MULTILINE)
-            reports = {}
-            for decl in declarations:
-                report = re.search(rf"'{re.escape(decl)}' depends on axioms:\s*\[([^\]]*)\]", stdout)
-                if report:
-                    reports[decl] = [x.strip() for x in report[1].split(",") if x.strip()]
-                elif re.search(rf"'{re.escape(decl)}' does not depend on any axioms", stdout):
-                    reports[decl] = []
+            reports = {decl: [x.strip() for x in ax.split(",") if x.strip()]
+                       for decl, ax in re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", stdout)}
+            reports.update({decl: [] for decl in
+                            re.findall(r"'([^']+)' does not depend on any axioms", stdout)})
+            def printed_once(request):
+                return sum(1 for full in reports if full == request or full.endswith("." + request)) == 1
             accepted = (process.returncode == 0 and (stage / f"{name}.olean").is_file()
                         and bool(declarations) and len(reports) == len(declarations)
+                        and all(printed_once(request) for request in declarations)
                         and all(set(axs) <= allowed_axioms for axs in reports.values()))
             evidence = {"file": source.relative_to(runs).as_posix(),
                         "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest(),

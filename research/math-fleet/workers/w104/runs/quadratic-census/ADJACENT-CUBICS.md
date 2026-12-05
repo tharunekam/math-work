@@ -1,10 +1,10 @@
 # Effective six-point exclusions for adjacent cubic support and higher weights
 
-Suppose n is even and f(x)=x^(2^k+3) on GF(2^n), with k≥2. If n≥8k+4, then some derivative fiber has size at least six. This excludes growing non-antipodal cubic exponents as well as each fixed exponent for sufficiently large n.
+Suppose n is even and f(x)=x^(2^k+3) on GF(2^n), with k≥2. If n≥6k+2, then some derivative fiber has size at least six. This excludes growing non-antipodal cubic exponents as well as each fixed exponent for sufficiently large n.
 
 The same argument applies without a binary-weight hypothesis. Write d≥7 for a positive integer congruent to 3 modulo 4 in the set M of Aubry, Herbaut and Voloch, D=d−1, and Q=2^n. A sufficient bound for a six-point fiber of x^d is
 
-    √Q ≥ D⁴+8.
+    √Q ≥ 10+2(D−5)(D−2)(D−4).
 
 Their roots-of-unity test in Proposition 3.11 decides membership in M. Proposition 5.2(ii) includes all d=2^k+2^s+1 for k>s≥1, so in particular the adjacent case s=1. Their Theorems 5.3 and 5.5 prove the stronger value d−1 for each fixed eligible d once n is sufficiently large. Here we use only three pairs of roots to get an explicit field-size bound. [Aubry, Herbaut and Voloch, *Maximal differential uniformity polynomials*, Sections 3–5](https://arxiv.org/pdf/1708.01940)
 
@@ -16,15 +16,30 @@ Let t be transcendental over F. Proposition 4.1 of the cited paper gives a regul
 
 ## A three-root curve
 
-Choose generic roots x,y,z of H(X)−t from three different pairs under X↦X+1. There are D/2≥3 pairs since the generic fiber is separable. The intermediate field F(x,y,z) contains t=H(x), has transcendence degree one and has F as its full field of constants. Its affine image in three-space is therefore a geometrically irreducible curve over F. It is a component of H(X)=H(Y)=H(Z): these equations have dimension one, being finite over the X-line since H is monic. The projective curve has degree δ≤D² by Bézout. In fact the two degree-D homogenizations have only finitely many common points at infinity, given by X^D=Y^D=Z^D, so they have no common component of dimension two there either.
+Choose generic roots x,y,z of H(X)−t from three different pairs under X↦X+1. There are D/2≥3 pairs since the generic fiber is separable. The intermediate field F(x,y,z) contains t=H(x), has transcendence degree one and has F as its full field of constants. Its affine image in three-space is therefore a geometrically irreducible curve over F.
 
-The normalization has genus at most (δ−1)(δ−2)/2, by the usual plane genus bound after generic birational plane projection over the algebraic closure. Hasse–Weil therefore gives at least Q+1−(δ−1)(δ−2)√Q rational points. Delete the hyperplane at infinity and the six affine collision hyperplanes X=Y, X=Y+1 and the analogous pairs X,Z and Y,Z. None contains this component by its choice of generic roots. Each hyperplane cuts a divisor of degree δ, so their pullbacks remove at most 7δ points of the normalization. A remaining rational point supplies three disjoint rational pairs, hence six equal derivatives.
+To bound the genus, remove the compulsory diagonal components at the outset. Use the two polynomials
 
-If S=√Q≥D⁴+8, the lower bound exceeds 8S, which exceeds 7δ for D≥6. More generally for d=2^k+3, k≥3, one has D=2^k+2≤(5/4)2^k. For n≥8k+4 one has S≥4·2^(4k)>D⁴+8. For k=2 and n≥20, S≥1024 and D=6. Although 1024 < 6⁴+8, the exact genus bound with δ≤36 gives Q+1−(δ−1)(δ−2)√Q, which is still negative at this endpoint. Instead use the special fact below for k=2.
+    K(X,Y)=(H(X)+H(Y))/((X+Y)(X+Y+1)),
+    J(X,Y,Z)=(K(X,Z)+K(X,Y))/((Z+Y)(Z+Y+1)).
+
+Because H(Y+1)=H(Y) and the two denominator factors are swapped by this translation, K is a polynomial invariant under Y↦Y+1. Thus J is also a polynomial. Their total degrees are A=D−2 and B=D−4; they are monic in Y and Z, respectively. Three generic representatives from different pairs satisfy both equations. Conversely, over a generic X, K has exactly the distinct roots of H(Y)=H(X) apart from X,X+1. With such a Y, J has exactly these roots apart from Y,Y+1. Every generic fiber of the two equations therefore consists of distinct points.
+
+Work over the algebraic closure to estimate genus. Homogenize these two equations in projective three-space. At infinity, X=0 forces Y=0 and then Z=0 by their monic highest terms, so all points at infinity have X≠0. Setting X=1 leaves only finitely many Y,Z by the monic equations. On the affine chart, the equations are finite over the X-line. Thus their projective intersection has dimension one, is a complete intersection of degrees A,B, and has no component at infinity. Each component dominates the X-line because every fiber is finite. The generic separability just shown gives generic reducedness, and a complete intersection has no embedded components, hence the whole curve is reduced.
+
+This projective complete intersection is connected and has arithmetic genus
+
+    p_a=1+AB(A+B−4)/2=1+(D−5)(D−2)(D−4).
+
+These standard complete-intersection formulas also follow from the Koszul resolution of the two homogeneous equations in projective three-space. Since the curve is reduced and connected, the normalization formula for arithmetic genus gives p_a at least the sum of the genera of its irreducible components. Indeed a singular point with r branches has delta invariant at least r−1, and connectedness forces the total branch count correction to be at least the number of components minus one. Our three-root component therefore has degree δ≤AB and normalization genus g≤p_a.
+
+Hasse–Weil gives at least Q+1−2g√Q rational points on that normalization. Delete the hyperplane at infinity and the six affine collision hyperplanes X=Y, X=Y+1 and the analogous pairs X,Z and Y,Z. None contains this component by its choice of generic roots. Each cuts a divisor of degree δ, so their pullbacks remove at most 7δ points. A remaining rational point supplies three disjoint pairs and hence six equal derivatives.
+
+If S=√Q≥2p_a+8, the lower bound is at least 8S+1>7δ. For d=2^k+3 put V=2^k≥4. Then p_a=1+(V−3)V(V−2) and δ≤V(V−2). At n≥6k+2 we have S≥2V³≥2p_a+8, proving the claimed field-size bound.
 
 ## The exponent seven at the endpoint
 
-For d=7 and three chosen pairs there is a linear relation among x,y,z. The three associated roots U=x²+x, V=y²+y, W=z²+z of the monic cubic G(Z)−t have U+V+W=0. Thus x+y+z is binary, and the chosen component lies in one of the two planes Z=X+Y or Z=X+Y+1. Within this plane it also satisfies H(X)=H(Y). Consequently its degree is at most six: the latter equation is nonzero on the plane and has degree six. Its normalization has genus at most ten. The same seven deleted hyperplanes remove at most 42 points. Thus Q+1−20√Q>42 whenever √Q≥32. In particular the stated n≥20 bound holds for k=2 (indeed even n≥10 suffices).
+For d=7 and three chosen pairs there is a linear relation among x,y,z. The three associated roots U=x²+x, V=y²+y, W=z²+z of the monic cubic G(Z)−t have U+V+W=0. Thus x+y+z is binary, and the chosen component lies in one of the two planes Z=X+Y or Z=X+Y+1. Within this plane it also satisfies K(X,Y)=0. This polynomial is monic in Y of degree four and does not vanish identically on the plane. The three-root component has degree at most four and its normalization genus at most three. The same seven deleted hyperplanes remove at most 28 points. Thus Q+1−6√Q>28 whenever √Q≥16. This proves a six-point fiber in every even n≥8. At n=6, every x∈GF(8) outside 0,1 gives (x+1)^7+x^7=0, providing six distinct inputs. The sixth and all larger even dimensions are therefore covered for exponent seven. Since H has degree six, the resulting uniformity is exactly six throughout.
 
 ## A dimension-independent elementary screen
 
