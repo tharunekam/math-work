@@ -15,9 +15,8 @@ theorem prepare_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edg
   have more := outer_more tour (inputWeight n w) o limit s pc (by rw [reg.n6,reg.n2]; omega)
   let v := {s with pc:=40}
   have setup := matrix_start tour (inputWeight n w) o limit v rfl
-  let z : Registers := {s with pc:=44, natReg:=Function.update s.natReg 7 0,
-    realReg:=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)}
-  have nz (i : Nat) (ne : i≠7) : z.natReg i=s.natReg i := Function.update_of_ne ne .. 
+  let z : Registers := {s with pc:=44, natReg:=Function.update s.natReg 7 0, realReg:=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)}
+  have nz (i : Nat) (ne : i≠7) : z.natReg i=s.natReg i := Function.update_of_ne ne ..
   have rz (i : Nat) (ne : i≠6) : z.realReg i=s.realReg i := Function.update_of_ne ne ..
   have zreg : RoundRegs tour n w first a b U out z :=
     reg.transfer (fun i hi => nz i (by omega)) (fun i hi => rz i (by omega))
