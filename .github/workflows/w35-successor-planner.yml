@@ -1,0 +1,60 @@
+name: W35 exact recovery lease proposal
+on:
+  push:
+    branches: [research/math-fleet/w35-successor-planner]
+    paths: [.github/workflows/w35-successor-planner.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Run the pinned official operations planner (read only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          export GIT_TERMINAL_PROMPT=0
+          git fetch --no-tags --depth=1 --filter=blob:none origin refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control refs/heads/research/math-fleet/w35:refs/remotes/origin/research/math-fleet/w35
+          python3 - <<'PY'
+          import datetime as dt
+          import hashlib, json, pathlib, subprocess
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+          root = pathlib.Path("tools/agent_claims.py")
+          assert git("hash-object", str(root)).decode().strip() == "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+          target = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1"
+          worker = git("rev-parse", "refs/remotes/origin/research/math-fleet/w35").decode().strip()
+          assert worker == "ff0eea774221bb24029d4d10696b9792c750980a", "Worker advanced; reconcile rather than recover blindly"
+          heads = {}
+          for label, branch, path in [
+              ("ops", "agent-operations", "research/agent-operations/CONTROL.json"),
+              ("legacy", "math-fleet-control", "research/math-fleet/CONTROL.json")]:
+              head = git("rev-parse", "refs/remotes/origin/" + branch).decode().strip()
+              blob = git("rev-parse", head + ":" + path).decode().strip()
+              raw = git("show", head + ":" + path)
+              pathlib.Path(label + ".json").write_bytes(raw)
+              heads[label] = (head, blob)
+          previous = json.loads(pathlib.Path("ops.json").read_bytes())["tasks"]["lefttosolve:" + target]
+          assert previous["run_id"] == "w35-20261204t1849z" and previous["generation"] == 1, "Previous owner changed"
+          action = {"op": "claim", "track": "lefttosolve", "task": target,
+                    "run_id": "w35-20261205t0047z-recovery",
+                    "now": dt.datetime.now(dt.UTC).isoformat().replace("+00:00", "Z")}
+          pathlib.Path("action.json").write_text(json.dumps(action))
+          out = subprocess.check_output(["python3", str(root), "--state", "ops.json",
+                    "--action", "action.json", "--head", heads["ops"][0], "--blob", heads["ops"][1],
+                    "--legacy-state", "legacy.json", "--legacy-head", heads["legacy"][0],
+                    "--legacy-blob", heads["legacy"][1]])
+          proposal = json.loads(out)
+          receipt = json.dumps({"worker_head": worker, "action": action, "proposal": proposal}, ensure_ascii=True, separators=(",", ":"))
+          print("W35_PLAN_SHA256", hashlib.sha256(receipt.encode()).hexdigest())
+          chunks = [receipt[i:i+3000] for i in range(0,len(receipt),3000)]
+          print("W35_PLAN_COUNT", len(chunks))
+          for i, c in enumerate(chunks):
+              print("W35_PLAN_CHUNK", i, json.dumps(c))
+          print("W35_PLAN_STATUS", proposal["status"], proposal["changed"])
+          PY
