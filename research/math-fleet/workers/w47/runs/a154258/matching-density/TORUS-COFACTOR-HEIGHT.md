@@ -1,0 +1,15 @@
+# Height of the four-cofactor obstruction
+
+Let q be prime. Apply the existing lifted-grid construction to normalized four-row matrices [1,x,x^-1,y,y^-1], with all row entries q-th roots. Each signed nonconstant maximal minor U is represented by an element of the integral cyclic group ring. Its coefficient sum is zero. For q≥11 its coefficient energy (sum of the squared integer coefficients) is at most 124. For q=7 it is at most 142.
+
+For the first two minors expand along the singleton x or x^-1 column. Each of at most four terms is a signed monomial translate of the three-row determinant with columns [1,y,y^-1]; the last two minors exchange x and y. Write the three retained exponents as a,b,c. A repeated exponent annihilates that determinant. Otherwise its six terms have signed differences with one orientation (a-b,b-c,c-a) positive and the reversed orientation negative, up to an overall sign. If the three exponents contain no three-term arithmetic progression then the three positive differences are distinct, and so are their negatives. This gives squared coefficient norm at most six. For an arithmetic progression over a prime q≥5, all three positive differences cannot be equal since they sum to zero and are nonzero; thus each sign contributes squared norm at most 2^2+1, and opposite-sign collisions can only reduce the total. This gives squared norm at most ten.
+
+If the four exponents have a repeat then at most two triples survive. If all are distinct and one triple is an arithmetic progression, apply an affine bijection to put it at {0,1,2}. A second triple would include the fourth exponent u and a pair taken from that three-set. The eligible completions outside the original set are 1/2,-1 for {0,1}, -2,4 for {0,2}, and 3/2,3 for {1,2}. The six residues are pairwise distinct for every prime q≥11 (clear denominators; the only possible odd prime differences are 3,5,7). Thus there are at most two AP triples total. For q=7 the maximum multiplicity among these six completions is two; hence at most three triples are APs.
+
+The triangle inequality in coefficient space now gives E(U)≤(2√10+2√6)^2=64+8√60<126 for q≥11, and E(U)≤(3√10+√6)^2=96+6√60<143 for q=7. Since each coefficient square is congruent to its coefficient modulo 2, E(U) is even, proving the stated integers.
+
+Let z be any primitive complex q-th root and D=U1 U2 ±5 U3 U4. By Parseval, Σ_{a=1}^{q−1} |U(z^a)|²=q E(U); the missing term at a=0 vanishes. Cauchy–Schwarz for the two products, followed by arithmetic versus geometric mean, yields
+
+   |Norm_Q(z)/Q D(z)| ≤ (6M q/(q−1))^(q−1),
+
+where M=124 for q≥11 and M=142 for q=7. This replaces the pre-existing bound 1536^(q−1) in the transfer of the cofactor product identity itself. Independent hypotheses for rank transfer and for obtaining four independent rows still apply. In particular, only replace the total threshold by the maximum of this new bound and any additional upstream rank-lifting bound. The computation of central flats and small prime orders is independent of this estimate.

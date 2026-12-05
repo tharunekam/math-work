@@ -76,7 +76,7 @@ int main(int argc, char** argv) {
     if (parity!="odd" && parity!="even") return 2;
     bool even_inputs=parity=="even";
     U lo=std::stoull(argv[1]), hi=std::stoull(argv[2]);
-    if(lo<5 || hi<lo || hi>1000000000000ULL) return 2;
+    if(lo<5 || hi<lo || hi>2000000000000ULL) return 2;
     U start=even_inputs ? (lo+1)/2 : lo/2;
     U stop=even_inputs ? hi/2+1 : (hi+1)/2;
     auto ps=trial_divisors(hi), ds=shifts(hi,even_inputs);

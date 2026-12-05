@@ -1,0 +1,51 @@
+name: W47 full interval through two trillion
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-a154258-two-trillion.yml
+      - research/math-fleet/workers/w47/runs/a154258/interval/hosted-2t/request.json
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w47/runs/a154258
+jobs:
+  boundary:
+    name: Verify prime sieve against direct endpoint checks
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -euo pipefail
+          src="$PACKET/odd-search/odd_segments.cpp"
+          test "$(git hash-object "$src")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          g++ -std=c++20 -O3 "$src" -o "$RUNNER_TEMP/sieve"
+          python3 "$PACKET/interval/hosted-2t/boundary.py" "$RUNNER_TEMP/sieve"
+  interval:
+    name: Interval shard ${{ matrix.shard }}
+    needs: boundary
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1,2,3,4,5,6,7,8,9,10]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Exhaust the exact statements in both parities
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PACKET/odd-search/odd_segments.cpp"
+          test "$(git hash-object "$src")" = 78b835f03613ca7a70b107dc9fadfcc5a52f00ee
+          g++ -std=c++20 -O3 "$src" -o "$RUNNER_TEMP/sieve"
+          dir="$PACKET/interval/hosted-2t"
+          {
+            echo "source=$GITHUB_SHA"
+            python3 "$dir/check.py" "$RUNNER_TEMP/sieve" "$dir/request.json" '${{ matrix.shard }}'
+          } | tee "$RUNNER_TEMP/receipt.log" | tee -a "$GITHUB_STEP_SUMMARY"
