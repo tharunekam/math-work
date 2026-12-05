@@ -8,10 +8,10 @@ namespace W68OddSidon
 
 open Finset W18Sidon
 
-variable {Γ : Type*} [AddCommGroup Γ] [Fintype Γ] [DecidableEq Γ]
+variable {Γ : Type*} [AddCommGroup Γ]
 
 /-- Multiplication by two on a finite abelian group of odd order is a bijection. -/
-theorem double_bijective (hodd : Odd (Fintype.card Γ)) :
+theorem double_bijective [Fintype Γ] (hodd : Odd (Fintype.card Γ)) :
     Function.Bijective (fun x : Γ => x + x) := by
   obtain ⟨m, hm⟩ := hodd
   have half (x : Γ) : (m + 1) • x + (m + 1) • x = x := by
@@ -25,6 +25,8 @@ theorem double_bijective (hodd : Odd (Fintype.card Γ)) :
     simpa only [smul_add, half] using congrArg (fun z : Γ => (m + 1) • z) h
   · intro x
     exact ⟨(m + 1) • x, half x⟩
+
+variable [Fintype Γ] [DecidableEq Γ]
 
 /-- Exactly one vertex loses its loop for each permitted sum. -/
 theorem count_removed_loops (A : Finset Γ) (hodd : Odd (Fintype.card Γ)) :
@@ -71,6 +73,7 @@ theorem regular_iff (A : Finset Γ) (hodd : Odd (Fintype.card Γ)) :
     · exact ⟨0, fun x => by simp [degree_sumGraph]⟩
     · exact ⟨(Finset.univ : Finset Γ).card - 1, fun x => by simp [degree_sumGraph]⟩
 
+omit [Fintype Γ] [DecidableEq Γ] in
 /-- A nontrivial group cannot be a strong Sidon set: zero has two decompositions. -/
 theorem univ_not_sidon [Nontrivial Γ] : ¬ IsSidon (Set.univ : Set Γ) := by
   intro h
