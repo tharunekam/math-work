@@ -110,7 +110,8 @@ theorem exists_away_genericLine_absolutelyIrreducible
   let RS := Bivariate.equivMvPolynomial S (P.map lamS.toRingHom)
   have hRS : RS.map (algebraMap S E) =
       Bivariate.equivMvPolynomial E (P.map (MvPolynomial.aeval Λ).toRingHom) := by
-    rw [RS, map_planePolynomial, Polynomial.map_map, hlam]
+    dsimp only [RS]
+    rw [map_planePolynomial, Polynomial.map_map, hlam]
   have hΛzero : ΛS 0 = X := by
     apply Polynomial.map_injective (algebraMap S E) hinj
     rw [hΛS]
@@ -121,12 +122,16 @@ theorem exists_away_genericLine_absolutelyIrreducible
     apply Polynomial.map_injective (algebraMap S E) hinj
     simp only [Polynomial.map_mul, Polynomial.map_add, Polynomial.map_C, Polynomial.map_X,
       hΛS, ← IsScalarTower.algebraMap_apply D S E]
-    exact genericLinePolynomialCoordinates_scaled _
-      (fun i => (map_ne_zero_iff _ (IsFractionRing.injective D E)).mpr (hp i)) i
+    have hpE (j : Fin n) : algebraMap D E (p j 0) ≠ 0 := by
+      intro h
+      exact hp j ((IsFractionRing.injective D E) (h.trans (map_zero _).symm))
+    exact genericLinePolynomialCoordinates_scaled (E := E) (n := n)
+      (fun i j => algebraMap D E (p i j)) hpE i
   obtain ⟨f, hf0, hf⟩ := MvPolynomial.exists_away_irreducible_map.{_, _, _, _, w}
     S E (AlgebraicClosure E) (Fin 2) RS (by
       rwa [← MvPolynomial.map_map, hRS])
   obtain ⟨⟨f₀, sf⟩, hf₀⟩ := IsLocalization.mk'_surjective (Submonoid.powers Δ) f
+  change IsLocalization.mk' S f₀ sf = f at hf₀
   have hf₀0 : f₀ ≠ 0 := by
     intro h
     subst f₀
@@ -153,8 +158,13 @@ theorem exists_away_genericLine_absolutelyIrreducible
     · apply mul_left_cancel₀ (Polynomial.C_ne_zero.mpr (hden j))
       have hh := congrArg (Polynomial.map φS.toRingHom) (hΛscaled j)
       simp only [Polynomial.map_mul, Polynomial.map_add, Polynomial.map_C,
-        Polynomial.map_X, hφS] at hh
-      rw [hh, genericLinePolynomialCoordinates_scaled _ hden j]
+        Polynomial.map_X] at hh
+      change C (φS (algebraMap D S (p j 0))) * (ΛS j.succ).map φS.toRingHom =
+        C (φS (algebraMap D S (p j 2))) + C (φS (algebraMap D S (p j 1))) * X at hh
+      simp only [hφS] at hh
+      rw [hh]
+      exact (genericLinePolynomialCoordinates_scaled (E := F) (n := n)
+        (fun i j => φ (p i j)) hden j).symm
   have hlamF :
       (mapRingHom φS.toRingHom).comp lamS.toRingHom =
         (MvPolynomial.aeval
@@ -164,13 +174,15 @@ theorem exists_away_genericLine_absolutelyIrreducible
           (genericLinePolynomialCoordinates (fun i j => φ (p i j))) := by
       apply MvPolynomial.algHom_ext
       intro i
-      simp [lamS, hΛF]
+      simpa only [AlgHom.comp_apply, lamS, MvPolynomial.aeval_X,
+        Polynomial.coe_mapAlgHom, AlgHom.toRingHom_eq_coe] using hΛF i
     exact congrArg AlgHom.toRingHom h
   have hRF : RS.map φS.toRingHom =
       Bivariate.equivMvPolynomial F
         (P.map (MvPolynomial.aeval
           (genericLinePolynomialCoordinates (fun i j => φ (p i j)))).toRingHom) := by
-    rw [RS, map_planePolynomial, Polynomial.map_map, hlamF]
+    dsimp only [RS]
+    rw [map_planePolynomial, Polynomial.map_map, hlamF]
   refine ⟨by rw [← hRF]; exact totalDegree_map_le _ _, ?_⟩
   have hunit : IsUnit ((algebraMap F (AlgebraicClosure F)).comp φS.toRingHom f) :=
     isUnit_iff_ne_zero.mpr (by simpa using hφSf)
