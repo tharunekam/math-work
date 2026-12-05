@@ -1,4 +1,5 @@
 """Record canonical proof objects and the public receipts governing two active proofs."""
+from datetime import datetime, timezone
 import html.parser
 import json
 import os
@@ -85,6 +86,7 @@ def main():
             proof_objects[path] = listed.split()[2] if listed else None
     query = parse.urlencode({"view":"earliest","paths":",".join(PATHS)})
     receipt = {
+        "observed_at":datetime.now(timezone.utc).isoformat(),
         "run":int(os.environ["GITHUB_RUN_ID"]),
         "workflow_commit":os.environ["GITHUB_SHA"],
         "canonical_base":base,
@@ -93,10 +95,13 @@ def main():
         "pending":public_page("/api/pending?"+query,True),
         "public_receipt_pages":{str(n):public_page("/r/"+str(n)) for n in [37827,37860]},
         "tableaux_desk":public_page("/p/mo-270482"),
-        "original_fleet_prs":[pr_summary(n) for n in [177886,179310,179759,193210]],
+        "original_fleet_prs":[pr_summary(n) for n in [177886,179310,179759,193210,193849]],
+        "earlier_tableaux_filing":pr_summary(198229),
     }
     out = Path("receipt.json")
-    out.write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    serialized = json.dumps(receipt,indent=2,ensure_ascii=False)
+    serialized = re.sub(r"(?i)\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b", "[identifier omitted]", serialized)
+    out.write_text(serialized+"\n",encoding="utf-8")
     print("Canonical revision",base,"proof objects",proof_objects)
     for key in ["signed_queue","pending"]:
         data=receipt[key]
