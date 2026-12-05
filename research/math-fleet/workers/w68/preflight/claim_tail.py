@@ -2,6 +2,10 @@
 import argparse
 import datetime as dt
 import hashlib
+import http.client
+import importlib.util
+import sqlite3
+import subprocess
 import json
 import os
 from pathlib import Path
@@ -75,6 +79,15 @@ class GitHub:
         self.next = 0
         self.pace = pace
 
+    def reserve(self):
+        delay=max(0.0,self.next-time.monotonic())
+        require(self.left>0 and time.monotonic()+delay+1<self.deadline,
+                "request or time budget exhausted; retry from a fresh tail")
+        time.sleep(delay)
+        self.left-=1
+        self.used+=1
+        self.next=time.monotonic()+self.pace
+
     def request(self, path, query=None):
         data = None if query is None else json.dumps(query).encode()
         headers = {"User-Agent": "math-work-w68-claim-tail", "Accept": "application/vnd.github+json"}
@@ -84,13 +97,7 @@ class GitHub:
             headers["Content-Type"] = "application/json"
         req = Request("https://api.github.com/" + path, data=data, headers=headers)
         for attempt in range(4):
-            delay = max(0.0, self.next - time.monotonic())
-            require(self.left > 0 and time.monotonic() + delay + 1 < self.deadline,
-                    "request or time budget exhausted; retry from a fresh tail")
-            time.sleep(delay)
-            self.left -= 1
-            self.used += 1
-            self.next = time.monotonic() + self.pace
+            self.reserve()
             try:
                 with urlopen(req, timeout=min(35, self.deadline-time.monotonic())) as r:
                     result = json.load(r)
@@ -99,7 +106,8 @@ class GitHub:
                                         max(0, float(r.headers["X-RateLimit-Reset"])-time.time()+1))
                     return result
             except HTTPError as exc:
-                detail = exc.read(512).decode(errors="replace")
+                try:detail=exc.read(512).decode(errors="replace")
+                except (http.client.IncompleteRead,OSError):detail="incomplete response body"
                 retry = exc.headers.get("Retry-After")
                 if retry and not retry.isdigit():
                     import email.utils
@@ -114,10 +122,10 @@ class GitHub:
                             float(reset)-time.time()+1 if exhausted and reset else 0,
                             60 if limited and not retry and not (exhausted and reset) else 0)
                 self.next = max(self.next, time.monotonic()+delay)
-            except (URLError, TimeoutError, ConnectionError) as exc:
+            except (http.client.IncompleteRead,json.JSONDecodeError,URLError,TimeoutError,ConnectionError) as exc:
                 self.next = max(self.next, time.monotonic()+2**attempt)
                 if attempt == 3:
-                    raise Incomplete(str(exc)) from exc
+                    raise Incomplete(f"{path}: {type(exc).__name__}: {exc}") from exc
         raise Incomplete("GitHub retries exhausted")
 
     def graphql(self, query, **variables):
@@ -215,10 +223,71 @@ def shape(s):
     return ({k: revision(v) for k,v in prs.items()}, refs, main)
 
 
+class CertifiedTrees:
+    """Use the exact bounded audit's immutable directory entries, including cached absences."""
+    def __init__(self,api,db,scope,fetch,helper):
+        self.api,self.db,self.scope,self.fetch,self.helper=api,db,scope,fetch,helper
+        self.hits=0
+        self.fetched=0
+
+    def get(self,repo,kind,tree_id):
+        tree_id=oid(tree_id)
+        row=self.db.execute("SELECT data FROM trees WHERE kind=? AND oid=?",(kind,tree_id)).fetchone()
+        if row:
+            self.hits+=1
+            return json.loads(row[0])
+        self.api.reserve()
+        try:
+            values,reason=self.fetch(self.helper,repo.split("/")[0],[tree_id],kind,self.scope,
+                                     timeout=max(1,min(45,int(self.api.deadline-time.monotonic()))))
+        except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
+            raise Incomplete(f"native {kind} tree {tree_id}: {exc}") from exc
+        require(tree_id in values,f"native {kind} tree {tree_id}: {reason or 'object missing'}")
+        value=values[tree_id]
+        with self.db:self.db.execute("INSERT INTO trees VALUES (?,?,?)",(kind,tree_id,json.dumps(value)))
+        self.fetched+=1
+        return value
+
+    def targets(self,repo,root):
+        directories=self.get(repo,"root",root)
+        require(set(directories)=={"proofs","reductions","statements"},"incomplete certified root")
+        hits={}
+        for kind,tree_id in directories.items():
+            if tree_id is not None:
+                matches=self.get(repo,kind,tree_id)
+                for path,entry in matches.items():
+                    require(path.startswith(kind+"/") and relevant(path) and isinstance(entry,dict)
+                            and entry.get("mode") and oid(entry.get("object")), "invalid certified target")
+                hits.update(matches)
+        return hits
+
+
+def certified_cache(api,cache_path,scope_path,source,initial):
+    audit_path=Path(__file__).resolve().parent.parent/"eligibility/audit.py"
+    spec=importlib.util.spec_from_file_location("bounded_eligibility",audit_path)
+    audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
+    scope_sha=audit.digest(scope_path)
+    prior=source/"research/math-fleet/workers/w67/preflight"
+    census=audit.module(prior/"parallel/census.py")
+    scope=census.Cohort(scope_path,scope_sha)
+    require(scope.canonical==initial["canonical_main"] and set(scope.targets)==set(TARGETS),"tail scope differs")
+    db=sqlite3.connect(cache_path.resolve().as_uri()+"?mode=rw",uri=True)
+    try:
+        key=json.dumps([1,NATIVE_SHA,scope_sha])
+        require(db.execute("SELECT value FROM spec").fetchall()==[(key,)],"tail cache scope differs")
+        return CertifiedTrees(api,db,scope,audit.fetch_trees,census.load_helper(prior/"pr_paths.py"))
+    except Exception:
+        db.close()
+        raise
+
+
 def tree_targets(api, repo, commit, cache):
     record = api.request(f"repos/{repo}/git/commits/{commit}")
     require(record.get("sha") == commit, "pinned commit identity mismatch")
     root = oid(record["tree"]["sha"])
+    certified=getattr(api,"certified",None)
+    if certified is not None:
+        return certified.targets(repo,root)
     def tree(ident, directory):
         key = (ident, directory)
         if key not in cache:
@@ -452,6 +521,8 @@ def main():
     p.add_argument("--initial-summary",required=True,type=Path)
     p.add_argument("--summary-sha256",required=True)
     p.add_argument("--output",required=True,type=Path)
+    p.add_argument("--eligibility-cache",type=Path)
+    p.add_argument("--checked-source",type=Path,default=Path("checked"))
     p.add_argument("--max-requests",default=360,type=int)
     p.add_argument("--minutes",default=12,type=float)
     p.add_argument("--pace",default=.6,type=float)
@@ -463,9 +534,18 @@ def main():
                  args.minutes*60,args.pace)
     try:
         summary, prs, refs = native_input(args.native_zip,args.initial_summary,args.summary_sha256)
+        if args.eligibility_cache:
+            api.certified=certified_cache(api,args.eligibility_cache,args.native_zip.parent/"scope.json",
+                                          args.checked_source,summary)
         report = run(api,summary,prs,refs,args.passes)
-    except (Incomplete, ValueError, OSError, KeyError, TypeError) as exc:
-        report = {"tail_complete":False,"claim_clearance":False,"error":str(exc),"finished":now()}
+    except (Incomplete,ValueError,OSError,KeyError,TypeError,http.client.HTTPException,sqlite3.Error) as exc:
+        report={"tail_complete":False,"claim_clearance":False,"error":f"{type(exc).__name__}: {exc}",
+                "requests":api.used,"finished":now()}
+    finally:
+        if getattr(api,"certified",None) is not None:
+            api.certified.db.close()
+    if getattr(api,"certified",None) is not None:
+        report["immutable_trees"]={"cache_hits":api.certified.hits,"git_fetches_verified":api.certified.fetched}
     report["initial_summary_sha256"] = args.summary_sha256
     args.output.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile(mode="w", dir=args.output.parent, delete=False) as f:
