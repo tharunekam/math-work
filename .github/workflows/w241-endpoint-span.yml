@@ -45,7 +45,7 @@ jobs:
           from pathlib import Path
           import re
           log=Path("result/lean.log").read_text()
-          declarations = ["choices_complete", "sevenSigns", "packets", "avoidsTrueFive", "hasFalseFive", "avoidsFalseSix", "noJoinedFourFour", "onlyJoinedFiveThree", "explicitChains"]
+          declarations = ["choices_complete", "sevenSigns", "packets", "avoidsTrueFive", "hasFalseFive", "avoidsFalseSix", "noJoinedFourFour", "onlyJoinedFiveThree", "explicitChains", "fourSigns", "fourPackets", "fourAvoidsTrueFive", "fourHasFalseFive", "fourAvoidsFalseSix", "fourNoJoinedFiveThree", "fourOnlyJoinedFourFour", "fourExplicitChains"]
           for declared in declarations:
               name = "'W241EndpointWitness." + declared + "'"
               if name + " does not depend on any axioms" in log:

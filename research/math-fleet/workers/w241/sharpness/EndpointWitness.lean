@@ -17,37 +17,47 @@ def choose2 (n : Nat) : Nat := n * (n - 1) / 2
 def choose3 (n : Nat) : Nat := n * (n - 1) * (n - 2) / 6
 
 /-- Increasing triples are ranked lexicographically in the 560-bit witness. -/
-def color (a b c : Nat) : Bool :=
+def colorFor (bits a b c : Nat) : Bool :=
   let i := (choose3 16 - choose3 (16 - a)) +
     (choose2 (15 - a) - choose2 (16 - b)) + (c - b - 1)
-  colorBits.testBit i
+  bits.testBit i
 
-def triple : List Nat → Bool
-  | [a, b, c] => color a b c
+abbrev color := colorFor colorBits
+
+def tripleFor (paint : Nat → Nat → Nat → Bool) : List Nat → Bool
+  | [a, b, c] => paint a b c
   | _ => false
 
-def packet : List Nat → Bool
+def packetFor (paint : Nat → Nat → Nat → Bool) : List Nat → Bool
   | [a, b, c, d] =>
-      let u := color a b c
-      let v := color a b d
-      let w := color a c d
-      let x := color b c d
+      let u := paint a b c
+      let v := paint a b d
+      let w := paint a c d
+      let x := paint b c d
       ((u == v) && (v == w)) || ((u == v) && (w == x)) || ((v == w) && (w == x))
   | _ => false
 
-def mono (bit : Bool) (s : List Nat) : Bool :=
-  (choices s 3).all (fun t => triple t == bit)
+abbrev packet := packetFor color
 
-def chain (bit : Bool) : List Nat → Bool
-  | a :: b :: c :: xs => (color a b c == bit) && chain bit (b :: c :: xs)
+def monoFor (paint : Nat → Nat → Nat → Bool) (bit : Bool) (s : List Nat) : Bool :=
+  (choices s 3).all (fun t => tripleFor paint t == bit)
+
+abbrev mono := monoFor color
+
+def chainFor (paint : Nat → Nat → Nat → Bool) (bit : Bool) : List Nat → Bool
+  | a :: b :: c :: xs => (paint a b c == bit) && chainFor paint bit (b :: c :: xs)
   | _ => true
+
+abbrev chain := chainFor color
 
 def points : List Nat := List.range 16
 
 /-- A bit at index 16p+q records the existence of a chain from p to q. -/
-def endpoints (bit : Bool) (size : Nat) : Nat :=
+def endpointsFor (paint : Nat → Nat → Nat → Bool) (bit : Bool) (size : Nat) : Nat :=
   (choices points size).foldl (fun mask s =>
-    if chain bit s then mask ||| (1 <<< (16 * s.headD 0 + s.getLastD 0)) else mask) 0
+    if chainFor paint bit s then mask ||| (1 <<< (16 * s.headD 0 + s.getLastD 0)) else mask) 0
+
+abbrev endpoints := endpointsFor color
 
 private theorem skip {xs s : List Nat} (a : Nat) (h : s ∈ choices xs s.length) :
     s ∈ choices (a :: xs) s.length := by
@@ -87,6 +97,33 @@ theorem onlyJoinedFiveThree :
 theorem explicitChains :
     chain false [3, 4, 5, 8, 15] = true ∧ chain true [3, 7, 15] = true := by decide +kernel
 
+def fourBits : Nat := 29484078038764205921806973081240850235256949361193617896557594315635513722864611869683154438719745295173330361204188256707687742218104324442738000584281485762076835932
+abbrev fourColor := colorFor fourBits
+
+theorem fourSigns :
+    [fourColor 6 7 8, fourColor 7 8 9, fourColor 6 7 9, fourColor 6 8 9,
+     fourColor 3 4 5, fourColor 10 11 12, fourColor 7 9 10] =
+    [true, false, true, true, false, true, false] := by decide +kernel
+
+theorem fourPackets : (choices points 4).all (packetFor fourColor) = true := by decide +kernel
+
+theorem fourAvoidsTrueFive : (choices points 5).any (monoFor fourColor true) = false := by decide +kernel
+
+theorem fourHasFalseFive : monoFor fourColor false [3, 5, 7, 11, 12] = true := by decide +kernel
+
+theorem fourAvoidsFalseSix : (choices points 6).any (monoFor fourColor false) = false := by decide +kernel
+
+theorem fourNoJoinedFiveThree :
+    (endpointsFor fourColor false 5 &&& endpointsFor fourColor true 3) = 0 := by decide +kernel
+
+theorem fourOnlyJoinedFourFour :
+    (endpointsFor fourColor false 4 &&& endpointsFor fourColor true 4) =
+    (1 <<< (16 * 1 + 13)) ||| (1 <<< (16 * 2 + 13)) := by decide +kernel
+
+theorem fourExplicitChains :
+    chainFor fourColor false [2, 4, 9, 13] = true ∧
+    chainFor fourColor true [2, 3, 11, 13] = true := by decide +kernel
+
 #print axioms choices_complete
 #print axioms sevenSigns
 #print axioms packets
@@ -96,4 +133,12 @@ theorem explicitChains :
 #print axioms noJoinedFourFour
 #print axioms onlyJoinedFiveThree
 #print axioms explicitChains
+#print axioms fourSigns
+#print axioms fourPackets
+#print axioms fourAvoidsTrueFive
+#print axioms fourHasFalseFive
+#print axioms fourAvoidsFalseSix
+#print axioms fourNoJoinedFiveThree
+#print axioms fourOnlyJoinedFourFour
+#print axioms fourExplicitChains
 end W241EndpointWitness

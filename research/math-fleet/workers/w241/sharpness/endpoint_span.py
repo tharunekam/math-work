@@ -14,16 +14,19 @@ from geometric_cnf import instance
 from geometric_models import check_model
 from replay import replay
 
-def source(span):
+def source(span44, span53=None):
+    if span53 is None:
+        span53 = span44
     variables, all_rows = instance()
     rows = [(key, c) for key, c in all_rows
-            if key[0] not in {"joined35", "joined44"} or key[2] - key[1] <= span]
+            if key[0] not in {"joined35", "joined44"} or
+            key[2] - key[1] <= (span44 if key[0] == "joined44" else span53)]
     text = f"p cnf {len(variables)} {len(rows)}\n" + "".join(
         " ".join(map(str, clause)) + " 0\n" for _, clause in rows)
     return text.encode(), rows
 
-def witness(solver):
-    raw, rows = source(11)
+def witness(solver, max44=11, max53=11, expected_span=12):
+    raw, rows = source(max44, max53)
     run = subprocess.run([solver, "-q"], input=raw, capture_output=True, timeout=120)
     if run.returncode != 10:
         raise ValueError("expected a model")
@@ -49,13 +52,17 @@ def witness(solver):
             if a in chains and b in chains:
                 endpoints.append({"lo":lo, "hi":hi, "false_chain":chains[a], "true_chain":chains[b]})
     minimum = min(pair["hi"] - pair["lo"] for pair in endpoints)
-    if minimum != 12:
+    if minimum != expected_span:
         raise ValueError(f"unexpected minimum span {minimum}")
+    for e in endpoints:
+        bound = max44 if len(e["false_chain"]) == 4 else max53
+        if e["hi"] - e["lo"] <= bound:
+            raise ValueError("geometric witness contradicts a required endpoint exclusion")
     return {"color_bits_lsb_first":hex(bits & ((1 << len(triples))-1)), "geometry":geometry,
             "all_endpoint_and_size_pairs":endpoints, "minimum_span":minimum}
 
-def refute(solver, checker, archive):
-    raw, rows = source(12)
+def refute(solver, checker, archive, span44=12, span53=12):
+    raw, rows = source(span44, span53)
     fds = [os.memfd_create(n) for n in ["span.cnf", "raw.lrat", "checked.lrat"]]
     cnf, raw_proof, proof = [Path(f"/proc/self/fd/{fd}") for fd in fds]
     try:
@@ -80,7 +87,8 @@ def refute(solver, checker, archive):
             with Path(archive).open("wb") as file:
                 with gzip.GzipFile(filename="", mode="wb", fileobj=file, mtime=0) as out:
                     out.write(data)
-        return {"span":12,"input_clauses":len(rows),"input_sha256":hashlib.sha256(raw).hexdigest(),
+        bounds = {"span": span44} if span44 == span53 else {"span44": span44, "span53": span53}
+        return {**bounds,"input_clauses":len(rows),"input_sha256":hashlib.sha256(raw).hexdigest(),
                 "solver_options":options,"solver_exit":result.returncode,"checker_exit":checked.returncode,
                 "checker_stdout":checked.stdout.decode(),"certificate_sha256":proof_digest,
                 "learned_clauses":data.count(b"\n"),"used_endpoint_rules":endpoints}
@@ -89,6 +97,17 @@ def refute(solver, checker, archive):
             os.close(fd)
 
 if __name__ == "__main__":
-    solver, checker = sys.argv[1:3]
-    report = {"lower_bound":witness(solver),"upper_bound":refute(solver, checker, sys.argv[3] if len(sys.argv)>3 else None)}
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("solver")
+    parser.add_argument("checker")
+    parser.add_argument("archive", nargs="?")
+    parser.add_argument("--separate", action="store_true", help="check the tight 4+4 and 5+3 bounds individually")
+    args = parser.parse_args()
+    if args.separate:
+        report = {"lower44": witness(args.solver, 10, 15, 11),
+                  "lower53": witness(args.solver, 15, 11, 12),
+                  "upper": refute(args.solver, args.checker, args.archive, 11, 12)}
+    else:
+        report = {"lower_bound":witness(args.solver),"upper_bound":refute(args.solver, args.checker, args.archive)}
     print(json.dumps(report, separators=(",",":")))
