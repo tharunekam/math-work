@@ -11,7 +11,7 @@ jobs:
   resolve:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 140
     outputs:
       heads_sha256: ${{ steps.source.outputs.heads_sha256 }}
     steps:
@@ -20,6 +20,20 @@ jobs:
           ref: ${{ github.sha }}
           sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
           persist-credentials: false
+      - name: Wait for the requested producer attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          request=research/math-fleet/workers/w67/preflight/parallel/shard-request.json
+          run=$(jq -er '.run | tostring | select(test("^[1-9][0-9]*$"))' "$request")
+          attempt=$(jq -er '.attempt | tostring | select(test("^[1-9][0-9]*$"))' "$request")
+          route="repos/$GITHUB_REPOSITORY/actions/runs/$run/attempts/$attempt"
+          while true; do
+            status=$(gh api "$route" --jq '.status')
+            if test "$status" = completed; then break; fi
+            sleep 30
+          done
       - name: Resolve the requested producer attempt
         id: source
         env:
