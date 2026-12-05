@@ -1,0 +1,80 @@
+name: W106 Erdős 687 deep-step refutations
+on:
+  push:
+    branches: [research/math-fleet/w106]
+    paths:
+      - .github/workflows/w106-deep-chain.yml
+      - 'research/math-fleet/workers/w106/deep-chain/**'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w106'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w106/deep-chain/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: LordMike/open-math-agents
+          ref: 2b02e01285390fc2b1b61aaa2dac04ff1495ccbc
+          path: prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /evidence/erdos687-iii-R1H2/disproof_R1.H2.R1.H2.R1.H2.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: fa859800816d3f5a8265d736c5c347aeea86adab
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos687.erdos_687.parts.iii.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H1.lean
+            /proofs/Erdos687.erdos_687.parts.iii.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib environment
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fLsS --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -100 ../results/cache.log; exit 1; }
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[]|[.name,.rev]|@tsv' lake-manifest.json)
+          lake build FormalConjectures/ErdosProblems/687.lean 2>&1 | tee ../results/import-build.log
+      - name: Compile the dependency chain and audit five theorem axiom lists
+        run: python3 -I evidence/research/math-fleet/workers/w106/deep-chain/check.py
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w106-deep-chain-${{ github.sha }}
+          path: results/
