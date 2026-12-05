@@ -1,0 +1,107 @@
+name: Verify ordered-triple transport lemmas against pinned Mathlib on Apple silicon
+on:
+  push:
+    branches: [research/math-fleet/w389]
+    paths: ['.github/workflows/w389-geometry-transport.yml']
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: macos-15
+    timeout-minutes: 55
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      LEAN: 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+    steps:
+      - name: Check out W389's finite-order embeddings
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d08dc3775a276c8a12f137c4dcd04ba663e53c65
+          path: e389
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w389/joint-parent/E107Geometry.lean
+      - name: Check out W840's color and order symmetries
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3d81f409894c6609f88544449b308c7902f09591
+          path: e840
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w840/corollaries/OrderedTripleSymmetry.lean
+      - name: Obtain the pinned Mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Authenticate and install the official Lean release
+        run: |
+          set -euo pipefail
+          mkdir -p receipt staged
+          test "$(uname -m)" = arm64
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          test "$(cat mathlib/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(git -C e389 rev-parse HEAD:research/math-fleet/workers/w389/joint-parent/E107Geometry.lean)" = b7f5c7714991b5f1b837b2d19db0058c88ff4940
+          test "$(git -C e840 rev-parse HEAD:research/math-fleet/workers/w840/corollaries/OrderedTripleSymmetry.lean)" = be6da7ec96f06cc78290d3b98c19e6e278ee8649
+          cp e389/research/math-fleet/workers/w389/joint-parent/E107Geometry.lean staged/
+          cp e840/research/math-fleet/workers/w840/corollaries/OrderedTripleSymmetry.lean staged/
+          echo 'af4cd08033884790e02ab1619be5bbdfb7b9e093fb6aafb19e42dc091c3c32ea  staged/E107Geometry.lean' | shasum -a 256 -c -
+          echo '943931342c9b429ab09e1d674b297b0ac97cdbac28acb7559503c60dd32b5ee6  staged/OrderedTripleSymmetry.lean' | shasum -a 256 -c -
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$archive"
+          bin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"
+          echo "$bin" >> "$GITHUB_PATH"
+          "$bin/lean" --version | tee receipt/lean-version.txt
+          grep -F "$LEAN" receipt/lean-version.txt
+          echo "$MATHLIB" > receipt/mathlib.txt
+      - name: Restore the complete imports at the pinned commit
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          lake exe cache get Mathlib > ../receipt/cache.log 2>&1 || { tail -90 ../receipt/cache.log; exit 1; }
+          df -h . > ../receipt/disk.txt
+      - name: Compile both original source files and audit every theorem
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,re,subprocess
+          root=Path.cwd()
+          out=root/"receipt";stage=root/"staged"
+          results={}
+          okay=True
+          for mod,count in (("E107Geometry",5),("OrderedTripleSymmetry",16)):
+              src=stage/(mod+".lean");obj=out/(mod+".olean")
+              cmd=["lake","env","lean","-j1","-DautoImplicit=false","-DwarningAsError=true","--json","--root="+str(stage),"-o",str(obj),str(src)]
+              p=subprocess.run(cmd,cwd=root/"mathlib",capture_output=True,timeout=300)
+              raw=p.stdout+p.stderr;(out/(mod+".log")).write_bytes(raw)
+              audits={}
+              errors=[]
+              for line in raw.decode(errors="replace").splitlines():
+                  try:row=json.loads(line)
+                  except ValueError:continue
+                  if row.get("severity") in ("error","warning"):errors.append(row["data"])
+                  m=re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]",row.get("data","").strip())
+                  if m:audits[m[1]]=[s.strip() for s in m[2].split(",") if s.strip()]
+                  m=re.fullmatch(r"'([^']+)' does not depend on any axioms",row.get("data","").strip())
+                  if m:audits[m[1]]=[]
+              want=set(re.findall(r"(?m)^#print axioms ([\w.]+)$",src.read_text()))
+              passed=p.returncode==0 and obj.is_file() and len(want)==count and set(audits)==want and not errors and all(set(ax)<={"propext","Classical.choice","Quot.sound"} for ax in audits.values())
+              results[mod]={"accepted":passed,"command":cmd,"exit":p.returncode,"expected":count,"audits":audits,"diagnostics":errors,"sha256":hashlib.sha256(src.read_bytes()).hexdigest(),"stdout_sha256":hashlib.sha256(raw).hexdigest(),"olean_sha256":hashlib.sha256(obj.read_bytes()).hexdigest() if obj.is_file() else None}
+              print(mod,json.dumps(results[mod]),flush=True)
+              okay=okay and passed
+          (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
+          if not okay:raise SystemExit(1)
+          PY
+      - name: Archive compiler logs, hashes, commands and axiom lists
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: finite-triple-transport-${{ github.run_id }}
+          path: receipt/
