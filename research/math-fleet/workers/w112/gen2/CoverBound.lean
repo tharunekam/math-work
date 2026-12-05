@@ -42,7 +42,7 @@ theorem removable_at_equality_of_nonprivate {R : Family m} {r s : Face m}
 every candidate top face with at least three missing ridges. -/
 theorem registered_extension_of_bounded_cover {X R : Family m} (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
-    (ac : Acyclic X) (degree : ∀ r ∈ R, r.card=n) (budget : R.card≤m-n)
+    (ac : Acyclic X) (degree : ∀ r ∈ R, r.card=n) (budget : R.card ≤ m-n)
     (unused : ∀ r ∈ R, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
     (cover : Covered X R n) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
@@ -54,7 +54,7 @@ theorem registered_extension_of_bounded_cover {X R : Family m} (hn : 0<n)
     cases k with
     | zero => exact dimension_one X hX hd verts ac
     | succ p =>
-      by_cases lt : R.card<m-(p+2)
+      by_cases lt : R.card < m-(p+2)
       · exact registered_extension_of_small_cover (by omega) hX hd verts ac degree lt unused cover
       have eq : R.card=m-(p+2) := by omega
       by_cases apex : ∃ a : Fin m, ∀ r ∈ R, a ∉ r

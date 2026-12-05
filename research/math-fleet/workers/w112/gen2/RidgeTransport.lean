@@ -264,13 +264,13 @@ theorem fill_avoiding_of_removable {p : ℕ} (a : Fin m) {R : Family m} (order :
 /-- A family strictly smaller than the number of exterior vertices admits such
 an order in the original simplicial complex. -/
 theorem removable_of_small {R : Family m} (degree : ∀ r ∈ R, r.card=n)
-    (small : R.card<m-n) : Removable R := by
+    (small : R.card < m-n) : Removable R := by
   classical
   induction R using Finset.induction_on with
   | empty => exact .empty
   | @insert r P fresh ih =>
     have degP (s : Face m) (hs : s ∈ P) : s.card=n := degree s (Finset.mem_insert_of_mem hs)
-    have bound : P.card+1<m-n := by simpa only [Finset.card_insert_of_notMem fresh] using small
+    have bound : P.card+1 < m-n := by simpa only [Finset.card_insert_of_notMem fresh] using small
     exact Removable.insert (ih degP (by omega))
       (joined_of_small (degree r (Finset.mem_insert_self _ _)) fresh degP (by omega))
 

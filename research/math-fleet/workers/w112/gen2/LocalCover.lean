@@ -37,7 +37,7 @@ private theorem promote_edge {P : Family m} {r : Face m} {v w : Fin m}
     fun s hs sub => good s (Finset.mem_filter.mpr ⟨hs,close_of_sub sub⟩) sub⟩
 
 private theorem near_step {P : Family m} {r : Face m} (hr : r.card=n)
-    (fresh : r ∉ P) (deg : ∀ s ∈ P, s.card=n) (few : (near P r).card+2≤m-n) :
+    (fresh : r ∉ P) (deg : ∀ s ∈ P, s.card=n) (few : (near P r).card+2 ≤ m-n) :
     Joined P r ∧ ∃ a, Allowed P r a := by
   let L := near P r
   have sub : L ⊆ P := Finset.filter_subset _ _
@@ -58,7 +58,7 @@ private theorem near_step {P : Family m} {r : Face m} (hr : r.card=n)
       · exact degL _ old
     have bound : (insert r L).card ≤ m-n := by
       rw [Finset.card_insert_of_notMem nr]
-      change L.card+2≤m-n at few
+      change L.card+2 ≤ m-n at few
       omega
     obtain ⟨a,ar,only⟩ := W112.BoundaryCut.exists_private_coface (insert r L) degrees bound (Finset.mem_insert_self _ _)
     exact ⟨a,promote_allowed ⟨ar,fun s hs st => nr ((only s (Finset.mem_insert_of_mem hs) st) ▸ hs)⟩⟩
@@ -66,7 +66,7 @@ private theorem near_step {P : Family m} {r : Face m} (hr : r.card=n)
 /-- Degeneracy is expressed by the usual nonempty-induced-subfamily condition
 on the graph joining ridges at Johnson distance at most two. -/
 def LocallySparse (R : Family m) (n : ℕ) : Prop :=
-  ∀ Q : Family m, Q ⊆ R → Q.Nonempty → ∃ r ∈ Q, (near (Q.erase r) r).card+2≤m-n
+  ∀ Q : Family m, Q ⊆ R → Q.Nonempty → ∃ r ∈ Q, (near (Q.erase r) r).card+2 ≤ m-n
 
 theorem pivot_order_of_local_bound {R : Family m} (degree : ∀ r ∈ R, r.card=n)
     (sparse : LocallySparse R n) : PivotOrder R := by

@@ -13,7 +13,7 @@ variable {m n p : ℕ}
 graphs give an extension on exactly the registered vertex set. -/
 theorem extend_of_removable_small_cover {X R : Family m} (hX : IsComplex X)
     (hd : HasDim X (p+2)) (ac : Acyclic X) (a : Fin m)
-    (degree : ∀ r ∈ R, r.card=p+2) (budget : R.card≤m-(p+2))
+    (degree : ∀ r ∈ R, r.card=p+2) (budget : R.card ≤ m-(p+2))
     (order : Removable R)
     (unused : ∀ r ∈ R, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
     (cover : Covered X R (p+2)) :
@@ -33,7 +33,7 @@ theorem extend_of_removable_small_cover {X R : Family m} (hX : IsComplex X)
 top simplex is covered by one of fewer than m−n unused ridges. -/
 theorem registered_extension_of_small_cover {X R : Family m} (hn : 0<n)
     (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
-    (ac : Acyclic X) (degree : ∀ r ∈ R, r.card=n) (budget : R.card<m-n)
+    (ac : Acyclic X) (degree : ∀ r ∈ R, r.card=n) (budget : R.card < m-n)
     (unused : ∀ r ∈ R, ∀ v : Fin m, v ∉ r → insert v r ∉ X)
     (cover : Covered X R n) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
