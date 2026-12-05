@@ -7,7 +7,7 @@ import {pathToFileURL} from "node:url";
 // A height excess of one generates oblong donors with the same squared-square
 // contact system, including odd source sides. In that mode the limit bounds the
 // parent label, and every accepted result has area S*(S+1).
-function edgeSystem(side,tiles,joinedCrossings) {
+export function edgeSystem(side,tiles,joinedCrossings) {
  const edges=[];
  for(const [,x,y,w,h] of tiles)edges.push([0,x,y,y+h],[0,x+w,y,y+h],[1,y,x,x+w],[1,y+h,x,x+w]);
  const par=edges.map((e,i)=>i);
