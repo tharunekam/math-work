@@ -1,0 +1,76 @@
+name: W113 verify the 1776 explicit original N3 neighborhoods
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-original-n3-neighborhoods.yml
+      - research/math-fleet/workers/w113/transport/anchors/check-request.json
+concurrency:
+  group: w113-original-n3-neighborhoods
+  cancel-in-progress: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 130
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: worker
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/
+    - uses: ./worker/.github/actions/w113-modular-lean
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-kernel-shared
+        path: common
+        run-id: 47496871673
+        github-token: ${{ github.token }}
+    - name: Restore the checked Vega13 bridge and its original pinned imports
+      run: tar --zstd -xf common/kernel-shared.tar.zst
+    - name: Compile the literal data, radius theorem and original graph transport
+      run: |
+        set -euo pipefail
+        mkdir -p anchor-verdict
+        cp worker/research/math-fleet/workers/w113/transport/Transport.lean formal/
+        cp worker/research/math-fleet/workers/w113/transport/anchors/*.lean formal/
+        python3 -S - <<'PY'
+        import hashlib,json,os,re,subprocess,time
+        from pathlib import Path
+        ws=Path.cwd();formal=ws/"formal";out=ws/"anchor-verdict"
+        env=os.environ.copy()
+        for k,v in json.loads((ws/"support/runtime.json").read_text())["vars"].items():
+            env[k]=v.replace("@WORK@",str(ws)).replace("@TEMP@",env["RUNNER_TEMP"])
+        names=["H1N3AnchorNumbers","Transport","AnchorRadius","AnchorBridge","AnchorOriginal"]
+        report={}
+        for n in names:
+            cmd=["lean","-j1","-DautoImplicit=false","-o",n+".olean",n+".lean"]
+            log=out/(n+".log");start=time.monotonic()
+            with log.open("w") as f:r=subprocess.run(cmd,cwd=formal,env=env,stdout=f,stderr=subprocess.STDOUT)
+            report[n]={"command":cmd,"exit":r.returncode,"seconds":round(time.monotonic()-start,2),
+                  "source_sha256":hashlib.sha256((formal/(n+".lean")).read_bytes()).hexdigest()}
+            (out/"modules.json").write_text(json.dumps(report,indent=2)+"\n")
+            if r.returncode:
+                raise RuntimeError(n+": "+log.read_text()[-2500:])
+        log=(out/"AnchorOriginal.log").read_text()
+        m=re.search(r"N3Anchor\.original_sparse_half_near_anchor'? depends on axioms:\s*\[([^\]]*)\]",log,re.S)
+        assert m
+        axioms=sorted(k.strip() for k in m[1].split(","))
+        assert set(axioms)<={"propext","Classical.choice","Quot.sound"}
+        (out/"original-verdict.json").write_text(json.dumps({"anchors":1776,"l1_radius":"42/3025",
+            "worst_ordered_cost":"4/121","axioms":axioms,"native_graph":"W113Vega13.Adj",
+            "input_commit":os.environ["GITHUB_SHA"],"lean":subprocess.check_output(["lean","--version"],text=True).strip()},indent=2)+"\n")
+        PY
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w113-n3-neighborhoods-${{ github.sha }}
+        path: anchor-verdict/
+        if-no-files-found: warn
+        retention-days: 14

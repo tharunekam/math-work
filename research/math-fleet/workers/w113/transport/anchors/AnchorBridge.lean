@@ -22,8 +22,7 @@ private theorem sum13 {T : Type*} [AddCommMonoid T] (f : Fin 13 → T) : (∑ i,
 
 private theorem vector_mass (d : Nat) (x : Array Nat) :
     (∑ i, vector d x i) = (mass x : ℝ) / d := by
-  simp only [sum13, vector, mass, Nat.cast_add, add_div]
-  rfl
+  simp only [sum13, vector, mass, Nat.cast_add, add_div] <;> rfl
 
 private theorem row0 (v : Fin 13 → ℝ) : (∑ j, if G 0 j then v 0 * v j else 0) = v 0 * (v 2 + v 3 + v 5 + v 8) := by
   rw [sum13]

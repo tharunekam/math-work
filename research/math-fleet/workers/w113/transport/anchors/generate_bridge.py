@@ -27,8 +27,7 @@ def vector (d : Nat) (x : Array Nat) (i : Fin 13) : ℝ := (coord x i.val : ℝ)
 body += 'private theorem sum13 {T : Type*} [AddCommMonoid T] (f : Fin 13 → T) : (∑ i, f i) = '+ ' + '.join(f'f {i}' for i in range(13))+' := by\n  simp [Fin.sum_univ_succ] <;> ac_rfl\n\n'
 body += """private theorem vector_mass (d : Nat) (x : Array Nat) :
     (∑ i, vector d x i) = (mass x : ℝ) / d := by
-  simp only [sum13, vector, mass, Nat.cast_add, add_div]
-  rfl
+  simp only [sum13, vector, mass, Nat.cast_add, add_div] <;> rfl
 
 """
 for i in range(13):
