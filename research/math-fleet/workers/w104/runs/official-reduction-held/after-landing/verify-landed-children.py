@@ -31,7 +31,10 @@ def main():
     p.add_argument('--evidence-root', required=True, type=Path)
     p.add_argument('--results', required=True, type=Path)
     p.add_argument('--nested', action='store_true', help='verify H4.R1.H1 against both canonical reductions')
+    p.add_argument('--nested-reduction', action='store_true', help='verify the H2 reduction against both canonical ancestors')
     args = p.parse_args()
+    if args.nested and args.nested_reduction: p.error('select a single later slot')
+    later = args.nested or args.nested_reduction
     checker, formal, results = (path.resolve() for path in (args.checker, args.formal, args.results))
     results.mkdir(parents=True, exist_ok=True)
     if any(results.iterdir()):
@@ -44,11 +47,11 @@ def main():
         origin = git(checker, 'remote', 'get-url', 'origin').removesuffix('.git')
         require(origin == 'https://github.com/lefttosolve2/open-math-agents', 'wrong canonical origin')
         held = json.loads(args.manifest.read_bytes())
-        nested = held['separate_prerequisite']
-        parents = nested['canonical_parents'] if args.nested else [held['prerequisite']]
+        nested = held['next_nested_reduction' if args.nested_reduction else 'separate_prerequisite']
+        parents = nested['canonical_parents'] if later else [held['prerequisite']]
         parent = parents[-1]
         expected_parents = ['reductions/oeis-a401119.R1.lean']
-        if args.nested:
+        if later:
             expected_parents.append('reductions/oeis-a401119.R1.H4.R1.lean')
         require([entry['path'] for entry in parents] == expected_parents, 'wrong canonical ancestry')
         ancestors = {}
@@ -60,9 +63,9 @@ def main():
             ancestors[path] = ancestor['git_blob']
         report.update(canonical_prerequisite_landed=True, canonical_ancestors=ancestors,
                       parent_blob=parent['git_blob'], parent_sha256=parent['sha256'])
-        if args.nested:
+        if later:
             children = [nested]
-            expected = {'proofs/oeis-a401119.R1.H4.R1.H1.lean'}
+            expected = {'reductions/oeis-a401119.R1.H4.R1.H2.R1.lean' if args.nested_reduction else 'proofs/oeis-a401119.R1.H4.R1.H1.lean'}
         else:
             children = held['children']
             expected = {f'proofs/oeis-a401119.R1.H{k}.lean' for k in range(1, 4)}
@@ -79,7 +82,7 @@ def main():
         report.update(formal=formal_commit, toolchain=(formal / 'lean-toolchain').read_text().strip())
         env = {k: v for k, v in os.environ.items() if not k.startswith(('OMA_', 'GH_', 'GITHUB_', 'ACTIONS_'))}
         env['OMA_FC'] = str(formal)
-        if args.nested:
+        if later:
             folder = results / 'ancestry'
             folder.mkdir()
             for ancestor in parents:

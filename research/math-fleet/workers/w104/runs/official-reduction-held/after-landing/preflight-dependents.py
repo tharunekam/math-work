@@ -48,16 +48,20 @@ def main():
     p.add_argument('--upstream', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--nested', action='store_true', help='check the later leaf needing both canonical reductions')
+    p.add_argument('--nested-reduction', action='store_true', help='check the later reduction needing both canonical ancestors')
     args = p.parse_args()
+    if args.nested and args.nested_reduction: p.error('select a single later slot')
     held = json.loads(args.held.read_bytes())
-    nested = held['separate_prerequisite']
-    parents = nested['canonical_parents'] if args.nested else [held['prerequisite']]
+    nested = held['next_nested_reduction' if args.nested_reduction else 'separate_prerequisite']
+    later = args.nested or args.nested_reduction
+    parents = nested['canonical_parents'] if later else [held['prerequisite']]
     parent = parents[-1]
-    source_rows = [nested] if args.nested else held['children']
+    source_rows = [nested] if later else held['children']
     children = [row['path'] for row in source_rows]
     solved_root = 'proofs/oeis-a401119.lean'
     solved_h4 = 'proofs/oeis-a401119.R1.H4.lean'
-    targets = children + [solved_root, solved_h4]
+    solved_h2 = 'proofs/oeis-a401119.R1.H4.R1.H2.lean'
+    targets = children + [solved_root, solved_h4, solved_h2]
     def git(*cmd):
         return subprocess.check_output(['git', '-C', args.upstream, *cmd])
     if git('remote','get-url','origin').decode().strip().removesuffix('.git') != 'https://github.com/' + REPO:
@@ -98,7 +102,8 @@ def main():
     for row in source_rows:
         path=row['path'];issues=conflicts(path)
         if files.get(solved_root):issues.append({'root_solved':files[solved_root]})
-        if row['slot'] in {'H4.R1', 'H4.R1.H1'} and conflicts(solved_h4):issues.append({'direct_H4_proof':conflicts(solved_h4)})
+        if row['slot'] in {'H4.R1', 'H4.R1.H1', 'H4.R1.H2.R1'} and conflicts(solved_h4):issues.append({'direct_H4_proof':conflicts(solved_h4)})
+        if row['slot'] == 'H4.R1.H2.R1' and conflicts(solved_h2): issues.append({'direct_nested_H2_proof': conflicts(solved_h2)})
         checked.append({'slot':row['slot'],'path':path,'issues':issues,'eligible':parent_ok and not issues})
     record={'checked_at':now.isoformat(),'upstream_commit':head,'parent_path':parent['path'],'parent_blob':files.get(parent['path']),
             'parent_verified':parent_ok,'verified_ancestors':verified_ancestors,'pending':pending,'signed_queue':queue,'owner_prs_surveyed':bool(own_future),'slots':checked}

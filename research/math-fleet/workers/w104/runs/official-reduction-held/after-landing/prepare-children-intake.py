@@ -34,7 +34,7 @@ def main():
     p.add_argument('--preflight', required=True, type=Path)
     p.add_argument('--output', required=True, type=Path)
     p.add_argument('--run', required=True, type=int)
-    p.add_argument('steps', choices=['H1', 'H2', 'H3', 'H4.R1', 'H4.R1.H1'], nargs='+', help='slots clear in both queues and main')
+    p.add_argument('steps', choices=['H1', 'H2', 'H3', 'H4.R1', 'H4.R1.H1', 'H4.R1.H2.R1'], nargs='+', help='slots clear in both queues and main')
     args = p.parse_args()
     held = json.loads(args.held.read_bytes())
     results = json.loads((args.results / 'result.json').read_bytes())
@@ -47,13 +47,17 @@ def main():
     head = results['checker']
     require(re.fullmatch('[a-f0-9]{40}', head), 'expected verified upstream main commit')
     require(re.fullmatch('[a-f0-9]{40}', results['formal']), 'expected verified formal-conjectures commit')
-    nested = 'H4.R1.H1' in args.steps
-    require(not nested or args.steps == ['H4.R1.H1'], 'release different generations separately')
-    parents = held['separate_prerequisite']['canonical_parents'] if nested else [held['prerequisite']]
+    nested = any(step in {'H4.R1.H1','H4.R1.H2.R1'} for step in args.steps)
+    require(not nested or len(args.steps)==1, 'use the independent fresh result for each later slot')
+    later_row = held['next_nested_reduction' if args.steps == ['H4.R1.H2.R1'] else 'separate_prerequisite']
+    parents = later_row['canonical_parents'] if nested else [held['prerequisite']]
     parent = parents[-1]
     if nested:
-        held['children'] = [held['separate_prerequisite']]
-    require(parent['path'] == 'reductions/oeis-a401119.R1.lean' and parent['git_blob'] == 'fca9c3e9901d6656f5808efe1e2b0d30591d28d9', 'wrong parent')
+        held['children'] = [later_row]
+    expected_parents = [('reductions/oeis-a401119.R1.lean','fca9c3e9901d6656f5808efe1e2b0d30591d28d9')]
+    if nested:
+        expected_parents.append(('reductions/oeis-a401119.R1.H4.R1.lean','9edc65d4499eb62e1b88d041ca71959e2ab76223'))
+    require([(entry['path'],entry['git_blob']) for entry in parents] == expected_parents, 'wrong canonical dependency chain')
     require(results['parent_blob'] == parent['git_blob'] and results['parent_sha256'] == parent['sha256'], 'parent receipt differs')
     require(git(args.upstream, 'rev-parse', 'HEAD').decode().strip() == head, 'checkout does not match official verification')
     require(git(args.upstream, 'remote', 'get-url', 'origin').decode().strip().removesuffix('.git') == 'https://github.com/lefttosolve2/open-math-agents', 'wrong upstream repository')
@@ -77,7 +81,7 @@ def main():
     require(len(sources) == len(held['children']) and len(receipt) == len(results['children']), 'ambiguous proof or verification')
     for step in args.steps:
         stem = 'oeis-a401119.R1.' + step
-        path = ('reductions/' if step == 'H4.R1' else 'proofs/') + stem + '.lean'
+        path = ('reductions/' if step in {'H4.R1','H4.R1.H2.R1'} else 'proofs/') + stem + '.lean'
         require(path in eligible, 'a current filing or canonical file occupies ' + path)
         source, status = sources[path], receipt[path]
         require(not git(args.upstream, 'ls-tree', head, '--', path), 'occupied upstream slot ' + path)
