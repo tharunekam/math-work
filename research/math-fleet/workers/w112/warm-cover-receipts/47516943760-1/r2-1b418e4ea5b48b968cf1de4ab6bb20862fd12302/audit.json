@@ -1,0 +1,77 @@
+{
+  "source_commit": "1b418e4ea5b48b968cf1de4ab6bb20862fd12302",
+  "accepted": false,
+  "commands": 17,
+  "sources": 14,
+  "declared": 13,
+  "audited": 9,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "TwoBlockShadow": "passed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "passed",
+    "ThreeDensity": "passed",
+    "ThreeBlockShadow": "compile-failed",
+    "ThreeBlockH1": "dependency-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "ThreeBlockShadow",
+      "exit_code": 1,
+      "stdout": "ThreeBlockShadow.lean:108:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  o \u2265 0\n  n \u2265 0\n  n - o \u2265 0\n  l \u2265 0\n  l + n \u2265 0\n  k \u2265 0\n  k + l + n \u2265 0\n  h \u2265 0\n  h - k - l - n \u2264 -1\n  h - n + o \u2265 0\n  g \u2265 0\n  f \u2265 3\n  f - g \u2265 1\n  e \u2265 0\n  e - f \u2264 -2\n  d \u2265 0\n  d - f \u2265 0\n  c \u2265 0\n  c - 3*f \u2265 -6\nwhere\n c := \u2191(#S)\n d := \u2191m\n e := \u2191i\n f := \u2191(#U)\n g := \u2191j\n h := \u2191((r + 2).choose (j + 1))\n k := \u2191((r + 1).choose j)\n l := \u2191(r.choose j)\n n := \u2191(r.choose (j + 1))\n o := \u2191((r - 1).choose j)\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.star_of_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.missing_count_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.extend_layer_of_few_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TwoBlockShadow.shadow_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.upper_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.maximal_lower_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingShadows.extend_lower_of_shadow_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ThreeDensity.count_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
