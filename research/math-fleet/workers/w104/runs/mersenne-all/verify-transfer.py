@@ -23,6 +23,8 @@ for module in ["FiberScaling", "Subfield", "AbsoluteArtinSchreier", "ModelBridge
     files.append((previous / (module + ".lean"), "FleetResearch/W23/A401119/" + module + ".lean"))
 files.extend((algebra / name, name) for name in ["FoldedMersenne.lean", "SixFromSlopes.lean"])
 files.append((packet / "CanonicalRunTransfer.lean", "CanonicalRunTransfer.lean"))
+files.append((algebra / "MersenneSlopes.lean", "MersenneSlopes.lean"))
+files.append((packet / "CanonicalShortRuns.lean", "CanonicalShortRuns.lean"))
 env = os.environ.copy()
 existing = [str(Path(x).resolve()) for x in env.get("LEAN_PATH", "").split(os.pathsep) if x]
 env["LEAN_PATH"] = os.pathsep.join([str(sources), *existing])
@@ -49,6 +51,8 @@ for source, name in files:
             ok = ok and found <= {"propext", "Quot.sound", "Classical.choice"}
     if name == "CanonicalRunTransfer.lean":
         ok = ok and len(audits) == 1 and "canonical_six_of_collision" in audits[0]
+    if name == "CanonicalShortRuns.lean":
+        ok = ok and len(audits) == 2 and any("canonical_six_short_run" in a for a in audits)
     records.append(dict(module=name, sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                         exit_code=proc.returncode, accepted=ok, axioms=audits))
     print(name, "accepted" if ok else "failed", flush=True)

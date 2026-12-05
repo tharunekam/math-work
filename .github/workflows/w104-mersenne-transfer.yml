@@ -6,11 +6,12 @@ on:
       - '.github/workflows/w104-mersenne-transfer.yml'
       - 'research/math-fleet/workers/w104/runs/mersenne-all/CanonicalRunTransfer.lean'
       - 'research/math-fleet/workers/w104/runs/mersenne-all/verify-transfer.py'
+      - 'research/math-fleet/workers/w104/runs/mersenne-all/CanonicalShortRuns.lean'
       - 'research/math-fleet/workers/w104/runs/h4-output-degrees/split-specializations/SixFromSlopes.lean'
       - 'research/math-fleet/workers/w104/runs/h4-output-degrees/split-specializations/FoldedMersenne.lean'
 concurrency:
   group: w104-mersenne-canonical
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

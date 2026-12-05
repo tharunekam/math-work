@@ -29,13 +29,15 @@ theorem canonical_six_of_collision {m : ℕ} (hm : m ≠ 0) (t : ℕ)
   have lift (z : GaloisField 2 m) : ∃ x : GaloisField 2 (m+m), tag x = f z := by
     apply (galoisField_artinSchreier_iff hN (f z)).2
     apply asTraceSum_double_of_fixed
-    letI : Fintype (GaloisField 2 m) := Fintype.ofFinite _
+    let : Fintype (GaloisField 2 m) := Fintype.ofFinite _
     have hz : z^(2^m)=z := by
       rw [←GaloisField.card 2 m hm,Nat.card_eq_fintype_card,FiniteField.pow_card]
     rw [←map_pow,hz]
   have transfer (w : GaloisField 2 m) (ew : asTraceSum t w = b*w) :
       partialTrace (f w) t = f b*f w := by
-    rw [map_trace f.toRingHom w t,ew,map_mul]
+    calc
+      partialTrace (f w) t = f (asTraceSum t w) := map_trace f.toRingHom w t
+      _ = f b * f w := by rw [ew,map_mul]
   obtain ⟨points,hi,hpoints⟩ := indexed_six_from_slopes t (f u) (f v) (f b)
     ((map_ne_zero f).mpr hu) ((map_ne_zero f).mpr hv)
     (fun e => hd (f.injective e)) (transfer u eu) (transfer v ev) (lift u) (lift v)
