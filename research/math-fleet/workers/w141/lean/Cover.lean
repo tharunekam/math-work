@@ -24,7 +24,7 @@ theorem neighbors_sub {W : Type*} {G : SimpleGraph W} [DecidableRel G.Adj]
     neighbors k E i ⊆ oldNeighborIds G xs fb (named xs fb i) := by
   intro j hj
   obtain ⟨hj, edge⟩ := mem_filter.mp hj
-  exact (oldNeighborIds_spec _ _ _ _ _).mpr ⟨h.length_eq ▸ mem_range.mp hj, linked_sound h edge⟩
+  exact (oldNeighborIds_spec _ _ _ _ _).mpr ⟨h.length_eq.symm ▸ mem_range.mp hj, linked_sound h edge⟩
 
 /-- A word whose consecutive pairs are recorded graph edges. Its last vertex cannot
 also be adjacent to its first when neither a four-cycle nor an eight-cycle exists. -/
@@ -45,7 +45,7 @@ theorem witnessed_sound {W : Type*} {G : SimpleGraph W} {xs : List W} {fb : W}
   have hend : word.getLast nonempty = j := by
     simpa [List.getLast?_eq_some_getLast nonempty] using finish
   have excluded := no_closing_edge G h4 h8 h.nodup fb word nonempty len nodup
-    (fun a ha => h.length_eq ▸ bound a ha) (chain.imp (fun he => linked_sound h he))
+    (fun a ha => h.length_eq.symm ▸ bound a ha) (chain.imp (fun _ _ he => linked_sound h he))
   simpa [hstart, hend] using excluded
 
 abbrev Blockers := List (ℕ × List ℕ)
@@ -81,7 +81,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
     apply mem_filter.mpr
     refine ⟨mem_range.mpr (h.length_eq ▸ jbound), ?_, ?_, ?_⟩
     · rintro rfl
-      exact G.loopless _ adj
+      exact (G.loopless.irrefl _) adj
     · intro hb
       have hmem : j ∈ blocks.map Prod.fst := by simpa [blockedIds] using hb
       obtain ⟨b, hb, he⟩ := List.mem_map.mp hmem
@@ -91,7 +91,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
         have eq := oldNeighborIds_eq_of_four G xs h.nodup fb (named xs fb j)
           (regular _) (neighbors_sub h j) full
         have mem := (oldNeighborIds_spec G xs fb (named xs fb j) i).mpr
-          ⟨h.length_eq ▸ hi, G.symm adj⟩
+          ⟨h.length_eq.symm ▸ hi, G.symm adj⟩
         rw [eq] at mem
         have back : linked E j i := (mem_filter.mp mem).2
         simpa [linked, Bool.or_comm] using back
