@@ -95,6 +95,14 @@ theorem entry_of_mem (tree : Catalogue) {m : Nat} (member : m ∈ tree.words) :
       exact ⟨left.size+i, by simp only [size]; omega,
         by simpa only [entry, if_neg hi, Nat.add_sub_cancel_left] using found⟩
 
+theorem combine_search {caps : Nat → Nat} {targets prior : List Nat} {r i code need : Nat}
+    (off : classify caps targets r (i+1) prior code need = true)
+    (on : allowed prior i = false ∨ classify caps targets r (i+1) (i::prior) (code+2^i) (need-1) = true) :
+    classify caps targets (r+1) i prior code need = true := by
+  rcases on with barred | permitted
+  · simp [classify, off, barred]
+  · simp [classify, off, permitted]
+
 theorem census_of_search {s : Nat → Bool} {n k : Nat} (tree : Catalogue)
     (hf : Free s n) (enough : k ≤ count s 0 n)
     (checked : classify id tree.words n 0 [] 0 k = true) :
