@@ -280,5 +280,58 @@
     "For n≥10^7 the width D is at least 8, so the cofactor tail starts at d=2, covers all middle decades, and reaches the large-cofactor residual without a gap.",
     "Summed the exact geometric series from d=2 and separately checked the smallest possible global power against the residual. The formal argument may relax the middle coefficient to 5 and still has strict positive slack."
   ],
-  "outcome": "mathematical_checks_passed_awaiting_source_binding"
+  "outcome": "mathematical_checks_passed_awaiting_source_binding",
+  "h2_core_check": {
+    "repository": "tharunekam/math-work",
+    "commit": "9636c4ecd541dadb9d6676b31193f7d9a346db68",
+    "path": "research/math-fleet/workers/w156/oeis-a093811/reviews/EarlierArithmetic.lean",
+    "bytes": 2139,
+    "sha256": "d38ca286677320ecb6aeb96f9cacb84fde59ddd4237ccb0ac14d5dd721b605e7",
+    "lean": "4.33.1",
+    "exit": 0,
+    "components": {
+      "small_cofactor_prefix": [
+        "propext",
+        "Quot.sound"
+      ],
+      "small_index_arithmetic": [],
+      "earlier_decades_arithmetic": [
+        "propext",
+        "Quot.sound"
+      ]
+    },
+    "issue_identified": "The original power rewrite searched for K-1+1 after rewriting Nat.pow_succ had exposed (K-1).succ. The checked version matches that successor directly."
+  },
+  "divisor_sample_checks": {
+    "sample_checks": {
+      "H2": 97,
+      "H3": 36,
+      "H3_excluded_upper_endpoints": 2,
+      "cofactor_decades": 901,
+      "indices": 97,
+      "ordered_divisor_pairs": 1258000
+    },
+    "included_endpoints": {
+      "99": 30,
+      "100": 28,
+      "999999999": 2,
+      "1000000000": 4,
+      "remainder_lower_endpoint": 4
+    },
+    "source_path": "research/math-fleet/workers/w155/oeis-a093811/reviews/boundary_sums.py",
+    "source_sha256": "34ecd6c6ee83b0980062f5e7016bc6b4253c653c260a074773161b5762fc83c4",
+    "scope": "Supplemental numerical integration on explicitly factored inputs. Full source acceptance is recorded separately.",
+    "source_commit": "720df62de77088aa8e0c4a7affdb4f9f71c35a37"
+  },
+  "separate_mantissa_kernel_corroboration": {
+    "repository": "tharunekam/math-work",
+    "commit": "aa48668173c0d70097aa5564f3eaad162fe9401a",
+    "path": "research/math-fleet/workers/w120/a093811-tail/evidence/ExactMantissaMaximum.lean",
+    "sha256": "50d4219258b6ccfa66da55d9300da89185ff76710a6bc13cdc1f918765122d42",
+    "attribution": "Reported by the W120/W155 coefficient proof author, independently of this review's ordinary-integer enumeration.",
+    "claim": "The largest of all 90 normalized mantissa values is 4723/729 and occurs only at y = 99.",
+    "reported_lean_exit": 0,
+    "bytes": 2872,
+    "local_source_hash_independently_matched": true
+  }
 }
