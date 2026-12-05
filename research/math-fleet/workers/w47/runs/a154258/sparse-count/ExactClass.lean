@@ -1,6 +1,7 @@
 module
 
 public import NumericHeight
+import all CollisionCount
 public import LocalCriterion
 public import QuadraticLower
 import all LocalCriterion

@@ -1,6 +1,8 @@
 module
 
 public import PeriodicDistinct
+import all PeriodicDistinct
+import all CollisionCount
 public import ExactGap
 
 public section
