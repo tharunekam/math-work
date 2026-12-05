@@ -28,6 +28,7 @@ SITE = "https://lefttosolve.com"
 CONTROL = "research/math-fleet/CONTROL.json"
 RECOVERY = "verification/oma-recovery-20261203"
 READY = "verification/oma-publication/ready.json"
+VERIFIED_FORK = "verification/oma-publication/verified-fork.json"
 BATCH_HOLDS = "verification/oma-publication/batch-holds.json"
 DEPENDENCY_RETRIES = "verification/oma-publication/dependency-retries.json"
 STATE_REF = "refs/remotes/oma-publisher"
@@ -172,7 +173,7 @@ def validate_pr(pr, branch):
     return pr
 
 
-def earlier_paths(paths):
+def earlier_paths(paths, include_owner=False):
     occupied = {}
     files = sorted(paths)
     for cursor in range(0, len(files), 18):
@@ -189,7 +190,7 @@ def earlier_paths(paths):
             if (not matches or not isinstance(row, dict) or type(row.get("pr")) is not int
                     or row["pr"] < 1 or not isinstance(row.get("by"), str) or not row["by"]):
                 raise Unavailable("Left to Solve returned an invalid priority entry")
-            if row["by"].lower() != OWNER:
+            if include_owner or row["by"].lower() != OWNER:
                 occupied.update({entry: row["pr"] for entry in matches})
     return occupied
 
@@ -401,6 +402,80 @@ def load_starter_batches(math_work, oma, main, batches):
         batches.setdefault(branch, {"branch": branch, "head": head, "base": base, "files": files, "status": "ready",
                                     "title": f"[batch] {count} verified Lean files from the recovery archive", "body": body,
                                     "published": True, "next_attempt": 0})
+
+
+def load_verified_fork(math_work, oma, main, batches):
+    """Enroll the released worker's entire, already checked fork commit."""
+    # Merged main is the operator's opt-in. Suspend a cached release if it is
+    # withdrawn or cannot be revalidated on this run.
+    for entry in batches.values():
+        if entry.get("verified_fork"):
+            entry["release_current"] = False
+    if not tree(math_work, main, [VERIFIED_FORK]):
+        return
+    release = repo_json(math_work, main, VERIFIED_FORK)
+    revision, path = receipt_location(release["packet"])
+    branch, head, base = release["branch"], release["head"], release["base"]
+    if (not re.fullmatch(r"batch/[A-Za-z0-9-]{1,80}", branch)
+            or not all(GIT_SHA.fullmatch(oid) for oid in (head, base))):
+        raise ValueError("invalid released fork identity")
+    packet = repo_json(math_work, revision, path)
+    files = packet["files"]
+    if (packet["status"] != "READY_FOR_PUBLISH" or packet["fork"] != FORK or packet["upstream"] != UPSTREAM
+            or (packet["fork_branch"], packet["fork_head"], packet["upstream_base"]) != (branch, head, base)
+            or not 0 < len(files) == release["file_count"] <= 200):
+        raise ValueError("release does not match the immutable worker packet")
+    if not local_commit(oma, head) or not local_commit(oma, base):
+        git(oma, "fetch", "--no-tags", "--no-write-fetch-head", "--depth=2", "--filter=blob:none",
+            "origin", f"refs/heads/{branch}", timeout=90)
+    parents = [line[7:] for line in git_text(oma, "cat-file", "-p", head).split("\n\n", 1)[0].splitlines()
+               if line.startswith("parent ")]
+    blobs = {path: row["blob"] for path, row in files.items()}
+    if parents != [base] or batch_diff(oma, base, head) != blobs or tree(oma, base, sorted(files)):
+        raise ValueError("released commit differs from the checked five-file addition")
+    receipt = repo_json(math_work, *receipt_location(packet["clean_receipt"]))
+    if (receipt["fork_repository"], receipt["fork_branch"], receipt["fork_head"],
+            receipt["sole_parent_and_checker_commit"]) != (FORK, branch, head, base):
+        raise ValueError("stock checker receipt refers to a different commit")
+    checked = {row["raw_verdict"]["file"]: row for row in receipt["files"]}
+    if set(checked) != set(files) or len(receipt["files"]) != len(files):
+        raise ValueError("stock checker receipt has a different file inventory")
+    for path, row in files.items():
+        raw = git(oma, "cat-file", "blob", blobs[path])
+        result = checked[path]
+        verdict = result["raw_verdict"]
+        if (len(raw) != row["bytes"] or sha256(raw) != row["sha256"] or row["sha256"] != result["source_sha256"]
+                or result["exit_code"] != 0 or verdict["verdict"] != "accepted" or verdict["ok"] is not True
+                or verdict["target"] != row["lean_target"] or row["official_lint_and_kernel"] != "accepted"
+                or set(result["axioms"]) - {"propext", "Classical.choice", "Quot.sound"}):
+            raise ValueError(f"released source differs from the accepted stock verdict for {path}")
+    exclusions, parents = packet["exclusion_paths"], packet["prerequisite_blobs"]
+    if (not set(files).issubset(exclusions) or set(parents) != set(packet["prerequisites"])
+            or not all(SOURCE_PATH.fullmatch(path) for path in [*exclusions, *parents])
+            or tree(oma, base, sorted(parents)) != parents):
+        raise ValueError("invalid coverage or prerequisite paths in verified fork release")
+    body = git_blob(math_work, *receipt_location(packet["pr_body_file"])).decode()
+    entry = batches.setdefault(branch, {"branch": branch, "head": head, "base": base, "files": blobs,
+                                         "status": "ready", "published": True, "next_attempt": 0})
+    if (entry["head"], entry["base"], entry["files"]) != (head, base, blobs):
+        raise ValueError("the journal already tracks a different release on this branch")
+    entry.update(verified_fork=True, release_current=True, title=packet["pr_title"], body=body,
+                 exclusions=exclusions, prerequisites=parents)
+
+
+def verified_fork_current(oma, entry, upstream, state):
+    paths = set(entry["exclusions"])
+    all_paths = paths.union(entry["prerequisites"])
+    if (not entry["release_current"] or upstream.get("checker_changes")
+            or not upstream_paths_known(upstream, all_paths) or not paths.isdisjoint(upstream["files"])
+            or any(upstream["files"].get(path) != oid for path, oid in entry["prerequisites"].items())
+            or fork_tip(oma, entry["branch"]) != entry["head"] or existing_pr(entry["branch"])
+            or not check_batch_inputs(oma, upstream["head"], entry)):
+        return False
+    # The worker released these paths conditionally on all-author GitHub and
+    # signed filing order, including direct proofs of enclosing targets.
+    return (not earlier_paths(paths, include_owner=True) and not site_earliest(paths)
+            and paths.isdisjoint(competing_batch_paths(state)))
 
 
 def record_status(batch, upstream_files, pr):
@@ -779,11 +854,15 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
     pr = existing_pr(branch)
     if not record_status(entry, upstream["files"], pr):
         return False
-    if entry["status"] in RECHECK:
+    if entry["status"] in RECHECK and not entry.get("verified_fork"):
         return False
     if not allow_submit or entry["next_attempt"] > time.time():
         return False
-    if open_paths and set(entry["files"]).intersection(open_paths):
+    pinned = entry.get("verified_fork")
+    if pinned and not verified_fork_current(oma, entry, upstream, state):
+        entry["status"] = "verified_fork_hold"
+        return False
+    if open_paths and set(entry.get("exclusions", entry["files"])).intersection(open_paths):
         entry["status"] = "overlapping_pr"
         return False
     if site is None:
@@ -815,13 +894,17 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
             entry["status"] = "site_overlap"
             return False
         try:
+            before_post = site.get("before_post")
+            if pinned:
+                def before_post():
+                    return verified_fork_current(oma, entry, fetch_upstream(oma, True), state)
             record = submit_site_batch(oma, entry, site["directory"], site["key"], site["limits"],
-                                       before_post=site.get("before_post"))
+                                       before_post=before_post)
         except (Unavailable, ValueError, KeyError) as error:
             failure(entry, error)
             return True
         if record is None:
-            entry["status"] = "dependency_recovery_hold"
+            entry["status"] = "verified_fork_hold" if pinned else "dependency_recovery_hold"
             return False
         if record["state"] != "live":
             failure(entry, Unavailable("Left to Solve switched away from live submission"))
@@ -853,6 +936,9 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
         if set(entry["files"]).intersection(priority_paths(state)):
             entry["status"] = "overlapping_pr"
             return False
+    if pinned and not verified_fork_current(oma, entry, fetch_upstream(oma), state):
+        entry["status"] = "verified_fork_hold"
+        return False
     entry.update(status="checking_pr_response", next_attempt=int(time.time()) + INTERVAL)
     write_json(state_file, state)
     try:
@@ -873,7 +959,7 @@ def consider_batch(math_work, oma, upstream, entry, state_file, state, allow_sub
 
 def recheck_candidates(oma, batches):
     for batch in batches:
-        if batch["status"] not in RECHECK:
+        if batch.get("verified_fork") or batch["status"] not in RECHECK:
             continue
         for path, oid in batch["files"].items():
             raw = git(oma, "cat-file", "blob", oid)
@@ -1765,6 +1851,11 @@ def publish(args, state_file, state, priority_paths=None):
             args = argparse.Namespace(**(vars(args) | {"oma": signed_checkout(fork_checkout, args.state_dir)}))
     main, control, upstream = fetch_context(args, site is not None)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
+    try:
+        load_verified_fork(args.math_work, args.oma, main, state["batches"])
+        state.pop("verified_fork_error", None)
+    except (Unavailable, ValueError, KeyError) as error:
+        state["verified_fork_error"] = str(error)
     dependency_plan = load_dependency_recovery(args.math_work, main)
     dependency_history = retire_dependency_source(dependency_plan, state)
     state.pop("error", None)
@@ -1846,6 +1937,7 @@ def publish(args, state_file, state, priority_paths=None):
                 failure(batch, error)
     covered = {path for batch in batches for path in batch["files"]
                if batch["status"] not in RECHECK | {"closed", "landed", "pr_head_changed", "site_tracked"}}
+    covered.update(path for batch in batches if batch.get("verified_fork") for path in batch["files"])
     covered.update(open_paths)
     covered.update(site_active)
     historical_blobs = {(path, oid) for batch in batches if batch["status"] not in RECHECK
