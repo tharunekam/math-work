@@ -1,0 +1,128 @@
+name: W101 continue the N51 exact skyline search
+on:
+  push:
+    branches: [research/math-fleet/w101]
+    paths: ['.github/workflows/w101-continue-n51-skyline.yml']
+permissions:
+  contents: read
+  actions: read
+env:
+  PARENT_RUN: '47485827059'
+  SOLVER: fd5779af338aeef3c7189ca5b2cf858306995bc6
+  SOURCE: research/math-fleet/workers/w101/packing/n51-skyline
+jobs:
+  continue-search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          ref: fd5779af338aeef3c7189ca5b2cf858306995bc6
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-skyline/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: '47485827059'
+          name: w101-skyline-n51-shard-${{ matrix.shard }}-fd5779af338aeef3c7189ca5b2cf858306995bc6
+          path: previous
+      - name: Validate the prior results and continue every unfinished corner
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          test "$(cat previous/revision.txt)" = "$SOLVER"
+          (cd "$SOURCE"; sha256sum -c "$GITHUB_WORKSPACE/previous/input.sha256")
+          python3 "$SOURCE/audit.py" fixture previous/fixture.txt
+          g++ -std=c++20 -O3 -Wall -Wextra -pedantic "$SOURCE/skyline.cpp" -o "$RUNNER_TEMP/skyline"
+          mkdir -p result
+          for ((k=SHARD+1;k<=51;k+=4)); do
+            before=previous/corner-$k.txt
+            python3 "$SOURCE/audit.py" n51 "$before"
+            cp "$before" "result/previous-$k.txt"
+            if grep -qx 'status=partial' "$before"; then
+              start=$(sed -n 's/^resume=//p' "$before")
+              "$RUNNER_TEMP/skyline" n51 "$k" 10000000 "$start" > "result/next-$k.txt"
+            else
+              cp "$before" "result/next-$k.txt"
+            fi
+            python3 "$SOURCE/audit.py" n51 "result/next-$k.txt"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-skyline-resumed-${{ matrix.shard }}-${{ github.sha }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
+  archive:
+    needs: continue-search
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w101
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w101/packing/n51-skyline-receipts/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w101-skyline-resumed-*-${{ github.sha }}
+          merge-multiple: true
+          path: ${{ runner.temp }}/coverage
+      - name: Preserve all first-corner results and exact restart paths
+        env:
+          DEST: research/math-fleet/workers/w101/packing/n51-skyline-receipts
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          work=Path(os.environ["RUNNER_TEMP"])
+          incoming=work/"coverage"
+          expected={f"{stage}-{k}.txt" for k in range(1,52) for stage in ("previous","next")}
+          assert {p.name for p in incoming.iterdir()} == expected
+          rows=[]
+          for k in range(1,52):
+              record={"first_corner":k}
+              for stage in ("previous","next"):
+                  d=(incoming/f"{stage}-{k}.txt").read_text()
+                  f=dict(line.split("=",1) for line in d.splitlines() if "=" in line)
+                  assert f["status"] in {"witness","partial","exhausted"}
+                  n=int(f["nodes"]); assert 0<n<=10000001
+                  if f["status"]=="partial": assert re.fullmatch(r"[0-9]+(,[0-9]+)*",f["resume"])
+                  record[stage]={"nodes":n,"status":f["status"],"raw":d}
+              rows.append(record)
+          add=sum(r["next"]["nodes"] for r in rows if r["previous"]["status"]=="partial")
+          previous=sum(r["previous"]["nodes"] for r in rows)
+          found=[r["first_corner"] for r in rows if r["next"]["status"]=="witness"]
+          done=[r["first_corner"] for r in rows if r["next"]["status"]=="exhausted"]
+          data={"N":51,"sides":[126,176],"source":os.environ["SOLVER"],"first_run":os.environ["PARENT_RUN"],"continuation_run":os.environ["GITHUB_RUN_ID"],"continuation_workflow_commit":os.environ["GITHUB_SHA"],"previous_node_visits":previous,"additional_node_visits_including_restart_ancestors":add,"witnesses":found,"exhausted_first_corners":done,"cases":rows}
+          (work/"coverage.json").write_text(json.dumps(data,indent=2)+"\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as out:
+              print(f"N=51, squares 126 and 176. First pass {previous:,} node visits. Continued {add:,} visits including restart ancestors. Witness corners {found}. Exhausted corners {done}.",file=out)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          target="$DEST/$GITHUB_RUN_ID/coverage.json"
+          for attempt in 1 2 3 4; do
+            git fetch --no-tags origin refs/heads/research/math-fleet/w101
+            git switch --detach FETCH_HEAD
+            if git cat-file -e "HEAD:$target" 2>/dev/null; then
+              git show "HEAD:$target" | cmp - "$RUNNER_TEMP/coverage.json"
+              exit 0
+            fi
+            mkdir -p "$(dirname "$target")"
+            cp "$RUNNER_TEMP/coverage.json" "$target"
+            git add --sparse -- "$target"
+            git commit -m 'MO314229: archive first-corner search results and restart points for N=51'
+            if git push origin HEAD:refs/heads/research/math-fleet/w101; then exit 0; fi
+          done
+          exit 1
