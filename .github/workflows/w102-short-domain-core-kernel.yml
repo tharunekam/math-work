@@ -1,8 +1,8 @@
-name: W102 short-domain core Lean
+name: W102 pinned core Lean
 on:
   push:
     branches: ['research/math-fleet/w102']
-    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/short-domain-core/*.json']
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/short-domain-core/*.json', 'research/lefttosolve/mo-460505/w102/kernel-requests/core-proofs/*.json']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-          sparse-checkout: research/lefttosolve/mo-460505/w102/kernel-requests/short-domain-core
+          sparse-checkout: research/lefttosolve/mo-460505/w102/kernel-requests
       - name: Identify the dedicated, immutable proof request
         id: request
         run: |
@@ -26,9 +26,9 @@ jobs:
           python3 - <<'PY'
           import json, os, pathlib, re, subprocess
           lane = os.environ["LANE"]
-          prefix = lane + "/kernel-requests/short-domain-core/"
+          prefixes = tuple(lane+"/kernel-requests/"+p+"/" for p in ("short-domain-core","core-proofs"))
           changed = subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","--diff-filter=A","-r","HEAD"], text=True).splitlines()
-          files = [p for p in changed if p.startswith(prefix) and p.endswith(".json")]
+          files = [p for p in changed if p.startswith(prefixes) and p.endswith(".json")]
           if len(files) != 1:
               raise SystemExit("Exactly one new proof request must be added in the triggering commit.")
           request = pathlib.Path(files[0])
@@ -36,6 +36,7 @@ jobs:
           commit, blob, digest = (data[k] for k in ("source_commit","git_blob","sha256"))
           assert re.fullmatch("[0-9a-f]{40}",commit) and re.fullmatch("[0-9a-f]{40}",blob) and re.fullmatch("[0-9a-f]{64}",digest)
           assert request.stem == commit and data["lean_release"] == "v4.33.1"
+          assert data.get("scope","short-domain") in {"short-domain","global-cap"}
           assert re.fullmatch(r"[A-Z][A-Za-z0-9_]*",data["module"])
           assert len(data["declarations"]) > 0 and len(set(data["declarations"]))==len(data["declarations"])
           assert all(re.fullmatch(r"(?:[A-Za-z_][A-Za-z0-9_]*\.)+[A-Za-z_][A-Za-z0-9_]*",s) for s in data["declarations"])
@@ -47,7 +48,9 @@ jobs:
           ref: ${{ steps.request.outputs.pin }}
           path: frozen
           persist-credentials: false
-          sparse-checkout: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+            research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
       - name: Verify the isolated module and declarations
         run: |
           set -euo pipefail
@@ -57,7 +60,8 @@ jobs:
           commit=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD"],text=True).strip()
           assert commit==q["source_commit"]
           mod=q["module"]
-          path=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/short-domain/"+mod+".lean"
+          sub={"short-domain":"short-domain","global-cap":"template-bank/joint-independent/global-cap"}[q.get("scope","short-domain")]
+          path=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/"+sub+"/"+mod+".lean"
           blob=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD:"+path],text=True).strip()
           data=(pathlib.Path("frozen")/path).read_bytes()
           assert blob==q["git_blob"] and hashlib.sha256(data).hexdigest()==q["sha256"]
@@ -110,7 +114,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w102-short-domain-core-${{ github.run_id }}
+          name: w102-pinned-core-${{ github.run_id }}
           path: |
             receipts/
             stage/*.lean
