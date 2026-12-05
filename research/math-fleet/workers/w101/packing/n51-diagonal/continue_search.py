@@ -34,8 +34,8 @@ def check_fixture(run):
 
 def search(args):
     base = Path(__file__).resolve().parent.parent
-    coverage = base / "n51-skyline-receipts/47486919164/coverage.json"
-    assert hashlib.sha256(coverage.read_bytes()).hexdigest() == "110a3d4ccbab8af448e10261ae18794a6e752fd83df43f1bbaf856dd096a29c9"
+    coverage = Path(args.coverage)
+    assert hashlib.sha256(coverage.read_bytes()).hexdigest() == args.sha256
     cases = json.loads(coverage.read_bytes())["cases"]
     assert sorted(c["first_corner"] for c in cases) == list(range(1,52))
     def run(kind, cmd):
@@ -56,14 +56,14 @@ def search(args):
             assert int(current["nodes"]) <= args.budget
             assert 0 <= int(current["fit_cuts"]) <= int(current["fit_checks"]) <= int(current["nodes"])
             results.append(dict(first_corner=k,previous=previous,next=raw))
-    data = dict(parent_run="47486919164",budget=args.budget,
+    data = dict(parent_sha256=args.sha256,budget=args.budget,
                 fixture=fixture,cases=results)
     Path(args.output).write_text(json.dumps(data,indent=2)+"\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    for key in ("original","enhanced","output"):
+    for key in ("original","enhanced","output","coverage","sha256"):
         parser.add_argument("--"+key,required=True)
     for key in ("shard","stride","budget"):
         parser.add_argument("--"+key,type=int,required=True)
