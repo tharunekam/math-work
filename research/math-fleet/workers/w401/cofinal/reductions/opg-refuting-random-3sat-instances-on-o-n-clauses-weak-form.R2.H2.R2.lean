@@ -36,7 +36,7 @@ private theorem source_soundness {d n s : ℕ} (hd : 0 < d) (hs : s ≤ d*n)
     (le_div_iff₀ pos).2 (by simpa only [mul_comm] using rat)
   have threshold : (1-1/(d:ℚ)^2)*((d*n:ℕ):ℚ) = ((d*n:ℕ):ℚ) - (n:ℚ)/(d:ℚ) := by
     rw [Nat.cast_mul]
-    field_simp [pos.ne'] <;> ring
+    field_simp [pos.ne']
   rw [threshold]
   linarith
 

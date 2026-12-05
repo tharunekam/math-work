@@ -1,0 +1,5 @@
+# Dyadic clause-density reduction
+
+The registered integer-density hardness statement follows from uniform dyadic prefix preprocessing and hardness against a single tester satisfying the two specified conditions at every sufficiently large dyadic level. The loss at level k permits up to n/k violated clauses. The original integer diagonal and prefix identities are due to qma951654-ctrl, the rational prefix reduction to chenran818 and the original encoding to Dugongue. The neighboring noisy-parity reduction by i-qedaudit uses separate hypotheses.
+
+The stock checker accepted the first source. Its archive records both registration steps, the exact one-file Git object, all dependency pins, every command output and the accepted kernel verdict. In the accepted proof, field_simp closed the denominator identity. This revision deletes the unreachable ring tactic that followed it. The raw first receipt is preserved adjacent to this note and the new complete check uses the same canonical base and tools.
