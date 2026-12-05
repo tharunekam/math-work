@@ -53,8 +53,8 @@ theorem choice_iff (width lo hi : Nat) (s : Stage) (a : Mark) :
       ⟨pack g,List.mem_filter.mpr ⟨(enumerate_spec ..).mpr ⟨g,hg,rfl⟩,decide_eq_true fit⟩,rfl⟩⟩
 
 /-- Each nonzero wire stores 32 times a node identifier plus its nonnegative edge cost.
-Identifier zero rejects and identifier one accepts at the end of a word. -/
-/-- A random-access edge function. The kernel checks only queried wires; a
+Identifier zero rejects and identifier one accepts at the end of a word.
+A random-access edge function. The kernel checks only queried wires; a
 complete decoded array is not needed at every band transition. -/
 abbrev Table := Nat → Nat → Nat
 
