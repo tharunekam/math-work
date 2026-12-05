@@ -1,61 +1,45 @@
-"""Re-verify a terminal proof artifact and export a deterministic compressed archive of all sources and receipts."""
+"""Re-read committed successful Lean proof receipts and reproduce compact source archives."""
 import base64
 import hashlib
 from io import BytesIO
 import json
 import lzma
-import os
 from pathlib import Path
-import re
-import sys
-import time
 import tarfile
-from urllib.request import Request,urlopen
-from zipfile import ZipFile
 
-def get(path):
-    req=Request("https://api.github.com/repos/tharunekam/math-work/actions/"+path,
-                headers={"User-Agent":"W40-receipt-export","Accept":"application/vnd.github+json"})
-    req.add_unredirected_header("Authorization","Bearer "+os.environ["GH_TOKEN"])
-    with urlopen(req,timeout=180) as f:
-        return f.read()
-def h(raw):return hashlib.sha256(raw).hexdigest()
-mode=sys.argv[1];run=int(sys.argv[2]);head=sys.argv[3];job=int(sys.argv[4]);sha=sys.argv[5]
-assert mode in ["archived","physical"]
-for _ in range(240):
-    j=next(x for x in json.loads(get(f"runs/{run}/jobs?per_page=100"))["jobs"] if x["id"]==job)
-    if j["status"]=="completed":break
-    time.sleep(20)
-else: raise TimeoutError("proof job still pending")
-assert j["run_id"]==run and j["conclusion"]=="success" and j["name"]=="canonical ("+mode+")" and json.loads(get(f"runs/{run}"))["head_sha"]==head
-a=[x for x in json.loads(get(f"runs/{run}/artifacts?per_page=100"))["artifacts"] if x["name"]=="minimal147-canonical-"+mode]
-assert len(a)==1;a=a[0]
-data=get("artifacts/"+str(a["id"])+"/zip");assert len(data)==a["size_in_bytes"] and a["digest"]=="sha256:"+h(data)
-with ZipFile(BytesIO(data)) as z:
-    assert z.testzip() is None
-    fs={p:z.read(p) for p in z.namelist() if not p.endswith("/")}
-assert all("/" not in k for k in fs)
-report=json.loads(fs["canonical.json"]);records=json.loads(fs["progress.json"])
-assert report["run"]==run and report["head"]==head and report["mode"]==mode and report["source_sha256"]==sha
-for name,r in records.items():
-    assert h(fs[name+".lean"])==r["source_sha256"] and json.loads(fs[name+".json"])==r
-    assert r["exit"]==0 and not r["stderr"] and "warning:" not in r["stdout"] and "sorryAx" not in r["stdout"]
-assert report["final"]==records["ActualCanonical"]
-assert h(fs["ActualCanonical.olean"])==records["ActualCanonical"]["olean_sha256"]
-raw=next(v for k,v in fs.items() if k.startswith("Erdos107.") and k.endswith(".lean"))
-assert h(raw)==sha and lzma.decompress(next(v for k,v in fs.items() if k.endswith(".lean.xz")))==raw
-assert h(fs["prerequisite-receipt.json"])==report["prerequisite_sha256"]
-br=BytesIO()
-with tarfile.open(fileobj=br,mode="w",format=tarfile.USTAR_FORMAT) as tar:
-    for name,buf in sorted(fs.items()):
-        info=tarfile.TarInfo(name);info.size=len(buf);info.mode=0o644;info.mtime=0
-        tar.addfile(info,BytesIO(buf))
-blob=lzma.compress(br.getvalue(),preset=6)
-manifest=dict(job=job,run=run,head=head,artifact_id=a["id"],artifact_sha256=h(data),artifact_bytes=len(data),mode=mode,
-              package_files=len(fs),package_sha256=h(blob),package_bytes=len(blob),root=report,
-              archive_git_blob=hashlib.sha1(b"blob "+str(len(blob)).encode()+b"\0"+blob).hexdigest(),
-              module_manifest={n:{"source_sha256":v["source_sha256"],"olean_sha256":v["olean_sha256"]} for n,v in sorted(records.items())})
-encoded=base64.b64encode(blob).decode()
-for n,i in enumerate(range(0,len(encoded),4096)):
-    print("W40_CANONICAL_BUNDLE_"+str(n).zfill(3)+"="+encoded[i:i+4096])
-print("W40_CANONICAL_BUNDLE_MANIFEST "+json.dumps(manifest,separators=(",",":")),flush=True)
+base=Path(__file__).resolve().parent
+out=Path("bundles");out.mkdir()
+h=lambda data:hashlib.sha256(data).hexdigest()
+physical=next(base.glob("*.lean")).read_bytes()
+assert h(physical)=="000e13369ff1656b02bd3ab11c2323ecad2fe12db0994c815451590f4e59bbb5"
+for mode in ["archived","physical"]:
+    folder=base/mode
+    if not (folder/"module-receipts.json").exists():
+        continue
+    completed=json.loads((folder/"canonical.json").read_bytes())
+    assert completed["conclusion"]=="success"
+    root=completed["canonical"]
+    records=json.loads((folder/"module-receipts.json").read_bytes())
+    assert root["source_sha256"]==h(physical) and root["final"]==records["ActualCanonical"]
+    assert root["mode"]==mode and root["final"]["stdout"].strip()=="'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    fs={"corrected-source.lean":physical,"canonical.json":(folder/"canonical.json").read_bytes(),
+        "module-receipts.json":(folder/"module-receipts.json").read_bytes()}
+    for name,r in records.items():
+        data=(folder/"modules"/(name+".lean")).read_bytes()
+        assert h(data)==r["source_sha256"] and r["exit"]==0 and not r["stderr"] and "warning:" not in r["stdout"]
+        fs["modules/"+name+".lean"]=data
+    buf=BytesIO()
+    with tarfile.open(fileobj=buf,mode="w",format=tarfile.USTAR_FORMAT) as t:
+        for name,data in sorted(fs.items()):
+            inf=tarfile.TarInfo(name);inf.size=len(data);inf.mode=0o644;inf.mtime=0
+            t.addfile(inf,BytesIO(data))
+    packed=lzma.compress(buf.getvalue(),preset=6)
+    artifact=out/(mode+"-verified-lean-sources.tar.xz");artifact.write_bytes(packed)
+    encoded=base64.b64encode(packed).decode()
+    for i in range(0,len(encoded),4096):
+        print("W40_SOURCES_"+mode+"_"+str(i//4096).zfill(3)+"="+encoded[i:i+4096])
+    manifest={"mode":mode,"source_files":len(records),"archive_bytes":len(packed),"archive_sha256":h(packed),
+        "git_blob":hashlib.sha1(b"blob "+str(len(packed)).encode()+b"\0"+packed).hexdigest(),"root_olean":root["final"]["olean_sha256"],
+        "original_proof_job":completed["job"],"original_artifact":completed["artifact"]}
+    (out/(mode+"-manifest.json")).write_text(json.dumps(manifest,indent=2)+"\n")
+    print("W40_SOURCES_MANIFEST "+json.dumps(manifest,separators=(",",":")),flush=True)

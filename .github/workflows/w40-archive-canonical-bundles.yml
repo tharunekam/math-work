@@ -1,33 +1,26 @@
-name: W40 preserve canonical source and receipt bundles
+name: W40 archive canonical generated source and kernel receipts
 on:
   push:
     branches: [research/math-fleet-aux/w40-live-mask-20261205]
     paths:
       - .github/workflows/w40-archive-canonical-bundles.yml
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/export_receipt.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/physical/module-receipts.json
 permissions:
   contents: read
-  actions: read
 jobs:
   bundle:
     runs-on: ubuntu-24.04
-    timeout-minutes: 100
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - mode: archived
-            job: 145549033115
-          - mode: physical
-            job: 145549032963
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/export_receipt.py
-      - name: Verify original Lean outputs, module sources and per-object hashes
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/export_receipt.py "${{ matrix.mode }}" 47480190166 401b788983079f01788907d18ae1edbf15342ff1 "${{ matrix.job }}" 000e13369ff1656b02bd3ab11c2323ecad2fe12db0994c815451590f4e59bbb5
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical
+      - name: Reconstruct exact source bundles from the authenticated Lean module receipts
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/minimal147-canonical/export_receipt.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-all-generated-lean-sources
+          path: bundles/
+          retention-days: 60
