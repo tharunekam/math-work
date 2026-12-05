@@ -1,10 +1,81 @@
-OSError: [Errno 28] No space left on device
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "<stdin>", line 4, in <module>
-  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1047, in write_text
-    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:
-         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-OSError: [Errno 28] No space left on device
+name: Check W244 dominant pair and suffix estimates against decimal digits
+on:
+  push:
+    branches: [verification/w244-decimal-pair]
+    paths:
+      - research/math-fleet/workers/w244/small-cofactor-head/DecimalPair.lean
+      - research/math-fleet/workers/w244/small-cofactor-head/PairBound.lean
+      - .github/workflows/w244-decimal-pair.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w244/small-cofactor-head
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile both pair bounds, the suffix bridge and the decimal digit specialization
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w244/small-cofactor-head"
+          results="$GITHUB_WORKSPACE/results"
+          cd formal
+          failed=0
+          export LEAN_PATH=".:$(lake env printenv LEAN_PATH)"
+          for source in PairBound SuffixBridge DecimalPair; do
+            sha256sum "$evidence/$source.lean" | tee "$results/$source.sha256"
+            if lean -j1 -DwarningAsError=true --root="$evidence" -o "$source.olean" "$evidence/$source.lean" > "$results/$source.log" 2>&1; then
+              code=0
+            else
+              code=$?
+              failed=1
+            fi
+            echo "$code" > "$results/$source.exit"
+            cat "$results/$source.log"
+          done
+          exit "$failed"
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w244-decimal-pair-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
