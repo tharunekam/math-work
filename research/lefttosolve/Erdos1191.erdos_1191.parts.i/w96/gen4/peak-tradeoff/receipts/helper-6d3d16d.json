@@ -1,0 +1,157 @@
+{
+  "commit": "6d3d16d080552e6778ca4c47bb70056bc0bfaa0a",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n",
+    "seconds": 0.04
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W96PeakBudget.lean": {
+      "sha256": "2ea5c77232defad4c76b55c53c2b1092e7b32ce5e8b2c3063525b50c12eee067",
+      "passed": true,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakBudget.olean",
+          "W96PeakBudget.lean"
+        ],
+        "exit": 0,
+        "output": "",
+        "seconds": 5.74
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "ResearchAxiomAudit.lean"
+        ],
+        "exit": 0,
+        "output": "'W96PeakBudget.gap_families_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96PeakBudget.progression_population_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96PeakBudget.cutoff_population_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96PeakBudget.dyadicCut_strictMono' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96PeakBudget.dyadic_population_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+        "seconds": 4.91
+      }
+    },
+    "W96PeakHardy.lean": {
+      "sha256": "6b4a149bfa150db055d300ce6b082a829d791f3ee9e39260ab5d850b7444d5b8",
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakHardy.olean",
+          "W96PeakHardy.lean"
+        ],
+        "exit": 1,
+        "output": "W96PeakHardy.lean:58:6: error: linarith failed to find a contradiction\ncase succ\nb : ℕ → ℕ\nH C n : ℕ\nlower : ∀ (k : ℕ), n < k → k ≤ 2 * n → H * 4 ^ k ≤ C * b k ^ 2\nt : ℕ\nih : t ≤ n → t * H * 4 ^ (n + t) ≤ C * mass b (n + t)\nht : t + 1 ≤ n\nprev : t * H * 4 ^ (n + t) ≤ C * mass b (n + t)\nnext : H * (4 ^ (n + t) * 4) ≤ C * (b (n + t + 0).succ ^ 0 * b (n + t + 0).succ * b (n + t + 0).succ)\na✝ :\n  C * (4 * mass b (n.add t) + b (n.add t + 0).succ ^ 0 * b (n.add t + 0).succ * b (n.add t + 0).succ) <\n    (t + 0).succ * H * (4 ^ (n + t) * 4)\n⊢ False\nfailed\nW96PeakHardy.lean:72:26: error: `ring_nf` made no progress on the goal\nW96PeakHardy.lean:78:18: warning: Variable name `hd` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hd\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\n",
+        "seconds": 5.71
+      }
+    },
+    "W96PeakQuad.lean": {
+      "sha256": "4cc6455168dedece2d65c7360aa9b891b54dea03b7dc83990a6a7fd59dae5698",
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakQuad.olean",
+          "W96PeakQuad.lean"
+        ],
+        "exit": 1,
+        "output": "W96PeakQuad.lean:1:0: error: unknown module prefix 'W96PeakHardy'\n\nNo directory 'W96PeakHardy' or file 'W96PeakHardy.olean' in the search path entries:\n/home/runner/work/math-work/math-work/formal/ResearchObjects\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n",
+        "seconds": 2.87
+      }
+    },
+    "W96PeakThin.lean": {
+      "sha256": "5cc086ed5cf70552a70bbd393806b7b1be969a280e4f69f509c48f159215d34b",
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakThin.olean",
+          "W96PeakThin.lean"
+        ],
+        "exit": 1,
+        "output": "W96PeakThin.lean:1:0: error: unknown module prefix 'W96PeakQuad'\n\nNo directory 'W96PeakQuad' or file 'W96PeakQuad.olean' in the search path entries:\n/home/runner/work/math-work/math-work/formal/ResearchObjects\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n",
+        "seconds": 0.92
+      }
+    },
+    "W96PeakResidual.lean": {
+      "sha256": "e59e02fddea4bd61436c96577a065e32749156119ae71d28e7b56586951b1207",
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakResidual.olean",
+          "W96PeakResidual.lean"
+        ],
+        "exit": 1,
+        "output": "W96PeakResidual.lean:1:0: error: unknown module prefix 'W96PeakThin'\n\nNo directory 'W96PeakThin' or file 'W96PeakThin.olean' in the search path entries:\n/home/runner/work/math-work/math-work/formal/ResearchObjects\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/proofwidgets/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/plausible/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n/home/runner/work/_temp/lean-4.33.1-linux/lib/lean\n",
+        "seconds": 0.92
+      }
+    },
+    "W96PeakOfficial.lean": {
+      "sha256": "873b83519c73772358515b4161ad7bc03118f05ce12df4772295f161279d8487",
+      "passed": false,
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$1${LEAN_PATH:+:$LEAN_PATH}\"; shift; exec lean \"$@\"",
+          "suite",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects",
+          "-o",
+          "/home/runner/work/math-work/math-work/formal/ResearchObjects/W96PeakOfficial.olean",
+          "W96PeakOfficial.lean"
+        ],
+        "exit": 1,
+        "output": "W96PeakOfficial.lean:151:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nW96PeakOfficial.lean:328:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nW96PeakOfficial.lean:383:6: error: linarith failed to find a contradiction\ncase succ\nb : ℕ → ℕ\nH C n : ℕ\nlower : ∀ (k : ℕ), n < k → k ≤ 2 * n → H * 4 ^ k ≤ C * b k ^ 2\nt : ℕ\nih : t ≤ n → t * H * 4 ^ (n + t) ≤ C * mass b (n + t)\nht : t + 1 ≤ n\nprev : t * H * 4 ^ (n + t) ≤ C * mass b (n + t)\nnext : H * (4 ^ (n + t) * 4) ≤ C * (b (n + t + 0).succ ^ 0 * b (n + t + 0).succ * b (n + t + 0).succ)\na✝ :\n  C * (4 * mass b (n.add t) + b (n.add t + 0).succ ^ 0 * b (n.add t + 0).succ * b (n.add t + 0).succ) <\n    (t + 0).succ * H * (4 ^ (n + t) * 4)\n⊢ False\nfailed\nW96PeakOfficial.lean:397:26: error: `ring_nf` made no progress on the goal\nW96PeakOfficial.lean:403:18: warning: Variable name `hd` is not explicitly referenced.\n\nHint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:\n  [apply] _hd\n\nNote: This linter can be disabled with `set_option linter.unusedVariables false`\nW96PeakOfficial.lean:426:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nW96PeakOfficial.lean:462:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  {x ∈ Icc 1 x | x ∈ ↑S}\nin the target expression\n  #({x ∈ Icc 1 x | x ∈ ↑S}) * (#({x ∈ Icc 1 x | x ∈ ↑S}) - 1) ≤ 2 * x\n\nS : Finset ℕ\nsid : IsSidon ↑S\npos : 0 ∉ S\nx : ℕ\nhx : 0 < x\neqn : {x ∈ Icc 1 x | x ∈ ↑S} = {x_1 ∈ S | x_1 ≤ x}\nbound : #({x ∈ Icc 1 x | x ∈ ↑S}) * (#({x ∈ Icc 1 x | x ∈ ↑S}) - 1) ≤ 2 * x\n⊢ count S x ^ 2 ≤ 4 * x\nW96PeakOfficial.lean:502:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - d ≥ 0\n  a ≥ 0\n  a - b + d ≤ 0\n  a - b + c + d ≤ -1\nwhere\n a := ↑(count S H)\n b := ↑(count S (H * 4 ^ (k + 1)))\n c := ↑(∑ x ∈ range k, (count S (H * 4 ^ (x + 1)) - count S (H * 4 ^ x)))\n d := ↑(count S (H * 4 ^ (k + 1)) - count S (H * 4 ^ k))\nW96PeakOfficial.lean:525:10: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `w ?i` is a value of type\n  ℕ\nW96PeakOfficial.lean:560:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\nW96PeakOfficial.lean:680:32: error: not a positivity goal\nW96PeakOfficial.lean:713:49: error: unsolved goals\nS : Finset ℕ\npos : 0 ∉ S\nx : ℕ\neq : ↑({x_1 ∈ S | x_1 ≤ x}) = ↑S ∩ Icc 1 x\n⊢ {x_1 ∈ S | x_1 ≤ x}.card = {x_1 | x_1 ∈ S ∧ x_1 ≤ x}.ncard\n",
+        "seconds": 9.27
+      }
+    }
+  }
+}
