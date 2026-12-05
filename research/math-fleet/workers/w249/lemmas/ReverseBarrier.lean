@@ -47,20 +47,21 @@ theorem hcBackDir_up {s : Finset Cell} {t : HCGrid} {p c : Cell}
 private theorem hcBackDir_advances {μ : YoungDiagram} {t : HCGrid} {p c : Cell}
     (hc : c ∈ μ) (hj : p.2 ≤ c.2) (hi : p.1 ≤ c.1) (hne : c ≠ p) :
     hcBackDir μ.cells t p c ≠ .stop := by
-  have left : (c.1,c.2-1) ∈ μ := μ.up_left_mem le_rfl (Nat.sub_le _ _) hc
-  have up : (c.1-1,c.2) ∈ μ := μ.up_left_mem (Nat.sub_le _ _) le_rfl hc
+  have left : (c.1,c.2-1) ∈ μ.cells := μ.up_left_mem le_rfl (Nat.sub_le _ _) hc
+  have up : (c.1-1,c.2) ∈ μ.cells := μ.up_left_mem (Nat.sub_le _ _) le_rfl hc
+  have readLeft : hcRead μ.cells t (c.1,c.2-1) = some (t (c.1,c.2-1)) := if_pos left
+  have readUp : hcRead μ.cells t (c.1-1,c.2) = some (t (c.1-1,c.2)) := if_pos up
   by_cases col : p.2 < c.2
   · by_cases row : 0 < c.1
-    · simp only [hcBackDir, if_pos col, if_pos row, hcRead, if_pos left, if_pos up,
-        hcBackwardChoice]
+    · simp only [hcBackDir, if_pos col, if_pos row, readLeft, readUp, hcBackwardChoice]
       split <;> decide
-    · simp [hcBackDir,col,row,hcRead,left,hcBackwardChoice]
+    · simp [hcBackDir,col,row,readLeft,hcBackwardChoice]
   · have eqc : c.2 = p.2 := by omega
     have row : 0 < c.1 := by
       by_contra h
       apply hne
       exact Prod.ext (by omega) eqc
-    simp [hcBackDir,col,row,hcRead,up,hcBackwardChoice]
+    simp [hcBackDir,col,row,readUp,hcBackwardChoice]
 
 /-- A reverse path may move to smaller columns. If it is sitting on a
 column's lower row bound, it must move left or finish. This is the barrier
@@ -114,8 +115,8 @@ theorem hcBackPath_in_barrier {μ : YoungDiagram} {t : HCGrid} {pivot : Cell}
       obtain ⟨tail,ht,hw⟩ := ih b hb blo (dec.trans hi) br room'
       refine ⟨start :: tail,?_,?_⟩
       · unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg good,dir,ht,Option.map_some] using
-          (rfl : some (start :: tail) = some (start :: tail))
+        change hcBackPath μ.cells t pivot n (start.1,start.2-1) = some tail at ht
+        simp only [hcBackPath,if_neg hit,if_neg good,dir,ht,Option.map_some]
       · intro z hz
         rcases List.mem_cons.mp hz with rfl | hz
         · exact ⟨hc,lo,hi,hr⟩
@@ -132,8 +133,8 @@ theorem hcBackPath_in_barrier {μ : YoungDiagram} {t : HCGrid} {pivot : Cell}
       obtain ⟨tail,ht,hw⟩ := ih b hb lo hi br room'
       refine ⟨start :: tail,?_,?_⟩
       · unfold hcBackDir at dir
-        simpa only [hcBackPath,if_neg hit,if_neg good,dir,ht,Option.map_some] using
-          (rfl : some (start :: tail) = some (start :: tail))
+        change hcBackPath μ.cells t pivot n (start.1-1,start.2) = some tail at ht
+        simp only [hcBackPath,if_neg hit,if_neg good,dir,ht,Option.map_some]
       · intro z hz
         rcases List.mem_cons.mp hz with rfl | hz
         · exact ⟨hc,lo,hi,hr⟩
