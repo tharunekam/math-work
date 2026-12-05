@@ -1,0 +1,9 @@
+# The entire pentagon-mass boundary follows from the pentagon-heavy theorem
+
+Let P(w) be the total weight on p0 through p4 and let Q be ordered edge energy. At an admissible input with P(w)=1/2, assume the registered pentagon-heavy result H2. Then a feasible half of energy at most 1/25 exists. This uses the five accepted W22 checker receipts for H2 and a limiting argument. The Lean bridge from H2 to the equality slice remains to be checked.
+
+For 0<e<1 set v_e=(1-e)w+e·1_{p4}. These are probability weights. The p4 weight stays positive and P(v_e)=1/2+e/2. All three required exterior order inequalities persist, because every exterior weight is multiplied by the same positive number. At e=0 the energy inequality 25 Q(w)>4 has a positive margin. Its left side is polynomial in e, so it holds for all small enough e. For each independent subset I, w(I)<2/5 has a positive margin and v_e(I) is affine in e. There are only finitely many subsets of the 13 vertices, so one positive choice of epsilon works simultaneously for all of them.
+
+Choose e_n tending to zero through this interval. H2 gives a witness s_n at v_{e_n}. Every coordinate lies in [0,1], so some subsequence converges in the compact 13-dimensional cube to a vector s. The coordinate capacity inequalities pass to the limit because v_{e_n} tends to w. The sum tends to 1/2 and Q(s) ≤ 1/25 by continuity of its quadratic polynomial. This gives the desired witness at w.
+
+The argument covers all H1-admissible weights with P(w)=1/2, including centers where the optimum might equal exactly 1/25. The independent path using endpoint transport yields the same conclusion: if m(v_e) ≤ 1/25 throughout a sequence tending to w, then m(w) ≤ 1/25 by the total-variation continuity bound in Endpoint.md. The remaining global inequality is P(w)<1/2.
