@@ -20,7 +20,7 @@ private def ns0 : Array (Array ℕ) := #[#[0, 0, 1, 0, 0, 0, 0, 0, 0, 0], #[1, 0
 private theorem good0 : Good w0 :=
   transfer source0 w0 perm1 (by decide +kernel)
     (rows_cover source0 w0 perm1 (fun i => ds0[i.val]!)
-      (fun i k => ns0[i.val]![k.val]!) (by decide +kernel))
+      (fun i k => (ns0[i.val]!)[k.val]!) (by decide +kernel))
     W160TenRoot842.sparse_root
 
 theorem sparse_root : Good w0 := good0

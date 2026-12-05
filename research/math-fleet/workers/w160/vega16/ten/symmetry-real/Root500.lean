@@ -7,6 +7,9 @@ open W160TenPacket W160TenMeaning W160TenCover W160TenSymmetry
 set_option maxRecDepth 64000
 set_option maxHeartbeats 0
 
+-- Gluing two proved regions does not require any terminal half policies.
+local instance : Catalogue := ⟨#[]⟩
+
 private def f1 : V → V := ![0, 1, 4, 5, 2, 3, 6, 7, 9, 8]
 private def perm1 : V ≃ V where
   toFun := f1
@@ -23,7 +26,7 @@ private def ns2 : Array (Array ℕ) := #[#[0, 0, 0, 1, 0, 0, 0, 0, 0, 0], #[1, 0
 private theorem good2 : Good w2 :=
   transfer source2 w2 perm1 (by decide +kernel)
     (rows_cover source2 w2 perm1 (fun i => ds2[i.val]!)
-      (fun i k => ns2[i.val]![k.val]!) (by decide +kernel))
+      (fun i k => (ns2[i.val]!)[k.val]!) (by decide +kernel))
     W160TenRoot68.sparse_root
 private def w3 : Array ℕ := #[15951709564504714639544060158622564352, 261336858768895822037037590621884721922048, 261336857795340164688534869116304184311808, 261336858768836400915373253297574078578688, 348454460963562488158042117201549345161216, 261352808531230158930567918632004797595648, 326675060414895821627790982178315031282432, 261336858768895822037037577111085890142208, 261352808531230162557124003037033558704128, 304895659866229155097539847155630439663104]
 private def source3 : Array ℕ := #[15951709564504714639544060158622564352, 15950736008843739359377221489442947072, 15951709505083592753845807788098322432, 261336858768895822037037590621884721922048, 87133553904231167208866625306734603796480, 15951709564501087862085216271148777472, 261352808531230158930567918632004797595648, 261352808531230162557124003037033558704128, 87133553904231167208645264377850122732544, 15951709564501087640724287386634161152]
@@ -32,7 +35,7 @@ private def ns3 : Array (Array ℕ) := #[#[0, 0, 0, 1, 0, 0, 0, 0, 0, 0], #[1, 0
 private theorem good3 : Good w3 :=
   transfer source3 w3 perm1 (by decide +kernel)
     (rows_cover source3 w3 perm1 (fun i => ds3[i.val]!)
-      (fun i k => ns3[i.val]![k.val]!) (by decide +kernel))
+      (fun i k => (ns3[i.val]!)[k.val]!) (by decide +kernel))
     W160TenRoot69.sparse_root
 private theorem good1 : Good w1 :=
   glue _ w2 w3 9 6 (by decide) (by decide +kernel) (by decide +kernel) good2 good3
@@ -43,7 +46,7 @@ private def ns4 : Array (Array ℕ) := #[#[0, 0, 0, 1, 0, 0, 0, 0, 0, 0], #[1, 0
 private theorem good4 : Good w4 :=
   transfer source4 w4 perm1 (by decide +kernel)
     (rows_cover source4 w4 perm1 (fun i => ds4[i.val]!)
-      (fun i k => ns4[i.val]![k.val]!) (by decide +kernel))
+      (fun i k => (ns4[i.val]!)[k.val]!) (by decide +kernel))
     W160TenRoot69.sparse_root
 private theorem good0 : Good w0 :=
   glue _ w1 w4 9 6 (by decide) (by decide +kernel) (by decide +kernel) good1 good4
