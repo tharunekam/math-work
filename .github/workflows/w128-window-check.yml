@@ -1,0 +1,87 @@
+name: W128 interval-90 window bounds
+on:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-window-check.yml"
+      - "research/math-fleet/workers/w128/WindowBound90.lean"
+      - "research/math-fleet/workers/w128/verification/window/VerifiedWindow22.lean"
+      - "research/math-fleet/workers/w128/Verified18.lean"
+      - "research/math-fleet/workers/w128/SpanBounds.lean"
+      - "research/math-fleet/workers/w128/IntervalSearch.lean"
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          lean +leanprover/lean4:v4.33.1 --version | tee results/lean-version.txt
+      - name: Compile the pure interval search and the window inequalities
+        shell: bash
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          sources="$GITHUB_WORKSPACE/research/math-fleet/workers/w128"
+          mkdir -p "$RUNNER_TEMP/window-olean"
+          export LEAN_PATH="$RUNNER_TEMP/window-olean"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$sources"
+          sha256sum -c <<'DIGESTS'
+          6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f  IntervalSearch.lean
+          f0a76c469740f89d6ea3cb03ddb043b1b86e77ded9164d5994c0f11a96e7b19c  SpanBounds.lean
+          66494d0a3dbb95186dd2891e52f3f08561ce4cc9bde04d29c4800c78c6cfb568  Verified18.lean
+          DIGESTS
+          for file in IntervalSearch.lean SpanBounds.lean Verified18.lean WindowBound90.lean verification/window/VerifiedWindow22.lean; do
+            short=$(basename "$file" .lean)
+            sha256sum "$file" >> "$results/sources.sha256"
+            (cd "$(dirname "$file")" && lean +leanprover/lean4:v4.33.1 -j2 -o "$LEAN_PATH/$short.olean" "$short.lean") 2>&1 | tee "$results/$short.log"
+          done
+      - name: Audit the unconditional theorems
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          folder = pathlib.Path('results')
+          required = {'upper18', 'upper22', 'upper90_le55', 'upper90_le54', 'mask90_le54'}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          reports = {}
+          for logfile in folder.glob('*.log'):
+              for line in logfile.read_text().splitlines():
+                  match = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", line)
+                  if match:
+                      name, listed = match.groups()
+                      axioms = {item.strip() for item in listed.split(',') if item.strip()}
+                      if not axioms <= allowed:
+                          raise SystemExit(f'{name} has disallowed axioms: {sorted(axioms-allowed)}')
+                      reports[name] = sorted(axioms)
+          absent = {f'FourTermInterval.{n}' for n in required} - reports.keys()
+          if absent:
+              raise SystemExit(f'Missing unconditional axiom reports: {sorted(absent)}')
+          receipt = {'commit': os.environ['GITHUB_SHA'], 'run': os.environ['GITHUB_RUN_ID'],
+                     'scope': 'W128 intermediate window bounds over pure Nat and bit-mask selectors',
+                     'lean': (folder/'lean-version.txt').read_text().strip(), 'axioms': reports}
+          (folder/'verdict.json').write_text(json.dumps(receipt, indent=2)+'\n')
+          print(json.dumps(receipt, indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: window-bounds-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results
