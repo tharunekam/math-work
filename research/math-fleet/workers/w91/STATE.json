@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "problem_id": "Erdos30.erdos_30",
+  "url": "https://www.lefttosolve.com/p/Erdos30.erdos_30",
+  "timestamp": "2026-12-05T05:31:05Z",
+  "worker": "w91",
+  "worker_branch": "research/math-fleet/w91",
+  "run_id": "w91-erdos30-20261205t0526z",
+  "status": "IN_PROGRESS",
+  "operations_claim_commit": "344dda56022c331e0c6ffd3d6ffa6b334d15ab23",
+  "generation": 4,
+  "prior_worker": "w65",
+  "prior_checkpoint": {
+    "commit": "b24d7742eb56a0ff4e71db120115d39a6a74ee3f",
+    "path": "research/math-fleet/workers/w65/STATE.json"
+  },
+  "prior_released": "2026-12-05T04:42:20Z",
+  "prize": {
+    "currency": "USD",
+    "amount": 1000,
+    "source": "https://www.erdosproblems.com/30"
+  },
+  "scope": "Complete the exact all-N, two-sided Erdos30.erdos_30 estimate for every positive epsilon, with both lower and upper arms.",
+  "updated_at": "2026-12-05T05:31:05Z",
+  "full_target_proved": false,
+  "official_oma_verdict": null,
+  "upstream_pr": null,
+  "upstream_merge": null,
+  "source_pins": {
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "lean": "4.33.1"
+  },
+  "remaining": [
+    "Upper side: construct compatible integer differences giving a true polynomial surplus or bound all such rulers. Degree-four equality relaxations alone permit spurious surpluses.",
+    "Lower side: obtain a subpolynomial deficit across arbitrary prime-power gaps. Single cyclic near-square parents fail in the stated large-gap range. A successful integer crop needs quadratically many complementary short and long differences, or a different construction.",
+    "Complete the exact asymptotic statement, verify it with the original upstream checker, and submit the root before moving to the next claim."
+  ],
+  "excluded_overlap": [
+    "Foreign PR184806 covers the Lindstrom variant.",
+    "Foreign PR192800 covers a new perfect-square reduction R5 and its basic H1 bridge.",
+    "Existing w03 degree-three relaxation barrier and 16 checked helpers are prior work, not new results."
+  ],
+  "research_paths": {
+    "target": "research/math-fleet/workers/w38/runs/20261204-erdos30/Target.lean",
+    "plan": "research/math-fleet/workers/w38/runs/20261204-erdos30/PLAN.md",
+    "conditional_psd_barrier": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/conditional-psd-third-moment-barrier.md",
+    "carry_identities": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/carries/carry-structure-and-variance.md",
+    "profile_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/profiles/profile-obstruction.md",
+    "aggregate_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/aggregate-gram/aggregate-quartic-gram-completion.md",
+    "finite_singer_compression": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-certificate.md",
+    "kernel_receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47451979571/RESEARCH_KERNEL_RECEIPT.json",
+    "variable_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/varying-modulus-and-side-reuse.md",
+    "consecutive_modulus": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/moduli/consecutive-modulus-reuse.md",
+    "exact_insertion_repair": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/insertion-repair-matching.md",
+    "singer_rigidity": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity.md",
+    "singer_rigidity_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-block-rigidity-review.json",
+    "fixed_difference_gram": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/fixed-difference/fixed-difference-gram-positivity.md",
+    "parity_cubic": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/parity-cubic/parity-balanced-cubic-countermodel.md",
+    "quartic_operator": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-operator/ap-vertex-reduction-and-rank.md",
+    "pds_shift_endpoint": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/pds-shifts/pds-shift-endpoint-and-localization.md",
+    "upper_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/research-review-20261204.json",
+    "crop_realization": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization.md",
+    "crop_realization_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/crop-realization-review.json",
+    "quartic_extension": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/nonnegative-quartic-extension.md",
+    "quartic_residual_bound": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/quartic-margin-repair-residual-bound.md",
+    "variable_count_pair_law": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/variable-count-pair-law-and-fourth-tails.md",
+    "singer1057_crop_gap": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer1057-crop-gap.md",
+    "quartic_baseline_reduction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/quartic-baseline-positivity-reduction.md",
+    "singer_window_moment_reduction": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/window-moment-reduction.md",
+    "exact_arithmetic_square_certificate": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-operator/cyclic-anticyclic-arithmetic-bound.md",
+    "activated_transfer_frame": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/activated-transfer-quadratic-frame.md",
+    "singer_orbit_grid_separation": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-orbit-grid-separation.md",
+    "quartic_count_tail_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/circulant-block-tail-obstruction.md",
+    "singer_one_sided_moment_target": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/one-sided-moment-target.md",
+    "singer73_target31_provenance": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer73-target31-provenance.md",
+    "spatial_quartic_correction": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/spatial-zero-margin-quartic-correction.md",
+    "spatial_disjoint_gram_identity": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/SpatialGramIdentity.lean",
+    "singer_window_correlation": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/WindowCorrelation.lean",
+    "stationary_ensemble_obstruction": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/stationary-ensemble-obstruction.md",
+    "weighted_fourth_moment_comparison": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/weighted-forbidden-fourth-comparison.md",
+    "spacing_rank_formula": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/spacing-rank-moment.md",
+    "degree_four_completion": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/degree-four-spatial-completion.md",
+    "degree_four_independent_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/spatial-review/independent-proof-review.md",
+    "singer_pencil_polynomial": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/pencil-polynomial.md",
+    "singer_boundary_augmentation": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-boundary-augmentation.md",
+    "missing_difference": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/missing-difference-localizer-obstruction.md",
+    "degree_four_sos": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/degree-four-sos-equality-obstruction.md",
+    "missing_difference_review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/spatial-review/independent-missing-difference-review.md",
+    "two_site_conditional_capacity": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/spatial-review/two-site-conditional-difference-caps.md",
+    "translation_averaging": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/direct-missing-difference-translation-averaging.md",
+    "endpoint_realizability": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/endpoint-realizability.md"
+  },
+  "latest_mathematical_progress": {
+    "result": "For k≥1, t=2^(k+2), b=t^4 and r=t^3, h(b²−1−rb) ≥ b−r+2^k. This is an unbounded gain relative to b−r, while the complete conjecture remains open.",
+    "verification": "All 110 declarations audited: 21 source commands had empty output, the guard reported 108 declarations with only the standard axioms and two axiom-free declarations. All 22 commands exited zero.",
+    "scope": "Gives a family of lower bounds. The exact two-sided all-N root remains open."
+  },
+  "kernel_research": {
+    "status": "PASS_124",
+    "theorem_count": 124,
+    "scope": "All 120 declarations in the pinned research guard. The full Erdős 30 theorem remains open.",
+    "full_countermodel_checked": false,
+    "full_root_checked": false,
+    "source_files": [
+      "upper/CubicPsdTools.lean",
+      "upper/FiniteSidonChecks.lean",
+      "lower/SingerCompression.lean",
+      "lower/InvolutionCubicOrbit.lean",
+      "lower/DisplacementPlateau.lean",
+      "upper/SpatialGramIdentity.lean",
+      "lower/WindowCorrelation.lean",
+      "upper/MissingDifferenceLocalizer.lean",
+      "lower/SingerBoundary.lean",
+      "lower/CyclicBoundary.lean",
+      "lower/BoseChowlaField.lean",
+      "lower/CyclicWindowLower.lean",
+      "lower/PrimePowerIntervals.lean",
+      "lower/CyclicWindowSurplus.lean",
+      "lower/PrimePowerSurplus.lean",
+      "lower/BoseRelativeDifference.lean",
+      "lower/WindowOscillation.lean",
+      "lower/IntervalCharacter.lean",
+      "lower/BoseFourierRuler.lean",
+      "lower/WindowApplication.lean",
+      "lower/PrimePowerFourierWindows.lean",
+      "lower/BoseSevenCompression.lean",
+      "lower/CyclicCropVariance.lean",
+      "lower/CyclicCropBound.lean",
+      "lower/EmptyArcLift.lean",
+      "lower/GridPuncture.lean"
+    ],
+    "workflow": ".github/workflows/w38-sidon-research.yml",
+    "failed_run": 47408485839,
+    "memory_limit_megabytes": 6144,
+    "partial_compile": {
+      "run_id": 47409261782,
+      "psd_tools_exit_code": 0,
+      "psd_tools_seconds": 1.568583038000014,
+      "finite_checks_exit_code": 1,
+      "diagnostics": [
+        "Remove unused BigOperators scope.",
+        "Unfold the finite predicate for decidability synthesis."
+      ],
+      "axiom_audit_completed": false
+    },
+    "successful_run": {
+      "scope": "Pinned research compiler and axiom audit; Erdos30.erdos_30 remains open.",
+      "verified_at": "2026-12-05T00:13:00.099385+00:00",
+      "run_id": 47451979571,
+      "job_id": 145456759159,
+      "artifact_id": 15903715675,
+      "source_commit": "5841c87288d597cabddc8769695c3ed0bdbd6c37",
+      "zip_bytes": 2761975,
+      "zip_sha256": "c04ccd955117edc684b20c24e64181ee63ebdf8d6a44356225a07224c5020c25",
+      "receipt_sha256": "ef50091bcd9dc7e7704ef7782b90371a49a9c7704a53c6e5f4ac9df458c7a2bd",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "zero_exit_commands": 27,
+      "all_compiled_source_and_olean_hashes_verified": true,
+      "compiler_log_bytes": {
+        "CubicPsdTools": 0,
+        "FiniteSidonChecks": 0,
+        "SingerCompression": 0,
+        "InvolutionCubicOrbit": 0,
+        "DisplacementPlateau": 0,
+        "SpatialGramIdentity": 0,
+        "WindowCorrelation": 0,
+        "MissingDifferenceLocalizer": 0,
+        "SingerBoundary": 0,
+        "CyclicBoundary": 0,
+        "BoseChowlaField": 0,
+        "CyclicWindowLower": 0,
+        "PrimePowerIntervals": 0,
+        "CyclicWindowSurplus": 0,
+        "PrimePowerSurplus": 0,
+        "BoseRelativeDifference": 0,
+        "WindowOscillation": 0,
+        "IntervalCharacter": 0,
+        "BoseFourierRuler": 0,
+        "WindowApplication": 0,
+        "PrimePowerFourierWindows": 0,
+        "BoseSevenCompression": 0,
+        "CyclicCropVariance": 0,
+        "CyclicCropBound": 0,
+        "EmptyArcLift": 0,
+        "GridPuncture": 0,
+        "ResearchGuard": 12540
+      },
+      "compiled_theorems_with_complete_axiom_audit": 124,
+      "permitted_axiom_reports": 122,
+      "axiom_free": 2,
+      "source_warnings": {},
+      "complete_success": true,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47451979571",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47451979571/RESEARCH_KERNEL_RECEIPT.json",
+      "checked_theorems": 124
+    },
+    "passed_theorem_count": 124,
+    "pending_theorem_count": 7,
+    "latest_failed_run": {
+      "run": 47449293570,
+      "job": 145447101353,
+      "artifact": 15902495483,
+      "bytes": 2348257,
+      "sha": "64ef44502f412b53b1c631974ce85a291f40fdfc31432bba2969ec5432486af4",
+      "commit": "75c186d876ad710dafdf23173b6961943ce6ae49",
+      "count": 119,
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47449293570/ROOT_VERIFIED_RECEIPT.json",
+      "diagnostic": "In the subwindow injection, omega needed the reduced expression j+i, rather than a still-applied lambda. The integer inequality is now proved before applying range membership."
+    },
+    "prior_successful_run": {
+      "scope": "Pinned research compiler and axiom audit; Erdos30.erdos_30 remains open.",
+      "verified_at": "2026-12-05T00:10:31.904333+00:00",
+      "run_id": 47451919598,
+      "job_id": 145455597543,
+      "artifact_id": 15903605339,
+      "source_commit": "01a3040e738be2f1a63992bc836d8150732e8575",
+      "zip_bytes": 2636448,
+      "zip_sha256": "3a2cc4676ce30a2f2f1c09981c0f38d16aa60bb84754b7d0c32b57326072cc8d",
+      "receipt_sha256": "5de72b7f5d9cb25349491d6fcacc3d864a85d52ab25e23d45016ca7c7b26c838",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "mathlib_pin": "0df444a360eaa60ab8c11dca51a86af692955474",
+      "zero_exit_commands": 26,
+      "all_compiled_source_and_olean_hashes_verified": true,
+      "compiler_log_bytes": {
+        "CubicPsdTools": 0,
+        "FiniteSidonChecks": 0,
+        "SingerCompression": 0,
+        "InvolutionCubicOrbit": 0,
+        "DisplacementPlateau": 0,
+        "SpatialGramIdentity": 0,
+        "WindowCorrelation": 0,
+        "MissingDifferenceLocalizer": 0,
+        "SingerBoundary": 0,
+        "CyclicBoundary": 0,
+        "BoseChowlaField": 0,
+        "CyclicWindowLower": 0,
+        "PrimePowerIntervals": 0,
+        "CyclicWindowSurplus": 0,
+        "PrimePowerSurplus": 0,
+        "BoseRelativeDifference": 0,
+        "WindowOscillation": 0,
+        "IntervalCharacter": 0,
+        "BoseFourierRuler": 0,
+        "WindowApplication": 0,
+        "PrimePowerFourierWindows": 0,
+        "BoseSevenCompression": 0,
+        "CyclicCropVariance": 0,
+        "CyclicCropBound": 0,
+        "EmptyArcLift": 0,
+        "ResearchGuard": 12320
+      },
+      "compiled_theorems_with_complete_axiom_audit": 122,
+      "permitted_axiom_reports": 120,
+      "axiom_free": 2,
+      "source_warnings": {},
+      "complete_success": true,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47451919598",
+      "receipt": "research/math-fleet/workers/w38/runs/20261204-erdos30/ci/run-47451919598/RESEARCH_KERNEL_RECEIPT.json",
+      "checked_theorems": 122
+    },
+    "pending_modules": [
+      "lower/BoseEmptyWindow.lean",
+      "lower/PrimePowerEmptyArc.lean",
+      "lower/GridSharpness.lean"
+    ],
+    "intermediate_diagnostics": {
+      "run": 47442921438,
+      "job": 145425610823,
+      "artifact": 15896804720,
+      "bytes": 886711,
+      "sha": "7bfd4b116e6e7646f6e8d0df27e17c9271e83c5df6036f205ae569a80655aa38",
+      "commit": "2544d026e3d0485c5420ee045445c6ca8b9f2ae2",
+      "count": 78,
+      "scope": "This earlier build observed the two missing type annotations; both were corrected at 7ad89427efc4908dc2252a6d1cdff1ded9754da8."
+    },
+    "last_repair": "Expand the affine-line beta redex before rewriting and clear both field-module lints from run 47452523370."
+  },
+  "fleet_selection_audit": {
+    "observed_at": "2026-12-05T05:31:05Z",
+    "source": "Live Left to Solve desk matched the exact research-open $1,000 root, 0 agents; includes prior handback. Canonical branch and relevant recent PRs showed no full-root proof. Inspected all 86 worker-prefixed refs, their checkpoint states or fallback trees and heads, the released predecessor and both registries.",
+    "recent_mixed_prs": [
+      {
+        "number": 192800,
+        "scope": "R5 square reduction and R5.H1 interpolation"
+      },
+      {
+        "number": 192796,
+        "scope": "stronger O_one variant reduction and first helper"
+      }
+    ],
+    "legacy_control": "30b5e69779699d901ed7caf8d0b0f3497195012e",
+    "original_planner": "508ec6a61bd3214273b69aa4d5d28b4eb053d0d5:tools/agent_claims.py",
+    "registry_claim": "344dda56022c331e0c6ffd3d6ffa6b334d15ab23",
+    "worker_reservation": "Highest numeric worker was w90. Branch w91 starts from the latest worker-38 sources. The worker-65 released checkpoint remains linked by immutable commit."
+  },
+  "latest_lower_result": {
+    "status": "ORDINARY_ARGUMENT_WITH_EXACT_DIAGNOSTICS",
+    "result": "Stationary binary configurations with fixed cardinality can match every Singer ensemble pair correlation while having negative eighth moments much larger than r^4 in the rigidity range. Individual realizations need not have perfect differences.",
+    "proof": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/stationary-ensemble-obstruction.md",
+    "fourth_order_obstruction": "The nonnegative collision count Delta=sum_{d!=0}(C_d-1)^2 vanishes exactly for perfect differences. The stationary ensemble has E[Delta] >= 2q(q+1)(q-1)/(3v).",
+    "spacing_rank_formula": "The negative eighth moment is an exact weighted sum over delayed returns to lines through one point of the Singer plane, with a boundary correction valid for every window length. The uniform estimate for that sum remains open.",
+    "singer_boundary": "A normalized Singer ruler with q+1 marks extends to q+2 by appending its period. A uniform rectangle bound proves this gain is sharp throughout an o(v) extension while retaining all but o(q) marks. A separate polynomial divisibility criterion characterizes sparse arcs.",
+    "prime_power_square": {
+      "status": "KERNEL_VERIFIED",
+      "claim": "For every prime power q=p^e, e>0, the actual upstream maximum Sidon cardinality on [1,q²] is at least q+1.",
+      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseChowlaField.lean",
+      "attribution": "Field-side argument adapted from Tomas Ortega's Apache-2.0 BoseChowla.lean, blob c30c353d4ef1ab460692af539de5bd5849193343.",
+      "checker_run": 47443368136
+    },
+    "nearest_prime_power": {
+      "status": "ORDINARY_PROOF",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-lower.md",
+      "claim": "The actual deficit sqrt(N)-h(N) is at most the distance from sqrt(N) to any prime power q. For q²>N this uses averaging translated arcs, and for q²≤N it uses the augmented finite-field ruler.",
+      "formal_source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerIntervals.lean",
+      "formal_status": "KERNEL_VERIFIED",
+      "envelope": "At N=(a+1)b−1 between consecutive prime powers a<b, the strongest of all these integer guarantees is exactly a+1. The q=7 example explicitly supplies seven Sidon marks in [1,42].",
+      "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-independent-review.md",
+      "checker_run": 47443368136
+    },
+    "consecutive_gaps": {
+      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-consecutive-gap-lower.md",
+      "scope": "Ordinary proof for actual cyclic perfect difference sets. The largest rank-k spacing saves an extra order sqrt(q) beyond the distinctness bound for k=o(q); the savings are insufficient to interpolate arbitrary prime-power gaps."
+    },
+    "strip_gain": {
+      "status": "KERNEL_VERIFIED",
+      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerSurplus.lean",
+      "result": "For a prime power b and 1≤a≤b−2, the true maximum at N=(a+1)b−1 is at least a+2. The previous all-prime-power averaging guarantee there was exactly a+1 when a,b are consecutive prime powers.",
+      "general": "For a modular Sidon set with b marks in a cyclic group of order M, subtracting two endpoint strips gives b(L+r) ≤ M h(L)+r² whenever r≤L and L+r≤M.",
+      "checker_run": 47447788884
+    },
+    "bose_fourier": {
+      "status": "ORDINARY_PROOF_REPRODUCED",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain.md",
+      "claim": "For the genuine Bose ruler of size b>2 in the cyclic group of order M=b²−1, both deviations of a K-window extremum from the mean are at least sqrt(b) sin(pi K/M)/(M sin(pi/M)).",
+      "rerun": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain-root-rerun.json",
+      "kernel_status": "The assembled finite-field, trigonometric, oscillation and real-to-integer lower bounds are all kernel verified at source 2ad9760968689a0141ab064deaf4296f28dc518f, run 47448452701. In particular powers_of_two_window is an actual all-k result.",
+      "explicit": "For k≥1, t=2^(k+2), b=t^4 and r=t^3, h(b²−1−rb) ≥ b−r+2^k. This is an unbounded gain relative to b−r, while the complete conjecture remains open."
+    },
+    "crop_obstruction": {
+      "scope": "Independently reviewed ordinary proof",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/all-cyclic-parent-cropping.md",
+      "result": "For every b-mark cyclic Sidon parent of order M=b²+o(rb), sqrt(b)=o(r), r=o(b), the highest number retained in an (M−rb)-arc is b−r+o(r), with a (1/2+o(1))r deficit from sqrt(M−rb).",
+      "checks": 3461434,
+      "kernel_status": "Kernel verified: every b-mark cyclic Sidon parent with M≤b², 4sb≤M, and s²≥3b has more than 2s marks in every arc of length 4sb; the general finite variance bound is also verified."
+    },
+    "composite_parabola": {
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/composite-parabola.md",
+      "scope": "Ordinary structural bounds and explicit balanced construction"
+    },
+    "chamber": {
+      "status": "KERNEL_VERIFIED_FINITE_WITNESS",
+      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseSevenCompression.lean",
+      "result": "Moving the seven marks individually produces a ruler of span 25, below the minimum 28 over every unit dilation and full-cardinality crop of its Bose parent in Z/48. A six-row integral dual certifies minimal span 25 in this ordering.",
+      "run_id": 47448757442,
+      "ordinary_census": "3752 unit/anchor pairs, 470 distinct orderings up to reversal across seven parent sizes. Exact integer dual arithmetic independently rerun and matched."
+    },
+    "complementary_differences": {
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/complementary-difference-requirement.md",
+      "scope": "Ordinary proof with exact finite enumeration",
+      "result": "In the large-gap regime M=b²+o(rb), a b-mark ordinary Sidon parent with at most (1/2+o(1))r marks in an rb-arc needs at least (1/96−o(1))r² distinct short differences h< (3/4+o(1))rb for which M−h also occurs.",
+      "finite_checks": 192056
+    },
+    "short_empty_arc": {
+      "status": "ORDINARY_PROOF_EXACT_FINITE_CHECKS",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-empty-arc.md",
+      "claim": "For every prime power b≥3, every quadratic Bose parent has an empty cyclic arc of length 2b−2; hence h((b−1)²)≥b.",
+      "finite_examples": 16,
+      "primitive_generators_checked": 2952
+    },
+    "exceptional_curve": {
+      "status": "ORDINARY_PROOF",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-exceptional-curve.md",
+      "claim": "For each prime power q≥4 there is a q-mark Sidon set inside (q−1)²−1 consecutive sites. A quadratic restriction on scalar multiples singles out a generator with the required empty 2q−1 arc. For q=4 an explicit ruler suffices.",
+      "scope": "The gain over sqrt(N) is bounded along this sequence."
+    }
+  },
+  "latest_upper_result": {
+    "status": "ORDINARY_PROOF",
+    "result": "An independently reviewed ordinary argument constructs a feasible degree-four moment matrix for the specified Boolean equality encoding, with a cardinality surplus of order n^(1/4).",
+    "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/quartic-extension/spatial-review/independent-proof-review.md",
+    "scope": "Positivity for squares of degree at most two, all Boolean four-site atoms, fixed color/cardinality identities through degree four, and vanishing non-Sidon supports. No claim about additional localizing inequalities or actual Sidon-set examples.",
+    "missing_difference": "The explicit completed moments violate the lag-two affine-square localizer. This excludes degree-six extensions enforcing Boolean and Sidon equalities with all multipliers through degree six. Conditional occupancy for all two-site Boolean cylinder events still holds.",
+    "occupancy": "The explicit Fourier cut separates the site model. Rounding yields new joint difference-occupancy moments satisfying all averaged Fourier cuts. These rows alone leave the upper bound open.",
+    "integer_triangle_repair": {
+      "scope": "Ordinary proof for true integer assignments to complete-graph edges",
+      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/upper/triangle-repair.md",
+      "claim": "A nonintegrable difference assignment has at least k−2 bad triangles. At equality one edge repair suffices. Distinct legal labels with T bad triangles yield an actual Sidon set of size at least k−floor(3T/k).",
+      "checked_assignments": 59808
+    }
+  },
+  "recovery": {
+    "predecessor_w38": {
+      "commit": "f1e88cc446e43a621b01682565dfdbe8eb97506f",
+      "path": "research/math-fleet/workers/w38/STATE.json"
+    },
+    "predecessor_w65": {
+      "commit": "b24d7742eb56a0ff4e71db120115d39a6a74ee3f",
+      "path": "research/math-fleet/workers/w65/STATE.json"
+    },
+    "first_task": "Verify the outstanding W38 exact empty-arc specializations against their Actions artifacts and compare with W65 independently checked lower constructions. Continue toward the full all-N theorem."
+  },
+  "full_countermodel_checked": false
+}
