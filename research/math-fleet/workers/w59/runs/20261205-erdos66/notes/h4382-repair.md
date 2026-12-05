@@ -1,0 +1,11 @@
+# Extending the 4,382 witness requires at least eight membership changes
+
+Let F be the 346-element set in `search/intermediate/horizon-4382.json`. Every set A satisfying the archived dyadic row bounds for all 64 ≤ n ≤ 4382 differs from F at **at least eight indices below 4382**. Membership at 4382 and all larger indices is free. This is a finite lower bound for this particular F. We do not know the minimum number of changes.
+
+At 4382 the donor has 40 ordered representations grouped into twenty disjoint unordered pairs. Its allowed maximum is 32. The donor contains no diagonal representative. At least four of those pairs must therefore lose an endpoint. Select four different pairs and one removed endpoint from each. There are exactly 77,520 choices. With a budget of seven total changes below 4382, at most three new points below 4382 can be inserted.
+
+For each choice of four removals, compute all earlier rows falling below their lower bounds. Further donor deletions can only reduce these counts. Pad the actual insertions to a set of three distinct points outside the donor and provisionally restore all other donor deletions. Every old deficit must gain a representation. An insertion x can cover row n with a donor point n−x, or by the diagonal 2x. Three insertions add at most three further rows as their off-diagonal pair sums. The checker enumerates triples in descending order of the number of covered deficit rows and discards a prefix only if this upper bound precludes complete coverage. It permits coverage involving an already-deleted donor point during pruning and removes those contributions in the exact recount.
+
+Among all 77,520 choices of forced deletions, exactly 4,126 insertion triples restore every earlier lower bound. Testing all subsets of those triples gives the same 4,126 possibilities. Each uses all three insertions, leaving no optional deletion under the budget. All 4,126 violate at least one upper bound. The checker also accounts for the possible two ordered pairs (0,4382), (4382,0) if the previously free membership at 4382 is set. The resulting full feasibility count is zero.
+
+The source, exact command and complete output are in [the receipt](../receipts/horizon-4382-repair.json). The argument enumerates actual integer membership changes. It does not decide whether other donors extend past this horizon.

@@ -1,0 +1,14 @@
+{
+  "problem": "Erdos66.erdos_66",
+  "donor": "search/intermediate/horizon-4382.json",
+  "donor_sha256": "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447",
+  "checker_source": "search/seam_distance.cc",
+  "checker_sha256": "8a1322ca99ba765395e2479a477751f76f1d8e1a75a0b782abf5422bbec4911b",
+  "test": "Every set satisfying all dyadic row bounds at n=64,...,4382 must differ from the donor at at least eight indices below 4382. Membership at 4382 is free.",
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile_command": "c++ -std=c++20 -O3 -mpopcnt -Wall -Wextra -Werror search/seam_distance.cc -o /tmp/w59-seam-distance",
+  "run_command": "python -c 'import json; w=json.load(open(\"search/intermediate/horizon-4382.json\")); print(w[\"horizon\"],len(w[\"elements\"]),*w[\"elements\"])' | /tmp/w59-seam-distance",
+  "stdout": "deletion_sets 77520 max_deficits 96 rejected_at_first_bound 73355 pairs_tested 415921 triples_tested 200676504 lower_survivors 4126 lower_subsets 4126 full_checks 4126 feasible 0\n",
+  "exit_status": 0,
+  "verification_method": "Exact integer enumeration in C++"
+}
