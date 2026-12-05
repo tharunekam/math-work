@@ -4,7 +4,7 @@
   "status": "READY_FOR_PUBLISH",
   "worker": "research/math-fleet/w162",
   "title": "[batch] Prove oeis-a323748.R1.H2 (Størmer–Ljunggren)",
-  "body": "Proves `OMA.R_oeis_a323748_R1.H2`, the registered Størmer–Ljunggren step of OEIS A323748. For natural numbers satisfying `x ^ 2 + 1 = 2 * y ^ m` with `3 ≤ m`, the conclusion is `x = 1 ∨ x = 239`. The reduction is by @7fff-zip in #179876.\n\nThe proof reduces the exponent to four or an odd prime. In the odd-prime case, coprime factorization in the Gaussian integers gives a normalized Gaussian power. A comparison of the powers of two in its binomial expansion forces the imaginary coordinate to vanish and gives `x = 1`. The quartic case uses the existing formalization from #3031 by @MrSeizy, retaining the credits to Pantelis Papageorgiou, Sky (ChironTheCentaur), and Luo–Lin.\n\nThe submission adds `proofs/oeis-a323748.R1.H2.lean`. Its SHA-256 is `4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58`.\n\nThe canonical checker accepted the exact target using Lean 4.33.1 and formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. `bash tools/check.sh proofs/oeis-a323748.R1.H2.lean ../results/verdict.json` exited 0. The audit found `propext`, `Classical.choice`, and `Quot.sound`. [Checker log](https://github.com/tharunekam/math-work/actions/runs/47508625851/job/145638537853) · [Receipt ZIP](https://github.com/tharunekam/math-work/actions/runs/47508625851/artifacts/15929472756).\n\nAn independent Lean 4.36.0 replay of the complete proof against the verbatim target compiled with zero errors and warnings. The transitive axioms were `propext`, `Classical.choice`, and `Quot.sound`. [Independent replay receipt](https://github.com/tharunekam/math-work/blob/87dc166a42d7661c6ed9317e552c94b389fa3812/research/math-fleet/workers/w162/receipts/complete-stable-kernel.json).",
+  "body": "Proves `OMA.R_oeis_a323748_R1.H2`, the registered Størmer–Ljunggren step of OEIS A323748. For natural numbers satisfying `x ^ 2 + 1 = 2 * y ^ m` with `3 ≤ m`, the conclusion is `x = 1 ∨ x = 239`. The reduction is by @7fff-zip in #179876.\n\nThe proof reduces the exponent to four or an odd prime. In the odd-prime case, coprime factorization in the Gaussian integers gives a normalized Gaussian power. A comparison of the powers of two in its binomial expansion forces the imaginary coordinate to vanish and gives `x = 1`. The quartic case uses the existing formalization from #3031 by @MrSeizy, retaining the credits to Pantelis Papageorgiou, Sky (ChironTheCentaur), and Luo–Lin.\n\nThe submission adds `proofs/oeis-a323748.R1.H2.lean`. Its SHA-256 is `4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58`.\n\nThe canonical checker accepted the exact target using Lean 4.33.1 and formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`. `bash tools/check.sh proofs/oeis-a323748.R1.H2.lean ../results/verdict.json` exited 0 with empty standard output on clean test commit `a41c1b48915522b7d0f7725f27a8ea502f6d7221`. The audit found `propext`, `Classical.choice`, and `Quot.sound`. [Checker log](https://github.com/tharunekam/math-work/actions/runs/47508625851/job/145638537853) · [Receipt ZIP](https://github.com/tharunekam/math-work/actions/runs/47508625851/artifacts/15929472756).\n\nAn independent Lean 4.36.0 replay of the complete proof against the verbatim target compiled with zero errors and warnings. The transitive axioms were `propext`, `Classical.choice`, and `Quot.sound`. [Independent replay receipt](https://github.com/tharunekam/math-work/blob/87dc166a42d7661c6ed9317e552c94b389fa3812/research/math-fleet/workers/w162/receipts/complete-stable-kernel.json).",
   "source": {
     "repository": "tharunekam/math-work",
     "commit": "158a4c9f4dbf470d479a9ff2081ea42f34a2a7fa",
@@ -74,15 +74,17 @@
     },
     "exit_status": 0,
     "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-    "tested_commit_prefix_in_job_log": "a41c1b4",
     "workflow_commit": "7a769dfb87eda1e98704ef22e0d3c6a24cf41600",
     "artifact": {
       "id": 15929472756,
       "name": "stormer-ljunggren-receipt",
       "bytes": 4234,
       "sha256": "e70ac6952fe202ef9c4adea92065a5c81789e3d581ad4e1cccd91bbbd1895ff6",
-      "url": "https://github.com/tharunekam/math-work/actions/runs/47508625851/artifacts/15929472756"
-    }
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47508625851/artifacts/15929472756",
+      "archive_sha256_independently_verified": true
+    },
+    "tested_commit": "a41c1b48915522b7d0f7725f27a8ea502f6d7221",
+    "stdout": ""
   },
   "publisher_steps": [
     "The canonical job accepted the exact proof. Its original artifact contains the tested commit, Lean version, stdout, exit code, and axiom verdict. Check its SHA-256 against checker.artifact.sha256 when restoring the primary receipt.",
