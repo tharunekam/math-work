@@ -1,0 +1,75 @@
+name: W242 tetrahedral unfolding lemmas
+on:
+  push:
+    branches: [research/math-fleet/w242]
+    paths:
+      - '.github/workflows/w242-geometry.yml'
+      - 'research/math-fleet/workers/w242/lemmas/**.lean'
+concurrency:
+  group: w242-unfolding-geometry
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: work
+          sparse-checkout: research/math-fleet/workers/w242/lemmas
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Compile the perimeter and separation lemmas and audit their axioms
+        run: |
+          set -euo pipefail
+          top="$PWD"
+          src="$top/work/research/math-fleet/workers/w242/lemmas"
+          mkdir -p results mods
+          test "$(git -C work rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C work rev-parse HEAD > results/work.sha
+          git -C formal rev-parse HEAD > results/formal.sha
+          test "$(cat results/formal.sha)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get Mathlib.Analysis.InnerProductSpace.PiL2 Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality Mathlib.Tactic.FieldSimp Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.Ring > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export LEAN_PATH="$top/mods:$(lake env printenv LEAN_PATH)"
+          cd "$top/mods"
+          cp "$src/RayPerimeter.lean" "$src/PlanarSectors.lean" .
+          sha256sum RayPerimeter.lean PlanarSectors.lean > "$top/results/source.sha256"
+          : > "$top/results/command.txt"
+          for module in RayPerimeter PlanarSectors; do
+            echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
+            lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout"
+          done
+          cat > Audit.lean <<'LEAN'
+          import RayPerimeter
+          import PlanarSectors
+          #print axioms DurerFleet.three_ray_perimeter
+          #print axioms DurerFleet.openCone_disjoint_of_angle_sum
+          LEAN
+          echo 'lean -j1 Audit.lean' >> "$top/results/command.txt"
+          lean -j1 Audit.lean 2>&1 | tee "$top/results/axioms"
+          ! grep -Eq 'warning:|error:|sorryAx' "$top/results/stdout" "$top/results/axioms"
+          echo 0 > "$top/results/exit"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w242-geometry-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
