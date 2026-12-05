@@ -18,7 +18,9 @@ theorem finite_killed_of_prime_kernels
   · intro h
     exact (h rfl).elim
   · intro _
-    simpa using Set.finite_singleton (0 : A)
+    apply (Set.finite_singleton (0 : A)).subset
+    intro x hx
+    exact (one_nsmul x).symm.trans hx
   · intro p hprime _
     exact hp p hprime
   · intro a b ha hb hab
