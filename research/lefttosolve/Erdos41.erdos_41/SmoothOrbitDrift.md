@@ -1,0 +1,13 @@
+# Frequency within the smooth multiplicative orbit
+
+For each positive P there are K,t≥1 with the following property, uniformly over sets A with the B₃ property. At any v with v≤PC(v³), some smooth s=2^i3^j≤K satisfies |F(2sv)−F(sv)|≥1/t or |F(3sv)−F(sv)|≥1/t. Here F(v)=C(v³)/v. This strengthens the arbitrary-integer multiplier assertion by locating the fluctuation on the same smooth orbit as v.
+
+Suppose the assertion fails and choose B₃ sets A_n and dense bases v_n whose two drifts are less than 1/(n+1) at every smooth multiple s v_n with s≤n+1. Write F_n for their respective normalized counts. For every fixed smooth s, telescoping along its finite factorization gives F_n(sv_n)−F_n(v_n)→0.
+
+Let D be the fixed bound in CubicDilationObstruction for density parameter 2P. By density of ratios of smooth integers, for each 1≤d≤D choose smooth fractions just below and just above d, within 1/24 of d. Clearing their finitely many denominators gives one smooth W and smooth integers l_d,h_d with dW−W/24≤l_d≤dW≤h_d≤dW+W/24. The common-denominator step is CommonSmoothBrackets.simultaneous.
+
+For sufficiently large n, Wv_n remains dense at threshold 2P. For every such d, monotonicity bounds C_n((dWv_n)³)/v_n between l_d F_n(l_d v_n) and h_d F_n(h_d v_n). These endpoints equal l_d F_n(v_n)+o(1) and h_d F_n(v_n)+o(1); the predicted value d C_n((Wv_n)³)/v_n equals dW F_n(v_n)+o(1). The errors may depend on the fixed multipliers, of which there are finitely many. Since 0≤F_n(v_n)≤6, the absolute error is at most W/4+o(1), strictly below W. This contradicts the integer error obstruction at Wv_n.
+
+One consequence requires density throughout a range of bases. If every site of a large rectangle of exponents (i,j) is dense, each disjoint exponent square of side K+2 contains a horizontal or vertical edge with drift at least 1/t in absolute value. Lower positive frequency of such edges follows by tiling. The signed sum of all horizontal and vertical differences in a rectangle telescopes to its boundary, bounded by 6 times its perimeter. Taking a sufficiently large fixed square therefore forces both positive and negative drifts bounded away from zero, again uniformly at this density. Translating that rectangle on the exponent lattice gives the same conclusion anywhere its sites are dense. The contrast with allowing one dense initial radius is essential: a finite B₃ set can end at that radius and its subsequent drift can be exclusively negative.
+
+The smooth-orbit assertion and the signed geometric consequence are mathematical proofs. CommonSmoothBrackets.lean is the first staged Lean component; kernel verification is pending.
