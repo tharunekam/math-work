@@ -9,6 +9,7 @@ exec > >(tee "$out/exterior-check.log") 2>&1
 set -x
 test "$(git -C "$prior" rev-parse HEAD)" = "$PRIOR"
 test "$(git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD)" = "$GITHUB_SHA"
+python3 "$source_dir/row/w57_localize_rows.py" --prior "$prior" --output "$source_dir/row/W57LocalizedRows.lean" --check
 python3 "$source_dir/outer/compile_order.py" "$source_dir" "$prior" > "$out/compile-order.tsv"
 lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > "$out/lake-lean-path.txt"
 export LEAN_PATH="$work:$(cat "$out/lake-lean-path.txt")"
@@ -54,7 +55,8 @@ import json, os, sys
 from pathlib import Path
 out = Path(sys.argv[1])
 receipt = {
-    "scope": "Erdős 99 exterior projection and face-incidence helper declarations",
+    "scope": "Original planar triangle-free minimizers and their internal diameter chords",
+    "theorem": "W57.ChordCount.exists_connected_core_with_many_diameters",
     "status": "passed", "exit_code": 0, "evidence_commit": os.environ["GITHUB_SHA"],
     "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
     "formal_commit": os.environ["FORMAL"], "mathlib_commit": os.environ["MATHLIB"],

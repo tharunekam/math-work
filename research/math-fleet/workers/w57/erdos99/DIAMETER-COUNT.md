@@ -27,6 +27,8 @@ The straight-line unit graph is planar. Indeed two unit segments cannot cross pr
 
 $$m\le 2s-2-L/2,\qquad k\ge t\ge L/2\ge D.$$
 
+The edge estimate also follows from David Eppstein’s Theorem 2 for connected triangle-free penny graphs. Eppstein proves the stronger m≤2s−2−d, where d is the graph diameter. Combining that published bound with the checked hereditary row theorem gives k≥t≥d≥D. Here d is the graph diameter of the dominated optimizer’s skeleton. The argument above supplies an independent exterior-walk proof of the Euclidean form; the worker’s plane-graph formalization is for that form. [Eppstein, *Edge Bounds and Degeneracy of Triangle-Free Penny Graphs and Squaregraphs*, JGAA 22 (2018)](https://doi.org/10.7155/jgaa.00463)
+
 There is an elementary independent argument giving k≥D/2 without the second-order row count. On S consider velocities satisfying one scalar orthogonality equation on each unit edge and equality of the two velocity vectors on each diameter edge (two scalar equations). Translational velocities give a two-dimensional subspace. If m+2t<2s−2, the kernel has dimension greater than two, so contains a nonconstant velocity. Use the straight-line motion with these velocities, holding points outside S fixed. Each diameter vector stays fixed; every unit squared length increases by the nonnegative term given by time squared times the squared relative velocity. At least one increases strictly because the unit graph is connected. Finite slack preserves the other inequalities. This contradicts preservation of all unit edges. Therefore m+2t≥2s−2, which combined with the same outer-face count gives t≥D/2. Both arguments apply to arbitrary locations of all the free sites.
 
 ## A small nonzero determinant of original diameter vectors

@@ -4,9 +4,14 @@ from pathlib import Path
 import sys
 
 source, prior = map(Path, sys.argv[1:])
-worker = {p.stem: p for p in (source / "outer").glob("W57*.lean")}
-worker["W57OuterDiameter"] = source / "lean" / "W57OuterDiameter.lean"
-pending = list(worker)
+roots = {p.stem for p in (source / "outer").glob("W57*.lean")}
+worker = {}
+for folder in ("outer", "lean", "row"):
+    for path in (source / folder).glob("W57*.lean"):
+        if path.stem in worker:
+            raise SystemExit(f"Duplicate worker module {path.stem}")
+        worker[path.stem] = path
+pending = sorted(roots)
 dependencies = {}
 paths = {}
 while pending:

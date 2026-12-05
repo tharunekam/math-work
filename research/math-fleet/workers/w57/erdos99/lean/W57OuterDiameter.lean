@@ -29,7 +29,7 @@ theorem width_le_card_of_cover {E : Type*} (edges : Finset E) (lo hi : E → ℝ
     _ = volume (⋃ e ∈ edges, Icc (lo e) (hi e)) := by rw [hzero, zero_add]
     _ ≤ ∑ e ∈ edges, volume (Icc (lo e) (hi e)) :=
       measure_biUnion_finset_le edges (fun e => Icc (lo e) (hi e))
-    _ ≤ ∑ _e ∈ edges, (1 : ℝ≥0∞) := by
+    _ ≤ ∑ _e ∈ edges, (1 : ENNReal) := by
       refine Finset.sum_le_sum fun e he => ?_
       rw [Real.volume_Icc]
       simpa using ENNReal.ofReal_le_ofReal (hspan e he)
