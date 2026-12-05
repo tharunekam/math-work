@@ -1,0 +1,130 @@
+name: W40 inlined arity-specialized geometric propagation
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-specialized-certificate.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/propagation-benchmark/assemble.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  assemble:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 42
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      INPUT: evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board
+      PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/verify.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/propagation-benchmark/assemble.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/TrieUpdate.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/TrieFastSweep.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 08673a086d873c7356819d670227d6bc3c7516d8
+          persist-credentials: false
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lint.py
+            /data/catalog.json
+            /data/extra.json
+            /reductions/Erdos107.erdos_107*
+      - name: Bind arity-specialized propagation to the measured ordinary proof
+        run: |
+          set -euo pipefail
+          python3 "$INPUT/propagation-benchmark/assemble.py" "$INPUT/combined-certificate/$PROBLEM.lean.xz" "upstream/proofs/$PROBLEM.lean"
+      - name: Lint against the unchanged upstream prerequisite and record its exact digest
+        working-directory: upstream
+        run: |
+          set -euo pipefail
+          test "$(git hash-object "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean")" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
+          python3 -I tools/lint.py "proofs/$PROBLEM.lean" data/catalog.json | tee proofs/lint.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = json.loads(Path("proofs/lint.json").read_bytes())
+          assert data["ok"] and data["errors"] == [] and data["theorem"] == "OMA.solution"
+          assert data["target"] == "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1"
+          PY
+      - name: Export the exact compressed mathematical source and receipts
+        working-directory: upstream/proofs
+        run: |
+          python3 - <<'PY'
+          import base64, json, os
+          from pathlib import Path
+          name = os.environ["PROBLEM"]
+          raw = Path(name + ".lean.xz").read_bytes()
+          encoded = base64.b64encode(raw).decode()
+          for chunk, start in enumerate(range(0, len(encoded), 4096)):
+              print(f"W40_SPECIALIZED_DATA_{chunk:03}={encoded[start:start+4096]}")
+          manifest = json.loads(Path(name + ".json").read_bytes())
+          manifest["lint"] = json.loads(Path("lint.json").read_bytes())
+          manifest["head"] = os.environ["GITHUB_SHA"]
+          manifest["run"] = os.environ["GITHUB_RUN_ID"]
+          print("W40_SPECIALIZED_SOURCE=" + json.dumps(manifest,separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: specialized-geometric-certificate
+          path: upstream/proofs/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Compile the combined seed root, three actual transitions and the full executable replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer="evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "$INPUT/combined-certificate/verify.py" "upstream/proofs/$PROBLEM.lean" combined-stage "$(elan which lean)"
+          export LEAN_PATH="$PWD/combined-stage"
+          cd combined-stage
+          python3 - <<'PY'
+          from pathlib import Path
+          text=Path("CombinedReplay.lean").read_text()
+          old="=> sweep (ranks.map read)"
+          assert text.count(old)==1
+          Path("SpecializedReplay.lean").write_text(text.replace(old,"=> W40TrieFastSweep.sweepFast (ranks.map read)"))
+          PY
+          python3 - <<'PY'
+          import hashlib,json,subprocess,time
+          from pathlib import Path
+          p=time.monotonic()
+          cmd=["lean","--run","SpecializedReplay.lean"]
+          r=subprocess.run(cmd,capture_output=True,text=True)
+          rec=json.loads(Path("combined-verification.json").read_text())
+          rec["specialized_executable"]={"command":cmd,"seconds":round(time.monotonic()-p,3),"exit":r.returncode,"stdout":r.stdout,"stderr":r.stderr,"source_sha256":hashlib.sha256(Path("SpecializedReplay.lean").read_bytes()).hexdigest()}
+          print("W40_SPECIALIZED_VERIFICATION="+json.dumps(rec,separators=(",",":")),flush=True)
+          assert r.returncode==0 and not r.stderr and r.stdout.strip()=="2080 initial columns, 52664 row visits, 17329 terminal conflicts"
+          Path("specialized-verification.json").write_text(json.dumps(rec,indent=2)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: specialized-lean-verification
+          path: |
+            combined-stage/specialized-verification.json
+            combined-stage/SpecializedReplay.lean
+            combined-stage/combined-verification.json
+            combined-stage/Combined.*
+            combined-stage/CombinedReplay.lean
+            combined-stage/DisjointInitial.*
+          if-no-files-found: warn
+          retention-days: 30
