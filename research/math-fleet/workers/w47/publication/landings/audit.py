@@ -40,7 +40,24 @@ def main():
     paths_below_root=[p for p in paths if '/' in p]
     assert len(paths)==len(paths_below_root)
     heads={r['head'] for r in prs}|{revision}
-    trees=fill(repo,'upstream',heads,paths)
+    direct=[p for p in paths if p.count('/')==1]
+    deep=[p for p in paths if p.count('/')>1]
+    assert all(p.count('/')==2 for p in deep)
+    subdirs=sorted({p.rsplit('/',1)[0] for p in deep})
+    trees=fill(repo,'upstream',heads,direct+subdirs)
+    folder_objects={ds[d] for ds in trees.values() for d in subdirs if d in ds}
+    if folder_objects:
+        fetch(repo,'upstream',folder_objects)
+    for ds in trees.values():
+        for folder in subdirs:
+            oid=ds.pop(folder,None)
+            if oid is None:
+                continue
+            want=[p.rsplit('/',1)[1] for p in deep if p.rsplit('/',1)[0]==folder]
+            raw=cli('git','-C',str(repo),'ls-tree','-z',oid,'--',*want)
+            for line in raw.rstrip(b'\x00').split(b'\x00') if raw else []:
+                meta,name=line.split(b'\t',1)
+                ds[folder+'/'+name.decode()]=meta.decode().split()[2]
     official=trees[revision]
     changed=[]
     for path,row in manifest.items():
