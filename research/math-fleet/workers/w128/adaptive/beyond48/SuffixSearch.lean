@@ -27,7 +27,7 @@ theorem keepAfter_of_free {s : Nat → Bool} {n c x : Nat} (free : Free s n)
   · rw [eq2]; exact hc
   · rw [eq3]; exact hx
 
-private theorem count_survives (s p : Nat → Bool) (xs : List Nat)
+theorem count_survives (s p : Nat → Bool) (xs : List Nat)
     (keep : ∀ x ∈ xs, s x = true → p x = true) :
     (xs.filter p).countP s = xs.countP s := by
   induction xs with
@@ -97,7 +97,7 @@ theorem search_complete {s : Nat → Bool} {n lo : Nat} (free : Free s n)
             simp [ch] at enough
             omega
 
-private theorem count_range (s : Nat → Bool) (start width : Nat) :
+theorem count_range (s : Nat → Bool) (start width : Nat) :
     (List.range' start width).countP s = count s start width := by
   induction width generalizing start with
   | zero => rfl
