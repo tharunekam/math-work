@@ -7,19 +7,28 @@ import {pathToFileURL} from "node:url";
 // A height excess of one generates oblong donors with the same squared-square
 // contact system, including odd source sides. In that mode the limit bounds the
 // parent label, and every accepted result has area S*(S+1).
-function edgeSystem(side,tiles) {
+function edgeSystem(side,tiles,joinedCrossings) {
  const edges=[];
  for(const [,x,y,w,h] of tiles)edges.push([0,x,y,y+h],[0,x+w,y,y+h],[1,y,x,x+w],[1,y+h,x,x+w]);
  const par=edges.map((e,i)=>i);
  function root(i){while(i!==par[i]){par[i]=par[par[i]];i=par[i];}return i;}
- for(let i=0;i<edges.length;i++)for(let j=0;j<i;j++){const [a,c,l,r]=edges[i],[b,d,u,v]=edges[j];if(a===b&&c===d&&(c===0||c===side||Math.max(l,u)<Math.min(r,v)))par[root(i)]=root(j);}
+ for (let i=0;i<edges.length;i++) for (let j=0;j<i;j++){
+   const [axis,coordinate,low,high]=edges[i], [otherAxis,otherCoordinate,start,end]=edges[j];
+   if(axis!==otherAxis || coordinate!==otherCoordinate)continue;
+   const left=Math.max(low,start), right=Math.min(high,end);
+   const point=axis===0?coordinate+","+left:left+","+coordinate;
+   if(coordinate===0 || coordinate===side || left<right ||
+      (left===right && joinedCrossings?.get(point)===axis)){
+     par[root(i)]=root(j);
+   }
+ }
  const roots=[...new Set(edges.map((_,i)=>root(i)))],ids=edges.map((_,i)=>roots.indexOf(root(i))),n=roots.length,eqs=[];
  function eq(items){const row=Array(n).fill(0n);for(const [k,v] of items)row[k]+=BigInt(v);eqs.push(row);}
  function boundary(axis,c){return ids[edges.findIndex(e=>e[0]===axis&&e[1]===c)];}
  return {ids, bound:[boundary(0,0),boundary(1,0),boundary(0,side),boundary(1,side)],coord:roots.map(i=>edges[i][1])};}
-export function allLifts(side,tiles,limit=256,frameHeight=0){
+export function allLifts(side,tiles,limit=256,frameHeight=0,joinedCrossings){
  if(frameHeight!==0&&frameHeight!==1)throw Error('frame height must be 0 or 1');
- const {ids,bound,coord}=edgeSystem(side,tiles),N=coord.length,T=tiles.length,m=T+4,A=[];
+ const {ids,bound,coord}=edgeSystem(side,tiles,joinedCrossings),N=coord.length,T=tiles.length,m=T+4,A=[];
  function gcd(p,q){p=p<0n?-p:p;q=q<0n?-q:q;while(q){let u=p%q;p=q;q=u;}return p;}
  function egcd(a,b){if(b===0n)return [a,1n,0n];const [g,s,t]=egcd(b,a%b);return [g,t,s-(a/b)*t];}
  const cn=coord.map(BigInt),primitive=cn.reduce(gcd,0n),v=cn.map(x=>x/primitive),gauge=Array(N).fill(0n);let g=0n;for(let i=0;i<N&&g!==1n;i++)if(v[i]){const [d,u,w]=egcd(g,v[i]);for(let j=0;j<i;j++)gauge[j]*=u;gauge[i]=w;g=d;}
