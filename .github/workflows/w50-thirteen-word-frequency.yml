@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   foundation:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -36,12 +36,20 @@ jobs:
           if-no-files-found: error
   shard:
     needs: foundation
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3]
+        include:
+          - part: 0
+            runner: ubuntu-24.04-arm
+          - part: 1
+            runner: ubuntu-22.04
+          - part: 2
+            runner: ubuntu-24.04-arm
+          - part: 3
+            runner: ubuntu-22.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -64,7 +72,7 @@ jobs:
           if-no-files-found: error
   assembly:
     needs: shard
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262

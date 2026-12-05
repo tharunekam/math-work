@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   prepare:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -38,12 +38,20 @@ jobs:
           path: grade
   kernel:
     needs: prepare
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
-        partition: [0, 1, 2, 3]
+        include:
+          - partition: 0
+            runner: ubuntu-24.04-arm
+          - partition: 1
+            runner: ubuntu-22.04
+          - partition: 2
+            runner: ubuntu-24.04-arm
+          - partition: 3
+            runner: ubuntu-22.04
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
@@ -73,7 +81,7 @@ jobs:
           path: grade/outputs
   all:
     needs: kernel
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
