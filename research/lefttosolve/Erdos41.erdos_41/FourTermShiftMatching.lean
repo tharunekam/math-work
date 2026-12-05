@@ -1,6 +1,7 @@
 module
 prelude
 public import DifferenceGraph
+public import FullPairWindows
 public import Init.Omega
 
 @[expose] public section
@@ -22,6 +23,25 @@ theorem tail_readout (P : Nat → Prop) (hP : ListTripleBridge.Unique P)
     · omega
   · rintro ⟨u,hu,rfl⟩
     exact ⟨⟨u,a,hu,ha,rfl⟩,⟨u,b,hu,hb,rfl⟩⟩
+
+/-- Three distinct old translates of the entire difference set recover P
+at every integer, including the initial segment and negative integers. -/
+theorem three_readout (P : Nat → Prop) (hP : ListTripleBridge.Unique P)
+    {a b c : Nat} {z : Int} (ha : P a) (hb : P b) (hc : P c)
+    (ab : a≠b) (ac : a≠c) (bc : b≠c) :
+    (Difference P (z-a) ∧ Difference P (z-b) ∧ Difference P (z-c)) ↔
+      ∃ n : Nat, P n ∧ z=n := by
+  constructor
+  · rintro ⟨⟨u,v,hu,hv,e⟩,⟨p,q,hp,hq,f⟩,⟨r,s,hr,hs,g⟩⟩
+    apply Classical.byContradiction
+    intro absent
+    have av : a≠v := fun eq => absent ⟨u,hu,by omega⟩
+    have uv : u≠v := fun eq => absent ⟨a,ha,by omega⟩
+    have one := FullPairWindows.signed_fiber P hP ha hu hv hb hp hq av uv (by omega)
+    have two := FullPairWindows.signed_fiber P hP ha hu hv hc hr hs av uv (by omega)
+    omega
+  · rintro ⟨u,hu,rfl⟩
+    exact ⟨⟨u,a,hu,ha,rfl⟩,⟨u,b,hu,hb,rfl⟩,⟨u,c,hu,hc,rfl⟩⟩
 
 private theorem support (P : Nat → Prop) {x u v : Nat} (hx : P x) (hu : P u)
     (hv : P v) : ∀ n, n∈[x,u,v] → P n := by
@@ -67,5 +87,6 @@ theorem common_negative (P : Nat → Prop) (hP : ListTripleBridge.Unique P)
 
 end Erdos41.FourTermShiftMatching
 #print axioms Erdos41.FourTermShiftMatching.tail_readout
+#print axioms Erdos41.FourTermShiftMatching.three_readout
 #print axioms Erdos41.FourTermShiftMatching.common_positive
 #print axioms Erdos41.FourTermShiftMatching.common_negative
