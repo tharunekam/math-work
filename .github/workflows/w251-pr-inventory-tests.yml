@@ -1,0 +1,35 @@
+name: Test open PR path inventory
+'on':
+  push:
+    branches: ['research/math-fleet/w251']
+    paths:
+      - 'research/math-fleet/workers/w251/open-pr-inventory/*.py'
+      - '.github/workflows/w251-pr-inventory-tests.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      INVENTORY: research/math-fleet/workers/w251/open-pr-inventory
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: lane
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w251/open-pr-inventory
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: auditor
+          persist-credentials: false
+          ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+          sparse-checkout: |
+            tools
+            research/math-fleet/workers/w68/open-batch-index
+      - name: Test GitHub file pages, restored caches, and native three-dot tree identities
+        run: |
+          set -euo pipefail
+          python3 -I "lane/$INVENTORY/check.py"
+          python3 -I "lane/$INVENTORY/check_empty_paths.py" auditor "lane/$INVENTORY/verify_empty_paths.py"

@@ -19,13 +19,14 @@ PATHS = """files(first:8) { totalCount nodes { path changeType } pageInfo { hasN
 
 
 def checked_paths(connection):
-    """A rename needs its old name from another source."""
+    """Accept only complete nonempty pages with one unambiguous name per change."""
     if not isinstance(connection, dict):
         return None
     if connection.get("pageInfo", {}).get("hasNextPage") is not False:
         return None
     nodes = connection.get("nodes")
-    if not isinstance(nodes, list) or type(connection.get("totalCount")) is not int or connection["totalCount"] != len(nodes):
+    if (not isinstance(nodes, list) or not nodes or type(connection.get("totalCount")) is not int
+            or connection["totalCount"] != len(nodes)):
         return None
     paths = set()
     for item in nodes:
@@ -36,6 +37,16 @@ def checked_paths(connection):
             return None
         paths.add(path)
     return paths
+
+
+def discard_cached_empty_paths(db):
+    """Recheck inherited zero-file observations in this run's writable cache copy."""
+    with db:
+        db.execute("""DELETE FROM receipts_v1
+                      WHERE EXISTS (SELECT 1 FROM files_v1 AS f
+                                    WHERE f.pr=receipts_v1.pr AND f.base=receipts_v1.base
+                                      AND f.head=receipts_v1.head AND f.paths='[]')""")
+        db.execute("DELETE FROM files_v1 WHERE paths='[]'")
 
 
 def load_auditor(directory):
@@ -124,6 +135,7 @@ def main():
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     cache = audit.Cache(out / "cache.sqlite")
+    discard_cached_empty_paths(cache.db)
     budget = audit.Budget(args.minutes)
     cursor = None
     seen_cursors = set()

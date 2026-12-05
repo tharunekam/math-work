@@ -1,10 +1,10 @@
 name: Index changed paths of open upstream mathematics PRs
 'on':
+  workflow_dispatch: {}
   push:
     branches: ['research/math-fleet/w251']
     paths:
-      - 'research/math-fleet/workers/w251/open-pr-inventory/**'
-      - '.github/workflows/w251-open-pr-inventory.yml'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/seed.json'
 permissions:
   contents: read
   actions: read
@@ -32,9 +32,11 @@ jobs:
           sparse-checkout: |
             tools
             research/math-fleet/workers/w68/open-batch-index
-      - name: Test complete and incomplete changed-file pages
+      - name: Test GitHub file pages, restored caches, and native three-dot tree identities
         run: |
+          set -euo pipefail
           python3 -I "lane/$INVENTORY/check.py"
+          python3 -I "lane/$INVENTORY/check_empty_paths.py" auditor "lane/$INVENTORY/verify_empty_paths.py"
       - name: Restore immutable file observations
         env:
           GH_TOKEN: ${{ github.token }}
@@ -64,6 +66,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           python3 -I "lane/$INVENTORY/index.py" auditor output --minutes 145
+      - name: Require native evidence for every empty change list
+        run: |
+          python3 -I "lane/$INVENTORY/verify_empty_paths.py" auditor output output/guarded --fetch --minutes 15
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always() && hashFiles('output/summary.json') != ''
         with:
