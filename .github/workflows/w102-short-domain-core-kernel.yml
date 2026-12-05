@@ -49,6 +49,7 @@ jobs:
           path: frozen
           persist-credentials: false
           sparse-checkout: |
+            research/lefttosolve/mo-460505/w102/constructions
             research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
             research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/template-bank/joint-independent/global-cap
       - name: Verify the isolated module and declarations
@@ -72,6 +73,9 @@ jobs:
           for d in deps:
               name=d["module"]
               dpath=os.environ["LANE"]+"/bare-gluing/deeper/positive-323/"+sub+"/"+name+".lean"
+              if d.get("scope")=="constructions":
+                  assert name=="WeightedCapSections"
+                  dpath=os.environ["LANE"]+"/constructions/WeightedCapSections.lean"
               current=subprocess.check_output(["git","-C","frozen","rev-parse","HEAD:"+dpath],text=True).strip()
               source=(pathlib.Path("frozen")/dpath).read_bytes()
               assert current==d["git_blob"] and hashlib.sha256(source).hexdigest()==d["sha256"]
