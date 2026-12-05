@@ -1,4 +1,4 @@
-import LowerEndpoint
+import LowerEndpointUnion
 import LowerBandBellman
 
 set_option maxHeartbeats 1000000
@@ -39,6 +39,31 @@ theorem coreCost_append (F : Family) (rev : Bool) (a b j : Nat) :
       ((LowerPhysical.holeRows F rev j).card+LowerPhysical.coreCost F rev a (j+1))+
         LowerPhysical.coreCost F rev b (j+(a+1))
     rw [ih,show j+1+a=j+(a+1) by omega,Nat.add_assoc]
+
+/-- The exact initial two columns carry only inherited cells. This seed
+is certified by the same compact accessor as the subsequent band checks. -/
+theorem registered_seed {F : Family} (h : IsPacking 33 F) (rev : Bool)
+    (t : Access) (root cap : Nat)
+    (pass : value t (word ⟨LowerPhysical.pre F rev 0,LowerPhysical.pre F rev 1⟩ 17 0) root=(1,0)) :
+    Chart t root cap (word (LowerPhysical.state h rev 0) 17 0) (LowerPhysical.coreCost F rev 0 0) := by
+  have init : LowerPhysical.state h rev 0=⟨LowerPhysical.pre F rev 0,LowerPhysical.pre F rev 1⟩ := by
+    simp [LowerPhysical.state,LowerPhysical.lag,CapDP.PhysicalProjection.aged,CapDP.GeometryTransfer.emptyGroup]
+  rw [init]
+  exact chart_seed t root cap _ pass
+
+/-- Stages may be supplied by a closed physical-mask accessor. No packing
+object needs to be unfolded by the finite checker. -/
+def stagesFrom (w : Nat) (pad : Nat → Nat) : Nat → Nat → List LowerBand.Stage
+  | 0,_ => []
+  | n+1,r => ⟨if r<15 then CapDP.GeometryTransfer.tilesAt w else [],pad r⟩ ::
+      stagesFrom w pad n (r+1)
+
+theorem stageList_from (F : Family) (rev : Bool) (j w n r : Nat) (pad : Nat → Nat)
+    (same : ∀ i, pad i=CapDP.BitTransfer.encode (LowerBandChart.padCells F rev j w i)) :
+    LowerBandChart.stageList F rev j w n r=stagesFrom w pad n r := by
+  induction n generalizing r with
+  | zero => rfl
+  | succ n ih => simp only [LowerBandChart.stageList,LowerBandChart.stageAt,stagesFrom,same,ih]
 
 /-- Lift the checked real-row Bellman inequality to the accumulated chart
 invariant. The previous source charge is a lower bound, not an equality.

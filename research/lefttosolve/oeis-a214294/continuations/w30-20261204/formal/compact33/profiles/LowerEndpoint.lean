@@ -16,11 +16,11 @@ abbrev Access := Nat → Nat → Nat
 def edge (t : Access) (n d : Nat) : Nat :=
   if n=0 then 0 else t n d
 
-def fromTable (t : CapDP.LowerBand.Table) : Access := CapDP.LowerBand.edge t
+def fromTable (t : CapDP.LowerBand.Table) : Access := t
 
 theorem edge_fromTable (t : CapDP.LowerBand.Table) (n d : Nat) :
     edge (fromTable t) n d = CapDP.LowerBand.edge t n d := by
-  by_cases h : n=0 <;> simp [edge,fromTable,CapDP.LowerBand.edge,h]
+  rfl
 
 
 abbrev D := Fin 4

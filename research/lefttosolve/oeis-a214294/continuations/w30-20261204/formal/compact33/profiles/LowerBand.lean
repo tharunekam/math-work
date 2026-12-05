@@ -54,10 +54,15 @@ theorem choice_iff (width lo hi : Nat) (s : Stage) (a : Mark) :
 
 /-- Each nonzero wire stores 32 times a node identifier plus its nonnegative edge cost.
 Identifier zero rejects and identifier one accepts at the end of a word. -/
-abbrev Table := Array (Array Nat)
+/-- A random-access edge function. The kernel checks only queried wires; a
+complete decoded array is not needed at every band transition. -/
+abbrev Table := Nat → Nat → Nat
+
+def tableOfArray (t : Array (Array Nat)) : Table := fun n d =>
+  ((t[n]?).getD #[])[d]?.getD 0
 
 def edge (t : Table) (n d : Nat) : Nat :=
-  if n=0 then 0 else ((t[n]?).getD #[])[d]?.getD 0
+  if n=0 then 0 else t n d
 
 structure State where
   source : Nat

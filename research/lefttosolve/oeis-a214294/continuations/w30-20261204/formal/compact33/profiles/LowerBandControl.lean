@@ -6,7 +6,7 @@ mask 0x04008c01df9fe7ef8 are 0, 2, 2. This one-column physical band has
 namespace CapDP.LowerBand.Control
 open CapDP.LowerBand
 
-def data : Table := #[
+def data : Table := tableOfArray #[
   #[0,0,0,0],
   #[0,0,0,0],
   #[32,0,0,0],

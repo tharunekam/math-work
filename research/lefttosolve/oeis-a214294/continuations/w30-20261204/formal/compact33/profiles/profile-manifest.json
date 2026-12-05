@@ -862,7 +862,8 @@
         "PhysicalStack",
         "UpperChart",
         "UpperSeam",
-        "UpperSpill"
+        "UpperSpill",
+        "UpperBandCore"
       ],
       "control": "UpperStage",
       "audit": "AuditUpperStage",
@@ -889,6 +890,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage"
       ],
       "control": "BandChart",
@@ -916,6 +918,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart"
       ],
@@ -944,6 +947,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "BandRun"
@@ -973,6 +977,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "BandRun",
@@ -1136,6 +1141,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "LowerBand"
@@ -1231,6 +1237,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "BandRun",
@@ -1261,6 +1268,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "BandRun",
@@ -1294,6 +1302,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "LowerBand",
@@ -1339,6 +1348,7 @@
         "UpperChart",
         "UpperSeam",
         "UpperSpill",
+        "UpperBandCore",
         "UpperStage",
         "BandChart",
         "LowerBand",
@@ -1348,10 +1358,89 @@
         "BandRun",
         "LowerBandNumeric",
         "LowerBandBellman",
-        "LowerEndpoint"
+        "LowerEndpoint",
+        "LowerEndpointUnion"
       ],
       "control": "LowerEndpointBridge",
       "audit": "AuditLowerEndpointBridge"
+    },
+    "lower-endpoint-bridge-w70": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill",
+        "UpperBandCore",
+        "BandChart",
+        "LowerBand",
+        "LowerBandChart",
+        "LowerBandLedger",
+        "LowerBandShared",
+        "BandRun",
+        "LowerBandNumeric",
+        "LowerBandBellman",
+        "LowerEndpoint",
+        "LowerEndpointUnion"
+      ],
+      "control": "LowerEndpointBridge",
+      "audit": "AuditLowerEndpointBridgeW70"
+    },
+    "upper-band-core-w70": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "PhysicalProjection",
+        "InterfaceProjection",
+        "BitFrontier",
+        "LowerStack",
+        "Symmetry",
+        "RowMachine",
+        "RowGeometry",
+        "SymbolicImage",
+        "IndexedImage",
+        "WeightedImage",
+        "WeightedLayout",
+        "PhysicalStack",
+        "UpperChart",
+        "UpperSeam",
+        "UpperSpill"
+      ],
+      "control": "UpperBandCore",
+      "audit": "AuditUpperBandCore"
+    },
+    "lower-endpoint-union-w70": {
+      "core": "GeometryTransfer",
+      "dependencies": [
+        "GeometryTransfer",
+        "BitTransfer",
+        "LowerTransfer",
+        "LowerBand",
+        "LowerBandControl",
+        "LowerBandShared",
+        "LowerBandSharedControl",
+        "LowerEndpoint",
+        "LowerEndpointControl",
+        "LowerEndpointUnion"
+      ],
+      "control": "LowerEndpointUnionControl",
+      "audit": "AuditLowerEndpointUnion"
     }
   },
   "files": {
@@ -1892,20 +1981,20 @@
       "sha256": "2f5f240e52376d72917e931cc8ad71d9f53ff92582ff97620953cd4d25d362fc"
     },
     "UpperStage.lean": {
-      "bytes": 6233,
-      "sha256": "e95fc71ef2102c997bb03bc216e069490149e1fa9790caa641eb0c634fd15c83"
+      "sha256": "2755f6068385380d1cfcf9c1cd30e8fe90cc32ee4b93589fbaee6d5012248446",
+      "bytes": 4988
     },
     "BandChart.lean": {
-      "bytes": 6763,
-      "sha256": "1ca9325342c17868c7b443fde4863fdad0f33a209d08aea92a9e825dc2ca4c55"
+      "sha256": "0a86d78a75b0c01226cbec89beaa5bfd17b77ca2b383b9091933f41bc930b534",
+      "bytes": 6766
     },
     "BandRun.lean": {
       "bytes": 6296,
       "sha256": "4437a3d6645ddd4f5b040e224082329eb1854140dda559b54410b66a2545d005"
     },
     "BandProduct.lean": {
-      "bytes": 6865,
-      "sha256": "a14d85260e91cd1fe697c41256c47c72df43adba53769b2dd9ee605f8f8c44e2"
+      "sha256": "c7cacdce31dc1bccfbefb236cfee5a98e9daff3ea3ae0b1173b4cfe45c29057f",
+      "bytes": 6883
     },
     "BandDecode.lean": {
       "bytes": 2069,
@@ -1952,12 +2041,12 @@
       "sha256": "5181fd52f0b3fdc733ab944a50f447b3f05734b62c844626fa2e23d8e181dae8"
     },
     "LowerBand.lean": {
-      "bytes": 5395,
-      "sha256": "be83fa1086cebd248752aeef574f6b95a2e87b1c00962c1a7153f7ce5b4dda0e"
+      "sha256": "2f6f83ec59e6f91229b901230be7b3e3db6e203d8a525f5c3c0fb34cb88ec953",
+      "bytes": 5610
     },
     "LowerBandControl.lean": {
-      "bytes": 1770,
-      "sha256": "16147b99960967aa7e67f203f50675639e65b7435af0c9f9fb4ab3977bc40613"
+      "sha256": "b9c032c780b2aa816ee50a8e83c70c6cdbd3f525a6184a328dbf9a70dd4b8d67",
+      "bytes": 1783
     },
     "AuditLowerBand.lean": {
       "bytes": 293,
@@ -2088,24 +2177,48 @@
       "sha256": "8d37b6b85bf762c250f841c50528ffe7296e790cbf5d6cd4e4f1e6712ba976bc"
     },
     "LowerEndpoint.lean": {
-      "bytes": 11405,
-      "sha256": "28802ef1fdb5a2ea1a71b05402900607c5a37693d8be617cfcd2841a56e73a3d"
+      "sha256": "ef66d3cb306dfbfe63448ca248e8ae538004b0be570646d7d3d0fba1c8d2256d",
+      "bytes": 11322
     },
     "LowerEndpointControl.lean": {
-      "bytes": 986,
-      "sha256": "c0682a7973957eee58d3cfcb12201972602818759c2a75d7c3d01057cd591b09"
+      "sha256": "48a40511d1f6814d6d27e412775da9d8fecea719b2009100b68ca2f534658571",
+      "bytes": 1017
     },
     "AuditLowerEndpoint.lean": {
       "bytes": 1189,
       "sha256": "dc681b92bbdd7afd2d7442c6d7f66ab5f4f6b1c239400fb67ae082d40e4c75ef"
     },
     "LowerEndpointBridge.lean": {
-      "bytes": 4651,
-      "sha256": "7f319ab5e35ba320c802e84e954232fb07890d7a54acc45bc46f4a9801309866"
+      "sha256": "cb01054712f3f5f27b5d262b726ce3dcaf80776fea49055f870d0c7cb31b56d6",
+      "bytes": 6119
     },
     "AuditLowerEndpointBridge.lean": {
       "bytes": 325,
       "sha256": "7ec2ea9559910a834935cede03f7898072d62f8bf55c54c39ba612f107fc5c21"
+    },
+    "UpperBandCore.lean": {
+      "sha256": "26c2a27fba528e2583618bd444fed67a6d2d61fa8a17eebe5f1c2323ba7086ae",
+      "bytes": 1807
+    },
+    "LowerEndpointUnion.lean": {
+      "sha256": "fb0f678df1d205761115d3c80410d03ab14e8486b5397301cceadecd28673359",
+      "bytes": 3922
+    },
+    "LowerEndpointUnionControl.lean": {
+      "sha256": "f5759f2fe6ebacc5ef024d5fa7eec49522d65c7b916d5c9814ac2a1e57f4431f",
+      "bytes": 858
+    },
+    "AuditLowerEndpointUnion.lean": {
+      "sha256": "754245c752f35e9fddc03cf615b8cf2f342188a86a88e7370f95adab0deedf22",
+      "bytes": 1138
+    },
+    "AuditUpperBandCore.lean": {
+      "sha256": "94591380413957924dad1f587a2aace4535f37273ddf279d282755c3125acb70",
+      "bytes": 107
+    },
+    "AuditLowerEndpointBridgeW70.lean": {
+      "sha256": "a4225acce3a5798a5f640772c4cecbe386ed715179f7390937695140a91c635c",
+      "bytes": 424
     }
   },
   "base_sha256": "4b4056b5f701f451e99c5465f336a46b403618dda0542552806ff7676e580580"
