@@ -21,6 +21,8 @@ SOURCE = 'b64214ec2bc8459016e98b38bdd3a4be5cb333ce'
 ROOTS = 'cba28e956b0f97cc405007d122c689c531f3bcf6'
 ROOT_HASH = '87d6052d275c4931c945a3454078fcff279ca0fba7ac1601ede99051d9025bb2'
 PREFIX = '07048e43ea1659e0269376db949de292e84f792921948100b4388777746eb960'
+BOOTSTRAP = '0d23ce71ac66516f88fb09c1623ac69f83133682'
+BOOT_HASH = '535460f9a2744e4faf080a8ad00ceab58715f57959dd18fa81282fecfacc9dd4'
 SAMPLE = '5baa2e88f124bcdf1e5cd20b28daebcd59ad9ce523357eac21743f5bdbc8e362'
 
 
@@ -177,7 +179,7 @@ def run():
     check(rev('HEAD')==os.environ['GITHUB_SHA'],'Trigger checkout mismatch')
     with tempfile.TemporaryDirectory(prefix='w102-positive-323-') as td:
         tmp=Path(td)
-        for sh in (SOURCE,ROOTS):
+        for sh in (SOURCE,ROOTS,BOOTSTRAP):
             git('fetch','--quiet','--depth=1','--no-tags','origin',sh)
             check(rev('FETCH_HEAD')==sh,'Immutable fetch mismatch')
         src=tmp/'src'; src.mkdir()
@@ -202,6 +204,22 @@ def run():
         checker=tmp/'checks.so'
         subprocess.run(['g++','-O1','-std=c++17','-shared','-fPIC',str(src/'check-plane-classes.cpp'),'-o',str(checker)],check=True)
         binary_sha=sha256(checker.read_bytes()).hexdigest()
+        if PREFIX not in saved:
+            # The complete parent orbit is owned by the external worker. Meanwhile explore
+            # only the independently validated two-host child, with no duplicated parent sweep.
+            seed_path=SCOPE+'/verified-second-host-471.json'
+            source_bytes=git('show',BOOTSTRAP+':'+seed_path).stdout
+            check(sha256(source_bytes).hexdigest()==BOOT_HASH,'Bootstrap digest mismatch')
+            seed=json.loads(source_bytes)
+            hosts=seed['hosts']
+            check(seed['source_commit']==SOURCE and seed['first_host_node']==PREFIX and
+                  seed['second_host_case_id']==471 and seed['global_stage']=='survived' and
+                  seed['global_status']==0 and len(hosts)==2 and hosts[:1]==hosts0 and
+                  hosts[1]['orbit']==13 and seed['prefix_sha256']==ident(hosts) and
+                  seed['independent_local_replay']['vector_hosts']==2 and
+                  seed['ambient_completion_proved'] is False,'Invalid two-host bootstrap')
+            queue=deque([(3,hosts)])
+            print('Advancing verified two-host 471; external worker owns its parent sweep.',flush=True)
         expanded=0;chunk_progress=0
         deadline=time.monotonic()+35*60
         while queue:
