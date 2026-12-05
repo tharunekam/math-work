@@ -1,0 +1,125 @@
+name: Check clean W155 A093811 fork commit
+on:
+  push:
+    branches: [research/math-fleet/w155]
+    paths:
+      - research/math-fleet/workers/w155/verification/clean-source.json
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w155
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read clean submission revisions
+        id: source
+        run: |
+          set -euo pipefail
+          manifest=evidence/research/math-fleet/workers/w155/verification/clean-source.json
+          jq -e '(.base|test("^[0-9a-f]{40}$")) and (.commit|test("^[0-9a-f]{40}$")) and (.sha256|test("^[0-9a-f]{64}$"))' "$manifest"
+          jq -r '"base=" + .base,"commit=" + .commit,"sha256=" + .sha256' "$manifest" >> "$GITHUB_OUTPUT"
+      - name: Check out the clean fork commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ steps.source.outputs.commit }}
+          fetch-depth: 2
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a093811.lean
+            /reductions/oeis-a093811.R1.lean
+            /reductions/oeis-a093811.R1.H3.R1.lean
+            /proofs/oeis-a093811.R1.H3.R1.H3.lean
+      - name: Require the one-file diff and exact proof
+        id: formal
+        env:
+          BASE: ${{ steps.source.outputs.base }}
+          SUBMISSION: ${{ steps.source.outputs.commit }}
+          PROOF_SHA256: ${{ steps.source.outputs.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          proof=proofs/oeis-a093811.R1.H3.R1.H3.lean
+          test "$(git -C canonical rev-parse HEAD)" = "$SUBMISSION"
+          test "$(git -C canonical rev-parse HEAD^)" = "$BASE"
+          git -C canonical diff --name-status HEAD^ HEAD | tee results/diff.tsv
+          test "$(cat results/diff.tsv)" = "$(printf 'A\t%s' "$proof")"
+          (cd canonical && echo "$PROOF_SHA256  $proof" | sha256sum -c)
+          pin=$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)
+          [[ $pin =~ ^[0-9a-f]{40}$ ]]
+          echo "revision=$pin" >> "$GITHUB_OUTPUT"
+      - name: Snapshot the official problem and signed queue
+        run: python3 -I evidence/research/math-fleet/workers/w155/verification/site_status.py results/site-preflight.json
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ steps.formal.outputs.revision }}
+          path: formal
+          persist-credentials: false
+      - name: Verify the three canonical source files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          paths=(statements/oeis-a093811.lean reductions/oeis-a093811.R1.lean reductions/oeis-a093811.R1.H3.R1.lean)
+          for path in "${paths[@]}"; do
+            test "$(git -C canonical hash-object "$path")" = "$(git -C canonical rev-parse "HEAD:$path")"
+            (cd canonical && sha256sum "$path") >> results/ancestors.sha256
+          done
+          test "$(git -C canonical hash-object reductions/oeis-a093811.R1.H3.R1.lean)" = babac163729bf9b7442839d5bfe643d6dc4e7fde
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          cat lean-toolchain
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+      - name: Check the exact clean fork source
+        run: |
+          set -euo pipefail
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/check.exit"' EXIT
+          proof=proofs/oeis-a093811.R1.H3.R1.H3.lean
+          cd canonical
+          sha256sum "$proof" > "$GITHUB_WORKSPACE/results/proof.sha256"
+          rc=0
+          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$proof" "$GITHUB_WORKSPACE/results/verdict.json" > "$GITHUB_WORKSPACE/results/check.log" 2>&1 || rc=$?
+          cat "$GITHUB_WORKSPACE/results/check.log"
+          cat "$GITHUB_WORKSPACE/results/verdict.json"
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' "$GITHUB_WORKSPACE/results/verdict.json"
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w155-clean-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
