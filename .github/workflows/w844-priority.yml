@@ -1,0 +1,37 @@
+name: Verify filing priority for A247824 and the signed Erdos 19 batch
+on:
+  push:
+    branches: [research/math-fleet/w844]
+    paths:
+      - .github/workflows/w844-priority.yml
+      - research/math-fleet/workers/w844/priority/audit.py
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  audit:
+    runs-on: macos-15
+    timeout-minutes: 70
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w844/priority
+      - name: Read current claims, branches, canonical files, PR inventory and signed priority
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/priority-audit"
+          cd "$RUNNER_TEMP/priority-audit"
+          git --version
+          python3 -u "$GITHUB_WORKSPACE/research/math-fleet/workers/w844/priority/audit.py"
+      - name: Preserve all completed data sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w844-filing-priority-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/priority-audit/*.json
+          if-no-files-found: warn
