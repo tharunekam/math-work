@@ -1,0 +1,26 @@
+name: W104 exact publication audit
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-publication-audit.yml'
+      - 'research/math-fleet/workers/w104/runs/publication-audit/fresh.py'
+      - 'research/math-fleet/workers/w104/runs/publication-audit/scope.json'
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Read canonical Git, site receipts, pending claims and exact PR files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python research/math-fleet/workers/w104/runs/publication-audit/fresh.py "$RUNNER_TEMP/fresh.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-publication-priority-snapshot
+          path: ${{ runner.temp }}/fresh.json
+          if-no-files-found: error
