@@ -1,0 +1,3 @@
+import PrimeNumberTheoremAnd.Consequences
+
+#print axioms chebyshev_asymptotic_pnt

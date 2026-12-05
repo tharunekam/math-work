@@ -1,0 +1,65 @@
+name: W47 pinned prime occupancy in proportional arithmetic progressions
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-proportional-prime-occupancy.yml
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/*.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/prime-occupancy
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: AlexKontorovich/PrimeNumberTheoremAnd
+          ref: 55270df807213fc3584523d09e0311d7dc073ff5
+          path: pnt
+          persist-credentials: false
+      - name: Verify revisions and build the arithmetic-progression PNT
+        working-directory: pnt
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 55270df807213fc3584523d09e0311d7dc073ff5
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name=="mathlib") | .rev' lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+          lake build PrimeNumberTheoremAnd.Consequences
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check kernel dependency axioms and prime occupancy
+        working-directory: pnt
+        run: |
+          set -euo pipefail
+          d="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/prime-occupancy"
+          out=$(mktemp -d)
+          printf 'source=%s\npnt=%s\nmathlib=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" "$(git -C .lake/packages/mathlib rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          lake env lean --version | tee -a "$GITHUB_STEP_SUMMARY"
+          for name in APSource; do
+            cp "$d/$name.lean" "$out/$name.lean"
+            printf 'module=%s git_blob=%s\n' "$name" "$(git hash-object "$out/$name.lean")" | tee -a "$GITHUB_STEP_SUMMARY"
+            if grep -Ew 'sorry|admit|axiom|native_decide' "$out/$name.lean"; then exit 1; fi
+            code=0
+            lake env bash -c 'export LEAN_PATH="$1:${LEAN_PATH:-}"; lean --root="$1" -j1 -DautoImplicit=false -o "$1/$2.olean" "$1/$2.lean"' bash "$out" "$name" > "$out/$name.log" 2>&1 || code=$?
+            cat "$out/$name.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "module_exit=$code" | tee -a "$GITHUB_STEP_SUMMARY"
+            test "$code" = 0
+            test -s "$out/$name.olean"
+            python3 - "$out/$name.log" <<'PY'
+          import pathlib, re, sys
+          text = pathlib.Path(sys.argv[1]).read_text()
+          assert not re.search(r'sorryAx|error(?:\([^)]*\))?:|warning:', text), text
+          reports = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
+          assert reports and all(set(s.split(', ')) <= {'propext', 'Classical.choice', 'Quot.sound'} for s in reports), text
+          PY
+          done
+          echo 'checker_exit=0' | tee -a "$GITHUB_STEP_SUMMARY"
