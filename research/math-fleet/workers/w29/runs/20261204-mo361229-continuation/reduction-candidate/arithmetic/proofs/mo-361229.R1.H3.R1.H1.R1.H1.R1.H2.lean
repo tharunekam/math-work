@@ -6234,7 +6234,8 @@ theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2 := by
   intro k _ _ s hs d Q hQ _ frac E _ _ p hi hg ha
   let O := NumberField.RingOfIntegers k
   let L := Localization.Away (s : O)
-  letI : IsDomain L := IsLocalization.Away.isDomain _ (Int.cast_ne_zero.mpr hs)
+  have hsO : (s : O) ≠ 0 := Int.cast_ne_zero.mpr hs
+  letI : IsDomain L := Localization.Away.isDomain hsO
   exact ProfiniteDomain.PointBounds.sqrt_bound_of_integral_primitive_bertini_data L k E
     (fun B hB => ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_polynomial k (s : O) B hB)
     Q hQ p hi hg ha
