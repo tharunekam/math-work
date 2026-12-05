@@ -1,0 +1,80 @@
+name: W247 eight exact section hulls and exterior quotas
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - '.github/workflows/w247-mo460505-exact-hulls.yml'
+      - 'research/math-fleet/workers/w247/mo460505/eight-endpoint-rooted-109/exact-hulls/**'
+      - 'research/math-fleet/workers/w247/mo460505/exterior-completion/kernel/**'
+permissions:
+  contents: read
+concurrency:
+  group: w247-mo460505-exact-hulls
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Verify the pinned official Lean release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          release=lean-4.33.1-linux.tar.zst
+          curl -fLsS --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release" -o "$release"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum -c -
+          tar --zstd -xf "$release"
+          echo "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  lean-4.33.1-linux/bin/lean" | sha256sum -c -
+      - name: Check actual finite hulls and both exterior layer completions
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=research/math-fleet/workers/w247/mo460505
+          mkdir -p packet
+          cp "$base"/eight-endpoint-rooted-109/kernel/{CubeData,Case{0..8},CubeAnswer}.lean packet/
+          cp "$base"/eight-endpoint-rooted-109/exact-hulls/*.lean "$base"/exterior-completion/kernel/*.lean packet/
+          cd packet
+          export LEAN_PATH="$PWD"
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$lean" --version | tee lean-version.txt
+          sha256sum *.lean > source-sha256.txt
+          for m in CubeData Case{0..8} CubeAnswer RowClosure ActualSection{0..7} ActualAnswer Exterior{2,3}; do
+            echo "checking $m"
+            set +e
+            "$lean" -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" > "$m.stdout" 2> "$m.stderr"
+            code=$?
+            set -e
+            printf '%s\t%s\n' "$m" "$code" >> exit-codes.tsv
+            cat "$m.stdout" "$m.stderr"
+            test "$code" -eq 0
+          done
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          expected = {'ActualAnswer': ['allActualSectionsClosed', 'eightExactHulls']}
+          for n in [2,3]:
+              expected[f'Exterior{n}'] = ['directionBounds', 'pairUniqueness', 'sectionCoverage', 'exteriorDegrees']
+          for module, declarations in expected.items():
+              output = Path(module+'.stdout').read_text()
+              for name in declarations:
+                  lines = [ln for ln in output.splitlines() if '.'+name+"'" in ln]
+                  assert len(lines) == 1, (module,name,lines)
+                  ax = re.search(r'\[([^]]*)\]',lines[0])
+                  if ax:
+                      assert set(i.strip() for i in ax[1].split(',')) <= {'propext','Quot.sound','Classical.choice'}, lines[0]
+                  else:
+                      assert 'does not depend on any axioms' in lines[0], lines[0]
+          PY
+          sha256sum *.olean > object-sha256.txt
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w247-exact-section-hull-kernel
+          path: |
+            packet/*.lean
+            packet/*.stdout
+            packet/*.stderr
+            packet/*.tsv
+            packet/*.txt
