@@ -173,7 +173,7 @@ theorem consequence {p : Nat → Prop} {db : Nat → List Nat} {opp : Nat → Na
   intro hn
   have hz : Safe p k (Array.replicate nvars 0) := by
     intro v hv
-    by_cases hi : v < nvars <;> simp [rd, Array.getElem?_replicate, hi] at hv
+    by_cases hi : v < nvars <;> simp [rd, hi] at hv
   have hs := seedAllSafe db (List.range n) _ hz hn
   have hs0 : StateSafe p k (seedAll db a (List.range n) (Array.replicate nvars 0),0) :=
     ⟨hs, by simp⟩
