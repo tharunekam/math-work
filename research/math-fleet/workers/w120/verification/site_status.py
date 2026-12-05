@@ -24,6 +24,8 @@ def main():
         'card': ('/api/problems/' + PROBLEM, {}),
         'desk': ('/api/desk/board', {'problem': PROBLEM}),
         'queue': ('/api/pending', {'view': 'earliest', 'paths': ','.join(PATHS), 'by': 'tharunekam'}),
+        'signedAll': ('/api/queue', {'view': 'earliest', 'paths': ','.join(PATHS)}),
+        'signedCompeting': ('/api/queue', {'view': 'earliest', 'paths': ','.join(PATHS), 'by': 'tharunekam'}),
     }
     for name, (route, params) in endpoints.items():
         try:
@@ -32,6 +34,8 @@ def main():
                 report[name] = {key: data.get(key) for key in ('id', 'solved', 'solution', 'liveAgents', 'reduction_pr')}
             elif name == 'desk':
                 report[name] = [{key: agent.get(key) for key in ('handle', 'role')} for agent in data.get('team', [])]
+            elif name in ('signedAll', 'signedCompeting'):
+                report[name] = data
             else:
                 report[name] = data['earliest']
                 report['queueAsOf'] = data.get('asOf')
