@@ -1,0 +1,46 @@
+name: Green17 original historical frontier 6 complete certificate
+on:
+  push:
+    branches:
+      - research/math-fleet/aux-w117-frontier6
+    paths:
+      - .github/workflows/w117-frontier6-parent-replay.yml
+permissions:
+  contents: read
+jobs:
+  original-parent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: a5c3d8b7e17e2171b225a258432acc6635fdc726
+          fetch-depth: 1
+          sparse-checkout: |
+            research/math-fleet/audits/20261205-w117-frontier6/binary-tree
+      - name: Verify exact archived input, original 23 units, all binary splits and every original unit chain
+        shell: bash
+        env:
+          CERTIFICATE: research/math-fleet/audits/20261205-w117-frontier6/binary-tree
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/frontier6-receipt" "$RUNNER_TEMP/frontier6-input"
+          archive="$CERTIFICATE/milestones/frontier6-25-verified.tar.gz"
+          full="$CERTIFICATE/full"
+          receipt="$RUNNER_TEMP/frontier6-receipt"
+          echo "0a2ebd8ad57064d0cc13e386dbf0781fc81f0b124d3af69a05714b29c203e208  $archive" | sha256sum --check
+          echo "b7538ac1689f8bd07611ecb6a8462138f6c521e0c8d6b0f0a1ff1aace496017e  $full/verify_original_frontier6.py" | sha256sum --check
+          tar -xzf "$archive" -C "$RUNNER_TEMP/frontier6-input" input/inputs/formula.cnf input/frontier/signed-separation.json
+          git rev-parse HEAD > "$receipt/checked-source-commit.txt"
+          printf '%s\n' "$GITHUB_SHA" > "$receipt/workflow-head.txt"
+          g++ --version > "$receipt/compiler.txt"
+          sha256sum "$full/checked_tree.cpp" "$full/verify_original_frontier6.py" "$full/frontier6.ptree.gz" > "$receipt/source-and-tree.sha256"
+          /usr/bin/time -f 'elapsed_seconds=%e max_rss_kb=%M exit=%x' -o "$receipt/time.txt" python3 "$full/verify_original_frontier6.py" "$RUNNER_TEMP/frontier6-input/input/inputs/formula.cnf" "$RUNNER_TEMP/frontier6-input/input/frontier/signed-separation.json" "$full/frontier6.ptree.gz" > "$receipt/result.json" 2> "$receipt/stderr.txt"
+          cat "$receipt/result.json"
+      - name: Preserve signed-clause, source and checker receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W117-whole-historical-frontier6-native
+          path: ${{ runner.temp }}/frontier6-receipt
+          if-no-files-found: error
