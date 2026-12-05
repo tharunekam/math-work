@@ -1,0 +1,7 @@
+# Three consecutive exceptional indices at every translate
+
+For any nonnegative index u, the third rising-factorial moment on {u,u+1,u+2} differs from the ordinary factorial moment on every finite set of indices. The ordinary support has unrestricted size and individual indices. This covers one family in the adjacent-index problem.
+
+Write M=2^(u+1). The exceptional moment on the three weights M,2M,4M is 1+21M+168M²+480M³. Starting from the empty ordinary support, every positive residual fixes its next weight exactly. Indeed, if a finite extension first takes 2^e then the residual divided by 2^e is the odd integer W₂ of the preceding support plus an even nonnegative integer. Uniqueness of the odd part first forces M, then 4M, then 16M. The ordinary prefix on those three weights equals 1+21M+168M²+384M³. The residual 96M³ forces another weight 32M³. That insertion increases the ordinary moment by 32M³ times the current W₂, which is greater than 3. It therefore exceeds the target.
+
+ExactNextWeight.lean proves the first-weight rule for an arbitrary compatible prefix. ConsecutiveTriple.lean proves the all-shift result in the kernel-checked finite-extension model, including the extra initial exponent R=0. ThreeAudit.lean reports both declarations' axiom closures. These core files import DyadicDecoder.lean from the parent directory. CatalogTriple.lean supplies the exact catalogue Finset-powerset formulation via CatalogBridge.lean. Its separate pinned Mathlib integration check is pending at this checkpoint.

@@ -1,0 +1,3 @@
+import ConsecutiveTriple
+#print axioms AdjacentMoments.exact_next_weight
+#print axioms AdjacentMoments.consecutive_three_all_shifts
