@@ -13,7 +13,7 @@ source = out / "sources"
 source.mkdir()
 roots = ["W19CommonBlockHits", "W61DiagonalBlockHits", "W61OmegaBlockSelection", "Classification"]
 audits = {
-    "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy"],
+    "W61OmegaBlockSelection": ["W61OmegaBlockSelection.cofinal_selection", "W61OmegaBlockSelection.independent_copy", "W61OmegaBlockSelection.copy_of_bounded_sections"],
     "Classification": ["Erdos592Research.assemble"],
     "W19CommonBlockHits": ["W19CommonBlockHits." + n for n in ("mem_hit", "hit_full", "localized", "distinct_witnesses")],
     "W61DiagonalBlockHits": ["W61DiagonalBlockHits." + n for n in ("mem_prune", "bounded_on_full_copy", "eventually_hits_blocks")],
@@ -53,7 +53,14 @@ def run(command, cwd, env=None, log=None):
     print("exit_status =", r.returncode, flush=True)
     r.check_returncode()
     return result
+# Build the numbered source by path. Lake interprets a bare numeric module component as an index.
+external.remove("FormalConjectures.ErdosProblems.592")
+external.add("FormalConjecturesUtil")
 run(["lake", "build", *["+" + s + ":olean" for s in sorted(external)]], formal, log="lake-build.log")
+target_object = formal / ".lake/build/lib/lean/FormalConjectures/ErdosProblems/592.olean"
+target_object.parent.mkdir(parents=True, exist_ok=True)
+run(["lake", "env", "lean", "-o", str(target_object), "FormalConjectures/ErdosProblems/592.lean"],
+    formal, log="registered-statement.log")
 lean_path = run(["lake","env","printenv","LEAN_PATH"],formal).strip()
 paths = [str((formal / p).resolve()) for p in lean_path.split(os.pathsep) if p]
 env = {**os.environ,"LEAN_PATH":os.pathsep.join([str(source),*paths])}

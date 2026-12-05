@@ -83,4 +83,20 @@ theorem independent_copy {I : Type u} [LinearOrder I] [Countable I] [Nonempty I]
   · rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hxy
     exact ind (mem (ofLex x).1 (ofLex x).2) (mem (ofLex y).1 (ofLex y).2) hxy
 
+/-- Bounded neighborhoods in each individual omega block suffice. The bounds
+may depend both on the vertex and on the block. -/
+theorem copy_of_bounded_sections {I : Type u} [LinearOrder I] [Countable I] [Nonempty I]
+    (G : SimpleGraph (I ×ₗ ℕ))
+    (bounded : ∀ (x : I ×ₗ ℕ) (i : I), ∃ b : ℕ, ∀ m ≥ b, ¬G.Adj x (toLex (i,m))) :
+    ∃ f : (I ×ₗ ℕ) → (I ×ₗ ℕ), StrictMono f ∧ G.IsIndepSet (Set.range f) := by
+  classical
+  choose bound safe using bounded
+  apply independent_copy
+  intro i k F _
+  let upper := F.sup (fun x => bound x i)
+  refine ⟨max k upper, le_max_left _ _, ?_⟩
+  intro x hx
+  have below : bound x i ≤ upper := Finset.le_sup (f := fun y => bound y i) hx
+  exact safe x i _ (below.trans (le_max_right _ _))
+
 end W61OmegaBlockSelection
