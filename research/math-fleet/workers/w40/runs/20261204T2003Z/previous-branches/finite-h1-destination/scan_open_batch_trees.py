@@ -31,7 +31,7 @@ def cached(oid):
     return cmd(["cat-file","-e",oid+"^{commit}"]).returncode==0
 def url(repo):return "https://github.com/"+repo+".git"
 # Require a positive Git tree lookup on an exact reported commit, then search every descendant name.
-pattern=re.compile(b"100644 ("+re.escape(TARGET.encode())+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
+pattern=re.compile(b"(?:100644|100755|120000) ("+re.escape(TARGET.encode())+rb"(?:\.R[0-9]+|\.H[0-9]+)*\.lean)\x00(.{20})",re.S)
 tree_cache={}
 def family(oid):
     root=cmd(["rev-parse","--verify",oid+"^{commit}"])
