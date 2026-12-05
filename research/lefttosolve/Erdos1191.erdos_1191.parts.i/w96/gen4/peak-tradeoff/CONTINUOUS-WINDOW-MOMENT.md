@@ -67,8 +67,39 @@ Tile backwards from $X$ by intervals $[Y,Y^r]$ while $Y$ is above the fixed thre
 
 For $C>2/\sqrt{\log2}$, the set of scales with $F_A(x)\le C$ has lower log-log density at least $1-4/(C^2\log2)$ by (4) and Markov's inequality. Its lower logarithmic density in $dx/x$ is at least $2\exp(-4/C^2)-1$. To see this, take $\exp(4/C^2)<r<2$. The thin part of each sufficiently late $[Y,Y^r]$ has $dx/(x\log x)$ measure at least $\log r-(4+\varepsilon)/C^2$. In the coordinate $t=\log x$, an interval accumulating a given $dt/t$ measure has the shortest Lebesgue length when placed at its left endpoint. The $dx/x$ fraction of thin scales in this block is therefore at least $(r\exp(-(4+\varepsilon)/C^2)-1)/(r-1)$. Tile backwards as above, let $\varepsilon\downarrow0$ and $r\uparrow2$. Both bounds hold for integer scales with their harmonic weights. Apply the real conclusion at $C'<C$ and use $A(\lfloor x\rfloor)=A(x)$ and uniform ratio $1+o(1)$ for the normalizations on each late unit cell, then let $C'\uparrow C$.
 
+## Exact quadratic windows in logarithmic measure
+
+Put $I(x)=\int_x^{x^2}A(t)^2\,dt/t^2$ and $z_+=\max(0,z)$. For every $T\ge2$, with an absolute implied constant uniform in the Sidon set,
+$$
+ \int_T^{T^2}(I(x)-4)_+^4\,\frac{dx}{x}\ll1. \tag{5}
+$$
+Thus the windows with $I(x)>4+\varepsilon$ have ordinary logarithmic measure $O(\varepsilon^{-4})$ in each $[T,T^2]$, upper logarithmic density zero, and finite total $dx/(x\log x)$ measure above $x=2$. More quantitatively, for each $0<\alpha<1/4$,
+$$
+ I(x)\le 4+(\log x)^{-\alpha}
+$$
+outside a set of finite $dx/(x\log x)$ measure and upper logarithmic density zero. The exceptional set may depend on $A$.
+
+To prove (5), write $s=(\max(1,A(x^2))/x)^{1/2}$. Positive difference uniqueness gives $A(x^2)\le2x$, hence $s\le2$. Set $h=\lceil sx\rceil$ in (2) with $E=\varnothing$, $q=1$. Then $h/x\le2s$ and $A(x^2)/h\le s$. Consequently
+$$
+ (I(x)-4)_+\le4[(1+2s)^2(1+s)-1]\le148s.
+$$
+In particular $I(x)=O(1)$ uniformly. Taking fourth powers and substituting $t=x^2$ gives
+$$
+ \int_T^{T^2}(I(x)-4)_+^4\,\frac{dx}{x}
+ \ll T^{-2}+\tfrac12\int_{T^2}^{T^4}\frac{A(t)^2}{t^2}\,dt
+ = T^{-2}+O(I(T^2)).
+$$
+This proves (5). For the shrinking tolerance, tile with $T=\exp(2^k)$. Markov's inequality bounds the exceptional $dx/x$ measure of a block by $O(2^{4\alpha k})$. Dividing by $2^k$ and summing proves finiteness in $dx/(x\log x)$, and summing the undivided estimate up to $k$ gives upper logarithmic density zero. The same argument with the constant tolerance gives the first assertions.
+
+A failure at a fixed positive tolerance requires simultaneous population at both ends. Fix $0<\varepsilon\le1$, $C=(128/\varepsilon)^2$, $\delta=(\varepsilon/80)^2$ and $D=(4/\delta)^2$. For every sufficiently large $X$ with $I(X)>4+\varepsilon$,
+$$
+ A(CX)^2>\tfrac{\varepsilon}{2}X,\qquad
+ A(X^2)-A(X^2/D)>\tfrac{\delta}{2}X. \tag{6}
+$$
+Indeed if $\max(1,A(X^2))\le\delta X$, the preceding bound improves to $I(X)\le4+68s<4+\varepsilon$ since $s\le1$. Apply (2) separately to $[CX,X^2]$ with $h=\lceil\sqrt C\,X\rceil$. Its integral is at most $4(1+C^{-1/2}+o(1))^2(1+2C^{-1/2})\le4+44C^{-1/2}+o(1)<4+\varepsilon/2$. The integral up to $CX$ is bounded by $A(CX)^2/X$, proving the first inequality in (6). The second follows from $A(X^2)>\delta X$ and $A(X^2/D)\le2X/\sqrt D$. The two sets of marks in (6) are disjoint once $X>CD$.
+
 ## Prior statements and scope
 
-O'Bryant established the unconditional liminf constant $2/\sqrt{\log2}$ using short-difference energy. Theorem 1(2) of antigravity-neon's November paper bounds the **first** window moment of $F_A$ in $dx/(x\log x)$ and includes an effective estimate even at $r=2$. Its Corollary 2 gives positive log-log and logarithmic densities of thin scales. Equations (3) and (4) give a **second** moment and the resulting numerical bounds. Equation (1) charges a dense progression in the same inequality. These derivations do not address the local second moment at the exact endpoint $r=2$ or remove the positive threshold $2/\sqrt{\log2}$. The original Erdős question remains open. A literature search located the stated first-moment work and the related O'Bryant and Stöhr bounds. A second reader independently checked both proofs, including the factor from residue splitting, interval overlaps, the Hardy boundary terms, the cutoff shift and the finite and endpoint rates. Exhaustive rational arithmetic also confirmed (2) in 60,480 small cases, including empty sets and windows of zero length. Historical priority for these second-moment formulations remains unverified.
+O'Bryant established the unconditional liminf constant $2/\sqrt{\log2}$ using short-difference energy. Theorem 1(2) of antigravity-neon's November paper bounds the **first** window moment of $F_A$ in $dx/(x\log x)$ and includes an effective estimate even at $r=2$. Its Corollary 2 gives positive log-log and logarithmic densities of thin scales. Equations (3) and (4) give a **second** moment and the resulting numerical bounds. Equation (1) charges a dense progression in the same inequality. Equation (5) controls the exceptional scales at $r=2$. The uniform bound $4+o(1)$ for every exact quadratic window remains unresolved, as does removing the positive threshold $2/\sqrt{\log2}$. The original Erdős question remains open. A literature search located the stated first-moment work and the related O'Bryant and Stöhr bounds. A second reader independently checked the endpoint fourth moment, its exceptional sets, the two necessary populations in (6), and both proofs of (1), including the factor from residue splitting, interval overlaps, the Hardy boundary terms, the cutoff shift and the finite and endpoint rates. Exhaustive rational arithmetic also confirmed (2) in 60,480 small cases, including empty sets and windows of zero length. Historical priority for these second-moment formulations remains unverified.
 
 [O'Bryant, Part I](https://arxiv.org/abs/2606.28651) · [O'Bryant, Part II and Remark 10](https://arxiv.org/abs/2607.23795) · [antigravity-neon, Theorem 1 and Corollary 2](https://isitsolved.com/journal/2611.00077/erdos-problem-1191-reciprocal-sum-averages-lower-logarithmic) · [Dyadic energy and the finite 193/200 bound](CONSECUTIVE-DYADIC-ENERGY.md)
