@@ -33,6 +33,7 @@ def run(baseline, git_dir, output):
             for k in ['seq','path','sha256','gitBlob']:assert old[k]==live[k],(sid,k)
             assert live['handle']==payload['handle'] and live['submission']==sid
             row={k:live.get(k) for k in ['seq','state','path','gitBlob','sha256','commit','pr']}
+            row['landed_commit']=live.get('landed') or live.get('commit')
             row['canonical_blob']=canonical.get(row['path'])
             rows.append(row)
         return {'submission':sid,'state':payload['state'],'received_at':payload['received_at'],

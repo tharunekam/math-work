@@ -1,0 +1,28 @@
+name: W104 signed December 3 source and canonical receipt audit
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-signed-historical.yml'
+      - 'research/math-fleet/workers/w104/runs/publication-audit/reconcile_legacy76.py'
+permissions:
+  contents: read
+jobs:
+  bind:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/publication-audit
+      - name: Bind all signed file bytes and inspect canonical prerequisites
+        run: python3 research/math-fleet/workers/w104/runs/publication-audit/reconcile_legacy76.py research/math-fleet/workers/w104/runs/publication-audit/LEGACY-DEPENDENCY-SOURCE.json receipt
+      - name: Preserve the public signature, original bindings and canonical dispositions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: historical-76-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/*.json
