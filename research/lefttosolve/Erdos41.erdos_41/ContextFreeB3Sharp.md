@@ -4,7 +4,7 @@ Let b≥2 be fixed and let A⊆ℕ have a context-free language of canonical bas
 
     |A∩[0,X]| = O_A((1+log X)²).
 
-The exponent two is optimal: the [explicit base-four grammar](DecomposableDigitCircuits.md) gives a B₃ set with (log₄ X)²/192+O(1+log X) elements. All arithmetic collisions below are equalities in the ordinary integers, with repeated summands permitted. The proof uses properties of a fixed grammar. The separate [finite chart bound](DecomposableDigitCircuits.md) is uniform in the grammar size.
+The exponent two is optimal: the [explicit base-four grammar](DecomposableDigitCircuits.md) gives a B₃ set with (log₄ X)²/192+O(1+log X) elements. The sharpness holds in every fixed base b≥2 by using the same pattern first in base b²≥4 and expanding each base-b² digit to two base-b digits, trimming the single leading zero when needed. All arithmetic collisions below are equalities in the ordinary integers, with repeated summands permitted. The proof uses properties of a fixed grammar. The separate [finite chart bound](DecomposableDigitCircuits.md) is uniform in the grammar size.
 
 ## 1. An injective periodic description
 
@@ -62,3 +62,7 @@ The resulting canonical words have an outer pair of zero runs of length 6x, and 
 On adding two such numbers there is no carry, so all six projection-pair multisets are recovered. If one input point differs from both points of a competing pair, each one of the six projection direction vectors must be orthogonal to one of the two nonzero differences. The six vectors cannot lie in two planes through zero. Their only linearly dependent triples have index sets {1,2,3}, {1,5,6}, {3,4,5}, as direct 3×3 determinants show. No two are disjoint and no four lie in one plane. Thus the competing pair must contain the first point. Cancel it and use the spanning projections to identify the other. This gives a Sidon language attaining cubic-log growth. The exceptional ABBCCA triple construction above explains its failure to be B₃.
 
 The [finite algebra verifier](verify_context_free_b3.js) confirms both projection switches for all 3,645 choices of a noncrossing template and endpoint weights in {1,2,3}. It independently checks all 171,700 triples on a 10×10 box of the quadratic-log B₃ example. The general arguments on this page apply to arbitrary positive rational endpoint weights. [Finite verification receipt](receipts/context-free-b3-projections.json).
+
+## Counting the possible growth rates
+
+The same finite stratified decomposition shows that an infinite context-free B₃ set has growth order either Θ(log X) or Θ((log X)²). Indeed if a component has period rank r, choose r independent nonzero periods. Varying each of their parameters between 0 and a sufficiently small constant times the digit-length cutoff gives Ω(Lʳ) distinct template words of length at most L. The matching O(Lʳ) count follows from the injective projection to r exponent coordinates. Taking the maximum component rank gives the asserted dichotomy. Finite languages have rank zero. For fixed context-free Sidon sets the same reasoning and the cubic-log bound allow ranks one, two and three; the one-parameter power example and the two constructions above realize all three.
