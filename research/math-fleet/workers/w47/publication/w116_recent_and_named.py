@@ -1,5 +1,6 @@
 """Refresh ordinary Erdos 107 titles and all recent batches beside the full W116 census."""
 import ast
+import concurrent.futures
 import re
 import datetime as dt
 import json
@@ -80,9 +81,24 @@ def check_versions(todo):
     wanted=['refs/pull/%d/head'%n for n in sorted(todo)]+['refs/heads/main']
     args=['git','ls-remote','https://github.com/'+REPO+'.git',*wanted]
     def snapshot():
-        return {ref:oid for oid,ref in (line.split() for line in cli(*args,timeout=180).decode().splitlines())}
+        advertised={ref:oid for oid,ref in (line.split() for line in cli(*args,timeout=180).decode().splitlines())}
+        result={ref:advertised[ref] for ref in wanted if ref in advertised}
+        missing=[ref for ref in wanted if ref not in result]
+        def resolve(ref):
+            if ref=='refs/heads/main':
+                row=api('repos/'+REPO+'/git/ref/heads/main')
+                return ref,row['object']['sha']
+            number=int(ref.split('/')[2])
+            row=api('repos/'+REPO+'/pulls/'+str(number))
+            assert row['number']==number and row['base']['repo']['full_name']==REPO
+            return ref,row['head']['sha']
+        if missing:
+            print('FILE_HEAD_IDENTITIES',len(wanted),len(missing),'exact single-PR metadata fallbacks',flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+                result.update(pool.map(resolve,missing))
+        assert set(result)==set(wanted) and all(re.fullmatch(r'[0-9a-f]{40}',h) for h in result.values())
+        return result
     refs=snapshot()
-    assert set(refs)==set(wanted)
     found={}
     paths=sorted(WATCH|set(PACKET['prerequisites']))
     for _ in range(3):
