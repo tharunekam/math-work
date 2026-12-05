@@ -23,6 +23,7 @@ theorem retain_full {a : Ordinal.{u}} (hV : typeLT V = ω^a)
       ((W19NeighborhoodPruning.delete_small hV T (full.trans hV) _
         ((small v (by simp)).trans_eq hV)).trans hV.symm)
 
+omit [LinearOrder V] [WellFoundedLT V] in
 theorem mem_retain (G : SimpleGraph V) (R : Set V) (L : List V)
     (T : Set V) (y : V) : y ∈ retain G R L T ↔
     y ∈ T ∧ ∀ v ∈ L, y ∉ residual G R (R ∩ G.neighborSet v) := by
