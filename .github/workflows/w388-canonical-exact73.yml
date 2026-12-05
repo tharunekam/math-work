@@ -46,7 +46,7 @@ jobs:
           cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/canonical/{Finite73,Canonical73}.lean formal/
           weighted="sources/research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover"
           (cd "$weighted" && python3 verify_weighted.py && python3 generate_lean.py) | tee result/weight-replay.log
-          cp "$weighted"/{WeightedCapacity,WeightParity,Exact73}.lean "$weighted"/generated/*.lean formal/
+          cp "$weighted"/{WeightedCapacity,WeightPacked,WeightParity,Exact73}.lean "$weighted"/generated/*.lean formal/
           sha256sum "$weighted"/weighted-73.json "$weighted"/verify_weighted.py "$weighted"/generate_lean.py >result/certificate.sha256
           (cd formal && sha256sum Weight*.lean Exact73.lean) >result/generated.sha256
           (cd formal && sha256sum OrderedCollision.lean MaximalCollision.lean PrimeProductCover.lean Finite73.lean Canonical73.lean FormalConjectures/ErdosProblems/687.lean) >result/sources.sha256
@@ -72,13 +72,13 @@ jobs:
             test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
           done < result/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-      - name: Compile the exact canonical dependencies and audit all five modules
+      - name: Compile the canonical dependencies and audit the finite exact result
         run: |
           set -euo pipefail
           cd formal
           lake build 'FormalConjectures.ErdosProblems.«687»' >../result/prerequisite-build.log 2>&1
           lib="$PWD/.lake/build/lib/lean"
-          modules=(OrderedCollision MaximalCollision PrimeProductCover Finite73 Canonical73 WeightedCapacity WeightDomain WeightParity)
+          modules=(OrderedCollision MaximalCollision PrimeProductCover Finite73 Canonical73 WeightedCapacity WeightPacked WeightDomain WeightParity)
           for filename in WeightCase*.lean; do modules+=("${filename%.lean}"); done
           modules+=(WeightAll Exact73)
           for m in "${modules[@]}"; do
@@ -96,7 +96,10 @@ jobs:
           result = Path('../result')
           expected = {'OrderedCollision':9, 'MaximalCollision':4, 'PrimeProductCover':2,
                       'Finite73':1, 'Canonical73':1, 'WeightedCapacity':2,
-                      'WeightParity':1, 'WeightAll':1, 'Exact73':1}
+                      'WeightPacked':1, 'WeightParity':1, 'WeightAll':1, 'Exact73':1}
+          for a in range(3):
+              for b in range(5):
+                  expected[f'WeightCase{a}{b}'] = 17 if (a,b) in {(1,2),(2,4)} else 7
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for name, count in expected.items():
               records = [json.loads(line) for line in (result/(name+'.log')).read_text().splitlines()]

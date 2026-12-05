@@ -30,19 +30,33 @@ for i in range(3):
     group=[r for r in rows if r[0][:2]==[i,j]]
     module=f'WeightCase{i}{j}'
     modules.append(module)
-    lines=['prelude','import WeightDomain','import WeightedCapacity','','set_option maxRecDepth 2048','','namespace WheelWeighted73','']
+    lines=['prelude','import WeightDomain','import WeightPacked','','set_option maxRecDepth 2048','','namespace WheelWeighted73','']
     for digits,raw in group:
         w,f,b=inspect_certificate(digits,raw); name=names(digits)
         lines += [f'private def {name}_weights : WheelWeightedCover.Points := {pairs(w)}',
                   f'private def {name}_fixed : List (Nat × Nat) := {pairs(f)}',
-                  f'private def {name}_bounds : List (Nat × Nat) := {pairs(b)}',
-                  f'private theorem {name}_checked : WheelWeightedCover.valid',
-                  f'    {name}_weights {name}_fixed {name}_bounds := by decide',
+                  f'private def {name}_bounds : List (Nat × Nat) := {pairs(b)}']
+        base=1 << sum(value for _,value in w).bit_length()
+        lines += [f'private theorem {name}_small : WheelWeightedCover.mass {name}_weights < {base} := by decide']
+        for p,cap in b:
+            packed=sum(value*base**(i%p) for i,value in w)
+            lines += [f'private theorem {name}_cap{p} : WheelWeightedCover.commonBound',
+                      f'    {name}_weights ({p},{cap}) :=',
+                      f'  WheelWeightedCover.commonBound_of_packed {name}_weights {p} {cap} {base}',
+                      f'    {packed} (by decide) {name}_small (by decide) (by decide)']
+        assembled='rfl'
+        for p,_ in reversed(b):
+            assembled=f'Bool.and_eq_true_iff.mpr ⟨{name}_cap{p}, {assembled}⟩'
+        lines += [f'private theorem {name}_checked : WheelWeightedCover.valid',
+                  f'    {name}_weights {name}_fixed {name}_bounds := by',
+                  f'  have caps : {name}_bounds.all (WheelWeightedCover.commonBound {name}_weights) :=',
+                  f'    {assembled}',
+                  '  exact Bool.and_eq_true_iff.mpr ⟨Bool.and_eq_true_iff.mpr ⟨by decide, caps⟩, by decide⟩',
                   f'theorem {name} (a : Nat → Nat) {args(digits)} : ¬Covered a := by',
                   f'  apply WheelWeightedCover.excludes {name}_weights {name}_fixed {name}_bounds a {name}_checked',
                   '  intro z membership',
                   f'  simp only [{name}_fixed, List.mem_cons, List.not_mem_nil, or_false] at membership',
-                  '  rcases membership with '+(' | '.join('rfl' for _ in digits))+' <;> assumption','']
+                  '  rcases membership with '+(' | '.join('rfl' for _ in digits))+' <;> assumption',f'#print axioms {name}','']
     lines+=['end WheelWeighted73',''];(root/(module+'.lean')).write_text('\n'.join(lines))
 allnames={tuple(ds) for ds,ws in rows}
 L=['prelude','import Init.Omega']+['import '+m for m in modules]+['','namespace WheelWeighted73','']
