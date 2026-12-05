@@ -1,0 +1,109 @@
+--- a/EuclideanMidpointRigidity/FieldJets.lean
++++ b/EuclideanMidpointRigidity/FieldJets.lean
+@@ -15,6 +15,19 @@
+ local notation "E" => Space d
+ local notation "Coeff" => Cubic d
+ 
++private theorem mixed_eq_of_diagonal
++    {U V : Type*} [NormedAddCommGroup U] [NormedSpace ℝ U]
++    [NormedAddCommGroup V] [NormedSpace ℝ V]
++    (H : U →L[ℝ] U →L[ℝ] V) (u v : U) (m : V)
++    (symm_uv : H v u = H u v)
++    (diag : (H u u + m) + (m + H v v) = H (u+v) (u+v)) :
++    m = H u v := by
++  have split := congrArg (fun A : U →L[ℝ] V ↦ A (u+v)) (H.map_add u v)
++  have h := diag.trans split
++  change (H u u + m) + (m + H v v) = H u (u+v) + H v (u+v) at h
++  rw [(H u).map_add u v, (H v).map_add u v, symm_uv] at h
++  linear_combination (norm := module) (1/2 : ℝ) • h
++
+ theorem field_pair (C : E → Coeff) (p : E) (hC : ContDiffAt ℝ ∞ C p) (u v : E) :
+     listForm (fieldDerivatives C p) [u,v] = fderiv ℝ (fderiv ℝ C) p u v := by
+   let D := fieldDerivatives C p
+@@ -28,12 +41,12 @@
+   have h₂ (x : E) : listForm D [x,u+v] = listForm D [x,u]+listForm D [x,v] :=
+     listForm_middle_add D [x] [] u v
+   have hswap : listForm D [v,u] = listForm D [u,v] := listForm_perm D (List.Perm.swap u v [])
+-  have hsym : H v u=H u v := (hC.isSymmSndFDerivAt (by simp)) v u
++  have hsym : H v u=H u v := (hC.isSymmSndFDerivAt (by
++    simpa only [minSmoothness_of_isRCLikeNormedField] using
++      (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) v u
+   have h := hd (u+v)
+   rw [h₁,h₂,h₂,hswap,hd u,hd v] at h
+-  simp only [map_add,ContinuousLinearMap.add_apply,hsym] at h
+-  change listForm D [u,v] = H u v
+-  linear_combination (norm := module) (1/2:ℝ) • h
++  exact mixed_eq_of_diagonal H u v (listForm D [u,v]) hsym h
+ 
+ theorem field_triple_diagonal (C : E → Coeff) (p e : E) :
+     listForm (fieldDerivatives C p) [e,e,e] = fderiv ℝ (fderiv ℝ (fderiv ℝ C)) p e e e := by
+--- a/EuclideanMidpointRigidity/DirectionalDerivatives.lean
++++ b/EuclideanMidpointRigidity/DirectionalDerivatives.lean
+@@ -76,7 +76,9 @@
+       have hF := L.hasFDerivAt.comp p ((hg.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)).hasFDerivAt
+       exact DFunLike.congr_fun hF.fderiv w
+     change directional (directional g a) b p=directional (directional g b) a p
+-    rw [he,he]; exact (hg.isSymmSndFDerivAt (by simp)) b a
++    rw [he,he]; exact (hg.isSymmSndFDerivAt (by
++      simpa only [minSmoothness_of_isRCLikeNormedField] using
++        (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) b a
+   | trans h₁ h₂ ih₁ ih₂ => exact fun x hx ↦ (ih₁ hx).trans (ih₂ hx)
+ 
+ theorem zero (xs : List E) : directions (fun _ : E ↦ (0:F)) xs=fun _ ↦ 0 := by
+--- a/EuclideanMidpointRigidity/MaximumEnvelope.lean
++++ b/EuclideanMidpointRigidity/MaximumEnvelope.lean
+@@ -152,7 +152,9 @@
+     · rintro ⟨z,hz,hs⟩
+       exact ⟨(x,z),⟨hz,mem_iInter.mpr hs⟩,rfl⟩
+     · rintro ⟨⟨x,z⟩,⟨hz,hs⟩,rfl⟩
+-      exact ⟨z,hz,mem_iInter.mp hs⟩
++      change (x,z) ∈ (⋂ l : I, {q : X × B | w l q=0}) at hs
++      simp only [Set.mem_iInter, Set.mem_setOf_eq] at hs
++      exact ⟨z,hz,hs⟩
+   rw [heq]
+   exact isClosedMap_fst_of_compactSpace _ (h₀.inter h₁)
+ 
+--- a/EuclideanMidpointRigidity/SpatialTaylorBound.lean
++++ b/EuclideanMidpointRigidity/SpatialTaylorBound.lean
+@@ -29,7 +29,7 @@
+   have hshift : ContDiffOn ℝ ∞ (fun y : U ↦ f (p+y)) A :=
+     hf.comp (contDiff_const.add contDiff_id).contDiffOn (fun _ hx ↦ hx)
+   have hcomp := L.iteratedFDerivWithin_comp_right hshift hA.uniqueDiffOn hB.uniqueDiffOn
+-    (show L t ∈ A from ht) (i := k) (by simp)
++    (show L t ∈ A from ht) (i := k) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)
+   rw [iteratedFDerivWithin_of_isOpen k hB (show t ∈ L ⁻¹' A from ht),
+     iteratedFDerivWithin_of_isOpen k hA (show L t ∈ A from ht),
+     iteratedFDeriv_comp_add_left] at hcomp
+@@ -50,8 +50,11 @@
+       ‖f (p+v) - spatialTaylor f n p v‖ ≤ M*‖v‖^(n+1) := by
+   let M := ‖iteratedFDeriv ℝ (n+1) f p‖+1
+   have hM : 0 ≤ M := by dsimp [M]; positivity
++  have horder : (n : WithTop ℕ∞) + 1 ≤ ∞ := by
++    simpa only [Nat.cast_add, Nat.cast_one] using
++      (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl (n+1))
+   have hcont := (hf.contDiffAt (hΩ.mem_nhds hp)).continuousAt_iteratedFDeriv
+-    (k := n+1) (by simp)
++    (k := n+1) (by simpa only [Nat.cast_add, Nat.cast_one] using horder)
+   have hb : ∀ᶠ x in 𝓝 p, ‖iteratedFDeriv ℝ (n+1) f x‖ < M :=
+     hcont.norm (Iio_mem_nhds (show ‖iteratedFDeriv ℝ (n+1) f p‖ < M by dsimp [M]; linarith))
+   obtain ⟨ρ,hρ,hball⟩ := Metric.mem_nhds_iff.mp (Filter.inter_mem (hΩ.mem_nhds hp) hb)
+@@ -70,7 +73,7 @@
+       iteratedDerivWithin k F (Icc (0:ℝ) 1) t =
+         iteratedFDeriv ℝ k f (line t) (fun _ ↦ v) := by
+     rw [iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Icc zero_lt_one)
+-      ((hF ht).of_le (by simp)) ht]
++      ((hF ht).of_le (m := (k : ℕ)) (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl k)) ht]
+     exact iteratedDeriv_spatial_line hΩ hf p v t (hball (hseg ht)).1 k
+   have hder (t : ℝ) (ht : t ∈ Icc (0:ℝ) 1) :
+       ‖iteratedDerivWithin (n+1) F (Icc (0:ℝ) 1) t‖ ≤ M*‖v‖^(n+1) := by
+@@ -78,8 +81,8 @@
+     have h := (iteratedFDeriv ℝ (n+1) f (line t)).le_opNorm (fun _ ↦ v)
+     simp only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] at h
+     exact h.trans (mul_le_mul_of_nonneg_right (hball (hseg ht)).2.le (by positivity))
+-  have hT := taylor_mean_remainder_bound
+-    (fun t (ht : t ∈ Icc (0:ℝ) 1) ↦ ((hF ht).of_le (m := (n+1:ℕ)) (by simp)).contDiffWithinAt)
++  have hT := taylor_mean_remainder_bound (n := n) (show (0:ℝ) ≤ 1 from zero_le_one)
++    (fun t (ht : t ∈ Icc (0:ℝ) 1) ↦ ((hF ht).of_le horder).contDiffWithinAt)
+     (show (1:ℝ) ∈ Icc 0 1 by simp) hder
+   rw [taylor_within_apply] at hT
+   simp only [sub_zero, one_pow, mul_one, heval _ (show (0:ℝ) ∈ Icc 0 1 by simp),

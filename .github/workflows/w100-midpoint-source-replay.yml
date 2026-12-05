@@ -62,6 +62,8 @@ jobs:
           python "work/$CERTS/build.py" jones/EuclideanMidpointRigidity certified
           python "work/$CERTS/dirichlet.py" jones/EuclideanMidpointRigidity certified
           cp certified/SpectralIntervals.lean certified/DirichletTables.lean jones/EuclideanMidpointRigidity/
+          (cd jones && git apply "../work/$PACK/catalog-analytic.patch")
+          python "work/$PACK/catalog_followup.py" jones/EuclideanMidpointRigidity
           python "work/$PACK/flatten.py" jones "work/$BRIDGE" JonesAdapter formal/CatalogAdapter.lean
           gzip -cd "work/$GRAPH/native-ranges.jsonl.gz" > native-ranges.jsonl
           echo "8aacabc7bf783e179d216768c179a599aa5a66ce8eff50217bec558b88bed51f  native-ranges.jsonl" | sha256sum -c -
@@ -70,8 +72,7 @@ jobs:
           python "work/$PACK/source_graph.py" retained "work/$BRIDGE" generated broad
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/source-reachability.json results/
-          echo "65f0cf524a52706331ca0497c579407a96669ea6ccd527a18a0e82a20cb81a33  formal/CatalogSolution.lean" | sha256sum -c -
-          cmp "work/$GRAPH/candidate/arxiv-2609.07551.lean" formal/CatalogSolution.lean
+          echo "2d2a30edcd35968e21731bc160eab2e01c98c36f707cf058897dc0da3a676e51  formal/CatalogSolution.lean" | sha256sum -c -
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)
@@ -101,7 +102,7 @@ jobs:
         run: |
           set -euo pipefail
           cd formal
-          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; python "../work/$GRAPH/catalog_rooted_audit.py" CatalogSolution.lean ../results'
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; python "../work/$GRAPH/catalog_full_audit.py" CatalogSolution.lean ../results'
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
