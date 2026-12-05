@@ -1,0 +1,90 @@
+{
+  "original_run": 47558382022,
+  "job": 145793750794,
+  "head": "82beeab57bbaf7c2ec5260b9a564ba28973f7e8b",
+  "artifact": 15958509242,
+  "artifact_bytes": 2424,
+  "artifact_sha256": "5dbacfd129ff5c23200058f5342c94acea841816e81ed374f8a07370f970eabf",
+  "native_conclusion": "failure",
+  "original_log_sha256": "309213342812935974f3a178fce8622d3461ccbd542271ccd566def6bab724c4",
+  "first_root_diagnostic": "The prelude-only module imports Init.Prelude transitively and uses notation = in nine theorem types. Every exact original parser diagnostic points at the infix = token.",
+  "raw_lean_errors": [
+    "RegularCenterKernel.lean:83:47: error: expected token",
+    "RegularCenterKernel.lean:85:82: error: expected token",
+    "RegularCenterKernel.lean:88:69: error: expected token",
+    "RegularCenterKernel.lean:91:73: error: expected token",
+    "RegularCenterKernel.lean:93:47: error: expected token",
+    "RegularCenterKernel.lean:95:61: error: expected token",
+    "RegularCenterKernel.lean:97:59: error: expected token",
+    "RegularCenterKernel.lean:99:56: error: expected token",
+    "RegularCenterKernel.lean:102:60: error: expected token",
+    "RegularCenterKernel.lean:106:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.regular_mass`",
+    "RegularCenterKernel.lean:107:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.regular_rows`",
+    "RegularCenterKernel.lean:108:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.original_open_cell_guards`",
+    "RegularCenterKernel.lean:109:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.half_fits`",
+    "RegularCenterKernel.lean:110:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.half_mass`",
+    "RegularCenterKernel.lean:111:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.half_ordered_energy`",
+    "RegularCenterKernel.lean:112:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.sharp_endpoint_mass`",
+    "RegularCenterKernel.lean:113:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.uniform_boundary_tie`",
+    "RegularCenterKernel.lean:114:14: error(lean.unknownIdentifier): Unknown constant `VegaRegularCenter.original_independent_census`"
+  ],
+  "source_sha256_old": "189965acfd574fb90f0bdd76f8888ff0e68e7e311e40a535b671927edb0ff1be",
+  "source_sha256_new": "a0473a25bbe701654ab956cacdf51137fe267a83198432c5b640af8c8f5fcffc",
+  "theorem_types": [
+    {
+      "line": 83,
+      "column_zero_based": 47,
+      "left": "tabulateSum 13 capacity",
+      "right": "35"
+    },
+    {
+      "line": 85,
+      "column_zero_based": 82,
+      "left": "every 13 (fun i => Nat.beq (mass capacity (rowMask i)) 12)",
+      "right": "true"
+    },
+    {
+      "line": 88,
+      "column_zero_based": 69,
+      "left": "both (baseC capacity) (both (baseU capacity) (lowBoth capacity))",
+      "right": "true"
+    },
+    {
+      "line": 91,
+      "column_zero_based": 73,
+      "left": "every 13 (fun i => Nat.ble (optimalHalf i) (Nat.mul 2 (capacity i)))",
+      "right": "true"
+    },
+    {
+      "line": 93,
+      "column_zero_based": 47,
+      "left": "tabulateSum 13 optimalHalf",
+      "right": "35"
+    },
+    {
+      "line": 95,
+      "column_zero_based": 61,
+      "left": "energy optimalHalf optimalHalf",
+      "right": "176"
+    },
+    {
+      "line": 97,
+      "column_zero_based": 59,
+      "left": "tabulateSum 13 sharpEndpoint",
+      "right": "1120"
+    },
+    {
+      "line": 99,
+      "column_zero_based": 56,
+      "left": "mass uniformBoundary 312",
+      "right": "14"
+    },
+    {
+      "line": 102,
+      "column_zero_based": 60,
+      "left": "sumIndependent (fun m => choose (no (passes m)) 1) 13 0",
+      "right": "0"
+    }
+  ],
+  "change": "Write each original equality using the prelude primitive Eq, preserving the two expressions and reflexivity proof. No mathematical definition or imported module changes."
+}

@@ -80,26 +80,26 @@ def passes (m : Nat) : Bool :=
       (both (Nat.ble (mass sharpEndpoint m) 385)
         (Nat.ble (mass uniformBoundary m) 14)))
 
-theorem regular_mass : tabulateSum 13 capacity = 35 := rfl
+theorem regular_mass : Eq (tabulateSum 13 capacity) 35 := rfl
 
-theorem regular_rows : every 13 (fun i => Nat.beq (mass capacity (rowMask i)) 12) = true := rfl
+theorem regular_rows : Eq (every 13 (fun i => Nat.beq (mass capacity (rowMask i)) 12)) true := rfl
 
 theorem original_open_cell_guards :
-    both (baseC capacity) (both (baseU capacity) (lowBoth capacity)) = true := rfl
+    Eq (both (baseC capacity) (both (baseU capacity) (lowBoth capacity))) true := rfl
 
 theorem half_fits :
-    every 13 (fun i => Nat.ble (optimalHalf i) (Nat.mul 2 (capacity i))) = true := rfl
+    Eq (every 13 (fun i => Nat.ble (optimalHalf i) (Nat.mul 2 (capacity i)))) true := rfl
 
-theorem half_mass : tabulateSum 13 optimalHalf = 35 := rfl
+theorem half_mass : Eq (tabulateSum 13 optimalHalf) 35 := rfl
 
-theorem half_ordered_energy : energy optimalHalf optimalHalf = 176 := rfl
+theorem half_ordered_energy : Eq (energy optimalHalf optimalHalf) 176 := rfl
 
-theorem sharp_endpoint_mass : tabulateSum 13 sharpEndpoint = 1120 := rfl
+theorem sharp_endpoint_mass : Eq (tabulateSum 13 sharpEndpoint) 1120 := rfl
 
-theorem uniform_boundary_tie : mass uniformBoundary 312 = 14 := rfl
+theorem uniform_boundary_tie : Eq (mass uniformBoundary 312) 14 := rfl
 
 theorem original_independent_census :
-    sumIndependent (fun m => choose (no (passes m)) 1) 13 0 = 0 := rfl
+    Eq (sumIndependent (fun m => choose (no (passes m)) 1) 13 0) 0 := rfl
 
 end
 end VegaRegularCenter
