@@ -2,7 +2,7 @@
   "problem_id": "Erdos66.erdos_66",
   "worker_branch": "research/math-fleet/w59",
   "status": "IN_PROGRESS",
-  "as_of": "2026-12-05 02:56:34 UTC",
+  "as_of": "2026-12-05 03:07:45 UTC",
   "claim_commit": "bb23a85f8deddcb3ff3d7305224a036f083edcf1",
   "site_claim": {
     "role": "lead",
@@ -45,7 +45,11 @@
     "sparse-exceptions.md",
     "periodic-good-rows.md",
     "independent-groups.md",
-    "exact-off-exceptions.md"
+    "exact-off-exceptions.md",
+    "finite-field-flat.md",
+    "prime-field-parabolas.md",
+    "cyclic-padding.md",
+    "ordinary-windows.md"
   ],
   "remaining": "Prove finite certificates exist at arbitrarily large horizons for one fixed sublogarithmic band, or find another infinite construction or obstruction for the registered theorem. The current finite witnesses and their prefix-extension obstructions do not resolve the root.",
   "finite_certificates": {
@@ -67,14 +71,15 @@
     "commit": "3dcd301e71adde8c09bdf66645656499052efeb6",
     "seconds": 10200,
     "max_horizon": 32768,
-    "update_policy": "Independently verify and publish power-of-two milestones and intermediate witnesses during adaptive refits."
+    "update_policy": "Independently verify and publish power-of-two milestones and intermediate witnesses during adaptive refits.",
+    "first_hosted_checkpoint": "4412f67575effedc44845325c1cc866b6f717077"
   },
   "best_intermediate": {
-    "horizon_exclusive": 3560,
+    "horizon_exclusive": 3561,
     "elements": 305,
-    "through_row": 3559,
-    "sha256": "2c293776ac526fe0f39619aab978161077510ae65dc2876bb039c4094ece8166",
-    "source": "search/intermediate/horizon-3560.json"
+    "through_row": 3560,
+    "sha256": "06896dfc158199d19f740ab261fc34deafbcceeff121f99534f223b12256d1c4",
+    "source": "search/intermediate/horizon-3561.json"
   },
   "infinite_construction": {
     "status": "written proof; Lean formalization of ingredients in progress",
@@ -84,5 +89,19 @@
     "failure_of_candidate": "Upper bound fails infinitely often; candidate cannot solve the root.",
     "sharper_file": "exact-off-exceptions.md",
     "sharper_result": "A second explicit S has r_S(n) ≥ 2 floor(log2(n+1)) − O(1) on all large rows and equals 2 floor(log2(n+1)) exactly outside sqrt(N) exp(O(sqrt(log N))) exceptions through N."
+  },
+  "bridges_verified": {
+    "commit": "ce253cd9c53d242dc878bc41fff6bf6ef863b63d",
+    "run_id": 47470440534,
+    "job_id": 145518249735,
+    "files": [
+      "DyadicCount.lean",
+      "DyadicEnvelope.lean",
+      "FiniteCompactness.lean",
+      "MixedUnion.lean",
+      "RootFromCertificates.lean"
+    ],
+    "receipt": "receipts/bridges-subset.log",
+    "scope": "Per-file exit zero. Other draft modules failed in the same job."
   }
 }
