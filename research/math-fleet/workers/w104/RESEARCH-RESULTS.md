@@ -25,6 +25,12 @@ A separate congruence argument determines all three-bit solutions at degree 4s f
 
 [Local classification inputs, argument and replay](runs/quadratic-census/cubic-lcm/README.md)
 
+## High-weight inverse restrictions
+
+Write Q=2^m with m odd. Five explicit torus slopes now have written all-degree exclusions using a non-real output with at least six inputs. Slope two, represented by the rotated exponent Q−3, is excluded for every odd m≥7; exhaustive evaluation at m=5 gives four. Slopes five, seven, eleven and thirteen are excluded at every odd m≥5 wherever their powers are permutations. The geometry uses triple-input curves, finite constant-field descent and point counts. The three numerical replay programs verify 19, 42 and 46 direct six-input certificates respectively. Eight Lean lemmas verify selected derivative calculations for slopes five and seven.
+
+[Slopes two and seven](runs/high-weight/slopes-two-seven/README.md) · [Slope five](runs/high-weight/slope-five/SLOPE-FIVE-ALL-ODD.md) · [Slopes eleven and thirteen](runs/high-weight/fixed-slopes/FIXED-SLOPES-11-13.md) · [Fixed-slope theorem](runs/high-weight/fixed-slopes/GENERAL-SMOOTH-DESCENT.md)
+
 ## Remaining mathematical obstacle
 
 For n=2p with p≥5 an odd prime and Q=2^p, restricting an exponent to the inverse on GF(Q) already permits φ(Q+1)/2 Frobenius orbits. Every representative in these orbits, including after taking compositional inverses, has binary weight at least p−1. The exponent d=2−3Q modulo Q²−1 supplies a concrete obstruction to the existing method. Every derivative output in the base field has at most four full-field inputs. Any six-input exclusion for that exponent must therefore use an output outside GF(Q). The first such witnesses were found at half-degrees 17 and 19. A new curve argument now rules this exponent out at every odd half-degree m≥5. An explicit smooth point over GF(2³¹) identifies a geometrically integral component of the curve of triple collisions. Hasse–Weil covers m≥69, and 19 direct certificates cover the smaller degrees by subfield inheritance. Five new Lean lemmas verify the derivative identities used in this argument.
