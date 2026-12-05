@@ -25,8 +25,8 @@ def check(ok, message):
         raise ValueError(message)
 
 
-def read_certificate(path):
-    variables, geometric = instance()
+def read_certificate(path, geometry=None):
+    variables, geometric = instance() if geometry is None else geometry
     clauses = {i: row for i, (_, row) in enumerate(geometric, 1)}
     boundary = len(clauses)
     hints = {}
