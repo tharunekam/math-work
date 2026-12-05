@@ -1,0 +1,12 @@
+import fs from "node:fs";
+const verify=(certs,goals)=>{
+const gcd=(a,b)=>b?gcd(b,a%b):(a<0n?-a:a),mod=(a,n)=>(a%n+n)%n;
+const power=(a,k,n)=>{let z=1n;for(const digit of k.toString(2)){z=z*z%n;if(digit==="1")z=z*a%n}return z};
+function prime64(n){if(n<2n||n>=2n**64n)return false;if(n===2n)return true;if(!(n&1n))return false;let d=n-1n,l=0;while(!(d&1n)){d>>=1n;l++}return [2n,325n,9375n,28178n,450775n,9780504n,1795265022n].every(a=>{if(!(a%n))return true;let x=power(a,d,n);if(x===1n||x===n-1n)return true;for(let k=1;k<l;k++){x=x*x%n;if(x===n-1n)return true}return false})}
+const count={mr64:0,lucas:0,elliptic:0};const check=b=>{if(!b)throw Error("invalid mixed certificate")};function visit(c){const n=BigInt(c.n);count[c.type]++;if(c.type==="mr64")check(prime64(n));else if(c.type==="lucas"){let prod=1n,keys=new Set;for(const f of c.cert){const q=visit(f.sub),a=BigInt(f.a);check(q===BigInt(f.q)&&f.e>=1&&!keys.has(q));keys.add(q);prod*=q**BigInt(f.e);check(power(a,n-1n,n)===1n&&gcd(power(a,(n-1n)/q,n)-1n,n)===1n)}check(prod===n-1n)}else{check(c.type==="elliptic");const q=visit(c.sub),t=BigInt(c.t),s=BigInt(c.s),a=BigInt(c.a),[x,y]=c.P.map(BigInt);check(t*t<4n*n&&s>0n&&n+1n-t===s*q&&gcd(n,6n)===1n);const b=mod(y*y-x*x*x-a*x,n),v=(q-1n)**2n;check(gcd(4n*a**3n+27n*b*b,n)===1n&&v>n&&(v+n)**2n>4n*(q+1n)**2n*n);
+// Jacobian arithmetic checks the same point orders without an affine inverse.
+const d=(P)=>{if(!P)return null;const[X,Y,Z]=P;if(Y===0n)return null;const xx=X*X%n,yy=Y*Y%n,yyyy=yy*yy%n,zz=Z*Z%n,ss=mod(2n*((X+yy)**2n-xx-yyyy),n),m=mod(3n*xx+a*zz*zz,n),u=mod(m*m-2n*ss,n);return[u,mod(m*(ss-u)-8n*yyyy,n),2n*Y*Z%n]};
+const add=(P,Q)=>{if(!P)return Q;if(!Q)return P;const [x,y,z]=P,[X,Y,Z]=Q,z1=z*z%n,z2=Z*Z%n,u=x*z2%n,U=X*z1%n,s=y*Z*z2%n,S=Y*z*z1%n;if(u===U){if(s===S)return d(P);check(mod(s+S,n)===0n);return null}const h=mod(U-u,n),i=4n*h*h%n,j=h*i%n,r=mod(2n*(S-s),n),v=u*i%n,w=mod(r*r-j-2n*v,n);return[w,mod(r*(v-w)-2n*s*j,n),mod(((z+Z)**2n-z1-z2)*h,n)]};
+const mul=(k,P)=>{let z=null;for(const dgt of k.toString(2)){z=d(z);if(dgt==="1")z=add(z,P);if(z)check(gcd(z[2],n)===1n)}return z};const R=mul(s,[x,y,1n]);check(R!==null&&mul(q,R)===null)}return n}const done=certs.map(c=>String(visit(c))).sort();check(JSON.stringify(done)===JSON.stringify([...goals].sort()));return {outputs:done,checked_nodes:count}};
+const read = f => JSON.parse(fs.readFileSync(new URL(f,import.meta.url),"utf8"));
+console.log(JSON.stringify(verify(read("five-large-mixed-certificates.json"), read("five-prime-odd-search-summary.json").large_factors_to_certify)));
