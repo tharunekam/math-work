@@ -118,6 +118,10 @@ theorem block_packing (P B : I → V → Bool) (R : I → Equiv.Perm V)
       (hf x) r hr)
   simp only [← Finset.mul_sum, Finset.sum_sub_distrib, Finset.sum_add_distrib,
     Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at total
+  have constant_sum :
+      r * ((Fintype.card V : ℤ) * r + (Fintype.card V : ℤ) * 1) =
+        (Fintype.card V : ℤ) * (r * (r + 1)) := by ring
+  rw [constant_sum] at total
   change 2 * r * ((∑ x, ∑ i, bit (P i x)) + (∑ x, ∑ i, bit (B i x)) -
       (Fintype.card V : ℤ) * Fintype.card I) ≤
     (Fintype.card V : ℤ) * (r * (r + 1)) + 2 * (∑ x, ∑ i, ∑ j, miss i j x) at total
