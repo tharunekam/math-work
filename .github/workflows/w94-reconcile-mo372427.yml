@@ -1,0 +1,73 @@
+name: Retire confirmed MO372427 landing
+on:
+  push:
+    branches: [research/math-fleet/w94]
+    paths:
+      - .github/workflows/w94-reconcile-mo372427.yml
+permissions:
+  contents: write
+jobs:
+  coordinate:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w94/
+      - name: Apply the official planner to this exact task
+        shell: bash
+        run: |
+          set -euo pipefail
+          state=research/agent-operations/CONTROL.json
+          legacy=research/math-fleet/CONTROL.json
+          input=$RUNNER_TEMP/action.json
+          result=$RUNNER_TEMP/proposal.json
+          cmp -s research/math-fleet/workers/w94/mo-372427-landing.json <(git show HEAD:research/math-fleet/workers/w94/mo-372427-landing.json)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for mode in claim block; do
+            settled=false
+            for attempt in 1 2 3 4; do
+            git fetch --quiet --no-tags --depth=1 origin +refs/heads/agent-operations:refs/remotes/origin/agent-operations +refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+            base=$(git rev-parse origin/agent-operations)
+            old=$(git rev-parse origin/math-fleet-control)
+            git show "$base:$state" > "$RUNNER_TEMP/ops.json"
+            git show "$old:$legacy" > "$RUNNER_TEMP/legacy.json"
+            git show "$base:tools/agent_claims.py" > "$RUNNER_TEMP/planner.py"
+            export W94_STATE="$RUNNER_TEMP/ops.json"
+            python3 - "$input" "$mode" <<'PY'
+          import datetime, json, os, sys
+          from pathlib import Path
+          p=Path(sys.argv[1]); mode=sys.argv[2]
+          s=json.loads(Path(os.environ["W94_STATE"]).read_text())["tasks"]["lefttosolve:mo-372427"]
+          a={"op":mode,"track":"lefttosolve","task":"mo-372427","run_id":"w94-mo372427-landing-cleanup"}
+          if mode=="block":
+              a.update(generation=s["generation"],checkpoint={"commit":"05455bd8b5240ede1f98f3a4b8b3aa3ad44c174b","path":"research/math-fleet/workers/w94/mo-372427-landing.json"},reason="Canonical full proof landed under coracle-us signed receipt 11111, commit 997c7acf9836a1de67555b1ef7551d20362efe33. Retire this work lane. Reopen only if upstream withdraws the solution or corrects this attribution.")
+          a["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
+          p.write_text(json.dumps(a))
+          PY
+            python3 -I "$RUNNER_TEMP/planner.py" --state "$RUNNER_TEMP/ops.json" --action "$input" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$RUNNER_TEMP/legacy.json" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$legacy")" > "$result"
+            jq 'del(.content,.earlier_tasks)' "$result"
+            if ! jq -e .changed "$result" >/dev/null; then
+              if test "$(jq -r .status "$result")" = owned; then settled=true; break; fi
+              exit 1
+            fi
+            jq -j .content "$result" > "$RUNNER_TEMP/new.json"
+            newblob=$(git hash-object -w "$RUNNER_TEMP/new.json")
+            test "$newblob" = "$(jq -r .new_blob "$result")"
+            export GIT_INDEX_FILE="$RUNNER_TEMP/guarded-state-index"
+            git read-tree "$base"
+            git update-index --cacheinfo "100644,$newblob,$state"
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$base" -m "MO372427: $(jq -r .op "$input") stale work after the canonical coracle-us landing")
+            if test "$(git ls-remote origin refs/heads/math-fleet-control | cut -f1)" != "$old"; then continue; fi
+            if git push --quiet origin "$commit:refs/heads/agent-operations"; then
+              git fetch --quiet --no-tags origin refs/heads/agent-operations
+              git show "FETCH_HEAD:$state" | jq --arg target "lefttosolve:mo-372427" '.tasks[$target]'
+              echo "registry_commit=$commit"
+              settled=true; break
+            fi
+            done
+            $settled || exit 1
+          done
