@@ -1,4 +1,4 @@
-name: W112 bounded replay of the original missing-face coloring theorem
+name: W112 bounded full replay of the original n+2-color extension theorem
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"RainbowFaces":["MissingCoboundary"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","RainbowFaces"}
-          exports={"RainbowFaces":["two_on_coface","lower_of_complete_pair","registered_of_n_colors"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"RainbowFaces":["MissingCoboundary"],"ColorFibers":["RainbowFaces"],"ColorQuotient":["ColorFibers"],"ColorCounting":["ColorQuotient"],"ColorRoot":["ColorCounting"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","RainbowFaces","ColorFibers","ColorQuotient","ColorCounting","ColorRoot"}
+          exports={"RainbowFaces":["two_on_coface","lower_of_complete_pair","registered_of_n_colors"],"ColorFibers":["full_fiber"],"ColorQuotient":["odd_color_subfamily"],"ColorCounting":["impossible_two_exteriors"],"ColorRoot":["quotient_stops","registered_of_n_add_two_colors"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
