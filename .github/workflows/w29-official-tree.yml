@@ -17,7 +17,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        case: ["mo-361229.R1.H3.R1.H1.R1.H2"]
+        case: ["mo-361229.R1.H3.R1.H1.R1.H1.R1.H2"]
     name: ${{ matrix.case }}
     runs-on: ubuntu-24.04
     timeout-minutes: 90
@@ -66,7 +66,7 @@ jobs:
           "$HOME/.elan/bin/elan" --version | tee results/bootstrap/elan-version.log
       - name: Stage the checksum-pinned selection from this workflow
         env:
-          SELECTED_MATRIX: '{"checker":"bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5","statement_blob":"0ec1853d52ffe5390d61cb3945f2c1a89d3907ef","cases":{"mo-361229.R1.H3.R1.H1.R1.H2":{"target":"proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean","files":{"proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean":{"source":"arithmetic/proofs/mo-361229.R1.H3.R1.H1.R1.H2.lean","sha256":"c79ebfbb92dda71fdced668f76b3f2cb7b240b75c630dd510c569bb89646c267"},"reductions/mo-361229.R1.H3.R1.H1.R1.lean":{"source":"arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.lean","sha256":"bbe6dd9728e7ac15804ead26148521fe1c3111defdb8fe02fe468e97703395d5"},"reductions/mo-361229.R1.H3.R1.lean":{"source":"arithmetic/reductions/mo-361229.R1.H3.R1.lean","sha256":"d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad"},"reductions/mo-361229.R1.lean":{"source":"reductions/mo-361229.R1.lean","sha256":"5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"}}}}}'
+          SELECTED_MATRIX: '{"checker":"bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5","statement_blob":"0ec1853d52ffe5390d61cb3945f2c1a89d3907ef","cases":{"mo-361229.R1.H3.R1.H1.R1.H1.R1.H2":{"target":"proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean","files":{"proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean":{"source":"arithmetic/proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H2.lean","sha256":"14ee9419618c36ee426d456271996734691c76517ab06c0a001b22c4f4bc0789"},"reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean":{"source":"arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean","sha256":"6cb1651f6193304866cb44f7bd13092749163682f71490d2297d7e0b2d298d3e"},"reductions/mo-361229.R1.H3.R1.H1.R1.lean":{"source":"arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.lean","sha256":"bbe6dd9728e7ac15804ead26148521fe1c3111defdb8fe02fe468e97703395d5"},"reductions/mo-361229.R1.H3.R1.lean":{"source":"arithmetic/reductions/mo-361229.R1.H3.R1.lean","sha256":"d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad"},"reductions/mo-361229.R1.lean":{"source":"reductions/mo-361229.R1.lean","sha256":"5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"}}}}}'
         run: |
           active=research/math-fleet/workers/w29/official-check-input
           mkdir "evidence/$active"
