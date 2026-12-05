@@ -6,6 +6,8 @@ on:
       - .github/workflows/w47-local-fibonacci-porosity.yml
       - research/math-fleet/workers/w47/runs/a154258/porous-shifts/*.lean
       - research/math-fleet/workers/w47/runs/a154258/porous-shifts/check.sh
+      - research/math-fleet/workers/w47/runs/a154258/index-obstructions/EvenShiftGap.lean
+      - research/math-fleet/workers/w47/runs/a154258/odd-index-gaps/OddIndexGaps.lean
 permissions:
   contents: read
 jobs:
@@ -16,7 +18,7 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w47/runs/a154258/porous-shifts
-      - name: Check four pure arithmetic modules with the pinned Lean kernel
+      - name: Check the pure arithmetic modules with the pinned Lean kernel
         run: |
           set -euo pipefail
           sudo apt-get update -qq
