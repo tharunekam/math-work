@@ -6,6 +6,7 @@ import Mathlib.NumberTheory.NumberField.Basic
 /-! Finite Galois descent for an elliptic-curve cocycle with open fibres.
 The finite normal subextension is supplied by Mathlib's Krull neighborhood theorem. -/
 
+open scoped Classical
 open WeierstrassCurve
 
 namespace BSDResearch
@@ -19,7 +20,7 @@ theorem exists_finiteGalois_zero_restriction
     (hopen : ∀ P, IsOpen {σ | c σ = P})
     (hcoc : ∀ σ τ, c (σ * τ) = c σ + Affine.Point.map (W' := E) σ.toAlgHom (c τ)) :
     ∃ F : IntermediateField K (AlgebraicClosure K), FiniteDimensional K F ∧ IsGalois K F ∧
-      IsOpen (F.fixingSubgroup : Set (Field.absoluteGaloisGroup K)) ∧ F.fixingSubgroup.Normal ∧
+      IsOpen F.fixingSubgroup.carrier ∧ F.fixingSubgroup.Normal ∧
       F.fixingSubgroup.FiniteIndex ∧ F.fixingSubgroup.index = Module.finrank K F ∧
       ∀ σ : Field.absoluteGaloisGroup K, σ ∈ F.fixingSubgroup → c σ = 0 := by
   have hmap : Affine.Point.map (W' := E) (1 : Field.absoluteGaloisGroup K).toAlgHom (c 1) = 0 := by
@@ -31,9 +32,9 @@ theorem exists_finiteGalois_zero_restriction
   obtain ⟨F, hfin, hnormal, hzero⟩ :=
     (krullTopology_mem_nhds_one_iff_of_normal K (AlgebraicClosure K) {σ | c σ = 0}).mp
       ((hopen 0).mem_nhds h1)
-  letI := hfin
-  letI := hnormal
-  letI : IsGalois K F := ⟨⟩
+  let :=  hfin
+  let :=  hnormal
+  let : IsGalois K F := ⟨⟩
   have hdegree : Module.finrank K F = F.fixingSubgroup.index :=
     IntermediateField.finrank_eq_fixingSubgroup_index (F := K) (E' := AlgebraicClosure K) (L := F)
   exact ⟨F, hfin, inferInstance, F.fixingSubgroup_isOpen, inferInstance,
