@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     env:
-      BASE: cee5d5a56ee894389c8423e70767acf255fa8227
+      BASE: 02f4dd58bdab95aa79e2b9f306a5c000e8f84775
       FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
       WORKER: research/math-fleet/workers/w406
@@ -27,7 +27,16 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w406/
+            /research/math-fleet/workers/w114/checker/assemble.py
+            /research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Reproduce the full submission from its 20 original modules
+        working-directory: work
+        run: |
+          set -euo pipefail
+          python3 "$WORKER/assemble.py" research/math-fleet/workers "$RUNNER_TEMP/$(basename "$PROOF")" > "$RUNNER_TEMP/assembly.json"
+          cmp "$RUNNER_TEMP/$(basename "$PROOF")" "$WORKER/$PROOF"
+          cat "$RUNNER_TEMP/assembly.json"
       - name: Read the upstream checker and the registered reduction chain
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -73,7 +82,7 @@ jobs:
           test "$(git hash-object canonical/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean)" = bd7372a47655ec889d6718a5e4da5d66dc341ad2
           test -z "$(git -C canonical ls-tree HEAD "$PROOF")"
           source_blob=$(git -C work hash-object "$WORKER/$PROOF")
-          test "$source_blob" = efebefb1245a8b339fa8c41f79c775213c0fc72e
+          test "$source_blob" = 9b00bcccb1c805be440daf88984a732018b022af
           cp "work/$WORKER/$PROOF" "canonical/$PROOF"
           cd canonical
           git config user.name "github-actions[bot]"
