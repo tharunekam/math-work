@@ -2,6 +2,10 @@
 
 The open target is Zhi-Wei Sun's conjecture that every n≥5 is p+F_s+F_t² for an odd prime p, indices s,t≥2 and at least one odd Fibonacci value. The exact upstream path is proofs/oeis-a154258.lean. Work continues on research/math-fleet/w47 from the released w09 root. The fleet operations ID is lefttosolve:oeis-a154258, run w47-a154258-20261204. The root has neither a proof nor a disproof and has no publisher-ready marker.
 
+## December 5 at 11:59 UTC
+
+The hosted pinned Lean build verified all 115 modules at commit `63840edd77df9b7daa8539a5cb4cc81fcd536de5`, including `exact_million`, with 115 zero exit codes. The original one-million-input statement generated no warnings and uses only the three standard axioms. One older 65,535-input wrapper produced an exponentiation-threshold warning. The corrected logarithmic and dyadic estimates both passed. [115-module source and axiom audit](verification/hosted-115-source-audit.json) · [Hosted run](https://github.com/tharunekam/math-work/actions/runs/47513726422)
+
 ## December 5 at 11:37 UTC
 
 **Pinned Lean proved the original witness predicate for every n from 5 through 1,000,000, inclusive.** The declaration is `A154258.Bits.Cert1000000.Basis.exact_million`. Lean 4.33.1 exited 0 with only `propext`, `Classical.choice`, and `Quot.sound`. The 999,996-input finite theorem is separate from the computational check through one trillion and the open universal statement. [Exact source](bit-prefix/basis/ExactBasisMillion.lean) · [Complete checker receipt](bit-prefix/basis/exact-million-receipt.json) · [58 core and divisor modules](bit-prefix/basis/core-million-58.json)
