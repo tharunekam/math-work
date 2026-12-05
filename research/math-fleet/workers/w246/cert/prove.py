@@ -24,7 +24,10 @@ def main():
     for arg in ('encoder','transform','trimmer','solver','checker','output'):
         parser.add_argument(arg,type=Path)
     parser.add_argument('--seed',type=int,default=13)
-    parser.add_argument('--options',nargs='*',default=['--plain','--stabilizeonly','--no-chrono'])
+    parser.add_argument('--options',default='--plain,--stabilizeonly,--no-chrono',
+                        help='Comma-separated CaDiCaL options')
+    parser.add_argument('--core',type=Path,
+                        help='Use the original clauses occurring in this prior compressed trace')
     args=parser.parse_args()
     hash256=lambda b: hashlib.sha256(b).hexdigest()
     assert hash256(args.transform.read_bytes())=='32c40bc47d0cc2bd38a1d68926b5cf186fb0a9d95f5746832bf559d1772f87f4'
@@ -37,6 +40,17 @@ def main():
     shuffle=ident.copy();random.Random(args.seed).shuffle(shuffle)
     inverse=[0]*len(ident)
     for i,k in zip(ident,shuffle):inverse[k-1]=i
+    inputs=list(range(1,len(rows)+1))
+    if args.core:
+        used=set()
+        with gzip.open(args.core,'rt') as previous:
+            for line in previous:
+                numbers=list(map(int,line.split()))
+                separator=numbers.index(0,1)
+                used.update(h for h in numbers[separator+1:-1] if 1<=h<=len(rows))
+        inputs=sorted(used)
+        assert inputs
+    options=args.options.split(',')
     with ExitStack() as resources:
         def temporary(label):
             fd=os.memfd_create('w246-'+label,flags=0)
@@ -45,12 +59,12 @@ def main():
         cf,cnf=temporary('input');pf,permuted=temporary('permuted')
         rf,raw=temporary('raw');_,translated=temporary('renumbered');tf,trimmed=temporary('trimmed')
         transform.write_dimacs(cnf,variables,rows,ident)
-        transform.write_dimacs(permuted,variables,rows,shuffle)
-        cmd=[str(args.solver.resolve()),*args.options,'-q','--lrat','--no-binary',str(permuted),str(raw)]
+        transform.write_dimacs(permuted,variables,[rows[i-1] for i in inputs],shuffle)
+        cmd=[str(args.solver.resolve()),*options,'-q','--lrat','--no-binary',str(permuted),str(raw)]
         start=time.monotonic()
         result=subprocess.run(cmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,pass_fds=(pf,rf))
         assert result.returncode==20,(result.returncode,result.stderr[-1200:])
-        transform.restore_variable_ids(raw,translated,inverse,list(range(1,len(rows)+1)),len(rows))
+        transform.restore_variable_ids(raw,translated,inverse,inputs,len(rows))
         trimmer.replay(cnf,translated,trimmed)
         audit=subprocess.run([str(args.checker.resolve()),str(cnf),str(trimmed)],pass_fds=(cf,tf),capture_output=True,text=True)
         assert audit.returncode==0 and 'c VERIFIED' in audit.stdout.splitlines() and 'WARNING' not in audit.stdout
@@ -62,7 +76,8 @@ def main():
         for line in proof.splitlines():
             q=list(map(int,line.split()));idx=q.index(0,1);hints+=len(q[idx+1:-1]);rows_used.append(len(q[1:idx]))
         assert rows_used[-1]==0
-        receipt=dict(target=TARGET,pins=PINS,seed=args.seed,solver_options=args.options,
+        receipt=dict(target=TARGET,pins=PINS,seed=args.seed,solver_options=options,
+                     input_clause_count=len(inputs),input_core_sha256=hash256(args.core.read_bytes()) if args.core else None,
                      variables=len(variables),clauses=len(rows),cnf_sha256=hash256(cnf.read_bytes()),
                      solver_exit=result.returncode,learned_clauses=len(rows_used),ordered_hints=hints,
                      trace_sha256=hash256(proof),gzip_sha256=hash256(compressed),compressed_bytes=len(compressed),
