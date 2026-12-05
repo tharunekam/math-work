@@ -2,17 +2,22 @@
 import hashlib,json,struct,sys
 from pathlib import Path
 D=Path(__file__).resolve().parent;R=D.parents[1];sha=lambda b:hashlib.sha256(b).hexdigest()
-raw=(R/'input/inputs/formula.cnf').read_bytes();assert sha(raw)=='0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729'
+args=sys.argv[1:];formula=R/'input/inputs/formula.cnf'
+if args[:1]==['--formula']:
+ formula=Path(args[1]);args=args[2:]
+raw=formula.read_bytes();assert sha(raw)=='0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729'
 rows=[tuple(map(int,l.split()[:-1])) for l in raw.splitlines()[1:]];codes=[]
 for m,offset in [(2,0),(16,38642)]:
  for j in range(277//m):codes.extend(offset+278*j+a for a in range(278-m*(j+1)))
 codes.extend(range(43646,43788));assert len(codes)==len(rows);lookup=dict(zip(codes,rows))
-for f in sys.argv[1:]:
+for f in args:
  folder=Path(f);s=json.loads((folder/'selection.json').read_bytes());blob=(folder/'tree.json').read_bytes();assert sha(blob)==s['tree_sha256'];tree=json.loads(blob)
  if 'native_proof' in s:
   import gzip
   parent=folder.parent
-  anchor=json.loads((parent/'repair-summary.json').read_bytes());native=gzip.decompress((parent/'verified.ptree.gz').read_bytes())
+  anchor_name=s.get('anchor_file','repair-summary.json')
+  assert anchor_name in {'origin.json','repair-summary.json'}
+  anchor=json.loads((parent/anchor_name).read_bytes());native=gzip.decompress((parent/'verified.ptree.gz').read_bytes())
   assert anchor['verified_original']['verified'] and sha(native)==anchor['raw_sha256']==s['native_proof']
   source={'guard':anchor['guard'],'original_tree_sha256':sha(native)}
  else:
