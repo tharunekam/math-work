@@ -25,7 +25,7 @@ theorem toggle_cofaces {m n : ℕ} (W : Family m) (r : Face m) :
       (W112.oddCofaces n W \ star n r) ∪ (star n r \ W112.oddCofaces n W) := by
   classical
   ext t
-  simp only [W112.oddCofaces, star, Finset.mem_filter, Finset.mem_univ, true_and,
+  simp only [W112.oddCofaces, W112.SecondWeight.star, Finset.mem_filter, Finset.mem_univ, true_and,
     Finset.mem_union, Finset.mem_sdiff]
   by_cases hcard : t.card = n+1
   · simp only [hcard, true_and]
@@ -33,7 +33,7 @@ theorem toggle_cofaces {m n : ℕ} (W : Family m) (r : Face m) :
     by_cases hw : r ∈ W
     · rw [toggle, if_pos hw]
       have he : (W.erase r).filter (fun s => s ⊆ t) = E.erase r := by
-        ext s; simp [E, and_assoc, and_left_comm, and_comm]
+        ext s; simp [E, and_left_comm, and_comm]
       rw [he]
       by_cases hr : r ⊆ t
       · have hm : r ∈ E := Finset.mem_filter.mpr ⟨hw,hr⟩
@@ -104,7 +104,8 @@ theorem card_star {m n : ℕ} (r : Face m) (hr : r.card=n) : (star n r).card=m-n
   · change (Finset.univ \ r).card=m-n
     rw [Finset.card_sdiff_of_subset (Finset.subset_univ _),Finset.card_univ,Fintype.card_fin,hr]
   · intro a ha b _ h
-    have hb : a ∈ insert b r := h ▸ Finset.mem_insert_self _ _
+    change insert a r = insert b r at h
+    have hb : a ∈ insert b r := by rw [←h];exact Finset.mem_insert_self _ _
     exact (Finset.mem_insert.mp hb).resolve_right (Finset.mem_sdiff.mp ha).2
 
 
@@ -185,7 +186,7 @@ theorem shape_of_near_star {m n : ℕ} (hk : 3 ≤ m-n) (W : Family m)
     · intro h
       simpa only [Finset.mem_singleton.mp h] using ht
   rw [only,Finset.card_singleton] at count
-  exact Or.inr ⟨r,s,hr,hs,hrs,by rw [hu,htc],by omega,cancel⟩
+  exact Or.inr ⟨r,s,hr,hs,hrs,by rw [hu,htc],by change O.card = 2*(m-n)-2;omega,cancel⟩
 
 private def marked {m : ℕ} (O : Family m) (r : Face m) : Finset (Fin m) :=
   rᶜ.filter (fun i => insert i r ∈ O)
@@ -207,7 +208,7 @@ private theorem star_occupied {m n : ℕ} (O : Family m) (r : Face m) (hr : r.ca
       obtain ⟨i,hit,hir⟩ := Finset.not_subset.mp hn
       have hi : insert i r=t := Finset.eq_of_subset_of_card_le (Finset.insert_subset hit hrt)
         (by rw [Finset.card_insert_of_notMem hir,hr,ht])
-      exact Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr hir,hi ▸ htO⟩,hi⟩
+      exact Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr hir,by rw [hi]; exact htO⟩,hi⟩
     · intro h
       obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp h
       obtain ⟨hir,hiO⟩ := Finset.mem_filter.mp hi
@@ -215,7 +216,8 @@ private theorem star_occupied {m n : ℕ} (O : Family m) (r : Face m) (hr : r.ca
         by rw [Finset.card_insert_of_notMem (Finset.mem_compl.mp hir),hr],Finset.subset_insert _ _⟩⟩
   rw [e,Finset.card_image_of_injOn]
   intro a ha b _ h
-  have hb : a ∈ insert b r := h ▸ Finset.mem_insert_self _ _
+  change insert a r = insert b r at h
+  have hb : a ∈ insert b r := by rw [←h];exact Finset.mem_insert_self _ _
   exact (Finset.mem_insert.mp hb).resolve_right (Finset.mem_compl.mp (Finset.mem_filter.mp ha).1)
 
 /-- For a marked and an unmarked apex, odd parity forces a face whose new
@@ -261,7 +263,7 @@ private theorem mixed_pair {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card
     · exact ⟨hit,hiout⟩
     · exact ⟨hjt,hjout⟩
 
-private theorem initial_pair {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+private theorem initial_pair {m n : ℕ} (hk : 3 ≤ m - n) (W : Family m)
     (deg : ∀ s ∈ W, s.card=n) (hn : (W112.oddCofaces n W).Nonempty) :
     ∃ r : Face m, r.card=n ∧ 2 ≤ (marked (W112.oddCofaces n W) r).card := by
   classical
@@ -307,7 +309,7 @@ private theorem pair_count {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card
   let O := W112.oddCofaces n W
   let A := marked O r
   let B := rᶜ \ A
-  let D := (↑A × ↑B)%type
+  let D := Prod (↥A) (↥B)
   let f (x : D) := (mixed_pair W deg x.1.property x.2.property).choose
   have spec (x : D) : f x ∈ O ∧ f x \ r = {x.1.val,x.2.val} :=
     (mixed_pair W deg x.1.property x.2.property).choose_spec
@@ -317,7 +319,7 @@ private theorem pair_count {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card
     intro x y h
     have he : ({x.1.val,x.2.val} : Finset (Fin m)) = {y.1.val,y.2.val} := by
       rw [←(spec x).2,←(spec y).2,h]
-    have h₁ : x.1.val ∈ ({y.1.val,y.2.val} : Finset (Fin m)) := he ▸ Finset.mem_insert_self _ _
+    have h₁ : x.1.val ∈ ({y.1.val,y.2.val} : Finset (Fin m)) := by rw [←he];exact Finset.mem_insert_self _ _
     have h₂ : x.2.val ∈ ({y.1.val,y.2.val} : Finset (Fin m)) := by rw [←he];simp
     simp only [Finset.mem_insert,Finset.mem_singleton] at h₁ h₂
     exact Prod.ext (Subtype.ext (h₁.resolve_right (cross x.1 y.2)))
@@ -337,16 +339,17 @@ private theorem pair_count {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card
     have cnt := two x
     rw [Finset.card_sdiff_of_subset hs,hc,hr] at cnt
     omega
-  dsimp only
+  change A.card * B.card ≤ (O \ star n r).card ∧ _
   refine ⟨by rw [←cardT];exact Finset.card_le_card sub,?_⟩
   intro same t ht
-  have eq := Finset.eq_of_subset_of_card_le sub (by omega)
+  change A.card * B.card = (O \ star n r).card at same
+  have eq := Finset.eq_of_subset_of_card_le sub (by rw [cardT,same])
   change t ∈ O \ star n r at ht
   rw [←eq] at ht
   obtain ⟨x,_,rfl⟩ := Finset.mem_image.mp ht
   exact two x
 
-private theorem common_omission {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+private theorem common_omission {m n : ℕ} (hk : 3 ≤ m - n) (W : Family m)
     (deg : ∀ s ∈ W, s.card=n) (r : Face m) (hr : r.card=n)
     (size : (W112.oddCofaces n W \ star n r).card=2*(m-n)-4)
     (mixed : ∀ t ∈ W112.oddCofaces n W \ star n r, (t \ r).card=2) :
@@ -404,7 +407,7 @@ private theorem common_omission {m n : ℕ} (hk : 3≤m-n) (W : Family m)
 
 private theorem replace_apex {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card=n)
     (r : Face m) (hr : r.card=n) (v : Fin m) (hv : v ∈ r)
-    (omit : ∀ t ∈ W112.oddCofaces n W \ star n r, r \ t={v})
+    (omission : ∀ t ∈ W112.oddCofaces n W \ star n r, r \ t={v})
     (i : Fin m) (hi : i ∈ marked (W112.oddCofaces n W) r) :
     ∃ r' : Face m, r'.card=n ∧ (rᶜ \ marked (W112.oddCofaces n W) r).card+1 ≤
       (marked (W112.oddCofaces n W) r').card := by
@@ -438,7 +441,7 @@ private theorem replace_apex {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.ca
       intro h
       obtain ⟨hc',sub'⟩ := (Finset.mem_filter.mp h).2
       rw [Finset.card_sdiff_of_subset sub',hc',hr] at two;omega⟩
-    have rem := omit t hto'
+    have rem  := omission t hto'
     have it : i ∈ t := (Finset.mem_sdiff.mp (show i ∈ t \ r by rw [ht];simp)).1
     have jt : j ∈ t := (Finset.mem_sdiff.mp (show j ∈ t \ r by rw [ht];simp)).1
     have incl : r.erase v ⊆ t := by
@@ -459,7 +462,7 @@ private theorem replace_apex {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.ca
 
 /-- For any nonempty binary support through the second weight, one actual ridge
 has at least k−1 of its k cofaces present. -/
-theorem exists_near_star {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+theorem exists_near_star {m n : ℕ} (hk : 3 ≤ m - n) (W : Family m)
     (deg : ∀ s ∈ W, s.card=n) (hn : (W112.oddCofaces n W).Nonempty)
     (small : (W112.oddCofaces n W).card≤2*(m-n)-2) :
     ∃ r : Face m, r.card=n ∧ m-n-1 ≤ (W112.oddCofaces n W ∩ star n r).card := by
@@ -496,9 +499,12 @@ theorem exists_near_star {m n : ℕ} (hk : 3≤m-n) (W : Family m)
     have total : 2*(m-n)-2 = 2*A.card+2*B.card-2 := by omega
     rw [total] at bound
     have upper : A.card*B.card+A.card+2 ≤ 2*A.card+2*B.card := by omega
-    nlinarith [ma,mb,Nat.sub_add_cancel (by omega : 2≤A.card),
-      Nat.sub_add_cancel (by omega : 1≤B.card),
-      congrArg₂ (·*·) ma mb]
+    have identity : A.card * B.card + A.card + 2 =
+        2 * A.card + 2 * B.card + (A.card - 2) * (B.card - 1) := by
+      conv_lhs => rw [ma,mb]
+      conv_rhs => lhs; rw [ma,mb]
+      ring
+    omega
   have eqnum : A.card*B.card=(O \ star n r).card := by rw [aeq] at le sum split ⊢;omega
   have size : (O \ star n r).card=2*(m-n)-4 := by rw [←eqnum,aeq];omega
   obtain ⟨v,hvr,common⟩ := common_omission hk W deg r hr size (eq eqnum)
