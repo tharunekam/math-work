@@ -20,7 +20,8 @@ private theorem hcInsert_outside_hook {μ : YoungDiagram} (st : HCGrid × HCGrid
         intro hr
         apply hz
         exact μ.up_left_mem hr.2 (col.trans_le cols) endpoint
-      simp [hcInsert,he,col,hcRecord,outside]
+      have same : (z.1,p.2) = z := Prod.ext rfl col.symm
+      simpa [hcInsert,he,col,hcRecord,outside] using congrArg st.2 same
     · simp [hcInsert,he,col]
 
 private theorem hcForward_outside_hook {μ : YoungDiagram} (t : HCGrid) (z : Cell) (hz : z ∉ μ) :
