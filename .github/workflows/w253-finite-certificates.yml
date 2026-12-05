@@ -1,0 +1,41 @@
+name: W253 exact boundary witness certificates
+on:
+  push:
+    branches: [verification/w253-boundary-certificates]
+    paths: [.github/workflows/w253-finite-certificates.yml]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 464c1217ff312b5542a255897af0216710218bf2
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253/opg-exact-colorings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Compile with stock Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          elan="$HOME/.elan/bin/elan"
+          "$elan" toolchain install leanprover/lean4:v4.33.1
+          mkdir evidence
+          "$elan" run leanprover/lean4:v4.33.1 lean --version | tee evidence/compiler.txt
+          for name in FiniteTriangle FinitePalettes; do
+            file=research/math-fleet/workers/w253/opg-exact-colorings/$name.lean
+            sha256sum "$file" >> evidence/source.sha256
+            "$elan" run leanprover/lean4:v4.33.1 lean -DwarningAsError=true "$file" 2>&1 | tee "evidence/$name.log"
+          done
+          test "$(grep -hF 'does not depend on any axioms' evidence/*.log | wc -l)" = 10
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w253-finite-boundary-closures
+          path: evidence/
