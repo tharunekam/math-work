@@ -1478,7 +1478,6 @@ theorem residue_card_eq (k A : Type*) [Field k] [Finite k] [CommRing A]
   letI : Finite (A ⧸ m.1) := Module.finite_of_finite k
   exact Module.natCard_eq_pow_finrank
 
-/-- Finite type gives a finite set of maps into every finite coefficient algebra. -/
 /-- Closed points of a fixed residue degree inject into points over an extension
 of that degree. No choice of embeddings changes the recovered closed kernel. -/
 theorem card_degree_le_points (k A K : Type*) [Field k] [CommRing A] [Field K]

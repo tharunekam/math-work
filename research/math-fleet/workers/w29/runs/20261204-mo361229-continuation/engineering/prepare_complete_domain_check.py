@@ -39,7 +39,7 @@ def filter_block(m):
  t=m[0]
  for duplicate in sorted(dupes):
   if duplicate=='finite_algHom' and ns=='ProfiniteDomain.ClosedPointDegree':
-   a=t.index('theorem finite_algHom');z=t.index('/-- Closed points of a fixed residue degree',a);t=t[:a]+t[z:]
+   a=t.index('/-- Finite type gives a finite set of maps');z=t.index('/-- Closed points of a fixed residue degree',a);t=t[:a]+t[z:]
   else:raise RuntimeError(('unexpected overlap',ns,duplicate,sorted(parts-dupes)))
  return t
 def unique(text):return rx.sub(filter_block,clean(text))

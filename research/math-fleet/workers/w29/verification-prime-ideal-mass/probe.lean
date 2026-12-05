@@ -107,14 +107,24 @@ open OMA.S_mo_361229
 
 variable {R : Type} [CommRing R]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev Stalk (m : MaximalSpectrum R) := Localization.AtPrime m.1
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev maximal (m : MaximalSpectrum R) := IsLocalRing.maximalIdeal (Stalk m)
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev Completed (m : MaximalSpectrum R) := AdicCompletion (maximal m) (Stalk m)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stageEquiv (m : MaximalSpectrum R) (n : ℕ) :
     (R ⧸ m.1 ^ n) ≃+* (Stalk m ⧸ maximal m ^ n) :=
   (IsLocalization.AtPrime.equivQuotMaximalIdealPow m.1 (Stalk m) n).toRingEquiv
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem stageEquiv_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b)
     (z : R ⧸ m.1 ^ b) :
     Ideal.Quotient.factorPow (maximal m) h (stageEquiv m b z) =
@@ -122,6 +132,8 @@ theorem stageEquiv_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b)
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective z
   rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_natural {A : Type*} [CommRing A] (I : Ideal A) {a b : ℕ} (h : a ≤ b)
     (x : AdicCompletion I A) :
     Ideal.Quotient.factorPow I h (AdicCompletion.evalₐ I b x) =
@@ -138,9 +150,13 @@ theorem eval_natural {A : Type*} [CommRing A] (I : Ideal A) {a b : ℕ} (h : a �
   rw [← hr]
   rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stageValue (m : MaximalSpectrum R) (n : ℕ) (x : Completed m) : R ⧸ m.1 ^ n :=
   (stageEquiv m n).symm (AdicCompletion.evalₐ (maximal m) n x)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem stageValue_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) (x : Completed m) :
     Ideal.Quotient.factorPow m.1 h (stageValue m b x) = stageValue m a x := by
   apply (stageEquiv m a).injective
@@ -149,17 +165,25 @@ theorem stageValue_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) (x 
 
 variable [IsNoetherianRing R] (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def powerIdeal (m : MaximalSpectrum R) (n : ℕ) : FinIdeal R :=
   letI := hres m
   ⟨m.1 ^ n, Ideal.finite_quotient_pow (IsNoetherian.noetherian _) n⟩
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def readFinite (I : FinIdeal R) : profCompl R →+* R ⧸ I.1 :=
   (Pi.evalRingHom (fun J : FinIdeal R => R ⧸ J.1) I).comp (profCompl R).subtype
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def localStage (m : MaximalSpectrum R) (n : ℕ) :
     profCompl R →+* (Stalk m ⧸ maximal m ^ n) :=
   (stageEquiv m n).toRingHom.comp (readFinite (powerIdeal hres m n))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localStage_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) :
     (Ideal.Quotient.factorPow (maximal m) h).comp (localStage hres m b) = localStage hres m a := by
   apply RingHom.ext
@@ -170,10 +194,14 @@ theorem localStage_natural (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b) :
     (congrArg (stageEquiv m a) (x.property (powerIdeal hres m b) (powerIdeal hres m a)
       (Ideal.pow_le_pow_right h)))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def toProduct : profCompl R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m => AdicCompletion.liftRingHom (maximal m)
     (localStage hres m) (fun h => localStage_natural hres m h)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem stageValue_toProduct (m : MaximalSpectrum R) (n : ℕ) (x : profCompl R) :
     stageValue m n (toProduct hres x m) = x.val (powerIdeal hres m n) := by
   change (stageEquiv m n).symm (AdicCompletion.evalₐ _ _ (AdicCompletion.liftRingHom (maximal m)
@@ -189,6 +217,8 @@ open OMA.S_mo_361229
 
 /-- Every finite-index ideal contains an intersection of powers of maximal
 ideals, indexed by the finite maximal spectrum of its quotient. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_quotient_power_cover {R : Type} [CommRing R] (I : FinIdeal R) :
     ∃ (n : ℕ) (m : MaximalSpectrum (R ⧸ I.1) → MaximalSpectrum R),
       (⨅ j, (m j).1 ^ n) ≤ I.1 := by
@@ -220,6 +250,8 @@ open OMA.S_mo_361229
 /-- Consistent prescriptions on any collection of finite quotient coordinates
 extend to an element of the full profinite completion. Finite approximation
 is provided by a single element of the original ring on each finite list. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem lift_of_finite_approximation {R T : Type} [CommRing R]
     (J : T → FinIdeal R) (v : (i : T) → R ⧸ (J i).1)
     (approx : ∀ s : Finset T, ∃ r : R, ∀ i ∈ s, Ideal.Quotient.mk (J i).1 r = v i) :
@@ -254,6 +286,8 @@ namespace ProfiniteDomain.Decomposition
 
 /-- Compatible residues at all powers of maximal ideals can be realized on
 any finite list by one element of the ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_power_approximation {R : Type} [CommRing R]
     (v : (m : MaximalSpectrum R) → (n : ℕ) → R ⧸ m.1 ^ n)
     (hv : ∀ (m : MaximalSpectrum R) {a b : ℕ} (h : a ≤ b),
@@ -284,6 +318,8 @@ open OMA.S_mo_361229
 variable {R : Type} [CommRing R] [IsNoetherianRing R]
 variable (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem toProduct_injective : Function.Injective (toProduct hres) := by
   classical
   intro x y h
@@ -315,6 +351,8 @@ theorem toProduct_injective : Function.Injective (toProduct hres) := by
   exact (x.property U I hbelow).symm.trans ((congrArg (Ideal.Quotient.factor hbelow) hU).trans
     (y.property U I hbelow))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem toProduct_surjective : Function.Surjective (toProduct hres) := by
   intro y
   let J (p : MaximalSpectrum R × ℕ) := powerIdeal hres p.1 p.2
@@ -335,6 +373,8 @@ theorem toProduct_surjective : Function.Surjective (toProduct hres) := by
 
 /-- Canonical decomposition of the exact finite-quotient profinite completion
 of a Noetherian commutative ring with finite closed residue fields. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def profiniteEquivCompletedStalks :
     profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m :=
   RingEquiv.ofBijective (toProduct hres) ⟨toProduct_injective hres, toProduct_surjective hres⟩
@@ -348,6 +388,8 @@ variable {R : Type} [CommRing R] [IsNoetherianRing R]
 
 /-- Localization at a maximal ideal followed by completion keeps the closed
 point's residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def closedResidueEquiv (m : MaximalSpectrum R) :
     (R ⧸ m.1) ≃+* IsLocalRing.ResidueField (Completed m) :=
   (IsLocalization.AtPrime.equivQuotMaximalIdeal m.1 (Stalk m)).trans
@@ -359,6 +401,8 @@ end ProfiniteDomain.Decomposition
 
 namespace ProfiniteDomain.Arithmetic
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
   apply le_antisymm ?_ bot_le
   intro x hx
@@ -368,6 +412,8 @@ theorem int_jacobson_bot : Ideal.jacobson (⊥ : Ideal ℤ) = ⊥ := by
   · nlinarith [sq_nonneg x]
   · nlinarith [sq_nonneg x]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
   apply isJacobsonRing_iff_prime_eq.mpr
   intro P hP
@@ -378,6 +424,8 @@ theorem int_isJacobsonRing : IsJacobsonRing ℤ := by
     exact Ideal.jacobson_eq_self_of_isMaximal
 
 /-- A field which is a finite integer module must be a finite field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite ℤ K] :
     Finite K := by
   have hchar : ringChar K ≠ 0 := by
@@ -394,6 +442,8 @@ theorem finite_field_of_finite_int_module (K : Type*) [Field K] [Module.Finite �
   exact Module.finite_of_finite (ZMod (ringChar K))
 
 /-- The arithmetic Nullstellensatz in the finite-field form needed by the completion argument. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_field_of_finiteType_int (K : Type*) [Field K] [Algebra.FiniteType ℤ K] :
     Finite K := by
   let : IsJacobsonRing ℤ := int_isJacobsonRing
@@ -401,6 +451,8 @@ theorem finite_field_of_finiteType_int (K : Type*) [Field K] [Algebra.FiniteType
   exact finite_field_of_finite_int_module K
 
 /-- Every closed residue field of a finite-type integer algebra is finite. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_closed_residue (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
     (m : MaximalSpectrum R) : Finite (R ⧸ m.1) := by
   let := Ideal.Quotient.field m.1
@@ -422,10 +474,14 @@ types of the two products can be infinite or empty.
 namespace ProfiniteDomain.LocalFactors
 
 /-- An atom among the nonzero idempotents, ordered by multiplication. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def Primitive {A : Type*} [CommRing A] (e : A) : Prop :=
   e ≠ 0 ∧ IsIdempotentElem e ∧
     ∀ f : A, IsIdempotentElem f → e * f = f → f = 0 ∨ f = e
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem local_idempotent_zero_or_one {A : Type*} [CommRing A] [IsLocalRing A]
     {e : A} (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self e with h | h
@@ -439,15 +495,21 @@ variable (R : ι → Type*) (S : κ → Type*)
 variable [∀ i, CommRing (R i)] [∀ j, CommRing (S j)]
 
 /-- The idempotent of a single coordinate. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coordinate (i : ι) : ∀ k, R k := by
   classical exact Pi.single i 1
 
 @[simp] theorem coordinate_same (i : ι) : coordinate R i i = 1 := by
   classical simp [coordinate]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_other {i k : ι} (h : k ≠ i) : coordinate R i k = 0 := by
   classical simp [coordinate, h]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_idempotent (i : ι) : IsIdempotentElem (coordinate R i) := by
   classical
   change Pi.single i (1 : R i) * Pi.single i 1 = Pi.single i 1
@@ -455,10 +517,14 @@ theorem coordinate_idempotent (i : ι) : IsIdempotentElem (coordinate R i) := by
 
 variable [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_nonzero (i : ι) : coordinate R i ≠ 0 := by
   intro h
   simpa using congrFun h i
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_primitive (i : ι) : Primitive (coordinate R i) := by
   classical
   refine ⟨coordinate_nonzero R i, coordinate_idempotent R i, ?_⟩
@@ -470,6 +536,8 @@ theorem coordinate_primitive (i : ι) : Primitive (coordinate R i) := by
   · exact Or.inl (by simpa [hz] using hsingle.symm)
   · exact Or.inr (by simpa [ho, coordinate] using hsingle.symm)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primitive_iff_coordinate (e : ∀ i, R i) :
     Primitive e ↔ ∃ i, e = coordinate R i := by
   classical
@@ -486,6 +554,8 @@ theorem primitive_iff_coordinate (e : ∀ i, R i) :
   · rintro ⟨i, rfl⟩
     exact coordinate_primitive R i
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coordinate_injective : Function.Injective (coordinate R) := by
   intro i j h
   by_contra hne
@@ -494,6 +564,8 @@ theorem coordinate_injective : Function.Injective (coordinate R) := by
   exact one_ne_zero h'
 
 /-- All primitive idempotents in the product, indexed without repetition. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coordinateEquiv : ι ≃ {e : ∀ i, R i // Primitive e} :=
   Equiv.ofBijective (fun i => ⟨coordinate R i, coordinate_primitive R i⟩)
     ⟨fun _ _ h => coordinate_injective R (congrArg Subtype.val h), by
@@ -505,6 +577,8 @@ section Transport
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem Primitive.map (f : A ≃+* B) {e : A} (h : Primitive e) : Primitive (f e) := by
   refine ⟨fun hz => h.1 (f.injective (by simpa using hz)), ?_, ?_⟩
   · change f e * f e = f e
@@ -521,6 +595,8 @@ theorem Primitive.map (f : A ≃+* B) {e : A} (h : Primitive e) : Primitive (f e
     · exact Or.inr (by simpa using congrArg f he)
 
 /-- An abstract ring isomorphism carries primitive idempotents bijectively. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def primitiveEquiv (f : A ≃+* B) : {e : A // Primitive e} ≃ {e : B // Primitive e} where
   toFun e := ⟨f e.val, e.property.map f⟩
   invFun e := ⟨f.symm e.val, e.property.map f.symm⟩
@@ -532,9 +608,13 @@ end Transport
 variable (φ : (∀ i, R i) ≃+* (∀ j, S j))
 
 /-- The induced bijection of the indices of the two products. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def indexEquiv : ι ≃ κ :=
   (coordinateEquiv R).trans ((primitiveEquiv φ).trans (coordinateEquiv S).symm)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem map_coordinate (i : ι) :
     φ (coordinate R i) = coordinate S (indexEquiv R S φ i) :=
   congrArg Subtype.val ((coordinateEquiv S).apply_symm_apply
@@ -544,6 +624,8 @@ section Factor
 
 omit [∀ i, IsLocalRing (R i)] [∀ j, IsLocalRing (S j)] in
 open Classical in
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem eval_single {i : ι} {j : κ}
     (h : φ (coordinate R i) = coordinate S j) (x : ∀ i, R i) :
     φ (Pi.single i (x i)) j = φ x j := by
@@ -552,6 +634,8 @@ theorem eval_single {i : ι} {j : κ}
   simp [heq, map_mul, h]
 
 /-- The isomorphism on factors cut out by a corresponding pair of idempotents. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def factorEquivOfCoordinate {i : ι} {j : κ}
     (h : φ (coordinate R i) = coordinate S j) : R i ≃+* S j := by
   classical
@@ -574,11 +658,15 @@ noncomputable def factorEquivOfCoordinate {i : ι} {j : κ}
 
 /-- An abstract isomorphism between products of commutative local rings
 restricts to a ring isomorphism on each corresponding pair of factors. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def factorEquiv (i : ι) : R i ≃+* S (indexEquiv R S φ i) :=
   factorEquivOfCoordinate R S φ (map_coordinate R S φ i)
 
 /-- Evaluation at the matched coordinate intertwines the original isomorphism
 with the recovered factor isomorphism. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem factorEquiv_eval (i : ι) (x : ∀ i, R i) :
     factorEquiv R S φ i (x i) = φ x (indexEquiv R S φ i) := by
   classical
@@ -586,6 +674,8 @@ theorem factorEquiv_eval (i : ι) (x : ∀ i, R i) :
 
 include φ in
 /-- Reconstruct the indices and ring isomorphisms at once. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_factor_equivs :
     ∃ σ : ι ≃ κ, ∀ i, Nonempty (R i ≃+* S (σ i)) :=
   ⟨indexEquiv R S φ, fun i => ⟨factorEquiv R S φ i⟩⟩
@@ -598,6 +688,8 @@ namespace ProfiniteDomain.Decomposition
 
 /-- Homomorphisms into a finite target are determined by their values on a
 finite set of algebra generators. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_homs_to_finite (R K : Type*) [CommRing R] [CommRing K]
     [Algebra.FiniteType ℤ R] [Finite K] : Finite (R →+* K) := by
   classical
@@ -612,6 +704,8 @@ theorem finite_homs_to_finite (R K : Type*) [CommRing R] [CommRing K]
 
 /-- Every residue-field norm occurs at only finitely many closed points of
 a finite-type integer algebra with finite residue fields. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_closedPointsOfNorm (R : Type*) [CommRing R] [Algebra.FiniteType ℤ R]
     (hres : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1)) (q : ℕ) :
     Finite {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} := by
@@ -651,6 +745,8 @@ include hR hS hNR hNS
 
 /-- An abstract isomorphism of profinite completions matches closed points, identifying
 the complete local ring and the original residue field at each pair of points. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPointMatching_of_finiteResidues (e : profCompl R ≃+* profCompl S) :
     ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
       Nonempty (Completed m ≃+* Completed (σ m)) ∧
@@ -665,6 +761,8 @@ theorem exists_closedPointMatching_of_finiteResidues (e : profCompl R ≃+* prof
 
 /-- Abstractly isomorphic completions give the same closed-point counts at
 every residue-field cardinality (the coefficients determining the Euler factors). -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointsOfNorm_equiv_of_finiteResidues (e : profCompl R ≃+* profCompl S) (q : ℕ) :
     Nonempty ({m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} ≃
       {n : MaximalSpectrum S // Nat.card (S ⧸ n.1) = q}) := by
@@ -683,6 +781,8 @@ open OMA.S_mo_361229
 
 /-- The registered profinite completion of a finite-type integer algebra is the product
 of its completed local rings at its closed points. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def finiteTypeProfiniteEquiv (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
     profCompl R ≃+* ∀ m : MaximalSpectrum R, Completed m := by
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
@@ -699,6 +799,8 @@ variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Alge
 
 /-- An abstract isomorphism of profinite completions matches closed points, identifying
 the complete local ring and the original residue field at each pair of points. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPointMatching (e : profCompl R ≃+* profCompl S) :
     ∃ σ : MaximalSpectrum R ≃ MaximalSpectrum S, ∀ m,
       Nonempty (Completed m ≃+* Completed (σ m)) ∧
@@ -710,6 +812,8 @@ theorem exists_closedPointMatching (e : profCompl R ≃+* profCompl S) :
 
 /-- Abstractly isomorphic completions give the same closed-point counts at
 every residue-field cardinality (the coefficients determining the Euler factors). -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointsOfNorm_equiv (e : profCompl R ≃+* profCompl S) (q : ℕ) :
     Nonempty ({m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q} ≃
       {n : MaximalSpectrum S // Nat.card (S ⧸ n.1) = q}) := by
@@ -719,6 +823,8 @@ theorem closedPointsOfNorm_equiv (e : profCompl R ≃+* profCompl S) (q : ℕ) :
     (Arithmetic.finite_closed_residue S) e q
 
 /-- The finite coefficient of every Euler factor agrees for the two rings. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointCount_eq (e : profCompl R ≃+* profCompl S) (q : ℕ) :
     (Finite {m : MaximalSpectrum R // Nat.card (R ⧸ m.1) = q}) ∧
     (Finite {m : MaximalSpectrum S // Nat.card (S ⧸ m.1) = q}) ∧
@@ -739,6 +845,8 @@ namespace ProfiniteDomain.Components
 
 /-- Incomparability and going down identify the height of each prime with the
 height of its contraction. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem height_under_integral_goingDown {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     [Algebra.IsIntegral A B] [Algebra.HasGoingDown A B] (P : Ideal B) [P.IsPrime] :
     P.height = (P.under A).height := by
@@ -755,12 +863,16 @@ theorem height_under_integral_goingDown {A B : Type*} [CommRing A] [CommRing B] 
   exact a.height_eq_orderHeight.trans ((Order.height_eq_of_strictMono f hf hlift a).trans
     (f a).height_eq_orderHeight.symm)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem maxHeight_of_equiv {A B : Type*} [CommRing A] [CommRing B]
     (e : A ≃+* B) (n : ℕ) (h : ∀ P : Ideal B, P.IsMaximal → P.height = n)
     (P : Ideal A) (hP : P.IsMaximal) : P.height = n := by
   let : P.IsMaximal := hP
   exact (e.height_map P).symm.trans (h _ (Ideal.map_isMaximal_of_equiv e))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem maxHeight_polynomial {A : Type*} [CommRing A] [IsNoetherianRing A] [IsJacobsonRing A]
     (n : ℕ) (h : ∀ P : Ideal A, P.IsMaximal → P.height = n)
     (P : Ideal (Polynomial A)) (hP : P.IsMaximal) : P.height = n+1 := by
@@ -770,6 +882,8 @@ private theorem maxHeight_polynomial {A : Type*} [CommRing A] [IsNoetherianRing 
   rw [Polynomial.height_eq_height_add_one p P, h p hp]
 
 /-- Every maximal ideal in affine n-space over a field has height n. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem height_maximal_mvPolynomial (K : Type*) [Field K] (n : ℕ)
     (P : Ideal (MvPolynomial (Fin n) K)) (hP : P.IsMaximal) : P.height = n := by
   induction n with
@@ -784,6 +898,8 @@ theorem height_maximal_mvPolynomial (K : Type*) [Field K] (n : ℕ)
 
 /-- All closed points of an affine integral variety over a field have the
 same height, obtained from an integral Noether normalization. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] [IsDomain A] :
     ∃ n : ℕ, ∀ P : Ideal A, P.IsMaximal → P.height = n := by
@@ -799,6 +915,8 @@ theorem exists_uniform_maxHeight_of_finiteType_field (K A : Type*) [Field K] [Co
 
 /-- Closed local rings of a finite-type domain over a field have its global
 Krull dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_global_of_finiteType_field (K A : Type*) [Field K] [CommRing A]
     [Algebra K A] [Algebra.FiniteType K A] [IsDomain A]
     (m : Ideal A) [m.IsMaximal] : ringKrullDim (Localization.AtPrime m) = ringKrullDim A := by
@@ -818,6 +936,8 @@ namespace ProfiniteDomain.Components
 
 /-- A common height of closed points rises by one per variable over a
 noetherian Jacobson base. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetherianRing C]
     [IsJacobsonRing C] (b : ℕ) (hc : ∀ P : Ideal C, P.IsMaximal → P.height = b)
     (n : ℕ) (P : Ideal (MvPolynomial (Fin n) C)) (hP : P.IsMaximal) : P.height = b+n := by
@@ -842,6 +962,8 @@ theorem height_maximal_mvPolynomial_of_base (C : Type*) [CommRing C] [IsNoetheri
 
 /-- The maximal ideals of the integer principal open D(z) all have height one.
 The element z² + 1 remains a nonunit in the localization. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localization.Away z))
     [P.IsMaximal] : P.height = 1 := by
   let C := Localization.Away z
@@ -872,6 +994,8 @@ theorem height_maximal_integer_away (z : ℤ) (hz : z ≠ 0) (P : Ideal (Localiz
 
 /-- Noether-normalized integer algebras on D(z) have uniform closed local
 dimension. The finite integral injective normalization is a stated input. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_global_of_integer_open_normalization (z : ℤ) (hz : z ≠ 0)
     (n : ℕ) (A : Type*) [CommRing A] [IsDomain A]
     [Algebra (MvPolynomial (Fin n) (Localization.Away z)) A]
@@ -911,6 +1035,8 @@ namespace ProfiniteDomain.Components
 
 /-- A finite collection of elements integral after base and target localization
 has a single denominator which makes every element integral in the original algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_common_integral_multiple {C A C' A' : Type*} [CommRing C] [CommRing A]
     [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
     [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
@@ -940,6 +1066,8 @@ theorem exists_common_integral_multiple {C A C' A' : Type*} [CommRing C] [CommRi
 
 /-- Applied to the finite-type generators, one denominator suffices for all
 the monic polynomial relations in a generic Noether normalization. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integral_multiple_generators {C A C' A' : Type*} [CommRing C] [CommRing A]
     [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
     [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
@@ -954,6 +1082,8 @@ theorem exists_integral_multiple_generators {C A C' A' : Type*} [CommRing C] [Co
 
 /-- After the common denominator is inverted, each original generator becomes
 integral over the corresponding localized base. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integral_image_of_unit_multiple {C A L B : Type*}
     [CommRing C] [CommRing A] [CommRing L] [CommRing B]
     [Algebra C A] [Algebra C L] [Algebra C B] [Algebra A B] [Algebra L B]
@@ -977,6 +1107,8 @@ namespace ProfiniteDomain.Components
 
 /-- The localized target is integral once a common denominator for integral
 multiples of a finite algebra generating set is inverted. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integral_on_one_open_of_generator_multiples {C A L B : Type*}
     [CommRing C] [CommRing A] [CommRing L] [CommRing B]
     [Algebra C A] [Algebra C L] [Algebra C B] [Algebra A B] [Algebra L B]
@@ -1005,6 +1137,8 @@ theorem integral_on_one_open_of_generator_multiples {C A L B : Type*}
 
 /-- An integral localization of a finite-type map spreads to one principal
 open. The statement records the denominator before choosing its two localizations. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_one_integral_open {C A C' A' : Type*} [CommRing C] [CommRing A]
     [CommRing C'] [CommRing A'] [Algebra C A] [Algebra C C'] [Algebra A A']
     [Algebra C A'] [Algebra C' A'] [IsScalarTower C A A'] [IsScalarTower C C' A']
@@ -1027,6 +1161,8 @@ end ProfiniteDomain.Components
 namespace ProfiniteDomain.Components
 
 /-- Rescaling all affine coordinates by a unit is an automorphism. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : Kˣ) :
     MvPolynomial ι K ≃ₐ[K] MvPolynomial ι K :=
   AlgEquiv.ofAlgHom
@@ -1049,6 +1185,8 @@ noncomputable def dilateCoordinates (K : Type*) [CommRing K] (ι : Type*) (u : K
 
 /-- Normalization of the rational generic fiber can be chosen so that all of
 its independent coordinates are images of elements of the original algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_lifted_generic_normalization (A B : Type*) [CommRing A] [CommRing B]
     [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
     [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) B] :
@@ -1082,10 +1220,10 @@ end ProfiniteDomain.Components
 
 namespace ProfiniteDomain.Components
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 /-- Rational normalization with lifted coordinates descends to one integer open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_normalization_of_generic (A B : Type)
     [CommRing A] [CommRing B] [Algebra.FiniteType ℤ A]
     [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
@@ -1165,6 +1303,8 @@ theorem exists_integer_open_normalization_of_generic (A B : Type)
   · exact fun t => Algebra.IsIntegral.isIntegral t
 
 /-- The descended polynomial normalization makes closed local dimension uniform. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_uniform_integer_open_dimension_of_generic (A B : Type)
     [CommRing A] [CommRing B] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
     [Algebra A B] [Algebra ℚ B] [Algebra.FiniteType ℚ B] [Nontrivial B]
@@ -1186,9 +1326,10 @@ theorem exists_uniform_integer_open_dimension_of_generic (A B : Type)
 
 open scoped TensorProduct
 
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- A characteristic-zero affine integral integer algebra has an injective
 integral polynomial normalization after inverting a nonzero integer. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_normalization (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
@@ -1196,6 +1337,7 @@ theorem exists_integer_open_normalization (A : Type) [CommRing A] [IsDomain A]
         Function.Injective f ∧ RingHom.IsIntegral
           (R := MvPolynomial (Fin n) (Localization.Away z))
           (A := Localization.Away (z : A)) f := by
+  letI : Algebra A (ℚ ⊗[ℤ] A) := Algebra.TensorProduct.rightAlgebra
   let B := ℚ ⊗[ℤ] A
   have hM : Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ) ≤ nonZeroDivisors A := by
     rintro r ⟨z, hz, rfl⟩
@@ -1205,6 +1347,8 @@ theorem exists_integer_open_normalization (A : Type) [CommRing A] [IsDomain A]
   exact exists_integer_open_normalization_of_generic A B
 
 /-- Every closed point has the global dimension on some principal integer open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_uniform_integer_open_dimension (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∀ m : MaximalSpectrum (Localization.Away (z : A)),
@@ -1232,6 +1376,8 @@ namespace ProfiniteDomain.Components
 variable {A : Type*} [CommRing A]
 
 /-- A product of witnesses lies in every ideal on the list while avoiding the prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
     (T : Finset (Ideal A)) (hT : ∀ Q ∈ T, ¬ Q ≤ P) :
     ∃ a : A, a ∉ P ∧ ∀ Q ∈ T, a ∈ Q := by
@@ -1254,6 +1400,8 @@ private theorem exists_separator (P : Ideal A) (hp : P.IsPrime)
 
 /-- Every basic open meeting a given irreducible component contains a closed point
 of that component which belongs to no other irreducible component. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRing A]
     (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
     ∃ m : MaximalSpectrum A, P.1 ≤ m.1 ∧ f ∉ m.1 ∧
@@ -1285,6 +1433,8 @@ theorem exists_closedPoint_on_only_component [IsNoetherianRing A] [IsJacobsonRin
 /-- At a closed point private to a component, the entire interval of primes
 below the maximal ideal belongs to that component. This identifies the prime
 chains available for computing the local dimension on the component. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem le_every_prime_below_private_closedPoint
     (P : minimalPrimes A) (m : MaximalSpectrum A)
     (hprivate : ∀ Q : minimalPrimes A, Q.1 ≤ m.1 → Q = P)
@@ -1305,6 +1455,8 @@ variable {A : Type*} [CommRing A]
 
 /-- The point of a closed affine subscheme determined by an ambient prime
 containing the defining ideal. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
     PrimeSpectrum (A ⧸ I) :=
   ⟨q.asIdeal.map (Ideal.Quotient.mk I), Ideal.isPrime_map_quotientMk_of_isPrime hIq⟩
@@ -1312,6 +1464,8 @@ def quotientPoint (I : Ideal A) (q : PrimeSpectrum A) (hIq : I ≤ q.asIdeal) :
 set_option maxHeartbeats 1200000 in
 /-- If every prime below a point contains I, quotienting by I preserves its
 entire interval of generalizations, including its specialization order. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
     (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
     Set.Iic m ≃o Set.Iic (quotientPoint I m (h m le_rfl)) where
@@ -1340,6 +1494,8 @@ def quotientPrimeInterval (I : Ideal A) (m : PrimeSpectrum A)
 
 /-- The ambient local ring and the local ring of the closed subscheme have
 equal Krull dimension under the interval hypothesis. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
     (h : ∀ q : PrimeSpectrum A, q ≤ m → I ≤ q.asIdeal) :
     ringKrullDim (Localization.AtPrime m.asIdeal) =
@@ -1353,6 +1509,8 @@ theorem localDimension_eq_quotient (I : Ideal A) (m : PrimeSpectrum A)
 
 /-- Each irreducible component has closed points in every basic open meeting
 it at which its own local dimension equals the ambient local dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_closedPoint_with_component_dimension [IsNoetherianRing A] [IsJacobsonRing A]
     (P : minimalPrimes A) (f : A) (hf : f ∉ P.1) :
     ∃ (m : MaximalSpectrum A) (hPm : P.1 ≤ m.asIdeal), f ∉ m.asIdeal ∧
@@ -1373,11 +1531,15 @@ namespace ProfiniteDomain.Components
 open IsLocalRing
 
 /-- A system of at most `n` parameters, expressed solely in the local ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def ParameterCover (A : Type*) [CommRing A] [IsLocalRing A] (n : ℕ) : Prop :=
   ∃ s : Finset A, s.card ≤ n ∧ Ideal.span (s : Set A) ≤ maximalIdeal A ∧
     ∃ k : ℕ, maximalIdeal A ^ k ≤ Ideal.span (s : Set A)
 
 /-- The least number of generators in these covers computes local dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem parameterCover_iff_height_le (A : Type*) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (n : ℕ) : ParameterCover A n ↔ (maximalIdeal A).height ≤ n := by
   constructor
@@ -1401,6 +1563,8 @@ theorem parameterCover_iff_height_le (A : Type*) [CommRing A] [IsLocalRing A]
     exact_mod_cast hcard.trans_le h
 
 /-- Extending the maximal ideal carries every parameter cover forward. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem ParameterCover.map {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
     (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B) {n : ℕ}
     (h : ParameterCover A n) : ParameterCover B n := by
@@ -1413,6 +1577,8 @@ theorem ParameterCover.map {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing 
 
 /-- Evaluation on each infinitesimal quotient and Nakayama lift parameter covers
 back to the original noetherian local ring. The auxiliary local ring may be arbitrary. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem ParameterCover.descend {A B : Type*} [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A]
     (f : A →+* B) (hm : (maximalIdeal A).map f = maximalIdeal B)
@@ -1459,6 +1625,8 @@ open IsLocalRing
 
 /-- Parameter covers in a noetherian local ring and in its completion have the
 same possible sizes. Only the finite quotients and Nakayama are used. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing A]
     [IsNoetherianRing A] (n : ℕ) :
     ParameterCover (AdicCompletion (maximalIdeal A) A) n ↔ ParameterCover A n := by
@@ -1473,6 +1641,8 @@ theorem parameterCover_adicCompletion_iff (A : Type*) [CommRing A] [IsLocalRing 
     exact (AdicCompletion.evalₐ (maximalIdeal A) k).commutes x
   · exact ParameterCover.map f hm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRing D] [IsLocalRing C] [IsLocalRing D]
     [IsNoetherianRing C] [IsNoetherianRing D]
     (g : AdicCompletion (maximalIdeal C) C ≃+* AdicCompletion (maximalIdeal D) D) :
@@ -1489,6 +1659,8 @@ private theorem height_le_of_completionEquiv (C D : Type*) [CommRing C] [CommRin
 
 /-- An isomorphism of completions of noetherian local rings preserves the
 Krull dimensions of the original rings. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localDimension_eq_of_completionEquiv (A B : Type*) [CommRing A] [CommRing B]
     [IsLocalRing A] [IsLocalRing B] [IsNoetherianRing A] [IsNoetherianRing B]
     (e : AdicCompletion (maximalIdeal A) A ≃+* AdicCompletion (maximalIdeal B) B) :
@@ -1511,6 +1683,8 @@ variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Alge
 omit [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] in
 /-- An integer vanishes at a closed point precisely when its image is zero in
 the residue field. Abstract residue-ring isomorphisms therefore preserve this condition. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum S)
     (g : (R ⧸ r.1) ≃+* (S ⧸ s.1)) (z : ℤ) : (z : R) ∈ r.1 ↔ (z : S) ∈ s.1 := by
   have criterion (A : Type) [CommRing A] (I : Ideal A) :
@@ -1525,6 +1699,8 @@ theorem int_mem_iff_of_residueEquiv (r : MaximalSpectrum R) (s : MaximalSpectrum
 
 /-- Restricting to the principal open where an integer is invertible preserves
 both the matched completed stalks and the residue-field isomorphisms. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_matching_away (e : profCompl R ≃+* profCompl S) (z : ℤ) :
     ∃ σ : {r : MaximalSpectrum R // (z : R) ∉ r.1} ≃ {s : MaximalSpectrum S // (z : S) ∉ s.1},
       ∀ r, Nonempty (Completed r.1 ≃+* Completed (σ r).1) ∧
@@ -1537,6 +1713,8 @@ theorem exists_matching_away (e : profCompl R ≃+* profCompl S) (z : ℤ) :
 
 /-- The actual coefficient at each norm in the Euler product restricted to the
 principal open D(z) agrees. This does not equate a restricted and an unrestricted sum. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem awayClosedPointCount_eq (e : profCompl R ≃+* profCompl S) (z : ℤ) (q : ℕ) :
     Nat.card {r : MaximalSpectrum R // (z : R) ∉ r.1 ∧ Nat.card (R ⧸ r.1) = q} =
       Nat.card {s : MaximalSpectrum S // (z : S) ∉ s.1 ∧ Nat.card (S ⧸ s.1) = q} := by
@@ -1557,6 +1735,8 @@ open OMA.S_mo_361229
 
 variable (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (x : A)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away x)) :
     (M.1.under A).IsMaximal := by
   let C := Localization.Away x
@@ -1571,6 +1751,8 @@ private theorem localized_maximal_under (M : MaximalSpectrum (Localization.Away 
 
 /-- Closed points of the localized finite-type integer algebra are exactly the
 closed points of the starting algebra belonging to D(x). -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def closedPointsLocalizedEquiv :
     MaximalSpectrum (Localization.Away x) ≃ {r : MaximalSpectrum A // x ∉ r.1} where
   toFun M := ⟨⟨M.1.under A, localized_maximal_under A x M⟩,
@@ -1593,6 +1775,8 @@ noncomputable def closedPointsLocalizedEquiv :
       r.1.isMaximal.isPrime ((Ideal.disjoint_powers_iff_notMem_of_isPrime x).mpr r.2)
 
 /-- The identification of closed points above preserves the full residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def localizedResidueEquiv (M : MaximalSpectrum (Localization.Away x)) :
     (A ⧸ ((closedPointsLocalizedEquiv A x M).1.asIdeal)) ≃+* ((Localization.Away x) ⧸ M.asIdeal) :=
   RingEquiv.ofBijective (Ideal.quotientMap M.1 (algebraMap A (Localization.Away x)) le_rfl)
@@ -1600,6 +1784,8 @@ noncomputable def localizedResidueEquiv (M : MaximalSpectrum (Localization.Away 
       (Submonoid.powers x) (Localization.Away x) (localized_maximal_under A x M)⟩
 
 /-- Localizing at x also leaves the dimension of each retained closed stalk unchanged. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localizedClosedDimension (M : MaximalSpectrum (Localization.Away x)) :
     ringKrullDim (Stalk M) = ringKrullDim (Stalk (closedPointsLocalizedEquiv A x M).1) := by
   rw [IsLocalization.AtPrime.ringKrullDim_eq_height M.1,
@@ -1611,6 +1797,8 @@ variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Alge
 
 /-- Equal norm multiplicities for the two actual rings obtained by inverting z.
 This supplies the arithmetic input for point masses computed on the opens. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localizedClosedPointCount_eq (e : profCompl R ≃+* profCompl S) (z : ℤ) (q : ℕ) :
     Nat.card {r : MaximalSpectrum (Localization.Away (z : R)) //
       Nat.card ((Localization.Away (z : R)) ⧸ r.1) = q} =
@@ -1640,9 +1828,13 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 variable (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
 
 /-- The map from a finite-type integer algebra to its closed-point completions is faithful. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def stalkMap : R →+* ∀ m : MaximalSpectrum R, Completed m :=
   RingHom.pi fun m ↦ (algebraMap (Stalk m) (Completed m)).comp (algebraMap R (Stalk m))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem stalkMap_injective : Function.Injective (stalkMap R) := by
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
   intro x y h
@@ -1652,15 +1844,21 @@ theorem stalkMap_injective : Function.Injective (stalkMap R) := by
   exact congrFun h m
 
 /-- An embedding into the precise completion appearing in the registered statement. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def faithfulCompletionMap : R →+* profCompl R :=
   (finiteTypeProfiniteEquiv R).symm.toRingHom.comp (stalkMap R)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem faithfulCompletionMap_injective : Function.Injective (faithfulCompletionMap R) :=
   (finiteTypeProfiniteEquiv R).symm.injective.comp (stalkMap_injective R)
 
 variable {R} {S : Type} [CommRing S] [Algebra.FiniteType ℤ S]
 
 /-- A finite-type completion remembers each equation between integer constants. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
     (i : R) = j ↔ (i : S) = j := by
   constructor
@@ -1673,6 +1871,8 @@ theorem intCast_eq_iff (e : profCompl R ≃+* profCompl S) (i j : ℤ) :
 
 /-- A nonzero integer in a source domain acts regularly on each of its completed stalks,
 by localization and flatness of Noetherian completion. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem completed_int_mul_injective [IsDomain R] (m : MaximalSpectrum R) (z : ℤ) (hz : (z : R) ≠ 0) :
     Function.Injective (fun x : Completed m ↦ (z : Completed m) * x) := by
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
@@ -1691,6 +1891,8 @@ theorem completed_int_mul_injective [IsDomain R] (m : MaximalSpectrum R) (z : �
 
 /-- In every characteristic, an integer that is nonzero in the first domain is a
 non-zero-divisor in the second ring. No reducedness hypothesis on the latter is used. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem int_mul_injective_of_equiv [IsDomain R] (e : profCompl R ≃+* profCompl S)
     (z : ℤ) (hz : (z : R) ≠ 0) : Function.Injective (fun x : S ↦ (z : S) * x) := by
   let f := (finiteTypeProfiniteEquiv R).toRingHom.comp
@@ -1707,6 +1909,8 @@ theorem int_mul_injective_of_equiv [IsDomain R] (e : profCompl R ≃+* profCompl
   simpa only [map_mul, map_intCast] using congrArg q h
 
 /-- In mixed characteristic, every nonzero rational integer acts injectively in the target. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_int_mul_injective [IsDomain R] [CharZero R]
     (e : profCompl R ≃+* profCompl S) (z : ℤ) (hz : z ≠ 0) :
     Function.Injective (fun x : S ↦ (z : S) * x) :=
@@ -1725,6 +1929,8 @@ variable {R S : Type} [CommRing R] [CommRing S] [Algebra.FiniteType ℤ R] [Alge
 
 set_option maxHeartbeats 1200000 in
 /-- Local dimensions match at all closed points of the two actual principal opens. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_localized_matching_dimensions (e : profCompl R ≃+* profCompl S) (z : ℤ) :
     ∃ σ : MaximalSpectrum (Localization.Away (z : R)) ≃ MaximalSpectrum (Localization.Away (z : S)),
       ∀ r, ringKrullDim (Stalk r) = ringKrullDim (Stalk (σ r)) := by
@@ -1743,6 +1949,8 @@ theorem exists_localized_matching_dimensions (e : profCompl R ≃+* profCompl S)
     _ = ringKrullDim (Stalk (b (τ r)).1) := congrArg (fun s : {v : MaximalSpectrum S // (z : S) ∉ v.1} => ringKrullDim (Stalk s.1)) hpoint.symm
     _ = ringKrullDim (Stalk (τ r)) := (localizedClosedDimension _ _ _).symm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem pointDimension_le_global {T : Type*} [CommRing T] (q : PrimeSpectrum T) :
     ringKrullDim (Localization.AtPrime q.asIdeal) ≤ ringKrullDim T :=
   (IsLocalization.AtPrime.ringKrullDim_eq_height q.asIdeal (Localization.AtPrime q.asIdeal)).le.trans
@@ -1750,6 +1958,8 @@ private theorem pointDimension_le_global {T : Type*} [CommRing T] (q : PrimeSpec
 
 /-- On a normalized source open it suffices to know the source's uniform
 closed dimensions. No dimension assertion about points over the excluded primes is used. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem localized_componentDimension_eq (e : profCompl R ≃+* profCompl S) (z : ℤ)
     (hd : ∀ r : MaximalSpectrum (Localization.Away (z : R)),
       ringKrullDim (Stalk r) = ringKrullDim (Localization.Away (z : R)))
@@ -1782,6 +1992,8 @@ theorem localized_componentDimension_eq (e : profCompl R ≃+* profCompl S) (z :
 
 /-- The target injects into its principal localization whenever the chosen
 integer is nonzero in the source domain. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem target_injective_to_integer_open [IsDomain R] (e : profCompl R ≃+* profCompl S)
     (z : ℤ) (hz : (z : R) ≠ 0) : Function.Injective (algebraMap S (Localization.Away (z : S))) := by
   intro x y h
@@ -1793,6 +2005,8 @@ theorem target_injective_to_integer_open [IsDomain R] (e : profCompl R ≃+* pro
   simpa only [Int.cast_pow, ← hk] using ht
 
 /-- Domainhood of the normalized target open descends to the original ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_of_target_integer_open [IsDomain R] (e : profCompl R ≃+* profCompl S)
     (z : ℤ) (hz : (z : R) ≠ 0) (hd : IsDomain (Localization.Away (z : S))) : IsDomain S := by
   let : IsDomain (Localization.Away (z : S)) := hd
@@ -1812,6 +2026,8 @@ open Module
 
 /-- Distinct algebra maps to a field remain linearly independent on a finite family
 that spans the source as a module. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem independent_restrictions {B A K : Type*} [CommRing B] [CommRing A] [Field K]
     [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
     (ht : Submodule.span B (Set.range t) = ⊤) :
@@ -1836,6 +2052,8 @@ theorem independent_restrictions {B A K : Type*} [CommRing B] [CommRing A] [Fiel
 
 /-- A finite algebra map with m module generators has at most m points over
 each field-valued base point. This bound is uniform under all field extensions. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem pointFiber_card_le {B A K : Type*} [CommRing B] [CommRing A] [Field K]
     [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
     (ht : Submodule.span B (Set.range t) = ⊤) : Nat.card (A →ₐ[B] K) ≤ m := by
@@ -1852,6 +2070,8 @@ namespace ProfiniteDomain.PointBounds
 
 /-- An injective integral algebra map preserves absolute Krull dimension by
 incomparability, going up, and lying over. No domain hypothesis is needed. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem ringKrullDim_eq_of_injective_integral (B A : Type*) [CommRing B] [CommRing A]
     [Algebra B A] [Algebra.IsIntegral B A] (inj : Function.Injective (algebraMap B A)) :
     ringKrullDim A = ringKrullDim B := by
@@ -1887,13 +2107,13 @@ end ProfiniteDomain.PointBounds
 
 
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.Components
 
 /-- The integral polynomial normalization on one integer open is a finite
 module extension, since the target remains of finite type over the integers. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_finite_normalization (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ n : ℕ,
@@ -1922,6 +2142,8 @@ open OMA.S_mo_361229
 /-- On a principal integer open, every component of the target has the
 common dimension of the normalized source. The two rings are matched by their
 actual profinite completions. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_component_dimensions {R S : Type} [CommRing R] [CommRing S]
     [IsDomain R] [CharZero R] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) :
@@ -1936,13 +2158,13 @@ end ProfiniteDomain.Decomposition
 
 
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.PointBounds
 
 /-- Finite polynomial maps give uniform point bounds over every finite target
 field; the coefficient ring need only be a commutative ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_polynomial_map_bound_base {k A : Type*} [CommRing k] [CommRing A]
     [Algebra k A] (d : ℕ) (g : MvPolynomial (Fin d) k →ₐ[k] A) (hg : g.Finite) :
     ∃ m : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -1982,6 +2204,8 @@ theorem finite_polynomial_map_bound_base {k A : Type*} [CommRing k] [CommRing A]
     _ = m * Nat.card K ^ d := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
 
 /-- Ring maps out of a principal localization of the integers are unique. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_ringHom_unique (z : ℤ) (K : Type*) [CommRing K]
     (f g : Localization.Away z →+* K) : f = g := by
   apply IsLocalization.ringHom_ext (Submonoid.powers z)
@@ -1989,6 +2213,8 @@ theorem integerOpen_ringHom_unique (z : ℤ) (K : Type*) [CommRing K]
 
 /-- A finite polynomial cover on an integer open bounds the points of the
 original ring in every finite field in which the chosen integer is nonzero. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_open_polynomial_map_bound {A : Type} [CommRing A] (z : ℤ) (d : ℕ)
     (f : MvPolynomial (Fin d) (Localization.Away z) →+* Localization.Away (z : A))
     (hf : RingHom.Finite
@@ -2033,6 +2259,8 @@ theorem integer_open_polynomial_map_bound {A : Type} [CommRing A] (z : ℤ) (d :
 
 /-- For an affine characteristic-zero domain, a single constant and exponent
 bound all finite-field point counts away from finitely many rational primes. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_type_integer_point_bound (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ d m : ℕ,
@@ -2044,6 +2272,8 @@ theorem finite_type_integer_point_bound (A : Type) [CommRing A] [IsDomain A]
 
 
 /-- The principal open of the integers has Krull dimension one. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_ringKrullDim (z : ℤ) (hz : z ≠ 0) :
     ringKrullDim (Localization.Away z) = 1 := by
   let C := Localization.Away z
@@ -2062,6 +2292,8 @@ theorem integerOpen_ringKrullDim (z : ℤ) (hz : z ≠ 0) :
 
 /-- The normalization exponent is exactly one less than the absolute
 Krull dimension of an arithmetic integer open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_open_polynomial_dimension (z : ℤ) (hz : z ≠ 0) (d : ℕ)
     (T : Type) [CommRing T]
     [Algebra (MvPolynomial (Fin d) (Localization.Away z)) T]
@@ -2079,6 +2311,8 @@ theorem integer_open_polynomial_dimension (z : ℤ) (hz : z ≠ 0) (d : ℕ)
 
 /-- The arithmetic point bound uses the actual dimension of the integer open:
 the exponent is its absolute dimension minus one. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem intrinsic_integer_point_bound (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ d m : ℕ,
@@ -2096,6 +2330,8 @@ theorem intrinsic_integer_point_bound (A : Type) [CommRing A] [IsDomain A]
 
 /-- The actual integer open has a uniform point bound over all finite fields.
 At the excluded characteristics the point set is empty. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_open_all_field_point_bound {A : Type} [CommRing A] (z : ℤ) (d : ℕ)
     (f : MvPolynomial (Fin d) (Localization.Away z) →+* Localization.Away (z : A))
     (hf : RingHom.Finite
@@ -2127,6 +2363,8 @@ theorem integer_open_all_field_point_bound {A : Type} [CommRing A] (z : ℤ) (d 
 
 /-- The point bound on a normalized integer open is uniform in all finite
 fields and has exponent exactly one less than its absolute dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem intrinsic_integer_open_point_bound (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ d m : ℕ,
@@ -2153,6 +2391,8 @@ open OMA.S_mo_361229
 
 /-- If every nonzero integer acts regularly, every irreducible component
 has characteristic zero. Minimal primes contain only zero divisors. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem minimalQuotient_charZero_of_regularIntegers {A : Type*} [CommRing A]
     (hreg : ∀ a : ℤ, a ≠ 0 → Function.Injective (fun x : A => (a : A) * x))
     (P : minimalPrimes A) : CharZero (A ⧸ P.1) := by
@@ -2175,6 +2415,8 @@ theorem minimalQuotient_charZero_of_regularIntegers {A : Type*} [CommRing A]
 
 /-- Integer regularity of the target survives every principal localization,
 because a localization is flat over its source. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem target_integer_open_int_mul_injective {R S : Type} [CommRing R] [CommRing S]
     [IsDomain R] [CharZero R] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) (z a : ℤ) (ha : a ≠ 0) :
@@ -2191,6 +2433,8 @@ theorem target_integer_open_int_mul_injective {R S : Type} [CommRing R] [CommRin
 
 /-- Every minimal-prime quotient of the target integer open has characteristic
 zero, as forced by the actual profinite-completion equivalence. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem target_integer_open_component_charZero {R S : Type} [CommRing R] [CommRing S]
     [IsDomain R] [CharZero R] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) (z : ℤ)
@@ -2204,8 +2448,6 @@ end ProfiniteDomain.Decomposition
 
 
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.Decomposition
 
@@ -2214,6 +2456,8 @@ open OMA.S_mo_361229
 /-- One principal integer open simultaneously carries the source's finite
 normalization, its intrinsic point bound, and the common dimension of every
 component of the target. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_arithmetic_open_data {R S : Type} [CommRing R] [CommRing S]
     [IsDomain R] [CharZero R] [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
     (e : profCompl R ≃+* profCompl S) :
@@ -2281,8 +2525,6 @@ end ProfiniteDomain.Decomposition
 
 
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.ArithmeticCoefficientFibers
 
@@ -2293,6 +2535,8 @@ variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 
 omit [NumberField K] in
 /-- The contraction of a closed point to the coefficient ring is maximal. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientIdeal_isMaximal (m : MaximalSpectrum A) :
     (m.asIdeal.comap (algebraMap (RingOfIntegers K) A)).IsMaximal := by
   let : Finite (A ⧸ m.asIdeal) := Arithmetic.finite_closed_residue A m
@@ -2304,6 +2548,8 @@ theorem coefficientIdeal_isMaximal (m : MaximalSpectrum A) :
   exact Ideal.Quotient.maximal_of_isField _ (Finite.isField_of_domain _)
 
 /-- Every closed point has an actual nonzero coefficient prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientPrime (m : MaximalSpectrum A) :
     HeightOneSpectrum (RingOfIntegers K) :=
   ⟨m.asIdeal.comap (algebraMap (RingOfIntegers K) A),
@@ -2312,35 +2558,49 @@ noncomputable def coefficientPrime (m : MaximalSpectrum A) :
       (RingOfIntegers.not_isField K)⟩
 
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientPrime_asIdeal (m : MaximalSpectrum A) :
     (coefficientPrime K A m).asIdeal =
       m.asIdeal.comap (algebraMap (RingOfIntegers K) A) := rfl
 
 /-- The canonical embedding of the coefficient residue field into the closed residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientResidueMap (m : MaximalSpectrum A) :
     (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal) →+* (A ⧸ m.asIdeal) :=
   Ideal.quotientMap m.asIdeal (algebraMap (RingOfIntegers K) A) le_rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientResidueMap_injective (m : MaximalSpectrum A) :
     Function.Injective (coefficientResidueMap K A m) :=
   Ideal.quotientMap_injective
 
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientResidueMap_mk (m : MaximalSpectrum A) (x : RingOfIntegers K) :
     coefficientResidueMap K A m (Ideal.Quotient.mk (coefficientPrime K A m).asIdeal x) =
       Ideal.Quotient.mk m.asIdeal (algebraMap (RingOfIntegers K) A x) := rfl
 
 /-- The quotient algebra structure is the canonical one induced by the coefficient map. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable abbrev coefficientResidueAlgebra (m : MaximalSpectrum A) :
     Algebra (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal) (A ⧸ m.asIdeal) :=
   Ideal.Quotient.algebraQuotientOfLEComap le_rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientResidueAlgebra_map (m : MaximalSpectrum A) :
     let : Algebra (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal)
       (A ⧸ m.asIdeal) := coefficientResidueAlgebra K A m
     algebraMap (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal)
       (A ⧸ m.asIdeal) = coefficientResidueMap K A m := rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientResidue_finite (m : MaximalSpectrum A) :
     Finite (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal) := by
   let : Finite (A ⧸ m.asIdeal) := Arithmetic.finite_closed_residue A m
@@ -2348,6 +2608,8 @@ theorem coefficientResidue_finite (m : MaximalSpectrum A) :
     (coefficientResidueMap_injective K A m)
 
 /-- This is a finite extension with the actual quotient algebra structure. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientResidue_moduleFinite (m : MaximalSpectrum A) :
     let : Algebra (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal)
       (A ⧸ m.asIdeal) := coefficientResidueAlgebra K A m
@@ -2359,11 +2621,15 @@ theorem coefficientResidue_moduleFinite (m : MaximalSpectrum A) :
   infer_instance
 
 /-- The relative residue degree over the coefficient prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def residueDegree (m : MaximalSpectrum A) : ℕ :=
   let : Algebra (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal)
     (A ⧸ m.asIdeal) := coefficientResidueAlgebra K A m
   Module.finrank (RingOfIntegers K ⧸ (coefficientPrime K A m).asIdeal) (A ⧸ m.asIdeal)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residueDegree_pos (m : MaximalSpectrum A) : 0 < residueDegree K A m := by
   let := Ideal.Quotient.field (coefficientPrime K A m).asIdeal
   let := Ideal.Quotient.field m.asIdeal
@@ -2375,6 +2641,8 @@ theorem residueDegree_pos (m : MaximalSpectrum A) : 0 < residueDegree K A m := b
   exact Module.finrank_pos
 
 /-- The absolute closed-point cardinal is the coefficient-prime norm to the relative degree. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residue_card_eq_norm_pow (m : MaximalSpectrum A) :
     Nat.card (A ⧸ m.asIdeal) =
       Ideal.absNorm (coefficientPrime K A m).asIdeal ^ residueDegree K A m := by
@@ -2388,18 +2656,26 @@ theorem residue_card_eq_norm_pow (m : MaximalSpectrum A) :
   exact Module.natCard_eq_pow_finrank
 
 /-- Closed points indexed by their actual coefficient prime and relative residue degree. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def ClosedPointFiber (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :=
   {m : MaximalSpectrum A // coefficientPrime K A m = p ∧ residueDegree K A m = n}
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointFiber_card (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ)
     (m : ClosedPointFiber K A p n) :
     Nat.card (A ⧸ m.1.asIdeal) = Ideal.absNorm p.asIdeal ^ n := by
   rw [residue_card_eq_norm_pow K A m.1, m.2.1, m.2.2]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointFiber_zero_isEmpty (p : HeightOneSpectrum (RingOfIntegers K)) :
     IsEmpty (ClosedPointFiber K A p 0) :=
   ⟨fun m => (Nat.ne_of_gt (residueDegree_pos K A m.1)) m.2.2⟩
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem closedPointFiber_finite (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :
     Finite (ClosedPointFiber K A p n) := by
   let : Finite {m : MaximalSpectrum A //
@@ -2416,6 +2692,8 @@ theorem closedPointFiber_finite (p : HeightOneSpectrum (RingOfIntegers K)) (n : 
     Nat.card (A ⧸ m.asIdeal) = Ideal.absNorm p.asIdeal ^ n} => z.1) h
 
 /-- A genuine reindexing of every closed point by coefficient prime and relative degree. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def closedPointFiberEquiv :
     (Σ p : HeightOneSpectrum (RingOfIntegers K), Σ n : ℕ, ClosedPointFiber K A p n) ≃
       MaximalSpectrum A where
@@ -2430,14 +2708,14 @@ noncomputable def closedPointFiberEquiv :
 
 end ProfiniteDomain.ArithmeticCoefficientFibers
 
-set_option backward.isDefEq.respectTransparency false
-set_option backward.isDefEq.respectTransparency.types false
 
 namespace ProfiniteDomain.ArithmeticCoefficientFibers
 
 open NumberField IsDedekindDomain
 
 /-- Closed points of a quotient are exactly the closed points containing its defining ideal. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def quotientClosedPointsEquiv (A : Type*) [CommRing A] (I : Ideal A) :
     MaximalSpectrum (A ⧸ I) ≃ {m : MaximalSpectrum A // I ≤ m.asIdeal} where
   toFun M :=
@@ -2463,6 +2741,8 @@ noncomputable def quotientClosedPointsEquiv (A : Type*) [CommRing A] (I : Ideal 
     exact Ideal.comap_map_mk m.2
 
 /-- The residue-field identification across a quotient retains the coefficient quotient algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def quotientResidueAlgEquiv (R A : Type*) [CommRing R] [CommRing A]
     [Algebra R A] (p : Ideal R) (m : Ideal A)
     (h : p ≤ m.comap (algebraMap R A)) :
@@ -2480,10 +2760,14 @@ variable (K A : Type*) [Field K] [NumberField K] [CommRing A]
 variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 
 /-- The finite-field fiber ring over the actual coefficient prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev coefficientQuotientRing (p : HeightOneSpectrum (RingOfIntegers K)) :=
   A ⧸ p.asIdeal.map (algebraMap (RingOfIntegers K) A)
 
 omit [NumberField K] in
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientRing_finiteType (p : HeightOneSpectrum (RingOfIntegers K)) :
     Algebra.FiniteType (RingOfIntegers K ⧸ p.asIdeal) (coefficientQuotientRing K A p) := by
   let : Algebra.FiniteType (RingOfIntegers K) A :=
@@ -2491,6 +2775,8 @@ theorem coefficientQuotientRing_finiteType (p : HeightOneSpectrum (RingOfInteger
   exact Algebra.FiniteType.of_restrictScalars_finiteType (RingOfIntegers K)
     (RingOfIntegers K ⧸ p.asIdeal) (coefficientQuotientRing K A p)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientPrime_eq_iff_map_le (p : HeightOneSpectrum (RingOfIntegers K))
     (m : MaximalSpectrum A) :
     coefficientPrime K A m = p ↔
@@ -2505,10 +2791,14 @@ theorem coefficientPrime_eq_iff_map_le (p : HeightOneSpectrum (RingOfIntegers K)
     exact (p.isMaximal.eq_of_le (coefficientPrime K A m).isPrime.ne_top
       (Ideal.map_le_iff_le_comap.mp h)).symm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev CoefficientPrimeFiber (p : HeightOneSpectrum (RingOfIntegers K)) :=
   {m : MaximalSpectrum A // coefficientPrime K A m = p}
 
 /-- The actual quotient spectrum coincides with the arithmetic coefficient-prime fiber. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientQuotientEquiv (p : HeightOneSpectrum (RingOfIntegers K)) :
     MaximalSpectrum (coefficientQuotientRing K A p) ≃ CoefficientPrimeFiber K A p :=
   (quotientClosedPointsEquiv A (p.asIdeal.map (algebraMap (RingOfIntegers K) A))).trans
@@ -2518,6 +2808,8 @@ noncomputable def coefficientQuotientEquiv (p : HeightOneSpectrum (RingOfInteger
       right_inv := fun _ => rfl }
 
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientEquiv_asIdeal (p : HeightOneSpectrum (RingOfIntegers K))
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) :
     (coefficientQuotientEquiv K A p M).1.asIdeal =
@@ -2525,6 +2817,8 @@ theorem coefficientQuotientEquiv_asIdeal (p : HeightOneSpectrum (RingOfIntegers 
   rfl
 
 /-- The coefficient residue algebra at a point in a fixed prime fiber. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable abbrev coefficientPrimeFiberResidueAlgebra
     (p : HeightOneSpectrum (RingOfIntegers K)) (m : CoefficientPrimeFiber K A p) :
     Algebra (RingOfIntegers K ⧸ p.asIdeal) (A ⧸ m.1.asIdeal) :=
@@ -2532,6 +2826,8 @@ noncomputable abbrev coefficientPrimeFiberResidueAlgebra
     (Ideal.map_le_iff_le_comap.mp ((coefficientPrime_eq_iff_map_le K A p m.1).mp m.2))
 
 /-- The quotient-spectrum equivalence preserves the full residue algebra over O_K/p. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientQuotientResidueEquiv
     (p : HeightOneSpectrum (RingOfIntegers K)) (m : CoefficientPrimeFiber K A p) :
     let : Algebra (RingOfIntegers K ⧸ p.asIdeal) (A ⧸ m.1.asIdeal) :=
@@ -2543,12 +2839,16 @@ noncomputable def coefficientQuotientResidueEquiv
     (Ideal.map_le_iff_le_comap.mp ((coefficientPrime_eq_iff_map_le K A p m.1).mp m.2))
 
 /-- The relative degree calculated directly in the finite-field fiber ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientQuotientResidueDegree
     (p : HeightOneSpectrum (RingOfIntegers K))
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) : ℕ :=
   Module.finrank (RingOfIntegers K ⧸ p.asIdeal)
     ((coefficientQuotientRing K A p) ⧸ M.asIdeal)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientPrimeFiber_finrank (p : HeightOneSpectrum (RingOfIntegers K))
     (m : CoefficientPrimeFiber K A p) :
     let : Algebra (RingOfIntegers K ⧸ p.asIdeal) (A ⧸ m.1.asIdeal) :=
@@ -2559,6 +2859,8 @@ theorem coefficientPrimeFiber_finrank (p : HeightOneSpectrum (RingOfIntegers K))
   subst p
   rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientResidueDegree_symm
     (p : HeightOneSpectrum (RingOfIntegers K)) (m : CoefficientPrimeFiber K A p) :
     coefficientQuotientResidueDegree K A p ((coefficientQuotientEquiv K A p).symm m) =
@@ -2568,6 +2870,8 @@ theorem coefficientQuotientResidueDegree_symm
   exact (coefficientQuotientResidueEquiv K A p m).toLinearEquiv.finrank_eq.trans
     (coefficientPrimeFiber_finrank K A p m)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientResidueDegree_eq
     (p : HeightOneSpectrum (RingOfIntegers K))
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) :
@@ -2576,6 +2880,8 @@ theorem coefficientQuotientResidueDegree_eq
   simpa only [Equiv.symm_apply_apply] using
     coefficientQuotientResidueDegree_symm K A p (coefficientQuotientEquiv K A p M)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientResidueDegree_pos
     (p : HeightOneSpectrum (RingOfIntegers K))
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) :
@@ -2583,6 +2889,8 @@ theorem coefficientQuotientResidueDegree_pos
   rw [coefficientQuotientResidueDegree_eq]
   exact residueDegree_pos K A _
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientQuotientResidue_card
     (p : HeightOneSpectrum (RingOfIntegers K))
     (M : MaximalSpectrum (coefficientQuotientRing K A p)) :
@@ -2595,11 +2903,15 @@ theorem coefficientQuotientResidue_card
     Nat.card_congr (coefficientQuotientResidueEquiv K A p
       (coefficientQuotientEquiv K A p M)).toEquiv
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev CoefficientQuotientDegreeFiber (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :=
   {M : MaximalSpectrum (coefficientQuotientRing K A p) //
     coefficientQuotientResidueDegree K A p M = n}
 
 /-- Degree-n closed points of the finite-field quotient are the actual arithmetic (p,n) fiber. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientDegreeFiberEquiv (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :
     CoefficientQuotientDegreeFiber K A p n ≃ ClosedPointFiber K A p n where
   toFun M :=
@@ -2617,11 +2929,15 @@ noncomputable def coefficientDegreeFiberEquiv (p : HeightOneSpectrum (RingOfInte
     exact congrArg (fun x : CoefficientPrimeFiber K A p => x.1)
       ((coefficientQuotientEquiv K A p).apply_symm_apply ⟨m.1, m.2.1⟩)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientDegreeFiber_card (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :
     Nat.card (CoefficientQuotientDegreeFiber K A p n) =
       Nat.card (ClosedPointFiber K A p n) :=
   Nat.card_congr (coefficientDegreeFiberEquiv K A p n)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficientDegreeFiber_finite (p : HeightOneSpectrum (RingOfIntegers K)) (n : ℕ) :
     Finite (CoefficientQuotientDegreeFiber K A p n) := by
   let : Finite (ClosedPointFiber K A p n) := closedPointFiber_finite K A p n
@@ -2629,6 +2945,8 @@ theorem coefficientDegreeFiber_finite (p : HeightOneSpectrum (RingOfIntegers K))
     (coefficientDegreeFiberEquiv K A p n).injective
 
 /-- Reindexing first by coefficient prime and then by residue degree. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientQuotientFiberSigmaEquiv :
     (Σ p : HeightOneSpectrum (RingOfIntegers K), Σ n : ℕ,
       CoefficientQuotientDegreeFiber K A p n) ≃ MaximalSpectrum A :=
@@ -2636,6 +2954,8 @@ noncomputable def coefficientQuotientFiberSigmaEquiv :
     coefficientDegreeFiberEquiv K A p n).trans (closedPointFiberEquiv K A)
 
 /-- The same arithmetic closed points can be indexed first by degree and then by prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficientQuotientDegreeSigmaEquiv :
     (Σ n : ℕ, Σ p : HeightOneSpectrum (RingOfIntegers K),
       CoefficientQuotientDegreeFiber K A p n) ≃ MaximalSpectrum A :=
@@ -2654,16 +2974,22 @@ end ProfiniteDomain.ArithmeticCoefficientFibers
 namespace ProfiniteDomain.ClosedPointDegree
 
 /-- The residue extension degree of an actual closed point over the given field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def degree (k A : Type*) [Field k] [CommRing A] [Algebra k A]
     (m : MaximalSpectrum A) : ℕ :=
   Module.finrank k (A ⧸ m.1)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem degree_pos (k A : Type*) [Field k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] (m : MaximalSpectrum A) : 0 < degree k A m := by
   letI := Ideal.Quotient.field m.1
   letI : Module.Finite k (A ⧸ m.1) := finite_of_finite_type_of_isJacobsonRing k _
   exact Module.finrank_pos
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residue_card_eq (k A : Type*) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (m : MaximalSpectrum A) :
     Nat.card (A ⧸ m.1) = Nat.card k ^ degree k A m := by
@@ -2673,6 +2999,8 @@ theorem residue_card_eq (k A : Type*) [Field k] [Finite k] [CommRing A]
   exact Module.natCard_eq_pow_finrank
 
 /-- Finite type gives a finite set of maps into every finite coefficient algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_algHom (k A K : Type*) [CommRing k] [CommRing A] [CommRing K]
     [Algebra k A] [Algebra k K] [Algebra.FiniteType k A] [Finite K] :
     Finite (A →ₐ[k] K) := by
@@ -2692,6 +3020,8 @@ theorem finite_algHom (k A K : Type*) [CommRing k] [CommRing A] [CommRing K]
 
 /-- Closed points of a fixed residue degree inject into points over an extension
 of that degree. No choice of embeddings changes the recovered closed kernel. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem card_degree_le_points (k A K : Type*) [Field k] [CommRing A] [Field K]
     [Algebra k A] [Algebra k K] [Algebra.FiniteType k A] [Finite K]
     (n : ℕ) (hK : Module.finrank k K = n) :
@@ -2720,11 +3050,15 @@ theorem card_degree_le_points (k A K : Type*) [Field k] [CommRing A] [Field K]
   exact ⟨Finite.of_injective f hi, Nat.card_le_card_of_injective f hi⟩
 
 /-- A point over the coefficient field is surjective. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem base_point_surjective (k A : Type*) [Field k] [CommRing A] [Algebra k A]
     (f : A →ₐ[k] k) : Function.Surjective f :=
   fun x => ⟨algebraMap k A x, f.commutes x⟩
 
 /-- Kernels distinguish maps into the coefficient field itself. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem base_point_kernel_injective (k A : Type*) [Field k] [CommRing A] [Algebra k A] :
     Function.Injective (fun f : A →ₐ[k] k => RingHom.ker f.toRingHom) := by
   intro f g he
@@ -2740,6 +3074,8 @@ theorem base_point_kernel_injective (k A : Type*) [Field k] [CommRing A] [Algebr
   exact (sub_eq_zero.mp hm).symm
 
 /-- Degree-one closed points are exactly rational points, with multiplicity one. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def degreeOneEquiv (k A : Type*) [Field k] [Finite k] [CommRing A]
     [Algebra k A] :
     (A →ₐ[k] k) ≃ {m : MaximalSpectrum A // degree k A m = 1} := by
@@ -2772,6 +3108,8 @@ noncomputable def degreeOneEquiv (k A : Type*) [Field k] [Finite k] [CommRing A]
     apply MaximalSpectrum.ext
     exact (RingHom.ker_comp_of_injective _ g.injective).trans Ideal.mk_ker
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem card_degree_one (k A : Type*) [Field k] [Finite k] [CommRing A] [Algebra k A] :
     Nat.card {m : MaximalSpectrum A // degree k A m = 1} = Nat.card (A →ₐ[k] k) :=
   Nat.card_congr (degreeOneEquiv k A).symm
@@ -2783,6 +3121,8 @@ namespace ProfiniteDomain.FiniteExtensions
 /-- Every positive degree occurs over the actual given finite coefficient field.
 The algebra structure is constructed, rather than replacing the coefficient field
 by an abstract field of the same cardinality. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_extension (k : Type) [Field k] [Finite k] (n : ℕ) (hn : 0 < n) :
     ∃ (K : Type) (_field : Field K) (_algebra : Algebra k K),
       Finite K ∧ Module.finrank k K = n ∧ Nat.card K = Nat.card k ^ n := by
@@ -2815,6 +3155,8 @@ namespace ProfiniteDomain.ClosedPointCounts
 
 open ProfiniteDomain.ClosedPointDegree
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_degree_stratum (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (n : ℕ) :
     Finite {m : MaximalSpectrum A // degree k A m = n} := by
@@ -2831,6 +3173,8 @@ theorem finite_degree_stratum (k A : Type) [Field k] [Finite k] [CommRing A]
     letI : Finite K := hFinite
     exact (card_degree_le_points k A K n hdegree).1
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem card_degree_zero (k A : Type) [Field k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] :
     Nat.card {m : MaximalSpectrum A // degree k A m = 0} = 0 := by
@@ -2842,6 +3186,8 @@ theorem card_degree_zero (k A : Type) [Field k] [CommRing A]
 
 /-- A uniform point bound over all finite extensions bounds every actual
 closed-point degree stratum, with the same exponent and constant. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem degree_count_upper (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (d M : ℕ)
     (pointBound : ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -2862,20 +3208,28 @@ theorem degree_count_upper (k A : Type) [Field k] [Finite k] [CommRing A]
       _ = _ := by rw [hcard, pow_mul]
 
 /-- The leading-dimensional normalization of the actual closed-point degree count. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def coefficient (k A : Type) [Field k] [CommRing A] [Algebra k A]
     (d n : ℕ) : ℝ :=
   (Nat.card {m : MaximalSpectrum A // degree k A m = n} : ℝ) /
     ((Nat.card k : ℝ) ^ d) ^ n
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_zero (k A : Type) [Field k] [CommRing A] [Algebra k A]
     [Algebra.FiniteType k A] (d : ℕ) : coefficient k A d 0 = 0 := by
   simp only [coefficient, card_degree_zero k A, Nat.cast_zero, zero_div]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_one (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] (d : ℕ) :
     coefficient k A d 1 = (Nat.card (A →ₐ[k] k) : ℝ) / (Nat.card k : ℝ) ^ d := by
   simp only [coefficient, card_degree_one k A, pow_one]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_bounds (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (d M : ℕ)
     (pointBound : ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -2893,6 +3247,8 @@ theorem coefficient_bounds (k A : Type) [Field k] [Finite k] [CommRing A]
 
 /-- An actual closed-point norm weight is exactly the geometric weight at its
 positive residue extension degree. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residue_weight_eq (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (s : ℝ) (m : MaximalSpectrum A) :
     (Nat.card (A ⧸ m.1) : ℝ) ^ s =
@@ -2902,6 +3258,8 @@ theorem residue_weight_eq (k A : Type) [Field k] [Finite k] [CommRing A]
 
 /-- Normalizing the count cancels precisely the leading-dimensional part of the
 actual residue-norm exponent. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_weight (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] (d n : ℕ) (t : ℝ) :
     (Nat.card {m : MaximalSpectrum A // degree k A m = n} : ℝ) *
@@ -2926,6 +3284,8 @@ namespace ProfiniteDomain.DegreeMass
 
 /-- Summation by a discrete degree is legitimate once the finite strata have a
 summable nonnegative total. This records convergence before reindexing. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_by_degree {ι : Type*} (degree : ι → ℕ)
     (finiteStratum : ∀ n, Finite {i : ι // degree i = n})
     (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n)
@@ -2962,6 +3322,8 @@ theorem sum_by_degree {ι : Type*} (degree : ι → ℕ)
 
 /-- Positive degrees split the actual point sum into degree one and the complete
 higher-degree tail, without leaving a degree-zero term. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem split_degree_one {ι : Type*} (degree : ι → ℕ)
     (finiteStratum : ∀ n, Finite {i : ι // degree i = n})
     (positive : ∀ i, 0 < degree i)
@@ -2983,6 +3345,8 @@ theorem split_degree_one {ι : Type*} (degree : ι → ℕ)
 
 /-- A bounded sequence multiplying a geometric tail admits a uniform quadratic
 bound when the ratio is at most one half. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem bounded_geometric_tail (x M : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1 / 2)
     (hM : 0 ≤ M) (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n ∧ a n ≤ M) :
     Summable (fun n : ℕ => a n * x ^ (n + 2)) ∧
@@ -3017,6 +3381,8 @@ theorem bounded_geometric_tail (x M : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1 / 2)
 
 /-- Normalized point-count coefficients with a square-root first-degree error
 give a summable arithmetic fiber and the exact prime-norm error majorant. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalized_coefficients_error (q t C M : ℝ) (hq : 2 ≤ q) (ht : 0 < t)
     (hC : 0 ≤ C) (hM : 0 ≤ M) (a : ℕ → ℝ)
     (ha : ∀ n, 0 ≤ a n ∧ a n ≤ M) (ha0 : a 0 = 0)
@@ -3089,6 +3455,8 @@ open ProfiniteDomain.ClosedPointDegree ProfiniteDomain.ClosedPointCounts
 /-- Uniform point bounds over all finite extensions, together with a square-root
 relative error over the coefficient field, imply the required estimate for the
 sum over the actual closed residue fields of this fiber. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem actual_fiber_mass_error (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (d M : ℕ) (C t : ℝ)
     (hC : 0 ≤ C) (ht : 0 < t)
@@ -3161,7 +3529,6 @@ replace the newer finite norm-fiber API with the pinned Mathlib theorem.
 
 namespace RiemannJensen
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -3179,9 +3546,13 @@ universe u
 variable (K : Type u) [Field K] [NumberField K]
 
 /-- The number of ideals of `𝓞 K` of absolute norm `n`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def idealCount (n : ℕ) : ℕ := Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n}
 
 /-- The Dedekind zeta function is the L-series of the ideal-counting function `idealCount K`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindZeta_eq_LSeries (z : ℂ) :
     dedekindZeta K z = LSeries (fun n => (idealCount K n : ℂ)) z := rfl
 
@@ -3191,6 +3562,8 @@ scoped instance finite_fiber (n : ℕ) : Finite {I : Ideal (𝓞 K) // Ideal.abs
 
 /-- There is exactly one ideal of absolute norm `0`, the zero ideal. -/
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem idealCount_zero : idealCount K 0 = 1 := by
   rw [idealCount]
   have : Unique {I : Ideal (𝓞 K) // Ideal.absNorm I = 0} :=
@@ -3200,6 +3573,8 @@ theorem idealCount_zero : idealCount K 0 = 1 := by
 
 /-- The number of nonzero ideals of norm at most `n`, divided by `n`, tends to the residue
 `dedekindZeta_residue K`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tendsto_sum_idealCount_div :
     Tendsto (fun n : ℕ => (∑ k ∈ Finset.Icc 1 n, (idealCount K k : ℝ)) / n) atTop
       (𝓝 (dedekindZeta_residue K)) := by
@@ -3217,6 +3592,8 @@ theorem tendsto_sum_idealCount_div :
   simp [Set.coe_eq_subtype]
 
 /-- The number of nonzero ideals of norm at most `n` is `O(n)`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem isBigO_sum_idealCount :
     (fun n : ℕ => ∑ k ∈ Finset.Icc 1 n, (idealCount K k : ℝ)) =O[atTop]
       fun n => (n : ℝ) ^ (1 : ℝ) := by
@@ -3228,6 +3605,8 @@ theorem isBigO_sum_idealCount :
   exact h1.congr_right fun n => (Real.rpow_one _).symm
 
 /-- The L-series of `idealCount K` converges absolutely for `Re z > 1`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem LSeriesSummable_idealCount {z : ℂ} (hz : 1 < z.re) :
     LSeriesSummable (fun n => (idealCount K n : ℂ)) z := by
   simpa only [Complex.ofReal_natCast] using
@@ -3235,6 +3614,8 @@ theorem LSeriesSummable_idealCount {z : ℂ} (hz : 1 < z.re) :
       (isBigO_sum_idealCount K) (fun n => Nat.cast_nonneg _) zero_le_one hz
 
 /-- For real `σ > 1`, the series `∑ N(I)^(-σ)` over the ideals of `𝓞 K` converges. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
     Summable fun I : Ideal (𝓞 K) => (Ideal.absNorm I : ℝ) ^ (-σ) := by
   set e := Equiv.sigmaFiberEquiv (Ideal.absNorm : Ideal (𝓞 K) → ℕ) with he
@@ -3257,6 +3638,8 @@ theorem summable_absNorm_rpow {σ : ℝ} (hσ : 1 < σ) :
     rfl
 
 /-- For `Re z > 1`, the series `∑ N(I)^(-z)` over the ideals of `𝓞 K` converges absolutely. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem summable_norm_absNorm_cpow {z : ℂ} (hz : 1 < z.re) :
     Summable fun I : Ideal (𝓞 K) => ‖((Ideal.absNorm I : ℕ) : ℂ) ^ (-z)‖ := by
   have hz0 : -z ≠ 0 := neg_ne_zero.mpr (Complex.ne_zero_of_one_lt_re hz)
@@ -3267,11 +3650,15 @@ theorem summable_norm_absNorm_cpow {z : ℂ} (hz : 1 < z.re) :
   · rw [Complex.norm_natCast_cpow_of_pos h, Complex.neg_re]
 
 /-- For `Re z > 1`, the series `∑ N(I)^(-z)` over the ideals of `𝓞 K` is summable. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem summable_absNorm_cpow {z : ℂ} (hz : 1 < z.re) :
     Summable fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z) :=
   (summable_norm_absNorm_cpow K hz).of_norm
 
 /-- For `Re z > 1`, `dedekindZeta K z` is the sum of `N(I)^(-z)` over the ideals `I` of `𝓞 K`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tsum_absNorm_cpow_eq_dedekindZeta {z : ℂ} (hz : 1 < z.re) :
     ∑' I : Ideal (𝓞 K), ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z) = dedekindZeta K z := by
   have hz0 : -z ≠ 0 := neg_ne_zero.mpr (Complex.ne_zero_of_one_lt_re hz)
@@ -3292,19 +3679,27 @@ theorem tsum_absNorm_cpow_eq_dedekindZeta {z : ℂ} (hz : 1 < z.re) :
   · rw [Complex.cpow_neg, div_eq_mul_inv]
 
 /-- The prime ideals of `𝓞 K`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 abbrev Primes : Type u := {Q : Ideal (𝓞 K) // Prime Q}
 
 /-- The nonzero ideals of `𝓞 K` all of whose prime divisors lie in the finite set `T`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def primeSet (T : Finset (Primes K)) : Set (Ideal (𝓞 K)) :=
   {I | I ≠ 0 ∧ ∀ Q : Primes K, Q.1 ∣ I → Q ∈ T}
 
 omit [NumberField K] in
 /-- An ideal lies in `primeSet K T` iff it is nonzero and all its prime divisors lie in `T`. -/
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mem_primeSet_iff {T : Finset (Primes K)} {I : Ideal (𝓞 K)} :
     I ∈ primeSet K T ↔ I ≠ 0 ∧ ∀ Q : Primes K, Q.1 ∣ I → Q ∈ T := Iff.rfl
 
 /-- The only nonzero ideal with no prime divisors is the unit ideal. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeSet_empty : primeSet K ∅ = {⊤} := by
   ext I
   simp only [primeSet, Set.mem_ofPred_eq, Set.mem_singleton_iff]
@@ -3320,6 +3715,8 @@ theorem primeSet_empty : primeSet K ∅ = {⊤} := by
       absurd (Ideal.isUnit_iff.mpr (top_le_iff.mp (Ideal.dvd_iff_le.mp hdvd))) Q.2.not_isUnit⟩
 
 /-- A prime ideal has absolute norm at least `2`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem two_le_absNorm (Q : Primes K) : 2 ≤ Ideal.absNorm Q.1 := by
   have h0 : Ideal.absNorm Q.1 ≠ 0 := fun h =>
     Q.2.ne_zero (by rwa [Ideal.zero_eq_bot, ← Ideal.absNorm_eq_zero_iff])
@@ -3328,6 +3725,8 @@ theorem two_le_absNorm (Q : Primes K) : 2 ≤ Ideal.absNorm Q.1 := by
   omega
 
 /-- For a prime ideal `Q` and `Re s > 0`, `‖N(Q)^(-s)‖ < 1`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem norm_absNorm_cpow_neg_lt_one {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
     ‖((Ideal.absNorm Q.1 : ℕ) : ℂ) ^ (-s)‖ < 1 := by
   have h2 := two_le_absNorm K Q
@@ -3336,11 +3735,15 @@ theorem norm_absNorm_cpow_neg_lt_one {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
   exact Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
 
 /-- For a prime ideal `Q` and `Re s > 0`, the Euler factor `1 - N(Q)^(-s)` is nonzero. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem one_sub_absNorm_cpow_ne_zero {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
     (1 : ℂ) - ((Ideal.absNorm Q.1 : ℕ) : ℂ) ^ (-s) ≠ 0 := fun h =>
   (norm_absNorm_cpow_neg_lt_one K hs Q).ne' (by rw [← sub_eq_zero.mp h, norm_one])
 
 /-- For natural numbers `m`, `k` and complex `v`, `(m ^ k) ^ v = (m ^ v) ^ k`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem cpow_pow_natCast (m k : ℕ) (v : ℂ) :
     ((m ^ k : ℕ) : ℂ) ^ v = ((m : ℂ) ^ v) ^ k := by
   induction k with
@@ -3349,6 +3752,8 @@ theorem cpow_pow_natCast (m k : ℕ) (v : ℂ) :
 
 /-- Multiplying an ideal of `primeSet K T` by a power of `P` gives an ideal of
 `primeSet K (insert P T)`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem pow_mul_mem_primeSet_insert (P : Primes K) {T : Finset (Primes K)} (k : ℕ)
     {c : Ideal (𝓞 K)} (hc : c ∈ primeSet K T) : P.1 ^ k * c ∈ primeSet K (insert P T) := by
   refine ⟨mul_ne_zero (pow_ne_zero k P.2.ne_zero) hc.1, fun Q hdvd => ?_⟩
@@ -3360,6 +3765,8 @@ theorem pow_mul_mem_primeSet_insert (P : Primes K) {T : Finset (Primes K)} (k : 
 
 /-- For `P ∉ T` and `c ∈ primeSet K T`, `P ^ k * c = P ^ k' * c'` with `k ≤ k'` forces
 `k = k'` and `c = c'`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem eq_of_pow_mul_eq_pow_mul_primeSet (P : Primes K) {T : Finset (Primes K)} (hPT : P ∉ T)
     {k k' : ℕ} {c c' : Ideal (𝓞 K)} (hc : c ∈ primeSet K T) (hkk : k ≤ k')
     (h : P.1 ^ k * c = P.1 ^ k' * c') : k = k' ∧ c = c' := by
@@ -3372,6 +3779,8 @@ theorem eq_of_pow_mul_eq_pow_mul_primeSet (P : Primes K) {T : Finset (Primes K)}
 
 /-- For `P ∉ T`, the map `(k, c) ↦ P ^ k * c` is a bijection from `ℕ × primeSet K T` onto
 `primeSet K (insert P T)`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem bijective_pow_mul_primeSet (P : Primes K) {T : Finset (Primes K)} (hPT : P ∉ T) :
     Function.Bijective fun kc : ℕ × primeSet K T =>
       (⟨P.1 ^ kc.1 * kc.2.1, pow_mul_mem_primeSet_insert K P kc.1 kc.2.2⟩ :
@@ -3397,6 +3806,8 @@ theorem bijective_pow_mul_primeSet (P : Primes K) {T : Finset (Primes K)} (hPT :
 
 /-- For `Re s > 1` and a prime `P ∉ T`, adjoining `P` to `T` multiplies the sum of `N(I)^(-s)`
 over `primeSet K T` by the Euler factor `(1 - N(P)^(-s))⁻¹`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tsum_primeSet_insert {s : ℂ} (hs : 1 < s.re) (P : Primes K)
     {T : Finset (Primes K)} (hPT : P ∉ T) :
     ∑' I : primeSet K (insert P T), ((Ideal.absNorm I.1 : ℕ) : ℂ) ^ (-s)
@@ -3426,6 +3837,8 @@ theorem tsum_primeSet_insert {s : ℂ} (hs : 1 < s.re) (P : Primes K)
 
 /-- For `Re s > 1` and a finite set `T` of primes, the sum of `N(I)^(-s)` over `primeSet K T` is
 the product of the Euler factors `(1 - N(P)^(-s))⁻¹` over `P ∈ T`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tsum_primeSet_eq_prod {s : ℂ} (hs : 1 < s.re) (T : Finset (Primes K)) :
     ∑' I : primeSet K T, ((Ideal.absNorm I.1 : ℕ) : ℂ) ^ (-s)
       = ∏ P ∈ T, (1 - ((Ideal.absNorm P.1 : ℕ) : ℂ) ^ (-s))⁻¹ := by
@@ -3438,6 +3851,8 @@ theorem tsum_primeSet_eq_prod {s : ℂ} (hs : 1 < s.re) (T : Finset (Primes K)) 
     rw [tsum_primeSet_insert K hs P hPT, Finset.prod_insert hPT, ih]
 
 /-- A nonzero ideal whose prime factors all lie in `T` belongs to `primeSet K T`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mem_primeSet_of_factors {I : Ideal (𝓞 K)} (hI : I ≠ 0) {T : Finset (Primes K)}
     (hT : ∀ Q : Primes K, Q.1 ∈ UniqueFactorizationMonoid.factors I → Q ∈ T) :
     I ∈ primeSet K T := by
@@ -3449,6 +3864,8 @@ theorem mem_primeSet_of_factors {I : Ideal (𝓞 K)} (hI : I ≠ 0) {T : Finset 
 omit [NumberField K] in
 /-- If every nonzero ideal of `F` lies in `S`, then for a nonnegative `g` with `g 0 = 0`, the
 indicator of `g` on `Sᶜ` is bounded by its indicator on `Fᶜ`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem indicator_compl_le_of_subset_ne_zero {S F : Set (Ideal (𝓞 K))} {g : Ideal (𝓞 K) → ℝ}
     (hg : ∀ I, 0 ≤ g I) (hg0 : g 0 = 0) (hin : ∀ I ∈ F, I ≠ 0 → I ∈ S) (I : Ideal (𝓞 K)) :
     Sᶜ.indicator g I ≤ Fᶜ.indicator g I := by
@@ -3464,6 +3881,8 @@ theorem indicator_compl_le_of_subset_ne_zero {S F : Set (Ideal (𝓞 K))} {g : I
 
 /-- For an absolutely summable `f` on ideals with `f 0 = 0`, the sums of `f` over `primeSet K T`
 tend to the sum of `f` over all ideals as the finite set `T` of primes grows. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tendsto_tsum_primeSet_of_summable {f : Ideal (𝓞 K) → ℂ}
     (hf : Summable fun I => ‖f I‖) (hf0 : f 0 = 0) :
     Tendsto (fun T : Finset (Primes K) => ∑' I : primeSet K T, f I) atTop (𝓝 (∑' I, f I)) := by
@@ -3497,6 +3916,8 @@ theorem tendsto_tsum_primeSet_of_summable {f : Ideal (𝓞 K) → ℂ}
 
 /-- For `Re s > 1`, `dedekindZeta K s` is the exponential of the sum of `-log (1 - N(P)^(-s))`
 over the prime ideals `P`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindZeta_eq_exp_tsum_neg_log {s : ℂ} (hs : 1 < s.re) :
     dedekindZeta K s =
       cexp (∑' P : Primes K, -log (1 - ((Ideal.absNorm P.1 : ℕ) : ℂ) ^ (-s))) := by
@@ -3519,6 +3940,8 @@ theorem dedekindZeta_eq_exp_tsum_neg_log {s : ℂ} (hs : 1 < s.re) :
   exact tendsto_nhds_unique (h.congr fun T => tsum_primeSet_eq_prod K hs T) hlim1
 
 /-- The Dedekind zeta function does not vanish for `Re s > 1`. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindZeta_ne_zero {s : ℂ} (hs : 1 < s.re) : dedekindZeta K s ≠ 0 := by
   rw [dedekindZeta_eq_exp_tsum_neg_log K hs]
   exact Complex.exp_ne_zero _
@@ -3528,6 +3951,8 @@ end P6B.ZetaNeZero
 end EulerProductBridge
 
 /-- The height-one primes of `𝓞 K` are equivalent to its prime ideals. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def dedekindPrimesEquiv (K : Type) [Field K] [NumberField K] :
     IsDedekindDomain.HeightOneSpectrum (𝓞 K) ≃ EulerProductBridge.P6B.ZetaNeZero.Primes K where
   toFun v := ⟨v.asIdeal, v.prime⟩
@@ -3538,12 +3963,16 @@ def dedekindPrimesEquiv (K : Type) [Field K] [NumberField K] :
 
 /-- The ideal underlying `dedekindPrimesEquiv K v` is `v.asIdeal`. -/
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindPrimesEquiv_apply_coe (K : Type) [Field K] [NumberField K]
     (v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)) : (dedekindPrimesEquiv K v).1 = v.asIdeal :=
   rfl
 
 /-- The ideal of the height-one prime `(dedekindPrimesEquiv K).symm Q` is `Q`. -/
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindPrimesEquiv_symm_apply_asIdeal (K : Type) [Field K] [NumberField K]
     (Q : EulerProductBridge.P6B.ZetaNeZero.Primes K) :
     ((dedekindPrimesEquiv K).symm Q).asIdeal = Q.1 :=
@@ -3551,6 +3980,8 @@ theorem dedekindPrimesEquiv_symm_apply_asIdeal (K : Type) [Field K] [NumberField
 
 /-- For `Re s > 1`, the series of `-log (1 - N(p)^(-s))` over the height-one primes `p` is
 summable. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekindPrimeLog_summable (K : Type) [Field K] [NumberField K] {s : ℂ}
     (hs : 1 < s.re) :
     Summable (fun p : IsDedekindDomain.HeightOneSpectrum (𝓞 K) =>
@@ -3577,8 +4008,12 @@ namespace ProfiniteDomain.LogEulerTail
 open Filter Topology
 
 /-- Error when the logarithm of an Euler factor is replaced by its first term. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def remainder (x : ℝ) : ℝ := -Real.log (1-x) - x
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem remainder_bounds {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1/2) :
     0 ≤ remainder x ∧ remainder x ≤ 2*x^2 := by
   have hp : 0 < 1-x := by linarith
@@ -3595,6 +4030,8 @@ theorem remainder_bounds {x : ℝ} (hx : 0 ≤ x) (hu : x ≤ 1/2) :
 
 /-- A summable square majorant controls the entire infinite Euler-log tail by a fixed
 constant, independently of the real parameter tending to the convergence boundary. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tsum_remainder_bounds {ι : Type*} (x b : ι → ℝ)
     (hc : ∀ i, 0 ≤ x i ∧ x i ≤ 1/2) (hb : ∀ i, (x i)^2 ≤ b i) (h : Summable b) :
     0 ≤ ∑' i, remainder (x i) ∧ (∑' i, remainder (x i)) ≤ ∑' i, 2 * b i := by
@@ -3607,6 +4044,8 @@ theorem tsum_remainder_bounds {ι : Type*} (x b : ι → ℝ)
 
 /-- In particular these higher Euler-log terms contribute zero to logarithmic
 component growth. One only needs a common summable square majorant. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalized_remainder_tendsto_zero {ι : Type*} (x : ℝ → ι → ℝ) (b : ι → ℝ)
     (hc : ∀ t > 0, ∀ i, 0 ≤ x t i ∧ x t i ≤ 1/2)
     (hb : ∀ t > 0, ∀ i, (x t i)^2 ≤ b i) (h : Summable b) :
@@ -3637,6 +4076,8 @@ open Filter Topology
 
 /-- Only a real-axis leading term is required: t^k exp(L(t)) tending to a
 positive constant forces L(t)/log(1/t) to tend to k. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalized_log_of_real_pole (L : ℝ → ℝ) (k : ℕ) {c : ℝ} (hc : 0 < c)
     (pole : Tendsto (fun t : ℝ => t^k * Real.exp (L t)) (𝓝[>] 0) (𝓝 c)) :
     Tendsto (fun t : ℝ => L t / Real.log (1/t)) (𝓝[>] 0) (𝓝 (k:ℝ)) := by
@@ -3660,6 +4101,8 @@ theorem normalized_log_of_real_pole (L : ℝ → ℝ) (k : ℕ) {c : ℝ} (hc : 
 
 /-- A positive arithmetic Euler-product pole with summable first terms and a square
 majorant gives the leading coefficient of the prime (closed-point) terms alone. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem first_terms_of_pole {ι : Type*} (x : ℝ → ι → ℝ) (b : ι → ℝ) (k : ℕ) {c : ℝ}
     (hc : 0 < c) (hb : Summable b)
     (small : ∀ t > 0, ∀ i, 0 ≤ x t i ∧ x t i ≤ 1/2)
@@ -3695,11 +4138,15 @@ namespace ProfiniteDomain.ArithmeticPole
 
 open Filter Topology
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def shiftedDedekindReal (K : Type*) [Field K] [NumberField K] (t : ℝ) : ℝ :=
   (NumberField.dedekindZeta K ((t + 1 : ℝ) : ℂ)).re
 
 /-- The existing class number formula gives a positive real-axis residue
 after translating the pole from one to zero. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekind_real_residue (K : Type*) [Field K] [NumberField K] :
     Tendsto (fun t : ℝ => t * shiftedDedekindReal K t) (𝓝[>] 0)
       (𝓝 (NumberField.dedekindZeta_residue K)) := by
@@ -3718,6 +4165,8 @@ theorem dedekind_real_residue (K : Type*) [Field K] [NumberField K] :
 
 /-- Every number field contributes one logarithmic pole. This conclusion uses
 the proved class number formula and no unproved analytic assumptions. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekind_log_order_one (K : Type*) [Field K] [NumberField K] :
     Tendsto (fun t : ℝ => Real.log (shiftedDedekindReal K t) / Real.log (1 / t))
       (𝓝[>] 0) (𝓝 (1 : ℝ)) := by
@@ -3747,10 +4196,14 @@ namespace ProfiniteDomain.PrimeIdealMass
 open Filter Topology IsDedekindDomain
 open RiemannJensen.EulerProductBridge.P6B.ZetaNeZero
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def primeWeight (K : Type) [Field K] [NumberField K]
     (t : ℝ) (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) : ℝ :=
   (Ideal.absNorm p.asIdeal : ℝ) ^ (-(t + 1))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeIdeal_injective (K : Type) [Field K] [NumberField K] :
     Function.Injective
       (fun p : HeightOneSpectrum (NumberField.RingOfIntegers K) => p.asIdeal) := by
@@ -3760,6 +4213,8 @@ theorem primeIdeal_injective (K : Type) [Field K] [NumberField K] :
   cases h
   rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeWeight_small (K : Type) [Field K] [NumberField K] (t : ℝ) (ht : 0 < t)
     (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) :
     0 ≤ primeWeight K t p ∧ primeWeight K t p ≤ 1 / 2 := by
@@ -3774,6 +4229,8 @@ theorem primeWeight_small (K : Type) [Field K] [NumberField K] (t : ℝ) (ht : 0
     _ = (Ideal.absNorm p.asIdeal : ℝ)⁻¹ := Real.rpow_neg_one _
     _ ≤ 1 / 2 := (inv_le_iff_one_le_mul₀ hpos).2 (by nlinarith)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeWeight_square_le (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t) (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) :
     (primeWeight K t p)^2 ≤ (Ideal.absNorm p.asIdeal : ℝ) ^ (-2 : ℝ) := by
@@ -3783,11 +4240,15 @@ theorem primeWeight_square_le (K : Type) [Field K] [NumberField K]
   rw [← Real.rpow_mul_natCast (Nat.cast_nonneg _) (-(t + 1)) 2]
   exact Real.rpow_le_rpow_of_exponent_le (by linarith) (by norm_num; linarith)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeWeight_summable (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t) : Summable (primeWeight K t) :=
   (summable_absNorm_rpow K (show 1 < t + 1 by linarith)).comp_injective
     (primeIdeal_injective K)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeSquareMajorant_summable (K : Type) [Field K] [NumberField K] :
     Summable (fun p : HeightOneSpectrum (NumberField.RingOfIntegers K) =>
       (Ideal.absNorm p.asIdeal : ℝ) ^ (-2 : ℝ)) :=
@@ -3795,6 +4256,8 @@ theorem primeSquareMajorant_summable (K : Type) [Field K] [NumberField K] :
     (primeIdeal_injective K)
 
 /-- The actual Dedekind function is the exponential of the real Euler logarithm. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dedekind_real_euler (K : Type) [Field K] [NumberField K] (t : ℝ) (ht : 0 < t) :
     Real.exp (∑' p : HeightOneSpectrum (NumberField.RingOfIntegers K),
       -Real.log (1 - primeWeight K t p)) =
@@ -3834,6 +4297,8 @@ theorem dedekind_real_euler (K : Type) [Field K] [NumberField K] (t : ℝ) (ht :
   simpa only [Complex.ofReal_re, ProfiniteDomain.ArithmeticPole.shiftedDedekindReal] using hr.symm
 
 /-- Each number field contributes exactly one logarithmic unit of prime-ideal mass. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeIdeal_mass_order_one (K : Type) [Field K] [NumberField K] :
     Tendsto (fun t : ℝ =>
       (∑' p : HeightOneSpectrum (NumberField.RingOfIntegers K), primeWeight K t p) /
@@ -3864,6 +4329,8 @@ open ProfiniteDomain.PrimeIdealMass
 open RiemannJensen.EulerProductBridge.P6B.ZetaNeZero
 
 /-- A single summable error majorant preserves the logarithmic mass limit. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tendsto_normalized_tsum_of_summable_error {ι : Type*}
     (x y : ℝ → ι → ℝ) (b : ι → ℝ) (c : ℝ) (hb : Summable b)
     (hy : ∀ t > 0, Summable (y t))
@@ -3913,6 +4380,8 @@ theorem tendsto_normalized_tsum_of_summable_error {ι : Type*}
   intro t
   ring
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem higher_prime_powers_summable (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t)
     (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) :
@@ -3924,6 +4393,8 @@ theorem higher_prime_powers_summable (K : Type) [Field K] [NumberField K]
   simpa only [pow_add] using
     (summable_geometric_of_norm_lt_one hn).mul_right (primeWeight K t p ^ 2)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem higher_prime_powers_bound (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t)
     (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) :
@@ -3946,6 +4417,8 @@ theorem higher_prime_powers_bound (K : Type) [Field K] [NumberField K]
 
 /-- Uniformly bounded normalized degree coefficients have a square-norm majorant
 for their entire contribution in degrees at least two. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem bounded_higher_prime_powers (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t)
     (p : HeightOneSpectrum (NumberField.RingOfIntegers K))
@@ -3972,6 +4445,8 @@ theorem bounded_higher_prime_powers (K : Type) [Field K] [NumberField K]
 
 /-- A square-root point-count error and the higher-degree square-norm tail are
 both summable over the actual primes of a number field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem summable_arithmetic_error (K : Type) [Field K] [NumberField K] (C M : ℝ) :
     Summable (fun p : HeightOneSpectrum (NumberField.RingOfIntegers K) =>
       C * (Ideal.absNorm p.asIdeal : ℝ) ^ (-(3 / 2 : ℝ)) +
@@ -3980,6 +4455,8 @@ theorem summable_arithmetic_error (K : Type) [Field K] [NumberField K] (C M : �
     (primeIdeal_injective K)
   exact (hhalf.mul_left C).add ((primeSquareMajorant_summable K).mul_left (2 * M))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem arithmetic_mass_order_one_of_error (K : Type) [Field K] [NumberField K]
     (A : ℝ → HeightOneSpectrum (NumberField.RingOfIntegers K) → ℝ) (C M : ℝ)
     (herror : ∀ t > 0, ∀ p,
@@ -4000,6 +4477,8 @@ open NumberField IsDedekindDomain Filter Topology
 open ProfiniteDomain.ArithmeticCoefficientFibers
 open ProfiniteDomain.PrimeIdealMass
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def pointWeight (A : Type) [CommRing A] (d : ℕ) (t : ℝ)
     (m : MaximalSpectrum A) : ℝ :=
   (Nat.card (A ⧸ m.1) : ℝ) ^ (-((d : ℝ) + 1 + t))
@@ -4007,11 +4486,15 @@ noncomputable def pointWeight (A : Type) [CommRing A] (d : ℕ) (t : ℝ)
 variable (K A : Type) [Field K] [NumberField K] [CommRing A]
 variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def primeFiberMass (d : ℕ) (t : ℝ)
     (p : HeightOneSpectrum (RingOfIntegers K)) : ℝ :=
   ∑' M : MaximalSpectrum (coefficientQuotientRing K A p),
     pointWeight (coefficientQuotientRing K A p) d t M
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem primeFiberMass_eq_fiber (d : ℕ) (t : ℝ)
     (p : HeightOneSpectrum (RingOfIntegers K)) :
     primeFiberMass K A d t p =
@@ -4026,6 +4509,8 @@ theorem primeFiberMass_eq_fiber (d : ℕ) (t : ℝ)
       simp only [e, Function.comp_apply, pointWeight, coefficientQuotientResidue_card K A p M]
     _ = _ := e.tsum_eq (fun m => pointWeight A d t m.1)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_fiber_summable (d : ℕ) (t : ℝ)
     (p : HeightOneSpectrum (RingOfIntegers K))
     (hs : Summable (fun M : MaximalSpectrum (coefficientQuotientRing K A p) =>
@@ -4038,6 +4523,8 @@ theorem coefficient_fiber_summable (d : ℕ) (t : ℝ)
 
 /-- The convergent global closed-point sum is the sum of the actual finite-field
 fiber sums. Neither reindexing nor convergence is hidden in a formal Euler product. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem sum_by_coefficient_primes (d : ℕ) (t : ℝ)
     (hf : ∀ p : HeightOneSpectrum (RingOfIntegers K),
       Summable (fun M : MaximalSpectrum (coefficientQuotientRing K A p) =>
@@ -4070,6 +4557,8 @@ theorem sum_by_coefficient_primes (d : ℕ) (t : ℝ)
       (hs.hasSum.tsum_fiberwise (coefficientPrime K A)).tsum_eq.symm
     _ = _ := tsum_congr fun p => (primeFiberMass_eq_fiber K A d t p).symm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem prime_fiber_estimate (d M : ℕ) (C t : ℝ)
     (p : HeightOneSpectrum (RingOfIntegers K)) (hC : 0 ≤ C) (ht : 0 < t)
     (pointBound : ∀ (F : Type) [Field F] [Algebra (RingOfIntegers K ⧸ p.asIdeal) F]
@@ -4098,6 +4587,8 @@ theorem prime_fiber_estimate (d M : ℕ) (C t : ℝ)
 
 /-- Uniform geometric estimates outside a finite set of empty coefficient fibers
 give logarithmic mass one for the actual arithmetic closed points. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem actual_mass_order_one (d M : ℕ) (C : ℝ) (hC : 0 ≤ C)
     (bad : Finset (HeightOneSpectrum (RingOfIntegers K)))
     (emptyBad : ∀ p ∈ bad, IsEmpty (MaximalSpectrum (coefficientQuotientRing K A p)))
@@ -4181,6 +4672,8 @@ namespace ProfiniteDomain.LowerDimensionalMass
 
 open ProfiniteDomain.ClosedPointDegree ProfiniteDomain.ClosedPointCounts
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem positive_geometric_bound (x M : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1 / 2)
     (hM : 0 ≤ M) (a : ℕ → ℝ) (ha : ∀ n, 0 ≤ a n ∧ a n ≤ M) (ha0 : a 0 = 0) :
     Summable (fun n : ℕ => a n * x ^ n) ∧
@@ -4217,6 +4710,8 @@ theorem positive_geometric_bound (x M : ℝ) (hx : 0 ≤ x) (hx' : x ≤ 1 / 2)
 
 /-- One extra norm power makes a finite-field fiber uniformly bounded by a
 square-norm majorant. This estimate needs only a point upper bound. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem actual_fiber_mass_bound (k A : Type) [Field k] [Finite k] [CommRing A]
     [Algebra k A] [Algebra.FiniteType k A] (d M : ℕ) (t : ℝ) (ht : 0 < t)
     (pointBound : ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
@@ -4300,6 +4795,8 @@ open ProfiniteDomain.PrimeIdealMass
 
 /-- A finite set of exceptions to a real estimate can be absorbed by enlarging
 its coefficient, provided the comparison function is strictly positive there. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem absorb_finite_exceptions {ι : Type*} (s : Finset ι)
     (f g : ι → ℝ) (C : ℝ) (hC : 0 ≤ C) (hf : ∀ i, 0 ≤ f i)
     (hg : ∀ i, 0 < g i) (h : ∀ i ∉ s, f i ≤ C * g i) :
@@ -4320,6 +4817,8 @@ variable [Algebra (RingOfIntegers K) A] [Algebra.FiniteType ℤ A]
 /-- Restriction embeds the points of each coefficient fiber into the ordinary
 finite-field points of the entire arithmetic algebra. Thus a point bound from
 integer-open normalization works uniformly at every coefficient prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem coefficient_points_le_ambient (p : HeightOneSpectrum (RingOfIntegers K))
     (F : Type) [Field F] [Algebra (RingOfIntegers K ⧸ p.asIdeal) F] [Finite F] :
     Nat.card (coefficientQuotientRing K A p →ₐ[RingOfIntegers K ⧸ p.asIdeal] F) ≤
@@ -4336,6 +4835,8 @@ theorem coefficient_points_le_ambient (p : HeightOneSpectrum (RingOfIntegers K))
 
 /-- The exceptional coefficient fibers may be nonempty. Each needs only its own
 polynomial upper bound over finite extensions of its residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem actual_mass_order_one_finite_exceptions (d M : ℕ) (C : ℝ) (hC : 0 ≤ C)
     (bad : Finset (HeightOneSpectrum (RingOfIntegers K)))
     (B : HeightOneSpectrum (RingOfIntegers K) → ℕ)
@@ -4369,6 +4870,8 @@ theorem actual_mass_order_one_finite_exceptions (d M : ℕ) (C : ℝ) (hC : 0 �
 /-- A relative-dimension-`d` point-growth bound makes the entire arithmetic
 closed-point mass negligible at exponent `d + 2 + t`. This controls closed
 boundaries of codimension at least one in the leading term. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem lower_dimensional_mass_order_zero (d M : ℕ)
     (pointBound : ∀ p : HeightOneSpectrum (RingOfIntegers K),
       ∀ (F : Type) [Field F] [Algebra (RingOfIntegers K ⧸ p.asIdeal) F] [Finite F],
@@ -4418,6 +4921,8 @@ open NumberField Filter Topology
 /-- Every characteristic-zero integral affine scheme of finite type over the
 integers has a nonempty principal integer open whose logarithmically normalized
 closed-point mass is zero one exponent above its absolute dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_negligible_mass (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ d : ℕ,
@@ -4449,6 +4954,8 @@ namespace ProfiniteDomain.NumberFieldClosedPointMass
 open Filter Topology IsDedekindDomain
 
 /-- The height-one and maximal spectra of the ring of integers coincide. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def heightOneEquivMaximal (K : Type) [Field K] [NumberField K] :
     HeightOneSpectrum (NumberField.RingOfIntegers K) ≃
       MaximalSpectrum (NumberField.RingOfIntegers K) :=
@@ -4456,16 +4963,22 @@ noncomputable def heightOneEquivMaximal (K : Type) [Field K] [NumberField K] :
 
 /-- The actual finite residue-field cardinal is used in the closed-point weight.
 At a maximal ideal, the residue field is the quotient ring itself. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def residueWeight (K : Type) [Field K] [NumberField K]
     (t : ℝ) (p : MaximalSpectrum (NumberField.RingOfIntegers K)) : ℝ :=
   (Nat.card (NumberField.RingOfIntegers K ⧸ p.asIdeal) : ℝ) ^ (-(t + 1))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residueWeight_heightOne (K : Type) [Field K] [NumberField K]
     (t : ℝ) (p : HeightOneSpectrum (NumberField.RingOfIntegers K)) :
     residueWeight K t (heightOneEquivMaximal K p) =
       ProfiniteDomain.PrimeIdealMass.primeWeight K t p := by
   rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residueWeight_small (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t) (p : MaximalSpectrum (NumberField.RingOfIntegers K)) :
     0 ≤ residueWeight K t p ∧ residueWeight K t p ≤ 1 / 2 := by
@@ -4473,12 +4986,16 @@ theorem residueWeight_small (K : Type) [Field K] [NumberField K]
   simpa only [residueWeight_heightOne] using
     ProfiniteDomain.PrimeIdealMass.primeWeight_small K t ht v
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem residueWeight_summable (K : Type) [Field K] [NumberField K]
     (t : ℝ) (ht : 0 < t) : Summable (residueWeight K t) := by
   apply (heightOneEquivMaximal K).summable_iff.mp
   simpa only [Function.comp_def, residueWeight_heightOne] using
     ProfiniteDomain.PrimeIdealMass.primeWeight_summable K t ht
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem tsum_residueWeight_eq (K : Type) [Field K] [NumberField K] (t : ℝ) :
     (∑' p : MaximalSpectrum (NumberField.RingOfIntegers K), residueWeight K t p) =
       ∑' p : HeightOneSpectrum (NumberField.RingOfIntegers K),
@@ -4488,6 +5005,8 @@ theorem tsum_residueWeight_eq (K : Type) [Field K] [NumberField K] (t : ℝ) :
 
 /-- Every number field has logarithmic closed-point mass one, indexed by its actual
 maximal ideals and weighted by cardinalities of their finite residue fields. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem maximal_mass_order_one (K : Type) [Field K] [NumberField K] :
     Tendsto (fun t : ℝ =>
       (∑' p : MaximalSpectrum (NumberField.RingOfIntegers K), residueWeight K t p) /
@@ -4496,6 +5015,8 @@ theorem maximal_mass_order_one (K : Type) [Field K] [NumberField K] :
     ProfiniteDomain.PrimeIdealMass.primeIdeal_mass_order_one K
 
 /-- Any fixed finite family of closed points has zero normalized logarithmic mass. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_residue_mass_tendsto_zero (K : Type) [Field K] [NumberField K]
     (S : Finset (MaximalSpectrum (NumberField.RingOfIntegers K))) :
     Tendsto (fun t : ℝ =>
@@ -4520,6 +5041,8 @@ theorem finite_residue_mass_tendsto_zero (K : Type) [Field K] [NumberField K]
     exact div_le_div_of_nonneg_right (hbound t ht) hd.le
 
 /-- Deleting finitely many maximal ideals does not change the logarithmic mass. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem maximal_mass_remove_finset (K : Type) [Field K] [NumberField K]
     (S : Finset (MaximalSpectrum (NumberField.RingOfIntegers K))) :
     Tendsto (fun t : ℝ =>
@@ -4534,6 +5057,8 @@ theorem maximal_mass_remove_finset (K : Type) [Field K] [NumberField K]
   simp only [Pi.sub_apply, ← hsplit, add_div, add_sub_cancel_left]
 
 /-- The same finite-removal statement for an arbitrary finite set of closed points. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem maximal_mass_remove_finite (K : Type) [Field K] [NumberField K]
     (S : Set (MaximalSpectrum (NumberField.RingOfIntegers K))) (hS : S.Finite) :
     Tendsto (fun t : ℝ =>
@@ -4556,6 +5081,8 @@ open NumberField Filter Topology
 /-- In a Noetherian ring of dimension at most one in which nonzero primes are
 maximal, the vanishing set of a nonzero element has finitely many closed points.
 This applies to arbitrary orders, including nonmaximal ones. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_closed_points_of_dimension_one (A : Type) [CommRing A] [IsNoetherianRing A]
     [Ring.DimensionLEOne A] (a : A) (ha : a ≠ 0) :
     {m : MaximalSpectrum A | a ∈ m.asIdeal}.Finite := by
@@ -4581,6 +5108,8 @@ theorem finite_closed_points_of_dimension_one (A : Type) [CommRing A] [IsNoether
 /-- Every principal localization of a number ring has leading closed-point mass
 one. Its actual residue cardinalities agree with those away from the finite set
 of primes dividing the localizing element. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem principal_open_mass_order_one (K : Type) [Field K] [NumberField K]
     (a : RingOfIntegers K) (ha : a ≠ 0) :
     Tendsto (fun t : ℝ => (∑' m : MaximalSpectrum (Localization.Away a),
@@ -4611,12 +5140,18 @@ namespace ProfiniteDomain.FiniteProductMass
 
 open Filter Topology
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def weight (A : Type) [CommRing A] (t : ℝ) (m : MaximalSpectrum A) : ℝ :=
   (Nat.card (A ⧸ m.asIdeal) : ℝ) ^ (-(t + 1))
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def mass (A : Type) [CommRing A] (t : ℝ) : ℝ :=
   (∑' m : MaximalSpectrum A, weight A t m) / Real.log (1 / t)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def closedEquiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+* B) :
     MaximalSpectrum A ≃ MaximalSpectrum B where
   toFun m := ⟨m.asIdeal.map e, inferInstance⟩
@@ -4628,6 +5163,8 @@ noncomputable def closedEquiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+
     simp only [Ideal.map_symm]
     exact Ideal.map_comap_of_surjective e e.surjective _)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_eq_of_equiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+* B) :
     mass A = mass B := by
   funext t
@@ -4643,10 +5180,14 @@ theorem mass_eq_of_equiv {A B : Type} [CommRing A] [CommRing B] (e : A ≃+* B) 
 
 variable {ι : Type} [Fintype ι] (A : ι → Type) [∀ i, CommRing (A i)]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private noncomputable def toProduct : (Σ i, MaximalSpectrum (A i)) → MaximalSpectrum (∀ i, A i)
   | ⟨i, m⟩ => ⟨m.asIdeal.comap (Pi.evalRingHom A i),
       Ideal.comap_isMaximal_of_surjective _ (Function.surjective_eval i)⟩
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def productClosedEquiv : (Σ i, MaximalSpectrum (A i)) ≃ MaximalSpectrum (∀ i, A i) :=
   Equiv.ofBijective (toProduct A) <| by
     constructor
@@ -4675,6 +5216,8 @@ noncomputable def productClosedEquiv : (Σ i, MaximalSpectrum (A i)) ≃ Maximal
         rwa [Ideal.map_comap_of_surjective π hs] at hmap
       exact ⟨⟨i, ⟨q.asIdeal, hqm⟩⟩, MaximalSpectrum.ext hc⟩
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem product_weight (i : ι) (m : MaximalSpectrum (A i)) (t : ℝ) :
     weight (∀ i, A i) t (productClosedEquiv A ⟨i, m⟩) = weight (A i) t m := by
   let f := Pi.evalRingHom A i
@@ -4685,6 +5228,8 @@ private theorem product_weight (i : ι) (m : MaximalSpectrum (A i)) (t : ℝ) :
   change (Nat.card ((∀ i, A i) ⧸ m.asIdeal.comap f) : ℝ) ^ _ = _
   rw [Nat.card_congr e.toEquiv]
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_product (t : ℝ) (h : ∀ i, Summable (weight (A i) t)) :
     mass (∀ i, A i) t = ∑ i, mass (A i) t := by
   let f (s : Σ i, MaximalSpectrum (A i)) := weight (A s.1) t s.2
@@ -4700,6 +5245,8 @@ theorem mass_product (t : ℝ) (h : ∀ i, Summable (weight (A i) t)) :
     _ = ∑' s, f s := tsum_congr fun ⟨i, m⟩ => product_weight A i m t
     _ = _ := by simpa only [tsum_fintype] using hf.tsum_sigma' h
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem product_mass_order (c : ι → ℝ)
     (hSummable : ∀ t > 0, ∀ i, Summable (weight (A i) t))
     (hLimit : ∀ i, Tendsto (mass (A i)) (𝓝[>] (0 : ℝ)) (𝓝 (c i))) :
@@ -4713,6 +5260,8 @@ open NumberField ProfiniteDomain.NumberFieldClosedPointMass
 
 /-- Absolute convergence on a principal open of a number ring follows by
 restriction of the convergent series over all of its maximal ideals. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem summable_number_ring_open (K : Type) [Field K] [NumberField K]
     (a : RingOfIntegers K) (t : ℝ) (ht : 0 < t) :
     Summable (weight (Localization.Away a) t) := by
@@ -4729,6 +5278,8 @@ theorem summable_number_ring_open (K : Type) [Field K] [NumberField K]
 
 /-- In arithmetic dimension one the mass of a finite product of number-ring
 opens determines its number of factors. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem number_ring_factors_eq_one (K : Type) [Field K] [NumberField K]
     (a : RingOfIntegers K) (ha : a ≠ 0)
     (F : ι → Type) [∀ i, Field (F i)] [∀ i, NumberField (F i)]
@@ -4750,6 +5301,8 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 
 /-- The profinite-completion matching preserves the mass on the actual rings
 obtained by inverting the same rational integer, at every real parameter. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_integer_open_eq {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S)
     (z : ℤ) : mass (Localization.Away (z : R)) = mass (Localization.Away (z : S)) := by
@@ -4778,6 +5331,8 @@ theorem mass_integer_open_eq {R S : Type} [CommRing R] [CommRing S]
 /-- Domain transfer for rings admitting finite number-ring models on a common
 integer open. The normalized mass forces one target factor, and injectivity of
 localization descends domainhood to the original target. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_transfer_of_number_ring_models {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R]
     (e : profCompl R ≃+* profCompl S) (z : ℤ) (hz : (z : R) ≠ 0)
@@ -4804,6 +5359,8 @@ namespace ProfiniteDomain.RealPointMass
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition Filter Topology
 
 /-- The first-order terms of the Euler logarithm, evaluated on the real axis. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def normalizedMass (A : Type) [CommRing A] (d : ℕ) (t : ℝ) : ℝ :=
   (∑' m : MaximalSpectrum A, (Nat.card (A ⧸ m.1) : ℝ) ^ (-((d : ℝ) + t))) /
     Real.log (1 / t)
@@ -4813,6 +5370,8 @@ variable {R S : Type} [CommRing R] [CommRing S]
 
 /-- Closed-point matching preserves the normalized point sum identically, even before
 a convergence or asymptotic estimate is established. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalizedMass_eq (e : profCompl R ≃+* profCompl S) (d : ℕ) :
     normalizedMass R d = normalizedMass S d := by
   classical
@@ -4830,10 +5389,14 @@ theorem normalizedMass_eq (e : profCompl R ≃+* profCompl S) (d : ℕ) :
       (Nat.card (S ⧸ m.1) : ℝ) ^ (-((d : ℝ) + t)))
 
 /-- Number of ordinary minimal components of the specified dimension. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def componentCount (A : Type) [CommRing A] (d : ℕ) : ℕ :=
   Nat.card {P : minimalPrimes A // ringKrullDim (A ⧸ P.1) = d}
 
 /-- A single minimal prime in a reduced ring is zero and is prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem isDomain_iff_reduced_one_component (A : Type) [CommRing A] :
     IsDomain A ↔ IsReduced A ∧ Nat.card (minimalPrimes A) = 1 := by
   classical
@@ -4856,6 +5419,8 @@ theorem isDomain_iff_reduced_one_component (A : Type) [CommRing A] :
     exact (RingEquiv.quotientBot A).isDomain_iff.mp ((Ideal.Quotient.isDomain_iff_prime _).mpr hp)
 
 /-- With every component in dimension d, counting just those components counts all of them. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem componentCount_of_equidimensional (A : Type) [CommRing A] (d : ℕ)
     (h : ∀ P : minimalPrimes A, ringKrullDim (A ⧸ P.1) = d) :
     componentCount A d = Nat.card (minimalPrimes A) := by
@@ -4865,6 +5430,8 @@ theorem componentCount_of_equidimensional (A : Type) [CommRing A] (d : ℕ)
 
 /-- Once Serre's real-axis component estimates have been established on both sides,
 an abstract completion isomorphism suffices to compare the component counts. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem componentCount_eq_of_limits (e : profCompl R ≃+* profCompl S) (d : ℕ)
     (r : Tendsto (normalizedMass R d) (𝓝[>] (0 : ℝ)) (𝓝 (componentCount R d : ℝ)))
     (s : Tendsto (normalizedMass S d) (𝓝[>] (0 : ℝ)) (𝓝 (componentCount S d : ℝ))) :
@@ -4874,6 +5441,8 @@ theorem componentCount_eq_of_limits (e : profCompl R ≃+* profCompl S) (d : ℕ
 
 /-- The registered conclusion from precisely the reducedness, dimension and real-axis
 estimates. This theorem does not discharge or assume as axioms these hypotheses. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_transfer_of_mass_estimates (e : profCompl R ≃+* profCompl S)
     (sourceDomain : IsDomain R) (targetReduced : IsReduced S) (d : ℕ)
     (rd : ∀ P : minimalPrimes R, ringKrullDim (R ⧸ P.1) = d)
@@ -4897,11 +5466,15 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 open ProfiniteDomain.ArithmeticCoefficientFibers ProfiniteDomain.RealPointMass
 open Filter Topology
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def pointWeight (A : Type) [CommRing A] (d : ℕ) (t : ℝ)
     (m : MaximalSpectrum A) : ℝ :=
   (Nat.card (A ⧸ m.asIdeal) : ℝ) ^ (-((d : ℝ) + t))
 
 /-- Restriction of a closed point along a quotient preserves its residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def quotientPointResidue (A : Type) [CommRing A] (I : Ideal A)
     (m : MaximalSpectrum (A ⧸ I)) :
     (A ⧸ ((quotientClosedPointsEquiv A I m).1.asIdeal)) ≃+* ((A ⧸ I) ⧸ m.asIdeal) :=
@@ -4911,6 +5484,8 @@ noncomputable def quotientPointResidue (A : Type) [CommRing A] (I : Ideal A)
 /-- A component and the part of a second component away from an element
 vanishing on the first inject disjointly into the closed points. Both maps
 preserve the actual residue fields and hence the Dirichlet weight. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (P Q : Ideal A) (a : A) (ha : a ∈ P) (d : ℕ) (t : ℝ)
     (hs : Summable (pointWeight A d t)) :
@@ -4957,6 +5532,8 @@ theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
 
 /-- Matching on a common integer open preserves the whole real-axis family
 at each exponent. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalizedMass_integer_open_eq {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S)
     (z : ℤ) (d : ℕ) :
@@ -4985,6 +5562,8 @@ theorem normalizedMass_integer_open_eq {R S : Type} [CommRing R] [CommRing S]
 
 /-- A positive leading mass already supplies the eventual convergence needed
 for comparison of the series. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem eventually_summable_of_positive_mass (A : Type) [CommRing A] (d : ℕ)
     {c : ℝ} (hc : 0 < c) (h : Tendsto (normalizedMass A d) (𝓝[>] 0) (𝓝 c)) :
     ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A d t) := by
@@ -4994,6 +5573,8 @@ theorem eventually_summable_of_positive_mass (A : Type) [CommRing A] (d : ℕ)
   simp [tsum_eq_zero_of_not_summable hn] at ht
 
 /-- Each disjoint piece contributes one to the lower leading coefficient. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem two_component_mass_lower (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (P Q : Ideal A) (a : A) (ha : a ∈ P) (d : ℕ)
     (hs : ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A d t))
@@ -5011,6 +5592,8 @@ theorem two_component_mass_lower (A : Type) [CommRing A] [Algebra.FiniteType ℤ
 
 /-- For reduced rings, order one on the ambient and on the two domain pieces
 forces the unique minimal prime to be zero. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem isDomain_of_component_mass (A : Type) [CommRing A] [Nontrivial A]
     [Algebra.FiniteType ℤ A] [IsReduced A] (d : ℕ)
     (hA : Tendsto (normalizedMass A d) (𝓝[>] 0) (𝓝 1))
@@ -5042,6 +5625,8 @@ namespace ProfiniteDomainResearch
 
 open OMA.S_mo_361229
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def toCompletion (R : Type) [CommRing R] : R →+* profCompl R where
   toFun r := ⟨fun I => Ideal.Quotient.mk I.1 r, by
     intro I J h
@@ -5052,6 +5637,8 @@ def toCompletion (R : Type) [CommRing R] : R →+* profCompl R where
   map_add' _ _ := by rfl
 
 /-- Projection to an actual finite quotient from the registered inverse limit. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def projection (R : Type) [CommRing R] (I : FinIdeal R) : profCompl R →+* R ⧸ I.1 where
   toFun f := f.1 I
   map_one' := rfl
@@ -5059,6 +5646,8 @@ def projection (R : Type) [CommRing R] (I : FinIdeal R) : profCompl R →+* R �
   map_zero' := rfl
   map_add' _ _ := rfl
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoetherianRing R]
     (residue : ∀ m : MaximalSpectrum R, Finite (R ⧸ m.1)) :
     Function.Injective (toCompletion R) := by
@@ -5080,6 +5669,8 @@ theorem toCompletion_injective_of_finite_residues (R : Type) [CommRing R] [IsNoe
     congrArg (IsLocalization.AtPrime.equivQuotMaximalIdealPow m.1 A n) hJ
 
 /-- Finite-type integer algebras embed into their registered profinite completions. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem toCompletion_injective_of_finiteType (R : Type) [CommRing R] [Algebra.FiniteType ℤ R] :
     Function.Injective (toCompletion R) := by
   let : IsNoetherianRing R := Algebra.FiniteType.isNoetherianRing ℤ R
@@ -5093,6 +5684,8 @@ namespace ProfiniteDomain.GenericSmoothOpen
 /-- For a characteristic-zero affine integral arithmetic scheme, its function field
 is formally smooth even as an integer algebra. This uses the perfect base field of
 rationals and the localization from the integers to the rationals. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem fraction_formallySmooth_int (R : Type) [CommRing R] [IsDomain R]
     [CharZero R] [Algebra.FiniteType ℤ R] : Algebra.FormallySmooth ℤ (FractionRing R) := by
   let : Algebra.EssFiniteType R (FractionRing R) :=
@@ -5109,6 +5702,8 @@ theorem fraction_formallySmooth_int (R : Type) [CommRing R] [IsDomain R]
 
 /-- There is a nonempty principal open that is smooth over the integers. No
 geometric-reducedness spreading theorem is assumed in obtaining this open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_nonzero_smooth_open (R : Type) [CommRing R] [IsDomain R] [CharZero R]
     [Algebra.FiniteType ℤ R] : ∃ f : R, f ≠ 0 ∧ Algebra.Smooth ℤ (Localization.Away f) := by
   let : Algebra.FormallySmooth ℤ (FractionRing R) := fraction_formallySmooth_int R
@@ -5130,6 +5725,8 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 
 /-- If a finite extension is injective, the contractions of extended powers of any ideal
 are cofinal below that ideal. This is Artin–Rees applied to the embedded base ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_injection_contracts_power {A B : Type*} [CommRing A] [CommRing B]
     [IsNoetherianRing A] (f : A →+* B) (hfin : f.Finite) (hinj : Function.Injective f)
     (I : Ideal A) : ∃ n : ℕ, ((I ^ n).map f).comap f ≤ I := by
@@ -5155,6 +5752,8 @@ theorem finite_injection_contracts_power {A B : Type*} [CommRing A] [CommRing B]
 
 /-- Frobenius is finite for any finite-type integer algebra of positive prime
 characteristic. Reducedness is unnecessary for finiteness. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_frobenius (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     (p : ℕ) [Fact p.Prime] [CharP R p] : (frobenius R p).Finite := by
   let f := frobenius R p
@@ -5171,6 +5770,8 @@ theorem finite_frobenius (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
 
 /-- A finite-index topology that separates one fixed power from zero has reduced
 inverse limit. The finite quotients themselves may contain nilpotents. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_completion_of_power_detection (R : Type) [CommRing R] (p : ℕ) (hp : 1 < p)
     (detect : ∀ I : FinIdeal R, ∃ J : FinIdeal R, J.1 ≤ I.1 ∧
       ∀ x : R, x ^ p ∈ J.1 → x ∈ I.1) : IsReduced (profCompl R) := by
@@ -5193,6 +5794,8 @@ theorem reduced_completion_of_power_detection (R : Type) [CommRing R] (p : ℕ) 
 
 /-- Frobenius regularity, Artin–Rees, and finite-index ideal powers give power
 detection at all cofinite ideals of a finite-type reduced ring in characteristic p. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_ideal_frobenius_detection (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     [IsReduced R] (p : ℕ) [Fact p.Prime] [CharP R p] (I : FinIdeal R) :
     ∃ J : FinIdeal R, J.1 ≤ I.1 ∧ ∀ x : R, x ^ p ∈ J.1 → x ∈ I.1 := by
@@ -5219,6 +5822,8 @@ theorem finite_ideal_frobenius_detection (R : Type) [CommRing R] [Algebra.Finite
   apply hk
   exact hu ((Ideal.pow_le_pow_right (Nat.le_succ u) : I.1 ^ (u + 1) ≤ I.1 ^ u) hx)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_completion_of_charP (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     [IsReduced R] (p : ℕ) [Fact p.Prime] [CharP R p] : IsReduced (profCompl R) :=
   reduced_completion_of_power_detection R p (Fact.out : p.Prime).one_lt
@@ -5226,6 +5831,8 @@ theorem reduced_completion_of_charP (R : Type) [CommRing R] [Algebra.FiniteType 
 
 /-- Reducedness descends under the exact registered completion isomorphism in
 positive characteristic, even if the first ring has several minimal primes. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_completion_equiv_charP {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsReduced R]
     (p : ℕ) [Fact p.Prime] [CharP R p] (e : profCompl R ≃+* profCompl S) :
@@ -5243,6 +5850,8 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 variable {A B : Type} [CommRing A] [CommRing B]
 
 /-- Finitely many finite-index ideals have a common finite-index refinement. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_ideal_refinement (s : Finset (FinIdeal A)) :
     ∃ K : FinIdeal A, ∀ I ∈ s, K.1 ≤ I.1 := by
   classical
@@ -5254,6 +5863,8 @@ theorem finite_ideal_refinement (s : Finset (FinIdeal A)) :
 
 /-- A single principal divisibility problem on a registered profinite completion can
 be solved simultaneously whenever each finite coordinate admits a solution. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dvd_of_dvd_all_coordinates (z : ℤ) (x : profCompl A)
     (localSol : ∀ I : FinIdeal A, (z : A ⧸ I.1) ∣ x.val I) : (z : profCompl A) ∣ x := by
   classical
@@ -5288,9 +5899,13 @@ theorem dvd_of_dvd_all_coordinates (z : ℤ) (x : profCompl A)
   exact (ha t I (hst (by simp))).symm
 
 /-- Evaluation of a compatible family in any specified finite target ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def finiteTargetEval [Finite B] (f : A →+* B) : profCompl A →+* B :=
   f.kerLift.comp (readFinite ⟨RingHom.ker f, Finite.of_injective f.kerLift f.kerLift_injective⟩)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finiteTargetEval_of_factor [Finite B] (J : FinIdeal A) (f : A →+* B)
     (g : (A ⧸ J.1) →+* B) (hg : g.comp (Ideal.Quotient.mk J.1) = f) (x : profCompl A) :
     finiteTargetEval f x = g (x.val J) := by
@@ -5306,6 +5921,8 @@ theorem finiteTargetEval_of_factor [Finite B] (J : FinIdeal A) (f : A →+* B)
   change f a = g (Ideal.Quotient.mk J.1 a)
   exact (DFunLike.congr_fun hg a).symm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finiteTargetEval_comp {C : Type} [CommRing C] [Finite B] [Finite C]
     (g : B →+* C) (f : A →+* B) (x : profCompl A) :
     finiteTargetEval (g.comp f) x = g (finiteTargetEval f x) := by
@@ -5315,6 +5932,8 @@ theorem finiteTargetEval_comp {C : Type} [CommRing C] [Finite B] [Finite C]
   rfl
 
 /-- The map on the precise registered inverse limit induced by a ring homomorphism. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def mapCompletion (f : A →+* B) : profCompl A →+* profCompl B :=
   ((RingHom.pi fun J : FinIdeal B ↦
     letI : Finite (B ⧸ J.1) := J.2
@@ -5324,6 +5943,8 @@ def mapCompletion (f : A →+* B) : profCompl A →+* profCompl B :=
     letI : Finite (B ⧸ J.1) := J.2
     exact (finiteTargetEval_comp (Ideal.Quotient.factor hIJ) ((Ideal.Quotient.mk I.1).comp f) x).symm)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finiteTargetEval_mapCompletion {C : Type} [CommRing C] [Finite C]
     (f : A →+* B) (g : B →+* C) (x : profCompl A) :
     finiteTargetEval g (mapCompletion f x) = finiteTargetEval (g.comp f) x := by
@@ -5332,6 +5953,8 @@ theorem finiteTargetEval_mapCompletion {C : Type} [CommRing C] [Finite C]
   change g.kerLift (finiteTargetEval ((Ideal.Quotient.mk K.1).comp f) x) = _
   exact (finiteTargetEval_comp g.kerLift ((Ideal.Quotient.mk K.1).comp f) x).symm
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem intCast_zero_in_completion (z : ℤ) (h : (z : A) = 0) :
     (z : profCompl A) = 0 := by
   apply Subtype.ext
@@ -5341,6 +5964,8 @@ theorem intCast_zero_in_completion (z : ℤ) (h : (z : A) = 0) :
 
 /-- For an integer-generated ideal, the kernel on registered completions is precisely
 the ideal generated by the same integer in the completed ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem ker_mapCompletion_quotient_int (A : Type) [CommRing A] (z : ℤ) :
     RingHom.ker (mapCompletion (Ideal.Quotient.mk (Ideal.span {(z : A)}))) =
       Ideal.span {(z : profCompl A)} := by
@@ -5377,6 +6002,8 @@ theorem ker_mapCompletion_quotient_int (A : Type) [CommRing A] (z : ℤ) :
 
 /-- Reducedness of the completed finite-type special fiber implies reducedness
 of the same fiber of the completion, without needing a comparison of local rings. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_completion_mod_int_of_reduced_fiber_completion (A : Type) [CommRing A]
     (z : ℤ) [IsReduced (profCompl (A ⧸ Ideal.span {(z : A)}))] :
     IsReduced ((profCompl A) ⧸ Ideal.span {(z : profCompl A)}) := by
@@ -5390,6 +6017,8 @@ namespace ProfiniteDomain.Reducedness
 
 open OMA.S_mo_361229 ProfiniteDomainResearch
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mapCompletion_diagonal {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (a : A) :
     mapCompletion f (toCompletion A a) = toCompletion B (f a) := by
   apply Subtype.ext
@@ -5397,6 +6026,8 @@ theorem mapCompletion_diagonal {A B : Type} [CommRing A] [CommRing B] (f : A →
   rfl
 
 /-- A finite-type algebra's diagonal embedding reflects divisibility by any integer. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem diagonal_dvd_int_iff (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (z : ℤ) (a : A) : (z : profCompl A) ∣ toCompletion A a ↔ (z : A) ∣ a := by
   let I := Ideal.span {(z : A)}
@@ -5419,6 +6050,8 @@ theorem diagonal_dvd_int_iff (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
 
 /-- Reducedness of the principal quotient of the completion descends to the
 corresponding principal quotient of the original finite-type integer algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_mod_int_of_reduced_completion_mod_int (A : Type) [CommRing A]
     [Algebra.FiniteType ℤ A] (z : ℤ) [IsReduced ((profCompl A) ⧸ Ideal.span {(z : profCompl A)})] :
     IsReduced (A ⧸ Ideal.span {(z : A)}) := by
@@ -5436,6 +6069,8 @@ theorem reduced_mod_int_of_reduced_completion_mod_int (A : Type) [CommRing A]
 
 /-- For every rational prime, reducedness of the special fiber of a finite-type
 integer algebra passes through an abstract isomorphism of the registered completions. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_special_fiber_of_equiv {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S)
     (p : ℕ) [Fact p.Prime] [IsReduced (R ⧸ Ideal.span {(p : R)})] :
@@ -5489,6 +6124,8 @@ open OMA.S_mo_361229
 
 /-- When multiplication by p is regular and the p-fiber is reduced, every nilpotent
 is p times another nilpotent. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem nilradical_le_integer_smul (A : Type) [CommRing A] (p : ℕ)
     (reg : Function.Injective (fun x : A ↦ (p : A) * x))
     [IsReduced (A ⧸ Ideal.span {(p : A)})] :
@@ -5512,6 +6149,8 @@ theorem nilradical_le_integer_smul (A : Type) [CommRing A] (p : ℕ)
 fiber at every prime outside one fixed integer suffices for reducedness of the ring.
 The annihilator of the nilradical and Nakayama's determinant trick avoid any assertion
 about formal fibers or the formal completion at an exceptional prime. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_good_special_fibers (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (reg : ∀ n : ℕ, n ≠ 0 → Function.Injective (fun x : A ↦ (n : A) * x))
     (d : ℕ) (hd : d ≠ 0)
@@ -5562,6 +6201,8 @@ theorem reduced_of_good_special_fibers (A : Type) [CommRing A] [Algebra.FiniteTy
 /-- Characteristic-zero reducedness descent is reduced to a good-fiber statement
 on the source alone. Every subsequent descent step is expressed for the registered
 profinite completion. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_source_good_fibers {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R] [CharZero R]
     (e : profCompl R ≃+* profCompl S) (d : ℕ) (hd : d ≠ 0)
@@ -5581,6 +6222,8 @@ end ProfiniteDomain.Reducedness
 namespace ProfiniteDomain.Reducedness
 
 /-- The ideal of elements killed by some nonzero rational integer. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 def integerTorsion (A : Type*) [CommRing A] : Ideal A where
   carrier := {x | ∃ n : ℕ, n ≠ 0 ∧ (n : A) * x = 0}
   zero_mem' := ⟨1, one_ne_zero, mul_zero _⟩
@@ -5600,6 +6243,8 @@ def integerTorsion (A : Type*) [CommRing A] : Ideal A where
 
 /-- A Noetherian ring has bounded additive integer torsion, even when its
 underlying abelian group is infinitely generated. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_torsion_bounded (A : Type*) [CommRing A] [IsNoetherianRing A] :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ x ∈ integerTorsion A, (N : A) * x = 0 := by
   classical
@@ -5633,6 +6278,8 @@ theorem integer_torsion_bounded (A : Type*) [CommRing A] [IsNoetherianRing A] :
 
 /-- At all but finitely many rational primes, integer multiplication acts regularly
 on an arbitrary Noetherian ring. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_regular_away (A : Type*) [CommRing A] [IsNoetherianRing A] :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N →
       Function.Injective (fun x : A ↦ (p : A) * x) := by
@@ -5661,6 +6308,8 @@ theorem integer_regular_away (A : Type*) [CommRing A] [IsNoetherianRing A] :
 
 /-- The reduction of a regular element stays regular outside a finite set of
 rational primes. Apply the preceding torsion bound to the quotient by that element. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem regular_element_spreads (A : Type*) [CommRing A] [IsNoetherianRing A]
     (h : A) (reg : Function.Injective (fun x : A ↦ h * x)) :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N →
@@ -5699,6 +6348,8 @@ namespace ProfiniteDomain.Reducedness
 
 /-- Frobenius-root detection at an arbitrary ideal of a reduced finite-type
 integer algebra of prime characteristic. No finite-index condition is needed here. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem frobenius_root_bound (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     [IsReduced R] (p : ℕ) [Fact p.Prime] [CharP R p] (I : Ideal R) :
     ∃ k : ℕ, k ≠ 0 ∧ ∀ a : R, a ^ p ∈ I ^ k → a ∈ I := by
@@ -5724,6 +6375,8 @@ theorem frobenius_root_bound (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
 /-- A formally smooth quotient of an F-finite reduced algebra is reduced in
 characteristic p. Lift the identity through a high nilpotent thickening and use
 Frobenius-root detection in the presenting algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_formallySmooth_presentation {K P A : Type}
     [CommRing K] [CommRing P] [CommRing A] [Algebra K P] [Algebra K A]
     [Algebra.FormallySmooth K A] [Algebra.FiniteType ℤ P] [IsReduced P]
@@ -5761,6 +6414,8 @@ theorem reduced_of_formallySmooth_presentation {K P A : Type}
   exact hba.symm.trans (root b hbp)
 
 /-- Every smooth algebra over the prime field is reduced. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_smooth_prime_field (p : ℕ) [Fact p.Prime] (A : Type)
     [CommRing A] [Algebra (ZMod p) A] [Algebra.Smooth (ZMod p) A] : IsReduced A := by
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp
@@ -5781,6 +6436,8 @@ namespace ProfiniteDomain.Reducedness
 open scoped TensorProduct
 
 /-- The special fiber of a smooth integer algebra at a rational prime is reduced. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_mod_prime_of_smooth_int (A : Type) [CommRing A] [Algebra.Smooth ℤ A]
     (p : ℕ) [Fact p.Prime] : IsReduced (A ⧸ Ideal.span {(p : A)}) := by
   let I : Ideal ℤ := Ideal.span {(p : ℤ)}
@@ -5797,6 +6454,8 @@ theorem reduced_mod_prime_of_smooth_int (A : Type) [CommRing A] [Algebra.Smooth 
 
 /-- If h remains regular on the fiber A/p, then A/p embeds into the fiber of
 the principal open A[1/h]. This proof clears a single denominator in the domain A. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_mod_prime_of_regular_away (A : Type) [CommRing A] [IsDomain A]
     (h : A) (h0 : h ≠ 0) (p : ℕ)
     (hreg : Function.Injective (fun x : A ⧸ Ideal.span {(p : A)} ↦ Ideal.Quotient.mk _ h * x))
@@ -5844,6 +6503,8 @@ theorem reduced_mod_prime_of_regular_away (A : Type) [CommRing A] [IsDomain A]
 
 /-- A nonempty smooth principal open in a finite-type integer domain gives
 reduced special fibers at all rational primes outside one integer. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem good_fibers_of_smooth_principal_open (A : Type) [CommRing A] [IsDomain A]
     [Algebra.FiniteType ℤ A] (h : A) (h0 : h ≠ 0) [hs : Algebra.Smooth ℤ (Localization.Away h)] :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ p : ℕ, p.Prime → ¬ p ∣ N → IsReduced (A ⧸ Ideal.span {(p : A)}) := by
@@ -5867,6 +6528,8 @@ open OMA.S_mo_361229
 
 /-- Under the hypotheses of the registered domain-transfer problem, the second
 ring is reduced in every characteristic. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem reduced_of_exact_completion_equiv {R S : Type} [CommRing R] [CommRing S]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R]
     (e : profCompl R ≃+* profCompl S) : IsReduced S := by
@@ -5893,6 +6556,8 @@ open Filter Topology
 
 /-- Integer algebra structures are unique; finite generation can be transported to
 the canonical structure used in a theorem quantified over arbitrary rings. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem canonical_int_finiteType (A : Type) [CommRing A] (u : Algebra ℤ A)
     (h : @Algebra.FiniteType ℤ A _ _ u) :
     @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra A) :=
@@ -5900,6 +6565,8 @@ theorem canonical_int_finiteType (A : Type) [CommRing A] (u : Algebra ℤ A)
 
 /-- A quotient of a finite-type integer algebra is finite type for its unique
 integer algebra structure, including localized models with multiple instances. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem quotient_int_finiteType (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (I : Ideal A) (u : Algebra ℤ (A ⧸ I)) : @Algebra.FiniteType ℤ (A ⧸ I) _ _ u := by
   let v : Algebra ℤ (A ⧸ I) := Ring.toIntAlgebra (A ⧸ I)
@@ -5910,6 +6577,8 @@ theorem quotient_int_finiteType (A : Type) [CommRing A] [Algebra.FiniteType ℤ 
 /-- A principal open meeting a minimal component has the full ambient
 closed-point dimension when those dimensions are uniform. A private closed
 point can be selected inside the prescribed open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem component_open_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (D : WithBot ℕ∞) (hD : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = D)
     (Q : minimalPrimes A) (hQ : ringKrullDim (A ⧸ Q.1) = D) (a : A) (ha : a ∉ Q.1) :
@@ -5953,6 +6622,8 @@ theorem component_open_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ
 the unit closed-point leading coefficient for finite-type arithmetic
 domains at their intrinsic Krull dimension. No asymptotic for a reducible
 ring is needed as input. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_transfer_of_domain_mass
     (massOne : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
       (d : ℕ), ringKrullDim A = (d + 1 : ℕ) →
@@ -6010,6 +6681,8 @@ end ProfiniteDomain.TwoComponentMass
 
 namespace ProfiniteDomain.Spreading
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def iteratedIntegerOpenEquiv (A : Type) [CommRing A] (z w : ℤ) :
     Localization.Away ((z * w : ℤ) : A) ≃+*
       Localization.Away (w : Localization.Away (z : A)) := by
@@ -6035,6 +6708,8 @@ open ProfiniteDomain.ArithmeticCoefficientFibers ProfiniteDomain.FiniteProductMa
 open OMA.S_mo_361229 Filter Topology
 
 /-- Closed-point mass at every exponent is preserved by an abstract ring equivalence. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem normalizedMass_congr {A B : Type} [CommRing A] [CommRing B] (e : A ≃+* B) (d : ℕ) :
     normalizedMass A d = normalizedMass B d := by
   funext t
@@ -6048,6 +6723,8 @@ theorem normalizedMass_congr {A B : Type} [CommRing A] [CommRing B] (e : A ≃+*
       rw [Nat.card_congr (Ideal.quotientEquiv m.asIdeal (closedEquiv e m).asIdeal e rfl).toEquiv]
     _ = _ := (closedEquiv e).tsum_eq (pointWeight B d t)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem summable_quotient (A : Type) [CommRing A] (Q : Ideal A) (d : ℕ) (t : ℝ)
     (hs : Summable (pointWeight A d t)) : Summable (pointWeight (A ⧸ Q) d t) := by
   let j := fun m : MaximalSpectrum (A ⧸ Q) => (quotientClosedPointsEquiv A Q m).1
@@ -6061,6 +6738,8 @@ private theorem summable_quotient (A : Type) [CommRing A] (Q : Ideal A) (d : ℕ
 /-- On the positive series the weight of any principal open is bounded by
 the weight of the original ring, including opens in an already punctured
 component. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem open_weight_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (a : A) (d : ℕ) (t : ℝ) (hs : Summable (pointWeight A d t)) :
     Summable (pointWeight (Localization.Away a) d t) ∧
@@ -6079,6 +6758,8 @@ theorem open_weight_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
 
 /-- The two disjoint components may independently discard additional closed
 subsets before their order-one estimates are applied. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem domain_of_component_subopen_masses (A : Type) [CommRing A] [Nontrivial A]
     [Algebra.FiniteType ℤ A] [IsReduced A] (d : ℕ)
     (hA : Tendsto (normalizedMass A d) (𝓝[>] (0 : ℝ)) (𝓝 1))
@@ -6131,6 +6812,8 @@ theorem domain_of_component_subopen_masses (A : Type) [CommRing A] [Nontrivial A
 
 /-- Closed points of D(zw) have the same local dimensions as their
 contractions to D(z). -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem uniform_stalk_on_smaller_open (R : Type) [CommRing R] [Algebra.FiniteType ℤ R]
     (z w : ℤ) (D : WithBot ℕ∞)
     (h : ∀ m : MaximalSpectrum (Localization.Away (z : R)), ringKrullDim (Stalk m) = D)
@@ -6152,6 +6835,8 @@ theorem uniform_stalk_on_smaller_open (R : Type) [CommRing R] [Algebra.FiniteTyp
 /-- The characteristic-zero part of the registered problem requires only
 one mass-one integer open for each individual arithmetic domain. The source
 and the two domain pieces of a reducible target may choose different integers. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_transfer_of_domain_integer_open_mass
     (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
       (d : ℕ), ringKrullDim A = (d + 1 : ℕ) → ∃ w : ℤ, w ≠ 0 ∧
@@ -6240,6 +6925,8 @@ open ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
 
 /-- Splitting closed points between D(a) and V(a) gives the two entire
 Dirichlet series, with their original residue cardinalities. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem principal_boundary_partition (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (a : A) (d : ℕ) (t : ℝ)
     (hclosed : Summable (pointWeight (A ⧸ Ideal.span {a}) d t))
@@ -6277,6 +6964,8 @@ theorem principal_boundary_partition (A : Type) [CommRing A] [Algebra.FiniteType
 
 /-- An order-one dense open and a summable boundary of order zero give
 order one for the original ring. Ambient summability follows from the two pieces. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_one_of_negligible_boundary (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (a : A) (d : ℕ)
     (hs : ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (A ⧸ Ideal.span {a}) d t))
@@ -6302,6 +6991,8 @@ open Filter Topology
 /-- Overlaps between finitely many closed pieces can only increase the sum
 of their nonnegative point weights. A section chooses one occurrence of
 each ambient point, preserving the full finite residue field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem finite_closed_cover_weight_le {ι : Type} [Fintype ι]
     (A : Type) [CommRing A] (I : ι → Ideal A)
     (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
@@ -6336,6 +7027,8 @@ theorem finite_closed_cover_weight_le {ι : Type} [Fintype ι]
 
 /-- A finite closed cover by negligible pieces is negligible, even when
 several pieces meet or the original ring is nonreduced. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem zero_mass_of_finite_closed_cover {ι : Type} [Fintype ι]
     (A : Type) [CommRing A] (I : ι → Ideal A)
     (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
@@ -6363,6 +7056,8 @@ theorem zero_mass_of_finite_closed_cover {ι : Type} [Fintype ι]
 
 /-- It suffices to estimate the reduced irreducible components of a
 Noetherian closed boundary. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem zero_mass_of_minimal_components (A : Type) [CommRing A] [IsNoetherianRing A] (d : ℕ)
     (hs : ∀ P : minimalPrimes A, ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight (A ⧸ P.1) d t))
     (hz : ∀ P : minimalPrimes A, Tendsto (normalizedMass (A ⧸ P.1) d) (𝓝[>] (0 : ℝ)) (𝓝 0)) :
@@ -6388,6 +7083,8 @@ open ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
 /-- Over the product integer, every remaining closed point belongs to at
 least one of the prescribed integer opens on the components. Each chosen
 lift has the same residue field as the original closed point. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_open_cover_weight_le {ι : Type} [Fintype ι]
     (A : Type) [CommRing A] [Algebra.FiniteType ℤ A] (I : ι → Ideal A)
     (cover : ∀ m : MaximalSpectrum A, ∃ i, I i ≤ m.asIdeal)
@@ -6457,6 +7154,8 @@ theorem integer_open_cover_weight_le {ι : Type} [Fintype ι]
 
 /-- A finite set of independently chosen component opens with order zero
 produces a single nonzero integer open of the whole boundary with order zero. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_zero_mass_integer_open_of_component_opens (A : Type) [CommRing A]
     [Algebra.FiniteType ℤ A] (d : ℕ)
     (h : ∀ P : minimalPrimes A, ∃ z : ℤ, z ≠ 0 ∧
@@ -6506,6 +7205,8 @@ open Filter Topology
 
 /-- Raising the real Dirichlet exponent preserves an order-zero estimate
 because every finite residue field has at least one element. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem negligible_of_larger_exponent (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (k D : ℕ) (hk : k ≤ D)
     (hs : ∀ᶠ t in 𝓝[>] (0 : ℝ), Summable (pointWeight A k t))
@@ -6535,6 +7236,8 @@ theorem negligible_of_larger_exponent (A : Type) [CommRing A] [Algebra.FiniteTyp
 
 /-- The dimension of a principal open is bounded by that of the original
 finite-type integer algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dimension_principal_open_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (a : A) : ringKrullDim (Localization.Away a) ≤ ringKrullDim A := by
   apply (ringKrullDim_le_iff_isMaximal_height_le _).mpr
@@ -6550,6 +7253,8 @@ theorem dimension_principal_open_le (A : Type) [CommRing A] [Algebra.FiniteType 
 /-- Every finite-type arithmetic ring of dimension strictly below D has a
 single nonzero integer after whose inversion its order-D point mass is zero.
 All further integer restrictions work as well. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_negligible_integer_open_of_dimension_gap (A : Type) [CommRing A]
     [Algebra.FiniteType ℤ A] (D : ℕ) (gap : ringKrullDim A + 1 ≤ (D : WithBot ℕ∞)) :
     ∃ n : ℤ, n ≠ 0 ∧ ∀ m : ℤ, n ∣ m →
@@ -6618,6 +7323,8 @@ variable (A Q : Type*) [CommRing A] [CommRing Q] [Algebra A Q]
 variable [IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) Q]
 
 /-- Nonzero integer scalars become units in the generic localization. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integer_generic_image_isUnit (z : ℤ) (hz : z ≠ 0) :
     IsUnit (algebraMap A Q (z : A)) :=
   IsLocalization.map_units Q
@@ -6626,6 +7333,8 @@ theorem integer_generic_image_isUnit (z : ℤ) (hz : z ≠ 0) :
 
 /-- The canonical map from one integer open to the generic localization,
 viewed as an integer-algebra map. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def integerOpenToGeneric (z : ℤ) (hz : z ≠ 0) :
     Localization.Away (z : A) →ₐ[ℤ] Q := by
   let L := Localization.Away (z : A)
@@ -6636,6 +7345,8 @@ noncomputable def integerOpenToGeneric (z : ℤ) (hz : z ≠ 0) :
       (Subsingleton.elim (f.comp (algebraMap ℤ L)) (algebraMap ℤ Q)) n }
 
 @[simp]
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpenToGeneric_algebraMap (z : ℤ) (hz : z ≠ 0) (a : A) :
     integerOpenToGeneric A Q z hz (algebraMap A (Localization.Away (z : A)) a) =
       algebraMap A Q a :=
@@ -6643,6 +7354,8 @@ theorem integerOpenToGeneric_algebraMap (z : ℤ) (hz : z ≠ 0) (a : A) :
     (g := algebraMap A Q) (z : A) (integer_generic_image_isUnit A Q z hz) a
 
 /-- In a characteristic-zero domain the canonical integer-open map is injective. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpenToGeneric_injective [IsDomain A] [CharZero A]
     (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A Q z hz) := by
   let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
@@ -6667,6 +7380,8 @@ theorem integerOpenToGeneric_injective [IsDomain A] [CharZero A]
 /-- Every finitely generated integer subalgebra of the generic localization
 is contained in the image of one principal integer open. One common integer
 clears all generators, and the algebraic range then contains their whole algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_contains_fg_subalgebra (B : Subalgebra ℤ Q) (hB : B.FG) :
     ∃ (z : ℤ) (hz : z ≠ 0), B ≤ (integerOpenToGeneric A Q z hz).range := by
   classical
@@ -6704,6 +7419,8 @@ theorem exists_integer_open_contains_fg_subalgebra (B : Subalgebra ℤ Q) (hB : 
 /-- A finitely generated integer subalgebra of the generic localization
 actually embeds into one integer open, with the inclusion into the generic
 ring recovered by composing with the canonical localization map. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_integer_open_lift_fg_subalgebra [IsDomain A] [CharZero A]
     (B : Subalgebra ℤ Q) (hB : B.FG) :
     ∃ (z : ℤ) (hz : z ≠ 0),
@@ -6730,6 +7447,8 @@ variable (A T : Type*) [CommRing A] [CommRing T] [Algebra A T]
 
 /-- A principal integer open embeds in the common generic algebra whenever the
 original model does. This allows products of fields in the generic algebra. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_injective_of_model_injective (hA : Function.Injective (algebraMap A T))
     (z : ℤ) (hz : z ≠ 0) : Function.Injective (integerOpenToGeneric A T z hz) := by
   let L := Localization.Away (z : A)
@@ -6745,6 +7464,8 @@ theorem integerOpen_injective_of_model_injective (hA : Function.Injective (algeb
     simpa only [f, L, integerOpenToGeneric_algebraMap] using h
 
 /-- A subalgebra containing a model and the inverse of z contains its full integer open. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_range_le (z : ℤ) (hz : z ≠ 0) (U : Subalgebra ℤ T)
     (hm : ∀ x : A, algebraMap A T x ∈ U) (hu : IsUnit (z : U)) :
     (integerOpenToGeneric A T z hz).range ≤ U := by
@@ -6764,6 +7485,8 @@ theorem integerOpen_range_le (z : ℤ) (hz : z ≠ 0) (U : Subalgebra ℤ T)
   exact (RingHom.congr_fun he x) ▸ (g x).property
 
 /-- Divisors of a principal integer open's denominator are units in its image. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_range_unit_of_dvd {z w : ℤ} (hw : w ≠ 0) (hd : z ∣ w) :
     IsUnit (z : (integerOpenToGeneric A T w hw).range) := by
   let L := Localization.Away (w : A)
@@ -6772,6 +7495,8 @@ theorem integerOpen_range_unit_of_dvd {z w : ℤ} (hw : w ≠ 0) (hd : z ∣ w) 
   have hh := h.map (integerOpenToGeneric A T w hw).rangeRestrict
   simpa only [map_intCast] using hh
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem integerOpen_range_mono {z w : ℤ} (hz : z ≠ 0) (hw : w ≠ 0) (hd : z ∣ w) :
     (integerOpenToGeneric A T z hz).range ≤ (integerOpenToGeneric A T w hw).range :=
   integerOpen_range_le A T z hz _
@@ -6781,6 +7506,8 @@ theorem integerOpen_range_mono {z w : ℤ} (hz : z ≠ 0) (hw : w ≠ 0) (hd : z
 /-- Two finite-type integer models of the same generic algebra, both embedded in it,
 agree after inverting one nonzero integer. The conclusion identifies the entire models
 on the open, including all generic components at once. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_common_integer_open (B : Type*) [CommRing B] [Algebra B T]
     [IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors ℤ)) T]
     [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B]
@@ -6817,6 +7544,8 @@ namespace ProfiniteDomain.Spreading
 
 /-- In a subring whose fraction field is a number field, inverting the nonzero
 integers already gives the entire fraction field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem numberField_fraction_isIntegerGeneric (A K : Type*) [CommRing A] [IsDomain A]
     [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
     IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) K := by
@@ -6845,6 +7574,8 @@ theorem numberField_fraction_isIntegerGeneric (A K : Type*) [CommRing A] [IsDoma
 
 /-- A finite-type subring of a number field with that fraction field agrees with its
 ring of integers after a single nonzero rational integer is inverted. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_numberRing_integer_open (A K : Type*) [CommRing A] [IsDomain A]
     [Algebra.FiniteType ℤ A] [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
     ∃ n : ℤ, n ≠ 0 ∧ Nonempty (Localization.Away (n : A) ≃+*
@@ -6859,6 +7590,8 @@ namespace ProfiniteDomain.Spreading
 
 /-- Every nonzero prime of a one-dimensional affine characteristic-zero integer
 domain is maximal with finite residue. Thus the rational generic fiber is a field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem isField_integer_generic_of_dimension_one (A B : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A]
     [CommRing B] [Nontrivial B] [Algebra A B] [Algebra ℚ B]
@@ -6888,17 +7621,21 @@ theorem isField_integer_generic_of_dimension_one (A B : Type) [CommRing A] [IsDo
     rw [hz, Ideal.map_bot]
   exact Ring.isField_iff_maximal_bot.mpr (ht ▸ hM)
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 private theorem finite_rat_module_of_finite (E : Type*) [AddCommGroup E]
     {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
   (Subsingleton.elim m n) ▸ h
 
 open scoped TensorProduct
-attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- Each characteristic-zero, dimension-at-most-one affine integer domain has a number
 field as fraction field. This applies separately to the horizontal components. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem fraction_numberField_of_dimension_one (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] [Ring.KrullDimLE 1 A] : NumberField (FractionRing A) := by
   classical
+  letI : Algebra A (ℚ ⊗[ℤ] A) := Algebra.TensorProduct.rightAlgebra
   let B := ℚ ⊗[ℤ] A
   let M := Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)
   have hm : M ≤ nonZeroDivisors A := by
@@ -6928,6 +7665,8 @@ open OMA.S_mo_361229 Filter Topology
 
 /-- The relative-dimension-zero arithmetic leading coefficient follows
 unconditionally from the Dedekind zeta pole of the fraction number field. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_one_integer_open_of_dimension_one (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] (hd : ringKrullDim A = (1 : WithBot ℕ∞)) :
     ∃ z : ℤ, z ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (z : A)) 1)
@@ -6947,6 +7686,8 @@ theorem mass_one_integer_open_of_dimension_one (A : Type) [CommRing A] [IsDomain
 
 /-- Only the positive-relative-dimensional arithmetic domain estimate remains
 in the characteristic-zero case of the registered problem. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_transfer_of_positive_relative_mass
     (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
       (k : ℕ), ringKrullDim A = ((k + 1) + 1 : ℕ) → ∃ w : ℤ, w ≠ 0 ∧
@@ -6974,6 +7715,8 @@ open ProfiniteDomain.RealPointMass Filter Topology
 /-- Removing a negligible principal boundary from an order-one ring
 retains order one. Positive ambient mass supplies convergence of both
 restricted positive sums. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_one_on_open_of_negligible_boundary (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (a : A) (d : ℕ)
     (hz : Tendsto (normalizedMass (A ⧸ Ideal.span {a}) d) (𝓝[>] (0 : ℝ)) (𝓝 0))
@@ -6999,6 +7742,8 @@ theorem mass_one_on_open_of_negligible_boundary (A : Type) [CommRing A] [Algebra
 /-- An isomorphism of principal opens transports order one between two
 models whenever the complementary boundary masses are negligible. Only
 the receiving ring needs an explicit boundary summability hypothesis. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem mass_one_of_equiv_principal_opens {A B : Type} [CommRing A] [CommRing B]
     [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B] (a : A) (b : B)
     (e : Localization.Away a ≃+* Localization.Away b) (d : ℕ)
@@ -7022,6 +7767,8 @@ open OMA.S_mo_361229 ProfiniteDomain.Decomposition ProfiniteDomain.Components
 open ProfiniteDomain.RealPointMass ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
 
 /-- A single function separates one minimal component from all the others. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem exists_private_function (A : Type) [CommRing A] [IsNoetherianRing A]
     (Q : minimalPrimes A) :
     ∃ x : A, x ∉ Q.1 ∧ ∀ P : minimalPrimes A, P ≠ Q → x ∈ P.1 := by
@@ -7045,6 +7792,8 @@ theorem exists_private_function (A : Type) [CommRing A] [IsNoetherianRing A]
 
 /-- At every closed point of the private open the local prime interval in
 the minimal quotient agrees with the ambient interval. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     (D : WithBot ℕ∞) (hD : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = D)
     (Q : minimalPrimes A) (f : A) (hpriv : ∀ P : minimalPrimes A, P ≠ Q → f ∈ P.1)
@@ -7072,6 +7821,8 @@ theorem private_open_uniform_dimension (A : Type) [CommRing A] [Algebra.FiniteTy
     _ = ringKrullDim (Stalk s) := he.symm
     _ = D := hD s
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem dimension_of_uniform_stalks (A : Type) [CommRing A] [Nontrivial A]
     (D : WithBot ℕ∞) (h : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = D) :
     ringKrullDim A = D := by
@@ -7088,6 +7839,8 @@ theorem dimension_of_uniform_stalks (A : Type) [CommRing A] [Nontrivial A]
 
 /-- Combining a principal open with another principal open of the base ring
 amounts to inverting the product. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def twoPrincipalOpenEquiv (A : Type) [CommRing A] (x y : A) :
     Localization.Away (x * y) ≃+* Localization.Away (algebraMap A (Localization.Away x) y) := by
   let B := Localization.Away x
@@ -7095,6 +7848,8 @@ noncomputable def twoPrincipalOpenEquiv (A : Type) [CommRing A] (x y : A) :
   letI : IsLocalization.Away (x * y) C := IsLocalization.Away.mul' B C x y
   exact (IsLocalization.algEquiv (Submonoid.powers (x*y)) _ C).toRingEquiv
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 noncomputable def principalIntegerOpenEquiv (A : Type) [CommRing A] (x : A) (w : ℤ) :
     Localization.Away (x * (w : A)) ≃+* Localization.Away (w : Localization.Away x) := by
   let B := Localization.Away x
@@ -7108,6 +7863,8 @@ noncomputable def principalIntegerOpenEquiv (A : Type) [CommRing A] (x : A) (w :
 /-- It suffices to have one order-one integer open for domains with uniform
 closed stalk dimension. A private open of each selected component has this
 property, simultaneously with any additional disjointness condition. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_transfer_of_uniform_domain_integer_open_mass
     (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
       (d : ℕ), ringKrullDim A = (d + 1 : ℕ) →
@@ -7194,6 +7951,8 @@ theorem charZero_domain_transfer_of_uniform_domain_integer_open_mass
 
 /-- Relative dimension zero uses the Dedekind pole. Only domains of
 positive relative dimension with uniform closed stalks need analytic input. -/
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_transfer_of_positive_uniform_mass
     (massOpen : ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
       (k : ℕ), ringKrullDim A = ((k + 1) + 1 : ℕ) →
@@ -7216,6 +7975,8 @@ namespace ProfiniteDomain.TwoComponentMass
 open OMA.S_mo_361229 ProfiniteDomain.Decomposition ProfiniteDomain.Components
 open ProfiniteDomain.RealPointMass ProfiniteDomain.ArithmeticCoefficientFibers Filter Topology
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem charZero_domain_of_local_component_mass
     {R S : Type} [CommRing R] [CommRing S] [IsDomain R] [CharZero R]
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S)
@@ -7307,6 +8068,8 @@ theorem charZero_domain_of_local_component_mass
 
 end ProfiniteDomain.TwoComponentMass
 
+set_option maxHeartbeats 2000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1.H2 := by
   intro R S _ _ _ _ _ _ e localMass
   suffices hs : IsDomain S from ((OMA.R_mo_361229_R1.isDomain_iff_reduced_one_component S).mp hs).2
