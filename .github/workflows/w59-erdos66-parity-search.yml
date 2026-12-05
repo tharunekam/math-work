@@ -1,0 +1,44 @@
+name: Erdős 66 half-integral search
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos66/search/parity-run.json'
+permissions:
+  contents: write
+concurrency:
+  group: w59-erdos66-half-integral-search
+  cancel-in-progress: false
+jobs:
+  parity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      SEARCH: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      BRANCH: research/math-fleet/w59
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: computation
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w59
+          path: checkpoints
+          sparse-checkout: |
+            research/math-fleet/workers/w59/runs/20261205-erdos66/search
+            research/math-fleet/workers/w59/runs/20261205-erdos66/receipts
+      - name: Install the pinned integer optimizer
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/parity-venv"
+          "$RUNNER_TEMP/parity-venv/bin/python" -m pip install --only-binary=:all: ortools==9.11.4210
+      - name: Check feasible and infeasible fixtures and search for strict improvements
+        run: |
+          set -euo pipefail
+          git -C checkpoints config user.name 'github-actions[bot]'
+          git -C checkpoints config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          "$RUNNER_TEMP/parity-venv/bin/python" "computation/$SEARCH/hosted_parity.py" smoke
+          "$RUNNER_TEMP/parity-venv/bin/python" -u "computation/$SEARCH/hosted_parity.py" run

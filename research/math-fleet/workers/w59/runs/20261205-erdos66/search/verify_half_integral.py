@@ -7,7 +7,7 @@ from math import isqrt
 from pathlib import Path
 
 
-def check(donor_path, point_path):
+def check(donor_path, point_path, *, original_core=True):
     raw = donor_path.read_bytes()
     donor = json.loads(raw)
     spec = json.loads(point_path.read_bytes())
@@ -55,13 +55,14 @@ def check(donor_path, point_path):
             raise ValueError(f"row {n} outside scaled interval: {count} vs [{lo}, {hi}]")
         on_lower += count == lo
         on_upper += count == hi
-    # Each clause is checked from the recomputed sparse coefficients.
-    core = {3843: (14, {3821, 3834}), 4056: (30, {3834}),
-            4115: (16, {3834, 3877}), 4193: (32, {3821, 3877})}
-    for n, (value, positions) in core.items():
-        active = {j for j in half if n >= j and n - j in full}
-        if active != positions or ((word >> (width * n)) & mask) != 4 * value:
-            raise ValueError(f"rounding obstruction mismatches row {n}")
+    if original_core:
+        # Each clause is checked from the recomputed sparse coefficients.
+        core = {3843: (14, {3821, 3834}), 4056: (30, {3834}),
+                4115: (16, {3834, 3877}), 4193: (32, {3821, 3877})}
+        for n, (value, positions) in core.items():
+            active = {j for j in half if n >= j and n - j in full}
+            if active != positions or ((word >> (width * n)) & mask) != 4 * value:
+                raise ValueError(f"rounding obstruction mismatches row {n}")
     if half and 2 * min(half) < horizon:
         raise ValueError("nonlinear pair of half coordinates may contribute")
     return dict(kind=spec["kind"], first_row=64, last_row=horizon - 1,
@@ -73,5 +74,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("donor", type=Path)
     parser.add_argument("point", type=Path)
+    parser.add_argument("--rows-only", action="store_true",
+                        help="verify a different point without the original nine-half core")
     args = parser.parse_args()
-    print(json.dumps(check(args.donor, args.point), sort_keys=True))
+    print(json.dumps(check(args.donor, args.point, original_core=not args.rows_only), sort_keys=True))

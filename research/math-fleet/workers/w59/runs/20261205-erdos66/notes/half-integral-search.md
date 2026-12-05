@@ -1,0 +1,7 @@
+# Denominator-two constructive search
+
+The search starts from the checked nine-half H4383 relaxation and tries to replace it by one with fewer fractional memberships. A trial frees a selected tail of coordinates at least 2192. Each mutable membership is 0, 1/2 or 1, and every registered row is an exact integer linear constraint on the doubled memberships because no two mutable coordinates can sum to a registered row. CP-SAT minimizes the number of half coordinates under a strict budget. The fixture checks a feasible model and an infeasible binary rounding model before the timed search.
+
+From the search directory, with Python 3.12 and `ortools==9.11.4210`, run `python hosted_parity.py smoke`. The hosted trial plan in `parity-run.json` records the random seed, time budgets and worker count. Every prospective improvement is checked by a direct ordered-pair computation and a carry-free integer square. All roundings of each improved point are tested; a Boolean solution is independently verified by both existing H4383 certificate checkers before publication.
+
+Fractional certificates and receipts are committed only after refreshing w59 and confirming a strict decrease. The Boolean record remains independent. Replay a later fractional certificate with `python verify_half_integral.py --rows-only intermediate/horizon-4382.json relaxations/horizon-4383-half-integral-08.json`, substituting the actual certificate filename. No search state is committed on a failed trial.
