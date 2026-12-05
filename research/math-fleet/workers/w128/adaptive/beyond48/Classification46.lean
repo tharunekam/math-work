@@ -86,5 +86,47 @@ theorem upper46 (classification : Branch [] []) {s : Nat → Bool} (free : Free 
   change count s 45 45 ≤ 23 at right
   omega
 
+
+/-- Casting the interval in either direction reduces the target to the four
+possible dense first-half counts and their suffix upper bounds. -/
+theorem densitySweep
+    (width45 : ∀ {v : Nat → Bool}, Free v 45 → count v 0 45 ≤ 24)
+    (cost21 : ∀ {v : Nat → Bool}, Free v 90 → count v 0 45 = 21 → count v 45 45 ≤ 19)
+    (cost22 : ∀ {v : Nat → Bool}, Free v 90 → count v 0 45 = 22 → count v 45 45 ≤ 18)
+    (cost23 : ∀ {v : Nat → Bool}, Free v 90 → count v 0 45 = 23 → count v 45 45 ≤ 17)
+    (cost24 : ∀ {v : Nat → Bool}, Free v 90 → count v 0 45 = 24 → count v 45 45 ≤ 16)
+    {s : Nat → Bool} (free : Free s 90) : count s 0 90 ≤ 40 := by
+  have fromDense {v : Nat → Bool} (hv : Free v 90) (enough : 21 ≤ count v 0 45) :
+      count v 0 90 ≤ 40 := by
+    have short : Free v 45 := by
+      intro a d hd hend
+      exact hv a d hd (by omega)
+    have top := width45 short
+    have choices : count v 0 45 = 21 ∨ count v 0 45 = 22 ∨ count v 0 45 = 23 ∨ count v 0 45 = 24 := by omega
+    have parts := count_append v 0 45 45
+    change count v 0 90 = count v 0 45 + count v 45 45 at parts
+    rcases choices with a | a | a | a
+    · have := cost21 hv a; omega
+    · have := cost22 hv a; omega
+    · have := cost23 hv a; omega
+    · have := cost24 hv a; omega
+  by_cases left : 21 ≤ count s 0 45
+  · exact fromDense free left
+  by_cases right : 21 ≤ count s 45 45
+  · have hf := @reverse_free s 89 free
+    have rc := reverse_count s 89 0 45 (by decide)
+    change count (fun i => s (89-i)) 0 45 = count s 45 45 at rc
+    have den : 21 ≤ count (fun i => s (89-i)) 0 45 := by
+      rw [rc]
+      exact right
+    have back := fromDense hf den
+    rw [reverse_count s 89 0 90 (by decide)] at back
+    exact back
+  have parts := count_append s 0 45 45
+  change count s 0 90 = count s 0 45 + count s 45 45 at parts
+  omega
+
+#print axioms densitySweep
+
 #print axioms upper46
 end FourTermInterval.AffineCover.Classification46
