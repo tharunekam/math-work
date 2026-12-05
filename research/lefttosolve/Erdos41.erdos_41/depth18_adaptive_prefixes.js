@@ -52,6 +52,10 @@ async function adaptiveSearch(options, strictSearch, checkWitness, onCheckpoint)
   }
 
   function compare(a, b) {
+    if (a.explorationPrice && b.explorationPrice) {
+      const delta = a.explorationPrice[0] * b.explorationPrice[1] - b.explorationPrice[0] * a.explorationPrice[1];
+      if (delta !== 0) return delta;
+    }
     for (let j = 6; j >= 0; j--) {
       if (a.deep[j] !== b.deep[j]) return b.deep[j] - a.deep[j];
     }
@@ -61,7 +65,7 @@ async function adaptiveSearch(options, strictSearch, checkWitness, onCheckpoint)
 
   let best = options.initialWitness;
   const reports = [], improvements = [];
-  let parents = [], visited = 0;
+  let parents = options.initialParents || [], visited = 0;
   for (let generation = 0; generation < options.generations; generation++) {
     const records = [], depthTotals = Array(19).fill(0);
     let rollingHash = 2166136261, attempts = 0;
@@ -71,14 +75,16 @@ async function adaptiveSearch(options, strictSearch, checkWitness, onCheckpoint)
       const seed = create(parent);
       if (!seed) continue;
       const initial = best.price.slice();
-      const result = strictSearch(seed, initial[0], initial[1], 18);
+      const bound = options.explorationPrice || initial;
+      const result = strictSearch(seed, bound[0], bound[1], 18);
       visited += result.visited;
       for (let j = 0; j <= 18; j++) depthTotals[j] += result.by_depth[j];
       const trace = seed.concat(result.visited, result.best_price).join(",") + ";";
       for (let j = 0; j < trace.length; j++) rollingHash = Math.imul(rollingHash ^ trace.charCodeAt(j), 16777619) >>> 0;
       const observation = {seed, deep: result.by_depth.slice(11,18), visited: result.visited};
+      if (options.explorationPrice) observation.explorationPrice = result.best_price;
       records.push(observation);
-      if (result.best) {
+      if (result.best && result.best_price[0] * initial[1] < initial[0] * result.best_price[1]) {
         best = checkWitness(result.best, 18);
         improvements.push({generation, sample: records.length, initial, seed, ...best});
         await onCheckpoint({options, reports, improvements, best, visited, partialGeneration: generation, partialSamples: records.length});
