@@ -1,0 +1,51 @@
+{
+  "kind": "Historical source comparison and independent finite arithmetic replay",
+  "problem": "oeis-a263190",
+  "source": "https://oeis.org/A263190",
+  "status": "MERGED",
+  "upstream_pr": "https://github.com/lefttosolve2/open-math-agents/pull/175994",
+  "landing": "194dbc0b37275babe0c9f9c055628e3821fb0a80",
+  "target": "proofs/oeis-a263190.lean",
+  "proof": {
+    "git_blob": "0d6aa736b0485d532c52af8ed1c70b4e03221643",
+    "bytes": 161631,
+    "sha256": "7d5c745866be6d49ff0a73abf4b3e30dc904da29bb3e9d431ec2b40ad6841059"
+  },
+  "catalog": {
+    "sequence_author": "Paul D. Hanna, 2015-10-12",
+    "existing_computational_check": "Sean A. Irvine, 2015-10-21, observations through a(1000).",
+    "source_text": "https://github.com/oeis/oeisdata/blob/main/seq/A263/A263190.seq",
+    "source_text_sha256": "16cd2de280929bf8c2ce210c1a83d66602789749daa2adf770f37e1b260df3d6",
+    "table_author": "Paul D. Hanna",
+    "table": "https://oeis.org/A263190/b263190.txt",
+    "table_bytes": 126924,
+    "table_sha256": "22e63a6e4a919eab07035246071983c98b42123d443661f0282e3908cd21752c"
+  },
+  "statement": {
+    "author": "julianibarz",
+    "git_blob": "8e56e06d5a0a1e6c63b9470e99351461223530bc",
+    "scope": "Existence of an integral formal series with [x^(n-1)]A^(n²)=(n!)² for all n≥1. Every such series has normalized limit 1/e, all coefficients nonnegative, and for k>0 its kth coefficient is odd precisely when k=2m+1 with no consecutive 1s in the binary expansion of m."
+  },
+  "proof_assembly": "OMA.solution has the exact type of OMA.S_oeis_a263190.main. It applies OMA.R_oeis_a263190_R1.main to ChildH1.solution, ChildH2.solution and ChildH3.solution. The final reduction inverts the factorial convolution by the exponential inverse. The finite table below is an audit of the input and indexing only.",
+  "arithmetic_replay": {
+    "checker_commit": "c55647ffb172fa19be02e3d7579f2311a21b0feb",
+    "checker_git_blob": "04a3ffe59164760515d0c70f7b0048d879c9d4ce",
+    "checker_sha256": "27c104334ee5ca8bbc006759f98302ea571e97dad6fd8555eb936113fe976666",
+    "input_setup": "Save the source table as bfile.txt next to check_source_table.py.",
+    "command": "python3 check_source_table.py",
+    "exit": 0,
+    "indices": [
+      0,
+      265
+    ],
+    "comparisons": 266,
+    "negative_terms": 0,
+    "odd_terms_at_positive_indices": 38,
+    "zero_indices": [
+      2
+    ],
+    "parity_mismatches": 0,
+    "algorithm": "For the known prefix P(0)=1, compute [x^j]P^m using P(P^m)'=mP'P^m. Determine the next coefficient from its diagonal identity using exact integers; compare it with Hanna's published table."
+  },
+  "credit_scope": "Existing landed proof and credited contributors are unchanged. This author-side audit supplies no independent platform review or additional claim of priority."
+}
