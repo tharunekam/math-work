@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 90
     env:
       CHECKER_REF: 72b0f97d0723ed9afd3ead352e4435c33091d7d7
@@ -70,14 +70,15 @@ jobs:
           set -euo pipefail
           test "$(git -C ../worker rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git rev-parse HEAD)" = "$FORMAL"
+          test "$(uname -m)" = aarch64
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
-          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
-          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
+          archive="$RUNNER_TEMP/lean-4.33.1-linux_aarch64.tar.zst"
+          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum --check
           tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
           rm -- "$archive"
-          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
+          bin="$RUNNER_TEMP/lean-4.33.1-linux_aarch64/bin"
           echo "$bin" >> "$GITHUB_PATH"
           export PATH="$bin:$PATH"
           mkdir -p ../results
@@ -116,6 +117,7 @@ jobs:
           proof = Path(os.environ["ITEM"])
           record = {
               "proof_path": str(proof),
+              "platform": dict(zip(("sysname", "nodename", "release", "version", "machine"), os.uname())),
               "proof_sha256": hashlib.sha256(proof.read_bytes()).hexdigest(),
               "bytes": proof.stat().st_size,
               "memory_scope": (out / "memory-scope.txt").read_text().strip(),
