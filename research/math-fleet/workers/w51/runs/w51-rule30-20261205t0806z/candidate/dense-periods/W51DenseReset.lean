@@ -27,6 +27,9 @@ private def Certified (mode : Bool) (i x : Nat) : Prop :=
     mark mode i x=mark mode j y+1) ∧
   (if mode then 0<mark mode i x ∧ mark mode i x≤11 else mark mode i x≤14)
 
+private instance (mode : Bool) (i x : Nat) : Decidable (Certified mode i x) := by
+  cases mode <;> unfold Certified <;> dsimp only <;> infer_instance
+
 set_option maxRecDepth 12000 in
 set_option maxHeartbeats 10000000 in
 private theorem table : ∀ (mode : Bool) (i : Fin 15) (x : Fin 64), Certified mode i.val x.val :=

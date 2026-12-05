@@ -3,6 +3,8 @@ import Rule30Gap16Maximum
 import Rule30Gap16Count
 import Rule30Gap16SharpTime
 
+/-! Sharp observer counts and onset thresholds for the sixteen-column western return. -/
+
 namespace W51.Rule30Western16
 open W51.Gap16Packed.Arrival W51.Gap16Packed.Spacetime W51.Gap16Packed.SpacetimeArrival
 

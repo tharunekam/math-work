@@ -41,14 +41,14 @@ private theorem eventual_dyadic (R : ℕ) : ∃ d, Prefix d (d+2^R) R := by
   refine ⟨2^R, ?_⟩
   intro j hj
   have depth : 2^j ≤ 2^R := Nat.pow_le_pow_right (by decide) hj
-  have rec (k : ℕ) : west j (2^R+k*2^j) = west j (2^R) := by
+  have repeat_clock (k : ℕ) : west j (2^R+k*2^j) = west j (2^R) := by
     induction k with
     | zero => simp
     | succ k ih =>
       rw [Nat.succ_mul, ← Nat.add_assoc, west_clock j _ (by omega), ih]
   have factor : 2^R = 2^(R-j)*2^j := by rw [← pow_add, Nat.sub_add_cancel hj]
   calc
-    west j (2^R) = west j (2^R+2^(R-j)*2^j) := (rec (2^(R-j))).symm
+    west j (2^R) = west j (2^R+2^(R-j)*2^j) := (repeat_clock (2^(R-j))).symm
     _ = west j (2^R+2^R) := by rw [← factor]
 
 private theorem recover {α : Type*} {f : ℕ → α} {q P : ℕ} (positive : 0<q)

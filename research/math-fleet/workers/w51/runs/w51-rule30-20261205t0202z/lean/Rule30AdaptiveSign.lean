@@ -144,7 +144,8 @@ private theorem certify (p : Plan) (hp : p.bounded)
 
 private theorem query_bounds :
     anyOrder.bounded ∧ chronological.bounded ∧ chronological.fromAge 0 := by
-  dsimp only [anyOrder, chronological, q, E, W, Plan.bounded, Plan.fromAge] <;> decide
+  dsimp only [anyOrder, chronological, q, E, W, Plan.bounded, Plan.fromAge]
+  repeat' apply And.intro <;> decide
 
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 5000000 in
@@ -214,7 +215,7 @@ private theorem required_support (p : Plan) (correct : Correct p) (bounded : p.b
     intro b hb
     by_contra absent
     have test := List.all_eq_true.mp omissions b (List.mem_toFinset.mp hb)
-    have over := more_than 5 (without b) queries test (by
+    have too_many := more_than 5 (without b) queries test (by
       intro s hs
       obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hs
       obtain ⟨r,hr,inside⟩ := hit w hw

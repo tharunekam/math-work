@@ -32,8 +32,9 @@ private theorem physical (t j : ℕ) : (row t).testBit j = west j t := by
     cases j with
     | zero => rfl
     | succ j =>
-      have outside : west (j+1) 0=false :=
-        W51.TwoFronts.right_exterior 0 (((j+1 : ℕ) : ℤ)-(0:ℤ)) (by omega)
+      have outside : west (j+1) 0=false := by
+        change decide ((((j+1 : ℕ) : ℤ)-(0 : ℤ))=0)=false
+        exact decide_eq_false (by omega)
       rw [outside]
       change (1:ℕ).testBit j.succ=false
       rw [Nat.testBit_succ]

@@ -53,14 +53,19 @@ theorem injective : Function.Injective record := by
       apply congrArg Int.ofNat
       apply east_injective
       exact h
-    | negSucc e => simp at signs
+    | negSucc e =>
+      simp at signs
+      exact False.elim ((not_lt_of_ge (show (0 : ℤ)≤(d : ℤ) by positivity)) signs)
   | negSucc d =>
     cases v with
-    | ofNat e => simp at signs
+    | ofNat e =>
+      simp at signs
+      exact False.elim ((not_lt_of_ge (show (0 : ℤ)≤(e : ℤ) by positivity)) signs)
     | negSucc e =>
       have eq : WesternSeparation.trace (d+1) = WesternSeparation.trace (e+1) := by
         funext r
-        simpa [record,WesternSeparation.trace] using congrFun h r
+        change Rule30.state (d+1+r) (Int.negSucc d)=Rule30.state (e+1+r) (Int.negSucc e)
+        exact congrFun h r
       have nums := west_injective eq
       exact congrArg Int.negSucc (by omega)
 

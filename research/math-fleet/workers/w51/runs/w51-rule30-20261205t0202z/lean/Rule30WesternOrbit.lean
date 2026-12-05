@@ -27,7 +27,11 @@ private theorem dyadic_return (R : ℕ) : returns R (2^R) := by
       rw [W51.FrozenCorrection.west_zero,W51.FrozenCorrection.west_zero]
     | succ k ih =>
       have next := cutoff_double_strict (2^k) (Nat.two_pow_pos k)
-      rw [Nat.pow_succ,Nat.mul_comm (2^k) 2]
+      have transport {a b : ℕ} (ha : 0<a) (hb : 0<b) (e : a=b) : cutoff a ha=cutoff b hb := by
+        subst b
+        rfl
+      have h := transport (show 0<2*2^k by positivity) (Nat.two_pow_pos (k+1))
+        (show 2*2^k=2^(k+1) by rw [Nat.pow_succ,Nat.mul_comm])
       omega
   exact ⟨Nat.two_pow_pos _, (matching_iff_return _ _).mpr
     ((cutoff_gt_iff _ _ (Nat.two_pow_pos _)).mp (deeper R))⟩
@@ -176,7 +180,7 @@ theorem doubling_frontier (R : ℕ) :
     omega
   · intro frontier
     rcases next_period R with equal | double
-    · have divides : period (R+1) ∣ p := by rw [equal]; exact dvd_rfl
+    · have divides : period (R+1) ∣ p := by rw [equal]
       have still := (cutoff_iff_dvd (R+1) p hp).mpr divides
       omega
     · exact double

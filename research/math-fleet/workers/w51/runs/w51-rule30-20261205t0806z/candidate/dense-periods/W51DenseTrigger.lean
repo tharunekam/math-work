@@ -86,7 +86,7 @@ theorem returns_to_row37 (q : Nat) : sevenBlock q 37=37 := by
   rw [seven,cold]
   decide +kernel
 
-/-- Arbitrary concatenations of the seven-black blocks admit the same
+/-- Arbitrary concatenations of the seven-black blocks return to the same
 nonpermanent starting row at every subsequent block boundary. -/
 theorem seven_only (gaps : List Nat) :
     gaps.foldl (fun x q => sevenBlock q x) 37=37 ∧

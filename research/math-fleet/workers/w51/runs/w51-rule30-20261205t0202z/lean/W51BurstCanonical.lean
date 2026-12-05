@@ -1,6 +1,8 @@
 import FormalConjectures.Other.Rule30
 import W51BurstRotations
 
+/-! Rotated three-black-phase exclusions at every onset for the canonical singleton center. -/
+
 namespace W51.BurstGate
 
 /-- Every rotation of the singleton center word with just three black
