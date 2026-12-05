@@ -68,6 +68,29 @@ export function nativeFamilySearch(input, prior=null) {
   });
   const best=prior?.best?.slice()||[],pending=prior?prior.pending.slice():[[]];
   const witnesses=prior?.witnesses?.slice()||[],records=prior?.records?.slice()||[];
+  function arcPick(st,chosen,limit) {
+    const domains=banks.map((rows,s)=>chosen.has(s)?null:rows.filter(r=>compatible(st,r)));
+    const touched=new Map(),trace=[];
+    for(;;){
+      let pivot=null;
+      for(let s=0;s<domains.length;s++){
+        const rows=domains[s];if(!rows)continue;
+        if(!rows.length)return {pick:s,choices:[],trace};
+        if(rows.length<=limit&&touched.get(s)!==rows.length&&(pivot===null||rows.length<domains[pivot].length))pivot=s;
+      }
+      if(pivot===null)break;
+      const active=domains[pivot];touched.set(pivot,active.length);
+      const extensions=active.map(r=>extend(st,r)),changes=[];
+      for(let s=0;s<domains.length;s++)if(s!==pivot&&domains[s]){
+        const rows=domains[s],next=rows.filter(r=>extensions.some(x=>compatible(x,r)));
+        if(next.length!==rows.length){changes.push([s,rows.length,next.length]);domains[s]=next;}
+        if(!next.length){trace.push([pivot,active.map(r=>r.id),changes]);return {pick:s,choices:[],trace};}
+      }
+      if(changes.length)trace.push([pivot,active.map(r=>r.id),changes]);
+    }
+    let pick=null;for(let s=0;s<domains.length;s++)if(domains[s]&&(pick===null||domains[s].length<domains[pick].length))pick=s;
+    return {pick,choices:pick===null?null:domains[pick].map(r=>r.id),trace};
+  }
   function visit(path){
     let st=initial;const chosen=new Set();
     for(const [s,i] of path){
@@ -75,15 +98,17 @@ export function nativeFamilySearch(input, prior=null) {
       st=extend(st,r);chosen.add(s);
     }
     let pick=null,choices=null;
-    for(let s=0;s<banks.length;s++)if(!chosen.has(s)){
+    let arc;
+    if(input.arcLimit){arc=arcPick(st,chosen,input.arcLimit);pick=arc.pick;choices=arc.choices;}
+    else for(let s=0;s<banks.length;s++)if(!chosen.has(s)){
       const list=[];
       for(const r of banks[s])if(compatible(st,r)){list.push(r.id);if(choices&&list.length>=choices.length)break;}
       if(!choices||list.length<choices.length){pick=s;choices=list;if(!list.length)break;}
     }
     if(path.length>best.length){best.splice(0,best.length,...path);}
     if(pick===null){witnesses.push(path);records.push([path,'COMPLETE_NATIVE_36']);return;}
-    if(!choices.length){records.push([path,'EMPTY',pick]);return;}
-    records.push([path,'BRANCH',pick,choices]);
+    if(!choices.length){records.push(arc?[path,'ARC_EMPTY',pick,arc.trace]:[path,'EMPTY',pick]);return;}
+    records.push(arc?[path,'ARC_BRANCH',pick,choices,arc.trace]:[path,'BRANCH',pick,choices]);
     for(let i=choices.length-1;i>=0;i--)pending.push([...path,[pick,choices[i]]]);
   }
   assert(Number.isInteger(budget)&&budget>0,'invalid node budget');
@@ -102,7 +127,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const rows=nativeRows(Array.from({length:36},(_,i)=>i)),all=Array.from({length:36},(_,i)=>rows.get(i));
   const fingerprint=hash(JSON.stringify([w.period,second,cand.signs])),prior=prev?read(prev):null;
   if(prior&&prior.fingerprint!==fingerprint)throw Error('Wrong continuation');
-  const r=nativeFamilySearch({A:c.A,mask,all,first:c.fragments[0][1],second,signs:cand.signs,budget:Number(limit)},prior);
-  writeFileSync(output,JSON.stringify({period:w.period,local_candidate:Number(index),fingerprint,...r})+'\n');
+  const arc=Number(process.env.NATIVE_ARC_LIMIT||0);
+  if(!Number.isSafeInteger(arc)||arc<0||arc>64)throw Error('NATIVE_ARC_LIMIT must be between 0 and 64');
+  const r=nativeFamilySearch({A:c.A,mask,all,first:c.fragments[0][1],second,signs:cand.signs,budget:Number(limit),arcLimit:arc},prior);
+  writeFileSync(output,JSON.stringify({period:w.period,local_candidate:Number(index),fingerprint,arc_limit:arc,...r})+'\n');
   console.log(JSON.stringify({status:r.status,best:r.best.length,nodes:r.records.length,pending:r.pending.length}));
 }
