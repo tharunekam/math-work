@@ -24,6 +24,7 @@ theorem cross_family_gap {s t : ℕ} (ht : 3 ≤ t) :
   have hrec := @Nat.fib_add_two a
   have hrec' := @Nat.fib_add_two (a + 1)
   have hmono := @Nat.fib_le_fib_succ a
+  simp only [show a + 1 + 2 = a + 3 by omega, show a + 1 + 1 = a + 2 by omega] at hlo hhi hrec'
   have hthree : Nat.fib (a + 3) ≤ 3 * Nat.fib (a + 1) := by omega
   have htwo : Nat.fib (a + 3) ≤ 2 * Nat.fib (a + 2) := by omega
   have h3 := Nat.pow_le_pow_left hthree 2
@@ -50,7 +51,8 @@ private theorem single_gap {i j : ℕ} (hi : 3 ≤ i) (hij : i < j) :
   have hrec := @Nat.fib_add_two a
   have hrec' := @Nat.fib_add_two (a + 1)
   have hmono := @Nat.fib_le_fib_succ a
-  have h := Nat.fib_mono (show a + 1 + 2 ≤ j by omega)
+  have h := Nat.fib_mono (show a + 3 ≤ j by omega)
+  simp only [show a + 1 + 2 = a + 3 by omega, show a + 1 + 1 = a + 2 by omega] at hrec'
   omega
 
 private theorem same_family_gap (e : Bool) {i j : ℕ} (hi : 3 ≤ i) (hij : i < j) :
@@ -71,6 +73,8 @@ theorem labeled_gap {x y : Bool × ℕ} (hx : 3 ≤ x.2) (hy : 3 ≤ y.2) (hne :
     9 * value x ≤ 8 * value y ∨ 9 * value y ≤ 8 * value x := by
   obtain ⟨e,i⟩ := x
   obtain ⟨e',j⟩ := y
+  change 3 ≤ i at hx
+  change 3 ≤ j at hy
   by_cases he : e = e'
   · subst e'
     rcases lt_trichotomy i j with hij | hij | hji

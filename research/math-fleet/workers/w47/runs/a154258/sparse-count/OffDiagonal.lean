@@ -16,6 +16,9 @@ private theorem eight_steps (i : ℕ) : 16 * Nat.fib i ≤ Nat.fib (i + 8) := by
   have h₂ := hdouble (i + 2)
   have h₄ := hdouble (i + 4)
   have h₆ := hdouble (i + 6)
+  rw [show i + 2 + 2 = i + 4 by omega] at h₂
+  rw [show i + 4 + 2 = i + 6 by omega] at h₄
+  rw [show i + 6 + 2 = i + 8 by omega] at h₆
   omega
 
 /-- Outside a fixed-width index diagonal the larger term is at least sixteen times the smaller. -/
