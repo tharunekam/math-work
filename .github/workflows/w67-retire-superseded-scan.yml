@@ -1,0 +1,32 @@
+name: Retire W67's superseded full scan
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - .github/workflows/w67-retire-superseded-scan.yml
+permissions:
+  actions: write
+jobs:
+  retire:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Cancel only the duplicate after the complete replacement has succeeded
+        run: |
+          set -euo pipefail
+          path='repos/tharunekam/math-work/actions/runs'
+          head='3000b54575c6b7a61aeaea771c02f44e024d93c6'
+          keep=47506128011
+          duplicate=47506128046
+          gh api "$path/$keep" > repaired.json
+          gh api "$path/$duplicate" > duplicate.json
+          jq -e --arg sha "$head" '.head_sha == $sha and .head_branch == "research/math-fleet/w67" and .workflow_id == 441794824 and .run_attempt == 1 and .conclusion == "success"' repaired.json >/dev/null
+          jq -e --arg sha "$head" '.head_sha == $sha and .head_branch == "research/math-fleet/w67" and .workflow_id == 441690468 and .run_attempt == 1 and .path == ".github/workflows/w67-pinned-pr-census.yml"' duplicate.json >/dev/null
+          if jq -e '.status == "completed"' duplicate.json >/dev/null; then
+            echo 'The duplicate has already finished.'
+          else
+            gh api --method POST "$path/$duplicate/cancel"
+          fi
