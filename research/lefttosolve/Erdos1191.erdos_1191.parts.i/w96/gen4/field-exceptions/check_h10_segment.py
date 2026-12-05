@@ -48,18 +48,17 @@ def resident_kib(process_group):
     return total
 
 
-def timed(command, output, seconds):
+def timed(command, output, seconds, limit_kib=6 * 1024 * 1024):
     start = time.monotonic()
     deadline = start + seconds
     peak_resident = 0
-    limit_kib = 6 * 1024 * 1024
     with output.open("wb") as stream:
         with subprocess.Popen(command, stdout=stream, stderr=subprocess.STDOUT,
                               start_new_session=True) as proc:
             while (code := proc.poll()) is None:
                 peak_resident = max(peak_resident, resident_kib(proc.pid))
-                if peak_resident > limit_kib or time.monotonic() >= deadline:
-                    exceeded_memory = peak_resident > limit_kib
+                exceeded_memory = limit_kib is not None and peak_resident > limit_kib
+                if exceeded_memory or time.monotonic() >= deadline:
                     reason = "resident-memory limit exceeded" if exceeded_memory else "timeout"
                     stream.write(("\nH10 verifier: " + reason + "\n").encode())
                     stream.flush()
@@ -122,11 +121,17 @@ def main():
 
     save()
     if group == "control":
-        external = {line for name in manifest for line in (sources / name).read_text().splitlines()
+        external = {line[7:] for name in manifest for line in (sources / name).read_text().splitlines()
                     if line.startswith("import ") and line[7:] + ".lean" not in manifest}
-        Path("FieldWarm.lean").write_text("\n".join(sorted(external)) +
-                                         "\n\n/-! Imports used by the H10 certificate. -/\n")
-        report["warm"] = timed(["lake", "lean", "FieldWarm.lean"], dest / "warm.log", 420)
+        targets = []
+        for name in sorted(external):
+            parts = name.replace("«", "").replace("»", "").split(".")
+            source = Path(*parts).with_suffix(".lean")
+            targets.append((str(source) if source.is_file() else "+" + name) + ":olean")
+        # Lake prepares the pinned dependencies. Each generated proof and axiom
+        # audit below runs separately with its own memory and time allowance.
+        report["warm_targets"] = targets
+        report["warm"] = timed(["lake", "build", *targets], dest / "warm.log", 600, limit_kib=None)
         save()
         if report["warm"]["exit"]:
             return 1
