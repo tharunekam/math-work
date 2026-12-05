@@ -33,7 +33,7 @@ private theorem linear (a r : Nat) (prev : Nat → Nat) (xs : List Nat) :
       simp only [offsets,List.map_cons,List.sum_cons,if_true,List.count_cons_self,Nat.mul_add,
         Nat.mul_one] at ih ⊢
       omega
-    · have cnt : (z::zs).count a=zs.count a := by simp [List.count_cons,eq,Ne.symm eq]
+    · have cnt : (z::zs).count a=zs.count a := by simp [eq]
       change (if z=a then r else prev z)+offsets a r prev zs=
         r*(z::zs).count a+((if z=a then 0 else prev z)+offsets a 0 prev zs)
       rw [if_neg eq,if_neg eq,cnt,ih]
