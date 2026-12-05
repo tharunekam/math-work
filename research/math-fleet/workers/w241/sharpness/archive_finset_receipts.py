@@ -74,7 +74,8 @@ def collect():
         print("Validated original",label,aid,digest,len(units),"sources",len(theorems),"axiom reports",flush=True)
     return result
 
-def publish(files):
+def publish(files, *, prefix=PREFIX, message="Erdos107 H2: preserve both byte-verified official Finset receipts and their source-bound audits; 0 sorry"):
+    if prefix not in (PREFIX, ROOT + "/next-census/evidence/"):raise ValueError("disallowed worker archive directory")
     if os.environ.get("GITHUB_REPOSITORY")!=REPO or os.environ.get("GITHUB_REF_NAME")!=BRANCH:raise ValueError("unexpected branch")
     blobs={path:git("hash-object","-w","--stdin",input=data).decode().strip() for path,data in files.items()}
     for attempt in range(3):
@@ -92,11 +93,10 @@ def publish(files):
             git("read-tree",base,extra=idx)
             for path,blob in patch.items():git("update-index","--add","--cacheinfo","100644,"+blob+","+path,extra=idx)
             tree=git("write-tree",extra=idx).decode().strip()
-        message="Erdos107 H2: preserve both byte-verified official Finset receipts and their source-bound audits; 0 sorry"
         commit=git("-c","user.name=github-actions[bot]","-c","user.email=41898282+github-actions[bot]@users.noreply.github.com",
                    "commit-tree",tree,"-p",base,"-m",message).decode().strip()
         changed=set(git("diff-tree","--no-commit-id","--name-only","-r",base,commit).decode().splitlines())
-        if changed!=set(patch) or not all(p.startswith(PREFIX) for p in changed):raise ValueError("receipt-only scope changed")
+        if changed!=set(patch) or not all(p.startswith(prefix) for p in changed):raise ValueError("receipt-only scope changed")
         outcome=subprocess.run(["git","push","origin",commit+":refs/heads/"+BRANCH],capture_output=True,timeout=120)
         if not outcome.returncode:
             print("Archived checked original bytes",base,commit,flush=True);return

@@ -1,0 +1,23 @@
+name: Archive the fully reconciled global open and recent-PR census
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-archive-pr-snapshot.yml', 'research/math-fleet/workers/w241/next-census/archive_pr_snapshot.py']
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/math-fleet/workers/w241/next-census
+          filter: blob:none
+      - run: python3 research/math-fleet/workers/w241/next-census/archive_pr_snapshot.py
+        env:
+          GH_TOKEN: ${{ github.token }}
