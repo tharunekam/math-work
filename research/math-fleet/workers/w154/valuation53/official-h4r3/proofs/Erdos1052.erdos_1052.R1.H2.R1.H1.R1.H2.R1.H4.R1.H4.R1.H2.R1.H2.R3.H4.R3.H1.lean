@@ -179,7 +179,8 @@ theorem prime_65537 : Nat.Prime 65537 :=
     (by
       intro t ht
       simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
-      rcases ht with rfl <;> norm_num)
+      rcases ht with rfl
+      norm_num)
     (by decide +kernel) (by decide +kernel)
 
 theorem prime_786433 : Nat.Prime 786433 :=

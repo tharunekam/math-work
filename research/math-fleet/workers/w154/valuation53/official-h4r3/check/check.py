@@ -75,13 +75,14 @@ def capture(dest,name,args):
 def axioms(log,theorem):
     tail=re.split(r'(?m)^OMA_AUDIT_[0-9a-f]{32}$',log)
     check(len(tail)>1,'missing official audit marker')
-    lines=[s.strip() for s in tail[-1].splitlines() if 'axioms' in s]
-    if lines==[f"'{theorem}' does not depend on any axioms"]:
+    report=' '.join(tail[-1].split())
+    if report==f"'{theorem}' does not depend on any axioms":
         return []
-    check(len(lines)==1,'wrong axiom report count')
-    m=re.fullmatch(re.escape("'"+theorem+"' depends on axioms: ")+r'\[([^\]]+)\]',lines[0])
+    prefix=re.escape("'"+theorem+"' depends on axioms: ")
+    m=re.fullmatch(prefix+r'\[([^\]]+)\]',report)
     check(m,'wrong named axiom report')
-    result=[s.strip() for s in m[1].split(',')];check(set(result)<=ALLOWED,'unapproved axiom')
+    result=[s.strip() for s in m[1].split(',')]
+    check(len(set(result))==len(result) and set(result)<=ALLOWED,'unapproved or duplicate axiom')
     return result
 
 
@@ -120,6 +121,7 @@ def verify(req):
             for item in [lint,verdict]:
                 check(item['ok'] is True and item['file']==path and all(item.get(k)==v for k,v in expected.items()),'wrong official statement')
             check(verdict['verdict']=='accepted' and 'kernel accepted' in verdict['reason'],'unaccepted verdict')
+            check(not re.search(r'(?m)^.*:\d+:\d+: warning:',verdict['log']),'compiler emitted a warning')
             result.update(accepted=True,target=verdict['target'],theorem=verdict['theorem'],axioms=axioms(verdict['log'],verdict['theorem']),verdict_sha256=digest(raw))
         except (ValueError,KeyError,OSError,subprocess.SubprocessError) as error:
             result['accepted']=False;result['error']=str(error)
