@@ -1,0 +1,58 @@
+{
+  "canonical_problem": "arxiv-2609.07551",
+  "author": "JD Jones",
+  "donor": {
+    "repository": "JD-Jones-ASES/EuclideanMidpointRigidity",
+    "commit": "4929a3c843e8b8c2905581575d9d5644694e0c79",
+    "license": "MIT"
+  },
+  "test_scope": "The full recursive signed Dirichlet polynomial construction through degree six. Both ODE/boundary systems, the quartic midpoint coefficient and the affine-plus-higher sixth midpoint coefficient are checked directly.",
+  "method": "The file contains Jones’s exact rational tree-coefficient definitions and recursive forcing. It replaces costly lookup reduction with a list induction, and uses the Nat.factorial recursion from Mathlib 0df444a360eaa60ab8c11dca51a86af692955474 (Mathlib/Data/Nat/Factorial/Basic.lean). Core tactics prove the same finite Boolean equalities. The complete field-rigidity statement has its own separate kernel audit.",
+  "replay": "lean -j1 FullSignedDirichlet.lean",
+  "replay_result": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "file_sha256": "e32a07c99d390a54df3201296e77a58c0c1d1e50b171bbc707557706e276de25",
+    "bytes": 27160,
+    "base_sha256": "2559c2bcff08ce7e645956eaeec8226682d89115f58edc4847e05f18b131f796",
+    "modules": {
+      "SixthRecursion.lean": "e53f74d7fb9ba1a94cef66d3932ca963eb8d43cd35f6111516d7bbd7a2da2a17",
+      "DirichletTables.lean": "58bdcce0f4959e4b01216e1ca1a5093a162e692be1d2b11fd1b75ba200007ac4"
+    },
+    "code": 0,
+    "seconds": 131.7,
+    "stdout": "'EuclideanMidpointRigidity.Jet.DirichletTables.positiveBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.negativeBoundary' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.quarticCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.sixthCoefficient' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n",
+    "stderr": ""
+  },
+  "source_relpath": "FullSignedDirichlet.lean",
+  "normalization_test": {
+    "old_fifth_lookup_seconds": 419.77,
+    "old_fifth_lookup_result": "explicit rfl exceeded 5000000 heartbeats at whnf",
+    "new_symbolic_boundary_projection_seconds": 0.53194,
+    "actual_two_symbolic_projections_pinned_lean": "'EuclideanMidpointRigidity.Jet.DirichletTables.exact_fifth_boundary_term' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'EuclideanMidpointRigidity.Jet.DirichletTables.exact_sixth_boundary_term' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  "pinned_whole_source_candidate": {
+    "bytes": 1299849,
+    "sha256": "3be9abcfedf3cb7cbef1c48eeeaf28ee63a4aa897bb89bf75c547013a1d4d97e",
+    "git_blob": "e40f6381bc120080f7c99061eb8bf133a810b65e",
+    "root": "OMA.solution : type_of% @OMA.S_arxiv_2609_07551.main",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "static_gate": {
+      "file": "proofs/arxiv-2609.07551.lean",
+      "type": "proof",
+      "problem": "arxiv-2609.07551",
+      "ok": false,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAStatements.S_arxiv_2609_07551",
+      "errors": [
+        "file larger than 512 KiB"
+      ],
+      "target": "type_of% @OMA.S_arxiv_2609_07551.main",
+      "decl": "OMA.S_arxiv_2609_07551.main",
+      "prerequisite": "statements/arxiv-2609.07551.lean"
+    },
+    "kernel_status": "The standalone finite subsystem is checked. The complete 4.33.1 analytic source requires its separate hosted job."
+  }
+}
