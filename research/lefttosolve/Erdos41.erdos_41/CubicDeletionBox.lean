@@ -28,7 +28,7 @@ theorem union_bound {α : Type} (P Q R : α → Prop) (xs : List α) :
   | cons x xs ih =>
     simp only [pick] at ih ⊢
     by_cases p : P x <;> by_cases q : Q x <;> by_cases r : R x <;>
-      simp [List.filter_cons,p,q,r,clear] at * <;> omega
+      simp [p,q,r,clear] at * <;> omega
 
 def clean (A : Nat → Prop) (bad : List Nat) (h m : Nat) (t : Triple) :=
   first m t∉bad ∧ second m t∉bad ∧ third A h m t∉bad
