@@ -47,7 +47,7 @@ theorem two_crossings (v : Nat → Nat → Bool) (k n : Nat) (le : k≤n) :
     intro e
     rw [clock_keep e] at ni
     omega
-  have b := grows (v:=v) (i:=j+1)
+  have b : clock v (j+2)≤2*clock v (j+1) := grows (v:=v) (i:=j+1)
   exact ⟨i,j,ki,ij,jn,jumpi,jumpj,by omega⟩
 
 end Rule30LeftClocks
