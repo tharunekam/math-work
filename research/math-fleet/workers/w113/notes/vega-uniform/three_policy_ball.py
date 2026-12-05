@@ -12,7 +12,7 @@ FULL_AND_PIVOT = (
 )
 
 
-def solve():
+def certify(policies):
     vertices = range(13)
     shifts = list(product(vertices, repeat=2))
     edges = [(i,j) for i,j in product(vertices, repeat=2) if adjacent(2,i,j)]
@@ -20,7 +20,7 @@ def solve():
     capacities = [[2 + int(p == i) - int(p == j) for p in vertices] for i,j in shifts]
     average = [[0] * len(shifts) for _ in shifts]
     individual = []
-    for full,pivot in FULL_AND_PIVOT:
+    for full,pivot in policies:
         assert len(full) == len(set(full)) == 6 and pivot not in full
         selected = []
         for w in capacities:
@@ -41,17 +41,21 @@ def solve():
     minimum = min(min(row) for row in average)
     maxima = [(shifts[a],shifts[b]) for a,row in enumerate(average) for b,s in enumerate(row)
               if s == maximal]
-    assert (minimum,maximal) == (60,79)
-    bound = Fraction(maximal, len(FULL_AND_PIVOT)*2*26**2)
+    bound = Fraction(maximal, len(policies)*2*26**2)
     assert bound < Fraction(1,50)
     return {'radius_l1':'1/13', 'capacity_units':26, 'ordered_edges':len(edges),
             'vertex_shifts':len(shifts), 'distinct_shifted_vectors':len(set(map(tuple,capacities))),
-            'policies':[{'full':list(f),'pivot':p} for f,p in FULL_AND_PIVOT],
-            'affine_feasible_checks':len(shifts)*len(FULL_AND_PIVOT),
+            'policies':[{'full':list(f),'pivot':p} for f,p in policies],
+            'affine_feasible_checks':len(shifts)*len(policies),
             'all_ordered_generator_pairs':len(shifts)**2, 'individual_max_mixed':individual,
             'sum_mixed_min':minimum, 'sum_mixed_max':maximal, 'sum_mixed_max_pairs':len(maxima),
             'first_maximizer':maxima[0], 'unordered_energy_bound':str(bound),
             'gap_to_one_fiftieth':str(Fraction(1,50)-bound)}
+
+def solve():
+    result = certify(FULL_AND_PIVOT)
+    assert (result['sum_mixed_min'],result['sum_mixed_max']) == (60,79)
+    return result
 
 
 if __name__ == '__main__':
