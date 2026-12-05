@@ -1,0 +1,137 @@
+{
+  "schema": "w147-number-field-sha-prior-v1",
+  "scope": {
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "079d4cdca4175a00c2b9efb0d1fdceb69b986d29",
+    "number_field_weakbsd_proofs": 42,
+    "number_field_weakbsd_reductions": 103,
+    "adjacent_wpc_sha_finite_reductions": 1,
+    "method": "Enumerate canonical tree entries with number-field weakBSD ancestry, read all 145 proof/reduction bodies, also inspect wpc-sha-finite.R1. Consult declaration headers, local helper proofs, reductions' open inputs and attribution comments. This is a repository-scoped Lean source audit, without a literature or universal novelty claim."
+  },
+  "registered_wp": {
+    "source_commit": "0fc25ebec133404b0ba28ea80a6abadb7f1953ee",
+    "path": "statements/wp-birch-and-swinnerton-dyer-conjecture.lean",
+    "blob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b"
+  },
+  "findings": [
+    {
+      "path": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.H1.lean",
+      "blob": "1776f2f61933cfe89b7158f2fe1620d56b8422d9",
+      "declarations": [
+        {
+          "name": "OMA_B6_Core.finite_sha_prime",
+          "lines": [
+            7524,
+            7530
+          ],
+          "scope": "public theorem",
+          "statement": "For any number field K : Type, elliptic E/K and prime p, Finite {x : E.tateShafarevich // p • x = 0}."
+        },
+        {
+          "name": "OMA_B6_Core.finite_shaMultiple_p",
+          "lines": [
+            7480,
+            7520
+          ],
+          "scope": "private lemma",
+          "statement": "Finiteness of the p-layer of the explicit cocycle quotient sha E with multiplication shaMultiple and zero shaZero. The curve-point surjectivity, p-torsion finiteness and local unramifiedness hypotheses are discharged in the public finite_sha_prime proof."
+        },
+        {
+          "name": "BSDResearch.ShaBridge.finite_registry_torsion_of_explicit",
+          "lines": [
+            6816,
+            6830
+          ],
+          "scope": "bridge",
+          "statement": "Finite explicit n-layer implies finite registered tateShafarevich n-layer. The implication runs from the explicit quotient into the conclusion on the cohomological registry type."
+        }
+      ],
+      "wp_private_copies": [
+        {
+          "name": "locallyTrivial",
+          "declaration_text_equal_after_removing_private": true
+        },
+        {
+          "name": "locallyTrivialCocycles",
+          "declaration_text_equal_after_removing_private": true
+        },
+        {
+          "name": "sha",
+          "declaration_text_equal_after_removing_private": true
+        }
+      ],
+      "attribution": "@wnf2s7jpj8-ops number-field generalisation of @ANaka #147998, based on @samuelkahessay #148176, @max-otc #152714 and @theopavlove #143718. Retain all source provenance and licence notices."
+    },
+    {
+      "path": "reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R3.H3.R3.H2.R1.H2.R1.H2.R1.lean",
+      "blob": "4bc892aff8fd3c862911b756e051b9bfb7bdbe4f",
+      "author_header": "@yuyongsh",
+      "declarations": [
+        {
+          "name": "eventual_ratio (private), with local layer_finite",
+          "lines": [
+            55,
+            62,
+            191,
+            207
+          ],
+          "statement": "For any additive commutative group, Finite ker(p • ·) gives Finite ker(p^k • ·) for every k via the layer cardinality recurrence. Layer finiteness appears as a genuine local proof before the eventual-ratio conclusion. The surrounding theorem has further divisible-subgroup hypotheses that the local layer proof does not use."
+        }
+      ]
+    },
+    {
+      "path": "reductions/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R3.lean",
+      "blob": "24e2c587cb33baa1341811b803da9dab3770ea1b",
+      "author_header": "@ancientastronauttheorist, credits @carterleffen for cocycle dictionary",
+      "declarations": [
+        {
+          "name": "eventual_growth",
+          "line": 350,
+          "statement": "Finite 2-torsion yields positive cardinality of every dyadic layer and eventual growth formula."
+        },
+        {
+          "name": "bounded_of_no_div",
+          "line": 495,
+          "statement": "Hypotheses include finiteness of the 2-layer and absence of nonzero infinitely 2-divisible 2-torsion. The conclusion bounds the exponent of the 2-primary part."
+        },
+        {
+          "name": "stabilizes_of_hom",
+          "line": 554,
+          "statement": "Conditional stabilisation along a group homomorphism, with kernel killed by a positive integer, finite 2-layer of the source, and bounded 2-primary exponent of the target."
+        }
+      ]
+    },
+    {
+      "path": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R3.H2.lean",
+      "blob": "d8afd4733c9f9fa7007ea839ca81d89d5f9716a1",
+      "author_header": "@tugayabdulla reproducing @carterleffen",
+      "declarations": [
+        "BSDResearch.finite_shaMultiple_two",
+        "BSDResearch.ShaBridge.finite_registry_torsion_of_explicit"
+      ],
+      "related_sibling_blob": "32c6faae5d0d0c796bfe3a068a6bc363a9468847",
+      "qualification": "The arbitrary-n NumberField.finite_selmerGroup_of_numberField in the same source concerns the multiplicative S-Selmer group, a different object."
+    },
+    {
+      "path": "proofs/WeierstrassCurve.Affine.NumberField.weakBSD.R1.H2.R2.H1.lean",
+      "blob": "33019df3a8ceaa6ac28e1c5b395f0b71be8faafa",
+      "declarations": [
+        "A9Sha.torsion_stable"
+      ],
+      "attribution": "Header credits original accepted PR #134996.",
+      "qualification": "Assumes finiteness of the entire 2-primary subgroup; obtains eventual stabilisation of dyadic layers."
+    },
+    {
+      "path": "reductions/wpc-sha-finite.R1.lean",
+      "blob": "4bc0eb4a6686617fe7ff2c679f2f033014907d40",
+      "author_header": "@samuelkahessay",
+      "qualification": "Rational companion reduction with primary-finiteness and other analytic hypotheses. Its open inputs do not give an unconditional all-n theorem over number fields."
+    }
+  ],
+  "search_outcome": {
+    "all_positive_n": "No unconditional exported theorem stating finiteness of Sha[n] for every positive n was identified in this number-field weakBSD tree.",
+    "prime_powers": "A prior internal generic lemma proves all p^k layers finite from the finite p-kernel. Coupled with the earlier all-prime theorem the prime-power specialization is already implicit.",
+    "bounded_exponent": "No exported general number-field Sha theorem deriving Finite Sha from a global positive annihilator was located. Two-primary bounded-exponent and stabilisation implications are present and conditional.",
+    "unrestricted": "A positive annihilator of all Sha classes is an extra assumption. Unconditional finiteness of each finite-order layer does not establish finiteness of the whole Sha group."
+  }
+}
