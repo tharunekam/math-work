@@ -57,7 +57,7 @@ theorem dyadic_witnesses (f : Nat → Nat) (hf : FibonacciLaws f)
     obtain ⟨i,hi,he⟩ := lin hs
     obtain ⟨hlo,hhi⟩ := sqr ht
     have hpx : w.1 ≤ X := hmax _ hp
-    have hfx : f w.2.1 ≤ X := (le_two_pow f hf.zero hf.one hf.recurrence _).trans
+    have hfx : f w.2.1 ≤ X := Nat.le_trans (le_two_pow f hf.zero hf.one hf.recurrence _)
       (Nat.pow_le_pow_right (by decide) (show w.2.1 ≤ m by dsimp [m]; omega))
     have htx : f w.2.2 ^ 2 ≤ X := by
       calc

@@ -25,8 +25,9 @@ theorem prime_scale (m : ℕ) (hm : 1 ≤ m) :
   rw [Real.log_pow] at he hbound
   push_cast at hbound
   have hnat : ((2:ℝ)^m) ≤ (Nat.primeCounting (2^m)+2:ℝ)*m+1 := by
+    have hmL : 0 ≤ (m:ℝ) * Real.log 2 := mul_nonneg (Nat.cast_nonneg _) hl.le
     apply (le_of_mul_le_mul_right ?_ hl)
-    nlinarith [he, hbound]
+    nlinarith only [he,hbound,hmL]
   exact_mod_cast hnat
 
 end A154258.Multiplicity

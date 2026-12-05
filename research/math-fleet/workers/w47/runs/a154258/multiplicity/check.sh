@@ -4,7 +4,7 @@ packet=$1
 out=$(mktemp -d)
 trap 'rm -rf -- "$out"' EXIT
 export LEAN_PATH="$out:${LEAN_PATH:-}"
-for name in FiberBudget FibonacciBounds FiniteFibers ProductFamilies DyadicWitnesses PrimeScale PrimeSupply SunGrid SeparatedShifts UnboundedMultiplicity ExactSunMultiplicity; do
+for name in FiberBudget FibonacciBounds FiniteFibers ProductFamilies DyadicWitnesses PrimeScale PrimeSupply ExactSunMultiplicity SunGrid SeparatedShifts UnboundedMultiplicity; do
   cp "$packet/$name.lean" "$out/"
   printf 'module=%s git_blob=%s\n' "$name" "$(git hash-object "$out/$name.lean")"
   if grep -Ew 'sorry|admit|axiom|native_decide' "$out/$name.lean"; then exit 1; fi
