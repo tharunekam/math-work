@@ -46,12 +46,13 @@ jobs:
       - name: Install the hash-pinned Windows Lean release
         run: |
           set -euo pipefail
-          archive="$RUNNER_TEMP/lean-4.33.1-windows.tar.zst"
+          install_dir=$(cygpath -au "$RUNNER_TEMP")
+          archive="$install_dir/lean-4.33.1-windows.tar.zst"
           curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-windows.tar.zst -o "$archive"
           echo "f63029c0e1e6daed0f4807481b6fcd8f8b77fbce6d63f205c7f9191072387a7a  $archive" | sha256sum --check
-          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP"
+          zstd -dc "$archive" | tar -xf - -C "$install_dir"
           rm "$archive"
-          bin="$RUNNER_TEMP/lean-4.33.1-windows/bin"
+          bin="$install_dir/lean-4.33.1-windows/bin"
           test -f "$bin/lean.exe"
           cygpath -aw "$bin" >> "$GITHUB_PATH"
           echo "NATIVE_LEAN=$(cygpath -aw "$bin/lean.exe")" >> "$GITHUB_ENV"
