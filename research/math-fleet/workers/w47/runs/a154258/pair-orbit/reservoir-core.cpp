@@ -6,6 +6,7 @@
 #include <iostream>
 #include <numeric>
 #include <stdexcept>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -100,7 +101,7 @@ bool search(const vector<int>& alive,const vector<int>& remaining,int depth){
     return false;
 }
 int main(int argc,char**argv){
-    if(argc!=8)return 2;
+    if(argc!=8 && argc!=9)return 2;
     sample_cap=stoi(argv[7]);if(sample_cap<1)return 2;
     weighted_iters=stoi(argv[6]); if(weighted_iters<0||weighted_iters>300)return 2;
     const int n=stoi(argv[1]),par=stoi(argv[2]);
@@ -124,7 +125,25 @@ int main(int argc,char**argv){
     }
     vector<int> alive(n),remaining(primes.size());
     iota(alive.begin(),alive.end(),0);iota(remaining.begin(),remaining.end(),0);
+    if(argc==9){
+        // A partition fixes one forbidden residue for each listed prime.
+        // Keeping only the pairs outside those residues leaves the exact subproblem.
+        istringstream fields(argv[8]);
+        string field;
+        while(getline(fields,field,',')){
+            istringstream item(field);
+            int q,r; char separator;
+            if(!(item>>q>>separator>>r) || separator!='=' || !item.eof() || r<0 || r>=q)return 2;
+            auto it=find_if(remaining.begin(),remaining.end(),[&](int j){return primes[j]==q;});
+            if(it==remaining.end())return 2;
+            int j=*it;
+            alive.erase(remove_if(alive.begin(),alive.end(),[&](int i){return residues[j][i]==r;}),alive.end());
+            remaining.erase(it);
+        }
+    }
     bool feasible=search(alive,remaining,0);
     cout<<"pairs="<<n<<" parity="<<par<<" seed="<<seed<<" span="<<period<<" primes="<<primes.size()
-        <<" cover="<<feasible<<" nodes="<<nodes<<" capacity_cuts="<<capacity_cuts<<" sample_cap="<<sample_cap<<" weighted_cuts="<<dual_cuts<<" depth="<<max_depth<<'\n';
+        <<" cover="<<feasible<<" nodes="<<nodes<<" capacity_cuts="<<capacity_cuts<<" sample_cap="<<sample_cap<<" weighted_cuts="<<dual_cuts<<" depth="<<max_depth;
+    if(argc==9)cout<<" prefix="<<argv[8];
+    cout<<'\n';
 }
