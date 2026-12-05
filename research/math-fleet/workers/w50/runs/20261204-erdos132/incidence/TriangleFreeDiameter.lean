@@ -77,7 +77,9 @@ theorem triangle_free_edges {κ : Type*} (A : Finset Plane) (color : Plane → �
   classical
   refine (card_le_card ?_).trans (core_bound A (isEdge color D) ?_ ?_)
   · intro e he
-    simpa only [mem_filter,mem_offDiag,isEdge] using he
+    obtain ⟨off,h⟩ := mem_filter.mp he
+    apply mem_filter.mpr
+    exact ⟨off,h⟩
   · intro x y h
     exact ⟨Ne.symm h.1,(dist_comm _ _).trans h.2⟩
   intro x hx
