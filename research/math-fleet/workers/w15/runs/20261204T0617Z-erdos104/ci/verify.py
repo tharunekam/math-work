@@ -210,6 +210,29 @@ DECLARATIONS["GridMetricMoment.lean"] = [
 ]
 
 
+DECLARATIONS["BooleanGridObstruction.lean"] = [
+    "BooleanGridObstruction.four_cells_force_repeat",
+    "BooleanGridObstruction.no_injective_core"
+]
+
+DECLARATIONS["LatinLineFibres.lean"] = [
+    "Erdos104LatinLines.mixed_line_fibres"
+]
+
+DECLARATIONS["SplitNodalHalfAngle.lean"] = [
+    "SplitNodalHalfAngle.halfAngleDeterminant",
+    "SplitNodalHalfAngle.halfAngleDot",
+    "SplitNodalHalfAngle.normalDeterminant",
+    "SplitNodalHalfAngle.positiveNormalDeterminant",
+    "SplitNodalHalfAngle.supportPolynomial"
+]
+
+DECLARATIONS["GridCubicPropagation.lean"] = [
+    "GridCubicPropagation.grow",
+    "GridCubicPropagation.nine_mark_propagation"
+]
+
+
 def utc_now():
     return datetime.datetime.now(datetime.timezone.utc).isoformat()
 
