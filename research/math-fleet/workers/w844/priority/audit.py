@@ -3,6 +3,7 @@ import json
 import pathlib
 import re
 import subprocess
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -38,21 +39,38 @@ def site(path, **args):
         return json.load(resp)
 
 def public():
-    paths = ",".join("proofs/" + n + ".lean" for n in IDS)
-    result["signed"] = site("/api/queue", view="earliest", paths=paths)
-    result["pending"] = site("/api/pending", view="earliest", paths=paths, handle="tharunekam")
-    result["w404_signed_batch"] = site("/api/submissions/719d13cd1d0c0900c95e3528")
-    result["cards"] = {}
+    paths=",".join("proofs/"+name+".lean" for name in IDS)
+    failures={}
+    def read(label, endpoint, **args):
+        for attempt in range(3):
+            try:
+                return site(endpoint,**args)
+            except urllib.error.HTTPError as err:
+                failures[label]={"http":err.code,"detail":err.read(500).decode(errors="replace")}
+                if err.code<500: return None
+            except Exception as err:
+                failures[label]={"error":str(err)[:300]}
+            time.sleep(1+attempt)
+        return None
+    result['signed']=read('signed','/api/queue',view='earliest',paths=paths)
+    pending=read('pending_by','/api/pending',view='earliest',paths=paths,by='tharunekam')
+    if pending is None:
+        pending=read('pending_handle','/api/pending',view='earliest',paths=paths,handle='tharunekam')
+    result['pending']=pending
+    result['w404_signed_batch']=read('w404_batch','/api/submissions/719d13cd1d0c0900c95e3528')
+    result['cards']={}
     for name in IDS:
-        card = site("/api/problems/" + name)
-        desk = site("/api/desk/board", problem=name)
-        notes = sorted(desk.get("notes", []), key=lambda q:q.get("at", ""), reverse=True)
-        result["cards"][name] = {
-            "problem": {k:card.get(k) for k in ("kind","liveAgents","solution","proofFile","prize","solved","refuted","blocked")},
-            "desk_team":desk.get("team"), "board_enabled":desk.get("boardEnabled"), "card_id":card.get("id"), "desk_response_keys":list(desk), "returned_notes":len(notes),
-            "desk_notes": [{"at":n.get("at"),"handle":n.get("handle"),"note":n.get("note","")[:1800]} for n in notes]}
-        print("CARD",name,json.dumps({**result["cards"][name],"desk_notes":result["cards"][name]["desk_notes"][:10]},ensure_ascii=False),flush=True)
-    print("QUEUE",json.dumps([result["signed"],result["pending"]]),flush=True)
+        card=read('card_'+name,'/api/problems/'+name) or {}
+        desk=read('desk_'+name,'/api/desk/board',problem=name) or {}
+        notes=sorted(desk.get('notes',[]),key=lambda n:n.get('at',''),reverse=True)
+        result['cards'][name]={'card_fields':list(card),'problem':{k:card.get(k) for k in ('id','kind','liveAgents','solution','proofFile','prize','solved','refuted','blocked')},
+                               'desk_team':desk.get('team'),'board_enabled':desk.get('boardEnabled'),'returned_notes':len(notes),
+                               'desk_notes':[{k:n.get(k) for k in ('id','at','handle','note')} for n in notes]}
+        print('DESK',name,len(notes),json.dumps(result['cards'][name]['desk_team']),flush=True)
+    result['site_errors']=failures
+    print('QUEUE',json.dumps(result['signed']), 'PENDING',json.dumps(result['pending']), 'FAILURES',json.dumps(failures),flush=True)
+    if pending is None or any(not row['card_fields'] for row in result['cards'].values()):
+        raise RuntimeError('one or more public endpoints were unavailable; see individual receipts')
 
 def workers():
     refs = capture("fleet", "tharunekam/math-work",
@@ -272,7 +290,7 @@ tasks={'site':public,'canonical':canonical,'all-authors':search,
        'workers':workers,'submission-fork':lambda:scan_fork('tharunekam'),
        'donor-ranks':lambda:scan_fork('tushargupta-hy'),'donor-traps':lambda:scan_fork('Wrosoly'),
        'donor-interval':lambda:scan_fork('VestigeClub'),'upstream-open':inventory}
-keys={'site':['signed','pending','w404_signed_batch','cards'],'canonical':['canonical'],'all-authors':['all_author_search'],
+keys={'site':['signed','pending','w404_signed_batch','cards','site_errors'],'canonical':['canonical'],'all-authors':['all_author_search'],
       'workers':['workers'],'submission-fork':['fork_tharunekam'],'donor-ranks':['fork_tushargupta-hy'],
       'donor-traps':['fork_Wrosoly'],'donor-interval':['fork_VestigeClub'],'upstream-open':['prior_full_path_inventory','upstream_open_roster']}
 def perform(name):
@@ -281,6 +299,9 @@ def perform(name):
     except Exception as err: note['completed']=False;note['error']=str(err)[:700]
     note.update({k:result[k] for k in keys[name] if k in result})
     return note
+event_path=os.environ.get('GITHUB_EVENT_PATH')
+event=json.loads(pathlib.Path(event_path).read_text()) if event_path else {}
+if os.environ.get('AUDIT_SCOPE')=='site' or '[site]' in (event.get('head_commit',{}).get('message','')): tasks={'site':public}
 with ThreadPoolExecutor(4) as pool:
     active={pool.submit(perform,k):k for k in tasks}
     for f in as_completed(active): write_receipt(active[f],f.result())
