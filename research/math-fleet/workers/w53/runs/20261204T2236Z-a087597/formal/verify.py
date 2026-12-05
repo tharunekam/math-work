@@ -16,6 +16,9 @@ FILES["LiftParity.lean"] = ("914dcedd5e08bdf0d5f3088ecfc07f6f7375293b4557aff5a73
     "A087597.LiftParity.triangular_lift", "A087597.LiftParity.remainder_parity",
     "A087597.LiftParity.opposite_parity"
 ])
+FILES["PrefixOrbit.lean"] = ("e08f238d889d6c252fd1907ae0618b3c9cad9ad2362cce8e69b8251ac754b9b3", [
+    "A087597.PrefixOrbit.prefix_span", "A087597.PrefixOrbit.no_two_in_prefix"
+])
 
 
 def main():
