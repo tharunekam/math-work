@@ -1,0 +1,40 @@
+name: Prove both sharp bounds for 24-point even parity classes
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-dense-parity.yml'
+      - 'research/math-fleet/workers/w382/fibers/**'
+permissions:
+  contents: read
+jobs:
+  certify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Regenerate and kernel-check the two 39-point bounds and attaining sets
+        run: |
+          set -euo pipefail
+          python3 current/research/math-fleet/workers/w382/fibers/check_fibers.py prior/research/math-fleet/workers/w128 build
+          git -C current rev-parse HEAD > build/worker-commit.txt
+          git -C prior rev-parse HEAD > build/prior-commit.txt
+      - name: Archive reproducible Lean sources and compiler outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-sharp-parity-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*.txt
+          retention-days: 30
