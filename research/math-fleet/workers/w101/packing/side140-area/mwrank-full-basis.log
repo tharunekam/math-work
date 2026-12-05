@@ -1,0 +1,135 @@
+20221012
+Program mwrank: uses 2-descent (via 2-isogeny if possible) to
+determine the rank of an elliptic curve E over Q, and list a
+set of points that generate E(Q) modulo 2E(Q).
+and finally saturate to obtain generating points on the curve.
+For more details see the mwrank documentation.
+For details of algorithms see the author's book.
+
+Please acknowledge use of this program in published work, 
+and send problems to john.cremona@gmail.com.
+
+eclib version 20221012, using NTL bigints and NTL real and complex multiprecision floating point
+Using multiprecision floating point with 200 bits precision.
+Enter curve: Curve [0,0,0,-9,-1587600] :	Using (a,b,c) search with (a,h) sieve and algebraic method
+(with bigints to solve the syzygy)
+Basic pair: I=27, J=42865200
+disc=-1837425370961268
+2-adic index bound = 4
+2-adic index = 4
+Two (I,J) pairs
+(a,h) sieving using 15 moduli: 
+p:	9	5	7	19	29	31	37	41	43	47	53	59	67	71	79	
+k_p:		2	2	1	1	2	1	2	1	1	1	1	1	1	1	
+phi1:		0	0	8	24	4	24	23	27	4	21	47	26	34	52	
+phi2:		1	2	*	*	8	*	-15	*	*	*	*	*	*	*	
+phi3:		-1	-2	*	*	-12	*	-8	*	*	*	*	*	*	*	
+finished aux_init()
+Before sorting, phi = (175.0252400178347660295667801015775129769973790764959845197,-303.01898278804581392189923682403913252188356288878097862343),(175.0252400178347660295667801015775129769973790764959845197,303.01898278804581392189923682403913252188356288878097862343),(-350.0504800356695320591335602031550259539947581529919690394,0)
+starting flag_init()
+finished flag_init()
+Looking for quartics with I = 27, J = 42865200
+Looking for Type 3 quartics:
+After  sorting, phi = (175.0252400178347660295667801015775129769973790764959845197,-303.01898278804581392189923682403913252188356288878097862343),(175.0252400178347660295667801015775129769973790764959845197,303.01898278804581392189923682403913252188356288878097862343),(-350.0504800356695320591335602031550259539947581529919690394,0)
+Basic a bound = 101.02859974487050576074561275761328921593664717394775968956
+Search range for a: (-101,67)
+Search range for a: (-101,67)
+Trying positive a from 1 up to 67 (square a first...)
+(1,-1,-2142,55033,-396103)	(ipivot = 1, type = B) 	(10:01:0:1:01:0:01:1:0:0:1:1:1:1)	--nontrivial...(x:y:z) = (1 : 1 : 0)
+Point = [11426:431695:8]
+	height = 8.700667614105716422444925046852178343081154154491140974455
+
+ipivot = 1, changing mask from 1 to 4
+Rank of B=im(eps) increases to 1 (pivotal prime =5)
+(1,-1,-234,1609,-4963)	(ipivot = 1, type = B) 	(01:00:1:1:11:0:10:0:1:0:0:1:1:0)	--nontrivial...(x:y:z) = (1 : 1 : 0)
+Point = [1250:11935:8]
+	height = 5.6654450865637531026353144640810165405211327679064965497346
+
+ipivot = 1, changing mask from 4 to 8
+Rank of B=im(eps) increases to 2 (pivotal prime =5)
+Trying positive a from 1 up to 67 (...then non-square a)
+Trying negative a from -1 down to -101
+(-20,-29,585,2246,2240)	(ipivot = -1, type = A) 	(00:00:0:0:00:0:00:0:0:0:0:0:0:0)	--trivial
+(-40,11,81,198,0)	(ipivot = -1, type = A) 	(00:00:0:0:00:0:00:0:0:0:0:0:0:0)	--trivial
+(-42,23,-117,198,0)	(ipivot = -1, type = A) 	(00:00:0:0:00:0:00:0:0:0:0:0:0:0)	--trivial
+Finished looking for Type 3 quartics.
+Looking for quartics with I = 432, J = 2743372800
+Looking for Type 3 quartics:
+After  sorting, phi = (700.10096007133906411826712040631005190798951630598393807879,-1212.0759311521832556875969472961565300875342515551239144937),(700.10096007133906411826712040631005190798951630598393807879,1212.0759311521832556875969472961565300875342515551239144937),(-1400.2019201426781282365342408126201038159790326119678761576,0)
+Basic a bound = 404.11439897948202304298245103045315686374658869579103875822
+Search range for a: (-404,269)
+Search range for a: (-404,269)
+Trying positive a from 1 up to 269 (square a first...)
+(25,12,-1692,6912,-8712)	(ipivot = 2, type = B) 	(00:10:0:0:01:0:00:0:1:1:1:0:1:0)	--nontrivial...(x:y:z) = (1 : 5 : 0)
+Point = [35295:571752:125]
+	height = 7.6639624011551700030073213083360017334925599354226963794544
+
+ipivot = 2, changing mask from 1 to 4
+Rank of B=im(eps) increases to 3 (pivotal prime =7)
+Trying positive a from 1 up to 269 (...then non-square a)
+(22,-24,-972,3384,-4500)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(23,44,-888,1496,-2140)	(ipivot = 2, type = B) 	(00:01:1:1:01:0:01:1:1:0:1:0:1:0)	--nontrivial...not locally soluble (p = 3)
+(198,-72,-972,1128,-500)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(207,-144,-882,1104,-505)	(ipivot = 2, type = B) 	(00:01:1:1:01:0:01:1:1:0:1:0:1:0)	--nontrivial...not locally soluble (p = 3)
+(210,-408,-468,1032,-588)	(ipivot = 3, type = B) 	(00:00:1:1:00:0:11:0:1:1:1:0:0:0)	--nontrivial...not locally soluble (p = 2)
+Trying negative a from -1 down to -404
+(-5,4,852,7216,10648)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(-30,48,-576,1776,210)	(ipivot = 3, type = B) 	(00:00:1:1:00:0:11:0:1:1:1:0:0:0)	--nontrivial...not locally soluble (p = 2)
+(-45,72,810,1848,475)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(-55,88,-6,1336,-535)	(ipivot = 2, type = B) 	(00:01:1:1:01:0:01:1:1:0:1:0:1:0)	--nontrivial...not locally soluble (p = 3)
+(-75,-108,3276,14544,17160)	(ipivot = 3, type = B) 	(00:00:1:1:00:0:11:0:1:1:1:0:0:0)	--nontrivial...not locally soluble (p = 2)
+(-125,-64,-30,896,115)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(-147,72,198,792,-75)	(ipivot = 3, type = B) 	(00:00:1:1:00:0:11:0:1:1:1:0:0:0)	--nontrivial...not locally soluble (p = 2)
+(-170,312,324,504,-180)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(-218,-240,0,720,198)	(ipivot = 2, type = B) 	(00:01:0:0:11:1:10:0:1:0:1:1:1:0)	--nontrivial...not locally soluble (p = 2)
+(-222,-288,-432,432,210)	(ipivot = 3, type = B) 	(00:00:1:1:00:0:11:0:1:1:1:0:0:0)	--nontrivial...not locally soluble (p = 2)
+Finished looking for Type 3 quartics.
+10371331	 (a,b,c) triples in search region
+346755	 failed c-divisiblity,
+10024028	 failed syzygy sieve,
+548	 passed sieve.
+489	 failed syzygy after sieving,
+76	 failed d-integrality,
+17	 failed e-integrality,
+0	 failed extra-2 divisibility conditions,
+21	 passed all and produced quartics.
+After getquartics(): 
+n1 = 1
+n2 = 1
+n3 = 0
+B-rank = 3
+Mordell rank contribution from B=im(eps) = 3
+Selmer  rank contribution from B=im(eps) = 3
+Sha     rank contribution from B=im(eps) = 0
+Mordell rank contribution from A=ker(eps) = 0
+Selmer  rank contribution from A=ker(eps) = 0
+Sha     rank contribution from A=ker(eps) = 0
+
+Used full 2-descent via multiplication-by-2 map
+Rank = 3
+Rank of S^2(E)  = 3
+
+Searching for points (bound = 8)...done:
+  found points which generate a subgroup of rank 3
+  and regulator 94.707049532060574695873500487036015348269190002587216411791
+Processing points found during 2-descent...done:
+  now regulator = 94.707049532060574695873500487036015348269190002587216411791
+Saturating (with bound = -1)...done:
+  points were already saturated.
+Transferring points from minimal curve [0,0,0,-9,-1587600] back to original curve [0,0,0,-9,-1587600]
+
+Generator 1 is [147:1260:1]; height 3.9955088455974637328384725945169797144827974236057851831028
+Generator 2 is [1875:81180:1]; height 4.9304667991115238459424749541791444683544974271824392459698
+Generator 3 is [1250:11935:8]; height 5.6654450865637531026353144640810165405211327679064965497346
+
+Regulator = 94.707049532060574695873500487036015348269190002587216411791
+
+The rank and full Mordell-Weil basis have been determined unconditionally.
+[[3],[[147,1260],[1875,81180],[625/4,11935/8]]]
+
+ (0.756271 seconds)
+Enter curve: 
+
+real	0m1.141s
+user	0m0.660s
+sys	0m0.104s
