@@ -60,8 +60,11 @@ jobs:
           git rev-parse HEAD | tee "$results/formal-conjectures-commit.txt"
           lean --version | tee "$results/lean-version.txt"
           shopt -s nullglob
-          sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean
-                   ../evidence/research/math-fleet/workers/w58/three_cube_bridge/*.lean)
+          sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean)
+          modules=../evidence/research/math-fleet/workers/w58/three_cube_bridge
+          for module in Q3MaskLayout Q3MaskGeometry; do
+            sources+=("$modules/$module.lean")
+          done
           (( ${#sources[@]} > 0 ))
           failed=0
           for source in "${sources[@]}"; do
@@ -69,7 +72,7 @@ jobs:
             sha256sum "$source" >> "$results/source-sha256.txt"
             args=(lake env lean -DwarningAsError=true "$source")
             case "$name" in
-              Q3Certificate|Q3SamplingBridge|Q3MaskLayout)
+              Q3Certificate|Q3SamplingBridge|Q3MaskLayout|Q3MaskGeometry)
                 cp "$source" "$name.lean"
                 mkdir -p .lake/build/lib/lean
                 args=(lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/$name.olean" "$name.lean")
