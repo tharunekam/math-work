@@ -1,0 +1,81 @@
+{
+  "timestamp": "2026-12-05T17:19:35Z",
+  "repository": "tharunekam/math-work",
+  "canonical_root_verified": false,
+  "cofinal_balance": {
+    "run": 47536901120,
+    "job": 145726248367,
+    "conclusion": "failure",
+    "lean": "4.33.1",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "commands": [
+      "  check RegularPairs lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean || failed=1",
+      "  check CofinalBalance lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean || failed=1",
+      "  check SquarePrices lake env lean -DwarningAsError=true SquarePrices.lean || failed=1"
+    ],
+    "checker_output_from_RegularPairs_through_process_exit": [
+      "'MathFleet.W58.RegularPairs.exists_regular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.EmptySquare.imbalance_degree_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.EmptySquare.dense_forces_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.EmptySquare.root_iff_cofinal_balanced_witnesses' depends on axioms: [propext,",
+      " Classical.choice,",
+      " Quot.sound]",
+      "'MathFleet.W58.EmptySquare.signed_degree_moment' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.EmptySquare.regular_square_imbalance' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "SquarePrices.lean:96:2: error: Type mismatch",
+      "  add_le_add_right (mul_le_mul_of_nonneg_left hsmall ha) ?m.140",
+      "has type",
+      "  ?m.140 + a * ↑(n - j) ≤ ?m.140 + a * ↑j",
+      "but is expected to have type",
+      "  a * ↑(n - j) + b * (2 * ↑j - ↑n) ^ 2 ≤ a * ↑j + b * (2 * ↑j - ↑n) ^ 2",
+      "'MathFleet.W58.SquarePrices.sum_vertexCost' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.SquarePrices.fixed_edge_slack' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.SquarePrices.secant_equality_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'MathFleet.W58.SquarePrices.exact_minimum' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+      "##[error]Process completed with exit code 1."
+    ],
+    "artifact": {
+      "id": 15943277412,
+      "name": "w58-cofinal-balance-0a6676cb47c07b78b8e606141669a793bd66a039-1",
+      "size_bytes": 18585,
+      "sha256": "ec0a41e17e0d6e05ffa6cfe1262ff207cb6a5727e5c16cc30f506868ebd9ee88",
+      "expires": "2027-01-04T16:59:48Z"
+    },
+    "repair": {
+      "source_commit": "b29c564b8ce9bab5e6298bb877312ac3f70c9e9a",
+      "source_blob": "0cb25782bec41ced335c9f1ae570f645a60dac54",
+      "recheck_run": 47547038614,
+      "recheck_commit": "020505e86aaecabe1c5f661145f975bc3d5da556"
+    },
+    "commit": "0a6676cb47c07b78b8e606141669a793bd66a039"
+  },
+  "fixed_edge_replay": {
+    "run": 47536890511,
+    "job": 145726214678,
+    "conclusion": "success",
+    "python": "3.12.3",
+    "commands": [
+      "python3 -B fixed_edge_balance.py",
+      "python3 -B near_regular_intervals.py",
+      "python3 -B square_price_extrema.py"
+    ],
+    "checks": "All three commands returned 0. Their output was compared byte-for-byte against the matching committed receipt with cmp. All steps of the replay job succeeded.",
+    "artifact": {
+      "id": 15943441011,
+      "name": "w58-fixed-edge-count-6d36b4f63504bd0edc1b02fb6d4996e87bcb0ad3",
+      "size_bytes": 4140,
+      "sha256": "570d98ecab2808099d1190b6350615628bd9e6d6e0cef22afdb1c24d3329ed5e",
+      "expires": "2027-01-04T16:53:56Z"
+    },
+    "commit": "6d36b4f63504bd0edc1b02fb6d4996e87bcb0ad3"
+  },
+  "q5_lrat": {
+    "run": 47535670749,
+    "job": 145722388703,
+    "conclusion": "failure",
+    "last_step_observed": "Check archive integrity, soundness transfer and witness",
+    "artifacts": 0,
+    "log_endpoint": "HTTP 404 BlobNotFound at 17:19:35Z. Cause is not established. The certificate has no passing kernel verdict from this run."
+  }
+}
