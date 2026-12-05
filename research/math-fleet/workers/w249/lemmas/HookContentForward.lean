@@ -39,7 +39,9 @@ def hcForwardTyped {shape : YoungDiagram} {k : ℕ} (c : HCSignedContent k shape
   let final := hcForward shape.cells (hcContentGrid c)
   let t := final.1
   have ord : HCOrdered (↑shape.cells : Set Cell) (hcNormal t) := hcForward_ordered _ _
-  obtain ⟨hb,hh⟩ := hcForward_admissible shape k (hcContentGrid c) (hcInput_content_admissible c)
+  have bounds := hcForward_admissible shape k (hcContentGrid c) (hcInput_content_admissible c)
+  have hb := bounds.1
+  have hh := bounds.2
   change HCContentAdmissible shape.cells k t at hb
   change HCHookAdmissible shape final.2 at hh
   refine ⟨{
