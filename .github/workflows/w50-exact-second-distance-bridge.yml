@@ -36,13 +36,14 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 3a88e88218af7f12eca27c7a0ff41b62b04b0bc7
+          ref: 8fa3e63f98ed7995e7c934904498bb5b8eba3677
           path: geometry-base
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
             research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/canonical-second
       - name: Read the canonical statement
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -99,7 +100,6 @@ jobs:
             case "$name" in
               RankOneInner) { echo "import OMAReductions.R_erdos_132_R2"; cat "$base/$module.lean"; } > "$name.lean" || exit 1 ;;
               SecondDistanceAssemblyConditional) cp "$packet/$module.lean" "$name.lean" || exit 1 ;;
-              SecondDistanceCore|SecondDistanceReduction|SecondDistanceAssembly) if test -f "$packet/bridge-fixes/$name.lean"; then cp "$packet/bridge-fixes/$name.lean" "$name.lean"; else cp "$base/$module.lean" "$name.lean"; fi ;;
               *) cp "$base/$module.lean" "$name.lean" || exit 1 ;;
             esac
             echo "::group::$name"
@@ -112,4 +112,28 @@ jobs:
             python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
             echo "::endgroup::"
           done
+          name=OfficialSecondDistance
+          cp "$base/canonical-second/proofs/erdos-132.R2.H1.R1.H1.lean" "$name.lean" || exit 1
+          echo "::group::$name"
+          sha256sum "$name.lean"
+          echo "+ lean -o $name.olean $name.lean"
+          lean -o "$name.olean" "$name.lean" > "$name.log" 2>&1
+          code=$?
+          cat "$name.log"
+          if (( code == 0 )); then
+            cat > VerifyOfficialSecondDistance.lean <<'LEAN'
+          import OfficialSecondDistance
+          example : OMA.R_erdos_132_R2_H1_R1.H1 := OMA.solution
+          #print axioms OMA.solution
+          LEAN
+            echo "+ lean VerifyOfficialSecondDistance.lean"
+            lean VerifyOfficialSecondDistance.lean > audit-official.log 2>&1
+            code=$?
+            cat audit-official.log
+            cat audit-official.log >> "$name.log"
+          fi
+          echo "Lean exit $code"
+          if (( code != 0 )); then failed=1; fi
+          python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+          echo "::endgroup::"
           exit "$failed"
