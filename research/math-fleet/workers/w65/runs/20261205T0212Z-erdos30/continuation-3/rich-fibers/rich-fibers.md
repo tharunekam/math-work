@@ -10,7 +10,7 @@ For b=32, n≥3, put u=1025. Choose g=1+kV/3 with k∈{1,2} such that 3∤g. Fou
 
     (2−13/32736)q + 100.                                             (2)
 
-The four multipliers in (2) are pairwise distinct up to change by binary Frobenius and reflection. In both cases the chart target scale m=q+2 is not a prime power for these q. The checked Bose construction at 2q supplies at least 2q marks in (2m)² sites. These are obstructions for the indicated generator choices, not for arbitrary independent multipliers or the Erdős 30 doubling statement.
+The four chart sets in (2) are pairwise inequivalent under arbitrary translations and reflections. In both cases the chart target scale m=q+2 is not a prime power for these q. The checked Bose construction at 2q supplies at least 2q marks in (2m)² sites. These are obstructions for the indicated generator choices, not for arbitrary independent multipliers or the Erdős 30 doubling statement.
 
 ## Physical capacity of a translate intersection
 
@@ -65,6 +65,15 @@ which implies (1) for q≥512. For b=32 the threshold in (3) is 20. Each of the 
 
 which implies (2) for q≥32768.
 
-For the independence assertion in (2), write N=log₂q=5n≥15, so V=2^(2N)−1. The residues ±2^a have binary weight 1 or 2N−1. Both nontrivial 1+kV/3 have weight N or N+1; at least one is a unit since gcd(1+kV/3,V/3)=1 and they cannot both be divisible by 3. The ratios to test, up to inverse, are g,u,gu,u/g. The weight of u=1+2¹⁰ is two. The last two ratios have representatives u+jV/3 for j=1 or 2 since g and its inverse are nontrivial and congruent to one modulo V/3. These representatives have weight N or N+2: adding 1 and 2¹⁰ to the alternating binary pattern produces either two disjoint one-bit carries or no carries. None is a signed Frobenius power.
+For the independence assertion in (2), the quadratic Bose line D is cyclic Sidon: equality of two logarithmic sums gives (θ+x)(θ+y)=(θ+z)(θ+w), so comparison of the coefficients of 1,θ yields equal sums and equal products of the two pairs in F. Thus the pairs agree unordered. The same holds for E=uD. It implies |A∩(t−A)|≤2 and |A∩(t+A)|≤1 for t≠0, for either pool A. The sum bound also holds for t=0.
+
+If one of D,gD were a translated or reflected translate of one of E,gE, invertibility of g would put E inside at most three translates of D or of −D: the perturbations of g and g⁻¹ both belong to the order-three subgroup. In the first case q≤3(b+1) by the exact maximum of C, which is impossible. In the second case every |D∩(t+E)|≤6 by the cyclic Sidon sum bound, although rich translates of size 33 exist.
+
+Within either pool A, suppose gA=t−A. Every gd lies in d+H for |H|=3, so q≤6 by the same sum bound. If gA=t+A, each residue h∈H different from t admits at most one original d with gd=d+h∈t+A by the cyclic Sidon difference bound. If t∉H this would give q≤3. Otherwise at least q−2 labels lie in the one coset where (g−1)d=t. Its kernel has index 3. Any k labels in this coset give k(k−1) distinct nonzero elements in the kernel, so k(k−1)≤V/3−1. This rules out k≥q−2 for q≥32. This proves actual chart inequivalence, independently of any classification of Bose multipliers.
 
 The simpler label-overlap principle also excludes some independent generators without any finite-field character estimate. For multipliers v_i,v_j on one base pool, common labels yield distinct signed physical differences in at most V/gcd(V,v_i−v_j) residues. With two copies each of 1 and g and the same W, the total mark count is ≤q+7+12·3=q+43 for q≥32. The full-index pair (1,65) in (1) escapes this elementary test; its obstruction uses the translate intersections in (3).
+
+
+## Computational checks
+
+Run `python crosscheck.py` and `python verify_rich.py` from this directory. The corresponding saved outputs are `correlations.json` and `rich-checks.json`. The first builds a quadratic binary extension and independently enumerates all translated intersections for q≤512, including b=8, q=512. The second checks all normalized polynomial fibers in five fields up to q=32768, including b=32, and the physical inequalities on 450 seeded toy packings with positive surplus. It independently verifies the 14-mark, m=6 example's four chart memberships and its 91 distinct positive differences. None of the finite checks is needed for the proof of (1) or (2).
