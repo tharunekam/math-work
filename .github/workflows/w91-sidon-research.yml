@@ -19,6 +19,12 @@ on:
       spectral:
         type: boolean
         default: false
+      phase_rectangles:
+        type: boolean
+        default: false
+      phase_crops:
+        type: boolean
+        default: false
       phase_rows:
         type: boolean
         default: false
@@ -28,7 +34,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w91-sidon-research-kernel-x64-2204${{ inputs.phase_rows && '-phase-rows' || inputs.spectral && '-spacing' || inputs.rulers && '-rulers' || inputs.dyadic && '-dyadic' || '' }}
+  group: w91-sidon-research-kernel-x64-2204${{ inputs.phase_rectangles && '-phase-rectangles' || inputs.phase_crops && '-phase-crops' || inputs.phase_rows && '-phase-rows' || inputs.spectral && '-spacing' || inputs.rulers && '-rulers' || inputs.dyadic && '-dyadic' || '' }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -62,7 +68,7 @@ jobs:
         working-directory: formal
         run: lake build FormalConjecturesForMathlib.Combinatorics.Basic
       - name: Build the pinned Erdős 707 Singer statement
-        if: ${{ !inputs.dyadic && !inputs.rulers && !inputs.phase_rows }}
+        if: ${{ !inputs.dyadic && !inputs.rulers && !inputs.phase_rows && !inputs.phase_rectangles && !inputs.phase_crops }}
         working-directory: formal
         run: |
           set -euo pipefail
@@ -73,6 +79,8 @@ jobs:
       - name: Check exact sources and axiom closure
         shell: bash
         env:
+          PHASE_RECTANGLES_ONLY: ${{ inputs.phase_rectangles }}
+          PHASE_CROPS_ONLY: ${{ inputs.phase_crops }}
           PHASE_ROWS_ONLY: ${{ inputs.phase_rows }}
           DYADIC_ONLY: ${{ inputs.dyadic }}
           RULERS_ONLY: ${{ inputs.rulers }}
@@ -80,6 +88,8 @@ jobs:
         run: |
           set -euo pipefail
           extra=()
+          if [[ "$PHASE_RECTANGLES_ONLY" == true ]]; then extra+=(--phase-rectangles); fi
+          if [[ "$PHASE_CROPS_ONLY" == true ]]; then extra+=(--phase-crops); fi
           if [[ "$PHASE_ROWS_ONLY" == true ]]; then extra+=(--phases); fi
           if [[ "$DYADIC_ONLY" == true ]]; then extra+=(--dyadic); fi
           if [[ "$RULERS_ONLY" == true ]]; then extra+=(--rulers); fi

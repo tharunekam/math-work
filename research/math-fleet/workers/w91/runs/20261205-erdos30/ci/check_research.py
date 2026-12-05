@@ -16,7 +16,8 @@ parser.add_argument('--fc', required=True, type=Path)
 parser.add_argument('--lean', required=True, type=Path)
 parser.add_argument('--results', required=True, type=Path)
 scope = parser.add_mutually_exclusive_group()
-for flag, name in [('--dyadic','VerifiedDyadicGuard'), ('--rulers','VerifiedRulerGuard'), ('--spectral','VerifiedSpacingGuard'), ('--phases','VerifiedPhaseRowsGuard')]:
+for flag, name in [('--dyadic','VerifiedDyadicGuard'), ('--rulers','VerifiedRulerGuard'), ('--spectral','VerifiedSpacingGuard'), ('--phases','VerifiedPhaseRowsGuard'),
+                   ('--phase-rectangles','VerifiedPhaseRectangleGuard'), ('--phase-crops','VerifiedPhaseCropsGuard')]:
     scope.add_argument(flag, dest='guard', action='store_const', const=name)
 parser.set_defaults(guard='ResearchGuard')
 args = parser.parse_args()
@@ -37,7 +38,11 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = (root / 'ci/research-modules.txt').read_text().splitlines()
+scope_manifest = {
+    'VerifiedPhaseRectangleGuard': 'phase-rectangle-modules.txt',
+    'VerifiedPhaseCropsGuard': 'phase-crop-modules.txt',
+}.get(args.guard, 'research-modules.txt')
+source_paths = (root / 'ci' / scope_manifest).read_text().splitlines()
 env = os.environ.copy()
 env['LEAN_PATH'] = ':'.join([str(out), str(fc / '.lake/build/lib/lean')] + [str(p / '.lake/build/lib/lean')
     for p in sorted((fc / '.lake/packages').iterdir()) if p.is_dir()])

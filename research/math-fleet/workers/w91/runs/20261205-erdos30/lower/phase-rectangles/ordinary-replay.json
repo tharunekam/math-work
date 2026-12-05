@@ -1,0 +1,49 @@
+{
+  "phase_archive_sha256": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+  "ordinary_verification": true,
+  "prime_replay": {
+    "source_sha256": "84ead1a3da4c4444322236ca28a9384ea00434f37e792186518e01beab1489bd",
+    "toolchain": "Node.js v24.22.3",
+    "command": "node verify_prime_phase_rows.mjs ../fifth-range/fifth-phases-65536.txt",
+    "exit": 0,
+    "stdout": {
+      "archive_sha256": "b03260849bdf5d96adc93365f5652503e65673084cd99d9d6c10edf7dfe5aec1",
+      "low": 7,
+      "high": 65536,
+      "prime_rows": 6539,
+      "largest_prime": 65521,
+      "sites_checked": 404595771,
+      "exact_order_tests": 42549,
+      "endpoint_rolling_checksum_mod_1000000007": 534104487
+    },
+    "selected_command": "node verify_prime_phase_rows.mjs ../fifth-range/fifth-phases-65536.txt 211 313",
+    "selected_exit": 0,
+    "selected_stdout": {
+      "low": 211,
+      "high": 313,
+      "prime_rows": 19,
+      "largest_prime": 313,
+      "sites_checked": 10015,
+      "exact_order_tests": 100,
+      "endpoint_rolling_checksum_mod_1000000007": 108289060
+    }
+  },
+  "rectangle_replay": {
+    "source_sha256": "578636761196758f592977fc0942f17c2b925edd463add893fb275ef874f090c",
+    "included_field_source": "../fifth-range/independent_fifth_replay.cpp",
+    "included_field_source_sha256": "0afdf5dea84cee4473b24ce66065c2ca154f22fcb4b981132a522c10e56db130",
+    "toolchain": "c++ (Debian 14.2.0-19) 14.2.0",
+    "compile": "c++ -std=c++17 -O3 -Wall -Wextra -Werror verify_lap_rectangles.cpp -o verify_lap_rectangles",
+    "compile_exit": 0,
+    "command": "./verify_lap_rectangles ../fifth-range/fifth-phases-65536.txt",
+    "exit": 0,
+    "stdout": {
+      "complete_rows": 6631,
+      "proper_powers": 92,
+      "single_lap_points": 203724658,
+      "all_window_sites": 407455947,
+      "rectangle_coordinate_pairs": 2180821,
+      "eight_step_checkpoint_pairs": 50936130
+    }
+  }
+}

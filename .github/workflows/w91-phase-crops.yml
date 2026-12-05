@@ -1,0 +1,25 @@
+name: w91 contiguous integer Sidon crops
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w91]
+    paths:
+      - '.github/workflows/w91-phase-crops.yml'
+      - '.github/workflows/w91-sidon-research.yml'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/VerifiedPhaseCropsGuard.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/phase-crop-modules.txt'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/phase-integer-powers/contiguous/*.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/FiniteSidonCrop*.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/FiniteSidonFamily.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/FiniteSidonSources.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/RowSidonCertificate.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/SidonCropBounds.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/SortedSidonCertificate.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/w91-sidon-research.yml
+    with:
+      phase_crops: true

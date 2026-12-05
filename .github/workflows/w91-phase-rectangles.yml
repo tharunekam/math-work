@@ -1,0 +1,50 @@
+name: w91 large prime rectangle certificates
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w91]
+    paths:
+      - '.github/workflows/w91-phase-rectangles.yml'
+      - '.github/workflows/w91-sidon-research.yml'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/VerifiedPhaseRectangleGuard.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/ci/phase-rectangle-modules.txt'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BinaryRingCertificate.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseChosenGenerator.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseCriticalMoment.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseOmittedCycle.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseOmittedSite.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseOneOmission.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BosePhaseWindow.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BosePrimitiveCycle.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseQuarticBridge.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseQuarticConstruction.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseQuarticCriterion.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseQuarticField.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseQuarticInterval.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseThreeWeights.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseWindowPolynomial.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CertifiedPhaseWindow.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CertifiedTraceNorm.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcExtension.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcLift.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/FiniteRingCertificate.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/HermiteNodes.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/HermitePolynomial.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/HermiteTail.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/OneOmissionScalar.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/QuadraticRingCertificate.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerBoundary.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/WindowApplication.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/WindowOscillation.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/phase-primes/CertifiedPhaseBlocks.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/phase-primes/CertifiedPhasePrimeRows.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/phase-rectangles/*.lean'
+      - 'research/math-fleet/workers/w91/runs/20261205-erdos30/lower/prime-row-stress/CheckpointPowerCertificate.lean'
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/w91-sidon-research.yml
+    with:
+      phase_rectangles: true
