@@ -1,0 +1,7 @@
+# MO511399, generation six
+
+The upstream statement asks for three distinct positive natural coefficients and six distinct positive integer inputs producing square products. Its unchanged source at b2cbd9773e00adb3809169afad0855ba9e7aaf1d is `statements/mo-511399.lean`, Git blob b0ad92c519f4e5dd274ba1ef523c073ca60cc24e. The eventual submission path is `proofs/mo-511399.lean`. The root remains open.
+
+The original dual-registry planner granted run w10-20261205t0208z-mo511399 generation 6 at 2026-12-05T02:08:23Z. A fresh read showed the canonical proof file absent, the exact named PR search empty, and the live Brave problem desk open with zero workers and an affirmative handback. The preexisting worker branch is research/math-fleet/w10. The previous generation's least-input-two rectangle is complete at b96759ed0638196118926dca7601124360123b98.
+
+Work is split into the varying-anchor Chebyshev construction, a simultaneous-square integral shape, and independent constructions from curves with many integral points. A fourth investigation will use a transposed squareclass sieve on multiple fixed inputs and nonunit coefficients. Candidate witnesses must be six distinct positive inputs for the same triple, then compiled against the exact registered statement. The directed Chebyshev ansatz already has a sign obstruction to a universal rational section, because the proposed product becomes negative on an interval where all the fixed positive-anchor extensions have real points. The full argument and its scope will be recorded separately.
