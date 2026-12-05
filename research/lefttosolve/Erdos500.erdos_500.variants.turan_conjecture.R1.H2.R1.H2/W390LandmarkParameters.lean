@@ -2,7 +2,7 @@ import W390ApproximateLinks
 
 namespace W390Packing
 
-open Filter
+open Filter Topology
 
 /-- Simultaneous landmark and link-cover parameters, chosen independently of the
 host size and of the particular three-graph. The two displayed errors are respectively

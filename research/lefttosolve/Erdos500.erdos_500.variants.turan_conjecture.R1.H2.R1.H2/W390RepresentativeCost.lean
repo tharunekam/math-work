@@ -9,6 +9,7 @@ abbrev Cell (c : V → I) (i j k : I) := Fiber c i × Fiber c j × Fiber c k
 def cellPopulation (c : V → I) (i j k : I) : ℕ :=
   Fintype.card (Fiber c i) * (Fintype.card (Fiber c j) * Fintype.card (Fiber c k))
 
+omit [Fintype V] [Fintype I] [DecidableEq V] [DecidableEq I] in
 private theorem different_vertices {c : V → I} {i j : I} (a : Fiber c i) (b : Fiber c j)
     (h : i ≠ j) : a.1 ≠ b.1 :=
   fun e => h (a.property.symm.trans ((congrArg c e).trans b.property))
