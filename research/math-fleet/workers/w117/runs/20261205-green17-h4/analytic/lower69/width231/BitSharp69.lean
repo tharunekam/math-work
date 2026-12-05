@@ -22,8 +22,7 @@ theorem bit_of_row (mask a d k : Nat) (row : ∀ j : Nat, j≤k → mask.testBit
     rw [meet,Nat.testBit_and,Nat.testBit_shiftRight]
     have first := ih (fun j hj => row j (by omega))
     have last := row (k+1) (by omega)
-    rw [first,Nat.add_comm ((k+1)*d) a,last]
-    rfl
+    simp only [first,Nat.add_comm ((k+1)*d) a,last,Bool.true_and]
 
 theorem excludes (mask k limit a d : Nat) (ok : cleared mask k limit=true)
     (pos : 0<d) (fits : d≤limit) (row : ∀ j : Nat, j≤k → mask.testBit (a+j*d)=true) : False := by
