@@ -86,11 +86,11 @@ private theorem lift1 {t k : K} (tq : ¬Quadratic σ t) (kf : Fixed σ k)
   let c₀ := (v p)-k*(v u₁)
   have f0 : Fixed σ c₀ := by
     unfold Fixed c₀
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,vf,kf]
   let c₁ := (u p)-k*(u u₁)
   have f1 : Fixed σ c₁ := by
     unfold Fixed c₁
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,uf,kf]
   have e : 0*t*t*t+0*t*t+c₁*t+c₀=0 := by
     unfold evaluate at h
     unfold c₀ c₁
@@ -109,7 +109,7 @@ private theorem lift2 {t k : K} (tq : ¬Quadratic σ t) (kf : Fixed σ k)
   let c₀ := (v p*v q)-k*(v u₁*v v₁)
   have f0 : Fixed σ c₀ := by
     unfold Fixed c₀
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,vf,kf]
   let c₁ := (u p*v q+v p*u q)-k*(u u₁*v v₁+v u₁*u v₁)
   have f1 : Fixed σ c₁ := by
     unfold Fixed c₁
@@ -117,7 +117,7 @@ private theorem lift2 {t k : K} (tq : ¬Quadratic σ t) (kf : Fixed σ k)
   let c₂ := (u p*u q)-k*(u u₁*u v₁)
   have f2 : Fixed σ c₂ := by
     unfold Fixed c₂
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,uf,kf]
   have e : 0*t*t*t+c₂*t*t+c₁*t+c₀=0 := by
     unfold evaluate at h
     unfold c₀ c₁ c₂
@@ -137,7 +137,7 @@ private theorem lift3 {t k : K} (tq : ¬Quadratic σ t) (kf : Fixed σ k)
   let c₀ := (v p*v q*v r)-k*(v u₁*v v₁*v w₁)
   have f0 : Fixed σ c₀ := by
     unfold Fixed c₀
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,vf,kf]
   let c₁ := (u p*v q*v r+v p*u q*v r+v p*v q*u r)-k*(u u₁*v v₁*v w₁+v u₁*u v₁*v w₁+v u₁*v v₁*u w₁)
   have f1 : Fixed σ c₁ := by
     unfold Fixed c₁
@@ -149,7 +149,7 @@ private theorem lift3 {t k : K} (tq : ¬Quadratic σ t) (kf : Fixed σ k)
   let c₃ := (u p*u q*u r)-k*(u u₁*u v₁*u w₁)
   have f3 : Fixed σ c₃ := by
     unfold Fixed c₃
-    simp only [σ.sub,σ.add,σ.mul,uf,vf,kf]
+    simp only [σ.sub,σ.mul,uf,kf]
   have e : c₃*t*t*t+c₂*t*t+c₁*t+c₀=0 := by
     unfold evaluate at h
     unfold c₀ c₁ c₂ c₃
