@@ -15,7 +15,7 @@ private theorem gap_lt_of_top_lt {i j k l : ℕ} (kl : k<l) (jl : j<l) : gap i j
   let m := max j k
   have jpow : (2:ℕ)^j ≤ 2^m := Nat.pow_le_pow_right (by decide : 0<2) (le_max_left _ _)
   have kpow : (2:ℕ)^k ≤ 2^m := Nat.pow_le_pow_right (by decide : 0<2) (le_max_right _ _)
-  have bound : m+1 ≤ l := Nat.succ_le_of_lt (max_lt jl kl)
+  have bound : m+1 ≤ l := Nat.succ_le_of_lt (max_lt_iff.mpr ⟨jl,kl⟩)
   have step := Nat.pow_le_pow_right (by decide : 0<2) bound
   rw [pow_succ] at step
   have initial : 0 < (2:ℕ)^i := pow_pos (by decide) _

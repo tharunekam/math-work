@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Polynomial.Roots
+import Mathlib.Data.Finset.Prod
 import Mathlib.Analysis.Complex.Basic
 import Mathlib.Tactic
 
@@ -61,6 +62,66 @@ theorem finite_coincidences {k l : ℕ} (higher : l<k) {c : ℂ} (nonzero : c≠
   intro u hu
   exact root_of_coincidence hu.1 higher.le hu.2
 
+private theorem relation_ne_same {k : ℕ} (positive : 0<k) {c d : ℂ} (different : c≠d)
+    (energy : ℝ) : relation k k c d energy≠0 := by
+  intro vanish
+  have eq := congrArg (fun q : ℂ[X] => q.coeff (k+k)) vanish
+  have h1 : k-k≠k+k := by omega
+  have h2 : k≠k+k := by omega
+  have equal : c-d=0 := by
+    simpa only [relation,coeff_sub,coeff_add,coeff_monomial,if_pos rfl,if_neg h1,if_neg h2,
+      add_zero,sub_zero,coeff_zero] using eq
+  exact different (sub_eq_zero.mp equal)
+
+/-- The whole row of a moving harmonic is its positive frequency, real
+energy and nonzero complex coefficient. Outside finitely many phases
+two different valid rows have different values. -/
+abbrev Row := ℕ × (ℝ × ℂ)
+
+noncomputable def rowValue (u : ℂ) (h : Row) : ℝ := lengthSquare h.2.1 h.2.2 h.1 u
+
+theorem finite_distinct {x y : Row} (xp : 0<x.1) (xc : x.2.2≠0) (yc : y.2.2≠0) (ne : x≠y) :
+    {u : ℂ | ‖u‖=1 ∧ rowValue u x=rowValue u y}.Finite := by
+  obtain ⟨k,e,c⟩ := x
+  obtain ⟨l,f,d⟩ := y
+  change 0<k at xp
+  change c≠0 at xc
+  change d≠0 at yc
+  change ( {u : ℂ | ‖u‖=1 ∧ lengthSquare e c k u=lengthSquare f d l u} ).Finite
+  rcases lt_trichotomy k l with less|eq|greater
+  · apply (finite_coincidences less yc c f e).subset
+    exact fun _ h => ⟨h.1,h.2.symm⟩
+  · subst l
+    by_cases cd : c=d
+    · subst d
+      have ef : e≠f := fun h => ne (h ▸ rfl)
+      apply (Set.finite_empty : (∅ : Set ℂ).Finite).subset
+      intro u hu
+      have h := hu.2
+      unfold lengthSquare at h
+      exact (ef (by linarith)).elim
+    · apply (Polynomial.finite_setOfPred_isRoot (relation_ne_same xp cd (e-f))).subset
+      exact fun _ h => root_of_coincidence h.1 (le_refl k) h.2
+  · exact finite_coincidences greater xc d e f
+
+theorem exact_image_card (T : Finset Row) (valid : ∀ h∈T,0<h.1 ∧ h.2.2≠0) :
+    ∃ E : Finset ℂ, ∀ u : ℂ, ‖u‖=1 → u∉E → (T.image (rowValue u)).card=T.card := by
+  classical
+  let bad (p : Row × Row) : Set ℂ := {u | ‖u‖=1 ∧ rowValue u p.1=rowValue u p.2}
+  have finite (p : ↥T.offDiag) : (bad p.val).Finite := by
+    obtain ⟨x,y,ne⟩ := Finset.mem_offDiag.mp p.property
+    exact finite_distinct (valid _ x).1 (valid _ x).2 (valid _ y).2 ne
+  let E := T.offDiag.attach.biUnion (fun p => (finite p).toFinset)
+  refine ⟨E,?_⟩
+  intro u unit outside
+  apply Finset.card_image_of_injOn
+  intro x hx y hy hit
+  by_contra ne
+  let p : ↥T.offDiag := ⟨(x,y),Finset.mem_offDiag.mpr ⟨hx,hy,ne⟩⟩
+  exact outside (Finset.mem_biUnion.mpr ⟨p,Finset.mem_attach _ _,(finite p).mem_toFinset.mpr ⟨unit,hit⟩⟩)
+
 end Erdos132.RotationFrequencies
 
 #print axioms Erdos132.RotationFrequencies.finite_coincidences
+#print axioms Erdos132.RotationFrequencies.finite_distinct
+#print axioms Erdos132.RotationFrequencies.exact_image_card
