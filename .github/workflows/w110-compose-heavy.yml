@@ -1,0 +1,56 @@
+name: W110 compose all four confirmed Vega13 proof files
+on:
+  push:
+    branches: [research/math-fleet/w110]
+    paths:
+      - .github/workflows/w110-compose-heavy.yml
+      - research/math-fleet/workers/w110/native/compose.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: worker
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w110/native
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+        path: runtime
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: /.github/actions/w113-modular-lean/
+    - uses: ./runtime/.github/actions/w113-modular-lean
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: w113-kernel-shared
+        path: common
+        run-id: 47496871673
+        github-token: ${{ github.token }}
+    - name: Restore the checked original imports and pinned Mathlib
+      run: tar --zstd -xf common/kernel-shared.tar.zst
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: tharunekam/open-math-agents
+        ref: ef410961f6459cfd6e96d432b01d75a29b86fe0a
+        path: submission
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean
+          /proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H*.lean
+    - name: Compile the four original witnesses and the exact heavy theorem
+      run: python3 -S worker/research/math-fleet/workers/w110/native/compose.py submission formal --kernel
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: w110-heavy-closed-and-parent-${{ github.sha }}
+        path: heavy-verdict/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
