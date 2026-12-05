@@ -105,7 +105,8 @@ theorem impossible_two_exteriors {k p : ℕ} (B : Face k) (C : Family k)
           ⟨s,Finset.mem_filter.mpr ⟨sc,Finset.subset_insert _ _⟩⟩⟩,Finset.subset_insert _ _⟩
     have inj : Set.InjOn (fun j => insert j s) (↑(B\s) : Set (Fin k)) := by
       intro i hi j _ same
-      have h : i∈insert j s := same ▸ Finset.mem_insert_self _ _
+      change insert i s=insert j s at same
+      have h : i∈insert j s := by rw [←same]; exact Finset.mem_insert_self _ _
       exact (Finset.mem_insert.mp h).resolve_right (Finset.mem_sdiff.mp hi).2
     rw [eq,Finset.card_image_of_injOn inj,Finset.card_sdiff_of_subset sb,ds]
   have total : 2*R.card≤(B.card-p)*C.card := calc
