@@ -36,7 +36,7 @@ def emit(xs):
    if j==-1 and w-1<hi:
     hi=w-1;hieq=f'Nat.le_of_lt_succ (from_start {h} (by decide) ru (by decide))'
    if K-i==b and N-w>lo:
-    lo=N-w;loeq=f'to_end {h} (by decide) ru (by rw [m.total]) (by decide)'
+    lo=N-w;loeq=f'to_end (k := {K}) {h} (by decide) ru (by rw [m.total]) (by decide)'
   body=[f'  obtain ⟨u,hu,ru⟩ := exists_at f {N} {i} (by have eqn := m.total; omega)',f'  have low : {lo}≤u := {loeq}',f'  have high : u≤{hi} := {hieq}']
   if hi<lo:body+=['  omega']
   else:
