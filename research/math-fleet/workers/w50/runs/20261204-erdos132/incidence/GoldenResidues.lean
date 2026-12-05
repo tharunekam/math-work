@@ -1,10 +1,12 @@
 import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Algebra.CharP.Algebra
-import Mathlib.Data.ZMod.Basic
+import Mathlib.Algebra.Field.ZMod
 import Mathlib.Tactic.Linarith
 
 namespace Erdos132.GoldenResidues
+
+open scoped QuadraticAlgebra
 
 abbrev O := QuadraticAlgebra ℤ 1 1
 abbrev F := QuadraticAlgebra (ZMod 2) 1 1
@@ -36,7 +38,10 @@ noncomputable instance residueOrder : LinearOrder F := LinearOrder.lift' residue
 subring of the real numbers. -/
 noncomputable def real : O →+* ℝ :=
   (QuadraticAlgebra.lift ⟨Real.goldenRatio, by
-    simpa [pow_two, add_comm] using Real.goldenRatio_sq⟩).toRingHom
+    calc
+      Real.goldenRatio * Real.goldenRatio = Real.goldenRatio + 1 :=
+        (pow_two _).symm.trans Real.goldenRatio_sq
+      _ = _ := by simp [add_comm]⟩).toRingHom
 
 theorem real_apply (z : O) : real z = (z.re : ℝ) + (z.im : ℝ)*Real.goldenRatio := by
   change z.re • (1:ℝ) + z.im • Real.goldenRatio = _
