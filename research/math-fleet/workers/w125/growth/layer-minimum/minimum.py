@@ -22,14 +22,24 @@ def minimize(digits):
         raise ValueError("The decimal length must be positive")
     if digits == 1:
         return 0, [0, 1, 2, 3], 4
-    first = floor_index(10 ** (digits - 1) - 1) + 1
-    last = floor_index(10 ** digits - 1)
-    left, right = (2, 3) if digits % 2 == 0 else (10, 11)
+    leading_place = 10 ** (digits - 1)
     repunit = (10 ** digits - 1) // 9
+    if digits % 2 == 0:
+        upper = 10 ** (digits // 2 - 1)
+    else:
+        upper = 15 * 10 ** ((digits - 3) // 2)
+    radius = (10 * upper + 9) // 9
     candidates = set()
     for digit in range(1, 10):
-        center = floor_index(digit * repunit)
-        candidates.update(range(max(first, center - left), min(last, center + right) + 1))
+        repdigit = digit * repunit
+        low = max(digit * leading_place, repdigit - radius)
+        high = min((digit + 1) * leading_place - 1, repdigit + radius)
+        start = floor_index(low - 1) + 1
+        stop = floor_index(high)
+        candidates.update(range(start, stop + 1))
+    limit = 9 if digits % 2 == 0 else 16
+    if not candidates or len(candidates) > limit:
+        raise ArithmeticError("The proved candidate bound failed")
     evaluated = [(digit_difference(triangle(n)), n) for n in sorted(candidates)]
     minimum = min(row[0] for row in evaluated)
     return minimum, [n for value, n in evaluated if value == minimum], len(candidates)
