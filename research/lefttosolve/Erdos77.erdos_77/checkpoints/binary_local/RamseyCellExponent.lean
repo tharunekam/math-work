@@ -2,6 +2,10 @@ import Mathlib.Data.Nat.Log
 import Mathlib.Data.Nat.Choose.Bounds
 import Mathlib.Tactic
 
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 4096
+
 namespace Erdos77CellRules
 
 /-- The full nonexponential loss is absorbed within one bit for every
@@ -23,8 +27,9 @@ theorem polynomial_absorbed {k : ℕ} (big : 2^40≤k) : (k+100)^1765≤2^(k/420
     omega
   have exponent : (z+2)*1765≤k/4200:=by
     apply (Nat.le_div_iff_mul_le (by decide)).2
-    have h:=(step z zbig).trans low
-    omega
+    calc
+      (z+2)*1765*4200=4200*1765*(z+2):=by ring
+      _ ≤ k:=(step z zbig).trans low
   calc
     (k+100)^1765 ≤ (2^(z+2))^1765 :=Nat.pow_le_pow_left base _
     _ = 2^((z+2)*1765) :=(pow_mul _ _ _).symm
@@ -57,10 +62,14 @@ theorem cell_exponential_certificate {k q : ℕ} (big : 2^40≤k) (few : q≤2^(
   have sq : P^2≤P^41:=Nat.pow_le_pow_right ppos (by decide)
   have two : 2*P^41≤P^42:=by
     rw [show (42:ℕ)=41+1 by decide,pow_succ,Nat.mul_comm 2]
-    exact Nat.mul_le_mul_left _ (by omega)
+    exact Nat.mul_le_mul_left _ ((by decide : 2≤100).trans pp)
   have additive : 1+41*s+A+84≤P^43:=by
-    have z : P^42≤P^43:=Nat.pow_le_pow_right ppos (by decide)
-    omega
+    calc
+      1+41*s+A+84=(41*s+85)+A:=by ring
+      _ ≤ P^41+P^41:=Nat.add_le_add (extra.trans sq) ab
+      _ = 2*P^41:=(two_mul _).symm
+      _ ≤ P^42:=two
+      _ ≤ P^43:=Nat.pow_le_pow_right ppos (by decide)
   have spos : 0<(60:ℕ)^s:=Nat.pow_pos (by decide)
   have allF : 60^s+41*s+A+84≤60^s*P^43:=by
     have h:=Nat.mul_le_mul_right (41*s+A+84) (show 1≤(60:ℕ)^s from spos)

@@ -41,7 +41,7 @@ theorem pack_cliques {V : Type*} [DecidableEq V] (G : SimpleGraph V) (r k m : �
       (∀i,F i⊆U ∧ G.IsNClique r (F i)) ∧ Pairwise (fun i j=>Disjoint (F i) (F j)) :=by
   classical
   induction m generalizing U with
-  | zero => exact ⟨Fin.elim0,Fin.elim0,fun i=>Fin.elim0 i⟩
+  | zero => exact ⟨Fin.elim0,fun i=>i.elim0,fun i=>i.elim0⟩
   | succ m ih =>
     have room0 : SimpleGraph.classicalRamsey r k≤U.card := by simpa using room 0 (by omega)
     obtain first|⟨S,_,bad⟩:=Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G r k U room0
