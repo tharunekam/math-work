@@ -1,8 +1,8 @@
-name: Verify that finite opposite chains share exactly two endpoints and yield six distinct points
+name: Check six-point convex order and the exact triple orientations of opposite finite chains
 on:
   push:
     branches: [research/math-fleet/w389]
-    paths: ['.github/workflows/w389-six-distinct-points.yml', 'research/math-fleet/workers/w389/chains/ChainPoints.lean']
+    paths: ['.github/workflows/w389-six-distinct-points.yml', 'research/math-fleet/workers/w389/chains/ChainPoints.lean', 'research/math-fleet/workers/w389/chains/JoinedOrientation.lean']
 permissions:
   contents: read
 jobs:
@@ -28,7 +28,9 @@ jobs:
           path: chain-source
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w389/chains/ChainPoints.lean
+          sparse-checkout: |
+            /research/math-fleet/workers/w389/chains/ChainPoints.lean
+            /research/math-fleet/workers/w389/chains/JoinedOrientation.lean
       - name: Obtain the pinned Mathlib revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -48,8 +50,9 @@ jobs:
           test "$(git -C chain-source rev-parse HEAD)" = "$GITHUB_SHA"
           cp e389/research/math-fleet/workers/w389/joint-parent/E107Geometry.lean staged/
           cp chain-source/research/math-fleet/workers/w389/chains/ChainPoints.lean staged/
+          cp chain-source/research/math-fleet/workers/w389/chains/JoinedOrientation.lean staged/
           echo 'af4cd08033884790e02ab1619be5bbdfb7b9e093fb6aafb19e42dc091c3c32ea  staged/E107Geometry.lean' | shasum -a 256 -c -
-          shasum -a 256 staged/ChainPoints.lean
+          shasum -a 256 staged/ChainPoints.lean staged/JoinedOrientation.lean
           archive="$RUNNER_TEMP/lean.tar.zst"
           curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$archive"
           echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $archive" | shasum -a 256 -c -
@@ -66,7 +69,7 @@ jobs:
           set -euo pipefail
           lake exe cache get Mathlib > ../receipt/cache.log 2>&1 || { tail -90 ../receipt/cache.log; exit 1; }
           df -h . > ../receipt/disk.txt
-      - name: Compile chain extension, exact intersection and the six-point theorem
+      - name: Compile and audit chain extension, uniqueness of every triple sign, and six-point convex order
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -78,7 +81,7 @@ jobs:
           env={**os.environ,"LEAN_PATH":str(out)+":"+base_path}
           results={}
           okay=True
-          for mod,count in (("E107Geometry",5),("ChainPoints",6)):
+          for mod,count in (("E107Geometry",5),("ChainPoints",6),("JoinedOrientation",5)):
               src=stage/(mod+".lean");obj=out/(mod+".olean")
               cmd=["lean","-j1","-DautoImplicit=false","-DwarningAsError=true","--json","--root="+str(stage),"-o",str(obj),str(src)]
               p=subprocess.run(cmd,cwd=root/"mathlib",env=env,capture_output=True,timeout=360)
