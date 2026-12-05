@@ -37,6 +37,11 @@ set_option maxHeartbeats 10000000 in
 private theorem starts : ∀ (i : Fin 15) (x : Fin 64), weight i.val x.val (initial i.val x.val)≤3 :=
   by decide +kernel
 
+set_option maxRecDepth 10000 in
+private theorem block_start : ∀ (x : Fin 64),
+    weight 0 x.val (initial 0 x.val)≤1 ∧
+    weight 0 x.val (initial 0 x.val)+(initial 0 x.val).toNat≤2 := by decide +kernel
+
 /-- The mode at time k uses only the current and previous strip states. -/
 def monitor (phase row : Nat → Nat) : Nat → Bool
   | 0 => initial (phase 0) (row 0)
@@ -70,9 +75,9 @@ theorem budget (phase row : Nat → Nat) (bound : ∀ t, phase t<15) (fits : ∀
       row (t+1)=step (centerBit (phase t)) z (row t)) :
     (∀ t, monitor phase row (t+1)=true → monitor phase row t=true) ∧
     (∀ A n, exceptions (fun t => decide (gate (phase t) (row t)≠
-      prediction (monitor phase row t) (phase t))) A n≤3) ∧
+      prediction (monitor phase row t) (phase t))) A n≤(if phase 0=0 then 1 else 3)) ∧
     (∀ A n, exceptions (fun t => decide (monitor phase row t≠monitor phase row (t+1) ∨
-      gate (phase t) (row t)≠prediction (monitor phase row t) (phase t))) A n≤4) := by
+      gate (phase t) (row t)≠prediction (monitor phase row t) (phase t))) A n≤(if phase 0=0 then 2 else 4)) := by
   let m := monitor phase row
   let v (t : Nat) := weight (phase t) (row t) (m t)
   let wrong (t : Nat) := decide (gate (phase t) (row t)≠prediction (m t) (phase t))
@@ -91,8 +96,15 @@ theorem budget (phase row : Nat → Nat) (bound : ∀ t, phase t<15) (fits : ∀
     | succ t ih => have h := (one t ih).1; omega
   have extended : v 0+(m 0).toNat≤4 := by
     cases h : m 0 <;> simp only [Bool.toNat] <;> omega
-  refine ⟨?_,accumulate v wrong 3 start (fun t => (one t (small t)).1),
-    accumulate (fun t => v t+(m t).toNat) bad 4 extended (fun t => (one t (small t)).2)⟩
+  have atBlock : phase 0=0 → v 0≤1 ∧ v 0+(m 0).toNat≤2 := by
+    intro e
+    simpa only [v,m,monitor,e] using block_start ⟨row 0,fits 0⟩
+  have basic : v 0≤(if phase 0=0 then 1 else 3) := by
+    split <;> first | exact (atBlock (by assumption)).1 | exact start
+  have joint : v 0+(m 0).toNat≤(if phase 0=0 then 2 else 4) := by
+    split <;> first | exact (atBlock (by assumption)).2 | exact extended
+  refine ⟨?_,accumulate v wrong _ basic (fun t => (one t (small t)).1),
+    accumulate (fun t => v t+(m t).toNat) bad _ joint (fun t => (one t (small t)).2)⟩
   intro t
   change choose (phase (t+1)) (row (t+1)) (m t)=true → m t=true
   unfold choose
@@ -105,9 +117,9 @@ theorem physical_budget (s : Nat → Int → Bool) (update : Evolves s) (N : Nat
     (route : ∀ t, ∃ wait, phase (t+1)=nextPhase (phase t) wait)
     (center : ∀ t, s (N+t) 0=centerBit (phase t)) :
     ∃ mode : Nat → Bool, (∀ t, mode (t+1)=true → mode t=true) ∧
-      (∀ A n, exceptions (fun t => decide ((s (N+t) 0 || s (N+t) 1)≠prediction (mode t) (phase t))) A n≤3) ∧
+      (∀ A n, exceptions (fun t => decide ((s (N+t) 0 || s (N+t) 1)≠prediction (mode t) (phase t))) A n≤(if phase 0=0 then 1 else 3)) ∧
       (∀ A n, exceptions (fun t => decide (mode t≠mode (t+1) ∨
-        (s (N+t) 0 || s (N+t) 1)≠prediction (mode t) (phase t))) A n≤4) := by
+        (s (N+t) 0 || s (N+t) 1)≠prediction (mode t) (phase t))) A n≤(if phase 0=0 then 2 else 4)) := by
   let row (t : Nat) := encode (s (N+t) 1) (s (N+t) 2) (s (N+t) 3)
     (s (N+t) 4) (s (N+t) 5) (s (N+t) 6)
   have fits (t : Nat) : row t<64 := encode_bound _ _ _ _ _ _

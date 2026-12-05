@@ -108,17 +108,33 @@ def force(u, m, h, k):
 
 roots = [force(root,m,30,4) for m in (0,1)]
 assert roots == [73,147] and len(nodes) == 148
+ordinary = nodes
+nodes = []
+cached = {}
+block_roots = [force(5, m, 21, 2) for m in (0, 1)]
+assert block_roots == [21, 63] and len(nodes) == 64
+assert history[20][10:12] == [2, 1] and history[21][10:12] == [3, 2]
+assert max(min(weights[2*x:2*x+2]) for x in range(64)) == 2
+for x in range(64):
+    preferred = int(prices[2*x+1] < prices[2*x])
+    assert prices[2*x+preferred] <= 1
+    assert prices[2*x+preferred]+preferred <= 2
+at_start = nodes
+
 if args.verify:
     table = (args.verify/'W51DenseOnline.lean').read_text()
     packed = sum(v << (3*i) for i,v in enumerate(prices))
     assert int(re.search(r'private def weights : Nat := (0x[0-9a-f]+)',table)[1],16) == packed
     source = (args.verify/'W51DenseSharp.lean').read_text()
     truth = ('false','true')
-    for j,(h,i,x,m,k,w,z,cs) in enumerate(nodes):
-        branches = [f'zero _ _ _ {truth[b]}' if c is None else f'node{c}' for b,c in enumerate(cs)]
-        assert (f'private theorem node{j} : forces {h} {i} {x} {truth[m]} {k} :=\n'
-                f'  ⟨{truth[w]},{truth[z]},fun | false => {branches[0]} | true => {branches[1]}⟩') in source
+    for prefix, proof in [('node', ordinary), ('blockNode', at_start)]:
+        for j, (h, i, x, m, k, w, z, cs) in enumerate(proof):
+            branches = [f'zero _ _ _ {truth[b]}' if c is None else f'{prefix}{c}' for b,c in enumerate(cs)]
+            assert (f'private theorem {prefix}{j} : forces {h} {i} {x} {truth[m]} {k} :=\n'
+                    f'  ⟨{truth[w]},{truth[z]},fun | false => {branches[0]} | true => {branches[1]}⟩') in source
 print(json.dumps({'states':states,'checked_control_transitions':choices,'fixed_point_round':31,
     'worst_optimal_initial_cost':worst,'one_switch_readout_budget':3,'capped_monotone_round':steps,'max_cost_for_prescribed_initial_mode':max(weights),
     'sharp_eastern_row':19,'sharp_phase':4,'horizon':30,'values_at_29':[4,3],
-    'values_at_30':[5,4],'sharp_certificate_nodes':len(nodes),'root_proved':False},indent=2))
+    'values_at_30':[5,4],'sharp_certificate_nodes':len(ordinary),
+    'beginning_of_block':{'phase':0,'row':5,'combined_budget':2,'wrong_budget':1,'horizon':21,
+        'values_at_20':[2,1],'values_at_21':[3,2],'sharp_certificate_nodes':len(at_start)},'root_proved':False},indent=2))

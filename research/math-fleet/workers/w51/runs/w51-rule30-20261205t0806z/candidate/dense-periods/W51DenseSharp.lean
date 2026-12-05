@@ -469,5 +469,205 @@ theorem four_necessary (mode : Bool) : forces 30 4 19 mode 4 := by
   · exact node73
   · exact node147
 
+private theorem blockNode0 : forces 12 9 12 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode1 : forces 9 14 28 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode2 : forces 10 13 51 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode1⟩
+
+private theorem blockNode3 : forces 11 10 22 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode2⟩
+
+private theorem blockNode4 : forces 12 9 12 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode3⟩
+
+private theorem blockNode5 : forces 13 8 56 false 2 :=
+  ⟨false,false,fun | false => blockNode0 | true => blockNode4⟩
+
+private theorem blockNode6 : forces 13 8 56 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode4⟩
+
+private theorem blockNode7 : forces 14 7 16 false 2 :=
+  ⟨false,false,fun | false => blockNode5 | true => blockNode6⟩
+
+private theorem blockNode8 : forces 14 7 16 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode6⟩
+
+private theorem blockNode9 : forces 15 6 55 false 2 :=
+  ⟨false,false,fun | false => blockNode7 | true => blockNode8⟩
+
+private theorem blockNode10 : forces 15 6 55 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode8⟩
+
+private theorem blockNode11 : forces 16 5 20 false 2 :=
+  ⟨false,false,fun | false => blockNode9 | true => blockNode10⟩
+
+private theorem blockNode12 : forces 16 5 20 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode10⟩
+
+private theorem blockNode13 : forces 17 4 13 false 2 :=
+  ⟨false,false,fun | false => blockNode11 | true => blockNode12⟩
+
+private theorem blockNode14 : forces 17 4 13 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode12⟩
+
+private theorem blockNode15 : forces 18 3 56 false 2 :=
+  ⟨false,false,fun | false => blockNode13 | true => blockNode14⟩
+
+private theorem blockNode16 : forces 18 3 56 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode14⟩
+
+private theorem blockNode17 : forces 19 2 39 false 2 :=
+  ⟨false,false,fun | false => blockNode15 | true => blockNode16⟩
+
+private theorem blockNode18 : forces 19 2 39 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode16⟩
+
+private theorem blockNode19 : forces 20 1 44 false 2 :=
+  ⟨false,false,fun | false => blockNode17 | true => blockNode18⟩
+
+private theorem blockNode20 : forces 20 1 44 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode18⟩
+
+private theorem blockNode21 : forces 21 0 5 false 2 :=
+  ⟨false,true,fun | false => blockNode19 | true => blockNode20⟩
+
+private theorem blockNode22 : forces 13 8 56 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode23 : forces 14 7 16 false 1 :=
+  ⟨false,false,fun | false => blockNode22 | true => zero _ _ _ true⟩
+
+private theorem blockNode24 : forces 15 6 55 false 1 :=
+  ⟨false,false,fun | false => blockNode23 | true => zero _ _ _ true⟩
+
+private theorem blockNode25 : forces 16 5 20 false 1 :=
+  ⟨false,false,fun | false => blockNode24 | true => zero _ _ _ true⟩
+
+private theorem blockNode26 : forces 17 4 13 false 1 :=
+  ⟨false,false,fun | false => blockNode25 | true => zero _ _ _ true⟩
+
+private theorem blockNode27 : forces 18 3 56 false 1 :=
+  ⟨false,false,fun | false => blockNode26 | true => zero _ _ _ true⟩
+
+private theorem blockNode28 : forces 19 2 39 false 1 :=
+  ⟨false,false,fun | false => blockNode27 | true => zero _ _ _ true⟩
+
+private theorem blockNode29 : forces 20 1 44 false 1 :=
+  ⟨false,false,fun | false => blockNode28 | true => zero _ _ _ true⟩
+
+private theorem blockNode30 : forces 13 8 24 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode31 : forces 12 9 44 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode32 : forces 11 10 38 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode33 : forces 1 7 57 false 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode34 : forces 2 6 16 false 1 :=
+  ⟨false,false,fun | false => blockNode33 | true => zero _ _ _ true⟩
+
+private theorem blockNode35 : forces 3 5 55 false 1 :=
+  ⟨false,false,fun | false => blockNode34 | true => zero _ _ _ true⟩
+
+private theorem blockNode36 : forces 4 4 20 false 1 :=
+  ⟨false,false,fun | false => blockNode35 | true => zero _ _ _ true⟩
+
+private theorem blockNode37 : forces 5 3 13 false 1 :=
+  ⟨false,false,fun | false => blockNode36 | true => zero _ _ _ true⟩
+
+private theorem blockNode38 : forces 6 2 56 false 1 :=
+  ⟨false,false,fun | false => blockNode37 | true => zero _ _ _ true⟩
+
+private theorem blockNode39 : forces 7 1 39 false 1 :=
+  ⟨false,false,fun | false => blockNode38 | true => zero _ _ _ true⟩
+
+private theorem blockNode40 : forces 8 0 28 false 1 :=
+  ⟨false,false,fun | false => blockNode39 | true => zero _ _ _ true⟩
+
+private theorem blockNode41 : forces 9 14 8 false 1 :=
+  ⟨false,false,fun | false => blockNode40 | true => zero _ _ _ true⟩
+
+private theorem blockNode42 : forces 10 13 59 false 1 :=
+  ⟨false,false,fun | false => blockNode41 | true => zero _ _ _ true⟩
+
+private theorem blockNode43 : forces 1 7 57 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => zero _ _ _ true⟩
+
+private theorem blockNode44 : forces 2 6 16 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode43⟩
+
+private theorem blockNode45 : forces 3 5 55 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode44⟩
+
+private theorem blockNode46 : forces 4 4 20 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode45⟩
+
+private theorem blockNode47 : forces 5 3 13 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode46⟩
+
+private theorem blockNode48 : forces 6 2 56 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode47⟩
+
+private theorem blockNode49 : forces 7 1 39 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode48⟩
+
+private theorem blockNode50 : forces 8 0 28 true 1 :=
+  ⟨false,false,fun | false => zero _ _ _ false | true => blockNode49⟩
+
+private theorem blockNode51 : forces 9 14 8 true 2 :=
+  ⟨false,false,fun | false => blockNode40 | true => blockNode50⟩
+
+private theorem blockNode52 : forces 10 13 59 true 2 :=
+  ⟨false,false,fun | false => blockNode41 | true => blockNode51⟩
+
+private theorem blockNode53 : forces 11 10 38 true 2 :=
+  ⟨false,false,fun | false => blockNode42 | true => blockNode52⟩
+
+private theorem blockNode54 : forces 12 9 44 true 2 :=
+  ⟨false,false,fun | false => blockNode32 | true => blockNode53⟩
+
+private theorem blockNode55 : forces 13 8 24 true 2 :=
+  ⟨false,false,fun | false => blockNode31 | true => blockNode54⟩
+
+private theorem blockNode56 : forces 14 7 16 true 2 :=
+  ⟨false,true,fun | false => blockNode30 | true => blockNode55⟩
+
+private theorem blockNode57 : forces 15 6 55 true 2 :=
+  ⟨false,false,fun | false => blockNode23 | true => blockNode56⟩
+
+private theorem blockNode58 : forces 16 5 20 true 2 :=
+  ⟨false,false,fun | false => blockNode24 | true => blockNode57⟩
+
+private theorem blockNode59 : forces 17 4 13 true 2 :=
+  ⟨false,false,fun | false => blockNode25 | true => blockNode58⟩
+
+private theorem blockNode60 : forces 18 3 56 true 2 :=
+  ⟨false,false,fun | false => blockNode26 | true => blockNode59⟩
+
+private theorem blockNode61 : forces 19 2 39 true 2 :=
+  ⟨false,false,fun | false => blockNode27 | true => blockNode60⟩
+
+private theorem blockNode62 : forces 20 1 44 true 2 :=
+  ⟨false,false,fun | false => blockNode28 | true => blockNode61⟩
+
+private theorem blockNode63 : forces 21 0 5 true 2 :=
+  ⟨false,true,fun | false => blockNode29 | true => blockNode62⟩
+
+/-- Two combined exceptions can be forced within twenty-one ticks when
+monitoring starts at the beginning of a block. -/
+theorem two_necessary_at_start (mode : Bool) : forces 21 0 5 mode 2 := by
+  cases mode
+  · exact blockNode21
+  · exact blockNode63
+
+#print axioms two_necessary_at_start
 #print axioms four_necessary
 end W51.DenseOnline

@@ -6,6 +6,7 @@ name: W51 recurrent spatial observations
       - .github/workflows/w51-rule30-spatial.yml
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/dense-periods/*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Spatial*.lean
+      - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51Phase*.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/W51PhysicalComplexity.lean
       - research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/candidate/gate-language/spatial-check/check.py
 permissions:
@@ -23,12 +24,13 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: ${{ env.FOLDER }}
-      - name: Replay the minimax tables and 148-node sharpness certificate
+      - name: Replay both shortest-distance tables and both adversarial certificates
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p spatial-results
           python3 "$FOLDER/dense-periods/check_game.py" --verify "$FOLDER/dense-periods" | tee spatial-results/minimax.json
+          python3 "$FOLDER/dense-periods/check_reset.py" --verify "$FOLDER/dense-periods/W51DenseReset.lean" | tee spatial-results/reset.json
       - name: Install the pinned Lean release
         shell: bash
         run: |
