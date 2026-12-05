@@ -71,6 +71,43 @@ def check_step(db, conclusion, hints):
     raise ValueError("no conflict in the supplied original RUP hints")
 
 
+def lean_guard_set():
+    """Read the constructors of the checked concrete Lean value, including its private subtrees."""
+    import re
+    source = (root / "HistoricalCover.lean").read_text()
+    definitions = re.findall(r"(?:private )?def (part[0-9]+|historicalTree) : CaseTree :=\s*\n\s*([^\n]+)", source)
+    trees = {}
+    for name, term in definitions:
+        tokens = re.findall(r"\(|\)|\.split|\.leaf|part\d+|\d+", term)
+        if "".join(tokens) != "".join(term.split()):
+            raise ValueError("unaccounted syntax in concrete tree")
+        it = iter(tokens)
+        def parse():
+            token = next(it)
+            if token == ".leaf":
+                return None
+            if token in trees:
+                return trees[token]
+            assert token == "(" and next(it) == ".split"
+            v = int(next(it)) + 1
+            assert 1 <= v <= 278
+            yes, no = parse(), parse()
+            assert next(it) == ")"
+            return (v, yes, no)
+        trees[name] = parse()
+        assert next(it, None) is None
+    guards = []
+    stack = [(trees["historicalTree"], ())]
+    while stack:
+        node, path = stack.pop()
+        if node is None:
+            guards.append(path)
+            continue
+        var, yes, no = node
+        stack.extend([(yes, path + (var,)), (no, path + (-var,))])
+    return sorted(guards)
+
+
 def main():
     raw = (residual / "inputs/formula.cnf").read_bytes()
     assert hashlib.sha256(raw).hexdigest() == "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729"
@@ -100,6 +137,8 @@ def main():
             assert key not in by_guard
             by_guard[key] = (k, i)
     assert len(by_guard) == 2191
+    all_signed = sorted(tuple(g) for guards in groups.values() for g in guards)
+    assert lean_guard_set() == all_signed
     ledger = (residual / "inputs/ledger.json").read_bytes()
     assert hashlib.sha256(ledger).hexdigest() == "10ebcdee9fed98a05c4b9d8b3466a55931128a04b5b65756b536ff330d864c19"
     observed = {k: [] for k in groups}

@@ -5,21 +5,21 @@ namespace Green17Bridge.Historical
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 
-/-- Any Boolean assignment matching a prefix follows some terminal guard of the split tree. -/
-theorem matches_a_terminal (tree : CaseTree) (f : Nat → Bool) (prefix : List (Literal Nat))
-    (hm : MatchesCube f prefix) : ∃ guard ∈ tree.guards prefix, MatchesCube f guard := by
-  induction tree generalizing prefix with
-  | leaf => exact ⟨prefix, by simp [CaseTree.guards], hm⟩
+/-- Any Boolean assignment matching an initial cube follows some terminal guard of the split tree. -/
+theorem matches_a_terminal (tree : CaseTree) (f : Nat → Bool) (cube : List (Literal Nat))
+    (hm : MatchesCube f cube) : ∃ guard ∈ tree.guards cube, MatchesCube f guard := by
+  induction tree generalizing cube with
+  | leaf => exact ⟨cube, by simp [CaseTree.guards], hm⟩
   | split v yes no ihYes ihNo =>
     cases h : f v with
     | false =>
-      obtain ⟨guard, member, matches⟩ :=
-        ihNo ((v, false) :: prefix) (matchesCube_cons f v false prefix h hm)
-      exact ⟨guard, List.mem_append_right _ member, matches⟩
+      obtain ⟨guard, hmem, hguard⟩ :=
+        ihNo ((v, false) :: cube) (matchesCube_cons f v false cube h hm)
+      exact ⟨guard, List.mem_append_right _ hmem, hguard⟩
     | true =>
-      obtain ⟨guard, member, matches⟩ :=
-        ihYes ((v, true) :: prefix) (matchesCube_cons f v true prefix h hm)
-      exact ⟨guard, List.mem_append_left _ member, matches⟩
+      obtain ⟨guard, hmem, hguard⟩ :=
+        ihYes ((v, true) :: cube) (matchesCube_cons f v true cube h hm)
+      exact ⟨guard, List.mem_append_left _ hmem, hguard⟩
 
 private def leaves : CaseTree → Nat
   | .leaf => 1
