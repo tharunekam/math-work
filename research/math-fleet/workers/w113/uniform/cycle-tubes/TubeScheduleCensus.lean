@@ -2,7 +2,7 @@ prelude
 import CycleFamily
 import CycleTubeWitnesses
 import Init.Data.List.Lemmas
-import Init.Omega
+import Init.Data.Nat.Basic
 
 namespace VegaCycleTubes.ScheduleCensus
 noncomputable section
@@ -42,9 +42,7 @@ private theorem block_at (n : Nat) : ∀ base m, block n base = true →
   induction n with
   | zero =>
     intro base m h hlo hhi
-    have he : m = base := by
-      have hc : m < base + 1 := hhi
-      omega
+    have he : m = base := Nat.le_antisymm (Nat.le_of_lt_succ hhi) hlo
     subst m
     exact h
   | succ n ih =>
@@ -52,11 +50,10 @@ private theorem block_at (n : Nat) : ∀ base m, block n base = true →
     change VegaC00Primitive.both (block n base) (block n (base + 2^n)) = true at h
     obtain ⟨hl, hr⟩ := both_split h
     have hend : m < base + 2^n + 2^n := by
-      rw [Nat.pow_succ] at hhi
-      omega
+      simpa only [Nat.pow_succ, Nat.mul_two, Nat.add_assoc] using hhi
     by_cases hmid : m < base + 2^n
     · exact ih base m hl hlo hmid
-    · exact ih (base + 2^n) m hr (by omega) hend
+    · exact ih (base + 2^n) m hr (Nat.le_of_not_lt hmid) hend
 
 private theorem range6_0 : block 6 0 = true := rfl
 private theorem range6_64 : block 6 64 = true := rfl
@@ -320,8 +317,7 @@ theorem original_cycle_iff_scheduled (m : Nat) (small : m < 8192) (five : bitCou
     VegaCycleCensus.inducedCycle m = true ↔
       ∃ row ∈ VegaCycleTubes.schedules, row.1 = m := by
   have h := block_at 13 0 m range13_0 (Nat.zero_le m) (by exact small)
-  have hfive : Nat.beq (bitCount m) 5 = true := by
-    simpa only [five] using (rfl : Nat.beq 5 5 = true)
+  have hfive : Nat.beq (bitCount m) 5 = true := Eq.mpr Nat.beq_eq five
   simp only [agrees, hfive] at h
   rw [equal_of_checked h]
   constructor
@@ -334,7 +330,7 @@ theorem original_cycle_iff_scheduled (m : Nat) (small : m < 8192) (five : bitCou
     apply List.any_eq_true.mpr
     refine ⟨row, mem, ?_⟩
     change Nat.beq row.1 m = true
-    simpa only [eq] using Nat.beq_refl m
+    exact Eq.mpr Nat.beq_eq eq
 
 end
 end VegaCycleTubes.ScheduleCensus
