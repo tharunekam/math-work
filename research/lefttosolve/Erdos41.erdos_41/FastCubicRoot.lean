@@ -1,5 +1,5 @@
 import CubicObstruction
-import FrontierIndex
+import FrontierCofinal
 import ListTripleBridge
 
 namespace Erdos41.PrefixSearch
@@ -25,5 +25,13 @@ theorem root_iff_exact_bitset_deadline_obstruction :
   rw [root_iff_finite_deadline_obstruction]
   simp only [FrontierIndex.empty_iff,frontier_index_iff_prefix]
 
+/-- A certificate need only use zero as the first entry and a dyadic terminal
+rank for each dyadic cubic coefficient. -/
+theorem root_iff_zero_seed_dyadic_obstruction :
+    (type_of% @Erdos41.erdos_41) ↔ ∀ k : Nat, ∃ j : Nat,
+      FrontierCandidates.empty (fun i => 2^k*i^3) (2^j-1) 1 [0]=true :=
+  root_iff_exact_bitset_deadline_obstruction.trans FrontierCofinal.zero_seed_dyadic_iff
+
 end Erdos41.PrefixSearch
 #print axioms Erdos41.PrefixSearch.root_iff_exact_bitset_deadline_obstruction
+#print axioms Erdos41.PrefixSearch.root_iff_zero_seed_dyadic_obstruction

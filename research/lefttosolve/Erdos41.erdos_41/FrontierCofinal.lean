@@ -1,6 +1,7 @@
 module
 prelude
 public import FrontierIndex
+public import FrontierNormalization
 
 @[expose] public section
 namespace Erdos41.FrontierCofinal
@@ -41,6 +42,24 @@ theorem dyadic_iff :
     exact ⟨2^j,propagate _ _ (Nat.le_refl _) (fun i =>
       Nat.mul_le_mul_right (i^3) (Nat.le_of_lt Nat.lt_two_pow_self)) hj⟩
 
+/-- The full obstruction is exactly one zero-rooted search at some dyadic
+rank for each dyadic coefficient. -/
+theorem zero_seed_dyadic_iff :
+    (∀ D : Nat, ∃ n : Nat, FrontierCandidates.empty (fun i => D*i^3) n 0 []=true) ↔
+    (∀ k : Nat, ∃ j : Nat, FrontierCandidates.empty (fun i => 2^k*i^3) (2^j-1) 1 [0]=true) := by
+  rw [dyadic_iff]
+  constructor
+  · intro h k
+    obtain ⟨j,off⟩ := h k
+    refine ⟨j,(FrontierNormalization.empty_iff_zero_seed _ _).mp ?_⟩
+    simpa only [Nat.sub_add_cancel (Nat.two_pow_pos j)] using off
+  · intro h k
+    obtain ⟨j,off⟩ := h k
+    refine ⟨j,?_⟩
+    simpa only [Nat.sub_add_cancel (Nat.two_pow_pos j)] using
+      (FrontierNormalization.empty_iff_zero_seed _ _).mpr off
+
 end Erdos41.FrontierCofinal
 #print axioms Erdos41.FrontierCofinal.propagate
 #print axioms Erdos41.FrontierCofinal.dyadic_iff
+#print axioms Erdos41.FrontierCofinal.zero_seed_dyadic_iff
