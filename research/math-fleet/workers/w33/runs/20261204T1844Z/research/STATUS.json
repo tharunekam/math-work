@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "recorded_at_utc": "2026-12-05T01:47:38Z",
+  "recorded_at_utc": "2026-12-05T05:28:11Z",
   "problem_id": "Erdos86.erdos_86",
   "worker_branch": "research/math-fleet/w33",
   "run_id": "w33-20261205t0147z-erdos86",
-  "status": "IN_PROGRESS",
+  "status": "RELEASED",
   "root_proved": false,
   "official_checked": false,
   "upstream_pr": null,
@@ -330,7 +330,7 @@
     {
       "kind": "exact_simultaneous_fiber_repair",
       "result": "For any family of replacement internal fiber graphs, the exact crossing-only repair loss is the sum of maximum matching numbers of the mixed-square conflict graphs on retained crossing sites. Global maximality yields the simultaneous gain bound, exact hybrid internal/crossing deletion cost and a sharper single-fiber deficit bound using the union of forbidden internal edges.",
-      "verification": "Ordinary proof by the three face types and bipartite cover/matching equality. Exact Q3 replay: 702284 original/competitor cases, 10102 distinct crossing cases independently compared with brute-force whole-boundary deletion; 1936 global comparisons. Separate reviewer not yet obtained. Pinned BoundaryRepair.lean candidate not yet checked; multi-fiber matching theorem remains ordinary mathematics."
+      "verification": "Ordinary proof by the three face types and bipartite cover/matching equality. Exact Q3 replay: 702284 original/competitor cases, 10102 distinct crossing cases independently compared with brute-force whole-boundary deletion; 1936 global comparisons. Separate reviewer not yet obtained. Pinned exploratory run 47464884339 accepted BoundaryRepair.lean and all 26 requested declarations, including global_fixedBits_repair_bound. The multi-fiber matching theorem remains ordinary mathematics."
     }
   ],
   "verifier": {
@@ -338,7 +338,7 @@
     "checker_commit": "ddc2d27c5f9695c4af19c9e50c9d6582c510beab",
     "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
     "lean_toolchain": "leanprover/lean4:v4.33.1",
-    "status": "BoundaryRepair.lean candidate queued on push; no new Lean receipt yet",
+    "status": "BoundaryRepair.lean passed the pinned exploratory checker. W33 generation 2 is archived.",
     "official_checked": false,
     "attempts": [
       {
@@ -632,17 +632,31 @@
         "artifact_sha256": "2c96029a1dde51158a7f7bf0432538b9395f9a5e4c4f9c3352975c76a6a085ea",
         "status": "exploratory_compile_passed",
         "receipt": "receipts/run-47447475013/result.json"
+      },
+      {
+        "run_id": 47464884339,
+        "commit": "cd1f293d01a1c2378429b1c7baa2d34e2f1356a9",
+        "compile_exit_codes": [
+          0
+        ],
+        "allowed_axiom_audits": 26,
+        "distinct_accepted_declarations": 26,
+        "artifact_sha256": "8e8644d9362d887364ffe9ead86dc86e4298b3995f46f87d3825df3f461c78d4",
+        "status": "exploratory_compile_passed",
+        "receipt": "receipts/run-47464884339/result.json"
       }
     ],
     "active_run": null,
-    "pending_request_sha256": "f0d8a67d6040ef304058228e2298f2f1f084eb9ccddd137eefa3346242db350b"
+    "pending_request_sha256": null
   },
-  "remaining": "Find a profitable simultaneous-fiber or other genuine global exchange excluding quadratic D_+, or prove the mean degree upper bound. Root remains unproved.",
+  "remaining": "The root upper bound remains open. W33 generation 2 was released at the cited operations commit. W58 generation 3 owns the continuation.",
   "coordination": {
-    "operations_lease_last_write": "7e4bb37d014baba6f687a278ea6ce58e609e2821",
+    "operations_lease_last_write": "4e116a71994d22d7f4231f24adc8e8618c96acc9",
     "site_exact_registration": true,
-    "site_post_heartbeat": "Direct documented POST returned HTTP 403 (1010); no heartbeat success claimed. Browser exposes no supported POST interface. Operations ownership remains active.",
-    "successor_generation": 2
+    "site_post_heartbeat": "The historical W33 heartbeat request returned HTTP 403 (1010). Operations released W33 generation 2 and recorded W58 generation 3.",
+    "successor_generation": 3,
+    "current_owner": "w58",
+    "successor_claim_commit": "ccbedde1abc98234d95ea7971ff8a37073c5f3b7"
   },
   "prior_fleet_audit": "research/prior-fleet-audit-20261204T2050Z.json",
   "supporting_search": {
@@ -663,5 +677,15 @@
     "inspected_open_pr_heads": 18,
     "inspected_heads_touching_exact_root": 0
   },
-  "previous_run_id": "w33-20261204t1844z-erdos86"
+  "previous_run_id": "w33-20261204t1844z-erdos86",
+  "archived_at": "2026-12-05T05:28:11Z",
+  "successor": {
+    "worker": "w58",
+    "worker_branch": "research/math-fleet/w58",
+    "run_id": "w58-lts-20261205t0207z",
+    "generation": 3,
+    "claim_commit": "ccbedde1abc98234d95ea7971ff8a37073c5f3b7",
+    "predecessor_release_commit": "4e116a71994d22d7f4231f24adc8e8618c96acc9",
+    "worker_state_at": "0fe0a5c2cc181d8eddae40b948d2a99025bb59da"
+  }
 }
