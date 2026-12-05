@@ -44,6 +44,9 @@ def main():
                                    "stdout":stdout.name,"stderr":stderr.name,"elapsed_s":round(time.monotonic()-start,3)})
         save()
         if completed.returncode:
+            receipt["exit"]=completed.returncode
+            receipt["failed_command"]=label
+            save()
             raise RuntimeError(label+" failed: "+(stderr.read_text(errors="replace")+stdout.read_text(errors="replace"))[-1700:])
         return stdout.read_text()
     save()
@@ -63,6 +66,7 @@ def main():
         rel=Path(mod["path"])
         assert not rel.is_absolute() and ".." not in rel.parts and rel.is_relative_to(HOME) and rel.suffix==".lean"
         original=(worker/rel).read_bytes()
+        (results/f"source-{idx}.lean").write_bytes(original)
         assert os.path.commonpath([str((worker/rel).resolve()),str((worker/HOME).resolve())])==str((worker/HOME).resolve())
         source=original.decode()
         for pos,imp in enumerate(re.findall(r"(?m)^\s*import\s+((?:OMAReductions|OMAStatements|FormalConjectures)\.[^\s]+)",source)):
@@ -87,7 +91,6 @@ def main():
         run(["lake","env","lean","-DwarningAsError=true","-o",str(olean),str(fp)],f"module-{idx}")
         theorems=mod.get("axioms",[])
         assert all(IDENT.fullmatch(t) for t in theorems)
-        (results/f"source-{idx}.lean").write_bytes(original)
         if theorems:
             guards=formal/f"W114Axioms{idx}.lean"
             guards.write_text("import "+name+"\n"+"\n".join("#print axioms "+t for t in theorems)+"\n")
@@ -98,6 +101,8 @@ def main():
                 if match[1]: assert set(v.strip() for v in match[1].split(","))<=ALLOWED,("unexpected dependency",theorem,match[1])
         receipt["modules"].append({"name":name,"path":str(rel),"sha256":hashlib.sha256(original).hexdigest(),"checked_declarations":theorems})
         save()
+        print(json.dumps({"checked_module":name,"source_sha256":receipt["modules"][-1]["sha256"],
+                          "axioms_checked":theorems}),flush=True)
     receipt["exit"]=0
     save()
 
