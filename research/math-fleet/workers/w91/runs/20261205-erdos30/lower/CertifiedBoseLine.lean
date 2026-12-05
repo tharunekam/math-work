@@ -19,7 +19,7 @@ theorem shifted_sidon_of_checks {F : Type*} [Field F] [Fintype F] (t n : F)
   classical
   let E := QuadraticAlgebra F (-n) t
   have hfield : IsField E := (W91.QuadraticRingCertificate.field_and_order t n m hm hsize hc).1
-  letI : Field E := hfield.toField
+  let _ : Field E := hfield.toField
   let θ : E := QuadraticAlgebra.omega
   have hθ : θ ∉ Set.range (algebraMap F E) := by
     rintro ⟨a,ha⟩

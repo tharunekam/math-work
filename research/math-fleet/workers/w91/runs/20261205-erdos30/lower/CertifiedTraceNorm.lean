@@ -48,13 +48,14 @@ theorem trace_norm_of_checks {F : Type*} [Field F] [Fintype F] (t n : F)
   let E := QuadraticAlgebra F (-n) t
   let x : E := QuadraticAlgebra.omega
   obtain ⟨hf, ho⟩ := W91.QuadraticRingCertificate.field_and_order t n m hm hsize hc
-  letI : Field E := hf.toField
+  let _ : Field E := hf.toField
   have hlt : Fintype.card F < m := by
     have htwo : 2 ≤ Fintype.card F := hq
     have hmul := Nat.mul_le_mul_right (Fintype.card F) htwo
     rw [pow_two] at hsize
     omega
-  apply trace_norm_of_order x t n hq (by simpa only [ho] using hlt)
+  have hxOrder : orderOf x = m := ho
+  apply trace_norm_of_order x t n hq (hlt.trans_eq hxOrder.symm)
   simpa only [map_neg] using
     (QuadraticAlgebra.omega_mul_omega_eq_algebraMap (a := -n) (b := t))
 
