@@ -76,7 +76,14 @@ def check_helpers(request, source_dir, upstream, formal, out):
             run(out, f"stage-{i}", formal, ["lean", "--run", upstream / "tools/oma_stage.lean", upstream, module])
         # The cache already supplies Mathlib itself and all its submodules.
         if module.split(".")[0] != "Mathlib":
-            run(out, f"build-{i}", formal, ["timeout", "3000", "lake", "build", module])
+            # Lake's dotted CLI name parser can treat a numeric component (e.g.
+            # ErdosProblems.712) as a numeric Name rather than the string
+            # module component written «712» in Lean. The actual .lean source
+            # path selects the module via Lake's findModuleBySrc? instead.
+            relative = Path(*module.split(".")).with_suffix(".lean")
+            candidate = under(formal, relative)
+            target = relative.as_posix() if candidate.is_file() else module
+            run(out, f"build-{i}", formal, ["timeout", "3000", "lake", "build", target])
 
     imports, names, failures = [], [], []
     seen = set()
