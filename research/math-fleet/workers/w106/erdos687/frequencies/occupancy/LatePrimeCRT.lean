@@ -38,7 +38,7 @@ private theorem offset_injective (q : ℕ) {S : Finset ℕ} (small : ∀ j ∈ S
 survives exactly when its translated residue is nonzero modulo q. -/
 theorem sum_over_coprime_lifts {q : ℕ} [NeZero q] (N : ℕ) (cop : N.Coprime q)
     (a : ZMod q) (S : Finset ℕ) (small : ∀ j ∈ S, j < q) (f : ℕ → ℕ) :
-    (∑ r : ZMod q, f (S.filter (fun j => (j : ZMod q) + (a + r * N) ≠ 0)).card) =
+    (∑ r : ZMod q, f (S.filter (fun j : ℕ => (j : ZMod q) + (a + r * N) ≠ 0)).card) =
       (q - S.card) * f S.card + S.card * f (S.card - 1) := by
   let T := S.image (fun j : ℕ => (j : ZMod q))
   let e : Equiv.Perm (ZMod q) :=
@@ -46,7 +46,7 @@ theorem sum_over_coprime_lifts {q : ℕ} [NeZero q] (N : ℕ) (cop : N.Coprime q
   have he (r : ZMod q) : e r = -(a + r * N) := rfl
   have size : T.card = S.card := Finset.card_image_of_injOn (offset_injective q small)
   have counts (r : ZMod q) :
-      (S.filter (fun j => (j : ZMod q) + (a + r * N) ≠ 0)).card = (T.erase (e r)).card := by
+      (S.filter (fun j : ℕ => (j : ZMod q) + (a + r * N) ≠ 0)).card = (T.erase (e r)).card := by
     let P := fun j : ZMod q => j + (a + r * N) ≠ 0
     have same : T.filter P = T.erase (e r) := by
       ext j
@@ -56,7 +56,7 @@ theorem sum_over_coprime_lifts {q : ℕ} [NeZero q] (N : ℕ) (cop : N.Coprime q
     exact (Finset.card_image_of_injOn ((offset_injective q small).mono (Finset.filter_subset _ _))).symm
   calc
     _ = ∑ r : ZMod q, f (T.erase (e r)).card := Finset.sum_congr rfl (fun r _ => congrArg f (counts r))
-    _ = ∑ z : ZMod q, f (T.erase z).card := e.sum_comp (fun z => f (T.erase z).card)
+    _ = ∑ z : ZMod q, f (T.erase z).card := Equiv.sum_comp e (fun z => f (T.erase z).card)
     _ = _ := by rw [sum_single_deletion, ZMod.card, size]
 
 /-- The exact distributional identity in terms of integer gcd tests on both moduli.
@@ -70,7 +70,7 @@ theorem prime_window_lift {q : ℕ} [NeZero q] (hq : q.Prime) (N a : ℕ)
   have small (j : ℕ) (hj : j ∈ S) : j < q := short j (Finset.mem_filter.mp hj).1
   have match_lift (r : ZMod q) :
       sites.filter (fun j => (j + a + r.val * N).Coprime (N * q)) =
-      S.filter (fun j => (j : ZMod q) + (a + r * N) ≠ 0) := by
+      S.filter (fun j : ℕ => (j : ZMod q) + (a + r * N) ≠ 0) := by
     ext j
     have prime_test : (j + a + r.val * N).Coprime q ↔ (j : ZMod q) + (a + r * N) ≠ 0 := by
       rw [Nat.coprime_comm, hq.coprime_iff_not_dvd, ← ZMod.natCast_eq_zero_iff]
@@ -78,7 +78,7 @@ theorem prime_window_lift {q : ℕ} [NeZero q] (hq : q.Prime) (N a : ℕ)
     simp only [S, Finset.mem_filter, Nat.coprime_mul_iff_right, Nat.coprime_add_mul_right_left,
       prime_test, and_assoc]
   calc
-    _ = ∑ r : ZMod q, f (S.filter (fun j => (j : ZMod q) + (a + r * N) ≠ 0)).card :=
+    _ = ∑ r : ZMod q, f (S.filter (fun j : ℕ => (j : ZMod q) + (a + r * N) ≠ 0)).card :=
       Finset.sum_congr rfl (fun r _ => by rw [match_lift])
     _ = _ := sum_over_coprime_lifts N cop a S small f
 
