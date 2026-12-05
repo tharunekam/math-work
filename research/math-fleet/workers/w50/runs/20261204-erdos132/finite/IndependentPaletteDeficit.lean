@@ -55,10 +55,10 @@ private theorem total (A : Finset Plane) :
 
 /-- The Turán deficit must be paid by the omitted realized length labels.
 Only omitted labels are required to have frequency at most M. -/
-theorem palette_budget (A : Finset Plane) (T : Finset ℝ) (inside : T ⊆ spectrum A)
-    (free : (graph A T).CliqueFree 4) (M : ℕ)
+theorem palette_budget_general (A : Finset Plane) (T : Finset ℝ) (inside : T ⊆ spectrum A)
+    (r : ℕ) (free : (graph A T).CliqueFree (r+1)) (M : ℕ)
     (bound : ∀ d ∈ spectrum A \ T, pairMultiplicity A d ≤ M) :
-    A.card.choose 2 ≤ (turanGraph A.card 3).edgeFinset.card + M * (spectrum A \ T).card := by
+    A.card.choose 2 ≤ (turanGraph A.card r).edgeFinset.card + M * (spectrum A \ T).card := by
   classical
   let D := spectrum A \ T
   have dis : Disjoint D T := disjoint_left.mpr (fun _ hx ht => (mem_sdiff.mp hx).2 ht)
@@ -71,12 +71,18 @@ theorem palette_budget (A : Finset Plane) (T : Finset ℝ) (inside : T ⊆ spect
   have cap : (∑ d ∈ D, pairMultiplicity A d) ≤ M * D.card := calc
     _ ≤ ∑ _d ∈ D, M := sum_le_sum bound
     _ = _ := by simp [Nat.mul_comm]
-  have kept : (∑ d ∈ T, pairMultiplicity A d) ≤ (turanGraph A.card 3).edgeFinset.card := by
+  have kept : (∑ d ∈ T, pairMultiplicity A d) ≤ (turanGraph A.card r).edgeFinset.card := by
     rw [← PaletteGraph.count,card_edgeFinset_turanGraph]
-    simpa only [Fintype.card_coe] using (SimpleGraph.CliqueFree.card_edgeFinset_le (r := 3) free)
+    simpa only [Fintype.card_coe] using (SimpleGraph.CliqueFree.card_edgeFinset_le (r := r) free)
   rw [← total A,split]
   change _ ≤ _ + M * D.card
   omega
+
+theorem palette_budget (A : Finset Plane) (T : Finset ℝ) (inside : T ⊆ spectrum A)
+    (free : (graph A T).CliqueFree 4) (M : ℕ)
+    (bound : ∀ d ∈ spectrum A \ T, pairMultiplicity A d ≤ M) :
+    A.card.choose 2 ≤ (turanGraph A.card 3).edgeFinset.card + M * (spectrum A \ T).card :=
+  palette_budget_general A T inside 3 free M bound
 
 theorem budget_max {ι : Type*} (A : Finset Plane) (v : ι → ℝ)
     (ind : AlgebraicIndependent ℚ v) :
@@ -114,3 +120,4 @@ end Erdos132.IndependentPaletteDeficit
 #print axioms Erdos132.IndependentPaletteDeficit.budget_max
 #print axioms Erdos132.IndependentPaletteDeficit.three_part_count
 #print axioms Erdos132.IndependentPaletteDeficit.explicit_deficit
+#print axioms Erdos132.IndependentPaletteDeficit.palette_budget_general
