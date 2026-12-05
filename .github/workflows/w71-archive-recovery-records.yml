@@ -1,0 +1,60 @@
+name: Archive authenticated fleet audit receipts
+on:
+  push:
+    branches:
+      - research/math-fleet/w71
+    paths:
+      - .github/workflows/w71-archive-recovery-records.yml
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Verify original artifact digests and preserve the unchanged ZIP members
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,io,json,pathlib,subprocess,zipfile
+          root=pathlib.Path("research/math-fleet/workers/w71/checker/recovery/20261205-w43-audits")
+          root.mkdir(parents=True,exist_ok=True)
+          records={"broad":[47485513793,15918504479,"0c604c5ea71b0b122a286c00ab816ce9364de9653c0200850964da07bdefde22"],"historical":[47486952267,15917689954,"f7faa9fb1178794f1798f9bef3e0ebdfff8d3166a6bd9afb848a657fac99bdb9"],"previous":[47486952267,15918985949,"993df6c0b5052bc13e51ec32ff1e3be71f775bc384c6523228b16b3aa2229af1"],"broad-direct":[47486952267,15918787923,"f1d1cf7c3c4e29cf7a41776835490217f9edbf25fd0ed8fda09c30e5571efaa1"],"endpoint-site":[47487308998,15919255278,"fe2ccb261da708c40cb85e75ba056761106fd72875f2c5058791be6a312ae44e"],"endpoint-trees":[47487308998,15919650277,"842c5dc483b3fc46445116ba3129075beee71034d604805cb192dec72fe92457"]}
+          manifest={}
+          for label,(run,artifact,digest) in records.items():
+           folder=root/label;folder.mkdir(exist_ok=True)
+           try:
+            data=subprocess.check_output(["gh","api",f"repos/tharunekam/math-work/actions/artifacts/{artifact}/zip"])
+            assert hashlib.sha256(data).hexdigest()==digest
+            archive=zipfile.ZipFile(io.BytesIO(data)); assert archive.testzip() is None
+            (folder/"official.zip").write_bytes(data)
+            files={}
+            for item in archive.infolist():
+             if item.is_dir():continue
+             path=pathlib.PurePosixPath(item.filename)
+             assert not path.is_absolute() and ".." not in path.parts
+             raw=archive.read(item); files[str(path)]={"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+             if path.suffix.lower() not in [".json",".txt",".url",".response",".status",".requested-at",".lean",".md"]:continue
+             stored=folder/"members"/path
+             stored.parent.mkdir(parents=True,exist_ok=True); stored.write_bytes(raw)
+            manifest[label]={"run":run,"artifact":artifact,"sha256":digest,"bytes":len(data),"members":files}
+           except Exception as exc:
+            manifest[label]={"run":run,"artifact":artifact,"error":repr(exc)}
+          (root/"archive.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
+          assert manifest["endpoint-site"].get("members") and manifest["endpoint-trees"].get("members")
+          PY
+      - name: Save authenticated results under the owning worker
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet receipt archive'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -- 'research/math-fleet/workers/w71/checker/recovery/20261205-w43-audits'
+          git diff --cached --quiet && exit 0
+          git commit -m 'W43 recovery: archive original signed-filing, fork-tree and historical verdict records'
+          git push origin HEAD:refs/heads/research/math-fleet/w71
