@@ -34,15 +34,22 @@ theorem enumerate (A : Finset Plane) (p : N ≃ A) (m : C) (x : C → ℝ)
     apply injective
     rw [← value r, ← value s, equal]
   · intro r
-    simpa only [NineCatalogueCounts.multiplicity, NineCatalogueCounts.label,
-      PatternRestriction.label, lower, upper, min_def, max_def] using
-      PatternMultiplicity.pair_count A p (packed 9 (NineCatalogueCounts.code m)) x injective edge
-        (pos r).le (value r)
+    refine (PatternMultiplicity.pair_count A p (packed 9 (NineCatalogueCounts.code m))
+      x injective edge (pos r).le (value r)).trans ?_
+    unfold NineCatalogueCounts.multiplicity
+    apply congrArg (fun t : Nat => t / 2)
+    apply Fintype.card_congr
+    apply Equiv.subtypeEquivRight
+    intro t
+    simp only [NineCatalogueCounts.label, PatternRestriction.label, lower, upper, min_def, max_def]
   · intro i r
-    simpa only [NineCatalogueCounts.rowDegree, NineCatalogueCounts.label,
-      PatternRestriction.label, lower, upper, min_def, max_def] using
-      PatternMultiplicity.row_count A p (packed 9 (NineCatalogueCounts.code m)) x injective edge
-        i (pos r) (value r)
+    refine (PatternMultiplicity.row_count A p (packed 9 (NineCatalogueCounts.code m))
+      x injective edge i (pos r) (value r)).trans ?_
+    unfold NineCatalogueCounts.rowDegree
+    apply Fintype.card_congr
+    apply Equiv.subtypeEquivRight
+    intro j
+    simp only [NineCatalogueCounts.label, PatternRestriction.label, lower, upper, min_def, max_def]
 
 /-- Every nine-site realization of one of the four retained models has at
 least three rare distances under the canonical multiplicity convention. -/
@@ -55,7 +62,7 @@ theorem three_rare (A : Finset Plane) (p : N ≃ A) (m : C) (x : C → ℝ)
   have cardA : A.card = 9 := by simpa using (Fintype.card_congr p).symm
   have light (r : C) (h : 0 < NineCatalogueCounts.multiplicity m r ∧
       NineCatalogueCounts.multiplicity m r ≤ 9) : d r ∈ rareDistances A :=
-    mem_filter.mpr ⟨used r, by simpa only [counts, cardA] using h⟩
+    mem_filter.mpr ⟨used r, by rw [counts, cardA]; exact ⟨Nat.succ_le_of_lt h.1, h.2⟩⟩
   obtain ⟨a,b,c,ab,ac,bc,ha,hb,hc⟩ := NineCatalogueCounts.three_light m
   let U : Finset C := {a,b,c}
   have size : U.card = 3 := by simp [U,ab,ac,bc]
