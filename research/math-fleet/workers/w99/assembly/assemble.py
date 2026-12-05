@@ -28,9 +28,10 @@ for n in ('SevenAssembly','SevenHighGlobal','AutomaticCutoff','SharpFixedPacking
 # The high sparse replay uses W43's ten recorded boundary overrides.
 high=(base/'generator/complete_high_boundary_override.txt').read_text().replace('globalGuard','SevenHighGlobal.sharpOk')
 fixed=(here/'FixedSearch.lean').read_text()
+parts=(here/'HighParts10000.lean').read_text()
 main=(here/'Conclusion.lean').read_text()
 body=['import '+mod]+['import '+n for n in sorted(external)]+['','/- Exponent-seven case of Erdős 1052. Credits: @tharunekam; the finite path method adapts @nocluetoday PR 52334 and its credited ancestors. Individual source provenance is retained below. -/','']
-assembled='\n'.join(body)+'\n'+'\n'.join(modules.values())+'\n'+fixed+'\nnamespace W99.High\n'+high+'\nend W99.High\n'+main
+assembled='\n'.join(body)+'\n'+'\n'.join(modules.values())+'\n'+fixed+'\nnamespace W99.High\n'+high+'\nend W99.High\n'+parts+'\n'+main
 dest.mkdir(parents=True,exist_ok=True)
 out=dest/(target+'.lean');out.write_text(assembled)
 print(len(assembled.encode()),len(modules),out)
