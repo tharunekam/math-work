@@ -40,3 +40,28 @@ The upper bound for E is
     / 32922167952016846843063831329345703125.
 
 The lower bound exceeds h² times this ratio by more than 620 parts per million. The arithmetic uses exact integers. The square-root starting approximation is corrected until the two consecutive integer-square inequalities hold. The bucket scan uses JavaScript numbers only for checked safe integers and indices. The output gives the actual integer gap ratio, charges, and assigned masses. This is a finite mathematical certificate; it does not claim a complete pin-checked Lean integration of these new parameters.
+
+## A smaller obstruction from row norms and an adaptive signed weight
+
+The same exact checker also rules out rank **87,500**. It uses n=87500, M=1125 for the charge formula above, h=600³, k=490 and geometric denominator 850 for both rank and physical grids. Two additional estimates enter.
+
+First set R=maxᵢ ∑ⱼ vᵢⱼ². Every old nonzero gap x−y contributes at most 4∑𝓏 vₓ𝓏vᵧ𝓏 ≤ 2∑𝓏(vₓ𝓏²+vᵧ𝓏²) ≤4R. Consequently the old-gap term 2nΛG in the energy bound can be replaced by max(0,4R−2L)G. The complete squared norm is computed for each rank block, with all site multiplicities. To avoid spending norm on distant pairs with little weight in the lower test, at a block with charge λ choose the largest integer s≤n satisfying 100λ(2ns−s²)≤55Λn². For an ordered pair of block endpoints i,j set qᵢⱼ=λᵢ if j≤sᵢ, and floor(λᵢsᵢ²/j²) otherwise. Set vᵢⱼ=floor(sqrt(floor((qᵢⱼ+qⱼᵢ)/2))). This gives symmetric coefficients with the required pointwise budget since qᵢⱼ≤λᵢ. The formula for s is only a means to construct weights; the strict separation uses the actual row norms of these weights.
+
+Second, calculate a decreasing integer test φ working backwards from its last bucket. Take W=ceil(h/2048), M₀=ceil(h/W), J=M₀+1. Let uₒ count indices 2≤i≤k with ceil(i³/W)=o. Here u₁>0. Set φⱼ=0 for j>J. For t=M₀−1,…,0 set j=t+2 and take the least nonnegative integer φⱼ≥φⱼ₊₁ satisfying
+
+    u₁ φⱼ + Σₒ>₁ uₒ φₜ₊₁₊ₒ ≥ 10000(h−tW).
+
+Put φ₁=φ₂. If tW<d≤(t+1)W then the sum over the first k anchors, dropping the largest possible term, is at least 10000(h−d), so the weighted old-gap result applies with α=1/10000. Its gap bound uses the exact ratio
+
+    1407486151808477930 / 466560000000000000000.
+
+The certificate accounts for 7,656,250,000 ordered rank pairs, 5,278 rank blocks, 15,662 physical buckets and 4,895 final pooled test buckets. It verifies that the physical buckets contain exactly h times the total unsmeared pair mass. The resulting lower bound on h²E is
+
+    3214973364760347707447029579712375998.
+
+The upper bound on E is
+
+    6941398591425810584240002150779915265410720000000
+    / 100776960000000000000000000000.
+
+The strict relative separation exceeds 424 parts per million. The Lean research module finite-packing/OldGapPairBudget.lean includes the narrower old_gap_row_norm theorem for a single genuine old difference; the full 87500-rank connection to the upstream signature has not been kernel checked.
