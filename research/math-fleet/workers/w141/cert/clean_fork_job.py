@@ -17,7 +17,10 @@ def make(canonical, fork, digest):
     for value, length in [(canonical, 40), (fork, 40), (digest, 64)]:
         if not re.fullmatch(rf'[0-9a-f]{{{length}}}', value):
             raise ValueError('expected an immutable hexadecimal Git or source digest')
-    source = (ROOT/'official.yml').read_text()
+    template = ROOT / 'official.yml'
+    if not template.is_file():
+        template = ROOT.parents[3] / '.github/workflows/w141-official.yml'
+    source = template.read_text()
     source = replace_once(source, 'name: Official Lean check for W141 bounded C8 step',
                           'name: Check the W141 clean fork submission')
     source = replace_once(source, "      - '.github/workflows/w141-official.yml'\n"
