@@ -1,0 +1,42 @@
+name: W47 exact weight-ten conductor exclusions
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-weight-ten-conductors.yml
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [sampled, partitioned]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 23ef97a27faaaf399dee0fb996383240f5365696
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+      - name: Exhaust the exact matrix for each assigned conductor and parity
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+        env:
+          METHOD: ${{ matrix.method }}
+        run: |
+          set -euxo pipefail
+          test "$(git rev-parse HEAD)" = 23ef97a27faaaf399dee0fb996383240f5365696
+          python --version
+          node --version
+          c++ --version
+          sudo apt-get -qq update
+          sudo apt-get -qq install -y libgmp-dev
+          c++ -O3 -std=c++17 verify-unit-pairs.cpp -lgmpxx -lgmp -o "$RUNNER_TEMP/weight10-units"
+          if test "$METHOD" = sampled; then
+            c++ -O3 -std=c++17 wildcard-cover.cpp -o "$RUNNER_TEMP/weight10-cover"
+            python -u verify-conductor-window.py weight10-expanded-checkpoint.json "$RUNNER_TEMP/weight10-units" "$RUNNER_TEMP/weight10-cover"
+          else
+            python -u verify-conductor-partitions.py weight10-residue-partitions.json "$RUNNER_TEMP/weight10-units" --covers weight10-basis-covers.json --cover-checker "$PWD/sparse-column-cover.mjs"
+          fi
+          echo checker_exit=0
