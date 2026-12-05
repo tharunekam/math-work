@@ -37,8 +37,9 @@ class TestBatchIndex(TestCase):
             budget = mock.Mock()
             budget.quota = {}
             stale = node(pr(2, head="f"), [target])
-            with mock.patch.object(audit.oma, "batch_file_nodes", return_value={
-                    "p0": node(a, [outside, target]), "p1": stale, "p2": node(c, [])}):
+            with mock.patch.object(audit, "light_group", return_value=({
+                    "p0": node(a, [outside, target]), "p1": stale, "p2": node(c, [])}, {})), \
+                 mock.patch.object(audit,"projected_files",side_effect=ValueError("revision changed")):
                 errors = audit.hydrate({1:a, 2:b, 3:c}, cache, budget)
             self.assertIn(2, errors)
             self.assertIsNotNone(cache.get(a))
@@ -47,7 +48,7 @@ class TestBatchIndex(TestCase):
             self.assertIsNone(cache.get(changed))
             cache.db.close()
             cache = audit.Cache(out / "cache.sqlite")
-            with mock.patch.object(audit.oma, "batch_file_nodes", return_value={"p0":node(changed, ["other"])}) as fetch:
+            with mock.patch.object(audit, "light_group", return_value=({"p0":node(changed, ["other"])},{})) as fetch:
                 audit.hydrate({1:changed, 3:c}, cache, budget)
                 self.assertEqual([x["number"] for x in fetch.call_args.args[0]], [1])
             initial = ("initial", {1:a,2:b,3:c}, {"complete": True})
@@ -84,6 +85,32 @@ class TestBatchIndex(TestCase):
         self.assertEqual(sorted(result),[1,2])
         self.assertFalse(meta["complete"])
         self.assertEqual(len(meta["windows"]),15)
+
+    def test_partial_graphql_falls_back_to_rest_and_binds_the_revision(self):
+        a,b=pr(1),pr(2)
+        removed="proofs/root.lean"
+        renamed="elsewhere/new\tname"
+        payload=[[{"filename":renamed,"status":"renamed","previous_filename":removed}]]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache=audit.Cache(Path(tmp)/"db")
+            with mock.patch.object(audit,"light_group",side_effect=[({"p0":node(a,["ok"])},{"p1":"timed out"}),
+                    ({"p0":b},{})]),mock.patch.object(audit,"api_json",return_value=payload):
+                errors=audit.hydrate({1:a,2:b},cache,mock.Mock())
+            self.assertFalse(errors)
+            count, paths, _=cache.get(b)
+            self.assertEqual((count,set(json.loads(paths))),(1,{removed,renamed}))
+            cache.db.close()
+
+    def test_file_query_skips_expensive_count_and_rejects_duplicates(self):
+        a=pr(1)
+        with mock.patch.object(audit,"api_json",return_value={"data":{"p0":a}}) as call:
+            audit.light_group([a])
+        query=call.call_args.args[1]["query"]
+        self.assertNotIn("changedFiles",query)
+        self.assertNotIn("totalCount",query)
+        self.assertIn("files(first:20)",query)
+        with self.assertRaises(ValueError):
+            audit.small_files(a,node(a,["same","same"]))
 
     def test_exact_watched_roots(self):
         match = audit.watch_function({"exact_paths":["proofs/leaf.lean"],"target_roots":["a.b"]})

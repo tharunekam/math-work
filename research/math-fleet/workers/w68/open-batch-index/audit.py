@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import subprocess
 import time
 
 HERE = Path(__file__).resolve().parent
@@ -142,44 +143,183 @@ class Cache:
                             (*version(pr), pr["changedFiles"], serialized, stamp()))
 
 
+class ApiFailure(oma.Unavailable):
+    pass
+
+
+def api_json(args, payload=None, timeout=45):
+    command = ["gh", "api", *args]
+    result = subprocess.run(command, input=packed(payload).encode() if payload else None,
+                            capture_output=True, timeout=timeout)
+    try:
+        response = json.loads(result.stdout or b"null")
+    except ValueError:
+        response = None
+    if result.returncode:
+        errors = response.get("errors", []) if isinstance(response,dict) else []
+        if not (isinstance(response,dict) and isinstance(response.get("data"),dict)):
+            detail = "; ".join(str(e.get("message",""))[:190] for e in errors[:2] if isinstance(e, dict))
+            if not detail and isinstance(response,dict):
+                detail = str(response.get("message",""))[:190]
+            detail = detail or result.stderr.decode("utf-8","replace").replace("\n"," ")[:210]
+            raise ApiFailure(f"GitHub returned {detail or result.returncode}")
+    if response is None:
+        raise ApiFailure("GitHub returned an unreadable response")
+    return response
+
+
+META = oma.BATCH_FIELDS.replace(" changedFiles", "")
+SHORT_PAGE = "files(first:20) { pageInfo { hasNextPage endCursor } nodes { path changeType } }"
+
+
+def light_group(group, include_files=True):
+    nodes = []
+    for i, pr in enumerate(group):
+        field = SHORT_PAGE if include_files else ""
+        nodes.append('p%d: node(id:%s) { ... on PullRequest { %s %s } }' %
+                     (i, json.dumps(pr["id"]), META, field))
+    response = api_json(["graphql","--input","-"], {"query": "query { " + " ".join(nodes) + " }"})
+    data = response.get("data")
+    if not isinstance(data,dict):
+        raise ApiFailure(str(response.get("errors",["missing GraphQL data"]))[:250])
+    errors = {e["path"][0]: str(e.get("message",""))[:180] for e in response.get("errors",[])
+              if isinstance(e,dict) and e.get("path")}
+    return data,errors
+
+
+def stable(pr, row, count):
+    if type(count) is not int or count < 0 or not row or not BATCH_TITLE.match(row["title"]):
+        raise ValueError("PR is gone, retitled or lacks valid file data")
+    expected = dict(pr,changedFiles=count)
+    oma.same_open_batch(expected,dict(row,changedFiles=count))
+    return expected
+
+
+def projected_files(pr):
+    # gh follows all Link headers, then projects the paginated REST response inside
+    # its own process. GitHub caps this endpoint at 3,000 changed files.
+    query = "map(map({filename,status,previous_filename}))"
+    pages = api_json(["--paginate","--slurp", "--jq",query,"--method","GET",
+                      f"repos/{oma.UPSTREAM}/pulls/{pr['number']}/files","-F","per_page=100"],timeout=75)
+    if not isinstance(pages,list) or any(not isinstance(page,list) for page in pages):
+        raise ValueError("invalid GitHub changed-file pagination")
+    files={}
+    for page in pages:
+        for entry in page:
+            path=entry["filename"]
+            if not isinstance(path,str) or not path or path in files:
+                raise ValueError("invalid or repeated changed path")
+            if entry["status"]=="renamed" and not entry.get("previous_filename"):
+                raise ValueError("rename lacks previous filename")
+            files[path]=entry
+    if len(files)>=3000:
+        # A list of exactly 3,000 may be a truncated larger PR. The count is
+        # requested individually only in this exceptional case.
+        route=f"repos/{oma.UPSTREAM}/pulls/{pr['number']}"
+        meta=api_json(["--jq","{head:.head.sha,base:.base.sha,changed_files}",route])
+        if (meta["base"],meta["head"],meta["changed_files"])!=(pr["baseRefOid"],pr["headRefOid"],len(files)):
+            raise ValueError("REST changed-file list reached GitHub's truncation limit")
+    paths=set(files)
+    paths.update(e["previous_filename"] for e in files.values() if e["status"]=="renamed")
+    return len(files), paths
+
+
+def small_files(pr, row):
+    stable(pr,row,0)
+    files=row["files"]
+    nodes=files["nodes"]
+    next_page=files["pageInfo"]["hasNextPage"]
+    if type(next_page) is not bool or not isinstance(nodes,list) or len(nodes)>20:
+        raise ValueError("invalid GraphQL file connection")
+    if next_page or any(f["changeType"]=="RENAMED" for f in nodes):
+        return None
+    paths={f["path"] for f in nodes}
+    if len(nodes)!=len(paths):
+        raise ValueError("duplicate changed paths")
+    # A terminal connection explicitly has no further page. Unlike changedFiles,
+    # this does not require GitHub to calculate the same diff a second time.
+    return stable(pr,row,len(paths)),paths
+
+
 def hydrate(rows, cache, budget):
-    items = [p for _, p in sorted(rows.items()) if cache.get(p) is None]
-    groups = deque(items[i:i + 20] for i in range(0, len(items), 20))
-    errors = {}
-    group_failures = 0
+    items=[pr for _,pr in sorted(rows.items()) if cache.get(pr) is None]
+    groups=deque(items[i:i+4] for i in range(0,len(items),4))
+    errors={}
+    trouble=Counter()
+    annotated=0
+    graphql_retry_at=0
     while groups:
         budget.check()
-        group = groups.popleft()
+        group=groups.popleft()
+        fallbacks=[]
         try:
-            nodes = oma.batch_file_nodes(group)
-            group_failures = 0
-        except ERRORS as exc:
-            budget.failure(exc)
-            group_failures += 1
-            if group_failures >= 5:
-                raise Paused("five consecutive failed grouped API calls; retain coverage and back off") from exc
-            time.sleep(min(2 ** group_failures, 16))
-            if len(group) > 1:
-                middle = len(group) // 2
-                groups.extend((group[:middle], group[middle:]))
+            if time.monotonic()<graphql_retry_at:
+                nodes,node_errors={},{}
             else:
-                errors[group[0]["number"]] = str(exc)[:260]
-            continue
-        for i, pr in enumerate(group):
+                nodes,node_errors=light_group(group)
+        except ERRORS + (subprocess.TimeoutExpired,) as exc:
+            budget.failure(exc)
+            trouble[str(exc)[:220]]+=1
+            if annotated<4:
+                print(f"File query for {len(group)} PRs failed: {str(exc)[:220]}",flush=True)
+                annotated+=1
+            if len(group)<=2 or sum(trouble.values())>=2:
+                graphql_retry_at=time.monotonic()+300
+            if len(group)>1 and time.monotonic()>=graphql_retry_at:
+                mid=len(group)//2
+                groups.appendleft(group[mid:])
+                groups.appendleft(group[:mid])
+                continue
+            nodes,node_errors={},{}
+        for i,pr in enumerate(group):
+            alias=f"p{i}"
             try:
-                row = nodes[f"p{i}"]
-                if not row or not BATCH_TITLE.match(row["title"]):
-                    raise ValueError("PR is gone or no longer has the [batch] prefix")
-                # The lightweight inventory binds head/base/update. The same response
-                # supplies both the complete file count and its independently checked list.
-                expected = dict(pr, changedFiles=row["changedFiles"])
-                paths = oma.complete_batch_file_paths(expected, row)
-                cache.put(expected, paths)
+                if alias in node_errors:
+                    raise ApiFailure(node_errors[alias])
+                row=nodes.get(alias)
+                if row is None or row.get("files") is None:
+                    fallbacks.append(pr)
+                    continue
+                verified=small_files(pr,row)
+                if verified is None:
+                    fallbacks.append(pr)
+                else:
+                    cache.put(*verified)
             except ERRORS as exc:
                 budget.failure(exc)
-                errors[pr["number"]] = str(exc)[:260]
-        if len(items) > 0 and len(groups) % 20 == 0:
-            print(f"remaining request groups: {len(groups)}", flush=True)
+                errors[pr["number"]]=str(exc)[:250]
+                # A partial or stale GraphQL reply cannot establish the file set.
+                # The independent REST listing still may, with a fresh identity check.
+                fallbacks.append(pr)
+        pending={}
+        for pr in fallbacks:
+            budget.check()
+            try:
+                pending[pr["number"]]=projected_files(pr)
+            except ERRORS + (subprocess.TimeoutExpired,) as exc:
+                budget.failure(exc)
+                errors[pr["number"]]=str(exc)[:250]
+        if pending:
+            group2=[pr for pr in fallbacks if pr["number"] in pending]
+            try:
+                confirmed,node_errors=light_group(group2,include_files=False)
+            except ERRORS + (subprocess.TimeoutExpired,) as exc:
+                budget.failure(exc)
+                confirmed,node_errors={},{}
+                for pr in group2: errors[pr["number"]]=str(exc)[:250]
+            for i,pr in enumerate(group2):
+                try:
+                    alias=f"p{i}"
+                    if alias in node_errors:
+                        raise ApiFailure(node_errors[alias])
+                    count,paths=pending[pr["number"]]
+                    cache.put(stable(pr,confirmed[alias],count),paths)
+                    errors.pop(pr["number"],None)
+                except ERRORS as exc:
+                    budget.failure(exc)
+                    errors[pr["number"]]=str(exc)[:250]
+        if len(groups)%50==0:
+            print(f"remaining request groups: {len(groups)}; file-query errors: {dict(trouble.most_common(2))}",flush=True)
     return errors
 
 
@@ -264,14 +404,42 @@ def emit(out, cache, inventories, errors, budget, pause):
     print(json.dumps(report, sort_keys=True), flush=True)
 
 
-def run(out, minutes):
+def restore_inventory(directory):
+    if directory is None:
+        return None
+    info=json.loads((directory/"summary.json").read_text())
+    assert info["schema"]==SCHEMA and info["repository"]==oma.UPSTREAM and info["source"]=="ca38dc08c57707ff8c4d8a8b7ac1d1edbfb7057e"
+    assert str(info["run"])=="47493049940" and str(info["attempt"])=="1"
+    receipt=info["inventories"]["initial"]
+    if receipt["complete"] is not True:
+        raise ValueError("the saved membership is partial")
+    path=directory/"initial-inventory.jsonl.gz"
+    with path.open("rb") as f:
+        digest=hashlib.file_digest(f,"sha256").hexdigest()
+    if digest!=info["checksums"][path.name] or digest!="623643df6d17ebb26c89c9833ee0d151954cf4be5111a14625044a60292c25f7":
+        raise ValueError("saved membership checksum changed")
+    rows={}
+    with gzip.open(path,"rt") as f:
+        for line in f:
+            pr=json.loads(line)
+            n,base,head=version(pr)
+            if n in rows or pr["state"]!="OPEN" or pr["baseRefName"]!="main" or not BATCH_TITLE.match(pr["title"]):
+                raise ValueError("invalid saved open batch")
+            rows[n]=pr
+    if len(rows)!=receipt["observed"] or len(rows)!=6028:
+        raise ValueError("saved membership incomplete")
+    return rows,{**receipt,"reused_from_run":47493049940}
+
+
+def run(out, minutes, prior=None):
     out.mkdir(parents=True, exist_ok=True)
     cache = Cache(out / "cache.sqlite")
     budget = Budget(minutes)
     inventories, errors, pause = [], {}, None
     try:
         for label in ("initial", "terminal"):
-            rows, info = inventory(budget)
+            saved = restore_inventory(prior) if label == "initial" else None
+            rows, info = saved if saved is not None else inventory(budget)
             inventories.append((label, rows, info))
             print(f"{label} inventory: {info}", flush=True)
             if info["pause"]:
@@ -289,5 +457,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=Path("open-batch-result"))
     parser.add_argument("--minutes", type=int, choices=range(1, 81), default=65)
+    parser.add_argument("--prior", type=Path)
     args = parser.parse_args()
-    run(args.out, args.minutes)
+    run(args.out, args.minutes, args.prior)

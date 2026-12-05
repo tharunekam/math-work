@@ -35,10 +35,17 @@ jobs:
           path: open-batch-result/cache.sqlite
           key: w68-open-batch-paths-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: w68-open-batch-paths-v1-
+      - name: Restore the certified initial inventory of 6,028 batches
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w68-open-batch-paths-47493049940-1
+          github-token: ${{ github.token }}
+          run-id: 47493049940
+          path: prior-index
       - name: Read open batch membership and changed paths
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65
+        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65 --prior prior-index
       - name: Preserve the coverage report and full path observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
