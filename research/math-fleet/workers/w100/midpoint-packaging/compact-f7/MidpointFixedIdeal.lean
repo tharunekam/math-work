@@ -76,6 +76,8 @@ def K (c : (Cubic d)) (u v : (Space d)) : (Space d) := c.val u v
 def obstruction (c : (Cubic d)) (J : (Space d) →L[ℝ] (Cubic d)) (h : (Space d)) : (Space d) :=
   2 • K c h (K (J h) h h) + 5 • K (J (K c h h)) h h - 4 • K (J h) h (K c h h)
 
+@[simp] theorem K_neg_coeff (c : Cubic d) (u v : Space d) : K (-c) u v = -K c u v := rfl
+
 theorem K_symm (c : (Cubic d)) (u v : (Space d)) : K c u v = K c v u := c.property.1 u v
 
 theorem K_selfAdjoint (c : (Cubic d)) (u v w : (Space d)) :

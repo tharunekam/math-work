@@ -70,7 +70,7 @@ namespace EuclideanMidpointRigidity
 
 abbrev Space (d : ℕ) := EuclideanSpace ℝ (Fin d)
 
-def cubicSubspace (d : ℕ) :
+abbrev cubicSubspace (d : ℕ) :
     Submodule ℝ (Space d →L[ℝ] Space d →L[ℝ] Space d) where
   carrier := {B | (∀ u v, B u v = B v u) ∧
     ∀ u v w, ⟪B u v, w⟫_ℝ = ⟪v, B u w⟫_ℝ}
@@ -86,20 +86,6 @@ def cubicSubspace (d : ℕ) :
 
 abbrev Cubic (d : ℕ) : Type := cubicSubspace d
 
-section
-
-instance cubicNormedAddCommGroup (d : ℕ) : NormedAddCommGroup (Cubic d) :=
-  Submodule.normedAddCommGroup (𝕜 := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
-    (cubicSubspace d)
-
-instance cubicNormedSpace (d : ℕ) : NormedSpace ℝ (Cubic d) :=
-  Submodule.normedSpace (𝕜 := ℝ) (R := ℝ) (E := Space d →L[ℝ] Space d →L[ℝ] Space d)
-    (cubicSubspace d)
-
-instance cubicMulAction (d : ℕ) : MulAction ℝ (Cubic d) :=
-  (cubicNormedSpace d).toModule.toDistribMulAction.toMulAction
-
-end
 
 variable {d : ℕ}
 
@@ -526,13 +512,8 @@ def DenseStationaryAmplitude : Prop :=
       inner ℝ (B p z z) z = sSup ((fun w : Space d ↦ inner ℝ (B p w w) w) '' closedBall 0 1) ∧
       ∀ v : Space d, inner ℝ ((fderiv ℝ B p v) z z) z = 0}
 
-private def amplitudeTensorValue (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d := by
-  haveI : FiniteDimensional ℝ (Cubic d) :=
-    FiniteDimensional.finiteDimensional_submodule (K := ℝ)
-      (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (EuclideanMidpointRigidity.cubicSubspace d)
-  let T : Cubic d →ₗ[ℝ] ConnectionTensor d :=
-    { toFun := fun c ↦ c.val, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
-  exact T.toContinuousLinearMap
+private abbrev amplitudeTensorValue (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d :=
+  (EuclideanMidpointRigidity.cubicSubspace d).subtypeL
 
 theorem amplitude_dichotomy_of_dense_stationary :
     DenseStationaryAmplitude → OMA.R_arxiv_2609_07551_R1.H1 := by
