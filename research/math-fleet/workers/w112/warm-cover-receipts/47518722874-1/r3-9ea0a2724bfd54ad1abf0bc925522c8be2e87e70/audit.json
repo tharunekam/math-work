@@ -1,0 +1,115 @@
+{
+  "source_commit": "9ea0a2724bfd54ad1abf0bc925522c8be2e87e70",
+  "accepted": false,
+  "commands": 29,
+  "sources": 27,
+  "declared": 22,
+  "audited": 14,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "StoppingComponents": "passed",
+    "StoppingIncidence": "passed",
+    "MissingCoboundary": "passed",
+    "TraceSaturation": "passed",
+    "TraceBudget": "passed",
+    "ThreeEdgeStar": "passed",
+    "TraceExceptional": "compile-failed",
+    "TraceSmall": "dependency-failed",
+    "TraceConstant": "dependency-failed",
+    "GraphCore": "passed",
+    "ThreeDensityEquality": "dependency-failed",
+    "TwoBlockShadow": "passed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "passed",
+    "ThreeDensityRoot": "dependency-failed",
+    "RelativeChains": "passed",
+    "CompletionBasis": "passed",
+    "SelectFacets": "passed",
+    "ComponentBasis": "passed"
+  },
+  "failed_commands": [
+    {
+      "command": "TraceExceptional",
+      "exit_code": 1,
+      "stdout": "TraceExceptional.lean:28:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  (fun e => e \\ R) e\nin the target expression\n  x \u2208 e \\ R \u2194 x \u2208 f \\ R\n\nm p : \u2115\nR T : Face m\nS : Family m\nhp : 2 \u2264 p\ndt : Finset.card T = p + 1\ndr : Finset.card R + 2 = p\nrt : R \u2286 T\nbounds : \u2200 e \u2208 S, R \u2286 e \u2227 e \u2286 T \u2227 Finset.card e = p - 1\nmaps : Set.MapsTo (fun e => e \\ R) \u2191S \u2191(Finset.powersetCard 1 (T \\ R))\ne : Face m\nhe : e \u2208 \u2191S\nf : Face m\nhf : f \u2208 \u2191S\neq : (fun e => e \\ R) e = (fun e => e \\ R) f\nx : Fin m\nxr : x \u2209 R\n\u22a2 x \u2208 e \\ R \u2194 x \u2208 f \\ R\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.StoppingIncidence.odd_in_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.cost_of_stopping_subfamily": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.stopping_obstruction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingIncidence.extend_of_local_costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.MissingCoboundary.second_even": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.MissingCoboundary.no_missing_coboundary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceSaturation.saturated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceSaturation.exchange_witness": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceBudget.constant_case": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceBudget.mixed_large": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TraceBudget.small_case": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ThreeEdgeStar.classify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.GraphCore.no_rank_two_core": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.ComponentBasis.extension_iff_johnson_components": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
