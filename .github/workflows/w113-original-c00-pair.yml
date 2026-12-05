@@ -1,0 +1,86 @@
+name: W113 check the union of the two original C00 strata
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/bridge/kernel/pair-c00-request.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  combine:
+    name: Compose the checked seven-weight regions and isolate the strict-heavy remainder
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/bridge/kernel/
+            /research/math-fleet/workers/w113/bridge/H1Cell00OneLightSeven.lean
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - id: origin
+        name: Authenticate both complete regional kernels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          check=evidence/research/math-fleet/workers/w113/bridge/kernel/pair-c00-request.json
+          for tag in negative fourth; do
+            id=$(jq -r --arg tag "$tag" '.[$tag].run' "$check")
+            commit=$(jq -r --arg tag "$tag" '.[$tag].commit' "$check")
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id" --jq '[.head_sha,.conclusion,.path,.head_branch]|@tsv' > "$tag.tsv"
+            IFS=$'\t' read -r head status workflow branch < "$tag.tsv"
+            test "$head" = "$commit"
+            test "$status" = success
+            test "$workflow" = .github/workflows/w113-modular-kernel.yml
+            test "$branch" = research/math-fleet/w113
+            echo "${tag}_run=$id" >> "$GITHUB_OUTPUT"
+            echo "${tag}_commit=$commit" >> "$GITHUB_OUTPUT"
+          done
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.origin.outputs.negative_run }}
+          name: w113-kernel-verdict-${{ steps.origin.outputs.negative_commit }}
+          path: negative
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.origin.outputs.fourth_run }}
+          name: w113-kernel-verdict-${{ steps.origin.outputs.fourth_commit }}
+          path: fourth
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos128.erdos_128.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+            /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Mathlib dependencies
+        working-directory: formal
+        run: lake exe cache get
+      - name: Verify all imported object hashes and compile the geometric reduction
+        run: python3 -I evidence/research/math-fleet/workers/w113/bridge/kernel/pair_regions.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-C00-checked-pair-${{ github.sha }}
+          path: receipts/
+          retention-days: 30
+          if-no-files-found: error
