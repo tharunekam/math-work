@@ -1,0 +1,56 @@
+name: Certify W50 canonical cylinders on a whole six-site root
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - .github/workflows/w50-evidence-projection-root.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionCoordinates.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionRepresentative.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionRegions.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionPlacement.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionPrefix.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionRow.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionCovered.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionTarget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionFinish.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionUniversal.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/ProjectionPeriodic.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_bulk_projected.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_periodic_columns.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/run_projected_root.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/projected_domains.py
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-evidence-root524-complete-obstructions
+  cancel-in-progress: true
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  canary:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+      - name: Replay prefix checks, normalized masks and every extension of root 524
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_projected_root.py" root-coverage --first 524 --last 524

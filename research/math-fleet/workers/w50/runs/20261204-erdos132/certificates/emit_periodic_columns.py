@@ -22,12 +22,19 @@ def main():
         for c in range(4):
             shift=q*c
             term=f'((2^{q}-1) <<< {shift})'
-            lines.extend([f'theorem bit{k}_{c} : cols ⟨{k},{c}⟩ = column id 4096 ⟨{k},{c}⟩ := by',
-                f'  apply (show cols ⟨{k},{c}⟩ = tile {w} {term} {depth} from rfl).trans',
-                f'  apply column_of_tile {k} {c} {w} {depth} {term} 4096 (by decide) (by decide)',
-                '  intro i','  rw [Nat.testBit_shiftLeft,Nat.testBit_two_pow_sub_one]',
-                '  apply Bool.eq_iff_iff.mpr','  simp only [Bool.and_eq_true,decide_eq_true_eq,Fin.ext_iff]',
-                f'  change (i≥{shift} ∧ i-{shift}<{q}) ↔ (i<{w} ∧ i/{q}%4={c})','  omega'])
+            v=((1<<q)-1)<<shift
+            for d in range(depth+1):
+                if d==0:
+                    lines.append(f'theorem tile{k}_{c}_{d} : tile {w} {term} 0={v} := by rfl')
+                else:
+                    offset=w*2**(d-1);v|=v<<offset
+                    prev=f'tile {w} {term} {d-1}'
+                    lines += [f'theorem tile{k}_{c}_{d} : tile {w} {term} {d}={v} := by',
+                              f'  change ({prev} ||| ({prev} <<< {offset})) = {v}',
+                              f'  rw [tile{k}_{c}_{d-1}] <;> rfl']
+            lines += [f'theorem bit{k}_{c} : cols ⟨{k},{c}⟩ = column id 4096 ⟨{k},{c}⟩ := by',
+                      f'  apply (show cols ⟨{k},{c}⟩ = tile {w} {term} {depth} from tile{k}_{c}_{depth}.symm).trans',
+                      f'  exact column_of_tile {k} {c} {w} {depth} {term} 4096 (by decide) (by decide) (seed_bit {k} {c})']
     lines.extend(['theorem correct : cols=column id 4096 := by','  funext f',
         '  obtain ⟨⟨i,hi⟩,⟨c,hc⟩⟩ := f',
         '  have ii : '+' ∨ '.join(f'i={i}' for i in range(6))+' := by omega',
