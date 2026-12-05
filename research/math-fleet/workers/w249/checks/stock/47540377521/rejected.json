@@ -1,0 +1,26 @@
+{
+  "run": 47540377521,
+  "job": 145737084210,
+  "artifact": 15943516716,
+  "submitted_variant": "3216916d715bea27302bc70af3cc99abbd9d6d03",
+  "previous_complete_verified_source": "b9ed15f0f6dd9b0376db6098a9ae91e6dd9798bf",
+  "previous_accepted_stock": 47532671093,
+  "raw_stock": {
+    "file": "proofs/mo-270482.lean",
+    "type": "proof",
+    "problem": "mo-270482",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAStatements.S_mo_270482",
+    "errors": [],
+    "target": "type_of% @OMA.S_mo_270482.main",
+    "decl": "OMA.S_mo_270482.main",
+    "prerequisite": "statements/mo-270482.lean",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "log": "OMASubmission_3151.lean:7200:54: error: Type mismatch: After simplification, term\n  c.property\n has type\n  ↑c ∈ μ.cells\nbut is expected to have type\n  ↑c ∈ μ\nOMA_AUDIT_98b43c16ae6106c8b1f25fd41d7304b9\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  },
+  "diagnosis": "The restricted simplification removed the double swap but kept YoungDiagram.cells membership on the input. The final nonce reported sorryAx after error recovery. The variant failed."
+}
