@@ -3,6 +3,7 @@ import argparse
 import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
+import importlib.util
 import json
 import lzma
 import os
@@ -60,6 +61,33 @@ def leanenv():
     for k,t in d['vars'].items():
         env[k]=t.replace('@WORK@',str(WS)).replace('@TEMP@',os.environ['RUNNER_TEMP'])
     return env
+def context_partitioner():
+    path=Path(__file__).with_name('split_context.py')
+    spec=importlib.util.spec_from_file_location('w113_verified_context_partition',path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+def prepare_context(manifest):
+    name=manifest['context']
+    source_is_c00=manifest['namespace']=='W113Vega13.C00' and name=='H1C00Contexts'
+    explicit=source_is_c00 and os.environ.get('W113_SPLIT_C00')=='1'
+    if not explicit:
+        try:
+            compile_one(name)
+            return []
+        except ValueError:
+            failed=read(RECEIPTS/(name+'.json'))
+            if not source_is_c00 or failed['exit'] not in (-9,137):
+                raise
+            shutil.copyfile(RECEIPTS/(name+'.json'),RECEIPTS/'unsplit-context-attempt.json')
+            shutil.copyfile(RECEIPTS/(name+'.log'),RECEIPTS/'unsplit-context-attempt.log')
+    splitter=context_partitioner()
+    report=splitter.materialize(STAGE,FORMAL)
+    names=[part['module'] for part in report['parts']]
+    for part in names:
+        compile_one(part)
+    compile_one(name)
+    return names
 def setup():
     bridge=WS/'evidence'/'research/math-fleet/workers/w113/bridge'
     request=read(bridge/'kernel/request.json')
@@ -103,7 +131,7 @@ def setup():
     (FORMAL/'H1Bridge.lean').write_bytes(lzma.decompress(base64.b64decode((bridge/'H1Bridge.lean.xz.b64').read_bytes())))
     assert digest(FORMAL/'H1Bridge.lean')==request['bridge_sha256']
     for p in STAGE.glob('*.lean'):shutil.copyfile(p,FORMAL/p.name)
-    compile_one('H1Bridge');compile_one(manifest['context'])
+    compile_one('H1Bridge');parts=prepare_context(manifest)
     probe=max(manifest['modules'],key=lambda n:manifest['modules'][n]['bytes'])
     compile_one(probe,trace=True);write(SH/'probe.json',{'name':probe})
     if request['namespace'] in REGIONS:
@@ -130,11 +158,14 @@ def setup():
                 if sibling.is_file() and ('.olean' in sibling.name or sibling.suffix in ('.ir','.so')):paths.add(sibling)
     assert len(paths)>150 and (FORMAL/'H1Bridge.olean') in paths and (FORMAL/(manifest['context']+'.olean')) in paths
     (SH/'trace.txt').unlink()
-    for name in ('H1Bridge',manifest['context'],probe):
+    for name in ('H1Bridge',manifest['context'],probe,*parts):
         paths.update(outputs(name))
     paths.update(FORMAL.glob('H1*.lean'));paths.update(SH.glob('*.json'));paths.update(STAGE.glob('manifest.json'))
     paths.add(RECEIPTS/(probe+'.json'))
     paths.add(RECEIPTS/'H1Bridge.json');paths.add(RECEIPTS/(manifest['context']+'.json'))
+    if parts:
+        paths.update(RECEIPTS/(part+'.json') for part in parts)
+        paths.update({FORMAL/'context-split.json',STAGE/(manifest['context']+'.lean')})
     listing=WS/'shared-paths.txt'
     listing.write_text('\n'.join(sorted(str(p.relative_to(WS)) for p in paths))+'\n')
     subprocess.run(['tar','-I','zstd -T2 -3','-cf','kernel-shared.tar.zst','-T',str(listing)],cwd=WS,check=True)
@@ -180,10 +211,19 @@ def export_region(man,req,verdict):
     names=['H1Bridge',man['context'],*sorted(man['modules']),man['entry']]
     wrapper=REGIONS.get(man['namespace'],(None,))[0]
     if wrapper:names.append(wrapper)
+    derived={}
+    split=None
+    if (FORMAL/'context-split.json').is_file():
+        assert man['namespace']=='W113Vega13.C00' and man['context']=='H1C00Contexts'
+        split=context_partitioner().materialize(STAGE,FORMAL,check_only=True)
+        assert split['certificate_sha256']==man['original_sha256']
+        derived={r['module']:r['source_sha256'] for r in split['parts']}
+        names.extend(derived)
+        derived[man['context']]=split['terminal_sha256']
     files={}
     for name in names:
         receipt=read(RECEIPTS/(name+'.json'))
-        expected=man['file_sha256'].get(name+'.lean')
+        expected=derived.get(name) or man['file_sha256'].get(name+'.lean')
         if name=='H1Bridge':expected=req['bridge_sha256']
         if name==wrapper:expected=req['wrapper_sha256']
         assert expected and receipt['exit']==0 and receipt['source_sha256']==expected
@@ -202,6 +242,9 @@ def export_region(man,req,verdict):
            'source_archive_sha256':req['archive_sha256'],'source_sha256':man['original_sha256'],
            'module_sources':{name:read(RECEIPTS/(name+'.json'))['source_sha256'] for name in names},
            'file_sha256':files,'archive':archive.name,'sha256':digest(archive),'bytes':archive.stat().st_size}
+    if split:
+        entry['context_partition']=split
+        entry['registered_context_sha256']=man['file_sha256'][man['context']+'.lean']
     write(RECEIPTS/('W113Vega13-'+ident+'-olean.json'),entry)
     return {'name':archive.name,'sha256':entry['sha256'],'bytes':entry['bytes'],'modules':len(names)}
 
