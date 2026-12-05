@@ -22,7 +22,7 @@ theorem reduce_long (hc : Fintype.card K=2^m) {r : ℕ} (hr : r≤m) (u : Kˣ) :
            symm
            apply Finset.sum_subset (Finset.range_mono hr)
            intro i _ hn
-           simpa only [mem_range] at hn
+           simp only [mem_range] at hn
            exact if_neg hn
          _ = _ := by apply Finset.sum_congr rfl; intro j hj; simp [mem_range.mp hj]
   have htot : (∑ j ∈ range m, f j) =

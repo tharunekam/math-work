@@ -48,7 +48,7 @@ theorem poly_monic (A : Matrix (Fin m) (Fin m) K) : IsMonicOfDegree (charPoly A)
             (Subtype.val : s → Fin m)).det =
           Polynomial.C ((A.submatrix (Subtype.val : s → Fin m)
             (Subtype.val : s → Fin m)).det) := (RingHom.map_det Polynomial.C _).symm
-      rw [hdet, coeff_C, if_neg (Ne.symm he)]
+      rw [hdet, coeff_C, if_neg he]
     · rfl
   · rw [← mask_empty m]
     exact (binary_coefficient A ∅).trans Matrix.det_isEmpty

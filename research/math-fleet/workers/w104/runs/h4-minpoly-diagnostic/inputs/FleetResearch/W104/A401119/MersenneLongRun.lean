@@ -24,7 +24,7 @@ theorem minor_of_injective (hc : Fintype.card K=2^m) (hq : 2<Fintype.card K)
   · intro y
     obtain ⟨u, hu⟩ := slope_hits_units hc hq a h0 hi y
     rw [eval_charPoly]
-    apply slope_root hc _ (u:K) _ u.ne_zero
+    apply slope_root (fun z => by rw [← hc, FiniteField.pow_card]) _ (u:K) _ u.ne_zero
     rw [← hu]
     exact (slope_times_tag a u).symm
 
