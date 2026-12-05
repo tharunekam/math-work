@@ -1,4 +1,4 @@
-name: Fleet shortlist filing order
+name: Exact finite endpoint prerequisite bytes
 on:
   push:
     branches:
@@ -7,36 +7,53 @@ on:
       - .github/workflows/w71-site-priority.yml
 permissions: {}
 jobs:
-  preflight:
+  canonical:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 12
     steps:
-      - name: Read all authors from the two official priority indexes for the shortlisted files
+      - name: Preserve exact Lean declarations and all canonical ancestor reduction files
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p priority
-          query='view=earliest&paths=proofs%2Fmse-69180.lean,statements%2Fmse-69180.lean'
-          for kind in pending pending_other_author queue; do
-            case "$kind" in
-              pending) url="https://lefttosolve.com/api/pending?$query&by=tharunekam" ;;
-              pending_other_author) url="https://lefttosolve.com/api/pending?$query&by=lefttosolve2" ;;
-              queue) url="https://lefttosolve.com/api/queue?$query" ;;
-            esac
-            printf '%s\n' "$url" > "priority/$kind.url"
-            date -u +%Y-%m-%dT%H:%M:%SZ > "priority/$kind.requested-at"
-            curl --silent --show-error --location --proto '=https' --max-time 30 --output "priority/$kind.response" --write-out '%{http_code}\n%{url_effective}\n' "$url" > "priority/$kind.status"
-          done
-          url="https://lefttosolve.com/api/submissions/3d9e2b1472b5d5d9ed2d132e"
-          printf '%s\n' "$url" > priority/signed.url
-          date -u +%Y-%m-%dT%H:%M:%SZ > priority/signed.requested-at
-          curl --silent --show-error --location --proto '=https' --max-time 30 --output priority/signed.response --write-out '%{http_code}\n%{url_effective}\n' "$url" > priority/signed.status
-          sha256sum priority/*.response
-      - name: Preserve query, HTTP status and original response bytes
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re,subprocess
+          out=pathlib.Path("prerequisites");out.mkdir()
+          roots=["Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H1.R1","Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1"]
+          baseproblem="Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2"
+          def git(*args):return subprocess.check_output(["git","-C","canonical",*args])
+          subprocess.run(["git","clone","--quiet","--no-checkout","--depth=1","--filter=blob:none","https://github.com/lefttosolve2/open-math-agents.git","canonical"],check=True)
+          head=git("rev-parse","HEAD").decode().strip()
+          def folder(name):
+           return dict((name+"/"+line.split("\t")[1],line.split("\t")[0].split()[2]) for line in git("ls-tree","HEAD:"+name).decode().splitlines())
+          reductions=folder("reductions"); proofs=folder("proofs")
+          parents={}
+          for seed in roots:
+           tokens=seed.split(".")
+           for i,token in enumerate(tokens):
+            if re.fullmatch(r"R\d+",token):
+             pid=".".join(tokens[:i+1]); path="reductions/"+pid+".lean"
+             if path in reductions:parents[path]=reductions[path]
+          prefix={k:v for k,v in dict(reductions,**proofs).items() if k.split("/",1)[1].startswith(baseproblem+".")}
+          (out/"canonical-prefixes.json").write_text(json.dumps(prefix,indent=2,sort_keys=True)+"\n")
+          (out/"canonical.json").write_text(json.dumps(dict(head=head,root=baseproblem,parents=parents),indent=2)+"\n")
+          for path,blob in parents.items():
+           raw=git("cat-file","blob",blob); (out/pathlib.PurePosixPath(path).name).write_bytes(raw)
+           assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==blob
+          allred={p:s for p,s in prefix.items() if p.startswith("reductions/")}
+          blobs=sorted(set(allred.values()))
+          if blobs:
+           subprocess.run(["git","-C","canonical","fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*blobs],check=False)
+          meta={}
+          for p,sha in allred.items():
+           s=git("cat-file","blob",sha).decode()
+           ns=sorted(set(re.findall(r"(?m)^\s*(?:(?:noncomputable|private|protected)\s+)*(?:def|abbrev|theorem|lemma)\s+(?:\S+\.)?(H[0-9]+)\b",s)))
+           meta[p]={"sha":sha,"children":ns}
+          (out/"canonical-reductions.json").write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w71-site-priority-${{ github.sha }}-${{ github.run_attempt }}
-          path: priority/
+          name: endpoint-prerequisites-${{ github.sha }}
+          path: prerequisites/
           if-no-files-found: error
           retention-days: 30
