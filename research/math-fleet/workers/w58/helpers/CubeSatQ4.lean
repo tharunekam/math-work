@@ -123,7 +123,7 @@ theorem satisfying_extension (n target : Nat) (missing : Nat → Bool)
     (hok : layoutOK n target = true) : ∃ v, (cnf n target).eval v = true := by
   let v : Nat → Bool := fun i => (((slots n target)[i]?).getD (.edge 0)).value missing
   refine ⟨v, ?_⟩
-  apply Array.all_eq_true.mpr
+  apply Array.all_eq_true_iff_forall_mem.mpr
   intro c hc
   obtain ⟨r, hr, rfl⟩ : ∃ r ∈ rules n target, (r.clause n target).map (literal n target) = c :=
     by simpa [cnf] using hc

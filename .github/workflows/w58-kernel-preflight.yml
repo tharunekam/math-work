@@ -9,6 +9,10 @@ on:
       - research/math-fleet/workers/w58/bridges/CanonicalPacking.lean
       - research/math-fleet/workers/w58/helpers/*.lean
 
+concurrency:
+  group: w58-kernel-preflight
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
