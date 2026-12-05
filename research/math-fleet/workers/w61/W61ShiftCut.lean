@@ -29,7 +29,7 @@ private theorem pair_mass {D : Type*} [Fintype D] (a b : D) (hab : a ≠ b) :
   have h : {ξ : D → Bool | ξ a = false ∧ ξ b = true} =
       (({a, b} : Finset D) : Set D).pi B := by
     ext ξ
-    simp [Set.pi, B, hab, Ne.symm hab]
+    simp [Set.pi, B, Ne.symm hab]
   rw [h, Measure.pi_pi_finset]
   simp [B, hab, Ne.symm hab, fair_singleton]
 

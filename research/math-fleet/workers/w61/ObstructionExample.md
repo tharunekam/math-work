@@ -7,7 +7,7 @@ Put γ = ω + 2 and α = ω^(ω^γ). There is a triangle-free graph G on the wel
 3. In every infinite convex interval J of W, the induced graph on J contains finite subgraphs with arbitrarily large fractional chromatic number. This remains true after deleting any finite set F of ambient vertices together with the entire open neighborhoods of its members.
 4. W contains an independent subset of type α.
 
-This example shows that interval tests, even on every infinite interval of a full reservoir with infinite codegrees on tails, do not force the unrestricted Erdős 592 conclusion by contradiction. A countergraph would have to pass the fractional chromatic tests on every full suborder of the reservoir as well.
+The example proves that the first three conditions are jointly consistent at this ordinal. It also shows that large fractional chromatic numbers on every infinite interval can disappear on a full suborder. A countergraph would have to pass the fractional chromatic tests on every full suborder of the reservoir.
 
 ## Finite components
 
@@ -30,3 +30,11 @@ The even positions form an independent set in the induced graph on W. They have 
 ## What happens under further thinning
 
 The common neighbors supplied here all lie in M, so they disappear if W itself becomes the ambient reservoir and mediators are required to lie inside it. The even positions also carry none of the large finite fractional chromatic witnesses. For omega powers, the hereditary condition that finite fractional chromatic numbers are unbounded on every full suborder is equivalent to the absence of a full independent set, by the ordinal probability lemma together with compactness for finite marginal constraints. A proof for ω+2 must therefore exploit arbitrary full suborders or extra information on where witnesses lie; bounds on intervals and finite deletions alone cannot discharge that requirement.
+
+## Fractional cost of a shared witness pool
+
+Let G be any triangle-free graph, F a finite nonempty set of centers, y an endpoint and k ≥ 1 an integer. Suppose a finite set M of neighbors of y provides at least k distinct neighbors of each v in F. For each m in M, put Iₘ = F ∩ N(m). This is an independent subset of G[F], since two adjacent members together with m would form a triangle. Give this independent set weight 1/k for each occurrence in the list indexed by M, adding weights when several indices give the same independent set. Each v in F receives total weight at least k/k = 1. The total weight is |M|/k, so χ_f(G[F]) ≤ |M|/k. Equivalently, any finite pool covering all of F with multiplicity k must have at least k·χ_f(G[F]) elements.
+
+On the full set supplied by the eventual-codegree theorem, take y above the maximum of the cutoffs for the finitely many members of F. Taking k common neighbors per vertex gives at least one finite pool M. Every covering pool, including one whose intermediates serve many centers, satisfies the same inequality. In particular if χ_f(G[F]) > K then |M| > kK. The order of the cutoffs supplies no finite upper bound on the size of M.
+
+In the graph constructed above, even allowing mediators anywhere in the ambient order, there is no full suborder on which one uniform bound K on |M|/k holds for all finite center sets and all sufficiently late endpoints. Any full suborder contains endpoints from infinitely many distinct finite components, counting isolated endpoints as singleton components. Choose r endpoints from distinct components. For every endpoint y beyond those components, no endpoint can be a common neighbor of y and any of the r centers. The remaining common neighbors are precisely the private mediators for the r different pairs with y. These sets are disjoint. Every pool that supplies k witnesses per center must therefore contain at least kr elements. This applies for arbitrary r, including in the independent full suborder of even positions.
