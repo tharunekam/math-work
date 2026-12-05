@@ -17,6 +17,11 @@ import SmallDyadicDrop
 import DyadicDropCount
 import SingerStationaryLags
 import SingerCyclicDeficit
+import SingerOneGap
+import SingerCumulativeLags
+import RokickiDogon606
+import RokickiDogon1312
+import RokickiDogon2046
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -455,3 +460,22 @@ import CyclicBoundary
 #print axioms W91.SingerCyclicDeficit.mean_total_cost_le
 #print axioms W91.DyadicDropCount.count_from_one_surplus
 #print axioms W91.SingerCyclicDeficit.short_lag_integrals
+#print axioms W91.SingerOneGap.primitive_area
+#print axioms W91.SingerOneGap.hinge_primitive
+#print axioms W91.SingerOneGap.compare_one_gap
+#print axioms W91.SingerOneGap.actual_one_gap
+#print axioms W91.SingerCumulativeLags.lag_support
+#print axioms W91.SingerCumulativeLags.signed_integrable
+#print axioms W91.SingerCumulativeLags.signed_moments
+#print axioms W91.SingerCumulativeLags.D_left
+#print axioms W91.SingerCumulativeLags.D_continuous
+#print axioms W91.SingerCumulativeLags.D_ac
+#print axioms W91.SingerCumulativeLags.D_left_zero
+#print axioms W91.SingerCumulativeLags.paired_actual
+#print axioms W91.SingerCumulativeLags.first_l1
+#print axioms W91.RokickiDogon606.square_surplus
+#print axioms W91.RokickiDogon606.drop_of_magnitude_12
+#print axioms W91.RokickiDogon1312.square_surplus
+#print axioms W91.RokickiDogon1312.drop_of_magnitude_14
+#print axioms W91.RokickiDogon2046.square_surplus
+#print axioms W91.RokickiDogon2046.drop_of_magnitude_16

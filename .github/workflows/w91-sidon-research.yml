@@ -15,10 +15,13 @@ on:
       dyadic:
         type: boolean
         default: false
+      rulers:
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: w91-sidon-research-kernel${{ inputs.dyadic && '-dyadic' || '' }}
+  group: w91-sidon-research-kernel${{ inputs.rulers && '-rulers' || inputs.dyadic && '-dyadic' || '' }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -55,10 +58,12 @@ jobs:
         shell: bash
         env:
           DYADIC_ONLY: ${{ inputs.dyadic }}
+          RULERS_ONLY: ${{ inputs.rulers }}
         run: |
           set -euo pipefail
           extra=()
           if [[ "$DYADIC_ONLY" == true ]]; then extra+=(--dyadic); fi
+          if [[ "$RULERS_ONLY" == true ]]; then extra+=(--rulers); fi
           python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results" "${extra[@]}"
       - name: Preserve standalone research receipts
         if: always()
