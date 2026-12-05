@@ -88,6 +88,22 @@ class BatchPriority(TestCase):
             "view": ["earliest"], "paths": [A354457],
         })
 
+    def test_fork_sync_without_local_history_uses_a_server_verified_fast_forward(self):
+        old, canonical = "a" * 40, "b" * 40
+        for after in (old, canonical):
+            with self.subTest(after=after), ExitStack() as stack:
+                stack.enter_context(mock.patch.object(publisher, "fork_main_tip", side_effect=[old, after]))
+                stack.enter_context(mock.patch.object(publisher, "local_commit", return_value=False))
+                api = stack.enter_context(mock.patch.object(
+                    publisher, "gh_json", side_effect=publisher.Unavailable("response lost")))
+                git = stack.enter_context(mock.patch.object(publisher, "run"))
+                result = publisher.sync_fork_main("fork", canonical, False)
+            api.assert_called_once_with("--method", "PATCH", f"repos/{publisher.FORK}/git/refs/heads/main",
+                                        "-f", f"sha={canonical}", "-F", "force=false")
+            git.assert_not_called()
+            self.assertEqual(result, {"status": "current" if after == canonical else "retry",
+                                      "head": after, "upstream": canonical})
+
     def test_metadata_snapshot_reconciles_current_proofs_and_changed_inputs(self):
         cached, canonical = "a" * 40, "b" * 40
         old_proofs, new_proofs, old_tools, new_tools = [char * 40 for char in "cdef"]
