@@ -1,0 +1,3 @@
+# Research checker run 47475993346
+
+Pinned source commit c7a0e3f5dee30808623f595b73991ffcfccd9bbe. Job 145535457643 succeeded on December 5, 2026 UTC. Complete printed receipt and JSON compiler messages archived with timestamp prefixes removed. All 387 declarations audited; zero Lean errors and warnings; permitted axioms only. Research-only, no official root checker acceptance. [Job](https://github.com/tharunekam/math-work/actions/runs/47475993346/job/145535457643) · [22-file artifact](https://github.com/tharunekam/math-work/actions/runs/47475993346/artifacts/15913738666), SHA-256 929e7a8cd8da7738f2e7452b245325c7001237874997f1677adf77fb4c44da9b.
