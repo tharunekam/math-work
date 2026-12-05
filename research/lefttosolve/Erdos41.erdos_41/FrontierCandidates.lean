@@ -1,7 +1,7 @@
 module
 
 prelude
-public import FrontierSearch
+public import FrontierSplitting
 public import FrontierExactBitset
 
 @[expose] public section
@@ -52,5 +52,25 @@ theorem refutes {P : Nat → Prop} (hP : PrefixTransplant.B3 P)
         · exact hr a ha
       · exact fun a ha => hxs a (List.mem_cons_of_mem _ ha)
 
+/-- Split an exact search at a finite set of candidate children. The cover
+may discard every candidate rejected by the two-copy mask before listing
+the recursive subproblems. -/
+theorem children_empty (deadline : Nat → Nat) (k depth : Nat) (row kids : List Nat)
+    (cover : FrontierSearch.allBits
+      (fun x => (FrontierExactBitset.twiceMask row).testBit (2*x) || kids.contains x)
+      ((deadline (depth+1)).log2+1) 0
+      (FrontierSearch.available FrontierBitset.blocked (deadline (depth+1)) row)=true)
+    (dead : kids.all (fun x => empty deadline k (depth+1) (x::row))=true) :
+    empty deadline (k+1) depth row=true := by
+  apply FrontierSplitting.mono
+    (fun x => (FrontierExactBitset.twiceMask row).testBit (2*x) || kids.contains x) _ _ _ _ _ cover
+  intro x hx
+  cases hd : (FrontierExactBitset.twiceMask row).testBit (2*x) with
+  | true => simp
+  | false =>
+    have mem : x∈kids := by simpa [hd] using hx
+    simpa [hd] using List.all_eq_true.mp dead x mem
+
 end Erdos41.FrontierCandidates
 #print axioms Erdos41.FrontierCandidates.refutes
+#print axioms Erdos41.FrontierCandidates.children_empty

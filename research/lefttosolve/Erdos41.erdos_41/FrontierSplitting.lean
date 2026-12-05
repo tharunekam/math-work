@@ -7,7 +7,7 @@ public import FrontierSearch
 
 namespace Erdos41.FrontierSplitting
 
-private theorem mono (p q : Nat → Bool) (imp : ∀ x, p x=true → q x=true) (d lo m : Nat)
+theorem mono (p q : Nat → Bool) (imp : ∀ x, p x=true → q x=true) (d lo m : Nat)
     (h : FrontierSearch.allBits p d lo m=true) : FrontierSearch.allBits q d lo m=true := by
   induction d generalizing lo m with
   | zero =>
