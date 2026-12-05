@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 20:00 UTC — antipodal geodesics
+
+A graph with edge density p forces mean surviving geodesic fraction at least p^k in the limit on uniformly sampled rooted k-faces. The maximum fraction for a fixed antipodal pair is submultiplicative. Its exponential rate lies between 1/2 and (2380/40320)^(1/8). For a sublinear number of coordinate classes with square-free permutation-invariant edges, a weighted shadow and the Chebyshev distance inequality give sharp exponential rate at most 1/2. The general upper rate remains open. The independent finite replay checked 116,204 shadow inequalities and 8,738 density inequalities through the three-cube. [Proof](antipodal_geodesics.md) · [Replay](antipodal_geodesics.js) · [Exact counts](antipodal_geodesics.json)
+
 ## December 5, 19:43 UTC — verified research handoff
 
 The canonical graph certificate for the 113-edge acyclic six-cube is in worker commit `6e15762f60c56bb9a8170cd76c9f6696db850ee2`, source blob `0369e12604eb3da4efb7aba25cd833f159f9dcb9`. The dedicated checker is queued at `603a4a3944b04d9771083407a564114c679f1711` and audits the formal graph witness and face histogram against pinned Lean. Numerical validation remains separate from that pending kernel verdict. The independent seven-cube replay covers all 46,080 placements of two isometric copies of this six-cube seed. Exactly 258 edges are attainable with those prescribed facets. The unrestricted seven-cube maximum does not follow from that computation. [Q6 verifier](https://github.com/tharunekam/math-work/actions/runs/47560988957) · [Q7 proof and replay](acyclic_113_facet_pairs.md) · [Current jobs and source identities](receipts/20261205T1943Z-handoff.json)
