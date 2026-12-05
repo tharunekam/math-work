@@ -63,7 +63,7 @@ function prepare(base, extraHex, catalogs, domino, bound) {
       if(!spec.has(k))spec.set(k,[]);spec.get(k).push(mask);
     }
   }
-  spec.set(55,[(1n<<20n)-1n]);
+  if(!spec.has(55))spec.set(55,[]);spec.get(55).push((1n<<20n)-1n);
   const before=new Set([...base,...extraHex].map(s=>BigInt("0x"+s)));
   const old=macroClosure(before,spec);
   const fresh=windmillBoards(domino,bound);
@@ -141,6 +141,20 @@ const oldSource=data("./expanded_macro_exact_cover.py");
 const extras=JSON.parse(oldSource.match(/raw\.update\(int\(x,16\) for x in (\[.*?\])\)/)[1]).concat(["4140254082"]);
 const macros=["../n51-cpsat/oblong-refinements-through29.json","../n51-cpsat/oblong-refinements-30-35.json"].map(x=>JSON.parse(data(x)));
 const survey=prepare(base,extras,macros,JSON.parse(data("./domino-windmill-64.json")),256);
+if(process.argv.includes("--published")) {
+  const donors=JSON.parse(data("./jandhyala-oblong-donors-248.json")).raw_files;
+  const catalogue=donors.map(([k,path,digest,mask,tiles])=>({k,recipes:[[BigInt("0x"+mask).toString(10),tiles]]}));
+  const combined=prepare(base,extras,[...macros,{catalogue}],JSON.parse(data("./domino-windmill-64.json")),256);
+  const excluded=new Set(survey.masks),fresh=combined.masks.filter(m=>!excluded.has(m));
+  const previous=JSON.parse(data("./windmill-oblong-closure-256.json")).results;
+  const results=[];
+  for(let n=2;n<=256;n++){
+    if(n%4===1)continue;
+    if(!previous.some(r=>r.n===n&&r.status==="excluded"))throw Error("missing baseline exclusion");
+    results.push(checkNewRoots(n,combined.masks,fresh,1000000));
+  }
+  console.log(JSON.stringify({masks:combined.masks.length,additional:fresh.length,results},null,2));
+} else {
 const previous=JSON.parse(data("./expanded-macro-exact-cover.json")).raw;
 const results=[];
 for(let n=2;n<=256;n++){
@@ -151,3 +165,4 @@ for(let n=2;n<=256;n++){
   results.push(n<39?exactPrefix(n,survey.masks,400000):checkNewRoots(n,survey.masks,survey.newRoots,400000));
 }
 console.log(JSON.stringify({counts:survey.counts,results},null,2));
+}
