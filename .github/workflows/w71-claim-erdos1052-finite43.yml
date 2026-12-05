@@ -1,0 +1,203 @@
+name: Acquire the single 43-case finite Erdős endpoint
+on:
+  push:
+    branches:
+      - research/math-fleet/w71
+    paths:
+      - .github/workflows/w71-claim-erdos1052-finite43.yml
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Reconcile all worker and filing records, reserve one endpoint, and checkpoint its exact source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, hashlib, json, os, pathlib, re, subprocess, tempfile, time, urllib.parse, urllib.request
+          TARGET="Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2"
+          RESEARCH="research/math-fleet/"
+          ARCH=RESEARCH+"workers/w71/checker/recovery/20261205-w43-audits/"
+          PATH="proofs/"+TARGET+".lean"
+          PARENT=TARGET.rsplit(".",1)[0]
+          PARENT_PATH="reductions/"+PARENT+".lean"
+          PARENT_BLOB="bd7372a47655ec889d6718a5e4da5d66dc341ad2"
+          PRIOR={"103744":"611cd2f5a2239746462925d06cf72c4bc69f0035","103786":"8b12e4fb4c385322fd654243cb0f1e56137cb005","118942":"4436ca2202893c0a670cd0cd3a9619c961ce68f4","119496":"fdff499897ad53dc0f4a77e5b3cc2fbbe0e22811","172928":"89d6f683a622607ed3135d634b886070138c0233","187608":"92b2b7efc58a920ed23d649b6b92e3eadd1415de","192098":"bb29e3fa4ada667133bb39ed09f643f1e0608615","192171":"9635e1e8dd30968c450142fd6835379d96a8f055","192177":"2f89e41866fdec13d91e7802567239cb13563423","192197":"2932d86c9a23f6df7d46d03cf1b621490fdc3dd3"}
+          RESULT=pathlib.Path("claim-run-result");RESULT.mkdir(exist_ok=True)
+          record={"target":TARGET,"state":"PREFLIGHT"}
+          def log(): (RESULT/"receipt.json").write_text(json.dumps(record,indent=2,sort_keys=True)+"\n")
+          def utc():return datetime.datetime.now(datetime.timezone.utc).isoformat().replace("+00:00","Z")
+          def git(*args,data=None,env=None,strict=True):
+           p=subprocess.run(["git",*args],input=data,capture_output=True,env=env)
+           if strict and p.returncode:raise RuntimeError(f"git {args[0]} failed ({p.returncode}): "+p.stderr.decode(errors="replace")[-800:])
+           return p.stdout
+          def dec(*a,**kw):return git(*a,**kw).decode()
+          def sha(*a):return dec("rev-parse",*a).strip()
+          def refs(remote,*spec):return {name:h for h,name in (x.split() for x in dec("ls-remote",remote,*spec).splitlines())}
+          def form(x):return (json.dumps(x,indent=2,sort_keys=True)+"\n").encode()
+          def exact(p):return p==PATH or bool(re.fullmatch(re.escape("reductions/"+TARGET)+r"\.R\d+\.lean",p))
+          def check_tree(h):
+           for folder in ["proofs","reductions"]:
+            table=dec("ls-tree",h,"--",folder).split()
+            if not table:continue
+            for line in dec("ls-tree",table[2]).splitlines():
+             name=line.split("\t",1)[1]
+             if exact(folder+"/"+name):raise RuntimeError("occupied exact path "+folder+"/"+name+" at "+h)
+          def site():
+           out={}
+           paths=[PATH]+["reductions/"+TARGET+f".R{i}.lean" for i in range(1,16)]
+           for name,kind,by in [("queue","queue",None),("pending","pending","tharunekam"),("pending-other","pending","lefttosolve2")]:
+            q={"view":"earliest","paths":",".join(paths)}
+            if by:q["by"]=by
+            url="https://lefttosolve.com/api/"+kind+"?"+urllib.parse.urlencode(q)
+            with urllib.request.urlopen(url,timeout=35) as r: body=r.read()
+            data=json.loads(body);assert isinstance(data.get("earliest"),dict) and not data["earliest"],("earlier filing",data)
+            if kind=="queue":assert data.get("live") and data.get("enabled")
+            out[name]={"url":url,"response":data,"sha256":hashlib.sha256(body).hexdigest()}
+           return out
+          worker_seen={}
+          def workers(skip=None):
+           remote=refs("origin","refs/heads/research/math-fleet/w*")
+           remote={p:h for p,h in remote.items() if re.fullmatch(r"refs/heads/research/math-fleet/w\d+",p)}
+           changed={p:h for p,h in remote.items() if worker_seen.get(p)!=h and p!=skip}
+           if changed:
+            git("fetch","--quiet","--depth=1","--no-tags","--filter=blob:none","origin",*["+%s:refs/audit/workers/%s"%(p,p.rsplit("/",1)[1]) for p in changed])
+           blobs={}
+           for p,h in changed.items():
+            w=p.rsplit("/",1)[1];ws=RESEARCH+"workers/"+w+"/"
+            ls=dec("ls-tree","-r",h,"--",ws,RESEARCH+"claims")
+            if not ls:ls=dec("ls-tree","-r",h,"--",RESEARCH)
+            for line in ls.splitlines():
+             meta,name=line.split("\t",1); filename=name.rsplit("/",1)[-1]
+             if not name.startswith(ws) and not re.search(r"(?i)(?:/claims/|[/_-]"+w+r"(?:[/_.-]|$))",name):continue
+             if filename.lower().endswith((".json",".jsonl",".toml",".yaml",".yml",".tsv",".txt",".md")) and re.search(r"(?i)claim|lease|state|status|active",filename):
+              blobs.setdefault(meta.split()[2],[]).append(name)
+           b=list(blobs)
+           for i in range(0,len(b),100):
+            git("fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*b[i:i+100],strict=False)
+           for h,names in blobs.items():
+            content=git("cat-file","blob",h)
+            if TARGET.encode() in content:raise RuntimeError("worker claim file mentions exact endpoint: "+",".join(names))
+           worker_seen.update(remote)
+           record["worker_heads"]=remote;record["compared_claim_state_blobs"]=record.get("compared_claim_state_blobs",0)+len(b);log()
+           return remote
+          def commit(parent,files,msg):
+           with tempfile.TemporaryDirectory() as d:
+            e=dict(os.environ,GIT_INDEX_FILE=d+"/index")
+            git("read-tree",parent,env=e)
+            for path,data in files.items():
+             blob=git("hash-object","-w","--stdin",data=data).decode().strip()
+             git("update-index","--add","--cacheinfo","100644",blob,path,env=e)
+            tree=git("write-tree",env=e).decode().strip()
+            return git("commit-tree",tree,"-p",parent,data=(msg+"\n").encode()).decode().strip()
+          def operations(target,run,action):
+           git("fetch","--quiet","--depth=1","--filter=blob:none","--no-tags","origin","+refs/heads/agent-operations:refs/audit/ops","+refs/heads/math-fleet-control:refs/audit/legacy","+refs/heads/main:refs/audit/main")
+           oh=sha("refs/audit/ops");lh=sha("refs/audit/legacy");op="research/agent-operations/CONTROL.json";legacy="research/math-fleet/CONTROL.json"
+           before=git("show",oh+":"+op);leg=git("show",lh+":"+legacy);engine=git("show",oh+":tools/agent_claims.py");ctx={}
+           exec(compile(engine,"tools/agent_claims.py","exec"),ctx)
+           plan=ctx["plan"](before,dict(action,now=utc(),track="lefttosolve",task=target,run_id=run),oh,sha(oh+":"+op),legacy_raw=leg,legacy_head=lh,legacy_blob=sha(lh+":"+legacy))
+           assert plan.get("changed") and plan["status"]==action["op"], ("claim planner refused", {k:plan.get(k) for k in ["status","reason","error"]})
+           raw=plan["content"].encode();assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==plan["new_blob"]
+           a=json.loads(before);b=json.loads(raw);key="lefttosolve:"+target;old=a["tasks"].pop(key,None);new=b["tasks"].pop(key);b["revision"]=a["revision"];assert a==b
+           assert new["run_id"]==run
+           return oh,lh,op,raw,new,old
+          def workflow():
+           git("config","user.name","math-fleet recovery");git("config","user.email","github-actions[bot]@users.noreply.github.com")
+           git("config","remote.origin.promisor","true");git("config","remote.origin.partialclonefilter","blob:none")
+           for remote,repo in [("up","lefttosolve2/open-math-agents"),("fork","tharunekam/open-math-agents")]:
+            git("remote","add",remote,"https://github.com/"+repo+".git");git("config","remote."+remote+".promisor","true");git("config","remote."+remote+".partialclonefilter","blob:none")
+           record["site_before"]=site();log()
+           git("fetch","--quiet","--depth=1","--filter=blob:none","--no-tags","up","+refs/heads/main:refs/audit/up")
+           base=sha("refs/audit/up");assert sha(base+":"+PARENT_PATH)==PARENT_BLOB;check_tree(base);record["canonical"]=base
+           prior_heads=json.loads(git("show","HEAD:"+ARCH+"endpoint-trees/members/all-heads.json"));assert json.loads(git("show","HEAD:"+ARCH+"endpoint-trees/members/all-matches.json"))=={}
+           fork=refs("fork","refs/heads/*");changed={r:h for r,h in fork.items() if prior_heads.get(r.replace("refs/heads/","refs/remotes/fork/"))!=h}
+           if changed:
+            git("fetch","--quiet","--depth=1","--filter=blob:none","--no-tags","fork",*["+%s:refs/audit/fork/%s"%(r,r.removeprefix("refs/heads/")) for r in changed])
+            for h in changed.values():check_tree(h)
+           record["fork_heads_checked"]=len(fork);record["refreshed_fork_heads"]=changed
+           # The official pending-PR index covers every author. Also verify all known all-state PR heads immediately.
+           query="https://api.github.com/search/issues?"+urllib.parse.urlencode({"q":'repo:lefttosolve2/open-math-agents is:pr "'+TARGET+'"',"per_page":100})
+           for trial in range(3):
+            try:
+             req=urllib.request.Request(query,headers={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"math-fleet-recovery"})
+             with urllib.request.urlopen(req,timeout=25) as resp: found=json.load(resp)
+             assert not found["incomplete_results"] and found["total_count"]<=100
+             for row in found["items"]:PRIOR.setdefault(str(row["number"]),None)
+             break
+            except Exception:
+             if trial==2:raise
+             time.sleep(5+5*trial)
+           prrefs=refs("up",*["refs/pull/"+n+"/head" for n in PRIOR]);assert len(prrefs)==len(PRIOR)
+           changes={p:h for p,h in prrefs.items() if h!=PRIOR[p.split("/")[2]]}
+           if changes:
+            git("fetch","--quiet","--depth=1","--filter=blob:none","up",*["+%s:refs/audit/pr/%s"%(r,r.split("/")[2]) for r in changes])
+            for h in changes.values():check_tree(h)
+           record["all_state_pr_heads"]=prrefs;log()
+           for attempt in range(5):
+            remote=workers()
+            w="w"+str(max(int(p.rsplit("/w",1)[1]) for p in remote)+1).zfill(2);b=RESEARCH+w;br="refs/heads/"+b
+            run=w+"-20261205-erdos1052-43-certificate";oh,lh,op,raw,new,old=operations(TARGET,run,{"op":"claim"})
+            main=sha("refs/audit/main");when=utc();home=RESEARCH+"workers/"+w+"/";packet=home+"runs/20261205-erdos1052-43-certificate/"
+            claim={"schema_version":1,"problem_id":TARGET,"url":"https://www.lefttosolve.com/p/"+TARGET,"timestamp":when,"worker":w,"worker_branch":b,"run_id":run,"status":"IN_PROGRESS","operations_generation":new["generation"],"expires_at":new["expires_at"],"official_path":PATH,"prerequisite_path":PARENT_PATH,"prerequisite_blob":PARENT_BLOB,"canonical_commit":base,"ancestry":"Original W43/W36 work; TheBarLab reduction PR 94062; numerical W43 node 590550. Prior researcher branches remain separately owned.","prior_control_record":old,"current_packet":packet.rstrip("/"),"official_checked":False}
+            newops=commit(oh,{op:raw},"Claim "+TARGET+" for "+w+" using official generation "+str(new["generation"]))
+            first=commit(main,{home+"CLAIM.json":form(claim),home+"STATE.json":form(claim),packet+"preclaim.json":form(record)},w+": claim "+TARGET+"; exact certificate pending")
+            # Verify the read-set and use a two-ref atomic CAS to forbid double workers or double target ownership.
+            current=refs("origin","refs/heads/agent-operations","refs/heads/math-fleet-control");assert current.get("refs/heads/math-fleet-control")==lh
+            if current.get("refs/heads/agent-operations")!=oh:continue
+            push=subprocess.run(["git","push","--atomic","--force-with-lease=refs/heads/agent-operations:"+oh,"--force-with-lease="+br+":","origin",first+":"+br,newops+":refs/heads/agent-operations"],capture_output=True,text=True)
+            if push.returncode:
+             record["last_push_error"]=push.stderr[-650:];log();continue
+            record.update(state="CLAIMED",worker=w,branch=b,claim_commit=first,registry_commit=newops,old_owner=old,generation=new["generation"],expires_at=new["expires_at"]);log()
+            after=refs("origin",br,"refs/heads/agent-operations")
+            assert after.get(br)==first
+            git("fetch","--quiet","--depth=1","--no-tags","origin","+refs/heads/agent-operations:refs/audit/ops")
+            latest=json.loads(git("show","refs/audit/ops:"+op))["tasks"]["lefttosolve:"+TARGET];assert latest["run_id"]==run and latest["generation"]==new["generation"]
+            try:
+             workers(skip=br);record["site_after"]=site();log()
+            except Exception as conflict:
+             if "earlier filing" not in str(conflict) and "worker claim file mentions exact endpoint" not in str(conflict):raise
+             ch,cl,co,cr,blocked,_=operations(TARGET,run,{"op":"block","generation":new["generation"],"reason":"A conflicting exact claim or filing appeared in the immediate post-claim comparison: "+str(conflict)})
+             released=commit(ch,{co:cr},w+": yield exact endpoint after competing post-claim evidence")
+             ys=dict(claim,status="YIELDED",reason=str(conflict));yielded=commit(first,{home+"CLAIM.json":form(ys),home+"STATE.json":form(ys)},w+": record conflicting exact endpoint without starting proof work")
+             git("push","--atomic","--force-with-lease=refs/heads/agent-operations:"+ch,"--force-with-lease="+br+":"+first,"origin",released+":refs/heads/agent-operations",yielded+":"+br)
+             record.update(state="YIELDED",reason=str(conflict));log();return
+            git("fetch","--quiet","--no-tags","--no-write-fetch-head","up",PARENT_BLOB,strict=False)
+            prereq=git("cat-file","blob",PARENT_BLOB);ns="OMA.R_"+PARENT.replace(".","_")
+            lean=("import OMAReductions.R_"+PARENT.replace(".","_")+"\n\nnamespace OMA\n\ntheorem solution : "+ns+".H2 := by\n  sorry\n\nend OMA\n").encode()
+            note=("Recover W43 certificate node 590550 below node 38392 for the exact existential W 46 43 2 16777216 {13,19,31,43}. The 295,966 historical states have height 44. Translate the child relationship to the canonical transition, compress repeated leaves, and verify every rational bound. No claim to the independent 17 case (signed receipt 23693) or its siblings. TheBarLab supplied PR #94062. W43 computed the historical exclusion trace, and W36 tracked the original root.\n").encode()
+            state=dict(claim,operations_claim_commit=newops,claim_commit=first,remaining_sorry=1,latest_milestone="canonical source and certificate reconstruction skeleton")
+            second=commit(first,{packet+"Target.lean":lean,packet+"Prerequisite.lean":prereq,packet+"RECOVERY.md":note,packet+"after-claim.json":form(record),home+"STATE.json":form(state)},w+": recover exact "+TARGET+" signature and prior certificate provenance; 1 sorry")
+            git("push","origin",second+":"+br);assert refs("origin",br)[br]==second
+            record.update(state="IN_PROGRESS",worker_head=second,packet=packet);log();return
+           raise RuntimeError("all registry CAS checks required refresh")
+          try:workflow()
+          except Exception as e:
+           record["error"]=repr(e);log();raise
+          PY
+      - name: Preserve the exact terminal claim or exclusion record in the original recovery lane
+        if: always()
+        run: |
+          set -euo pipefail
+          test -s claim-run-result/receipt.json
+          path=research/math-fleet/workers/w71/checker/recovery/finite43-claim-${{ github.run_id }}.json
+          cp claim-run-result/receipt.json "$path"
+          git config user.name 'math-fleet recovery'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add -- "$path"
+          git commit -m 'Record exact 43-case preclaim, official registry and post-push checks'
+          git push origin HEAD:refs/heads/research/math-fleet/w71
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite43-claim-${{ github.run_id }}
+          path: claim-run-result/
+          if-no-files-found: error
+          retention-days: 30
