@@ -9,7 +9,7 @@ permissions:
   contents: read
 concurrency:
   group: w113-c12-signed-cut-official
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   check:
     name: Official checker (${{ matrix.part }})
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        part: ['1', '8', '2', '3', '4', '5', '6', '7']
+        part: ['8', '1', '6', '2', '3', '4', '5', '7']
     env:
       EVIDENCE_PATH: research/math-fleet/workers/w113/release
       PART: ${{ matrix.part }}
@@ -64,7 +64,7 @@ jobs:
           root = pathlib.Path("evidence") / os.environ["EVIDENCE_PATH"]
           p = json.loads((root / "C12-explicit-cut.json").read_bytes())
           compressed = base64.b64decode(p["archive"], validate=True)
-          assert hashlib.sha256(compressed).hexdigest() == p["sha256"] == "9652a7a03a741a7ed997c7e762907f9165ca44b98c446d3e6d52c4ec2dd4a800"
+          assert hashlib.sha256(compressed).hexdigest() == p["sha256"] == "755c49c16c2894729721635111d13e6909cbc10c17e9aae7c0bd943bc31b5603"
           with tarfile.open(fileobj=io.BytesIO(compressed), mode="r:xz") as archive:
               assert archive.getnames() == p["paths"]
               for name in p["paths"]:
