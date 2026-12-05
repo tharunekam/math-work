@@ -1,0 +1,49 @@
+name: W39 probe and certify the 17933-bit zero-plus-four representative
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-hou-zeng-zero-four-17933.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/row-candidates/zero-four-17933/ecpp.py
+permissions:
+  contents: read
+jobs:
+  decide-one-representative:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Install PARI and ECPP data
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends pari-gp pari-seadata
+      - name: Find a registered probable-prime identity
+        id: probe
+        timeout-minutes: 18
+        env:
+          LARGE_PHASE: probe
+        run: python3 -u "$PACKET/row-candidates/zero-four-17933/ecpp.py" "$PACKET" results
+      - name: Preserve fast-stage evidence before constructing any ECPP certificate
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-zero-four-17933-probe-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/probe/
+          if-no-files-found: warn
+      - name: Construct resumable ECPP checkpoints and validate a full chain if reached
+        if: steps.probe.outcome == 'success'
+        timeout-minutes: 46
+        env:
+          LARGE_PHASE: certify
+        run: python3 -u "$PACKET/row-candidates/zero-four-17933/ecpp.py" "$PACKET" results
+      - name: Preserve validated or partial ECPP work with its explicit status
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-zero-four-17933-proof-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/proof/
+          if-no-files-found: warn

@@ -1,0 +1,89 @@
+name: W39 elementary elliptic order bound
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-elementary-ecpp.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ElementaryECPP.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ElementaryECPP.lean
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore and record the pinned runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          mkdir results
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          test "$(cat lean-toolchain)" = "leanprover/lean4:v4.33.1"
+          test "$(git rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          { lake env lean --version; git rev-parse HEAD; git -C .lake/packages/mathlib rev-parse HEAD; } | tee ../results/toolchain.log
+      - name: Compile once and audit both declarations
+        timeout-minutes: 7
+        run: |
+          set -euo pipefail
+          src=evidence/research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/ElementaryECPP.lean
+          cp "$src" results/ElementaryECPP.original.lean
+          git hash-object "$src" | tee results/source.gitsha
+          cp "$src" formal/ElementaryECPP.lean
+          cat >> formal/ElementaryECPP.lean <<'LEAN'
+
+          #print axioms W39ElementaryECPP.prime_order_bound
+          #print axioms W39ElementaryECPP.prime_of_reduced_torsion
+          LEAN
+          cp formal/ElementaryECPP.lean results/ElementaryECPP.lean
+          cd formal
+          timeout --kill-after=15s 330s lake env lean -o ../results/ElementaryECPP.olean ElementaryECPP.lean 2>&1 | tee ../results/lean.log
+          cd ..
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          raw = Path("results/lean.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          receipt = {}
+          for suffix in ("prime_order_bound", "prime_of_reduced_torsion"):
+              name = "W39ElementaryECPP." + suffix
+              pat = "'" + re.escape(name) + r"' depends on axioms:\s*\[([^\]]*)\]"
+              matches = re.findall(pat, raw)
+              if len(matches) != 1:
+                  raise SystemExit(f"{name}: expected one axiom report, found {len(matches)}")
+              axioms = sorted(a.strip() for a in matches[0].split(",") if a.strip())
+              if set(axioms) - allowed:
+                  raise SystemExit(f"{name}: disallowed axioms {axioms}")
+              receipt[name] = axioms
+          Path("results/axioms.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - name: Preserve source, toolchain, raw compiler output, and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-elementary-ecpp-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn

@@ -230,3 +230,6 @@ The pinned numeric modulus, Bézout identity, coprimality, registered inputs and
 
 
 The least positive representative of the compressed five-row progression equals F₈₅₁₉ + C₇ + p. PARI generated and reloaded the 208-curve ECPP certificate. An independent Jacobian checker validated all curves and recursively proved the 45-bit terminal prime using Lucas certificates. The witness resolves this integer. The universal A154404 problem is open.
+
+
+The repaired pinned Lean run accepted all seven modules and reported only the standard axioms across 13 audit entries. The 16,094-bit progression contains arbitrarily large integers represented with F₂₇ + C₆ and an odd prime. Separate bounded jobs now test the 17,933-bit candidate and the elementary criterion for a Lean ECPP checker.
