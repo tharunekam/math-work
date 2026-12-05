@@ -93,6 +93,10 @@ jobs:
           cmp results/diff.tsv results/expected.tsv
           test "$(git -C canonical rev-parse "HEAD:$proof")" = __PROOF_BLOB__
           test "$(git -C canonical hash-object "$proof")" = __PROOF_BLOB__
+          git -C canonical rev-parse HEAD > results/fork-head.sha
+          git -C canonical rev-parse HEAD^ > results/base.sha
+          git -C canonical rev-parse "HEAD:$proof" > results/proof-blob.sha
+          git -C canonical rev-parse HEAD:reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean > results/prerequisite-blob.sha
           (cd canonical && sha256sum "$proof") | tee results/proof.sha256
           test "$(cut -d' ' -f1 results/proof.sha256)" = __PROOF_SHA256__
           cd canonical
