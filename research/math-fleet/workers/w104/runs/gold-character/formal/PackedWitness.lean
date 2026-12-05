@@ -1,4 +1,5 @@
-import FleetResearch.W23.A401119.TwentyLogFoundation
+import FleetResearch.W23.A401119.FiberScaling
+import FleetResearch.W23.A401119.PackedArithmetic
 
 namespace MathFleet.W104.PackedWitness
 open MathFleet.W23.A401119 OMA.S_oeis_a401119

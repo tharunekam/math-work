@@ -1,0 +1,41 @@
+def shift (d : ℕ) : ℕ :=
+  (List.range 11).foldl (fun a j => if (2^j*d)%2047 < (2^a*d)%2047 then j else a) 0
+
+def representative (d : ℕ) : ℕ := (2^(shift d)*d)%2047
+
+def cover (d : ℕ) : Bool :=
+  decide (Nat.gcd d 2047 ≠ 1) ||
+  (decide (representative d ≠ 0) &&
+   (decide (representative d ∈ survivors) ||
+    exclusions.any (fun r => r.exponent == representative d)))
+
+theorem covers_all_units : (List.range 2047).all cover = true := by decide +kernel
+
+theorem qualifying_seed (d : ℕ) (hd : d<2047) (hu : Nat.gcd d 2047=1)
+    (h : diffUnif 11 d ≤ 4) : representative d ∈ survivors := by
+  have hz : d ≠ 0 := by
+    intro e
+    simp [e] at hu
+  have hc := List.all_eq_true.mp covers_all_units d (List.mem_range.mpr hd)
+  simp only [cover,hu,ne_eq,not_true_eq_false,decide_false,Bool.false_or,Bool.and_eq_true,
+    Bool.or_eq_true,decide_eq_true_eq,List.any_eq_true,beq_iff_eq] at hc
+  rcases hc.2 with good | ⟨r,hr,he⟩
+  · exact good
+  · have hneg := sound r (List.all_eq_true.mp all_checked r hr)
+    have rot := diffUnif_shift_mod 11 d (shift d) (by decide) hz (show
+      (2^(shift d)*d)%(2^11-1) ≠ 0 from hc.1)
+    change diffUnif 11 (representative d) = diffUnif 11 d at rot
+    rw [he,rot] at hneg
+    omega
+
+theorem qualifying_restriction {n d : ℕ} (hn : n≠0) (hdiv : 11 ∣ n) (hd : d≠0)
+    (hu : Nat.gcd (d%2047) 2047=1) (h : diffUnif n d≤4) :
+    representative (d%2047) ∈ survivors := by
+  have hr : d%2047≠0 := by
+    intro e
+    simp [e] at hu
+  apply qualifying_seed _ (Nat.mod_lt _ (by decide)) hu
+  exact (diffUnif_subfield_mod_le (by decide : 11≠0) hn hdiv d hd hr).trans h
+
+#print axioms qualifying_seed
+#print axioms qualifying_restriction

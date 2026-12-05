@@ -11,10 +11,12 @@ packet=Path(__file__).resolve().parent
 workers=base/"evidence/research/math-fleet/workers"
 items=[
     (base/"checker/statements/oeis-a401119.lean","OMAStatements/S_oeis_a401119.lean"),
-    (workers/"w23/runs/20261204-a401119/staged/115/TwentyLogFoundation.lean",
-     "FleetResearch/W23/A401119/TwentyLogFoundation.lean"),
+    (packet/"PackedArithmetic.lean","FleetResearch/W23/A401119/PackedArithmetic.lean"),
+    (workers/"w23/runs/20261204-a401119/formal/FiberScaling.lean","FleetResearch/W23/A401119/FiberScaling.lean"),
+    (workers/"w23/runs/20261204-a401119/formal/Subfield.lean","FleetResearch/W23/A401119/Subfield.lean"),
     (packet/"PackedWitness.lean","PackedWitness.lean"),
-    (packet/"FiniteGold.lean","FiniteGold.lean")]
+    (packet/"FiniteGold.lean","FiniteGold.lean"),
+    (packet/"base11/BaseEleven.lean","BaseEleven.lean")]
 env=os.environ.copy()
 prior=[str(Path(p).resolve()) for p in env.get("LEAN_PATH","").split(os.pathsep) if p]
 env["LEAN_PATH"]=os.pathsep.join([str(src),*prior])
@@ -28,9 +30,9 @@ for source,rel in items:
     log=check.stdout
     (result/(path.stem+".log")).write_text(log)
     passed=check.returncode==0 and not any(x in log for x in ["sorryAx","warning:","error:"])
-    if rel in ("PackedWitness.lean","FiniteGold.lean"):
+    if rel in ("PackedWitness.lean","FiniteGold.lean","BaseEleven.lean"):
         audits=[x for x in log.splitlines() if "depends on axioms:" in x or "does not depend on any axioms" in x]
-        passed=passed and len(audits)==(1 if rel.startswith("PackedWitness") else 3)
+        passed=passed and len(audits)=={"PackedWitness.lean":1,"FiniteGold.lean":3,"BaseEleven.lean":2}[rel]
         if any("depends on axioms:" in x and
                set(x.split("[")[-1].rstrip("]").split(", "))-{"propext","Classical.choice","Quot.sound"}
                for x in audits): passed=False
