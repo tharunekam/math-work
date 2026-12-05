@@ -1,0 +1,533 @@
+﻿2026-12-05T22:24:32.2287440Z Current runner version: '2.338.2'
+2026-12-05T22:24:32.2317777Z ##[group]Runner Image Provisioner
+2026-12-05T22:24:32.2318853Z Hosted Compute Agent
+2026-12-05T22:24:32.2319458Z Version: 20261111.635
+2026-12-05T22:24:32.2320212Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T22:24:32.2320948Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T22:24:32.2321531Z Worker ID: {7745321a-14b6-4842-a9f8-7393d1a270be}
+2026-12-05T22:24:32.2322177Z Region: eastus2
+2026-12-05T22:24:32.2322656Z Cloud: Azure
+2026-12-05T22:24:32.2323150Z ##[endgroup]
+2026-12-05T22:24:32.2324561Z ##[group]Operating System
+2026-12-05T22:24:32.2325110Z Ubuntu
+2026-12-05T22:24:32.2325606Z 26.04.1
+2026-12-05T22:24:32.2326115Z LTS
+2026-12-05T22:24:32.2327414Z ##[endgroup]
+2026-12-05T22:24:32.2327957Z ##[group]Runner Image
+2026-12-05T22:24:32.2328460Z Image: ubuntu-26.04
+2026-12-05T22:24:32.2328926Z Version: 20261129.15.1
+2026-12-05T22:24:32.2330282Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-05T22:24:32.2331757Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-05T22:24:32.2332600Z ##[endgroup]
+2026-12-05T22:24:32.2334098Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T22:24:32.2336189Z Contents: read
+2026-12-05T22:24:32.2336765Z Metadata: read
+2026-12-05T22:24:32.2337291Z ##[endgroup]
+2026-12-05T22:24:32.2339257Z Secret source: Actions
+2026-12-05T22:24:32.2340315Z Cache mode: write
+2026-12-05T22:24:32.2340976Z Prepare workflow directory
+2026-12-05T22:24:32.2582306Z Prepare all required actions
+2026-12-05T22:24:32.2630040Z Getting action download info
+2026-12-05T22:24:32.4107847Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T22:24:32.4732875Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T22:24:32.6781124Z Complete job name: check
+2026-12-05T22:24:32.7375369Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:24:32.7375924Z with:
+2026-12-05T22:24:32.7376219Z   ref: 6fc6a2c17026dbce7144d765a60d3b10d5becef2
+2026-12-05T22:24:32.7377207Z   sparse-checkout: research/math-fleet/workers/w406/zero
+research/math-fleet/workers/w406/positive
+research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T22:24:32.7378325Z   persist-credentials: false
+2026-12-05T22:24:32.7378623Z   repository: tharunekam/math-work
+2026-12-05T22:24:32.7380909Z   token: ***
+2026-12-05T22:24:32.7381155Z   ssh-strict: true
+2026-12-05T22:24:32.7381399Z   ssh-user: git
+2026-12-05T22:24:32.7381637Z   clean: true
+2026-12-05T22:24:32.7381899Z   sparse-checkout-cone-mode: true
+2026-12-05T22:24:32.7382202Z   fetch-depth: 1
+2026-12-05T22:24:32.7382458Z   fetch-tags: false
+2026-12-05T22:24:32.7382707Z   show-progress: true
+2026-12-05T22:24:32.7382968Z   lfs: false
+2026-12-05T22:24:32.7383258Z   submodules: false
+2026-12-05T22:24:32.7383556Z   set-safe-directory: true
+2026-12-05T22:24:32.7383861Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:24:32.7384279Z ##[endgroup]
+2026-12-05T22:24:32.9256822Z Syncing repository: tharunekam/math-work
+2026-12-05T22:24:32.9258182Z ##[group]Getting Git version info
+2026-12-05T22:24:32.9258594Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T22:24:32.9259179Z [command]/usr/bin/git version
+2026-12-05T22:24:32.9260457Z git version 2.56.1
+2026-12-05T22:24:32.9272618Z ##[endgroup]
+2026-12-05T22:24:32.9282465Z Temporarily overriding HOME='/home/runner/work/_temp/ce646b7f-b61f-4dad-b241-7225a7e95404' before making global git config changes
+2026-12-05T22:24:32.9283732Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:24:32.9286175Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T22:24:32.9340183Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T22:24:32.9342717Z ##[group]Initializing the repository
+2026-12-05T22:24:32.9346034Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T22:24:32.9427175Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:24:32.9428205Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:24:32.9429559Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:24:32.9430464Z hint: call:
+2026-12-05T22:24:32.9430916Z hint:
+2026-12-05T22:24:32.9431378Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:24:32.9431899Z hint:
+2026-12-05T22:24:32.9432230Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:24:32.9432756Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:24:32.9433295Z hint:
+2026-12-05T22:24:32.9433668Z hint: 	git branch -m <name>
+2026-12-05T22:24:32.9434144Z hint:
+2026-12-05T22:24:32.9434504Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:24:32.9435105Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T22:24:32.9443486Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:24:32.9490610Z ##[endgroup]
+2026-12-05T22:24:32.9491130Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:24:32.9493724Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T22:24:32.9524526Z ##[endgroup]
+2026-12-05T22:24:32.9524995Z ##[group]Setting up auth
+2026-12-05T22:24:32.9529282Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:24:32.9558338Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:24:32.9903668Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:24:32.9931812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:24:33.0153885Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:24:33.0183187Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:24:33.0407929Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:24:33.0443715Z ##[endgroup]
+2026-12-05T22:24:33.0444237Z ##[group]Fetching the repository
+2026-12-05T22:24:33.0451749Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 6fc6a2c17026dbce7144d765a60d3b10d5becef2
+2026-12-05T22:24:33.2579557Z From https://github.com/tharunekam/math-work
+2026-12-05T22:24:33.2581390Z  * branch            6fc6a2c17026dbce7144d765a60d3b10d5becef2 -> FETCH_HEAD
+2026-12-05T22:24:33.2583665Z ##[endgroup]
+2026-12-05T22:24:33.2584383Z ##[group]Determining the checkout info
+2026-12-05T22:24:33.2585767Z ##[endgroup]
+2026-12-05T22:24:33.2586423Z ##[group]Setting up sparse checkout
+2026-12-05T22:24:33.2592174Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w406/zero research/math-fleet/workers/w406/positive research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T22:24:33.2641363Z ##[endgroup]
+2026-12-05T22:24:33.2641928Z ##[group]Checking out the ref
+2026-12-05T22:24:33.2642467Z [command]/usr/bin/git checkout --progress --force 6fc6a2c17026dbce7144d765a60d3b10d5becef2
+2026-12-05T22:24:34.3774203Z Updating files:   0% (1/570)
+2026-12-05T22:24:34.3776081Z Updating files:   1% (6/570)
+2026-12-05T22:24:34.3778236Z Updating files:   2% (12/570)
+2026-12-05T22:24:34.3784060Z Updating files:   3% (18/570)
+2026-12-05T22:24:34.3786910Z Updating files:   4% (23/570)
+2026-12-05T22:24:34.3812584Z Updating files:   5% (29/570)
+2026-12-05T22:24:34.3814089Z Updating files:   6% (35/570)
+2026-12-05T22:24:34.3816550Z Updating files:   7% (40/570)
+2026-12-05T22:24:34.3818816Z Updating files:   8% (46/570)
+2026-12-05T22:24:34.3823860Z Updating files:   9% (52/570)
+2026-12-05T22:24:34.3827767Z Updating files:  10% (57/570)
+2026-12-05T22:24:34.3829049Z Updating files:  11% (63/570)
+2026-12-05T22:24:34.3833065Z Updating files:  12% (69/570)
+2026-12-05T22:24:34.3835876Z Updating files:  13% (75/570)
+2026-12-05T22:24:34.3837406Z Updating files:  14% (80/570)
+2026-12-05T22:24:34.3840813Z Updating files:  15% (86/570)
+2026-12-05T22:24:34.3842609Z Updating files:  16% (92/570)
+2026-12-05T22:24:34.3847996Z Updating files:  17% (97/570)
+2026-12-05T22:24:34.3850685Z Updating files:  18% (103/570)
+2026-12-05T22:24:34.3852104Z Updating files:  19% (109/570)
+2026-12-05T22:24:34.3855717Z Updating files:  20% (114/570)
+2026-12-05T22:24:34.3857212Z Updating files:  21% (120/570)
+2026-12-05T22:24:34.3859605Z Updating files:  22% (126/570)
+2026-12-05T22:24:34.3860831Z Updating files:  23% (132/570)
+2026-12-05T22:24:34.3867740Z Updating files:  24% (137/570)
+2026-12-05T22:24:34.3870358Z Updating files:  25% (143/570)
+2026-12-05T22:24:34.3878361Z Updating files:  26% (149/570)
+2026-12-05T22:24:34.3879936Z Updating files:  27% (154/570)
+2026-12-05T22:24:34.3880836Z Updating files:  28% (160/570)
+2026-12-05T22:24:34.3885415Z Updating files:  29% (166/570)
+2026-12-05T22:24:34.3887323Z Updating files:  30% (171/570)
+2026-12-05T22:24:34.3888732Z Updating files:  31% (177/570)
+2026-12-05T22:24:34.3891329Z Updating files:  32% (183/570)
+2026-12-05T22:24:34.3895148Z Updating files:  33% (189/570)
+2026-12-05T22:24:34.3896651Z Updating files:  34% (194/570)
+2026-12-05T22:24:34.3898161Z Updating files:  35% (200/570)
+2026-12-05T22:24:34.3900594Z Updating files:  36% (206/570)
+2026-12-05T22:24:34.3903977Z Updating files:  37% (211/570)
+2026-12-05T22:24:34.3905479Z Updating files:  38% (217/570)
+2026-12-05T22:24:34.3911290Z Updating files:  39% (223/570)
+2026-12-05T22:24:34.3912542Z Updating files:  40% (228/570)
+2026-12-05T22:24:34.3920524Z Updating files:  41% (234/570)
+2026-12-05T22:24:34.3927641Z Updating files:  42% (240/570)
+2026-12-05T22:24:34.3929429Z Updating files:  43% (246/570)
+2026-12-05T22:24:34.3935211Z Updating files:  44% (251/570)
+2026-12-05T22:24:34.3937189Z Updating files:  45% (257/570)
+2026-12-05T22:24:34.3938626Z Updating files:  46% (263/570)
+2026-12-05T22:24:34.3941160Z Updating files:  47% (268/570)
+2026-12-05T22:24:34.3943341Z Updating files:  48% (274/570)
+2026-12-05T22:24:34.3945451Z Updating files:  49% (280/570)
+2026-12-05T22:24:34.3947496Z Updating files:  50% (285/570)
+2026-12-05T22:24:34.3949712Z Updating files:  51% (291/570)
+2026-12-05T22:24:34.3958130Z Updating files:  52% (297/570)
+2026-12-05T22:24:34.3964233Z Updating files:  53% (303/570)
+2026-12-05T22:24:34.3977219Z Updating files:  54% (308/570)
+2026-12-05T22:24:34.3979729Z Updating files:  55% (314/570)
+2026-12-05T22:24:34.3988703Z Updating files:  56% (320/570)
+2026-12-05T22:24:34.3991638Z Updating files:  57% (325/570)
+2026-12-05T22:24:34.3999528Z Updating files:  58% (331/570)
+2026-12-05T22:24:34.4406853Z Updating files:  59% (337/570)
+2026-12-05T22:24:34.4678620Z Updating files:  60% (342/570)
+2026-12-05T22:24:34.4680076Z Updating files:  61% (348/570)
+2026-12-05T22:24:34.4686977Z Updating files:  62% (354/570)
+2026-12-05T22:24:34.4688180Z Updating files:  63% (360/570)
+2026-12-05T22:24:34.4690136Z Updating files:  64% (365/570)
+2026-12-05T22:24:34.4703301Z Updating files:  65% (371/570)
+2026-12-05T22:24:34.4705703Z Updating files:  66% (377/570)
+2026-12-05T22:24:34.4708002Z Updating files:  67% (382/570)
+2026-12-05T22:24:34.4712006Z Updating files:  68% (388/570)
+2026-12-05T22:24:34.4713653Z Updating files:  69% (394/570)
+2026-12-05T22:24:34.4719217Z Updating files:  70% (399/570)
+2026-12-05T22:24:34.4724803Z Updating files:  71% (405/570)
+2026-12-05T22:24:34.4727482Z Updating files:  72% (411/570)
+2026-12-05T22:24:34.4729978Z Updating files:  73% (417/570)
+2026-12-05T22:24:34.4733365Z Updating files:  74% (422/570)
+2026-12-05T22:24:34.4734765Z Updating files:  75% (428/570)
+2026-12-05T22:24:34.4737364Z Updating files:  76% (434/570)
+2026-12-05T22:24:34.4739167Z Updating files:  77% (439/570)
+2026-12-05T22:24:34.4741860Z Updating files:  78% (445/570)
+2026-12-05T22:24:34.4743030Z Updating files:  79% (451/570)
+2026-12-05T22:24:34.4749447Z Updating files:  80% (456/570)
+2026-12-05T22:24:34.4757220Z Updating files:  81% (462/570)
+2026-12-05T22:24:34.4763004Z Updating files:  82% (468/570)
+2026-12-05T22:24:34.4766205Z Updating files:  83% (474/570)
+2026-12-05T22:24:34.4769338Z Updating files:  84% (479/570)
+2026-12-05T22:24:34.4771582Z Updating files:  85% (485/570)
+2026-12-05T22:24:34.4774479Z Updating files:  86% (491/570)
+2026-12-05T22:24:34.4790423Z Updating files:  87% (496/570)
+2026-12-05T22:24:34.4792012Z Updating files:  88% (502/570)
+2026-12-05T22:24:34.4794516Z Updating files:  89% (508/570)
+2026-12-05T22:24:34.4802254Z Updating files:  90% (513/570)
+2026-12-05T22:24:34.4807058Z Updating files:  91% (519/570)
+2026-12-05T22:24:34.4809370Z Updating files:  92% (525/570)
+2026-12-05T22:24:34.4812434Z Updating files:  93% (531/570)
+2026-12-05T22:24:34.4815315Z Updating files:  94% (536/570)
+2026-12-05T22:24:34.4818066Z Updating files:  95% (542/570)
+2026-12-05T22:24:34.4819412Z Updating files:  96% (548/570)
+2026-12-05T22:24:34.4822203Z Updating files:  97% (553/570)
+2026-12-05T22:24:34.4824619Z Updating files:  98% (559/570)
+2026-12-05T22:24:34.4827425Z Updating files:  99% (565/570)
+2026-12-05T22:24:34.4828182Z Updating files: 100% (570/570)
+2026-12-05T22:24:34.4828927Z Updating files: 100% (570/570), done.
+2026-12-05T22:24:34.4863962Z Note: switching to '6fc6a2c17026dbce7144d765a60d3b10d5becef2'.
+2026-12-05T22:24:34.4864816Z 
+2026-12-05T22:24:34.4865780Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T22:24:34.4867224Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T22:24:34.4868603Z state without impacting any branches by switching back to a branch.
+2026-12-05T22:24:34.4869427Z 
+2026-12-05T22:24:34.4870188Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T22:24:34.4871584Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T22:24:34.4872369Z 
+2026-12-05T22:24:34.4872693Z   git switch -c <new-branch-name>
+2026-12-05T22:24:34.4873214Z 
+2026-12-05T22:24:34.4873514Z Or undo this operation with:
+2026-12-05T22:24:34.4873990Z 
+2026-12-05T22:24:34.4874240Z   git switch -
+2026-12-05T22:24:34.4874599Z 
+2026-12-05T22:24:34.4875235Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T22:24:34.4876104Z 
+2026-12-05T22:24:34.4877139Z HEAD is now at 6fc6a2c Erdos1052: independently rebuild all 4958 zero trees, eliminating 16860 priced nodes (0 sorry)
+2026-12-05T22:24:34.4911905Z ##[endgroup]
+2026-12-05T22:24:34.4954803Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T22:24:34.4979099Z 6fc6a2c17026dbce7144d765a60d3b10d5becef2
+2026-12-05T22:24:34.4988109Z ##[group]Removing auth
+2026-12-05T22:24:34.4991695Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:24:34.5021061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:24:34.5261084Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:24:34.5285454Z http.https://github.com/.extraheader
+2026-12-05T22:24:34.5293253Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:24:34.5323945Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:24:34.5554343Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:24:34.5582385Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:24:34.5810876Z ##[endgroup]
+2026-12-05T22:24:34.6021761Z ##[group]Run set -euo pipefail
+2026-12-05T22:24:34.6022634Z [36;1mset -euo pipefail[0m
+2026-12-05T22:24:34.6023379Z [36;1mmkdir -p native/MathFleet/W114 results[0m
+2026-12-05T22:24:34.6024894Z [36;1moriginal=research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/ZeroThree.lean[0m
+2026-12-05T22:24:34.6026458Z [36;1mdirectory=research/math-fleet/workers/w406/zero[0m
+2026-12-05T22:24:34.6027805Z [36;1mpython3 "$directory/retuned/make_shared.py" "$original" native/MathFleet/W114/ZeroThree.lean[0m
+2026-12-05T22:24:34.6096118Z [36;1mpython3 "$directory/frontier/render_terminals.py" . native > results/base-inventory.json[0m
+2026-12-05T22:24:34.6098737Z [36;1mnode "$directory/frontier/render_adaptive.cjs" . native "$directory/frontier/adaptive-profile.json" > results/complete-inventory.json[0m
+2026-12-05T22:24:34.6101481Z [36;1mjq -e 'length == 203 and (map(.checked_states)|add) == 13890 and (map(.original_rows)|add) == 14548' results/complete-inventory.json[0m
+2026-12-05T22:24:34.6103131Z [36;1mgit rev-parse HEAD > results/source-commit[0m
+2026-12-05T22:24:34.6104470Z [36;1mfind native -name '*.lean' -print0 | sort -z | xargs -0 sha256sum > results/source.sha256[0m
+2026-12-05T22:24:34.6106240Z [36;1minstaller=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T22:24:34.6108098Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T22:24:34.6109745Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-05T22:24:34.6143047Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:24:34.6143759Z ##[endgroup]
+2026-12-05T22:24:37.1471589Z true
+2026-12-05T22:24:37.1774937Z cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T22:24:37.1952252Z info: downloading installer
+2026-12-05T22:24:37.4244373Z ##[group]Run set -euo pipefail
+2026-12-05T22:24:37.4244623Z [36;1mset -euo pipefail[0m
+2026-12-05T22:24:37.4244818Z [36;1mdirectory=research/math-fleet/workers/w406/zero/frontier[0m
+2026-12-05T22:24:37.4245166Z [36;1mnode "$directory/rebuild_adaptive.cjs" . > results/complete-adaptive.tsv 2> results/complete-adaptive.json[0m
+2026-12-05T22:24:37.4245553Z [36;1mcmp "$directory/complete-adaptive-profile.tsv" results/complete-adaptive.tsv[0m
+2026-12-05T22:24:37.4245830Z [36;1mcat results/complete-adaptive.json[0m
+2026-12-05T22:24:37.4274938Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:24:37.4275117Z ##[endgroup]
+2026-12-05T22:25:40.4817521Z {"counts":{"roots":4958,"original_rows":365544,"new_rows":348684,"terminal":90443,"priced":258241},"arithmetic":{"states":0,"priced":0,"terminal":0,"successor_edges":0,"unique_composite_queries":1024220,"congruences":4239389,"price_inequalities":13521632,"subsets_visited":12928619,"excluded_factors":0,"slow_tests":41423}}
+2026-12-05T22:25:40.4853358Z ##[group]Run set -euo pipefail
+2026-12-05T22:25:40.4853591Z [36;1mset -euo pipefail[0m
+2026-12-05T22:25:40.4853765Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T22:25:40.4853983Z [36;1mexport ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1[0m
+2026-12-05T22:25:40.4854201Z [36;1mlean --version | tee results/lean-version.txt[0m
+2026-12-05T22:25:40.4854630Z [36;1mpython3 research/math-fleet/workers/w406/zero/frontier/check_small.py native results "$(elan which lean)" adaptive[0m
+2026-12-05T22:25:40.4854970Z [36;1mcat results/AdaptiveFrontier.json[0m
+2026-12-05T22:25:40.4855194Z [36;1mtar -C native -czf results/verified-modules.tar.gz MathFleet[0m
+2026-12-05T22:25:40.4882683Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:25:40.4882847Z ##[endgroup]
+2026-12-05T22:25:40.8741629Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T22:25:46.6910101Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T22:25:52.7092994Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T22:26:07.7650768Z Completed adaptive root Adaptive0050 (3 proof modules)
+2026-12-05T22:26:13.1437077Z Completed adaptive root Adaptive0009 (7 proof modules)
+2026-12-05T22:26:13.9387177Z Completed adaptive root Adaptive0054 (3 proof modules)
+2026-12-05T22:26:19.0019612Z Completed adaptive root Adaptive0063 (4 proof modules)
+2026-12-05T22:26:23.3180820Z Completed adaptive root Adaptive0080 (5 proof modules)
+2026-12-05T22:26:25.6511660Z Completed adaptive root Adaptive0115 (4 proof modules)
+2026-12-05T22:26:28.5693441Z Completed adaptive root Adaptive0117 (3 proof modules)
+2026-12-05T22:26:30.7626583Z Completed adaptive root Adaptive0118 (3 proof modules)
+2026-12-05T22:26:35.0952248Z Completed adaptive root Adaptive0126 (4 proof modules)
+2026-12-05T22:26:35.8396821Z Completed adaptive root Adaptive0197 (4 proof modules)
+2026-12-05T22:26:43.6534164Z Completed adaptive root Adaptive0205 (5 proof modules)
+2026-12-05T22:26:55.4910729Z Completed adaptive root Adaptive0208 (6 proof modules)
+2026-12-05T22:26:56.2086404Z Completed adaptive root Adaptive0204 (9 proof modules)
+2026-12-05T22:27:00.8547746Z Completed adaptive root Adaptive0215 (3 proof modules)
+2026-12-05T22:27:01.0768433Z Completed adaptive root Adaptive0220 (3 proof modules)
+2026-12-05T22:27:09.7177861Z Completed adaptive root Adaptive0237 (4 proof modules)
+2026-12-05T22:27:18.5414447Z Completed adaptive root Adaptive0243 (8 proof modules)
+2026-12-05T22:27:20.3272615Z Completed adaptive root Adaptive0244 (5 proof modules)
+2026-12-05T22:27:24.7141630Z Completed adaptive root Adaptive0332 (3 proof modules)
+2026-12-05T22:27:30.4395647Z Completed adaptive root Adaptive0333 (3 proof modules)
+2026-12-05T22:27:31.4097508Z Completed adaptive root Adaptive0329 (7 proof modules)
+2026-12-05T22:27:34.9583235Z Completed adaptive root Adaptive0363 (2 proof modules)
+2026-12-05T22:27:46.7295691Z Completed adaptive root Adaptive0334 (7 proof modules)
+2026-12-05T22:27:46.7547727Z Completed adaptive root Adaptive0386 (7 proof modules)
+2026-12-05T22:27:51.1876887Z Completed adaptive root Adaptive0412 (3 proof modules)
+2026-12-05T22:27:54.6506435Z Completed adaptive root Adaptive0417 (2 proof modules)
+2026-12-05T22:28:04.2665144Z Completed adaptive root Adaptive0407 (9 proof modules)
+2026-12-05T22:28:11.2930838Z Completed adaptive root Adaptive0442 (10 proof modules)
+2026-12-05T22:28:15.2793611Z Completed adaptive root Adaptive0467 (3 proof modules)
+2026-12-05T22:28:19.1019052Z Completed adaptive root Adaptive0445 (9 proof modules)
+2026-12-05T22:28:20.1354064Z Completed adaptive root Adaptive0468 (3 proof modules)
+2026-12-05T22:28:22.5312739Z Completed adaptive root Adaptive0482 (3 proof modules)
+2026-12-05T22:28:26.8070937Z Completed adaptive root Adaptive0700 (2 proof modules)
+2026-12-05T22:28:28.6770534Z Completed adaptive root Adaptive0560 (5 proof modules)
+2026-12-05T22:28:31.7975716Z Completed adaptive root Adaptive0775 (3 proof modules)
+2026-12-05T22:28:32.7062956Z Completed adaptive root Adaptive0765 (4 proof modules)
+2026-12-05T22:28:34.9554802Z Completed adaptive root Adaptive0792 (3 proof modules)
+2026-12-05T22:28:39.5966348Z Completed adaptive root Adaptive0827 (5 proof modules)
+2026-12-05T22:28:39.8002776Z Completed adaptive root Adaptive0848 (3 proof modules)
+2026-12-05T22:28:46.1245400Z Completed adaptive root Adaptive0849 (4 proof modules)
+2026-12-05T22:28:52.5009694Z Completed adaptive root Adaptive0869 (8 proof modules)
+2026-12-05T22:28:58.9062011Z Completed adaptive root Adaptive0912 (7 proof modules)
+2026-12-05T22:29:08.6473487Z Completed adaptive root Adaptive1022 (9 proof modules)
+2026-12-05T22:29:14.8976766Z Completed adaptive root Adaptive1026 (8 proof modules)
+2026-12-05T22:29:15.3184910Z Completed adaptive root Adaptive1048 (3 proof modules)
+2026-12-05T22:29:20.9832065Z Completed adaptive root Adaptive1109 (3 proof modules)
+2026-12-05T22:29:22.7512126Z Completed adaptive root Adaptive1104 (3 proof modules)
+2026-12-05T22:29:24.8185761Z Completed adaptive root Adaptive1121 (3 proof modules)
+2026-12-05T22:29:28.4971763Z Completed adaptive root Adaptive1123 (3 proof modules)
+2026-12-05T22:29:29.8208998Z Completed adaptive root Adaptive1157 (3 proof modules)
+2026-12-05T22:29:38.6678531Z Completed adaptive root Adaptive1158 (5 proof modules)
+2026-12-05T22:29:43.1460286Z Completed adaptive root Adaptive1169 (6 proof modules)
+2026-12-05T22:29:47.8665909Z Completed adaptive root Adaptive1181 (5 proof modules)
+2026-12-05T22:29:53.8735030Z Completed adaptive root Adaptive1267 (3 proof modules)
+2026-12-05T22:29:56.4328298Z Completed adaptive root Adaptive1186 (6 proof modules)
+2026-12-05T22:29:57.3908348Z Completed adaptive root Adaptive1336 (2 proof modules)
+2026-12-05T22:30:02.7048475Z Completed adaptive root Adaptive1338 (4 proof modules)
+2026-12-05T22:30:02.8761742Z Completed adaptive root Adaptive1356 (3 proof modules)
+2026-12-05T22:30:09.5991591Z Completed adaptive root Adaptive1392 (3 proof modules)
+2026-12-05T22:30:10.5938719Z Completed adaptive root Adaptive1393 (4 proof modules)
+2026-12-05T22:30:24.9020414Z Completed adaptive root Adaptive1426 (7 proof modules)
+2026-12-05T22:30:27.5201830Z Completed adaptive root Adaptive1538 (9 proof modules)
+2026-12-05T22:30:30.2741585Z Completed adaptive root Adaptive1751 (3 proof modules)
+2026-12-05T22:30:41.3798383Z Completed adaptive root Adaptive1760 (6 proof modules)
+2026-12-05T22:30:44.4722912Z Completed adaptive root Adaptive2065 (6 proof modules)
+2026-12-05T22:30:50.1697216Z Completed adaptive root Adaptive2072 (3 proof modules)
+2026-12-05T22:30:53.0301403Z Completed adaptive root Adaptive2071 (5 proof modules)
+2026-12-05T22:30:54.2155679Z Completed adaptive root Adaptive2102 (3 proof modules)
+2026-12-05T22:30:58.3274932Z Completed adaptive root Adaptive2287 (3 proof modules)
+2026-12-05T22:31:06.3437472Z Completed adaptive root Adaptive2289 (3 proof modules)
+2026-12-05T22:31:07.3447169Z Completed adaptive root Adaptive2286 (6 proof modules)
+2026-12-05T22:31:14.7838378Z Completed adaptive root Adaptive2304 (3 proof modules)
+2026-12-05T22:31:17.8660880Z Completed adaptive root Adaptive2301 (6 proof modules)
+2026-12-05T22:31:19.0326163Z Completed adaptive root Adaptive2320 (3 proof modules)
+2026-12-05T22:31:23.4841012Z Completed adaptive root Adaptive2323 (3 proof modules)
+2026-12-05T22:31:25.8948157Z Completed adaptive root Adaptive2344 (4 proof modules)
+2026-12-05T22:31:40.5351080Z Completed adaptive root Adaptive2346 (7 proof modules)
+2026-12-05T22:31:46.2216968Z Completed adaptive root Adaptive2366 (9 proof modules)
+2026-12-05T22:31:50.6888909Z Completed adaptive root Adaptive2400 (3 proof modules)
+2026-12-05T22:31:52.8107080Z Completed adaptive root Adaptive2367 (5 proof modules)
+2026-12-05T22:31:57.8018164Z Completed adaptive root Adaptive2438 (3 proof modules)
+2026-12-05T22:32:08.1301048Z Completed adaptive root Adaptive2459 (6 proof modules)
+2026-12-05T22:32:08.9456101Z Completed adaptive root Adaptive2442 (8 proof modules)
+2026-12-05T22:32:21.0899907Z Completed adaptive root Adaptive2460 (6 proof modules)
+2026-12-05T22:32:28.0814579Z Completed adaptive root Adaptive2462 (9 proof modules)
+2026-12-05T22:32:29.2515509Z Completed adaptive root Adaptive2463 (4 proof modules)
+2026-12-05T22:32:34.5733835Z Completed adaptive root Adaptive2466 (3 proof modules)
+2026-12-05T22:32:36.5239696Z Completed adaptive root Adaptive2465 (5 proof modules)
+2026-12-05T22:32:41.0497337Z Completed adaptive root Adaptive2533 (3 proof modules)
+2026-12-05T22:32:49.4557697Z Completed adaptive root Adaptive2527 (7 proof modules)
+2026-12-05T22:32:50.0556694Z Completed adaptive root Adaptive2534 (5 proof modules)
+2026-12-05T22:32:54.2037753Z Completed adaptive root Adaptive2543 (3 proof modules)
+2026-12-05T22:32:58.3093296Z Completed adaptive root Adaptive2586 (3 proof modules)
+2026-12-05T22:32:59.0682419Z Completed adaptive root Adaptive2572 (4 proof modules)
+2026-12-05T22:33:06.4363319Z Completed adaptive root Adaptive2587 (4 proof modules)
+2026-12-05T22:33:10.4296825Z Completed adaptive root Adaptive2596 (5 proof modules)
+2026-12-05T22:33:13.3785858Z Completed adaptive root Adaptive2611 (4 proof modules)
+2026-12-05T22:33:18.5370806Z Completed adaptive root Adaptive2613 (3 proof modules)
+2026-12-05T22:33:23.3484967Z Completed adaptive root Adaptive2656 (3 proof modules)
+2026-12-05T22:33:29.1225372Z Completed adaptive root Adaptive2612 (8 proof modules)
+2026-12-05T22:33:33.2497657Z Completed adaptive root Adaptive2669 (5 proof modules)
+2026-12-05T22:33:40.2566185Z Completed adaptive root Adaptive2790 (4 proof modules)
+2026-12-05T22:33:42.2029251Z Completed adaptive root Adaptive2769 (7 proof modules)
+2026-12-05T22:33:46.5449609Z Completed adaptive root Adaptive2897 (3 proof modules)
+2026-12-05T22:33:48.5060877Z Completed adaptive root Adaptive2900 (3 proof modules)
+2026-12-05T22:33:52.2103075Z Completed adaptive root Adaptive2936 (3 proof modules)
+2026-12-05T22:34:01.0238381Z Completed adaptive root Adaptive2928 (6 proof modules)
+2026-12-05T22:34:07.6274063Z Completed adaptive root Adaptive2937 (7 proof modules)
+2026-12-05T22:34:16.4557047Z Completed adaptive root Adaptive2941 (7 proof modules)
+2026-12-05T22:34:22.1972027Z Completed adaptive root Adaptive2942 (6 proof modules)
+2026-12-05T22:34:24.8187478Z Completed adaptive root Adaptive2944 (4 proof modules)
+2026-12-05T22:34:42.9340966Z Completed adaptive root Adaptive2950 (9 proof modules)
+2026-12-05T22:34:43.4115942Z Completed adaptive root Adaptive2952 (7 proof modules)
+2026-12-05T22:34:47.8394333Z Completed adaptive root Adaptive2954 (3 proof modules)
+2026-12-05T22:34:50.7976372Z Completed adaptive root Adaptive2989 (4 proof modules)
+2026-12-05T22:34:57.0070181Z Completed adaptive root Adaptive3006 (4 proof modules)
+2026-12-05T22:35:02.9915678Z Completed adaptive root Adaptive3019 (6 proof modules)
+2026-12-05T22:35:04.1932311Z Completed adaptive root Adaptive3020 (3 proof modules)
+2026-12-05T22:35:08.4356124Z Completed adaptive root Adaptive3036 (3 proof modules)
+2026-12-05T22:35:18.4468770Z Completed adaptive root Adaptive3043 (5 proof modules)
+2026-12-05T22:35:23.5872905Z Completed adaptive root Adaptive3035 (9 proof modules)
+2026-12-05T22:35:27.8514770Z Completed adaptive root Adaptive3080 (2 proof modules)
+2026-12-05T22:35:33.7896164Z Completed adaptive root Adaptive3102 (4 proof modules)
+2026-12-05T22:35:38.3858578Z Completed adaptive root Adaptive3103 (3 proof modules)
+2026-12-05T22:35:38.7452418Z Completed adaptive root Adaptive3061 (8 proof modules)
+2026-12-05T22:35:54.2910059Z Completed adaptive root Adaptive3216 (7 proof modules)
+2026-12-05T22:35:57.2213293Z Completed adaptive root Adaptive3104 (9 proof modules)
+2026-12-05T22:36:04.5477020Z Completed adaptive root Adaptive3235 (4 proof modules)
+2026-12-05T22:36:10.2276168Z Completed adaptive root Adaptive3217 (6 proof modules)
+2026-12-05T22:36:15.5547051Z Completed adaptive root Adaptive3236 (5 proof modules)
+2026-12-05T22:36:24.7828377Z Completed adaptive root Adaptive3259 (6 proof modules)
+2026-12-05T22:36:29.3955714Z Completed adaptive root Adaptive3260 (5 proof modules)
+2026-12-05T22:36:32.1501204Z Completed adaptive root Adaptive3267 (2 proof modules)
+2026-12-05T22:36:36.1861567Z Completed adaptive root Adaptive3268 (3 proof modules)
+2026-12-05T22:36:42.7977109Z Completed adaptive root Adaptive3340 (3 proof modules)
+2026-12-05T22:36:51.0600664Z Completed adaptive root Adaptive3312 (8 proof modules)
+2026-12-05T22:36:56.0039720Z Completed adaptive root Adaptive3341 (6 proof modules)
+2026-12-05T22:37:01.6326043Z Completed adaptive root Adaptive3345 (3 proof modules)
+2026-12-05T22:37:13.1263989Z Completed adaptive root Adaptive3342 (9 proof modules)
+2026-12-05T22:37:14.4601260Z Completed adaptive root Adaptive3355 (5 proof modules)
+2026-12-05T22:37:21.8861100Z Completed adaptive root Adaptive3356 (4 proof modules)
+2026-12-05T22:37:29.3194479Z Completed adaptive root Adaptive3357 (7 proof modules)
+2026-12-05T22:37:35.5826797Z Completed adaptive root Adaptive3359 (5 proof modules)
+2026-12-05T22:37:38.5033326Z Completed adaptive root Adaptive3502 (5 proof modules)
+2026-12-05T22:37:43.3920765Z Completed adaptive root Adaptive3504 (3 proof modules)
+2026-12-05T22:37:47.7963159Z Completed adaptive root Adaptive3511 (3 proof modules)
+2026-12-05T22:37:52.4720270Z Completed adaptive root Adaptive3590 (3 proof modules)
+2026-12-05T22:37:54.0901787Z Completed adaptive root Adaptive3503 (9 proof modules)
+2026-12-05T22:37:59.8636757Z Completed adaptive root Adaptive3640 (3 proof modules)
+2026-12-05T22:38:01.6243787Z Completed adaptive root Adaptive3620 (5 proof modules)
+2026-12-05T22:38:05.0350070Z Completed adaptive root Adaptive3675 (3 proof modules)
+2026-12-05T22:38:09.3406612Z Completed adaptive root Adaptive3743 (3 proof modules)
+2026-12-05T22:38:10.4849571Z Completed adaptive root Adaptive3679 (4 proof modules)
+2026-12-05T22:38:15.7229172Z Completed adaptive root Adaptive3744 (3 proof modules)
+2026-12-05T22:38:15.7387895Z Completed adaptive root Adaptive3773 (3 proof modules)
+2026-12-05T22:38:20.0380051Z Completed adaptive root Adaptive3782 (2 proof modules)
+2026-12-05T22:38:20.9386415Z Completed adaptive root Adaptive3781 (3 proof modules)
+2026-12-05T22:38:27.6294397Z Completed adaptive root Adaptive3783 (3 proof modules)
+2026-12-05T22:38:33.0830442Z Completed adaptive root Adaptive3786 (5 proof modules)
+2026-12-05T22:38:45.2588578Z Completed adaptive root Adaptive3787 (7 proof modules)
+2026-12-05T22:38:50.5049266Z Completed adaptive root Adaptive3790 (9 proof modules)
+2026-12-05T22:38:52.5564220Z Completed adaptive root Adaptive3794 (4 proof modules)
+2026-12-05T22:38:59.4813035Z Completed adaptive root Adaptive3839 (3 proof modules)
+2026-12-05T22:39:04.4732694Z Completed adaptive root Adaptive3801 (6 proof modules)
+2026-12-05T22:39:07.9240912Z Completed adaptive root Adaptive3855 (3 proof modules)
+2026-12-05T22:39:15.1334286Z Completed adaptive root Adaptive3908 (5 proof modules)
+2026-12-05T22:39:17.3984974Z Completed adaptive root Adaptive4051 (3 proof modules)
+2026-12-05T22:39:23.9763074Z Completed adaptive root Adaptive4105 (3 proof modules)
+2026-12-05T22:39:24.7067289Z Completed adaptive root Adaptive4097 (5 proof modules)
+2026-12-05T22:39:34.6950958Z Completed adaptive root Adaptive4132 (5 proof modules)
+2026-12-05T22:39:35.5483169Z Completed adaptive root Adaptive4143 (5 proof modules)
+2026-12-05T22:39:39.8708689Z Completed adaptive root Adaptive4194 (3 proof modules)
+2026-12-05T22:39:46.7070323Z Completed adaptive root Adaptive4227 (3 proof modules)
+2026-12-05T22:39:52.5927552Z Completed adaptive root Adaptive4183 (8 proof modules)
+2026-12-05T22:40:01.5857889Z Completed adaptive root Adaptive4262 (6 proof modules)
+2026-12-05T22:40:12.2166098Z Completed adaptive root Adaptive4323 (10 proof modules)
+2026-12-05T22:40:15.2386326Z Completed adaptive root Adaptive4339 (6 proof modules)
+2026-12-05T22:40:19.0334629Z Completed adaptive root Adaptive4340 (3 proof modules)
+2026-12-05T22:40:22.7572365Z Completed adaptive root Adaptive4356 (4 proof modules)
+2026-12-05T22:40:28.3509227Z Completed adaptive root Adaptive4403 (5 proof modules)
+2026-12-05T22:40:31.8828253Z Completed adaptive root Adaptive4407 (4 proof modules)
+2026-12-05T22:40:39.5664217Z Completed adaptive root Adaptive4589 (4 proof modules)
+2026-12-05T22:40:46.1858306Z Completed adaptive root Adaptive4495 (6 proof modules)
+2026-12-05T22:40:54.2263546Z Completed adaptive root Adaptive4609 (4 proof modules)
+2026-12-05T22:40:55.1130915Z Completed adaptive root Adaptive4608 (6 proof modules)
+2026-12-05T22:41:00.5964610Z Completed adaptive root Adaptive4641 (2 proof modules)
+2026-12-05T22:41:07.5824408Z Completed adaptive root Adaptive4621 (6 proof modules)
+2026-12-05T22:41:14.5199143Z Completed adaptive root Adaptive4656 (8 proof modules)
+2026-12-05T22:41:16.0048053Z Completed adaptive root Adaptive4672 (5 proof modules)
+2026-12-05T22:41:19.3135080Z Completed adaptive root Adaptive4673 (2 proof modules)
+2026-12-05T22:41:22.5780894Z Completed adaptive root Adaptive4681 (3 proof modules)
+2026-12-05T22:41:24.8786966Z Completed adaptive root Adaptive4797 (3 proof modules)
+2026-12-05T22:41:33.0183028Z Completed adaptive root Adaptive4801 (6 proof modules)
+2026-12-05T22:41:33.7142513Z Completed adaptive root Adaptive4813 (4 proof modules)
+2026-12-05T22:41:45.1833285Z Completed adaptive root Adaptive4814 (5 proof modules)
+2026-12-05T22:41:49.1660726Z Completed adaptive root Adaptive4815 (7 proof modules)
+2026-12-05T22:41:56.7476244Z Completed adaptive root Adaptive4862 (4 proof modules)
+2026-12-05T22:42:02.0556662Z Completed adaptive root Adaptive4863 (3 proof modules)
+2026-12-05T22:42:02.2691291Z Completed adaptive root Adaptive4823 (7 proof modules)
+2026-12-05T22:42:05.8476296Z Completed adaptive root Adaptive4915 (3 proof modules)
+2026-12-05T22:42:20.8782427Z Completed adaptive root Adaptive4864 (8 proof modules)
+2026-12-05T22:42:24.7452500Z Completed adaptive root Adaptive4917 (10 proof modules)
+2026-12-05T22:42:30.9393811Z Completed adaptive root Adaptive4929 (5 proof modules)
+2026-12-05T22:42:38.6507927Z {"source": "MathFleet/W406/Forest47/AdaptiveFrontier.lean", "command": ["/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean", "-j1", "-M", "2400", "-DwarningAsError=true", "--root=/home/runner/work/math-work/math-work/native", "-o", "/home/runner/work/math-work/math-work/native/MathFleet/W406/Forest47/AdaptiveFrontier.olean", "/home/runner/work/math-work/math-work/native/MathFleet/W406/Forest47/AdaptiveFrontier.lean"], "exit": 0, "stdout": "'MathFleet.W406.Forest47.provedAdaptiveCuts' depends on axioms: [propext]\n", "stderr": ""}
+2026-12-05T22:42:38.6554280Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:42:38.6554517Z with:
+2026-12-05T22:42:38.6554652Z   name: zero-203-additional-adaptive-trees
+2026-12-05T22:42:38.6554819Z   path: results/
+2026-12-05T22:42:38.6554943Z   if-no-files-found: warn
+2026-12-05T22:42:38.6555079Z   compression-level: 6
+2026-12-05T22:42:38.6555217Z   overwrite: false
+2026-12-05T22:42:38.6555339Z   include-hidden-files: false
+2026-12-05T22:42:38.6555477Z ##[endgroup]
+2026-12-05T22:42:38.7797666Z (node:27392) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:42:38.7798087Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:42:38.8542041Z With the provided path, there will be 981 files uploaded
+2026-12-05T22:42:38.8542402Z Artifact name is valid!
+2026-12-05T22:42:38.8542562Z Root directory input is valid!
+2026-12-05T22:42:39.0687970Z Beginning upload of artifact content to blob storage
+2026-12-05T22:42:39.5682045Z (node:27392) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:42:39.8039543Z Uploaded bytes 8388608
+2026-12-05T22:42:39.9711945Z Uploaded bytes 16777216
+2026-12-05T22:42:40.2008982Z Uploaded bytes 25165824
+2026-12-05T22:42:40.2447452Z Uploaded bytes 33554432
+2026-12-05T22:42:40.4244471Z Uploaded bytes 41943040
+2026-12-05T22:42:40.6350682Z Uploaded bytes 50331648
+2026-12-05T22:42:40.8341707Z Uploaded bytes 58720256
+2026-12-05T22:42:41.0682843Z Uploaded bytes 67108864
+2026-12-05T22:42:41.2193082Z Uploaded bytes 75497472
+2026-12-05T22:42:41.4292542Z Uploaded bytes 83886080
+2026-12-05T22:42:41.4390521Z Uploaded bytes 83905399
+2026-12-05T22:42:41.4517168Z Finished uploading artifact content to blob storage!
+2026-12-05T22:42:41.4519124Z SHA256 digest of uploaded artifact zip is a672b8360c8296b669a276ffb04b9fd2e8ebcb4026176ebcecd2e1f03ee2c700
+2026-12-05T22:42:41.4521131Z Finalizing artifact upload
+2026-12-05T22:42:41.7763784Z Artifact zero-203-additional-adaptive-trees.zip successfully finalized. Artifact ID 15957407279
+2026-12-05T22:42:41.7764645Z Artifact zero-203-additional-adaptive-trees has been successfully uploaded! Final size is 83905399 bytes. Artifact ID is 15957407279
+2026-12-05T22:42:41.7770403Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47571562242/artifacts/15957407279
+2026-12-05T22:42:41.8047940Z Post job cleanup.
+2026-12-05T22:42:41.8635600Z [command]/usr/bin/git version
+2026-12-05T22:42:41.8668234Z git version 2.56.1
+2026-12-05T22:42:41.8693044Z Temporarily overriding HOME='/home/runner/work/_temp/05ff5707-0f16-4656-84c1-e19ae2517111' before making global git config changes
+2026-12-05T22:42:41.8693776Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:42:41.8696930Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T22:42:41.8733392Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:42:41.8789486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:42:41.9035907Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:42:41.9068598Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:42:41.9313906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:42:41.9344888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:42:41.9723015Z Cleaning up orphan processes
+2026-12-05T22:42:41.9992551Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

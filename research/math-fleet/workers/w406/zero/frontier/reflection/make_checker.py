@@ -11,4 +11,4 @@ text = data.decode()
 section = text[text.index("private def primList"):text.index("private lemma prim_eq")]
 bridge = Path(__file__).with_name("VerifiedCut.lean").read_text()
 output.parent.mkdir(parents=True, exist_ok=True)
-output.write_text("import Mathlib\n\nnamespace MathFleet.W114.ZeroThree\n\n" + section + "\n" + bridge)
+output.write_text('import Init\n\nlocal notation "ℕ" => Nat\n\nnamespace MathFleet.W114.ZeroThree\n\n' + section + "\n" + bridge)
