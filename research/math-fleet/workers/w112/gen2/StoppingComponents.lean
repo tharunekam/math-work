@@ -15,7 +15,7 @@ def SmallComponents {m : ℕ} (X : Family m) (p : ℕ) : Prop :=
 
 /-- The signed boundary of a physical face with a complete boundary in the
 complex cannot involve a ridge having no coface in the complex. -/
-private theorem local_filler {m d : ℕ} {Y : Family m} (pos : 1≤d)
+theorem local_filler {m d : ℕ} {Y : Family m} (pos : 1≤d)
     (ac : Acyclic Y) {r : Face m} (dr : r.card=d) {u : Fin m} (ur : u∉r)
     (facets : ∀ s : Face m, s ⊆ insert u r → s.card=d → s∈Y) :
     ∃ v : Fin m, v∉r ∧ insert v r∈Y := by
