@@ -8,4 +8,6 @@ For a supported Sun class, translate distinct primes by one fixed admissible Fib
 
 The original joint-four packet at f7a7867a597ea0d16ff89b7092d7eea402e143cb supplies the two concrete input residues and their common 307-digit modulus. The even class admits (s,t)=(6,8), shift 449. The odd class admits (7,10), shift 3038. The fixed offsets are checked directly against the declared residues and modulus by Nat.gcd. The two concrete width-1/1000 windows here are the original 94.4% and 96.5% cases; the generic theorem applies to any other class once its own reduced seed is provided.
 
-These exact-source modules are staged for full CI. The individual checker results determine the verified status.
+The same kernel construction verifies the 97% even, 99% odd and 99.9% odd families with their own reduced residues and shifts 1159, 446 and 462. Each of the five concrete conclusions gives a positive constant times x/log x represented inputs in its fixed proportional window for every sufficiently large x.
+
+The hosted verifier rebuilt the external arithmetic-progression PNT and checked all eight local modules at commit `1dc91659fbecab72cd23a9c8f97d0b4c390823b5`. All eight compiled with exit 0 and produced 18 axiom reports. The accepted reports use only the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`, or use none. [Exact source hashes and commands](hosted-47554538951-verified.json) · [Complete checker stdout](hosted-47554538951-checker.log) · [Hosted run](https://github.com/tharunekam/math-work/actions/runs/47554538951/job/145781642911)
