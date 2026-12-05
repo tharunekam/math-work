@@ -46,7 +46,7 @@ theorem scale (f : Nat → Nat) {d K X : Nat} (dp : 0<d) (w : Scale) (volume : w
   have sq : StretchCounting.squares lengths=Q := by
     dsimp [StretchCounting.squares,lengths,Q,WideDyadicHarmonic.measure]
     rw [List.map_map]; rfl
-  have count : lengths.length≤B+1 := by rw [List.length_map,acc.1]
+  have count : lengths.length≤B+1 := by rw [List.length_map,acc.1]; exact Nat.le_refl _
   have raw := ceil_inverse m B r X lengths acc.2 count volume
   rw [sq] at raw
   have all := StretchSums.mono rs (fun u => r*u.2^2)
