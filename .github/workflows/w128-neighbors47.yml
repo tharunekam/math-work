@@ -1,0 +1,117 @@
+name: W128 continue the verified 48 bound to 47
+on:
+  workflow_call:
+    inputs:
+      seed_run:
+        type: string
+        required: true
+      seed_attempt:
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      seed_run:
+        description: Successful width-48 verification run ID on the W128 research branch
+        type: string
+        required: true
+      seed_attempt:
+        description: Attempt that uploaded the width-48 kernel artifact
+        type: string
+        required: true
+        default: '1'
+permissions:
+  actions: read
+  contents: read
+env:
+  PROOF: research/math-fleet/workers/w128/verification/neighbors47
+jobs:
+  prepare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w128'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      stage_key: ${{ steps.mark.outputs.key }}
+    steps:
+      - id: mark
+        run: echo "key=$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128/verification/neighbors47
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w128-extremal-classification-${{ inputs.seed_run }}-${{ inputs.seed_attempt }}
+          path: ${{ runner.temp }}/verified48
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.seed_run }}
+      - run: bash "$PROOF/toolchain47.sh"
+      - name: Validate the exact successful 48 artifact and regenerate 560 sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEED_RUN: ${{ inputs.seed_run }}
+          SEED_ATTEMPT: ${{ inputs.seed_attempt }}
+        run: |
+          python3 "$PROOF/ci47.py" prepare --lean "$LEAN_BIN" --input "$RUNNER_TEMP/verified48" --output "$RUNNER_TEMP/prepared47" --run "$SEED_RUN" --attempt "$SEED_ATTEMPT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w128-47-base-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/prepared47
+          if-no-files-found: error
+  cases:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128/verification/neighbors47
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w128-47-base-${{ needs.prepare.outputs.stage_key }}
+          path: ${{ runner.temp }}/prepared47
+      - run: bash "$PROOF/toolchain47.sh"
+      - name: Check this lane's disjoint finite proofs
+        env:
+          LANE: ${{ matrix.lane }}
+        run: |
+          python3 "$PROOF/ci47.py" shard --lean "$LEAN_BIN" --input "$RUNNER_TEMP/prepared47" --output "$RUNNER_TEMP/checked47" --index "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w128-47-part-${{ needs.prepare.outputs.stage_key }}-${{ matrix.lane }}
+          path: ${{ runner.temp }}/checked47
+          if-no-files-found: warn
+          overwrite: true
+  join:
+    needs: [prepare, cases]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128/verification/neighbors47
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w128-47-base-${{ needs.prepare.outputs.stage_key }}
+          path: ${{ runner.temp }}/prepared47
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w128-47-part-${{ needs.prepare.outputs.stage_key }}-*
+          path: ${{ runner.temp }}/47-lanes
+      - run: bash "$PROOF/toolchain47.sh"
+      - name: Join all cases and audit the global 47 declaration
+        run: |
+          python3 "$PROOF/ci47.py" join --lean "$LEAN_BIN" --seed "$RUNNER_TEMP/prepared47" --input "$RUNNER_TEMP/47-lanes" --output "$RUNNER_TEMP/final47"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w128-47-final-${{ needs.prepare.outputs.stage_key }}
+          path: ${{ runner.temp }}/final47/joined
+          if-no-files-found: warn
