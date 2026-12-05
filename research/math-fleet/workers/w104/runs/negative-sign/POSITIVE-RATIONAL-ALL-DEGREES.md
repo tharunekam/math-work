@@ -1,0 +1,174 @@
+# Positive rational powers over every sufficiently large binary field
+
+Let $1<a<b$ be coprime odd integers and put $M=a(b-1)$. Over
+$\mathbf F_Q$ with $Q=2^m$ and $\gcd(b,Q-1)=1$, take the positive representative
+of $d=a/b\bmod Q-1$. If $Q\ge25M^6$, its derivative at increment one has at least
+six inputs with the same output. The numerator can be a nonunit. When it is a
+unit, the same conclusion holds for the reciprocal power and their Frobenius
+rotations. This proves the exclusion for every sufficiently large ambient degree,
+including odd degrees and denominators divisible by three where permitted.
+
+For $b=a+2$, put $K=M/2$, let $s_b$ be the sign of doubling on
+$(\mathbf Z/b\mathbf Z\setminus \{0\})/\{\pm1\}$, and let
+$\epsilon=s_b(2/a)^{(b-1)/2}$, using the Jacobi symbol. The **exact** eventual
+differential uniformity is $2K$ when $\epsilon^m=1$, and $2K-4$ when
+$\epsilon^m=-1$. The displayed polynomial bound above applies to the six-input
+conclusion. The exact maximum holds for $\sqrt Q\ge2^{K}K!+3$.
+
+## Realizing all lifts over the ground field
+
+Write $k=\overline{\mathbf F}_2$, $h=(b-a)/2$,
+$z=w/(1+w)^2$. The map
+$$
+ F(z)=\frac{(1+w^a)^b}{(1+w^b)^a}.
+$$
+has degree $K$ on the folded $z$-line and degree $M$ on the physical
+$w$-line. Its folded fibre above zero has one distinguished cluster of
+size $h$ at infinity. The other geometric points above zero have index $b$.
+The reciprocal quotient $w\mapsto z$ is separable quadratic. It is ramified
+only at $w=1$ above $z=\infty$. The distinguished physical cluster at zero
+therefore has size $2h$. Every other physical cluster there has odd index $b$.
+
+Suppose $h\ge2$. Apply the common polynomial right factor construction and
+the [supported-group proof for positive proper odd rational exponents](../negative-powers/ALL-POSITIVE-PROPER-RATIONALS.md). Here are the precise conclusions
+needed from that argument. The folded map factors over $\mathbf F_2$ as
+$z\mapsto W\mapsto F$, with a polynomial first map of degree $f\mid h$.
+The zero cluster of $H=h/f\ge2$ outer tags is a subset $S$ of a block $B$
+of size greater than $2H$ and at least five on which the geometric group
+contains the supported $\mathrm {Alt}(B)$. Ordered triples of distinct tags
+in one connected component of the 3-cycle support hypergraph make up a
+geometric orbit defined over $\mathbf F_2$. Such components are conjugate,
+contain $B$ up to conjugacy, and each has its full supported alternating group.
+
+The local inertia kernel that fixes **all exterior physical sheets** has index
+dividing $b$, since over algebraically closed residue constants their tame
+local fields are the unique degree-$b$ tame field. The kernel's orbits on the $2h$
+central physical sheets have equal size. Their number divides its index and
+$2h=b-a$, which is coprime to $b$. Thus the kernel is transitive on all
+$2h$ sheets. They are precisely the complete physical fibres of the $H$
+outer tags in $S$. Over a specified such tag the tag stabilizer in the kernel
+is transitive on its $2f$ physical lifts.
+
+Place the first member of any chosen outer triple in $S$ and the two others
+outside $S$ using the alternating group of its 3-cycle component.
+Lift the outer permutation to the geometric group of the physical cover.
+The tag stabilizer just exhibited can then move the first physical sheet
+to any other above its tag while fixing the two other sheets pointwise.
+Conjugating back, and applying this operation separately in each coordinate,
+shows that *all* lifts of the chosen triple make up one orbit in the geometric
+group over the outer triple orbit. This orbit is stable under binary
+Frobenius. The associated curve of three physical coordinates is geometrically
+integral and defined over $\mathbf F_2$. Its rational points over
+$\mathbf F_Q$ give all three $w_i$ in the ground field.
+
+## The consecutive pair has alternating geometric monodromy
+
+Now $b=a+2$. A global block containing the unique simple zero tag has size
+$t=1+i b$: the inertia at zero fixes that tag, preserves its block, and every
+other orbit there has size $b$. If $i>0$, the number of blocks
+$r=K/t<a/2<b$. Since $K=(b-2)(b-1)/2\equiv 1\bmod b$ and $t\equiv 1\bmod b$,
+one has $r=1$. Thus the degree-$K$ geometric action is primitive.
+
+At the folded tag $z=0$ over one the local index is $a$, since at $w=0$
+the expansion is $1+w^a+\cdots$. On the complement of the zeros, poles and
+$w=0,1,\infty$ the logarithmic derivative has numerator
+$w^{a-1}(1+w^{b-a})=w^{a-1}(1+w)^2$. There are no further ramified points
+there. The folded cover is tame at every point: at zero its local indices
+are $1,b$, at poles they are $a$, and the single ramified point above one
+has index $a$. In particular the geometric group contains a pure $a$-cycle,
+whose support is a nonsingleton Jordan set. If $a\ge5$, then
+$a<K/2=a(a+1)/4$. The strict half-degree Jordan-set theorem forces the
+alternating or symmetric group. For $a=3$, the primitive group on six
+sheets has a pure 3-cycle; the subgroup generated by its conjugates is
+alternating on every component of the support hypergraph. Primitivity makes
+this the full set, giving $\mathrm {Alt}(6)$. In all cases every inertia
+element has odd order and hence even sign. Over algebraically closed
+constants the quotient by all inertia is an unramified cover of the projective
+line and is trivial. The geometric group is therefore exactly
+$\mathrm {Alt}(K)$. For the precise Jordan-set theorem see C. E. Praeger and
+A. Shalev, *Bounds on finite quasiprimitive permutation groups*, Section 3,
+Theorem 3.1, part ii, [DOI](https://doi.org/10.1017/S1446788700002895).
+
+The two physical sheets above the unique simple zero tag are ramified at
+their common centre. The kernel on all exterior physical sheets is transitive
+on that pair by the $2h$ argument with $h=1$. Thus it contains a single
+flip. Geometric tag transitivity gives independent flips over every tag.
+It follows that all lifted ordered triples with distinct folded tags form
+one binary-stable geometric orbit in this case as well.
+
+For the sign, take $u=y^{-1/a}$ at target infinity. The pole centres are
+labelled by the nontrivial $b$-th roots of unity modulo inversion; binary
+Frobenius doubles their exponents. The $a$ branches at each centre have
+distinct leading coefficients relative to $u$, differing by $a$-th
+roots of unity. A Frobenius lift fixing $u$ acts between successive blocks
+by an affine permutation $j\mapsto 2j+c$ of $\mathbf Z/a\mathbf Z$.
+Translations are even, and the sign of doubling is $(2/a)$ by Zolotarev's
+lemma. Permuting entire blocks raises their permutation sign to the odd power
+$a$. This gives the character $\epsilon$ in the statement.
+
+The degree-$m$ arithmetic group coset contains all permutations of the
+required tag sign, with arbitrary flips. If the sign is even, it contains
+the identity on all $2K$ physical sheets. If odd it can fix exactly
+$2K-4$, by fixing all lifts of every tag outside one transposition. These
+maxima occur over every sufficiently large permitted field of the indicated
+parity: choose the maximizing permutation and its ordered tuple of fixed
+physical sheets. Its geometric orbit is stable under the appropriate
+Frobenius. The normalization of the corresponding component supplies an
+unramified rational tuple by Hasse–Weil, uniformly for the finitely many
+orbits. In a ramified rational fibre, the number of rational physical points
+is the average number of fixed sheets over a local Frobenius coset of inertia,
+and consequently cannot exceed the generic coset bound. The two endpoints
+of the power map already appear as $w=0,\infty$ over $y=1$, each with index
+$a$; that fibre has at most $2K-2a+2$ geometric points even with those
+endpoints. Removing $w=1$, where the physical input is undefined, only
+decreases a fibre.
+
+
+For an explicit threshold put $D=2^K K!/2$, the order of the geometric
+physical monodromy group. At the simple folded zero the degree-two physical
+map is Artin–Schreier with a simple pole. Indeed $X=1/(1+w)$ satisfies
+$X^2+X=z$, and $z$ has a simple pole in the target uniformizer there.
+The other physical local fields at zero are tame of degree $b$. Their full
+normal compositum at this target point consequently has inertia
+$C_b\times C_2$, with lower groups of orders $2b,2,\ldots,2,1$, the order-two
+group repeated $b$ times. This follows also by the tame degree-$b$ pullback
+of the simple Artin–Schreier pole. Its different exponent is $3b-1$. At the
+other two branch values the inertia groups both have order $a$ and are tame.
+For the smooth geometric Galois closure of genus $g$ the Hurwitz formula gives
+
+$$
+2g-2=D\left(\frac32-\frac1{2b}-\frac2a\right).
+$$
+
+The curve for a maximal fixed tuple is geometrically a subcover of this
+normal closure, has degree at most $D$, and its normalization has genus at
+most $g$ by Riemann–Hurwitz. Removing the three branch fibres costs at most
+$3D$ points. For $\sqrt Q\ge 2D+3$, the Hasse–Weil bound with the displayed
+genus leaves a good point and realizes the asserted exact maximum.
+
+## An explicit six-input bound
+
+The separable physical rational function has degree $M$. The pair function
+field of a chosen distinct-sheet triple has degree at most $M-1$ over each
+of its two rational coordinates, hence genus at most $(M-2)^2$ by
+Castelnuovo–Severi. Adjoining the third coordinate has degree at most $M-2$
+over that pair field and at most $(M-1)(M-2)$ over the third rational
+coordinate. A second application gives genus less than $2M^3$. The component
+degree over the target is at most $M(M-1)(M-2)<M^3$. Riemann–Hurwitz bounds
+the number of geometric branch values by $2M-2$; deleting them and
+$0,1,\infty$ costs at most $(2M+1)M^3$ points. For $\sqrt Q\ge5M^3$
+Hasse–Weil gives more than that many rational points. At a surviving triple
+the three reciprocal pairs are distinct, the denominators are nonzero,
+and $x_i=(1+w_i^b)^{-1}$, $x_i+1$ are six distinct inputs. Indeed the
+map from $w$ to $x$ is injective on these rational values because
+$w\mapsto w^b$ is bijective. Their derivative outputs have equal $b$-th
+powers, as the displayed rational function shows. Thus the actual outputs
+are equal as well. The result for powers inverse to these follows from
+interchanging input and output differences of a permutation.
+
+The accompanying independent computation specializes the folded map at a
+primitive element of $\mathbf F_8$, a good target value. The dimension of
+the kernel of $v\mapsto v^8-v$ on the fibre algebra counts irreducible
+factors and therefore gives the sign without using the pole labels. It also
+enumerates complete derivative histograms by field multiplication for the
+66 eligible parameter–field pairs for nine consecutive fractions from $3/5$ through $19/21$. The nine degree-three-specialization signs agree with their inertia predictions. Neither calculation supplies the asymptotic result.
