@@ -23,8 +23,9 @@ with tempfile.TemporaryDirectory() as t:
  for case in cases:
   src=json.loads(case.read_bytes());tag=src['path'];dest=target/(tag+'.json')
   if dest.is_file():
-   old=json.loads(dest.read_bytes())
-   if old['checker_sha256']==sha(cpp.encode()) and old['cut_list_sha256']==sha(learnt.encode()):allrows[tag]=old;continue
+   try:old=json.loads(dest.read_bytes())
+   except (ValueError,OSError):old={}
+   if old.get('checker_sha256')==sha(cpp.encode()) and old.get('cut_list_sha256')==sha(learnt.encode()):allrows[tag]=old;continue
   incoming=gzip.decompress((R/'complete-checked'/(tag+'.ptree.gz')).read_bytes());assert sha(incoming)==src['raw_tree_sha256']
   orig=t/'original';out=t/'new';diff=t/'changes';orig.write_bytes(incoming);diff.write_text('');st=time.monotonic()
   result=subprocess.run([str(p),str(cnf),str(orig),str(clauses),str(out),*map(str,src['guard'])],env=dict(os.environ,W117_CHANGED_SUBTREES=str(diff)),text=True,capture_output=True,check=True)
@@ -35,7 +36,7 @@ with tempfile.TemporaryDirectory() as t:
   pieces.append(incoming[2*at:]);recreated=b''.join(pieces);assert data==recreated
   assert len(runs)==len(set(map(tuple,runs)))
   got.update(source_raw_sha256=sha(incoming),output_raw_sha256=sha(data),checker_sha256=sha(cpp.encode()),cut_list_sha256=sha(learnt.encode()),source_formula_sha256=sha(cnf.read_bytes()),signed_guard=src['guard'],delta_ranges=runs,elapsed=round(time.monotonic()-st,3))
-  dest.write_text(json.dumps(got,separators=(',',':'))+'\n');allrows[tag]=got
+  temp=dest.with_suffix('.writing');temp.write_text(json.dumps(got,separators=(',',':'))+'\n');temp.replace(dest);allrows[tag]=got
   print(tag,got['saved_original_terminals'],len(runs),flush=True)
  summary=dict(all_native_child_count=len(allrows),cut_count=len(cuts),source_AP_witnesses=len(family['witnesses']),original_operations=31+sum(x['original_operations'] for x in allrows.values()),reduced_operations=31+sum(x['retained_operations'] for x in allrows.values()),saved_original_leaves=sum(x['saved_original_terminals'] for x in allrows.values()),replaced_source_subtrees=sum(len(x['delta_ranges']) for x in allrows.values()),source_sha256=record['whole_original_postfix_sha256'],delta_receipts={k:sha((target/(k+'.json')).read_bytes()) for k in sorted(allrows)})
  assert summary['original_operations']==8400253 and summary['original_operations']-summary['reduced_operations']==2*summary['saved_original_leaves']
