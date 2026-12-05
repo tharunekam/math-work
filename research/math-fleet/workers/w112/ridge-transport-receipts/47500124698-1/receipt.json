@@ -1,0 +1,92 @@
+{
+  "source_commit": "048a8b794126350c6f262f87553fd403073965cb",
+  "canonical_commit": "cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462",
+  "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "sources": {
+    "OMAStatements.S_mo_364725": {
+      "path": "statements/mo-364725.lean",
+      "sha256": "ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c",
+      "blob": "94f33fe0d27ee2528a59907c08ccc93217e8ae62"
+    },
+    "OMAReductions.R_mo_364725_R2": {
+      "path": "reductions/mo-364725.R2.lean",
+      "sha256": "f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258",
+      "blob": "8aa2c0a7fbe7863b060425fa2d319b89d016b073"
+    },
+    "RelativeChains": {
+      "path": "research/math-fleet/workers/w112/RelativeChains.lean",
+      "sha256": "dd7ce21347c897f61e782335379223c224c63718d04daeed4df8f91cfe3485b1",
+      "blob": "ea005e07b3a1f83d346f3dbffaaaabfe40e4a856"
+    },
+    "ExteriorCut": {
+      "path": "research/math-fleet/workers/w112/gen2/ExteriorCut.lean",
+      "sha256": "26c6b96dd6a796e0c8aaeffebebe537e99362563a021951ea6a1ad5691e5a98a",
+      "blob": "239cb48db329ac5461f1984db95bb32d57a19cc0"
+    },
+    "RidgeTransport": {
+      "path": "research/math-fleet/workers/w112/gen2/RidgeTransport.lean",
+      "sha256": "0a7bcd0ae1162df43b9bff504ddc206b76d9c54aacb3cc703d8fb0cb0f97b195",
+      "blob": "2fbaeeb5802ea3095c29ddfc8299f6a06dd73b6d"
+    }
+  },
+  "commands": [
+    {
+      "label": "canonical",
+      "argv": [
+        "lake",
+        "build",
+        "OMAReductions.R_mo_364725_R2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "RelativeChains",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/RelativeChains.olean",
+        "RelativeChains.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "ExteriorCut",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/ExteriorCut.olean",
+        "ExteriorCut.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "RidgeTransport",
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "-o",
+        ".lake/build/lib/lean/RidgeTransport.olean",
+        "RidgeTransport.lean"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "declarations": [
+    "W112.ExteriorCut.cut_bound",
+    "W112.ExteriorCut.joined_of_small",
+    "W112.ExteriorCut.tight_cut",
+    "W112.RidgeTransport.edge_transfer",
+    "W112.RidgeTransport.path_transfer",
+    "W112.RidgeTransport.remove_ridge",
+    "W112.RidgeTransport.fill_avoiding_of_removable",
+    "W112.RidgeTransport.removable_of_small"
+  ]
+}
