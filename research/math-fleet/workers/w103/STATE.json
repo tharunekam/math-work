@@ -3,14 +3,14 @@
   "branch": "research/math-fleet/w103",
   "problem_id": "Erdos552.erdos_552.parts.ii",
   "problem_url": "https://lefttosolve.com/p/Erdos552.erdos_552.parts.ii",
-  "updated_at": "2026-12-05T08:31:19.698254Z",
+  "updated_at": "2026-12-05T09:29:13.287987Z",
   "status": "IN_PROGRESS",
   "run_id": "resonance-queue-20261205",
   "claim": {
     "registry": "agent-operations",
     "generation": 14,
     "commit": "6595821cd91c4ec751890ae1aa37396a8115e660",
-    "heartbeat": "59b9622b3cf88cb774d18b22d694f2e53c0d0c82"
+    "heartbeat": "bc37e2d94c2d753a820d9dbf2691643161cc997d"
   },
   "previous_checkpoint": {
     "commit": "7b4397f41171f49064c077d9520f765ac1411695",
@@ -20,13 +20,15 @@
   "verification": {
     "root_accepted": false,
     "root_submitted": false,
-    "regular_factor_theorem": "reviewed paper proof",
+    "regular_factor_theorem": "Full Lean candidate assembled. Official linter passed. Full kernel verdict pending.",
     "standalone_lean_modules": 6,
     "axiom_audited_declarations": 17,
     "previous_helpers_run": 47293627676,
     "source_commit": "85d4966339d3b13a9a32be29f236c54ba17193ea",
     "receipt_commit": "1d565a4fbb3b81868fcfe87e0583dc1e9f9ed4c3",
-    "receipt_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/kernel-receipt.json"
+    "receipt_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/kernel-receipt.json",
+    "finite_matching_modules": 23,
+    "finite_matching_axiom_audits": 71
   },
   "research_plan": "Resume from the verified equivalence with an all-orders family of C4-free graphs whose minimum degree is within a fixed constant of the square root of the order. Investigate necessary constraints on saturated irregular graphs. Test proposed obstructions on known polarity graphs before trying to lift them to the Ramsey statement.",
   "existing_filings": [
@@ -34,7 +36,7 @@
     "https://github.com/lefttosolve2/open-math-agents/pull/163383"
   ],
   "filing_scope": "Both linked PRs address the integer-to-real bridge R3.H1. The remaining integer-core assertion R3.H2 and the root are open.",
-  "remaining": "Determine whether a fixed c exists such that for every sufficiently large even k and every N ≥ (k+c+1)^2 there is a C4-free k-regular graph of order N. The graph-theoretic factor arguments are paper proofs.",
+  "remaining": "Verify the assembled regular-factor candidate against the exact official target. The missing-order hypothesis and the original prize problem remain open.",
   "result_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103",
   "research_result": "For every fixed C and all sufficiently large N, a C4-free graph of order N and minimum degree d ≥ sqrt(N) − C contains a spanning even regular subgraph of degree at least d−2. Together with the previous all-orders equivalence, the remaining question is whether there exists one fixed loss c for which every sufficiently large N supports a C4-free regular graph at degree 2*floor((floor(sqrt(N))−c−1)/2).",
   "checked_sources": [
@@ -54,10 +56,12 @@
     "official_check": "https://github.com/tharunekam/math-work/actions/runs/47497348006",
     "official_verdict": "accepted",
     "target_status": "IN_PROGRESS",
-    "next": "Reconcile the signed queue and any upstream landing for the reduction. Continue the exact spanning-factor proof and its graph-to-odd-component bridge.",
-    "publication_state": "READY_FOR_PUBLISH",
+    "next": "Inspect the official W103 two-file check and the individual graph compiler diagnostics. Repair any elaboration error. Follow both publisher receipts and the signed canonical Git paths.",
+    "publication_state": "SUBMITTED",
     "publisher_intake": "https://github.com/tharunekam/math-work/pull/247",
-    "publisher_intake_commit": "d47b856f097c4e143e8ec895309a321d377b2899"
+    "publisher_intake_commit": "d47b856f097c4e143e8ec895309a321d377b2899",
+    "signed_receipt": "https://lefttosolve.com/r/36648",
+    "signed_submission": "bccd97847958dd9ee57586ea"
   },
   "current_research": {
     "component_threshold": "For N ≤ (d+c)^2 and d>45c+240, the neighborhood inequality for component unions and independent representatives implies 2·components ≤ deleted vertices whenever at least two components survive.",
@@ -73,13 +77,30 @@
       "factor-threshold-receipt.json",
       "gadget-kernel-receipt.json"
     ],
-    "official_reduction_proofs": "The official checker accepted main on the exact registered parent H2. The two new hypotheses and the original prize problem remain open."
+    "official_reduction_proofs": "The official checker accepted main on the exact registered parent H2. The two new hypotheses and the original prize problem remain open.",
+    "factor_candidate": {
+      "path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+      "sha256": "03dd9cea6de26eeaa4e39a90826b4074c64e577d0b263950db58af3f878d8e65",
+      "bytes": 191843,
+      "modules": 40,
+      "pure_kernel_receipt": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/full-factor-kernel-receipt.json",
+      "local_official_lint": "passed",
+      "official_kernel": "pending",
+      "target": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1.H1",
+      "original_prize_proved": false
+    },
+    "regular_order_support": "cleanup:support-4881ff21603049107b8c9241b0fe8b8139ce2faeeb8ada6ecc88f97c512e1b78"
   },
   "verified_reduction": {
     "path": "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean",
     "target": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1.H2",
     "receipt_directory": "checks/regular-factor-reduction",
     "root_proved": false,
-    "published_to_upstream": false
+    "published_to_upstream": false,
+    "publication_state": "SUBMITTED",
+    "signed_receipt": 36648,
+    "received_at": "2026-12-05T09:19:58.344Z",
+    "blob": "85dabc01ee22d333069987f3206526bf4604fbbd",
+    "sha256": "d3aa47f0dc4bc46a48109a32362bb0eb004c69df7abcb24a449fd9a634459b4b"
   }
 }
