@@ -1,0 +1,41 @@
+{
+  "scope": "w34 development prerequisite acquisition and scheduler regression fixtures",
+  "verified_at_utc": "2026-12-05 01:25:04 UTC",
+  "recorded_lean_result": false,
+  "canonical_lower": {
+    "bytes": 152967,
+    "sha256": "fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a",
+    "blob": "38dbff67cd4b942e4701b62ae5c4d418c9a4eeed",
+    "repository": "lefttosolve2/open-math-agents",
+    "commit": "376d9f4680c31697433c5452c268a9c3feadc85c",
+    "path": "proofs/Erdos241.erdos_241.variants.lower_bound.lean",
+    "worker_mirror": "research/math-fleet/workers/w34/checker/dependencies/W34CanonicalLower.lean"
+  },
+  "previous_run": 47459244996,
+  "previous_acquisition_error": "HTTP Error 429: Too Many Requests",
+  "results": {
+    "mirror_staging": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test_canonical_lower_prerequisite.py",
+        "check_development.py"
+      ],
+      "stdout": "{\"scope\": \"synthetic lower-staging guards\", \"source_bytes\": 152967, \"fixture_read_exact_local_worker_mirror\": true, \"source_sha256\": \"fbec7c51522446809f272bad714e65466ba1d1b089cc294a6b115bee62a2e33a\", \"cases\": [\"valid\", \"changed_bytes\", \"forbidden_axiom\", \"compile_error\", \"reserved_collision\"], \"independent_module_passed_in_all_cases\": true}\n",
+      "exit": 0
+    },
+    "scheduler": {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "test_overlap_scheduler.py",
+        "old.py",
+        "check_development.py"
+      ],
+      "stdout": "{\"fixture_modules\": 7, \"matching_text_artifacts\": 16, \"matching_invocations_except_elapsed_and_temp_paths\": 11, \"checks\": [\"pass\", \"warning\", \"direct failure\", \"dependent failure\", \"forbidden transitive axiom\", \"subprocess timeout 124\", \"success after failures\", \"adjacent compiler and prior audit proved to overlap\", \"ordered receipt and original artifact names\"]}\n",
+      "exit": 0
+    }
+  },
+  "driver_sha256": "fb1ca55dd0019651565f3522b7b8391e3cb5f5653bd4ac539fbb7c67e14d2e61",
+  "driver_bytes": 16134,
+  "mirror_git_blob": "38dbff67cd4b942e4701b62ae5c4d418c9a4eeed",
+  "python": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+}

@@ -14,8 +14,9 @@ def main():
     args = parser.parse_args()
     mod = runpy.run_path(str(args.driver))
     namespace = mod["build_canonical_lower"].__globals__
-    raw = (args.canonical_source.read_bytes() if args.canonical_source
-           else mod["fetch_canonical_lower"]())
+    raw = mod["fetch_canonical_lower"]()
+    if args.canonical_source:
+        assert raw == args.canonical_source.read_bytes()
     assert len(raw) == mod["LOWER_BYTES"]
     assert hashlib.sha256(raw).hexdigest() == mod["LOWER_SHA256"]
     cases = ["valid", "changed_bytes", "forbidden_axiom", "compile_error", "reserved_collision"]
@@ -77,6 +78,7 @@ def main():
             if case != "valid":
                 assert ("module-0", "compile") not in calls
     print(json.dumps({"scope": "synthetic lower-staging guards", "source_bytes": len(raw),
+                      "fixture_read_exact_local_worker_mirror": True,
                       "source_sha256": mod["LOWER_SHA256"], "cases": cases,
                       "independent_module_passed_in_all_cases": True}))
 

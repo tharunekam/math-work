@@ -13,8 +13,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
-import urllib.request
 from threading import Lock
 
 LOG_LOCK = Lock()
@@ -108,17 +106,12 @@ def audit(raw, declarations):
 
 
 def fetch_canonical_lower():
-    for attempt in range(3):
-        try:
-            with urllib.request.urlopen(LOWER_URL, timeout=60) as response:
-                return response.read(LOWER_BYTES + 1)
-        except urllib.error.HTTPError as error:
-            if attempt == 2 or (error.code != 429 and error.code < 500):
-                raise
-        except (urllib.error.URLError, TimeoutError, ConnectionError):
-            if attempt == 2:
-                raise
-        time.sleep(2 ** attempt)
+    """Read the byte-identical source mirror shipped with this worker."""
+    source = Path(__file__).resolve().parent / "dependencies" / (LOWER_MODULE + ".lean")
+    require(source.is_file() and not source.is_symlink(), "pinned canonical lower mirror is missing")
+    with source.open("rb") as mirror:
+        return mirror.read(LOWER_BYTES + 1)
+
 
 def build_canonical_lower(work, formal, env, out, receipt, names):
     folder = out / "prerequisite-canonical-lower"
@@ -126,6 +119,7 @@ def build_canonical_lower(work, formal, env, out, receipt, names):
     entry = {"module": LOWER_MODULE, "theorem": "OMA.solution",
              "repository": "lefttosolve2/open-math-agents", "commit": LOWER_REV,
              "path": LOWER_PATH, "url": LOWER_URL, "git_blob": LOWER_BLOB,
+             "worker_mirror": "research/math-fleet/workers/w34/checker/dependencies/W34CanonicalLower.lean",
              "sha256": LOWER_SHA256, "bytes": LOWER_BYTES, "status": "failed"}
     receipt.setdefault("prerequisites", []).append(entry)
     save(out / "development-receipt.json", receipt)
