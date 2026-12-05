@@ -33,8 +33,9 @@ theorem select_original_span (k : Fin 66) (t : ℝ) (h0 : 0≤t) (h1 : t≤1) :
       slotValue x.lo≤t ∧ t≤slotValue x.hi ∧
       polarizedTarget x.target t t=directionalCost k t := by
   obtain ⟨x,hx,hv,hl,hr,ht⟩ := every_parameter_has_span slotValue
-    (by norm_num [slotValue,numerator,denominator]) (by norm_num [slotValue,numerator,denominator])
-    k t h0 h1
+    (fun _ _ h => le_of_lt (lt_of_not_ge h)) k t
+    (by simpa [slotValue,numerator,denominator] using h0)
+    (by simpa [slotValue,numerator,denominator] using h1)
   exact ⟨x,hx,hv,hl,hr,by simp only [directionalCost,ht]⟩
 
 end
