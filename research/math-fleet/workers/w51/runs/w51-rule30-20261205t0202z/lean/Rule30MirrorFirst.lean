@@ -25,6 +25,10 @@ def age (k : ℕ) : ℕ :=
   if k=0 then 1 else if k=1 then 3 else if k=2 then 4 else if k=3 then 6
   else if k=4 then 7 else if k=5 then 9 else if k=6 then 15 else if k=7 then 16 else 18
 
+private theorem age_of_eight_le {k : ℕ} (hk : 8 ≤ k) : age k = 18 := by
+  unfold age
+  split_ifs <;> omega
+
 private theorem small_age (k : ℕ) (hk : k < 8) : age k < 19 := by
   interval_cases k <;> decide
 
@@ -64,7 +68,7 @@ private theorem west_age (k a : ℕ) : mismatchAge (2^k*(2*a+1)) = westAge k := 
   rcases k with _ | _ | i
   · simp only [pow_zero, one_mul, mismatchAge, westAge]
     simp [show (2*a+1)%2=1 by omega]
-  · simp only [pow_one, mismatchAge, westAge]
+  · simp only [mismatchAge, westAge]
     simp [show (2*(2*a+1))%2=0 by omega, show (2*(2*a+1))%4=2 by omega]
   · have mul : 2^(i+2)*(2*a+1) = 4*(2^i*(2*a+1)) := by rw [pow_add]; ring
     change mismatchAge (2^(i+2)*(2*a+1)) = westAge (i+2)
@@ -99,7 +103,7 @@ theorem exact_mirror (k a r : ℕ) (bound : r ≤ age k) :
     have e := east_window m r hm (by omega)
     rw [w]
     exact eq_comm.trans (e.trans (by rw [eastCut]))
-  · have endAge : age k = 18 := by unfold age; split_ifs <;> omega
+  · have endAge : age k = 18 := age_of_eight_le (by omega)
     have westCut : mismatchAge m = age k := by
       rw [west, endAge]
       simp [westAge, show k ≠ 0 by omega, show k ≠ 1 by omega]
@@ -139,7 +143,7 @@ theorem colors (k a : ℕ) :
     · have older : age k < westAge k := by interval_cases k <;> decide
       exact ((western_first_discrepancy m (age k) hm (by omega)).mpr (by omega)).trans
         (center_small k small)
-    · have late : age k = 18 := by unfold age; split_ifs <;> omega
+    · have late : age k = 18 := age_of_eight_le (by omega)
       have cut : mismatchAge m = 18 := by
         rw [westCut]
         simp [westAge, show k ≠ 0 by omega, show k ≠ 1 by omega]
@@ -191,10 +195,10 @@ theorem sharp_on_multiples (b r : ℕ) (hr : r ≤ 18) :
     (Rule30.state (m+r) (-(m : ℤ)) = Rule30.state (m+r) (m : ℤ) ↔ r < 18) := by
   obtain ⟨k, a, product⟩ := factor (b+1) (by omega)
   have scale : 256*(b+1) = 2^(k+8)*(2*a+1) := by rw [product, pow_add]; ring
-  have large : age (k+8) = 18 := by unfold age; split_ifs <;> omega
+  have large : age (k+8) = 18 := age_of_eight_le (by omega)
   change (Rule30.state (256*(b+1)+r) (-((256*(b+1) : ℕ) : ℤ)) =
     Rule30.state (256*(b+1)+r) ((256*(b+1) : ℕ) : ℤ) ↔ r < 18)
   rw [scale]
-  simpa only [large] using exact_mirror (k+8) a r (by omega)
+  simpa only [large] using exact_mirror (k+8) a r (large.symm ▸ hr)
 
 end W51.MirrorFirst

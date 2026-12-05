@@ -37,12 +37,14 @@ theorem accurate (t j : ℕ) (hj : j < 19) :
     cases j with
     | zero =>
       change (false ^^ (false || (front t).testBit 0)) = west 0 (t+1)
-      rw [edge, west_zero] <;> decide
+      rw [edge, west_zero]
+      decide
     | succ j =>
       cases j with
       | zero =>
         change (false ^^ ((front t).testBit 0 || (front t).testBit 1)) = west 1 (t+1)
-        rw [edge, west_one] <;> cases (front t).testBit 1 <;> decide
+        rw [edge, west_one]
+        cases (front t).testBit 1 <;> decide
       | succ r =>
         rw [show decide (2 ≤ r+2) = true from decide_eq_true (by omega),
           show decide (1 ≤ r+2) = true from decide_eq_true (by omega)]

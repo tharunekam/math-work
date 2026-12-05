@@ -58,13 +58,13 @@ theorem origin_iff_window (z : ℤ) :
     constructor
     · intro same
       by_contra other
-      have hd : 0 < d := by omega
+      have hd : 0 < d := Nat.pos_of_ne_zero (fun h => other (by cases h; rfl))
       obtain ⟨r, hr, bad⟩ := W51.EasternFirstArrival.distinct_sites 0 d hd
       have atSite := same r hr
       change Rule30.state (d+r) (d : ℤ) = Rule30.centerColumn r at atSite
       exact bad (by simpa [W51.EasternFirstArrival.trace, Rule30.centerColumn] using atSite.symm)
     · intro zero
-      have d0 : d = 0 := by omega
+      have d0 : d = 0 := congrArg Int.toNat zero
       subst d
       intro r _
       simp [firstArrival, Rule30.centerColumn]

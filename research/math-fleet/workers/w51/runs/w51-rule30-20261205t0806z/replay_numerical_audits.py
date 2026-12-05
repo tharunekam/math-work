@@ -14,6 +14,9 @@ def main():
     experiments = {
         "adaptive_sign": "adaptive-sign-receipt",
         "western_separation": "western-separation-receipt",
+        "western_cutoffs": "western-cutoffs-receipt",
+        "western_return_time": "western-return-time-receipt",
+        "western_orbit": "western-orbit-receipt",
         "arrival_sign": "arrival-sign-receipt",
         "frozen": "frozen-simulation",
         "factorial": "factorial-receipt",
