@@ -226,3 +226,10 @@ Read `runs/20261205T0124Z-rank3/growing-support-and-gcd.md`. The new paper proof
 ## Multiple thin coordinates and growing positive defects
 
 `runs/20261205T0124Z-rank3/growing-positive-defects.md` proves on paper that for a fixed finite support of any rank d≥2, the actual positive-defect raw weight converges when the product B* of all exponents outside two chosen coordinates is ≤M^γ, k≤exp(M^κ), and κ+14γ/9<1/3. This works for fixed a,b, does not assume squarefree m, and pays the harmonic sum over k and the deleted log mass of p|k. General k uses fixed-fibre lattice counts, not homogeneous quotient divisibility. Independent review pending; negative defects and the full root remain open. Run 47461930525 is checking the separate finite factor-loss/numeric threshold; pinned input readback, compiler and isolation preflight passed, but no Lean verdict at this checkpoint. Existing PR193436 and proposal189032 remain open and unmerged; the canonical exact-byte read encountered HTTP429, so no bypass/retry or new filing was made.
+
+
+## Signed defects and shell-sensitive packing (generation 5)
+
+Actual [run 47461930525](https://github.com/tharunekam/math-work/actions/runs/47461930525) passed all three isolated Lean invocations with standard axioms; downloaded ZIP SHA-256 and CRC verified. See `runs/20261205T0124Z-rank3/checked-47461930525.json` and adjacent raw compressed receipt/audit. This certifies the finite numerical helper only.
+
+Read `runs/20261205T0350Z-signed-shell/signed-thin-product.md`: whole-box packing at small subgroup orders cancels Q(K), improving the per-defect B exponent from 14/9 to 11/9 for arbitrary affine k. Absolute prefix gaps extend the result to negative defects at 3/4 and nonsquarefree reduced denominators. At fixed support, signed weight converges for κ+11γ/9<1/3, polynomial defects permit γ<3/11. Paper proof pending independent review. New pinned finite helper request pending; inspect actual verdict. Balanced triples, growing support and full root open. Both upstream PR193436 and proposal189032 remain open/unmerged, exact heads unchanged; no duplicate filing or canonical acceptance claim.
