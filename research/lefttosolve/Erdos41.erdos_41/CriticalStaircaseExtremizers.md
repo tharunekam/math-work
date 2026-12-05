@@ -6,6 +6,8 @@ With equal color sizes m, let B(t), D and τ=|t|/D be as in MacroscopicSharedEnv
 
 there exist integer B₃ examples with m→∞, |t|/D→τ₀, t outside A−A, liminf m³/D>0, and B(t)/m²→3h/(3h+1). Together with CriticalSharedShiftDeficit.md, this characterizes all positive target ratios ≤2 at which a cubic-size family can approach the unconstrained limiting optimum. Saturation is possible in every open staircase interval; the deficit forbids it on 0<τ₀≤1 and at all staircase endpoints. For h=1, CriticalFirstStepExtremizers.md gives the stronger exact equality B(t)=3m²/4 at finite m without adding endpoint vertices.
 
+There is also a sharp order of decay in the allowed cubic density near every upper endpoint. Set F=3h/(3h+1) and τᵤ=1+1/h. Among sequences saturating this step at a fixed τ₀, the supremum of limsup(m³/D) lies between cₕ(τᵤ−τ₀) and Cₕ(τᵤ−τ₀), with cₕ>0 independent of τ₀ and Cₕ=12h(3h+1)³/(h+1)⁴. The argument is given below.
+
 The proof uses an absolutely irreducible algebraic curve of degree bounded in h and the Lang–Weil estimate. None of its estimates gives an infinite root counterexample.
 
 ## A fixed vector shift on the cubic moment curve
@@ -57,5 +59,22 @@ Fix a rational σ=a/b strictly between τ₀ and 1+1/h. Take an integer K=Cp³, 
 Multiply the points and t₁ by 64. For each of the three colors add just one integer, in residue class 1, 4, or 13 respectively modulo 64. Choose the integer so that the new color diameter differs from 64t₁/τ₀ by at most 64. This extends each color for large p by the strict margin obtained above. The residues {0,1,4,13} have distinct unordered triple sums modulo 64: sums using a fixed number of 13s lie in disjoint intervals as that number changes, and the remaining digits 0,1,4 have unique triple sums. The greatest residue sum is 39. Thus an equal triple sum of augmented points has the same multiplicity of each added singleton on both sides. Cancelling them leaves an equality among the old points, where uniqueness of shorter sums follows by padding. Therefore the augmented set is B₃.
 
 The new displacement t=64t₁ is outside A−A: differences of different singleton residues or a singleton and an old point are nonzero modulo 64, and the old span is below t. A new pair record at t involving a singleton would have equal unordered residue pairs by B₂ of the residue set, and would cancel the same singleton from both sides, forcing t to be a single difference. Hence all pair records remain precisely the old 3hM. At m=m₀+1 their shared-triple lifts give B(t)=3hMm. We have B(t)/m²→3h/(3h+1), t/D→τ₀ and D=Oₕ,τ₀(p³) while m≫ₕp. This establishes cubic-size saturation on every open step.
+
+## Linear density loss near a staircase endpoint
+
+Let x=B(t)/m², η=m³/D and τ=t/D. The implicit inequality in CriticalSharedShiftDeficit.md gives
+
+    η ≤ 324[(3−2x)(1+1/(12D))−xτ]/(3−2x)⁴.
+
+Along a sequence with x→F and τ→τ₀ in the open step, D→∞ and 3−2F=Fτᵤ. Therefore
+
+    limsup η ≤ [324F/(3−2F)⁴](τᵤ−τ₀)
+             = [12h(3h+1)³/(h+1)⁴](τᵤ−τ₀).
+
+For the matching lower bound let δ=τᵤ−τ₀. The field curves and the disjoint-spine selection above depend only on h, hence M≥c′ₕp uniformly in τ₀. Use the high template a=h+1, b=h: the j-th core receives jK, and the two auxiliaries receive zero and hK. The low span and |t₀| are bounded by Aₕp³. Choose K=ceil(Bₕp³/δ) with a sufficiently large constant Bₕ depending only on h. The high gate displacement is t₁=(h+1)K+t₀ and each original color span is at most hK+Aₕp³, so
+
+    t₁−τ₀(hK+Aₕp³) ≥ hδK−3Aₕp³ > 0.
+
+Also t₁ exceeds the full unaugmented span and K exceeds three times the low span. Before endpoint extension the measured ratio is above τ₀; it cannot exceed τᵤ, since the known connected component of at least h gate nodes forces h(t₁−D)≤D. In particular the original staircase step is h, and the 3hM exhibited records exhaust the bound for the 3(3h+1)M available vertices. Add the three singleton endpoints exactly as above. Now m=(3h+1)M+1 and D≤C′ₕp³/δ for a constant independent of τ₀. Consequently liminf(m³/D)≥cₕδ while x→F. These upper and lower estimates concern the same class of saturating sequences.
 
 The companion verify_critical_staircase_spines.mjs constructs the field configurations directly and checks ordinary integer B₃ after both lifts and endpoint additions. Its h=6 run over F₄₀₀₁ finds 3,992 valid ordered spines and a greedy family of 56 disjoint ones. The retained finite example has 39 points per color, all 273,819 unordered triples are distinct, and it has exactly 1,404 shared translates.
