@@ -173,6 +173,74 @@ theorem pair_decimal (k x : Nat) (h : 2*x < 10^(k+2)-2) :
 
 #print axioms pair_decimal
 
+include w0 step in
+private theorem prefix_envelopes (k y : Nat) (h : y ≤ peak k) :
+    w y ≤ 4*9^k ∧ w (2*y) ≤ 8*9^k ∧ w (2*y+1) ≤ 9*9^k := by
+  induction k generalizing y with
+  | zero =>
+    change y ≤ 4 at h
+    change w y ≤ 4 ∧ w (2*y) ≤ 8 ∧ w (2*y+1) ≤ 9
+    by_cases z : y=0
+    · subst y
+      change w 0 ≤ 4 ∧ w 0 ≤ 8 ∧ w 1 ≤ 9
+      rw [w0, digit w w0 step 1 (by decide) (by decide)]
+      decide
+    · rw [digit w w0 step y (by omega) (by omega),
+        digit w w0 step (2*y) (by omega) (by omega),
+        digit w w0 step (2*y+1) (by omega) (by omega)]
+      omega
+  | succ k ih =>
+    change y ≤ 10*peak k+9 at h
+    obtain ⟨a,_,c⟩ := ih (y/10) (by omega)
+    have py := drop_digit w step y
+    have po := drop_digit w step (2*y+1)
+    have cap := doubled_prefix w w0 step y 1 (by decide)
+    have evenCap := doubled_prefix w w0 step y 0 (by decide)
+    simp only [Nat.add_zero] at evenCap
+    have pe : w (2*y) ≤ 8*w ((2*y)/10) := by
+      by_cases z : y=0
+      · subst y
+        change w 0 ≤ 8*w 0
+        omega
+      · rw [step (2*y) (by omega)]
+        exact Nat.mul_le_mul_right _ (by omega)
+    rw [Nat.pow_succ]
+    omega
+
+private theorem half_prefix (a p v : Nat) (hp : p+1=5*v) (h : 4*a<v*10*10) :
+    2*a/10 ≤ p := by omega
+
+include w0 step in
+/-- For a multiple of four, doubling the last even half-digit yields the
+sharper coefficient 86. It is attained at 10^(k+2)−4. -/
+theorem pair_four_decimal (k a : Nat) (h : 4*a<10^(k+2)) :
+    w (4*a) + w (2*a) ≤ 86*9^k := by
+  have e : 10^(k+2) = (10 : Nat)^k*10*10 := by
+    rw [Nat.pow_succ, Nat.pow_succ]
+  rw [e] at h
+  have b := half_prefix a (peak k) _ (peak_value k) h
+  obtain ⟨small,even,odd⟩ := prefix_envelopes w w0 step k (2*a/10) b
+  by_cases z : a=0
+  · subst a
+    change w 0+w 0 ≤ 86*9^k
+    rw [w0]
+    have pos : 0<9^k := Nat.pow_pos (by decide)
+    omega
+  have p := step (2*a) (by omega)
+  have q := step (4*a) (by omega)
+  by_cases low : 2*a%10≤4
+  · rw [show 4*a/10=2*(2*a/10) by omega] at q
+    have s := Nat.mul_le_mul_right (w (2*a/10)) low
+    have t := Nat.mul_le_mul_right (w (2*(2*a/10))) (show 4*a%10≤8 by omega)
+    omega
+  · rw [show 4*a/10=2*(2*a/10)+1 by omega] at q
+    have s := Nat.mul_le_mul_right (w (2*a/10)) (show 2*a%10≤8 by omega)
+    have t := Nat.mul_le_mul_right (w (2*(2*a/10)+1)) (show 4*a%10≤6 by omega)
+    omega
+
+#print axioms pair_four_decimal
+
+
 
 end DominantPair
 end A093811.SmallCofactor
