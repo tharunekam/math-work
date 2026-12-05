@@ -1,0 +1,54 @@
+{
+  "source_commit": "2e6672e921ec94ac2008c2c5deb2337dbe255764",
+  "accepted": false,
+  "commands": 13,
+  "sources": 11,
+  "declared": 8,
+  "audited": 5,
+  "checked": {
+    "OddCofaceCount": "passed",
+    "SecondWeightInterface": "passed",
+    "BinarySecondWeight": "passed",
+    "StoppingFamilies": "passed",
+    "TwoBlockShadow": "passed",
+    "TwoMissingRidges": "passed",
+    "QuantitativeLower": "passed",
+    "QuadraticLower": "passed",
+    "StoppingShadows": "compile-failed"
+  },
+  "failed_commands": [
+    {
+      "command": "StoppingShadows",
+      "exit_code": 1,
+      "stdout": "StoppingShadows.lean:17:61: error: unexpected token ')'; expected term\nStoppingShadows.lean:65:62: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c \u2265 2\n  b \u2265 0\n  b - 2*c \u2265 0\n  a \u2265 2\n  a + c \u2265 0\nwhere\n a := \u2191(n - 1)\n b := \u2191(Finset.card (missing Y (n - 1)))\n c := \u2191(m - (n - 1))\nStoppingShadows.lean:56:67: error: unsolved goals\nm n : \u2115\nY : Family m\nhn : 3 \u2264 n\nhY : IsComplex Y\nhd : HasDim Y n\nha : Acyclic Y\nmaximal : \u2200 (Z : Family m), Y \u2282 Z \u2192 IsComplex Z \u2192 HasDim Z n \u2192 Acyclic Z \u2192 False\nhole : Finset.Nonempty (missing Y (n - 1))\ntop : Finset (Fin m)\nleft\u271d : top \u2208 Y\nhtop : top.card = n + 1\nfit : n + 1 \u2264 m\nshift : n - 2 + 1 = n - 1\nmany : 2 * (m - (n - 1)) \u2264 Finset.card (missing Y (n - 1))\nS : SecondWeight.Family m := missing Y (n - 1)\ndeg : Set.Sized (n - 1) \u2191S\n\u22a2 (m - n + 1) * (m - n + 1) \u2264 Finset.card (missing Y n) \u2227\n    (m - n + 2).choose 3 + (m - n + 1).choose 3 \u2264 Finset.card (badCofaces Y n)\n",
+      "stderr": ""
+    }
+  ],
+  "axioms": {
+    "W112.BinarySecondWeight.classification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.star_of_small": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.missing_count_of_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.StoppingFamilies.extend_layer_of_few_missing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "W112.TwoBlockShadow.shadow_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
