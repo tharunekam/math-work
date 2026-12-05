@@ -51,8 +51,10 @@ jobs:
           for file in "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w59/runs/20261205-erdos66"/lemmas/*.lean; do
             sha256sum "$file"
             if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
-            echo "lake env lean -DwarningAsError=true $file"
-            if lake env lean -DwarningAsError=true "$file"; then
+            name="$(basename "$file")"
+            cp "$file" "$name"
+            echo "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/${name%.lean}.olean $name"
+            if lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/${name%.lean}.olean" "$name"; then
               echo "exit 0: $file"
             else
               failed=1
