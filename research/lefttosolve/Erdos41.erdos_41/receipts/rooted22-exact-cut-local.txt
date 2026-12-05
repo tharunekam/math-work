@@ -1,0 +1,30 @@
+Erdos41.erdos_41 first full two-copy rank-22 cut
+Source commit b17d94f1353f3abfba5d41fa74e4d8b3a4802dbf
+Exact-cut checker source 795093c57ffa7852a358855f4f0388da18101dee
+SHA256 ff8cedaa3e5d0914bef691a8fe8aae819e7964cdae635ce0dfe19fff94477e03  RootedDepth22Base.lean
+SHA256 973a53e8c0517fcd35761ae6297c65a5f35a5dac1266c19207acf12c8082802b  Rank22ExactSample.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+The checked source extracts the first declaration of RootedDepth22Part0.lean,
+makes it public for the axiom print, and closes its module. All certificate
+data and the proof term are identical. Reproduce the extracted file with:
+python3 - <<'PY'
+from pathlib import Path
+s = Path("RootedDepth22Part0.lean").read_text()
+name = "part_2704_3776"
+end = s.index("\nprivate theorem part_", s.index("private theorem part_") + 1)
+s = s[:end].replace("private theorem "+name, "theorem "+name)
+s += "\nend Erdos41.RootedDepth22Lower\n#print axioms Erdos41.RootedDepth22Lower."+name+"\n"
+Path("Rank22ExactSample.lean").write_text(s)
+PY
+
+2026-12-05 10:05 UTC
+cd /workspace/scratch/2f9ad24c3535/formal-checkpoints/canonical-19/rank22-exact
+export LEAN_PATH=.:../exact-guard/split:../exact-guard:..:/workspace/scratch/2f9ad24c3535/formal-checkpoints:/workspace/scratch/2f9ad24c3535/verify-w48
+/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -M500 -j1 -o RootedDepth22Base.olean RootedDepth22Base.lean
+Complete combined stdout/stderr: empty.
+Exit status 0.
+/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -M500 -j1 -o Rank22ExactSample.olean Rank22ExactSample.lean
+Complete combined stdout/stderr:
+'Erdos41.RootedDepth22Lower.part_2704_3776' depends on axioms: [propext, Quot.sound]
+Exit status 0.
