@@ -20,5 +20,43 @@
     "expected_axiom_audits": 5,
     "scope": "abstract optimal-cut hypotheses imply Pascal, strip and polynomial area preservation; no formalized construction or convergence countermodel"
   },
-  "integration": "W16 owner retains root branch and publication authority."
+  "integration": "W16 owner retains root branch and publication authority.",
+  "lexicographic_replay": {
+    "source_commit": "a3ec896092e302549a91e953862c7662f02d4f9b",
+    "source_blob": "cdf0fb161dfba6c5d45cfc106779dfa582bac628",
+    "sha256": "4a28aef4052e247048aca0cad0c94dd6c6cae1d6b71a8111a6782a5d32663c26",
+    "command": "python check_lexicographic.py",
+    "exit": 0,
+    "stdout": "PASS: 16384 entries, 2146304 splits, 416025 lexicographic products, 15488 unit bounds, 65536 exponent product inequalities"
+  },
+  "combined_replay": {
+    "source_commit": "89676b02efe103ca01d790744d0e2a88709d2963",
+    "source_blob": "27e4baa6d2ea823a7e982e185b45f047b2935e84",
+    "sha256": "9aceb48105e8b54d2879e59ee4af6b498615cda91ea0b69bea99195e9c7ad448",
+    "command": "python check_both.py",
+    "exit": 0,
+    "stdout": "2 (16384, 2146304, 416025, 1056)\n4 (16384, 2146304, 416025, 1056)\n9 (16384, 2146304, 416025, 1056)\nPASS: [49152, 6438912, 1248075, 3168] entries, splits, products, comparable-range unit bounds",
+    "scope": "combined arbitrary-width arithmetic closure, binomial surrogate"
+  },
+  "product_formal_helper": {
+    "source_blob": "e975e9c5baf38381eafdca1567f038b48b91813b",
+    "source_commit": "101851df0a468fe9edb9cc6f9cf5580190500174",
+    "workflow_commit": "5d261ef02c2bb8e9a2c3fb758c89e33b1e6dc52b",
+    "workflow_runs": [
+      {
+        "id": 47502738574,
+        "name": "W16 independent product Pascal preservation check",
+        "status": "queued",
+        "conclusion": null,
+        "run_number": 1,
+        "jobs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47502738574/jobs",
+        "logs_url": "https://api.github.com/repos/tharunekam/math-work/actions/runs/47502738574/logs",
+        "workflow_id": 441843068
+      }
+    ],
+    "verified": false,
+    "scope": "exact product Pascal and abstract combined closure induction; no formalized asymptotic root result",
+    "expected_axiom_audits": 3
+  },
+  "pr": "https://github.com/tharunekam/math-work/pull/255"
 }
