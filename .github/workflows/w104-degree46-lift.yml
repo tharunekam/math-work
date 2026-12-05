@@ -1,0 +1,68 @@
+name: W104 degree-46 full-field lift and independent replay
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-degree46-lift.yml'
+      - 'research/math-fleet/workers/w104/runs/degree46/select_base.py'
+      - 'research/math-fleet/workers/w104/runs/degree46/assemble.py'
+      - 'research/math-fleet/workers/w104/runs/degree46/positive-base23.csv'
+permissions:
+  contents: read
+env:
+  ROOT: research/math-fleet/workers/w104/runs
+jobs:
+  slice:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        slot: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree46
+            research/math-fleet/workers/w104/runs/quadratic-census
+      - name: Check the accepted base restriction and select one inverse representative
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' 8e9b9334a56d1891f2420bbb02b7330004fc1c6f2d4a4255dec3a3be62f9ce8b "$ROOT/degree46/positive-base23.csv" | sha256sum -c -
+          python3 "$ROOT/degree46/select_base.py" "$ROOT/degree46/positive-base23.csv" ${{ matrix.slot }} "$RUNNER_TEMP/slice"
+      - name: Generate and independently replay every six-input rejection
+        run: |
+          set -euo pipefail
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror "$ROOT/quadratic-census/two_slice.cpp" -o "$RUNNER_TEMP/two_slice"
+          c++ -O3 -std=c++17 -Wall -Wextra -Werror "$ROOT/quadratic-census/replay.cpp" -o "$RUNNER_TEMP/replay"
+          python3 "$ROOT/quadratic-census/stream_projection.py" 23 0x21 auto "$RUNNER_TEMP/slice/base.csv" "$RUNNER_TEMP/two_slice" "$RUNNER_TEMP/replay" "$RUNNER_TEMP/slice"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: degree46-slice-${{ matrix.slot }}
+          path: ${{ runner.temp }}/slice/
+  assemble:
+    if: github.repository == 'tharunekam/math-work'
+    needs: slice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/degree46
+            research/math-fleet/workers/w104/runs/quadratic-census
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          path: ${{ runner.temp }}/input
+          pattern: degree46-slice-*
+      - name: Restore every inverse orientation and check the classical family count
+        run: python3 "$ROOT/degree46/assemble.py" "$RUNNER_TEMP/input" "$RUNNER_TEMP/out" "$ROOT/degree46/positive-base23.csv"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: degree46-lift-residuals
+          path: ${{ runner.temp }}/out/

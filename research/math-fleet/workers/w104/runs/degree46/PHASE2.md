@@ -1,0 +1,9 @@
+# Degree 46, restriction and lift
+
+The 12 signed-digest workflow archives from run 47503695638 reassemble in strict ascending order to a 356,960-row degree-23 census. Independent C++ arithmetic checked a generator of the full multiplicative group, every six-point rejection, all derivative values of each retained power and every unit residue. All 47 surviving base representatives have differential uniformity two. The other 356,913 have six-point exclusions. Exactly 8,210,080 unit residues occur.
+
+The complete CSV has SHA-256 15799d329dcc203fb96f1431594cb9664155fc6503ed0f5aca1aa26d03f6b5ac. The included positive-base23.csv has SHA-256 8e9b9334a56d1891f2420bbb02b7330004fc1c6f2d4a4255dec3a3be62f9ce8b. The per-part byte digests and artifact IDs identify the initial computation. The local independent check is kept separately from the hosted Python aggregate verdict.
+
+Write q=2²³. After restriction there are 47·φ(q+1)/2 = 131,421,494 normalized degree-46 classes. Inverting each unit permutes its base representatives in 23 reciprocal pairs plus one fixed representative. Thus 24 base rows suffice. Each has 2,796,202 torus representatives. The workflow runs the earlier exact two-slice sieve and independent full-field replay once for each of these rows. For any untested orientation whose inverse was rejected, invariance of the differential spectrum under inverse permutation gives the exclusion. The aggregate compares both orientations where both were tested and reconstructs every remaining class. The 45 known classical orbits must all survive. Any remaining nonstandard classes require additional full-field six-input evidence.
+
+The scripts check the coordinate formula against a direct Frobenius-orbit enumeration in complete small fields and a deterministic sample in degree 46. A finite degree-46 value will require the completed lift and all remaining full-field checks.
