@@ -11,7 +11,8 @@ MODULES = {
     "ErdosFirstMomentExternal": 0,
     "RamseyBounds": 13,
     "ErdosFirstMomentFinite": 3,
-    "ErdosFirstMomentAnalytic": 3
+    "ErdosFirstMomentAnalytic": 3,
+    "ErdosFirstMomentLinear": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
