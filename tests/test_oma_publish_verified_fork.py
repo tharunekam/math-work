@@ -170,7 +170,7 @@ class VerifiedForkTests(TestCase):
         state = {}
         self.assertFalse(publisher.verified_fork_current("math-work", "fork", entry, self.upstream, state, "state"))
         native.assert_called_once_with("fork", self.upstream["head"], "state", state)
-        fresh.assert_called_once_with("fork", True)
+        fresh.assert_called_once_with("fork", False)
 
     def test_unreadable_native_inventory_keeps_the_release_held(self):
         entry = self.enroll()
@@ -182,27 +182,31 @@ class VerifiedForkTests(TestCase):
 
 
 class VerifiedGitPriorityTests(TestCase):
+    def history(self, state_dir):
+        oma = state_dir / "fixture"
+        oma.mkdir()
+        publisher.git(oma, "init", "--quiet")
+        publisher.git(oma, "config", "user.name", "Test")
+        publisher.git(oma, "config", "user.email", "test@example.invalid")
+        proofs = oma / "proofs"
+        proofs.mkdir()
+        old, new, leaf = (proofs / name for name in ["Ancestor.lean", "Replacement.lean", "Leaf.lean"])
+        old.write_text("example : True := trivial\n")
+        def commit(message):
+            publisher.git(oma, "add", "-A")
+            publisher.git(oma, "commit", "-q", "-m", message)
+            return publisher.git_text(oma, "rev-parse", "HEAD")
+        first = commit("initial")
+        old.rename(new)
+        renamed = commit("rename")
+        leaf.write_text("example : 1 = 1 := rfl\n")
+        final = commit("leaf")
+        return oma, first, renamed, final
+
     def test_revised_pr_base_invalidates_the_native_cache_and_renames_protect_both_paths(self):
         with tempfile.TemporaryDirectory() as tmp:
             state_dir = Path(tmp)
-            oma = state_dir / "fixture"
-            oma.mkdir()
-            publisher.git(oma, "init", "--quiet")
-            publisher.git(oma, "config", "user.name", "Test")
-            publisher.git(oma, "config", "user.email", "test@example.invalid")
-            proofs = oma / "proofs"
-            proofs.mkdir()
-            old, new, leaf = (proofs / name for name in ["Ancestor.lean", "Replacement.lean", "Leaf.lean"])
-            old.write_text("example : True := trivial\n")
-            def commit(message):
-                publisher.git(oma, "add", "-A")
-                publisher.git(oma, "commit", "-q", "-m", message)
-                return publisher.git_text(oma, "rev-parse", "HEAD")
-            first = commit("initial")
-            old.rename(new)
-            renamed = commit("rename")
-            leaf.write_text("example : 1 = 1 := rfl\n")
-            final = commit("leaf")
+            oma, first, renamed, final = self.history(state_dir)
             state = {}
             with mock.patch.object(publisher, "verified_batch_revisions",
                                    side_effect=[{14: (renamed, final)}, {}, {14: (first, final)}, {}]):
@@ -220,6 +224,31 @@ class VerifiedGitPriorityTests(TestCase):
                     {14: (renamed, final)}, {14: (renamed, "a" * 40)}]), mock.patch.object(publisher, "git", offline):
                 with self.assertRaisesRegex(publisher.Unavailable, "new head unavailable"):
                     publisher.verified_git_batch_paths(oma, first, state_dir, state)
+
+    def test_recovers_missing_parents_from_a_shallow_alternate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            state_dir = Path(tmp)
+            origin, first, middle, head = self.history(state_dir)
+            publisher.git(origin, "config", "uploadpack.allowFilter", "true")
+            publisher.git(origin, "config", "uploadpack.allowAnySHA1InWant", "true")
+            shallow = state_dir / "shallow"
+            publisher.run("git", "clone", "--quiet", "--depth=1", origin.as_uri(), str(shallow))
+            publisher.git(shallow, "fetch", "--quiet", "--depth=1", "origin", first)
+            self.assertTrue(publisher.local_commit(shallow, first))
+            self.assertTrue(publisher.local_commit(shallow, head))
+            self.assertFalse(publisher.local_commit(shallow, middle))
+            real_git, refetches = publisher.git, []
+            def fixture_remote(repo, *args, **kwargs):
+                if "--refetch" in args:
+                    refetches.append(args)
+                    args = tuple(origin.as_uri() if arg == "origin" else arg for arg in args)
+                return real_git(repo, *args, **kwargs)
+            with mock.patch.object(publisher, "verified_batch_revisions", side_effect=[{3: (first, head)}, {}]), \
+                    mock.patch.object(publisher, "git", fixture_remote):
+                paths = publisher.verified_git_batch_paths(shallow, first, state_dir, {})
+            self.assertEqual(paths, {"proofs/Ancestor.lean", "proofs/Replacement.lean", "proofs/Leaf.lean"})
+            self.assertEqual(len(refetches), 1)
+            self.assertEqual(refetches[0][-2:], (first, head))
 
     def test_rest_fallback_requires_the_complete_upstream_roster(self):
         with tempfile.TemporaryDirectory() as tmp:
