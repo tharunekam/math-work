@@ -105,6 +105,99 @@ theorem exhausts (p : Site) (hg : regular p) :
             simp [signature]
             omega
 
+def form (j : Nat) (p : Site) : Int :=
+  match j with
+  | 0 => 2*p.1-p.2
+  | 1 => p.1-p.2
+  | 2 => p.1-2*p.2
+  | 3 => -p.2
+  | 4 => -p.1-p.2
+  | _ => -p.1
+
+def weight : Nat → Int
+  | 0 => 1
+  | 1 => 3
+  | 2 => 3
+  | 3 => 9
+  | 4 => 9
+  | _ => 27
+
+def digitProjection (p : Site) (j : Nat) := polar p (stretch j (1,0))
+
+private theorem six_cases {j : Nat} (h : j<6) :
+    j=0 ∨ j=1 ∨ j=2 ∨ j=3 ∨ j=4 ∨ j=5 := by omega
+
+theorem projection_form (p : Site) (j : Nat) (hj : j<6) :
+    digitProjection p j=weight j * form j p := by
+  rcases six_cases hj with h|h|h|h|h|h <;> subst j <;>
+    simp [digitProjection,form,weight,stretch,step,polar] <;> omega
+
+theorem projection_period (p : Site) (j : Nat) :
+    digitProjection p (j+6)=(-27)*digitProjection p j := by
+  unfold digitProjection
+  rw [six_period]
+  dsimp [scaled,polar]
+  grind
+
+private theorem signature_get (p : Site) (j : Nat) (hj : j<6) :
+    (signature p).getD j false=decide (0<form j p) := by
+  rcases six_cases hj with h|h|h|h|h|h <;> subst j <;> rfl
+
+theorem signature_at (p q : Site) (eq : signature p=signature q) (j : Nat) (hj : j<6) :
+    0<form j p ↔ 0<form j q := by
+  have bits := congrArg (fun l : List Bool => l.getD j false) eq
+  change (signature p).getD j false=(signature q).getD j false at bits
+  rw [signature_get p j hj,signature_get q j hj] at bits
+  constructor
+  · intro h
+    exact of_decide_eq_true (bits.symm.trans (decide_eq_true h))
+  · intro h
+    exact of_decide_eq_true (bits.trans (decide_eq_true h))
+
+private theorem regular_nonzero (p : Site) (hg : regular p) (j : Nat) (hj : j<6) :
+    form j p ≠ 0 := by
+  obtain ⟨a,b,c,d,e,f⟩ := hg
+  rcases six_cases hj with h|h|h|h|h|h <;> subst j <;> simp [form] <;> omega
+
+theorem agrees_with_regular_perturb (p : Site) (j : Nat) (hj : j<6) (ne : form j p≠0) :
+    0<form j p ↔ 0<form j (perturb p) := by
+  rcases six_cases hj with h|h|h|h|h|h <;> subst j <;>
+    simp [form,perturb,plus,scaled] at ne ⊢ <;> omega
+
+theorem positive_weight (j : Nat) (hj : j<6) : 0<weight j := by
+  rcases six_cases hj with h|h|h|h|h|h <;> subst j <;> decide
+
+theorem digit_nonzero_of_regular (p : Site) (hg : regular p) (j : Nat) : digitProjection p j≠0 := by
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    by_cases small : j<6
+    · rw [projection_form p j small]
+      have a := positive_weight j small
+      have b := regular_nonzero p hg j small
+      intro h
+      rcases Int.mul_eq_zero.mp h with h|h <;> omega
+    · have eq : j=(j-6)+6 := by omega
+      have previous := ih (j-6) (by omega)
+      rw [eq,projection_period]
+      omega
+
+theorem projection_agrees (p q : Site) (hp : regular p) (hq : regular q)
+    (eq : signature p=signature q) (j : Nat) :
+    0<digitProjection p j ↔ 0<digitProjection q j := by
+  induction j using Nat.strongRecOn with
+  | ind j ih =>
+    by_cases small : j<6
+    · rw [projection_form p j small,projection_form q j small]
+      have signs := signature_at p q eq j small
+      rcases six_cases small with h|h|h|h|h|h <;> subst j <;> simp [weight] <;> omega
+    · have jj : j=(j-6)+6 := by omega
+      have old := ih (j-6) (by omega)
+      have pz := digit_nonzero_of_regular p hp (j-6)
+      have qz := digit_nonzero_of_regular q hq (j-6)
+      rw [jj,projection_period,projection_period]
+      omega
+
 end Erdos132.EisensteinNormalSectors
 
 #print axioms Erdos132.EisensteinNormalSectors.exhausts
+#print axioms Erdos132.EisensteinNormalSectors.projection_agrees
