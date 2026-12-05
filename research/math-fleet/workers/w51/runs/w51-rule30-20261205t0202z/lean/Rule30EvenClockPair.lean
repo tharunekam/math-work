@@ -20,12 +20,12 @@ theorem odds_recover {x y : Rows} (hx : Follows x) (hy : Follows y)
   have sy : Follows (fun t j => y t (j+1)) := by
     intro u j
     exact hy u (j+1)
-  have rec := even_coordinates_recover sx sy t m
+  have recover := even_coordinates_recover sx sy t m
     (fun h hh => odds ⟨h, by omega⟩) (fun h _ => right h)
   intro j hj
   cases j with
   | zero => exact left
-  | succ j => exact rec j (by omega)
+  | succ j => exact recover j (by omega)
 
 private theorem next_rest {x y : Rows} (hx : Follows x) (hy : Follows y)
     (t m : ℕ) (row : ∀ j, j ≤ 2*m+2 → x t j = y t j) :
@@ -45,7 +45,8 @@ theorem fork_erases {x y : Rows} (hx : Follows x) (hy : Follows y)
   have h := even_boundary_parity hx hy (t+1) (m+1) left fork
     (fun j hj hb => next_rest hx hy t m row j hj (by omega))
   rw [show 2*(m+1)=2*m+2 by omega, right] at h
-  cases y (t+1+(m+1)) (2*m+2) <;> exact h.symm
+  generalize y (t+1+(m+1)) (2*m+2) = bit at h
+  cases bit <;> exact h.symm
 
 private theorem row_next {x y : Rows} (hx : Follows x) (hy : Follows y)
     (t m : ℕ) (row : ∀ j, j ≤ 2*m+2 → x t j = y t j)
@@ -82,7 +83,9 @@ theorem paired_trace {x y u v : Rows} (hx : Follows x) (hy : Follows y)
         by_contra ne
         have neU : u (t+1) 1 ≠ v (t+1) 1 := by
           rw [oppX, oppY]
-          cases x (t+1) 1 <;> cases y (t+1) 1 <;> simp_all
+          intro same
+          apply ne
+          simpa using congrArg (fun b : Bool => !b) same
         have eraseX := fork_erases hx hy t m ih.1 (lx _) (rx _) ne
         have eraseU := fork_erases hu hv t m ih.2 (lu _) (ru _) neU
         rcases observe t with h | h
@@ -133,8 +136,8 @@ theorem phase_card (n m : ℕ) (z w : Fin n → Rows)
     apply distinct
     exact paired_trace (lawZ a) (lawZ b) (lawW a) (lawW b) m lx lu rx ru
       (opp a) (opp b) (observe a)
-      (odds_recover (lawZ a) (lawZ b) 0 m (lx 0) (fun h => rx h) eZ)
-      (odds_recover (lawW a) (lawW b) 0 m (lu 0) (fun h => ru h) eW)
+      (odds_recover (lawZ a) (lawZ b) 0 m (lx 0) (fun h => by simpa only [Nat.zero_add] using rx h) eZ)
+      (odds_recover (lawW a) (lawW b) 0 m (lu 0) (fun h => by simpa only [Nat.zero_add] using ru h) eW)
   have count := Fintype.card_le_of_injective encode inj
   simpa using count
 

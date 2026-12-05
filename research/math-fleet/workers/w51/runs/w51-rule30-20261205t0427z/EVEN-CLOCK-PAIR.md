@@ -44,3 +44,52 @@ unchanged. No root filing.
 Source: integrated checker module Rule30EvenClockPair.lean. The checker
 receipt for this source is pending at this commit; previous complete
 verified archive is 6a06cc08cc5413fdac02dab2a3f0f8d87551e655.
+
+## Transport to actual dyadic Lucas coefficients
+
+The even-strip observation is exactly a characteristic on the physical
+singleton orbit. Set R_d(t) = x_t(t-d), with absolute right depth d.
+For a moving-west strip whose coordinate zero is diagonal i, the ray
+whiteParity at age T and length r is XOR_{s<r} (1+R_{2T-i-2}(T+s)).
+Thus for r=2^h, h>0, the parity is Delta^{r-1} R_{2T-i-2}(T)
+over F_2: all binomial coefficients of order r-1 are odd, and r is
+even. No spatially shifted surrogate seed is used.
+
+Every finite actual western collar eventually has a common power-of-two
+period P (the established diagonal stabilization recurrence). If a
+paired erasure occurs at some late T=c, its two erasures persist at
+c+P*k and c+Q+P*k for all k>=0. For H=2^K divisible by P this includes
+c+H and c+Q+H for every sufficiently large K. The two physical depth
+indices are d=2H+2c-i-2 and d'=d+2Q.
+
+Using the sponsor's [Rule30SameAgeLucasCarry](https://github.com/WolframInstitute/Rule30PrizeKit/blob/4ccbd62691332643e485fcc55dbe79f15dde3252/lean/Ruliology/CellularAutomata/Rule30SameAgeLucasCarry.lean),
+band(K,d,v)=Delta^v R_d(H) when v<H and 2v<d. The forward shift
+operator E satisfies E=I+Delta in F_2. Hence, for the constant c,
+Delta^{r-1} R_d(H+c) =
+XOR_{u submask c} band(K,d,r-1+u). This is zero at the paired erasure.
+The second zero is the analogous sum with c+Q and d'. For all
+sufficiently large K the vacuum and fit inequalities hold for both sums,
+since the offsets are at most c+Q+r-1, independent of H, whereas d
+grows like 2H. Consequently a too-short even strip around the doubled
+clock forces two explicit finite-submask high-band cancellations at
+every sufficiently large dyadic age, at fixed offsets from the
+western edge. This is a necessary condition, not a proof of nonzero
+carry at d=H+r (the physical center). The unresolved step is to
+control these actual nonlinear bands, not to assume either erasure
+or persistence in an arbitrary driven east.
+
+The transport module Rule30EvenClockLucas.lean formalizes forward
+differences, the dyadic window identity, exact right-ray depth, and
+arithmetic persistence of double erasure. The last shift-operator
+expansion into the sponsor's band notation is the mathematical
+derivation above; it is not a dependency of the Lean declarations.
+
+## Verification correction
+
+First build 47479484094 (source 7b37a650f2f7af76200c8c850f88aea6190b6d98)
+rejected the new module for reserved identifier rec, missing reductions
+of Boolean case splits and zero-add coercions. No new declaration
+was accepted in that build. The old helpers still passed. The present
+source fixes those exact elaboration failures and adds the physical
+Lucas transport. Await the new actual checker receipt before treating
+any new declaration as accepted.
