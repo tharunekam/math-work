@@ -291,3 +291,7 @@ Check the exact quantitative gain for arbitrary prescribed unequal sizes The new
 ## Three separated split-prime blocks: finite actual witness
 
 The [generation-3 experiment](research/continuations/lts-w32-20261205t024814z/README.md) checks complete squared palettes of sparse balanced Gaussian masks, including an exact six-per-color example with four norms and no common rational prime divisor. The finite certificate is staged for the pinned checker; no scaling or little-o claim follows.
+
+## Clean three-block finite witness receipt
+
+[Run 47470111315](checks/run-47470111315/README.md) verified 379 declarations with zero errors and zero Lean warnings. The exact finite F(6) ≤ 4 certificate passes on the pinned source; no balanced asymptotic theorem or official root verdict follows.
