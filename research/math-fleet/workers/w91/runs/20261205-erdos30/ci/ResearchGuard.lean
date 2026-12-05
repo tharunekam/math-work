@@ -1,0 +1,176 @@
+import GridSharpness
+import PrimePowerEmptyArc
+import BoseEmptyWindow
+import GridPuncture
+import EmptyArcLift
+import CyclicCropBound
+import CyclicCropVariance
+import BoseSevenCompression
+import PrimePowerFourierWindows
+import WindowApplication
+import BoseFourierRuler
+import IntervalCharacter
+import WindowOscillation
+import CubicPsdTools
+import FiniteSidonChecks
+import SingerCompression
+import InvolutionCubicOrbit
+import DisplacementPlateau
+import SpatialGramIdentity
+import WindowCorrelation
+import MissingDifferenceLocalizer
+import SingerBoundary
+import PrimePowerIntervals
+import PrimePowerSurplus
+import BoseRelativeDifference
+import CyclicWindowSurplus
+import CyclicWindowLower
+import BoseChowlaField
+import CyclicBoundary
+
+#print axioms W38.CubicPsd.squareEnergy_nonneg
+#print axioms W38.CubicPsd.abs_mul_le_mean_square
+#print axioms W38.CubicPsd.abs_quadratic_le_of_abs_row_sum
+#print axioms W38.CubicPsd.quadratic_add
+#print axioms W38.CubicPsd.perturbation_lower_bound
+#print axioms W38.CubicPsd.nonneg_after_perturbation
+#print axioms W38.CubicPsd.sum_centered_eq_zero
+#print axioms W38.CubicPsd.affine_normalization
+
+#print axioms W38.FiniteSidonChecks.marks_strictMono
+#print axioms W38.FiniteSidonChecks.positive_difference_unique
+#print axioms W38.FiniteSidonChecks.positiveDifferences_exact
+#print axioms W38.FiniteSidonChecks.missing_six
+#print axioms W38.FiniteSidonChecks.five_present
+#print axioms W38.FiniteSidonChecks.no_cyclic_extension
+
+#print axioms W38.SingerCompression.singer_cyclic_difference_unique
+#print axioms W38.SingerCompression.singer_cyclic_difference_complete
+#print axioms W38.SingerCompression.singer_strictMono
+#print axioms W38.SingerCompression.retained_deleted_partition
+#print axioms W38.SingerCompression.deletions_nonadjacent
+#print axioms W38.SingerCompression.exact_position_map
+#print axioms W38.SingerCompression.exact_merged_gaps
+#print axioms W38.SingerCompression.replacement_bounds
+#print axioms W38.SingerCompression.exact_new_gaps
+#print axioms W38.SingerCompression.output_gap_identity
+#print axioms W38.SingerCompression.output_strictMono
+#print axioms W38.SingerCompression.output_sum_unique
+#print axioms W38.SingerCompression.output_differences_exact
+#print axioms W38.SingerCompression.exact_compression_lengths
+#print axioms W38.SingerCompression.exact_repair_budget
+#print axioms W38.SingerCompression.every_unit_dilation_window_cap
+#print axioms W38.SingerCompression.no_six_mark_window
+
+#print axioms Erdos30Lower.involution_commuting_with_order_three_not_conjugate
+
+#print axioms Erdos30Lower.unitDropOrZero_of_stationary_only_zero
+#print axioms Erdos30Lower.unitDropOrZero_antitone_add
+#print axioms Erdos30Lower.unitDropOrZero_antitone
+#print axioms Erdos30Lower.unitDropOrZero_shape
+
+#print axioms W38.SpatialQuartic.sum_square
+#print axioms W38.SpatialQuartic.incidence_quadratic_identity
+#print axioms W38.SpatialQuartic.pair_inter_card
+#print axioms W38.SpatialQuartic.incidence_pair_overlap
+#print axioms W38.SpatialQuartic.two_uniform_edge_disjoint_gram_identity
+#print axioms W38.SpatialQuartic.four_phase_pair_frame
+
+#print axioms W38.SingerWindows.sum_score
+#print axioms W38.SingerWindows.score_gram
+#print axioms W38.SingerWindows.centered_score_gram
+#print axioms W38.SingerWindows.mem_translatedColumn
+#print axioms W38.SingerWindows.translatedColumn_card
+#print axioms W38.SingerWindows.translatedColumn_pair
+#print axioms W38.SingerWindows.perfect_difference_window_correlation
+
+#print axioms W38.MissingDifferenceLocalizer.lag_start_unique
+#print axioms W38.MissingDifferenceLocalizer.pairStatistic_boolean
+#print axioms W38.MissingDifferenceLocalizer.missing_localizer_eq_square
+#print axioms W38.MissingDifferenceLocalizer.affine_localizer_nonneg
+#print axioms W38.MissingDifferenceLocalizer.eval_occurrence
+#print axioms W38.MissingDifferenceLocalizer.eval_affinePoly
+#print axioms W38.MissingDifferenceLocalizer.edge_square_conserved
+#print axioms W38.MissingDifferenceLocalizer.occurrence_square_conserved
+#print axioms W38.MissingDifferenceLocalizer.cubic_square_eq_quartic_moment
+#print axioms W38.MissingDifferenceLocalizer.negative_quartic_forbids_extension
+#print axioms W38.MissingDifferenceLocalizer.no_normalized_sos_certificate
+
+#print axioms W38.SingerBoundary.eq_or_endpoints
+#print axioms W38.SingerBoundary.closed_period_isSidon
+#print axioms W38.SingerBoundary.adjoin_period_isSidon
+#print axioms W38.SingerBoundary.card_add_one_le_maxSidonSubsetCard
+
+#print axioms W38.SingerBoundary.card_add_one_le_interval_of_cyclic_sidon
+
+#print axioms W38.BoseChowlaField.shifted_product_pairs
+#print axioms W38.BoseChowlaField.shifted_injective
+#print axioms W38.BoseChowlaField.shifted_range_sidon
+#print axioms W38.BoseChowlaField.exists_unit_sidon
+#print axioms W38.BoseChowlaField.field_card_square_lower
+#print axioms W38.BoseChowlaField.primePower_square_lower
+#print axioms W38.BoseChowlaField.prime_square_lower
+
+#print axioms W38.BoseChowlaField.quadratic_ruler_data
+
+#print axioms W38.SingerWindows.cyclic_window_lower
+
+#print axioms W38.PrimePowerIntervals.max_interval_mono
+#print axioms W38.PrimePowerIntervals.finite_field_window
+#print axioms W38.PrimePowerIntervals.prime_power_window
+#print axioms W38.PrimePowerIntervals.lower_deficit_le_prime_power_distance
+
+#print axioms W38.SingerWindows.cyclic_window_strip_lower
+#print axioms W38.SingerWindows.cyclic_window_surplus
+
+#print axioms W38.PrimePowerIntervals.field_strip_lower
+#print axioms W38.PrimePowerIntervals.prime_power_strip_lower
+#print axioms W38.PrimePowerIntervals.extra_mark_inside_gap
+#print axioms W38.BoseRelativeDifference.baseUnits_injective
+#print axioms W38.BoseRelativeDifference.shifted_sub_ne_base
+#print axioms W38.BoseRelativeDifference.difference_injective_offDiag
+#print axioms W38.BoseRelativeDifference.offDiag_image_eq_compl
+#print axioms W38.BoseRelativeDifference.faithful_character_norm_sq
+#print axioms W38.BoseRelativeDifference.exists_sidon_faithful_ruler
+#print axioms W38.WindowOscillation.upper_spectral_defect
+#print axioms W38.WindowOscillation.lower_spectral_defect
+#print axioms W38.WindowOscillation.character_window_extrema
+#print axioms W38.WindowOscillation.shifted_window_character_sum
+#print axioms W38.WindowOscillation.shifted_window_count_character_sum
+#print axioms W38.IntervalCharacter.negative_character_re
+#print axioms W38.IntervalCharacter.half_le_character_re
+#print axioms W38.IntervalCharacter.short_interval_norm_lower
+#print axioms W38.BoseFourierRuler.transport_ruler
+#print axioms W38.BoseFourierRuler.finite_field_ruler
+#print axioms W38.BoseFourierRuler.prime_power_ruler
+#print axioms W38.WindowOscillation.cyclic_window_fourier_lower
+#print axioms W38.WindowOscillation.complementary_interval_norm
+#print axioms W38.WindowOscillation.cyclic_window_complementary_lower
+#print axioms W38.WindowOscillation.complementary_gap_gain
+#print axioms W38.PrimePowerFourierWindows.prime_power_gap_gain
+#print axioms W38.WindowOscillation.complementary_integer_gain
+#print axioms W38.PrimePowerFourierWindows.two_extra_marks
+#print axioms W38.WindowOscillation.integer_gain_of_mass_bound
+#print axioms W38.PrimePowerFourierWindows.prime_power_integer_gain
+#print axioms W38.PrimePowerFourierWindows.powers_of_two_window
+#print axioms W38.BoseSevenCompression.initial_is_parent_lift
+#print axioms W38.BoseSevenCompression.compressed_sum_unique
+#print axioms W38.BoseSevenCompression.order_preserved
+#print axioms W38.BoseSevenCompression.full_parent_crops
+#print axioms W38.BoseSevenCompression.crop_and_compressed_spans
+#print axioms W38.BoseSevenCompression.minimum_span_in_order
+#print axioms W38.CyclicCropVariance.sidon_translate_second_moment
+#print axioms W38.CyclicCropVariance.cyclic_window_second_moment
+#print axioms W38.CyclicCropVariance.all_parent_crop_bound
+#print axioms W38.CyclicCropVariance.more_than_half_density
+#print axioms W38.WindowOscillation.window_count_le_extremum
+#print axioms W38.SingerWindows.full_ruler_from_empty_arc
+#print axioms W38.GridPuncture.exists_avoiding_linear_forms
+#print axioms W38.GridPuncture.exists_avoiding_linear_forms_of_lt
+#print axioms W38.BoseEmptyWindow.quadratic_empty_arc
+#print axioms W38.PrimePowerEmptyArc.finite_field_square_predecessor
+#print axioms W38.PrimePowerEmptyArc.prime_power_square_predecessor
+#print axioms W38.GridSharpness.mem_forms
+#print axioms W38.GridSharpness.card_forms
+#print axioms W38.GridSharpness.represents_every_scalar
+#print axioms W38.GridSharpness.ray_parameters

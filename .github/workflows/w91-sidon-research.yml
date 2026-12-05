@@ -1,0 +1,88 @@
+name: w91 Sidon research kernel
+on:
+  push:
+    branches:
+      - research/math-fleet/w91
+    paths:
+      - .github/workflows/w91-sidon-research.yml
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/upper/CubicPsdTools.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/upper/FiniteSidonChecks.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/upper/SpatialGramIdentity.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCompression.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/InvolutionCubicOrbit.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/WindowCorrelation.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/DisplacementPlateau.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/ci/ResearchGuard.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/upper/MissingDifferenceLocalizer.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerBoundary.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CyclicBoundary.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseChowlaField.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CyclicWindowLower.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/PrimePowerIntervals.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CyclicWindowSurplus.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/PrimePowerSurplus.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseRelativeDifference.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/WindowOscillation.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/IntervalCharacter.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseFourierRuler.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/WindowApplication.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/PrimePowerFourierWindows.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/ci/VerifiedCoreGuard.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseSevenCompression.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CyclicCropVariance.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/CyclicCropBound.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/EmptyArcLift.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/GridPuncture.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/BoseEmptyWindow.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/PrimePowerEmptyArc.lean
+      - research/math-fleet/workers/w91/runs/20261205-erdos30/lower/GridSharpness.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: w91-sidon-research-kernel
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check out the exact research commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - name: Check out pinned Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Get pinned Mathlib dependencies
+        working-directory: formal
+        run: lake exe cache get
+      - name: Build pinned Sidon definitions
+        working-directory: formal
+        run: lake build FormalConjecturesForMathlib.Combinatorics.Basic
+      - name: Check exact sources and axiom closure
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/ci/check_research.py --fc "$GITHUB_WORKSPACE/formal" --lean "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --results "$GITHUB_WORKSPACE/results"
+      - name: Preserve standalone research receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w91-sidon-research-kernel-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
