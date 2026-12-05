@@ -16,7 +16,7 @@ These series converge absolutely on |z|=ρ. Write B_N=c∫|G(ρe^{iθ})| dθ/(2�
 
     C_h = Σ_{a∈A, a+h∈A} ρ^(2a+h).
 
-The following bound is exact for all N. The positive part of x is denoted x₊.
+The following inequality holds for every N. The positive part of x is denoted x₊.
 
     Σ_{n≥0} (r(n)−c H_n)² ρ^(2n)
         ≥ (C₀−B_N)₊² + 2 Σ_{h≥1}(C_h−B_N)₊².                (1)
@@ -38,3 +38,15 @@ It follows from (1) that the weighted squared error divided by M² has liminf at
 The square-root lower bound alone is classical. Erdős–Sárközy, *Problems and results on additive properties of general sequences II*, review the mean-square bound on p. 201. Chen–Tang, *On a theorem of Erdős and Sárközy*, Theorem 1, prove the pointwise limsup constant at least 1. Formula (1) keeps the individual repeated-gap contributions that disappear when only the zero frequency is used. The arithmetic-progression exclusion is a consequence of the witness hypothesis. It neither gives a witness nor excludes arbitrary sets.
 
 Sources: https://www.renyi.hu/~p_erdos/1986-12.pdf and https://doi.org/10.5486/pmd.2013.5536 .
+
+## The macroscopic gap distribution in square mean
+
+There is a stronger constraint on gaps comparable with N. Let D_N(s) take the value C_|h| / log N on [(h−1/2)/N, (h+1/2)/N) for each integer h. Then D_N converges in L²(ℝ,ds) to c times the inverse Fourier transform of (1+t²)^(-1/2), under the convention that the forward transform is ∫f(s)exp(ist)ds. Equivalently the limiting profile is c K₀(|s|)/π, with its value at zero immaterial. This describes a root-mean-square distribution of actual weighted gap counts, including their normalization.
+
+For the proof, write g_h for the h-th circle Fourier coefficient of |G(ρe^{iθ})|. The pointwise contraction ||F|²−c|G||≤|F²−cG| and Parseval give
+
+    Σ_{h∈ℤ} |C_|h|−c g_h|² ≤ Σ_{n≥0}(r(n)−cH_n)²ρ^(2n) = o(N log² N).
+
+It remains to determine the limit of the step function U_N with values g_h/log N. On the principal interval |t|≤πN set V_N(t)=|G(ρe^{it/N})|/(N log N); extend V_N by zero. The bounds for G above give V_N(t)≤C/(1+|t|) independently of N≥2. For fixed t, N(1−exp((-1+it)/N))→1−it and the principal logarithm divided by log N tends to −1. Consequently V_N→(1+t²)^(-1/2) in L² by dominated convergence.
+
+The Fourier transform of U_N on a fixed compact t interval is sinc(t/(2N)) V_N(t) for sufficiently large N, where sinc(u)=sin(u)/u, sinc(0)=1. Indeed the integral on each step gives the sinc factor and the remaining sum is the circle Fourier series of |G|. For fixed ρ this function is smooth: −log(1−z) has no zero on |z|=ρ, so its modulus has an absolutely convergent Fourier series there. Parseval also gives ∥U_N∥₂²=(2π)⁻¹∫ V_N(t)²dt. Thus the transformed U_N converge in L² on compact sets, and their total L² norms converge to that of the indicated transform limit. Compact approximation of the limit and equality of limiting norms give global L² convergence. Plancherel and the preceding coefficient inequality finish the proof. The transform description suffices without using the Bessel-function identity.
