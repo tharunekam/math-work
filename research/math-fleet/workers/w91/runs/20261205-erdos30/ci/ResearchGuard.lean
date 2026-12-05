@@ -7,6 +7,7 @@ import SingerSignedDensity
 import SingerLagDeficit
 import UniformSpacingBridge
 import CyclicSpacingDefect
+import SingerCyclicLags
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -394,3 +395,11 @@ import CyclicBoundary
 #print axioms W91.CyclicSpacingDefect.inside_block
 #print axioms W91.CyclicSpacingDefect.coarse_threshold
 #print axioms W91.CyclicSpacingDefect.normalized_gap
+#print axioms W91.SingerCyclicLags.exists_ordered_labels
+#print axioms W91.SingerCyclicLags.sum_distance
+#print axioms W91.SingerCyclicLags.distance_eq_sum_gaps
+#print axioms W91.SingerCyclicLags.distance_bounds
+#print axioms W91.SingerCyclicLags.lag_injective
+#print axioms W91.SingerCyclicLags.normalized_mean
+#print axioms W91.SingerCyclicLags.nine_lag_facts
+#print axioms W91.SingerCyclicLags.nine_lags_of_finset
