@@ -4,6 +4,7 @@ on:
     branches: [verification/w16-erdos77-binary-local-20261205]
     paths:
       - '.github/workflows/w16-ramsey-numeric-lower.yml'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/port_first_moment.py'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMomentFinite.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosRamseyModel.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosAlterationCertificate.lean'
@@ -89,6 +90,7 @@ jobs:
           cp published/ProbMethodCombinatorics/Ramsey.lean stage/ErdosFirstMomentExternal.lean
           cp "prerequisite/$RESEARCH/RamseyBounds.Checkpoint3.lean" stage/RamseyBounds.lean
           printf '%s  %s\n' 1f8a9fc49f7d597c52ecdadfb27a67c4fb822468a71ac851c99b988f33162777 stage/ErdosFirstMomentExternal.lean 355fa2e3893b64436b071f82b222f5b50ab000afcf47703f6ed3fbc2894353f1 stage/RamseyBounds.lean | sha256sum --check
+          python3 "evidence/$RESEARCH/checkpoints/binary_local/port_first_moment.py" stage/ErdosFirstMomentExternal.lean results/external-lean4331-port.json
           cp published/lean-toolchain results/external-original-lean-toolchain
           cp published/lake-manifest.json results/external-original-lake-manifest.json
           for mod in ErdosFirstMomentFinite ErdosRamseyModel ErdosAlterationCertificate ErdosCentralUpper ErdosNumericLower002 ErdosNumericLower018 ErdosNumericLower034 ErdosNumericLower050 ErdosNumericLower066 ErdosNumericLower082 ErdosNumericLower098 ErdosNumericLower114; do

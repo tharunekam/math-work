@@ -9,6 +9,7 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridOverlap.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridDensity.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridVariance.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyGridBound.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_grid_transversals.py'
 permissions:
   contents: read
@@ -57,7 +58,7 @@ jobs:
           jq -er '.packages[] | [.name,.rev] | @tsv' formal/lake-manifest.json > results/package-pins.tsv
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          for mod in RamseyGridTransversals RamseyGridSecondMoment RamseyGridOverlap RamseyGridDensity RamseyGridVariance; do
+          for mod in RamseyGridTransversals RamseyGridSecondMoment RamseyGridOverlap RamseyGridDensity RamseyGridVariance RamseyGridBound; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           sha256sum stage/*.lean > results/source.sha256

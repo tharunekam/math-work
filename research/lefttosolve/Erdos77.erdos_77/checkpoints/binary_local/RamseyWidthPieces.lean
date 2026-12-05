@@ -95,7 +95,7 @@ private theorem fn_term {n : Nat} (f : Fin n→Nat) (i : Fin n) : f i≤fnSum n 
 private theorem fn_pair {n : Nat} (f : Fin n→Nat) (i j : Fin n) (ne:i≠j) : f i+f j≤fnSum n f := by
   unfold fnSum
   simpa only [dif_pos i.isLt,dif_pos j.isLt] using pair_le n (fun k => if h:k<n then f ⟨k,h⟩ else 0)
-    i.val j.val i.isLt j.isLt (fun h => ne (Fin.ext h))
+    i.val j.val i.isLt j.isLt (fun h => ne (by cases i; cases j; cases h; rfl))
 
 abbrev Part {n : Nat} (B : Fin n→Block) := (i : Fin n) × (B i).V
 
