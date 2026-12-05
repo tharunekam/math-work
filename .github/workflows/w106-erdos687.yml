@@ -4,8 +4,7 @@ on:
     branches: [research/math-fleet/w106]
     paths:
       - .github/workflows/w106-erdos687.yml
-      - research/math-fleet/workers/w106/erdos687/DeferredCover.lean
-      - research/math-fleet/workers/w106/erdos687/exact29/Exact29.lean
+      - 'research/math-fleet/workers/w106/erdos687/**/*.lean'
 permissions:
   contents: read
 jobs:
@@ -64,12 +63,18 @@ jobs:
           python3 -I "evidence/$PACKET/exact29/verify_exact29.py"
           cd formal
           lake env lean --version | tee ../results/lean-version.txt
-          for src in ../evidence/"$PACKET"/DeferredCover.lean ../evidence/"$PACKET"/exact29/Exact29.lean; do
+          failures=0
+          while IFS= read -r src; do
             name=$(basename "$src")
             sha256sum "$src" | tee "../results/$name.sha256"
-            lake env lean "$src" 2>&1 | tee "../results/$name.log"
-            if grep -Eq 'sorryAx|declaration uses .sorry.' "../results/$name.log"; then exit 1; fi
-          done
+            rc=0
+            lake env lean "$src" > "../results/$name.log" 2>&1 || rc=$?
+            cat "../results/$name.log"
+            echo "$rc" > "../results/$name.exit"
+            if test "$rc" -ne 0; then failures=1; fi
+            if grep -Eq 'sorryAx|declaration uses .sorry.' "../results/$name.log"; then failures=1; fi
+          done < <(find ../evidence/"$PACKET" -name '*.lean' | sort)
+          exit "$failures"
       - name: Archive the checker output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
