@@ -12,6 +12,10 @@ FILES["SeparatedBlocks.lean"] = ("4298316197d0279fc2c494b095d3c919b5f01a948fdc11
     "A087597.SeparatedBlocks.writeSuffix_value", "A087597.SeparatedBlocks.transport",
     "A087597.SeparatedBlocks.separated"
 ])
+FILES["LiftParity.lean"] = ("914dcedd5e08bdf0d5f3088ecfc07f6f7375293b4557aff5a730fd397487897f", [
+    "A087597.LiftParity.triangular_lift", "A087597.LiftParity.remainder_parity",
+    "A087597.LiftParity.opposite_parity"
+])
 
 
 def main():
