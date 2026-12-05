@@ -91,6 +91,7 @@ theorem link_acyclic_of_deletion (a : Fin m) {X : Family m} (hX : IsComplex X)
   have hu : D ∪ vertexCone a L = X := deletion_union_cone_link a hX haX
   have hint := acyclic_inter_of_union hD (cone_complex hL) acycD (cone_acyclic a L)
     (show Acyclic (D ∪ vertexCone a L) from hu.symm ▸ acycX)
-  exact hi ▸ hint
+  change Acyclic L
+  simpa only [hi] using hint
 
 end W112.Vertex
