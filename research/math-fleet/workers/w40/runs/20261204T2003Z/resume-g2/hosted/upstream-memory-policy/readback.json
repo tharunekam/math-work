@@ -1,0 +1,143 @@
+{
+  "observed_utc": "2026-12-05T00:51:12.703882+00:00",
+  "matching_api_checked_commits": [
+    "e23bd139646f68ca7cca4ce53c0f60baffa3a18d",
+    "f906ee15392691c7d70e3b0eb724f46498fad997",
+    "a84982c3daab1d48ffd04d9831fe138021feb098"
+  ],
+  "standard_lane_scope_max_bytes": 6442450944,
+  "standard_lane_swap_max_bytes": 0,
+  "optional_extra_lane_scope_max_bytes": 2147483648,
+  "upstream_sources": {
+    ".github/workflows/batch-check.yml": {
+      "git_blob": "9ae6ae58df1a3c515e8bad7f61873032d4437408",
+      "sha256": "32cc6ed20fc1f4be41e4db41c87ca63fe4702a226f3a6075a66584e552f43309",
+      "lines": {
+        "57": "    runs-on: ubuntu-latest",
+        "58": "    timeout-minutes: 90",
+        "68": "      SHARDS: \"64\"",
+        "69": "      LANES: \"2\"",
+        "70": "      CHECK_MEM: \"6G\""
+      }
+    },
+    "tools/batch_check.sh": {
+      "git_blob": "e85399f5ac134e0734ada759c5737f37d59776b7",
+      "sha256": "6c6227ec934b1b998fe6bbc48437031cd1f88c63313838c788dafc2b2f3ce25a",
+      "lines": {
+        "169": "  if [ -n \"${CHECK_MEM:-}\" ] && sudo -n true 2>/dev/null && command -v systemd-run > /dev/null; then",
+        "170": "    CAP=(sudo -n systemd-run --quiet --scope -p \"MemoryMax=$CHECK_MEM\" -p MemorySwapMax=0 --uid=\"$(id -u)\" --gid=\"$(id -g)\" --)",
+        "174": "          --symlink usr/lib64 /lib64 --proc /proc --dev /dev --tmpfs /tmp /usr/bin/true > /dev/null 2>&1; then touch \"$BC/cap.ok\"; log \"memory cap $CHECK_MEM per check: on\"",
+        "175": "      else touch \"$BC/cap.no\"; log \"memory cap: systemd-run scope unavailable, checks run uncapped\"; fi",
+        "177": "    [ -e \"$BC/cap.ok\" ] || CAP=()",
+        "180": "  if [[ ${2:-} == require-cap && ( ${#CAP[@]} == 0 || -e \"$BC/cap.no\" ) ]]; then return 1; fi",
+        "182": "  \"${CAP[@]}\" timeout -k 30 3400 bwrap --unshare-all --die-with-parent --new-session --clearenv \\",
+        "191": "    bash tools/check.sh \"$F\" /work/out/verdict.json \"${CHECK_ARGS[@]}\" > \"$W/sandbox.log\" 2>&1",
+        "193": "  if [ -s \"$W/out/verdict.json\" ]; then cp \"$W/out/verdict.json\" \"$W/verdict.json\"",
+        "194": "  elif [ \"$RC\" = 137 ] && [ \"${#CAP[@]}\" -gt 0 ]; then printf '{\"verdict\":\"fault\",\"reason\":\"checker produced no verdict: out of memory (over %s)\"}' \"$CHECK_MEM\" > \"$W/verdict.json\"",
+        "195": "  else printf '{\"verdict\":\"fault\",\"reason\":\"checker produced no verdict (exit %s)\"}' \"$RC\" > \"$W/verdict.json\"; fi",
+        "989": "    if (( L == 3 && LANES == 2 )); then",
+        "991": "      log \"#$P starting extra lane at 2G\"",
+        "992": "      CHECK_MEM=2G sandbox \"$BC/w$L\" require-cap &"
+      }
+    },
+    "tools/check.sh": {
+      "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+      "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+      "lines": {
+        "113": "  LOG=\"$(timeout 1200 lake build \"$MODULE\" 2>&1)\" || { emit fault \"could not build imported module $MODULE\" \"$LOG\"; exit 2; }",
+        "201": "MSGS=\"$(timeout 1800 lake env lean --json ${OPTS[@]+\"${OPTS[@]}\"} \"$SUB\" 2>\"$ERR\")\"; RC=$?",
+        "232": "[ $RC -eq 124 ] && { emit rejected \"timeout: over 30 minutes\" \"$LOG\"; exit 1; }"
+      }
+    }
+  },
+  "sampled_upstream_job": {
+    "repository": "lefttosolve2/open-math-agents",
+    "run_id": 47391429414,
+    "job_id": 145248684627,
+    "job_name": "check (0)",
+    "run_head": "0310e7d045f35baec6cba741c5d2d5c34836f880",
+    "url": "https://github.com/lefttosolve2/open-math-agents/actions/runs/47391429414/job/145248684627",
+    "exact_log_lines": [
+      "2026-12-04T17:56:15.6537737Z ##[group]Operating System",
+      "2026-12-04T17:56:15.6538297Z Ubuntu",
+      "2026-12-04T17:56:15.6538729Z 26.04.1",
+      "2026-12-04T17:56:15.6539138Z LTS",
+      "2026-12-04T17:56:15.6539560Z ##[endgroup]",
+      "2026-12-04T17:56:15.6540017Z ##[group]Runner Image",
+      "2026-12-04T17:56:15.6540522Z Image: ubuntu-26.04",
+      "2026-12-04T17:56:15.6540987Z Version: 20261129.15.1",
+      "2026-12-04T18:47:46.2972822Z 18:47:35 memory cap 6G per check: on"
+    ],
+    "decoded_full_log_sha256": "5d67557471fbafbdaa6708f9c1afb73c722ae549533b05768b63b11c41bc9617",
+    "decoded_full_log_bytes": 187085
+  },
+  "local_host": {
+    "cgroup_membership": [
+      "0::/"
+    ],
+    "cgroup_mounts": [],
+    "available_cpus": 9,
+    "systemd_system_directory": false,
+    "memory.current": null,
+    "memory.peak": null,
+    "memory.max": null,
+    "memory.swap.max": null,
+    "cpu.max": null,
+    "memory.events": null,
+    "memory.stat": null
+  },
+  "uncapped_w40_workflow": ".github/workflows/w40-direct-chain-official.yml",
+  "uncapped_w40_runner": "ubuntu-24.04",
+  "uncapped_w40_process_samples": [
+    {
+      "artifact": 15904628961,
+      "run": 47456323094,
+      "job": 145470569590,
+      "utc": "2026-12-05T00:46:58Z",
+      "process": {
+        "pid": 6274,
+        "exe": "lean",
+        "arguments": [
+          "--json",
+          "OMASubmission_6124.lean"
+        ],
+        "threads": 119,
+        "cpu_percent": 177.0,
+        "rss_kib": 8435880,
+        "elapsed_seconds": 9
+      },
+      "runner_memory": {
+        "MemTotal": "16078396 kB",
+        "MemAvailable": "13249424 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      }
+    },
+    {
+      "artifact": 15904349449,
+      "run": 47456323094,
+      "job": 145470569590,
+      "utc": "2026-12-05T00:47:28Z",
+      "process": {
+        "pid": 6274,
+        "exe": "lean",
+        "arguments": [
+          "--json",
+          "OMASubmission_6124.lean"
+        ],
+        "threads": 119,
+        "cpu_percent": 119.0,
+        "rss_kib": 9648728,
+        "elapsed_seconds": 39
+      },
+      "runner_memory": {
+        "MemTotal": "16078396 kB",
+        "MemAvailable": "11897284 kB",
+        "SwapTotal": "0 kB",
+        "SwapFree": "0 kB"
+      }
+    }
+  ],
+  "interpretation": "The sampler reads per-process RSS. The upstream limit is charged memory for the full scope. No W40 scope charge was measured.",
+  "memory_controller_documentation": "https://docs.kernel.org/admin-guide/cgroup-v2.html#memory"
+}

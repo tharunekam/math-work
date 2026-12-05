@@ -1,0 +1,9 @@
+def query (b : Nat) : Rows → Work → Work
+  | .empty,s => s
+  | .leaf r,s => if r.2.testBit b then visit s r else s
+  | .fork bits l r,s =>
+    if bits.testBit b then
+      let left := query b l s
+      if left.conflict.isSome then left else query b r left
+    else s
+

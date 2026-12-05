@@ -1,0 +1,34 @@
+def visit (s : State) (row : Nat) : Option State :=
+  let f := W40MaskSolver.free row s.excluded
+  if f = 0 then none
+  else if f &&& (f-1) = 0 then
+    let b := flip f.log2
+    if s.excluded.testBit b then some s
+    else some ⟨s.excluded ||| 2^b,b::s.pending⟩
+  else some s
+
+theorem visit_good {v : Nat → Bool} {row : Nat} {s : State}
+    (hm : Models v row) (hg : Good v s.excluded) : Result v (visit s row) := by
+  let f := W40MaskSolver.free row s.excluded
+  obtain ⟨i,hi,hv⟩ := W40MaskSolver.free_model hg hm
+  change f.testBit i = true at hi
+  change Result v (if f = 0 then none else if f &&& (f-1) = 0 then
+    if s.excluded.testBit (flip f.log2) then some s else some ⟨s.excluded ||| 2^(flip f.log2),flip f.log2::s.pending⟩
+    else some s)
+  split
+  next hz => rw [hz,Nat.zero_testBit] at hi; contradiction
+  next nz =>
+    split
+    next unique =>
+      obtain ⟨k,hk⟩ := (Nat.and_sub_one_eq_zero_iff_isPowerOfTwo nz).mp unique
+      have eq : i = f.log2 := by
+        rw [hk,Nat.testBit_two_pow] at hi
+        rw [hk,Nat.log2_two_pow]
+        exact (of_decide_eq_true hi).symm
+      split
+      · exact hg
+      · apply W40MaskSolver.insert hg
+        intro opp
+        exact (W40MaskSolver.opposite v f.log2).mp opp (eq ▸ hv)
+    next => exact hg
+

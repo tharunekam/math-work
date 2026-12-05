@@ -1,0 +1,111 @@
+def visit (s row : Nat) : Option Nat :=
+  let f := W40MaskSolver.free row s
+  if f = 0 then none
+  else if f &&& (f-1) = 0 then some (s ||| 2^(flip f.log2))
+  else some s
+
+theorem visit_good {v : Nat → Bool} {row s : Nat}
+    (hm : Models v row) (hg : Good v s) : W40MaskSolver.Invariant v (visit s row) := by
+  let f := W40MaskSolver.free row s
+  obtain ⟨i,hi,hv⟩ := W40MaskSolver.free_model hg hm
+  change f.testBit i = true at hi
+  change W40MaskSolver.Invariant v (if f = 0 then none else if f &&& (f-1) = 0 then
+    some (s ||| 2^(flip f.log2)) else some s)
+  split
+  next hz => rw [hz,Nat.zero_testBit] at hi; contradiction
+  next nz =>
+    split
+    next unique =>
+      obtain ⟨k,hk⟩ := (Nat.and_sub_one_eq_zero_iff_isPowerOfTwo nz).mp unique
+      have eq : i = f.log2 := by
+        rw [hk,Nat.testBit_two_pow] at hi
+        rw [hk,Nat.log2_two_pow]
+        exact (of_decide_eq_true hi).symm
+      apply W40MaskSolver.insert hg
+      exact fun opp => (W40MaskSolver.opposite v f.log2).mp opp (eq ▸ hv)
+    next => exact hg
+
+private theorem chain {v : Nat → Bool} {o : Option Nat} {f : Nat → Option Nat}
+    (ho : W40MaskSolver.Invariant v o)
+    (hf : ∀ t, Good v t → W40MaskSolver.Invariant v (f t)) : W40MaskSolver.Invariant v (o.bind f) := by
+  cases o with
+  | none => exact ho
+  | some t => exact hf t ho
+
+def touched (d : Option Nat) (bits : Nat) := d.all fun m => bits &&& m != 0
+
+def query (d : Option Nat) : Rows → Nat → Option Nat
+  | .empty,s => some s
+  | .leaf m,s => if touched d m then visit s m else some s
+  | .node m a b,s =>
+    if touched d m then (query d a s).bind (query d b)
+    else some s
+
+theorem query_good {v : Nat → Bool} (d : Option Nat) (rs : Rows) (hm : Sound v rs) (s : Nat)
+    (hg : Good v s) : W40MaskSolver.Invariant v (query d rs s) := by
+  induction rs generalizing s with
+  | empty => exact hg
+  | leaf m =>
+    unfold query
+    split
+    · exact visit_good hm hg
+    · exact hg
+  | node m a c ia ic =>
+    unfold query
+    split
+    · exact chain (ia hm.1 s hg) (fun t ht => ic hm.2 t ht)
+    · exact hg
+
+def waves (rs : Rows) : Nat → Nat → Option Nat → Option Nat
+  | 0,s,_ => some s
+  | n+1,s,d => do
+    let t ← query d rs s
+    if t = s then some s else waves rs n t (some (t ^^^ s))
+
+theorem waves_good {v : Nat → Bool} (rs : Rows) (hm : Sound v rs) (n s : Nat) (d : Option Nat)
+    (hg : Good v s) : W40MaskSolver.Invariant v (waves rs n s d) := by
+  induction n generalizing s d with
+  | zero => exact hg
+  | succ n ih =>
+    unfold waves
+    apply chain (query_good d rs hm s hg)
+    intro t ht
+    split
+    · exact hg
+    · exact ih _ _ ht
+
+def branch (rs : Rows) (s : Nat) (d : Option Nat) : Plan → Bool
+  | .leaf => (waves rs 64 s d).isNone
+  | .node i a b =>
+    match waves rs 64 s d with
+    | none => true
+    | some t =>
+      let x := 2^(flip i)
+      let y := 2^i
+      branch rs (t ||| x) (some x) a && branch rs (t ||| y) (some y) b
+
+theorem branch_false {v : Nat → Bool} (rs : Rows) (hm : Sound v rs) (s : Nat) (d : Option Nat)
+    (hg : Good v s) (p : Plan) (ok : branch rs s d p = true) : False := by
+  induction p generalizing s d with
+  | leaf =>
+    have h := waves_good rs hm 64 s d hg
+    cases e : waves rs 64 s d with
+    | none => simp [e,W40MaskSolver.Invariant] at h
+    | some t => simp [branch,e] at ok
+  | node i a b ia ib =>
+    have h := waves_good rs hm 64 s d hg
+    cases e : waves rs 64 s d with
+    | none => simp [e,W40MaskSolver.Invariant] at h
+    | some t =>
+      have ht : Good v t := by simpa [e,W40MaskSolver.Invariant] using h
+      simp only [branch,e,Bool.and_eq_true] at ok
+      by_cases hi : truth v i
+      · exact ia _ _ (W40MaskSolver.insert ht (fun f => (W40MaskSolver.opposite v i).mp f hi)) ok.1
+      · exact ib _ _ (W40MaskSolver.insert ht hi) ok.2
+
+def solve (rows : List Nat) (initial : Nat) (p : Plan) : Bool :=
+  branch (build rows) initial none p
+
+theorem impossible {v : Nat → Bool} (rows : List Nat) (hm : ∀ m ∈ rows,Models v m)
+    (initial : Nat) (hg : Good v initial) (p : Plan) (ok : solve rows initial p = true) : False :=
+  branch_false (build rows) (build_sound rows hm) initial none hg p ok

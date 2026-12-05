@@ -1,0 +1,28 @@
+inductive Rows where
+  | empty
+  | leaf (row : Encoded)
+  | fork (bits : Nat) (a b : Rows)
+
+def rowBits : Rows → Nat
+  | .empty => 0
+  | .leaf r => r.2
+  | .fork bits _ _ => bits
+
+def adjacent : List Rows → List Rows
+  | a::b::xs => .fork (rowBits a ||| rowBits b) a b :: adjacent xs
+  | xs => xs
+
+def mergeRows : Nat → List Rows → Rows
+  | 0,rs => rs.headD .empty
+  | _+1,[] => .empty
+  | _+1,[r] => r
+  | f+1,rs => mergeRows f (adjacent rs)
+
+structure Database where
+  occurrences : Rows
+  units : List Encoded
+
+def build (ids : List Nat) : Database :=
+  let rows := ids.map fun i => (i,W40NumericSearch.smallMask i)
+  {occurrences := mergeRows 16 (rows.map Rows.leaf)
+   units := rows.filter fun r => r.2 != 0 && r.2 &&& (r.2-1) == 0}

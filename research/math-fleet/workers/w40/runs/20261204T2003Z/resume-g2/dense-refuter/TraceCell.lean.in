@@ -1,0 +1,28 @@
+import Ranked@@INDEX@@Root
+import BranchSteps
+
+namespace W40Trace
+open W40MaskSolver W40DenseTree
+def st (s : State) : String := s!"{s.excluded}:{String.intercalate "," (s.pending.map toString)}"
+
+def walk (rs : Rows) (k : Nat) (s : State) : W40MaskSolver.Plan → IO Unit
+  | .leaf => do
+    if (drain rs 2081 s).isNone then IO.println s!"D {k} {st s}" else throw (IO.userError "missed terminal")
+  | .node i a b => do
+    match drain rs 2081 s with
+    | none => IO.println s!"D {k} {st s}"
+    | some t =>
+      IO.println s!"F {k} {st s} {i} {st t}"
+      walk rs (2*k) (splitState t (flip i)) a
+      walk rs (2*k+1) (splitState t i) b
+end W40Trace
+
+def main : IO Unit := do
+  let rs := W40DenseTree.build W40RankedPool.gathered.val
+  let w := W40RankedPool.e
+  let initial := W40GuardedRows.seed (W40GuardedRows.given (W40PairData.cube (W40PairData.left w)) (W40PairData.cube (W40PairData.right w)))
+  match W40DenseTree.query none rs ⟨initial,[]⟩,W40RankedPool.proof? with
+  | some s,some (t,1) =>
+    IO.println s!"I {initial} {W40Trace.st s}"
+    W40Trace.walk rs 1 s (W40GuardedRows.plan t)
+  | _,_ => throw (IO.userError "invalid source")
