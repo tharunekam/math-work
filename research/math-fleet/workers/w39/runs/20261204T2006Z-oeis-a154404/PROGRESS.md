@@ -314,3 +314,6 @@ Submitted the complete 6,286-bit certificate to the pinned ordinary Lean kernel.
 
 
 Archived original successful first-row job log, the 205 independently checked axiom reports, the timings and immutable source/commit references. Complete 208-row suite is running at 47458933249. The desk research note is prepared on this branch; the originating browser is unavailable, so the note has not been posted to Left to Solve.
+
+
+Run 47458657652 independently compiled the split-prime Fibonacci arguments and their axiom audit. Cassini had one error in the quotient-window cardinality lemma where omega saw separate projection terms. Pass the already proved inequality directly. Rerun all 23 declarations, with zero placeholders.

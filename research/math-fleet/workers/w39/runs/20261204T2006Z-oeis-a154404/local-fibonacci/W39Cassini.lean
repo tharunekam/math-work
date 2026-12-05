@@ -151,7 +151,7 @@ theorem fiber_window [Finite K] (S : ℕ) (x : K) :
       obtain ⟨bi,ei⟩ := Finset.mem_filter.mp hi
       have hlt : i<S := Finset.mem_range.mp bi
       have hle : i/P ≤ S/P := Nat.div_le_div_right (Nat.le_of_lt hlt)
-      exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (by omega),
+      exact Finset.mem_product.mpr ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le hle),
         Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (Nat.mod_lt i hp), (fib_reduce (K:=K) i).trans ei⟩⟩
     · intro i _ j _ he
       have a := congrArg Prod.fst he
