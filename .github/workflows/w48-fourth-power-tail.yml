@@ -1,0 +1,71 @@
+name: W48 sharp infinite fourth-order 3/2-power tail
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-fourth-power-tail.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/check_fourth_tail.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapSides.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapShift.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapSplit.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapRootBounds.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapSmallSuffix.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapLargeBalanced.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapRender.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/TargetGapLargeCollision.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/FiniteWindowBridge.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/ThreeHalvesFourthTail.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/ThreeHalvesFourthVerified.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/power-kernel/ThreeHalvesFourthUpstream.lean'
+permissions:
+  contents: write
+concurrency:
+  group: w48-fourth-power-tail
+  cancel-in-progress: true
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the pinned Lean compiler
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version
+      - name: Verify all 27405 quadruple sums, every signed-gap branch, and the infinite tail
+        working-directory: work
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          python research/lefttosolve/Erdos41.erdos_41/check_fourth_tail.py core
+      - name: Build the original Erdos 41 signature
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«41»'
+      - name: Verify the original fourth-multiset statement
+        working-directory: work
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          python research/lefttosolve/Erdos41.erdos_41/check_fourth_tail.py original

@@ -73,8 +73,9 @@ theorem classification (large : Certified ⟨4*2^48,3^48,some 4⟩ ⟨7,0,1,1,0,
     BH 4 (tail floorValue m) ↔ 21≤m := by
   refine ⟨?_,upper large finite m⟩
   intro h
-  by_contra below
-  exact lower m (by omega) h
+  by_cases late : 21≤m
+  · exact late
+  · exact False.elim (lower m (by omega) h)
 
 end Erdos41.ThreeHalvesFourthTail
 #print axioms Erdos41.ThreeHalvesFourthTail.upper
