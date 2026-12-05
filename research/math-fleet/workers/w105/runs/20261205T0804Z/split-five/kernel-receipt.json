@@ -1,0 +1,58 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "Supporting all-input equivalence and unconditional family for the registered predicate. The root is open.",
+  "source_sha256": {
+    "SplitFive.lean": "06900f9c2600fb5a5f711482a4387b85185f2d8ff87b06d8cac619b29e8f452d",
+    "SourceAudit.lean": "d0cc31768b52b3c4944f8b6c6e720aaef064e3eb0728df511f0b5c4003db0511"
+  },
+  "canonical_definition_sha256": "0df385fc72d7a671530d5dc46f66c59fd3c0b9bbc79e9e29c6e8b545234cf294",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SplitFive.olean",
+        "SplitFive.lean"
+      ],
+      "exit": 0,
+      "seconds": 67.86,
+      "artifact_sha256": "89a9fffbad1fd678c25f53dd0ac6475a1bb29c2ff30c137aadfa9840a7c864f7"
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SplitFive"
+      ],
+      "exit": 0,
+      "seconds": 49.33,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "-DwarningAsError=true",
+        "-o",
+        "SourceAudit.olean",
+        "SourceAudit.lean"
+      ],
+      "exit": 0,
+      "seconds": 47.62,
+      "stdout": "'A308734ExactAudit.full_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734ExactAudit.quadratic_family' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "leanchecker",
+        "SourceAudit"
+      ],
+      "exit": 0,
+      "seconds": 77.75,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
