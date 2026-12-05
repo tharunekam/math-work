@@ -1,0 +1,85 @@
+name: Check the finite Erdos 19 catalog implication
+on:
+  push:
+    branches: [research/math-fleet/w404]
+    paths:
+      - '.github/workflows/w404-erdos19-implication.yml'
+      - 'research/math-fleet/workers/w404/verification/CriticalColoring.lean'
+permissions:
+  contents: write
+jobs:
+  implication:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w404/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cecfaa30a3a051bed13c56bb1654a58f893f4778
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean
+      - name: Confirm the registered proposition and final argument match the submission
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import subprocess
+          source = Path("work/research/math-fleet/workers/w404/proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean")
+          parent = Path("canonical/reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean")
+          for path, expected in ((source, "a89c85a20bab0c50925fa7217f90b8f30d8058b7"), (parent, "16acfb86f8711ea0538bb3fbfd25a30c61274182")):
+              assert subprocess.check_output(["git", "hash-object", str(path)], text=True).strip() == expected
+          check = Path("work/research/math-fleet/workers/w404/verification/CriticalColoring.lean").read_text()
+          declaration = "def H3 : Prop := " + parent.read_text().split("def H3 : Prop := ")[1].split("\n\n")[0]
+          assert declaration in check
+          token = "H3 := by\n  intro L hsize hlin "
+          assert source.read_text().split(token)[-1].strip() == check.split(token)[-1].split("#print axioms")[0].strip()
+          close = source.read_text().split("private theorem solve_h2k4 ")[1].split(" :=\n  E19B.solve2")[0]
+          binders, result = close.split(" :\n    ∃ c : H")
+          assert "∀ " + binders + ",\n    ∃ c : H" + result in check
+          PY
+      - name: Install pinned Lean and the Finset cardinality module
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd mathlib
+          lean --version | tee ../kernel-version.txt
+          lake exe cache get Mathlib.Data.Finset.Card > ../cache.log 2>&1 || { tail -100 ../cache.log; exit 1; }
+      - name: Kernel-check the implication and print its axioms
+        run: |
+          set -euo pipefail
+          cd mathlib
+          cp ../work/research/math-fleet/workers/w404/verification/CriticalColoring.lean .
+          lake env lean CriticalColoring.lean | tee ../implication.stdout
+          ! grep -E 'sorryAx|error:|warning:' ../implication.stdout
+      - name: Record the separate implication receipt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,json,os,pathlib,subprocess
+          report={"scope":"Final H3 proof body checked with the exact catalog interface as an explicit hypothesis. Whole-file stock run 47540888500 independently checks the catalog implementation.","command":"lake env lean CriticalColoring.lean","exit_code":0,"stdout":pathlib.Path("implication.stdout").read_text(),"version":pathlib.Path("kernel-version.txt").read_text().strip(),"mathlib":"0df444a360eaa60ab8c11dca51a86af692955474","source_blob":"a89c85a20bab0c50925fa7217f90b8f30d8058b7","worker_commit":os.environ['GITHUB_SHA'],"run":os.environ['GITHUB_RUN_ID']}
+          data=(json.dumps(report,indent=2)+"\n").encode()
+          req={"branch":"research/math-fleet/w404","message":"Erdos19 H3: certify the exact implication independently on Lean 4.33.1 (0 sorry)","content":base64.b64encode(data).decode()}
+          path=f"research/math-fleet/workers/w404/verification/implication-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          subprocess.run(["gh","api","--method","PUT",f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}","--input","-"],input=json.dumps(req),text=True,stdout=subprocess.DEVNULL,check=True)
+          PY
