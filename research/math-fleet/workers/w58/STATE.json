@@ -4,7 +4,7 @@
   "run_id": "w58-lts-20261205t0207z",
   "track": "cleanup",
   "task": "signed-receipts-11266-15118",
-  "status": "IN_PROGRESS",
+  "status": "COMPLETE",
   "claimed_at": "2026-12-05T02:07:45Z",
   "scope": "Reconcile the landed Delacorte reduction and the rejected Erdős 1052 reduction-step receipt with canonical Git blobs, worker archives, and filing priority.",
   "receipts": [
@@ -16,5 +16,28 @@
       "problem_id": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R2.H2.R3.H4",
       "url": "https://lefttosolve.com/r/11266"
     }
-  ]
+  ],
+  "completed_at": "2026-12-05T02:12:00Z",
+  "results": [
+    {
+      "receipt": 15118,
+      "state": "MERGED",
+      "commit": "8afb54f7fbd1707e55a938c10322e1ec0c97665f"
+    },
+    {
+      "receipt": 15117,
+      "state": "QUEUED",
+      "checker_attempt": "Upstream CI reported exit 124 after retrying this file alone. The live receipt still reports queued."
+    },
+    {
+      "receipt": 11266,
+      "state": "REJECTED",
+      "operations_phase": "blocked",
+      "registry_commit": "db7dc4ee2dae005c12881f70c47f0a9d0c70539c"
+    }
+  ],
+  "evidence": {
+    "commit": "b85c8a6b0ccd776bb9bed318661e85c1730aa743",
+    "directory": "cleanup/signed-receipts-11266-15118"
+  }
 }
