@@ -281,7 +281,7 @@ theorem orbitTest_derivative_at_pure {p q r s : ℝ → ℝ} {P Q R S t : ℝ}
   have v := (((dp.add dr).pow 2).add ((dq.add ds).pow 2)).const_mul 3
   have w := (dp.mul ds).sub (dq.mul dr)
   convert (u.sub v).mul w using 1 <;>
-    simp [orbitTest,vp,vq,vr,vs,Pi.add_apply,Pi.sub_apply,Pi.mul_apply] <;> ring
+    first | rfl | (ext x <;> simp [orbitTest] <;> ring) | (simp [vp, vq, vr, vs, Pi.add_apply, Pi.sub_apply, Pi.mul_apply] <;> ring) | ring
 
 theorem discriminant_derivative_at_double {p q r s : ℝ → ℝ} {P Q R S t : ℝ}
     (dp : HasDerivAt p P t) (dq : HasDerivAt q Q t)
@@ -294,7 +294,7 @@ theorem discriminant_derivative_at_double {p q r s : ℝ → ℝ} {P Q R S t : �
   have t4 := ((dp.pow 2).const_mul 27).mul (ds.pow 2)
   have t5 := (((dp.const_mul 162).mul dq).mul dr).mul ds
   convert ((((t1.sub t2).sub t3).sub t4).add t5) using 1 <;>
-    simp [discriminant,vp,vq,vr,vs,Pi.add_apply,Pi.sub_apply,Pi.mul_apply] <;> ring
+    first | rfl | (ext x <;> simp [discriminant] <;> ring) | (simp [vp, vq, vr, vs, Pi.add_apply, Pi.sub_apply, Pi.mul_apply] <;> ring) | ring
 
 open Filter in
 theorem pure_curve_jet_zero (A B : Cubic) (obstruct : ∀ z, obstruction ⟨1,0,0,0⟩ A B z = 0)
