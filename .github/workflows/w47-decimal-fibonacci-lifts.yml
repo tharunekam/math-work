@@ -1,0 +1,62 @@
+name: W47 binary and decimal Fibonacci residue proofs
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-decimal-fibonacci-lifts.yml
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalSeedBases.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalBinaryLift.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalBinaryClasses.lean
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/prime-occupancy
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          echo 'leanprover/lean4:v4.33.1' > lean-toolchain
+          installer="$RUNNER_TEMP/w47-elan"
+          mkdir -p "$installer"
+          curl -fsSL --retry 4 https://github.com/leanprover/elan/releases/download/v4.2.3/elan-x86_64-unknown-linux-gnu.tar.gz -o "$installer/elan.tar.gz"
+          echo "df0b2b3a439961ffcbb3985214365ffe40f49bc871df04dff268c7d8e21ca8b2  $installer/elan.tar.gz" | sha256sum --check --strict
+          tar -xzf "$installer/elan.tar.gz" -C "$installer"
+          "$installer/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Check source, output files and each axiom report
+        env:
+          SOURCE_DIR: research/math-fleet/workers/w47/runs/a154258/prime-occupancy
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          export LEAN_PATH="$out"
+          for name in DecimalSeedBases DecimalBinaryLift DecimalBinaryClasses; do
+            src="$SOURCE_DIR/$name.lean"
+            cp "$src" "$out/$name.lean"
+            if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then exit 1; fi
+            printf 'module=%s git_blob=%s source=%s\n' "$name" "$(git hash-object "$src")" "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+            code=0
+            lean -j1 -DautoImplicit=false --root="$out" -o "$out/$name.olean" "$out/$name.lean" > "$out/$name.log" 2>&1 || code=$?
+            cat "$out/$name.log" | tee -a "$GITHUB_STEP_SUMMARY"
+            printf 'lean_exit=%s\n' "$code" | tee -a "$GITHUB_STEP_SUMMARY"
+            test "$code" = 0
+            test -s "$out/$name.olean"
+            python3 - "$out/$name.log" <<'PY'
+          import pathlib, re, sys
+          log = pathlib.Path(sys.argv[1]).read_text()
+          assert not re.search(r'warning:|sorryAx|error(?:\([^)]*\))?:', log), log
+          reports = re.findall(r'depends on axioms: \[([^\]]*)\]', log)
+          assert reports or 'does not depend on any axioms' in log, log
+          permitted = {'propext','Classical.choice','Quot.sound'}
+          assert all({a.strip() for a in group.split(',')} <= permitted for group in reports), log
+          PY
+          done
