@@ -19,11 +19,11 @@ private theorem mem_through {S : Set ℕ} {x z : ℕ} : z ∈ through S x ↔ z 
 /-- Count both sides of a finite deletion at every image cutoff of an increasing map. -/
 theorem count_after_embedding {S : Set ℕ} {F R : Finset ℕ} {f : ℕ → ℕ}
     (hf : StrictMono f) (before : ∀ a ∈ F, a < f 0) (x : ℕ) :
-    let G := (F : Set ℕ) ∪ ((f '' S) ∖ (R : Set ℕ))
+    let G := (F : Set ℕ) ∪ ((f '' S) \ (R : Set ℕ))
     (through S x).card + F.card ≤ (through G (f x)).card + R.card ∧
       (through G (f x)).card ≤ (through S x).card + F.card := by
   classical
-  let G := (F : Set ℕ) ∪ ((f '' S) ∖ (R : Set ℕ))
+  let G := (F : Set ℕ) ∪ ((f '' S) \ (R : Set ℕ))
   let I := (through S x).image f
   have cutoff : through G (f x) = F ∪ (I \ R) := by
     ext z
@@ -65,7 +65,7 @@ theorem exists_uniform_extension (F : Finset ℕ) {S : Set ℕ} {B m : ℕ}
     (hm : 2*B+2 < m) :
     let f := phi m (3*m+6*B) (m+2*B)
     ∃ R : Finset ℕ, (R : Set ℕ) ⊆ f '' S ∧ R.card ≤ (W96FiniteDeletion.positiveGaps F).card ∧
-      let G := (F : Set ℕ) ∪ ((f '' S) ∖ (R : Set ℕ))
+      let G := (F : Set ℕ) ∪ ((f '' S) \ (R : Set ℕ))
       IsSidon G ∧ G ∩ Iio (f 0) = (F : Set ℕ) ∧
       ∀ x, (through S x).card + F.card ≤ (through G (f x)).card + R.card ∧
         (through G (f x)).card ≤ (through S x).card + F.card := by
@@ -74,7 +74,7 @@ theorem exists_uniform_extension (F : Finset ℕ) {S : Set ℕ} {B m : ℕ}
   have hpos : 0 < m := by omega
   have hT : IsSidon (f '' S) := sidon_image hpos (by omega) hS
   obtain ⟨R, sub, size, gap⟩ := W96FiniteDeletion.delete_for_prefix hT F
-  let T := (f '' S) ∖ (R : Set ℕ)
+  let T := (f '' S) \ (R : Set ℕ)
   have hs : IsSidon T := by
     intro a ha b hb c hc d hd he
     exact hT a ha.1 b hb.1 c hc.1 d hd.1 he

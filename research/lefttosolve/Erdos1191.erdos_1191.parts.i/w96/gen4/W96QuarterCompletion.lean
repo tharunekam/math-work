@@ -12,11 +12,11 @@ structure State (α : ℝ) (T : Set ℕ) where
   H : Finset ℕ
   R : Finset ℕ
   cutoff : ℕ
-  sidon : IsSidon ((H : Set ℕ) ∪ (T ∖ (R : Set ℕ)))
+  sidon : IsSidon ((H : Set ℕ) ∪ (T \ (R : Set ℕ)))
   phase : ∀ z ∈ H, nearParity α 0 z
 
 def fixed {α T} (s : State α T) : Set ℕ := (s.H : Set ℕ)
-def tail {α T} (s : State α T) : Set ℕ := T ∖ (s.R : Set ℕ)
+def tail {α T} (s : State α T) : Set ℕ := T \ (s.R : Set ℕ)
 
 /-- Each gap has arbitrarily late candidates of at least one of the two
 types. The one-mark candidate is taken from the original tail. -/
@@ -35,16 +35,16 @@ private theorem install {α T} (s : State α T) (delay : ℕ → ℕ) {g m n a :
     (hmn : m ≤ n) (room : 2*(max s.cutoff (delay g)) < m)
     (hm : nearParity α 0 m) (hn : nearParity α 0 n)
     (size : R.card ≤ 4*s.H.card+3) (loc : ∀ y ∈ R, m ≤ 2*y)
-    (hs : IsSidon (enlarged s.H m n ∪ (tail s ∖ (R : Set ℕ))))
-    (w₁ : a ∈ enlarged s.H m n ∪ (tail s ∖ (R : Set ℕ)))
-    (w₂ : a+g ∈ enlarged s.H m n ∪ (tail s ∖ (R : Set ℕ))) :
+    (hs : IsSidon (enlarged s.H m n ∪ (tail s \ (R : Set ℕ))))
+    (w₁ : a ∈ enlarged s.H m n ∪ (tail s \ (R : Set ℕ)))
+    (w₂ : a+g ∈ enlarged s.H m n ∪ (tail s \ (R : Set ℕ))) :
     ∃ v, Advance fixed tail State.cutoff g s v ∧ Budget delay g s v := by
   let F' := insert m (insert n s.H)
   let R' := s.R ∪ R
   have fixed_eq : (F' : Set ℕ) = enlarged s.H m n := by
     ext z
     simp [F',enlarged,or_comm,or_left_comm,or_assoc]
-  have tail_eq : T ∖ (R' : Set ℕ) = tail s ∖ (R : Set ℕ) := by
+  have tail_eq : T \ (R' : Set ℕ) = tail s \ (R : Set ℕ) := by
     ext z
     constructor
     · rintro ⟨ht,notR⟩
@@ -61,8 +61,8 @@ private theorem install {α T} (s : State α T) (delay : ℕ → ℕ) {g m n a :
       · rcases Finset.mem_insert.mp hz with rfl | hz
         · exact hn
         · exact s.phase z hz }
-  have eqv : fixed v ∪ tail v = enlarged s.H m n ∪ (tail s ∖ (R : Set ℕ)) := by
-    change (F' : Set ℕ) ∪ (T ∖ (R' : Set ℕ)) = _
+  have eqv : fixed v ∪ tail v = enlarged s.H m n ∪ (tail s \ (R : Set ℕ)) := by
+    change (F' : Set ℕ) ∪ (T \ (R' : Set ℕ)) = _
     rw [fixed_eq,tail_eq]
   have same (x : ℕ) (hx : x ≤ max s.cutoff (delay g)) :
       x ∈ fixed s ∪ tail s ↔ x ∈ fixed v ∪ tail v := by
@@ -81,7 +81,7 @@ private theorem install {α T} (s : State α T) (delay : ℕ → ℕ) {g m n a :
     · intro x hx
       exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hx)
     · intro x hx
-      change x ∈ T ∖ (R' : Set ℕ) at hx
+      change x ∈ T \ (R' : Set ℕ) at hx
       exact ⟨hx.1,fun h => hx.2 (Finset.mem_union_left _ h)⟩
     · rwa [eqv]
     · rwa [eqv]

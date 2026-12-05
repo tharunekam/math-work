@@ -12,14 +12,14 @@ theorem large_label_deletion {T : Set ℕ} (hT : IsSidon T) (D P : Finset ℕ) (
     (gapBound : ∀ d ∈ D, m ≤ 2*d) (sumBound : ∀ s ∈ P, m ≤ s) :
     ∃ R : Finset ℕ, R.card ≤ D.card+P.card ∧
       (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      (∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ), x < y → y-x ∉ D) ∧
-      ∀ x ∈ T ∖ (R : Set ℕ), ∀ y ∈ T ∖ (R : Set ℕ), x+y ∉ P := by
+      (∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ), x < y → y-x ∉ D) ∧
+      ∀ x ∈ T \ (R : Set ℕ), ∀ y ∈ T \ (R : Set ℕ), x+y ∉ P := by
   obtain ⟨E, sub, size, hits⟩ := W96FiniteDeletion.upper_endpoints hT D
   obtain ⟨Q, qsize, endpoints⟩ := upper_sum_endpoints hT P
   let V := E.filter (fun y => m ≤ 2*y)
   have vsize : V.card ≤ D.card :=
     (Finset.card_le_card (Finset.filter_subset _ _)).trans size
-  have keepQ {z : ℕ} (hz : z ∈ T ∖ ((V ∪ Q : Finset ℕ) : Set ℕ)) : z ∈ T ∖ (Q : Set ℕ) :=
+  have keepQ {z : ℕ} (hz : z ∈ T \ ((V ∪ Q : Finset ℕ) : Set ℕ)) : z ∈ T \ (Q : Set ℕ) :=
     ⟨hz.1, fun hq => hz.2 (Finset.mem_union_right _ hq)⟩
   refine ⟨V ∪ Q, (Finset.card_union_le _ _).trans (Nat.add_le_add vsize qsize), ?_, ?_,
     fun _ hx _ hy => all_sums_avoid endpoints (keepQ hx) (keepQ hy)⟩
@@ -60,8 +60,8 @@ theorem pair_label_deletion {T : Set ℕ} (hT : IsSidon T) (F : Finset ℕ) {m n
     (missing : ∀ x ∈ T, ∀ y ∈ T, x < y → y-x ≠ n-m) :
     ∃ R : Finset ℕ, R.card ≤ 4*F.card+3 ∧
       (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      (∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ), x < y → y-x ∉ pairGaps F m n) ∧
-      ∀ x ∈ T ∖ (R : Set ℕ), ∀ y ∈ T ∖ (R : Set ℕ), x+y ∉ pairSums F m n := by
+      (∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ), x < y → y-x ∉ pairGaps F m n) ∧
+      ∀ x ∈ T \ (R : Set ℕ), ∀ y ∈ T \ (R : Set ℕ), x+y ∉ pairSums F m n := by
   let D := newGaps F m ∪ newGaps F n
   have gapBound (d : ℕ) (hd : d ∈ D) : m ≤ 2*d := by
     rcases Finset.mem_union.mp hd with h | h

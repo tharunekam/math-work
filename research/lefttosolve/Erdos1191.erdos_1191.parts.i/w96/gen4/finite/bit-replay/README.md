@@ -7,6 +7,7 @@
 ```sh
 python3 replay_bits.py path/to/H13.json --compare H13-bit-check.json
 python3 replay_bits.py path/to/H14.json --compare H14-bit-check.json
+python3 replay_bits.py path/to/H15.json --compare H15-bit-check.json
 ```
 
 The bitset byte counts in the receipts give the largest allocated integer-label bitset for each pass. They exclude the input marks, buckets and runtime.

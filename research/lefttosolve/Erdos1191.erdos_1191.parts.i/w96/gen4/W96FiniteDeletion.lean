@@ -82,7 +82,7 @@ theorem upper_endpoints {T : Set ℕ} (hT : IsSidon T) (D : Finset ℕ) :
 /-- Discarding these finitely many upper endpoints avoids every difference of the prescribed prefix. -/
 theorem delete_for_prefix {T : Set ℕ} (hT : IsSidon T) (F : Finset ℕ) :
     ∃ R : Finset ℕ, (R : Set ℕ) ⊆ T ∧ R.card ≤ (positiveGaps F).card ∧
-      ∀ a ∈ F, ∀ b ∈ F, ∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ),
+      ∀ a ∈ F, ∀ b ∈ F, ∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ),
         a < b → x < y → b-a ≠ y-x := by
   obtain ⟨R, sub, size, hits⟩ := upper_endpoints hT (positiveGaps F)
   refine ⟨R, sub, size, ?_⟩
@@ -91,8 +91,8 @@ theorem delete_for_prefix {T : Set ℕ} (hT : IsSidon T) (F : Finset ℕ) :
 
 /-- Every positive prefix count loses at most the total number of discarded marks. -/
 theorem count_le_after_deletion (T : Set ℕ) (R : Finset ℕ) (x : ℕ) :
-    (T ∩ Set.Icc 1 x).ncard ≤ ((T ∖ (R : Set ℕ)) ∩ Set.Icc 1 x).ncard + R.card := by
-  let keep := (T ∖ (R : Set ℕ)) ∩ Set.Icc 1 x
+    (T ∩ Set.Icc 1 x).ncard ≤ ((T \ (R : Set ℕ)) ∩ Set.Icc 1 x).ncard + R.card := by
+  let keep := (T \ (R : Set ℕ)) ∩ Set.Icc 1 x
   have fin : keep.Finite := (Set.finite_Icc 1 x).subset Set.inter_subset_right
   have sub : T ∩ Set.Icc 1 x ⊆ keep ∪ (R : Set ℕ) := by
     intro z hz

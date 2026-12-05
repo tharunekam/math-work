@@ -15,8 +15,8 @@ theorem initial_state (F : Finset ℕ) {T : Set ℕ} {α : ℝ} (B : ℕ)
       ∀ x ≤ B, x ∈ fixed s ∪ tail s ↔ x ∈ F := by
   obtain ⟨D,_,dsize,sep⟩ := W96FiniteDeletion.delete_for_prefix hT F
   let R := Finset.range (2*B+1) ∪ D
-  let U := T ∖ (R : Set ℕ)
-  have keep (x : ℕ) (hx : x ∈ U) : x ∈ T ∖ (D : Set ℕ) :=
+  let U := T \ (R : Set ℕ)
+  have keep (x : ℕ) (hx : x ∈ U) : x ∈ T \ (D : Set ℕ) :=
     ⟨hx.1,fun h => hx.2 (Finset.mem_union_right _ h)⟩
   have large (x : ℕ) (hx : x ∈ U) : 2*B < x := by
     by_contra! h

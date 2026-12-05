@@ -68,9 +68,9 @@ private theorem glue {F : Finset ℕ} {T : Set ℕ} {α : ℝ} {B m n : ℕ} (R 
     (phaseM : nearParity α 0 m) (phaseN : nearParity α 0 n)
     (bound : ∀ f ∈ F, f ≤ B) (hmn : m ≤ n) (far : 2*B < m) (width : B+(n-m) < m)
     (noOldGap : ∀ a ∈ F, ∀ b ∈ F, a < b → b-a ≠ n-m)
-    (gaps : ∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ), x < y → y-x ∉ pairGaps F m n)
-    (sums : ∀ x ∈ T ∖ (R : Set ℕ), ∀ y ∈ T ∖ (R : Set ℕ), x+y ∉ pairSums F m n) :
-    IsSidon (enlarged F m n ∪ (T ∖ (R : Set ℕ))) := by
+    (gaps : ∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ), x < y → y-x ∉ pairGaps F m n)
+    (sums : ∀ x ∈ T \ (R : Set ℕ), ∀ y ∈ T \ (R : Set ℕ), x+y ∉ pairSums F m n) :
+    IsSidon (enlarged F m n ∪ (T \ (R : Set ℕ))) := by
   have hF : IsSidon (F : Set ℕ) := restrict_sidon old (fun _ hz => Or.inl hz)
   have hT : IsSidon T := restrict_sidon old (fun _ hz => Or.inr hz)
   have prior := (W96QuarterArcs.sidon_union_iff hF hT phaseF phaseT).mp old
@@ -87,7 +87,7 @@ private theorem glue {F : Finset ℕ} {T : Set ℕ} {α : ℝ} {B m n : ℕ} (R 
     · exact phaseF z hf
     · exact phaseM
     · exact phaseN
-  have kept : IsSidon (T ∖ (R : Set ℕ)) := restrict_sidon hT (fun _ hz => hz.1)
+  have kept : IsSidon (T \ (R : Set ℕ)) := restrict_sidon hT (fun _ hz => hz.1)
   apply (W96QuarterArcs.sidon_union_iff hE kept phaseE (fun z hz => phaseT z hz.1)).mpr
   constructor
   · intro a ha b hb x hx y hy hab hxy eqn
@@ -108,8 +108,8 @@ theorem one_mark_extension (F : Finset ℕ) {T : Set ℕ} {α : ℝ} {B t g m : 
     (phaseT : ∀ x ∈ T, nearParity α 1 x) (phaseM : nearParity α 0 m)
     (bound : ∀ f ∈ F, f ≤ B) (far : 2*B < m) (ht : t ∈ T) (hg : 0 < g)
     (hm : m = t+g) (missing : ∀ x ∈ (F : Set ℕ) ∪ T, x+g ∉ (F : Set ℕ) ∪ T) :
-    ∃ R : Finset ℕ, R.card ≤ 2*F.card+1 ∧ t ∈ T ∖ (R : Set ℕ) ∧
-      (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧ IsSidon (enlarged F m m ∪ (T ∖ (R : Set ℕ))) := by
+    ∃ R : Finset ℕ, R.card ≤ 2*F.card+1 ∧ t ∈ T \ (R : Set ℕ) ∧
+      (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧ IsSidon (enlarged F m m ∪ (T \ (R : Set ℕ))) := by
   have hT : IsSidon T := restrict_sidon old (fun _ hz => Or.inr hz)
   have sep (f : ℕ) (hf : f ∈ F) : 2*f ≤ m := by have h := bound f hf; omega
   have up (f : ℕ) (hf : f ∈ F) (h : f+g ∈ T) : False := missing f (Or.inl hf) (Or.inr h)
@@ -140,7 +140,7 @@ theorem two_mark_extension (F : Finset ℕ) {T : Set ℕ} {α : ℝ} {B g m : �
     (far : 2*B < m) (width : B+g < m) (hg : 0 < g)
     (missing : ∀ x ∈ (F : Set ℕ) ∪ T, x+g ∉ (F : Set ℕ) ∪ T) :
     ∃ R : Finset ℕ, R.card ≤ 4*F.card+3 ∧ (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      IsSidon (enlarged F m (m+g) ∪ (T ∖ (R : Set ℕ))) := by
+      IsSidon (enlarged F m (m+g) ∪ (T \ (R : Set ℕ))) := by
   have hT : IsSidon T := restrict_sidon old (fun _ hz => Or.inr hz)
   have sep (f : ℕ) (hf : f ∈ F) : 2*f ≤ m := by have h := bound f hf; omega
   have none {x y : ℕ} (hx : x ∈ (F : Set ℕ) ∪ T) (hy : y ∈ (F : Set ℕ) ∪ T)

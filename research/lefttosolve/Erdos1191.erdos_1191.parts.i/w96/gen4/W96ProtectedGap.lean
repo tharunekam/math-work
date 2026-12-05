@@ -16,7 +16,7 @@ theorem protected_gap_deletion {T : Set ℕ} (hT : IsSidon T) (F : Finset ℕ)
     (missing : ∀ f ∈ F, ∀ x ∈ T, x+g ≠ f) :
     ∃ R : Finset ℕ, R.card ≤ F.card ∧ t ∉ R ∧
       (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      ∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ), x < y → y-x ∉ newGaps F m := by
+      ∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ), x < y → y-x ∉ newGaps F m := by
   obtain ⟨E, sub, size, hits⟩ := W96FiniteDeletion.upper_endpoints hT (newGaps F m)
   let R := E.filter (fun y => m ≤ 2*y ∧ y ≠ t)
   refine ⟨R, ?_, ?_, ?_, ?_⟩
@@ -45,17 +45,17 @@ theorem protected_sum_gap_deletion {T : Set ℕ} (hT : IsSidon T) (F : Finset �
     (missingUp : ∀ f ∈ F, f+g ∉ T) (missingDown : ∀ f ∈ F, ∀ x ∈ T, x+g ≠ f) :
     ∃ R : Finset ℕ, R.card ≤ 2*F.card+1 ∧ t ∉ R ∧
       (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      (∀ x ∈ T, ∀ y ∈ T ∖ (R : Set ℕ), x < y → y-x ∉ newGaps F m) ∧
-      ∀ x ∈ T ∖ (R : Set ℕ), ∀ y ∈ T ∖ (R : Set ℕ),
+      (∀ x ∈ T, ∀ y ∈ T \ (R : Set ℕ), x < y → y-x ∉ newGaps F m) ∧
+      ∀ x ∈ T \ (R : Set ℕ), ∀ y ∈ T \ (R : Set ℕ),
         x+y ∉ W96SumDeletion.newSums F m := by
   obtain ⟨D, dsize, dt, dloc, gaps⟩ := protected_gap_deletion hT F hm far missingDown
   obtain ⟨P, psize, pt, ploc, sums⟩ :=
     W96SumDeletion.protected_sum_deletion hT F hg hm missingUp
-  have keepD {z : ℕ} (hz : z ∈ T ∖ ((D ∪ P : Finset ℕ) : Set ℕ)) :
-      z ∈ T ∖ (D : Set ℕ) :=
+  have keepD {z : ℕ} (hz : z ∈ T \ ((D ∪ P : Finset ℕ) : Set ℕ)) :
+      z ∈ T \ (D : Set ℕ) :=
     ⟨hz.1, fun hd => hz.2 (Finset.mem_union_left _ hd)⟩
-  have keepP {z : ℕ} (hz : z ∈ T ∖ ((D ∪ P : Finset ℕ) : Set ℕ)) :
-      z ∈ T ∖ (P : Set ℕ) :=
+  have keepP {z : ℕ} (hz : z ∈ T \ ((D ∪ P : Finset ℕ) : Set ℕ)) :
+      z ∈ T \ (P : Set ℕ) :=
     ⟨hz.1, fun hp => hz.2 (Finset.mem_union_right _ hp)⟩
   refine ⟨D ∪ P, ?_, ?_, ?_, fun x hx y hy => gaps x hx y (keepD hy),
     fun x hx y hy => sums x (keepP hx) y (keepP hy)⟩

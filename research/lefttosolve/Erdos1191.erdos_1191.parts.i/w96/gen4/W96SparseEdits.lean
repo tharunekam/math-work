@@ -70,7 +70,7 @@ theorem bounded_edits_zero {E W : ℕ → ℝ} {C : ℝ}
 noncomputable def count (A : Set ℕ) (x : ℕ) : ℕ := (A ∩ Icc 1 x).ncard
 
 /-- Marks whose membership differs between the two sets. -/
-def edits (A B : Set ℕ) : Set ℕ := (A ∖ B) ∪ (B ∖ A)
+def edits (A B : Set ℕ) : Set ℕ := (A \ B) ∪ (B \ A)
 
 private theorem cover_count {A B E : Set ℕ} (cover : A ⊆ B ∪ E) (x : ℕ) :
     count A x ≤ count B x + count E x := by

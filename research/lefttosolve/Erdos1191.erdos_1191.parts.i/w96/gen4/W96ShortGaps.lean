@@ -68,7 +68,7 @@ theorem exists_short_extension (F : Finset ℕ) {S : Set ℕ} {B m : ℕ}
     (hF : IsSidon (F : Set ℕ)) (hS : IsSidon S) (old : ∀ a ∈ F, a ≤ B) (hm : 0 < m) :
     let f := phi m (3*m+6*B) (m+2*B)
     ∃ R : Finset ℕ, (R : Set ℕ) ⊆ f '' S ∧ R.card ≤ (shortGaps F m).card ∧
-      let G := (F : Set ℕ) ∪ ((f '' S) ∖ (R : Set ℕ))
+      let G := (F : Set ℕ) ∪ ((f '' S) \ (R : Set ℕ))
       IsSidon G ∧ G ∩ Iio (f 0) = (F : Set ℕ) ∧
       ∀ x, (through S x).card + F.card ≤ (through G (f x)).card + R.card ∧
         (through G (f x)).card ≤ (through S x).card + F.card := by
@@ -76,7 +76,7 @@ theorem exists_short_extension (F : Finset ℕ) {S : Set ℕ} {B m : ℕ}
   have hincr : StrictMono f := strictMono_phi (by omega)
   have hImage : IsSidon (f '' S) := sidon_image hm (by omega) hS
   obtain ⟨R,sub,size,hits⟩ := upper_endpoints hImage (shortGaps F m)
-  let T := (f '' S) ∖ (R : Set ℕ)
+  let T := (f '' S) \ (R : Set ℕ)
   have hT : IsSidon T := fun a ha b hb c hc d hd => hImage a ha.1 b hb.1 c hc.1 d hd.1
   have digit (x : ℕ) (hx : x ∈ T) : band B m x := by
     obtain ⟨⟨u,_,rfl⟩,_⟩ := hx

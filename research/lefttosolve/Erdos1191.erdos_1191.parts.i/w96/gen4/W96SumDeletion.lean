@@ -40,7 +40,7 @@ theorem upper_sum_endpoints {T : Set ℕ} (hT : IsSidon T) (D : Finset ℕ) :
 /-- Removing these upper endpoints eliminates the forbidden sums in both summand orders. -/
 theorem all_sums_avoid {T : Set ℕ} {R D : Finset ℕ}
     (endpoints : ∀ y, y ∈ R ↔ y ∈ T ∧ ∃ x ∈ T, x ≤ y ∧ x+y ∈ D)
-    {x y : ℕ} (hx : x ∈ T ∖ (R : Set ℕ)) (hy : y ∈ T ∖ (R : Set ℕ)) :
+    {x y : ℕ} (hx : x ∈ T \ (R : Set ℕ)) (hy : y ∈ T \ (R : Set ℕ)) :
     x+y ∉ D := by
   intro bad
   rcases le_total x y with h | h
@@ -58,7 +58,7 @@ theorem protected_sum_deletion {T : Set ℕ} (hT : IsSidon T) (F : Finset ℕ)
     {t g m : ℕ} (hg : 0 < g) (hm : m = t+g) (missing : ∀ f ∈ F, f+g ∉ T) :
     ∃ R : Finset ℕ, R.card ≤ F.card+1 ∧ t ∉ R ∧
       (∀ y ∈ R, y ∈ T ∧ m ≤ 2*y) ∧
-      ∀ x ∈ T ∖ (R : Set ℕ), ∀ y ∈ T ∖ (R : Set ℕ), x+y ∉ newSums F m := by
+      ∀ x ∈ T \ (R : Set ℕ), ∀ y ∈ T \ (R : Set ℕ), x+y ∉ newSums F m := by
   obtain ⟨R, hcard, endpoints⟩ := upper_sum_endpoints hT (newSums F m)
   have casesSum {s : ℕ} (hs : s ∈ newSums F m) :
       s = 2*m ∨ ∃ f ∈ F, m+f = s := by

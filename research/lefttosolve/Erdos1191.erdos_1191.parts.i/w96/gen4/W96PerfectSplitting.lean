@@ -44,7 +44,7 @@ theorem split_all_tests {S : Set ℕ} (hS : IsSidon S) (infiniteS : S.Infinite)
     (F : Finset ℕ) (hF : IsSidon (F : Set ℕ)) (B : ℕ) (bound : ∀ f ∈ F, f ≤ B)
     (P : ℕ → Set ℕ) (sub : ∀ i, P i ⊆ S) (infiniteP : ∀ i, (P i).Infinite) :
     ∃ A : Set ℕ, IsSidon A ∧ (∀ g : ℕ, 0 < g → ∃! a, a ∈ A ∧ a+g ∈ A) ∧
-      (∀ z ≤ B, z ∈ A ↔ z ∈ F) ∧ ∀ i, (P i ∩ A).Infinite ∧ (P i ∖ A).Infinite := by
+      (∀ z ≤ B, z ∈ A ↔ z ∈ F) ∧ ∀ i, (P i ∩ A).Infinite ∧ (P i \ A).Infinite := by
   let family : ℕ → Set ℕ := Nat.rec S (fun i _ => P i)
   have infFamily (i : ℕ) : (family i).Infinite := by
     cases i with
@@ -53,7 +53,7 @@ theorem split_all_tests {S : Set ℕ} (hS : IsSidon S) (infiniteS : S.Infinite)
   obtain ⟨α,irr,hits,phase⟩ := exists_common_rotation family infFamily B
   let T := selected α S
   let Y (i : ℕ) := P i ∩ T
-  let N (i : ℕ) := P i ∖ T
+  let N (i : ℕ) := P i \ T
   have yes (i : ℕ) : (Y i).Infinite := by
     apply infinite_of_late
     intro L
