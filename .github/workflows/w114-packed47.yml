@@ -1,0 +1,82 @@
+name: W114 replay and compare the compact 47 witness packet
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - .github/workflows/w114-packed47.yml
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 3dce4b538e2ba301873029644586cadcb4efed69
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Independently replay all 369516 compact prices and compare the exact state tree
+        env:
+          SRC_REV: 3dce4b538e2ba301873029644586cadcb4efed69
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          out="$GITHUB_WORKSPACE/results"
+          cd source/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+          test "$(git rev-parse HEAD)" = "$SRC_REV"
+          node --version > "$out/node-version.txt"
+          sha256sum numerical/47-policy.json numerical/47-compare.cjs numerical/47-replay.cjs numerical/hosted-evidence/high47-complete.jsonl.gz > "$out/input-sha256.txt"
+          node --max-old-space-size=8192 numerical/47-compare.cjs numerical/47-policy.json numerical/hosted-evidence/high47-complete.jsonl.gz > "$out/comparison.json" 2> "$out/comparison.stderr"
+          node numerical/47-replay.cjs numerical/47-policy.json > "$out/independent.json" 2> "$out/independent.stderr"
+          python3 - "$out" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          out=pathlib.Path(sys.argv[1])
+          c=json.loads((out/"comparison.json").read_bytes())
+          r=json.loads((out/"independent.json").read_bytes())
+          assert c["rows"]==r["accepted_rows"]==369516 and c["packet_bytes"]==304242
+          assert c["packet_sha256"]==hashlib.sha256(pathlib.Path("numerical/47-policy.json").read_bytes()).hexdigest()
+          assert c["original_gzip_sha256"]=="766c519d9b4961eb35fd594e36fc43bc3db930f85a4a5b32966255495b94adba"
+          assert c["original_jsonl_sha256"]=="b97e8d51f015e0daa779052ce8da2983ed2a395dd4253a474a0b43cdf6b56f7c"
+          assert c["reconstructed_jsonl_sha256"]==r["reconstructed_sha256"]
+          assert not (out/"comparison.stderr").read_bytes() and not (out/"independent.stderr").read_bytes()
+          meta=dict(source_commit=os.environ["SRC_REV"],worker_request=os.environ["GITHUB_SHA"],run=os.environ["GITHUB_RUN_ID"],
+                    node=(out/"node-version.txt").read_text().strip(),original_forest_commit="64026586f31a9434d0e80671092f8add0a9319ce",
+                    commands=[["node","--max-old-space-size=8192","numerical/47-compare.cjs","numerical/47-policy.json","numerical/hosted-evidence/high47-complete.jsonl.gz"],
+                              ["node","numerical/47-replay.cjs","numerical/47-policy.json"]],
+                    cwd="research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate",exit_codes=[0,0],numerical_verification=True,official_lean_verdict=False,
+                    packet_sha256=c["packet_sha256"],reconstructed_jsonl_sha256=r["reconstructed_sha256"],rows=c["rows"])
+          (out/"numerical-receipt.json").write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")
+          print(json.dumps(meta))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-packed47-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/verification
+      - name: Preserve both full numerical checks on the worker
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          dest="research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/verification/$GITHUB_RUN_ID"
+          git config user.name 'math-fleet numerical witness'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest/numerical-receipt.json"; then cmp "$dest/numerical-receipt.json" "$out/numerical-receipt.json"; exit 0; fi
+            mkdir -p "$dest"
+            cp "$out/"* "$dest/"
+            git add -- "$dest/"
+            git commit -m 'W114: verify the 304242-byte 47 packet against all 369516 states and independent prices; 1 target work item'
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
