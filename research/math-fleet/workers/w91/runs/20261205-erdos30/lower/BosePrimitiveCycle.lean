@@ -24,13 +24,16 @@ private theorem directions_degree (w : E) (n : ℕ) :
     have h : (1+C (w^n)*X).natDegree≤1 := by compute_degree
     exact Polynomial.natDegree_mul_le.trans (Nat.add_le_add ih h)
 
+set_option maxHeartbeats 800000 in
 /-- The cyclic shift of directions is scaling the indeterminate by w.
 Primitivity forces every nonconstant coefficient below n to vanish. -/
 theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiveRoot w n) :
     ∃ c : E, (∏ j ∈ Finset.range n, (1+C (w^j)*X : Polynomial E)) = 1-C c*X^n := by
   let f (j : ℕ) : Polynomial E := 1+C (w^j)*X
   have hshift : (∏ j ∈ Finset.range n, f (j+1))=∏ j ∈ Finset.range n, f j := by
-    have he : f n=f 0 := by simp [f,hw.pow_eq_one]
+    have he : f n=f 0 := by
+      change 1+C (w^n)*X=1+C (w^0)*X
+      rw [hw.pow_eq_one,pow_zero]
     cases n with
     | zero => rfl
     | succ k =>
@@ -44,15 +47,17 @@ theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiv
   have hc0 : (directions w n).coeff 0=1 := by
     rw [coeff_zero_eq_eval_zero]
     simp [directions,eval_prod]
+  have h1 (k : ℕ) (hk : 0 < k) : (1 : Polynomial E).coeff k=0 :=
+    coeff_eq_zero_of_natDegree_lt (by simpa using hk)
   refine ⟨-(directions w n).coeff n,?_⟩
   change directions w n=_
   ext i
   by_cases h0 : i=0
   · subst i
-    simp [hc0,coeff_C_mul_X_pow,hn.ne',Ne.symm hn.ne']
+    simp [hc0,Ne.symm hn.ne']
   by_cases he : i=n
   · subst i
-    simp [coeff_C_mul_X_pow,h0]
+    simp [h1 n hn]
   have hc : (directions w n).coeff i=0 := by
     by_cases hi : n < i
     · exact coeff_eq_zero_of_natDegree_lt ((directions_degree w n).trans_lt hi)
@@ -65,7 +70,7 @@ theorem primitive_cycle_binomial (w : E) (n : ℕ) (hn : 0 < n) (hw : IsPrimitiv
     rw [comp_C_mul_X_coeff] at hp
     exact (mul_eq_zero.mp (show (directions w n).coeff i*(w^i-1)=0 by linear_combination hp)).resolve_right
       (sub_ne_zero.mpr hpow)
-  simp [hc,coeff_C_mul_X_pow,h0,he,Ne.symm he]
+  simp [hc,he,h1 i (Nat.pos_of_ne_zero h0)]
 
 /-- A generator of the unit group, expressed as cyclic phase 1, is an
 actual primitive root of its prescribed group order. -/
@@ -90,7 +95,8 @@ theorem primitive_direction {M : ℕ} [NeZero M] (e : ZMod M ≃+ Additive Eˣ)
   rw [he]
   have hd : r∣M := ⟨r+2,hM⟩
   have h := (primitive_phase e).pow_of_dvd hr.ne' hd
-  rwa [hM,Nat.mul_div_cancel_left _ hr] at h
+  have hquot : M/r=r+2 := by rw [hM,Nat.mul_div_cancel_left _ hr]
+  simpa only [hquot] using h
 
 end
 

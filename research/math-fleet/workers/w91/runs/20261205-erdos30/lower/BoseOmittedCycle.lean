@@ -17,7 +17,9 @@ theorem omitted_times_four (w : E) (r i : ℕ) (hr : 2≤r) (hw : w^(r+2)=1)
     (∏ j ∈ Finset.range (r+2), (1+C (w^j)*X : Polynomial E))^2 := by
   classical
   let f (j : ℕ) : Polynomial E := 1+C (w^j)*X
-  have hp (j : ℕ) : f (r+2+j)=f j := by simp [f,pow_add,hw]
+  have hp (j : ℕ) : f (r+2+j)=f j := by
+    change 1+C (w^(r+2+j))*X=1+C (w^j)*X
+    rw [pow_add,hw,one_mul]
   have he := Finset.prod_erase_mul (Finset.range (2*r+1)) f (Finset.mem_range.mpr hi)
   have h1 : f (2*r+1)=f (r-1) := by
     rw [show 2*r+1=(r+2)+(r-1) by omega]
