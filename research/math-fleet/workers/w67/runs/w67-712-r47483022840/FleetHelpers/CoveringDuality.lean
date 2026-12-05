@@ -99,7 +99,7 @@ theorem least_cover_size {n r k : ℕ} (hrk : r ≤ k) (hkn : k ≤ n) :
     have cap : G.card ≤ Hypergraph.cliqueExtremalNumber n r k := by
       unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
       apply le_sup
-      exact mem_filter.mpr ⟨mem_powerset.mpr (fun e he =>
+      exact (@Finset.mem_filter _ _ (fun _ => Classical.propDecidable _) _ _).mpr ⟨mem_powerset.mpr (fun e he =>
         mem_powersetCard.mpr ⟨subset_univ _,gu e he⟩),gf⟩
     have dc := dual_card G gu
     rw [gd] at dc
