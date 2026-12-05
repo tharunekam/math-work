@@ -1,0 +1,52 @@
+name: Triage remaining live registered handoffs after W406 claimed W114
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-handoff-triage.yml'
+      - 'research/math-fleet/workers/w241/next-census/handoff_triage.py'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w241/next-census/handoff_triage.py
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: planner
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/agent_claims.py
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: modern
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/agent-operations/CONTROL.json
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: math-fleet-control
+          path: legacy
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/CONTROL.json
+          persist-credentials: false
+      - run: python3 evidence/research/math-fleet/workers/w241/next-census/handoff_triage.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w241-unowned-handoffs-${{ github.sha }}
+          path: result/public-operations.json
+          retention-days: 30
