@@ -1,0 +1,43 @@
+{
+  "observed_utc": "2026-12-05 16:45:37 UTC",
+  "target": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2",
+  "upstream_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/94062",
+  "attribution": {
+    "registered_statement": "TheBarLab",
+    "historical_trace": "W43; W36 tracked the original root.",
+    "prices_witness": "W114",
+    "zero_checker_origin": "Julian Ibarz, Apache-2.0, PR #172928 (separate 17-branch)."
+  },
+  "snapshot": "65636a5254d440b7e5af90fe02a3531c0cb5b653",
+  "source_root": "research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/",
+  "prior_results": [
+    {
+      "run": 47495569427,
+      "scope": "PositiveArithmetic generic arithmetic and charge-run soundness compiled.",
+      "exit": 0
+    },
+    {
+      "run": 47499391224,
+      "scope": "PositiveSelections generic successor completeness compiled.",
+      "exit": 0
+    },
+    {
+      "run": 47499713532,
+      "scope": "PositiveSmoke.children47 did not kernel-reduce. This check requires no rational arithmetic.",
+      "exit": 1
+    },
+    {
+      "run": 47500107083,
+      "scope": "PositiveFast row47 did not kernel-reduce with children used as one of its arguments.",
+      "exit": 1
+    }
+  ],
+  "independent_reproduction": {
+    "toolchain": "Lean 4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "command": "lean -j1 Probe.lean",
+    "ingredients": "Archived W114 first-cut integer composite classifier, PositiveCheck.choices/children, and PositiveSmoke's concrete row47 and expected four child states, with import Std and local ℕ notation.",
+    "result": "Original expected-list equality using `by decide +kernel` fails identically in pure Lean. Its Decidable instance gets stuck at match children 47 1 268435456 rootFactors 128.",
+    "exit": 1
+  },
+  "scope": "Independent localization. No proof of the registered root is claimed."
+}
