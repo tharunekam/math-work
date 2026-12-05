@@ -47,7 +47,8 @@ noncomputable def nineScore (c : ℕ → ℝ) : ℝ :=
 private theorem nine_lag_counts (c : ℕ → ℝ) :
     (∑ i : Fin 9, ∑ j : Fin 9, c (i.val-j.val+(j.val-i.val))) =
     9*c 0+2*(8*c 1+7*c 2+6*c 3+5*c 4+4*c 5+3*c 6+2*c 7+c 8) := by
-  norm_num [Fin.sum_univ_succ] <;> ring
+  norm_num [Fin.sum_univ_succ]
+  ring
 
 /-- Apply this with angle at i equal to t times the position minus t times i. -/
 theorem nine_stationary_lags {Ω : Type*} [Fintype Ω]

@@ -1,0 +1,136 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:37:4: error: `grind` failed
+case grind.1
+α : Type u_1
+inst : DecidableEq α
+A : Finset α
+c : α → Fin 3
+htotal : A.card = ∑ i, (shade A c i).card
+i : Fin 3
+a b : α
+h : ((a, b) ∈ A.product A ∧ c a = c b ∧ c a = i) = ((a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i}))
+left : (a, b) ∈ A.product A
+left_1 : c a = c b
+left_2 : c a = i
+right_2 : (a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i})
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] A.card = ∑ i, (shade A c i).card
+    [prop] ((a, b) ∈ A.product A ∧ c a = c b ∧ c a = i) = ((a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i}))
+    [prop] ↑i = ↑↑i
+    [prop] ↑(c b) = ↑↑(c b)
+    [prop] ↑(c a) = ↑↑(c a)
+    [prop] {a ∈ A | c a = i}.card ≤ A.card
+    [prop] ↑(c a) ≤ 2
+    [prop] ↑(c b) ≤ 2
+    [prop] ↑i ≤ 2
+    [prop] (a, b) ∈ A.product A
+    [prop] c a = c b
+    [prop] c a = i
+    [prop] (a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i})
+  [eqc] True propositions
+    [prop] (a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i})
+    [prop] c a = c b ∧ c a = i
+    [prop] (a, b) ∈ A.product A ∧ c a = c b ∧ c a = i
+    [prop] ((a, b) ∈ A.product A ∧ c a = c b ∧ c a = i) = ((a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i}))
+    [prop] c a = i
+    [prop] c a = c b
+    [prop] (a, b) ∈ A.product A
+    [prop] {a ∈ A | c a = i}.card ≤ A.card
+    [prop] ↑i ≤ 2
+    [prop] ↑(c a) ≤ 2
+    [prop] ↑(c b) ≤ 2
+  [eqc] False propositions
+    [prop] (a, b) ∈ {a ∈ A | c a = i}.product ({a ∈ A | c a = i})
+  [eqc] Equivalence classes
+    [eqc] {i, c a, c b}
+    [eqc] {A.card, ∑ i, (shade A c i).card}
+    [eqc] {↑i, ↑(c a), ↑(c b)}
+    [eqc] others
+      [eqc] {↑3, 3}
+      [eqc] {↑i, ↑(c a), ↑(c b), ↑↑i, ↑↑(c a), ↑↑(c b)}
+  [cases] Case analyses
+    [cases] [1/2]: ((a, b) ∈ A.product A ∧ c a = c b ∧ c a = i) =
+          ((a, b) ∉ {a ∈ A | c a = i}.product ({a ∈ A | c a = i}))
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Finset.card_univ: [@Finset.card #1 (@Finset.univ _ #0)]
+    [thm] Finset.mem_univ: [@Membership.mem #2 (Finset _) _ (@Finset.univ _ #1) #0]
+    [thm] Finset.card_ne_zero_of_mem: [@Membership.mem #3 (Finset _) _ #2 #1, @Finset.card _ #2]
+    [thm] Lean.Grind.toInt_fin: [@Lean.Grind.ToInt.toInt (Fin #1) _ _ #0]
+    [thm] Finset.mem_filter: [@Membership.mem #4 (Finset _) _ (@Finset.filter _ #3 #2 #1) #0]
+    [thm] Finset.card_filter_le: [@Finset.card #3 (@Finset.filter _ #1 #0 #2)]
+    [thm] Finset.card_filter_le: [@Finset.filter #3 #1 #0 #2, @Finset.card _ #2]
+    [thm] Fin.isLt: [@Fin.val #1 #0]
+    [thm] Finset.subset_iff: [@LE.le (Finset #2) _ #1 #0]
+    [thm] Set.subset_def: [@LE.le _ _ #1 #0]
+  [cutsat] Assignment satisfying linear constraints
+    [assign] i := 0
+    [assign] c a := 0
+    [assign] c b := 0
+    [assign] A.card := 0
+    [assign] ∑ i, (shade A c i).card := 0
+    [assign] {a ∈ A | c a = i}.card := 0
+  [ring] Ring `ℤ`
+    [basis] Basis
+      [_] ↑(c a) + -1 * ↑(c b) = 0
+      [_] ↑(c b) + -1 * ↑i = 0
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Fin.isLt ↦ 3
+    [thm] Lean.Grind.toInt_fin ↦ 3
+    [thm] Finset.card_filter_le ↦ 1
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:36:52: warning: This simp argument is unused:
+  Finset.mem_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [samePairs, shade, Finset.mem_filter]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:42:17: warning: This simp argument is unused:
+  Finset.card_product
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hf] at hsum
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:64:0: warning: automatically included section variable(s) unused in theorem `W91.EisensteinCarry.deficit_sum_on`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:74:12: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:84:34: error: unsolved goals
+G : Type u_1
+inst✝² : AddGroup G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+A : Finset G
+π : G →+ ZMod 3
+s : ℤ
+hsize : 3 * ↑(zeroFiber π).card = ↑A.card * (↑A.card - 1) + 1 + 2 * s
+hz : 0 ∈ zeroFiber π
+p : G × G
+⊢ (p.1 ∈ A ∧ p.2 ∈ A) ∧ π p.1 = π p.2 ↔ p ∈ {p ∈ A ×ˢ A | π p.1 = π p.2}
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:96:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?s ×ˢ ?t).card
+in the target expression
+  ↑(A.product A).card - ↑Finset.univ.card - (↑A.card - 1) = 0
+
+G : Type u_1
+inst✝² : AddGroup G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+A : Finset G
+hsize : ↑(Fintype.card G) = ↑A.card * (↑A.card - 1) + 1
+hp : {p ∈ A.product A | p.1 - p.2 ∈ Finset.univ} = A.product A
+⊢ ↑(A.product A).card - ↑Finset.univ.card - (↑A.card - 1) = 0
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:99:0: warning: automatically included section variable(s) unused in theorem `W91.EisensteinCarry.twice_abs_subsum_le`:
+  [AddGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [AddGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -19,13 +19,13 @@ private theorem states_eq (x y z w u v : K)
       (z*x^i+w*y^i, z*x^(i+1)+w*y^(i+1)) := by
   induction i with
   | zero =>
-    simpa only [states, pow_zero, pow_one, mul_one] using
-      (Prod.ext h₀.symm h₁.symm : (u,v) = (z+w,z*x+w*y))
+    change (u,v)=(z*x^0+w*y^0,z*x^1+w*y^1)
+    simp only [pow_zero, pow_one, mul_one, h₀, h₁]
   | succ i ih =>
     rw [states, ih]
     apply Prod.ext
     · rfl
-    · simp only [pow_succ, Prod.fst, Prod.snd]
+    · simp only [pow_succ]
       ring
 
 variable {M : ℕ} [NeZero M]
@@ -45,11 +45,13 @@ theorem empty_arc_of_states (e : ZMod M ≃+ Additive Kˣ) (σ : K ≃+* K)
   have h₀ : z+σ z=u := by
     rw [sz]
     dsimp [z]
-    field_simp [sub_ne_zero.mpr hxy, sub_ne_zero.mpr hxy.symm] <;> ring
+    field_simp [sub_ne_zero.mpr hxy, sub_ne_zero.mpr hxy.symm]
+    ring
   have h₁ : z*x+σ z*y=v := by
     rw [sz]
     dsimp [z]
-    field_simp [sub_ne_zero.mpr hxy, sub_ne_zero.mpr hxy.symm] <;> ring
+    field_simp [sub_ne_zero.mpr hxy, sub_ne_zero.mpr hxy.symm]
+    ring
   have hz : z ≠ 0 := by
     intro he
     rw [he,map_zero,zero_add] at h₀

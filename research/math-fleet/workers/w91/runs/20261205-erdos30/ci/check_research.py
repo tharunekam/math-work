@@ -84,13 +84,15 @@ def compile_source(source, package_root, module):
               'command': command, 'exit_code': code,
               'seconds': time.monotonic() - started,
               'log': log.name, 'log_sha256': sha(log)}
+    if source.parent != root / 'ci':
+        record['clean_source_output'] = (text == '')
     if code == 0:
         record['olean_sha256'] = sha(dest)
     receipt['steps'].append(record)
     save()
     print(json.dumps(record), flush=True)
     print(text, flush=True)
-    return code == 0
+    return code == 0 and record.get('clean_source_output', True)
 
 modules = [
     (root / 'upper/CubicPsdTools.lean', root / 'upper', 'CubicPsdTools'),
@@ -201,10 +203,12 @@ def audit_guard(module):
     allowed = {'propext', 'Classical.choice', 'Quot.sound'}
     unexpected = {a.strip() for _, names in reports for a in names.split(',')
                   if a.strip() and a.strip() not in allowed}
-    details = {'axiom_reports': reports, 'axiom_free': empty,
+    extra_output = [line for line in guard_text.splitlines() if line.strip() and not re.fullmatch(
+        r"'[^']+' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", line)]
+    details = {'axiom_reports': reports, 'axiom_free': empty, 'extra_output': extra_output,
                'missing_axiom_reports': sorted(set(expected) - found),
                'unexpected_axioms': sorted(unexpected)}
-    return set(expected) == found and not unexpected, details
+    return set(expected) == found and not unexpected and not extra_output, details
 
 if ok:
     ok, audit = audit_guard('ResearchGuard')
@@ -213,7 +217,7 @@ if ok:
 for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction')]:
     source = root / 'ci' / (guard_name + '.lean')
     imports = set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
-    passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0}
+    passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0 and step.get('clean_source_output', True)}
     if imports <= passed:
         guard_ok = compile_source(source, root / 'ci', guard_name)
         step = receipt['steps'].pop()

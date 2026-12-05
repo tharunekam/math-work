@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T09:32:50.329Z",
+  "updated_at": "2026-12-05T09:36:49.323Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -1094,5 +1094,43 @@
     "rank_by_points": 189,
     "latest_signed_credit": "FD84-55EF-2CEA-F3EC",
     "credit_pr": "https://github.com/tharunekam/math-work/pull/261"
+  },
+  "kernel_repair_47500760490": {
+    "diagnostic": {
+      "run": 47500760490,
+      "job": 145615232994,
+      "artifact": 15926183619,
+      "source": "6f97c0cf8b6ae67abf838457a7d73c8339c1bd32",
+      "artifact_sha256": "5d0364ab706c6e6392690e4f31e111f5f6a861ae9b6cd70f5e3268c9840fcfac",
+      "receipt_sha256": "e700e28d2f5aa026ef3f72858eb9470049473fe7a21f4e0575d0b33e1c30f02b",
+      "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "nonzero_or_diagnostic_modules": {
+        "BosePhaseWindow": 1,
+        "EisensteinCarryGap": 1,
+        "EisensteinCyclicGap": 1,
+        "EisensteinInertPrime": 1,
+        "EisensteinGapConstruction": 1,
+        "EisensteinUnboundedDefect": 1,
+        "SingerLagGram": 0
+      },
+      "zero_exit_silent_modules": 70,
+      "full_guard_clean": false
+    },
+    "fixed_sources": [
+      "lower/BosePhaseWindow.lean",
+      "upper/EisensteinCarryGap.lean",
+      "lower/SingerLagGram.lean"
+    ],
+    "changes": "The initial phase recurrence now rewrites its two scalar equations directly. Product membership and cardinality use the pinned product notation; projection fibers are matched by a predicate equivalence. Remove all three modules' reported warnings and enforce warning-free non-guard output in the hosted checker.",
+    "status": "AWAITING_CORRECTED_KERNEL",
+    "unchanged_green_reference": [
+      47497661405,
+      47498869154
+    ]
+  },
+  "current_cleanup": {
+    "paired_credit_pr": "https://github.com/tharunekam/math-work/pull/263",
+    "merged": "6c9857713e1663eeb9f193afd6a931ab5ec5d97a",
+    "proof_shares": "100% each for the two previously landed formal statements mo-121687 and oeis-a354457"
   }
 }

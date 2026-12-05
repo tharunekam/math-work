@@ -19,7 +19,7 @@ def shade (A : Finset α) (c : α → Fin 3) (i : Fin 3) : Finset α :=
   A.filter fun a => c a = i
 
 def samePairs (A : Finset α) (c : α → Fin 3) : Finset (α × α) :=
-  (A.product A).filter fun p => c p.1 = c p.2
+  (A ×ˢ A).filter fun p => c p.1 = c p.2
 
 def residueNorm (A : Finset α) (c : α → Fin 3) : ℤ :=
   eisenstein ((shade A c 0).card - ((shade A c 2).card : ℤ))
@@ -31,7 +31,7 @@ theorem same_pairs_identity (A : Finset α) (c : α → Fin 3) :
     Finset.card_eq_sum_card_fiberwise (f := c) (s := A) (t := Finset.univ)
       (fun _ _ => Finset.mem_univ _)
   have hf (i : Fin 3) :
-      (samePairs A c).filter (fun p => c p.1 = i) = (shade A c i).product (shade A c i) := by
+      (samePairs A c).filter (fun p => c p.1 = i) = ((shade A c i) ×ˢ (shade A c i)) := by
     ext ⟨a, b⟩
     simp only [samePairs, shade, Finset.mem_filter, Finset.mem_product]
     grind
@@ -58,20 +58,22 @@ def coloring (π : G →+ ZMod 3) (a : G) : Fin 3 := π a
 
 /-- Excess over the ideal ordered-difference multiplicity, with the diagonal included. -/
 def deficit (A : Finset G) (d : G) : ℤ :=
-  (((A.product A).filter fun p => p.1 - p.2 = d).card : ℤ) -
+  (((A ×ˢ A).filter fun p => p.1 - p.2 = d).card : ℤ) -
     (1 + if d = 0 then (A.card : ℤ) - 1 else 0)
 
+omit [Fintype G] in
 theorem deficit_sum_on (A T : Finset G) (h0 : 0 ∈ T) :
     ∑ d ∈ T, deficit A d =
-      (((A.product A).filter fun p => p.1 - p.2 ∈ T).card : ℤ) -
+      (((A ×ˢ A).filter fun p => p.1 - p.2 ∈ T).card : ℤ) -
         (T.card : ℤ) - ((A.card : ℤ) - 1) := by
   have hcount :
-      (∑ d ∈ T, ((((A.product A).filter fun p => p.1 - p.2 = d).card : ℕ) : ℤ)) =
-        (((A.product A).filter fun p => p.1 - p.2 ∈ T).card : ℤ) := by
-    exact_mod_cast Finset.sum_card_fiberwise_eq_card_filter (A.product A) T
+      (∑ d ∈ T, ((((A ×ˢ A).filter fun p => p.1 - p.2 = d).card : ℕ) : ℤ)) =
+        (((A ×ˢ A).filter fun p => p.1 - p.2 ∈ T).card : ℤ) := by
+    exact_mod_cast Finset.sum_card_fiberwise_eq_card_filter (A ×ˢ A) T
       (fun p => p.1 - p.2)
   simp only [deficit, Finset.sum_sub_distrib, Finset.sum_add_distrib, hcount]
-  simp [h0] <;> ring
+  simp [h0]
+  ring
 
 /-- This applies to every finite additive group and every balanced quotient of order three. -/
 theorem local_defect_identity (A : Finset G) (π : G →+ ZMod 3) (s : ℤ)
@@ -80,10 +82,13 @@ theorem local_defect_identity (A : Finset G) (π : G →+ ZMod 3) (s : ℤ)
     2 * (residueNorm A (coloring π) - ((A.card : ℤ) - 1 + s)) =
       3 * ∑ d ∈ zeroFiber π, deficit A d := by
   have hz : (0 : G) ∈ zeroFiber π := by simp [zeroFiber]
-  have hp : (A.product A).filter (fun p => p.1 - p.2 ∈ zeroFiber π) =
+  have hp : (A ×ˢ A).filter (fun p => p.1 - p.2 ∈ zeroFiber π) =
       samePairs A (coloring π) := by
-    ext p
-    simp [samePairs, zeroFiber, coloring, sub_eq_zero]
+    unfold samePairs
+    apply Finset.filter_congr
+    intro p _
+    change p.1 - p.2 ∈ (Finset.univ.filter fun d : G => π d = 0) ↔ π p.1 = π p.2
+    simp [sub_eq_zero]
   rw [deficit_sum_on A _ hz, hp]
   nlinarith [same_pairs_identity A (coloring π)]
 
@@ -91,11 +96,12 @@ theorem deficit_sum_zero (A : Finset G)
     (hsize : (Fintype.card G : ℤ) = (A.card : ℤ) * ((A.card : ℤ) - 1) + 1) :
     ∑ d, deficit A d = 0 := by
   rw [deficit_sum_on A Finset.univ (by simp)]
-  have hp : (A.product A).filter (fun p => p.1 - p.2 ∈ (Finset.univ : Finset G)) =
-      A.product A := by simp
+  have hp : (A ×ˢ A).filter (fun p => p.1 - p.2 ∈ (Finset.univ : Finset G)) =
+      (A ×ˢ A) := by simp
   rw [hp, Finset.card_product, Finset.card_univ, Nat.cast_mul]
   nlinarith
 
+omit [AddGroup G] in
 theorem twice_abs_subsum_le (T : Finset G) (z : G → ℤ) (ht : ∑ d, z d = 0) :
     2 * |∑ d ∈ T, z d| ≤ ∑ d, |z d| := by
   have hs := Finset.sum_compl_add_sum T z
