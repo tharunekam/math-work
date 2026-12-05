@@ -1,0 +1,117 @@
+
+/-- A complete list of digits all equal to b has numeric closed-read value
+with nine times its value plus b equal to b times the width power. -/
+private theorem repeated_digit_value (b : Fin 10) (w : ℕ) :
+    9 * readEdges (fun x _ => x.val) b (List.replicate w b) + b.val = 10^w*b.val := by
+  induction w with
+  | zero => simp [readEdges]
+  | succ w ih =>
+    rw [List.replicate_succ, readEdges, pow_succ]
+    linear_combination 10*ih
+
+private theorem repeated_digit_diff (b : Fin 10) (w : ℕ) :
+    readEdges edgeDifference b (List.replicate w b) = 0 := by
+  induction w with
+  | zero => rfl
+  | succ w ih =>
+    rw [List.replicate_succ,readEdges,ih]
+    have hh : (List.replicate w b).headD b=b := by cases w <;> simp [List.replicate_succ]
+    simp [hh,edgeDifference]
+
+private theorem force_leading (F s : ℕ → ℕ) (A B C i d q : ℕ)
+    (hq : 0<q) (s0 : s 0=0) (s1 : s 1=1) (s2 : s 2=q+1)
+    (poly : ∀ k, F k=A*s k^2+B*s k+C)
+    (tri : ∀ k : Fin 3, 2*F k=(i+d*s k)*(i+d*s k+1)) : 2*A=d^2 := by
+  apply A087597.W125.leading_from_three A B C i d q hq
+  · have t := tri 0
+    change 2*F 0=(i+d*s 0)*(i+d*s 0+1) at t
+    simpa [poly,s0] using t
+  · have t := tri 1
+    change 2*F 1=(i+d*s 1)*(i+d*s 1+1) at t
+    simpa [poly,s1] using t
+  · have t := tri 2
+    change 2*F 2=(i+d*s 2)*(i+d*s 2+1) at t
+    simpa [poly,s2] using t
+
+/-- Registered H2 data with a constant upper block cannot satisfy all samples. -/
+theorem no_constant_upper_data (lo u mid hi : List (Fin 10)) (a b : Fin 10)
+    (htop : 0 < ((b :: hi).getLast (by simp)).val) (i di j dj : ℕ) (hdj : 0<dj)
+    (samples : let v := List.replicate u.length b
+               let m := fun k : ℕ => Nat.ofDigits 10
+                 ((lo ++ (List.replicate k (a :: u)).flatten ++ (a :: mid) ++
+                     (List.replicate k (b :: v)).flatten ++ (b :: hi)).map Fin.val)
+               let q : ℕ := 10 ^ (u.length+1)
+               let s := fun k : ℕ => ∑ r ∈ Finset.range k, q^r
+               ∀ k : Fin 3,
+                 2*m k=(i+di*s k)*(i+di*s k+1) ∧
+                 2*OMA.S_oeis_a087597.a040115 (m k)=(j+dj*s k)*(j+dj*s k+1)) : False := by
+  let v := List.replicate u.length b
+  let q : ℕ := 10^(u.length+1)
+  let d := q-1
+  let s := fun k : ℕ => ∑ r ∈ Finset.range k, q^r
+  let T := lo.length + (mid.length+1)
+  let upper := b :: hi
+  have hu : upper ≠ [] := List.cons_ne_nil _ _
+  let top := upper.getLast hu
+  let pref := fun k : ℕ => lo ++ (List.replicate k (a :: u)).flatten ++ (a :: mid) ++
+      (List.replicate k (b :: v)).flatten
+  let m := fun k : ℕ => Nat.ofDigits 10 (((pref k) ++ upper).map Fin.val)
+  let H := Nat.ofDigits 10 (upper.map Fin.val)
+  let D := OMA.S_oeis_a087597.a040115
+  change ∀ k : Fin 3, 2*m k = (i+di*s k)*(i+di*s k+1) ∧
+                        2*D (m k) = (j+dj*s k)*(j+dj*s k+1) at samples
+  have hw : u.length=v.length := by simp [v]
+  have hq : 1<q := by
+    have pos : 0<(10:ℕ)^u.length := pow_pos (by decide) _
+    dsimp [q]; rw [pow_succ]; omega
+  have s0 : s 0=0 := by simp [s]
+  have s1 : s 1=1 := by simp [s]
+  have s2 : s 2=q+1 := by simp [s,Finset.sum_range_succ,Nat.add_comm]
+  have word (k : ℕ) : (pref k ++ upper.dropLast) ++ [top] = pref k ++ upper := by
+    rw [List.append_assoc, List.dropLast_append_getLast hu]
+  have dr (k : ℕ) : D (m k)=readEdges edgeDifference top (pref k ++ upper) := by
+    change OMA.S_oeis_a087597.a040115 (Nat.ofDigits 10 ((pref k ++ upper).map Fin.val)) = _
+    rw [← word k, read_differences]
+    unfold OMA.S_oeis_a087597.a040115
+    rw [decimal_digits (pref k ++ upper.dropLast) top htop]; rfl
+  have hdr : readEdges edgeDifference top upper = D H := by
+    have endword : upper.dropLast ++ [top]=upper := List.dropLast_append_getLast hu
+    change readEdges edgeDifference top upper = OMA.S_oeis_a087597.a040115 (Nat.ofDigits 10 (upper.map Fin.val))
+    rw [← endword,read_differences]
+    unfold OMA.S_oeis_a087597.a040115
+    rw [decimal_digits upper.dropLast top htop]; rfl
+  obtain ⟨Ai,Bi,Ci,ai,pi⟩ := precise_reading lo u mid v hi a b top hw (fun x _ => x.val)
+  obtain ⟨Ao,Bo,Co,ao,po⟩ := precise_reading lo u mid v hi a b top hw edgeDifference
+  have pi' (k : ℕ) : m k=Ai*s k^2+Bi*s k+Ci := by
+    dsimp only [m]
+    rw [←read_digits (pref k ++ upper) top]
+    simpa [pref,upper,s,q,List.append_assoc] using pi k
+  have po' (k : ℕ) : D (m k)=Ao*s k^2+Bo*s k+Co := by
+    rw [dr]
+    simpa [pref,upper,s,q,List.append_assoc] using po k
+  have ci := force_leading m s Ai Bi Ci i di q (by omega) s0 s1 s2 pi' (fun k => (samples k).1)
+  have co := force_leading (fun k => D (m k)) s Ao Bo Co j dj q (by omega) s0 s1 s2 po' (fun k => (samples k).2)
+  have rep : b::v=List.replicate (u.length+1) b := by simp [v,List.replicate_succ]
+  have vb := repeated_digit_value b (u.length+1)
+  have vd := repeated_digit_diff b (u.length+1)
+  rw [←rep] at vb vd
+  have vv : 9*readEdges (fun x _ => x.val) b (b::v)=d*b.val := by
+    change 9*readEdges (fun x _ => x.val) b (b::v)+b.val=q*b.val at vb
+    have qe : q=d+1 := by dsimp [d];omega
+    rw [qe,Nat.add_mul] at vb; omega
+  have last : H%10=b.val := by
+    change Nat.ofDigits 10 ((b::hi).map Fin.val)%10=b.val
+    simp only [List.map_cons,Nat.ofDigits_cons]; omega
+  have scale : 10^T=10^lo.length*10^(mid.length+1) := by simp [T,pow_add]
+  apply A087597.W125.no_constant_upper_coefficients H T d di dj (by dsimp [d]; omega) hdj
+  · change Ai=10^lo.length*d*10^(mid.length+1)*(readEdges (fun x _ => x.val) b (b::v)+d*readEdges (fun x _ => x.val) top upper) at ai
+    rw [read_digits upper top] at ai
+    rw [←ci,ai,last,scale]
+    change 9*(2*(10^lo.length*d*10^(mid.length+1)*(readEdges (fun x _ => x.val) b (b::v)+d*H))) = _
+    linear_combination 2*(10:ℕ)^lo.length*d*10^(mid.length+1)*vv
+  · change Ao=10^lo.length*d*10^(mid.length+1)*(readEdges edgeDifference b (b::v)+d*readEdges edgeDifference top upper) at ao
+    rw [vd,zero_add,hdr] at ao
+    rw [←co,ao,scale]; ring
+
+#print axioms no_constant_upper_data
+end A087597BlockWords
