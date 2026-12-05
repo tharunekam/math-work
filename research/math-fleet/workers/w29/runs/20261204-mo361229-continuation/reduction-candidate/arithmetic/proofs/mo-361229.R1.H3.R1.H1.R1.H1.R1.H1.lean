@@ -1,6 +1,6 @@
 import OMAReductions.R_mo_361229_R1_H3_R1_H1_R1_H1_R1
 
-set_option maxHeartbeats 2000000 in
+set_option maxHeartbeats 8000000 in
 set_option synthInstance.maxHeartbeats 200000 in
 noncomputable section
 
@@ -9305,26 +9305,8 @@ open ProfiniteDomain.Components ProfiniteDomain.Decomposition
 has a monic model of the same dimension over an open of its number field
 of constants. The two rings have isomorphic nonempty principal opens,
 and the integral equation has an absolutely irreducible generic plane section. -/
-theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [CharZero A]
-    [Algebra.FiniteType ℤ A] (d : ℕ)
-    (hd : ringKrullDim A = ((d+1)+1 : ℕ))
-    (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((d+1)+1 : ℕ)) :
-    ∃ (k : Type) (_ : Field k) (_ : NumberField k) (s : ℤ), s ≠ 0 ∧
-      ∃ Q : Polynomial (MvPolynomial (Fin (d+1)) (Localization.Away (s : NumberField.RingOfIntegers k))),
-      let L := Localization.Away (s : NumberField.RingOfIntegers k)
-      let B := AdjoinRoot Q
-      Q.Monic ∧ IsDomain B ∧ @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) ∧
-      ringKrullDim B = ((d+1)+1 : ℕ) ∧
-      (∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)) ∧
-      ∃ (_ : Algebra L k), IsScalarTower (NumberField.RingOfIntegers k) L k ∧ IsFractionRing L k ∧
-      ∃ (E : Type) (_ : Field E) (_ : Algebra k E) (p : Fin d → Fin 3 → E),
-        AlgebraicIndependent k (fun q : Fin d × Fin 3 => p q.1 q.2) ∧
-        IntermediateField.adjoin k (Set.range fun q : Fin d × Fin 3 => p q.1 q.2) = ⊤ ∧
-        Irreducible ((Polynomial.Bivariate.equivMvPolynomial E
-          ((Q.map (MvPolynomial.map (algebraMap L k))).map
-            (MvPolynomial.aeval (Fin.cons (Polynomial.X : Polynomial E) fun i =>
-              Polynomial.C (p i 2 / p i 0) + Polynomial.C (p i 1 / p i 0) * Polynomial.X)).toRingHom)).map
-          (algebraMap E (AlgebraicClosure E))) := by
+theorem arithmetic_geometric_monic_chart : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H1 := by
+  intro A _ _ _ _ d hd hu
   let K := FractionRing A
   let k := algebraicClosure ℚ K
   have hn := TwoComponentMass.not_number_field_of_uniform_dimension A d hu
@@ -9336,9 +9318,9 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   let L := Localization.Away (s : O)
   let ρ := Spreading.awayToFraction O k (s : O) hs
   letI : IsDomain L := IsLocalization.Away.isDomain _ hs
-  letI : Algebra L k := ρ.toRingHom.toAlgebra
-  letI : IsScalarTower O L k := IsScalarTower.of_algebraMap_eq fun x => (ρ.commutes x).symm
-  letI : IsFractionRing L k := IsFractionRing.isFractionRing_of_isLocalization
+  letI hLalg : Algebra L k := ρ.toRingHom.toAlgebra
+  letI hLtower : IsScalarTower O L k := IsScalarTower.of_algebraMap_eq fun x => (ρ.commutes x).symm
+  letI hLfrac : IsFractionRing L k := IsFractionRing.isFractionRing_of_isLocalization
     (Submonoid.powers (s : O)) L k (powers_le_nonZeroDivisors_of_noZeroDivisors hs)
   have hp : Q.map (MvPolynomial.map (algebraMap L k)) = P := hmap
   let V := MvPolynomial (Fin (n+1)) L
@@ -9348,7 +9330,7 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
-  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
+  letI hftB : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
     number_ring_monic_adjoinRoot_int_finiteType k s (n+1) Q hQ
   obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_integer_principal_open_of_same_fraction_field A B K
   have hs' : s ≠ 0 := fun hz => hs (by rw [hz, Int.cast_zero])
@@ -9356,10 +9338,10 @@ theorem arithmetic_geometric_monic_chart (A : Type) [CommRing A] [IsDomain A] [C
   have heq := dimension_eq_of_common_principal_open a ha b hb e
     (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
   have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
-  have hn' : n = d := by omega
-  subst n
+  have hd' : d = n := by omega
+  subst d
   refine ⟨k, inferInstance, inferInstance, s, hs', Q, hQ, hdom,
-    inferInstance, hdB, ⟨a,b,ha,hb,⟨e⟩⟩, inferInstance, inferInstance, inferInstance,
+    hftB, hdB, ⟨a,b,ha,hb,⟨e⟩⟩, hLalg, hLtower, hLfrac,
     E, inferInstance, inferInstance, p, hind, hpar, ?_⟩
   rw [hp]
   exact habs
