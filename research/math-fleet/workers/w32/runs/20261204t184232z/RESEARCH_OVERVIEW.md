@@ -287,3 +287,7 @@ Check the exact quantitative gain for arbitrary prescribed unequal sizes The new
 ## Verified discrete imbalance rate for prescribed sizes
 
 [Run 47458019862](https://github.com/tharunekam/math-work/actions/runs/47458019862) compiled all 374 research declarations, including `Fleet661.unequalCrossMinimum_discrete_imbalance_rate`, with zero Lean errors or warnings and permitted axioms only. With H = min(floor(n/m), floor(sqrt n)) >= 1024, the verified rate is C / 2^floor(sqrt(floor(log_2(H)/10))) times n/sqrt(log n) for all sufficiently large n and positive m. This does not give the epsilon/H improvement required for balancing. [Raw receipt](checks/run-47458019862/research-receipt.json). Generation 3 resumed the expired exact-root lease through the operations registry. No root acceptance or submission.
+
+## Three separated split-prime blocks: finite actual witness
+
+The [generation-3 experiment](research/continuations/lts-w32-20261205t024814z/README.md) checks complete squared palettes of sparse balanced Gaussian masks, including an exact six-per-color example with four norms and no common rational prime divisor. The finite certificate is staged for the pinned checker; no scaling or little-o claim follows.
