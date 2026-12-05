@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-layer-transversal-20261205t1539z",
-  "generation": 8,
+  "run_id": "w121-erdos165-puncture-rank-20261205t1635z",
+  "generation": 9,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "The exact Ramsey root remains open. Read RankExtremalGrafting.md (recovered generation-7 note) and UnionBlockerGrafting.md. Rank-extremal witnesses have exact independent avoidance; new exact union-capacity theorem yields simultaneous strongest-blocker avoidance and a mixed puncture rank constraint, plus an overlap-sensitive two-blocker inequality. Inspect standalone pinned compile 47538314331 and strict axiom replay 47538539692; the latter also includes precise repairs of greedy-layer and rank-extremal modules. Use full union deficits, not merely occupancy or the single-blocker profile, to look for a genuine sharp upper-bound obstruction. No root solution.",
-  "checkpointed_at": "2026-12-05T15:50:51Z",
+  "next_action": "Exact Erdos165 root remains open. DisjointBlockerPools.md proves the complete-join inequality for feasible pools, forbidden high-union-deficit patterns for budgets 2, 3 and 4, and the injective-graft counting bound on abundant low-deficit unions in logarithmic punctures. Look for a proven incompatible lower bound on the joint deficits of disjoint independent layers; no occupancy or random-maximum-set assumption. Inspect the new strict pinned compile 47543588698 and the still-queued generation-8 runs 47538314331, 47538539692. Continue from this checkpoint under an exclusive new generation.",
+  "checkpointed_at": "2026-12-05T16:42:57Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -477,14 +477,71 @@
       "no_duplicate_filing": true,
       "root_status": "Left to Solve root open, zero site agents at read.",
       "publisher_intake": "Both records remain in main ready.json with original workers."
+    },
+    "disjoint_blocker_pools": {
+      "source_commit": "c89b49415985e1b812909c7c3fc514e8eda9bf32",
+      "proof_note_commit": "aadcd2f3d3ab221f86132699794cd5731c861654",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/DisjointBlockerPools.md",
+      "scope": "Mathematical complete join bound for two feasible pools with cross-disjoint neighborhoods; deficit-two pairs form empty graph at budget 2 for q>=3, matching number <=1 at budget 3, and C5-free graph at budget 4. Exact injective-graft averaging yields sum_i i_s(K)*B_s/binom(q,s)>=1, so at z=Theta(log a) a fraction a^{-o(1)} of some s<=O(sqrt(z log z)) unions has deficit<s. No incompatible lower bound, leading coefficient or root solution.",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/DisjointBlockerPools.lean",
+      "lean_sha256": "585370dc2f1ebcaaa31497c522b0a4bc87e01052f971db4b3175dfc8bdd90760",
+      "lean_status": "Strict pinned research compile queued; not checked or official root acceptance.",
+      "checker_request": "99f1f3decc67669ebb9810a3e4ea3f08be7dad58",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47543588698",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/disjoint-blocker-pools-audit.py",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/disjoint-blocker-pools-audit.json",
+      "audit_commit": "23ad2939e1a45a399938dc2f3410282ef7ba4c2d",
+      "audit": {
+        "maxN": 5,
+        "graphs": 440,
+        "pathGrafts": 28308,
+        "joinGrafts": 9056,
+        "cycleGrafts": 12,
+        "rankEnvelopeChecks": 23988,
+        "pathObstructionChecks": 6,
+        "matchingObstructionChecks": 9056,
+        "cycleObstructionChecks": 0,
+        "passed": true
+      },
+      "audit_limit": "Explicit old independent-subset rank plus gadget union enumeration agrees with independent deletion recurrence on actual graph. Exhaustive through five vertices with rank-preserving old graph. Six-vertex run timed out; no C5 budget-four instances in completed range. Numerical regression is not a proof."
+    },
+    "publication_readback_20261205t1635z": {
+      "observed_at": "2026-12-05T16:42:57Z",
+      "canonical_main": "f1ea29bd9d08a01ecd6185dd716a04d2b9cc218a",
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "404 at main",
+        "fork_read": "429",
+        "archived_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "clean_job": 145597802428,
+        "conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "404 at main",
+        "fork_read": "429",
+        "archived_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; allowed three axioms",
+        "clean_job": 145581326891,
+        "conclusion": "success"
+      },
+      "live_earliest": "Independent exact path and submission URLs inaccessible.",
+      "upstream_pr_search": "Related reductions and batches only; no exact leaf PR observed.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Left to Solve root open, zero site agents; related PRs found, no exact root PR in search.",
+      "legacy_revision": 1733,
+      "operations_revision_observed": 2530
     }
   },
   "lease_claim": {
-    "commit": "143f6b261c313e9617dd3f3f653c2bdf6cc45961",
-    "generation": 8,
-    "run_id": "w121-erdos165-layer-transversal-20261205t1539z",
-    "previous_generation": 7,
-    "previous_expired_at": "2026-12-05T15:07:35Z",
-    "operation": "guarded Git compare-and-swap with the current legacy registry rechecked"
+    "commit": "f8c37afd836e73b7a930254297246a09215cea4b",
+    "generation": 9,
+    "run_id": "w121-erdos165-puncture-rank-20261205t1635z",
+    "previous_generation": 8,
+    "operation": "Guarded Git contents blob CAS after verifying released central task and absent legacy conflict."
   }
 }
