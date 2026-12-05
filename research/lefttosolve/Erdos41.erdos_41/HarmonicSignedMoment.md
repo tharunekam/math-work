@@ -2,9 +2,9 @@
 
 Let A be a positive integer B₃ set, C(x)=#(A∩[1,x]), u(x)=C(x)/x^(1/3). There is an absolute constant K such that for every 1≤U<V,
 
-    ∫_U^V u(x)³ dx/x ≤ [4/(5(1−(3/5)^(2/3)))] log(V/U)+K.
+    ∫_U^V u(x)³ dx/x ≤ (400000000/144522407) log(V/U)+K.
 
-The coefficient is less than 2.772. The bound is uniform even when U is much larger than V/U, and it does not require any lower density hypothesis. It also bounds the third moment of every value occupation law in [LogOccupationLaws.md](LogOccupationLaws.md). For a positive-liminf candidate it therefore bounds the third moment of each corresponding rank law of n/f(n)^(1/3). In particular the lower cubic counting density of an infinite B₃ set is at most the cube root of the displayed coefficient. This does not imply that this density vanishes.
+The displayed rational coefficient is less than 2.768. The bound is uniform even when U is much larger than V/U, and it does not require any lower density hypothesis. It also bounds the third moment of every value occupation law in [LogOccupationLaws.md](LogOccupationLaws.md). For a positive-liminf candidate it therefore bounds the third moment of each corresponding rank law of n/f(n)^(1/3). In particular the lower cubic counting density of an infinite B₃ set is at most the cube root of the displayed coefficient. This does not imply that this density vanishes.
 
 ## Charging positive signed integers
 
@@ -69,7 +69,7 @@ All summands are nonnegative rationals. Flooring each separately after multiplic
 
 Erazo, López and Trujillo study the positive and negative orientations of sorted triples in finite B₃ sets, including the loss from signed values outside the ambient interval. The argument above uses capped reciprocal weights and sums across logarithmic bands. Its bound concerns an occupation moment of a single increasing set, whereas a finite extremal bound controls the size at each individual endpoint. [Erazo, López and Trujillo, *A combinatorial problem*, 2019, Section 1](https://revistas.unal.edu.co/index.php/recolma/article/download/85538/74109).
 
-## A single exact square gives the stronger coefficient in the statement
+## A single exact square gives a coefficient below 2.772
 
 The reciprocal-pair gain and the third orientation jointly supply at least
 
@@ -88,3 +88,29 @@ Set t=3/5. For each triple the integral over real x with c≤x<b/t is exactly ma
       = (5/4) [1−(3/5)^(2/3)] I.
 
 Rearranging yields 4/[5(1−(3/5)^(2/3))], approximately 2.771798, uniformly for all bands. This proof is independent of the numerical layer certificate above.
+
+## Optimal nonnegative mixtures of middle-point hinges
+
+The strongest constant from the bounds on the single angular variable b/c and nonnegative mixtures of the preceding integrated hinges is
+
+    3/(1+J/2),  J=∫_(3/2)^2 [s/(s−1)³] [1−3s^(−2/3)+2/s] ds,
+
+approximately 2.767113. A three-hinge rational lower certificate below already gives I≤(400000000/144522407)log(V/U)+O(1)<2.768 log(V/U)+O(1).
+
+Here is the pointwise optimization behind this assertion. Put z=c/b≥1. For 1≤z<2, a positive third orientation gives a gain ≥1/c. When that orientation is nonpositive the reciprocal-pair gain, in units of 1/c, is at least
+
+    F(z)=(2−z)²/[2(z−1)] = (z−3)/2 + 1/[2(z−1)].
+
+Define H(z)=(5−3z)/2 for 1≤z≤3/2, H(z)=F(z) for 3/2≤z≤2 and H(z)=0 for z≥2. The preceding square identity shows that the first segment is below the true gain in both cases. On the second segment F(z)≤1/4≤1, so it too is a valid bound; clipping is harmless for c≥2U. The resulting H is convex with continuous first derivative, with H(2)=H'(2)=0 and second derivative 1/(z−1)³ on (3/2,2). Consequently
+
+    H(z)=∫_(3/2)^2 s/(s−1)³ · max(1−z/s,0) ds.
+
+This is the maximal convex lower bound using only z. At z=1 its endpoint bound of 1 is approached by taking a,b,c close together relative to c. For 3/2≤z<2 the lower envelope F(z) is approached by a/c=1−b/c (or from below, if the integer value zero is excluded from the positive signed charge); when z≥2 two equal or arbitrarily close small positive terms yield zero extra gain. Convexity then forces any such lower bound to lie below the chord from z=1 to z=3/2, whose endpoints H attains. Statements about endpoint attainment here are for the universal pointwise arithmetic comparison, prior to applying constraints on the collection of triples.
+
+For each fixed s in the integral the harmonic two-larger-points count bounds the total max(1−(c/b)/s,0)/c from below by I[1−3s^(−2/3)+2/s]/6−O(1). Its error is uniform for s∈[3/2,2], as the dilation, endpoint, and Hölder estimates above use parameters in this compact range. Integrate and add the base charge I/3. This gives the coefficient stated at the beginning of this section. The positive-sign integrand can also be written 3w²(w+2)/[(w−1)(w²+w+1)³] after w=s^(1/3).
+
+A short arithmetic certificate avoids numerical integration. Use the maximum of zero and the three tangent lines to F at z=11/6,5/3,3/2, extended by the established lower comparison on [1,3/2]. This convex lower polygon equals the sum of λ max(1−tz,0) over
+
+    (λ,t) = (21/50,11/21), (141/200,27/47), (11/8,7/11).
+
+The representation follows by subtracting successive tangent slopes and intercepts, or by expanding the pieces at their crossings. For these t, upper bounds for 10⁶t^(2/3) are respectively 649804,691052,739839, each checked by cubing positive rational numbers. Thus Σ λ[1−3t^(2/3)+2t]≥33567221/200000000, giving the claimed rational bound. This optimizes the middle-point method only; it does not claim a sharp bound on B₃ counting moments.
