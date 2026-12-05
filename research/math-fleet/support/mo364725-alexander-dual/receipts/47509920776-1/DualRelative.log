@@ -1,0 +1,30 @@
+DualRelative.lean:142:60: error: unsolved goals
+m : ℕ
+K : Family m
+hK : IsComplex K
+q : ℕ
+c : Basis m (q + 1) → ℤ
+t : DualBasis K q
+v : Fin m
+hv : v ∈ ↑t
+ov : v ∉ (↑t)ᶜ
+hc : (Finset.erase (↑t) v)ᶜ.card = q + 1
+hm : (Finset.erase (↑t) v)ᶜ ∉ augmented K
+⊢ (if h : (insert v (↑t)ᶜ).card = q + 1 then weight (insert v (↑t)ᶜ) * c ⟨insert v (↑t)ᶜ, ⋯⟩ else 0) =
+    if h : (insert v (↑t)ᶜ).card = q + 1 ∧ insert v (↑t)ᶜ ∉ augmented K then
+      weight (insert v (↑t)ᶜ) * c ⟨insert v (↑t)ᶜ, ⋯⟩
+    else 0
+DualRelative.lean:155:38: error: This simp argument is unused:
+  hc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mirror, extendGrade, extendDual, hm, signedRestriction]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DualRelative.lean:155:41: error: This simp argument is unused:
+  hm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mirror, extendGrade, extendDual, hc, signedRestriction]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
