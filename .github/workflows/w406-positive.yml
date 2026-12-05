@@ -48,7 +48,7 @@ jobs:
     concurrency:
       group: math-fleet-w406-positive-${{ matrix.mode }}
       cancel-in-progress: true
-    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
+    if: "always() && !cancelled() && (!contains(github.event.head_commit.message, '[move-queue]') || needs.reconcile.outputs.canonical == 'true') && !contains(github.event.head_commit.message, '[catalogue]') && !contains(github.event.head_commit.message, '[forest]') && !contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'"
     outputs:
       artifact: ${{ steps.saved.outputs.artifact-id }}
       digest: ${{ steps.saved.outputs.artifact-digest }}
@@ -429,6 +429,54 @@ jobs:
             cp "$RUNNER_TEMP/package-receipt.json" "$dest"
             git add -- "$dest"
             git commit -m "Erdos1052-43: preserve the 3973 importable positive facts and complete module audit"
+            if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
+          done
+          exit 1
+  priority:
+    if: contains(github.event.head_commit.message, '[priority]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 150
+    permissions:
+      contents: write
+      pull-requests: read
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [quick, sweep]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w406/positive
+      - name: Read the exact registered proof priority
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          src=research/math-fleet/workers/w406/positive
+          python3 "$src/audit_submission_priority.py" "$MODE" "$RUNNER_TEMP/priority/$MODE.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-filing-priority-${{ matrix.mode }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/priority/${{ matrix.mode }}.json
+          if-no-files-found: error
+      - name: Commit the verified immutable priority result
+        env:
+          MODE: ${{ matrix.mode }}
+        run: |
+          set -euo pipefail
+          receipt="$RUNNER_TEMP/priority/$MODE.json"
+          dest="research/math-fleet/workers/w406/positive/receipts/priority-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$MODE.json"
+          git config user.name 'math-fleet priority audit'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w406
+            git checkout --quiet --detach FETCH_HEAD
+            if test -f "$dest"; then cmp "$receipt" "$dest"; exit 0; fi
+            cp "$receipt" "$dest"
+            git add -- "$dest"
+            git commit -m "Erdos1052-43: preserve $MODE all-author publication priority ($GITHUB_RUN_ID)"
             if git push origin HEAD:refs/heads/research/math-fleet/w406; then exit 0; fi
           done
           exit 1
