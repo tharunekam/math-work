@@ -52,7 +52,9 @@ theorem five_phase_sum : whites 0 + whites 1 + whites 2 + whites 3 + whites 4 = 
 
 theorem whites_repeat (m r : Nat) : whites (5 * m + r) = whites r := by
   have phase : (5 * m + r) % 5 = r % 5 := by omega
-  simp only [whites, whiteAt, cell, mask, phase]
+  have a : cell (5 * m + r) 14 = cell r 14 := cell_congr phase rfl
+  have b : cell (5 * m + r) 0 = cell r 0 := cell_congr phase rfl
+  simp only [whites, whiteAt, a, b]
 
 theorem total_five_step (m : Nat) : total (5 * m + 5) = total (5 * m) + 3 := by
   change total (5 * m) + whites (5 * m) + whites (5 * m + 1) + whites (5 * m + 2) +
