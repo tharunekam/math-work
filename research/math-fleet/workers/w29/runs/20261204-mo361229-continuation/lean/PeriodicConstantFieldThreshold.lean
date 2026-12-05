@@ -14,7 +14,9 @@ theorem periodic_threshold_of_constant_field
         (if Module.finrank k E ∣ Module.finrank k F then (Module.finrank k E : ℝ) else 0)| ≤ ε := by
   classical
   let r : ℝ := Module.finrank k E
-  have hr : 0 < r := by exact_mod_cast (Module.finrank_pos (R := k) (M := E))
+  have hr : 0 < r := by
+    dsimp only [r]
+    exact_mod_cast (Module.finrank_pos (R := k) (M := E))
   let δ := ε / r
   have hδ : 0 < δ := div_pos hε hr
   obtain ⟨M, hM⟩ := hgeom δ hδ
