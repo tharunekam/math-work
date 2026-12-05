@@ -25,8 +25,18 @@ struct Scan {
     std::vector<int> chosen;
     std::array<std::array<std::uint64_t,3>,40> tally{};
     int move(int x)const{
-        int mask=(1<<cycle)-1,low=x&mask;
-        return (x&~mask)|((low<<1)&mask)|(low>>(cycle-1));
+        std::vector<int> lengths;
+        if(cycle==4311)lengths={4,3};
+        else if(cycle==432)lengths={4,3,2};
+        else if(cycle==6111)lengths={6};
+        else if(cycle==621)lengths={6,2};
+        else if(cycle==63)lengths={6,3};
+        else lengths={cycle};
+        int y=x,offset=0;
+        for(int length:lengths){int mask=(1<<length)-1,low=(x>>offset)&mask;
+            int rotated=((low<<1)&mask)|(low>>(length-1));
+            y=(y&~(mask<<offset))|(rotated<<offset);offset+=length;}
+        return y;
     }
     void build(){
         int tri=0,tet=0;
@@ -69,6 +79,6 @@ struct Scan {
 };
 int main(int argc,char**argv){
     if(argc!=2)return 2;
-    int cycle=std::atoi(argv[1]);if(cycle!=5 && cycle!=7 && cycle!=8)return 2;
+    int cycle=std::atoi(argv[1]);if(cycle!=5 && cycle!=7 && cycle!=8 && cycle!=4311 && cycle!=432 && cycle!=6111 && cycle!=621 && cycle!=63)return 2;
     Scan scan{cycle};scan.run();
 }
