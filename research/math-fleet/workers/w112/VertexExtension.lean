@@ -168,7 +168,7 @@ theorem acyclic_blockUnion {D : Family m} (hD : IsComplex D) (aD : Acyclic D)
         obtain ⟨hd, ht⟩ := Finset.mem_inter.mp h
         exact Finset.mem_inter.mpr ⟨Finset.mem_union_left _ hd, ht⟩
     have union_eq : blockUnion D (insert L S) = blockUnion D S ∪ L := by
-      simp [blockUnion, Finset.union_assoc, Finset.union_left_comm, Finset.union_comm]
+      simp [blockUnion, Finset.union_left_comm, Finset.union_comm]
     rw [union_eq]
     exact ⟨isComplex_union prior.1 cL, acyclic_union_of_inter prior.1 cL b
       (Finset.mem_union_left _ hbD) hbL prior.2 aL (by simpa only [inter] using aI)⟩
