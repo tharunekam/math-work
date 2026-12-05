@@ -1,0 +1,15 @@
+--- a/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternReturnTime.lean
++++ b/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30WesternReturnTime.lean
+@@ -30,9 +30,9 @@
+   rw [show v+2*p = v+p+p by omega]
+   exact (h j hj).trans (shifted j hj)
+ 
+--- Once the smaller prefix repeats, one more p-step suffices to put its
+--- binary extension on a 2p-cycle, whatever its three successive bits are.
+-private theorem doubled_cycle {t p R : ℕ} (h : Agree t (t+p) R) :
++/-- Once the smaller prefix repeats, one more p-step suffices to put its
++binary extension on a 2p-cycle, whatever its three successive bits are. -/
++theorem doubled_cycle {t p R : ℕ} (h : Agree t (t+p) R) :
+     Agree (t+p) (t+p+2*p) (R+1) := by
+   have next := steps h p
+   let a := west (R+1) t
