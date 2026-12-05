@@ -1,0 +1,85 @@
+name: Check the A093811 finite interval bridge
+on:
+  push:
+    branches: [verification/w155-digitmass-interface]
+    paths: [.github/workflows/w155-digitmass-interface.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out the exact corrected W156 source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: 572b549c0a9196f364cc95a871b02bf658d4363c
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w156/proofs
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the official environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Extract the original component declarations
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          file=research/math-fleet/workers/w156/proofs/oeis-a093811.R1.H3.R1.H2.lean
+          test "$(git -C worker rev-parse HEAD)" = 572b549c0a9196f364cc95a871b02bf658d4363c
+          test "$(git -C worker hash-object "$file")" = 1d23906728c5990f74c92bc67f9640a287fb754a
+          python3 - "$file" <<'PY'
+          from pathlib import Path
+          import sys
+          source = (Path("worker") / sys.argv[1]).read_text()
+          first, body = source.split("\n", 1)
+          assert first == "import OMAReductions.R_oeis_a093811_R1_H3_R1"
+          prefix = body[:body.index("\nprivate theorem decimal_digit")]
+          head_start = body.rindex("namespace OMA.A093811Tail", 0, body.index("def shortCap"))
+          closing = "\nend OMA.A093811Tail"
+          small_end = body.index(closing, body.index("private theorem small_index")) + len(closing)
+          probe = "import Mathlib\n" + prefix + closing + "\n" + body[head_start:small_end] + "\n"
+          for theorem in ("interval_mass", "head_estimate", "small_index"):
+              probe += "#print axioms OMA.A093811Tail." + theorem + "\n"
+          Path("formal/Interface.lean").write_text(probe)
+          Path("results/Interface.lean").write_text(probe)
+          PY
+          sha256sum "worker/$file" formal/Interface.lean | tee results/source-sha256.txt
+      - name: Install the pinned Lean and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=worker/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Elaborate the real interval bridge and H2 finite bounds
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake env lean -j1 Interface.lean | tee ../results/compiler.log
+          for theorem in interval_mass head_estimate small_index; do
+            grep -F "OMA.A093811Tail.$theorem" ../results/compiler.log
+          done
+          if grep -F 'sorryAx' ../results/compiler.log; then exit 1; fi
+      - name: Preserve source hashes and the untruncated diagnostic
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: digitmass-finset-interface-${{ github.run_id }}
+          path: results/
+          if-no-files-found: warn
