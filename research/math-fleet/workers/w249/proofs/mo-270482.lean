@@ -807,7 +807,7 @@ theorem hcRight_normal (t : HCGrid) (a : Cell) :
   by_cases ha : c = a
   · subst c
     simp [hcNormal, hcSlideEdge, hcReplacePair, hcRight]
-    <;> omega
+    omega
   by_cases hb : c = hcRight a
   · subst c
     have ne : (a.1,a.2+1) ≠ a := ha
@@ -821,12 +821,12 @@ theorem hcDown_normal (t : HCGrid) (a : Cell) :
   by_cases ha : c = a
   · subst c
     simp [hcNormal, hcSlideEdge, hcReplacePair, hcDown]
-    <;> omega
+    omega
   by_cases hb : c = hcDown a
   · subst c
     have ne : (a.1+1,a.2) ≠ a := ha
     simp [hcNormal, hcSlideEdge, hcReplacePair, ne, hcDown]
-    <;> omega
+    omega
   · simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hb]
 
 end TableauFleet
@@ -2296,7 +2296,9 @@ theorem hcOrderedWitness {last other root : Cell} {xs ys : List Cell}
           change a.1=a.1+1 at e
           omega
         have dis := hcNoJoin_disjoint shared firstTail secondTail ne
-        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown] <;> omega
+        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by
+          simp [hcRank, hcRight, hcDown]
+          omega
         obtain ⟨z,hz,hy,hr⟩ := hcDivergenceWitness firstTail secondTail rank
           (Nat.lt_succ_self _) dis height.le
         exact ⟨z,List.mem_cons_of_mem _ hz,hy,hr⟩
@@ -2543,7 +2545,7 @@ theorem hcWest_excluded {p a : Cell} {xs : List Cell} {f : ℕ → ℕ}
         subst v
         have last := (hcColumnFloor_cuts child).2.1 (j+1) (Nat.lt_succ_self _)
         change hcColumnFloor p ((i,j)::oldTail) (j+1) + _ = i+1
-        simpa [last]
+        simp [last]
       | later _ other =>
         have cap := (child.le_start (i,j+1) other.high_mem).2
         change j+1 ≤ v.2 at cap
@@ -7195,7 +7197,7 @@ theorem hookLength_transpose (μ : YoungDiagram) (c : Cell) :
 def transposeHookTabloid (μ : YoungDiagram) :
     HookTabloid μ.transpose.cells ≃ HookTabloid μ.cells where
   toFun h c := Fin.cast (hookLength_transpose μ c.val)
-    (h ⟨c.val.swap,YoungDiagram.mem_transpose.mpr (by simpa using c.property)⟩)
+    (h ⟨c.val.swap,YoungDiagram.mem_transpose.mpr (by simpa only [Prod.swap_swap] using c.property)⟩)
   invFun h c := Fin.cast (by simpa using (hookLength_transpose μ c.val.swap).symm)
     (h ⟨c.val.swap,YoungDiagram.mem_transpose.mp c.property⟩)
   left_inv h := by

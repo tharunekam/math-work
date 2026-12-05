@@ -97,7 +97,7 @@ theorem hcRight_normal (t : HCGrid) (a : Cell) :
   by_cases ha : c = a
   · subst c
     simp [hcNormal, hcSlideEdge, hcReplacePair, hcRight]
-    <;> omega
+    omega
   by_cases hb : c = hcRight a
   · subst c
     have ne : (a.1,a.2+1) ≠ a := ha
@@ -111,12 +111,12 @@ theorem hcDown_normal (t : HCGrid) (a : Cell) :
   by_cases ha : c = a
   · subst c
     simp [hcNormal, hcSlideEdge, hcReplacePair, hcDown]
-    <;> omega
+    omega
   by_cases hb : c = hcDown a
   · subst c
     have ne : (a.1+1,a.2) ≠ a := ha
     simp [hcNormal, hcSlideEdge, hcReplacePair, ne, hcDown]
-    <;> omega
+    omega
   · simp [hcNormal, hcSlideEdge, hcReplacePair, ha, hb]
 
 end TableauFleet

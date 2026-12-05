@@ -83,7 +83,9 @@ theorem hcOrderedWitness {last other root : Cell} {xs ys : List Cell}
           change a.1=a.1+1 at e
           omega
         have dis := hcNoJoin_disjoint shared firstTail secondTail ne
-        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by simp [hcRank,hcRight,hcDown] <;> omega
+        have rank : hcRank (hcRight a) = hcRank (hcDown a) := by
+          simp [hcRank, hcRight, hcDown]
+          omega
         obtain ⟨z,hz,hy,hr⟩ := hcDivergenceWitness firstTail secondTail rank
           (Nat.lt_succ_self _) dis height.le
         exact ⟨z,List.mem_cons_of_mem _ hz,hy,hr⟩

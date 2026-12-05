@@ -36,7 +36,7 @@ theorem hookLength_transpose (μ : YoungDiagram) (c : Cell) :
 def transposeHookTabloid (μ : YoungDiagram) :
     HookTabloid μ.transpose.cells ≃ HookTabloid μ.cells where
   toFun h c := Fin.cast (hookLength_transpose μ c.val)
-    (h ⟨c.val.swap,YoungDiagram.mem_transpose.mpr (by simpa using c.property)⟩)
+    (h ⟨c.val.swap,YoungDiagram.mem_transpose.mpr (by simpa only [Prod.swap_swap] using c.property)⟩)
   invFun h c := Fin.cast (by simpa using (hookLength_transpose μ c.val.swap).symm)
     (h ⟨c.val.swap,YoungDiagram.mem_transpose.mp c.property⟩)
   left_inv h := by

@@ -55,7 +55,7 @@ theorem hcWest_excluded {p a : Cell} {xs : List Cell} {f : ℕ → ℕ}
         subst v
         have last := (hcColumnFloor_cuts child).2.1 (j+1) (Nat.lt_succ_self _)
         change hcColumnFloor p ((i,j)::oldTail) (j+1) + _ = i+1
-        simpa [last]
+        simp [last]
       | later _ other =>
         have cap := (child.le_start (i,j+1) other.high_mem).2
         change j+1 ≤ v.2 at cap
