@@ -100,17 +100,27 @@ theorem card_le_rank_choose {I : Type*} [Fintype I] (M : Matrix I I ℝ)
     (off : ∀ i j, i ≠ j → M i j * M j i = 0) :
     Fintype.card I ≤ (M.rank + 1).choose 2 := by
   classical
-  let f := M.mulVecLin
-  let b := Pi.basisFun ℝ I
-  let e := Module.finBasis ℝ (LinearMap.range f)
-  let A := LinearMap.toMatrix e b (LinearMap.range f).subtype
-  let B := LinearMap.toMatrix b e f.rangeRestrict
+  let S : Submodule ℝ (I → ℝ) := Submodule.span ℝ (Set.range M.col)
+  let b := Module.finBasis ℝ S
+  let column (j : I) : S := ⟨M.col j, Submodule.subset_span (Set.mem_range_self j)⟩
+  let ev (i : I) : S →ₗ[ℝ] ℝ := (LinearMap.proj i).comp S.subtype
+  let A : Matrix I (Fin (Module.finrank ℝ S)) ℝ := fun i k => ev i (b k)
+  let B : Matrix (Fin (Module.finrank ℝ S)) I ℝ := fun k j => b.repr (column j) k
   have factor : A * B = M := by
-    dsimp only [A, B]
-    rw [← LinearMap.toMatrix_comp]
-    exact M.toMatrix'_mulVecLin
+    ext i j
+    change (∑ k, ev i (b k) * b.repr (column j) k) = M i j
+    calc
+      _ = ∑ k, b.repr (column j) k * ev i (b k) := by
+        apply Finset.sum_congr rfl
+        intro k _
+        exact mul_comm _ _
+      _ = ev i (column j) := by
+        simpa only [map_sum, map_smul, smul_eq_mul] using
+          congrArg (fun x : S => ev i x) (b.sum_repr (column j))
+      _ = M i j := rfl
   have result := card_le_factor_choose A B
     (by simpa only [factor] using diag) (by simpa only [factor] using off)
+  rw [M.rank_eq_finrank_span_cols]
   simpa only [Fintype.card_fin] using result
 
 end Erdos86.SymmetricFooling
