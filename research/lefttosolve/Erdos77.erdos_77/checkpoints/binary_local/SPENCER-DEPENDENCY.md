@@ -10,3 +10,11 @@ With the conservative integral replacement 2 exp(1) < 6, the ten selected exampl
 
 - Joel Spencer, “Asymptotic lower bounds for Ramsey functions”, Discrete Math. 20 (1977), 69–76. https://doi.org/10.1016/0012-365X(77)90044-9
 - Juan Pablo Traverso Gianini’s formalization, https://github.com/jtraverso/lovasz-local-lemma/tree/9d020fa8fb20e9426c2d6780a3cfab4a68794d89
+
+## How much can the exact count improve the cutoff?
+
+Sason reported numerical evidence after equation (4.12) that the fractional improvement tends to zero. There is a uniform additive bound. Write P(n,k) = C(k,2) C(n−2,k−2). Counting just the sets that meet a given k-set in precisely two vertices and then charging every shared pair gives
+
+    P(n−(k−2),k) ≤ L(n,k) ≤ P(n,k).
+
+Consequently any value n passing the exact test can beat the coarse cutoff by at most k−2 vertices. For k≥32 the coarse test already passes at k². Combining these two facts proves that the fractional improvement is at most 1/k, including for the published real multiplier 2 exp(1). The source `ErdosSpencerExactGap.lean` formulates these as finite, integer comparisons without a maximum or asymptotic regularity assumption. A separate integer replay checks the sandwich at 2,394 finite parameters. At k=128 the cutoff difference with multiplier 6 is 84; the upper bound is 126. This controls this one local-lemma refinement specifically.
