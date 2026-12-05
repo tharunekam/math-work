@@ -10,7 +10,8 @@ import subprocess
 MODULES = {
     "RamseyBounds": 13,
     "ErdosSpencerExactCount": 4,
-    "ErdosSpencerExactGap": 7,
+    "ErdosSpencerExactGap": 8,
+    "ErdosSpencerMethodCeiling": 2,
     "LocalLemmaLib.Coin": 0,
     "LocalLemmaLib.LocalLemma": 0,
     "ErdosSpencerExactGraph": 4,

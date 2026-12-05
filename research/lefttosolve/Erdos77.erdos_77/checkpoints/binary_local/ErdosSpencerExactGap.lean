@@ -48,7 +48,7 @@ theorem cutoff_gap {n k B m : ℕ} (hk : 2≤k) (hn : k≤n) (passes : closed n 
   have h:=maximal _ (translate hk hn passes)
   omega
 
-private theorem sq_le_half (k : ℕ) (hk : 32≤k) : k^2≤2^((k-1)/2) :=by
+theorem square_le_half_power (k : ℕ) (hk : 32≤k) : k^2≤2^((k-1)/2) :=by
   induction k using Nat.strong_induction_on with
   | h k ih =>
     by_cases small : k≤33
@@ -85,7 +85,7 @@ theorem coarse_square {k : ℕ} (hk : 32≤k) :
     6*pairBound (k^2) k=(6*k.choose 2)*(k^2-2).choose (k-2) :=by unfold pairBound;ring
     _ ≤ (k^2)^2*(k^2)^(k-2) :=Nat.mul_le_mul head b'
     _ = (k^2)^k :=by rw [←pow_add,show 2+(k-2)=k by omega]
-    _ ≤ (2^((k-1)/2))^k :=Nat.pow_le_pow_left (sq_le_half k hk) k
+    _ ≤ (2^((k-1)/2))^k :=Nat.pow_le_pow_left (square_le_half_power k hk) k
     _ = 2^(((k-1)/2)*k) :=(pow_mul _ _ _).symm
     _ ≤ _ :=Nat.pow_le_pow_right (by decide) expo
 
@@ -143,3 +143,4 @@ end Erdos77SpencerExact
 #print axioms Erdos77SpencerExact.relative_gain
 #print axioms Erdos77SpencerExact.relative_of_square
 #print axioms Erdos77SpencerExact.relative_spencer
+#print axioms Erdos77SpencerExact.square_le_half_power

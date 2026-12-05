@@ -9,6 +9,7 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerExactGraph.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerExactSamples.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerExactGap.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerMethodCeiling.lean'
 permissions:
   contents: read
 concurrency:
@@ -88,7 +89,7 @@ jobs:
           cp published/LICENSE results/external-LICENSE
           cp published/lean-toolchain results/external-original-lean-toolchain
           cp published/lake-manifest.json results/external-original-lake-manifest.json
-          for mod in ErdosSpencerExactCount ErdosSpencerExactGap ErdosSpencerExactGraph ErdosSpencerExactSamples; do
+          for mod in ErdosSpencerExactCount ErdosSpencerExactGap ErdosSpencerMethodCeiling ErdosSpencerExactGraph ErdosSpencerExactSamples; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           sha256sum stage/*.lean stage/LocalLemmaLib/*.lean > results/source.sha256
