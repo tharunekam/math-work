@@ -18,6 +18,7 @@ MODULES = {
     "LocalLemmaLib.LocalLemma": 0,
     "ErdosSpencerExactGraph": 4,
     "ErdosSpencerCutoffGraph": 1,
+    "ErdosSpencerExcess": 4,
     "ErdosSpencerExactSamples": 10
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}

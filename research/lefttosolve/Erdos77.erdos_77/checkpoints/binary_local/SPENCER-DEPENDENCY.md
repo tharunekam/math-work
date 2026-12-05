@@ -26,3 +26,9 @@ The optimized sequence itself has a well-defined limit. Let M(k) be the largest 
     lim M(k) / (k (√2)^k) = √2 / exp(1).
 
 The separate canonical transfer states M(k) < diagonalRamsey(k). Both inequalities for the limit concern M(k). Only the lower estimate transfers to the true Ramsey numbers. 
+
+The normalized root M(k)^(1/k) thus tends to √2. For the true R(k), let E(k) = [R(k)/M(k)]^(1/k). The staged canonical identity and equivalence are
+
+    R(k)^(1/k) → L  iff  E(k) → L/√2.
+
+They identify the exact remaining exponential factor beyond the optimized construction. Establishing a limit for E(k), or its value, remains open. In particular a subexponential ratio R(k)/M(k) would suffice for the special value √2.
