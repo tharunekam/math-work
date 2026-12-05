@@ -25,6 +25,7 @@ def residueNorm (A : Finset α) (c : α → Fin 3) : ℤ :=
   eisenstein ((shade A c 0).card - ((shade A c 2).card : ℤ))
     ((shade A c 1).card - ((shade A c 2).card : ℤ))
 
+omit [DecidableEq α] in
 theorem same_pairs_identity (A : Finset α) (c : α → Fin 3) :
     2 * residueNorm A c = 3 * ((samePairs A c).card : ℤ) - (A.card : ℤ) ^ 2 := by
   have htotal : A.card = ∑ i : Fin 3, (shade A c i).card :=

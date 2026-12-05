@@ -67,12 +67,14 @@ private theorem index_balance (i : ZMod k) (j : ℕ) (hj : j < k) :
     rw [hv] at he
     simpa only [carry, if_neg h, Nat.mul_one] using he.symm
 
+omit [NeZero M] in
 private theorem ordered_le {p : ZMod k → ZMod M} (hp : ordered p)
     {i h : ZMod k} (hh : i.val ≤ h.val) : (p i).val ≤ (p h).val := by
   rcases hh.eq_or_lt with he | he
   · exact le_of_eq (congrArg (fun u => (p u).val) (ZMod.val_injective k he))
   · exact (hp he).le
 
+omit [NeZero M] in
 private theorem label_injective {p : ZMod k → ZMod M} (hp : ordered p) :
     Function.Injective p := by
   intro i h he
@@ -102,9 +104,7 @@ private theorem position_balance {p : ZMod k → ZMod M} (hp : ordered p)
 
 private theorem sum_rotate (a : ZMod k) (f : ZMod k → ℕ) :
     (∑ i : ZMod k, f (i+a))=∑ i : ZMod k, f i := by
-  let e : ZMod k ≃ ZMod k := ⟨(fun i => i+a), (fun i => i-a),
-    (fun _ => by abel), (fun _ => by abel)⟩
-  exact e.sum_comp f
+  exact (Equiv.addRight a).sum_comp f
 
 private theorem sum_carry (j : ℕ) (hj : j < k) :
     (∑ i : ZMod k, carry i j)=j := by
@@ -162,6 +162,7 @@ theorem distance_eq_sum_gaps {p : ZMod k → ZMod M} (hp : ordered p) (i : ZMod 
     rw [Finset.sum_range_succ, ← ih (by omega)]
     exact distance_succ hp i j hj
 
+omit [NeZero k] in
 private theorem cast_nonzero {j : ℕ} (hj : 0 < j) (hjk : j < k) : (j : ZMod k) ≠ 0 := by
   intro he
   have hh := congrArg ZMod.val he
@@ -208,7 +209,7 @@ theorem normalized_mean {p : ZMod k → ZMod M} (hp : ordered p) (j : ℕ) (hj :
   have hk : (k:ℝ)≠0 := by exact_mod_cast (NeZero.ne k)
   have hM : (M:ℝ)≠0 := by exact_mod_cast (NeZero.ne M)
   rw [← Finset.mul_sum, hs]
-  field_simp [hk,hM] <;> ring
+  field_simp [hk,hM]
 
 theorem nine_lag_facts {p : ZMod k → ZMod M} (hp : ordered p)
     (hS : IsSidon (Set.range p)) (hk : 9 < k) :

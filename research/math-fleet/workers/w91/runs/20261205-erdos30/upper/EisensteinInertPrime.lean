@@ -28,8 +28,8 @@ theorem inert_zero_coordinates {p : ℕ} [Fact p.Prime] (hp : p % 3 = 2)
     have hd' : p ∣ 3 := by exact_mod_cast hd
     have hb := Nat.le_of_dvd (by decide : 0 < 3) hd'
     have heq : p = 2 := by omega
-    subst p
-    exact (by decide : (3 : ZMod 2) ≠ 0) h
+    rw [heq] at hd'
+    exact (by decide : ¬(2 : ℕ) ∣ 3) hd'
   have hz : (3 : ZMod p) * y ^ 2 = 0 := by
     rw [hxy] at he
     linear_combination he
@@ -63,9 +63,11 @@ theorem odd_inert_valuation_excludes {p : ℕ} [Fact p.Prime] (hp : p % 3 = 2)
     obtain ⟨⟨u', hu⟩, ⟨v', hv⟩⟩ := inert_divides_coordinates hp u v ⟨c, he⟩
     rw [hu, hv, scale_norm] at he
     apply hc
-    refine ⟨(p : ℤ) * eisenstein u' v', ?_⟩
+    refine ⟨eisenstein u' v', ?_⟩
     apply mul_left_cancel₀ hp₀
-    linear_combination -he
+    calc
+      (p : ℤ) * c = (p : ℤ)^2 * eisenstein u' v' := he.symm
+      _ = _ := by ring
   | succ a ih =>
     intro he
     have hpow : (p : ℤ) ^ (2 * (a + 1) + 1) = (p : ℤ) ^ 2 * (p : ℤ) ^ (2*a+1) := by

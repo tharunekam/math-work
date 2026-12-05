@@ -52,7 +52,7 @@ theorem paired_cosine_error (D : ℝ → ℝ) (hD : Continuous D) {l r : ℝ} (h
     (hAC : AbsolutelyContinuousOnInterval D l r) (hl : D l=0) (hr : D r=0)
     (A B t θ : ℝ) :
     |∫ x in l..r, (A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t))*deriv D x| ≤
-      (|t|*Real.sqrt (A^2-2*A*B*Real.cos t+B^2))*(∫ x in l..r, |D x|) := by
+      (|t| * Real.sqrt (A^2-2*A*B*Real.cos t+B^2))*(∫ x in l..r, |D x|) := by
   let g (x : ℝ) := A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t)
   have hg : ContDiff ℝ 1 g := by dsimp [g]; fun_prop
   apply test_error_le D g hD hlr hAC hl hr hg
@@ -63,7 +63,7 @@ theorem paired_cosine_error (D : ℝ → ℝ) (hD : Continuous D) {l r : ℝ} (h
   change |deriv (fun z : ℝ => A*Real.cos (t*z+θ)-B*Real.cos (t*z+θ-t)) x| ≤ _
   rw [hd]
   calc
-    _ = |t|*|A*Real.sin (t*x+θ)-B*Real.sin (t*x+θ-t)| := by
+    _ = |t| * |A*Real.sin (t*x+θ)-B*Real.sin (t*x+θ-t)| := by
       rw [← abs_mul, ← abs_neg (t*(A*Real.sin (t*x+θ)-B*Real.sin (t*x+θ-t)))]
       congr 1
       ring

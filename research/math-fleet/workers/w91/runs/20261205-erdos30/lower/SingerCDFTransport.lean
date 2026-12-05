@@ -96,7 +96,7 @@ a signed density. The constant is |t| with no projection loss. -/
 theorem cosine_error_le_cdf_area (D : ℝ → ℝ) (hD : Continuous D)
     {l r : ℝ} (hlr : l ≤ r) (hAC : AbsolutelyContinuousOnInterval D l r)
     (hl : D l=0) (hr : D r=0) (t θ : ℝ) :
-    |∫ x in l..r, Real.cos (t*x+θ) * deriv D x| ≤ |t|*(∫ x in l..r, |D x|) := by
+    |∫ x in l..r, Real.cos (t*x+θ) * deriv D x| ≤ |t| * (∫ x in l..r, |D x|) := by
   let φ (x : ℝ) := Real.cos (t*x+θ)
   have hsmooth : ContDiff ℝ 1 φ := by dsimp [φ]; fun_prop
   have hparts := hsmooth.contDiffOn.absolutelyContinuousOnInterval.integral_mul_deriv_eq_deriv_mul hAC
@@ -109,7 +109,7 @@ theorem cosine_error_le_cdf_area (D : ℝ → ℝ) (hD : Continuous D)
       (abs_nonneg t)
   change |∫ x in l..r, φ x * deriv D x| ≤ _
   rw [hparts, hl, hr, mul_zero, mul_zero, sub_zero, zero_sub, abs_neg]
-  have hh : ‖∫ x in l..r, deriv φ x * D x‖ ≤ ∫ x in l..r, |t|*|D x| := by
+  have hh : ‖∫ x in l..r, deriv φ x * D x‖ ≤ ∫ x in l..r, |t| * |D x| := by
     apply intervalIntegral.norm_integral_le_of_norm_le hlr
     · exact Filter.Eventually.of_forall fun x _ => by
         rw [Real.norm_eq_abs, abs_mul]
@@ -126,7 +126,7 @@ theorem cosine_error_le_budget (D : ℝ → ℝ) (hD : Continuous D)
     (hleft : (∫ x in l..c, max (D x) 0) ≤ A)
     (hmono : AntitoneOn D (Icc c b)) (hheight : D c ≤ H)
     (htail : ∀ x ∈ Icc b r, D x ≤ 0) (t θ : ℝ) :
-    |∫ x in l..r, Real.cos (t*x+θ) * deriv D x| ≤ |t|*(2*(A+(b-c)*H)) :=
+    |∫ x in l..r, Real.cos (t*x+θ) * deriv D x| ≤ |t| * (2*(A+(b-c)*H)) :=
   (cosine_error_le_cdf_area D hD (hlc.trans (hcb.trans hbr)) hAC hl hr t θ).trans
     (mul_le_mul_of_nonneg_left
       (cdf_abs_area_le D hD hcb hbr hH (integral_cdf_eq_zero D hAC hl hr hmoment)

@@ -50,7 +50,7 @@ theorem short_lag_bounds (Y d : Ω → ℝ) (hY : Measurable Y) (hd : Integrable
           by_cases hs : z ∈ S
           · rw [indicator_of_mem hs]
             exact sub_nonneg.mpr hcA.le
-          · simp only [indicator_of_notMem hs, le_refl])
+          · simpa only [indicator_of_notMem hs, Pi.zero_apply] using (le_refl (0:ℝ)))
       · filter_upwards [hlower, hdpos] with z hz hd₀
         by_cases hs : z ∈ S
         · rw [indicator_of_mem hs]

@@ -18,7 +18,7 @@ theorem fourier_error_of_density (f : ℝ → ℝ) (hf : Integrable f)
     (hafter : ∀ᵐ x, x ∈ Icc b r → 0 ≤ f x)
     (hleft : (∫ x in l..c, max (cumulative f l x) 0) ≤ A)
     (hheight : cumulative f l c ≤ H) (t θ : ℝ) :
-    |∫ x in l..r, Real.cos (t*x+θ) * f x| ≤ |t|*(2*(A+(b-c)*H)) := by
+    |∫ x in l..r, Real.cos (t*x+θ) * f x| ≤ |t| * (2*(A+(b-c)*H)) := by
   let D := cumulative f l
   have hI (a b' : ℝ) : IntervalIntegrable f volume a b' := hf.intervalIntegrable
   have hD : Continuous D := intervalIntegral.continuous_primitive hI l

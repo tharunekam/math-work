@@ -18,7 +18,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T10:29:41.121Z",
+  "updated_at": "2026-12-05T10:33:03.655Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -1378,7 +1378,7 @@
   "focused_guard_routing": {
     "fixture_commit": "0a1f7799be0e1db7e69886a4f466f282ed5c95fe",
     "commands": "python3 ci/test_scope_routing.py ci/check_research.py .",
-    "cases": 12,
+    "cases": 24,
     "includes": [
       "aggregate",
       "dyadic",
@@ -1389,6 +1389,67 @@
       "guard compile failure",
       "unexpected stdout"
     ],
-    "lean_compilation": false
+    "lean_compilation": false,
+    "accepts_lean_wrapped_axiom_output": true
+  },
+  "latest_completed_research_kernel_diagnostic": {
+    "run": 47505547319,
+    "commit": "d1e939eaf51cbfeb73e7b7e7467a9979dd91c8e3",
+    "job": 145629153427,
+    "z": "277eca881fb587ec6b9643878a3b76de2b8b9a56dc580a1e949d7e3ed76ea9df",
+    "bytes": 8698920,
+    "artifact": 15928088284,
+    "receipt_sha256": "d5cb29400969524af0e183499ab3dab03c4dacca2325c8539faa8e50ff392be2",
+    "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "checks": 88,
+    "clean_count": 77,
+    "failed": {
+      "EisensteinCarryGap": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinCarryGap.lean:28:0: warning: automatically included section variable(s) unused in theorem `W91.EisensteinCarry.same_pairs_identity`:"
+      ],
+      "EisensteinInertPrime": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinInertPrime.lean:32:14: error: Expected type must not contain free variables",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinInertPrime.lean:68:4: error: ring failed, ring expressions not equal"
+      ],
+      "EisensteinGapConstruction": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinGapConstruction.lean:1:0: error: unknown module prefix 'EisensteinInertPrime'"
+      ],
+      "EisensteinUnboundedDefect": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/upper/EisensteinUnboundedDefect.lean:1:0: error: unknown module prefix 'EisensteinGapConstruction'"
+      ],
+      "SingerWeightedGram": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerWeightedGram.lean:50:41: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice"
+      ],
+      "SingerLagExact": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagExact.lean:41:79: error: Tactic `decide` failed for proposition",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagExact.lean:51:2: error: Tactic `decide` failed for proposition",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagExact.lean:59:2: error: Tactic `decide` failed for proposition",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagExact.lean:67:2: error: Tactic `decide` failed for proposition"
+      ],
+      "SingerCDFTransport": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCDFTransport.lean:99:52: error: unexpected token '|*'; expected '|' or '|ₘ'",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCDFTransport.lean:129:52: error: unexpected token '|*'; expected '|' or '|ₘ'"
+      ],
+      "SingerSignedDensity": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSignedDensity.lean:1:0: error: unknown module prefix 'SingerCDFTransport'"
+      ],
+      "SingerLagDeficit": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagDeficit.lean:53:10: error: unsolved goals",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagDeficit.lean:53:47: warning: This simp argument is unused:"
+      ],
+      "SingerCyclicLags": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:70:8: warning: automatically included section variable(s) unused in theorem `_private.SingerCyclicLags.0.W91.SingerCyclicLags.ordered_le`:",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:76:8: warning: automatically included section variable(s) unused in theorem `_private.SingerCyclicLags.0.W91.SingerCyclicLags.label_injective`:",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:106:14: error: unsolved goals",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:106:34: error: unsolved goals",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:165:8: warning: automatically included section variable(s) unused in theorem `_private.SingerCyclicLags.0.W91.SingerCyclicLags.cast_nonzero`:",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:211:25: warning: Unused tactic linter: `ring` does nothing",
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerCyclicLags.lean:211:25: warning: this tactic is never executed"
+      ],
+      "SingerSmoothedLags": [
+        "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSmoothedLags.lean:1:0: error: unknown module prefix 'SingerCyclicLags'"
+      ]
+    }
   }
 }

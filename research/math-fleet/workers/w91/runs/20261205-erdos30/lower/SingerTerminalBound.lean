@@ -74,7 +74,7 @@ theorem upperScore_negative (W : ℕ → ℝ) (α : ℝ)
       _ ≤ _ := hroot
   let z (h : Fin 9) := Real.sqrt (coefficient (h.val+1)^2 -
     2*coefficient (h.val+1)*coefficient (h.val+2)*Real.cos t+coefficient (h.val+2)^2)
-  have hw : (∑ h : Fin 9, (|t|*z h)*W (h.val+1)) ≤
+  have hw : (∑ h : Fin 9, (|t| * z h)*W (h.val+1)) ≤
       t*∑ h : Fin 9, magnitude (h.val+1)*W (h.val+1) := by
     rw [Finset.mul_sum,abs_of_pos ht]
     apply Finset.sum_le_sum
@@ -87,7 +87,7 @@ theorem upperScore_negative (W : ℕ → ℝ) (α : ℝ)
     (weighted_budget_le W α hα₀ hα₁ hfirst hlater) ht.le).trans
       (mul_le_mul_of_nonneg_right ht' (show (0:ℝ) ≤ 15 by norm_num)))
   change 446-2*(Real.sqrt 3/t)*(427+378+312+238+165+102+53+20+4)+
-    2*(∑ h : Fin 9, (|t|*z h)*W (h.val+1)) < 0
+    2*(∑ h : Fin 9, (|t| * z h)*W (h.val+1)) < 0
   linarith only [ratio,hscore]
 
 end W91.SingerTerminalBound

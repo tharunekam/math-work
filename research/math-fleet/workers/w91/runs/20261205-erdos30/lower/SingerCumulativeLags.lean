@@ -151,7 +151,7 @@ theorem paired_actual {p : ZMod k → ZMod M} (hp : ordered p) (hk : 9 < k)
     (hn : ((k:ℝ)/M)/2 ≤ 1/20000000) (hg : ∀ i, rawGap p i ≤ 3/2+1/10000)
     (j : ℕ) (hj : j ≤ 9) (A B t θ : ℝ) :
     |∫ x in 0..16, (A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t))*signed p j x| ≤
-    (|t|*Real.sqrt (A^2-2*A*B*Real.cos t+B^2))*(∫ x in 0..16, |D p j x|) := by
+    (|t| * Real.sqrt (A^2-2*A*B*Real.cos t+B^2))*(∫ x in 0..16, |D p j x|) := by
   have hI : IntervalIntegrable (signed p j) volume 0 16 := (signed_integrable p j).intervalIntegrable
   have hrepl : (∫ x in 0..16, (A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t))*signed p j x)=
       ∫ x in 0..16, (A*Real.cos (t*x+θ)-B*Real.cos (t*x+θ-t))*deriv (D p j) x := by

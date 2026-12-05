@@ -1,0 +1,28 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagDeficit.lean:53:10: error: unsolved goals
+case neg
+Ω : Type u_1
+inst✝ : MeasurableSpace Ω
+μ : Measure Ω
+Y d : Ω → ℝ
+hY : Measurable Y
+hd : Integrable d μ
+A c budget : ℝ
+hc : 0 ≤ c
+hcA : c < A
+hypos : ∀ᵐ (z : Ω) ∂μ, 0 ≤ Y z
+hdpos : ∀ᵐ (z : Ω) ∂μ, 0 ≤ d z
+hlower : ∀ᵐ (z : Ω) ∂μ, A ≤ Y z + d z
+hcost : ∫ (z : Ω), d z ∂μ ≤ budget
+hA : 0 < A
+S : Set Ω := {z | Y z ≤ c}
+hS : MeasurableSet S
+z : Ω
+hs : z ∉ S
+⊢ 0 z ≤ 0
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerLagDeficit.lean:53:47: warning: This simp argument is unused:
+  le_refl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [indicator_of_notMem hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -26,7 +26,7 @@ def coefficient (j : ℕ) : ℝ :=
 
 noncomputable def upperScore (t : ℝ) (W : ℕ → ℝ) : ℝ :=
   446-2*(Real.sqrt 3/t)*(427+378+312+238+165+102+53+20+4)+
-    2*(∑ h : Fin 9, (|t|*Real.sqrt (coefficient (h.val+1)^2-
+    2*(∑ h : Fin 9, (|t| * Real.sqrt (coefficient (h.val+1)^2-
       2*coefficient (h.val+1)*coefficient (h.val+2)*Real.cos t+
       coefficient (h.val+2)^2))*W (h.val+1))
 
@@ -148,7 +148,7 @@ private theorem mixed_pair_le {k M : ℕ} [NeZero k] [NeZero M] {p : ZMod k → 
     (hp : ordered p) (hk : 9 < k) (hn : ((k:ℝ)/M)/2 ≤ noise)
     (hg : ∀ i, rawGap p i ≤ 3/2+1/10000) (t : ℝ) (j : ℕ) (hj : j ≤ 9) :
     mixed p t j j-mixed p t (j+1) j ≤
-      (|t|*Real.sqrt (coefficient j^2-2*coefficient j*coefficient (j+1)*Real.cos t+
+      (|t| * Real.sqrt (coefficient j^2-2*coefficient j*coefficient (j+1)*Real.cos t+
         coefficient (j+1)^2))*(∫ x in 0..16, |D p j x|) := by
   have hh := paired_actual hp hk hn hg j hj (coefficient j) (coefficient (j+1)) t (-(t*(j:ℝ)))
   apply le_trans (le_abs_self _) _
@@ -188,7 +188,7 @@ theorem actual_upperScore_nonneg {k M : ℕ} [NeZero k] [NeZero M] {p : ZMod k �
     simpa only [Finset.sum_range,show 9+1=10 by decide,hten,hzero,add_zero,sub_zero] using
       telescope (mixed p t) 9
   have herr : (∑ h : Fin 9, coefficient (h.val+1)*(actual p t (h.val+1)-Real.sinc (t/2))) ≤
-      ∑ h : Fin 9, (|t|*Real.sqrt (coefficient (h.val+1)^2-
+      ∑ h : Fin 9, (|t| * Real.sqrt (coefficient (h.val+1)^2-
         2*coefficient (h.val+1)*coefficient (h.val+2)*Real.cos t+
         coefficient (h.val+2)^2))*(∫ x in 0..16, |D p (h.val+1) x|) := by
     calc

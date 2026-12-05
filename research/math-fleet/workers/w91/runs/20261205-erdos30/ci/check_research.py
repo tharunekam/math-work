@@ -235,20 +235,25 @@ for source, package_root, module in modules:
 
 def audit_guard(module):
     guard_text = (results / (module + '.log')).read_text()
-    reports = re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", guard_text)
-    empty = re.findall(r"'([^']+)' does not depend on any axioms", guard_text)
+    report_pattern = re.compile(
+        r"^'([^'\n]+)' (?:does not depend on any axioms|depends on axioms: "
+        r"\[([\w.]+(?:,\s*[\w.]+)*)\])[ \t]*$", re.M)
+    matches = list(report_pattern.finditer(guard_text))
+    reports = [(m[1], m[2]) for m in matches if m[2] is not None]
+    empty = [m[1] for m in matches if m[2] is None]
     guard_file = root / 'ci' / (module + '.lean')
     expected = re.findall(r'^#print axioms (.+)$', guard_file.read_text(), re.M)
-    found = {name for name, _ in reports} | set(empty)
+    found = {m[1] for m in matches}
     allowed = {'propext', 'Classical.choice', 'Quot.sound'}
     unexpected = {a.strip() for _, names in reports for a in names.split(',')
-                  if a.strip() and a.strip() not in allowed}
-    extra_output = [line for line in guard_text.splitlines() if line.strip() and not re.fullmatch(
-        r"'[^']+' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", line)]
+                  if a.strip() not in allowed}
+    extra_output = report_pattern.sub('', guard_text).strip().splitlines()
+    unique = len(matches) == len(found) and len(expected) == len(set(expected))
     details = {'axiom_reports': reports, 'axiom_free': empty, 'extra_output': extra_output,
+               'duplicate_reports_or_requests': not unique,
                'missing_axiom_reports': sorted(set(expected) - found),
                'unexpected_axioms': sorted(unexpected)}
-    return set(expected) == found and not unexpected and not extra_output, details
+    return set(expected) == found and unique and not unexpected and not extra_output, details
 
 if ok:
     ok, audit = audit_guard(args.guard)
