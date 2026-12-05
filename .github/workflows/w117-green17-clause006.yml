@@ -1,0 +1,50 @@
+name: W117 Green17 signed cut 006
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths:
+      - '.github/workflows/w117-green17-clause006.yml'
+      - 'research/math-fleet/workers/w117/chunk-verification/Cut006Clause.lean'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Install pinned Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          bash "$RUNNER_TEMP/elan-init.sh" -y --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          prefix=$("$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --print-prefix)
+          echo "LEAN_EXE=$prefix/bin/lean" >> "$GITHUB_ENV"
+      - name: Check three-coordinate clause from the verified W117 object
+        shell: bash
+        working-directory: research/math-fleet/workers/w117/chunk-verification
+        run: |
+          set -euo pipefail
+          echo 'a44bd4152a00e5b09a5b60d7a56377d0b0bb6b40357b71c5000848f171f96609  verified/cut006-objects.tar.xz' | sha256sum -c
+          mkdir -p build
+          tar -xJf verified/cut006-objects.tar.xz -C build
+          cp Cut006Clause.lean build/
+          cd build
+          echo '21b63440cf9b1d972d508e76f942250bb846b9e89a8c1ae9ee9697c5d478b0bc  GreenChunk006.olean' | sha256sum -c
+          export LEAN_PATH="$PWD"
+          "$LEAN_EXE" --version | tee lean-version.txt
+          date -u --iso-8601=seconds | tee started.txt
+          { time "$LEAN_EXE" -Dexponentiation.threshold=1024 -j 1 -M 2400 -s 32768 -o Cut006Clause.olean Cut006Clause.lean; } 2>&1 | tee kernel.log
+          grep -F "'GreenHitting.cut6_signedClause' depends on axioms: [propext, Quot.sound]" kernel.log
+          if grep -E 'warning:|error:|sorryAx|Lean.ofReduceBool' kernel.log; then exit 1; fi
+          sha256sum Cut006Clause.{lean,olean} | tee digests.txt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-cut006-signed-check
+          path: |
+            research/math-fleet/workers/w117/chunk-verification/build/Cut006Clause.*
+            research/math-fleet/workers/w117/chunk-verification/build/*.txt
+            research/math-fleet/workers/w117/chunk-verification/build/*.log
