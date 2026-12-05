@@ -1,0 +1,25 @@
+# Every ten-vertex four-complex with at most thirty-seven top faces
+
+Let X be a finite integral-acyclic four-complex on ten vertices, with at most 37 top simplices. Then some apex chart of X has a full physical unit minor. X therefore extends, without changing vertices, to an integral-acyclic four-complex with full three-skeleton.
+
+Write f for the number of five-sets, T for the occupied tetrahedra, d_a for the number of five-sets through a, and t_a for the number of occupied tetrahedra through a. The off-apex count is h_a=f−d_a and the occupied active rank is e_a=T−f−t_a: deleting the t_a incident tetrahedra and the d_a other tetrahedra already capped at the apex leaves h_a+e_a rows. The true exact-pair theorem at rank ≤14 is 76f53adc4300ebe97aec98f943790085f66d6eef. The sum of e over ten points is 6T−10f. The seventeen-column theorem a05722c81568c0c1d462936c3ce5660d35f276bd covers h≤17, including after eligible free pivots.
+
+## Closed top families of small excess
+
+On any ground suppose every occupied tetrahedron has at least two top cofaces. Set S=5f−2T and let O be the full binary boundary of the top sum. This is nonzero by injectivity of the top boundary modulo two. Let J be the occupied tetrahedra of degree at least three. The cardinality w of O has the parity of S, and each member of J outside O costs at least two units of excess beyond w. We claim some apex has a unit whenever S≤11.
+
+For minimal O its ground size is at most floor((w+10)/3) by the three-dimensional minimal cycle bound (3848f73666a55f53f57b0170d074337c4026a75e). Choose a vertex of maximum O-degree. At most w−ceil(4w/floor((w+10)/3))+floor((11−w)/2) members of J avoid this vertex. For w=5,6,7,8,9,10,11 these bounds are 4,3,3,3,4,3,4 respectively. In its relative chart the exceptional coordinates are a subset of these remaining tetrahedra. Every other occupied relative row still has degree two since a row with an apex coface is excluded. The physical lower boundary on at most four columns is totally unimodular (the signed simplex minors through order four are 0 or ±1 on arbitrary ground, see 6ee07e9d827ef6b8308f2f387cb7a3b14e4e3ff4). The exceptional-coordinate forest theorem beca06b79e6d370a0e28e2450896a58424371846 yields the fixed-apex unit.
+
+If O decomposes it is a facet-disjoint pair of five-facet simplex boundaries: the next possible tetrahedral cycle size is eight. In particular w=10=S. When the underlying five-sets share a vertex, take it as apex; at most two exceptional tetrahedra avoid it. For disjoint five-sets J is a union of two disjoint oriented spheres. On every apex its relative lower boundary on eligible members of J has coherent signed differences or singletons in each row, so the same forest theorem works at every apex.
+
+## At most thirty-six faces
+
+The mean of h is f/2. Thus f≤35 immediately gives h≤17. At f=36 assume every h≥18. Then h=d=18 everywhere. A free top can be peeled at an apex outside its five-set, giving h=17. Otherwise the top family is closed. If all active ranks are ≥15, then 6T−360≥150, giving T≥85 and S≤10. The closed result supplies a good vertex.
+
+For later use, in a regular closed 36-family write S_a for incident excess. Then t_a=(72−S_a)/2 and e_a=18−(S−S_a)/2. When all e≥15, one has S≤10 and w even and at least eight. A minimal O occupies at most six vertices by the same bound, so a vertex outside it sees S−S_a≥8 and e≤14. A decomposable O is two simplex boundaries. Unless their five-sets are disjoint, there is again an outside vertex with e≤14. In the disjoint case every apex works by the forest theorem. Thus either some active rank is ≤14 or all apices afford a physical unit.
+
+## Thirty-seven faces
+
+Assume h≥18 everywhere. At least five vertices have h=18 since the sum of h is 185. If at least two global top/unique-tetrahedron removals can be performed, at least five apices can credit the first and at least four can credit the second. If the second initially had a private row, it can be taken independently off its five-set. Otherwise its chosen row was covered by the first top, so their union has six vertices and both may be taken at every apex outside it. An apex credits each chosen free pair whose top and earlier prerequisites avoid that apex. The selected rows remain private there. Across all ten apices the sum of the residual top counts is at most 185−9<180, giving a residual h≤17.
+
+Suppose exactly one free pair is removed before a closed core is reached, and let t be its top. Any h=18 vertex outside t permits the removal and immediately solves the problem. Otherwise the five h=18 vertices are exactly t, and all other h equal 19. Removing the pair leaves a regular 36-family. If a core apex of active rank ≤14 is outside t, lift its unit by the free row. If it lies in t, restoring the apex top adds no nonapex column and can only remove from its occupied relative rows, so the original active rank stays ≤14. If every apex has a unit in the core, choose one outside t and restore. If the original 37-family is already closed and all e≥15, then 6T−370≥150 implies T≥87 and S≤11. The general closed result applies.
