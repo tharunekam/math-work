@@ -11,7 +11,7 @@ root = Path.cwd()
 formal = root / "formal"
 evidence = root / "evidence" / os.environ["BRIDGE"]
 results = root / "results"
-counts = {"WhiteProfile.lean":4, "WhiteGap.lean":4, "RegisteredWhiteGap.lean":3}
+counts = {"PackedOrbit.lean":4, "EdgeMarkers.lean":4, "WhiteProfile.lean":4, "WhiteGap.lean":4, "SeedWhite18.lean":2, "RegisteredWhiteGap.lean":4}
 sources = list(counts)
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 runs = []
@@ -29,7 +29,7 @@ for name in sources:
 run(["lake", "build", "FormalConjectures.Other.Rule30"], "build-registered-orbit.log")
 for name in sources:
     opts = ["-j1", "-DwarningAsError=true"]
-    if name in ["WhiteProfile.lean", "WhiteGap.lean"]:
+    if name != "RegisteredWhiteGap.lean":
         opts += ["-o", ".lake/build/lib/lean/" + name.replace(".lean", ".olean")]
     args = ["lake", "env", "lean", *opts, name]
     out = run(args, name + ".log")
