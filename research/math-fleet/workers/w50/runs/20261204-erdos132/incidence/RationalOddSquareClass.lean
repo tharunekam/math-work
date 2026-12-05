@@ -15,8 +15,9 @@ private theorem odd_part (z : ℤ) (nz : z ≠ 0) :
     rintro ⟨m, hm⟩
     have bad : (2 : ℤ)^(padicValInt 2 z + 1) ∣ z := by
       refine ⟨m, ?_⟩
-      rw [eq, hm, pow_succ]
-      ring
+      calc
+        z = (2 : ℤ)^(padicValInt 2 z)*b := eq
+        _ = _ := by rw [hm, pow_succ]; ring
     have h := (padicValInt_dvd_iff (p := 2) (padicValInt 2 z+1) z).mp bad
     omega
   refine ⟨b/2, ?_⟩
@@ -25,8 +26,7 @@ private theorem odd_part (z : ℤ) (nz : z ≠ 0) :
 
 private theorem rational_unit_value (u : ℤ) : padicValRat 2 (2*(u : ℚ)+1) = 0 := by
   have coeff : ((2*u+1 : ℤ) : ℚ) = 2*(u : ℚ)+1 := by push_cast; ring
-  rw [←coeff, padicValRat.of_int, padicValInt.eq_zero_of_not_dvd (by omega : ¬(2 : ℤ) ∣ 2*u+1)]
-  rfl
+  simp only [←coeff, padicValRat.of_int, padicValInt.eq_zero_of_not_dvd (by omega : ¬(2 : ℤ) ∣ 2*u+1), Nat.cast_zero]
 
 private theorem rational_unit_ne (u : ℤ) : 2*(u : ℚ)+1 ≠ 0 := by
   have h : (2*u+1 : ℤ) ≠ 0 := by omega
