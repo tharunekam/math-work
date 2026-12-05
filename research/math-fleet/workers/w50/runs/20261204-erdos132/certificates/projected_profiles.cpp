@@ -80,6 +80,7 @@ void make_tables(const std::string &path, SingleTable &singles, PairTable &pairs
 
 struct Recorded { std::vector<unsigned> singles; std::unordered_set<unsigned> pairs; };
 
+#ifndef PROJECTED_PROFILES_LIBRARY
 int main(int argc,char **argv) {
     if(argc!=5 && argc!=6) return 2;
     auto models=read_models(argv[1]);
@@ -174,3 +175,4 @@ int main(int argc,char **argv) {
         if(!out)return 5;
     }
 }
+#endif
