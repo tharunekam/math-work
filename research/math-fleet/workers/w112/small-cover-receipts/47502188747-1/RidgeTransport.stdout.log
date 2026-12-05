@@ -1,0 +1,114 @@
+RidgeTransport.lean:55:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g a
+in the target expression
+  star r (fun a => c a + k * d a) a = (fun v => g v + k * h v) a
+
+case refine_4
+m n : ℕ
+P : Family m
+r : Face m
+g h : Fin m → ℤ
+k : ℤ
+c : Face m → ℤ
+gc : Grade (n + 1) c
+ac : Avoids P c
+zc : ∀ (s : Finset (Fin m)), bd c s = 0
+sc : ∀ y ∉ r, star r c y = g y
+d : Face m → ℤ
+gd : Grade (n + 1) d
+ad : Avoids P d
+zd : ∀ (s : Finset (Fin m)), bd d s = 0
+sd : ∀ y ∉ r, star r d y = h y
+a : Fin m
+ha : a ∉ r
+⊢ star r (fun a => c a + k * d a) a = (fun v => g v + k * h v) a
+RidgeTransport.lean:112:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b t
+in the target expression
+  (fun t => e * b t) t = 0
+
+m n : ℕ
+P : Family m
+r : Face m
+v w : Fin m
+hr : Finset.card r = n
+vw : v ≠ w
+av : Allowed P r v
+aw : Allowed P r w
+free : ∀ s ∈ P, ¬s ⊆ insert w (insert v r)
+T : Face m := insert w (insert v r)
+atom : Face m → ℤ := fun t => if T = t then 1 else 0
+b : Finset (Fin m) → ℤ := bd atom
+wout : w ∉ insert v r
+size : Finset.card T = n + 2
+gb : Grade (n + 1) b
+ab : Avoids P b
+other : ∀ y ∉ r, y ≠ v → y ≠ w → star r b y = 0
+e : ℤ := star r b v
+esign : e = sgn (insert v r) v * sgn T w
+ee : e * e = 1
+D : Finset (Fin m) := Finset.univ \ r
+vd : v ∈ D
+wd : w ∈ D.erase v
+closed : star r b w + star r b v = 0
+rest : ∑ y ∈ (D.erase v).erase w, star r b y = 0
+sw : star r b w = -e
+t : Face m
+nz : (fun t => e * b t) t ≠ 0
+h : b t = 0
+⊢ (fun t => e * b t) t = 0
+RidgeTransport.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b t
+in the target expression
+  (fun t => e * b t) t = 0
+
+case refine_2
+m n : ℕ
+P : Family m
+r : Face m
+v w : Fin m
+hr : Finset.card r = n
+vw : v ≠ w
+av : Allowed P r v
+aw : Allowed P r w
+free : ∀ s ∈ P, ¬s ⊆ insert w (insert v r)
+T : Face m := insert w (insert v r)
+atom : Face m → ℤ := fun t => if T = t then 1 else 0
+b : Finset (Fin m) → ℤ := bd atom
+wout : w ∉ insert v r
+size : Finset.card T = n + 2
+gb : Grade (n + 1) b
+ab : Avoids P b
+other : ∀ y ∉ r, y ≠ v → y ≠ w → star r b y = 0
+e : ℤ := star r b v
+esign : e = sgn (insert v r) v * sgn T w
+ee : e * e = 1
+D : Finset (Fin m) := Finset.univ \ r
+vd : v ∈ D
+wd : w ∈ D.erase v
+closed : star r b w + star r b v = 0
+rest : ∑ y ∈ (D.erase v).erase w, star r b y = 0
+sw : star r b w = -e
+t : Face m
+ht : ∃ s ∈ P, s ⊆ t
+⊢ (fun t => e * b t) t = 0
+RidgeTransport.lean:265:13: error: Application type mismatch: The argument
+  Finset.card R
+has type
+  ℕ
+but is expected to have type
+  Matroid ?m.7
+in the application
+  Matroid.IsStrictMinor (Finset.card R)
+RidgeTransport.lean:265:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Neg ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RidgeTransport.lean:271:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Neg ℕ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+RidgeTransport.lean:271:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd ℕ ℕ (Matroid ?m.47)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
