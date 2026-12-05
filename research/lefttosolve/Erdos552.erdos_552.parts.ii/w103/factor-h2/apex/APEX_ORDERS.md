@@ -1,0 +1,13 @@
+# Regular quadrilateral-free graphs beyond a prime square
+
+For every odd prime p and every even k with 2 ≤ k < p, each order n from (k+1)p through p²+p supports a k-regular simple graph with no four-cycle. The earlier construction supplies the orders through p². The new part permits every addition of r vertices, 0 ≤ r ≤ t, to t full classes of size p when k < t ≤ p.
+
+Number the full classes cyclically. Between classes i and j joined by the k-regular class circulant, put a matching between coordinates x and y when x+y=ij in the field of p elements. The old graph has degree k. In the larger graph of all permitted polarity edges, including non-loop edges within a class, distinct vertices have at most one common neighbor. Four edge equations for a candidate four-cycle give (i−j)(a−b)=0 in the field. In either equal class, the common fiber coordinate is unique.
+
+Give each of r distinct classes i one new vertex. It can be adjacent only to old vertices of class i. New vertices have disjoint neighborhoods. Two distinct old vertices of the same class cannot have a common old neighbor, because the polarity equation determines a unique coordinate in that class. Consequently the enlarged ambient graph still has no four-cycle.
+
+For each selected i, let j be its cyclic successor. In j the involution y ↦ j²−y has one fixed point and (p−1)/2 pairs. Select k/2 pairs. For each of their k endpoints delete its old matching edge to class i and join its former neighbor in i to the new vertex of i. Insert each selected pair as a new edge within j. Each affected vertex in i exchanges an old edge for a spoke. Each affected vertex in j exchanges an old edge for a within-class edge. An incoming and an outgoing operation can both affect a vertex. Their deleted edges are distinct because the directed class cycle has length at least three. Every new vertex receives exactly k edges.
+
+Taking t=p gives every new order p²+r. The proof constructs a graph on Fin n and gives an injective enumeration of each vertex's neighbors. An independent adjacency-list verifier checks degrees, symmetry and all common-neighbor pairs on 2,713 graphs for primes through 19. Lean 4.33.1 checks the general construction.
+
+For odd n in [p²,p²+p], the largest possible regular degree is exactly p−1. Any larger regular degree would be even by the handshake identity and hence at least p+1. Counting two-step neighbors gives n ≥ 1+d(d−1), excluding that degree throughout this interval. The maximum directed edge count is n(p−1). These statements concern finite extremal and Ramsey witnesses in the ongoing work on Erdős 552(ii). Its missing-order assertion remains open.
