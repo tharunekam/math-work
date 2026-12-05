@@ -32,6 +32,9 @@ for mod in manifest['modules']:
     assert sha256(p.read_bytes()).hexdigest()==mod['sha256'], mod
     paths.append(p)
 paths.append(audit)
+standalone_audit=sources/'StandaloneAudit.lean'
+standalone_audit.write_text("import StandalonePositive\n#print axioms OMA.solution\n#print axioms OMA.R_oeis_a401119_R1_H4_R1.main\n")
+paths.append(standalone_audit)
 env=os.environ.copy()
 lookup=[str(Path(s).resolve()) for s in env.get('LEAN_PATH','').split(os.pathsep) if s]
 env['LEAN_PATH']=os.pathsep.join([str(sources), *lookup])

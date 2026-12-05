@@ -49,8 +49,11 @@ theorem diffUnif_le_four_iff_resultant (n d : ℕ) (hn : n ≠ 0) [Fintype (K n)
     congr 1
     ext u
     simp [traceCentres, eval_pairPolynomial, eq_comm]
-  unfold eliminant
-  rw [resultant_projection_dvd_iff, diffUnif_le_four_iff_trace_polynomial_two hn]
+  have hres : eliminant n d ∣ (X ^ Fintype.card (K n) - X : (K n)[X]) ^ 2 ↔
+      ∀ b : K n, ((traceCentres n).filter
+        (fun a => b=(pairPolynomial (K n) d).eval a)).card ≤ 2 :=
+    resultant_projection_dvd_iff (traceCentres n) (pairPolynomial (K n) d) 2
+  rw [hres, diffUnif_le_four_iff_trace_polynomial_two hn]
   simp only [hc]
 
 end
