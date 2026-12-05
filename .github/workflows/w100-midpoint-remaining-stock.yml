@@ -1,0 +1,278 @@
+name: W100 complete the six remaining registered midpoint checks
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-remaining-stock.yml'
+permissions:
+  contents: read
+  actions: write
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: macos-15
+    timeout-minutes: 260
+    env:
+      PROBLEM: arxiv-2609.07551
+      PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+    steps:
+      - name: Read the exact midpoint sources and immutable verification manifest
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.*.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/remaining-stock-package.json
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/registered-proof-tree.json
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - name: Replace only the three superseded queued checks
+        id: supersede
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, urllib.error, urllib.request
+          source = pathlib.Path("work") / os.environ["PACK"]
+          results = pathlib.Path("results")
+          results.mkdir(exist_ok=True)
+          package = json.loads((source / "remaining-stock-package.json").read_text())
+          manifest_bytes = (source / "registered-proof-tree.json").read_bytes()
+          assert hashlib.sha256(manifest_bytes).hexdigest() == package["registered_manifest_sha256"]
+          manifest = json.loads(manifest_bytes)
+          expected = {entry["path"]: entry for entry in manifest["files"]}
+          assert len(expected) == 22
+          assert {p.name for p in source.glob("arxiv-2609.07551.*.lean")} == {
+              pathlib.Path(path).name for path in expected}
+          for path, entry in expected.items():
+              data = (source / pathlib.Path(path).name).read_bytes()
+              assert len(data) == entry["utf8_bytes"] <= manifest["byte_limit"], path
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"], path
+              header = b"blob " + str(len(data)).encode() + b"\0"
+              assert hashlib.sha1(header + data).hexdigest() == entry["git_blob"], path
+          for entry in package["targets"] + package["prerequisites"]:
+              assert expected[entry["path"]] == entry
+          assert len(package["targets"]) == 6
+          assert os.environ["GITHUB_REPOSITORY"] == package["repository"]
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json"}
+          def read_run(spec):
+              url = f'https://api.github.com/repos/{package["repository"]}/actions/runs/{spec["run_id"]}'
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  run = json.load(response)
+              assert run["head_sha"] == spec["head_sha"]
+              assert run["head_branch"] == package["branch"]
+              assert run["path"] == spec["workflow"]
+              return url, run
+          snapshots = []
+          for spec in package["superseded_runs"]:
+              url, run = read_run(spec)
+              snapshots.append({"run_id": spec["run_id"], "head_sha": spec["head_sha"],
+                                "workflow": spec["workflow"], "status": run["status"],
+                                "conclusion": run["conclusion"], "url": url,
+                                "targets": spec["targets"], "replacement": False})
+          selected = set()
+          try:
+              for spec, state in zip(package["superseded_runs"], snapshots):
+                  if state["status"] != "queued":
+                      print(json.dumps(state), flush=True)
+                      continue
+                  request = urllib.request.Request(state["url"] + "/cancel", data=b"",
+                                                   headers=headers, method="POST")
+                  try:
+                      with urllib.request.urlopen(request, timeout=30) as response:
+                          assert response.status == 202
+                  except urllib.error.HTTPError as error:
+                      if error.code != 409:
+                          raise
+                      _, current = read_run(spec)
+                      assert current["status"] != "queued"
+                      state["status"] = current["status"]
+                      state["conclusion"] = current["conclusion"]
+                      print(json.dumps(state), flush=True)
+                      continue
+                  state["replacement"] = True
+                  selected.update(spec["targets"])
+                  print(json.dumps(state), flush=True)
+          finally:
+              (results / "superseded-checks.json").write_text(json.dumps(snapshots, indent=2) + "\n")
+          order = [entry["path"] for entry in package["targets"] if entry["path"] in selected]
+          assert selected == set(order)
+          (results / "selected-targets.txt").write_text("".join(path + "\n" for path in order))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("replay=" + str(bool(order)).lower() + "\n")
+          PY
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - if: steps.supersede.outputs.replay == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Stage and verify the research prerequisites and each separate candidate
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/{proofs,reductions}
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          source = pathlib.Path("work") / os.environ["PACK"]
+          canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
+          package = json.loads((source / "remaining-stock-package.json").read_text())
+          for entry in package["prerequisites"] + package["targets"]:
+              rel = pathlib.Path(entry["path"])
+              data = (source / rel.name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"], rel
+              assert len(data) <= 512*1024, rel
+              if "utf8_bytes" in entry:
+                  assert len(data) == entry["utf8_bytes"], rel
+              (canonical / rel).write_bytes(data)
+          for entry in package["targets"]:
+              rel = entry["path"]
+              check = subprocess.run(["python3", "-I", "tools/lint.py", rel, "data/catalog.json"],
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
+              (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
+              print(check.stdout.decode())
+          (results / "targets.txt").write_bytes((results / "selected-targets.txt").read_bytes())
+          PY
+          cd canonical
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | shasum -a 256 -c -
+          test -z "$(git diff --name-only -- tools)"
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Record the canonical linter verdict for every registered midpoint source
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          source = pathlib.Path("work") / os.environ["PACK"]
+          canonical = pathlib.Path("canonical")
+          files = sorted(source.glob("arxiv-2609.07551.*.lean"))
+          assert len(files) == 22, len(files)
+          entries = []
+          for src in files:
+              kind = "reductions" if src.stem.endswith(".R1") else "proofs"
+              path = pathlib.Path(kind) / src.name
+              data = src.read_bytes()
+              (canonical / path).write_bytes(data)
+              entries.append({"path": str(path), "bytes": len(data),
+                              "sha256": hashlib.sha256(data).hexdigest()})
+          manifest = json.loads((source / "registered-proof-tree.json").read_text())
+          expected = {item["path"]: item for item in manifest["files"]}
+          assert set(expected) == {entry["path"] for entry in entries}
+          for entry in entries:
+              item = expected[entry["path"]]
+              assert item["utf8_bytes"] == entry["bytes"] and item["sha256"] == entry["sha256"], item
+              src = source / pathlib.Path(entry["path"]).name
+              blob = subprocess.check_output(["git", "hash-object", str(src)], text=True).strip()
+              assert blob == item["git_blob"], item
+              result = subprocess.run(["python3", "-I", "tools/lint.py", entry["path"], "data/catalog.json"],
+                                      cwd=canonical, capture_output=True, text=True)
+              entry["returncode"] = result.returncode
+              try:
+                  entry["verdict"] = json.loads(result.stdout)
+              except ValueError:
+                  entry["verdict"] = {"stdout": result.stdout, "stderr": result.stderr}
+              print(entry["path"], result.returncode, entry["verdict"].get("reason", entry["verdict"].get("errors")))
+          pathlib.Path("results/all-registered-preflight.json").write_text(json.dumps(entries, indent=2))
+          failures = [e["path"] for e in entries if e["returncode"] or not e["verdict"].get("ok")]
+          assert not failures, failures
+          PY
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Restore the pinned arm64 compiler and Mathlib
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          tarball="$RUNNER_TEMP/lean-arm64.tar.zst"
+          curl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"
+          echo "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -
+          zstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"
+          rm "$tarball"
+          if ! command -v timeout >/dev/null && ! command -v gtimeout >/dev/null; then
+            HOMEBREW_NO_AUTO_UPDATE=1 brew install coreutils
+          fi
+          gnu_path="$(brew --prefix coreutils)/libexec/gnubin"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin:$gnu_path:$PATH"
+          command -v timeout
+          printf '%s\n' "$gnu_path" "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
+          (cd formal && lean --version) | tee results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 results/lean-version.txt
+          (cd formal && lake exe cache get) > results/cache.log 2>&1 || (cd formal && lake exe cache get) >> results/cache.log 2>&1
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          jq -r '.packages[] | [.name,.rev]|@tsv' formal/lake-manifest.json > results/packages.tsv
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < results/packages.tsv
+      - if: steps.supersede.outputs.replay == 'true'
+        name: Check every selected remaining reduction and proof file
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          errors=0
+          failed_reductions=()
+          while IFS= read -r rel; do
+            kind="${rel##*/}"
+            skip=false
+            for failed in ${failed_reductions[@]+"${failed_reductions[@]}"}; do
+              if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
+            done
+            if "$skip"; then
+              printf '%s\n' "$rel" >> ../results/blocked-by-failed-reduction.txt
+              continue
+            fi
+            set +e
+            bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+            rc=$?
+            set -e
+            printf '%s\n' "$rc" > "../results/$kind-check.exit"
+            if test -f "../results/$kind-verdict.json"; then
+              cat "../results/$kind-verdict.json"
+            else
+              tail -40 "../results/$kind-check.log"
+              rc=2
+            fi
+            if [ "$rc" -ne 0 ]; then
+              tail -40 "../results/$kind-check.log"
+              errors=$((errors + 1))
+              if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
+            else
+              python3 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
+          import json, pathlib, sys
+          rel, loc = sys.argv[1:]
+          verdict = json.loads(pathlib.Path(loc).read_text())
+          assert verdict["file"] == rel and verdict["ok"] and verdict["verdict"] == "accepted", verdict
+          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          PY
+            fi
+          done < ../results/targets.txt
+          test "$errors" -eq 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-remaining-six-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
