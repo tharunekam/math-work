@@ -4869,44 +4869,42 @@ theorem monic_model_points_le (O F : Type*) [CommRing O] [Field F] [Finite F]
 
 end ProfiniteDomain.PointBounds
 
+
 namespace ProfiniteDomain.ArithmeticGlobalMass
 
 open NumberField IsDedekindDomain Filter Topology
 open ArithmeticCoefficientFibers PointBounds
 
-set_option maxHeartbeats 1800000 in
-/-- A uniform square-root bound outside one integer on an integral monic model
-gives leading closed-point mass one. The exceptional fibers themselves may have
-many components; their monic upper bound suffices at every extension degree. -/
-theorem monic_model_mass_one_of_integer_estimate
-    (K : Type) [Field K] [NumberField K] (d : ℕ)
-    (P : Polynomial (MvPolynomial (Fin d) (RingOfIntegers K))) (hP : P.Monic)
-    (z : ℤ) (hz : z ≠ 0) (C : ℝ) (hC : 0 ≤ C)
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+/-- A uniform geometric estimate over a number ring gives the arithmetic
+leading mass, with the integral algebra and its actual coefficient maps. -/
+theorem actual_model_mass_of_residue_estimate
+    (K A : Type) [Field K] [NumberField K] [CommRing A] [Algebra (RingOfIntegers K) A]
+    [Algebra.FiniteType ℤ A] (d M : ℕ) (z : ℤ) (hz : z ≠ 0) (C : ℝ) (hC : 0 ≤ C)
+    (upper : ∀ (F : Type) [Field F] [Finite F] [Algebra (RingOfIntegers K) F],
+      Nat.card (A →ₐ[RingOfIntegers K] F) ≤ M * Nat.card F ^ d)
     (good : ∀ (F : Type) [Field F] [Fintype F] [Algebra (RingOfIntegers K) F], (z : F) ≠ 0 →
-      let P' := P.map (MvPolynomial.map (algebraMap (RingOfIntegers K) F))
-      |(Nat.card ((Polynomial (MvPolynomial (Fin d) F) ⧸ Ideal.span {P'}) →ₐ[F] F) : ℝ) /
-        (Nat.card F : ℝ)^d - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ))) :
-    let A := Polynomial (MvPolynomial (Fin d) (RingOfIntegers K)) ⧸ Ideal.span {P}
+      |(Nat.card (A →ₐ[RingOfIntegers K] F) : ℝ) / (Nat.card F : ℝ)^d - 1| ≤
+        C * (Nat.card F : ℝ)^(-(1/2 : ℝ))) :
     Tendsto (fun t : ℝ => (∑' m : MaximalSpectrum A, pointWeight A d t m) /
       Real.log (1/t)) (𝓝[>] 0) (𝓝 1) := by
   classical
   let O := RingOfIntegers K
-  let A := Polynomial (MvPolynomial (Fin d) O) ⧸ Ideal.span {P}
-  letI : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := O) (A := A)
-    inferInstance inferInstance
   let e := NumberFieldClosedPointMass.heightOneEquivMaximal K
   have fin : {p : HeightOneSpectrum O | (z : O) ∈ p.asIdeal}.Finite :=
     Set.Finite.preimage e.injective.injOn
       (NumberFieldClosedPointMass.finite_closed_points_of_dimension_one O (z : O) (Int.cast_ne_zero.mpr hz))
   let bad := fin.toFinset
-  apply actual_mass_order_one_finite_exceptions K A d P.natDegree C hC bad
-    (fun _ => P.natDegree) (fun _ _ => le_rfl)
+  apply actual_mass_order_one_finite_exceptions K A d M C hC bad
+    (fun _ => M) (fun _ _ => le_rfl)
   · intro p F _ _ _
     let k := O ⧸ p.asIdeal
     letI : Algebra O F := ((algebraMap k F).comp (Ideal.Quotient.mk p.asIdeal)).toAlgebra
     letI : IsScalarTower O k F := IsScalarTower.of_algebraMap_eq fun _ => rfl
     exact (Nat.card_congr (coefficient_fiber_points_equiv O A F p.asIdeal)).le.trans
-      (monic_model_points_le O F d P hP)
+      (upper F)
   · intro p hp
     let k := O ⧸ p.asIdeal
     letI : p.asIdeal.IsMaximal := p.isMaximal
@@ -4919,12 +4917,53 @@ theorem monic_model_mass_one_of_integer_estimate
       exact Ideal.Quotient.eq_zero_iff_mem.mp (by simpa only [map_intCast] using hh : Ideal.Quotient.mk p.asIdeal (z : O) = 0)
     have h := good k hzF
     have hc := Nat.card_congr (coefficient_fiber_points_equiv O A k p.asIdeal)
-    have hspecial := monic_model_specialization_points O k P
     change Nat.card (coefficientQuotientRing K A p →ₐ[k] k) = Nat.card (A →ₐ[O] k) at hc
-    rw [hc, hspecial]
+    rw [hc]
     simpa only [Ideal.absNorm_apply, Submodule.cardQuot_apply] using h
+
+
+end ProfiniteDomain.ArithmeticGlobalMass
+
+namespace ProfiniteDomain.ArithmeticGlobalMass
+
+open NumberField IsDedekindDomain Filter Topology
+open ArithmeticCoefficientFibers PointBounds
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+/-- A uniform square-root bound outside one integer on an integral monic model
+gives leading closed-point mass one. The exceptional fibers themselves may have
+many components; their monic upper bound suffices at every extension degree. -/
+theorem monic_model_mass_one_of_integer_estimate
+    (K : Type) [Field K] [NumberField K] (d : ℕ)
+    (P : Polynomial (MvPolynomial (Fin d) (RingOfIntegers K))) (hP : P.Monic)
+    (z : ℤ) (hz : z ≠ 0) (C : ℝ) (hC : 0 ≤ C)
+    (good : ∀ (F : Type) [Field F] [Fintype F] [Algebra (RingOfIntegers K) F], (z : F) ≠ 0 →
+      let P' := P.map (MvPolynomial.map (algebraMap (RingOfIntegers K) F))
+      |(Nat.card ((Polynomial (MvPolynomial (Fin d) F) ⧸ Ideal.span {P'}) →ₐ[F] F) : ℝ) /
+        (Nat.card F : ℝ)^d - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ))) :
+    let A := AdjoinRoot P
+    Tendsto (fun t : ℝ => (∑' m : MaximalSpectrum A, pointWeight A d t m) /
+      Real.log (1/t)) (𝓝[>] 0) (𝓝 1) := by
+  let O := RingOfIntegers K
+  let V := MvPolynomial (Fin d) O
+  let A := AdjoinRoot P
+  letI : Module.Finite V A := hP.finite_adjoinRoot
+  have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := O) (A := V) inferInstance inferInstance
+  have ftA : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := A) ftV inferInstance
+  have rebase (β γ : Algebra ℤ A) (h : @Algebra.FiniteType ℤ A _ _ β) : @Algebra.FiniteType ℤ A _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra _) := rebase _ _ ftA
+  apply actual_model_mass_of_residue_estimate K A d P.natDegree z hz C hC
+  · intro F _ _ _
+    exact monic_model_points_le O F d P hP
+  · intro F _ _ _ hn
+    rw [monic_model_specialization_points O F P]
+    exact good F hn
 
 end ProfiniteDomain.ArithmeticGlobalMass
 
 #print axioms ProfiniteDomain.PointBounds.monic_model_points_le
+#print axioms ProfiniteDomain.ArithmeticGlobalMass.actual_model_mass_of_residue_estimate
 #print axioms ProfiniteDomain.ArithmeticGlobalMass.monic_model_mass_one_of_integer_estimate
