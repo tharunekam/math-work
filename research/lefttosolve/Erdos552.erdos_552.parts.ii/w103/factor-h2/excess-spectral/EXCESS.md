@@ -39,7 +39,7 @@ For each partition of 59 into parts of size at least 3, test one row for each di
 
 The bitset recurrence starts with dp[0]=1 and zero elsewhere. Bit m at dp[d] signifies that degree d and moment m can be attained on the processed columns. Each option (x,y) moves this bit to (d+x,m+xy); nonnegative entries allow all degrees above 8 and moments above a+5 to be discarded. The final check inspects bit a+5 at dp[8]. The independent depth-first implementation instead subtracts x and xy from two residual targets.
 
-Both JavaScript programs were run separately using exact integer operations. Both enumerate all 29,269 partitions and leave zero survivors. The bitset version considers the distinct lengths largest first, rejecting 29,044 partitions at the first length, 182 at the second, 41 at the third, and 2 at the fourth. The Python source implements the same bitset recurrence; the offline workspace prevented a separate Python execution at the time this packet was prepared. No classification of configurations, spectral multiplicity restriction or off-diagonal quotient moment is required.
+Both JavaScript programs were run separately using exact integer operations. Both enumerate all 29,269 partitions and leave zero survivors. The bitset version considers the distinct lengths largest first, rejecting 29,044 partitions at the first length, 182 at the second, 41 at the third, and 2 at the fourth. The Python checker separately reproduced the same partition count, the four rejection counts, and zero survivors after the workspace reconnected. No classification of configurations, spectral multiplicity restriction or off-diagonal quotient moment is required.
 
 ## Effect in the registered square bands
 
@@ -51,4 +51,5 @@ In particular, no proper nonempty power of the cycle can be the leave at prime o
 
 ## Verification scope
 
-This is a paper derivation with two independently executed exhaustive programs. At the time this packet was prepared, the leave-component decomposition, the wave and period arguments, and the universal graph-to-arithmetic implication had not been checked by Lean. No priority, official acceptance or solution of Erdős 552(ii) is asserted.
+This is a paper derivation with two independently executed exhaustive programs. Lean 4.33.1 verified the Chebyshev wave recurrence, row and column period transfer, odd diagonal translation, and degree at most two for a loopless quadrilateral-free graph of odd order satisfying the wave equation. Rows59.lean verifies that the row-search predicate accepts exactly its mathematical row choices, covers every sorted partition, and reduces their universal exclusion to its finite split certificate. The complete numerical enumeration was checked in Python and two independent JavaScript programs. The graph-to-quotient bridge and the end-to-end graph nonexistence statement have paper proofs. The complete finite split computation has not yet been reduced by the Lean kernel. No priority, official acceptance or solution of Erdős 552(ii) is asserted.
+
