@@ -1,0 +1,72 @@
+name: Verify complete rooted extensions to five and six sites
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-early-rooted.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRows.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageCatalogue.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/CoverageRooted.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/EarlyCoverage.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_early.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_level.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witness-manifest.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-5.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-6.xz
+permissions:
+  contents: read
+concurrency:
+  group: w50-complete-early-rooted
+  cancel-in-progress: true
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        sites: [5, 6]
+    env:
+      SITES: ${{ matrix.sites }}
+    steps:
+      - name: Read certificates and the toolchain installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Kernel-check every row and prove coverage for all retained parents
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+          export LEAN_PATH="$PWD"
+          lean --version
+          git rev-parse HEAD
+          sha256sum "witnesses-$SITES.xz" models.tsv emit_early.py emit_level.py
+          python emit_early.py "$SITES" "$RUNNER_TEMP/early"
+          cp "$RUNNER_TEMP/early/"*.lean .
+          check_one() {
+            local module="$1"
+            sha256sum "$module.lean"
+            echo "+ lean -j1 -o $module.olean $module.lean"
+            lean -j1 -o "$module.olean" "$module.lean" > "$module.log" 2>&1 || { cat "$module.log"; return 1; }
+            cat "$module.log"
+            python ../checks/audit_lean_log.py "$module.lean" "$module.log" || return 1
+          }
+          for module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted EarlyCoverage; do
+            check_one "$module"
+          done
+          export -f check_one
+          xargs -P 4 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/early/roots.txt"
+          check_one "AllEarly$SITES"
+          grep -F "Erdos132.Coverage.Early.Level$SITES.all_kept" "AllEarly$SITES.log"
