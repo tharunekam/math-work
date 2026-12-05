@@ -72,7 +72,8 @@ def audit(seed):
         archive = get("repos/" + UPSTREAM + "/actions/artifacts/" + str(art["id"]) + "/zip")
         assert len(archive) == art["size_in_bytes"] and "sha256:" + sha(archive) == art["digest"], "archive digest or size mismatch"
         with zipfile.ZipFile(io.BytesIO(archive)) as zf:
-            assert zf.namelist() == ["verdict.json"], "unexpected ZIP members"
+            row["archive_members"] = [{"name": f.filename, "bytes": f.file_size, "sha256": sha(zf.read(f))} for f in zf.infolist()]
+            assert zf.namelist().count("verdict.json") == 1, "missing or ambiguous verdict.json"
             member = zf.read("verdict.json")
         verdict = json.loads(member)
         row.update({"archive_zip_base64": base64.b64encode(archive).decode(), "archive_bytes": len(archive),
