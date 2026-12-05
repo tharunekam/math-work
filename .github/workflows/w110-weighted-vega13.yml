@@ -1,0 +1,65 @@
+name: W110 and W113 verify the weighted base Vega graph
+on:
+  push:
+    branches: [research/math-fleet/w110]
+    paths: [research/math-fleet/workers/w110/native/parent/request.json]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  parent:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: parent
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w110/native
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        ref: 05bd98fb1aea37d8b88a1d98b19e7c7428d79f2c
+        path: evidence
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/release/final/
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/bridge/*.lean.xz.b64
+          /research/math-fleet/workers/w113/release/physical/tools/assembly/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: lefttosolve2/open-math-agents
+        ref: cf897bde0934deb069a1b2205766a03c07f71a5c
+        path: checker
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /reductions/Erdos128.erdos_128.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.lean
+          /reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.lean
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Restore upstream Mathlib
+      run: lake exe cache get
+      working-directory: formal
+    - name: Compile closed Vega13 from both accepted cases
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        native=parent/research/math-fleet/workers/w110/native
+        python3 -S "$native/verify_parent.py" "$native/parent/request.json"
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      if: always()
+      with:
+        name: weighted-vega13-parent-${{ github.sha }}
+        path: parent-verdict/
+        if-no-files-found: warn
+        compression-level: 0
+        retention-days: 30
