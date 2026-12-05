@@ -51,7 +51,7 @@ structure RoundRegs (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (first : B
   output : ∀ i, i<out.length → s.natReg (n+64+n+i)=labelAt out i
   total : out.length+U.length=n
 
-def RoundState (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (first : Bool)
+def AtRound (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (first : Bool)
     (a b : Nat) (U out : List Nat) (s : Registers) : Prop :=
   s.pc=39 ∧ RoundRegs tour n w first a b U out s
 
