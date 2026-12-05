@@ -36,7 +36,9 @@ private theorem clue_mem {n r : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin 
     setMask S∈cliqueMasks G r := by
   classical
   have mem : S∈(Finset.univ : Finset (Finset (Fin n))).val.toList :=
-    Multiset.mem_toList.mpr (Finset.mem_univ _)
+    Multiset.mem_toList.mpr (by
+      change S∈(Finset.univ : Finset (Finset (Fin n)))
+      exact Finset.mem_univ S)
   exact List.mem_map.mpr ⟨S,List.mem_filter.mpr ⟨mem,decide_eq_true hit⟩,rfl⟩
 
 theorem cliqueMasks_rank {n : ℕ} (G : SimpleGraph (Fin n)) (r : ℕ) :
