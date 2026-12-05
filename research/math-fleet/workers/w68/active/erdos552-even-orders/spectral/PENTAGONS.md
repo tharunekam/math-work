@@ -1,5 +1,7 @@
 # Five-cycles through an edge in a graph with no four-cycle
 
+W103 previously derived the exact regular identity and kernel-checked the edgewise lower bound in [EdgePentagons.lean](https://github.com/tharunekam/math-work/blob/d302b796781da8df737d4f9d095d8d602c002652/research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/pentagons/EdgePentagons.lean). The regular formula below is the same identity after substituting t(u)=k−2T(u) in [W103's account](https://github.com/tharunekam/math-work/blob/d302b796781da8df737d4f9d095d8d602c002652/research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/pentagons/PENTAGONS.md). This packet extends it to irregular graphs, sums the terms globally, and tests the irregular formula independently. TriangleFreePentagons.lean formalizes the sharp triangle-free specialization with W18's zero-codegree leave.
+
 Let G be a finite simple graph on n vertices with no (possibly non-induced) four-cycle. Its leave D joins distinct vertices precisely when they have no common G-neighbor. Write d_D(u) for the degree in D, T(u) for the number of triangles through u, and P(u,v) for the number of unoriented simple five-cycles through an edge uv. For each edge,
     
     P(u,v) = n − d_D(u) − d_D(v) + |N_D(u) ∩ N_D(v)|
