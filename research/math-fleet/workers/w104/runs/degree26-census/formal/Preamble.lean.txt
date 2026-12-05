@@ -1,0 +1,24 @@
+import PackedWitness
+import FleetResearch.W23.A401319.Subfield
+
+namespace MathFleet.W104.BaseThirteen
+open MathFleet.W23.A401319 OMA.S_oeis_a401319 MathFleet.W104.PackedWitness
+set_option maxRecDepth 100000
+set_option maxHeartbeats 20000000
+
+structure ExclusionRow where
+  exponent : ℕ
+  output : ℕ
+  inputs : List ℕ
+  inverses : List (ℕ × ℕ)
+  deriving DecidableEq
+
+def accepts (r : ExclusionRow) : Bool :=
+  decide (r.exponent<2^13) && (decide (6 ≤ r.inputs.toFinset.card) &&
+    rowCheck 13 27 13 r.exponent r.output r.inputs (fun a => (r.inverses.lookup a).getD 0))
+
+theorem model : packedPow 13 27 2 14 (2^13)=2 := by decide +kernel
+
+theorem sound (r : ExclusionRow) (h : accepts r=true) : 6 ≤ diffUnif 13 r.exponent := by
+  simp only [accepts, Bool.and_eq_true, decide_eq_true_eq] at h
+  exact h.2.1.trans (canonical_lower_bound _ _ _ _ _ _ _ (by decide) h.1 model h.2.2)
