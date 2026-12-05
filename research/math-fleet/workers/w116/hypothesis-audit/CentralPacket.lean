@@ -56,7 +56,7 @@ theorem outer_signs_allow_true_middles :
   have hp : Packet g := by
     intro a b c d _ _ _
     exact Or.inl ⟨rfl, rfl⟩
-  exact ⟨g, hp, by decide, by decide, by decide, by decide⟩
+  exact ⟨g, hp, rfl, rfl, rfl, rfl⟩
 
 theorem outer_signs_allow_false_middles :
     ∃ g : Table, Packet g ∧ g 6 7 8 = true ∧ g 7 8 9 = false ∧
@@ -65,7 +65,7 @@ theorem outer_signs_allow_false_middles :
   have hp : Packet g := by
     intro a b c d _ _ _
     exact Or.inr (Or.inr ⟨rfl, rfl⟩)
-  exact ⟨g, hp, by decide, by decide, by decide, by decide⟩
+  exact ⟨g, hp, rfl, rfl, rfl, rfl⟩
 
 end W116HypothesisAudit
 
