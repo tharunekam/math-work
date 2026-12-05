@@ -106,7 +106,7 @@ def one(n,c,encoding,seconds,floor,proof=False,directory=None):
     version=ctypes.CDLL(ctypes.util.find_library("z3")).Z3_get_full_version
     version.restype=ctypes.c_char_p
     query="(check-sat)" + ("\n(get-proof)" if proof else "")
-    text=checked_instance(n,c,seconds,encoding,floor)+"\n"+query+"\n"
+    text=("(set-option :produce-proofs true)\n" if proof else "")+checked_instance(n,c,seconds,encoding,floor)+"\n"+query+"\n"
     prefix=f"{encoding}_{n}_{c}_min{floor}"+("_proof" if proof else "")
     start=time.monotonic()
     # The full input file including exact commands is also the library input.
