@@ -62,8 +62,10 @@ private theorem direction_mass : ∀ (i : V) (r : R),
     sigma (List.finRange 13) (direction i r) = 0 := by decide
 
 theorem allocation_mass (i j : V) (r : R) : sigma (List.finRange 13) (allocation i j r) = 13 := by
-  simp only [allocation, changed, sigma_sub, sigma_add, center_mass, direction_mass,
-    Int.add_zero, Int.sub_zero]
+  change sigma (List.finRange 13) (fun x => center r x + direction i r x - direction j r x) = 13
+  rw [sigma_sub (List.finRange 13) (fun x => center r x + direction i r x) (direction j r),
+    sigma_add (List.finRange 13) (center r) (direction i r)]
+  simp only [center_mass, direction_mass, Int.add_zero, Int.sub_zero]
 
 theorem allocation_fits : ∀ (i j : V) (r : R) (k : V),
     0 ≤ allocation i j r k ∧ allocation i j r k ≤ generator i j k := by decide
