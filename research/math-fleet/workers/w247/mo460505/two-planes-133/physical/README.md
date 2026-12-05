@@ -1,0 +1,5 @@
+# Physical gluings on 133 points
+
+Each design has two opposite, disjoint signed Steiner systems on thirteen points. The materialized ambient table contains 2,726 distinct triples, covers 8,178 different unordered pairs, and leaves 600 pairs open. The 133 rooted planes and both external planes are closed. Every one of the 35,100 noncollinear triangle tests generates its whole plane. All 35,100 parallel counts are three. The exact twenty-six signed triples in each external plane agree entry for entry with the two systems in the 131-block construction, where the standard Lean kernel already certified closure and disjointness with zero axioms. The 133-block tables have additional lines and their own ambient kernel check.
+
+The JavaScript implementation was checked against all 2,686 lines of the prior 131-block materialization. Command `node materialize.mjs ../design-2.json generated.txt` reproduces the first table on Node 22 or newer. The separate branch workflow runs the original W124 Python gluing at immutable revision 2db8c94d9a0cf5660590a4fc1a28d9fe4ad6573f, compares the ambient files byte for byte, and checks both generated standalone Lean sources.

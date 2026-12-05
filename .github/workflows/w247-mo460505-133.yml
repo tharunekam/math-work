@@ -1,0 +1,71 @@
+name: W247 paired 133-block ambient kernel
+on:
+  push:
+    branches: [research/math-fleet/w247]
+    paths:
+      - '.github/workflows/w247-mo460505-133.yml'
+      - 'research/math-fleet/workers/w247/mo460505/two-planes-133/physical/**'
+permissions:
+  contents: read
+jobs:
+  materialize:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Reproduce both physical gluings and compare every ambient line
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=2db8c94d9a0cf5660590a4fc1a28d9fe4ad6573f
+          base=research/math-fleet/workers/w124/directions
+          input=research/math-fleet/workers/w247/mo460505/two-planes-133
+          git fetch --no-tags --depth=1 origin "$ref"
+          mkdir -p stage packet
+          git archive "$ref" "$base/multiple/glue.py" "$base/five-sections/certify.py" "$base/five-sections/kernel_pairs.py" "$base/five-sections/sections_lean.py" | tar -x -C stage
+          for design in 2 3; do
+            dest="packet/design-$design"
+            mkdir -p "$dest"
+            python - "$input/design-$design.json" "$dest" <<'PY'
+          import json,sys
+          from pathlib import Path
+          v=json.loads(Path(sys.argv[1]).read_bytes())
+          p=Path(sys.argv[2])
+          s=v['section']
+          (p/'directions.txt').write_text(''.join(' '.join(map(str,row))+'\n' for row in v['direction_blocks']))
+          (p/'sections.json').write_text(json.dumps([s,[-x for x in s]])+'\n')
+          PY
+            python "stage/$base/multiple/glue.py" "$dest/directions.txt" "$dest/sections.json" --lines "$dest/ambient-lines.txt" > "$dest/glue.json"
+            cmp "$dest/ambient-lines.txt" "$input/physical/design-$design-ambient-lines.txt"
+            python "stage/$base/five-sections/certify.py" "$dest" "$dest/Certified.lean"
+          done
+      - name: Run the stock Lean kernel on both complete ambient tables
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o lean.tar.zst
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          cd "$GITHUB_WORKSPACE"
+          "$lean" --version | tee packet/lean-version.txt
+          for design in 2 3; do
+            dest="packet/design-$design"
+            "$lean" -j1 -DwarningAsError=true "$dest/Certified.lean" | tee "$dest/kernel.stdout"
+            python - "$dest/kernel.stdout" <<'PY'
+          import re,sys
+          from pathlib import Path
+          s=Path(sys.argv[1]).read_text()
+          for t in ['signedLinesInAmbient','externalSystems','size','noRepeatedPair','wellFormed0','sameAmbient','noAmbientPairTwice','allAmbientLinesWellFormed']:
+              assert re.search(r"\."+t+r"' (?:depends on axioms|does not depend on any axioms)",s),t
+          for u in re.findall(r"depends on axioms:\s*\[([^\]]*)\]",s):
+              assert set(re.findall(r'[\w.]+',u)) <= {'propext','Quot.sound','Classical.choice'},u
+          PY
+            (cd "$dest" && sha256sum Certified.lean kernel.stdout ambient-lines.txt glue.json > SHA256SUMS)
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w247-both-133
+          path: packet/
