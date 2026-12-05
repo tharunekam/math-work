@@ -1,0 +1,109 @@
+name: Check the Erickson triangle marker construction
+on:
+  push:
+    branches: [research/math-fleet/w253]
+    paths:
+      - research/math-fleet/workers/w253/opg-exact-colorings/triangles/*.lean
+      - research/math-fleet/workers/w253/opg-exact-colorings/TriangleSizing.lean
+      - .github/workflows/w253-triangles.yml
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253/opg-exact-colorings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check out the exact upstream graph statement and its two reductions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 537ea1a3e423375a3ed295f35fcbedb8759e3049
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/opg-exact-colorings-of-graphs.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.lean
+            /reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check the independent triangle sizing lemma
+        id: sizing
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          size="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w253/opg-exact-colorings/TriangleSizing.lean"
+          sha256sum "$size" | tee "$GITHUB_WORKSPACE/results/sizing.sha256"
+          lake env lean "$size" 2>&1 | tee "$GITHUB_WORKSPACE/results/sizing.log"
+      - name: Check the cyclic coordinates and the pigeonhole bound
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          files="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w253/opg-exact-colorings/triangles"
+          results="$GITHUB_WORKSPACE/results"
+          cp "$files"/*.lean .
+          sha256sum Triangle*.lean | tee "$results/input.sha256"
+          lean -DwarningAsError=true -o TriangleDirections.olean TriangleDirections.lean 2>&1 | tee "$results/directions.log"
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TrianglePalette.olean TrianglePalette.lean' 2>&1 | tee "$results/palette.log"
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -DwarningAsError=true -o TriangleTransfer.olean TriangleTransfer.lean' 2>&1 | tee "$results/transfer.log"
+      - name: Rebuild both canonical reductions and verify the graph transfer
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          src="$GITHUB_WORKSPACE/canonical"
+          test "$(git -C "$src" rev-parse HEAD)" = 537ea1a3e423375a3ed295f35fcbedb8759e3049
+          mkdir -p OMAStatements OMAReductions
+          cp "$src/statements/opg-exact-colorings-of-graphs.lean" OMAStatements/S_opg_exact_colorings_of_graphs.lean
+          cp "$src/reductions/opg-exact-colorings-of-graphs.R2.lean" OMAReductions/R_opg_exact_colorings_of_graphs_R2.lean
+          cp "$src/reductions/opg-exact-colorings-of-graphs.R2.H1.R1.lean" OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1.lean
+          sha256sum OMAStatements/S_opg_exact_colorings_of_graphs.lean OMAReductions/R_opg_exact_colorings_of_graphs_R2*.lean CanonicalBridge.lean | tee "$GITHUB_WORKSPACE/results/canonical.sha256"
+          lake env bash -c 'set -e; export LEAN_PATH=".:$LEAN_PATH"; for f in OMAStatements/S_opg_exact_colorings_of_graphs OMAReductions/R_opg_exact_colorings_of_graphs_R2 OMAReductions/R_opg_exact_colorings_of_graphs_R2_H1_R1; do lean -o "$f.olean" "$f.lean"; done; lean -DwarningAsError=true CanonicalBridge.lean' 2>&1 | tee "$GITHUB_WORKSPACE/results/canonical.log"
+      - name: Require the sizing lemma
+        run: test "${{ steps.sizing.outcome }}" = success
+      - name: Archive exact source hashes and kernel logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w253-triangles-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
