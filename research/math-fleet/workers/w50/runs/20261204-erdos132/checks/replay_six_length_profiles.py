@@ -7,7 +7,7 @@ from pathlib import Path
 import sys
 
 
-def investigate(root):
+def investigate(root, word_output=None):
     sys.path.insert(0, str(root))
     from fewdist import grow, load_patterns, load_solutions, place, rename
 
@@ -62,6 +62,8 @@ def investigate(root):
             "distinct_labelled_words": len(rows),
             "minimum_rare": min(row["rare"] for row in classes),
             "profiles": classes})
+    if word_output is not None:
+        word_output.write_text("".join(f"{n}\t{k}\t{word}\n" for (n, k), words in sorted(groups.items()) for word in sorted(words)))
     return result
 
 
@@ -69,8 +71,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="seven-distances directory at the pinned revision")
     parser.add_argument("out", type=Path)
+    parser.add_argument("words", type=Path, nargs="?")
     opt = parser.parse_args()
-    data = investigate(opt.root.resolve())
+    data = investigate(opt.root.resolve(), opt.words)
     opt.out.write_text(json.dumps(data, indent=2) + "\n")
     for row in data["spectra"]:
         print(row["sites"], row["distances"], row["enumerated_extensions"],

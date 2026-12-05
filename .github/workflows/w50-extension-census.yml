@@ -1,0 +1,110 @@
+name: Check 1111 exact extension frequency words
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-extension-census.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionCensusCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ExtensionCensusGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_extension_census.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/replay_six_length_profiles.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-extension-census
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: 2291ca086a40cbe91af37edcaaa608d5d0b4cab1
+          path: classification
+          persist-credentials: false
+          sparse-checkout: seven-distances
+      - name: Rebuild exact extension words and check the independent source digest
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir grade
+          python -m venv "$RUNNER_TEMP/fields"
+          "$RUNNER_TEMP/fields/bin/pip" install sympy==1.14.0
+          "$RUNNER_TEMP/fields/bin/python" "$packet/checks/replay_six_length_profiles.py" classification/seven-distances grade/profiles.json grade/words.tsv
+          cmp "$packet/receipts/six-length-extension-multiplicities.json" grade/profiles.json
+          echo "19f642e70f63ad7ffc45b99d6783862058dd7faa937809d373daeb01d260d5fb  grade/words.tsv" | sha256sum -c
+          python "$packet/checks/emit_extension_census.py" grade/words.tsv grade
+          cp "$packet/finite/ExtensionCensusCore.lean" grade/
+      - name: Read the pinned Lean and Mathlib environment
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cp formal/lean-toolchain grade
+          test "$(cat grade/lean-toolchain)" = leanprover/lean4:v4.33.1
+      - name: Kernel-reduce every packed word and audit each universal conclusion
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd grade
+          export LEAN_PATH="$PWD"
+          git -C ../evidence rev-parse HEAD
+          lean --version
+          for src in ExtensionCensusCore Extensions12C5 Extensions11C5 Extensions13C6 Extensions12C6 Extensions11C6; do
+            echo "+ lean -o $src.olean $src.lean"
+            sha256sum "$src.lean"
+            lean -o "$src.olean" "$src.lean" 2>&1 | tee "$src.log"
+            if grep -E 'sorry|admit|Lean.ofReduceBool|nativeDecide|warning:|error:' "$src.log"; then exit 1; fi
+          done
+      - name: Export all checked frequencies
+        uses: actions/upload-artifact@v4
+        with:
+          name: w50-extension-word-census
+          path: grade
+      - name: Read exact official definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Verify transport from edge labels into official rareDistances
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          cd formal
+          lake exe cache get
+          export LEAN_PATH="$GITHUB_WORKSPACE/grade:$PWD:$(lake env printenv LEAN_PATH)"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean
+          cp "$packet/finite/ExtensionCensusGeometry.lean" .
+          echo '+ lean -o ExtensionCensusGeometry.olean ExtensionCensusGeometry.lean'
+          sha256sum ExtensionCensusGeometry.lean
+          lean -o ExtensionCensusGeometry.olean ExtensionCensusGeometry.lean 2>&1 | tee ExtensionCensusGeometry.log
+          python "$packet/checks/audit_lean_log.py" ExtensionCensusGeometry.lean ExtensionCensusGeometry.log
