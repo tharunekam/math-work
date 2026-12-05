@@ -1,0 +1,84 @@
+name: W58 five-cube LRAT kernel check
+on:
+  push:
+    branches: [verify/w58-unit-flip-20261205]
+    paths:
+      - research/math-fleet/workers/w58/certificates/q5/**
+      - .github/workflows/w58-q5-lrat.yml
+permissions:
+  contents: read
+jobs:
+  proof:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w58
+
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+
+      - name: Install the pinned toolchain
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          jq -e '.packages[] | select(.name == "mathlib" and .rev == "0df444a360eaa60ab8c11dca51a86af692955474")' lake-manifest.json
+          installer="$RUNNER_TEMP/elan-init.sh"
+          curl --fail --silent --show-error --location --retry 3 \
+            https://raw.githubusercontent.com/tharunekam/math-work/cd1f293d01a1c2378429b1c7baa2d34e2f1356a9/research/math-fleet/workers/w33/runs/20261204T1844Z/verification/inputs/runtime/elan-init.sh \
+            --output "$installer"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install "$(cat lean-toolchain)"
+          lake exe cache get
+
+      - name: Check archive integrity, soundness transfer and witness
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          dir=evidence/research/math-fleet/workers/w58/certificates/q5
+          git -C evidence rev-parse HEAD > results/research-commit.txt
+          git -C formal rev-parse HEAD > results/formal-conjectures-commit.txt
+          (cd formal && lean --version) | tee results/lean-version.txt
+          sha256sum "$dir"/{CubeSatQ4.lean,CubeSatQ5.lean,q5_empty56.lrat.xz,cube_sat_replay.py,prepare_q5_lrat.py} > results/input-sha256.txt
+          python3 "$dir/prepare_q5_lrat.py" check > results/independent-replay.json
+          diff "$dir/q5_empty56_lrat_receipt.json" results/independent-replay.json
+          printf '%s\n' 'python3 prepare_q5_lrat.py lean "$GITHUB_WORKSPACE/formal"' > results/command.txt
+          rc=0
+          (cd "$dir" && python3 prepare_q5_lrat.py lean "$GITHUB_WORKSPACE/formal") > results/lean.stdout 2> results/lean.stderr || rc=$?
+          printf '%s\n' "$rc" > results/exit-status.txt
+          cat results/lean.stdout
+          cat results/lean.stderr >&2
+          test "$rc" -eq 0
+          python3 - <<'PY'
+          import pathlib, re
+          out = pathlib.Path("results/lean.stdout").read_text()
+          for name in ("impossible_56", "q5_fixed_empty_upper", "q5_fixed_empty_attained"):
+              pattern = rf"'MathFleet\.W58\.CubeSat\.{name}' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)"
+              match = re.search(pattern, out, re.S)
+              assert match, name
+              allowed = {"propext", "Classical.choice", "Quot.sound"}
+              assert all(x.strip() in allowed for x in (match[1] or "").split(",") if x.strip()), name
+          PY
+      - name: Archive checker output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w58-q5-lrat-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
