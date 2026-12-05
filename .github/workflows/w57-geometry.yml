@@ -116,12 +116,14 @@ jobs:
               logInfo m!"{ci.name} axioms: {axs}"
             if theoremCount == 0 then throwError "helper module defines no theorem"
           LEAN
+          failures=()
           for source in "${files[@]}"; do
             module="$(basename "$source" .lean)"
             [[ "$module" =~ ^[A-Z][A-Za-z0-9_]*$ ]] || { echo "Invalid Lean module filename: $module"; exit 1; }
             cp "$source" "$module.lean"
             cp "$source" "$out/$module.lean"
             grep -Eq '^[[:space:]]*#print[[:space:]]+axioms[[:space:]]+' "$module.lean" || { echo "$module must report its public helper axioms"; exit 1; }
+            set +e
             (
               set -euxo pipefail
               lean --root=. -o "$module.olean" "$module.lean"
@@ -130,8 +132,18 @@ jobs:
               cp "${module}Audit.lean" "$out/"
               lean --root=. "${module}Audit.lean"
             ) 2>&1 | tee "$out/$module.log"
+            status=$?
+            set -e
+            if (( status != 0 )); then
+              failures+=("$module")
+              continue
+            fi
             sha256sum "$module.lean" >> "$out/sources.sha256"
           done
+          if (( ${#failures[@]} )); then
+            printf 'Failed to compile or audit: %s\n' "${failures[@]}"
+            exit 1
+          fi
           python3 - <<'PY'
           import json, os
           from pathlib import Path
