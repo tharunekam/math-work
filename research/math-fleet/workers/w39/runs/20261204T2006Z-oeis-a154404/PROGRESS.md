@@ -215,3 +215,7 @@ Each of these phases has an index where 23 is its sole zero-shift obstruction. A
 
 ## Two-prime Catalan support and a necessary condition on every fixed modular obstruction
 A reviewed written argument constructs Catalans coprime to two prescribed odd primes and divisible by every other prime in any given finite set. Hence on Fibonacci indices of opposite parity to the target a fixed modular obstruction to all representations needs at least three odd blocking primes at **every** index. Exact Fibonacci-period enumeration, independently replayed for all 70 short-period odd primes, forces at least 14 different odd prime divisors for an odd progression or 18 for an even progression. This theorem rules out a class of counterexample strategies. It does not decide the universal Hou–Zeng statement.
+
+
+## Reconciled finite proof receipts and the mixed 2/3 limitation
+All four kernel-accepted exact multiplicities now carry their actual receipt and job next to the candidate in STATE, including the third three-count previously tagged computational in that older subrecord. The five-row job and unmodified raw receipt are also recorded beside the two- and four-row proofs. Cassini gives the short proof of the four-state Fibonacci fiber bound at every prime. The separate mixed-coordinate note proves exactly when C_t is 5 modulo 6, connecting the stronger prescription to Erdős's ternary digits question.
