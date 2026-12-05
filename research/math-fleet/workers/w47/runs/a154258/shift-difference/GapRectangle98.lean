@@ -1,7 +1,7 @@
 module
 public import Init
 public import Init.Omega
-public section
+@[expose] public section
 
 namespace A154258.GapRectangle98
 

@@ -1,6 +1,6 @@
 module
 public import Mathlib.Data.Nat.Fib.Basic
-public section
+@[expose] public section
 
 namespace A154258.GapWitnesses
 

@@ -4,7 +4,7 @@ public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Tactic.Ring
 public import Mathlib.Algebra.Ring.Parity
 
-public section
+@[expose] public section
 namespace A154258.ShiftDifference
 
 private theorem self_le_sq {x : Nat} (hx : 0 < x) : x ≤ x^2 := by
