@@ -20,7 +20,8 @@ function readVar(byte){
     if(b<128)return x;p+=7n;}
 }
 class Reader {
-  constructor(packet,position) {
+  constructor(packet,position,primeRows=lib.primeRows) {
+    this.primeRows=primeRows;
     this.meta=packet.header;this.cut=unbase64(packet.cut);this.sparse=unbase64(packet.sparse);
     this.books=this.meta.books;
     if(position){this.bit=position.bit;this.byte=position.byte;this.index=position.index;this.next=position.next;}
@@ -79,7 +80,7 @@ class Reader {
       if(k<1)throw Error("Invalid binary exponent");z=factor<<BigInt(k);
     }else if(tag===4)z=readVar(()=>this.bits(8));else throw Error("Unknown cutoff type");
     const e=[2,3,5,7,13,17,19,31,61,89,107,127,521].find(k=>(1n<<BigInt(k))-1n>=z);
-    const floor=ceil(2n*scale,H-1n),rows=lib.primeRows(st,H);
+    const floor=ceil(2n*scale,H-1n),rows=this.primeRows(st,H);
     const prices=literal?(st.c?[]:[floor]).concat(literal.map(x=>x+floor)):
       greedy(mode+1,st.X.length+1,floor,scratchRows(rows,z,H,scale));
     const children=rows.filter(t=>t.q>BigInt(st.b)&&t.q<z&&incl(t.q)).map(t=>({
