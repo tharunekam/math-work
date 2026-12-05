@@ -1,0 +1,39 @@
+{
+  "purpose": "Byte-for-byte reconstruction of the W108 capped checker input in a clean temporary directory",
+  "baseline_recipe": "research/math-fleet/workers/w108/sat/README.md at commit 84b7d0160939608b5ce1fdd5163c18e933d9f062",
+  "baseline_source": "a36cfa27b1ebd7eca63416da397ec80228b133f15637bba472d4d41c9fee4930",
+  "positive_certificate": "rounds/r2-s0/trim.lrat from the baseline recipe",
+  "python": "3.12.16",
+  "standard_library_only": true,
+  "command": [
+    "python3",
+    "-I",
+    "reproduce.py",
+    "baseline.lean",
+    "trim.lrat",
+    "accepted.lean"
+  ],
+  "exit_code": 0,
+  "stdout": "39529efa31a2cf5a35442b0f466e950494dbf69361199c962060f5802401934c accepted.lean\n",
+  "stderr": "",
+  "checked_against": "All 421113 bytes of the proof in the authenticated GitHub Actions artifact 15922960169, run 47494203524",
+  "source_archive_commit": "75cc306deff87e01667c61a4ca2cc8bb8562345b",
+  "files": {
+    "accepted.lean": {
+      "bytes": 421113,
+      "sha256": "39529efa31a2cf5a35442b0f466e950494dbf69361199c962060f5802401934c"
+    },
+    "baseline.lean": {
+      "bytes": 399199,
+      "sha256": "a36cfa27b1ebd7eca63416da397ec80228b133f15637bba472d4d41c9fee4930"
+    },
+    "reproduce.py": {
+      "bytes": 5743,
+      "sha256": "3213ea6313ad0434b8f3546062176f4b61884a1a2f0076298cfc160941a2fba7"
+    },
+    "trim.lrat": {
+      "bytes": 414899,
+      "sha256": "101887ee98005aab167a76fec34d89c362975fed42f37ef66218007c50cd4f23"
+    }
+  }
+}
