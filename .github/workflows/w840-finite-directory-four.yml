@@ -1,0 +1,31 @@
+name: Complete the 4,464 remaining immutable directories in finite replay shard four
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-finite-directory-four.yml', 'research/math-fleet/workers/w840/priority/finite-directory-four.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Check the frozen roster, every head and each distinct proof directory against the registered paths
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHARD: '4'
+        run: python -I -u research/math-fleet/workers/w840/priority/finite-directory-four.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: finite-directories-recovered-4-${{ github.run_id }}
+          path: direct-filing-evidence/
+          retention-days: 30
