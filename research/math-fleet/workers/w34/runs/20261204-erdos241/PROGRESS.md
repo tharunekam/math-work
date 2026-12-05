@@ -379,3 +379,7 @@ The worker branch now contains 6 additional candidate source modules (`W34DigitB
 ## Focused finite classification and interval verification at 2026-12-05T02:21:55Z
 
 The compile step of [run 47464307530](https://github.com/tharunekam/math-work/actions/runs/47464307530) failed. GitHub marked the always-run artifact upload skipped and exposed no individual declaration receipt at this observation. The preceding 746-declaration receipt remains the verified baseline. The new request contains the complete imports of six current targets and audits all 335 named declarations in its 70 modules. All 151 candidate sources and 830 named checks are retained in `checker/development-catalog.json`. The worker driver, Lean version and accepted axiom set are unchanged. The new run excludes the unrelated address-code enumeration. Root status remains IN_PROGRESS.
+
+## Secondary Fourier gaps and interval density studies at 2026-12-05T02:29:25Z
+
+The updated written studies cover a uniform secondary Fourier gap, the shifted-correlation variance bound, digit large deviations, weighted core rigidity and reflected root tests. The digit large-deviation replay and its original receipt accompany the manuscript. `W34KernelVariance` adds eight candidate audit targets for the variance argument. The cumulative catalog now contains 152 modules and 838 named checks. The 70-module focused request and its source hashes remain unchanged; the exact interval upper bound remains open.
