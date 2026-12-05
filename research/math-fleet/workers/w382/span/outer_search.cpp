@@ -19,7 +19,7 @@ struct Edge {
 
 class Catalogue {
 public:
-    explicit Catalogue(int width) : caps(width+1), triples(width), n(width) {
+    explicit Catalogue(int width, int threshold=19, bool use_verified_caps=false) : caps(width+1), triples(width), n(width) {
         for (unsigned m=0; m<(1U<<17); ++m) {
             bool valid=true;
             for (int step=1; step<=5; ++step)
@@ -34,10 +34,18 @@ public:
             caps[w]=w;
             for (int t=1; t<=17; ++t) caps[w]=std::min(caps[w],caps[t]+caps[w-t]);
         }
+        if (use_verified_caps) {
+            // The W128 SmallBank31 and Compact32 theorems certify these suffix caps.
+            const int verified[] = {0,1,2,3,3,4,5,5,6,7,8,8,8,9,9,10,10,11,11,12,12,
+                                    13,13,14,14,15,15,16,17,17,18,18,18};
+            for (int j=0;j<=std::min(n,32);++j) caps[j]=verified[j];
+            for (int j=33;j<=n;++j)
+                for (int t=1;t<j;++t) caps[j]=std::min(caps[j],caps[t]+caps[j-t]);
+        }
         for (int i=0; i<n; ++i)
             for (int d=1; 3*d<=i; ++d)
                 triples[i].push_back((Mask{1}<<(i-d))|(Mask{1}<<(i-2*d))|(Mask{1}<<(i-3*d)));
-        visit(0,0,19);
+        visit(0,0,threshold);
     }
     Bits profiles;
     std::uint64_t nodes=0;
@@ -168,6 +176,21 @@ private:
 };
 
 int main(int argc,char **argv) {
+    if (argc==5 && std::string(argv[1])=="--catalogue") {
+        int width=std::stoi(argv[2]), threshold=std::stoi(argv[3]);
+        if (width<17 || width>45 || threshold<1 || threshold>width) return 2;
+        Catalogue catalogue(width,threshold,true);
+        std::sort(catalogue.profiles.begin(),catalogue.profiles.end());
+        std::ofstream output(argv[4],std::ios::binary);
+        std::size_t count=0;
+        for (Mask m:catalogue.profiles) {
+            if (std::popcount(m)!=threshold) continue;
+            for (int byte=0;byte<8;++byte) output.put(static_cast<char>((m>>(8*byte))&255));
+            ++count;
+        }
+        std::cerr<<catalogue.nodes<<" visited nodes, "<<count<<" exact masks\n";
+        return output?0:1;
+    }
     if (argc!=4) return 2;
     const int width=std::stoi(argv[1]);
     if (width<33 || width>45) throw std::invalid_argument("width must be in [33,45]");
