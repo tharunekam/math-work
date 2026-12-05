@@ -1,0 +1,37 @@
+name: W112 next exact 25-cell link
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-search25-link08.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  next-link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pair: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          sparse-checkout: research/lefttosolve/mo-364725/stellar-coarse
+      - name: Compile the pinned finite search
+        shell: bash
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 research/lefttosolve/mo-364725/stellar-coarse/minimum_star.cpp -o "$RUNNER_TEMP/w112-search25"
+      - name: Resume and archive at most two pieces
+        shell: bash
+        env:
+          PAIR: ${{ matrix.pair }}
+        run: |
+          set -euo pipefail
+          for slot in 0 1; do
+            bash research/lefttosolve/mo-364725/stellar-coarse/search25/run_one.sh "$((2*PAIR+slot))"
+          done
