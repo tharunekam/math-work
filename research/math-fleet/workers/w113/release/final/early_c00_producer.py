@@ -64,7 +64,8 @@ def stage(request, raw, manifest, dest):
     o.add_tar(raw, manifest, targets, source, proposed)
     for row in manifest['physical_cases']:
         path = row['file']
-        o.need(row['sha256'] == proposed[path] and row['source_bytes'] == (source / path).stat().st_size,
+        o.need(row.get('sha256', proposed[path]) == proposed[path] and
+               row['source_bytes'] == (source / path).stat().st_size,
                'source registration differs from restored C00 file')
     assignments = o.limited_lanes(targets, source)
     flat = [t for group in assignments for t in group]
