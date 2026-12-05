@@ -10,13 +10,16 @@ theorem exact_avoidance (boundary : H1) {c m : Nat}
   intro forced
   exact boundary c m hc (by omega) (by omega) lower upper (required forced) forced
 
-/-- Both half-palette sizes occur on each even boundary, and just the
-larger half occurs on an odd boundary. -/
-theorem parity_forms (boundary : H1) {a : Nat} (ha : 5<a) :
-    ¬P (2*a) a ∧ ¬P (2*a) (a+1) ∧ ¬P (2*a+1) (a+1) := by
+/-- An even total above ten has two boundary palette sizes. -/
+theorem even_forms (boundary : H1) {a : Nat} (ha : 5<a) :
+    ¬P (2*a) a ∧ ¬P (2*a) (a+1) := by
   exact ⟨exact_avoidance boundary (by omega) (by omega) (by omega),
-    exact_avoidance boundary (by omega) (by omega) (by omega),
     exact_avoidance boundary (by omega) (by omega) (by omega)⟩
+
+/-- An odd total above ten has one boundary size, including c=11 and m=6. -/
+theorem odd_form (boundary : H1) {a : Nat} (ha : 5≤a) :
+    ¬P (2*a+1) (a+1) :=
+  exact_avoidance boundary (by omega) (by omega) (by omega)
 
 #print axioms exact_avoidance
 end Erickson.BoundaryConsequence
