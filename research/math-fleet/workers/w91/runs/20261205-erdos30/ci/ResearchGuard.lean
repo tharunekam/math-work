@@ -1,3 +1,4 @@
+import EmptyArcExtension
 import GridSharpness
 import PrimePowerEmptyArc
 import BoseEmptyWindow
@@ -174,3 +175,5 @@ import CyclicBoundary
 #print axioms W38.GridSharpness.card_forms
 #print axioms W38.GridSharpness.represents_every_scalar
 #print axioms W38.GridSharpness.ray_parameters
+#print axioms W91.EmptyArcExtension.marked_pair_unique
+#print axioms W91.EmptyArcExtension.two_phases_extend

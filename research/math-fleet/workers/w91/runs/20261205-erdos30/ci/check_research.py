@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -122,6 +122,7 @@ modules = [
     (root / 'lower/BoseEmptyWindow.lean', root / 'lower', 'BoseEmptyWindow'),
     (root / 'lower/PrimePowerEmptyArc.lean', root / 'lower', 'PrimePowerEmptyArc'),
     (root / 'lower/GridSharpness.lean', root / 'lower', 'GridSharpness'),
+    (root / 'lower/EmptyArcExtension.lean', root / 'lower', 'EmptyArcExtension'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 

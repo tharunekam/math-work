@@ -21,7 +21,7 @@
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T05:32:19.854Z",
+  "updated_at": "2026-12-05T05:35:53.143Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -195,7 +195,7 @@
       "checked_theorems": 124
     },
     "passed_theorem_count": 124,
-    "pending_theorem_count": 7,
+    "pending_theorem_count": 9,
     "latest_failed_run": {
       "run": 47449293570,
       "job": 145447101353,
@@ -262,7 +262,8 @@
     "pending_modules": [
       "lower/BoseEmptyWindow.lean",
       "lower/PrimePowerEmptyArc.lean",
-      "lower/GridSharpness.lean"
+      "lower/GridSharpness.lean",
+      "lower/EmptyArcExtension.lean"
     ],
     "intermediate_diagnostics": {
       "run": 47442921438,
@@ -294,87 +295,7 @@
     "registry_claim": "344dda56022c331e0c6ffd3d6ffa6b334d15ab23",
     "worker_reservation": "Highest numeric worker was w90. Branch w91 starts from the latest worker-38 sources. The worker-65 released checkpoint remains linked by immutable commit."
   },
-  "latest_lower_result": {
-    "status": "ORDINARY_ARGUMENT_WITH_EXACT_DIAGNOSTICS",
-    "result": "Stationary binary configurations with fixed cardinality can match every Singer ensemble pair correlation while having negative eighth moments much larger than r^4 in the rigidity range. Individual realizations need not have perfect differences.",
-    "proof": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/stationary-ensemble-obstruction.md",
-    "fourth_order_obstruction": "The nonnegative collision count Delta=sum_{d!=0}(C_d-1)^2 vanishes exactly for perfect differences. The stationary ensemble has E[Delta] >= 2q(q+1)(q-1)/(3v).",
-    "spacing_rank_formula": "The negative eighth moment is an exact weighted sum over delayed returns to lines through one point of the Singer plane, with a boundary correction valid for every window length. The uniform estimate for that sum remains open.",
-    "singer_boundary": "A normalized Singer ruler with q+1 marks extends to q+2 by appending its period. A uniform rectangle bound proves this gain is sharp throughout an o(v) extension while retaining all but o(q) marks. A separate polynomial divisibility criterion characterizes sparse arcs.",
-    "prime_power_square": {
-      "status": "KERNEL_VERIFIED",
-      "claim": "For every prime power q=p^e, e>0, the actual upstream maximum Sidon cardinality on [1,q²] is at least q+1.",
-      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseChowlaField.lean",
-      "attribution": "Field-side argument adapted from Tomas Ortega's Apache-2.0 BoseChowla.lean, blob c30c353d4ef1ab460692af539de5bd5849193343.",
-      "checker_run": 47443368136
-    },
-    "nearest_prime_power": {
-      "status": "ORDINARY_PROOF",
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-lower.md",
-      "claim": "The actual deficit sqrt(N)-h(N) is at most the distance from sqrt(N) to any prime power q. For q²>N this uses averaging translated arcs, and for q²≤N it uses the augmented finite-field ruler.",
-      "formal_source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerIntervals.lean",
-      "formal_status": "KERNEL_VERIFIED",
-      "envelope": "At N=(a+1)b−1 between consecutive prime powers a<b, the strongest of all these integer guarantees is exactly a+1. The q=7 example explicitly supplies seven Sidon marks in [1,42].",
-      "review": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/nearest-prime-power-independent-review.md",
-      "checker_run": 47443368136
-    },
-    "consecutive_gaps": {
-      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/singer-consecutive-gap-lower.md",
-      "scope": "Ordinary proof for actual cyclic perfect difference sets. The largest rank-k spacing saves an extra order sqrt(q) beyond the distinctness bound for k=o(q); the savings are insufficient to interpolate arbitrary prime-power gaps."
-    },
-    "strip_gain": {
-      "status": "KERNEL_VERIFIED",
-      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/PrimePowerSurplus.lean",
-      "result": "For a prime power b and 1≤a≤b−2, the true maximum at N=(a+1)b−1 is at least a+2. The previous all-prime-power averaging guarantee there was exactly a+1 when a,b are consecutive prime powers.",
-      "general": "For a modular Sidon set with b marks in a cyclic group of order M, subtracting two endpoint strips gives b(L+r) ≤ M h(L)+r² whenever r≤L and L+r≤M.",
-      "checker_run": 47447788884
-    },
-    "bose_fourier": {
-      "status": "ORDINARY_PROOF_REPRODUCED",
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain.md",
-      "claim": "For the genuine Bose ruler of size b>2 in the cyclic group of order M=b²−1, both deviations of a K-window extremum from the mean are at least sqrt(b) sin(pi K/M)/(M sin(pi/M)).",
-      "rerun": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-window-gain-root-rerun.json",
-      "kernel_status": "The assembled finite-field, trigonometric, oscillation and real-to-integer lower bounds are all kernel verified at source 2ad9760968689a0141ab064deaf4296f28dc518f, run 47448452701. In particular powers_of_two_window is an actual all-k result.",
-      "explicit": "For k≥1, t=2^(k+2), b=t^4 and r=t^3, h(b²−1−rb) ≥ b−r+2^k. This is an unbounded gain relative to b−r, while the complete conjecture remains open."
-    },
-    "crop_obstruction": {
-      "scope": "Independently reviewed ordinary proof",
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/all-cyclic-parent-cropping.md",
-      "result": "For every b-mark cyclic Sidon parent of order M=b²+o(rb), sqrt(b)=o(r), r=o(b), the highest number retained in an (M−rb)-arc is b−r+o(r), with a (1/2+o(1))r deficit from sqrt(M−rb).",
-      "checks": 3461434,
-      "kernel_status": "Kernel verified: every b-mark cyclic Sidon parent with M≤b², 4sb≤M, and s²≥3b has more than 2s marks in every arc of length 4sb; the general finite variance bound is also verified."
-    },
-    "composite_parabola": {
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/composite-parabola.md",
-      "scope": "Ordinary structural bounds and explicit balanced construction"
-    },
-    "chamber": {
-      "status": "KERNEL_VERIFIED_FINITE_WITNESS",
-      "source": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/BoseSevenCompression.lean",
-      "result": "Moving the seven marks individually produces a ruler of span 25, below the minimum 28 over every unit dilation and full-cardinality crop of its Bose parent in Z/48. A six-row integral dual certifies minimal span 25 in this ordering.",
-      "run_id": 47448757442,
-      "ordinary_census": "3752 unit/anchor pairs, 470 distinct orderings up to reversal across seven parent sizes. Exact integer dual arithmetic independently rerun and matched."
-    },
-    "complementary_differences": {
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/complementary-difference-requirement.md",
-      "scope": "Ordinary proof with exact finite enumeration",
-      "result": "In the large-gap regime M=b²+o(rb), a b-mark ordinary Sidon parent with at most (1/2+o(1))r marks in an rb-arc needs at least (1/96−o(1))r² distinct short differences h< (3/4+o(1))rb for which M−h also occurs.",
-      "finite_checks": 192056
-    },
-    "short_empty_arc": {
-      "status": "ORDINARY_PROOF_EXACT_FINITE_CHECKS",
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-empty-arc.md",
-      "claim": "For every prime power b≥3, every quadratic Bose parent has an empty cyclic arc of length 2b−2; hence h((b−1)²)≥b.",
-      "finite_examples": 16,
-      "primitive_generators_checked": 2952
-    },
-    "exceptional_curve": {
-      "status": "ORDINARY_PROOF",
-      "file": "research/math-fleet/workers/w38/runs/20261204-erdos30/lower/bose-exceptional-curve.md",
-      "claim": "For each prime power q≥4 there is a q-mark Sidon set inside (q−1)²−1 consecutive sites. A quadratic restriction on scalar multiples singles out a generator with the required empty 2q−1 arc. For q=4 an explicit ruler suffices.",
-      "scope": "The gain over sqrt(N) is bounded along this sequence."
-    }
-  },
+  "latest_lower_result": "Two different length-L empty phases force a length-(L+1) empty phase for L+1<M. Checker pending. The ordinary support-count extension and its Hankel rank criterion appear in lower/empty-arc-support.md.",
   "latest_upper_result": {
     "status": "ORDINARY_PROOF",
     "result": "An independently reviewed ordinary argument constructs a feasible degree-four moment matrix for the specified Boolean equality encoding, with a cardinality surplus of order n^(1/4).",
