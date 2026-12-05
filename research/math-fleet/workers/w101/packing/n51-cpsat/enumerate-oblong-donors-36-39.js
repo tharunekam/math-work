@@ -37,9 +37,8 @@ function areaCandidates(k) {
   return all;
 }
 
-function admitsAxisSchedule(width, height, sizes) {
-  const count=sizes.length, all=(1<<count)-1, events=new Uint16Array(height+1);
-  events[0]=width;
+function exactSpanTest(width,sizes) {
+  const all=(1<<sizes.length)-1;
   const words=Math.floor(width/32)+1, reachable=new Uint32Array((all+1)*words);
   reachable[0]=1;
   for(let mask=1;mask<=all;mask++){
@@ -55,6 +54,13 @@ function admitsAxisSchedule(width, height, sizes) {
     }
   }
   function has(mask,w){return (reachable[mask*words+(w>>>5)]>>>(w&31))&1;}
+  return has;
+}
+
+function admitsAxisSchedule(width, height, sizes) {
+  const count=sizes.length, all=(1<<count)-1, events=new Uint16Array(height+1);
+  events[0]=width;
+  const has=exactSpanTest(width,sizes);
   const cache=new Set();let calls=0;
   function visit(y,remaining){
     calls++;
@@ -197,8 +203,12 @@ function donorSurvey(parent) {
   }
   return receipts;
 }
-const targets = process.argv.slice(2).map(Number);
-if (!targets.length) targets.push(35, 36, 37, 38, 39);
-if (targets.some(n => !Number.isSafeInteger(n) || n < 2 || n > 39))
-  throw Error("This survey covers integer parent sizes 2 to 39");
-console.log(JSON.stringify(targets.map(donorSurvey), null, 2));
+module.exports={areaCandidates,admitsAxisSchedule,exactSpanTest};
+
+if(require.main===module){
+  const targets = process.argv.slice(2).map(Number);
+  if (!targets.length) targets.push(35, 36, 37, 38, 39);
+  if (targets.some(n => !Number.isSafeInteger(n) || n < 2 || n > 39))
+    throw Error("This survey covers integer parent sizes 2 to 39");
+  console.log(JSON.stringify(targets.map(donorSurvey), null, 2));
+}
