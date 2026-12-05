@@ -1,0 +1,50 @@
+name: W40 regroup the same 2880 geometric visits and prove identical boards
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/measure.py
+      - .github/workflows/w40-grouped-transitions.yml
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/specialized-certificate/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/measure.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/propagation-benchmark/measure.py
+      - name: Compute the same twelve pieces with four intervals and prove board equality
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/grouped-transitions/measure.py" comparison "$(elan which lean)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: equivalent-grouped-kernel-stages
+          path: |
+            comparison/summary.json
+            comparison/*.timing
+            comparison/*.lean
+          if-no-files-found: warn
+          retention-days: 30
