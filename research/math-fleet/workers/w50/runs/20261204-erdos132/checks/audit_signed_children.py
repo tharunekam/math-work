@@ -46,6 +46,26 @@ if "data" in live:
                   "step_count":len(problem.get("steps",[]))}
 print("SITE_CHILDREN "+json.dumps(live,ensure_ascii=False),flush=True)
 paths=",".join("proofs/"+name+".lean" for name in children)
-for endpoint in ("queue","pending"):
-    out=get("/api/"+endpoint,{"view":"earliest","paths":paths})
-    print("SITE_"+endpoint.upper()+" "+json.dumps(out,ensure_ascii=False),flush=True)
+queue=get("/api/queue",{"view":"earliest","paths":paths})
+print("SITE_QUEUE "+json.dumps(queue,ensure_ascii=False),flush=True)
+handles={"tharunekam","svengeboers","i-qedaudit","PhantasticUniverse"}
+for row in queue.get("data",{}).get("earliest",{}).values():
+    if row.get("handle"):
+        handles.add(row["handle"])
+def relevant(data):
+    if isinstance(data,list):
+        for item in data:
+            yield from relevant(item)
+    elif isinstance(data,dict):
+        direct=[str(v).lower() for v in data.values() if isinstance(v,(str,int))]
+        if any("erdos-132" in s or "erdős 132" in s or "erdos 132" in s for s in direct):
+            yield {k:v for k,v in data.items() if isinstance(v,(str,int,bool)) or v is None}
+        for item in data.values():
+            if isinstance(item,(list,dict)):
+                yield from relevant(item)
+for handle in sorted(handles):
+    reply=get("/api/pending", {"handle":handle})
+    if "data" in reply:
+        data=reply["data"]
+        reply["data"]={"keys":list(data) if isinstance(data,dict) else None,"family_rows":list(relevant(data))}
+    print("HANDLE_PENDING "+json.dumps({"handle":handle,**reply},ensure_ascii=False),flush=True)
