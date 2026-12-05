@@ -1,0 +1,30 @@
+name: W48 rank sixteen equality face at 650
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-rank16-anchor-650.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/depth16_anchor.cpp'
+      - 'research/lefttosolve/Erdos41.erdos_41/depth16_anchor_face.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/Depth16AnchorFixtures.json'
+permissions:
+  contents: write
+concurrency:
+  group: w48-rank16-equality-650
+  cancel-in-progress: false
+jobs:
+  face:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+      - name: Validate interior insertions and exhaust the equality face
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          python research/lefttosolve/Erdos41.erdos_41/depth16_anchor_face.py
