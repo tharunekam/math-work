@@ -53,7 +53,7 @@ jobs:
     needs: capture
     if: needs.capture.outputs.active == 'true'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: &source
@@ -104,7 +104,7 @@ jobs:
     needs: [capture, verify, search]
     if: always() && needs.verify.result == 'success'
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: *source

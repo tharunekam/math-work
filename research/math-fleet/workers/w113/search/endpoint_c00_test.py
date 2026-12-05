@@ -132,6 +132,57 @@ class HandoffTest(unittest.TestCase):
             finally:
                 os.chdir(cwd)
 
+    def test_terminal_zip_capture_preserves_richer_final_state(self):
+        import io
+        import subprocess
+        from types import SimpleNamespace
+        import zipfile
+        with tempfile.TemporaryDirectory() as tmp:
+            work=Path(tmp);seed=work/"base";seed.mkdir()
+            ep.load_inputs(seed);base=ep.read_base(seed,0)
+            repo=work/"public";repo.mkdir()
+            def git(*args):
+                return subprocess.check_output(["git","-C",str(repo),*map(str,args)],stderr=subprocess.DEVNULL)
+            git("init","--quiet");git("config","user.name","fixture");git("config","user.email","test@example.invalid")
+            evidence=work/"evidence";evidence.mkdir();artifacts=[];jobs=[]
+            run={"id":su.SOURCE_RUN,"workflow_id":capture.WORKFLOW,"head_sha":capture.LAUNCH,
+                 "head_branch":capture.BRANCH,"run_attempt":1}
+            for k in ep.SHARDS:
+                target=ep.state_file(0,k);durable=ep.blank(base,k)
+                ep.atomic(repo/target,lzma.compress(ep.encode(durable),preset=1))
+                richer=copy.deepcopy(durable)
+                if k==0:
+                    path=richer["pending"].pop()
+                    richer["nodes"][path]={"kind":"split","mask":37}
+                    richer["pending"].extend((path+"0",path+"1"))
+                raw=lzma.compress(ep.encode(richer),preset=1);buffer=io.BytesIO()
+                receipt={"shards":[{} for _ in ep.SHARDS]}
+                receipt["shards"][k]={"new_nodes":len(richer["nodes"]),"remaining_leaves":len(richer["pending"])}
+                with zipfile.ZipFile(buffer,"w") as z:
+                    z.writestr(target.name,raw);z.writestr("replay.json",ep.encode(receipt))
+                zipped=buffer.getvalue();fid=20+k;ep.atomic(evidence/f"{fid}.zip",zipped)
+                artifacts.append({"id":fid,"name":f"endpoint-cell0-shard{k}-1","size_in_bytes":len(zipped),
+                    "digest":"sha256:"+ep.digest(zipped),"workflow_run":run})
+                jobs.append({"id":su.PREDECESSORS[k],"name":f"search (0, {k})","status":"completed",
+                             "conclusion":"success","completed_at":"fixture"})
+            git("add",".");git("commit","--quiet","-m","preserved predecessor baseline")
+            for key,value in (("run",run),("jobs",{"jobs":jobs}),("artifacts",{"artifacts":artifacts})):
+                ep.atomic(evidence/f"{key}.json",ep.encode(value))
+            output=work/"capture"
+            capture.collect(SimpleNamespace(evidence=evidence,output=output,repo=repo,ref="HEAD"))
+            manifest=json.loads((output/su.TRANSFER).read_bytes())
+            self.assertEqual(manifest["verified_baseline"]["open_leaves"],len(base["pending"])+1)
+            self.assertTrue(manifest["producers"][0]["source_path"].startswith("endpoint-c00-seeds/"))
+            for k,record in enumerate(manifest["producers"]):
+                f=output/record["source_path"]
+                if not f.exists():ep.atomic(f,(repo/ep.state_file(0,k)).read_bytes())
+            _,loaded=su.load_transfer(output/su.TRANSFER,base,output)
+            self.assertEqual(len(loaded[0]["nodes"]),1)
+            artifacts[0]["digest"]="sha256:"+"0"*64
+            ep.atomic(evidence/"artifacts.json",ep.encode({"artifacts":artifacts}))
+            with self.assertRaises(ValueError):
+                capture.collect(SimpleNamespace(evidence=evidence,output=work/"rejected",repo=repo,ref="HEAD"))
+
     def test_live_source_waits_and_completed_alternative_suppresses(self):
         import endpoint_c00_handoff as hand
         from unittest.mock import patch
