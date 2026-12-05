@@ -1,17 +1,17 @@
 module
 
-public import Lean.Elab.Tactic.Omega
+public import Init
 
 @[expose] public section
 
 namespace Erdos41.DigitProjections
 
-abbrev Point := ℕ × ℕ
+abbrev Point := Nat × Nat
 
 inductive Direction | first | diagonal | steep | middle
   deriving DecidableEq
 
-def project : Direction → Point → ℕ
+def project : Direction → Point → Nat
   | .first, p => p.1
   | .diagonal, p => p.1 + p.2
   | .steep, p => p.1 + 3*p.2
@@ -21,34 +21,35 @@ theorem two_directions {d e : Direction} (hne : d ≠ e) {p q : Point}
     (hd : project d p = project d q) (he : project e p = project e q) : p = q := by
   apply Prod.ext <;> cases d <;> cases e <;> simp_all [project] <;> omega
 
+private theorem pigeonhole_three : ∀ a b c d : Fin 3,
+    a = b ∨ a = c ∨ a = d ∨ b = c ∨ b = d ∨ c = d := by decide
+
 private theorem matches_three {p a b c : Point}
     (h : ∀ d, project d p = project d a ∨ project d p = project d b ∨
                project d p = project d c) : p = a ∨ p = b ∨ p = c := by
-  have h₁ := h .first
-  have h₂ := h .diagonal
-  have h₃ := h .steep
-  have h₄ := h .middle
-  rcases h₁ with h₁ | h₁ | h₁ <;> rcases h₂ with h₂ | h₂ | h₂ <;>
-    rcases h₃ with h₃ | h₃ | h₃ <;> rcases h₄ with h₄ | h₄ | h₄ <;>
-    first
-    | exact Or.inl (two_directions (d := .first) (e := .diagonal) (by decide) (by assumption) (by assumption))
-    | exact Or.inl (two_directions (d := .first) (e := .steep) (by decide) (by assumption) (by assumption))
-    | exact Or.inl (two_directions (d := .first) (e := .middle) (by decide) (by assumption) (by assumption))
-    | exact Or.inl (two_directions (d := .diagonal) (e := .steep) (by decide) (by assumption) (by assumption))
-    | exact Or.inl (two_directions (d := .diagonal) (e := .middle) (by decide) (by assumption) (by assumption))
-    | exact Or.inl (two_directions (d := .steep) (e := .middle) (by decide) (by assumption) (by assumption))
-    | exact Or.inr (Or.inl (two_directions (d := .first) (e := .diagonal) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inl (two_directions (d := .first) (e := .steep) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inl (two_directions (d := .first) (e := .middle) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inl (two_directions (d := .diagonal) (e := .steep) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inl (two_directions (d := .diagonal) (e := .middle) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inl (two_directions (d := .steep) (e := .middle) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .first) (e := .diagonal) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .first) (e := .steep) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .first) (e := .middle) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .diagonal) (e := .steep) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .diagonal) (e := .middle) (by decide) (by assumption) (by assumption)))
-    | exact Or.inr (Or.inr (two_directions (d := .steep) (e := .middle) (by decide) (by assumption) (by assumption)))
+  let point (i : Fin 3) : Point := if i = 0 then a else if i = 1 then b else c
+  have pick (d : Direction) : ∃ i, project d p = project d (point i) := by
+    rcases h d with ha | hb | hc
+    · exact ⟨0, by simpa [point] using ha⟩
+    · exact ⟨1, by simpa [point] using hb⟩
+    · exact ⟨2, by simpa [point] using hc⟩
+  let idx (d : Direction) := (pick d).choose
+  have matchAt (d : Direction) : project d p = project d (point (idx d)) := (pick d).choose_spec
+  have hit (d e : Direction) (hne : d ≠ e) (heq : idx d = idx e) : p = a ∨ p = b ∨ p = c := by
+    have H := two_directions hne (matchAt d) (by rw [heq]; exact matchAt e)
+    dsimp [point] at H
+    split at H
+    · exact Or.inl H
+    · split at H
+      · exact Or.inr (Or.inl H)
+      · exact Or.inr (Or.inr H)
+  rcases pigeonhole_three (idx .first) (idx .diagonal) (idx .steep) (idx .middle) with h|h|h|h|h|h
+  · exact hit .first .diagonal (by decide) h
+  · exact hit .first .steep (by decide) h
+  · exact hit .first .middle (by decide) h
+  · exact hit .diagonal .steep (by decide) h
+  · exact hit .diagonal .middle (by decide) h
+  · exact hit .steep .middle (by decide) h
 
 private theorem mem_of_projections {p : Point} (r : List Point)
     (hr : r.length ≤ 3) (h : ∀ d, project d p ∈ r.map (project d)) : p ∈ r := by
