@@ -92,7 +92,27 @@ noncomputable def relativeEquiv (K : Family m) (q : ℕ) :
 /-- Formula for the equivalence on an arbitrary representative of the quotient. -/
 theorem relativeEquiv_mk (K : Family m) (q : ℕ) (c : Basis m q → ℤ) :
     relativeEquiv K q (Submodule.Quotient.mk c) = signedRestriction K q c :=
-  LinearMap.quotKerEquivOfSurjective_apply_mk _ _
+  rfl
+
+/-- Two full simplex-chain representatives agree in the quotient exactly when
+their coefficients agree on every simplex of the fixed size outside K. -/
+theorem quotient_mk_eq_iff (K : Family m) (q : ℕ) (c d : Basis m q → ℤ) :
+    (Submodule.Quotient.mk c : Relative K q) = Submodule.Quotient.mk d ↔
+      ∀ s : Basis m q, s.val ∉ augmented K → c s = d s := by
+  rw [Submodule.Quotient.eq, mem_supported_iff]
+  simp only [Pi.sub_apply, sub_eq_zero]
+
+/-- The augmented empty simplex belongs to K, so its relative coordinate vanishes. -/
+theorem no_dual_basis_at_zero (K : Family m) (t : DualBasis K 0) : False := by
+  have empty : t.valᶜ = ∅ := Finset.card_eq_zero.mp t.property.1
+  apply t.property.2
+  rw [empty]
+  exact Finset.mem_insert_self _ _
+
+/-- At the other endpoint a surviving full simplex maps to the dual empty face. -/
+theorem full_cardinality_dual_empty (K : Family m) (t : DualBasis K m) : t.val = ∅ := by
+  apply Finset.card_eq_zero.mp
+  simpa using dual_cardinality t
 
 private theorem aug_down {K : Family m} (hK : IsComplex K)
     {s t : Face m} (hs : s ∈ augmented K) (sub : t ⊆ s) : t ∈ augmented K := by
