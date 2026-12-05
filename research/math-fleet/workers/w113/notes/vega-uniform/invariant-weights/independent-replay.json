@@ -1,0 +1,158 @@
+{
+  "source_commit": "6fd0d1c950bf1e29fba14a9bbbd3c34f18900b87",
+  "graph_source_sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b",
+  "subdivision_sha256": "29c1802d37dce14741e3fffefb8d62a832fd74b65dbceda581fed6efa7e4b45c",
+  "scope": "Arbitrary real half selectors for vertex weights invariant under every automorphism of the specified Vega13 graph.",
+  "unordered_energy_max": "3/160",
+  "all_maximizers": "Per-vertex orbit weights (t/10, (1-t)/10, 1/10, 1/8), with 0 ≤ t ≤ (sqrt(29)-5)/4.",
+  "approach": [
+    "Derive adjacency, full automorphism orbits and all constraints from the original graph guard.",
+    "Replay each intermediate midpoint with a fixed dyadic denominator, check the normalized partition volume, and test original selector capacities and both polarized and total-variation energy inequalities.",
+    "Recover each selector's quadratic from its values at -1, 0 and 1. Intersect each feasible domain with each proposed piece in Q(sqrt(29)), and check all endpoints and critical points. Establish attainment by a union of equality domains without using the original code's selected witnesses."
+  ],
+  "mutation_test": "At its first strict-polynomial leaf the impossible original selector with full mask 8191 and pivot 0 is rejected.",
+  "result": {
+    "cells": {
+      "totalOriginalEdges": 28,
+      "automorphisms": 8,
+      "orbits": [
+        [
+          0,
+          3,
+          11,
+          12
+        ],
+        [
+          1,
+          2,
+          7,
+          10
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          6,
+          8,
+          9
+        ]
+      ],
+      "visited": 5833,
+      "maxDepth": 28,
+      "counts": {
+        "S": 2916,
+        "I": 7,
+        "P": 1713,
+        "T": 667,
+        "A": 530
+      },
+      "mixedComparisons": 17130,
+      "totalVariationComparisons": 667,
+      "normalizedTetrahedralVolume": "1",
+      "symbolicPolynomialControlPoints": 10
+    },
+    "lines": [
+      {
+        "which": "max",
+        "enumerated": 53248,
+        "feasible": 26338,
+        "intersections": 65292,
+        "interiorQuadraticMinima": 368,
+        "certifiedByUnion": [
+          12,
+          16,
+          8,
+          8
+        ],
+        "oneAttainingCoverPerPiece": [
+          [
+            [
+              368,
+              9
+            ]
+          ],
+          [
+            [
+              3417,
+              1
+            ]
+          ],
+          [
+            [
+              2364,
+              12
+            ]
+          ],
+          [
+            [
+              316,
+              11
+            ]
+          ]
+        ],
+        "energyNumerators": [
+          [
+            30,
+            0,
+            0
+          ],
+          [
+            34,
+            -40,
+            -16
+          ],
+          [
+            26,
+            -8,
+            -16
+          ],
+          [
+            26,
+            -16,
+            0
+          ]
+        ],
+        "denominator": 1600
+      },
+      {
+        "which": "ascent",
+        "enumerated": 53248,
+        "feasible": 12624,
+        "intersections": 22870,
+        "interiorQuadraticMinima": 420,
+        "certifiedByUnion": [
+          8,
+          4
+        ],
+        "oneAttainingCoverPerPiece": [
+          [
+            [
+              428,
+              10
+            ]
+          ],
+          [
+            [
+              368,
+              9
+            ]
+          ]
+        ],
+        "energyNumerators": [
+          [
+            88,
+            8,
+            0
+          ],
+          [
+            104,
+            -32,
+            0
+          ]
+        ],
+        "denominator": 4900
+      }
+    ]
+  }
+}
