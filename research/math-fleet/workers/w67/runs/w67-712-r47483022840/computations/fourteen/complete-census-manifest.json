@@ -1,0 +1,98 @@
+{
+  "schema": "w67-erdos712-finite14-complete-one-vertex-census-v1",
+  "scope": "Finite K4^3-free 3-graphs. External native exhaustive argument for ex(14)=220, subject to independent verification; Lean registration of every census layer is pending. This does not settle the general Erdos712 value problem.",
+  "archive": "tharunekam/math-work",
+  "n14": {
+    "upper": 220,
+    "construction_lower": 220,
+    "tested_size": 221,
+    "all_13_vertex_max_deletions": 138,
+    "terminal_labeled_extensions": 0,
+    "whole_neighborhood_search_nodes": 111564
+  },
+  "premises": {
+    "maximum_deletion": "A size-E family on n+1 vertices has an n-vertex deletion of size old ≥ ceil((n−2)E/(n+1)). Choose largest deletion so the removed vertex has minimum degree want=E−old. Larger candidate families can be thinned to the tested size.",
+    "link_condition": "Old triples are the forbidden triangles in the added vertex's simple link graph L. Every old vertex i must have link degree at least max(0,want−deg_old(i)).",
+    "extra_pair_cut": "Deleting old vertices i,j from the lifted family leaves at most ex(n−1). Thus d_L(i)+d_L(j)−1_{ij∈L} ≥ E−d_old(i)−d_old(j)+d_old(i,j)−ex(n−1). map14.log uses only already independently derived ex(11)=102 for n=12. A selected family of pair-disjoint forbidden triangles of the residual graph additionally forces at least one independent omission per triangle.",
+    "root_symmetry": "Only the four 136-edge parents use first-neighborhood orbit reduction in the final mapping replay. Every saved transporter is checked on all old triples; every labeled root-neighborhood image is emitted."
+  },
+  "previous": {
+    "documentation": "796de3ed2dada167893734ba02aefef67c56e1a3",
+    "raw_through_order12": "00c8ab24ff4695f20fbf055df897a87174ef1597",
+    "representatives_6_to_10": "0f023882d31b9148bb1073935d41a60d058d8b51",
+    "representatives_11": "1be94bd44a2c213b441ecca0fce9752245056c2d",
+    "representatives_12": "a130e4c2d3ad8a460bc8e7f9000e299c83ea7cb4",
+    "positive_traces_6_to_11": "2d163b0ce17b76624be37f52104687970aaec71c",
+    "positive_traces_12": "0b2425d9b49e22c6b91fb4c7abcd56c62a2a94fc"
+  },
+  "order13": {
+    "target": 174,
+    "eligible_parents": 4974,
+    "parents_by_old_edges": {
+      "134": 4881,
+      "135": 89,
+      "136": 4
+    },
+    "labelled_by_old_edges": {
+      "134": 0,
+      "135": 430,
+      "136": 606
+    },
+    "classes_by_old_edges": {
+      "134": 0,
+      "135": 100,
+      "136": 38
+    },
+    "class_roster": "f5e08c85697be5f82cf867a77c0e66c370926f6a",
+    "roster_sha256": "14fe61a1ee72442f27536985356d108f36f27da46ac350f10421ea0c413536e5",
+    "convention": "Each row lists all 286 triple-membership bits in increasing lexicographic order. The first 100 are generated from the 135-edge parents, the final 38 from the 136-edge parents. Rows are sorted within each group.",
+    "next_size_excluded": 175,
+    "parents_checked_for_175": 93,
+    "extensions_for_175": 0,
+    "validity_and_pairwise_distinctness": "3ca18fc6c1137ae6c70d8650f025b93d968d70ad",
+    "audit_source": "c5c66f466a385b13b8caf5bc9e39af014b0e2392",
+    "audit_import_source": "cd0dc97cbf5913ecc2136041cbaaefaf51112dd3",
+    "frohmader_108_to_roster": "7151c5902767ac7af27b987918161d4d19984620",
+    "remaining_unmatched_to_that_published_construction": 30
+  },
+  "raw": {
+    "canon13/map_s13e174": "9156fde9047c23e40215aae53ecaf0512e7c4647",
+    "canon13/replay14.json": "4aea1eb30073de17ffad6cfaf8c34175bd3a6745",
+    "map14.log": "262c90b9cc55d02cb51c71380cf2ab85bf7ed559",
+    "strong.log": "e3b910378ea51e0ae1684a7b29f0ff49e9130f51",
+    "alternate.log": "bb56313cd29a2206266e0567186430ae6a5dd3c5",
+    "branch13.log": "3b338eeb441f22b3715c2dafbed20271d229a554"
+  },
+  "mixed_label_registration": {
+    "mixed_roster": "4e677573ae2c98f083d3791280ca7a915accee6a",
+    "all_1036_composed_positive_maps": "a48f788d91208af3190b8e71f352fe7391bb2781",
+    "format": "Zero-based parent ordinal in the full 4,974-row order-12 roster, 66 lex link bits, zero-based child ordinal, old→child 13-vertex permutation in hexadecimal (0..c). The original 1036 maps were all replayed in Python from full parent, link and child. For the composite trace every mixed→canonical map was explicitly confirmed on all 286 triple bits before inverse composition."
+  },
+  "reproduction": {
+    "final_map_C": "d438e9effdddb58aa679649f6e82e75907dd429a",
+    "all_triples_checked_mapping_CPP": "c1afe43a22f02944f7ae676e97a8eb998915faea",
+    "first_neighborhood_transporter_CPP": "8169dcfed5c35bcb7c6fb6d53c9ddd62952d5660",
+    "independent_python_replay": "1e5c789db58d03e3c0aa8a9e9e2d92ff5321e61d",
+    "compile": "cc -std=c11 -O2 -c finalmap.c -o finalmap.o; printf '%s\\n' 'void finish_maps(void){}' | cc -x c -c -o endmap.o -; c++ -O1 -std=c++20 -c check_maps.cc -o check_maps.o; c++ -O1 -std=c++20 -c twins.cc -o twins.o; c++ finalmap.o check_maps.o twins.o endmap.o -o finalmap",
+    "run": [
+      "./finalmap 12 174 800000000 s12 s13e174 map_s13e174",
+      "./finalmap 12 175 800000000 s12 s13e175 map_s13e175",
+      "./finalmap 13 221 800000000 s13 s14e221 map_s14e221",
+      "python replay_maps.py 13 14"
+    ],
+    "sources_for_generating_classes": {
+      "without_cuts": "ac5f4e42071edd4bfb177af414301e401aaa4944",
+      "with_root_symmetry_and_cuts": "bd356b68a8a5d06ab24cf276a59769af92d43099",
+      "classification_cpp": "65766f2a5075ed9cc7f036d7479723dd324b473c"
+    },
+    "crosscheck": {
+      "additional_cuts_at_all_orders_C": "3672daf2f72efa35a419c2a25cb6e8bb4409e17c",
+      "original_stdout": "2f3fc29d648630024510879003c9a41e88b236de",
+      "rows": [
+        "n12/134: 28276 links, 4881 classes, 2929188 nodes",
+        "n13/174: 1036 links, 138 classes, 2182265 nodes",
+        "n14/221: 0 links, 138 parents, 111503 nodes"
+      ]
+    }
+  }
+}
