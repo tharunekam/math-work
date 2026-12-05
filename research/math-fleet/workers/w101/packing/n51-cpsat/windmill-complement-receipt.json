@@ -1,0 +1,109 @@
+{
+  "source_commit": "341e8074cf56bfe30b802c58ae43d428559d4b58",
+  "native_sha256": "0f443a3904a3adb4bad84e889e3da9035bae0cafeaed3c8f6ba259a61c569a9b",
+  "compile": "g++ -O3 -std=c++17 -Wall -Wextra -Werror -pipe check_windmill_complement.cpp -o check_windmill_complement",
+  "run": "for k in 0 1 2 7 13 14 18 21 26 27 30 31 35 36 37 40 41 42 45; do ./check_windmill_complement \"$k\"; done",
+  "exit_code": 0,
+  "native_output": [
+    "source 0f443a3904a3adb4bad84e889e3da9035bae0cafeaed3c8f6ba259a61c569a9b",
+    "root=9 nodes=54 found=1 [9,0,0,9,10] [7,9,0,7,8] [2,9,8,3,2] [3,12,8,4,3] [5,0,10,5,6] [6,5,10,7,6] [4,12,11,4,5]",
+    "root=45 nodes=230757 found=0",
+    "root=42 nodes=283609 found=0",
+    "root=41 nodes=372735 found=0",
+    "root=40 nodes=322935 found=0",
+    "root=37 nodes=557345 found=0",
+    "root=36 nodes=498931 found=0",
+    "root=35 nodes=649230 found=0",
+    "root=31 nodes=661469 found=0",
+    "root=30 nodes=709305 found=0",
+    "root=27 nodes=733428 found=0",
+    "root=26 nodes=669869 found=0",
+    "root=21 nodes=891152 found=0",
+    "root=18 nodes=683681 found=0",
+    "root=7 nodes=314 found=0",
+    "root=14 nodes=782205 found=0",
+    "root=1 nodes=68 found=0",
+    "root=13 nodes=445667 found=0",
+    "root=2 nodes=872395 found=0"
+  ],
+  "independent_js_replay": {
+    "status": "EXHAUSTED",
+    "counts": {
+      "1": {
+        "nodes": 67,
+        "complete": true
+      },
+      "2": {
+        "nodes": 872394,
+        "complete": true
+      },
+      "7": {
+        "nodes": 313,
+        "complete": true
+      },
+      "13": {
+        "nodes": 445666,
+        "complete": true
+      },
+      "14": {
+        "nodes": 782204,
+        "complete": true
+      },
+      "18": {
+        "nodes": 683680,
+        "complete": true
+      },
+      "21": {
+        "nodes": 891151,
+        "complete": true
+      },
+      "26": {
+        "nodes": 669868,
+        "complete": true
+      },
+      "27": {
+        "nodes": 733427,
+        "complete": true
+      },
+      "30": {
+        "nodes": 709304,
+        "complete": true
+      },
+      "31": {
+        "nodes": 661468,
+        "complete": true
+      },
+      "35": {
+        "nodes": 649229,
+        "complete": true
+      },
+      "36": {
+        "nodes": 498930,
+        "complete": true
+      },
+      "37": {
+        "nodes": 557344,
+        "complete": true
+      },
+      "40": {
+        "nodes": 322934,
+        "complete": true
+      },
+      "41": {
+        "nodes": 372734,
+        "complete": true
+      },
+      "42": {
+        "nodes": 283608,
+        "complete": true
+      },
+      "45": {
+        "nodes": 230756,
+        "complete": true
+      }
+    },
+    "nodes": 9365078,
+    "placements": null
+  },
+  "observation": "Each native root is launched individually and counts its initial empty node. The JavaScript run shares the initial empty node across all 18 roots; branch counts match after subtracting that node. The 176 windmill witness remains valid. Its exact 18-piece complement admits no tiling of the 126-square."
+}
