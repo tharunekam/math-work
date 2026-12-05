@@ -1,0 +1,23 @@
+# Exact effect of a stellar subdivision at the interior of one top simplex
+
+Let M be the oriented top boundary of a finite D-dimensional simplicial complex, with N top simplices. Stellar-subdivide the interior of just one top simplex σ, leaving its boundary unchanged. The following describes every full-column minor of the subdivided boundary. It requires no homology hypothesis.
+
+## Reduction to a partition of one physical column
+
+Cone the D+1 old facets of σ to the new interior vertex. There are D+1 replacement top simplices; orient each so their sum has the old oriented boundary of σ. Each new interior ridge occurs in the two corresponding replacement simplices with opposite signs, and in no other top simplex. The rows on the new columns are consequently the signed edge differences of a complete graph on D+1 vertices, one for each old facet of σ. Each old boundary ridge still appears in exactly one replacement simplex with its original signed coefficient.
+
+Consider a square full-column submatrix of the new boundary with nonzero determinant. Its selected interior rows must form a forest, since graph-cycle rows are linearly dependent. Let c be its number of components, counting isolated vertices. The selected old row set R has size N−1+c. Pivot successively on tree edges using integer row and column additions. Equivalently, within a component change its coefficient coordinates unimodularly to one common coefficient and the differences from it along the tree. The tree rows then give unit pivots, and the remaining common-coefficient column is the sum of the replacement columns in that component. The other N−1 old top columns were zero on every interior row.
+
+Up to sign, the determinant is exactly that of the selected old rows on the N−1 unchanged columns together with c columns obtained by splitting the old column of σ according to the components. The split columns have disjoint supports on the D+1 boundary ridges and sum to the old column. Each component must contain an old ridge in R, or its residual column vanishes.
+
+Conversely, for any partition of the old boundary ridges into c nonempty groups and any N−1+c old row set R, choose a tree inside each group of the complete graph. Adding their physical interior ridge rows realizes exactly this split determinant. The usual forward preservation of a unit uses one tree on all D+1 replacement simplices and leaves the old determinant unchanged.
+
+## When a refined unit necessarily descends
+
+Suppose a split column has only one nonzero coordinate on the selected old rows. That entry is a signed unit. Expand the determinant along this column and delete its unique row. Merge that group's old ridge set into any surviving group. All its entries on the remaining rows were already zero, so this merging leaves the smaller determinant unchanged in absolute value. Repeat until only one group remains or all remaining groups contain at least two selected old ridges. A final single group is precisely the original physical σ column on the remaining rows. Unselected old facets can be assigned to any group throughout.
+
+It follows that every refined unit descends to an original unit when all but at most one group have a single selected ridge. This holds automatically when D≤2. Conversely, producing a genuinely new unit by a single top-simplex stellar subdivision in dimension three requires exactly two groups of two, and all four boundary triangles of σ must be selected.
+
+In the three-dimensional case choose row orientations making the four entries of the old σ column +1. For a surviving 2+2 split, write the residual columns u and v, and let C consist of the other top columns. If the refined determinant is a unit, choose its orientation so that the cofactor vector h for the N+1 rows of [C,u+v] satisfies h·u=1. Then h·v=−1 by h·(u+v)=0. These cofactors, up to sign, are the original square minors formed by deleting one selected row. If none is a unit, the two coefficients in each pair must have opposite signs and consecutive absolute values of at least two after omission of zeros; in fact neither coefficient can be zero. This supplies a necessary arithmetic filter for coarse triangulations. It does not test old minors using other row sets.
+
+The result is specific to stellar subdivision at the interior of a top simplex. Subdividing a lower-dimensional face changes all its incident top simplices simultaneously. No implication from an arbitrary refined unit to an original unit in dimension three or higher is established here.
