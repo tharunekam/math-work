@@ -1,0 +1,26 @@
+Erdos41.erdos_41 rooted 19-point B3 upper witness and reusable mask checker
+Working source commit 44ac24a20f335f2b2fc70c8111c75847f8663793
+Dependency PrefixTransplant.lean Git blob d01b46d8f7eefce75d2c8aff00042b3d692c3ddf
+SHA256 12282766a7fc60e7ca9b9ed34fc25796251b6d554814eba1c003b1c7917cd10e  SortedTripleMask.lean
+SHA256 55b19215dc06d50b541534983071ec7d9cd7d812b3d55a1ef79f5bee30f9e696  Optimal14Depth19Upper.lean
+Checked 2026-12-05 08:54 UTC.
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+Working directory: /workspace/scratch/2f9ad24c3535/formal-checkpoints/canonical-19
+export LEAN_PATH=.:/workspace/scratch/2f9ad24c3535/verify-w48
+
+Command:
+  /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -DElab.async=false -o SortedTripleMask.olean SortedTripleMask.lean
+Complete combined stdout/stderr:
+'Erdos41.SortedTripleMask.b3_of_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exit status 0.
+
+Command:
+  /workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean -j1 -DElab.async=false -o Optimal14Depth19Upper.olean Optimal14Depth19Upper.lean
+Complete combined stdout/stderr:
+'Erdos41.Optimal14Depth19Upper.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.Optimal14Depth19Upper.row_b3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos41.Optimal14Depth19Upper.cubic_deadlines' depends on axioms: [propext]
+Exit status 0.
+
+The finite witness is increasing, has 19 positions, obeys 4913*a_i ≤ 5090*i^3 at each one-based position, and realizes equality at position 17. The finite B3 conclusion is checked on all 1330 unordered triples with repetition. The two Lean sources contain no sorry, admit, custom axioms, or native proof certificates.
