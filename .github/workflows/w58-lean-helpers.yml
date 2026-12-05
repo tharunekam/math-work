@@ -61,6 +61,7 @@ jobs:
           shopt -s nullglob
           sources=(../evidence/research/math-fleet/workers/w58/helpers/*.lean)
           (( ${#sources[@]} > 0 ))
+          failed=0
           for source in "${sources[@]}"; do
             name=$(basename "$source" .lean)
             sha256sum "$source" >> "$results/source-sha256.txt"
@@ -72,8 +73,9 @@ jobs:
             printf '%s\n' "$rc" > "$results/$name.exit-status.txt"
             cat "$results/$name.stdout.log"
             cat "$results/$name.stderr.log" >&2
-            if (( rc != 0 )); then exit "$rc"; fi
+            if (( rc != 0 )); then failed=1; fi
           done
+          exit "$failed"
 
       - name: Save helper receipts
         if: always()
