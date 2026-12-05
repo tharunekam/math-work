@@ -32,3 +32,5 @@ On an overlap [l,r], let q be the candidate polynomial minus the claimed optimal
     (r−l)²q(t) = (r−t)²q(l) + (r−t)(t−l)(2a+b(l+r)+2clr) + (t−l)²q(r).
 
 The endpoint checks cover l=r. Run `python ray_bernstein.py` to regenerate the complete 116,690-byte integer table. Its SHA-256 is `9f862e442344004407c0769f8ecdfe681ca3d3fd926c25eae093fd5e555524dc`. The accompanying RayBernstein.lean states the interval soundness lemma over the reals.
+
+The bootstrap Lean kernel independently recomputed all three signed coefficients and checked the claimed interval and side of the switch for all 2,594 rows. The declarations VegaRayControls.all_controls and VegaRayControls.row_count both have empty axiom lists. The generator preserves the table above exactly and adds 4,096 to both the endpoint and target coefficients, which cancels in every evaluation. Native compiler exit was zero on Lean 4.33.1. This receipt establishes the table arithmetic. The assignment of every graph endpoint to these rows is separately recorded by the two exhaustive enumerations.
