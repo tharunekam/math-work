@@ -1,0 +1,81 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "ThirteenE175P4901": {
+      "source_blob": "a9dc4b9b6fd99433ff3e3b5bbe9abccab38d6aec",
+      "source_sha256": "05207b7557690f0185700ca2047f6def953370ffe4fc69d9409d6c3e60aa8249",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/ThirteenE175P4901.olean",
+        "FleetHelpers/ThirteenE175P4901.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.ThirteenE175P4901.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":64},\"fileName\":\"FleetHelpers/ThirteenE175P4901.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":64},\"severity\":\"information\"}\n",
+      "wall_s": 43.822,
+      "user_cpu_s": 16.609767,
+      "system_cpu_s": 0.46890299999999996,
+      "peak_rss_kib": 1281264,
+      "olean_sha256": "6cd4de0f3f349cbee94686c4277fd875280607d2c291f161c6fc160b903f3374"
+    },
+    "ThirteenE175P4901Shape": {
+      "source_blob": "20f68e8eb10c172ba752b6924b6403771240fbf2",
+      "source_sha256": "5438502610ca5a2e54647ff99d9c59bb34b8edc839c82e162e227fd1e4eab658",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/ThirteenE175P4901Shape.olean",
+        "FleetHelpers/ThirteenE175P4901Shape.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.ThirteenE175P4901.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":43},\"fileName\":\"FleetHelpers/ThirteenE175P4901Shape.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":43},\"severity\":\"information\"}\n",
+      "wall_s": 16.943,
+      "user_cpu_s": 4.576845,
+      "system_cpu_s": 0.3685,
+      "peak_rss_kib": 1132380,
+      "olean_sha256": "ebcd4fd21a4a5b7f53d56df24faa0e11af618a06a4b549b270475acf441317c7"
+    },
+    "Thirteen175Probe": {
+      "source_blob": "a61d9742dea3e662c90c3c2d5a0995a82b2de892",
+      "source_sha256": "77448282980cc19dcf91e36a971dd276510c2a3b69787ef88567c66ceb80099e",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/Thirteen175Probe.olean",
+        "FleetHelpers/Thirteen175Probe.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.Thirteen175Probe.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":22},\"fileName\":\"FleetHelpers/Thirteen175Probe.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":22},\"severity\":\"information\"}\n",
+      "wall_s": 1.152,
+      "user_cpu_s": 0.331055,
+      "system_cpu_s": 0.129344,
+      "peak_rss_kib": 781924,
+      "olean_sha256": "e5fdd143978bafeeee95575e4970a5c6f463cac8954102461fd7b2ad48dd2547"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-Thirteen175Probe.lean"
+    ],
+    "source": "import FleetHelpers.ThirteenE175P4901\nimport FleetHelpers.ThirteenE175P4901Shape\nimport FleetHelpers.Thirteen175Probe\n#print axioms FleetHelpers.ThirteenE175P4901.reject\n#print axioms FleetHelpers.ThirteenE175P4901.classify\n#print axioms FleetHelpers.ThirteenE175P4901.no_link\n#print axioms FleetHelpers.ThirteenE175P4901.parent_count\n#print axioms FleetHelpers.ThirteenE175P4901.checked\n#print axioms FleetHelpers.ThirteenE175P4901.empty\n#print axioms FleetHelpers.Thirteen175Probe.classified\n#print axioms FleetHelpers.Thirteen175Probe.terminal\n#print axioms FleetHelpers.Thirteen175Probe.refute\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.ThirteenE175P4901.reject' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.ThirteenE175P4901.classify' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.ThirteenE175P4901.no_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.ThirteenE175P4901.parent_count' depends on axioms: [propext]\n'FleetHelpers.ThirteenE175P4901.checked' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.ThirteenE175P4901.empty' does not depend on any axioms\n'FleetHelpers.Thirteen175Probe.classified' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.Thirteen175Probe.terminal' depends on axioms: [propext]\n'FleetHelpers.Thirteen175Probe.refute' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}

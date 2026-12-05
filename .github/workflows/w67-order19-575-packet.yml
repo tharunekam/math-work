@@ -1,0 +1,68 @@
+name: W67 order-19 deletion certificates
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - research/math-fleet/workers/w67/order19-575/request.json
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w67/order19-575
+  OPENBLAS_NUM_THREADS: 1
+  OMP_NUM_THREADS: 1
+  MKL_NUM_THREADS: 1
+jobs:
+  solve:
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    runs-on: ubuntu-latest
+    timeout-minutes: 260
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: request
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          q=json.loads((Path(os.environ['PACKET'])/'request.json').read_bytes())
+          assert q['schema']=='w67-order19-575-hosted-v1' and q['packet']=='b224935fb23ecad30f43add94ce8f0770085a68d'
+          ident=q.get('resume_artifact_run',0)
+          assert type(ident) is int and ident>=0
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('resume='+str(ident),file=f)
+          PY
+      - if: steps.request.outputs.resume != '0'
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.request.outputs.resume }}
+          name: w67-order19-575-s${{ matrix.shard }}
+          path: recovered
+      - name: Prepare pinned inputs
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
+          cd "$PACKET"
+          python n19_prepare.py --encoded-masks order17-masks.gz --array-archive order19-data.tgz --array-manifest order19-data-manifest.json
+          g++ -std=c++17 -O3 -shared -fPIC local6.cpp -o local6.so
+      - name: Generate and independently check assigned rows
+        shell: bash
+        run: |
+          mkdir -p "$GITHUB_WORKSPACE/recovered"
+          cd "$PACKET"
+          python run_packet.py --first 14 --past-last 2027 --exclude 100 --shards 64 --shard ${{ matrix.shard }} --out "$GITHUB_WORKSPACE/recovered" --modes local published-shapes --nodes 1200 --seconds-per-mode 180
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w67-order19-575-s${{ matrix.shard }}
+          path: recovered/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30

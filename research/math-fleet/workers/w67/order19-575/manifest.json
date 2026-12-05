@@ -1,0 +1,70 @@
+{
+  "schema": "w67-order19-2028-two-link-packet-v1",
+  "sources": {
+    "n19_batch.py": "a587007af6de49dbfa2bf78a55d9a7c91941c5d8",
+    "n19_replay.py": "0d348a3d687cd2c9d7d7c5640d0bfc970cf47991",
+    "local6.cpp": "7812705f7d08686a4f9c41b04331702d84aa6735",
+    "n19_prepare.py": "c5a2728ebd81208f53aa612cc057bdda73f68ebd",
+    "run_packet.py": "5a2df8c4e35d83ef00958397e2db8ed162abe8e1",
+    "order19-data-manifest.json": "b13a706b7a18ae2b261baf5d4d6f0d708e820113",
+    "order19-data.tgz": "5c139a4269151e0519563f8604f07437e50e5605",
+    "order17-masks.gz": "b504d325515997f23f0e968ac24de0df68562e79"
+  },
+  "inputs": {
+    "n17_catalogue": "http://abel.math.umu.se/~klasm/Data/hypergraphs/coveringdesign/covdes-n=17-k=14-t=13",
+    "n17_class_count": 2028,
+    "n17_raw_sha256": "73605f6d3d8741b653754f27e3f88f2af04094a7d60326acd31b6b5d2ab2bb81",
+    "arrays_generation": [
+      "07044f6c6d2bc8079ef1fb60f3117cb4c5553e03",
+      "c295a54d92a1d6d15e535803cfb2b758bf744163",
+      "3695051f3f74d8a2881f7bbf48931367d58975ed"
+    ]
+  },
+  "premises": [
+    "The input G is a 17-vertex tetrahedron-free 405-edge extremizer in the public Markström numbering.",
+    "Both new vertices produce a 575-edge tetrahedron-free H and every 18-vertex deletion contains at most 485 edges. One designated 18-vertex extension of G contains 485 edges.",
+    "The scalar ex(k), k≤17, are the published order-specific extremal cardinalities. Monochromatic local rows are solved directly by independent finite enumeration.",
+    "Optional published-shapes mode additionally uses completeness of the published k=7..17 maximizer rosters through one/two-deletion degree moment fingerprints.",
+    "Any 575-edge H with maximum deletion 486 is handled independently by the 16 complete integer duals 9ebc2bcb3951a534b4eb01ebc59faf9fcc2f04da."
+  ],
+  "coverage": {
+    "all": [
+      0,
+      2028
+    ],
+    "local_reserved": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      100,
+      2027
+    ],
+    "hosted_indices": "14 through 2026 inclusive, excluding 100",
+    "partition": "i % shards == shard, using historical zero-based row index",
+    "state": "no blanket coverage assertion; every indexed row must carry its verified replay record"
+  },
+  "invocation": [
+    "Materialize files with precisely the listed Git OIDs in a working directory (git cat-file blob SHA > filename).",
+    "python n19_prepare.py --encoded-masks order17-masks.gz --array-archive order19-data.tgz --array-manifest order19-data-manifest.json",
+    "g++ -O3 -std=c++17 -shared -fPIC local6.cpp -o local6.so",
+    "python run_packet.py --first 14 --past-last 2027 --exclude 100 --shards 64 --shard SHARD --out records --nodes 1200 --seconds-per-mode 300 --modes local published-shapes",
+    "Run again with the same records directory and enlarged limits to resume. Existing verified compressed witnesses are digest-checked and skipped. Every proof witness can independently be gunzipped and run through python n19_replay.py FILE. Unresolved records cause exit 2; preserve records in the CI artifact even on failure."
+  ],
+  "validation": {
+    "prepare": "Rebuilt all 2028 ordered masks and checked the bytes of 26 auxiliary arrays",
+    "scalar_row_0": "Production wrapper independently closed 21 nodes/11 leaves with single-mode cardinality and wrote digest-checked gzip witness and per-row receipt",
+    "independent_auxiliary_replay": "Four earlier six-vertex + fingerprint cases closed with independently recomputed local rows, including row 2027, 89 nodes/45 leaves, 169999643/1000000.",
+    "pilot_blob": "2deccd5a68096ad60ce66b051fb5bda6e84783f8"
+  }
+}
