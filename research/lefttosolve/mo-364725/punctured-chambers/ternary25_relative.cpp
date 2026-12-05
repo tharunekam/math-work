@@ -80,7 +80,68 @@ std::vector<Cofactors> solve(std::vector<Mask> F,Mask t,Mask s,int index) {
     return out;
 }
 
-int main() {
+int whole_book_mode() {
+    for(std::string line;std::getline(std::cin,line);) {
+        std::istringstream in(line);int owner,rank,h;Mask central;
+        if(!(in>>owner>>rank>>central>>h) || h<2 || h>12 || rank<1 || rank>2) return 2;
+        std::vector<Mask> holes(h),F;
+        for(auto& t:holes) if(!(in>>t)) return 2;
+        for(Mask t;in>>t;) if(t!=holes[0]) F.push_back(t);
+        int n=F.size(), kernel=h-rank;
+        if(n!=24||kernel<0||kernel>n) return 2;
+        std::map<Mask,Row> rows;
+        for(int j=0;j<n;++j) {
+            int sign=1;
+            for(Mask b=F[j];b;b&=b-1) {rows[F[j]^(b&-b)][j]=sign;sign=-sign;}
+        }
+        std::cout<<owner<<' '<<central<<' '<<holes[0]<<' '<<rank<<' '<<h;
+        for(Mask b=central;b;b&=b-1) {
+            Mask bits=b&-b;
+            std::vector<Mask> seam,private_rows;
+            for(auto q:holes) seam.push_back(q^bits);
+            for(auto const& [r,row]:rows)
+                if(!(r&bits)&&std::find(seam.begin(),seam.end(),r)==seam.end()) private_rows.push_back(r);
+            bool success=false;
+            for(int seed=0;seed<10&&!success;++seed) {
+                if(seed) { std::mt19937 rng(seed);std::shuffle(private_rows.begin(),private_rows.end(),rng); }
+                std::array<Mask,25> echelon{};
+                std::vector<Mask> selected;
+                std::vector<Row> square;
+                for(Mask r:private_rows) {
+                    Mask w=0;for(int j=0;j<n;++j)if(rows[r][j])w|=Mask(1)<<j;
+                    while(w) {
+                        int j=std::countr_zero(w);
+                        if(!echelon[j]) {echelon[j]=w;selected.push_back(r);square.push_back(rows[r]);break;}
+                        w^=echelon[j];
+                    }
+                }
+                if(int(selected.size())!=n-kernel) throw std::runtime_error("relative binary rank mismatch");
+                std::int64_t d=0;
+                std::vector<std::int64_t> values;
+                for(Mask part=0;part<(1u<<h);++part) if(std::popcount(part)==kernel) {
+                    auto chart=square;
+                    for(int j=0;j<h;++j)if((part>>j)&1u)chart.push_back(rows.at(seam[j]));
+                    auto val=det(chart,n);
+                    values.push_back(val);
+                    d=std::gcd(d,std::abs(val));
+                }
+                if(d==1) {
+                    std::cout<<" | "<<std::countr_zero(bits)<<' '<<seed<<" rows";
+                    for(auto r:selected)std::cout<<' '<<r;
+                    std::cout<<" minors";for(auto val:values)std::cout<<' '<<val;
+                    success=true;
+                }
+            }
+            if(!success)std::cout<<" | pending "<<std::countr_zero(bits);
+        }
+        std::cout<<'\n';
+    }
+    return 0;
+}
+
+int main(int argc, char** argv) {
+    if(argc==2 && std::string(argv[1])=="--whole-book") return whole_book_mode();
+    if(argc!=1) return 2;
     for(std::string line;std::getline(std::cin,line);) {
         std::istringstream in(line);int owner,n,index;Mask t,s;
         if(!(in>>owner>>n>>t>>s>>index)||n>25||n<3) return 2;
