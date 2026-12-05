@@ -12,9 +12,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 18
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          sparse-checkout: verification/w138-e107-solver
+          sparse-checkout: |
+            verification/w138-e107-solver
+            research/math-fleet/workers/w93
       - name: Install the pinned Lean kernel
         run: |
           curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/install-elan"
@@ -42,3 +44,9 @@ jobs:
             git push origin HEAD:refs/heads/verification/w138-e107-solver-20261205
           fi
           exit "$status"
+      - name: Kernel-check 128 actual learned rows from the retained finite instance
+        run: |
+          LEAN="$HOME/.elan/bin/lean"
+          "$LEAN" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true -o ParallelComplete.olean verification/w138-e107-solver/ParallelComplete.lean
+          python3 verification/w138-e107-solver/group_bench.py verification/w138-e107-solver/direct/best1.lrat.gz 0 128 ActualFirstPool.lean ParallelComplete
+          time env LEAN_PATH=. "$LEAN" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true ActualFirstPool.lean
