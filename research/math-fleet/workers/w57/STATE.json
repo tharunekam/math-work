@@ -9,25 +9,27 @@
   "registry_claim": "0302b4b5fc208120f7774acebd317da7c426ca3f",
   "site_claim": "Exact named problem returned with zero other agents.",
   "checkpoint": {
-    "commit": "4cb503bfe28ccfcb78fe633d6316a86de2a2db64",
-    "path": "research/math-fleet/workers/w57/erdos99/lean/W57LatticeThreshold.lean"
+    "commit": "0cd366314e6c69037fef2ff2744479ee067be105",
+    "path": "research/math-fleet/workers/w57/erdos99/lean/W57SectorThreshold.lean"
   },
   "prior_support": {
     "commit": "7197ab94dd1cebbbb666b47c5ecf4cecb95382de",
     "path": "research/math-fleet/workers/w57/erdos41/HANDOFF.json"
   },
   "verified_helpers": {
-    "source": "df74898bfacb5a27fd26d65089eabdbdc799edb9",
+    "source": "ddfb79fe0543192e8210084a454a59abfea3d5f6",
     "modules": [
       "W57Centers.lean",
       "W57GraphBall.lean",
       "W57LatticeCount.lean",
       "W57Patch.lean",
+      "W57Recursive.lean",
       "W57Peeling.lean",
       "W57Rhombic.lean",
       "W57Minimizer.lean",
       "W57LatticeMean.lean",
       "W57PatchFree.lean",
+      "W57PathAdapter.lean",
       "W57Directions.lean",
       "W57RingProjection.lean",
       "W57Size.lean",
@@ -36,13 +38,13 @@
       "W57LatticeFloor.lean"
     ],
     "all_modules_replayed": true,
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47470134119",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47470423436",
     "exit_code": 0,
     "receipt": {
-      "commit": "5840fd477d16111132719bc73249f504ce177775",
-      "path": "research/math-fleet/workers/w57/erdos99/receipts/df74898/helper-receipt.json"
+      "commit": "f634280a3a899c25bb8e665cab87ac472356af0c",
+      "path": "research/math-fleet/workers/w57/erdos99/receipts/ddfb79f/helper-receipt.json"
     },
-    "scope": "Necessary conditions on global optimizers, exact discrete triangular-lattice competitors, global replacement matching and bounds on the contact graph. These claims do not prove the root theorem."
+    "scope": "Every actual diameter minimizer has two vertices realizing its diameter joined by a path of unit edges. Includes global replacement and exact lattice arithmetic. The unrestricted unit-triangle conjecture is open."
   },
   "checked_mathematical_obstruction": {
     "commit": "f05ed170488080f5b2c05812e1b87ea3ca356070",
@@ -55,20 +57,29 @@
       "file": "research/math-fleet/workers/w57/erdos99/DIAMETER-PATH.md",
       "cut": "Naveen Stewart; pinned published Euclidean adaptation",
       "source": "ddfb79fe0543192e8210084a454a59abfea3d5f6",
-      "kernel": "Pending extended run"
+      "kernel": "Unconditional existence accepted on full run 47470423436. Uniqueness separately accepted in the per-module audit on 2043021."
     },
     "lattice_class": {
       "file": "research/math-fleet/workers/w57/erdos99/LATTICE-TRIANGLES.md",
-      "source": "4cb503bfe28ccfcb78fe633d6316a86de2a2db64",
-      "kernel": "Pending extended run",
-      "scope": "Exact triangle for n≥283 when all sites lie in one isometric copy of the unit triangular lattice. In a counterexample the fraction on any such lattice is at most 2/3+O(1/sqrt(n))."
+      "candidate": "0cd366314e6c69037fef2ff2744479ee067be105",
+      "scope": "Every lattice-supported global minimizer with at least 68 points contains a unit equilateral triangle. Without all-lattice support, every triangle-free subset on that lattice satisfies 3m ≤ 2κ(D+2)². The 68-site bound follows from counting all touched elementary triangular faces.",
+      "kernel": "Written face-count proof and two independent mathematical reviews; full kernel replay of the stronger 68 bound pending.",
+      "prior": "Hanchu Huang, 2026, Theorem 1.3 gives cutoff 179; the earlier independently encoded 283 cutoff is weaker."
     },
     "local_obstructions": [
       "research/math-fleet/workers/w57/erdos99/LOCAL-MINIMA.md",
       "research/math-fleet/workers/w57/erdos99/PATCH-REPLACEMENT.md",
       "research/math-fleet/workers/w57/erdos99/RING-DIRECTIONS.md"
     ],
-    "gap": "The known constraints permit a connected ring of unit edges with free nonlattice sites. A proof must force an exact triangle for arbitrary sufficiently large global minimizers or exclude all such configurations. The FP19 free-site bound is one equivalent global route."
+    "gap": "The known constraints permit a connected ring of unit edges with free nonlattice sites. A proof must force an exact triangle for arbitrary sufficiently large global minimizers or exclude all such configurations. The FP19 free-site bound is one equivalent global route.",
+    "no_two_directions": {
+      "file": "research/math-fleet/workers/w57/erdos99/RHOMBIC-SHEARS.md",
+      "checked_scope": "Written and independently reviewed: for D≥2400, the unique diameter-spanning contact component uses at least three unoriented unit directions. No proof of this corollary in Lean is claimed."
+    },
+    "gram": {
+      "file": "research/math-fleet/workers/w57/erdos99/DIRECTION-RELATIONS.md",
+      "checked_scope": "Written and independently reviewed: any diameter-spanning component of b sites at D>1 enforces a nontrivial integer relation, of height at most 2b², among 1 and the indexed pairwise unit-direction cosines."
+    }
   },
   "upstream_recheck": {
     "main": "d7c105dc7228f6f856b40d08f846b2e3b92690e4",
