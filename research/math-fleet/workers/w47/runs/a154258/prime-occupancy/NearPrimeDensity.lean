@@ -4,11 +4,12 @@ prelude
 public import PrefixDensityBudget
 public import DiscardSmall
 import Init.RCases
+import Init.Data.Int.Pow
 
 @[expose] public section
 namespace A154258.Multiplicity.Core
 
-theorem near_prefix_budget (N q m X P : Nat) (hN : 0<N) (hq : 0<q) (hp : 0<P)
+theorem near_prefix_budget (N q m X P : Nat) (hN : 0<N) (hp : 0<P)
     (hx : 0<X) (hm : m≤100*q*N) (supply : X≤5*m*P) :
     (2*X+1)*(N/(6000*q))+(P/4)*(N*N)<(N*N)*P := by
   let r := 2*X+1
@@ -25,11 +26,11 @@ theorem near_prefix_budget (N q m X P : Nat) (hN : 0<N) (hq : 0<q) (hp : 0<P)
   have z1 : 4*(15*m*P*k)=(60*m*k)*P := by
     calc
       _ = (4*15)*(m*(P*k)) := by simp only [Nat.mul_assoc]
-      _ = (60*m*k)*P := by rw [Nat.mul_comm P k]; simp only [Nat.mul_assoc]
+      _ = (60*m*k)*P := by rw [Nat.mul_comm P k]; simp only [Nat.mul_assoc]; rw [← Nat.mul_assoc 4 15]
   have z2 : 60*(100*q*N)*k = k*(6000*q)*N := by
     calc
       _ = ((60*100)*q*N)*k := by simp only [Nat.mul_assoc]
-      _ = _ := by rw [Nat.mul_comm _ k]; simp only [Nat.mul_assoc]
+      _ = _ := by rw [Nat.mul_comm _ k]; simp only [Nat.mul_assoc]; rw [← Nat.mul_assoc 60 100]
   rw [z2] at h2
   rw [z1] at h1
   have light := Nat.le_trans h1 (Nat.mul_le_mul_right P (Nat.le_trans h2 h3))
@@ -65,7 +66,7 @@ theorem near_prime_density_of_supply (f : Nat → Nat) (hf : FibonacciLaws f)
     have h1 : v≤X := Nat.le_trans (maxval v hv) (Nat.pow_le_pow_right (by decide) expo)
     have h2 : p≤X := upper p hp
     omega
-  have bud := near_prefix_budget N q m X ps.length (by omega) hq hp' (Nat.two_pow_pos m) hm supply
+  have bud := near_prefix_budget N q m X ps.length (by omega) hp' (Nat.two_pow_pos m) hm supply
   obtain ⟨old,hU,hnum,hall⟩ := many_additive_inputs shifts ps huniq hp (2*X+1) (N/(6000*q))
     (ps.length/4) bounds (by rw [hlen]; exact bud)
   have hnum' : ps.length ≤ 4*old.length := by omega

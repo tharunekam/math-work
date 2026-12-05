@@ -33,7 +33,6 @@ theorem prefix_density_of_prime_supply (f : Nat → Nat) (hf : FibonacciLaws f)
   have count := Nat.mul_le_mul_left (5*m) pcount
   have mult : 5*m*(4*ns.length)=20*m*ns.length := by
     rw [←Nat.mul_assoc, Nat.mul_right_comm 5 m 4]
-    rfl
   rw [mult] at count
   refine ⟨ns,hns,Nat.le_trans supply count,?_⟩
   intro n hn
@@ -48,7 +47,7 @@ theorem prefix_density_of_prime_supply (f : Nat → Nat) (hf : FibonacciLaws f)
       exact odd_at_three_mul_add_one f hf.one hf.recurrence _
     exact ⟨by omega,hps,_,_,hi,hj,hsi,htj,hodd,he⟩
   obtain ⟨w,hw⟩ := List.exists_mem_of_length_pos (Nat.zero_lt_of_lt hk)
-  have plen : pp.length=ws.length := List.length_map
+  have plen : pp.length=ws.length := List.length_map _
   refine ⟨(pts w hw).1,by change n≤2*X; omega,pp,hp',by omega,?_⟩
   intro p hp
   obtain ⟨w,hw,rfl⟩ := List.mem_map.mp hp

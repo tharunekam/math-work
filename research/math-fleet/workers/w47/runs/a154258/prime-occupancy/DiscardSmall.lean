@@ -3,6 +3,8 @@ module
 prelude
 public import FiniteAvoidance
 public import Init.Data.List.Nat.Range
+public import Init.Data.List.Range
+import Init.ByCases
 
 @[expose] public section
 namespace A154258.Multiplicity.Core
