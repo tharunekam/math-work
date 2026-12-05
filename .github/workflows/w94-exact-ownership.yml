@@ -40,7 +40,7 @@ jobs:
           from pathlib import Path
           p=Path(sys.argv[1]); a=json.loads(p.read_text())
           assert a["track"]=="lefttosolve" and a["task"]=="Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1" and a["run_id"]=="w94-erdos1052-20261205-v4"
-          assert a["op"] in {"claim","ready","submit","release","heartbeat","complete"}
+          assert a["op"] in {"claim","ready","submit","release","block","heartbeat","complete"}
           if a["op"] in {"ready","complete"}:
               assert a["proof_sha256"]=="8586863964d441aa4635db9144b21138699412d1c19b4b53d0545dd3840f4356"
           a["now"]=datetime.datetime.now(datetime.timezone.utc).isoformat()
