@@ -1,0 +1,33 @@
+name: Classify every 14-point selection in 23 sites and check two 40-point physical witnesses
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-quarter-fourteen.yml'
+      - 'research/math-fleet/workers/w382/substitution/QuarterCatalogue.lean'
+      - 'research/math-fleet/workers/w382/substitution/QuarterWitnesses.lean'
+      - 'research/math-fleet/workers/w382/substitution/check_catalogue.py'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/substitution
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Compile the twelve-mask classification and original 90-position witnesses
+        run: python3 current/research/math-fleet/workers/w382/substitution/check_catalogue.py prior/research/math-fleet/workers/w128 build
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quarter-fourteen-${{ github.sha }}
+          path: build/
+          retention-days: 30
