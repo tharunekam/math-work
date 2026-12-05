@@ -17,7 +17,7 @@ function directSingleLineTemplates(){
  enumerate(all);return {patterns:patterns.length,partitions,templates};
 }
 
-function excludeSingleTriple(templates){
+function excludeSingleTriple(templates,numberOfPlanes=4){
  const rows=templates.map(S=>{const patterns=Array(6).fill(0);let e=0,b=-1,c=-1;
   for(let v=3;v<7;v++)for(let u=0;u<v;u++){
    const L=S.find(r=>r.includes(u)&&r.includes(v)),x=L.find(w=>w!==u&&w!==v)-7;
@@ -33,8 +33,9 @@ function excludeSingleTriple(templates){
  const neighbor=[null,...[1,2,3].map(d=>rows.map(P=>new Set(rows.flatMap((Q,i)=>compatible(P,Q,d)?[i]:[]))))];
  let candidates=0,tooManyPlanes=0,tooManyDirections=0;const oversized={};
  for(const [a,P] of rows.entries())for(const b of neighbor[1][a])for(const c of neighbor[2][a])if(neighbor[3][b].has(c)){
-  for(const d of neighbor[3][a])if(neighbor[2][b].has(d)&&neighbor[1][c].has(d)){
-   candidates++;const chosen=[P,rows[b],rows[c],rows[d]],frequency=new Map();
+  const fourth=numberOfPlanes===3?[-1]:[...neighbor[3][a]].filter(d=>neighbor[2][b].has(d)&&neighbor[1][c].has(d));
+  for(const d of fourth){
+   candidates++;const chosen=d===-1?[P,rows[b],rows[c]]:[P,rows[b],rows[c],rows[d]],frequency=new Map();
    for(const Q of chosen)for(const q of Q.patterns)frequency.set(q,(frequency.get(q)??0)+1);
    if([...frequency.values()].some(n=>n>=3)){tooManyPlanes++;continue;}
    const names=new Map([...frequency.keys()].map((m,i)=>[m,7+i]));
@@ -51,9 +52,11 @@ function excludeSingleTriple(templates){
  return {candidates,tooManyPlanes,tooManyDirections,oversized};
 }
 const local = directSingleLineTemplates();
-const verdict = excludeSingleTriple(local.templates);
+const verdict = excludeSingleTriple(local.templates,4);
+const tripleVerdict = excludeSingleTriple(local.templates,3);
 if (local.patterns !== 36 || local.partitions !== 120 || local.templates.length !== 240 ||
+    tripleVerdict.candidates !== 7488 || tripleVerdict.tooManyPlanes !== 7296 || tripleVerdict.tooManyDirections !== 192 ||
     verdict.candidates !== 14208 || verdict.tooManyPlanes !== 13824 || verdict.tooManyDirections !== 384) {
   throw Error("the finite verdict changed");
 }
-console.log(JSON.stringify({matchingPatterns:local.patterns,partitions:local.partitions,templates:local.templates.length,...verdict}, null, 2));
+console.log(JSON.stringify({matchingPatterns:local.patterns,partitions:local.partitions,templates:local.templates.length,three:tripleVerdict,four:verdict}, null, 2));
