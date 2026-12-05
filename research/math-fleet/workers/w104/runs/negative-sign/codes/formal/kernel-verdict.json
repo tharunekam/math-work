@@ -1,0 +1,47 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "Existence and uniqueness modulo the group order of the simultaneous signed-exponent rescaling, in discrete logarithm coordinates.",
+  "source_paper": "d688abb4a74292fd932cb29fe07e92e256613a0c",
+  "compile_argv": [
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-o",
+    "CyclicSyndromes.olean",
+    "CyclicSyndromes.lean"
+  ],
+  "compile_exit": 0,
+  "fresh_argv": [
+    "lean",
+    "-j1",
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "SyndromeAudit.lean"
+  ],
+  "fresh_exit": 0,
+  "files": {
+    "CyclicSyndromes.lean": {
+      "bytes": 1293,
+      "sha256": "5849104b44f9a3ac01acc5a7e1641ff84358c00b8fdab73527ded61f0e1e1de1"
+    },
+    "SyndromeAudit.lean": {
+      "bytes": 235,
+      "sha256": "14da62c0bc71d2a516b157c124dc737d4f766ccb446ba27cddfc4331f288cc3e"
+    },
+    "CyclicSyndromes.olean": {
+      "bytes": 96648,
+      "sha256": "9ee5026aa1de620d8e7b534e3d849e3510b1542ba33b48e4bf7b8e55952cf613"
+    },
+    "syndrome.log": {
+      "bytes": 207,
+      "sha256": "e81fdb91bd5308212245af86460ae1610be358afb963cc429a3c504f9a262d1f"
+    },
+    "syndrome-fresh.log": {
+      "bytes": 583,
+      "sha256": "dfc1cdbb4b8561183be9cd0d3d2b2bc1a955714a22fdc01b7b50d53b111b1c48"
+    }
+  },
+  "compile_stdout": "'MathFleet.W104.CyclicSyndromes.scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W104.CyclicSyndromes.scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "fresh_stdout": "MathFleet.W104.CyclicSyndromes.scale_iff {a b p q n A B : Int} (bezout : p * a + q * b = 1) :\n  (\u2203 k, n \u2223 a * k - A \u2227 n \u2223 b * k - B) \u2194 n \u2223 b * A - a * B\nMathFleet.W104.CyclicSyndromes.scale_unique {a b p q n A B k l : Int} (bezout : p * a + q * b = 1) (hak : n \u2223 a * k - A)\n  (hbk : n \u2223 b * k - B) (hal : n \u2223 a * l - A) (hbl : n \u2223 b * l - B) : n \u2223 k - l\n'MathFleet.W104.CyclicSyndromes.scale_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'MathFleet.W104.CyclicSyndromes.scale_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
