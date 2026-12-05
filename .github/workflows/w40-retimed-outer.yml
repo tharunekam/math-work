@@ -12,7 +12,7 @@ env:
   PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
 jobs:
   canonical:
-    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40' && (github.event_name == 'workflow_dispatch' || !startsWith(github.event.head_commit.message, '[w40-receipt]'))
     runs-on: ubuntu-24.04
     timeout-minutes: 110
     steps:
@@ -163,3 +163,65 @@ jobs:
             stage/*.json
           retention-days: 30
           if-no-files-found: warn
+
+  receipt:
+    if: github.repository == 'tharunekam/math-work' && github.event_name == 'push' && startsWith(github.event.head_commit.message, '[w40-receipt]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Rehash the exact earlier artifact and all of its checked source inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64,hashlib,io,json,lzma,re,subprocess,zipfile,zlib
+          from pathlib import Path
+          api="repos/tharunekam/math-work/actions"
+          def get(path):return json.loads(subprocess.check_output(["gh","api",api+path]))
+          run=get("/runs/47469386193")
+          assert run["head_sha"]=="f845aa91690775ce81a6bfbb3abf93972a323dff" and run["head_branch"]=="research/math-fleet/w40" and run["status"]=="completed" and run["conclusion"]=="success"
+          jobs=get("/runs/47469386193/jobs?per_page=100")["jobs"]
+          assert len(jobs)==1 and jobs[0]["id"]==145514003924 and jobs[0]["conclusion"]=="success"
+          arts=get("/runs/47469386193/artifacts?per_page=100")["artifacts"]
+          assert len(arts)==1 and arts[0]["id"]==15911955982
+          m=arts[0];data=subprocess.check_output(["gh","api",api+"/artifacts/15911955982/zip"]);h=lambda b:hashlib.sha256(b).hexdigest()
+          digest="30b555ace7946d664b61b6dbbd295899f072c40a26d9373e0596efa8b439740e"
+          assert h(data)==digest and m["digest"]=="sha256:"+digest and len(data)==m["size_in_bytes"]==227774
+          with zipfile.ZipFile(io.BytesIO(data)) as a:
+              assert a.testzip() is None
+              files=set(a.namelist());binding=json.loads(a.read("stage/report/source-binding.json"))
+              assert binding["candidate_sha256"]=="6db3ea72e7c23ba2cc27c8c5fb75df26300a54f15cb49826a419147b9a11f4da" and binding["candidate_bytes"]==402827
+              assert binding["stages"]==260 and binding["arithmetic_blocks"]==15 and binding["physical_seed_modules"]==30 and binding["unique_normalization_theorem"] is True
+              modules={}
+              for name in sorted(files):
+                  if not (name.startswith("stage/report/") and name.endswith(".lean")):continue
+                  mod=Path(name).stem;receipt=json.loads(a.read("stage/report/"+mod+".json"))
+                  assert receipt==json.loads(a.read("stage/"+mod+".json"))
+                  assert h(a.read(name))==receipt["source_sha256"] and receipt["exit"]==0 and not receipt["stderr"]
+                  assert "819816b2" in receipt["version"] and not any(s in receipt["stdout"] for s in ("sorryAx","warning:","error:"))
+                  for group in re.findall(r"depends on axioms: \[([^\]]+)\]",receipt["stdout"]):
+                      assert set(group.split(", "))<={"propext","Classical.choice","Quot.sound"}
+                  modules[mod]=receipt
+              final=modules["BoundCanonical"]
+              assert final["stdout"].strip()=="'W40RetimedConditional.exactTarget' depends on axioms: [propext, Classical.choice, Quot.sound]"
+              assert h(a.read("stage/report/BoundCanonical.olean"))==final["olean_sha256"]==binding["canonical_olean_sha256"]
+              assert final["source_sha256"]==binding["canonical_source_sha256"]
+              canonical=a.read("stage/report/BoundCanonical.lean").decode()
+              assert "W40PackedBoard.conflicts W40WaveTape.b260.val 1040" in canonical
+              assert "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1" in canonical
+              prior=a.read("canonical/prerequisite-receipt.json")
+              result={"run_id":47469386193,"job_id":145514003924,"head":run["head_sha"],"conclusion":run["conclusion"],"artifact_id":m["id"],"artifact_bytes":len(data),"artifact_sha256":digest,"component_modules":len(modules),"binding":binding,"canonical_source":canonical,"canonical_receipt":final,"prerequisite_receipt_sha256":h(prior),"kernel_seconds_sum":round(sum(r["elapsed_seconds"] for r in modules.values()),3)}
+              out=Path("verified");out.mkdir()
+              raw=json.dumps(modules,separators=(",",":")).encode()
+              (out/"all-module-receipts.json.xz").write_bytes(lzma.compress(raw))
+              (out/"verified.json").write_text(json.dumps(result,indent=2)+"\n")
+              (out/"prerequisite-receipt.json").write_bytes(prior)
+              print("W40_RET_CONDITIONAL_JSON "+json.dumps(result,separators=(",",":")))
+              print("W40_RET_CONDITIONAL_RECEIPTS "+base64.b64encode(zlib.compress(raw,9)).decode())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-retimed-independent-receipt-${{ github.sha }}
+          path: verified/
+          retention-days: 30
