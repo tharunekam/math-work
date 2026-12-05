@@ -29,7 +29,7 @@ theorem nine (roots : ProfileGeometry.RootCoverage) (reject : ImpossibleSix)
   have reject7 : ¬ Realizable (packed 7 (codes (5470 : Id))) := by
     have h := exclude (5470 : Id) (by decide)
     have size : sites (5470 : Id) = 7 := by decide
-    simpa only [size] using h
+    exact (congrArg (fun n : Nat => ¬ Realizable (packed n (codes (5470 : Id)))) size).mp h
   have classified := CanonicalInduction.nine_known (retained roots reject) reject7
     models sixRows sevenRows eightRows
   intro d actual
