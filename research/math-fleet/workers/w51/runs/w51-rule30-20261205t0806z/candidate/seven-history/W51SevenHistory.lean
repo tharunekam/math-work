@@ -17,7 +17,10 @@ private theorem first (x : Nat) (b : Bool) : (push x b).testBit 0=b := by
 private theorem later (x : Nat) (b : Bool) (j : Nat) :
     (push x b).testBit (j+1)=x.testBit j := by
   rw [Nat.testBit_succ]
-  have h : push x b/2=x := by cases b <;> simp only [push,Bool.toNat] <;> omega
+  have h : push x b/2=x := by
+    cases b with
+    | false => change (2*x+0)/2=x; omega
+    | true => change (2*x+1)/2=x; omega
   rw [h]
 
 /-- Encode n consecutive observations, with the earliest bit at position zero. -/
@@ -36,11 +39,13 @@ theorem packed_value (f : Nat → Bool) (n a j : Nat) (hj : j<n) :
 
 theorem packed_bound (f : Nat → Bool) (n a : Nat) : pack f n a<2^n := by
   induction n generalizing a with
-  | zero => decide
+  | zero => change 0<1; decide
   | succ n ih =>
     have h := ih (a+1)
     rw [pack,push,Nat.pow_succ]
-    cases f a <;> simp only [Bool.toNat] <;> omega
+    cases f a with
+    | false => change 2*pack f n (a+1)+0<2^n*2; omega
+    | true => change 2*pack f n (a+1)+1<2^n*2; omega
 
 /-- Packed eastern recurrence with a prescribed center driver. -/
 def east (word initial : Nat) : Nat → Nat
@@ -105,8 +110,8 @@ theorem predicts (s : Nat → Int → Bool) (update : Evolves s) (A : Nat) (c : 
   change (east w x 7).testBit 0=s (A+7) (c+1) at result
   change s (A+7) (c+1)=(!b)
   cases h : b with
-  | false => exact result.symm.trans (by simpa only [w,h] using facts.1)
-  | true => exact result.symm.trans (by simpa only [w,h] using facts.2)
+  | false => exact result.symm.trans (by simpa [w,h] using facts.1)
+  | true => exact result.symm.trans (by simpa [w,h] using facts.2)
 
 #print axioms pack
 #print axioms packed_value
