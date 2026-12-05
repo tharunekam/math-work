@@ -1,10 +1,13 @@
-import Init
+prelude
+import Init.Data.Bool
+import Init.Data.List.Basic
+import Init.RCases
+import Init.TacticsExtra
 
 namespace MO515077.PellProjectors
 
 inductive F4 where
   | z | o | u | v
-  deriving DecidableEq, Repr
 
 open F4
 
