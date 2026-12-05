@@ -76,6 +76,10 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('solver');p.add_argument('--shard',type=int,required=True)
     p.add_argument('--count',type=int,default=4);p.add_argument('--seconds',type=int,default=240);p.add_argument('--workers',type=int,default=2)
     a=p.parse_args();source=Path(__file__).with_name('residual-and-network-results.json')
+    st,fixture,_=solve(16,[2,3,4,5,6,7,9],10,1)
+    if not fixture:raise RuntimeError(f'Known feasible 16-square returned {st}')
+    validate(16,fixture)
+    print(json.dumps({'validation':'seven distinct oblongs in a 16-square','status':st}),flush=True)
     rows=[q for r in json.loads(source.read_text())['residual_geometry']['results'] for q in r['cases'] if q['status']=='UNKNOWN']
     for i,r in enumerate(rows):
         if i%a.count!=a.shard:continue
