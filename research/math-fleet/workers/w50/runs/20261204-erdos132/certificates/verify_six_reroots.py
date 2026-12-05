@@ -15,9 +15,17 @@ def read_models(folder):
     return [tuple(map(int, row[3])) for row in rows], [int(row[2]) for row in rows], [row[1] == 'K' for row in rows]
 
 
-def verify(folder, witness_file):
+def verify(folder, witness_file, order_file=None):
     models, sizes, kept = read_models(folder)
     excluded = {x['id'] for x in json.loads((folder/'reduced-obstructions-256.json').read_text())}
+    rank = list(range(len(models)))
+    if order_file is not None:
+        ordering = [int(r) for r in order_file.read_text().splitlines()]
+        eligible = {r for r,n in enumerate(sizes) if n==6 and r not in excluded}
+        if len(ordering)!=len(eligible) or set(ordering)!=eligible:
+            raise ValueError('rank order must contain each eligible six-site root exactly once')
+        for i,r in enumerate(ordering):
+            rank[r] = i
     remaining = defaultdict(set)
     seen = defaultdict(set)
     counts = Counter()
@@ -35,7 +43,7 @@ def verify(folder, witness_file):
             assert flag in {'B','D'} and len(rest) == 2
             j, word = map(int,rest)
             assert 0 <= j < len(models) and sizes[j] == 6 and word % 65536 == j
-            assert (flag == 'B' and j in excluded) or (flag == 'D' and j < r and j not in excluded)
+            assert (flag == 'B' and j in excluded) or (flag == 'D' and rank[j] < rank[r] and j not in excluded)
             images = [(word >> (16+4*i)) & 15 for i in range(6)]
             colours = [(word >> (52+2*c)) & 3 for c in range(4)]
             assert len(set(images)) == 6 and max(images) < 7 and len(set(colours)) == 4
@@ -82,5 +90,6 @@ def verify(folder, witness_file):
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('witnesses', type=Path)
+    p.add_argument('--order', type=Path, help='total ordering of eligible six-site roots')
     a = p.parse_args()
-    verify(Path(__file__).resolve().parent, a.witnesses)
+    verify(Path(__file__).resolve().parent, a.witnesses, a.order)

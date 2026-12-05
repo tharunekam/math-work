@@ -51,6 +51,7 @@ template<typename Fn> void six_subsets(const std::vector<Model>& models, Query q
     }
 }
 
+#ifndef W50_SIX_INDEX_ONLY
 int main(int argc, char** argv) {
     if (argc != 4) return 2;
     const auto models = read_models(argv[1]);
@@ -125,3 +126,4 @@ int main(int argc, char** argv) {
               << "restricted coloured pair domain " << minimalDomain << " of " << fullDomain
               << "; compatible ordered edges " << compatible << " of " << edges.size() << '\n';
 }
+#endif
