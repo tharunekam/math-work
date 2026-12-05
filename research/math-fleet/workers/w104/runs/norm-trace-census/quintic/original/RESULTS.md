@@ -1,0 +1,7 @@
+# Original-field witnesses in degrees 56 and 80
+
+The first two rows give ten distinct inputs for the normalized degree-80 power with ground shift 8 and fourteen for the degree-56 power with shift 12. The normalized inverse permutation has the same lower bound in each case, at shifts 32 and 16 respectively. Both directions have separate explicit binary polynomial-basis inputs and outputs. The claimed fibre sizes are lower bounds.
+
+In degree 56, the ground Bracken–Leander exponent is 1+2^7+2^14. Its 28 dyadic rotations have 21 nontrivial norm kernels and seven unit norm kernels. The former have differential uniformity at least ten by the norm-fibre theorem. For each of the latter the binary packet supplies four ground and two additional original-field inputs with a common derivative output. The inverse direction for each is evaluated in its own row. Thus no power with this normalized ground class or its reciprocals is four-uniform on the quadratic extension, under the unit-circle Frobenius hypothesis.
+
+The search found the four ground inputs by evaluating the actual ground power, then lifting the two roots with trace-one norm. The packet was converted to an independent polynomial basis and rechecked by binary polynomial arithmetic. Run `python3 verify_binary.py binary-packets.json`. The reported moduli include the leading bit. The ground orbit census and the original tower inputs appear alongside the binary packets. Neither entire ambient degree is asserted here.
