@@ -382,8 +382,10 @@ private theorem lift_registered_geodesic {d m : ℕ}
     change ContDiffAt ℝ 1 (fun x ↦ (fderiv ℝ γ x) (1:ℝ)) t
     exact ((geo.2.1 t hc).fderiv_right (by norm_num)).clm_apply contDiffAt_const
   have ev : deriv (fun u ↦ p + I (γ u)) =ᶠ[𝓝 t] fun u ↦ I (deriv γ u) :=
-    (Ioo_mem_nhds ht.1 ht.2).mono fun u hu ↦ velocity u ⟨hu.1.le,hu.2.le⟩
-  have accel := (I.hasFDerivAt.comp_hasDerivAt t (smooth.differentiableAt (by norm_num)).hasDerivAt).deriv
+    (show ∀ᶠ u in 𝓝 t, u ∈ Ioo (0:ℝ) 1 from Ioo_mem_nhds ht.1 ht.2).mono
+      fun u hu ↦ velocity u ⟨hu.1.le,hu.2.le⟩
+  have accel : deriv (fun u ↦ I (deriv γ u)) t = I (deriv (deriv γ) t) :=
+    (I.hasFDerivAt.comp_hasDerivAt t (smooth.differentiableAt (by norm_num)).hasDerivAt).deriv
   rw [ev.deriv_eq, accel, velocity t hc, ← force (γ t) (geo.1 hc), ← I.map_add, geo.2.2 t ht, map_zero]
 
 private theorem factor_midpoint {d : ℕ} {Ω : Set (Space d)} {B : Space d → ConnectionTensor d}
@@ -407,8 +409,10 @@ private theorem factor_midpoint {d : ℕ} {Ω : Set (Space d)} {B : Space d → 
   have valid := midpoint (fun t ↦ J (γ t)) (fun t ↦ J (η t)) g h
     (mem_ball.mpr ((lift_dist D p (γ 0) a).trans_lt (mem_ball.mp near)))
     (congrArg J start) (congrArg J finish)
-    (by rw [dg 0 h0, inclusion_norm]; exact slowγ)
-    (by rw [dh 0 h0, inclusion_norm]; exact slowη)
+    (by change ‖deriv (fun u ↦ p + I (γ u)) 0‖ < r
+        rw [dg 0 h0]; exact (inclusion_norm Dᗮ _).trans_lt slowγ)
+    (by change ‖deriv (fun u ↦ p + I (η u)) 0‖ < r
+        rw [dh 0 h0]; exact (inclusion_norm Dᗮ _).trans_lt slowη)
   change p + I (γ (1/2)) + (p + I (η (1/2))) = p + I (γ 0) + (p + I (γ 1)) at valid
   have pair : I (γ (1/2) + η (1/2)) = I (γ 0 + γ 1) := by
     rw [map_add,map_add]
@@ -417,14 +421,22 @@ private theorem factor_midpoint {d : ℕ} {Ω : Set (Space d)} {B : Space d → 
   have projected := congrArg (projection Dᗮ) pair
   simpa only [I, projection_inclusion] using projected
 
+private def tensorValue (d : ℕ) : Cubic d →L[ℝ] ConnectionTensor d := by
+  haveI : FiniteDimensional ℝ (Cubic d) :=
+    FiniteDimensional.finiteDimensional_submodule (K := ℝ)
+      (V := Space d →L[ℝ] Space d →L[ℝ] Space d) (EuclideanMidpointRigidity.cubicSubspace d)
+  let T : Cubic d →ₗ[ℝ] ConnectionTensor d :=
+    { toFun := fun c ↦ c.val, map_add' := fun _ _ ↦ rfl, map_smul' := fun _ _ ↦ rfl }
+  exact T.toContinuousLinearMap
+
 theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
   intro d Ω B openΩ smoothB symmetric midpoint p hp s hs sub D nonzero block
   obtain ⟨C, smoothC, agree⟩ := smooth_lift (EuclideanMidpointRigidity.cubicSubspace d)
     smoothB (fun x hx ↦ symmetric_tensor (symmetric x hx))
   have da (x : Space d) (hx : x ∈ Ω) :
-      (EuclideanMidpointRigidity.cubicSubspace d).subtypeL.comp (fderiv ℝ C x) = fderiv ℝ B x := by
+      (tensorValue d).comp (fderiv ℝ C x) = fderiv ℝ B x := by
     have dc := ((smoothC.contDiffAt (openΩ.mem_nhds hx)).differentiableAt (by simp)).hasFDerivAt
-    have hd := (EuclideanMidpointRigidity.cubicSubspace d).subtypeL.hasFDerivAt.comp x dc
+    have hd := (tensorValue d).hasFDerivAt.comp x dc
     have ev : B =ᶠ[𝓝 x] fun y ↦ (C y : ConnectionTensor d) :=
       (openΩ.mem_nhds hx).mono fun y hy ↦ (agree y hy).symm
     exact (hd.congr_of_eventuallyEq ev).fderiv.symm
@@ -459,12 +471,13 @@ theorem dimension_reduction_factor : OMA.R_arxiv_2609_07551_R1.H3 := by
     intro u hu
     rw [real_inner_comm, EuclideanMidpointRigidity.FixedAxis.inner_slot]
     have hv : inclusion Dᗮ v ∈ Dᗮ := ((coordinates Dᗮ).symm v).property
-    apply (Submodule.mem_orthogonal.mp hv)
+    rw [Submodule.mem_orthogonal] at hv
+    apply hv
     change ((C (liftPoint D p a) : Cubic d) : ConnectionTensor d) u (inclusion Dᗮ v) ∈ D
     rw [agree _ (maps ha)]
     exact (block _ (lift_mem D ha) u hu).2.2 _
   refine ⟨m, EuclideanMidpointRigidity.smaller_complement hz hn, rfl, L,
-    (EuclideanMidpointRigidity.cubicSubspace m).subtypeL.contDiff.comp_contDiffOn (smooth_field D (smoothC.mono sub)), ?_,
+    (tensorValue m).contDiff.comp_contDiffOn (smooth_field D (smoothC.mono sub)), ?_,
     factor_midpoint midpoint D p s maps force, ?_⟩
   · intro a _ u v w
     let c := field D C p a
