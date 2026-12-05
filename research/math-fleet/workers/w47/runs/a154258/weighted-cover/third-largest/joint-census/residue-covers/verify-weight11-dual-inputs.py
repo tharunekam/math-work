@@ -30,12 +30,33 @@ def main():
     goals = read("weight11-hard-sector-input.json")
     prime = primality.verifier({**basis["prime_certificates"], **extras["additional_certificates"]})
     catalog, census, groups, _ = blocks.setup(basis, HERE / basis["base_quota"], base, quota, window)
+    compact_models = read("weight11-compact-audit-models.json")
+    all_cofactors = read("weight11-accepted-cofactors.json")
+    for model in compact_models.values():
+        m, p = model["M"], model["p"]
+        columns = list(census[str(m)]["ps"])
+        places = 0
+        for i in catalog["cases"][str(m)]["groups"]:
+            group = groups[p, i]
+            places += group["wild"]
+            columns.extend(catalog["groups"][i]["factors"])
+            for block in group["blocks"]:
+                columns.extend([int(block["display"])] * block["copies"])
+        assert columns == list(map(int, model["ps"])) and places == model["w"]
+    for parity in (0, 1):
+        packet = all_cofactors[str(parity)]
+        rows = [r for (p, _), r in groups.items() if p == parity]
+        assert prod(int(r["free"]) for r in rows) == int(packet["compact"])
+        displays = {b["display"] for r in rows for b in r["blocks"]
+                    if b["proof"] == "separated-distinct-residues"}
+        assert displays == set(packet["displays"])
+    print(f"{len(compact_models)} compact conductor models and both compact cofactors independently rebuilt")
     checked = set()
     for packet in windows:
         parity = packet["parity"]
         if packet["prefix"] <= 4608:
             continue
-        explicit, unknown = {}, {}
+        explicit, unknown, remaining_groups = {}, {}, {}
         for i in domains[parity]["group_ids"]:
             g = catalog["groups"][i]
             lower = g["cutoff"] + 1
@@ -61,6 +82,8 @@ def main():
                 while remaining % value == 0:
                     remaining //= value
             unknown[i] = quota.product_bound(remaining, lower)
+            remaining_groups[i] = remaining
+        assert prod(remaining_groups.values()) == int(all_cofactors[str(parity)]["main"])
         for m in domains[parity]["conductors"]:
             key = f"{parity}-{m}"
             ids = catalog["cases"][str(m)]["groups"]
