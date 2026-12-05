@@ -76,6 +76,32 @@ Since $A(2N)=O_C(\sqrt{N/\log N})$, this remaining contribution divided by $N$ t
 Finally, Cilleruelo and Nathanson's Theorem 1.1 allows any prescribed $\omega(x)\to\infty$ and constructs a perfect set whose count at $x$ is at least $A(x/3)-\omega(x)$ for large $x$. Take $\omega(x)=\log(2+x)$. A positive lower critical density survives with at least the factor $1/\sqrt3$. Thus universal testing on perfect rulers suffices. Pre-existing work treats the upper endpoint and density transfer. The additional result here recovers critical density from this single mean of the lower endpoints. The stated equivalence is an ordinary mathematical argument. An independent replay verified (1) in 217,100 cases, covering all 668 Sidon subsets of $[0,12]$ and $0\le X\le N\le24$. The single-transform test and the sharp constants above were independently derived and checked. The [finite replay](check_weighted_endpoints.py) also checks all 16,700 partner identities and integer squared error bounds. Individual Lean components are being checked separately. [Cilleruelo and Nathanson, Combinatorica 28 (2008), Theorem 1.1](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf) · [Erdős 1191](https://www.erdosproblems.com/1191) · [Erdős 1194](https://www.erdosproblems.com/1194).
 
 
+## Recovering the critical density pointwise from the endpoint means
+
+Write $R(N)=S_A(N)/N$ and $T(X)=\sum_{1\le n\le X}R(n)/n$. Then, uniformly in $A$ and integer $X\ge1$,
+$$
+ T(X)=W(X)^2+O(W(X)+1),\qquad W(X)=\sqrt{T(X)}+O(1).               \tag{3}
+$$
+To prove this, set $F(x)=W(x)-A(x)/\sqrt{1+x}$. Partial summation above shows that $F$ is absolutely continuous, including when $0\in A$. Almost everywhere
+$$
+ (F^2)'=\frac{A(x)W(x)}{(1+x)^{3/2}}-\frac{A(x)^2}{(1+x)^2}.
+$$
+The absolute size of the integral of the second term is $O(F(X))$, since $A(x)/\sqrt{1+x}$ is bounded uniformly. Also $W(X)^2-F(X)^2=O(W(X))$. In the first integral both counting functions in the numerator are constant on each $[n,n+1)$. Replacing the integral of its denominator there by $n^{-3/2}$ costs $O(n^{-5/2})$ for $n\ge1$. Since $A(n)=O(\sqrt n)$ and even the elementary interval bound gives $W(n)=O(\log(2+n))$, the total replacement error is bounded absolutely, including the endpoint cell. Now use (2) in the sum. Its total error is $O(\sum_{n\le X}A(n)n^{-3/2})=O(W(X)+1)$ by partial summation, or by integrating on these same cells. This proves the first identity; the second follows by factoring the difference of squares for $W(X)\ge1$ and increasing the absolute constant otherwise.
+
+If $T(N)\to\infty$, then (2) and (3) recover the normalized population *at every sufficiently large integer*, from the weighted endpoint means alone:
+$$
+ A(N)\sqrt{\frac{\log N}N}
+   =(1+o(1))\,\frac{R(N)}{\sqrt{T(N)/\log N}}.                       \tag{4}
+$$
+The relative error tends to zero even along thin subsequences. In particular $R(N)\to r\in(0,\infty)$ if and only if the critical population tends to $\sqrt r$. In the forward direction the harmonic average $T(N)/\log N$ tends to $r$; the converse follows from the limit statement at the start. If $0<\ell=\liminf R\le\limsup R=u<\infty$, (4) yields
+$$
+ \frac{\ell}{\sqrt u}\le L\le\sqrt\ell,\qquad
+ \sqrt u\le U\le\frac u{\sqrt\ell}.
+$$
+Here the inner inequalities also follow from the earlier square bounds. Thus eventual upper and lower positive bounds on the endpoint means are equivalent to $0<L\le U<\infty$. This last equivalence applies to the canonical *bounded* dyadic profile branch of 1191(i), retaining the actual boundedness restriction in both directions.
+
+Perfect rulers also suffice for this bounded-class statement. In §§2.2–2.6 of the Cilleruelo–Nathanson construction the output is contained in the union of $3B$ and pairs of marks starting at least at $4^k$ for each index $k$. Its count is at most $B(x/3)+O(\log(2+x))$. Combined with the lower bound of Theorem 1.1 with $\omega(x)=\log(2+x)$, this preserves a finite positive upper and lower critical range. The upper conclusion uses the construction as well as the stated theorem. [Cilleruelo and Nathanson, §§2.2–2.6](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/combinatorica.pdf).
+
 ## Why the exponent one half occurs
 
 For $p>0$ replace $w_N(b)$ by $\lfloor(N/(1+b))^p\rfloor$ and denote the result by $S_{A,p}(N)$. If $p>1/2$ and $A$ is infinite, then
