@@ -1,0 +1,64 @@
+name: W67 near-extremal order 10 from all 95046 sources
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - research/math-fleet/workers/w67/near-order10/request.json
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w67/near-order10
+jobs:
+  solve:
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - shell: bash
+        run: |
+          cd "$PACKET"
+          python -m pip install --disable-pip-version-check pynauty==2.8.8.1
+          g++ -std=c++17 -O3 -march=native -shared -fPIC minimum_links.cpp -o minimum_links.so
+          s=${{ matrix.shard }}
+          d="$GITHUB_WORKSPACE/output/$(printf 'shard-%02d' "$s")"
+          mkdir -p "$d"
+          python single_near10.py --input n9.bin.gz --shards 32 --shard "$s" --out "$d/witnesses.jsonl.gz" | tee "$d/check.log"
+          tail -1 "$d/check.log" > "$d/receipt.json"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w67-near10-${{ matrix.shard }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
+  combine:
+    needs: solve
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w67-near10-*
+          path: all-shards
+          merge-multiple: true
+      - shell: bash
+        run: |
+          python "$PACKET/combine.py" all-shards "$PACKET/n9.bin.gz" result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w67-near10-complete-${{ github.run_id }}
+          path: result/
+          if-no-files-found: error
+          retention-days: 30
