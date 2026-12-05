@@ -143,6 +143,16 @@ theorem lagEight_of_return (H D y : ℕ) (time : 15 ≤ H) (hy : 16 ≤ y) (fits
   rw [seven, fifteen]
   exact residue_mask y hy
 
+/-- Every positive depth in the guaranteed returning prefix at a dyadic age is white. -/
+theorem returned_positive (k j : ℕ) (positive : 0<j) (inside : j≤k) :
+    actual (2^k) j = false := by
+  have h : actual (2^k) = (step^[2^k]) (ancestor 0) := by
+    simpa only [Nat.zero_add, actual_zero] using actual_add 0 (2^k)
+  have bit := (congrFun h j).trans (step_pow_two k (ancestor 0) j inside)
+  cases j with
+  | zero => omega
+  | succ n => simpa [ancestor, tailMask] using bit
+
 /-- On every dyadic row 2^k this exact nine-of-twelve discrepancy pattern holds
 unconditionally at sites 2^k-y for 16 ≤ y ≤ k+7. -/
 theorem lagEight_dyadic (k y : ℕ) (hk : 4 ≤ k) (hy : 16 ≤ y) (fit : y ≤ k+7) :
