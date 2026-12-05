@@ -1,0 +1,440 @@
+﻿2026-12-05T22:04:13.0806200Z Current runner version: '2.338.2'
+2026-12-05T22:04:13.0821730Z ##[group]Runner Image Provisioner
+2026-12-05T22:04:13.0822260Z Hosted Compute Agent
+2026-12-05T22:04:13.0822630Z Version: 20261111.635
+2026-12-05T22:04:13.0823040Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T22:04:13.0823520Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T22:04:13.0823960Z Worker ID: {af12c3ac-ec38-4c70-bcdd-80095fca8fa3}
+2026-12-05T22:04:13.0824420Z Region: westus
+2026-12-05T22:04:13.0824770Z Cloud: MacCloud
+2026-12-05T22:04:13.0825120Z ##[endgroup]
+2026-12-05T22:04:13.0826030Z ##[group]Operating System
+2026-12-05T22:04:13.0826410Z macOS
+2026-12-05T22:04:13.0826740Z 15.8.2
+2026-12-05T22:04:13.0827060Z 24H232
+2026-12-05T22:04:13.0827390Z ##[endgroup]
+2026-12-05T22:04:13.0827730Z ##[group]Runner Image
+2026-12-05T22:04:13.0828110Z Image: macos-15-arm64
+2026-12-05T22:04:13.0828480Z Version: 20261130.0572.1
+2026-12-05T22:04:13.0829330Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md
+2026-12-05T22:04:13.0830370Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572
+2026-12-05T22:04:13.0831050Z ##[endgroup]
+2026-12-05T22:04:13.0831850Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T22:04:13.0833330Z Actions: read
+2026-12-05T22:04:13.0833800Z Contents: read
+2026-12-05T22:04:13.0834150Z Metadata: read
+2026-12-05T22:04:13.0834630Z ##[endgroup]
+2026-12-05T22:04:13.0836230Z Secret source: Actions
+2026-12-05T22:04:13.0836810Z Cache mode: write
+2026-12-05T22:04:13.0837240Z Prepare workflow directory
+2026-12-05T22:04:13.1253430Z Prepare all required actions
+2026-12-05T22:04:13.1307280Z Getting action download info
+2026-12-05T22:04:13.3704580Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T22:04:13.6657340Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T22:04:13.9246150Z Complete job name: priority
+2026-12-05T22:04:14.0021130Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:04:14.0021800Z with:
+2026-12-05T22:04:14.0022210Z   sparse-checkout: research/math-fleet/workers/w47/publication
+2026-12-05T22:04:14.0022700Z   persist-credentials: false
+2026-12-05T22:04:14.0023080Z   repository: tharunekam/math-work
+2026-12-05T22:04:14.0025970Z   token: ***
+2026-12-05T22:04:14.0026280Z   ssh-strict: true
+2026-12-05T22:04:14.0026600Z   ssh-user: git
+2026-12-05T22:04:14.0026900Z   clean: true
+2026-12-05T22:04:14.0027230Z   sparse-checkout-cone-mode: true
+2026-12-05T22:04:14.0027610Z   fetch-depth: 1
+2026-12-05T22:04:14.0027920Z   fetch-tags: false
+2026-12-05T22:04:14.0028240Z   show-progress: true
+2026-12-05T22:04:14.0028560Z   lfs: false
+2026-12-05T22:04:14.0028870Z   submodules: false
+2026-12-05T22:04:14.0029200Z   set-safe-directory: true
+2026-12-05T22:04:14.0029560Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:04:14.0030110Z env:
+2026-12-05T22:04:14.0032830Z   GH_TOKEN: ***
+2026-12-05T22:04:14.0033150Z ##[endgroup]
+2026-12-05T22:04:14.4927620Z Syncing repository: tharunekam/math-work
+2026-12-05T22:04:14.4929040Z ##[group]Getting Git version info
+2026-12-05T22:04:14.4929610Z Working directory is '/Users/runner/work/math-work/math-work'
+2026-12-05T22:04:14.4930430Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:04:14.5484410Z git version 2.56.1
+2026-12-05T22:04:14.5495750Z ##[endgroup]
+2026-12-05T22:04:14.5511430Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/aaeefc1f-4d49-46c9-aa33-87d379fca3cf/.gitconfig'
+2026-12-05T22:04:14.5520780Z Temporarily overriding HOME='/Users/runner/work/_temp/aaeefc1f-4d49-46c9-aa33-87d379fca3cf' before making global git config changes
+2026-12-05T22:04:14.5523900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:04:14.5526480Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work
+2026-12-05T22:04:14.5635330Z Deleting the contents of '/Users/runner/work/math-work/math-work'
+2026-12-05T22:04:14.5641200Z ##[group]Initializing the repository
+2026-12-05T22:04:14.5644380Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work
+2026-12-05T22:04:14.5856390Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:04:14.5857400Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:04:14.5858170Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:04:14.5858760Z hint: call:
+2026-12-05T22:04:14.5859090Z hint:
+2026-12-05T22:04:14.5859540Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:04:14.5860000Z hint:
+2026-12-05T22:04:14.5860480Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:04:14.5861180Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:04:14.5861810Z hint:
+2026-12-05T22:04:14.5862190Z hint: 	git branch -m <name>
+2026-12-05T22:04:14.5862570Z hint:
+2026-12-05T22:04:14.5863090Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:04:14.5863850Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/.git/
+2026-12-05T22:04:14.5875040Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:04:14.5957970Z ##[endgroup]
+2026-12-05T22:04:14.5959720Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:04:14.5961220Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T22:04:14.6029480Z ##[endgroup]
+2026-12-05T22:04:14.6031240Z ##[group]Setting up auth
+2026-12-05T22:04:14.6033590Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:14.6113530Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:14.7220810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:14.7293350Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:14.8163120Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:14.8226660Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:14.9034410Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:04:14.9108340Z ##[endgroup]
+2026-12-05T22:04:14.9109210Z ##[group]Fetching the repository
+2026-12-05T22:04:14.9123060Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +66f122e5e5067358d34c185619105b65ae349f34:refs/remotes/origin/research/math-fleet/w47
+2026-12-05T22:04:15.5840480Z From https://github.com/tharunekam/math-work
+2026-12-05T22:04:15.5842150Z  * [new ref]         66f122e5e5067358d34c185619105b65ae349f34 -> origin/research/math-fleet/w47
+2026-12-05T22:04:15.5845100Z ##[endgroup]
+2026-12-05T22:04:15.5862240Z ##[group]Determining the checkout info
+2026-12-05T22:04:15.5872470Z ##[endgroup]
+2026-12-05T22:04:15.5874000Z ##[group]Setting up sparse checkout
+2026-12-05T22:04:15.5875480Z [command]/opt/homebrew/bin/git sparse-checkout set research/math-fleet/workers/w47/publication
+2026-12-05T22:04:15.5922420Z ##[endgroup]
+2026-12-05T22:04:15.5923700Z ##[group]Checking out the ref
+2026-12-05T22:04:15.5925380Z [command]/opt/homebrew/bin/git checkout --progress --force -B research/math-fleet/w47 refs/remotes/origin/research/math-fleet/w47
+2026-12-05T22:04:16.3133920Z Switched to a new branch 'research/math-fleet/w47'
+2026-12-05T22:04:16.3150840Z branch 'research/math-fleet/w47' set up to track 'origin/research/math-fleet/w47'.
+2026-12-05T22:04:16.3155140Z ##[endgroup]
+2026-12-05T22:04:16.3292210Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T22:04:16.3399990Z 66f122e5e5067358d34c185619105b65ae349f34
+2026-12-05T22:04:16.3413220Z ##[group]Removing auth
+2026-12-05T22:04:16.3416240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:16.3511600Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:16.4552270Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:16.4618870Z http.https://github.com/.extraheader
+2026-12-05T22:04:16.4624250Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:04:16.4697250Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:16.5493240Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:16.5560530Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:16.6370980Z ##[endgroup]
+2026-12-05T22:04:16.6602910Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:04:16.6603390Z with:
+2026-12-05T22:04:16.6603700Z   ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+2026-12-05T22:04:16.6604040Z   path: release
+2026-12-05T22:04:16.6604410Z   sparse-checkout: research/math-fleet/workers/w116/delivery
+2026-12-05T22:04:16.6604860Z   persist-credentials: false
+2026-12-05T22:04:16.6605180Z   repository: tharunekam/math-work
+2026-12-05T22:04:16.6607660Z   token: ***
+2026-12-05T22:04:16.6607940Z   ssh-strict: true
+2026-12-05T22:04:16.6608210Z   ssh-user: git
+2026-12-05T22:04:16.6608470Z   clean: true
+2026-12-05T22:04:16.6608760Z   sparse-checkout-cone-mode: true
+2026-12-05T22:04:16.6609080Z   fetch-depth: 1
+2026-12-05T22:04:16.6609350Z   fetch-tags: false
+2026-12-05T22:04:16.6609620Z   show-progress: true
+2026-12-05T22:04:16.6609900Z   lfs: false
+2026-12-05T22:04:16.6610160Z   submodules: false
+2026-12-05T22:04:16.6610440Z   set-safe-directory: true
+2026-12-05T22:04:16.6610800Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:04:16.6611130Z env:
+2026-12-05T22:04:16.6613490Z   GH_TOKEN: ***
+2026-12-05T22:04:16.6613880Z ##[endgroup]
+2026-12-05T22:04:16.7435020Z Syncing repository: tharunekam/math-work
+2026-12-05T22:04:16.7438080Z ##[group]Getting Git version info
+2026-12-05T22:04:16.7438640Z Working directory is '/Users/runner/work/math-work/math-work/release'
+2026-12-05T22:04:16.7466780Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:04:16.7530670Z git version 2.56.1
+2026-12-05T22:04:16.7541310Z ##[endgroup]
+2026-12-05T22:04:16.7545850Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/4cbbd88c-a739-4bf5-b713-e89a6cf54534/.gitconfig'
+2026-12-05T22:04:16.7555310Z Temporarily overriding HOME='/Users/runner/work/_temp/4cbbd88c-a739-4bf5-b713-e89a6cf54534' before making global git config changes
+2026-12-05T22:04:16.7557470Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:04:16.7559900Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/release
+2026-12-05T22:04:16.7629510Z ##[group]Initializing the repository
+2026-12-05T22:04:16.7632120Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/release
+2026-12-05T22:04:16.7737990Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:04:16.7740390Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:04:16.7743320Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:04:16.7744490Z hint: call:
+2026-12-05T22:04:16.7744930Z hint:
+2026-12-05T22:04:16.7745370Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:04:16.7745820Z hint:
+2026-12-05T22:04:16.7746260Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:04:16.7746920Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:04:16.7747490Z hint:
+2026-12-05T22:04:16.7747830Z hint: 	git branch -m <name>
+2026-12-05T22:04:16.7748180Z hint:
+2026-12-05T22:04:16.7748670Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:04:16.7749360Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/release/.git/
+2026-12-05T22:04:16.7760620Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:04:16.7833960Z ##[endgroup]
+2026-12-05T22:04:16.7835570Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:04:16.7836900Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T22:04:16.7898270Z ##[endgroup]
+2026-12-05T22:04:16.7898960Z ##[group]Setting up auth
+2026-12-05T22:04:16.7899860Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:16.7955370Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:16.8789970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:16.8895470Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:17.0058600Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:17.0125410Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:17.1230790Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:04:17.1316070Z ##[endgroup]
+2026-12-05T22:04:17.1373940Z ##[group]Fetching the repository
+2026-12-05T22:04:17.1378220Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+2026-12-05T22:04:17.6657380Z From https://github.com/tharunekam/math-work
+2026-12-05T22:04:17.6759000Z  * branch            9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589 -> FETCH_HEAD
+2026-12-05T22:04:17.6935190Z ##[endgroup]
+2026-12-05T22:04:17.6937310Z ##[group]Determining the checkout info
+2026-12-05T22:04:17.6941830Z ##[endgroup]
+2026-12-05T22:04:17.6943960Z ##[group]Setting up sparse checkout
+2026-12-05T22:04:17.6951240Z [command]/opt/homebrew/bin/git sparse-checkout set research/math-fleet/workers/w116/delivery
+2026-12-05T22:04:17.6975150Z ##[endgroup]
+2026-12-05T22:04:17.6978220Z ##[group]Checking out the ref
+2026-12-05T22:04:17.6984430Z [command]/opt/homebrew/bin/git checkout --progress --force 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+2026-12-05T22:04:18.1217980Z HEAD is now at 9ef2420 Erdos107 H2: release the complete verified five-file clean batch to the authenticated CLI publisher (0 sorry)
+2026-12-05T22:04:18.1223630Z ##[endgroup]
+2026-12-05T22:04:18.1333590Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T22:04:18.1407020Z 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+2026-12-05T22:04:18.1413250Z ##[group]Removing auth
+2026-12-05T22:04:18.1416800Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:18.1482690Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:18.2284820Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:18.2343820Z http.https://github.com/.extraheader
+2026-12-05T22:04:18.2349260Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:04:18.2421480Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:18.3216640Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:18.3287010Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:18.4095690Z ##[endgroup]
+2026-12-05T22:04:18.4194380Z ##[group]Run python3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py --site-only
+2026-12-05T22:04:18.4195210Z [36;1mpython3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py --site-only[0m
+2026-12-05T22:04:18.4231220Z shell: /bin/bash -e {0}
+2026-12-05T22:04:18.4231420Z env:
+2026-12-05T22:04:18.4233720Z   GH_TOKEN: ***
+2026-12-05T22:04:18.4233900Z ##[endgroup]
+2026-12-05T22:04:19.9335670Z LIVE_SITE {"observed_at": "2026-12-05T22:04:18.809333+00:00", "queries": {"queue": {"enabled": true, "live": true, "earliest": {}}, "pending": {"asOf": "2026-12-05T22:00:34.297Z", "earliest": {}}}, "clear": true}
+2026-12-05T22:04:19.9629540Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:04:19.9630010Z with:
+2026-12-05T22:04:19.9630180Z   name: w116-live-priority-47568848990
+2026-12-05T22:04:19.9630450Z   path: w116-result/initial-site.json
+2026-12-05T22:04:19.9630700Z   if-no-files-found: warn
+2026-12-05T22:04:19.9630910Z   compression-level: 6
+2026-12-05T22:04:19.9674860Z   overwrite: false
+2026-12-05T22:04:19.9675040Z   include-hidden-files: false
+2026-12-05T22:04:19.9676040Z env:
+2026-12-05T22:04:19.9678440Z   GH_TOKEN: ***
+2026-12-05T22:04:19.9678590Z ##[endgroup]
+2026-12-05T22:04:20.1210280Z (node:1610) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:20.1212000Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:20.1258230Z With the provided path, there will be 1 file uploaded
+2026-12-05T22:04:20.1263510Z Artifact name is valid!
+2026-12-05T22:04:20.1264260Z Root directory input is valid!
+2026-12-05T22:04:20.3363620Z Beginning upload of artifact content to blob storage
+2026-12-05T22:04:20.3707480Z (node:1610) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:20.3999660Z Uploaded bytes 307
+2026-12-05T22:04:20.4161910Z Finished uploading artifact content to blob storage!
+2026-12-05T22:04:20.4162460Z SHA256 digest of uploaded artifact zip is 9c4165cf9707b5c3984e9a21fd192a98889bc9b59dfebd2f43dcf01c1cff3a0b
+2026-12-05T22:04:20.4162910Z Finalizing artifact upload
+2026-12-05T22:04:20.7174870Z Artifact w116-live-priority-47568848990.zip successfully finalized. Artifact ID 15955277208
+2026-12-05T22:04:20.7175830Z Artifact w116-live-priority-47568848990 has been successfully uploaded! Final size is 307 bytes. Artifact ID is 15955277208
+2026-12-05T22:04:20.7188360Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568848990/artifacts/15955277208
+2026-12-05T22:04:20.7333530Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:04:20.7334170Z with:
+2026-12-05T22:04:20.7334360Z   ref: 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+2026-12-05T22:04:20.7334590Z   path: w68
+2026-12-05T22:04:20.7334850Z   sparse-checkout: tools
+research/math-fleet/workers/w68/open-batch-index
+
+2026-12-05T22:04:20.7335180Z   persist-credentials: false
+2026-12-05T22:04:20.7335410Z   repository: tharunekam/math-work
+2026-12-05T22:04:20.7337560Z   token: ***
+2026-12-05T22:04:20.7337720Z   ssh-strict: true
+2026-12-05T22:04:20.7337900Z   ssh-user: git
+2026-12-05T22:04:20.7338060Z   clean: true
+2026-12-05T22:04:20.7338230Z   sparse-checkout-cone-mode: true
+2026-12-05T22:04:20.7338450Z   fetch-depth: 1
+2026-12-05T22:04:20.7338620Z   fetch-tags: false
+2026-12-05T22:04:20.7338780Z   show-progress: true
+2026-12-05T22:04:20.7338960Z   lfs: false
+2026-12-05T22:04:20.7339110Z   submodules: false
+2026-12-05T22:04:20.7339300Z   set-safe-directory: true
+2026-12-05T22:04:20.7339540Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:04:20.7339760Z env:
+2026-12-05T22:04:20.7341780Z   GH_TOKEN: ***
+2026-12-05T22:04:20.7341950Z ##[endgroup]
+2026-12-05T22:04:20.8448390Z Syncing repository: tharunekam/math-work
+2026-12-05T22:04:20.8448930Z ##[group]Getting Git version info
+2026-12-05T22:04:20.8449310Z Working directory is '/Users/runner/work/math-work/math-work/w68'
+2026-12-05T22:04:20.8466350Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:04:20.8617960Z git version 2.56.1
+2026-12-05T22:04:20.8652800Z ##[endgroup]
+2026-12-05T22:04:20.8692730Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/5dc4bae7-c963-4b28-bd27-e1b27612da3b/.gitconfig'
+2026-12-05T22:04:20.8694670Z Temporarily overriding HOME='/Users/runner/work/_temp/5dc4bae7-c963-4b28-bd27-e1b27612da3b' before making global git config changes
+2026-12-05T22:04:20.8696410Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:04:20.8698160Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/w68
+2026-12-05T22:04:20.8766490Z ##[group]Initializing the repository
+2026-12-05T22:04:20.8769760Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/w68
+2026-12-05T22:04:20.8921110Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:04:20.8924280Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:04:20.8925060Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:04:20.8925500Z hint: call:
+2026-12-05T22:04:20.8925710Z hint:
+2026-12-05T22:04:20.8927430Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:04:20.8927740Z hint:
+2026-12-05T22:04:20.8928040Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:04:20.8928960Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:04:20.8929400Z hint:
+2026-12-05T22:04:20.8929630Z hint: 	git branch -m <name>
+2026-12-05T22:04:20.8929880Z hint:
+2026-12-05T22:04:20.8930210Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:04:20.8930890Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/w68/.git/
+2026-12-05T22:04:20.8937880Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:04:20.9028280Z ##[endgroup]
+2026-12-05T22:04:20.9029330Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:04:20.9035350Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T22:04:20.9160910Z ##[endgroup]
+2026-12-05T22:04:20.9161330Z ##[group]Setting up auth
+2026-12-05T22:04:20.9168510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:20.9260060Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:21.0185230Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:21.0249940Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:21.1393770Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:21.1475080Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:21.2390690Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:04:21.2496870Z ##[endgroup]
+2026-12-05T22:04:21.2497780Z ##[group]Fetching the repository
+2026-12-05T22:04:21.2508360Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+2026-12-05T22:04:21.8356400Z From https://github.com/tharunekam/math-work
+2026-12-05T22:04:21.8356850Z  * branch            2e2b268cd66510936e654b2d7e81a4f3a8140c61 -> FETCH_HEAD
+2026-12-05T22:04:21.8362180Z ##[endgroup]
+2026-12-05T22:04:21.8362590Z ##[group]Determining the checkout info
+2026-12-05T22:04:21.8365110Z ##[endgroup]
+2026-12-05T22:04:21.8365410Z ##[group]Setting up sparse checkout
+2026-12-05T22:04:21.8374320Z [command]/opt/homebrew/bin/git sparse-checkout set tools research/math-fleet/workers/w68/open-batch-index
+2026-12-05T22:04:21.8452950Z ##[endgroup]
+2026-12-05T22:04:21.8453770Z ##[group]Checking out the ref
+2026-12-05T22:04:21.8456170Z [command]/opt/homebrew/bin/git checkout --progress --force 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+2026-12-05T22:04:22.3615520Z HEAD is now at 2e2b268 Resume 141 open-batch gaps using shared complete Git ancestry and certify the expanded watch list
+2026-12-05T22:04:22.3622320Z ##[endgroup]
+2026-12-05T22:04:22.3710700Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T22:04:22.3779330Z 2e2b268cd66510936e654b2d7e81a4f3a8140c61
+2026-12-05T22:04:22.3785310Z ##[group]Removing auth
+2026-12-05T22:04:22.3789140Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:22.3856080Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:22.4701080Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:22.4755470Z http.https://github.com/.extraheader
+2026-12-05T22:04:22.4765950Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:04:22.4845260Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:22.5787540Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:22.5850860Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:22.6720820Z ##[endgroup]
+2026-12-05T22:04:22.6823750Z ##[group]Run set -euo pipefail
+2026-12-05T22:04:22.6824010Z [36;1mset -euo pipefail[0m
+2026-12-05T22:04:22.6824340Z [36;1mgh api repos/tharunekam/math-work/actions/artifacts/15947588488/zip > w245.zip[0m
+2026-12-05T22:04:22.6825030Z [36;1mecho 'f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28  w245.zip' | shasum -a 256 -c -[0m
+2026-12-05T22:04:22.6860280Z shell: /bin/bash -e {0}
+2026-12-05T22:04:22.6860480Z env:
+2026-12-05T22:04:22.6863180Z   GH_TOKEN: ***
+2026-12-05T22:04:22.6863700Z ##[endgroup]
+2026-12-05T22:04:23.8002290Z w245.zip: OK
+2026-12-05T22:04:23.8055240Z ##[group]Run python3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py
+2026-12-05T22:04:23.8055880Z [36;1mpython3 -I -u research/math-fleet/workers/w47/publication/w116_versioned_priority.py[0m
+2026-12-05T22:04:23.8089020Z shell: /bin/bash -e {0}
+2026-12-05T22:04:23.8089240Z env:
+2026-12-05T22:04:23.8091650Z   GH_TOKEN: ***
+2026-12-05T22:04:23.8091850Z ##[endgroup]
+2026-12-05T22:05:40.5990040Z ROSTER 0 6434 new versions 223
+2026-12-05T22:05:48.4948380Z File query for 4 PRs failed: GitHub returned Something went wrong while executing your query on 2026-12-05T22:05:49Z. Please include `BA25:160AC:1462BB8:15FB400:6B148AB5` when reporting this issue.
+2026-12-05T22:05:56.5622090Z File query for 2 PRs failed: GitHub returned Something went wrong while executing your query on 2026-12-05T22:05:57Z. Please include `A621:2D73B8:13FC20B:1596434:6B148ABD` when reporting this issue.
+2026-12-05T22:07:49.2231360Z remaining request groups: 50; file-query errors: {'GitHub returned Something went wrong while executing your query on 2026-12-05T22:05:49Z. Please include `BA25:160AC:1462BB8:15FB400:6B148AB5` when reporting this issue.': 1, 'GitHub returned Something went wrong while executing your query on 2026-12-05T22:05:57Z. Please include `A621:2D73B8:13FC20B:1596434:6B148ABD` when reporting this issue.': 1}
+2026-12-05T22:11:13.8386030Z File query for 4 PRs failed: GitHub returned gh: HTTP 502 
+2026-12-05T22:16:54.1866460Z File query for 4 PRs failed: GitHub returned gh: HTTP 502 
+2026-12-05T22:29:58.8013910Z remaining request groups: 0; file-query errors: {'GitHub returned gh: HTTP 502 ': 4, 'GitHub returned Something went wrong while executing your query on 2026-12-05T22:05:49Z. Please include `BA25:160AC:1462BB8:15FB400:6B148AB5` when reporting this issue.': 1}
+2026-12-05T22:31:44.7247940Z complete DAG 24 of 170 current slice verified 24 of 24
+2026-12-05T22:34:49.2399150Z complete DAG 48 of 170 current slice verified 24 of 24
+2026-12-05T22:35:52.2729260Z complete DAG 72 of 170 current slice verified 24 of 24
+2026-12-05T22:36:35.4686740Z complete DAG 96 of 170 current slice verified 24 of 24
+2026-12-05T22:37:31.3856370Z complete DAG 120 of 170 current slice verified 24 of 24
+2026-12-05T22:38:48.8700770Z complete DAG 144 of 170 current slice verified 24 of 24
+2026-12-05T22:39:36.0628820Z complete DAG 168 of 170 current slice verified 24 of 24
+2026-12-05T22:40:16.4186810Z complete DAG 170 of 170 current slice verified 2 of 2
+2026-12-05T22:40:17.3259600Z ROSTER 1 6458 new versions 26
+2026-12-05T22:40:27.8251300Z File query for 4 PRs failed: GitHub returned gh: HTTP 502 
+2026-12-05T22:40:38.4321200Z File query for 2 PRs failed: GitHub returned gh: HTTP 502 
+2026-12-05T22:43:15.6635410Z remaining request groups: 0; file-query errors: {'GitHub returned gh: HTTP 502 ': 2}
+2026-12-05T22:43:57.0139670Z complete DAG 18 of 18 current slice verified 18 of 18
+2026-12-05T22:43:57.6807580Z LIVE_SITE {"observed_at": "2026-12-05T22:43:57.514444+00:00", "queries": {"queue": {"enabled": true, "live": true, "earliest": {}}, "pending": {"asOf": "2026-12-05T22:35:14.886Z", "earliest": {}}}, "clear": true}
+2026-12-05T22:43:57.6814910Z EXACT_TERMINAL {"started": "2026-12-05T22:04:24.120869+00:00", "seed_artifact": 15947588488, "seed_run": 47542558178, "seed_sha256": "f229e9a8520717d269584b34d2543485a1736782751efa521d591bece0dc2a28", "complete": true, "unresolved": [], "refresh_rows": 38, "verified_versions": 6458, "hits": [], "terminal_site": {"observed_at": "2026-12-05T22:43:57.514444+00:00", "queries": {"queue": {"enabled": true, "live": true, "earliest": {}}, "pending": {"asOf": "2026-12-05T22:35:14.886Z", "earliest": {}}}, "clear": true}, "eligible_at_observation": true}
+2026-12-05T22:43:57.7407680Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:43:57.7408150Z with:
+2026-12-05T22:43:57.7408730Z   name: w116-versioned-priority-47568848990
+2026-12-05T22:43:57.7409810Z   path: w116-result/terminal.json
+w116-result/current-paths.jsonl.gz
+w116-result/cache.sqlite
+
+2026-12-05T22:43:57.7416930Z   if-no-files-found: warn
+2026-12-05T22:43:57.7417270Z   compression-level: 6
+2026-12-05T22:43:57.7417600Z   overwrite: false
+2026-12-05T22:43:57.7417880Z   include-hidden-files: false
+2026-12-05T22:43:57.7418140Z env:
+2026-12-05T22:43:57.7420810Z   GH_TOKEN: ***
+2026-12-05T22:43:57.7421060Z ##[endgroup]
+2026-12-05T22:43:58.4635600Z (node:57682) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:43:58.4639360Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:43:58.4744500Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T22:43:58.4750740Z The least common ancestor is /Users/runner/work/math-work/math-work/w116-result. This will be the root directory of the artifact
+2026-12-05T22:43:58.4752110Z With the provided path, there will be 3 files uploaded
+2026-12-05T22:43:58.4757890Z Artifact name is valid!
+2026-12-05T22:43:58.4762180Z Root directory input is valid!
+2026-12-05T22:43:58.6863070Z Beginning upload of artifact content to blob storage
+2026-12-05T22:43:59.1132340Z (node:57682) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:43:59.2695390Z Uploaded bytes 3926560
+2026-12-05T22:43:59.2831330Z Finished uploading artifact content to blob storage!
+2026-12-05T22:43:59.2832290Z SHA256 digest of uploaded artifact zip is aa0729103010a7322abe7a68ac785e011978b052c5ee9a944ff5cff8c3c9a62f
+2026-12-05T22:43:59.2833110Z Finalizing artifact upload
+2026-12-05T22:43:59.6057070Z Artifact w116-versioned-priority-47568848990.zip successfully finalized. Artifact ID 15957332680
+2026-12-05T22:43:59.6059600Z Artifact w116-versioned-priority-47568848990 has been successfully uploaded! Final size is 3926560 bytes. Artifact ID is 15957332680
+2026-12-05T22:43:59.6076730Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568848990/artifacts/15957332680
+2026-12-05T22:43:59.6384240Z Post job cleanup.
+2026-12-05T22:43:59.7453980Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:43:59.7549510Z git version 2.56.1
+2026-12-05T22:43:59.7574130Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/b8ba1988-46a5-4e7b-8286-0b28ddcafbf6/.gitconfig'
+2026-12-05T22:43:59.7587500Z Temporarily overriding HOME='/Users/runner/work/_temp/b8ba1988-46a5-4e7b-8286-0b28ddcafbf6' before making global git config changes
+2026-12-05T22:43:59.7589530Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:43:59.7593470Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/w68
+2026-12-05T22:43:59.7706750Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:43:59.7783110Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:43:59.8952970Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:43:59.9022200Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:44:00.0702420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:44:00.0799120Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:44:00.2161580Z Post job cleanup.
+2026-12-05T22:44:00.3404340Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:44:00.3517700Z git version 2.56.1
+2026-12-05T22:44:00.3544500Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/368b3493-59c0-4eee-8028-8397eea62ed2/.gitconfig'
+2026-12-05T22:44:00.3552530Z Temporarily overriding HOME='/Users/runner/work/_temp/368b3493-59c0-4eee-8028-8397eea62ed2' before making global git config changes
+2026-12-05T22:44:00.3553420Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:44:00.3555500Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/release
+2026-12-05T22:44:00.3701380Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:44:00.3776160Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:44:00.5044040Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:44:00.5113220Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:44:00.6022300Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:44:00.6082590Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:44:00.7212900Z Post job cleanup.
+2026-12-05T22:44:00.8102890Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:44:00.8187930Z git version 2.56.1
+2026-12-05T22:44:00.8210370Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/a1bab6cf-0dc8-4a6d-a42a-edc5f7c6a3f7/.gitconfig'
+2026-12-05T22:44:00.8227230Z Temporarily overriding HOME='/Users/runner/work/_temp/a1bab6cf-0dc8-4a6d-a42a-edc5f7c6a3f7' before making global git config changes
+2026-12-05T22:44:00.8229710Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:44:00.8232190Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work
+2026-12-05T22:44:00.8389560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:44:00.8465970Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:44:00.9394220Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:44:00.9470500Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:44:01.0434810Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:44:01.0595840Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:44:01.1588870Z Cleaning up orphan processes
+2026-12-05T22:44:02.5884980Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
