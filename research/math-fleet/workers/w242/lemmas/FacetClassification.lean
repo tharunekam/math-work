@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Linarith
 import Mathlib.Analysis.Convex.Exposed
 import Mathlib.Analysis.Convex.KreinMilman
 import Mathlib.Analysis.Convex.Combination
@@ -69,5 +70,68 @@ theorem finrank_vertexHull {ι : Type*} {p : ι → E} (hp : AffineIndependent �
   unfold vertexHull
   rw [← direction_affineSpan, affineSpan_convexHull, direction_affineSpan]
   simpa only [Finset.coe_image] using hp.finrank_vectorSpan_image_finset hc
+
+variable {ι : Type*} [Fintype ι] [DecidableEq ι]
+
+/-- The sum of the barycentric coordinates indexed by t is maximized exactly on their face. -/
+theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
+    (t : Finset ι) (ht : t.Nonempty) :
+    IsExposed ℝ (convexHull ℝ (range b)) (vertexHull b t) ∧
+      ∀ j, b j ∈ vertexHull b t ↔ j ∈ t := by
+  classical
+  let P := convexHull ℝ (range b)
+  let L : StrongDual ℝ E := ∑ i ∈ t, (b.coord i).linear.toContinuousLinearMap
+  let F := L.toExposed P
+  have hL (x : E) : L x = (∑ i ∈ t, b.coord i x) - ∑ i ∈ t, b.coord i 0 := by
+    rw [← Finset.sum_sub_distrib]
+    simp only [L, ContinuousLinearMap.sum_apply]
+    apply Finset.sum_congr rfl
+    intro i hi
+    simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
+  have hv (j : ι) : (∑ i ∈ t, b.coord i (b j)) = if j ∈ t then 1 else 0 := by
+    simp [AffineBasis.coord_apply]
+  have hmemP (j : ι) : b j ∈ P := subset_convexHull ℝ _ ⟨j, rfl⟩
+  have hbound {x : E} (hx : x ∈ P) : (∑ i ∈ t, b.coord i x) ≤ 1 := by
+    have hx' : ∀ i, 0 ≤ b.coord i x := by
+      change x ∈ convexHull ℝ (range b) at hx
+      rw [b.convexHull_eq_nonneg_coord] at hx
+      exact hx
+    calc
+      _ ≤ ∑ i, b.coord i x := Finset.sum_le_sum_of_subset_of_nonneg (Finset.subset_univ t)
+        (fun i _ _ => hx' i)
+      _ = 1 := b.sum_coord_apply_eq_one x
+  have agrees (j : ι) : b j ∈ F ↔ j ∈ t := by
+    change (b j ∈ P ∧ ∀ y ∈ P, L y ≤ L (b j)) ↔ j ∈ t
+    constructor
+    · intro hj
+      by_contra hj'
+      obtain ⟨k, hk⟩ := ht
+      have h := hj.2 (b k) (hmemP k)
+      rw [hL, hL, hv, hv, if_pos hk, if_neg hj'] at h
+      linarith
+    · intro hj
+      refine ⟨hmemP j, fun y hy => ?_⟩
+      rw [hL, hL, hv, if_pos hj]
+      exact sub_le_sub_right (hbound hy) _
+  have hF : IsExposed ℝ P F := ContinuousLinearMap.toExposed.isExposed
+  obtain ⟨u, hFu, hu⟩ := exposed_eq_vertexHull b F hF
+  have hut : u = t := Finset.ext (fun i => (hu i).trans (agrees i))
+  subst u
+  rw [← hFu]
+  exact ⟨hF, agrees⟩
+
+/-- Intersecting two simplex faces retains their common vertices. -/
+theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
+    vertexHull b s ∩ vertexHull b t = vertexHull b (s ∩ t) := by
+  classical
+  let S := Finset.univ.image b
+  have hS : (S : Set E) = range b := by simp [S]
+  have hi : AffineIndependent ℝ ((↑) : (S : Set E) → E) := by
+    rw [hS]
+    exact b.ind.range
+  have hs : s.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ s)
+  have ht : t.image b ⊆ S := Finset.image_subset_image (Finset.subset_univ t)
+  simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.injective]
+    using (hi.convexHull_inter hs ht).symm
 
 end DurerFleet
