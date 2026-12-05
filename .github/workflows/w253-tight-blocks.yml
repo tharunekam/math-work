@@ -32,7 +32,8 @@ jobs:
           mkdir evidence
           "$elan" run leanprover/lean4:v4.33.1 lean --version | tee evidence/compiler.txt
           work=research/math-fleet/workers/w253/opg-exact-colorings/tight
-          leanbin=$("$elan" run leanprover/lean4:v4.33.1 sh -c 'command -v lean')
+          leanroot=$("$elan" run leanprover/lean4:v4.33.1 lean --print-prefix)
+          leanbin="$leanroot/bin/lean"
           python "$work/check_modules.py" --source "$work/TightFiniteTriangle.lean" --output "$RUNNER_TEMP/w253-modules" --receipt evidence/modular-receipt.json --lean "$leanbin" | tee evidence/modules.log
           "$leanbin" -j1 -DwarningAsError=true "$work/CoreTriangleSizing.lean" | tee evidence/sizing.log
           test "$(jq -r .last evidence/modular-receipt.json)" = W253All
