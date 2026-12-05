@@ -47,3 +47,7 @@ The polynomial for c now factors as
     ((u+2)²−c) · (c(u³+4u²+3u+1)−1).
 
 The second factor is positive, hence c=(u+2)². At u the positive ordinate is (u+1)(u²+3u+1). At v the positive ordinate is (v+1)(2v+1)(4v+1). Substituting b and c in the tangent equation gives the claimed abscissa of the double for either sign of the point. Once a,b,c are fixed, u and v are fixed, which proves the uniqueness and excludes two successive positive integral doublings.
+
+## Lean verification
+
+PositiveDoubles.lean proves the equivalence for every ordered choice of five positive natural numbers, using the denominator-cleared tangent equation as its predicate. BoundsSmall.lean supplies the general inequalities. Arithmetic.lean, Force.lean and UnitEnd.lean handle the square discriminant, its integer root, and coefficient recovery. A separate theorem verifies the two ordinates. The proofs compile with core Lean 4.33.1 and use propext, Classical.choice and Quot.sound. The local search scripts provide additional arithmetic controls.
