@@ -224,6 +224,29 @@ function longEmptyAxisCycle(m,rootDetour=false) {
   return {m,n:c.n,rootDetour,...st,emptyAxes:J,rootDetours:D,arcs};
 }
 
+
+function isolateFreeEmptyExample() {
+ const c=cube(6),fiber=cube(4),K=bits(fiber,0xe7dbe77e),H=c.edges.map(()=>0);
+ verify(fiber.incident.every(row=>row.reduce((a,[,e])=>a+K[e],0)===3),'Q4 regular fiber');
+ verify(fiber.faces.every(f=>f.reduce((a,e)=>a+K[e],0)===3),'Q4 every square has three edges');
+ for(let e=0;e<c.edges.length;e++){
+  const[x,y,i]=c.edges[e];if(i<2)continue;
+  H[e]=K[fiber.id(x>>2,i-2)]^(pop(x&3)&1);
+ }
+ const st=stats(c,H),degrees=c.incident.map(row=>row.reduce((a,[,e])=>a+H[e],0));
+ verify(st.histogram[0]===16&&st.histogram[2]===0&&st.histogram[4]===0,'isolate-free no-two face counts');
+ verify(degrees.every(d=>d===1||d===3)&&degrees.filter(d=>d===1).length===32,'isolate-free exact degrees');
+ const mask=H.reduce((a,v,e)=>a|(BigInt(v)<<BigInt(e)),0n).toString(16);
+ const applySigned=v=>c.incident.map(row=>row.reduce((a,[y,e])=>a+(2*H[e]-1)*v[y],0));
+ const u=Array.from({length:c.size},(_,x)=>Number((pop(x&3)&1)===0));
+ const Au=applySigned(u),A2u=applySigned(Au);
+ const normSquared=u.reduce((a,v)=>a+v*v,0),quadratic=u.reduce((a,v,x)=>a+v*Au[x],0);
+ verify(A2u.every((v,x)=>v===8*u[x]),'high singular-space test vector');
+ verify(quadratic===2*normSquared&&quadratic>0,'positive Rayleigh quotient in high singular space');
+ return{n:6,mask,fiberMask:'e7dbe77e',...st,degreeHistogram:degrees.reduce((a,d)=>(a[d]=(a[d]||0)+1,a),{}),
+  largeSingularPositiveRayleigh:{normSquared,quadratic,singularValueSquared:8}};
+}
+
 const lists=[lowMasks(1),lowMasks(2),lowMasks(3)];
 lists.push(fourMasks(lists[2]));
 const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
@@ -234,6 +257,7 @@ const result={catalogues:lists.map((m,i)=>catalogue(i+1,m)),fiveCube:witness(),
   }),
   emptyAxisCycles:[directedEmptyAxes(4,'300c3068'),directedEmptyAxes(5,'30030000c00300168')],
   arbitraryLengthEmptyAxisCycles:Array.from({length:6},(_,i)=>[longEmptyAxisCycle(i+3),longEmptyAxisCycle(i+3,true)]).flat(),
+  isolateFreeEmpty:isolateFreeEmptyExample(),
   unrestrictedCone:coneDomainExample()};
 verify(result.saturatedEmpty.every(r=>!r.limitReached&&!r.feasible),'complete saturation search');
 console.log(JSON.stringify(result,null,2));

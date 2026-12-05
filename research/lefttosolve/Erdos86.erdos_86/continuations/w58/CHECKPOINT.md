@@ -1,3 +1,11 @@
+## No-two obstruction replay, 2026-12-05T23:35:41Z
+
+The frozen no-two replay has been independently executed in full, with all earlier outputs preserved. Its new six-dimensional graph has 64 edges, face histogram (16,176,0,48,0), and 32 vertices each of degree one and three. This provides an exact empty-face example with positive degree at every vertex. A direct tensor proof bounds its signed adjacency on the nonnegative cone by two.
+
+The same tensor gives a precise obstruction to the proposed high-singular-space shortcut. Its empty-diagonal graph is a disjoint union of edges. The Perron space has signed singular value sqrt(8), while a nonnegative vector in that space has positive Rayleigh quotient two. The new integer replay checks all 64 coordinates of A²u=8u and the exact quadratic value64 with squared norm32.
+
+The complete no-two catalogues through Q4 and the exhausted saturated-empty searches through Q6 retain their previous exact results. The bounded Q7 and Q8 searches retain outcome UNKNOWN. The universal no-two cone inequality and the canonical Erdős 86 root remain open. The actual Lean source repairs are separately queued in run47582882146.
+
 ## Weighted source repair and pinned recheck, 2026-12-05T23:32:18Z
 
 The full weighted sink run 47556000432 failed in four prerequisites. Its complete raw job log is archived in receipts/47556000432-job.log. FoldedDrift now uses explicit outer absolute values. FoldedIntegerWalk splits affine branches explicitly. WeightedFoldedWalk uses the absolute-value contraction and a proved equality case to establish common branches. SinkOutmap and SinkFaces now give the finite-face theorems exactly the ambient instances they need. The corrected source bytes match independently computed Git hashes and contain zero placeholders.

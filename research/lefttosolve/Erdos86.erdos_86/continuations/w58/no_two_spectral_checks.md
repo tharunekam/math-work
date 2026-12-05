@@ -95,6 +95,30 @@ An independent three-edge detour of $h$ along a new axis $m+1$ preserves the sam
 
 The executable constructs both variants for every $3\le m\le8$, checks every square, verifies that the exact arc set is the intended directed cycle, checks the optional root detour, and recovers a switching potential. This is a finite replay of the all-dimensional construction above.
 
+
+## Empty faces without isolated vertices
+
+The preceding finite classification does not extend to a theorem that an empty square forces an isolated vertex. There is a six-dimensional counterexample with no isolated vertices. Let $K\subseteq Q_4$ be the graph with mask $\mathtt{e7dbe77e}$. Every vertex of $K$ has degree three and every square has three retained edges; its complement has degree one and one retained edge per square.
+
+Write $Q_6=Q_2\times Q_4$. Retain no edges in the first two directions. In the fiber over an even old vertex place $K$, and over an odd old vertex place its complement. Every square in two old directions is empty. Every mixed square has one retained edge, since its two fiber edges have complementary statuses. Every fiber square has one or three edges. Thus this is a no-two square-free graph with degree one or three at every vertex.
+
+In the stated axis-major convention the resulting mask is
+$\mathtt{999669999969969999966999699999960000000000000000}$.
+It has 64 edges, face histogram $(16,176,0,48,0)$, and 32 vertices of each degree one and three. It fails ordinary saturation. The executable verifies the fiber, constructs the full graph, and checks these statements directly.
+
+This example still satisfies the conjectured cone inequality, with the stronger constant two. Its old-direction contributions are nonpositive on nonnegative vectors. The signed adjacency within each fiber is $\pm A_K$, and $A_K^2=4I$ because all its square products are negative. Summing the fiber spectral bounds therefore gives $u^\mathsf{T}A_Hu\le2\|u\|_2^2$.
+
+
+The same example gives an exact limitation on a decomposition by the Perron spaces of the empty-diagonal graph. Let $C=A_K$, so $C^2=4I$ and $C\mathbf1=2\mathbf1$. Let $Q$ be the ordinary adjacency of $Q_2$, $D$ its parity diagonal, and $P$ the permutation flipping both old coordinates. Then
+$
+ A_H=-Q\otimes I+D\otimes C,\qquad A_H^2=6I+2P\otimes I.
+$
+The graph $B=P\otimes I$ is a disjoint union of edges. On its Perron eigenspace, consisting of functions constant on each opposite old-corner pair, the signed adjacency is
+$
+ \begin{pmatrix}C&-2I\\-2I&-C\end{pmatrix},
+$
+whose square is $8I$. The nonnegative vector $(\mathbf1,0)$ has Rayleigh quotient two in this space. Thus restricting to singular values larger than $\sqrt6$ can retain positive quadratic energy on the nonnegative cone. The replay verifies $A_H^2u=8u$ and $u^\mathsf{T}A_Hu=2\|u\|_2^2$ using integer arithmetic on all 64 vertices.
+
 ## A square-free cone counterexample with two-edge faces
 
 The three-dimensional mask $\mathtt{666}$ retains the six-cycle on vertices $1,2,3,4,5,6$. Its six faces each have two retained edges. For $u$ equal to one on these six vertices and zero on $0,7$,
