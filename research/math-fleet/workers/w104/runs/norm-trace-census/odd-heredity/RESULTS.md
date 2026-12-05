@@ -9,6 +9,7 @@ Put q=2^(hg), where h=5 or 7. Let d_j be the unique exponent modulo q²−1 that
 | 5 | 3 | 14,16,16,14 | Exact full counts |
 | 5 | 4 | ≥20,≥12,≥12,≥20 | Explicit peak fibres from the quadratic subfield |
 | 5 | 5 | ≥10 for all four | Original fibres |
+| 5 | 7 | ≥12 for all four | Direct ten-point orbit and two additional inputs in E |
 | 5 | 8 | ≥12 for all four | Original fibres |
 | 7 | 1 | 8,8,6,6,8,8 | Exact full counts |
 | 7 | 4 | ≥16,≥14,≥16,≥16,≥14,≥16 | Original fibres and degree56-complete-binary.json in the earlier quintic/original packet |
@@ -28,3 +29,7 @@ Run `python3 ../quintic/original/verify_binary.py binary-packets.json` for 276 o
 The earlier quadratic-subfield output count can be made constructive on every original point. With the notation and complete counting formula in ../quintic/GENERAL-ODD.md, choose a trace-one element η in k, let w²+w=η, and choose u in k with u²+u=C+η. Write the squared target as Y=p(u+w). For each counted (r,W) put T=rW. The unique original input is the square root in L of (u+w+T)/(W+T). The separate inputs in E are checked directly. The two ground coefficients of the output identify a specific target. The original permutation and its inverse are then transported to a single ordinary binary polynomial basis and re-evaluated.
 
 In dimension 40 at j=1, eight distinct targets outside k in E attain the restricted peak 20. At j=2, sixteen such targets attain 12. In dimension 24 for h=3, g=4, j=1, eight such targets attain 14. The reciprocal exponents have the same target counts since the correspondence y↦y^(−1/d) preserves E and k. These are exact maxima on E outside k and lower bounds over L. In particular the order-three shifts at ambient degree 24s have at least 14 inputs whenever s is odd and coprime to three. The two order-five shift pairs at degree 40s inherit the bounds 20 and 12 with the orientation rule above. Run `node reconstruct-peaks.mjs` to reproduce the counts, the point sets and the field conversions, or the independent binary verifier on peak-binary.json for all 92 original values.
+
+## Degree 70
+
+The two degree-70 direct searches, at j=1 and 2, each recover ten points in the original relative tower. Two additional points in E solve the Artin–Schreier equation at each common output. Direct evaluation in the binary modulus listed in degree70-binary.json gives twelve original inputs at both exponents and at both reciprocal exponents, 48 values in total. These bounds persist at degree 70s for each odd s coprime to five. The raw tower points are kept as decimal strings to avoid loss of integer precision.
