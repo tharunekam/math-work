@@ -119,4 +119,102 @@ theorem registered_if_all_tops_meet {X : Family m} (v : Fin m) (hX : IsComplex X
 #print axioms W112.InitialTopRelations.old_kernel_iff
 #print axioms W112.InitialTopRelations.registered_if_all_tops_meet
 
+/-- Old chamber coordinates whose cone is a genuinely new top simplex. -/
+def available (X : Family m) (v : Fin m) (p : ℕ) : Family m :=
+  X.filter (fun T => v∉T ∧ T.card=p+1 ∧ insert v T∉X)
+
+/-- The physical complementary row selection. Its source consists solely of
+the old top facets which avoid the marking vertex. -/
+def TopCoordinates (X W : Family m) (v : Fin m) (p : ℕ) : Prop :=
+  ∀ f : Face m → ℤ,∃! d : Face m → ℤ,
+    (IsChain X (p+1) d ∧ (∀ H,v∈H → d H=0)) ∧ ∀ T∈W,bd d T=f T
+
+/-- Selecting integral coordinates for boundaries of the old top chains in
+the deletion finishes the registered extension, in arbitrary degrees and rank.
+The complementary chamber labels are the actual basis of the initial chart. -/
+theorem registered_of_top_coordinates {X W : Family m} (v : Fin m) (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X) (sub : W⊆available X v p)
+    (coords : TopCoordinates X W v p) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=p+1 → s∈Y := by
+  classical
+  let A := available X v p
+  let J := A\W
+  have active (T : Face m) (mem : T∈A) : T∈X ∧ v∉T ∧ T.card=p+1 ∧ insert v T∉X :=
+    Finset.mem_filter.mp mem
+  have domain (T : Face m) (mem : T∈J) := active T (Finset.mem_sdiff.mp mem).1
+  apply registered_of_initial_columns v hX dimX ac domain
+  constructor
+  · intro c hc markC
+    obtain ⟨d,⟨⟨hd,markD⟩,fill⟩,_⟩ := coords c
+    let g : Face m → ℤ := fun t => c t+(-1)*bd d t
+    let f : Face m → ℤ := fun t => if insert v t∈X then 0 else g t
+    have hg : IsChain X p g := by
+      intro t ne
+      by_cases zero : c t=0
+      · exact boundary_is_chain hX hd t (fun z => ne (by simp [g,zero,z]))
+      · exact hc _ zero
+    have old (T : Face m) (mark : v∈T) : g T=0 := by
+      have zz : bd d T=0 := by
+        apply Finset.sum_eq_zero
+        intro j _
+        rw [markD _ (Finset.mem_insert_of_mem mark),mul_zero]
+      simp [g,markC _ mark,zz]
+    have hf : IsChain J p f := by
+      intro t nz
+      have fresh : insert v t∉X := by intro yes; exact nz (by simp [f,yes])
+      have ng : g t≠0 := fun zero => nz (by simp [f,zero])
+      have off : v∉t := fun mark => ng (old _ mark)
+      have hit := hg _ ng
+      have aw : t∉W := by intro wt; exact ng (by simp [g,fill _ wt])
+      exact ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨hit.1,off,hit.2,fresh⟩,aw⟩,hit.2⟩
+    refine ⟨f,hf,?_⟩
+    intro r _ out
+    have equal : bd f r=bd g r := by
+      apply Finset.sum_congr rfl
+      intro j _
+      have absent : insert v (insert j r)∉X := fun yes => out (hX.2 _ yes _
+        (Finset.insert_nonempty _ _) (Finset.insert_subset_insert _ (Finset.subset_insert j r)))
+      simp [f,absent]
+    rw [equal]
+    change bd (fun t => c t+(-1)*bd d t) r=bd c r
+    rw [bd_add_mul,bd_bd]
+    ring
+  · intro c hc zero
+    have old : IsChain X p c := fun t ne => ⟨(domain _ (hc t ne).1).1,(hc t ne).2⟩
+    have markC (T : Face m) (mark : v∈T) : c T=0 := by
+      by_contra ne
+      exact (domain _ (hc T ne).1).2.1 mark
+    obtain ⟨d,hd,fill⟩ := (old_kernel_iff v hX ac old markC).1 zero
+    let e : Face m → ℤ := fun s => if v∈s then 0 else d s
+    have he : IsChain X (p+1) e := fun t ne => hd t (fun z => ne (by simp [e,z]))
+    have marked (s : Face m) (hit : v∈s) : e s=0 := by simp [e,hit]
+    have agree (t : Face m) (ta : t∈A) : bd e t=c t := by
+      obtain ⟨_,off,_,missing⟩ := active _ ta
+      rw [←fill t off]
+      apply Finset.sum_congr rfl
+      intro j _
+      by_cases jv : j=v
+      · subst j
+        have empty : d (insert v t)=0 := by by_contra ne; exact missing (hd _ ne).1
+        simp [e,empty]
+      · have vt : v∉insert j t := fun hit => (Finset.mem_insert.mp hit).elim (Ne.symm jv) off
+        simp [e,vt]
+    obtain ⟨u,_,unique⟩ := coords (fun _ => 0)
+    have eu : e=u := unique e ⟨⟨he,marked⟩,fun t wt => by
+      rw [agree t (sub wt)]
+      by_contra ne
+      exact (Finset.mem_sdiff.mp (hc t ne).1).2 wt⟩
+    have zu : (fun _ : Face m => (0:ℤ))=u := unique _ ⟨⟨fun _ ne => (ne rfl).elim,fun _ _ => rfl⟩,
+      fun _ _ => by simp [bd]⟩
+    have no : e=(fun _ => 0) := eu.trans zu.symm
+    intro t
+    by_contra ne
+    have eq := agree t (Finset.mem_sdiff.mp (hc t ne).1).1
+    rw [no] at eq
+    simp [bd] at eq
+    exact ne eq.symm
+
+#print axioms W112.InitialTopRelations.registered_of_top_coordinates
+
 end W112.InitialTopRelations
