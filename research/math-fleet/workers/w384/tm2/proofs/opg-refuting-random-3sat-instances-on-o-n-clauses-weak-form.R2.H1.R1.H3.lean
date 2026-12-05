@@ -858,7 +858,7 @@ inductive Phase | inputReverse | inputRestore | outputReverse | outputRestore
 
 instance : Fintype Phase where
   elems := {.inputReverse, .inputRestore, .outputReverse, .outputRestore}
-  complete ph := by cases ph <;> decide
+  complete ph := by cases ph <;> first | decide | simp
 
 abbrev Work (m : TM2ComputableAux A A) := Unit ⊕ m.tm.K
 abbrev Alphabet (m : TM2ComputableAux A A) : K ⊕ Work m → Type :=
@@ -944,10 +944,13 @@ theorem entry_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => 
     change base m s j =
       Transfer.data (base m s) (.inl port) (.inr (.inl ())) (s.stk port) [] j
     unfold Transfer.data
-    simp only [Function.update]
     unfold base
+    simp only [Function.update]
     cases j with
-    | inl k => by_cases h : k = port <;> simp_all
+    | inl k =>
+      by_cases h : k = port
+      · subst k; simp <;> rfl
+      · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
@@ -964,14 +967,20 @@ theorem input_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =
     change Transfer.data (base m s) (.inl port) (.inr (.inl ())) [] xs j =
       Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inr (.inr m.tm.k₀)) xs [] j
     unfold Transfer.data clear
-    simp only [Function.update]
     unfold base
+    simp only [Function.update]
     cases j with
-    | inl k => by_cases h : k = port <;> simp_all
+    | inl k =>
+      by_cases h : k = port
+      · subst k; simp <;> rfl
+      · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
-      | inr k => by_cases h : k = m.tm.k₀ <;> simp_all
+      | inr k =>
+        by_cases h : k = m.tm.k₀
+        · subst k; simp <;> rfl
+        · simp_all
 
 theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (xs : List A) :
@@ -984,14 +993,20 @@ theorem output_join (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K 
     change Transfer.data (base m (clear port s)) (.inr (.inr m.tm.k₁)) (.inr (.inl ())) [] xs j =
       Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) xs [] j
     unfold Transfer.data clear
-    simp only [Function.update]
     unfold base
+    simp only [Function.update]
     cases j with
-    | inl k => by_cases h : k = port <;> simp_all
+    | inl k =>
+      by_cases h : k = port
+      · subst k; simp <;> rfl
+      · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
-      | inr k => by_cases h : k = m.tm.k₁ <;> simp_all
+      | inr k =>
+        by_cases h : k = m.tm.k₁
+        · subst k; simp <;> rfl
+        · simp_all
 
 theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (ys : List A) :
@@ -1004,10 +1019,13 @@ theorem return_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
     change Transfer.data (base m (clear port s)) (.inr (.inl ())) (.inl port) [] ys j =
       base m ⟨s.state, Function.update s.stk port ys⟩ j
     unfold Transfer.data clear
-    simp only [Function.update]
     unfold base
+    simp only [Function.update]
     cases j with
-    | inl k => by_cases h : k = port <;> simp_all
+    | inl k =>
+      by_cases h : k = port
+      · subst k; simp <;> rfl
+      · simp_all
     | inr w =>
       cases w with
       | inl u => cases u; simp
@@ -1063,25 +1081,18 @@ theorem load_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A
   · rfl
   · rfl
   · funext j
+    unfold loadCfg Transfer.cfg combined Transfer.data base
+    simp only [Function.update]
     cases j with
-    | inl k =>
-        simp [loadCfg, Transfer.cfg, Transfer.data, combined]
-        rw [Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simp),
-          Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp)]
+    | inl k => simp
     | inr w =>
-        cases w with
-        | inl u =>
-            cases u
-            simp [loadCfg, Transfer.cfg, Transfer.data, combined]
-            rw [Function.update_of_ne (show (.inr (.inl ()) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simp), Function.update_self]
-        | inr k =>
-            by_cases h : k = m.tm.k₀
-            · subst k
-              simp [loadCfg, Transfer.cfg, Transfer.data, combined, initList]
-              rw [Function.update_self]
-            · simp [loadCfg, Transfer.cfg, Transfer.data, combined, initList, h]
-              rw [Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₀) : K ⊕ Work m) by simpa using h),
-                Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp)]
+      cases w with
+      | inl u => cases u; simp
+      | inr k =>
+        by_cases h : k = m.tm.k₀
+        · subst k
+          simp [initList] <;> rfl
+        · simp_all [initList]
 
 theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K => A) σ)
     (ys : List (m.tm.Γ m.tm.k₁)) :
@@ -1091,25 +1102,18 @@ theorem unload_eq (m : TM2ComputableAux A A) (port : K) (s : Store (fun _ : K =>
   · rfl
   · rfl
   · funext j
+    unfold unloadCfg Transfer.cfg combined Transfer.data base
+    simp only [Function.update]
     cases j with
-    | inl k =>
-        simp [unloadCfg, Transfer.cfg, Transfer.data, combined]
-        rw [Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp),
-          Function.update_of_ne (show (.inl k : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₁) : K ⊕ Work m) by simp)]
+    | inl k => simp
     | inr w =>
-        cases w with
-        | inl u =>
-            cases u
-            simp [unloadCfg, Transfer.cfg, Transfer.data, combined]
-            rw [Function.update_self]
-        | inr k =>
-            by_cases h : k = m.tm.k₁
-            · subst k
-              simp [unloadCfg, Transfer.cfg, Transfer.data, combined, haltList]
-              rw [Function.update_of_ne (show (.inr (.inr m.tm.k₁) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp), Function.update_self]
-            · simp [unloadCfg, Transfer.cfg, Transfer.data, combined, haltList, h]
-              rw [Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inl ()) : K ⊕ Work m) by simp),
-                Function.update_of_ne (show (.inr (.inr k) : K ⊕ Work m) ≠ (.inr (.inr m.tm.k₁) : K ⊕ Work m) by simpa using h)]
+      cases w with
+      | inl u => cases u; simp
+      | inr k =>
+        by_cases h : k = m.tm.k₁
+        · subst k
+          simp [haltList] <;> rfl
+        · simp_all [haltList]
 
 theorem callee_runs (m : TM2ComputableAux A A) (port : K)
     (s : Store (fun _ : K => A) σ) (xs : List (m.tm.Γ m.tm.k₀))
