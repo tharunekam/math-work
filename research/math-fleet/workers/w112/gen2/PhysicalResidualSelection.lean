@@ -67,4 +67,52 @@ theorem residual_unit_extends {n p : ℕ} {X : Family m} (dim : m=n+(p+1)+2)
     simpa only [eq,residualMatrix,Matrix.submatrix_apply,Matrix.submatrix_submatrix,
       Function.comp_def,id_eq] using unit
 
+private theorem restricted_sum {C : Type*} [Fintype C] (P : C → Prop) [DecidablePred P]
+    (g : C → ℤ) (zero : ∀ i, ¬P i → g i=0) :
+    (∑ i : Subtype P,g i.val) = ∑ i,g i := by
+  classical
+  let e := Equiv.sumCompl P
+  have vanish (j : {i // ¬P i}) : g j.val=0 := zero j.val j.property
+  calc
+    _ = (∑ i : Subtype P,g i.val) + ∑ j : {i // ¬P i},g j.val := by simp [vanish]
+    _ = ∑ i : Subtype P ⊕ {i // ¬P i},g (e i) := by rw [Fintype.sum_sum_type]; rfl
+    _ = ∑ i,g i := e.sum_comp g
+
+theorem through_apex_zero (a : Fin m) (Y : Family m) (p : ℕ)
+    (r : Missing a Y p) (t : Chamber Y p) (ha : a ∈ t.val) :
+    matrix a Y p r.val t=0 := by
+  apply missing_incidence
+  intro sub
+  have incl : insert a r.val.val ⊆ t.val := Finset.insert_subset ha sub
+  have sz : t.val.card ≤ (insert a r.val.val).card := by
+    rw [Finset.card_insert_of_notMem r.val.property.2,r.val.property.1,t.property.2]
+  have eq := Finset.eq_of_subset_of_card_le incl sz
+  apply r.property
+  change insert a r.val.val ∈ Y
+  rw [eq]
+  exact t.property.1
+
+/-- Every missing-row prescription is obtained integrally using just the
+actual nonapex simplex columns. -/
+theorem residual_surjective {n p : ℕ} {X : Family m} (dim : m=n+(p+1)+2)
+    (a : Fin m) (cx : IsComplex X) (dx : HasDim X n)
+    (vx : ∀ v : Fin m, {v} ∈ X) (ax : Acyclic X) :
+    Function.Surjective (residualMatrix a (fullDual X) p).mulVec := by
+  classical
+  intro f
+  let Y := fullDual X
+  let lift (r : Ridge a p) := if h : ¬Available a Y p r then f ⟨r,h⟩ else 0
+  obtain ⟨z,hz⟩ := ambient_matrix_surjective dim a cx dx vx ax lift
+  refine ⟨fun t => z t.val,?_⟩
+  funext r
+  have prescribed := congrFun hz r.val
+  have val : lift r.val = f r := by simp [lift,r.property]
+  calc
+    _ = ∑ t : OffApex a Y p,matrix a Y p r.val t.val * z t.val := rfl
+    _ = ∑ t : Chamber Y p,matrix a Y p r.val t * z t := by
+      apply restricted_sum (fun t : Chamber Y p => a ∉ t.val)
+      intro t ht
+      rw [through_apex_zero a Y p r t (Classical.byContradiction ht),zero_mul]
+    _ = f r := prescribed.trans val
+
 end W112.PhysicalResidualSelection
