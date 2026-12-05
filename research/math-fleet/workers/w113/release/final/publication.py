@@ -44,8 +44,10 @@ def earlier(paths):
     covered={}
     for start in range(0,len(paths),15):
         group=paths[start:start+15]
-        for api in ("pending","queue"):
-            q=urlencode({"view":"earliest","paths":",".join(group),**({"by":OWNER} if api=="pending" else {})})
+        # The single-PR endpoint always excludes its required 'by' handle. Two
+        # distinct excluded handles recover both our other branches and competitors.
+        for api,excluded in (("pending",OWNER),("pending",UPSTREAM.split("/")[0]),("queue",None)):
+            q=urlencode({"view":"earliest","paths":",".join(group),**({"by":excluded} if excluded else {})})
             req=Request("https://lefttosolve.com/api/"+api+"?"+q,headers={"User-Agent":"W113-math-publisher/1"})
             with urlopen(req,timeout=25) as reply:
                 record=json.load(reply)
@@ -58,7 +60,11 @@ def earlier(paths):
                 found=[p for p in group if p==key or Path(p).stem.lower()==key.lower()]
                 if not found:
                     raise RuntimeError("Unknown target in site priority map")
-                for p in found: covered[p]={"source":api,"record":row}
+                for p in found:
+                    previous=covered.get(p)
+                    if previous and previous["source"]==api=="pending":
+                        if previous["record"]["pr"]<=row["pr"]:continue
+                    covered[p]={"source":api,"record":row}
     return covered
 
 def tree_entries(repo,rev,paths,env):
