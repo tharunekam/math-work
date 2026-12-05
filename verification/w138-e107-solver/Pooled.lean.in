@@ -1,0 +1,39 @@
+def unroll (w : Nat) : Nat → Nat → List Nat
+  | 0, _ => []
+  | n+1, x => if x <= 1 then [] else (x % (2^w)) :: unroll w n (x / (2^w))
+def rice (w : Nat) : Nat → Nat → Nat → List Nat
+  | 0, _, _ => []
+  | n+1, x, prev =>
+    if x <= 1 then [] else
+    let z := ((x ^^^ (x-1))+1).log2-1
+    let u := x >>> (z+1)
+    let v := prev + (z <<< w) + u % (2^w)
+    v :: rice w n (u >>> w) (v+1)
+def decodeRice (fuel x : Nat) := rice (x % 16) fuel (x / 16) 0
+def db (i : Nat) := if i < BOUND then unroll LW BASEMAX (litRead i) else decodeRice LMAX (learnRead (i-BOUND))
+def opp (l : Nat) : Nat := if l % 2 = 0 then l + 1 else l - 1
+def pool (g : Nat) : List Nat := decodeRice PMAX (poolCodeRead g)
+abbrev PoolRow := Nat × Nat × List Nat
+def poolRows (g : Nat) := (pool g).map fun j => (j, (db j).foldl W93Rup.mark 0, db j)
+inductive ScanResult where
+  | done (mask : Nat) (hints : List Nat)
+  | conflict (hints : List Nat)
+def scanPool (bound : Nat) : List PoolRow → Nat → List Nat → ScanResult
+  | [], mask, recent => .done mask recent
+  | (j,bits,_) :: tail, mask, recent =>
+    if j >= bound then scanPool bound tail mask recent else
+    let openBits := bits - (bits &&& mask)
+    if openBits = 0 then .conflict (j :: recent)
+    else if openBits &&& (openBits-1) = 0 then
+      let v := opp openBits.log2
+      if mask.testBit v then scanPool bound tail mask recent
+      else scanPool bound tail (W93Rup.mark mask v) (j :: recent)
+    else scanPool bound tail mask recent
+def reconstruct (bound : Nat) (candidates : List PoolRow) : Nat → Nat → List Nat → List Nat
+  | 0, _, _ => []
+  | n+1, mask, recent =>
+    match scanPool bound candidates mask recent with
+    | .conflict hs => hs.reverse
+    | .done next hs =>
+      if next = mask then [] else reconstruct bound candidates n next hs
+def hints (i : Nat) := reconstruct i (poolRows ((i-BOUND)/GROUP)) NFUEL ((db i).foldl W93Rup.mark 0) []
