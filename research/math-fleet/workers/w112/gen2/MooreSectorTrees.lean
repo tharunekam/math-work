@@ -15,6 +15,7 @@ inductive Grown (w : A → B → ℕ) : Finset A → Finset B → Prop where
 def neighbors (w : A → B → ℕ) (s : Finset A) : Finset B :=
   Finset.univ.filter fun b => ∃ a ∈ s, 0<w a b
 
+omit [Fintype A] [DecidableEq A] [DecidableEq B] in
 private theorem in_neighbors {w : A → B → ℕ} {s : Finset A} {b : B} :
     b∈neighbors w s ↔ ∃ a∈s,0<w a b := by simp [neighbors]
 
@@ -58,10 +59,10 @@ theorem cross_cut (w : A → B → ℕ) {p q : ℕ} (cop : Nat.Coprime p q)
     intro c _ hc
     by_contra nz
     exact h ⟨a,ha,c,hc,b,hb',Nat.pos_of_ne_zero nz⟩
-  have eq := count_rows w row s
-  rw [Finset.sum_congr rfl filled] at eq
-  simp only [Finset.sum_const, nsmul_eq_mul] at eq
-  have hd : p ∣ q*s.card := ⟨(neighbors w s).card,by simpa only [Nat.mul_comm] using eq⟩
+  have eq : s.card * q = (neighbors w s).card * p := by
+    rw [count_rows w row,Finset.sum_congr rfl filled]
+    simp
+  have hd : p ∣ q * s.card := ⟨(neighbors w s).card,by simpa only [Nat.mul_comm] using eq⟩
   have hs := cop.dvd_of_dvd_mul_left hd
   exact (Nat.not_le_of_gt small) (Nat.le_of_dvd pos hs)
 
@@ -69,8 +70,8 @@ theorem cross_cut (w : A → B → ℕ) {p q : ℕ} (cop : Nat.Coprime p q)
 literal spanning tree at every leaf addition. -/
 theorem grow_left (w : A → B → ℕ) {p q : ℕ} (cop : Nat.Coprime p q)
     (row : ∀ a,∑ b,w a b=q) (col : ∀ b,∑ a,w a b=p) (a₀ : A)
-    (i : ℕ) (bound : i+1≤p) :
-    ∃ s : Finset A,∃ t : Finset B,Grown w s t ∧ s.card=i+1 ∧ t.card≤i ∧ t⊆neighbors w s := by
+    (i : ℕ) (bound : i+1 ≤ p) :
+    ∃ s : Finset A,∃ t : Finset B,Grown w s t ∧ s.card=i+1 ∧ t.card ≤ i ∧ t ⊆ neighbors w s := by
   induction i with
   | zero =>
     exact ⟨{a₀},∅,Grown.start a₀,by simp,by simp,Finset.empty_subset _⟩
@@ -82,7 +83,7 @@ theorem grow_left (w : A → B → ℕ) {p q : ℕ} (cop : Nat.Coprime p q)
       · rwa [Finset.insert_eq_of_mem old]
       · exact Grown.add_right tree ha old ab
     refine ⟨insert c s,insert b t,Grown.add_left next hc (Finset.mem_insert_self _ _) cb,?_,?_,?_⟩
-    · rw [Finset.card_insert_of_notMem hc,sz]
+    · rw [Finset.card_insert_of_notMem hc,sz] <;> omega
     · have h := Finset.card_insert_le b t
       omega
     · intro v hv
@@ -92,26 +93,26 @@ theorem grow_left (w : A → B → ℕ) {p q : ℕ} (cop : Nat.Coprime p q)
         exact in_neighbors.mpr ⟨u,Finset.mem_insert_of_mem hu,ok⟩
 
 private theorem grow_right (w : A → B → ℕ) {s : Finset A} {t : Finset B}
-    (tree : Grown w s t) (sub : t⊆neighbors w s) (k : ℕ)
+    (tree : Grown w s t) (sub : t ⊆ neighbors w s) (k : ℕ)
     (enough : t.card+k≤(neighbors w s).card) :
     ∃ u : Finset B,Grown w s u ∧ u.card=t.card+k := by
   induction k with
   | zero => exact ⟨t,tree,by simp⟩
   | succ k ih =>
     obtain ⟨u,grown,size⟩ := ih (by omega)
-    have h : ¬neighbors w s⊆u := by
+    have h : ¬neighbors w s ⊆ u := by
       intro incl
       have cnt := Finset.card_le_card incl
       omega
     obtain ⟨b,hb,hbu⟩ := Finset.not_subset.mp h
     obtain ⟨a,ha,ok⟩ := in_neighbors.mp hb
-    exact ⟨insert b u,Grown.add_right grown ha hbu ok,by rw [Finset.card_insert_of_notMem hbu,size]⟩
+    exact ⟨insert b u,Grown.add_right grown ha hbu ok,by rw [Finset.card_insert_of_notMem hbu,size] <;> omega⟩
 
 /-- Terminal counts that satisfy the capacity inequality and connectivity
 lower bound occur together in an actual connected sector tree. -/
 theorem connected_counts (w : A → B → ℕ) {p q : ℕ} (hp : 0<p) (cop : Nat.Coprime p q)
     (row : ∀ a,∑ b,w a b=q) (col : ∀ b,∑ a,w a b=p) (a₀ : A)
-    (i y : ℕ) (bound : i+1≤p) (space : i≤y) (budget : y*p≤(i+1)*q) :
+    (i y : ℕ) (bound : i+1 ≤ p) (space : i ≤ y) (budget : y*p≤(i+1)*q) :
     ∃ s : Finset A,∃ t : Finset B,Grown w s t ∧ s.card=i+1 ∧ t.card=y := by
   obtain ⟨s,t,tree,sz,tz,sub⟩ := grow_left w cop row col a₀ i bound
   have cap := neighbor_capacity w row col s
