@@ -40,11 +40,11 @@ private theorem grade_stable (b : ℕ) (hb : 2 ≤ b) : grade b = .stable := by
     | succ b => rfl
 
 private theorem core_phase {N : ℕ} {sel : ℕ → Bool} {extra : ℕ → ℕ} (hc : follows N sel extra)
-    (b : ℕ) (l : Stage) (admit : phase l (sel b) 0 (take (N + span extra b)) = true)
+    (b : ℕ) (l : Stage) (entry : phase l (sel b) 0 (take (N + span extra b)) = true)
     (j : ℕ) (hj : j ≤ 14) :
     phase l (sel b) j (take (N + span extra b + j)) = true := by
   induction j with
-  | zero => exact admit
+  | zero => exact entry
   | succ j ih =>
     have hj' : j < 14 := by omega
     have wall := hc b j (by omega)
@@ -53,12 +53,12 @@ private theorem core_phase {N : ℕ} {sel : ℕ → Bool} {extra : ℕ → ℕ} 
     exact tick_admit l (sel b) j hj' _ _ (ih (by omega))
 
 private theorem pad_phase {N : ℕ} {sel : ℕ → Bool} {extra : ℕ → ℕ} (hc : follows N sel extra)
-    (b : ℕ) (l : Stage) (admit : phase l (sel b) 0 (take (N + span extra b)) = true)
+    (b : ℕ) (l : Stage) (entry : phase l (sel b) 0 (take (N + span extra b)) = true)
     (k : ℕ) (hk : k ≤ extra b) :
     phase (advance l) (sel (b + 1)) 0 (take (N + span extra b + 14 + k)) = true := by
   induction k with
   | zero =>
-    exact restart_admit l (sel b) (sel (b + 1)) _ (core_phase hc b l admit 14 (by decide))
+    exact restart_admit l (sel b) (sel (b + 1)) _ (core_phase hc b l entry 14 (by decide))
   | succ k ih =>
     have wall := hc b (14 + k) (by omega)
     rw [if_neg (by omega : ¬ 14 + k < 14)] at wall
