@@ -67,17 +67,18 @@ def painted7 (S : Grid Bool) (i j : Fin 7) : Bool :=
   let q := max i.val j.val
   if p = 2 ∧ 3 ≤ q then !crossing S q else paley (label i) (label j)
 
-def mono7 (S : Grid Bool) (i j k l : Fin 7) : Bool :=
-  sameSix (painted7 S i j) (painted7 S i k) (painted7 S i l)
-    (painted7 S j k) (painted7 S j l) (painted7 S k l)
+def colored7 (color : Bool) (S : Grid Bool) (i j k l : Fin 7) : Bool :=
+  (painted7 S i j == color) && (painted7 S i k == color) && (painted7 S i l == color) &&
+    (painted7 S j k == color) && (painted7 S j l == color) && (painted7 S k l == color)
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 16384 in
-/-- The complete seven-vertex (4,4) avoidance condition is exactly the path
-hitting-and-safety condition, for all sixteen paints. -/
-theorem full_path_model (S : Grid Bool) :
-    (∀ i j k l : Fin 7, i < j → j < k → k < l → mono7 S i j k l = false) ↔
-      pathHitRed S.tl S.tr S.bl S.br = true ∧ pathSafeBlue S.tl S.tr S.bl S.br = true := by
+/-- Check each color separately on all sixteen paints. This identifies the two
+hitting/forbidden families, including the candidates that fail only one color. -/
+theorem full_path_model (color : Bool) (S : Grid Bool) :
+    (∀ i j k l : Fin 7, i < j → j < k → k < l → colored7 color S i j k l = false) ↔
+      (if color then pathHitRed S.tl S.tr S.bl S.br else pathSafeBlue S.tl S.tr S.bl S.br) =
+        true := by
   obtain ⟨a,b,c,d⟩ := S
   decide +revert +kernel
 

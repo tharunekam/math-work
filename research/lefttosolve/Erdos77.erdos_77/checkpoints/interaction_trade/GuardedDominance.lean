@@ -37,7 +37,7 @@ theorem row_eq_keep_or_cost_lt (W : Matrix (Fin n) (Fin n) ℝ)
   | false =>
     have hoff : off = fun _ => true := by
       funext j
-      exact (hdo j).resolve_left (by decide)
+      exact (hdo j).resolve_left (by change false ≠ true; decide)
     subst off
     rcases g with ⟨rfl, rfl, rfl, rfl⟩ | hlt
     · exact Or.inl rfl
