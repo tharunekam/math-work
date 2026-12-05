@@ -1,6 +1,7 @@
 module
 
 public import NumberFieldOpenMass
+public import NormalizedOpenDimension
 
 @[expose] public section
 
@@ -138,5 +139,53 @@ theorem number_ring_factors_eq_one (K : Type) [Field K] [NumberField K]
     principal_open_mass_order_one K a ha
   rw [← mass_eq_of_equiv eR, hmatch, mass_eq_of_equiv eS] at h1
   exact_mod_cast tendsto_nhds_unique hp h1
+
+open OMA.S_mo_361229 ProfiniteDomain.Decomposition
+
+/-- The profinite-completion matching preserves the mass on the actual rings
+obtained by inverting the same rational integer, at every real parameter. -/
+theorem mass_integer_open_eq {R S : Type} [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] (e : profCompl R ≃+* profCompl S)
+    (z : ℤ) : mass (Localization.Away (z : R)) = mass (Localization.Away (z : S)) := by
+  obtain ⟨σ, hσ⟩ := exists_matching_away e z
+  let a := closedPointsLocalizedEquiv R (z : R)
+  let b := closedPointsLocalizedEquiv S (z : S)
+  let τ := (a.trans σ).trans b.symm
+  funext t
+  unfold mass
+  congr 1
+  calc
+    _ = ∑' r : MaximalSpectrum (Localization.Away (z : R)),
+          weight (Localization.Away (z : S)) t (τ r) := by
+      apply tsum_congr
+      intro r
+      obtain ⟨g⟩ := (hσ (a r)).2
+      have hsrc := Nat.card_congr (localizedResidueEquiv R (z : R) r).toEquiv
+      have htgt := Nat.card_congr (localizedResidueEquiv S (z : S) (τ r)).toEquiv
+      have hm : Nat.card (R ⧸ (a r).1.1) = Nat.card (S ⧸ (b (τ r)).1.1) := by
+        rw [show b (τ r) = σ (a r) from b.apply_symm_apply _]
+        exact Nat.card_congr g.toEquiv
+      unfold weight
+      rw [hsrc.symm.trans (hm.trans htgt)]
+    _ = _ := τ.tsum_eq (weight (Localization.Away (z : S)) t)
+
+/-- Domain transfer for rings admitting finite number-ring models on a common
+integer open. The normalized mass forces one target factor, and injectivity of
+localization descends domainhood to the original target. -/
+theorem domain_transfer_of_number_ring_models {R S : Type} [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [IsDomain R]
+    (e : profCompl R ≃+* profCompl S) (z : ℤ) (hz : (z : R) ≠ 0)
+    (K : Type) [Field K] [NumberField K] (a : RingOfIntegers K) (ha : a ≠ 0)
+    (F : ι → Type) [∀ i, Field (F i)] [∀ i, NumberField (F i)]
+    (b : ∀ i, RingOfIntegers (F i)) (hb : ∀ i, b i ≠ 0)
+    (eR : Localization.Away (z : R) ≃+* Localization.Away a)
+    (eS : Localization.Away (z : S) ≃+* (∀ i, Localization.Away (b i))) : IsDomain S := by
+  have hcnt := number_ring_factors_eq_one K a ha F b hb eR eS (mass_integer_open_eq e z)
+  obtain ⟨i, hi⟩ := Fintype.card_eq_one_iff.mp hcnt
+  letI : Unique ι := ⟨⟨i⟩, hi⟩
+  let : IsDomain (Localization.Away (b default)) :=
+    IsLocalization.isDomain_of_le_nonZeroDivisors _ (powers_le_nonZeroDivisors_of_noZeroDivisors (hb default))
+  exact domain_of_target_integer_open e z hz
+    ((eS.trans (RingEquiv.piUnique (fun j => Localization.Away (b j)))).isDomain_iff.mpr inferInstance)
 
 end ProfiniteDomain.FiniteProductMass
