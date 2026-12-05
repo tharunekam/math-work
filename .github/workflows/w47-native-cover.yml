@@ -1,0 +1,56 @@
+name: Check unrestricted four-row covers with independent native bitsets
+on:
+  push:
+    branches: [verification/w47-fibonacci-rectangle-kernel]
+    paths: ['.github/workflows/w47-native-cover.yml']
+permissions:
+  contents: read
+jobs:
+  cover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [controls, shorter, longer]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9dd338e3d2665b0aad2932c4cce84ad8e322c58e
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows
+      - name: Compile the covering search and run exact cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 9dd338e3d2665b0aad2932c4cce84ad8e322c58e
+          dir=research/math-fleet/workers/w47/runs/a154258/index-obstructions/two-ordinary-rows
+          mkdir -p results
+          c++ --version | tee results/compiler.txt
+          c++ -std=c++20 -O3 -march=native -Wall -Wextra -Werror "$dir/cover-search.cpp" -o cover-search
+          run_case() {
+            local name="$1" rows="$2" parity="$3" ceiling="$4" budget="$5"
+            node "$dir/cover-mask-input.mjs" "$rows" "$parity" "$ceiling" "$budget" > results/"$name".masks
+            ./cover-search < results/"$name".masks | tee results/"$name".txt
+          }
+          case "${{ matrix.group }}" in
+            controls)
+              run_case even112 2,3,4,5 0 112 8
+              run_case odd77 2,4,5,7 1 77 11
+              run_case odd80 2,4,5 1 80 10
+              grep -q '^UNSAT ' results/even112.txt
+              grep -q '^UNSAT ' results/odd77.txt
+              grep -q '^UNSAT ' results/odd80.txt ;;
+            shorter)
+              for t in 112 120 128 140; do run_case "odd-$t" 2,4,5,7 1 "$t" 12; done ;;
+            longer)
+              for t in 150 175 200; do run_case "odd-$t" 2,4,5,7 1 "$t" 12; done ;;
+          esac
+          sha256sum results/*.masks | tee results/mask-sha256
+          git rev-parse HEAD > results/source
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w47-four-row-native-${{ matrix.group }}
+          path: results
