@@ -175,8 +175,7 @@ def count (n : ℕ) [NeZero n] (label : Entries (ZMod n) → ℕ) (d : ℕ) : �
 
 theorem layers {n : ℕ} [NeZero n] {label : Entries (ZMod n) → ℕ}
     (t : Checks label) (d : ℕ) : layerSize n d = count n label d := by
-  rw [layerSize_eq_label t, Nat.card_eq_fintype_card, Fintype.card_subtype]
-  rfl
+  simpa only [count, Nat.card_eq_fintype_card, Fintype.card_subtype] using layerSize_eq_label t d
 
 theorem extinct {n : ℕ} [NeZero n] {label : Entries (ZMod n) → ℕ}
     (t : Checks label) {D d : ℕ} (top : ∀ q, det q=1 → label q ≤ D) (hd : D<d) :
@@ -188,6 +187,26 @@ theorem extinct {n : ℕ} [NeZero n] {label : Entries (ZMod n) → ℕ}
     omega⟩
   exact Nat.card_of_isEmpty
 
+/-- Finite comparisons suffice for the full infinite unimodality statement
+once the certificate bounds every label by D. -/
+theorem unimodal_of_finite_checks {n : ℕ} [NeZero n] {label : Entries (ZMod n) → ℕ}
+    (t : Checks label) (peak D : ℕ)
+    (top : ∀ q, det q=1 → label q ≤ D)
+    (rise : ∀ i : Fin peak, count n label i ≤ count n label ((i:ℕ)+1))
+    (fall : ∀ i : Fin (D+1), peak ≤ (i:ℕ) → count n label ((i:ℕ)+1) ≤ count n label i) :
+    ∃ m : ℕ, (∀ d<m, layerSize n d ≤ layerSize n (d+1)) ∧
+      (∀ d≥m, layerSize n (d+1) ≤ layerSize n d) := by
+  refine ⟨peak,?_,?_⟩
+  · intro d hd
+    simpa only [layers t] using rise ⟨d,hd⟩
+  · intro d hd
+    by_cases h : d ≤ D
+    · simpa only [layers t] using fall ⟨d,by omega⟩ hd
+    · have hz := extinct t top (d:=d+1) (by omega : D<d+1)
+      rw [hz]
+      exact Nat.zero_le _
+
+#print axioms unimodal_of_finite_checks
 #print axioms read_det
 #print axioms read_injective
 #print axioms certificate
