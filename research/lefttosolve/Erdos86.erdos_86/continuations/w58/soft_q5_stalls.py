@@ -55,4 +55,14 @@ repair=axis_replay(H51,2,True)
 assert repair['bestSize']==51 and repair['bestEmpty']==0 and repair['deletions']==1
 stall=[axis_replay(H52,i,False) for i in range(N)]
 assert all(a['bestSize']==52 and a['bestEmpty']==1 for a in stall)
-print(json.dumps({'edgeEncoding':'direction first, increasing lower endpoint','old51':{'mask':hex(H51),'empty':empty_faces(H51),'softRepair':repair},'new52':{'mask':hex(H52),'empty':empty_faces(H52),'axes':stall}},indent=2))
+neutral=[]
+prev=H52
+for i,mask,empty in [(0,'d6bc6e7a9b97f59b5bf9',1),(3,'d6bc697e9b97f59b5bf9',0)]:
+    g=int(mask,16)
+    added=[e for j,e in enumerate(EDGES) if (g&~prev)>>j&1]
+    deleted=[e for j,e in enumerate(EDGES) if (prev&~g)>>j&1]
+    assert squarefree(g) and g.bit_count()==prev.bit_count()==52
+    assert len(empty_faces(g))==empty and all(j==i for v,j in added)
+    neutral.append(dict(axis=i,mask=hex(g),edges=g.bit_count(),empty=empty_faces(g),added=added,deleted=deleted))
+    prev=g
+print(json.dumps({'edgeEncoding':'direction first, increasing lower endpoint','old51':{'mask':hex(H51),'empty':empty_faces(H51),'softRepair':repair},'new52':{'mask':hex(H52),'empty':empty_faces(H52),'axes':stall,'neutralEscape':neutral}},indent=2))

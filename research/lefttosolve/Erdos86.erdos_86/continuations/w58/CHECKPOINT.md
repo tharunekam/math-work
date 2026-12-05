@@ -55,3 +55,9 @@ Recovered the generation-3 local block-surgery result and strengthened its Q2 co
 ## 2026-12-05: soft coordinate finite boundary
 
 See [soft_q5_stalls.md](soft_q5_stalls.md) and exact replay files. Soft deletion repair overcomes the 51-edge hard stall without loss, but a new 52-edge graph has no strict lexicographic improvement by any soft one-axis move, verified over 5 x 65536 crossing assignments and all optimal deletion choices. This is not a global extremizer. Remaining target: weighted sweep or another global extremizer-specific normalization, not unconditional strict descent. Local replay passed. Remote CI pending.
+
+## 2026-12-05: neutral soft escape and exclusive handoff
+
+The 52-edge strict soft stall admits a two-step lossless neutral escape: axis 0 (one horizontal deletion), then axis 3, yielding the covered 52-edge graph 0xd6bc697e9b97f59b5bf9. Exact actual graph replay passed locally. The branch-triggered workflows for the previous substantive checkpoints are queued, not certified: 47507426785, 47507426794, 47507426729, 47508300745. Archive completed logs, hashes, pins and axiom checks; fix any actual Lean error. Query push runs at this handoff commit for the updated neutral witness replay. See receipts/20261205T1016Z-pending.json. No root solution or publication.
+
+Next: exploit global extremality to control weighted soft sweep cost, possibly using neutral escape paths and robust Hall matching. This finite example shows why strict one-step descent cannot be a required intermediate condition. The canonical root remains equivalent to CofinalSparseWitnesses. This exclusive handoff retains registry generation 5; acquire by expected-head HANDOFF -> RUNNING on the worker branch after checking live registry ownership.
