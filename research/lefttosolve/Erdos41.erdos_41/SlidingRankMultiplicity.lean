@@ -35,7 +35,7 @@ theorem count (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.U
     have bound := nd.length_le_of_subset (l₂:=List.range (2*J+1)) (fun _ h => (pick_mem.mp h).1)
     rw [List.length_range] at bound
     have end_ := Nat.le_mul_of_pos_right (2097152*D) (Nat.succ_pos K)
-    omega
+    exact Nat.le_trans (by omega : (rare f K p J).length≤2097152*D) end_
   let B := J/4+1
   let U := fun c => J+(c+1)*B
   let bucket := fun v => (v-J)/B
@@ -98,6 +98,7 @@ theorem count (f : Nat → Nat) (inc : Increasing f) (valid : ListTripleBridge.U
     | nil => simp [WideDyadicHarmonic.measure]
     | cons c ls ih =>
       change (ys c).length+WideDyadicHarmonic.measure ls _≤(ls.length+1)*cost
+      have current := pay c
       rw [Nat.succ_mul]; omega
   have len : dst.length≤4*cost := by
     rw [WideDyadicHarmonic.family_measure]
