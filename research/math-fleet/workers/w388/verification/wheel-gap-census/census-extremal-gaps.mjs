@@ -1,3 +1,5 @@
+import { pathToFileURL } from 'node:url';
+
 // Exact CRT count of the extremal gaps in the 71# and 73# wheels.
 // Run with Node 20 or newer: node census-extremal-gaps.mjs
 // The optional --reverse-pair swaps primes 11 and 13 as an independent traversal.
@@ -87,7 +89,7 @@ function countClass(q, halfWidth, requireRightUnit, class3, class5, swap) {
   return { class3, class5, holes: holes.length, states: visited, counts: counts.map(String) };
 }
 
-function census(q, width, requireRightUnit, swap) {
+export function census(q, width, requireRightUnit, swap = false) {
   const half = width / 2;
   const cases = [];
   for (let class3 = 1; class3 < 3; class3++) {
@@ -104,13 +106,15 @@ function census(q, width, requireRightUnit, swap) {
   return { q, width, rightUnit: requireRightUnit, cases, total: total.map(String) };
 }
 
-const swap = process.argv.includes('--reverse-pair');
-for (const [q, width, expected] of [[71, 174, '0,52,0'], [73, 190, '0,0,24']]) {
-  for (const rightUnit of [true, false]) {
-    const result = census(q, width, rightUnit, swap);
-    if (result.total.join(',') !== (rightUnit ? expected : '0,0,0')) {
-      throw Error('Unexpected CRT census: ' + JSON.stringify(result));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const swap = process.argv.includes('--reverse-pair');
+  for (const [q, width, expected] of [[71, 174, '0,52,0'], [73, 190, '0,0,24']]) {
+    for (const rightUnit of [true, false]) {
+      const result = census(q, width, rightUnit, swap);
+      if (result.total.join(',') !== (rightUnit ? expected : '0,0,0')) {
+        throw Error('Unexpected CRT census: ' + JSON.stringify(result));
+      }
+      console.log(JSON.stringify(result));
     }
-    console.log(JSON.stringify(result));
   }
 }

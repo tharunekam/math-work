@@ -1,0 +1,53 @@
+{
+  "source_commit": "ab5feee47af7b13d4140e9fb0eac58e17d980d2f",
+  "node": "v24.22.3",
+  "sources": {
+    "census-extremal-gaps.mjs": {
+      "git_blob": "74a53bf37908bea3aa77244f8ac7027496954f55",
+      "sha256": "591ad049a5ddaf0510f1ac8eac7e6d48ee49100463e26190b6ed2cf003229421"
+    },
+    "extremal-structure.mjs": {
+      "git_blob": "054185b59d06a5bf67b90bcfbbcfa475e450f758",
+      "sha256": "f42ed63fefe8f68c37a12110462c0e9c15b7d5d02932f93208e2fe89dc637341"
+    },
+    "extremal-census/maximum-starts-73.json": {
+      "git_blob": "9ee627acf5b678a473a50aecc66cc229ab2dc48b",
+      "sha256": "b2a3ef599922d989e02171c6e054ec120d49c4d9d559a1cfeffbf2bb3d09118f"
+    }
+  },
+  "checks": [
+    {
+      "argv": [
+        "node",
+        "census-extremal-gaps.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "25c41bb3397eb8a05c834a61da212f944926e261265cb993b613352bdd31a901",
+      "archived_stdout": "default.jsonl",
+      "records": 4
+    },
+    {
+      "argv": [
+        "node",
+        "--max-old-space-size=80",
+        "census-extremal-gaps.mjs",
+        "--reverse-pair"
+      ],
+      "exit": 0,
+      "stdout_sha256": "37a99085437420693a50715227b84560c1b45eb82d76fbc32f65cc66aca1d930",
+      "archived_stdout": "reverse-pair.jsonl",
+      "records": 4
+    },
+    {
+      "argv": [
+        "node",
+        "extremal-structure.mjs"
+      ],
+      "exit": 0,
+      "stdout_sha256": "e4af01937af937e51f00306b9ca694d8db42ad24988964c8251f639031c9699e",
+      "archived_stdout": "structure.jsonl",
+      "records": 9
+    }
+  ],
+  "resource_retry": "An uncapped Node run of the alternate order on the refactored source was killed by the shared host. The capped run returned exit zero and was byte-identical to the earlier independently successful native traversal."
+}
