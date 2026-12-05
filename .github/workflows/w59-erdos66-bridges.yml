@@ -1,0 +1,73 @@
+name: Erdős 66 certificate bridges
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos66/bridges/*.lean'
+      - '.github/workflows/w59-erdos66-bridges.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w59-erdos66-bridges
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/bridges
+          path: evidence
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - name: Install pinned Lean and restore imported modules
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          curl -fsSL --retry 2 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum -c
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          lean --version
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build +FormalConjecturesUtil
+          mkdir -p .lake/build/lib/lean/FormalConjectures/ErdosProblems
+          lake env lean -o .lake/build/lib/lean/FormalConjectures/ErdosProblems/66.olean FormalConjectures/ErdosProblems/66.lean
+      - name: Compile each bridge and audit axioms
+        working-directory: formal
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$GITHUB_SHA"
+          git rev-parse HEAD
+          failed=0
+          for file in "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w59/runs/20261205-erdos66"/bridges/*.lean; do
+            sha256sum "$file"
+            if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
+            echo "lake env lean -DwarningAsError=true $file"
+            audit="$RUNNER_TEMP/$(basename "$file").log"
+            if lake env lean -DwarningAsError=true "$file" 2>&1 | tee "$audit" && python - "$audit" <<'PY'
+          import pathlib, re, sys
+          output = pathlib.Path(sys.argv[1]).read_text()
+          reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", output)
+          assert reports, "missing #print axioms report"
+          assert all(set(re.findall(r"[\w.]+", names)) <= {"propext", "Classical.choice", "Quot.sound"} for names in reports), reports
+          PY
+            then
+              echo "exit 0: $file"
+            else
+              failed=1
+            fi
+          done
+          exit "$failed"
