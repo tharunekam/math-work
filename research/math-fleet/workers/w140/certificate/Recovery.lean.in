@@ -1,0 +1,52 @@
+/-- Incidence columns and binary digits of the initial clause lengths.
+The recovered trace is a search aid. Every antecedent is checked by `W93Rup.run`. -/
+def recoveryIndex : Array Nat × Array Nat := Id.run do
+  let mut occ := Array.replicate NUM_LITERALS 0
+  let mut planes := Array.replicate NUM_PLANES 0
+  for i in [:NUM_ROWS] do
+    let bit := (1 : Nat) <<< i
+    let row := db i
+    for lit in row do
+      occ := occ.modify lit (fun old => old ||| bit)
+    for pos in [:NUM_PLANES] do
+      if row.length.testBit pos then
+        planes := planes.modify pos (fun old => old ||| bit)
+  return (occ, planes)
+
+def differenceBits (a b : Nat) := a ^^^ (a &&& b)
+
+structure SearchMask where
+  allowed : Nat
+  falsified : Nat
+  counts : Array Nat
+
+def falsifyLiteral (occ : Array Nat) (state : SearchMask) (lit : Nat) : SearchMask := Id.run do
+  if state.falsified.testBit lit then return state
+  let mut planes := state.counts
+  let mut borrow := occ.getD lit 0
+  for pos in [:NUM_PLANES] do
+    let old := planes.getD pos 0
+    planes := planes.set! pos (old ^^^ borrow)
+    borrow := differenceBits borrow old
+  return ⟨differenceBits state.allowed (occ.getD (opp lit) 0),
+    state.falsified ||| ((1 : Nat) <<< lit), planes⟩
+
+def recoverHints (occ : Array Nat) : Nat → SearchMask → List Nat
+  | 0, _ => []
+  | fuel + 1, state =>
+    let candidates := ((List.range (NUM_PLANES-1)).foldl
+      (fun live pos => differenceBits live (state.counts.getD (pos+1) 0)) state.allowed)
+    let conflict := differenceBits candidates (state.counts.getD 0 0)
+    if conflict != 0 then [conflict.log2]
+    else if candidates = 0 then []
+    else
+      let j := candidates.log2
+      match (db j).find? (fun lit => !state.falsified.testBit lit) with
+      | none => []
+      | some lit => j :: recoverHints occ fuel (falsifyLiteral occ state (opp lit))
+
+def hints (i : Nat) : List Nat :=
+  let matrix := recoveryIndex
+  let initial : SearchMask := ⟨((1 : Nat) <<< i) - 1, 0, matrix.2⟩
+  let state := (db i).foldl (falsifyLiteral matrix.1) initial
+  recoverHints matrix.1 NUM_LITERALS state
