@@ -189,9 +189,20 @@ def check_final(request, source_dir, upstream, formal, out):
     return {"mode": "final", "file": proof, "theorem": result["theorem"], "target": result["target"]}
 
 
+def verify_requested_environment(request, out):
+    expected = request.get("expected_environment")
+    if expected is None:
+        return
+    for field, filename in (("upstream", "upstream-commit.txt"),
+                            ("formal_conjectures", "formal-commit.txt"),
+                            ("mathlib", "mathlib-commit.txt")):
+        require((out / filename).read_text().strip() == expected[field], f"Unexpected {field} commit")
+    require(expected["lean_commit"] in (out / "lean-version.txt").read_text(), "Unexpected Lean compiler")
+
 def main():
     worker, upstream, formal, out = map(lambda p: Path(p).resolve(), sys.argv[1:])
     request = json.loads((worker / "hosted-check/request.json").read_text())
+    verify_requested_environment(request, out)
     source_dir = under(worker, request["source_dir"])
     mode = request["mode"]
     require(mode in {"helpers", "final"}, f"Unknown request mode: {mode}")

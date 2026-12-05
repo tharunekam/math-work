@@ -1,6 +1,5 @@
 import FleetHelpers.GiraudPermutation
 import FleetHelpers.RandomRestriction
-import Mathlib.Tactic.FinCases
 
 /-! Ten independent vertex and pair labels determine the Giraud pattern on a quartet. -/
 
@@ -31,7 +30,8 @@ noncomputable def coordinates {V : Type*} [DecidableEq V] (f : Fin 4 ↪ V) : Fi
   have inv (i : Fin 4) : g (f i) = i := Function.leftInverse_invFun f.injective i
   let back : Label V → Label (Fin 4) := Sum.map g (Finset.image g)
   have recover (i : Fin 10) : back (slot f i) = slot id i := by
-    fin_cases i <;> simp [slot,back,inv]
+    have hi : i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 ∨ i = 5 ∨ i = 6 ∨ i = 7 ∨ i = 8 ∨ i = 9 := by omega
+    rcases hi with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp [slot,back,inv]
   refine ⟨slot f,?_⟩
   intro i j he
   apply slot_injective
@@ -62,8 +62,12 @@ noncomputable def enumEquiv {V : Type*} {m : ℕ} (E : Finset V) (f : Fin m ↪ 
   · intro i j h
     exact f.injective (congrArg Subtype.val h)
   · intro x
-    obtain ⟨i,_,hx⟩ := mem_map.mp (hf.symm ▸ x.property)
+    have hxmem : x.val ∈ univ.map f := by rw [hf]; exact x.property
+    obtain ⟨i,_,hx⟩ := mem_map.mp hxmem
     exact ⟨i,Subtype.ext hx⟩
+
+@[simp] theorem enumEquiv_apply_val {V : Type*} {m : ℕ} {E : Finset V} (f : Fin m ↪ V)
+    (hf : univ.map f = E) (i : Fin m) : (enumEquiv E f hf i).val = f i := rfl
 
 theorem bad_iff {V : Type*} [DecidableEq V] (φ : Label V → Bool) (f : Fin 4 ↪ V) :
     Bad φ (univ.map f) ↔ value φ f = true := by
@@ -74,7 +78,11 @@ theorem bad_iff {V : Type*} [DecidableEq V] (φ : Label V → Bool) (f : Fin 4 �
     let p := a.trans b.symm
     have eq : (g : Fin 4 → V) = (f : Fin 4 → V) ∘ p := by
       funext i
-      exact (congrArg Subtype.val (b.apply_symm_apply (a i))).symm
+      change g i = f (b.symm (a i))
+      calc
+        g i = (a i).val := (enumEquiv_apply_val g hg i).symm
+        _ = (b (b.symm (a i))).val := (congrArg Subtype.val (b.apply_symm_apply (a i))).symm
+        _ = f (b.symm (a i)) := enumEquiv_apply_val f rfl _
     rw [eq,value_perm] at yes
     exact yes
   · intro h

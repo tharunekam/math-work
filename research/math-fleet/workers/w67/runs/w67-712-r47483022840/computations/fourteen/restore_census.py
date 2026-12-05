@@ -13,7 +13,8 @@ def restore(out, archives):
     accepted = set()
     for path in archives:
         with gzip.open(path, "rt") as stream:
-            records = json.load(stream)
+            raw = re.fullmatch(r"(map_s[0-9]+e[0-9]+)\.txt\.gz", path.name)
+            records = {raw[1]: stream.read().splitlines()} if raw else json.load(stream)
         for key, rows in records.items():
             match = re.fullmatch(r"(map_)?s([0-9]+)e([0-9]+)", key)
             if not match or key in accepted:
