@@ -1,4 +1,4 @@
-import Std
+import Init
 
 namespace CayleyGrowth.StridedUnimodality
 
@@ -91,7 +91,10 @@ theorem strided_of_expansion (f ball outside : Nat → Nat) (median m t : Nat)
     intro x y h
     induction h with
     | refl => omega
-    | @step y _ ih => have hs := outside_succ y; omega
+    | @step y _ ih =>
+      change outside (y+1) ≤ outside x
+      have hs := outside_succ y
+      omega
   apply unimodal_at_stride f median (t+1) (by omega) _ _ r
   · intro d hd
     have step : ∀ i, i < t → m * ball (d+i) + ball d ≤ m * ball (d+(i+1)) := by
@@ -124,6 +127,7 @@ theorem strided_of_expansion (f ball outside : Nat → Nat) (median m t : Nat)
     have hb := after d hd
     have hc := Nat.le_of_mul_le_mul_left (Nat.le_trans ha hb) hm
     have hs := outside_succ (d+t)
+    change f ((d+t)+1) ≤ f d
     omega
 
 end CayleyGrowth.StridedUnimodality
