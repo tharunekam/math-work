@@ -1,5 +1,7 @@
 import DyadicEnvelope
 
+/-! A kernel-checked finite witness for 65 consecutive ordered-sum rows. -/
+
 open AdditiveCombinatorics Finset
 
 namespace Erdos66Certificates.FiniteSample

@@ -1,5 +1,7 @@
 import DyadicEnvelope
 
+/-! A fixed 2048-position witness already exceeds the required count on row 2080. -/
+
 open AdditiveCombinatorics Finset
 
 namespace Erdos66Certificates.Prefix2048

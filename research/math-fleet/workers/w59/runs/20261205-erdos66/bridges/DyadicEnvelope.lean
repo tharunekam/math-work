@@ -3,6 +3,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Data.Nat.Sqrt
 import Mathlib.Tactic
 
+/-! An analytic bridge from the finite search's integer envelope to the
+natural-logarithm limit in Erdős Problem 66. -/
+
 open AdditiveCombinatorics Filter
 open scoped Topology
 
@@ -73,15 +76,17 @@ theorem tendsto_of_dyadic_rows (r : ℕ → ℕ)
     have hbnd : B*(2*(s : ℝ)+4) ≤ 2*x := by
       nlinarith [sq_nonneg ((s : ℝ) - B)]
     have hstrict : 2*x < B*(ε*x) := by rw [← mul_assoc, hBε]; linarith
-    have hnum := (mul_lt_mul_left hB).mp
-      ((mul_le_mul_of_nonneg_left herr hB.le).trans_lt (hbnd.trans_lt hstrict))
+    have hprod := (mul_le_mul_of_nonneg_left herr hB.le).trans_lt (hbnd.trans_lt hstrict)
+    have hnum : |(r n : ℝ) - 2*x| < ε*x := by
+      by_contra! hbad
+      exact (not_le_of_gt hprod) (mul_le_mul_of_nonneg_left hbad hB.le)
     change dist ((r n : ℝ)/x) 2 < ε
     have hid : (r n : ℝ)/x - 2 = ((r n : ℝ) - 2*x)/x := by
       field_simp [ne_of_gt hxpos]
     rw [Real.dist_eq, hid, abs_div, abs_of_pos hxpos, div_lt_iff₀ hxpos]
     exact hnum
   have hlog : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num : (1 : ℝ) < 2)).ne'
-  simpa only [Real.logb, div_div_eq_div_mul, div_mul_cancel₀ _ hlog] using
+  simpa only [Real.logb, div_div, div_mul_cancel₀ _ hlog] using
     hbase.div_const (Real.log 2)
 
 theorem erdos66_of_dyadic_rows (A : Set ℕ)

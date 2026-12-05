@@ -1,6 +1,8 @@
 import FiniteCompactness
 import DyadicEnvelope
 
+/-! Unbounded finite witnesses imply the registered Erdős 66 theorem. -/
+
 open AdditiveCombinatorics Finset
 
 namespace Erdos66Certificates

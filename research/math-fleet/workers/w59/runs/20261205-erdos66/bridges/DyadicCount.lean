@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«66»
 
+/-! Classify ordered summands on the first interval above a frozen prefix. -/
+
 open AdditiveCombinatorics Finset
 
 namespace Erdos66Certificates
