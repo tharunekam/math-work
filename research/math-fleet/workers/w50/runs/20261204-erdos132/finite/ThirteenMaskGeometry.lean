@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Finset.Prod
+import Mathlib.Data.Fintype.Fin
 import ThirteenMatchingsCore
 
 namespace Erdos132.ThirteenMatchings
