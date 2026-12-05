@@ -118,6 +118,13 @@ private theorem class_update (m k : Nat) (i : V) (high : 2^(i.val+1) ∣ m) :
     by_cases hk : capacity0 i.val = k <;>
       simp [selectedClass, MaskBits.insert_bits m i.val j.val high, hne, hk, point, hj, Pi.add_apply]
 
+private theorem counts_congr {a b c d e f g a' b' c' d' e' f' g' : Nat}
+    (ha : a = a') (hb : b = b') (hc : c = c') (hd : d = d')
+    (he : e = e') (hf : f = f') (hg : g = g') :
+    Counts.mk a b c d e f g = Counts.mk a' b' c' d' e' f' g' :=
+  match ha, hb, hc, hd, he, hf, hg with
+  | rfl, rfl, rfl, rfl, rfl, rfl, rfl => rfl
+
 /-- Adding one previously absent original vertex has exactly the seven count increments
 used by the descending certificate. This identity also holds when that vertex is the pivot. -/
 theorem maskCounts_insert (m : Nat) (p i : V) (high : 2^(i.val+1) ∣ m) :
@@ -133,8 +140,8 @@ theorem maskCounts_insert (m : Nat) (p i : V) (high : 2^(i.val+1) ∣ m) :
   rw [class_update m 1 i high, class_update m 0 i high]
   rcases classes i with hc | hc <;>
     simp [hc, insert, statistics, add_left, add_right, Pi.add_apply, Finset.sum_add_distrib,
-      point_sum, pp, Counts.mk.injEq] <;>
-    (repeat' apply And.intro) <;> omega
+      point_sum, pp] <;>
+    (first | apply counts_congr | skip) <;> (repeat' apply And.intro) <;> omega
 
 end
 end VegaRayPolicies
