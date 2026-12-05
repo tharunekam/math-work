@@ -19,7 +19,7 @@ theorem periodKernel_eq_sine {n x : ℝ} (hn : 0 < n) (hx : 0 < x) (hxn : x ≤ 
   unfold periodKernel
   rw [kernel_eq_loss hx.ne', Real.sinc_of_ne_zero h0.ne']
   field_simp [hs.ne', hx.ne', hn.ne', Real.pi_ne_zero]
-  <;> ring
+
 
 theorem reflected_loss (n : ℕ) (x : ℝ) : endpointLoss ((n:ℝ)-x) = endpointLoss x := by
   unfold endpointLoss
@@ -43,11 +43,11 @@ theorem duplicated_integrand {n : ℕ} (hn : 0 < n) {x : ℝ}
   have hneg : π*((n:ℝ)-x)/(2*(n:ℝ)) = π/2-y := by
     dsimp [y]
     field_simp [hn'.ne']
-    <;> ring
+
   have hd : π*x/(n:ℝ) = 2*y := by
     dsimp [y]
     field_simp [hn'.ne']
-    <;> ring
+
   rw [periodKernel_eq_sine h2 hx (by linarith),
     periodKernel_eq_sine h2 (by linarith : (0:ℝ) < (n:ℝ)-x) (by linarith),
     periodKernel_eq_sine hn' hx hx', reflected_loss, hneg, hd,
@@ -64,7 +64,7 @@ theorem duplicated_integrand {n : ℕ} (hn : 0 < n) {x : ℝ}
     _ = _ := by
       rw [hfrac]
       field_simp [hn'.ne', hs.ne', hc.ne']
-      <;> ring
+
 
 theorem duplicated_integral {n : ℕ} (hn : 0 < n) :
     (∫ x in 0..(n:ℝ), periodKernel (2*(n:ℝ)) x) =
@@ -72,7 +72,8 @@ theorem duplicated_integral {n : ℕ} (hn : 0 < n) :
   have hp : 0 < (n:ℝ) := by exact_mod_cast hn
   let f := periodKernel (2*(n:ℝ))
   have hF : IntervalIntegrable f volume 0 (n:ℝ) := by
-    convert periodKernel_integrable (show (0:ℝ) < 2*(n:ℝ) by positivity) using 1 <;> ring
+    convert periodKernel_integrable (show (0:ℝ) < 2*(n:ℝ) by positivity) using 1
+    ring
   have hI : IntervalIntegrable f volume 0 ((n:ℝ)/2) := by
     apply hF.mono_set
     rw [uIcc_of_le (by positivity), uIcc_of_le hp.le]
