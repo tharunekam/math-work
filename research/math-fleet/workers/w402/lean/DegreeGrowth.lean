@@ -23,7 +23,7 @@ theorem mark_two {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj
   apply ordinary v
   intro h
   have inside := extend h
-  simpa [hp, va, vb] using inside
+  simp [hp, va, vb] at inside
 
 /-- Any list of names shorter than the degree misses an actual neighbor.
 Previously excluded names can be arbitrary and can repeat. -/
@@ -59,6 +59,7 @@ theorem grow_one {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj
       exact old (eq.trans bw ▸ ha)
     have bound := Finset.card_le_univ (xs ++ [w]).toFinset
     rw [List.toFinset_card_of_nodup fresh, List.length_append] at bound
-    exact Or.inr ⟨w, old, edge, unused, fresh, by simpa using bound⟩
+    change xs.length + 1 ≤ Fintype.card V at bound
+    exact Or.inr ⟨w, old, edge, unused, fresh, by omega⟩
 
 end W402
