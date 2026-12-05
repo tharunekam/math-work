@@ -46,7 +46,7 @@ noncomputable def graphScore {N : ℕ} (G : SimpleGraph (Fin N)) :=
 theorem guaranteed_le_graphScore {N : ℕ} (G : SimpleGraph (Fin N)) :
     guaranteed N≤graphScore G :=by
   rcases clique_or_compl_of_classicalRamsey_le_card G (guaranteed N) (guaranteed N) Finset.univ
-      (by simpa only [Finset.card_univ,Fintype.card_fin] using at_guaranteed N) with
+      (by simpa only [Finset.card_univ,Fintype.card_fin,SimpleGraph.diagonalRamsey] using at_guaranteed N) with
     ⟨S,_,hit⟩|⟨S,_,hit⟩
   · have h : guaranteed N≤G.cliqueNum:=by simpa only [hit.card_eq] using hit.isClique.card_le_cliqueNum
     exact h.trans (le_max_left _ _)
