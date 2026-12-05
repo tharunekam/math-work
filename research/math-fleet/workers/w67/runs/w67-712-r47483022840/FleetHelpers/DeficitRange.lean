@@ -46,6 +46,7 @@ theorem normalizedConstant_mem (r : ℕ) (hr : 2 ≤ r) (d : ℕ → ℝ) (diago
     · simp [diagonal]
     · exact decaen k strict
   refine ⟨le_csInf ⟨_,point⟩ lower,?_⟩
+  change sInf S ≤ ((r-1 : ℕ) : ℝ)^(r-1)
   have at_r := csInf_le (show BddBelow S from ⟨_,lower⟩) point
   simpa only [normalizedDeficit,diagonal,sub_zero,mul_one] using at_r
 

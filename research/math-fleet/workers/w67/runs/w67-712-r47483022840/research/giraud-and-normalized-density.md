@@ -1,0 +1,7 @@
+# The normalized complete-hypergraph deficit
+
+For fixed uniformity r, write d(k,r) for the registered density and scale its complement by (k−1)^(r−1). Sidorenko proves the resulting asymptotic coefficient exists and equals the infimum over k in [On Turán numbers of the complete 4-graphs, §1](https://arxiv.org/abs/2009.12955). Our scale is r! times his. The balanced join, scalar convergence and range lemmas in this directory implement this argument. The archive retains separate receipts for the component theorems and final wrappers.
+
+Giraud's construction for r=4, k=5 uses independent fair bits on vertices and unordered pairs. All 5-sets contain a missing quartet. Of the 1,024 four-vertex labelings, 320 are missing. These two computations and invariance under every vertex permutation passed the pinned kernel. GiraudLabels, GiraudDensity and GiraudJoin assemble the ambient counting and the implications for larger clique orders. Their full verification is still in progress at this checkpoint. The 11/16 bound is published in §2 of the same paper.
+
+The separate order-fourteen computation has a standalone native reproduction path. In a disposable directory compile orbits.cpp with a C++20 compiler and run enumerate_orders.py with maximum order and per-stage node budget. To audit the saved positive examples directly, use `python3 check_examples.py order6-10.json.gz order11.json.gz`. This also checks all 1,024 five-vertex families. Both the upper bound and the classification at later orders require continued verification.
