@@ -38,7 +38,7 @@ private theorem shift_by_coeff (n j : Nat) :
     | mk a b =>
       cases hv : fibPair n with
       | mk x y =>
-        apply Prod.ext <;> simp [qCoeff,actPair,hc,hv] <;> grind
+        apply Prod.ext <;> simp [qCoeff,actPair,hc] <;> grind
 
 private theorem five_periods (x : Nat × Nat) (L n : Nat)
     (h : ∀ v, fibPair (v+L)=actPair x.1 x.2 (fibPair v)) :
