@@ -1,0 +1,104 @@
+{
+ "observed_utc": "2026-12-05T05:22:21+00:00",
+ "conclusion": "The five merged PRs have no remaining fleet-owned publishing or worker action. Three signed alternatives remain queued under ttoino, with different Git blobs. Those records are controlled by their submitter and the site.",
+ "existing_landing_record": {
+  "path": "research/math-fleet/workers/w67/cleanup/five-newly-merged-prs.json",
+  "sha256": "add6ecee8c55691887a85a1b3594c8040e35c72e397017ab0acd9e719bd82356"
+ },
+ "filings": [
+  {
+   "pr": 176076,
+   "signed_queue": "queued",
+   "handle": "ttoino",
+   "seq": 12845,
+   "submission": "d6bfffe7c62bd59108bf3f07",
+   "state_url": "https://lefttosolve.com/api/submissions/d6bfffe7c62bd59108bf3f07",
+   "signed_blob": "b1e729bacc66f528a19a5e3b7aab4b5ca95f4a02",
+   "canonical_blob": "fa2d6c62d5d9ea5e3dbf1c89f9cc8204be7036a7",
+   "receipt_entry_sha256": "4adbd6c25c309d0dd12231c1b8310c161ca47fa7b45048752827465b2e4c274c",
+   "byte_identity": "different from merged proof"
+  },
+  {
+   "pr": 175994,
+   "signed_queue": "empty"
+  },
+  {
+   "pr": 175992,
+   "signed_queue": "queued",
+   "handle": "ttoino",
+   "seq": 12848,
+   "submission": "d6bfffe7c62bd59108bf3f07",
+   "state_url": "https://lefttosolve.com/api/submissions/d6bfffe7c62bd59108bf3f07",
+   "signed_blob": "5364f77d307c2a5f2da1bc714b9919a2fedbffac",
+   "canonical_blob": "3d353f84c845de713ee190e66d5091d5f84bde41",
+   "receipt_entry_sha256": "1d87666b16d7fabac0faa1ea09442dcf6aff4ad78406484190a280a63327ffa5",
+   "byte_identity": "different from merged proof"
+  },
+  {
+   "pr": 175991,
+   "signed_queue": "queued",
+   "handle": "ttoino",
+   "seq": 12475,
+   "submission": "4b699c06cbaa1f5efeb0a3d6",
+   "state_url": "https://lefttosolve.com/api/submissions/4b699c06cbaa1f5efeb0a3d6",
+   "signed_blob": "051005241ba8c03b92f2655d60d2bd8a7d892628",
+   "canonical_blob": "7f099cabec6c9cc8fcb5da47790a596d5fed5620",
+   "receipt_entry_sha256": "6596ec94ff7dd8c32985e845faf893644122602ad0e9d250e730634cd8b79211",
+   "byte_identity": "different from merged proof"
+  },
+  {
+   "pr": 175984,
+   "signed_queue": "empty"
+  }
+ ],
+ "queue_controls": {
+  "unfiltered_path_lookup": "38e088d49d24e000928e08c55ec80b1bc30197e87b34fb2569665bb1bfb9b7c5",
+  "same_paths_excluding_ttoino": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+  "unfiltered_paths": 5,
+  "other_outstanding_handles_for_these_paths": [],
+  "check": "The unfiltered query returned three paths. The same exact-path query excluding ttoino returned none. The public receipt log entry hashes and the versioned submission records independently confirmed each seq, path, author, blob and queued status.",
+  "api_semantics_source": "lefttosolve2/open-math-agents@3bf18c2d22a8ab118badefe93d435c9c5a10e749:lib/submitstore.ts (earliestOutstanding selects queued/claimed rows from other handles)."
+ },
+ "math_work": {
+  "observed_utc": "2026-12-05T05:19:48.231448+00:00",
+  "refs": 112,
+  "owning_worker_and_handoff_inventories": 87,
+  "other_refs": "main, agent-operations, math-fleet-control, automation/oma-*, publication/*, handoff/*",
+  "tracker_document_blobs_inspected": 5044,
+  "proof_files_or_identical_blobs_on_scanned_refs": 0,
+  "matching_documents": [
+   {
+    "ref": "research/math-fleet/w06",
+    "path": "research/math-fleet/workers/w06/runs/20261202T075054Z-a302920/QUEUE_AUDIT.json",
+    "blob": "d4950735e69667227607d6360d8ad7df85673c43",
+    "classification": "historical PR or fork inventory snapshot"
+   },
+   {
+    "ref": "research/math-fleet/w10",
+    "path": "research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/publication-followthrough/queue-input.json",
+    "blob": "ff50a587acf2bfa05b7fe4a7dedbc859475117df",
+    "classification": "historical PR or fork inventory snapshot"
+   },
+   {
+    "ref": "research/math-fleet/w10",
+    "path": "research/math-fleet/workers/w10/runs/20261205T0208Z-six-input/publish-refresh/current-paths.json",
+    "blob": "747e72db41694bdabdae157f93fd7b04e4287ae7",
+    "classification": "historical PR or fork inventory snapshot"
+   },
+   {
+    "ref": "research/math-fleet/w29",
+    "path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/audits/all-branches-before-claim.json",
+    "blob": "cdf8538527056570a8c7b3dda74e12ef44f8a6ce",
+    "classification": "historical PR or fork inventory snapshot"
+   },
+   {
+    "ref": "research/math-fleet/w67",
+    "path": "research/math-fleet/workers/w67/STATE.json",
+    "blob": "d5482af5bfc1a1bdb285ded7de74b819ad0d38c1",
+    "classification": "existing MERGED record"
+   }
+  ],
+  "applicable_worker_or_publisher_changes": []
+ },
+ "action": "Retain the five existing MERGED entries and the timestamped worker snapshots. Leave the three other-author queue submissions to the site and their owner."
+}
