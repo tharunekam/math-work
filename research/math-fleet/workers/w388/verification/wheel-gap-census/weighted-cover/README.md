@@ -1,0 +1,9 @@
+# A short upper certificate for Y(73)
+
+To cover 190 consecutive integers using primes through 73, the residue chosen for 2 leaves 95 integers of the opposite parity in an arithmetic progression of difference two. Since multiplication by two is invertible modulo every odd prime, this would cover all 95 half-indices with one unrestricted residue class for each of the primes 3 through 73.
+
+Fix the classes of 3, 5 and 7. Give each remaining half-index a nonnegative integer weight. For each remaining prime take the maximum total weight in any one of its residue classes. If the sum of these maxima is smaller than the total weight, no choice of those classes can cover every half-index. Each list in weighted-73.json contains, in order, its classes for the first three or four odd primes, followed by the weights on the remaining half-indices in increasing order.
+
+The 105 possibilities for the first three odd primes have exactly two exceptions to the three-prime certificate list: (1,2,2) and (2,4,3). For each exception, all eleven possible classes for 11 have a separate certificate. The 125 integer witnesses thereby exclude all 1155 assignments through 11, including classes zero. Some witnesses have weight zero on some remaining positions. There are 5292 positive weights across the whole file, the largest individual weight is 45, and every strict inequality has integer margin at least one.
+
+Run `python3 verify_weighted.py` in this directory to recheck the complete certificate with arbitrary-precision integral arithmetic. The floating-point linear programs used in discovery provide the candidate weights only. The standard-library verifier recomputes the coverage inequality directly from the final integers. Together with the earlier positive covering, the result proves the exact finite value Y(73)=189 computationally. A separate Lean development is in progress. The existing original-signature lower-bound gate 47541214519 is independent.
