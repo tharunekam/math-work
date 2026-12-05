@@ -1,0 +1,70 @@
+name: W114 index all compact 47 branch boundaries
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - .github/workflows/w114-boundaries47.yml
+permissions:
+  contents: write
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          ref: 5c46d013878be3ec8ebe63e3a9eb36a3ec13e8d2
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Enumerate all 47 cuts and validate the complete boundary index
+        working-directory: worker/research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+        run: |
+          set -euo pipefail
+          out=numerical/hosted-evidence/47-boundaries
+          node numerical/47-boundaries.cjs numerical/47-policy.json "$out" 1000 > "$GITHUB_WORKSPACE/stdout.json"
+          python3 - "$out" <<'PY'
+          import gzip,hashlib,json,os,pathlib,sys
+          out=pathlib.Path(sys.argv[1]); summary=json.loads((out/"summary.json").read_bytes())
+          assert summary==json.loads(pathlib.Path(os.environ["GITHUB_WORKSPACE"],"stdout.json").read_bytes())
+          assert summary["all"]==369516 and 0<summary["maximum_local_nodes"]<=summary["limit"]==1000
+          evidence={}
+          for file,field in [("positive","positive"),("zero-roots","zero_roots"),("chunks","zero_chunks")]:
+              packed=out/(file+".jsonl.gz"); raw=out/(file+".jsonl")
+              expected=raw.read_bytes(); assert gzip.decompress(packed.read_bytes())==expected
+              records=[json.loads(s) for s in expected.splitlines()]
+              assert len(records)==summary[field]
+              if file=="chunks":
+                  assert all(1<=row["own_rows"]<=1000 and row["id"]==i and all(0<=j<i for j in row["child_chunks"]) for i,row in enumerate(records))
+              evidence[file]=dict(raw_sha256=hashlib.sha256(expected).hexdigest(),gzip_sha256=hashlib.sha256(packed.read_bytes()).hexdigest(),rows=len(records))
+              raw.unlink()
+          meta=dict(source="5c46d013878be3ec8ebe63e3a9eb36a3ec13e8d2",run=os.environ["GITHUB_RUN_ID"],worker_commit=os.environ["GITHUB_SHA"],command=["node","numerical/47-boundaries.cjs","numerical/47-policy.json","numerical/hosted-evidence/47-boundaries","1000"],indices=evidence,summary=summary,official_lean_verdict=False)
+          (out/"index-receipt.json").write_text(json.dumps(meta,sort_keys=True,indent=2)+"\n")
+          print(json.dumps(meta))
+          PY
+          mkdir "$GITHUB_WORKSPACE/results"
+          cp "$out/"* "$GITHUB_WORKSPACE/results/"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-boundaries47-${{ github.run_id }}
+          path: results/
+          if-no-files-found: error
+      - name: Preserve the compressed cursor maps and index receipt on W114
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          src="$GITHUB_WORKSPACE/results"
+          dest="research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical/hosted-evidence/47-boundaries"
+          git config user.name 'math-fleet numerical witness'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            if git ls-files --error-unmatch "$dest/index-receipt.json" >/dev/null 2>&1; then cmp "$dest/index-receipt.json" "$src/index-receipt.json"; exit 0; fi
+            mkdir -p "$dest"
+            cp "$src/"* "$dest/"
+            git add -- "$dest/"
+            git commit -m 'W114: checkpoint all positive rows, zero-three roots and bounded kernel chunk cursors for 47; 1 target work item'
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
