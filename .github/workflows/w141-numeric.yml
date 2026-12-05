@@ -1,0 +1,61 @@
+name: Isolate W141 finite row kernel reductions
+on:
+  push:
+    branches: [research/math-fleet/w141]
+    paths:
+      - '.github/workflows/w141-numeric.yml'
+      - 'research/math-fleet/workers/w141/cert/numeric_probes.py'
+permissions:
+  contents: read
+jobs:
+  numeric:
+    runs-on: ubuntu-slim
+    timeout-minutes: 14
+    steps:
+      - name: Read the exact problem data and diagnostic program
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w141/subgraph/proofs
+            research/math-fleet/workers/w141/cert
+            research/lefttosolve/oeis-a271648/checker
+      - name: Obtain pinned Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Prepare the numeric portion of the pinned Lean project
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          worker=evidence/research/math-fleet/workers/w141
+          sha256sum "$worker"/subgraph/proofs/*.lean
+          python3 "$worker/cert/numeric_probes.py" "$worker"/subgraph/proofs/*.lean mathlib
+          cd mathlib
+          lean --version
+          lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.List.Chain > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+      - name: Check the closed operations one at a time
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd mathlib
+          mkdir -p .lake/build/lib/lean
+          timeout -k 5 80 lake env lean -j1 -o .lake/build/lib/lean/W141Numeric.olean W141Numeric.lean
+          rc=0
+          for f in check*.lean; do
+            case "$f" in check07*|check08*) limit=75 ;; *) limit=35 ;; esac
+            status=0
+            timeout -k 4 "$limit" lake env lean -j1 "$f" > ../trace.txt 2>&1 || status=$?
+            printf 'W141_NUMERIC_RESULT %s %s\n' "$f" "$status"
+            head -c 7000 ../trace.txt
+            if [ "$status" != 0 ]; then rc=1; fi
+          done
+          exit "$rc"
