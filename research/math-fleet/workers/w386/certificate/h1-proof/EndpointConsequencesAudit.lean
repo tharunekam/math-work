@@ -1,0 +1,3 @@
+import EndpointConsequences
+#print axioms W386EndpointConsequences.neighbor_colors
+#print axioms W386EndpointConsequences.exactly_remaining
