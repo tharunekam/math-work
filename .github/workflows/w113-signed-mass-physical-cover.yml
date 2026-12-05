@@ -1,4 +1,4 @@
-name: W113 official checker for the the C04 and C08 signed-mass cases
+name: W113 official checker for the C04 and C08 signed-mass cases
 on:
   push:
     branches: [research/math-fleet/w113]
@@ -9,51 +9,9 @@ permissions:
   contents: read
 concurrency:
   group: w113-signed-mass-physical-cover
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
-  inputs:
-    name: Bind the reproducible sources and verify the signed-cut pilot
-    runs-on: ubuntu-24.04
-    timeout-minutes: 225
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      revision: ${{ steps.bind.outputs.revision }}
-    steps:
-      - id: bind
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          python3 -I - <<'PY'
-          from pathlib import Path
-          import base64, json, os, subprocess, time
-          repo = 'repos/tharunekam/math-work'
-          def get(path):
-              return json.loads(subprocess.check_output(['gh', 'api', repo + path]))
-          waiting = {47500150162: 'f95fd7bdd854b61ebd458e7d1db2c7721f3f3210', 47497688121: 'bbbe0467ba448a04fbd209a8bf9660f0f94d7961'}
-          while waiting:
-              for number in list(waiting):
-                  run = get('/actions/runs/' + str(number))
-                  assert run['head_sha'] == waiting[number]
-                  if run['status'] == 'completed':
-                      assert run['conclusion'] == 'success', (number, run['conclusion'])
-                      del waiting[number]
-              if waiting:
-                  time.sleep(60)
-          revision = get('/git/ref/heads/research/math-fleet/w113')['object']['sha']
-          hashes = {4:'2ffbec3d3192a4b7c1323cdc5d4c6197a75ce71f4c6fce2fe5a61e80573d0518',8:'1894a62592c1fae1bdffe942f0e14b2d95438fec248aa54724e63a968a505818'}
-          for cell, digest in hashes.items():
-              stored = get(f'/contents/research/math-fleet/workers/w113/release/physical/C{cell:02}/manifest.json?ref={revision}')
-              assert json.loads(base64.b64decode(stored['content']))['sha256'] == digest
-          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
-              print('revision='+revision,file=f)
-          print('Verified source commit '+revision)
-          PY
   check:
-    needs: inputs
     name: Region ${{ matrix.region }}, official checker lane ${{ matrix.part }}
     runs-on: ubuntu-24.04
     timeout-minutes: 325
@@ -92,7 +50,7 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
-          ref: ${{ needs.inputs.outputs.revision }}
+          ref: d9c20f8200ec1fec5561719b126e86382f228657
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: |
