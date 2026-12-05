@@ -104,7 +104,7 @@ def aligns (p : List Nat) (c : List Int) : Bool :=
   c.all fun l => decide (l.natAbs-1<139) && (decide (l.natAbs-1∈p)==required l)
 
 def item (p : List Nat) (b i : Nat) : Bool :=
-  decide (b<43) && decide (i<(buckets b).length) && aligns p ((buckets b)[i]?.getD [])
+  (decide (b<43) && decide (i<(buckets b).length)) && aligns p ((buckets b)[i]?.getD [])
 
 def checked (x : Entry) :=
   item x.points x.bucket x.index && item (mirror x.points) x.reverseBucket x.reverseIndex
