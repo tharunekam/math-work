@@ -63,7 +63,8 @@ theorem hcFollow_lower {μ : YoungDiagram} {t u : HCGrid} {oldP p e : Cell}
         simp [hcRight]
       refine ⟨a::ys,?_,?_⟩
       · unfold hcBackDir at dir'
-        simp only [hcBackPath,if_neg different,if_neg valid,dir',coord,ok,Option.map_some]
+        simp only [hcBackPath, if_neg different, if_neg valid, dir']
+        simp [coord, ok]
       · intro z hz he
         rcases List.mem_cons.mp hz with rfl | hz
         · exact below
@@ -88,7 +89,8 @@ theorem hcFollow_lower {μ : YoungDiagram} {t u : HCGrid} {oldP p e : Cell}
         simp [hcDown]
       refine ⟨a::ys,?_,?_⟩
       · unfold hcBackDir at dir'
-        simp only [hcBackPath,if_neg different,if_neg valid,dir',coord,ok,Option.map_some]
+        simp only [hcBackPath, if_neg different, if_neg valid, dir']
+        simp [coord, ok]
       · intro z hz he
         rcases List.mem_cons.mp hz with rfl | hz
         · exact below
