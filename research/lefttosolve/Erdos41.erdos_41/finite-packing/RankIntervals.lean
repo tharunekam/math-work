@@ -111,18 +111,21 @@ theorem test_lower (T G : Nat → Nat) (H J j : Nat) (hj : j≤J)
     (increasing : ∀a b : Nat,a≤b → b≤J → G a≤G b) (t : Int)
     (lo : -(H:Int)<t) (hi : t≤T j) :
     G j≤level (cells T G H J) t := by
-  have find (k : Nat) (hk : k≤J) (bound : t≤T k) :
+  have find (depth : Nat) : ∀k,J-k=depth → k≤J → t≤T k →
       ∃u,k≤u ∧ u≤J ∧ (cell T G H J u).lo<t ∧ t≤(cell T G H J u).hi := by
-    induction depth : J-k using Nat.strong_induction_on generalizing k with
-    | h depth ih =>
-      by_cases last : k=J
-      · exact ⟨k,Nat.le_refl _,hk,by simpa [cell,last] using lo,bound⟩
+    induction depth with
+    | zero =>
+      intro k dist hk bound
+      have last : k=J := by omega
+      exact ⟨k,Nat.le_refl _,hk,by simpa [cell,last] using lo,bound⟩
+    | succ depth ih =>
+      intro k dist hk bound
+      have last : k≠J := by omega
       by_cases fresh : (T (k+1):Int)<t
       · exact ⟨k,Nat.le_refl _,hk,by simpa [cell,last] using fresh,bound⟩
-      have smaller : J-(k+1)<depth := by omega
-      obtain ⟨u,ku,uj,cl,ch⟩ := ih (J-(k+1)) smaller (k+1) (by omega) (by omega) rfl
+      obtain ⟨u,ku,uj,cl,ch⟩ := ih (k+1) (by omega) (by omega) (by omega)
       exact ⟨u,by omega,uj,cl,ch⟩
-  obtain ⟨u,ju,uj,cl,ch⟩ := find j hj hi
+  obtain ⟨u,ju,uj,cl,ch⟩ := find (J-j) j rfl hj hi
   have inList : cell T G H J u∈cells T G H J :=
     List.mem_map.mpr ⟨u,List.mem_range.mpr (by omega),rfl⟩
   exact Nat.le_trans (increasing j u ju uj) (at_cell _ t _ inList ⟨cl,ch⟩)
