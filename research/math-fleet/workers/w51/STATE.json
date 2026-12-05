@@ -10,15 +10,17 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 12:59:00 UTC",
+  "as_of": "2026-12-05 12:59:54 UTC",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
     "initial_claim": "63f448948cb88020777d17fcd0c90b124f24dc6d",
-    "expires_at": "2026-12-05T14:07:22Z",
+    "expires_at": "2026-12-05T14:26:59Z",
     "public_desk_others": 0,
-    "registry_snapshot": "d35f011bb27cae7118fa796528a0f8e7b7b9396e",
-    "latest_renewal": "d5adaac481554f2bf02073efe75ab5557e8f6153"
+    "registry_snapshot": "38ea7b6161252a8f0376a42c05b4df02982b2d96",
+    "latest_renewal": "d5adaac481554f2bf02073efe75ab5557e8f6153",
+    "latest_numerical_registry_commit": "3dcdd7ba378933e4ca3eb23fcb412069db83b84b",
+    "numerical_checkpoint_receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/native-heartbeat-3dcdd7ba3789/transaction.json"
   },
   "toolchain": {
     "lean": "4.33.1",
@@ -56,30 +58,31 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47510238497,
-    "job": 145643586608,
-    "artifact": 15930996149,
-    "source_commit": "fc11ee8dd79ab1cb516abe0f2bf0979b14e8e976",
-    "digest": "sha256:48d96ae79b9362e676355f2ac7c1ec410acf841bdb31f80e0d8aae002a749463",
+    "run": 47515134568,
+    "job": 145658867468,
+    "artifact": 15933533076,
+    "source_commit": "91a8520f512e5d061dfc80eec91e6ebd6acd012d",
+    "digest": "sha256:d713c48b20aeac4405b17d05c85e426794132296308d56a4ed965d67d7832de9",
     "passed": false,
-    "verified_modules": 61,
-    "declarations": 228,
-    "total_modules": 66,
+    "verified_modules": 63,
+    "declarations": 239,
+    "total_modules": 68,
     "errors": [
-      "Rule30FactorialScales",
       "Rule30FirstDiscrepancy",
-      "Rule30EasternOddScales",
       "Rule30TraceRecognition",
-      "Rule30MirrorFirst"
+      "Rule30MirrorFirst",
+      "Rule30ColumnDeadline",
+      "Rule30EasternCoordinates"
     ],
     "warnings": {
-      "Rule30FirstDiscrepancy": 9
+      "Rule30EasternCoordinates": 1
     },
     "original_zip_replayed": true,
-    "original_zip_bytes": 333147,
+    "original_zip_bytes": 341102,
     "receipt_exact_byte_match": true,
-    "independently_matched_source_blobs": 66,
-    "scope": "This pre-repair run introduced the signed and mirror modules. Their imports were blocked by the same three compiler diagnostics fixed in 91a8520f; no direct diagnostic for either new module was produced.",
+    "receipt_sha256": "8af587235543762059b2bf95fb8b13994cd428c8515cf18e6a45ac06ecd6a6ab",
+    "independently_matched_source_blobs": 68,
+    "scope": "The factorial-scale and eastern odd-factor modules pass. Two western boundary identities and one eastern-coordinate linter warning are fixed in 78a037e4. Three further modules require the missing western dependency.",
     "root_proved": false
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
@@ -134,30 +137,31 @@
     "scope": "Two reported west-boundary Boolean goals and the strict eastern-coordinate warning have been repaired. The adaptive decision trees explicitly reduce their finite admissibility predicates."
   },
   "previous_compilation": {
-    "run": 47508876544,
-    "job": 145639311077,
-    "source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
-    "artifact": 15930607869,
-    "digest": "sha256:5b0bbdfe9f8d293c536969ae553d12faf092f76ca5231aacc1af4d9cb4c7f74b",
+    "run": 47510238497,
+    "job": 145643586608,
+    "artifact": 15930996149,
+    "source_commit": "fc11ee8dd79ab1cb516abe0f2bf0979b14e8e976",
+    "digest": "sha256:48d96ae79b9362e676355f2ac7c1ec410acf841bdb31f80e0d8aae002a749463",
     "passed": false,
     "verified_modules": 61,
     "declarations": 228,
-    "total_modules": 64,
+    "total_modules": 66,
     "errors": [
       "Rule30FactorialScales",
       "Rule30FirstDiscrepancy",
-      "Rule30EasternOddScales"
+      "Rule30EasternOddScales",
+      "Rule30TraceRecognition",
+      "Rule30MirrorFirst"
     ],
     "warnings": {
       "Rule30FirstDiscrepancy": 9
     },
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47508876544/receipt.json",
-    "receipt_source": "Exact original Actions artifact and independently byte-matched job output",
     "original_zip_replayed": true,
-    "original_zip_bytes": 322328,
-    "independently_matched_source_blobs": 64,
-    "root_proved": false,
-    "scope": "Fixed western anchors, frozen correction, four erasures, and the eastern first-arrival classification compile cleanly. Three later modules required repairs."
+    "original_zip_bytes": 333147,
+    "receipt_exact_byte_match": true,
+    "independently_matched_source_blobs": 66,
+    "scope": "This pre-repair run introduced the signed and mirror modules. Their imports were blocked by the same three compiler diagnostics fixed in 91a8520f; no direct diagnostic for either new module was produced.",
+    "root_proved": false
   },
   "new_verification_scope": {
     "kernel_verified": false,
@@ -276,5 +280,11 @@
       "path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0202z/lean/Rule30AdaptiveSign.lean"
     },
     "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/native-heartbeat-d5adaac48155/transaction.json"
+  },
+  "superseded_registry_job": {
+    "run": 47518836634,
+    "job": 145670372192,
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47518836634/guard-refusal.json",
+    "replacement_commit": "d5adaac481554f2bf02073efe75ab5557e8f6153"
   }
 }
