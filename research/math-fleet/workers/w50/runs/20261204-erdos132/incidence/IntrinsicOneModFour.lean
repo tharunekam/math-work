@@ -46,14 +46,16 @@ theorem rare_of_even_unit_gram (A : Finset Plane) (o u v : Plane) (ho : o ∈ A)
     (fun x hx y hy => distanceLabel_spec L x y (rational x hx y hy)) c t
     (RationalOneModFour.nonzero_of_residue residue) repr
 
+def SupportsDyadicBound (G : ℚ) : Prop :=
+  Odd (padicValRat 2 G) ∨ (Even (padicValRat 2 G) ∧ RationalOneModFour.UnitOneModFour G)
+
 /-- Combine the two dyadic sufficient conditions on the anchor Gram determinant.
 The only data about the configuration are normalized Euclidean distances. -/
 theorem rare_of_dyadic_gram (A : Finset Plane) (o u v : Plane) (ho : o ∈ A)
     (hu : u ∈ A) (hv : v ∈ A) (L : ℝ) (pos : 0 < L)
     (rational : ∀ x ∈ A, ∀ y ∈ A, ∃ r : ℚ, L*(r : ℝ) = sqDist x y)
-    (allowed : let G := gramDeterminant (distanceLabel L u o) (distanceLabel L v o)
-        (distanceLabel L u v);
-      Odd (padicValRat 2 G) ∨ (Even (padicValRat 2 G) ∧ RationalOneModFour.UnitOneModFour G)) :
+    (allowed : SupportsDyadicBound (gramDeterminant (distanceLabel L u o) (distanceLabel L v o)
+      (distanceLabel L u v))) :
     A.card ≤ 2^(rareDistances A).card := by
   rcases allowed with odd | ⟨even,residue⟩
   · exact rare_of_odd_gram A o u v ho hu hv L pos rational odd
