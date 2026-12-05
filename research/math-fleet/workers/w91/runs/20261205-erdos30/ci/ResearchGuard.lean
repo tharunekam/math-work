@@ -102,6 +102,8 @@ import CyclicWindowLower
 import BoseChowlaField
 import CyclicBoundary
 import CyclicGapInterval
+import DoublePrimeDropCount
+import SidonProduct
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -499,3 +501,14 @@ import CyclicGapInterval
 #print axioms W91.CyclicGapInterval.bose_large
 #print axioms W91.CyclicGapInterval.bose_all_orders
 #print axioms W91.CyclicGapInterval.two_pow_24
+#print axioms W91.DoublePrimeDropCount.odd_surplus_pairs_le_drops
+#print axioms W91.DoublePrimeDropCount.twice_prime_count_le_drops
+#print axioms W91.SidonProduct.rectangleFree_of_sidon
+#print axioms W91.SidonProduct.sidon_iff_rectangleFree
+#print axioms W91.SidonProduct.two_layer_card_le
+#print axioms W91.SidonProduct.horizontalDistinct_of_sidon
+#print axioms W91.SidonProduct.sidon_iff_horizontalDistinct
+#print axioms W91.SidonProduct.horizontal_pair_count
+#print axioms W91.SidonProduct.common_sources_le_palette
+#print axioms W91.SidonProduct.two_difference_lifts
+#print axioms W91.SidonProduct.positive_multiple_pair_count

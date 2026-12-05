@@ -39,6 +39,7 @@ def check(runner, root, guard, fault=None):
             return code == 0
 
         ctx = dict(root=root, results=results, receipt=receipt, Path=Path, compile_source=simulate,
+                   source_paths=(root/'ci/research-modules.txt').read_text().splitlines(),
                    save=lambda: None, args=argparse.Namespace(guard=guard),
                    re=re, sys=sys, datetime=datetime)
         try:

@@ -40,8 +40,12 @@ def replay(args):
     archive = args.archive.read_bytes()
     require(len(archive) == args.size and sha(archive) == args.sha256, 'archive integrity')
     runner = ast.parse(read('ci/check_research.py').decode())
-    sources = next(ast.literal_eval(node.value) for node in runner.body if isinstance(node, ast.Assign)
-                   and any(isinstance(t, ast.Name) and t.id == 'source_paths' for t in node.targets))
+    expression = next(node.value for node in runner.body if isinstance(node, ast.Assign)
+                      and any(isinstance(t, ast.Name) and t.id == 'source_paths' for t in node.targets))
+    if isinstance(expression, ast.List):
+        sources = ast.literal_eval(expression)
+    else:
+        sources = read('ci/research-modules.txt').decode().splitlines()
     known = {Path(path).stem: path for path in sources}
     require(len(known) == len(sources), 'duplicate source module')
     with ZipFile(args.archive) as zipped:

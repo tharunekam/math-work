@@ -2,6 +2,7 @@ import CanonicalLindstrom
 import ExactDoublingObstruction
 import SmallDyadicDrop
 import DyadicDropCount
+import DoublePrimeDropCount
 
 #print axioms W91.CanonicalLindstrom.sum_ge_tri
 #print axioms W91.CanonicalLindstrom.upper
@@ -19,3 +20,5 @@ import DyadicDropCount
 #print axioms W91.DyadicDropCount.prime_count_le_drops
 #print axioms W91.DyadicDropCount.at_least_464_strict_drops
 #print axioms W91.DyadicDropCount.count_from_one_surplus
+#print axioms W91.DoublePrimeDropCount.odd_surplus_pairs_le_drops
+#print axioms W91.DoublePrimeDropCount.twice_prime_count_le_drops
