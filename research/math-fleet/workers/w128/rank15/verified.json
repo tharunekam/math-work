@@ -1,0 +1,180 @@
+{
+  "scope": "Upper cardinality of every four-term-progression-free selector covered by one of the 32,768 availability masks on 15 positions. Includes its zero-padded affine pullback for any truncated chunk.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "rows_checked": 32768,
+  "rank_bytes": 32768,
+  "witness_bytes": 32768,
+  "verified_row_groups": 16,
+  "additional_memory_bounded_submodules": 40,
+  "row_ranges": [
+    [
+      0,
+      2048
+    ],
+    [
+      2048,
+      4096
+    ],
+    [
+      4096,
+      6144
+    ],
+    [
+      6144,
+      8192
+    ],
+    [
+      8192,
+      10240
+    ],
+    [
+      10240,
+      12288
+    ],
+    [
+      12288,
+      14336
+    ],
+    [
+      14336,
+      16384
+    ],
+    [
+      16384,
+      18432
+    ],
+    [
+      18432,
+      20480
+    ],
+    [
+      20480,
+      22528
+    ],
+    [
+      22528,
+      24576
+    ],
+    [
+      24576,
+      26624
+    ],
+    [
+      26624,
+      28672
+    ],
+    [
+      28672,
+      30720
+    ],
+    [
+      30720,
+      32768
+    ]
+  ],
+  "reflection": "RankData packs the exported rank and its AP split choice into ten bits per row. Each population or four-predecessor inequality is checked by Lean kernel reduction in blocks of 128 masks. Structural induction on the mask establishes the universal selector bound.",
+  "affine_lookup": "A positive-step chunk with at most 15 positions is padded with false values before applying the verified table. The least-significant extracted bit corresponds to its first point.",
+  "local_replay_order": [
+    "IntervalSearch",
+    "RankCheck",
+    "RankData",
+    "RankWindow",
+    "RankRows00 through RankRows05",
+    "RankPiece060 through RankPiece153 (four pieces per group)",
+    "RankRows06 through RankRows15",
+    "VerifiedRank15",
+    "VerifiedRankWindow"
+  ],
+  "export_commit": "525ff96453c65fa5f203d9adabe7579678306810",
+  "axiom_output": [
+    "'FourTermInterval.MaskRank.sound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.Rank15.affine_of_upper' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.extract_bit' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group00' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group01' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group02' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group03' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group04' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group05' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group06' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group07' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group08' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group09' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group10' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group11' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group12' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group13' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group14' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.group15' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.allRows' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.Rank15.upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.Rank15.affine_upper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "sha256_by_worker_relative_path": {
+    "IntervalSearch.lean": "6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f",
+    "rank15/RankCheck.lean": "085dda62e1114b99273c2181be4384238629d8e91bb4519f0cc99974e41ff774",
+    "rank15/RankData.lean": "4f9307a08790c4cfd313740096d32d708d88bc6b6db5fa7ab803aea5048ac17c",
+    "rank15/RankWindow.lean": "91a2d80ab36296c2930f475dc2e2b9a72054571682051af3f48b14e946ec3d6d",
+    "rank15/RankPiece060.lean": "858344b2876f950d8b3f8afc23c32b977053d7e4ee1a0d6460203e70f9ad0a8f",
+    "rank15/RankPiece061.lean": "70ea73d0ad7c03c41927588ada1e9286b9a76daa95a4d7da9f0ca2442539baea",
+    "rank15/RankPiece062.lean": "7593ef454518a2a2de38be08ddc229e86a3a59568cc39980598234db9ac443dc",
+    "rank15/RankPiece063.lean": "a96ebb146707c1c44328eee315bda7e3c13a81cdc453da8fb442311d1e02b339",
+    "rank15/RankPiece070.lean": "9c15eebdc17ce2ada5157857ac41bd0ea094618665032cb1fb0129a92c6ed891",
+    "rank15/RankPiece071.lean": "fea1de610eea0a48ebdc6507e1ade4de073416483e26f5fd7735031addbe6fe2",
+    "rank15/RankPiece072.lean": "7e5fe31a1e2c38e1e706d77c094f528aa4f5462313b0563ae0360d1b3a8c9e7d",
+    "rank15/RankPiece073.lean": "f46b969e58d2be640e2dfccd66c03fd1e94012bc1325501fe49a7261cab3a8e1",
+    "rank15/RankPiece080.lean": "d88bfcfb864d90750b7f845d61c638b6ac0c23c823c4c8af8112c9778326700b",
+    "rank15/RankPiece081.lean": "06e59528eba201837f833a5ed572457d1c0c3ccc28cc032903b7b218b90e2b0e",
+    "rank15/RankPiece082.lean": "ac8606eccb4d7bb457f646773d3ad9c2fd7c1944017dcacd6e30866f057ff9e0",
+    "rank15/RankPiece083.lean": "471ba58fe488756839d5ace1a9ef6750eb0359b60037e3a94feba0b62b43b0bd",
+    "rank15/RankPiece090.lean": "b7d092d4396a6ad81fdf3bac5fe0895940aeb7f9bec2910022b2bdfd5cfb4973",
+    "rank15/RankPiece091.lean": "f81ee192bdc772d651db4da4b4ba3e3b09b5db36fff7f6d5781611b76af9d3f1",
+    "rank15/RankPiece092.lean": "f43fcca848ef13258b8c02e871a64f1881e679faecf3fca88c62f788a7c61181",
+    "rank15/RankPiece093.lean": "ee19d8ce5d810a5a046fd7cb11bb6a1eedb2a5d4b156e81955d5f95fdad4b8b3",
+    "rank15/RankPiece100.lean": "d81b074ddabf5907c4bf9a36d7bba87f050b0239141ffa0920dadd8330b6759e",
+    "rank15/RankPiece101.lean": "3e0f52a15996a99a7faf24b15e43ecd101108687c240f5ce3c4818bb6245043b",
+    "rank15/RankPiece102.lean": "496bea291396c9b18bbb25b4749aae4f3b870f5ffa81c5aa8f4a461b8195b0ea",
+    "rank15/RankPiece103.lean": "ded2f97894fe7b2d322543ce758c7124b4df102116c1b600da241caf9aec14e6",
+    "rank15/RankPiece110.lean": "ae9ab4b50b27a6c5c78e8e97aa8c26843a7fe54d871ce6a747e663ddfcaf3b5e",
+    "rank15/RankPiece111.lean": "92945905659b81b4cf7feae357fb0e268ed639c1324918472da4a28e103978f8",
+    "rank15/RankPiece112.lean": "b67ccd75a35ccebcf57ff16aadf0bb665e962ceaecaf425700fb89b9eede17b4",
+    "rank15/RankPiece113.lean": "f63f2f3cced81a6d920162875af6417e197b5d7a2ab2ddd63dbefefe9ecd0a7b",
+    "rank15/RankPiece120.lean": "1071377dd373e48ff01974abf8baf5b0a0811bdffe62ac017c1131c4eac23928",
+    "rank15/RankPiece121.lean": "8ed8a834981f63ef7e140276d951c28ab74fe9bf7189d889e8e68a6b562d93fa",
+    "rank15/RankPiece122.lean": "4061c3a0f17408ef48fe6a6262e1a590e25d08cf550ccf6ce4abf4781fd1aa7c",
+    "rank15/RankPiece123.lean": "78b9dbde604ece4fb9bdef6e870ec2f99594819f7125b2098fd9c65de87e5d5c",
+    "rank15/RankPiece130.lean": "e270f5b617bb0ef4ff6b16ddd73ad7ba0554d27c4a9dc0faa281fe22f5d970ba",
+    "rank15/RankPiece131.lean": "d0a980f7b875d0b5477c88eba74030ca8f80b4b35df9d15bdeed3ef836a37896",
+    "rank15/RankPiece132.lean": "3a2b62f34c84a1854f7636f17d5405e3e9b8b4035c70259249132b35813cfce3",
+    "rank15/RankPiece133.lean": "dc72b5b4b24ec931afa544c4e2b65359bf932a8322e6881c9e4eba071d6507e1",
+    "rank15/RankPiece140.lean": "4207aac812e9d3020416983607002ae7a01122e22eeaf3b2f2e1c66b82a6c9e3",
+    "rank15/RankPiece141.lean": "f2443f575bd79851a38228bd1f34759734ac3a2ddbbb6c3caf3e6560700d5562",
+    "rank15/RankPiece142.lean": "0ee2dbf44f682ddaf47878037f8c62eb09f11234899955e46ede46da9281e94e",
+    "rank15/RankPiece143.lean": "538ea0a510f71cfa84af95131c565a65899ad5ea49f31e2a6e992f6507a277ff",
+    "rank15/RankPiece150.lean": "ad1e364ebcfc1afe63d5a249e6d1817a6c924b6ed372b0cc714599df6876ec5f",
+    "rank15/RankPiece151.lean": "851811d189e7c28e85930aaa12f1358a2ba7ad8e1c6b39109338d8d498bcc38a",
+    "rank15/RankPiece152.lean": "1e44e3478d7a7a280ff802fa70c999ca40e2c333702a8f6efa094600864a6430",
+    "rank15/RankPiece153.lean": "1561727c917059a1e7eb13daff9737d75b40cd894c6e57700e300374330d7792",
+    "rank15/RankRows00.lean": "ee7071015fe7a5c6e35592a9eb5451d7447618fbc5d90fe619a0fce6960e0a2a",
+    "rank15/RankRows01.lean": "6f0c57a97d98b08881c7821fe929353bbbb5cd94b5a0b6771fb2137523cb98e5",
+    "rank15/RankRows02.lean": "f94344a32d4db1dd2b02dece557b606caf665a581feb62bb5faeb5c30b56b537",
+    "rank15/RankRows03.lean": "6f2df8dd3b12c4f98c5297290808e15e0925bec4c82b05476b52d196f1f76d1e",
+    "rank15/RankRows04.lean": "f3081523830ea957d030cc64cb05a541abb143824995039f5a5e179e015d5f5c",
+    "rank15/RankRows05.lean": "ef3ec5577c1b4c4009e154642f784d3cb25e54992ffd141674e71ca8b55c1ca1",
+    "rank15/RankRows06.lean": "a48439a15950c1c9978f0ab4d391a57dbab35562a5de66594f9a7b6882d6c38d",
+    "rank15/RankRows07.lean": "b207225b9f4247e89132249812084ab9cb3ac5d73ce0f869ed69409bf1495697",
+    "rank15/RankRows08.lean": "576b5510b1cb3ac3d9efc13cec5a5c1751b403d76fe3ed6be21b83b5515e057a",
+    "rank15/RankRows09.lean": "ab9d8c04948dece2217869011c008bde9c654c3f8dad1e1f4ce570cf57df7128",
+    "rank15/RankRows10.lean": "b2515a9a6c67028447c682a99bcdc71e11f85544dce7bf3627052a376b7f5e68",
+    "rank15/RankRows11.lean": "d663e241eb1a70df4ed32dbae5d220228e7036ff36be8fb41c01da1258b44306",
+    "rank15/RankRows12.lean": "6fed4b881b5a6254b89bf4cfde4c682a5d00f7b15ae119b80c600eb7b8b863a8",
+    "rank15/RankRows13.lean": "24fd41ba4bbdbe1b46ecabd571b6b758d017893fa13acc740c3d097b5d5acb23",
+    "rank15/RankRows14.lean": "6b9f7990c164d43e95eb20e712cfdb6bda7662592d612554e879c3dc3f111696",
+    "rank15/RankRows15.lean": "40e2ee8b5b42ed8291e706268e06ed2793fa7993ad0ac77a44628a6e501908dd",
+    "rank15/VerifiedRank15.lean": "e76fae9819ae0d494158b385d13f686a8f8c6203995ad5a6c9a2007fc34728be",
+    "rank15/VerifiedRankWindow.lean": "5d154a48b7cd386b20904dec265ea6d9fefdae2312ca937480f912fbd6bd7fcc",
+    "rank15/generate.py": "598903f4b33a40aaeb9de8f647e49eac7de93d55f8707f3d4c795d1469f3264c",
+    "adaptive/beyond48/survey/rank15.bin": "4a933509aa471b61fcc666a902145db71d91c601ded771fc6beec41bfd81cfae",
+    "adaptive/beyond48/survey/rank15-witness.bin": "0174b1bd4104312758f5f8ae6e52fb2f8676d8cc08099502573124183d136dc0"
+  }
+}
