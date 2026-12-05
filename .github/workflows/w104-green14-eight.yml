@@ -39,7 +39,8 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           elan toolchain install leanprover/lean4:v4.33.1
-          echo "LEAN_BIN=$(elan which --toolchain leanprover/lean4:v4.33.1 lean)" >> "$GITHUB_ENV"
+          elan default leanprover/lean4:v4.33.1
+          echo "LEAN_BIN=$(elan which lean)" >> "$GITHUB_ENV"
       - name: Prove the lane geometry and branch cover equations
         shell: bash
         run: |
