@@ -116,12 +116,14 @@ jobs:
           def canonical():
               refs = capture("canonical", "lefttosolve2/open-math-agents", ["+refs/heads/main:refs/heads/primary"])
               sha = refs[0][1]
-              target = "proofs/" + IDS[0] + ".lean"
-              parent = "reductions/Erdos99.erdos_99.R2.H1.R1.lean"
-              actual = git("canonical", "rev-parse", sha+":"+parent)
-              assert actual == "77d411755753037f881f18168651182ba85a2019"
-              result["canonical"] = {"head":sha, "prerequisite":parent, "prerequisite_blob":actual,
-                                     "target":target, "target_tree_entry":git("canonical","ls-tree",sha,"--",target)}
+              found = {}
+              for problem in IDS:
+                  target = "proofs/" + problem + ".lean"
+                  parent = ("reductions/" + problem.rsplit(".H",1)[0] + ".lean"
+                            if re.search(r"\.H\d+$",problem) else "statements/" + problem + ".lean")
+                  found[problem] = {"target":target, "target_tree_entry":git("canonical","ls-tree",sha,"--",target),
+                                    "prerequisite_candidate":parent, "prerequisite_entry":git("canonical","ls-tree",sha,"--",parent)}
+              result["canonical"] = {"head":sha, "paths":found}
               print("CANONICAL",json.dumps(result["canonical"]),flush=True)
 
           with ThreadPoolExecutor(4) as pool:
