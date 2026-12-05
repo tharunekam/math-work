@@ -274,8 +274,8 @@ theorem common_basis_index_one (t u D : ℤ) (ht : 0 < t) (hu : 0 < u)
   have hcases : t = 1 ∨ t = 2 ∨ t = 3 ∨ t = 4 := by omega
   rcases hcases with h|h|h|h
   · exact h
-  · exact (h2 (h ▸ dvd_refl 2)).elim
-  · exact (h3 (h ▸ dvd_refl 3)).elim
+  · exact (h2 ⟨1, by omega⟩).elim
+  · exact (h3 ⟨1, by omega⟩).elim
   · exact (h2 ⟨2, by omega⟩).elim
 
 /-- A genuine integral relation with coefficients of magnitudes two, three
@@ -444,6 +444,8 @@ theorem composite_support_minor {R C : Type*}
         rw [hout j hj, mul_zero]
       _ = 1 := by
         have hmap := congrArg (Int.castRingHom (ZMod d)) hbez
+        change (∑ j, (Int.castRingHom (ZMod d)) (w j) *
+          (Int.castRingHom (ZMod d)) (a j)) = 1
         simpa only [map_sum, map_mul, map_one] using hmap
   exact composite_minor_of_modular_kernel d (A.submatrix id
     (Subtype.val : s → C)) v u hq hB hbez'
