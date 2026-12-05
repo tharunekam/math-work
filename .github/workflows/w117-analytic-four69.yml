@@ -94,19 +94,19 @@ jobs:
           cp "$code/lower69/propagate.py" "$RUNNER_TEMP/prop69/propagate.py"
           python3 -I "$RUNNER_TEMP/prop69/propagate.py"
           python3 -I "$code/lower69/generate_diagonals.py" . "$RUNNER_TEMP/prop69"
-          printf '%s  %s\n' 033f71affe62d236374699e16b44ececc4369064b931634dbdaf3f0906c7534d "$code/lower69/complete-69-sources.tar.xz" | sha256sum -c -
-          tar -xJf "$code/lower69/complete-69-sources.tar.xz" -C "$RUNNER_TEMP/immutable69"
+          printf '%s  %s\n' 09b4b95a852dde8775d15299ea232a5cdaa1afc1626cf578dca86b1ca91b7e1b "$code/lower69/complete-69-joined-sources.tar.xz" | sha256sum -c -
+          tar -xJf "$code/lower69/complete-69-joined-sources.tar.xz" -C "$RUNNER_TEMP/immutable69"
           for f in "$RUNNER_TEMP/immutable69/"*; do cmp "$f" "$(basename "$f")"; done
           cp four69-manifest.json diagonal-sources.json "$root/results/"
           cp "$RUNNER_TEMP/prop69/"*.json "$root/results/"
-          for f in Four69Numbers.lean Four69Base.lean Four69Extended.lean Four69Rules.lean Four69Part[0-9]*.lean Four69All.lean Diag[0-9]*T*.lean Single[0-9]*.lean Diagonal69.lean H4Boundary139.lean Canonical69.lean; do
+          for f in Four69Numbers.lean Four69Base.lean Four69Extended.lean Four69Rules.lean Four69Part[0-9]*.lean Four69All.lean Four69Direct.lean Diagonal69.lean H4Boundary139.lean Canonical69.lean; do
             m=${f%.lean}
             /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$f" 2>&1 | tee "$root/results/$m.log"
             if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
             sha256sum "$f" "$m.olean" >> "$root/results/module-checksums.txt"
           done
           cp Canonical69.{lean,olean} "$root/results/"
-          tar -cJf "$root/results/four69-verified-objects-and-sources.tar.xz" Four69*.lean Four69*.olean Diag*.lean Diag*.olean Single*.lean Single*.olean H4Boundary139.lean H4Boundary139.olean
+          tar -cJf "$root/results/four69-verified-objects-and-sources.tar.xz" Four69*.lean Four69*.olean Diagonal69.lean Diagonal69.olean H4Boundary139.lean H4Boundary139.olean
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

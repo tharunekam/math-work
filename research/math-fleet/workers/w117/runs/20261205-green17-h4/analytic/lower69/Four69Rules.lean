@@ -1,4 +1,4 @@
-import Four69Extended
+import HalfDisjunction
 
 /-! Direct original progression rules for checking the incompatibility of the sparse parity windows. -/
 namespace Green17Four69

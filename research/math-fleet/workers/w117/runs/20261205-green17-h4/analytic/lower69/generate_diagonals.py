@@ -45,10 +45,9 @@ for a in [0,1,138,139]:
   if r['kind']!='unit':continue
   txt,m,n=gen([(a,t)],r['initial']);names.append(txt);stats.append([m,n])
  parts['Single'+str(a)]=names
-for k,v in parts.items():
- root='import Four69Rules\n\nnamespace Green17Four69\nset_option maxHeartbeats 0\n\n'+''.join(v)+'end Green17Four69\n'
- (dst/(k+'.lean')).write_text(root)
-s=''.join('import '+n+'\n' for n in parts)+'import Four69All\n\nnamespace Green17Four69\nopen Green17Prefix204 Green17Tight139\n\n'
+root='import Four69Rules\n\nnamespace Green17Four69\nset_option maxHeartbeats 0\n\n'+''.join(''.join(v) for v in parts.values())+'\n'+''.join('#print axioms '+n+'\n' for n,k in stats)+'end Green17Four69\n'
+(dst/'Four69Direct.lean').write_text(root)
+s='import Four69Direct\nimport Four69Extended\nimport Four69All\n\nnamespace Green17Four69\nopen Green17Prefix204 Green17Tight139\n\n'
 s+='''private theorem pattern_of (f : Nat → Bool) (m : Original278 f) (s : Nat) (fit : s+68*2<278)
     (cap : count (grid f s 2) 0 69≤4) : ∃ t : Nat, (t=13 ∨ t=14 ∨ t=15 ∨ t=16) ∧ Pattern f s t := by
   obtain ⟨free,hit⟩ := grid_geometry f m s 2 (by decide) fit
@@ -72,5 +71,5 @@ for a,b in [(0,139),(1,138)]:
  s+=f'\n#print axioms {name}\n\n'
 s+='end Green17Four69\n'
 (dst/'Diagonal69.lean').write_text(s)
-(dst/'diagonal-sources.json').write_text(json.dumps({'direct_original_geometries':len(stats),'steps':sum(z[1] for z in stats),'direct_roots':stats,'modules':list(parts),'sources':{k:hashlib.sha256((dst/(k+'.lean')).read_bytes()).hexdigest() for k in [*parts,'Diagonal69']}},indent=2)+'\n')
+(dst/'diagonal-sources.json').write_text(json.dumps({'direct_original_geometries':len(stats),'steps':sum(z[1] for z in stats),'direct_roots':stats,'modules':['Four69Direct'],'sources':{k:hashlib.sha256((dst/(k+'.lean')).read_bytes()).hexdigest() for k in ['Four69Direct','Diagonal69']}},indent=2)+'\n')
 print('genuine original clauses after dependency slicing:',len(stats),sum(z[1] for z in stats))
