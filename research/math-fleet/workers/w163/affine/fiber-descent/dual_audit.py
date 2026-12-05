@@ -16,7 +16,7 @@ def rank(rows):
                 break
     return len(p)
 
-def test(A, m):
+def test(A, m, affine=True):
     A = sorted(A)
     edges = {e:i for i,e in enumerate(combinations(A,2))}
     d, eq = {}, []
@@ -30,7 +30,7 @@ def test(A, m):
         u = a^b
         j = u.bit_length()-1
         x = a if not (a>>j&1) else b
-        key, v = (1<<m)|x, 1<<i
+        key, v = ((1<<m)|x if affine else 1), 1<<i
         p = dp.setdefault(u,{})
         while key:
             k = key.bit_length()
@@ -59,12 +59,12 @@ def test(A, m):
     return dict(n=len(A),m=m,translation_rank=r,affine_cycle_dim=len(cycles),
                 gap=r2-r,dependencies=len(deps))
 
-def audit():
+def audit(affine=True):
     rng = Random(163)
     stats, maxc, best, counts = {}, None, None, 0
     def check(A,m,tag):
         nonlocal maxc,best,counts
-        r=test(A,m)
+        r=test(A,m,affine)
         counts+=1
         st=stats.setdefault(tag,[0,0,0])
         st[0]+=1
@@ -104,4 +104,5 @@ def audit():
             'first_gap':best}
 
 if __name__ == '__main__':
-    print(json.dumps(audit(),indent=2))
+    import sys
+    print(json.dumps(audit(affine='--constant' not in sys.argv),indent=2))
