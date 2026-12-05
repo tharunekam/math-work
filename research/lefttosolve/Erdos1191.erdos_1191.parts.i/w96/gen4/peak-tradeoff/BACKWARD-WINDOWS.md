@@ -80,8 +80,36 @@ which tends to infinity uniformly. This proves the classification.
 
 When $M_0$ is a fixed positive integer, the classical Erdős–Freud fixed-proportion theorem implies $S(\ell N)\sim(\ell/M_0)\sqrt Y$ at each of the finitely many checkpoints of every asymptotically optimal family. Its minimum is then asymptotic to $\sqrt{\log N/M_0}$ and always tends to infinity. Thus the freedom to prescribe an arbitrary finite limit in the preceding construction uses the growth of $M_0$.
 
+## The logarithmic grid and its terminal density deficit
+
+Suppose $M_0/\log Y\to\kappa\in(0,\infty)$ and $|S|/\sqrt Y\to1$. Put $\delta=(1-|S|^2/Y)_+$ and write $G$ for the minimum in (2). Then
+$$
+ |G-\kappa^{-1/2}|\le\sqrt{\delta\log Y}+o(1).
+ \tag{8}
+$$
+In particular, $\delta=o(1/\log Y)$ forces $G\to\kappa^{-1/2}$. Replacing the little-oh assumption by $\delta=O(1/\log Y)$ permits every limit $L\in[0,\kappa^{-1/2}]$.
+
+For (8), use $E=\varnothing$, $q=1$, $h=\lfloor Y^{2/3}\rfloor$ and $c=|S|/(Y+h)$ in the finite variance bound above. Then $D-z\le\delta+O(Y^{-1/6})$. For every $N\le x\le Y$, the window primitive satisfies $F(x)\le S(x)\le F(x+h)$. Cauchy–Schwarz gives $|F(t)-ct|\le\sqrt{t(D-z)}$ for $0\le t\le Y+h$. Consequently
+$$
+ \left|\frac{S(x)}{\sqrt{x/\log x}}-c\sqrt{x\log x}\right|
+ \le ch\sqrt{\frac{\log Y}{N}}
+       +\sqrt{(1+h/N)(\delta+O(Y^{-1/6}))\log Y}
+ \le\sqrt{\delta\log Y}+o(1).
+$$
+Here $N\sim Y/(\kappa\log Y)$, so both the first term and the error from $h/N$ vanish uniformly, even when $\delta\log Y$ grows. The minimum of the increasing comparison function on this grid is $c\sqrt{N\log N}\to\kappa^{-1/2}$. Cilleruelo's Theorem 1.1 also gives the stated little-oh rigidity directly, with an absolute constant in the discrepancy estimate. Equation (8) records the coefficient from the centered variance calculation.
+
+To construct each claimed limit, take the preceding Ruzsa sets along primes, choosing $M_0\sim\kappa\log(p(p-1))$ before rounding $N$. Each complete block contains $(\kappa^{-1}+o(1))\sqrt Y/\log Y$ marks, uniformly by Cilleruelo's interval bound. For $L<\kappa^{-1/2}$ retain $\lfloor L\sqrt{N/\log N}\rfloor$ marks of the first block and leave all later blocks intact. For the upper endpoint keep the entire set. The first normalized count tends to $L$. For $\ell\ge2$ the untouched blocks and the retained marks give the lower bound
+$$
+ \frac{L-o(1)+(\ell-1)(\kappa^{-1/2}-o(1))}{\sqrt\ell},
+$$
+with both errors independent of $\ell$. For each $\epsilon>0$ both coefficients are at least $L-\epsilon$ eventually, so all these ratios are at least $(L-\epsilon)\sqrt\ell$ when $L>\epsilon$. At $L=0$ nonnegativity suffices. The number deleted, divided by $\sqrt Y/\log Y$, tends to $\kappa^{-1}-L/\sqrt\kappa$. Since the initial cardinality differs from $\sqrt Y$ by $O(1)$, the constructed sets satisfy
+$$
+ \delta\log Y\longrightarrow 2(\kappa^{-1}-L/\sqrt\kappa).
+$$
+This determines the order of deficit at which rigidity can fail. A classification of larger possible minima under this deficit bound is open here.
+
 ## Scope and precedents
 
-O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) is an upper bound for intermediate terminal densities. The fixed-grid and slowly growing grid classifications use the classical finite distribution results and the CRT construction. The transition at logarithmic and subpolynomial grid growth beyond these ranges is unresolved here. The general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem, remain open. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument here applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, and the complete fixed and sublogarithmic grid cases. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of this weighted grid corollary remains unverified.
+O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) bounds intermediate terminal densities. The fixed-grid and slowly growing grid classifications use classical finite distribution results and the CRT construction. Formula (8) covers logarithmic grid growth with a quantified terminal deficit. Other subpolynomial grids, the general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem remain open here. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, the fixed and sublogarithmic grid cases, and the logarithmic-grid rigidity and thinning argument. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of the weighted grid corollaries remains unverified.
 
 [O'Bryant, Part I, §5](https://arxiv.org/html/2606.28651v3#S5) · [Cilleruelo, Gaps in Dense Sidon Sets, Lemmas 2.1–2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf) · [Ortega and Prendiville, §6 and Theorem 6.1](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1239.pdf) · [Finite shared difference and Hardy estimates](CONTINUOUS-WINDOW-MOMENT.md)
