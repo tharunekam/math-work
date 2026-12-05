@@ -1,0 +1,66 @@
+--- a/EuclideanMidpointRigidity/AxialTaylor.lean
++++ b/EuclideanMidpointRigidity/AxialTaylor.lean
+@@ -41,8 +41,8 @@
+   have d₂ (x : ℝ) : HasDerivAt T (1-(T x)^2) x := by
+     have h := (Real.hasDerivAt_sinh x).fun_div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
+     rw [show T=fun u ↦ Real.sinh u/Real.cosh u from funext Real.tanh_eq_sinh_div_cosh]
+-    convert h using 1
+-    field_simp [(Real.cosh_pos x).ne']
++    apply h.congr_deriv
++    field_simp [(Real.cosh_pos x).ne'] <;> ring
+   have d₃ (x : ℝ) : HasDerivAt (fun u ↦ 1-(T u)^2) (-2*T x*(1-(T x)^2)) x := by
+     convert ((d₂ x).fun_pow 2).const_sub 1 using 1 <;> first | rfl | ring
+   have t₀ : T 0=0 := Real.tanh_zero
+--- a/EuclideanMidpointRigidity/DilatedJets.lean
++++ b/EuclideanMidpointRigidity/DilatedJets.lean
+@@ -26,7 +26,8 @@
+   have hf : F =ᶠ[𝓝 z] (fun w ↦ g (b+r • w)) :=
+     hF.trans (he.symm.comp_tendsto hl.tendsto)
+   have hd := (hf.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds
+-  have hT : ContDiff ℝ n (fun x ↦ g (b+x)) := (hg.comp (contDiff_const.add contDiff_id)).of_le (by first | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl _ | exact_mod_cast (le_top : (_ : ENat) ≤ ⊤) | simp)
++  have hT : ContDiff ℝ n (fun x ↦ g (b+x)) :=
++    contDiff_infty.mp (hg.comp (contDiff_const.add contDiff_id)) n
+   have hs := congrFun (iteratedFDeriv_comp_const_smul r hT) z
+   rw [iteratedFDeriv_comp_add_left] at hs
+   exact hd.trans (hs.trans (by rw [(he.iteratedFDeriv (𝕜 := ℝ) n).eq_of_nhds]; rfl))
+--- a/EuclideanMidpointRigidity/ExponentialPrimitives.lean
++++ b/EuclideanMidpointRigidity/ExponentialPrimitives.lean
+@@ -29,10 +29,8 @@
+       (((hasDerivAt_id s).fun_pow 2).const_mul (P.c:ℝ))
+     convert hd using 1 <;> first | rfl | simp [id_eq] <;> ring
+   change HasDerivAt (fun t ↦ P.eval t*Real.exp ((q:ℝ)*t)) _ s
+-  convert h.fun_mul (exp_line_diff q s) using 1
+-  dsimp [diff,value,eval]
+-  push_cast
+-  ring
++  apply (h.fun_mul (exp_line_diff q s)).congr_deriv
++  simp [diff, value, eval] <;> (try push_cast) <;> ring
+ 
+ /-- Coefficients of a primitive for the source `(u + v s) exp(q s)`. -/
+ def primitive (η q u v : ℚ) : QuadraticMode :=
+--- a/EuclideanMidpointRigidity/ComposedMidpointJet.lean
++++ b/EuclideanMidpointRigidity/ComposedMidpointJet.lean
+@@ -34,8 +34,8 @@
+   have ht : HasDerivAt Real.tanh (1-(Real.tanh x)^2) x := by
+     have h := (Real.hasDerivAt_sinh x).fun_div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
+     rw [show Real.tanh=fun u ↦ Real.sinh u/Real.cosh u from funext Real.tanh_eq_sinh_div_cosh]
+-    convert h using 1
+-    field_simp [(Real.cosh_pos x).ne']
++    apply h.congr_deriv
++    field_simp [(Real.cosh_pos x).ne'] <;> ring
+   have hd := (hasDerivAt_line_derivative isOpen_univ hf.contDiffOn (mem_univ (chordMid x)) j).comp x (chordMid_diff x)
+   have h := ((ht.fun_pow k).fun_mul hd).deriv
+   change deriv (fun t ↦ (Real.tanh t)^k*((iteratedDeriv j f) ∘ chordMid) t) x=_
+--- a/EuclideanMidpointRigidity/HyperbolicMoments.lean
++++ b/EuclideanMidpointRigidity/HyperbolicMoments.lean
+@@ -21,8 +21,8 @@
+ private theorem tanh_diff (x : ℝ) : HasDerivAt Real.tanh (1-(Real.tanh x)^2) x := by
+   have h := (Real.hasDerivAt_sinh x).fun_div (Real.hasDerivAt_cosh x) (Real.cosh_pos x).ne'
+   rw [show Real.tanh=fun u ↦ Real.sinh u/Real.cosh u from funext Real.tanh_eq_sinh_div_cosh]
+-  convert h using 1
+-  field_simp [(Real.cosh_pos x).ne']
++  apply h.congr_deriv
++  field_simp [(Real.cosh_pos x).ne'] <;> ring
+ 
+ def hyperMoment : ℕ → ℕ → ℚ → ℚ
+   | 0,k,_ => if k=0 then 1 else 0

@@ -20,6 +20,7 @@ jobs:
       PIN: ${{ matrix.pin }}
       PACKET: research/math-fleet/workers/w100/midpoint-bridge
       PORT: research/math-fleet/workers/w100/midpoint-packaging
+      CERTS: research/math-fleet/workers/w100/midpoint-intervals
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -29,11 +30,12 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w100/midpoint-bridge/
             /research/math-fleet/workers/w100/midpoint-packaging/
+            /research/math-fleet/workers/w100/midpoint-intervals/
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 237c6bd9971675c11cf329c99401b723f87e5f34
+          ref: 0757ded1867a94faca17b0bde2c7aff6a32284aa
           path: canonical
           persist-credentials: false
           sparse-checkout: |
@@ -70,13 +72,26 @@ jobs:
             git apply --check "../work/$PACKET/catalog-4.33.1.patch"
             git apply "../work/$PACKET/catalog-4.33.1.patch"
             cp "../work/$PACKET/catalog-4.33.1.patch" ../results/
+            python "../work/$CERTS/build.py" EuclideanMidpointRigidity ../certified
+            python "../work/$CERTS/dirichlet.py" EuclideanMidpointRigidity ../certified
+            cp ../certified/SpectralIntervals.lean ../certified/DirichletTables.lean EuclideanMidpointRigidity/
             git apply --check "../work/$PORT/catalog-analytic.patch"
             git apply "../work/$PORT/catalog-analytic.patch"
             sha256sum -c "../work/$PORT/direct-derivatives-originals.sha256"
             git apply --check "../work/$PORT/catalog-direct-derivatives.patch"
             git apply "../work/$PORT/catalog-direct-derivatives.patch"
             sha256sum -c "../work/$PORT/direct-derivatives-repaired.sha256"
-            python "../work/$PORT/catalog_followup.py" EuclideanMidpointRigidity > ../results/ported-modules.txt
+            git apply --check "../work/$PORT/catalog-two-derivatives.patch"
+            git apply "../work/$PORT/catalog-two-derivatives.patch"
+            python "../work/$PORT/catalog_followup_v3.py" EuclideanMidpointRigidity > ../results/ported-modules.txt
+            python "../work/$PORT/install_continuity.py" . "../work/$PORT/jet-residual-explicit.patch"
+            python "../work/$PORT/dirichlet_projection.py" .
+            git apply --check "../work/$PORT/catalog-finite-numerals.patch"
+            git apply "../work/$PORT/catalog-finite-numerals.patch"
+            git apply --check "../work/$PORT/catalog-scalar-followup.patch"
+            git apply "../work/$PORT/catalog-scalar-followup.patch"
+            python "../work/$PORT/repair_jet_derivatives.py" EuclideanMidpointRigidity
+            sha256sum EuclideanMidpointRigidity/{JetAlgebra,SpatialTaylor,FieldJets,AxialTaylor,DilatedJets,ExponentialPrimitives,DirichletTables}.lean > ../results/repaired-modules.sha256
             cp "../work/$PORT/catalog-direct-derivatives.patch" ../results/
             printf '\n[[lean_lib]]\nname = "EuclideanMidpointRigidity"\n' >> lakefile.toml
             wanted=0df444a360eaa60ab8c11dca51a86af692955474
@@ -97,6 +112,7 @@ jobs:
           cd "$PROJECT"
           mkdir -p OMAStatements .lake/build/lib/lean/OMAStatements
           cp "$root/canonical/statements/arxiv-2609.07551.lean" OMAStatements/S_arxiv_2609_07551.lean
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
           sha256sum OMAStatements/S_arxiv_2609_07551.lean | tee "$root/results/statement.sha256"
           lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
           cp "$root/work/$PACKET/"*.lean .

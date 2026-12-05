@@ -1,0 +1,232 @@
+--- a/EuclideanMidpointRigidity/AxialCurvature.lean
++++ b/EuclideanMidpointRigidity/AxialCurvature.lean
+@@ -28,7 +28,7 @@
+   change fderiv ℝ (fderiv ℝ S.field) p (b p) w= -fderiv ℝ S.field p (directional b w p) at hh
+   rw [translation_derivative hp]
+   change fderiv ℝ (fderiv ℝ S.field) p w (b p)=_
+-  rw [((S.smooth.contDiffAt (S.isOpen.mem_nhds hp)).isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) w (b p)]
++  rw [((S.smooth.contDiffAt (S.isOpen.mem_nhds hp)).isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) w (b p)]
+   change fderiv ℝ (fderiv ℝ S.field) p (b p) w= -higherJet S p [] l w
+   rw [hh,higherJet_apply hp,directions.perm S.isOpen S.smoothAxis (List.Perm.swap w l []) hp]
+   rfl
+--- a/EuclideanMidpointRigidity/AxisTransport.lean
++++ b/EuclideanMidpointRigidity/AxisTransport.lean
+@@ -82,7 +82,7 @@
+   have hr := hasDerivAt_firstProduct C hc hx hu he he
+   have hz := hasDerivAt_firstProduct C hc hx he he hu
+   have hd := ((hv.fun_const_smul a).fun_add (hr.fun_const_smul (13:ℝ))).fun_sub (hz.fun_const_smul (11:ℝ))
+-  have hS : H U z=H z U := (hc.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) U z
++  have hS : H U z=H z U := (hc.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) U z
+   have heq := transport_algebra ha J H z U V W Y hS (critical_sixth_vector hΩ hC hm ht z a haxis)
+   dsimp only [p,z,U,V,W,Y,J,H] at heq
+   dsimp only [firstProduct,secondProduct,thirdProduct,axisU,axisV,liftStep] at hd heq ⊢
+--- a/EuclideanMidpointRigidity/CriticalSection.lean
++++ b/EuclideanMidpointRigidity/CriticalSection.lean
+@@ -96,7 +96,7 @@
+   have hd : HasDerivAt line l 0 := line_derivative p l
+   have hnear : ∀ᶠ t in 𝓝 (0:ℝ), line t ∈ Ω := hd.continuousAt (h₀ ▸ hΩ.mem_nhds hp)
+   have hA : ContDiffAt ℝ ∞ A p := (contDiffOn_sectionValue hC he).contDiffAt (hΩ.mem_nhds hp)
+-  have hJ : ContDiffAt ℝ 1 (fderiv ℝ A) p := hA.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hJ : ContDiffAt ℝ 1 (fderiv ℝ A) p := hA.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have dJ := (hJ.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hd h₀.symm
+   have de := ((he.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq
+     0 hd h₀.symm
+@@ -106,7 +106,7 @@
+   have h := (dJ.clm_apply de).unique hz
+   simp only [Function.comp_apply,h₀] at h
+   change fderiv ℝ (fderiv ℝ A) p (e p) l = _
+-  rw [(hA.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) (e p) l]
++  rw [(hA.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) (e p) l]
+   linarith only [h]
+ 
+ end EuclideanMidpointRigidity
+--- a/EuclideanMidpointRigidity/DirectionalDerivatives.lean
++++ b/EuclideanMidpointRigidity/DirectionalDerivatives.lean
+@@ -77,8 +77,7 @@
+       exact DFunLike.congr_fun hF.fderiv w
+     change directional (directional g a) b p=directional (directional g b) a p
+     rw [he,he]; exact (hg.isSymmSndFDerivAt (by
+-      simpa only [minSmoothness_of_isRCLikeNormedField] using
+-        (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) b a
++      rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) b a
+   | trans h₁ h₂ ih₁ ih₂ => exact fun x hx ↦ (ih₁ hx).trans (ih₂ hx)
+ 
+ theorem zero (xs : List E) : directions (fun _ : E ↦ (0:F)) xs=fun _ ↦ 0 := by
+--- a/EuclideanMidpointRigidity/FieldJets.lean
++++ b/EuclideanMidpointRigidity/FieldJets.lean
+@@ -42,8 +42,7 @@
+     listForm_middle_add D [x] [] u v
+   have hswap : listForm D [v,u] = listForm D [u,v] := listForm_perm D (List.Perm.swap u v [])
+   have hsym : H v u=H u v := (hC.isSymmSndFDerivAt (by
+-    simpa only [minSmoothness_of_isRCLikeNormedField] using
+-      (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) v u
++    rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) v u
+   have h := hd (u+v)
+   rw [h₁,h₂,h₂,hswap,hd u,hd v] at h
+   exact mixed_eq_of_diagonal H u v (listForm D [u,v]) hsym h
+--- a/EuclideanMidpointRigidity/FrozenField.lean
++++ b/EuclideanMidpointRigidity/FrozenField.lean
+@@ -28,7 +28,7 @@
+   have h := directions.directional_apply hJ ((hb.contDiffAt (hW.mem_nhds hp)).differentiableAt (by simp)) v
+   rw [directional,hz,zero_apply] at h
+   change 0=(fderiv ℝ J p v) (b p)+J p (fderiv ℝ b p v) at h
+-  rw [(hc.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) (b p) v]
++  rw [(hc.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) (b p) v]
+   exact eq_neg_of_add_eq_zero_left h.symm
+ 
+ theorem inactive_quartic {W : Set E} {C : E → T} {b : E → E} (hW : IsOpen W)
+--- a/EuclideanMidpointRigidity/GeodesicForceJets.lean
++++ b/EuclideanMidpointRigidity/GeodesicForceJets.lean
+@@ -64,7 +64,7 @@
+   have hw₀ : w 0=z.2 := by simp [w]
+   have hn : ∀ᶠ t in 𝓝 (0:ℝ), x t ∈ Ω := hx.continuousAt (hx₀ ▸ hΩ.mem_nhds hz)
+   have hc := hC.contDiffAt (hΩ.mem_nhds hz)
+-  have hD : ContDiffAt ℝ 1 (fderiv ℝ (geodesicForce C σ)) z := (contDiffAt_geodesicForce hc σ).fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hD : ContDiffAt ℝ 1 (fderiv ℝ (geodesicForce C σ)) z := (contDiffAt_geodesicForce hc σ).fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have dD := (hD.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hl h₀.symm
+   have lhs := dD.clm_apply (hasDerivAt_const (0:ℝ) u)
+   have dc := (hc.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hx hx₀.symm
+--- a/EuclideanMidpointRigidity/GeometricSixth.lean
++++ b/EuclideanMidpointRigidity/GeometricSixth.lean
+@@ -30,7 +30,7 @@
+   change X 6=0
+   have h0 : X 0=0 := by change (0:E)+0=0; exact add_zero _
+   obtain ⟨r,hr,M,hM,L,hL,_,hbound,hLip,hsmall⟩ :=
+-    local_coefficient_bounds hΩ hp (hC.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp))
++    local_coefficient_bounds hΩ hp (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp))
+   obtain ⟨δ₁,T₁,hδ₁,hT₁,hPlus⟩ := sixth_geodesic_comparison hΩ hC hp z
+     (σ := 1) (Or.inl rfl) r M L hr hM hL hbound hLip hsmall
+   obtain ⟨δ₂,T₂,hδ₂,hT₂,hMinus⟩ := sixth_geodesic_comparison hΩ hC hp z
+@@ -76,6 +76,6 @@
+     let f := Tree.realize (fieldDerivatives C p) z
+     value affineSixth f 0 + value higherSixth f 0 = 0 :=
+   sixth_obstruction_of_short_complementary_pairs hΩ hC hp
+-    (localMidpointInvariance_arbitrarilyShort hΩ hp (hC.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)) hm) z
++    (localMidpointInvariance_arbitrarilyShort hΩ hp (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm) z
+ 
+ end EuclideanMidpointRigidity
+--- a/EuclideanMidpointRigidity/GradientSixth.lean
++++ b/EuclideanMidpointRigidity/GradientSixth.lean
+@@ -82,9 +82,9 @@
+   have h₆ := critical_sixth_scalar hΩ hC hm hp (ha p hp) z (hc p hp)
+   change 17*⟪K (J V) z z,z⟫_ℝ =32*⟪K (H z U) z z,z⟫_ℝ at h₆
+   rw [hg V] at h₆
+-  have h₄ := first_prolongation_scalar hΩ (hC.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)) hm.quartic hp a z U (hc p hp)
++  have h₄ := first_prolongation_scalar hΩ (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm.quartic hp a z U (hc p hp)
+   change 3*a*⟪K (H U z) z z,z⟫_ℝ +5*⟪K (J R) z z,z⟫_ℝ -2*⟪R,U⟫_ℝ =0 at h₄
+-  have hs : H U z=H z U := ((hC.contDiffAt (hΩ.mem_nhds hp)).isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) U z
++  have hs : H U z=H z U := ((hC.contDiffAt (hΩ.mem_nhds hp)).isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) U z
+   rw [hs,hg R,show ⟪R,U⟫_ℝ =⟪U,R⟫_ℝ from real_inner_comm _ _] at h₄
+   exact first_jet_elimination (ha p hp) hy ht hvg hh h₆ h₄
+ 
+--- a/EuclideanMidpointRigidity/KillingSquare.lean
++++ b/EuclideanMidpointRigidity/KillingSquare.lean
+@@ -26,7 +26,7 @@
+   let H := fderiv ℝ J p
+   have hn := hN.contDiffAt (hW.mem_nhds hp)
+   have hj : HasFDerivAt J H p := ((hn.fderiv_right (m := ∞) (by simp)).differentiableAt (by simp)).hasFDerivAt
+-  have hsym (v w : E) : H v w=H w v := hn.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2)) v w
++  have hsym (v w : E) : H v w=H w v := hn.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) v w
+   have hdiag (v a : E) : ⟪H v a,a⟫_ℝ =0 := by
+     let L := (innerSL ℝ a).comp (ContinuousLinearMap.apply ℝ E a)
+     have he : L ∘ J =ᶠ[𝓝 p] (fun _ ↦ 0) :=
+--- a/EuclideanMidpointRigidity/MidpointJetEquations.lean
++++ b/EuclideanMidpointRigidity/MidpointJetEquations.lean
+@@ -23,7 +23,7 @@
+ theorem MidpointJetEquations.of_midpoint {Ω : Set (Space d)} {C : Space d → Cubic d}
+     (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω) (hm : LocalMidpointInvariance Ω C) :
+     MidpointJetEquations Ω C :=
+-  ⟨QuarticOn.of_midpoint hΩ (hC.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)) hm,
++  ⟨QuarticOn.of_midpoint hΩ (hC.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm,
+     fun _ hp z ↦ sixth_obstruction_of_localMidpointInvariance hΩ hC hm hp z⟩
+ 
+ theorem MidpointJetEquations.mono {Ω V : Set (Space d)} {C : Space d → Cubic d}
+--- a/EuclideanMidpointRigidity/MovingJets.lean
++++ b/EuclideanMidpointRigidity/MovingJets.lean
+@@ -29,7 +29,7 @@
+     HasDerivAt (fun s ↦ firstProduct C (x s) (l s) (u s) (v s))
+       (secondProduct C (x t) x' (l t) (u t) (v t) + firstProduct C (x t) l' (u t) (v t) +
+        firstProduct C (x t) (l t) u' (v t) + firstProduct C (x t) (l t) (u t) v') t := by
+-  have hJ : ContDiffAt ℝ 1 (fderiv ℝ C) (x t) := hc.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hJ : ContDiffAt ℝ 1 (fderiv ℝ C) (x t) := hc.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have hj := (hJ.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hx
+   simpa only [firstProduct,secondProduct,Function.comp_apply,K_add_coeff] using
+     hasDerivAt_K (hj.clm_apply hl) hu hv
+@@ -42,7 +42,7 @@
+       (thirdProduct C (x t) x' (l t) (m t) (u t) (v t) +
+        secondProduct C (x t) l' (m t) (u t) (v t) + secondProduct C (x t) (l t) m' (u t) (v t) +
+        secondProduct C (x t) (l t) (m t) u' (v t) + secondProduct C (x t) (l t) (m t) (u t) v') t := by
+-  have hJ : ContDiffAt ℝ 2 (fderiv ℝ C) (x t) := hc.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hJ : ContDiffAt ℝ 2 (fderiv ℝ C) (x t) := hc.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have hH : ContDiffAt ℝ 1 (fderiv ℝ (fderiv ℝ C)) (x t) := hJ.fderiv_right (by norm_num)
+   have hh := (hH.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt t hx
+   simpa only [firstProduct,secondProduct,thirdProduct,Function.comp_apply,K_add_coeff,
+--- a/EuclideanMidpointRigidity/RulingTransport.lean
++++ b/EuclideanMidpointRigidity/RulingTransport.lean
+@@ -55,7 +55,7 @@
+     HasDerivAt (fderiv ℝ S.axis ∘ displacementLine p (S.axis p)) (-(A.comp A)) 0 := by
+   dsimp only
+   have he := S.smoothAxis.contDiffAt (S.isOpen.mem_nhds hp)
+-  have hA : ContDiffAt ℝ 1 (fderiv ℝ S.axis) p := he.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hA : ContDiffAt ℝ 1 (fderiv ℝ S.axis) p := he.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have h := differentiableAlongLine (hA.differentiableAt (by norm_num)) (S.axis p)
+   have hr : fderiv ℝ (fderiv ℝ S.axis) p (S.axis p)= -((fderiv ℝ S.axis p).comp (fderiv ℝ S.axis p)) := by
+     ext l : 1
+--- a/EuclideanMidpointRigidity/SecondProlongation.lean
++++ b/EuclideanMidpointRigidity/SecondProlongation.lean
+@@ -34,7 +34,7 @@
+     simpa [line] using ((hasDerivAt_id (0:ℝ)).smul_const l).const_add p
+   have h₀ : line 0=p := by simp [line]
+   have hC := smooth.contDiffAt (hΩ.mem_nhds hp)
+-  have hJ : ContDiffAt ℝ 2 J p := hC.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hJ : ContDiffAt ℝ 2 J p := hC.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have hH : ContDiffAt ℝ 1 H p := hJ.fderiv_right (by norm_num)
+   have hc := (hC.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hline h₀.symm
+   have hj := (hJ.differentiableAt (by norm_num)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hline h₀.symm
+@@ -50,7 +50,7 @@
+   have hz : HasDerivAt (fun t ↦ obstruction (C (line t)) (H (line t) l) z+
+       obstruction (J (line t) l) (J (line t)) z) 0 0 :=
+     (hasDerivAt_const 0 (0:E)).congr_of_eventuallyEq
+-      (hnear.mono fun t ht ↦ prolongation_of_quartic hΩ (smooth.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)) hm ht l z)
++      (hnear.mono fun t ht ↦ prolongation_of_quartic hΩ (smooth.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm ht l z)
+   have heq := hd.unique hz
+   simp only [Function.comp_apply,h₀] at heq
+   change obstruction (C p) (T p l l) z + (2:ℝ) • obstruction (J p l) (H p l) z +
+@@ -68,6 +68,6 @@
+     let T := fderiv ℝ H
+     obstruction (C p) (T p l l) z + (2:ℝ) • obstruction (J p l) (H p l) z +
+       obstruction (H p l l) (J p) z = 0 :=
+-  second_prolongation_of_quartic hΩ smooth (QuarticOn.of_midpoint hΩ (smooth.of_le (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)) hm) hp l z
++  second_prolongation_of_quartic hΩ smooth (QuarticOn.of_midpoint hΩ (smooth.of_le (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)) hm) hp l z
+ 
+ end EuclideanMidpointRigidity
+--- a/EuclideanMidpointRigidity/SectionJetTransport.lean
++++ b/EuclideanMidpointRigidity/SectionJetTransport.lean
+@@ -40,7 +40,7 @@
+   have hnear : ∀ᶠ t in 𝓝 (0:ℝ), line t ∈ Ω := hd.continuousAt (h₀ ▸ hΩ.mem_nhds hp)
+   have hCp := hC.contDiffAt (hΩ.mem_nhds hp)
+   have hA : ContDiffAt ℝ ∞ A p := (contDiffOn_sectionValue hC he).contDiffAt (hΩ.mem_nhds hp)
+-  have hD : ContDiffAt ℝ 1 (fderiv ℝ A) p := hA.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hD : ContDiffAt ℝ 1 (fderiv ℝ A) p := hA.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have dC := (hCp.differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hd h₀.symm
+   have de : HasDerivAt (e ∘ line) q 0 :=
+     ((he.contDiffAt (hΩ.mem_nhds hp)).differentiableAt (by simp)).hasFDerivAt.comp_hasDerivAt_of_eq 0 hd h₀.symm
+--- a/EuclideanMidpointRigidity/StraightMaxima.lean
++++ b/EuclideanMidpointRigidity/StraightMaxima.lean
+@@ -73,14 +73,14 @@
+   have hn₀ : S.domain ∈ 𝓝 (line 0) := by rw [h₀]; exact S.isOpen.mem_nhds hp
+   have hn : ∀ᶠ t in 𝓝 (0:ℝ), line t ∈ S.domain := (hasDerivAt_displacementLine p l).continuousAt hn₀
+   have he := S.smoothAxis.contDiffAt (S.isOpen.mem_nhds hp)
+-  have hA : ContDiffAt ℝ 1 (fderiv ℝ S.axis) p := he.fderiv_right (by first | assumption | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 1 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 3 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 4 | exact ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 6 | simp)
++  have hA : ContDiffAt ℝ 1 (fderiv ℝ S.axis) p := he.fderiv_right (by first | assumption | (rw [← WithTop.coe_one (α := ℕ∞)]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 3]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 4]; exact WithTop.coe_le_coe.mpr le_top) | (rw [← WithTop.coe_ofNat (α := ℕ∞) 6]; exact WithTop.coe_le_coe.mpr le_top) | simp)
+   have dA := differentiableAlongLine (hA.differentiableAt (by norm_num)) l
+   have de := differentiableAlongLine (he.differentiableAt (by simp)) l
+   have hz : HasDerivAt (fun t ↦ fderiv ℝ S.axis (line t) (S.axis (line t))) 0 0 :=
+     (hasDerivAt_const 0 (0:E)).congr_of_eventuallyEq <| hn.mono fun _ ht ↦ S.straight_axis ht hm
+   have h := (dA.clm_apply de).unique hz
+   simp only [Function.comp_apply,displacementLine_zero] at h
+-  rw [(he.isSymmSndFDerivAt (by simpa only [minSmoothness_of_isRCLikeNormedField] using (ENat.natCast_le_of_coe_top_le_withTop (N := ∞) le_rfl 2))) (S.axis p) l]
++  rw [(he.isSymmSndFDerivAt (by rw [minSmoothness_of_isRCLikeNormedField, ← WithTop.coe_ofNat (α := ℕ∞) 2]; exact WithTop.coe_le_coe.mpr le_top)) (S.axis p) l]
+   linear_combination (norm := module) h
+ 
+ end LiftedSection
