@@ -8,4 +8,4 @@ The compiler, Formal Conjectures, Mathlib, canonical statement, original three s
 
 `STATIC-VALIDATION.json` records actual input-binding and Python syntax review, not Lean compilation. The original independent review and exact candidates are at commit 6137c414aa0528508c30a7d368f6045a4f1292dd under `cleanup/pr161-northwest-catalog-review-c3436040/`.
 
-Full physical interpretation of all saved input rows, complete concrete RUP checking, and the original A214294 result remain separate obligations held by their existing coordinators. This packet creates no upstream submission, prize claim or whole-target acceptance marker.
+Full physical interpretation of all saved input rows, complete concrete RUP checking, and the original A214294 result remain separate obligations held by their existing coordinators. This packet creates no upstream submission or whole-target acceptance marker.

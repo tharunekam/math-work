@@ -47,4 +47,4 @@ The owner was sent the exact findings and candidate patches on PR #161. A fresh-
 
 ## Remaining whole-proof obligations
 
-The complete concrete Lean refutation, equality of the arithmetic decoder with `catalog.get`, and physical interpretation of every initial saved row remain necessary. The full all-board argument and original A214294 theorem are further obligations. This evidence PR is not an official target verdict, canonical acceptance, prize claim, or community approval vote.
+The complete concrete Lean refutation, equality of the arithmetic decoder with `catalog.get`, and physical interpretation of every initial saved row remain necessary. The full all-board argument and original A214294 theorem are further obligations. This evidence PR is not an official target verdict, canonical acceptance, or community approval vote.

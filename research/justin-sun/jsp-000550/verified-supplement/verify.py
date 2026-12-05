@@ -5,7 +5,7 @@ import hashlib,json,subprocess,sys,tarfile
 D=Path(__file__).resolve().parent
 def sha(bs): return hashlib.sha256(bs).hexdigest()
 with TemporaryDirectory() as td:
- tmp=Path(td)
+ tmp=Path(td).resolve()
  for a in json.loads((D/'archives.json').read_text()):
   arc=D/'archives'/a['name']; assert sha(arc.read_bytes())==a['sha256']
   rows=json.loads((D/'archives'/a['manifest']).read_text()); want={v['path']:v for v in rows}

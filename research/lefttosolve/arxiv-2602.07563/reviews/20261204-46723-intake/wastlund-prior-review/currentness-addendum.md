@@ -19,9 +19,3 @@ Source: https://ideosphere.ai/papers/wastlund-zerofree
 ## Unresolved checks
 
 The later Mordant arXiv abstract could not be opened through the current web reader. That failure supplies no additional evidence about its theorem or status. The current canonical statement, exact-proof filing priority, and site claim state still require the live admission checks. Neither the seminar nor the k = 4 release establishes that the full target is currently available.
-
-## Prize scope
-
-The site's current prize directory lists separate externally sponsored challenges. It does not list this Wästlund target. The target's displayed 60 points are not evidence of a cash award, and this intake makes no prize claim.
-
-Source: https://lefttosolve.com/prizes

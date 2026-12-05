@@ -35,9 +35,9 @@ The initial move into this cleanup directory preserved the reconstructed notes. 
 
 | Document | SHA-256 |
 |---|---|
-| [README.md](README.md) | `5375b7dd3179324a22f4e9153514f935999fc42e8c98ca51a9351b9b457e8336` |
+| [README.md](README.md) | `27f7a67084a10f864cc2452207a8b27f0e40b429a4f42c9bc8576fbd21b7251c` |
 | [mo-341854.md](mo-341854.md) | `2426c41cf4925d6185b9229384ab7acea591c12dc3d6756ba55737d7c44179ca` |
 | [mo-387302.md](mo-387302.md) | `5f5a92020ad02ed7f271f99200f828f7c591005e23cb8ce426ba26aac03e508a` |
 | [mo-503885.md](mo-503885.md) | `520e850b5c998883089b850de2d25f54bad3cf7ded832ab63d4dd720840d9ebe` |
 
-The manifest binds this receipt's own bytes separately. Documentation hashes identify this reconstruction; proof-byte checks and their limits are described above and in the index. This packet establishes no new proof submission, upstream merge, community statement approval, publication priority or prize award.
+The manifest binds this receipt's own bytes separately. Documentation hashes identify this reconstruction; proof-byte checks and their limits are described above and in the index. This packet establishes no new proof submission, upstream merge, community statement approval or publication priority.

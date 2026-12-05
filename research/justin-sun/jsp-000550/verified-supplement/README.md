@@ -1,6 +1,6 @@
 # Five-term binomial ratios and the next restrictions on repeated LCMs
 
-This supplements the [five-term theorem](../length-five/THEOREM.md) and the [six-term theorem](../length-six/THEOREM.md). All results concern the original LCM problem or the specific equations arising in its proof. The arbitrary-length Justin Sun Prize problem remains open.
+This supplements the [five-term theorem](../length-five/THEOREM.md) and the [six-term theorem](../length-six/THEOREM.md). All results concern the original LCM problem or the specific equations arising in its proof. The arbitrary-length interval LCM conjecture remains open.
 
 * [Fifth-binomial ratios](binomial-ratios/README.md). These are the complete solutions to the seven binomial equations from the five-term problem, without imposing equality of LCMs. The four repeated five-term LCMs are 60, 2,520, 60,060 and 232,560. Each comes from adjacent starts. See the [two new arithmetic proofs](binomial-ratios/LAST_TWO.md).
 * [Seven-term restrictions](seven-term/README.md). A disjoint collision needs at least 49 distinct primes in the common LCM. Each of the 22 exact product ratios survives local constraints, and the seven overlaps can be classified independently. The 22 genus-six Jacobians have [rank at least six](seven-term/RANK_LOWER.md); ordinary rank-less-than-genus Chabauty cannot settle these cases. No calculation here excludes all disjoint seven-term collisions.

@@ -20,7 +20,7 @@ Catalogue registration remains unconfirmed. A source ID is not itself evidence o
 
 Once maintainers identify the existing catalogue entry or approve a distinct registration route, use its reviewed exact statement and perform the official target check, including any translation needed to relate the prime-exponent group to the original source. If a new registration is appropriate, disclose the December 4 public solution and hosted verification; do not describe the source as still lacking our now-public answer. Community approval and translation review remain external requirements.
 
-The research proof has a successful standalone kernel verdict. This filed inquiry does not establish a registered statement, an official platform check, a canonical proof submission, acceptance, merge, or prize entitlement. No proof bytes or checker outcome changed during this publication support.
+The research proof has a successful standalone kernel verdict. This filed inquiry does not establish a registered statement, an official platform check, a canonical proof submission, acceptance, or merge. No proof bytes or checker outcome changed during this publication support.
 
 ## Coordination
 

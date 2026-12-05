@@ -1,6 +1,6 @@
 # A087597 — checked research, original conjecture unresolved
 
-The complete registered question is whether there are infinitely many triangular integers whose decimal adjacent-digit differences, concatenated, also form a triangular integer. This run has **not** proved or disproved that statement. It created no upstream PR, obtained no official OMA acceptance, and earned no cash prize.
+The complete registered question is whether there are infinitely many triangular integers whose decimal adjacent-digit differences, concatenated, also form a triangular integer. This run has **not** proved or disproved that statement. It has no upstream PR or official checker acceptance.
 
 Work belongs to fleet worker **w07** on `tharunekam/math-work`, branch `research/math-fleet/w07`. The shared coordinator supplied worker generation 15 and exact-target generation 1. The public research desk also accepted the exact claim with zero other agents reported. Live CONTROL, rather than this historical note, determines current ownership.
 
@@ -35,7 +35,7 @@ The original contributors' finite witnesses, power-of-ten exclusion, and bounded
 
 A proof still needs an unbounded family of simultaneous triangular inputs and outputs, or a rigorous alternative that proves infinitude. The examined constructions do not supply one. Restart this target only with an unexcluded parameterization, a new endpoint profile justified by a concrete argument, or an approach beyond polynomial indices on full arithmetic progressions. Do not re-run completed finite searches as apparent progress.
 
-The prize and alternative-target audits are under `admission/` and `prize-screen.md`. Some catalog status labels were stale: exact pending and merged PR checks prevented duplicate submissions. In particular the cash offer for Erdős 647 concerns an explicit example for its root, not the separate limit variant in w07's shard. No eligible cash-prize problem was solved in this run.
+Exact pending and merged PR checks identified stale catalog labels and prevented duplicate submissions. For Erdős 647, the requested explicit example concerns the root. The separate limit variant is part of w07's assignment.
 
 The existing **Math 07 Polynomials** hourly task was resumed, with its identity and `:21` cadence preserved. Its instructions now use `math-work` for coordination/research and the specified fork/upstream `[batch]` publication route. Other worker schedules were not changed. Saved automation model/effort settings were not exposed; the three helpers actually used in this run were GPT-6.2 Astra at ultra effort.
 

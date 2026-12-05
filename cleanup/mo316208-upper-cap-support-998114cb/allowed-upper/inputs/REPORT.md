@@ -1,5 +1,5 @@
 # MO316208: mixed label-one lower-port closure for a fixed abstract upper wiring
-2026-12-04 UTC. Original target remains open. No complete physical upper cap, exact full-root Lean checker acceptance, new submission, or verified prize.
+2026-12-04 UTC. Original target remains open. The full physical upper cap and its Lean verification remain open.
 
 ## Ownership and inputs
 Live legacy revision1715, expired worker generation17 and target generation1 (04:14:43 UTC). Operations revision897 initially showed generation9 released at c1c17a47424c90e0d6bbcf0e3b19c3089584cb2f. Current unchanged planner pin 6b9a57eb1c1f236914ecd67be8c672faafaf0282, exact guarded claim workflow47414998450/job145328235521, claim commit c9480cfedb6f190c35c355e1fac432434d1f3e60, generation10, w09-20261204t2004z-port-audit, expires 21:35:34.439049 UTC. Legacy head 7e4e89f7cb09e163b7629c3468335ead0e5eba16, verified in receipt. No live owner displaced.

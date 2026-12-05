@@ -21,5 +21,5 @@ The [triangle and binomial kernel report](rectangular-extremum/TRIANGLE_AND_BINO
 records the recurrence-table uniqueness and the positive finite-prefix theorem,
 with source and axiom audits. The zero-count, transport, obstruction and full
 interval-classification proofs are mathematical results with the stated
-checks; they do not have a full Lean verdict. No catalog completion or prize
+checks; they do not have a full Lean verdict. No catalog completion
 is asserted by this research packet.

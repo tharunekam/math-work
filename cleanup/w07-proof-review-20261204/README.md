@@ -38,7 +38,7 @@ The [Nikoghosyan scope review](proof-review/nikoghosyan-scope.md) verifies the c
 
 ## Candidate exclusions and verification support
 
-The [selection decision](next-obligation/decision.md) and [machine-readable evidence](next-obligation/selection-exclusions.json) preserve the screened targets, aliases, prior proofs, prize terms and remaining mathematical gaps. The cash-prize roots were not solved. The Green14 mask 52286 has an earlier credited SAT computation with a 112 MB textual LRAT trace; a compact accepted Lean certificate was not produced. The [admission record](next-obligation/green14-h4/admission.md) and [kernel feasibility review](proof-review/sat-feasibility/review.md) explain the remaining certificate problem.
+The [selection decision](next-obligation/decision.md) and [machine-readable evidence](next-obligation/selection-exclusions.json) preserve the screened targets, aliases, prior proofs, and remaining mathematical gaps. The Green14 mask 52286 has an earlier credited SAT computation with a 112 MB textual LRAT trace; a compact accepted Lean certificate was not produced. The [admission record](next-obligation/green14-h4/admission.md) and [kernel feasibility review](proof-review/sat-feasibility/review.md) explain the remaining certificate problem.
 
 [Verification support](support/README.md) preserves a prepared, inactive hosted-checker driver and its offline fixture. Only source preparation was tested. The local Mathlib restore was partial and was stopped before disk exhaustion; neither the partial runtime nor the fixture is an official proof receipt.
 
