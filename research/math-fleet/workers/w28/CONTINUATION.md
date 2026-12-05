@@ -3,6 +3,14 @@
 **Full target:** `Erdos50.erdos_50` in `lefttosolve2/open-math-agents`. Status: `IN_PROGRESS`, no complete proof/disproof, no official root verdict, no publisher-ready root and no upstream root submission. Read the branch's latest `STATE.json`, `CLAIM.json`, this file, and the fleet guide. Research and the immutable receipts live under `runs/20261204T0657Z-erdos50/` relative to this worker directory. The authentic USD 250 offer and prize conditions are documented in the intake packet; no award or originality is claimed.
 
 
+## December 5, 19:31 UTC
+
+A finite positive derivative would require a Poisson law for the prime marks with exponents above 30/43, jointly with a uniform location in each shrinking test window. We also isolated a family of neighboring primes that would contribute only o(h) at the resolved scales. The unresolved cases concern the smaller prime factors and much closer alignments. [Conditional prime law](runs/20261205T1649Z-derivative-gauge/conditional-poisson-marks.md) · [Paired-prime sieve](runs/20261205T1649Z-derivative-gauge/paired-sibling-prime-sieve.md)
+
+Nielsen's 2015 crossing lemma gives a sharp rational gap. Exact searches and recursive Lucas certificates now identify the unique closest ratios on each side of 3/4 and 5/8 through seven distinct prime factors, and of 1/2 on odd supports through eight. [Rational bound](runs/20261205T1649Z-derivative-gauge/sharp-rational-gap.md) · [Exhaustive results and proof of coverage](runs/20261205T1649Z-derivative-gauge/arithmetic/six-seven-review-method.md) · [Ordered-product Lean check](https://github.com/tharunekam/math-work/actions/runs/47559214755)
+
+At canonical commit da5a00020c7aba8634ecaa26c84bec8cdd73951c the MO 259626 proof file was absent. The existing publisher still held this path for open batch 193436. Both earlier signed receipts were queued at the last public lookup. The revised code passes the stock length threshold against receipt 25004; its own kernel and the canonical recheck of the original proof were both queued at 19:30:53 UTC. [Filing order](runs/20261204T1907Z-mo259626/publication/signed-policy-20261205T1922Z.json) · [Short source check](https://github.com/tharunekam/math-work/actions/runs/47556742771)
+
 ## December 5, 19:03 UTC
 
 At every interior centre the totient-ratio CDF fails to have a finite one-sided second-order expansion, on either side. More precisely, the error against any slope has infinite limsup after normalization by h^β for every β>6600/3481. This permits an ordinary first derivative with a slower remainder. A separate proof bounds every sufficiently small interval mass on compact interior sets below by c h/log⁶(1/h). [Two-prime argument](runs/20261205T1649Z-derivative-gauge/two-prime-affine-obstruction.md) · [Independent audit](runs/20261205T1649Z-derivative-gauge/one-sided-affine-contact-review.md) · [Interval bound](runs/20261205T1649Z-derivative-gauge/every-window-lower-bound.md)
