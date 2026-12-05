@@ -8,6 +8,8 @@ The implicit constant depends on the automaton and base. A deterministic one-tur
 
 ## Height of a shortest computation
 
+Pighizzini and Prigioniero proved the linear height reduction for general pushdown automata. Their Theorem 10 deletes silent transitions while preserving the transitions that consume input. The argument below specializes that proof to one counter and gives the constant used in the counting bound. [Theorem 10, Appendix, pp. 14–15](https://doi.org/10.1016/j.ic.2025.105329)
+
 Use an initial counter of zero and accept after the entire input has been consumed with counter zero in a designated final state. Final-state acceptance at arbitrary height reduces to this convention by allowing a silent transition from each old accepting state into a new mode that only drains the counter and then accepts at zero. Let $q$ be the number of states after these modifications.
 
 Fix an accepted input of length $n$ and choose an accepting computation with the fewest transitions. Let $H$ be its maximum counter height. We claim $H\le q^2(n+1)$. The case $H=0$ is immediate. Fix a time $p$ at height $H$. For each $1\le h\le H$, let $L_h$ be the last time at height $h$ up to and including $p$, and let $R_h$ be the first time at height $h$ from $p$ onward. These times exist because the counter starts and ends at zero and moves by unit steps. The $L_h$ increase strictly, the $R_h$ decrease strictly, and $L_H=R_H=p$.

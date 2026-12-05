@@ -89,6 +89,28 @@ $
 
 The finite inequality used here is formalized as `Erdos1191Research.residue_support_bin_energy`. Replace each positive mark $a$ by $a-1$. Then $a\in((j-1)t,jt]$ exactly when $\lfloor(a-1)/t\rfloor=j-1$, as required by the Lean bin convention. This translation preserves all positive differences and permutes residue classes. The passage to the limit above is a written proof. [Lean source](W69ResidueEnergy.lean) · [Checker receipt](receipts/digit-and-residue-kernel-pass1.json)
 
+## Sidon subsets of prime tuples
+
+Let $H$ consist of $k\ge1$ distinct nonnegative integers. Suppose that $a+h$ is prime for every $a\in A$ and $h\in H$, with $A$ Sidon. Let $\nu_p$ count the residue classes represented by $H$ modulo $p$. If $\nu_p<p$ for every prime, define
+$
+ \mathfrak S(H)=\prod_p (1-\nu_p/p)(1-1/p)^{-k}.
+$
+Then
+$
+ \liminf_{n\to\infty} A(n)
+       \sqrt{\frac{\log n\,(\log\log n)^k}{n}}
+ \le \sqrt{\frac{8\,\mathfrak S(H)e^{-k\gamma_E}}{\log 2}} .
+$
+
+Use the same $y,m,t,K$ as in the prime case. For $a>y$ each $a+h$ is greater than $y$, so the surviving residue classes modulo $p\le y$ avoid the $\nu_p$ classes of $-H$. The Chinese remainder theorem bounds the occupied fraction modulo $m$ by
+$
+ \prod_{p\le y}(1-\nu_p/p)
+ =\frac{\mathfrak S(H)e^{-k\gamma_E}+o(1)}{(\log y)^k}.
+$
+Indeed $\nu_p=k$ for every prime larger than all nonzero pairwise differences in $H$. The factors of the normalized product are then $1+O_k(p^{-2})$, so it converges to a positive finite value. Mertens' product theorem yields the displayed asymptotic. Apply the finite bin inequality with this occupied fraction, and multiply by $(\log y)^k$. The discarded marks contribute at most $(y/F(t))(\log\log X)^{k/2}=o(1)$, since $t\ge\sqrt X$ and $k$ is fixed. The same minimizing $n\in[t,Kt]$ has $\log\log n\sim\log y$. This gives the stated bound. For $H=\{0,2\}$ it gains a full factor of $\log\log n$ in the normalization outside the square root. [Kowalski, equation (1.1), for the singular series](https://people.math.ethz.ch/~kowalski/singular-series-distribution.pdf)
+
+If $\nu_p=p$ for some prime $p$, every admissible $a$ must satisfy $a+h=p$ for some $h\in H$. In that case $A$ is finite and the displayed liminf is zero.
+
 ## A sparse Sidon set with full residue support
 
 There is a single infinite Sidon set $B\subseteq\mathbb N$ with $B(X)=O(X^{1/3}/\log X)$ such that, for every fixed $0\le\beta<1/3$ and $\gamma<1$, all sufficiently large $X$ satisfy
