@@ -56,12 +56,41 @@ private instance (b c D : ℕ) (xs : List ℕ) (p : Prices) :
   unfold CheckedBounds
   infer_instance
 
+private def nextLabels (y : ℕ) (xs : List ℕ) (U : Finset ℕ) : List ℕ :=
+  y :: xs.filter (fun x => decide (x ∉ U))
+
+private theorem mem_nextLabels {x y : ℕ} {xs : List ℕ} {U : Finset ℕ} :
+    x ∈ nextLabels y xs U ↔ x ∈ insert y (xs.toFinset \ U) := by
+  simp [nextLabels]
+
+/-- Compare scalar fields and label membership directly. Computing equality of
+a structure with a field of type Finset is avoided in the certificate evaluator. -/
+private def Seen (b c D : ℕ) (ys : List ℕ) (cs : List Child) : Prop :=
+  ∃ t ∈ cs, t.1 = b ∧ t.2.1 = c ∧ t.2.2.1 = D ∧
+    (∀ x ∈ ys, x ∈ t.2.2.2) ∧ (∀ x ∈ t.2.2.2, x ∈ ys)
+
+private instance (b c D : ℕ) (ys : List ℕ) (cs : List Child) : Decidable (Seen b c D ys cs) := by
+  unfold Seen
+  infer_instance
+
+private theorem seen_sound {y c D : ℕ} {xs : List ℕ} {U : Finset ℕ} {cs : List Child}
+    (h : Seen y c D (nextLabels y xs U) cs) :
+    State.mk y c D (insert y (xs.toFinset \ U)) ∈ (cs.map childState).toFinset := by
+  obtain ⟨t, ht, hb, hc, hD, hl, hr⟩ := h
+  apply List.mem_toFinset.mpr
+  refine List.mem_map.mpr ⟨t, ht, ?_⟩
+  have hf : t.2.2.2.toFinset = insert y (xs.toFinset \ U) := by
+    ext x
+    exact ⟨fun hx => mem_nextLabels.mp (hr x (List.mem_toFinset.mp hx)),
+      fun hx => List.mem_toFinset.mpr (hl x (mem_nextLabels.mpr hx))⟩
+  change State.mk t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset = _
+  rw [hb, hc, hD, hf]
+
 private def CheckedEdges (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) : Prop :=
-  let rows := (cs.map childState).toFinset
   ∀ k : Fin ((z+1).log2+1), ∀ j : Fin (c+1), ∀ U ∈ smallSubsets (z+1) xs,
     let y := candidate k j U
     1 ≤ k.val → b < y → y < z → y ∉ ({23,137,547}:Finset ℕ) →
-    State.mk y (c-j.val) (D*2^k.val) (insert y (xs.toFinset \ U)) ∈ rows ∨ comp y = true
+    Seen y (c-j.val) (D*2^k.val) (nextLabels y xs U) cs ∨ comp y = true
 
 private instance (b c D : ℕ) (xs : List ℕ) (z : ℕ) (cs : List Child) :
     Decidable (CheckedEdges b c D xs z cs) := by
@@ -99,6 +128,7 @@ theorem derive_of_checked {l b c D : ℕ} {xs : List ℕ} {p : Prices} {cs : Lis
   · intro k j U hU
     dsimp only
     intro hk hlo hhi hp hne
+    apply seen_sound
     exact (hedges k j U (subset_of_candidate_le pos hU hhi.le) hk hlo hhi hne).resolve_right
       (fun h => ZeroThree.compositeTest_sound h hp)
   · intro state hs
