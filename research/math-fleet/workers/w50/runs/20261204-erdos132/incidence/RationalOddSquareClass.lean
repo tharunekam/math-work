@@ -22,7 +22,9 @@ private theorem odd_part (z : ℤ) (nz : z ≠ 0) :
     omega
   refine ⟨b/2, ?_⟩
   have odd : b = 2*(b/2)+1 := by omega
-  simpa only [← odd] using eq
+  calc
+    z = (2 : ℤ)^(padicValInt 2 z)*b := eq
+    _ = _ := congrArg (fun t : ℤ => (2 : ℤ)^(padicValInt 2 z)*t) odd
 
 private theorem rational_unit_value (u : ℤ) : padicValRat 2 (2*(u : ℚ)+1) = 0 := by
   have coeff : ((2*u+1 : ℤ) : ℚ) = 2*(u : ℚ)+1 := by push_cast; ring
