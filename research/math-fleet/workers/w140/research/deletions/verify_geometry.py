@@ -42,11 +42,15 @@ def verify(record, pins):
             raise ValueError(('invalid packet', four))
     def mono(t,bit):
         return all(signs[tri] == bit for tri in combinations(t,3))
+    def chain_on(t,bit):
+        return all(signs[tri] == bit for tri in zip(t,t[1:],t[2:]))
     fives = list(combinations(labels,5))
     negative_fives = [t for t in fives if mono(t,False)]
     if not negative_fives or any(mono(t,True) for t in fives):
         raise ValueError('Expected negative five-sets and no positive five-set')
     sixes = list(combinations(labels,6))
+    if any(chain_on(t,True) for t in fives) or any(chain_on(t,False) for t in sixes):
+        raise ValueError('A forbidden consecutive-sign chain exists')
     if any(hull_size([by_label[i] for i in t]) == 6 or mono(t,False) for t in sixes):
         raise ValueError('Unexpected convex hexagon or negative six-set')
     for a,b in combinations(labels,2):

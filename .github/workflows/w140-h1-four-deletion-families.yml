@@ -1,0 +1,86 @@
+name: Check the four-family sharpness theorem for W140
+
+on:
+  push:
+    branches: [research/math-fleet/w140]
+    paths:
+      - .github/workflows/w140-h1-four-deletion-families.yml
+      - research/math-fleet/workers/w140/research/deletions/W140*.lean
+      - research/math-fleet/workers/w140/research/deletions/project.py
+      - research/math-fleet/workers/w140/research/deletions/four-families.json
+
+permissions:
+  contents: read
+
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      CASE: research/math-fleet/workers/w140/research/deletions
+      GENERIC: research/math-fleet/workers/w126/erdos107-h1/planar-deletions/lean
+      BASE: 4bb3e610f155513a209840af074b6364e3b5491d
+    steps:
+      - name: Read the exact W140 coordinates and theorem
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w140/research/deletions
+            research/lefttosolve/oeis-a271648/checker
+
+      - name: Read the reviewed geometric definitions and generator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4bb3e610f155513a209840af074b6364e3b5491d
+          path: generic
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w126/erdos107-h1/planar-deletions/lean
+
+      - name: Reconstruct and check the actual integer coordinates
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C generic rev-parse HEAD)" = "$BASE"
+          mkdir result
+          printf 'w140=%s\nw126=%s\n' "$GITHUB_SHA" "$BASE" > result/revisions.txt
+          cp "worker/$CASE/four-families.json" result/four-families.json
+          cp "worker/$CASE/four-checked.json" result/four-checked.json
+          python3 "worker/$CASE/integers.py" > result/coordinate-replay.txt
+          cmp "worker/$CASE/four-families.json" result/four-families.json
+          cmp "worker/$CASE/four-checked.json" result/four-checked.json
+
+      - name: Compile the complete Lean module graph and audit both theorems
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=worker/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "worker/$CASE/project.py" "generic/$GENERIC" project --result result | tee result/compiler.log
+
+      - name: Bind the receipts and sources
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p result project
+          find result project -type f ! -name '*.olean' ! -name SHA256SUMS -print0 |
+            sort -z | xargs -0 -r sha256sum > result/SHA256SUMS
+
+      - name: Retain original Lean processes, source and axiom reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w140-four-families-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            result
+            project/*.lean
+            project/order.txt
+          if-no-files-found: error
+          retention-days: 60

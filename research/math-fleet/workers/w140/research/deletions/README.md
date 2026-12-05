@@ -17,3 +17,9 @@ python3 search_views.py
 python3 integers.py
 sha256sum four-families.json four-checked.json
 ```
+
+The full sharpness proof has 238 Lean modules. The generator checks the hashes of all five pinned W126 inputs before constructing the bounded decisions for the four point sets. Each six-point subset is checked for a point strictly inside a triangle of three other points. The assembly theorem is `W140Deletions.exactlyFourFamilies`. Set `GENERIC` to the `lean` directory at the W126 revision above. The following command uses Lean 4.33.1 on PATH and retains each compiler process and its source and module hashes.
+
+```sh
+python3 project.py "$GENERIC" project --result result
+```
