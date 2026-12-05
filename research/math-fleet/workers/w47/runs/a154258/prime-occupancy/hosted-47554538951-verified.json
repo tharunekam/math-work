@@ -1,0 +1,78 @@
+{
+  "status": "VERIFIED",
+  "source": "1dc91659fbecab72cd23a9c8f97d0b4c390823b5",
+  "workflow_blob": "fab1852cf4f1990bccc9c1717ef723a25332b546",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47554538951",
+  "job_url": "https://github.com/tharunekam/math-work/actions/runs/47554538951/job/145781642911",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "external_source": {
+    "repository": "AlexKontorovich/PrimeNumberTheoremAnd",
+    "commit": "55270df807213fc3584523d09e0311d7dc073ff5",
+    "module": "PrimeNumberTheoremAnd.Consequences",
+    "declaration": "chebyshev_asymptotic_pnt"
+  },
+  "commands": [
+    "lean --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+    "lake build PrimeNumberTheoremAnd.Consequences",
+    "lake env lean --version | tee -a \"$GITHUB_STEP_SUMMARY\"",
+    "lake env bash -c 'export LEAN_PATH=\"$1:${LEAN_PATH:-}\"; lean --root=\"$1\" -j1 -DautoImplicit=false -o \"$1/$2.olean\" \"$1/$2.lean\"' bash \"$out\" \"$name\" > \"$out/$name.log\" 2>&1 || code=$?"
+  ],
+  "module_source": [
+    {
+      "module": "APSource",
+      "git_blob": "23c04ea36f3440c2ff5cbfed043f34cde5915e09",
+      "exit": 0
+    },
+    {
+      "module": "ResidueData",
+      "git_blob": "585ec2b92a8bdfd11e3a4834f2ca8f57b8d3ae02",
+      "exit": 0
+    },
+    {
+      "module": "StrongSeeds",
+      "git_blob": "1e0476fecabcb9b5032f8015a1e04e4e18491fe0",
+      "exit": 0
+    },
+    {
+      "module": "OccupancyWeights",
+      "git_blob": "18f2e61bcc2169b7895fe0c19430a705f13d2d44",
+      "exit": 0
+    },
+    {
+      "module": "PrimeAPWindow",
+      "git_blob": "612515d0eaffe71f6dba1c5359ce79d52b320fbc",
+      "exit": 0
+    },
+    {
+      "module": "SeedWindow",
+      "git_blob": "4216474652cb342251645c6281462aace46ad9a7",
+      "exit": 0
+    },
+    {
+      "module": "ExactSeedOccupancy",
+      "git_blob": "47890ba4bee962006e58609f730a344c410a3cf7",
+      "exit": 0
+    },
+    {
+      "module": "StrongSeedOccupancy",
+      "git_blob": "24a14190b2c0c9cb70c27f51762ff66baf03a28a",
+      "exit": 0
+    }
+  ],
+  "reports": 18,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "checked_occupancy": [
+    "original_even_window_occupied",
+    "original_odd_window_occupied",
+    "even_97_window_occupied",
+    "odd_99_window_occupied",
+    "odd_999_window_occupied"
+  ],
+  "checker_exit": 0
+}
