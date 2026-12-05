@@ -7115,8 +7115,8 @@ theorem bounded_split_family_planar_masks (r : ℕ) (hr : 0 < r) :
   have hnB : n/H ≤ B.card := hB.symm ▸ hsmall
   have hmono : representedNatUpTo (2*M*T^2) ⊆ representedNatUpTo (16*n/2^r) := by
     intro s hs
-    obtain ⟨hs₁,hs₂⟩ := mem_representedNatUpTo_iff.mp hs
-    exact mem_representedNatUpTo_iff.mpr ⟨hs₁.trans hcut,hs₂⟩
+    obtain ⟨hs₁,hs₂⟩ := mem_representedNatUpTo.mp hs
+    exact mem_representedNatUpTo.mpr ⟨hs₁.trans hcut,hs₂⟩
   have hmin := unequalCrossMinimum_le_of_large_masks hnA hnB hd
   obtain ⟨U,V,hu,hv,huv,hcount⟩ := unequalCrossMinimum_attained n (n/H)
   exact ⟨U,V,hu,hv,huv,hcount.trans_le (hmin.trans (hk.trans (Finset.card_le_card hmono)))⟩

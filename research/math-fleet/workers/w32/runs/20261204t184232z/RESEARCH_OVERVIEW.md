@@ -269,3 +269,5 @@ The [finite geometric bound](research/unequal-modules/17-bounded-split-planar-ma
 The [explicit uniform rate source](research/unequal-modules/19-uniform-analytic-imbalance.lean) gives a single constant C across all r and n satisfying the stated two-power size threshold. It awaits the checker. The [centered high-agreement analysis](research/centered-high-agreement-large-divisors.md) treats sparse prime alphabets in the large-divisor range under its explicit growth conditions. The 369-declaration candidate produced five elaboration errors and three style warnings, all in two new prime-family modules. [Rejected run](checks/run-47454812398/README.md).
 
 Repair bounded prime proofs and check the uniform explicit geometric rate The new aggregate contains 373 audited declaration names and awaits its pinned result.
+
+Correct the represented-integer membership lemma in the quantitative plane theorem The new aggregate contains 373 audited declaration names and awaits its pinned result.
