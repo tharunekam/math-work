@@ -1,0 +1,157 @@
+name: Check the complete 520127-byte Erdős 1052 finite case
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths:
+      - .github/workflows/w406-compact-under-cap.yml
+      - research/math-fleet/workers/w406/positive/compact-release/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 110
+    env:
+      BASE: ec29fba61b5d836a4e258fa08e5c201d185081fa
+      FCPIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHPIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      WORKER: research/math-fleet/workers/w406/positive/compact-release
+      PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
+    steps:
+      - name: Read the claimed worker source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/positive/compact-release/
+            /research/math-fleet/workers/w406/positive/compact-candidate/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Reproduce the full proof and its streamlined certificate assembly
+        working-directory: work
+        run: |
+          set -euo pipefail
+          original=research/math-fleet/workers/w406/positive/compact-candidate/$(basename "$PROOF")
+          test "$(git hash-object "$original")" = 2a5ac13c32983ddc091af23fca6c2a710b68daad
+          node "$WORKER/assemble.mjs" "$original" > "$RUNNER_TEMP/registered-proof.lean"
+          cmp "$RUNNER_TEMP/registered-proof.lean" "$WORKER/$PROOF"
+          test "$(wc -c < "$WORKER/$PROOF")" -le 524288
+      - name: Read the upstream checker and the registered reduction chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos1052.erdos_1052.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean
+      - name: Read the pinned Formal Conjectures release
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FCPIN }}
+          path: formal
+          persist-credentials: false
+      - name: Construct and lint the clean one-file submission
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          test "$(git -C canonical rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FCPIN"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$FCPIN"
+          for file in canonical/reductions/*.lean; do
+            test "$(git hash-object "$file")" = "$(git -C canonical rev-parse "HEAD:${file#canonical/}")"
+            git hash-object "$file" | tr '\n' ' ' >> results/ancestor-blobs.txt
+            echo "${file#canonical/}" >> results/ancestor-blobs.txt
+          done
+          test "$(wc -l < results/ancestor-blobs.txt)" = 10
+          test "$(git hash-object canonical/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean)" = bd7372a47655ec889d6718a5e4da5d66dc341ad2
+          test -z "$(git -C canonical ls-tree HEAD "$PROOF")"
+          source_blob=$(git -C work hash-object "$WORKER/$PROOF")
+          test "$source_blob" = 8a0464a00a9e825efd27ac67ed50655283a35f6d
+          cp "work/$WORKER/$PROOF" "canonical/$PROOF"
+          cd canonical
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse -- "$PROOF"
+          git diff --cached --check
+          git commit -qm 'Prove the finite prime-43 witness in the Erdos 1052 reduction'
+          test "$(git diff --name-only HEAD^ HEAD)" = "$PROOF"
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          git rev-parse HEAD > ../results/clean-commit.txt
+          git rev-parse HEAD^{tree} > ../results/clean-tree.txt
+          git cat-file commit HEAD > ../results/clean.commit
+          git hash-object "$PROOF" > ../results/proof-blob.txt
+          sha256sum "$PROOF" > ../results/proof.sha256
+          python3 -I tools/lint.py "$PROOF" data/catalog.json | tee ../results/lint.json
+      - name: Install the exact Lean and Mathlib toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHPIN"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -80 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHPIN"
+      - name: Run the stock checker with complete stdout and stderr
+        shell: bash
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check-command.txt
+          rc=0
+          bash tools/check.sh "$PROOF" "$GITHUB_WORKSPACE/results/verdict.json" > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          echo "$rc" > ../results/check.exit
+          cat ../results/check.stdout
+          cat ../results/check.stderr >&2
+          cat ../results/verdict.json
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' ../results/verdict.json
+      - name: Commit the checker evidence to the claimed worker
+        if: always() && hashFiles('results/verdict.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          from datetime import datetime, timezone
+          results = pathlib.Path("results")
+          files = {p.name: p.read_text() for p in results.iterdir() if p.name != "cache.log" and p.is_file()}
+          verdict = json.loads(files["verdict.json"])["verdict"]
+          receipt = {"verified_at": datetime.now(timezone.utc).isoformat(), "worker_commit": os.environ["GITHUB_SHA"], "base": os.environ["BASE"], "formal_conjectures": os.environ["FCPIN"], "mathlib": os.environ["MATHPIN"], "target": os.environ["PROOF"], "workflow_run": os.environ["GITHUB_RUN_ID"], "files": files}
+          encoded = base64.b64encode((json.dumps(receipt, ensure_ascii=False, indent=2) + "\n").encode()).decode()
+          path = f"{os.environ['WORKER']}/verification/{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}.json"
+          data = {"branch": "research/math-fleet/w406", "message": f"Erdos1052 prime-43: record stock checker {verdict} and exact source hashes (0 sorry)", "content": encoded}
+          subprocess.run(["gh", "api", "--method", "PUT", f"repos/{os.environ['GITHUB_REPOSITORY']}/contents/{path}", "--input", "-"], input=json.dumps(data), text=True, stdout=subprocess.DEVNULL, check=True)
+          PY
+      - name: Preserve complete checker diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-compact-stock-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
