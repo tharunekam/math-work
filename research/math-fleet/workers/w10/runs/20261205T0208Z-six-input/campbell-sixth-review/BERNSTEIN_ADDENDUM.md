@@ -1,0 +1,11 @@
+# Independent review of the final Campbell filter
+
+I checked the follow-up source in `../literature/campbell-sixth/` against final packet manifest SHA-256 `36aa3228b59eb39b8c1d5c18dc25d2f8c85514d889b7a240a0a5c4c2ad2cc15a`. The review covers the implications used by the filters and their implementation. The underlying published-quintet enumeration was not rerun.
+
+For \(u=-s\in[0,1]\), the code stores \(p=128 S(s)\), \(E=128e\) and \(D=128\). If \(p^2-D^2G\) does not vanish, both contact sheets have finite derivatives. The derivative numerators scaled by \(D^2\) are \(p^2+D^2G-Ep'\pm D(2p\sqrt G-EG'/(2\sqrt G))\). Their product times \(4G\) is exactly
+$$
+4G(p^2+D^2G-Ep')^2-D^2(4pG-EG')^2 .
+$$
+Both derivatives use \(d/ds=-d/du\). If this second polynomial is also nonzero on a rectangle, for each parameter in the rectangle both sheets have constant derivative sign, which can differ between the sheets. At most two roots can occur. Positivity of \(G\) includes both endpoints. The nonzero-sign certificates in `rolle.py` are the tensor product of two Bernstein basis changes with positive scalings. Both transforms preserve the endpoints. The recursive cover excludes a box only when *both* nonvanishing assertions are established there or on its parent. Early exits retain unsettled intervals in the search.
+
+The uniform hyperplane test in `combined.py` certifies the constant sign of each coefficient of the translated elementary symmetric functions. For the last pair of parameter intervals, `last_complete.py` translates the least allowed slope from 1 to 4 by the binomial shift. Strict common sign excludes all slope triples with minimum at least 4. For each remaining \(a\in\{1,2,3\}\), let \(P=\prod_i(1+ax_i)\). Every known prime to exact odd multiplicity in \(P\) must divide \(1+aT\). If their product \(d\) exhausts the squarefree part, the stronger condition is \(1+aT=d z^2\). On the closed interval \([l,h]\) the exact lower endpoint is \(\lfloor\sqrt{\lfloor al/d\rfloor}\rfloor+1\), because \(d z^2>al\). The upper endpoint is \(\lfloor\sqrt{\lfloor(1+ah)/d\rfloor}\rfloor\). For incomplete factor support, the full residue class \(T\equiv-a^{-1}\bmod d\) is used instead. The saved terminal receipt reports no remaining integer in any of the three tests. These gates and scope are sound.
