@@ -31,7 +31,8 @@ theorem law_injective : Function.Injective law := by
   intro u v eq
   have x := congrArg (fun p : ℝ[X] => p.coeff 1) eq
   have y := congrArg (fun p : ℝ[X] => p.coeff 2) eq
-  norm_num [law,coeff_add,coeff_monomial] at x y
+  simp only [law,coeff_add,coeff_monomial] at x y
+  norm_num at x y
   ext i
   fin_cases i
   · linarith only [x]
@@ -40,7 +41,8 @@ theorem law_injective : Function.Injective law := by
 theorem law_ne_constant (v : Plane) (c : ℝ) : law v ≠ C c := by
   intro eq
   have fourth := congrArg (fun p : ℝ[X] => p.coeff 4) eq
-  norm_num [law,coeff_add,coeff_monomial,coeff_C] at fourth
+  simp only [law,coeff_add,coeff_monomial,coeff_C] at fourth
+  norm_num at fourth
 
 /-- Roots of the pairwise collision polynomials and roots at the finitely
 many forbidden static squared distances. -/

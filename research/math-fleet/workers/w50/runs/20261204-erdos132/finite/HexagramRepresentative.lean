@@ -35,8 +35,8 @@ set_option maxRecDepth 10000
 set_option maxHeartbeats 4000000
 
 private theorem unit_cases : ∀ i j : Vertex, squared i j=1 →
-    (index i<index j ∧ colour word (index i) (index j)=1) ∨
-    (index j<index i ∧ colour word (index j) (index i)=1) := by decide
+    (index i < index j ∧ colour word (index i) (index j)=1) ∨
+    (index j < index i ∧ colour word (index j) (index i)=1) := by decide
 
 /-- Squared lengths for the six octal labels in their database order. -/
 def palette : ℕ → ℤ
