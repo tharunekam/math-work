@@ -67,8 +67,8 @@ theorem nine (roots : RootCoverage) (join : JoinCoverage)
       u (full (codes i) (triple g) a b) = label d (w a) (w b) := by
     have equality : full (codes i) (triple g) a b = g a b := by
       rcases lt_or_gt_of_ne ne with h | h
-      · exact upper (codes i) g base a b h
-      · rw [symmetric (codes i) (triple g) a b, upper (codes i) g base b a h, symm_g b a]
+      · exact ProfileReindex.upper (codes i) g base a b h
+      · rw [symmetric (codes i) (triple g) a b, ProfileReindex.upper (codes i) g base b a h, symm_g b a]
     rw [equality]
     exact u.apply_symm_apply _
   obtain ⟨j, status, f, p, fi, pi, edge⟩ := join i six allowed (triple g)
