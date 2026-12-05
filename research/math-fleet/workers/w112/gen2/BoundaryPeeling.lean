@@ -111,7 +111,7 @@ theorem variation_lower_bound (rows : Finset Ridge) (inc : Ridge → OrientedRid
   have h := bound (fun f => signLayer (z f)) (fun f =>
     (shape (z f) (hz f)).elim (fun q => Or.inl q.1) (fun q => Or.inr q.1))
   rw [variation_peeling rows inc z hz]
-  exact add_le_add_right h _
+  omega
 
 private theorem scalar_defect_le (x y m : ℤ) (hx : Odd x) (hy : Odd y)
     (mx : m ≤ |x|) (my : m ≤ |y|) :
