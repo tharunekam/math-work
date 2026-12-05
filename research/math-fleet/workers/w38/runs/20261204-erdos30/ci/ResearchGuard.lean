@@ -1,3 +1,4 @@
+import BoseEmptyWindow
 import GridPuncture
 import EmptyArcLift
 import CyclicCropBound
@@ -164,3 +165,4 @@ import CyclicBoundary
 #print axioms W38.SingerWindows.full_ruler_from_empty_arc
 #print axioms W38.GridPuncture.exists_avoiding_linear_forms
 #print axioms W38.GridPuncture.exists_avoiding_linear_forms_of_lt
+#print axioms W38.BoseEmptyWindow.quadratic_empty_arc
