@@ -16,7 +16,7 @@ theorem double_bijective [Fintype Γ] (hodd : Odd (Fintype.card Γ)) :
   obtain ⟨m, hm⟩ := hodd
   have half (x : Γ) : (m + 1) • x + (m + 1) • x = x := by
     calc
-      _ = ((m + 1) + (m + 1)) • x := by rw [add_nsmul]
+      _ = ((m + 1) + (m + 1)) • x := by rw [← add_nsmul]
       _ = (Fintype.card Γ + 1) • x := by rw [show m + 1 + (m + 1) = Fintype.card Γ + 1 by omega]
       _ = x := by rw [add_nsmul, card_nsmul_eq_zero, one_nsmul, zero_add]
   constructor
@@ -105,7 +105,10 @@ theorem square_band (k c : ℕ) (hk : 0 < k) :
   let N := 2 * (s / 2) + 1
   have hlow : s ≤ N := by dsimp [N]; omega
   have hhigh : N ≤ s + 1 := by dsimp [N]; omega
-  have hband : s + 1 < (k + c + 3) ^ 2 := by dsimp [s]; nlinarith
+  have hband : s + 1 < (k + c + 3) ^ 2 := by
+    calc
+      s + 1 < s + (4 * (k + c) + 8) := by omega
+      _ = (k + c + 3) ^ 2 := by dsimp [s]; ring
   have hodd : Odd N := ⟨s / 2, rfl⟩
   refine ⟨N, hlow, lt_of_le_of_lt hhigh hband, hodd, ?_⟩
   intro Γ _ _ _ _ hcard A hs
