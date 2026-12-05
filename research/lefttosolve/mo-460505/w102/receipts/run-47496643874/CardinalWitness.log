@@ -1,0 +1,17 @@
+/home/runner/work/math-work/math-work/stage/CardinalWitness.lean:15:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/math-work/math-work/stage/CardinalWitness.lean:32:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'OMA.S_mo_460505.CardinalWitness.lobachevsky_of_large_planes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.S_mo_460505.CardinalWitness.witness_of_cardinalities' depends on axioms: [propext, Classical.choice, Quot.sound]
