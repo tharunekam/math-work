@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {resolve} from 'node:path';
 
 export function generateNativeFragments(catalogue,minSize){
  const n=2187,a=new Int16Array(n*n),mod=new Int16Array(n),o=new Int16Array(n),db=new Int16Array(n*n);
@@ -20,7 +22,7 @@ export function generateNativeFragments(catalogue,minSize){
  return {starting_triples:seeds,fragments};
 }
 
-if(process.argv[2]){
+if(process.argv[1]&&process.argv[2]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const spec=JSON.parse(readFileSync(process.argv[2]));const result=generateNativeFragments(spec.catalogue,5);
  const sizes={};for(const [,part]of result.fragments)sizes[part.length]=(sizes[part.length]||0)+1;
  assert.equal(result.starting_triples,238165);assert.deepEqual(sizes,{5:2808,6:576,7:106,8:2,9:36,27:1});
