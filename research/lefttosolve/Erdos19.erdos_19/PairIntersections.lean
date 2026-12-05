@@ -4,7 +4,8 @@ open Finset
 
 namespace W64.PairPalette
 
-private theorem pair_with_endpoint {α : Type*} [DecidableEq α] {B : Finset α} {b : α}
+/-- A two-point support with a specified endpoint has exactly one other endpoint. -/
+theorem pair_with_endpoint {α : Type*} [DecidableEq α] {B : Finset α} {b : α}
     (rank : B.card = 2) (hb : b ∈ B) : ∃ c, b ≠ c ∧ B = {b,c} := by
   obtain ⟨d,e,de,eqn⟩ := card_eq_two.mp rank
   rw [eqn, mem_insert, mem_singleton] at hb
