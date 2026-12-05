@@ -1,0 +1,556 @@
+{
+  "target": "Ramsey552.RegularTuran.ratio_tends_to_one",
+  "proof_source_commit": "d83dcce09f4caddc1be4fb522c572a734d7b70c3",
+  "mathlib_commit": "e465da23299d8d4561ea6d0f4d56728c46ece88f",
+  "compiler": "Lean (version 4.37.0-rc2, x86_64-unknown-linux-gnu, commit 97c12b4b3a30da846df0acb6ea9bedffa21428ea, Release)",
+  "artifact_id": 15933627729,
+  "archive_sha256": "6e86328599f1a26c3fb7ecbde50ab17fd6ea283d3b411aceafd67d16a2e3ee7a",
+  "dependencies": {
+    "CutIncidence": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/CutIncidence.lean",
+      "source_sha256": "2c9d8b739abd8222ee69901e8f4380c031ae3537f6e469451e872825c48f93c2",
+      "log_sha256": "9a4a19582ada1a43c14b20dc9ca1ed194f34517c1edc183d17a67d837cb2f1c2",
+      "local_imports": [],
+      "external_imports": [
+        "Std"
+      ],
+      "exit": 0
+    },
+    "GraphCut": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/GraphCut.lean",
+      "source_sha256": "b8aae88e60551487dece0fd461f1b25464998a5e4de2010779bd03e08134980e",
+      "log_sha256": "6cf75f89c336c76cb723eedcc9a7c8273bb3d4a540965ff4dcf0033ebb499444",
+      "local_imports": [
+        "CutIncidence"
+      ],
+      "external_imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Copy",
+        "Mathlib.Combinatorics.SimpleGraph.CycleGraph",
+        "Mathlib.Combinatorics.SimpleGraph.Finite",
+        "Mathlib.Data.Fin.VecNotation",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "exit": 0
+    },
+    "RestoreComponent": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/RestoreComponent.lean",
+      "source_sha256": "382b9c9d5f5da87504a89dfd5c313109382ffe9071bcba592f8236b2ad0331b8",
+      "log_sha256": "5dc95ae924dfd6530a6c7caf2b69ec504a7bbeebcdccf7bb9357bbd1ee5fbab5",
+      "local_imports": [],
+      "external_imports": [
+        "Std"
+      ],
+      "exit": 0
+    },
+    "FiniteRestore": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/FiniteRestore.lean",
+      "source_sha256": "3f383442de9e71c96b890206aa5b52d9b330c66ae900262591e7c846ac2357c9",
+      "log_sha256": "dde0cdd194e384f40a302ca9835b961a7a2aca2806a7c4df610b5de13f2af1a1",
+      "local_imports": [
+        "RestoreComponent"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "CountInvariance": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/CountInvariance.lean",
+      "source_sha256": "8818e5ebefbb5e33ca987405305e50554c3e349e25809618560186bb604519e6",
+      "log_sha256": "50b3c1411fcbd15f42636a90766f97289b3a6db07841b724e0db0da385f692db",
+      "local_imports": [
+        "FiniteRestore"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "CanonicalCount": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/CanonicalCount.lean",
+      "source_sha256": "590490e40ee1b0ae3a3daee569deb23402722883d148d2340d0ceed170fe79d0",
+      "log_sha256": "80554df57955f729de2e86502a425ef75c87338909605559ecea0984703713d3",
+      "local_imports": [
+        "CountInvariance"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "CountIsomorphism": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/CountIsomorphism.lean",
+      "source_sha256": "d782aabce5955af5511a69db98e5787c2ec1c57a3bfe186f3098779d9bb31758",
+      "log_sha256": "99cedd56050926ac3794ea0ce111ae055b4e1635c347011c3c7e55f5f7882c68",
+      "local_imports": [
+        "CanonicalCount"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "TerminalCounting": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/TerminalCounting.lean",
+      "source_sha256": "f3ca204e778a390e2e81633bbc93758415f442f88c630a69064061ff29320d49",
+      "log_sha256": "58e07baad8e10de7aa8d575b85858b94789445dafa928bef56fcaeb9deecbcf5",
+      "local_imports": [
+        "CountIsomorphism"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "GadgetCardinality": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor/GadgetCardinality.lean",
+      "source_sha256": "82b148a253f599ec63d85d55091a59c110d0c6475ed552464ab55e2bd79b1853",
+      "log_sha256": "7b3cbf92804f45fe2d4e15796627b46650e4012c7e0e16d852f4141e21c6fc52",
+      "local_imports": [
+        "TerminalCounting"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "EdgePentagons": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/pentagons/EdgePentagons.lean",
+      "source_sha256": "ea47e77653d13f352c482a32fd6c243c5aa894c2cae02ff97b54c8bb10b154b1",
+      "log_sha256": "d7e111fc8258a4208297120108317f33be4b4287c893a939799572910f7fa030",
+      "local_imports": [
+        "GadgetCardinality"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "LiteralFour": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/LiteralFour.lean",
+      "source_sha256": "a9489188c44733cd66584a273fbdc584f5b6b6478a49b36d38414c0a92fcef76",
+      "log_sha256": "16502dca7814a8d61601f7014e38293c40e1828bdaa5973142ff506dfeba70ce",
+      "local_imports": [
+        "EdgePentagons"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "SimpleFour": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/SimpleFour.lean",
+      "source_sha256": "f61c0afed8f5725a8d319c659bdccbdf8f5cef29b57b1b18fbd9d8523948b58f",
+      "log_sha256": "fe025fa302e4282e6b1b735410aeaea25c7073b72c8bed7ff9fc3f3b7f5cf69a",
+      "local_imports": [
+        "LiteralFour"
+      ],
+      "external_imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Basic"
+      ],
+      "exit": 0
+    },
+    "CycleCopies": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/CycleCopies.lean",
+      "source_sha256": "e938828d4953e38d8e93e54161e8a259b1bc2c5bc7069c4bd03a3925f5604db5",
+      "log_sha256": "69d4c6d96591798b311e4aacc5a032b0b8174d33532ba8719846b76c590b3031",
+      "local_imports": [
+        "GraphCut",
+        "SimpleFour"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "CyclicRuler": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/CyclicRuler.lean",
+      "source_sha256": "7dbe9bb79edcb3318e4e1e6ec72e4b2c766784747b323248b95af554d1b54ca0",
+      "log_sha256": "3b2022d3536170dfd47e0a00b639c94a75320a0c41dcb2e4b4ab73cc3e1c1e56",
+      "local_imports": [
+        "EdgePentagons"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "RegularOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/RegularOrders.lean",
+      "source_sha256": "8703cfcbdb520aef70ce4a97e609a0ee99b7594df4762208ac6af7102136631e",
+      "log_sha256": "e64ff373aaf5b305429946b4379e8ed1562642921365a50b38c90f05ed6d07c7",
+      "local_imports": [
+        "CyclicRuler"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "HostDeletion": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/host-deletion/HostDeletion.lean",
+      "source_sha256": "d962452b3fd8e78660b3e20ba01edc025a3ecd2401e3246fee1ec0ed15b772f8",
+      "log_sha256": "9e4c438d8fe415cabc6d1ba43ac40413710874186ea53e4671cf7df71683077f",
+      "local_imports": [
+        "CutIncidence",
+        "RegularOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "HostDegrees": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/host-deletion/HostDegrees.lean",
+      "source_sha256": "e62c544dec669fe7b081226e6847d57a993ec20e8bcb071795ce1c90d7ee5bb3",
+      "log_sha256": "53b0f4b72c6c387e1a1713c8efd7060a0d51fdd68f808c45eb23d11fd4282168",
+      "local_imports": [
+        "HostDeletion"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "InteriorOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/InteriorOrders.lean",
+      "source_sha256": "ed9e8916f582b660f4c9144a8bb1fbfdb9173c16bc19a49c4d0abd0415131f58",
+      "log_sha256": "1680456b025ee3ea8dfc8f2c7369baac5f3a8141394b2aa4ff4c2d71128ffe83",
+      "local_imports": [
+        "RegularOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeBandArithmetic": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeBandArithmetic.lean",
+      "source_sha256": "d4a2c399b845001e616493c31a3d3550235f19b0b0b391415910691fadfc57a0",
+      "log_sha256": "3f1f4a9e7b82d7ce0ffeca1d66dd51568db6beb686ef32cfba53530c4b33cb84",
+      "local_imports": [
+        "InteriorOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "RulerArithmetic": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/RulerArithmetic.lean",
+      "source_sha256": "e0149ec981220dc1ed76122fd0a7973e34f0981d9797930f0e0cff3a5ae9662f",
+      "log_sha256": "d37620001d4e6863cc604a885bc5e222db610050c09539c44f7988a6bb190b96",
+      "local_imports": [
+        "CyclicRuler"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeRuler": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeRuler.lean",
+      "source_sha256": "fa46c3743fba3df661d10d0df44cbeca0bfe1cf7aab47eb4385ed0a53d6a2874",
+      "log_sha256": "afce48999c2a5b1d3f254a79f58c86e8b8a94f25abdd8752be998703f451922b",
+      "local_imports": [
+        "RulerArithmetic"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeFiber": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeFiber.lean",
+      "source_sha256": "9f8bb0d5d88410986fb082f6bfab55b3412469a808a51ca18bdbdfb8a67c64b7",
+      "log_sha256": "5aee16d98e0e73125cd6cacac3b12b514230cfb8b635a1180c6373be01056d2f",
+      "local_imports": [
+        "PrimeRuler",
+        "RegularOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "QuadraticTail": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/QuadraticTail.lean",
+      "source_sha256": "333da81566aab2d6aaff5e716482fddfabc70b79bc5e42fecbe9eb4730854e87",
+      "log_sha256": "d0e502696bcf7417a8a6d52f6ef2484ba223f6740bdc9e40e82891a5d8a253eb",
+      "local_imports": [
+        "RegularOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeRulerOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeRulerOrders.lean",
+      "source_sha256": "315b3570774f662c4cbac390848a0cfca0087d2d5071aa97a13df36b4ba3ef00",
+      "log_sha256": "dae928080ee6e4c35a4782cf2fa27c39b3542a76ee503757874178d8dbde7295",
+      "local_imports": [
+        "PrimeRuler",
+        "QuadraticTail"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeOrderBounds": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeOrderBounds.lean",
+      "source_sha256": "a8a845e06d2b480f26c466731bbcf2a5d63171e7594bf2dbe5b3cb1329a1ed0a",
+      "log_sha256": "1e5c553a7520b24eaeb975a7b58b3c0cab25cf31aec304a52861f85365fbb9b6",
+      "local_imports": [
+        "InteriorOrders",
+        "PrimeFiber",
+        "PrimeRulerOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PartialOrderBounds": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PartialOrderBounds.lean",
+      "source_sha256": "318a8c2deb2a04bbad0f905262e466e0349a986b8f6462556997bff2417ac245",
+      "log_sha256": "e77f0e6f32281f4cd3670fb69168aff2d1ded1ae388e0c2babd4fba5d22d7132",
+      "local_imports": [
+        "PrimeBandArithmetic",
+        "PrimeOrderBounds"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "ObstructionPrimeGap": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/ObstructionPrimeGap.lean",
+      "source_sha256": "e0bd31a3503ec6369749c2363cc5f636928e2be8ba9a07c26588b9adfee4c813",
+      "log_sha256": "a70d567d954e6c1362fdbca5ac36a646f2a10f9d2cc2c6265afc8a5b0d62cfa4",
+      "local_imports": [
+        "PartialOrderBounds"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeRulerDivisors": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeRulerDivisors.lean",
+      "source_sha256": "7bd79adcf1a4cf483f4a9743e13682290ea1413fff978f4e5b5217af95a00f40",
+      "log_sha256": "80447386dcb888b154fb969a008f98d3e019bb76a04d6a6a87c8302e35cec4bc",
+      "local_imports": [
+        "PrimeRuler"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeCheck": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeCheck.lean",
+      "source_sha256": "c5de40000ed9de81c035e858663d1c8046c6406381bae6df3637f607f821b814",
+      "log_sha256": "5f9f3208221ce1eb645a5f6ae54c19ca6ab575e425ac8114d4e84c207d7b2705",
+      "local_imports": [
+        "PrimeRulerDivisors"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeInverseLabels": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeInverseLabels.lean",
+      "source_sha256": "b46ae96d259c95aded35f760df43233196e252ae4e0cb3dcec0a948dd0652002",
+      "log_sha256": "e2bbb20d150a2c5c884c19b992c0aab7b51dea610c77ca41ad59d8bfc5aa4ef6",
+      "local_imports": [
+        "PrimeFiber"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PartialSwitch": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PartialSwitch.lean",
+      "source_sha256": "a7247c0c5ef77e674f8c3ab1cfb8d769c0eb9be6939ffc6ad00bdc9d54f7bb63",
+      "log_sha256": "42794e5673179354c305104c4e652d1a731c66f79121bb676ad22ecb0e9b0fc7",
+      "local_imports": [
+        "RegularOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeFiberOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeFiberOrders.lean",
+      "source_sha256": "b2659aaec39b594e3ddc657f62f88b26e99c861c3de7679bba9223e07fbabf56",
+      "log_sha256": "0e834511de32a184f022f5115c2c52d7af3beaa397554e366ca6981fe392026b",
+      "local_imports": [
+        "PrimeFiber"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimeTruncate": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimeTruncate.lean",
+      "source_sha256": "ea20eaed2a300dcae05a30565ce8d8e38f59593a8c7c7fba731fc623431f637c",
+      "log_sha256": "9a1da0e116ad581a29b1f70924a268b6c39d07e3d983156ce138e85f5d1bd134",
+      "local_imports": [
+        "PrimeFiber"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartialBase": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartialBase.lean",
+      "source_sha256": "1ba03ab76221c95637bf3aa451ad3c5f2f96b1666d9eddf14e92cc9cfcda7c26",
+      "log_sha256": "424f7493259670d85574275d7346eca746565c9ebd3f0d21e60a3ab32f373cc9",
+      "local_imports": [
+        "PrimeFiberOrders",
+        "PrimeTruncate"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartialLabels": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartialLabels.lean",
+      "source_sha256": "f4015bcb7ab1b9c85dea190c691b1e11b2c7e9f04181454cb5015a40bb203d4a",
+      "log_sha256": "56b9f205a0e5a5a383fb32b42d596ea7c4c1c4d1ebae52ea32f0a9b1b8da1f5e",
+      "local_imports": [
+        "PrimeFiber"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartialCoordinates": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartialCoordinates.lean",
+      "source_sha256": "f72e83e45ba127134211f1abcb06e0adcd51988683457f10349021ca6e73058d",
+      "log_sha256": "b90934a40ee9e23053adb79a6a80a86b1ba9fc5cecefec54a66528844b4a5140",
+      "local_imports": [
+        "PrimeFiberOrders",
+        "PrimePartialLabels"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartialShell": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartialShell.lean",
+      "source_sha256": "cccf30a2a688b4a21effc6364d72baf2760a578757f4f487929cdbf61412c657",
+      "log_sha256": "3a89adc6a9a70c05cac3ba3264945e82055600d3789a32ffa70a31c349d8c903",
+      "local_imports": [
+        "PartialSwitch",
+        "PrimePartialBase",
+        "PrimePartialCoordinates"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartialInterval": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartialInterval.lean",
+      "source_sha256": "4d3c5818ead17a9bf36659ee0dbf4dd8cc40d2238982137a1fcb2d3c19eca712",
+      "log_sha256": "9574cbf11dece7226729357866211ab4ecda67cf56ecca38bd7289cb48c0d533",
+      "local_imports": [
+        "PrimePartialShell"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "PrimePartial": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/PrimePartial.lean",
+      "source_sha256": "a156c3e659beb4b38bb65999aed899476c2a7f6ab355fa8db32ec2e38e141d0c",
+      "log_sha256": "3a1c1b120430528f3ca5008fdf39054a9f650c1410abaecb7b682709412a021c",
+      "local_imports": [
+        "PrimeInverseLabels",
+        "PrimePartialInterval"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "RelativePrimeOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/RelativePrimeOrders.lean",
+      "source_sha256": "bfb593bf391dc5d1715b8c1b2774d2dc87db240717d50cc9ada7bab04626c71d",
+      "log_sha256": "b0e86905687b0ca389bf69fbf66a4a11bafadd935dccc5c0af65a6dd220d2977",
+      "local_imports": [
+        "PartialOrderBounds"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "TruncatedOrders": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/orders/TruncatedOrders.lean",
+      "source_sha256": "796530ac98313f5a0c859628b44e808fb653824ca316d3249aaa27f7560b97a4",
+      "log_sha256": "bec0513b827909d38a770a2ba38de1015c83084cf870934314cfb227fccc4f8f",
+      "local_imports": [
+        "ObstructionPrimeGap",
+        "PrimeCheck",
+        "PrimePartial",
+        "RelativePrimeOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "TuranComparison": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/TuranComparison.lean",
+      "source_sha256": "22254525f56ad83748b2761470ea31f2129f344050fa35f2cf72487f181720f5",
+      "log_sha256": "a0b322a6c18570472b6f4eba1da430eb57afe3fd4353bcbffb3e54573013387d",
+      "local_imports": [
+        "HostDegrees",
+        "TruncatedOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "SimpleEdgeCount": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/SimpleEdgeCount.lean",
+      "source_sha256": "eb18c7628ca12c16f300107acfcc89d378c9a67b4e142593a16eb6f259a3c39d",
+      "log_sha256": "f3e8b9cb68d0ba1afab366425e3afeb406aee8dd5367316d210495ec6d344855",
+      "local_imports": [
+        "SimpleFour",
+        "TuranComparison"
+      ],
+      "external_imports": [
+        "Mathlib.Algebra.BigOperators.Fin",
+        "Mathlib.Algebra.BigOperators.Ring.Finset",
+        "Mathlib.Combinatorics.SimpleGraph.DegreeSum"
+      ],
+      "exit": 0
+    },
+    "TuranExtrema": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/TuranExtrema.lean",
+      "source_sha256": "ec9395fdfd173bac231d6a7115eb25cd98c0f23c645d0427235845daece1c685",
+      "log_sha256": "e09fb02e604a8c151ddb82d4781b42f02a6a55889d2459ac4eacc1b9d874e0ca",
+      "local_imports": [
+        "TuranComparison"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "NativeExtrema": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/NativeExtrema.lean",
+      "source_sha256": "57d5efbf442f654ae858d4f1644a24677322eac42019bc4bf8c1c0e20cd201ec",
+      "log_sha256": "8e5213a0713337fc6fce723bc413bd4d53366ef79f0709ca39f823d0ad943a95",
+      "local_imports": [
+        "CycleCopies",
+        "SimpleEdgeCount",
+        "TuranExtrema"
+      ],
+      "external_imports": [
+        "Mathlib.Combinatorics.SimpleGraph.Extremal.Basic"
+      ],
+      "exit": 0
+    },
+    "ExtremalRatios": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/ExtremalRatios.lean",
+      "source_sha256": "5b32154243106283765f8abc1ac1b6445ac4c5872c187d1a1021d2553e6a9319",
+      "log_sha256": "e7611030ea98eeae759625339cf1fc5cc62b93f352a6db536297854fc81fd930",
+      "local_imports": [],
+      "external_imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Topology.Instances.Real.Lemmas",
+        "Mathlib.Topology.MetricSpace.Pseudo.Defs"
+      ],
+      "exit": 0
+    },
+    "RelativePrimes": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/RelativePrimes.lean",
+      "source_sha256": "6f03be28d240de1b3f9dee2bd8ac71851cd4ac2842c8b60cc2dc92a904878b49",
+      "log_sha256": "e268bda14c4fee3dd38d30641be0fb119d90184ef10805ea4b0abdb5e8bf4f65",
+      "local_imports": [],
+      "external_imports": [
+        "Mathlib.NumberTheory.LSeries.WeakPNT",
+        "Mathlib.Tactic"
+      ],
+      "exit": 0
+    },
+    "PrimeDensity": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/PrimeDensity.lean",
+      "source_sha256": "fb482705503b0b7f14ce653c963dc902556a6e249cef530f6536ab3cc693e3af",
+      "log_sha256": "cd6099cc360b5f65021e1527b429e1a8d9a8d15475686a9d8fd03d602df99c2a",
+      "local_imports": [
+        "RelativePrimes",
+        "TruncatedOrders"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "TuranLimit": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/TuranLimit.lean",
+      "source_sha256": "fc1ecaf6d1e6dc4c6e5a8b13dbf8eb0eb74b507b4d7981fc9d64e911a4d0d492",
+      "log_sha256": "a727a61cefc4fc55df960205eec38a66ec1a82091a4c08c249c11c5078c720f4",
+      "local_imports": [
+        "ExtremalRatios",
+        "PrimeDensity",
+        "TuranExtrema"
+      ],
+      "external_imports": [],
+      "exit": 0
+    },
+    "RegularTuran": {
+      "source": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/RegularTuran.lean",
+      "source_sha256": "5b1b4d72b83463104b22a1fe62af646d788c8fe4a493ee5df23feafe16830261",
+      "log_sha256": "b657888752593ac6ff130f2c70197e8f29bfe20617eb300a898750e6768117ef",
+      "local_imports": [
+        "NativeExtrema",
+        "TuranLimit"
+      ],
+      "external_imports": [],
+      "exit": 0
+    }
+  },
+  "reported_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "independent_conclusion": "trusted pinned kernel compiled every local dependency and then the declared theorem"
+}
