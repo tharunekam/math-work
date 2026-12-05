@@ -2,7 +2,7 @@
 from fractions import Fraction
 from itertools import combinations
 from math import lcm
-import json,sys
+import errno,json,sys,time
 import numpy as np
 from scipy.optimize import linprog
 from endpoint import P,H,D,cost
@@ -62,8 +62,16 @@ def run(start,stop,budget):
         if str(j) not in records:
             r=mix(j,budget,397*j+11)
             records[str(j)]=r
-            out.with_suffix('.tmp').write_text(json.dumps(records,separators=(',',':'))+'\n')
-            out.with_suffix('.tmp').replace(out)
+            if j % 8 == 0 or j + 1 == stop:
+                while True:
+                    try:
+                        out.with_suffix('.tmp').write_text(json.dumps(records,separators=(',',':'))+'\n')
+                        out.with_suffix('.tmp').replace(out)
+                        break
+                    except OSError as error:
+                        if error.errno != errno.ENOSPC:raise
+                        if j + 1 != stop:break
+                        time.sleep(5)
         if j%25==0:print(j,sum(r is not None for r in records.values()),flush=True)
     print(len(records),sum(r is not None for r in records.values()),flush=True)
 if __name__=='__main__':run(*map(int,sys.argv[1:]))
