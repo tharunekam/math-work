@@ -25,7 +25,7 @@ private theorem cofinal_sequence {S : Type*} [Finite S] (f : ℕ → S) :
   classical
   obtain ⟨v,hits⟩ := cofinal_fiber f
   choose pick beyond at_v using hits
-  let idx := fun n : ℕ => Nat.rec (pick 0) (fun _ old => pick (old+1)) n
+  let idx : ℕ → ℕ := Nat.rec (motive := fun _ => ℕ) (pick 0) (fun _ old => pick (old+1))
   refine ⟨idx,v,?_,?_⟩
   · apply strictMono_nat_of_lt_succ
     intro i

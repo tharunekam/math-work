@@ -40,12 +40,12 @@ theorem mismatch_by (w : List Bool) (hp : 0 < w.length) (b : ℕ)
   let T := N+p*b
   let U := N+p*(b+1)
   by_contra missing
-  have matches (i : ℕ) (hi : N+i ≤ 2*U) : Rule30.centerColumn (N+i) = bit w i :=
+  have clock_agrees (i : ℕ) (hi : N+i ≤ 2*U) : Rule30.centerColumn (N+i) = bit w i :=
     Classical.byContradiction fun bad => missing ⟨i,hi,bad⟩
   have aligned (q i : ℕ) (hi : N+p*q+i ≤ 2*U) :
       Rule30.centerColumn (N+p*q+i) = bit w i := by
     rw [Nat.add_assoc]
-    exact (matches (p*q+i) (by omega)).trans (shifted w q i)
+    exact (clock_agrees (p*q+i) (by omega)).trans (shifted w q i)
   have reach (q n : ℕ) (hn : N+p*q+n ≤ 2*U) : take (N+p*q+n) ∈ support w n :=
     observed_support (N+p*q) w n (fun i hi => aligned q i (by omega))
   have ages : T < U := by dsimp [T,U]; rw [Nat.mul_succ]; change 0 < p at hp; omega
