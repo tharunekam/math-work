@@ -14,7 +14,7 @@ noncomputable def through (S : Set ℕ) (x : ℕ) : Finset ℕ := by
 
 private theorem mem_through {S : Set ℕ} {x z : ℕ} : z ∈ through S x ↔ z ∈ S ∧ z ≤ x := by
   classical
-  simp [through, Nat.lt_succ_iff, and_comm]
+  simp [through, and_comm]
 
 /-- Count both sides of a finite deletion at every image cutoff of an increasing map. -/
 theorem count_after_embedding {S : Set ℕ} {F R : Finset ℕ} {f : ℕ → ℕ}

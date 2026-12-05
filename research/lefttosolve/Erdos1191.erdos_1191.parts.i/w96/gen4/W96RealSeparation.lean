@@ -84,8 +84,10 @@ theorem root_iff_no_separated_real :
     apply noReal
     refine ⟨fun i => (a i : ℝ),fun i => Nat.cast_nonneg _,?_,unitSums_cast inc hs,D,?_⟩
     · intro i j hij
+      change (a i : ℝ) < (a j : ℝ)
       exact_mod_cast inc hij
     · intro k
+      change (a (2^k) : ℝ) ≤ ((D*(k+1)*(2^k)^2 : ℕ) : ℝ)
       exact_mod_cast cap k
 
 end W96RealSeparation

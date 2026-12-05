@@ -12,7 +12,7 @@ The original conjecture remains open. The finite coefficient is exactly one thro
 
 Each published tuple has a canonical input, deterministic reconstruction, exact rational rank table and independent enumeration of every difference and unordered sum including doubles. H13, H14 and H15 also have a separate bitset replay.
 
-The corrected prefix build passed 26 declarations in ten modules, including the equivalence for an arbitrary prescribed prefix. A separate build passed the Sidon-union criterion and two quarter-arc lemmas. A third run checked four permanent-survivor lemmas, two protected-recursion results and the diagonal-delay lemma. Together these three source-matched receipts cover 37 distinct declarations. The quantitative density and full completion builds are still open.
+At commit `e13723db`, the prefix build checked 35 declarations across 13 modules, and the perfect-difference build checked 29 across 11 modules. They cover 57 distinct declarations after removing overlap. They include the prescribed-prefix equivalence, exact affine slope, finite-deletion bounds and the permanent-survivor and protected-recursion results. Both builds also report failed modules. The quantitative density transfer and the full infinite construction remain open.
 
 - [Finite witnesses at H11 and H12](finite/README.md)
 - [H13 tuple and replay](finite/H13/README.md)
@@ -22,6 +22,8 @@ The corrected prefix build passed 26 declarations in ten modules, including the 
 - [Finite-field verification of all three witnesses](finite/field-check/README.md)
 - [H10 one-product certificate](packed/README.md)
 - [First kernel pass of the packed product lemmas](receipts/packed-initial-audit.json)
+- [Source-matched prefix results for e13723db](receipts/prefix-e137-audit.json)
+- [Source-matched perfect-difference results for e13723db](receipts/perfect-e137-audit.json)
 - [Uniform finite-prefix insertion](UNIFORM-PREFIX.md)
 - [Overlap with a perfect difference set](PERFECT-DIFFERENCE-OVERLAP.md)
 - [Polynomial modulus estimates](METRIC-DILATION.md)

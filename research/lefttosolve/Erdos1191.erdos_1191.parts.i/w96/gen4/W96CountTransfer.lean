@@ -98,7 +98,8 @@ theorem half_liminf_le {A B : ℕ → ℕ} (mono : Monotone B)
     simpa [ENNReal.toReal_mul, mul_comm] using h
   have lower : ∀ᶠ n : ℕ in atTop, z.toReal ≤ critical A n := by
     filter_upwards [Filter.eventually_lt_of_lt_liminf hz] with n hn
-    have hpos := ENNReal.ofReal_pos.mp ((zero_le z).trans_lt hn)
+    have hz₀ : (0 : ENNReal) ≤ z := bot_le
+    have hpos := ENNReal.ofReal_pos.mp (hz₀.trans_lt hn)
     exact ((ENNReal.ofReal_lt_ofReal_iff hpos).mp (by
       rwa [ENNReal.ofReal_toReal hzt])).le
   apply Filter.le_liminf_of_le (by isBoundedDefault)

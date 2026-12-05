@@ -40,7 +40,7 @@ theorem gap_lt_width {B K r m x y : ℕ} (space : B+m ≤ K)
 private abbrev band (B m x : ℕ) :=
   m+2*B ≤ x%(3*m+6*B) ∧ x%(3*m+6*B) < m+2*B+m
 
-private theorem mixed_ne {B m f x y z : ℕ} (hm : 0 < m) (hf : f ≤ B)
+private theorem mixed_ne {B m f x y z : ℕ} (_hm : 0 < m) (hf : f ≤ B)
     (hx : band B m x) (hy : band B m y) (hz : band B m z) : f+x ≠ y+z := by
   intro he
   let K := 3*m+6*B
@@ -136,6 +136,9 @@ theorem affine_extension (F : Finset ℕ) {S : Set ℕ} {B : ℕ}
   have hz : R.card = 0 := by omega
   have he : R = ∅ := Finset.card_eq_zero.mp hz
   subst R
-  simpa [phi] using hs
+  have affine : phi 1 (3 + 6*B) (1 + 2*B) = (fun x => (3+6*B)*x+(1+2*B)) := by
+    funext x
+    simp [phi]
+  simpa [affine] using hs
 
 end W96ShortGaps

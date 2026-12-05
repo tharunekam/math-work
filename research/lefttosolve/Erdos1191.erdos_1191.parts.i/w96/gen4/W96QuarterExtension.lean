@@ -49,7 +49,7 @@ private theorem sum_label {F : Finset ℕ} {m n a b : ℕ}
   · rcases hb with hb | hb
     · exact Or.inr (mix hb ha)
     · right
-      rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
+      rcases ha with ha | ha <;> rcases hb with hb | hb <;> rw [ha, hb]
       · have h : 2*m ∈ newSums F m := Finset.mem_insert_self _ _
         simpa only [two_mul] using
           (Finset.mem_insert_of_mem (Finset.mem_union_left (newSums F n) h) :

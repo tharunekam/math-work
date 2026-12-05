@@ -27,7 +27,8 @@ theorem integral_sq_fourier_sum {ι : Type*} (s : Finset ι) (a : ι → ℤ)
     simpa [F, map_sum, fourierLp, Function.comp_def] using h
   rw [ContinuousMap.inner_toLp] at hinner
   apply Complex.ofReal_injective
-  rw [← integral_ofReal]
+  rw [← integral_ofReal (𝕜 := ℂ) (μ := AddCircle.haarAddCircle)
+    (f := fun x : AddCircle T => ‖∑ i ∈ s, fourier (a i) x‖ ^ 2)]
   simpa only [F, ContinuousMap.sum_apply, Complex.mul_conj, Complex.normSq_eq_norm_sq,
     Complex.ofReal_natCast] using hinner
 
@@ -46,6 +47,6 @@ theorem integral_sq_weyl_average (a : ℕ → ℤ) (ha : Function.Injective a)
   by_cases hz : N = 0
   · simp [hz]
   · have hn : (N : ℝ) ≠ 0 := by exact_mod_cast hz
-    field_simp [hn] <;> ring
+    field_simp [hn]
 
 end W96WeylSecondMoment
