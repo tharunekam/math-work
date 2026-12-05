@@ -240,7 +240,7 @@ theorem exists_mixed_modulus (C : StrictCoveringSystem ℤ) :
     by_contra hnot
     have hnt := (Nat.not_isPrimePow_iff_nontrivial_of_two_le hn).mp hnot
     exact hnone ⟨i, n, hgen, Finset.one_lt_card_iff_nontrivial.mpr hnt⟩
-  obtain ⟨p, k, hp, hk, heq⟩ := isPrimePow_nat_iff.mp hpower
+  obtain ⟨p, k, hp, hk, heq⟩ := (isPrimePow_nat_iff n).mp hpower
   obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk.ne'
   exact ⟨p, hp, j, by simpa only [heq] using hgen⟩
 

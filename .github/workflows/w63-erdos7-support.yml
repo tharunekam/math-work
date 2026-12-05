@@ -7,19 +7,62 @@ on:
       - research/math-fleet/workers/w63/Erdos7Support.lean
       - research/math-fleet/workers/w63/MixedWeightBound.lean
       - research/math-fleet/workers/w63/DigitBox.lean
+      - research/math-fleet/workers/w63/Erdos7Restrictions.lean
+      - research/math-fleet/workers/w63/Erdos7Fibres.lean
       - research/math-fleet/workers/w63/audit_support.py
 
 permissions:
   contents: read
 
 jobs:
+  scope:
+    name: Select affected modules
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    outputs:
+      modules: ${{ steps.select.outputs.modules }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          sparse-checkout: research/math-fleet/workers/w63
+          persist-credentials: false
+      - id: select
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          modules = ["Erdos7Support", "MixedWeightBound", "DigitBox", "Erdos7Restrictions", "Erdos7Fibres"]
+          packet = "research/math-fleet/workers/w63"
+          previous = os.environ["BEFORE"]
+          delta = subprocess.run(
+              ["git", "diff", "--name-only", "-z", previous, os.environ["GITHUB_SHA"]],
+              capture_output=True, check=False,
+          )
+          paths = set(delta.stdout.decode().split("\0")) if delta.returncode == 0 else set()
+          shared = {".github/workflows/w63-erdos7-support.yml", f"{packet}/audit_support.py"}
+          changed = [m for m in modules if f"{packet}/{m}.lean" in paths]
+          if shared & paths or not changed:
+              changed = modules
+          else:
+              if any(m in changed for m in ("Erdos7Support", "MixedWeightBound", "DigitBox")) and "Erdos7Restrictions" not in changed:
+                  changed.append("Erdos7Restrictions")
+              if "Erdos7Support" in changed and "Erdos7Fibres" not in changed:
+                  changed.append("Erdos7Fibres")
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as output:
+              print("modules=" + json.dumps(changed), file=output)
+          PY
   check:
     name: Check ${{ matrix.module }}
     if: github.repository == 'tharunekam/math-work'
+    needs: scope
     strategy:
       fail-fast: false
       matrix:
-        module: [Erdos7Support, MixedWeightBound, DigitBox]
+        module: ${{ fromJSON(needs.scope.outputs.modules) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     env:
@@ -47,13 +90,19 @@ jobs:
         run: |
           set -euo pipefail
           mkdir results
-          cp "evidence/$PACKET/$MODULE.lean" results/
+          names=("$MODULE")
+          if [[ "$MODULE" == Erdos7Restrictions ]]; then
+            names+=(Erdos7Support DigitBox MixedWeightBound)
+          elif [[ "$MODULE" == Erdos7Fibres ]]; then
+            names+=(Erdos7Support)
+          fi
+          for name in "${names[@]}"; do cp "evidence/$PACKET/$name.lean" results/; done
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C formal rev-parse HEAD)" = "$FORMAL"
           test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
           test "$(jq -r '.packages[] | select(.name == "mathlib").rev' formal/lake-manifest.json)" = "$MATHLIB"
           printf 'research=%s\nformal-conjectures=%s\nmathlib=%s\n' "$GITHUB_SHA" "$FORMAL" "$MATHLIB" > results/revisions.txt
-          sha256sum "results/$MODULE.lean" formal/FormalConjectures/ErdosProblems/7.lean formal/lake-manifest.json > results/inputs.sha256
+          sha256sum results/*.lean formal/FormalConjectures/ErdosProblems/7.lean formal/lake-manifest.json > results/inputs.sha256
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl --fail --silent --show-error --location --retry 4 --retry-all-errors \
             https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
@@ -78,10 +127,11 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          cp "../results/$MODULE.lean" .
+          cp ../results/*.lean .
           toolchain="$RUNNER_TEMP/lean-4.33.1-linux"
           rootfs="$RUNNER_TEMP/w63-rootfs"
           mkdir -p "$rootfs"/{usr,etc,tmp}
+          touch "$rootfs/dependency-build.log"
           for name in bin sbin lib lib64; do ln -s "usr/$name" "$rootfs/$name"; done
           tar -C "$rootfs" -cf - . | docker import - w63-lean:local > ../results/rootfs-image.txt
           lake env bash -c 'printf "LEAN_PATH=%s\nLD_LIBRARY_PATH=%s\n" "$LEAN_PATH" "${LD_LIBRARY_PATH:-}"' > "$RUNNER_TEMP/w63-lean.env"
@@ -95,13 +145,35 @@ jobs:
             --mount "type=bind,src=$PWD,dst=$PWD,readonly"
             --workdir "$PWD" --env HOME=/tmp --env LANG=C.UTF-8
             --env "PATH=$toolchain/bin:/usr/bin:/bin" --env-file "$RUNNER_TEMP/w63-lean.env"
-            w63-lean:local "$toolchain/bin/lean" --json "$MODULE.lean"
           )
+          if [[ "$MODULE" == Erdos7Restrictions || "$MODULE" == Erdos7Fibres ]]; then
+            touch ../results/dependency-build.log
+            command+=(
+              --mount "type=bind,src=$GITHUB_WORKSPACE/results/dependency-build.log,dst=/dependency-build.log"
+              w63-lean:local /bin/bash -euc '
+              mkdir /tmp/w63-modules
+              export LEAN_PATH="/tmp/w63-modules${LEAN_PATH:+:$LEAN_PATH}"
+              deps=(Erdos7Support)
+              if [[ "$2" == Erdos7Restrictions.lean ]]; then deps+=(DigitBox MixedWeightBound); fi
+              for name in "${deps[@]}"; do
+                printf "Building %s.lean\n" "$name" >> /dependency-build.log
+                "$1" --json -o "/tmp/w63-modules/$name.olean" "$name.lean" >> /dependency-build.log 2>&1
+              done
+              printf "%s\n" dependency-builds-complete >> /dependency-build.log
+              exec "$1" --json "$2"
+            ' w63-dependencies "$toolchain/bin/lean" "$MODULE.lean")
+          else
+            command+=(w63-lean:local "$toolchain/bin/lean" --json "$MODULE.lean")
+          fi
           printf '%q ' "${command[@]}" > ../results/command.txt
           printf '\n' >> ../results/command.txt
           cp "$RUNNER_TEMP/w63-lean.env" ../results/compiler-environment.txt
           rc=0
           "${command[@]}" > ../results/stdout.jsonl 2> ../results/stderr.txt || rc=$?
+          if [[ "$MODULE" == Erdos7Restrictions || "$MODULE" == Erdos7Fibres ]] && ! grep -qxF dependency-builds-complete ../results/dependency-build.log; then
+            printf '%s\n' "$rc" > ../results/dependency-command.exit
+            exit 1
+          fi
           printf '%s\n' "$rc" > ../results/lean.exit
           if (( rc != 0 )); then exit "$rc"; fi
           python3 -I "../evidence/$PACKET/audit_support.py" ../results "$MODULE.lean"

@@ -284,7 +284,9 @@ theorem exponentSlots_product (bases : Finset ℕ) (height exponent : ℕ → �
     _ = ∏ p : ↥bases, (p.val - 1) ^ exponent p := by
       rw [Fintype.prod_sigma]
       exact Finset.prod_congr rfl (fun p _ => ht p)
-    _ = _ := by rw [← Finset.attach_eq_univ, Finset.prod_attach]
+    _ = _ := by
+      rw [← Finset.attach_eq_univ]
+      exact Finset.prod_attach bases (fun p : ℕ => (p - 1) ^ exponent p)
 
 end Erdos7Research
 
