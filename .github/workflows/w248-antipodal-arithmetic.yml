@@ -1,0 +1,33 @@
+name: W248 rational translation arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths:
+      - research/math-fleet/workers/w248/structure/translation-extrema/AntipodalTranslation.lean
+      - .github/workflows/w248-antipodal-arithmetic.yml
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w248/structure/translation-extrema
+      - name: Check the registered release and arithmetic source
+        shell: bash
+        run: |
+          set -euo pipefail
+          release=lean-4.33.1-linux
+          curl -fsSL --retry 3 "https://github.com/leanprover/lean4/releases/download/v4.33.1/$release.tar.zst" -o "$RUNNER_TEMP/$release.tar.zst"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$RUNNER_TEMP/$release.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/$release.tar.zst" -C "$RUNNER_TEMP" --wildcards "$release/bin/lean" "$release/lib/lean/lib*shared*.so" "$release/lib/lean/Init*" "$release/lib/lean/Std*"
+          compiler="$RUNNER_TEMP/$release/bin/lean"
+          cd research/math-fleet/workers/w248/structure/translation-extrema
+          "$compiler" --version
+          "$compiler" -j1 -DElab.async=false -o AntipodalTranslation.olean AntipodalTranslation.lean | tee arithmetic.log
+          test "$(grep -c 'depends on axioms:' arithmetic.log)" -eq 8
+          if grep -E 'sorryAx|warning:|error:' arithmetic.log; then exit 1; fi
+          sha256sum AntipodalTranslation.lean AntipodalTranslation.olean
