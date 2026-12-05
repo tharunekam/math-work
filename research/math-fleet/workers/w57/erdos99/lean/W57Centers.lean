@@ -1,6 +1,6 @@
 import FormalConjectures.ErdosProblems.«99»
 
-open Set Metric
+open Set Metric EuclideanGeometry
 open scoped InnerProductSpace
 
 namespace W57.Centers
