@@ -6,6 +6,8 @@ $$
 $$
 then some $k\in[p,2p]$ satisfies $a_{2^k}>d\,k\,4^k$. Only the marks through index $4^p$ enter the argument.
 
+Lean verified the finite window with these constants, the general residue criterion, and the zero critical liminf for Sidon sets whose sufficiently large members are prime. The real-valued energy lemma also gives the sharp coefficient below. [Finite window and residue criterion](W69SiftedDensity.lean) · [Prime corollary](W69PrimeDensity.lean) · [Declaration audits](receipts/prime-sidon-and-regular-digit-kernel.json)
+
 ## Energy at geometric cutoffs
 
 Suppose $b_j\ge0$ and $\sum_{j<4^h} b_j\ge B\,2^h$ for $0\le h\le p$, with $B\ge0$. Then

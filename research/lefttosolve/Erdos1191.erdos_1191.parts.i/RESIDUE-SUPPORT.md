@@ -58,6 +58,8 @@ Every Sidon subset of the primes has $L=0$. For the product $M$ of primes up to 
 
 Croot, Mao, Pohoata, Sheffer and Yip give a stronger finite result for squares. Writing $\mathcal S_N=\{1^2,\ldots,N^2\}$, their Corollary 1.2 bounds every Sidon subset of $\mathcal S_N$ by $N\exp(-(\tfrac12\log 2-o(1))\log N/\log\log N)$. [A combinatorial large sieve for Sidon sets, distances, and norm forms, Corollary 1.2](https://arxiv.org/html/2606.17487v2)
 
+The zero critical liminf for every Sidon subset of the primes also has a Lean proof using only finite bins, dyadic ranks and the divergence of the harmonic series. [Finite proof and checker receipt](DYADIC-SIEVE.md)
+
 ## Quantitative bound for a Sidon subset of the primes
 
 For a Sidon set $A$ of primes,
