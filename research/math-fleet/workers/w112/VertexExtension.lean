@@ -368,4 +368,95 @@ theorem extend_of_separated_blocks {X : Family m} (nlarge : 2 ≤ n)
   · intro t deg
     exact lower t (Finset.card_pos.mp (by omega)) deg.le
 
+/-- The full simplex on H in the statement's nonempty-face convention. -/
+def fullBlock (H : Face m) : Family m :=
+  Finset.univ.filter fun t => t.Nonempty ∧ t ⊆ H
+
+private theorem mem_fullBlock {H t : Face m} : t ∈ fullBlock H ↔ t.Nonempty ∧ t ⊆ H := by
+  simp [fullBlock]
+
+private def carrierOf (K : Family m) : Face m := K.biUnion id
+
+private theorem carrier_fullBlock (H : Face m) : carrierOf (fullBlock H) = H := by
+  ext v
+  constructor
+  · intro hv
+    obtain ⟨t, ht, hvt⟩ := Finset.mem_biUnion.mp hv
+    exact (mem_fullBlock.mp ht).2 hvt
+  · intro hv
+    apply Finset.mem_biUnion.mpr
+    exact ⟨{v}, mem_fullBlock.mpr ⟨Finset.singleton_nonempty _, Finset.singleton_subset_iff.mpr hv⟩,
+      Finset.mem_singleton_self v⟩
+
+private theorem fullBlock_complex (H : Face m) : IsComplex (fullBlock H) := by
+  refine ⟨fun _ ht => (mem_fullBlock.mp ht).1, ?_⟩
+  intro s hs t ht sub
+  exact mem_fullBlock.mpr ⟨ht, sub.trans (mem_fullBlock.mp hs).2⟩
+
+private theorem fullBlock_acyclic {H : Face m} {v : Fin m} (hv : v ∈ H) :
+    Acyclic (fullBlock H) := by
+  apply OMA.R_mo_364725_R2.acyclic_cone v
+  intro t ht
+  exact mem_fullBlock.mpr ⟨⟨v, Finset.mem_insert_self _ _⟩,
+    Finset.insert_subset hv (mem_fullBlock.mp ht).2⟩
+
+/-- Prescribed top simplices meeting in fewer than n vertices always extend
+on the original vertices, independently of the lower-dimensional input. -/
+theorem extend_of_pairwise_top {X : Family m} (nlarge : 2 ≤ n)
+    (hX : IsComplex X) (dimX : HasDim X n)
+    (separated : ∀ F ∈ X, F.card = n+1 → ∀ G ∈ X, G.card = n+1 →
+      F ≠ G → (F ∩ G).card < n) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ t : Face m, t.card = n → t ∈ Y := by
+  classical
+  obtain ⟨F₀, hF₀, _⟩ := dimX.1
+  obtain ⟨a, _⟩ := hX.1 F₀ hF₀
+  let T := X.filter fun t => t.card = n+1
+  let S := T.image fullBlock
+  let H : Family m → Face m := carrierOf
+  let b (K : Family m) : Fin m :=
+    if a ∈ H K then a else if h : (H K).Nonempty then h.choose else a
+  have repr (K : Family m) (hk : K ∈ S) : ∃ F ∈ T, fullBlock F = K :=
+    Finset.mem_image.mp hk
+  have center (K : Family m) (_ : K ∈ S) (ha : a ∈ H K) : b K = a := by simp [b, ha]
+  have cb (K : Family m) (hk : K ∈ S) : b K ∈ H K := by
+    obtain ⟨F, hf, rfl⟩ := repr K hk
+    have ne : (H (fullBlock F)).Nonempty := by
+      change (carrierOf (fullBlock F)).Nonempty
+      rw [carrier_fullBlock]
+      exact hX.1 F (Finset.mem_filter.mp hf).1
+    by_cases ha : a ∈ H (fullBlock F)
+    · simpa only [b, if_pos ha] using ha
+    · simp only [b, if_neg ha, dif_pos ne]
+      exact ne.choose_spec
+  apply extend_of_separated_blocks nlarge hX dimX a S H b center
+  · intro K hk L hl hne
+    obtain ⟨F, hf, rfl⟩ := repr K hk
+    obtain ⟨G, hg, rfl⟩ := repr L hl
+    obtain ⟨fx, fd⟩ := Finset.mem_filter.mp hf
+    obtain ⟨gx, gd⟩ := Finset.mem_filter.mp hg
+    change ((carrierOf (fullBlock F)) ∩ (carrierOf (fullBlock G))).card < n
+    rw [carrier_fullBlock, carrier_fullBlock]
+    exact separated F fx fd G gx gd (fun e => hne (congrArg fullBlock e))
+  · intro K hk
+    have hb := cb K hk
+    obtain ⟨F, hf, rfl⟩ := repr K hk
+    change b (fullBlock F) ∈ carrierOf (fullBlock F) at hb
+    rw [carrier_fullBlock] at hb
+    change IsComplex (fullBlock F) ∧ Acyclic (fullBlock F) ∧
+      b (fullBlock F) ∈ carrierOf (fullBlock F) ∧
+      (∀ t ∈ fullBlock F, t ⊆ carrierOf (fullBlock F) ∧ t.card ≤ n+1) ∧
+      ∀ t : Face m, t.Nonempty → t ⊆ carrierOf (fullBlock F) → t.card ≤ n → t ∈ fullBlock F
+    rw [carrier_fullBlock]
+    refine ⟨fullBlock_complex F, fullBlock_acyclic hb, hb, ?_,
+      fun _ ne sub _ => mem_fullBlock.mpr ⟨ne, sub⟩⟩
+    intro t ht
+    have sub := (mem_fullBlock.mp ht).2
+    have size := (Finset.mem_filter.mp hf).2
+    exact ⟨sub, (Finset.card_le_card sub).trans size.le⟩
+  · intro t ht deg
+    have hT : t ∈ T := Finset.mem_filter.mpr ⟨ht, deg⟩
+    exact ⟨fullBlock t, Finset.mem_image.mpr ⟨t, hT, rfl⟩,
+      mem_fullBlock.mpr ⟨hX.1 t ht, fun _ h => h⟩⟩
+
 end W112.Vertex
