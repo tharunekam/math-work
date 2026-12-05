@@ -1,0 +1,38 @@
+{
+  "scope": "Direct x86_64 compilation of these two exact target modules, with the blanket Mathlib import in the upstream statement replaced by six specified imports for the local ancestor build. The separate hosted classification run uses the complete canonical ancestor.",
+  "source_ref": "38b27bc692de1dcf228af1d62126b10ca2f8a5db",
+  "original_remote_run": "https://github.com/tharunekam/math-work/actions/runs/47530596880/job/145706675117",
+  "toolchain": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "project": "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "local_statement_sha256": "df70779c24b90b97164e640fd196c14387b3ce689f7ad7cd80106053c9bc71d8",
+  "planar_gram_sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+  "local_statement_imports": [
+    "Mathlib.Analysis.InnerProductSpace.PiL2",
+    "Mathlib.LinearAlgebra.AffineSpace.FiniteDimensional",
+    "Mathlib.Tactic.Linarith",
+    "Mathlib.Tactic.FinCases",
+    "Mathlib.Tactic.Positivity",
+    "Mathlib.Order.Filter.AtTopBot.Basic"
+  ],
+  "modules": [
+    {
+      "name": "AntipodalRadii",
+      "command": "lean -j1 -o AntipodalRadii.olean AntipodalRadii.lean",
+      "source_git_blob": "13be4132b373d089b2dce80fdc3b4b6beb6df616",
+      "source_sha256": "cfb8fe4d223f6cb8323c59e6c0774d9f3f3b3f849c6c5e01340a438d6425e6eb",
+      "output_olean_sha256": "91542382e1195989821bac035d5f8b261f617135f6301432f5423765a56baa6b",
+      "exit_code": 0,
+      "stdout": "'Erdos132.AntipodalRadii.two_levels' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "name": "AntipodalGeometry",
+      "command": "lean -j1 -o AntipodalGeometry.olean AntipodalGeometry.lean",
+      "source_git_blob": "7a28cf6b25c69e22232dc51ec0a3d1a9b87ed7ee",
+      "source_sha256": "2212fb989c76a833f9d729c934424fb4f283ee0592febc571c36fad77eb4376d",
+      "output_olean_sha256": "c2cc246d5aa688fed190253f62ce72dcf2d24d2688183ef183601213d92e9b61",
+      "exit_code": 0,
+      "stdout": "'Erdos132.AntipodalGeometry.spectrum_descends' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.AntipodalGeometry.card_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
