@@ -13,7 +13,7 @@ TASK = "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2"
 RUN = "w241-erdos107-resume-h2"
 MODERN = "research/agent-operations/CONTROL.json"
 LEGACY = "research/math-fleet/CONTROL.json"
-CHECKPOINT = "research/math-fleet/workers/w241/receipts/primary/group1.json"
+CHECKPOINT = "research/math-fleet/workers/w241/receipts/primary/hosted-readback.json"
 
 
 def api(path, data=None, method="GET"):
@@ -44,9 +44,10 @@ def renew():
     source = os.environ["GITHUB_SHA"]
     saved, _ = read(source, CHECKPOINT)
     receipt = json.loads(saved)
-    if not (receipt["accepted"] and receipt["exit_code"] == 0 and
-            receipt["source_sha256"] == "f18785b40227179c83d89e415e21a53ba03d8fb745d1a759f8f7437074cbc487"):
-        raise ValueError("primary H1 checkpoint mismatch")
+    if not (receipt["run"] == 47520387459 and receipt["artifact"] == 15932818981 and
+            receipt["collector_archive_sha256"] == "8c4a9819ad08e4244e3e9ce89cc1a3d9fbf168b574826256c79e1cdf2e6cd143" and
+            len(receipt["groups"]) == 5 and receipt["matching_verdict_and_archive_bytes"] == 5):
+        raise ValueError("complete five-file primary readback mismatch")
     now = dt.datetime.now(dt.UTC)
     h, old, main = head("agent-operations"), head("math-fleet-control"), head("main")
     before, blob = read(h, MODERN)

@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w241/operations
-      - name: Renew only the verified live generation-2 run with the official planner
+      - name: Renew the generation-2 run from the independently verified five-file receipt
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 research/math-fleet/workers/w241/operations/renew_existing.py | tee heartbeat.json
