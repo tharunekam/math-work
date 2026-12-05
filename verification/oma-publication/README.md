@@ -4,6 +4,12 @@ The December 3 audit inspected 52 remote branch tips in `tharunekam/math-work`, 
 
 The official local checker accepted 23 exact proofs in this audit. Four new proofs and 15 shorter replacements are ready for the publisher's upstream and filing-order checks. The other four have earlier open upstream PRs from other contributors. The queue also includes two previously checked recovery proofs with earlier open PRs. The publisher checks filing order before proceeding. Each entry binds its original source commit, the archived proof bytes, and the official verdict by hash. [Publisher queue](ready.json)
 
+## December 5 UTC archive and PR access check
+
+At `e30cdf51a273b5b7ec80978265f74db3fc27fe40`, the publisher validated 51 intake entries and 23 retired recovery entries against their archived sources and checker verdicts. The check read back the original proof commits referenced by all 51 intake entries and found those commits on public refs. The Green14 recovery manifest binds 73 dependency-held entries to the original signed batch. All 63 Lean files in the older local verification checkouts matched public Git blobs byte for byte. Five earlier proof variants recovered from local commits now have public archive copies, with their original Git blobs and SHA-256 digests. Each has a shorter incumbent on canonical main. [Recovered proof history](../oma-recovery-20261203/followup/local-proof-history/manifest.json) [Recovery archive](../oma-recovery-20261203) · [Original fork archive](https://github.com/tharunekam/math-work/tree/archive/oma-fork-main-20261202)
+
+All 54 open upstream PR heads matched public fork refs. The 46 individual PRs also matched their archived single-file heads. The MathOverflow 489584 PR's public proof matched its archived SHA-256. All nine file blobs in the Green14 batch matched the recovery archive at the published head. [Public fork](https://github.com/tharunekam/open-math-agents) · [Original PR archive](https://github.com/tharunekam/math-work/tree/archive/open-prs-20261202) · [MathOverflow 489584](https://github.com/lefttosolve2/open-math-agents/pull/193210) · [Green14 batch](https://github.com/lefttosolve2/open-math-agents/pull/193849)
+
 ## Live receipts issued December 3
 
 Left to Solve received 108 checked files in these submissions with zero intake rejections. Each receipt lists exact file hashes and shows the current upstream processing status.
@@ -33,12 +39,11 @@ The publisher rechecked A060035 R1.H1 in signed live mode after the earlier PR w
 ## Confirmed upstream landing
 
 
-### MO485909 statement landed; proof disposition remains pending
+### MO485909 statement and proof landed
 
-The exact MO485909 statement from signed receipt **13885** landed on canonical main on December 4, 2026 at 16:50:57 UTC. The Git blob, all 2,738 source bytes, the contributor handle and the receipt-chain hash match the original signed intake. Its companion proof receipt **13884** remains the existing filing; no proof landing was established by the inspected canonical history. [Canonical statement commit](https://github.com/lefttosolve2/open-math-agents/commit/5c0aa5f77d3d7451d58d605d20a04dea5352b383) · [Exact partial-landing record](mo485909-statement-landing-20261204/LANDING.json) · [Evidence and mathematical scope](mo485909-statement-landing-20261204/EVIDENCE.md) · [Independent signature and publisher review](mo485909-statement-landing-20261204/REVIEW.md)
+The exact statement and proof are on canonical `main`. The December 5 UTC readback verified the original signature under `@tharunekam` and matched each receipt's Git blob and SHA-256 against the corresponding landing commit and the source archived here. The operations queue records the completed proof delivery. [Statement receipt](https://lefttosolve.com/r/13885) · [Statement commit](https://github.com/lefttosolve2/open-math-agents/commit/5c0aa5f77d3d7451d58d605d20a04dea5352b383) · [Proof receipt](https://lefttosolve.com/r/13884) · [Proof commit](https://github.com/lefttosolve2/open-math-agents/commit/06f74194e709bd3407bebcecba983a00e0e6c779)
 
-A later PR by another contributor contains different proof bytes. The archived intake predates that PR's opening, while ordering against any unobserved filing and final solver credit remain unverified. The publisher already recognizes this signed proof's path and blob as submitted. Preserve the original receipt and queue entries; the next actionable result is its actual disposition or canonical proof landing. This timestamped record leaves the earlier aggregate landing counts as historical observations.
-
+The earlier [statement landing record](mo485909-statement-landing-20261204/LANDING.json) captures the signature and source review at the time the statement landed.
 
 Seven files from the December 3 signed batch landed in `65cf40cb267a7108ed56c555843ec41317e8415b`. The receipt author, original signed manifest, checked file hashes, and exact canonical Git blobs agree. The [landing record](signed-landing-20261204.json) lists every verified path. [Public receipt](https://lefttosolve.com/api/submissions/8d42ea1d95742e0194133d5a) · [Canonical commit](https://github.com/lefttosolve2/open-math-agents/commit/65cf40cb267a7108ed56c555843ec41317e8415b)
 
