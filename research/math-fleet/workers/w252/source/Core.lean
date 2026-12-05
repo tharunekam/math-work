@@ -3,7 +3,6 @@ import Mathlib.Data.Nat.Factorization.PrimePow
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.IntervalCases
-import Mathlib.Tactic.Positivity
 
 namespace OMA.E373Smooth
 
@@ -19,7 +18,7 @@ private theorem mod_facts {p q : ℕ} (hp : p = 2 ∨ p = 3 ∨ p = 5)
 
 private theorem neighbour_dvd_eighth {x m : ℕ} (hx : 1 < x)
     (gap : m+1=x ∨ x+1=m) : m ∣ x^8-1 := by
-  have hp : 1 ≤ x^8 := by positivity
+  have hp : 1 ≤ x^8 := (one_lt_pow' hx (by decide : (8:ℕ) ≠ 0)).le
   have hf : x^8-1 = (x-1)*(x+1)*(x^2+1)*(x^4+1) := by
     rw [Nat.sub_eq_iff_eq_add hp]
     cases x with

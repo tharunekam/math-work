@@ -83,6 +83,7 @@ jobs:
           set -euo pipefail
           lake env lean "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w252/source/Core.lean" 2>&1 | tee "$GITHUB_WORKSPACE/results/core.log"
       - name: Run the official proof checker when the certificate is present
+        if: ${{ !cancelled() && hashFiles('results/setup.exit') != '' }}
         shell: bash
         run: |
           set -euo pipefail
