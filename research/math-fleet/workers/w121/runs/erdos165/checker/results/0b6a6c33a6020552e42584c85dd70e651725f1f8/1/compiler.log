@@ -1,0 +1,27 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (797ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (793ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (833ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.1s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyMeshInterpolation.olean RamseyMeshInterpolation.lean
+RamseyMeshInterpolation.lean:25:23: error: Type mismatch
+  Nat.findGreatest_spec hKn ?m.56
+has type
+  ?m.53 (Nat.findGreatest ?m.53 n)
+but is expected to have type
+  a j ≤ n
+RamseyMeshInterpolation.lean:52:10: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+RamseyMeshInterpolation.lean:52:10: warning: Unused tactic linter: `ring` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'RamseyMesh.brackets' depends on axioms: [sorryAx]
+'RamseyMesh.upper_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMesh.upper_of_mesh' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'RamseyMesh.ramsey_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RamseyMesh.half_upper_of_checkpoints' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyMeshInterpolation.olean', 'RamseyMeshInterpolation.lean']' returned non-zero exit status 1.
