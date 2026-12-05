@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/w388-wheel-residue-gaps.yml'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/canonical/Finite73.lean'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*.mjs'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*census.json'
       - 'research/math-fleet/workers/w388/verification/wheel-gap-census/*collision.json'
@@ -42,6 +43,10 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD | tee results/commit.txt
           sha256sum "$WHEEL"/*.lean "$WHEEL"/*.mjs "$WHEEL"/*census.json | tee results/source.sha256
+          node --max-old-space-size=100 "$WHEEL/census-extremal-gaps.mjs" > results/extremal-gaps.jsonl
+          cmp "$WHEEL/extremal-census/default.jsonl" results/extremal-gaps.jsonl
+          node --max-old-space-size=100 "$WHEEL/extremal-structure.mjs" > results/extremal-structure.jsonl
+          cmp "$WHEEL/extremal-census/structure.jsonl" results/extremal-structure.jsonl
           node "$WHEEL/wheel-census.mjs" > results/census.json
           cmp "$WHEEL/census.json" results/census.json
           node "$WHEEL/frequency-census.mjs" > results/frequency-census.json
@@ -56,10 +61,14 @@ jobs:
           elan toolchain install "$TOOLCHAIN"
           lean "+$TOOLCHAIN" --version | tee results/version.txt
           grep -F 'commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6,' results/version.txt
-          for file in "$WHEEL"/*.lean; do
+          build="$RUNNER_TEMP/w388-wheel-modules"
+          mkdir -p "$build"
+          cp "$WHEEL"/*.lean "$WHEEL/canonical/Finite73.lean" "$build/"
+          export LEAN_PATH="$build"
+          for file in "$WHEEL"/*.lean "$WHEEL/canonical/Finite73.lean"; do
             name=$(basename "$file")
-            printf 'lean +%s -j1 -DwarningAsError=true %s\n' "$TOOLCHAIN" "$name" >> results/command.txt
-            (cd "$WHEEL" && lean "+$TOOLCHAIN" -j1 -DwarningAsError=true "$name") 2>&1 | tee "results/$name.log"
+            printf 'lean +%s -j1 -DElab.async=false -DwarningAsError=true -o %s.olean %s\n' "$TOOLCHAIN" "${name%.lean}" "$name" >> results/command.txt
+            (cd "$build" && lean "+$TOOLCHAIN" -j1 -DElab.async=false -DwarningAsError=true -o "${name%.lean}.olean" "$name") 2>&1 | tee "results/$name.log"
           done
           echo 0 > results/exit-code.txt
       - name: Preserve the complete verifier transcript
