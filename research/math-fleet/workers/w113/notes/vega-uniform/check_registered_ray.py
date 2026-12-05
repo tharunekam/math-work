@@ -161,6 +161,20 @@ def main(target='sharp-ray'):
         'theorem_scope': scope,
         'modules': passed,
         **({'finite_policy_inputs': policy_basis} if target == 'original-minimum' else {})})
+    if target == 'original-minimum':
+        side = request['global_minimum_corollary']
+        src = SOURCE / side['source']
+        assert native.sha(src) == side['sha256'] and src.name == 'RayUniqueMinimum.lean'
+        assert src.read_text().splitlines()[0] == 'import RayOriginalMinimum'
+        shutil.copyfile(src, FORMAL / src.name)
+        shutil.copyfile(src, out / src.name)
+        info = native.compile_module(env, 'RayUniqueMinimum', side['theorems'])
+        shutil.copyfile(FORMAL / 'RayUniqueMinimum.olean', out / 'RayUniqueMinimum.olean')
+        native.record('accepted-unique-global-minimum.json', {
+            'native_exit': 0, 'workflow_commit': os.environ['GITHUB_SHA'], 'parameter': '26/41',
+            'least_unordered_energy': '1/82', 'graph_input_sha256': native.BRIDGE,
+            'exact_path_object_sha256': passed['RayOriginalMinimum']['olean_sha256'], 'module': info})
+
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
