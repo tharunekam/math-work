@@ -68,4 +68,8 @@ theorem odd_3_rows_9 : Occurs [2,4,5] 1 55 := by
   apply certify (M := 7831473997671865470930) (r := 5483028149769796576949) (h := 19483654655064681378028) (s := 4) <;> decide +kernel
 #print axioms odd_3_rows_9
 
+theorem odd_3_rows_10 : Occurs [2,4,5] 1 80 := by
+  apply certify (M := 429899960490) (r := 74922257831) (h := 548343166545930114299087489259228) (s := 4) <;> decide +kernel
+#print axioms odd_3_rows_10
+
 end A154258.FirstSquareIndex
