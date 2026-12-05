@@ -1,4 +1,4 @@
-name: MO316208 scoped whole-pole candidate search
+name: MO316208 scoped primitive-pole candidate search
 on:
   push:
     branches: ['research/agent-claims-host-mo316208-auto-20261205t0350z']
@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, json, urllib.request, base64, hashlib
-          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t0638z-pole-mitm.py"
+          path="cleanup/mo316208-upper-cap-support-998114cb/successor-host-20261205t1257z-primitive-mitm.py"
           url="https://api.github.com/repos/tharunekam/math-work/contents/"+path+"?ref="+os.environ["GITHUB_SHA"]
           req=urllib.request.Request(url,headers={"Authorization":"Bearer "+os.environ["GH_AUTH_TOKEN"],"Accept":"application/vnd.github+json"})
           with urllib.request.urlopen(req,timeout=25) as r: obj=json.load(r)
