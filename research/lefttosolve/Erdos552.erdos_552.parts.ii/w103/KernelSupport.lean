@@ -72,6 +72,69 @@ theorem negative_witnesses {R V : Type} (rows : R → List V)
   apply Subtype.ext
   exact linear distinct i.property (incident i) j.property (by rw [he]; exact incident j)
 
+
+private theorem neg_sum {V : Type} (w : V → Int) (l : List V) :
+    (l.map (fun v => -w v)).sum = -(l.map w).sum := by
+  induction l with
+  | nil => simp
+  | cons a l ih =>
+    simp only [List.map_cons, List.sum_cons]
+    omega
+
+/-- Incidences through a negative column likewise require distinct positive columns. -/
+theorem positive_witnesses {R V : Type} (rows : R → List V)
+    (linear : LinearIncidence rows) (w : V → Int)
+    (balanced : ∀ r, ((rows r).map w).sum = 0) (v : V) (neg : w v < 0) :
+    ∃ f : {r // v ∈ rows r} → {u // 0 < w u},
+      (∀ r, (f r).val ∈ rows r.val) ∧ (∀ i j, f i = f j → i = j) := by
+  obtain ⟨f,inc,inj⟩ := negative_witnesses rows linear (fun u => -w u)
+    (fun r => by rw [neg_sum, balanced]; rfl) v (by omega)
+  let g (r : {r // v ∈ rows r}) : {u // 0 < w u} :=
+    ⟨(f r).val, by have h := (f r).property; omega⟩
+  refine ⟨g, inc, ?_⟩
+  intro i j he
+  have same : (g i).val = (g j).val := congrArg (fun x : {u // 0 < w u} => x.val) he
+  exact inj i j (Subtype.ext same)
+
+/-- The two sets of witnesses are disjoint. Their union injects into the support
+of the null vector. In a graph of minimum degree d this bounds the support
+from below by 2d, as soon as v and u have opposite signs. -/
+theorem two_neighborhoods_in_support {R V : Type} (rows : R → List V)
+    (linear : LinearIncidence rows) (w : V → Int)
+    (balanced : ∀ r, ((rows r).map w).sum = 0) (v u : V)
+    (pos : 0 < w v) (neg : w u < 0) :
+    ∃ f : Sum {r // v ∈ rows r} {r // u ∈ rows r} → {x // w x ≠ 0},
+      ∀ i j, f i = f j → i = j := by
+  obtain ⟨a, _, ha⟩ := negative_witnesses rows linear w balanced v pos
+  obtain ⟨b, _, hb⟩ := positive_witnesses rows linear w balanced u neg
+  let f : Sum {r // v ∈ rows r} {r // u ∈ rows r} → {x // w x ≠ 0}
+    | .inl r => ⟨(a r).val, by have h := (a r).property; omega⟩
+    | .inr s => ⟨(b s).val, by have h := (b s).property; omega⟩
+  refine ⟨f, ?_⟩
+  intro i j h
+  have h' := congrArg Subtype.val h
+  cases i with
+  | inl i =>
+    cases j with
+    | inl j => exact congrArg Sum.inl (ha i j (Subtype.ext h'))
+    | inr j =>
+      change (a i).val = (b j).val at h'
+      have low := (a i).property
+      have high := (b j).property
+      rw [h'] at low
+      omega
+  | inr i =>
+    cases j with
+    | inr j => exact congrArg Sum.inr (hb i j (Subtype.ext h'))
+    | inl j =>
+      change (b i).val = (a j).val at h'
+      have high := (b i).property
+      have low := (a j).property
+      rw [h'] at high
+      omega
+
 end Ramsey552
 
 #print axioms Ramsey552.negative_witnesses
+#print axioms Ramsey552.positive_witnesses
+#print axioms Ramsey552.two_neighborhoods_in_support
