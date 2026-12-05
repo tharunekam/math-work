@@ -37,3 +37,13 @@ Finally, when limsup p_i<1 there is b<1 such that for all sufficiently large n e
 For arbitrary p_i let B={i:p_i≥1/2}. For an off-diagonal pair let q=p_i p_j and z=1_B(i)1_B(j). If z=1 then q≥1/4 and |z−q|≤4q(1−q). If z=0 then q≤1/2 and |z−q|≤2q(1−q). Thus |r_B(n)−E r_A(n)|≤8V_n+1 including the diagonal. If V_n=o(log n) uniformly, B itself has the calibrated limit. For a putative independent witness with nonuniform variances, the argument instead controls this rounding on all but at most N^(1/2+γ) rows per dyadic scale, for any fixed error tolerance and γ>0. Removing the exceptional rows is a remaining mathematical requirement.
 
 This is a written proof. It rules out independent sampling with marginals bounded away from one and quantifies the randomness permitted on other models. Deterministic sets have zero row variance; the argument alone does not decide Erdős 66.
+
+### Consequence for the marginal probabilities
+
+Fix u<1 and η>0. Outside at most N^(1/2+γ) rows of each large dyadic shell (take γ<1/2), the unordered sum of q_ab over soft edges q_ab≤u is less than η log n: otherwise those edges contribute at least (1−u)η log n to V_n. On the exceptional rows the entire mean is O(log n). Summing over the shell and then letting η decrease to zero shows that the total soft off-diagonal mean on [0,2N] is o(N log N), by geometric dyadic summation. The diagonal contributes O(N).
+
+Let P_N=Σ_{i≤N} p_i. The upper bound above applies to P_N. Conversely, the sum of calibrated off-diagonal means over n≤N is of order N log N and uses only pairs with endpoints ≤N; hence P_N² is of order N log N. Each ordered pair with first endpoint i≤N satisfying p_i≤u and second endpoint j≤N has p_i p_j≤u. Comparing their total weight with the soft mass just bounded yields
+
+    Σ_{i≤N, p_i≤u} p_i = o(P_N)     for every u<1.
+
+Splitting at u, dividing by P_N and letting u increase to one gives Σ_{i≤N}p_i(1−p_i)=o(P_N). In particular, randomizing a nonvanishing fraction of the total expected membership mass with probabilities bounded away from one cannot produce a positive limit with positive probability. The estimate still permits individual nearly certain inclusions and all deterministic sets.
