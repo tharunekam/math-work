@@ -1,0 +1,99 @@
+name: W67 recover original shard 2 only
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - research/math-fleet/workers/w67/preflight/parallel/repair_47483022840.py
+      - .github/workflows/w67-recover-47483022840.yml
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: w67-recovery-47483022840
+  cancel-in-progress: false
+jobs:
+  repair:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+      - name: Regression on actual local Git trees
+        run: python3 -I research/math-fleet/workers/w67/preflight/parallel/repair_47483022840.py --test
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47483022840
+          name: w67-pinned-membership-47483022840-1
+          path: original-members
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47483022840
+          pattern: w67-pins-47483022840-1-*
+          path: original-shards
+          merge-multiple: false
+      - name: Reuse 142512 verified rows and resolve only the 384 failed pins
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I research/math-fleet/workers/w67/preflight/parallel/repair_47483022840.py --membership original-members --receipts original-shards --out repaired
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w67-repair-47483022840-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            repaired/recovered/
+            repaired/aggregate/
+          if-no-files-found: warn
+          retention-days: 30
+  tail:
+    needs: repair
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Pin fresh cutoff
+        id: started
+        run: echo "cutoff=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          name: w67-repair-47483022840-${{ github.run_id }}-${{ github.run_attempt }}
+          path: repaired
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47483022840
+          name: w67-pinned-membership-47483022840-1
+          path: original-members
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47483022840
+          name: w67-producer-db-47483022840-1
+          path: original-members
+      - name: Verify original producer and refresh immutable PR delta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUTOFF: ${{ steps.started.outputs.cutoff }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          python3 -I "$p/tail_paths.py" --request "$p/shard-request.json" --scope "$p/cohort.json" --scope-sha256 13f30515cff44e09d5244b97379e62c2e6635dca281d0be1995e410964f0e6eb --sha256 4d1f70872d5921d6fb4283aa86b3229d16057e139fcd852ad6212de7c2fb7218 --producer original-members --base-union repaired/aggregate --tail tail --out refreshed --until "$CUTOFF"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w67-repair-tail-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            refreshed/
+            tail/
+          if-no-files-found: warn
+          retention-days: 30
