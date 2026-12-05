@@ -7,13 +7,13 @@
   "generation": 2,
   "status": "IN_PROGRESS",
   "claim_readback": "65fb8211753d946b158b658ffa401efde4a64968",
-  "last_confirmed_registry_heartbeat_commit_evidence": "961dcf5f54b2f7f9bb8228395dea466b59cb255f",
+  "last_confirmed_registry_heartbeat_commit_evidence": "651e0d9dca5c358e2c5871387382ded9397a3dab",
   "desk": {
     "role": "lead",
     "other_workers_when_taken": 0,
     "online": true
   },
-  "checked_at": "2026-12-05 07:32:52 UTC",
+  "checked_at": "2026-12-05T08:18:36Z",
   "lean_research_receipt": {
     "run_id": 47488764893,
     "conclusion": "success",
@@ -96,7 +96,7 @@
     }
   },
   "inherited_credit": "The Lean proofs reuse W01's verified simplicial gluing lemma and canonical R1 and R2. Preserve W01's existing submission rights and credits.",
-  "remaining": "Resolve the unrestricted existence of a physical integral basis. Tested joins, the two double mapping cylinders, the odd-degree capped reflection family and the rank-two theta-rotation family extend. The trivalent connected/peelable results still allow overlapping components and higher valences. Fresh candidate: a coarse physical triangulation of the degree-four self-cover mapping torus on a nonorientable Sol 3-manifold, with the lower-dimensional repair criterion if needed.",
+  "remaining": "Prove a physical full-column unit minor on every original acyclic triangulation or find an actual original triangulation with none. Fine subdivisions admit units, but the old vertex set is essential. Covered cases include the coarse Sol matrix, all primitive tetrahedral collections with at most 24 columns, shellable marked covers and independent blocks of at most n+2 vertices. Root submission awaits unrestricted evidence.",
   "upstream": {
     "root_pr": null,
     "root_receipt": null
@@ -225,7 +225,7 @@
   },
   "generation_2": {
     "official_claim_workflow": "https://github.com/tharunekam/math-work/actions/runs/47492801607",
-    "confirmed_control_revision": 1745,
+    "confirmed_control_revision": 1784,
     "signed_handoff": "6b548279d30907f07bcc1c8da79c9d9e104ba167",
     "inherited_checkpoint": "274ecb904a8ea6c0b8a2597c4ad21c6715110756",
     "desk_plan_http_status": 200,
@@ -242,7 +242,7 @@
     "flag_count_source": "ae00f96c10537b7023e765f53a2d2700f158d7c9:research/lefttosolve/mo-364725/nonorientable-cylinder/flag_counts.py",
     "flag_count_derivation": "93451c147560f4a4c2f9f4575daae155ca5967fe:research/lefttosolve/mo-364725/nonorientable-cylinder/FLAG-COUNTS.md",
     "finite_basis": "The 698,040-column signed unit minor for the nonorientable double mapping cylinder passed independent reconstruction; GitHub Actions run 47493403411 completed successfully. The physical row list SHA-256 is 94853a6a1d73fae51ec83b0b4e49f6d39012563aa238cd960726c0f33a545965. All 4,188,240 entries counted above concern the full top boundary; only 1,395,367 are nonzero in the selected square minor.",
-    "formal_work": "SignedForestSwitch.lean and SignedColumnBasis.lean are under verification. The kernel verified canonical selection equivalence is pinned in latest_lean_receipt.",
+    "formal_work": "The signed forest and the general signed two-sparse column basis are kernel verified. The common-apex extension, covering assembly, stellar merge and geometric block modules have further running checks.",
     "general_results": {
       "dual_cut_checker": "https://github.com/tharunekam/math-work/actions/runs/47493668817",
       "dual_cut_export": "W112.BoundaryCut.oddRidgeCount",
@@ -253,12 +253,54 @@
       "lower_dimensional_repair": "fc8bb897370f9a4f598d18d270f01f3c4f7a88d7",
       "odd_reflection_family": "a83e0f6f0596c6c12d4fc876c23410fdd80cc589",
       "rank_two_theta_family": "8740d13a7bcc0d3d2b92d4bd6944fa8ccb112d1e",
-      "proof_status": "The connected, forbidden-ridge, top-tree equivalence and repair results have mathematical proofs on the branch. The cycle and signed algebra interfaces are checked separately in Lean. The finite families have actual positive integral constructions."
+      "proof_status": "Subdivision, stellar descent, shellable covers and geometric block patching have mathematical proofs. The physical 4,860-to-4,863 tetrahedron example defeats a local-only stellar descent, but the coarse complex has units using outside rows. Finite enumerations record actual verified computations. The registered original is unresolved.",
+      "latest_canonical_checker": {
+        "run_id": 47494317305,
+        "source": "732a54766e8f043f1c8ef872a56c89be41a4ac86",
+        "raw_path": "research/math-fleet/workers/w112/receipts/47494317305-1",
+        "zip_sha256": "491fda9537eca6a17e790b5b7af6026914cea6ce1de7e631069860ebbc6947f7",
+        "additional_kernel_exports": [
+          "W112.BoundaryCut.oddRidgeCount",
+          "W112.BoundaryCut.cycleSupportLowerBound"
+        ]
+      },
+      "signed_forest": {
+        "run_id": 47493776964,
+        "archive": "ea937e5562ac1beecd03e5cf5df036c2fc8eef25",
+        "final_export": "odd_cycle_sweep_has_unit"
+      },
+      "signed_two_sparse_basis": {
+        "source": "423eac5f8a8b408f8e064fc0764cf41a48377e2e",
+        "run_id": 47496401083,
+        "job_id": 145600385855,
+        "artifact_id": 15922458710,
+        "sha256": "2d6541710718acfa249876f83ec47434148a3b0bc5b1e8941344c4e1f77e5b7a",
+        "conclusion": "success",
+        "scope": "Seven exact names were audited. Actual columns form a basis of their integral span, with unique coefficients, with no primitivity assumption."
+      },
+      "all_primes_subdivision": "d501999824388931ebd1eac268228432d696a241:research/math-fleet/workers/w112/gen2/SubdivisionUnitMinor.md",
+      "stellar_descent": "7c333209a959333d3ec021d3c8813cc12b3d85fb:research/math-fleet/workers/w112/gen2/TopStellarDescent.md",
+      "actual_stellar_local_defect": "5e7f226c32bcd0e2c75223fff0bc2f53b4d2b5eb:research/lefttosolve/mo-364725/stellar-coarse/PHYSICAL-LOCAL-DEFECT.md",
+      "small_primitive_tetrahedral_cases": "8487946be4e1d82a26e7d84d67753fc435add9c1:research/lefttosolve/mo-364725/stellar-coarse/PRIMITIVE-THROUGH-24.md",
+      "cover_size_k_plus_1": "7705ecbab66be407b21bb66380930dde47f2ed4a:research/math-fleet/workers/w112/gen2/SmallUnusedCover.md",
+      "six_four_vertex_facets": "cc59878266b2b111ddc5270e474d3d51e842f960:research/math-fleet/workers/w112/gen2/SixFourVertexFacets.md",
+      "unbounded_shellable_cover": "96e21822f0626a9606edc26e15f8d9edc2c8b7df:research/math-fleet/workers/w112/gen2/ShellableUnusedCovers.md",
+      "geometric_block_patching": "e382eb317bcc62e8e6d353f86fb4bacf252bab60:research/math-fleet/workers/w112/gen2/GeometricBlockPatching.md"
     },
     "offered_scope": {
       "key": "cleanup:support-9967765e2b1e0b0a730e8437794f6c643f41a75d5a975081cf33088f2ca7399e",
       "registry_commit": "c95e50b5422ab13ecb453d88443a1726e0852e82",
-      "deliverable": "Lean formalization of the codimension-one integral tree criterion on physical rows."
-    }
+      "deliverable": "Lean formalization of the codimension-one integral tree criterion on physical rows.",
+      "branch": "research/mo364725-codim-one-20261205t0732z",
+      "support_owner": "mo364725-codim-one-20261205t0732z",
+      "ownership_commit": "743a69fe0963fbd994c14f223ddaaeddc38ddf94",
+      "confirmed_until": "2026-12-05T09:11:13Z",
+      "core_axioms_run": 47495637712,
+      "core_export": "W112.CodimTree.acyclic_iff_omitted_boundary_bijective",
+      "submitted_whole_support_source": "791f246eb799fbe9052207d11515ea4a8e5ab6be",
+      "whole_checker_run": 47495802081,
+      "scope_status": "The kernel checked both directions of the integral omitted-coordinates criterion. The stronger geometric and determinant exports await their own raw receipt."
+    },
+    "confirmed_lease_until": "2026-12-05T09:08:23Z"
   }
 }
