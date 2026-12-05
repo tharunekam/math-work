@@ -1,0 +1,92 @@
+name: W116 authenticated CLI handoff
+on:
+  push:
+    branches: ['research/math-fleet/w116']
+    paths: ['.github/workflows/w116-cli-handoff.yml']
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 989edcfeb89ad1081c85a8a7fb2c7f4bb8b5dff8
+          path: planner
+          persist-credentials: false
+          sparse-checkout: tools
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: ops
+          sparse-checkout: research/agent-operations
+      - name: Release the verified packet to the authenticated CLI task queue
+        shell: python
+        run: |
+          from datetime import datetime, timezone
+          import json
+          from pathlib import Path
+          import subprocess
+          import sys
+          import time
+          
+          sys.path.insert(0, str(Path("planner/tools").resolve()))
+          from agent_claims import plan
+          
+          ops = Path("ops")
+          registry = "research/agent-operations/CONTROL.json"
+          key = "cleanup:publish-w116-erdos107-five-file-batch"
+          checkpoint = {
+              "commit": "9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589",
+              "path": "research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json",
+          }
+          common = {
+              "task": key.split(":", 1)[1],
+              "track": "cleanup",
+              "run_id": "w116-publisher-handoff-20261205",
+          }
+          
+          def git(*args):
+              return subprocess.check_output(["git", "-C", str(ops), *args], text=True).strip()
+          
+          def read_registry():
+              return json.loads((ops / registry).read_bytes())
+          
+          def transition(operation, **fields):
+              raw = (ops / registry).read_bytes()
+              before = json.loads(raw)
+              action = dict(common, op=operation, now=datetime.now(timezone.utc).isoformat(), **fields)
+              result = plan(raw, action, git("rev-parse", "HEAD"), git("rev-parse", "HEAD:" + registry))
+              if not result["changed"] or result["status"] != operation:
+                  raise RuntimeError("Unexpected planner response: " + str(result.get("status")))
+              after = json.loads(result["content"])
+              other_before = {task: item for task, item in before["tasks"].items() if task != key}
+              other_after = {task: item for task, item in after["tasks"].items() if task != key}
+              assert other_before == other_after and after["revision"] == before["revision"] + 1
+              (ops / registry).write_text(result["content"])
+              git("add", "--", registry)
+              git("commit", "-m", "W116 " + operation + " authenticated five-file publication handoff")
+              assert git("rev-parse", "HEAD:" + registry) == result["new_blob"]
+              return after["tasks"][key]
+          
+          git("config", "user.name", "github-actions[bot]")
+          git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
+          for attempt in range(9):
+              git("fetch", "--no-tags", "--depth=1", "origin", "refs/heads/agent-operations")
+              git("checkout", "--detach", "FETCH_HEAD")
+              entry = read_registry()["tasks"].get(key)
+              if entry is not None:
+                  if entry.get("checkpoint") == checkpoint and entry["phase"] in {"ready", "submitted", "complete"}:
+                      print(json.dumps({"head": git("rev-parse", "HEAD"), "task": key, "entry": entry}))
+                      break
+                  raise RuntimeError("Task already recorded with different ownership or checkpoint")
+              claimed = transition("claim")
+              ready = transition("ready", generation=claimed["generation"], checkpoint=checkpoint)
+              assert ready["phase"] == "ready" and ready["expires_at"] is None
+              pushed = subprocess.run(["git", "-C", str(ops), "push", "origin", "HEAD:refs/heads/agent-operations"])
+              if pushed.returncode:
+                  time.sleep(2 + attempt)
+              # Always read the remote after an attempted push, including a successful one.
+          else:
+              raise RuntimeError("Remote readback failed after the compare-and-swap retry limit")
