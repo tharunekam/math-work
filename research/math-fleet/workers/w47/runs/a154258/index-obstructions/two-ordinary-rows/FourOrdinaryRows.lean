@@ -60,6 +60,9 @@ theorem even_four_rows_sharp_112 : A154258.FirstSquareIndex.Occurs [2,3,4,5] 0 1
 theorem odd_four_rows_sharp_77 : A154258.FirstSquareIndex.Occurs [2,4,5,7] 1 77 := by
   apply A154258.FirstSquareIndex.certify (M := 1077179893295622270) (r := 824768867999955533) (h := 30558117336617856691088594949054) (s := 5) <;> decide +kernel
 
+theorem odd_twelve_can_require_181 : A154258.FirstSquareIndex.Occurs [2,4,5,7] 1 181 := by
+  apply A154258.FirstSquareIndex.certify (M := 1170894544012341407490) (r := 887206969723234715531) (h := 900649404401694760513051199037964600232248758761118315800919332476681394166) (s := 5) <;> decide +kernel
+
 end A154258.TwoOrdinaryRows
 #print axioms A154258.TwoOrdinaryRows.even_four_rows_impossible
 #print axioms A154258.TwoOrdinaryRows.even_next_ordinary_row
@@ -67,3 +70,4 @@ end A154258.TwoOrdinaryRows
 #print axioms A154258.TwoOrdinaryRows.odd_next_ordinary_row
 #print axioms A154258.TwoOrdinaryRows.even_four_rows_sharp_112
 #print axioms A154258.TwoOrdinaryRows.odd_four_rows_sharp_77
+#print axioms A154258.TwoOrdinaryRows.odd_twelve_can_require_181
