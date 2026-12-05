@@ -1,0 +1,32 @@
+{
+  "target": "Erdos1191.erdos_1191.parts.i",
+  "witness": {
+    "witness_sha256": "64f70b6bb4098bdf3a95280dc1d994b92ba0ee7f04168d90ff0b0ff86a118d93",
+    "coefficient": 2,
+    "horizon": 11,
+    "marks": 2049,
+    "unordered_pair_sums_checked": 2100225,
+    "diagonal_sums_included": 2049,
+    "repeated_sums": 0,
+    "maximum_sum": 201229340,
+    "final_cap_slack": 48626,
+    "all_dyadic_caps_passed": 12,
+    "maximum_mark": 100614670,
+    "last_cap": 100663296,
+    "method": "Sorted heap merge of all n(n+1)/2 unordered sums a[i]+a[j], i<=j, rejecting equal neighbors.",
+    "verifier_sha256": "c1ad899e60756ea039d1c590cdbb084958784525db4ed3d2a497c32a18033fb7"
+  },
+  "mathematical_review": {
+    "filename": "GROWING-RULERS.md",
+    "sha256": "99f4d45a0c079e094c454bb1ed4cf307846112df617b8cafbb9c709dbbda1dcb",
+    "result": "passed written-argument review",
+    "checked": [
+      "For k>=2r^2 the Bertrand prime lies strictly above k/(2r) and at most k/r. The r-column grid fits. Distinct affine lines share at most one mark, and Sidon uniqueness separates their gap labels.",
+      "The trimmed tail retains every prefix lower bound after J. Summation by parts and Cauchy-Schwarz give the energy inequality. The equality alpha+2delta+lambda/2=1 makes qr^2 S/t uniformly negligible.",
+      "The prime number theorem gives a prime above (1-epsilon)k/r uniformly since k/r>=2r tends to infinity. The resulting constants L^2/4 in scaled ruler count and L^2/8 in gap fraction agree with the limiting factor binom(r,2)/r^2.",
+      "For the separated Singer blocks, gamma<lambda guarantees eta,theta with 1/lambda<eta<theta<1 and theta*gamma<1. Uniformly the entire block lies beyond t^gamma and below the endpoint. J'=ceil(N/t)~N/t, M~sqrt(N), and qr^2 M/t=O(N^((1-eta*lambda)/2))=o(1). The PNT and Bertrand gap proportions are at least 1/2-o(1) and 1/8-o(1), respectively."
+    ],
+    "sparse_source": "tharunekam/math-work@8aeafc4bb0cb3e678ee9348449db5f217da91201:research/lefttosolve/Erdos1191.erdos_1191.parts.i/LOCALIZED-BLOCKS.md"
+  },
+  "scope": "The tuple certifies feasibility only through H=11 at D=2 (and its weaker caps). The paper gives a conditional necessary packing and sparse examples on long finite scale intervals. The universal root and the full asymptotic Lean proof remain open."
+}
