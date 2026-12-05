@@ -1,4 +1,4 @@
-name: W35 exact recovery receipt archive
+name: W35 exact filing reconciliation
 on:
   push:
     branches: [research/math-fleet/w35-successor-planner]
@@ -10,7 +10,7 @@ concurrency:
   group: w35-successor-planner
   cancel-in-progress: false
 jobs:
-  archive:
+  reconcile:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 1
           persist-credentials: true
-      - name: Recover and archive exact accepted checker receipt under a fenced lease
+      - name: Record exact filing reconciliation under a fenced lease
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
@@ -37,11 +37,11 @@ jobs:
           root = pathlib.Path("tools/agent_claims.py")
           assert git("hash-object", str(root)).decode().strip() == "64238cfd456f6017c3e78dbf0747b44ac0cb435d"
           target = "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1"
-          run_id = "w35-20261205t0225z-archive-cas"
+          run_id = "w35-20261205t0354z-filing-reconcile"
           paths = {"agent-operations": "research/agent-operations/CONTROL.json", "math-fleet-control": "research/math-fleet/CONTROL.json"}
           worker_ref = "research/math-fleet/w35"
-          expected_worker = "b5a39d467ee0dab84c9116493423f2683ad67375"
-          checkpoint = {"commit":"9fe373a98dd6d72ab571cf762bc97ce841c22978","path":"research/math-fleet/workers/w35/runs/w35-20261205t0131z-reconcile/research/CHECKPOINT-27.json"}
+          expected_worker = "fae18ce9cb6d13400d568558cc09f09be1fcc2f6"
+          checkpoint = {"commit":"fae18ce9cb6d13400d568558cc09f09be1fcc2f6","path":"research/math-fleet/workers/w35/runs/w35-20261205t0225z-archive-cas/research/CHECKPOINT-28.json"}
           refs = list(paths) + [worker_ref]
           def live():
               return {line.split()[1].removeprefix("refs/heads/"): line.split()[0]
@@ -67,25 +67,25 @@ jobs:
                   lb, _ = snapshot(heads["math-fleet-control"], paths["math-fleet-control"], "legacy.json")
                   prior = state["tasks"]["lefttosolve:" + target]
                   if op == "claim":
-                      if prior["run_id"] != "w35-20261205t0224z-archive-retry" or prior["generation"] != 5 or prior["expires_at"] is not None:
+                      if prior["run_id"] != "w35-20261205t0225z-archive-cas" or prior["generation"] != 6 or prior["expires_at"] is not None:
                           print("W35_NO_WRITE previous owner/generation changed", flush=True)
                           return None
                       action = {"op":"claim","track":"lefttosolve","task":target,"run_id":run_id}
                   else:
-                      if prior["run_id"] != run_id or prior["generation"] != 6 or prior["expires_at"] is None:
+                      if prior["run_id"] != run_id or prior["generation"] != 7 or prior["expires_at"] is None:
                           print("W35_NO_WRITE lease fence changed", flush=True)
                           return None
-                      action = {"op":"release","track":"lefttosolve","task":target,"run_id":run_id,"generation":6,"checkpoint":checkpoint}
+                      action = {"op":"release","track":"lefttosolve","task":target,"run_id":run_id,"generation":7,"checkpoint":checkpoint}
                   action["now"] = now().isoformat().replace("+00:00","Z")
                   pathlib.Path("action.json").write_text(json.dumps(action))
                   p = json.loads(subprocess.check_output(["python3",str(root),"--state","ops.json","--action","action.json","--head",heads["agent-operations"],"--blob",ob,"--legacy-state","legacy.json","--legacy-head",heads["math-fleet-control"],"--legacy-blob",lb]))
                   if not p["changed"]:
                       print("W35_NO_WRITE",p["status"],flush=True)
                       return None
-                  assert p["status"] == op and p["generation"] == 6 and p["run_id"] == run_id
+                  assert p["status"] == op and p["generation"] == 7 and p["run_id"] == run_id
                   assert p["expected_head"] == heads["agent-operations"] and p["legacy_head"] == heads["math-fleet-control"]
                   updated = json.loads(p["content"])
-                  if op == "claim": prior.update(run_id=run_id,generation=6,expires_at=p["expires_at"])
+                  if op == "claim": prior.update(run_id=run_id,generation=7,expires_at=p["expires_at"])
                   else: prior.update(checkpoint=checkpoint,expires_at=None)
                   state["revision"] += 1
                   assert state == updated
@@ -97,13 +97,13 @@ jobs:
                       git("read-tree",heads["agent-operations"],env=env)
                       git("update-index","--cacheinfo","100644,"+blob+","+paths["agent-operations"],env=env)
                       tree = git("write-tree",env=env).decode().strip()
-                  commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m",op.capitalize()+" exact W35 H1 generation 6").decode().strip()
+                  commit = git("commit-tree",tree,"-p",heads["agent-operations"],"-m",op.capitalize()+" exact W35 H1 generation 7").decode().strip()
                   if live() != heads or (now()-dt.datetime.fromisoformat(action["now"])).total_seconds()>60: continue
                   result = subprocess.run(["git","push","origin",commit+":refs/heads/agent-operations"],timeout=40)
                   observed = fetch()
                   read_blob, read_state = snapshot(observed["agent-operations"],paths["agent-operations"],"readback.json")
                   record = read_state["tasks"]["lefttosolve:"+target]
-                  if record["run_id"]==run_id and record["generation"]==6 and record["expires_at"]==p["expires_at"] and (op=="claim" or record["checkpoint"]==checkpoint):
+                  if record["run_id"]==run_id and record["generation"]==7 and record["expires_at"]==p["expires_at"] and (op=="claim" or record["checkpoint"]==checkpoint):
                       assert observed[worker_ref]==expected_worker
                       print("W35_"+op.upper()+"_READBACK",json.dumps({"commit":commit,"head":observed["agent-operations"],"blob":read_blob,"record":record},sort_keys=True),flush=True)
                       return commit
@@ -115,23 +115,27 @@ jobs:
           worker_head = expected_worker
           def sha(b): return hashlib.sha256(b).hexdigest()
           try:
-              oldcp = json.loads(git("show",expected_worker+":"+checkpoint["path"]))
-              info = oldcp["official_result"]
-              source = info["candidate_source"]
-              proof = git("show",expected_worker+":"+source)
-              assert sha(proof)==info["proof"]["sha256"] and len(proof)==175153
-              # Archive the actual immutable checker artifact, not a reserialized log.
-              raw = subprocess.check_output(["gh","api","repos/tharunekam/math-work/actions/artifacts/15905722289/zip"],timeout=60)
-              assert sha(raw)=="28e65c40aa7f1bc70ab9d16a29d8a4fb7ba40506d1f51780a054f4ac74ec3587"
-              z = zipfile.ZipFile(io.BytesIO(raw))
-              verdict=z.read("verdict.json"); result_raw=z.read("result.json"); lint=z.read("lint.stdout.log")
-              assert sha(verdict)=="55dc67e7885ddaf3353641ff483d1c8ca130ec51282e74e67752d91fbba69716"
-              v=json.loads(verdict); rr=json.loads(result_raw); li=json.loads(lint)
+              oldcp=json.loads(git("show",expected_worker+":"+checkpoint["path"]))
+              proof=git("show",expected_worker+":"+oldcp["source"])
+              verdict=git("show",expected_worker+":"+oldcp["receipt_path"])
+              assert len(proof)==175153 and sha(proof)==oldcp["proof_sha256"]
+              assert sha(verdict)==oldcp["raw_verdict_sha256"]
+              v=json.loads(verdict)
               assert v["verdict"]=="accepted" and v["problem"]==target and v["theorem"]=="OMA.solution" and v["errors"]==[]
-              assert rr["official_checked"] and rr["official_checker_exit_code"]==0 and rr["static_zero_holes"] and rr["proof"]==info["proof"]
-              assert set(rr["axioms"])=={"Classical.choice","Quot.sound","propext"} and rr["verdict_sha256"]==sha(verdict)
-              assert z.read("candidate.lean")==proof and li["ok"] is True
-              # Reconcile current canonical tree by Git, not upstream contents loops.
+              assert oldcp["pr_reconciliation"]["unresolved"]==[187327,188048,192171,192197,192177,181009,195050,185987,195045]
+              # Authenticated GitHub connector observations: complete filename listings,
+              # per-file patch filenames, or raw unified diff headers (single-file PR).
+              pr_checks=[
+                  {"pr":187327,"files":46,"method":"all paginated per-file patch filenames","exact_target_matches":[],"head":"bc71a019b1d34e99c652b9b69c65b9296783e83d"},
+                  {"pr":188048,"files":1,"method":"raw unified diff header","exact_target_matches":[],"head":"b5e9f7b3584227bfa46f8376d866bfd5f7e93a38"},
+                  {"pr":192171,"files":55,"method":"all paginated per-file patch filenames","exact_target_matches":[],"head":"9635e1e8dd30968c450142fd6835379d96a8f055"},
+                  {"pr":192197,"files":54,"method":"all paginated filenames","exact_target_matches":[]},
+                  {"pr":192177,"files":55,"method":"all paginated filenames","exact_target_matches":[]},
+                  {"pr":181009,"files":5,"method":"all paginated filenames","exact_target_matches":[]},
+                  {"pr":195050,"files":20,"method":"all paginated filenames","exact_target_matches":[]},
+                  {"pr":185987,"files":4,"method":"all paginated filenames","exact_target_matches":[]},
+                  {"pr":195045,"files":20,"method":"all paginated filenames","exact_target_matches":[]}
+              ]
               canon={"status":"not_checked"}
               try:
                   with tempfile.TemporaryDirectory() as tmp:
@@ -140,34 +144,38 @@ jobs:
                       def cg(*a): return subprocess.check_output(["git","-C",tmp,*a],timeout=15).decode().strip()
                       head=cg("rev-parse","FETCH_HEAD")
                       def entry(p): return cg("ls-tree",head,"--",p)
-                      current=[{"path":x["path"],"expected_blob":x["git_blob"],"tree_entry":entry(x["path"])} for x in info["restored_ancestors"]+info["trusted"]]
-                      changes=[x for x in current if not x["tree_entry"].startswith(("100644 blob "+x["expected_blob"]+"\t","100755 blob "+x["expected_blob"]+"\t"))]
-                      canon={"status":"checked","head":head,"exact_proof_entry":entry(info["proof"]["path"]),"exact_reduction_entry":entry("reductions/"+target+".lean"),"input_entries":current,"changed_inputs":changes}
+                      current=[{"path":x["path"],"expected_blob":x["expected_blob"],"tree_entry":entry(x["path"])} for x in oldcp["canonical"]["input_entries"]]
+                      changes=[x for x in current if not x["tree_entry"].startswith(("100644 blob "+x["expected_blob"]+"\\t","100755 blob "+x["expected_blob"]+"\\t"))]
+                      canon={"status":"checked","head":head,"exact_proof_entry":entry("proofs/"+target+".lean"),"exact_reduction_entry":entry("reductions/"+target+".lean"),"input_entries":current,"changed_inputs":changes}
               except Exception as e: canon={"status":"unavailable","error":str(e)}
               pending={"status":"not_checked"}
               try:
-                  url="https://lefttosolve.com/api/pending?"+urllib.parse.urlencode({"view":"earliest","paths":info["proof"]["path"],"by":"tharunekam"})
+                  url="https://lefttosolve.com/api/pending?"+urllib.parse.urlencode({"view":"earliest","paths":"proofs/"+target+".lean","by":"tharunekam"})
                   with urllib.request.urlopen(url,timeout=15) as res: pending={"status":"checked","response":json.load(res)}
               except Exception as e: pending={"status":"unavailable","error":str(e)}
               print("W35_CANONICAL_RECONCILIATION",json.dumps(canon,sort_keys=True),flush=True)
               print("W35_SITE_FILING",json.dumps(pending,sort_keys=True),flush=True)
-              # Before updating the worker, check the exact live lease and both heads.
               heads=fetch()
               _, st=snapshot(heads["agent-operations"],paths["agent-operations"],"ops.json")
               rec=st["tasks"]["lefttosolve:"+target]
-              assert heads[worker_ref]==expected_worker and rec["run_id"]==run_id and rec["generation"]==6 and dt.datetime.fromisoformat(rec["expires_at"])>now()
-              base=source.split("/proofs/")[0]+"/official-receipt"
-              cp_path="research/math-fleet/workers/w35/runs/"+run_id+"/research/CHECKPOINT-28.json"
+              assert heads[worker_ref]==expected_worker and rec["run_id"]==run_id and rec["generation"]==7 and dt.datetime.fromisoformat(rec["expires_at"])>now()
+              cp_path="research/math-fleet/workers/w35/runs/"+run_id+"/research/CHECKPOINT-29.json"
               claim_path="research/math-fleet/workers/w35/CLAIM.json"
-              newcp={"problem_id":target,"run_id":run_id,"generation":6,"claim_commit":claim_commit,"prior_checkpoint":checkpoint,"status":"OFFICIAL_CHECKED_PUBLICATION_PENDING","raw_verdict_sha256":sha(verdict),"artifact_sha256":sha(raw),"receipt_path":base+"/verdict.json","source":source,"proof_sha256":sha(proof),"canonical":canon,"site_filing":pending,"pr_reconciliation":{"checked_no_exact":[186452,186156,181125,189071],"unresolved":[187327,188048,192171,192197,192177,181009,195050,185987,195045]},"remaining":["independent nonauthor V4 review","resolve all earlier filings","recheck changed trusted inputs if any"],"no_submission":True}
+              remaining=["independent nonauthor V4 review","refresh all filing checks at publication"]
+              if pending.get("status")!="checked": remaining.append("signed site filing order unavailable")
+              else: remaining.append("interpret signed site filing order before submission")
+              if canon.get("status")!="checked" or canon.get("changed_inputs"): remaining.append("current canonical input validation or fresh official check required")
+              if canon.get("exact_proof_entry") or canon.get("exact_reduction_entry"): remaining.append("canonical exact entry requires reconciliation")
+              newcp=dict(oldcp,run_id=run_id,generation=7,claim_commit=claim_commit,prior_checkpoint=checkpoint,canonical=canon,site_filing=pending,pr_reconciliation={"checked_no_exact":oldcp["pr_reconciliation"]["checked_no_exact"]+[x["pr"] for x in pr_checks],"unresolved":[],"new_observations":pr_checks,"scope":"All nine previously unresolved PR file sets examined; bounded observations, not a guarantee against new filings or moving heads. Exact-target open-PR search returned the same batch candidates."},remaining=remaining,no_submission=True)
               cl=json.loads(git("show",expected_worker+":"+claim_path))
-              cl.update(previous_run_id=cl["run_id"],run_id=run_id,operations_generation=6,operations_claim_commit=claim_commit,timestamp=now().isoformat())
+              cl.update(previous_run_id=cl["run_id"],run_id=run_id,operations_generation=7,operations_claim_commit=claim_commit,timestamp=now().isoformat())
               cl["progress"]["latest_notes"]=cp_path
-              cl["progress"]["publication"]["raw_verdict_path"]=base+"/verdict.json"
-              cl["progress"]["publication"]["raw_verdict_sha256"]=sha(verdict)
               cl["progress"]["publication"]["canonical_reconciliation"]=canon
-              cl["progress"]["publication"]["blockers"]=["independent nonauthor V4 review pending","earlier PR and signed site filing reconciliation incomplete"] + ([] if canon.get("status")=="checked" and not canon.get("changed_inputs") else ["current canonical input validation or fresh official check required"])
-              files={base+"/verdict.json":verdict,base+"/result.json":result_raw,base+"/lint.json":lint,base+"/artifact.zip":raw,cp_path:(json.dumps(newcp,indent=2)+"\n").encode(),claim_path:(json.dumps(cl,indent=2)+"\n").encode()}
+              cl["progress"]["publication"]["blockers"]=remaining
+              cl["progress"]["publication"]["pr_reconciliation"]=newcp["pr_reconciliation"]
+              cl["progress"]["publication"]["site_filing"]=pending
+              cl["verification"]="Exact immutable V4 accepted by official checker; publication pending. See CHECKPOINT-29 for current canonical and filing evidence."
+              files={cp_path:(json.dumps(newcp,indent=2)+"\n").encode(),claim_path:(json.dumps(cl,indent=2)+"\n").encode()}
               with tempfile.TemporaryDirectory() as tmp:
                   env=dict(os.environ,GIT_INDEX_FILE=tmp+"/index")
                   git("read-tree",expected_worker,env=env)
@@ -175,19 +183,21 @@ jobs:
                       blob=git("hash-object","-w","--stdin",input=data).decode().strip()
                       git("update-index","--add","--cacheinfo","100644,"+blob+","+p,env=env)
                   tree=git("write-tree",env=env).decode().strip()
-              commit=git("commit-tree",tree,"-p",expected_worker,"-m","Archive exact V4 official verdict and reconcile canonical input identities").decode().strip()
+              commit=git("commit-tree",tree,"-p",expected_worker,"-m","Reconcile nine previously unresolved exact-target PR file sets").decode().strip()
               current_heads=fetch()
               _, current_ops=snapshot(current_heads["agent-operations"],paths["agent-operations"],"prewrite-ops.json")
-              _, current_legacy=snapshot(current_heads["math-fleet-control"],paths["math-fleet-control"],"prewrite-legacy.json")
               assert current_heads[worker_ref]==expected_worker and current_ops["tasks"]["lefttosolve:"+target]==rec and dt.datetime.fromisoformat(rec["expires_at"])>now()
               assert current_heads["math-fleet-control"]==heads["math-fleet-control"], "legacy registry moved; replan rather than risk overlapping legacy work"
-              push=subprocess.run(["git","push","origin",commit+":refs/heads/"+worker_ref],timeout=45)
+              try:
+                  subprocess.run(["git","push","origin",commit+":refs/heads/"+worker_ref],timeout=45)
+              except subprocess.TimeoutExpired:
+                  print("Worker push timed out; read back before any retry",flush=True)
               current=fetch()
-              if current[worker_ref]!=commit: raise RuntimeError("worker archival not confirmed")
+              if current[worker_ref]!=commit: raise RuntimeError("worker reconciliation not confirmed")
               worker_head=commit
               checkpoint={"commit":commit,"path":cp_path}
-              assert git("show",commit+":"+base+"/verdict.json")==verdict
-              print("W35_ARCHIVE_READBACK",json.dumps({"commit":commit,"checkpoint":checkpoint,"verdict":base+"/verdict.json","canonical":canon},sort_keys=True),flush=True)
+              assert json.loads(git("show",commit+":"+cp_path))==newcp
+              print("W35_RECONCILIATION_READBACK",json.dumps({"commit":commit,"checkpoint":checkpoint,"canonical":canon,"site_filing":pending,"pr_checks":pr_checks},sort_keys=True),flush=True)
           finally:
               if transition("release",checkpoint,worker_head) is None:
                   raise RuntimeError("lease release not confirmed; reconcile live state")
