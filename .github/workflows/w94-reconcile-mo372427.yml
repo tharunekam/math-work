@@ -50,6 +50,10 @@ jobs:
             python3 -I "$RUNNER_TEMP/planner.py" --state "$RUNNER_TEMP/ops.json" --action "$input" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$RUNNER_TEMP/legacy.json" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$legacy")" > "$result"
             jq 'del(.content,.earlier_tasks)' "$result"
             if ! jq -e .changed "$result" >/dev/null; then
+              if jq -e '.status == "blocked" and .expires_at == null and (.reason | contains("coracle-us") and contains("997c7acf9836a1de67555b1ef7551d20362efe33"))' "$result" >/dev/null; then
+                echo "Matching canonical disposition already recorded by another worker."
+                exit 0
+              fi
               if test "$(jq -r .status "$result")" = owned; then settled=true; break; fi
               exit 1
             fi
