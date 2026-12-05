@@ -47,7 +47,6 @@ theorem marked_parent_impossible (w : MarkedCase) (hw : markedEntry w = true) :
   have outside := of_decide_eq_true (List.all_eq_true.mp row j jmem)
   have bu := marked_side_bounds w.qa w.a w.r i u hu
   have bv := marked_side_bounds w.qb w.b w.s j v hv
-  dsimp at outside
   omega
 
 end OMA.EricksonBoundary
