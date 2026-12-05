@@ -1,0 +1,53 @@
+{
+  "problem": "Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2",
+  "claim": "W114",
+  "scope": "Independent integer witness and numeric source replay for the 47 child",
+  "reader_commit": "2fc19e45b361349ba77e2a734b404c21a2865ebb",
+  "regeneration_commit": "ad12c281278e88393985232b2a660be3f948e317",
+  "node_version": "v24.22.3",
+  "commands": [
+    "node 47-degree-base.cjs 47-policy.json 47-global-cuts.json rebuilt-v1",
+    "node 47-degree-pack.cjs 47-degree-v1.lean 47-degree-v1-cursors.json 47-global-cuts.json rebuilt-v2",
+    "node 47-degree-replay.cjs 47-degree-v1.lean 47-degree-v1-cursors.json 47-global-cuts.json",
+    "node 47-degree-replay.cjs 47-degree-v2.lean 47-degree-v2-cursors.json 47-global-cuts.json"
+  ],
+  "exit_codes": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "accepted_per_replay": 369516,
+  "terminal": 91148,
+  "nonterminal": 278368,
+  "cut_bits": 727682,
+  "cutpoints": 479,
+  "v2_checked_full_cursor_positions": true,
+  "shape_sha256_both": "18971b6f09c5a35addf8ac176855e1f5ea1d3caed2de91813d5e384b44ea3397",
+  "versions": [
+    {
+      "format": "v1",
+      "lean_bytes": 319013,
+      "cut_bytes": 90961,
+      "sparse_bytes": 65207,
+      "lean_sha256": "e8d00bcf17f2c4d3ea2879c94a2553eacf52377f45a672ae790299b7f13d4244",
+      "cursor_sha256": "165352eff21a9b20120428990b344746e3cf7ea2d8ab3ae052e296b8af857bdf",
+      "witness_sha256": "2a5e867ff37435c33974b01b988c0acf90aa7ce71e1f07d08eca30153f9cb85d"
+    },
+    {
+      "format": "v2",
+      "lean_bytes": 280509,
+      "cut_bytes": 90961,
+      "sparse_bytes": 46351,
+      "lean_sha256": "e3b9c03872163b1f0422e374c2ff35678a452b8770370b7477c9442b83eef660",
+      "cursor_sha256": "fe4561d99fa9ace3cdf71dda9ea6f2f5537cdd4c5e9b07bbe6dd07c9fa1a1c58",
+      "witness_sha256": "ff1b9595be8209968ab7785c75776554d8597a401fbab7d999be9e3964f2e115",
+      "replaced_literal_rows": {
+        "equal_add": 911,
+        "rate_first": 296
+      }
+    }
+  ],
+  "byte_identical_regeneration_both_versions": true,
+  "lean_verification": "Separate upstream kernel checker pending."
+}
