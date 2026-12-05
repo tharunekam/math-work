@@ -42,7 +42,10 @@ fc=Path('/workspace/scratch/09373218be96/lean-audit/fc');lean=fc.parent/'install
 env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,[mat,fc/'.lake/build/lib/lean']+[h/'.lake/build/lib/lean'for h in sorted((fc/'.lake/packages').iterdir())])))
 reports=[];version=subprocess.check_output([str(lean),'--version'],text=True).strip()
 assert '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
-for name in ['APAppend',module]:
+with zipfile.ZipFile(share/'ap-only/cache-final-bind.zip') as cache:
+ append=cache.read('APAppend.olean');assert sha(append)=='de0976117799436008a180b9afe17e983e41afe103bd94ab537caf215e93ffb3'
+ (mat/'APAppend.olean').write_bytes(append);obj['APAppend.olean']=sha(append)
+for name in [module]:
  cmd=[str(lean),'-Dexponentiation.threshold=512','-j1','-o',name+'.olean',name+'.lean'];log=here/(name+f'-{n}.log')
  start=time.monotonic()
  with log.open('wb')as outlog:
