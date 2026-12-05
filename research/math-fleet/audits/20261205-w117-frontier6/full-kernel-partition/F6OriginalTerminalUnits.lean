@@ -6,8 +6,8 @@ namespace Green17Bridge.FrontierSix
 open Green17FastPropagation.F6.Hinted.FrontierSixTerminalUnits
 
 theorem blockedByTerminalUnit (f : Nat → Bool) (hs : counterexampleCNF.eval f = true)
-    {g : List (Nat × Bool)} (selected : g ∈ terminalGuards) (matches : MatchesCube f g) : False :=
-  allFortyFour g selected f (original_model f hs) matches
+    {g : List (Nat × Bool)} (selected : g ∈ terminalGuards) (hg : MatchesCube f g) : False :=
+  allFortyFour g selected f (original_model f hs) hg
 
 #print axioms blockedByTerminalUnit
 
