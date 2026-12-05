@@ -1,4 +1,5 @@
 import APPlacements
+import APAppend
 import APFromModel
 import NegativeClause
 
@@ -31,16 +32,10 @@ def appendSelected (rs : List (List Nat)) : Green17Bridge.CNF Nat :=
 
 theorem appendSelected_given (k : TemplateExcluded) (rs : List (List Nat)) (sub : ∀ xs ∈ rs, xs ∈ placements)
     (f : Nat → Bool) : (appendSelected rs).eval f = Green17Bridge.counterexampleCNF.eval f := by
-  change (Green17Bridge.counterexampleCNF.clauses ++ (negativeRows rs).toArray).all _ = _
-  rw [Array.all_append, List.all_toArray]
-  change (Green17Bridge.counterexampleCNF.eval f && (negativeRows rs).all _) = _
-  cases he : Green17Bridge.counterexampleCNF.eval f with
-  | false => rfl
-  | true =>
-    apply List.all_eq_true.mpr
-    intro c hc
-    obtain ⟨xs,hxs,rfl⟩ := List.mem_map.mp hc
-    exact originalModel_signed_given k f he (sub xs hxs)
+  apply W117ClauseAppend.eval_of_sound Green17Bridge.counterexampleCNF (negativeRows rs) f
+  intro he c hc
+  obtain ⟨xs,hxs,rfl⟩ := List.mem_map.mp hc
+  exact originalModel_signed_given k f he (sub xs hxs)
 
 theorem appendFresh45_given (k : TemplateExcluded) (f : Nat → Bool) :
     (appendSelected freshPlacements).eval f = Green17Bridge.counterexampleCNF.eval f :=
