@@ -129,7 +129,10 @@ theorem value_bits (n : ℕ) : value (Nat.bits n) = n := by
     · have half : n/2 < n := Nat.div_lt_self (by omega) (by decide)
       have bit : (if decide (n%2=1) then 1 else 0) = n%2 := by
         have hb := Nat.mod_lt n (by decide : 0<2)
-        by_cases e : n%2=1 <;> simp [e] <;> omega
+        by_cases e : n%2=1
+        · simp [e]
+        · simp [e]
+          omega
       rw [bits_halve hz]
       change (if decide (n%2=1) then 1 else 0) + 2 * value (Nat.bits (n/2)) = n
       rw [bit, ih _ half]
@@ -149,7 +152,7 @@ theorem decWord_spec (bits : List Bool) :
   | nil => rfl
   | cons b bs ih =>
     cases b with
-    | true => simp [decWord, value] <;> omega
+    | true => simp [decWord, value]; omega
     | false =>
       cases h : decWord bs with
       | none =>
@@ -158,7 +161,7 @@ theorem decWord_spec (bits : List Bool) :
       | some ys =>
         simp [h] at ih
         obtain ⟨hv,hl⟩ := ih
-        simp [decWord, h, value, hl, hv] <;> omega
+        simp [decWord, h, value, hl, hv]; omega
 
 /-- Each attempt consumes one payload byte, including on malformed inputs. -/
 def ticks : ℕ → List Bool → ℕ
@@ -214,13 +217,21 @@ namespace DensityHeader
 
 inductive Tape
   | input | digitsRev | nRev | digits | bodyRev | fuel | zeros | unary | toHalf | half | tRev | out
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Tape where
+  elems := {.input, .digitsRev, .nRev, .digits, .bodyRev, .fuel, .zeros, .unary, .toHalf, .half, .tRev, .out}
+  complete x := by cases x <;> first | decide | simp
 
 inductive Phase
   | first | firstData | firstEnd | second | secondData | secondEnd | body | readyDigits
   | tick | borrow | restore | halvingStart | pairEven | pairOdd | restoreHalf | bodyOut
   | tOut | nOut | budgetOut | clear
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+instance : Fintype Phase where
+  elems := {.first, .firstData, .firstEnd, .second, .secondData, .secondEnd, .body, .readyDigits, .tick, .borrow, .restore, .halvingStart, .pairEven, .pairOdd, .restoreHalf, .bodyOut, .tOut, .nOut, .budgetOut, .clear}
+  complete x := by cases x <;> first | decide | simp
 
 structure Stacks where
   input : List Bool := []
@@ -492,8 +503,12 @@ theorem polytime_of_runs (p : ℕ) {q : ℕ} (hq : 0 < q) (f : List Bool → Lis
     (P : Polynomial ℕ) (h : ∀ xs, ∃ n ≤ P.eval xs.length, ∃ r : Fin q,
       Runs p hq n .first ⟨0,hq⟩ {input := xs} none r {out := f xs}) :
     Nonempty (TM2ComputableInPolyTime (id : List Bool → List Bool) id f) := by
-  refine ⟨{tm := machine p hq, inputAlphabet := Equiv.refl _, outputAlphabet := Equiv.refl _,
-    time := P, outputsFun := ?_}⟩
+  refine ⟨{
+    tm := machine p hq
+    inputAlphabet := Equiv.refl _
+    outputAlphabet := Equiv.refl _
+    time := P
+    outputsFun := ?_ }⟩
   intro xs
   let witness := h xs
   let n := witness.choose
