@@ -1,0 +1,42 @@
+{
+  "scope": "Upper bounds for 4-AP-free Boolean selections on [0,24) and [0,30).",
+  "verifier": "Local pinned Lean kernel. Each certificate was evaluated with decide +kernel.",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "interval_search": {
+    "blob": "1bbbe429f44a6dda2b5e2012ffb5fef9845e069d",
+    "sha256": "6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f"
+  },
+  "source_sha256": {
+    "PackingCheck.lean": "7cad0a8f52f27178ca0091a7691298eaaee6a87d239b634442128810f49f96a9",
+    "Certified24.lean": "1fe8cd10b1477837900c44b0b266b81561264fb950c8e817f094756c72362b6b",
+    "Certified30.lean": "6adc054d42ea77628988b220dfdb317cb5214bf2bac0b136054f17a8f28df219",
+    "generate.py": "c7a66eff4562b1c0da2d70761f1ae0b0e7df0bf01a034bee884724011e7654a3"
+  },
+  "declarations": {
+    "FourTermInterval.Certified24.upper24": {
+      "length": 24,
+      "upper_bound": 14,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "FourTermInterval.Certified30.upper30": {
+      "length": 30,
+      "upper_bound": 18,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  },
+  "commands": [
+    "lean -o IntervalSearch.olean IntervalSearch.lean",
+    "lean -o PackingCheck.olean PackingCheck.lean",
+    "lean -o Certified24.olean Certified24.lean",
+    "lean -o Certified30.olean Certified30.lean"
+  ],
+  "note": "IntervalSearch, PackingCheck and both certificates must be available on LEAN_PATH when running from different directories."
+}
