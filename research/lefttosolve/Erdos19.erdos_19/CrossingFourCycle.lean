@@ -1,4 +1,5 @@
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Basic
 import Mathlib.Data.Finset.Card
 import Mathlib.Tactic.FinCases
 
