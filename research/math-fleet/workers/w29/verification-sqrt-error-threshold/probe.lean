@@ -1,43 +1,71 @@
 import OMAStatements.S_mo_361229
+import W29PrimeComponents
 
 namespace ProfiniteDomain.PointBounds
 
-/-- A uniform numerical threshold for the explicit curve-plus-exceptional error. -/
-theorem exists_nat_threshold_sqrt_error (C D : ℝ) (hC : 0 ≤ C) (_hD : 0 ≤ D)
-    {ε : ℝ} (hε : 0 < ε) :
-    ∃ M : ℕ, ∀ q : ℕ, M ≤ q →
-      C / Real.sqrt (q : ℝ) + D / ((q : ℝ) - 1) ≤ ε := by
-  obtain ⟨M, hM⟩ := exists_nat_gt (max 2 (max ((2 * C / ε) ^ 2) (2 * D / ε + 1)))
-  refine ⟨M, fun q hMq => ?_⟩
-  have hlarge : max 2 (max ((2 * C / ε) ^ 2) (2 * D / ε + 1)) < (q : ℝ) :=
-    hM.trans_le (by exact_mod_cast hMq)
-  have hq2 : 2 < (q : ℝ) := (le_max_left _ _).trans_lt hlarge
-  have hx : (2 * C / ε) ^ 2 ≤ (q : ℝ) := by
-    calc
-      _ ≤ max ((2 * C / ε) ^ 2) (2 * D / ε + 1) := le_max_left _ _
-      _ ≤ max 2 (max ((2 * C / ε) ^ 2) (2 * D / ε + 1)) := le_max_right _ _
-      _ ≤ _ := hlarge.le
-  have hy : 2 * D / ε + 1 ≤ (q : ℝ) := by
-    calc
-      _ ≤ max ((2 * C / ε) ^ 2) (2 * D / ε + 1) := le_max_right _ _
-      _ ≤ max 2 (max ((2 * C / ε) ^ 2) (2 * D / ε + 1)) := le_max_right _ _
-      _ ≤ _ := hlarge.le
-  have hq : 0 ≤ (q : ℝ) := Nat.cast_nonneg q
-  have hsqrt : 0 < Real.sqrt (q : ℝ) := Real.sqrt_pos.mpr (by linarith)
-  have hcdiv : 0 ≤ 2 * C / ε := by positivity
-  have hs : 2 * C / ε ≤ Real.sqrt (q : ℝ) := by
-    nlinarith [Real.sq_sqrt hq, Real.sqrt_nonneg (q : ℝ)]
-  have hfirst : C / Real.sqrt (q : ℝ) ≤ ε / 2 := by
-    apply (div_le_iff₀ hsqrt).mpr
-    have hmul := (div_le_iff₀ hε).mp hs
-    nlinarith
-  have hsecond : D / ((q : ℝ) - 1) ≤ ε / 2 := by
-    apply (div_le_iff₀ (by linarith : 0 < (q : ℝ) - 1)).mpr
-    have hdiv : 2 * D / ε ≤ (q : ℝ) - 1 := by linarith
-    have hmul := (div_le_iff₀ hε).mp hdiv
-    nlinarith
-  linarith
+open scoped TensorProduct
+
+/-- Uniform geometric point count on every positive-dimensional geometrically
+integral affine algebra over a finite field. -/
+theorem geometric_affine_point_threshold
+    (k B : Type) [Field k] [Finite k] [CommRing B] [Algebra k B] [Algebra.FiniteType k B]
+    [IsDomain (B ⊗[k] AlgebraicClosure k)] (n : ℕ)
+    (hd : ringKrullDim B = (n : WithBot ℕ∞) + 1) :
+    ∀ ε : ℝ, 0 < ε → ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F],
+      M ≤ Nat.card F → |(Nat.card (B →ₐ[k] F) : ℝ) / (Nat.card F : ℝ)^(n+1) - 1| ≤ ε := by
+  apply geometric_point_threshold_of_generic_models k B n hd
+  intro K _ _ _ _ A _ _ z hz
+  letI : Algebra.IsGeometricallyIrreducible k K :=
+    ((AlgebraicGeometry.geometricallyIrreducible_tfae k K
+      (separableClosure k (AlgebraicClosure k)) (AlgebraicClosure k)).out 3 4).mp
+        (inferInstance : IrreducibleSpace (PrimeSpectrum (K ⊗[k] AlgebraicClosure k)))
+  exact exists_affine_point_threshold_of_transcendental k K A hz
 
 end ProfiniteDomain.PointBounds
 
-#print axioms ProfiniteDomain.PointBounds.exists_nat_threshold_sqrt_error
+namespace ProfiniteDomain.PrimeEndgame
+
+open OMA.S_mo_361229
+
+/-- The prime-characteristic case of the registered profinite domain-transfer question. -/
+theorem prime_characteristic_domain_transfer
+    (p : ℕ) [Fact p.Prime] (R S : Type) [CommRing R] [CommRing S]
+    [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [CharP R p]
+    (e : profCompl R ≃+* profCompl S) (domain : IsDomain R) : IsDomain S := by
+  letI := domain
+  apply domain_of_prime_periodic_estimate p R S e
+  intro A _ _ _ _ d hd
+  obtain ⟨r, hr, hp⟩ := PointBounds.integral_periodic_threshold_of_geometric (ZMod p) A d hd
+    (fun E B _ _ _ _ _ _ n => PointBounds.geometric_affine_point_threshold E B n)
+  obtain ⟨M, hM⟩ := hp (1/4) (by norm_num)
+  refine ⟨r, hr, M, fun F _ _ _ hF => ?_⟩
+  have h := hM F hF
+  split_ifs at h <;> simpa [FrobeniusCounts.orbitContribution, *] using h
+
+end ProfiniteDomain.PrimeEndgame
+
+#print axioms ProfiniteDomain.PointBounds.geometric_affine_point_threshold
+#print axioms ProfiniteDomain.PrimeEndgame.prime_characteristic_domain_transfer
+
+open Lean Elab Command in
+run_cmd do
+  -- The checker has just elaborated this module's original declarations. Use
+  -- its private kernel environment before serializing proofs as imported data.
+  let env := (← getEnv).setExporting false
+  let kernel := env.checked.get
+  let entries := kernel.constants.foldStage2 (fun acc n ci => acc.push (n, ci)) #[]
+  let mut rows : Array Json := #[]
+  for (n, ci) in entries do
+    let deps := ci.getUsedConstantsAsSet.toArray.qsort Name.lt
+    let relevant := deps.filter fun d => match env.getModuleIdxFor? d with
+      | none => true
+      | some idx => (env.allImportedModuleNames[idx.toNat]!).toString.startsWith "W29"
+    let loc ← findDeclarationRanges? n
+    let positions := loc.map fun r => #[r.range.pos.line, r.range.pos.column,
+        r.range.endPos.line, r.range.endPos.column,
+        r.selectionRange.pos.line, r.selectionRange.pos.column]
+    rows := rows.push <| Json.mkObj [
+      ("name", toJson n.toString), ("source", toJson positions),
+      ("dependencies", toJson (relevant.map Name.toString))]
+  logInfo <| "W29_DEPENDENCY_GRAPH " ++ (Json.mkObj [
+    ("module", toJson env.mainModule.toString), ("rows", toJson rows)]).compress
