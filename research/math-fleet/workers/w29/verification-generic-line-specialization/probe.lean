@@ -344,7 +344,7 @@ theorem genericLinePolynomialCoordinates_scaled
 the entire generic line equation. The degree bound is uniform over every target
 field and every specialization of the parameter ring. -/
 theorem exists_away_genericLine_absolutelyIrreducible
-    {k D E : Type*} [Field k] [CommRing D] [IsDomain D] [Algebra k D]
+    {k D E : Type*} [CommRing k] [CommRing D] [IsDomain D] [Algebra k D]
     [Field E] [Algebra k E] [Algebra D E] [IsScalarTower k D E] [IsFractionRing D E]
     {n : ℕ} (p : Fin n → Fin 3 → D) (hp : ∀ i, p i 0 ≠ 0)
     (P : Polynomial (MvPolynomial (Fin (n + 1)) k))
