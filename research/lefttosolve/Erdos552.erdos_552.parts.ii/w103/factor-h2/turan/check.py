@@ -17,6 +17,21 @@ def main():
     result_dir.mkdir(parents=True, exist_ok=True)
     build.mkdir(parents=True, exist_ok=True)
     modules = json.loads((source_dir / "modules.json").read_text())
+    if os.environ.get("PIN") == "platform":
+        analytic = {"RelativePrimes", "PrimeDensity", "TuranLimit", "RegularTuran"}
+        modules = {name: path for name, path in modules.items() if name not in analytic}
+    if sys.argv[1:] == ["--imports"]:
+        roots = set()
+        for path in modules.values():
+            for declaration in (evidence / path).read_text().splitlines():
+                if declaration.startswith("import Mathlib."):
+                    root = declaration.split()[1]
+                    if not re.fullmatch(r"Mathlib[.][A-Za-z0-9_.]+", root):
+                        raise ValueError(root)
+                    roots.add(root.replace(".", "/") + ".lean")
+        for root in sorted(roots):
+            print(root)
+        return 0
     failure = False
     records = []
     disallowed = re.compile(r"\bsorryAx\b|declaration uses 'sorry'|: error:")
@@ -33,9 +48,12 @@ def main():
         proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         log = proc.stdout.decode(errors="replace")
         (result_dir / f"{name}.log").write_text(log)
-        passed = proc.returncode == 0 and not disallowed.search(log)
+        axiom_reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]", log)
+        unexpected = sorted({a.strip() for line in axiom_reports for a in line.split(",")
+                             if a.strip() not in {"propext", "Classical.choice", "Quot.sound"}})
+        passed = proc.returncode == 0 and not disallowed.search(log) and not unexpected
         records.append(dict(module=name, source=path, sha256=digest, command=command,
-                            exit_code=proc.returncode, passed=bool(passed)))
+                            exit_code=proc.returncode, unexpected_axioms=unexpected, passed=bool(passed)))
         (result_dir / "modules.json").write_text(json.dumps(records, indent=2) + "\n")
         print(f"{name}: {'passed' if passed else 'FAILED'}", flush=True)
         print(log, flush=True)

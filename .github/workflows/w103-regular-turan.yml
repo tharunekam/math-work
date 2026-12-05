@@ -9,9 +9,24 @@ permissions:
   contents: read
 jobs:
   verify:
+    name: Check graphs on ${{ matrix.pin }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pin: platform
+            toolchain: leanprover/lean4:v4.33.1
+            mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+          - pin: prime-number-theorem
+            toolchain: leanprover/lean4:v4.37.0-rc2
+            mathlib: e465da23299d8d4561ea6d0f4d56728c46ece88f
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     env:
+      PIN: ${{ matrix.pin }}
+      EVIDENCE: ${{ github.workspace }}/evidence
+      BUILD: ${{ github.workspace }}/build
+      RESULT: ${{ github.workspace }}/result
       ELAN_HOME: ${{ github.workspace }}/runtime/elan
       PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
     steps:
@@ -25,11 +40,11 @@ jobs:
           sparse-checkout: |
             /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
             /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
-      - name: Check out mathlib with the relative prime interval theorem
+      - name: Check out the selected mathlib revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: leanprover-community/mathlib4
-          ref: e465da23299d8d4561ea6d0f4d56728c46ece88f
+          ref: ${{ matrix.mathlib }}
           path: mathlib
           persist-credentials: false
       - name: Restore the pinned toolchain and the imported mathlib files
@@ -42,10 +57,13 @@ jobs:
           export PATH="$ELAN_HOME/bin:$PATH"
           echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
           cd mathlib
-          test "$(git rev-parse HEAD)" = e465da23299d8d4561ea6d0f4d56728c46ece88f
-          test "$(cat lean-toolchain)" = leanprover/lean4:v4.37.0-rc2
+          test "$(git rev-parse HEAD)" = "${{ matrix.mathlib }}"
+          test "$(cat lean-toolchain)" = "${{ matrix.toolchain }}"
+          python3 "$EVIDENCE/$PACKET/factor-h2/turan/check.py" --imports > ../result/cache-roots.txt
+          mapfile -t libraries < ../result/cache-roots.txt
+          test "${#libraries[@]}" -gt 0
           for attempt in 1 2 3; do
-            lake exe cache get Mathlib/NumberTheory/LSeries/WeakPNT.lean Mathlib/Tactic.lean Mathlib/Topology/Instances/Real/Lemmas.lean && break
+            lake exe cache get "${libraries[@]}" && break
             test "$attempt" -lt 3
             sleep 15
           done
@@ -64,6 +82,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: regular-turan-${{ github.sha }}-${{ github.run_attempt }}
+          name: regular-turan-${{ matrix.pin }}-${{ github.sha }}-${{ github.run_attempt }}
           path: result/
           retention-days: 30
