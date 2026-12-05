@@ -1,0 +1,103 @@
+name: Kernel-check every thirteen-site two-matching selection
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-matching-transversals.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/ThirteenMatchingsCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_thirteen_matching_lean.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-thirteen-transversal
+  cancel-in-progress: true
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Build all 74 source modules
+        run: |
+          set -euo pipefail
+          packet="research/math-fleet/workers/w50/runs/20261204-erdos132"
+          python "$packet/checks/emit_thirteen_matching_lean.py" grade
+          cp "$packet/finite/ThirteenMatchingsCore.lean" grade/
+          cp cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh grade/
+          cd grade
+          echo 'leanprover/lean4:v4.33.1' > lean-toolchain
+          sha256sum *.lean > source-sha256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-transversal-sources
+          path: grade
+  kernel:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [0, 1, 2, 3]
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: w50-transversal-sources
+          path: grade
+      - name: Reduce the ordinary Lean certificates
+        run: |
+          set -euo pipefail
+          cd grade
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c
+          bash elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH" LEAN_PATH="$PWD"
+          sha256sum -c source-sha256.txt
+          lean --version
+          lean -j1 -o ThirteenMatchingsCore.olean ThirteenMatchingsCore.lean
+          mkdir outputs
+          for (( i=${{ matrix.partition }}; i<74; i+=4 )); do
+            src=$(printf 'MatchingFirst%02d' "$i")
+            echo "+ lean -j1 -o $src.olean $src.lean"
+            lean -j1 -o "$src.olean" "$src.lean" 2>&1 | tee "outputs/$src.log"
+            if grep -Eq 'warning:|error:|sorryAx|Lean.ofReduceBool' "outputs/$src.log"; then exit 1; fi
+            cp "$src.olean" outputs/
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-transversal-${{ matrix.partition }}
+          path: grade/outputs
+  all:
+    needs: kernel
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: w50-transversal-sources
+          path: grade
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: w50-transversal-[0-3]
+          merge-multiple: true
+          path: grade
+      - name: Check the universal normalized matching theorem
+        run: |
+          set -euo pipefail
+          cd grade
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  elan-init.sh" | sha256sum -c
+          bash elan-init.sh -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH" LEAN_PATH="$PWD"
+          sha256sum -c source-sha256.txt
+          lean --version
+          lean -j1 -o ThirteenMatchingsCore.olean ThirteenMatchingsCore.lean
+          test "$(ls MatchingFirst*.olean | wc -l)" = 74
+          lean -j1 -o ThirteenMatchingsAll.olean ThirteenMatchingsAll.lean 2>&1 | tee all.log
+          if grep -Eq 'warning:|error:|sorryAx|Lean.ofReduceBool' all.log; then exit 1; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-thirteen-transversals
+          path: grade

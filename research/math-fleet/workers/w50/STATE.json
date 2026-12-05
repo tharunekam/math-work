@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T16:05:20Z",
+  "updated_at": "2026-12-05T16:13:36Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -571,6 +571,14 @@
       "source": "9262731fe16f002f2931b4c2d93f223f0ca9230d",
       "receipt": "vesztergombi/hosted-complete-inner-geometry-kernel.json",
       "declarations": 17
+    },
+    "one_outlier_equality": {
+      "status": "KERNEL_VERIFIED",
+      "run": 47527771136,
+      "job": 145698038001,
+      "receipt": "vesztergombi/extreme-layer-kernel-receipt.json",
+      "source": "076f443c35476a2350594936abb2e492b6e4ee33",
+      "declarations": 7
     }
   },
   "golden_residues": {
@@ -714,13 +722,14 @@
     "integrated_two_outside_recheck": 47539192305
   },
   "obtuse_rays": {
-    "status": "CHECKING",
+    "status": "KERNEL_VERIFIED",
     "source": "d3c6753e5cee6b19bb01506c7a35443d49028ee9",
     "exact_finite_replay": "3187fd1166c705e4078ece6358dcbdc8d6d29041",
     "run": 47531784000,
     "statement": "Two rays meeting at a nonacute angle. The candidate proves every realized length rare and at least n−1 distinct rare lengths.",
     "tested_configurations": 294903,
-    "unordered_pair_instances": 7741440
+    "unordered_pair_instances": 7741440,
+    "receipt": "receipts/obtuse-rays-kernel.json"
   },
   "even_rare_excess": {
     "scope": "2m sites and D>m imply R≥D−m+2; in particular at least three rare distances.",
@@ -737,7 +746,18 @@
       "profile_sha256": "7326f06387c1716974df8a6602f3bafcd49083a45f5937621ad8f4de82066869",
       "local_test": "Pure Lean 4.33.1 kernel accepted the exact 12-site five-colour base-eight representative on X86, no axioms. The count generator independently reproduced all 1111 edge traces and the earlier profile data byte-for-byte.",
       "scope": "All input word frequencies and a transport into geometric rare distances under an edge-count encoding. Geometric completeness remains external.",
-      "run": 47538255477
+      "run": 47538255477,
+      "five_colour_twelve_kernel": {
+        "exit": 0,
+        "sha256": "50f59edd8c28e11da06e8374902336553f1c60f986d900c020300eb6636687fe",
+        "declaration": "Erdos132.ExtensionCensus.Extensions12C5.verified",
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "edge_words": 15,
+        "source": "3761edb86fc28f743d20a343833d7f039fa12cff"
+      }
     }
   },
   "even_deletion_transfer": {
@@ -782,6 +802,18 @@
     "critical_witnesses": 0,
     "source": "finite/thirteen-exact-minimum.md",
     "receipt": "receipts/thirteen-matching-nine.json",
-    "root_status": "IN_PROGRESS"
+    "root_status": "IN_PROGRESS",
+    "independent_python": {
+      "complete_seven_length_or_smaller_extensions": 42811,
+      "matched_by_one_colour_count": 1129,
+      "critical_witnesses": 0,
+      "per_orbit_agreement": 470,
+      "version": "Python 3.12.16, SymPy 1.14.0",
+      "receipt": "receipts/thirteen-matching-original-growth.json",
+      "sha256": "67b491fdfd746fdc83eedd995c31faefb63b742311c67c9a98a376a136e50961"
+    },
+    "hosted_crosscheck": 47539979045,
+    "field_scope": "The sum of field degrees 528 includes four complex quadratic systems. Exact symbolic exclusion also covers every real embedding.",
+    "matching_lean": "Zero-hole constructive extraction and a concrete nontrivial two-edge prefix check compiled on local Lean 4.33.1, propext and Quot.sound only. Universal 74-module assembly queued."
   }
 }

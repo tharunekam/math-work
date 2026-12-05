@@ -137,7 +137,7 @@ theorem no_deep_of_diameter_star {A : Finset Plane} (size : 5 ≤ A.card)
       ∃ a, LongerStar A d a) : deep A = ∅ := by
   obtain ⟨d,realized,rank,popular,_⟩ := critical_second_of_few_rare A size few
   obtain ⟨a,hub⟩ := star d realized rank
-  have bound := support_le_add_one_of_longer_star (dist_pos_of_mem_image realized) hub
+  have bound := support_le_add_one_of_longer_star (A:=A) (T:=surface A) (dist_pos_of_mem_image realized) hub
     sdiff_subset (surface_support rank.le)
   have part : (surface A).card + (deep A).card = A.card :=
     card_sdiff_add_card_eq_card (peel_iter_subset A 2)
