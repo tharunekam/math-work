@@ -175,6 +175,72 @@ theorem reduce_relation {R C : Type*} [Fintype C]
   rw [h, Pi.zero_apply, Int.cast_zero] at hmap
   exact hmap.symm
 
+/-- Choose independent actual columns, not linear combinations of columns. -/
+theorem independent_columns_of_le_rank {R C : Type*} [Fintype R] [Fintype C]
+    (A : Matrix R C ℚ) (k : ℕ) (hk : k ≤ A.rank) :
+    ∃ g : Fin k ↪ C, (A.submatrix id g).rank = k := by
+  classical
+  let S := Submodule.span ℚ (Set.range A.col)
+  have hm : ∀ j : C, A.col j ∈ S := fun j => Submodule.subset_span ⟨j, rfl⟩
+  let cols : C → S := fun j => ⟨A.col j, hm j⟩
+  have hs : Submodule.span ℚ (Set.range cols) = ⊤ :=
+    (Submodule.span_range_subtype_eq_top_iff S hm).2 rfl
+  let b := Module.Basis.ofSpan (le_of_eq hs.symm)
+  letI := b.fintypeIndexOfRankLtAleph0 (Module.rank_lt_aleph0 ℚ S)
+  have hc := Module.finrank_eq_card_basis b
+  have hr : Module.finrank ℚ S = A.rank := A.rank_eq_finrank_span_cols.symm
+  have hc' := (Fintype.card_fin k).trans_le (hk.trans (hr.symm.trans hc).le)
+  obtain ⟨e⟩ := Function.Embedding.nonempty_of_card_le hc'
+  have hex : ∀ j, ∃ i : C, cols i = b j := by
+    intro j
+    exact Module.Basis.ofSpan_subset (le_of_eq hs.symm) ⟨j, rfl⟩
+  choose f hf using hex
+  have hi : LinearIndependent ℚ (fun i : Fin k => A.col (f (e i))) := by
+    have h := (b.linearIndependent.comp e e.injective).map' S.subtype
+      (LinearMap.ker_eq_bot.mpr S.injective_subtype)
+    have heq : (S.subtype ∘ fun i : Fin k => b (e i)) =
+        fun i : Fin k => A.col (f (e i)) := by
+      funext i
+      exact congrArg Subtype.val (hf (e i)).symm
+    rwa [heq] at h
+  let g : Fin k ↪ C := ⟨f ∘ e, fun i j hij => hi.injective (congrArg A.col hij)⟩
+  refine ⟨g, ?_⟩
+  have hrow : LinearIndependent ℚ (A.submatrix id g)ᵀ.row := hi
+  rw [← Matrix.rank_transpose, hrow.rank_matrix, Fintype.card_fin]
+
+/-- A strict rank drop relative to an intrinsic upper bound gives a genuine
+physical minor of order one larger than that bound. -/
+theorem rank_drop_minor_of_bound {R C : Type*} [Fintype R] [Fintype C]
+    (p : ℕ) [Fact p.Prime] (A : Matrix R C ℤ) (k : ℕ)
+    (hq : k < (A.map fun x => (x : ℚ)).rank)
+    (hp : (A.map fun x => (x : ZMod p)).rank ≤ k) :
+    ∃ f : Fin (k+1) ↪ R, ∃ g : Fin (k+1) ↪ C,
+      (A.submatrix f g).det ≠ 0 ∧ (p : ℤ) ∣ (A.submatrix f g).det := by
+  classical
+  obtain ⟨g, hg⟩ := independent_columns_of_le_rank (A.map fun x => (x : ℚ)) (k+1) hq
+  have hq' : ((A.submatrix id g).map fun x => (x : ℚ)).rank =
+      Fintype.card (Fin (k+1)) := by
+    rw [Fintype.card_fin]
+    exact hg
+  have hle := Matrix.rank_submatrix_le (A.map fun x => (x : ZMod p)) id g
+  change ((A.submatrix id g).map fun x => (x : ZMod p)).rank ≤ _ at hle
+  have hp' : ((A.submatrix id g).map fun x => (x : ZMod p)).rank <
+      Fintype.card (Fin (k+1)) := by
+    rw [Fintype.card_fin]
+    omega
+  obtain ⟨f, hn, hd⟩ := rank_loss_minor p (A.submatrix id g) hq' hp'
+  exact ⟨f, g, hn, hd⟩
+
+theorem rank_drop_lower_bound {R C : Type*} [Fintype R] [Fintype C]
+    (p d k : ℕ) [Fact p.Prime] (A : Matrix R C ℤ)
+    (hq : k < (A.map fun x => (x : ℚ)).rank)
+    (hp : (A.map fun x => (x : ZMod p)).rank ≤ k)
+    (bound : ∀ n : ℕ, ∀ f : Fin n ↪ R, ∀ g : Fin n ↪ C,
+      (A.submatrix f g).det ≠ 0 → (p : ℤ) ∣ (A.submatrix f g).det → d ≤ n) :
+    d ≤ k+1 := by
+  obtain ⟨f, g, hn, hd⟩ := rank_drop_minor_of_bound p A k hq hp
+  exact bound (k+1) f g hn hd
+
 /-- Rank-cut arithmetic with intrinsic ranks. The supplied lower bounds are exactly
 the conclusions of a nonzero physical minor witness of order k+1. -/
 theorem no_failed_two_prime_cut (r bU bV tU tV qU qV : ℕ)
@@ -204,5 +270,54 @@ theorem common_basis_index_one (t u D : ℤ) (ht : 0 < t) (hu : 0 < u)
   · exact (h2 (by rw [h]; norm_num)).elim
   · exact (h3 (by rw [h]; norm_num)).elim
   · exact (h2 (by rw [h]; norm_num)).elim
+
+/-- A genuine integral relation with coefficients of magnitudes two, three
+or four cannot have both nonzero modular reductions on independent supports
+of total length at most twelve, under the displayed physical minor bounds. -/
+theorem no_small_integral_circuit {R C : Type*} [Fintype R] [Fintype C] [DecidableEq C]
+    (A : Matrix R C ℤ) (a : C → ℤ) (hrel : A.mulVec a = 0)
+    (ha : ∀ i, a i = 2 ∨ a i = -2 ∨ a i = 3 ∨ a i = -3 ∨ a i = 4 ∨ a i = -4)
+    (nonzero2 : (fun j => (a j : ZMod 2)) ≠ 0)
+    (nonzero3 : (fun j => (a j : ZMod 3)) ≠ 0)
+    (small : Fintype.card C ≤ 12)
+    (proper_independent : ∀ s : Finset C, s ≠ Finset.univ →
+      ((A.submatrix id (Subtype.val : s → C)).map fun x => (x : ℚ)).rank = Fintype.card s)
+    (b2 : ∀ (s : Finset C) (f : s ↪ R),
+      (A.submatrix f (Subtype.val : s → C)).det ≠ 0 →
+      (2 : ℤ) ∣ (A.submatrix f (Subtype.val : s → C)).det → 5 ≤ Fintype.card s)
+    (b3 : ∀ (s : Finset C) (f : s ↪ R),
+      (A.submatrix f (Subtype.val : s → C)).det ≠ 0 →
+      (3 : ℤ) ∣ (A.submatrix f (Subtype.val : s → C)).det → 8 ≤ Fintype.card s) :
+    False := by
+  let s := Finset.univ.filter fun j => (a j : ZMod 2) ≠ 0
+  let t := Finset.univ.filter fun j => (a j : ZMod 3) ≠ 0
+  have hd : Disjoint s t := coefficient_support_disjoint a ha
+  have hs : s ≠ ∅ := by
+    intro he
+    apply nonzero2
+    funext j
+    by_contra hne
+    have hm : j ∈ s := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩
+    simpa [he] using hm
+  have ht : t ≠ ∅ := by
+    intro he
+    apply nonzero3
+    funext j
+    by_contra hne
+    have hm : j ∈ t := Finset.mem_filter.mpr ⟨Finset.mem_univ _, hne⟩
+    simpa [he] using hm
+  have hsproper : s ≠ Finset.univ := by
+    intro he
+    apply ht
+    simpa [he] using hd
+  have htproper : t ≠ Finset.univ := by
+    intro he
+    apply hs
+    simpa [he] using hd
+  exact no_small_disjoint_modular_circuit A s t hd small
+    (proper_independent s hsproper) (proper_independent t htproper)
+    (support_rank_loss (A.map fun x => (x : ZMod 2)) _ nonzero2 (reduce_relation 2 A a hrel))
+    (support_rank_loss (A.map fun x => (x : ZMod 3)) _ nonzero3 (reduce_relation 3 A a hrel))
+    (b2 s) (b3 t)
 
 end W112.ModularCircuit
