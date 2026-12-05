@@ -1,0 +1,63 @@
+{
+  "source": "independent-period.cc",
+  "source_commit": "e8ca829eab1a49519d6ab46f1a4d449f53e1a87c",
+  "regime": "r >= 2, s > 2r, w = L - 2s >= 2",
+  "compile": "c++ -std=c++17 -O3 independent-period.cc -o direct",
+  "usage": "./direct PERIOD PRIME_LIMIT output.bin",
+  "bit_layout": "Bit index (r*PERIOD+s)*PERIOD+w, least significant bit first in each byte, no row padding. All three variables are residues in [0,PERIOD).",
+  "comparison": "The C++ output matched every bit obtained from allowed_w_masks of the corresponding Python JSON; zero is a quadratic residue and a single digit path must pass all primes.",
+  "checks": [
+    {
+      "period": 60,
+      "prime_limit": 2500,
+      "primes": [
+        3,
+        7,
+        11,
+        13,
+        31,
+        37,
+        41,
+        61,
+        101,
+        211,
+        241,
+        271,
+        2161
+      ],
+      "paths": 42,
+      "pairs": 2480,
+      "triples": 6458,
+      "total_triples": 216000,
+      "bytes": 27000,
+      "bitset_sha256": "3be9962d2a915c35d914ad9911b083cbf3bbbb9b21f29c11577d7e84cf104823"
+    },
+    {
+      "period": 180,
+      "prime_limit": 3000,
+      "primes": [
+        3,
+        7,
+        11,
+        13,
+        19,
+        31,
+        37,
+        41,
+        61,
+        101,
+        181,
+        211,
+        241,
+        271,
+        2161
+      ],
+      "paths": 42,
+      "pairs": 17564,
+      "triples": 55632,
+      "total_triples": 5832000,
+      "bytes": 729000,
+      "bitset_sha256": "b398367974cabb2040b90a2fa12db3025ee4ded819cb9e528b2d6852b0c84bae"
+    }
+  ]
+}
