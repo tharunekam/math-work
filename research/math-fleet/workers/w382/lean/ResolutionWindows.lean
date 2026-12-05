@@ -20,6 +20,16 @@ theorem join_windows {p : Nat → Bool} {a b c : Nat}
   · exact left i low h
   · exact right i (by omega) high
 
+
+theorem original_window {v : Valuation} {f : Std.Sat.CNF Nat} {n : Nat}
+    (table : Nat → Clause) (assignment : f.eval v = true) (bounded : n ≤ f.clauses.size)
+    (valid : Window (fun i => table i == fromFormula f i) 0 n) : ∀ i < n, Sat v (table i) := by
+  apply original_prefix assignment table bounded
+  intro i hi
+  exact beq_iff_eq.mp (valid i (Nat.zero_le i) hi)
+
+#print axioms original_window
+
 #print axioms window_of_all
 #print axioms join_windows
 end Erdos142Interval90.Resolution
