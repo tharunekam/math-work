@@ -391,3 +391,7 @@ The worker requests a separate check of the unrounded transfer from the canonica
 ## Preserving the core request during GitHub queue recovery at 2026-12-05T02:47:28Z
 
 GitHub still reported zero jobs in the pending 70-module core request. The failed full run had exceeded the configured job deadline without releasing its concurrency group. The generic family now requests three entirely separate Mathlib-only modules. The core request will be issued in its isolated group only after GitHub confirms that its original pending run was superseded without executing a job. The active White request is unaffected. Both new finite White source candidates are checkpointed for the later White family request.
+
+## Core verification moved without duplicate computation at 2026-12-05T02:48:35Z
+
+GitHub marked the original 70-module run 47467103376 cancelled, and its API reported exactly zero jobs. The disjoint algebra request is run 47469607162. The worker reissued the identical core manifest in the isolated core group after checking its SHA256, all 70 source Git blobs, the worker driver, and the pinned prerequisite objects against the original request. No mathematical results were claimed from the superseded run. The original failed full-run and White checks were left in place.
