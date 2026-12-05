@@ -36,10 +36,10 @@ theorem row_type (n : ℕ) :
     typeLT (Row n) = (ω : Ordinal) ^ (ω ^ (2 : ℕ) * (n : Ordinal)) := by
   rw [tupleType, heightTwoOrderType, opow_mul, opow_natCast]
 
-private theorem point_mono (n : ℕ) : StrictMono (point n) :=
+theorem point_mono (n : ℕ) : StrictMono (point n) :=
   fun _ _ h => (Word.lt_iff _ _).mpr (Or.inr ⟨rfl,h⟩)
 
-private def rowMass (n : ℕ) : W97ForwardProfiles.RowMass (Row n) where
+def rowMass (n : ℕ) : W97ForwardProfiles.RowMass (Row n) where
   large S := typeLT {x : Row n // S x} = typeLT (Row n)
   whole := by
     let incl (x : Row n) : {x : Row n // True} := ⟨x,trivial⟩
@@ -72,11 +72,11 @@ private def rowMass (n : ℕ) : W97ForwardProfiles.RowMass (Row n) where
       exact le_antisymm (type_set_le _)
         ((row_type n).le.trans (hb.trans (W19NeighborhoodPruning.monoBound e (fun _ _ h => h))))
 
-private theorem independent_blocks (G : SimpleGraph Host) (free : G.CliqueFree 3) (n : ℕ) :
+theorem independent_blocks (G : SimpleGraph Host) (free : G.CliqueFree 3) (n : ℕ) :
     ∃ d : Row n → Row (n+n), StrictMono d ∧
       ∀ x y, ¬ G.Adj (point (n+n) (d x)) (point (n+n) (d y)) := by
-  letI := tupleCountable Alphabet n
-  letI := tupleNonempty Alphabet n
+  let := tupleCountable Alphabet n
+  let := tupleNonempty Alphabet n
   let g := G.comap (point (n+n))
   have hg : g.CliqueFree 3 := by
     intro t ht
