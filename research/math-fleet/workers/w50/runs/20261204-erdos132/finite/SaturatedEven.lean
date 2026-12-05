@@ -73,7 +73,9 @@ theorem saturated_counts (A : Finset Plane) (d : ℝ)
       have := card_pos.mpr ⟨t,htF⟩
       omega
     have hm : 2*(A.card+1)*(F.erase t).card+2*(A.card+1)=2*(A.card+1)*F.card := by
-      rw [←Nat.mul_add,hc]
+      calc
+        _ = 2*(A.card+1)*((F.erase t).card+1) := by ring
+        _ = _ := by rw [hc]
     have htSum := sum_erase_add F c htF
     have hlow := lower t htF
     have htEq : c t=2*(A.card+1) := by omega
@@ -83,7 +85,7 @@ theorem saturated_counts (A : Finset Plane) (d : ℝ)
 /-- For an even set at the maximum possible spectrum size under failure,
 the budget is saturated. Every non-diameter length is exactly n+1
 provided the diameter is known rare. -/
-theorem even_saturated_counts (A : Finset Plane) (m : ℕ) (hm : 0<m)
+theorem even_saturated_counts (A : Finset Plane) (m : ℕ) (hm : 1 ≤ m)
     (hn : A.card=2*m)
     (hD : (A.offDiag.image (fun p => dist p.1 p.2)).card=m)
     (d : ℝ) (hd : d∈rareDistances A) (hr : (rareDistances A).card≤1) :
@@ -97,7 +99,7 @@ theorem even_saturated_counts (A : Finset Plane) (m : ℕ) (hm : 0<m)
   | succ k =>
     have h : 2*(k+1)-1=2*k+1 := by omega
     change 2*(2*(k+1)+1)*((k+1)-1)+2=2*(k+1)*(2*(k+1)-1)
-    rw [h,Nat.add_sub_cancel]
+    rw [h, Nat.add_sub_cancel]
     ring
 
 end Erdos132.FrequencyBudget
