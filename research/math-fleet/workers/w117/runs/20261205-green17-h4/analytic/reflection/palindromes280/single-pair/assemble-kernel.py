@@ -19,5 +19,22 @@ for batch,start in enumerate(range(0,476,28)):
 lines=['import Pure280Joined','import TwoMismatchPairs',*['import GapBlock'+str(i).zfill(2) for i in range(17)],'','namespace Green17Mirror280.Single','set_option maxRecDepth 100000','set_option maxHeartbeats 0',"private theorem merge {xs ys : List (Nat × Nat)} (x : All xs) (y : All ys) : All (xs++ys) := by","  induction xs with","  | nil => exact y","  | cons a tail ih => exact ⟨x.1,ih x.2⟩",'theorem all_checked : All keys := by']
 proof='block16'
 for i in reversed(range(16)): proof='merge block'+str(i)+' ('+proof+')'
-lines.extend(['  exact '+proof,'theorem original_two_mismatch_pairs := @two_mismatch_pairs Green17Mirror280.pure_refuted all_checked','theorem original_h4_iff_two := canonical_iff_two Green17Mirror280.pure_refuted all_checked','#print axioms all_checked','#print axioms original_two_mismatch_pairs','#print axioms original_h4_iff_two','end Green17Mirror280.Single'])
+lines.append('  exact '+proof)
+lines.extend("""theorem original_two_mismatch_pairs (r : Fin 278 → Bool)
+    (red : Green17Dyadic.RedFree r) (blue : Green17Dyadic.BlueFree r)
+    (bad : ¬Green17Dyadic.Conclusion r) :
+    ∃ p q : Fin 139, p≠q ∧ mismatch r p ∧ mismatch r q :=
+  two_mismatch_pairs Green17Mirror280.pure_refuted all_checked r red blue bad
+
+theorem original_h4_iff_two : OMA.R_Green14_W_3_17_R1_H1_R1.H4 ↔
+    ∀ r : Fin 278 → Bool, Green17Dyadic.RedFree r → Green17Dyadic.BlueFree r →
+      16≤(Green17Dyadic.redPoints r).card → (Green17Dyadic.redPoints r).card≤140 →
+      r 277=false → r 276=false →
+      (∃ k : Nat, 261≤k ∧ k≤275 ∧ r (Fin.ofNat 278 k)=true) →
+      (∃ p q : Fin 139, p≠q ∧ mismatch r p ∧ mismatch r q) → Green17Dyadic.Conclusion r :=
+  canonical_iff_two Green17Mirror280.pure_refuted all_checked
+#print axioms all_checked
+#print axioms original_two_mismatch_pairs
+#print axioms original_h4_iff_two
+end Green17Mirror280.Single""".splitlines())
 (directory/'CompleteOneMismatch.lean').write_text('\n'.join(lines)+'\n')
