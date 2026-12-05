@@ -32,7 +32,7 @@ theorem complex_coordinates {R F : Type*} [CommRing R] [IsDomain R]
       (coords x hx).1,(coords x hx).2]
     ring
   let score (d : ℝ) := if h : ∃ q : R, embed q = ((scale^2*d^2 : ℝ) : ℂ) then h.choose else 0
-  apply card_le A rho onto pi unit pn pz un kernel_pi separated sigma uniformizer acts z _ score
+  refine card_le A rho onto pi unit pn pz un kernel_pi separated sigma uniformizer acts z ?_ score ?_
   · intro x hx y hy eq
     have h := metric x hx y hy
     rw [eq,sub_self,zero_mul,map_zero] at h
