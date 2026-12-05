@@ -31,7 +31,9 @@ theorem input_numeric {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Na
 theorem output_numeric {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat) (limit : j+w≤31) :
     (letter h rev j w r).output=(seamDigit (LowerPhysical.state h rev (j+w)) r).val := by
   let v := seamDigit (LowerPhysical.state h rev (j+w)) r
-  change ((_ ||| _ ||| _ ||| _) / 2^w) % 4=v.val
+  change ((encode (inputCells F rev j w r) ||| encode (padCells F rev j w r) |||
+      encode (BandChart.state (rotatedValid h rev) j w r).now |||
+      encode (BandChart.grp (rotatedValid h rev) j w r).first) / 2^w) % 4=v.val
   rw [encoded_row]
   have both := output_horizontal h rev j w r limit
   calc
@@ -62,7 +64,9 @@ private theorem count_sum (p : Nat → Bool) (n : Nat) :
 theorem row_holes {F : Family} (h : IsPacking 33 F) (rev : Bool) (j w r : Nat)
     (within : j+w≤LowerPhysical.width rev) (row : r<17) :
     (letter h rev j w r).holes = ∑ x ∈ Finset.range w, if r∈LowerPhysical.holeRows F rev (j+x) then 1 else 0 := by
-  change ((List.range w).filter (fun x => !(_ ||| _ ||| _ ||| _).testBit x)).length=_
+  change ((List.range w).filter (fun x => !(encode (inputCells F rev j w r) ||| encode (padCells F rev j w r) |||
+      encode (BandChart.state (rotatedValid h rev) j w r).now |||
+      encode (BandChart.grp (rotatedValid h rev) j w r).first).testBit x)).length=_
   rw [encoded_row,count_sum]
   apply Finset.sum_congr rfl
   intro x member
