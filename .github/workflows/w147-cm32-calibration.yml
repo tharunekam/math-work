@@ -1,0 +1,64 @@
+name: W147 conductor-32 period and Euler coefficients
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - '.github/workflows/w147-cm32-calibration.yml'
+      - 'research/math-fleet/workers/w147/period-calibration/CM32Coefficients.lean'
+      - 'research/math-fleet/workers/w147/period-calibration/check_32a3.py'
+      - 'research/math-fleet/workers/w147/period-calibration/intervals.json'
+permissions:
+  contents: read
+concurrency:
+  group: w147-conductor32-certificate
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w147/period-calibration
+          persist-credentials: false
+      - name: Replay the rigorous rational intervals
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          p=research/math-fleet/workers/w147/period-calibration
+          python3 "$p/check_32a3.py" > results/intervals.json
+          cmp "$p/intervals.json" results/intervals.json
+          sha256sum "$p/check_32a3.py" "$p/CM32Coefficients.lean" "$p/intervals.json" > results/source-sha256
+          git rev-parse HEAD > results/commit
+      - name: Check the finite coefficient identity in the Lean kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          lean --version | tee results/version
+          cd research/math-fleet/workers/w147/period-calibration
+          set +e
+          /usr/bin/time -v -o "$GITHUB_WORKSPACE/results/resources" lean -j1 -o "$RUNNER_TEMP/CM32Coefficients.olean" CM32Coefficients.lean > "$GITHUB_WORKSPACE/results/kernel.log" 2>&1
+          result=$?
+          set -e
+          echo "$result" > "$GITHUB_WORKSPACE/results/returncode"
+          cat "$GITHUB_WORKSPACE/results/kernel.log"
+          test "$result" -eq 0
+          cd "$GITHUB_WORKSPACE"
+          python3 - <<'PY'
+          import pathlib, re
+          t = pathlib.Path('results/kernel.log').read_text()
+          n = 'BSDResearch.CM32.cm32_coefficients_through_128'
+          line = re.search("'" + re.escape(n) + r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", t, re.S)
+          assert line, t
+          assert set(x.strip() for x in (line[1] or '').split(',') if x.strip()) <= {'propext', 'Classical.choice', 'Quot.sound'}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-conductor32-${{ github.run_id }}
+          path: results/
