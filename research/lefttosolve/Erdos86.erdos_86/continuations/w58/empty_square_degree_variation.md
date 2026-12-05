@@ -48,3 +48,13 @@ Since \(A\) is symmetric,
  n\langle\mathbf1,A\mathbf1\rangle-4\langle\mathbf1,B\mathbf1\rangle .
 \]
 These are finite statements about the given retained graph. They single out degree variation and two-edge-square density in the unrestricted problem; proving that a maximizing sequence can avoid both remains a separate obligation.
+
+## A fixed twelve-cycle persists without two-edge squares
+
+The no-two condition alone does not eliminate the four designated detours from the earlier six-dimensional obstruction. On \(Q_6\), use the axis-major mask
+\[
+ \mathtt{c303500080a0c0000023a001200130001002000500204}.
+\]
+Within each direction, index bit-zero endpoints by their integer labels with the direction bit deleted. This graph has 29 edges. Its complete histogram of two-faces by retained edge count \(0,1,2,3,4\) is \((137,82,0,21,0)\). The cyclic base square has vertices \(0,1,3,2\), and directions \(2,3,4,5\) furnish the respective three-edge detours around its four sides. In particular the resulting twelve-cycle is retained and has negative standard cube sign. This is a finite sparse example, with no near-maximizing assertion.
+
+The executable *empty_square_degree_variation.js* checks the robust inequality on every square-free cube of dimensions two and three. In the exact no-two cases it separately multiplies the signed matrix, compares every entry of its square and verifies the cubic-moment identity. It repeats those checks on the six-dimensional witness and directly tests its four detours. Run `node empty_square_degree_variation.js` and compare to *empty_square_degree_variation.json*.
