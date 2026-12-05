@@ -319,6 +319,178 @@ theorem clean_links_avoid_matching
   obtain ⟨T, _, _, hcard, heq⟩ := singleton_of_matchingLink hH hclean.1 hS hv hm
   exact hclean.2 (insert v T) hcard heq
 
+/-- The four-sets inducing a matching in the link at a fixed vertex. -/
+noncomputable def matchingFours (H : Finset (Finset V)) (v : V) : Finset (Finset V) := by
+  classical
+  exact ((Finset.univ.erase v).powersetCard 4).filter (MatchingLinkOn H v)
+
+/-- Triples opposite a vertex in a one-edge four-set, when the edge uses that vertex. -/
+def oppositeSingletons (H : Finset (Finset V)) (v : V) : Finset (Finset V) :=
+  ((Finset.univ.erase v).powersetCard 3).filter (fun T =>
+    T ∉ H ∧ (H.hypergraphInduce (insert v T)).card = 1)
+
+/-- A local quantitative bound: every matching quadruple contains an opposite
+singleton triple, and a fixed such triple has just n−4 possible extensions. -/
+theorem matchingFours_card_le
+    {H : Finset (Finset V)} (hH : H ⊆ Finset.univ.powersetCard 3)
+    (htet : ¬ H.ContainsCompleteHypergraph 3 4) (v : V) :
+    (matchingFours H v).card ≤ (oppositeSingletons H v).card * (Fintype.card V - 4) := by
+  classical
+  let A : Finset V := Finset.univ.erase v
+  let ext4 (T : Finset V) := (A.powersetCard 4).filter (T ⊆ ·)
+  have hsub : matchingFours H v ⊆ (oppositeSingletons H v).biUnion ext4 := by
+    intro S hS
+    obtain ⟨hSpace, hmatch⟩ := Finset.mem_filter.mp hS
+    obtain ⟨hSA, hs4⟩ := Finset.mem_powersetCard.mp hSpace
+    have hvs : v ∉ S := fun hv => (Finset.mem_erase.mp (hSA hv)).1 rfl
+    obtain ⟨T, htS, htH, _, hsingle⟩ := singleton_of_matchingLink hH htet hs4 hvs hmatch
+    obtain ⟨hTS, ht3⟩ := Finset.mem_powersetCard.mp htS
+    have htA : T ⊆ A := fun _ hx => hSA (hTS hx)
+    have hT : T ∈ oppositeSingletons H v := Finset.mem_filter.mpr
+      ⟨Finset.mem_powersetCard.mpr ⟨htA, ht3⟩, htH, hsingle⟩
+    exact Finset.mem_biUnion.mpr ⟨T, hT, Finset.mem_filter.mpr ⟨hSpace, hTS⟩⟩
+  have hac : A.card = Fintype.card V - 1 := by
+    exact (Finset.card_erase_of_mem (Finset.mem_univ v)).trans (by rw [Finset.card_univ])
+  calc
+    (matchingFours H v).card ≤ ((oppositeSingletons H v).biUnion ext4).card :=
+      Finset.card_le_card hsub
+    _ ≤ ∑ T ∈ oppositeSingletons H v, (ext4 T).card := Finset.card_biUnion_le
+    _ = ∑ _T ∈ oppositeSingletons H v, (Fintype.card V - 4) := by
+      apply Finset.sum_congr rfl
+      intro T hT
+      obtain ⟨hta, ht3⟩ := Finset.mem_powersetCard.mp (Finset.mem_filter.mp hT).1
+      have hext := Finset.card_filter_powersetCard_subset T A 4 hta (by omega)
+      change ((A.powersetCard 4).filter (T ⊆ ·)).card = _
+      rw [hext, ht3, hac]
+      simp [Nat.sub_sub]
+    _ = (oppositeSingletons H v).card * (Fintype.card V - 4) := by simp
+
 end Links
+
+section FiveVertices
+
+/-- A single unspecified triple in the five-vertex obstruction. -/
+def undetermined : Finset (Fin 5) := {0, 1, 2}
+
+/-- Every triple outside this family and the undetermined triple is fixed absent. -/
+def lowerFive : Finset (Finset (Fin 5)) :=
+  {{0, 1, 4}, {0, 3, 4}, {1, 3, 4}, {2, 3, 4}}
+
+def upperFive : Finset (Finset (Fin 5)) := insert undetermined lowerFive
+
+/-- The unspecified triple is genuinely free, and all permitted edges are triples. -/
+theorem five_uniform :
+    undetermined ∉ lowerFive ∧ lowerFive ⊆ upperFive ∧
+      upperFive ⊆ Finset.univ.powersetCard 3 := by
+  decide +kernel
+
+/-- Every fully specified four-set has exactly two or three edges. -/
+theorem five_fully_specified :
+    ∀ S : Finset (Fin 5), S.card = 4 → ¬ undetermined ⊆ S →
+      ((lowerFive.hypergraphInduce S).card = 2 ∨ (lowerFive.hypergraphInduce S).card = 3) ∧
+      upperFive.hypergraphInduce S = lowerFive.hypergraphInduce S := by
+  decide +kernel
+
+private theorem five_witnesses :
+    ({0, 1, 2, 3} : Finset (Fin 5)).card = 4 ∧
+    ({0, 1, 2, 4} : Finset (Fin 5)).card = 4 ∧
+    (upperFive.hypergraphInduce {0, 1, 2, 3}).card = 1 ∧
+    (lowerFive.hypergraphInduce {0, 1, 2, 4}).card = 1 := by
+  decide +kernel
+
+/-- Filling the missing triple either way creates a one-edge four-set. Thus the
+absence of a fully specified forbidden pattern cannot guarantee a completion. -/
+theorem five_no_completion :
+    ¬ ∃ G : Finset (Finset (Fin 5)), lowerFive ⊆ G ∧ G ⊆ upperFive ∧ Clean G := by
+  obtain ⟨hs, ht, hu, hl⟩ := five_witnesses
+  rintro ⟨G, hlo, hhi, hgood⟩
+  by_cases hx : undetermined ∈ G
+  · have hback : upperFive ⊆ G := by
+      intro e he
+      rcases Finset.mem_insert.mp he with h | h
+      · subst e
+        exact hx
+      · exact hlo h
+    have heq : G = upperFive := Finset.Subset.antisymm hhi hback
+    exact (hgood.2 {0, 1, 2, 3} hs) (by simpa only [heq] using hu)
+  · have hback : G ⊆ lowerFive := by
+      intro e he
+      rcases Finset.mem_insert.mp (hhi he) with h | h
+      · subst e
+        exact (hx he).elim
+      · exact h
+    have heq : G = lowerFive := Finset.Subset.antisymm hback hlo
+    exact (hgood.2 {0, 1, 2, 4} ht) (by simpa only [heq] using hl)
+
+end FiveVertices
+
+section FlexiblePairs
+
+private theorem count_if (s : Finset V) (P : V → Prop) [DecidablePred P] :
+    (∑ x ∈ s, if P x then 1 else 0) = (s.filter P).card := by
+  rw [← Finset.sum_filter]
+  simp
+
+/-- In a complete bipartite graph, if every edge is charged to at least one
+endpoint and no vertex receives more than r charges, the smaller side has at
+most 2r vertices. -/
+theorem minority_from_charges (A B : Finset V) (P : V → V → Prop) (r : ℕ)
+    [∀ x, DecidablePred (P x)]
+    (hcover : ∀ x ∈ A, ∀ y ∈ B, P x y ∨ P y x)
+    (ha : ∀ x ∈ A, (B.filter (P x)).card ≤ r)
+    (hb : ∀ y ∈ B, (A.filter (P y)).card ≤ r) : min A.card B.card ≤ 2 * r := by
+  classical
+  let f (x y : V) : ℕ := if P x y then 1 else 0
+  have ha' (x) (hx : x ∈ A) : (∑ y ∈ B, f x y) ≤ r := by
+    simpa only [f, count_if] using ha x hx
+  have hb' (y) (hy : y ∈ B) : (∑ x ∈ A, f y x) ≤ r := by
+    simpa only [f, count_if] using hb y hy
+  have hleft : (∑ x ∈ A, ∑ y ∈ B, f x y) ≤ A.card * r := by
+    calc
+      _ ≤ ∑ _x ∈ A, r := Finset.sum_le_sum ha'
+      _ = _ := by simp
+  have hright : (∑ x ∈ A, ∑ y ∈ B, f y x) ≤ B.card * r := by
+    rw [Finset.sum_comm]
+    calc
+      _ ≤ ∑ _y ∈ B, r := Finset.sum_le_sum hb'
+      _ = _ := by simp
+  have volume : (∑ _x ∈ A, ∑ _y ∈ B, (1 : ℕ)) = A.card * B.card := by simp
+  have htotal : A.card * B.card ≤ A.card * r + B.card * r := by
+    calc
+      A.card * B.card = _ := volume.symm
+      _ ≤ ∑ x ∈ A, ∑ y ∈ B, (f x y + f y x) := by
+        apply Finset.sum_le_sum
+        intro x hx
+        apply Finset.sum_le_sum
+        intro y hy
+        rcases hcover x hx y hy with h | h
+        · simp [f, h]
+        · simp [f, h]
+      _ = (∑ x ∈ A, ∑ y ∈ B, f x y) + ∑ x ∈ A, ∑ y ∈ B, f y x := by
+        simp_rw [Finset.sum_add_distrib]
+      _ ≤ _ := Nat.add_le_add hleft hright
+  by_contra hlarge
+  have haLarge : 2 * r < A.card := lt_min_iff.mp (Nat.lt_of_not_ge hlarge) |>.1
+  have hbLarge : 2 * r < B.card := lt_min_iff.mp (Nat.lt_of_not_ge hlarge) |>.2
+  have h1 := Nat.mul_lt_mul_of_pos_right haLarge (show 0 < B.card by omega)
+  have h2 := Nat.mul_lt_mul_of_pos_right hbLarge (show 0 < A.card by omega)
+  nlinarith only [htotal, h1, h2]
+
+/-- Fix two vertices of a triple system. For two candidate third vertices x,y,
+the two pivot link counts have a common summand (the other two faces). Thus
+oppositely colored flexible extensions cannot both have the ambiguous count
+two when tested against one another. The minority has size at most 2r. -/
+theorem flexible_extension_minority (A B : Finset V) (color : V → ℕ)
+    (shared : V → V → ℕ) (hsymm : ∀ x y, shared x y = shared y x) (r : ℕ)
+    (hzero : ∀ x ∈ A, color x = 0) (hone : ∀ y ∈ B, color y = 1)
+    (ha : ∀ x ∈ A, (B.filter (fun y => color y + shared x y ≠ 2)).card ≤ r)
+    (hb : ∀ y ∈ B, (A.filter (fun x => color x + shared y x ≠ 2)).card ≤ r) :
+    min A.card B.card ≤ 2 * r := by
+  apply minority_from_charges A B (fun x y => color y + shared x y ≠ 2) r _ ha hb
+  intro x hx y hy
+  rw [hzero x hx, hone y hy, hsymm y x]
+  omega
+
+end FlexiblePairs
 
 end W390Structure

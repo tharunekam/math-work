@@ -16,6 +16,19 @@ theorem Chain.reachable {α : Type u} {step : α → α → Prop} {I : α → Pr
   | nil _ => exact .refl
   | cons _ hab _ ih => exact Relation.ReflTransGen.head hab ih
 
+/-- A control on the complexity of each refinement gives the iterated complexity
+bound for the entire sequence. -/
+theorem Chain.complexity_le_iterate {α : Type u} {step : α → α → Prop} {I : α → Prop}
+    (complexity : α → ℕ) (growth : ℕ → ℕ) (hg : Monotone growth)
+    (hstep : ∀ a b, I a → step a b → complexity b ≤ growth (complexity a))
+    {k : ℕ} {a z : α} (h : Chain step I k a z) :
+    complexity z ≤ growth^[k] (complexity a) := by
+  induction h with
+  | nil _ => exact le_rfl
+  | cons ha hab _ ih =>
+    rw [Function.iterate_succ_apply]
+    exact ih.trans (hg.iterate _ (hstep _ _ ha hab))
+
 /-- A strict upper bound by `(budget + 1) * c` allows at most `budget` improving moves. -/
 theorem exists_good_with_budget {α : Type u} (E : α → ℝ) (step : α → α → Prop)
     (I good : α → Prop) (c : ℝ)
