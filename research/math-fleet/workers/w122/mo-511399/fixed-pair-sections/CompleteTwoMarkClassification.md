@@ -27,4 +27,6 @@ Since Z is monic, it follows that (b−c)Z(c)²>b Z(0)² for every real c<0. The
 
 then shows that 1+aP never vanishes at a negative value. This contradicts its two specified negative roots and completes the proof.
 
+There is also a real polynomial proof of the same inequality that avoids locating the zeros. Expanding the odd Laurent power shows that Z(c), up to a nonzero scalar, equals the sum over 0≤j≤m of binomial(2m+1,2j+1) c^(m−j)(c−a)^j. At c=−t<0 every summand has the same sign. The last has absolute value (a+t)^m and coefficient one, so |Z(−t)|≥|Z(0)|. The strict factor b+t>b gives the required inequality even if m=0. TwoMarkPolynomial.lean formalizes the nonnegative binomial-tail bound for arbitrary natural weights and the consecutive-square obstruction used in the linear/linear case. Both compile with pinned Lean 4.33.1, using propext and Quot.sound only.
+
 Combining this exclusion with the four-infinity descent and the Laurent-unit analysis gives the classification above. The finite Padé studies in TwoPoleEnumeration.md are independent exact numerical instances of this all-parameter theorem.
