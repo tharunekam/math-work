@@ -58,8 +58,9 @@ theorem finset_cut_square (G : SimpleGraph V) [DecidableRel G.Adj]
   have one (y : V) : total X.card (fun i => bit (decide (G.Adj (rows i) y))) =
       ((X.filter (fun x => G.Adj x y)).card : Int) := by
     change total X.card (fun i => (fun x => bit (decide (G.Adj x y))) (elem X v₀ i)) = _
-    rw [total_enum]
     calc
+      _ = ∑ x ∈ X, bit (decide (G.Adj x y)) :=
+        total_enum X v₀ (fun x => bit (decide (G.Adj x y)))
       _ = ∑ x ∈ X, (if G.Adj x y then (1:Int) else 0) := by
         apply Finset.sum_congr rfl
         intro x _
@@ -98,7 +99,6 @@ theorem cover_bound [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
       rw [Finset.mem_filter, G.mem_neighborFinset]
       exact ⟨And.right, fun h => ⟨cover _ hmem _ h,h⟩⟩
     change (d : Int) ≤ total Y.card (fun u => (fun y => bit (decide (G.Adj (rows i) y))) (elem Y v₀ u))
-    rw [total_enum]
     have count : (∑ y ∈ Y, bit (decide (G.Adj (rows i) y))) = (G.degree (rows i) : Int) := by
       calc
         _ = ∑ y ∈ Y, (if G.Adj (rows i) y then (1:Int) else 0) := by
@@ -106,8 +106,10 @@ theorem cover_bound [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
               intro y _
               by_cases ha : G.Adj (rows i) y <;> simp [bit,ha]
         _ = _ := by rw [Finset.sum_boole, heq, G.card_neighborFinset_eq_degree]
-    rw [count]
-    exact_mod_cast lower _ hmem
+    calc
+      (d : Int) ≤ (G.degree (rows i) : Int) := by exact_mod_cast lower _ hmem
+      _ = ∑ y ∈ Y, bit (decide (G.Adj (rows i) y)) := count.symm
+      _ = _ := (total_enum Y v₀ (fun y => bit (decide (G.Adj (rows i) y)))).symm
   have result := GraphCut.neighbor_expansion G free X.card Y.card (d:Int)
     (Finset.card_pos.mpr ⟨v₀,h₀⟩) (by positivity) rows cols
     (elem_inj X v₀) (elem_inj Y v₀) hrow
