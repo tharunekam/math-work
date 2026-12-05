@@ -1,3 +1,5 @@
+import FiniteSieveMoment
+import PrimitivePointSieve
 import BoundaryWeilSieve
 import FiveMarkSharpness
 import BoseChosenGenerator
@@ -314,3 +316,6 @@ import CyclicBoundary
 #print axioms W91.FiveMarkSharpness.no_uniform_five_site_gain
 #print axioms W91.BoundaryWeilSieve.normalized_error
 #print axioms W91.BoundaryWeilSieve.positive_after_sixteen
+#print axioms W91.FiniteSieveMoment.sifted_window_error
+#print axioms W91.PrimitivePointSieve.exists_survivor
+#print axioms W91.PrimitivePointSieve.exists_point_of_order
