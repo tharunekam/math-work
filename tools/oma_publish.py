@@ -1114,7 +1114,13 @@ def owner_pull_requests():
 def local_pr_merge_base(oma, base, head):
     if not local_commit(oma, head) or not local_commit(oma, base):
         return None
-    common = run("git", "-C", str(oma), "merge-base", "--all", base, head, required=False).stdout.decode().split()
+    # The full fork's alternate object store may contain history hidden by
+    # this checkout's shallow boundaries. Consult it without fetching history.
+    env = dict(os.environ, GIT_SHALLOW_FILE=os.devnull, GIT_NO_LAZY_FETCH="1")
+    result = run("git", "-C", str(oma), "merge-base", "--all", base, head, env=env, required=False)
+    if result.returncode:
+        return None
+    common = result.stdout.decode().split()
     if common == [base] or common == [head]:
         return common[0]
     # With a shallow checkout a discovered older ancestor can mask a closer
@@ -1393,6 +1399,8 @@ def sync_fork_main(oma, canonical, dry_run):
     before = fork_main_tip(oma)
     if before == canonical:
         return {"status": "current", "head": canonical}
+    if not local_commit(oma, canonical):
+        return {"status": "waiting for full Git history", "head": before, "upstream": canonical}
     if not before or run("git", "-C", str(oma), "merge-base", "--is-ancestor", before, canonical,
                          required=False).returncode:
         return {"status": "manual reconciliation", "head": before, "upstream": canonical}
@@ -1731,8 +1739,6 @@ def publish(args, state_file, state, priority_paths=None):
                                   "unavailable_directories": unavailable_dirs}
     if canonical != upstream["head"]:
         state["fork_main"] = {"status": "waiting for Git fetch", "upstream": canonical}
-    elif site is not None and not local_commit(fork_checkout, canonical):
-        state["fork_main"] = {"status": "waiting for full Git history", "upstream": canonical}
     else:
         try:
             state["fork_main"] = sync_fork_main(fork_checkout, upstream["head"], args.dry_run)
