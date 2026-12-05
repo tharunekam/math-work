@@ -76,9 +76,9 @@ theorem cubic_lower_certificate (t : ℕ) :
     obtain ⟨⟨a,b,c⟩,hp,rfl⟩ := Finset.mem_image.mp hw
     have h := Finset.mem_product.mp hp
     have h' := Finset.mem_product.mp h.2
-    have ha := Finset.mem_range.mp h.1
-    have hb := Finset.mem_range.mp h'.1
-    have hc := Finset.mem_range.mp h'.2
+    have ha : a < t + 1 := Finset.mem_range.mp h.1
+    have hb : b < t + 1 := Finset.mem_range.mp h'.1
+    have hc : c < t + 1 := Finset.mem_range.mp h'.2
     change word a b c ∈ grammar.language ∧ (word a b c).length ≤ _
     exact ⟨(mem_language_iff _).mpr ⟨a,b,c,rfl⟩, by rw [word_length]; omega⟩
 

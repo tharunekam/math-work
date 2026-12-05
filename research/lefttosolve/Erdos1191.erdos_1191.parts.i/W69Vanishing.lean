@@ -32,7 +32,8 @@ theorem critical_tendsto :
           ((Set.finite_Icc _ _).subset Set.inter_subset_right)
       _ = (t+3).choose 3 := exact_count t
       _ ≤ _ := Nat.choose_le_pow _ _
-  have hl' := Real.log_le_log (by positivity : 0 < (3 : ℝ)^t) (by exact_mod_cast hlo)
+  have hloR : (3 : ℝ)^t ≤ (n : ℝ) := by exact_mod_cast hlo
+  have hl' := Real.log_le_log (by positivity : 0 < (3 : ℝ)^t) hloR
   rw [Real.log_pow] at hl'
   have hlin : (t : ℝ) + 3 ≤ (2/L) * Real.log n := by
     have h' : (t : ℝ) + 3 ≤ 2*t := by exact_mod_cast (by omega : t+3 ≤ 2*t)
@@ -44,6 +45,6 @@ theorem critical_tendsto :
   calc
     _ ≤ ((t : ℝ)+3)^3 := by exact_mod_cast hncard
     _ ≤ ((2/L) * Real.log n)^3 := by gcongr
-    _ = _ := by norm_num [mul_pow]
+    _ = _ := by norm_num [mul_pow] <;> ring
 
 end W69Cubic

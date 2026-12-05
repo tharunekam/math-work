@@ -74,7 +74,7 @@ theorem cardinal_bound {V T R : Type*} [Fintype V] [Fintype T] [Fintype R] {b : 
   have same : values (normalized G) n = values G n := by
     ext z
     change (∃ w, Generates (normalized G) G.start w ∧ w.length = n ∧ W69CNF.value w = z) ↔ _
-    simp only [normalized_iff, values, Set.mem_setOf_eq]
+    simp only [normalized_iff, values, Set.mem_ofPred_eq]
   have proper : ∀ r : Wrapping G, 0 < ((normalized G).pre r).length +
       ((normalized G).post r).length := fun r => r.property.2
   obtain ⟨hf, hc⟩ := cardinal_bound_of_proper (normalized G) proper n (same.symm ▸ hs)

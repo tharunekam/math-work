@@ -44,7 +44,8 @@ theorem critical_tendsto_of_padded_grammar {V : Type*} [Fintype V] {b : ℕ}
     refine (Set.ncard_le_ncard sub hf).trans (hcard.trans ?_)
     change 1+q*b*(t+2)+q^3*(t+2)^3 ≤ (1+q*b+q^3)*(t+2)^3
     nlinarith only [one,Nat.mul_le_mul_left (q*b) lin]
-  have hl := Real.log_le_log (by positivity : 0 < (b : ℝ)^t) (by exact_mod_cast hlo)
+  have hloR : (b : ℝ)^t ≤ (x : ℝ) := by exact_mod_cast hlo
+  have hl := Real.log_le_log (by positivity : 0 < (b : ℝ)^t) hloR
   rw [Real.log_pow] at hl
   have htR : (t : ℝ)+2 ≤ (2/L)*Real.log x := by
     have h : (t : ℝ)+2 ≤ 2*t := by exact_mod_cast (by omega : t+2 ≤ 2*t)
@@ -57,6 +58,6 @@ theorem critical_tendsto_of_padded_grammar {V : Type*} [Fintype V] {b : ℕ}
   calc
     _ ≤ (K : ℝ)*((t : ℝ)+2)^3 := by exact_mod_cast ht3
     _ ≤ (K : ℝ)*((2/L)*Real.log x)^3 := by gcongr
-    _ = _ := by norm_num [mul_pow]; ring
+    _ = _ := by norm_num [mul_pow] <;> ring
 
 end W69CNF

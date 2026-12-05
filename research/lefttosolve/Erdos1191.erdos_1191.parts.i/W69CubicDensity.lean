@@ -69,7 +69,7 @@ theorem exact_count (t : ℕ) :
       obtain ⟨⟨a,b,c⟩, hP, rfl⟩ := Finset.mem_image.mp hn
       change mark a b c ∈ family ∧ 1 ≤ mark a b c ∧ mark a b c ≤ _
       have hlt := (mark_lt_cutoff a b c t).mpr ((hmem a b c).mp hP)
-      exact ⟨⟨a,b,c,rfl⟩, by rw [mark_eq]; positivity, by omega⟩
+      exact ⟨⟨a,b,c,rfl⟩, Nat.succ_le_of_lt (by rw [mark_eq]; positivity), by omega⟩
   rw [eq, Set.ncard_coe_finset, Finset.card_image_of_injective _ triple_injective, hcard]
 
 /-- The exact normalized conclusion of Erdős 1191(i) for this infinite Sidon family. -/
