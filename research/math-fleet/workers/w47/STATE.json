@@ -6,7 +6,7 @@
   "run_id": "w47-a154258-20261204",
   "status": "IN_PROGRESS",
   "timestamp_utc": "2026-12-04T22:14:03Z",
-  "updated_utc": "2026-12-05T08:30:00Z",
+  "updated_utc": "2026-12-05T08:33:08Z",
   "upstream_base": "11978ba2c65c65b87f0594127d407432ffb7174a",
   "latest_canonical_main_with_matching_statement": "d78bcb588ac3eb4057842895bf2e347c967c414e",
   "statement_sha256": "5bf5fa4dd69bea6719ca818c4df2dd943658cf1492dbd9e2b0d664fbb81a9f7d",
@@ -139,7 +139,25 @@
         "receipt": "research/math-fleet/workers/w47/runs/a154258/pair-orbit/weighted-2300/README.md"
       },
       "third_largest_prime_minimum": 157,
-      "third_largest_receipt": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/b151.json"
+      "third_largest_receipt": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/b151.json",
+      "conditional_sparse_10000": {
+        "base_both_parities": 2200,
+        "base_odd": 3000,
+        "base_both_prime_count": 326,
+        "base_odd_prime_count": 429,
+        "both_safe_added": 286,
+        "odd_safe_added": 238,
+        "both_groups": 210,
+        "odd_groups": 185,
+        "max_group_weight": "2/3",
+        "largest_removed_prime": 9973,
+        "source_commit": "facc923453b2ee6462d6212bc994bb962a1828b6",
+        "note_commit": "b525e732b711e0b8530f551285922e54be72a341",
+        "note": "research/math-fleet/workers/w47/runs/a154258/weighted-cover/conditional-10000/README.md",
+        "both_certificate_sha256": "02ab7daafe2f889ef1c1f7b7e6c69cac8130fa0f2dc5a87de08a39716efc7900",
+        "odd_certificate_sha256": "a16b377b83d65b471f8333d8be3bac090df6004fcca9de1787156bef2ff3176b",
+        "scope": "Conditional on previously checked finite cores; independently replayed modular fiber budgets. Noncontiguous support, not full exclusion through 10000, not a pointwise result."
+      }
     },
     "large_candidates": {
       "inputs": 48,
@@ -180,9 +198,27 @@
       "status": "success",
       "modules": 26,
       "complete_stdout": "requested"
+    },
+    "hosted_success_20261205_0826": {
+      "source_commit": "8dd148672c6c5d77dd4eb84ad3b5beb0a3e2a3d3",
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47497341173",
+      "job": 145603295560,
+      "status": "success",
+      "new_declarations": [
+        "A154258.PeriodCount.unsupported_log_main_term",
+        "A154258.Strides.five_escape",
+        "A154258.Strides.many_escape",
+        "A154258.Strides.two_large_escape"
+      ],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "scope": "Supporting modules, not root. The job logs contain only linter warnings in new files."
     }
   },
-  "remaining": "Prove the existence of a prime residual for every individual n\u22655 or produce a verified missing integer. Supported/unsupported class results and the all-primes-through-2000 exclusion concern arithmetic progressions.",
+  "remaining": "Prove the existence of a prime residual for every individual n≥5 or produce a verified missing integer. Supported/unsupported class results and the all-primes-through-2000 exclusion concern arithmetic progressions.",
   "verification_notes": "research/math-fleet/workers/w47/runs/a154258/CHECKS.md",
   "lean_candidate": {
     "source_commit": "8dd148672c6c5d77dd4eb84ad3b5beb0a3e2a3d3",
@@ -197,5 +233,11 @@
     "status": "awaiting hosted kernel checker",
     "request_source": "4a528f0b4a638d39f6c028713ed20197cdce67b7",
     "modules": 27
+  },
+  "group_escape_candidate": {
+    "source_commit": "e42aa07f6802ac47008582fe922bec606e0d04ee",
+    "checker_commit": "fb9cf161a91ae7fcedd6560463db073bb71250ea",
+    "status": "PENDING",
+    "scope": "Heterogeneous ZMod product-fiber group escape and preservation lemma; no claim of acceptance before pinned check."
   }
 }
