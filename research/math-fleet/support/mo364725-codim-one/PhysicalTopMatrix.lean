@@ -22,6 +22,22 @@ def physicalTopMatrix (X Q : Family m) (p : ℕ) :
     Matrix (↥Q) (↥(physicalTopFaces X p)) ℤ :=
   fun r t => bd (fun s => if (t : Face m) = s then 1 else 0) r
 
+/-- On deletion of one vertex the entry is the canonical orientation sign. -/
+theorem physicalTopMatrix_insert (X Q : Family m) (p : ℕ) (r : ↥Q)
+    (t : ↥(physicalTopFaces X p)) (v : Fin m) (hv : v ∉ (r : Face m))
+    (ht : (t : Face m) = insert v (r : Face m)) :
+    physicalTopMatrix X Q p r t = sgn (t : Face m) v := by
+  change bd (fun s => if (t : Face m) = s then (1 : ℤ) else 0) r = _
+  rw [ht]
+  exact OMA.R_mo_364725_R2.bd_unit_insert (r : Face m) hv
+
+/-- A ridge outside a top face has zero coefficient in that column. -/
+theorem physicalTopMatrix_zero_of_not_subset (X Q : Family m) (p : ℕ) (r : ↥Q)
+    (t : ↥(physicalTopFaces X p)) (h : ¬ (r : Face m) ⊆ (t : Face m)) :
+    physicalTopMatrix X Q p r t = 0 := by
+  by_contra hn
+  exact h (OMA.R_mo_364725_R2.bd_unit_support hn).1
+
 private def extendCoeffs (F : Family m) (x : (↥F) → ℤ) (s : Face m) : ℤ :=
   if h : s ∈ F then x ⟨s, h⟩ else 0
 
@@ -175,5 +191,16 @@ theorem omittedIso_iff_exists_unit_det (X Q : Family m) (p : ℕ) :
     exact ⟨e, (omittedIso_iff_unit_det X Q p e).mp h⟩
   · rintro ⟨e, hd⟩
     exact (omittedIso_iff_unit_det X Q p e).mpr hd
+
+/-- The actual spanning integral tree criterion, expressed by a determinant
+of the signed physical top boundary on exactly the omitted ridge rows. -/
+theorem integral_spanning_tree_iff_physical_unit_det {p : ℕ} {X Q : Family m}
+    (hX : IsComplex X) (dimX : HasDim X (p + 2)) (acX : Acyclic X)
+    (hq : ∀ r ∈ Q, r ∈ X ∧ r.card = p + 2) :
+    (retained X Q p ⊆ X ∧ IsComplex (retained X Q p) ∧
+      HasDim (retained X Q p) (p + 1) ∧ Acyclic (retained X Q p) ∧
+      ∀ r ∈ X, r.card ≤ p + 1 → r ∈ retained X Q p) ↔
+      ∃ e : ↥(physicalTopFaces X p) ≃ ↥Q, IsUnit (physicalTopSquare X Q p e).det :=
+  (integral_spanning_tree_iff hX dimX acX hq).trans (omittedIso_iff_exists_unit_det X Q p)
 
 end W112.CodimTree
