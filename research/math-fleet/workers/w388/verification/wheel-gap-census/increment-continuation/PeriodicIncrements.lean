@@ -1,4 +1,4 @@
-import AdmissibleIncrement
+import BlockIncrements
 import Mathlib.Data.Nat.Totient
 import Mathlib.NumberTheory.SumPrimeReciprocals
 
@@ -87,43 +87,65 @@ theorem exists_sparse_period (B : ℕ) : ∃ Q : ℕ, B * Q.totient < Q := by
     have eq : (f p : ℝ) * (p : ℝ) = (Q : ℝ) := by exact_mod_cast identity hp
     have nzp : (p : ℝ) ≠ 0 := by exact_mod_cast p.2.ne_zero
     rw [← eq]
-    field_simp
+    field_simp <;> ring
   have bound : (∑ p ∈ F, (1 / (p : ℝ))) * (Q : ℝ) ≤ (B : ℝ) * (Q : ℝ) := by
     rw [scaled]
     exact_mod_cast natSum
   exact (mul_le_mul_iff_left₀ (show (0 : ℝ) < Q by exact_mod_cast pos)).mp bound
 
-/-- A block with exactly φ(Q) fresh primes extends any optimizer by one complete Q-period. -/
+/-- The infimum defining H(k) is a minimum. Multiples of the primorial give a witness. -/
+theorem minDiameter_attained (k : ℕ) :
+    ∃ b : ℕ, ∃ S : Finset ℕ, S.card = k ∧ Admissible S ∧
+      S ⊆ Finset.Icc b (b + minDiameter k) := by
+  classical
+  let Q := primorial k
+  have qpos : 0 < Q := primorial_pos k
+  let f (i : ℕ) := (i+1)*Q
+  have inj : Function.Injective f := by
+    intro i j eq
+    have e : i+1=j+1 := Nat.eq_of_mul_eq_mul_right qpos eq
+    omega
+  let S := (Finset.range k).image f
+  have card : S.card=k := by
+    simp only [S,Finset.card_image_of_injective _ inj,Finset.card_range]
+  have hs : S ⊆ residual (fun _ => 1) k 0 (k*Q) := by
+    intro n hn
+    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hn
+    have small := Finset.mem_range.mp hi
+    refine mem_residual.mpr ⟨Nat.mul_pos (Nat.succ_pos i) qpos, ?_, ?_⟩
+    · simpa only [Nat.zero_add] using Nat.mul_le_mul_right Q (show i+1 ≤ k by omega)
+    · rintro ⟨p,px,hp,hit⟩
+      have pQ : p ∣ Q := hp.dvd_primorial_iff.mpr px
+      have zero : f i ≡ 0 [MOD p] := Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right pQ _)
+      exact hp.not_dvd_one (Nat.modEq_zero_iff_dvd.mp (hit.symm.trans zero))
+  have adm := admissible_of_residual hs (show S.card ≤ k by omega)
+  have ins : S ⊆ Finset.Icc 0 (0+k*Q) := by
+    intro n hn
+    exact Finset.mem_Icc.mpr ⟨Nat.zero_le _,(mem_residual.mp (hs hn)).2.1⟩
+  exact Nat.sInf_mem (s := {d : ℕ | ∃ b : ℕ, ∃ T : Finset ℕ, T.card=k ∧ Admissible T ∧
+    T ⊆ Finset.Icc b (b+d)}) ⟨k*Q,0,S,card,adm,ins⟩
+
+/-- An admissible tuple of φ(Q)+1 entries occupies a span of at least Q. -/
+theorem diameter_totient (Q : ℕ) (pos : 0 < Q) : Q ≤ minDiameter (Q.totient+1) := by
+  obtain ⟨b,S,card,good,inside⟩ := minDiameter_attained (Q.totient+1)
+  by_contra! short
+  have incl : S ⊆ Finset.Ico b (b+Q) := by
+    intro n hn
+    obtain ⟨lo,hi⟩ := Finset.mem_Icc.mp (inside hn)
+    exact Finset.mem_Ico.mpr ⟨lo,by omega⟩
+  have bad := admissible_period pos good incl
+  omega
+
+/-- A block with φ(Q) available fresh primes extends any optimizer by one complete Q-period. -/
 theorem period_gain {x z Q : ℕ} {P : Finset ℕ} (xz : x ≤ z) (pos : 0 < Q)
     (old : Q.totient+1 ≤ x) (count : P.card = Q.totient)
     (fresh : ∀ p ∈ P, x < p ∧ p ≤ z ∧ p.Prime) :
     Erdos687.Y x + Q ≤ Erdos687.Y z := by
-  classical
-  have bounds (w : ℕ) : BddAbove {n : ℕ | Green46.IsCoveredByResidues w n} :=
-    ⟨primorial w, fun _ h => (Erdos687.lt_primorial_of_isCoveredByResidues h).le⟩
-  have attained : Green46.IsCoveredByResidues x (Erdos687.Y x) := by
-    apply Nat.sSup_mem (s := {n : ℕ | Green46.IsCoveredByResidues x n}) _ (bounds x)
-    refine ⟨0,fun _ => 0,?_⟩
-    intro n hn
-    obtain ⟨l,r⟩ := Finset.mem_Icc.mp hn
-    omega
-  obtain ⟨a,oldCover⟩ := attained
-  have cap : (residual a x (Erdos687.Y x) Q).card ≤ P.card := by
-    by_contra! many
-    obtain ⟨S,hs,card⟩ := Finset.exists_subset_card_eq
-      (show Q.totient+1 ≤ (residual a x (Erdos687.Y x) Q).card by omega)
-    have adm := admissible_of_residual hs (show S.card ≤ x by omega)
-    have incl : S ⊆ Finset.Ico (Erdos687.Y x+1) (Erdos687.Y x+1+Q) := by
-      intro n hn
-      obtain ⟨lo,hi,_⟩ := mem_residual.mp (hs hn)
-      exact Finset.mem_Ico.mpr ⟨by omega,by omega⟩
-    have small := admissible_period pos adm incl
-    omega
-  obtain ⟨b,_,larger⟩ := patch xz oldCover fresh cap
-  apply le_csSup (s := {n : ℕ | Green46.IsCoveredByResidues z n}) (bounds z)
-  exact ⟨b,larger⟩
+  have total := canonical_increment xz (show P.card+1 ≤ x by omega) fresh
+  rw [count] at total
+  exact (Nat.add_le_add_left (diameter_totient Q pos) _).trans total
 
-/-- For every jump threshold, choose a block length working for *all* sufficiently late blocks. -/
+/-- For every jump threshold, choose a length working for all sufficiently late blocks. -/
 theorem syndetic_large_jumps (B : ℕ) :
     ∃ m : ℕ, 0 < m ∧ ∀ (p : ℕ → ℕ), StrictMono p → (∀ i, (p i).Prime) →
       ∀ n, m+1 ≤ p n → ∃ i < m, Erdos687.Y (p (n+i)) + B < Erdos687.Y (p (n+i+1)) := by
@@ -131,37 +153,12 @@ theorem syndetic_large_jumps (B : ℕ) :
   have pos : 0 < Q := by omega
   refine ⟨Q.totient,Nat.totient_pos.mpr pos,?_⟩
   intro p inc prime n enough
-  let m := Q.totient
-  let f (i : ℕ) := p (n+i+1)
-  have inj : Function.Injective f := by
-    intro i j eq
-    have same := inc.injective eq
-    omega
-  let P := (Finset.range m).image f
-  have card : P.card = Q.totient := by
-    simp only [P,Finset.card_image_of_injective _ inj,Finset.card_range,m]
-  have fresh : ∀ q ∈ P, p n < q ∧ q ≤ p (n+m) ∧ q.Prime := by
-    intro q hq
-    obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp hq
-    have im := Finset.mem_range.mp hi
-    exact ⟨inc (by omega : n < n+i+1),inc.monotone (by omega : n+i+1 ≤ n+m),prime _⟩
-  have total := period_gain (inc.monotone (Nat.le_add_right n m)) pos enough card fresh
-  by_contra! small
-  have upper (j : ℕ) (jm : j ≤ m) :
-      Erdos687.Y (p (n+j)) ≤ Erdos687.Y (p n) + B*j := by
-    induction j with
-    | zero => simp
-    | succ j ih =>
-      have prev := ih (by omega)
-      have step := small j (show j < Q.totient by omega)
-      rw [Nat.mul_succ]
-      exact step.trans (by omega)
-  have last := upper m le_rfl
-  change Erdos687.Y (p (n+m)) ≤ Erdos687.Y (p n) + B*Q.totient at last
-  omega
+  exact exists_large_increment p inc prime n Q.totient B enough (ratio.trans_le (diameter_totient Q pos))
 
 #print axioms admissible_period
 #print axioms exists_sparse_period
+#print axioms minDiameter_attained
+#print axioms diameter_totient
 #print axioms period_gain
 #print axioms syndetic_large_jumps
 
