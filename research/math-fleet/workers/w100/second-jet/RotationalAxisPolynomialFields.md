@@ -189,11 +189,19 @@ The linear-field theorem excludes \(k=1\).
 The quadratic argument above excludes \(k=2\), and the cubic argument
 excludes \(k=3\). Hence \(C\) is constant.
 
-## Higher-dimensional corollary
+## All finite positive dimensions
 
-The same conclusion holds in every dimension at least three when the field
+The same conclusion holds in every positive finite dimension when the field
 is equivariant under all orientation-preserving orthogonal transformations
 fixing the axis.
+
+In dimension one, write the scalar coefficient as \(c(x)\). Equation (1)
+becomes \(3c(x)c'(x)v^4=0\). The polynomial identity implies either \(c=0\)
+or \(c'=0\), so the field is constant. In dimension two, the previously
+proved planar quartic theorem gives constancy for every \(C^1\) field
+on a connected open domain. Applying it after the polynomial identity
+extends to the whole plane gives the required conclusion.
+[Planar quartic theorem](https://github.com/tharunekam/math-work/blob/5356f42d9d5c909fbe97f514692c830729c92cbc/research/math-fleet/workers/w100/quartic-rigidity/PlanarCubicRigidity.md)
 
 For dimension at least four, the transverse space has dimension at least three.
 Given two transverse vectors and any transverse orthogonal transformation,
@@ -220,3 +228,7 @@ classification to the complete rotational invariant lists.
 The full mathematical theorem and its arithmetic checks are preserved together.
 [Verifier](verify-rotational-axis-fields.js)
 [Exact verification receipt](rotational-axis-verification.json)
+
+An independent scalar-differentiation implementation reproduces the ranks 54, 104 and 90 and every parameter-product obstruction, checking its exact kernel bases against all coefficient rows.
+[Independent checker](verify-axis-rotation-independent.js)
+[Independent verification](axis-rotation-independent-verification.json)
