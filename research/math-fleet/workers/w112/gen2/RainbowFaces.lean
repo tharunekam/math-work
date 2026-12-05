@@ -53,7 +53,9 @@ theorem two_on_coface {m p : ℕ} {C : Family m} (color : Fin m → Fin p)
     simp only [Finset.mem_filter,Finset.mem_insert,Finset.mem_singleton]
     constructor
     · rintro ⟨cf,ft⟩
-      exact (classify f cf ft).imp_right (fun t => t.trans qeq.symm)
+      rcases classify f cf ft with eq | eq
+      · exact Or.inl eq
+      · exact Or.inr (eq.trans qeq.symm)
     · rintro (rfl | rfl)
       · exact ⟨sc,sT⟩
       · exact ⟨qC,qT⟩
@@ -138,7 +140,7 @@ theorem registered_of_n_colors {m n : ℕ} {X : Family m} (hn : 0<n)
   have stop : Stopping (missing Y n) := by
     have st := missing_stops (d:=n-1) hY dy ay (by omega) maximal
     rwa [show n-1+1=n by omega] at st
-  have parity := Nat.odd_iff.mp odd
+  obtain ⟨j,parity⟩ := odd
   unfold W112.StoppingIncidence.occupancy at parity
   have pos : 0<((missing Y n).filter (· ⊆ T)).card := by omega
   have two := two_on_coface color (fun _ h => (Finset.mem_filter.mp h).2.1)
