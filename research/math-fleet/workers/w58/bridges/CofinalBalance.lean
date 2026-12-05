@@ -9,6 +9,38 @@ open scoped Classical BigOperators
 
 namespace MathFleet.W58.EmptySquare
 
+/-- Exact unnormalised second moment about half the ambient degree. -/
+theorem signed_degree_moment {n : ℕ} (H : SimpleGraph (Fin n → Bool))
+    (hH : H ≤ hypercube n) (hfree : ¬ cycleGraph 4 ⊑ H) :
+    (∑ v : Fin n → Bool, (2 * (H.degree v : ℤ) - (n : ℤ)) ^ 2) =
+      (2 : ℤ)^n * n + (emptyCount H : ℤ) - (oppositeCount H : ℤ) := by
+  have id := (OMA.R_Erdos86_erdos_86_R2.square_sum_identities H hH hfree).2
+  change (emptyCount H : ℤ) - (oppositeCount H : ℤ) =
+    (n : ℤ) * ((n : ℤ)-1) * 2^n - 8*((n : ℤ)-1)*(H.edgeSet.ncard : ℤ) +
+    4 * ∑ v : Fin n → Bool, ((H.degree v * (H.degree v - 1) : ℕ) : ℤ) at id
+  have hand : (∑ v : Fin n → Bool, (H.degree v : ℤ)) = 2 * (H.edgeSet.ncard : ℤ) := by
+    exact_mod_cast OMA.R_Erdos86_erdos_86_R2.sum_degree_eq_twice_ncard H
+  have expand (d : ℕ) : (2 * (d : ℤ) - (n : ℤ))^2 =
+      4 * ((d * (d-1) : ℕ) : ℤ) + (4-4*(n : ℤ))*(d : ℤ) + (n : ℤ)^2 := by
+    cases d with
+    | zero => simp
+    | succ d => simp only [Nat.succ_sub_one, Nat.cast_mul, Nat.cast_succ]; ring
+  have order : Fintype.card (Fin n → Bool) = 2^n := by simp [Fintype.card_pi]
+  simp only [expand, Finset.sum_add_distrib, ← Finset.mul_sum, Finset.sum_const,
+    Finset.card_univ, nsmul_eq_mul, order, Nat.cast_pow, Nat.cast_ofNat, hand]
+  linear_combination -id
+
+/-- For a regular graph the signed count depends only on its degree. -/
+theorem regular_square_imbalance {n r : ℕ} (H : SimpleGraph (Fin n → Bool))
+    (hH : H ≤ hypercube n) (hfree : ¬ cycleGraph 4 ⊑ H) (hd : ∀ v, H.degree v = r) :
+    (emptyCount H : ℤ) - (oppositeCount H : ℤ) =
+      (2 : ℤ)^n * ((2 * (r : ℤ) - (n : ℤ))^2 - n) := by
+  have h := signed_degree_moment H hH hfree
+  have order : Fintype.card (Fin n → Bool) = 2^n := by simp [Fintype.card_pi]
+  simp only [hd, Finset.sum_const, Finset.card_univ, nsmul_eq_mul, order,
+    Nat.cast_pow, Nat.cast_ofNat] at h
+  linear_combination -h
+
 theorem imbalance_degree_bound {n : ℕ} (H : SimpleGraph (Fin n → Bool))
     (hH : H ≤ hypercube n) (hfree : ¬ cycleGraph 4 ⊑ H) :
     4 * (2 : ℝ) ^ n * (meanDegree H - (n : ℝ) / 2) ^ 2 ≤
@@ -101,3 +133,6 @@ end MathFleet.W58.EmptySquare
 #print axioms MathFleet.W58.EmptySquare.imbalance_degree_bound
 #print axioms MathFleet.W58.EmptySquare.dense_forces_imbalance
 #print axioms MathFleet.W58.EmptySquare.root_iff_cofinal_balanced_witnesses
+
+#print axioms MathFleet.W58.EmptySquare.signed_degree_moment
+#print axioms MathFleet.W58.EmptySquare.regular_square_imbalance
