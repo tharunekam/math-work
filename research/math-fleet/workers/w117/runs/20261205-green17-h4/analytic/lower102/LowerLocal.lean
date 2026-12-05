@@ -110,7 +110,7 @@ theorem eight_witnesses (checked : SparseDenied) (f : Nat → Bool)
   apply Classical.byContradiction
   intro long
   apply absent
-  refine ⟨xs.take 8,by simp [List.length_take,show 8≤xs.length by omega],?_,?_⟩
+  refine ⟨xs.take 8,by rw [List.length_take,Nat.min_eq_left (by omega)],?_,?_⟩
   · exact List.Nodup.sublist (List.take_sublist _ _) nd
   · intro j h
     exact pts j (List.mem_of_mem_take h)
