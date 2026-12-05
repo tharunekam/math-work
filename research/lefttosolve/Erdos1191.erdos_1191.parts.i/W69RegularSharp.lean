@@ -29,6 +29,7 @@ private theorem sum_window {b : ℕ} (hb : 2 ≤ b) (i j : ℕ) :
 /-- The sum determines the larger exponent, including the case of a binary carry. -/
 theorem powers_isSidon {b : ℕ} (hb : 2 ≤ b) : IsSidon (powers b) := by
   rintro _ ⟨i,rfl⟩ _ ⟨k,rfl⟩ _ ⟨j,rfl⟩ _ ⟨l,rfl⟩ he
+  dsimp only at he ⊢
   obtain ⟨lo,hi⟩ := sum_window hb i j
   obtain ⟨lo',hi'⟩ := sum_window hb k l
   have hm : max i j = max k l := by
@@ -133,6 +134,7 @@ theorem exact_count {b : ℕ} (hb : 2 ≤ b) (n : ℕ) :
     ext x
     constructor
     · rintro ⟨⟨k,rfl⟩,_,hhi⟩
+      change b^k ≤ b^n-1 at hhi
       have hlt : b^k < b^n := by have := hp n; omega
       exact Finset.mem_image.mpr ⟨k,Finset.mem_range.mpr ((Nat.pow_lt_pow_iff_right hb).mp hlt),rfl⟩
     · intro hx

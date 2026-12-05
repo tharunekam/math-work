@@ -1,5 +1,7 @@
 import W69Energy
 
+/-! # Harmonic energy from square-root prefix bounds -/
+
 open scoped BigOperators
 open Finset
 
@@ -13,7 +15,7 @@ private theorem harmonicSqrtWeight_antitone : Antitone harmonicSqrtWeight := by
   have h : (i : ℝ) ≤ (j : ℝ) := by exact_mod_cast hij
   unfold harmonicSqrtWeight
   exact one_div_le_one_div_of_le (by positivity)
-    (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (add_le_add_right h 1)) (by norm_num))
+    (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (by linarith)) (by norm_num))
 
 private theorem harmonicSqrtWeight_le_increment (j : ℕ) :
     harmonicSqrtWeight j ≤ Real.sqrt ((j : ℝ) + 1) - Real.sqrt (j : ℝ) := by
@@ -35,7 +37,8 @@ private theorem harmonicSqrtWeight_sq (j : ℕ) :
     harmonicSqrtWeight j ^ 2 = (1 / 4 : ℝ) * (1 / ((j : ℝ) + 1)) := by
   simp only [harmonicSqrtWeight, div_pow, one_pow, mul_pow,
     Real.sq_sqrt (show 0 ≤ (j : ℝ) + 1 by positivity)]
-  field_simp [show (j : ℝ) + 1 ≠ 0 by positivity] <;> ring
+  field_simp [show (j : ℝ) + 1 ≠ 0 by positivity]
+  ring
 
 private theorem sum_scaled_harmonicSqrtWeight_sq (N : ℕ) (c : ℝ) :
     (c ^ 2 / 4) * (∑ j ∈ Finset.range N, 1 / ((j : ℝ) + 1)) =
