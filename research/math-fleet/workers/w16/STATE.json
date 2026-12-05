@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T23:04:01Z",
+  "updated_at": "2026-12-05T23:09:14Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -2083,5 +2083,93 @@
     "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/homogeneous-modules-21-67-run-47578405423.zip",
     "frozen_sources": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/run-47578405423-sources/",
     "classification": "The full 21-module, 67-audit suite passed natively on the original source. For an arbitrary homogeneous partition of a true off-diagonal extremal graph, the local Ramsey order equals inside cardinality plus one. Every mixed module has order at least red_clique_num*blue_clique_num+red_clique_num−1 and every product-bounded module is pure. General induced-vertex-set refinements are tracked separately. Erdős 77 remains open."
+  },
+  "verified_classical_first_moment_finite_47578535270": {
+    "run": 47578535270,
+    "job": 145857408609,
+    "suite": "first-moment",
+    "commit": "70a7b5b54883a56dac91e5ae53ee55ac662cc834",
+    "git_blob": "321f3de02c4491777e7b6a611bfd16c1bc5c00ad",
+    "sha256": "1819dec67518364d4628eebef5f0b3885aec53a149a8cfe71aad82118e5acfef",
+    "bytes": 11704,
+    "receipt_sha256": "de593d260499976e7dba4e6863360d3edf2d050ce88f6f39f289e93094d09f95",
+    "modules": 14,
+    "verified_axiom_audits": 16,
+    "accepted_modules": [
+      "ErdosFirstMomentExternal",
+      "RamseyBounds",
+      "ErdosFirstMomentFinite",
+      "ProbMethodCombinatorics.Ramsey",
+      "ProbMethodCombinatorics.PropertyB",
+      "ProbMethodCombinatorics.LocalLemma"
+    ],
+    "failed": [
+      {
+        "name": "ErdosFirstMomentAnalytic",
+        "diagnostics": [
+          "Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+          "Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentLinear",
+        "diagnostics": [
+          "Application type mismatch: The argument\n  k\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  0 ≤ ?m.40\nof sort `Prop` in the application\n  Real.pow_div_factorial_le_exp ?m.40 k",
+          "Application type mismatch: The argument\n  Nat.cast_nonneg k\nhas type\n  0 ≤ ↑k\nof sort `Prop` but is expected to have type\n  ℝ\nof sort `Type` in the application\n  Real.pow_div_factorial_le_exp (Nat.cast_nonneg k)"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentSharp",
+        "diagnostics": [
+          "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  2*a - b ≤ 0\n  4*a - 2*b + c - 2*d ≥ 1\nwhere\n a := ↑(k.choose 2)\n b := ↑k * ↑k\n c := ↑(k + 1) * ↑k\n d := ↑(k.choose (Nat.succ 1))",
+          "Application type mismatch: The argument\n  k\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  0 ≤ ?m.23\nof sort `Prop` in the application\n  Real.pow_div_factorial_le_exp ?m.23 k",
+          "Application type mismatch: The argument\n  Nat.cast_nonneg k\nhas type\n  0 ≤ ↑k\nof sort `Prop` but is expected to have type\n  ℝ\nof sort `Type` in the application\n  Real.pow_div_factorial_le_exp (Nat.cast_nonneg k)",
+          "mod_cast has type\n  k.factorial * 2 ^ k.choose 2 ≤ 2 * SimpleGraph.diagonalRamsey k ^ k\nbut is expected to have type\n  ↑(k.factorial * 2 ^ k.choose 2) ≤ 2 * R ^ k"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentCluster",
+        "blocked": [
+          "ErdosFirstMomentLinear"
+        ]
+      },
+      {
+        "name": "ErdosRamseyModel",
+        "diagnostics": [
+          "Type mismatch: After simplification, term\n  enough\n has type\n  @LE.le ℕ instLENat (SimpleGraph.diagonalRamsey k) n\nbut is expected to have type\n  @LE.le ℕ instLENat (SimpleGraph.classicalRamsey k k) n"
+        ]
+      },
+      {
+        "name": "ErdosAlteration",
+        "blocked": [
+          "ErdosRamseyModel",
+          "ErdosFirstMomentSharp"
+        ]
+      },
+      {
+        "name": "ErdosSpencerArithmetic",
+        "diagnostics": [
+          "Application type mismatch: The argument\n  t\nhas type\n  ℕ\nof sort `Type` but is expected to have type\n  0 ≤ ?m.316\nof sort `Prop` in the application\n  Real.pow_div_factorial_le_exp ?m.316 t",
+          "Application type mismatch: The argument\n  Nat.cast_nonneg t\nhas type\n  0 ≤ ↑t\nof sort `Prop` but is expected to have type\n  ℝ\nof sort `Type` in the application\n  Real.pow_div_factorial_le_exp (Nat.cast_nonneg t)"
+        ]
+      },
+      {
+        "name": "ErdosSpencerChoir",
+        "blocked": [
+          "ErdosSpencerArithmetic",
+          "ErdosRamseyModel"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47578535270/job/145857408609",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/first-moment-finite-and-analytic-lint-run-47578535270.zip",
+    "accepted_statements": [
+      "Erdos77FirstMoment.classical_first_moment",
+      "Erdos77FirstMoment.two_pow_lt_diagonalRamsey"
+    ],
+    "attribution": "Erdős, Some remarks on the theory of graphs, Bulletin of the American Mathematical Society 53 (1947), 292–294. External formalization by yidiq7/ProbMethodCombinatorics fixed at 12a1781f83ae71745f9bf2ca67afb717125508e5. The exact source and port provenance are in the native archive.",
+    "classification": "Six modules including the finite classical first moment at the canonical diagonal threshold passed all strict checks. The sqrt(2) liminf printed only three standard axioms but its module had two redundant tactic diagnostics. It is pending strict readback; parent still open."
   }
 }
