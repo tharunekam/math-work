@@ -79,7 +79,7 @@ theorem skips_one {L k b : Nat} (hL : 2≤L) (hk : 0<k) (hb : 0<b) :
       rw [Nat.one_mul] at h'
       omega
 
-theorem circle_decomposition {m L : Nat} (hL : 0<L) (hm : L<m) :
+theorem circle_decomposition {m L : Nat} (hL : 0<L) (hm : L < m) :
     ∃ k b : Nat, 0<k ∧ 0<b ∧ b≤L ∧ m=k*L+b := by
   let k := (m-1)/L
   let b := (m-1)%L+1
@@ -91,13 +91,13 @@ theorem circle_decomposition {m L : Nat} (hL : 0<L) (hm : L<m) :
   rw [Nat.mul_comm]
   omega
 
-theorem distance_eq_mod {m a b : Nat} (ha : a<m) (hb : b<m) :
+theorem distance_eq_mod {m a b : Nat} (ha : a < m) (hb : b < m) :
     backwardDistance m a b = (m+a-b)%m := by
   by_cases h : b≤a
   · have he : m+a-b=(a-b)+m := by omega
-    simp [backwardDistance,h,he,Nat.mod_eq_of_lt (show a-b<m by omega)]
+    simp [backwardDistance,h,he,Nat.mod_eq_of_lt (show a-b < m by omega)]
   · have he : m+a-b=m-(b-a) := by omega
-    simp [backwardDistance,h,he,Nat.mod_eq_of_lt (show m-(b-a)<m by omega)]
+    simp [backwardDistance,h,he,Nat.mod_eq_of_lt (show m-(b-a) < m by omega)]
 
 end A401119.MersenneIntervalCycle
 
@@ -136,7 +136,7 @@ theorem omitted_value (hq : 2 < Fintype.card K) (s : Kˣ → K) (hs : Function.I
 /-- The slope of the binary partial trace, in power-sum form on nonzero tags. -/
 def slope (k : ℕ) (u : Kˣ) : K := ∑ i ∈ Finset.range k, (u : K)^(2^i-1)
 
-theorem slope_sum {k m : ℕ} (hk : 0<k) (hkm : k≤m) (hcard : Fintype.card K=2^m) :
+theorem slope_sum {k m : ℕ} (hk : 0<k) (hkm : k ≤ m) (hcard : Fintype.card K=2^m) :
     (∑ u : Kˣ, slope k u) = -1 := by
   classical
   unfold slope
@@ -146,7 +146,7 @@ theorem slope_sum {k m : ℕ} (hk : 0<k) (hkm : k≤m) (hcard : Fintype.card K=2
     rw [FiniteField.sum_pow_units K 0]
     simp
   · intro i hi hi0
-    have hle : i<m := lt_of_lt_of_le (Finset.mem_range.mp hi) hkm
+    have hle : i < m := lt_of_lt_of_le (Finset.mem_range.mp hi) hkm
     have hpow : 2^i < 2^m := Nat.pow_lt_pow_right (by decide) hle
     have hpos : 1 < 2^i := Nat.one_lt_two_pow hi0
     rw [FiniteField.sum_pow_units K (2^i-1), if_neg]
@@ -156,7 +156,7 @@ theorem slope_sum {k m : ℕ} (hk : 0<k) (hkm : k≤m) (hcard : Fintype.card K=2
   · intro h; exact False.elim (h (Finset.mem_range.mpr hk))
 
 theorem short_run_has_collision [CharP K 2] {k m : ℕ} (hodd : Odd k) (hk : 0<k)
-    (hkm : k≤m) (hcard : Fintype.card K=2^m) (hq : 2<Fintype.card K) :
+    (hkm : k ≤ m) (hcard : Fintype.card K=2^m) (hq : 2<Fintype.card K) :
     ¬ Function.Injective (slope (K:=K) k) := by
   intro hi
   have h := omitted_value hq _ hi (1:Kˣ)
@@ -477,8 +477,8 @@ variable {K : Type*} [Field K] [Fintype K] [DecidableEq K] [CharP K 2] {m : ℕ}
 
 def tail (r : ℕ) (i : Fin m) : K := if r ≤ i.val then 1 else 0
 
-theorem reduce_long (hc : Fintype.card K=2^m) {r : ℕ} (hr : r≤m) (u : Kˣ) :
-    A401119.MersenneSlopes.slope (m+r) u = slope (tail (K:=K) (m:=m) r) u := by
+theorem reduce_long (hc : Fintype.card K=2^m) {r : ℕ} (hr : r ≤ m) (u : Kˣ) :
+    A401119.MersenneSlopes.slope (m+r) u = _root_.A401119.MersenneSlopeImage.slope (tail (K:=K) (m:=m) r) u := by
   let f (j : ℕ) := (u:K)^(2^j-1)
   have hf (j : ℕ) : f (m+j)=f j := by
     apply mul_right_cancel₀ u.ne_zero
@@ -506,7 +506,7 @@ theorem reduce_long (hc : Fintype.card K=2^m) {r : ℕ} (hr : r≤m) (u : Kˣ) :
   rw [Finset.sum_range_add,htot]
   simp_rw [hf]
   rw [add_assoc,CharTwo.add_self_eq_zero,add_zero]
-  unfold slope tail
+  unfold _root_.A401119.MersenneSlopeImage.slope tail
   simp only [ite_mul, one_mul, zero_mul]
   exact (Fin.sum_univ_eq_sum_range (fun j => if r≤j then f j else 0) m).symm
 
@@ -521,7 +521,7 @@ variable {m : ℕ} [NeZero m]
 /-- An injective linearized slope with zero X coefficient forces every proper
 nonempty principal minor of its Dickson matrix to vanish. -/
 theorem minor_of_injective (hc : Fintype.card K=2^m) (hq : 2<Fintype.card K)
-    (a : Fin m → K) (h0 : a 0=0) (hi : Function.Injective (slope a)) (s : Finset (Fin m))
+    (a : Fin m → K) (h0 : a 0=0) (hi : Function.Injective (_root_.A401119.MersenneSlopeImage.slope a)) (s : Finset (Fin m))
     (hs : s≠∅) (hu : s≠univ) :
     ((dickson a).submatrix (Subtype.val : s → Fin m) (Subtype.val : s → Fin m)).det=0 := by
   apply proper_minor_vanishes _ _ _ hs hu
@@ -625,13 +625,13 @@ variable {m : ℕ} [NeZero m]
 /-- For m<k≤2m−2 the partial-trace slope has two distinct nonzero half-field
 inputs with the same value. -/
 theorem long_run_has_collision (hc : Fintype.card K=2^m) (hq : 2<Fintype.card K)
-    {r : ℕ} (hr : 0<r) (hrm : r+2≤m) :
+    {r : ℕ} (hr : 0<r) (hrm : r+2 ≤ m) :
     ¬ Function.Injective (A401119.MersenneSlopes.slope (K:=K) (m+r)) := by
   intro h
-  have hi : Function.Injective (slope (tail (K:=K) (m:=m) r)) := by
+  have hi : Function.Injective (_root_.A401119.MersenneSlopeImage.slope (tail (K:=K) (m:=m) r)) := by
     intro x y hh
     apply h
-    simpa only [reduce_long hc (by omega : r≤m)] using hh
+    simpa only [reduce_long hc (by omega : r ≤ m)] using hh
   have hz : tail (K:=K) (m:=m) r 0=0 := by simp [tail,hr.not_ge]
   obtain ⟨s,hs,hu,hn⟩ := has_proper_minor (K:=K) hr hrm
   exact hn (minor_of_injective hc hq _ hz hi s hs hu)
@@ -648,7 +648,7 @@ variable {m : ℕ} [NeZero m]
 def head (k : ℕ) (i : Fin m) : K := if 0 < i.val ∧ i.val < k then 1 else 0
 
 theorem short_eq (k : ℕ) (hk : 0 < k) (hkm : k ≤ m) (u : Kˣ) :
-    A401119.MersenneSlopes.slope k u = 1+slope (head (K:=K) (m:=m) k) u := by
+    A401119.MersenneSlopes.slope k u = 1+_root_.A401119.MersenneSlopeImage.slope (head (K:=K) (m:=m) k) u := by
   let f (j : ℕ) := (u:K)^(2^j-1)
   let g (j : ℕ) := if 0 < j ∧ j < k then f j else 0
   have hsupport : (∑ i ∈ range m,g i)=∑ i ∈ range k,g i := by
@@ -668,7 +668,7 @@ theorem short_eq (k : ℕ) (hk : 0 < k) (hkm : k ≤ m) (u : Kˣ) :
   change (∑ i ∈ range k, f i)=_
   rw [hsplit,← hsupport]
   congr 1
-  unfold slope head
+  unfold _root_.A401119.MersenneSlopeImage.slope head
   simp only [ite_mul,one_mul,zero_mul]
   exact (Fin.sum_univ_eq_sum_range g m).symm
 
@@ -691,7 +691,7 @@ theorem short_has_collision (hc : Fintype.card K=2^m) (hq : 2 < Fintype.card K)
     {k : ℕ} (hk : 3 ≤ k) (hkm : k ≤ m) :
     ¬ Function.Injective (A401119.MersenneSlopes.slope (K:=K) k) := by
   intro h
-  have hi : Function.Injective (slope (head (K:=K) (m:=m) k)) := by
+  have hi : Function.Injective (_root_.A401119.MersenneSlopeImage.slope (head (K:=K) (m:=m) k)) := by
     intro x y hh
     apply h
     simpa only [short_eq k (by omega) hkm, hh]
@@ -718,14 +718,14 @@ variable {K : Type*} [Field K] [Fintype K] [DecidableEq K] [CharP K 2]
 two different nonzero tags in the half-field of order 2^m. -/
 theorem slope_collision {k m : ℕ} (hc : Fintype.card K=2^m) (hk : 3≤k) (hkm : k+2≤2*m) :
     ∃ u v : Kˣ, u≠v ∧ A401119.MersenneSlopes.slope k u=A401119.MersenneSlopes.slope k v := by
-  have hm : 0<m := by omega
+  have hm : 0 < m := by omega
   letI : NeZero m := ⟨hm.ne'⟩
   have hq : 2<Fintype.card K := by
     rw [hc]
     have h : 2^1 < 2^m := Nat.pow_lt_pow_right (by decide) (by omega)
     simpa using h
   have hn : ¬ Function.Injective (A401119.MersenneSlopes.slope (K:=K) k) := by
-    by_cases h : k≤m
+    by_cases h : k ≤ m
     · exact A401119.MersenneShortAll.short_has_collision hc hq hk h
     · obtain ⟨r,hr⟩ := Nat.exists_eq_add_of_le (by omega : m≤k)
       rw [hr]
@@ -1780,8 +1780,8 @@ namespace MathFleet.W104.Mersenne
 open MathFleet.W23.A401119 OMA.S_oeis_a401119 A401119.MersenneSlopes
 
 private theorem slope_mul_input {K : Type} [Field K] [CharP K 2] (u : Kˣ) (t : ℕ) :
-    slope t u * (u : K) = asTraceSum t (u : K) := by
-  simp only [slope, asTraceSum, Finset.sum_mul]
+    _root_.A401119.MersenneSlopes.slope t u * (u : K) = asTraceSum t (u : K) := by
+  simp only [_root_.A401119.MersenneSlopes.slope, asTraceSum, Finset.sum_mul]
   apply Finset.sum_congr rfl
   intro i hi
   rw [← pow_succ, Nat.sub_add_cancel Nat.one_le_two_pow]
@@ -1796,7 +1796,7 @@ theorem canonical_six_all_runs {m t : ℕ} (ht : 3 ≤ t) (hmax : t+2 ≤ 2*m) :
   have hc : Fintype.card (GaloisField 2 m) = 2^m := by
     rw [← Nat.card_eq_fintype_card, GaloisField.card 2 m hm]
   obtain ⟨u,v,huv,hs⟩ := A401119.MersenneAllRuns.slope_collision (K:=GaloisField 2 m) hc ht hmax
-  apply canonical_six_of_collision hm t (u : GaloisField 2 m) (v : GaloisField 2 m) (slope t u)
+  apply canonical_six_of_collision hm t (u : GaloisField 2 m) (v : GaloisField 2 m) (_root_.A401119.MersenneSlopes.slope t u)
     u.ne_zero v.ne_zero (fun h => huv (Units.ext h))
   · exact (slope_mul_input u t).symm
   · rw [hs]
