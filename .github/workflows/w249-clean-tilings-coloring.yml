@@ -1,0 +1,133 @@
+name: Check the clean three-file oblong-tilings and finite-coloring submission
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-clean-tilings-coloring.yml]
+permissions:
+  contents: read
+jobs:
+  clean-batch:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 120
+    env:
+      BASE: cee5d5a56ee894389c8423e70767acf255fa8227
+      FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+      REDUCTION: reductions/mo-314229.R2.lean
+      TILINGS: proofs/mo-314229.R2.H1.lean
+      COLORING: proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 643546a8f14ed99381c367a22130832ddcdab72c
+          path: oblongs
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/submission
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: d55816d8a95d22c764b9d562acc0d4c0f2633821
+          path: efl
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w404/proofs
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/mo-314229.lean
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Construct the clean submission commit and Git pack
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          mkdir -p reductions proofs ../results
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object statements/mo-314229.lean)" = 74c0cbfdfbcd48454f8d1d69d2cf0d938daf5ebd
+          test "$(git hash-object reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean)" = 16acfb86f8711ea0538bb3fbfd25a30c61274182
+          test -z "$(git ls-tree HEAD -- "$REDUCTION" "$TILINGS" "$COLORING" proofs/mo-314229.lean)"
+          cp "../oblongs/research/math-fleet/workers/w101/submission/$REDUCTION" "$REDUCTION"
+          cp "../oblongs/research/math-fleet/workers/w101/submission/$TILINGS" "$TILINGS"
+          cp "../efl/research/math-fleet/workers/w404/$COLORING" "$COLORING"
+          test "$(git hash-object "$REDUCTION")" = 6c9bbde803f012d4fdc7bd56e9e48ec90a8ff3c0
+          test "$(git hash-object "$TILINGS")" = 1312154b5f19491452d9589efdab7e427bb53245
+          test "$(git hash-object "$COLORING")" = a89c85a20bab0c50925fa7217f90b8f30d8058b7
+          git add --sparse -- "$REDUCTION" "$TILINGS" "$COLORING"
+          git diff --cached --check
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          export GIT_AUTHOR_DATE="$(git show -s --format=%cI "$BASE")"
+          export GIT_COMMITTER_DATE="$GIT_AUTHOR_DATE"
+          git commit -m 'Certify seven oblong square tilings and the unique four-block coloring case'
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' "$REDUCTION" "$TILINGS" "$COLORING" | sort)"
+          git rev-parse HEAD > ../results/clean-head
+          git rev-parse 'HEAD^{tree}' > ../results/clean-tree
+          git cat-file commit HEAD > ../results/clean.commit
+          git diff --full-index --binary HEAD^ HEAD > ../results/clean.patch
+          sha256sum "$REDUCTION" "$TILINGS" "$COLORING" > ../results/proofs.sha256
+          for file in "$REDUCTION" "$TILINGS" "$COLORING"; do
+            python3 -I tools/lint.py "$file" data/catalog.json | tee "../results/$(basename "$file").lint.json"
+          done
+          git update-ref refs/heads/verified-candidate HEAD
+          git bundle create ../results/submission.bundle refs/heads/verified-candidate "^$BASE"
+          git bundle verify ../results/submission.bundle
+      - name: Install the checksum-pinned native Lean release and matching Mathlib cache
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          test "$(git rev-parse HEAD)" = "$FC"
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          test "$(jq -r '.packages[] | select(.name=="mathlib").rev' lake-manifest.json)" = "$MATHLIB"
+          archive="$RUNNER_TEMP/lean.tar.zst"
+          curl -fsSL --retry 3 'https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux_aarch64.tar.zst' -o "$archive"
+          echo "f7353a8b2a8741c84558523e450556f9a1c45e3cafcf54399ce68c6a24c55f07  $archive" | sha256sum -c
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm -- "$archive"
+          bin=$(find "$RUNNER_TEMP" -maxdepth 3 -path '*/bin/lean' -print -quit)
+          test -x "$bin"
+          export PATH="$(dirname "$bin"):$PATH"
+          dirname "$bin" >> "$GITHUB_PATH"
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -100 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Check all three exact files on the clean tree in prerequisite order
+        working-directory: canonical
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          failed=0
+          for file in "$REDUCTION" "$TILINGS" "$COLORING"; do
+            key=$(basename "$file" .lean)
+            out="$GITHUB_WORKSPACE/results/$key"
+            printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$file" "$out.json" > "$out.command"
+            code=0
+            bash tools/check.sh "$file" "$out.json" > "$out.stdout" 2> "$out.stderr" || code=$?
+            echo "$code" > "$out.exit"
+            cat "$out.stdout" "$out.stderr" "$out.json"
+            if test "$code" != 0 || ! jq -e '.ok and .verdict == "accepted"' "$out.json" > /dev/null; then failed=1; fi
+          done
+          exit "$failed"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: clean-three-file-tiling-coloring
+          path: results/
+          retention-days: 30
