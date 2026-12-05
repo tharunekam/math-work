@@ -47,6 +47,8 @@ $$
 
 For the unconditional maximum bound, every $x$ considered is at least $m$, and summing its first $x$ translated gaps gives $a_x\le xG(m+x)^2\le4Gx^3$. Take $D=\max(1,4G)$. As $B_r\le G$, the harmonic bound gives $g\le144G$. The doubling product therefore implies $q\le C(1+G)\log(2+G)$, and for sufficiently large $q$ it forces $G\ge1$.
 
+The same moving estimate counts distinct spikes without any cubic upper bound. Fix an integer $G\\ge1$ and use $h=\\lceil\\log_2(4608G)\\rceil$ and $t=1+\\lfloor (1+162G)h/4\\rfloor$. The integer moving bound in MovingSignedPeakBound.lean forces a gap strictly above $G(i+1)^2$ in every rank window $[a,a2^{24t})$, since $h+162Gh<4t$. Tile $[m,m2^q)$ by consecutive complete windows of this length. Their half-open rank intervals are disjoint, so the number of distinct such gap indices is at least $\\lfloor q/(24t)\\rfloor$, with $24t\\le 6(1+162G)h+24$. This gives $\\gg q^{2/3}/\\log q$ distinct ranks at any fixed positive constant times the cube-root normalized threshold, without a cap or any assumption controlling the very largest gaps. MovingSignedUncappedCounts.lean gives the list of distinct witnesses and their individual subwindows. Its formal replay depends on the moving signed peak proof.
+
 Under the cubic cap take $D=27d^3$, since $a_x\le f(m+x)\le[d(m+x+1)]^3\le (3dx)^3$ for $x\ge m$. The product bound now gives $g\ge c_d q$ for sufficiently large $q$ depending only on $d$. At least $g/2$ good scales have $B_r\ge g/288$. Pick a maximizing index at each such scale. A given index is in at most two of the half-open ranges $[r/2,2r)$, giving at least $g/4$ distinct original ranks with the asserted large gaps.
 
 ## Limit laws at the growing extreme-gap scale
