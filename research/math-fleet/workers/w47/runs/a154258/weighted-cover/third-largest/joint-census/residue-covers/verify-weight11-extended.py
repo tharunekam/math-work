@@ -129,7 +129,12 @@ def main():
                     options=["--split-two"]
                 else:
                     options=["--rounds",str(r["rounds"]),"--sparse-cap",str(r["sparse_cap"])]
-                proc=subprocess.run([str(args.cover_checker),*options],input=cover.serialize(len(good),w,tables),
+                binary=args.cover_checker
+                if r.get("method")=="triple-union":
+                    binary=HERE/"grouped-residue-cover.mjs"
+                    options=["--rounds",str(r["rounds"]),"--sparse-cap",str(r["sparse_cap"]),
+                             "--group-limit",str(r["group_limit"])]
+                proc=subprocess.run([str(binary),*options],input=cover.serialize(len(good),w,tables),
                                     text=True,capture_output=True,check=True)
                 outcome=json.loads(proc.stdout)
                 assert outcome["feasible"] is False
