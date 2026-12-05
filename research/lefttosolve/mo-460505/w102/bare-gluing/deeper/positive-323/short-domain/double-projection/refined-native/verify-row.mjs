@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
@@ -106,6 +107,8 @@ function verifyRow({cert, flags, first, native, templateBank, negativeMask, geom
   }
   return {row:cert.row,D850:cert.secondary_sum,table_choices:choices,geometric_join_steps:joins,joint_combinations:expected.length,remaining:0};
 }
+export {verifyNativeGrades, verifyTwoHostPencil, verifyRow};
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 const [data,flagPath,recordPath]=process.argv.slice(2);
 const boundPath=process.argv[5];
 if(!data||!flagPath||!recordPath||!boundPath)throw Error('Usage: node verify-row.mjs SHORT_DOMAIN FLAGS CASE_JSON PRIOR_CHECKPOINT_JSON');
@@ -135,3 +138,4 @@ if(hash(templateBank)!=='e3b6ca70448aef7be26237a011914ba08834230fbc91d1d00d3765d
 const q=read('signed850-complete-double-pencil.json'),bytes=unzip(q.rows_zlib_base64);
 if(hash(bytes)!==q.rows_sha256)throw Error('secondary catalogue');
 console.log(JSON.stringify(verifyRow({cert,flags,first,native,templateBank,negativeMask,geometry:{N,F,add,sub,opp,rep},sourceCatalogue:JSON.parse(bytes)})));
+}
