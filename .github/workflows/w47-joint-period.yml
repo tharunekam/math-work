@@ -1,0 +1,34 @@
+name: Check W47 generic joint period bound
+on:
+  push:
+    branches: [verification/w47-w116-readonly-20261205]
+    paths: ['.github/workflows/w47-joint-period.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      SOURCE: a4d8efa3a56ac91c67bc2eba5d314e6780f41a91
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 8640b250b82ddd7ce1ab33615bac99afdc607cb0
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/oeis-a271648/checker
+      - name: Bind the source and install stock Lean
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GITHUB_REPOSITORY/git/blobs/$SOURCE" >JointPeriodBound.lean
+          test "$(git hash-object JointPeriodBound.lean)" = "$SOURCE"
+          sha256sum JointPeriodBound.lean
+          bash research/lefttosolve/oeis-a271648/checker/elan-init.sh -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Check the generic factorial and divisibility bounds
+        run: |
+          set -euxo pipefail
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean -j1 -DautoImplicit=false -DwarningAsError=true -o JointPeriodBound.olean JointPeriodBound.lean
