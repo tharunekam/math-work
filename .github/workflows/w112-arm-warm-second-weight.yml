@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies"}
-          exports={"BinarySecondWeight":["classification"],"StoppingFamilies":["star_of_small","missing_count_of_maximal","extend_layer_of_few_missing"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"TwoBlockShadow":[],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"StoppingShadows":["StoppingFamilies","TwoBlockShadow","QuadraticLower"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","TwoBlockShadow","QuadraticLower","StoppingShadows"}
+          exports={"BinarySecondWeight":["classification"],"StoppingFamilies":["star_of_small","missing_count_of_maximal","extend_layer_of_few_missing"],"TwoBlockShadow":["shadow_bound"],"StoppingShadows":["upper_bound","maximal_lower_counts","extend_lower_of_shadow_bounds"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
