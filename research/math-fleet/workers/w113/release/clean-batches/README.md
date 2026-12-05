@@ -25,3 +25,13 @@ The push workflow reads newly added markers. Its first job verifies the exact fo
 The per-lane artifact `w113-clean-<part>-<fork SHA>-lane-<n>` contains the exact command arguments, status codes, raw lint and verdict JSON, stdout and stderr. A passing aggregate named `w113-clean-<part>-<fork SHA>-verified` retains all lane files plus the registration binding and `batch-verdict.json`. The aggregate verifies every source and original result hash, and requires one accepted published-source verdict for every registered target.
 
 The structural test reads the published single-file part-001, authenticates its original ZIP and checks its upstream ancestry. It then exercises the 16-file part-002 delta and fresh static lints on a disposable local commit, replays the actual original ZIP verdicts through the aggregate, and rejects deliberately altered inputs. Its receipt distinguishes those checks from newly executed Lean verdicts.
+
+## Preparing a checked batch for publication
+
+From this directory, run the following after the aggregate checker succeeds. The fork checkout must be at the exact published head and contain the checker base, parent, registered sources, and stock checker files. Set the arguments to the real request, clean checkout, GitHub run and artifact IDs, original downloaded ZIP, and output directory.
+
+```sh
+python3 -S post_clean.py "$REQUEST" "$FORK_CHECKOUT" "$RUN" "$ARTIFACT" "$ORIGINAL_ZIP" "$OUTPUT"
+```
+
+The command authenticates the original source packet and every first-pass verdict, verifies the GitHub aggregate job and the downloaded clean ZIP, and independently replays every lane. It checks the live fork branch, the one-parent source-only delta, and the prerequisites on canonical main. It writes one source, one raw clean verdict and one publisher entry per file, both complete evidence archives, and the ready-to-post PR title and filename table. A rerun accepts an identical output directory. A conflicting or already upstream target needs its own review before filing.
