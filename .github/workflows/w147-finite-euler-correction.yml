@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w147-finite-euler-correction.yml
       - research/math-fleet/workers/w147/analytic/WPFiniteEulerCorrection.lean
+      - research/math-fleet/workers/w147/analytic/WPPrimeDeletion.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +23,7 @@ jobs:
           path: worker
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w147/analytic/WPFiniteEulerCorrection.lean
+          sparse-checkout: /research/math-fleet/workers/w147/analytic
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -44,7 +45,7 @@ jobs:
           test "$(cat provider/worker-commit.txt)" = fd366bbfd7189c63b5546e4e983671e75af21173
           (cd provider && sha256sum -c provider-oleans.sha256)
           cp provider/AcceptedAbscissa.olean* modules/
-          cp worker/research/math-fleet/workers/w147/analytic/WPFiniteEulerCorrection.lean modules/
+          cp worker/research/math-fleet/workers/w147/analytic/{WPFiniteEulerCorrection,WPPrimeDeletion}.lean modules/
           cp provider/provider-oleans.sha256 results/
           curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"
           sh "$RUNNER_TEMP/elan.sh" -y --no-modify-path --default-toolchain none
@@ -58,7 +59,7 @@ jobs:
           export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
           cd ../modules
           git -C ../worker rev-parse HEAD > ../results/worker-commit
-          sha256sum WPFiniteEulerCorrection.lean > ../results/source-sha256.txt
+          sha256sum WPFiniteEulerCorrection.lean WPPrimeDeletion.lean > ../results/source-sha256.txt
           /usr/bin/time -v -o ../results/resources.txt lean -j1 -o WPFiniteEulerCorrection.olean WPFiniteEulerCorrection.lean 2>&1 | tee ../results/proof.log
           cp WPFiniteEulerCorrection.olean ../results/
           sha256sum WPFiniteEulerCorrection.olean > ../results/kernel-sha256.txt
@@ -67,6 +68,19 @@ jobs:
           lines=Path('../results/proof.log').read_text().splitlines()
           for name in ('centralNumerator_pos','localCorrection_one','correction_one','analyticAt_localCorrection','localCorrection_ne_zero','analyticAt_correction','correction_ne_zero','central_invariants'):
               matches=[l for l in lines if l.startswith("'WPFiniteEulerCorrection."+name+"'")]
+              assert len(matches)==1, (name,matches)
+              line=matches[0]
+              axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
+              assert set(axioms) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+          PY
+          /usr/bin/time -v -o ../results/deletion-resources.txt lean -j1 -o WPPrimeDeletion.olean WPPrimeDeletion.lean 2>&1 | tee ../results/deletion.log
+          cp WPPrimeDeletion.olean ../results/
+          sha256sum WPPrimeDeletion.olean >> ../results/kernel-sha256.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          lines=Path('../results/deletion.log').read_text().splitlines()
+          for name in ('cancel_finite','polynomial_hasSum','incomplete_hasSum','continuation_iff'):
+              matches=[line for line in lines if line.startswith("'WPPrimeDeletion."+name+"'")]
               assert len(matches)==1, (name,matches)
               line=matches[0]
               axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
