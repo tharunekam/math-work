@@ -1,0 +1,81 @@
+name: W112 finite cap-33 closed-core census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: [.github/workflows/w112-finite-cap33.yml]
+permissions:
+  contents: write
+jobs:
+  census:
+    timeout-minutes: 60
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            research/lefttosolve/mo-364725/middle-order-eleven
+            research/lefttosolve/mo-364725/nine-vertex-peeling
+      - name: Check generation two before the finite job
+        shell: bash
+        run: |
+          set -eu
+          git fetch -q --depth=1 origin agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json | python3 -c 'import datetime,json,sys; x=json.load(sys.stdin)["tasks"]["lefttosolve:mo-364725"]; assert (x["generation"],x["phase"],x["run_id"])==(2,"work","w112-mo364725-nonorientable-20261205t0706z"); assert datetime.datetime.fromisoformat(x["expires_at"])>datetime.datetime.now(datetime.timezone.utc)'
+      - name: Check every bounded minimum-link branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          run_dir="$RUNNER_TEMP/cap33"
+          mkdir -p "$run_dir"
+          cd "$run_dir"
+          python3 "$GITHUB_WORKSPACE/research/lefttosolve/mo-364725/middle-order-eleven/scoped_closed33.py" > full.log
+          python3 - <<'PY'
+          import base64, gzip, hashlib, json, os, pathlib, re
+          from collections import Counter
+          data = pathlib.Path("full.log").read_bytes()
+          entries = data.decode().splitlines()
+          header, partial, seen, total = None, 0, set(), Counter()
+          for line in entries:
+              if line.startswith("10 "):
+                  assert header is None
+                  header, partial = line, 0
+              elif line.startswith("terminal "):
+                  assert header is not None
+                  partial += 1
+              else:
+                  assert header is not None
+                  pattern = r"v 10 L " + re.escape(header[3:]) + r" welded (\d+) nodes (\d+) cut (\d+) dependent (\d+) terminals (\d+)"
+                  match = re.fullmatch(pattern, line)
+                  assert match, (header, line)
+                  w, n, c, d, t = map(int, match.groups())
+                  assert c == 0 and t == partial and header not in seen
+                  seen.add(header)
+                  total.update(welded=w, nodes=n, cut=c, dependent=d, terminals=t)
+                  header = None
+          assert header is None and len(seen) == 178
+          summary = dict(link_cases=len(seen), **total, source=os.environ["GITHUB_SHA"], run_id=os.environ["GITHUB_RUN_ID"], stdout_sha256=hashlib.sha256(data).hexdigest())
+          print(json.dumps(summary, sort_keys=True))
+          summary["stdout_gzip_base64"] = base64.b64encode(gzip.compress(data, mtime=0)).decode()
+          pathlib.Path("receipt.json").write_text(json.dumps(summary, indent=2)+"\n")
+          PY
+      - name: Archive the bounded exact result on W112
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          receipt=research/lefttosolve/mo-364725/middle-order-eleven/scoped-closed33-hosted-receipt.json
+          for attempt in 1 2 3 4 5; do
+            git fetch -q --depth=1 origin research/math-fleet/w112
+            git checkout -q --detach FETCH_HEAD
+            if test -f "$receipt"; then
+              cmp "$receipt" "$RUNNER_TEMP/cap33/receipt.json"
+              exit
+            fi
+            cp "$RUNNER_TEMP/cap33/receipt.json" "$receipt"
+            git add "$receipt"
+            git commit -qm 'MO-364725: archive the finite ten-vertex cap-33 closed-core census (0 new proof holes)'
+            if git push -q origin HEAD:refs/heads/research/math-fleet/w112; then exit 0; fi
+          done
+          exit 1
