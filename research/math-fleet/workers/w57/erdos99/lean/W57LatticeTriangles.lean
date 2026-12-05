@@ -25,8 +25,13 @@ theorem card_tile (b : Index) : (tile b).card = 3 := by
 
 theorem anchor_color (z : Index) : color (anchor z) = 0 := by
   rcases z with ⟨i,j⟩
-  simp only [anchor, color]
-  split_ifs <;> (try dsimp) <;> omega
+  by_cases h0 : (i + 2*j) % 3 = 0
+  · simpa [anchor, color, h0] using h0
+  · by_cases h1 : (i + 2*j) % 3 = 1
+    · have hrem : ((i - 1) + 2*j) % 3 = 0 := by omega
+      simpa [anchor, color, h0, h1] using hrem
+    · have hrem : (i + 2*(j - 1)) % 3 = 0 := by omega
+      simpa [anchor, color, h0, h1] using hrem
 
 theorem mem_anchor_tile (z : Index) : z ∈ tile (anchor z) := by
   rcases z with ⟨i,j⟩
