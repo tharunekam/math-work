@@ -1,0 +1,1632 @@
+Erdős 132 — Lean research verification
+GitHub Actions job: https://github.com/tharunekam/math-work/actions/runs/47463191067/job/145493479798
+Run: 47463191067; job: 145493479798; conclusion: success
+Worker source commit: beff70a8695914a78be24037059c9505eb50743b
+Canonical upstream statement: b23e288fd2c864868bba6ea8c86c6627b1c3b482 statements/erdos-132.lean
+formal-conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Lean: 4.33.1
+Verified research modules: 66; successful module axiom/source audits: 66; distinct declarations with printed axiom reports: 358
+Observed axiom names: propext, Classical.choice, Quot.sound. The canonical statement contains the upstream placeholder. The unrestricted root has no solution verdict.
+
+Complete checker step, including source SHA-256, compilation, and audits (ANSI colors removed):
+
+2026-12-05T01:45:44.2789424Z ##[group]Run set -uo pipefail
+2026-12-05T01:45:44.2789950Z set -uo pipefail
+2026-12-05T01:45:44.2790282Z cd formal
+2026-12-05T01:45:44.2790556Z export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+2026-12-05T01:45:44.2791061Z packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+2026-12-05T01:45:44.2791500Z mkdir -p OMAStatements
+2026-12-05T01:45:44.2791857Z cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+2026-12-05T01:45:44.2792712Z lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
+2026-12-05T01:45:44.2793096Z failed=0
+2026-12-05T01:45:44.2798600Z for module in finite/TriangularModels ChordSpectrum SeparatedShell lines/GapCounting lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/OutlierChargeCore lines/Progression lines/SingleOutlier lines/RankBound lines/LinearBound incidence/IncidenceBudget incidence/CircleIncidence finite/PlanarGram finite/DiameterArc finite/HullDiameterIncidence finite/GramConnector finite/FrequencyBudget finite/FiveColors finite/Bridge finite/FiveObstruction finite/FiveMain finite/DiameterChart incidence/TwoLengthCover incidence/CoverMultiplicity finite/FiveCycle six/Geometry six/SixFrequency six/CycleOnSet six/SixMain diameter/EndpointChart diameter/EndpointEdges diameter/RefinedFiber diameter/DiameterCountBase diameter/DiameterCount diameter/AllDiameter seven/AnchorRatios seven/AnchorGram seven/EquilateralCode seven/SevenBezout seven/EquilateralCertificate seven/DiameterColumns seven/EquilateralTwo seven/SquareExtension seven/SquareDirections seven/SquareArms seven/TwoPattern seven/ReindexSquare seven/SquareChart seven/ScaledSquare seven/ThreePattern seven/QuadraticShapes seven/QuadraticMasks seven/RemainingAnchors seven/CenteredTriangleCode seven/CenteredMoments seven/ScaledMoments seven/TwoTripleBudget seven/CenteredTripleBound seven/RhombusCode seven/IrrationalCertificateCore seven/IrrationalAdjacent seven/IrrationalComplement seven/IrrationalGolden seven/GoldenNonfree; do
+2026-12-05T01:45:44.2804311Z   name="${module##*/}"
+2026-12-05T01:45:44.2804590Z   cp "$packet/$module.lean" "$name.lean" || exit 1
+2026-12-05T01:45:44.2805015Z   echo "::group::$name"
+2026-12-05T01:45:44.2805396Z   sha256sum "$name.lean"
+2026-12-05T01:45:44.2805662Z   echo "+ lean -o $name.olean $name.lean"
+2026-12-05T01:45:44.2806002Z   lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+2026-12-05T01:45:44.2806329Z   status=("${PIPESTATUS[@]}")
+2026-12-05T01:45:44.2806587Z   echo "Lean exit ${status[0]}"
+2026-12-05T01:45:44.2806921Z   if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+2026-12-05T01:45:44.2807710Z   python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+2026-12-05T01:45:44.2808106Z   echo "::endgroup::"
+2026-12-05T01:45:44.2808339Z done
+2026-12-05T01:45:44.2808626Z exit "$failed"
+2026-12-05T01:45:44.2841737Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T01:45:44.2842064Z ##[endgroup]
+2026-12-05T01:45:48.4400888Z OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`
+2026-12-05T01:45:48.5910044Z ##[group]TriangularModels
+2026-12-05T01:45:48.5921872Z 8d7e36371ce9c5e493c43213f30042419755574b0035fb82c358ccf51f0ca1e1  TriangularModels.lean
+2026-12-05T01:45:48.5922872Z + lean -o TriangularModels.olean TriangularModels.lean
+2026-12-05T01:45:49.3075579Z 'Erdos132.TriangularModels.triangular_counts' does not depend on any axioms
+2026-12-05T01:45:49.3076184Z 'Erdos132.TriangularModels.triangular_deletions' does not depend on any axioms
+2026-12-05T01:45:49.3076681Z 'Erdos132.TriangularModels.hexagram_counts' does not depend on any axioms
+2026-12-05T01:45:49.3272285Z Lean exit 0
+2026-12-05T01:45:49.3518503Z Axiom audit passed for TriangularModels.lean
+2026-12-05T01:45:49.3553413Z ##[endgroup]
+2026-12-05T01:45:49.3566052Z ##[group]ChordSpectrum
+2026-12-05T01:45:49.3577081Z 0682ab06c3a2ba5dc5d45eafc71d2455d6c6bcfa4fd94376f6f2b5c5ff5889bc  ChordSpectrum.lean
+2026-12-05T01:45:49.3578849Z + lean -o ChordSpectrum.olean ChordSpectrum.lean
+2026-12-05T01:45:50.9735826Z 'Erdos132.ChordSpectrum.common_midpoint_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:50.9736983Z 'Erdos132.ChordSpectrum.not_three_midpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:50.9738348Z 'Erdos132.ChordSpectrum.cosine_pair_ellipse' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:50.9739578Z 'Erdos132.ChordSpectrum.no_three_cosine_gaps' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:51.0322590Z Lean exit 0
+2026-12-05T01:45:51.0534009Z Axiom audit passed for ChordSpectrum.lean
+2026-12-05T01:45:51.0568831Z ##[endgroup]
+2026-12-05T01:45:51.0585318Z ##[group]SeparatedShell
+2026-12-05T01:45:51.0597440Z 099efee79c2c253a94ba7a90ef30ad5d9659cbd35f07616f7f1934dc18e56755  SeparatedShell.lean
+2026-12-05T01:45:51.0598384Z + lean -o SeparatedShell.olean SeparatedShell.lean
+2026-12-05T01:45:52.3433485Z 'Erdos132.SeparatedShell.covariogram_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:52.3853031Z Lean exit 0
+2026-12-05T01:45:52.4058529Z Axiom audit passed for SeparatedShell.lean
+2026-12-05T01:45:52.4095425Z ##[endgroup]
+2026-12-05T01:45:52.4106106Z ##[group]GapCounting
+2026-12-05T01:45:52.4117622Z df28a09d3bf7280a79f226d6331557fcc92956d4c00501abd556f02871a18eb5  GapCounting.lean
+2026-12-05T01:45:52.4118859Z + lean -o GapCounting.olean GapCounting.lean
+2026-12-05T01:45:54.1121887Z 'Erdos132.ChordSpectrum.bound_gap_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:54.1840211Z Lean exit 0
+2026-12-05T01:45:54.2045005Z Axiom audit passed for GapCounting.lean
+2026-12-05T01:45:54.2079882Z ##[endgroup]
+2026-12-05T01:45:54.2093283Z ##[group]CollinearRare
+2026-12-05T01:45:54.2104100Z 94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971  CollinearRare.lean
+2026-12-05T01:45:54.2105448Z + lean -o CollinearRare.olean CollinearRare.lean
+2026-12-05T01:45:57.7450848Z 'Erdos132.CollinearRare.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:57.7451566Z 'Erdos132.CollinearRare.ordered_edges_le_twice_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:57.7452274Z 'Erdos132.CollinearRare.multiplicity_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:57.7452906Z 'Erdos132.CollinearRare.rare_eq_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:57.7453513Z 'Erdos132.CollinearRare.pred_card_le_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:57.8916546Z Lean exit 0
+2026-12-05T01:45:57.9133540Z Axiom audit passed for CollinearRare.lean
+2026-12-05T01:45:57.9167564Z ##[endgroup]
+2026-12-05T01:45:57.9181933Z ##[group]LineOutliers
+2026-12-05T01:45:57.9193801Z c67addfa644fe1d9a8941dd522e4a2f9723d5e4effaaa2be72deecbd1a6b5c30  LineOutliers.lean
+2026-12-05T01:45:57.9194866Z + lean -o LineOutliers.olean LineOutliers.lean
+2026-12-05T01:45:59.2200644Z 'Erdos132.LineOutliers.line_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:59.2240010Z 'Erdos132.LineOutliers.line_outlier_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:45:59.2668105Z Lean exit 0
+2026-12-05T01:45:59.2877322Z Axiom audit passed for LineOutliers.lean
+2026-12-05T01:45:59.2911667Z ##[endgroup]
+2026-12-05T01:45:59.2925124Z ##[group]IncreasingCharges
+2026-12-05T01:45:59.2936785Z 0e9c00b995bd92650397c213ac2a0628ef7726baab3bffb96cdc8ce1d42d0baa  IncreasingCharges.lean
+2026-12-05T01:45:59.2938291Z + lean -o IncreasingCharges.olean IncreasingCharges.lean
+2026-12-05T01:46:00.2010884Z 'Erdos132.LineOutliers.increasing_charges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:00.2269610Z Lean exit 0
+2026-12-05T01:46:00.2478821Z Axiom audit passed for IncreasingCharges.lean
+2026-12-05T01:46:00.2516464Z ##[endgroup]
+2026-12-05T01:46:00.2527073Z ##[group]OutlierChargeCore
+2026-12-05T01:46:00.2538561Z baedfc4be32844bcff61373aed3aafbeab739c3de1c305ceb4b5d1993ab3a371  OutlierChargeCore.lean
+2026-12-05T01:46:00.2540327Z + lean -o OutlierChargeCore.olean OutlierChargeCore.lean
+2026-12-05T01:46:00.7104190Z 'Erdos132.OutlierCharge.frequent_endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:00.7110340Z 'Erdos132.OutlierCharge.triangular_lower' depends on axioms: [propext, Quot.sound]
+2026-12-05T01:46:00.7111543Z 'Erdos132.OutlierCharge.frequent_endpoint_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:00.7225491Z Lean exit 0
+2026-12-05T01:46:00.7433241Z Axiom audit passed for OutlierChargeCore.lean
+2026-12-05T01:46:00.7468405Z ##[endgroup]
+2026-12-05T01:46:00.7482426Z ##[group]Progression
+2026-12-05T01:46:00.7493637Z 18e96db3f474e6e3cf6e885046e81b569b955e68a856d195ed4a10492b167681  Progression.lean
+2026-12-05T01:46:00.7495028Z + lean -o Progression.olean Progression.lean
+2026-12-05T01:46:04.1539309Z 'Erdos132.CollinearRare.progression_attains' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:04.1540375Z 'Erdos132.CollinearRare.minRareCount_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:04.3020551Z Lean exit 0
+2026-12-05T01:46:04.3228769Z Axiom audit passed for Progression.lean
+2026-12-05T01:46:04.3262972Z ##[endgroup]
+2026-12-05T01:46:04.3277778Z ##[group]SingleOutlier
+2026-12-05T01:46:04.3290539Z 3447b70c35dc34cb9d39bdbbcc865e86a09677f5d0d98a051a80cf5104de0647  SingleOutlier.lean
+2026-12-05T01:46:04.3292183Z + lean -o SingleOutlier.olean SingleOutlier.lean
+2026-12-05T01:46:07.6055086Z 'Erdos132.LineOutliers.all_rare_one_outlier' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:07.7528756Z Lean exit 0
+2026-12-05T01:46:07.7734676Z Axiom audit passed for SingleOutlier.lean
+2026-12-05T01:46:07.7769554Z ##[endgroup]
+2026-12-05T01:46:07.7784648Z ##[group]RankBound
+2026-12-05T01:46:07.7797324Z 4c938ee17438ba9a186c9e0585d70fb5add85ed72bd09275d9737f13cd144d70  RankBound.lean
+2026-12-05T01:46:07.7799422Z + lean -o RankBound.olean RankBound.lean
+2026-12-05T01:46:11.5377224Z 'Erdos132.LineOutliers.rare_count_with_outliers' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:11.6861086Z Lean exit 0
+2026-12-05T01:46:11.7069955Z Axiom audit passed for RankBound.lean
+2026-12-05T01:46:11.7104723Z ##[endgroup]
+2026-12-05T01:46:11.7122227Z ##[group]LinearBound
+2026-12-05T01:46:11.7132023Z d932dbc4b80f3e59e584382f89d9989ef6056f538342a9eca8fc14e0ab9eaed0  LinearBound.lean
+2026-12-05T01:46:11.7133829Z + lean -o LinearBound.olean LinearBound.lean
+2026-12-05T01:46:16.0989685Z 'Erdos132.LineOutliers.rare_count_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:16.2472305Z Lean exit 0
+2026-12-05T01:46:16.2678850Z Axiom audit passed for LinearBound.lean
+2026-12-05T01:46:16.2713564Z ##[endgroup]
+2026-12-05T01:46:16.2779349Z ##[group]IncidenceBudget
+2026-12-05T01:46:16.2790586Z d3c47dc0e057f56c137f1783eccda58eced8e5c7706c59e4c0e734246e157d7b  IncidenceBudget.lean
+2026-12-05T01:46:16.2791909Z + lean -o IncidenceBudget.olean IncidenceBudget.lean
+2026-12-05T01:46:16.9900744Z 'Erdos132.IncidenceBudget.sum_card_le_union_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:16.9901779Z 'Erdos132.IncidenceBudget.sum_card_le_ambient_add_twice_choose' depends on axioms: [propext,
+2026-12-05T01:46:16.9902420Z  Classical.choice,
+2026-12-05T01:46:16.9902700Z  Quot.sound]
+2026-12-05T01:46:17.0186235Z Lean exit 0
+2026-12-05T01:46:17.0406558Z Axiom audit passed for IncidenceBudget.lean
+2026-12-05T01:46:17.0441872Z ##[endgroup]
+2026-12-05T01:46:17.0455771Z ##[group]CircleIncidence
+2026-12-05T01:46:17.0469279Z 2f9282e2ed6d16fec21e0676a37f97f1acbdd131a50d7af4610f0b4285ac4207  CircleIncidence.lean
+2026-12-05T01:46:17.0470412Z + lean -o CircleIncidence.olean CircleIncidence.lean
+2026-12-05T01:46:18.2804429Z 'Erdos132.CircleIncidence.overlap_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:18.2805694Z 'Erdos132.CircleIncidence.total_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:18.2806481Z 'Erdos132.CircleIncidence.total_indexed_incidence_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:18.3253373Z Lean exit 0
+2026-12-05T01:46:18.3460329Z Axiom audit passed for CircleIncidence.lean
+2026-12-05T01:46:18.3495502Z ##[endgroup]
+2026-12-05T01:46:18.3509255Z ##[group]PlanarGram
+2026-12-05T01:46:18.3520118Z 9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9  PlanarGram.lean
+2026-12-05T01:46:18.3521484Z + lean -o PlanarGram.olean PlanarGram.lean
+2026-12-05T01:46:20.5230880Z 'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:20.5231646Z 'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:20.5232356Z 'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:20.5702280Z Lean exit 0
+2026-12-05T01:46:20.5909207Z Axiom audit passed for PlanarGram.lean
+2026-12-05T01:46:20.5943958Z ##[endgroup]
+2026-12-05T01:46:20.5958774Z ##[group]DiameterArc
+2026-12-05T01:46:20.5970919Z 91f94ca219981fff71c1c20028782e12a3e67f322ef9aa478e066e8652c9331d  DiameterArc.lean
+2026-12-05T01:46:20.5972320Z + lean -o DiameterArc.olean DiameterArc.lean
+2026-12-05T01:46:24.9292779Z 'Erdos132.DiameterArc.middle_not_farthest' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:24.9759498Z Lean exit 0
+2026-12-05T01:46:24.9966724Z Axiom audit passed for DiameterArc.lean
+2026-12-05T01:46:25.0005581Z ##[endgroup]
+2026-12-05T01:46:25.0015779Z ##[group]HullDiameterIncidence
+2026-12-05T01:46:25.0028299Z cafdaddcd94619a53291dfb2fa12dcf7b07a92637a51400ddfc2e06f0bb6af07  HullDiameterIncidence.lean
+2026-12-05T01:46:25.0029440Z + lean -o HullDiameterIncidence.olean HullDiameterIncidence.lean
+2026-12-05T01:46:27.0307884Z 'Erdos132.DiameterArc.horizontal_diameter_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:27.0778288Z Lean exit 0
+2026-12-05T01:46:27.0987397Z Axiom audit passed for HullDiameterIncidence.lean
+2026-12-05T01:46:27.1022221Z ##[endgroup]
+2026-12-05T01:46:27.1036233Z ##[group]GramConnector
+2026-12-05T01:46:27.1048020Z aea1caf4bae56968eeb5b3a43e066136a7e9ca11de7a20c03f493d210c438d0e  GramConnector.lean
+2026-12-05T01:46:27.1049388Z + lean -o GramConnector.olean GramConnector.lean
+2026-12-05T01:46:28.3437889Z 'Erdos132.PlanarGram.not_three_common' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:28.3438868Z 'Erdos132.PlanarGram.gramPolynomial_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:28.3439939Z 'Erdos132.PlanarGram.gram_at_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:28.3894094Z Lean exit 0
+2026-12-05T01:46:28.4099277Z Axiom audit passed for GramConnector.lean
+2026-12-05T01:46:28.4135623Z ##[endgroup]
+2026-12-05T01:46:28.4147077Z ##[group]FrequencyBudget
+2026-12-05T01:46:28.4158451Z 18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b  FrequencyBudget.lean
+2026-12-05T01:46:28.4160217Z + lean -o FrequencyBudget.olean FrequencyBudget.lean
+2026-12-05T01:46:31.6887129Z 'Erdos132.FrequencyBudget.frequent_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:31.6887867Z 'Erdos132.FrequencyBudget.distinct_lt_rare_add_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:31.8360183Z Lean exit 0
+2026-12-05T01:46:31.8574722Z Axiom audit passed for FrequencyBudget.lean
+2026-12-05T01:46:31.8609343Z ##[endgroup]
+2026-12-05T01:46:31.8623145Z ##[group]FiveColors
+2026-12-05T01:46:31.8634557Z 4701cd9001e655d5d6279df7f11077f263555b5cd0eddcbf30c87865ba524ab6  FiveColors.lean
+2026-12-05T01:46:31.8635441Z + lean -o FiveColors.olean FiveColors.lean
+2026-12-05T01:46:49.1247731Z 'Erdos132.FiveColors.exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:49.1757246Z Lean exit 0
+2026-12-05T01:46:49.1968106Z Axiom audit passed for FiveColors.lean
+2026-12-05T01:46:49.2006247Z ##[endgroup]
+2026-12-05T01:46:49.2019449Z ##[group]Bridge
+2026-12-05T01:46:49.2032091Z 2565aeaf4cfbeca4f55878430c14545f936b7e5f974b22de7b68c9a159ff11da  Bridge.lean
+2026-12-05T01:46:49.2033246Z + lean -o Bridge.olean Bridge.lean
+2026-12-05T01:46:52.6510790Z Bridge.lean:14:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-05T01:46:52.6511785Z 'Erdos132.FiveBridge.five_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:52.7977085Z Lean exit 0
+2026-12-05T01:46:52.8201599Z Axiom audit passed for Bridge.lean
+2026-12-05T01:46:52.8237081Z ##[endgroup]
+2026-12-05T01:46:52.8251560Z ##[group]FiveObstruction
+2026-12-05T01:46:52.8262630Z 9a48e0752630e56d46124a503ccd88f411cc83ddcbc9c72acf21a5263f2968ca  FiveObstruction.lean
+2026-12-05T01:46:52.8263962Z + lean -o FiveObstruction.olean FiveObstruction.lean
+2026-12-05T01:46:54.4466163Z FiveObstruction.lean:40:55: warning: This simp argument is unused:
+2026-12-05T01:46:54.4466712Z   ha.ne'
+2026-12-05T01:46:54.4466866Z 
+2026-12-05T01:46:54.4467011Z Hint: Omit it from the simp argument list.
+2026-12-05T01:46:54.4467393Z   [apply] simp [w, weight, e, x]
+2026-12-05T01:46:54.4467645Z 
+2026-12-05T01:46:54.4467922Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-05T01:46:54.4468692Z FiveObstruction.lean:40:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4469313Z 
+2026-12-05T01:46:54.4469630Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4470384Z FiveObstruction.lean:49:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4470836Z 
+2026-12-05T01:46:54.4471127Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4471854Z FiveObstruction.lean:50:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4472309Z 
+2026-12-05T01:46:54.4472601Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4473342Z FiveObstruction.lean:51:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4473795Z 
+2026-12-05T01:46:54.4474099Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4474828Z FiveObstruction.lean:52:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4475272Z 
+2026-12-05T01:46:54.4475570Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4476304Z FiveObstruction.lean:53:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4476759Z 
+2026-12-05T01:46:54.4477051Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4477799Z FiveObstruction.lean:54:52: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+2026-12-05T01:46:54.4478237Z 
+2026-12-05T01:46:54.4478535Z Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+2026-12-05T01:46:54.4479482Z 'Erdos132.FiveColors.no_five_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:54.5103761Z Lean exit 0
+2026-12-05T01:46:54.5309261Z Axiom audit passed for FiveObstruction.lean
+2026-12-05T01:46:54.5348919Z ##[endgroup]
+2026-12-05T01:46:54.5361080Z ##[group]FiveMain
+2026-12-05T01:46:54.5372173Z a1f2c5af855aea1bdeee43fe5eaad5857dbd46d77578cf99c953a9494afcabe0  FiveMain.lean
+2026-12-05T01:46:54.5373325Z + lean -o FiveMain.olean FiveMain.lean
+2026-12-05T01:46:57.6321864Z 'Erdos132.FiveSites.two_rare_of_card_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:57.7791645Z Lean exit 0
+2026-12-05T01:46:57.7998714Z Axiom audit passed for FiveMain.lean
+2026-12-05T01:46:57.8033779Z ##[endgroup]
+2026-12-05T01:46:57.8049649Z ##[group]DiameterChart
+2026-12-05T01:46:57.8062384Z e3560854258d89c4ffe66567bc93dec479f8f3018c744a69522fd2cdad297d4e  DiameterChart.lean
+2026-12-05T01:46:57.8063633Z + lean -o DiameterChart.olean DiameterChart.lean
+2026-12-05T01:46:58.9716541Z 'Erdos132.DiameterArc.diameter_fiber_of_support_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:46:59.0172735Z Lean exit 0
+2026-12-05T01:46:59.0380876Z Axiom audit passed for DiameterChart.lean
+2026-12-05T01:46:59.0415942Z ##[endgroup]
+2026-12-05T01:46:59.0430097Z ##[group]TwoLengthCover
+2026-12-05T01:46:59.0441456Z 043701c1cefe56983e9ca6254ca5cc6b700d5f79e082b839b3303c8486837f15  TwoLengthCover.lean
+2026-12-05T01:46:59.0442649Z + lean -o TwoLengthCover.olean TwoLengthCover.lean
+2026-12-05T01:47:00.3273302Z 'Erdos132.TwoLengthCover.ordered_pair_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:00.3725540Z Lean exit 0
+2026-12-05T01:47:00.3937874Z Axiom audit passed for TwoLengthCover.lean
+2026-12-05T01:47:00.3972441Z ##[endgroup]
+2026-12-05T01:47:00.3986459Z ##[group]CoverMultiplicity
+2026-12-05T01:47:00.3998814Z a158eebf0f0fbc00cbcdbb7246430c9d5f865b09683612155a80e6da4f43e47c  CoverMultiplicity.lean
+2026-12-05T01:47:00.4000127Z + lean -o CoverMultiplicity.olean CoverMultiplicity.lean
+2026-12-05T01:47:03.5967270Z 'Erdos132.TwoLengthCover.two_frequent_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:03.5968761Z 'Erdos132.TwoLengthCover.two_frequent_cover_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:03.7506702Z Lean exit 0
+2026-12-05T01:47:03.7721879Z Axiom audit passed for CoverMultiplicity.lean
+2026-12-05T01:47:03.7757141Z ##[endgroup]
+2026-12-05T01:47:03.7771286Z ##[group]FiveCycle
+2026-12-05T01:47:03.7782961Z 61ddce6a0da9a4a691934d4f7fc585b20182eed9bbd76dfb053d2260fcfc3ace  FiveCycle.lean
+2026-12-05T01:47:03.7784063Z + lean -o FiveCycle.olean FiveCycle.lean
+2026-12-05T01:47:17.6028617Z 'Erdos132.FiveColors.cycle_of_five_light' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:17.6725294Z Lean exit 0
+2026-12-05T01:47:17.6935923Z Axiom audit passed for FiveCycle.lean
+2026-12-05T01:47:17.6971055Z ##[endgroup]
+2026-12-05T01:47:17.6985599Z ##[group]Geometry
+2026-12-05T01:47:17.6997925Z 7883fe051b6d6f6372197d2c63c40c9b7620c5a471a5cc3a895765a7105155c9  Geometry.lean
+2026-12-05T01:47:17.6999033Z + lean -o Geometry.olean Geometry.lean
+2026-12-05T01:47:21.1302236Z Geometry.lean:13:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-05T01:47:21.1303121Z Geometry.lean:18:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-05T01:47:21.1304198Z 'Erdos132.SixGeometry.collinear_of_equidistant' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:21.1305386Z 'Erdos132.SixGeometry.no_two_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:21.1306481Z 'Erdos132.SixGeometry.no_six_almost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:21.2787937Z Lean exit 0
+2026-12-05T01:47:21.3006336Z Axiom audit passed for Geometry.lean
+2026-12-05T01:47:21.3040865Z ##[endgroup]
+2026-12-05T01:47:21.3054512Z ##[group]SixFrequency
+2026-12-05T01:47:21.3065989Z b2c1af6db97f2b6399ef86b1b342effe0f5a53566590ff1ee0c422037b24b97d  SixFrequency.lean
+2026-12-05T01:47:21.3067381Z + lean -o SixFrequency.olean SixFrequency.lean
+2026-12-05T01:47:24.8345470Z 'Erdos132.SixFrequency.almost_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:24.9858477Z Lean exit 0
+2026-12-05T01:47:25.0075777Z Axiom audit passed for SixFrequency.lean
+2026-12-05T01:47:25.0110057Z ##[endgroup]
+2026-12-05T01:47:25.0124090Z ##[group]CycleOnSet
+2026-12-05T01:47:25.0135079Z fab4b514c9583f42c75e3a48bce17ab3134616250a37fd562917fec610aa8dba  CycleOnSet.lean
+2026-12-05T01:47:25.0135900Z + lean -o CycleOnSet.olean CycleOnSet.lean
+2026-12-05T01:47:28.8066706Z CycleOnSet.lean:10:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-05T01:47:28.8067802Z CycleOnSet.lean:16:2: warning: `@[expose]` has no effect outside a `module` file
+2026-12-05T01:47:28.8068978Z 'Erdos132.CycleOnSet.classifier_to_finset' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:28.9562170Z Lean exit 0
+2026-12-05T01:47:28.9780790Z Axiom audit passed for CycleOnSet.lean
+2026-12-05T01:47:28.9816993Z ##[endgroup]
+2026-12-05T01:47:28.9827224Z ##[group]SixMain
+2026-12-05T01:47:28.9838477Z c62326393cee638d4527ec40d7b3301ea3d3e806b0c764f20eb3bbc890d6a86d  SixMain.lean
+2026-12-05T01:47:28.9840185Z + lean -o SixMain.olean SixMain.lean
+2026-12-05T01:47:32.0951416Z 'Erdos132.SixSites.two_rare_of_card_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:32.2435260Z Lean exit 0
+2026-12-05T01:47:32.2643087Z Axiom audit passed for SixMain.lean
+2026-12-05T01:47:32.2678959Z ##[endgroup]
+2026-12-05T01:47:32.2692150Z ##[group]EndpointChart
+2026-12-05T01:47:32.2707224Z 6895e45b611c3ec53e54b8fe7a299dc2e693159385b72d19b6e5637ef4b06d49  EndpointChart.lean
+2026-12-05T01:47:32.2708022Z + lean -o EndpointChart.olean EndpointChart.lean
+2026-12-05T01:47:34.5254510Z 'Erdos132.DiameterArc.support_chart_of_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:34.5721639Z Lean exit 0
+2026-12-05T01:47:34.5929408Z Axiom audit passed for EndpointChart.lean
+2026-12-05T01:47:34.5964052Z ##[endgroup]
+2026-12-05T01:47:34.5977153Z ##[group]EndpointEdges
+2026-12-05T01:47:34.5987869Z 3034326a19c7b77ea75c10ead86cb4016e9536a1d63f27fe80a6faafffd65787  EndpointEdges.lean
+2026-12-05T01:47:34.5989736Z + lean -o EndpointEdges.olean EndpointEdges.lean
+2026-12-05T01:47:35.7580786Z 'Erdos132.DiameterArc.subdiameter_edges_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:35.8041739Z Lean exit 0
+2026-12-05T01:47:35.8247858Z Axiom audit passed for EndpointEdges.lean
+2026-12-05T01:47:35.8283048Z ##[endgroup]
+2026-12-05T01:47:35.8296307Z ##[group]RefinedFiber
+2026-12-05T01:47:35.8307209Z ae073253ca294194289c7ab43407ec7f078ababd19c97ba6ffc35bcf27776fa8  RefinedFiber.lean
+2026-12-05T01:47:35.8308899Z + lean -o RefinedFiber.olean RefinedFiber.lean
+2026-12-05T01:47:37.8512656Z 'Erdos132.DiameterArc.horizontal_diameter_fiber_other' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:37.8513449Z 'Erdos132.DiameterArc.diameter_fiber_other_of_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:37.8967774Z Lean exit 0
+2026-12-05T01:47:37.9186013Z Axiom audit passed for RefinedFiber.lean
+2026-12-05T01:47:37.9221740Z ##[endgroup]
+2026-12-05T01:47:37.9237479Z ##[group]DiameterCountBase
+2026-12-05T01:47:37.9247535Z 64d1112f28e69f944e01cde9d5e6ac70c14f025f08a49385d8992e133867fa49  DiameterCountBase.lean
+2026-12-05T01:47:37.9249361Z + lean -o DiameterCountBase.olean DiameterCountBase.lean
+2026-12-05T01:47:39.2789631Z 'Erdos132.DiameterArc.diameter_edges_of_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:39.3235588Z Lean exit 0
+2026-12-05T01:47:39.3442092Z Axiom audit passed for DiameterCountBase.lean
+2026-12-05T01:47:39.3475818Z ##[endgroup]
+2026-12-05T01:47:39.3488987Z ##[group]DiameterCount
+2026-12-05T01:47:39.3499695Z 43a4fca7505620cef7e94b305434ec0f182de08f60b3d551b5425e6a6928b4fa  DiameterCount.lean
+2026-12-05T01:47:39.3500890Z + lean -o DiameterCount.olean DiameterCount.lean
+2026-12-05T01:47:40.4401159Z 'Erdos132.DiameterArc.diameter_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:40.4858068Z Lean exit 0
+2026-12-05T01:47:40.5065589Z Axiom audit passed for DiameterCount.lean
+2026-12-05T01:47:40.5100752Z ##[endgroup]
+2026-12-05T01:47:40.5114768Z ##[group]AllDiameter
+2026-12-05T01:47:40.5126030Z 4c326cbfe5279516c553e1e09883e7a78bb09689c6624a4b5e62f326ffd7f1d5  AllDiameter.lean
+2026-12-05T01:47:40.5126794Z + lean -o AllDiameter.olean AllDiameter.lean
+2026-12-05T01:47:43.8159803Z 'Erdos132.DiameterArc.one_le_rare_of_two_le_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:43.8160827Z 'Erdos132.DiameterArc.all_rare_of_diameter_spanning' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:43.8161781Z 'Erdos132.DiameterArc.twice_rare_ge_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:43.9653554Z Lean exit 0
+2026-12-05T01:47:43.9873911Z Axiom audit passed for AllDiameter.lean
+2026-12-05T01:47:43.9909321Z ##[endgroup]
+2026-12-05T01:47:43.9925926Z ##[group]AnchorRatios
+2026-12-05T01:47:43.9934754Z 6800422575bf300762a4b81db8ab3359b0574263dbd83d6798785fc0e6fe8bb2  AnchorRatios.lean
+2026-12-05T01:47:43.9936284Z + lean -o AnchorRatios.olean AnchorRatios.lean
+2026-12-05T01:47:46.1491879Z 'Erdos132.Seven.four_anchor_ratios' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:46.2120654Z Lean exit 0
+2026-12-05T01:47:46.2331905Z Axiom audit passed for AnchorRatios.lean
+2026-12-05T01:47:46.2370097Z ##[endgroup]
+2026-12-05T01:47:46.2380954Z ##[group]AnchorGram
+2026-12-05T01:47:46.2393003Z 4d652de0770b66bf6d4f3715dc62fcd47b602fcb5aa1be8867ccf29ae8dcee90  AnchorGram.lean
+2026-12-05T01:47:46.2394363Z + lean -o AnchorGram.olean AnchorGram.lean
+2026-12-05T01:47:48.3266323Z 'Erdos132.Seven.extension_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:48.3267021Z 'Erdos132.Seven.pair_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:48.3739389Z Lean exit 0
+2026-12-05T01:47:48.3943676Z Axiom audit passed for AnchorGram.lean
+2026-12-05T01:47:48.3979490Z ##[endgroup]
+2026-12-05T01:47:48.3993029Z ##[group]EquilateralCode
+2026-12-05T01:47:48.4004340Z 7de4547cad32fc1eb682f7f7c8d3c9c249615d55e2faf5bbda114a62b8c3c973  EquilateralCode.lean
+2026-12-05T01:47:48.4006245Z + lean -o EquilateralCode.olean EquilateralCode.lean
+2026-12-05T01:47:49.8053196Z 'Erdos132.Seven.equilateral_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:49.8684007Z Lean exit 0
+2026-12-05T01:47:49.8891246Z Axiom audit passed for EquilateralCode.lean
+2026-12-05T01:47:49.8925674Z ##[endgroup]
+2026-12-05T01:47:49.8941645Z ##[group]SevenBezout
+2026-12-05T01:47:49.8955212Z 33930b32017b4d2e559553ae376429a961487f226a1a20726f56c409124b0690  SevenBezout.lean
+2026-12-05T01:47:49.8956698Z + lean -o SevenBezout.olean SevenBezout.lean
+2026-12-05T01:47:51.3326006Z 'Erdos132.Seven.bezout_excludes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:51.3328357Z 'Erdos132.Seven.seven_polynomial_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:51.3329221Z 'Erdos132.Seven.seven_polynomial_exclusion_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:51.3330249Z 'Erdos132.Seven.admissible_product_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:51.3798738Z Lean exit 0
+2026-12-05T01:47:51.4007593Z Axiom audit passed for SevenBezout.lean
+2026-12-05T01:47:51.4042408Z ##[endgroup]
+2026-12-05T01:47:51.4055914Z ##[group]EquilateralCertificate
+2026-12-05T01:47:51.4066875Z f3c7b2c543903541708ea00475b30ea071bb6b601f64412f1456d1279dee2812  EquilateralCertificate.lean
+2026-12-05T01:47:51.4068237Z + lean -o EquilateralCertificate.olean EquilateralCertificate.lean
+2026-12-05T01:47:52.5601125Z 'Erdos132.Seven.equilateral_two_codes_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:52.6048161Z Lean exit 0
+2026-12-05T01:47:52.6264384Z Axiom audit passed for EquilateralCertificate.lean
+2026-12-05T01:47:52.6299872Z ##[endgroup]
+2026-12-05T01:47:52.6312906Z ##[group]DiameterColumns
+2026-12-05T01:47:52.6325134Z 38276b3ed22d7dadf65e42551e90332ed0de62c40da1a41402940b1931eb9a8c  DiameterColumns.lean
+2026-12-05T01:47:52.6326232Z + lean -o DiameterColumns.olean DiameterColumns.lean
+2026-12-05T01:47:54.3083671Z 'Erdos132.Seven.central_ordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:54.3090700Z 'Erdos132.Seven.no_two_central_diameter_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:54.3091888Z 'Erdos132.Seven.three_column_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:54.3697956Z Lean exit 0
+2026-12-05T01:47:54.3905270Z Axiom audit passed for DiameterColumns.lean
+2026-12-05T01:47:54.3940296Z ##[endgroup]
+2026-12-05T01:47:54.3953340Z ##[group]EquilateralTwo
+2026-12-05T01:47:54.3964881Z a40072aaa14f224fd026617983a902a63b95f140eade54b6227939c054ae0f48  EquilateralTwo.lean
+2026-12-05T01:47:54.3966120Z + lean -o EquilateralTwo.olean EquilateralTwo.lean
+2026-12-05T01:47:56.8710266Z 'Erdos132.Seven.equilateral_two_single' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:56.8711518Z 'Erdos132.Seven.equilateral_two_no_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:56.9174931Z Lean exit 0
+2026-12-05T01:47:56.9380499Z Axiom audit passed for EquilateralTwo.lean
+2026-12-05T01:47:56.9415001Z ##[endgroup]
+2026-12-05T01:47:56.9428652Z ##[group]SquareExtension
+2026-12-05T01:47:56.9441216Z f1844353ddd7120ac40aad9d73bfcaf77bd3e52c4e24098a2b9f8d05290e321f  SquareExtension.lean
+2026-12-05T01:47:56.9442801Z + lean -o SquareExtension.olean SquareExtension.lean
+2026-12-05T01:47:59.3087120Z 'Erdos132.Seven.square_opposite_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:59.3088335Z 'Erdos132.Seven.square_code_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:59.3089329Z 'Erdos132.Seven.square_code_bisector' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:47:59.3557924Z Lean exit 0
+2026-12-05T01:47:59.3762468Z Axiom audit passed for SquareExtension.lean
+2026-12-05T01:47:59.3796952Z ##[endgroup]
+2026-12-05T01:47:59.3810824Z ##[group]SquareDirections
+2026-12-05T01:47:59.3821645Z 1ed7db8118a4ac8cc0db7bb33ce8f4c5b26e1ecccee4f65d36008de7a0813913  SquareDirections.lean
+2026-12-05T01:47:59.3823358Z + lean -o SquareDirections.olean SquareDirections.lean
+2026-12-05T01:48:00.8540265Z 'Erdos132.Seven.three_arms_opposite' depends on axioms: [propext]
+2026-12-05T01:48:00.8541059Z 'Erdos132.Seven.opposite_arm_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:00.8541941Z 'Erdos132.Seven.three_arms_opposite_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:00.9167143Z Lean exit 0
+2026-12-05T01:48:00.9374792Z Axiom audit passed for SquareDirections.lean
+2026-12-05T01:48:00.9409277Z ##[endgroup]
+2026-12-05T01:48:00.9424297Z ##[group]SquareArms
+2026-12-05T01:48:00.9436881Z 01eca193f01e406428d57eaeba781ef0b679ca575e78aaadbfd3e305fc4a79f6  SquareArms.lean
+2026-12-05T01:48:00.9438841Z + lean -o SquareArms.olean SquareArms.lean
+2026-12-05T01:48:03.4215856Z 'Erdos132.Seven.square_bisector_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:03.4220514Z 'Erdos132.Seven.square_seven_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:03.4870035Z Lean exit 0
+2026-12-05T01:48:03.5076157Z Axiom audit passed for SquareArms.lean
+2026-12-05T01:48:03.5111151Z ##[endgroup]
+2026-12-05T01:48:03.5124138Z ##[group]TwoPattern
+2026-12-05T01:48:03.5136040Z e113e062f12f8198e8195674b529554a4e6eed91678e7104c1942cb4ed9c7a33  TwoPattern.lean
+2026-12-05T01:48:03.5137177Z + lean -o TwoPattern.olean TwoPattern.lean
+2026-12-05T01:48:05.4297782Z 'Erdos132.Seven.two_gram_iff_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:05.4298963Z 'Erdos132.Seven.two_anchor_long_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:05.4918923Z Lean exit 0
+2026-12-05T01:48:05.5125879Z Axiom audit passed for TwoPattern.lean
+2026-12-05T01:48:05.5160586Z ##[endgroup]
+2026-12-05T01:48:05.5173350Z ##[group]ReindexSquare
+2026-12-05T01:48:05.5184549Z 4fa6e68a43952492a16c74441b53042ee0820f85e7782eda6dba8dc8945e189f  ReindexSquare.lean
+2026-12-05T01:48:05.5185968Z + lean -o ReindexSquare.olean ReindexSquare.lean
+2026-12-05T01:48:06.9601046Z 'Erdos132.Seven.reindex_ratio_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:07.0235034Z Lean exit 0
+2026-12-05T01:48:07.0443921Z Axiom audit passed for ReindexSquare.lean
+2026-12-05T01:48:07.0479537Z ##[endgroup]
+2026-12-05T01:48:07.0494700Z ##[group]SquareChart
+2026-12-05T01:48:07.0507244Z 879f8ed1c58fdaebf604fc56536b2bb0f59a3243e5e6fcd4979570ca0b993e7e  SquareChart.lean
+2026-12-05T01:48:07.0508274Z + lean -o SquareChart.olean SquareChart.lean
+2026-12-05T01:48:08.3650188Z 'Erdos132.Seven.square_chart_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:08.3651223Z 'Erdos132.Seven.square_chart_corners' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:08.4109470Z Lean exit 0
+2026-12-05T01:48:08.4318503Z Axiom audit passed for SquareChart.lean
+2026-12-05T01:48:08.4353835Z ##[endgroup]
+2026-12-05T01:48:08.4367674Z ##[group]ScaledSquare
+2026-12-05T01:48:08.4380344Z a7b23aa7db9e698f07ee221e89ea073feb8f61b1a68f4d85be8316b146d892ec  ScaledSquare.lean
+2026-12-05T01:48:08.4381532Z + lean -o ScaledSquare.olean ScaledSquare.lean
+2026-12-05T01:48:09.9779942Z 'Erdos132.Seven.scaled_square_seven_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:09.9781560Z 'Erdos132.Seven.ratio_two_seven_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:10.0415062Z Lean exit 0
+2026-12-05T01:48:10.0622897Z Axiom audit passed for ScaledSquare.lean
+2026-12-05T01:48:10.0657610Z ##[endgroup]
+2026-12-05T01:48:10.0670540Z ##[group]ThreePattern
+2026-12-05T01:48:10.0682877Z 9dc7391bf972b59cca4a6e108f9c2dbc6e3b990406fbe09393fe1367edcfb7a3  ThreePattern.lean
+2026-12-05T01:48:10.0684024Z + lean -o ThreePattern.olean ThreePattern.lean
+2026-12-05T01:48:12.7864412Z 'Erdos132.Seven.three_gram_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:12.7865051Z 'Erdos132.Seven.three_anchor_patterns' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:12.8483377Z Lean exit 0
+2026-12-05T01:48:12.8699434Z Axiom audit passed for ThreePattern.lean
+2026-12-05T01:48:12.8737217Z ##[endgroup]
+2026-12-05T01:48:12.8747861Z ##[group]QuadraticShapes
+2026-12-05T01:48:12.8759980Z 48207c727dee35fea460d62ee9f5d138c00d1d0ff217bc2b91b62998a033e348  QuadraticShapes.lean
+2026-12-05T01:48:12.8761044Z + lean -o QuadraticShapes.olean QuadraticShapes.lean
+2026-12-05T01:48:14.4604135Z 'Erdos132.Seven.square_root_three_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:14.4604962Z 'Erdos132.Seven.golden_ratio_shapes' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:14.5063609Z Lean exit 0
+2026-12-05T01:48:14.5277656Z Axiom audit passed for QuadraticShapes.lean
+2026-12-05T01:48:14.5314324Z ##[endgroup]
+2026-12-05T01:48:14.5325490Z ##[group]QuadraticMasks
+2026-12-05T01:48:14.5336873Z f6fe2712be8db71e162dda3e29204f2c97f08a7a924f675b9162cb6822cb7861  QuadraticMasks.lean
+2026-12-05T01:48:14.5338186Z + lean -o QuadraticMasks.olean QuadraticMasks.lean
+2026-12-05T01:48:16.5927121Z 'Erdos132.Seven.adjacent_pair_mask' depends on axioms: [propext]
+2026-12-05T01:48:16.5960313Z 'Erdos132.Seven.complement_adjacent_pair_mask' depends on axioms: [propext]
+2026-12-05T01:48:16.5960846Z 'Erdos132.Seven.four_vertex_path_mask' depends on axioms: [propext]
+2026-12-05T01:48:16.6545628Z Lean exit 0
+2026-12-05T01:48:16.6752847Z Axiom audit passed for QuadraticMasks.lean
+2026-12-05T01:48:16.6790634Z ##[endgroup]
+2026-12-05T01:48:16.6801600Z ##[group]RemainingAnchors
+2026-12-05T01:48:16.6813442Z d8248985136ed90a433d9965e6b05a5f576c577d50eedb605d1e0e9618a5be04  RemainingAnchors.lean
+2026-12-05T01:48:16.6815060Z + lean -o RemainingAnchors.olean RemainingAnchors.lean
+2026-12-05T01:48:18.0362980Z 'Erdos132.Seven.root_three_anchor_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:18.0364052Z 'Erdos132.Seven.golden_anchor_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:18.0975852Z Lean exit 0
+2026-12-05T01:48:18.1181513Z Axiom audit passed for RemainingAnchors.lean
+2026-12-05T01:48:18.1218441Z ##[endgroup]
+2026-12-05T01:48:18.1230035Z ##[group]CenteredTriangleCode
+2026-12-05T01:48:18.1241252Z 803fda6887c8f41548b41ba62ed21655b2c91bbd7bacda5219e73fb58274abde  CenteredTriangleCode.lean
+2026-12-05T01:48:18.1242825Z + lean -o CenteredTriangleCode.olean CenteredTriangleCode.lean
+2026-12-05T01:48:21.2479586Z 'Erdos132.Seven.centered_triangle_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:21.3112754Z Lean exit 0
+2026-12-05T01:48:21.3318829Z Axiom audit passed for CenteredTriangleCode.lean
+2026-12-05T01:48:21.3356045Z ##[endgroup]
+2026-12-05T01:48:21.3366170Z ##[group]CenteredMoments
+2026-12-05T01:48:21.3378451Z e4ca6998b0626e36704237bc806ef5aace7707da7c18da2d19823618d14dde9e  CenteredMoments.lean
+2026-12-05T01:48:21.3379678Z + lean -o CenteredMoments.olean CenteredMoments.lean
+2026-12-05T01:48:22.7438706Z 'Erdos132.Seven.centered_triangle_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:22.7896372Z Lean exit 0
+2026-12-05T01:48:22.8102982Z Axiom audit passed for CenteredMoments.lean
+2026-12-05T01:48:22.8140081Z ##[endgroup]
+2026-12-05T01:48:22.8150517Z ##[group]ScaledMoments
+2026-12-05T01:48:22.8162008Z b2de9f3c356131f1c42c354a87b6cbc2bc52cdc3d32aab65f43df7396a180578  ScaledMoments.lean
+2026-12-05T01:48:22.8163437Z + lean -o ScaledMoments.olean ScaledMoments.lean
+2026-12-05T01:48:23.9721004Z 'Erdos132.Seven.sqDist_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:23.9721693Z 'Erdos132.Seven.scaled_centered_triangle_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:24.0180084Z Lean exit 0
+2026-12-05T01:48:24.0384302Z Axiom audit passed for ScaledMoments.lean
+2026-12-05T01:48:24.0419610Z ##[endgroup]
+2026-12-05T01:48:24.0433632Z ##[group]TwoTripleBudget
+2026-12-05T01:48:24.0445371Z cd9847911c85669a4715f4adf3c181b3eef4b832c9e3e473bc4854572877ff31  TwoTripleBudget.lean
+2026-12-05T01:48:24.0446494Z + lean -o TwoTripleBudget.olean TwoTripleBudget.lean
+2026-12-05T01:48:27.2234421Z 'Erdos132.Seven.two_triple_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:27.3704573Z Lean exit 0
+2026-12-05T01:48:27.3910922Z Axiom audit passed for TwoTripleBudget.lean
+2026-12-05T01:48:27.3946419Z ##[endgroup]
+2026-12-05T01:48:27.3959946Z ##[group]CenteredTripleBound
+2026-12-05T01:48:27.3971653Z 6e726df97fe8ee0b284953bcf5664bf89956ec976b4b85501bf69fd45d4d0546  CenteredTripleBound.lean
+2026-12-05T01:48:27.3972839Z + lean -o CenteredTripleBound.olean CenteredTripleBound.lean
+2026-12-05T01:48:30.7558876Z 'Erdos132.Seven.centered_triple_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:30.7559962Z 'Erdos132.Seven.centered_side_rare_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:30.9086832Z Lean exit 0
+2026-12-05T01:48:30.9305195Z Axiom audit passed for CenteredTripleBound.lean
+2026-12-05T01:48:30.9340347Z ##[endgroup]
+2026-12-05T01:48:30.9354356Z ##[group]RhombusCode
+2026-12-05T01:48:30.9365915Z a1acd60be27300e32b4c0f4279656228ef5f46f63fdd86d34e78fdf5406d18ed  RhombusCode.lean
+2026-12-05T01:48:30.9367368Z + lean -o RhombusCode.olean RhombusCode.lean
+2026-12-05T01:48:34.0473646Z RhombusCode.lean:73:9: warning: Unused tactic linter: `done` does nothing
+2026-12-05T01:48:34.0474020Z 
+2026-12-05T01:48:34.0474223Z Note: This linter can be disabled with `set_option linter.unusedTactic false`
+2026-12-05T01:48:34.0474767Z 'Erdos132.Seven.rhombus_chart_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:34.0475356Z 'Erdos132.Seven.rhombus_chart_metric' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:34.0476153Z 'Erdos132.Seven.rhombus_code_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:34.0476657Z 'Erdos132.Seven.rhombus_triple_budget' depends on axioms: [propext]
+2026-12-05T01:48:34.1222223Z Lean exit 0
+2026-12-05T01:48:34.1431603Z Axiom audit passed for RhombusCode.lean
+2026-12-05T01:48:34.1466891Z ##[endgroup]
+2026-12-05T01:48:34.1480702Z ##[group]IrrationalCertificateCore
+2026-12-05T01:48:34.1492855Z 67e231670d8e515930f461842b98b86dff26e05b1dac1a2de4e2f0113176759b  IrrationalCertificateCore.lean
+2026-12-05T01:48:34.1494077Z + lean -o IrrationalCertificateCore.olean IrrationalCertificateCore.lean
+2026-12-05T01:48:35.8447361Z 'Erdos132.Seven.four_code_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:35.8447989Z 'Erdos132.Seven.code_injective_of_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:35.9186098Z Lean exit 0
+2026-12-05T01:48:35.9398783Z Axiom audit passed for IrrationalCertificateCore.lean
+2026-12-05T01:48:35.9435468Z ##[endgroup]
+2026-12-05T01:48:35.9446390Z ##[group]IrrationalAdjacent
+2026-12-05T01:48:35.9459275Z 6967ccf132121d3171a96db8704d606c5e367dd64b5b28e3bacc26acacdb6c53  IrrationalAdjacent.lean
+2026-12-05T01:48:35.9460450Z + lean -o IrrationalAdjacent.olean IrrationalAdjacent.lean
+2026-12-05T01:48:41.1911859Z IrrationalAdjacent.lean:11:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.1912831Z 
+2026-12-05T01:48:41.1913820Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1915046Z   [apply] _y
+2026-12-05T01:48:41.1926056Z 
+2026-12-05T01:48:41.1926834Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1927963Z IrrationalAdjacent.lean:12:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.1928696Z 
+2026-12-05T01:48:41.1929734Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1930877Z   [apply] _hf
+2026-12-05T01:48:41.1931189Z 
+2026-12-05T01:48:41.1931673Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1932760Z IrrationalAdjacent.lean:17:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.1933480Z 
+2026-12-05T01:48:41.1934310Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1935460Z   [apply] _y
+2026-12-05T01:48:41.1935768Z 
+2026-12-05T01:48:41.1936256Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1937329Z IrrationalAdjacent.lean:18:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.1938063Z 
+2026-12-05T01:48:41.1938875Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1940114Z   [apply] _hf
+2026-12-05T01:48:41.1940411Z 
+2026-12-05T01:48:41.1940898Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1941973Z IrrationalAdjacent.lean:23:43: warning: Variable name `hm` is not explicitly referenced.
+2026-12-05T01:48:41.1942705Z 
+2026-12-05T01:48:41.1943501Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1944636Z   [apply] _hm
+2026-12-05T01:48:41.1944947Z 
+2026-12-05T01:48:41.1945425Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1946494Z IrrationalAdjacent.lean:24:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:41.1947201Z 
+2026-12-05T01:48:41.1948402Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1949703Z   [apply] _hg
+2026-12-05T01:48:41.1950022Z 
+2026-12-05T01:48:41.1950496Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1951551Z IrrationalAdjacent.lean:29:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.1952262Z 
+2026-12-05T01:48:41.1953081Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1954387Z   [apply] _y
+2026-12-05T01:48:41.1954706Z 
+2026-12-05T01:48:41.1955190Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1956229Z IrrationalAdjacent.lean:30:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.1956936Z 
+2026-12-05T01:48:41.1957729Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1958830Z   [apply] _hf
+2026-12-05T01:48:41.1959268Z 
+2026-12-05T01:48:41.1959756Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1960840Z IrrationalAdjacent.lean:35:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.1961550Z 
+2026-12-05T01:48:41.1962361Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1963499Z   [apply] _y
+2026-12-05T01:48:41.1963804Z 
+2026-12-05T01:48:41.1964284Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1965333Z IrrationalAdjacent.lean:36:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.1966045Z 
+2026-12-05T01:48:41.1966846Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1967960Z   [apply] _hf
+2026-12-05T01:48:41.1968274Z 
+2026-12-05T01:48:41.1968762Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1969983Z IrrationalAdjacent.lean:42:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:41.1970698Z 
+2026-12-05T01:48:41.1971504Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1972630Z   [apply] _hg
+2026-12-05T01:48:41.1972944Z 
+2026-12-05T01:48:41.1973423Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1974497Z IrrationalAdjacent.lean:65:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.1975278Z 
+2026-12-05T01:48:41.1976088Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.1977232Z   [apply] _y
+2026-12-05T01:48:41.1977689Z 
+2026-12-05T01:48:41.1978177Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.1979368Z IrrationalAdjacent.lean:66:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.1980079Z 
+2026-12-05T01:48:41.7045587Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7046871Z   [apply] _hf
+2026-12-05T01:48:41.7047139Z 
+2026-12-05T01:48:41.7048047Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7048942Z IrrationalAdjacent.lean:71:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.7049653Z 
+2026-12-05T01:48:41.7050308Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7051257Z   [apply] _y
+2026-12-05T01:48:41.7051787Z 
+2026-12-05T01:48:41.7052161Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7053082Z IrrationalAdjacent.lean:72:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.7053647Z 
+2026-12-05T01:48:41.7054313Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7055260Z   [apply] _hf
+2026-12-05T01:48:41.7055645Z 
+2026-12-05T01:48:41.7055984Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7056909Z IrrationalAdjacent.lean:78:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:41.7057476Z 
+2026-12-05T01:48:41.7058105Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7059233Z   [apply] _hg
+2026-12-05T01:48:41.7059453Z 
+2026-12-05T01:48:41.7059828Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7060751Z IrrationalAdjacent.lean:83:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.7061304Z 
+2026-12-05T01:48:41.7061968Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7062927Z   [apply] _y
+2026-12-05T01:48:41.7063145Z 
+2026-12-05T01:48:41.7063498Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7064405Z IrrationalAdjacent.lean:83:43: warning: Variable name `hm` is not explicitly referenced.
+2026-12-05T01:48:41.7064999Z 
+2026-12-05T01:48:41.7065678Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7066609Z   [apply] _hm
+2026-12-05T01:48:41.7066794Z 
+2026-12-05T01:48:41.7067143Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7068042Z IrrationalAdjacent.lean:84:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.7068591Z 
+2026-12-05T01:48:41.7069560Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7070507Z   [apply] _hf
+2026-12-05T01:48:41.7070741Z 
+2026-12-05T01:48:41.7096859Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7097910Z IrrationalAdjacent.lean:89:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.7098475Z 
+2026-12-05T01:48:41.7099313Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7100249Z   [apply] _y
+2026-12-05T01:48:41.7100446Z 
+2026-12-05T01:48:41.7100821Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7101735Z IrrationalAdjacent.lean:90:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.7102315Z 
+2026-12-05T01:48:41.7102997Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7104000Z   [apply] _hf
+2026-12-05T01:48:41.7104193Z 
+2026-12-05T01:48:41.7104586Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7105520Z IrrationalAdjacent.lean:95:43: warning: Variable name `hm` is not explicitly referenced.
+2026-12-05T01:48:41.7106048Z 
+2026-12-05T01:48:41.7106684Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7107610Z   [apply] _hm
+2026-12-05T01:48:41.7107815Z 
+2026-12-05T01:48:41.7108440Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7109521Z IrrationalAdjacent.lean:96:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.7110102Z 
+2026-12-05T01:48:41.7110766Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7111724Z   [apply] _hf
+2026-12-05T01:48:41.7111904Z 
+2026-12-05T01:48:41.7112469Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7113350Z IrrationalAdjacent.lean:173:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:41.7113901Z 
+2026-12-05T01:48:41.7114612Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7115589Z   [apply] _y
+2026-12-05T01:48:41.7115770Z 
+2026-12-05T01:48:41.7116115Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:41.7116994Z IrrationalAdjacent.lean:174:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:41.7117565Z 
+2026-12-05T01:48:41.7118201Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:41.7119833Z   [apply] _hf
+2026-12-05T01:48:41.7120043Z 
+2026-12-05T01:48:42.0351946Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0353033Z IrrationalAdjacent.lean:179:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:42.0353590Z 
+2026-12-05T01:48:42.0354290Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0355257Z   [apply] _y
+2026-12-05T01:48:42.0355455Z 
+2026-12-05T01:48:42.0355843Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0356766Z IrrationalAdjacent.lean:180:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0357340Z 
+2026-12-05T01:48:42.0357993Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0358960Z   [apply] _hf
+2026-12-05T01:48:42.0359336Z 
+2026-12-05T01:48:42.0359700Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0360675Z IrrationalAdjacent.lean:186:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:42.0361249Z 
+2026-12-05T01:48:42.0361916Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0362872Z   [apply] _hg
+2026-12-05T01:48:42.0363072Z 
+2026-12-05T01:48:42.0363434Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0364303Z IrrationalAdjacent.lean:191:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:42.0364868Z 
+2026-12-05T01:48:42.0365533Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0366461Z   [apply] _y
+2026-12-05T01:48:42.0366645Z 
+2026-12-05T01:48:42.0366999Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0367940Z IrrationalAdjacent.lean:192:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0368519Z 
+2026-12-05T01:48:42.0369382Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0370330Z   [apply] _hf
+2026-12-05T01:48:42.0370525Z 
+2026-12-05T01:48:42.0371206Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0372133Z IrrationalAdjacent.lean:197:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:42.0372676Z 
+2026-12-05T01:48:42.0373333Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0374287Z   [apply] _y
+2026-12-05T01:48:42.0374472Z 
+2026-12-05T01:48:42.0374826Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0375984Z IrrationalAdjacent.lean:198:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0376564Z 
+2026-12-05T01:48:42.0377222Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0378184Z   [apply] _hf
+2026-12-05T01:48:42.0378372Z 
+2026-12-05T01:48:42.0378726Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0379893Z IrrationalAdjacent.lean:204:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0380453Z 
+2026-12-05T01:48:42.0381100Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0382055Z   [apply] _hf
+2026-12-05T01:48:42.0382253Z 
+2026-12-05T01:48:42.0382602Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0383512Z IrrationalAdjacent.lean:227:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:42.0384097Z 
+2026-12-05T01:48:42.0384773Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0385729Z   [apply] _y
+2026-12-05T01:48:42.0385917Z 
+2026-12-05T01:48:42.0386276Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0387189Z IrrationalAdjacent.lean:228:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0387769Z 
+2026-12-05T01:48:42.0388416Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0389544Z   [apply] _hf
+2026-12-05T01:48:42.0389742Z 
+2026-12-05T01:48:42.0390095Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0391017Z IrrationalAdjacent.lean:233:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:42.0391578Z 
+2026-12-05T01:48:42.0392244Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0393200Z   [apply] _y
+2026-12-05T01:48:42.0393381Z 
+2026-12-05T01:48:42.0393740Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:42.0394667Z IrrationalAdjacent.lean:234:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:42.0395216Z 
+2026-12-05T01:48:42.0395858Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:42.0396787Z   [apply] _hf
+2026-12-05T01:48:42.0396986Z 
+2026-12-05T01:48:42.0397333Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.7990561Z IrrationalAdjacent.lean:240:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:43.7991161Z 
+2026-12-05T01:48:43.7991747Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.7992652Z   [apply] _hf
+2026-12-05T01:48:43.7992853Z 
+2026-12-05T01:48:43.7993222Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.7994523Z IrrationalAdjacent.lean:245:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:43.7995125Z 
+2026-12-05T01:48:43.7995788Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.7996747Z   [apply] _y
+2026-12-05T01:48:43.7996932Z 
+2026-12-05T01:48:43.7997280Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.7998225Z IrrationalAdjacent.lean:246:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:43.7998925Z 
+2026-12-05T01:48:43.7999731Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8000682Z   [apply] _hf
+2026-12-05T01:48:43.8000881Z 
+2026-12-05T01:48:43.8001270Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8002152Z IrrationalAdjacent.lean:251:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:43.8002714Z 
+2026-12-05T01:48:43.8003363Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8004245Z   [apply] _y
+2026-12-05T01:48:43.8004427Z 
+2026-12-05T01:48:43.8004755Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8005650Z IrrationalAdjacent.lean:252:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:43.8006217Z 
+2026-12-05T01:48:43.8006927Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8007936Z   [apply] _hf
+2026-12-05T01:48:43.8008130Z 
+2026-12-05T01:48:43.8008474Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8009520Z IrrationalAdjacent.lean:258:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:43.8010108Z 
+2026-12-05T01:48:43.8010724Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8011689Z   [apply] _hg
+2026-12-05T01:48:43.8011879Z 
+2026-12-05T01:48:43.8012225Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8013108Z IrrationalAdjacent.lean:480:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:43.8013658Z 
+2026-12-05T01:48:43.8014300Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8015228Z   [apply] _hf
+2026-12-05T01:48:43.8015421Z 
+2026-12-05T01:48:43.8015767Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8016669Z IrrationalAdjacent.lean:486:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:43.8017215Z 
+2026-12-05T01:48:43.8017864Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:43.8018858Z   [apply] _hf
+2026-12-05T01:48:43.8019171Z 
+2026-12-05T01:48:43.8019555Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:43.8020582Z 'Erdos132.Seven.certificate_000011_0000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8021728Z 'Erdos132.Seven.certificate_000011_0001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8022802Z 'Erdos132.Seven.certificate_000011_0002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8023931Z 'Erdos132.Seven.certificate_000011_0010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8025090Z 'Erdos132.Seven.certificate_000011_0011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8026007Z 'Erdos132.Seven.certificate_000011_0012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8026911Z 'Erdos132.Seven.certificate_000011_0020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8027803Z 'Erdos132.Seven.certificate_000011_0021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8028721Z 'Erdos132.Seven.certificate_000011_0022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8030040Z 'Erdos132.Seven.certificate_000011_0100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8031165Z 'Erdos132.Seven.certificate_000011_0101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8032224Z 'Erdos132.Seven.certificate_000011_0102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8033340Z 'Erdos132.Seven.certificate_000011_0110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8034441Z 'Erdos132.Seven.certificate_000011_0111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8035543Z 'Erdos132.Seven.certificate_000011_0112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8036618Z 'Erdos132.Seven.certificate_000011_0120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8037684Z 'Erdos132.Seven.certificate_000011_0121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8038821Z 'Erdos132.Seven.certificate_000011_0122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8039982Z 'Erdos132.Seven.certificate_000011_0200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8041061Z 'Erdos132.Seven.certificate_000011_0201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8042074Z 'Erdos132.Seven.certificate_000011_0202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8043061Z 'Erdos132.Seven.certificate_000011_0210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8044123Z 'Erdos132.Seven.certificate_000011_0211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8045215Z 'Erdos132.Seven.certificate_000011_0212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8046302Z 'Erdos132.Seven.certificate_000011_0220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8047404Z 'Erdos132.Seven.certificate_000011_0221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8048479Z 'Erdos132.Seven.certificate_000011_0222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8049664Z 'Erdos132.Seven.certificate_000011_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8050712Z 'Erdos132.Seven.certificate_000011_1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8051794Z 'Erdos132.Seven.certificate_000011_1002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8052880Z 'Erdos132.Seven.certificate_000011_1010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8053945Z 'Erdos132.Seven.certificate_000011_1011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8055008Z 'Erdos132.Seven.certificate_000011_1012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8056036Z 'Erdos132.Seven.certificate_000011_1020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8057229Z 'Erdos132.Seven.certificate_000011_1021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8058327Z 'Erdos132.Seven.certificate_000011_1022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8059702Z 'Erdos132.Seven.certificate_000011_1100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8060796Z 'Erdos132.Seven.certificate_000011_1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8061862Z 'Erdos132.Seven.certificate_000011_1102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8062951Z 'Erdos132.Seven.certificate_000011_1110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8064008Z 'Erdos132.Seven.certificate_000011_1111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8065258Z 'Erdos132.Seven.certificate_000011_1112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8066325Z 'Erdos132.Seven.certificate_000011_1120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8067408Z 'Erdos132.Seven.certificate_000011_1121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8068410Z 'Erdos132.Seven.certificate_000011_1122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8069581Z 'Erdos132.Seven.certificate_000011_1200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8070714Z 'Erdos132.Seven.certificate_000011_1201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8071796Z 'Erdos132.Seven.certificate_000011_1202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8073022Z 'Erdos132.Seven.certificate_000011_1210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8074115Z 'Erdos132.Seven.certificate_000011_1211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8075222Z 'Erdos132.Seven.certificate_000011_1212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8076286Z 'Erdos132.Seven.certificate_000011_1220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8077421Z 'Erdos132.Seven.certificate_000011_1221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8078488Z 'Erdos132.Seven.certificate_000011_1222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8079677Z 'Erdos132.Seven.certificate_000011_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:43.8080708Z 'Erdos132.Seven.certificate_000011_2001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3117124Z 'Erdos132.Seven.certificate_000011_2002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3117927Z 'Erdos132.Seven.certificate_000011_2010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3118642Z 'Erdos132.Seven.certificate_000011_2011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3119659Z 'Erdos132.Seven.certificate_000011_2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3120395Z 'Erdos132.Seven.certificate_000011_2020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3121110Z 'Erdos132.Seven.certificate_000011_2021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3121811Z 'Erdos132.Seven.certificate_000011_2022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3122512Z 'Erdos132.Seven.certificate_000011_2100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3123227Z 'Erdos132.Seven.certificate_000011_2101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3123930Z 'Erdos132.Seven.certificate_000011_2102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3124625Z 'Erdos132.Seven.certificate_000011_2110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3125317Z 'Erdos132.Seven.certificate_000011_2111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3126294Z 'Erdos132.Seven.certificate_000011_2112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3127004Z 'Erdos132.Seven.certificate_000011_2120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3127707Z 'Erdos132.Seven.certificate_000011_2121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3128407Z 'Erdos132.Seven.certificate_000011_2122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3129477Z 'Erdos132.Seven.certificate_000011_2200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3130184Z 'Erdos132.Seven.certificate_000011_2201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3130878Z 'Erdos132.Seven.certificate_000011_2202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3131592Z 'Erdos132.Seven.certificate_000011_2210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3132316Z 'Erdos132.Seven.certificate_000011_2211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3133008Z 'Erdos132.Seven.certificate_000011_2212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3133696Z 'Erdos132.Seven.certificate_000011_2220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3134384Z 'Erdos132.Seven.certificate_000011_2221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3135075Z 'Erdos132.Seven.certificate_000011_2222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3135751Z 'Erdos132.Seven.code_table_000011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:44.3924628Z Lean exit 0
+2026-12-05T01:48:44.4143414Z Axiom audit passed for IrrationalAdjacent.lean
+2026-12-05T01:48:44.4178889Z ##[endgroup]
+2026-12-05T01:48:44.4194328Z ##[group]IrrationalComplement
+2026-12-05T01:48:44.4206763Z d9101c797d52e34eb674f0e2d06b9a5f493d19960d4e5ac0ecc741a71dec1d0a  IrrationalComplement.lean
+2026-12-05T01:48:44.4208199Z + lean -o IrrationalComplement.olean IrrationalComplement.lean
+2026-12-05T01:48:50.0823868Z IrrationalComplement.lean:11:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0824543Z 
+2026-12-05T01:48:50.0825239Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0826237Z   [apply] _y
+2026-12-05T01:48:50.0826419Z 
+2026-12-05T01:48:50.0826764Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0827674Z IrrationalComplement.lean:12:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0828332Z 
+2026-12-05T01:48:50.0828978Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0830085Z   [apply] _hf
+2026-12-05T01:48:50.0830296Z 
+2026-12-05T01:48:50.0830638Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0831536Z IrrationalComplement.lean:17:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0832124Z 
+2026-12-05T01:48:50.0832788Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0833728Z   [apply] _y
+2026-12-05T01:48:50.0833915Z 
+2026-12-05T01:48:50.0834271Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0835171Z IrrationalComplement.lean:18:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0835747Z 
+2026-12-05T01:48:50.0836394Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0837338Z   [apply] _hf
+2026-12-05T01:48:50.0837934Z 
+2026-12-05T01:48:50.0838324Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0839445Z IrrationalComplement.lean:24:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:50.0840070Z 
+2026-12-05T01:48:50.0840739Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0841699Z   [apply] _hg
+2026-12-05T01:48:50.0842136Z 
+2026-12-05T01:48:50.0842502Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0843389Z IrrationalComplement.lean:29:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0843936Z 
+2026-12-05T01:48:50.0844588Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0845497Z   [apply] _y
+2026-12-05T01:48:50.0845689Z 
+2026-12-05T01:48:50.0846048Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0846955Z IrrationalComplement.lean:30:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0847515Z 
+2026-12-05T01:48:50.0848174Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0849470Z   [apply] _hf
+2026-12-05T01:48:50.0849685Z 
+2026-12-05T01:48:50.0850039Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0850932Z IrrationalComplement.lean:35:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0851516Z 
+2026-12-05T01:48:50.0852148Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0853088Z   [apply] _y
+2026-12-05T01:48:50.0853281Z 
+2026-12-05T01:48:50.0853642Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0854543Z IrrationalComplement.lean:36:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0855122Z 
+2026-12-05T01:48:50.0855759Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0856663Z   [apply] _hf
+2026-12-05T01:48:50.0856862Z 
+2026-12-05T01:48:50.0857207Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0858098Z IrrationalComplement.lean:42:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0858656Z 
+2026-12-05T01:48:50.0859497Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0860427Z   [apply] _hf
+2026-12-05T01:48:50.0860626Z 
+2026-12-05T01:48:50.0860988Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0861905Z IrrationalComplement.lean:65:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0862453Z 
+2026-12-05T01:48:50.0863113Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0863909Z   [apply] _y
+2026-12-05T01:48:50.0864102Z 
+2026-12-05T01:48:50.0864478Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0865384Z IrrationalComplement.lean:66:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.0865965Z 
+2026-12-05T01:48:50.0866614Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.0867514Z   [apply] _hf
+2026-12-05T01:48:50.0867699Z 
+2026-12-05T01:48:50.0868318Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.0869395Z IrrationalComplement.lean:71:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.0869982Z 
+2026-12-05T01:48:50.6985352Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.6986424Z   [apply] _y
+2026-12-05T01:48:50.6986636Z 
+2026-12-05T01:48:50.6987367Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.6988587Z IrrationalComplement.lean:72:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.6989528Z 
+2026-12-05T01:48:50.6990267Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.6991312Z   [apply] _hf
+2026-12-05T01:48:50.6991518Z 
+2026-12-05T01:48:50.6991872Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.6992852Z IrrationalComplement.lean:78:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.6993475Z 
+2026-12-05T01:48:50.6994157Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.6995182Z   [apply] _hf
+2026-12-05T01:48:50.6995383Z 
+2026-12-05T01:48:50.6995756Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.6996756Z IrrationalComplement.lean:83:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.6997355Z 
+2026-12-05T01:48:50.6998063Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.6999200Z   [apply] _y
+2026-12-05T01:48:50.6999399Z 
+2026-12-05T01:48:50.6999788Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7000783Z IrrationalComplement.lean:84:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.7001400Z 
+2026-12-05T01:48:50.7002130Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7003138Z   [apply] _hf
+2026-12-05T01:48:50.7003333Z 
+2026-12-05T01:48:50.7003684Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7004658Z IrrationalComplement.lean:89:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.7005284Z 
+2026-12-05T01:48:50.7006001Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7006974Z   [apply] _y
+2026-12-05T01:48:50.7007162Z 
+2026-12-05T01:48:50.7007548Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7008537Z IrrationalComplement.lean:90:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.7009376Z 
+2026-12-05T01:48:50.7010082Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7011097Z   [apply] _hf
+2026-12-05T01:48:50.7011302Z 
+2026-12-05T01:48:50.7011662Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7012660Z IrrationalComplement.lean:96:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:50.7013277Z 
+2026-12-05T01:48:50.7013956Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7014937Z   [apply] _hg
+2026-12-05T01:48:50.7015147Z 
+2026-12-05T01:48:50.7015831Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7016839Z IrrationalComplement.lean:173:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.7017442Z 
+2026-12-05T01:48:50.7018129Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7019299Z   [apply] _y
+2026-12-05T01:48:50.7019499Z 
+2026-12-05T01:48:50.7019874Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7021022Z IrrationalComplement.lean:174:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.7021653Z 
+2026-12-05T01:48:50.7022355Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7023346Z   [apply] _hf
+2026-12-05T01:48:50.7023560Z 
+2026-12-05T01:48:50.7023929Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7024906Z IrrationalComplement.lean:179:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.7025521Z 
+2026-12-05T01:48:50.7026221Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7027204Z   [apply] _y
+2026-12-05T01:48:50.7027400Z 
+2026-12-05T01:48:50.7027762Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7028739Z IrrationalComplement.lean:180:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.7029544Z 
+2026-12-05T01:48:50.7030241Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.7031228Z   [apply] _hf
+2026-12-05T01:48:50.7031425Z 
+2026-12-05T01:48:50.7031784Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.7032745Z IrrationalComplement.lean:186:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:50.7033345Z 
+2026-12-05T01:48:50.9958196Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9959264Z   [apply] _hg
+2026-12-05T01:48:50.9959437Z 
+2026-12-05T01:48:50.9959652Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9960208Z IrrationalComplement.lean:191:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.9960534Z 
+2026-12-05T01:48:50.9960914Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9961437Z   [apply] _y
+2026-12-05T01:48:50.9961549Z 
+2026-12-05T01:48:50.9961747Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9962270Z IrrationalComplement.lean:192:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.9962598Z 
+2026-12-05T01:48:50.9962955Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9963481Z   [apply] _hf
+2026-12-05T01:48:50.9963583Z 
+2026-12-05T01:48:50.9963775Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9964296Z IrrationalComplement.lean:197:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.9964617Z 
+2026-12-05T01:48:50.9964975Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9965485Z   [apply] _y
+2026-12-05T01:48:50.9965585Z 
+2026-12-05T01:48:50.9965780Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9966515Z IrrationalComplement.lean:198:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.9966873Z 
+2026-12-05T01:48:50.9967227Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9967756Z   [apply] _hf
+2026-12-05T01:48:50.9967859Z 
+2026-12-05T01:48:50.9968059Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9968661Z IrrationalComplement.lean:204:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:50.9968978Z 
+2026-12-05T01:48:50.9969507Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9970015Z   [apply] _hg
+2026-12-05T01:48:50.9970128Z 
+2026-12-05T01:48:50.9970321Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9970821Z IrrationalComplement.lean:227:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.9971141Z 
+2026-12-05T01:48:50.9971506Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9972018Z   [apply] _y
+2026-12-05T01:48:50.9972116Z 
+2026-12-05T01:48:50.9972310Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9972816Z IrrationalComplement.lean:228:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.9973133Z 
+2026-12-05T01:48:50.9973483Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9973989Z   [apply] _hf
+2026-12-05T01:48:50.9974093Z 
+2026-12-05T01:48:50.9974279Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9974783Z IrrationalComplement.lean:233:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.9975093Z 
+2026-12-05T01:48:50.9975449Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9975952Z   [apply] _y
+2026-12-05T01:48:50.9976049Z 
+2026-12-05T01:48:50.9976245Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9976745Z IrrationalComplement.lean:234:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.9977072Z 
+2026-12-05T01:48:50.9977429Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9977942Z   [apply] _hf
+2026-12-05T01:48:50.9978042Z 
+2026-12-05T01:48:50.9978239Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9978748Z IrrationalComplement.lean:240:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:50.9979222Z 
+2026-12-05T01:48:50.9979608Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9980124Z   [apply] _hg
+2026-12-05T01:48:50.9980235Z 
+2026-12-05T01:48:50.9980423Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9980923Z IrrationalComplement.lean:245:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:50.9981247Z 
+2026-12-05T01:48:50.9981608Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9982121Z   [apply] _y
+2026-12-05T01:48:50.9982221Z 
+2026-12-05T01:48:50.9982416Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:50.9983036Z IrrationalComplement.lean:246:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:50.9983361Z 
+2026-12-05T01:48:50.9983715Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:50.9984226Z   [apply] _hf
+2026-12-05T01:48:50.9984338Z 
+2026-12-05T01:48:52.8105669Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8107303Z IrrationalComplement.lean:251:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:52.8108278Z 
+2026-12-05T01:48:52.8109657Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:52.8110740Z   [apply] _y
+2026-12-05T01:48:52.8110950Z 
+2026-12-05T01:48:52.8111346Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8112379Z IrrationalComplement.lean:252:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:52.8113033Z 
+2026-12-05T01:48:52.8113775Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:52.8114813Z   [apply] _hf
+2026-12-05T01:48:52.8115011Z 
+2026-12-05T01:48:52.8115413Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8116423Z IrrationalComplement.lean:258:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:52.8117082Z 
+2026-12-05T01:48:52.8117803Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:52.8118841Z   [apply] _hf
+2026-12-05T01:48:52.8119190Z 
+2026-12-05T01:48:52.8119565Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8120585Z IrrationalComplement.lean:480:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:52.8121216Z 
+2026-12-05T01:48:52.8121947Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:52.8122963Z   [apply] _hf
+2026-12-05T01:48:52.8123160Z 
+2026-12-05T01:48:52.8123552Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8124545Z IrrationalComplement.lean:486:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:52.8125206Z 
+2026-12-05T01:48:52.8125895Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:52.8126936Z   [apply] _hf
+2026-12-05T01:48:52.8127147Z 
+2026-12-05T01:48:52.8127518Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:52.8128596Z 'Erdos132.Seven.certificate_001111_0000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8129951Z 'Erdos132.Seven.certificate_001111_0001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8131153Z 'Erdos132.Seven.certificate_001111_0002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8132352Z 'Erdos132.Seven.certificate_001111_0010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8133547Z 'Erdos132.Seven.certificate_001111_0011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8134746Z 'Erdos132.Seven.certificate_001111_0012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8135951Z 'Erdos132.Seven.certificate_001111_0020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8137120Z 'Erdos132.Seven.certificate_001111_0021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8138738Z 'Erdos132.Seven.certificate_001111_0022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8140052Z 'Erdos132.Seven.certificate_001111_0100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8141216Z 'Erdos132.Seven.certificate_001111_0101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8142398Z 'Erdos132.Seven.certificate_001111_0102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8143552Z 'Erdos132.Seven.certificate_001111_0110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8144978Z 'Erdos132.Seven.certificate_001111_0111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8146157Z 'Erdos132.Seven.certificate_001111_0112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8147327Z 'Erdos132.Seven.certificate_001111_0120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8148519Z 'Erdos132.Seven.certificate_001111_0121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8149819Z 'Erdos132.Seven.certificate_001111_0122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8150975Z 'Erdos132.Seven.certificate_001111_0200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8152144Z 'Erdos132.Seven.certificate_001111_0201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8153330Z 'Erdos132.Seven.certificate_001111_0202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8154527Z 'Erdos132.Seven.certificate_001111_0210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8155688Z 'Erdos132.Seven.certificate_001111_0211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8156849Z 'Erdos132.Seven.certificate_001111_0212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8164723Z 'Erdos132.Seven.certificate_001111_0220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8165957Z 'Erdos132.Seven.certificate_001111_0221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8167115Z 'Erdos132.Seven.certificate_001111_0222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8168290Z 'Erdos132.Seven.certificate_001111_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8169582Z 'Erdos132.Seven.certificate_001111_1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8170763Z 'Erdos132.Seven.certificate_001111_1002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8171970Z 'Erdos132.Seven.certificate_001111_1010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8173129Z 'Erdos132.Seven.certificate_001111_1011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8174284Z 'Erdos132.Seven.certificate_001111_1012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8175448Z 'Erdos132.Seven.certificate_001111_1020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8176637Z 'Erdos132.Seven.certificate_001111_1021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8177793Z 'Erdos132.Seven.certificate_001111_1022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8178954Z 'Erdos132.Seven.certificate_001111_1100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8180241Z 'Erdos132.Seven.certificate_001111_1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8181433Z 'Erdos132.Seven.certificate_001111_1102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8182591Z 'Erdos132.Seven.certificate_001111_1110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8184000Z 'Erdos132.Seven.certificate_001111_1111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8185196Z 'Erdos132.Seven.certificate_001111_1112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8186333Z 'Erdos132.Seven.certificate_001111_1120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8186997Z 'Erdos132.Seven.certificate_001111_1121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8187691Z 'Erdos132.Seven.certificate_001111_1122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8188268Z 'Erdos132.Seven.certificate_001111_1200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8188850Z 'Erdos132.Seven.certificate_001111_1201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8189644Z 'Erdos132.Seven.certificate_001111_1202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8190236Z 'Erdos132.Seven.certificate_001111_1210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8190818Z 'Erdos132.Seven.certificate_001111_1211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8191397Z 'Erdos132.Seven.certificate_001111_1212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8191975Z 'Erdos132.Seven.certificate_001111_1220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8192555Z 'Erdos132.Seven.certificate_001111_1221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8193138Z 'Erdos132.Seven.certificate_001111_1222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8193717Z 'Erdos132.Seven.certificate_001111_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8194304Z 'Erdos132.Seven.certificate_001111_2001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8194888Z 'Erdos132.Seven.certificate_001111_2002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8195465Z 'Erdos132.Seven.certificate_001111_2010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8196035Z 'Erdos132.Seven.certificate_001111_2011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8196609Z 'Erdos132.Seven.certificate_001111_2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8197191Z 'Erdos132.Seven.certificate_001111_2020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8197775Z 'Erdos132.Seven.certificate_001111_2021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8198358Z 'Erdos132.Seven.certificate_001111_2022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8198937Z 'Erdos132.Seven.certificate_001111_2100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:52.8199629Z 'Erdos132.Seven.certificate_001111_2101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4114500Z 'Erdos132.Seven.certificate_001111_2102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4115419Z 'Erdos132.Seven.certificate_001111_2110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4116033Z 'Erdos132.Seven.certificate_001111_2111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4116659Z 'Erdos132.Seven.certificate_001111_2112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4117245Z 'Erdos132.Seven.certificate_001111_2120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4117819Z 'Erdos132.Seven.certificate_001111_2121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4118395Z 'Erdos132.Seven.certificate_001111_2122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4119424Z 'Erdos132.Seven.certificate_001111_2200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4120027Z 'Erdos132.Seven.certificate_001111_2201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4120608Z 'Erdos132.Seven.certificate_001111_2202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4121203Z 'Erdos132.Seven.certificate_001111_2210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4121933Z 'Erdos132.Seven.certificate_001111_2211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4122511Z 'Erdos132.Seven.certificate_001111_2212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4123084Z 'Erdos132.Seven.certificate_001111_2220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4123660Z 'Erdos132.Seven.certificate_001111_2221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4124246Z 'Erdos132.Seven.certificate_001111_2222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4124818Z 'Erdos132.Seven.code_table_001111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:48:53.4962734Z Lean exit 0
+2026-12-05T01:48:53.5189907Z Axiom audit passed for IrrationalComplement.lean
+2026-12-05T01:48:53.5228542Z ##[endgroup]
+2026-12-05T01:48:53.5243563Z ##[group]IrrationalGolden
+2026-12-05T01:48:53.5256061Z 33c9d550bca0ff8bd9e1e07cfccf1d121c539b87472ebdc0eea8138466d77f06  IrrationalGolden.lean
+2026-12-05T01:48:53.5257226Z + lean -o IrrationalGolden.olean IrrationalGolden.lean
+2026-12-05T01:48:59.5961008Z IrrationalGolden.lean:11:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:59.5980123Z 
+2026-12-05T01:48:59.6001092Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6020357Z   [apply] _y
+2026-12-05T01:48:59.6020783Z 
+2026-12-05T01:48:59.6021291Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6022280Z IrrationalGolden.lean:12:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6022941Z 
+2026-12-05T01:48:59.6023704Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6024809Z   [apply] _hf
+2026-12-05T01:48:59.6025141Z 
+2026-12-05T01:48:59.6025601Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6026599Z IrrationalGolden.lean:17:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:59.6027271Z 
+2026-12-05T01:48:59.6028009Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6029021Z   [apply] _y
+2026-12-05T01:48:59.6029505Z 
+2026-12-05T01:48:59.6029943Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6030915Z IrrationalGolden.lean:18:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6031508Z 
+2026-12-05T01:48:59.6032197Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6033174Z   [apply] _hf
+2026-12-05T01:48:59.6033504Z 
+2026-12-05T01:48:59.6033922Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6034868Z IrrationalGolden.lean:24:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:59.6035513Z 
+2026-12-05T01:48:59.6036255Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6037314Z   [apply] _hg
+2026-12-05T01:48:59.6037630Z 
+2026-12-05T01:48:59.6038619Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6039796Z IrrationalGolden.lean:29:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:59.6040467Z 
+2026-12-05T01:48:59.6041221Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6042296Z   [apply] _y
+2026-12-05T01:48:59.6042593Z 
+2026-12-05T01:48:59.6043309Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6044265Z IrrationalGolden.lean:30:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6044884Z 
+2026-12-05T01:48:59.6045677Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6046711Z   [apply] _hf
+2026-12-05T01:48:59.6046997Z 
+2026-12-05T01:48:59.6047451Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6048469Z IrrationalGolden.lean:35:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:59.6049222Z 
+2026-12-05T01:48:59.6049957Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6051039Z   [apply] _y
+2026-12-05T01:48:59.6051372Z 
+2026-12-05T01:48:59.6051869Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6052811Z IrrationalGolden.lean:36:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6053534Z 
+2026-12-05T01:48:59.6054407Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6055595Z   [apply] _hf
+2026-12-05T01:48:59.6055923Z 
+2026-12-05T01:48:59.6056454Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6057597Z IrrationalGolden.lean:42:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:48:59.6058345Z 
+2026-12-05T01:48:59.6059338Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6060672Z   [apply] _hg
+2026-12-05T01:48:59.6060997Z 
+2026-12-05T01:48:59.6061487Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6062521Z IrrationalGolden.lean:60:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6063177Z 
+2026-12-05T01:48:59.6063895Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6064903Z   [apply] _hf
+2026-12-05T01:48:59.6065181Z 
+2026-12-05T01:48:59.6065584Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6066454Z IrrationalGolden.lean:65:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:48:59.6067048Z 
+2026-12-05T01:48:59.6067732Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:48:59.6068706Z   [apply] _y
+2026-12-05T01:48:59.6068998Z 
+2026-12-05T01:48:59.6069571Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:48:59.6070532Z IrrationalGolden.lean:66:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:48:59.6071145Z 
+2026-12-05T01:49:00.3810968Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3812009Z   [apply] _hf
+2026-12-05T01:49:00.3812199Z 
+2026-12-05T01:49:00.3812987Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3813911Z IrrationalGolden.lean:71:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.3814492Z 
+2026-12-05T01:49:00.3815184Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3816196Z   [apply] _y
+2026-12-05T01:49:00.3816400Z 
+2026-12-05T01:49:00.3816770Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3817912Z IrrationalGolden.lean:72:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.3818492Z 
+2026-12-05T01:49:00.3819407Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3820431Z   [apply] _hf
+2026-12-05T01:49:00.3820634Z 
+2026-12-05T01:49:00.3821005Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3821936Z IrrationalGolden.lean:78:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:49:00.3822517Z 
+2026-12-05T01:49:00.3823214Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3824170Z   [apply] _hg
+2026-12-05T01:49:00.3824374Z 
+2026-12-05T01:49:00.3824750Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3825719Z IrrationalGolden.lean:83:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.3826262Z 
+2026-12-05T01:49:00.3826932Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3827921Z   [apply] _y
+2026-12-05T01:49:00.3828120Z 
+2026-12-05T01:49:00.3828497Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3829567Z IrrationalGolden.lean:84:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.3830166Z 
+2026-12-05T01:49:00.3830853Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3831814Z   [apply] _hf
+2026-12-05T01:49:00.3831985Z 
+2026-12-05T01:49:00.3832323Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3833180Z IrrationalGolden.lean:89:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.3833727Z 
+2026-12-05T01:49:00.3834368Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3835346Z   [apply] _y
+2026-12-05T01:49:00.3835539Z 
+2026-12-05T01:49:00.3835904Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3836836Z IrrationalGolden.lean:90:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.3837407Z 
+2026-12-05T01:49:00.3838112Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3849708Z   [apply] _hf
+2026-12-05T01:49:00.3849985Z 
+2026-12-05T01:49:00.3850260Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3850771Z IrrationalGolden.lean:96:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:49:00.3851105Z 
+2026-12-05T01:49:00.3851481Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3852008Z   [apply] _hg
+2026-12-05T01:49:00.3852123Z 
+2026-12-05T01:49:00.3852323Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3853145Z IrrationalGolden.lean:173:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.3853449Z 
+2026-12-05T01:49:00.3853814Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3854332Z   [apply] _y
+2026-12-05T01:49:00.3854446Z 
+2026-12-05T01:49:00.3854635Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3855122Z IrrationalGolden.lean:174:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.3855538Z 
+2026-12-05T01:49:00.3855905Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3856414Z   [apply] _hf
+2026-12-05T01:49:00.3856517Z 
+2026-12-05T01:49:00.3856712Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3857204Z IrrationalGolden.lean:179:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.3857506Z 
+2026-12-05T01:49:00.3857865Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3858378Z   [apply] _y
+2026-12-05T01:49:00.3858488Z 
+2026-12-05T01:49:00.3858675Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.3859270Z IrrationalGolden.lean:180:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.3859577Z 
+2026-12-05T01:49:00.3859942Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.3860457Z   [apply] _hf
+2026-12-05T01:49:00.3860561Z 
+2026-12-05T01:49:00.7676373Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7677544Z IrrationalGolden.lean:186:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:49:00.7678185Z 
+2026-12-05T01:49:00.7678955Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7680377Z   [apply] _hg
+2026-12-05T01:49:00.7680558Z 
+2026-12-05T01:49:00.7681162Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7682349Z IrrationalGolden.lean:191:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7683155Z 
+2026-12-05T01:49:00.7684112Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7685356Z   [apply] _y
+2026-12-05T01:49:00.7685718Z 
+2026-12-05T01:49:00.7686664Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7687870Z IrrationalGolden.lean:192:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7688649Z 
+2026-12-05T01:49:00.7689620Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7690584Z   [apply] _hf
+2026-12-05T01:49:00.7690792Z 
+2026-12-05T01:49:00.7691156Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7692110Z IrrationalGolden.lean:197:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7692730Z 
+2026-12-05T01:49:00.7693438Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7694468Z   [apply] _y
+2026-12-05T01:49:00.7694675Z 
+2026-12-05T01:49:00.7695070Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7695982Z IrrationalGolden.lean:198:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7696977Z 
+2026-12-05T01:49:00.7697739Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7698780Z   [apply] _hf
+2026-12-05T01:49:00.7698982Z 
+2026-12-05T01:49:00.7699515Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7700470Z IrrationalGolden.lean:204:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7701228Z 
+2026-12-05T01:49:00.7701932Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7702854Z   [apply] _hf
+2026-12-05T01:49:00.7703039Z 
+2026-12-05T01:49:00.7703397Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7704270Z IrrationalGolden.lean:227:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7704854Z 
+2026-12-05T01:49:00.7705556Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7706527Z   [apply] _y
+2026-12-05T01:49:00.7706732Z 
+2026-12-05T01:49:00.7707077Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7707988Z IrrationalGolden.lean:235:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7708518Z 
+2026-12-05T01:49:00.7709428Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7710431Z   [apply] _y
+2026-12-05T01:49:00.7710636Z 
+2026-12-05T01:49:00.7710991Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7711928Z IrrationalGolden.lean:236:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7712530Z 
+2026-12-05T01:49:00.7713209Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7714104Z   [apply] _hf
+2026-12-05T01:49:00.7714281Z 
+2026-12-05T01:49:00.7714622Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7715516Z IrrationalGolden.lean:242:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7716151Z 
+2026-12-05T01:49:00.7716921Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7717926Z   [apply] _hf
+2026-12-05T01:49:00.7718123Z 
+2026-12-05T01:49:00.7718490Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7719580Z IrrationalGolden.lean:247:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7720106Z 
+2026-12-05T01:49:00.7720741Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7721799Z   [apply] _y
+2026-12-05T01:49:00.7722069Z 
+2026-12-05T01:49:00.7722638Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7724131Z IrrationalGolden.lean:248:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:00.7725136Z 
+2026-12-05T01:49:00.7726300Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:00.7727790Z   [apply] _hf
+2026-12-05T01:49:00.7727952Z 
+2026-12-05T01:49:00.7728249Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:00.7729030Z IrrationalGolden.lean:253:35: warning: Variable name `y` is not explicitly referenced.
+2026-12-05T01:49:00.7729699Z 
+2026-12-05T01:49:02.7836047Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7836682Z   [apply] _y
+2026-12-05T01:49:02.7836801Z 
+2026-12-05T01:49:02.7837013Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7837530Z IrrationalGolden.lean:254:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7837858Z 
+2026-12-05T01:49:02.7838226Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7838881Z   [apply] _hf
+2026-12-05T01:49:02.7839000Z 
+2026-12-05T01:49:02.7839425Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7839938Z IrrationalGolden.lean:260:38: warning: Variable name `hg` is not explicitly referenced.
+2026-12-05T01:49:02.7840250Z 
+2026-12-05T01:49:02.7840628Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7841155Z   [apply] _hg
+2026-12-05T01:49:02.7841279Z 
+2026-12-05T01:49:02.7841475Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7841971Z IrrationalGolden.lean:278:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7842285Z 
+2026-12-05T01:49:02.7842643Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7843166Z   [apply] _hf
+2026-12-05T01:49:02.7843267Z 
+2026-12-05T01:49:02.7843464Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7843946Z IrrationalGolden.lean:446:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7844253Z 
+2026-12-05T01:49:02.7844607Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7845120Z   [apply] _hf
+2026-12-05T01:49:02.7845230Z 
+2026-12-05T01:49:02.7845419Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7845895Z IrrationalGolden.lean:470:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7846200Z 
+2026-12-05T01:49:02.7846565Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7847076Z   [apply] _hf
+2026-12-05T01:49:02.7847177Z 
+2026-12-05T01:49:02.7847372Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7847853Z IrrationalGolden.lean:482:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7848155Z 
+2026-12-05T01:49:02.7848510Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7849016Z   [apply] _hf
+2026-12-05T01:49:02.7849197Z 
+2026-12-05T01:49:02.7849486Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7849973Z IrrationalGolden.lean:488:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7850269Z 
+2026-12-05T01:49:02.7850634Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7851151Z   [apply] _hf
+2026-12-05T01:49:02.7851258Z 
+2026-12-05T01:49:02.7851449Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7851935Z IrrationalGolden.lean:494:5: warning: Variable name `hf` is not explicitly referenced.
+2026-12-05T01:49:02.7852239Z 
+2026-12-05T01:49:02.7852716Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+2026-12-05T01:49:02.7853239Z   [apply] _hf
+2026-12-05T01:49:02.7853339Z 
+2026-12-05T01:49:02.7853538Z Note: This linter can be disabled with `set_option linter.unusedVariables false`
+2026-12-05T01:49:02.7854082Z 'Erdos132.Seven.certificate_001101_0000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7854693Z 'Erdos132.Seven.certificate_001101_0001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7855366Z 'Erdos132.Seven.certificate_001101_0002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7855948Z 'Erdos132.Seven.certificate_001101_0010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7856530Z 'Erdos132.Seven.certificate_001101_0011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7857115Z 'Erdos132.Seven.certificate_001101_0012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7857701Z 'Erdos132.Seven.certificate_001101_0020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7858307Z 'Erdos132.Seven.certificate_001101_0021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7858879Z 'Erdos132.Seven.certificate_001101_0022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7859534Z 'Erdos132.Seven.certificate_001101_0100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7860115Z 'Erdos132.Seven.certificate_001101_0101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7860696Z 'Erdos132.Seven.certificate_001101_0102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7892989Z 'Erdos132.Seven.certificate_001101_0110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7894001Z 'Erdos132.Seven.certificate_001101_0111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7894588Z 'Erdos132.Seven.certificate_001101_0112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7895165Z 'Erdos132.Seven.certificate_001101_0120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7895740Z 'Erdos132.Seven.certificate_001101_0121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7896319Z 'Erdos132.Seven.certificate_001101_0122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7896911Z 'Erdos132.Seven.certificate_001101_0200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7897486Z 'Erdos132.Seven.certificate_001101_0201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7898058Z 'Erdos132.Seven.certificate_001101_0202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7898636Z 'Erdos132.Seven.certificate_001101_0210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7899399Z 'Erdos132.Seven.certificate_001101_0211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7899977Z 'Erdos132.Seven.certificate_001101_0212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7900563Z 'Erdos132.Seven.certificate_001101_0220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7901148Z 'Erdos132.Seven.certificate_001101_0221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7901734Z 'Erdos132.Seven.certificate_001101_0222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7902313Z 'Erdos132.Seven.certificate_001101_1000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7902887Z 'Erdos132.Seven.certificate_001101_1001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7903466Z 'Erdos132.Seven.certificate_001101_1002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7904208Z 'Erdos132.Seven.certificate_001101_1010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7904797Z 'Erdos132.Seven.certificate_001101_1011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7905383Z 'Erdos132.Seven.certificate_001101_1012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7905961Z 'Erdos132.Seven.certificate_001101_1020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7906636Z 'Erdos132.Seven.certificate_001101_1021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7907212Z 'Erdos132.Seven.certificate_001101_1022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7907789Z 'Erdos132.Seven.certificate_001101_1100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7908367Z 'Erdos132.Seven.certificate_001101_1101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7908945Z 'Erdos132.Seven.certificate_001101_1102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7909679Z 'Erdos132.Seven.certificate_001101_1110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7910258Z 'Erdos132.Seven.certificate_001101_1111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7910842Z 'Erdos132.Seven.certificate_001101_1112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7911431Z 'Erdos132.Seven.certificate_001101_1120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7912009Z 'Erdos132.Seven.certificate_001101_1121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7912584Z 'Erdos132.Seven.certificate_001101_1122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7913168Z 'Erdos132.Seven.certificate_001101_1200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7913764Z 'Erdos132.Seven.certificate_001101_1201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7914342Z 'Erdos132.Seven.certificate_001101_1202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7914922Z 'Erdos132.Seven.certificate_001101_1210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7915500Z 'Erdos132.Seven.certificate_001101_1211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7916083Z 'Erdos132.Seven.certificate_001101_1212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7916659Z 'Erdos132.Seven.certificate_001101_1220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:02.7917245Z 'Erdos132.Seven.certificate_001101_1221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5504321Z 'Erdos132.Seven.certificate_001101_1222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5504979Z 'Erdos132.Seven.certificate_001101_2000' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5505569Z 'Erdos132.Seven.certificate_001101_2001' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5506148Z 'Erdos132.Seven.certificate_001101_2002' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5506729Z 'Erdos132.Seven.certificate_001101_2010' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5507341Z 'Erdos132.Seven.certificate_001101_2011' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5507916Z 'Erdos132.Seven.certificate_001101_2012' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5508490Z 'Erdos132.Seven.certificate_001101_2020' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5509584Z 'Erdos132.Seven.certificate_001101_2021' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5510180Z 'Erdos132.Seven.certificate_001101_2022' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5510754Z 'Erdos132.Seven.certificate_001101_2100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5511333Z 'Erdos132.Seven.certificate_001101_2101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5511919Z 'Erdos132.Seven.certificate_001101_2102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5512609Z 'Erdos132.Seven.certificate_001101_2110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5513184Z 'Erdos132.Seven.certificate_001101_2111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5513756Z 'Erdos132.Seven.certificate_001101_2112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5514334Z 'Erdos132.Seven.certificate_001101_2120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5514909Z 'Erdos132.Seven.certificate_001101_2121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5515491Z 'Erdos132.Seven.certificate_001101_2122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5516081Z 'Erdos132.Seven.certificate_001101_2200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5516660Z 'Erdos132.Seven.certificate_001101_2201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5517250Z 'Erdos132.Seven.certificate_001101_2202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5517824Z 'Erdos132.Seven.certificate_001101_2210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5518401Z 'Erdos132.Seven.certificate_001101_2211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5518979Z 'Erdos132.Seven.certificate_001101_2212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5519743Z 'Erdos132.Seven.certificate_001101_2220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5520337Z 'Erdos132.Seven.certificate_001101_2221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5520917Z 'Erdos132.Seven.certificate_001101_2222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.5521481Z 'Erdos132.Seven.code_table_001101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:03.6367662Z Lean exit 0
+2026-12-05T01:49:03.6594077Z Axiom audit passed for IrrationalGolden.lean
+2026-12-05T01:49:03.6633156Z ##[endgroup]
+2026-12-05T01:49:03.6647424Z ##[group]GoldenNonfree
+2026-12-05T01:49:03.6659643Z 038e06928be63754e6b3caa115799c2033555b00d0c5bfc305226f92f4c8dfab  GoldenNonfree.lean
+2026-12-05T01:49:03.6661293Z + lean -o GoldenNonfree.olean GoldenNonfree.lean
+2026-12-05T01:49:05.5657086Z 'Erdos132.Seven.golden_nonfree_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T01:49:05.6435696Z Lean exit 0
+2026-12-05T01:49:05.6658331Z Axiom audit passed for GoldenNonfree.lean
+2026-12-05T01:49:05.6701305Z ##[endgroup]

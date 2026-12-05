@@ -20,4 +20,10 @@ The kernel checks the following pieces of the exact elimination and the diameter
 | CenteredMoments.lean, ScaledMoments.lean, CenteredTriangleCode.lean | At arbitrary scale, the two centroid moment identities reduce 81 extension codes to permutations of (1,1,4), with normalized squared radius 1 and diameter 4. |
 | TwoTripleBudget.lean, CenteredTripleBound.lean | The squared triangle side 3a can occur only within the two triples. Its length has upstream unordered-pair multiplicity at most six and is rare for seven sites. This excludes the long-triangle anchor orbit at ratio 3. |
 
+| RhombusCode.lean | Kernel checked: unit rhombus chart and metric identities, all 81 extension codes, and the six-site triple budget. |
+| IrrationalCertificateCore.lean, IrrationalAdjacent.lean, IrrationalComplement.lean, IrrationalGolden.lean | Kernel checked: exact residual identities and all 243 rational polynomial certificates. |
+| GoldenNonfree.lean | Kernel checked: the three admissible nonfree golden polynomials cannot simultaneously vanish in any pair. |
+
+New candidate modules (not included in the green receipt): IrrationalPairObstructions, IrrationalCodeTables, IrrationalChartTriples, IndependentFour. Their checking and integration are the next step.
+
 The exhaustive ordinary proof is in [seven-certificate.md](seven-certificate.md). To complete the algebraic Lean route, prove that four anchors exist under a seven-site failure, represent every remaining site by a code, and supply a checked finite exclusion for the remaining ratios 3, 2+√3, and (3+√5)/2. The Python search computes over exact fields, but its stdout is not a Lean proof of exhaustive coverage. The alternative [diameter graph argument](diameter-graphs.md) gives a route that avoids polynomial enumeration; its finite graph and convex-geometric case splits also require formal proofs.
