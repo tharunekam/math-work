@@ -1,0 +1,38 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveGenerated.lean:45:85: error: unsolved goals
+b c D z : ℕ
+xs : List ℕ
+hn : xs.Nodup
+hp : ∀ x ∈ xs, 0 < x
+k : Fin ((z + 1).log2 + 1)
+j : Fin (c + 1)
+U : Finset ℕ
+hU : U ∈ smallSubsets (z + 1) xs
+hk : 1 ≤ ↑k
+hb : b < candidate (↑k) (↑j) U
+hz : candidate (↑k) (↑j) U < z
+he : candidate (↑k) (↑j) U ∉ {23, 137, 547}
+y : ℕ := candidate (↑k) (↑j) U
+hc : ZeroThree.compositeTest y = false
+vs : List ℕ
+hv :
+  (2 ^ ↑k * 3 ^ ↑j * ∏ f ∈ U, f - 1, c - ↑j, D * 2 ^ ↑k, vs) ∈
+    PositiveSelections.children ZeroThree.compositeTest b c D xs z
+hs : vs.toFinset = insert (2 ^ ↑k * 3 ^ ↑j * ∏ f ∈ U, f - 1) (xs.toFinset \ U)
+f : ℕ
+⊢ f = candidate (↑k) (↑j) U ∨ f ∈ xs ∧ f ∉ U ↔ f = 2 ^ ↑k * 3 ^ ↑j * ∏ f ∈ U, f - 1 ∨ f ∈ xs ∧ f ∉ U
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveGenerated.lean:64:2: error: Tactic `apply` failed: could not unify the conclusion of `@decide_eq_true`
+  decide ?p = true
+with the goal
+  PositiveCheck.Prices
+
+Note: The full type of `@decide_eq_true` is
+  ∀ {p : Prop} [inst : Decidable p], p → decide p = true
+
+l b c D : ℕ
+xs : List ℕ
+p : PositiveCheck.Prices
+ok : rowCheck b c D xs p = true
+sub : ∀ t ∈ children b c D xs p.cutoff, Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset
+hn : xs.Nodup
+hb : PositiveFast.FastBounds b c D xs p
+⊢ PositiveCheck.Prices
