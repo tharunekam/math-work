@@ -20,7 +20,7 @@ const old=json(join(data,'signed1834-'+k+'-full-45-mask.json')),horn=json(join(d
 const negativeMask=binary(old.bitmask_zlib_base64),increment=binary(horn.z);
 if(sha(negativeMask)!==old.bitmask_sha256||sha(increment)!==horn.sha)throw Error('old signed mask');
 for(let i=0;i<negativeMask.length;i++)negativeMask[i]|=increment[i];
-const templateBank=Uint8Array.from(allTemplateTables().balanced.flat());
+const templateBank=process.env.W102_CANONICAL_TEMPLATE_BANK?readFileSync(process.env.W102_CANONICAL_TEMPLATE_BANK):Uint8Array.from(allTemplateTables().balanced.flat());
 if(sha(templateBank)!=='e3b6ca70448aef7be26237a011914ba08834230fbc91d1d00d3765dc2b24cee4')throw Error('signed table order');
 const outcome=verifyNativeGrades({...g,baseSigned:native,first,second:first,flags,negativeMask,templateBank,additional:[],axis:f.axis,total:f.total,proof:f.proof});
 if(JSON.stringify(outcome)!==JSON.stringify(f.literal))throw Error('partition counts');
