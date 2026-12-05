@@ -24,32 +24,32 @@ theorem sqrt3_adjacent_chart_forbidden (x l : ℝ) (hx : 3 < x) (hm : x^2-4*x+1=
     subst i
     subst j
     apply sqrt3_adjacent_bad_03 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_03 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_12 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_12 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_23 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_adjacent_bad_23 x l hx hm hl
-    norm_num [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_adjacent_P,sqrt3_adjacent_Q,residual] at h ⊢ <;> linear_combination h
 
 theorem sqrt3_adjacent_code_chart (x a b c d : ℝ)
     (h : (a=x ∧ b=1 ∧ c=x ∧ d=2*x) ∨
@@ -61,27 +61,27 @@ theorem sqrt3_adjacent_code_chart (x a b c d : ℝ)
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨0, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_adjacent_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_adjacent_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨1, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_adjacent_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_adjacent_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨2, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_adjacent_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_adjacent_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨3, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_adjacent_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_adjacent_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_adjacent_Q] <;> ring
 
 theorem sqrt3_adjacent_no_three_charts (x l₁ l₂ l₃ : ℝ) (hx : 3 < x) (hm : x^2-4*x+1=0)
     (i j k : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
@@ -110,42 +110,42 @@ theorem sqrt3_complement_chart_forbidden (x l : ℝ) (hx : 3 < x) (hm : x^2-4*x+
     subst i
     subst j
     apply sqrt3_complement_bad_01 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_01 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_03 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_03 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_12 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_12 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_23 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
   · rcases hb with ⟨hi,hj⟩
     subst i
     subst j
     apply sqrt3_complement_bad_23 x l hx hm hl
-    norm_num [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
+    simp (config := { decide := true }) [sqrt3_complement_P,sqrt3_complement_Q,residual] at h ⊢ <;> linear_combination h
 
 theorem sqrt3_complement_code_chart (x a b c d : ℝ)
     (h : (a=1 ∧ b=1 ∧ c=x ∧ d=2*x) ∨
@@ -157,27 +157,27 @@ theorem sqrt3_complement_code_chart (x a b c d : ℝ)
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨0, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_complement_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_complement_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨1, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_complement_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_complement_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨2, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_complement_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_complement_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_Q] <;> ring
   · rcases h with ⟨ha,hb,hc,hd⟩
     refine ⟨3, ?_, ?_⟩
     · rw [ha,hb]
-      norm_num [sqrt3_complement_P] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_P] <;> ring
     · rw [ha,hc]
-      norm_num [sqrt3_complement_Q] <;> ring
+      simp (config := { decide := true }) [sqrt3_complement_Q] <;> ring
 
 theorem sqrt3_complement_no_three_charts (x l₁ l₂ l₃ : ℝ) (hx : 3 < x) (hm : x^2-4*x+1=0)
     (i j k : Fin 4) (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)

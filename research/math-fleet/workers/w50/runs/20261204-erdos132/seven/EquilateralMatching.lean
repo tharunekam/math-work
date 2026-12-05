@@ -20,10 +20,10 @@ theorem equi_chart_classify (r P Q : ℝ)
     (h : (P=0 ∧ Q=0) ∨ (P=r ∧ Q=r) ∨ (P= -r ∧ Q=0) ∨ (P=0 ∧ Q= -r)) :
     ∃ i : Fin 4, P=equiP r i ∧ Q=equiQ r i := by
   rcases h with h | h | h | h
-  · exact ⟨0, by simpa [equiP,equiQ] using h⟩
-  · exact ⟨1, by simpa [equiP,equiQ] using h⟩
-  · exact ⟨2, by simpa [equiP,equiQ] using h⟩
-  · exact ⟨3, by simpa [equiP,equiQ] using h⟩
+  · exact ⟨0, by simpa (config := { decide := true }) [equiP,equiQ] using h⟩
+  · exact ⟨1, by simpa (config := { decide := true }) [equiP,equiQ] using h⟩
+  · exact ⟨2, by simpa (config := { decide := true }) [equiP,equiQ] using h⟩
+  · exact ⟨3, by simpa (config := { decide := true }) [equiP,equiQ] using h⟩
 
 /-- A site seeing only A and B from three equilateral anchors is either the
 center or has exactly one exceptional entry. The norm equation distinguishes
@@ -108,7 +108,7 @@ theorem equi_chart_norm (r : ℝ) (i j : Fin 4) (hne : i≠j) :
     let P := equiP r i-equiP r j
     let Q := equiQ r i-equiQ r j
     P^2-P*Q+Q^2 = (if i=0 ∨ j=0 then 1 else 3)*r^2 := by
-  fin_cases i <;> fin_cases j <;> norm_num [equiP,equiQ] at hne ⊢ <;> ring
+  fin_cases i <;> fin_cases j <;> simp (config := { decide := true }) [equiP,equiQ] at hne ⊢ <;> ring
 
 theorem equi_matching_center :
     ∀ i j k l : Fin 4, i≠j → i≠k → i≠l → j≠k → j≠l → k≠l →
