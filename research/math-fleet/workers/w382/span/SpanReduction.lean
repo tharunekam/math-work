@@ -60,7 +60,7 @@ theorem upper77 (cap : InitialCap) (width32 : Upper 32 18) : Upper 77 40 := by
   intro s free
   apply Nat.le_of_not_lt
   intro h
-  have profile := overlap_profile cap (d := 32) (by decide) free (by omega)
+  have profile := overlap_profile cap (d := 32) (by decide) free h
   have lower := profile.2.2.1
   have small := width32 s (fun a d hd hi => free a d hd (by omega))
   omega

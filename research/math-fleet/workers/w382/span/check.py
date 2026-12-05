@@ -9,7 +9,8 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "extrema"))
-from check import COMPILER, PIN, audit, kernel
+from check import BASE, COMPILER, PIN, audit, kernel
+from generate_dense import generate
 
 def main(prior, out):
     out.mkdir(parents=True, exist_ok=True)
@@ -31,6 +32,21 @@ def main(prior, out):
         kernel(out, name)
     decls = [("SpanReduction", "Erdos142Interval90.SpanReduction." + name)
              for name in ("initial_cap_shorter", "overlap_profile", "upper77", "stitch")]
+    name = "Extrema"
+    path, digest = BASE[name]
+    raw = (prior / path).read_bytes()
+    assert hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() == digest
+    (out/(name+".lean")).write_bytes(raw)
+    kernel(out,name)
+    shutil.copyfile(HERE/"Dense33Base.lean", out/"Dense33Base.lean")
+    kernel(out,"Dense33Base")
+    generated = generate(out,(HERE/"Dense33Complete.lean.in").read_text())
+    for name in generated["modules"] + ["Dense33Complete"]:
+        kernel(out,name)
+    shutil.copyfile(HERE/"FromDense33.lean",out/"FromDense33.lean")
+    kernel(out,"FromDense33")
+    decls.extend(("FromDense33","Erdos142Interval90.SpanReduction."+nm)
+                 for nm in ("upper78","up_to78","remaining_twelve"))
     receipt = dict(compiler=version, worker=os.environ["GITHUB_SHA"], exit_status=0,
                    public_axioms=audit(out, "AuditSpan", decls),
                    sources={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.glob("*.lean"))})
