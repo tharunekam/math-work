@@ -1,0 +1,61 @@
+name: W39 universal Fibonacci plus Catalan multiplicity
+on:
+  push:
+    branches: [research/math-fleet/w39]
+    paths:
+      - .github/workflows/w39-shift-multiplicity.yml
+      - research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/shift-multiplicity/**
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    env:
+      PACKET: research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/shift-multiplicity
+    steps:
+      - name: Check out the global proof and authenticated registered definitions
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/shift-multiplicity/
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/two-row/check.py
+            /research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/kernel-47453029517/
+            /cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+      - name: Check out the pinned Lean project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Restore the pinned Lean and Mathlib runtime
+        timeout-minutes: 15
+        run: |
+          set -euo pipefail
+          bootstrap=evidence/cleanup/mo387302-checker-refresh-20261204/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $bootstrap" | sha256sum -c -
+          bash "$bootstrap" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get
+      - name: Check the global multiplicity cap and the sharp example
+        run: timeout --kill-after=20s 13m python3 -u "evidence/$PACKET/check.py" --formal formal --results results
+      - name: Preserve direct kernel output and all generated sources
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w39-shift-multiplicity-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/*.lean
+            results/OMAStatements/*.lean
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: warn

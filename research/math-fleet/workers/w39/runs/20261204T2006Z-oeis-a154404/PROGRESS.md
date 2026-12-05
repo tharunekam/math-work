@@ -263,3 +263,6 @@ On odd integers the distinct-prime mean is c log X + (7c/2) log log X + O(1), wh
 
 
 All 39 modules for W39SixthRow.arbitrarily_large_at_minimum compiled, including the original registered witnesses. The theorem gives arbitrarily large n in the five-row progression with least Catalan index exactly six and a(n)>0. It uses only propext, Classical.choice and Quot.sound. The separate elliptic trace now checks the real scalar multiplication in row 208. Replace the opaque evaluation of Nat.sqrt in its remaining size inequality with the public square-root lemma.
+
+
+For every shift there are at most two registered decompositions. The file covers the exact equality example 3=1+2=2+1 and the bound a(n) ≤ twice the number of distinct prime summands, using the original index conventions. Launch the pinned compile and audit its 18 declarations. Preserve the previous successful ECPP scalar output separately.
