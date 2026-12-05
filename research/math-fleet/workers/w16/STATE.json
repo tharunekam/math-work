@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T23:12:34Z",
+  "updated_at": "2026-12-05T23:13:54Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -2238,5 +2238,67 @@
       "Erdos77Inverse.guaranteed_tendsto"
     ],
     "classification": "The inverse Ramsey threshold is the exact minimum maximum monochromatic clique size over all native graphs on N vertices, including attainment at every natural N. Its exact finite adjunction and divergence were verified. Analytic inverse cluster and convergence equivalences are not accepted in this receipt."
+  },
+  "verified_classical_linear_prefactor_and_subsequences_47579148808": {
+    "run": 47579148808,
+    "job": 145859343219,
+    "suite": "first-moment",
+    "commit": "92d28578ae19ad76257180a10db295378bbbf16a",
+    "git_blob": "28dfbeb0102555ed355e62268010b21ced6bfdc3",
+    "sha256": "05e8754f182bbd1c6b9b3a45a55a5c1f1cd16c8d2e1168a6f1f5893e45ec70c5",
+    "bytes": 11515,
+    "receipt_sha256": "abde08e3a6242fce89a3c83d4d3e2f166ce3ab43f0ea6d6a3513a3426feb4c48",
+    "modules": 14,
+    "verified_axiom_audits": 27,
+    "accepted_modules": [
+      "ErdosFirstMomentExternal",
+      "RamseyBounds",
+      "ErdosFirstMomentFinite",
+      "ErdosFirstMomentLinear",
+      "ErdosFirstMomentCluster",
+      "ErdosRamseyModel",
+      "ProbMethodCombinatorics.Ramsey",
+      "ProbMethodCombinatorics.PropertyB",
+      "ProbMethodCombinatorics.LocalLemma"
+    ],
+    "failed": [
+      {
+        "name": "ErdosFirstMomentAnalytic",
+        "diagnostics": [
+          "Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`",
+          "Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentSharp",
+        "diagnostics": [
+          "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  a ≥ 0\n  2*a - b ≤ 0\n  4*a - 2*b + c - 2*d ≥ 1\nwhere\n a := ↑(k.choose 2)\n b := ↑k * ↑k\n c := ↑(k + 1) * ↑k\n d := ↑(k.choose (Nat.succ 1))",
+          "mod_cast has type\n  k.factorial * 2 ^ k.choose 2 ≤ 2 * SimpleGraph.diagonalRamsey k ^ k\nbut is expected to have type\n  ↑(k.factorial * 2 ^ k.choose 2) ≤ 2 * R ^ k"
+        ]
+      },
+      {
+        "name": "ErdosAlteration",
+        "blocked": [
+          "ErdosFirstMomentSharp"
+        ]
+      },
+      {
+        "name": "ErdosSpencerArithmetic",
+        "diagnostics": [
+          "Unknown constant `Real.exp_one_pow`"
+        ]
+      },
+      {
+        "name": "ErdosSpencerChoir",
+        "blocked": [
+          "ErdosSpencerArithmetic"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47579148808/job/145859343219",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/erdos-linear-prefactor-and-subsequences-run-47579148808.zip",
+    "classification": "Nine strict modules, 27 approved-axiom audits. R(k)/(sqrt 2)^k > k/16 for every k≥6, so the ratio tends to positive infinity. Every convergent subsequence of the canonical kth roots has limit in [sqrt 2,4], a strictly increasing convergent subsequence exists, and every root at k≥16 lies strictly above sqrt 2. The exact external-to-native coloring Ramsey number equivalence, alteration theorem, and central-binomial upper bound also passed. These are classical bounds with prior source attribution; no convergence of the full sequence is claimed."
   }
 }
