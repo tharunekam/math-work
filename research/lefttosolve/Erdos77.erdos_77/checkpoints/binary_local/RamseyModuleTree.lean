@@ -8,9 +8,10 @@ open Erdos77AdaptiveTwins
 
 instance treeFintype : (t : Tree) → Fintype (Vertex t)
   | .leaf => inferInstanceAs (Fintype Unit)
-  | .node _ a b => letI := treeFintype a
-                    letI := treeFintype b
-                    inferInstanceAs (Fintype (Vertex a⊕Vertex b))
+  | .node _ a b => by
+    letI := treeFintype a
+    letI := treeFintype b
+    exact inferInstanceAs (Fintype (Vertex a⊕Vertex b))
 
 private theorem symmetric_edge (t : Tree) (x y : Vertex t) : edge t x y=edge t y x:=by
   induction t with
@@ -56,7 +57,7 @@ private theorem budget_le_num (t : Tree) (c : Bool) :
       exact ⟨ne,fun h=>by have impossible:=col.symm.trans h.2;contradiction⟩
   have card : count t s=S.card:=by
     rw [native_count]
-    simp only [S,Finset.sum_boole]
+    simp only [S,Finset.sum_boole,Nat.cast_id]
   rw [←sz,card]
   exact cl.card_le_cliqueNum
 
@@ -65,7 +66,9 @@ theorem tree_order_le_native_product (t : Tree) :
   have n : ∀a : Tree,Fintype.card (Vertex a)=leaves a:=by
     intro a
     induction a with
-    | leaf => exact Fintype.card_unique
+    | leaf =>
+      change Fintype.card Unit=1
+      exact Fintype.card_unique
     | node d a b ia ib =>
       change Fintype.card (Vertex a ⊕ Vertex b)=leaves a+leaves b
       rw [Fintype.card_sum,ia,ib]
