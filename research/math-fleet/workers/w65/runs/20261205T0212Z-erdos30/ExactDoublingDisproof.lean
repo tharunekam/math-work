@@ -13,7 +13,7 @@ own source attributions below. The auxiliary's defining proposition is copied
 exactly into `W65.DyadicDisproof.ExactDoubling`.
 -/
 
-/-!
+/-
 # Square-input Lindström bound for the canonical finite Sidon capacity
 
 Adapted from lefttosolve2/open-math-agents,
@@ -370,7 +370,7 @@ subsequent deductions are modifications to that construction.
 https://www.apache.org/licenses/LICENSE-2.0
 -/
 
-/-! A Bose ruler of prime-power order has an integer lift with one additional mark at the
+/- A Bose ruler of prime-power order has an integer lift with one additional mark at the
 closed endpoint of the period. Its two endpoint marks have the same cyclic residue. -/
 
 namespace W65.BoseLift
@@ -534,7 +534,7 @@ theorem bose_closed {q : ℕ} (hq : IsPrimePow q) : q + 1 ≤ Erdos30.h (q ^ 2) 
       (g : L) ^ a₁ * (g : L) ^ a₂ = (g : L) ^ b₁ * (g : L) ^ b₂ →
       (a₁ = b₁ ∧ a₂ = b₂) ∨ (a₁ = b₂ ∧ a₂ = b₁) := by
     intro a₁ ha₁ b₁ hb₁ a₂ ha₂ b₂ hb₂ hsum
-    simp only [A, Finset.mem_coe, Finset.mem_image] at ha₁ hb₁ ha₂ hb₂
+    simp only [A, Finset.mem_image] at ha₁ hb₁ ha₂ hb₂
     obtain ⟨c₁, hc₁, rfl⟩ := ha₁
     obtain ⟨d₁, hd₁, rfl⟩ := hb₁
     obtain ⟨c₂, hc₂, rfl⟩ := ha₂
@@ -578,7 +578,10 @@ theorem bose_closed {q : ℕ} (hq : IsPrimePow q) : q + 1 ≤ Erdos30.h (q ^ 2) 
       simpa [fold, ne] using h
   have lift_pow : (g : L) ^ (q ^ 2) = (g : L) := by
     have base : (g : L) ^ (orderOf g) = 1 := by
-      simpa using congrArg Units.val (pow_orderOf_eq_one g)
+      calc
+        (g : L) ^ orderOf g = (Units.coeHom L) (g ^ orderOf g) :=
+          (map_pow (Units.coeHom L) g (orderOf g)).symm
+        _ = 1 := by rw [pow_orderOf_eq_one, map_one]
     calc
       (g : L) ^ (q ^ 2) = (g : L) ^ (orderOf g + 1) := by rw [hord]; congr 1; omega
       _ = (g : L) := by rw [pow_succ, base, one_mul]
@@ -614,7 +617,7 @@ theorem cofinal_square_excess (B : ℕ) : ∃ q ≥ B, q + 1 ≤ Erdos30.h (q ^ 
 
 end W65.BoseLift
 
-/-! A finite obstruction to exact doubling for integer-valued extremal functions. -/
+/- A finite obstruction to exact doubling for integer-valued extremal functions. -/
 
 namespace W65.DyadicDrop
 
@@ -682,10 +685,11 @@ theorem not_exact_doubling_of_bounds
   obtain ⟨j, _, drop⟩ := W65.DyadicDrop.exists_drop
     (fun m => Erdos30.h (m ^ 2)) q2 initial scale (upper (2 ^ J * q))
   let n := 2 ^ j * q
+  have powPos : 0 < (2 : ℕ) ^ j := by positivity
   have qn : q ≤ n := by
     calc
       q = 1 * q := (one_mul q).symm
-      _ ≤ 2 ^ j * q := Nat.mul_le_mul_right q (by positivity)
+      _ ≤ 2 ^ j * q := Nat.mul_le_mul_right q (by omega)
   have accepted := at_double n (Kq.trans qn)
   have acceptedNat : 2 * Erdos30.h (n ^ 2) ≤ Erdos30.h ((2 * n) ^ 2) := by
     exact_mod_cast accepted
