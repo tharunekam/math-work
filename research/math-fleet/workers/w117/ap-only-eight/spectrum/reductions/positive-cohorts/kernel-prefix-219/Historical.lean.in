@@ -1,0 +1,713 @@
+namespace W117ExactGuardHistoricalSigned219
+
+theorem guard_excluded (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ reds, f x = true) (hb : ∀ x ∈ blues, f x = false) : False :=
+  original f hf hr hb
+
+private theorem includedRed1879 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 230] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1879 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1879 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 230] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1879 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1879 x hx))
+
+private theorem includedRed1880 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 254] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1880 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1880 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 254] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1880 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1880 x hx))
+
+private theorem includedRed1881 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 242] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1881 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1881 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 242] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1881 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1881 x hx))
+
+private theorem includedRed1882 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 227] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1882 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1882 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 227] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1882 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1882 x hx))
+
+private theorem includedRed1883 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 260] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1883 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1883 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 260] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1883 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1883 x hx))
+
+private theorem includedRed1884 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 122] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1884 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1884 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 122] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1884 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1884 x hx))
+
+private theorem includedRed1885 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 140] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1885 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1885 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 140] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1885 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1885 x hx))
+
+private theorem includedRed1886 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 183] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1886 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1886 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 183] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1886 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1886 x hx))
+
+private theorem includedRed1887 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 150] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1887 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1887 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 150] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1887 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1887 x hx))
+
+private theorem includedRed1888 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 160] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1888 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1888 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 160] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1888 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1888 x hx))
+
+private theorem includedRed1889 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 165] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1889 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1889 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 165] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1889 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1889 x hx))
+
+private theorem includedRed1890 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 146] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1890 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1890 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 146] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1890 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1890 x hx))
+
+private theorem includedRed1891 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137, 156] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1891 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1891 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137, 156] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1891 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1891 x hx))
+
+private theorem includedRed1892 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137, 226] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1892 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 156] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1892 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137, 226] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 156] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1892 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1892 x hx))
+
+private theorem includedRed1893 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1893 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 156, 226] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1893 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 137] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 156, 226] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1893 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1893 x hx))
+
+private theorem includedRed1894 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 193] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1894 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 137] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1894 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147, 193] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 137] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1894 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1894 x hx))
+
+private theorem includedRed1895 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1895 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 137, 193] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1895 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171, 147] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 137, 193] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1895 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1895 x hx))
+
+private theorem includedRed1896 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1896 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 147] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1896 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 171] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 146, 147] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1896 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1896 x hx))
+
+private theorem includedRed1897 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 147] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1897 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 171] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1897 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155, 147] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 171] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1897 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1897 x hx))
+
+private theorem includedRed1898 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1898 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 171, 147] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1898 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250, 155] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 171, 147] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1898 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1898 x hx))
+
+private theorem includedRed1899 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1899 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 155] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1899 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199, 250] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 165, 155] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1899 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1899 x hx))
+
+private theorem includedRed1900 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1900 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 250] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1900 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 199] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 150, 160, 250] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1900 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1900 x hx))
+
+private theorem includedRed1901 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 207] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1901 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 199] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1901 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194, 207] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 199] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1901 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1901 x hx))
+
+private theorem includedRed1902 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1902 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 199, 207] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1902 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 194] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 183, 199, 207] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1902 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1902 x hx))
+
+private theorem includedRed1903 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 185] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1903 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 194] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1903 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245, 185] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 194] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1903 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1903 x hx))
+
+private theorem includedRed1904 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1904 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 194, 185] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1904 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197, 245] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 122, 140, 194, 185] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1904 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1904 x hx))
+
+private theorem includedRed1905 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1905 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 245] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1905 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 197] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 230, 254, 242, 227, 260, 245] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1905 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1905 x hx))
+
+private theorem includedRed1906 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 202] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1906 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1906 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 202] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1906 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1906 x hx))
+
+private theorem includedRed1907 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 207] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1907 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1907 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 207] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1907 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1907 x hx))
+
+private theorem includedRed1908 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 227] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1908 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1908 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 227] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1908 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1908 x hx))
+
+private theorem includedRed1909 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 242] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1909 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207, 227] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1909 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235, 242] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207, 227] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1909 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1909 x hx))
+
+private theorem includedRed1910 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 235] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1910 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207, 227, 242] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1910 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 235] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 197, 202, 207, 227, 242] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1910 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1910 x hx))
+
+private theorem includedRed1911 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 227] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1911 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1911 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 227] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1911 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1911 x hx))
+
+private theorem includedRed1912 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 229] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1912 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1912 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 229] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1912 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1912 x hx))
+
+private theorem includedRed1913 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 225] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1913 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1913 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 225] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1913 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1913 x hx))
+
+private theorem includedRed1914 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 226] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1914 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1914 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 226] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1914 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1914 x hx))
+
+private theorem includedRed1915 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 231] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1915 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1915 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 231] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1915 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1915 x hx))
+
+private theorem includedRed1916 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188, 230] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1916 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226, 231] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1916 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188, 230] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226, 231] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1916 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1916 x hx))
+
+private theorem includedRed1917 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 188] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1917 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226, 231, 230] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1917 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 188] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 235, 227, 229, 225, 226, 231, 230] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1917 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1917 x hx))
+
+private theorem includedRed1918 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 196] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1918 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1918 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 196] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1918 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1918 x hx))
+
+private theorem includedRed1919 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 192] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1919 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1919 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 192] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1919 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1919 x hx))
+
+private theorem includedRed1920 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 200] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1920 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1920 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 200] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1920 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1920 x hx))
+
+private theorem includedRed1921 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218, 204] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1921 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192, 200] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1921 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218, 204] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192, 200] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1921 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1921 x hx))
+
+private theorem includedRed1922 : reds.all (fun x => decide (x ∈ ([275, 259, 246, 213, 256, 218] : List Nat))) = true := by
+  decide +kernel
+
+private theorem includedBlue1922 : blues.all (fun x => decide (x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192, 200, 204] : List Nat))) = true := by
+  decide +kernel
+
+theorem historical1922 (f : Nat → Bool) (hf : Green17Bridge.counterexampleCNF.eval f = true)
+    (hr : ∀ x ∈ ([275, 259, 246, 213, 256, 218] : List Nat), f x = true)
+    (hb : ∀ x ∈ ([261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 258, 212, 224, 220, 216, 232, 228, 248, 252, 188, 196, 192, 200, 204] : List Nat), f x = false) : False := by
+  apply guard_excluded f hf
+  · intro x hx
+    exact hr x (of_decide_eq_true (List.all_eq_true.mp includedRed1922 x hx))
+  · intro x hx
+    exact hb x (of_decide_eq_true (List.all_eq_true.mp includedBlue1922 x hx))
+
+end W117ExactGuardHistoricalSigned219
+
+#print axioms W117ExactGuardHistoricalSigned219.guard_excluded
+#print axioms W117ExactGuardHistoricalSigned219.historical1879
+#print axioms W117ExactGuardHistoricalSigned219.historical1880
+#print axioms W117ExactGuardHistoricalSigned219.historical1881
+#print axioms W117ExactGuardHistoricalSigned219.historical1882
+#print axioms W117ExactGuardHistoricalSigned219.historical1883
+#print axioms W117ExactGuardHistoricalSigned219.historical1884
+#print axioms W117ExactGuardHistoricalSigned219.historical1885
+#print axioms W117ExactGuardHistoricalSigned219.historical1886
+#print axioms W117ExactGuardHistoricalSigned219.historical1887
+#print axioms W117ExactGuardHistoricalSigned219.historical1888
+#print axioms W117ExactGuardHistoricalSigned219.historical1889
+#print axioms W117ExactGuardHistoricalSigned219.historical1890
+#print axioms W117ExactGuardHistoricalSigned219.historical1891
+#print axioms W117ExactGuardHistoricalSigned219.historical1892
+#print axioms W117ExactGuardHistoricalSigned219.historical1893
+#print axioms W117ExactGuardHistoricalSigned219.historical1894
+#print axioms W117ExactGuardHistoricalSigned219.historical1895
+#print axioms W117ExactGuardHistoricalSigned219.historical1896
+#print axioms W117ExactGuardHistoricalSigned219.historical1897
+#print axioms W117ExactGuardHistoricalSigned219.historical1898
+#print axioms W117ExactGuardHistoricalSigned219.historical1899
+#print axioms W117ExactGuardHistoricalSigned219.historical1900
+#print axioms W117ExactGuardHistoricalSigned219.historical1901
+#print axioms W117ExactGuardHistoricalSigned219.historical1902
+#print axioms W117ExactGuardHistoricalSigned219.historical1903
+#print axioms W117ExactGuardHistoricalSigned219.historical1904
+#print axioms W117ExactGuardHistoricalSigned219.historical1905
+#print axioms W117ExactGuardHistoricalSigned219.historical1906
+#print axioms W117ExactGuardHistoricalSigned219.historical1907
+#print axioms W117ExactGuardHistoricalSigned219.historical1908
+#print axioms W117ExactGuardHistoricalSigned219.historical1909
+#print axioms W117ExactGuardHistoricalSigned219.historical1910
+#print axioms W117ExactGuardHistoricalSigned219.historical1911
+#print axioms W117ExactGuardHistoricalSigned219.historical1912
+#print axioms W117ExactGuardHistoricalSigned219.historical1913
+#print axioms W117ExactGuardHistoricalSigned219.historical1914
+#print axioms W117ExactGuardHistoricalSigned219.historical1915
+#print axioms W117ExactGuardHistoricalSigned219.historical1916
+#print axioms W117ExactGuardHistoricalSigned219.historical1917
+#print axioms W117ExactGuardHistoricalSigned219.historical1918
+#print axioms W117ExactGuardHistoricalSigned219.historical1919
+#print axioms W117ExactGuardHistoricalSigned219.historical1920
+#print axioms W117ExactGuardHistoricalSigned219.historical1921
+#print axioms W117ExactGuardHistoricalSigned219.historical1922
