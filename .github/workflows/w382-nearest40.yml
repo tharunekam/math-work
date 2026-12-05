@@ -1,0 +1,94 @@
+name: Certify the nearest different 40-point progression-free set on 90 sites
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-nearest40.yml'
+      - 'research/math-fleet/workers/w382/stability/certify.mjs'
+      - 'research/math-fleet/workers/w382/stability/exchange-receipts.json'
+      - 'research/math-fleet/workers/w382/stability/export.py'
+      - 'research/math-fleet/workers/w382/stability/check_exchange.py'
+      - 'research/math-fleet/workers/w382/stability/WindowPacking.lean'
+      - 'research/math-fleet/workers/w382/stability/WitnessCover.lean'
+      - 'research/math-fleet/workers/w382/stability/WitnessIsolation.lean'
+permissions:
+  contents: read
+env:
+  FC: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  SOURCES: current/research/math-fleet/workers/w382/stability
+jobs:
+  original:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/stability
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC }}
+          path: formal
+          persist-credentials: false
+      - name: Reproduce every finite neighborhood and check both certificate systems
+        run: |
+          set -euo pipefail
+          mkdir -p evidence build
+          for k in {0..6}; do
+            node "$SOURCES/certify.mjs" "$k" "evidence/radius-$k"
+            jq -S ".[$k]" "$SOURCES/exchange-receipts.json" > evidence/expected.json
+            jq -S . "evidence/radius-$k.receipt.json" > evidence/actual.json
+            cmp evidence/expected.json evidence/actual.json
+            python3 "$SOURCES/export.py" "evidence/radius-$k.json.gz" "$SOURCES/exchange-receipts.json" build "$k"
+          done
+      - name: Preserve all independent proof trees and proof-generation plans
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: witness-exchange-physical-certificates
+          path: |
+            evidence/
+            build/plan-*.json
+          retention-days: 30
+      - name: Restore the immutable canonical progression predicate
+        run: |
+          set -euo pipefail
+          test "$(git -C formal rev-parse HEAD)" = "$FC"
+          printf '%s  %s\n' c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9 formal/lake-manifest.json | sha256sum --check
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          cd formal
+          lake exe cache get > ../evidence/mathlib-cache.log 2>&1
+          jq -er '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../evidence/packages.tsv
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < ../evidence/packages.tsv
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake build FormalConjecturesForMathlib/Combinatorics/AP/Basic.lean 2>&1 | tee ../evidence/dependency.log
+      - name: Kernel-check the distance-two obstruction and the attaining distance-three exchange
+        run: |
+          set -euo pipefail
+          script="$PWD/$SOURCES/check_exchange.py"
+          prior="$PWD/prior/research/math-fleet/workers/w128"
+          project="$PWD/build"
+          cd formal
+          lake env python3 -I "$script" "$prior" "$project" 2 | tee ../evidence/nearest.stdout
+      - name: Archive the proof, its audits and the exact compilation commands
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nearest40-${{ github.sha }}
+          path: |
+            evidence/*.log
+            evidence/*.stdout
+            evidence/packages.tsv
+            build/*.command
+            build/*.log
+            build/stability.receipt.json
+            build/W90R[012]*.lean
+            build/WindowPacking.lean
+            build/Witness*.lean
+            build/StabilityAudit.lean
+          retention-days: 30
