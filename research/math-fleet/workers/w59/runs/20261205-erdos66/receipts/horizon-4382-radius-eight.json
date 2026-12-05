@@ -9,18 +9,20 @@
   "source_sha256": {
     "search/fixture_radius8_reference.cc": "675cd1e970d39722ff2d1247dc1487c86ca4eb3ccc834a16fffa805696bc79ea",
     "search/seam_distance.cc": "f434ad1c312f0ed759b0a371a45ce15273ac8b8344f3cdd89efd2b0d10c9ee91",
-    "search/verify_four_unlimited.cc": "02252711d30f97c1efe96b32c027a74d0098f70d5c3429800686fbe94b0a92c4",
+    "search/verify_four_unlimited.cc": "956bfd1c126b8524809d3de0c34399134b353c35b7e7754b90cb8206cf60f045",
     "search/check_radius8_fixtures.py": "091edd6dfce115ec9ea5d6d40df6216679cb7d055164aa174789a3d868f152d0",
     "search/check_seam_distance.py": "8b9be2d3b2c50cba3d7ce1bcb95c4da7a8692c1d80eb6ee9ce407499dacc6e34",
     "4382.in": "c64c92c57678757e6ebcf25df0c8b3405fc3f3682572528ef6a1e9fed1352bb0",
-    "search/intermediate/horizon-4382.json": "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447"
+    "search/intermediate/horizon-4382.json": "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447",
+    "search/verify_three_duals.py": "bad4dab12a2e0fbe668d0e548a456cedb9e653d045cd565f1ef95aaf09b93cc6",
+    "search/three-supersets-dual.json": "bc51ee58facd3810f5e64389394cd5966e89108c76ca13ab2364edc875e259f5"
   },
   "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
   "runs": [
     {
       "compile": "c++ -std=c++20 -O3 -mpopcnt -Wall -Wextra -Werror search/verify_four_unlimited.cc -o ./w59-four-unlimited",
       "command": "./w59-four-unlimited <4382.in",
-      "stdout": "seam pairs 20, four-deletion choices 77520, maximum singleton candidates 68, rejected by maximal superset 77517, recursive states 77648, feasible choices 0\n",
+      "stdout": "maximal superset reaches all floors after deleting 4187 4207 4346 4377 (18 candidates)\nmaximal superset reaches all floors after deleting 4187 4207 4346 4376 (18 candidates)\nmaximal superset reaches all floors after deleting 4187 4207 4299 4346 (27 candidates)\nseam pairs 20, four-deletion choices 77520, maximum singleton candidates 68, rejected by maximal superset 77517, recursive states 77648, feasible choices 0\n",
       "exit": 0
     },
     {
@@ -33,6 +35,12 @@
       "compile": null,
       "command": "python3 search/check_radius8_fixtures.py",
       "stdout": "fixture 1: tested 14066928, feasible 31, H required 0, extra deletion 31, full radius 31\nfixture 2: tested 14845984, feasible 2, H required 0, extra deletion 1, full radius 1\nfixture 3: tested 14845984, feasible 13, H required 6, extra deletion 7, full radius 7\nfixture 4: tested 14066928, feasible 87, H required 77, extra deletion 47, full radius 47\nfixture 5: tested 15284928, feasible 0, H required 0, extra deletion 0, full radius 0\nfixture 6: tested 14845984, feasible 0, H required 0, extra deletion 0, full radius 0\nfixture 7: tested 14603104, feasible 11, H required 7, extra deletion 7, full radius 7\nfixture 8: tested 10174928, feasible 292640, H required 192848, extra deletion 238800, full radius 232944\n8 fixtures passed: tested 112734768, feasible 292784, H required 192938, extra deletion 238893, full radius 233037, exit 0\n",
+      "exit": 0
+    },
+    {
+      "compile": null,
+      "command": "python3 search/verify_three_duals.py 4382.in search/three-supersets-dual.json",
+      "stdout": "deleted [4187, 4207, 4346, 4377], 18 variables, contradiction 0 <= -10\ndeleted [4187, 4207, 4346, 4376], 18 variables, contradiction 0 <= -10\ndeleted [4187, 4207, 4299, 4346], 27 variables, contradiction 0 <= -50\nthree integer dual certificates verified, exit 0\n",
       "exit": 0
     }
   ],

@@ -72,6 +72,12 @@ bool solve(const Rows &count, const Bits &base, Bits free,
             }
         }
     }
+    if (depth == 0) {
+        std::cout << "maximal superset reaches all floors after deleting";
+        for (int x : points)
+            if (!base[x]) std::cout << ' ' << x;
+        std::cout << " (" << variables.size() << " candidates)\n";
+    }
     if (branch < 0) return true;  // The base itself meets every lower bound.
     free.reset(branch);
     if (solve(count, base, free, variables, deficits, depth + 1)) return true;
