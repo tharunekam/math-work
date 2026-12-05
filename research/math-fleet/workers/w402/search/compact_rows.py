@@ -59,6 +59,10 @@ class Compiler:
                 return idx
         return None
 
+    def guards(self, graph):
+        """Optionally certify additional forbidden children of this state."""
+        return None
+
     def visit(self, graph):
         n = len(graph)
         if graph in self.memo:
@@ -77,6 +81,7 @@ class Compiler:
         else:
             def path_between(i,j):
                 return blocking_path(graph,i,j)
+        guard = self.guards(graph)
         proposals = []
         for i, mask in enumerate(graph):
             minimum = 2 if i < 2 else 3
@@ -88,11 +93,13 @@ class Compiler:
             candidates = []
             for j in range(n):
                 if j != i and j not in blocked:
-                    if self.fast:
-                        witness=path_between(i,j)
-                    else:
-                        ref = self.contained(n, current | {edge(i, j)})
-                        witness = ref if ref is not None else path_between(i,j)
+                    witness = guard(i, j) if guard is not None else None
+                    if witness is None:
+                        if self.fast:
+                            witness = path_between(i, j)
+                        else:
+                            ref = self.contained(n, current | {edge(i, j)})
+                            witness = ref if ref is not None else path_between(i, j)
                     witnesses[j] = witness
                     if witness is None:
                         candidates.append(j)
@@ -107,7 +114,7 @@ class Compiler:
             for j in omit:
                 del witnesses[j]
             if n < self.limit:
-                witnesses[n] = None
+                witnesses[n] = guard(i, n) if guard is not None else None
             cost = sum(w is None for w in witnesses.values())
             score = (cost, sum(len(w) if isinstance(w,tuple) else 0 for w in witnesses.values()),degree-minimum,i)
             proposals.append((score,i,seen,witnesses))
@@ -122,6 +129,14 @@ class Compiler:
             if isinstance(w,tuple):
                 used = used_cycle(w)
                 actions[j]=list(w)
+            elif isinstance(w,dict) and "route" in w:
+                route = w["route"]
+                used = {edge(a, b) for a, b in zip(route, route[1:])}
+                actions[j] = w
+            elif isinstance(w,dict) and "crowd" in w:
+                pivot, *neighbors = w["crowd"]
+                used = {edge(pivot, v) for v in neighbors}
+                actions[j] = w
             elif isinstance(w,dict):
                 labels=w["labels"]
                 used={edge(labels[a],labels[b]) for a,b in self.needed[w["row"]]}
@@ -144,20 +159,41 @@ class Compiler:
         self.stats["removed"] += len(current)-len(keep)
         return idx
 
-    def reachable(self,root):
-        if isinstance(root,dict):
-            assert self.rows[root["row"]][0]==2 and not self.rows[root["row"]][1]
-            root=root["row"]
-        todo=[root]; used=set()
+    def reachable_from(self, root):
+        root_index = root["row"] if isinstance(root, dict) else root
+        todo = [root_index]
+        used = set()
         while todo:
-            idx=todo.pop()
-            if idx in used:continue
+            idx = todo.pop()
+            if idx in used:
+                continue
             used.add(idx)
-            todo.extend(a for a in self.rows[idx][-1] if isinstance(a,int))
-            todo.extend(a["row"] for a in self.rows[idx][-1] if isinstance(a,dict))
-        remap={old:new for new,old in enumerate(sorted(used))}
-        return [(n,e,i,seen,[remap[a] if isinstance(a,int) else {**a,"row":remap[a["row"]]} if isinstance(a,dict) else a for a in actions])
-                for idx in sorted(used) for n,e,i,seen,actions in [self.rows[idx]]]
+            for action in self.rows[idx][-1]:
+                if isinstance(action, int):
+                    todo.append(action)
+                elif isinstance(action, dict) and "row" in action:
+                    todo.append(action["row"])
+        ids = sorted(used)
+        remap = {old: new for new, old in enumerate(ids)}
+
+        def rename(action):
+            if isinstance(action, int):
+                return remap[action]
+            if isinstance(action, dict) and "row" in action:
+                return {**action, "row": remap[action["row"]]}
+            return action
+
+        rows = []
+        for idx in ids:
+            n, edges, pivot, seen, actions = self.rows[idx]
+            rows.append((n, edges, pivot, seen, [rename(a) for a in actions]))
+        return rows, rename(root)
+
+    def reachable(self, root):
+        if isinstance(root, dict):
+            row = self.rows[root["row"]]
+            assert row[0] == 2 and not row[1]
+        return self.reachable_from(root)[0]
 
 
 def main():

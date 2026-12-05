@@ -24,6 +24,12 @@ on:
       - 'research/math-fleet/workers/w402/lean/Shortcuts.lean'
       - 'research/math-fleet/workers/w402/lean/GeodesicSeed.lean'
       - 'research/math-fleet/workers/w402/lean/SingleDefect.lean'
+      - 'research/math-fleet/workers/w402/lean/GuardedRows.lean'
+      - 'research/math-fleet/workers/w402/lean/GeodesicPlacement.lean'
+      - 'research/math-fleet/workers/w402/lean/Distance10.lean'
+      - 'research/math-fleet/workers/w402/lean/Distance11.lean'
+      - 'research/math-fleet/workers/w402/lean/Distance12.lean'
+      - 'research/math-fleet/workers/w402/lean/Distance13.lean'
 permissions:
   contents: read
 jobs:
@@ -55,7 +61,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect)
+          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -79,6 +85,10 @@ jobs:
           import Shortcuts
           import GeodesicSeed
           import SingleDefect
+          import Distance10
+          import Distance11
+          import Distance12
+          import Distance13
           #print axioms W402.mark_two
           #print axioms W402.missing_neighbor
           #print axioms W402.grow_one
@@ -103,6 +113,12 @@ jobs:
           #print axioms W402.order_of_marked_distance
           #print axioms W402.distance_at_most_thirteen
           #print axioms W402.loss_at_most_one
+          #print axioms W402.Distance10.complete
+          #print axioms W402.Distance11.complete
+          #print axioms W402.Distance12.complete
+          #print axioms W402.Distance13.complete
+          #print axioms W402.guarded_row_sound
+          #print axioms W402.geodesic_placement
           #print axioms W402.delete_single_defect
           #print axioms W402.delete_from_min_four
           #print axioms W402.shortcut_impossible

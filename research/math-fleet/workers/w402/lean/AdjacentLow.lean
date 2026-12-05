@@ -77,7 +77,8 @@ theorem delete_adjacent_pair {V : Type} [Fintype V] (G : SimpleGraph V) [Decidab
     have eq : H.degree z = G.degree z.val := SimpleGraph.degree_induce_of_neighborSet_subset noOutside
     rw [eq]
     exact ordinary z.val z.property.1 z.property.2
-  have few : D.card ≤ 2 := Finset.card_pair_le _ _
+  have few : D.card ≤ 2 := by
+    simpa [D] using Finset.card_insert_le x' ({y'} : Finset s)
   have small : Fintype.card s < Fintype.card V := Fintype.card_subtype_lt (x := a) (by simp [s])
   have many : 3 ≤ Fintype.card s := by
     have h := (floor x').trans_lt (H.degree_lt_card_verts x')

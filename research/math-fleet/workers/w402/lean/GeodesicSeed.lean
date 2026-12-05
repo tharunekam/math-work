@@ -15,9 +15,9 @@ theorem position_label (d j : ℕ) :
   by_cases start : j = 0
   · simp [pathLabel,pathPosition,start]
   by_cases finish : j = d
+  · subst j
+    simp [pathLabel,pathPosition,start]
   · simp [pathLabel,pathPosition,start,finish]
-  · have large : j+1 ≠ 1 := by omega
-    simp [pathLabel,pathPosition,start,finish,large]
 
 theorem label_position {d name : ℕ} (positive : 0 < d) (bound : name ≤ d) :
     pathLabel d (pathPosition d name) = name := by
@@ -27,7 +27,8 @@ theorem label_position {d name : ℕ} (positive : 0 < d) (bound : name ≤ d) :
   · simp [pathLabel,pathPosition,last,positive.ne']
   · have first : name-1 ≠ 0 := by omega
     have final : name-1 ≠ d := by omega
-    simp [pathLabel,pathPosition,start,last,first,final] <;> omega
+    simp [pathLabel,pathPosition,start,last,first,final]
+    omega
 
 theorem position_le {d name : ℕ} (bound : name ≤ d) : pathPosition d name ≤ d := by
   unfold pathPosition

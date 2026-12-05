@@ -32,7 +32,8 @@ theorem neighbor_off_geodesic {V : Type*} [Fintype V] (G : SimpleGraph V) [Decid
     by_cases last : i = p.length
     · have prev : 0 < i := by omega
       have noNext : ¬ i < p.length := by omega
-      simp [left,right,prev,noNext] <;> omega
+      simp [left,right,prev,noNext]
+      omega
     · have prev : 0 < i := by omega
       have next : i < p.length := by omega
       have order := geodesic_position p geod i hi
@@ -45,7 +46,8 @@ theorem neighbor_off_geodesic {V : Type*} [Fintype V] (G : SimpleGraph V) [Decid
         rw [eq,← geod] at order
         omega
       have more := ordinary (p.getVert i) neLeft neRight
-      simp [left,right,prev,next] <;> omega
+      simp [left,right,prev,next]
+      omega
   obtain ⟨x,adj,unused⟩ := missing_neighbor G (p.getVert i) (left++right) room
   refine ⟨x,?_,adj⟩
   intro mem
