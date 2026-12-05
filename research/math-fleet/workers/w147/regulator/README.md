@@ -1,4 +1,6 @@
-# Two-primary changes of lifts in the registered BSD regulator
+# The registered BSD regulator on integral bases and their lifts
+
+For the exact registered tuple regulator, two arbitrary integral bases of the Mordell–Weil quotient by rational torsion give equal values for any tuples lifting those bases. The kernel also checked the more general coordinate formula. For an integer matrix (M), the transformed Gram matrix is (M^\mathsf{T}G M) over the reals. For square (M), the absolute determinant scales by ( |\det M|^2 ). An integral change of basis has determinant (1) or (-1). The formulas include the empty tuple. Tau Ceti previously formalized the mathematical change-of-basis result. This adapter uses the WP statement’s exact height and finite tuple. [Source](basis/RegisteredBasisChange.lean) · [Pinned kernel receipt](basis/receipt.json) · [Full archived run](basis/run-47511872608.zip.b64)
 
 The registered function takes a tuple of representatives of a basis of the Mordell–Weil group modulo torsion. Its Gram entries involve the canonical heights of the representatives and their pairwise sums. The accompanying research file checks the dependence on representatives for the 2-primary part of the torsion subgroup. [Registered statement](https://github.com/lefttosolve2/open-math-agents/blob/0fc25ebec133404b0ba28ea80a6abadb7f1953ee/statements/wp-birch-and-swinnerton-dyer-conjecture.lean) · [Research declarations](DyadicRegulator.lean)
 
