@@ -78,5 +78,42 @@ def replay():
     assert next(r for r in rows if r["case"]=="43-present" and r["n"]==5)["ordered_survivors"]==12
     return rows
 
+def scalar_modes():
+    output=[]
+    periods={11:10,13:12,19:18,31:10,37:36,43:14}
+    residues={}
+    for q,m in periods.items():
+        assert m%2==0 and pow(2,m,q)==1
+        residues[q]=[a for a in range(1,m,2) if (pow(2,a,q)+1)%q==0]
+    assert residues=={11:[5],13:[],19:[9],31:[],37:[],43:[7]}
+    assert pow(2,18,27)==1 and (2**9+1)%27==0
+    for name,shift,K,req,rank,mins,C in CASES:
+        n=3 if shift==22 else 4
+        opts=[0] if shift==22 else [1,3]
+        passed=[]
+        for assignment in product(*[range(-1 if j in opts else 0,n) for j in range(4)]):
+            masks=[0]*n
+            for j,i in enumerate(assignment):
+                if i>=0: masks[i] |= 1<<j
+            lower=[max(rank[i],mins[masks[i]]) for i in range(n)]
+            if 1000*prod(r+1 for r in lower) >= C*prod(lower):
+                passed.append(assignment)
+        if shift==22: assert not passed
+        else:
+            assert len(passed)==2 and all(a[1]==a[3]==-1 for a in passed)
+            # If scalar supplies 19, it also supplies 27. No residual
+            # successor can be divisible by 3. Only 61 is admissible
+            # between 44 and 102: every other prime in this interval
+            # has successor divisible by 3, 5, 7, 11, 17, 23, or 37.
+            bans={3,5,7,11,17,23,37}
+            admissible=[r for r in range(44,103) if factor(r)=={r:1}
+                        and not any((r+1)%q==0 for q in bans)]
+            assert admissible==[61]
+            vector=[61,103,103,103]
+            assert 1000*prod(r+1 for r in vector)<1059*prod(vector)
+        output.append({"case":name,"size":n,"raw_survivors":passed,
+                       "scalar19_rank_screen":shift==23})
+    return {"odd_residues":residues,"cases":output}
+
 if __name__ == "__main__":
-    print(json.dumps(replay(),indent=2))
+    print(json.dumps({"all_successor_supply":replay(),"scalar_modes":scalar_modes()},indent=2))
