@@ -4,9 +4,11 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.Tactic
 
+/-! # Razborov’s induced-restricted tetrahedron bound -/
+
 section
 
-/-! # Complement identities for finite triple systems -/
+/- # Complement identities for finite triple systems -/
 
 namespace W251Complement
 
@@ -119,7 +121,7 @@ end
 
 section
 
-/-! # A finite certificate for the forbidden four-vertex configurations
+/- # A finite certificate for the forbidden four-vertex configurations
 
 The twenty bits are in lexicographic order on triples of vertices 0 through 5.
 Each four-set excludes the five assignments with zero or three edges. -/
@@ -276,7 +278,7 @@ end
 
 section
 
-/-! # Encoding a six-vertex triple system and its fifteen four-vertex restrictions -/
+/- # Encoding a six-vertex triple system and its fifteen four-vertex restrictions -/
 
 namespace W251Encode
 
@@ -415,7 +417,7 @@ end
 
 section
 
-/-! # Induced triple systems on an injectively sampled vertex set -/
+/- # Induced triple systems on an injectively sampled vertex set -/
 
 namespace W251Pullback
 
@@ -471,7 +473,7 @@ end
 
 section
 
-/-! # Ordering the slots of a sampled six-vertex hypergraph -/
+/- # Ordering the slots of a sampled six-vertex hypergraph -/
 
 namespace W251Order
 
@@ -549,7 +551,7 @@ end
 
 section
 
-/-! # Equivariance of the six-vertex mask under a permutation of sample slots -/
+/- # Equivariance of the six-vertex mask under a permutation of sample slots -/
 
 namespace W251Relabel
 
@@ -623,7 +625,7 @@ end
 
 section
 
-/-! # Integer flag scores for the restricted tetrahedron problem
+/- # Integer flag scores for the restricted tetrahedron problem
 
 Coordinates are the one-vertex extensions shown in Figures 3 and 4 of
 Razborov (2010). The six link bits follow the pairs 12, 13, 14, 23, 24, 34.
@@ -713,7 +715,7 @@ end
 
 section
 
-/-! # Sampling ordered vertices with and without replacement -/
+/- # Sampling ordered vertices with and without replacement -/
 
 open scoped BigOperators
 
@@ -964,7 +966,7 @@ end
 
 section
 
-/-! # Rational weighted squares for the restricted tetrahedron certificate
+/- # Rational weighted squares for the restricted tetrahedron certificate
 
 The two forms are the matrices divided by 24 in Section 3 of Alexander Razborov,
 On 3-Hypergraphs with Forbidden 4-Vertex Configurations (2010). -/
@@ -1026,7 +1028,7 @@ end
 
 section
 
-/-! # Conditional flag products and the edge-density inequality
+/- # Conditional flag products and the edge-density inequality
 
 All means are over finite uniform spaces. The two vertices extending the same
 root are sampled independently. This makes each expected matrix product equal
@@ -1127,7 +1129,7 @@ end
 
 section
 
-/-! # Expected correction for the six-vertex integer flag score -/
+/- # Expected correction for the six-vertex integer flag score -/
 
 open scoped BigOperators
 
@@ -1293,7 +1295,7 @@ end
 
 section
 
-/-! # Expected correction for the six-vertex integer flag score -/
+/- # Expected correction for the six-vertex integer flag score -/
 
 open scoped BigOperators
 
@@ -1410,7 +1412,7 @@ end
 
 section
 
-/-! # Uniform range of the integer six-slot score
+/- # Uniform range of the integer six-slot score
 
 The bound allows every labeled triple system, including samples with repeated
 vertices. Its constants are attained on unrestricted labeled six-vertex systems.
@@ -1483,7 +1485,7 @@ end
 
 section
 
-/-! # Relabeling and symmetrizing ordered vertex samples -/
+/- # Relabeling and symmetrizing ordered vertex samples -/
 
 open scoped BigOperators
 
@@ -1598,7 +1600,7 @@ end
 
 section
 
-/-! # From ordered edge probability to the restricted tetrahedron density bound -/
+/- # From ordered edge probability to the restricted tetrahedron density bound -/
 
 noncomputable section
 
@@ -1718,7 +1720,7 @@ end
 
 section
 
-/-! # Edge indicators for ordered samples of three vertices -/
+/- # Edge indicators for ordered samples of three vertices -/
 
 noncomputable section
 
@@ -1810,7 +1812,7 @@ end
 
 section
 
-/-! # The finite density consequence of the six-vertex certificate
+/- # The finite density consequence of the six-vertex certificate
 
 The conditional hypothesis below is a pointwise calculation on injective
 six-tuples. The sampling, positivity, complementation and limit arguments are
@@ -1894,7 +1896,7 @@ end
 
 section
 
-/-! # From the six-vertex certificate to the restricted tetrahedron theorem -/
+/- # From the six-vertex certificate to the restricted tetrahedron theorem -/
 
 namespace W251Canonical
 
@@ -1975,7 +1977,7 @@ end
 
 section
 
-/-! # Classifying the six-vertex masks through their last five vertices
+/- # Classifying the six-vertex masks through their last five vertices
 
 The ten high bits are the triples avoiding vertex 0. First normalize these
 ten bits under vertex permutations fixing 0. There are nine possibilities.
@@ -2113,7 +2115,7 @@ end
 
 section
 
-/-! # Exact six-vertex flag scores, in units of 1/(72 × 720) -/
+/- # Exact six-vertex flag scores, in units of 1/(72 × 720) -/
 
 namespace W251Flags
 
@@ -2373,7 +2375,7 @@ end
 
 section
 
-/-! # The restricted tetrahedron inequality -/
+/- # The restricted tetrahedron inequality -/
 
 namespace W251Canonical
 

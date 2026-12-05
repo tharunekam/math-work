@@ -91,8 +91,9 @@ def assemble(source, destination):
     if "W251SixClassify" in modules:
         raise ValueError("the obsolete million-mask classifier is a dependency")
     imports = [f"import OMAReductions.{PARENT}", *[f"import {m}" for m in sorted(external)]]
-    parts = ["\n".join(imports)]
+    parts = ["\n".join(imports), "/-! # Razborov’s induced-restricted tetrahedron bound -/"]
     for name, (_, body) in modules.items():
+        body = re.sub(r"^/\-!", "/-", body, flags=re.MULTILINE)
         parts.append(f"section\n\n{body}\n\nend")
     parts.append(f"theorem OMA.solution : {HYPOTHESIS} :=\n  W251Canonical.restricted_tetrahedron")
     candidate = ("\n\n".join(parts) + "\n").encode()
