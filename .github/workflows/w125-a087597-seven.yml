@@ -29,11 +29,21 @@ jobs:
           sparse-checkout: |
             /research/math-fleet/workers/w125/runs/a087597/seven-repdigits/
 
+      - name: Check out the verified elan bootstrap
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+
       - name: Install the exact catalogue compiler
         run: |
           set -euo pipefail
           mkdir -p results check
-          git show "HEAD:$INSTALLER" > check/install.sh
+          cp "runtime/$INSTALLER" check/install.sh
           echo 'a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  check/install.sh' | sha256sum -c
           sh check/install.sh -y --no-modify-path --default-toolchain none
           export PATH="$HOME/.elan/bin:$PATH"
