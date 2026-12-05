@@ -63,7 +63,9 @@ private theorem core_starts_at_cut (T B p : ℕ) (g : ℕ → ℕ) (hB : 0 < B)
       have phase := per j
       have time : T+cut g b+(v+j) = T+(j+p) := by omega
       rw [time, phase] at second
-      simpa only [cut, Nat.add_zero] using second.symm.trans (by simpa only [cut, Nat.add_zero] using first)
+      have initial : Rule30.centerColumn (T+j) = pulse j := by
+        simpa only [cut, Nat.add_zero] using first
+      exact second.symm.trans initial
     have bit := align 0 (by decide) (by omega)
     have member : v=0 ∨ v=2 ∨ v=4 ∨ v=5 := by simpa [pulse] using bit
     have gap := white b hb
@@ -105,8 +107,9 @@ theorem mismatch_by_one_period (T p B : ℕ) (g : ℕ → ℕ) (hp : 0 < p)
   let word (k : ℕ) := Rule30.centerColumn (T+k)
   have same : word (cut rep b+j) = word (cut g (b%d)+j) :=
     (clock_mod word p period _).trans ((congrArg word elapsed).trans (clock_mod word p period _).symm)
-  have physical := seen (b%d) (Nat.lt_of_lt_of_le (Nat.mod_lt _ hd) hdB) j hj
-  simpa only [word, Nat.add_assoc] using same.trans (by simpa only [word, Nat.add_assoc] using physical)
+  have physical : word (cut g (b%d)+j) = pulse j := by
+    simpa only [word, Nat.add_assoc] using seen (b%d) (Nat.lt_of_lt_of_le (Nat.mod_lt _ hd) hdB) j hj
+  simpa only [word, Nat.add_assoc] using same.trans physical
 
 /-- Thirteen times the block count suffices uniformly over every choice of padding. -/
 theorem mismatch_of_block_count (T p B : ℕ) (g : ℕ → ℕ) (hp : 0 < p)

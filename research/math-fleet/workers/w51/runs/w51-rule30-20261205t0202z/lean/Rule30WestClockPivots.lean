@@ -144,4 +144,84 @@ theorem width_eight_fork :
     Nat.testBit 18 0 ≠ Nat.testBit 19 0 := by
   decide
 
+theorem even_coordinates_recover {x y : Rows} (hx : Follows x) (hy : Follows y)
+    (t m : ℕ) (evens : ∀ h, h ≤ m → x t (2*h) = y t (2*h))
+    (wall : ∀ h, h ≤ m → x (t+h) (2*m+1) = y (t+h) (2*m+1)) :
+    ∀ j, j ≤ 2*m+1 → x t j = y t j := by
+  classical
+  intro j hj
+  by_contra ne
+  let bad := (Finset.range (2*m+1+1)).filter (fun n => x t n ≠ y t n)
+  have jbad : j ∈ bad := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), ne⟩
+  let nonempty : bad.Nonempty := ⟨j, jbad⟩
+  let n := bad.max' nonempty
+  have nbad : n ∈ bad := Finset.max'_mem bad _
+  obtain ⟨nr, neq⟩ := Finset.mem_filter.mp nbad
+  have nle := Finset.mem_range.mp nr
+  have front : Front x y t n (2*m+1) := by
+    refine ⟨neq, ?_⟩
+    intro a hgt hle
+    by_contra hdiff
+    have habad : a ∈ bad := Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), hdiff⟩
+    have hn : a ≤ n := Finset.le_max' bad a habad
+    omega
+  have odd : n%2 = 1 := by
+    by_contra even
+    have he := evens (n/2) (by omega)
+    rw [show 2*(n/2)=n by omega] at he
+    exact neq he
+  let k := (2*m+1-n)/2
+  have nd : n+2*k = 2*m+1 := by dsimp [k]; omega
+  have hit := (front_iter hx hy front k (Nat.le_of_eq nd)).1
+  rw [nd] at hit
+  exact hit (wall k (by dsimp [k]; omega))
+
+private theorem trace_of_evens {x y : Rows} (hx : Follows x) (hy : Follows y)
+    (m : ℕ) (left : ∀ t, x t 0 = y t 0)
+    (right : ∀ t, x t (2*m+1) = y t (2*m+1))
+    (evens : ∀ q : Fin m, x 0 (2*(q.val+1)) = y 0 (2*(q.val+1))) :
+    (fun t => x t 1) = (fun t => y t 1) := by
+  have all : ∀ t j, j ≤ 2*m+1 → x t j = y t j := by
+    intro t
+    induction t with
+    | zero =>
+      apply even_coordinates_recover hx hy 0 m
+      · intro h hle
+        cases h with
+        | zero => exact left 0
+        | succ q => exact evens ⟨q, by omega⟩
+      · intro h _
+        simpa using right h
+    | succ t ih =>
+      intro j hle
+      cases j with
+      | zero => exact left _
+      | succ j =>
+        cases j with
+        | zero => exact odd_boundary_recovers_input hx hy t m ih (right _)
+        | succ j =>
+          change x (t+1) (j+2) = y (t+1) (j+2)
+          rw [hx, hy, ih j (by omega), ih (j+1) (by omega), ih (j+2) hle]
+  exact funext (fun t => all t 1 (by omega))
+
+/-- The number of distinct site-one phase traces between two white boundaries
+at odd distance 2m+1 is at most 2^m. -/
+theorem odd_phase_card (n m : ℕ) (z : Fin n → Rows) (law : ∀ a, Follows (z a))
+    (left : ∀ a t, z a t 0 = false)
+    (right : ∀ a t, z a t (2*m+1) = false)
+    (distinct : Function.Injective (fun a => fun t => z a t 1)) :
+    n ≤ 2^m := by
+  let encode (a : Fin n) (q : Fin m) := z a 0 (2*(q.val+1))
+  have inj : Function.Injective encode := by
+    intro a b eq
+    apply distinct
+    apply trace_of_evens (law a) (law b) m
+    · intro t
+      exact (left a t).trans (left b t).symm
+    · intro t
+      exact (right a t).trans (right b t).symm
+    · exact fun q => congrFun eq q
+  have count := Fintype.card_le_of_injective encode inj
+  simpa using count
+
 end W51.WestClockPivots
