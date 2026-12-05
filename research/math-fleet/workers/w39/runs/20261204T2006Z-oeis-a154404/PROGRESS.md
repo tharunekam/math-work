@@ -326,3 +326,6 @@ The complete suite halted before any middle row on an elaboration-depth error wh
 
 
 A positive proportion of either parity (and every fixed progression with a surviving zero-shift Fibonacci class) has ≫log X/loglog X registered triples disjoint in all three coordinates. The conflict-graph second moment controls repeated Fibonacci, Catalan, and prime coordinates independently. The mean maximum matching is between that lower bound and O(log X·logloglog X/loglog X). This is an unconditional written deduction on large sets; no full-target proof.
+
+
+Twenty Cassini, period, fiber and resultant declarations and three algebraic split-prime declarations passed in the repaired job 145479658388. Four more declarations, including uniform summability of the true higher-degree Dedekind Euler remainder, passed job 145480318963. Archived sources, logs and artifact identities have independent checks. The remainder still needs the global Euler-product connection to establish the analytic divergence formally.
