@@ -161,120 +161,170 @@ theorem nielsen_bound (compare : ProductComparison) (r a b : Nat) (y : Nat → N
 
 end Goto
 
-open Finset
+namespace Goto
+
+theorem rangeProduct_congr (f g : Nat → Nat) (n : Nat)
+    (h : ∀ i < n, f i = g i) : rangeProduct f n = rangeProduct g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    rw [rangeProduct, rangeProduct, h n (by omega), ih (fun i hi => h i (by omega))]
+
+theorem rangeProduct_mul (f g : Nat → Nat) (n : Nat) :
+    rangeProduct (fun i => f i * g i) n = rangeProduct f n * rangeProduct g n := by
+  induction n with
+  | zero => rfl
+  | succ n ih =>
+    simp only [rangeProduct, ih]
+    ac_rfl
+
+theorem rangeProduct_pow (f : Nat → Nat) (n e : Nat) :
+    rangeProduct (fun i => f i ^ e) n = rangeProduct f n ^ e := by
+  induction n with
+  | zero => simp [rangeProduct]
+  | succ n ih => simp [rangeProduct, ih, Nat.mul_pow]
+
+private theorem peel_weight (n : Nat) (f w : Nat → Nat) (b c : Nat) (hbc : b ≤ c)
+    (hmin : ∀ i < n, c ≤ w i) :
+    rangeProduct (fun i => f i ^ (w i - b)) n =
+      rangeProduct (fun i => f i ^ (w i - c)) n * rangeProduct f n ^ (c-b) := by
+  calc rangeProduct (fun i => f i ^ (w i - b)) n =
+        rangeProduct (fun i => f i ^ (w i - c) * f i ^ (c-b)) n := by
+          apply rangeProduct_congr
+          intro i hi
+          rw [← Nat.pow_add]
+          have := hmin i hi
+          congr 1
+          omega
+       _ = _ := by rw [rangeProduct_mul, rangeProduct_pow]
+
+private theorem weight_base (n : Nat) (f g w : Nat → Nat) (b : Nat)
+    (descending : ∀ i j, i ≤ j → j < n → w j ≤ w i)
+    (hmin : ∀ i < n, b ≤ w i)
+    (hprefix : ∀ k ≤ n, rangeProduct f k ≤ rangeProduct g k) :
+    rangeProduct (fun i => f i ^ (w i - b)) n ≤ rangeProduct (fun i => g i ^ (w i - b)) n := by
+  induction n generalizing b with
+  | zero => exact Nat.le_refl _
+  | succ n ih =>
+    have hwb : b ≤ w n := hmin n (by omega)
+    have hw : ∀ i < n+1, w n ≤ w i :=
+      fun i hi => descending i n (by omega) (by omega)
+    have hsmall := ih (w n) (fun i j hij hj => descending i j hij (by omega))
+      (fun i hi => hw i (by omega)) (fun k hk => hprefix k (by omega))
+    rw [peel_weight (n+1) f w b (w n) hwb hw, peel_weight (n+1) g w b (w n) hwb hw]
+    apply Nat.mul_le_mul _ (Nat.pow_le_pow_left (hprefix (n+1) (Nat.le_refl _)) _)
+    simpa only [rangeProduct, Nat.sub_self, Nat.pow_zero, Nat.mul_one] using hsmall
+
+/-- Nonincreasing natural weights preserve weak prefix-product domination. -/
+theorem nielsen_weight_nat (r : Nat) (A B w : Nat → Nat)
+    (descending : ∀ i j, i ≤ j → j < r → w j ≤ w i)
+    (hprefix : ∀ k ≤ r, rangeProduct A k ≤ rangeProduct B k) :
+    rangeProduct (fun i => A i ^ w i) r ≤ rangeProduct (fun i => B i ^ w i) r := by
+  simpa only [Nat.sub_zero] using weight_base r A B w 0 descending (fun _ _ => Nat.zero_le _) hprefix
+
+end Goto
 
 namespace Goto
 
-/-- Bernoulli's inequality gives the multiplicative supporting line at Y. -/
-private theorem nielsen_tangent (X Y : ℚ) (d : ℕ) (hX : 1 < X) (hY : 1 < Y)
-    (hd : (d : ℚ) = Y - 1) :
-    (((X - 1) / X) / ((Y - 1) / Y)) ^ d ≤ X / Y := by
-  let t := ((X - 1) / X) / ((Y - 1) / Y)
-  have hx : 0 < X := by linarith
-  have hy : 0 < Y := by linarith
-  have ht : 0 < t := by dsimp [t]; positivity
-  have balance : Y / X = 1 + (d : ℚ) * (1 - t) := by
-    dsimp [t]
-    rw [hd]
-    field_simp <;> ring
-  have ht' : 1 - t ≤ t⁻¹ - 1 := by
-    have h : (1 - t + 1) * t ≤ 1 := by nlinarith [sq_nonneg (t - 1)]
-    have h' : 1 - t + 1 ≤ 1 / t := (le_div_iff₀ ht).2 h
-    simpa [one_div] using (le_sub_iff_add_le.mpr h')
-  have hu : Y / X ≤ (t⁻¹) ^ d := calc
-    Y / X = 1 + (d : ℚ) * (1 - t) := balance
-    _ ≤ 1 + (d : ℚ) * (t⁻¹ - 1) := by gcongr
-    _ ≤ (t⁻¹) ^ d := one_add_mul_sub_le_pow (by positivity) d
-  simpa only [← inv_pow, inv_inv, inv_div] using inv_anti₀ (div_pos hy hx) hu
-
-/-- Descending nonnegative integer weights turn prefix-product bounds into a weighted bound. -/
-private theorem nielsen_prefix_weight (r : ℕ) (z : ℕ → ℚ) (w : ℕ → ℕ)
-    (hz : ∀ i < r, 0 ≤ z i)
-    (hw : ∀ i j, i ≤ j → j < r → w j ≤ w i)
-    (hp : ∀ k ≤ r, (∏ i ∈ range k, z i) ≤ 1) :
-    ∀ t : ℕ, (∀ i < r, t ≤ w i) → (∏ i ∈ range r, z i ^ (w i - t)) ≤ 1 := by
-  induction r with
-  | zero => simp
-  | succ r ih =>
-    intro t ht
-    have hprefix := ih (fun i hi => hz i (by omega))
-      (fun i j hij hj => hw i j hij (by omega)) (fun k hk => hp k (by omega))
-      (w r) (fun i hi => hw i r (by omega) (by omega))
-    have hr := ht r (by omega)
-    have split : (∏ i ∈ range (r+1), z i ^ (w i - t)) =
-        (∏ i ∈ range r, z i ^ (w i - w r)) * (∏ i ∈ range (r+1), z i) ^ (w r - t) := by
-      rw [prod_range_succ, prod_range_succ (f := z), mul_pow, ← mul_assoc, ← prod_pow, ← prod_mul_distrib]
-      congr 1
-      apply prod_congr rfl
-      intro i hi
-      have hwri := hw i r (Nat.le_of_lt (mem_range.mp hi)) (by omega)
-      rw [← pow_add]
-      congr 1
+/-- Discrete weighted two-variable AM–GM with a prescribed integral mean. -/
+theorem nielsen_amgm (k A B C : Nat) (h : k * A + C = (k + 1) * B) :
+    A ^ k * C ≤ B ^ (k + 1) := by
+  induction k generalizing A B C with
+  | zero => simpa using Nat.le_of_eq h
+  | succ k ih =>
+    have lift (E : Nat) (hE : k*A+E=(k+1)*B) (hp : A*C ≤ B*E) :
+        A ^ (k + 1) * C ≤ B ^ (k + 1 + 1) := calc
+      A ^ (k + 1) * C = A ^ k * (A * C) := by rw [Nat.pow_succ, Nat.mul_assoc]
+      _ ≤ A ^ k * (B * E) := Nat.mul_le_mul_left _ hp
+      _ = (A ^ k * E) * B := by ac_rfl
+      _ ≤ B ^ (k+1) * B := Nat.mul_le_mul_right _ (ih A B E hE)
+      _ = _ := (Nat.pow_succ ..).symm
+    rcases Nat.le_total A B with hab | hba
+    · obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le hab
+      subst B
+      have hc : C = A + (k+2)*e := by grind
+      apply lift (A+(k+1)*e) (by grind)
+      have hid : (A+e)*(A+(k+1)*e) = A*C + (k+1)*e*e := by grind
       omega
-    rw [split]
-    have hnon : 0 ≤ ∏ i ∈ range (r+1), z i :=
-      prod_nonneg fun i hi => hz i (mem_range.mp hi)
-    exact (mul_le_mul_of_nonneg_right hprefix (pow_nonneg hnon _)).trans
-      (by simpa using (pow_le_one₀ (n := w r - t) hnon (hp _ le_rfl)))
+    · obtain ⟨e, he⟩ := Nat.exists_eq_add_of_le hba
+      subst A
+      have hc : C + (k+1)*e = B := by grind
+      apply lift (C+e) (by grind)
+      have hle : C ≤ B := by omega
+      have := Nat.mul_le_mul_left e hle
+      grind
 
-/-- Ordered prefix-product comparison (Nielsen, Lemma 1.2).
-The right-hand list's order is enough for the weak inequality. -/
-theorem nielsen_major (r : ℕ) (x y : ℕ → ℕ) (hx : ∀ i < r, 1 < x i)
-    (hy : ∀ i < r, 1 < y i) (_hmx : ∀ i j, i ≤ j → j < r → x i ≤ x j)
-    (hmy : ∀ i j, i ≤ j → j < r → y i ≤ y j)
-    (hprefix : ∀ k ≤ r, (∏ i ∈ range k, x i) ≤ ∏ i ∈ range k, y i) :
-    (∏ i ∈ range r, (x i - 1)) * (∏ i ∈ range r, y i) ≤
-      (∏ i ∈ range r, (y i - 1)) * (∏ i ∈ range r, x i) := by
-  let d (i : ℕ) := y i - 1
-  let D := ∏ i ∈ range r, d i
-  let w (i : ℕ) := D / d i
-  let z (i : ℕ) : ℚ := (x i : ℚ) / y i
-  let v (i : ℕ) : ℚ := ((x i - 1 : ℕ) : ℚ) / (x i : ℚ) / (((y i - 1 : ℕ) : ℚ) / (y i : ℚ))
+/-- The supporting inequality, after clearing denominators. -/
+theorem nielsen_term (x y : Nat) (hx : 1 < x) (hy : 1 < y) :
+    ((x-1)*y)^(y-1) * y ≤ ((y-1)*x)^(y-1) * x := by
+  let a := x-1
+  let d := y-1
+  have hxa : x=a+1 := by dsimp [a]; omega
+  have hyd : y=d+1 := by dsimp [d]; omega
+  have hd : 0 < d := by dsimp [d];omega
+  have h := nielsen_amgm d (a*y) (d*x) (y*d) (by grind)
+  change (a*y)^d*y ≤ (d*x)^d*x
+  apply Nat.le_of_mul_le_mul_right (c:=d) _ hd
+  calc
+    ((a*y)^d*y)*d = (a*y)^d * (y*d) := Nat.mul_assoc .. 
+    _ ≤ (d*x)^(d+1) := h
+    _ = ((d*x)^d*x)*d := by rw [Nat.pow_succ]; ac_rfl
+
+end Goto
+
+namespace Goto
+
+private theorem major_product_pos (f : Nat → Nat) (r : Nat)
+    (hf : ∀ i < r, 0 < f i) : 0 < rangeProduct f r := by
+  induction r with
+  | zero => exact Nat.zero_lt_one
+  | succ r ih => exact Nat.mul_pos (ih fun i hi => hf i (by omega)) (hf r (by omega))
+
+private theorem major_product_le (f g : Nat → Nat) (r : Nat) (h : ∀ i < r, f i ≤ g i) :
+    rangeProduct f r ≤ rangeProduct g r := by
+  induction r with
+  | zero => exact Nat.le_refl _
+  | succ r ih => exact Nat.mul_le_mul (ih fun i hi => h i (by omega)) (h r (by omega))
+
+private theorem major_dvd_prod (f : Nat → Nat) (r i : Nat) (hi : i < r) : f i ∣ rangeProduct f r := by
+  induction r with
+  | zero => omega
+  | succ r ih =>
+    by_cases he : i = r
+    · subst i; exact Nat.dvd_mul_left .. 
+    · exact Nat.dvd_trans (ih (by omega)) (Nat.dvd_mul_right ..)
+
+/-- Multiply the pointwise supporting inequalities at a common power
+and cancel the product with nonincreasing integral weights. -/
+theorem productComparison_nat : ProductComparison := by
+  intro r x y hx hy _ hmy hp
+  let d (i : Nat) := y i - 1
+  let D := rangeProduct d r
+  let w (i : Nat) := D / d i
+  let A (i : Nat) := (x i - 1) * y i
+  let B (i : Nat) := (y i - 1) * x i
   have hd (i) (hi : i < r) : 0 < d i := by have := hy i hi; dsimp [d]; omega
-  have hD : 0 < D := prod_pos (fun i hi => hd i (mem_range.mp hi))
-  have hzw := nielsen_prefix_weight r z w (fun i hi => by dsimp [z]; positivity)
-    (fun i j hij hj => Nat.div_le_div_left (Nat.sub_le_sub_right (hmy i j hij hj) 1)
-      (hd i (lt_of_le_of_lt hij hj))) (fun k hk => by
-        dsimp [z]
-        rw [prod_div_distrib]
-        apply (div_le_one (prod_pos fun i hi => by
-          have := hy i (lt_of_lt_of_le (mem_range.mp hi) hk)
-          positivity)).2
-        exact_mod_cast hprefix k hk) 0 (fun _ _ => Nat.zero_le _)
-  simp only [Nat.sub_zero] at hzw
-  have hv (i) (hi : i < r) : 0 ≤ v i := by dsimp [v]; positivity
-  have hstep (i) (hi : i < r) : v i ^ D ≤ z i ^ w i := by
-    have hx' := hx i hi
-    have hy' := hy i hi
-    have hdi : d i ∣ D := Finset.dvd_prod_of_mem d (mem_range.mpr hi)
-    have hmul : d i * w i = D := by
-      dsimp [w]
-      simpa only [Nat.mul_comm (d i)] using Nat.div_mul_cancel hdi
-    have hd' : ((d i : ℕ) : ℚ) = (y i : ℚ) - 1 := Nat.cast_sub (by omega)
-    have ht : v i ^ d i ≤ z i := by
-      dsimp [v, z]
-      rw [Nat.cast_sub (show 1 ≤ x i by omega), Nat.cast_sub (show 1 ≤ y i by omega)]
-      simpa only [Nat.cast_one] using
-        nielsen_tangent (x i) (y i) (d i) (by exact_mod_cast hx') (by exact_mod_cast hy') hd'
-    calc
-      v i ^ D = (v i ^ d i) ^ w i := by rw [← pow_mul, hmul]
-      _ ≤ z i ^ w i := pow_le_pow_left₀ (pow_nonneg (hv i hi) _) ht _
-  have hpower : (∏ i ∈ range r, v i) ^ D ≤ 1 := by
-    rw [← prod_pow]
-    exact (prod_le_prod (fun i hi => pow_nonneg (hv i (mem_range.mp hi)) _)
-      (fun i hi => hstep i (mem_range.mp hi))).trans hzw
-  have hfinal := (pow_le_one_iff_of_nonneg (prod_nonneg fun i hi => hv i (mem_range.mp hi))
-    hD.ne').1 hpower
-  dsimp [v] at hfinal
-  simp only [prod_div_distrib] at hfinal
-  have hxp : (0 : ℚ) < ∏ i ∈ range r, (x i : ℚ) :=
-    prod_pos fun i hi => by have := hx i (mem_range.mp hi); positivity
-  have hyp : (0 : ℚ) < ∏ i ∈ range r, (y i : ℚ) :=
-    prod_pos fun i hi => by have := hy i (mem_range.mp hi); positivity
-  have hym : (0 : ℚ) < ∏ i ∈ range r, ((y i - 1 : ℕ) : ℚ) :=
-    prod_pos fun i hi => by exact_mod_cast hd i (mem_range.mp hi)
-  have h := (div_le_div_iff₀ hxp hyp).1 ((div_le_one (div_pos hym hyp)).1 hfinal)
-  exact_mod_cast h
+  have hD : 0 < D := major_product_pos d r hd
+  have hw (i j) (hij : i ≤ j) (hj : j < r) : w j ≤ w i := by
+    apply Nat.div_le_div_left (Nat.sub_le_sub_right (hmy i j hij hj) 1)
+    exact hd i (by omega)
+  have hg := nielsen_weight_nat r x y w hw hp
+  have hEach i (hi : i < r) : A i ^ D * y i ^ w i ≤ B i ^ D * x i ^ w i := by
+    have hdvd : d i ∣ D := major_dvd_prod d r i hi
+    have he : d i * w i = D := by
+      dsimp [w]; rw [Nat.mul_comm]; exact Nat.div_mul_cancel hdvd
+    have ht : A i ^ d i * y i ≤ B i ^ d i * x i := nielsen_term (x i) (y i) (hx i hi) (hy i hi)
+    have h := Nat.pow_le_pow_left ht (w i)
+    simpa only [Nat.mul_pow, ← Nat.pow_mul, he] using h
+  have h := major_product_le _ _ r hEach
+  rw [rangeProduct_mul,rangeProduct_mul,rangeProduct_pow,rangeProduct_pow] at h
+  have hpos : 0 < rangeProduct (fun i => y i ^ w i) r :=
+    major_product_pos _ _ fun i hi => Nat.pow_pos (by have := hy i hi; omega)
+  have hb := Nat.le_of_mul_le_mul_right (Nat.le_trans h (Nat.mul_le_mul_left _ hg)) hpos
+  have hAB := (Nat.pow_le_pow_iff_left (Nat.ne_zero_of_lt hD)).1 hb
+  change rangeProduct (fun i => (x i - 1) * y i) r ≤
+    rangeProduct (fun i => (y i - 1) * x i) r at hAB
+  simpa only [rangeProduct_mul] using hAB
 
 end Goto
 
@@ -458,8 +508,28 @@ theorem prod_denomAt (s : Finset ℕ) (g : ℕ → ℕ) :
       simp [denomAt, i.isLt]
     _ = ∏ y ∈ s, g y := by
       conv_rhs => rw [← s.map_orderEmbOfFin_univ (h := rfl)]
-      rw [Finset.prod_map]
-      rfl
+      rw [Finset.prod_map] <;> rfl
+
+/-- A sorted sequence with the product hypotheses required by Nielsen's inequality.
+The equations also rule out an empty denominator set. -/
+theorem unitary_sequence {k n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
+    (hk : (n.primeFactors.erase 2).card ≤ k) :
+    ∃ (m : ℕ) (f : ℕ → ℕ), 0 < m ∧ m ≤ k + 1 ∧
+      (∀ i < m, 1 < f i) ∧ (∀ i j, i ≤ j → j < m → f i ≤ f j) ∧
+      (∏ i ∈ Finset.range m, f i - 1) = n ∧
+      (∏ i ∈ Finset.range m, f i) = 2 * n := by
+  obtain ⟨s, hcard, hpos, hpred, hprod⟩ := unitary_denominators h hk
+  have hne : s.Nonempty := by
+    by_contra hempty
+    have hs : s = ∅ := Finset.not_nonempty_iff_eq_empty.mp hempty
+    rw [hs] at hprod hpred
+    simp only [Finset.prod_empty] at hprod hpred
+    omega
+  refine ⟨s.card, denomAt s, Finset.card_pos.mpr hne, hcard, ?_, ?_, ?_, ?_⟩
+  · exact fun i hi => hpos (denomAt s i) (denomAt_mem s hi)
+  · exact fun _ _ hij hj => denomAt_mono s hij hj
+  · exact (prod_denomAt s (fun y => y - 1)).trans hpred
+  · exact (prod_denomAt s id).trans hprod
 
 end Goto
 
@@ -470,11 +540,6 @@ theorem rangeProduct_eq_prod_range (f : ℕ → ℕ) (m : ℕ) :
   induction m with
   | zero => simp [rangeProduct]
   | succ m ih => rw [rangeProduct, ih, Finset.prod_range_succ]
-
-theorem productComparison_of_finset : ProductComparison := by
-  intro r x y hx hy hmx hmy hp
-  simp only [rangeProduct_eq_prod_range] at hp ⊢
-  exact nielsen_major r x y hx hy hmx hmy hp
 
 end Goto
 
@@ -488,7 +553,7 @@ theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R48.H1 := by
   have hnum : Goto.rangeProduct (fun i => y i - 1) s.card = n := by
     rw [Goto.rangeProduct_eq_prod_range]
     exact (Goto.prod_denomAt s (fun v => v - 1)).trans hminus
-  have h := Goto.nielsen_bound Goto.productComparison_of_finset s.card 1 2 y
+  have h := Goto.nielsen_bound Goto.productComparison_nat s.card 1 2 y
     (by decide) (by decide) (fun i hi => hpositive _ (Goto.denomAt_mem s hi))
     (fun i j hij hj => Goto.denomAt_mono s hij hj) (by rw [hnum, hden, Nat.one_mul])
   rw [Nat.one_mul, hden] at h
