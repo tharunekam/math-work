@@ -118,4 +118,89 @@ theorem three_at_vertex {m p : ℕ} {X : Family m} (v : Fin m) (hp : 2≤p)
   have bound : S.card≤(missingLink X p v).card := Finset.card_filter_le _ _
   omega
 
+/-- A single absent (n−1)-face at the marked vertex forces at least m−n+1
+missing n-faces there. All counted n-faces are on the original vertex set. -/
+theorem marked_shadow {m n : ℕ} {Y : Family m} {q : Face m} {v : Fin m}
+    (hn : 2≤n) (room : n≤m) (complex : IsComplex Y) (dq : q.card=n-1)
+    (vq : v∈q) (out : q∉Y) : m-n+1≤(missingLink Y n v).card := by
+  classical
+  let edges := qᶜ.image (fun j => insert j (q.erase v))
+  have inj : Set.InjOn (fun j => insert j (q.erase v)) (↑qᶜ : Set (Fin m)) := by
+    intro i hi j _ same
+    have mem : i∈insert j (q.erase v) := same ▸ Finset.mem_insert_self _ _
+    exact (Finset.mem_insert.mp mem).elim id (fun h => False.elim ((Finset.mem_compl.mp hi) (Finset.mem_of_mem_erase h)))
+  have count : edges.card=m-n+1 := by
+    rw [show edges=qᶜ.image (fun j => insert j (q.erase v)) by rfl,Finset.card_image_of_injOn inj,
+      Finset.card_compl,Fintype.card_fin,dq]
+    omega
+  have sub : edges⊆missingLink Y n v := by
+    intro r hr
+    obtain ⟨j,hj,rfl⟩ := Finset.mem_image.mp hr
+    have jq := Finset.mem_compl.mp hj
+    have jv : j≠v := fun e => jq (e ▸ vq)
+    have je : j∉q.erase v := fun h => jq (Finset.mem_of_mem_erase h)
+    refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_,?_,?_⟩
+    · rw [Finset.card_insert_of_notMem je,Finset.card_erase_of_mem vq,dq]
+      omega
+    · exact Finset.notMem_insert.mpr ⟨Ne.symm jv,Finset.notMem_erase _ _⟩
+    · rw [Finset.insert_comm,Finset.insert_erase vq]
+      exact fun h => out (complex.2 _ h _ ⟨v,vq⟩ (Finset.subset_insert _ _))
+  exact count ▸ Finset.card_le_card sub
+
+/-- The registered extension follows when any one original vertex belongs
+to at most two missing n-element faces. -/
+theorem registered_at_two_missing {m n : ℕ} {X : Family m} (v : Fin m) (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (vertices : ∀ j : Fin m,{j}∈X)
+    (ha : Acyclic X) (few : (missingLink X n v).card≤2) :
+    ∃ Y : Family m,X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m,s.card=n → s∈Y := by
+  classical
+  by_cases small : m≤n+3
+  · exact small_codimension_extension small hn hX hd ha
+  by_cases one : n=1
+  · subst n
+    exact dimension_one X hX hd vertices ha
+  by_cases two : n=2
+  · subst n
+    exact dimension_two X hX hd vertices ha
+  let F := Finset.univ.filter (fun Y : Family m => X⊆Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y)
+  have start : X∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.Subset.rfl,hX,hd,ha⟩
+  obtain ⟨Y,hy,best⟩ := Finset.exists_max_image F Finset.card ⟨X,start⟩
+  obtain ⟨grow,hY,dy,ay⟩ := (Finset.mem_filter.mp hy).2
+  have maximal (Z : Family m) (strict : Y ⊂ Z) (cz : IsComplex Z) (dz : HasDim Z n) (az : Acyclic Z) : False := by
+    have hz : Z∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,grow.trans (Finset.ssubset_iff_subset_ne.mp strict).1,cz,dz,az⟩
+    exact (not_le_of_gt (Finset.card_lt_card strict)) (best Z hz)
+  have inc : missingLink Y n v⊆missingLink X n v := by
+    intro r hr
+    obtain ⟨dr,vr,out⟩ := (Finset.mem_filter.mp hr).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dr,vr,fun h => out (grow h)⟩
+  have cap := (Finset.card_le_card inc).trans few
+  have lower (e : Face m) (de : e.card=n-1) : e∈Y := by
+    by_contra outside
+    have prior : Stopping (missing Y (n-1)) := by
+      have stop := missing_stops (d:=n-2) hY dy ay (by omega) maximal
+      rwa [show n-2+1=n-1 by omega] at stop
+    have base : e∈missing Y (n-1) := Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,outside⟩
+    have lift : ∃ q∈missing Y (n-1),v∈q := by
+      by_cases ve : v∈e
+      · exact ⟨e,base,ve⟩
+      · obtain ⟨q,hq,vq,_⟩ := prior _ base v ve
+        exact ⟨q,hq,vq⟩
+    obtain ⟨q,hq,vq⟩ := lift
+    obtain ⟨dq,out⟩ := (Finset.mem_filter.mp hq).2
+    have size := marked_shadow (by omega : 2≤n) (by omega : n≤m) hY dq vq out
+    omega
+  refine ⟨Y,grow,hY,dy,ay,?_⟩
+  intro e de
+  by_contra outside
+  have nonempty : (missing Y n).Nonempty := ⟨e,Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,outside⟩⟩
+  have last : Stopping (missing Y n) := by
+    have stop := missing_stops (d:=n-1) hY dy ay (by omega) maximal
+    rwa [show n-1+1=n by omega] at stop
+  have size := three_at_vertex v (by omega : 2≤n) ay lower last nonempty
+  omega
+
+#print axioms W112.MarkedVertex.marked_shadow
+#print axioms W112.MarkedVertex.registered_at_two_missing
+
 end W112.MarkedVertex
