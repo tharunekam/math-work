@@ -26,7 +26,7 @@ theorem row_true {board : Nat → Bool} (nr : NoRedTriples board) (nb : NoBlueRu
     by_cases valid : 0 < d ∧ a + 14*d < 218
     · obtain ⟨i,hit⟩ := nb a d valid.1 valid.2
       refine ⟨⟨a+i.val*d,true⟩,?_,hit⟩
-      simp only [Row.clause, if_pos valid, List.mem_map]
+      simp only [Row.clause, if_true, if_pos valid, List.mem_map]
       exact ⟨i.val,List.mem_range.mpr i.isLt,rfl⟩
     · simpa [Row.clause,valid] using tautology_true board
   | false =>
