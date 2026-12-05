@@ -21,7 +21,7 @@ inductive Field
 
 instance : Fintype Field where
   elems := {.headerN, .headerT, .first, .second, .third}
-  complete x := by cases x <;> first | decide | simp
+  complete x := by cases x <;> decide
 
 inductive Phase
   | unary | startClause | signSecond | signThird | discard
@@ -148,7 +148,7 @@ inductive Tape
 
 instance : Fintype Tape where
   elems := {.input, .output, .budget}
-  complete x := by cases x <;> first | decide | simp
+  complete x := by cases x <;> decide
 
 inductive Label
   | reading (ph : Phase) | clearing | reversing

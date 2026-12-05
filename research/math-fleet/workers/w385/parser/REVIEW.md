@@ -17,3 +17,7 @@ The independent index-based implementation and three-stack model agreed on all 2
 The first complete stock run 47528328151 rejected the original source. Its ZIP has SHA-256 901a303d3385df8aea79fad3932e89a13b5d697f0c5849f29d8fc19e5df9382f. The revised source uses explicit finite enumerations of the nullary constructors Field and Tape, avoids a token reserved by the imported syntax, and gives typed transports for the machine configurations and encoded lists.
 
 The integrated native diagnostic verifies the literal H2 and OMA.solution as printed, with a recursive little-endian bit sequence, concrete transition table, start and halting configurations, and an explicit polynomial for 3L+3. It presents the polynomial by its coefficients, uses the same underlying step-count fields and omits finite-alphabet typeclasses. Its raw output and source are in native-integration. The complete source uses canonical Mathlib for all types and still requires the full stock checker.
+
+## Full canonical kernel verdict
+
+The unmodified official checker accepted the full clause-prefix theorem in run 47541104809 on input f1774f4293f21f0d451b22014bda03d88e19f311, with exactly propext, Classical.choice and Quot.sound. Its diagnostic output contained two unused finite-enumeration fallback tactics. This source deletes only those two fallbacks. The stricter job reruns the canonical checker and requires warning-free output before publication.
