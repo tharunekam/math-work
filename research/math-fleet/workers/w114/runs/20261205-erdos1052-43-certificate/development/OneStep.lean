@@ -1,6 +1,6 @@
 import MathFleet.W114.LocalRule
 
-/- A finite derivation of the local rule gives the existential witness in #94062.
+/-! A finite derivation of the local rule gives the existential witness in #94062.
    The arithmetic and the list of outgoing edges can be checked independently.
    The bound and edge formulas below are the canonical ones of @TheBarLab. -/
 open Finset
@@ -68,7 +68,9 @@ theorem derive_row {l b c D z H e : ℕ} {X : Finset ℕ} {cost : ℕ → ℚ} {
     (child : ∀ s ∈ rows, Derives l s.lower s.threes s.scale s.factors) :
     Derives (l+1) b c D X := by
   refine Or.inr ⟨z, H, e, cost, rate, bounds, ?_⟩
-  intro k j U hU hk hb hz hp hbad
+  intro k j U hU
+  dsimp only
+  intro hk hb hz hp hbad
   exact child _ (edges k j U hU hk hb hz hp hbad)
 
 end MathFleet.W114

@@ -1,12 +1,14 @@
 import MathFleet.W114.Branch61Zero
 
+/-! The positive-three boundary and the complete 43 to 61 derivation. -/
+
 open Finset
 
 namespace MathFleet.W114.Branch61Upper
 
-set_option maxRecDepth 32768
-set_option maxHeartbeats 4000000
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_45_61_2_33554432_13_19_43_61
     (h0 : Derives 44 71 0 268435456 {13, 19, 43, 61, 71})
     (h1 : Derives 44 103 2 268435456 {19, 43, 61, 103})
@@ -28,6 +30,8 @@ theorem row_45_61_2_33554432_13_19_43_61
     · exact h2
     · exact h3
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_44_127_2_4294967296_13_19_43_61_127
     (h0 : Derives 43 151 2 34359738368 {13, 43, 61, 127, 151})
     : Derives 44 127 2 4294967296 {13, 19, 43, 61, 127} := by
@@ -43,6 +47,8 @@ theorem row_44_127_2_4294967296_13_19_43_61_127
     subst s
     exact h0
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_43_151_2_34359738368_13_43_61_127_151
     (h0 : Derives 42 191 1 2199023255552 {13, 43, 61, 127, 151, 191})
     : Derives 43 151 2 34359738368 {13, 43, 61, 127, 151} := by
@@ -58,6 +64,8 @@ theorem row_43_151_2_34359738368_13_43_61_127_151
     subst s
     exact h0
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_42_191_1_2199023255552_13_43_61_127_151_191
     : Derives 42 191 1 2199023255552 {13, 43, 61, 127, 151, 191} := by
   apply derive_row (z := 192) (H := 46847) (e := 13)
@@ -70,6 +78,8 @@ theorem row_42_191_1_2199023255552_13_43_61_127_151_191
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_44_113_1_67108864_13_43_61_113
     (h0 : Derives 43 127 1 8589934592 {13, 43, 61, 113, 127})
     : Derives 44 113 1 67108864 {13, 43, 61, 113} := by
@@ -85,6 +95,8 @@ theorem row_44_113_1_67108864_13_43_61_113
     subst s
     exact h0
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_43_127_1_8589934592_13_43_61_113_127
     : Derives 43 127 1 8589934592 {13, 43, 61, 113, 127} := by
   apply derive_row (z := 128) (H := 36129) (e := 13)
@@ -97,6 +109,8 @@ theorem row_43_127_1_8589934592_13_43_61_113_127
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_44_103_2_268435456_19_43_61_103
     (h0 : Derives 43 113 1 536870912 {43, 61, 103, 113})
     (h1 : Derives 43 127 2 34359738368 {19, 43, 61, 103, 127})
@@ -116,6 +130,8 @@ theorem row_44_103_2_268435456_19_43_61_103
     · exact h1
     · exact h2
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_43_151_2_2147483648_43_61_103_151
     (h0 : Derives 42 191 1 137438953472 {43, 61, 103, 151, 191})
     : Derives 43 151 2 2147483648 {43, 61, 103, 151} := by
@@ -131,6 +147,8 @@ theorem row_43_151_2_2147483648_43_61_103_151
     subst s
     exact h0
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_42_191_1_137438953472_43_61_103_151_191
     : Derives 42 191 1 137438953472 {43, 61, 103, 151, 191} := by
   apply derive_row (z := 192) (H := 44626) (e := 13)
@@ -143,6 +161,8 @@ theorem row_42_191_1_137438953472_43_61_103_151_191
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_43_127_2_34359738368_19_43_61_103_127
     (h0 : Derives 42 151 2 274877906944 {43, 61, 103, 127, 151})
     (h1 : Derives 42 191 1 2199023255552 {19, 43, 61, 103, 127, 191})
@@ -160,6 +180,8 @@ theorem row_43_127_2_34359738368_19_43_61_103_127
     · exact h0
     · exact h1
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_42_191_1_2199023255552_19_43_61_103_127_191
     : Derives 42 191 1 2199023255552 {19, 43, 61, 103, 127, 191} := by
   apply derive_row (z := 192) (H := 54296) (e := 13)
@@ -172,6 +194,8 @@ theorem row_42_191_1_2199023255552_19_43_61_103_127_191
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_42_151_2_274877906944_43_61_103_127_151
     (h0 : Derives 41 191 1 17592186044416 {43, 61, 103, 127, 151, 191})
     (h1 : Derives 41 257 1 549755813888 {61, 103, 127, 151, 257})
@@ -191,6 +215,8 @@ theorem row_42_151_2_274877906944_43_61_103_127_151
     · exact h1
     · exact h2
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_41_383_1_35184372088832_43_61_103_127_151_383
     : Derives 41 383 1 35184372088832 {43, 61, 103, 127, 151, 383} := by
   apply derive_row (z := 384) (H := 68538) (e := 13)
@@ -203,6 +229,8 @@ theorem row_41_383_1_35184372088832_43_61_103_127_151_383
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_41_257_1_549755813888_61_103_127_151_257
     : Derives 41 257 1 549755813888 {61, 103, 127, 151, 257} := by
   apply derive_row (z := 258) (H := 65483) (e := 13)
@@ -215,6 +243,8 @@ theorem row_41_257_1_549755813888_61_103_127_151_257
   · intro s hs
     simp at hs
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_41_191_1_17592186044416_43_61_103_127_151_191
     (h0 : Derives 40 257 0 35184372088832 {61, 103, 127, 151, 191, 257})
     (h1 : Derives 40 383 0 2251799813685248 {43, 61, 103, 127, 151, 191, 383})
@@ -232,6 +262,8 @@ theorem row_41_191_1_17592186044416_43_61_103_127_151_191
     · exact h0
     · exact h1
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_43_113_1_536870912_43_61_103_113
     (h0 : Derives 42 127 1 68719476736 {43, 61, 103, 113, 127})
     : Derives 43 113 1 536870912 {43, 61, 103, 113} := by
@@ -247,6 +279,8 @@ theorem row_43_113_1_536870912_43_61_103_113
     subst s
     exact h0
 
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
 theorem row_42_127_1_68719476736_43_61_103_113_127
     (h0 : Derives 41 191 0 4398046511104 {43, 61, 103, 113, 127, 191})
     : Derives 42 127 1 68719476736 {43, 61, 103, 113, 127} := by

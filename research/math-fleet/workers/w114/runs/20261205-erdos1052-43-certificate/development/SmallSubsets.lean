@@ -1,5 +1,7 @@
 import MathFleet.W114.OneStep
 
+/-! Product bounds for pruning the subset enumeration in the 43-case certificate. -/
+
 open Finset
 
 namespace MathFleet.W114
@@ -20,7 +22,7 @@ theorem smallSubsets_complete (cap : ℕ) (xs : List ℕ)
   | cons p ps ih =>
     have hps : ∀ q ∈ ps, 0 < q := fun q hq => positive q (by simp [hq])
     rw [List.toFinset_cons, Finset.powerset_insert, Finset.mem_union] at hU
-    change U ∈ smallSubsets cap ps ∪ _ 
+    change U ∈ smallSubsets cap ps ∪ _
     apply Finset.mem_union.mpr
     rcases hU with hU | hU
     · exact Or.inl (ih hps hU hcap)
@@ -28,7 +30,7 @@ theorem smallSubsets_complete (cap : ℕ) (xs : List ℕ)
       apply Or.inr
       apply Finset.mem_filter.mpr
       refine ⟨Finset.mem_image.mpr ⟨V, ih hps hV ?_, rfl⟩, hcap⟩
-      apply le_trans _ hcap
+      refine le_trans ?_ hcap
       by_cases hp : p ∈ V
       · simp [hp]
       · rw [Finset.prod_insert hp]
