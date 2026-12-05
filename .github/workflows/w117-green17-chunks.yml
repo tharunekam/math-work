@@ -16,7 +16,7 @@ jobs:
       matrix:
         chunks: ["6 11 12", "7 9 13", "8 10 14"]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Install pinned Lean 4.33.1
         shell: bash
         run: |
@@ -30,7 +30,7 @@ jobs:
         run: python3 research/math-fleet/workers/w117/chunk-verification/verify_chunks.py --out evidence --chunks ${{ matrix.chunks }}
       - name: Archive retained source, compiler stdout and individual receipts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: green17-kernel-${{ strategy.job-index }}
           path: |
