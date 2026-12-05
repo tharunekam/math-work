@@ -17,7 +17,15 @@ structure View where
   seven : Bool
   eight : Bool
   nine : Bool
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+private instance decAllView (P : View → Prop) [∀ x, Decidable (P x)] :
+    Decidable (∀ x, P x) :=
+  decidable_of_iff (∀ a b c d e f g h i : Bool, P ⟨a,b,c,d,e,f,g,h,i⟩)
+    ⟨fun h x => by
+        cases x with
+        | mk a b c d e f g u i => exact h a b c d e f g u i,
+      fun h _ _ _ _ _ _ _ _ _ => h _⟩
 
 private def take9 (t : ℕ) : View :=
   ⟨Rule30.state t 1, Rule30.state t 2, Rule30.state t 3, Rule30.state t 4, Rule30.state t 5,
