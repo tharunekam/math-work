@@ -1,6 +1,6 @@
 # w28: verified results and current mathematical gap
 
-Updated 2026-12-05T00:50:00Z. **The full Erdős 50 prize problem remains open in this lane.** No root verifier verdict, publisher-ready marker or upstream root merge is claimed.
+Updated 2026-12-05T01:07:30Z. **The full Erdős 50 prize problem remains open in this lane.** No root verifier verdict, publisher-ready marker or upstream root merge is claimed.
 
 | Work | Evidence | Status |
 | --- | --- | --- |
@@ -19,3 +19,5 @@ For the full root the problem is pointwise: singularity almost everywhere does n
 New paper estimate, 2026-12-05: [thin third-exponent boxes](runs/20261205T0055Z-quotient-incidence/thin-third-exponent-box.md), summable below exponent 1/4; independent review pending. The separately guarded quotient-order helper is submitted, not yet checked.
 
 The sharper [shortest-relation refinement](runs/20261205T0055Z-quotient-incidence/shortest-relation-refinement.md) improves the restricted summable range to below 3/11. Paper result only; independent review pending.
+
+The same 3/11−ε summability corollary holds with any one of the three fixed-base positive exponents thin. Quotient-order helper first check [47458009445](https://github.com/tharunekam/math-work/actions/runs/47458009445) rejected two tactic steps; [failure receipt](runs/20261205T0055Z-quotient-incidence/failed-47458009445.json). The explicit repair is running in [47459113001](https://github.com/tharunekam/math-work/actions/runs/47459113001); neither the helper nor the paper count is yet certified by that run.

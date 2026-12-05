@@ -209,3 +209,5 @@ See `runs/20261205T0055Z-quotient-incidence/shortest-relation-refinement.md`. Av
 ## Quotient helper actual first verdict and repair
 
 Run [47458009445](https://github.com/tharunekam/math-work/actions/runs/47458009445) rejected the standalone source at lines 44 and 53; guard/audit not run. The exact downloaded artifact digest and compressed raw receipt are archived in `runs/20261205T0055Z-quotient-incidence/failed-47458009445.json` and adjacent gzip. The repaired candidate proves quotient positivity by explicit nonzero contradiction and normalizes the injection equality using `change`. The independent expected statement is unchanged. Check the actual retry receipt before making any checked claim. The full root remains open.
+
+Retry [47459113001](https://github.com/tharunekam/math-work/actions/runs/47459113001), job 145479957935, is bound to repaired source commit `fda97bbb16d8b0e007bbab1ebfc2b11d2f895d3b`. It passed immutable input/driver readback and was installing the pinned compiler at the observation. Do not resubmit unchanged. Read actual artifact before claiming success.
