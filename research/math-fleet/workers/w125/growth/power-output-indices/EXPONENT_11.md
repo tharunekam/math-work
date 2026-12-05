@@ -17,3 +17,13 @@ The nine possible input words therefore each consist of two copies of $b$, eleve
 Consequently the five complete output bands and this nine-word check together imply that any 24-digit A087597 member has $j\ge100000000001$ and $D(T(n))=T(j)\ge5000000000150000000001$. The numerical coverage proving the five bands is in the [24-digit certificate](../neighborhoods24/README.md).
 
 The last loop of [the Python verifier](check_power_output.py) reconstructs all nine decimal strings, checks their transforms and enumerates the square residues directly. The elementary argument above stands independently of the all-exponent theorem in this directory.
+
+## Lean kernel verification
+
+[PowerOutput11.lean](PowerOutput11.lean) imports only Lean's Init library. It proves that any integer with a padded difference word made from zeros and fives can be reconstructed from that word and its units digit. The 24-digit specialization proves an equivalence between output $T(10^{11})$ and membership in the explicit list of nine input words. For an independent arithmetic check, the kernel places each of the nine integers strictly between consecutive triangles. It also derives the final index and output thresholds with the five-band numerical bound as an explicit hypothesis.
+
+The [compiler receipt](POWER_OUTPUT_11_KERNEL.json) gives the exact source SHA-256, Lean revision, command, exit code and axiom output. All six named theorems use only `propext` and `Quot.sound`.
+
+~~~sh
+lean -j1 -DwarningAsError=true PowerOutput11.lean
+~~~
