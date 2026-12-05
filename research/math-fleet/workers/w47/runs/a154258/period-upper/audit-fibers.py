@@ -12,13 +12,15 @@ import json
 def main():
     p=ArgumentParser(description=__doc__)
     p.add_argument("receipt",type=Path)
-    a=p.parse_args()
-    r=json.loads(a.receipt.read_text())
+    p.add_argument("--deletions-only", action="store_true",
+                   help="Verify the reduction to the reported core before the separate core search finishes.")
+    args=p.parse_args()
+    r=json.loads(args.receipt.read_text())
     limit,parity=r["period_upper"],r["parity"]
     if "table" in r:
         name=r["table"]
         assert Path(name).name==name
-        table=json.loads((a.receipt.parent/name).read_text())
+        table=json.loads((args.receipt.parent/name).read_text())
         verifier=importlib.util.spec_from_file_location("period_table",Path(__file__).with_name("period-table.py"))
         module=importlib.util.module_from_spec(verifier)
         verifier.loader.exec_module(module)
@@ -81,6 +83,7 @@ def main():
         assert budget==Fraction(*map(int,layer["cost"])) and budget<1
         active=other
     assert sorted(active)==sorted(map(int,r["core"]))
-    assert r["search"]["feasible"] is False
+    if not args.deletions_only:
+        assert r["search"]["feasible"] is False
     print(json.dumps(dict(period_upper=limit,parity=parity,primes=len(periods),layers=len(r["layers"]),checked_fiber_bounds=term_count,core=len(active),certified_deletions=True)))
 if __name__=="__main__":main()

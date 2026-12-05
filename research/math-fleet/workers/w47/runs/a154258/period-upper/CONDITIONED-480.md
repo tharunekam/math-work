@@ -1,0 +1,7 @@
+# Reducing the period-480 core
+
+The complete catalogue contains 463 odd primes of Fibonacci state period at most 480. In both parities, 51 earlier deletion layers leave 126 primes. Conditioning on the two indices modulo six removes a further 31 primes whose periods are divisible by eleven. The largest joint covering fraction of their lifted fiber is 120/121 for even inputs and 115/121 for odd inputs. Thus all 31 can be deleted simultaneously. The residual set has 95 primes in each parity.
+
+Fix a base point (s,t) for the retained primes' index period S, a multiple of six. For a deleted prime of period T, put g=gcd(S,T). Its possible lifts have (T/g)² distinct pairs modulo T, each equally frequent. For a fixed pair modulo six, bound the largest residue-class count separately in each compatible pair modulo g, then take the maximum over those pairs. The verifier adds these bounds *at the same pair modulo six* before taking the maximum. The union bound is strictly below one for every eligible base pair. Any point escaping the 95 retained classes has a lift escaping all the deleted classes, regardless of the chosen prime residues.
+
+The files named 480-*-conditioned-check.log verify these rational bounds independently in Python. The 51 original layers were also replayed independently for both parities (337 separate fiber calculations each). Full exclusion additionally needs the finite 95-column core checks. Their outcomes are recorded separately when complete.
