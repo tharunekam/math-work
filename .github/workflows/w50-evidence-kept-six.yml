@@ -1,0 +1,79 @@
+name: Certify all 111 retained six-site catalogue roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/retained-six-interval-release.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-retained-six-111
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {first: 5359, last: 5376}
+          - {first: 5377, last: 5395}
+          - {first: 5396, last: 5414}
+          - {first: 5415, last: 5433}
+          - {first: 5434, last: 5451}
+          - {first: 5452, last: 5469}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 560908bb90bc22e72dd59a7b272d79295f9552ee
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Restore immutable arithmetic support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15931642837/zip > support.zip
+          echo "f3335205fc646f15ad4e25035d095e2bdd0b9eb2d8f5b9c33dbae96ddd4ee11e  support.zip" | sha256sum -c
+          unzip -q support.zip -d support
+      - name: Install the pinned compiler and replay every assigned retained root
+        env:
+          FIRST: ${{ matrix.first }}
+          LAST: ${{ matrix.last }}
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_numeric_projection.py" check arithmetic --support support --cover support/root-projected-sets.tsv.xz --first "$FIRST" --last "$LAST" | tee complete-kernel.log
+          python - "$FIRST" "$LAST" <<'PY'
+          import hashlib,json,sys
+          from pathlib import Path
+          first,last=map(int,sys.argv[1:])
+          sources={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in Path('arithmetic').glob('*.lean')}
+          if not all('ProjectionNumeric'+str(r)+'.lean' in sources for r in range(first,last+1)):
+              raise ValueError('missing retained root')
+          Path('sources.json').write_text(json.dumps({'first':first,'last':last,'source_sha256':sources},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kept-six-${{ matrix.first }}-${{ matrix.last }}
+          path: |
+            arithmetic/*.lean
+            arithmetic/ProjectionLight*.olean*
+            arithmetic/ProjectionR*Data.olean*
+            arithmetic/ProjectionNumeric*.olean*
+            complete-kernel.log
+            sources.json
+          retention-days: 21
+          if-no-files-found: error
