@@ -7,12 +7,13 @@ on:
       - 'research/math-fleet/workers/w382/lean/ParityJoin.lean'
       - 'research/math-fleet/workers/w382/lean/TruthColumns.lean'
       - 'research/math-fleet/workers/w382/lean/TruthSelections.lean'
+      - 'research/math-fleet/workers/w382/lean/ExactJoin.lean'
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -44,11 +45,15 @@ jobs:
               kernel(build, name)
           targets = {"ParityJoin": ("ParityJoin", ("cannot_cover","keeps_free","covered")),
                      "TruthColumns": ("TruthColumns", ("append_get","column_get","value_increment","population_at")),
-                     "TruthSelections": ("TruthColumns", ("select_keeps","mask_bounded","column_agrees","valid_rows_clear","valid_member","upper15"))}
+                     "TruthSelections": ("TruthColumns", ("select_keeps","mask_bounded","column_agrees","valid_rows_clear","valid_member","upper15")),
+                     "ExactJoin": ("ExactJoin", ("represents","unique_if_singleton","unique_45_case","realizes_unique_45_case"))}
           failed = []
           for module, (space, declarations) in targets.items():
               shutil.copyfile(work / "lean" / (module + ".lean"), build / (module + ".lean"))
               if module == "TruthSelections" and "TruthColumns" in failed:
+                  failed.append(module)
+                  continue
+              if module == "ExactJoin" and failed:
                   continue
               try:
                   kernel(build, module)
