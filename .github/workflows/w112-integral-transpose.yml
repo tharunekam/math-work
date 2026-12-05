@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w112/gen2/IntegralTranspose.lean
       - research/math-fleet/workers/w112/gen2/BidualExact.lean
       - research/math-fleet/workers/w112/gen2/AbsoluteGradeComplex.lean
+      - research/math-fleet/workers/w112/gen2/RegisteredCochainCriterion.lean
       - research/math-fleet/workers/w112/EightVertexWitness.lean
       - research/math-fleet/workers/w112/gen2/AugmentedRelativeExact.lean
       - research/math-fleet/workers/w112/RelativeChains.lean
@@ -27,6 +28,7 @@ jobs:
             /research/math-fleet/workers/w112/gen2/IntegralTranspose.lean
             /research/math-fleet/workers/w112/gen2/BidualExact.lean
             /research/math-fleet/workers/w112/gen2/AbsoluteGradeComplex.lean
+            /research/math-fleet/workers/w112/gen2/RegisteredCochainCriterion.lean
             /research/math-fleet/workers/w112/EightVertexWitness.lean
             /research/math-fleet/workers/w112/RelativeChains.lean
             /research/math-fleet/workers/w112/gen2/AugmentedRelativeExact.lean
@@ -76,7 +78,7 @@ jobs:
           stage("canonical","statements/mo-364725.lean","OMAStatements.S_mo_364725","ee1683863e1a50d8a1f70997d2345c129b2f994c19f32f8b0bdcd6c3dc82fd8c")
           stage("canonical","reductions/mo-364725.R1.lean","OMAReductions.R_mo_364725_R1","b35548f0c8207da0ea1f1625ac87b0a3c8f33412adbfb8f28dc803c7e04ffbf8")
           stage("canonical","reductions/mo-364725.R2.lean","OMAReductions.R_mo_364725_R2","f04d09ab6fce885f36121911e92c78148aa7b074cbe660397aef5e276dae8258")
-          for src in ("gen2/IntegralTranspose","gen2/BidualExact","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex"):
+          for src in ("gen2/IntegralTranspose","gen2/BidualExact","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion"):
               stage("worker","research/math-fleet/workers/w112/"+src+".lean",src.split("/")[-1])
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -132,7 +134,7 @@ jobs:
           ok=run("canonical",["lake","build","OMAReductions.R_mo_364725_R1","OMAReductions.R_mo_364725_R2"])
           result={"canonical_dependencies":ok}
           result["RelativeChains"]=ok and compile_module("RelativeChains")
-          for module in ("IntegralTranspose","BidualExact","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex"):
+          for module in ("IntegralTranspose","BidualExact","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion"):
               path=Path(module+".lean")
               if not path.exists():
                   raise RuntimeError("missing staged module")
@@ -142,6 +144,8 @@ jobs:
               names=[ns+"."+n for n in re.findall(r"(?m)^theorem ([A-Za-z_][A-Za-z_0-9']*)",src)]
               assert names and len(names)==len(set(names))
               prerequisite=result[{"AugmentedRelativeExact":"RelativeChains","BidualExact":"IntegralTranspose","AbsoluteGradeComplex":"AugmentedRelativeExact"}.get(module,"canonical_dependencies")]
+              if module=="RegisteredCochainCriterion":
+                  prerequisite=result["AbsoluteGradeComplex"] and result["BidualExact"]
               module_ok=prerequisite and compile_module(module) and audit(module,names)
               result[module]=module_ok
           (R/"results.json").write_text(json.dumps(result,indent=2)+"\n")
@@ -187,7 +191,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms") for e in (".log",".json")}
+          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms") for e in (".log",".json")}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():
