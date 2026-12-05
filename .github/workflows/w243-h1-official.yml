@@ -184,6 +184,7 @@ jobs:
           if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
           cat result/checker.stdout
           cat result/checker.stderr >&2
+          if [[ "$rc" != 0 && -f result/verdict.json ]]; then cat result/verdict.json; fi
           test "$rc" = 0
           jq -e --arg file "proofs/$TARGET.lean" --arg target "$EXPECTED" \
             '.verdict == "accepted" and .ok and .errors == [] and .file == $file and .type == "step" and .theorem == "OMA.solution" and .target == $target' \
