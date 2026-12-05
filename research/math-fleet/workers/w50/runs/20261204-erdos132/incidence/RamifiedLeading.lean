@@ -1,5 +1,6 @@
 import Mathlib.Algebra.CharP.Basic
-import Mathlib.Tactic
+import Mathlib.Algebra.Ring.Parity
+import Mathlib.Tactic.Ring
 
 namespace Erdos132.RamifiedLeading
 
@@ -18,7 +19,7 @@ private theorem factor (pi : R) {a b : Nat} (h : a < b) :
 /-- With u=x+y at depth k and y at depth j, the residue of the squared
 norm at order 2k is the square of the u-digit whenever 2k<e+2j. -/
 theorem sum_first (rho : R →+* F) (pi unit a b : R) (e k j : Nat)
-    (positive : 0 < e) (htwo : (2:R) = pi^e*unit) (zero : rho pi = 0)
+    (htwo : (2:R) = pi^e*unit) (zero : rho pi = 0)
     (first : k+k < e+j+j) :
     Leading rho pi ((pi^k*a - pi^j*b)^2+(pi^j*b)^2) (k+k) ((rho a)^2) := by
   obtain ⟨t, ht⟩ := factor pi (show k+k < e+k+j from by omega)

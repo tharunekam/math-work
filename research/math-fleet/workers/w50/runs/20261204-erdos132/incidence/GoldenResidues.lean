@@ -2,7 +2,7 @@ import Mathlib.Algebra.QuadraticAlgebra.Basic
 import Mathlib.NumberTheory.Real.GoldenRatio
 import Mathlib.Algebra.CharP.Algebra
 import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic
+import Mathlib.Tactic.Linarith
 
 namespace Erdos132.GoldenResidues
 
@@ -25,9 +25,9 @@ private theorem code_injective : Function.Injective residueCode := by
   have hx := x.im.val_lt
   have hy := y.im.val_lt
   apply QuadraticAlgebra.ext
-  · apply ZMod.val_injective
+  · apply ZMod.val_injective 2
     omega
-  · apply ZMod.val_injective
+  · apply ZMod.val_injective 2
     omega
 
 noncomputable instance residueOrder : LinearOrder F := LinearOrder.lift' residueCode code_injective
