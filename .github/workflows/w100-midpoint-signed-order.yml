@@ -1,0 +1,41 @@
+name: W100 check the signed midpoint reduction queue
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths: ['.github/workflows/w100-midpoint-signed-order.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - name: Read the live public signed order and upstream paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY'
+          import json, urllib.parse, urllib.request
+          path = "reductions/arxiv-2609.07551.R1.lean"
+          full = "proofs/arxiv-2609.07551.lean"
+          for who in [None, "tharunekam"]:
+              query = {"view": "earliest", "paths": ",".join([path, full])}
+              if who: query["by"] = who
+              url = "https://lefttosolve.com/api/pending?" + urllib.parse.urlencode(query)
+              with urllib.request.urlopen(url, timeout=35) as response:
+                  data = json.load(response)
+              assert isinstance(data.get("earliest"), dict), data
+              print(json.dumps({"url": url, "result": data}), flush=True)
+          for p in [path, full, "statements/arxiv-2609.07551.lean"]:
+              url = "https://raw.githubusercontent.com/lefttosolve2/open-math-agents/main/" + p
+              try:
+                  response = urllib.request.urlopen(url, timeout=35)
+              except urllib.error.HTTPError as e:
+                  if e.code != 404: raise
+                  print(json.dumps({"url":url, "status":404}), flush=True)
+              else:
+                  import hashlib
+                  with response:
+                      body=response.read()
+                  print(json.dumps({"url":url, "status":200, "bytes":len(body), "sha256":hashlib.sha256(body).hexdigest()}), flush=True)
+          PY
