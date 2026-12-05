@@ -93,6 +93,11 @@ def prepare(evidence):
         add("PositiveGenerated", axioms=("PositiveGenerated.derive_of_checked",))
         add("PositiveListCheck", axioms=("PositiveListCheck.derive_of_checked",))
         add("PositiveBenchmarkData")
+        benchmark = dev / "PositiveListBenchmark.lean"
+        module_namespace = "namespace MathFleet.W114.PositiveListBenchmark"
+        benchmark.write_text(replace_once(
+            benchmark.read_text(), module_namespace,
+            "/-! W114's original positive price and complete-child benchmarks. -/\n" + module_namespace))
         add("PositiveListBenchmark", axioms=("PositiveListBenchmark.actual_rows",))
     request = {"upstream_base": UPSTREAM, "modules": modules, "worker_origin": W114,
                "purpose": "Closed and conditional positive-three one-step derivations; real large-row benchmark"}
