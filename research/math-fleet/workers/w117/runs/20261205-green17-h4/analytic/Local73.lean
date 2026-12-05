@@ -14,7 +14,9 @@ theorem hits (r : Fin 278 → Bool) (hb : BlueFree r) (a d : Nat)
     (pos : 0 < d) (lim : a + 16*d < 278) :
     ∃ j : Fin 17, r (Fin.ofNat 278 (a+j.val*d)) = true := by
   by_contra! hn
-  exact hb ⟨a, by omega⟩ ⟨d, by omega⟩ pos lim hn
+  apply hb ⟨a, by omega⟩ ⟨d, by omega⟩ pos lim
+  intro j
+  simpa using hn j
 
 theorem noTriple (r : Fin 278 → Bool) (hr : RedFree r) (s x y z : Nat)
     (hxy : x < y) (lim : s+z < 278)

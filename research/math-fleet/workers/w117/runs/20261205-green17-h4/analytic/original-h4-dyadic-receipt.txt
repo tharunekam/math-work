@@ -1,0 +1,32 @@
+Source commit 0f3a383c29ccf7e73d4bd8a7622b319d4df2ed18 on research/math-fleet/w117-analytic
+Original upstream a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb
+Original formal-conjectures dependency 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Run https://github.com/tharunekam/math-work/actions/runs/47496066066
+Job https://github.com/tharunekam/math-work/actions/runs/47496066066/job/145599334894
+Artifact https://github.com/tharunekam/math-work/actions/runs/47496066066/artifacts/15922059763
+Artifact size 5132 bytes; SHA-256 0f4647aafe58189b0180e63213741b541c95df36911eb574ca89c890ac7c1a01
+
+The full 'Check progression bounds' step exited 0. It used these commands:
+lake env lean -o Dyadic.olean Dyadic.lean
+lake build 'FormalConjectures.GreensOpenProblems.«14»'
+export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+lean -o OMAReductions/R_Green14_W_3_17_R1.olean OMAReductions/R_Green14_W_3_17_R1.lean
+lean -o OMAReductions/R_Green14_W_3_17_R1_H1_R1.olean OMAReductions/R_Green14_W_3_17_R1_H1_R1.lean
+lean -o H4Density.olean H4Density.lean
+
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'Green17Dyadic.seventeen_before_274' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green17Dyadic.eighteen_of_late_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=2.72 peak_kib=3524228
+100644 blob dd49c05b3afc32e386c348a6f35401b48b15ed43	reductions/Green14.W_3_17.R1.H1.R1.lean
+100644 blob e8b96531bbb419c06bd3ae9257643ec2308b259a	reductions/Green14.W_3_17.R1.lean
+Build completed successfully (8987 jobs).
+'Green17Dyadic.h4_iff_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+elapsed=3.15 peak_kib=7571056
+9787acd562cbd49f78774cf86f347ec022b68cfe2b7aca75d64cc44a224cedfc  Dyadic.lean
+fa1b4372586f4c09f0049b6f91ab3b440d3fef8014aa52d4da6a4dfe15b0b566  Dyadic.olean
+1c5964925e3b8fdf1c087dc6e56172857a1717252c6dd3adc4c283b27420ae4a  H4Density.lean
+cd8863207d3f223edf01cf2fa671a56c2bce4ba2fa16c34aaab52d4abfaa7741  H4Density.olean
+cd8863207d3f223edf01cf2fa671a56c2bce4ba2fa16c34aaab52d4abfaa7741  H4Density.olean
+
+Green17Dyadic.h4_iff_density is an equivalence with the genuine original H4. The additional check for a stronger 73-cell bound ran in an independent later step and failed on two Boolean conversions. Its table independently compiled in 25.54 seconds and reports only [propext, Quot.sound], also reproduced by the split-source receipt. This run does not claim a proof of H4.
