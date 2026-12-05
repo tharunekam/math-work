@@ -4,7 +4,7 @@ from pathlib import Path
 from zipfile import ZipFile
 from check_compiled_sources import compile_files
 from restore_retained_verified_group_release import BANDS,OBJECT,load_packet,restore
-from regrade_retained_classification import main as regrade_public
+from bootstrap_retained_classification import main as regrade_public
 
 def sha(f):
     with f.open('rb') as data:return hashlib.file_digest(data,'sha256').hexdigest()
