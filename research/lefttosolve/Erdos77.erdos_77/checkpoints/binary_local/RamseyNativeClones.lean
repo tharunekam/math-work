@@ -38,7 +38,7 @@ theorem classicalRamsey_clone_class_lt (n t l : ℕ) (G : Table) (p d : Mask) (c
   classical
   let D : Finset (Fin n):=Finset.univ.filter (fun i : Fin n => selection p d c i=true)
   have card : size n (selection p d c)=D.card := by
-    rw [size_sum,Finset.sum_boole]
+    simp [D,size_sum,Finset.sum_boole]
   have other:(nativeGraph n G c)ᶜ=nativeGraph n G (!c) := by
     cases c with
     | true => exact native_compl n G
