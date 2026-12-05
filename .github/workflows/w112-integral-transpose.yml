@@ -33,6 +33,9 @@ on:
       - research/math-fleet/workers/w112/gen2/ElevenPhysicalWitness.lean
       - research/math-fleet/workers/w112/gen2/ScaledCramerCertificate.lean
       - research/math-fleet/workers/w112/gen2/FivePhysicalFamilies.lean
+      - research/math-fleet/workers/w112/gen2/OrderedCofaces.lean
+      - research/math-fleet/workers/w112/gen2/SignedCoordinateLifts.lean
+      - research/math-fleet/workers/w112/gen2/FiveFamilySelection.lean
       - research/math-fleet/workers/w112/gen2/ElevenPhysicalExchange.lean
       - research/math-fleet/workers/w112/gen2/SignedGateWalk.lean
       - research/math-fleet/workers/w112/gen2/MooreSectorTrees.lean
@@ -87,6 +90,9 @@ jobs:
             /research/math-fleet/workers/w112/gen2/ElevenPhysicalWitness.lean
             /research/math-fleet/workers/w112/gen2/ScaledCramerCertificate.lean
             /research/math-fleet/workers/w112/gen2/FivePhysicalFamilies.lean
+            /research/math-fleet/workers/w112/gen2/OrderedCofaces.lean
+            /research/math-fleet/workers/w112/gen2/SignedCoordinateLifts.lean
+            /research/math-fleet/workers/w112/gen2/FiveFamilySelection.lean
             /research/math-fleet/workers/w112/gen2/ElevenPhysicalExchange.lean
             /research/math-fleet/workers/w112/gen2/SignedGateWalk.lean
             /research/math-fleet/workers/w112/gen2/MooreSectorTrees.lean
@@ -161,6 +167,13 @@ jobs:
           persist-credentials: false
           sparse-checkout-cone-mode: false
           sparse-checkout: /research/math-fleet/support/mo364725-tree-incidence-weight/TreeIncidenceWeight.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0466c48a36de94f5dc53beb25ce71f8a154567e7
+          path: exchange
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/support/mo364725-single-chamber-exchange/SingleChamberExchange.lean
       - name: Pin and stage source and dependencies
         shell: bash
         run: |
@@ -197,7 +210,9 @@ jobs:
           stage("treework","research/math-fleet/support/mo364725-codim-one/CodimTree.lean","CodimTree","f8f5023a60a3bec92f3d20d28cd9458470ab73770821359d33181c5ad5eec45b")
           assert git("weights","rev-parse","HEAD")=="a1dcad63539e9d314f2a65f967a4c49dca63859e"
           stage("weights","research/math-fleet/support/mo364725-tree-incidence-weight/TreeIncidenceWeight.lean","TreeIncidenceWeight")
-          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift","gen2/ComplementGrades","gen2/RegisteredAlexanderDual","gen2/RegisteredDualTreeCriterion","gen2/PhysicalSpanningRows","gen2/RegisteredPhysicalCriterion","gen2/TwoSheetScores","gen2/FinitePhysicalSelection","gen2/PhysicalIncidenceMatrix","gen2/UnimodularPhysicalSelection","gen2/AmbientUnitMinor","gen2/PhysicalMinorDivisors","gen2/SignedPhysicalTree","gen2/PhysicalLinkRestriction","gen2/FoldCorridor","gen2/PhysicalApexPivots","gen2/PhysicalResidualSelection","gen2/PhysicalColumnRelations","gen2/OmittedChamberCriterion","gen2/PhysicalIndexDescent","gen2/ComplementaryCofaces","gen2/ElevenPhysicalWitness","gen2/ScaledCramerCertificate","gen2/FivePhysicalFamilies","gen2/ElevenPhysicalExchange","gen2/SignedGateWalk","gen2/MooreSectorTrees","gen2/DualPhysicalSurjectivity"):
+          assert git("exchange","rev-parse","HEAD")=="0466c48a36de94f5dc53beb25ce71f8a154567e7"
+          stage("exchange","research/math-fleet/support/mo364725-single-chamber-exchange/SingleChamberExchange.lean","SingleChamberExchange","8a45cc6304c9a29e88fdb596a548e69074fb019680c039b84a5d8b397e49f159")
+          for src in ("gen2/IntegralTranspose","gen2/BidualExact","gen2/SingularCosets","EightVertexWitness","RelativeChains","gen2/AugmentedRelativeExact","gen2/AbsoluteGradeComplex","gen2/RegisteredCochainCriterion","gen2/RelativeQuotientCriterion","gen2/SpanningLift","gen2/ComplementGrades","gen2/RegisteredAlexanderDual","gen2/RegisteredDualTreeCriterion","gen2/PhysicalSpanningRows","gen2/RegisteredPhysicalCriterion","gen2/TwoSheetScores","gen2/FinitePhysicalSelection","gen2/PhysicalIncidenceMatrix","gen2/UnimodularPhysicalSelection","gen2/AmbientUnitMinor","gen2/PhysicalMinorDivisors","gen2/SignedPhysicalTree","gen2/PhysicalLinkRestriction","gen2/FoldCorridor","gen2/PhysicalApexPivots","gen2/PhysicalResidualSelection","gen2/PhysicalColumnRelations","gen2/OmittedChamberCriterion","gen2/PhysicalIndexDescent","gen2/ComplementaryCofaces","gen2/ElevenPhysicalWitness","gen2/ScaledCramerCertificate","gen2/FivePhysicalFamilies","gen2/OrderedCofaces","gen2/SignedCoordinateLifts","gen2/FiveFamilySelection","gen2/ElevenPhysicalExchange","gen2/SignedGateWalk","gen2/MooreSectorTrees","gen2/DualPhysicalSurjectivity"):
               stage("worker","research/math-fleet/workers/w112/"+src+".lean",src.split("/")[-1])
           assert git("formal","rev-parse","HEAD")=="9097e2f90e66d2f6244209cb1c07f7120d17ec53"
           assert hashlib.sha256(Path("formal/lake-manifest.json").read_bytes()).hexdigest()=="c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9"
@@ -255,7 +270,7 @@ jobs:
           result["RelativeChains"]=ok and compile_module("RelativeChains")
           result["Gluing"]=ok and compile_module("Gluing",strict=False)
           result["CodimTree"]=result["RelativeChains"] and compile_module("CodimTree")
-          for module in ("IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift","ComplementGrades","SignedFaceIncidence","SignedFaceTranspose","DualShape","RegisteredAlexanderDual","RegisteredDualTreeCriterion","PhysicalSpanningRows","RegisteredPhysicalCriterion","TreeIncidenceWeight","SignedPhysicalTree","PhysicalLinkRestriction","SignedGateWalk","MooreSectorTrees","DualPhysicalSurjectivity","TwoSheetScores","FinitePhysicalSelection","PhysicalIncidenceMatrix","UnimodularPhysicalSelection","AmbientUnitMinor","PhysicalMinorDivisors","FoldCorridor","PhysicalApexPivots","PhysicalResidualSelection","PhysicalColumnRelations","OmittedChamberCriterion","PhysicalIndexDescent","ComplementaryCofaces","ElevenPhysicalWitness","ScaledCramerCertificate","FivePhysicalFamilies","ElevenPhysicalExchange"):
+          for module in ("SingleChamberExchange","IntegralTranspose","BidualExact","SingularCosets","EightVertexWitness","AugmentedRelativeExact","AbsoluteGradeComplex","RegisteredCochainCriterion","SignedComplement","DualRelative","RelativeQuotientCriterion","SpanningLift","ComplementGrades","SignedFaceIncidence","SignedFaceTranspose","DualShape","RegisteredAlexanderDual","RegisteredDualTreeCriterion","PhysicalSpanningRows","RegisteredPhysicalCriterion","TreeIncidenceWeight","SignedPhysicalTree","PhysicalLinkRestriction","SignedGateWalk","MooreSectorTrees","DualPhysicalSurjectivity","TwoSheetScores","FinitePhysicalSelection","PhysicalIncidenceMatrix","UnimodularPhysicalSelection","AmbientUnitMinor","PhysicalMinorDivisors","FoldCorridor","PhysicalApexPivots","PhysicalResidualSelection","PhysicalColumnRelations","OmittedChamberCriterion","PhysicalIndexDescent","ComplementaryCofaces","ElevenPhysicalWitness","ScaledCramerCertificate","FivePhysicalFamilies","OrderedCofaces","SignedCoordinateLifts","FiveFamilySelection","ElevenPhysicalExchange"):
               path=Path(module+".lean")
               if not path.exists():
                   raise RuntimeError("missing staged module")
@@ -271,6 +286,12 @@ jobs:
                   prerequisite=result[{"UnimodularPhysicalSelection":"PhysicalIncidenceMatrix","AmbientUnitMinor":"UnimodularPhysicalSelection","PhysicalMinorDivisors":"AmbientUnitMinor"}[module]]
               if module=="PhysicalIncidenceMatrix":
                   prerequisite=result["FinitePhysicalSelection"]
+              if module=="FiveFamilySelection":
+                  prerequisite=result["FivePhysicalFamilies"] and result["SingleChamberExchange"]
+              if module=="SignedCoordinateLifts":
+                  prerequisite=result["PhysicalMinorDivisors"]
+              if module=="OrderedCofaces":
+                  prerequisite=result["ComplementaryCofaces"]
               if module=="FivePhysicalFamilies":
                   prerequisite=result["ScaledCramerCertificate"]
               if module=="ElevenPhysicalExchange":
@@ -356,7 +377,7 @@ jobs:
           with (dest/"checker.zip").open("wb") as out:subprocess.run(["gh","api",base+f"artifacts/{a['id']}/zip"],stdout=out,check=True)
           raw=(dest/"checker.zip").read_bytes();hash_=hashlib.sha256(raw).hexdigest()
           assert len(raw)==a["size_in_bytes"] and "sha256:"+hash_==a["digest"]
-          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms","ComplementGrades","ComplementGrades-axioms","SignedFaceIncidence","SignedFaceIncidence-axioms","SignedFaceTranspose","SignedFaceTranspose-axioms","DualShape","DualShape-axioms","RegisteredAlexanderDual","RegisteredAlexanderDual-axioms","RegisteredDualTreeCriterion","RegisteredDualTreeCriterion-axioms","PhysicalSpanningRows","PhysicalSpanningRows-axioms","RegisteredPhysicalCriterion","RegisteredPhysicalCriterion-axioms","TreeIncidenceWeight","TreeIncidenceWeight-axioms","TwoSheetScores","TwoSheetScores-axioms","FinitePhysicalSelection","FinitePhysicalSelection-axioms","PhysicalIncidenceMatrix","PhysicalIncidenceMatrix-axioms","UnimodularPhysicalSelection","UnimodularPhysicalSelection-axioms","AmbientUnitMinor","AmbientUnitMinor-axioms","PhysicalMinorDivisors","PhysicalMinorDivisors-axioms","SignedPhysicalTree","SignedPhysicalTree-axioms","PhysicalLinkRestriction","PhysicalLinkRestriction-axioms","FoldCorridor","FoldCorridor-axioms","PhysicalApexPivots","PhysicalApexPivots-axioms","PhysicalResidualSelection","PhysicalResidualSelection-axioms","PhysicalColumnRelations","PhysicalColumnRelations-axioms","OmittedChamberCriterion","OmittedChamberCriterion-axioms","PhysicalIndexDescent","PhysicalIndexDescent-axioms","ComplementaryCofaces","ComplementaryCofaces-axioms","ElevenPhysicalWitness","ElevenPhysicalWitness-axioms","ScaledCramerCertificate","ScaledCramerCertificate-axioms","FivePhysicalFamilies","FivePhysicalFamilies-axioms","ElevenPhysicalExchange","ElevenPhysicalExchange-axioms","SignedGateWalk","SignedGateWalk-axioms","MooreSectorTrees","MooreSectorTrees-axioms","DualPhysicalSurjectivity","DualPhysicalSurjectivity-axioms") for e in (".log",".json")}
+          allowed={"sources.json","results.json","lean-version.txt","cache.log"} | {s+e for s in ("canonical","IntegralTranspose","IntegralTranspose-axioms","BidualExact","BidualExact-axioms","SingularCosets","SingularCosets-axioms","EightVertexWitness","EightVertexWitness-axioms","RelativeChains","AugmentedRelativeExact","AugmentedRelativeExact-axioms","AbsoluteGradeComplex","AbsoluteGradeComplex-axioms","RegisteredCochainCriterion","RegisteredCochainCriterion-axioms","SignedComplement","SignedComplement-axioms","DualRelative","DualRelative-axioms","RelativeQuotientCriterion","RelativeQuotientCriterion-axioms","Gluing","CodimTree","SpanningLift","SpanningLift-axioms","ComplementGrades","ComplementGrades-axioms","SignedFaceIncidence","SignedFaceIncidence-axioms","SignedFaceTranspose","SignedFaceTranspose-axioms","DualShape","DualShape-axioms","RegisteredAlexanderDual","RegisteredAlexanderDual-axioms","RegisteredDualTreeCriterion","RegisteredDualTreeCriterion-axioms","PhysicalSpanningRows","PhysicalSpanningRows-axioms","RegisteredPhysicalCriterion","RegisteredPhysicalCriterion-axioms","TreeIncidenceWeight","TreeIncidenceWeight-axioms","TwoSheetScores","TwoSheetScores-axioms","FinitePhysicalSelection","FinitePhysicalSelection-axioms","PhysicalIncidenceMatrix","PhysicalIncidenceMatrix-axioms","UnimodularPhysicalSelection","UnimodularPhysicalSelection-axioms","AmbientUnitMinor","AmbientUnitMinor-axioms","PhysicalMinorDivisors","PhysicalMinorDivisors-axioms","SignedPhysicalTree","SignedPhysicalTree-axioms","PhysicalLinkRestriction","PhysicalLinkRestriction-axioms","FoldCorridor","FoldCorridor-axioms","PhysicalApexPivots","PhysicalApexPivots-axioms","PhysicalResidualSelection","PhysicalResidualSelection-axioms","PhysicalColumnRelations","PhysicalColumnRelations-axioms","OmittedChamberCriterion","OmittedChamberCriterion-axioms","PhysicalIndexDescent","PhysicalIndexDescent-axioms","ComplementaryCofaces","ComplementaryCofaces-axioms","ElevenPhysicalWitness","ElevenPhysicalWitness-axioms","ScaledCramerCertificate","ScaledCramerCertificate-axioms","FivePhysicalFamilies","FivePhysicalFamilies-axioms","OrderedCofaces","OrderedCofaces-axioms","SignedCoordinateLifts","SignedCoordinateLifts-axioms","FiveFamilySelection","FiveFamilySelection-axioms","SingleChamberExchange","SingleChamberExchange-axioms","ElevenPhysicalExchange","ElevenPhysicalExchange-axioms","SignedGateWalk","SignedGateWalk-axioms","MooreSectorTrees","MooreSectorTrees-axioms","DualPhysicalSurjectivity","DualPhysicalSurjectivity-axioms") for e in (".log",".json")}
           with zipfile.ZipFile(dest/"checker.zip") as z:
               assert set(z.namelist())<=allowed and len(z.namelist())==len(set(z.namelist())) and sum(i.file_size for i in z.infolist())<100_000_000
               for name in z.namelist():
