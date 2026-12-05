@@ -22,4 +22,6 @@ $$Q\left(\sum_a\lambda_a x_a,\sum_b\lambda_b x_b\right)
 
 After scaling back to probabilities and counting undirected edges once, this is $24/(2\cdot26^2)=3/169$. Since every polytope includes $u$, it contains each radial segment to its listed maximal transfers. The already checked `VegaTransport.transfer` and `VegaTransport.deficit_le_half_l1` increase unordered energy by at most one quarter of the L1 perturbation for normalized nonnegative capacities. The stated tube radius follows from $4(1/50-3/169)=38/4225$.
 
+Every interior point of every listed polytope has an unordered half of cost strictly below $3/169$. In region order, the full-transfer atoms $(1,8),(2,8),(1,12),(3,11),(8,0),(1,3),(2,6),(2,5),(1,3),(1,12),(8,0),(3,11)$ each give a self-pairing of 12. For such an atom $z$ and an interior point $w$, choose $0<e<1$ small enough that $(w-ez)/(1-e)$ remains in the polytope. In the associated convex mixture the squared coefficient $e^2$ multiplies 12 and all other ordered terms are at most 24. The resulting unordered cost is at most $3/169-(3/338)e^2$.
+
 Run `node verify_polytopes.mjs` to reproduce `polytopes-checked.json`. The numerical and determinant certificates use exact arithmetic. The separate Lean elementary-segment source and its hosted request cover the individual segments.
