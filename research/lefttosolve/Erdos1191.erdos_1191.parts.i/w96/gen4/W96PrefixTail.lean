@@ -55,18 +55,13 @@ theorem mixed_ne_two_tail {B m f x y z : ℕ} (hm : 2 * B + 2 < m) (hf : f ≤ B
     rw [Nat.mod_eq_sub_mod hge, Nat.mod_eq_of_lt hlt] at hmod
     omega
 
-/-- A Sidon tail in a digit band can be adjoined without changing the old marks. -/
-theorem sidon_union_digit_band {F T : Set ℕ} {B m : ℕ}
+/-- Disjoint positive differences suffice to attach a Sidon tail in the digit band. -/
+theorem sidon_union_of_separated_gaps {F T : Set ℕ} {B m : ℕ}
     (hF : IsSidon F) (hT : IsSidon T) (hOld : ∀ x ∈ F, x ≤ B)
     (hm : 2 * B + 2 < m)
     (hBand : ∀ x ∈ T, m + 2*B ≤ x % (3*m+6*B) ∧ x % (3*m+6*B) < 2*m+2*B)
-    (hGaps : ∀ x ∈ T, ∀ y ∈ T, x < y → B < y-x) :
+    (sep : ∀ a ∈ F, ∀ b ∈ F, ∀ x ∈ T, ∀ y ∈ T, a < b → x < y → b-a ≠ y-x) :
     IsSidon (F ∪ T) := by
-  have sep : ∀ a ∈ F, ∀ b ∈ F, ∀ x ∈ T, ∀ y ∈ T, a < b → x < y → b-a ≠ y-x := by
-    intro a _ b hb x hx y hy _ hxy
-    have hb' := hOld b hb
-    have hgap := hGaps x hx y hy hxy
-    omega
   have bad {f x y z : ℕ} (hf : f ∈ F) (hx : x ∈ T) (hy : y ∈ T) (hz : z ∈ T) :
       f + x ≠ y + z :=
     mixed_ne_two_tail hm (hOld f hf) (hBand x hx) (hBand y hy) (hBand z hz)
@@ -94,6 +89,19 @@ theorem sidon_union_digit_band {F T : Set ℕ} {B m : ℕ}
     | exact False.elim (bad hcF haT hbT hdT (by omega))
     | exact False.elim (bad hdF hbT haT hcT (by omega))
     | omega
+
+/-- A Sidon tail in a digit band can be adjoined without changing the old marks. -/
+theorem sidon_union_digit_band {F T : Set ℕ} {B m : ℕ}
+    (hF : IsSidon F) (hT : IsSidon T) (hOld : ∀ x ∈ F, x ≤ B)
+    (hm : 2 * B + 2 < m)
+    (hBand : ∀ x ∈ T, m + 2*B ≤ x % (3*m+6*B) ∧ x % (3*m+6*B) < 2*m+2*B)
+    (hGaps : ∀ x ∈ T, ∀ y ∈ T, x < y → B < y-x) :
+    IsSidon (F ∪ T) := by
+  apply sidon_union_of_separated_gaps hF hT hOld hm hBand
+  intro a _ b hb x hx y hy _ hxy
+  have hab := hOld b hb
+  have hgap := hGaps x hx y hy hxy
+  omega
 
 /-- The digit-encoded tail of any natural Sidon set can follow the prescribed prefix. -/
 theorem exists_sidon_encoded_tail {F S : Set ℕ} {B m : ℕ}

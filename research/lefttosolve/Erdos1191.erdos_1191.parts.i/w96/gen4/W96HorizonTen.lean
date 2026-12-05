@@ -131,9 +131,10 @@ theorem prefix : W69Compact.Prefix (fun k => 2 ^ k)
   · intro k i hi
     change atRank i ≤ 1 * (k.val + 1) * (2 ^ k.val) ^ 2
     have hv : i.val < marks.size := by rw [marks_size]; exact i.isLt
-    have hk := cap k
     change i.val = 2 ^ k.val at hi
-    rw [← hi, getElem!_pos marks i.val hv] at hk
-    simpa only [one_mul] using hk
+    calc
+      atRank i = marks[i.val]! := (getElem!_pos marks i.val hv).symm
+      _ = marks[2 ^ k.val]! := congrArg (fun n : ℕ => marks[n]!) hi
+      _ ≤ _ := by simpa only [one_mul] using cap k
 
 end W96HorizonTen
