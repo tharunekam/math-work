@@ -59,7 +59,7 @@ jobs:
           git rev-parse HEAD | tee "$results/formal-conjectures-commit.txt"
           lean --version | tee "$results/lean-version.txt"
           failed=0
-          for name in SubcubeCount SubcubeFiber SubcubeBound SubcubeTree; do
+          for name in SubcubeCount SubcubeFiber SubcubeBound SubcubeTree SubcubeBreadth SubcubeOptimum; do
             source="../evidence/research/math-fleet/workers/w58/subcube/$name.lean"
             sha256sum "$source" | tee -a "$results/source-sha256.txt"
             cp "$source" "$name.lean"
