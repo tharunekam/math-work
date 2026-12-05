@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«1191»
 
+/-! # Low critical density forces large elements at dyadic ranks -/
+
 namespace W69RankConverse
 
 open Filter Set

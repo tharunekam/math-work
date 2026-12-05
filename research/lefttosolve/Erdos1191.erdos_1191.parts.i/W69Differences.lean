@@ -1,7 +1,9 @@
 import FormalConjecturesUtil
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 
-/-
+/-!
+# Positive differences shared by a family of disjoint windows
+
 The positive-difference counting argument is classical (Erdős and Turán).
 The pinned formal-conjectures library already proves uniqueness of a positive
 difference and counts ordered pairs in a single finite set. Here the same

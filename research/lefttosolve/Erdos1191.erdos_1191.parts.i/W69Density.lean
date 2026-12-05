@@ -1,5 +1,7 @@
 import FormalConjectures.ErdosProblems.«1191»
 
+/-! # Upper density bounds from the positions of dyadic-rank elements -/
+
 namespace W69Density
 
 open Filter Set

@@ -55,7 +55,7 @@ for filename, names in manifest.items():
                           "check", str(objects / (module + ".olean")), filename])
     file_result = {"sha256": hashlib.sha256(src.read_bytes()).hexdigest(), "compile": compile_result}
     if compile_result["exit"] == 0:
-        Path("W69Audit.lean").write_text(f"import {module}\n" +
+        Path("W69Audit.lean").write_text(f"import {module}\n\n/-! # Axiom report for {module} -/\n\n" +
                                         "".join(f"#print axioms _root_.{name}\n" for name in names))
         audit = run(["lake", "env", "bash", "-c",
                      'export LEAN_PATH="$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}"; exec lean W69Audit.lean'])
