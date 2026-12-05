@@ -1,0 +1,33 @@
+theorem classified {s : Nat → Bool} (free : Free s 33) (large : 19 ≤ count s 0 33) :
+    mask s 0 33 ∈ targets := by
+  have h := classify_sound (caps := caps) (targets := targets) free (caps_sound free)
+    33 0 [] 0 19 (by decide) (by simp) large ROOT_PROOF
+  simpa using h
+
+theorem forced {s : Nat → Bool} (free : Free s 33) (large : 19 ≤ count s 0 33) :
+    s 1 = true ∧ s 4 = true ∧ s 25 = true ∧ s 28 = true := by
+  let common (m : Nat) := decide (m.testBit 1 = true ∧ m.testBit 4 = true ∧
+    m.testBit 25 = true ∧ m.testBit 28 = true)
+  have checked : targets.all common = true := by decide +kernel
+  have h := List.all_eq_true.mp checked (mask s 0 33) (classified free large)
+  have bits := of_decide_eq_true (show decide ((mask s 0 33).testBit 1 = true ∧
+    (mask s 0 33).testBit 4 = true ∧ (mask s 0 33).testBit 25 = true ∧
+    (mask s 0 33).testBit 28 = true) = true from h)
+  simpa only [mask_testBit s 0 33 1 (by decide), mask_testBit s 0 33 4 (by decide),
+    mask_testBit s 0 33 25 (by decide), mask_testBit s 0 33 28 (by decide), Nat.zero_add] using bits
+
+/-- The simultaneous dense intervals force the physical progression 1,25,49,73. -/
+theorem incompatible {s : Nat → Bool} (free : Free s 78)
+    (left : 19 ≤ count s 0 33) (right : 19 ≤ count s 45 33) : False := by
+  have first : Free s 33 := fun a d hd hi => free a d hd (by omega)
+  have last : Free (fun j => s (45+j)) 33 := free_translate free (by decide)
+  have enough : 19 ≤ count (fun j => s (45+j)) 0 33 := by
+    simpa only [count_translate, Nat.add_zero] using right
+  obtain ⟨a,_,b,_⟩ := forced first left
+  obtain ⟨_,c,_,d⟩ := forced last enough
+  exact free 1 24 (by decide) (by decide) a b c d
+
+#print axioms classified
+#print axioms forced
+#print axioms incompatible
+end Erdos142Interval90.Dense33

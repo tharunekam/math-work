@@ -1,0 +1,34 @@
+name: Prove the six maximal width-33 profiles and their common physical progression
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-dense33.yml'
+      - 'research/math-fleet/workers/w382/span/Dense33*'
+      - 'research/math-fleet/workers/w382/span/check_dense.py'
+      - 'research/math-fleet/workers/w382/span/generate_dense.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/span
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Compile the six-profile completeness proof and the forced four-term progression
+        run: python3 current/research/math-fleet/workers/w382/span/check_dense.py prior/research/math-fleet/workers/w128 build
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dense33-kernel-${{ github.sha }}
+          path: build/
+          retention-days: 30
