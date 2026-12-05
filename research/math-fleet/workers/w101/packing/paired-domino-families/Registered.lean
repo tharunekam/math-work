@@ -30,8 +30,7 @@ private theorem dimensions (t : ℕ) (hpos : 0 < t) (p : Tag) :
     ht (piece t p).label (upright (piece t p)) = (piece t p).height := by
   rcases shape t hpos p with ⟨hw, hh⟩ | ⟨hw, hh⟩
   · simp [wd, ht, upright, hw, hh]
-  · have hn : (piece t p).width ≠ (piece t p).label := by omega
-    simp [wd, ht, upright, hn, hw, hh]
+  · simp [wd, ht, upright, hw, hh]
 
 /-- Every positive scale yields twenty distinct oblongs tiling the 96t square. -/
 theorem tiles_inventory (t : ℕ) (hpos : 0 < t) : Tiles (inventory t) := by
