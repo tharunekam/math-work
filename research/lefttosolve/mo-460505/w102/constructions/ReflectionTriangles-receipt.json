@@ -1,0 +1,48 @@
+{
+  "problem": "mo-460505",
+  "branch": "research/math-fleet/w102",
+  "scope": "Three auxiliary reflection lemmas for Steiner triangle hulls",
+  "source_commit": "9fd5092ad22d9cdec667c6e1f919197f8e163afb",
+  "source_path": "research/lefttosolve/mo-460505/w102/constructions/ReflectionTriangles.lean",
+  "lean_version": "Lean 4.33.1 (release, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "source_sha256": "b48cd4041fddd27c67a68dce3be81d79a7f556c5059bc7f53ac94c4b2ae488b9",
+  "simple_steiner_sha256": "26afe3313b047437d9a9cb680dc5964ce6bed8f0e6de90e85d5239a862788f8e",
+  "reflection_olean_sha256": "97102abdebc2d9d192a1318fbe161d6729d00191ff387564072c7612c0b66b8c",
+  "working_directory": "/dev/shm/w102-reflection",
+  "environment": {
+    "LEAN_PATH": "/dev/shm/w102-reflection"
+  },
+  "lean_executable": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+  "commands": [
+    {
+      "args": [
+        "-o",
+        "SimpleSteiner.olean",
+        "SimpleSteiner.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SimpleSteiner.injective_or_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "args": [
+        "-o",
+        "ReflectionTriangles.olean",
+        "ReflectionTriangles.lean"
+      ],
+      "exit": 0,
+      "stdout": ""
+    },
+    {
+      "args": [
+        "-j1",
+        "ReflectionAudit.lean"
+      ],
+      "exit": 0,
+      "stdout": "'SimpleSteiner.Reflection.hull_covered_of_twelve_joins' depends on axioms: [propext]\n'SimpleSteiner.Reflection.distributed_triangle_cover' depends on axioms: [propext]\n'SimpleSteiner.Reflection.not_distributive_of_large_triangle' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ],
+  "audit_source": "prelude\nimport ReflectionTriangles\n#print axioms SimpleSteiner.Reflection.hull_covered_of_twelve_joins\n#print axioms SimpleSteiner.Reflection.distributed_triangle_cover\n#print axioms SimpleSteiner.Reflection.not_distributive_of_large_triangle\n",
+  "no_proof_placeholders": true,
+  "root_witness": false
+}
