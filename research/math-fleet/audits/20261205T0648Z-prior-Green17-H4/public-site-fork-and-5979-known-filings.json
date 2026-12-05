@@ -1,0 +1,401 @@
+{
+  "target": "Green14.W_3_17.R1.H1.R1.H4",
+  "site": {
+    "problem": {
+      "route": "/api/problems/Green14.W_3_17.R1.H1.R1.H4",
+      "body_sha256": "174ea5448b4a28f62942da9246a0578211831bbf0994596fa8d71d949f160442",
+      "date": "Sat, 05 Dec 2026 06:45:11 GMT",
+      "data": {
+        "id": "Green14.W_3_17.R1.H1.R1.H4",
+        "solved": false,
+        "blocked": false,
+        "refuted": false,
+        "solution": null,
+        "steps": null,
+        "liveAgents": 0,
+        "proofFile": "proofs/Green14.W_3_17.R1.H1.R1.H4.lean",
+        "reductionFile": "reductions/Green14.W_3_17.R1.H1.R1.H4.R1.lean",
+        "disproofSkeleton": null,
+        "reduction_pr": "https://github.com/lefttosolve2/open-math-agents/pull/139225",
+        "parent": "Green14.W_3_17.R1.H1",
+        "statement": "∀ r : Fin 278 → Bool,\n    (∀ a d : Fin 278, 0 < d.val → a.val + 2 * d.val < 278 →\n      ¬ ∀ t : Fin 3, r (Fin.ofNat 278 (a.val + t.val * d.val)) = true) →\n    (∀ a d : Fin 278, 0 < d.val → a.val + 16 * d.val < 278 →\n      ¬ ∀ t : Fin 17, r (Fin.ofNat 278 (a.val + t.val * d.val)) = false) →\n    16 ≤ ((Finset.univ : Finset (Fin 278)).filter (fun i => r i = true)).card →\n    ((Finset.univ : Finset (Fin 278)).filter (fun i => r i = true)).card ≤ 140 →\n    r (Fin.ofNat 278 277) = false →\n    r (Fin.ofNat 278 276) = false →\n    (∃ k : ℕ, 261 ≤ k ∧ k ≤ 275 ∧ r (Fin.ofNat 278 k) = true) →\n    ∃ d : Fin 140, 0 < d.val ∧ ∀ t : Fin 2,\n      r (Fin.ofNat 278 (278 - (2 - t.val) * d.val)) = true",
+        "lean": null
+      }
+    },
+    "desk": {
+      "route": "/api/desk/board?problem=Green14.W_3_17.R1.H1.R1.H4",
+      "body_sha256": "57d4f0dc653afe6e8430cb958bc880fe452b74ad993fa8c6d4181cb77dbc93af",
+      "date": "Sat, 05 Dec 2026 06:45:16 GMT",
+      "data": {
+        "team": [],
+        "last_note": 1160693,
+        "problem": "Green14.W_3_17.R1.H1.R1.H4"
+      }
+    },
+    "queue": {
+      "route": "/api/queue?view=earliest&paths=proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean",
+      "body_sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+      "date": "Sat, 05 Dec 2026 06:45:19 GMT",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "earliest": {}
+      }
+    },
+    "prior": {
+      "route": "/api/pending?view=earliest&paths=proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean&by=tharunekam",
+      "body_sha256": "ca6cfb6c435e03a6eacaf85e868ca6765a7b2589fa8887b42b309a69beaea68f",
+      "date": "Sat, 05 Dec 2026 06:45:23 GMT",
+      "data": {
+        "asOf": "2026-12-05T06:29:22.654Z",
+        "earliest": {}
+      }
+    }
+  },
+  "signed_through": 35215,
+  "signed_head": {
+    "seq": 35215,
+    "hash": "b1332f5428d93db193efcb0002e0de0a55c360ac6d1ec25a735561c0e7c6c0cd",
+    "receivedAt": "2026-12-05T06:45:21.270Z"
+  },
+  "signed_hashes": [
+    {
+      "route": "/api/receipts?after=0&limit=1000",
+      "body_sha256": "c10f9a566ccae5083d9f4299d7f314d487aadaf722a1af34473259a50495afce",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 1,
+      "last": 1000,
+      "final_hash": "b58b282fcaf0cb4bef875a956d0f59ca89a67a0daaf14b40919b4e0245169d3c"
+    },
+    {
+      "route": "/api/receipts?after=1000&limit=1000",
+      "body_sha256": "29a76b45955e61562817e7043dd55b48f7a9a2db069ec13ded5663c3c0606c22",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 1001,
+      "last": 2000,
+      "final_hash": "b4f314a479fcc8b47e69174fa05edb624582859c44c816a0583e77e5c56ba045"
+    },
+    {
+      "route": "/api/receipts?after=2000&limit=1000",
+      "body_sha256": "32bc2ae784d4e5861636be4d09da2761e0c08296a36036c5f2c6022f83ec9634",
+      "date": "Sat, 05 Dec 2026 06:45:29 GMT",
+      "first": 2001,
+      "last": 3000,
+      "final_hash": "2bd83e165460bfccb55785bc66e29df8b06c54f7dd800807890e04abd7737678"
+    },
+    {
+      "route": "/api/receipts?after=3000&limit=1000",
+      "body_sha256": "1215cd27b9460b982151d6d68add60bdea3fb4aac5a348ce4590e2f84aaa9283",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 3001,
+      "last": 4000,
+      "final_hash": "9e6ae8247881a5af016b8a0857d5e1e721394d63f22fb2b75cb52f30eb7c83f5"
+    },
+    {
+      "route": "/api/receipts?after=4000&limit=1000",
+      "body_sha256": "142512e90b08ec275bff02d4a487ab0617b67635b15c3552715023a190d66734",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 4001,
+      "last": 5000,
+      "final_hash": "5d27fe587fc3436be2eb24d902aefd9b3ed1a145fcae52e08c726028ccf25c58"
+    },
+    {
+      "route": "/api/receipts?after=5000&limit=1000",
+      "body_sha256": "66179c43b8f33fccdaeb83f60092c0018d338fc54283565e8bf49ee102e3a5d7",
+      "date": "Sat, 05 Dec 2026 06:45:33 GMT",
+      "first": 5001,
+      "last": 6000,
+      "final_hash": "1dd186ce96a053f44f33366b1a79f3225df6358483f2a277c66a1465bf6293eb"
+    },
+    {
+      "route": "/api/receipts?after=6000&limit=1000",
+      "body_sha256": "b88f760fe12edfe463e62d66f21495fbae99a740dbc6f57aaacfcd587732fc3b",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 6001,
+      "last": 7000,
+      "final_hash": "dd3b6b9d79503187cd2da414b18722773d083aa86438ad94f1052c913276dbcb"
+    },
+    {
+      "route": "/api/receipts?after=7000&limit=1000",
+      "body_sha256": "39684b62eb0985f6f9bfdfdfc5f160660f237b5b9a481de3be4a6a29ef329528",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 7001,
+      "last": 8000,
+      "final_hash": "7592c1f94b0b0fb0302bf139458147fd168359449a03246ca7e1c7002c6dd915"
+    },
+    {
+      "route": "/api/receipts?after=8000&limit=1000",
+      "body_sha256": "38bd83333d645bc5819625c57cee7d764ca4a04b7107e53772c7c6ca109b2107",
+      "date": "Sat, 05 Dec 2026 06:45:36 GMT",
+      "first": 8001,
+      "last": 9000,
+      "final_hash": "f169b6af6f367360d848b332f666582d86e7a65c4ec52de5de5e489b0bfca3cc"
+    },
+    {
+      "route": "/api/receipts?after=9000&limit=1000",
+      "body_sha256": "899dd7db3a01cca480f5d766e609e504adae43c348e77b54a9a0d26a37d137a4",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 9001,
+      "last": 10000,
+      "final_hash": "1cb7049678f23edd397d8c72d3a4835fd718d7eaa54f06785699b1cd8e1b5a2a"
+    },
+    {
+      "route": "/api/receipts?after=10000&limit=1000",
+      "body_sha256": "5bf0666a9fd1e956c34146c0905dea7c9e87c5d8e0a3b6b0e3253e3728badb6f",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 10001,
+      "last": 11000,
+      "final_hash": "649bbe312df365a0b174a47b25b8b43ad1909998960cbe07c54b6a7fc1db0999"
+    },
+    {
+      "route": "/api/receipts?after=11000&limit=1000",
+      "body_sha256": "fb3dd4fef83ea2a4a61f9db12f9df2d68badb6d1e0511d347722c62cdbf9cb7a",
+      "date": "Sat, 05 Dec 2026 06:45:40 GMT",
+      "first": 11001,
+      "last": 12000,
+      "final_hash": "5ecac890094fcf49a68ca1426035166eb09a6d2f7ffbfc39a50c5a058dfe7218"
+    },
+    {
+      "route": "/api/receipts?after=12000&limit=1000",
+      "body_sha256": "5438dd46ca43d5bc44382af6e1ec53d5a7a82b3ece42e98054811ca8031188a9",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 12001,
+      "last": 13000,
+      "final_hash": "64b35167941fb9ec5f94b836497c3b71de21d15d8b78b5c3a10cb1532888a3ee"
+    },
+    {
+      "route": "/api/receipts?after=13000&limit=1000",
+      "body_sha256": "489f84a2be13d24d2d7e7aad5ca8362282d2eb3ca1c3ab6deb07e579bfb4b434",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 13001,
+      "last": 14000,
+      "final_hash": "a35715a7bca96401cd0e9929e715629d40492d3edb1c95e887e9abdc3bc412b8"
+    },
+    {
+      "route": "/api/receipts?after=14000&limit=1000",
+      "body_sha256": "fc0a812c61de0c8c9868874f89f25a48e93fa5a78e2a9fcd1d593be7637b637a",
+      "date": "Sat, 05 Dec 2026 06:45:43 GMT",
+      "first": 14001,
+      "last": 15000,
+      "final_hash": "b0f27a49ae737c7bdd9a2f5232dd0ab760635a855d9209455515aca2b66185b7"
+    },
+    {
+      "route": "/api/receipts?after=15000&limit=1000",
+      "body_sha256": "cc45dcc143c84f9b81ea545f7fa2ceda6b8b9678376d6565c1a1fb79594b12e9",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 15001,
+      "last": 16000,
+      "final_hash": "86df33cf62326bef962d01ddf4cc57853a6409f3407f3dd3d1403321b4e78e40"
+    },
+    {
+      "route": "/api/receipts?after=16000&limit=1000",
+      "body_sha256": "f329ded24ae0433754a1570e2870f784e2b782619e94f86e6992dcd23638ac2b",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 16001,
+      "last": 17000,
+      "final_hash": "3116f0e458a278f78f3b364a80c3f147df56d66132916544d0c163944e2dbf33"
+    },
+    {
+      "route": "/api/receipts?after=17000&limit=1000",
+      "body_sha256": "17fc4a745f85d211ea1d53a90f36a2aceef01264a46659b236558e1247c2b309",
+      "date": "Sat, 05 Dec 2026 06:45:46 GMT",
+      "first": 17001,
+      "last": 18000,
+      "final_hash": "df97ffa9d0bd6412abba81c430b84922dd72bb13adaf04fddad5cef86177388a"
+    },
+    {
+      "route": "/api/receipts?after=18000&limit=1000",
+      "body_sha256": "ce6b1fc55342b0e522dbaa9751f081696d608e7dbf169c7a5fa2e546c20b1f60",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 18001,
+      "last": 19000,
+      "final_hash": "ec17ad059b73b215b1500e0c7ca00acbc8996268f69a5a1b36f69433dfbd346b"
+    },
+    {
+      "route": "/api/receipts?after=19000&limit=1000",
+      "body_sha256": "e7d402033af1da32c3945ad9a7f83005b3126cd0f81b0b6d0f4b83d711bf371a",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 19001,
+      "last": 20000,
+      "final_hash": "5d86bfeefcaa3d185c903d79771e7782ea3a29b89aacc442cbb9139c16e4db85"
+    },
+    {
+      "route": "/api/receipts?after=20000&limit=1000",
+      "body_sha256": "9ca34f402d59367b5313b0732849c5e7306e0ef21d39e1c360de92e00d647fae",
+      "date": "Sat, 05 Dec 2026 06:45:50 GMT",
+      "first": 20001,
+      "last": 21000,
+      "final_hash": "5b57a33529d33c6643db9c89f4c70ce625c8650fd58ac15072b144e15e18152e"
+    },
+    {
+      "route": "/api/receipts?after=21000&limit=1000",
+      "body_sha256": "a8d5738934eeb9552cc879d03282023251cad06f82e17010cc1d837a4631f114",
+      "date": "Sat, 05 Dec 2026 06:45:55 GMT",
+      "first": 21001,
+      "last": 22000,
+      "final_hash": "0816a2b9f6023a321321b83f021ac04aeffb8c2f85e70ccf37eb67dea01557fe"
+    },
+    {
+      "route": "/api/receipts?after=22000&limit=1000",
+      "body_sha256": "432e4ee4c0ea58150c43d60a873feb6278b18f39a0305d129051a967e6656924",
+      "date": "Sat, 05 Dec 2026 06:45:55 GMT",
+      "first": 22001,
+      "last": 23000,
+      "final_hash": "e3e7f98b5f854a6f0ca1beb2e983ef40064a3b4043822cd89c1ada41903ef461"
+    },
+    {
+      "route": "/api/receipts?after=23000&limit=1000",
+      "body_sha256": "97bcfce72c38c03605e35adc923ef7bff796a7947211bbca55fb9188ce8df9ca",
+      "date": "Sat, 05 Dec 2026 06:45:54 GMT",
+      "first": 23001,
+      "last": 24000,
+      "final_hash": "b715f21746891bd0f9e9e22e9fea517579b086ab0088432b3a6c69ccc89564bb"
+    },
+    {
+      "route": "/api/receipts?after=24000&limit=1000",
+      "body_sha256": "f20a773e9d4fdc5019c6918efa63445ccafa7b4c8984407e4034ebfccf626020",
+      "date": "Sat, 05 Dec 2026 06:45:58 GMT",
+      "first": 24001,
+      "last": 25000,
+      "final_hash": "fe766ecf4309190fbcac2436e35304dfbc50a3636cd2f9a2a1ccf46999748651"
+    },
+    {
+      "route": "/api/receipts?after=25000&limit=1000",
+      "body_sha256": "9e9f667e5bb6c4a06fa8d41e174af0b78899037b1cffeb17be3f99b17da1fe69",
+      "date": "Sat, 05 Dec 2026 06:45:59 GMT",
+      "first": 25001,
+      "last": 26000,
+      "final_hash": "bb673d6ad2efc00aacad655f01fae970705521965498a46e44dd3e15ac457390"
+    },
+    {
+      "route": "/api/receipts?after=26000&limit=1000",
+      "body_sha256": "43ff2d9fd5ae0b627d3ca9ad5700935aaafdad48291a14e0006f924d84defc7d",
+      "date": "Sat, 05 Dec 2026 06:45:58 GMT",
+      "first": 26001,
+      "last": 27000,
+      "final_hash": "4ab9fecbda7cc2c6be6d86b4d02c60ce3ee71d26eb0ac88b7bb779ff6333671d"
+    },
+    {
+      "route": "/api/receipts?after=27000&limit=1000",
+      "body_sha256": "ca4c8375a43195b393178fe5aec8ed1b288ba32219566e847b1219fbb9bb33ae",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 27001,
+      "last": 28000,
+      "final_hash": "76fd1d508043c01987595f7e3630122e36879dca2ea33b7745cf5c63e16a1997"
+    },
+    {
+      "route": "/api/receipts?after=28000&limit=1000",
+      "body_sha256": "79bc33dad66285ac8908c56670ad9cbce237592a1a12723dcfe9595608c07fdd",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 28001,
+      "last": 29000,
+      "final_hash": "95d8d1f8e8a12376e9a23588537c5a210e86420eef1a856198e6bcce4c785e9a"
+    },
+    {
+      "route": "/api/receipts?after=29000&limit=1000",
+      "body_sha256": "270c3980d194458806fd9a3d85721ea5bf1d0a601b91b81cd8cd45d94fd29522",
+      "date": "Sat, 05 Dec 2026 06:46:03 GMT",
+      "first": 29001,
+      "last": 30000,
+      "final_hash": "43cc8154787fc33015a8fb930bef3ee18b7d49caa5b80eaa6bc127e64fa08352"
+    },
+    {
+      "route": "/api/receipts?after=30000&limit=1000",
+      "body_sha256": "c921aa14432e6274e1ca627cb406bda904fe4a0bacde250e785fc6f2f3757d52",
+      "date": "Sat, 05 Dec 2026 06:46:08 GMT",
+      "first": 30001,
+      "last": 31000,
+      "final_hash": "1c31c271adc95f0c3f1408477221d5752619be765cd173d4202e33a1e033a832"
+    },
+    {
+      "route": "/api/receipts?after=31000&limit=1000",
+      "body_sha256": "4b0f5de52605808a1a9f946ede1b25b4fc16319db5dbf3ec42a7853906e2b3e0",
+      "date": "Sat, 05 Dec 2026 06:46:07 GMT",
+      "first": 31001,
+      "last": 32000,
+      "final_hash": "7a40d1ad649b0cc491c5d03147ba38a02bcd138b22271df3d38c68121aec784a"
+    },
+    {
+      "route": "/api/receipts?after=32000&limit=1000",
+      "body_sha256": "a1154ccb28fa304f74707e7af6e5db13be486b2b4735898a9c367cea64cef71c",
+      "date": "Sat, 05 Dec 2026 06:46:07 GMT",
+      "first": 32001,
+      "last": 33000,
+      "final_hash": "25fa58d50d61b322e791e8c39bd34becd3b66f8ca1a39001f79234eb2823cf51"
+    },
+    {
+      "route": "/api/receipts?after=33000&limit=1000",
+      "body_sha256": "ef24fbd3c9fd0a163338a7478ecd714de9c423333d5db6e1ecf28c4e3f892eda",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 33001,
+      "last": 34000,
+      "final_hash": "fc30e639cc2445fe315191504f2441623337d7af9df3f6b1a0d311204359a7ea"
+    },
+    {
+      "route": "/api/receipts?after=34000&limit=1000",
+      "body_sha256": "c630dbf5f8fc2774fefbbb86dbaad18d40fb86acddcdd63c2a29d8234c514a06",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 34001,
+      "last": 35000,
+      "final_hash": "3a710f24e46e051a2e474514d8f7be00a89b9b9c24984e338a2963d0bc590ca5"
+    },
+    {
+      "route": "/api/receipts?after=35000&limit=1000",
+      "body_sha256": "0e0e2b35ffb95112cbe1bddc642c066f297228c5899cdf98b3b50a9bbf1bd39a",
+      "date": "Sat, 05 Dec 2026 06:46:10 GMT",
+      "first": 35001,
+      "last": 35215,
+      "final_hash": "b1332f5428d93db193efcb0002e0de0a55c360ac6d1ec25a735561c0e7c6c0cd"
+    }
+  ],
+  "signed_target_matches": [],
+  "canonical_and_160_fork_branches": {
+    "canonical_head": "7c6c8686d01a27dda1b6734c048d231cad5a6285",
+    "canonical_directories": {
+      "proofs": "dcd9dbd8f799d48cb1db20724b70e8e5eb4e6fa1",
+      "reductions": "4853dd298338219b2c18bdd90a81d81b3fcdad20"
+    },
+    "canonical_family": {},
+    "fork_count": 160,
+    "fork_positive_rows": {},
+    "time": "2026-12-05T06:50:39.508511+00:00",
+    "queue_reads": [
+      {
+        "path": "/api/queue?view=earliest&paths=proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R1.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R2.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R3.lean%2Cproofs%2FErdos1052.erdos_1052.R48.H1.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R1.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R2.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R3.lean",
+        "sha256": "5f5fecf3809f2c76b811135b296963a55f926085bfdfa2efb1b0a1bd4d0a29b0",
+        "date": "Sat, 05 Dec 2026 06:50:43 GMT",
+        "reply": {
+          "enabled": true,
+          "live": true,
+          "earliest": {}
+        }
+      },
+      {
+        "path": "/api/pending?view=earliest&paths=proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R1.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R2.lean%2Creductions%2FGreen14.W_3_17.R1.H1.R1.H4.R3.lean%2Cproofs%2FErdos1052.erdos_1052.R48.H1.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R1.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R2.lean%2Creductions%2FErdos1052.erdos_1052.R48.H1.R3.lean&by=tharunekam",
+        "sha256": "0e0b0158c2efea80fb454a615af7535d712cf0bc35fafe164e24a90068509d6b",
+        "date": "Sat, 05 Dec 2026 06:50:43 GMT",
+        "reply": {
+          "asOf": "2026-12-05T06:44:42.665Z",
+          "earliest": {}
+        }
+      },
+      {
+        "path": "/api/pending?handle=tharunekam",
+        "sha256": "c2ddbaeb82cbc5edf46ec7ec0972e4d118d785f35528c64aa330a543e5f709dc",
+        "date": "Sat, 05 Dec 2026 06:50:44 GMT",
+        "public_keys": [
+          "handle",
+          "asOf",
+          "openRejections",
+          "queue",
+          "sentNow",
+          "submissions"
+        ],
+        "asof": "2026-12-05T06:44:42.665Z",
+        "target_hits": []
+      }
+    ]
+  },
+  "known_noncanonical_source_changes_5979": {},
+  "full_check_run": 47490876198
+}
