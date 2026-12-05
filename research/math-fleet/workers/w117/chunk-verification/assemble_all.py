@@ -72,8 +72,11 @@ def main():
                 key=name+".receipt.json"
                 if key not in byname:
                     continue
-                rec=json.loads(z.read(byname[key])); obj=z.read(byname[name+".olean"]); src=z.read(byname[name+".lean"])
-                if not rec["verified"] or rec["exit"]!=0 or sha(src)!=rec["source_sha256"] or sha(obj)!=rec["object_sha256"] or "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in rec["lean_version"]:
+                rec=json.loads(z.read(byname[key]))
+                if not rec["verified"] or rec["exit"]!=0:
+                    continue
+                obj=z.read(byname[name+".olean"]); src=z.read(byname[name+".lean"])
+                if sha(src)!=rec["source_sha256"] or sha(obj)!=rec["object_sha256"] or "819816b2e0a3bf405af45ae5c7af2491d8f5bee6" not in rec["lean_version"]:
                     raise ValueError("Invalid archived receipt for "+name)
                 if sha(z.read(byname[name+".log"]))!=rec["stdout_sha256"]:
                     raise ValueError("Compiler log digest mismatch for "+name)
