@@ -1,0 +1,84 @@
+name: W104 actual fork-head reduction checker
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-fork-head.yml'
+      - 'research/math-fleet/workers/w104/runs/official-reduction/publication/fork-head.json'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out exact W104 candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/official-reduction
+            research/math-fleet/workers/w104/runs/orbit-obstructions
+            research/math-fleet/workers/w104/runs/high-weight
+            research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime
+      - name: Check out upstream checker and canonical prerequisite
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 6f83431622f06c0ca8947b9a1d42d8bc66ff294e
+          fetch-depth: 2
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a401119.lean
+            /reductions/oeis-a401119.R1.lean
+      - name: Check out the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and download Mathlib build cache
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/bootstrap"
+          installer="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w23/runs/20261204-runtime-smoke/inputs/runtime/elan-init.sh"
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install leanprover/lean4:v4.33.1
+          lake exe cache get >"$GITHUB_WORKSPACE/bootstrap/cache.log" 2>&1
+      - name: Verify the fork only adds the checked reduction and compile it
+        working-directory: checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          path=reductions/oeis-a401119.R1.lean
+          test "$(git rev-parse HEAD)" = 6f83431622f06c0ca8947b9a1d42d8bc66ff294e
+          test "$(git rev-parse HEAD^)" = bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          test "$(git rev-parse HEAD^{tree})" = 10b2e6241db76466d078e443eb515bb231fec7d0
+          test "$(git diff --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "$path")"
+          test "$(git rev-parse "HEAD:$path")" = fca9c3e9901d6656f5808efe1e2b0d30591d28d9
+          test "$(git rev-parse HEAD:statements/oeis-a401119.lean)" = 31bd532a378d07d1900cf213d0fac125832db78f
+          echo "405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17  $path" | sha256sum -c
+          mkdir -p "$GITHUB_WORKSPACE/results"
+          OMA_FC="$GITHUB_WORKSPACE/formal" bash tools/check.sh "$path" "$GITHUB_WORKSPACE/results/fork-verdict.json"
+          python3 -c 'import json,sys; v=json.load(open(sys.argv[1])); assert v["ok"] and v["verdict"]=="accepted" and v["target"]=="type_of% @OMA.S_oeis_a401119.main"' "$GITHUB_WORKSPACE/results/fork-verdict.json"
+      - name: Preserve exact egress-independent checker receipt and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w104-actual-fork-head-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            results/
+            bootstrap/

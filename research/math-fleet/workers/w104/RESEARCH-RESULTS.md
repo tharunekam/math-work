@@ -5,10 +5,12 @@ The exact registered theorem asks for the number of Frobenius orbits in every ev
 | Degree | Orbit count | Verification |
 |---|---:|---|
 | 20 | 3 | Four Lean modules passed at the pinned toolchain, including the theorem about the canonical sequence. The axiom guard checked 214 declarations. |
+| 22 | 21 | All 21,142 normalized lifts were checked. Full-field witnesses cover the last 246 nonstandard orbits in 123 reciprocal pairs. [Degree-22 verification](runs/degree22/README.md) |
 | 34 | 33 | Exhaustive arithmetic classification of 336,849,900 unit-exponent orbits. Independent programs replayed the exclusions. |
 | 36 | 3 | Exhaustive classification of 725,594,112 unit orbits. The final 18 nonstandard orbits were eliminated by nine explicit reciprocal-pair certificates. [Degree-36 result and replay](runs/degree36/README.md) |
 | 38 | 37 | Exhaustive arithmetic classification of 4,822,382,628 unit-exponent orbits, with 372 reciprocal pairs in the final witness set. |
 | 40 | 1 | Exhaustive arithmetic classification of 11,842,560,000 unit-exponent orbits. Only the inverse orbit survived. |
+| 48 | 1 | The degree-16 and degree-24 restrictions leave 64,512 normalized candidates. Witnesses exclude 64,509 on the first two slices and both remaining noninverse powers in the full field. [Certificates and replay](runs/degree48/DEGREE48.md) |
 
 [Degree-20 proof and receipt](runs/degree20/README.md) · [Finite-field counts, verification status and certificate digests](runs/quadratic-census/FINITE-REPLAY.json)
 
@@ -43,3 +45,5 @@ A uniform exclusion across the arbitrary torus residues and the remaining base e
 [Prime-half-degree obstruction](runs/quadratic-census/PRIME-HALF-DEGREE-OBSTACLE.md) · [Exact finite-field derivative moment criterion](runs/derivative-moments/DerivativeMoments.lean)
 
 The universal statement `OMA.S_oeis_a401119.main` is open. The exact four-step reduction passed the official checker and entered the fleet publisher. The same checker subsequently accepted standalone proofs of H1, H2, and H3 against this exact parent. H4 remains open. [Reduction verdict](https://github.com/tharunekam/math-work/actions/runs/47493488366) · [Three accepted child replays](https://github.com/tharunekam/math-work/actions/runs/47494363324) · [Publisher intake](https://github.com/tharunekam/math-work/commit/c671df5425dcbf3f5b0de33ef6452bd7f40942ea)
+
+The clean submission branch now carries exactly the verified reduction as a single addition on upstream commit `bee32f8a42`. The live source matches the accepted SHA-256. [Clean fork commit](https://github.com/tharunekam/open-math-agents/commit/6f83431622f06c0ca8947b9a1d42d8bc66ff294e)
