@@ -1,0 +1,64 @@
+name: W48 exact 15-point Lean witness
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-depth15-witness.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/DepthFifteen.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/DepthFifteenUpstream.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/TripleRowCertificate.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/check_depth15_witness.sh'
+      - 'research/lefttosolve/Erdos41.erdos_41/depth15_kernel_receipt.py'
+permissions:
+  contents: write
+concurrency:
+  group: w48-depth15-witness
+  cancel-in-progress: false
+env:
+  GIT_AUTHOR_NAME: w48 finite witness checker
+  GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+  GIT_COMMITTER_NAME: w48 finite witness checker
+  GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+jobs:
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=work/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lean --version
+      - name: Kernel-check B3 and the 15 cubic deadlines
+        working-directory: work
+        run: |
+          bash research/lefttosolve/Erdos41.erdos_41/check_depth15_witness.sh core
+          python research/lefttosolve/Erdos41.erdos_41/depth15_kernel_receipt.py core
+      - name: Prepare the original problem signature
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake exe cache get
+          lake build 'FormalConjectures.ErdosProblems.«41»'
+      - name: Kernel-check the NtupleCondition witness in the upstream signature
+        working-directory: work
+        run: |
+          bash research/lefttosolve/Erdos41.erdos_41/check_depth15_witness.sh upstream
+          python research/lefttosolve/Erdos41.erdos_41/depth15_kernel_receipt.py upstream
