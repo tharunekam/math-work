@@ -47,4 +47,45 @@ theorem cliqueExtremalNumber_on_clique_size (k r : ℕ) :
           ⟨Finset.mem_powerset.mpr (Finset.erase_subset e E), hfree⟩
   · simp [Nat.choose_eq_zero_of_lt (show k < r by omega)]
 
+/-- With fewer than `k` vertices, the complete family is admissible. -/
+theorem cliqueExtremalNumber_of_lt {n r k : ℕ} (hn : n < k) :
+    Hypergraph.cliqueExtremalNumber n r k = n.choose r := by
+  classical
+  let E := (Finset.univ : Finset (Fin n)).powersetCard r
+  have hfree : ¬ E.ContainsCompleteHypergraph r k := by
+    rintro ⟨S, hcard, _⟩
+    have hle : S.card ≤ n := by simpa using S.card_le_univ
+    omega
+  apply le_antisymm
+  · unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+    apply Finset.sup_le
+    intro H hH
+    have hsub := Finset.mem_powerset.mp (Finset.mem_filter.mp hH).1
+    simpa using Finset.card_le_card hsub
+  · calc
+      n.choose r = E.card := by simp [E]
+      _ ≤ Hypergraph.cliqueExtremalNumber n r k := by
+        unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+        apply Finset.le_sup
+        exact Finset.mem_filter.mpr ⟨Finset.mem_powerset_self E, hfree⟩
+
+/-- A single edge already forms a complete hypergraph of its own uniformity. -/
+theorem cliqueExtremalNumber_uniformity_eq_clique_size (n k : ℕ) :
+    Hypergraph.cliqueExtremalNumber n k k = 0 := by
+  classical
+  apply Nat.eq_zero_of_le_zero
+  unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+  apply Finset.sup_le
+  intro H hH
+  obtain ⟨hH, hfree⟩ := Finset.mem_filter.mp hH
+  have hEmpty : H = ∅ := by
+    apply Finset.eq_empty_of_forall_notMem
+    intro e he
+    have hcard := (Finset.mem_powersetCard.mp ((Finset.mem_powerset.mp hH) he)).2
+    apply hfree
+    refine ⟨e, hcard, ?_⟩
+    rw [← hcard, Finset.powersetCard_self]
+    exact Finset.singleton_subset_iff.mpr he
+  simp [hEmpty]
+
 end FleetHelpers

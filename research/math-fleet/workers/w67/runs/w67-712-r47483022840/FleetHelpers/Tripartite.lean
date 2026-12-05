@@ -17,6 +17,18 @@ theorem four_colors :
       cyclicTriple a c d = true ∧ cyclicTriple b c d = true) := by
   decide
 
+/-- Exactly fifteen of the twenty-seven ordered colour triples are permitted. -/
+theorem cyclicTriple_count :
+    ((Finset.univ : Finset (Fin 3 × Fin 3 × Fin 3)).filter
+      (fun t => cyclicTriple t.1 t.2.1 t.2.2 = true)).card = 15 := by
+  decide
+
+private theorem accepted_permutations :
+    ∀ a b c : Fin 3, cyclicTriple a b c = true →
+      cyclicTriple a c b = true ∧ cyclicTriple b a c = true ∧
+      cyclicTriple b c a = true ∧ cyclicTriple c a b = true ∧ cyclicTriple c b a = true := by
+  decide
+
 variable {V : Type*} [Fintype V] [DecidableEq V]
 
 /-- The three-uniform family obtained from any colouring of the vertices. -/
@@ -25,6 +37,23 @@ noncomputable def cyclicEdges (χ : V → Fin 3) : Finset (Finset V) := by
   exact (Finset.univ.powersetCard 3).filter fun e =>
     ∀ a ∈ e, ∀ b ∈ e, ∀ c ∈ e,
       a ≠ b → a ≠ c → b ≠ c → cyclicTriple (χ a) (χ b) (χ c) = true
+
+/-- The membership of a triple of distinct vertices depends only on its three colours. -/
+theorem triple_mem_iff (χ : V → Fin 3) {a b c : V}
+    (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
+    ({a, b, c} : Finset V) ∈ cyclicEdges χ ↔ cyclicTriple (χ a) (χ b) (χ c) = true := by
+  classical
+  constructor
+  · intro he
+    exact (Finset.mem_filter.mp he).2 a (by simp) b (by simp) c (by simp) hab hac hbc
+  · intro h
+    apply Finset.mem_filter.mpr
+    refine ⟨Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,
+      Finset.card_eq_three.mpr ⟨a, b, c, hab, hac, hbc, rfl⟩⟩, ?_⟩
+    obtain ⟨h₁, h₂, h₃, h₄, h₅⟩ := accepted_permutations _ _ _ h
+    intro i hi j hj k hk hij hik hjk
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hi hj hk
+    grind
 
 theorem cyclicEdges_uniform (χ : V → Fin 3) : (cyclicEdges χ).IsUniform 3 := by
   classical
@@ -42,7 +71,7 @@ theorem cyclicEdges_tetrahedron_free (χ : V → Fin 3) :
       (hab : a ≠ b) (hac : a ≠ c) (hbc : b ≠ c) :
       cyclicTriple (χ a) (χ b) (χ c) = true := by
     have hmem : ({a, b, c} : Finset V) ∈ ({w, x, y, z} : Finset V).powersetCard 3 :=
-      Finset.mem_powersetCard.mpr ⟨by simp [Finset.insert_subset_iff, ha, hb, hc],
+      Finset.mem_powersetCard.mpr ⟨Finset.insert_subset ha (Finset.insert_subset hb (Finset.singleton_subset_iff.mpr hc)),
         Finset.card_eq_three.mpr ⟨a, b, c, hab, hac, hbc, rfl⟩⟩
     have h := (Finset.mem_filter.mp (hfull hmem)).2
     exact h a (by simp) b (by simp) c (by simp) hab hac hbc
