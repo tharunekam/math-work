@@ -40,7 +40,7 @@ theorem odd_three_rows_impossible (p t : Nat) (hp : p.Prime) :
   · exact omitted (v := 5) (by decide) (by decide) [2,3,5,7,11,23,31,41,47,61,1103,2161] cycleOdd
       (by decide +kernel) p t hp
 
-private theorem genuine_at {m a r s t : Nat} (hm : 0 < m) (cop : Nat.Coprime r m)
+theorem genuine_at {m a r s t : Nat} (hm : 0 < m) (cop : Nat.Coprime r m)
     (hit : (r + Nat.fib s + Nat.fib t ^ 2) % m = a)
     (B : Nat) : ∃ p > B, p.Prime ∧ Odd p ∧ (p + Nat.fib s + Nat.fib t ^ 2) % m = a := by
   obtain ⟨p, big, hp, eqn⟩ := Nat.forall_exists_prime_gt_and_modEq (max B 2) hm.ne' cop
