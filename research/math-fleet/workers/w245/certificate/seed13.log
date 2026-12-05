@@ -1,0 +1,133 @@
+solver input rows 35751
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c g++ (Debian 14.2.0-19) 14.2.0 -g0 -Os -Wall -Wextra -O3 -DNDEBUG -DNCONTRIB -DNIPASIR
+c Sat Dec 5 03:45:11 PST 2026 Linux af7d03acaa3e 6.18.64 x86_64
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write '/proc/self/fd/3'
+c writing non-binary proof trace to '/proc/self/fd/3'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from '/proc/self/fd/6'
+c opening file to read '/proc/self/fd/6'
+c found 'p cnf 1040 35751' header
+c parsed 35751 clauses in 0.02 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --chrono=0                     (different from default '1')
+c   --compact=false                (different from default 'true')
+c   --decompose=false              (different from default 'true')
+c   --deduplicate=false            (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c   --probe=false                  (different from default 'true')
+c   --stabilizeonly=true           (different from default 'false')
+c   --subsume=false                (different from default 'true')
+c   --ternary=false                (different from default 'true')
+c   --transred=false               (different from default 'true')
+c   --vivify=false                 (different from default 'true')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant  irredundant
+c         MB    restarts       trail     variables
+c          level   conflicts       glue       remaining
+c 
+c *  0.02  6  0 0   0    0    0  0% 0 35744 1020 98%
+c [  0.02  7  0 0   0    0    0  0% 0 35744 1020 98%
+c -  0.04  7 10 1   0  300  256 47% 6 33547 1020 98%
+c -  0.08  9 10 2   0  900  754 46% 6 33547 1020 98%
+c I  0.09  9 10 2   0 1002  850 46% 6 33547 1020 98%
+c -  0.13  9  9 3   1 1800 1270 45% 6 33547 1020 98%
+c i  0.18  9  9 3   2 2573 1863 45% 6 33547 1019 98%
+c -  0.20  9  9 4   2 3004 1665 45% 6 33444 1019 98%
+c B  0.20  9  9 4   2 3005 1666 45% 6 33444 1019 98%
+c i  0.28  9  8 4   3 4468 2703 45% 6 33444 1009 97%
+c -  0.28  9  8 5   3 4504  967 45% 6 32530 1009 97%
+c i  0.34  9  8 5   4 5560 1821 45% 6 32530 997 96%
+c W  0.37 10  8 5   4 6008 1367 45% 6 31548 997 96%
+c -  0.39 10  8 6   5 6306 1337 45% 6 31548 997 96%
+c i  0.43 10  8 6   5 6965 1808 45% 6 31548 996 96%
+c i  0.47 10  8 6   5 7661 2387 45% 5 31548 989 95%
+c i  0.49 10  8 6   5 8038 2698 45% 5 31548 969 93%
+c i  0.49 10  8 6   5 8080 2719 45% 5 31548 940 90%
+c ]  0.49 10  8 6   5 8084 2720 45% 5 31548 609 59%
+c 0  0.49 10  8 6   5 8084 2720 45% 5 31548 609 59%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file '/proc/self/fd/3' closed
+c LRAT 12483 added clauses 47.98%
+c LRAT 13534 deleted clauses 52.02%
+c LRAT 2322536 bytes (2.21 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.47   99.98% search
+c         0.46   97.23% stable
+c         0.02    3.75% parse
+c         0.01    2.18% walk
+c         0.00    0.56% lucky
+c         0.00    0.00% simplify
+c   =================================
+c         0.47   96.35% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c conflicts:                  8084     17161.30    per second
+c decisions:                  9961     21145.93    per second
+c fixed:                       431        41.44 %  of all variables
+c learned:                    8071        99.84 %  per conflict
+c learned_lits:             121814       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                  25660        21.06 %  learned literals
+c minishrunken:              11352         9.32 %  learned literals
+c otfs:                         23         0.28 %  of conflict
+c propagations:            1549648         3.29 M  per second
+c reduced:                    1200        14.84 %  per conflict
+c rephased:                      3      2694.67    interval
+c restarts:                      5      1616.80    interval
+c subsumed:                   1598         3.65 %  of all clauses
+c strengthened:                 23         0.05 %  of all clauses
+c walked:                        1      8084.00    interval
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.49    seconds
+c total real time since initialization:            1.27    seconds
+c maximum resident set size of process:           23.00    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
+verified /proc/self/fd/4 to /proc/self/fd/7 rows 8930 hints 255669 geom 7861 sha256 965027bca8d64c51d2e529d53ceaaca80a715f1ea31130933650303cc592fb25
+c parsed a formula with 1040 variables and 35751 clauses
+c VERIFIED
+c allocated 1024 361977 10400
+c Added clauses = 44681.  Deleted clauses = 0.  Max live clauses = 44681
+c verification time = 0.25 secs
+seed 13 clauses 35751 raw_bytes 1964257 sha256 965027bca8d64c51d2e529d53ceaaca80a715f1ea31130933650303cc592fb25

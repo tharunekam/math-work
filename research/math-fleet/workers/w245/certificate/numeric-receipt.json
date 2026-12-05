@@ -1,0 +1,65 @@
+{
+  "worker": "w245",
+  "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2",
+  "officialReductionPR": "https://github.com/lefttosolve2/open-math-agents/pull/168722",
+  "inputDIMACSSHA256": "5cdc83cb21bbfe16b34d3af9d89c050d979ef0b033f02b713cc92ce0f9575ea0",
+  "inputVariables": 1040,
+  "inputRows": 35751,
+  "sevenUnits": [
+    441,
+    -477,
+    -442,
+    -449,
+    341,
+    511,
+    -551
+  ],
+  "cadical": {
+    "version": "2.1.2",
+    "sourceCommit": "3ff42f04384489916f017acd6d5e7cbfa7257be7",
+    "binarySHA256": "b0998be0629553add2fb16e53067bcb29ac7cc26d7452d787c3b86da9e3b5549"
+  },
+  "donors": {
+    "immediateGeometricEncoder": "W140",
+    "numericReplayCommit": "76b66dfd258c8629c4673b3772450c8239c3bfbd",
+    "numericReplaySHA256": "756ed254224fdd70b6ec2bfb5967ce71c94b4779fab5221b53d8e01427c6b4da"
+  },
+  "independentChecker": {
+    "source": "https://github.com/marijnheule/drat-trim/blob/master/lrat-check.c",
+    "sourceSHA256": "bf07c2ac96b9035da1ebcc578cb95e956a2b795629d613154cdb307f8a8f4a95",
+    "compiledBinarySHA256": "c90eab1c3c7db0deaf4a6c7aef384cf1adff0c55789e3f60533711b369934a99"
+  },
+  "proofs": {
+    "13": {
+      "command": "python -u build_h2.py seed13.lrat.gz --seed 13 --options=--plain,--stabilizeonly,--no-chrono,--elim --cadical ./cadical --lrat-check ./lrat-check --replay replay_w93.py --ram-trace",
+      "solverExit": 20,
+      "checkerExit": 0,
+      "commandExit": 0,
+      "checkerStdout": "1040 variables and 35751 clauses\nc VERIFIED\nc allocated 1024 361977 10400\nc Added clauses = 44681.  Deleted clauses = 0.  Max live clauses = 44681\nc verification time = 0.25 secs",
+      "derivedRupRows": 8930,
+      "positiveHints": 255669,
+      "geometryClausesUsed": 7861,
+      "uncompressedBytes": 1964257,
+      "uncompressedSHA256": "965027bca8d64c51d2e529d53ceaaca80a715f1ea31130933650303cc592fb25",
+      "gzipBytes": 561093,
+      "gzipSHA256": "77909bea8c958a8d354dd274a2dec1a7720488182e9a5101aa119f09fbcde0e6",
+      "lastClause": "48234 0 48189 48224 34431 0"
+    },
+    "19": {
+      "command": "python -u build_h2.py seed19.lrat.gz --seed 19 --options=--plain,--stabilizeonly,--no-chrono,--elim --cadical ./cadical --lrat-check ./lrat-check --replay replay_w93.py --ram-trace",
+      "solverExit": 20,
+      "checkerExit": 0,
+      "commandExit": 0,
+      "checkerStdout": "1040 variables and 35751 clauses\nc VERIFIED\nc allocated 1024 361977 10400\nc Added clauses = 46570.  Deleted clauses = 0.  Max live clauses = 46570\nc verification time = 0.15 secs",
+      "derivedRupRows": 10819,
+      "positiveHints": 289336,
+      "geometryClausesUsed": 8507,
+      "uncompressedBytes": 2291970,
+      "uncompressedSHA256": "0e5190cfe20d427736522bd4b5943e3f1016d666e38e2ffa004a73c64cbc6fc3",
+      "gzipBytes": 672688,
+      "gzipSHA256": "ebe268bddeea1beef30aba789aa8424e78acfd7bdb74dc4fb93b574ec4296c31",
+      "lastClause": "52343 0 52306 52325 52139 38856 0"
+    }
+  },
+  "scope": "Numeric certificates for the encoded H2 CNF. Exact Lean signature and trusted-kernel replay receive separate receipts."
+}

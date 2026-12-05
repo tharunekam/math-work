@@ -5,12 +5,15 @@ W93's cert/build_certificate.py (tharunekam/math-work, 76b66dfd258c8629c4673b377
 The dependency trimmer is W93's original cert/replay.py at that revision.
 """
 import argparse
+from contextlib import ExitStack
 import gzip
 import hashlib
 import importlib.util
+import os
 from pathlib import Path
 import random
 import subprocess
+import sys
 import tempfile
 
 from geometric_cnf import instance
@@ -56,13 +59,25 @@ def main():
     parser.add_argument("--cadical", required=True)
     parser.add_argument("--lrat-check", required=True)
     parser.add_argument("--replay", type=Path, required=True)
+    parser.add_argument("--ram-trace", action="store_true",
+                        help="Hold raw and translated solver traces in Linux anonymous memory files")
+    parser.add_argument("--w116-case", type=Path,
+                        help="Use the W116 colex pure-color encoder beside this case JSON.")
     args = parser.parse_args()
     if hashlib.sha256(args.replay.read_bytes()).hexdigest() != "756ed254224fdd70b6ec2bfb5967ce71c94b4779fab5221b53d8e01427c6b4da":
         raise ValueError("Unexpected W93 replay.py digest")
     spec = importlib.util.spec_from_file_location("w93_replay", args.replay)
     trimmer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(trimmer)
-    variables, rows = instance()
+    if args.w116_case:
+        sys.path.insert(0, str(args.w116_case.resolve().parent))
+        from case_spec import CaseSpec
+        from finite_case import generate
+        case = CaseSpec.load(args.w116_case)
+        variables = list(range(1, 561))
+        rows = [((kind, *points), tuple(clause)) for kind, points, clause in generate(case)]
+    else:
+        variables, rows = instance()
     identity = list(range(1, len(variables) + 1))
     input_ids = list(range(1, len(rows) + 1))
     if args.core:
@@ -84,22 +99,44 @@ def main():
     for i, value in enumerate(permutation, 1):
         inverse[value - 1] = i
 
-    with tempfile.TemporaryDirectory(dir=args.output.parent) as temp:
+    with tempfile.TemporaryDirectory(dir=args.output.parent) as temp, ExitStack() as stack:
         work = Path(temp)
         original, renamed = work / "original.cnf", work / "renamed.cnf"
         raw, translated, checked = (work / f"{name}.lrat" for name in ("raw", "translated", "checked"))
+        inherited = ()
+        checker_fds = ()
+        if args.ram_trace:
+            raw_fd = os.memfd_create("w245-raw-lrat")
+            stack.callback(os.close, raw_fd)
+            translated_fd = os.memfd_create("w245-original-literals-lrat")
+            stack.callback(os.close, translated_fd)
+            raw = Path(f"/proc/self/fd/{raw_fd}")
+            translated = Path(f"/proc/self/fd/{translated_fd}")
+            original_fd = os.memfd_create("w245-original-cnf")
+            stack.callback(os.close, original_fd)
+            renamed_fd = os.memfd_create("w245-renamed-cnf")
+            stack.callback(os.close, renamed_fd)
+            checked_fd = os.memfd_create("w245-trimmed-lrat")
+            stack.callback(os.close, checked_fd)
+            original = Path(f"/proc/self/fd/{original_fd}")
+            renamed = Path(f"/proc/self/fd/{renamed_fd}")
+            checked = Path(f"/proc/self/fd/{checked_fd}")
+            inherited = (raw_fd, renamed_fd)
+            checker_fds = (original_fd, checked_fd)
         write_dimacs(original, variables, rows, identity)
         write_dimacs(renamed, variables, [rows[i-1] for i in input_ids], permutation)
         run = subprocess.run([args.cadical, *args.options.split(","),
-                              "--lrat", "--no-binary", str(renamed), str(raw)])
+                              "--lrat", "--no-binary", str(renamed), str(raw)], pass_fds=inherited)
         if run.returncode != 20:
             raise RuntimeError(f"Expected UNSAT exit 20, got {run.returncode}")
         restore_variable_ids(raw, translated, inverse, input_ids, len(rows))
-        raw.unlink()
+        if not args.ram_trace:
+            raw.unlink()
         trimmer.replay(original, translated, checked)
-        translated.unlink()
+        if not args.ram_trace:
+            translated.unlink()
         audited = subprocess.run([args.lrat_check, str(original), str(checked)],
-                                 capture_output=True, text=True, check=True)
+                                 capture_output=True, text=True, check=True, pass_fds=checker_fds)
         print(audited.stdout, end="")
         if "c VERIFIED" not in audited.stdout.splitlines():
             raise RuntimeError("lrat-check did not confirm the final empty clause")
