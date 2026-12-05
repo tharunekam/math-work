@@ -37,8 +37,8 @@ def check(p):
     if p["family"]=="inverse":
         assert base == -(1<<(g*p["j"]))%(q-1)
     else:
-        assert p["family"]=="Bracken-Leander" and n==56
-        assert base == ((1+2**7+2**14)<<p["rotation"])%(q-1)
+        assert p["family"]=="Bracken-Leander" and (n//2)%4==0
+        assert base == ((1+2**(n//8)+2**(n//4))<<p["rotation"])%(q-1)
     assert len(p["rows"])==2
     d,di=[int(row["exponent"]) for row in p["rows"]]
     assert d*di%order==1 and gcd(d,order)==1
