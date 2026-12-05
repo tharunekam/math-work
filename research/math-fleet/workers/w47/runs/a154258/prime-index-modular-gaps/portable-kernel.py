@@ -13,7 +13,13 @@ sys.stderr.reconfigure(encoding='utf8',errors='backslashreplace')
 GROUP = 'research/math-fleet/workers/w47/runs/a154258/prime-index-modular-gaps'
 UNITS = ['ModularGapArithmetic','ModularGapFibers','ModularGapFactorBudget','ModularGapPrimeClasses',
          'ModularGapReduction','IndependentRankBlocks','ModularGapClassifier','ModularGapCoordinates',
-         'ModularGapCyclic','ModularGapWitness','ModularGapBands','InfiniteRankHeights']
+         'ModularGapCyclic','ModularGapWitness','ModularGapBands','InfiniteRankHeights',
+         'FibonacciGridSeparation','FibonacciSharedObstructions']
+ALL_UNITS=set(UNITS)
+if os.environ.get('W47_KERNEL_UNITS'):
+    requested=os.environ['W47_KERNEL_UNITS'].split(',')
+    assert requested and len(set(requested))==len(requested) and set(requested)<=set(UNITS)
+    UNITS=requested
 WORK = Path(os.environ['GITHUB_WORKSPACE'])
 EVIDENCE = WORK / 'evidence'
 OUT = Path(os.environ['RUNNER_TEMP']) / 'rank-suite'
@@ -30,6 +36,7 @@ def inputs():
         code=source.decode('utf8')
         assert not re.search(r'\b(?:sorry|admit|axiom|native_decide)\b',code),name
         deps=re.findall(r'^(?:public )?import\s+(\S+)',code,re.M)
+        assert not ((set(deps)&ALL_UNITS)-set(UNITS)),(name,deps)
         content[name]=(sha,source,deps)
     return content
 def cache():
@@ -56,7 +63,11 @@ def check():
             continue
         output=OUT/(name+'.olean')
         args=['lean','-j1','-DautoImplicit=false','--root='+str(OUT),'-o',str(output),str(file)]
-        proc=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
+        print('BEGIN',name,blob,flush=True)
+        try:
+            proc=subprocess.run(args,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=420)
+        except subprocess.TimeoutExpired as e:
+            proc=subprocess.CompletedProcess(args,124,(e.stdout or b'')+b'\nModule exceeded 420 seconds\n')
         log=proc.stdout.decode('utf8','replace')
         passed=proc.returncode==0 and output.is_file() and output.stat().st_size>0 and not re.search(r'\b(?:error|warning)(?:\([^)]*\))?:|sorryAx',log)
         results[name]={'blob':blob,'passed':passed,'command':args,'exit':proc.returncode,'stdout':log}
