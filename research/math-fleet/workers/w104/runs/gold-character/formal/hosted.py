@@ -33,8 +33,10 @@ for source,rel in items:
     # may use that theorem; our exported declaration audits enforce this.
     lines=log.splitlines()
     warnings=[line for line in lines if "warning:" in line]
-    if rel=="OMAStatements/S_oeis_a401119.lean":
-        warnings=[line for line in warnings if "declaration uses 'sorry'" not in line]
+    if (rel == "OMAStatements/S_oeis_a401119.lean" and
+        sha256(source.read_bytes()).hexdigest() == "dffcc6259e3fe8521cc8ce1879e000a329fb59ad80ce9e5128c802e2cfdc7737"):
+        expected = f"{path}:33:8: warning: declaration uses `sorry`"
+        warnings = [line for line in warnings if line != expected]
     passed=check.returncode==0 and "sorryAx" not in log and "error:" not in log and not warnings
     if rel in ("PackedWitness.lean","FiniteGold.lean","BaseEleven.lean"):
         audits=[x for x in log.splitlines() if "depends on axioms:" in x or "does not depend on any axioms" in x]
