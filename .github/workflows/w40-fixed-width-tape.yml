@@ -1,0 +1,70 @@
+name: W40 fixed-width tape kernel comparison
+on:
+  push:
+    branches: [research/w40-peer-fixed-width-tape-20261205]
+    paths: [.github/workflows/w40-fixed-width-tape.yml]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  compare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/w40-peer-fixed-width-tape-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+      EXPERIMENT: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/global-core/retiming/peer-fixed-width-tape
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/row-cache/hosted.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/global-core/retiming/peer-prefix-tape/Rice.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/global-core/retiming/peer-fixed-width-tape/
+      - name: Install and verify the pinned Lean compiler
+        run: |
+          set -euo pipefail
+          script="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum --check
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Try the exact released task using the official planner
+        continue-on-error: true
+        run: |
+          mkdir -p results
+          python3 "$EXPERIMENT/lease.py" claim | tee results/claim.log
+      - name: Verify all rank stages and four original geometric board transitions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          (while sleep 480; do python3 "$EXPERIMENT/lease.py" heartbeat || true; done) > results/heartbeat.log 2>&1 &
+          monitor=$!
+          trap 'kill "$monitor" 2>/dev/null || true' EXIT
+          python3 "$EXPERIMENT/hosted.py" results "$(elan which lean)" | tee results/kernel.log
+      - name: Release only this run's actual lease
+        if: always()
+        continue-on-error: true
+        run: |
+          mkdir -p results
+          python3 "$EXPERIMENT/lease.py" release | tee results/release.log
+      - name: Retain actual sources and kernel receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-fixed-width-tape-${{ github.sha }}
+          path: |
+            results/*.json
+            results/*.lean
+            results/*.log
+            results/ExactRanks*.olean
+            results/BoardEquality*.olean
+            results/Tape*.olean
+          if-no-files-found: warn
+          retention-days: 30
