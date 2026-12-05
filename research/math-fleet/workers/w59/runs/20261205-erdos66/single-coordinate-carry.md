@@ -29,3 +29,25 @@ Taking v₀=24√(t log(2t)) and union bounding over at most 2t³ tuples h,d,a,b
 Summing the estimates over h and including the possible tangent yields O(t^(3/2)√log(2t)) for every nonzero Fourier coefficient in ℓ(x). Removing repeated labels at the origin changes a coefficient by at most 2(m−1), as g≠0. The sparse correction from finite-field-flat.md adds at most ten ordered representations at each such g. These bounds apply to the restricted counts and Fourier coefficients because the summands have absolute value at most one. The normalized discrete Fourier coefficients of a cyclic interval have total absolute mass O(log(2t)), by the geometric series formula and the harmonic sum. Fourier inversion now proves the claimed estimate; its zero mode is exactly the indicated multiple of r_A(g).
 
 The exclusion ℓ(u)=0 is essential when [F:K]>1 and ℓ is nonzero. Take nonzero u∈ker ℓ and z=c u² with c∈K. For any labeled pair, the equation for x/u has coefficients in K; odd extension degree implies all its roots are in K. All original first coordinates then lie on Ku and satisfy ℓ(x)=0. The bounded sparse correction preserves this concentration up to ten pairs. The estimate treats one specified digit and does not control a simultaneous system of carry directions.
+
+## Uniform control of several digits with one tag
+
+There is a construction with no excluded target for any fixed number d of K-linear digit coordinates. Let L₁,…,L_d:F²→K be independent and take t>2d. Decompose any L into horizontal and vertical parts, L(x,y)=Lₓ(x)+Lᵧ(y), and put L♭(x,y)=Lₓ(x)−Lᵧ(y). This involution preserves independence, so there are e₁,…,e_d∈F² with Lᵢ♭(eⱼ)=1 if i=j and zero otherwise. In the group F²×K use the disjoint fibers
+
+    A'={(P+b(j),j): j∈K, P∈A},       b(j)=Σ_{i=1}^d eᵢ j^(2i).
+
+For each (g,k), every tag pair j,k−j contributes r_A(g−b(j)−b(k−j)). Thus all tagged rows have tm²+O(t^(5/2)) representations. For intervals I₁,…,I_d,J⊂K in the d coordinate digits and the first summand's tag, write α=(|J|/t)∏ᵢ(|Iᵢ|/t). Uniformly on all targets the number of such restricted representations is α r_{A'}(g,k) plus an error bounded by
+
+    O((C log(2t))^d [ t^(5/2)√log(2t) + d t² ]).
+
+Here C and the implicit constant are absolute. For fixed d the relative error tends to zero. Taking interval endpoints at the target's corresponding digit values gives all simultaneous no-carry conditions on these d digits and the tag. Any complementary digit interval gives the corresponding carry condition.
+
+To see the bound for a general Fourier character L, return to the conic above with slope sum h. The complete summand is affine in the conic coordinates, since
+
+    x=τu+vη,    x²/r=w/h + ((u²−w)/h)τ + (2uv/h)η,    w=hz−u².
+
+It follows that the coefficient of τ in L(x,x²/r) is L♭(u,z)+(2/h)Lᵧ(u²). If L♭(u,z)≠0, this coefficient vanishes for at most one h. That entire fiber costs at most 2t, and a tangent at a possibly different h costs at most t. On all other fibers the preceding simultaneous oscillatory conic estimate applies. Label removal and the sparse origin correction have the same bounds because the target is nonzero. Thus the nontrivial Fourier coefficient of this unrestricted base row is O(t^(3/2)√log(2t)) whenever L♭(u,z)≠0.
+
+Fix any nonzero vector of Fourier coefficients cᵢ and set L=Σ cᵢLᵢ. The function L♭(b(j)+b(k−j))=Σ cᵢ(j^(2i)+(k−j)^(2i)) is a polynomial in j. At the largest i with cᵢ≠0 its leading coefficient is 2cᵢ and its degree is 2i<t. Hence on at most 2d tags is this value L♭(g). On these tags bound the absolute Fourier coefficient by the whole repaired row, O(t²). On all other tags use the base-row bound; translation of the first point only supplies a unit phase. The resulting bound is valid after summing over any J, without any Fourier cost for the tag. Multiplying the d interval Fourier norms gives (C log(2t))^d. The zero Fourier vector contributes the product of interval densities times Σ_{j∈J}r_A(g−b(j)−b(k−j)); replacing that sum by (|J|/t)r_{A'}(g,k) costs O(t^(5/2)). These estimates give the displayed error.
+
+The same proof permits growing d whenever the displayed bound is o(t³). For logarithmic row intensity one may choose odd extension degree nearest tm²/(2c log t); then log |F²×K|∼tm²/c. The number of base-t digits needed for an ordinary enumeration is consequently of order t³/log t, well beyond the range on d obtained here.
