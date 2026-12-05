@@ -1,0 +1,27 @@
+# Equality determines rank and shortest-tuple shapes in the old sieve
+
+Let an optimal assignment of all rows through \(x\) cover the sites \(1,\ldots,N\), where \(N=Y(x)\). List its surviving sites to the right as \(u_0=N+1<u_1<\cdots\). The first endpoint survives by maximality; the survivors are periodic and nonempty by the Chinese remainder theorem. If \(m\) fresh primes are available through \(z\), use one each for \(u_0,\ldots,u_{m-1}\). Every site through \(u_m-1\) is then covered, so \(Y(z)-Y(x)\ge u_m-u_0\).
+
+For blocks \(k_i\le x\), put \(m_i=k_i-1\), \(h_i=H(k_i)\). Every \(k_i\) consecutive old survivors form an admissible tuple: the old rows miss a class at every \(p\le x\), and a larger prime exceeds its cardinality. Consequently \(u_{j+m_i}-u_j\ge h_i\) at every rank \(j\). If there are at least \(\sum m_i\) new primes and the actual growth equals \(\sum h_i\), each inequality on each permutation is an equality. At every subset \(I\), the **same fixed old assignment** has
+\[
+              u_{\sum_{i\in I}m_i}=N+1+\sum_{i\in I}h_i .
+\]
+For each next index \(j\notin I\), its ranked edge consists of a translated *minimizing* admissible \(k_j\)-tuple. Thus all its internal points must share the original missing residue rows. This is stronger information than the existence of its two surviving endpoints. Multiple old assignments may maximize \(Y(x)\); the argument applies to each.
+
+Consider two equal blocks of size \(k\), diameter \(h=H(k)\). Let \(A_i=u_i-u_0\) and \(B_i=u_{m+i}-u_m\) for their consecutive minimizing shapes. Each crossing window of \(k\) survivors has width \(h+B_i-A_i\ge h\), hence \(A_i\le B_i\) throughout. If \(A\) misses only \(b\bmod p\), its translate \(h+A\) misses only \(h+b\). The same shape cannot follow when \(p\nmid h\). Its reflection about the junction, \(2h-A\), misses \(2h-b\); for odd \(p\) this agrees with \(b\) only if \(b=h\bmod p\), impossible since \(h\in A\). In a longer chain every two occurrences of the same normalized shape beginning at offsets \(s,t\) must satisfy \(p\mid s-t\) for every prime at which it omits a unique class. Thus their displacement is at least the product of all such primes. The saturation estimate in [SaturatedPrimes.md](../thirty-profile/SaturatedPrimes.md) gives an exponential lower bound for repeated large minimizing shapes.
+
+## Exact finite two-block check
+
+For every **unordered pair of block sizes** \(4\le k\le l\le45\), no normalized minimizing shapes \(A,B\) make \(A\cup(H(k)+B)\) omit a residue at every prime through \(l\). Reflection supplies the reverse-order conclusion. This uses only primes through \(\max(k,l)\), even when \(k+l-1\) exceeds \(x\).
+
+The reproducible integer enumeration starts from all even positions up to the reported widths, normalizes the first point to zero, and considers each missing class through the tuple cardinality. If an available class is already empty, other choices produce subsets of the same surviving mask and add no possible tuple. After the final prime it enumerates every size-\(k\) subset containing zero. The same algorithm finds no tuple in width \(H(k)-2\); parity rules out an intermediate width. The exhaustive cross-test then intersects the allowed missing residues for \(A\) and \(H(k)+B\). The input diameter table comes from [Sutherland’s narrow admissible tuples database](https://math.mit.edu/~primegaps/), which records contributors including Engelsma and earlier computations. All listed diameters are verified in the replay, and priority for those values belongs to the cited work. Also see Clark and Jarvis, *Dense admissible sequences*, Math. Comp. 70 (2001).
+
+The JavaScript computation tested all 990 unordered size pairs from 2 through 45. Exactly 975 have zero compatible shape pairs, including all 903 pairs with \(k,l\ge4\). The 15 exceptions are \((2,l)\) for \(l=2,3,9,13,34,40,44\) and \((3,l)\) for \(l=3,4,8,9,33,34,39,44\). The independent Python algorithm in this directory emits \([k,l,\#\text{shape pairs},\#\text{compatible pairs}]\). A positive count only records old-prime compatibility. Full \(Y\)-growth equality requires other constraints.
+
+It follows that whenever \(k_1,\ldots,k_r\in[4,45]\), \(x\ge\max k_i\), and at least \(\sum_i(k_i-1)\) fresh primes are available,
+\[
+           Y(z)-Y(x)\ \ge\ \sum_i H(k_i)+2\lfloor r/2\rfloor.
+\]
+Indeed take adjacent block pairs. The parity of old survivors forbids a joint span only one unit above its even baseline. Every pair therefore contributes two further sites before the next rank, independently of the preceding ones. There is no assertion of universal strictness for other sizes. At \(x\ge k+l-1\), compatibility of a joined pair would give full admissibility, so strict superadditivity of the classical diameter suffices in that range. For \(x<k+l-1\), a larger prime may obstruct admissibility of the whole joined tuple. This argument controls that finite gap with the smaller cutoff.
+
+For a direct comparison, take \(k=l=30,\ x\ge30\) and 58 fresh primes. The minimum span of 59 sites omitting a class at every prime through 30 is exactly 300. The normalized witness and the explicit no-witness search in width 298 are recorded in clipped-59.json. Thus this particular pair yields 300 positions for the true increment, compared with 272 from adding the two diameters. Two independent JavaScript recurrences agreed on all 990 type-pair counts and the 59-site minimum. The supplemental Python script checks the same certificates. The full asymptotic prize statement remains open.

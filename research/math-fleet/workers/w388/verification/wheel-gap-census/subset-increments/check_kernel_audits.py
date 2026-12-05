@@ -9,6 +9,7 @@ EXPECTED = {
     "CanonicalEndpoints": ("WheelBoundary", ["canonical_attainment", "no_larger", "maximal_avoids_boundaries", "maximal_width_is_odd", "maximal_three_center_iff", "restrictions_at_189"]),
     "AdmissibleIncrement": ("WheelAdmissible", ["admissible_of_residual", "at_most_residual", "patch", "canonical_increment"]),
     "SubsetIncrements": ("WheelSubset", ["residual_add_card","residual_block_quota","old_singleton","prefix_hit_gain","tight_prefix_unhit","baseline","canonical_two_blocks_mod_three"]),
+    "SubsetSymmetry": ("WheelSubset", ["reflect_cancel","reflect_cover","two_prefixes_miss","width_eq_sum","perm_width","canonical_all_splits","augmented_subset_sums"]),
 }
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 
