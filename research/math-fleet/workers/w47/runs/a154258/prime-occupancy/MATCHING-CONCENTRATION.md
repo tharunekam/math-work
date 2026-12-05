@@ -36,9 +36,11 @@ For $R\ge2$, each prime of period at most $R$ divides $P_R=\prod_{1\le j\le\lflo
 \]
 Indeed $\log P_R=O(R^2)$; apply the Mertens product up to $R^2$ and bound $\sum_{p\mid P_R,\,p>R^2}1/p$ by $O(1)$. Dyadically summing $a_r(d)/T(d)$ now gives a bounded total. The additive counting error contributes at most $\sum_{d:\,p\mid d\Rightarrow p\le m^2}a_r(d)\ll_r(\log(2m))^r$. After dividing by $m$ this term is bounded for fixed $r$. The divisor $1$ gives the initial $O(m)$.
 
+The identical proof applies to $W(P(F_i)-c)$ for any fixed monic integer polynomial $P$ of positive degree, under the same nonzero size bound. In the prime field $P(U)-c$ is nonzero with at most $\deg(P)$ roots, each attained by $F_i$ at most four times per period. This replaces 4 by $4\deg(P)$ in the divisibility estimate. More generally a fixed polynomial with any nonzero leading coefficient has only finitely many prime divisors of that coefficient, and their total contribution to $W^r$ can be absorbed into the constant.
+
 ## Incidences with a common index
 
-For the ordinary-summand side, distinct pairs incident to the same squared index have shift difference $F_s-F_u$. For the squared-summand side, the same ordinary index gives difference $F_t^2-F_v^2$. Group the varying neighbor indices by their residue modulo 12 before squaring degrees, at a cost of at most 12 by Cauchy–Schwarz. In a squared-summand group, $W(F_t^2-F_v^2)\le W(F_{t+v})W(F_{t-v})$ for $t>v$. The map $(t,v)\mapsto(t+v,t-v)$ is injective. The ordinary groups can use the translated Fibonacci estimate directly. In both cases the sum of fourth powers of $W$ over all ordered off-diagonal pairs of neighbors and their common vertices is $O(m^3)$, using the bounded fourth moment over index intervals of length $O(m)$ and the $O(m)$ choices for the common index.
+Distinct edges incident to the same squared index have difference $F_s-F_u$, and distinct edges incident to the same ordinary index have difference $F_t^2-F_v^2$. In either case fix the common index and one varying neighbor. Apply the polynomial version of the preceding fourth-moment estimate to the remaining neighbor, with $P(U)=U$ or $P(U)=U^2$. Summing the $O(m^2)$ choices of the two fixed indices shows that the fourth powers of $W$ over all ordered off-diagonal collisions have total $O(m^3)$. This argument works across all index classes.
 
 Within $D$ the number of these ordered collision triples is at most $2|D|\max_v\deg_D(v)\ll m^3/B^3$. Hölder bounds the sum of their weights by
 \[
