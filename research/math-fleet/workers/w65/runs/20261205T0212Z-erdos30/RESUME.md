@@ -33,3 +33,9 @@ On the pinned checker, all 378 numerical exclusions in the packed certificate pa
 ## Eight-mark optimum verified
 
 Lean 4.33.1 checked every numerical branch and the general proof of completeness on commit 0acbed6c993ec7e1b7f740c1d6682f1b55612ecf. The theorem h34_eq_seven states h(34)=7 and eight_le_h35 constructs eight marks in [1,35]. Hence 35 is the least interval length for eight marks. The complete module passed with zero errors and warnings, and six named axiom reports. The raw checksum and full executable commands are in verification/0acbed6-eight. The optional alternate source was a separate, failing job module on that commit and is being repaired. The exact asymptotic is still open.
+
+## Complete nine-module check and the official reduction tree
+
+Full green Actions 47470453614 compiled source d29400ae431185e4df5091138d2002ed61936a08 with 41 named axiom audits in nine modules. verification/d29400a contains the full commands, stdout, empty stderr, version, commit, source checksums, and independent verification of the artifact. It establishes the first-entry-only equivalence for the canonical root and confirms the eight-mark optimum, as well as the exact periodic-slope positional variance identity. The remaining first-entry estimates are asymptotic and unproved.
+
+reduction-tree/audit.md lists which official arms are still open. The narrower no-error eventual doubling hypothesis is mathematically false; its standalone formal proof is being compiled in Actions 47471251960. The ordinary approximate-doubling arm and root are still open. The upstream linter currently disables step disproof PRs. See reduction-tree/step-disproof-policy.json.
