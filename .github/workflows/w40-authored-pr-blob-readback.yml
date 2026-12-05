@@ -1,0 +1,79 @@
+name: W40 close immutable authored PR blob gaps
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/w40-authored-pr-blob-readback.yml]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Inspect immutable source trees and single-commit parents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,concurrent.futures,datetime,gzip,hashlib,json,os,urllib.request,urllib.error,urllib.parse
+          from pathlib import Path
+          TARGETS=json.loads("[{\"pr\":150919,\"path\":\"proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2.lean\",\"head\":\"3c3c583fc065c22450715902f9f20e806c1af89a\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":175992,\"path\":\"proofs/VizingConjecture.vizing_conjecture.R1.H2.R1.H2.R1.H2.lean\",\"head\":\"f618912450908e3d8cf9ee65c331ebd4b944ab3a\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":175994,\"path\":\"proofs/oeis-a263190.lean\",\"head\":\"db826b070f1add0e6673238dd05fe2ff53e916bd\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"0d6aa736b0485d532c52af8ed1c70b4e03221643\",\"need_origin\":true},{\"pr\":176383,\"path\":\"proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1.lean\",\"head\":\"e95356e7477c9f81d23e12dfae5274d3f49a1864\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"3d219e55178b0eb657c266b04c59b7ede1279f5b\",\"need_origin\":true},{\"pr\":176574,\"path\":\"proofs/Erdos137.erdos_137.variants.perfect_power.R1.H3.lean\",\"head\":\"ab9817b083e5d3294afe52fad44eec30f9d36938\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"e2b2dc5b8e088dd0846562c6522b9bc51a9fef6f\",\"need_origin\":true},{\"pr\":177033,\"path\":\"proofs/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1.lean\",\"head\":\"f73a46bb832aee585b234958485e25ff662dcd95\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"f4e3f0fe80654980351e16bc5cb5dd56ac39b75b\",\"need_origin\":true},{\"pr\":180724,\"path\":\"proofs/Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H2.R1.H2.lean\",\"head\":\"3dfaa833146aa94e53ce21a1ceedabfff1fd3078\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":181060,\"path\":\"proofs/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2.lean\",\"head\":\"f9f81943bc3c05a5a86d2c6fb752c72cb3e9c08d\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":181096,\"path\":\"proofs/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.lean\",\"head\":\"62c6db46b37a586a89633e20a54d51f9d095368b\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":181544,\"path\":\"proofs/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H3.R1.H2.lean\",\"head\":\"259eb367dedbacc6cef55f61a4a8f11b999b7330\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"c2a49e3677451fc784c6b35a46f02b5489595a04\",\"need_origin\":true},{\"pr\":181837,\"path\":\"proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2.lean\",\"head\":\"c145532e737879db995742311886ec76c8947b29\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":181969,\"path\":\"proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.lean\",\"head\":\"bff566883a9f857ce67f7045e3ec4c2e9ef1bab0\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":\"e3f6ef3868242150962a2146d284e4574f390438\",\"need_origin\":true},{\"pr\":182070,\"path\":\"proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.lean\",\"head\":\"0463276ce2c0c68ffdd5c40ea12a4e678d6cfbf4\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true},{\"pr\":193210,\"path\":\"proofs/mo-489584.lean\",\"head\":\"ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8\",\"repo\":\"tharunekam/open-math-agents\",\"cached\":null,\"need_origin\":true}]")
+          BASE="b0bbcac4242c16bde5fa7f9d530eedf5fd5f2c5a"
+          ROOT="https://api.github.com"
+          def get(url):
+              request=urllib.request.Request(ROOT+url,headers={"User-Agent":"W40-immutable-PR-blob-audit","Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json"})
+              try:
+                  with urllib.request.urlopen(request,timeout=16) as f:return json.load(f)
+              except urllib.error.HTTPError as e:return {"error":e.code}
+              except Exception as e:return {"error":type(e).__name__}
+          def lookup(repo,commit,path):
+              root=get(f"/repos/{repo}/git/trees/{commit}")
+              if "tree" not in root:
+                  return {"available":False,"error":root.get("error")}
+              group,name=path.split("/",1)
+              if root.get("truncated"):
+                  return {"available":False,"error":"truncated root"}
+              item=next((f for f in root["tree"] if f["path"]==group),None)
+              if not item:return {"available":True,"sha":None,"source":"root directory absent"}
+              d=get(f"/repos/{repo}/git/trees/{item['sha']}")
+              if "tree" not in d or d.get("truncated"):
+                  return {"available":False,"error":d.get("error","truncated subtree")}
+              a=next((v for v in d["tree"] if v["path"]==name),None)
+              return {"available":True,"sha":a["sha"] if a else None,"source":"complete directory tree","directory":item["sha"],"entries":len(d["tree"])}
+          def f(t):
+              n=t["pr"];head=t["head"];repo=t["repo"];path=t["path"]
+              out={"pr":n,"head":head,"path":path,"fork":repo}
+              if t["cached"]:
+                  out["head_file"]={"available":True,"sha":t["cached"],"source":"preceding authenticated changed-file or head lookup"}
+              else:out["head_file"]=lookup(repo,head,path)
+              if t["need_origin"]:
+                  pr=get(f"/repos/lefttosolve2/open-math-agents/pulls/{n}")
+                  actual=(pr.get("head") or {}).get("sha")
+                  head_record=get(f"/repos/{repo}/git/commits/{head}")
+                  parents=[q["sha"] for q in head_record.get("parents",[])]
+                  if (actual==head and pr.get("commits")==1 and len(parents)==1):
+                      parent=parents[0];out["single_commit_parent"]=parent
+                      url=f"/repos/{repo}/contents/"+urllib.parse.quote(path,safe="/")+"?ref="+parent
+                      content=get(url)
+                      if content.get("error")==404:
+                          out["parent_file"]={"available":True,"sha":None,"source":"authenticated contents 404"}
+                      elif content.get("sha"):
+                          out["parent_file"]={"available":True,"sha":content["sha"],"source":"authenticated contents"}
+                      else:
+                          out["parent_file"]=lookup(repo,parent,path)
+                  else:
+                      out["parent_file"]={"available":False,"error":"single-parent/single-commit PR ancestry unverified","pr_commits":pr.get("commits"),"parent_count":len(parents)}
+              return out
+          with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:results=list(ex.map(f,TARGETS))
+          data={"base":BASE,"observed":datetime.datetime.now(datetime.timezone.utc).isoformat(),"source_run":47473730104,"resolutions":results}
+          raw=(json.dumps(data,indent=2)+"\n").encode();Path("head-blobs.json").write_bytes(raw)
+          print("W40_AUTHORED_PR_SHA "+hashlib.sha256(raw).hexdigest())
+          v=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+          for i in range(0,len(v),6000):print("W40_AUTHORED_PR_CHUNK "+str(i//6000)+" "+v[i:i+6000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-pr-blobs-${{ github.sha }}
+          path: head-blobs.json
+          if-no-files-found: error
