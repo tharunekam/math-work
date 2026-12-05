@@ -47,6 +47,7 @@ theorem step47 {l : ℕ}
 theorem closes113 (l : ℕ) :
     Derives (l+1) 113 1 33554432 ([13,31,43,113] : List ℕ).toFinset := by
   apply PositiveReflection.derive row113.1
-  simp only [show p113.cutoff = 114 from rfl, row113.2, List.not_mem_nil, IsEmpty.forall_iff]
+  rw [show p113.cutoff = 114 from rfl, row113.2]
+  simp
 
 end MathFleet.W406.PositiveReflectionRows

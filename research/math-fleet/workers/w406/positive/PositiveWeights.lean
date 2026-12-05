@@ -39,12 +39,15 @@ theorem zip_lookup {xs ns : List ℕ} (hn : xs.Nodup) (hl : xs.length = ns.lengt
       obtain ⟨hx, hxs⟩ := List.nodup_cons.mp hn
       have tail := ih hxs (by simpa using hl : xs.length = ns.length)
       simp only [List.zip_cons_cons, List.map_cons]
-      congr 1
+      apply congrArg₂ List.cons
       · simp [PositiveCheck.lookupNum]
       · rw [tail]
         apply List.map_congr_left
         intro f hf
-        have hne : x ≠ f := fun e => hx (e ▸ hf)
+        have hne : x ≠ f := by
+          intro e
+          subst f
+          exact hx hf
         simp [PositiveCheck.lookupNum, hne]
 
 /-- Every canonical bounded subset appears in the scalar list with its actual

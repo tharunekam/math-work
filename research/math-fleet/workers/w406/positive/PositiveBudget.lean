@@ -33,7 +33,8 @@ theorem sum_lookup {xs a : List ℕ} (hn : xs.Nodup) (hlen : xs.length = a.lengt
         intro f hf
         have hne : x ≠ f := by
           intro he
-          exact hx' (he ▸ hf)
+          subst f
+          exact hx' hf
         simp [lookupNum, hne]
       rw [htail, ih hxs (by simpa using hlen)]
       simp [lookupNum]
@@ -44,7 +45,7 @@ theorem of_cleared {t v m k w d a : ℕ}
     (ht : 0 < t) (hv : 0 < v) (hm : 0 < m) (hk : 0 < k) (hw : 0 < w)
     (h : ((v + 8*t)*m + a*t*v)*(2*k)*w + d*(t*v*m)*w + (t*v*m)*(2*k) <
       (t*v*m)*(2*k)*w) :
-    (1:ℚ)/t + 8/v + (a:ℚ)/m < 1 - (d:ℚ)/k/2 - 1/w := by
+    (1:ℚ)/(t:ℚ) + 8/(v:ℚ) + (a:ℚ)/(m:ℚ) < 1 - (d:ℚ)/(k:ℚ)/2 - 1/(w:ℚ) := by
   have ht' : (0:ℚ) < t := by exact_mod_cast ht
   have hv' : (0:ℚ) < v := by exact_mod_cast hv
   have hm' : (0:ℚ) < m := by exact_mod_cast hm
