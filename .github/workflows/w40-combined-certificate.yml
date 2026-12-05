@@ -5,15 +5,17 @@ on:
     branches: [research/math-fleet/w40]
     paths:
       - .github/workflows/w40-combined-certificate.yml
-      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/assemble.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/*.py
 permissions:
   contents: read
+  actions: read
 jobs:
   assemble:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 42
     env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
       INPUT: evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board
       PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
     steps:
@@ -26,7 +28,8 @@ jobs:
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean.xz
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/peer-prefix-global/*.lean.xz
             /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/*.lean.xz
-            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/assemble.py
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
@@ -83,4 +86,26 @@ jobs:
           name: combined-geometric-certificate
           path: upstream/proofs/
           if-no-files-found: error
+          retention-days: 30
+      - name: Compile the combined seed root, three actual transitions and the full executable replay
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer="evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install "$ELAN_TOOLCHAIN"
+          python3 "$INPUT/combined-certificate/verify.py" "upstream/proofs/$PROBLEM.lean" combined-stage "$(elan which lean)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: combined-lean-verification
+          path: |
+            combined-stage/combined-verification.json
+            combined-stage/Combined.*
+            combined-stage/CombinedReplay.lean
+            combined-stage/DisjointInitial.*
+          if-no-files-found: warn
           retention-days: 30

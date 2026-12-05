@@ -59,6 +59,15 @@ def main():
     new_seed = balanced[len(head):len(balanced)-len(mapped_tail)]
     if new_seed.count("namespace W40DisjointInitial\n") != 1:
         raise ValueError("Missing balanced-root inlet")
+    marker = "\n    Good v r normalized := all_good Joined0x1899.chunk v r fit"
+    if new_seed.count(marker) != 1:
+        raise ValueError("Expected the original disjoint proof at the final interval")
+    # Supply the two geometric dimensions directly to avoid inferring them by unfolding the joined seed.
+    root_pos = new_seed.index("namespace W40DisjointInitial\n")
+    proof_pos = new_seed.index("theorem good ", root_pos)
+    new_seed = (new_seed[:proof_pos] + "set_option maxRecDepth 100000 in\n"
+                + "set_option maxHeartbeats 80000000 in\n" + new_seed[proof_pos:])
+    new_seed = new_seed.replace(marker, marker.replace("all_good ", "@all_good 1899 17329 "))
     result = tape_head + new_seed + remap_uses(tape_tail)
     stages = re.findall(r"^def b(\d+) := advance (initial|b\d+) (\d+) (\d+) \(by$", result, re.M)
     expected = [(str(i+1), "initial" if i == 0 else "b"+str(i), str(i), "1") for i in range(220)]
