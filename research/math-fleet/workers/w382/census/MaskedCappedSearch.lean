@@ -53,12 +53,12 @@ theorem complete {cap : Nat → Nat} {s : Nat → Bool} {n : Nat} (free : Free s
     cases need with
     | zero => rfl
     | succ need =>
-      have c : need+1 ≤ cap (r+1) := enough.trans (bounded i (r+1) within)
+      have c : need+1 ≤ cap (r+1) := Nat.le_trans enough (bounded i (r+1) within)
       simp only [search,c,decide_true,Bool.true_and,Bool.or_eq_true_iff,Bool.and_eq_true_iff]
       cases chosen : s i with
       | false =>
         left
-        exact ih (i+1) prior (need+1) (by omega) past (by simpa only [count,chosen,if_false,Nat.zero_add] using enough)
+        exact ih (i+1) prior (need+1) (by omega) past (by simpa [count,chosen] using enough)
       | true =>
         right
         refine ⟨permitted_of_free free (by omega) chosen past,?_⟩

@@ -24,12 +24,12 @@ theorem complete {cap : Nat → Nat} {s : Nat → Bool} {n : Nat} (free : Free s
     cases need with
     | zero => rfl
     | succ need =>
-      have c : need+1 ≤ cap (r+1) := enough.trans (bounded i (r+1) within)
+      have c : need+1 ≤ cap (r+1) := Nat.le_trans enough (bounded i (r+1) within)
       simp only [search,c,decide_true,Bool.true_and,Bool.or_eq_true_iff,Bool.and_eq_true_iff]
       cases chosen : s i with
       | false =>
         left
-        exact ih (i+1) prior (need+1) (by omega) past (by simpa only [count,chosen,if_false,Nat.zero_add] using enough)
+        exact ih (i+1) prior (need+1) (by omega) past (by simpa [count,chosen] using enough)
       | true =>
         right
         refine ⟨allowed_of_free free (by omega) chosen past,?_⟩
@@ -86,12 +86,12 @@ theorem next {cs : List Nat} (known : CapsValid cs) (positive : 0<cs.length) :
   intro s free
   have shorter := known (cs.length-1) (by omega) (fun j=>s (1+j))
     (free_translate free (by omega))
-  rw [count_translate] at shorter
+  rw [count_translate,Nat.add_zero] at shorter
   have one : cs.length = (cs.length-1)+1 := by omega
   have head : count s 0 cs.length = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := by
     calc
       count s 0 cs.length = count s 0 ((cs.length-1)+1) := congrArg (count s 0) one
       _ = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := rfl
-  cases chosen : s 0 <;> simp only [chosen,if_true,if_false,Nat.zero_add] at head <;> omega
+  cases chosen : s 0 <;> simp [chosen] at head <;> omega
 
 end FourTermInterval.Capped
