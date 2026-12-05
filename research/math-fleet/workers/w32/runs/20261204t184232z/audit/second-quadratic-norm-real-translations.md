@@ -1,0 +1,15 @@
+# Translations and torus wraparound in the simultaneous Gaussian norm bound
+
+This check supplements the ordinary proof in blob 140d50276456fa8613abd86d950be40f22b99d28. It gives the same n ≪ T log(2T) bound when the two copies of the unit Gaussian lattice have arbitrary independent real translations and a common orientation. Apply one common rigid motion to put the colors in the form A₀+τ and B₀ with A₀,B₀⊂Z²; each integer set has diameter ≤√2 T. Assume every cross squared distance is u²+2v² with u,v integers.
+
+Integral distances force a rational shift except in a thin case. With b∈B₀ fixed, subtract the squared-distance equations for two points a,a'∈A₀. Since their integer-part norms are integers, this gives 2τ·(a−a')∈Z. Fixing an A point gives the same for every B difference. If all these internal differences span at most one real dimension, each color lies on a line in the unit lattice and has O(1+T) points by spacing. Otherwise choose two independent internal differences u,v (they need not come from the same color). Their integer determinant has absolute value D≤2T². The adjugate formula gives 2Dτ∈Z². The number of primes p∈[T/2,T] dividing 2D is O(1), uniformly in T and the translations.
+
+At every other selected prime, both coordinates of τ can be reduced modulo p², since 2D is invertible. The integral equality |a+τ−b|²=u²+2v² therefore reduces modulo p² without changing its meaning. Use the residues X(a+τ),Y(a+τ) for A₀, and X(b),Y(b) for B₀. The fiber argument is unchanged: differences of two shifted A points remain Gaussian integers, and an exact equality of their lifted X coordinates modulo p² still forces their distance to be at least p. Marginal Fourier sums for the shifted residues differ from the original sums on A₀ by constant unit-modulus phases; hence their squared absolute values agree. The large sieve can be applied to the integer A₀ and B₀ in separate squares. Removing O(1) primes leaves ≍T/log T primes for all large T.
+
+For the torus metric, let integers j_p,j_q satisfy j_p²≡−1 mod p and j_q²≡−1 mod q. For any distinct p,q and nonzero labels 1≤k<p,1≤l<q, put
+
+    V = qk(1,j_p) − pl(1,j_q) − pq m,      m∈Z².
+
+Its first coordinate is nonzero modulo p, irrespective of m. Its squared Euclidean length is simultaneously 0 modulo p and q because the reductions are scalar multiples of isotropic vectors. Consequently |V|≥√(pq) for EVERY winding vector m, and the distance of ξ_{p,k}−ξ_{q,l} to the integer lattice is ≥1/√(pq). For the same prime use V=(k−l)(1,j_p)−pm to get |V|≥√p. Taking the infimum over all m, and using ||v||∞≥|v|/√2, handles even frequencies arbitrarily close to opposite sides of a fundamental square. Each family contains only nonzero characters. Since these claims concern the frequency geometry, they apply identically to the separately translated color supports.
+
+All cardinality conclusions concern configurations satisfying the simultaneous representation condition for every cross pair. The estimates here are ordinary mathematical proofs.
