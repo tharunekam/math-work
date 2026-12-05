@@ -3,6 +3,7 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+import Mathlib.NumberTheory.NumberField.InfinitePlace.Basic
 
 namespace BSDResearch.ComplexPeriod
 
@@ -29,6 +30,23 @@ theorem complex_period_conjugate (W : WeierstrassCurve ℂ) :
   change ‖conj (W.Ψ₂Sq.eval z)‖⁻¹ = _
   rw [Complex.norm_conj]
 
+/-- The complex factor of the BSD period descends from an individual embedding
+to the infinite place that it represents. -/
+theorem complex_period_embedding_independent {K : Type*} [Field K]
+    (E : WeierstrassCurve K) {φ ψ : K →+* ℂ}
+    (h : NumberField.InfinitePlace.mk φ = NumberField.InfinitePlace.mk ψ) :
+    (4 * ∫ z : ℂ, ‖(E.map φ).Ψ₂Sq.eval z‖⁻¹) =
+    (4 * ∫ z : ℂ, ‖(E.map ψ).Ψ₂Sq.eval z‖⁻¹) := by
+  rcases NumberField.InfinitePlace.mk_eq_iff.mp h with heq | heq
+  · rw [heq]
+  · have herr : NumberField.ComplexEmbedding.conjugate φ = Complex.conjAe.toRingHom.comp φ := by
+      ext x
+      rfl
+    rw [← heq, herr, ← WeierstrassCurve.map_map]
+    exact (complex_period_conjugate (E.map φ)).symm
+
 end BSDResearch.ComplexPeriod
 
 #print axioms BSDResearch.ComplexPeriod.complex_period_conjugate
+
+#print axioms BSDResearch.ComplexPeriod.complex_period_embedding_independent
