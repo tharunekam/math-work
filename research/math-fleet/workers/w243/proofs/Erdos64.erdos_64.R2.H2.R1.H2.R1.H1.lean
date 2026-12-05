@@ -184,12 +184,13 @@ theorem noFour {W : Type*} [Fintype W] [DecidableEq W] (G : SimpleGraph W) [Deci
     (codeg : ∀ a b, a ≠ b → (G.neighborFinset a ∩ G.neighborFinset b).card ≤ 1) :
     ¬ cycleGraph 4 ⊑ G := by
   rintro ⟨f⟩
-  have h02 : f 0 ≠ f 2 := fun eq => (by decide : (0 : Fin 4) ≠ 2) (f.injective eq)
-  have h13 : f 1 ≠ f 3 := fun eq => (by decide : (1 : Fin 4) ≠ 3) (f.injective eq)
+  let g := f.toHom
+  have h02 : g 0 ≠ g 2 := fun eq => (by decide : (0 : Fin 4) ≠ 2) (f.injective eq)
+  have h13 : g 1 ≠ g 3 := fun eq => (by decide : (1 : Fin 4) ≠ 3) (f.injective eq)
   have mem (i : Fin 4) (a : (cycleGraph 4).Adj 0 i) (b : (cycleGraph 4).Adj 2 i) :
-      f i ∈ G.neighborFinset (f 0) ∩ G.neighborFinset (f 2) := by
-    exact Finset.mem_inter.mpr ⟨by simpa only [SimpleGraph.mem_neighborFinset] using f.toHom.map_adj a,
-      by simpa only [SimpleGraph.mem_neighborFinset] using f.toHom.map_adj b⟩
+      g i ∈ G.neighborFinset (g 0) ∩ G.neighborFinset (g 2) := by
+    exact Finset.mem_inter.mpr ⟨by simpa only [SimpleGraph.mem_neighborFinset] using g.map_adj a,
+      by simpa only [SimpleGraph.mem_neighborFinset] using g.map_adj b⟩
   exact h13 (Finset.card_le_one.mp (codeg _ _ h02) _ (mem 1 (by decide) (by decide))
     _ (mem 3 (by decide) (by decide)))
 
