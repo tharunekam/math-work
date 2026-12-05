@@ -1,0 +1,97 @@
+{
+  "source_bytes": 358015,
+  "source_sha256": "4d407d3ec9accf47b98c1dba1ee927e62a8ca8248169ecf289f640c1b4d0d8bb",
+  "xz_bytes": 105272,
+  "xz_sha256": "b326f6bfbec4672ee2347b3eb8322eccf3dac17799881a3f86d01cc9469cfce5",
+  "base_source_sha256": "a57204fcfd6b103fc80f464c309230e68c0594e18f239dc62ae66cea96a3f6d0",
+  "base_artifact": 15914246810,
+  "base_artifact_sha256": "30df53e5f99cfaace845d31f45cdb11d759383da28ca5cbdb5ade83f38a10ca9",
+  "upstream": "08673a086d873c7356819d670227d6bc3c7516d8",
+  "lint": {
+    "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean",
+    "type": "step",
+    "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1",
+    "errors": [],
+    "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R1_H1_R1.H1",
+    "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.lean",
+    "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1"
+  },
+  "worlds": 17329,
+  "visits": 35161,
+  "physical_stages": 147,
+  "physical_kernel_stages": 3,
+  "rank_sha256": "915f89002b82437435cccf451de81d9bfe757b16896cc72b395b7102903d0645",
+  "seed_columns_sha256": "1d8daabb007c925c6d564d64ed7d96f4e9d24694292d4deb189b7c7ba85549f5",
+  "records": [
+    {
+      "module": "DisjointInitial",
+      "source_sha256": "e1dd320aa19930ec941c3793abe6532d345b4644ece77148e92d7572856d2015",
+      "seconds": 0.372,
+      "command": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "DisjointInitial.olean",
+        "DisjointInitial.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W40DisjointInitial.good' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "olean_sha256": "d7083d4720016c43cf224282a186ac6fca759006f8d81b8c02c3e8cbcebab5a4"
+    },
+    {
+      "module": "PackedPhysical",
+      "source_sha256": "7f68a147d53291b6cfdf1bdda1c7fa9b65ecb3f0689880ec008869e0ae30a2f0",
+      "seconds": 24.318,
+      "command": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "-o",
+        "PackedPhysical.olean",
+        "PackedPhysical.lean"
+      ],
+      "exit": 0,
+      "stdout": "'W40WaveTape.b3' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W40WaveTape.result' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": "",
+      "olean_sha256": "7a9fa43547cdbd25d31745f281399ceaa3bddccba9e550ec7d2b464262c012c9"
+    },
+    {
+      "module": "PackedPhysicalReplay",
+      "source_sha256": "73995355e55aa7ff8d02c6dc4fca5ff6aaf6b52a769e74b315277b9dd500ab6a",
+      "seconds": 4.501,
+      "command": [
+        "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean",
+        "-j1",
+        "-DElab.async=false",
+        "-s",
+        "131072",
+        "--run",
+        "PackedPhysicalReplay.lean",
+        "ranks.txt"
+      ],
+      "exit": 0,
+      "stdout": "pieces=147 visits=35161 closed=17329 packet_width=32\n",
+      "stderr": ""
+    }
+  ],
+  "official_complete": false,
+  "run_id": 47478018744,
+  "job_id": 145542004826,
+  "head_sha": "bbd04618064f3491ab57c3a45200b81ced32d3c6",
+  "artifact": {
+    "id": 15915341380,
+    "bytes": 285798,
+    "digest": "sha256:27d30c13528273c5544da749aa1617d23a28bf560118453665e5dc2859b0f114"
+  }
+}
