@@ -130,7 +130,6 @@ theorem projectedBasis_of_acyclic {m p : ℕ} {X Y : Family m} (sub : X ⊆ Y)
   have eq := projected_kernel sub acX hY dimY acY (lin hw (fresh_chain hd) (-1)) off
   funext s
   have k := eq s
-  dsimp only at k
   linarith
 
 theorem acyclic_of_projectedBasis {m p : ℕ} {X Y : Family m} (sub : X ⊆ Y)
