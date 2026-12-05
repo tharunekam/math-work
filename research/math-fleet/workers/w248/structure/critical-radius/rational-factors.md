@@ -1,0 +1,17 @@
+# The original growth polynomial has one non-linear rational factor at every tested level
+
+For every original n from 4 through 1024 inclusive, there is **exactly one irreducible factor over ℚ after removing every copy of z+1**. All 1021 claims are exact. Thus every noncyclotomic zero of a given polynomial in this range is simple and belongs to the same Galois orbit. The two smaller cases are P₂=(1+z)(1+z+z²) and P₃=(1+2z)(1+2z+5z²). For odd 7≤n≤1023, Pₙ itself is irreducible. For n=5 and all even n≥4 the multiplicity of z+1 is one, except n=4,8 where it is two. The finite answer does not imply irreducibility for all n.
+
+The CSV supplies a prime ℓ of good reduction at every level, rather than a numerical root approximation or a polynomial factorizer's verdict. Read the exact physically enumerated polynomial from 27769147d7fb329dddb1671e58eda862e7a092c1. Divide by its listed rational linear factors using exact integer coefficients. The remaining polynomial f has constant coefficient 1, so it is primitive. Reduction modulo the supplied ℓ keeps the degree d and is irreducible in 𝔽ℓ[x], which proves irreducibility of f in ℚ[x]. The largest witness prime is 2593.
+
+Run `node rational-factors.mjs` here. The verifier checks every supplied prime by trial division, evaluates at all residues to reject linear roots, computes the successive Frobenius residues x^(ℓ^i) modulo f, and tests gcd(f,x^(ℓ^(d/q))−x)=1 for every prime divisor q of d. The final residue at i=d must equal x. Indeed all irreducible factors of x^(ℓ^d)−x have degrees dividing d and occur with multiplicity one; all proper divisors of d divide d/q for some such q. This forces a single factor of degree d. All polynomial divisions in characteristic zero use BigInt. The finite-field loops use exact integer arithmetic within JavaScript's safe range for the supplied degrees and primes: before modular reduction each product is below 2593² and the sums or subtractions in a coefficient have fewer than twice the maximum degree plus two terms. The monic and nonmonic factors are treated on the same footing.
+
+## A criterion for prime-power last spheres at arbitrary levels
+
+Let Q be the residual polynomial after removing the complete cyclotomic factor at any n≥3. Suppose its leading coefficient, the last sphere population, equals p^a. In x^(deg Q) Q(1/x)=Σ b_j x^j write m for the first j with b_j a p-adic unit. If gcd(a,m)=1 and
+
+    m v_p(b_j) ≥ a(m−j)   for 0≤j<m,
+
+then Q is irreducible over ℚ. The lower Newton polygon has just one negative-slope segment, of length m and slope −a/m. All reciprocal roots have nonnegative valuations. If Q factored over ℤ, neither factor could be monic by the algebraic-integer classification; both leading coefficients would therefore be positive powers of p after normalizing signs. Their monic reciprocals must each contain at least one positive-valuation root. In either such rational factor the valuation of the constant term is an integer, so its number of roots of valuation a/m must be a multiple of m. There are only m such roots in total, a contradiction.
+
+For a=1 the criterion is automatic and recovers 331 exact cases. It certifies three additional composite terminal counts in this range: n=34 has (p,a,m)=(2,2,5), n=48 has (2,2,1), and n=428 has (2,2,41). The general finite-field certificates establish the result also at the much larger set of levels not covered by this local criterion. The universal question concerns adjacent sphere sizes and remains open.
