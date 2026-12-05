@@ -1,0 +1,45 @@
+{
+  "timestamp_utc": "2026-12-05T15:39:00Z",
+  "registered_problem": "A154258",
+  "input_parity": "odd",
+  "conclusion": "Every odd-input residue assignment for the 629 odd primes of Fibonacci state period at most 600 leaves at least one admissible index pair uncovered. This excludes a full prime-cover obstruction made from these primes. A surviving candidate can be composite.",
+  "table_git_blob": "8704ad5e6da075f581321df399cd30e1cd12a31e",
+  "conditioning_git_blob": "347f9f9f26d4978cfbaad5d8e349aa05708911f7",
+  "period_bound": 600,
+  "certified_input_primes": 629,
+  "preconditioning_columns": 160,
+  "postconditioning_columns": 104,
+  "js_replay": {
+    "feasible": false,
+    "nodes": 3074,
+    "cuts": 2547,
+    "maxdepth": 5,
+    "answer": null
+  },
+  "native": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "compile": "g++ -O3 -std=c++17 check-packed.cpp -o /tmp/w47-root-check-packed",
+    "pack": "python pack-core.py 600-1-reduced.json /tmp/w47-root-600-odd.pack",
+    "sha256": "0f14e9b7232a9a8e3850b2832c2893143702433f74d257b441198241a95edba7",
+    "command": "/tmp/w47-root-check-packed /tmp/w47-root-600-odd.pack",
+    "seed": 35117,
+    "stdout": {
+      "samples": 24576,
+      "core": 104,
+      "feasible": false,
+      "nodes": 3045,
+      "cuts": 2497,
+      "max_depth": 5
+    },
+    "exit": 0,
+    "source_sha256": [
+      "54730fcf583c32c1d0bc0fd176a14ab13d1cbbbfc97d6c38cc713cacb8fdf365  check-packed.cpp",
+      "77f4092d3a51623432327db8acba4d7d6316e8d526e81bce93f771407b042469  pack-core.py",
+      "15fa9c5f6e7ed54c8d8e4ca273a9595fc1753a03b456511030b2e287fe215dc6  verify-core.py",
+      "f719d5939e7bcf19d752079e903684f7f2f1294578a517455546d63083358986  600-1-input.json",
+      "3a9b6e46928f92abf8b7276b69e3e20079db4dd7f0f3c1c69bdee2bee20dd340  600-1-conditioned.json",
+      "32bcfc33079797f7aafc9c2bb2aa47bd49db74f2e6c86b801d93bc484823368d  600-1-reduced.json",
+      "d531e752090a6fb84099e5015b86411efff4c7332e314ba6d48e9411bf09e0e1  period-table-600.json"
+    ]
+  }
+}
