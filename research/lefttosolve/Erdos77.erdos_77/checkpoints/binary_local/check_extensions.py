@@ -28,6 +28,7 @@ MODULES = {
     "RamseySwitchIff": 2, "RamseySwitchMajority": 2, "RamseySwitchCliques": 4,
     "RamseyHadamardSwitch": 3, "RamseyHadamardOrbit": 3, "RamseyHadamardDefect": 2,
     "RamseyCoherenceEnergy": 1, "RamseyCoherenceGap": 2, "RamseyCoherenceUnit": 2, "RamseyCoherenceFinite": 2,
+    "RamseyCoherenceConference": 2, "RamseySwitchOddDegree": 2,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
