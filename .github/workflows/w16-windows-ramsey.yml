@@ -8,6 +8,8 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyCell*.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyInverse*.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyOrderInverse.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyModule*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_module_replacement.py'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyTwinAllIndices.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosFirstMoment*.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/ErdosSpencerChoir.lean'
@@ -38,6 +40,7 @@ jobs:
       fail-fast: false
       matrix: >-
         ${{ fromJSON(
+        contains(github.event.head_commit.message, '[w16:modules]') && '{"include":[{"suite":"modules","prerequisite":"afe518111ea702c7d57beedf2217add50a3b6f80"}]}' ||
         contains(github.event.head_commit.message, '[w16:inverse]') && '{"include":[{"suite":"inverse","prerequisite":"3c856d3983ac62d1df35f8fc36b4401f9717e1dc"}]}' ||
         contains(github.event.head_commit.message, '[w16:first-moment]') && '{"include":[{"suite":"first-moment","prerequisite":"635600fa927293dbbf96f81231beddb703aafacd"}]}' ||
         contains(github.event.head_commit.message, '[w16:width]') && '{"include":[{"suite":"width","prerequisite":"635600fa927293dbbf96f81231beddb703aafacd"}]}' ||
