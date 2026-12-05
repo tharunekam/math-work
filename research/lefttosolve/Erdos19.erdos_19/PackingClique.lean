@@ -118,4 +118,51 @@ theorem clique_extension_bound {n r : ℕ} (W U I : Finset (Finset (Fin n)))
     (fun A hA B hB => hlin A (hIW (hUI hA)) B (hIW (hUI hB)))
   exact hsmall (by simpa only [hunif T hT] using bound)
 
+/-- Summing the bound on an intersecting extension over every pencil of
+leaders bounds their total incidence count. Here V is the set of leaders. -/
+theorem leader_incidence_bound {n r : ℕ} (U V : Finset (Finset (Fin n)))
+    (hr : 2 ≤ r) (hunif : ∀ A ∈ U ∪ V, A.card = r)
+    (hlin : ∀ A ∈ U ∪ V, ∀ B ∈ U ∪ V, A ≠ B → (A ∩ B).card ≤ 1)
+    (hbig : n < (U ∪ V).card) (hdisj : Disjoint U V)
+    (huniversal : ∀ A ∈ U ∪ V, ∀ B ∈ U, A ≠ B → (A ∩ B).Nonempty)
+    (hsize : r < U.card) :
+    n * U.card + V.card * r ≤ n * (r * (r - 1) + 1) := by
+  classical
+  let pencil (v : Fin n) := V.filter (fun A => v ∈ A)
+  have each (v : Fin n) : U.card + (pencil v).card ≤ r * (r - 1) + 1 := by
+    have pSub : pencil v ⊆ V := filter_subset _ _
+    have subset : U ∪ pencil v ⊆ U ∪ V := by
+      intro A hA
+      rcases mem_union.mp hA with hu | hp
+      · exact mem_union_left V hu
+      · exact mem_union_right U (pSub hp)
+    have hits : ∀ A ∈ U ∪ pencil v, ∀ B ∈ U ∪ pencil v, A ≠ B → (A ∩ B).Nonempty := by
+      intro A hA B hB hne
+      rcases mem_union.mp hB with hBU | hBP
+      · exact huniversal A (subset hA) B hBU hne
+      rcases mem_union.mp hA with hAU | hAP
+      · simpa only [inter_comm B A] using huniversal B (subset hB) A hAU hne.symm
+      · exact ⟨v, mem_inter.mpr ⟨(mem_filter.mp hAP).2, (mem_filter.mp hBP).2⟩⟩
+    have bound := clique_extension_bound (U ∪ V) U (U ∪ pencil v) hr hunif hlin hbig
+      (fun _ h => mem_union_left (pencil v) h) subset huniversal hits
+    have hd : Disjoint U (pencil v) := disjoint_left.mpr (fun _ hu hp =>
+      disjoint_left.mp hdisj hu (pSub hp))
+    simpa only [card_union_of_disjoint hd] using bound.resolve_left hsize.not_ge
+  have incidences : V.card * r = ∑ v : Fin n, (pencil v).card := by
+    calc
+      V.card * r = ∑ _A ∈ V, r := by simp
+      _ = ∑ A ∈ V, ∑ v : Fin n, if v ∈ A then 1 else 0 := by
+        apply sum_congr rfl
+        intro A hA
+        rw [sum_boole]
+        simp [hunif A (mem_union_right U hA)]
+      _ = ∑ v : Fin n, ∑ A ∈ V, if v ∈ A then 1 else 0 := sum_comm
+      _ = ∑ v : Fin n, (pencil v).card := by
+        apply sum_congr rfl
+        intro v _
+        rw [sum_boole]
+  have pooled := sum_le_sum (s := (univ : Finset (Fin n))) (fun v _ => each v)
+  simpa only [sum_add_distrib, sum_const, card_univ, Fintype.card_fin, nsmul_eq_mul,
+    ← incidences] using pooled
+
 end Erdos19Packing

@@ -66,4 +66,46 @@ theorem trade_multiplicity_bound (K : Finset (Finset α)) (weight : Finset α �
     obtain ⟨B, hB, hn, hyB⟩ := negative_block_at K weight balance hA hpos hy
     exact ⟨B, mem_filter.mpr ⟨hB, hn⟩, hyB⟩
 
+/-- A positive block with as many points as there are negative blocks has a
+unique negative block through each of its points. -/
+theorem negative_unique_of_tight (K : Finset (Finset α)) (weight : Finset α → ℝ)
+    (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
+    (balance : ∀ x : α, ∑ B ∈ K.filter (x ∈ ·), weight B = 0)
+    {A : Finset α} (hA : A ∈ K) (hp : 0 < weight A)
+    (tight : A.card = (K.filter fun B => weight B < 0).card)
+    {x : α} (hx : x ∈ A) :
+    ∃! B, (B ∈ K ∧ weight B < 0) ∧ x ∈ B := by
+  classical
+  let N := K.filter fun B => weight B < 0
+  have bound := trade_multiplicity_bound K weight linear balance hA hp hx
+  change A.card + (N.filter (x ∈ ·)).card ≤ N.card + 1 at bound
+  change A.card = N.card at tight
+  have one : (N.filter (x ∈ ·)).card ≤ 1 := by omega
+  obtain ⟨B, hB, hn, hxB⟩ := negative_block_at K weight balance hA hp hx
+  refine ⟨B, ⟨⟨hB, hn⟩, hxB⟩, ?_⟩
+  rintro C ⟨⟨hC, hnC⟩, hxC⟩
+  exact card_le_one.mp one C (mem_filter.mpr ⟨mem_filter.mpr ⟨hC, hnC⟩, hxC⟩)
+    B (mem_filter.mpr ⟨mem_filter.mpr ⟨hB, hn⟩, hxB⟩)
+
+/-- When every positive block is tight, two distinct negative blocks are
+disjoint. This gives a monochromatic class in the dual coloring problem. -/
+theorem disjoint_negative_of_tight (K : Finset (Finset α)) (weight : Finset α → ℝ)
+    (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
+    (balance : ∀ x : α, ∑ B ∈ K.filter (x ∈ ·), weight B = 0)
+    (tight : ∀ A ∈ K, 0 < weight A → A.card = (K.filter fun B => weight B < 0).card)
+    {B C : Finset α} (hB : B ∈ K) (hC : C ∈ K)
+    (hnB : weight B < 0) (hnC : weight C < 0) (hne : B ≠ C) :
+    Disjoint B C := by
+  classical
+  have negBalance (x : α) : ∑ D ∈ K.filter (x ∈ ·), -weight D = 0 := by
+    rw [sum_neg_distrib, balance, neg_zero]
+  refine disjoint_left.mpr ?_
+  intro x hxB hxC
+  obtain ⟨A, hA, hnA, hxA⟩ := negative_block_at K (fun D => -weight D)
+    negBalance hB (neg_pos.mpr hnB) hxB
+  have hpA : 0 < weight A := neg_neg_iff_pos.mp hnA
+  obtain ⟨D, _, unique⟩ := negative_unique_of_tight K weight linear balance hA hpA
+    (tight A hA hpA) hxA
+  exact hne ((unique B ⟨⟨hB, hnB⟩, hxB⟩).trans (unique C ⟨⟨hC, hnC⟩, hxC⟩).symm)
+
 end EFLTrades
