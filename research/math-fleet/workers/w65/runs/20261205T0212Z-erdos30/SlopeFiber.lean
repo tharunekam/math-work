@@ -26,7 +26,7 @@ theorem slope_fiber_card_le (u : K) (S : Finset K)
   have hn : p ≠ 0 := by
     intro h
     have bad := congrArg (Polynomial.eval (0 : K)) h
-    simpa [p] using bad
+    simp [p] at bad
   have hd : p.natDegree ≤ 12 := by
     dsimp [p]
     compute_degree!
