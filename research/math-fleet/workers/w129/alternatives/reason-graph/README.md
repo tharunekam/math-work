@@ -34,3 +34,15 @@ python3 "$alt/encode.py" "$run/chains.json.gz" "$run/reasons.bin"
 cmp "$alt/inputs.bin" "$run/inputs.bin"
 cmp "$alt/reasons.bin" "$run/reasons.bin"
 ```
+
+## Standalone Lean source
+
+Candidate.lean targets the exact canonical H4 theorem. It packs the 9,540 input rules by their kind and combinatorial ranks, then reconstructs their geometric clauses using the original W40 rule language. It decodes the arithmetic stream in 32-bit intervals, traverses the reasons and sorts each stored clause once. Each emitted row and ordered hint sequence passes through the existing sound W93 unit-propagation checker in the proof. All geometric inputs also have to pass the W40 semantic checks. The independently decoded trace passed the C checker and the stock upstream linter accepted the exact theorem signature. Lean kernel verification is pending.
+
+The source is 509,284 bytes, with SHA-256 `427ddb51ac7f856638f99b0b2bfdc8b1cba2ee3ab1c7ddd566339cd8b9bff227`. From the worker directory, regenerate and independently check the exact source using the archived variable-guide source as the semantic template.
+
+```sh
+python3 "$alt/build.py" alternatives/variable-guide/Candidate.lean "$alt/reasons.bin" "$alt/inputs.bin" "$run/Candidate.lean"
+cmp "$alt/Candidate.lean" "$run/Candidate.lean"
+python3 "$alt/audit_source.py" "$run/Candidate.lean" "$run/original.cnf" "$LRAT_CHECK" "$run/source-replay.json"
+```

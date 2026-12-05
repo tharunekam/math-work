@@ -1,0 +1,133 @@
+/-- Fetch the next bit of the arithmetic stream in transmission order. Each
+word holds 128 bytes with the first bit at the least significant position. -/
+def graphBit (i : Nat) : Nat :=
+  if (graphWords.getD (i / 1024) 0).testBit (i % 1024) then 1 else 0
+
+def nextCode (val pos : Nat) : Nat → Nat
+  | 0 => val
+  | n+1 => nextCode (2*val + graphBit pos) (pos+1) n
+
+structure RangeCursor where
+  low : Nat
+  high : Nat
+  code : Nat
+  pos : Nat
+
+def initialCursor : RangeCursor := ⟨0, 4294967295, nextCode 0 0 32, 32⟩
+
+def scaleValue (c : RangeCursor) (scale : Nat) : Nat :=
+  ((c.code - c.low + 1) * scale - 1) / (c.high - c.low + 1)
+
+def normalizeRange : Nat → RangeCursor → RangeCursor
+  | 0, c => c
+  | n+1, c =>
+    let shift := if c.high < 2147483648 then 0
+      else if 2147483648 ≤ c.low then 2147483648
+      else if 1073741824 ≤ c.low && c.high < 3221225472 then 1073741824
+      else 4294967296
+    if shift = 4294967296 then c else
+    normalizeRange n ⟨2*(c.low-shift), 2*(c.high-shift)+1,
+      2*(c.code-shift) + graphBit c.pos, c.pos+1⟩
+
+def advanceRange (c : RangeCursor) (a b scale : Nat) : RangeCursor :=
+  let width := c.high - c.low + 1
+  normalizeRange 32 ⟨c.low + width*a/scale, c.low + width*b/scale - 1, c.code, c.pos⟩
+
+def chooseUniform (c : RangeCursor) (scale : Nat) : Nat × RangeCursor :=
+  let symbol := scaleValue c scale
+  (symbol, advanceRange c symbol (symbol+1) scale)
+
+structure Context where
+  entries : Array (Nat × Nat)
+  total : Nat
+  deriving Inhabited
+
+structure RowStore where
+  clauses : Array (List Nat)
+  occurrence : Array (Array Nat)
+  learnedHints : Array (List Nat)
+  contexts : Array Context
+  cursor : RangeCursor
+
+def insertLiteral (v : Nat) : List Nat → List Nat
+  | [] => [v]
+  | x :: xs => if v < x then v :: x :: xs else x :: insertLiteral v xs
+
+def sortLiterals (ls : List Nat) : List Nat := ls.foldr insertLiteral []
+
+def insertClause (st : RowStore) (clause : List Nat) : RowStore :=
+  let id := st.clauses.size
+  let ordered := sortLiterals clause
+  let o := clause.foldl (fun (old : Array (Array Nat)) l =>
+    old.modify (opp l) (fun items => items.push id)) st.occurrence
+  { st with clauses := st.clauses.push ordered, occurrence := o }
+
+def beginStore : RowStore :=
+  let start : RowStore := ⟨#[], Array.replicate 10752 #[], #[],
+    Array.replicate 10752 default, initialCursor⟩
+  (List.range 9540).foldl (fun st i => insertClause st (inputClause i)) start
+
+/-- Locate a repeated reason within its accumulated frequency interval. -/
+def findReason (table : Array (Nat × Nat)) (symbol : Nat) : Nat → Nat → Nat → Nat × Nat × Nat
+  | 0, _, _ => (0,0,1)
+  | n+1, index, base =>
+    let weight := (table.getD index (0,1)).2
+    if symbol < base+weight then (index,base,weight)
+    else findReason table symbol n (index+1) (base+weight)
+
+def nextReason (st : RowStore) (lit : Nat) : Nat × RowStore := Id.run do
+  let history := st.contexts.getD lit default
+  let entries := history.entries
+  let total := history.total
+  let scale := total + max 1 entries.size
+  let symbol := scaleValue st.cursor scale
+  if total ≤ symbol then
+    let c := advanceRange st.cursor total scale scale
+    let choices := st.occurrence.getD lit #[]
+    let (j, cursor) := chooseUniform c (choices.size+1)
+    let tag := if j = 0 then 0 else 1 + choices.getD (j-1) 0
+    let h : Context := ⟨entries.push (tag,1),total+1⟩
+    return (tag,{ st with cursor, contexts := st.contexts.modify lit (fun _ => h) })
+  let (j,a,w) := findReason entries symbol entries.size 0 0
+  let tag := (entries.getD j (0,1)).1
+  let h : Context := ⟨entries.modify j (fun _ => (tag,w+1)), total+1⟩
+  let cursor := advanceRange st.cursor a (a+w) scale
+  return (tag,{ st with cursor, contexts := st.contexts.modify lit (fun _ => h) })
+
+structure Walk where
+  st : RowStore
+  visited : Nat
+  goals : List Nat
+  reasons : List Nat
+
+/-- A visit token is even. An odd token appends the reason after its dependencies.
+The resulting postorder is supplied to the independent RUP checker. -/
+def walkReasons : Nat → List Nat → Walk → Walk
+  | 0, _, d => d
+  | _+1, [], d => d
+  | n+1, token :: rest, d =>
+    if token % 2 = 1 then
+      walkReasons n rest { d with reasons := (token/2) :: d.reasons }
+    else
+      let v := token/2
+      if d.visited.testBit v then walkReasons n rest d else
+      let seen := W93Rup.mark d.visited v
+      let (j, st) := nextReason d.st v
+      if j = 0 then walkReasons n rest { d with st, visited := seen, goals := v :: d.goals }
+      else
+        let parent := j-1
+        let clause := st.clauses.getD parent []
+        let children := (clause.filter (fun l => l != opp v)).map (fun l => 2*l)
+        let more := children ++ ((2*parent+1) :: rest)
+        walkReasons n more { d with st, visited := seen }
+
+def decodeRow (st : RowStore) : RowStore :=
+  let (head, cursor) := chooseUniform st.cursor st.clauses.size
+  let agenda := (st.clauses.getD head []).map (fun l => 2*l)
+  let result := walkReasons 100000 agenda ⟨{ st with cursor },0,[],[]⟩
+  let s := insertClause result.st result.goals
+  { s with learnedHints := s.learnedHints.push ((head :: result.reasons).reverse) }
+
+def decodeMany : Nat → RowStore → RowStore
+  | 0, st => st
+  | n+1, st => decodeMany n (decodeRow st)
