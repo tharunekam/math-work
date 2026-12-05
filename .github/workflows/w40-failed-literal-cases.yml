@@ -1,0 +1,91 @@
+name: W40 geometric failed-literal certificates
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-failed-literal-cases.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/shared-cubes/batch_probes.py
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  cases:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/dense-refuter/*.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/occurrence-queue/serial-variant/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/occurrence-queue/next-boards/combined-manifest.json
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/shared-cubes/
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Kernel-check new reflected cases against the geometric hypotheses
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin:$PATH"
+          python3 "$PACKET/resume-g2/shared-cubes/batch_probes.py" "$PACKET/resume-g2" result "$PART"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-probe-geometric-${{ matrix.part }}
+          path: |
+            result/*.json
+            result/*.lean
+            result/*.olean
+          retention-days: 30
+          if-no-files-found: error
+  index:
+    needs: cases
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w40-probe-geometric-*
+          path: objects
+      - name: Verify 503 distinct source, object and axiom receipts
+        run: |
+          python3 - <<'PY'
+          import hashlib,json,pathlib,re
+          digest=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+          records={}; bases=set(); seconds=0.0
+          results=list(pathlib.Path('objects').glob('*/partition.json'))
+          assert len(results)==32
+          for path in results:
+              d=json.loads(path.read_bytes());folder=path.parent
+              bases.add(d['base_source'])
+              assert digest(folder/'ProbeBase.lean')==d['base_source'] and digest(folder/'ProbeBase.olean')==d['base_object']
+              assert d['verified']==['Probe'+str(i) for i in d['planned']]
+              for i,name in zip(d['planned'],d['verified']):
+                  rec=json.loads((folder/(name+'.json')).read_bytes())
+                  assert rec['exit']==0 and i not in records and 'sorryAx' not in rec['stdout']
+                  assert rec['source_sha256']==digest(folder/(name+'.lean')) and rec['olean_sha256']==digest(folder/(name+'.olean'))
+                  assert 'W40'+name+'.target' in rec['stdout']
+                  records[i]=rec['source_sha256'];seconds+=rec['seconds']
+          assert len(records)==503 and len(bases)==1
+          pathlib.Path('verified.json').write_text(json.dumps({'count':len(records),'cases':records,'kernel_seconds':seconds,'base_source':bases.pop()},indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-probe-geometric-index
+          path: verified.json
+          retention-days: 30
