@@ -1,6 +1,6 @@
-# Weighted certificates for the 31- through 53-primorials
+# Weighted certificates for the 31- through 59-primorials
 
-Each entry includes an explicit covering, exact nonnegative integer weights that exclude a covering one site longer, and, when the first weighting fails, a rational certificate explaining why. The six resulting values of Y are 57, 65, 73, 89, 99 and 105 at prime cutoffs 31, 37, 41, 43, 47 and 53. The numerical endpoints already appear in Hagedorn’s Table 1, with the Jacobsthal convention h = Y + 1. [Thomas R. Hagedorn, *Computation of Jacobsthal’s function h(n) for n ≤ 49*, Table 1](https://hagedorn.pages.tcnj.edu/files/2022/08/Jacobsthal.pdf#page=2)
+Each entry includes an explicit covering, exact nonnegative integer weights that exclude a covering one site longer, and, when the first weighting fails, a rational certificate explaining why. The seven resulting values of Y are 57, 65, 73, 89, 99, 105 and 117 at prime cutoffs 31, 37, 41, 43, 47, 53 and 59. The numerical endpoints already appear in Hagedorn’s Table 1, with the Jacobsthal convention h = Y + 1. [Thomas R. Hagedorn, *Computation of Jacobsthal’s function h(n) for n ≤ 49*, Table 1](https://hagedorn.pages.tcnj.edu/files/2022/08/Jacobsthal.pdf#page=2)
 
 | Prime cutoff | Y | Profiles excluded after fixing 2, 3, 5 | Profiles requiring another prime |
 | ---: | ---: | ---: | ---: |
@@ -10,6 +10,7 @@ Each entry includes an explicit covering, exact nonnegative integer weights that
 | 43 | 89 | 30 | 0 |
 | 47 | 99 | 30 | 0 |
 | 53 | 105 | 16 | 14 |
+| 59 | 117 | 8 | 22 |
 
 ## How the certificates work
 
@@ -39,3 +40,21 @@ Fixing the residues at 2, 3 and 5 leaves a set of sites in the interval of lengt
 Every optimum has two witnesses. A fractional row assignment that supplies coverage at least V to every site gives a lower bound. For the upper bound, assign nonnegative site weights summing to one. The least site coverage is at most the weighted mean coverage. For each prime, its contribution to the mean is at most the largest weight in any one class. Our site weights make the sum of these maxima exactly V. This verifies optimality by two rational inequalities.
 
 The reflection n ↦ 107−n exchanges the two parity profiles and takes r to 107−r modulo each prime. The [certificates](optimal53.json) give witnesses for one member of each reflection pair. The [standard-library checker](check_optimum53.py) verifies both members of every pair with integer arithmetic and exact rational division. Run `python3 -I check_optimum53.py` to reproduce the table.
+
+## Minimum depth of a weighted exclusion at 59
+
+At cutoff 59, an explicit residue cover contains 117 consecutive integers. Its two adjacent units modulo the 59-primorial are 706755267010296699193 and 706755267010296699311. To exclude length 118, fix one residue for each of 2, 3 and 5. On any remaining profile, an integer-weight leaf certifies that the sum of the maximum weights of one class per free prime is below the total weight of the surviving sites. An internal node chooses a free prime and includes one child for each residue. The next prime can depend on the previous residue choices.
+
+| Minimum additional depth | Initial profiles |
+| ---: | ---: |
+| 0 | 8 |
+| 1 | 18 |
+| 2 | 4 |
+
+The supplied trees give the upper bound in each row. A fractional cover shows that a single weight leaf cannot work. For each of the four depth-two profiles, the data exhibit a fractional cover after at least one residue choice for **every** possible first splitting prime. Whatever that prime, one child therefore requires another split. A fractional cover of such a child also extends to a fractional cover of the parent by giving weight one to the fixed class. These lower bounds prove optimality within this specific branching method.
+
+The four depth-two profiles consist of `(0,0,2)`, `(0,1,1)` and their images under the reflection `n ↦ 119−n`. Prime 7 followed by 13 on the unresolved children suffices for all four. On four other profiles, a single split at 29 suffices even though splitting at 7 leaves a fractional obstruction. The numerical endpoint agrees with Hagedorn’s table. The profile classification concerns how many further residue choices the weighted proof needs.
+
+Run `python3 -I verify59.py` to check the explicit 117-site cover, both reflections, every weight inequality, and each rational obstruction using only integer arithmetic. The SciPy generator can reconstruct the certificate with `python3 generate59.py`. [Certificate](certificates59.json) · [Verifier](verify59.py) · [Generator](generate59.py)
+
+The independent C++20 search works directly with the surviving sites. It finds a cover of length 117 in 371 search nodes and excludes all 30 initial profiles at length 118 in 71,190 nodes. Compile with `c++ -std=c++20 -O2 search59.cpp -o search59` and run `./search59`. [Boolean search](search59.cpp)
