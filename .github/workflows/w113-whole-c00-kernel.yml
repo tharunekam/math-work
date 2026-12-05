@@ -109,7 +109,9 @@ jobs:
           LANE: ${{ matrix.lane }}
         run: |
           set -euo pipefail
+          df -h .
           tar --zstd -xf artifacts/kernel-shared.tar.zst
+          rm artifacts/kernel-shared.tar.zst
           python3 -I "$CHECK" leaf --lane "$LANE"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -156,8 +158,15 @@ jobs:
       - name: Check the join after authenticating all eight lanes
         run: |
           set -euo pipefail
+          df -h .
           tar --zstd -xf artifacts/kernel-shared.tar.zst
-          for k in {0..7}; do tar --zstd -xf "artifacts/kernel-lane-$k.tar.zst"; done
+          rm artifacts/kernel-shared.tar.zst
+          for k in {0..7}; do
+            archive="artifacts/kernel-lane-$k.tar.zst"
+            tar --zstd -xf "$archive"
+            rm "$archive"
+          done
+          df -h .
           python3 -I "$CHECK" join
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
