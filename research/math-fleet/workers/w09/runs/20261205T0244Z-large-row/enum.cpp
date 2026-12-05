@@ -2,7 +2,7 @@
 #include <boost/multiprecision/cpp_int.hpp>
 using namespace std; using boost::multiprecision::cpp_int; using U=uint64_t;
 const U P=(1ULL<<61)-1;
-U add(U a,U b){U c=a+b;return c>=P?c-P:c;} U neg(U a){return a?P-a:0;} U mul(U a,U b){return (__uint128_t)a*b%P;} U powm(U a,U b){U r=1;for(;b;b>>=1,a=mul(a,a))if(b&1)r=mul(r,a);return r;}
+U add(U a,U b){U c=a+b;return c>=P?c-P:c;} U neg(U a){return a?P-a:0;} U mul(U a,U b){return (__uint128_t)a*b%P;} U powm(U a,U b){U r=1;for(;b;b>>=1,a=mul(a,a))if(b&1)r=mul(a,r);return r;}
 struct Edge{int t,h,d;U w;}; struct Half{U w;uint64_t mask;int lo,hi;};
 int main(int argc,char**argv){int lim=argc>1?atoi(argv[1]):48,N,K;cin>>N>>K;vector<int>T(N),H(N),A(N),B(N);for(auto*p:{&T,&H,&A,&B})for(int&v:*p)cin>>v;map<int,vector<Edge>>g;U inv[256];for(int i=1;i<256;i++)inv[i]=powm(i,P-2);for(int i=0;i<N;i++)for(int j=0;j<N;j++)if(T[i]!=H[j]&&A[i]!=B[j]){int d=H[j]-T[i];g[T[i]+H[j]].push_back({i,j,d,d>0?inv[d]:neg(inv[-d])});}long long counts[9][2]={};
 for(auto&[s,E]:g){ // at most 100 arcs; use 128-bit mask? C90 has max <=72, use index array halves instead of mask for >64
