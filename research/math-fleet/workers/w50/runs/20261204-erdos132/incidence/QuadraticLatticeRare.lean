@@ -1,5 +1,6 @@
 import DyadicRare
 import QuadraticDyadic
+import GaussianDyadic
 
 namespace Erdos132.QuadraticDyadic
 

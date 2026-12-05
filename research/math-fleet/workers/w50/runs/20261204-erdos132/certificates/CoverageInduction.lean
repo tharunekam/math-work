@@ -26,7 +26,7 @@ def deletionEmbedding {n : ℕ} (d : Colouring (n+1) 4) : Embedding (deleteLast 
   edges i j _ := (label_deleteLast d i j).symm
 
 private noncomputable def permOfFinEmbedding {n : ℕ} (e : Fin n ↪ Fin n) : Equiv.Perm (Fin n) :=
-  Equiv.ofBijective e ⟨e.injective, Finite.surjective_of_injective e e.injective⟩
+  Equiv.ofBijective e ⟨e.injective, Finite.surjective_of_injective e.injective⟩
 
 /-- A single induction step. A realized old parent is relabelled, the new site's
 row is classified, and its representative embeds back into the original graph. -/

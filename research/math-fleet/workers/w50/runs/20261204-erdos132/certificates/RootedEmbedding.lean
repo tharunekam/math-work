@@ -17,6 +17,9 @@ def rootedEmbedding {m n parent row small word : Nat} (h : RootValid m n parent 
   colour := ⟨colour word, h.2.1⟩
   edges := by
     intro i j hij
+    change label (addRow (packed n parent) (fun a => digit row a.val))
+      (site (Nat.zero_lt_succ n) word i) (site (Nat.zero_lt_succ n) word j) =
+      colour word (label (packed m small) i j)
     have e := h.2.2 i j hij
     rw [rooted_eq_addRow] at e
     simpa only [label, lower, upper, min_def, max_def] using e

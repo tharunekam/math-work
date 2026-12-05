@@ -12,6 +12,8 @@ def embeddingOfValid {m n : Nat} {hn : 0 < n} {small large word : Nat}
   colour := ⟨colour word, h.2.1⟩
   edges := by
     intro i j hij
+    change label (packed n large) (site hn word i) (site hn word j) =
+      colour word (label (packed m small) i j)
     simpa only [label, lower, upper, min_def, max_def] using h.2.2 i j hij
 
 theorem excludedOfValid {m n : Nat} {hn : 0 < n} {small large word : Nat}

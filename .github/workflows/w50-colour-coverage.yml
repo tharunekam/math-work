@@ -13,6 +13,10 @@ on:
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_witnesses.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/cylinder_cover.py
       - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_cubes.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/relaxed-nine-blockers.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/relaxed-nine-selected.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/reduced-nine-retained.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/reduced_nine.cpp
 permissions:
   contents: read
 concurrency:
@@ -52,6 +56,14 @@ jobs:
           python check_witnesses.py models.tsv witnesses- 4 5 6 7 8 9 10
           python cylinder_cover.py 5 6 7 8 9 10
           python check_cubes.py 5 6 7 8 9 10
+          python emit_packed_cover.py relaxed-nine-blockers.tsv relaxed-nine-selected.json "$RUNNER_TEMP/PackedHitting.lean"
+          cmp "$RUNNER_TEMP/PackedHitting.lean" CoveragePackedHitting.lean
+          python audit_packed_cover.py CoveragePackedHitting.lean relaxed-nine-blockers.tsv relaxed-nine-selected.json
+          python -c 'import json; print(*json.load(open("relaxed-nine-selected.json"))["chosen_ids"],sep="\n")' > "$RUNNER_TEMP/six-ids.txt"
+          g++ -std=c++17 -O2 reduced_nine.cpp -o "$RUNNER_TEMP/reduced-nine"
+          "$RUNNER_TEMP/reduced-nine" models.tsv "$RUNNER_TEMP/six-ids.txt" "$RUNNER_TEMP/retained.tsv"
+          cmp "$RUNNER_TEMP/retained.tsv" reduced-nine-retained.tsv
+          python check_reduced_nine.py
       - name: Check the catalogue, sample embeddings, spectra and all four-site labellings
         shell: bash
         run: |
@@ -71,7 +83,7 @@ jobs:
           python split_base_module.py "$RUNNER_TEMP/Base.lean" "$RUNNER_TEMP/base_parts" --section 256
           cp "$RUNNER_TEMP/base_parts/"*.lean .
           mapfile -t base_order < "$RUNNER_TEMP/base_parts/order.txt"
-          for module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted CoverageExamples CoverageCubes CubeChunks CoverageBaseEncode CoverageNineSpectra CoverageCubePilot CoverageCubeSparsePilot CoverageFiveFirst "${base_order[@]}"; do
+          for module in CoveragePackedHitting CoverageCore CoverageRows CoverageCatalogue CoverageRooted CoverageExamples CoverageCubes CubeChunks CoverageBaseEncode CoverageNineSpectra CoverageCubePilot CoverageCubeSparsePilot CoverageFiveFirst "${base_order[@]}"; do
             sha256sum "$module.lean"
             echo "+ lean -o $module.olean $module.lean"
             lean -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"

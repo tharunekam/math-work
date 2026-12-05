@@ -12,10 +12,18 @@ def extendPerm {n : Nat} (v : Equiv.Perm (Fin n)) : Equiv.Perm (Fin (n+1)) where
   right_inv i := by refine Fin.lastCases ?_ (fun j => ?_) i <;> simp
 
 @[simp] theorem extend_last {n : Nat} (v : Equiv.Perm (Fin n)) :
-    extendPerm v (Fin.last n) = Fin.last n := Fin.lastCases_last
+    extendPerm v (Fin.last n) = Fin.last n := by
+  unfold extendPerm
+  change Fin.lastCases (motive := fun _ => Fin (n+1)) (Fin.last n)
+    (fun j => (v j).castSucc) (Fin.last n) = Fin.last n
+  exact Fin.lastCases_last
 
 @[simp] theorem extend_old {n : Nat} (v : Equiv.Perm (Fin n)) (i : Fin n) :
-    extendPerm v i.castSucc = (v i).castSucc := Fin.lastCases_castSucc _
+    extendPerm v i.castSucc = (v i).castSucc := by
+  unfold extendPerm
+  change Fin.lastCases (motive := fun _ => Fin (n+1)) (Fin.last n)
+    (fun j => (v j).castSucc) i.castSucc = (v i).castSucc
+  exact Fin.lastCases_castSucc i
 
 def addRow {n : Nat} (c : Colouring n 4) (r : Fin n → Fin 4) : Colouring (n+1) 4 :=
   fun i j => Fin.lastCases (Fin.lastCases 0 r j)
