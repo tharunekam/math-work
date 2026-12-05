@@ -95,7 +95,7 @@ private theorem prefix_area (n : ℕ) :
       ext k
       simp only [Finset.mem_Icc, Finset.mem_insert]
       omega
-    rw [show n.succ = n+1 from rfl, h, Finset.sum_insert (by simp)]
+    rw [h, Finset.sum_insert (by simp)]
     nlinarith only [ih]
 
 /-- The last seven one-square inventories in note #1114138. -/
@@ -141,7 +141,9 @@ theorem elliptic_iff (N s : Nat) :
       (3 : Int)*((s : Int)^2+19600) = (N : Int)*(N+1)*(N+2) := by
     calc
       _ ↔ ((3*(s^2+19600) : Nat) : Int) = ((N*(N+1)*(N+2):Nat):Int) := Int.ofNat_inj.symm
-      _ ↔ _ := by simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_pow] <;> rfl
+      _ ↔ _ := by
+        simp only [Int.natCast_mul, Int.natCast_add, Int.natCast_pow]
+        rfl
   rw [ce]
   constructor <;> intro h <;> grind
 
