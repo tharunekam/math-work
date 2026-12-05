@@ -1,0 +1,7 @@
+# Tetrahedral order-eleven minors on nine vertices
+
+The middle order-eleven census gives a physical column-basis result for eleven independent four-set rows. The remaining interior nine-point grades are three-set rows against four-set columns and their complementary transpose. This run checks the tetrahedral grade directly on the nine-point board.
+
+The neighboring middle generator is reused byte-for-byte except for the row cardinality 3 and the initial three facets of a four-set (masks 7, 11, 13). All triples of facets of one tetrahedron are equivalent by relabeling. The signed auditor is shared without edits; it reads physical labels and obtains the coefficient from the omitted vertex, independently of the degree. The source digests and untruncated stdout are recorded in every native partition. Zero rows, singletons, disconnected squares, and all-degree-two supports are handled by precisely the prior order-eleven reduction; an exceptional square must have a column of degree at least three and both minimum degrees at least two.
+
+Run `python3 run.py --output native --workers 4` in this directory on the versioned checkout, using the adjacent middle-order-eleven sources. A determinant-five square can occur: some nine-point middle representatives have a common vertex throughout the rows and columns, and deleting it reduces them to tetrahedral boundaries. Discovering multiple representatives does not itself settle integral selection; the signed single-column replacements for all permitted tetrahedra must be checked afterwards.
