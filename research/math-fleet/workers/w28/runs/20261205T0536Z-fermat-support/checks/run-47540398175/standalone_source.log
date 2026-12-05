@@ -1,0 +1,115 @@
+W28Candidate.lean:336:15: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+W28Candidate.lean:345:19: warning: This simp argument is unused:
+  h.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slot, h, h.2, lossL, zbase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:345:24: warning: This simp argument is unused:
+  h.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [slot, h, h.1, lossL, zbase]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:355:40: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+W28Candidate.lean:585:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:586:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:585:6: warning: Unused tactic linter: `simpa [mul_comm] using Nat.totient_mul_prod_primeFactors m` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:586:6: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:607:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+W28Candidate.lean:607:6: warning: Unused tactic linter: `exact?` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+W28Candidate.lean:705:65: error: unexpected token ')'; expected term
+W28Candidate.lean:705:61: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Matroid ?m.1379) 90
+numerals are polymorphic in Lean, but the numeral `90` cannot be used in a context where the expected type is
+  Matroid ?m.1379
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+W28Candidate.lean:705:53: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≤ -5
+  a ≥ 1
+where
+ a := ↑b
+ d := Lean.Omega.bmod_div_term 3 [0, 0, 0, 2, 0, 0, 5]
+  (Lean.Omega.Coeffs.ofList
+    [↑b, ↑m.totient, ↑m, Lean.Omega.bmod_div_term 4 [0, 4, -3] (Lean.Omega.Coeffs.ofList [↑b, ↑m.totient, ↑m]),
+      ↑(2 ^ T * 5 ^ b) * ↑(r ^ c), ↑(4 * m.totient) / 5,
+      Lean.Omega.bmod_div_term 6 [0, 0, 0, 12, 0, 5]
+        (Lean.Omega.Coeffs.ofList
+          [↑b, ↑m.totient, ↑m, Lean.Omega.bmod_div_term 4 [0, 4, -3] (Lean.Omega.Coeffs.ofList [↑b, ↑m.totient, ↑m]),
+            ↑(2 ^ T * 5 ^ b) * ↑(r ^ c), ↑(4 * m.totient) / 5])])
+W28Candidate.lean:703:22: error: unsolved goals
+r T b c m : ℕ
+hr : r = 1 ∨ Nat.Prime r
+hr2 : r ≠ 2
+hr5 : r ≠ 5
+hb : 0 < b
+hc : r = 1 ∨ 0 < c
+heq : 4 * m.totient = 3 * m + 1
+hshape : 4 * m.totient = 2 ^ T * 5 ^ b * r ^ c
+hFive : 5 ∣ 4 * m.totient
+hr3 : r ≠ 3
+hcases : r = 1 ∨ third r
+hrOdd : ¬2 ∣ r
+hrat : 4 * ↑m.totient = 3 * ↑m + 1
+hpinfo : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ p ≠ 3 ∧ p ≠ 5
+hrep :
+  ∀ p ∈ m.primeFactors,
+    ∃ a e f, p = shifted r a e f ∧ 1 ≤ a ∧ (a < T + b + c + 1 ∧ e < T + b + c + 1 ∧ f < T + b + c + 1) ∧ (r = 1 → f = 0)
+hg : ratioBound r ≤ ∏ p ∈ m.primeFactors, factor p
+hlow : 271 / 360 < ratioBound r
+hmpos : 0 < m
+hmposQ : 0 < ↑m
+hh : 271 / 360 * ↑m < ↑m.totient
+hn : ¬m < 90
+h90 : 90 ≤ ↑m
+⊢ False
+W28Candidate.lean:632:50: error: unsolved goals
+r T b c m : ℕ
+hr : r = 1 ∨ Nat.Prime r
+hr2 : r ≠ 2
+hr5 : r ≠ 5
+hb : 0 < b
+hc : r = 1 ∨ 0 < c
+heq : 4 * m.totient = 3 * m + 1
+hshape : 4 * m.totient = 2 ^ T * 5 ^ b * r ^ c
+hFive : 5 ∣ 4 * m.totient
+hr3 : r ≠ 3
+hcases : r = 1 ∨ third r
+hrOdd : ¬2 ∣ r
+hrat : 4 * ↑m.totient = 3 * ↑m + 1
+hpinfo : ∀ p ∈ m.primeFactors, Nat.Prime p ∧ p ≠ 3 ∧ p ≠ 5
+hrep :
+  ∀ p ∈ m.primeFactors,
+    ∃ a e f, p = shifted r a e f ∧ 1 ≤ a ∧ (a < T + b + c + 1 ∧ e < T + b + c + 1 ∧ f < T + b + c + 1) ∧ (r = 1 → f = 0)
+hg : ratioBound r ≤ ∏ p ∈ m.primeFactors, factor p
+hlow : 271 / 360 < ratioBound r
+hmpos : 0 < m
+hmposQ : 0 < ↑m
+hh : 271 / 360 * ↑m < ↑m.totient
+hm90 : m < 90
+⊢ False
