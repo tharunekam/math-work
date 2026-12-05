@@ -175,6 +175,22 @@ def main(target='sharp-ray'):
         'theorem_scope': scope,
         'modules': passed,
         **({'finite_policy_inputs': policy_basis} if target == 'original-minimum' else {})})
+    if target == 'sharp-ray' and 'independent_mass' in request:
+        side = request['independent_mass']
+        src = SOURCE / side['source']
+        assert src.name == 'C00RayIndependence.lean' and native.sha(src) == side['sha256']
+        assert src.read_text().splitlines()[0] == 'import C00RayAdmissible'
+        shutil.copyfile(src, FORMAL / src.name)
+        shutil.copyfile(src, out / src.name)
+        try:
+            info = native.compile_module(env, 'C00RayIndependence', side['theorems'])
+            shutil.copyfile(FORMAL / 'C00RayIndependence.olean', out / 'C00RayIndependence.olean')
+            native.record('accepted-physical-independence.json', {
+                'native_exit': 0, 'workflow_commit': os.environ['GITHUB_SHA'],
+                'module': info, 'registered_object_sha256': native.BRIDGE,
+                'admissible_object_sha256': passed['C00RayAdmissible']['olean_sha256']})
+        except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
+            native.record('physical-independence-diagnostic.json', {'diagnostic': str(exc)})
     if target == 'original-minimum':
         side = request['global_minimum_corollary']
         src = SOURCE / side['source']

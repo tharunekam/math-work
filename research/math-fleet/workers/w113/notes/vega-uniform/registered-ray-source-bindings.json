@@ -1,6 +1,6 @@
 {
-  "verification": "All 15 source files independently matched Git blob SHA and byte count in the same immutable W113 tree.",
-  "head": "e8e6aaa3d4063dc55b8200aeed08f84dc65b8558",
+  "verification": "Twelve exact original source blobs, their byte counts, and their printed root theorems. This ordered import closure proves the three original RaySharpness statements. Independent mass is checked separately on the same physical graph and toolchain.",
+  "head": "8387ba2db4e981a3da5ba4c6eaf309f5318e3b8c",
   "rows": [
     [
       "notes/vega-deletions/ThreeColors.lean",
@@ -38,24 +38,9 @@
       2481
     ],
     [
-      "notes/vega-uniform/RayBernstein.lean",
-      "216e1b488fc0bf82d772d121f2ef768f7d4e496a",
-      1100
-    ],
-    [
       "notes/vega-uniform/C00BoundaryLower.lean",
       "529e27e886cd7f34d2b13f7f1996af67be2fe69e",
       3896
-    ],
-    [
-      "transport/box/BoxEndpoint.lean",
-      "58310fa2e04a78801dc6ab89ac31f05f1f4c55ed",
-      5524
-    ],
-    [
-      "transport/box/BoxPolicy.lean",
-      "bebe7606f60a66143e3dfd1577c1bcec6bd4d609",
-      3675
     ],
     [
       "notes/c00-sharpness/C00RayAdmissible.lean",
@@ -77,5 +62,134 @@
       "0776e5687b8b884655c6ff392aac24371dda4156",
       3016
     ]
-  ]
+  ],
+  "modules": [
+    {
+      "module": "ThreeColors",
+      "source": "notes/vega-deletions/ThreeColors.lean",
+      "sha256": "c5d808542c39169c106eb8a3f36192a8aa2d0b07f850dd8b740ae7f5906c72a0",
+      "theorems": [
+        "Vega13Colors.noRegisteredHomToDeleted"
+      ]
+    },
+    {
+      "module": "Transport",
+      "source": "transport/Transport.lean",
+      "sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63",
+      "theorems": [
+        "VegaTransport.transfer"
+      ]
+    },
+    {
+      "module": "AnchorRadius",
+      "source": "transport/anchors/AnchorRadius.lean",
+      "sha256": "eb5bc1123cb11c844154e96a2168789124f29e15f53af4e19d6c5000d031d22f",
+      "theorems": [
+        "VegaTransport.sparse_half_in_anchor_ball"
+      ]
+    },
+    {
+      "module": "ColumnEmbeddings",
+      "source": "notes/vega-deletions/ColumnEmbeddings.lean",
+      "sha256": "e6207520a62273f3f361228cbbf189f4e48b4f10171557277591ff8e3a6c95eb",
+      "theorems": [
+        "VegaColumns.core_row_rule",
+        "VegaColumns.embed_injective",
+        "VegaColumns.induced_columns",
+        "VegaColumns.registered_induced",
+        "VegaColumns.embed_column",
+        "VegaColumns.proper_after_third_row_deletion",
+        "VegaColumns.embed_exterior",
+        "VegaColumns.deletedAt_removed",
+        "VegaColumns.deletedAt_injective",
+        "VegaColumns.deleted_exactly"
+      ]
+    },
+    {
+      "module": "CoreIndependentArc",
+      "source": "notes/vega-deletions/CoreIndependentArc.lean",
+      "sha256": "f5f85e095bbe84030214747f2eb026ed3a0c2f4086d8af5be60158182ea4ee27",
+      "theorems": [
+        "VegaColumns.registered_core_gap",
+        "VegaColumns.independent_core_cyclic_interval",
+        "VegaColumns.interval_core_independent",
+        "VegaColumns.core_independent_iff_interval",
+        "VegaColumns.independent_core_cardinality",
+        "VegaColumns.core_independence_number"
+      ]
+    },
+    {
+      "module": "FullIndependenceNumber",
+      "source": "notes/vega-deletions/FullIndependenceNumber.lean",
+      "sha256": "04fee369c96dbc7b05e9bc61be5fac2fcda678888c6856925016251d585928c9",
+      "theorems": [
+        "VegaColumns.full_independent_cardinality",
+        "VegaColumns.full_independence_number"
+      ]
+    },
+    {
+      "module": "C5Polynomial",
+      "source": "notes/vega-uniform/C5Polynomial.lean",
+      "sha256": "58ef1b0c73628e801c48c05edf1a3f628455249d202f41ba53adc7d420c7f40f",
+      "theorems": [
+        "VegaC00Sharp.balanced_cycle_half_lower"
+      ]
+    },
+    {
+      "module": "C00BoundaryLower",
+      "source": "notes/vega-uniform/C00BoundaryLower.lean",
+      "sha256": "bd2e35745f002045f71064785257e9631135397891eda92d1d20a2a3e6ae410c",
+      "theorems": [
+        "VegaC00Sharp.original_boundary_lower",
+        "VegaC00Sharp.original_ray_lower"
+      ]
+    },
+    {
+      "module": "C00RayAdmissible",
+      "source": "notes/c00-sharpness/C00RayAdmissible.lean",
+      "sha256": "1188e6b1adef857b4768818f3dcee9c0870e6866e3558be88ff0458e7eac4710",
+      "theorems": [
+        "VegaPhysicalRay.full_energy",
+        "VegaPhysicalRay.complete_admission"
+      ]
+    },
+    {
+      "module": "C00RegisteredAdmission",
+      "source": "notes/c00-sharpness/C00RegisteredAdmission.lean",
+      "sha256": "08a7a2f9643788388596dfc21b3d84a07ba35a8533eaedd5bfea4f7ee69214a0",
+      "theorems": [
+        "VegaC00Sharp.original_ray_admissible"
+      ]
+    },
+    {
+      "module": "RayUpper",
+      "source": "uniform/ray-upper/RayUpper.lean",
+      "sha256": "69faebf36e2034b1f10f384b9a3520bdb9d9a0e5577e85d3d760ba5dc07b2543",
+      "theorems": [
+        "VegaRayUpper.left_attains",
+        "VegaRayUpper.right_attains",
+        "VegaRayUpper.same_at_switch",
+        "VegaRayUpper.original_ray_attains"
+      ]
+    },
+    {
+      "module": "RaySharpness",
+      "source": "notes/vega-uniform/RaySharpness.lean",
+      "sha256": "5ba8b3e7b1888968ca42f20c62562efcada9e76015a73befe34cc4b1f81abfd9",
+      "theorems": [
+        "VegaC00Sharp.original_cost_lower",
+        "VegaC00Sharp.original_ray_strict",
+        "VegaC00Sharp.sharp_under_strict_guards"
+      ]
+    }
+  ],
+  "independent_mass": {
+    "source": "notes/c00-sharpness/C00RayIndependence.lean",
+    "sha256": "d5f613d50fbdc87ea174eec03aba1d8c26a631bdf0f116e7bbb4ca956eab588f",
+    "theorems": [
+      "VegaPhysicalRay.exact_independent_mass"
+    ]
+  },
+  "registered_source_sha256": "779ef99bcc022f339b1dd5bc6d901f0b261ee99d01c5e7ddc65dfcdd4fbad4c3",
+  "registered_object_sha256": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5"
 }
