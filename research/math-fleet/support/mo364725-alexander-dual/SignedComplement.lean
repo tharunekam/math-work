@@ -101,6 +101,8 @@ theorem mirror_boundary (c : Face m → ℤ) (t : Face m) :
   rw [back, Finset.mul_sum]
   apply Finset.sum_congr rfl
   intro v hv
+  change weight tᶜ * (sgn (insert v tᶜ) v * c (insert v tᶜ)) =
+    sgn t v * (weight (t.erase v)ᶜ * c (t.erase v)ᶜ)
   rw [compl_erase]
   have hi := signed_insert tᶜ (v := v) (by simpa using hv)
   rw [compl_compl] at hi
