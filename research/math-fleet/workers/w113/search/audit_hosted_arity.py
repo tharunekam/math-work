@@ -7,6 +7,17 @@ import re
 import sys
 
 
+def valid_split(cell,node,row):
+    return len(row)==13 and (set(row)=={-1,1} or (cell==0 and node==0 and row==[1]*13))
+
+
+def verify_mass_normalizer(cond,kids,negative_total):
+    if cond.get(0)!=(1,)*13:return False
+    n=kids[0]['negative']
+    assert n in negative_total and n not in cond, 'the impossible negative side of total mass must have a negative-total leaf'
+    return True
+
+
 def audit(path):
     if sys.flags.optimize:raise RuntimeError('exact check requires enabled assertions')
     m=json.loads((path/'manifest.json').read_bytes())
@@ -24,13 +35,13 @@ def audit(path):
     for line in root.splitlines():
         if z:=re.fullmatch(r'def l(\d+) : Linear 13 := !\[([-0-9,]+)\]',line):
             n=int(z[1]);row=[int(v) for v in z[2].split(',')]
-            assert n in ctx and n not in cond and len(row)==13 and set(row)=={-1,1};cond[n]=tuple(row);kids[n]={}
+            assert n in ctx and n not in cond and valid_split(cell,n,row);cond[n]=tuple(row);kids[n]={}
         if z:=re.fullmatch(r'def t(\d+) := AffineClosure\.(positive|negative) t(\d+) l(\d+)',line):
             node,sign,parent,i=int(z[1]),z[2],int(z[3]),int(z[4])
             assert parent==i and parent in cond and sign not in kids[parent] and node not in ctx
             ctx.add(node);kids[parent][sign]=node
     assert all(set(p)=={'positive','negative'} for p in kids.values())
-    declared=set();verdict=set();count=0;policies=0;empty=0;arity=[]
+    declared=set();verdict=set();negative_total=set();count=0;policies=0;empty=0;arity=[]
     for name,sub in m['modules'].items():
         s=module(name);assert re.findall(r'^import (\w+)$',s,re.M)==[m['context']]
         ids=[]
@@ -46,6 +57,7 @@ def audit(path):
                 policies+=k;arity.append(k)
             else:
                 assert 'def witness :' in body and 'by decide +kernel' in body
+                if f'theorem certificate : check t{n} .negativeTotal witness = true := by decide +kernel' in body:negative_total.add(n)
                 empty+=1
         assert ids==sub['leaves']
     final=module(m['entry'])
@@ -62,7 +74,8 @@ def audit(path):
     assert verdict==ctx and declared==ctx-cond.keys() and count==len(kids)==len(declared)-1
     assert re.search(f'^theorem solved : ChildRouter.SolvesCell {cell} := CanonicalCaseTable.transfer {cell} true solve0$',final,re.M)
     assert re.search(r'^#print axioms '+re.escape(ns)+r'\.solved$',final,re.M)
-    return {'cell':cell,'theorem':ns+'.solved','target':f'ChildRouter.SolvesCell {cell}','entry_module':m['entry'],'context_module':m['context'],'independent_leaf_modules':len(m['modules']),'signed_binary_joins':count,'source_leaf_proofs':len(declared),'endpoint_leaf_proofs':len(arity),'contradictions':empty,'arity_checked_policies':policies,'min_leaf_arity':min(arity,default=0),'max_leaf_arity':max(arity,default=0),'monolithic_sha256':m['original_sha256'],'file_hashes_checked':len(m['file_sha256']),'kernel_checked':False}
+    normalized=verify_mass_normalizer(cond,kids,negative_total)
+    return {**({'known_total_mass_gate':True} if normalized else {}),'cell':cell,'theorem':ns+'.solved','target':f'ChildRouter.SolvesCell {cell}','entry_module':m['entry'],'context_module':m['context'],'independent_leaf_modules':len(m['modules']),'signed_binary_joins':count,'source_leaf_proofs':len(declared),'endpoint_leaf_proofs':len(arity),'contradictions':empty,'arity_checked_policies':policies,'min_leaf_arity':min(arity,default=0),'max_leaf_arity':max(arity,default=0),'monolithic_sha256':m['original_sha256'],'file_hashes_checked':len(m['file_sha256']),'kernel_checked':False}
 
 
 if __name__=='__main__':
