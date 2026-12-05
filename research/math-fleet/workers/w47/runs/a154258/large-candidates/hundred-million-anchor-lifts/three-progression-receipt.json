@@ -1,0 +1,49 @@
+{
+  "interval": [
+    1200000000000000,
+    1400000000000000
+  ],
+  "modulus": 6469693230,
+  "residues": [
+    {
+      "residue": 136931,
+      "first": 1200005170130561,
+      "last": 1399996327256321,
+      "inputs": 30913,
+      "distinct_prime_total": 1574719,
+      "least_distinct_primes": 27,
+      "independently_matching_first_ranks": 30913,
+      "first_gzip_sha256": "b611c474155cb1ec9c4f3d6073148a34c4dc67407838f1392cea2f488b4998b6",
+      "git_blob": "dce1e42111c062394f90b7118e2fcb0bf4dc9c07"
+    },
+    {
+      "residue": 13259534,
+      "first": 1200005183253164,
+      "last": 1399996340378924,
+      "inputs": 30913,
+      "distinct_prime_total": 1518027,
+      "least_distinct_primes": 26,
+      "independently_matching_first_ranks": 30913,
+      "first_gzip_sha256": "37166bad8f57f1d956ba88e1adb630214c50e630c7814893d687f660a6233540",
+      "git_blob": "87cbc5f92c6b8eb873d4e137b08a60f3ed6d9c2a"
+    },
+    {
+      "residue": 33064391,
+      "first": 1200005203058021,
+      "last": 1399996360183781,
+      "inputs": 30913,
+      "distinct_prime_total": 1743215,
+      "least_distinct_primes": 31,
+      "independently_matching_first_ranks": 30913,
+      "first_gzip_sha256": "ef7af5765565f5628950d0c8d122ffd188a45379e875face89216a7ad1d289b1",
+      "git_blob": "c0591051aebdf896f4eb5842dccf4b167b9157db"
+    }
+  ],
+  "inputs": 92739,
+  "unrepresented": 0,
+  "distinct_prime_total": 4835961,
+  "verification": "C++ counted every admissible distinct shift on the three progressions. SymPy checked primality of all 92,739 stored first witnesses and independently recounted every class minimum and control inputs. A separately implemented Fibonacci-shift enumeration and twelve-base Miller–Rabin search independently selected the identical least eligible shift for every input. Index ranks were compared byte for byte against the native ordered-shift ranks.",
+  "replay": "python3 verify_lifts.py RESIDUE RESIDUE.bin.gz",
+  "data_format": "For consecutive inputs in one residue class, gzip records contain three bytes: distinct prime count, first Fibonacci index s, second Fibonacci index t. The first witness minimizes F_s+F_t².",
+  "full_interval": "Only the three stated sparse arithmetic progressions were counted within this interval."
+}
