@@ -1,0 +1,40 @@
+W28Candidate.lean:44:36: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  h ≤ -1
+  g ≥ 1
+  e ≥ 0
+  e - g ≥ 0
+  d ≥ 1
+where
+ d := ↑(orderOf ((QuotientGroup.mk' H) r))
+ e := ↑C
+ g := ↑(c / t) * ↑t
+ h := ↑c / ↑t
+W28Candidate.lean:53:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun c => c / t) c
+in the target expression
+  c / t * t = d / t * t
+
+G : Type
+inst✝ : CommGroup G
+H : Subgroup G
+a b r : G
+ha : a ∈ H
+hb : b ∈ H
+f : G →* G ⧸ H := QuotientGroup.mk' H
+t : ℕ := orderOf (f r)
+ha' : f a = 1
+hb' : f b = 1
+hdiv : ∀ (T B c : ℕ), a ^ T * b ^ B * r ^ c = 1 → t ∣ c
+C : ℕ
+ht : 0 < orderOf ((QuotientGroup.mk' H) r)
+s : Finset ℕ := {c ∈ Finset.Ioc 0 C | ∃ T B, a ^ T * b ^ B * r ^ c = 1}
+hs : ∀ c ∈ s, t ∣ c
+c : ℕ
+hc : c ∈ ↑s
+d : ℕ
+hd : d ∈ ↑s
+hcd : (fun c => c / t) c = (fun c => c / t) d
+hc' : c ∈ s
+hd' : d ∈ s
+⊢ c / t * t = d / t * t
