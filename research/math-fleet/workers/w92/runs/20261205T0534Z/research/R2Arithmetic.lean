@@ -69,4 +69,30 @@ theorem residueIffOpenMultiple {s u p q : ℕ} (hs : s + u = p) (hp : 0 < p)
   · rintro ⟨j, h₁, h₂⟩
     exact ⟨j, h₂, by omega⟩
 
+/-- The remainder from the floor construction determines the *exact* abundance. -/
+theorem floorFamilyExcess {s u p q b r : ℕ} (hs : s + u = p)
+    (hline : u * q + (b * p + r) = s * p) :
+    s * (p + 1) * (q + 1) = (s + 1) * p * q + (s + (b * p + r)) := by
+  have h : s * (p + 1) * (q + 1) + u * q = (s + 1) * p * q + s * p + s := by
+    rw [← hs]
+    ring
+  omega
+
+/-- This single inequality tests whether a floor candidate has abundance strictly below q. -/
+theorem floorFamilyCutoff {s u p q b r : ℕ} (hs : s + u = p) (hu : 0 < u)
+    (hline : u * q + (b * p + r) = s * p) :
+    s + (b * p + r) < q ↔ (u + 1) * (b * p + r) < s ^ 2 := by
+  have hsquare : s * p = s ^ 2 + u * s := by rw [← hs]; ring
+  let y := b * p + r
+  have hy : u * q + y = s ^ 2 + u * s := hline.trans hsquare
+  change s + y < q ↔ (u + 1) * y < s ^ 2
+  constructor
+  · intro h
+    have hmul := Nat.mul_lt_mul_of_pos_left h hu
+    nlinarith only [hmul, hy]
+  · intro h
+    by_contra! hle
+    have hmul := Nat.mul_le_mul_left u hle
+    nlinarith only [hmul, hy]
+
 end W92.R2Arithmetic
