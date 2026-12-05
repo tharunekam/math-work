@@ -1,4 +1,4 @@
-name: JSP801 fenced claim generation 15
+name: JSP801 fenced release generation 15
 on:
   push:
     branches: [research/jsp801-plan-g15-20261204t2357z]
@@ -23,13 +23,13 @@ jobs:
             path=research/agent-operations/CONTROL.json
             blob=$(git rev-parse "$head:$path")
             git show "$head:$path" > /tmp/CONTROL.json
-            python3 -c 'import json,datetime as d; print(json.dumps(dict(op="claim",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t2357z",now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
+            python3 -c 'import json,datetime as d; print(json.dumps(dict(op="release",track="justin-sun",task="jsp-000801",run_id="jsp801-resume-20261204t2357z",generation=15,checkpoint=dict(commit="dffd8049d04d0aa72afa8297509324856a1d1fa7",path="research/justin-sun/jsp-000801/STATUS.json"),now=d.datetime.now(d.UTC).isoformat())))' > /tmp/action.json
             python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
-            python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); print({k:v for k,v in p.items() if k!="content"}); assert p["changed"] and p["status"]=="claim" and p["generation"]==15 and p["checkpoint"]["commit"]=="3dc8fbd79646efade79d50038316e3a1f94f7086"; open("/tmp/next.json","w").write(p["content"])'
+            python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); print({k:v for k,v in p.items() if k!="content"}); assert p["changed"] and p["status"]=="release" and p["generation"]==15 and p["checkpoint"]["commit"]=="dffd8049d04d0aa72afa8297509324856a1d1fa7"; open("/tmp/next.json","w").write(p["content"])'
             git checkout --detach "$head"
             cp /tmp/next.json "$path"
             git add "$path"
-            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Claim JSP-000801 generation 15 via official planner"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Release JSP-000801 generation 15 via official planner"
             if git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/agent-operations; then
               git rev-parse HEAD
               exit 0
