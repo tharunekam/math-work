@@ -28,6 +28,8 @@ theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain 
   have hnat : d+1+1 ≤ 1 := by exact_mod_cast hle
   omega
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- The intrinsic leading closed-point mass is one on a nonempty integer open
 of any positive-relative-dimensional arithmetic domain with uniform closed height. -/
 theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
