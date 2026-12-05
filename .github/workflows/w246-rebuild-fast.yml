@@ -15,17 +15,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           sparse-checkout: research/math-fleet/workers/w246/cert
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: arminbiere/cadical
           ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
           path: solver
           persist-credentials: false
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: marijnheule/drat-trim
           ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
@@ -49,7 +49,7 @@ jobs:
           python3 -m py_compile "$CERT"/{prove,render,compact,fast_scan,audit,rebuild_fast}.py
           python3 "$CERT/rebuild_fast.py" --cert "$CERT" --scratch "$RUNNER_TEMP/w246" --solver solver/build/cadical --checker checker/lrat-check --output recovered
           printf '%s  %s\n' a03b746772c0edf22866a40d433bb268233308ffe53bca48025db1c5067e35a7 recovered/proof.lean | sha256sum -c -
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w246-fast-exact-${{ github.run_id }}
           path: recovered
@@ -63,12 +63,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: research/math-fleet/w246
           sparse-checkout: research/math-fleet/workers/w246
           fetch-depth: 5
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: w246-fast-exact-${{ github.run_id }}
           path: recovered
