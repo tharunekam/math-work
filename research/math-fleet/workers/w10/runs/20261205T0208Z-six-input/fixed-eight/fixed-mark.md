@@ -1,0 +1,7 @@
+# Finiteness at a prescribed extra input
+
+Fix any integer x≥2. In the fixed-eight family, write K=(x+1)(8x+1). A successful specialization supplies integers h,t,y satisfying h²=2t²+7 and y²=K(2xt²+1−x). Then (hy)²=K(2t²+7)(2xt²+1−x). Both quadratic factors have two distinct roots over the algebraic closure. They have no common root: substituting t²=−7/2 into the second gives 1−8x. Thus the right side is a squarefree quartic up to a nonzero constant. Siegel's theorem on integral points on squarefree hyperelliptic equations gives finitely many integral t for this fixed x. In contrast, x=1 is a mark at every parameter, with ordinate 6t.
+
+This finiteness is qualitative. It leaves the exceptional parameter set for a given x uncomputed and places no bound uniform in x; additional marks that move with the parameter remain possible. For the known fifth mark x=666, the extra equation reduces to 1332t²−665=667w², since 8·666+1=73² and 667=23·29 is squarefree. Together with h²−2t²=7 this gives 666h²−667w²=5327. The parameter t=3771 is one explicit solution.
+
+Reference: Silverman, The Arithmetic of Elliptic Curves, Chapter IX, Theorem 4.3. See also the introduction to “The hyperelliptic equation over function fields”: https://www.cambridge.org/core/journals/mathematical-proceedings-of-the-cambridge-philosophical-society/article/abs/hyperelliptic-equation-over-function-fields/257B19914D45C19F80DE807A7239347D.
