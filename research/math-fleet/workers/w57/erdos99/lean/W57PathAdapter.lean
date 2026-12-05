@@ -88,6 +88,94 @@ theorem exists_diameter_unit_path {A : Finset ℝ²} (hA : Erdos99.HasMinDist1 A
   by_contra h
   exact (not_lt_of_ge hn) (hcontract p hp q hq ⟨hp,hq,hd,h⟩)
 
+/-- Any two diameter pairs which are separately joined by unit-contact paths
+belong to the same unit component. The configuration need not be minimizing. -/
+theorem internal_diameters_share_component {A : Finset ℝ²} (hA : Erdos99.HasMinDist1 A)
+    (p q r s : ↥A) (hpq : dist p.val q.val = diam (A : Set ℝ²))
+    (hrs : dist r.val s.val = diam (A : Set ℝ²))
+    (hpqPath : (Erdos99.contactGraph A).Reachable p q)
+    (hrsPath : (Erdos99.contactGraph A).Reachable r s) :
+    (Erdos99.contactGraph A).Reachable p r := by
+  classical
+  by_contra hpr
+  let G := Erdos99.contactGraph A
+  let selected (x : ↥A) := G.Reachable p x ∨ G.Reachable r x
+  let Y := A.filter (fun z => ∃ hz : z ∈ A, selected ⟨z,hz⟩)
+  have hYA : Y ⊆ A := Finset.filter_subset _ _
+  have memY (x : ↥A) : x.val ∈ Y ↔ selected x := by
+    constructor
+    · intro hx
+      obtain ⟨_, h⟩ := (Finset.mem_filter.mp hx).2
+      exact h
+    · intro hx
+      exact Finset.mem_filter.mpr ⟨x.property,x.property,hx⟩
+  have hpY : p.val ∈ Y := (memY p).mpr (Or.inl SimpleGraph.Reachable.rfl)
+  have hqY : q.val ∈ Y := (memY q).mpr (Or.inl hpqPath)
+  have hrY : r.val ∈ Y := (memY r).mpr (Or.inr SimpleGraph.Reachable.rfl)
+  have hsY : s.val ∈ Y := (memY s).mpr (Or.inr hrsPath)
+  let incl : Erdos99.contactGraph Y →g Erdos99.contactGraph A :=
+    ⟨fun x => ⟨x.val,hYA x.property⟩, fun h => h⟩
+  have hdisc : ¬ (Erdos99.contactGraph Y).Connected := fun h =>
+    hpr ((h.preconnected (⟨p.val,hpY⟩ : ↥Y) ⟨r.val,hrY⟩).map incl)
+  obtain ⟨T,hTY,hclosed,⟨z,hz⟩,⟨w,hw,hwout⟩,c,_,hcut⟩ :=
+    E99.Skeleton.exists_release
+      (fun x hx y hy hxy => hA.1 x (hYA hx) y (hYA hy) hxy) ⟨p.val,hpY⟩ hdisc
+  have step {x y : ↥A} (hadj : G.Adj x y) (hx : x.val ∈ T) : y.val ∈ T := by
+    have hxY := (memY x).mp (hTY hx)
+    have hyY : y.val ∈ Y := (memY y).mpr
+      (hxY.imp (fun h => h.trans hadj.reachable) (fun h => h.trans hadj.reachable))
+    exact hclosed _ hx _ hyY hadj
+  have along {x y : ↥A} (h : G.Walk x y) : x.val ∈ T → y.val ∈ T := by
+    induction h with
+    | nil => exact id
+    | cons hadj _ ih => exact fun hx => ih (step hadj hx)
+  have same {x y : ↥A} (h : G.Reachable x y) : x.val ∈ T ↔ y.val ∈ T :=
+    ⟨fun hx => h.elim (fun walk => along walk hx),
+     fun hy => h.symm.elim (fun walk => along walk hy)⟩
+  have hout : ¬ (p.val ∈ T ∧ r.val ∈ T) := by
+    rintro ⟨hp,hr⟩
+    rcases (memY (⟨w,hYA hw⟩ : ↥A)).mp hw with h | h
+    · exact hwout ((same h).mp hp)
+    · exact hwout ((same h).mp hr)
+  have hin : p.val ∈ T ∨ r.val ∈ T := by
+    rcases (memY (⟨z,hYA (hTY hz)⟩ : ↥A)).mp (hTY hz) with h | h
+    · exact Or.inl ((same h).mpr hz)
+    · exact Or.inr ((same h).mpr hz)
+  have hbound (a b : ↥A) : dist a.val b.val ≤ diam (A : Set ℝ²) :=
+    dist_le_diam_of_mem A.finite_toSet.isBounded a.property b.property
+  obtain ⟨a,ha,b,hb,hab⟩ := hA.2
+  have hDpos : 0 < diam (A : Set ℝ²) := by
+    have hle := hbound (⟨a,ha⟩ : ↥A) ⟨b,hb⟩
+    change dist a b ≤ _ at hle
+    linarith
+  have extreme {a b : ↥A} (ha : a.val ∈ Y) (hd : dist a.val b.val = diam (A : Set ℝ²)) :
+      a.val ∈ Erdos99.hullVertices Y := by
+    apply diameter_endpoint_in_restriction hYA ha b.property _ hd
+    intro he
+    rw [he, dist_self] at hd
+    linarith
+  have ep := extreme hpY hpq
+  have eq' := extreme hqY ((dist_comm q.val p.val).trans hpq)
+  have er := extreme hrY hrs
+  have es := extreme hsY ((dist_comm s.val r.val).trans hrs)
+  rcases hin with hp | hr
+  · have hr' : r.val ∉ T := fun hr => hout ⟨hp,hr⟩
+    have hs' : s.val ∉ T := fun hs => hr' ((same hrsPath).mpr hs)
+    have hq := (same hpqPath).mp hp
+    exact E99.Skeleton.no_separated_diameters hpq hrs
+      (hbound p r) (hbound p s) (hbound q r) (hbound q s)
+      (hcut _ hp _ hrY hr' ep er) (hcut _ hp _ hsY hs' ep es)
+      (hcut _ hq _ hrY hr' eq' er) (hcut _ hq _ hsY hs' eq' es)
+  · have hp' : p.val ∉ T := fun hp => hout ⟨hp,hr⟩
+    have hq' : q.val ∉ T := fun hq => hp' ((same hpqPath).mpr hq)
+    have hs := (same hrsPath).mp hr
+    exact E99.Skeleton.no_separated_diameters hrs hpq
+      (hbound r p) (hbound r q) (hbound s p) (hbound s q)
+      (hcut _ hr _ hpY hp' er ep) (hcut _ hr _ hqY hq' er eq')
+      (hcut _ hs _ hpY hp' es ep) (hcut _ hs _ hqY hq' es eq')
+
+#print axioms internal_diameters_share_component
+
 #print axioms diameter_endpoint_in_restriction
 #print axioms cut_on_restriction
 #print axioms contracts_cross_diameters
