@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w96-peak-budget.yml'
       - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff/*.lean'
+      - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff/candidate/**/*.lean'
       - 'research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/peak-tradeoff/research-suite.json'
 
 permissions:
@@ -82,20 +83,45 @@ jobs:
           test "$(git -C ../canonical rev-parse HEAD:tools/oma_stage.lean)" = "$(jq -r .stage_blob ../results/research-suite.json)"
           test "$(jq -r .meta.upstreamCommit ../canonical/data/catalog.json)" = "$FORMAL"
           mkdir ../staged
-          while read -r source digest; do
+          while read -r source digest origin; do
             [[ "$source" =~ ^W96Peak[A-Za-z]+[.]lean$ ]]
-            cp "$packet/$source" "../staged/$source"
+            if [[ "$source" = W96PeakOfficial.lean ]]; then
+              test "$origin" = "candidate/proofs/Erdos1191.erdos_1191.parts.i.R2.H2.R2.H1.R1.H1.R1.H1.lean"
+            else
+              test "$origin" = "$source"
+            fi
+            cp "$packet/$origin" "../staged/$source"
             printf '%s  %s\n' "$digest" "../staged/$source" | sha256sum --check
-          done < <(jq -r '.modules[] | [.file,.sha256] | @tsv' ../results/research-suite.json)
+          done < <(jq -r '.modules[] | [.file,.sha256,(.source // .file)] | @tsv' ../results/research-suite.json)
           jq '.modules | map({(.file): .theorems}) | add' ../results/research-suite.json > ../staged/helpers.json
           for lib in OMAStatements OMAReductions; do
             mkdir -p "$lib"
             printf '\n[[lean_lib]]\nname = "%s"\nglobs = ["%s.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' "$lib" "$lib" >> lakefile.toml
           done
-          module=OMAReductions.R_Erdos1191_erdos_1191_parts_i_R3_H2_R1
           canonical="$(realpath ../canonical)"
-          lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" --git > ../results/prepare.stdout 2> ../results/prepare.stderr
-          lake build "$module" >> ../results/prepare.stdout 2>> ../results/prepare.stderr
+          root=Erdos1191.erdos_1191.parts.i
+          earlier="$root.R3.H2.R1"
+          parent="$root.R2.H2.R2.H1.R1"
+          proposed="$parent.H1.R1"
+          test "$(git -C "$canonical" rev-parse "HEAD:reductions/$parent.lean")" = fba6b556cb966c2150be8484acff47c30aae2a08
+          test "$(git -C "$canonical" rev-parse "HEAD:reductions/$earlier.lean")" = 8431b34d761f2698549274618f24dfde595cad6c
+          test "$(git -C "$canonical" rev-parse HEAD:tools/lint.py)" = 1de1860775096b64aa201a05483e73a5b8309d61
+          for id in "$earlier" "$parent"; do
+            module="OMAReductions.R_${id//./_}"
+            lean --run "$canonical/tools/oma_stage.lean" "$canonical" "$module" --git >> ../results/prepare.stdout 2>> ../results/prepare.stderr
+            lake build "$module" >> ../results/prepare.stdout 2>> ../results/prepare.stderr
+          done
+          mkdir -p "$canonical/reductions" "$canonical/proofs"
+          git -C "$canonical" show "HEAD:reductions/$parent.lean" > "$canonical/reductions/$parent.lean"
+          cp "$packet/candidate/reductions/$proposed.lean" "$canonical/reductions/$proposed.lean"
+          cp "$packet/candidate/proofs/$proposed.H1.lean" "$canonical/proofs/$proposed.H1.lean"
+          digest="$(jq -r .candidate_reduction_sha256 ../results/research-suite.json)"
+          printf '%s  %s\n' "$digest" "$canonical/reductions/$proposed.lean" | sha256sum --check
+          results="$(realpath ../results)"
+          (cd "$canonical" && python3 -I tools/lint.py "reductions/$proposed.lean" data/catalog.json) > "$results/candidate-reduction-lint.json"
+          (cd "$canonical" && python3 -I tools/lint.py "proofs/$proposed.H1.lean" data/catalog.json) > "$results/candidate-proof-lint.json"
+          cp "$canonical/reductions/$proposed.lean" "OMAReductions/R_${proposed//./_}.lean"
+          lake build "OMAReductions.R_${proposed//./_}" >> ../results/prepare.stdout 2>> ../results/prepare.stderr
       - name: Compile the research theorems and audit their permitted axioms
         if: ${{ success() }}
         working-directory: formal
