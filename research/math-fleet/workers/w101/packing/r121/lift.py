@@ -27,7 +27,7 @@ def axis_segments(side, geometry, axis, split_cross):
     order={group:i for i,group in enumerate(classes)}
     return [order[root(i)] for i in range(len(e))],len(classes)
 
-def families(side, geometry, limit, split_axis=None, extra_height=0):
+def families(side, geometry, limit, split_axis=None, extra_height=0, distinct_labels=True):
     if split_axis is None:
         xs=sorted({0,side} | {u for _,x,y,w,h in geometry for u in (x,x+w)})
         ys=sorted({0,side} | {v for _,x,y,w,h in geometry for v in (y,y+h)})
@@ -96,7 +96,8 @@ def families(side, geometry, limit, split_axis=None, extra_height=0):
             widths=X[:,ri]-X[:,li];heights=Y[:,ui]-Y[:,di]
             labels=np.minimum(widths,heights)
             ordered=np.sort(labels,axis=1)
-            keep=(ordered[:,0]>0)&(ordered[:,-1]<=limit)&(np.diff(ordered)>0).all(axis=1)
+            keep=(ordered[:,0]>0)&(ordered[:,-1]<=limit)
+            if distinct_labels:keep &= (np.diff(ordered)>0).all(axis=1)
             keep &= (X>=0).all(axis=1)&(X<=sizes[:,None]).all(axis=1)&(Y>=0).all(axis=1)&(Y<=(sizes+extra_height)[:,None]).all(axis=1)
             keep &= ((widths*heights).sum(axis=1)==sizes*(sizes+extra_height))
             for left,right in combinations(range(m),2):
