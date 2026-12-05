@@ -56,17 +56,20 @@ jobs:
           dir="$(dirname "$c")"
           a="$dir/InnerArcAlgebra.lean"
           f="$dir/InnerThreeOuter.lean"
+          red="$dir/InnerRedCap.lean"
           test "$(git hash-object "$s")" = dbd51d6176978b2a6a89be618e5deb0843295f57
           test "$(git hash-object "$p")" = 9a984fca90f74b4d3a5c99afeb3551e62b563722
-          sha256sum "$s" "$p" "$c" "$a" "$f" | tee results/source-hashes.txt
+          sha256sum "$s" "$p" "$c" "$a" "$f" "$red" | tee results/source-hashes.txt
           git -C evidence rev-parse HEAD | tee results/worker.txt
           git -C upstream rev-parse HEAD | tee results/upstream.txt
           cp "$a" formal/InnerArcAlgebra.lean
+          cp "$red" formal/InnerRedCap.lean
           { echo "import InnerArcAlgebra"; cat "$s"; echo; tail -n +2 "$p"; echo; cat "$c"; echo; cat "$f"; } > formal/RankOneInner.lean
           cd formal
           lean --version | tee ../results/lean-version.txt
           echo "lake env lean RankOneInner.lean" | tee ../results/command.txt
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          lean -o InnerRedCap.olean InnerRedCap.lean 2>&1 | tee ../results/red-cap.log
           lean -o InnerArcAlgebra.olean InnerArcAlgebra.lean | tee ../results/algebra.log
           lean RankOneInner.lean 2>&1 | tee ../results/kernel.log
           python3 - <<'PY'
