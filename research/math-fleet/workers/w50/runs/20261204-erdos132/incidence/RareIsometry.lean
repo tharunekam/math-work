@@ -8,7 +8,7 @@ open scoped Classical
 
 private abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
-private def pairs (f : Plane ≃ᵢ Plane) : (Plane × Plane) ↪ (Plane × Plane) where
+private noncomputable def pairs (f : Plane ≃ᵢ Plane) : (Plane × Plane) ↪ (Plane × Plane) where
   toFun p := (f p.1, f p.2)
   inj' := by
     intro x y h
