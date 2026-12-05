@@ -144,5 +144,5 @@ const nodes=target.slice(1).map((_,i)=>declName(target.slice(0,i+1),true));
 main.push('theorem '+witnessName+' : FrontierUniquePath.Check '+cap+' '+deadline+' 1 [0] '+list(target.slice(1))+
   ' :=\n  ⟨'+[...nodes,'trivial'].join(',')+'⟩');
 emitFile(moduleName,rootImports,main,witnessName);
-writeFileSync(join(directory,moduleName+'.json'),JSON.stringify({...profile,modules},null,2)+'\n');
+writeFileSync(join(directory,moduleName+'.frontier.json'),JSON.stringify({...profile,modules},null,2)+'\n');
 console.log(JSON.stringify({module:moduleName,states:root.work,modules:modules.length,lanes:phases.length}));
