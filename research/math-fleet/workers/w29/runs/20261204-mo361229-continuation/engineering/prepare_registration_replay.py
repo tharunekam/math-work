@@ -59,7 +59,11 @@ set -u
 export LEAN_PATH="/out:${LEAN_PATH:-}"
 status=0
 for name in "$@"; do
-    if ! lean -j1 --json --root=/probe -o "/out/$name.olean" "/probe/$name.lean"; then
+    options=""
+    case "$name" in
+        OMAReductions/*) options="-DautoImplicit=false -DrelaxedAutoImplicit=false" ;;
+    esac
+    if ! lean -j1 --json $options --root=/probe -o "/out/$name.olean" "/probe/$name.lean"; then
         status=1
     fi
 done
