@@ -262,4 +262,70 @@ receipt.acyclic_six.roots_with_two_disjoint_hexagons = Array.from({length: 64}, 
   triples.some(s => rootedNegative(six, original, x, s, 6) &&
     rootedNegative(six, original, x, 63 ^ s, 6))).filter(Boolean).length;
 
+function detourGeometry(g) {
+  const at = (x, i) => g.incidence[x].find(index => g.edges[index].i === i);
+  const faces = [];
+  for (let i = 0; i < g.n; i++) for (let j = i + 1; j < g.n; j++) {
+    for (let x = 0; x < g.N; x++) {
+      if (x & ((1 << i) | (1 << j))) continue;
+      const next = x ^ (1 << i), opposite = next ^ (1 << j), last = x ^ (1 << j);
+      faces.push({x, boundaries: [at(x, i), at(next, j), at(opposite, i), at(last, j)]});
+    }
+  }
+  const detours = g.edges.map(({x, y, i}) => {
+    const paths = [];
+    for (let j = 0; j < g.n; j++) if (j !== i) {
+      paths.push([at(x, j), at(x ^ (1 << j), i), at(y, j)]);
+    }
+    return paths;
+  });
+  return {faces, detours};
+}
+
+function checkDetours(g, geom, active, girth) {
+  const options = geom.detours.map((paths, i) => active.has(i) ? [] :
+    paths.filter(path => path.every(e => active.has(e))));
+  const saturated = g.edges.every((_, i) => active.has(i) || options[i].length > 0);
+  let even = 0, certified = 0;
+  for (const {x, boundaries} of geom.faces) {
+    const occupancy = boundaries.reduce((n, e) => n + Number(active.has(e)), 0);
+    if (occupancy % 2) continue;
+    even++;
+    if (boundaries.some(e => !active.has(e) && !options[e].length)) continue;
+    let position = x, sign = 0, length = 0;
+    const axes = new Set();
+    for (const index of boundaries) {
+      const current = g.edges[index];
+      const path = active.has(index) ? [index] :
+        (position === current.x ? options[index][0] : [...options[index][0]].reverse());
+      for (const step of path) {
+        const e = g.edges[step];
+        if (position !== e.x && position !== e.y) throw Error("broken detour");
+        position = other(e, position);
+        sign ^= e.negative; length++; axes.add(e.i);
+      }
+    }
+    if (position !== x || !sign || length !== 12 - 2 * occupancy ||
+        axes.size > 6 - occupancy || !girth || girth > length) throw Error("detour certificate");
+    certified++;
+  }
+  if (saturated && girth !== 4 && ((girth === 0) !== (even === 0) ||
+      (even > 0 && (girth > 12 || even !== certified)))) throw Error("saturation equivalence");
+  return {saturated, even, certified};
+}
+const geom3 = detourGeometry(three);
+let saturated3 = 0, balancedSaturated3 = 0, supportedEvenFaces3 = 0;
+for (const mask of square) {
+  const {active, girth} = table[mask];
+  const result = checkDetours(three, geom3, active, girth);
+  if (result.saturated) {
+    saturated3++;
+    if (!girth) balancedSaturated3++;
+  }
+  supportedEvenFaces3 += result.certified;
+}
+receipt.detours = {square_free_Q3: square.size, saturated_Q3: saturated3,
+  balanced_saturated_Q3: balancedSaturated3, certified_even_faces_Q3: supportedEvenFaces3,
+  acyclic_six: checkDetours(six, detourGeometry(six), original, shortestNegative(six, original).length)};
+
 console.log(JSON.stringify(receipt, null, 2));
