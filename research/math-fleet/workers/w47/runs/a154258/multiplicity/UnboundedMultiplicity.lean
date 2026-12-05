@@ -1,0 +1,93 @@
+module
+
+public import PrimeScale
+public import SunGrid
+public import Mathlib.Data.Finset.Prod
+import Mathlib.Tactic.Linarith
+
+public section
+namespace A154258.Multiplicity
+
+abbrev Triple := ℕ × ℕ × ℕ
+
+def total (w : Triple) : ℕ := w.1 + Nat.fib w.2.1 + Nat.fib w.2.2 ^ 2
+
+def Witness (n : ℕ) (w : Triple) : Prop :=
+  w.1.Prime ∧ Odd w.1 ∧ 1 < w.2.1 ∧ 1 < w.2.2 ∧
+  (Odd (Nat.fib w.2.1) ∨ Odd (Nat.fib w.2.2)) ∧ total w = n
+
+theorem unbounded_multiplicity (K B : ℕ) :
+    ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
+      ∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2 := by
+  let N := B + 200*(K+1) + 1
+  let m := 6*N+2
+  let X := 2^m
+  let P := (Nat.primesLE X).erase 2
+  let S := P ×ˢ (linearIndices N ×ˢ squareIndices N)
+  let T := Finset.range (3*X+1)
+  have hN : 200*(K+1) < N ∧ B < N := by dsimp [N]; omega
+  have hm : 1 ≤ m := by dsimp [m]; omega
+  have hX : 3 ≤ X := by
+    have h := Nat.pow_le_pow_right (by decide : 0 < 2) (show 2 ≤ m by dsimp [m]; omega)
+    exact le_trans (by decide : 3 ≤ 2^2) h
+  have h2 : 2 ∈ Nat.primesLE X := Nat.mem_primesLE.mpr ⟨by omega, Nat.prime_two⟩
+  have h3 : 3 ∈ P := Finset.mem_erase.mpr ⟨by decide,Nat.mem_primesLE.mpr ⟨hX,Nat.prime_three⟩⟩
+  have hP : 0 < P.card := Finset.card_pos.mpr ⟨3,h3⟩
+  have hcount : Nat.primeCounting X = P.card + 1 := by
+    rw [← Nat.primesLE_card_eq_primeCounting]
+    exact (Finset.card_erase_add_one h2).symm
+  have primeBound : X ≤ 5*m*P.card := by
+    have h := prime_scale m hm
+    change X ≤ (Nat.primeCounting X+2)*m+1 at h
+    rw [hcount] at h
+    nlinarith only [h, Nat.mul_le_mul_left m (show 1 ≤ P.card by omega), hm, hP]
+  have point {w : Triple} (hw : w ∈ S) :
+      Witness (total w) w ∧ B < w.2.1 ∧ B < w.2.2 ∧
+      B < total w ∧ total w ≤ 3*X := by
+    obtain ⟨hp,hs,ht⟩ := (show w.1 ∈ P ∧ w.2.1 ∈ linearIndices N ∧ w.2.2 ∈ squareIndices N by
+      simpa only [S,Finset.mem_product] using hw)
+    obtain ⟨hn2,hpr⟩ := Finset.mem_erase.mp hp
+    obtain ⟨hpX,hpp⟩ := Nat.mem_primesLE.mp hpr
+    obtain ⟨hslo,hshi,hodd⟩ := linear_bounds hs
+    obtain ⟨htlo,hthi⟩ := square_bounds ht
+    have hs1 : Nat.fib w.2.1 ≤ X := (fib_le_two_pow _).trans
+      (Nat.pow_le_pow_right (by decide) hshi)
+    have ht1 : Nat.fib w.2.2 ^ 2 ≤ X := by
+      calc
+        Nat.fib w.2.2 ^ 2 ≤ (2^w.2.2)^2 := Nat.pow_le_pow_left (fib_le_two_pow _) _
+        _ = 2^(w.2.2*2) := (pow_mul ..).symm
+        _ ≤ X := Nat.pow_le_pow_right (by decide) (by dsimp [m]; omega)
+    have hs2 := Nat.le_fib_self (show 5 ≤ w.2.1 by omega)
+    simp only [Witness,total]
+    exact ⟨⟨hpp,hpp.odd_of_ne_two hn2,by omega,by omega,Or.inl hodd,rfl⟩,
+      by omega,by omega,by omega,by omega⟩
+  have cardS : S.card = P.card*(N*N) := by
+    simp only [S,Finset.card_product,linear_card,square_card]
+  have hscale : (3*X+1)*K < P.card*(N*N) := by
+    have hbig : 15*m+1 ≤ 100*N := by dsimp [m]; omega
+    have h1 : 3*X+1 ≤ P.card*(15*m+1) := by nlinarith only [primeBound,hP]
+    have h2' : (15*m+1)*K < N*N := by
+      have ha := Nat.mul_le_mul_right K hbig
+      have hb := Nat.mul_lt_mul_of_pos_left (show 100*K < N by omega) (show 0 < N by omega)
+      nlinarith only [ha,hb]
+    calc
+      (3*X+1)*K ≤ (P.card*(15*m+1))*K := Nat.mul_le_mul_right K h1
+      _ = P.card*((15*m+1)*K) := Nat.mul_assoc _ _ _
+      _ < P.card*(N*N) := Nat.mul_lt_mul_of_pos_left h2' hP
+  have maps : ∀ w ∈ S, total w ∈ T := by
+    intro w hw
+    exact Finset.mem_range.mpr (by have h := (point hw).2.2.2.2; omega)
+  obtain ⟨n,_,h⟩ := Finset.exists_lt_card_fiber_of_mul_lt_card_of_maps_to maps
+    (show T.card*K < S.card by simpa only [T,Finset.card_range,cardS] using hscale)
+  obtain ⟨v,hv⟩ := Finset.card_pos.mp (Nat.zero_lt_of_lt h)
+  obtain ⟨hvs,hvn⟩ := Finset.mem_filter.mp hv
+  have hn := (point hvs).2.2.2.1
+  refine ⟨n,by omega,S.filter fun w => total w = n,h,?_⟩
+  intro w hw
+  obtain ⟨hws,hwn⟩ := Finset.mem_filter.mp hw
+  obtain ⟨hwit,hs,ht,_⟩ := point hws
+  exact ⟨hwn ▸ hwit,hs,ht⟩
+
+end A154258.Multiplicity
+
+#print axioms A154258.Multiplicity.unbounded_multiplicity
