@@ -1,7 +1,9 @@
-# [batch] Erdős 30: finite repair of modular Sidon sets
+# [batch] Erdős 30 finite repair of modular Sidon sets
 
-This batch adds a reduction of the positive modular packing step Erdos30.erdos_30.R3.H2.R1.H2 and proves its finite repair hypothesis. Given an ordinary Sidon set in [0,M), mark the smaller difference in each pair of positive differences adding to M. Deleting the upper endpoints costs at most one mark per recorded pair. The survivors project to a Sidon set in ZMod M. The second hypothesis asks for sufficiently dense integer rulers after this loss. The asymptotic construction and Erdős 30 itself remain open.
+For `Erdos30.erdos_30.R3.H2.R1.H2`, this batch adds a reduction and proves its finite repair hypothesis. For an integer Sidon set in `[0,M)`, mark the smaller difference in each pair of positive differences summing to `M`. Removing the associated upper endpoints eliminates modular collisions. The cost is bounded by the number of recorded pairs. The remaining hypothesis asks for integer rulers of sufficient density after this loss. The asymptotic density assertion and Erdős 30 remain open.
 
-Both submissions passed unmodified upstream tools/check.sh against 3bf18c2d22a8ab118badefe93d435c9c5a10e749 on Lean 4.33.1, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53, mathlib 0df444a360eaa60ab8c11dca51a86af692955474, with exit 0, exact signatures and no unapproved axioms.
+W72 authored both files. The pushed commit `6ece55d5918a401d9136e10ab5232ea1d7aff2a2` has parent `4b92c93980b3ac553888b68c30f12eabfc71ceeb` and changes exactly the reduction and child proof. Each passed the unchanged upstream `tools/check.sh` on this fork head under Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53` and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Both exit codes were zero.
 
-[Checker run](https://github.com/tharunekam/math-work/actions/runs/47483701725) · [Raw verdicts, commands, versions and digests](https://github.com/tharunekam/math-work/tree/e55e48a29cf0f9bf5bf15c55022645e6badb69b6/research/math-fleet/workers/w72/verification/47483701725)
+[Exact fork-head checker](https://github.com/tharunekam/math-work/actions/runs/47490340437/job/145581392699) · [Clean-base checker transcripts and proof digests](https://github.com/tharunekam/math-work/blob/bbd30800539b1cbf9295ca7b16918c1ffffbd4fc/research/math-fleet/workers/w72/verification/47489455601/receipt.json)
+
+[Archived fork-head commands, versions, raw verdicts and source digests](https://github.com/tharunekam/math-work/blob/3689138b3238b6c4f69f243c57c1a2e36eae8ea1/research/math-fleet/workers/w72/verification/47490340437/receipt.json)
