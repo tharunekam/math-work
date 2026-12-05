@@ -34,17 +34,50 @@ struct Search {
         // The uncovered intervals on each event row have to be tiled by
         // distinct remaining rectangles crossing that row.
         int y = *std::min_element(height.begin(),height.end());
+        int max_width[MaxSide+1] = {};
+        int width_demand[MaxSide+1] = {};
+        int height_demand[MaxSide+1] = {};
+        int supply[MaxSide+1] = {};
+        for (int h : height) height_demand[side-h] += side-h;
+        int previous_width = 0;
         for (int row=y; row<side; ++row) {
-            if (!events[row]) continue;
-            int width=0;
-            for (int h:height) {
-                if (h<=row) ++width;
-                else {
+            if (!events[row]) {
+                max_width[row] = previous_width;
+                continue;
+            }
+            int top = row+1;
+            while (top<side && !events[top]) ++top;
+            int width = 0;
+            int widest = 0;
+            for (int x=0; x<=side; ++x) {
+                if (x<side && height[x]<=row) {
+                    ++width;
+                } else if (width) {
                     if (!lengths[width]) return 0;
-                    width=0;
+                    width_demand[width] += width*(top-row);
+                    widest = std::max(widest,width);
+                    width = 0;
                 }
             }
-            if (!lengths[width]) return 0;
+            previous_width = max_width[row] = widest;
+        }
+        for (unsigned i=0; i<tiles.size(); ++i) {
+            if (!(mask & (1u<<i))) continue;
+            int a=tiles[i].w, b=tiles[i].h;
+            // Sliding a tile to the top preserves feasibility in a skyline.
+            bool fits = b<=side && max_width[side-b]>=a;
+            fits |= a<=side && max_width[side-a]>=b;
+            if (!fits) return 0;
+            supply[std::min(a,b)] += a*b;
+        }
+        // Every cell in a narrow horizontal (respectively vertical) interval
+        // has to be covered by a tile whose shorter side fits that interval.
+        int area_available=0, horizontal=0, vertical=0;
+        for (int span=1; span<=side; ++span) {
+            area_available += supply[span];
+            horizontal += width_demand[span];
+            vertical += height_demand[span];
+            if (std::max(horizontal,vertical)>area_available) return 0;
         }
         int x = std::find(height.begin(),height.end(),y)-height.begin();
         int end=x;
