@@ -26,4 +26,19 @@ theorem localized_difference_constraint {κ : Type*} (n : ℕ) (J : Finset κ)
   exact_mod_cast Erdos1191Research.residue_bin_population_sq_sum
     (range n) J A hA W D hsub hdisj hallowed
 
+/-- A previously placed block already represents every gap in `U`.
+If each new cell has positive differences in `D`, its available gaps lie in
+`D \\ U`. Summing over cells bounds the total number of new marks. -/
+theorem finite_extension_bound {ι : Type*} (I : Finset ι) (A F D U : Finset ℕ)
+    (hA : IsSidon (A : Set ℕ)) (W : ι → Finset ℕ) (hF : F ⊆ A)
+    (hsub : ∀ i ∈ I, W i ⊆ A) (hdisj : (I : Set ι).PairwiseDisjoint W)
+    (hold : ∀ i ∈ I, Disjoint (W i) F)
+    (hallowed : ∀ i ∈ I, ∀ a ∈ W i, ∀ b ∈ W i, b < a → a - b ∈ D)
+    (hused : ∀ d ∈ U, ∃ a ∈ F, ∃ b ∈ F, b < a ∧ a - b = d) :
+    (∑ i ∈ I, (W i).card) ^ 2 ≤
+      I.card * (2 * (D \ U).card + ∑ i ∈ I, (W i).card) :=
+  Erdos1191Research.population_sq_le_of_pair_budget I (fun i => (W i).card) _
+    (Erdos1191Research.disjoint_window_fresh_differences I A hA W D F U hF
+      hsub hdisj hold hallowed hused)
+
 end W69Finite

@@ -60,7 +60,11 @@ for filename, names in manifest.items():
         audit = run(["lake", "env", "bash", "-c",
                      'export LEAN_PATH="$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}"; exec lean W69Audit.lean'])
         file_result["audit"] = audit
-        file_result["passed"] = audit["exit"] == 0 and verify_axioms(audit["output"], names)
+        file_result["passed"] = (
+            not compile_result["output"].strip()
+            and audit["exit"] == 0
+            and verify_axioms(audit["output"], names)
+        )
     else:
         file_result["passed"] = False
     report["files"][filename] = file_result

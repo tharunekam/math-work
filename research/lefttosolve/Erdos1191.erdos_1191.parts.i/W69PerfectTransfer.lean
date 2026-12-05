@@ -47,7 +47,7 @@ theorem perfect_difference_threshold_transfer (A P err : ℕ → ℝ) {c d : ℝ
   have hratio : (1 - 2 / (n : ℝ)) / 3 ≤ (m : ℝ) / n := by
     calc
       (1 - 2 / (n : ℝ)) / 3 = (((n : ℝ) - 2) / 3) / n := by
-        field_simp [hn0.ne'] <;> ring
+        field_simp [hn0.ne']
       _ ≤ (m : ℝ) / n := div_le_div_of_nonneg_right (by linarith) hn0.le
   have hscale : Real.sqrt ((m : ℝ) / n) * criticalScale n ≤ criticalScale m := by
     unfold criticalScale

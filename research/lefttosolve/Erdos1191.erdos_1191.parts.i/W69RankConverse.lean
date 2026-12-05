@@ -91,7 +91,7 @@ theorem escaping_dyadic_marks_of_liminf_zero (a : ℕ → ℕ) (ha : StrictMono 
       _ < (8 * (d : ℝ)) * (e ^ 2 * x) := mul_lt_mul_of_pos_left hsquare (by positivity)
       _ = (x : ℝ) * Real.log 2 := by
         rw [heq]
-        field_simp [hdR.ne'] <;> ring
+        field_simp [hdR.ne']
   have ht : (d : ℝ) * k * ((2 : ℝ) ^ k) ^ 2 < x := by
     by_contra! hle
     exact (not_lt_of_ge (mul_le_mul_of_nonneg_right hle hl2.le)) hl
