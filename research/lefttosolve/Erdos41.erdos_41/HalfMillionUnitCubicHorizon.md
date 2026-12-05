@@ -42,6 +42,12 @@ Merge adjacent buckets whenever the left mass divided by its width is smaller th
 \]
 Only positivity and monotonicity of this test are needed. The search for a good test does not enter the mathematical inference.
 
+## Fully discrete interpretation
+
+All assertions above also hold on the integer lattice without an integral over real variables. Set $V(t)=h^{-1}\sum_{i,j}v_{ij}1_{\{1,\ldots,h\}}(t-a_i-a_j)$ for $t\in\mathbb Z$, and put $H=\sum_t V(t)^2$. Two integer translates of $\{1,\ldots,h\}$ overlap in exactly $(h-|d|)_+$ sites, yielding the same kernel. The sum over positive old gaps of $(h-d)_+$ equals $\sum_{r=0}^{h-1}F(r)$. The bound on $F(r)$ therefore gives the same stated upper bound, with a possible reduction from $h^2$ to $h(h-1)$ in the intermediate arithmetic.
+
+Every bucket of integer endpoints $b_0<b_1$ consists of $b_0<t\le b_1$ and has exactly $b_1-b_0$ sites. The four smoothing subblocks each have exactly $h/4$ sites. Since the values being smeared are nonnegative, all target sites are positive and below the last endpoint. The exact finite Cauchy–Schwarz inequality applies to the two finite arrays $V(t)$ and $g(t)$. It gives the identical lower bound $16H\ge L_{16}$, with precisely the bucket widths and masses computed by the verifier.
+
 ## Exact replay
 
 | Quantity | Value |
