@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import time
 import zipfile
 
 REPO="tharunekam/math-work"
@@ -37,8 +38,16 @@ def main():
     prior=durable/"cuts015-022.zip"
     if sha(prior)!="011dfcecf558c81856ab6526f9b34b2564946cc9ff3454f40124ed869ea03598":
         raise ValueError("Changed prior signed artifact")
-    next_ar=api(f"actions/runs/{REST}/artifacts")["artifacts"]
-    selected=[x for x in next_ar if x["name"]=="green17-kernel-023-220" and not x["expired"]]
+    selected=[]
+    for attempt in range(60):
+        next_ar=api(f"actions/runs/{REST}/artifacts")["artifacts"]
+        selected=[x for x in next_ar if x["name"]=="green17-kernel-023-220" and not x["expired"]]
+        if len(selected)==1:
+            break
+        run=api(f"actions/runs/{REST}")
+        if run["status"]=="completed" and run["conclusion"]!="success":
+            raise ValueError(f"Required disjoint run {REST} finished {run['conclusion']}")
+        time.sleep(15)
     if len(selected)!=1:
         raise ValueError("The complete disjoint 023–220 artifact is required")
     rest=download(selected[0])

@@ -1,0 +1,85 @@
+name: Link W117 complete eight-seed certificate to the original CNF
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-green17-eight-link.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/chunk-verification
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Verify numerical archives and check the entire dependency DAG
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_EXE="$(lean --print-prefix)/bin/lean"
+          cd ../evidence
+          python3 research/math-fleet/workers/w117/chunk-verification/link_inputs.py
+          cd link-evidence/objects
+          export LEAN_PATH="$PWD"
+          { time "$LEAN_EXE" -Dexponentiation.threshold=1024 -j 1 -M 4200 -s 32768 -o GreenEight.olean GreenEight.lean; } 2>&1 | tee ../GreenEight.check.log
+          grep -F "'GreenHitting.eightRedImpossible' depends on axioms:" ../GreenEight.check.log
+          if grep -E 'warning:|error:|sorryAx|Lean.ofReduceBool' ../GreenEight.check.log; then exit 1; fi
+          sha256sum GreenEight.lean GreenEight.olean > ../root-objects.txt
+      - name: Bind the unchanged W02 original-formula eight-seed theorem
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 evidence/research/math-fleet/workers/w117/chunk-verification/extract_original_bridge.py evidence/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4 formal
+          cp evidence/link-evidence/objects/ExactOriginalEight.lean formal/
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD:$PWD/../evidence/link-evidence/objects:$LEAN_PATH"; for module in KernelBridge OriginalBridge ExactOriginalEight; do { time lean -Dexponentiation.threshold=1024 -j 1 -M 4200 -s 32768 -o "$module.olean" "$module.lean"; } 2>&1 | tee "$module.check.log"; if grep -E "warning:|error:|sorryAx|Lean.ofReduceBool" "$module.check.log"; then exit 1; fi; done'
+          grep -F "'GreenHitting.eight_excluded' depends on axioms:" ExactOriginalEight.check.log
+          sha256sum KernelBridge.{lean,olean} OriginalBridge.{lean,olean} ExactOriginalEight.{lean,olean} >> ../evidence/link-evidence/root-objects.txt
+          (cd ../evidence/link-evidence/objects && tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cJf ../linked-cut-objects.tar.xz *.olean)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w117-complete-eight-seed-proof
+          path: |
+            lean-version.txt
+            evidence/link-evidence/provenance.json
+            evidence/link-evidence/root-objects.txt
+            evidence/link-evidence/GreenEight.check.log
+            evidence/link-evidence/objects/*.json
+            evidence/link-evidence/objects/GreenEight.lean
+            evidence/link-evidence/objects/GreenEight.olean
+            evidence/link-evidence/local-pilot.zip
+            evidence/link-evidence/linked-cut-objects.tar.xz
+            formal/*.check.log
+            formal/KernelBridge.olean
+            formal/OriginalBridge.*
+            formal/ExactOriginalEight.*
