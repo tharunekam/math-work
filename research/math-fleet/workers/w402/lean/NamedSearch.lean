@@ -58,14 +58,14 @@ theorem placement_degree {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableR
             simpa only [f, name_at _ _ inRange, List.get_eq_getElem] using eq
           exact h (congrArg Fin.val (injective eq'))
         apply ordinary
-        · exact fun eq => left ⟨0, by simp⟩ (by omega) (eq.trans pair.1.symm)
-        · exact fun eq => left ⟨1, by simp⟩ (by omega) (eq.trans pair.2.symm)
+        · exact fun eq => left ⟨0, by simp⟩ (by change i ≠ 0; omega) (eq.trans pair.1.symm)
+        · exact fun eq => left ⟨1, by simp⟩ (by change i ≠ 1; omega) (eq.trans pair.2.symm)
 
 theorem name_append {V : Type*} (xs : List V) (a w : V) {j : ℕ} (hj : j < xs.length) :
     name (xs ++ [w]) a j = name xs a j := by simp only [name, List.getElem?_append_left hj]
 
 theorem name_fresh {V : Type*} (xs : List V) (a w : V) :
-    name (xs ++ [w]) a xs.length = w := by simp [name, List.getElem?_append_right]
+    name (xs ++ [w]) a xs.length = w := by simp [name]
 
 /-- A row may branch on one additional edge, preserving all its old positive edges.
 The optional final branch appends one fresh name, even when the ambient order is unknown. -/
@@ -83,7 +83,9 @@ theorem resolve_row {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
     ⟨w, member, edge, unused⟩ | ⟨w, _, edge, _, distinct, space⟩
   · obtain ⟨j, hj, hjw⟩ := index_of_mem xs a member
     have valid : j < n := s.size ▸ hj
-    have adj : G.Adj (f i) (f j) := hjw.symm ▸ edge
+    have adj : G.Adj (f i) (f j) := by
+      rw [show f j = w from hjw]
+      exact edge
     have diff : j ≠ i := by rintro rfl; exact adj.ne rfl
     have unseen : j ∉ seen := fun h => unused (List.mem_map.mpr ⟨j, h, hjw⟩)
     apply old j valid diff unseen
