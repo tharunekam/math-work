@@ -46,10 +46,14 @@ theorem unbounded_five (B : ℕ) :
   obtain ⟨hm,hp⟩ := integerRoots (k:ℤ) (l:ℤ) hZ
   have sm : IsSquare (value t m) := by
     apply fromInt _ (3888*(k:ℤ)^3-720*(k:ℤ)^2*l+3726*(k:ℤ)^2-498*(k:ℤ)*l+1209*k-87*l+132)
-    convert hm using 1 <;> simp [value,t,m,Nat.cast_sub sub_ok] <;> ring
+    convert hm using 1
+    simp [value,t,m,Nat.cast_sub sub_ok]
+    ring
   have sp : IsSquare (value t p) := by
     apply fromInt _ (3888*(k:ℤ)^3+720*(k:ℤ)^2*l+4446*(k:ℤ)^2+498*(k:ℤ)*l+1707*k+87*l+219)
-    convert hp using 1 <;> simp [value,t,p] <;> ring
+    convert hp using 1
+    simp [value,t,p]
+    ring
   have st : IsSquare (value t t) := ⟨(t+1)*(3*t+1)*(4*t+1), by unfold value; ring⟩
   have sq : IsSquare (value t (4*t+1)) :=
     ⟨4*(2*t+1)*(3*t+1)*(4*t+3), by unfold value; ring⟩
@@ -73,6 +77,28 @@ theorem unbounded_five (B : ℕ) :
     · exact ⟨by change 0 < p; omega,sp⟩
     · exact ⟨by change 0 < z; omega,sz⟩
 
+
+/-- The five-input lower bound in the exact finite-product and cardinality conventions
+of the registered question. -/
+theorem registered_lower_bound :
+    ∃ a : Fin 3 → ℕ, Function.Injective a ∧ (∀ i, 0 < a i) ∧
+      5 ≤ {x : ℕ | 0 < x ∧ IsSquare (∏ i, (a i * x + 1))}.encard := by
+  obtain ⟨t,_,h₁,h₂,x,hx,hs⟩ := unbounded_five 0
+  let a : Fin 3 → ℕ := ![1,12*t+7,12*t^2+19*t+8]
+  refine ⟨a,?_,?_,?_⟩
+  · intro i j he
+    fin_cases i <;> fin_cases j <;> dsimp [a] at he ⊢ <;> first | rfl | omega
+  · intro i
+    fin_cases i <;> dsimp [a] <;> omega
+  · have sub : Set.range x ⊆ {n : ℕ | 0 < n ∧ IsSquare (∏ i, (a i * n + 1))} := by
+      rintro n ⟨i,rfl⟩
+      obtain ⟨pos,sq⟩ := hs i
+      refine ⟨pos,?_⟩
+      simpa [a,value,Fin.prod_univ_succ,Nat.mul_assoc] using sq
+    simpa using hx.encard_range.trans (Set.encard_le_encard sub)
+
 end MO511399.Sadowski
 
 #print axioms MO511399.Sadowski.unbounded_five
+
+#print axioms MO511399.Sadowski.registered_lower_bound
