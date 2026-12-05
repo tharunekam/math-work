@@ -73,6 +73,8 @@ class Ledger:
             raise a.GraphError("head_rejected")
         if effect in {"uncertain", "denied"}:
             raise a.GraphError(effect)
+        if effect == "stale_without_movement":
+            raise a.provider_error(200, {"errors": [{"type": "STALE_DATA"}]})
         assert raw == d.evaluate(self, self.inner, NOW)[1]["content"].encode()
         self.advance(raw, title)
         applied = self.o
@@ -147,6 +149,38 @@ class Tests(unittest.TestCase):
             g.effects = [status]
             self.assertEqual(g.transact()["decision"], status)
             self.assertEqual(len(g.calls), 1)
+
+    def test_reported_stale_requires_actual_movement(self):
+        g = Ledger()
+        g.effects = ["stale_without_movement"]
+        r = g.transact()
+        self.assertEqual((r["decision"], r["observed_head"]), ("uncertain", g.o))
+        self.assertEqual(r["provider"]["graphql_code"], "STALE_DATA")
+        self.assertEqual(len(g.calls), 1)
+
+    def test_provider_diagnostics_are_sanitized(self):
+        secret = "unit-test-sensitive-marker"
+        for status, reply, reason, code in [
+            (403, {"message": "Forbidden: " + secret}, "denied", None),
+            (200, {"errors": [{"type": "UNPROCESSABLE", "message": "Protected branch " + secret}]},
+             "denied", "UNPROCESSABLE"),
+            (200, {"errors": [{"extensions": {"code": "STALE_DATA"}, "message": secret}]},
+             "head_rejected", "STALE_DATA"),
+            (200, {"errors": [{"type": "CONFLICT", "message": "Expected branch to point to " + secret}]},
+             "head_rejected", "CONFLICT"),
+            (200, {"errors": [{"type": secret, "message": "Argument contains " + secret}]},
+             "uncertain", "OTHER"),
+            (500, {"errors": [{"type": "STALE_DATA", "message": secret}]}, "uncertain", "STALE_DATA"),
+            (200, {"errors": [{"type": "STALE_DATA"}, {"type": "FORBIDDEN"}]},
+             "denied", "FORBIDDEN,STALE_DATA"),
+            (200, {"errors": [{"type": "STALE_DATA"}, {"type": "INTERNAL"}]},
+             "uncertain", "INTERNAL,STALE_DATA"),
+        ]:
+            e = a.provider_error(status, reply)
+            self.assertEqual((e.reason, e.provider["http_status"], e.provider["graphql_code"]),
+                             (reason, status, code))
+            self.assertNotIn(secret.lower(), json.dumps(e.provider).lower())
+            self.assertTrue(e.provider["message"])
 
     def test_post_apply_legacy_overlap_is_reported(self):
         g = Ledger()

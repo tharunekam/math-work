@@ -29,9 +29,65 @@ def load_driver(path):
 
 
 class GraphError(Exception):
-    def __init__(self, reason):
+    def __init__(self, reason, status=None, code=None, message=None):
         super().__init__(reason)
         self.reason = reason
+        self.provider = {"http_status": status, "graphql_code": code, "message": message}
+
+
+def provider_error(status, reply):
+    """Classify provider diagnostics into fixed public phrases without echoing response text."""
+    errors = reply.get("errors") if isinstance(reply, dict) else None
+    if not isinstance(errors, list) or not errors:
+        errors = [reply]
+    errors = [e for e in errors if isinstance(e, dict)]
+    denied_codes = {"FORBIDDEN", "UNAUTHORIZED", "RATE_LIMITED"}
+    known_codes = denied_codes | {"BAD_USER_INPUT", "CONFLICT", "UNPROCESSABLE", "STALE_DATA",
+                                  "VALIDATION_FAILED", "GRAPHQL_VALIDATION_FAILED", "NOT_FOUND",
+                                  "INTERNAL", "SERVICE_UNAVAILABLE", "UNDEFINEDFIELD"}
+    codes, summaries, stale = set(), [], []
+    denied = status in {401, 403, 429}
+    for error in errors:
+        extra = error.get("extensions") or {}
+        code = str(error.get("type") or (extra.get("code") if isinstance(extra, dict) else "") or "").upper()
+        if code:
+            codes.add(code if code in known_codes else "OTHER")
+        msg = str(error.get("message", "")).lower()
+        denied_here = code in denied_codes or re.search(
+            r"permission|forbidden|unauthori[sz]ed|not accessible|protected branch|branch protection|"
+            r"protected ref|repository rule|ruleset|push restriction|required status check|required pull request|"
+            r"required review|write access|cannot push|signed commits|repository policy|rate limit", msg)
+        parent_moved = code == "STALE_DATA" or re.search(
+            r"expected.{0,90}(head|branch|ref).{0,120}(point|current|was|changed|match)|"
+            r"(head|branch|ref).{0,90}(changed|advanced|does not match|is at).{0,90}expected|"
+            r"expectedheadoid.{0,80}(mismatch|does not match|out.of.date)|"
+            r"expected.{0,60}to (?:be |match )?(?:the )?current (?:head|oid)", msg)
+        stale.append(bool(parent_moved))
+        denied = denied or bool(denied_here)
+        if denied_here:
+            summary = "Authorization, repository rule or rate limit rejected the write"
+        elif parent_moved:
+            summary = "Provider rejected an outdated reference"
+        elif "user-agent" in msg or "user agent" in msg:
+            summary = "Provider rejected the HTTP user agent"
+        elif "schema" in msg or "field" in msg or "variable" in msg or "argument" in msg:
+            summary = "GraphQL schema or input validation failed"
+        elif "not found" in msg or "resolve to" in msg:
+            summary = "Provider could not resolve the requested object"
+        elif "too large" in msg or "size" in msg:
+            summary = "Provider reported a size limit"
+        elif "ref" in msg or "branch" in msg:
+            summary = "Provider reported a branch or reference error"
+        elif "commit" in msg or "file" in msg:
+            summary = "Provider reported a commit or file error"
+        else:
+            summary = "Unrecognized provider rejection"
+        if summary not in summaries:
+            summaries.append(summary)
+    stale_rejection = stale and all(stale) and status is not None and status < 500
+    reason = "denied" if denied else "head_rejected" if stale_rejection else "uncertain"
+    return GraphError(reason, status, ",".join(sorted(codes)) or None,
+                      ". ".join(summaries) or "Provider returned no structured diagnostic")
 
 
 def commit(reader, d, parent, raw, title):
@@ -44,31 +100,32 @@ def commit(reader, d, parent, raw, title):
                   headers={"Authorization": "Bearer " + reader.token,
                            "Content-Type": "application/json", "Accept": "application/json"},
                   data=json.dumps({"query": MUTATION, "variables": variables}).encode())
+    status = None
     try:
         with reader.opener.open(req, timeout=25) as resp:
+            status = getattr(resp, "status", 200)
             raw_response = resp.read(65537)
         if len(raw_response) > 65536:
-            raise GraphError("uncertain")
+            raise GraphError("uncertain", status, message="Response exceeded the size limit")
         reply = json.loads(raw_response)
     except HTTPError as exc:
-        raise GraphError("denied" if exc.code in {401, 403} else "uncertain") from exc
+        try:
+            data = exc.read(65537)
+            body = json.loads(data) if len(data) <= 65536 else None
+        except (OSError, ValueError):
+            body = None
+        raise provider_error(exc.code, body) from exc
     except (URLError, TimeoutError, OSError, ValueError) as exc:
-        raise GraphError("uncertain") from exc
-    errors = reply.get("errors", [])
-    if errors:
-        if any(e.get("type") in {"FORBIDDEN", "UNAUTHORIZED", "RATE_LIMITED"} for e in errors):
-            raise GraphError("denied")
-        # Retry only a rejection specifically identifying the expected head.
-        moved = all(re.search(r"expected.{0,100}(branch|head|ref)|(branch|head|ref).{0,100}expected",
-                              str(e.get("message", "")), re.I) for e in errors)
-        raise GraphError("head_rejected" if moved else "uncertain")
+        raise GraphError("uncertain", status, message="Transport error or unreadable JSON response") from exc
+    if not isinstance(reply, dict) or reply.get("errors"):
+        raise provider_error(status, reply)
     try:
         node = reply["data"]["createCommitOnBranch"]["commit"]
         d.require(d.SHA.fullmatch(node["oid"]) and node["parents"]["nodes"] == [{"oid": parent}],
                   "unexpected mutation commit")
         return node["oid"]
     except (KeyError, TypeError, ValueError) as exc:
-        raise GraphError("uncertain") from exc
+        raise GraphError("uncertain", status, message="Response did not identify the expected commit and parent") from exc
 
 
 def locate(reader, d, parent, title, expected_blob):
@@ -117,11 +174,14 @@ def apply_request(d, reader, request, request_oid, emit, mutation=commit, now=No
         try:
             oid = mutation(reader, d, parent, raw, title)
         except GraphError as err:
+            receipt["provider"] = err.provider
             oid = locate(reader, d, parent, title, receipt["new_blob"])
             if oid is None:
-                receipt.update(decision=err.reason)
+                current = reader.head(d.OPERATIONS[0])
+                reason = "uncertain" if err.reason == "head_rejected" and current == parent else err.reason
+                receipt.update(decision=reason, observed_head=current)
                 emit(receipt)
-                if err.reason == "head_rejected" and reader.head(d.OPERATIONS[0]) != parent:
+                if reason == "head_rejected":
                     continue
                 return receipt
         committed = reader.file(d.OPERATIONS[1], oid)
