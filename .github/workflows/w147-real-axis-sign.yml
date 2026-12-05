@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w147-real-axis-sign.yml
       - research/math-fleet/workers/w147/analytic/WPRealAxisSign.lean
+      - research/math-fleet/workers/w147/analytic/WPVerticalBounds.lean
   workflow_dispatch:
 permissions:
   contents: read
@@ -61,7 +62,7 @@ jobs:
           assert lines[0]==b"namespace A5Anchor\n" and lines[-1]==b"end A5Anchor\n"
           Path("modules/PriorCoefficientOne.lean").write_bytes(b"import AcceptedAbscissa\n\n"+b"".join(lines))
           PYTHON
-          cp worker/research/math-fleet/workers/w147/analytic/{WPReciprocal,WPReflection,WPRealAxisSign}.lean modules/
+          cp worker/research/math-fleet/workers/w147/analytic/{WPReciprocal,WPReflection,WPRealAxisSign,WPVerticalBounds}.lean modules/
           git -C worker rev-parse HEAD > results/worker-commit
           git -C upstream-prior rev-parse HEAD > results/upstream-prior-commit
           cp provider/provider-oleans.sha256 results/
@@ -77,22 +78,28 @@ jobs:
           export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
           cd ../modules
           sha256sum *.lean > ../results/source-sha256.txt
-          for module in PriorCoefficientOne WPReflection WPReciprocal WPRealAxisSign; do
+          for module in PriorCoefficientOne WPReflection WPReciprocal; do
             /usr/bin/time -v -o "../results/$module.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"
           done
+          failed=0
+          for module in WPRealAxisSign WPVerticalBounds; do
+            if ! /usr/bin/time -v -o "../results/$module.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$module.log"; then failed=1; fi
+          done
+          test "$failed" = 0
           sha256sum *.olean > ../results/module-sha256.txt
-          cp {PriorCoefficientOne,WPReflection,WPReciprocal,WPRealAxisSign}.olean ../results/
+          cp {PriorCoefficientOne,WPReflection,WPReciprocal,WPRealAxisSign,WPVerticalBounds}.olean ../results/
           cp PriorCoefficientOne.lean ../results/
 
           python3 - <<'PY'
           from pathlib import Path
-          lines=Path('../results/WPRealAxisSign.log').read_text().splitlines()
-          for name in ('positive_on_real_ray','leading_positive_iff_right'):
-              matches=[l for l in lines if l.startswith("'WPRealAxisSign."+name+"'")]
-              assert len(matches)==1, (name,matches)
-              line=matches[0]
-              axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
-              assert set(axioms) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+          for module,names in {'WPRealAxisSign': ('positive_on_real_ray','leading_positive_iff_right'), 'WPVerticalBounds': ('norm_le_absoluteMass','uniform_bounds')}.items():
+              lines=Path('../results/'+module+'.log').read_text().splitlines()
+              for name in names:
+                  matches=[l for l in lines if l.startswith("'"+module+"."+name+"'")]
+                  assert len(matches)==1, (name,matches)
+                  line=matches[0]
+                  axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
+                  assert set(axioms) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
