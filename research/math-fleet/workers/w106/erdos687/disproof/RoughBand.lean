@@ -176,6 +176,7 @@ theorem eventually_ceil_band_card_le (ε : ℝ) (hε : 0 ≤ ε) :
     _ = _ := by field_simp [hxlog.ne']; ring
 
 #print axioms band_card_le_smooth_add_pi
-#print axioms eventually_band_card_le\n#print axioms eventually_ceil_band_card_le
+#print axioms eventually_band_card_le
+#print axioms eventually_ceil_band_card_le
 
 end W106.RoughBand

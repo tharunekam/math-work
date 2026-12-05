@@ -22,6 +22,18 @@ $$
 $$
 The row caps need not be attained, and sites may repeat residues at every late prime. With $s=\log 2$ the exponent coefficient is $\log 2-R$. When $0<R<1$, choosing $s=\log(1/R)$ gives the larger coefficient $-\log R-1+R$. If there are no late primes, complete coverage requires $m=0$.
 
+## An integer proof using assignment weights
+
+The argument also has a proof using only natural-number sums and powers, plus a single elementary induction. For $L\ge1$ and $0\le h\le L$,
+$$
+ (1+1/(2L))^h\le 1+h/L.
+$$
+At $h=0$ both sides equal one. At the inductive step the product of $1+h/L$ by $1+1/(2L)$ is at most $1+(h+1)/L$ because $h\le L$. Let $F$ be the late primes, $k=|F|$ and $C$ the number of covering residue assignments. Give an assignment $a$ the integer weight $w(a)=\prod_{p\in F}(L+H_p(a_p))$. The sum of the weights over **all** assignments equals $\prod_{p\in F}(pL+m)$ by distributivity, since $\sum_{r\bmod p}H_p(r)=m$. On every cover the preceding induction gives $w(a)\ge L^k(1+1/(2L))^m$. Summing only over the covers and clearing denominators proves
+$$
+ \boxed{C(2L+1)^mL^k\le(2L)^m\prod_{p\in F}(pL+m).}
+$$
+Since $L\log(1+1/(2L))\ge L/(2L+1)\ge1/3$, the conditional probability is at most $\exp[-(1/3-R)m/L]$. The elementary Chebyshev estimate in the proof below has $\limsup R<1/3$, which is sufficient for the same equivalence. The sharper choice $s=\log2$ above also gives an integer estimate by raising to the $L$-th power before exponentiating the product: $2^mL^{kL}C^L\le(\prod_{p\in F}(pL+m))^L$.
+
 ## The bounded-differences alternative
 
 Let $W$ be the number of residual sites after all the tail rows. The conditional mean equals $\mu=m\prod_{z<p\le X}(1-1/p)$. Altering the residue of $p$ changes $W$ by at most $c_p=\lceil N/p\rceil$. Indeed, with every other row fixed, $W$ is the size left by them minus the number in one chosen class of $p$. The differences of those row counts are bounded by the largest one; no factor two enters. Conditioning successively on the residue coordinates gives a Doob martingale whose conditional increment at $p$ has support in an interval of width at most $c_p$: for any two choices of that residue the conditional expectations over the remaining choices differ by at most $c_p$. Hoeffding's lemma applied conditional on the preceding coordinates bounds its negative exponential moment by $\exp(s^2c_p^2/8)$. Multiplying the conditional bounds, using Markov on zero survivors, and choosing $s=4\mu/\sum_p c_p^2$ gives

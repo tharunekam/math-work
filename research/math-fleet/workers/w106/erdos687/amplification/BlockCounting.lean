@@ -1,6 +1,10 @@
 module
 
-public import Mathlib
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Fintype.Perm
+public import Mathlib.Data.Fintype.BigOperators
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Tactic.ByContra
 
 public section
 
@@ -59,6 +63,13 @@ noncomputable def coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
   classical
   exact univ.filter (fun a => ∀ t, ∃ i, a i = row i t)
 
+@[simp] theorem mem_coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
+    [∀ i, Fintype (Colour i)] (row : (i : Fin m) → Fin m → Colour i)
+    (a : (i : Fin m) → Colour i) :
+    a ∈ coveringAssignments row ↔ ∀ t, ∃ i, a i = row i t := by
+  classical
+  simp [coveringAssignments]
+
 /-- For m selected rows, each injective on the m sites, all m! permutations
 give distinct full coverings. The rows may have different alphabets. -/
 theorem factorial_le_coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
@@ -92,8 +103,8 @@ theorem factorial_le_coveringAssignments_mul_caps {m : ℕ} {Colour : Fin m → 
   let E := coveringAssignments row
   have hf : ∀ σ, f σ ∈ E := by
     intro σ
-    apply mem_filter.mpr
-    refine ⟨mem_univ _, fun t => ?_⟩
+    apply (mem_coveringAssignments row (f σ)).mpr
+    intro t
     obtain ⟨i, hi⟩ := σ.surjective t
     exact ⟨i, congrArg (row i) hi⟩
   have hbound (a : (i : Fin m) → Colour i) :

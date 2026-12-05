@@ -61,6 +61,10 @@ jobs:
           set -eu -o pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           python3 -I "evidence/$PACKET/exact29/verify_exact29.py"
+          python3 -I "evidence/$PACKET/exact31/verify_exact31.py"
+          python3 -I "evidence/$PACKET/frontier/verify.py"
+          python3 -I "evidence/$PACKET/amplification/check_integer_engine.py"
+          python3 -I "evidence/$PACKET/amplification/check_diagonal_tail.py"
           cd formal
           lake env lean --version | tee ../results/lean-version.txt
           failures=0
