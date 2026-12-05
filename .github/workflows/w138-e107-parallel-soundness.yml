@@ -47,6 +47,7 @@ jobs:
       - name: Kernel-check 128 actual learned rows from the retained finite instance
         run: |
           LEAN="$HOME/.elan/bin/lean"
-          "$LEAN" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true -o ParallelComplete.olean verification/w138-e107-solver/ParallelComplete.lean
+          cp verification/w138-e107-solver/ParallelComplete.lean ParallelComplete.lean
+          "$LEAN" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true -o ParallelComplete.olean ParallelComplete.lean
           python3 verification/w138-e107-solver/group_bench.py verification/w138-e107-solver/direct/best1.lrat.gz 0 128 ActualFirstPool.lean ParallelComplete
           time env LEAN_PATH=. "$LEAN" +leanprover/lean4:v4.33.1 -j1 -DwarningAsError=true ActualFirstPool.lean
