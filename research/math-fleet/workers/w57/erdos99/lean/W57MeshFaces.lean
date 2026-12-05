@@ -25,7 +25,7 @@ theorem card_vertices (f : Face) : (vertices f).card = 3 := by
 
 theorem card_incident (z : Index) : (incident z).card = 6 := by
   obtain ⟨i,j⟩ := z
-  simp [incident,Prod.ext_iff]
+  simp [incident,Finset.card_insert_eq_ite,Prod.ext_iff] <;> split_ifs <;> omega
 
 theorem incident_iff (z : Index) (f : Face) : f ∈ incident z ↔ z ∈ vertices f := by
   obtain ⟨x,y⟩ := z
@@ -56,19 +56,19 @@ theorem count_touched (X : Finset Index)
   have hlow (z : Index) (hz : z ∈ X) : 6 ≤ (F.bipartiteAbove edge z).card := by
     have hsub : incident z ⊆ F.bipartiteAbove edge z := by
       intro f hf
-      exact Finset.mem_bipartiteAbove.mpr ⟨Finset.mem_biUnion.mpr ⟨z,hz,hf⟩,hf⟩
+      exact Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨z,hz,hf⟩,hf⟩
     simpa only [card_incident] using Finset.card_le_card hsub
   have hupp (f : Face) (_hf : f ∈ F) : (X.bipartiteBelow edge f).card ≤ 2 := by
     let H := X.bipartiteBelow edge f
     change H.card ≤ 2
     have hsub : H ⊆ vertices f := by
       intro z hz
-      exact (incident_iff z f).mp (Finset.mem_bipartiteBelow.mp hz).2
+      exact (incident_iff z f).mp (Finset.mem_filter.mp hz).2
     by_contra! hlt
     have heq := Finset.eq_of_subset_of_card_le hsub (by rw [card_vertices]; omega)
     have hx (z : Index) (hz : z ∈ vertices f) : z ∈ X := by
       rw [← heq] at hz
-      exact (Finset.mem_bipartiteBelow.mp hz).1
+      exact (Finset.mem_filter.mp hz).1
     exact hfree ⟨f.1,hx _ (by simp [vertices]), horizontal f,hx _ (by simp [vertices]),
       vertical f,hx _ (by simp [vertices]),face_distances f⟩
   have hh : X.card * 6 ≤ F.card * 2 := Finset.card_mul_le_card_mul edge hlow hupp
