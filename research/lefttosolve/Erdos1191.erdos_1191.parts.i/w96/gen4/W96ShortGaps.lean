@@ -139,6 +139,7 @@ theorem affine_extension (F : Finset ℕ) {S : Set ℕ} {B : ℕ}
   have affine : phi 1 (3 + 6*B) (1 + 2*B) = (fun x => (3+6*B)*x+(1+2*B)) := by
     funext x
     simp [phi]
+    omega
   simpa [affine] using hs
 
 end W96ShortGaps
