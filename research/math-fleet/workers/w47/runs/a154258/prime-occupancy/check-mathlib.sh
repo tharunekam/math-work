@@ -4,7 +4,7 @@ src=$1
 out=$(mktemp -d)
 export LEAN_PATH="$out:${LEAN_PATH:-}"
 failed=0
-for rel in multiplicity/{FiniteFibers,FiberBudget,ProductFamilies,FibonacciBounds,DyadicWitnesses,BinomialBudget,IntegralPrimeScale,PrimeSupply} prime-occupancy/{ManyFibers,AdditiveIncidence,PeriodicShiftGrid,PeriodicHeavy,IncidenceBudgets,PrefixDensityBudget,PrefixDensityCore,EveryLargePrefix,ExactPrefixDensity,ResidueData} positive/Positive prime-occupancy/ExactPeriodicHeavy porous-shifts/{PorousBands,LacunaryBands,SumBands,CoreFibonacciPorosity,WindowCorollaries,NatFibPorosity} prime-occupancy/{OccupancyWeights,SeedWindow}; do
+for rel in multiplicity/{FiniteFibers,FiberBudget,ProductFamilies,FibonacciBounds,DyadicWitnesses,FiniteAvoidance,BinomialBudget,IntegralPrimeScale,PrimeSupply} prime-occupancy/{ManyFibers,AdditiveIncidence,PeriodicShiftGrid,PeriodicHeavy,IncidenceBudgets,PrefixDensityBudget,PrefixDensityCore,EveryLargePrefix,ExactPrefixDensity,DiscardSmall,NearPrimeDensity,EveryPrefixNear,ExactNearPrimes,ResidueData} positive/Positive prime-occupancy/ExactPeriodicHeavy porous-shifts/{PorousBands,LacunaryBands,SumBands,CoreFibonacciPorosity,WindowCorollaries,NatFibPorosity} prime-occupancy/{OccupancyWeights,SeedWindow}; do
   name=${rel##*/}
   cp "$src/$rel.lean" "$out/$name.lean"
   printf '\nmodule=%s source_blob=%s\n' "$rel" "$(git hash-object "$out/$name.lean")"
