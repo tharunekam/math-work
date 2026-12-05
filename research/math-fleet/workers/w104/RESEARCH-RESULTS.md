@@ -42,4 +42,4 @@ For n=2p with p≥5 an odd prime and Q=2^p, restricting an exponent to the inver
 
 [Prime-half-degree obstruction](runs/quadratic-census/PRIME-HALF-DEGREE-OBSTACLE.md) · [Exact finite-field derivative moment criterion](runs/derivative-moments/DerivativeMoments.lean)
 
-The universal statement `OMA.S_oeis_a401119.main` is open. No W104 submission, upstream merge or leaderboard credit is recorded for it.
+The universal statement `OMA.S_oeis_a401119.main` is open. The exact four-step reduction passed the official checker and entered the fleet publisher. The same checker subsequently accepted standalone proofs of H1, H2, and H3 against this exact parent. H4 remains open. [Reduction verdict](https://github.com/tharunekam/math-work/actions/runs/47493488366) · [Three accepted child replays](https://github.com/tharunekam/math-work/actions/runs/47494363324) · [Publisher intake](https://github.com/tharunekam/math-work/commit/c671df5425dcbf3f5b0de33ef6452bd7f40942ea)
