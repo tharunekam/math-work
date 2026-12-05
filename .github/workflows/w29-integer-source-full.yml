@@ -1,4 +1,4 @@
-name: W29 integer-source-full research check
+name: W29 arithmetic geometry staged kernel check
 on:
   push:
     branches: [research/math-fleet/w29]
@@ -31,6 +31,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w29/verification-integer-source-full/
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/reduction-candidate/
             /.github/workflows/w29-integer-source-full.yml
       - name: Validate the research-only request
         id: request

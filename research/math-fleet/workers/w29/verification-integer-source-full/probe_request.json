@@ -5,18 +5,52 @@
   "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "target_id": "mo-361229",
   "source_input": "probe.lean",
-  "source_sha256": "68f803b9557df36543df411f2165f2e3052daeb4658c7077edc74916558bd3fd",
+  "source_sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
   "import_module": "OMAStatements.S_mo_361229",
-  "timeout_seconds": 900,
+  "timeout_seconds": 1800,
   "expected_prerequisite": {
     "path": "statements/mo-361229.lean",
     "git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef"
   },
-  "purpose": "Prove the profinite domain transfer unconditionally for every affine integer domain whose fraction field is an arbitrary number field, without auxiliary hypotheses on the target.",
+  "purpose": "Compile the actual H1 arithmetic geometry leaf against the full chain of four immutable staged reduction ancestors, and record their exact outputs and axiom sets.",
   "inspect_target_inventory": true,
   "requested_helper_axiom_reports": [
-    "ProfiniteDomain.FiniteProductMass.domain_of_number_field_fraction",
-    "ProfiniteDomain.FiniteProductMass.domain_of_number_field_embedding",
-    "ProfiniteDomain.FiniteProductMass.domain_of_charZero_dimension_one"
+    "OMA.R_mo_361229_R1.main",
+    "OMA.R_mo_361229_R1_H3_R1.main",
+    "OMA.R_mo_361229_R1_H3_R1_H1_R1.main",
+    "OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.main",
+    "OMA.solution"
+  ],
+  "registration_candidates": [
+    {
+      "path": "reductions/mo-361229.R1.lean",
+      "module": "OMAReductions/R_mo_361229_R1",
+      "root": "OMA.R_mo_361229_R1.main",
+      "sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3"
+    },
+    {
+      "path": "arithmetic/reductions/mo-361229.R1.H3.R1.lean",
+      "module": "OMAReductions/R_mo_361229_R1_H3_R1",
+      "root": "OMA.R_mo_361229_R1_H3_R1.main",
+      "sha256": "d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad"
+    },
+    {
+      "path": "arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.lean",
+      "module": "OMAReductions/R_mo_361229_R1_H3_R1_H1_R1",
+      "root": "OMA.R_mo_361229_R1_H3_R1_H1_R1.main",
+      "sha256": "98c38955c3210815eb4474726f058a33cbe193fb92954546935e390ef9aed5a0"
+    },
+    {
+      "path": "arithmetic/reductions/mo-361229.R1.H3.R1.H1.R1.H1.R1.lean",
+      "module": "OMAReductions/R_mo_361229_R1_H3_R1_H1_R1_H1_R1",
+      "root": "OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.main",
+      "sha256": "9a5070142a67da18b1afd8cbac1837458999a5d4a607b99c59baee4a422783d7"
+    },
+    {
+      "path": "arithmetic/proofs/mo-361229.R1.H3.R1.H1.R1.H1.R1.H1.lean",
+      "module": "GeometryH1",
+      "root": "OMA.solution",
+      "sha256": "f324653a33db9672bf509bbf711d84ed9c37ee0b744ce88826adb7c7decf5851"
+    }
   ]
 }
