@@ -3,6 +3,15 @@ import Mathlib
 -- Adapted from @laurilehtinen's submitted A208242 proofs, PR #157864.
 /-! Cubic repunits of length divisible by three. The descent for X²+3=4Y³ follows N. Tzanakis, On the Diophantine equation x³−3xy²−y³=1 and related equations (1984). The quartic unit argument uses independence at powers of two and Dirichlet’s rank bound. -/
 
+namespace NumberField.RingOfIntegers
+
+open _root_.RingOfIntegers
+
+private abbrev nagellPrincipalCriterion :=
+  @isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+
+end NumberField.RingOfIntegers
+
 namespace A227864.PureCubicDescent
 
 -- Coefficients of (u+v r+w r²)² in the basis 1,r,r² with r³=6.
@@ -839,7 +848,8 @@ private theorem discr_basis : Algebra.discr ℚ basis= -972 := by
     rw [Algebra.traceMatrix_apply,Algebra.traceForm_apply,basis_pow,basis_pow,←pow_add]
     fin_cases i <;> fin_cases j <;> norm_num [t0,t1,t2,t3,t4]
   rw [Algebra.discr_def,mat,Matrix.det_fin_three]
-  norm_num <;> decide
+  change (3 : ℚ)*0*0 - 3*18*18 - 0*0*0 + 0*18*0 + 0*0*18 - 0*0*0 = -972
+  norm_num
 
 theorem discriminant : NumberField.discr K= -972 := by
   apply Rat.intCast_inj.mp
@@ -966,9 +976,7 @@ private theorem five {P : Ideal O} [P.IsMaximal] (h : (5:O)∈P) (norm : P.absNo
   simpa [E,z,f,sub_eq_add_neg,add_comm] using sub_eq_zero.mpr z1
 
 instance principal : IsPrincipalIdealRing O := by
-  first
-  | apply NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
-  | apply RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime
+  apply NumberField.RingOfIntegers.nagellPrincipalCriterion
   intro I hp bound
   let P:= (I:Ideal O)
   have small : P.absNorm≤8 := (Nat.le_floor bound).trans minkowski
