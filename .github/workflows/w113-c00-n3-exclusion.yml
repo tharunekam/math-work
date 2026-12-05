@@ -1,0 +1,56 @@
+name: W113 C00 remaining original sector
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/search/n3-overlay-3e001100.json
+permissions:
+  contents: write
+jobs:
+  prove:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch the immutable source and install the linear optimizer
+        run: |
+          git fetch --no-tags --depth=1 origin 3e00110095564e2bf194e181279eb2d602aa5c06
+          python3 -m venv "$RUNNER_TEMP/overlay-env"
+          "$RUNNER_TEMP/overlay-env/bin/python" -m pip install --disable-pip-version-check numpy==2.2.6 scipy==1.15.3
+      - name: Recover and replay the joint Farkas certificates
+        run: |
+          "$RUNNER_TEMP/overlay-env/bin/python" -u research/math-fleet/workers/w113/search/c00_n3_exclusion.py "$RUNNER_TEMP/sealed-n3"
+      - name: Record the exact arithmetic artifacts
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W113-C00-N3-exclusion-3e001100
+          path: ${{ runner.temp }}/sealed-n3/
+          retention-days: 30
+          if-no-files-found: error
+      - name: Persist the independently replayed packet
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          branch=research/math-fleet/w113
+          target=research/math-fleet/workers/w113/checks
+          for attempt in $(seq 1 12); do
+            git fetch --quiet --no-tags --depth=1 origin "$branch"
+            git checkout --quiet --detach --force FETCH_HEAD
+            mkdir -p "$target"
+            for source in "$RUNNER_TEMP"/sealed-n3/C00-N3-exclusion-3e001100*; do
+              file="$target/$(basename "$source")"
+              if test -e "$file"; then cmp "$source" "$file"; else cp "$source" "$file"; fi
+              git add -- "$file"
+            done
+            if git diff --cached --quiet; then exit 0; fi
+            git commit --quiet -m 'W113 certify broad C00 cones avoiding the remaining original N3 sector'
+            if git push --quiet origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep 2
+          done
+          exit 1
