@@ -38,3 +38,29 @@ The quadratic and linear corrections in the binomial have bounded integrals, sin
 Here the second cubed expression is nonnegative. Denote the first integral by I and the second by J. Translation in the log coordinate and the uniform bound on u show that ||u(x/2)||₃³=I+O(1) on the same band. Minkowski gives J^(1/3)≥I^(1/3)−s(I+O(1))^(1/3). For I≥1, the elementary concavity bound (I+C)^(1/3)≤I^(1/3)+C/(3I^(2/3)) shows J≥(1−s)³ I−O(1) (when the lower bound before cubing is negative, I is bounded in terms of the absolute constants). Bounded I is immediate as well. Substitution proves the strict coefficient stated above.
 
 The reciprocal comparison and the finite transfer can be checked without limits. No estimate here requires that the occupation law be ergodic or the counting quotient converge.
+
+## Layering the middle point improves the coefficient below 2.84
+
+The coefficient in the introductory bound can be replaced by
+
+    300000000/105648831 < 71/25 = 2.84.
+
+In this refinement charge every positive orientation a+b−c, in addition to the two always-positive ones. For 1/2<t<1 define
+
+    g(t)=min(1, 2(2t−1)²/(1−(2t−1)²)),
+
+and use g(t)=0 for t≤1/2. This is nondecreasing and takes values between 0 and 1. For c≥2U each sorted triple has a total charge at least (2+g(b/c))/c. If a+b>c its extra third weight is at least 1/c. Otherwise b>c/2 implies b−a≥2b−c, and the first two unclipped reciprocal weights equal (2/c)/(1−((b−a)/c)²). If the lower signed value is clipped, its weight 2/U alone is at least 4/c, which also suffices. For c<2U retain the base bound from the first part.
+
+Fix a threshold 1/2<t<1 and put I=∫_U^V C(x)³ dx/x². The harmonic mass of triples having b>tc satisfies
+
+    Σ_(a<b<c, 2U<c≤V, b>tc) 1/c
+       ≥ I [1−3t^(2/3)+2t]/[6(1−t)] − O_t(1).
+
+To prove it count the triples a<b<c≤x with b>tx for 4U≤x≤V. For each such triple the x-integral is supported in [c,b/t), of weight at most (1−t)/c. Write n=C(x), l=C(tx), m=n−l. At fixed x the count is binom(m,3)+l binom(m,2), differing from (n³−3nl²+2l³)/6 by O(n²). After integration the error is O(1), and restoring the range U≤x≤min(4U,V) costs O(1). The identity ∫ l³ dx/x²=tI+O_t(1) follows by substitution and boundedness of u at the endpoints. Hölder bounds ∫nl² dx/x² by I^(1/3)(tI+O_t(1))^(2/3)≤t^(2/3)I+O_t(1). This proves the inequality, including bands with V≤4U by enlarging the absolute remainder.
+
+Set t_j=(j/500)³ for 397≤j≤463 and g_j=g(t_j), with g_396=0. A triple's additional gain g(b/c) is at least the sum of (g_j−g_(j−1)) over the thresholds t_j<b/c. Add the preceding harmonic lower bounds for each such increment. Comparing to the common upper budget log(V/U)+O(1) gives
+
+    I ≤ 3 log(V/U)/(1+S)+O(1),
+    S = Σ_(j=397)^463 (g_j−g_(j−1)) [1−3t_j^(2/3)+2t_j]/[2(1−t_j)].
+
+All summands are nonnegative rationals. Flooring each separately after multiplication by 10^8 gives a total of 5648831 and hence S≥0.05648831. The formula for the last rational factor simplifies, with D=500, to (D−j)²(D+2j)/[2(D³−j³)]. For g_j write T=D³, e=max(2j³−T,0), den=T²−e² and use numerator min(den,2e²) over den. These integer formulas avoid any floating-point approximation. The comparison 71·5648831−4·10^8=1067001 is strictly positive. This proves the improved coefficient uniformly over every multiplicative band.
