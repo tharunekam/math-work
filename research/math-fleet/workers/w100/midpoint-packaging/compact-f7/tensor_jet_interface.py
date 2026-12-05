@@ -89,7 +89,18 @@ theorem sixth_value_as_catalog_tensor
   unfold MidpointCatalogJets.sixthTensor
   apply congrArg (fun node ↦ MidpointCatalogJets.sixthValue node h)
   funext ds u v
-  rw [MidpointCatalogJets.symmetricJet_map L smooth ds, evaluate, listForm_eq_symmetricJet]
+  let J := MidpointCatalogJets.symmetricJet F p ds
+  have hm :
+      MidpointCatalogJets.symmetricJet (L ∘ F) p ds = L J :=
+    @MidpointCatalogJets.symmetricJet_map (Space d) (Cubic d)
+      (OMA.S_arxiv_2609_07551.ConnectionTensor d) _ _
+      (cubicNormedAddCommGroup d) (cubicNormedSpace d) _ _ L F p smooth ds
+  calc
+    K (listForm (fieldDerivatives F p) ds) u v = K J u v :=
+      congrArg (fun c : Cubic d ↦ K c u v) (listForm_eq_symmetricJet F p ds)
+    _ = L J u v := (evaluate J u v).symm
+    _ = MidpointCatalogJets.symmetricJet (L ∘ F) p ds u v :=
+      congrArg (fun c : OMA.S_arxiv_2609_07551.ConnectionTensor d ↦ c u v) hm.symm
 
 #print axioms sixth_value_as_catalog_tensor
 end EuclideanMidpointRigidity.Jet
