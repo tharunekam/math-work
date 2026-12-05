@@ -43,7 +43,7 @@ private theorem install {α T} (s : State α T) (delay : ℕ → ℕ) {g m n a :
   let R' := s.R ∪ R
   have fixed_eq : (F' : Set ℕ) = enlarged s.H m n := by
     ext z
-    simp [F',enlarged,or_comm,or_left_comm,or_assoc]
+    simp [F', enlarged, or_comm, or_assoc]
   have tail_eq : T \ (R' : Set ℕ) = tail s \ (R : Set ℕ) := by
     ext z
     constructor
