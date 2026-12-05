@@ -283,6 +283,21 @@ private theorem power_hit (u d k : ℕ) :
       simp only [pow_succ] at h hu ⊢
       nlinarith only [h, hu]
 
+/-- At least half of all ordered tuples avoid a small exceptional vertex set. -/
+theorem half_avoids (n B k : ℕ) (hB : B ≤ n) (hrare : 2*k*B ≤ n) :
+    n^k ≤ 2*(n-B)^k := by
+  let u := n-B
+  have hn : u+B=n := Nat.sub_add_cancel hB
+  cases k with
+  | zero => simp
+  | succ k =>
+    have hp := power_hit u B (k+1)
+    rw [hn, Nat.succ_sub_one] at hp
+    have hs := Nat.mul_le_mul_right (n^k) hrare
+    change n^(k+1) ≤ 2*u^(k+1)
+    rw [pow_succ n] at hp ⊢
+    nlinarith only [hp, hs]
+
 private def hits (B : Finset V) (k : ℕ) : Finset (Fin k → V) :=
   Finset.univ.filter (fun s => ∃ i, s i ∈ B)
 

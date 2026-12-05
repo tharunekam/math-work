@@ -119,17 +119,7 @@ theorem edgeValue_pull (G : Finset (Finset V)) (hG : G ⊆ Finset.univ.powersetC
     edgeValue (W390Clone.pull f G) x y z = edgeValue G (f x) (f y) (f z) := by
   classical
   let e : Finset V := {x,y,z}
-  have hcap : e.card ≤ 3 := by
-    by_cases hxy : x = y
-    · subst y
-      by_cases hxz : x = z <;> simp [e, hxz]
-    by_cases hxz : x = z
-    · subst z
-      simp [e, hxy, Ne.symm hxy]
-    by_cases hyz : y = z
-    · subst z
-      simp [e, hxy]
-    exact le_of_eq (Finset.card_triple_eq_three_iff.mpr ⟨hxy,hxz,hyz⟩)
+  have hcap : e.card ≤ 3 := Finset.card_le_three
   have image_eq : e.image f = {f x,f y,f z} := by simp [e]
   have member : e ∈ W390Clone.pull f G ↔ e.image f ∈ G := by
     rw [W390Clone.mem_pull]

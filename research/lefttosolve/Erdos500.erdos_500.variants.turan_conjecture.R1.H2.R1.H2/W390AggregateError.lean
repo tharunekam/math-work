@@ -52,8 +52,7 @@ theorem orderedError_bound (c : V → I) (M : ℕ) (hmax : ∀ i, Fintype.card (
       _ ≤ ∑ t ∈ A, (original t + sampled (labels c t)) :=
         Finset.sum_le_sum (fun t _ => triangle t)
       _ = (∑ t ∈ A, original t) + ∑ t ∈ A, sampled (labels c t) := Finset.sum_add_distrib
-      _ = _ := by rw [show ∑ t ∈ A, sampled (labels c t) =
-          ∑ p ∈ D, populationWeight c p * sampled p from sum_cell_constants c D sampled]; rfl
+      _ = _ := congrArg (fun x => (∑ t ∈ A, original t) + x) (sum_cell_constants c D sampled)
   have hB : ∑ t ∈ B, err t ≤ ((3 * ((Fintype.card V)^2 * M) : ℕ) : ℝ) := by
     calc
       _ ≤ ∑ _t ∈ B, (1 : ℝ) := by
@@ -113,12 +112,12 @@ theorem originalTableError_eq (c : V → I) (hpos : ∀ i, 0 < Fintype.card (Fib
     _ = ∑ t : ↥(labelCell c p), w (labelCellEquiv c p t) := by
       change (∑ t ∈ labelCell c p, |atTriple signal t - atTriple table p|) =
         ∑ t : ↥(labelCell c p), |atTriple signal t.val - atTriple table p|
-      simp
+      rw [Finset.sum_coe_sort]
     _ = ∑ t : Cell c p.1 p.2.1 p.2.2, w t := Equiv.sum_comp (labelCellEquiv c p) w
     _ = _ := by
       change _ = (cellPopulation c p.1 p.2.1 p.2.2 : ℝ) *
         ((∑ t : Cell c p.1 p.2.1 p.2.2, w t) / (cellPopulation c p.1 p.2.1 p.2.2 : ℝ))
-      field_simp [hp] <;> ring
+      exact (div_mul_cancel₀ _ hp).symm.trans (mul_comm _ _)
 
 /-- Sampling doubles the original raw table discrepancy on average; the collision
 charge is deterministic and works for blocks of unequal size. -/
@@ -138,7 +137,8 @@ theorem mean_orderedError_bound (c : V → I) (hpos : ∀ i, 0 < Fintype.card (F
     (weighted_discrepancy_mean c hpos (distinctCells I)
       (fun _ h => (Finset.mem_filter.mp h).2) (populationWeight c) signal table).trans
       (originalTableError_eq c hpos signal table).symm
-  have total := (div_eq_iff hR.ne').mp expect
+  have total : (∑ r : Choice c, sample r) = L * R :=
+    (div_mul_cancel₀ _ hR.ne').symm.trans (congrArg (fun x => x * R) expect)
   have bound : (∑ r : Choice c, orderedError c signal r) ≤ ∑ r : Choice c, (L + sample r + C) :=
     Finset.sum_le_sum (fun r _ => orderedError_bound c M hmax signal hs table r)
   simp only [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at bound
