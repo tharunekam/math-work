@@ -6,7 +6,8 @@ open Polynomial OMA.S_mo_361229
 
 /-- A primitive hypersurface presentation has a geometrically irreducible generic plane section. -/
 def H1 : Prop := ∀ (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]
+    [Algebra.EssFiniteType k K] [AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))]
     {z : K} (hz : Transcendental k z),
     ∃ (n : ℕ) (t : Fin (n + 1) → K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),
       AlgebraicIndependent k t ∧ P.Monic ∧
@@ -37,7 +38,8 @@ def H2 : Prop := ∀ {k E : Type} [Field k] [Field E] [Algebra k E] {n : ℕ}
 
 /-- Uniform counts on primitive hypersurface models detect the number of target components in prime characteristic. -/
 def H3 : Prop := (∀ (k K : Type) [Field k] [PerfectField k] [Field K] [Algebra k K]
-    [Algebra.EssFiniteType k K] [Algebra.IsGeometricallyIrreducible k K]
+    [Algebra.EssFiniteType k K] [AlgebraicGeometry.GeometricallyIrreducible
+      (AlgebraicGeometry.Spec.map (CommRingCat.ofHom (algebraMap k K)))]
     {z : K} (hz : Transcendental k z),
     ∃ (n : ℕ) (t : Fin (n + 1) → K) (y : K) (P : Polynomial (MvPolynomial (Fin (n + 1)) k)),
       AlgebraicIndependent k t ∧ P.Monic ∧
