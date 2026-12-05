@@ -1,0 +1,5 @@
+# The fourteen-vertex covering number
+
+In standard covering notation the relevant quantity is C(14,11,10), obtained by taking complements of the missing triples. Chappelon, Knauer, Montejano and Ramírez Alfonsín give [143,144] for the corresponding connected covering number and identify 143 as an ordinary covering lower bound. They also give a connected construction with 144 blocks. Thus establishing ex(14,K⁽³⁾₄)=220 would give both ordinary and connected covering numbers equal to 144. The conclusion in this paragraph is conditional. See equation (12), table 1 and its key in [Connected Covering Numbers](https://www.ub.edu/comb/koljaknauer/connected-covering-numbers-090115.pdf).
+
+The finite census has found that no maximizing 13-vertex family can have a maximum deletion with 134 triples. It found 100 isomorphism classes when the maximum deletion has 135 triples, and ruled out their extensions to 221 triples. Parents with 136 triples remain under investigation. These are native computations. The registered root remains open.
