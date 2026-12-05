@@ -1,5 +1,6 @@
 import FinitePaletteCensus
 import WordFrequencyCensus
+import SpectrumPacking
 
 namespace Erdos132.WordFrequency
 open Finset
@@ -18,5 +19,16 @@ theorem realized_candidate {word k : ℕ}
     3 ≤ (rareDistances (univ.map f)).card :=
   three_rare_of_candidate census verified member f length metric
 
+/-- An unlabelled point set inherits the census result once one of its
+finite presentations has a listed word. -/
+theorem realized_set {A : Finset Plane}
+    (presented : ∃ p : Erdos132.SpectrumPacking.Presentation A,
+      ∃ group ∈ census, ∃ piece ∈ group, p.word ∈ piece) :
+    3 ≤ (rareDistances A).card := by
+  obtain ⟨p,member⟩ := presented
+  have bound := realized_candidate member p.site p.length p.measurements
+  simpa only [p.site_range] using bound
+
 end Erdos132.WordFrequency
 #print axioms Erdos132.WordFrequency.realized_candidate
+#print axioms Erdos132.WordFrequency.realized_set
