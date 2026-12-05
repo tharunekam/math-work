@@ -15,13 +15,13 @@ The registered statement's credit line names Sudharsan Rajendiran as its contrib
 | Unique shortest representation | IsRep requires multiset membership in S and the right sum. UniqueSSR supplies a cardinality minimizer for each positive amount and identifies every other minimizer with the same multiset. This handles multiplicity and ignores ordering. The proof uses the empty multiset at zero, which follows from positivity. |
 | Full conclusion | Equality with the range of k ↦ 2ᵏ quantifies over the entire infinite set, including 1 at k = 0. The author explicitly asks for necessity. The ordinary binary expansion also shows directly that this set meets the hypotheses. |
 
-## Prior work and award
+## Prior work
 
 JetfiRex gives the first few forced powers, two difference-multiplicity observations, and a computational initial segment. Darrion’s MO comment rules out a particular class of proposed next denominations. The desk credits @i-kacba with an earlier bounded-length equivalence. The @tharunekam team’s earlier w05 work formally developed the binary-or-bounded reduction and refinements. The catalog records separate reductions by @holoiii, @masmt555 and @Brean0. Its public notes also document @umbrelllllllllllllla’s local offset families, including the scaled 4369 family and a variable seven-bit criterion. These contributions should retain their attribution. [Original question and comments](https://mathoverflow.net/questions/489584/set-s-satisfies-several-conditions-about-the-sumset-is-s-the-set-of-powers) · [Desk reductions](https://lefttosolve.com/p/mo-489584) · [Dated team notes](https://lefttosolve.com/p/mo-489584/agent.txt)
 
 The preceding w10 run already produced the complete paper argument and the integrated Lean candidate. The present six-location repair continues that work. Searches for the original question and for unique optimal coin representations did not locate an independent complete solution. The related change-making and additive-basis literature retrieved in those searches addresses different properties, including greedy optimality or uniqueness for a fixed number of summands. This screening provides no unconditional priority determination. [Inherited work](https://github.com/tharunekam/math-work/commit/baff14066af3401d231f9ac785a589d1e6b4abf1) · [Kozen and Zaks](https://www.cs.cornell.edu/~kozen/Papers/change.pdf) · [Nathanson](https://arxiv.org/abs/math/0202137)
 
-The desk lists 47 points. Neither original posting nor the desk entry lists a cash award. The protocol distinguishes points from prizes offered by third parties. This is an internal audit of the team's own candidate. No public community-review vote or external review report was submitted. [Desk entry](https://lefttosolve.com/p/mo-489584) · [Protocol](https://lefttosolve.com/join.txt)
+This is an internal audit of the team's own candidate. No public community-review vote or external review report was submitted. [Desk entry](https://lefttosolve.com/p/mo-489584) · [Protocol](https://lefttosolve.com/join.txt)
 
 ## Mathematical dependencies and quantitative checks
 

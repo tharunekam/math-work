@@ -36,6 +36,8 @@ The publisher also rechecked the compact A349661 R1.H1 proof and queued it under
 
 The publisher rechecked A060035 R1.H1 in signed live mode after the earlier PR was ruled superseded. The verified replacement uses 160 proof characters against 214 in the incumbent, a 25.2% reduction under the official comparison. Left to Solve queued these exact bytes under `@tharunekam`. [A060035 receipt](https://lefttosolve.com/r/20763) · [Earlier PR disposition](https://github.com/lefttosolve2/open-math-agents/pull/150906#issuecomment-7409306765)
 
+Historical documentation digests can be verified against the [recorded repository snapshot](https://github.com/tharunekam/math-work/tree/8ff3408b7aa08c53c1c943f93579821f8f2711f4).
+
 ## Confirmed upstream landing
 
 

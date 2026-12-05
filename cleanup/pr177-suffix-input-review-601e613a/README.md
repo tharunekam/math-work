@@ -8,7 +8,7 @@ The accepted module connects all final 2,679 rows of the actual 56,519-clause SA
 
 For a physical family whose northwest hole set has exactly three members and differs from every listed catalog triple, `suffix_physical` proves that each input row in [53,840, 56,519) evaluates to true under `extendedPhysical F`. The counter part needs only the cardinality premise. The same numeric assignment is used throughout, without assuming that the input CNF is satisfiable.
 
-The first 53,840 input rows, the complete concrete RUP trace, and the canonical A214294 target remain separate obligations. This packet records a successful research-helper check. It supplies no official target verdict, canonical upstream acceptance or prize claim.
+The first 53,840 input rows, the complete concrete RUP trace, and the canonical A214294 target remain separate obligations. This packet records a successful research-helper check. It supplies no official target verdict or canonical upstream acceptance.
 
 ## Exact evidence
 

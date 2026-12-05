@@ -20,4 +20,4 @@ The theorem remains local at a fixed input and averaged for the other primes. Un
 
 This is cleanup:w25-prime-order-independent-review-20261204, staged on research/math-fleet/w30. It does not take the parent proof claim or alter w25. The source snapshot is immutable even when the active worker advances: the subsequently recorded generation11 composite-order extension is outside this frozen review. The live operations registry controls parent ownership.
 
-Integrating this packet completes only the independent-review deliverable. OeisA308734.conjecture remains IN_PROGRESS; no full-conjecture PR, merge, or prize claim follows.
+Integrating this packet completes only the independent-review deliverable. OeisA308734.conjecture remains in progress.

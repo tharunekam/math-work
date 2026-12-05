@@ -10,6 +10,6 @@ All 22 product ratios are locally feasible: even preserving any of the 1,605 adm
 
 The 22 centered simultaneous-sign quotients have genus six and geometrically simple Jacobians. Each has a good-reduction Frobenius certificate with distinct conjugate eigenvalues after the requisite common power. The infinity class is not congruent to any rational class modulo torsion. Both small logarithms and the finite group-order tests are documented in GEOMETRIC_SIMPLICITY.md and INFINITY.md. These calculations rule out a map from this quotient to an elliptic or lower positive genus curve. They do not determine the full rational Mordell–Weil groups or bound all integral points. General length seven and arbitrary length remain open.
 
-**Publication.** The previously completed k=5 and k=6 papers have merged into the user's research repository: [#132](https://github.com/tharunekam/math-work/pull/132), [#133](https://github.com/tharunekam/math-work/pull/133). No Justin Sun Prize verification, claim or award is recorded. The two merge receipts refer to research main. The separate w12 fleet claim remains open.
+**Publication.** The previously completed k=5 and k=6 papers have merged into the user's research repository: [#132](https://github.com/tharunekam/math-work/pull/132), [#133](https://github.com/tharunekam/math-work/pull/133). The two merge receipts refer to research main. The separate w12 fleet claim remains open.
 
 See also [the rank lower bound](RANK_LOWER.md) for all 22 curves.
