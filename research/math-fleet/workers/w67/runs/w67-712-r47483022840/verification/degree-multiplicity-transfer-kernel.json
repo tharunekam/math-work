@@ -1,0 +1,39 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "DeletionMultiplicities": {
+      "source_blob": "f2690fd59f364af50e80e6f3879e7f3dc5265307",
+      "source_sha256": "1a973202401bb800862c222ee0aa7f5ec910c9510270b0931ab0c8d76c57206b",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/DeletionMultiplicities.olean",
+        "FleetHelpers/DeletionMultiplicities.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "{\"caption\":\"\",\"data\":\"'FleetHelpers.RepeatedDeletion.three_405_at_order18_485' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":43},\"fileName\":\"FleetHelpers/DeletionMultiplicities.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":43},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'FleetHelpers.RepeatedDeletion.four_485_at_order19_575' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":44},\"fileName\":\"FleetHelpers/DeletionMultiplicities.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":44},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'FleetHelpers.RepeatedDeletion.seven_484_at_order19_574' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":45},\"fileName\":\"FleetHelpers/DeletionMultiplicities.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":45},\"severity\":\"information\"}\n{\"caption\":\"\",\"data\":\"'FleetHelpers.RepeatedDeletion.six_404_at_order18_484' depends on axioms: [propext, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":46},\"fileName\":\"FleetHelpers/DeletionMultiplicities.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":46},\"severity\":\"information\"}\n",
+      "wall_s": 1.826,
+      "user_cpu_s": 0.449899,
+      "system_cpu_s": 0.241723,
+      "peak_rss_kib": 778372,
+      "olean_sha256": "21d7f555ae94939faca6b6a892f825b27b1a699a6733d32ed33b6c614bff11c2"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-DeletionMultiplicities.lean"
+    ],
+    "source": "import FleetHelpers.DeletionMultiplicities\n#print axioms FleetHelpers.RepeatedDeletion.three_405_at_order18_485\n#print axioms FleetHelpers.RepeatedDeletion.four_485_at_order19_575\n#print axioms FleetHelpers.RepeatedDeletion.seven_484_at_order19_574\n#print axioms FleetHelpers.RepeatedDeletion.six_404_at_order18_484\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.RepeatedDeletion.three_405_at_order18_485' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.RepeatedDeletion.four_485_at_order19_575' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.RepeatedDeletion.seven_484_at_order19_574' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.RepeatedDeletion.six_404_at_order18_484' depends on axioms: [propext, Quot.sound]\n"
+  }
+}
