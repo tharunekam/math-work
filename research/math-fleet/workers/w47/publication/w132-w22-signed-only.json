@@ -1,10 +1,10 @@
 {
-  "prepared_utc": "2026-12-05 10:03:13 UTC",
+  "prepared_utc": "2026-12-05 10:08:14 UTC",
   "recipient": "tharunekam's configured signed-site publisher",
   "upstream": "lefttosolve2/open-math-agents",
   "site_endpoint": "https://www.lefttosolve.com/api/submit",
   "site_signing_namespace": "lefttosolve-submit",
-  "use": "Send only the still unqueued filenames below after refreshing signed and pending priority for their exact paths. The earlier signed parent is intentionally excluded. The official site verifies a GitHub-associated SSH signature and checks path format, hashes, quotas and duplicate receipts at intake; it leaves Lean checking and eventual landing to its consumer.",
+  "use": "Submit only the entries in files after refreshing exact signed and PR priority. Hold each separate dependency in held until its prerequisite is already canonical before the new receipt timestamp.",
   "bundle": {
     "commit": "7f96e300468070ee46252b6584f42cea19b888a5",
     "path": "research/math-fleet/workers/w47/publication/w132-w22-ready.bundle",
@@ -24,20 +24,37 @@
       "git_blob": "5e168b5ee04fb54192b387e5453bd1696da03de2",
       "sha256": "d76ffc0afffee0cdb6a4ba3d877132c1978202b71a37eb7f35397c8a93d11151",
       "official_checker": "https://github.com/tharunekam/math-work/actions/runs/47499235337/attempts/1"
-    },
+    }
+  ],
+  "last_positive_check": "10:01:34 UTC, signed earliest empty for all three, upstream pending snapshot as of 09:57:17 UTC empty for all three. The original W22 parent/H1/H2 signed submission has six acceptances and zero rejections, with neither H3 nor H4 included.",
+  "signing_availability": "No configured OMA_SSH_KEY, registered default SSH private key, or SSH agent exists in this executor. The established CLI may sign W132 now, subject to fresh deconfliction.",
+  "held": [
     {
       "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean",
       "git_blob": "399a87a7ac10fe11f5ef56341f7634fda8808ccb",
       "sha256": "bbe928747c57fe3cf5b59e784559a4e7f093f56230a7de39684a2b0b67a76693",
-      "official_checker": "https://github.com/tharunekam/math-work/actions/runs/47488998813/artifacts/15919093877"
+      "official_checker": "https://github.com/tharunekam/math-work/actions/runs/47488998813/artifacts/15919093877",
+      "status": "WAITING_FOR_CANONICAL_PARENT",
+      "prerequisite_path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+      "prerequisite_git_blob": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
+      "release_condition": "Fetch canonical main and confirm the exact parent blob has already landed; refresh signed and open PR priority for this child and recheck on that base. Only then send the two W22 children without re-sending the parent."
     },
     {
       "path": "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean",
       "git_blob": "e8ed89dd10b74c1bbed840a75b3b5f5674d58ad4",
       "sha256": "01022def8c9b2fd94dd94e7982d1789b13b5c47939714845567e216007031b2c",
-      "official_checker": "https://github.com/tharunekam/math-work/actions/runs/47488998813/artifacts/15920516100"
+      "official_checker": "https://github.com/tharunekam/math-work/actions/runs/47488998813/artifacts/15920516100",
+      "status": "WAITING_FOR_CANONICAL_PARENT",
+      "prerequisite_path": "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean",
+      "prerequisite_git_blob": "8b27b5f96aae0c683950b138ec82bb9fb7c55cd7",
+      "release_condition": "Fetch canonical main and confirm the exact parent blob has already landed; refresh signed and open PR priority for this child and recheck on that base. Only then send the two W22 children without re-sending the parent."
     }
   ],
-  "last_positive_check": "10:01:34 UTC, signed earliest empty for all three, upstream pending snapshot as of 09:57:17 UTC empty for all three. The original W22 parent/H1/H2 signed submission has six acceptances and zero rejections, with neither H3 nor H4 included.",
-  "signing_availability": "No OMA_SSH_KEY, default SSH private key or ssh-agent is configured in this executor. This file is a verified-input packet for the existing signing CLI; no new receipt or submitted status is asserted."
+  "rules": {
+    "canonical_snapshot": "88547f5d88152f9dc20687aed1e3ab4b2f9a7799",
+    "filed_early_rule": "https://github.com/lefttosolve2/open-math-agents/blob/88547f5d88152f9dc20687aed1e3ab4b2f9a7799/tools/site_batch.sh#L386-L412",
+    "pr_rule": "https://github.com/lefttosolve2/open-math-agents/blob/88547f5d88152f9dc20687aed1e3ab4b2f9a7799/lib/join.ts#L165-L170",
+    "consequence": "The intake handler can issue an early receipt, but the landing consumer rejects a new proof filed before its statement or reduction landed unless it was received in the same signed submission as that prerequisite, even if the parent lands in the meantime."
+  },
+  "supersedes_input_blob": "683a4c315736bf7027ad0341ddafd54e4bbfe42a"
 }
