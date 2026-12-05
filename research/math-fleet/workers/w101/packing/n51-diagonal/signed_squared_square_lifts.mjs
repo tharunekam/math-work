@@ -26,8 +26,11 @@ export function edgeSystem(side,tiles,joinedCrossings) {
  function eq(items){const row=Array(n).fill(0n);for(const [k,v] of items)row[k]+=BigInt(v);eqs.push(row);}
  function boundary(axis,c){return ids[edges.findIndex(e=>e[0]===axis&&e[1]===c)];}
  return {ids, bound:[boundary(0,0),boundary(1,0),boundary(0,side),boundary(1,side)],coord:roots.map(i=>edges[i][1])};}
-export function allLifts(side,tiles,limit=256,frameHeight=0,joinedCrossings){
- if(frameHeight!==0&&frameHeight!==1)throw Error('frame height must be 0 or 1');
+export function allLifts(side,tiles,limit=256,frameHeight=0,joinedCrossings,
+    outerWidthLimit = frameHeight === 1 ? limit : Infinity){
+ if (![0,1,2].includes(frameHeight)) throw Error('frame height must be 0, 1, or 2');
+ if (!(outerWidthLimit > 0) || (outerWidthLimit !== Infinity && !Number.isSafeInteger(outerWidthLimit)))
+   throw Error('outer width limit must be a positive integer or Infinity');
  const {ids,bound,coord}=edgeSystem(side,tiles,joinedCrossings),N=coord.length,T=tiles.length,m=T+4,A=[];
  function gcd(p,q){p=p<0n?-p:p;q=q<0n?-q:q;while(q){let u=p%q;p=q;q=u;}return p;}
  function egcd(a,b){if(b===0n)return [a,1n,0n];const [g,s,t]=egcd(b,a%b);return [g,t,s-(a/b)*t];}
@@ -41,6 +44,7 @@ export function allLifts(side,tiles,limit=256,frameHeight=0,joinedCrossings){
  if(q!==N)return {status:'multiple free directions',N,rank:q};
  const den=A.map((r,i)=>i<N?Number(r[i]):0),rhs=A.map(row=>row.slice(N).map(Number)),basis=v.map(Number);
  if(rhs.some(row=>row.reduce((z,c)=>z+Math.abs(c),0)>2**47)||den.some(d=>!Number.isSafeInteger(d)))throw Error('integer precision bound');
+ const maxWidth=Math.min(outerWidthLimit,Math.sqrt(T*limit*(limit+1)));
  const half=Math.floor(T/2), map=new Map, dims=rhs.map((r,i)=>i).filter(i=>Math.abs(den[i])!==1 && rhs[i].some(x=>x));
  const key=(sum,sgn)=>dims.map(i=>{let x=sum[i]*sgn, d=Math.abs(den[i]);return d?((x%d)+d)%d:x;}).join(',');
  function halves(start,count,callback){const b=rhs.map(r=>-r.slice(start,start+count).reduce((z,c)=>z+c,0)),n=2**count;// The outer-frame equation has width minus height equal to -frameHeight.
@@ -51,7 +55,7 @@ export function allLifts(side,tiles,limit=256,frameHeight=0,joinedCrossings){
  for(let j=0;j<n;j++){let gray=j^(j>>1);if(j){let diff=j&-j,axis=31-Math.clz32(diff),sgn=(diff&gray)?2:-2;for(let i=0;i<m;i++)b[i]+=sgn*rhs[i][start+axis];}callback(gray,b);}}
  halves(0,half,(gray,b)=>{let k=key(b,1);if(!map.has(k))map.set(k,[]);map.get(k).push([gray,b.slice(0,N)]);});
  let signed=0,valid=0,replayed=0,checked=0;const out=new Map,bySide=new Map;
- halves(half,T-half,(gray,b)=>{let list=map.get(key(b,-1));if(!list)return;for(let [m0,a] of list){signed++;const z=a.map((x,i)=>(x+b[i])/den[i]);if(z.some(x=>!Number.isInteger(x)))throw Error('residue');const s0=z[bound[2]],sv=basis[bound[2]],low=Math.ceil((1-s0)/sv),high=Math.floor(((frameHeight===1?limit:Math.sqrt(T*limit*(limit+1)))-s0)/sv);
+ halves(half,T-half,(gray,b)=>{let list=map.get(key(b,-1));if(!list)return;for(let [m0,a] of list){signed++;const z=a.map((x,i)=>(x+b[i])/den[i]);if(z.some(x=>!Number.isInteger(x)))throw Error('residue');const s0=z[bound[2]],sv=basis[bound[2]],low=Math.ceil((1-s0)/sv),high=Math.floor((maxWidth-s0)/sv);
  for(let t=low;t<=high;t++){checked++;const S=s0+t*sv;if(S<=0||(!frameHeight&&S%2))continue;let ds=[],mask=0n,area=0,ok=true;for(let i=0;i<T;i++){let [l,r,bt,u]=ids.slice(4*i,4*i+4),x=z[l]+t*basis[l],y=z[bt]+t*basis[bt],w=z[r]-z[l]+t*(basis[r]-basis[l]),h=z[u]-z[bt]+t*(basis[u]-basis[bt]),k=Math.min(w,h);
  if(k<1||k>limit||Math.abs(w-h)!==1||x<0||y<0||x+w>S||y+h>S+frameHeight||mask&(1n<<BigInt(k-1))||ds.some(([,xx,yy,ww,hh])=>x<xx+ww&&xx<x+w&&y<yy+hh&&yy<y+h)){ok=false;break;}
  mask|=1n<<BigInt(k-1);ds.push([k,x,y,w,h]);area+=w*h;}
