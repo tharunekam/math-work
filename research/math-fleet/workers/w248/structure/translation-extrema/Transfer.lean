@@ -1,4 +1,4 @@
-import Lean
+import Init
 
 namespace MO515077.TranslationExtrema
 
@@ -51,6 +51,8 @@ theorem layer_change (h a flat extrema : Nat → Int)
     (net : ∀ d, a (d + 1) - a d = extrema (d + 1)) (j : Nat) :
     h (j + 2) - h (j + 1) =
       extrema (j + 1) + extrema (j + 2) + flat (j + 2) - flat (j + 1) := by
+  change h (j + 1 + 1) - h (j + 1) =
+    extrema (j + 1) + extrema (j + 1 + 1) + flat (j + 1 + 1) - flat (j + 1)
   have s₁ := split j
   have s₂ := split (j + 1)
   have e₁ := net j
