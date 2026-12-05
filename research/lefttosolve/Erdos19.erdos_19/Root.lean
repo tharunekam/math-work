@@ -21,5 +21,5 @@ Working proof for the remaining configurations in the Erdős–Faber–Lovász p
 
 theorem OMA.solution : type_of% @Erdos19.erdos_19 := by
   apply Erdos19Packing.solution_of_remaining
-  intro V n C outsideDensity outsideRankRange outsideSparseForest outsideCycleDecorations outsideFewPairs
+  intro V n C outsideDensity outsideRankRange outsideSparseForest outsideCycleDecorations outsideFewPairs outsideMatching
   sorry

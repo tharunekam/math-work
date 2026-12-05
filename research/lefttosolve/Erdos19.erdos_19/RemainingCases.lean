@@ -17,6 +17,7 @@ import DensityConfigurations
 import AcyclicConfigurations
 import DecoratedConfigurations
 import FewPairsConfigurations
+import MatchingConfigurations
 import NonuniformConfigurations
 import VariableRange
 
@@ -47,7 +48,8 @@ statement. This theorem assumes that remaining mathematical obligation. -/
 theorem solution_of_remaining
     (finish : ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n),
       ¬ DensityCovered C → ¬ RankRangeCovered C → ¬ SparseAcyclicCovered C →
-        ¬ SparseDecoratedCovered C → ¬ SparseFewPairsCovered C → C.graph.chromaticNumber = n) :
+        ¬ SparseDecoratedCovered C → ¬ SparseFewPairsCovered C → ¬ SparseMatchingCovered C →
+          C.graph.chromaticNumber = n) :
     type_of% @Erdos19.erdos_19 := by
   classical
   intro V n C
@@ -67,6 +69,8 @@ theorem solution_of_remaining
   · exact sparse_decorated_chromaticNumber C decorated
   by_cases few : SparseFewPairsCovered C
   · exact sparse_few_pairs_chromaticNumber C few
-  exact finish V n C dense bounded forest decorated few
+  by_cases matching : SparseMatchingCovered C
+  · exact sparse_matching_chromaticNumber C matching
+  exact finish V n C dense bounded forest decorated few matching
 
 end Erdos19Packing
