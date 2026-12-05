@@ -9,7 +9,7 @@ namespace Fleet687.Obstruction
 
 def Covered (p q a b n : Nat) : Prop := n % p = a % p ∨ n % q = b % q
 
-/-- When q = p+d and p does not divide d, the four sites 0,d,p,q admit
+/-- When q = p+d and p does not divide d, the four sites 0,d,p,q have
 an uncolored perfect matching using two p-pairs. The q-pair meets both of
 them. No two chosen residues cover all four sites. -/
 theorem uncovered_in_four {p d : Nat} (hp : 0 < p) (hd : 0 < d) (rem : d % p ≠ 0) :
