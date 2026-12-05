@@ -138,7 +138,7 @@ jobs:
               return True
           def vertex():
               if not compile_module("Gluing",False) or not compile_module("VertexExtension"):return False
-              e=audit("VertexExtension",["W112.Vertex."+n for n in ("cone_complex","cone_acyclic","deletion_inter_cone","extend_from_deletion_and_link","acyclic_blockUnion","extend_by_acyclic_blocks")])
+              e=audit("VertexExtension",["W112.Vertex."+n for n in ("cone_complex","cone_acyclic","deletion_inter_cone","extend_from_deletion_and_link","acyclic_blockUnion","extend_by_acyclic_blocks","patchBase_complex","patchBase_acyclic","patchBase_acyclic_inter","extend_of_separated_blocks")])
               l=compile_module("VertexLink") and audit("VertexLink",["W112.Vertex."+n for n in ("deletion_complex","link_complex","deletion_union_cone_link","link_acyclic_of_deletion")])
               return e and l
           def geometry():
