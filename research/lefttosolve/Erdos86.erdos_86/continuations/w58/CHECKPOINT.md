@@ -2,6 +2,14 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 18:32 UTC — weighted unique sink extremum and pinned repairs
+
+The foreground writer remains active under the same generation-five run. For the unique sink class we proved the exact directional extremum for every real vector of axis weights. The support function is the average absolute weighted sum of independent signs. Cyclic real folds realize each generic homogeneous threshold as the parity of a separating cube bijection. This gives exact unweighted density one half plus the middle binomial coefficient in dimension n−1 divided by 2^n. The direct replay checks every vertex pair through eleven dimensions, and tests mixed signs, zero weights and ties. [Proof](weighted_uso_extrema.md) · [Replay](weighted_uso_extrema.js) · [Results](weighted_uso_extrema.json)
+
+Local unique sinks through every fixed dimension and a vanishing uniform degree band still allow graphs at normalized edit distance tending to one half from the nearest global unique sink orientation. Local uniqueness through dimension three alone permits the covered optimum in every power-of-four dimension. The unrestricted root still has one unresolved cofinal sparse-witness obligation. [Tensor obstruction](local_sink_repair.md) · [Finite-face bounds](local_sink_bounds.md)
+
+The nine Lean helper sources for the unique sink and weighted folded-walk arguments entered pinned [run 47554013373](https://github.com/tharunekam/math-work/actions/runs/47554013373) at 4bbe8be87aa0053bc3880a82f538749cab4b338d. Its verdict is pending. Older integrated run 47542215739 passed 18 modules and failed ten. Two further direct diagnostics in CoveredRowStability and PairPadding were repaired at 58d2809ac71a52299449eefdff6483f0725945ca. The latest full recheck is [47554165774](https://github.com/tharunekam/math-work/actions/runs/47554165774). Preflight 47550898810 stopped before Lean compilation when its raw reduction download returned HTTP 429. The rerun uses the same hash-checked input from its immutable checkout. [Preflight retry](https://github.com/tharunekam/math-work/actions/runs/47554120150) · [Integrated receipt](receipts/47542215739.json) · [Preflight receipt](receipts/47550898810.json)
+
 ## Active worker on December 5 at 17:46 UTC
 
 The handoff below was consumed at 6e7da0eaaa23d77797b10561139f25e9172d571c. The exact root is still open. The integrated verifier run 47548331817 and the other jobs listed in the handoff receipt are under observation.
