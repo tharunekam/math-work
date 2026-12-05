@@ -1,4 +1,4 @@
-name: W112 ARM original parent through inclusive three-density
+name: W112 ARM bounded replay of registered three-density parent and missing-core stability
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -9,7 +9,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04-arm
-    timeout-minutes: 58
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"TraceSaturation":["StoppingFamilies"],"TraceBudget":[],"ThreeEdgeStar":[],"TraceExceptional":["TraceSaturation","TraceBudget"],"TraceSmall":["TraceExceptional"],"TraceConstant":["TraceSmall","ThreeEdgeStar","MissingCoboundary"],"GraphCore":["StoppingComponents"],"ThreeDensityEquality":["TraceConstant","GraphCore"],"TwoBlockShadow":[],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"StoppingShadows":["StoppingFamilies","TwoBlockShadow","QuadraticLower"],"ThreeDensityRoot":["ThreeDensityEquality","StoppingShadows"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","TraceSaturation","TraceBudget","ThreeEdgeStar","TraceExceptional","TraceSmall","TraceConstant","GraphCore","ThreeDensityEquality","TwoBlockShadow","QuadraticLower","StoppingShadows","ThreeDensityRoot","ComponentBasis"}
-          exports={"ThreeDensityRoot":["registered_at_three_density"],"ThreeDensityEquality":["strict_cost","extend_at_three_density"],"TraceConstant":["constant_shape","exclude_constant"],"TraceSmall":["marked_count","common_core_of_small"],"TraceExceptional":["no_disjoint_five"],"ThreeEdgeStar":["classify"],"GraphCore":["no_rank_two_core"],"MissingCoboundary":["second_even","no_missing_coboundary"],"TraceSaturation":["saturated","exchange_witness"],"TraceBudget":["constant_case","mixed_large","small_case"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"TraceSaturation":["StoppingFamilies"],"TraceBudget":[],"ThreeEdgeStar":[],"TraceExceptional":["TraceSaturation","TraceBudget"],"TraceSmall":["TraceExceptional"],"TraceConstant":["TraceSmall","ThreeEdgeStar","MissingCoboundary"],"GraphCore":["StoppingComponents"],"ThreeDensityEquality":["TraceConstant","GraphCore"],"CoreStability":["GraphCore"],"TwoBlockShadow":[],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"StoppingShadows":["StoppingFamilies","TwoBlockShadow","QuadraticLower"],"ThreeDensityRoot":["ThreeDensityEquality","StoppingShadows"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","TraceSaturation","TraceBudget","ThreeEdgeStar","TraceExceptional","TraceSmall","TraceConstant","GraphCore","ThreeDensityEquality","CoreStability","TwoBlockShadow","QuadraticLower","StoppingShadows","ThreeDensityRoot","ComponentBasis"}
+          exports={"CoreStability":["many_omitting","exact_core"],"ThreeDensityRoot":["registered_at_three_density"],"ThreeDensityEquality":["strict_cost","extend_at_three_density"],"TraceConstant":["constant_shape","exclude_constant"],"TraceSmall":["marked_count","common_core_of_small"],"TraceExceptional":["no_disjoint_five"],"ThreeEdgeStar":["classify"],"GraphCore":["no_rank_two_core"],"MissingCoboundary":["second_even","no_missing_coboundary","no_xor_stars"],"TraceSaturation":["saturated","exchange_witness"],"TraceBudget":["constant_case","mixed_large","small_case"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
@@ -252,15 +252,102 @@ jobs:
           path: results/
           if-no-files-found: error
           retention-days: 30
+      - name: Resolve W112 source for round 4
+        id: refresh4
+        if: steps.check3.outcome == 'failure'
+        env:
+          ROUND: '4'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 4
+        id: check4
+        if: steps.refresh4.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '4'
+          PICKED_SHA: ${{ steps.refresh4.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh4.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r4-${{ steps.refresh4.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 40
+      - name: Resolve W112 source for round 5
+        id: refresh5
+        if: steps.check4.outcome == 'failure'
+        env:
+          ROUND: '5'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 5
+        id: check5
+        if: steps.refresh5.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '5'
+          PICKED_SHA: ${{ steps.refresh5.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh5.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r5-${{ steps.refresh5.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 50
+      - name: Resolve W112 source for round 6
+        id: refresh6
+        if: steps.check5.outcome == 'failure'
+        env:
+          ROUND: '6'
+        shell: bash
+        run: python3 "$RUNNER_TEMP/w112-warm-refresh.py"
+      - name: Check immutable source for round 6
+        id: check6
+        if: steps.refresh6.outputs.picked == 'yes'
+        continue-on-error: true
+        env:
+          ROUND: '6'
+          PICKED_SHA: ${{ steps.refresh6.outputs.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf -- results
+          mkdir results
+          cp "$RUNNER_TEMP/w112-warm-env/lean-version.txt" "$RUNNER_TEMP/w112-warm-env/cache.log" results/
+          python3 "$RUNNER_TEMP/w112-warm-verify.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && steps.refresh6.outputs.picked == 'yes'
+        with:
+          name: w112-warm-${{ github.run_id }}-${{ github.run_attempt }}-r6-${{ steps.refresh6.outputs.sha }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 60
       - name: Report final verified outcome
         if: always()
         env:
           ROUND1: ${{ steps.check1.outcome }}
           ROUND2: ${{ steps.check2.outcome }}
           ROUND3: ${{ steps.check3.outcome }}
+          ROUND4: ${{ steps.check4.outcome }}
+          ROUND5: ${{ steps.check5.outcome }}
+          ROUND6: ${{ steps.check6.outcome }}
         shell: bash
         run: |
-          for outcome in "$ROUND1" "$ROUND2" "$ROUND3"; do
+          for outcome in "$ROUND1" "$ROUND2" "$ROUND3" "$ROUND4" "$ROUND5" "$ROUND6"; do
             if test "$outcome" = success; then exit 0; fi
           done
           exit 1
