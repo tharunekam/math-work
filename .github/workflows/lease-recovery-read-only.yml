@@ -1,0 +1,46 @@
+name: Read three live fleet lease proposals
+on:
+  push:
+    branches: [verification/math-fleet-lease-recovery]
+permissions:
+  contents: read
+jobs:
+  plan:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Read the recovery request
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/lease-recovery
+      - name: Read current operations and the published planner
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: agent-operations
+          path: operations
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/agent-operations/CONTROL.json
+            /tools/agent_claims.py
+      - name: Read the current legacy handoff registry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: math-fleet-control
+          path: legacy
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/CONTROL.json
+      - name: Run the published operations planner
+        run: python3 -I evidence/research/math-fleet/lease-recovery/plan.py
+      - name: Retain the unmodified planner output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: current-fleet-lease-plans-${{ github.run_id }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 14
