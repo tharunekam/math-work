@@ -35,7 +35,7 @@ theorem finite_collision {P : Nat → Prop} {s x : Nat} (seed : P s)
       exact (before a inBoth).resolve_left (of_decide_eq_true ne)
   have freshOld (a : Nat) (ha : a∈u++v) : a∈x::r := by
     by_cases same : a=x
-    · simpa [same]
+    · simp [same]
     · exact List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_filter.mpr ⟨ha,decide_eq_true same⟩))
   have valid : PrefixTransplant.B3 (fun a => a∈x::r) :=
     Classical.byContradiction (fun invalid => none ⟨r,contains,old,invalid⟩)
