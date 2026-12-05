@@ -18,7 +18,10 @@ with tempfile.TemporaryDirectory(dir=p) as dirname:
     r=subprocess.run(['ssh-keygen','-Y','verify','-f',str(d/'allowed'),'-I',s['handle'],'-n',ns.decode(),'-s',str(d/'signature')],input=body,capture_output=True)
     assert r.returncode==0,(r.stdout,r.stderr)
     evidence=dict(batch=s['id'],seq=42253,state=next(z['state'] for z in s['receipts'] if z['seq']==42253),received_at=s['received_at'],namespace=ns.decode(),public_keys_url='https://github.com/'+s['handle']+'.keys',signature_verdict=r.stdout.decode().strip(),manifest_sha256=hashlib.sha256(body).hexdigest(),proof_path=rec['line'].split()[4],git_blob=rec['line'].split()[5],proof_sha256=rec['line'].split()[6])
-assert evidence['proof_sha256']==hashlib.sha256((p.parent/'Proof.lean').read_bytes()).hexdigest()
+proof=p.parent/evidence['proof_path']
+if not proof.is_file():proof=p.parent/'check'/evidence['proof_path']
+assert evidence['proof_sha256']==hashlib.sha256(proof.read_bytes()).hexdigest()
+assert hashlib.sha256(rec['line'].encode()).hexdigest()==rec['entryHash']
 assert evidence['git_blob']==json.loads((p/'provenance.json').read_bytes())['source_git_blob']
 (p/'signed-verification.json').write_text(json.dumps(evidence,indent=2)+'\n')
 print(evidence)
