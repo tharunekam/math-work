@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Data.Finset.Sum
+import Mathlib.Data.Fintype.Prod
 import TrianglePalette
 
 namespace Erickson.TriangleDirections
@@ -40,7 +41,13 @@ theorem pal_eq {p L e d : ℕ} (hd : d≤L) (U : Finset (Vertex p L e)) :
   have left_mem (k : Shade p L e d) : k∈pal hd U ↔
       k=none ∨ ∃ x∈U, ∃ y∈U, x≠y ∧ edge hd x y=k := by
     simp only [pal,edge,mem_insert,mem_image,mem_filter,mem_product,Prod.exists]
-    aesop
+    constructor
+    · rintro (z | ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩)
+      · exact Or.inl z
+      · exact Or.inr ⟨a,ha,b,hb,ne,eq⟩
+    · rintro (z | ⟨a,ha,b,hb,ne,eq⟩)
+      · exact Or.inl z
+      · exact Or.inr ⟨a,b,⟨⟨ha,hb⟩,ne⟩,eq⟩
   ext k
   change k∈pal hd U ↔ k∈G
   rw [left_mem]

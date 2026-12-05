@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Data.Fintype.Pigeonhole
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Data.Fintype.Fin
+import Mathlib.Data.Finset.Option
+import Mathlib.Data.Finset.Prod
 import TriangleDirections
 
 namespace Erickson.TriangleDirections
@@ -16,7 +20,8 @@ theorem marker_hit {L e d : ℕ} (odd : L%2=1) (hd : d≤L) {x y : Side L e}
   classical
   have ex : ∃ g : Fin d, label (Fin.castLE hd g) x=label (Fin.castLE hd g) y := ⟨h,same⟩
   simp only [marker,dif_pos ex,Option.some.injEq]
-  exact Fin.ext (congrArg Fin.val (unique_direction odd x y xy _ _ ex.choose_spec same))
+  have direction := unique_direction odd x y xy _ _ ex.choose_spec same
+  exact Fin.ext (congrArg (fun t : Fin L => t.val) direction)
 
 theorem marker_symmetric {L e d : ℕ} (odd : L%2=1) (hd : d≤L) (x y : Side L e) :
     marker hd x y=marker hd y x := by
@@ -39,7 +44,11 @@ theorem mem_markersSeen {L e d : ℕ} (hd : d≤L) (T : Finset (Side L e)) (h : 
     h∈markersSeen hd T ↔ ∃ x∈T, ∃ y∈T, x≠y ∧ marker hd x y=some h := by
   classical
   simp only [markersSeen,mem_eraseNone,mem_image,mem_filter,mem_product,Prod.exists]
-  aesop
+  constructor
+  · rintro ⟨x,y,⟨⟨hx,hy⟩,ne⟩,eq⟩
+    exact ⟨x,hx,y,hy,ne,eq⟩
+  · rintro ⟨x,hx,y,hy,ne,eq⟩
+    exact ⟨x,y,⟨⟨hx,hy⟩,ne⟩,eq⟩
 
 /-- The L+e labels force two selected vertices to reveal each marker. -/
 theorem all_markers_seen {L e d : ℕ} (odd : L%2=1) (hd : d≤L) (T : Finset (Side L e))
