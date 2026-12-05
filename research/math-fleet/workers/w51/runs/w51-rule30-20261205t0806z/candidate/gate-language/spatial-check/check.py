@@ -25,7 +25,10 @@ def compile_module(name):
     seen.add(name)
     path = base / (name + '.lean')
     if not path.exists():
-        path = base.parent / 'period11-center' / path.name
+        options = [base.parent / collection / path.name for collection in ('period11-center','dense-periods')]
+        available = [f for f in options if f.is_file()]
+        assert len(available) == 1, name
+        path = available[0]
     source = path.read_bytes()
     assert not re.search(rb'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b', source)
     for dep in re.findall(rb'^import (\w+)$', source, re.M):
@@ -70,7 +73,7 @@ def compile_module(name):
         'exports':names, 'axioms':reports, 'diagnostics':diagnostics, 'passed':passed,
         'olean_sha256':sha256(obj.read_bytes()).hexdigest() if obj.exists() else None}
     print(f"{name}: {len(reports)}/{len(names)} exports, exit {check.returncode}, passed {passed}", flush=True)
-for top in ('W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity'):
+for top in ('W51PhysicalForks','W51SpatialFork','W51SpatialComplexity','W51PhysicalComplexity','W51DenseSchedules','W51DenseBudget'):
     compile_module(top)
 receipt['passed'] = all(r['passed'] for r in receipt['files'].values())
 (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
