@@ -141,8 +141,8 @@ theorem warp_dimensions (t : ℕ) (ht : 2 ≤ t) (bx byOffset x y : ℕ → ℕ)
     0 < min w h ∧ min w h ≤ t*k ∧ t*k ≤ min w h+1
   rcases changeSide with ⟨flat,flip⟩ | ⟨flip,flat⟩ <;> by_cases wh : w ≤ h
   all_goals first
-    | rw [Nat.min_eq_left wh]; simp [wd,OMA.S_mo_314229.ht,wh] <;> omega
-    | rw [Nat.min_eq_right (by omega : h ≤ w)]; simp [wd,OMA.S_mo_314229.ht,wh] <;> omega
+    | rw [Nat.min_eq_left wh]; simp [wd,OMA.S_mo_314229.ht,wh]; omega
+    | rw [Nat.min_eq_right (by omega : h ≤ w)]; simp [wd,OMA.S_mo_314229.ht,wh]; omega
 
 /-- Consecutive square sizes never yield the same oblong label once the
 scale is at least two. The statement applies to any dissection with
