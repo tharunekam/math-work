@@ -8,6 +8,7 @@ import SingerCumulativeLags
 import SingerScoreEnvelope
 import SingerTerminalBound
 import FiniteSidonSpacing
+import CyclicGapInterval
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -59,3 +60,13 @@ import FiniteSidonSpacing
 #print axioms W91.SingerTerminalBound.upperScore_negative
 #print axioms W91.FiniteSidonSpacing.ordered_gap
 #print axioms W91.FiniteSidonSpacing.finite_sidon_gap
+#print axioms W91.CyclicGapInterval.no_mark_inside
+#print axioms W91.CyclicGapInterval.crop_at_gap
+#print axioms W91.CyclicGapInterval.ratio_crop
+#print axioms W91.CyclicGapInterval.finite_interval
+#print axioms W91.CyclicGapInterval.singer_count_crop
+#print axioms W91.CyclicGapInterval.bose_count_crop
+#print axioms W91.CyclicGapInterval.singer_large
+#print axioms W91.CyclicGapInterval.bose_large
+#print axioms W91.CyclicGapInterval.bose_all_orders
+#print axioms W91.CyclicGapInterval.two_pow_24
