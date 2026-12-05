@@ -46,7 +46,5 @@ theorem boundary_lines : OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1 := by
 #print axioms boundary_lines
 end OMA.EricksonBoundary
 
-namespace OMA
-theorem solution : OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1 :=
-  EricksonBoundary.boundary_lines
-end OMA
+theorem OMA.solution : OMA.R_opg_exact_colorings_of_graphs_R2_H1_R1.H1 :=
+  OMA.EricksonBoundary.boundary_lines

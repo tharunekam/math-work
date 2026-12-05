@@ -50,7 +50,7 @@ def assemble(worker: Path, destination: Path, packed: bool = False) -> dict:
         sections.append(body)
     append('BoundaryMain')
     proof = '\n\n'.join([f'import {PARENT}', ATTRIBUTION, *sections]) + '\n'
-    if len(re.findall(r'(?m)^theorem solution\s*:', proof)) != 1:
+    if len(re.findall(r'(?m)^theorem OMA\.solution\s*:', proof)) != 1:
         raise ValueError('single public solution declaration missing')
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(proof)

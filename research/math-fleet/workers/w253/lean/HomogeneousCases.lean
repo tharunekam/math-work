@@ -64,81 +64,117 @@ theorem homogeneous {a b c m : Nat} (g : Modes) (hn : a+b ≤ 2*c)
     have hr : (rightSet U).card ≤ b := by simpa using (Finset.card_le_univ (rightSet U))
     exact ok ⟨_,Nat.lt_succ_of_le hl⟩ ⟨_,Nat.lt_succ_of_le hr⟩
 
-set_option maxRecDepth 30000
-set_option maxHeartbeats 12000000
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_11_6 : ¬ P 11 6 :=
   homogeneous (a := 2) (b := 2) ⟨.shared,.unique,.shared,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_12_6 : ¬ P 12 6 :=
   homogeneous (a := 3) (b := 2) ⟨.shared,.unique,.off,.shared,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_13_7 : ¬ P 13 7 :=
   homogeneous (a := 3) (b := 2) ⟨.unique,.off,.shared,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_14_8 : ¬ P 14 8 :=
   homogeneous (a := 3) (b := 2) ⟨.shared,.unique,.shared,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_20_10 : ¬ P 20 10 :=
   homogeneous (a := 3) (b := 3) ⟨.shared,.unique,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_22_11 : ¬ P 22 11 :=
   homogeneous (a := 5) (b := 3) ⟨.off,.off,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_23_12 : ¬ P 23 12 :=
   homogeneous (a := 4) (b := 3) ⟨.off,.unique,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_24_12 : ¬ P 24 12 :=
   homogeneous (a := 4) (b := 3) ⟨.shared,.unique,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_35_18 : ¬ P 35 18 :=
   homogeneous (a := 5) (b := 3) ⟨.unique,.unique,.shared,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_48_24 : ¬ P 48 24 :=
   homogeneous (a := 6) (b := 4) ⟨.unique,.unique,.shared,.shared,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_60_30 : ¬ P 60 30 :=
   homogeneous (a := 6) (b := 6) ⟨.shared,.shared,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_61_31 : ¬ P 61 31 :=
   homogeneous (a := 11) (b := 2) ⟨.unique,.shared,.shared,.unique,.shared⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_74_38 : ¬ P 74 38 :=
   homogeneous (a := 6) (b := 6) ⟨.unique,.shared,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_109_55 : ¬ P 109 55 :=
   homogeneous (a := 12) (b := 3) ⟨.unique,.off,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_110_56 : ¬ P 110 56 :=
   homogeneous (a := 12) (b := 3) ⟨.unique,.shared,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_168_84 : ¬ P 168 84 :=
   homogeneous (a := 13) (b := 5) ⟨.unique,.unique,.unique,.shared,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_180_90 : ¬ P 180 90 :=
   homogeneous (a := 11) (b := 8) ⟨.unique,.off,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_181_91 : ¬ P 181 91 :=
   homogeneous (a := 10) (b := 9) ⟨.unique,.off,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
 
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 12000000 in
 theorem case_420_210 : ¬ P 420 210 :=
   homogeneous (a := 16) (b := 13) ⟨.unique,.off,.unique,.unique,.unique⟩
     (by decide) (by decide) (by decide)
