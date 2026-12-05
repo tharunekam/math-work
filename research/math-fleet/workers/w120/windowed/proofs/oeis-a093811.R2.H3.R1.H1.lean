@@ -60,7 +60,7 @@ theorem allBelow_fromMask (n limit : Nat) (f : Nat → Nat) (hlim : limit ≤ 2^
   intro h
   have high : 2^39 ≤ f i + (2^39 - limit) := by omega
   have highBit := Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt high (near i hi)
-  simp [highBit] at hm
+  exact Bool.noConfusion (highBit.symm.trans hm)
 
 theorem lanePack_lt (w n : Nat) (f : Nat → Nat) (hf : ∀ i < n, f i < 2^w) :
     lanePack w n f < (2^w)^n := by
@@ -86,7 +86,7 @@ def periodicQ (bits stride length : ℕ) : ℕ :=
 theorem periodicQ_eq (bits stride length : ℕ) (h : 0 < bits * stride) :
     periodicQ bits stride length = ∑ j ∈ range length, (2^(bits * stride))^j := by
   rw [periodicQ, Nat.one_shiftLeft, Nat.one_shiftLeft, Nat.pow_mul]
-  exact (Nat.geomSum_eq (Nat.one_lt_two_pow h) length).symm
+  exact (Nat.geomSum_eq (Nat.one_lt_two_pow (Nat.ne_of_gt h)) length).symm
 
 end OMA.A093811Packed
 
@@ -130,6 +130,8 @@ theorem tailRow_eq (bits R N d coefficient : ℕ) (hb : 0 < bits) (hd : 0 < d) :
   by_cases h : R < N/d
   · rw [tailRow, if_pos h, Nat.shiftLeft_eq, periodicQ_eq _ _ _ (Nat.mul_pos hb hd),
       ← mul_sum, ← Finset.Ico_succ_right_eq_Icc, sum_Ico_eq_sum_range]
+    change coefficient * ((∑ j ∈ range (N/d-R), (2^(bits*d))^j) *
+      2^(bits*d*(R+1))) = coefficient * ∑ j ∈ range (N/d+1-(R+1)), (2^bits)^((R+1+j)*d)
     rw [show N/d + 1 - (R+1) = N/d - R by omega, sum_mul]
     apply congrArg (coefficient * ·)
     apply sum_congr rfl
@@ -267,11 +269,11 @@ theorem score_small {n : ℕ} (hn : n < 100000) :
       intro d hd
       have hd99 : d ≤ 99999 := (Nat.divisor_le hd).trans (by omega)
       calc
-        _ ≤ 9^(Nat.digits 10 d).length := List.prod_le_pow_card _ _ _ fun i hi =>
+        _ ≤ 9^(Nat.digits 10 d).length := List.prod_le_pow_card _ _ fun i hi =>
           Nat.le_of_lt_succ (Nat.digits_lt_base (by decide : 1 < 10) hi)
         _ ≤ 9^5 := Nat.pow_le_pow_right (by decide)
           ((Nat.le_length_digits_le 10 d 99999 hd99).trans_eq hlen)
-    _ ≤ 100000 * 9^5 := by simpa only [nsmul_eq_mul] using Nat.mul_le_mul_right (9^5) hc
+    _ ≤ 100000 * 9^5 := by simpa only [nsmul_eq_mul, Nat.cast_id] using Nat.mul_le_mul_right (9^5) hc
     _ < 2^39 := by decide
 
 end OMA.A093811Packed
@@ -286,7 +288,12 @@ set_option maxRecDepth 8192 in
 theorem score_99998 :
     (∑ d ∈ Nat.divisors 99998, (Nat.digits 10 d).prod) = 78735 := by
   have h₂ : Nat.Prime 2 := by decide
-  have hp : Nat.Prime 49999 := by decide +kernel
+  have hp : Nat.Prime 49999 := by
+    have hsmall : ∀ k : Fin 224, 2 ≤ k.val → ¬ k.val ∣ 49999 := by decide +kernel
+    have hs : Nat.sqrt 49999 = 223 := by decide +kernel
+    refine Nat.prime_def_le_sqrt.mpr ⟨by decide, ?_⟩
+    intro k hk hmax
+    exact hsmall ⟨k, by omega⟩ hk
   have hdiv : Nat.divisors 99998 = ({1, 2} : Finset ℕ) * {1, 49999} := by
     rw [show (99998 : ℕ) = ([2, 49999] : List ℕ).prod by decide,
       List.nat_divisors_prod]
@@ -410,7 +417,7 @@ open Finset
 private theorem geom_eq (d length : ℕ) (hd : 0 < d) :
     geom d length = ∑ j ∈ range length, ((2^40 : ℕ)^d)^j := by
   rw [geom, Nat.one_shiftLeft, Nat.one_shiftLeft, Nat.pow_mul 2 (40*d) length]
-  have e := (Nat.geomSum_eq (m := 2^(40*d)) (Nat.one_lt_two_pow (by omega : 0 < 40*d)) length).symm
+  have e := (Nat.geomSum_eq (m := 2^(40*d)) (Nat.one_lt_two_pow (by omega : 40*d ≠ 0)) length).symm
   simpa only [Nat.pow_mul 2 40 d] using e
 
 private theorem explicitRow_eq (q start length : ℕ) :
@@ -465,7 +472,7 @@ private theorem windowRow_eq (lo hi R d : ℕ) (hd : 0 < d) :
   · by_cases h : k ≤ b
     · rw [if_pos h, Nat.shiftLeft_eq, Nat.pow_mul, geom_eq _ _ hd, mul_sum]
       have e := interval_shift lo d k b (fun _ => digitP 5 d) hk
-      simpa only [← pow_mul, Nat.mul_comm d] using e
+      simpa only [← pow_mul, Nat.mul_assoc, Nat.mul_comm d] using e
     · rw [if_neg h, Icc_eq_empty_of_lt (Nat.lt_of_not_ge h), sum_empty]
 
 end OMA.A093811Window
