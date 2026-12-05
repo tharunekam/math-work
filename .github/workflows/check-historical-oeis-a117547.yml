@@ -1,0 +1,109 @@
+name: Check the historical OEIS A117547 PR without modifying its head
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/check-historical-oeis-a117547.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 70
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_CHECK_GIT_SOURCE: "1"
+      FILE: proofs/oeis-a117547.lean
+      INPUT: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/pr-121408
+      BASE: ff5a561e8b130401db88a97fc717c2f27d228007
+      OMA_FC: ${{ github.workspace }}/formal
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/pr-121408/proofs/oeis-a117547.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/pr-121408/statements/oeis-a117547.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ff5a561e8b130401db88a97fc717c2f27d228007
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /statements/oeis-a117547.lean
+            /.github/workflows/check-proof.yml
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          path: formal
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+      - name: Bind the original PR proof, registered statement and canonical checker
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          cp "evidence/$INPUT/$FILE" "canonical/$FILE"
+          cmp evidence/"$INPUT"/statements/oeis-a117547.lean canonical/statements/oeis-a117547.lean
+          cd canonical
+          test "$(git rev-parse HEAD)" = "$BASE"
+          test "$(git hash-object "$FILE")" = 457ab28600f8b8555ff48af966885ffbe0261775
+          test "$(git rev-parse HEAD:statements/oeis-a117547.lean)" = 0cceed1128815d6c07c197dd8e87c888cdde35ef
+          test "$(git rev-parse HEAD:tools/check.sh)" = 86418813a1ec40ac6f59c89920c7201c5788af1a
+          test -z "$(git ls-tree HEAD -- "$FILE")"
+          echo "d1292c195c37e779f6664bdf7abf606aee5fc7795e75ddb44815039856affc6d  $FILE" | sha256sum -c
+          test "$(python3 -Ic 'import json;print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" = "$(git -C ../formal rev-parse HEAD)"
+          sha256sum "$FILE" statements/oeis-a117547.lean data/catalog.json tools/check.sh tools/lint.py tools/proof_checkout.py tools/oma_stage.lean tools/oma_audit.lean .github/workflows/check-proof.yml > ../results/input-sha256.txt
+          python3 -I tools/proof_checkout.py "$FILE"
+          python3 -I tools/lint.py "$FILE" data/catalog.json > ../results/lint.json
+          cat ../results/lint.json
+      - name: Prepare the pinned Lean toolchain and its matching Mathlib cache
+        run: |
+          set -euo pipefail
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          script="evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$ELAN_HOME/bin/lean" --version | tee ../results/lean-version.txt
+          grep -F 819816b2 ../results/lean-version.txt
+          "$ELAN_HOME/bin/lake" exe cache get > ../results/mathlib-cache.log 2>&1 || "$ELAN_HOME/bin/lake" exe cache get >> ../results/mathlib-cache.log 2>&1
+      - name: Execute unmodified upstream proof checker
+        working-directory: canonical
+        run: |
+          set -uo pipefail
+          out="$GITHUB_WORKSPACE/results"
+          date -u '+%FT%TZ' > "$out/check-start.txt"
+          printf '%s\n' 'bash tools/check.sh proofs/oeis-a117547.lean ../results/verdict.json' > "$out/command.txt"
+          bash tools/check.sh "$FILE" ../results/verdict.json > "$out/stdout.txt" 2> "$out/stderr.txt"; rc=$?
+          printf '%s\n' "$rc" > "$out/check-exit.txt"
+          date -u '+%FT%TZ' > "$out/check-end.txt"
+          sha256sum -c "$out/input-sha256.txt"
+          exit "$rc"
+      - name: Emit independent raw receipt for permanent preservation
+        if: ${{ always() }}
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, hashlib, json, os, pathlib
+          checks=pathlib.Path("results")
+          files={p.name:p.read_text(errors="replace") for p in checks.glob("*") if p.is_file() and p.name!="mathlib-cache.log"}
+          files["identity"]={"run":os.environ["GITHUB_RUN_ID"],"head":os.environ["GITHUB_SHA"],"canonical":os.environ["BASE"],"original_pr":121408,"source_head":"b7dd384dc2ada3357a948105dd8a31c2975735a6"}
+          raw=(json.dumps(files,ensure_ascii=True,indent=2)+"\n").encode()
+          checks.mkdir(exist_ok=True)
+          (checks/"authenticated-receipt.json").write_bytes(raw)
+          print("W40_OEIS_SHA",hashlib.sha256(raw).hexdigest())
+          payload=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+          for i in range(0,len(payload),6000):print("W40_OEIS_CHUNK",i//6000,payload[i:i+6000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ always() }}
+        with:
+          name: exact-head-oeis-a117547-kernel-receipt
+          path: results/
+          if-no-files-found: error
