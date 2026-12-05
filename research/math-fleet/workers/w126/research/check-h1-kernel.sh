@@ -55,8 +55,14 @@ example : _root_.$EXPECTED := _root_.OMA.solution
 #print axioms _root_.OMA.solution
 LEAN
 cp W126Audit.lean "$out/"
-search_path=$(lake env printenv LEAN_PATH)
-capture audit timeout 600 env "LEAN_PATH=$PWD:$search_path" lean --json W126Audit.lean
+# Store the verified module next to the compiled canonical ancestors. Adding
+# the project source directory to LEAN_PATH would shadow the OMAReductions library.
+libdir="$PWD/.lake/build/lib/lean"
+ancestor_path=$(printf '%s' "$module" | tr . /)
+test -f "$libdir/$ancestor_path.olean"
+install -m 0644 W126Research.olean "$libdir/W126Research.olean"
+cmp W126Research.olean "$libdir/W126Research.olean"
+capture audit timeout 600 lake env lean --json W126Audit.lean
 python3 -I - <<'PY'
 import json, os, pathlib, re
 root = pathlib.Path("/out")
