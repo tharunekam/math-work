@@ -57,15 +57,15 @@ theorem partitions (f : Nat → Bool)
   · left
     apply List.any_eq_true.mpr
     refine ⟨j,List.mem_range.mpr lim,?_⟩
-    change decide (z%2=0) && f (2*(z/2))=true
+    change (decide (z%2=0) && f (2*(z/2)))=true
     rw [Bool.and_eq_true]
-    exact ⟨decide_eq_true even,by rwa [show 2*(z/2)=z by omega]⟩
+    exact ⟨by simp [even],by rwa [show 2*(z/2)=z by omega]⟩
   · right
     apply List.any_eq_true.mpr
     refine ⟨j,List.mem_range.mpr lim,?_⟩
-    change decide (z%2=1) && f (2*(z/2)+1)=true
+    change (decide (z%2=1) && f (2*(z/2)+1))=true
     rw [Bool.and_eq_true]
-    exact ⟨decide_eq_true odd,by rwa [show 2*(z/2)+1=z by omega]⟩
+    exact ⟨by simp [odd],by rwa [show 2*(z/2)+1=z by omega]⟩
 
 def Outside (g : Nat → Bool) (side mask : Nat) : Prop :=
   ∃ i : Fin 15, mask.testBit i.val=false ∧ hit g side i=true
