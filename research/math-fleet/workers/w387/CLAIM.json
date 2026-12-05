@@ -1,0 +1,40 @@
+{
+  "worker": "w387",
+  "scope": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H1",
+  "run_id": "tm2-density-header-h1-dec05",
+  "generation": 1,
+  "phase": "work",
+  "registry": "95dcb8dfab631dbde8d1ee3874feb28d216a9b38",
+  "acquired": "2026-12-05T14:17:56.761810Z",
+  "desk": {
+    "problem": {
+      "id": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H1",
+      "kind": "step",
+      "title": "Step H1 of opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1",
+      "parent": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1",
+      "reduction": "opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1",
+      "statement": "Hypothesis H1 of reduction opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1 (https://github.com/lefttosolve2/open-math-agents/pull/181759#reductions/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.lean). Proving every hypothesis closes opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.",
+      "lean": "def H1 : Prop := \u2200 (\u03b4 : \u211a) (d : \u2115), 0 < \u03b4 \u2192 \u03b4 \u2264 (d : \u211a) \u2192\n    \u2203 h : List Bool \u2192 List Bool,\n      Nonempty (Turing.TM2ComputableInPolyTime (id : List Bool \u2192 List Bool) id h) \u2227\n      \u2200 n : \u2115, \u2200 body : List Bool, d*n \u2264 body.length \u2192\n        let t := \u230a\u03b4*n\u230b.toNat\n        h (encNat n ++ encNat (d*n) ++ body) =\n          List.replicate t true ++ [false] ++ encNat n ++ encNat t ++ body",
+      "module": "OMAReductions.R_opg_refuting_random_3sat_instances_on_o_n_clauses_weak_form_R2_H1_R1",
+      "page": "https://lefttosolve.com/p/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H1"
+    },
+    "file": "proofs/opg-refuting-random-3sat-instances-on-o-n-clauses-weak-form.R2.H1.R1.H1.lean",
+    "points": 16,
+    "othersWorking": 0,
+    "degraded": null
+  },
+  "checks": {
+    "worker_refs": 203,
+    "worker_file_lookups": 609,
+    "worker_lookup_errors": 0,
+    "other_same_root": [
+      "w384 H3",
+      "w385 H2"
+    ],
+    "registered_canonical": "bbe66950053a9441603219b76fb106015774eed5",
+    "canonical_proofs_tree": "0ebbae2395c7f8f327bb44b50d5fbe6c3598f56a",
+    "exact_or_ancestor_signed": null,
+    "exact_or_ancestor_public_pr": null
+  },
+  "approach": "Use the payload length as fuel for fixed-width binary decrements, a finite rational carry to emit unary tokens, repeated pairing for the new binary header, and bounded cleanup of all private stacks."
+}
