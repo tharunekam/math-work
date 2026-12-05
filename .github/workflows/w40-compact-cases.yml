@@ -1,0 +1,104 @@
+name: W40 compact grouped geometric cases
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-compact-cases.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/compact_cases.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/compact-inputs.json
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+jobs:
+  base:
+    runs-on: ubuntu-24.04
+    outputs:
+      nodes: ${{ steps.matrix.outputs.nodes }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install pinned Lean
+        run: |
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $PACKET/checker/inputs/runtime/elan-init.sh" | sha256sum -c
+          sh "$PACKET/checker/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Check common modules and reconstruct all 95 paired CNFs and split tapes
+        run: |
+          python3 "$PACKET/resume-g2/hosted/compact_cases.py" base --lean "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean" --work stage
+      - id: matrix
+        run: python3 "$PACKET/resume-g2/hosted/compact_cases.py" matrix >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-compact-base
+          path: stage/
+          if-no-files-found: error
+          retention-days: 14
+  case:
+    needs: base
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ${{ fromJSON(needs.base.outputs.nodes) }}
+    env:
+      NODE: ${{ matrix.node }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Install pinned Lean
+        run: |
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $PACKET/checker/inputs/runtime/elan-init.sh" | sha256sum -c
+          sh "$PACKET/checker/inputs/runtime/elan-init.sh" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w40-compact-base
+          path: stage
+      - name: Generate and kernel-check the assigned compact proof
+        run: |
+          python3 "$PACKET/resume-g2/hosted/compact_cases.py" case --lean "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean" --work stage --node "$NODE" --out result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-compact-${{ matrix.node }}
+          path: |
+            result/**/*.lean
+            result/**/*.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-compact-object-${{ matrix.node }}
+          path: result/**/*.olean
+          if-no-files-found: error
+          retention-days: 14
+  collect:
+    needs: [base, case]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w40-compact-base
+          path: stage
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w40-compact-n*
+          path: results
+      - name: Verify all case receipts and source hashes
+        run: python3 "$PACKET/resume-g2/hosted/compact_cases.py" collect --work stage --out results
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-compact-95-index-${{ github.sha }}
+          path: results/verified-cases.json
+          if-no-files-found: error
+          retention-days: 30

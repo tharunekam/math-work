@@ -104,9 +104,15 @@ def main():
     parser.add_argument('input_dir',type=Path)
     parser.add_argument('output',type=Path)
     parser.add_argument('--trim',action='store_true')
+    parser.add_argument('--subcase',type=Path,help='Metadata for a derived subtree and its additional unit assumptions')
     args=parser.parse_args()
     manifest=json.loads((HERE/'manifest.json').read_bytes())
-    case=next(c for c in manifest['cases'] if c['node']==args.node)
+    if args.subcase:
+        case=json.loads(args.subcase.read_bytes())
+        parent=next(c for c in manifest['cases'] if c['node']==case['parent'])
+        assert case['node']==args.node and case['group']==parent['group'] and case['parent_tree_sha256']==parent['tree_sha256']
+    else:
+        case=next(c for c in manifest['cases'] if c['node']==args.node)
     cnf=args.input_dir/'core.cnf'
     tree=args.input_dir/'stage6.tree'
     assert sha256(cnf.read_bytes()).hexdigest()==case['shared_core_sha256']
