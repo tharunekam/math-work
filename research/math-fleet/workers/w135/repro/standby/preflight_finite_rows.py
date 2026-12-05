@@ -1,0 +1,13 @@
+"""Run selected independently elaborated finite declarations from one W135 source."""
+import argparse,hashlib,json,os,re,subprocess,tempfile,time
+from pathlib import Path
+
+cli=argparse.ArgumentParser();cli.add_argument('source',type=Path);cli.add_argument('lean',type=Path);cli.add_argument('--indices',default='0,middle,last');cli.add_argument('--output',type=Path);cli.add_argument('--memory-mib',type=int,default=850);args=cli.parse_args();src=args.source.read_bytes();lean=str(args.lean.resolve());proof=re.search(rb'^namespace (W135S[34]Proof)\s*$',src,re.M)[1].decode();st=src.index(b'namespace W93Rup');en=src.index(b'def b0 := certify');data=b'import Init\nset_option Elab.async false\n'+src[st:en]+('end '+proof+'\n').encode();decs=re.findall(rb'^def b(\d+) := certify (\d+) (\d+)$',src,re.M);assert decs and all(i==int(row[0]) for i,row in enumerate(decs));select={'middle':len(decs)//2,'last':len(decs)-1};ix=list(range(len(decs))) if args.indices=='all' else [select[x] if x in select else int(x) for x in args.indices.split(',')];assert all(0<=i<len(decs) for i in ix)
+record={'source_sha256':hashlib.sha256(src).hexdigest(),'compiler':subprocess.check_output([lean,'--version'],text=True).strip(),'finite_preamble_sha256':hashlib.sha256(data).hexdigest(),'blocks_available':len(decs),'blocks':[]}
+with tempfile.TemporaryDirectory(dir=args.source.resolve().parent) as tmp:
+ q=Path(tmp);env={**os.environ,'LEAN_PATH':str(q)};cmd=[lean,'-j1','-M',str(args.memory_mib)];(q/'NumericData.lean').write_bytes(data);subprocess.run(cmd+['-o','NumericData.olean','NumericData.lean'],cwd=q,env=env,check=True);record['preamble_olean_sha256']=hashlib.sha256((q/'NumericData.olean').read_bytes()).hexdigest()
+ for i in ix:
+  _,a,b=map(int,decs[i]);snippet=f'import NumericData\nset_option Elab.async false\nset_option maxRecDepth 100000\nset_option maxHeartbeats 0\nnamespace {proof}\n#time def b{i} := certify {a} {b}\n#print axioms b{i}\nend {proof}\n';t=time.monotonic();p=subprocess.run(cmd+['--stdin'],input=snippet,text=True,env=env,cwd=q,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);passed=p.returncode==0 and f"'{proof}.b{i}' depends on axioms: [propext, Quot.sound]" in p.stdout;record['blocks'].append({'index':i,'start':a,'length':b,'passed':passed,'exit':p.returncode,'wall_seconds':round(time.monotonic()-t,3),'output':p.stdout,'probe_sha256':hashlib.sha256(snippet.encode()).hexdigest()});
+  if args.output:args.output.write_text(json.dumps(record,indent=2)+'\n')
+  if not passed:raise SystemExit(f'Kernel did not accept b{i}: {p.stdout}')
+print(f'Kernel accepted {len(ix)} of {len(decs)} finite declarations for {record["source_sha256"]}')
