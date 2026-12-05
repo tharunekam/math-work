@@ -140,4 +140,74 @@ theorem disjoint_warp_labels (K : Finset ℕ) (t : ℕ) (scale : 2 ≤ t) (label
   · exact h
   · have := increasing j i hj hi h; omega
 
+/-- Transport an exact half-open cell covering to its distinct oblong labels.
+The coordinates supplied to the registered predicate are obtained by taking
+the unique original square for each label. -/
+theorem registered_tiles_of_relabel (K : Finset ℕ) (S : ℕ) (hS : 0 < S)
+    (label left bottom right top : ℕ → ℕ) (rotation : ℕ → Bool)
+    (distinct : Set.InjOn label (↑K : Set ℕ))
+    (endpoints : ∀ k ∈ K,
+      left k + wd (label k) (rotation k) = right k ∧
+      bottom k + ht (label k) (rotation k) = top k)
+    (bound : ∀ k ∈ K, right k ≤ S ∧ top k ≤ S)
+    (cover : ∀ i < S, ∀ j < S, ∃! k, k ∈ K ∧ left k ≤ i ∧ i < right k ∧
+      bottom k ≤ j ∧ j < top k) : Tiles (K.image label) := by
+  classical
+  let src := fun l => if hl : ∃ k ∈ K, label k = l then Classical.choose hl else 0
+  have known (k : ℕ) (hk : k ∈ K) : src (label k) = k := by
+    have h : ∃ a ∈ K, label a = label k := ⟨k,hk,rfl⟩
+    simp only [src,dif_pos h]
+    exact distinct (Classical.choose_spec h).1 hk (Classical.choose_spec h).2
+  refine ⟨S,hS,fun l => left (src l),fun l => bottom (src l),fun l => rotation (src l),?_,?_⟩
+  · intro l hl
+    obtain ⟨k,hk,rfl⟩ := Finset.mem_image.mp hl
+    simpa only [known k hk,(endpoints k hk).1,(endpoints k hk).2] using bound k hk
+  · intro i hi j hj
+    obtain ⟨k,hk,uniq⟩ := cover i hi j hj
+    refine ⟨label k,?_,?_⟩
+    · exact ⟨Finset.mem_image.mpr ⟨k,hk.1,rfl⟩,by simpa only [known k hk.1,
+        (endpoints k hk.1).1,(endpoints k hk.1).2] using hk.2⟩
+    · intro l hl
+      obtain ⟨a,ha,rfl⟩ := Finset.mem_image.mp hl.1
+      have raw : left a ≤ i ∧ i < right a ∧ bottom a ≤ j ∧ j < top a := by
+        simpa only [known a ha,(endpoints a ha).1,(endpoints a ha).2] using hl.2
+      exact congrArg label (uniq a ⟨ha,raw⟩)
+
+/-- Uniform expansion followed by binary offsets on the lattice lines of
+a perfect squared square. If exactly one opposite-edge pair changes on
+each tile, the image of its distinct positive labels tiles a square in the
+exact sense of the registered MathOverflow problem. -/
+theorem binary_perturbation_tiles (K : Finset ℕ) (S t : ℕ) (side : 0 < S) (scale : 2 ≤ t)
+    (x y bx byOffset : ℕ → ℕ) (xb : ∀ a, bx a ≤ 1) (yb : ∀ a, byOffset a ≤ 1)
+    (x0 : bx 0 = 0) (y0 : byOffset 0 = 0) (outer : bx S = byOffset S)
+    (positive : ∀ k ∈ K, 0 < k)
+    (changeSide : ∀ k ∈ K, OneWarpChange bx byOffset (x k) (y k) k)
+    (bound : ∀ k ∈ K, x k+k ≤ S ∧ y k+k ≤ S)
+    (cover : ∀ i < S, ∀ j < S, ∃! k, k ∈ K ∧ x k ≤ i ∧ i < x k+k ∧ y k ≤ j ∧ j < y k+k) :
+    Tiles (K.image (warpLabel t bx byOffset x y)) := by
+  let X := stretchLine t bx
+  let Y := stretchLine t byOffset
+  let label := warpLabel t bx byOffset x y
+  let rotation := warpRotation t bx byOffset x y
+  have mx := stretchLine_strict t scale bx xb
+  have my := stretchLine_strict t scale byOffset yb
+  have hx0 : X 0 = 0 := by simp [X,stretchLine,x0]
+  have hy0 : Y 0 = 0 := by simp [Y,stretchLine,y0]
+  have XY : Y S = X S := by simp [X,Y,stretchLine,outer]
+  have hS : 0 < X S := by simpa only [hx0] using (show X 0 < X S from mx side)
+  have dims (k : ℕ) (hk : k ∈ K) := warp_dimensions t scale bx byOffset x y xb yb k
+    (positive k hk) (changeSide k hk)
+  have inj : Set.InjOn label (↑K : Set ℕ) := disjoint_warp_labels K t scale label
+    (fun k hk => (dims k hk).2.2.2)
+  apply registered_tiles_of_relabel K (X S) hS label (fun k => X (x k)) (fun k => Y (y k))
+    (fun k => X (x k+k)) (fun k => Y (y k+k)) rotation inj
+  · intro k hk
+    obtain ⟨a,b,_⟩ := dims k hk
+    exact ⟨by simpa only [label,rotation,a] using warpSpan_endpoint t scale bx xb (x k) k,
+      by simpa only [label,rotation,b] using warpSpan_endpoint t scale byOffset yb (y k) k⟩
+  · intro k hk
+    exact ⟨mx.monotone (bound k hk).1,(my.monotone (bound k hk).2).trans_eq XY⟩
+  · intro i hi j hj
+    exact cover_stretched_squares K S x y X Y mx my hx0 hy0 cover i hi j (by simpa only [XY] using hj)
+
 end OblongPacking
