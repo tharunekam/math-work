@@ -1,0 +1,36 @@
+name: Extract the two accepted Gaussian checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w161]
+    paths: [.github/workflows/w161-gaussian-receipt-readback.yml]
+permissions:
+  actions: read
+jobs:
+  readback:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - name: Read the two immutable archives and verify their original SHA-256 digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,io,json,subprocess,zipfile
+          records = [
+              ("H1",15932048263,"fd2e9b781a12808e62c00898ae7308c16404994aabf2410b8aa6d8b605c2b2b0","d254cb670ae3ccdc03d990a420065d799205094dd25438b3130efe724f2b1d49"),
+              ("H2",15932134113,"9aeab5bc86966dc401cbe79d4f393eafee45dc132a703a99db804b749d23d8c0","de18030a69113349bd6bf6aab4d75c16e133fce5896ab47229970ff8d0b7ecc6"),
+          ]
+          for sibling,artifact,digest,proof_hash in records:
+              data = subprocess.check_output(["gh","api",f"repos/tharunekam/math-work/actions/artifacts/{artifact}/zip"])
+              assert hashlib.sha256(data).hexdigest()==digest
+              with zipfile.ZipFile(io.BytesIO(data)) as receipt:
+                  verdict = json.loads(receipt.read("verdict.json"))
+                  assert verdict["file"].endswith(f".{sibling}.lean")
+                  assert verdict["ok"] and verdict["verdict"]=="accepted" and not verdict["errors"]
+                  assert receipt.read("source.sha256").decode().split()[0] == proof_hash
+                  for name in receipt.namelist():
+                      assert name in {"source.sha256","reduction.sha256","work-commit.txt","checker-commit.txt","lean-version.txt","mathlib-commit.txt","check.log","verdict.json"}
+                      raw = receipt.read(name)
+                      record = {"name":name,"sibling":sibling,"sha256":hashlib.sha256(raw).hexdigest(),"base64":base64.b64encode(raw).decode("ascii")}
+                      print("RAW_GAUSSIAN_RECEIPT " + json.dumps(record,separators=(",",":")))
+          PY
