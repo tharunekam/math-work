@@ -90,8 +90,8 @@ receipt.update(expected=sorted(expected), missing=sorted(expected-received), axi
     unexpected=sorted({a.strip() for _,xs in reports for a in xs.split(',')}-permitted),
     axiom_reports=reports)
 receipt['passed'] = (len(expected)==253 and received==expected and not receipt['unexpected']
-    and all(re.fullmatch(r"'[^']+' (?:depends on axioms: \[[^\]]*\]|does not depend on any axioms)", line)
-            for line in guard_log.splitlines() if line.strip())
+    and len(reports) + len(free) == len(expected)
+    and not re.sub(r"^'[^'\n]+' (?:depends on axioms: \[[\w.]+(?:,\s*[\w.]+)*\]|does not depend on any axioms)[ \t]*$", '', guard_log, flags=re.M).strip()
     and all(s['exit_code']==0 for s in receipt['steps'])
     and all((results/s['log']).stat().st_size==0 for s in receipt['steps'] if s['module']!='StressGuard'))
 (results / 'STRESS_KERNEL_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n')
