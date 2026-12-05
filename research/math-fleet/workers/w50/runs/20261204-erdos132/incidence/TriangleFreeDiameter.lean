@@ -73,6 +73,11 @@ theorem triangle_free_edges {κ : Type*} (A : Finset Plane) (color : Plane → �
     (A.offDiag.filter (fun e => color e.1 ≠ color e.2 ∧ dist e.1 e.2 = D)).card ≤ 2*A.card := by
   classical
   let Adj (x y : Plane) := color x ≠ color y ∧ dist x y = D
+  have eq : (A.offDiag.filter (fun e => color e.1 ≠ color e.2 ∧ dist e.1 e.2 = D)) =
+      (A.offDiag.filter (fun e => Adj e.1 e.2)) := by
+    ext e
+    simp only [mem_filter,Adj]
+  rw [eq]
   apply core_bound A Adj
   · intro x y h
     exact ⟨Ne.symm h.1,(dist_comm _ _).trans h.2⟩

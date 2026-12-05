@@ -51,7 +51,8 @@ theorem no_norm_triangle (c : k →+* k) (three : (3 : k) ≠ 0)
     rw [norm_div,ae,ab,div_self nz]
   · have sub : 1-r=(b-e)/(b-a) := by
       dsimp only [r]
-      field_simp [ba] <;> ring
+      field_simp [ba]
+      ring
     rw [sub,norm_div]
     have eb : norm c (b-e)=D := by
       rw [←neg_sub e b,norm_neg,be]
