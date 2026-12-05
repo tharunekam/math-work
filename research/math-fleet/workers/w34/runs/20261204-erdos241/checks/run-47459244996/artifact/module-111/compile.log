@@ -1,0 +1,39 @@
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34PrimeQuotient.lean:38:17: error: Function expected at
+  B.coord i
+but this term has type
+  G ⧸ K →ₗ[ZMod p] ZMod p
+
+Note: Expected a function because this term is being applied to the argument
+  (π z)
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34PrimeQuotient.lean:39:4: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case refine_1
+G : Type u_1
+inst✝² : AddCommGroup G
+inst✝¹ : Fintype G
+p : ℕ
+inst✝ : Fact (Nat.Prime p)
+hd : p ∣ Fintype.card G
+m : G →+ G := ⋯
+a : G
+ha : addOrderOf a = p
+ha0 : a ≠ 0
+han : m a = 0
+hnot : ¬Function.Surjective ⇑m
+z : G
+hz : ¬∃ a, m a = z
+K : AddSubgroup G := ⋯
+π : G →+ G ⧸ K := ⋯
+hπ : Function.Surjective ⇑π
+hne : π z ≠ 0
+x✝ : Module (ZMod p) (G ⧸ K) := ⋯
+B : Module.Basis (↑(Module.Basis.ofVectorSpaceIndex (ZMod p) (G ⧸ K))) (ZMod p) (G ⧸ K) := ⋯
+⊢ Decidable (∃ i, sorry ≠ 0)
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34PrimeQuotient.lean:42:35: error: Application type mismatch: The argument
+  B.coord i
+has type
+  G ⧸ K →ₗ[ZMod p] ZMod p
+but is expected to have type
+  ?m.210 → ?m.211
+in the application
+  Function.Surjective (B.coord i)

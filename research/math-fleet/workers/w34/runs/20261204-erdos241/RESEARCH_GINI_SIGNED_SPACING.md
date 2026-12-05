@@ -6,7 +6,7 @@ For nonempty finite integer B3 sets A of size m write G(A)=m⁻² Σ_(a,b∈A) |
 
     G(A) > (κ m³/9)/(1+3m(m−1)/(4H)) − H/3.                          (1)
 
-Thus G(A) ≥ κ m³/9 − O(m^(5/2)), e.g. by H=ceil(m^(5/2)/2). For an interval sequence with m³/N→λ>0 and limiting empirical spatial law μ on [0,1], its Gini mean difference M=E|X−X'| satisfies M≥κλ/9. The limiting probability argument below in fact gives strict inequality. The result uses neither extremality nor a conjectural bound on Λ.
+Using the local B3 bound on the smoothing error improves the consequence to G(A) ≥ κ m³/9 − O(m^(12/5)), as shown below. For an interval sequence with N→∞, m³/N→λ>0 and limiting empirical spatial law μ on [0,1], its Gini mean difference M=E|X−X'| satisfies M≥κλ/9. The limiting probability argument below in fact gives strict inequality. The result uses neither extremality nor a conjectural bound on Λ.
 
 ## Probability inequality
 
@@ -46,4 +46,4 @@ For B3 the ordered signed triple count on k equals 2·1_(A+A−A)(k)−1_({2a−
 
     ||h_X||∞ ≤ [2+3m(m−1)/(2H)]/m³.
 
-The triangle inequality gives E|X−X'|≤G(A)+E|V−V'|=G(A)+H/3. Substitution in the strict probability inequality gives (1). In a positive-density interval limit, the signed triple law is bounded by 2/λ by the weak signed counting bound; applying (2) directly retains strictness there. Combined with the positive-definite shifted four-term kernel from RESEARCH_EXTREMAL_PROFILE_SIX_TERM_COUNTS.md, this gives both limiting six-term coefficients at most 2−2κλ/27 (nonzero shifts for the balanced count).
+The triangle inequality gives E|X−X'|≤G(A)+E|V−V'|=G(A)+H/3. Substitution in the strict probability inequality gives (1). There is a sharper finite version of (1) with the factor m(m−1) in its denominator replaced by (m−1) min(m,1+(18H)^(1/3)). Indeed b_H(x−a)>0 only for a in an open interval of length 3H. Its integer labels fit in a translated interval of 3H consecutive integers. For k B3 labels there, the elementary signed packing estimate k²(k−1)≤18H gives k≤1+(18H)^(1/3). Only those labels contribute to the exceptional sum. With H=ceil(m^(12/5)) the error in replacing the new denominator by one costs O(m⁴H^(−2/3)) and the Gini jitter costs H/3, both O(m^(12/5)). As another consequence, the standard deviation of the uniform law on A is at least sqrt(3)G(A)/2 by Cauchy–Schwarz in the quantile formula G(A)=2∫(2p−1)(Q(p)−E X)dp. In a positive-density interval limit with N→∞, the signed triple law is bounded by 2/λ by the weak signed counting bound; applying (2) directly retains strictness there. Combined with the positive-definite shifted four-term kernel from RESEARCH_EXTREMAL_PROFILE_SIX_TERM_COUNTS.md, this gives both limiting six-term coefficients at most 2−2κλ/27 (nonzero shifts for the balanced count).

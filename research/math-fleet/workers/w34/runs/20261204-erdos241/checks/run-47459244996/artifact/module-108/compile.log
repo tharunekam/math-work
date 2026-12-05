@@ -1,0 +1,36 @@
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34OddTargetGap.lean:33:43: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34OddTargetGap.lean:47:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34OddTargetGap.lean:48:32: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Unique C
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34OddTargetGap.lean:52:2: error: linarith failed to find a contradiction
+B : Type u_1
+C : Type u_2
+inst✝⁵ : AddCommGroup B
+inst✝⁴ : Fintype B
+inst✝³ : DecidableEq B
+inst✝² : AddCommGroup C
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+f : B → C
+hB3 : IsB3 (labels f)
+hodd : Odd (Fintype.card C)
+hm : 2 ≤ Fintype.card B
+hS : signedSupport (labels f) = Finset.univ
+hy : ∀ (y : C), y = 0
+this : Subsingleton C := { allEq := fun a b => Eq.trans (hy a) (Eq.symm (hy b)) }
+h1 : Fintype.card C = 1
+h : 2 * ↑1 = ↑(Fintype.card B) ^ 2 - ↑(Fintype.card B) + 2
+hB : 2 ≤ ↑(Fintype.card B)
+⊢ False
+failed

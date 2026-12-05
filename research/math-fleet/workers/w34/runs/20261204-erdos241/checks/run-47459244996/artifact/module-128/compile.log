@@ -1,0 +1,35 @@
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34DensityLimit.lean:12:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34DensityLimit.lean:51:36: error: unexpected token 'λ'; expected '_' or identifier
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34DensityLimit.lean:74:14: error: Function expected at
+  hlim
+but this term has type
+  LimitsAtMostOne
+
+Note: Expected a function because this term is being applied to the argument
+  (N ∘ φ)
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34DensityLimit.lean:55:80: error: unsolved goals
+hlim : LimitsAtMostOne
+hu : ¬UniformCubicUpper
+ε : ℝ
+he : 0 < ε
+h : ∀ (L : ℕ), ∃ N, L ≤ N ∧ ∃ A ⊆ Finset.Icc 1 N, IsBh A 3 ∧ (1 + ε) * ↑N < ↑A.card ^ 3
+N : ℕ → ℕ
+hN : ∀ (i : ℕ), i + 1 ≤ N i
+A : ℕ → Finset ℕ
+hs : ∀ (i : ℕ), A i ⊆ Finset.Icc 1 (N i)
+hb : ∀ (i : ℕ), IsBh (A i) 3
+hv : ∀ (i : ℕ), (1 + ε) * ↑(N i) < ↑(A i).card ^ 3
+hpos : ∀ (i : ℕ), 0 < N i
+htop : Tendsto N atTop atTop
+v : ℕ → ℝ := fun i => density (A i) (N i)
+hr : ∀ (i : ℕ), v i ∈ Set.Icc (1 + ε) 12
+z : ℝ
+hz : z ∈ Set.Icc (1 + ε) 12
+φ : ℕ → ℕ
+hφ : StrictMono φ
+hzlim : Tendsto (v ∘ φ) atTop (𝓝 z)
+⊢ False
+/home/runner/work/_temp/w34-lean-9kf8n2vh/W34DensityLimit.lean:79:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+hu : UniformCubicUpper
+⊢ LimitsAtMostOne

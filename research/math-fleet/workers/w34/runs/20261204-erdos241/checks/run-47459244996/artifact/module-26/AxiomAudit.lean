@@ -1,0 +1,19 @@
+import W34CoordinateIncidence
+
+/-! Standard-axiom audit of the requested development declarations. -/
+
+#print axioms W34CoordinateIncidence.card_sigma_filter_fst
+#print axioms W34CoordinateIncidence.card_blockDomain_pair
+#print axioms W34CoordinateIncidence.card_blockDomain_singleton
+#print axioms W34CoordinateIncidence.card_blockAtoms_positive
+#print axioms W34CoordinateIncidence.card_blockAtoms_negative
+#print axioms W34CoordinateIncidence.signedLabels_subset_block
+#print axioms W34CoordinateIncidence.card_coordinate_eq_add
+#print axioms W34CoordinateIncidence.card_blockAtoms_coordinate
+#print axioms W34CoordinateIncidence.card_blockAtoms_coordinate_le
+#print axioms W34CoordinateIncidence.card_properDomain_singleton
+#print axioms W34CoordinateIncidence.card_properDomain_pair
+#print axioms W34CoordinateIncidence.twice_card_universeAtoms_positive
+#print axioms W34CoordinateIncidence.twice_card_universeAtoms_negative
+#print axioms W34CoordinateIncidence.signedLabels_disjoint_in_universe
+#print axioms W34CoordinateIncidence.card_universeAtoms_coordinate
