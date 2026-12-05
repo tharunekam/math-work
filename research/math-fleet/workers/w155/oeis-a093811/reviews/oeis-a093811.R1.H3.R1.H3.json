@@ -1,8 +1,18 @@
 {
   "schema": 1,
-  "reviewed_utc": "2026-12-05 09:59:39 UTC",
-  "source": null,
-  "source_binding": "The final accepted candidate must be inspected and its exact commit, path, Git blob, SHA-256 and byte count supplied before this record enters the publication packet.",
+  "reviewed_utc": "2026-12-05 11:34 UTC",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "a9a9bfeeb4fb34bb5e1acb7414afe3f4f3d742af",
+    "path": "research/math-fleet/workers/w155/proofs/oeis-a093811.R1.H3.R1.H3.lean",
+    "blob": "bbb050f8b00db7ef62a3914b598e7a3d276556c9",
+    "sha256": "a2b3700f57f850809a2f2155973df582003e0fbbb6424d6347563a2e789b9a45",
+    "bytes": 34131,
+    "clean_fork_repository": "tharunekam/open-math-agents",
+    "clean_fork_commit": "de9f1ab48cd94556fa86c70a00b87ff181a71896",
+    "clean_fork_path": "proofs/oeis-a093811.R1.H3.R1.H3.lean"
+  },
+  "source_binding": "I read the complete worker and matching intake source, checked the final application to the exact high-cofactor target, and independently read the canonical clean-fork run. Its source check matched the recorded SHA-256. Its final OMA.solution verdict is accepted with three permitted axioms.",
   "reviewer": "Mathematical and certificate reviewer for the Codex work session. The reviewer wrote the shared cofactor-partition proofs.",
   "scope": "Independent reproduction of the numeric certificate and mathematical review of the mantissa, rounding and geometric arguments. This reviewer also contributed the shared cofactor-partition proofs used by both submissions.",
   "full_source_nonauthor_attestation": false,
@@ -170,7 +180,7 @@
     "Summed the geometric estimate from d=9 with ratio 5/9. The remaining largest-cofactor terms have v<100000 and contribute at most 100000*9^5.",
     "Checked the strict rational margin after charging a full 9^K/1000 to the residual."
   ],
-  "outcome": "mathematical_checks_passed_awaiting_source_binding",
+  "outcome": "passed_within_declared_scope",
   "divisor_sample_checks": {
     "sample_checks": {
       "H2": 97,
@@ -241,5 +251,35 @@
       "sha256": "92b6661773a785ab8bb6b6b959b13365fe47b3272f718f7546acc3c36e462a7b"
     },
     "applicability": "The shared interval_mass declaration is identical in the two worker candidates. The separate H2 head and small-index checks apply only to H2."
-  }
+  },
+  "private_intake_candidate": {
+    "pull_request": 284,
+    "commit": "9738226695bf8e934180a6e5b2901dc624d41d8e",
+    "path": "verification/oma-publication/proofs/oeis-a093811.R1.H3.R1.H3.lean",
+    "blob": "bbb050f8b00db7ef62a3914b598e7a3d276556c9",
+    "scope": "The full archived intake file was read and is byte-for-byte identical to the worker source."
+  },
+  "accepted_runs": [
+    {
+      "run_id": 47510283947,
+      "job_id": 145643728975,
+      "url": "https://github.com/tharunekam/math-work/actions/runs/47510283947/job/145643728975",
+      "checked_source_commit": "de9f1ab48cd94556fa86c70a00b87ff181a71896",
+      "workflow_head": "ea802c4ad97bc5a726e0a0c530124eb0d23f2f1d",
+      "verdict": "accepted",
+      "theorem": "OMA.solution",
+      "target": "OMA.R_oeis_a093811_R1_H3_R1.H3",
+      "errors": [],
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "artifact": {
+        "id": 15930024414,
+        "bytes": 3927,
+        "sha256": "9167c82a2d9b9948d60a1d1ba21c8f40c304badd2252cb927019f9f4c4e33755"
+      }
+    }
+  ]
 }
