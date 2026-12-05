@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T08:04:43.306657+00:00",
+  "updated_at": "2026-12-05T08:20:13.299164+00:00",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2331,7 +2331,7 @@
     "pending_integrations": {
       "characteristic_zero": "Number-field/dimension-one source case is verified. Remaining case has positive relative transcendence degree. Integral monic model, uniform closed-stalk dimension, closed boundaries on integer opens and transfer of arithmetic mass are under combined checking.",
       "unrestricted": {
-        "request_commit": "3593fd6674f02eb15d4e14d2a38680b98a73c708",
+        "request_commit": "56c8f3160c7effb1daf534ccf411d3ed16cf82d5",
         "directory": "research/math-fleet/workers/w29/verification-zero-dimension",
         "target": "ProfiniteDomain.profinite_completion_domain_transfer",
         "standalone_upstream_submission": false
@@ -2342,16 +2342,59 @@
       "integral_model_simultaneous_with_function_field": 47493711510,
       "positive_uniform_mass_implies_arithmetic_domain": 47493631751,
       "accepted_arithmetic_declarations": 55,
-      "source_replay": "First eight-module compile exposed a stray documentation comment after removing one duplicate declaration. Rebuilt the module and pinned request. Whole compiler verification and official intake remain pending.",
+      "source_replay": "All individual monic integer-open asymptotics and the proof composition have clean Lean receipts. The composition check takes earlier lemmas as hypotheses. The unrestricted check compiles their proofs as modules.",
       "concrete_monic_model_mass_one": 47495187563,
-      "monic_algebra_helpers": 47495288536
+      "monic_algebra_helpers": 47495288536,
+      "all_integer_open_unit_mass": {
+        "run": 47495187615,
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47495187615",
+        "axiom_reports": {
+          "ProfiniteDomain.ArithmeticGlobalMass.actual_model_integer_open_mass_of_residue_estimate": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "ProfiniteDomain.ArithmeticGlobalMass.localized_monic_model_all_open_mass_one": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47495187615.json"
+      },
+      "proof_composition_against_interfaces": {
+        "run": 47495980399,
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47495980399",
+        "axiom_reports": {
+          "ProfiniteDomain.EndpointTest.not_number_field_of_uniform_dimension": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "ProfiniteDomain.EndpointTest.uniform_arithmetic_domain_mass": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ],
+          "ProfiniteDomain.EndpointTest.profinite_completion_domain_transfer": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/20261205-geometric-points/47495980399.json"
+      },
+      "all_principal_open_summability": {
+        "run": 47495573739,
+        "receipt_commit": "625390ef842419d25d3ab176b53c4afbd7f0763a"
+      }
     },
     "registered_proof_layout": {
-      "source_commit": "d1f05c68ed3147cd2110ee24f538e7b585f715cf",
+      "source_commit": "f7ec2e2e407052a9ff3f801967361b423ee78db0",
       "files": 14,
       "levels": 4,
       "all_stock_lint_accepted": true,
-      "largest_file_bytes": 461846,
+      "largest_file_bytes": 460449,
       "prepublication_local_ancestor_fixtures": true,
       "upstream_stock_checker_initial_matrix": 47495891691,
       "unrestricted_research_compiler_run": 47495980427,
@@ -2363,8 +2406,12 @@
         "root_reduction_and_reducedness": 47495153622,
         "charzero_reduction_and_component_comparison": 47495306301
       },
-      "initial_stock_setup": "Two received packages exposed missing Lake hash files in frozen dependency trees. The current matrix builds the original canonical statement and dependencies before freezing them."
+      "initial_stock_setup": "Two received packages exposed missing Lake hash files in frozen dependency trees. The current matrix builds the original canonical statement and dependencies before freezing them.",
+      "filing_layout_commit": "5e054fe39c03052893e6196fa3564034b7e7110f",
+      "static_lint_commit": "5a99ecb27541cbc08741c50db94f23f9a34932ac",
+      "deepest_exact_geometric_leaf_run": 47498286813,
+      "ancestor_reductions_native_run": 47495898663
     }
   },
-  "next_action": "Read the first eight-module unrestricted check and the independent diagnostic runs, fix any Lean errors, verify all end-to-end dependencies, then use the upstream-registered reduction tree if the single-file byte limit requires it."
+  "next_action": "Inspect the eight-module unrestricted run 47495980427 and the fourteen official checker inputs with the exact specialized arithmetic parent. Correct remaining elaboration errors and verify the complete theorem before publishing the four dependent batches."
 }
