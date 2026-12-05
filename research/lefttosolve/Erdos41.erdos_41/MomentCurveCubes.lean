@@ -1,11 +1,12 @@
 module
 prelude
-public import Mathlib.Tactic.FieldSimp
-public import Mathlib.Tactic.Ring
+public import Init.Grind
+public import Init.RCases
 
 @[expose] public section
 namespace Erdos41.MomentCurveCubes
-variable {K : Type*} [Field K]
+open Lean.Grind
+variable {K : Type} [Field K]
 
 def Site (s y z : K) : Prop :=
   ∃ i j : K, s=i+j ∧ y=i^2+j^2 ∧ z=i^3+j^3
@@ -13,76 +14,76 @@ def Site (s y z : K) : Prop :=
 def Fiber (a b c s y z : K) : Prop :=
   Site s y z ∧ Site (s-a) (y-b) (z-c)
 
-def quad (L C s : K) : K := s^2-L*s+C
-def cubic (L C s : K) : K := s^3-3/2*L*s^2+3/2*C*s
-def slope (a b : K) : K := b/a+a
-def offset (a b c : K) : K := b+a^2/3+2*c/(3*a)
+theorem site_identity {s y z : K} (f : Site s y z) : 2*z=3*s*y-s^3 := by
+  obtain ⟨i,j,rfl,rfl,rfl⟩ := f
+  grind only
 
-/-- Every upper site of a transverse shift belongs to one affine
-image of the ordinary moment curve. -/
-theorem transverse_graph (h2 : (2:K)≠0) (h3 : (3:K)≠0)
-    {a b c s y z : K} (ha : a≠0) (f : Fiber a b c s y z) :
-    y=quad (slope a b) (offset a b c) s ∧ z=cubic (slope a b) (offset a b c) s := by
-  obtain ⟨⟨i,j,rfl,rfl,rfl⟩,⟨u,v,ex,ey,ez⟩⟩ := f
-  have ax : a=i+j-(u+v) := by rw [← ex]; ring
-  have by_ : b=i^2+j^2-(u^2+v^2) := by rw [← ey]; ring
-  have cz : c=i^3+j^3-(u^3+v^3) := by rw [← ez]; ring
-  subst a
-  subst b
-  subst c
-  constructor
-  · unfold quad slope offset
-    field_simp [ha,h2,h3]
-    ring
-  · unfold cubic slope offset
-    field_simp [ha,h2,h3]
-    ring
+theorem scaled_graph {a b c s y z : K} (f : Fiber a b c s y z) :
+    3*a*y=3*a*s^2-3*(b+a^2)*s+(a^3+3*a*b+2*c) := by
+  have h := site_identity f.1
+  have l := site_identity f.2
+  grind only
 
-/-- With zero first displacement all nonempty nondiagonal fibers
-occupy one constant first-moment line. -/
+private theorem normalize {D E G s y : K} (hd : D≠0)
+    (eq : D*y=D*s^2-E*s+G) : y=s^2-(D⁻¹*E)*s+D⁻¹*G := by
+  have prod := Field.inv_mul_cancel hd
+  have step := congrArg (fun t : K => D⁻¹*t) eq
+  grind only
+
+/-- One choice of L,C works for every upper site. The equations explicitly
+describe a unit-triangular affine image in characteristics other than two. -/
+theorem transverse_graph (h3 : (3:K)≠0) {a : K} (ha : a≠0) (b c : K) :
+    ∃ L C : K, ∀ {s y z : K}, Fiber a b c s y z →
+      y=s^2-L*s+C ∧ 2*z=2*s^3-3*L*s^2+3*C*s := by
+  let D := 3*a
+  let E := 3*(b+a^2)
+  let G := a^3+3*a*b+2*c
+  have hd : D≠0 := fun eq => (Field.of_mul_eq_zero eq).elim h3 ha
+  refine ⟨D⁻¹*E,D⁻¹*G,?_⟩
+  intro s y z f
+  have scaled : D*y=D*s^2-E*s+G := scaled_graph f
+  have yy := normalize hd scaled
+  have zz := site_identity f.1
+  exact ⟨yy,by rw [yy] at zz; grind only⟩
+
 theorem horizontal_line {b c s y z : K} (f : Fiber 0 b c s y z) :
     3*b*s=2*c := by
-  obtain ⟨⟨i,j,rfl,rfl,rfl⟩,⟨u,v,ex,ey,ez⟩⟩ := f
-  rw [sub_zero] at ex
-  have ux : u=i+j-v := by rw [ex]; ring
-  have by_ : b=i^2+j^2-(u^2+v^2) := by rw [← ey]; ring
-  have cz : c=i^3+j^3-(u^3+v^3) := by rw [← ez]; ring
-  rw [by_,cz,ux]
-  ring
+  have h := scaled_graph f
+  grind only
 
-/-- The four corners of an upper face cannot be in a transverse
-fiber unless one of the two other directions is identically zero. -/
+private theorem parabola {L C s y i j u v : K}
+    (h00 : y=s^2-L*s+C) (h10 : y+j=(s+i)^2-L*(s+i)+C)
+    (h01 : y+v=(s+u)^2-L*(s+u)+C)
+    (h11 : y+j+v=(s+i+u)^2-L*(s+i+u)+C) : (2:K)*i*u=0 := by
+  grind only
+
+private theorem vertical {L C s y z j k : K} (h2 : (2:K)≠0)
+    (h0 : y=s^2-L*s+C ∧ 2*z=2*s^3-3*L*s^2+3*C*s)
+    (h1 : y+j=(s+0)^2-L*(s+0)+C ∧ 2*(z+k)=2*(s+0)^3-3*L*(s+0)^2+3*C*(s+0)) :
+    j=0 ∧ k=0 := by
+  obtain ⟨y0,z0⟩ := h0
+  obtain ⟨y1,z1⟩ := h1
+  have eq : (2:K)*k=0 := by grind only
+  exact ⟨by grind only,(Field.of_mul_eq_zero eq).resolve_left h2⟩
+
+/-- A transverse shift face of a three-cube forces one other side to vanish. -/
 theorem transverse_face (h2 : (2:K)≠0) (h3 : (3:K)≠0)
     {a b c s y z i j k u v w : K} (ha : a≠0)
     (f00 : Fiber a b c s y z) (f10 : Fiber a b c (s+i) (y+j) (z+k))
     (f01 : Fiber a b c (s+u) (y+v) (z+w))
     (f11 : Fiber a b c (s+i+u) (y+j+v) (z+k+w)) :
     (i=0 ∧ j=0 ∧ k=0) ∨ (u=0 ∧ v=0 ∧ w=0) := by
-  obtain ⟨y0,z0⟩ := transverse_graph h2 h3 ha f00
-  obtain ⟨yi,zi⟩ := transverse_graph h2 h3 ha f10
-  obtain ⟨yu,zu⟩ := transverse_graph h2 h3 ha f01
-  obtain ⟨yiu,_⟩ := transverse_graph h2 h3 ha f11
-  let L := slope a b
-  let C := offset a b c
-  have hu : (2:K)*i*u=0 := calc
-    _ = quad L C s+quad L C (s+i+u)-quad L C (s+i)-quad L C (s+u) := by
-      unfold quad
-      ring
-    _ = 0 := by
-      dsimp only [L,C]
-      rw [← y0,← yiu,← yi,← yu]
-      ring
-  rcases mul_eq_zero.mp hu with hi|hu
-  · have hi := (mul_eq_zero.mp hi).resolve_left h2
+  obtain ⟨L,C,h⟩ := transverse_graph h3 ha b c
+  have h0 := h f00
+  have hi := h f10
+  have hu := h f01
+  have cross := parabola h0.1 hi.1 hu.1 (h f11).1
+  rcases Field.of_mul_eq_zero cross with ix|ux
+  · have iz := (Field.of_mul_eq_zero ix).resolve_left h2
     subst i
-    rw [add_zero,← y0] at yi
-    rw [add_zero,← z0] at zi
-    exact Or.inl ⟨rfl,add_eq_left.mp yi,add_eq_left.mp zi⟩
+    exact Or.inl ⟨rfl,vertical h2 h0 hi⟩
   · subst u
-    rw [add_zero,← y0] at yu
-    rw [add_zero,← z0] at zu
-    exact Or.inr ⟨rfl,add_eq_left.mp yu,add_eq_left.mp zu⟩
-
+    exact Or.inr ⟨rfl,vertical h2 h0 hu⟩
 end Erdos41.MomentCurveCubes
 #print axioms Erdos41.MomentCurveCubes.transverse_graph
 #print axioms Erdos41.MomentCurveCubes.horizontal_line
