@@ -1,0 +1,17 @@
+{
+  "scope": "Independent pinned Lean checks of the 218-point obstruction criterion and the concrete six-sweep numerical closure on 112 lanes. The latter only establishes the numerical rejection part of residual 1146; it does not establish coverage, the complete residual theorem, the 924 residuals, or H2.",
+  "version": "4.33.1, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "build": "Use the core-only dependency build. For the numerical isolation, take the concrete Residual1146.lean header and definitions through the set_options, followed by its verbatim `private theorem allDead`, `#print axioms allDead`, and its closing namespace. Built with lean -M675 -j1 -o ResDeadOnly.olean ResDeadOnly.lean. BoardCriterion compiles separately.",
+  "results": {
+    "BoardCriterion": {
+      "core_source_sha256": "bb2f671673f23a775f44c696e601ddc7291d09847351bc76075ca57d27b6ecd4",
+      "olean_bytes": 82760,
+      "axioms": "'Green14Packed.Sweep.board_obstruction_of_refutation' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    "ResDeadOnly": {
+      "core_source_sha256": "41e37f39c60100e9c83b409fb98bae50bc0cd337a2afeda462b8b950947b598f",
+      "olean_bytes": 517344,
+      "axioms": "'_private.ResDeadOnly.0.Green14Packed.Sweep.Iteration.Residual1146.allDead' depends on axioms: [propext]"
+    }
+  }
+}
