@@ -8,12 +8,19 @@ import os
 from pathlib import Path
 import subprocess
 
-from kernel_inventory import COMPACT_PROOF_SORT, COMPILER, MODULES, digest, write_json
+from kernel_inventory import COMPACT_PROOF_SORT, COMPILER, MINIMAL_MODULES, MODULES, digest, write_json
+
+MINIMAL_HEADERS = {
+    "ProofSort": "prelude\nimport Init.Data.List.Perm",
+    "PositiveNat": "prelude\nimport Init.Data.Nat.Log2\nimport Init.Data.List.Nat\nimport MathFleet.W406.ProofSort",
+    "CatalogueCore": "prelude\nimport Init.Data.Array.Basic\nimport Init.Data.Nat.Gcd\nimport MathFleet.W406.PositiveNat"
+}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("original", type=Path, help="root containing the staged MathFleet/W406 sources")
     p.add_argument("output", type=Path)
+    p.add_argument("--minimal-imports", action="store_true", help="Limit all three modules to the required Init imports")
     args = p.parse_args()
     original, output = args.original.resolve(), args.output.resolve()
     if original == output:
@@ -27,7 +34,11 @@ def main():
         data = (original/rel).read_bytes()
         if digest(data) != sha:
             raise ValueError(f"wrong {name} source")
-        if name == "ProofSort":
+        if args.minimal_imports:
+            data = MINIMAL_HEADERS[name].encode() + b"\n" + data.partition(b"\n")[2]
+            if digest(data) != MINIMAL_MODULES[name]:
+                raise ValueError(f"unrecognized minimal {name} module")
+        elif name == "ProofSort":
             old = b"import Std\n"
             if not data.startswith(old) or data.count(old) != 1:
                 raise ValueError("ambiguous ProofSort module import")

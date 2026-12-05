@@ -10,7 +10,7 @@ import json
 import tarfile
 from pathlib import Path
 from catalogue import CATALOGUE, GZIP_BLOB, ROOT, ROOT_BLOB, W114, checked_bytes, proposition
-from kernel_inventory import COMPILER, COMPACT_PROOF_SORT, MODULES, checked_names, source_for
+from kernel_inventory import COMPILER, COMPACT_PROOF_SORT, MINIMAL_MODULES, MODULES, checked_names, source_for
 
 def sha(blob):
     return hashlib.sha256(blob).hexdigest()
@@ -28,9 +28,10 @@ def inspect(path, records):
             if sha(data(name)) != digest:
                 raise ValueError(f"{path}: wrong bytes in {name}")
         inputs = json.loads(data("results/inputs.json"))
-        hashes = {**MODULES, "ProofSort": COMPACT_PROOF_SORT}
+        compact = {**MODULES, "ProofSort": COMPACT_PROOF_SORT}
+        minimal = inputs["module_sha256"] == MINIMAL_MODULES
         if (inputs["w114_commit"] != W114 or inputs["catalogue_blob"] != GZIP_BLOB or
-                inputs["root_blob"] != ROOT_BLOB or inputs["module_sha256"] != hashes or
+                inputs["root_blob"] != ROOT_BLOB or inputs["module_sha256"] not in (compact, MINIMAL_MODULES) or
                 COMPILER not in inputs["compiler"] or "version 4.33.1," not in inputs["compiler"]):
             raise ValueError(f"{path}: unrecognized compiler or immutable inputs")
         for name in sorted(archive.getnames()):
@@ -47,7 +48,7 @@ def inspect(path, records):
             if (info["exit_status"] != 0 or info["command"][:3] != expected_cmd or
                     info["command"][4] != "-DwarningAsError=true" or
                     Path(info["command"][-1]).name != Path(name[:-5]+".lean").name or
-                    source != source_for(selected) or sha(source) != info["source_sha256"] or
+                    source != source_for(selected, minimal) or sha(source) != info["source_sha256"] or
                     sha(stdout) != info["stdout_sha256"] or not checked_names(selected,stdout.decode())):
                 raise ValueError(f"{path}: wrong Lean proposition, command or axiom report in {name}")
             groups.append((a,b,info["elapsed_seconds"]))
