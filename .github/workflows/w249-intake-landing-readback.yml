@@ -1,0 +1,52 @@
+name: Reconcile the actual canonical tree and both publication ledgers
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-intake-landing-readback.yml]
+permissions:
+  contents: write
+jobs:
+  readback:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4471e73bcf5c4454e49475b4a6a491b02d50f7ac
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w249/checks/publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: main
+          path: queue
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: tools
+      - name: Compare Git blobs and prior filings
+        run: |
+          set -euo pipefail
+          python3 worker/research/math-fleet/workers/w249/checks/publication/audit_ready_landing.py queue canonical report.json
+      - name: Save the immutable comparison to the publication worker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64, json, os, pathlib, subprocess
+          name = "research/math-fleet/workers/w249/checks/publication/current-ready-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"] + ".json"
+          req = {"branch":"research/math-fleet/w249","message":"Publication recovery: record current canonical and signed dispositions for the live proof queue",
+                 "content":base64.b64encode(pathlib.Path("report.json").read_bytes()).decode()}
+          subprocess.run(["gh","api","--method","PUT","repos/"+os.environ["GITHUB_REPOSITORY"]+"/contents/"+name,"--input","-"],input=json.dumps(req),text=True,check=True,stdout=subprocess.DEVNULL)
+          PY
+      - if: always() && hashFiles('report.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: canonical-and-ledger-readback
+          path: report.json
