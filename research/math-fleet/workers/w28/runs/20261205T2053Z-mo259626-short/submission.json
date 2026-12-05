@@ -1,7 +1,7 @@
 {
   "path": "proofs/mo-259626.lean",
   "pr_title": "[batch] Shorter full proof for MO 259626",
-  "pr_body": "This submission formalizes the complete conjunction in MO 259626. The local polynomial value bound uses the registered nonconcentration hypothesis. The value-gap proof uses prime obstructions to sums of two squares and the Chinese remainder theorem. The ordinary argument and registered statement credit @RGerhardt-Pressmind. @tharunekam supplied the Lean formalization.\n\nThe upstream stock checker accepted `OMA.solution : type_of% @OMA.S_mo_259626.main` with Lean 4.33.1 and the three approved axioms. The clean commit changes only `proofs/mo-259626.lean`. The checker preserves one style suggestion in its full log. The canonical length comparator reports 10,007 characters against 10,849 in the first earlier signed receipt. [Native checker and receipts](https://github.com/tharunekam/math-work/actions/runs/47566380597)\n",
+  "pr_body": "This submission proves the registered conjunction LocalBound ∧ ValueGaps. For the local polynomial bound, it compares residue-class counts along coordinate fibres of the integer ball and sums the resulting discrepancy. For the value-gap bound, the Chinese remainder theorem forces a prime congruent to 3 modulo 4 to divide each of a prescribed run of integers to odd order, which excludes sums of two squares. The ordinary argument and registered statement credit @RGerhardt-Pressmind. @tharunekam supplied the Lean formalization.\n\nThe unmodified upstream checker accepted OMA.solution with Lean 4.33.1 and only propext, Classical.choice, and Quot.sound. The clean commit changes only proofs/mo-259626.lean. The kernel log records one style suggestion. The canonical length comparator measures 10,007 characters against 10,849 for the first queued signed proof. [Verification](https://github.com/tharunekam/math-work/actions/runs/47566380597)",
   "prerequisite": "cb151dc4c59778f93d1616d2876f36655f85e5d8",
   "clean_commit": "f740e8db9a159c5febde2be65a992f77be6a1707",
   "publication_owner": "existing CLI publisher",
@@ -9,6 +9,5 @@
   "prior_public_receipts": [
     25004,
     25618
-  ],
-  "filing": "Use this packet for the existing exact-path handoff when eligible."
+  ]
 }

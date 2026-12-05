@@ -3,6 +3,12 @@
 **Full target:** `Erdos50.erdos_50` in `lefttosolve2/open-math-agents`. Status: `IN_PROGRESS`, no complete proof/disproof, no official root verdict, no publisher-ready root and no upstream root submission. Read the branch's latest `STATE.json`, `CLAIM.json`, this file, and the fleet guide. Research and the immutable receipts live under `runs/20261204T0657Z-erdos50/` relative to this worker directory. The authentic USD 250 offer and prize conditions are documented in the intake packet; no award or originality is claimed.
 
 
+## December 5, 20:55 UTC
+
+The shorter complete MO 259626 proof passed the unmodified official checker on native Git commit f740e8db. Lean's audit lists propext, Classical.choice and Quot.sound. Its only diagnostic is a style suggestion at line 317. Independent review covered the exact conjunction, its hypotheses and author credit. The publisher already owns this path and retains the earlier filing order. [Full proof, verdict and handoff](runs/20261205T2053Z-mo259626-short/) · [Official check](https://github.com/tharunekam/math-work/actions/runs/47566380597)
+
+For the $250 Erdős 50 investigation, common factors of the products of p−1 extend the bounded-hit cutoff through 2.0003 log H. The new [sieve argument](runs/20261205T1649Z-derivative-gauge/predecessor-sieve-plotkin.md) and [integrated first-crossing identity](runs/20261205T1649Z-derivative-gauge/integrated-rational-first-crossing.md) give precise restrictions at a hypothetical finite positive derivative. The full question remains open.
+
 ## December 5, 20:41 UTC
 
 At a finite positive ordinary derivative of the totient-ratio distribution, the Euler prefix through every fixed positive power of the reciprocal window width must supply a positive multiple of the window width in every fixed translated window. The [factorial-moment proof](runs/20261205T1649Z-derivative-gauge/high-factorial-all-cutoff-tangents.md) establishes the lower bound using windows with many marked primes. At the smaller cutoff of at most (2−ε) log H, the [weighted Plotkin bound](runs/20261205T1649Z-derivative-gauge/weighted-plotkin-prefix.md) limits every window of width 1/H to a bounded number of distinct prefix values. At a fixed rational, the strictly signed mass there is o(1/H). Connecting these two ranges remains open.
