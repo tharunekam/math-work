@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 39737745d20e81652afa0520b276437492d2c527
+          ref: 6d0a281c20ec9257098933e2a6711e4fe37ba64e
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -41,7 +41,7 @@ jobs:
           top="$PWD"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          test "$(git -C work rev-parse HEAD)" = 39737745d20e81652afa0520b276437492d2c527
+          test "$(git -C work rev-parse HEAD)" = 6d0a281c20ec9257098933e2a6711e4fe37ba64e
           sha256sum "$src" "$top/upstream/statements/mo-314229.lean" | tee results/source.sha256
           test "$(git -C upstream rev-parse HEAD)" = 55a72854940287fdd4c1bee50bea9218c53c2f10
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
