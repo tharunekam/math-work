@@ -82,7 +82,7 @@ theorem same_cross_disjoint {A : Finset Plane} (M : Model A)
     exact (mul_eq_zero.mp zz).elim id id
   exact sz (sy.trans (congrArg M.side (M.zero_inj hy hz y0 z0)))
 
-private def encode {A : Finset Plane} (M : Model A) (p : Plane × Plane) :
+private noncomputable def encode {A : Finset Plane} (M : Model A) (p : Plane × Plane) :
     Plane × Bool :=
   if M.side p.1 = M.side p.2 then
     if M.radius p.1 < M.radius p.2 then (p.2,true) else (p.1,false)
