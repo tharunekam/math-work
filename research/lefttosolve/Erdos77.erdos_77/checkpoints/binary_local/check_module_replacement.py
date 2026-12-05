@@ -11,6 +11,7 @@ MODULES = {
     "Support": 4,
     "RamseyModuleReplacement": 3,
     "RamseyModuleInduced": 1,
+    "RamseyModuleScale": 2,
     "RamseyCriticalRows": 3,
     "BinaryFibers": 4,
     "RamseyCubeWalk": 2,

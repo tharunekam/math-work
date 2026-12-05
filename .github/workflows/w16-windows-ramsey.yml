@@ -25,9 +25,6 @@ on:
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/check_first_moment.py'
 permissions:
   contents: read
-concurrency:
-  group: w16-windows-ramsey-${{ github.ref }}-${{ github.sha }}
-  cancel-in-progress: false
 defaults:
   run:
     shell: bash
@@ -48,6 +45,9 @@ jobs:
         contains(github.event.head_commit.message, '[w16:twin-all]') && '{"include":[{"suite":"twin-all","prerequisite":"afe518111ea702c7d57beedf2217add50a3b6f80"}]}' ||
         '{"include":[{"suite":"inverse","prerequisite":"3c856d3983ac62d1df35f8fc36b4401f9717e1dc"},{"suite":"first-moment","prerequisite":"635600fa927293dbbf96f81231beddb703aafacd"},{"suite":"width","prerequisite":"635600fa927293dbbf96f81231beddb703aafacd"},{"suite":"cell","prerequisite":"afe518111ea702c7d57beedf2217add50a3b6f80"},{"suite":"twin-all","prerequisite":"afe518111ea702c7d57beedf2217add50a3b6f80"}]}' ) }}
     name: ${{ matrix.suite }}
+    concurrency:
+      group: w16-native-${{ github.ref }}-${{ matrix.suite }}
+      cancel-in-progress: false
     env:
       PYTHONUTF8: '1'
       PYTHONIOENCODING: utf-8
