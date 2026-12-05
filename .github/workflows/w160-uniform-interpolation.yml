@@ -5,6 +5,7 @@ on:
     paths:
       - 'research/math-fleet/workers/w160/vega16/uniform-interpolation/**'
       - 'research/math-fleet/workers/w160/vega16/capacity-polytope/SharpNeighborhood.lean'
+      - 'research/math-fleet/workers/w160/vega16/deletions/**'
       - '.github/workflows/w160-uniform-interpolation.yml'
 permissions:
   contents: read
@@ -21,10 +22,15 @@ jobs:
         run: |
           set -euo pipefail
           python3 research/math-fleet/workers/w160/vega16/uniform-interpolation/verify.py | tee uniform-result.json
+          node research/math-fleet/workers/w160/vega16/uniform-interpolation/verify_sharp_pairs.mjs | tee sharp-result.json
+          python3 research/math-fleet/workers/w160/vega16/deletions/verify.py | tee embeddings.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: uniform-vega16-integer-replay
-          path: uniform-result.json
+          path: |
+            uniform-result.json
+            sharp-result.json
+            embeddings.txt
   kernel:
     runs-on: ubuntu-24.04
     timeout-minutes: 75
@@ -48,7 +54,7 @@ jobs:
           mkdir result
           test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
           printf '%s\n' "$GITHUB_SHA" > result/worker.txt
-          sha256sum "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" >result/source.sha256
+          sha256sum "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean" >result/source.sha256
       - name: Read pinned Formal Conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -79,8 +85,8 @@ jobs:
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           { printf 'import Mathlib\n'
-            awk '$1 != "import"' "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean"
-            printf '\n#print axioms W160UniformInterpolation.interpolate_interval\n#print axioms W160UniformInterpolation.convex_pair_bound\n#print axioms W160SharpNeighborhood.interpolate_all_directions\n'
+            awk '$1 != "import"' "evidence/$PROOFS/uniform-interpolation/UniformInterpolation.lean" "evidence/$PROOFS/capacity-polytope/SharpNeighborhood.lean" "evidence/$PROOFS/deletions/VegaDeletion.lean"
+            printf '\n#print axioms W160UniformInterpolation.interpolate_interval\n#print axioms W160UniformInterpolation.convex_pair_bound\n#print axioms W160SharpNeighborhood.interpolate_all_directions\n#print axioms W160VegaDeletion.all_core_deletions\n#print axioms W160VegaDeletion.injective_of_separating\n'
           } > formal/Interpolation.lean
           printf 'lake env lean Interpolation.lean\n' >result/command.txt
           rc=0
@@ -88,7 +94,7 @@ jobs:
           printf '%s\n' "$rc" >result/lean.exit
           cat result/lean.stdout result/lean.stderr
           test "$rc" -eq 0
-          for lemma in W160UniformInterpolation.interpolate_interval W160UniformInterpolation.convex_pair_bound W160SharpNeighborhood.interpolate_all_directions; do
+          for lemma in W160UniformInterpolation.interpolate_interval W160UniformInterpolation.convex_pair_bound W160SharpNeighborhood.interpolate_all_directions W160VegaDeletion.injective_of_separating; do
             grep -F "'$lemma' depends on axioms:" result/lean.stdout
           done
           if grep -Ei 'sorryAx|declaration uses .sorry.|error:' result/lean.stdout result/lean.stderr; then exit 1; fi

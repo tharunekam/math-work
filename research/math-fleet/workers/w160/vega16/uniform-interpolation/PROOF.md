@@ -1,6 +1,8 @@
 # A certified neighborhood of the uniform Vega weighting
 
-Let P be the 15-dimensional closed outer capacity polytope in the sibling capacity-polytope directory. Let u put mass 1/16 at every vertex. For every v in P and every 0 ≤ t ≤ 239/1000, the point (1−t)u+tv has a fractional half whose paired ordered energy is at most 2/25. The smaller of the two individual energies is then at most 1/25. Choosing an extreme minimizer for that individual energy gives the form needed by the registered case.
+Let P be the 15-dimensional closed outer capacity polytope in the sibling capacity-polytope directory. Let u put mass 1/16 at every vertex. For every v in P and every 0 ≤ t ≤ 437/1000, the point (1−t)u+tv has a fractional half whose paired ordered energy is at most 2/25. The smaller of the two individual energies is then at most 1/25. Choosing an extreme minimizer for that individual energy gives the form needed by the registered case.
+
+All 193,818,516 vertex pairs pass at 437/1000. At 438/1000 the polarized coefficient for rows 17,070 and 7,100 exceeds 2/25 by exactly 689,670,720 / 15,360,000,000,000. This witness limits the certificate. It does not give a counterexample to sparse halves. A shorter argument below already certifies 239/1000 using just the first-order vertex computations.
 
 ## Reference and target policies
 
