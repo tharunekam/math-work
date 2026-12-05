@@ -83,9 +83,22 @@ theorem coefficient_optimal (a C : Nat) (h : ∀ n, tally rightBlack n ≤ a*tal
   have hm := Nat.mul_le_mul_right (C+1) ha
   omega
 
+/-- During phases 4 through 12 the left column stays black and the right
+column is black five times. This forces a boundary allowance of at least five. -/
+theorem sharp_offset : tally (fun t => leftWhite (4+t)) 9 = 0 ∧
+    tally (fun t => rightBlack (4+t)) 9 = 5 := by decide
+
+theorem offset_optimal (a C : Nat) (h : ∀ n t,
+    tally (fun u => rightBlack (t+u)) n ≤ a * tally (fun u => leftWhite (t+u)) n + C) : 5 ≤ C := by
+  have hz := h 9 4
+  rw [sharp_offset.1, sharp_offset.2] at hz
+  omega
+
 end Rule30WeightedSharp
 
 #print axioms Rule30WeightedSharp.finite_update
 #print axioms Rule30WeightedSharp.lattice_update
 #print axioms Rule30WeightedSharp.sharp_counts
 #print axioms Rule30WeightedSharp.coefficient_optimal
+
+#print axioms Rule30WeightedSharp.offset_optimal
