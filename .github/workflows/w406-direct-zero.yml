@@ -1,0 +1,51 @@
+name: Check the four-state prime-43 zero subtree
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths:
+      - .github/workflows/w406-direct-zero.yml
+      - research/math-fleet/workers/w406/zero/direct/FourNode.lean
+      - research/math-fleet/workers/w406/zero/direct/assemble.py
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w406/zero/direct
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Assemble the inherited checker and the direct four-node proof
+        run: |
+          set -eu
+          mkdir results
+          python3 research/math-fleet/workers/w406/zero/direct/assemble.py results/FourNode.lean
+          git rev-parse HEAD | tee results/source-commit
+          sha256sum results/FourNode.lean | tee results/assembly.sha256
+      - name: Check all eight finite equalities and the four Valid constructors
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain=leanprover/lean4:v4.33.1
+          lean +"$toolchain" --version | tee results/lean-version.txt
+          echo 'lean +leanprover/lean4:v4.33.1 -j1 -M 3000 -DwarningAsError=true results/FourNode.lean' | tee results/command.txt
+          code=0
+          lean +"$toolchain" -j1 -M 3000 -DwarningAsError=true results/FourNode.lean >results/lean.stdout 2>results/lean.stderr || code=$?
+          echo "$code" >results/exit
+          cat results/lean.stdout results/lean.stderr
+          test "$code" = 0
+          grep -F 'valid843' results/lean.stdout
+          if grep -E 'sorryAx|Lean.ofReduceBool|Lean.trustCompiler' results/lean.stdout; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-direct-four-kernel
+          path: results/
