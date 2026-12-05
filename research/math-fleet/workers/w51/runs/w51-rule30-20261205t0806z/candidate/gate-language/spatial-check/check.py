@@ -90,9 +90,12 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
-        if seven & {'W51BlackWave','W51WaveHorizon','W51WavePeriod'}:
+        wave_sharp={'W51ShieldLightRay','W51ShieldBlackHalf','W51WaveSharp','W51WaveSharpResult'}
+        if seven & wave_sharp:
+            targets.append('W51WaveSharp')
+        elif seven & {'W51BlackWave','W51WaveHorizon','W51WavePeriod'}:
             targets.append('W51WavePeriod')
-        if any(n.startswith('W51Shield') for n in seven):
+        if any(n.startswith('W51Shield') and n not in wave_sharp for n in seven):
             targets.extend(['W51ShieldWitness','W51ShieldCalibration','W51ShieldIteration','W51ShieldTranslation'])
         if 'W51BlackTripleObservation' in seven:
             targets.append('W51BlackTripleObservation')
@@ -111,7 +114,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
+        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation','W51BlackWave','W51WaveHorizon','W51WavePeriod','W51WaveSharp','W51WaveSharpResult'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond','W51Shield')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}

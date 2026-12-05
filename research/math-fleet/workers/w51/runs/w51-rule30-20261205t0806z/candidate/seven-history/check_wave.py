@@ -64,5 +64,9 @@ if __name__ == '__main__':
         expected = [[7*j+2,4*j] for j in range(1,(width-4)//2+1)]
         assert breaks == expected, (width,breaks,expected)
         result[str(width)] = breaks
+    medium = row_signatures(18, 53)
+    thresholds = [[i,v] for i,v in enumerate(medium) if i and v!=medium[i-1]]
+    assert thresholds == [[9,4],[16,8],[23,12],[30,16],[36,20],[43,24],[50,28]]
+    result['18'] = thresholds
     print(json.dumps({'uniform_horizons':result,'independent_product_widths':[6,8],
                       'far_inputs':'arbitrary on every tick','first_driver_after_run':'white'},sort_keys=True))

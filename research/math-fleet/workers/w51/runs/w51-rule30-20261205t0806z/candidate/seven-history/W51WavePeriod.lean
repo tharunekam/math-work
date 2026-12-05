@@ -12,10 +12,12 @@ open W51.SevenHistory W51.BlackWave W51.WaveHorizon
 private theorem cancel_right {a b z : Bool} (same : xor a z=xor b z) : b=a := by
   cases a <;> cases b <;> cases z <;> simp_all
 
-theorem excludes (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
+theorem excludes_of_agreement (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
     (update : Evolves s) (T A P r j : Nat) (onset : T≤A)
     (periodic : ∀ t, T≤t → s (t+P) 0=s t 0) (run : EndRun s A r 0)
-    (proper : r<P) (long : 7*j+2≤r) (covered : P-r≤4*j) : False := by
+    (proper : r<P) (covered : P-r≤4*j)
+    (horizon : ∀ U V, EndRun s U r 0 → EndRun s V r 0 →
+      (∀ t, s (U+r+t) 0=s (V+r+t) 0) → ∀ t, t<4*j → s (U+r+t) 1=s (V+r+t) 1) : False := by
   have pos : 0<P := by omega
   have rep (q d : Nat) : s (A+q*P+d) 0=s (A+d) 0 := by
     induction q with
@@ -53,8 +55,7 @@ theorem excludes (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
         contradiction
       have same (n : Nat) : s (A+q*P+r+n) 0=s (A+(q+1)*P+r+n) 0 := by
         rw [Nat.succ_mul,show A+(q*P+P)+r+n=(A+q*P+r+n)+P by omega,periodic _ (by omega)]
-      have east := physical s s update update (A+q*P) (A+(q+1)*P) r j 0 0 (copies q) (copies (q+1))
-        long same d (by omega)
+      have east := horizon (A+q*P) (A+(q+1)*P) (copies q) (copies (q+1)) same d (by omega)
       rw [time_,following] at east
       exact east.symm
   apply W51.Word13.no_west_pair s start update (A+r) P pos
@@ -68,6 +69,13 @@ theorem excludes (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
   · intro t ht
     exact periodic t (by omega)
 
+theorem excludes (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
+    (update : Evolves s) (T A P r j : Nat) (onset : T≤A)
+    (periodic : ∀ t, T≤t → s (t+P) 0=s t 0) (run : EndRun s A r 0)
+    (proper : r<P) (long : 7*j+2≤r) (covered : P-r≤4*j) : False :=
+  excludes_of_agreement s start update T A P r j onset periodic run proper covered
+    (fun U V ru rv same t ht => physical s s update update U V r j 0 0 ru rv long same t ht)
+
 /-- Any white-ended black run of length r in an eventual period P must
 satisfy the negation of this numerical condition. -/
 theorem excludes_rounded (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide (i=0))
@@ -76,6 +84,7 @@ theorem excludes_rounded (s : Nat → Int → Bool) (start : ∀ i, s 0 i=decide
     (proper : r<P) (long : 7*((P-r+3)/4)+2≤r) : False :=
   excludes s start update T A P r ((P-r+3)/4) onset periodic run proper long (by omega)
 
+#print axioms excludes_of_agreement
 #print axioms excludes
 #print axioms excludes_rounded
 end W51.WavePeriod

@@ -1,0 +1,53 @@
+{
+  "status": "formal sources, pending kernel validation",
+  "theorem": "A black run of r ending in white synchronizes 4j first-east observations for an arbitrary shared continuation whenever r≥7j−floor(j/5)+2. Thus an eventual singleton center clock of period P with such a run is impossible when P−r≤4j.",
+  "mechanism": "Compare to an all-black driver on the same eastern initial half. All sites strictly before the forward right-going ray agree; the cell exactly on the ray flips because Rule 30 is left-permutive. At staggered time T+2i−2 the next two eastern sites have not yet seen the white endpoint at T. It suffices that a continuously black driver already controls pair i at that time. Ten sites per 44 ticks and two per nine residual ticks give L(i)≤9i−floor(i/5), hence the displayed threshold.",
+  "initial_analytic_bound": "7j+2 for every j≥1, independently of the large finite certificate",
+  "named_baseline": "Rule30BlackRuns.no_long_black_run_quarter uses 9j for a residual period of at most 4j. The case j=2,r=16 was already covered by Rule30BlackRunsLe8.",
+  "sponsor": {
+    "baseline": "https://github.com/WolframInstitute/Rule30PrizeKit/blob/b388c9f17e1091323cd7f8d31d58ca67730a2c6e/lean/Ruliology/CellularAutomata/Rule30BlackRuns.lean",
+    "baseline_blob": "3bccf9411072fdbf89ce53931c05dd0a468e3c43",
+    "named": "nine_black, black_shield, SelfShielded.wbAt_agree_four, no_long_black_run_quarter",
+    "special_case": "The case r≥16 and tail length ≤8 is already proved for configurations with a leftmost black cell in Rule30BlackRunsLe8.no_black_run_ge16_len_le8_leftmost.",
+    "special_case_link": "https://github.com/WolframInstitute/Rule30PrizeKit/blob/b388c9f17e1091323cd7f8d31d58ca67730a2c6e/lean/Ruliology/CellularAutomata/Rule30BlackRunsLe8.lean",
+    "special_case_blob": "c7f063adeb8ff9c9213099c64a0d228073dcf9b0"
+  },
+  "independent_18_bit_refinement": [
+    [
+      9,
+      4
+    ],
+    [
+      16,
+      8
+    ],
+    [
+      23,
+      12
+    ],
+    [
+      30,
+      16
+    ],
+    [
+      36,
+      20
+    ],
+    [
+      43,
+      24
+    ],
+    [
+      50,
+      28
+    ]
+  ],
+  "ranges": {
+    "j": 5,
+    "r": 36,
+    "max_tail": 20,
+    "total_period_if_max_tail": 56
+  },
+  "kernel_dependencies": "W51WaveSharpResult closes the rank assumption via the complete W51ShieldResult. W51WaveSharp verifies the structural implication independently from that large calculation.",
+  "root_proved": false
+}
