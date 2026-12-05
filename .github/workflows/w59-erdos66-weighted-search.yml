@@ -1,0 +1,38 @@
+name: Erdős 66 weighted certificate search
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos66/search/weighted-run.json'
+permissions:
+  contents: write
+concurrency:
+  group: w59-erdos66-weighted-search
+  cancel-in-progress: true
+jobs:
+  extend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    env:
+      SEARCH: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      BRANCH: research/math-fleet/w59
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: computation
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w59
+          path: checkpoints
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      - name: Refit finite witnesses and commit checked improvements
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C checkpoints config user.name 'github-actions[bot]'
+          git -C checkpoints config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 "computation/$SEARCH/weighted_hosted.py"
