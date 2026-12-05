@@ -4,7 +4,9 @@ on:
     branches: [research/math-fleet/w113]
     paths:
       - .github/workflows/w113-vega13-helpers.yml
-      - research/math-fleet/workers/w113/**/*.lean
+      - research/math-fleet/workers/w113/cells/*.lean
+      - research/math-fleet/workers/w113/crowns/*.lean
+      - research/math-fleet/workers/w113/transport/*.lean
 permissions:
   contents: read
 jobs:
@@ -47,7 +49,8 @@ jobs:
           git rev-parse HEAD > ../results/formal.txt
           git -C .lake/packages/mathlib rev-parse HEAD > ../results/mathlib.txt
           status=0
-          for src in "$GITHUB_WORKSPACE"/evidence/research/math-fleet/workers/w113/*/*.lean; do
+          worker="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w113"
+          for src in "$worker"/{cells,crowns,transport}/*.lean; do
             name=$(basename "$src" .lean)
             sha256sum "$src" >> ../results/inputs.txt
             rc=0
