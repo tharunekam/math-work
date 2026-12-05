@@ -45,7 +45,13 @@ MODULES = {
     "RamseyMatchingCensus": 3,
     "RamseyFreeCliqueCovariance": 4,
     "RamseyLowPinBarrier": 2,
-    "RamseyMaskCensus": 8
+    "RamseyMaskCensus": 8,
+    "RamseySpliceTools": 3,
+    "RamseyBalancedSplit": 4,
+    "RamseyOppositeClones": 5,
+    "RamseyGeometricPinBarrier": 2,
+    "RamseyCloneWeights": 3,
+    "RamseyCloneCapacity": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
