@@ -1,0 +1,23 @@
+name: Install the pinned Lean environment
+description: Check out formal-conjectures and prepare its original Erdős 1 module
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - shell: bash
+      working-directory: formal
+      run: |
+        set -euo pipefail
+        installer=../evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+        echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+        bash "$installer" -y --no-modify-path --default-toolchain none
+        export PATH="$HOME/.elan/bin:$PATH"
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+        lake exe cache get
+        lake build 'FormalConjectures.ErdosProblems.«1»'

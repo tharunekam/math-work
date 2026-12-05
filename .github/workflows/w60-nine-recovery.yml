@@ -1,0 +1,161 @@
+name: Recover the canonical Erdős 1 nine-element proof
+on:
+  push:
+    branches: [research/math-fleet/w60]
+    paths:
+      - cleanup/erdos1-least-n-nine-20261205/recovery/launch-47497949277.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w60-nine-element-recovery
+  cancel-in-progress: false
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      recover: ${{ steps.original.outputs.recover }}
+    steps:
+      - name: Verify the terminal failure of the original pinned run
+        id: original
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47497949277" > original.json
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/47497949277/jobs?filter=latest" > jobs.json
+          python3 - <<'PY'
+          import json, os
+          run = json.load(open("original.json"))
+          jobs = json.load(open("jobs.json"))["jobs"]
+          cause = {"failure", "timed_out"}
+          exact = (run["head_sha"] == "e631f9e6f75ea86b9aed6afcdabb597fed161d9f" and
+                   run["head_branch"] == "research/math-fleet/w60" and run["status"] == "completed")
+          failed = run["conclusion"] in cause and any(j["name"] == "replay" and j["conclusion"] in cause for j in jobs)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as stream:
+              print("recover=" + str(exact and failed).lower(), file=stream)
+          print("Original run", run["id"], run["head_sha"], run["status"], run["conclusion"])
+          PY
+  common:
+    needs: gate
+    if: needs.gate.outputs.recover == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            cleanup/erdos1-least-n-nine-20261205
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: ./evidence/cleanup/erdos1-least-n-nine-20261205/recovery
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos1.erdos_1.variants.least_N_9.*.lean
+            /reductions/Erdos1.erdos_1.variants.least_N_9.*.lean
+      - name: Build the shared reductions and conditional theorem
+        working-directory: formal
+        run: python3 -u ../evidence/cleanup/erdos1-least-n-nine-20261205/recovery/checkpoint.py common ../canonical
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n9-common
+          path: formal/n9-common
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 14
+  leaves:
+    needs: common
+    runs-on: ubuntu-24.04
+    timeout-minutes: 270
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            cleanup/erdos1-least-n-nine-20261205
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: ./evidence/cleanup/erdos1-least-n-nine-20261205/recovery
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: n9-common
+          path: formal/n9-common
+      - name: Restore previously completed leaves of this shard on a retry
+        if: github.run_attempt != '1'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: n9-leaves-${{ matrix.shard }}-a*
+          path: formal/previous
+      - name: Compile and audit the independent leaves
+        timeout-minutes: 185
+        working-directory: formal
+        run: python3 -u ../evidence/cleanup/erdos1-least-n-nine-20261205/recovery/checkpoint.py leaf ${{ matrix.shard }} previous
+      - name: Preserve all complete module checkpoints on success or failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n9-leaves-${{ matrix.shard }}-a${{ github.run_attempt }}
+          path: formal/n9-leaves
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Preserve diagnostics on a failed shard
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: n9-diagnostics-${{ matrix.shard }}-a${{ github.run_attempt }}
+          path: formal/receipts/N9Leaves*.log
+          if-no-files-found: warn
+          retention-days: 14
+  root:
+    needs: leaves
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: |
+            cleanup/erdos1-least-n-nine-20261205
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: ./evidence/cleanup/erdos1-least-n-nine-20261205/recovery
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: n9-common
+          path: formal/n9-common
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: n9-leaves-*
+          path: formal/previous
+      - name: Validate every dependency and check the unconditional exact theorem
+        working-directory: formal
+        run: python3 -u ../evidence/cleanup/erdos1-least-n-nine-20261205/recovery/checkpoint.py finish previous
+      - name: Archive the final checker report, root sources and compiled root
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: nine-element-recovery-root-a${{ github.run_attempt }}
+          path: |
+            formal/receipts/result.json
+            formal/receipts/LeastNine.log
+            formal/LeastNine.lean
+            formal/Assembly.lean
+            formal/.lake/build/lib/lean/LeastNine.*
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 14
