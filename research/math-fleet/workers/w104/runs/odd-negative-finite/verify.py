@@ -22,8 +22,39 @@ def make(src):
             assert tr(t1)==tr(t2)==1 and t1!=t2
             xs=[seed,q+solve(t1^eta),q+solve(t2^eta)]
         rows.append((m,h,low,eta,y,*xs))
+    seen={(row[0],row[1]) for row in rows}
+    dual=src/'dual.txt'
+    if dual.exists():
+        for line in dual.read_text().splitlines():
+            sm,sh,sl,sy,ng,*raw=line.split()
+            m,h,low=map(int,(sm,sh,sl));y=int(sy,16);ng=int(ng)
+            if (m,h) in seen:continue
+            eta,tr,solve,D=V['field'](m,low);mod=C['v']['check_mod'](m,low)
+            ell=((h-1)&-(h-1)).bit_length()-1
+            xs=[]
+            for i,v in enumerate(raw):
+                tag=int(v,16)
+                if i<ng:
+                    assert tr(tag)==0
+                    z=solve(tag)
+                    for _ in range((-ell)%m):z=C['v']['mul'](z,z,mod)
+                else:
+                    assert tr(tag)==1
+                    z=(1<<m)+solve(tag^eta)
+                xs.append(z)
+            assert len(xs)==3
+            rows.append((m,h,low,eta,y,*xs));seen.add((m,h))
+    small={}
+    smallpath=P/'small/raw-witnesses.txt'
+    if smallpath.exists():
+        for line in smallpath.read_text().splitlines():
+            fields=line.split()
+            row=tuple(map(int,fields[:8]));small[row[:2]]=row
     for line in (src/'missing.txt').read_text().splitlines():
         m,h,low=map(int,line.split());q=1<<m
+        if (m,h) in seen:continue
+        if (m,h) in small:
+            rows.append(small[(m,h)]);continue
         if m>12:
             unresolved.append([m,h,low]);continue
         eta,tr,solve,D=V['field'](m,low);bins={}

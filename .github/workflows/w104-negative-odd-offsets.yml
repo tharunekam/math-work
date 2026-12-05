@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w104-negative-odd-offsets.yml'
       - 'research/math-fleet/workers/w104/runs/odd-negative-finite/search.cpp'
       - 'research/math-fleet/workers/w104/runs/odd-negative-finite/cases.py'
+      - 'research/math-fleet/workers/w104/runs/odd-negative-finite/dual.cpp'
       - 'research/math-fleet/workers/w104/runs/odd-negative-finite/verify.py'
 permissions:
   contents: read
@@ -36,6 +37,8 @@ jobs:
           g++ -std=c++17 -O3 -mpclmul -msse4.2 search.cpp -o "$RUNNER_TEMP/find-fibres"
           python3 cases.py ${{ matrix.upper }} > "$out/inputs.txt"
           "$RUNNER_TEMP/find-fibres" 480 < "$out/inputs.txt" > "$out/tags.txt" 2> "$out/missing.txt"
+          g++ -std=c++17 -O3 -mpclmul -msse4.2 dual.cpp -o "$RUNNER_TEMP/dual"
+          "$RUNNER_TEMP/dual" 400 < "$out/missing.txt" > "$out/dual.txt" 2> "$out/dual-missing.txt"
           python3 verify.py ${{ matrix.upper }} "$out" --build
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
