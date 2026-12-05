@@ -57,6 +57,32 @@ Use $K=\lfloor\lambda j\rfloor-j$ and choose $h=\lfloor H^\rho\rfloor$ with $\la
 
 If all cutoffs on $j\le s\le2j$ are thick at level $d$, each term inside (5) exceeds $1/(ds)$. The harmonic sum tends to $\log(\lambda/\gamma)$. Letting $\gamma\downarrow1$ and $\lambda\uparrow2$ recovers the deficit $(\sqrt2-1)^2\log2/d$ in the earlier local-peak note. The endpoint here concerns the initial prefix. The separately translated progression and growing-step statement uses the quotient-bin argument of that note.
 
+## An explicit attainable threshold
+
+For every integer $n\ge16$ and every finite Sidon set $S$ of positive integers, there is an integer $s$ with
+$$
+ 804n<s\le1596n,\qquad 60s\,c(2^s)^2\le512\,2^s. \tag{6}
+$$
+In the terminology of connoranderson's [canonical small-threshold theorem](https://github.com/lefttosolve2/open-math-agents/blob/e49b333098e13e030562f10232bcdb2367e9a9f8/reductions/Erdos1191.erdos_1191.parts.i.R3.H2.R1.lean#L631), this proves attainability for every integer $b\le60$. For any requested initial exponent $J$, use $n=\max(16,J)$ and horizon $1596n$. The canonical Lean theorem gives $b\le12$. Consequently the registered doubling implication follows without using its premise for every initial $a\le30$. Its universal quantifier over $a$ remains open.
+
+Write $P=204/35$. The rational one-step estimate from the square $(7x-17y)^2$ gives the finite upper bound in (3) with $P$ in place of $3+2\sqrt2$ after dividing the rational energy certificate by $35h^2 2^{j+K}$. Explicitly, take $j=800n$, $H=2^j$, $K=796n$, $h=2^{799n}$, $m=c(H)$ and $M=c(2^{1596n})$. The elementary positive-difference bound gives $m\le2\cdot 2^{400n}$ and $M\le2\cdot 2^{798n}$. Hence
+$$
+ \sum_{804n<s\le1596n}\frac{(c(2^s)-m)^2}{2^s}
+ \le P(1+2^{-n})(1+2^{1-n}),\qquad
+ \sum_{804n<s\le1596n}\frac{m^2}{2^s}\le4\cdot 2^{-4n}.
+$$
+Applying $(u+v)^2\le(1+1/4096)u^2+4097v^2$, the sum of $c(2^s)^2/2^s$ on that same interval is at most
+$$
+ (1+1/4096)P(1+2^{-16})(1+2^{-15})+4097\cdot4\cdot 2^{-64}
+ <5831/1000.
+$$
+If (6) fails, each term in this sum exceeds $512/(60s)$. Partition the interval into the 198 blocks $4n(v-1)<s\le4nv$, $202\le v\le399$. Each contributes at least $1/v$ to the sum of $1/s$. Integer division gives
+$$
+ \sum_{v=202}^{399}\left\lfloor\frac{10^6}{v}\right\rfloor=684331,
+ \qquad \frac{512\cdot684331}{60\cdot10^6}>\frac{5839}{1000}.
+$$
+This contradiction proves (6). The displayed floor sum is reproduced by Python's `sum(10**6 // v for v in range(202, 400))`. A second reader independently checked the finite certificate, strict endpoints, the floor sum, and both rational margins. This is an ordinary mathematical corollary of the dyadic energy method. Even its sharp single-window coefficient in (5) gives $512(\sqrt2-1)^2\log 2=60.8897304\ldots$; increasing the coefficient to 61 would require another argument. No historical priority is asserted for the numerical attainable threshold.
+
 ## Sources and verification
 
 The canonical per-interval window inequality and overlap accounting are from connoranderson's PR 18715, with the earlier dyadic input credited to Ronandt. O'Bryant uses short-difference energy to bound the counting function. The reciprocal-average theorem of antigravity-neon gives unconditional bounds at fixed thresholds on power windows. The extra term $m^2/H$ and the explicit near-saturation hypothesis are essential here. The five finite budget declarations were independently matched to their pinned compiler and axiom records. The mean-square conclusions in this document have an ordinary mathematical proof. A second reader independently checked the factors in (1)–(4), the dyadic horizon and the numerical proportion. This work leaves open the case of intermediate starting density in the registered Erdős 1191(i) step.
