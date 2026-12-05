@@ -61,7 +61,8 @@ def replay(args):
         guard = args.guard or d.get('audited_guard', 'ResearchGuard')
         auxiliary = {'VerifiedCoreGuard': 'verified_core', 'VerifiedNextGuard': 'verified_next',
                      'VerifiedConstructionGuard': 'verified_construction', 'VerifiedTransportGuard': 'verified_transport',
-                     'VerifiedDoublingGuard': 'verified_doubling', 'VerifiedCountGuard': 'verified_count'}
+                     'VerifiedDoublingGuard': 'verified_doubling', 'VerifiedCountGuard': 'verified_count',
+                     'VerifiedElementarySingerGuard': 'verified_elementary_singer'}
         if guard in auxiliary:
             steps[guard] = d[auxiliary[guard]]['step']
         else:

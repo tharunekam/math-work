@@ -113,6 +113,7 @@ import ShortDyadicShell
 import ShortDyadicExamples
 import ShortPublishedDrops
 import SingerElementaryInterval
+import DyadicPrimeBlocks
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -549,3 +550,4 @@ import SingerElementaryInterval
 #print axioms W91.SingerElementaryInterval.constant_cap
 #print axioms W91.SingerElementaryInterval.singer_gap
 #print axioms W91.SingerElementaryInterval.prime_power_interval
+#print axioms W91.DyadicPrimeBlocks.count_primes_4096_8192

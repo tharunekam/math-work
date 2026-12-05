@@ -1,5 +1,7 @@
-import Singer707Interval
+import Singer707Ruler
+import CyclicGapCropCore
 import CanonicalLindstrom
+import PrimePowerIntervals
 
 /-! An all-orders Singer interval bound from the sum of distinct cyclic gaps. -/
 

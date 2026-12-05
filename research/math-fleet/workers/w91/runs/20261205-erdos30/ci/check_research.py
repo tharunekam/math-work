@@ -89,7 +89,7 @@ def compile_source(source, package_root, module):
     started = time.monotonic()
     try:
         p = subprocess.run(command, cwd=package_root, env=env, text=True,
-            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if module.startswith('RokickiDogon') or module == 'DyadicPrimeNumerals' else 240)
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=900 if module.startswith('RokickiDogon') or module == 'DyadicPrimeBlocks' else 240)
         text, code = p.stdout, p.returncode
     except subprocess.TimeoutExpired as e:
         text = (e.stdout or b'')
@@ -172,7 +172,8 @@ if ok:
     receipt.update(audit)
 
 for guard_name, receipt_key in [('VerifiedCoreGuard', 'verified_core'), ('VerifiedNextGuard', 'verified_next'), ('VerifiedConstructionGuard', 'verified_construction'), ('VerifiedTransportGuard', 'verified_transport'),
-                               ('VerifiedDoublingGuard', 'verified_doubling'), ('VerifiedCountGuard', 'verified_count')]:
+                               ('VerifiedDoublingGuard', 'verified_doubling'), ('VerifiedCountGuard', 'verified_count'),
+                               ('VerifiedElementarySingerGuard', 'verified_elementary_singer')]:
     source = root / 'ci' / (guard_name + '.lean')
     imports = set(re.findall(r'^import (\w+)$', source.read_text(), re.M))
     passed = {Path(step['source']).stem for step in receipt['steps'] if step['exit_code'] == 0 and step.get('clean_source_output', True)}

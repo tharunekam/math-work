@@ -1,0 +1,63 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSignedDensity.lean:24:28: error(lean.unknownIdentifier): Unknown constant `intervalIntegral.continuous_primitive`
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSignedDensity.lean:37:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∀ᵐ (x : ?m.275) ∂Measure.restrict ?m.272 (Icc ?m.280 ?m.281), ?m.274 x
+in the target expression
+  f ≤ᵐ[volume.restrict (Icc x y)] fun x => 0
+
+f : ℝ → ℝ
+hf : Integrable f volume
+l c b r A H : ℝ
+hlc : l ≤ c
+hcb : c ≤ b
+hbr : b ≤ r
+hH : 0 ≤ H
+hmass : ∫ (x : ℝ) in l..r, f x = 0
+hmoment : ∫ (x : ℝ) in l..r, x * f x = 0
+hmiddle : ∀ᵐ (x : ℝ), x ∈ Icc c b → f x ≤ 0
+hafter : ∀ᵐ (x : ℝ), x ∈ Icc b r → 0 ≤ f x
+hleft : ∫ (x : ℝ) in l..c, max (cumulative f l x) 0 ≤ A
+hheight : cumulative f l c ≤ H
+t θ : ℝ
+D : ℝ → ℝ := ⋯
+hI : ∀ (a b' : ℝ), IntervalIntegrable f volume a b'
+hD : Continuous D
+hAC : AbsolutelyContinuousOnInterval D l r
+hDl : D l = 0
+hDr : D r = 0
+hstep : ∀ (x y : ℝ), D x + ∫ (z : ℝ) in x..y, f z = D y
+x : ℝ
+hx : x ∈ Icc c b
+y : ℝ
+hy : y ∈ Icc c b
+hxy : x ≤ y
+⊢ f ≤ᵐ[volume.restrict (Icc x y)] fun x => 0
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerSignedDensity.lean:45:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∀ᵐ (x : ?m.329) ∂Measure.restrict ?m.326 (Icc ?m.334 ?m.335), ?m.328 x
+in the target expression
+  0 ≤ᵐ[volume.restrict (Icc x r)] f
+
+f : ℝ → ℝ
+hf : Integrable f volume
+l c b r A H : ℝ
+hlc : l ≤ c
+hcb : c ≤ b
+hbr : b ≤ r
+hH : 0 ≤ H
+hmass : ∫ (x : ℝ) in l..r, f x = 0
+hmoment : ∫ (x : ℝ) in l..r, x * f x = 0
+hmiddle : ∀ᵐ (x : ℝ), x ∈ Icc c b → f x ≤ 0
+hafter : ∀ᵐ (x : ℝ), x ∈ Icc b r → 0 ≤ f x
+hleft : ∫ (x : ℝ) in l..c, max (cumulative f l x) 0 ≤ A
+hheight : cumulative f l c ≤ H
+t θ : ℝ
+D : ℝ → ℝ := ⋯
+hI : ∀ (a b' : ℝ), IntervalIntegrable f volume a b'
+hD : Continuous D
+hAC : AbsolutelyContinuousOnInterval D l r
+hDl : D l = 0
+hDr : D r = 0
+hstep : ∀ (x y : ℝ), D x + ∫ (z : ℝ) in x..y, f z = D y
+hmono : AntitoneOn D (Icc c b)
+x : ℝ
+hx : x ∈ Icc b r
+⊢ 0 ≤ᵐ[volume.restrict (Icc x r)] f

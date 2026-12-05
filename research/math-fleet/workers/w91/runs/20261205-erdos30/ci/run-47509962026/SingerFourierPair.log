@@ -1,0 +1,23 @@
+/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w91/runs/20261205-erdos30/lower/SingerFourierPair.lean:64:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  deriv ((fun y => A * Real.cos (t * y + θ)) - fun y => B * Real.cos (t * y + θ - t)) x
+in the target expression
+  |deriv (fun z => A * Real.cos (t * z + θ) - B * Real.cos (t * z + θ - t)) x| ≤
+    |t| * √(A ^ 2 - 2 * A * B * Real.cos t + B ^ 2)
+
+D : ℝ → ℝ
+hD : Continuous D
+l r : ℝ
+hlr : l ≤ r
+hAC : AbsolutelyContinuousOnInterval D l r
+hl : D l = 0
+hr : D r = 0
+A B t θ : ℝ
+g : ℝ → ℝ := fun x => A * Real.cos (t * x + θ) - B * Real.cos (t * x + θ - t)
+hg : ContDiff ℝ 1 g
+x : ℝ
+harg : HasDerivAt (fun z => t * z + θ) t x
+hd :
+  deriv ((fun y => A * Real.cos (t * y + θ)) - fun y => B * Real.cos (t * y + θ - t)) x =
+    A * (-Real.sin (t * x + θ) * t) - B * (-Real.sin (t * x + θ - t) * t)
+⊢ |deriv (fun z => A * Real.cos (t * z + θ) - B * Real.cos (t * z + θ - t)) x| ≤
+    |t| * √(A ^ 2 - 2 * A * B * Real.cos t + B ^ 2)
