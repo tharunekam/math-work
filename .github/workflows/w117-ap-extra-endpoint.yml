@@ -1,0 +1,72 @@
+name: W117 check two extra geometric placements using the original endpoint-pair clauses
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-ap-extra-endpoint.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+
+      - name: Restore the checked template geometry and original bridge for the external red point
+        run: |
+          set -euo pipefail
+          w=evidence/research/math-fleet/workers/w117
+          p="$w/ap-only-eight"
+          src="$w/chunk-verification/verified/linked-eight"
+          mkdir -p imports
+          echo "0039168c102294622a13f999993989e296cc42fee476ad8c4058f6da7ac04baf  $p/verified/checked-window-46.zip" | sha256sum -c -
+          unzip -q "$p/verified/checked-window-46.zip" '*.olean' -d imports/
+          cp "$src/original/terminal/"{OriginalBridge.olean,KernelBridge.olean} imports/
+          cp "$src/learned/NegativeClause.olean" imports/
+          echo "c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755  $src/original/eight.zip" | sha256sum -c -
+          python3 - "$src/original/eight.zip" <<'PY'
+          import io, pathlib, sys, tarfile, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              name,=[n for n in z.namelist() if n.endswith("/linked-cut-objects.tar.xz")]
+              with tarfile.open(fileobj=io.BytesIO(z.read(name)),mode="r:xz") as t:
+                  pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
+          PY
+          cp "$p/"{APEndpoint.lean,compile_module.py} formal/
+          cd formal
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APEndpoint'
+          grep -F "'GreenAPEndpoint.signed_given' depends on axioms:" APEndpoint.log
+          mkdir ../checked
+          cp APEndpoint.{lean,olean,json,log} ../checked/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-checked-two-endpoint-placements
+          path: checked/
