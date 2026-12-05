@@ -56,7 +56,7 @@ def interval_match(bounds,n,labels=None):
         if not active or heappop(active)<k:return False
     return pos==len(bounds)==len(labels)
 
-def formulate(boards,n,ms,labels):
+def formulate(boards,n,ms,labels,free_cuts=False):
     expr=[f'(set-option :timeout {ms})','(set-logic QF_LIA)']
     names=[];all_k=[];coords=[]
     def integer(nm):
@@ -66,7 +66,14 @@ def formulate(boards,n,ms,labels):
         X=['0',*(integer(f'x{j}_{q}') for q in range(nx)),str(s)]
         Y=['0',*(integer(f'y{j}_{q}') for q in range(ny)),str(s)]
         for axis in [X,Y]:
-            for l,r in zip(axis,axis[1:]):expr.append(f'(assert (< {l} {r}))')
+            if free_cuts:
+                for z in axis[1:-1]:expr.append(f'(assert (and (<= 0 {z}) (<= {z} {s})))')
+            else:
+                for l,r in zip(axis,axis[1:]):expr.append(f'(assert (< {l} {r}))')
+        if free_cuts:
+            for u,(l,r,b,t) in enumerate(ribs):
+                for L,R,B,T in ribs[:u]:
+                    expr.append(f'(assert (or (<= {X[r]} {X[L]}) (<= {X[R]} {X[l]}) (<= {Y[t]} {Y[B]}) (<= {Y[T]} {Y[b]})))')
         coords.append((s,ribs,X,Y))
         for i,((l,r,b,t),(lo,hi)) in enumerate(zip(ribs,ranges(topology,s,n))):
             k=integer(f'k{j}_{i}');all_k.append(k)
@@ -101,7 +108,7 @@ def formulate(boards,n,ms,labels):
     expr.append('(assert (= (+ '+' '.join(all_k)+f') {sum(labels)}))')
     return expr,names,coords
 
-def check_boards(boards,n,ms,labels=None):
+def check_boards(boards,n,ms,labels=None,free_cuts=False):
     from balance import check_box
     # Call libz3 in two phases to avoid querying a model after unknown/unsat.
     lib=ctypes.CDLL('libz3.so.4')
@@ -111,7 +118,7 @@ def check_boards(boards,n,ms,labels=None):
     lib.Z3_eval_smtlib2_string.argtypes=[ctypes.c_void_p,ctypes.c_char_p];lib.Z3_eval_smtlib2_string.restype=ctypes.c_char_p
     cfg=lib.Z3_mk_config();ctx=lib.Z3_mk_context(cfg);lib.Z3_del_config(cfg)
     labels=list(range(1,n+1)) if labels is None else sorted(labels)
-    expr,names,coords=formulate(boards,n,ms,labels)
+    expr,names,coords=formulate(boards,n,ms,labels,free_cuts)
     def evaluate(q):return lib.Z3_eval_smtlib2_string(ctx,q.encode()).decode().strip()
     try:
         status=evaluate('\n'.join(expr+['(check-sat)']))
