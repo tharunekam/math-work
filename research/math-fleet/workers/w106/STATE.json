@@ -18,7 +18,7 @@
   "prior_result": "Y(23) = 39",
   "root_proved": false,
   "upstream_pr": null,
-  "utc_checkpoint": "2026-12-05T11:06:00Z",
+  "utc_checkpoint": "2026-12-05T11:40:00Z",
   "verified_source_commit": "e8a323e24484c5e713341e1375bd9c5b919567d7",
   "combined_run": "https://github.com/tharunekam/math-work/actions/runs/47488113386",
   "combined_receipt_commit": "e0b0b9b136c429f840acf225c983fba674e1f8d0",
@@ -45,7 +45,9 @@
     "All seven complete gap distributions through 59 were checked by directly counting gaps and empty windows. Both methods agree at all 313 even lengths, including length zero. Extended the finite R5 diagonal table through 60; 17 of 87 grouped tests are strict.",
     "Signed receipts 36940 and 36941 establish earliest public filings for the exact phase-lifting proof and R5 reduction; four fleet batches (18 signed entries) reconciled in merged PR #270.",
     "The hosted joint importer for the weighted-tail counting proof passed all four axiom checks on the byte-identical merged sources (Actions 47505007431).",
-    "Proved the full late-prime threshold transition, checked 124 strict comparisons, and established an infinite sparse family with 24 and 240 empty phases in periods differing by a factor of 11."
+    "Proved the full late-prime threshold transition, checked 124 strict comparisons, and established an infinite sparse family with 24 and 240 empty phases in periods differing by a factor of 11.",
+    "Proved the all-length characterization of coverability through 59 in pinned Lean using only propext and Quot.sound, including the independent actual Nat.Prime endpoint. All 173 weighted leaves and all 191 branch arms were reconciled against the certificate.",
+    "Proved the exact one-prime integer gcd transition and its two-threshold specialization; seven Lean checks and 1,646,916 exhaustive full histograms."
   ],
   "remaining": [
     "Prove the eventual near-linear-exponent diagonal rarity for the unrestricted conjecture."
@@ -88,7 +90,7 @@
       "source_sha256": "8d9e22f90efc2bd873836c918e304b29eddd80b703415d4838dcd4616fea3990",
       "run": 47505007431,
       "merge": "992b1a6a19d2125304613e4bd2ecfcb3e99593d2",
-      "verification": "Both local joint runs and pinned hosted branch integration passed all four declaration-specific axiom checks.",
+      "verification": "Both remote branch and main runs passed the four declaration-specific joint axiom checks on the identical merged sources.",
       "main_run": 47510328506
     },
     {
@@ -100,11 +102,11 @@
     },
     {
       "number": 275,
-      "state": "draft",
+      "state": "ready for review",
       "head": "844629e0e87b5494f23d97010d8adb815578a3a8",
       "purpose": "Canonical Lean proof of Y(59)=117 using reflection and 173 generated weighted exclusions",
       "kernel_check": 47512389148,
-      "verification_status": "All integer margins, full 117-site witness, reflection, histogram soundness and initial compact case modules checked; full composition pending.",
+      "verification_status": "The complete 173-leaf upper bound and arbitrary length iff passed pinned Lean, independently with the divisor characterization and ordinary Mathlib Nat.Prime. All 49 portable modules of the compact release were additionally verified from their exact committed sources and objects. The canonical final adapter is under replay.",
       "additional_lower_witness": {
         "status": "passed pinned Lean 4.33.1 independent standard-library check",
         "sha256": "12584b6f7e48018d62ec9618a0d37fc45c46774aa227b24abb21f9700d15d31f",
@@ -112,7 +114,11 @@
           "propext",
           "Quot.sound"
         ]
-      }
+      },
+      "cases_source_manifest_sha256": "82ad7b3e26ccf3b422fb4a9d6ce255af0608a25fa514f6550dead19490c1e146",
+      "assignment_count": "1922760350154212639070",
+      "internal_branch_count": 19,
+      "independent_nat_prime_log_sha256": "5de9fb1a47b87376a1dc01abde4b5047c4daa5b49056fb6f6b5764bee3eea13e"
     },
     {
       "number": 278,
@@ -140,6 +146,22 @@
       "purpose": "Late-prime threshold recurrence, infinite convex-order extensions, infinite reverse empty-probability family",
       "arithmetic_lean_sha256": "bb80c5322eaaeb9201037a22a6ebbd0bdb4e0fd1ede1526d9353f65840588e56",
       "verification": "Pinned Lean 4.33.1 passed all three theorem audits; full-period gcd replay found 24 of 2,028,117 and 240 of 22,309,287."
+    },
+    {
+      "number": 292,
+      "state": "merged",
+      "merge": "679402acc8e0fc80c87bc2fb7590db16529cf2ef",
+      "purpose": "18 signed-source identities, canonical provenance of earlier OEIS A401368 proof, and exact W108 submitted revision"
+    },
+    {
+      "number": 293,
+      "state": "merged",
+      "merge": "ea51ab545c44539ac784e03017fd23d9c463aa67",
+      "purpose": "Actual coprime-window distribution under a new prime, for arbitrary short shapes and any natural-valued test function; direct formal connection to threshold recurrence",
+      "head": "abf7050350c84318d351cfbebb462b078e85ac4a",
+      "verification": "Seven kernel-checked Lean declarations under the standard three axioms; independent exhaustive Python and JavaScript checked 1,646,916 complete histograms.",
+      "hosted_run": 47515339055,
+      "main_run": 47515460030
     }
   ],
   "latest_research_commit": "b3df2a7de5a5f45b61e5a1318cb41011f51696c6",
