@@ -5,7 +5,7 @@ import BSDResearch.FiniteCocycleOrbit
 
 namespace BSDResearch
 
-variable {G A : Type*} [Group G] [AddCommGroup A]
+variable {G A : Type*} [AddCommGroup A]
 
 /-- The additive map whose image consists of the principal cochains. -/
 def principalMap (action : G → A →+ A) : A →+ (G → A) where
@@ -41,7 +41,7 @@ theorem period_eq_of_principal_difference (action : G → A →+ A) (c d : G →
   exact congrArg addOrderOf equal
 
 /-- The period divides the image size of every equivalent finite-image cocycle. -/
-theorem period_dvd_equivalent_image
+theorem period_dvd_equivalent_image [Group G]
     (action : G → A →+ A) (c d : G → A)
     (P : A) (equiv : ∀ g, c g - d g = action g P - P)
     (law : ∀ g h, d (g * h) = d g + action g (d h)) (fin : (Set.range d).Finite) :
