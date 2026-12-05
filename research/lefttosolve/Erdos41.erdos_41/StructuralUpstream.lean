@@ -17,10 +17,10 @@ theorem rectangleFree_of_triple {A : Set ℕ} (hA : NtupleCondition A 3) :
   have heq : a ::ₘ ({a,d} : Multiset ℕ) = a ::ₘ ({b,c} : Multiset ℕ) := by
     apply hA
     · intro x hx
-      simp only [Multiset.mem_cons, Multiset.mem_insert, Multiset.mem_singleton] at hx
+      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl <;> assumption
     · intro x hx
-      simp only [Multiset.mem_cons, Multiset.mem_insert, Multiset.mem_singleton] at hx
+      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl <;> assumption
     · simp
     · simp
