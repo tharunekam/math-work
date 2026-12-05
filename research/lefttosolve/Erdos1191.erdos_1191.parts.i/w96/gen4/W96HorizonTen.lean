@@ -120,7 +120,7 @@ private theorem cap : ∀ k : Fin 11, marks[2 ^ k.val]! ≤ (k.val + 1) * (2 ^ k
   decide +kernel
 
 /-- The exact finite predicate in the compactness equivalence is inhabited. -/
-theorem prefix : W69Compact.Prefix (fun k => 2 ^ k)
+theorem «prefix» : W69Compact.Prefix (fun k => 2 ^ k)
     (fun k => 1 * (k + 1) * (2 ^ k) ^ 2) 10 := by
   let p : Fin 1025 → Fin 11534337 := fun i => ⟨atRank i, bounded i⟩
   refine ⟨p, ?_, ?_, ?_⟩

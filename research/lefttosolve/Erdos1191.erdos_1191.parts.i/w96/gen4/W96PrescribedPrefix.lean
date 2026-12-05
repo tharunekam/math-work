@@ -92,8 +92,8 @@ theorem root_iff_prescribed_prefix {l : ℕ} (p : Fin l → ℕ)
   · rintro none ⟨b, hb, hS, _, cap⟩
     exact none ⟨b, hb, hS, cap⟩
   · rintro none ⟨a, ha, hA, D, cap⟩
-    obtain ⟨b, q, C, hb, hB, prefix, tail⟩ := embed_after_prefix p hp hs ha hA
-    exact none ⟨b, hb, hB, prefix,
+    obtain ⟨b, q, C, hb, hB, hfirst, tail⟩ := embed_after_prefix p hp hs ha hA
+    exact none ⟨b, hb, hB, hfirst,
       W96RankPrefix.transfer_dyadic_caps ha.monotone hb.monotone cap tail⟩
 
 end W96PrescribedPrefix
