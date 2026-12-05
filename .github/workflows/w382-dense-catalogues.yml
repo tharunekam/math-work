@@ -1,0 +1,71 @@
+name: Check the complete 210- and 12-mask extremal catalogues
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-dense-catalogues.yml'
+      - 'research/math-fleet/workers/w382/lean/TruthColumns.lean'
+      - 'research/math-fleet/workers/w382/lean/TruthSelections.lean'
+      - 'research/math-fleet/workers/w382/lean/CompressedCatalogue.lean'
+      - 'research/math-fleet/workers/w382/lean/DenseCatalogue.lean'
+      - 'research/math-fleet/workers/w382/search/dense_catalogue.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Verify the two sparse extremal classifications
+        run: |
+          python3 - <<'PY'
+          import os, sys, shutil, subprocess
+          from pathlib import Path
+          work = Path("current/research/math-fleet/workers/w382")
+          sys.path.insert(0, str(work / "extrema"))
+          from check import BASE, PIN, COMPILER, kernel, audit
+          original = Path("prior/research/math-fleet/workers/w128")
+          build = Path("build").resolve()
+          build.mkdir()
+          version = subprocess.check_output(["lean", "+" + PIN, "--version"], text=True).strip()
+          assert COMPILER in version
+          (build / "compiler.txt").write_text(version + "\n")
+          (build / "worker-commit.txt").write_text(os.environ["GITHUB_SHA"] + "\n")
+          for name in ("IntervalSearch", "SpanBounds", "Extrema"):
+              path, oid = BASE[name]
+              assert subprocess.check_output(["git", "hash-object", original / path], text=True).strip() == oid
+              shutil.copyfile(original / path, build / (name + ".lean"))
+              kernel(build, name)
+          from subprocess import check_call
+          check_call([sys.executable, work / "search/dense_catalogue.py", build / "DenseCatalogue.lean"])
+          assert (build / "DenseCatalogue.lean").read_bytes() == (work / "lean/DenseCatalogue.lean").read_bytes()
+          targets = [
+              ("TruthColumns", "TruthColumns", ["append_get", "column_get", "population_at"]),
+              ("TruthSelections", "TruthColumns", ["valid_member", "upper15"]),
+              ("CompressedCatalogue", "TruthColumns.Catalogue", ["raw_sound", "bits_at", "represents"]),
+              ("DenseCatalogue", "DenseCatalogue", ["size22", "size23", "cover22", "cover23", "census22", "census23"])
+          ]
+          for module, space, names in targets:
+              shutil.copyfile(work / "lean" / (module + ".lean"), build / (module + ".lean"))
+              kernel(build, module)
+              audit(build, "Audit" + module, [(module, "Erdos142Interval90." + space + "." + n) for n in names])
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-dense-catalogues-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*.txt
+          retention-days: 30
