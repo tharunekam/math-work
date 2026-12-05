@@ -251,6 +251,8 @@ def work():
     batches={number:row for number,row in rows.items() if re.search(r"\[batch\]",row[5],re.I)}
     record={
         "scope":"All current open [batch] PR changed paths, with a complete refreshed all-author title roster",
+        "runner":{"image":os.environ.get("ImageOS"),"architecture":os.environ.get("RUNNER_ARCH"),
+                  "selected_label":"ubuntu-26.04"},
         "target_ids":ids,"snapshot_start":start,
         "roster_source":{"run":47545327565,"artifact":roster_archive,"sha256":roster_digest,
                          "membership_started_before":"2026-12-05T19:17:16+00:00"},

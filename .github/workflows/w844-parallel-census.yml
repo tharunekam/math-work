@@ -9,7 +9,7 @@ permissions:
   actions: write
 jobs:
   census:
-    runs-on: ubuntu-slim
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - name: Retire only superseded checks with exact heads
@@ -22,6 +22,7 @@ jobs:
           records = []
           proceed = True
           tasks = [
+              ("47580617883", "95f83b4fad3bd06814ead55ef4e3ee036460cafc", ["queued"], True),
               ("47579228517", "32ce29d81e48e406bf0808195a8aa5c2d18491b6", ["queued"], True),
               ("47574393438", "58c79406b2b1b2ca392551e3d756133fb441d642", ["queued"], False),
               ("47578262783", "d70755866746b51d28709d0a40ece7df5c4fa755", ["queued", "in_progress"], False),
