@@ -64,7 +64,39 @@ for z in range(-512,513):
 assert all((-256 in physical[256+j]) == (256 in physical[256+j]) for j in range(18))
 assert (-256 in physical[274]) != (256 in physical[274])
 
-source = Path(__file__).with_name('Rule30ArrivalSign.lean')
+source = Path(__file__).resolve().parent.parent / 'w51-rule30-20261205t0202z' / 'lean' / 'Rule30ArrivalSign.lean'
+# Extract the finite physical pairs from the Lean certificate and replay its
+# lower bound using the opposite edge recurrences above.
+from ast import literal_eval
+import re
+source_text = source.read_text()
+section = source_text.split('private def witnesses : List Witness := [', 1)[1].split('private def correctWitness', 1)[0]
+certificate = []
+for i, e, ages_literal in re.findall(r'⟨(\d+), (\d+), (\[[\d, ]+\])⟩', section):
+    age_set = literal_eval(ages_literal)
+    w, e = int(i)+1, int(e)+1
+    diff = pattern(left, w, range(19)) ^ pattern(right, e, range(19))
+    assert diff == sum(1 << j for j in age_set)
+    certificate.append(diff)
+assert len(certificate) == 29
+
+nodes = 0
+def cannot_hit(fuel, sets):
+    global nodes
+    nodes += 1
+    if fuel == 0:
+        return bool(sets)
+    if not sets:
+        return False
+    first, rest = sets[0], sets[1:]
+    for r in range(19):
+        if first & (1 << r):
+            if not cannot_hit(fuel-1, [d for d in rest if not d & (1 << r)]):
+                return False
+    return True
+
+assert cannot_hit(6, certificate)
+
 print(json.dumps({
     'source_sha256': sha256(source.read_bytes()).hexdigest(),
     'sample_ages': ages, 'western_codes': sorted(left_codes),
@@ -72,7 +104,8 @@ print(json.dumps({
     'western_complete_prefixes': len(left_words), 'eastern_complete_prefixes': len(right_words),
     'direct_sites': 1025, 'direct_spacetime_comparisons': 1025*19,
     'sharp_pair': [-256,256], 'first_distinguishing_age': 18,
-    'numerical_only_minimum_samples_through_age_18': size,
+    'minimum_samples_through_age_18': size, 'minimality_witness_pairs': len(certificate),
+    'minimality_search_nodes': nodes,
     'candidate_subsets_tested': sets_tested,
     'minimum_sampling_sets': solutions, 'kernel_checked': False,
 }, indent=2))

@@ -26,7 +26,7 @@ def age (k : ℕ) : ℕ :=
 
 private def advance (x : ℕ) : ℕ := (x ^^^ ((x <<< 1) ||| (x <<< 2))) % (2^19)
 
-private def front : ℕ → ℕ
+def front : ℕ → ℕ
   | 0 => 1
   | t+1 => advance (front t)
 
@@ -40,7 +40,7 @@ private theorem advance_bit (x j : ℕ) (hj : j < 19) :
   · simp [step, show 1 ≤ i+2 by omega, show 2 ≤ i+2 by omega,
       show i+2-1=i+1 by omega]
 
-private theorem accurate (t j : ℕ) (hj : j < 19) : (front t).testBit j = actual t j := by
+theorem accurate (t j : ℕ) (hj : j < 19) : (front t).testBit j = actual t j := by
   induction t generalizing j with
   | zero => interval_cases j <;> decide +kernel
   | succ t ih =>
@@ -61,6 +61,14 @@ private theorem table : ∀ k : Fin 8, ∀ j : Fin 19, j.val ≤ age k.val →
 set_option maxRecDepth 8192 in
 set_option maxHeartbeats 2500000 in
 private theorem return_256 : front 256 = front 0 := by decide +kernel
+
+/-- The nineteen-bit readout from the eastern edge repeats from time zero. -/
+theorem front_period (t : ℕ) : front (t+256) = front t := by
+  induction t with
+  | zero => exact return_256
+  | succ t ih =>
+    change advance (front (t+256)) = advance (front t)
+    exact congrArg advance ih
 
 private theorem east_small (k : ℕ) (hk : k < 8) :
     firstMismatch (2^k) (Nat.two_pow_pos _) = age k := by

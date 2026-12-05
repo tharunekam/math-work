@@ -117,4 +117,110 @@ theorem agrees_through_seventeen (r : ℕ) (early : r < 18) :
     Rule30.state (256+r) (-256) = Rule30.state (256+r) 256 :=
   (MirrorFirst.sharp_on_multiples 0 r (by omega)).mpr early
 
+/-- The displayed classifier uses seven distinct readings. -/
+theorem sample_count : samples.toFinset.card = 7 := by decide
+
+private structure Witness where
+  westIndex : ℕ
+  eastIndex : ℕ
+  differences : List ℕ
+
+private def witnesses : List Witness := [
+  ⟨3, 255, [18]⟩,
+  ⟨3, 127, [16, 17]⟩,
+  ⟨3, 45, [3, 8, 12]⟩,
+  ⟨3, 61, [3, 7, 14]⟩,
+  ⟨4, 197, [5, 10, 11, 13]⟩,
+  ⟨3, 95, [9, 11, 12, 13]⟩,
+  ⟨4, 37, [5, 9, 11, 16]⟩,
+  ⟨4, 165, [5, 9, 11, 17]⟩,
+  ⟨0, 49, [4, 5, 7, 8, 11]⟩,
+  ⟨3, 183, [6, 7, 8, 9, 13]⟩,
+  ⟨2, 167, [3, 5, 8, 10, 14]⟩,
+  ⟨0, 216, [1, 2, 8, 11, 14]⟩,
+  ⟨4, 129, [4, 5, 9, 12, 14]⟩,
+  ⟨3, 167, [6, 10, 11, 12, 15]⟩,
+  ⟨1, 219, [4, 5, 8, 9, 16]⟩,
+  ⟨3, 151, [6, 7, 8, 13, 16]⟩,
+  ⟨0, 173, [5, 6, 8, 10, 17]⟩,
+  ⟨0, 53, [5, 7, 8, 10, 12, 13]⟩,
+  ⟨0, 189, [5, 6, 7, 10, 12, 14]⟩,
+  ⟨4, 107, [3, 4, 6, 7, 11, 17]⟩,
+  ⟨4, 156, [1, 2, 4, 7, 8, 10, 12]⟩,
+  ⟨1, 96, [1, 2, 3, 5, 7, 9, 13]⟩,
+  ⟨0, 203, [3, 4, 6, 7, 9, 10, 13]⟩,
+  ⟨4, 163, [3, 4, 8, 9, 10, 11, 15]⟩,
+  ⟨4, 244, [1, 2, 4, 6, 12, 13, 15]⟩,
+  ⟨4, 44, [1, 2, 4, 9, 13, 14, 17]⟩,
+  ⟨4, 240, [1, 2, 6, 10, 12, 13, 14, 15]⟩,
+  ⟨0, 236, [1, 2, 4, 9, 13, 14, 15, 16]⟩,
+  ⟨3, 196, [1, 2, 3, 4, 5, 7, 9, 10, 15]⟩]
+
+private def correctWitness (w : Witness) : Bool :=
+  (List.range 19).all fun r => decide
+    ((leftRead (w.westIndex+1) r ≠ rightRead (w.eastIndex+1) r) ↔ r ∈ w.differences)
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 5000000 in
+private theorem witnesses_correct : witnesses.all correctWitness = true := by decide +kernel
+
+/-- Choose a reading that distinguishes the first remaining pair. Each branch
+removes all pairs already distinguished by that choice. -/
+private def impossible : ℕ → List (List ℕ) → Bool
+  | 0, sets => !sets.isEmpty
+  | _+1, [] => false
+  | k+1, first::rest =>
+      first.all fun r => impossible k (rest.filter fun s => !s.contains r)
+
+private theorem more_than (k : ℕ) (sets : List (List ℕ)) (q : Finset ℕ)
+    (test : impossible k sets = true) (hit : ∀ s ∈ sets, ∃ r ∈ q, r ∈ s) :
+    k < q.card := by
+  induction k generalizing sets q with
+  | zero =>
+    cases sets with
+    | nil => simp [impossible] at test
+    | cons first rest =>
+      obtain ⟨r,hr,_⟩ := hit first (by simp)
+      exact Finset.card_pos.mpr ⟨r,hr⟩
+  | succ k ih =>
+    cases sets with
+    | nil => simp [impossible] at test
+    | cons first rest =>
+      obtain ⟨r, hr, inFirst⟩ := hit first (by simp)
+      let remaining := rest.filter fun s => !s.contains r
+      have branch : impossible k remaining = true :=
+        List.all_eq_true.mp test r inFirst
+      have stillHit (s : List ℕ) (hs : s ∈ remaining) : ∃ j ∈ q.erase r, j ∈ s := by
+        obtain ⟨inRest, skipped⟩ := List.mem_filter.mp hs
+        have absent : r ∉ s := by simpa using skipped
+        obtain ⟨j,hj,js⟩ := hit s (List.mem_cons_of_mem _ inRest)
+        have different : j ≠ r := by rintro rfl; exact absent js
+        exact ⟨j, Finset.mem_erase.mpr ⟨different,hj⟩, js⟩
+      have lower := ih remaining (q.erase r) branch stillHit
+      have erased := Finset.card_erase_of_mem hr
+      omega
+
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 3000000 in
+private theorem needs_seven : impossible 6 (witnesses.map Witness.differences) = true := by
+  decide +kernel
+
+/-- Any fixed set of readings through age eighteen that distinguishes all
+western sites from all strictly eastern sites contains at least seven ages. -/
+theorem seven_necessary (q : Finset ℕ) (window : ∀ r ∈ q, r < 19)
+    (separates : ∀ w e : ℕ, 0 < w → 0 < e → ∃ r ∈ q,
+      Rule30.state (w+r) (-(w : ℤ)) ≠ Rule30.state (e+r) (e : ℤ)) :
+    7 ≤ q.card := by
+  apply more_than 6 (witnesses.map Witness.differences) q needs_seven
+  intro s hs
+  obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hs
+  obtain ⟨r, hr, bad⟩ := separates (w.westIndex+1) (w.eastIndex+1) (Nat.succ_pos _) (Nat.succ_pos _)
+  have width := window r hr
+  have table : correctWitness w = true := List.all_eq_true.mp witnesses_correct w hw
+  have row := List.all_eq_true.mp table r (List.mem_range.mpr width)
+  have mismatch : leftRead (w.westIndex+1) r ≠ rightRead (w.eastIndex+1) r := by
+    rw [left_physical _ _ width, right_physical _ _ width]
+    exact bad
+  exact ⟨r, hr, (of_decide_eq_true row).mp mismatch⟩
+
 end W51.ArrivalSign

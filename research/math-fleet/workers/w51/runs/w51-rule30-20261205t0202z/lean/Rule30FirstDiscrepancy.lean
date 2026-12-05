@@ -22,7 +22,7 @@ open W51.FrozenCorrection
 private def advance (x : ℕ) : ℕ :=
   ((x <<< 2) ^^^ ((x <<< 1) ||| x)) % (2 ^ 19)
 
-private def front : ℕ → ℕ
+def front : ℕ → ℕ
   | 0 => 1
   | t + 1 => advance (front t)
 
@@ -32,7 +32,7 @@ private theorem advance_bit (x j : ℕ) (hj : j < 19) :
   simp only [advance, Nat.testBit_mod_two_pow, hj, decide_true, Bool.true_and,
     Nat.testBit_xor, Nat.testBit_or, Nat.testBit_shiftLeft]
 
-private theorem accurate (t j : ℕ) (hj : j < 19) :
+theorem accurate (t j : ℕ) (hj : j < 19) :
     (front t).testBit j = west j t := by
   induction t generalizing j with
   | zero => interval_cases j <;> decide +kernel
@@ -63,7 +63,7 @@ private theorem repeats (s : ℕ) : front (20+s+4) = front (20+s) := by
     change advance (front (20+s+4)) = advance (front (20+s))
     exact congrArg advance ih
 
-private theorem repeat_blocks (t m : ℕ) (ht : 20 ≤ t) : front (t+m*4) = front t := by
+theorem repeat_blocks (t m : ℕ) (ht : 20 ≤ t) : front (t+m*4) = front t := by
   induction m with
   | zero => simp
   | succ m ih =>
