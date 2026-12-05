@@ -1,5 +1,7 @@
-import CanonicalNineVerifiedRanges
-import NineClassifiedDistances
+module
+public import CanonicalNineVerifiedRanges
+public import NineClassifiedDistances
+public section
 
 namespace Erdos132.Coverage.CanonicalNineVerifiedRanges
 
