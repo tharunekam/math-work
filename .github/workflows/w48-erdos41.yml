@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: lefttosolve2/open-math-agents
-          ref: 11978ba2c65c65b87f0594127d407432ffb7174a
+          ref: fa859800816d3f5a8265d736c5c347aeea86adab
           persist-credentials: false
           path: registry
           sparse-checkout-cone-mode: false
@@ -69,7 +69,7 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits IntegerHistogram; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
@@ -90,6 +90,8 @@ jobs:
           echo 'import CompatibleShifts' >> Audit.lean
           echo 'import DigitProjections' >> Audit.lean
           echo 'import SumsetCircuits' >> Audit.lean
+          echo 'import IntegerHistogram' >> Audit.lean
+          echo '#print axioms Erdos41.IntegerHistogram.three_translate_overlap' >> Audit.lean
           echo '#print axioms Erdos41.Histogram.shifted_bins_lower' >> Audit.lean
           echo '#print axioms Erdos41.Histogram.three_translate_overlap' >> Audit.lean
           echo '#print axioms Erdos41.DigitProjections.reconstruct' >> Audit.lean

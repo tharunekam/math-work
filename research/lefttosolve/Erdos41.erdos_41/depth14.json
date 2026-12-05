@@ -1,0 +1,148 @@
+{
+  "kind": "exhaustive finite computation with two independent collision predicates",
+  "study_source_base": "4403df6513c029d21cf3b74c3adbf26b45c67bbd",
+  "depth": 14,
+  "objective": "minimize max(a_i/i^3) for natural-number B3 sequences a_1<...<a_14, i starts at one",
+  "normalization": "subtract the first term; this preserves distinct triple sums and weakly decreases every objective coordinate",
+  "optimum": "1297/2197",
+  "witness": [
+    0,
+    1,
+    4,
+    26,
+    38,
+    83,
+    126,
+    300,
+    393,
+    546,
+    769,
+    1007,
+    1297,
+    1566
+  ],
+  "attaining_indices": [
+    13
+  ],
+  "distinct_unordered_triples": 560,
+  "strict_ceilings": [
+    0,
+    4,
+    15,
+    37,
+    73,
+    127,
+    202,
+    302,
+    430,
+    590,
+    785,
+    1020,
+    1296,
+    1619
+  ],
+  "inclusive_ceilings": [
+    0,
+    4,
+    15,
+    37,
+    73,
+    127,
+    202,
+    302,
+    430,
+    590,
+    785,
+    1020,
+    1297,
+    1619
+  ],
+  "strict_level_counts_both_implementations": [
+    1,
+    1,
+    4,
+    40,
+    703,
+    15246,
+    312212,
+    4548941,
+    35254080,
+    104471676,
+    86257342,
+    15969392,
+    467847,
+    1569,
+    0
+  ],
+  "strict_visited_nodes": 247299054,
+  "source_sha256": {
+    "frontier14.cpp": "9c584fe0bb7b9d8de11225324f0f608fc0065d137933e6ec509890c51c124b9a",
+    "verify_pair_differences.cpp": "77a14a9d75bba6baf3913a99fb707d26a6a9b108879f9d78577fab59cc6794f7",
+    "fixed_anchor.cpp": "e7bbba847a9db8e068a4a2b74227fac39bad1f4ea06cadebf758d75445e97263",
+    "verify_small_rows.py": "de30badd982291f6540c75bab607a708d697286fc4b9b352c736cfd8c48a1b9d"
+  },
+  "compiler": "c++ (Debian 14.2.0-19) 14.2.0",
+  "compile": [
+    "c++ -std=c++17 -O3 -march=native -Wall -Wextra frontier14.cpp -o frontier14",
+    "c++ -std=c++17 -O3 -march=native -Wall -Wextra verify_pair_differences.cpp -o verify_pairs",
+    "c++ -std=c++17 -O3 -march=native -Wall -Wextra fixed_anchor.cpp -o fixed_anchor"
+  ],
+  "runs": [
+    {
+      "command": "./frontier14 3 5 1",
+      "mode": "optimize from 3/5",
+      "exit": 0,
+      "stdout": "found 1 threshold 1297/2197\n0 1 4 26 38 83 126 300 393 546 769 1007 1297 1566 \n1 1 4 40 703 15270 313196 4573020 35574206 106067218 88483382 16656523 500386 1759 1",
+      "real_seconds": 457.862,
+      "user_seconds": 132.27,
+      "sys_seconds": 3.205
+    },
+    {
+      "command": "./frontier14 1297 2197 0",
+      "mode": "strict old-triples-and-old-pairs test",
+      "exit": 0,
+      "stdout": "found 0 threshold 1297/2197\n1 1 4 40 703 15246 312212 4548941 35254080 104471676 86257342 15969392 467847 1569 0",
+      "real_seconds": 367.702,
+      "user_seconds": 130.269,
+      "sys_seconds": 3.782
+    },
+    {
+      "command": "./verify_pairs 14 1297 2197 1",
+      "mode": "strict old-pair-differences test",
+      "exit": 0,
+      "stdout": "1 1 4 40 703 15246 312212 4548941 35254080 104471676 86257342 15969392 467847 1569 0",
+      "real_seconds": 800.395,
+      "user_seconds": 254.527,
+      "sys_seconds": 6.603
+    },
+    {
+      "command": "./verify_pairs 14 57 100 0",
+      "mode": "published inclusive calibration row",
+      "exit": 0,
+      "stdout": "1 1 4 40 666 13550 251348 3133909 19243602 41925787 22979760 2482360 35570 52 0",
+      "real_seconds": 386.725,
+      "user_seconds": 76.533,
+      "sys_seconds": 1.656
+    },
+    {
+      "command": "python verify_small_rows.py",
+      "mode": "brute-force unordered triples against larger verifier",
+      "exit": 0,
+      "stdout": "direct triple enumeration agrees with all 12 pair-difference DFS depth profiles"
+    },
+    {
+      "command": "./fixed_anchor",
+      "mode": "inclusive optimum with forced index 13 present from root",
+      "exit": 0,
+      "stdout": "depth 14 0 1 4 26 38 83 126 300 393 546 769 1007 1297 1566\n1 4 40 703 15246 312212 4548941 35254080 104471676 51041176 565363 40 40 1 0",
+      "real_seconds": 392.07,
+      "user_seconds": 113.481,
+      "sys_seconds": 2.886
+    }
+  ],
+  "scope": "Finite obstruction to this deadline only. No conclusion about unboundedness over all depths.",
+  "optimal_rows_at_depth14": 1,
+  "extensions_at_depth15_at_same_threshold": 0,
+  "first_legal_extension_of_unique_minimizing_row": 2704,
+  "implied_depth15_lower_bound": "405/686"
+}
