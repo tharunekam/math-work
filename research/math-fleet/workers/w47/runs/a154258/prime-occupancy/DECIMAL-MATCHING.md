@@ -118,6 +118,64 @@ for the whole family only gives this argument when that term is
 $o(H/\log X)$. The proof above deliberately leaves the ordinary terms
 small and allows arbitrarily large sublinear exponents on the squares.
 
+## Uniformly many inputs in every decimal suffix up to size log X
+
+In fact constants $c,\delta,\kappa>0$ can be chosen independently of
+the suffix length for all $M=2^a5^b\le\kappa\log X$. For every target
+class, the number of good inputs is at least $\delta H/M$ and their
+matching sizes are at least $c\log X$. Using the published short-interval
+prime minorant of Alweiss and Luo, this holds for **either** ordering of
+the ordinary and squared Fibonacci bands, with either term as large as a
+prespecified sublinear power of $X$. The positive constants may depend
+on the chosen separated bands. For a modulus with no factor 2, take
+one parity lift and replace $M$ by $2M$, at a cost of an absolute
+factor.
+
+Write $m=\log X$. The common period of the consecutive Fibonacci pair
+modulo $M$ is at most $C M$ by the explicit binary and quinary periods
+above, including the small cases by enlargement. Every odd residue
+occurs on a class of indices of this common period. Any fixed positive
+power band for $F_s$ contains a consecutive interval of at least
+$c_0 m$ possible indices. Choose $\kappa$ small enough that each such
+index class contributes at least $c_1 m/M$ indices. Fix a squared
+index $t$ with the parity of $F_t$ equal to that of $r$. As $a$ ranges
+over the $\varphi(M)$ units modulo $M$, the residues
+$r-F_t^2-a$ are distinct odd Fibonacci targets. Consequently at least
+$c_1\varphi(M)m/M\gg m$ ordinary indices in the band have a reduced
+prime residual. There are $\gg m$ squared indices in a fixed suitable
+class modulo 12. These counts are uniform in $M$, since
+$M/\varphi(M)\le 5/2$ for binary–quinary moduli.
+
+For each admissible pair individually, apply Alweiss and Luo's
+quantitative prime minorant with $Q=M$, $z=\max(H,x^{0.525})$ and the
+translated endpoint $x=X+H-F_s-F_t^2+1$. The maximum absolute error
+in a single class is $O_A(H/m^A)$ and the main contribution is
+$\gg H/(\varphi(M)m)$; take $A=4$. The first moment is therefore
+$\gg Hm/M$. Counting two prime forms on $n=r+Mk$ by the upper-bound
+sieve costs
+$O\left({H\over M m^2}(M/\varphi(M))^2W(h)\right)
+ = O\left({H W(h)\over M m^2}\right)$
+for a nonzero even difference $h$, and the one-form upper bound is
+$O(H/(Mm))$. Partition the ordinary side by index residue modulo 12
+in the degree squares. The same unrestricted Fibonacci pair-weight
+mean used above bounds the sum of $W(h)$ by $O(m^2)$ at each vertex.
+There are $O(m)$ vertices, so $\sum_{n,v}\deg_n(v)^2=O(Hm/M)$.
+The maximal-matching argument gives $\sum_n\nu_n\gg Hm/M$; each
+matching is $O(m)$ and the number of candidate inputs is $O(H/M)$.
+This proves the two uniform lower bounds.
+
+The bands can make $F_s$ the macroscopic summand because each
+individual pair receives its own translated prime interval. The
+elementary common-bulk BHP argument above also gives the uniform
+$H/M$ count when $F_t^2$ is the macroscopic summand and $F_s=o(H/m)$:
+each prime gives $\gg m/M$ acceptable ordinary indices at each $t$,
+and the same progression-restricted upper bounds give the stated
+degree moment. Using the separately identified Li preprint, Theorem 3,
+one may replace $0.525$ by $0.520$ in the two-orientation theorem.
+
+[Uniform short-interval prime count](SHORT-INTERVAL-AP-OCCUPANCY.md).
+[Progression sieve and degree estimates](GROWING-MODULUS-MATCHING.md).
+
 R. C. Baker, G. Harman and J. Pintz, “The difference between consecutive
 primes, II,” *Proceedings of the London Mathematical Society* 83
 (2001), 532–562, final quantitative estimate on p. 562.

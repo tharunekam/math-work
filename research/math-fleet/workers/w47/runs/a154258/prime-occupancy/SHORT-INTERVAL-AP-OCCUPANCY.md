@@ -1,14 +1,35 @@
-# Fixed arithmetic progressions in every interval of length at least X^0.53
+# Fixed arithmetic progressions in every interval of length at least X^0.525
 
 Let $F_j$ denote the Fibonacci numbers with $F_0=0,F_1=1$.
 Fix a positive modulus $M$ and a reduced residue $a$ modulo $M$.
 There exist constants $c_M>0$ and $X_M$ such that, whenever
-$X\ge X_M$, $X^{53/100}\le H\le X$, and $0\le d\le X/2$,
+$X\ge X_M$, $X^{21/40}\le H\le X$, and $0\le d\le X/2$,
 the interval $(X-d,X+H-d]$ contains at least $c_M H/\log X$
 primes congruent to $a\pmod M$. The constants are uniform in $H,d,a$
 for the given modulus.
 
-## Quantifiers in the published sieve theorem
+## The endpoint 0.525 in every fixed progression
+
+Alweiss and Luo, Theorem 2.3(i)–(iii), construct the same type of prime
+minorant with the stronger parameter range $x^{0.525}\le z\le x$ and
+$Q\le z x^{-0.525+\epsilon_0}$ for an absolute $\epsilon_0>0$.
+The sum of the maximum absolute errors over $q\le Q$ has the same bound
+$O_A(z/(\log x)^A)$ and the long-interval minorant sum still has the
+lower bound $\gg z_0/\log x$. Take $Q=M$ and
+$z=\max(H,x^{0.525})$. For every $X^{0.525}\le H\le X$ and
+$0\le d\le X/2$ we have $z\ll H$, so the fixed-modulus deduction below
+applies at this endpoint. In particular the count of fixed-seed Sun
+inputs in every one of the five residue classes is $\gg_M H/\log X$.
+The translated first moment is uniform across all moving Fibonacci-shift
+rectangles with $d\le X/2$, in either ordering of the two Fibonacci
+bands. No ordinary or squared shift needs to be smaller than $H$.
+
+Ryan Alweiss and Sammy Luo, “Bounded gaps between primes in short
+intervals,” *Research in Number Theory* 4 (2018), Theorem 2.3.
+[Theorem on pp. 7–8](https://arxiv.org/pdf/1707.05437#page=8).
+[Published article](https://doi.org/10.1007/s40993-018-0109-y).
+
+## Kumchev’s original estimate at 0.53
 
 Kumchev's main theorem gives a function $\lambda$ with
 $\lambda(n)\le 1_{\mathbb P}(n)$ on $[2,x)$. For
@@ -20,7 +41,7 @@ bound the sum, over $q\le Q$, of the maximum absolute errors by
 $C_A z/(\log x)^A$ for $x^{0.53}\le z\le x$,
 $Q\le z x^{-0.53+\delta}$, and $h\le z$.
 
-Take $y=X+H-d$, $x=y+1$, $h=H$, $Q=M$, and
+For this original estimate assume $H\ge X^{0.53}$. Take $y=X+H-d$, $x=y+1$, $h=H$, $Q=M$, and
 $z=\max(H,x^{0.53})$. Then $x\asymp X$, $z\ll H$, $H\le z\le x$,
 and $Q\le x^\delta\le z x^{-0.53+\delta}$ eventually. Every summand
 in the absolute-error estimate is nonnegative. Retaining the single
@@ -36,6 +57,31 @@ Progression,” *Quarterly Journal of Mathematics* 53 (2002), 479–501.
 The main theorem, equations (1.7)–(1.10), appears on pp. 2–3 in the
 [author's copy](https://tigerweb.towson.edu/akumchev/a12.pdf).
 [Published article](https://doi.org/10.1093/qjmath/53.4.479).
+
+## A preprint extension at 0.520
+
+Runbo Li's preprint, version 8, Section 7, Theorem 3, states the
+quantitative lower bound $0.004 x^{0.52}/(\varphi(q)\log x)$ for
+primes congruent to any reduced $a\bmod q$ in $(x-x^{0.52},x]$, for
+$q\le(\log x)^K$. In particular every fixed $M$ is included eventually.
+This statement gives an extension of the five fixed-seed counts and the
+matching first moments down to $H\ge X^{0.52}$ if one uses the preprint's
+computational sieve estimate. Theorem 2 is stated with a positive
+exponent margin; Theorem 3 explicitly states the exact endpoint and the
+opening of Section 7 explains the author's use of a strict margin in
+the parameters.
+
+For the conversion to general $H$, use backward blocks of length
+$y^{0.52}$ starting at $y=X+H-d$, leaving at most $(2X)^{0.52}$
+length at the left end. If $H>2(2X)^{0.52}$ the blocks already cover
+at least half the length. For shorter $H$, the first block has length
+comparable to $H$. If that block overshoots the left endpoint, then
+$y^{0.52}-H\le (X+H)^{0.52}-X^{0.52}=O(X^{0.04})$ by the mean value
+theorem and $H=O(X^{0.52})$. Discarding that many integers still
+leaves $\gg_M H/\log X$ primes. Taking integer parts of endpoints
+costs at most a constant per block.
+
+[Runbo Li, Section 7, Theorem 3 (arXiv v8)](https://arxiv.org/html/2308.04458v8#S7).
 
 ## Application to the five Sun residue classes
 
