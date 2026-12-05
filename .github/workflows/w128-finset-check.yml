@@ -1,0 +1,144 @@
+name: W128 canonical interval and sharpness lemmas
+on:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-finset-check.yml"
+      - "research/math-fleet/workers/w128/IntervalBridge.lean"
+      - "research/math-fleet/workers/w128/SharpWitness90Finset.lean"
+      - "research/math-fleet/workers/w128/SharpWitness90.lean"
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      BASE: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      MATHLIB_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      PROBLEM: Erdos142.erdos_142.variants.lower.R1.H2.R3.H1.R4.H1.R1.H1.R3.H2.R1.H1
+      PARENT_MODULE: OMAReductions.R_Erdos142_erdos_142_variants_lower_R1_H2_R3_H1_R4_H1_R1_H1_R3_H2_R1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          path: catalogue
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - name: Bind the worker sources and lint the canonical prerequisite
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C worker rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C catalogue rev-parse HEAD)" = "$BASE"
+          sha256sum worker/research/math-fleet/workers/w128/{SharpWitness90,SharpWitness90Finset,IntervalBridge}.lean | tee results/sources.sha256
+          cd catalogue
+          python3 -I - <<'PY'
+          import json, os, pathlib, runpy, subprocess
+          assert json.loads(pathlib.Path('data/catalog.json').read_text())['meta']['upstreamCommit'] == os.environ['FC_PIN']
+          helper = runpy.run_path('tools/proof_checkout.py')
+          paths = helper['lint_prerequisites']('proofs/' + os.environ['PROBLEM'] + '.lean')
+          helper['restore'](paths, 'HEAD')
+          listing = subprocess.check_output(['git','ls-tree','HEAD','--',*paths])
+          pathlib.Path('../results/prerequisites.txt').write_bytes(listing)
+          PY
+          parent="reductions/${PROBLEM%.H1}.lean"
+          test "$(git hash-object "$parent")" = ffe387a2847c98ca4565cea7325f28a89b393824
+          python3 -I tools/lint.py "$parent" data/catalog.json | tee ../results/canonical-prerequisite-lint.json
+          python3 -I -c 'import json; assert json.load(open("../results/canonical-prerequisite-lint.json"))["ok"]'
+      - name: Install and verify the exact formal-conjectures toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir formal
+          git -C formal init -q
+          git -C formal fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$FC_PIN"
+          git -C formal checkout -q --detach FETCH_HEAD
+          test "$(git -C formal rev-parse HEAD)" = "$FC_PIN"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          lean --version | tee ../results/lean.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -25 ../results/cache.log; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_PIN"
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev']
+              print(p['name'], tip)
+          PY
+      - name: Stage the exact catalogue dependency closure and compile the parent
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          for lib in OMAReductions OMAStatements; do
+            mkdir -p "$lib"
+            printf '\n[[lean_lib]]\nname = "%s"\nglobs = ["%s.+"]\nleanOptions = { autoImplicit = true, relaxedAutoImplicit = true }\n' "$lib" "$lib" >> lakefile.toml
+          done
+          lean --run ../catalogue/tools/oma_stage.lean "$(realpath ../catalogue)" "$PARENT_MODULE" --git
+          lake build "$PARENT_MODULE" > ../results/parent-build.log 2>&1 || { tail -80 ../results/parent-build.log; exit 1; }
+      - name: Compile the canonical Finset sharpness theorem
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          for name in SharpWitness90 SharpWitness90Finset; do
+            cp "../worker/research/math-fleet/workers/w128/$name.lean" "$name.lean"
+            lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
+          done
+          printf '%s\n' 'import SharpWitness90Finset' '#print axioms FourAP90.sharp_example' > AuditWitness.lean
+          lake env lean AuditWitness.lean | tee ../results/witness-axioms.txt
+      - name: Compile the position and gap theorems
+        if: success() || failure()
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          name=IntervalBridge
+          cp "../worker/research/math-fleet/workers/w128/$name.lean" "$name.lean"
+          lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false -o ".lake/build/lib/lean/$name.olean" "$name.lean" 2>&1 | tee "../results/$name.log"
+          printf '%s\n' 'import IntervalBridge' '#print axioms FourAP90.position_gap' '#print axioms FourAP90.select_positions' > AuditInterval.lean
+          lake env lean AuditInterval.lean | tee ../results/interval-axioms.txt
+      - name: Verify axiom receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PY' | tee results/kernel-audit.json
+          import json, pathlib, re
+          names = {'FourAP90.sharp_example','FourAP90.position_gap','FourAP90.select_positions'}
+          allowed = {'propext','Quot.sound','Classical.choice'}
+          verdict = {}
+          for name in ['witness','interval']:
+              text = pathlib.Path('results/'+name+'-axioms.txt').read_text()
+              for theorem,raw in re.findall(r"'([^']+)' depends on axioms:\s*\[([^]]*)\]",text,re.S):
+                  axioms = sorted(a.strip() for a in raw.split(',') if a.strip())
+                  assert set(axioms) <= allowed, (theorem,axioms)
+                  verdict[theorem] = axioms
+          assert set(verdict) == names, verdict
+          print(json.dumps(verdict,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w128-finset-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results
+          if-no-files-found: error
