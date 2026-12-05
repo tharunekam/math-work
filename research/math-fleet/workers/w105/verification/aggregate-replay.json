@@ -1,0 +1,330 @@
+{
+  "source_commit": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
+  "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "canonical_path": "FormalConjectures/OEIS/308734.lean",
+  "canonical_source_sha256": "fc259a657be6567893b9726849f669802aae1f2b5e8431711c773b34262f2aa9",
+  "predicate_audit_source": "import SevenModEight\nimport ConcreteOffset\n\nlocal notation \"\u2115\" => Nat\n\nnamespace OeisA308734\ndef A (n : \u2115) : Prop :=\n  \u2203 a b c d x y : \u2115, n = (2 ^ a * 3 ^ b) ^ 2 + (2 ^ c * 5 ^ d) ^ 2 + x ^ 2 + y ^ 2\nend OeisA308734\n\nexample (n : Nat) : OeisA308734.A n = A308734Primitive.Represented n := rfl\ntheorem checkedWitness : OeisA308734.A A308734Concrete.witness :=\n  A308734Concrete.concrete_offset_barrier.2.1\n#print axioms checkedWitness\n",
+  "scope": "Supporting theorems and exact finite witness. The predicate audit uses the original definition extracted verbatim. The official root theorem is open.",
+  "runs": [
+    {
+      "module": "primitive/SevenModEight",
+      "source_sha256": "4a0355e6b722e4ba29cd2220fe7718915789231049f56a8ff4a2db4a2804df6b",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "SevenModEight.olean",
+            "SevenModEight.lean"
+          ],
+          "exit": 0,
+          "seconds": 8.54,
+          "stdout": "'A308734Primitive.seven_mod_eight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Primitive.seven_mod_eight_normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "SevenModEight"
+          ],
+          "exit": 0,
+          "seconds": 1.974,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "threeadic/ThreeAdic",
+      "source_sha256": "1a5db5a085b7e10d0d4f86ec014f53505f0b4f8289a0b15483b2593a7c3b3eaf",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ThreeAdic.olean",
+            "ThreeAdic.lean"
+          ],
+          "exit": 0,
+          "seconds": 1.021,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "ThreeAdic"
+          ],
+          "exit": 0,
+          "seconds": 0.843,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "threeadic/ThreeAdicAudit",
+      "source_sha256": "61c41119a2e23d62032cda983291940c7265d28d6b8ed104125ab2c25b01b20e",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ThreeAdicAudit.olean",
+            "ThreeAdicAudit.lean"
+          ],
+          "exit": 0,
+          "seconds": 0.802,
+          "stdout": "'A308734Research.nine_pow_dvd_norm_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Research.three_adic_ternary_descent' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Research.three_adic_odd_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Research.sun_three_adic_exponent_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "ThreeAdicAudit"
+          ],
+          "exit": 0,
+          "seconds": 0.677,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "threeadic/ThreeAdicValuations",
+      "source_sha256": "c5bf8f4c66e99d17b56baef40e1a5bb8689a752863fd2f61e6276b92e59d8590",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ThreeAdicValuations.olean",
+            "ThreeAdicValuations.lean"
+          ],
+          "exit": 0,
+          "seconds": 1.118,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "ThreeAdicValuations"
+          ],
+          "exit": 0,
+          "seconds": 0.757,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "threeadic/ThreeAdicValuationsAudit",
+      "source_sha256": "e7fd40e2a3eb805c9e36e3af5f3d41503a90ca1145d6f6f241522838cd7f11b8",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ThreeAdicValuationsAudit.olean",
+            "ThreeAdicValuationsAudit.lean"
+          ],
+          "exit": 0,
+          "seconds": 0.895,
+          "stdout": "'A308734Research.three_adic_free_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Research.sun_three_adic_exact_valuations' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "ThreeAdicValuationsAudit"
+          ],
+          "exit": 0,
+          "seconds": 0.669,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "offset/lean/OffsetCertificate",
+      "source_sha256": "2b2feff46fa484145ce0c9479ff31ff3c7f38b2ca30559016483cc76dbd1fa9f",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "OffsetCertificate.olean",
+            "OffsetCertificate.lean"
+          ],
+          "exit": 0,
+          "seconds": 0.801,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "OffsetCertificate"
+          ],
+          "exit": 0,
+          "seconds": 0.795,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "offset/lean/OffsetMaskTable",
+      "source_sha256": "2cd92fe35222d5fd75009df2ef537c71d3f934e3875bc35f8d5d6a9494a64e92",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "OffsetMaskTable.olean",
+            "OffsetMaskTable.lean"
+          ],
+          "exit": 0,
+          "seconds": 2.366,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "OffsetMaskTable"
+          ],
+          "exit": 0,
+          "seconds": 1.896,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "offset/lean/OffsetCertificateAudit",
+      "source_sha256": "be55c6f96508abb1be9fc1a52ae925fe8dd2e68789e243187267b02e6358a644",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "OffsetCertificateAudit.olean",
+            "OffsetCertificateAudit.lean"
+          ],
+          "exit": 0,
+          "seconds": 0.839,
+          "stdout": "'A308734Offset.dvd_coords' depends on axioms: [propext, Quot.sound]\n'A308734Offset.excludesNorm' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Offset.validMask_of_mem' depends on axioms: [propext, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "OffsetCertificateAudit"
+          ],
+          "exit": 0,
+          "seconds": 0.864,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "offset/lean/ConcreteOffset",
+      "source_sha256": "c3cbfa838351d4ee9ab71c758cf43ccc34f5fb77905362bba270441e563f75b5",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "ConcreteOffset.olean",
+            "ConcreteOffset.lean"
+          ],
+          "exit": 0,
+          "seconds": 2.35,
+          "stdout": "'A308734Concrete.concrete_offset_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]\n'A308734Concrete.exists_represented_requiring_large_offset' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "ConcreteOffset"
+          ],
+          "exit": 0,
+          "seconds": 2.021,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "rotations/DyadicRows",
+      "source_sha256": "0fe849eb00e17c37c14c9cc592eecd704fd9538840550b8ea3a9e48f9e43b05b",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "DyadicRows.olean",
+            "DyadicRows.lean"
+          ],
+          "exit": 0,
+          "seconds": 4.766,
+          "stdout": "'SunDyadic.reduced_row_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SunDyadic.odd_shell_axis' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "DyadicRows"
+          ],
+          "exit": 0,
+          "seconds": 1.456,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "module": "CanonicalPredicateAudit",
+      "source_sha256": "8eabd45677045f996bcd6ab2cd84d5182ed092f2ab278a84bb757ce81f6a32be",
+      "checks": [
+        {
+          "command": [
+            "lean",
+            "-DwarningAsError=true",
+            "-o",
+            "CanonicalPredicateAudit.olean",
+            "CanonicalPredicateAudit.lean"
+          ],
+          "exit": 0,
+          "seconds": 0.958,
+          "stdout": "'checkedWitness' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "leanchecker",
+            "CanonicalPredicateAudit"
+          ],
+          "exit": 0,
+          "seconds": 0.834,
+          "stdout": "",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)"
+}
