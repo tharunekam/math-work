@@ -14,6 +14,16 @@ In increasing order, two consecutive elements of T have a positive gap k≤3N/(|
 
 Here 36Nδ≤αN/4 and 2k≤αN/4. Hence Nζ/k≤24δ/α. Reducing b₀/k preserves the rational point and can only decrease its denominator. For δ=0 the positive gap already gives a rational frequency exactly.
 
+## A sharper lattice argument forces an exact residue on the entire arc
+
+Let h=|T|≥2 and choose integers z_t with |tθ−β−z_t|≤3δ. The h distinct lattice points (t,z_t) lie in a parallelogram of area at most 18Nδ. If they are not collinear their convex hull has area at least (h−2)/2. Indeed, triangulate their convex hull using all the points as vertices. A convex polygon of v vertices gives v−2 triangles initially. Adding a point on an edge splits adjacent triangles, or a point in the interior of a triangle splits it into three; each addition increases the triangle count by at least one. This includes collinear subdivisions of the boundary. Each nondegenerate integer triangle has area at least 1/2 by the determinant formula.
+
+Consequently, whenever h>36Nδ+2, all the lifted points are collinear. Their first coordinates are distinct, so the primitive integer direction is (q,b) with q>0 and gcd(q,b)=1. On the common lattice line they have distinct integer indices. The largest and smallest indices differ by at least h−1. Their horizontal separation and the difference of their strip errors respectively give
+
+    q(h−1) ≤ 3N,          |qθ−b|(h−1) ≤ 6δ.
+
+Every t∈T belongs to one residue mod q, and qz_t−bt is the same integer for all t. Thus the theorem gives exact congruence for every point of the arc and a drift estimate for the multiple qθ itself. No uniqueness of the chosen lifts is needed. If h≥αN≥4 and δ≤α/144, the strict collinearity condition holds; in particular q≤4/α and N|qθ−b|≤8δ/α. For the B3 application D⊆D+D−D, so each label in the occupied arc shares this residue. With p=7/8 these estimates give q≤24/λ₀ and N|qθ−b|≤48 sqrt(ε)/λ₀ (the rounded-up constants use α=343λ₀/2048). If one only needs the limiting denominator restriction, one may use the exact asymptotic |D+D−D|=(1/2+o(1))|D|³ in the cardinality comparison.
+
 ## The B3 application and its constants
 
 Let A⊆[1,N] be B3, m³≥λ₀N. Suppose at least pm labels, 0<p≤1, satisfy ||aθ−β||≤δ. Write D for these labels and k for their number. The signed support T=D+D−D lies in an interval of length at most 3N, and every t∈T satisfies ||tθ−β||≤3δ. The exact B3 signed support identity gives
