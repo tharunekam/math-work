@@ -20,13 +20,13 @@ def main(output):
             {"after": sequence, "limit": 1000}))
         for entry in page["receipts"]:
             fields = entry["line"].split(" ")
-            if entry["seq"] != sequence + 1 or fields[-1] != digest:
+            if entry["seq"] != sequence + 1 or int(fields[1]) != entry["seq"] or fields[-1] != digest:
                 raise ValueError("invalid receipt ordering or previous digest")
             digest = hashlib.sha256(entry["line"].encode()).hexdigest()
             if digest != entry["entryHash"]:
                 raise ValueError("invalid public receipt digest")
             sequence = entry["seq"]
-            _, _, received, handle, path, blob, sha256, submission, _ = fields
+            received, handle, path, blob, sha256, submission = fields[2:8]
             if path in expected:
                 source = expected[path]
                 receipts.append({"sequence": sequence, "received": received,
