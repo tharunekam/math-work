@@ -1,6 +1,7 @@
 """Restore every physical target, reuse exact compatible official verdicts, and check all remaining files."""
 import argparse,base64,hashlib,heapq,io,json,lzma,math,os,re,shutil,subprocess,sys,tarfile,tempfile,zipfile
 from pathlib import Path
+import early_c00
 from integrated import api,artifacts,get_zip,need,read,sha,write,run,FORMAL_REV,MATHLIB
 WS=Path(os.environ.get("GITHUB_WORKSPACE",os.getcwd())).resolve()
 CHECKER=WS/"checker";EVIDENCE=WS/"evidence";W=EVIDENCE/"research/math-fleet/workers/w113"
@@ -89,7 +90,7 @@ def compatible(base):
         return d["meta"]["upstreamCommit"],[v for v in d["problems"] if v["id"]=="Erdos128.erdos_128"]
     source=entry(OLD);same["catalog_entry"]=entry(base)==source and source[0]==FORMAL_REV and len(source[1])==1
     return same
-def collect_prior(proposed,current_lint,compat,runs=RUNS):
+def collect_prior(proposed,current_lint,compat,runs=RUNS,early=None):
     reused={};archives=[]
     for rid,expected,prefix in runs:
         info=api(f"/actions/runs/{rid}");need(info["head_sha"]==expected,"incorrect existing checker run")
@@ -107,6 +108,12 @@ def collect_prior(proposed,current_lint,compat,runs=RUNS):
                 if rid in (47500557749,REPLACEMENT_RUN):
                     if "allocation.json" not in names:continue
                     alloc=json.loads(readtext("allocation.json"));need(alloc["archive_sha256"]==FIXED[alloc["region"]],"prior physical package changed")
+                if early is not None and rid==early['run']:
+                    need(re.fullmatch(re.escape(early_c00.PREFIX)+r'[0-9]+-'+expected,a['name']), 'incorrect early C00 artifact name')
+                    alloc=json.loads(readtext('allocation.json'))
+                    need(alloc['region']==0 and alloc['archive_sha256']==early['archive_sha256'] and
+                         alloc['package_commit']==early['package_commit'] and 1<=len(ts)<=4 and len(set(ts))==len(ts) and
+                         all(t in early['targets'] and m.get(t)==early['targets'][t] for t in ts),'wrong early C00 source allocation')
                 for path in ts:
                     if path not in proposed or m.get(path)!=proposed[path]:continue
                     pre=Path(path).stem+"/" if many else ""
@@ -155,20 +162,32 @@ def windows(start,length):
 
 def wait_physical():
     import time
-    ref=RUNS[-1]
+    ref=RUNS[-1];early=early_c00.registered()
     end=time.monotonic()+280*60
     while True:
         r=api(f"/actions/runs/{REPLACEMENT_RUN}")
         need(r["head_sha"]==ref[1] and r["head_branch"]=="research/math-fleet/w113","foreign physical checker")
-        if r["status"]=="completed" or time.monotonic()>=end:
-            with open(os.environ["GITHUB_OUTPUT"],"a") as f:print("terminal="+str(r["status"]=="completed").lower(),file=f)
+        terminal=(r['status']=='completed' and early_c00.run_status(early)=='completed')
+        if terminal or time.monotonic()>=end:
+            with open(os.environ["GITHUB_OUTPUT"],"a") as f:print("terminal="+str(terminal).lower(),file=f)
             return
         time.sleep(60)
+
+def authorized_prior(run_id,target,manifest):
+    fields=manifest.get('external_target_sha256',{})
+    expected=manifest['files'].get(target)
+    if not expected:return False
+    if run_id==REPLACEMENT_RUN:
+        return any(fields.get(str(r),{}).get(target)==expected for r in (4,8))
+    early=manifest.get('early_c00',{})
+    return run_id==early.get('run') and early.get('targets',{}).get(target)==expected
 
 def reconcile():
     m=read(STAGE/"manifest.json");pending=m["current_physical_lint"]
     info=api(f"/actions/runs/{REPLACEMENT_RUN}");need(info["status"]=="completed","physical ownership still active")
-    prior,archives=collect_prior({t:m["files"][t] for t in pending},pending,m["identical_inputs"],RUNS[-1:])
+    early=m['early_c00'];need(early_c00.run_status(early)=='completed','early C00 producer still active')
+    prior,archives=collect_prior({t:m['files'][t] for t in pending},pending,m['identical_inputs'],(*RUNS[-1:],early_c00.source_run(early)),early)
+    need(all(authorized_prior(r['run'],t,m) for t,r in prior.items()),'unexpected physical producer for a deferred file')
     by_id={a["id"]:a for a in archives};output=WS/"deferred"
     for t,r in prior.items():r["original_archive"]=by_id[r["zip_id"]]
     write(output/"prior-official.json",prior)
@@ -179,7 +198,7 @@ def prepare():
     STAGE.mkdir(exist_ok=True);source=STAGE/"source";proposed={};packs=[]
     marker=read(WS/"certificate/research/math-fleet/workers/w113/search/endpoint-c00-export/whole-cell-export.json")
     need(marker["whole_cell"] and marker["open_leaves"]==0,"unresolved canonical C00")
-    archive,lowering=physical_assets(marker);out=STAGE/"C00";external_files=set()
+    archive,lowering=physical_assets(marker);out=STAGE/"C00";external_files=set();external_target_sha256={};early=None
     subprocess.run([sys.executable,"-S",str(W/"release/reproduce-C00.py"),"--worker",str(W),"--archive",str(archive),"--receipt",str(lowering),"--output",str(out)],check=True)
     for name,key,count,expected in PILOTS:
         p=read(W/"release"/name);raw=base64.b64decode(p["archive"],validate=True);ts=p[key]
@@ -189,7 +208,9 @@ def prepare():
         raw,m=load_parts(dir_,region);ts=[r["file"] for r in m["physical_cases"]]
         if region in FIXED:
             need(m["sha256"]==FIXED[region] and len(ts)=={4:82,8:154}[region],"changed physical case family")
-            external_files.update(ts)
+            external_target_sha256[str(region)]={t:m['files'][t] for t in ts}
+        else:early=early_c00.bind(early_c00.registered(),m)
+        external_files.update(ts)
         add_tar(raw,m,ts,source,proposed);packs.append({"region":region,"source_sha256":m["sha256"],"targets":len(ts)})
     check_tree(source,proposed)
     base=run("git","rev-parse","HEAD",cwd=CHECKER);compat=compatible(base);already=[]
@@ -201,16 +222,16 @@ def prepare():
     current_lint={}
     for path in sorted(proposed):
         resp=json.loads(run(sys.executable,"-I","tools/lint.py",path,"data/catalog.json",cwd=CHECKER));need(resp["ok"],f"current lint failed {path}");current_lint[path]=resp
-    reused,archives=collect_prior(proposed,current_lint,compat)
+    reused,archives=collect_prior(proposed,current_lint,compat,(*RUNS,early_c00.source_run(early)),early)
     pending=set(proposed)-set(reused)
-    # Every C00 lane can start immediately. The previous 236-file run retains any unfinished work.
+    # Regional producers retain their assigned C00, C04 and C08 files until their runs terminate.
     late=sorted(pending & external_files)
     fresh=limited_lanes(pending-external_files,source);later=limited_lanes(late,source)
     jobs=fresh+later
     tar=STAGE/"sources.tar.xz";deterministic_tar(source,proposed,tar)
     manifest={"root":ROOT,"upstream":base,"original_upstream":OLD,"formal":FORMAL_REV,"mathlib":MATHLIB,"physical_archives":packs,
               "files":proposed,"preexisting":sorted(set(already)&set(proposed)),"closed_tree":True,"archive_sha256":sha(tar),"identical_inputs":compat,
-              "reused_verdicts":reused,"original_receipt_archives":archives,"assignments":jobs,"late_start":len(fresh),
+              "early_c00":early,"external_target_sha256":external_target_sha256,"reused_verdicts":reused,"original_receipt_archives":archives,"assignments":jobs,"late_start":len(fresh),
               "current_physical_lint":{t:current_lint[t] for t in late}}
     write(STAGE/"manifest.json",manifest);print("official proposal",len(proposed),"reused",len(reused),"new",len(pending),flush=True)
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
