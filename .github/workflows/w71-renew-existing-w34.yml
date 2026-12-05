@@ -1,0 +1,52 @@
+name: Renew the assigned W34 research checkpoint
+on:
+  push:
+    branches:
+      - research/math-fleet/w71
+    paths:
+      - .github/workflows/w71-renew-existing-w34.yml
+permissions:
+  contents: write
+jobs:
+  renewal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+      - name: Renew only the live W34 generation using the official lease planner
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, subprocess, datetime, os, pathlib, time
+          task="Erdos241.erdos_241"; run="w34-20261204-autonomous"; key="lefttosolve:"+task
+          op="research/agent-operations/CONTROL.json";leg="research/math-fleet/CONTROL.json";path="research/math-fleet/workers/w34/STATE.json"
+          def g(*args,inp=None):return subprocess.check_output(["git",*args],input=inp).decode().strip()
+          def raw(obj):return subprocess.check_output(["git","show",obj])
+          def dt(s):return datetime.datetime.fromisoformat(s.replace("Z","+00:00"))
+          g("config","user.name","math-fleet lease renewal");g("config","user.email","github-actions[bot]@users.noreply.github.com")
+          for attempt in range(6):
+           g("fetch","--quiet","--no-tags","--depth=1","--filter=blob:none","origin","+refs/heads/agent-operations:refs/lease/ops","+refs/heads/math-fleet-control:refs/lease/legacy","+refs/heads/research/math-fleet/w34:refs/lease/w34")
+           oh=g("rev-parse","refs/lease/ops");lh=g("rev-parse","refs/lease/legacy");wh=g("rev-parse","refs/lease/w34")
+           before=raw(oh+":"+op);legacy=raw(lh+":"+leg);state=json.loads(before);rec=state["tasks"][key];now=datetime.datetime.now(datetime.timezone.utc)
+           assert rec.get("run_id")==run and rec["generation"]==2 and rec["phase"]=="work"
+           assert isinstance(json.loads(raw(wh+":"+path)),dict)
+           if dt(rec["expires_at"])-now>datetime.timedelta(minutes=35):print("Existing healthy renewal",rec);break
+           assert dt(rec["expires_at"])>now,"lease no longer active; stop for ownership reconciliation"
+           ctx={};exec(compile(raw(oh+":tools/agent_claims.py"),"tools/agent_claims.py","exec"),ctx)
+           action={"op":"heartbeat","task":task,"track":"lefttosolve","now":now.isoformat().replace("+00:00","Z"),"generation":2,"run_id":run,"checkpoint":{"commit":wh,"path":path}}
+           plan=ctx["plan"](before,action,oh,g("rev-parse",oh+":"+op),legacy_raw=legacy,legacy_head=lh,legacy_blob=g("rev-parse",lh+":"+leg))
+           assert plan["status"]=="heartbeat" and plan["changed"]
+           after=plan["content"].encode();s=json.loads(after);new=s["tasks"].pop(key);a=json.loads(before);a["tasks"].pop(key);s["revision"]=a["revision"];assert s==a and new["run_id"]==run
+           g("read-tree",oh);oid=g("hash-object","-w","--stdin",inp=after);assert oid==plan["new_blob"];g("update-index","--cacheinfo","100644",oid,op)
+           tree=g("write-tree");co=g("commit-tree",tree,"-p",oh,inp=("Renew owned W34 Erdős 241 work with pinned research source "+wh+"\n").encode())
+           if g("ls-remote","origin","refs/heads/math-fleet-control").split()[0]!=lh:continue
+           push=subprocess.run(["git","push","--force-with-lease=refs/heads/agent-operations:"+oh,"origin",co+":refs/heads/agent-operations"],capture_output=True,text=True)
+           if push.returncode:time.sleep(1);continue
+           g("fetch","--quiet","--no-tags","--depth=1","origin","+refs/heads/agent-operations:refs/lease/ops")
+           current=json.loads(raw("refs/lease/ops:"+op))["tasks"][key];assert current==new
+           print(json.dumps(dict(commit=co,generation=new["generation"],expiration=new["expires_at"],checkpoint=new["checkpoint"])))
+           break
+          else:raise RuntimeError("Concurrent changes prevented this fenced renewal")
+          PY
