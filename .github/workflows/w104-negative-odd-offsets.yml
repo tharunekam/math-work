@@ -1,0 +1,45 @@
+name: W104 finite negative odd offsets
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - '.github/workflows/w104-negative-odd-offsets.yml'
+      - 'research/math-fleet/workers/w104/runs/odd-negative-finite/search.cpp'
+      - 'research/math-fleet/workers/w104/runs/odd-negative-finite/cases.py'
+      - 'research/math-fleet/workers/w104/runs/odd-negative-finite/verify.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    strategy:
+      fail-fast: false
+      matrix:
+        upper: [63, 255]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w104/runs/fixed-cores-finite
+            research/math-fleet/workers/w104/runs/odd-offsets-finite
+            research/math-fleet/workers/w104/runs/odd-negative-finite
+      - name: Factor rational fibres and check every recovered original input
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/evidence"
+          mkdir -p "$out"
+          cd research/math-fleet/workers/w104/runs/odd-negative-finite
+          g++ -std=c++17 -O3 -mpclmul -msse4.2 search.cpp -o "$RUNNER_TEMP/find-fibres"
+          python3 cases.py ${{ matrix.upper }} > "$out/inputs.txt"
+          "$RUNNER_TEMP/find-fibres" 480 < "$out/inputs.txt" > "$out/tags.txt" 2> "$out/missing.txt"
+          python3 verify.py ${{ matrix.upper }} "$out" --build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: negative-odd-offsets-${{ matrix.upper }}
+          path: evidence/
+          if-no-files-found: error
