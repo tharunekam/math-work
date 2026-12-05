@@ -17,7 +17,8 @@ W840 = "research/math-fleet/workers/w840/ramsey/"
 OLDER = {"BinaryFibers", "RamseyTripleEnergy", "BinaryGraphCaps", "BinaryBent", "BinaryTripleException"}
 EXTERNAL = {"Mathlib", "Std", "Lean", "Init", "Batteries", "Aesop"}
 LOCAL = ["RamseyWeightedArithmetic", "RamseyWeightedIncidence", "RamseyWeightedGrid", "RamseyWeightedOrder",
-         "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise", "RamseyWeightedDefects"]
+         "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise", "RamseyWeightedDefects",
+         "RamseyDefectTuran", "RamseyWeightedEdgeCost"]
 
 def git(checkout, *args):
     return subprocess.check_output(["git", "-C", str(HERE / checkout), *args])
