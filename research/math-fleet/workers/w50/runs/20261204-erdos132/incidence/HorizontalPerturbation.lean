@@ -18,9 +18,10 @@ noncomputable def gap {n : ℕ} (e : Fin n×Fin n) : ℝ := speed e.2-speed e.1
 noncomputable def position {n : ℕ} (f : Fin n→Plane) (t : ℝ) (i : Fin n) : Plane :=
   f i + !₂[t*speed i,0]
 
-theorem speed_nonnegative {n : ℕ} (i : Fin n) : 0≤speed i := Nat.cast_nonneg _
+theorem speed_nonnegative {n : ℕ} (i : Fin n) : 0≤ speed i := Nat.cast_nonneg _
 theorem gap_pos {n : ℕ} {e : Fin n×Fin n} (he : e∈upper n) : 0<gap e := by
   apply sub_pos.mpr
+  change (mark n e.1.val : ℝ) < (mark n e.2.val : ℝ)
   exact_mod_cast (Erdos132.HorizontalRuler.strictMono n (show e.1.val<e.2.val from mem_upper.mp he))
 
 noncomputable def horizontal {n : ℕ} (f : Fin n→Plane) (e : Fin n×Fin n) : ℝ := f e.2 0-f e.1 0
@@ -40,7 +41,7 @@ theorem measured {n : ℕ} (f : Fin n→Plane) (t : ℝ) (e : Fin n×Fin n) :
   simp [law,horizontal,vertical,gap] <;> ring
 
 theorem leading {n : ℕ} (f : Fin n→Plane) (e : Fin n×Fin n) : (law f e).coeff 2=(gap e)^2 := by
-  norm_num [law,coeff_add,coeff_monomial]
+  simp only [law,coeff_add,coeff_monomial] <;> norm_num
 
 theorem law_unique {n : ℕ} (f : Fin n→Plane) :
     Set.InjOn (law f) (↑(upper n) : Set (Fin n×Fin n)) := by

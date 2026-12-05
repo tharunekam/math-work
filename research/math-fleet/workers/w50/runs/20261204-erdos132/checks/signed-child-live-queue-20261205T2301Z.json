@@ -1,0 +1,390 @@
+{
+  "observed_at": "2026-12-05T23:01:00Z",
+  "checker": "6ec99d151d91b3f0e1f1dbcebd70a2b1a3462ad7",
+  "audit_source": "fd7e929e898187b9e1c087a77de65801098c6371",
+  "canonical": "963113dcd3f23fe5aa4178be8d25e80753225d8d",
+  "run": 47578606385,
+  "job": 145857638813,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47578606385/job/145857638813",
+  "related_inventory": "3e68f28d23469a2cc3b06ecab41b07dd38025255",
+  "qualification": "The canonical tree snapshot and public earliest queue read succeeded. The server returned an HTTP error for the separate optional /api/pending URL. A missing earliest entry is not a reservation clearance. False-step reviews and upstream PRs receive independent review.",
+  "CANONICAL_CHILDREN": {
+    "reductions": {
+      "erdos-132.R1.H1.R1.H3.R1": {
+        "erdos-132.R1.H1.R1.H3.R1.H1": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ∀ x ∉ C, 2 ≤ (C.filter (fun c => dist x c ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+        "erdos-132.R1.H1.R1.H3.R1.H2": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      2 ≤ (rareDistances (insert x C)).card ∧\n      ∀ y ∉ insert x C,\n        2 ≤ ((insert x C).filter\n          (fun z => dist y z ∉ C.offDiag.image (fun p => dist p.1 p.2))).card"
+      },
+      "erdos-132.R1.H1.R1.H3.R2": {
+        "erdos-132.R1.H1.R1.H3.R2.H1": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n      (∀ u v, dist (f u) (f v) = r * dist u v) ∧\n      ∀ z : ℂ, z ∈ C.image f ↔ z^C.card = 1) →\n    ∀ x ∉ C, 2 ≤ (C.filter (fun c => dist x c ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+        "erdos-132.R1.H1.R1.H3.R2.H2": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n        (∀ u v, dist (f u) (f v) = r * dist u v) ∧ ∀ z ∈ insert x C, Complex.normSq (f z) = 1) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r e : ℝ), Function.Injective f ∧\n        (∀ u v, dist (f u) (f v) = r * dist u v) ∧ (∀ z ∈ C, Complex.normSq (f z) = 1) ∧\n        ∀ z ∈ C, dist x z = e) →\n      2 ≤ (rareDistances (insert x C)).card",
+        "erdos-132.R1.H1.R1.H3.R2.H3": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n      (∀ u v, dist (f u) (f v) = r * dist u v) ∧\n      ∀ z : ℂ, z ∈ (insert x C).image f ↔ z^(insert x C).card = 1) →\n      ∀ y ∉ insert x C,\n        2 ≤ ((insert x C).filter\n          (fun z => dist y z ∉ C.offDiag.image (fun p => dist p.1 p.2))).card"
+      },
+      "erdos-132.R1.H1.R1": {
+        "erdos-132.R1.H1.R1.H1": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    C.card / 2 ≤ (C.offDiag.image (fun p => dist p.1 p.2)).card",
+        "erdos-132.R1.H1.R1.H2": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), ∀ d ∈ A.offDiag.image (fun p => dist p.1 p.2),\n    (∀ e ∈ A.offDiag.image (fun p => dist p.1 p.2), e ≤ d) →\n    pairMultiplicity A d ≤ A.card",
+        "erdos-132.R1.H1.R1.H3": "(∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ∀ x ∉ C, 2 ≤ (C.filter (fun c => dist x c ∉ C.offDiag.image (fun p => dist p.1 p.2))).card) ∧\n  (∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      2 ≤ (rareDistances (insert x C)).card ∧\n      ∀ y ∉ insert x C,\n        2 ≤ ((insert x C).filter\n          (fun z => dist y z ∉ C.offDiag.image (fun p => dist p.1 p.2))).card)",
+        "erdos-132.R1.H1.R1.H4": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (A.card ≤ 8 ∨ ∀ q ∈ A, ∃ c ∈ A.erase q,\n      c ∈ convexHull ℝ (↑((A.erase q).erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    2 ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H1.R2.H3.R1": {
+        "erdos-132.R1.H1.R2.H3.R1.H1": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A.card = 7 →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card = 3 →\n    ((A.offDiag.image (fun p => dist p.1 p.2)).filter\n      (fun d => 8 ≤ pairMultiplicity A d)).card ≤ 1",
+        "erdos-132.R1.H1.R2.H3.R1.H2": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 8 ≤ A.card →\n    3 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (∀ C : Finset (Finset (EuclideanSpace ℝ (Fin 2))), C.Nonempty → A ⊆ C.biUnion id →\n      (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) → A.card < 4*C.card^2) →\n    2 ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H1.R2": {
+        "erdos-132.R1.H1.R2.H1": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ 2 →\n    A.card = 5 ∧ (rareDistances A).card = 2) ∧\n  (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A.card = 6 → 2 ≤ (rareDistances A).card)",
+        "erdos-132.R1.H1.R2.H2": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))), C.Nonempty →\n    A ⊆ C.biUnion id → (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) →\n    4*C.card^2 ≤ A.card → 2 ≤ (rareDistances A).card",
+        "erdos-132.R1.H1.R2.H3": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 7 ≤ A.card →\n    3 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (∀ C : Finset (Finset (EuclideanSpace ℝ (Fin 2))), C.Nonempty → A ⊆ C.biUnion id →\n      (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) → A.card < 4*C.card^2) →\n    2 ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H2.R1.H2.R1": {
+        "erdos-132.R1.H2.R1.H2.R1.H1": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (G L k : ℕ), 2 ≤ A.card →\n    (∀ p ∈ A, ∀ d : ℝ, (A.filter (fun q => dist p q = d)).card ≤ G) →\n    (∀ d : ℝ, ((A.offDiag.filter (fun p => dist p.1 p.2 = d)).image\n      (fun p => p.1 - p.2)).card ≤ L) →\n    k * G * L ≤ A.card →\n    k ≤ (rareDistances A).card",
+        "erdos-132.R1.H2.R1.H2.R1.H2": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s : ℕ,\n      A ≠ (((range (r+1)) ×ˢ (range (s+1))).image (fun p => o + x p.1 • u + y p.2 • v))) →\n    (∀ S ⊆ A.offDiag.image (fun p => dist p.1 p.2), 2*k ≤ S.card →\n      2*k*(A.card+1) < (A.offDiag.filter (fun p => dist p.1 p.2 ∈ S)).card) →\n    (∃ p ∈ A, ∃ d e : ℝ, A.card < k * (A.filter (fun q => dist p q = d)).card *\n      ((A.offDiag.filter (fun p => dist p.1 p.2 = e)).image (fun p => p.1 - p.2)).card) →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H2.R1.H2.R2": {
+        "erdos-132.R1.H2.R1.H2.R2.H1": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (o : EuclideanSpace ℝ (Fin 2)) (r : ℝ),\n    (∀ x ∈ A, x = o ∨ dist x o = r) → ∀ k : ℕ,\n    2*k+3 ≤ A.card → k ≤ (rareDistances A).card",
+        "erdos-132.R1.H2.R1.H2.R2.H2": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s : ℕ,\n      A ≠ (((range (r+1)) ×ˢ (range (s+1))).image (fun p => o + x p.1 • u + y p.2 • v))) →\n    (∀ S ⊆ A.offDiag.image (fun p => dist p.1 p.2), 2*k ≤ S.card →\n      2*k*(A.card+1) < (A.offDiag.filter (fun p => dist p.1 p.2 ∈ S)).card) →\n    (¬ ∃ (o : EuclideanSpace ℝ (Fin 2)) (r : ℝ), ∀ x ∈ A, x = o ∨ dist x o = r) →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H2.R1": {
+        "erdos-132.R1.H2.R1.H1": "∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n    ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s k : ℕ,\n    128*k^3 ≤ (r+1)*(s+1) →\n    k ≤ (rareDistances (((range (r+1)) ×ˢ (range (s+1))).image\n      (fun p => o + x p.1 • u + y p.2 • v))).card",
+        "erdos-132.R1.H2.R1.H2": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s : ℕ,\n      A ≠ (((range (r+1)) ×ˢ (range (s+1))).image (fun p => o + x p.1 • u + y p.2 • v))) →\n    (∀ S ⊆ A.offDiag.image (fun p => dist p.1 p.2), 2*k ≤ S.card →\n      2*k*(A.card+1) < (A.offDiag.filter (fun p => dist p.1 p.2 ∈ S)).card) →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1.H2.R2": {
+        "erdos-132.R1.H2.R2.H1": "∀ (A B : Finset (EuclideanSpace ℝ (Fin 2)))\n    (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))),\n    B ⊆ A → C.Nonempty → B ⊆ C.biUnion id →\n    (∀ l ∈ C, Collinear ℝ (l : Set (EuclideanSpace ℝ (Fin 2)))) →\n    ∀ L ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card,\n      ∃ T : Finset ℝ, T ⊆ A.offDiag.image (fun p => dist p.1 p.2) ∧ T.card=L ∧\n        ∀ d ∈ T, (A.offDiag.filter (fun p => dist p.1 p.2=d)).card ≤\n          4*L*C.card^2 + 4*C.card*(A\\B).card +\n            ((A\\B).offDiag.filter (fun p => dist p.1 p.2=d)).card",
+        "erdos-132.R1.H2.R2.H2": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (B : Finset (EuclideanSpace ℝ (Fin 2)))\n      (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))),\n      B ⊆ A → C.Nonempty → B ⊆ C.biUnion id →\n      (∀ l ∈ C, Collinear ℝ (l : Set (EuclideanSpace ℝ (Fin 2)))) →\n      ∀ b e : ℕ, k+b ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n        2*(k+b)*C.card^2+2*C.card*(A\\B).card+e ≤ A.card →\n        (b+1)*(2*e+1) ≤ (A\\B).offDiag.card) →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R1": {
+        "erdos-132.R1.H1": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    2 ≤ (rareDistances A).card",
+        "erdos-132.R1.H2": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R2.H1.R1": {
+        "erdos-132.R2.H1.R1.H1": "∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (d : ℝ), 0 < d →\n    ((S.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d < r)).card ≤ 1 →\n    2 * pairMultiplicity S d ≤ 3 * S.card",
+        "erdos-132.R2.H1.R1.H2": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    2 * A.card < 3 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[2] A).card →\n    2 ≤ (rareDistances A).card"
+      },
+      "erdos-132.R2.H2.R1": {
+        "erdos-132.R2.H2.R1.H1": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    A.card < (4 * k - 3) * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[k] A).card →\n    ∀ d ∈ (A.offDiag.image (fun p => dist p.1 p.2)),\n      ((A.offDiag.image (fun p => dist p.1 p.2)).filter (fun d' => d < d')).card < k →\n      pairMultiplicity A d ≤ A.card",
+        "erdos-132.R2.H2.R1.H2": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    2 * k ^ 2 + 2 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    k ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card"
+      },
+      "erdos-132.R2": {
+        "erdos-132.R2.H1": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    A.card < 5 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[2] A).card →\n    2 ≤ (rareDistances A).card",
+        "erdos-132.R2.H2": "∀ k : ℕ, 2 ≤ k → ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    A.card < (4 * k - 3) * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[k] A).card →\n    k ≤ (rareDistances A).card"
+      },
+      "erdos-132.R3": {
+        "erdos-132.R3.H1": "((∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).card) →\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    Filter.Tendsto (fun n : ℕ => (OMA.S_erdos_132.minRareCount n : ℝ)) Filter.atTop Filter.atTop",
+        "erdos-132.R3.H2": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).card"
+      }
+    },
+    "proofs": {
+      "erdos-132.R1.H1.R1.H1": [
+        "solution"
+      ],
+      "erdos-132.R1.H1.R1.H2": [
+        "solution"
+      ],
+      "erdos-132.R1.H1.R1.H3": [
+        "solution"
+      ],
+      "erdos-132.R1.H1.R1.H3.R1.H1": [
+        "solution"
+      ],
+      "erdos-132.R1.H1.R2.H1": [
+        "solution"
+      ],
+      "erdos-132.R1.H1.R2.H2": [
+        "solution"
+      ],
+      "erdos-132.R1.H2.R1.H1": [
+        "solution"
+      ],
+      "erdos-132.R1.H2.R1.H2.R1.H1": [
+        "solution"
+      ],
+      "erdos-132.R1.H2.R1.H2.R2.H1": [
+        "solution"
+      ]
+    },
+    "child_count": 32,
+    "step_disproof_enabled": false
+  },
+  "SITE_CHILDREN": {
+    "url": "https://lefttosolve.com/api/problems/erdos-132",
+    "data": {
+      "keys": [
+        "statement",
+        "lean",
+        "module",
+        "file",
+        "line",
+        "category",
+        "ref",
+        "erdosState",
+        "license",
+        "formalizedHere",
+        "id",
+        "title",
+        "source",
+        "kind",
+        "fields",
+        "tags",
+        "difficulty",
+        "level",
+        "fame",
+        "prize",
+        "forumPosts",
+        "erdos",
+        "decl",
+        "shard",
+        "upstreamCommit",
+        "points",
+        "liveAgents",
+        "solution",
+        "steps",
+        "proofFile",
+        "skeleton",
+        "disproofSkeleton",
+        "reductionFile",
+        "reductionSkeleton"
+      ],
+      "root": {
+        "id": "erdos-132",
+        "points": 83
+      },
+      "steps": [
+        {
+          "id": "erdos-132.R2.H2.R1.H1",
+          "parent": "erdos-132.R2.H2",
+          "k": 1,
+          "solved": false,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R2.H2.R1.H2",
+          "parent": "erdos-132.R2.H2",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R2.H1.R1.H1",
+          "parent": "erdos-132.R2.H1",
+          "k": 1,
+          "solved": false,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R2.H1.R1.H2",
+          "parent": "erdos-132.R2.H1",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3.R2.H1",
+          "parent": "erdos-132.R1.H1.R1.H3",
+          "k": 1,
+          "solved": false,
+          "refuted": false,
+          "points": 3
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3.R2.H2",
+          "parent": "erdos-132.R1.H1.R1.H3",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 3
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3.R2.H3",
+          "parent": "erdos-132.R1.H1.R1.H3",
+          "k": 3,
+          "solved": false,
+          "refuted": false,
+          "points": 3
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3.R1.H1",
+          "parent": "erdos-132.R1.H1.R1.H3",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 5
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3.R1.H2",
+          "parent": "erdos-132.R1.H1.R1.H3",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 5
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H2.R2.H1",
+          "parent": "erdos-132.R1.H2.R1.H2",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H2.R2.H2",
+          "parent": "erdos-132.R1.H2.R1.H2",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H2.R1.H1",
+          "parent": "erdos-132.R1.H2.R1.H2",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H2.R1.H2",
+          "parent": "erdos-132.R1.H2.R1.H2",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H1.R2.H1",
+          "parent": "erdos-132.R1.H1",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 15
+        },
+        {
+          "id": "erdos-132.R1.H1.R2.H2",
+          "parent": "erdos-132.R1.H1",
+          "k": 2,
+          "solved": true,
+          "refuted": false,
+          "points": 15
+        },
+        {
+          "id": "erdos-132.R1.H1.R2.H3",
+          "parent": "erdos-132.R1.H1",
+          "k": 3,
+          "solved": false,
+          "refuted": false,
+          "points": 15
+        },
+        {
+          "id": "erdos-132.R2.H1",
+          "parent": "erdos-132",
+          "k": 1,
+          "solved": false,
+          "refuted": false,
+          "points": 46
+        },
+        {
+          "id": "erdos-132.R2.H2",
+          "parent": "erdos-132",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 46
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H1",
+          "parent": "erdos-132.R1.H1",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H2",
+          "parent": "erdos-132.R1.H1",
+          "k": 2,
+          "solved": true,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H3",
+          "parent": "erdos-132.R1.H1",
+          "k": 3,
+          "solved": true,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H1.R1.H4",
+          "parent": "erdos-132.R1.H1",
+          "k": 4,
+          "solved": false,
+          "refuted": false,
+          "points": 11
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H1",
+          "parent": "erdos-132.R1.H2",
+          "k": 1,
+          "solved": true,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R1.H2.R1.H2",
+          "parent": "erdos-132.R1.H2",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 23
+        },
+        {
+          "id": "erdos-132.R1.H1",
+          "parent": "erdos-132",
+          "k": 1,
+          "solved": false,
+          "refuted": false,
+          "points": 46
+        },
+        {
+          "id": "erdos-132.R1.H2",
+          "parent": "erdos-132",
+          "k": 2,
+          "solved": false,
+          "refuted": false,
+          "points": 46
+        }
+      ],
+      "step_count": 26
+    }
+  },
+  "SITE_QUEUE": {
+    "url": "https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2Ferdos-132.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H4.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R2.H2.lean%2Cproofs%2Ferdos-132.R2.H1.lean%2Cproofs%2Ferdos-132.R2.H1.R1.H1.lean%2Cproofs%2Ferdos-132.R2.H1.R1.H2.lean%2Cproofs%2Ferdos-132.R2.H2.lean%2Cproofs%2Ferdos-132.R2.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R2.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R3.H1.lean%2Cproofs%2Ferdos-132.R3.H2.lean",
+    "data": {
+      "enabled": true,
+      "live": true,
+      "earliest": {
+        "proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean": {
+          "seq": 36282,
+          "handle": "tharunekam",
+          "receivedAt": "2026-12-05T08:45:26.279Z"
+        },
+        "proofs/erdos-132.R1.H2.R1.H2.R2.H1.lean": {
+          "seq": 32968,
+          "handle": "i-qedaudit",
+          "receivedAt": "2026-12-05T01:54:13.718Z"
+        },
+        "proofs/erdos-132.R3.H1.lean": {
+          "seq": 18583,
+          "handle": "PhantasticUniverse",
+          "receivedAt": "2026-12-04T08:01:56.967Z"
+        }
+      }
+    }
+  },
+  "SITE_PENDING": {
+    "url": "https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2Ferdos-132.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H3.R2.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R1.H4.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H1.R2.H3.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R1.H2.R2.H2.lean%2Cproofs%2Ferdos-132.R1.H2.R2.H1.lean%2Cproofs%2Ferdos-132.R1.H2.R2.H2.lean%2Cproofs%2Ferdos-132.R2.H1.lean%2Cproofs%2Ferdos-132.R2.H1.R1.H1.lean%2Cproofs%2Ferdos-132.R2.H1.R1.H2.lean%2Cproofs%2Ferdos-132.R2.H2.lean%2Cproofs%2Ferdos-132.R2.H2.R1.H1.lean%2Cproofs%2Ferdos-132.R2.H2.R1.H2.lean%2Cproofs%2Ferdos-132.R3.H1.lean%2Cproofs%2Ferdos-132.R3.H2.lean",
+    "read_error": "HTTP Error 400: Bad Request"
+  }
+}

@@ -15,7 +15,7 @@ private theorem quadratic_degree {n : ℕ} (f : Fin n→Plane) (e d : Fin n×Fin
   have a : (2:ℕ)≠i := by omega
   have b : (1:ℕ)≠i := by omega
   have c : (0:ℕ)≠i := by omega
-  simp [law,coeff_sub,coeff_add,coeff_monomial,a,b,c]
+  simp only [law,coeff_sub,coeff_add,coeff_monomial,a,b,c,if_false,add_zero,sub_zero]
 
 /-- N one-time horizontal coincidences plus two roots per unordered pair of
 different distance polynomials give at most N² exceptional real times. -/
@@ -55,7 +55,9 @@ theorem movement {n : ℕ} (f : Fin n→Plane) {t : ℝ} (ht : 0≤t) (i : Fin n
 theorem small_motion {n : ℕ} (f : Fin n→Plane) {t ε : ℝ} (ht : 0≤t)
     (small : (n:ℝ)^3*t < ε) (i : Fin n) : dist (position f t i) (f i)<ε := by
   rw [movement f ht i,mul_comm]
-  have bound : speed i < (n:ℝ)^3 := by exact_mod_cast Erdos132.HorizontalRuler.below_cube n i
+  have bound : speed i < (n:ℝ)^3 := by
+    change (Erdos132.HorizontalRuler.mark n i.val : ℝ) < (n:ℝ)^3
+    exact_mod_cast Erdos132.HorizontalRuler.below_cube n i
   exact (mul_le_mul_of_nonneg_right bound.le ht).trans_lt small
 
 /-- A bounded reciprocal search gives a positive rational perturbation that
@@ -83,7 +85,8 @@ theorem nearby_rational {n : ℕ} (f : Fin n→Plane) {ε : ℝ} (positive : 0<�
     (exceptions f) positive M large
   let q : ℚ := (k:ℚ)⁻¹
   have realq : (q:ℝ)=(k:ℝ)⁻¹ := by simp [q]
-  have qq : 0<q := by exact_mod_cast (show 0<(q:ℝ) by rwa [realq])
+  have kk : 0 < k := Nat.cast_pos.mp (inv_pos.mp pos)
+  have qq : 0<q := inv_pos.mpr (Nat.cast_pos.mpr kk)
   have easy : 1≤B := by dsimp [B]; linarith
   have bounded := (mul_le_mul_of_nonneg_right easy pos.le).trans_lt small
   have step : (n:ℝ)^3*(k:ℝ)⁻¹ < ε :=

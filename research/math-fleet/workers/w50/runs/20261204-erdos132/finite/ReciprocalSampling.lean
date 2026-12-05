@@ -52,9 +52,9 @@ theorem small_window (bad : Finset ℝ) {B ε : ℝ} (positive : 0 < ε)
 theorem small_rational (bad : Finset ℝ) {B ε : ℝ} (positive : 0 < ε) :
     ∃ t : ℚ, 0<t ∧ (t : ℝ)∉bad ∧ B*(t : ℝ)<ε := by
   obtain ⟨M,large⟩ := exists_nat_gt (B/ε)
-  obtain ⟨k,_,_,good,pos,size⟩ := small_window bad positive M large
+  obtain ⟨k,lo,_,good,_,size⟩ := small_window bad positive M large
   refine ⟨(k : ℚ)⁻¹,?_,?_,?_⟩
-  · exact_mod_cast pos
+  · exact inv_pos.mpr (Nat.cast_pos.mpr (show 0 < k by omega))
   · simpa using good
   · simpa using size
 

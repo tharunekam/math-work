@@ -82,7 +82,7 @@ theorem chord_det (u v s t X Y : ℝ)
       have tv : t=v := by rw [hk₂,k1,one_mul]
       exact distinct.elim (fun h => h su) (fun h => h tv)
   by_cases hz : u=0
-  · have hv : v≠0 := hu.resolve_left hz
+  · have hv : v≠0 := hu.resolve_left (fun hu0 => hu0 hz)
     have prod : v*s=0 := by rw [hz,zero_mul,zero_sub,neg_eq_zero] at det; exact det
     have s0 : s=0 := (mul_eq_zero.mp prod).resolve_left hv
     apply impossible (t/v)

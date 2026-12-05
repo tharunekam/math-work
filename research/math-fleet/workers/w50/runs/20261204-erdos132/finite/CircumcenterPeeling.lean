@@ -69,7 +69,7 @@ theorem recover {α : Type*} [DecidableEq α] (A : Finset α) (w : α → Finset
   | nil => exact fun y hy => seed y hy (by simp)
   | cons x l ih =>
     obtain ⟨self,others,tail⟩ := order
-    have first := rule x (List.mem_cons_self _ _)
+    have first := rule x List.mem_cons_self
     have xZ : x∈Z := first.2 (by
       intro y hy
       apply seed y (first.1 hy)
