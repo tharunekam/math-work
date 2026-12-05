@@ -1,0 +1,22 @@
+name: W93 registry planner rehearsal
+on:
+  push:
+    branches: [research/math-fleet/w93-queue-audit-20261205t0641]
+    paths: [.github/workflows/w93-registry-plan-rehearsal.yml]
+permissions:
+  contents: read
+jobs:
+  dry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Rehearse a read-only registry proposal
+        env:
+          W93_COMMIT: d3cffaf895e56f4a83b7e9acce23544fde6ae18f
+          W93_PATH: research/math-fleet/workers/w93/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean
+        run: |
+          git fetch --quiet --no-tags --depth=1 origin "$W93_COMMIT"
+          proof="$W93_COMMIT:$W93_PATH"
+          digest=$(git show "$proof" | sha256sum | cut -d' ' -f1)
+          python3 research/math-fleet/workers/w93/ops/plan_delivery.py ready --generation 1 --checkpoint "$proof" --proof "$proof" --sha256 "$digest"
