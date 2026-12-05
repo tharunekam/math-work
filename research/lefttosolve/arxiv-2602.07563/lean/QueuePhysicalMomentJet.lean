@@ -47,7 +47,7 @@ theorem holding_jet (a : ℝ) : HasJet (holding a) 1 (a:ℂ) (2*(a:ℂ)^2) := by
     apply (lin.inv h).congr_deriv
     dsimp [holding]
     field_simp [h]
-    <;> ring
+    ring
   have hn : ∀ᶠ t : ℂ in 𝓝 0, 1-(a:ℂ)*t ≠ 0 := by
     have hc : ContinuousAt (fun t : ℂ => 1-(a:ℂ)*t) 0 := by fun_prop
     exact hc.eventually_ne (by simp)
@@ -65,7 +65,8 @@ theorem product_jet (xs : List ℝ) :
   | nil => simpa [product,squareSum] using jet_const 1
   | cons a xs ih =>
     have h := jet_mul (holding_jet a) ih
-    convert h using 1 <;> simp [product,squareSum] <;> push_cast <;> ring
+    convert h using 1 <;> simp [product,squareSum]
+    ring
 
 theorem eval_jet (ps : List Atom) :
     HasJet (fun t => eval t ps) (((ps.map Atom.weight).sum : ℝ):ℂ)
@@ -74,7 +75,7 @@ theorem eval_jet (ps : List Atom) :
   | nil => simpa [eval,first,second] using jet_const 0
   | cons p ps ih =>
     have h := jet_add (jet_mul (jet_const (p.weight:ℂ)) (product_jet p.scales)) ih
-    convert h using 1 <;> simp [eval,first,second] <;> push_cast <;> ring
+    convert h using 1 <;> simp [eval,first,second]
 
 theorem jet_derivatives {f : ℂ → ℂ} {v b c : ℂ} (h : HasJet f v b c) :
     deriv f 0 = b ∧ deriv (deriv f) 0 = c := by
@@ -95,6 +96,7 @@ theorem physical_derivatives {m n k : ℕ} (hk : 2 ≤ k) (hm : k ≤ m) (hn : k
   let d : ℝ := (m:ℝ)*n/k
   have hd : 0 < d := by dsimp [d]; positivity
   have hball : ∀ᶠ u : ℂ in 𝓝 0, ‖u‖ < 1 := by
+    change {u : ℂ | ‖u‖ < 1} ∈ 𝓝 (0:ℂ)
     simpa [Metric.ball] using (Metric.ball_mem_nhds (0:ℂ) (by norm_num : (0:ℝ)<1))
   have he : physical m n k =ᶠ[𝓝 (0:ℂ)] (fun u => eval u (terminal m n k)) := by
     filter_upwards [hball] with u hu

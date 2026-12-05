@@ -64,7 +64,7 @@ theorem terminal_variance_floor {m n k : ℕ} (hk : 0 < k) (hm : k ≤ m) (hn : 
   change M^2/L ≤ second (terminal m n k)-M^2
   have he : 2*(M/L+M)*M-(L*(M/L)^2+M^2) = M^2/L+M^2 := by
     field_simp [ne_of_gt hL]
-    <;> ring
+    ring
   linarith [he]
 
 end WastlundQueueVarianceFloor
