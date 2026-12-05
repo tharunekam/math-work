@@ -387,3 +387,7 @@ The updated written studies cover a uniform secondary Fourier gap, the shifted-c
 ## Independent White upper-bound check at 2026-12-05T02:42:39Z
 
 The worker requests a separate check of the unrounded transfer from the canonical White certificate. Its original 349,671 bytes match both the Git blob and SHA256 in `pinned-sources/W34CanonicalWhite.source.json`. The target imports the White construction and its own five-declaration bridge. Six small support modules trigger and verify the pinned upstream definition build. This request has its own workflow group, and the pending finite-classification and interval request remains intact. The unrounded numerical estimate is awaiting a kernel receipt.
+
+## Preserving the core request during GitHub queue recovery at 2026-12-05T02:47:28Z
+
+GitHub still reported zero jobs in the pending 70-module core request. The failed full run had exceeded the configured job deadline without releasing its concurrency group. The generic family now requests three entirely separate Mathlib-only modules. The core request will be issued in its isolated group only after GitHub confirms that its original pending run was superseded without executing a job. The active White request is unaffected. Both new finite White source candidates are checkpointed for the later White family request.
