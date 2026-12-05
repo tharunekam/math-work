@@ -1,0 +1,99 @@
+name: W104 A401119 published fork replay
+on:
+  push:
+    branches: [verification/w104-a401119-r1-fork-20261205]
+    paths: ['.github/workflows/w104-a401119-r1-fork.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      FORK_HEAD: 6f83431622f06c0ca8947b9a1d42d8bc66ff294e
+      BASE: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+      TARGET: reductions/oeis-a401119.R1.lean
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ML_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 6f83431622f06c0ca8947b9a1d42d8bc66ff294e
+          path: submission
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /reductions/oeis-a401119.R1.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /statements/oeis-a401119.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Check the signed-off source and exact upstream prerequisite
+        run: |
+          set -euo pipefail
+          mkdir -p results upstream/reductions
+          test "$(git -C submission rev-parse HEAD)" = "$FORK_HEAD"
+          test "$(git -C submission rev-parse HEAD^)" = "$BASE"
+          test "$(git -C submission diff --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "$TARGET")"
+          test "$(git -C submission rev-parse "HEAD:$TARGET")" = fca9c3e9901d6656f5808efe1e2b0d30591d28d9
+          test "$(git -C upstream rev-parse HEAD)" = "$BASE"
+          test "$(git -C upstream rev-parse HEAD:statements/oeis-a401119.lean)" = 31bd532a378d07d1900cf213d0fac125832db78f
+          test -z "$(git -C upstream ls-tree HEAD -- "$TARGET")"
+          test "$(git -C formal rev-parse HEAD)" = "$FC_PIN"
+          test "$(jq -r .meta.upstreamCommit upstream/data/catalog.json)" = "$FC_PIN"
+          test "$(cat formal/lean-toolchain)" = 'leanprover/lean4:v4.33.1'
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$ML_PIN"
+          cp "submission/$TARGET" "upstream/$TARGET"
+          (cd upstream && printf '%s  %s\n' 405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17 "$TARGET" | sha256sum --check)
+          (cd upstream && sha256sum "$TARGET") > results/source.sha256
+          printf 'work=%s\nbase=%s\nfork=%s\nformal=%s\nmathlib=%s\n' "$GITHUB_SHA" "$BASE" "$FORK_HEAD" "$FC_PIN" "$ML_PIN" > results/revisions.txt
+          (cd upstream && python3 -I tools/lint.py "$TARGET" data/catalog.json) > results/lint.json
+      - name: Install and authenticate pinned Lean, Mathlib and FormalConjectures
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          while read -r name rev; do test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$rev"; done < <(jq -r '.packages[]|[.name,.rev]|@tsv' lake-manifest.json)
+      - name: Run the upstream reduction checker
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export OMA_FC="$PWD/formal"
+          cd upstream
+          printf 'OMA_FC=%s bash tools/check.sh %s ../results/verdict.json\n' "$OMA_FC" "$TARGET" > ../results/check.command
+          rc=0
+          bash tools/check.sh "$TARGET" ../results/verdict.json > ../results/check.stdout 2> ../results/check.stderr || rc=$?
+          printf '%s\n' "$rc" > ../results/check.exit
+          cat ../results/check.stdout ../results/check.stderr ../results/verdict.json
+          test "$rc" = 0
+          jq -e '.ok and .verdict=="accepted" and (.reason|contains("axioms within")) and ((.log|test("warning:|declaration uses .sorry.|declaration uses .admit."))|not)' ../results/verdict.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w104-published-fork-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+          retention-days: 30
