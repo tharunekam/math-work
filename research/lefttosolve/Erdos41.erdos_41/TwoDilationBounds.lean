@@ -44,10 +44,10 @@ theorem stable_smooth {A : Set ℕ} (two : StableAt A 2) (three : StableAt A 3)
   obtain ⟨i,j,rfl⟩ := hs
   exact stable_mul (Nat.pow_pos (by decide)) (stable_pow (by decide) two i) (stable_pow (by decide) three j)
 
-private theorem density_pos (A : Set ℕ) (v : ℕ) : 0≤density A v :=
+theorem density_pos (A : Set ℕ) (v : ℕ) : 0≤density A v :=
   div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-private theorem density_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (v : ℕ) :
+theorem density_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (v : ℕ) :
     density A v≤6 := by
   by_cases z : v=0
   · simp [density,z]
@@ -55,7 +55,7 @@ private theorem density_bound (A : Set ℕ) (B3 : NtupleCondition A 3) (v : ℕ)
   apply (div_le_iff₀ (show 0<(v:ℝ) by exact_mod_cast pos)).2
   exact_mod_cast (CubicCountUpper.six_bound A B3 v pos).le
 
-private theorem order_scaled (A : Set ℕ) (a b v : ℕ) (ap : 0<a) (bp : 0<b) (vp : 0<v)
+theorem order_scaled (A : Set ℕ) (a b v : ℕ) (ap : 0<a) (bp : 0<b) (vp : 0<v)
     (h : a≤b) : (a:ℝ)*density A (a*v)≤(b:ℝ)*density A (b*v) := by
   have ev := Nat.pow_le_pow_left (Nat.mul_le_mul_right v h) 3
   have counts : count A (a*v)≤count A (b*v) := by
