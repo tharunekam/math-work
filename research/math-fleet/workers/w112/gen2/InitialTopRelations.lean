@@ -217,4 +217,113 @@ theorem registered_of_top_coordinates {X W : Family m} (v : Fin m) (hX : IsCompl
 
 #print axioms W112.InitialTopRelations.registered_of_top_coordinates
 
+/-- An old top chain is determined by its boundary coordinates at the
+available old ridges. This is integral injectivity of the physical deletion
+boundary on the original top facets, including all initial lower holes. -/
+theorem top_injective {X : Family m} (v : Fin m) (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X) {d : Face m → ℤ}
+    (hd : IsChain X (p+1) d) (old : ∀ H,v∈H → d H=0)
+    (zero : ∀ T∈available X v p,bd d T=0) : ∀ H,d H=0 := by
+  classical
+  let f := cone v (bd d)
+  have hf : IsChain X (p+1) f := by
+    intro H ne
+    have mark : v∈H := by by_contra off; exact ne (by simp [f,cone,off])
+    have hit : bd d (H.erase v)≠0 := fun z => ne (by simp [f,cone,mark,z])
+    obtain ⟨face,size⟩ := boundary_is_chain hX hd _ hit
+    have mem : H∈X := by
+      by_contra out
+      apply hit
+      apply zero
+      exact Finset.mem_filter.mpr ⟨face,Finset.notMem_erase _ _,size,by rwa [Finset.insert_erase mark]⟩
+    rw [Finset.card_erase_of_mem mark] at size
+    have pos := Finset.card_pos.mpr (Finset.nonempty_of_mem mark)
+    exact ⟨mem,by omega⟩
+  let z : Face m → ℤ := fun t => d t+(-1)*f t
+  have hz : IsChain X (p+1) z := by
+    intro t ne
+    by_cases empty : d t=0
+    · exact hf t (fun nil => ne (by simp [z,empty,nil]))
+    · exact hd t empty
+  have cycle (t : Face m) : bd z t=0 := by
+    change bd (fun s => d s+(-1)*cone v (bd d) s) t=0
+    rw [bd_add_mul,cone_boundary_of_cycle v (bd d) (bd_bd d)]
+    ring
+  obtain ⟨w,hw,fill⟩ := ac (p+1) z hz cycle
+  have empty (s : Face m) : w s=0 := by
+    by_contra ne
+    obtain ⟨mem,size⟩ := hw s ne
+    have cap := dimX.2 s mem
+    omega
+  intro H
+  by_cases mark : v∈H
+  · exact old _ mark
+  · have same := fill H
+    simpa [bd,empty,z,f,cone,mark] using same.symm
+
+/-- The image of the literal old top-boundary restriction is primitive.
+A coordinatewise integral quotient on the available ridges is the boundary of
+an old top chain; no division is taken on a missing face or a link cell. -/
+theorem top_saturated {X : Family m} (v : Fin m) (hX : IsComplex X) (ac : Acyclic X)
+    {d : Face m → ℤ} (hd : IsChain X (p+1) d) (off : ∀ H,v∈H → d H=0)
+    (k : ℤ) (nonzero : k≠0) (a : Face m → ℤ)
+    (divides : ∀ T∈available X v p,k*a T=bd d T) :
+    ∃ w : Face m → ℤ,(IsChain X (p+1) w ∧ (∀ H,v∈H → w H=0)) ∧
+      ∀ T∈available X v p,bd w T=a T := by
+  classical
+  let A := available X v p
+  let c : Face m → ℤ := fun t => if t∈A then a t else 0
+  have source : IsChain X p c := by
+    intro t nz
+    have at' : t∈A := by by_contra no; exact nz (by simp [c,no])
+    obtain ⟨mem,_,sz,_⟩ := Finset.mem_filter.mp at'
+    exact ⟨mem,sz⟩
+  have co (t : Face m) (vt : v∈t) : c t=0 := by
+    have out : t∉A := fun hit => (Finset.mem_filter.mp hit).2.1 vt
+    simp [c,out]
+  have kernel (r : Face m) (_vr : v∉r) (missing : insert v r∉X) : bd c r=0 := by
+    have scaled : k*bd c r=bd (bd d) r := by
+      unfold bd
+      rw [Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro j _
+      have eq : k*c (insert j r)=bd d (insert j r) := by
+        by_cases hit : insert j r∈A
+        · simpa [c,hit] using divides _ hit
+        · have zero : bd d (insert j r)=0 := by
+            by_contra nz
+            obtain ⟨mem,size⟩ := boundary_is_chain hX hd _ nz
+            have noApex : v∉insert j r := by
+              intro vt
+              obtain ⟨q,_,val⟩ := supported_coface nz
+              exact val (off _ (Finset.mem_insert_of_mem vt))
+            have absent : insert v (insert j r)∉X := fun yes => missing (hX.2 _ yes _
+              (Finset.insert_nonempty _ _) (Finset.insert_subset_insert _ (Finset.subset_insert j r)))
+            exact hit (Finset.mem_filter.mpr ⟨mem,noApex,size,absent⟩)
+          simp [c,hit,zero]
+      calc
+        k*(sgn (insert j r) j*c (insert j r)) = sgn (insert j r) j*(k*c (insert j r)) := by ring
+        _ = _ := by rw [eq]
+    rw [bd_bd] at scaled
+    exact (mul_eq_zero.mp scaled).resolve_left nonzero
+  obtain ⟨w,hw,fill⟩ := (old_kernel_iff v hX ac source co).1 kernel
+  let u : Face m → ℤ := fun s => if v∈s then 0 else w s
+  have hu : IsChain X (p+1) u := fun t ne => hw t (fun z => ne (by simp [u,z]))
+  refine ⟨u,⟨hu,fun H h => by simp [u,h]⟩,?_⟩
+  intro t ht
+  obtain ⟨_,vt,_,fresh⟩ := Finset.mem_filter.mp ht
+  have agree : bd u t=bd w t := by
+    apply Finset.sum_congr rfl
+    intro j _
+    by_cases eq : j=v
+    · subst j
+      have nil : w (insert v t)=0 := by by_contra ne; exact fresh (hw _ ne).1
+      simp [u,nil]
+    · have outside : v∉insert j t := fun yes => (Finset.mem_insert.mp yes).elim (Ne.symm eq) vt
+      simp [u,outside]
+  simpa [c,ht] using agree.trans (fill _ vt)
+
+#print axioms W112.InitialTopRelations.top_injective
+#print axioms W112.InitialTopRelations.top_saturated
+
 end W112.InitialTopRelations
