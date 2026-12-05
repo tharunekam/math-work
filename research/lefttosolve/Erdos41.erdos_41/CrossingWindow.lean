@@ -18,7 +18,7 @@ theorem crossing_spec {f : Nat → Nat} {t : Nat} (yes : ∃k,t≤f k) :
 /-- The first crossing of a pair sum and the next s indices all fit in
 one signed window, with an explicit integer error independent of the pair. -/
 theorem crossing_span {f : Nat → Nat} {G D m r a b s : Nat} (inc : Increasing f) (gap : Gaps f G)
-    (horizon : 2*f (3*m)≤f (D*m)) (pos : 0<m) (le : r≤m) (am : a<m) (bm : b<m) (sr : s<r) :
+    (horizon : 2*f (3*m)≤f (D*m)) (_pos : 0<m) (le : r≤m) (am : a<m) (bm : b<m) (sr : s<r) :
     let i := m+a
     let j := 2*m+b
     let S := f i+f j
@@ -54,9 +54,9 @@ theorem crossing_span {f : Nat → Nat} {G D m r a b s : Nat} (inc : Increasing 
     · have e : c≤c-1 := first _ h
       omega
     · omega
-  have rec : c-1+1=c := by omega
+  have pred_succ : c-1+1=c := by omega
   have step := gap (c-1)
-  rw [rec] at step
+  rw [pred_succ] at step
   have identity : (D+1)*m=D*m+m := by rw [Nat.add_mul,Nat.one_mul]
   have top : c+s≤(D+1)*m := by omega
   have delta := Nat.mul_le_mul_left G (Nat.pow_le_pow_left (show c≤(D+1)*m by omega) 2)
@@ -86,8 +86,8 @@ theorem block_row {f : Nat → Nat} {G D m r : Nat} (inc : Increasing f) (gap : 
   obtain ⟨ij,jc,lower,upper⟩ := crossing_span inc gap horizon pos le am bm sr
   constructor
   · exact ⟨⟨_,rfl⟩,⟨_,rfl⟩,⟨_,rfl⟩,inc _ _ ij,inc _ _ jc⟩
-  · change -((G*(D+1)^2*(m*m*r) : Nat) : Int)≤(f (m+a):Int)+f (2*m+b)-f _ ∧
-      (f (m+a):Int)+f (2*m+b)-f _≤0
+  · change -((G*(D+1)^2*(m*m*r) : Nat) : Int)≤(f (m+a):Int)+f (2*m+b)-f (crossing f (f (m+a)+f (2*m+b))+s) ∧
+      (f (m+a):Int)+f (2*m+b)-f (crossing f (f (m+a)+f (2*m+b))+s)≤0
     constructor <;> omega
 
 end Erdos41.CrossingWindow
