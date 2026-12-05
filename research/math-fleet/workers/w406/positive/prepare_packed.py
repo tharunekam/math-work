@@ -8,7 +8,7 @@ import hashlib
 from pathlib import Path
 import re
 
-from prepare import RUN, replace_once
+from prepare import RUN, repair_branch61_classifier, replace_once
 from render_outer import render as render_outer
 
 SOURCE = Path(__file__).resolve().parent
@@ -50,6 +50,7 @@ def compact_overlay(staged, workers):
     staged = staged.resolve()
     if staged == original.resolve():
         raise ValueError("expected a private development staging directory")
+    repair_branch61_classifier(staged / "ZeroThree.lean")
     def local_imports(text):
         return re.sub(r"^import MathFleet\.W406\.", "import MathFleet.W114.", text, flags=re.MULTILINE)
     for name in ("PositiveNat", "PositiveBudget", "PositiveWeights", "PositiveReflection"):

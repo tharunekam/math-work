@@ -26,6 +26,11 @@ def patch_positive(source, selections):
         source = replace_once(source, "simp only [List.mem_mergeSort]", "simp only [" + SORT + ".mem_sort]")
     return source
 
+def repair_branch61_classifier(path):
+    """Mark only composite hints verified by the same sound W114 slow checker."""
+    script = Path(__file__).resolve().parent / "repair_branch61_tables.mjs"
+    subprocess.run(["node", str(script), str(path), str(path)], check=True)
+
 def prepare(evidence):
     actual = subprocess.check_output(["git", "-C", str(evidence), "rev-parse", "HEAD"], text=True).strip()
     if actual != W114:
@@ -33,6 +38,8 @@ def prepare(evidence):
     dev = evidence / RUN / "development"
     src = Path(__file__).resolve().parent
     reflection = os.environ.get("W406_REFLECTION") == "true"
+    if reflection:
+        repair_branch61_classifier(dev / "ZeroThree.lean")
     worker_modules = (("ProofSort", "PositiveNat", "PositiveBudget", "PositiveWeights",
                        "PositiveReflection", "PositiveReflectionRows") if reflection
                       else ("ProofSort", "PositiveOneStep"))

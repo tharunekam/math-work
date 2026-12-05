@@ -1,4 +1,6 @@
 import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
 
 // These 87 values were encountered while reconstructing and checking W114's
 // seventeen Branch61Compact packets. A bit only chooses the pre-existing
@@ -60,4 +62,10 @@ export function repairBranch61Tables(source) {
     result = result.slice(0, begin) + repaired + result.slice(end);
   }
   return result;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [input, output] = process.argv.slice(2);
+  if (!input || !output) throw new Error("Expected input and output Lean source paths");
+  writeFileSync(output, repairBranch61Tables(readFileSync(input, "utf8")));
 }
