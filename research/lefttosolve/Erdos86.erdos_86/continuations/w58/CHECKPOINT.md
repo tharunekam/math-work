@@ -2,7 +2,13 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
-## Worker handoff on December 5 at 17:42 UTC
+## Active worker on December 5 at 17:46 UTC
+
+The handoff below was consumed at 6e7da0eaaa23d77797b10561139f25e9172d571c. The exact root is still open. The integrated verifier run 47548331817 and the other jobs listed in the handoff receipt are under observation.
+
+[Central-idempotent monoid programs](central_idempotent_programs.md) now satisfy the half-density theorem when all of their maximal subgroups are nilpotent and only polynomially many distinct AC⁰ tests occur. The word can have arbitrary length. A frequent-letter projection leaves fewer than |M|² exceptional factors, and a monotone prefix representation bounds the number of distinct conditional queries. The bounded-input version bounds the number of individually high axes uniformly in dimension. The argument is written mathematics; the class condition is absent from the root conjecture.
+
+## Earlier worker handoff on December 5 at 17:42 UTC
 
 The present foreground execution released the W58 writer token. The fleet problem remains in progress on the same generation. The existing hourly recovery reads this checkpoint. Take the W58 state by expected-head compare-and-swap before writing.
 
