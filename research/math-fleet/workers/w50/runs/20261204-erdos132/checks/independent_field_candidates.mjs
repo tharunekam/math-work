@@ -1,4 +1,4 @@
-export function makeCandidates(pattern, solution, sites, uniqueNew) {
+export function makeCandidates(pattern, solution, sites, uniqueNew, maxColours = 7) {
   if (pattern.length !== sites*(sites-1)/2) throw Error("incorrect edge-word length");
   // Elements of the number field are interned coefficient vectors divided by a positive integer.
   const gcd = (a,b) => { a=a<0n?-a:a; b=b<0n?-b:b; while(b) [a,b]=[b,a%b]; return a; };
@@ -82,7 +82,7 @@ export function makeCandidates(pattern, solution, sites, uniqueNew) {
   }
   const div=(i,j)=>mul(i,inv(j));
   // Reconstruct the full squared-distance matrix, Gram metric and every old point.
-  const lengths=solution.lengths.map(from),old=new Set(lengths),budget=7-old.size;
+  const lengths=solution.lengths.map(from),old=new Set(lengths),budget=maxColours-old.size;
   const D=Array.from({length:sites},()=>Array(sites).fill(zero));
   let cursor=0;
   for(let i=0;i<sites;i++)for(let j=i+1;j<sites;j++)D[i][j]=D[j][i]=lengths[pattern[cursor++]];
