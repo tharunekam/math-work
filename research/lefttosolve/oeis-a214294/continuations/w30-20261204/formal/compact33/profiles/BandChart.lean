@@ -18,23 +18,27 @@ theorem band_chart {F : Family} (valid : IsPacking 33 F) (lo h r c : Nat) (insid
     (r,c)∈upperCovered (normalized F lo) h ↔ (lo+r,c)∈bandCover F lo (lo+h) := by
   constructor
   · intro hit
-    obtain ⟨i,j,a,b,hi,hj,ha,hb,chosen,cell⟩ := (upper_witness ..).mp hit
+    obtain ⟨i,j,a,b,hi,hj,ha,hb,chosen,cell⟩ := (upper_witness (normalized F lo) h (r,c)).mp hit
     have original := CapDP.LowerPhysical.chart_tile_image chosen
     have eq := CapDP.LowerPhysical.shape_image lo false i j a b (by omega) ha hb
     have worldPt : world lo false (r,c)∈(vCells i j a b).image (world lo false) :=
       Finset.mem_image.mpr ⟨_,cell,rfl⟩
     rw [eq] at original worldPt
-    exact (band_witness valid ..).mpr ⟨lo+i,j,a,b,by omega,by omega,hj,ha,hb,original,worldPt⟩
+    have low : lo ≤ lo+i := Nat.le_add_right lo i
+    have high : lo+i < lo+h := Nat.add_lt_add_left hi lo
+    exact (band_witness valid lo (lo+h) (lo+r,c)).mpr
+      ⟨lo+i,j,a,b,low,high,hj,ha,hb,original,worldPt⟩
   · intro hit
-    obtain ⟨i,j,a,b,low,up,hj,ha,hb,chosen,cell⟩ := (band_witness valid ..).mp hit
+    obtain ⟨i,j,a,b,low,up,hj,ha,hb,chosen,cell⟩ := (band_witness valid lo (lo+h) (lo+r,c)).mp hit
     change lo ≤ i at low
     change i < lo+h at up
     change j < 31 at hj
     have undo : lo+(i-lo)=i := by omega
+    have rowLegal : lo+(i-lo)<31 := by rw [undo]; omega
     have chosen' : vCells (i-lo) j a b∈normalized F lo := by
-      apply CapDP.LowerPhysical.chart_tile (k:=lo) (w:=31) (i:=i-lo) (j:=j) (a:=a) (b:=b) (rev:=false) (by omega) hj hj ha hb
+      apply CapDP.LowerPhysical.chart_tile (k:=lo) (w:=31) (i:=i-lo) (j:=j) (a:=a) (b:=b) (rev:=false) rowLegal hj hj ha hb
       simpa only [undo,absAnchor,absArm,Bool.false_eq_true,↓reduceIte] using chosen
-    apply (upper_witness ..).mpr
+    apply (upper_witness (normalized F lo) h (r,c)).mpr
     refine ⟨i-lo,j,a,b,by omega,hj,ha,hb,chosen',?_⟩
     have bounds := (mem_shape ha hb).mp cell
     apply (mem_shape ha hb).mpr
@@ -144,8 +148,21 @@ theorem exact_spill {F : Family} (valid : IsPacking 33 F) (lo h c : Nat) (inside
       (r∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)) ↔
       lo+r∈actualMask F (lo+h) c := by
     rw [exact_full valid lo h r c inside,mem_actualMask,and_iff_left (show lo+h≤lo+r by omega)]
-  have a := propext (bit h (by omega))
-  have b := propext (bit (h+1) (by omega))
-  rw [a,b,show lo+(h+1)=lo+h+1 by omega]
+  have a : decide (h∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)) =
+      decide (lo+h∈actualMask F (lo+h) c) := by
+    by_cases pos : h∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)
+    · simp [pos, (bit h (Nat.le_refl h)).mp pos]
+    · have neg : lo+h∉actualMask F (lo+h) c := fun hit => pos ((bit h (Nat.le_refl h)).mpr hit)
+      simp [pos,neg]
+  have eq : lo+(h+1)=lo+h+1 := by omega
+  have second := bit (h+1) (by omega)
+  rw [eq] at second
+  have b : decide (h+1∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)) =
+      decide (lo+h+1∈actualMask F (lo+h) c) := by
+    by_cases pos : h+1∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)
+    · simp [pos,second.mp pos]
+    · have neg : lo+h+1∉actualMask F (lo+h) c := fun hit => pos (second.mpr hit)
+      simp [pos,neg]
+  rw [a,b]
 
 end CapDP.BandChart
