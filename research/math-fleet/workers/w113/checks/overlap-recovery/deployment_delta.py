@@ -197,31 +197,86 @@ def checked_head(record, baseline, cache, scratch):
     raise ValueError("Could not resolve the registered Git head "+head)
 
 
-def check_batched(records,baseline,cache,out):
-    solved=[]
+def check_batched(records,baseline,cache,out,roster_sha):
+    checkpoint=out/"deployment-partial-trees.json"
+    prior=json.loads(checkpoint.read_bytes()) if checkpoint.exists() else {"roster_sha256":roster_sha,"rows":{}}
+    if prior["roster_sha256"]!=roster_sha:
+        raise ValueError("Partial source checks belong to another deployment roster")
+    by_number={r["pr"]:r for r in records}
+    solved={int(k):v for k,v in prior["rows"].items()}
+    if any(n not in by_number or row["head"]!=by_number[n]["head"] for n,row in solved.items()):
+        raise ValueError("A resumed partial source check has a different registered head")
+    merge_cache(cache,solved.values())
     queued=[]
-    for r in records:
-        if r["head"] in baseline:solved.append(checked_head(r,baseline,cache,out))
-        else:queued.append(r)
+    for record in records:
+        n=record["pr"]
+        if n in solved:continue
+        if record["head"] in baseline:
+            solved[n]=checked_head(record,baseline,cache,out)
+        else:
+            queued.append(record)
     groups=[queued[i:i+24] for i in range(0,len(queued),24)]
+
+    def run(group,known):
+        try:
+            return inspect_group(REPO,group,known,out)
+        except (OSError,ValueError,subprocess.SubprocessError):
+            if len(group)==1:
+                return [checked_head(group[0],baseline,known,out)]
+            cut=len(group)//2
+            left=run(group[:cut],known)
+            merge_cache(known,left)
+            return left+run(group[cut:],known)
+
     with concurrent.futures.ThreadPoolExecutor(2) as pool:
-        def run(group):
-            try:return inspect_group(REPO,group,dict(cache),out)
-            except (OSError,ValueError,subprocess.SubprocessError):
-                if len(group)==1:return [checked_head(group[0],baseline,cache,out)]
-                k=len(group)//2
-                return run(group[:k])+run(group[k:])
-        for group in pool.map(run,groups):solved.extend(group)
-    merge_cache(cache,solved)
-    return sorted(solved,key=lambda r:r["pr"])
+        pending=set()
+        while groups or pending:
+            while groups and len(pending)<2:
+                pending.add(pool.submit(run,groups.pop(0),dict(cache)))
+            done,pending=concurrent.futures.wait(pending,return_when=concurrent.futures.FIRST_COMPLETED)
+            for finished in done:
+                verified=finished.result()
+                merge_cache(cache,verified)
+                solved.update({r["pr"]:r for r in verified})
+                write(checkpoint,{"roster_sha256":roster_sha,"rows":solved})
+    return sorted(solved.values(),key=lambda r:r["pr"])
 
 
-def main(ledger,out,fork_refs,plan_directory):
+def capture(out):
+    source=out/"deployment-roster.json"
+    if source.exists():
+        roster=json.loads(source.read_bytes())
+        if roster["baseline_sha256"]!=BASELINE or roster["since_inclusive"]!=START:
+            raise ValueError("Wrong immutable deployment roster")
+        return source,roster
+    bound=out/"deployment-window.json"
+    if not bound.exists():
+        write(bound,{"lower_inclusive":START,"upper_inclusive":timestamp(),"baseline_sha256":BASELINE})
+    pair=json.loads(bound.read_bytes())
+    if pair["lower_inclusive"]!=START or pair["baseline_sha256"]!=BASELINE:
+        raise ValueError("Original deployment window differs")
+    upper=pair["upper_inclusive"]
+    expected,windows=bounded_search(START,upper)
+    active,closed,pages=nearest_heads(expected,upper)
+    roster={"baseline_sha256":BASELINE,"since_inclusive":START,"bounded_at":upper,"captured_at":timestamp(),
+            "search_windows":windows,"expected_at_search":expected,"closed_during_read":closed,"recent_pages":pages,
+            "heads":list(active.values())}
+    write(source,roster)
+    return source,roster
+
+
+def main(ledger,out,fork_refs,plan_directory,roster_only=False):
     expected_sources,planned_refs=registered_plan(plan_directory)
     out.mkdir(exist_ok=True,parents=True)
     sealed=out/"deployment-delta.json"
     if sealed.exists():
-        raise ValueError("This single deployment pass already produced its report")
+        result=json.loads(sealed.read_bytes())
+        if not (result["baseline_sha256"]==BASELINE and result["registered_source_inventory_sha256"]==PLAN_FILES
+            and result["compressed_ledger_sha256"]==hashlib.sha256((out/"deployment-delta-heads.jsonl.xz").read_bytes()).hexdigest()
+            and result["roster_sha256"]==hashlib.sha256((out/"deployment-roster.json").read_bytes()).hexdigest()
+            and result["additional_fork_refs"]==sorted(set(fork_refs))):
+            raise ValueError("Existing deployment receipt differs from its sealed inputs")
+        return result
     b=ledger.read_bytes()
     if hashlib.sha256(b).hexdigest()!=BASELINE:raise ValueError("Wrong frozen census")
     old=[json.loads(line) for line in lzma.decompress(b).splitlines()]
@@ -230,18 +285,11 @@ def main(ledger,out,fork_refs,plan_directory):
     if len(first)!=6208:raise ValueError("Frozen census is incomplete")
     cache={};merge_cache(cache,old)
     if len(cache)!=7788:raise ValueError("Incorrect original directory tree cache")
-    source=out/"deployment-roster.json"
-    if source.exists():
-        roster=json.loads(source.read_bytes())
-    else:
-        upper=timestamp()
-        expected,windows=bounded_search(START,upper)
-        active,closed,pages=nearest_heads(expected,upper)
-        roster={"baseline_sha256":BASELINE,"since_inclusive":START,"bounded_at":upper,"captured_at":timestamp(),
-                "search_windows":windows,"expected_at_search":expected,"closed_during_read":closed,"recent_pages":pages,
-                "heads":list(active.values())}
-        write(source,roster)
-    if roster["baseline_sha256"]!=BASELINE or roster["since_inclusive"]!=START:raise ValueError("Wrong prior roster")
+    source,roster=capture(out)
+    roster_sha=hashlib.sha256(source.read_bytes()).hexdigest()
+    if roster_only:
+        return {"captured":True,"lower_inclusive":START,"upper_inclusive":roster["bounded_at"],
+                "numbered_heads":len(roster["heads"]),"sha256":roster_sha}
     reference_sets={REPO:["refs/heads/main"],FORK:list(dict.fromkeys(["refs/heads/main",*planned_refs,*fork_refs]))}
     initial_refs={}
     for repo,refs in reference_sets.items():
@@ -251,7 +299,7 @@ def main(ledger,out,fork_refs,plan_directory):
                 continue
             v=checked_head({"repository":repo,"ref":ref,"head":head},baseline,cache,out)
             merge_cache(cache,[v]);initial_refs[repo,ref]=v
-    rows=check_batched(roster["heads"],baseline,cache,out)
+    rows=check_batched(roster["heads"],baseline,cache,out,roster_sha)
     assert {r["pr"] for r in rows}=={r["pr"] for r in roster["heads"]}
     deployed=[]
     for repo,refs in reference_sets.items():
@@ -278,7 +326,7 @@ def main(ledger,out,fork_refs,plan_directory):
     results={"baseline_sha256":BASELINE,"baseline_count":6208,"prior_directory_trees":7788,"all_verified_directory_trees":len(cache),
              "lower_inclusive":START,"upper_inclusive":roster["bounded_at"],"finished":timestamp(),"numbers_inspected":len(rows),
              "registered_expected_source_count":len(expected_sources),"registered_source_inventory_sha256":PLAN_FILES,
-             "signed_batch_plan_sha256":PLAN_BATCHES,"counts":counters,"matches":{str(r["pr"]):r["match_details"] for r in rows if r["matches"]},
+             "signed_batch_plan_sha256":PLAN_BATCHES,"additional_fork_refs":sorted(set(fork_refs)),"counts":counters,"matches":{str(r["pr"]):r["match_details"] for r in rows if r["matches"]},
              "reference_results":deployed,"roster_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
              "compressed_ledger_sha256":hashlib.sha256(packet).hexdigest(),"late_updates_included":sum(r["updated"]>roster["bounded_at"] for r in rows),
              "recent_list_only":sum(r["pr"] not in searched_numbers for r in rows),
@@ -289,7 +337,8 @@ def main(ledger,out,fork_refs,plan_directory):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     for arg in ("baseline","out"):ap.add_argument(arg,type=Path)
+    ap.add_argument("--roster-only",action="store_true",help="Freeze the single deployment roster before archiving it and resuming its source checks.")
     ap.add_argument("--plan-dir",type=Path,default=Path(__file__).resolve().parents[2]/"release/final/full-plan")
     ap.add_argument("--fork-ref",action="append",default=[],help="Actual signed submission ref, e.g. refs/heads/oma/... .")
     c=ap.parse_args()
-    print(json.dumps(main(c.baseline,c.out,c.fork_ref,c.plan_dir),sort_keys=True))
+    print(json.dumps(main(c.baseline,c.out,c.fork_ref,c.plan_dir,c.roster_only),sort_keys=True))
