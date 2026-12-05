@@ -35,13 +35,13 @@ theorem row113 : check comp 113 1 33554432 [13,31,43,113] p113 = true ∧
 theorem step43 {l : ℕ}
     (sub : ∀ t ∈ expected43, Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset) :
     Derives (l+1) 43 2 16777216 ([13,19,31,43] : List ℕ).toFinset := by
-  apply PositiveReflection.derive row43.1
+  apply PositiveReflection.derive (xs := factors43) (p := p43) row43.1
   simpa only [show p43.cutoff = 128 from rfl, row43.2] using sub
 
 theorem step47 {l : ℕ}
     (sub : ∀ t ∈ expected47, Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset) :
     Derives (l+1) 47 1 268435456 ([13,19,31,43,47] : List ℕ).toFinset := by
-  apply PositiveReflection.derive row47.1
+  apply PositiveReflection.derive (xs := factors47) (p := p47) row47.1
   simpa only [show p47.cutoff = 128 from rfl, row47.2] using sub
 
 theorem closes113 (l : ℕ) :

@@ -20,6 +20,8 @@ theorem step47 {l : ℕ} (sub : ∀ t ∈ expected47,
     Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset) :
     Derives (l+1) 47 1 268435456 factors47.toFinset := by
   apply PositiveFast.derive_of_checked PositiveFast.row47
+  change ∀ t ∈ PositiveCheck.children 47 1 268435456 factors47 128,
+    Derives l t.1 t.2.1 t.2.2.1 t.2.2.2.toFinset
   rw [children47]
   exact sub
 
