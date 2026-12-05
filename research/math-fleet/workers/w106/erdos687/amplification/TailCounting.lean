@@ -57,7 +57,7 @@ theorem weight_of_hits {ι : Type*} [Fintype ι] (h : ι → ℕ) (m L : ℕ)
   · calc
       _ ≤ (L ^ Fintype.card ι * (2*L+1)^m)*(2*L+1)^d := Nat.mul_le_mul_left _ hmod
       _ ≤ _ := by simpa only [Nat.mul_assoc] using hp
-  · exact pow_pos (by omega : 0 < 2*L) _
+  · exact Nat.pow_pos (by omega : 0 < 2*L)
 
 /-- Finite upper certificate for the number of covers. Each row partitions m
 sites among its colour classes, all of size at most L. A covering assignment has
@@ -88,7 +88,7 @@ theorem integer_tail_certificate {ι : Type*} [Fintype ι] {Colour : ι → Type
         rw [sum_add_distrib, mass]
         simp
   calc
-    _ = ∑ _a ∈ covers, N := by simp [N, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    _ = ∑ _a ∈ covers, N := by simp [N, Nat.mul_assoc, Nat.mul_comm]
     _ ≤ ∑ a ∈ covers, D*w a := sum_le_sum hpoint
     _ ≤ ∑ a ∈ univ, D*w a := sum_le_sum_of_subset (subset_univ covers)
     _ = _ := by rw [← mul_sum, hsum]

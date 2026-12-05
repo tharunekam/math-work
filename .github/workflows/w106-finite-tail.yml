@@ -62,8 +62,7 @@ jobs:
               lean --root="$src" -o "$objects/$mod.olean" "$src/$mod.lean"
             done
             export LEAN_PATH="$objects:${LEAN_PATH:-}"
-            cd "$objects"
-            cat > JointCheck.lean <<EOF
+            cat > "$objects/JointCheck.lean" <<EOF
           import TailArithmetic
           import TailCounting
           #print axioms W106.DiagonalTail.row_weight
@@ -71,7 +70,7 @@ jobs:
           #print axioms W106.DiagonalTail.integer_tail_certificate
           #print axioms W106.DiagonalTail.residue_tail_certificate
           EOF
-            lean JointCheck.lean | tee joint-axioms.log
+            lean --root="$objects" "$objects/JointCheck.lean" | tee "$objects/joint-axioms.log"
           '
           python3 - "$objects/joint-axioms.log" <<'PY'
           import pathlib, re, sys
