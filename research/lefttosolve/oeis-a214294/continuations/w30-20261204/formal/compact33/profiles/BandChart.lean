@@ -27,9 +27,12 @@ theorem band_chart {F : Family} (valid : IsPacking 33 F) (lo h r c : Nat) (insid
     exact (band_witness valid ..).mpr ⟨lo+i,j,a,b,by omega,by omega,hj,ha,hb,original,worldPt⟩
   · intro hit
     obtain ⟨i,j,a,b,low,up,hj,ha,hb,chosen,cell⟩ := (band_witness valid ..).mp hit
+    change lo ≤ i at low
+    change i < lo+h at up
+    change j < 31 at hj
     have undo : lo+(i-lo)=i := by omega
     have chosen' : vCells (i-lo) j a b∈normalized F lo := by
-      apply CapDP.LowerPhysical.chart_tile (by omega) hj hj ha hb
+      apply CapDP.LowerPhysical.chart_tile (k:=lo) (w:=31) (i:=i-lo) (j:=j) (a:=a) (b:=b) (rev:=false) (by omega) hj hj ha hb
       simpa only [undo,absAnchor,absArm,Bool.false_eq_true,↓reduceIte] using chosen
     apply (upper_witness ..).mpr
     refine ⟨i-lo,j,a,b,by omega,hj,ha,hb,chosen',?_⟩
@@ -75,12 +78,21 @@ theorem active_band {F : Family} (valid : IsPacking 33 F) (lo h r c : Nat) (insi
 theorem exact_full {F : Family} (valid : IsPacking 33 F) (lo h r c : Nat) (inside : lo+h≤31) :
     r∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c) ↔
       (lo+r,c)∈upperCovered F (lo+h) := by
-  rw [full,Finset.mem_union,active_band valid lo h r c inside,mem_inherited,mem_actualMask,
-    bandCover,Finset.mem_sdiff]
-  have monotone : (lo+r,c)∈upperCovered F lo → (lo+r,c)∈upperCovered F (lo+h) :=
-    fun hit => CapDP.UpperChart.upper_mono F (by omega) hit
-  have bound : lo≤lo+r := by omega
-  tauto
+  have recent := active_band valid lo h r c inside
+  have prior := mem_inherited F lo r c
+  have oldMask := mem_actualMask F lo c (lo+r)
+  have mono : upperCovered F lo ⊆ upperCovered F (lo+h) :=
+    CapDP.UpperChart.upper_mono F (by omega)
+  change r∈((state valid lo h c).now∪(grp valid lo h c).first)∪inherited F lo c ↔ _
+  constructor
+  · intro hit
+    rcases Finset.mem_union.mp hit with newHit | oldHit
+    · exact (Finset.mem_sdiff.mp (recent.mp newHit)).1
+    · exact mono (oldMask.mp (prior.mp oldHit)).1
+  · intro hit
+    by_cases oldHit : (lo+r,c)∈upperCovered F lo
+    · exact Finset.mem_union.mpr (Or.inr (prior.mpr (oldMask.mpr ⟨oldHit,by omega⟩)))
+    · exact Finset.mem_union.mpr (Or.inl (recent.mpr (Finset.mem_sdiff.mpr ⟨hit,oldHit⟩)))
 
 theorem clears {F : Family} (valid : IsPacking 33 F) (lo h c : Nat) (inside : lo+h≤31) :
     Disjoint (state valid lo h c).now (grp valid lo h c).first ∧
@@ -128,7 +140,7 @@ theorem exact_spill {F : Family} (valid : IsPacking 33 F) (lo h c : Nat) (inside
     outputDigit h (full (state valid lo h c) (grp valid lo h c) (inherited F lo c)) =
       inputDigit F (lo+h) c := by
   unfold outputDigit inputDigit
-  have bit (r : Nat) (over : h≤r) :
+  have bit (r : Nat) (above : h ≤ r) :
       (r∈full (state valid lo h c) (grp valid lo h c) (inherited F lo c)) ↔
       lo+r∈actualMask F (lo+h) c := by
     rw [exact_full valid lo h r c inside,mem_actualMask,and_iff_left (show lo+h≤lo+r by omega)]

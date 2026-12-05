@@ -14,10 +14,10 @@ def maskRows (m : Nat) : Finset Nat :=
   (Finset.range 17).filter fun r => m.testBit r = true
 
 theorem maskRows_pre (F : Family) (rev : Bool) (m : Nat → Nat)
-    (same : ∀ c, m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c)) (c : Nat) :
+    (same : ∀ c, c < LowerPhysical.width rev + 2 → m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c)) (c : Nat) (bound : c < LowerPhysical.width rev + 2) :
     maskRows (m c) = LowerPhysical.pre F rev c := by
   ext r
-  rw [maskRows, Finset.mem_filter, same c, CapDP.BitTransfer.bit_encode]
+  rw [maskRows, Finset.mem_filter, same c bound, CapDP.BitTransfer.bit_encode]
   exact ⟨And.right, fun hr => ⟨(Finset.mem_filter.mp hr).1, hr⟩⟩
 
 def maskPad (m : Nat → Nat) (j w r : Nat) : Nat :=
@@ -25,15 +25,24 @@ def maskPad (m : Nat → Nat) (j w r : Nat) : Nat :=
     2 ≤ x ∧ (m (j+x)).testBit r = true)
 
 theorem maskPad_eq (F : Family) (rev : Bool) (m : Nat → Nat)
-    (same : ∀ c, m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
-    (j w r : Nat) :
+    (same : ∀ c, c < LowerPhysical.width rev + 2 → m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
+    (j w r : Nat) (within : j+w ≤ LowerPhysical.width rev) :
     maskPad m j w r = CapDP.BitTransfer.encode (LowerBandChart.padCells F rev j w r) := by
   unfold maskPad
   congr 1
   ext x
   simp only [LowerBandChart.padCells, LowerBandChart.overlay, Finset.mem_filter,
-    same, CapDP.BitTransfer.bit_encode]
-  tauto
+    Finset.mem_range]
+  constructor
+  · rintro ⟨hx,ge,bit⟩
+    have bound : j+x < LowerPhysical.width rev + 2 := by omega
+    rw [same _ bound, CapDP.BitTransfer.bit_encode] at bit
+    exact ⟨⟨hx,bit⟩,ge⟩
+  · rintro ⟨⟨hx,bit⟩,ge⟩
+    have bound : j+x < LowerPhysical.width rev + 2 := by omega
+    refine ⟨hx,ge,?_⟩
+    rw [same _ bound, CapDP.BitTransfer.bit_encode]
+    exact bit
 
 def planCheck (t : Access) (cap limit : Nat) (m : Nat → Nat) (dst : Nat) :
     List (Nat × Nat) → Nat → Nat → Bool
@@ -49,7 +58,7 @@ def planCheck (t : Access) (cap limit : Nat) (m : Nat → Nat) (dst : Nat) :
 
 theorem plan_sound {F : Family} (h : IsPacking 33 F) (rev : Bool)
     (t : Access) (cap : Nat) (m : Nat → Nat)
-    (same : ∀ c, m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
+    (same : ∀ c, c < LowerPhysical.width rev + 2 → m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
     (dst : Nat) (steps : List (Nat × Nat)) (j src : Nat)
     (pass : planCheck t cap (LowerPhysical.width rev) m dst steps j src = true)
     (prev : Chart t src cap (word (LowerPhysical.state h rev j) 17 0)
@@ -73,7 +82,7 @@ theorem plan_sound {F : Family} (h : IsPacking 33 F) (rev : Bool)
     · simp only [planCheck, if_neg zero, Bool.and_eq_true, decide_eq_true_eq] at pass
       obtain ⟨⟨within, band⟩, tail⟩ := pass
       have stageEq := stageList_from F rev j w 17 0 (maskPad m j w)
-        (maskPad_eq F rev m same j w)
+        (fun r => maskPad_eq F rev m same j w r within)
       have actualPass : LowerBand.Shared.check t w cap
           (LowerBandChart.stageList F rev j w 17 0) [LowerBand.initial src next] = true := by
         rw [stageEq]
@@ -90,14 +99,15 @@ def pathCheck (t : Access) (cap limit : Nat) (m : Nat → Nat)
 
 theorem path_sound {F : Family} (h : IsPacking 33 F) (rev : Bool)
     (t : Access) (cap : Nat) (m : Nat → Nat)
-    (same : ∀ c, m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
+    (same : ∀ c, c < LowerPhysical.width rev + 2 → m c = CapDP.BitTransfer.encode (LowerPhysical.pre F rev c))
     (seed dst : Nat) (steps : List (Nat × Nat))
     (pass : pathCheck t cap (LowerPhysical.width rev) m seed dst steps = true) :
     Chart t dst cap (word (LowerPhysical.state h rev (LowerPhysical.width rev)) 17 0)
       (LowerPhysical.coreCost F rev (LowerPhysical.width rev) 0) := by
   simp only [pathCheck, Bool.and_eq_true, decide_eq_true_eq] at pass
   have initial := pass.1
-  rw [maskRows_pre F rev m same 0, maskRows_pre F rev m same 1] at initial
+  rw [maskRows_pre F rev m same 0 (by cases rev <;> decide),
+    maskRows_pre F rev m same 1 (by cases rev <;> decide)] at initial
   exact plan_sound h rev t cap m same dst steps 0 seed pass.2
     (registered_seed h rev t seed cap initial)
 
