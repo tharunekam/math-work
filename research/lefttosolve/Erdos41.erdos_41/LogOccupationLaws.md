@@ -47,3 +47,17 @@ Finally, if the uniform compact-null-set exclusion failed, there would be logari
 ## Natural-number cutoffs in the upstream statement
 
 All value-law conclusions also hold for the exact natural-number sequence (A∩{1,…,n}).ncard/n^(1/3), sampled with weights 1/n. On [n,n+1) the numerator is C(n). The uniform cubic upper count gives sup u<∞, and hence |u(x)−u(n)|≤C/n on this interval. For every bounded Lipschitz test the difference between its log-integral on the interval and its value at n times 1/n is O(1/n²), including the replacement of log(1+1/n) by 1/n. Summing costs O(1) uniformly over bands, which disappears after logarithmic normalization. The possible element 0 of the original A⊂ℕ never enters C and may be removed, preserving B₃.
+
+## The support and lower density in an ergodic component
+
+For an ergodic invariant law of the full dilation flow concentrated on nonzero tangents, let Λ be its counting-quotient law. Write a=ess inf Λ and b=ess sup Λ. Then a<b and Λ is equivalent to Lebesgue measure on (a,b). Moreover on every [α,β]⊂(a,b) with α>0 its density has a strictly positive lower bound. This also proves that the essential range is the whole interval [a,b].
+
+Indeed write Z(t)=e^(−t/3) μ([0,e^t]). Its paths are continuous because the tangents are atomless, and for v≥u they satisfy Z(v)≥e^(−(v−u)/3)Z(u) by monotonicity of cumulative mass. The sets {Z(0)>β} and {Z(0)<α} both have positive probability. By flow ergodicity there is L>0 for which
+
+    q=Pr[Z(0)>β, Z(L)<α] > 0;
+
+for example the long-time average of the transition probabilities between those two events tends to the product of their probabilities. For any α≤s<t≤β a path in this event must descend through [s,t]. Take the first hit of s and the last hit of t preceding it. Between the two times the value lies strictly in (s,t), and the one-sided exponential speed bound forces the elapsed time to be at least 3 log(t/s). Stationarity and integration give
+
+    L Λ((s,t)) = E ∫_0^L 1_{s<Z(u)<t} du ≥ 3q log(t/s).
+
+Thus on [α,β] the occupation law dominates (3q/L) dz/z. Its reverse absolute continuity and lack of endpoint atoms were proved above; in particular it cannot be concentrated at a single positive value. This yields the claimed local lower bound and equivalence. Nonergodic occupation laws can mix components with different intervals.
