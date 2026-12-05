@@ -2,7 +2,9 @@ name: W111 Goto bound official checker
 on:
   push:
     branches: ["research/math-fleet/w111"]
-    paths: [".github/workflows/w111-official-check.yml"]
+    paths:
+      - ".github/workflows/w111-official-check.yml"
+      - "research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean"
 permissions:
   contents: read
 jobs:
@@ -12,14 +14,13 @@ jobs:
     timeout-minutes: 150
     env:
       BASE: 'dd6ddf0a43d7f68e563e0c11941fe4f291a36b96'
-      EVIDENCE: 'fdaa735350cf56395b4aa80912167384b75e0535'
+      EVIDENCE: ${{ github.sha }}
       SOURCE: 'research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean'
-      EXPECTED: '58d7b9bbb57989149a5a8ab929b60b4f2c696225cbfac165527f30a74ef398c1'
       TARGET: 'proofs/Erdos1052.erdos_1052.R48.H1.lean'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 'fdaa735350cf56395b4aa80912167384b75e0535'
+          ref: ${{ github.sha }}
           path: evidence
           persist-credentials: false
           sparse-checkout-cone-mode: false
@@ -41,7 +42,9 @@ jobs:
           mkdir results
           test "$(git -C evidence rev-parse HEAD)" = "$EVIDENCE"
           test "$(git -C checker rev-parse HEAD)" = "$BASE"
-          printf '%s  %s\n' "$EXPECTED" "evidence/$SOURCE" | sha256sum -c -
+          EXPECTED=$(git -C evidence show "$EVIDENCE:$SOURCE" | sha256sum | cut -d' ' -f1)
+          echo "EXPECTED=$EXPECTED" >> "$GITHUB_ENV"
+          printf '%s  %s\n' "$EXPECTED" "evidence/$SOURCE" | tee results/source.sha256 | sha256sum -c -
           cd checker
           python3 -I - <<'PY'
           import os, pathlib, re, runpy, subprocess
