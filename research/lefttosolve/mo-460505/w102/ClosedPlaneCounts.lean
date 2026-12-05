@@ -1,4 +1,5 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Finset.Card
 
 namespace ClosedPlaneCounts

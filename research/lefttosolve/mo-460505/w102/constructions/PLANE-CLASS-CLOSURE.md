@@ -58,7 +58,7 @@ Both directions must be native. After adding their prescribed native joins,
 reproduce the two affine ranks and all 25 final joins. The recorded
 `bare-forced-shorts-obstruction.json` contains the entire certificate.
 
-## Surviving partial assignment for specimen 185
+## Five-host assignment for specimen 185
 
 Across the 8,800 sampled labelled embeddings the successive survivor counts
 were 325 after mandatory direct triangle hulls, 221 after vector host support
@@ -70,7 +70,7 @@ same 38. They lie in three Sidon types: 23 of type 6.18, eight of type 6.20
 and seven of type 6.19. The full 38 are stored in `host-existence-scan.json`
 as rows with status zero and an index into `rigid-bose-screen.json`.
 
-The canonical surviving constructive checkpoint is `guarded-185-five.json`
+The frozen five-host trial is `guarded-185-five.json`
 on `host-search-base-185.json`. Specimen 185 uses factorization 388, root 9,
 and Sidon type 6.18. Its fixed assignment has five locally complete vector
 hosts. Exhaustive checks concern the assigned local planes, the prescribed
@@ -88,3 +88,37 @@ choices. It prints the JSON receipt in `guarded-185-five-receipt.json`.
 The long support host availability scan records the number of separate
 ordinary subspaces that pass the stated necessary checks. It does not certify
 jointly compatible host orientations or a completion of the finite design.
+
+
+## Exhaustive exclusion of the frozen five hosts
+
+The five placements in `guarded-185-five.json` cannot occur together in a
+completed geometry. Of the 31 outstanding Bose long-line orbits, zero-based
+orbit 24 has the fewest unsigned local placements, 270. Each of the four
+sign choices on its two remaining supports was tested. All 1,080 cases force
+28 points on a single triangle by direct joins. This decision concerns the
+frozen five placements. The underlying Bose specimen 185 can have different
+choices of hosts.
+
+For completeness, write G for the fixed projective support line and h for its
+known defect direction. Its vector host can be any of the 121 vector
+three-spaces through G. The classification proved in PROJECTIVE-TRIANGLE.md
+leaves nine choices for the third cyclic vertex a outside G, three for the
+other vertex v in G minus {h}, and four ways to orient the other defects.
+The five-host nonshort directions outside G cannot belong to a new host.
+Two distinct vector hosts can share only short directions. The new native
+quadrangle must be compatible with the existing short cap. The original
+vertical direction cannot lie in this host, since a coset would then contain
+at least two complete vertical lines of the nonvector Bose plane. Their
+intersection would have at least six points, forcing equality of the planes.
+These necessary exclusions leave the 270 unsigned choices before assigning
+the four signs.
+
+Run `python verify-exact-one-host-185.py` using only Python's standard
+library. This verifier generates all 121 distinct three-spaces through
+each of the 31 possible seed supports, checks the 31 candidate counts,
+regenerates every signed choice for orbit 24 and independently closes its
+specific witness triangle until it obtains 28 distinct points. The machine
+certificate is `exact-one-host-185.json` and the replay receipt is
+`exact-one-host-185-receipt.json`. To regenerate the witness seeds using
+the C++ search, run `python exhaust-one-host-185.py`.
