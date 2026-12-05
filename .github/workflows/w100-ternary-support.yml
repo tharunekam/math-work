@@ -1,0 +1,24 @@
+name: W100 exact ternary support-projection equations
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-ternary-support.yml'
+      - 'research/math-fleet/workers/w100/ternary-support/**'
+permissions:
+  contents: read
+jobs:
+  symbolic:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w100/ternary-support
+      - name: Check the reducible and cuspidal normal-output equations
+        run: |
+          set -euo pipefail
+          python3 -m venv ternary-venv
+          ternary-venv/bin/python -m pip --disable-pip-version-check install sympy==1.14.0
+          ternary-venv/bin/python research/math-fleet/workers/w100/ternary-support/verify_ternary.py
