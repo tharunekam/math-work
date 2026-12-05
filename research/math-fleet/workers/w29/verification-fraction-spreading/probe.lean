@@ -847,12 +847,12 @@ integers already gives the entire fraction field. -/
 theorem numberField_fraction_isIntegerGeneric (A K : Type*) [CommRing A] [IsDomain A]
     [Field K] [NumberField K] [Algebra A K] [IsFractionRing A K] :
     IsLocalization (Algebra.algebraMapSubmonoid A (nonZeroDivisors ℤ)) K := by
-  letI : Algebra.IsAlgebraic ℤ ℚ := IsLocalization.isAlgebraic (nonZeroDivisors ℤ)
+  letI : Algebra.IsAlgebraic ℤ ℚ := IsLocalization.isAlgebraic ℚ (nonZeroDivisors ℤ)
   letI : Algebra.IsAlgebraic ℤ K := ⟨fun x =>
     (Algebra.IsAlgebraic.isAlgebraic (R := ℚ) x).restrictScalars ℤ⟩
   letI : Algebra.IsAlgebraic ℤ A := Algebra.IsAlgebraic.of_injective
     (algebraMap A K).toIntAlgHom (IsFractionRing.injective A K)
-  apply isLocalization_iff.mpr
+  apply (isLocalization_iff _ _).mpr
   refine ⟨?_, ?_, ?_⟩
   · rintro ⟨_, n, hn, rfl⟩
     change IsUnit (algebraMap A K (n : A))
