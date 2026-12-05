@@ -23,7 +23,7 @@ jobs:
             live=$(gh api "repos/$repo/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="check" and (.status=="queued" or .status=="in_progress" or .status=="waiting"))]|length')
             if test "$live" -eq 0; then printf 'Preserved completed check %s\n' "$id"; continue; fi
             gh api -X POST "repos/$repo/actions/runs/$id/cancel" >/dev/null
-            printf 'Cancelled %s on %s because the fourth module still uses Bool.or_eq_true.mp; the same first three hashes passed in 47495061370 and the identical PositiveFast blob ff614ba survives in corrected run 47496310363.\n' "$id" "$sha"
+            printf 'Cancelled %s on %s because the omitted WitnessDerives dependency makes the ZeroThree module unreachable; the same source, canonical base, and corrected full dependency list remain in 47499853521.\n' "$id" "$sha"
           done <<'RUNS'
-          47495999208 4547e4cfbfa713fde429729368d58328ca0e8f12
+          47499832238 8f1b57e2503ce6fdaecc109a098f330131ff2fc4
           RUNS
