@@ -65,7 +65,7 @@ theorem exists_monic_quotient_point_threshold_of_generic_plane
   let Xp : Fin n → Fin 3 → D := fun i j => MvPolynomial.X (i, j)
   have hmap (i : Fin n) (j : Fin 3) : algebraMap D E (Xp i j) = p i j := by
     change ev (MvPolynomial.X (i, j)) = _
-    simp [ev]
+    exact MvPolynomial.aeval_X (fun q : Fin n × Fin 3 => p q.1 q.2) (i, j)
   have hgeneric : (fun i j => algebraMap D E (Xp i j)) = p :=
     funext fun i => funext (hmap i)
   obtain ⟨B, hB, d, hspecial⟩ :=
@@ -76,7 +76,7 @@ theorem exists_monic_quotient_point_threshold_of_generic_plane
   let v := scaledParameterVector (c, a, b)
   let φ : D →ₐ[k] F := MvPolynomial.aeval v
   have hφ (i : Fin n) (j : Fin 3) : φ (Xp i j) = v (i, j) := by
-    simp [φ, Xp]
+    exact MvPolynomial.aeval_X v (i, j)
   have hden (i : Fin n) : φ (Xp i 0) ≠ 0 := by
     rw [hφ]
     simpa [v, scaledParameterVector] using (c i).ne_zero
