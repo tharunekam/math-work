@@ -51,6 +51,47 @@ def copy_hash(source, dest):
     return length, hashed.hexdigest()
 
 
+def download_exact(metadata, destination, chunk_size=8 * 1024 * 1024):
+    """Read explicit checked ranges; truncation never becomes a positive object receipt."""
+    from http.client import IncompleteRead
+    from time import sleep
+
+    url = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
+    size = metadata["size_in_bytes"]
+    total = hashlib.sha256()
+    with destination.open("wb") as target:
+        for start in range(0, size, chunk_size):
+            stop = min(size, start + chunk_size)
+            interval = f"bytes={start}-{stop-1}"
+            headers = {
+                "Range": interval,
+                "x-ms-range": interval,
+                "Accept-Encoding": "identity",
+                "User-Agent": "W113 native object export readback",
+            }
+            for attempt in range(3):
+                try:
+                    with urlopen(Request(url, headers=headers), timeout=60) as response:
+                        if (
+                            response.status != 206
+                            or response.headers.get("Content-Range")
+                            != f"bytes {start}-{stop-1}/{size}"
+                        ):
+                            raise ValueError("Storage returned a different ZIP byte range")
+                        block = response.read(stop - start + 1)
+                    if len(block) != stop - start:
+                        raise ValueError("Truncated GitHub artifact byte range")
+                    break
+                except (OSError, IncompleteRead, ValueError):
+                    if attempt == 2:
+                        raise
+                    sleep(attempt + 1)
+            total.update(block)
+            target.write(block)
+    if destination.stat().st_size != size or "sha256:" + total.hexdigest() != metadata["digest"]:
+        raise ValueError("Complete original ZIP differs from the GitHub artifact metadata")
+
+
 def sources(path, region):
     assert hash_file(path) == ARCHIVES[region]
     names = {}
@@ -208,13 +249,7 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory(prefix="w113-regional-zip-") as temp:
         source = args.local_zip or Path(temp) / "original.zip"
         if not args.local_zip:
-            url = f'https://nightly.link/tharunekam/math-work/actions/artifacts/{int(metadata["id"])}.zip'
-            with urlopen(
-                Request(url, headers={"User-Agent": "W113 native object archive verifier"}),
-                timeout=65,
-            ) as remote, source.open("wb") as dst:
-                size, hashed = copy_hash(remote, dst)
-            assert (size, "sha256:" + hashed) == (metadata["size_in_bytes"], metadata["digest"])
+            download_exact(metadata, source)
         report = inspect(args.region, metadata, source, args.source_archive, args.previous_zip)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({k: report[k] for k in ("run", "verified_olean_files", "regional_export")}))
