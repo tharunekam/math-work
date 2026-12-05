@@ -58,3 +58,5 @@ The four depth-two profiles consist of `(0,0,2)`, `(0,1,1)` and their images und
 Run `python3 -I verify59.py` to check the explicit 117-site cover, both reflections, every weight inequality, and each rational obstruction using only integer arithmetic. The SciPy generator can reconstruct the certificate with `python3 generate59.py`. [Certificate](certificates59.json) · [Verifier](verify59.py) · [Generator](generate59.py)
 
 The independent C++20 search works directly with the surviving sites. It finds a cover of length 117 in 371 search nodes and excludes all 30 initial profiles at length 118 in 71,190 nodes. Compile with `c++ -std=c++20 -O2 search59.cpp -o search59` and run `./search59`. [Boolean search](search59.cpp)
+
+The pinned upstream Lean build proves `Erdos687.Y 59 = 117` from this certificate. It checks the explicit covering and all 173 terminal exclusions, then transfers the length characterization to the canonical definition of `Y`. [Formal proof and reproduction](../../checks/erdos687-exact59/README.md) · [Hosted verification](https://github.com/tharunekam/math-work/actions/runs/47512389148)
