@@ -51,7 +51,7 @@ jobs:
           W68_COMPLETE_DAG: '1'
         run: |
           set -euo pipefail
-          python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65 --prior previous
+          python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65
           python3 -I research/math-fleet/workers/w68/open-batch-index/replay.py open-batch-result
           python3 -I "../worker/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/summarize_verified_delta.py"
       - name: Archive the exact PR identities, paths, unresolved versions and W116 matches

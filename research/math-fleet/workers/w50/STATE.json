@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T15:17:00Z",
+  "updated_at": "2026-12-05T15:28:52Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -193,7 +193,9 @@
       "status": "IN_PROGRESS",
       "previous_run": 47508894335,
       "previous_conclusion": "cancelled",
-      "required_object": "EarlyGeometryApplied.olean"
+      "required_object": "EarlyGeometryApplied.olean",
+      "distributed_recovery": 47535818628,
+      "completed_early_rows_in_timed_out_run": 208896
     },
     "last_interval": {
       "status": "VERIFIED",
@@ -581,7 +583,9 @@
     "enrolled_signed_release": "checks/w116-enrolled-operator.json",
     "incremental_audit": 47528028537,
     "resolved_in_current_scan": "checks/w116-pr-171763-immutable.json",
-    "incremental_coverage": "checks/w116-1435-intake.json"
+    "incremental_coverage": "checks/w116-1435-intake.json",
+    "incremental_audit_failure": 47528028537,
+    "repaired_workflow": ".github/workflows/w50-verified-batch-delta.yml"
   },
   "conjugate_plane": {
     "status": "VERIFIED_RESEARCH_THEOREM",
@@ -621,6 +625,24 @@
       "receipt": "receipts/parallel-row-amd64.json",
       "job": "https://github.com/tharunekam/math-work/actions/runs/47524738180/job/145688619698",
       "status": "VERIFIED"
+    },
+    "two_row_pins": {
+      "status": "KERNEL_VERIFIED",
+      "source": "3e258999eaa6f649a2f96a2941156519e387fc55",
+      "run": 47527516474,
+      "job": 145697249300,
+      "version": "Lean 4.33.1 (x86_64, 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+      "command": "lean -o TwoRowPins.olean TwoRowPins.lean",
+      "exit": 0,
+      "target_warnings": 0,
+      "source_sha256": "912e96b3ef6c6599b322552cf472ce236fe0a6ade13a64e59b36c780b41c2685",
+      "allowed_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "result": "Two horizontal rows satisfy |A| ≤ 6|rareDistances A|+2. At least 9 sites imply at least two rare distances.",
+      "raw_group": "##[group]TwoRowPins\n2026-12-05T15:12:09.1929442Z 912e96b3ef6c6599b322552cf472ce236fe0a6ade13a64e59b36c780b41c2685  TwoRowPins.lean\n2026-12-05T15:12:09.1930783Z + lean -o TwoRowPins.olean TwoRowPins.lean\n2026-12-05T15:12:15.0091696Z 'Erdos132.TwoRowPins.pinned_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-05T15:12:15.0096930Z 'Erdos132.TwoRowPins.popular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-05T15:12:15.0098117Z 'Erdos132.TwoRowPins.linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-05T15:12:15.0099290Z 'Erdos132.TwoRowPins.two_rare_from_nine' depends on axioms: [propext, Classical.choice, Quot.sound]\n2026-12-05T15:12:15.3529951Z Lean exit 0\n2026-12-05T15:12:15.3737119Z Axiom audit passed for TwoRowPins.lean\n2026-12-05T15:12:15.3782550Z "
     }
   },
   "separated_radii": {
@@ -675,9 +697,10 @@
   "even_rare_excess": {
     "scope": "2m sites and D>m imply R≥D−m+2; in particular at least three rare distances.",
     "source": "9a45df90509f30f0c48910ed4435dc08bbe0da73",
-    "run": 47535095916,
+    "run": 47535857931,
     "status": "CHECKING",
     "twelve_model_replay": "receipts/six-length-extension-multiplicities.json",
-    "twelve_note": "455 exact labelled 12-site extensions with five or six lengths have at least three rare lengths. Full ordinary Euclidean classification has external prerequisites."
+    "twelve_note": "455 exact labelled 12-site extensions with five or six lengths have at least three rare lengths. Full ordinary Euclidean classification has external prerequisites.",
+    "example_source": "1957c6ea16e8ec1afa31a804e809764682f521bc"
   }
 }
