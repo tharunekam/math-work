@@ -160,7 +160,9 @@ theorem appendNines_size (e v : ℕ) : appendNines e v + 1 = (v+1) * 10^e := by
   | zero => simp [appendNines]
   | succ e ih =>
     calc
-      appendNines (e+1) v + 1 = (appendNines e v + 1)*10 := by unfold appendNines; omega
+      appendNines (e+1) v + 1 = (appendNines e v + 1)*10 := by
+        change appendNines e v * 10 + 9 + 1 = (appendNines e v + 1) * 10
+        omega
       _ = _ := by rw [ih, pow_succ, Nat.mul_assoc]
 
 theorem appendNines_weight (e v : ℕ) : weight (appendNines e v) = 9^e * weight v := by
@@ -642,9 +644,10 @@ theorem certified_decade {K n d y : ℕ} (hK : 2≤K) (hd : 2≤d) (hdK : d≤K-
       simpa only [C,G,Nat.mul_assoc] using
         group_estimate hK hd hdK hc1 hc3 hl strict hu hyl hnlo hnhi hcut
     · have emp : cofactorGroup n d l l = ∅ := by
-        ext v
-        simp only [cofactorGroup, mem_filter, not_mem_empty, iff_false]
-        omega
+        apply Finset.eq_empty_of_forall_notMem
+        intro v hv
+        obtain ⟨_, hlow, hhigh⟩ := Finset.mem_filter.mp hv
+        exact (Nat.not_lt_of_ge hlow) hhigh
       simp [G,emp,weightedHeads]
   let a := firstCut y
   let b := secondCut y
@@ -750,7 +753,7 @@ private theorem geometricBandBound (K first last : ℕ) (band : ℕ → ℕ)
         (le_div_iff₀ pos).2 (by simpa only [mul_comm (band d : ℚ)] using hb)
       _ = ((13 / 2 : ℚ) * 9^K) * (5/9)^d := by
         rw [div_pow]
-        field_simp <;> ring
+        field_simp
   have finiteGeom :
       ∑ d ∈ Icc first last, (5 / 9 : ℚ)^d ≤ (5 / 9 : ℚ)^first / (1 - 5/9) := by
     rw [← Finset.Ico_succ_right_eq_Icc]
@@ -772,6 +775,7 @@ theorem geometricAggregation (K R : ℕ) (band : ℕ → ℕ)
   have pos : (0 : ℚ) < 9^K := by positivity
   norm_num at hs
   have result : 1000 * (((∑ d ∈ Icc 9 (K - 5), band d : ℕ) : ℚ) + R) < 81 * (9 : ℚ)^K := by
+    rw [Nat.cast_sum]
     linarith only [hs, hr, pos]
   exact_mod_cast result
 
@@ -782,6 +786,7 @@ theorem geometricFromTwo (L : ℕ) (band : ℕ → ℕ)
   have pos : (0 : ℚ) < 9^L := by positivity
   norm_num at hs
   have result : ((∑ d ∈ Icc 2 (L - 5), band d : ℕ) : ℚ) ≤ 5 * (9 : ℚ)^L := by
+    rw [Nat.cast_sum]
     linarith only [hs, pos]
   exact_mod_cast result
 
@@ -905,7 +910,7 @@ theorem earlier_decades {K n : ℕ} (hK : 18≤K) (hn : n<10^(K-1)) :
   have rest : (∑ q∈n.divisors.filter (100≤·),weight (n/q)) = decadeTail n 2 :=
     cofactor_pullback n 100 weight
   have whole : (∑ q∈n.divisors,weight (n/q)) = ∑ d∈n.divisors,weight d := by
-    simpa using cofactor_pullback n 0 weight
+    simp
   have split := sum_filter_add_sum_filter_not n.divisors (fun q => q<100) (fun q => weight (n/q))
   simp only [Nat.not_lt] at split
   rw [rest,cover,whole] at split
