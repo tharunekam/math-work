@@ -23,6 +23,8 @@ For x between 0 and 1, put y=−log x. Take the random finite Euler product over
 
 A shorter prefix suffices for a necessary test. If the derivative is finite and positive, the prefix through primes ≤h^(−17/30) puts mass comparable to h in every fixed rescaled interval. The proof bounds the contribution of an entire range of primes by a short-interval sieve and sums that loss over the ranges. [Smaller cutoff and constants](runs/20261205T1649Z-derivative-gauge/smaller-cutoff-sieve.md)
 
+At the same exponent 17/30, one symmetric count gives an exact test for derivative zero, even when sampled only at dyadic scales. At a rational centre this is a sum of integers divided by a primorial, with no real logarithms to evaluate. The paper also gives the strict one-sided criterion and exact finite sample counts. [Zero derivative and integer formula](runs/20261205T1649Z-derivative-gauge/zero-derivative-smaller-cutoff.md) · [Independent review](runs/20261205T1649Z-derivative-gauge/zero-criterion-17-30-review.md) · [Reproducible numerical receipt](runs/20261205T1649Z-derivative-gauge/exact-smaller-prefix-receipt.json)
+
 ## Reproducing the classical totient classifications
 
 Putting n=3m recovers the multiples of 3 satisfying 2φ(n)=n+1. Lehmer and Wong had classified this factor-count range, and Bhattacharjee’s Theorem 1.7 and Table 9 give the extension graph. [Classical sources and precise scope](runs/20261205T1626Z-classical-support/classical-Lehmer-comparison.md)
