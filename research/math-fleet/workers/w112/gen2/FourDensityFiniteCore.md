@@ -14,6 +14,19 @@ Both implementations completed at every rank. Their search orders and representa
 | 4 | 15 | 72,104 | 73,101 | Excluded |
 | 5 | 19 | 1,476,326 | 1,431,030 | Excluded |
 
-The C++20 compiler was g++ (Debian 14.2.0-19) 14.2.0, with -O3. All six runs reached the `excluded` output and returned process exit status zero. The column source at `da255aaf5916258fb35e23b677401e76bc004547` has SHA-256 `28fce07cfe2c3db7c37e1fd53f646e699450a4ddf9acc9f9fe777eef6beb23ef`. The independent row source at `2e0831fcfe26b0f89eb286eb1dd87be76aaf8032` has SHA-256 `4850b192d8019798d4d116a573e2ed1740c35e0afe45118c55c276b743c95061`. To reproduce, compile each source with `g++ -std=c++20 -O3`, then run its executable with the rank, its displayed limit, and a node cap of 100000000. The cap exceeds every completed enumeration.
+The C++20 compiler was g++ (Debian 14.2.0-19) 14.2.0, with -O3. All six runs reached the `excluded` output and returned process exit status zero. The column source at `da255aaf5916258fb35e23b677401e76bc004547` has SHA-256 `28fce07cfe2c3db7c37e1fd53f646e699450a4ddf9acc9f9fe777eef6beb23ef`. The independent row source at `2e0831fcfe26b0f89eb286eb1dd87be76aaf8032` has SHA-256 `4850b192d8019798d4d116a573e2ed1740c35e0afe45118c55c276b743c95061`. To reproduce these exact counts, check out each source at its identified commit, compile each source with `g++ -std=c++20 -O3`, then run its executable with the rank, its displayed limit, and a node cap of 100000000. The cap exceeds every completed enumeration.
 
 Consequently the registered conclusion holds when the original n-ridges missing from X number at most 4(m−n)−1. Use the canonical dimension-one, dimension-two and codimension-at-most-three results on their permitted inputs. Otherwise k≥4,n≥3 and 4k−1<(k+1)², so the established lower-skeleton theorem supplies a same-dimensional integral-acyclic extension containing the entire (n−1)-layer. In a maximal acyclic extension above it an incomplete n-layer would be a nonempty stopping family with independent binary coface rows, contradicting the result just proved. No conclusion for unrestricted missing-ridge counts follows here.
+
+## Inclusive four-density
+
+The sharper class-size analysis in [TwinStopping.md](TwinStopping.md) reduces the ceiling 4k to k≤6 on at most 24 vertices. The following two independent matrix checks exclude every reduced case. Both use two additional sound counting rules. A collection of open (k−1)-ridges in which no two have an allowed k-facet as their union needs at least one distinct future facet per member. Also, when adding a new candidate facet, every ridge in it with no previous occurrence needs a future neighbor. No other facet can simultaneously contain two different ridges of that one facet. Both implementations apply these inequalities before searching further. They use different ridge orders for their greedy incompatible collections and retain their independent column and row methods for binary rank.
+
+| k | Facet/vertex ceiling | Column-checker nodes | Row-checker nodes | Result |
+|---|---:|---:|---:|---|
+| 3 | 12 | 2,964 | 3,790 | Excluded |
+| 4 | 16 | 25,787 | 32,074 | Excluded |
+| 5 | 20 | 73,501 | 76,952 | Excluded |
+| 6 | 24 | 136,142 | 124,107 | Excluded |
+
+All eight runs completed with `excluded` and exit status zero. The revised column source `62a8ea7c7f204f72f9ac466cba88e846f87fa798` has SHA-256 `2a09a88101b58d3fa4132dd07df37024c90d9785ac8a6c1da66ec9e0b66a3d4a`; the revised row source `85750967f276311d1705497f5e1ae9fe1dc32e15` has SHA-256 `4d9f361ef36bad2c4fdbc3909a68943ec6150e50e3063922a4e9160cd7f910e1`. The same C++20 release and optimization flags were used, with node budgets exceeding all displayed counts. In particular the resulting computer-assisted original theorem now includes **at most 4(m−n) missing n-ridges**. In the hard parameter regime 4k<(k+1)² still supplies the prerequisite lower layer. The unrestricted original remains open.
