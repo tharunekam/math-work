@@ -126,9 +126,8 @@ private theorem constant_tail (r : ℕ → ℕ) (down : ∀ k, r (k+1) ≤ r k) 
   induction s with
   | zero => rfl
   | succ s ih =>
-    have hi := down (T+s)
-    have lo := low (T+s+1)
-    omega
+    rw [show T+s.succ = (T+s)+1 by omega]
+    exact Nat.le_antisymm ((down (T+s)).trans ih.le) (low _)
 
 /-- Every actual tail driven by the target has an eventually 26-periodic masked observation. -/
 theorem masked_period (N : ℕ) (hw : ∀ k, Rule30.centerColumn (N+k) = target k) :
