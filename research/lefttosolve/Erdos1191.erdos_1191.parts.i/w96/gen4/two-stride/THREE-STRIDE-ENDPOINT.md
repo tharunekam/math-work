@@ -14,7 +14,7 @@ either modulus. The usual proof of the Sidon property recovers the two
 field labels from their sum and product. A matching sum of bₓ's gives
 the label sum modulo p and the exponent sum modulo p−1, hence the label
 product in the field. The unordered roots of the resulting monic
-quadratic determine the original marks. [Canonical Ruzsa proof, credited
+quadratic determine the original marks. [Ruzsa, §4](https://doi.org/10.4064/aa-65-3-259-282) · [Canonical Ruzsa proof, credited
 to @ldy985 and @Vigants](https://github.com/lefttosolve2/open-math-agents/blob/4ae1a026a5c28a35b8acfa3b59ac7403c6f5b116/proofs/Erdos329.erdos_329.variants.kruckeberg_1961.lean)
 
 Write D for the positive differences of B. The three sets D,(p−1)D,pD
@@ -56,6 +56,62 @@ qᵢ≤H^θ when θ<1/4. In the intermediate range 1/4≤θ<1/2 the three pairwi
 budgets give the upper bound 3/2+o(1). No sharp intermediate value is
 established here. [Related translated-window estimates](https://arxiv.org/abs/2202.01296)
 
+## Families of multiplicative dilates
+
+For any integer r≥1 take all positive strides q=pᵃ(p−1)ᵇ with a,b≥0 and
+a+b≤r. For two different strides q and q′ cancel their common divisor.
+The remaining multipliers are coprime and at least one is divisible by p
+or by p−1. An equality qd=q′d′ with d,d′∈D would therefore force p or
+p−1 to divide an element of D. Consequently the binom(r+2,2) sets qD
+are pairwise disjoint. Their largest stride is pʳ.
+
+Use distinct powers of 3 as tags, each multiplied by an integer greater
+than twice the maximum untagged mark and also greater than pʳp². Distinct
+unordered tag pairs have distinct sums by uniqueness of ternary digits,
+including doubles. The same sum argument and deletion bound attach the
+entire family at once. At stage j choose r=j and an odd prime p exceeding
+j times one plus the number of old positive differences. Every retained
+label then survives in all the tagged copies, and the proportion of
+retained labels tends to one. In particular, a *single* infinite Sidon
+set realizes the k-progression extremum k for every fixed k and every
+θ≥r/2 with k≤binom(r+2,2), along the same subsequence H=p². This assertion
+uses the subfamily a+b≤r inside every sufficiently late stage.
+
+For a complementary bound, fix 2≤s≤k. On any s of the windows with
+qᵢ≤H^θ, the common multiple divided by each stride is at most
+H^((s−1)θ). If (s−1)θ<1/2, the normalized sum of the s squared counts
+is asymptotically at most one by the common-offset inequality. Summing
+over all s-element subfamilies and dividing by binom(k−1,s−1) gives the
+upper bound k/s for the full k-window statistic. In particular the
+extremum is exactly one for θ<1/[2(k−1)]; the construction's ordinary
+window gives the lower bound one.
+
+## Exact copies at every scale of a single semigroup
+
+Fix an odd p and its one finite Ruzsa block B. Without a prescribed
+prefix conflict a single infinite Sidon set contains entire translated
+copies of qB for *every* q=pᵃ(p−1)ᵇ (all a,b≥0). To see this, let
+U be the union of qD over this countable semigroup. Up to X it has
+Oₚ,B((1+log X)²) elements: every element bounds each of a,b by a
+constant times log X. Thus finitely many translates of U have upper
+density zero.
+
+Enumerate the desired dilates, keeping all differences between points
+in distinct old blocks outside U. The incoming internal differences qD
+are disjoint from the internal differences of every earlier block and
+from all existing cross differences. Take a translation beyond twice
+the old maximum plus the incoming width, which separates the old/old,
+old/new and new/new sum intervals. Only a finite union of translates
+of U must be avoided to ensure that every new/old positive difference
+also misses U. There are arbitrarily large admissible translations,
+so the construction continues with no deletions. If a finite old
+Sidon prefix F is prescribed, omit the q for which qD meets the
+positive differences of F. Disjointness of the qD shows that at most
+binom(|F|,2) strides can be omitted. The invariant and construction
+then apply to all the other strides. In contrast to the varying-prime
+large-window result, this statement keeps the prime fixed and preserves
+every label of each included block.
+
 ## Critical coefficients for two windows
 
 Suppose H tends to infinity and both occupancies divided by √H tend to 1.
@@ -74,5 +130,10 @@ simultaneous saturation, without a sharpness claim.
 
 The companion `verify_three_strides.py` checks the 28 odd primes through 109,
 including all 483,693 unordered gadget sums and prefix deletion at every
-scale. The estimates and the infinite construction above are mathematical
-arguments. The triple construction has no Lean checker receipt.
+scale. It also checks all 527,770 scaled positive differences through grade
+three at those primes. For each fixed p=3,5,7,11 it constructs ten whole
+copies, verifies the global sum uniqueness after every stage and enforces
+that all cross differences avoid the entire infinite semigroup of forbidden
+internal differences. The Lean draft W96MatchedBlocks proves the incidence
+bound, the tag criterion and unique semigroup exponents. Its pinned checker
+receipt and a formal end-to-end proof of these family results are pending.
