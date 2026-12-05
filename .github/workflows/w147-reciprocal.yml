@@ -1,0 +1,76 @@
+name: W147 reciprocal elliptic Dirichlet series
+on:
+  push:
+    branches: [research/math-fleet/w147]
+    paths:
+      - .github/workflows/w147-reciprocal.yml
+      - research/math-fleet/workers/w147/analytic/WPReciprocal.lean
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w147-reciprocal
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w147/analytic/WPReciprocal.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w147-analytic-replay
+          path: provider
+          repository: tharunekam/math-work
+          run-id: 47507752647
+          github-token: ${{ github.token }}
+      - name: Verify the immutable prior kernel, then check the reciprocal
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results modules
+          test "$(cat provider/worker-commit.txt)" = fd366bbfd7189c63b5546e4e983671e75af21173
+          (cd provider && sha256sum -c provider-oleans.sha256)
+          cp provider/AcceptedAbscissa.olean* modules/
+          cp worker/research/math-fleet/workers/w147/analytic/WPReciprocal.lean modules/
+          cp provider/provider-oleans.sha256 results/
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan.sh"
+          sh "$RUNNER_TEMP/elan.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
+          export LEAN_PATH="$GITHUB_WORKSPACE/modules:$(lake env printenv LEAN_PATH | python3 -c 'import os,sys; print(os.pathsep.join(map(os.path.abspath, sys.stdin.read().strip().split(os.pathsep))))')"
+          cd ../modules
+          sha256sum WPReciprocal.lean > ../results/source-sha256.txt
+          /usr/bin/time -v -o ../results/resources.txt lean -j1 -o WPReciprocal.olean WPReciprocal.lean 2>&1 | tee ../results/proof.log
+          python3 - <<'PY'
+          from pathlib import Path
+          lines=Path('../results/proof.log').read_text().splitlines()
+          for name in ('euler_mul_inverse','inverse_summable','LSeries_mul_inverse','LSeries_ne_zero'):
+              matches=[l for l in lines if l.startswith("'WPReciprocal."+name+"'")]
+              assert len(matches)==1, (name,matches)
+              line=matches[0]
+              axioms=[] if 'does not depend on any axioms' in line else line.split('[')[-1].rstrip(']').split(', ')
+              assert set(axioms) <= {'propext','Classical.choice','Quot.sound'}, (name,axioms)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w147-reciprocal
+          path: results/
