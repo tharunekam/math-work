@@ -39,6 +39,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /statements/mo-515627.lean
+            /reductions/mo-515627.R1.lean
       - name: Install and verify the pinned environment
         shell: bash
         run: |
@@ -67,12 +68,17 @@ jobs:
           src=evidence/research/math-fleet/workers/w254/tsp-recovery
           manifest=$src/verification/component-inputs.gitsha
           while read -r expected name; do
-            test "$(git hash-object "$src/$name.lean")" = "$expected"
-            cp "$src/$name.lean" formal/
-            sha256sum "$src/$name.lean" >> results/sources.sha256
+            input="$src/$name.lean"
+            if test "$name" = MatrixCellBlocks; then input="$src/verification/MatrixCellBlocks.lean"; fi
+            test "$(git hash-object "$input")" = "$expected"
+            cp "$input" formal/
+            sha256sum "$input" >> results/sources.sha256
           done < "$manifest"
           cp "$manifest" results/
-          mkdir -p formal/OMAStatements
+          mkdir -p formal/OMAStatements formal/OMAReductions
+          parent=canonical/reductions/mo-515627.R1.lean
+          test "$(git hash-object "$parent")" = 7b037fb0c473030dc17f435cf52d1664f7fc0a1f
+          cp "$parent" formal/OMAReductions/R_mo_515627_R1.lean
           original=canonical/statements/mo-515627.lean
           test "$(git hash-object "$original")" = 5cb0008beead09dd728b2e92d59ea7464e4e0940
           cp "$original" formal/OMAStatements/S_mo_515627.lean
@@ -82,6 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           lake env lean -o OMAStatements/S_mo_515627.olean OMAStatements/S_mo_515627.lean 2>&1 | tee ../results/canonical.log
+          lake env bash -c 'export LEAN_PATH=".:$LEAN_PATH"; lean -o OMAReductions/R_mo_515627_R1.olean OMAReductions/R_mo_515627_R1.lean' 2>&1 | tee ../results/direct-parent.log
       - name: Check every component against the registered definitions
         shell: bash
         working-directory: formal
