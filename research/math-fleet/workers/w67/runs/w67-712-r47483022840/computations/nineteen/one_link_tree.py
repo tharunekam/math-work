@@ -35,13 +35,14 @@ def catalogue(path):
         return [int.from_bytes(raw[i:i+102], 'little') for i in range(0,len(raw),102)]
     return [int(record['old_mask']) for record in json.loads(path.read_bytes())['rows']]
 
-def generate(base, target, cap18, node_limit):
+def generate(base, target, cap18, node_limit, local_rule=None):
     old = np.zeros(SPACE,dtype=np.int16)
     old[TRIPLE] = [(base >> j) & 1 for j in range(len(TRIPLE))]
     edges = TRIPLE[old[TRIPLE] == 1].tolist()
     subset_sums(old)
     cap = np.array([EX[s+1] if s<17 else cap18 if s==17 else 32000 for s in SIZE],dtype=np.int16)
     rhs = cap-old
+    if local_rule is not None: local_rule(base,N,rhs)
     pool = set(edges)
     pool.update(int(x) for x in np.flatnonzero((SIZE>=15)&(SIZE<=17)&(rhs <= (target * SIZE.astype(int)*(SIZE-1)//306)+1)))
     nodes = []
@@ -95,9 +96,11 @@ def generate(base, target, cap18, node_limit):
     except ValueError as e:
         if not e.args or not isinstance(e.args[0],tuple) or e.args[0][0]!='counterexample':raise
         return {'old':str(base),'target':target,'cap18':cap18,'link':e.args[0][1],'seconds':time.monotonic()-start}
-    return {'old':str(base),'target':target,'cap18':cap18,'denominator':DEN,'nodes':nodes,'seconds':time.monotonic()-start}
+    certificate={'old':str(base),'target':target,'cap18':cap18,'denominator':DEN,'nodes':nodes,'seconds':time.monotonic()-start}
+    if local_rule is not None: certificate['local_table_sizes']=[4,5,6]
+    return certificate
 
-if __name__=='__main__':
+def main(local_rule=None):
     ap=argparse.ArgumentParser();ap.add_argument('catalogue',type=Path);ap.add_argument('output',type=Path)
     ap.add_argument('--target',type=int,required=True);ap.add_argument('--cap18',type=int,required=True)
     ap.add_argument('--rows',nargs='+',type=int,required=True);ap.add_argument('--nodes',type=int,default=10000)
@@ -105,6 +108,8 @@ if __name__=='__main__':
     for i in a.rows:
         f=a.output/f'case-{i:04d}.json.gz'
         if f.exists():continue
-        cert=generate(parents[i],a.target,a.cap18,a.nodes);cert['row']=i
+        cert=generate(parents[i],a.target,a.cap18,a.nodes,local_rule);cert['row']=i
         raw=json.dumps(cert,separators=(',',':')).encode();tmp=f.with_suffix('.tmp');tmp.write_bytes(gzip.compress(raw,mtime=0));tmp.replace(f)
         print(json.dumps({'row':i,'nodes':len(cert.get('nodes',[])),'solution':cert.get('link'),'seconds':cert['seconds'],'bytes':f.stat().st_size}),flush=True)
+
+if __name__=='__main__':main()

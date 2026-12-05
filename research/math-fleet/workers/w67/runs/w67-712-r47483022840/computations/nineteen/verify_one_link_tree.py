@@ -10,22 +10,42 @@ EX=[0,0,0,1,3,7,14,23,36,54,75,102,136,174,220,275,335,405,486]
 PAIRS=[(1<<a)|(1<<b) for a,b in itertools.combinations(range(18),2)]
 TRIPLES=[sum(1<<i for i in e) for e in itertools.combinations(range(18),3)]
 
+@lru_cache(None)
+def removed_pairs(clauses):
+    """Minimum number of missing pairs hitting each of the listed triangles."""
+    if not clauses: return 0
+    clause=clauses[0]
+    return 1+min(removed_pairs(tuple(c for c in clauses if not (c&bit)))
+                 for bit in (1<<k for k in range(clause.bit_length())) if clause&bit)
+
 def verify(proof, expected_base, target, cap18):
     assert int(proof['old'])==expected_base and proof['target']==target and proof['cap18']==cap18
     assert type(target) is int and type(cap18) is int and cap18<=486
     triangles=[t for j,t in enumerate(TRIPLES) if expected_base>>j&1]
+    local=proof.get('local_table_sizes',[])
+    assert local==[] or local==[4,5,6]
     @lru_cache(None)
     def inside(s):
         assert type(s) is int and 0<=s<(1<<18) and 2<=s.bit_count()<=17
         number=s.bit_count()
-        return (cap18 if number==17 else EX[number+1])-sum(t&s==t for t in triangles)
+        contained=[t for t in triangles if t&s==t]
+        bound=(cap18 if number==17 else EX[number+1])-len(contained)
+        if number in local:
+            pairs=[p for p in PAIRS if p&s==p]
+            clauses=tuple(sorted(sum(1<<j for j,p in enumerate(pairs) if p&t==p) for t in contained))
+            bound=min(bound,len(pairs)-removed_pairs(clauses))
+        return bound
     if 'link' in proof:
         indices=proof['link']; assert len(indices)==len(set(indices))==target and all(0<=i<153 for i in indices)
         forbidden_pairs=set(PAIRS[j] for j in indices)
         assert all(any(e not in forbidden_pairs for e in PAIRS if e&t==e) for t in triangles)
-        return {'witness':True,'edges':len(triangles)+target}
+        all_edges=set(triangles)|{(1<<18)|p for p in forbidden_pairs}
+        for four in itertools.combinations(range(19),4):
+            assert any(sum(1<<v for v in t) not in all_edges for t in itertools.combinations(four,3))
+        assert max(sum(not (t>>v&1) for t in all_edges) for v in range(19))<=cap18
+        return {'witness':True,'edges':len(all_edges)}
     nodes=proof['nodes'];den=proof['denominator'];assert type(den) is int and den>0
-    visited=set();duals=0;maximum_slack=None
+    visited=set();duals=0;minimum_slack=None
     stack=[(0,frozenset(),frozenset())]
     while stack:
         i,yes,no=stack.pop()
@@ -49,10 +69,10 @@ def verify(proof, expected_base, target, cap18):
             cost+=sum(max(0,den-x) for x in coeff)
             assert cost==node['cost'] and cost+den*len(yes)<den*target
             slack=den*target-cost-den*len(yes)
-            maximum_slack=slack if maximum_slack is None else min(maximum_slack,slack)
+            minimum_slack=slack if minimum_slack is None else min(minimum_slack,slack)
             duals+=1
     assert len(visited)==len(nodes)
-    return {'witness':False,'nodes':len(nodes),'dual_leaves':duals,'minimum_slack':maximum_slack}
+    return {'witness':False,'nodes':len(nodes),'dual_leaves':duals,'minimum_slack':minimum_slack}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('catalogue',type=Path);p.add_argument('files',nargs='+',type=Path)
