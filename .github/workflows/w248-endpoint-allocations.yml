@@ -29,8 +29,9 @@ jobs:
           src=research/math-fleet/workers/w248/structure/sharp-adjacent-growth
           mkdir -p receipt/src receipt/objects receipt/logs
           cp "$src"/kernel/*.lean receipt/src/
-          cp research/math-fleet/workers/w248/geometry/volume-profile/ProfileTransfer.lean receipt/src/
+          cp research/math-fleet/workers/w248/geometry/volume-profile/*.lean receipt/src/
           node research/math-fleet/workers/w248/geometry/volume-profile/verify.cjs | tee receipt/volume-profile.log
+          node research/math-fleet/workers/w248/geometry/volume-profile/circle-average.cjs | tee receipt/circle-average.log
           node "$src/verify.cjs" | tee receipt/monotone-incoming-shares.log
           node "$src/verify-edge-sectors.cjs" | tee receipt/actual-edge-sectors.log
           node "$src/verify-interior.cjs" | tee receipt/symbolic-certificate.log
@@ -47,7 +48,7 @@ jobs:
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 receipt/lean-version.txt
           export LEAN_PATH="$PWD/receipt/objects"
           sha256sum receipt/src/*.lean > receipt/sources.sha256
-          for name in ProfileTransfer FoldedSector EndpointAllocation IntegralEndpoint{2..9}; do
+          for name in ProfileTransfer CircleAverage FoldedSector EndpointAllocation IntegralEndpoint{2..9}; do
             lean -j1 -R receipt/src -o "receipt/objects/$name.olean" "receipt/src/$name.lean" 2>&1 | tee "receipt/logs/$name.log"
             grep -E 'depends on axioms|does not depend on any axioms' "receipt/logs/$name.log"
             if grep -F sorryAx "receipt/logs/$name.log"; then exit 1; fi

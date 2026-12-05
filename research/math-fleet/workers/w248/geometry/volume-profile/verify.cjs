@@ -64,14 +64,14 @@ function growthFactors() {
   check(417n*87835n*prodW(34)>10000n*39304n*1000000n**34n);
   return upper;
 }
-function smallLevels() {
+function smallLevels(visitLevels=()=>{}) {
   let max=0;
   for(let n=2;n<=66;n++) {
     const key=(a,b,c,d)=>((a*n+b)*n+c)*n+d;
     const mark=new Uint8Array(n**4),start=key(1,0,0,1); mark[start]=1;
-    let layer=[start],depth=-1,count=1;
+    let layer=[start],depth=-1,count=1; const sizes=[];
     while(layer.length) {
-      const next=[]; depth++;
+      const next=[]; depth++;sizes.push(layer.length);
       function visit(id) { if(!mark[id]) { mark[id]=1;next.push(id);count++; } }
       for(let id of layer) {
         const d=id%n; id=(id-d)/n; const c=id%n; id=(id-c)/n; const b=id%n;const a=(id-b)/n;
@@ -82,7 +82,7 @@ function smallLevels() {
     }
     let group=n**3,k=n;
     for(let p=2;p<=k;p++) if(k%p===0) { group=group/(p*p)*(p*p-1); while(k%p===0) k/=p; }
-    check(count===group);check(depth<33);max=Math.max(max,depth);
+    check(count===group);check(depth<33);max=Math.max(max,depth);visitLevels(n,sizes);
   }
   check(max===31);
 }
@@ -101,3 +101,5 @@ function integralPrefix() {
 function verify() {surfaceBounds();bernstein();const upper=growthFactors();integralPrefix();smallLevels();return {upper,early:33,late:38,window:70};}
 // standalone
 if(require.main===module) console.log(JSON.stringify(verify()));
+
+module.exports={q,zero,one,check,expLower,atanPartial,smallLevels,integralPrefix};
