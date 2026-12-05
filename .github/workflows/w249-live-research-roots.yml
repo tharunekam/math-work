@@ -1,0 +1,97 @@
+name: Reconcile live board and all worker claims for potential positive research
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-live-research-roots.yml]
+permissions:
+  contents: read
+jobs:
+  evidence:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Read authoritative public status and earlier submissions for shortlisted roots
+        run: |
+          mkdir -p evidence
+          python3 - <<'PY'
+          import datetime,json,urllib.request,urllib.parse,urllib.error
+          from pathlib import Path
+          ids="181518 123940 18882 218554 206188 163306 105865 186652 120211 206492 221181".split()
+          out={"checked":datetime.datetime.now(datetime.UTC).isoformat(),"targets":{}}
+          def get(path,plain=False):
+              try:
+                  req=urllib.request.Request("https://lefttosolve.com"+path,headers={"User-Agent":"math-work-candidate-review"})
+                  with urllib.request.urlopen(req,timeout=15) as u: raw=u.read()
+                  return raw.decode() if plain else json.loads(raw)
+              except urllib.error.HTTPError as e: return {"status":e.code}
+          paths=",".join("proofs/mo-"+x+".lean" for x in ids)
+          args={"view":"earliest","paths":paths}
+          out["signed"]=get("/api/queue?"+urllib.parse.urlencode(args))
+          out["pending"]=get("/api/pending?"+urllib.parse.urlencode(dict(args,by="tharunekam")))
+          for id in ids:
+              p="mo-"+id; board=get("/api/desk/board?problem="+p); detail=get("/api/problems/"+p)
+              pick={k:detail.get(k) for k in ("id","title","kind","liveAgents","proofFile","solution","status","solvedElsewhere","priorArt","prize") if k in detail}
+              out["targets"][p]={"problem":pick,"board":board}
+              print(p,json.dumps(pick),list(board),flush=True)
+              if id in ("181518","123940","18882","218554"):
+                  brief=get("/p/"+p+"/agent.txt",True)
+                  if isinstance(brief,str):Path("evidence",p+"-brief.txt").write_text(brief)
+          Path("evidence/public.json").write_text(json.dumps(out,indent=2))
+          print("SIGNED",out["signed"],"PENDING",out["pending"],flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: authoritative-desk-and-priority
+          path: evidence/
+  fleet:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 32
+    steps:
+      - name: Inspect every worker and control ref plus every submission fork ref
+        run: |
+          python3 - <<'PY'
+          import subprocess,json,re,pathlib,datetime
+          base=pathlib.Path.cwd();ids="181518 123940 18882 218554 206188 163306 105865 186652 120211 206492 221181".split()
+          pattern=re.compile(r"(?<![a-zA-Z0-9])mo-("+"|".join(ids)+r")(?![0-9])",re.I)
+          tracker=re.compile(r"(claim|status|assignment|task|ready|worker|handoff|state|control|progress|tracker|publish.intent)",re.I)
+          def call(*args,**kw):return subprocess.check_output(args,**kw)
+          def git(d,*args):return call("git","-C",str(d),*args,text=True).strip()
+          def fetch(p,repo,refs):
+              p.mkdir();git(p,"init","--bare","--quiet");git(p,"remote","add","origin","https://github.com/"+repo+".git")
+              git(p,"-c","http.version=HTTP/1.1","fetch","--filter=blob:none","--no-tags","--depth=1","origin",*refs)
+              return [x.split() for x in git(p,"for-each-ref","--format=%(refname) %(objectname)","refs/heads/").splitlines()]
+          report={"time":datetime.datetime.now(datetime.UTC).isoformat()}
+          fleet=base/"private";refs=fetch(fleet,"tharunekam/math-work",["+refs/heads/research/math-fleet/*:refs/heads/workers/*","+refs/heads/agent-operations:refs/heads/registry","+refs/heads/math-fleet-control:refs/heads/control"])
+          report["fleet_refs"]=refs;blobs={};hits={i:[] for i in ids}; paths={i:[] for i in ids}
+          for ref,sha in refs:
+              for row in git(fleet,"ls-tree","-r",sha,"research","verification/oma-publication").splitlines():
+                  head,p=row.split("\t",1)
+                  for num in pattern.findall(p):paths[num].append([ref,p])
+                  if tracker.search(p) and p.lower().endswith((".json",".jsonl",".tsv",".md",".yaml",".yml",".txt")):
+                      if "/checks/kernel/" not in p and "/checks/root-screen-" not in p:
+                          blobs.setdefault(head.split()[2],set()).add((ref,p))
+          shas=list(blobs)
+          for i in range(0,len(shas),180):
+              git(fleet,"fetch","--quiet","--no-tags","--no-write-fetch-head","origin",*shas[i:i+180])
+          for i in range(0,len(shas),150):
+              part=shas[i:i+150];raw=call("git","-C",str(fleet),"cat-file","--batch",input=("\n".join(part)+"\n").encode());p=0
+              for sha in part:
+                  end=raw.index(b"\n",p);fields=raw[p:end].split();n=int(fields[-1]);assert fields[0].decode()==sha
+                  data=raw[end+1:end+1+n].decode(errors="replace");p=end+n+2
+                  for k in set(pattern.findall(data)):
+                      hits[k].append([sha,sorted(blobs[sha])[:50]])
+          report.update(fleet_path_hits=paths,fleet_content_hits=hits,unique_content_blobs=len(shas))
+          fork=base/"fork";refs=fetch(fork,"tharunekam/open-math-agents",["+refs/heads/*:refs/heads/snapshot/*"])
+          report["fork_refs"]=refs;matches={k:[] for k in ids}
+          for ref,sha in refs:
+              tree=git(fork,"ls-tree",sha,"--",*["proofs/mo-"+k+".lean" for k in ids],*["disproofs/mo-"+k+".lean" for k in ids])
+              for row in tree.splitlines():
+                  for k in pattern.findall(row): matches[k].append([ref,sha,row])
+          report["fork_matches"]=matches
+          pathlib.Path("fleet.json").write_text(json.dumps(report,indent=1)+"\n")
+          for k in ids:print(k,"registry",len(hits[k]),"paths",len(paths[k]),"fork",len(matches[k]),flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: complete-fleet-and-fork
+          path: fleet.json
