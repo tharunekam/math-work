@@ -162,4 +162,38 @@ function verify() {
     quotient: J.map(Number), split_roots: roots.map(r=>r.map(Number)), four_site_examples: quadraticExamples(),
     essential_decoder_generators: [4,14,33,54]};
 }
-console.log(JSON.stringify(verify()));
+function powerInQuotient(a, n, relation, p) {
+  let out = [1n];
+  while (n > 0n) {
+    if (n & 1n) out = reduce(multiply(out,a),relation,p);
+    a = reduce(multiply(a,a),relation,p);
+    n >>= 1n;
+  }
+  return out;
+}
+function conductorCheck() {
+  const p=10716061n, J=[9669951n,5980963n,5971505n,1n], T=[0n,1n];
+  const x=[978300n,7676948n,6304261n], y=[846598n,7725561n,8319461n];
+  const minpolys=[[10716060n,7666716n,8712829n,1n],[10716060n,2003232n,3049345n,1n]];
+  insist(equal(gcdPoly(J,add(powerInQuotient(T,p,J,p),T,-1n),p),[1n]), 'J is reducible');
+  for (const [i,r] of [x,y].entries()) {
+    let value=[];
+    for (const c of minpolys[i].slice().reverse()) {
+      value=reduce(add([c],multiply(value,r)),J,p);
+    }
+    insist(!value.length,'incorrect minimal polynomial');
+    const cubic=add(multiply(r,multiply(r,r)),add(multiply(r,r),r));
+    insist(!reduce(add(cubic,T,-1n),J,p).length,'root does not generate T');
+  }
+  const period=p*p+p+1n, divisors=[3n,37n,595411n,1737523n];
+  insist(divisors.every(primeByTrial) && divisors.reduce((a,b)=>a*b,1n)===period,'incomplete factorization');
+  for (const r of [x,y,reduce(multiply(x,powerInQuotient(y,period-1n,J,p)),J,p)]) {
+    insist(equal(powerInQuotient(r,period,J,p),[1n]),'incorrect exponent');
+    for (const d of divisors)
+      insist(!equal(powerInQuotient(r,period/d,J,p),[1n]),'incorrect order');
+  }
+  return { residue_degree: 3, additive_index: String(p**3n), conductor_characteristic: Number(p),
+    residue_minpolys: minpolys.map(q=>q.map(Number)), common_order: String(period),
+    prime_factors: divisors.map(Number), max_exceptional_residues: Number(p+1n) };
+}
+console.log(JSON.stringify({five_site: verify(), conductor:conductorCheck()}));
