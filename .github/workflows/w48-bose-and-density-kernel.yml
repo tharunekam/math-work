@@ -1,0 +1,47 @@
+name: W48 arithmetic for cubic log lines and triple density
+on:
+  push:
+    branches: [research/math-fleet/w48]
+    paths:
+      - '.github/workflows/w48-bose-and-density-kernel.yml'
+      - 'research/lefttosolve/Erdos41.erdos_41/check_bose_density_core.py'
+      - 'research/lefttosolve/Erdos41.erdos_41/finite-packing/TripleDensityGrid.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFourPointIdentity.lean'
+      - 'research/lefttosolve/Erdos41.erdos_41/finite-packing/BoseFourPointFrobenius.lean'
+permissions:
+  contents: write
+concurrency:
+  group: w48-bose-and-density-kernel
+  cancel-in-progress: false
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        module: [TripleDensityGrid, BoseFourPointIdentity, BoseFourPointFrobenius]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/lefttosolve/Erdos41.erdos_41
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+      - name: Check module and record receipt
+        env:
+          MODULE: ${{ matrix.module }}
+          ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          git config user.name 'math-fleet w48'
+          git config user.email 'math-fleet-w48@users.noreply.github.com'
+          python research/lefttosolve/Erdos41.erdos_41/check_bose_density_core.py "$MODULE"
