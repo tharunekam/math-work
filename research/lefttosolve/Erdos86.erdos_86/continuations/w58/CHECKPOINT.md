@@ -2,6 +2,12 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 18:52 UTC — exact graph-level source assembled
+
+The 19 Lean source modules at 4e4bdde1286d99fdc522ba95c1899ea8ebee7051 reach `MathFleet.W58.SharpSinkGraphs.exact_maximum`, the exact edge count on actual cube graphs whose parity outmap has a unique sink on every face. They also contain `WeightedSinkAttainment.exists_weighted_max` for every real axis-weight vector. All source files passed the placeholder scan. The complete checker will elaborate the 19 files with warnings as errors and audit 62 declarations against the standard kernel-axiom allowlist. It is queued, so this remains a written proof and verification candidate. [Immutable manifest](receipts/20261205T1852Z-weighted-kernel-stage.json) · [Pinned full run](https://github.com/tharunekam/math-work/actions/runs/47556000432)
+
+The exact unrestricted upstream proof file was absent from the `proofs` tree at main 9e59f3e49fd3bb7f11978a29a46051afc4966217, checked with public Git. The source draft in this worker still has one placeholder. The official generation-five run was renewed through 20:03:46 UTC at 9b407fe76f3dbfa71a98b2c66d1b67fcfc72f539.
+
 ## December 5, 18:32 UTC — weighted unique sink extremum and pinned repairs
 
 The foreground writer remains active under the same generation-five run. For the unique sink class we proved the exact directional extremum for every real vector of axis weights. The support function is the average absolute weighted sum of independent signs. Cyclic real folds realize each generic homogeneous threshold as the parity of a separating cube bijection. This gives exact unweighted density one half plus the middle binomial coefficient in dimension n−1 divided by 2^n. The direct replay checks every vertex pair through eleven dimensions, and tests mixed signs, zero weights and ties. [Proof](weighted_uso_extrema.md) · [Replay](weighted_uso_extrema.js) · [Results](weighted_uso_extrema.json)

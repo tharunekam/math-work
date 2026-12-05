@@ -1,0 +1,280 @@
+{
+  "recorded_utc": "2026-12-05T18:52:35Z",
+  "status": "QUEUED",
+  "scope": "Static source and run-submission manifest. A zero-exit Lean verdict is pending. The endpoint is the unique-sink class, not the unrestricted Erdős 86 conjecture.",
+  "worker_source": "4e4bdde1286d99fdc522ba95c1899ea8ebee7051",
+  "verifier_commit": "5103f2cc061d5b6e5cff908160857daa1782b9fb",
+  "run_id": 47556000432,
+  "lean": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "workflow_blob": "c4291b45065d26377be6d1e7112004f5324f6b36",
+  "static_scan": "All nineteen source files match their staged Git hashes. No standalone sorry, admit, axiom, unsafe or native_decide token was found.",
+  "allowed_kernel_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "canonical_root_verified": false,
+  "upstream_proof_check": {
+    "main": "9e59f3e49fd3bb7f11978a29a46051afc4966217",
+    "proofs_tree": "7f7ca126d339c9be42550628cc4c468923cfd59a",
+    "exact_file": "proofs/Erdos86.erdos_86.lean",
+    "check": "git ls-tree <main>:proofs -- Erdos86.erdos_86.lean returned no entry",
+    "exit": 0
+  },
+  "modules": {
+    "CubeBranchOutmap.lean": {
+      "git_blob": "e65c5ebb29a842ef232218e2d48a6c72a659d529",
+      "sha256": "3420782a6f4156a03ccfdbecfd6cb9dbbe27f47bac1bd329def5d00f015d8374",
+      "audited_targets": [
+        "branchMap_separates",
+        "branchMap_parity",
+        "exists_separating_threshold_map",
+        "bijective_of_separates",
+        "inverse_separates"
+      ],
+      "dependencies": [
+        "CyclicBranchParity"
+      ]
+    },
+    "CubeBranchSinkBridge.lean": {
+      "git_blob": "628d2c559ef6285a8fea81e3c0f6b01b856a056d",
+      "sha256": "1eaa989b37aea3dab413efa48b3848d1ae1e9077675b8077424afc56d51ebaa1",
+      "audited_targets": [
+        "separates_iff_sink",
+        "parity_false_iff_even",
+        "signedScore_eq_neg_score",
+        "signedSum_iff_score",
+        "generic_of_scores_ne_zero"
+      ],
+      "dependencies": [
+        "CubeBranchOutmap",
+        "WeightedSinkProfile"
+      ]
+    },
+    "CyclicBranchBits.lean": {
+      "git_blob": "c3d7b91d99c3d76dbb544f40692b2656b624399e",
+      "sha256": "26f9d9ec94173e92f11f2dd39d238ab1eabc6b20103b460733b5455fd4638773",
+      "audited_targets": [
+        "decode",
+        "separated"
+      ],
+      "dependencies": [
+        "EscapeTranscripts"
+      ]
+    },
+    "CyclicBranchParity.lean": {
+      "git_blob": "f83b02a6e24b8b6f025445739cea6a0d3c2691d5",
+      "sha256": "8e44c9c0f6d52640e638936b504531e0a23a9f176e68efd3e798796615866011",
+      "audited_targets": [
+        "finite_parity",
+        "far_parity",
+        "transcript_parity"
+      ],
+      "dependencies": [
+        "CyclicBranchBits"
+      ]
+    },
+    "EscapeTranscripts.lean": {
+      "git_blob": "140cafb4eea73514970758514923239f8d7b62fd",
+      "sha256": "e71baf9f5e4b926e740809c1f7f0ebb8d485ae7d2dc95ba5452c4ccf0dc6a43e",
+      "audited_targets": [
+        "escaping_separation",
+        "run_far",
+        "excludes_finite"
+      ],
+      "dependencies": [
+        "FoldedTranscripts"
+      ]
+    },
+    "FoldedDrift.lean": {
+      "git_blob": "d7b27d9f7400652a49cf1bf972bb016e44549ef2",
+      "sha256": "cef46b88c364648f15918bd4f527b2c4a3bcae4688e26d9b56d425e81bdc2cac",
+      "audited_targets": [
+        "walk_radius",
+        "walk_nonexpansive",
+        "fixed_iff_drift_nonpos"
+      ],
+      "dependencies": []
+    },
+    "FoldedIntegerWalk.lean": {
+      "git_blob": "35fb043b60bb5c47c4ccc1177094109b6418014a",
+      "sha256": "11167cd993e4224102a8fcc2b42a2689dbcea51752ee09f88f098a9c10021890",
+      "audited_targets": [
+        "walk_nonexpansive",
+        "same_branch",
+        "walk_code",
+        "fixed_unique_of_odd"
+      ],
+      "dependencies": []
+    },
+    "FoldedTranscripts.lean": {
+      "git_blob": "44dc41be1bc581ffaca5cff7cfb3a50e88b7766e",
+      "sha256": "08863c81698224157d95df04906cfe3836aca95898c6a635e577cbe68ec4cfff",
+      "audited_targets": [
+        "finite_separation",
+        "finite_events_of_nonpositive_drift"
+      ],
+      "dependencies": [
+        "FoldedDrift",
+        "WeightedFoldedWalk"
+      ]
+    },
+    "SharpSinkGraphs.lean": {
+      "git_blob": "6d56b2fc338f6514efc508763f16fcf80218ecdc",
+      "sha256": "e7947dbddf78606ffbf3c364c31e6e6b71d0b19f0102243d9bc3cd869e147fa2",
+      "audited_targets": [
+        "square_free_of_separating",
+        "exact_maximum"
+      ],
+      "dependencies": [
+        "SinkGraphExtremum",
+        "WeightedSinkAttainment"
+      ]
+    },
+    "SignedBlocks.lean": {
+      "git_blob": "f5a5ea855d7ff3c62d67e97fdd0079f7b9df258b",
+      "sha256": "c7a1011d47fc388118666ca81377e864599ac8cb067c10c5e795bb66e5eeaa50",
+      "audited_targets": [
+        "cyclic_cut",
+        "expand",
+        "generic_after_contraction"
+      ],
+      "dependencies": [
+        "WeightedFoldedWalk"
+      ]
+    },
+    "SinkBinomial.lean": {
+      "git_blob": "1a60b1e901e8b9f0e7da15b2d25f2e55f12b912f",
+      "sha256": "c8d3e438dc0178e6b24129158597c6e3d4dd7425f01791b1bd98c2c2ec5c6462",
+      "audited_targets": [
+        "folded_degree_law",
+        "degree_law_at_equality",
+        "abs_binomial_moment",
+        "signed_central_upper"
+      ],
+      "dependencies": [
+        "SinkOutmap"
+      ]
+    },
+    "SinkFaces.lean": {
+      "git_blob": "5bf551538b2b0e76f1945b49d0a26a07b60f41e1",
+      "sha256": "917771d34e640b513ae3af8ed3c0860779771a0c1743a2d0c9827c20748e5198",
+      "audited_targets": [
+        "unique_all_patterns",
+        "separates_of_uniqueSinkFaces",
+        "uso_central_moment_upper"
+      ],
+      "dependencies": [
+        "SinkOutmap"
+      ]
+    },
+    "SinkGraphBridge.lean": {
+      "git_blob": "701075cda90cb6e142884fd50de214b4082fdb2d",
+      "sha256": "c87e5472f50acb753677acc340fcd498d384e9d92da1ff48896c8da1bbc2cdb7",
+      "audited_targets": [
+        "graph_le",
+        "graph_free",
+        "graph_degree",
+        "edge_count",
+        "graph_central_upper"
+      ],
+      "dependencies": [
+        "SinkBinomial"
+      ]
+    },
+    "SinkGraphExtremum.lean": {
+      "git_blob": "7a42a4d5003199bbd7a3fcc19e749f6bc6b52f51",
+      "sha256": "45d576e784742b5a687e97e7d46d9d86d885c648060ad8c43c9a95948b484ff8",
+      "audited_targets": [
+        "recover_graph",
+        "central_upper_of_separating_graph",
+        "graph_central_eq_of_uniform",
+        "exists_graph_of_uniform"
+      ],
+      "dependencies": [
+        "SinkGraphBridge",
+        "WeightedSinkProfile"
+      ]
+    },
+    "SinkOutmap.lean": {
+      "git_blob": "3a965fbfea9ededa4d307143434bc584f4989d9d",
+      "sha256": "c74789bbd8378775be25449b49c20ee74105d4d3877718196327a3b0ab19dfd3",
+      "audited_targets": [
+        "separates_symm",
+        "face_unique_sink",
+        "signed_eq_iff",
+        "signed_binomial_upper"
+      ],
+      "dependencies": []
+    },
+    "SinkPerturb.lean": {
+      "git_blob": "d669cb9f2b05347a2de6ab216c450e238b8302ad",
+      "sha256": "8bcd4606ca43da8d7e74370c0b351ea7475754df0a1d9bed7150b4bfc9d8e297",
+      "audited_targets": [
+        "remove_ties",
+        "exact_of_generic"
+      ],
+      "dependencies": [
+        "WeightedSinkProfile"
+      ]
+    },
+    "WeightedFoldedWalk.lean": {
+      "git_blob": "d486ed6ae90dad4d50d0d5626023c5829b60748c",
+      "sha256": "b4b3d28ac6fb0bf39feab2bdbe09a0db25c3360de6a3c6c19514fed5ba27e38c",
+      "audited_targets": [
+        "walk_nonexpansive",
+        "shared_affine",
+        "walk_zero_signed",
+        "fixed_unique"
+      ],
+      "dependencies": []
+    },
+    "WeightedSinkAttainment.lean": {
+      "git_blob": "9ac7d7c042dd74b9a8799459ffdd2a0eaafbb78d",
+      "sha256": "02ad25e038640675089d81d84259e3d44bf30e16b11829157cd68b67708a85b8",
+      "audited_targets": [
+        "generic_weighted_max",
+        "exists_weighted_max"
+      ],
+      "dependencies": [
+        "CubeBranchSinkBridge",
+        "SinkPerturb"
+      ]
+    },
+    "WeightedSinkProfile.lean": {
+      "git_blob": "daf3ad0c79ff740ad14a520af67a2d6a138ac2f1",
+      "sha256": "900c760d91ace83835eb078e79574e0629bdc4cc69724287b774842649a621b5",
+      "audited_targets": [
+        "weighted_upper",
+        "weighted_eq_iff"
+      ],
+      "dependencies": [
+        "SinkOutmap"
+      ]
+    }
+  },
+  "build_order": [
+    "FoldedDrift",
+    "FoldedIntegerWalk",
+    "WeightedFoldedWalk",
+    "SinkOutmap",
+    "FoldedTranscripts",
+    "SignedBlocks",
+    "SinkBinomial",
+    "SinkFaces",
+    "WeightedSinkProfile",
+    "EscapeTranscripts",
+    "SinkGraphBridge",
+    "SinkPerturb",
+    "CyclicBranchBits",
+    "SinkGraphExtremum",
+    "CyclicBranchParity",
+    "CubeBranchOutmap",
+    "CubeBranchSinkBridge",
+    "WeightedSinkAttainment",
+    "SharpSinkGraphs"
+  ],
+  "audited_declarations": 62
+}
