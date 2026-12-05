@@ -57,3 +57,8 @@ This proves (R). With C=floor((2J)^(3/11−ε)) the weighted dyadic block is O(J
 * In this proof only fixed ℓ,r are considered. Bounds in (A) and prefix height comparisons depend on them. The unrestricted three-exponent regime, growing bases, other defects and the all-real derivative root remain open.
 
 The earlier quotient-order Lean helper is running separately. This improved count is a self-reviewed paper proof, not a Lean-certified analytic theorem or an independently reviewed result.
+
+
+## Permutation corollary
+
+For fixed distinct bases 2, ℓ, r the argument also applies with any one of the three exponents as the thin coordinate: use the other two bases in the shortest-relation product and two-dimensional congruence lattice. All height comparisons, smooth divisor counts, quotient index and packing estimates use only fixed multiplicatively independent prime bases, not the parity of the broad bases. Consequently, for each fixed 0<ε<3/11 the reciprocal-log-square sum over positive exponent triples with min(T,b,c) ≤ max(T,b,c)^(3/11−ε) converges, by a union of three thin sectors. This corollary is a paper result, not a checker verdict; it leaves the genuinely three-large-exponent regime open.

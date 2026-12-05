@@ -40,14 +40,15 @@ theorem quotient_exponent_count
         have hi := Finset.mem_Ioc.mp (Finset.mem_filter.mp hc').1
         have heq : c / t * t = c := Nat.div_mul_cancel (hs c hc')
         have hpos : 0 < c / t := by
-          by_contra hh
-          have hz : c / t = 0 := by omega
+          apply Nat.pos_of_ne_zero
+          intro hz
           rw [hz, zero_mul] at heq
-          omega
+          exact (ne_of_gt hi.1) heq.symm
         exact Finset.mem_Ioc.mpr ⟨hpos, Nat.div_le_div_right hi.2⟩
       · intro c hc d hd hcd
         have hc' : c ∈ s := hc
         have hd' : d ∈ s := hd
+        change c / t = d / t at hcd
         calc
           c = c / t * t := (Nat.div_mul_cancel (hs c hc')).symm
           _ = d / t * t := by rw [hcd]

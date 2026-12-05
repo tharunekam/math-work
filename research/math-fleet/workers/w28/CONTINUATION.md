@@ -204,3 +204,8 @@ Read `runs/20261205T0055Z-quotient-incidence/thin-third-exponent-box.md`. The ne
 ## Shortest-relation refinement of the same thin-box count
 
 See `runs/20261205T0055Z-quotient-incidence/shortest-relation-refinement.md`. Averaging inverse shortest two-base modular relation lengths over the candidate primes gives a W^(2/3) bound, improves the count to O(J^(5/3) C^(11/9) log²(2J)) for C≤J^(6/13), and proves restricted summability below exponent 3/11. The singleton and low-rank terms are explicit. The finite check is archived; paper review remains pending. The exact helper run is [47458009445](https://github.com/tharunekam/math-work/actions/runs/47458009445); no verdict yet. MO259626 and MO474969 public reconciliation: PR193436 and proposal189032 both remain open, the pinned canonical root read returned 404, no duplicate filing or exact merge is claimed. See the publication observation in the same run folder.
+
+
+## Quotient helper actual first verdict and repair
+
+Run [47458009445](https://github.com/tharunekam/math-work/actions/runs/47458009445) rejected the standalone source at lines 44 and 53; guard/audit not run. The exact downloaded artifact digest and compressed raw receipt are archived in `runs/20261205T0055Z-quotient-incidence/failed-47458009445.json` and adjacent gzip. The repaired candidate proves quotient positivity by explicit nonzero contradiction and normalizes the injection equality using `change`. The independent expected statement is unchanged. Check the actual retry receipt before making any checked claim. The full root remains open.
