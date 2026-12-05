@@ -70,7 +70,7 @@ theorem physical_frequency (S : Finset Site) (k : ℕ) :
     rw [site_metric, length_inj.eq_iff]
   rw [filters]
 
-private theorem physical_lengths (S : Finset Site) :
+theorem physical_lengths (S : Finset Site) :
     (physical S).offDiag.image (fun p => dist p.1 p.2) = (labels S).image lengthOf := by
   classical
   rw [off_map,map_eq_image,image_image,labels,image_image]
@@ -149,3 +149,4 @@ end Erdos132.LatticeRareExamples
 #print axioms Erdos132.LatticeRareExamples.physical_rare
 #print axioms Erdos132.LatticeRareExamples.exact_counts
 #print axioms Erdos132.LatticeRareExamples.upper_bounds
+#print axioms Erdos132.LatticeRareExamples.physical_lengths
