@@ -1,0 +1,9 @@
+# Exponent-seven next-11 residuals
+
+The numeric proof data are from W43 commit `95984cf19e2e7654163d313ff5c97a2a0fbfc29e` and W99's full corrected replay, with digest `b7e53da27c53e33cfaf4d5cd2d49c2c0067bd8a6a3ec074a4a143daca0f0a387`. The W43 files are under `research/math-fleet/workers/w43/runs/20261204T2012Z-erdos1052-e7/`. Its archive loader is `generator/complete_high_trace.py`. The first archive is `generator/v9_high_100000.tar.gz`, followed in order by the files referenced from `generator/production_v9/deltas/`. Source and archive digests are checked before traversal.
+
+Within W99's generated same-file parent, place `Next11ResidualFragment.lean` after `HighParts10000.lean`. The required ambient declarations are `SevenHigh.St`, `SevenHigh.Ctx`, `SevenHighGlobal.sharpCheck`, `SevenHighGlobal.sharpSound`, `SevenHigh.AutomaticCutoff.tree`, W99's ten-override `W99.High.correctedCut`, and the W99 component definitions. The numerical component lemmas rely on `decide +kernel` and require an independent successful Lean pass.
+
+The 37 residual needs 77 complete component checks and one partial check. Its eight immediate component dependencies are recorded in `next11-subtrees.json`. The 43 residual is already exactly `W99.HighParts.s83C`, with 39 components in its dependency subtree. The two least-count dependency-free arithmetic blocks are `s21T` (2,981 states, under 37) and `s93T` (4,227 states, under 43). These are arithmetic check sizes. The earlier W43 complete mathematical reductions for the seven and five top branches have their separate positive receipts.
+
+`next11_subtrees.py` regenerates the exact slice hashes and local declarations from the W43 linked trace archives, W99's completed replay cache and the W99 block-to-edge map. Run the resumable full verification first when its local cache is absent.

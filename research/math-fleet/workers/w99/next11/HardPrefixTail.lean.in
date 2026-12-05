@@ -1,0 +1,55 @@
+/-- All other continuations of the next-11 prefix are impossible when 17 is absent. -/
+theorem two_states {P : Finset Nat} {a : Nat} (C : Ctx P a)
+    (start : St P [11,7,5,23,137,547] [3] 12) (h17 : 17 ∉ P) :
+    St P left [3] 38 ∨ St P right [3] 44 := by
+  classical
+  by_contra h
+  apply SevenHighStrong.sharpSound C holes ?_ 64 _ _ _ checked start
+  intro X N hn st
+  have cover := List.all_eq_true.mp covered (X,N) hn
+  change (X.contains 17 || (((X,N) == (left,38)) || ((X,N) == (right,44)))) = true at cover
+  simp only [Bool.or_eq_true] at cover
+  rcases cover with hbad | hits
+  · exact h17 (st.1 17 (by simpa using hbad))
+  rcases hits with hl | hr
+  · have he : (X,N)=(left,38) := beq_iff_eq.mp hl
+    rcases Prod.mk.inj he with ⟨rfl,rfl⟩
+    exact h (Or.inl st)
+  · have he : (X,N)=(right,44) := beq_iff_eq.mp hr
+    rcases Prod.mk.inj he with ⟨rfl,rfl⟩
+    exact h (Or.inr st)
+
+theorem canonical_two_states {P : Finset Nat} {a : Nat} (ha : 256≤a) (hodd : a%2=1)
+    (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset Nat))
+    (E : (2^a+1)*256*(∏ p ∈ P,(p+1)) = 2^(a+1)*243*(∏ p ∈ P,p))
+    (pos : insert 11 ({5,7} : Finset Nat) ⊆ P)
+    (neg : ∀ p ∈ P, p < 12 → p ∈ insert 11 ({5,7} : Finset Nat)) (h17 : 17 ∉ P) :
+    St (restore P) left [3] 38 ∨ St (restore P) right [3] 44 := by
+  have C := odd_context ha hodd hP E
+  have limbs (x : Nat) (hx : x ∈ [11,7,5,23,137,547]) : x ∈ restore P := by
+    simp only [List.mem_cons, List.not_mem_nil, or_false] at hx
+    simp only [restore,Finset.mem_insert]
+    rcases hx with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inr (Or.inr (Or.inr (pos (by decide))))
+    · exact Or.inl rfl
+    · exact Or.inr (Or.inl rfl)
+    · exact Or.inr (Or.inr (Or.inl rfl))
+  have state : St (restore P) [11,7,5,23,137,547] [3] 12 := by
+    refine ⟨limbs,by decide,?_,?_⟩
+    · intro x hx
+      have hx3 : x=3 := by simpa using hx
+      simpa only [hx3] using (restored_primes hP).2
+    · intro x hx hlt
+      simp only [restore,Finset.mem_insert] at hx
+      rcases hx with rfl | rfl | rfl | hx <;> try omega
+      have h := neg x hx hlt
+      simp only [Finset.mem_insert,Finset.mem_singleton] at h
+      rcases h with rfl | rfl | rfl <;> decide
+  have h17' : 17 ∉ restore P := by simpa [restore] using h17
+  exact two_states C state h17'
+
+end MathFleet.W99.NextEleven.HardPrefix
+#print axioms MathFleet.W99.NextEleven.HardPrefix.checked
+#print axioms MathFleet.W99.NextEleven.HardPrefix.canonical_two_states
