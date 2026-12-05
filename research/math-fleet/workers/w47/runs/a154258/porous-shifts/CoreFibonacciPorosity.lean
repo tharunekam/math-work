@@ -24,7 +24,7 @@ theorem recurrence_doubles (f : Nat → Nat) (hz : f 0=0)
     (rec : ∀ i, f (i+2)=f i+f (i+1)) : Doubles f := by
   have step (i : Nat) : f i ≤ f (i+1) := by
     cases i with
-    | zero => exact hz ▸ Nat.zero_le _
+    | zero => rw [hz]; exact Nat.zero_le _
     | succ i =>
       change f (i+1) ≤ f (i+2)
       rw [rec i]

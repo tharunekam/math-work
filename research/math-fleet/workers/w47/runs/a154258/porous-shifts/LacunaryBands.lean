@@ -3,6 +3,7 @@ module
 prelude
 public import Init.Data.List.Nat.Range
 public import Init.Data.Nat.Lemmas
+public import Init.Data.Int.Pow
 public import Init.Omega
 import Init.RCases
 
