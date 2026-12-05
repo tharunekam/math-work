@@ -13,7 +13,7 @@ def words : Nat → List (List Bool)
 theorem words_length (m : Nat) : (words m).length=2^m := by
   induction m with
   | zero => rfl
-  | succ m ih => simp [words,ih,Nat.pow_succ]; omega
+  | succ m ih => simp [words,ih,Nat.pow_succ] <;> omega
 
 theorem words_entry {m : Nat} {w : List Bool} (mem : w ∈ words m) : w.length=m := by
   induction m generalizing w with

@@ -16,7 +16,7 @@ def blockCount (w v : List Bool) (L : Int) :=
 private theorem mono {α : Type} (xs : List α) (P Q : α → Bool)
     (imp : ∀ x, P x=true → Q x=true) : (xs.filter P).length≤(xs.filter Q).length := by
   induction xs with
-  | nil => decide
+  | nil => simp
   | cons a xs ih =>
     cases hp : P a <;> cases hq : Q a <;> simp_all [List.filter] <;> omega
 
@@ -34,7 +34,7 @@ theorem blockCount_le_two (w v : List Bool) (len : w.length=v.length) (wv : w≠
       have eq := ht p.1 p.2 st top
       exact decide_eq_true ⟨eq,fun e => st (eq.trans e.symm)⟩)
     have card : (tipPairs.filter Q).length=2 := by cases u <;> decide
-    exact h.trans (by omega)
+    exact Nat.le_trans h (by omega)
   · let Q := fun p : Tip×Tip => decide (p.2=u ∧ p.1≠u)
     have h := mono tipPairs P Q (by
       intro p hp
@@ -42,7 +42,7 @@ theorem blockCount_le_two (w v : List Bool) (len : w.length=v.length) (wv : w≠
       have eq := ht p.1 p.2 st top
       exact decide_eq_true ⟨eq,fun e => st (e.trans eq.symm)⟩)
     have card : (tipPairs.filter Q).length=2 := by cases u <;> decide
-    exact h.trans (by omega)
+    exact Nat.le_trans h (by omega)
 
 def GradeMaximum (m k : Nat) (L : Int) : Prop :=
   ∀ a b : List Bool, a.length=m → b.length=m → ∀ s t : Tip,
