@@ -40,13 +40,7 @@ theorem next_count : sumRep (support : Set ℕ) {horizon} = {next_count} := by
 /-- Every possible continuation retaining this whole support fails at the next row. -/
 theorem cannot_extend (A : Set ℕ) (hA : (support : Set ℕ) ⊆ A) :
     ¬dyadicRow {horizon} (sumRep A {horizon}) := by
-  classical
-  have hmono : sumRep (support : Set ℕ) {horizon} ≤ sumRep A {horizon} := by
-    simp only [sumRep_def]
-    apply Finset.card_le_card
-    intro p hp
-    obtain ⟨hm,hx,hy⟩ := Finset.mem_filter.mp hp
-    exact Finset.mem_filter.mpr ⟨hm,hA hx,hA hy⟩
+  have hmono := sumRep_mono_set hA {horizon}
   rw [next_count] at hmono
   intro hr
   have hu := hr.2

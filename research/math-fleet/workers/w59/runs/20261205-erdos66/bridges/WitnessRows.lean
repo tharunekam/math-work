@@ -7,6 +7,16 @@ open AdditiveCombinatorics Finset
 
 namespace Erdos66Certificates
 
+/-- Enlarging the underlying set cannot destroy an ordered representation. -/
+theorem sumRep_mono_set {A B : Set ℕ} (h : A ⊆ B) (n : ℕ) :
+    sumRep A n ≤ sumRep B n := by
+  classical
+  simp only [sumRep_def]
+  apply Finset.card_le_card
+  intro p hp
+  obtain ⟨hm,ha,hb⟩ := Finset.mem_filter.mp hp
+  exact Finset.mem_filter.mpr ⟨hm,h ha,h hb⟩
+
 private def witnessPairs (S : Finset ℕ) (n : ℕ) : Finset (ℕ × ℕ) :=
   (Finset.HasAntidiagonal.antidiagonal n).filter fun p => p.1 ∈ S ∧ p.2 ∈ S
 
@@ -48,3 +58,5 @@ end Erdos66Certificates
 
 #print axioms Erdos66Certificates.sumRep_finset_row
 #print axioms Erdos66Certificates.sumRep_finset_row_mask
+
+#print axioms Erdos66Certificates.sumRep_mono_set

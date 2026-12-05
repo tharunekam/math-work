@@ -22,7 +22,7 @@ def Fits (fixed : J → Option Bool) (x : J → Bool) : Prop :=
   ∀ j b, fixed j = some b → x j = b
 
 def required (lo hi : I → ℤ) (l u : I → ℕ) : ℤ :=
-  ∑ i : I, (l i : ℤ) * lo i - (u i : ℤ) * hi i
+  ∑ i : I, ((l i : ℤ) * lo i - (u i : ℤ) * hi i)
 
 def weightedCoeff (a : I → J → ℤ) (l u : I → ℕ) (j : J) : ℤ :=
   ∑ i : I, ((l i : ℤ) - (u i : ℤ)) * a i j
@@ -39,11 +39,13 @@ theorem required_le_dot (a : I → J → ℤ) (lo hi : I → ℤ) (l u : I → �
     required lo hi l u ≤ dot (weightedCoeff a l u) x := by
   calc
     _ ≤ ∑ i : I, ((l i : ℤ) - (u i : ℤ)) * dot (a i) x := by
+      unfold required
       apply Finset.sum_le_sum
       intro i _
       have hl := mul_le_mul_of_nonneg_left (h i).1 (Int.natCast_nonneg (l i))
       have hu := mul_le_mul_of_nonneg_left (h i).2 (Int.natCast_nonneg (u i))
-      linarith only [hl, hu]
+      rw [sub_mul]
+      exact sub_le_sub hl hu
     _ = _ := by
       unfold dot weightedCoeff
       simp only [Finset.mul_sum, Finset.sum_mul, mul_assoc]
@@ -94,6 +96,7 @@ instance validDecidable (a : I → J → ℤ) (lo hi : I → ℤ) (t : Tree I J)
     (fixed : J → Option Bool) : Decidable (Valid a lo hi t fixed) :=
   decideValid a lo hi t fixed
 
+omit [Fintype J] in
 private theorem fits_update (fixed : J → Option Bool) (x : J → Bool)
     (h : Fits fixed x) (j : J) (b : Bool) (hj : x j = b) :
     Fits (Function.update fixed j (some b)) x := by

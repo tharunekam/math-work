@@ -11,15 +11,6 @@ def singletonEnvelope (base pool rows : Finset ℕ) (upper : ℕ → ℕ) : Fins
   base ∪ pool.filter fun x => ∀ n ∈ rows,
     ((insert x base).filter fun a => a ≤ n ∧ n-a ∈ insert x base).card ≤ upper n
 
-private theorem monotone_row {A B : Set ℕ} (h : A ⊆ B) (n : ℕ) :
-    sumRep A n ≤ sumRep B n := by
-  classical
-  simp only [sumRep_def]
-  apply Finset.card_le_card
-  intro p hp
-  obtain ⟨hs,ha,hb⟩ := Finset.mem_filter.mp hp
-  exact Finset.mem_filter.mpr ⟨hs,h ha,h hb⟩
-
 /-- Any extension with the specified upper bounds lies inside the envelope. -/
 theorem subset_singletonEnvelope {base pool rows : Finset ℕ} {upper : ℕ → ℕ} {A : Set ℕ}
     (keeps : (base : Set ℕ) ⊆ A) (allowed : A ⊆ ((base ∪ pool : Finset ℕ) : Set ℕ))
@@ -40,7 +31,7 @@ theorem subset_singletonEnvelope {base pool rows : Finset ℕ} {upper : ℕ → 
         exact hx
       · exact keeps h
     rw [← sumRep_finset_row]
-    exact (monotone_row included n).trans (ceilings n hn)
+    exact (sumRep_mono_set included n).trans (ceilings n hn)
 
 /-- A row below its floor even in the maximal envelope precludes a completion. -/
 theorem no_completion_of_singletonEnvelope_deficit (base pool rows : Finset ℕ)
@@ -51,7 +42,7 @@ theorem no_completion_of_singletonEnvelope_deficit (base pool rows : Finset ℕ)
   rintro ⟨A,keeps,allowed,bounds⟩
   have sub : A ⊆ (singletonEnvelope base pool rows upper : Set ℕ) :=
     subset_singletonEnvelope keeps allowed (fun m hm => (bounds m hm).2)
-  exact (not_lt_of_ge ((bounds n hn).1.trans (monotone_row sub n))) deficit
+  exact (not_lt_of_ge ((bounds n hn).1.trans (sumRep_mono_set sub n))) deficit
 
 end Erdos66Certificates
 
