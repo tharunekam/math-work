@@ -18,6 +18,7 @@ def ColumnBasis (A : R → C → ℤ) (S J : Finset C) : Prop :=
 def contract (A : R → C → ℤ) (i : R) (b : C) (r : R) (c : C) : ℤ :=
   A r c - A i b * A i c * A r b
 
+omit [DecidableEq C] in
 theorem eval_contract (A : R → C → ℤ) (i : R) (b : C) (J : Finset C)
     (w : C → ℤ) (r : R) :
     eval (contract A i b) J w r = eval A J w r - A i b * eval A J w i * A r b := by
@@ -37,7 +38,7 @@ private theorem eval_assign (A : R → C → ℤ) {J : Finset C} {b : C} (hb : b
     (w : C → ℤ) (v : ℤ) (r : R) :
     eval A (insert b J) (fun c => if c = b then v else w c) r = v * A r b + eval A J w r := by
   rw [eval_insert A hb]
-  simp only [if_pos rfl]
+  simp only
   congr 1
   apply Finset.sum_congr rfl
   intro c hc
@@ -97,6 +98,49 @@ theorem lift_contracted_basis {A : R → C → ℤ} {S J : Finset C} {i : R} {b 
     · exact vanish c hj
 
 
+omit [DecidableEq C] in
+/-- Every vector in the original integral image has a unique coefficient
+function on the chosen indices, extended by zero away from the basis. -/
+theorem ColumnBasis.unique_coordinates {A : R → C → ℤ} {S J : Finset C}
+    (basis : ColumnBasis A S J) (v : C → ℤ) :
+    ∃! w : C → ℤ, (∀ c, c ∉ J → w c = 0) ∧ ∀ r, eval A J w r = eval A S v r := by
+  classical
+  obtain ⟨_,span,indep⟩ := basis
+  let p (c : C) : C → ℤ := if h : c ∈ S then Classical.choose (span c h) else 0
+  have valid (c : C) (hc : c ∈ S) (r : R) : eval A J (p c) r = A r c := by
+    simpa [p,hc] using Classical.choose_spec (span c hc) r
+  let w (j : C) : ℤ := if j ∈ J then ∑ c ∈ S, v c * p c j else 0
+  have outside (j : C) (hj : j ∉ J) : w j = 0 := by simp [w,hj]
+  have represents (r : R) : eval A J w r = eval A S v r := by
+    calc
+      eval A J w r = ∑ j ∈ J, ∑ c ∈ S, v c * (p c j * A r j) := by
+        apply Finset.sum_congr rfl
+        intro j hj
+        simp only [w, if_pos hj, Finset.sum_mul, mul_assoc]
+      _ = ∑ c ∈ S, v c * eval A J (p c) r := by
+        rw [Finset.sum_comm]
+        apply Finset.sum_congr rfl
+        intro c _
+        unfold eval
+        rw [Finset.mul_sum]
+      _ = eval A S v r := by
+        apply Finset.sum_congr rfl
+        intro c hc
+        rw [valid c hc]
+  refine ⟨w,⟨outside,represents⟩,?_⟩
+  rintro z ⟨zo,zr⟩
+  have rel (r : R) : eval A J (fun j => z j - w j) r = 0 := by
+    calc
+      _ = eval A J z r - eval A J w r := by
+        simpa only [eval,sub_mul,Finset.sum_sub_distrib]
+      _ = 0 := by rw [zr,represents,sub_self]
+  have eq := indep _ rel
+  funext c
+  by_cases hc : c ∈ J
+  · have e := eq c hc
+    exact sub_eq_zero.mp e
+  · rw [zo c hc,outside c hc]
+
 section Sparse
 
 variable [DecidableEq R]
@@ -118,6 +162,7 @@ def Edge (f : R → ℤ) : Prop :=
 
 private def remove (i : R) (p x : R → ℤ) (r : R) : ℤ := x r - p i * x i * p r
 
+omit [DecidableEq R] in
 private theorem remove_add (i : R) (p x y : R → ℤ) :
     remove i p (x+y) = remove i p x + remove i p y := by
   funext r
@@ -136,7 +181,6 @@ private theorem remove_axis_pivot {i j : R} (hij : i ≠ j) {a : ℤ} (ha : Sign
   all_goals by_cases ri : r = i
   all_goals by_cases rj : r = j
   all_goals simp_all [remove,axis]
-  all_goals ring
 
 private theorem remove_atom {i j : R} (hij : i ≠ j) {a b : ℤ} (ha : Sign a) (hb : Sign b)
     {x : R → ℤ} (hx : Atom x) : Atom (remove i (axis i a + axis j b) x) := by
@@ -154,6 +198,7 @@ private theorem remove_atom {i j : R} (hij : i ≠ j) {a b : ℤ} (ha : Sign a) 
       all_goals norm_num [Sign]
     · exact Or.inr ⟨k,t,ht,remove_axis_other i k _ t hk⟩
 
+omit [DecidableEq C] in
 /-- The whole enlarged sparse class is closed under contraction of a
 two-row signed unit column, including the parallel-edge coincidence cases. -/
 theorem twoSparse_contract {A : R → C → ℤ} {i j : R} {b c : C} {a d : ℤ}
@@ -192,6 +237,7 @@ private theorem nonedge_single {f : R → ℤ} (hc : TwoSparse f) (no : ¬Edge f
       · exact (no ⟨i,j,a,b,h,ha,hb,rfl⟩).elim
 
 
+omit [DecidableEq R] in
 private theorem lift_singleton_basis {A : R → C → ℤ} {S J : Finset C} {b : C} {i : R}
     (hb : b ∈ S) (nz : A i b ≠ 0)
     (mult : ∀ c ∈ S, A i c ≠ 0 → ∃ t : ℤ, ∀ r, t * A r b = A r c)
@@ -349,6 +395,64 @@ theorem twoSparse_columnBasis [Fintype R] (A : R → C → ℤ) (S : Finset C)
     (sparse : ∀ c ∈ S, TwoSparse (fun r => A r c)) :
     ∃ J, ColumnBasis A S J :=
   chooseOnRows _ Finset.univ S A (le_refl _) (fun r _ _ _ => Finset.mem_univ r) sparse
+
+
+/-- Ordinary signed-unit incidence columns of support at most two are admissible. -/
+theorem twoSparse_of_card_le_two [Fintype R] (f : R → ℤ)
+    (sg : ∀ r, f r ≠ 0 → Sign (f r))
+    (degree : (Finset.univ.filter (fun r => f r ≠ 0)).card ≤ 2) :
+    TwoSparse f := by
+  classical
+  let S := Finset.univ.filter fun r => f r ≠ 0
+  have mem (r : R) : r ∈ S ↔ f r ≠ 0 := by simp [S]
+  by_cases ne : S.Nonempty
+  · obtain ⟨i,hi⟩ := ne
+    have gi := sg i ((mem i).mp hi)
+    by_cases two : (S.erase i).Nonempty
+    · have size : (S.erase i).card = 1 := by
+        have pos := Finset.card_pos.mpr two
+        rw [Finset.card_erase_of_mem hi] at pos ⊢
+        change S.card ≤ 2 at degree
+        omega
+      obtain ⟨j,seteq⟩ := Finset.card_eq_one.mp size
+      have hj : j ∈ S.erase i := seteq ▸ Finset.mem_singleton_self j
+      obtain ⟨ji,js⟩ := Finset.mem_erase.mp hj
+      refine ⟨axis i (f i),axis j (f j),Or.inr ⟨i,_,gi,rfl⟩,Or.inr ⟨j,_,sg j ((mem j).mp js),rfl⟩,?_⟩
+      funext r
+      by_cases ri : r=i
+      · subst r
+        simp [axis,ji.symm]
+      · by_cases rj : r=j
+        · subst r
+          simp [axis,ji]
+        · have z : f r = 0 := by
+            by_contra h
+            have hr := Finset.mem_erase.mpr ⟨ri,(mem r).mpr h⟩
+            exact rj (Finset.mem_singleton.mp (seteq ▸ hr))
+          simp [axis,ri,rj,z]
+    · refine ⟨axis i (f i),0,Or.inr ⟨i,_,gi,rfl⟩,Or.inl rfl,?_⟩
+      funext r
+      by_cases ri : r=i
+      · subst r
+        simp [axis]
+      · have z : f r = 0 := by
+          by_contra h
+          exact two ⟨r,Finset.mem_erase.mpr ⟨ri,(mem r).mpr h⟩⟩
+        simp [axis,ri,z]
+  · refine ⟨0,0,Or.inl rfl,Or.inl rfl,?_⟩
+    funext r
+    have h : f r = 0 := by
+      by_contra nz
+      exact ne ⟨r,(mem r).mpr nz⟩
+    simpa using h
+
+/-- In particular no primitivity hypothesis is needed to select actual
+columns from a finite signed incidence matrix of column degree at most two. -/
+theorem degree_two_columnBasis [Fintype R] (A : R → C → ℤ) (S : Finset C)
+    (signs : ∀ c ∈ S, ∀ r, A r c ≠ 0 → Sign (A r c))
+    (degree : ∀ c ∈ S, (Finset.univ.filter (fun r => A r c ≠ 0)).card ≤ 2) :
+    ∃ J, ColumnBasis A S J :=
+  twoSparse_columnBasis A S (fun c hc => twoSparse_of_card_le_two _ (signs c hc) (degree c hc))
 
 end Sparse
 
