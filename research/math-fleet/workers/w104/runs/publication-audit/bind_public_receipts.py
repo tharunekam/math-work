@@ -1,6 +1,7 @@
 """Bind exact input files to every matching signed receipt through a fixed public ledger head."""
 import argparse
 import hashlib
+import http.client
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -17,7 +18,7 @@ def get_page(after, limit):
         try:
             with urlopen(Request(url, headers={"User-Agent": "Open-Math-Research"}), timeout=35) as rt:
                 return json.load(rt)
-        except (ValueError, OSError):
+        except (ValueError, OSError, http.client.HTTPException):
             if attempt == 3:
                 raise
             time.sleep(2**attempt)
@@ -27,18 +28,28 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--bindings", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     candidates = {}
     for path in args.bindings:
         packet = json.loads(path.read_bytes())
         rows = packet.get("rows", packet.get("sources")) if isinstance(packet, dict) else packet
         candidates.update({row["path"]: row for row in rows})
+    bindings = sorted((p, r["blob"], r["sha256"]) for p,r in candidates.items())
+    binding_sha = hashlib.sha256(json.dumps(bindings,separators=(",",":")).encode()).hexdigest()
     head = get_page(0, 1)["head"]
     count = 0
     previous = "0" * 64
     matches = []
+    if args.resume and args.output.is_file():
+        prior = json.loads(args.output.read_bytes())
+        if prior.get("input_sha256") != binding_sha:
+            raise ValueError("prior checkpoint tracks different source bindings")
+        count, previous, matches = prior["head_seq"], prior["head_sha256"], prior["matches"]
+        if count > head["seq"]:
+            raise ValueError("public ledger head predates prior authenticated checkpoint")
     with ThreadPoolExecutor(max_workers=3) as pool:
-        pages = pool.map(lambda i: get_page(i, 1000), range(0,head["seq"],1000))
+        pages = pool.map(lambda i: get_page(i, 1000), range(count,head["seq"],1000))
         for page in pages:
             for entry in page["receipts"]:
                 if count == head["seq"]:
@@ -61,8 +72,11 @@ def main():
     if count != head["seq"] or previous != head["hash"]:
         raise ValueError("cannot authenticate the entire advertised public ledger")
     report = {"as_of": datetime.now(timezone.utc).isoformat(), "head_seq": count,
-              "head_sha256": previous, "checked_inputs": len(candidates), "matches": matches}
-    args.output.write_text(json.dumps(report,indent=2)+"\n")
+              "head_sha256": previous, "checked_inputs": len(candidates), "input_sha256": binding_sha,
+              "matches": matches}
+    staging = args.output.with_suffix(".partial")
+    staging.write_text(json.dumps(report,indent=2)+"\n")
+    staging.replace(args.output)
     print(count,len(matches),len({r["path"] for r in matches if r["matches_source"]}),flush=True)
 
 

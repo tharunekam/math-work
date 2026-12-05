@@ -84,19 +84,40 @@ def main():
     ap.add_argument('source',type=Path);ap.add_argument('--out',type=Path,required=True)
     ap.add_argument('--lean',type=Path,required=True);ap.add_argument('--split-limit',type=int,default=2)
     cfg=ap.parse_args();cfg.out.mkdir(parents=True,exist_ok=True)
+    receipt=cfg.out/'segmented-geometry.json'
+    prior=json.loads(receipt.read_bytes()) if receipt.is_file() else {"independent_modules":[]}
+    previously={row["module"]:row for row in prior["independent_modules"] if row.get("exit")==0}
     report=build_modules(cfg.source,cfg.out,cfg.split_limit)
     lean=cfg.lean.resolve()
     report['version']=subprocess.check_output([str(lean),'--version'],text=True).strip()
     if '819816b2' not in report['version']:raise ValueError('pinned toolchain required')
     for row in report['independent_modules']:
         name=row['module'];start=time.monotonic()
+        imports=[l.split()[1] for l in (cfg.out/(name+'.lean')).read_text().splitlines() if l.startswith('import ')]
+        dependencies={}
+        for dep in imports:
+            local=cfg.out/(dep+'.olean')
+            source=local if local.is_file() else cfg.source.parent/(dep+'.olean')
+            dependencies[dep]=hashlib.sha256(source.read_bytes()).hexdigest()
+        row['imports_sha256']=dependencies
+        artifact=cfg.out/(name+'.olean')
+        earlier=previously.get(name,{})
+        if (prior.get('version')==report['version'] and earlier.get('sha256')==row['sha256'] and
+                earlier.get('imports_sha256')==dependencies and artifact.is_file() and
+                earlier.get('olean_sha256')==hashlib.sha256(artifact.read_bytes()).hexdigest()):
+            row.update(earlier)
+            continue
         pr=subprocess.run([str(lean),'-j1','-M','1100','-o',name+'.olean',name+'.lean'],cwd=cfg.out,
                           env={**os.environ,'LEAN_PATH':os.pathsep.join([str(cfg.out.resolve()),str(cfg.source.parent.resolve())])},
                           capture_output=True)
         row.update({'exit':pr.returncode,'wall_seconds':round(time.monotonic()-start,3),
                     'output':(pr.stdout+pr.stderr).decode()})
+        if pr.returncode==0:
+            row['olean_sha256']=hashlib.sha256(artifact.read_bytes()).hexdigest()
         print(name,pr.returncode,row['wall_seconds'],flush=True)
-        (cfg.out/'segmented-geometry.json').write_text(json.dumps(report,indent=2)+'\n')
+        staged=receipt.with_suffix('.tmp')
+        staged.write_text(json.dumps(report,indent=2)+'\n')
+        staged.replace(receipt)
         if pr.returncode or 'sorryAx' in row['output']:raise ValueError(row)
 
 
