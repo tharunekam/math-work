@@ -48,14 +48,14 @@ private noncomputable def coord {m : ℕ} (i : Index m) : Plane := embed (code m
 private theorem sq {m : ℕ} (i j : Index m) : (dist (coord i) (coord j))^2=(N (i,j) : ℝ) :=
   (embed_norm _ _).symm
 
-private theorem realizes (m k : ℕ) (valid : k≤m) :
+private theorem realizes (m k : ℕ) (valid : k ≤ m) :
     ∃ p : Index m × Index m, N p ≠ 0 ∧ grade (N p)=k := by
   obtain ⟨w,v,s,t,hw,hv,nz,g⟩ := exists_grade m k valid
   obtain ⟨i,hi⟩ := word_model w hw s
   obtain ⟨j,hj⟩ := word_model v hv t
   exact ⟨(i,j),by simpa [N,hi,hj] using nz,by simpa [N,hi,hj] using g⟩
 
-private theorem grade_yields_rare (m k : ℕ) (valid : k≤m) :
+private theorem grade_yields_rare (m k : ℕ) (valid : k ≤ m) :
     ∃ d ∈ rareDistances (sites m), grade ⌊d^2⌋=k := by
   classical
   let V : Finset ℤ := ((univ : Finset (Index m × Index m)).image N).filter (fun n => n≠0 ∧ grade n=k)
@@ -113,7 +113,7 @@ private theorem grade_yields_rare (m k : ℕ) (valid : k≤m) :
         have z := (candidate i l (mem_filter.mp hl).2).1
         exact Prod.ext (List.ofFn_inj.mp (w.trans z.symm)) eq
     have total := ((card_le_card sub).trans card_image_le).trans choices
-    simpa using total
+    simpa [coord] using total
   refine ⟨d,mem_filter.mpr ⟨Occ,realized Occ,multiplicity_row_bound _ _ rows⟩,?_⟩
   rwa [dsq,Int.floor_intCast]
 
@@ -122,7 +122,7 @@ theorem many_rare (m : ℕ) : m+1 ≤ (rareDistances (sites m)).card := by
   classical
   have sub : range (m+1) ⊆ (rareDistances (sites m)).image (fun d => grade ⌊d^2⌋) := by
     intro k hk
-    have below : k<m+1 := mem_range.mp hk
+    have below : k < m+1 := mem_range.mp hk
     obtain ⟨d,hd,eq⟩ := grade_yields_rare m k (by omega)
     exact mem_image.mpr ⟨d,hd,eq⟩
   simpa using (card_le_card sub).trans card_image_le
