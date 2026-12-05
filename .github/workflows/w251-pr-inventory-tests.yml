@@ -3,14 +3,22 @@ name: Test open PR path inventory
   push:
     branches: ['research/math-fleet/w251']
     paths:
-      - 'research/math-fleet/workers/w251/open-pr-inventory/*.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/index.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check_empty_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/verify_empty_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/verify_fang_paths.py'
+      - 'research/math-fleet/workers/w251/open-pr-inventory/check_fang_paths.py'
       - '.github/workflows/w251-pr-inventory-tests.yml'
 permissions:
   contents: read
+concurrency:
+  group: w251-inventory-native-unit-tests
+  cancel-in-progress: true
 jobs:
   check:
     if: github.repository == 'tharunekam/math-work'
-    runs-on: ubuntu-24.04
+    runs-on: macos-15
     timeout-minutes: 10
     env:
       INVENTORY: research/math-fleet/workers/w251/open-pr-inventory
@@ -33,3 +41,4 @@ jobs:
           set -euo pipefail
           python3 -I "lane/$INVENTORY/check.py"
           python3 -I "lane/$INVENTORY/check_empty_paths.py" auditor "lane/$INVENTORY/verify_empty_paths.py"
+          python3 -I "lane/$INVENTORY/check_fang_paths.py" auditor "lane/$INVENTORY/verify_empty_paths.py" "lane/$INVENTORY/verify_fang_paths.py"
