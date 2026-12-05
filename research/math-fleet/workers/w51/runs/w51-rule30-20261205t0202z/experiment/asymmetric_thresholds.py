@@ -21,7 +21,7 @@ def next_sets():
     return edges
 
 
-def certify(gaps, edges):
+def build_layers(gaps, edges):
     universe = frozenset(range(1 << WIDTH))
     def step(states, c):
         return frozenset.union(*(edges[c][s] for s in states))
@@ -46,6 +46,11 @@ def certify(gaps, edges):
         if target == stages[-1]:
             break
         stages.append(target)
+    return words, stages, layers
+
+
+def certify(gaps, edges):
+    words, stages, layers = build_layers(gaps, edges)
     masked = [[sorted({int(c) | (s & 1) for s in states})
                for c, states in zip(w, row)] for row, w in zip(layers[-1], words)]
     idle = sorted({s & 1 for s in stages[-1]})
