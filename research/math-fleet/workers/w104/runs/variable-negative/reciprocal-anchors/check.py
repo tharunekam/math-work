@@ -21,8 +21,11 @@ with zipfile.ZipFile(archive) as z:
             assert row['sha256']==sha((root/'checker/statements/oeis-a401119.lean').read_bytes())
 prior=[str(Path(x).resolve()) for x in os.environ.get('LEAN_PATH','').split(os.pathsep) if x]
 env=dict(os.environ);env['LEAN_PATH']=os.pathsep.join([str(obj),*prior])
-names=['SevenAnchor','MidpointAnchor','SevenCanonical','MidpointCanonical','Reimport']
-for name in names[:-1]:shutil.copyfile(packet/'modules'/(name+'.lean'),obj/(name+'.lean'))
+subprocess.run(['python3',str(packet/'segment.py'),str(obj)],check=True)
+shutil.copyfile(packet/'DescentSteps.lean',obj/'DescentSteps.lean')
+for name in ['SevenCanonical','MidpointCanonical']:
+    shutil.copyfile(packet/'modules'/(name+'.lean'),obj/(name+'.lean'))
+names=(obj/'order.txt').read_text().splitlines()+['SevenCanonical','MidpointCanonical','Reimport']
 (obj/'Reimport.lean').write_text('import SevenCanonical\nimport MidpointCanonical\n#print axioms MathFleet.W104.DescentSeven.original_field_six\n#print axioms MathFleet.W104.DescentMidpoint.original_field_six\n')
 records=[]
 for name in names:

@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/w104-reciprocal-anchors.yml'
       - 'research/math-fleet/workers/w104/runs/variable-negative/reciprocal-anchors/check.py'
+      - 'research/math-fleet/workers/w104/runs/variable-negative/reciprocal-anchors/segment.py'
+      - 'research/math-fleet/workers/w104/runs/variable-negative/reciprocal-anchors/DescentSteps.lean'
       - 'research/math-fleet/workers/w104/runs/variable-negative/reciprocal-anchors/modules/*.lean'
 concurrency:
   group: w104-reciprocal-norm-anchors
@@ -76,3 +78,4 @@ jobs:
           name: w104-reciprocal-anchors-${{ github.sha }}
           path: anchor-evidence/
           if-no-files-found: error
+
