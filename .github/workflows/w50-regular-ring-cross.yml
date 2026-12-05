@@ -19,7 +19,7 @@ jobs:
     timeout-minutes: 90
     concurrency:
       group: w50-regular-ring-cross-${{ matrix.runner }}
-      cancel-in-progress: false
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: tharunekam/math-work
-          ref: 0b16e72b048cdc21e79b5942ace5045d6e0a3584
+          ref: 25626f51de722ee8ac9c6ceddcceff2d0137fde6
           path: fleet
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132
