@@ -124,8 +124,17 @@ theorem leaf_count_lower {S : Finset Plane} {d : ℝ} (hd : 0<d)
     (rk : (upper S d).card≤1) {v : Plane} (vS : v∈S) (inn : Inner S v) :
     (neighbors S d v).card-2≤((neighbors S d v).filter (fun z => neighbors S d z={v})).card := by
   classical
-  have h := nonleaf_blue_degree hd rk vS inn
-  have split := card_filter_add_card_filter_not (s:=neighbors S d v) (fun z => neighbors S d z={v})
+  let B := neighbors S d v
+  let L := B.filter (fun z => neighbors S d z={v})
+  have contained : L ⊆ B := filter_subset _ _
+  have small : (B \ L).card≤2 := by
+    apply le_trans _ (nonleaf_blue_degree hd rk vS inn)
+    apply card_le_card
+    intro z hz
+    obtain ⟨inB,outside⟩ := mem_sdiff.mp hz
+    exact mem_filter.mpr ⟨inB,fun eq => outside (mem_filter.mpr ⟨inB,eq⟩)⟩
+  have split : (B \ L).card+L.card=B.card := card_sdiff_add_card_eq_card contained
+  change B.card-2≤L.card
   omega
 
 /-- In a minimum-blue-degree-two configuration, an inner vertex has
