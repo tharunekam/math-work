@@ -20,6 +20,8 @@ MODULES = {
     "RamseySwitchParity": 2,
     "AsymmetricAlgebra": 4,
     "Support": 4,
+    "ExtensionPatterns": 5,
+    "RamseyPairExtension": 4,
     "ConferenceBound": 4,
     "AsymmetricRamsey": 4,
     "RamseyCertificate": 4,

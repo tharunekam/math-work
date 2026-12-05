@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w16-native-ramsey-switch.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyNativeSwitch.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseyPairExtension.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySaturatedSwitch.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySwitchOddDegree.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/RamseySwitchParity.lean'
@@ -74,7 +75,8 @@ jobs:
           cp "prerequisite/$RESEARCH/checkpoints/asymmetric/AsymmetricRamsey.lean" "stage/AsymmetricRamsey.lean"
           cp "prerequisite/$RESEARCH/RamseyCertificate.Checkpoint1.lean" "stage/RamseyCertificate.lean"
           cp "prerequisite/$RESEARCH/checkpoints/asymmetric/RamseyDegreeWindow.lean" "stage/RamseyDegreeWindow.lean"
-          for mod in RamseyInducedBias RamseyWelch RamseyWelchFour RamseyWelchCells RamseyHadamardSwitch RamseyHadamardOrbit RamseySwitchOddDegree RamseySwitchParity RamseyNativeSwitch RamseySaturatedSwitch; do
+          cp "prerequisite/$RESEARCH/ExtensionPatterns.lean" stage/ExtensionPatterns.lean
+          for mod in RamseyPairExtension RamseyInducedBias RamseyWelch RamseyWelchFour RamseyWelchCells RamseyHadamardSwitch RamseyHadamardOrbit RamseySwitchOddDegree RamseySwitchParity RamseyNativeSwitch RamseySaturatedSwitch; do
             cp "evidence/$RESEARCH/checkpoints/binary_local/$mod.lean" stage/
           done
           sha256sum stage/*.lean > results/source.sha256
