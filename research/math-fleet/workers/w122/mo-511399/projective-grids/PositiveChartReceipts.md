@@ -1,0 +1,9 @@
+# Positive-anchor searches
+
+For the eleven five-mark sources in models.json, the first 40 group abscissas of signed radius two (sorted by height, including all translations by rational 2-torsion) give 10,568 primitive charts at target bound ax≤70 and middle coefficient gap≤900. An exact modular screen through x=12,000 tested 994,774 surviving squares. Projection by the generalized Pell equation through x=10^250 on all 589 multi-input screen hits tested 549,457 norm candidates. Projection through x=10^120 on the remaining 9,979 tested 2,212,424 norm candidates. Numbers with one, two, three, four and five positive square inputs were 9,940, 572, 42, 3 and 11. All five-mark examples were previously known.
+
+The 84 four-mark sources in fourmarks-projective-three-src.json used the first 28 group abscissas, ax≤45 and middle gap≤900. There were 20,816 new charts after removing the first family; 20,647 also lie outside the 16,032 original census. A modular screen through x=16,000 tested 2,748,177 roots and returned 1,046 multi-input candidates. Every one was projected exactly through x=10^350. Counts with two, three and four inputs were respectively 892, 81, 73. The lower-height singleton projections on these 20,647 charts were interrupted before a final receipt.
+
+For row triple A,B,C at u, write h/d=(B−A)(1+Cu)/((C−A)(1+Bu)) in lowest terms, 0<h<d. In target chart with smallest coefficient a, anchor x, and middle gap j, put U=1+ax, E=hU−(d−h)xj. The unique possible largest gap is k=dUj/E when E>0. Its cubic square criterion is that hE be a square, since (1+ax)(1+(a+j)x)(1+(a+k)x)=hU²(U+xj)²/E. The inner lower cutoff follows from E≤Uj(U+xj). For an integral target with g=gcd(j(U+kx),k(U+jx)), reducing the displayed ratio gives E=jU(U+xj)/g.
+
+Use originalCharts(models,cap,gap,count) to generate the indicated positive models and sieveRecords(models,height) for the modular screen. Additional point ledgers are being independently regenerated.
