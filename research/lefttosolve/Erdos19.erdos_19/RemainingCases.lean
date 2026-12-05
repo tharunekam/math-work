@@ -15,6 +15,7 @@ limitations under the License.
 -/
 import DensityConfigurations
 import NonuniformConfigurations
+import VariableRange
 
 /-!
 The remaining cases of the original Erdős 19 statement after the two coloring criteria.
@@ -30,12 +31,12 @@ def DensityCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
       (C.sharedSet.card - 1 - t) * (r * r) <
         (2 * n - t) * (n + 1 - ((n - 1) / (r - 1) + (r - 1) * (r - 1)))
 
-/-- The criterion permitting several shared-vertex multiplicities. -/
+/-- Either the three-line obstruction or the second-moment density test may
+apply at each of the permitted shared-vertex multiplicities. -/
 def RankRangeCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
   ∃ r R : ℕ, 2 ≤ r ∧
     (∀ v ∈ C.sharedSet, r ≤ (cliqueSupport C v).card ∧ (cliqueSupport C v).card ≤ R) ∧
-    ∀ t, r ≤ t → t ≤ R →
-      C.sharedSet.card + 2 * ((n - 1) / (t - 1) + (t - 1) * (t - 1)) + t * t ≤ 3 * n
+    ∀ t, r ≤ t → t ≤ R → admissibleRank n C.sharedSet.card t
 
 /-- A proof on the cases outside both ranges suffices for the exact upstream
 statement. This theorem assumes that remaining mathematical obligation. -/
@@ -54,7 +55,7 @@ theorem solution_of_remaining
     exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega)) (cutoff t lo hi)
   by_cases bounded : RankRangeCovered C
   · obtain ⟨r, R, hr, ranks, limit⟩ := bounded
-    exact nonuniform_configuration_chromaticNumber C hr ranks limit
+    exact rankwise_density_chromaticNumber C hr ranks limit
   exact finish V n C dense bounded
 
 end Erdos19Packing
