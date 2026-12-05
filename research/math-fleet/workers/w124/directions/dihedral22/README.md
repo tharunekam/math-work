@@ -107,5 +107,5 @@ formula and the bound of 16 fixed points for any nonidentity automorphism
 give at most (66+16(|V|−1))/|V| <17 orbits. This contradiction proves
 K=1, and hence G=P has order exactly 11.
 
-Reference for Burnside transfer: P. Flavell, *An introduction to fusion
-systems*, Theorem 3.8, https://web.mat.bham.ac.uk/P.J.Flavell/fusion.pdf .
+Reference for Burnside transfer: P. Flavell, *An introduction to transfer and fusion
+in finite groups*, Theorem 3.8, https://web.mat.bham.ac.uk/P.J.Flavell/fusion.pdf .

@@ -1,0 +1,99 @@
+#include "four.hpp"
+#include <limits>
+
+using Vec=std::array<int,4>;
+struct Domain {int vector;Mask shapes;};
+struct Exhaust {
+    Lift lift;
+    std::vector<Vec> vectors{{0,0,0,0}};
+    std::vector<std::uint16_t> delta;
+    std::array<int,6> assigned{};
+    std::array<std::uint64_t,7> reached{};
+    int n=0,left=-1,right=-1,first_shape;
+    Exhaust(const Profile& p,std::string output,int shape):lift(p,std::move(output)),first_shape(shape){
+        for(int a=1;a<11;a++)for(int b=1;b<11;b++)for(int c=1;c<11;c++){
+            if(a!=b&&b!=c&&a!=c)vectors.push_back({0,a,b,c});
+        }
+        n=vectors.size();delta.resize(n*n);
+        for(int i=0;i<n;i++)for(int j=0;j<n;j++){
+            Mask seen=0;for(int k=0;k<4;k++)seen|=bit(mod(vectors[j][k]-vectors[i][k]));
+            delta[i*n+j]=__builtin_popcount(seen)==4?full^seen:0;
+        }
+        // Choose the tightest pair as measured over all 120 distinct masks
+        // from four normalized transversal differences (including zero).
+        std::uint64_t best=std::numeric_limits<std::uint64_t>::max();
+        for(auto& pair:lift.pairs){
+            std::uint64_t good=0;
+            for(Mask target=0;target<=full;target++){
+                if((target&1)||__builtin_popcount(target)!=7)continue;
+                for(int x=0;x<20;x++)good+=__builtin_popcount(pair.neighbors(target,x));
+            }
+            if(good<best){best=good;left=pair.i;right=pair.j;}
+        }
+    }
+    Mask pairmask(int i,int x,int j,int y)const{return i<j?delta[x*n+y]:delta[y*n+x];}
+    void done(){
+        for(int i=0;i<6;i++)for(int k=0;k<4;k++)lift.trans[k][i]=vectors[assigned[i]][k];
+        for(int q=0;q<15;q++){
+            auto& p=lift.pairs[q];
+            lift.goal[q]=delta[assigned[p.i]*n+assigned[p.j]];
+        }
+        lift.finish();
+    }
+    void visit(const std::array<std::vector<Domain>,6>& domains,Mask unknown){
+        ++reached[6-__builtin_popcount(unknown)];
+        if(!unknown){done();return;}
+        int var=-1,best=20000;
+        for(int i=0;i<6;i++)if(unknown&bit(i)){
+            int weight=0;
+            for(auto d:domains[i])weight+=__builtin_popcount(d.shapes);
+            if(weight<best){var=i;best=weight;}
+        }
+        if(!best)return;
+        if(var<0)throw std::logic_error("no selected variable");
+        unknown^=bit(var);
+        for(auto choice:domains[var])for(Mask m=choice.shapes;m;m&=m-1){
+            int s=__builtin_ctz(m);
+            assigned[var]=choice.vector;lift.selected[var]=s;
+            bool viable=true;
+            std::array<std::vector<Domain>,6> remaining;
+            for(int j=0;j<6;j++)if(unknown&bit(j)){
+                auto& pair=lift.pairs[lift.index[var][j]];
+                for(auto d:domains[j]){
+                    Mask target=pairmask(var,choice.vector,j,d.vector);
+                    if(!target)continue;
+                    Mask allowed=d.shapes&pair.neighbors(target,s+(var>j?20:0));
+                    if(allowed)remaining[j].push_back({d.vector,allowed});
+                }
+                if(remaining[j].empty()){viable=false;break;}
+            }
+            if(viable)visit(remaining,unknown);
+        }
+    }
+    void run(const Vec& first,int q,int type){
+        int v=std::find(vectors.begin(),vectors.end(),first)-vectors.begin();
+        if(v==n)throw std::logic_error("first representative");
+        std::array<std::vector<Domain>,6> domains;
+        for(int j=0;j<6;j++){
+            if(j==left){domains[j].push_back({0,first_shape==-1?(1u<<20)-1:bit(first_shape)});continue;}
+            if(j==right){domains[j].push_back({v,(1u<<20)-1});continue;}
+            for(int k=1;k<n;k++)if(delta[v*n+k])domains[j].push_back({k,(1u<<20)-1});
+        }
+        visit(domains,63);
+        std::cout<<"{\"quotient\":"<<q<<",\"transversal_type\":"<<type<<",\"first_pair\":["<<left<<","<<right
+                 <<"],\"first_shape\":"<<first_shape<<",\"nodes_by_depth\":[";
+        for(int k=0;k<=6;k++)std::cout<<(k?",":"")<<reached[k];
+        std::cout<<"],\"shape_cliques\":"<<lift.shape_cliques<<",\"offset_nodes\":"<<lift.offset_nodes
+                 <<",\"validated_designs\":"<<lift.solutions<<"}"<<std::endl;
+    }
+};
+int main(int argc,char** argv){
+    if(argc!=5)return 2;
+    int n,m;if(!(std::cin>>n>>m))return 2;
+    std::vector<Profile> p(n);std::vector<Vec> t(m);
+    for(auto& mat:p)for(auto& col:mat)for(int& x:col)std::cin>>x;
+    for(auto& row:t)for(int& x:row)std::cin>>x;
+    int q=std::stoi(argv[1]),type=std::stoi(argv[2]),s=std::stoi(argv[3]);
+    if(q<0||q>=n||type<0||type>=m||s < -1||s>=20)return 2;
+    Exhaust run(p[q],argv[4],s);run.run(t[type],q,type);
+}
