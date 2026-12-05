@@ -1,0 +1,364 @@
+{
+  "verification": "native incremental Git bundle transport; no Lean invocation in this run",
+  "checked_utc": "2026-12-05T17:43:16.541717+00:00",
+  "git": "git version 2.56.1",
+  "bundle": "w251-50b487d.bundle",
+  "bundle_bytes": 1182144,
+  "bundle_sha256": "983be90aa2ec6fb67759f5b309a816b6da9e9fd91d1aa9708b94f1dd3cf89e95",
+  "bundle_header": "# v2 git bundle\n-ad78acf0029670cdf1366658e09e2b5240a2f2da required upstream main snapshot\n50b487d58ec3edabf979cc0d6358438f434c053d refs/heads/w251-erdos500-turan-restricted\n\n",
+  "pack_objects": {
+    "commit": "50b487d58ec3edabf979cc0d6358438f434c053d",
+    "root_tree": "0d30cd09f6b183f7f17d2951d37b69ef1913a54e",
+    "proofs_tree": "dba88426c5eb3fc43a2bf7ddec2ddbdc5722048e",
+    "blob": "6bcd377e52919d114d748e75b07268d7fc8c48fd"
+  },
+  "parent": "ad78acf0029670cdf1366658e09e2b5240a2f2da",
+  "proof_file": "proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean",
+  "content_bytes": 95512,
+  "content_sha256": "07459738c04cb71f2500af139f7ef940f3f1ec6acf4c69d26845725ab31da9f0",
+  "receiver": "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+  "receiver_base_only_before_fetch": true,
+  "receiver_is_shallow": true,
+  "receiver_has_no_alternates": true,
+  "pre_fetch_read_has_no_published_commit": true,
+  "commands": [
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "rev-parse",
+        "50b487d58ec3edabf979cc0d6358438f434c053d^{tree}"
+      ],
+      "exit": 0,
+      "stdout": "0d30cd09f6b183f7f17d2951d37b69ef1913a54e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "rev-parse",
+        "50b487d58ec3edabf979cc0d6358438f434c053d:proofs"
+      ],
+      "exit": 0,
+      "stdout": "dba88426c5eb3fc43a2bf7ddec2ddbdc5722048e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "rev-parse",
+        "50b487d58ec3edabf979cc0d6358438f434c053d:proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean"
+      ],
+      "exit": 0,
+      "stdout": "6bcd377e52919d114d748e75b07268d7fc8c48fd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "cat-file",
+        "-p",
+        "50b487d58ec3edabf979cc0d6358438f434c053d"
+      ],
+      "exit": 0,
+      "stdout": "tree 0d30cd09f6b183f7f17d2951d37b69ef1913a54e\nparent ad78acf0029670cdf1366658e09e2b5240a2f2da\nauthor Codex <codex@openai.com> 1796483640 +0000\ncommitter Codex <codex@openai.com> 1796483640 +0000\n\nProve the restricted Tur\u00e1n density bound for Erd\u0151s 500\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "cat-file",
+        "blob",
+        "6bcd377e52919d114d748e75b07268d7fc8c48fd"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 95512,
+        "sha256": "07459738c04cb71f2500af139f7ef940f3f1ec6acf4c69d26845725ab31da9f0"
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w390-chart-clean-ad78.git",
+        "-c",
+        "pack.threads=1",
+        "pack-objects",
+        "--stdout",
+        "--no-reuse-delta",
+        "--no-reuse-object"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 1181970,
+        "sha256": "5b69face9e8483630ef63d46134df8b2f89c3bc32fef6a88cf2294844b7af0b9"
+      },
+      "stderr": "",
+      "stdin": "50b487d58ec3edabf979cc0d6358438f434c053d\n0d30cd09f6b183f7f17d2951d37b69ef1913a54e\ndba88426c5eb3fc43a2bf7ddec2ddbdc5722048e\n6bcd377e52919d114d748e75b07268d7fc8c48fd\n"
+    },
+    {
+      "argv": [
+        "git",
+        "init",
+        "--bare",
+        "--quiet",
+        "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "remote",
+        "add",
+        "upstream",
+        "https://github.com/lefttosolve2/open-math-agents.git"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "-c",
+        "gc.auto=0",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "--depth=1",
+        "--filter=blob:none",
+        "upstream",
+        "ad78acf0029670cdf1366658e09e2b5240a2f2da:refs/heads/verified-upstream-base"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "From https://github.com/lefttosolve2/open-math-agents\n * [new ref]         ad78acf0029670cdf1366658e09e2b5240a2f2da -> verified-upstream-base\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-parse",
+        "--is-shallow-repository"
+      ],
+      "exit": 0,
+      "stdout": "true\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "show-ref"
+      ],
+      "exit": 0,
+      "stdout": "ad78acf0029670cdf1366658e09e2b5240a2f2da refs/heads/verified-upstream-base\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-list",
+        "--count",
+        "--all"
+      ],
+      "exit": 0,
+      "stdout": "1\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "cat-file",
+        "-e",
+        "50b487d58ec3edabf979cc0d6358438f434c053d^{commit}"
+      ],
+      "exit": 128,
+      "stdout": "",
+      "stderr": "fatal: Not a valid object name 50b487d58ec3edabf979cc0d6358438f434c053d^{commit}\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "bundle",
+        "list-heads",
+        "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/w251-50b487d.bundle"
+      ],
+      "exit": 0,
+      "stdout": "50b487d58ec3edabf979cc0d6358438f434c053d refs/heads/w251-erdos500-turan-restricted\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "bundle",
+        "verify",
+        "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/w251-50b487d.bundle"
+      ],
+      "exit": 0,
+      "stdout": "The bundle contains this ref:\n50b487d58ec3edabf979cc0d6358438f434c053d refs/heads/w251-erdos500-turan-restricted\nThe bundle requires this ref:\nad78acf0029670cdf1366658e09e2b5240a2f2da \nThe bundle uses this hash algorithm: sha1\n",
+      "stderr": "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/w251-50b487d.bundle is okay\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "-c",
+        "gc.auto=0",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/w251-50b487d.bundle",
+        "refs/heads/w251-erdos500-turan-restricted:refs/heads/verified-w251"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": "From /workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/w251-50b487d.bundle\n * [new branch]      w251-erdos500-turan-restricted -> verified-w251\n"
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-parse",
+        "refs/heads/verified-w251"
+      ],
+      "exit": 0,
+      "stdout": "50b487d58ec3edabf979cc0d6358438f434c053d\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-parse",
+        "refs/heads/verified-w251^{tree}"
+      ],
+      "exit": 0,
+      "stdout": "0d30cd09f6b183f7f17d2951d37b69ef1913a54e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-parse",
+        "50b487d58ec3edabf979cc0d6358438f434c053d:proofs"
+      ],
+      "exit": 0,
+      "stdout": "dba88426c5eb3fc43a2bf7ddec2ddbdc5722048e\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "rev-parse",
+        "50b487d58ec3edabf979cc0d6358438f434c053d:proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean"
+      ],
+      "exit": 0,
+      "stdout": "6bcd377e52919d114d748e75b07268d7fc8c48fd\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "cat-file",
+        "-p",
+        "50b487d58ec3edabf979cc0d6358438f434c053d"
+      ],
+      "exit": 0,
+      "stdout": "tree 0d30cd09f6b183f7f17d2951d37b69ef1913a54e\nparent ad78acf0029670cdf1366658e09e2b5240a2f2da\nauthor Codex <codex@openai.com> 1796483640 +0000\ncommitter Codex <codex@openai.com> 1796483640 +0000\n\nProve the restricted Tur\u00e1n density bound for Erd\u0151s 500\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "diff-tree",
+        "--no-commit-id",
+        "--no-renames",
+        "--name-status",
+        "-r",
+        "ad78acf0029670cdf1366658e09e2b5240a2f2da",
+        "50b487d58ec3edabf979cc0d6358438f434c053d"
+      ],
+      "exit": 0,
+      "stdout": "A\tproofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "cat-file",
+        "blob",
+        "50b487d58ec3edabf979cc0d6358438f434c053d:proofs/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1.lean"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 95512,
+        "sha256": "07459738c04cb71f2500af139f7ef940f3f1ec6acf4c69d26845725ab31da9f0"
+      },
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--no-lazy-fetch",
+        "--git-dir=/workspace/scratch/b9360704fd2d/ops/w251-local-bundle-50b487d/receiver-1796492581043190041.git",
+        "fsck",
+        "--connectivity-only",
+        "--no-reflogs"
+      ],
+      "exit": 0,
+      "stdout": "dangling tree cd0900d3a419135671e550e8ad6d3603692a8844\ndangling tree 9f0b6a73707edfc1d9f0cc73fb3defa80b51c704\ndangling tree d00c8e62c6693d78276b1f6ceced0b3ddefb0bda\ndangling tree 570d603597ead621cb900013d2b8d622df1a3c3e\ndangling tree 0c12800c7281847fdd30981ff1ab39f43ba2f725\ndangling tree dd2b4a600a068367206150383dd744de7c2f5c1b\ndangling tree 8d32209f5130b13d16bc0f282cdaa1c99a811e63\ndangling tree 184b46ff854d9ccdc1b1edbf99331613b99c65db\ndangling tree 784e34132fca4bc694b38f0786c09186c8d52b4e\ndangling tree 16507224076c6b4112140e79f5832b07e7dbeb29\ndangling tree 30511ed7e93bd9edad41803658ba05a06d8a77f2\ndangling tree d25a62340a61cf2171d7c964197a3d9d124cf911\ndangling tree de6064d5bf2b60cc1922643b87c947baf851adbe\ndangling tree d564d0bc3dd917926892c55e3706cc116d5b165e\ndangling tree 9e73644b4ae4f0834779b016acc6e00e0e877605\ndangling tree 7c7454beda54fe76e0c9fa544d960a7914c8c5c8\ndangling tree ff79be1c17408a2407185eb7b3eeff8e0c7c8e01\ndangling tree 9c7da21265d58c90fc69d9755224359de75ca592\ndangling tree d6935214d5f6a4e0afe2b821359ab2612c81fb56\ndangling tree abad40c9737a079ba56ec39912fd3d0294c3690d\ndangling tree 14b08c499232c9afce4e1c6bace5849e3b465ce8\ndangling tree 29c48254bb0a9d386c7be716ce706797b15ef099\ndangling tree 75c4f25bbb39b8ee8a6a1d5c5e6d3457bb8f6bb9\ndangling tree 1eed9a7084338a39757b2e714ab6a58234f77030\ndangling tree 0ef4b6ded9bb4d7ebfe7bfb022b2176c9376743c\ndangling tree 76f51e4a6476e5e1bdac1440bb5a773133790589\ndangling tree 4100d5596b8cf0416cd83352219318a7791ab21c\ndangling tree 9f17d7c2d5bf21a17eba6bd1c4d80afb2e22e917\ndangling tree 0722cff35fb56737380aba3eb8e2d8fdcc0a3142\ndangling tree f42b29954a55ee993663ab6337a33ef2d3bdb312\ndangling tree 9439bb8039a551878ad0abe291d890c06ec74b9a\ndangling tree d363b1e337c94afe051ba2c96872de9e4f5c20f2\ndangling tree d4638b6665ad392bcd3d640e0a7c9645ce31b9c6\ndangling tree 12866fe2fc8a9a7b23bc30d0383fbaab322164a4\ndangling tree 71aa51065353cdcf930553d2049d445faa5ec78c\ndangling tree 17ba198790a6fd4cfc3b225a1ea58da46be0986f\ndangling tree 12bbc3277c483b0f887b853b628275b2b726f9d9\ndangling tree 57c803a80270003afb48a1a76ee544c58234ec7d\ndangling tree b6cc0d42589ac036b759928f1804bda9df438f29\ndangling tree 43d25319ebf5618749cc1a028bc6fd0655540d3f\ndangling tree 1fd3054e5b47958a1c165efc6990a17fe3c99e16\ndangling tree 2ed5cfa34e528a6a608dc599995cbc86248b2f6e\ndangling tree 35e3836c4c54f4e17d31587f7074d7e2476f8df6\ndangling tree 1ae95b20d239581f20a5ebee12c87c44ac9d0fbf\ndangling tree 55fa137fe860676c3c403634afea009e615a3de8\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "git version 2.56.1\n",
+      "stderr": ""
+    }
+  ]
+}
