@@ -15,7 +15,7 @@ theorem pos_on_intrinsicInterior {V : Type*} [NormedAddCommGroup V] [NormedSpace
     {p x : V} (hp : p ∈ F) (hpos : 0 < g p) (hx : x ∈ intrinsicInterior ℝ F) :
     0 < g x := by
   obtain ⟨y, hy, rfl⟩ := mem_intrinsicInterior.mp hx
-  have hxy : (y : V) ∈ F := interior_subset hy
+  have hxy : y ∈ (Subtype.val ⁻¹' F : Set (affineSpan ℝ F)) := interior_subset hy
   by_contra! h
   have hz := le_antisymm h (hF y hxy)
   let ray (t : ℝ) : affineSpan ℝ F :=
@@ -32,7 +32,8 @@ theorem pos_on_intrinsicInterior {V : Type*} [NormedAddCommGroup V] [NormedSpace
     exact mem_interior_iff_mem_nhds.mp hy
   obtain ⟨r, hr, hb⟩ := Metric.mem_nhds_iff.mp hn
   have ht : -(r / 2) ∈ Metric.ball (0 : ℝ) r := by
-    simpa [Metric.mem_ball, Real.dist_eq, abs_of_pos (half_pos hr)] using half_lt_self hr
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_neg, abs_of_pos (half_pos hr)]
+    exact half_lt_self hr
   have hm : AffineMap.lineMap (y : V) p (-(r / 2)) ∈ F := hb ht
   have hbad := hF _ hm
   rw [g.apply_lineMap, AffineMap.lineMap_apply_ring', hz, sub_zero, add_zero] at hbad
