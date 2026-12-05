@@ -1,0 +1,87 @@
+{
+  "source_commit": "157cbed6c3c875d61a8ac1dab2f89481815d81e4",
+  "run_id": 47521368130,
+  "job_id": 145678253124,
+  "status": "644_prerequisites_accepted_one_normalization_failure_final_theorem_blocked",
+  "archive": {
+    "id": 15937452935,
+    "name": "w104-degree22-complete-157cbed6c3c875d61a8ac1dab2f89481815d81e4-1",
+    "size_in_bytes": 36575211,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15937452935",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15937452935/zip",
+    "expired": false,
+    "created_at": "2026-12-05T14:47:32Z",
+    "expires_at": "2027-03-05T12:45:42Z",
+    "updated_at": "2026-12-05T14:47:32Z",
+    "digest": "sha256:378d247d68b927986c9b3c222a854dc889f6422ced24282d8535f9d2d52f0153",
+    "workflow_run": {
+      "id": 47521368130,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w104",
+      "head_sha": "157cbed6c3c875d61a8ac1dab2f89481815d81e4"
+    }
+  },
+  "raw_report": {
+    "path": "results/degree22.json",
+    "bytes": 163295,
+    "sha256": "5e0bdd09fc78b56bd3b5638b55b9e627f209c1bebcee5e1fd83958ffca4e522a",
+    "restore": "base64 --decode degree22.json.gz.b64 | gzip --decompress"
+  },
+  "original_compiler_failure": "/home/runner/work/math-work/math-work/degree22-complete/Degree22Normalization.lean:29:4: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n/home/runner/work/math-work/math-work/degree22-complete/Degree22Normalization.lean:10:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached\n\nNote: Use `set_option maxHeartbeats <num>` to set the limit.\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.\n'MathFleet.W104.Degree22Normalization.normalize_slot' does not depend on any axioms\n",
+  "selected_original_records": [
+    {
+      "module": "Degree22Normalization",
+      "path": "Degree22Normalization.lean",
+      "source_sha256": "007b95457099a553468a38bc4860f27663492958577aeaa89555499e2e366621",
+      "status": "failed",
+      "exit_code": 1,
+      "audits": [
+        "'MathFleet.W104.Degree22Normalization.normalize_slot' does not depend on any axioms"
+      ]
+    },
+    {
+      "module": "Degree22NegativeIndex",
+      "path": "Degree22NegativeIndex.lean",
+      "source_sha256": "37d0f97e4b96e6b67d67ba258b29f3d93c998ec67620476e28ea42150724157d",
+      "status": "accepted",
+      "exit_code": 0,
+      "audits": [
+        "'MathFleet.W104.Degree22.negativeKey_sound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "Degree22Chart",
+      "path": "Degree22Chart.lean",
+      "source_sha256": "b525cf1dafd0159f827e0b3bbe2e7b003b833d2812c5bbbd0f4ca3bae3725cd7",
+      "status": "accepted",
+      "exit_code": 0,
+      "audits": [
+        "'MathFleet.W104.Degree22Chart.all_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "Degree22Upper",
+      "path": "Degree22Upper.lean",
+      "source_sha256": "a2afa5127ff5d4e733291ad5c59d681a3e26cb769cc80fc94696a50cbac29b28",
+      "status": "accepted",
+      "exit_code": 0,
+      "audits": [
+        "'MathFleet.W104.Degree22Upper.slot_standard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'MathFleet.W104.Degree22Upper.upper_of_normalization' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "module": "Degree22Exact",
+      "status": "blocked",
+      "dependencies": [
+        "Degree22Normalization"
+      ]
+    }
+  ],
+  "original_record_counts": {
+    "failed": 1,
+    "blocked": 1,
+    "accepted": 644
+  }
+}
