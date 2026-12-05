@@ -257,3 +257,5 @@ Pinned run [47471324581](https://github.com/tharunekam/math-work/actions/runs/47
 ## Successor: conditioned Bernoulli one-color law
 
 Read [ConditionedSelection.md](ConditionedSelection.md). Exact formula (97) and Harris product cap (98) apply to all full opposite-linear blue rectangles without a read-load exponent. Thin competitor transversal certificate (99) is conditional, not a graph-specific asymptotic result. {"cases":1000,"nonempty":476,"weightedAssignmentVisits":417276,"exactFactorizationChecks":7416,"productCapChecks":7416,"conditionalBetterThanBothCapped":14,"conditionalWorseThanBothCapped":23,"conditionalBetterThanBothInteger":0,"conditionalExact":992,"productCapExact":991,"priorityExact":993,"independentExact":992}. Finite tests archived. Parent remains IN_PROGRESS with two holes.
+
+ConditionedSelection draft proves the exact deterministic event split and attempts a complete finite weighted-Bernoulli Harris induction with seven declaration audits. Its hosted pinned development verification is requested by the workflow change; no compiler verdict yet. 34 previously verified modules remain unchanged.
