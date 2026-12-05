@@ -311,3 +311,80 @@ end A154258.Lifting
 
 #print axioms A154258.Lifting.odd_collision_only_reflection
 #print axioms A154258.Lifting.odd_coset_collision_escape
+
+namespace A154258.Lifting
+
+/-- The first coordinate of the product of two Fibonacci states. -/
+theorem state_add_first {R : Type*} [CommRing R] (a b : ℕ) :
+    (Nat.fib (a+b) : R) =
+      ((Nat.fib (a+1) : R) - (Nat.fib a : R)) * (Nat.fib b : R) +
+        (Nat.fib a : R) * (Nat.fib (b+1) : R) := by
+  change f (R := R) (a+b) = (f (a+1)-f a)*f b + f a*f (b+1)
+  have h1 := addition (R := R) a b
+  have h2 := addition (R := R) (a+1) b
+  rw [show a+(b+1) = a+b+1 by omega] at h1
+  rw [show a+1+(b+1) = a+b+2 by omega, rec (R := R) a] at h2
+  have hr := rec (R := R) (a+b)
+  linear_combination h2 - h1 - hr
+
+/-- Complementary successors with equal first coordinates multiply to a
+scalar state. For even a this is the negative initial state; for odd a
+it is the positive initial state. -/
+theorem complementary_state_sum {R : Type*} [CommRing R] (a b : ℕ)
+    (he : (Nat.fib a : R) = (Nat.fib b : R))
+    (hs : (Nat.fib (a+1) : R) + (Nat.fib (b+1) : R) = (Nat.fib a : R)) :
+    (Nat.fib (a+b) : R) = 0 ∧
+      (Nat.fib (a+b+1) : R) = (-1 : R)^(a+1) := by
+  change f (R := R) a = f b at he
+  change f (R := R) (a+1) + f (b+1) = f a at hs
+  have h1 := state_add_first (R := R) a b
+  change f (R := R) (a+b) = (f (a+1)-f a)*f b + f a*f (b+1) at h1
+  have h2 := addition (R := R) a b
+  rw [show a+(b+1) = a+b+1 by omega] at h2
+  have hw := wronskian (R := R) a 1
+  rw [rec] at hw
+  simp only [f, Nat.fib_one, Nat.cast_one, mul_one] at hw
+  change f (R := R) a * (f a + f (a+1)) - f (a+1)*f (a+1) = (-1 : R)^(a+1) at hw
+  rw [← he] at h1 h2
+  refine ⟨?_, ?_⟩
+  · change f (R := R) (a+b) = 0
+    linear_combination h1 + f a * hs
+  · change f (R := R) (a+b+1) = (-1 : R)^(a+1)
+    linear_combination h2 + hw + f (a+1) * hs
+
+/-- Any return to the initial state is a period of both coordinates. -/
+theorem state_period_shift {R : Type*} [CommRing R] (T a : ℕ)
+    (h0 : (Nat.fib T : R) = 0)
+    (h1 : (Nat.fib (T+1) : R) = 1) :
+    (Nat.fib (a+T) : R) = (Nat.fib a : R) ∧
+      (Nat.fib (a+T+1) : R) = (Nat.fib (a+1) : R) := by
+  have h := state_add_first (R := R) a T
+  have k := addition (R := R) a T
+  change f (R := R) T = 0 at h0
+  change f (R := R) (T+1) = 1 at h1
+  change f (R := R) (a+T) = (f (a+1)-f a)*f T + f a*f (T+1) at h
+  rw [show a+(T+1) = a+T+1 by omega] at k
+  rw [h0,h1] at h k
+  exact ⟨by simpa using h, by simpa using k⟩
+
+/-- A collision of distinct even indices necessarily yields a negative
+initial state at their sum. Thus if the negative state is absent from
+the orbit, the whole even slice is injective. -/
+theorem even_collision_negative_state {R : Type*} [CommRing R] [IsDomain R]
+    (T a b : ℕ) (ha : a < T) (hb : b < T)
+    (haeven : a % 2 = 0) (hbeven : b % 2 = 0)
+    (hinj : Set.InjOn (fun i : ℕ => ((Nat.fib i : R), (Nat.fib (i+1) : R))) (Set.Iio T))
+    (he : (Nat.fib a : R) = (Nat.fib b : R)) :
+    a = b ∨ ((Nat.fib (a+b) : R) = 0 ∧ (Nat.fib (a+b+1) : R) = -1) := by
+  rcases successor_alternatives (R := R) a b (haeven.trans hbeven.symm) he with h | h
+  · exact Or.inl (hinj ha hb (Prod.ext he h))
+  · obtain ⟨hz, hn⟩ := complementary_state_sum a b he h
+    rw [neg_one_pow_eq_pow_mod_two, show (a+1)%2 = 1 by omega, pow_one] at hn
+    exact Or.inr ⟨hz, hn⟩
+
+end A154258.Lifting
+
+#print axioms A154258.Lifting.state_add_first
+#print axioms A154258.Lifting.complementary_state_sum
+#print axioms A154258.Lifting.state_period_shift
+#print axioms A154258.Lifting.even_collision_negative_state
