@@ -1,0 +1,20 @@
+OddCofaceCount.lean:374:64: error: expected token
+OddCofaceCount.lean:372:60: error: unsolved goals
+case outside_other
+m n : ℕ
+R : Family m
+degree : ∀ s ∈ R, s.card = n
+budget : Finset.card R ≤ m - n
+r : Finset (Fin m)
+hr : r ∈ R
+s : ↥(Finset.erase R r)
+⊢ ↥↑s
+
+m n : ℕ
+R : Family m
+degree : ∀ s ∈ R, s.card = n
+budget : Finset.card R ≤ m - n
+r : Finset (Fin m)
+hr : r ∈ R
+outside_other : (s : ↥(Finset.erase R r)) → ↥↑s
+⊢ ∃ a ∉ r, ∀ s ∈ R, s ⊆ insert a r → s = r
