@@ -1,0 +1,23 @@
+# The number of extendible deletions in a hypothetical 574-edge system
+
+Let H be a tetrahedron-free triple system on 19 vertices with 574 edges. Use the previously verified upper bound 574, the 486-deletion exclusion for 574 edges, the exclusion of two 485-edge deletions, and the complete independently generated catalogue of 823 tetrahedron-free 485-edge systems on 18 vertices. A deletion D_v is extendible if some absent triple e can be inserted into D_v without creating a tetrahedron.
+
+**Conclusion.** At most one of the 484-edge deletions of H is extendible. If H also has a 485-edge deletion, none of its 484-edge deletions is extendible. Thus a system with largest deletion 484 has at least six saturated 484-edge deletions.
+
+## Exchange argument
+
+H is saturated by the upper bound 574. If an absent triple e can be added after deleting v, then inserting e in H creates precisely the tetrahedron e∪{v}. In particular, its other three triples are all present. Exchanging any one of those v-incident triples for e gives another tetrahedron-free 574-edge system and raises the deletion at v from 484 to 485. If H already had a 485-edge deletion at u, choose the removed v-edge to contain u whenever u∈e. That deletion at u retains its cardinality, contradicting the two-485 exclusion. Hence a 574-edge system with an extendible 484-edge deletion has no deletion larger than 484, and all vertex degrees are at least 90.
+
+Suppose two 484-edge deletions at v and w are extendible, with addable triples e and f respectively. The triples are distinct because they have different unique blocking vertices. To preserve the deletion at w during the exchange at v, choose its removed triple so that it contains w whenever w∈e, and do the reverse during the exchange at w. The two removed triples can be chosen distinct. If one of w∈e and v∈f fails, an erased triple missing the other center cannot coincide with the other erased triple. If both hold, each switch has two candidate triples containing both v and w, and one can choose different candidates.
+
+The simultaneous exchange would yield a 574-edge family with two 485-edge deletions unless a tetrahedron uses both new triples. Consequently e and f intersect in exactly two points, and the other two triples of their four-point union must be present in H. Write e=abc and f=abx. The vertices w,v are outside this four-set: if w=c, the unique blocker w of f would force e=abw to be present, and the analogous reasoning applies at v. These properties hold for every addable e of D_v and every addable f of D_w.
+
+## Complete marked-core check
+
+Every distinguished (D_v,e) arises by removing e from one of the 823 known 485-edge systems. Check all 399,155 labelled removals. For a possible f on the old 18 vertices, require that f be absent and have exactly one blocker w in D_v, that every addable g of D_v share two vertices with f, and that the other two triples of g∪f belong to D_v. Require w∉g. There are exactly 7,344 labelled records (D_v,e,f,w) meeting these conditions.
+
+Take the 17-vertex common core K=D_v−w and mark the shared pair e∩f, the point e\f and the point f\e. A possible opposite deletion has the two distinguished points reversed. Group records by the role-colored vertex and pair-codegree partitions and the multiset of color triples in K. This is only a necessary invariant. For each surviving bucket, test bijections preserving those colors against every triple of K to find all exact placements. Source vertices that are interchangeable by a direct transposition preserving the entire 18-vertex deletion and the four roles give identical placed links, so their images can be sorted. A second implementation visits these permutations without twin pruning. Distinct placed link graphs are deduplicated only by equality of their full adjacency rows.
+
+For each pair P,Q of placed links, the unknown shared-neighbor set C has size |K|−394. The degree at an old vertex i equals d_K(i)+d_P(i)+d_Q(i)+1_C(i), and C must be independent in P∩Q. All 4,361 distinct link pairs fail the necessary degree, forced-count or forced-independence tests. The closed possibilities comprised 48 pairs at |C|=8, 1,466 at |C|=9 and 2,847 at |C|=10. This excludes the two-extendible-deletion branch. In the maximum-484 case, the total of the nineteen deletion sizes is 16·574=9,184. Since 19·483=9,177, at least seven deletions have size 484, and at least six of those are saturated.
+
+This finite result presupposes the stated historical catalogues and previously enumerated finite exclusions. It does not determine whether a 574-edge system exists or prove the asymptotic tetrahedron conjecture.

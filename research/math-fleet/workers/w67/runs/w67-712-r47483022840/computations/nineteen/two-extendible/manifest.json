@@ -1,0 +1,27 @@
+{
+  "schema": "w67-no-two-extendible-484-deletions-v1",
+  "statement": "In a hypothetical 574-edge tetrahedron-free 19-vertex triple system, at most one 484-edge vertex deletion is extendible to 485 triples. If a 485-edge deletion also occurs, all 484-edge deletions are saturated. If the largest deletion is 484, at least six of the 484-edge deletions are saturated.",
+  "premises": {
+    "finite_upper_574_and_complete_823_catalogue": "30a380e6b6da9173841087955d61f1a0fc567110",
+    "two_485_deletions_excluded": "e4be60390d2a215dacdc80b68a7135a370810b98",
+    "root_486_deletion_exclusion_sha256": "df9666ac2a816ac98dc8099ef03073927f591bf85b7b73c1c7424a7bf6159ed6"
+  },
+  "prefix": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nineteen/two-extendible",
+  "files": {
+    "proof.md": "528a984cd6d2cb1a250976821fabe91c89fa06d5",
+    "parents485.gz": "263470ef8d81a4399c1f280f2994a9ce19b49e9b",
+    "screen.cjs": "6d2140c125de67c5d9d235703db5d99824a0396e",
+    "marks.json": "52a54d8e8f6755b8b260360b6f29c6bf1ddf5a34",
+    "screen-counts.json": "f72690067ec40e852ba8926e1ecb2a593142aebf",
+    "placements.cjs": "39a2c05f2021bbd9cc411c39ab38b7315d059056",
+    "placements-unpruned.cjs": "5028385abdc6b56d800bb18faa62ade8018ea7c7",
+    "placement-ledger.json": "93670836f6023fbee847587bd000bf6aa47b0210",
+    "crosscheck.json": "7103243dc1f17a72d82486d66c0130744a2382ee"
+  },
+  "run": [
+    "node screen.cjs parents485.gz marks.new.json",
+    "node placements.cjs parents485.gz marks.new.json optimized.json",
+    "node placements-unpruned.cjs parents485.gz marks.new.json full.json"
+  ],
+  "scope": "Finite computational result conditional on the prior catalogue and the stated exclusions. Both implementations are native and use exact finite Boolean/integer operations. The Lean source candidates DeletionExchange and DoubleExchange are not part of a completed kernel audit."
+}

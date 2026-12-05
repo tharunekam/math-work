@@ -27,3 +27,7 @@ In the two remaining positions a single further copy of i can contribute at most
 For 1/3 ≤ a ≤ 1/2, the right hand side is at most 5/9, with equality requiring a=1/3. For a ≥ 1/2, the quadratic is maximized on 0 ≤ b ≤ 1−a at b=1−a, giving at most 2a(1−a) ≤ 1/2. This argument applies to every legal template, including ones with unoriented color pairs.
 
 At a globally maximizing weight vector for a tournament template the diffuse calculation or the heavy-color bound applies. Hence the supremum over every number of colors is 5/9. Its only positive support at equality is a uniformly weighted directed three-cycle. A proper subtemplate can reach equality only if it contains all four required types on that support. For general templates this argument shows that exceeding 5/9 requires every color to have weight strictly below 1/3 at every maximizer exceeding that threshold. The case of unrestricted partial orientations remains open.
+
+## Relation to prior work
+
+Uniformly orienting the pairs of parts gives a complete multipartite oriented blowup with no induced directed four-cycle. Its Fon-der-Flaass hypergraph is the complement of the tournament template used above. Razborov proved a 4/9 asymptotic lower bound for the Fon-der-Flaass hypergraph when the underlying graph is complete multipartite, allowing more general orientations between the parts. The argument above gives a direct finite weighted proof for the uniform orientations and an equality classification in that subclass. [Razborov, 2010](https://arxiv.org/abs/1008.4707)
