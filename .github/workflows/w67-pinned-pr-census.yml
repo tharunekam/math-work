@@ -1,0 +1,140 @@
+name: W67 pinned PR path shards
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/preflight/parallel/shard-request.json]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+jobs:
+  resolve:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      heads_sha256: ${{ steps.source.outputs.heads_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
+          persist-credentials: false
+      - name: Resolve the requested producer attempt
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          python3 -I "$p/restore_producer.py" --request "$p/shard-request.json" --out pinned-membership
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-pinned-membership-${{ github.run_id }}-${{ github.run_attempt }}
+          path: pinned-membership/
+          if-no-files-found: error
+          retention-days: 30
+  shard:
+    needs: resolve
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+      - name: Verify the shared membership and inspect pinned shard
+        env:
+          SHARD: ${{ matrix.index }}
+          MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pinned-membership-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir pinned-membership
+          python3 -I "$p/census.py" worker --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --index "$SHARD" --minutes 80 --out shards
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w67-pins-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.index }}
+          path: shards/shard-*.jsonl
+          if-no-files-found: error
+          retention-days: 30
+  aggregate:
+    if: always() && needs.resolve.result == 'success'
+    needs: [resolve, shard]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
+          persist-credentials: false
+      - name: Download the same verified membership
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pinned-membership-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir pinned-membership
+      - name: Collect available shard receipts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p receipts
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --pattern "w67-pins-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-*" --dir receipts
+        continue-on-error: true
+      - name: Verify the full pair union and record missing evidence
+        env:
+          MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          python3 -I "$p/census.py" aggregate --request "$p/shard-request.json" --membership pinned-membership --sha256 "$MANIFEST_SHA256" --receipts receipts --out census-result
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w67-pins-union-${{ github.run_id }}-${{ github.run_attempt }}
+          path: census-result/
+          if-no-files-found: error
+          retention-days: 30
+  tail:
+    needs: [resolve, aggregate]
+    if: needs.resolve.result == 'success' && needs.aggregate.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - name: Record the inclusive UTC cutoff at job start
+        id: started
+        run: echo "cutoff=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight
+          persist-credentials: false
+      - name: Download the successful aggregate from this run and attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" --name "w67-pins-union-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" --dir base-union
+      - name: Verify the original census and check new immutable PR heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUTOFF: ${{ steps.started.outputs.cutoff }}
+          MANIFEST_SHA256: ${{ needs.resolve.outputs.heads_sha256 }}
+        run: |
+          p=research/math-fleet/workers/w67/preflight/parallel
+          python3 -I "$p/tail_paths.py" --request "$p/shard-request.json" --sha256 "$MANIFEST_SHA256" \
+            --restore --producer original-members --base-union base-union --tail tail --out combined --until "$CUTOFF"
+      - name: Preserve the combined per-target findings, tree receipts, and membership windows
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-paths-through-tail-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            combined/
+            tail/
+          if-no-files-found: error
+          retention-days: 30
