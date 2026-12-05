@@ -9,6 +9,7 @@ on:
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalBinaryLift.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/DecimalQuinaryLift.lean
       - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/ExtraPrimeHensel.lean
+      - research/math-fleet/workers/w47/runs/a154258/prime-occupancy/ExtraPrimeLift13.lean
 permissions:
   contents: read
 jobs:
@@ -42,7 +43,7 @@ jobs:
           out=$(mktemp -d)
           echo "W47_DECIMAL_OUT=$out" >> "$GITHUB_ENV"
           export LEAN_PATH="$out"
-          for name in DecimalSeedBases ExtraPrimeSeeds DecimalBinaryLift DecimalQuinaryLift ExtraPrimeHensel; do
+          for name in DecimalSeedBases ExtraPrimeSeeds DecimalBinaryLift DecimalQuinaryLift ExtraPrimeHensel ExtraPrimeLift13; do
             src="$SOURCE_DIR/$name.lean"
             cp "$src" "$out/$name.lean"
             if grep -Ew 'sorry|admit|axiom|native_decide' "$src"; then exit 1; fi
