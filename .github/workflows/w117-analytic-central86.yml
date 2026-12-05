@@ -85,6 +85,10 @@ jobs:
             cp "$m.lean" "$m.olean" "$root/results/"
           }
           for m in SingleRawCore CentralSource Dyadic H4Density Pure280 CanonicalMirror280 CentralBridge; do check "$m"; done
+          group_errors=0
+          for m in GroupsSource GroupsBridge GroupsGap RankThree RankThreeProgressions; do
+            if ! check "$m"; then group_errors=$((group_errors+1));fi
+          done
           for i in {0..8}; do
             m="Central96FC$i"
             node "$central/build-lrat.cjs" 96 false "$i" .
@@ -100,6 +104,7 @@ jobs:
           done
           check Central96Root
           grep -F "'Green17Mirror280.Central.original_red_gap_96' depends on axioms:" "$root/results/Central96Root.log"
+          test "$group_errors" -eq 0
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
