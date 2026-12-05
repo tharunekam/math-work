@@ -1,0 +1,24 @@
+{
+  "target": "WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3",
+  "path": "proofs/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.H3.lean",
+  "worker_source_commit": "10d74c7754e87a20b180aea31b33dc67b28ec7eb",
+  "source_bytes": 1935,
+  "source_sha256": "455bdb68573a610cf0dcbca53df9d902c40e7d0eacc7559217b1f8141588f165",
+  "source_blob": "92939bdf6a7e4a53d836e61a54438bf6341fbc23",
+  "canonical_revision_reviewed": "afca2931cc3318b338d22628b34657912da3fb03",
+  "prerequisite": "reductions/WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1.lean",
+  "prerequisite_blob": "00c89bc858be811f334353c4c4a95680d352f633",
+  "prerequisite_sha256": "10945a9babfee70994d471464b8bca4ee035a9a52083cc91eaf138e4b57ceae0",
+  "mathlib_revision": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_review": "The immutable worker commit and canonical reduction both matched the inspected bytes. OMA.solution has precisely the submitted reduction's H3 type for every complex-valued function w and its given unit-normalization hypothesis. The source contains no placeholders or added axioms.",
+  "mathematical_review": "For any integral (a,b) with a\u00b2+b\u00b2=1, nonnegativity of (a\u00b11)\u00b2, (b\u00b11)\u00b2 and the other coordinate square bounds both coordinates between \u22121 and 1. The integer possibilities are exactly (1,0), (\u22121,0), (0,1), (0,\u22121). Each has norm one and they are distinct. Off this finite set, the summand is zero. Within it, Mathlib Zsqrtd.norm_eq_one_iff' implies each element is a unit, hence its weight equals one. The sum is four, with no convergence assumption needed.",
+  "independent_kernel_check": {
+    "version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "command": "lean CoordinateReview.lean",
+    "scope": "Both directions of the four-coordinate characterization, independently proved over \u2124 using Init and grind.",
+    "source_sha256": "565070f7ad926dedce10e5d94c320bd7d5a358cd0a8847e0f836cdb3609333a1",
+    "stdout": "'IndependentGaussian.four_points' depends on axioms: [propext, Classical.choice, Quot.sound]\n'IndependentGaussian.converse' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "exit_code": 0
+  },
+  "disposition": "Independent source and mathematical review passed. Full acceptance of the submitted Mathlib file requires its separate canonical checker verdict."
+}
