@@ -1,7 +1,7 @@
 import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H3_R2
 import Mathlib
 
-/- Finite sixteen-point certificate, using W40 geometric rules, W93 RUP replay, and the W138 seven-pin adapter. -/
+/-! Finite sixteen-point certificate, using W40 geometric rules, W93 RUP replay, and the W138 seven-pin adapter. -/
 namespace W93Sem
 def clauseEval {α : Type} (v : α → Bool) (c : List (α × Bool)) := c.any fun l => v l.1 == l.2
 end W93Sem
@@ -780,7 +780,7 @@ theorem opposite (h : Coloring) (v : Nat) : model h v → ¬ model h (W93Proof.o
   unfold model at hp hn
   rw [d] at hn
   have eq := hp.symm.trans hn
-  by_cases a : v % 2 = 1 <;> by_cases b : (W93Proof.opp v) % 2 = 1 <;> simp_all <;> omega
+  by_cases a : v % 2 = 1 <;> by_cases b : (W93Proof.opp v) % 2 = 1 <;> simp_all
 
 def units : List W40Rules.Unit := [((6,7,8),true),((7,8,9),false),((6,7,9),false),((6,8,9),false),((4,5,6),false),((7,10,11),false),((5,7,9),false)]
 

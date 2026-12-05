@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: w138-r2-h1-official
+  group: w138-r2-h1-official-${{ github.sha }}
   cancel-in-progress: false
 jobs:
   verify:
@@ -133,7 +133,7 @@ jobs:
           printf '%s\n' "$rc" > result/checker.exit
           cp -a "$out/." result/
           test "$rc" = 0
-          jq -e --arg file "proofs/$TARGET.lean" '.file == $file and .verdict == "accepted"' result/verdict.json
+          jq -e --arg file "proofs/$TARGET.lean" '.file == $file and .verdict == "accepted" and ((.log // "") | test("warning:"; "i") | not)' result/verdict.json
           cmp "canonical/proofs/$TARGET.lean" result/submission.lean
       - name: Bind final logs to this Action run
         if: always()
