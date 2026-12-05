@@ -1,0 +1,52 @@
+name: W112 exact eleven-row physical census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-resume-eleven-census.yml
+      - research/lefttosolve/mo-364725/all-ground-order-eleven/resume.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: w112-physical-order-eleven-census
+  cancel-in-progress: false
+
+jobs:
+  census:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        include:
+          - {kind: tetra, group: 0}
+          - {kind: universal, group: 0}
+          - {kind: universal, group: 1}
+          - {kind: universal, group: 2}
+          - {kind: universal, group: 3}
+          - {kind: universal, group: 4}
+          - {kind: universal, group: 5}
+          - {kind: universal, group: 6}
+          - {kind: universal, group: 7}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/lefttosolve/mo-364725/all-ground-order-ten
+            research/lefttosolve/mo-364725/all-ground-order-eleven
+            research/lefttosolve/mo-364725/middle-order-eleven
+            research/lefttosolve/mo-364725/tetrahedron-order-eleven
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w112
+          path: receipts
+          sparse-checkout: |
+            research/lefttosolve/mo-364725/all-ground-order-eleven/native
+            research/lefttosolve/mo-364725/tetrahedron-order-eleven/native
+      - name: Replay missing physical residues and retain native receipts
+        run: python3 source/research/lefttosolve/mo-364725/all-ground-order-eleven/resume.py --source source --archive receipts --kind ${{ matrix.kind }} --group ${{ matrix.group }}
