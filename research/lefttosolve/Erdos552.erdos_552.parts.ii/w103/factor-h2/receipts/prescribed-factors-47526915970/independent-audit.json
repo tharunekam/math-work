@@ -1,0 +1,115 @@
+{
+  "verdict": "accepted",
+  "run": 47526915970,
+  "artifact": 15939469618,
+  "sha256": "934f6866a76499969943536105daa116ed60da16858775dbeab8e9329f2e303f",
+  "archive_bytes": 2578,
+  "source_commit": "6f323897902e87a6ab223cec7970fb4ce0a548d1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "sha256_archive_members": {
+    "BoundedFactors.log": "687f4bf136f19b94a39f0a3cdb2d886747333c5959cd58952afcd06811a8e621",
+    "Reimport.log": "687f4bf136f19b94a39f0a3cdb2d886747333c5959cd58952afcd06811a8e621",
+    "FactorEngine.log": "585ce37cffd5df11fbaf12fc35d7ec3978bd3b8da9b89e795fd429b437413699",
+    "lean-version.txt": "63f3e16bf0258e2cc0ab3010eb1830723df9bb85097b7b72b0137b9be25a78e9",
+    "mathlib-commit.txt": "7cf32a824e26133738b30903ed97bc24def8e93db8039483d6bdf7fce7a0efee",
+    "source-commit.txt": "8802e79c658179b2448f165fc925395cfb6249b203e270a417866210b782da03",
+    "verification.json": "2fca62330fb6cc724352afd8b37d735f049627bb7e57b6d4affdb5bd42756484"
+  },
+  "source_objects": {
+    "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean": {
+      "git_blob": "756fbf60b77412f8c7f06880bc99f839bb5edef1",
+      "sha256": "85cdd9c1be8d9f0d3ae6a8d46707b74de9517d3de35362007d2fee42abdf5a07"
+    },
+    "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/prescribed/BoundedFactors.lean": {
+      "git_blob": "6bce3c6f162eda65e0c1b349ccd2415905b570ab",
+      "sha256": "ab318714f95d0938230e9d245abf95ffa32e2ef2efb77ee5d7c3788492fa9875"
+    },
+    ".github/workflows/w103-prescribed-factors.yml": {
+      "git_blob": "fb0b3ebb8a718a0bd9cee43dc7dce05a65f6f4ef",
+      "sha256": "ccbda8cc9fbcd2598a8302942692bcb3c1b7c9c3b60c3ea0b12dddba0673d391"
+    },
+    "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/prescribed/verify.py": {
+      "git_blob": "6abf49a75c47f0234531fb28e4f8c86b7f111b6b",
+      "sha256": "b6ee574689ddd5d1cf44922fe13391b4e1612c0df0564cef1cb6178bfd280c4b"
+    }
+  },
+  "modules": [
+    {
+      "module": "FactorEngine",
+      "source_sha256": "c64a29669fc5997ef6712bf21741e85ffc97d6c706f9b381aafeaffb91c49508",
+      "argv": [
+        "lean",
+        "-j1",
+        "-o",
+        "FactorEngine.olean",
+        "FactorEngine.lean"
+      ],
+      "exit": 0,
+      "axiom_reports": {},
+      "style_warnings": 17,
+      "passed": true
+    },
+    {
+      "module": "BoundedFactors",
+      "source_sha256": "ab318714f95d0938230e9d245abf95ffa32e2ef2efb77ee5d7c3788492fa9875",
+      "argv": [
+        "lean",
+        "-j1",
+        "-o",
+        "BoundedFactors.olean",
+        "BoundedFactors.lean"
+      ],
+      "exit": 0,
+      "axiom_reports": {
+        "Ramsey552.BoundedFactors.prescribed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ramsey552.BoundedFactors.eventual_prescribed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ramsey552.BoundedFactors.near_minimum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "style_warnings": 0,
+      "passed": true
+    },
+    {
+      "module": "Reimport",
+      "source_sha256": "b07d32c738bf61c8123dc6cb518e689a13a58f496436e022d75ec4fe1ad74a80",
+      "argv": [
+        "lean",
+        "-j1",
+        "Reimport.lean"
+      ],
+      "exit": 0,
+      "axiom_reports": {
+        "Ramsey552.BoundedFactors.prescribed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ramsey552.BoundedFactors.eventual_prescribed": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "Ramsey552.BoundedFactors.near_minimum": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "style_warnings": 0,
+      "passed": true
+    }
+  ],
+  "scope": "General graph-factor theorems. Engine is the registered H1 proof with precisely its OMA import and terminal declaration removed."
+}
