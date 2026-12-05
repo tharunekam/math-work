@@ -1,7 +1,7 @@
 """Generate the finite four-color model index and importable Lean coverage proofs."""
 import itertools,json,gzip,collections
 from pathlib import Path
-from emit_cone import model,words
+from emit_lean import model,words
 
 def syntax(xs):return '['+','.join(map(str,xs))+']'
 
