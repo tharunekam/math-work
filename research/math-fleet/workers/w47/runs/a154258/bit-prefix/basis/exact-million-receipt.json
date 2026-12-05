@@ -1,0 +1,29 @@
+Pinned Lean checker receipt for the exact A154258 representation on 5 through 1,000,000, inclusive
+Source repository: tharunekam/math-work
+Source commit: 63840edd77df9b7daa8539a5cb4cc81fcd536de5
+Source path: research/math-fleet/workers/w47/runs/a154258/bit-prefix/basis/ExactBasisMillion.lean
+Source Git blob: acd1f391e52e5374ed3d008afec58c5e038f8515
+Source SHA256: f8d4e3d344ac13371688fe0055ef46ddd8acde80b2d3957e5972876e0d6a4184
+Prerequisite CoreBasisMillion.lean Git blob: 5cecb491bc3936dcd8d315d513abedd52c6b384f
+Prerequisite CoreMathlib.lean Git blob: 7904e74f1e3b90966f1de2cc464b26ce1f995c16
+Elementary certificate rebuild receipt Git blob: 83bc524187c8eb8a9528090ac185925ed91cede5
+CoreMathlib equivalence checker receipt Git blob: ec2c718674b1119d0f89a090946127377a3a8f39
+formal-conjectures: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+Mathlib: 0df444a360eaa60ab8c11dca51a86af692955474
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Working directory: /workspace/scratch/619c7e5ce9e8
+Exact shell command:
+base=/workspace/scratch/09373218be96/lean-audit
+project=/workspace/scratch/bb9ff2bb74fd/kernel/fc
+out=research/bit-prefix/basis
+export LEAN_PATH="$out:research/bit-prefix:research/prime-mask:$project/.lake/build/lib/lean:$project/.lake/packages/mathlib/.lake/build/lib/lean"
+for dep in "$project"/.lake/packages/*/.lake/build/lib/lean "$base"/fc/.lake/packages/*/.lake/build/lib/lean; do LEAN_PATH="$LEAN_PATH:$dep"; done
+"$base/installed-lean-4.33.1/bin/lean" -j1 -DautoImplicit=false --root="$out" -o "$out/ExactBasisMillion.olean" "$out/ExactBasisMillion.lean" > "$out/exact-basis-million-recheck.log" 2>&1
+r=$?
+cat "$out/exact-basis-million-recheck.log"
+echo "lean_exit=$r module=ExactBasisMillion"
+exit "$r"
+Exit status: 0
+Complete shell stdout/stderr:
+'A154258.Bits.Cert1000000.Basis.exact_million' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean_exit=0 module=ExactBasisMillion
