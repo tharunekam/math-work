@@ -1,0 +1,23 @@
+{
+  "schema": "w67-near-15-16-transposition-cut-and-four-regressions-v1",
+  "proof": "For a fixed labelled old triple family F on n vertices and a legal pair graph Q, enumerate the valid transpositions (i,j) of F by testing all triples meeting exactly one of i,j. Legal extensions are invariant under these permutations because the edge total, absence of a tetrahedron, and all induced-degree caps are invariant. Minimize the lexicographic list of Q indicators on lexicographically ordered old pairs across its finite orbit under the generated group. For each preserving swap i<j, all potentially differing coordinates are interchanged in pairs (i,k),(j,k). The first difference is on (i,k) at the earliest k in ascending order outside {i,j} where the two indicators differ. Therefore the least orbit representative cannot have a 1 in row i and a 0 in row j there. The partial-search cut rejects only when all previous comparisons are fixed equal, the row-i bit is fixed 1 and row-j is fixed 0. Every class retains at least one finished link, including classes with nontrivial stabilizers. The output is a class-covering list of links. Multiple links may still give one class; the separate exact canonicalization and incidence-preserving permutation audit deduplicates them.",
+  "files": {
+    "near/symmetric.c": {
+      "oid": "ea4e42f7af191d58e2481fe2ca3707461694bedc",
+      "sha256": "d5f624f631be9b16f30defc5f30300759ebe0dc523301005d298f62cbd56a106",
+      "bytes": 8391
+    },
+    "near/symmetry-regression.json": {
+      "oid": "63d2827aea89d301c49613b36603ddf0704ed9c8",
+      "sha256": "752c831137bb8a514918dcec18e9a5c60c20f5ed45e42d2c60188eceebd2b7f7",
+      "bytes": 843
+    },
+    "near/sym-275-333-0-1/receipt.json": {
+      "oid": "6ef71881a763eca84ad012c4d9a40d0506b0d7d5",
+      "sha256": "02f2d88dde656d3e2b62a7f3c939133eba74947177d04f38c898f629cfb12b9e",
+      "bytes": 2165
+    }
+  },
+  "old_solver": "ee7dc532d9ea34e7189dd261d486213bf797826f",
+  "relationship": "The hashes compare exact sorted canonical families in four pilots. The plain 275→333 row hit its 100-million node cap, while the new row is complete. The other three full plain scans were complete."
+}

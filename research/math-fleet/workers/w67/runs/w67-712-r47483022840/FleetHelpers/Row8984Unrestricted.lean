@@ -79,6 +79,16 @@ theorem weighted_upper (x : I → ℝ) (nn : ∀ i, 0 ≤ x i) (mass : ∑ i, x 
 
 private def anchor : I → ℝ := ![1/3,1/3,1/3,0,0,0]
 
+/-- Integer multiplicities for the explicit attaining support. -/
+private def anchorEntry (i : I) : ℤ := if i.val < 3 then 1 else 0
+
+private theorem anchor_entry (i : I) : anchor i = (anchorEntry i : ℝ) / 3 := by
+  fin_cases i <;> norm_num [anchor, anchorEntry]
+
+private theorem anchor_count :
+    (∑ i, ∑ j, ∑ k, tensor i j k * anchorEntry i * anchorEntry j * anchorEntry k) = 15 := by
+  decide +kernel
+
 set_option maxRecDepth 20000 in
 set_option maxHeartbeats 5000000 in
 theorem attained : ∃ x : I → ℝ, (∀ i, 0 ≤ x i) ∧ (∑ i, x i = 1) ∧
@@ -87,7 +97,23 @@ theorem attained : ∃ x : I → ℝ, (∀ i, 0 ≤ x i) ∧ (∑ i, x i = 1) �
   · intro i
     fin_cases i <;> norm_num [anchor]
   · norm_num [anchor,Fin.sum_univ_succ]
-  · norm_num [CubicForms.score,anchor,tensor,payload,Fin.sum_univ_succ, Nat.testBit]
+  · have real_count :
+        (∑ i, ∑ j, ∑ k, (tensor i j k : ℝ) * (anchorEntry i : ℝ) *
+          (anchorEntry j : ℝ) * (anchorEntry k : ℝ)) = 15 := by
+      exact_mod_cast anchor_count
+    calc
+      CubicForms.score tensor anchor =
+          (∑ i, ∑ j, ∑ k, (tensor i j k : ℝ) * (anchorEntry i : ℝ) *
+            (anchorEntry j : ℝ) * (anchorEntry k : ℝ)) / 27 := by
+        simp only [CubicForms.score, anchor_entry, Finset.sum_div]
+        apply Finset.sum_congr rfl
+        intro i _
+        apply Finset.sum_congr rfl
+        intro j _
+        apply Finset.sum_congr rfl
+        intro k _
+        ring
+      _ = 5/9 := by rw [real_count]; norm_num
 
 #print axioms weighted_upper
 #print axioms attained
