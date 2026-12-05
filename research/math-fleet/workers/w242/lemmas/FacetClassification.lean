@@ -89,7 +89,7 @@ theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
     simp only [L, _root_.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
-    rw [LinearMap.coe_toContinuousLinearMap\']
+    rw [LinearMap.coe_toContinuousLinearMap']
     simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
   have hv (j : ι) : (∑ i ∈ t, b.coord i (b j)) = if j ∈ t then 1 else 0 := by
     simp [AffineBasis.coord_apply]
@@ -137,6 +137,7 @@ theorem inter_vertexHull (b : AffineBasis ι ℝ E) (s t : Finset ι) :
   simpa only [vertexHull, Finset.coe_inter, Finset.coe_image, Set.image_inter b.ind.injective]
     using (hi.convexHull_inter hs ht).symm
 
+omit [DecidableEq ι] in
 /-- Nonempty exposed faces of dimension k are spanned by exactly k+1 basis vertices. -/
 theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
     (hF : IsExposed ℝ (convexHull ℝ (range b)) F) (hne : F.Nonempty)
@@ -147,7 +148,7 @@ theorem face_vertices_card (b : AffineBasis ι ℝ E) (F : Set E) {k : ℕ}
     by_contra h
     have he := Finset.not_nonempty_iff_eq_empty.mp h
     rw [hFt, he] at hne
-    simpa only [vertexHull, Finset.coe_empty, Set.image_empty, convexHull_empty, Set.not_nonempty_empty] using hne
+    simp [vertexHull] at hne
   obtain ⟨m, hm⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.ne_of_gt (Finset.card_pos.mpr ht))
   have hdim := finrank_vertexHull b.ind (show t.card = m + 1 from hm)
   rw [← hFt, hd] at hdim
@@ -173,6 +174,7 @@ theorem tetraFacet_injective [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) 
   rw [← hij] at hm
   exact (mem_tetraFacet_vertex b i i).1 hm rfl
 
+omit [Fintype ι] [DecidableEq ι] in
 private lemma indexed_hull_nonempty (p : ι → E) {t : Finset ι} (ht : t.Nonempty) :
     (vertexHull p t).Nonempty := by
   obtain ⟨i, hi⟩ := ht
