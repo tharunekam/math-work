@@ -36,6 +36,30 @@ class TransferTest(unittest.TestCase):
                 roots.update(state["pending"])
         self.assertEqual(roots, set(self.base["pending"]))
 
+    def test_concentrated_terminal_frontier_uses_every_runner_once(self):
+        previous={i:dict(self.prior[i],pending=[]) for i in ep.SHARDS}
+        previous[3]=self.prior[3]
+        jobs=su.allocation(previous)
+        self.assertEqual(len(jobs),24)
+        self.assertTrue(all(old==3 for old,part,sub,width in jobs))
+        assigned=set()
+        for old,part,sub,width in jobs:
+            roots=su.empty(previous,self.sha,old,part,sub,width)["pending"]
+            self.assertTrue(roots and assigned.isdisjoint(roots))
+            assigned.update(roots)
+        self.assertEqual(assigned,set(previous[3]["pending"]))
+        for part in range(su.PARTS):
+            slots=[k for k in jobs if k[1]==part]
+            states=[su.empty(previous,self.sha,*k) for k in slots]
+            first=states[0]["pending"].pop(0)
+            states[0]["nodes"][first]={"kind":"split","mask":217}
+            states[0]["pending"] += [first+"0",first+"1"]
+            merged=su.stitch(self.base,previous,self.sha,3,part,states)
+            carried=su.stitch(self.base,previous,self.sha,3,part,[None,*states[1:]],merged)
+            self.assertEqual(merged["nodes"],carried["nodes"])
+            with self.assertRaises(ValueError):
+                su.stitch(self.base,previous,self.sha,3,part,list(reversed(states)))
+
     def test_partial_and_refined_union(self):
         before = ep.replay(self.base, self.prior, self.tmp)
         no_updates = su.aggregate(self.base, self.prior, self.sha, {}, self.tmp)
