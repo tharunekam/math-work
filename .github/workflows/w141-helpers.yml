@@ -67,11 +67,19 @@ jobs:
             lake env lean -o ".lake/build/lib/lean/OMAReductions/$stem.olean" "OMAReductions/$stem.lean"
           done
           rc=0
-          for source in ../evidence/research/math-fleet/workers/w141/lean/*.lean; do
-            echo "::group::$(basename "$source")"
-            sha256sum "$source"
-            cp "$source" W141Check.lean
-            lake env lean W141Check.lean || rc=1
+          files=../evidence/research/math-fleet/workers/w141/lean
+          python3 - "$files" <<'PYTHON' > ../helper-order.txt
+          import pathlib, re, sys
+          from graphlib import TopologicalSorter
+          files = {p.stem: p for p in pathlib.Path(sys.argv[1]).glob("*.lean")}
+          graph = {k: set(re.findall(r"^import ([A-Za-z0-9_]+)$", p.read_text(), re.M)) & files.keys() for k,p in files.items()}
+          print(*TopologicalSorter(graph).static_order(), sep="\n")
+          PYTHON
+          while IFS= read -r module; do
+            echo "::group::$module"
+            sha256sum "$files/$module.lean"
+            cp "$files/$module.lean" "$module.lean"
+            lake env lean -o ".lake/build/lib/lean/$module.olean" "$module.lean" || rc=1
             echo "::endgroup::"
-          done
+          done < ../helper-order.txt
           exit "$rc"
