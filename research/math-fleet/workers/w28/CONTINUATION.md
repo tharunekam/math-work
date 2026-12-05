@@ -250,3 +250,6 @@ The first neutral-cofactor check localized its failure to the proper-divisor sum
 
 
 The exact-rational 5-support certificate now has a Lean candidate in the same folder, with an independently expanded expected statement. The runner serializes this job after the repaired neutral cofactor check. The last step explicitly assumes the Euler comparison for an actual m.
+
+
+For every solution at unit defect whose N is divisible by 17, N has at least four distinct prime divisors. The [last remaining case](runs/20261205T0536Z-fermat-support/seventeen-residual.md) eliminates the entire {2,7,17} family with exact residue and Euler-product bounds. The [independent review](runs/20261205T0536Z-fermat-support/seventeen-independent-review.md) reproduced all 320 exclusions with direct modular powers. A [separate Fermat-prime estimate](runs/20261205T0536Z-fermat-support/fermat-third-prime-bound.md) bounds any companion prime r<2F+7 for F≥17, with r<F+5 when r≡1 modulo 3. The fixed exponent restriction is absent from these statements.

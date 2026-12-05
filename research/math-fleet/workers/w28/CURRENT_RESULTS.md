@@ -50,3 +50,8 @@ The signed-shell finite lemma passed all four checks in [run 47476213625](https:
 ## A whole family excluded at unit defect
 
 For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least four distinct prime divisors. The [paper and exact certificate](runs/20261205T0536Z-fermat-support) exclude all exponent sizes and all choices of the third prime. The independent computation gives the smallest lower bound in the 2,5,7 case. The [neutral-cofactor argument](runs/20261205T0532Z-neutral-cofactor/neutral-cofactor.md) now proves every strict negative crossing misses the neutral core for every rational centre in (0,1), at every defect size.
+
+
+## All three-prime supports containing 17 excluded
+
+For every solution at unit defect whose N is divisible by 17, N has at least four distinct prime divisors. The [last remaining case](runs/20261205T0536Z-fermat-support/seventeen-residual.md) eliminates the entire {2,7,17} family with exact residue and Euler-product bounds. The [independent review](runs/20261205T0536Z-fermat-support/seventeen-independent-review.md) reproduced all 320 exclusions with direct modular powers. A [separate Fermat-prime estimate](runs/20261205T0536Z-fermat-support/fermat-third-prime-bound.md) bounds any companion prime r<2F+7 for F≥17, with r<F+5 when r≡1 modulo 3. The fixed exponent restriction is absent from these statements.
