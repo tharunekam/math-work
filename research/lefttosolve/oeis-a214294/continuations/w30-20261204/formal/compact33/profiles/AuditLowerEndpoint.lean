@@ -21,3 +21,5 @@ import LowerEndpointControl
 #print axioms CapDP.LowerEndpoint.empty_chart_floor_control
 #print axioms CapDP.LowerEndpoint.class_negative_control
 #print axioms CapDP.LowerEndpoint.class_positive_control
+
+#print axioms CapDP.LowerEndpoint.edge_fromTable
