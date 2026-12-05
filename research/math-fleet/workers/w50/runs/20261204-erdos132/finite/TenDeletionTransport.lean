@@ -68,7 +68,7 @@ private theorem spoke_count (f : Vertex → Colour) (i : Vertex) (r : Colour) :
   have nodup : xs.Nodup := ((List.nodup_finRange 9).erase i).filter _
   have eq : xs.toFinset = Finset.univ.filter (fun j : Vertex => j ≠ i ∧ f j = r) := by
     ext j
-    simp [xs, vertices, List.mem_erase_of_ne, List.mem_erase_iff_of_nodup, List.nodup_finRange]
+    simp [xs, vertices, (List.nodup_finRange 9).mem_erase_iff]
   change Fintype.card {j : Vertex // j ≠ i ∧ f j = r} = xs.length
   rw [Fintype.card_subtype, ← eq, List.toFinset_card_of_nodup nodup]
 
