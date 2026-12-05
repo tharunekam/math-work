@@ -1,0 +1,60 @@
+/-
+Copyright 2026 The Formal Conjectures Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-/
+import DensityConfigurations
+import NonuniformConfigurations
+
+/-!
+The remaining cases of the original Erdős 19 statement after the two coloring criteria.
+-/
+
+namespace Erdos19Packing
+
+/-- The uniform density criterion with the blocker count retained. -/
+def DensityCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
+  ∃ r : ℕ, 0 < n ∧ 2 ≤ r ∧
+    (∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r) ∧
+    ∀ t, n ≤ t → t ≤ r * ((n - r) / (r - 1)) →
+      (C.sharedSet.card - 1 - t) * (r * r) <
+        (2 * n - t) * (n + 1 - ((n - 1) / (r - 1) + (r - 1) * (r - 1)))
+
+/-- The criterion permitting several shared-vertex multiplicities. -/
+def RankRangeCovered {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n) : Prop :=
+  ∃ r R : ℕ, 2 ≤ r ∧
+    (∀ v ∈ C.sharedSet, r ≤ (cliqueSupport C v).card ∧ (cliqueSupport C v).card ≤ R) ∧
+    ∀ t, r ≤ t → t ≤ R →
+      C.sharedSet.card + 2 * ((n - 1) / (t - 1) + (t - 1) * (t - 1)) + t * t ≤ 3 * n
+
+/-- A proof on the cases outside both ranges suffices for the exact upstream
+statement. This theorem assumes that remaining mathematical obligation. -/
+theorem solution_of_remaining
+    (finish : ∀ (V : Type) (n : ℕ) (C : Erdos19.EFLConfig V n),
+      ¬ DensityCovered C → ¬ RankRangeCovered C → C.graph.chromaticNumber = n) :
+    type_of% @Erdos19.erdos_19 := by
+  classical
+  intro V n C
+  by_cases dense : DensityCovered C
+  · obtain ⟨r, hn, hr, uniform, cutoff⟩ := dense
+    apply uniform_configuration_of_families C hr uniform
+    intro K ranks linear small
+    apply uniform_density_by_blocker_count K hn hr ranks linear
+    intro t lo hi
+    exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega)) (cutoff t lo hi)
+  by_cases bounded : RankRangeCovered C
+  · obtain ⟨r, R, hr, ranks, limit⟩ := bounded
+    exact nonuniform_configuration_chromaticNumber C hr ranks limit
+  exact finish V n C dense bounded
+
+end Erdos19Packing
