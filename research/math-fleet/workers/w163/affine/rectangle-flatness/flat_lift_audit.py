@@ -33,6 +33,11 @@ def audit(m, r, rng):
     dim = n-q + q*(h-1-r) + q*(q-1)//2*h
     assert len(edges) - rk == dim, (m,r,rk,dim)
 
+    all_rank = rank(rectangle(x,u,v) for u in range(1,h) for x in range(n) for v in range(n))
+    all_dim = n-q + (h-1-r) + q*(q-1)//2*h
+    assert len(edges)-all_rank == all_dim
+    assert all_rank-rk == (q-1)*(h-1-r)
+
     # Independent basis for the predicted kernel: normalized cuts and
     # U-translation edge orbits other than basis edges.
     cut = [sum(bit(x,y) for y in range(n) if y != x) for x in range(n) if x % h]
@@ -65,7 +70,7 @@ def audit(m, r, rng):
                 b=1<<i
                 assert norm(x,y)==norm(x^b,y^b)
                 assert norm(x,x^b)==0
-    return dict(m=m,r=r,edges=len(edges),rank=rk,kernel_dimension=dim,gauge_checks=12)
+    return dict(m=m,r=r,edges=len(edges),rank=rk,kernel_dimension=dim,all_U_rank=all_rank,all_U_kernel_dimension=all_dim,gauge_checks=12)
 
 
 def check_nonclosure():
