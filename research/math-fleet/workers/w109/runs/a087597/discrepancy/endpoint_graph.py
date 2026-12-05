@@ -5,7 +5,7 @@ from math import gcd, isqrt
 from ratio_graph import periodic_ratio
 
 
-def endpoint_graph(r):
+def live_graph(r):
     P, Q = r.numerator, r.denominator
     initials = [(a, -P*a) for a in range(1, 10) if P*a <= Q]
     queue = deque(initials)
@@ -35,6 +35,11 @@ def endpoint_graph(r):
             if not degrees[s]:
                 dead.append(s)
     live = {s: [t for t in out if degrees[t]] for s,out in edges.items() if degrees[s]}
+    return initials, live
+
+
+def endpoint_graph(r):
+    initials, live = live_graph(r)
     if not live:
         return 'no-ray', 0, []
 
