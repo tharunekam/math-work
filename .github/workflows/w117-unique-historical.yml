@@ -1,0 +1,48 @@
+name: Check uniqueness and coverage of the exact W02 historical partition
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-unique-historical.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover
+      - name: Install pinned Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check the same explicit split-tree value and its uniqueness theorem
+        working-directory: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          def value(file):
+              return Path(file).read_text().split("private def part0",1)[1].split("theorem exact_terminal_count",1)[0]
+          assert value("ExactHistoricalPartition.lean") == value("HistoricalCover.lean")
+          PY
+          lean --version | tee kernel.receipt
+          echo "source=$GITHUB_SHA" >> kernel.receipt
+          echo "lean -DwarningAsError=true -o ExactHistoricalPartition.olean ExactHistoricalPartition.lean" >> kernel.receipt
+          lean -DwarningAsError=true -o ExactHistoricalPartition.olean ExactHistoricalPartition.lean 2>&1 | tee -a kernel.receipt
+          sha256sum ExactHistoricalPartition.lean ExactHistoricalPartition.olean >> kernel.receipt
+          echo 'exit_status=0' >> kernel.receipt
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: W117-historical-unique
+          path: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/kernel.receipt
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/ExactHistoricalPartition.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover/ExactHistoricalPartition.olean
+          retention-days: 30
