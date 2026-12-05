@@ -1,0 +1,5 @@
+# Unequal cardinality kernel receipt
+
+[Run 47453690823](https://github.com/tharunekam/math-work/actions/runs/47453690823), job 145461648281, compiled all 360 named declarations with no errors. Lean emitted 720 information messages and one linter warning about tactic sequencing. Both the compiler and verifier exited 0 and Lean stderr was empty. Only `propext`, `Classical.choice` and `Quot.sound` appeared in the transitive axiom lists. The stricter zero-warning rerun is separate.
+
+Commit `9575901ede055d00c819c3eead05734bb703f05d`, source SHA-256 `0cb3e39607788bdd40613be10226dad3a312dca6d59c3762684c7dc08b67d184`, artifact 15904036829, digest `sha256:21b900173218caec2dbaeb3644c555f04aee97a30f5042786fa9d60fb98d2248`. The exact command, dependency pins, source theorem names and complete emitted messages are preserved here. The kernel verified `Fleet661.unequalCrossMinimum_isLittleO_of_small_side`, with arbitrary prescribed m(n)=o(n), and its geometric construction with exact color cardinalities. The balanced original is pending separately.
