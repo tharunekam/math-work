@@ -64,6 +64,9 @@ theorem localized_monic_model_all_open_mass_one
   let O := RingOfIntegers K
   let L := Localization.Away (s : O)
   let A := AdjoinRoot Q
+  letI : Algebra O A := localized_monic_coefficient_algebra O (s : O) Q
+  letI : Algebra L A := localized_monic_open_algebra O (s : O) Q
+  letI : IsScalarTower O L A := localized_monic_coefficient_tower O (s : O) Q
   letI : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := O) (A := L) inferInstance inferInstance
   let V := MvPolynomial (Fin d) L
   letI : Module.Finite V A := hQ.finite_adjoinRoot
