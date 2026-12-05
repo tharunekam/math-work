@@ -17,8 +17,8 @@ raising to the fourth power and clearing positive denominators. -/
 theorem greater_than_509_over_500 (p q : Nat) (hq : 0<q)
     (bound : 8*76625940247^4*q^2 ≤ 54^2*17380147200^4*p^2) :
     509*q < 500*p := by
-  by_contra h
-  have hle : 500*p ≤ 509*q := Nat.le_of_not_gt h
+  apply Nat.lt_of_not_ge
+  intro hle
   have sq := Nat.pow_le_pow_left hle 2
   have hmul := Nat.mul_le_mul_left (54^2*17380147200^4) sq
   have hscale := Nat.mul_le_mul_right (500^2) bound
