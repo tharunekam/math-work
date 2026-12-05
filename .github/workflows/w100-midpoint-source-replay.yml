@@ -17,6 +17,7 @@ jobs:
       BRIDGE: research/math-fleet/workers/w100/midpoint-bridge
       PACK: research/math-fleet/workers/w100/midpoint-packaging
       CERTS: research/math-fleet/workers/w100/midpoint-intervals
+      GRAPH: research/math-fleet/workers/w100/midpoint-kernel
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -27,6 +28,7 @@ jobs:
             /research/math-fleet/workers/w100/midpoint-bridge/
             /research/math-fleet/workers/w100/midpoint-packaging/
             /research/math-fleet/workers/w100/midpoint-intervals/
+            /research/math-fleet/workers/w100/midpoint-kernel/
             /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -54,19 +56,26 @@ jobs:
           set -euo pipefail
           mkdir results
           for tree in work jones canonical formal; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          mkdir native
+          cp -a jones/EuclideanMidpointRigidity jones/LICENSE native/
           (cd jones && sha256sum -c "../work/$BRIDGE/port-originals.sha256" && git apply "../work/$BRIDGE/catalog-4.33.1.patch")
           python "work/$CERTS/build.py" jones/EuclideanMidpointRigidity certified
           python "work/$CERTS/dirichlet.py" jones/EuclideanMidpointRigidity certified
           cp certified/SpectralIntervals.lean certified/DirichletTables.lean jones/EuclideanMidpointRigidity/
           python "work/$PACK/flatten.py" jones "work/$BRIDGE" JonesAdapter formal/CatalogAdapter.lean
-          python "work/$PACK/source_graph.py" jones "work/$BRIDGE" generated broad
+          gzip -cd "work/$GRAPH/native-ranges.jsonl.gz" > native-ranges.jsonl
+          echo "8aacabc7bf783e179d216768c179a599aa5a66ce8eff50217bec558b88bed51f  native-ranges.jsonl" | sha256sum -c -
+          python "work/$PACK/kernel_overlay.py" native jones "work/$BRIDGE" native-ranges.jsonl retained
+          cp retained/catalog-pruning.json results/
+          python "work/$PACK/source_graph.py" retained "work/$BRIDGE" generated broad
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/source-reachability.json results/
-          echo "e4fd720b79c0bf722a70aeddab1f1ff83855560cbacc22720648e827b51a9c81  formal/CatalogSolution.lean" | sha256sum -c -
+          echo "65f0cf524a52706331ca0497c579407a96669ea6ccd527a18a0e82a20cb81a33  formal/CatalogSolution.lean" | sha256sum -c -
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)
       - name: Restore pinned Lean and Mathlib
+        id: catalog_kernel
         run: |
           set -euo pipefail
           installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
@@ -87,6 +96,7 @@ jobs:
           cd formal
           lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; timeout 1200 lean --json CatalogAdapter.lean' > ../results/adapter.jsonl || { head -c 25000 ../results/adapter.jsonl; exit 1; }
       - name: Replay the pruned unweakened conclusion and list axioms
+        if: ${{ !cancelled() && steps.catalog_kernel.outcome == 'success' }}
         run: |
           set -euo pipefail
           cd formal
