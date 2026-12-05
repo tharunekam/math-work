@@ -1,0 +1,39 @@
+name: W403 quadratic cardinality cases
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths:
+      - .github/workflows/w403-deep.yml
+      - research/math-fleet/workers/w403/adjacent-moments/sparse-cardinalities/hosted-deep-runner.js
+      - research/math-fleet/workers/w403/adjacent-moments/sparse-cardinalities/sparse-block.js
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify the deep support tree
+        working-directory: research/math-fleet/workers/w403/adjacent-moments/sparse-cardinalities
+        env:
+          CASE_INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          node --version
+          sha256sum sparse-block.js hosted-deep-runner.js
+          node --max-old-space-size=2400 --stack-size=3500 hosted-deep-runner.js "$CASE_INDEX"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w403-quadratic-case-${{ matrix.index }}
+          path: research/math-fleet/workers/w403/adjacent-moments/sparse-cardinalities/deep-result-*.json
+          if-no-files-found: warn
