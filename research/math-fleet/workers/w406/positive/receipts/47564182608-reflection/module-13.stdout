@@ -1,0 +1,30 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W406/PositiveWeights.lean:79:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  1 * ?a
+in the target expression
+  Nat.succ 0 * ∏ f ∈ V, f ≤ x * ∏ f ∈ V, f
+
+price : ℕ → ℕ
+cap x : ℕ
+xs : List ℕ
+ih :
+  ∀ {U : Finset ℕ},
+    xs.Nodup →
+      (∀ x ∈ xs, 0 < x) →
+        U ⊆ xs.toFinset →
+          ∏ f ∈ U, f ≤ cap →
+            ∃ t ∈ selections cap (List.map (fun x => (x, price x)) xs),
+              t.product = ∏ f ∈ U, f ∧ t.charge = ∑ f ∈ U, price f ∧ t.used = decide U.Nonempty
+U : Finset ℕ
+hn : (x :: xs).Nodup
+hp : ∀ x_1 ∈ x :: xs, 0 < x_1
+hs : U ⊆ (x :: xs).toFinset
+hc : ∏ f ∈ U, f ≤ cap
+hx : x ∉ xs
+hxs : xs.Nodup
+hp' : ∀ f ∈ xs, 0 < f
+h : x ∈ U
+V : Finset ℕ := U.erase x
+hV : V ⊆ xs.toFinset
+hprod : ∏ f ∈ U, f = x * ∏ f ∈ V, f
+hle : Nat.succ 0 * ∏ f ∈ V, f ≤ x * ∏ f ∈ V, f
+⊢ ∏ f ∈ V, f ≤ cap
