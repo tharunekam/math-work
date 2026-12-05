@@ -1,0 +1,15 @@
+# Checkpoint 40 — non-grid quadratic and radical-map obstructions
+
+Predecessor 120a00c5263c7861ff24e2f1cf66f2637b0a0eab. No grid-pole search repeated. New general polynomial-ratio classification in all-length/NON_GRID_QUADRATICS.md (primitive k>=8, smooth k>=5; high-contact classification at all primitive k>=5). It includes a direct non-grid shifted-square gcd bound. New arbitrary-pole discriminant obstruction in seven-term/NON_GRID_RADICALS.md excludes all 132 radical-target combinations at (contact,degree)=(3,5) and (4,6) each. For (3,5), 44 analytic factor obstructions and 88 modular exclusions. Two arithmetic implementations share the discriminant formula and remainder algorithm but construct kernels and projective enumeration differently. Actual exploratory computation 103456 checks (including analytically degenerate targets), compact independent replay 13296 checks, zero survivors among required 88. Python quadratic controls: 56 identities, 224 series, 6048 residual congruences, 9999 Pell, 15625 Wronskians, 1488 even-pair tests. Finite controls support the written general arguments.
+
+Exact SHA256:
+- quadratic-check.py bc9d1019cd28acd9c0c2487d35b18a37efd13139c9c1fe9138fe387ecf59dc53
+- quadratic-check.json 3e952caf883cffb68b0451f9c8b90ae811ab16beaae4b957ebc869cc055741d2
+- radical-sieve.py 99615a6d288ec465c434e12fed58f1ddb6787528ddb3013e3dbbdbe1e1d3e195
+- radical-sieve.json 59199f105a9df730cf0d5d1c594c87b771c49f26e8a066adc9cb83f6bcf6a055
+- radical-rank.py df904643e9b42d4a419c3210293b750ca839a89590a55fa5b2539ad0a4ad944e
+- radical-rank.json 284311a5eda7f7c036ab737e9ae9ea895b7a655f2be40160187c23299f312929
+
+The full exploratory JSON is large because it explicitly repeats all projective points for the two analytically degenerate targets. Recreate it exactly with python3 radical-sieve.py > radical-sieve.json. All six exact local files are in the accompanying replay archive SHA256 880f247d6a821c0ba6e53f6ccd66084c23595222bccf8204f40597759e626853, not uploaded as a binary Git blob in this connector-only run. Compact independent raw output is committed. The two prior finite-field pilots and existing local elliptic calculations were not rerun. No separate reviewer or Lean kernel. Browser connector requires originating browser context; Magma/Lean not locally installed, no new specialized global upper-rank proof. Claim uses the current planner's equivalent guarded logic, rather than executing Python CLI (network unavailable in container). The initial observed registry blob was independently hashed, and claim and heartbeat verified by CAS. The catalog at blob 1adf510bd9492acb7caf72ffc7c29900be1f45c8 still lists JSP-000550 as open, no Lean proof, not eligible to claim.
+
+Original unrestricted problem remains open. No complete Justin submission or acceptance. Do not repeat these auxiliary exclusions. The genuinely global specialized rank/index and original all-length argument remain outstanding. The remaining non-grid radical-map pairs are (3,6..7),(4,7..9),(5,9..12),(6,13..14),(7,16..17); these are only auxiliary tasks, not an original solution.
