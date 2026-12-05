@@ -1,0 +1,1128 @@
+﻿2026-12-05T10:22:40.2147260Z Current runner version: '2.338.2'
+2026-12-05T10:22:40.2171613Z ##[group]Runner Image Provisioner
+2026-12-05T10:22:40.2172657Z Hosted Compute Agent
+2026-12-05T10:22:40.2173363Z Version: 20261111.635
+2026-12-05T10:22:40.2174248Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T10:22:40.2175108Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T10:22:40.2175955Z Worker ID: {98f9a1e9-95d9-4dde-82b6-52591af4be05}
+2026-12-05T10:22:40.2176879Z Region: eastus2
+2026-12-05T10:22:40.2177572Z Cloud: Azure
+2026-12-05T10:22:40.2178305Z ##[endgroup]
+2026-12-05T10:22:40.2180190Z ##[group]Operating System
+2026-12-05T10:22:40.2181066Z Ubuntu
+2026-12-05T10:22:40.2181711Z 22.04.5
+2026-12-05T10:22:40.2182359Z LTS
+2026-12-05T10:22:40.2183058Z ##[endgroup]
+2026-12-05T10:22:40.2183760Z ##[group]Runner Image
+2026-12-05T10:22:40.2184494Z Image: ubuntu-22.04
+2026-12-05T10:22:40.2185269Z Version: 20261129.378.1
+2026-12-05T10:22:40.2186850Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-05T10:22:40.2188768Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+2026-12-05T10:22:40.2190567Z ##[endgroup]
+2026-12-05T10:22:40.2192059Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T10:22:40.2194656Z Contents: read
+2026-12-05T10:22:40.2195422Z Metadata: read
+2026-12-05T10:22:40.2196110Z ##[endgroup]
+2026-12-05T10:22:40.2198893Z Secret source: Actions
+2026-12-05T10:22:40.2200214Z Cache mode: write
+2026-12-05T10:22:40.2201270Z Prepare workflow directory
+2026-12-05T10:22:40.2568628Z Prepare all required actions
+2026-12-05T10:22:40.2647413Z Getting action download info
+2026-12-05T10:22:40.4250769Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T10:22:40.6678288Z Complete job name: kernel
+2026-12-05T10:22:40.7433166Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T10:22:40.7433963Z with:
+2026-12-05T10:22:40.7434333Z   path: evidence
+2026-12-05T10:22:40.7434717Z   persist-credentials: false
+2026-12-05T10:22:40.7436161Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T10:22:40.7437613Z   repository: tharunekam/math-work
+2026-12-05T10:22:40.7441976Z   token: ***
+2026-12-05T10:22:40.7442541Z   ssh-strict: true
+2026-12-05T10:22:40.7443094Z   ssh-user: git
+2026-12-05T10:22:40.7443612Z   clean: true
+2026-12-05T10:22:40.7444151Z   sparse-checkout-cone-mode: true
+2026-12-05T10:22:40.7444795Z   fetch-depth: 1
+2026-12-05T10:22:40.7445372Z   fetch-tags: false
+2026-12-05T10:22:40.7445901Z   show-progress: true
+2026-12-05T10:22:40.7446498Z   lfs: false
+2026-12-05T10:22:40.7447022Z   submodules: false
+2026-12-05T10:22:40.7447590Z   set-safe-directory: true
+2026-12-05T10:22:40.7448207Z   allow-unsafe-pr-checkout: false
+2026-12-05T10:22:40.7449053Z ##[endgroup]
+2026-12-05T10:22:40.8980381Z Syncing repository: tharunekam/math-work
+2026-12-05T10:22:40.8983512Z ##[group]Getting Git version info
+2026-12-05T10:22:40.8984680Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-05T10:22:40.8986015Z [command]/usr/bin/git version
+2026-12-05T10:22:40.9020687Z git version 2.56.1
+2026-12-05T10:22:40.9037133Z ##[endgroup]
+2026-12-05T10:22:40.9049066Z Temporarily overriding HOME='/home/runner/work/_temp/2b53ccbd-1f18-4dbd-9f39-8775a7ad6aa8' before making global git config changes
+2026-12-05T10:22:40.9050991Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T10:22:40.9053397Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-05T10:22:40.9116119Z ##[group]Initializing the repository
+2026-12-05T10:22:40.9119802Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-05T10:22:40.9179922Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T10:22:40.9181407Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T10:22:40.9182801Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T10:22:40.9184445Z hint: call:
+2026-12-05T10:22:40.9185252Z hint:
+2026-12-05T10:22:40.9186202Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T10:22:40.9187213Z hint:
+2026-12-05T10:22:40.9188143Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T10:22:40.9189685Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T10:22:40.9191116Z hint:
+2026-12-05T10:22:40.9191886Z hint: 	git branch -m <name>
+2026-12-05T10:22:40.9192683Z hint:
+2026-12-05T10:22:40.9193676Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T10:22:40.9195150Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-05T10:22:40.9197612Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T10:22:40.9221883Z ##[endgroup]
+2026-12-05T10:22:40.9222509Z ##[group]Disabling automatic garbage collection
+2026-12-05T10:22:40.9224763Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T10:22:40.9251771Z ##[endgroup]
+2026-12-05T10:22:40.9252403Z ##[group]Setting up auth
+2026-12-05T10:22:40.9256096Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:22:40.9283423Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:22:40.9555240Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:22:40.9585853Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:22:40.9800932Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:22:40.9830852Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:22:41.0044913Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T10:22:41.0081356Z ##[endgroup]
+2026-12-05T10:22:41.0082008Z ##[group]Fetching the repository
+2026-12-05T10:22:41.0088498Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +d519c9cb5a0d1ca6e703e136bea98ed0891e7cf4:refs/remotes/origin/research/math-fleet/w50
+2026-12-05T10:22:41.2455621Z From https://github.com/tharunekam/math-work
+2026-12-05T10:22:41.2456607Z  * [new ref]         d519c9cb5a0d1ca6e703e136bea98ed0891e7cf4 -> origin/research/math-fleet/w50
+2026-12-05T10:22:41.2461091Z ##[endgroup]
+2026-12-05T10:22:41.2463592Z ##[group]Determining the checkout info
+2026-12-05T10:22:41.2465487Z ##[endgroup]
+2026-12-05T10:22:41.2466383Z ##[group]Setting up sparse checkout
+2026-12-05T10:22:41.2473900Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/checks research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/finite cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T10:22:41.2514048Z ##[endgroup]
+2026-12-05T10:22:41.2515115Z ##[group]Checking out the ref
+2026-12-05T10:22:41.2518356Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w50 refs/remotes/origin/research/math-fleet/w50
+2026-12-05T10:22:41.6520922Z Switched to a new branch 'research/math-fleet/w50'
+2026-12-05T10:22:41.6523399Z branch 'research/math-fleet/w50' set up to track 'origin/research/math-fleet/w50'.
+2026-12-05T10:22:41.6528091Z ##[endgroup]
+2026-12-05T10:22:41.6567162Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T10:22:41.6592386Z d519c9cb5a0d1ca6e703e136bea98ed0891e7cf4
+2026-12-05T10:22:41.6601502Z ##[group]Removing auth
+2026-12-05T10:22:41.6603796Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:22:41.6631552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:22:41.6856732Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:22:41.6878378Z http.https://github.com/.extraheader
+2026-12-05T10:22:41.6885552Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T10:22:41.6916378Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:22:41.7136640Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:22:41.7165041Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:22:41.7385348Z ##[endgroup]
+2026-12-05T10:22:41.7726241Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T10:22:41.7727575Z with:
+2026-12-05T10:22:41.7728416Z   repository: google-deepmind/formal-conjectures
+2026-12-05T10:22:41.7729587Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T10:22:41.7730879Z   path: formal
+2026-12-05T10:22:41.7731701Z   persist-credentials: false
+2026-12-05T10:22:41.7740382Z   token: ***
+2026-12-05T10:22:41.7741168Z   ssh-strict: true
+2026-12-05T10:22:41.7741947Z   ssh-user: git
+2026-12-05T10:22:41.7742705Z   clean: true
+2026-12-05T10:22:41.7743500Z   sparse-checkout-cone-mode: true
+2026-12-05T10:22:41.7744478Z   fetch-depth: 1
+2026-12-05T10:22:41.7745249Z   fetch-tags: false
+2026-12-05T10:22:41.7746043Z   show-progress: true
+2026-12-05T10:22:41.7746858Z   lfs: false
+2026-12-05T10:22:41.7747599Z   submodules: false
+2026-12-05T10:22:41.7748415Z   set-safe-directory: true
+2026-12-05T10:22:41.7749342Z   allow-unsafe-pr-checkout: false
+2026-12-05T10:22:41.7750437Z ##[endgroup]
+2026-12-05T10:22:41.8474751Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-05T10:22:41.8478678Z ##[group]Getting Git version info
+2026-12-05T10:22:41.8480828Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-05T10:22:41.8504891Z [command]/usr/bin/git version
+2026-12-05T10:22:41.8536919Z git version 2.56.1
+2026-12-05T10:22:41.8552836Z ##[endgroup]
+2026-12-05T10:22:41.8563318Z Temporarily overriding HOME='/home/runner/work/_temp/33b33ac0-f2a3-4f51-bf81-45c0f1e2a6cd' before making global git config changes
+2026-12-05T10:22:41.8566555Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T10:22:41.8568752Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T10:22:41.8596443Z ##[group]Initializing the repository
+2026-12-05T10:22:41.8600116Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-05T10:22:41.8639812Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T10:22:41.8642405Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T10:22:41.8645048Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T10:22:41.8647123Z hint: call:
+2026-12-05T10:22:41.8648168Z hint:
+2026-12-05T10:22:41.8649532Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T10:22:41.8651383Z hint:
+2026-12-05T10:22:41.8652934Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T10:22:41.8655358Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T10:22:41.8657213Z hint:
+2026-12-05T10:22:41.8657952Z hint: 	git branch -m <name>
+2026-12-05T10:22:41.8658799Z hint:
+2026-12-05T10:22:41.8659945Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T10:22:41.8662817Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-05T10:22:41.8666291Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-05T10:22:41.8683259Z ##[endgroup]
+2026-12-05T10:22:41.8685321Z ##[group]Disabling automatic garbage collection
+2026-12-05T10:22:41.8687141Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T10:22:41.8714735Z ##[endgroup]
+2026-12-05T10:22:41.8716628Z ##[group]Setting up auth
+2026-12-05T10:22:41.8720264Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:22:41.8805170Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:22:41.8970513Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:22:41.9000841Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:22:41.9210620Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:22:41.9239907Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:22:41.9456044Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T10:22:41.9492918Z ##[endgroup]
+2026-12-05T10:22:41.9494896Z ##[group]Fetching the repository
+2026-12-05T10:22:41.9501899Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T10:22:42.2642890Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-05T10:22:42.2643563Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-05T10:22:42.2646090Z ##[endgroup]
+2026-12-05T10:22:42.2646781Z ##[group]Determining the checkout info
+2026-12-05T10:22:42.2648757Z ##[endgroup]
+2026-12-05T10:22:42.2655023Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T10:22:42.2698429Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T10:22:42.2730703Z ##[group]Checking out the ref
+2026-12-05T10:22:42.2731325Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T10:22:42.3939170Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-05T10:22:42.3939512Z 
+2026-12-05T10:22:42.3939729Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T10:22:42.3940399Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T10:22:42.3940940Z state without impacting any branches by switching back to a branch.
+2026-12-05T10:22:42.3941309Z 
+2026-12-05T10:22:42.3941558Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T10:22:42.3942161Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T10:22:42.3942492Z 
+2026-12-05T10:22:42.3942634Z   git switch -c <new-branch-name>
+2026-12-05T10:22:42.3942858Z 
+2026-12-05T10:22:42.3942983Z Or undo this operation with:
+2026-12-05T10:22:42.3943130Z 
+2026-12-05T10:22:42.3943214Z   git switch -
+2026-12-05T10:22:42.3943357Z 
+2026-12-05T10:22:42.3943555Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T10:22:42.3943801Z 
+2026-12-05T10:22:42.3944070Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-05T10:22:42.3948695Z ##[endgroup]
+2026-12-05T10:22:42.3987227Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T10:22:42.4010561Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T10:22:42.4019087Z ##[group]Removing auth
+2026-12-05T10:22:42.4022564Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:22:42.4049663Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:22:42.4265142Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:22:42.4287386Z http.https://github.com/.extraheader
+2026-12-05T10:22:42.4293728Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T10:22:42.4323597Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:22:42.4538798Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:22:42.4566856Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:22:42.4778389Z ##[endgroup]
+2026-12-05T10:22:42.4904312Z ##[group]Run set -euo pipefail
+2026-12-05T10:22:42.4904662Z [36;1mset -euo pipefail[0m
+2026-12-05T10:22:42.4905057Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T10:22:42.4905649Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T10:22:42.4906155Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-05T10:22:42.4906497Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-05T10:22:42.4906790Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T10:22:42.4907018Z [36;1mcd formal[0m
+2026-12-05T10:22:42.4907307Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-05T10:22:42.4907604Z [36;1mlean --version[0m
+2026-12-05T10:22:42.4907804Z [36;1mlake exe cache get[0m
+2026-12-05T10:22:42.5073992Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T10:22:42.5074396Z ##[endgroup]
+2026-12-05T10:22:42.5269690Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T10:22:42.5392207Z info: downloading installer
+2026-12-05T10:22:43.5942540Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T10:22:48.5505011Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T10:22:55.7361065Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T10:22:55.7744925Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-05T10:23:22.8658192Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-05T10:23:24.9602303Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-05T10:23:25.1820734Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-05T10:23:25.1963069Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-05T10:23:25.3583439Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-05T10:23:25.3726253Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-05T10:23:25.5522873Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-05T10:23:25.5743357Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-05T10:23:25.9255802Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-05T10:23:26.4159014Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-05T10:23:26.7647619Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-05T10:23:26.7837959Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-05T10:23:27.0317351Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-05T10:23:27.0464651Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-05T10:23:29.8644607Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-05T10:23:29.9018502Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-05T10:23:30.1223459Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-05T10:23:30.7421485Z ✔ [5/27] Built Cache.Cli (376ms)
+2026-12-05T10:23:30.8405629Z ✔ [6/27] Built Cache.Lean (456ms)
+2026-12-05T10:23:30.9407095Z ✔ [7/27] Built Cache.Cli:c.o (145ms)
+2026-12-05T10:23:31.0431505Z ✔ [8/27] Built Cache.Infra (498ms)
+2026-12-05T10:23:31.0432008Z ✔ [9/27] Built Cache.Lean:c.o (173ms)
+2026-12-05T10:23:31.2411801Z ✔ [10/27] Built Cache.Infra:c.o (187ms)
+2026-12-05T10:23:31.4414650Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (874ms)
+2026-12-05T10:23:32.4427537Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.0s)
+2026-12-05T10:23:32.6431146Z ✔ [13/27] Built Cache.IO (1.2s)
+2026-12-05T10:23:33.3439456Z ✔ [14/27] Built Cache.Hashing (696ms)
+2026-12-05T10:23:33.7433641Z ✔ [15/27] Built Cache.Hashing:c.o (463ms)
+2026-12-05T10:23:33.8434768Z ✔ [16/27] Built Cache.IO:c.o (1.2s)
+2026-12-05T10:23:35.0446467Z ✔ [17/27] Built Cache.Requests (1.7s)
+2026-12-05T10:23:35.5453016Z ✔ [18/27] Built Cache.Marker (544ms)
+2026-12-05T10:23:35.7445555Z ✔ [19/27] Built Cache.Marker:c.o (146ms)
+2026-12-05T10:23:36.2493056Z ✔ [20/27] Built Cache.Query (629ms)
+2026-12-05T10:23:36.5496934Z ✔ [21/27] Built Cache.Query:c.o (333ms)
+2026-12-05T10:23:36.9511452Z ✔ [22/27] Built Cache.Warning (719ms)
+2026-12-05T10:23:37.2495438Z ✔ [23/27] Built Cache.Warning:c.o (296ms)
+2026-12-05T10:23:37.3496441Z ✔ [24/27] Built Cache.Requests:c.o (2.3s)
+2026-12-05T10:23:37.9502378Z ✔ [25/27] Built Cache.Main (1.1s)
+2026-12-05T10:23:38.7511876Z ✔ [26/27] Built Cache.Main:c.o (750ms)
+2026-12-05T10:23:39.4554813Z ✔ [27/27] Built cache:exe (726ms)
+2026-12-05T10:23:42.0336183Z Current branch: HEAD
+2026-12-05T10:23:42.0336648Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-05T10:23:42.0337484Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-05T10:23:43.2088413Z 
+2026-12-05T10:23:43.3121624Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 15 KB/s], Decompressed: 0
+2026-12-05T10:23:43.4121300Z Downloaded: 93 file(s) [attempted 93/8690 = 1%, 1370 KB/s], Decompressed: 18
+2026-12-05T10:23:43.7172487Z Downloaded: 216 file(s) [attempted 216/8690 = 2%, 894 KB/s], Decompressed: 59
+2026-12-05T10:23:43.8191366Z Downloaded: 247 file(s) [attempted 247/8690 = 2%, 1454 KB/s], Decompressed: 59
+2026-12-05T10:23:43.9185194Z Downloaded: 393 file(s) [attempted 393/8690 = 4%, 1094 KB/s], Decompressed: 59
+2026-12-05T10:23:44.0211264Z Downloaded: 516 file(s) [attempted 516/8690 = 5%, 789 KB/s], Decompressed: 59
+2026-12-05T10:23:44.1220242Z Downloaded: 650 file(s) [attempted 650/8690 = 7%, 907 KB/s], Decompressed: 59
+2026-12-05T10:23:44.2216910Z Downloaded: 779 file(s) [attempted 779/8690 = 8%, 591 KB/s], Decompressed: 206
+2026-12-05T10:23:44.3240882Z Downloaded: 913 file(s) [attempted 913/8690 = 10%, 216 KB/s], Decompressed: 206
+2026-12-05T10:23:44.4232685Z Downloaded: 1052 file(s) [attempted 1052/8690 = 12%, 2866 KB/s], Decompressed: 206
+2026-12-05T10:23:44.5245010Z Downloaded: 1185 file(s) [attempted 1185/8690 = 13%, 6692 KB/s], Decompressed: 206
+2026-12-05T10:23:45.4418780Z Downloaded: 1322 file(s) [attempted 1322/8690 = 15%, 461 KB/s], Decompressed: 206
+2026-12-05T10:23:45.5392649Z Downloaded: 1445 file(s) [attempted 1445/8690 = 16%, 1329 KB/s], Decompressed: 206
+2026-12-05T10:23:45.6388964Z Downloaded: 1585 file(s) [attempted 1585/8690 = 18%, 1314 KB/s], Decompressed: 206
+2026-12-05T10:23:45.7428655Z Downloaded: 1711 file(s) [attempted 1711/8690 = 19%, 1403 KB/s], Decompressed: 206
+2026-12-05T10:23:45.8401456Z Downloaded: 1841 file(s) [attempted 1841/8690 = 21%, 618 KB/s], Decompressed: 206
+2026-12-05T10:23:45.9489812Z Downloaded: 1982 file(s) [attempted 1982/8690 = 22%, 353 KB/s], Decompressed: 206
+2026-12-05T10:23:46.0528593Z Downloaded: 2127 file(s) [attempted 2127/8690 = 24%, 1090 KB/s], Decompressed: 206
+2026-12-05T10:23:46.1539213Z Downloaded: 2274 file(s) [attempted 2274/8690 = 26%, 1727 KB/s], Decompressed: 206
+2026-12-05T10:23:46.2535473Z Downloaded: 2407 file(s) [attempted 2407/8690 = 27%, 94 KB/s], Decompressed: 206
+2026-12-05T10:23:46.3615428Z Downloaded: 2547 file(s) [attempted 2547/8690 = 29%, 4541 KB/s], Decompressed: 206
+2026-12-05T10:23:46.4647485Z Downloaded: 2680 file(s) [attempted 2680/8690 = 30%, 520 KB/s], Decompressed: 206
+2026-12-05T10:23:46.5651547Z Downloaded: 2830 file(s) [attempted 2830/8690 = 32%, 254 KB/s], Decompressed: 206
+2026-12-05T10:23:46.6641844Z Downloaded: 2963 file(s) [attempted 2963/8690 = 34%, 3592 KB/s], Decompressed: 206
+2026-12-05T10:23:46.7661416Z Downloaded: 3096 file(s) [attempted 3096/8690 = 35%, 321 KB/s], Decompressed: 206
+2026-12-05T10:23:46.8648211Z Downloaded: 3236 file(s) [attempted 3236/8690 = 37%, 945 KB/s], Decompressed: 779
+2026-12-05T10:23:46.9711251Z Downloaded: 3376 file(s) [attempted 3376/8690 = 38%, 829 KB/s], Decompressed: 779
+2026-12-05T10:23:47.0686150Z Downloaded: 3513 file(s) [attempted 3513/8690 = 40%, 1459 KB/s], Decompressed: 779
+2026-12-05T10:23:47.5101378Z Downloaded: 3649 file(s) [attempted 3649/8690 = 41%, 272 KB/s], Decompressed: 779
+2026-12-05T10:23:47.6095257Z Downloaded: 3769 file(s) [attempted 3769/8690 = 43%, 1928 KB/s], Decompressed: 779
+2026-12-05T10:23:47.7095573Z Downloaded: 3922 file(s) [attempted 3922/8690 = 45%, 548 KB/s], Decompressed: 779
+2026-12-05T10:23:47.8103136Z Downloaded: 4052 file(s) [attempted 4052/8690 = 46%, 1712 KB/s], Decompressed: 779
+2026-12-05T10:23:47.9164669Z Downloaded: 4175 file(s) [attempted 4175/8690 = 48%, 264 KB/s], Decompressed: 779
+2026-12-05T10:23:48.0163014Z Downloaded: 4321 file(s) [attempted 4321/8690 = 49%, 1484 KB/s], Decompressed: 779
+2026-12-05T10:23:48.1176015Z Downloaded: 4465 file(s) [attempted 4465/8690 = 51%, 1210 KB/s], Decompressed: 779
+2026-12-05T10:23:48.2231224Z Downloaded: 4598 file(s) [attempted 4598/8690 = 52%, 470 KB/s], Decompressed: 779
+2026-12-05T10:23:48.3201280Z Downloaded: 4734 file(s) [attempted 4734/8690 = 54%, 383 KB/s], Decompressed: 779
+2026-12-05T10:23:48.4750254Z Downloaded: 4857 file(s) [attempted 4857/8690 = 55%, 369 KB/s], Decompressed: 779
+2026-12-05T10:23:48.5763818Z Downloaded: 4953 file(s) [attempted 4953/8690 = 56%, 894 KB/s], Decompressed: 779
+2026-12-05T10:23:48.6776437Z Downloaded: 5103 file(s) [attempted 5103/8690 = 58%, 171 KB/s], Decompressed: 779
+2026-12-05T10:23:48.7788831Z Downloaded: 5239 file(s) [attempted 5239/8690 = 60%, 334 KB/s], Decompressed: 779
+2026-12-05T10:23:48.8791661Z Downloaded: 5386 file(s) [attempted 5386/8690 = 61%, 5542 KB/s], Decompressed: 779
+2026-12-05T10:23:48.9824461Z Downloaded: 5526 file(s) [attempted 5526/8690 = 63%, 244 KB/s], Decompressed: 779
+2026-12-05T10:23:49.0842332Z Downloaded: 5662 file(s) [attempted 5662/8690 = 65%, 1188 KB/s], Decompressed: 779
+2026-12-05T10:23:49.1845770Z Downloaded: 5799 file(s) [attempted 5799/8690 = 66%, 5189 KB/s], Decompressed: 779
+2026-12-05T10:23:49.2851888Z Downloaded: 5939 file(s) [attempted 5939/8690 = 68%, 1303 KB/s], Decompressed: 779
+2026-12-05T10:23:49.3965033Z Downloaded: 6075 file(s) [attempted 6075/8690 = 69%, 6542 KB/s], Decompressed: 779
+2026-12-05T10:23:49.4983026Z Downloaded: 6178 file(s) [attempted 6178/8690 = 71%, 299 KB/s], Decompressed: 779
+2026-12-05T10:23:49.6031382Z Downloaded: 6324 file(s) [attempted 6324/8690 = 72%, 2249 KB/s], Decompressed: 779
+2026-12-05T10:23:49.7047643Z Downloaded: 6457 file(s) [attempted 6457/8690 = 74%, 2299 KB/s], Decompressed: 779
+2026-12-05T10:23:49.8081103Z Downloaded: 6594 file(s) [attempted 6594/8690 = 75%, 222 KB/s], Decompressed: 779
+2026-12-05T10:23:49.9052927Z Downloaded: 6730 file(s) [attempted 6730/8690 = 77%, 2028 KB/s], Decompressed: 779
+2026-12-05T10:23:50.0062085Z Downloaded: 6863 file(s) [attempted 6863/8690 = 78%, 554 KB/s], Decompressed: 779
+2026-12-05T10:23:50.1061468Z Downloaded: 6993 file(s) [attempted 6993/8690 = 80%, 1932 KB/s], Decompressed: 779
+2026-12-05T10:23:50.2091155Z Downloaded: 7126 file(s) [attempted 7126/8690 = 82%, 874 KB/s], Decompressed: 779
+2026-12-05T10:23:50.3061342Z Downloaded: 7259 file(s) [attempted 7259/8690 = 83%, 928 KB/s], Decompressed: 779
+2026-12-05T10:23:50.4063254Z Downloaded: 7377 file(s) [attempted 7377/8690 = 84%, 6103 KB/s], Decompressed: 779
+2026-12-05T10:23:50.5092719Z Downloaded: 7515 file(s) [attempted 7515/8690 = 86%, 552 KB/s], Decompressed: 779
+2026-12-05T10:23:50.6095490Z Downloaded: 7648 file(s) [attempted 7648/8690 = 88%, 239 KB/s], Decompressed: 779
+2026-12-05T10:23:50.7304409Z Downloaded: 7781 file(s) [attempted 7781/8690 = 89%, 449 KB/s], Decompressed: 779
+2026-12-05T10:23:51.0561333Z Downloaded: 7877 file(s) [attempted 7877/8690 = 90%, 358 KB/s], Decompressed: 779
+2026-12-05T10:23:51.1576392Z Downloaded: 7928 file(s) [attempted 7928/8690 = 91%, 9212 KB/s], Decompressed: 779
+2026-12-05T10:23:51.2578217Z Downloaded: 8078 file(s) [attempted 8078/8690 = 92%, 1810 KB/s], Decompressed: 779
+2026-12-05T10:23:51.3572537Z Downloaded: 8218 file(s) [attempted 8218/8690 = 94%, 862 KB/s], Decompressed: 779
+2026-12-05T10:23:51.4601270Z Downloaded: 8357 file(s) [attempted 8357/8690 = 96%, 617 KB/s], Decompressed: 779
+2026-12-05T10:23:51.5582738Z Downloaded: 8491 file(s) [attempted 8491/8690 = 97%, 361 KB/s], Decompressed: 779
+2026-12-05T10:23:51.6522432Z Downloaded: 8628 file(s) [attempted 8628/8690 = 99%, 1241 KB/s], Decompressed: 779
+2026-12-05T10:23:51.6523145Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 1241 KB/s], Decompressed: 779
+2026-12-05T10:24:28.8892229Z Decompressed 8690 file(s)
+2026-12-05T10:24:28.8892639Z Already decompressed 8690 file(s)
+2026-12-05T10:24:28.9626381Z ##[group]Run set -euo pipefail
+2026-12-05T10:24:28.9626671Z [36;1mset -euo pipefail[0m
+2026-12-05T10:24:28.9626860Z [36;1mcd formal[0m
+2026-12-05T10:24:28.9627094Z [36;1mexport LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"[0m
+2026-12-05T10:24:28.9627531Z [36;1mexport PACKET="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"[0m
+2026-12-05T10:24:28.9627930Z [36;1mgit -C ../evidence rev-parse HEAD[0m
+2026-12-05T10:24:28.9628160Z [36;1mlean --version[0m
+2026-12-05T10:24:28.9628656Z [36;1mPYTHONPATH="$PACKET/checks:$PACKET/certificates" python "$PACKET/certificates/emit_actual_exclusions.py" "$PACKET/certificates" "$RUNNER_TEMP/proofs"[0m
+2026-12-05T10:24:28.9629164Z [36;1mcheck_one() {[0m
+2026-12-05T10:24:28.9629344Z [36;1m  local name="$1"[0m
+2026-12-05T10:24:28.9629552Z [36;1m  sha256sum "$name.lean"[0m
+2026-12-05T10:24:28.9629788Z [36;1m  echo "+ lean -j1 -o $name.olean $name.lean"[0m
+2026-12-05T10:24:28.9630437Z [36;1m  lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }[0m
+2026-12-05T10:24:28.9630777Z [36;1m  cat "$name.log"[0m
+2026-12-05T10:24:28.9631089Z [36;1m  python "$PACKET/checks/audit_lean_log.py" "$name.lean" "$name.log" || return 1[0m
+2026-12-05T10:24:28.9631409Z [36;1m}[0m
+2026-12-05T10:24:28.9632289Z [36;1mfor rel in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction certificates/CoverageCore certificates/CoverageRows certificates/CoverageCatalogue certificates/CoverageRooted certificates/EarlyCoverage certificates/ReducedExcluded certificates/AlgebraicCatalogue; do[0m
+2026-12-05T10:24:28.9633227Z [36;1m  name="${rel##*/}"[0m
+2026-12-05T10:24:28.9633444Z [36;1m  cp "$PACKET/$rel.lean" "$name.lean"[0m
+2026-12-05T10:24:28.9633665Z [36;1m  check_one "$name"[0m
+2026-12-05T10:24:28.9634050Z [36;1mdone[0m
+2026-12-05T10:24:28.9634231Z [36;1mcp "$RUNNER_TEMP/proofs/"*.lean .[0m
+2026-12-05T10:24:28.9634454Z [36;1mexport -f check_one[0m
+2026-12-05T10:24:28.9634766Z [36;1mxargs -P 2 -n 1 bash -ec 'check_one "$1"' _ < "$RUNNER_TEMP/proofs/exclusion-modules.txt"[0m
+2026-12-05T10:24:28.9635098Z [36;1mcheck_one AllActualExclusions[0m
+2026-12-05T10:24:28.9635485Z [36;1mgrep -F 'Erdos132.Coverage.AlgebraicCatalogue.excluded_unrealizable' AllActualExclusions.log[0m
+2026-12-05T10:24:28.9691383Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T10:24:28.9691670Z ##[endgroup]
+2026-12-05T10:24:29.6732944Z d519c9cb5a0d1ca6e703e136bea98ed0891e7cf4
+2026-12-05T10:24:29.7105189Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T10:24:29.9639103Z exactly 256 algebraic obstruction entries, 5525 enumerated IDs
+2026-12-05T10:24:29.9737144Z 9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9  PlanarGram.lean
+2026-12-05T10:24:29.9738083Z + lean -j1 -o PlanarGram.olean PlanarGram.lean
+2026-12-05T10:24:32.9222787Z 'Erdos132.PlanarGram.sqDist_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:32.9223671Z 'Erdos132.PlanarGram.sqDist_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:32.9224466Z 'Erdos132.PlanarGram.gram_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:32.9387925Z Axiom audit passed for PlanarGram.lean
+2026-12-05T10:24:32.9437373Z ab62ca8e9994443282811556106ede8b8a6b37b421d9a8b49dd5ff90f0686834  MixedGram.lean
+2026-12-05T10:24:32.9438208Z + lean -j1 -o MixedGram.olean MixedGram.lean
+2026-12-05T10:24:34.5515659Z 'Erdos132.MixedGram.entry_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:34.5516210Z 'Erdos132.MixedGram.minor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:34.5516745Z 'Erdos132.MixedGram.excludes_nonzero_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:34.5677159Z Axiom audit passed for MixedGram.lean
+2026-12-05T10:24:34.5726411Z 4e2adb7737d1a8a0df474051ae51f709969bd06dcfae267028ade80e40e1c1d6  PatternSoundness.lean
+2026-12-05T10:24:34.5727286Z + lean -j1 -o PatternSoundness.olean PatternSoundness.lean
+2026-12-05T10:24:36.6420537Z 'Erdos132.PatternSoundness.realizes_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:36.6421408Z 'Erdos132.PatternSoundness.colour_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:36.6422245Z 'Erdos132.PatternSoundness.tableMinor_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:36.6423119Z 'Erdos132.PatternSoundness.minorSum_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:36.6424287Z 'Erdos132.PatternSoundness.excludes_pattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:36.6589204Z Axiom audit passed for PatternSoundness.lean
+2026-12-05T10:24:36.6639058Z a0ae1f42ba5fc58791e5c37863cc2e45f352590901ded9358c8c54d2f491bf20  PatternRestriction.lean
+2026-12-05T10:24:36.6640293Z + lean -j1 -o PatternRestriction.olean PatternRestriction.lean
+2026-12-05T10:24:38.7843702Z 'Erdos132.PatternRestriction.restrict_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:38.7844455Z 'Erdos132.PatternRestriction.forbidden_subpattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:38.7844956Z 'Erdos132.PatternRestriction.Embedding.comp' depends on axioms: [propext]
+2026-12-05T10:24:38.7845491Z 'Erdos132.PatternRestriction.multiplicity_eq_of_relabelling' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:38.8010422Z Axiom audit passed for PatternRestriction.lean
+2026-12-05T10:24:38.8059888Z 0a834fbd7e32cd6a3ecaf89351473f19240539641bc312ec34f5dbc4fa02a780  CoverageCore.lean
+2026-12-05T10:24:38.8060791Z + lean -j1 -o CoverageCore.olean CoverageCore.lean
+2026-12-05T10:24:39.1176303Z Axiom audit passed for CoverageCore.lean
+2026-12-05T10:24:39.1223818Z 0bcf59ec5400ec52bb744b7322282a7910f31292cd7bbd134d454e69503f1cd1  CoverageRows.lean
+2026-12-05T10:24:39.1225082Z + lean -j1 -o CoverageRows.olean CoverageRows.lean
+2026-12-05T10:24:39.4513989Z 'Erdos132.Coverage.encodeRow_lt' depends on axioms: [propext]
+2026-12-05T10:24:39.4514410Z 'Erdos132.Coverage.digit_encodeRow' depends on axioms: [propext]
+2026-12-05T10:24:39.4672901Z Axiom audit passed for CoverageRows.lean
+2026-12-05T10:24:39.4725167Z 3b7db34bc2f0de9eeaa663fb0b202d9f6d0b1d40b27d6bf55601e6dab7958379  CoverageCatalogue.lean
+2026-12-05T10:24:39.4726544Z + lean -j1 -o CoverageCatalogue.olean CoverageCatalogue.lean
+2026-12-05T10:24:45.0618011Z 'Erdos132.Coverage.Catalogue.eligible_iff' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:24:45.0618605Z 'Erdos132.Coverage.Catalogue.retained_nine_entries' depends on axioms: [propext]
+2026-12-05T10:24:45.0800378Z Axiom audit passed for CoverageCatalogue.lean
+2026-12-05T10:24:45.0852374Z b7b3e82578ae078e046f80dc4e66d68dbc28c88af0b6674078d28d49cfb7b60e  CoverageRooted.lean
+2026-12-05T10:24:45.0853083Z + lean -j1 -o CoverageRooted.olean CoverageRooted.lean
+2026-12-05T10:24:45.4126084Z 'Erdos132.Coverage.Batch.sound' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:24:45.4126546Z 'Erdos132.Coverage.Batch.join' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:24:45.4285513Z Axiom audit passed for CoverageRooted.lean
+2026-12-05T10:24:45.4332801Z da2e831ec423822f4aa2e0259a192030af503a8c128c7ddc75610c81a154d740  EarlyCoverage.lean
+2026-12-05T10:24:45.4333745Z + lean -j1 -o EarlyCoverage.olean EarlyCoverage.lean
+2026-12-05T10:24:45.7375914Z 'Erdos132.Coverage.Early.single' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:24:45.7376370Z 'Erdos132.Coverage.Early.split' does not depend on any axioms
+2026-12-05T10:24:45.7376736Z 'Erdos132.Coverage.Early.block' depends on axioms: [propext, Quot.sound]
+2026-12-05T10:24:45.7548732Z Axiom audit passed for EarlyCoverage.lean
+2026-12-05T10:24:45.7598336Z 7c3290bca9162c6fda92a9ee2437a62d794bd70b8277503009f1d5aba29657d7  ReducedExcluded.lean
+2026-12-05T10:24:45.7599766Z + lean -j1 -o ReducedExcluded.olean ReducedExcluded.lean
+2026-12-05T10:24:46.0848089Z 'Erdos132.Coverage.ReducedExcluded.excluded_is_forbidden' depends on axioms: [propext]
+2026-12-05T10:24:46.1010757Z Axiom audit passed for ReducedExcluded.lean
+2026-12-05T10:24:46.1060550Z 426ab1e12999989041e47773d90343278ac4356dca34e0475c003960f9775d23  AlgebraicCatalogue.lean
+2026-12-05T10:24:46.1061721Z + lean -j1 -o AlgebraicCatalogue.olean AlgebraicCatalogue.lean
+2026-12-05T10:24:47.9889442Z 'Erdos132.Coverage.AlgebraicCatalogue.of_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:47.9890286Z 'Erdos132.Coverage.AlgebraicCatalogue.skipped' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:48.0093629Z Axiom audit passed for AlgebraicCatalogue.lean
+2026-12-05T10:24:48.0197560Z 2ba856db7326d91246e9e170b97cb9d8d152226bfcc03e8b00fda8dba554c133  ActualExclusions000.lean
+2026-12-05T10:24:48.0200100Z + lean -j1 -o ActualExclusions000.olean ActualExclusions000.lean
+2026-12-05T10:24:48.0201008Z ee87eed607df729c752a040eb751ac2392c5c629b5c3d5e6b6dbf3e8d594ffe8  ActualExclusions008.lean
+2026-12-05T10:24:48.0202074Z + lean -j1 -o ActualExclusions008.olean ActualExclusions008.lean
+2026-12-05T10:24:55.0570672Z 'Erdos132.CompactPattern.P0_0_0_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0571609Z 'Erdos132.Coverage.AlgebraicCatalogue.actual0' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0572487Z 'Erdos132.CompactPattern.P0_0_0_0_0_1_1_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0573358Z 'Erdos132.Coverage.AlgebraicCatalogue.actual22' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0574132Z 'Erdos132.CompactPattern.P0_0_0_1_0_1_0_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0575328Z 'Erdos132.Coverage.AlgebraicCatalogue.actual23' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0576104Z 'Erdos132.CompactPattern.P0_0_0_1_0_1_1_1_1_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0576958Z 'Erdos132.Coverage.AlgebraicCatalogue.actual24' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0577902Z 'Erdos132.CompactPattern.P0_0_0_1_0_1_1_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0578845Z 'Erdos132.Coverage.AlgebraicCatalogue.actual25' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0579781Z 'Erdos132.CompactPattern.P0_0_0_1_1_1_0_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0580979Z 'Erdos132.Coverage.AlgebraicCatalogue.actual26' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0581882Z 'Erdos132.CompactPattern.P0_0_0_1_1_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0582444Z 'Erdos132.Coverage.AlgebraicCatalogue.actual27' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0583002Z 'Erdos132.CompactPattern.P0_0_0_1_1_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0583564Z 'Erdos132.Coverage.AlgebraicCatalogue.actual28' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:55.0790443Z Axiom audit passed for ActualExclusions000.lean
+2026-12-05T10:24:55.0848419Z e9baa3e513342c91ce2fec0607cec1b254a38100792fb5db34d82ab72694f157  ActualExclusions016.lean
+2026-12-05T10:24:55.0851866Z + lean -j1 -o ActualExclusions016.olean ActualExclusions016.lean
+2026-12-05T10:24:58.0225600Z 'Erdos132.CompactPattern.P0_0_0_1_2_1_2_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0226336Z 'Erdos132.Coverage.AlgebraicCatalogue.actual29' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0228657Z 'Erdos132.CompactPattern.P0_0_0_1_2_2_1_1_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0229624Z 'Erdos132.Coverage.AlgebraicCatalogue.actual30' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0230817Z 'Erdos132.CompactPattern.P0_0_0_1_2_2_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0231744Z 'Erdos132.Coverage.AlgebraicCatalogue.actual31' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0232638Z 'Erdos132.CompactPattern.P0_0_1_0_1_0_0_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0233555Z 'Erdos132.Coverage.AlgebraicCatalogue.actual32' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0234492Z 'Erdos132.CompactPattern.P0_0_1_0_1_0_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0235418Z 'Erdos132.Coverage.AlgebraicCatalogue.actual33' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0236355Z 'Erdos132.CompactPattern.P0_0_1_0_1_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0237283Z 'Erdos132.Coverage.AlgebraicCatalogue.actual34' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0238160Z 'Erdos132.CompactPattern.P0_0_1_0_1_2_0_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0239047Z 'Erdos132.Coverage.AlgebraicCatalogue.actual35' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0239953Z 'Erdos132.CompactPattern.P0_0_1_0_1_2_2_2_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0241017Z 'Erdos132.Coverage.AlgebraicCatalogue.actual36' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:24:58.0459197Z Axiom audit passed for ActualExclusions008.lean
+2026-12-05T10:24:58.0523322Z 6e5209ad80e4761ed54d2f2d1240b332ff8d62b2988a5463d8c2ec9685103e2f  ActualExclusions024.lean
+2026-12-05T10:24:58.0524133Z + lean -j1 -o ActualExclusions024.olean ActualExclusions024.lean
+2026-12-05T10:25:03.3295213Z 'Erdos132.CompactPattern.P0_0_1_0_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3295919Z 'Erdos132.Coverage.AlgebraicCatalogue.actual37' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3297868Z 'Erdos132.CompactPattern.P0_0_1_0_2_0_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3298828Z 'Erdos132.Coverage.AlgebraicCatalogue.actual38' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3299762Z 'Erdos132.CompactPattern.P0_0_1_0_2_2_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3301024Z 'Erdos132.Coverage.AlgebraicCatalogue.actual39' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3302084Z 'Erdos132.CompactPattern.P0_0_1_0_2_3_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3303095Z 'Erdos132.Coverage.AlgebraicCatalogue.actual40' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3304095Z 'Erdos132.CompactPattern.P0_0_1_1_0_1_1_1_1_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3305083Z 'Erdos132.Coverage.AlgebraicCatalogue.actual41' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3306086Z 'Erdos132.CompactPattern.P0_0_1_1_0_1_1_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3307067Z 'Erdos132.Coverage.AlgebraicCatalogue.actual42' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3307999Z 'Erdos132.CompactPattern.P0_0_1_1_0_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3309308Z 'Erdos132.Coverage.AlgebraicCatalogue.actual43' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3310523Z 'Erdos132.CompactPattern.P0_0_1_1_0_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3311608Z 'Erdos132.Coverage.AlgebraicCatalogue.actual44' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:03.3511156Z Axiom audit passed for ActualExclusions016.lean
+2026-12-05T10:25:03.3566391Z beb2e9861e72a7e43a4c140da48b606ab4a88df224a8e7e2aab744bae72315bc  ActualExclusions032.lean
+2026-12-05T10:25:03.3569362Z + lean -j1 -o ActualExclusions032.olean ActualExclusions032.lean
+2026-12-05T10:25:07.5545271Z 'Erdos132.CompactPattern.P0_0_1_1_1_0_1_0_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5546346Z 'Erdos132.Coverage.AlgebraicCatalogue.actual45' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5547361Z 'Erdos132.CompactPattern.P0_0_1_1_1_0_1_1_0_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5548300Z 'Erdos132.Coverage.AlgebraicCatalogue.actual46' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5549247Z 'Erdos132.CompactPattern.P0_0_1_1_1_0_1_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5550371Z 'Erdos132.Coverage.AlgebraicCatalogue.actual47' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5551303Z 'Erdos132.CompactPattern.P0_0_1_1_1_0_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5552217Z 'Erdos132.Coverage.AlgebraicCatalogue.actual48' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5553156Z 'Erdos132.CompactPattern.P0_0_1_1_1_1_1_1_1_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5556257Z 'Erdos132.Coverage.AlgebraicCatalogue.actual49' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5557230Z 'Erdos132.CompactPattern.P0_0_1_1_1_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5558188Z 'Erdos132.Coverage.AlgebraicCatalogue.actual50' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5559101Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5560230Z 'Erdos132.Coverage.AlgebraicCatalogue.actual51' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5561179Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_1_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5562137Z 'Erdos132.Coverage.AlgebraicCatalogue.actual52' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:07.5736039Z Axiom audit passed for ActualExclusions024.lean
+2026-12-05T10:25:07.5788403Z e0e804bbd7310a9373cd9c1f7d0fefe7dbbd6fd4545c6b996aba111fb54caf28  ActualExclusions040.lean
+2026-12-05T10:25:07.5789143Z + lean -j1 -o ActualExclusions040.olean ActualExclusions040.lean
+2026-12-05T10:25:12.2494655Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_2_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2495727Z 'Erdos132.Coverage.AlgebraicCatalogue.actual53' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2496739Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_2_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2497682Z 'Erdos132.Coverage.AlgebraicCatalogue.actual54' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2498629Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_2_2_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2499625Z 'Erdos132.Coverage.AlgebraicCatalogue.actual55' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2501579Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2502650Z 'Erdos132.Coverage.AlgebraicCatalogue.actual56' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2503644Z 'Erdos132.CompactPattern.P0_0_1_1_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2504638Z 'Erdos132.Coverage.AlgebraicCatalogue.actual57' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2528532Z 'Erdos132.CompactPattern.P0_0_1_1_2_0_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2529617Z 'Erdos132.Coverage.AlgebraicCatalogue.actual58' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2530748Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_1_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2531746Z 'Erdos132.Coverage.AlgebraicCatalogue.actual59' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2532712Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2533667Z 'Erdos132.Coverage.AlgebraicCatalogue.actual60' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:12.2720538Z Axiom audit passed for ActualExclusions032.lean
+2026-12-05T10:25:12.2774484Z 4da0081dd77790955ac763908addfd49fdf269751b4cdbcf370aa981c8405b06  ActualExclusions048.lean
+2026-12-05T10:25:12.2777530Z + lean -j1 -o ActualExclusions048.olean ActualExclusions048.lean
+2026-12-05T10:25:17.8688882Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8689939Z 'Erdos132.Coverage.AlgebraicCatalogue.actual61' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8691530Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8692445Z 'Erdos132.Coverage.AlgebraicCatalogue.actual62' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8693420Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8694378Z 'Erdos132.Coverage.AlgebraicCatalogue.actual63' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8695300Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8696182Z 'Erdos132.Coverage.AlgebraicCatalogue.actual64' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8697070Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_1_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8697982Z 'Erdos132.Coverage.AlgebraicCatalogue.actual65' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8698879Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8699744Z 'Erdos132.Coverage.AlgebraicCatalogue.actual66' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8700761Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_2_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8701678Z 'Erdos132.Coverage.AlgebraicCatalogue.actual67' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8702627Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8703583Z 'Erdos132.Coverage.AlgebraicCatalogue.actual68' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:17.8910977Z Axiom audit passed for ActualExclusions040.lean
+2026-12-05T10:25:17.8965377Z 92cee7e6480ad5105cfdb4e9602c40b248481691f2d6ce8d127c449dee824228  ActualExclusions056.lean
+2026-12-05T10:25:17.8966238Z + lean -j1 -o ActualExclusions056.olean ActualExclusions056.lean
+2026-12-05T10:25:21.7664349Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_3_3_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7665591Z 'Erdos132.Coverage.AlgebraicCatalogue.actual69' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7666694Z 'Erdos132.CompactPattern.P0_0_1_1_2_2_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7690963Z 'Erdos132.Coverage.AlgebraicCatalogue.actual70' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7692005Z 'Erdos132.CompactPattern.P0_0_1_1_2_3_2_3_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7693020Z 'Erdos132.Coverage.AlgebraicCatalogue.actual71' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7694019Z 'Erdos132.CompactPattern.P0_0_1_1_2_3_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7695068Z 'Erdos132.Coverage.AlgebraicCatalogue.actual72' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7696045Z 'Erdos132.CompactPattern.P0_0_1_2_0_1_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7697017Z 'Erdos132.Coverage.AlgebraicCatalogue.actual73' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7697981Z 'Erdos132.CompactPattern.P0_0_1_2_1_0_2_0_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7698930Z 'Erdos132.Coverage.AlgebraicCatalogue.actual74' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7699896Z 'Erdos132.CompactPattern.P0_0_1_2_1_0_2_2_0_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7703347Z 'Erdos132.Coverage.AlgebraicCatalogue.actual75' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7704307Z 'Erdos132.CompactPattern.P0_0_1_2_1_0_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7705282Z 'Erdos132.Coverage.AlgebraicCatalogue.actual76' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:21.7865312Z Axiom audit passed for ActualExclusions048.lean
+2026-12-05T10:25:21.7918139Z dae72782da2abd55de31823245982380c5487bc6e52b5b1f7737d566a2c780c9  ActualExclusions064.lean
+2026-12-05T10:25:21.7918965Z + lean -j1 -o ActualExclusions064.olean ActualExclusions064.lean
+2026-12-05T10:25:28.2024698Z 'Erdos132.CompactPattern.P0_0_1_2_1_1_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2025737Z 'Erdos132.Coverage.AlgebraicCatalogue.actual77' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2026781Z 'Erdos132.CompactPattern.P0_0_1_2_1_1_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2027722Z 'Erdos132.Coverage.AlgebraicCatalogue.actual78' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2028691Z 'Erdos132.CompactPattern.P0_0_1_2_1_1_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2029645Z 'Erdos132.Coverage.AlgebraicCatalogue.actual79' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2030830Z 'Erdos132.CompactPattern.P0_0_1_2_1_1_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2031754Z 'Erdos132.Coverage.AlgebraicCatalogue.actual80' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2032666Z 'Erdos132.CompactPattern.P0_0_1_2_1_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2033941Z 'Erdos132.Coverage.AlgebraicCatalogue.actual81' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2034929Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_0_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2035871Z 'Erdos132.Coverage.AlgebraicCatalogue.actual82' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2036782Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_0_2_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2037658Z 'Erdos132.Coverage.AlgebraicCatalogue.actual83' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2038562Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_0_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2039484Z 'Erdos132.Coverage.AlgebraicCatalogue.actual84' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:28.2254920Z Axiom audit passed for ActualExclusions056.lean
+2026-12-05T10:25:28.2309102Z acdd1542d1984e68c6e3e4e0cc857fed9edeb67a3d7525f49edd3a5931668305  ActualExclusions072.lean
+2026-12-05T10:25:28.2312435Z + lean -j1 -o ActualExclusions072.olean ActualExclusions072.lean
+2026-12-05T10:25:33.6780280Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6781344Z 'Erdos132.Coverage.AlgebraicCatalogue.actual85' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6782345Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6783341Z 'Erdos132.Coverage.AlgebraicCatalogue.actual86' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6784322Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6785890Z 'Erdos132.Coverage.AlgebraicCatalogue.actual87' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6786872Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_2_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6787834Z 'Erdos132.Coverage.AlgebraicCatalogue.actual88' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6788790Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6789743Z 'Erdos132.Coverage.AlgebraicCatalogue.actual89' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6790990Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6791978Z 'Erdos132.Coverage.AlgebraicCatalogue.actual90' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6792946Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_2_0_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6793931Z 'Erdos132.Coverage.AlgebraicCatalogue.actual91' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6794885Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_2_2_2_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6795844Z 'Erdos132.Coverage.AlgebraicCatalogue.actual92' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:33.6964395Z Axiom audit passed for ActualExclusions064.lean
+2026-12-05T10:25:33.7018597Z 04a04c9648f62bed26eb696fc74043640d7a7c38060faa58a26b0483359142cf  ActualExclusions080.lean
+2026-12-05T10:25:33.7019644Z + lean -j1 -o ActualExclusions080.olean ActualExclusions080.lean
+2026-12-05T10:25:38.3579589Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3580532Z 'Erdos132.Coverage.AlgebraicCatalogue.actual93' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3581506Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3582086Z 'Erdos132.Coverage.AlgebraicCatalogue.actual94' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3582654Z 'Erdos132.CompactPattern.P0_0_1_2_1_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3583213Z 'Erdos132.Coverage.AlgebraicCatalogue.actual95' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3583764Z 'Erdos132.CompactPattern.P0_0_1_2_1_3_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3584316Z 'Erdos132.Coverage.AlgebraicCatalogue.actual96' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3584859Z 'Erdos132.CompactPattern.P0_0_1_2_2_0_1_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3585424Z 'Erdos132.Coverage.AlgebraicCatalogue.actual97' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3585986Z 'Erdos132.CompactPattern.P0_0_1_2_2_0_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3586527Z 'Erdos132.Coverage.AlgebraicCatalogue.actual98' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3587062Z 'Erdos132.CompactPattern.P0_0_1_2_2_1_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3587615Z 'Erdos132.Coverage.AlgebraicCatalogue.actual99' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3588169Z 'Erdos132.CompactPattern.P0_0_1_2_2_1_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3588728Z 'Erdos132.Coverage.AlgebraicCatalogue.actual100' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:38.3813888Z Axiom audit passed for ActualExclusions072.lean
+2026-12-05T10:25:38.3867484Z 2652d3a641a2f8323732bfe480af707fc0a4b9eec91e3e16f42d28b4731456d0  ActualExclusions088.lean
+2026-12-05T10:25:38.3868453Z + lean -j1 -o ActualExclusions088.olean ActualExclusions088.lean
+2026-12-05T10:25:42.6981594Z 'Erdos132.CompactPattern.P0_0_1_2_2_1_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6982884Z 'Erdos132.Coverage.AlgebraicCatalogue.actual101' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6984112Z 'Erdos132.CompactPattern.P0_0_1_2_2_1_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6985141Z 'Erdos132.Coverage.AlgebraicCatalogue.actual102' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6986211Z 'Erdos132.CompactPattern.P0_0_1_2_2_1_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6987144Z 'Erdos132.Coverage.AlgebraicCatalogue.actual103' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6988111Z 'Erdos132.CompactPattern.P0_0_1_2_2_2_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6989034Z 'Erdos132.Coverage.AlgebraicCatalogue.actual104' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6989960Z 'Erdos132.CompactPattern.P0_0_1_2_3_0_2_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6991166Z 'Erdos132.Coverage.AlgebraicCatalogue.actual105' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6992115Z 'Erdos132.CompactPattern.P0_0_1_2_3_0_2_2_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6993021Z 'Erdos132.Coverage.AlgebraicCatalogue.actual106' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6993903Z 'Erdos132.CompactPattern.P0_0_1_2_3_0_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6995323Z 'Erdos132.Coverage.AlgebraicCatalogue.actual107' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6996273Z 'Erdos132.CompactPattern.P0_0_1_2_3_1_2_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.6997194Z 'Erdos132.Coverage.AlgebraicCatalogue.actual108' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:42.7193940Z Axiom audit passed for ActualExclusions080.lean
+2026-12-05T10:25:42.7248708Z e81720516ecefaf2adc6dc58c6e10ceeefe4a96e0e017ce006aab750729c6608  ActualExclusions096.lean
+2026-12-05T10:25:42.7251872Z + lean -j1 -o ActualExclusions096.olean ActualExclusions096.lean
+2026-12-05T10:25:48.6400826Z 'Erdos132.CompactPattern.P0_0_1_2_3_1_3_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6403440Z 'Erdos132.Coverage.AlgebraicCatalogue.actual109' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6404829Z 'Erdos132.CompactPattern.P0_0_1_2_3_2_0_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6405899Z 'Erdos132.Coverage.AlgebraicCatalogue.actual110' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6406827Z 'Erdos132.CompactPattern.P0_0_1_2_3_2_1_2_1_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6407746Z 'Erdos132.Coverage.AlgebraicCatalogue.actual111' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6408676Z 'Erdos132.CompactPattern.P0_0_1_2_3_2_1_2_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6409599Z 'Erdos132.Coverage.AlgebraicCatalogue.actual112' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6410680Z 'Erdos132.CompactPattern.P0_0_1_2_3_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6411991Z 'Erdos132.Coverage.AlgebraicCatalogue.actual113' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6412893Z 'Erdos132.CompactPattern.P0_0_1_2_3_3_1_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6413792Z 'Erdos132.Coverage.AlgebraicCatalogue.actual114' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6414706Z 'Erdos132.CompactPattern.P0_0_1_2_3_3_1_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6415649Z 'Erdos132.Coverage.AlgebraicCatalogue.actual115' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6416578Z 'Erdos132.CompactPattern.P0_1_0_2_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6417504Z 'Erdos132.Coverage.AlgebraicCatalogue.actual116' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:48.6619623Z Axiom audit passed for ActualExclusions088.lean
+2026-12-05T10:25:48.6672829Z 9cacbb15bfd458ed42b741790be3c0d8a08f474b0fc0d5a35b0f7c4901c1443f  ActualExclusions104.lean
+2026-12-05T10:25:48.6676069Z + lean -j1 -o ActualExclusions104.olean ActualExclusions104.lean
+2026-12-05T10:25:52.3653452Z 'Erdos132.CompactPattern.P0_1_0_2_1_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3654133Z 'Erdos132.Coverage.AlgebraicCatalogue.actual117' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3654727Z 'Erdos132.CompactPattern.P0_1_0_2_1_2_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3655288Z 'Erdos132.Coverage.AlgebraicCatalogue.actual118' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3655839Z 'Erdos132.CompactPattern.P0_1_1_0_0_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3656375Z 'Erdos132.Coverage.AlgebraicCatalogue.actual119' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3657256Z 'Erdos132.CompactPattern.P0_1_1_1_0_0_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3657815Z 'Erdos132.Coverage.AlgebraicCatalogue.actual120' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3658369Z 'Erdos132.CompactPattern.P0_1_1_1_1_1_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3658921Z 'Erdos132.Coverage.AlgebraicCatalogue.actual121' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3659456Z 'Erdos132.CompactPattern.P0_1_1_1_1_1_1_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3660151Z 'Erdos132.Coverage.AlgebraicCatalogue.actual122' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3660700Z 'Erdos132.CompactPattern.P0_1_1_1_1_1_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3661256Z 'Erdos132.Coverage.AlgebraicCatalogue.actual123' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3661799Z 'Erdos132.CompactPattern.P0_1_1_1_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3662339Z 'Erdos132.Coverage.AlgebraicCatalogue.actual124' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:52.3880627Z Axiom audit passed for ActualExclusions096.lean
+2026-12-05T10:25:52.3931818Z 6802e5801577459c7359709319478a4b6d741693e3ac0b1fe45fe3df81eaa566  ActualExclusions112.lean
+2026-12-05T10:25:52.3932773Z + lean -j1 -o ActualExclusions112.olean ActualExclusions112.lean
+2026-12-05T10:25:56.2317301Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_2_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2318384Z 'Erdos132.Coverage.AlgebraicCatalogue.actual125' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2319934Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2321151Z 'Erdos132.Coverage.AlgebraicCatalogue.actual126' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2322123Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_2_3_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2323104Z 'Erdos132.Coverage.AlgebraicCatalogue.actual127' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2324080Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_2_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2325048Z 'Erdos132.Coverage.AlgebraicCatalogue.actual128' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2325999Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2326961Z 'Erdos132.Coverage.AlgebraicCatalogue.actual129' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2327925Z 'Erdos132.CompactPattern.P0_1_1_1_2_2_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2328893Z 'Erdos132.Coverage.AlgebraicCatalogue.actual130' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2329847Z 'Erdos132.CompactPattern.P0_1_1_2_1_1_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2330968Z 'Erdos132.Coverage.AlgebraicCatalogue.actual131' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2331922Z 'Erdos132.CompactPattern.P0_1_1_2_1_1_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2332866Z 'Erdos132.Coverage.AlgebraicCatalogue.actual132' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:25:56.2515872Z Axiom audit passed for ActualExclusions104.lean
+2026-12-05T10:25:56.2570262Z d7e3acaac4dd7ab7d6e782078529c88ad45c18df0ae0068e13276bda7c8c3275  ActualExclusions120.lean
+2026-12-05T10:25:56.2571654Z + lean -j1 -o ActualExclusions120.olean ActualExclusions120.lean
+2026-12-05T10:26:01.5764585Z 'Erdos132.CompactPattern.P0_1_1_2_1_1_2_3_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5765310Z 'Erdos132.Coverage.AlgebraicCatalogue.actual133' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5767388Z 'Erdos132.CompactPattern.P0_1_1_2_1_1_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5768349Z 'Erdos132.Coverage.AlgebraicCatalogue.actual134' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5769418Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5770726Z 'Erdos132.Coverage.AlgebraicCatalogue.actual135' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5771783Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5772735Z 'Erdos132.Coverage.AlgebraicCatalogue.actual136' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5773669Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5774600Z 'Erdos132.Coverage.AlgebraicCatalogue.actual137' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5775542Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5776464Z 'Erdos132.Coverage.AlgebraicCatalogue.actual138' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5777344Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5778739Z 'Erdos132.Coverage.AlgebraicCatalogue.actual139' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5779657Z 'Erdos132.CompactPattern.P0_1_1_2_1_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5780750Z 'Erdos132.Coverage.AlgebraicCatalogue.actual140' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:01.5950609Z Axiom audit passed for ActualExclusions112.lean
+2026-12-05T10:26:01.6006140Z 6053738374f55075017fc394c78c257f34e4fc6cb5a3ee3916d74c3648460e7a  ActualExclusions128.lean
+2026-12-05T10:26:01.6009149Z + lean -j1 -o ActualExclusions128.olean ActualExclusions128.lean
+2026-12-05T10:26:06.4119646Z 'Erdos132.CompactPattern.P0_1_1_2_1_3_1_2_3_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4120631Z 'Erdos132.Coverage.AlgebraicCatalogue.actual141' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4121636Z 'Erdos132.CompactPattern.P0_1_1_2_1_3_1_3_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4338900Z 'Erdos132.Coverage.AlgebraicCatalogue.actual142' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4340114Z 'Erdos132.CompactPattern.P0_1_1_2_1_3_2_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4341165Z 'Erdos132.Coverage.AlgebraicCatalogue.actual143' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4342205Z 'Erdos132.CompactPattern.P0_1_1_2_1_3_3_2_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4343159Z 'Erdos132.Coverage.AlgebraicCatalogue.actual144' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4344062Z 'Erdos132.CompactPattern.P0_1_1_2_1_3_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4345065Z 'Erdos132.Coverage.AlgebraicCatalogue.actual145' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4348289Z 'Erdos132.CompactPattern.P0_1_1_2_2_1_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4349331Z 'Erdos132.Coverage.AlgebraicCatalogue.actual146' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4350450Z 'Erdos132.CompactPattern.P0_1_1_2_2_1_1_3_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4351454Z 'Erdos132.Coverage.AlgebraicCatalogue.actual147' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4352464Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4353455Z 'Erdos132.Coverage.AlgebraicCatalogue.actual148' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:06.4354195Z Axiom audit passed for ActualExclusions120.lean
+2026-12-05T10:26:06.4393647Z 208c47ba7398f165b2d709a83814da4c57df6b9fa4be50237fecc8a3ef2264c7  ActualExclusions136.lean
+2026-12-05T10:26:06.4397178Z + lean -j1 -o ActualExclusions136.olean ActualExclusions136.lean
+2026-12-05T10:26:11.0592295Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0593384Z 'Erdos132.Coverage.AlgebraicCatalogue.actual149' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0594382Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0595306Z 'Erdos132.Coverage.AlgebraicCatalogue.actual150' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0596187Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0597081Z 'Erdos132.Coverage.AlgebraicCatalogue.actual151' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0598368Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0599316Z 'Erdos132.Coverage.AlgebraicCatalogue.actual152' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0600436Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_2_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0601309Z 'Erdos132.Coverage.AlgebraicCatalogue.actual153' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0602257Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0603194Z 'Erdos132.Coverage.AlgebraicCatalogue.actual154' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0604142Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_2_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0605108Z 'Erdos132.Coverage.AlgebraicCatalogue.actual155' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0606041Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_2_2_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0606931Z 'Erdos132.Coverage.AlgebraicCatalogue.actual156' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:11.0792174Z Axiom audit passed for ActualExclusions128.lean
+2026-12-05T10:26:11.0847879Z 5b2b51b3a7e338aef7bb4c06d1c936d170964c6a3f03c434940ce23b2b3bca42  ActualExclusions144.lean
+2026-12-05T10:26:11.0848810Z + lean -j1 -o ActualExclusions144.olean ActualExclusions144.lean
+2026-12-05T10:26:16.9088912Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_3_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9090197Z 'Erdos132.Coverage.AlgebraicCatalogue.actual157' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9091286Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_3_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9092656Z 'Erdos132.Coverage.AlgebraicCatalogue.actual158' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9093480Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_3_2_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9094299Z 'Erdos132.Coverage.AlgebraicCatalogue.actual159' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9095154Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_3_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9096005Z 'Erdos132.Coverage.AlgebraicCatalogue.actual160' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9096898Z 'Erdos132.CompactPattern.P0_1_1_2_2_3_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9097683Z 'Erdos132.Coverage.AlgebraicCatalogue.actual161' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9098508Z 'Erdos132.CompactPattern.P0_1_1_2_3_2_3_2_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9099308Z 'Erdos132.Coverage.AlgebraicCatalogue.actual162' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9100266Z 'Erdos132.CompactPattern.P0_1_1_2_3_3_2_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9101202Z 'Erdos132.Coverage.AlgebraicCatalogue.actual163' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9102152Z 'Erdos132.CompactPattern.P0_1_1_2_3_3_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9103116Z 'Erdos132.Coverage.AlgebraicCatalogue.actual164' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:16.9283613Z Axiom audit passed for ActualExclusions136.lean
+2026-12-05T10:26:16.9335910Z bfa7705815b74609e7693344424814ccbfdb032124585141f7601589d35c78e2  ActualExclusions152.lean
+2026-12-05T10:26:16.9339046Z + lean -j1 -o ActualExclusions152.olean ActualExclusions152.lean
+2026-12-05T10:26:22.2594543Z 'Erdos132.CompactPattern.P0_1_1_2_3_3_2_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2595208Z 'Erdos132.Coverage.AlgebraicCatalogue.actual165' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2595802Z 'Erdos132.CompactPattern.P0_1_1_2_3_3_3_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2596361Z 'Erdos132.Coverage.AlgebraicCatalogue.actual166' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2597321Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_1_1_0_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2598278Z 'Erdos132.Coverage.AlgebraicCatalogue.actual167' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2599249Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_2_0_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2600460Z 'Erdos132.Coverage.AlgebraicCatalogue.actual168' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2601375Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_2_2_0_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2602290Z 'Erdos132.Coverage.AlgebraicCatalogue.actual169' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2603217Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_3_0_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2604151Z 'Erdos132.Coverage.AlgebraicCatalogue.actual170' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2605092Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_3_3_0_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2606049Z 'Erdos132.Coverage.AlgebraicCatalogue.actual171' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2607303Z 'Erdos132.CompactPattern.P0_1_2_0_2_1_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2608198Z 'Erdos132.Coverage.AlgebraicCatalogue.actual172' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:22.2803279Z Axiom audit passed for ActualExclusions144.lean
+2026-12-05T10:26:22.2857219Z c28f29b1510ada78da5827ae68c511f2dcb842149b31066236f92fe1d0d77c0a  ActualExclusions160.lean
+2026-12-05T10:26:22.2860367Z + lean -j1 -o ActualExclusions160.olean ActualExclusions160.lean
+2026-12-05T10:26:27.8902046Z 'Erdos132.CompactPattern.P0_1_2_0_2_3_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8902706Z 'Erdos132.Coverage.AlgebraicCatalogue.actual173' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8903348Z 'Erdos132.CompactPattern.P0_1_2_0_3_1_1_1_0_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8903952Z 'Erdos132.Coverage.AlgebraicCatalogue.actual174' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8904547Z 'Erdos132.CompactPattern.P0_1_2_1_1_1_1_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8905106Z 'Erdos132.Coverage.AlgebraicCatalogue.actual175' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8905648Z 'Erdos132.CompactPattern.P0_1_2_1_2_1_1_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8906203Z 'Erdos132.Coverage.AlgebraicCatalogue.actual176' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8906753Z 'Erdos132.CompactPattern.P0_1_2_1_2_1_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8907292Z 'Erdos132.Coverage.AlgebraicCatalogue.actual177' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8908156Z 'Erdos132.CompactPattern.P0_1_2_1_2_1_2_3_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8908704Z 'Erdos132.Coverage.AlgebraicCatalogue.actual178' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8909238Z 'Erdos132.CompactPattern.P0_1_2_1_2_1_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8909770Z 'Erdos132.Coverage.AlgebraicCatalogue.actual179' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8910477Z 'Erdos132.CompactPattern.P0_1_2_1_2_1_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.8911035Z 'Erdos132.Coverage.AlgebraicCatalogue.actual180' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:27.9127249Z Axiom audit passed for ActualExclusions152.lean
+2026-12-05T10:26:27.9183644Z 750b0b908b4c5a2bfd2073de10a7aea68f3da3c8f21b69ed126a2ab59601cf1f  ActualExclusions168.lean
+2026-12-05T10:26:27.9186842Z + lean -j1 -o ActualExclusions168.olean ActualExclusions168.lean
+2026-12-05T10:26:30.3268832Z 'Erdos132.CompactPattern.P0_1_2_1_2_3_1_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3269477Z 'Erdos132.Coverage.AlgebraicCatalogue.actual181' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3270234Z 'Erdos132.CompactPattern.P0_1_2_1_2_3_3_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3271185Z 'Erdos132.Coverage.AlgebraicCatalogue.actual182' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3271935Z 'Erdos132.CompactPattern.P0_1_2_1_3_3_1_3_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3272525Z 'Erdos132.Coverage.AlgebraicCatalogue.actual183' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3273428Z 'Erdos132.CompactPattern.P0_1_2_2_0_1_1_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3274004Z 'Erdos132.Coverage.AlgebraicCatalogue.actual184' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3274551Z 'Erdos132.CompactPattern.P0_1_2_2_1_1_1_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3275085Z 'Erdos132.Coverage.AlgebraicCatalogue.actual185' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3275615Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3276147Z 'Erdos132.Coverage.AlgebraicCatalogue.actual186' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3276677Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_1_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3277230Z 'Erdos132.Coverage.AlgebraicCatalogue.actual187' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3277798Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3278356Z 'Erdos132.Coverage.AlgebraicCatalogue.actual188' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:30.3490318Z Axiom audit passed for ActualExclusions160.lean
+2026-12-05T10:26:30.3542969Z 3e4bc4f683e75b3e4a5a00958c2ab0988c8fadbb2d148b91fdc7431e285f3924  ActualExclusions176.lean
+2026-12-05T10:26:30.3546000Z + lean -j1 -o ActualExclusions176.olean ActualExclusions176.lean
+2026-12-05T10:26:35.6445811Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_2_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6446892Z 'Erdos132.Coverage.AlgebraicCatalogue.actual189' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6448307Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6449154Z 'Erdos132.Coverage.AlgebraicCatalogue.actual190' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6450153Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6451127Z 'Erdos132.Coverage.AlgebraicCatalogue.actual191' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6452045Z 'Erdos132.CompactPattern.P0_1_2_2_1_2_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6452927Z 'Erdos132.Coverage.AlgebraicCatalogue.actual192' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6453863Z 'Erdos132.CompactPattern.P0_1_2_2_1_3_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6454793Z 'Erdos132.Coverage.AlgebraicCatalogue.actual193' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6455750Z 'Erdos132.CompactPattern.P0_1_2_2_1_3_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6456690Z 'Erdos132.Coverage.AlgebraicCatalogue.actual194' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6457611Z 'Erdos132.CompactPattern.P0_1_2_2_2_0_2_2_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6458416Z 'Erdos132.Coverage.AlgebraicCatalogue.actual195' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6459232Z 'Erdos132.CompactPattern.P0_1_2_2_2_1_1_3_3_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6460152Z 'Erdos132.Coverage.AlgebraicCatalogue.actual196' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:35.6636906Z Axiom audit passed for ActualExclusions168.lean
+2026-12-05T10:26:35.6691568Z 0f6bd67c363131f231c32bf0f0728e9c6a1576903183523ec0c891c9a8da8c6d  ActualExclusions184.lean
+2026-12-05T10:26:35.6692733Z + lean -j1 -o ActualExclusions184.olean ActualExclusions184.lean
+2026-12-05T10:26:38.4798571Z 'Erdos132.CompactPattern.P0_1_2_2_2_1_2_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4799639Z 'Erdos132.Coverage.AlgebraicCatalogue.actual197' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4800858Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_1_0_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4801855Z 'Erdos132.Coverage.AlgebraicCatalogue.actual198' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4802840Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_2_1_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4803818Z 'Erdos132.Coverage.AlgebraicCatalogue.actual199' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4804836Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_2_1_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4805798Z 'Erdos132.Coverage.AlgebraicCatalogue.actual200' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4806752Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_2_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4807720Z 'Erdos132.Coverage.AlgebraicCatalogue.actual201' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4808682Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_2_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4809650Z 'Erdos132.Coverage.AlgebraicCatalogue.actual202' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4810760Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_2_2_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4812204Z 'Erdos132.Coverage.AlgebraicCatalogue.actual203' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4813202Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_3_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4814153Z 'Erdos132.Coverage.AlgebraicCatalogue.actual204' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:38.4981174Z Axiom audit passed for ActualExclusions176.lean
+2026-12-05T10:26:38.5034621Z eeec12c808e13f5186d9e4ee29707213d92cd3354b494fc221c5dbc8d4629fbc  ActualExclusions192.lean
+2026-12-05T10:26:38.5035802Z + lean -j1 -o ActualExclusions192.olean ActualExclusions192.lean
+2026-12-05T10:26:44.4173605Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_3_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4174268Z 'Erdos132.Coverage.AlgebraicCatalogue.actual205' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4174857Z 'Erdos132.CompactPattern.P0_1_2_2_2_2_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4175680Z 'Erdos132.Coverage.AlgebraicCatalogue.actual206' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4176610Z 'Erdos132.CompactPattern.P0_1_2_2_2_3_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4177552Z 'Erdos132.Coverage.AlgebraicCatalogue.actual207' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4178518Z 'Erdos132.CompactPattern.P0_1_2_2_2_3_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4179533Z 'Erdos132.Coverage.AlgebraicCatalogue.actual208' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4180703Z 'Erdos132.CompactPattern.P0_1_2_2_2_3_3_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4181627Z 'Erdos132.Coverage.AlgebraicCatalogue.actual209' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4183043Z 'Erdos132.CompactPattern.P0_1_2_2_2_3_3_2_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4183988Z 'Erdos132.Coverage.AlgebraicCatalogue.actual210' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4184940Z 'Erdos132.CompactPattern.P0_1_2_2_3_0_3_3_1_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4185839Z 'Erdos132.Coverage.AlgebraicCatalogue.actual211' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4186731Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_2_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4187644Z 'Erdos132.Coverage.AlgebraicCatalogue.actual212' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:44.4401771Z Axiom audit passed for ActualExclusions184.lean
+2026-12-05T10:26:44.4456517Z d2673cf5e408879d0f3b5dc6e5b81d50db9a80948cb3cc7e551b0d6bc3dbc058  ActualExclusions200.lean
+2026-12-05T10:26:44.4459839Z + lean -j1 -o ActualExclusions200.olean ActualExclusions200.lean
+2026-12-05T10:26:47.3899112Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_2_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3900710Z 'Erdos132.Coverage.AlgebraicCatalogue.actual213' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3901968Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_2_2_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3902978Z 'Erdos132.Coverage.AlgebraicCatalogue.actual214' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3904081Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_2_2_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3905006Z 'Erdos132.Coverage.AlgebraicCatalogue.actual215' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3906284Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_3_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3907228Z 'Erdos132.Coverage.AlgebraicCatalogue.actual216' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3908160Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_3_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3909106Z 'Erdos132.Coverage.AlgebraicCatalogue.actual217' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3910180Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3911070Z 'Erdos132.Coverage.AlgebraicCatalogue.actual218' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3911999Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_3_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3912920Z 'Erdos132.Coverage.AlgebraicCatalogue.actual219' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3913850Z 'Erdos132.CompactPattern.P0_1_2_2_3_2_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.3914764Z 'Erdos132.Coverage.AlgebraicCatalogue.actual220' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:47.4128629Z Axiom audit passed for ActualExclusions192.lean
+2026-12-05T10:26:47.4183113Z ae1729ee8733ad32336bb2f2e119f6d9144bdc0650d639a012d7aebbdb9ef418  ActualExclusions208.lean
+2026-12-05T10:26:47.4186257Z + lean -j1 -o ActualExclusions208.olean ActualExclusions208.lean
+2026-12-05T10:26:53.1858325Z 'Erdos132.CompactPattern.P0_1_2_2_3_3_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1859002Z 'Erdos132.Coverage.AlgebraicCatalogue.actual221' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1859599Z 'Erdos132.CompactPattern.P0_1_2_2_3_3_3_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1860847Z 'Erdos132.Coverage.AlgebraicCatalogue.actual222' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1861826Z 'Erdos132.CompactPattern.P0_1_2_2_3_3_3_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1862779Z 'Erdos132.Coverage.AlgebraicCatalogue.actual223' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1863720Z 'Erdos132.CompactPattern.P0_1_2_2_3_3_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1864455Z 'Erdos132.Coverage.AlgebraicCatalogue.actual224' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1864996Z 'Erdos132.CompactPattern.P0_1_2_3_1_1_1_3_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1865551Z 'Erdos132.Coverage.AlgebraicCatalogue.actual225' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1866100Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_2_3_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1866637Z 'Erdos132.Coverage.AlgebraicCatalogue.actual226' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1867174Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_0_0_0.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1867705Z 'Erdos132.Coverage.AlgebraicCatalogue.actual227' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1868245Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.1868774Z 'Erdos132.Coverage.AlgebraicCatalogue.actual228' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:53.2086878Z Axiom audit passed for ActualExclusions200.lean
+2026-12-05T10:26:53.2143695Z ca5ecd3ee839f4fbcba8f7c563dcfc5f6aa947189914113e5b639daec6d5b3b9  ActualExclusions216.lean
+2026-12-05T10:26:53.2145123Z + lean -j1 -o ActualExclusions216.olean ActualExclusions216.lean
+2026-12-05T10:26:56.0808575Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0809473Z 'Erdos132.Coverage.AlgebraicCatalogue.actual229' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0810500Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_3_2_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0811461Z 'Erdos132.Coverage.AlgebraicCatalogue.actual230' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0812364Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_3_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0813281Z 'Erdos132.Coverage.AlgebraicCatalogue.actual231' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0814176Z 'Erdos132.CompactPattern.P0_1_2_3_1_2_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0815078Z 'Erdos132.Coverage.AlgebraicCatalogue.actual232' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0815993Z 'Erdos132.CompactPattern.P0_1_2_3_1_3_3_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0816919Z 'Erdos132.Coverage.AlgebraicCatalogue.actual233' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0817737Z 'Erdos132.CompactPattern.P0_1_2_3_2_1_1_3_3_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0818514Z 'Erdos132.Coverage.AlgebraicCatalogue.actual234' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0819439Z 'Erdos132.CompactPattern.P0_1_2_3_2_1_2_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0820510Z 'Erdos132.Coverage.AlgebraicCatalogue.actual235' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0821844Z 'Erdos132.CompactPattern.P0_1_2_3_2_2_3_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.0822781Z 'Erdos132.Coverage.AlgebraicCatalogue.actual236' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:26:56.1076560Z Axiom audit passed for ActualExclusions208.lean
+2026-12-05T10:26:56.1143733Z 0590cab8d4d65fcf8d3b0074d1be18707e1f502445d554f69d81538b31048f2a  ActualExclusions224.lean
+2026-12-05T10:26:56.1144809Z + lean -j1 -o ActualExclusions224.olean ActualExclusions224.lean
+2026-12-05T10:27:01.4990825Z 'Erdos132.CompactPattern.P0_1_2_3_2_2_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4991812Z 'Erdos132.Coverage.AlgebraicCatalogue.actual237' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4992740Z 'Erdos132.CompactPattern.P0_1_2_3_2_2_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4993705Z 'Erdos132.Coverage.AlgebraicCatalogue.actual238' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4994587Z 'Erdos132.CompactPattern.P0_1_2_3_2_3_2_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4995507Z 'Erdos132.Coverage.AlgebraicCatalogue.actual239' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4996424Z 'Erdos132.CompactPattern.P0_1_2_3_2_3_3_1_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4997209Z 'Erdos132.Coverage.AlgebraicCatalogue.actual240' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4998039Z 'Erdos132.CompactPattern.P0_1_2_3_2_3_3_1_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.4998956Z 'Erdos132.Coverage.AlgebraicCatalogue.actual241' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5000403Z 'Erdos132.CompactPattern.P0_1_2_3_2_3_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5001328Z 'Erdos132.Coverage.AlgebraicCatalogue.actual242' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5002255Z 'Erdos132.CompactPattern.P0_1_2_3_3_1_1_2_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5003126Z 'Erdos132.Coverage.AlgebraicCatalogue.actual243' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5003910Z 'Erdos132.CompactPattern.P0_1_2_3_3_1_2_0_1_1.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5004786Z 'Erdos132.Coverage.AlgebraicCatalogue.actual244' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:01.5212894Z Axiom audit passed for ActualExclusions216.lean
+2026-12-05T10:27:01.5267784Z 6da11f9a5770b1cd8a346ca24f44a2fa326f607008a3a0c2b94132f0f9e1a101  ActualExclusions232.lean
+2026-12-05T10:27:01.5268587Z + lean -j1 -o ActualExclusions232.olean ActualExclusions232.lean
+2026-12-05T10:27:04.9679021Z 'Erdos132.CompactPattern.P0_1_2_3_3_1_2_0_2_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9679838Z 'Erdos132.Coverage.AlgebraicCatalogue.actual245' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9680692Z 'Erdos132.CompactPattern.P0_1_2_3_3_1_2_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9681293Z 'Erdos132.Coverage.AlgebraicCatalogue.actual246' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9681883Z 'Erdos132.CompactPattern.P0_1_2_3_3_2_2_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9682447Z 'Erdos132.Coverage.AlgebraicCatalogue.actual247' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9683037Z 'Erdos132.CompactPattern.P0_1_2_3_3_2_3_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9683878Z 'Erdos132.Coverage.AlgebraicCatalogue.actual248' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9684423Z 'Erdos132.CompactPattern.P0_1_2_3_3_2_3_3_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9684969Z 'Erdos132.Coverage.AlgebraicCatalogue.actual249' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9685498Z 'Erdos132.CompactPattern.P0_1_2_3_3_2_3_3_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9686030Z 'Erdos132.Coverage.AlgebraicCatalogue.actual250' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9686562Z 'Erdos132.CompactPattern.P0_1_2_3_3_3_1_2_3_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9687091Z 'Erdos132.Coverage.AlgebraicCatalogue.actual251' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9687628Z 'Erdos132.CompactPattern.P0_1_2_3_3_3_2_1_3_2.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9688167Z 'Erdos132.Coverage.AlgebraicCatalogue.actual252' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:04.9877111Z Axiom audit passed for ActualExclusions224.lean
+2026-12-05T10:27:04.9930380Z 3a0620c0cb7390b178fba9985174c654d1bfcc03a509a5274eb57eadd792b990  ActualExclusions240.lean
+2026-12-05T10:27:04.9933507Z + lean -j1 -o ActualExclusions240.olean ActualExclusions240.lean
+2026-12-05T10:27:23.7668256Z 'Erdos132.CompactPattern.P0_1_2_3_3_3_3_1_2_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7669481Z 'Erdos132.Coverage.AlgebraicCatalogue.actual253' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7670827Z 'Erdos132.CompactPattern.P0_1_2_3_3_3_3_2_1_3.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7672341Z 'Erdos132.Coverage.AlgebraicCatalogue.actual254' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7673287Z 'Erdos132.CompactPattern.P0_0_0_1_1_1_2_3_2_2_2_3_3_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7673958Z  Classical.choice,
+2026-12-05T10:27:23.7674295Z  Quot.sound]
+2026-12-05T10:27:23.7674916Z 'Erdos132.Coverage.AlgebraicCatalogue.actual556' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7675835Z 'Erdos132.CompactPattern.P0_0_0_1_1_2_3_3_1_3_1_3_2_2_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7676457Z  Classical.choice,
+2026-12-05T10:27:23.7676796Z  Quot.sound]
+2026-12-05T10:27:23.7677413Z 'Erdos132.Coverage.AlgebraicCatalogue.actual579' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7678308Z 'Erdos132.CompactPattern.P0_0_0_1_2_0_3_2_2_1_3_3_2_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7678915Z  Classical.choice,
+2026-12-05T10:27:23.7679248Z  Quot.sound]
+2026-12-05T10:27:23.7679850Z 'Erdos132.Coverage.AlgebraicCatalogue.actual582' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7680895Z 'Erdos132.CompactPattern.P0_0_1_0_2_1_3_1_2_3_2_0_2_2_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7681486Z  Classical.choice,
+2026-12-05T10:27:23.7681828Z  Quot.sound]
+2026-12-05T10:27:23.7682441Z 'Erdos132.Coverage.AlgebraicCatalogue.actual758' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7683315Z 'Erdos132.CompactPattern.P0_0_1_0_2_2_1_1_0_0_1_3_3_1_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7683908Z  Classical.choice,
+2026-12-05T10:27:23.7684269Z  Quot.sound]
+2026-12-05T10:27:23.7684857Z 'Erdos132.Coverage.AlgebraicCatalogue.actual787' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7685748Z 'Erdos132.CompactPattern.P0_0_1_1_0_2_1_3_3_3_1_3_0_2_2.impossible' depends on axioms: [propext,
+2026-12-05T10:27:23.7686361Z  Classical.choice,
+2026-12-05T10:27:23.7686685Z  Quot.sound]
+2026-12-05T10:27:23.7687510Z 'Erdos132.Coverage.AlgebraicCatalogue.actual888' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:23.7885532Z Axiom audit passed for ActualExclusions232.lean
+2026-12-05T10:27:23.7945346Z 824a54a766da7b373d0cb0e33d99ce245827251ca193f01dc80683aa6e2d167b  ActualExclusions248.lean
+2026-12-05T10:27:23.7946101Z + lean -j1 -o ActualExclusions248.olean ActualExclusions248.lean
+2026-12-05T10:27:31.0116616Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_0_1_2_1_2_0_2_0_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0117225Z  Classical.choice,
+2026-12-05T10:27:31.0117495Z  Quot.sound]
+2026-12-05T10:27:31.0118100Z 'Erdos132.Coverage.AlgebraicCatalogue.actual964' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0118989Z 'Erdos132.CompactPattern.P0_0_1_1_2_1_2_3_1_0_2_3_3_2_2.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0119589Z  Classical.choice,
+2026-12-05T10:27:31.0119846Z  Quot.sound]
+2026-12-05T10:27:31.0120692Z 'Erdos132.Coverage.AlgebraicCatalogue.actual1023' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0121586Z 'Erdos132.CompactPattern.P0_0_1_1_2_3_2_1_3_1_2_3_3_2_2.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0122137Z  Classical.choice,
+2026-12-05T10:27:31.0122386Z  Quot.sound]
+2026-12-05T10:27:31.0122942Z 'Erdos132.Coverage.AlgebraicCatalogue.actual1149' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0123808Z 'Erdos132.CompactPattern.P0_0_1_2_1_0_1_3_2_3_1_3_2_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0124352Z  Classical.choice,
+2026-12-05T10:27:31.0124618Z  Quot.sound]
+2026-12-05T10:27:31.0125174Z 'Erdos132.Coverage.AlgebraicCatalogue.actual1273' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0126029Z 'Erdos132.CompactPattern.P0_0_1_2_3_3_0_1_2_1_0_2_3_2_2.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0127005Z  Classical.choice,
+2026-12-05T10:27:31.0127267Z  Quot.sound]
+2026-12-05T10:27:31.0127851Z 'Erdos132.Coverage.AlgebraicCatalogue.actual1840' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0128742Z 'Erdos132.CompactPattern.P0_0_1_2_3_3_2_2_0_0_1_2_3_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0129249Z  Classical.choice,
+2026-12-05T10:27:31.0129476Z  Quot.sound]
+2026-12-05T10:27:31.0130161Z 'Erdos132.Coverage.AlgebraicCatalogue.actual1860' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0130989Z 'Erdos132.CompactPattern.P0_1_0_2_0_0_1_0_2_2_1_3_3_1_1.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0131496Z  Classical.choice,
+2026-12-05T10:27:31.0131733Z  Quot.sound]
+2026-12-05T10:27:31.0132263Z 'Erdos132.Coverage.AlgebraicCatalogue.actual2219' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0133144Z 'Erdos132.CompactPattern.P0_1_1_0_2_1_0_2_1_2_0_0_1_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:31.0133683Z  Classical.choice,
+2026-12-05T10:27:31.0133940Z  Quot.sound]
+2026-12-05T10:27:31.0134495Z 'Erdos132.Coverage.AlgebraicCatalogue.actual2736' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:31.0312701Z Axiom audit passed for ActualExclusions240.lean
+2026-12-05T10:27:48.7781614Z 'Erdos132.CompactPattern.P0_1_1_1_2_1_3_2_3_2_0_2_2_0_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7784089Z  Classical.choice,
+2026-12-05T10:27:48.7784375Z  Quot.sound]
+2026-12-05T10:27:48.7784747Z 'Erdos132.Coverage.AlgebraicCatalogue.actual2956' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7785527Z 'Erdos132.CompactPattern.P0_1_1_2_2_2_1_0_3_0_3_1_3_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7786084Z  Classical.choice,
+2026-12-05T10:27:48.7786344Z  Quot.sound]
+2026-12-05T10:27:48.7786904Z 'Erdos132.Coverage.AlgebraicCatalogue.actual3270' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7788290Z 'Erdos132.CompactPattern.P0_1_2_1_0_0_2_2_1_1_3_2_0_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7788843Z  Classical.choice,
+2026-12-05T10:27:48.7789095Z  Quot.sound]
+2026-12-05T10:27:48.7789651Z 'Erdos132.Coverage.AlgebraicCatalogue.actual3994' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7790511Z 'Erdos132.CompactPattern.P0_1_2_1_0_3_1_0_2_1_2_0_2_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7790849Z  Classical.choice,
+2026-12-05T10:27:48.7791018Z  Quot.sound]
+2026-12-05T10:27:48.7791379Z 'Erdos132.Coverage.AlgebraicCatalogue.actual4055' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7791893Z 'Erdos132.CompactPattern.P0_1_2_2_1_3_3_1_2_3_0_1_2_0_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7792223Z  Classical.choice,
+2026-12-05T10:27:48.7792391Z  Quot.sound]
+2026-12-05T10:27:48.7792748Z 'Erdos132.Coverage.AlgebraicCatalogue.actual4753' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7793392Z 'Erdos132.CompactPattern.P0_1_2_3_1_3_1_2_3_2_1_3_3_3_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7793840Z  Classical.choice,
+2026-12-05T10:27:48.7794240Z  Quot.sound]
+2026-12-05T10:27:48.7794711Z 'Erdos132.Coverage.AlgebraicCatalogue.actual5235' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7795337Z 'Erdos132.CompactPattern.P0_1_2_3_3_2_1_3_0_0_0_1_0_0_0.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7795823Z  Classical.choice,
+2026-12-05T10:27:48.7796154Z  Quot.sound]
+2026-12-05T10:27:48.7796628Z 'Erdos132.Coverage.AlgebraicCatalogue.actual5320' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7797268Z 'Erdos132.CompactPattern.P0_1_2_1_2_0_0_3_3_1_0_0_1_3_3_3_2_2_1_2_3.impossible' depends on axioms: [propext,
+2026-12-05T10:27:48.7797739Z  Classical.choice,
+2026-12-05T10:27:48.7798206Z  Quot.sound]
+2026-12-05T10:27:48.7848812Z 'Erdos132.Coverage.AlgebraicCatalogue.actual5470' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:27:48.7951141Z Axiom audit passed for ActualExclusions248.lean
+2026-12-05T10:27:48.7996546Z 5a63373bc7a67f679e7911921623fe9484d4813d3cafbf1f627d70c92b000260  AllActualExclusions.lean
+2026-12-05T10:27:48.7997436Z + lean -j1 -o AllActualExclusions.olean AllActualExclusions.lean
+2026-12-05T10:29:48.7761931Z 'Erdos132.Coverage.AlgebraicCatalogue.excluded_unrealizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:29:48.7933890Z Axiom audit passed for AllActualExclusions.lean
+2026-12-05T10:29:48.7969907Z 'Erdos132.Coverage.AlgebraicCatalogue.excluded_unrealizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T10:29:48.8075655Z Post job cleanup.
+2026-12-05T10:29:48.8765759Z [command]/usr/bin/git version
+2026-12-05T10:29:48.8797644Z git version 2.56.1
+2026-12-05T10:29:48.8824950Z Temporarily overriding HOME='/home/runner/work/_temp/ef5ba565-3913-46d1-9812-5a87105205dc' before making global git config changes
+2026-12-05T10:29:48.8825916Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T10:29:48.8828927Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T10:29:48.8860562Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:29:48.8890114Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:29:48.9105118Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:29:48.9133282Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:29:48.9345473Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:29:48.9373186Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:29:48.9764849Z Post job cleanup.
+2026-12-05T10:29:49.0494284Z [command]/usr/bin/git version
+2026-12-05T10:29:49.0529716Z git version 2.56.1
+2026-12-05T10:29:49.0559275Z Temporarily overriding HOME='/home/runner/work/_temp/e5f25555-9ffb-474e-a34f-39491114b8bd' before making global git config changes
+2026-12-05T10:29:49.0560707Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T10:29:49.0564039Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-05T10:29:49.0596981Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T10:29:49.0629642Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T10:29:49.0872199Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T10:29:49.0903690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T10:29:49.1161087Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T10:29:49.1174752Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T10:29:49.1537960Z Cleaning up orphan processes
+2026-12-05T10:29:49.1823513Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
