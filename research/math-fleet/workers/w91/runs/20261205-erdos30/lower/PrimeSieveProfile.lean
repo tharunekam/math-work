@@ -33,7 +33,8 @@ theorem partition_primes (S : Finset ℕ) (hs : ∀ p ∈ S, p.Prime) (k : ℕ)
     · simp [hp,hPS hp]
     · simp [hp]
   · exact Finset.disjoint_left.mpr fun _ hp ht => (Finset.mem_sdiff.mp ht).2 hp
-  · rw [Finset.card_sdiff hPS,hPk]
+  · have h := Finset.card_sdiff_add_card_eq_card hPS
+    omega
   · intro p hp
     obtain ⟨hs',hn⟩ := Finset.mem_sdiff.mp hp
     have hsmall : p ∉ ({2,3}:Finset ℕ) := fun h => hn (hDP (Finset.mem_inter.mpr ⟨hs',h⟩))
@@ -91,7 +92,7 @@ theorem tail_reciprocal_le (T : Finset ℕ) (b : ℕ) (hb : 0 < b)
   change (∑ p ∈ T, (p:ℝ)⁻¹) ≤ ∑ p ∈ A, (p:ℝ)⁻¹
   rw [← Finset.sum_sdiff (f := fun p : ℕ => (p:ℝ)⁻¹) hIT,
     ← Finset.sum_sdiff (f := fun p : ℕ => (p:ℝ)⁻¹) hIA]
-  exact add_le_add_right (hleft.trans (hm.trans hright)) _
+  exact add_le_add (hleft.trans (hm.trans hright)) le_rfl
 
 private theorem small_core (D : Finset ℕ) (hD : D ⊆ {2,3}) :
     (1/3:ℝ) ≤ (4/5:ℝ)^(2-D.card) * ∏ p ∈ D, (1-(p:ℝ)⁻¹) := by

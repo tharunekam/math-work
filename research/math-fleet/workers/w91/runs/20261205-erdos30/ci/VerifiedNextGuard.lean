@@ -1,3 +1,6 @@
+import BoseChosenGenerator
+import CertifiedQuarticInterval
+import CertifiedQuarticExamples
 import FiveMarkSharpness
 import CertifiedExactRulers
 import BosePrimitiveCycle
@@ -300,3 +303,11 @@ import CyclicBoundary
 #print axioms W91.CertifiedExactRulers.thirteen_le_h_one_hundred_eighteen
 #print axioms W91.FiveMarkSharpness.h_eleven_eq_four
 #print axioms W91.FiveMarkSharpness.no_uniform_five_site_gain
+#print axioms W91.BoseChosenGenerator.exists_phase_equiv
+#print axioms W91.BoseChosenGenerator.interval_of_primitive_point
+#print axioms W91.CertifiedQuarticInterval.interval_of_checks
+#print axioms W91.CertifiedQuarticInterval.interval_of_prime_row
+#print axioms W91.CertifiedQuarticExamples.order_certificate_eleven
+#print axioms W91.CertifiedQuarticExamples.order_certificate_thirteen
+#print axioms W91.CertifiedQuarticExamples.interval_eleven
+#print axioms W91.CertifiedQuarticExamples.interval_thirteen
