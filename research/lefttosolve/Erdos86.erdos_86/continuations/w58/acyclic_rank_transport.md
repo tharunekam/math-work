@@ -1,0 +1,53 @@
+# Rank transport for acyclic parity orientations of square-free cubes
+
+Consider a square-free subgraph \(H\subseteq Q_n\), \(n\ge1\). Orient the retained edges from even vertices to odd vertices, and the missing edges from odd to even. Suppose this orientation is acyclic. If \(D(v)=d_H(v)\), \(X=D(v)/n\) for uniform \(v\), and \(p=\mathbb E X\), then
+\[
+p\le 2-\sqrt2+1/n.
+\]
+The limiting constant \(2-\sqrt 2\) is the optimal value of the scalar rank-transport relaxation described below. Graph realizability of the extremal probability law, and the unrestricted square-free cube bound, are separate questions.
+
+## A finite rank inequality
+
+Fix a topological order. For even \(u\), order its \(n\) odd neighbors by that order and give them ranks \(1,\ldots,n\), earliest first. If \(uv\) is retained, then the rank of \(v\) at \(u\) is at least \(D(v)\). Indeed, write \(u=v^i\). Every other retained neighbor \(v^j\) of \(v\) gives a distinct odd neighbor \(v^{ij}\) of \(u\). At least one of the edges from \(v^{ij}\) to \(v^i,v^j\) is missing by square-freeness. It points from \(v^{ij}\) to that even vertex, which in turn points to \(v\). Thus \(v^{ij}\) is earlier than \(v\). There are \(D(v)-1\) such vertices. Exchanging the shores and reversing the orientation gives the even-target assertion with reversed topological order.
+
+For any nondecreasing \(\phi:[0,1]\to[0,1]\), sum the rank bound with weight \(\phi\) over all directed retained incidences from each shore in turn. At each center the contribution is bounded by the sum of the \(D\) largest rank weights. In fact its retained neighbors are exactly those last \(D\) neighbors under the order chosen for that shore. Consequently
+\[
+\mathbb E[X\phi(X)]\le
+\mathbb E\left[\frac1n\sum_{r=n-D+1}^{n}\phi(r/n)\right]
+\le\mathbb E\left[\int_{1-X}^{1}\phi(t)\,dt\right]+\frac1n.
+\]
+The second inequality is the upper Riemann sum estimate for a monotone function; the error on the interval is at most \((\phi(1)-\phi(1-X))/n\). In particular the exact finite inequalities for threshold weights are
+\[
+\sum_v D(v){\boldsymbol 1}_{D(v)\ge s}
+\le\sum_v\min\{D(v),n-s+1\},\qquad 1\le s\le n.
+\]
+
+## An optimal continuous certificate
+
+Put \(b=1/\sqrt2\), \(a=1-b\). Define \(\phi=0\) on \([0,a]\), on \([a,b]\) take
+\[
+\phi(x)=\int_{a}^x\frac{1/2-u^2}{u^2(1-u)}\,du,
+\]
+and take \(\phi=1\) on \([b,1]\). The integrand is nonnegative on the middle interval. There,
+\[
+\phi(x)-\phi(1-x)=\frac{x-1/2}{x(1-x)}.
+\]
+Indeed the two derivatives agree on adding the integrand at \(x\) and \(1-x\), and both values are zero at \(1/2\). At \(x=b\) this gives \(\phi(b)=1\), so the three pieces agree continuously. Substitution then gives \(x\phi'(x)+\phi(x)-\phi(1-x)=1\) in the interior of the middle interval.
+
+For \(g(x)=x-x\phi(x)+\int_{1-x}^{1}\phi(t)\,dt\) we obtain \(g(x)=2x\) for \(x\le a\); its derivative vanishes on \((a,b)\) by that identity and on \((b,1)\) by the constant outer pieces. Hence \(g(x)\le2a\) everywhere. Since the finite inequality gives \(p\le\mathbb E g(X)+1/n\), the stated bound follows.
+
+For sharpness within the limiting relaxation, take density \(1/b\) on \([a,b)\) and an atom \(a/b\) at \(b\). Its mean is \(a+(b^2-a^2)/(2b)=2a\). It satisfies
+\[
+ \mathbb E[X{\boldsymbol 1}_{X\ge t}]\le \mathbb E\min\{X,1-t\}\quad(0\le t\le1).
+\]
+For \(t<a\) both sides equal the mean. They still agree on \([a,b]\), since on \((a,b)\) both derivatives equal \(-t/b\), and at \(b\) both sides equal \(a\). For \(t>b\) the left side vanishes. Positive linear combinations of threshold tests give all monotone step functions and then all continuous monotone tests by uniform approximation. Thus the continuous certificate cannot be improved using only this family of tests.
+
+## Controlled failures of the shore orders
+
+For arbitrary square-free \(H\), one can fix two independent total orders, one on each shore. At \(v\), call a pair \(\{i,j\}\) defective if both corresponding edges are retained and \(v^{ij}\) is later than \(v\) in its shore order. Let \(B(v)\) count such pairs. Counting candidates as above without a topological hypothesis gives \(D(v)\le r_{v^i}(v)+b(v,i)\) when \(vv^i\) is retained, where \(b(v,i)\) is the number of defective pairs at \(v\) involving \(i\). Each pair is counted twice over directed incidences into its center. The dual function is Lipschitz with constant at most \(L=1/(2a^3)\), since \(x,1-x\ge a\) on \([a,b]\). The same sum therefore gives
+\[
+ p\le 2-\sqrt2+\frac1n+\frac{2L}{n^2}\mathbb E B(v).
+\]
+The ranks here depend only on the chosen order of the target shore. The largest-\(D\)-weights inequality remains valid even when the retained neighbors do not occupy those ranks. Hence excess above \(2-\sqrt2\) uniformly bounded away from zero forces a positive normalized number of defective pairs for every two orders. Acyclic parity orientations give zero defects using the forward order on odd vertices and the reverse order on even vertices.
+
+This research lemma concerns Erdős 86 and has a proper additional hypothesis in its exact version. A complementary finite primal and dual give the exact best bound obtainable from the displayed finite rank inequalities.
