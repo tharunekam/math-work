@@ -1,0 +1,150 @@
+name: Reconstruct the remaining exact H2 numerical declarations in bounded kernel jobs
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-sliced-bounds.yml', 'research/math-fleet/workers/w241/sharpness/check_sliced_bounds.py']
+permissions:
+  actions: read
+  contents: read
+env:
+  WORKER: research/math-fleet/workers/w241
+jobs:
+  trace:
+    runs-on: ubuntu-slim
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        unit: [PropagationBlock08Part0, PropagationBlock08Part1, PropagationBlock08Part2, PropagationBlock08Part3, PropagationBlock11Part0, PropagationBlock11Part1, PropagationBlock11Part2, PropagationBlock11Part3, GeometricBlock00Part0, GeometricBlock00Part1, GeometricBlock01Part0, GeometricBlock01Part1, GeometricBlock03Part0, GeometricBlock03Part1]
+    timeout-minutes: 15
+    env:
+      UNIT: ${{ matrix.unit }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - name: Check the original declarations in the pinned kernel
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          python3 "$WORKER/sharpness/check_sliced_bounds.py" "$UNIT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-sliced-${{ env.UNIT }}-${{ github.sha }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 30
+  conclude:
+    needs: trace
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      UNIT: SlicedConclusion
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w241-sliced-*-${{ github.sha }}
+          merge-multiple: true
+          path: build
+      - name: Check the original declarations in the pinned kernel
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          python3 "$WORKER/sharpness/check_sliced_bounds.py" "$UNIT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-sliced-${{ env.UNIT }}-${{ github.sha }}
+          path: out/
+          if-no-files-found: warn
+          retention-days: 30
