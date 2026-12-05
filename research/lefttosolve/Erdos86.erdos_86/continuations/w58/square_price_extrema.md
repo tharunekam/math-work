@@ -28,6 +28,17 @@ For \(\lambda\ge0\) minimize \(p+\lambda(2p-1)^2\); any \(p>1/2\) has cost at le
 
 This same choice gives the lower boundary for the **unsigned empty-square fraction** on \(0\le p\le1/2\). Put \(t=n-2r\). A pair of inactive axes always gives an empty square. An active axis and an inactive axis give a singleton, because flipping the inactive bit changes the pair's selection. The \(r\) within-pair direction choices give two opposite sides, and two axes in different active pairs give two adjacent sides. Hence the exact empty and opposite fractions are \(\binom{t}{2}/\binom n2\) and \(r/\binom n2\), respectively. No square in this family contains three edges. In the limit the first fraction tends to \((1-2p)^2\) and the second to zero. The signed lower bound gives the matching lower bound on unsigned vacancy for every convergent sequence of square-free graphs of density tending to \(p\).
 
+## Minimum signed imbalance at a fixed number of edges
+
+For \(n\ge3\), the formula extends to **every individual edge count** \(0\le m\le(\lfloor n/2\rfloor+1)2^{n-1}\), including some densities strictly above half. Put \(b=2^{n-1}\), \(d=\lfloor m/b\rfloor\) and \(\theta=m/b-d\). The minimum over square-free graphs with exactly \(m\) edges is
+\[
+ s_{\min}(n,m)=
+ \frac{(1-\theta)(2d-n)^2+\theta(2d+2-n)^2-n}{n(n-1)} .
+\]
+For \(n=2\) the same statement holds through \(m=2\). At an integer endpoint the second term has coefficient zero.
+
+The graph from the seed extension below is \(D\)-regular with \(D=\lfloor n/2\rfloor+1\). A regular bipartite graph of positive degree has a perfect matching by Hall's theorem, as counting the edges out of a set in one shore bounds its size by its neighborhood size. Iterating partitions the graph into \(D\) disjoint perfect matchings. Retain \(d\) whole matchings and any \(m-db\) edges of the next, omitting this last step at the endpoint. Exactly \(2(m-db)\) vertices then have degree \(d+1\) and the others degree \(d\). The graph remains square-free as a subgraph. For every integer \(j\), \((j-d)(j-d-1)\ge0\); hence the secant joining the values of \((2j-n)^2\) at \(d,d+1\) is a global lower bound at every integer degree. Averaging it gives the claimed optimum. Equality holds exactly when all degrees are \(d\) or \(d+1\). The paired construction at degree one supplies the stated \(Q_2\) range.
+
 ## The maximization direction at large positive prices
 
 Write \(L_n(\lambda)=\max_G(p-\lambda s)\). In even dimensions \(n\ge4\),
