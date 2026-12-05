@@ -1,0 +1,9 @@
+# Sixteen Boolean color rules on a critical Cartesian product
+
+Let each factor be a two-color \(K_k\)-avoider of the maximum order \(N=R(k,k)-1\). Assign all within-row edges and within-column edges their original factor colors. For the remaining pairs choose one global function \(f:\{0,1\}^2\to\{0,1\}\) of the two projected pair colors. This specifies all 16 possible deterministic two-input rules.
+
+For \(k\ge4\), every rule forces a monochromatic clique of size at least \((k-1)\lfloor k/2\rfloor\). To see the finite packing in a factor, apply W16's existing shifted Ramsey superadditivity and dilation with \(R(2,k)\ge k\). These give \(R(k,k)\ge R(r,k)+(k-r)k\) for \(2\le r<k\). After deleting fewer than \((k-r)k\) vertices, a critical graph still contains a red \(r\)-clique. The same bound applies to blue. At \(r=\lfloor k/2\rfloor\) this gives \(k-1\) pairwise disjoint such cliques in each color, selected one at a time. With \(r=k-1\) it gives a single clique in each color.
+
+If \(f(c,c)=c\), take the Cartesian product of two \(c\)-cliques of order \(k-1\). Otherwise \(f(0,0)=1\) and \(f(1,1)=0\). According as \(f(0,1)=1\) or \(0\), the false row or the true column of the truth table is constant. Suppose a row with input \(c\) has constant output \(d\). Use a \(c\)-clique of \(k-1\) row coordinates and place in each row a different disjoint \(d\)-clique of size \(\lfloor k/2\rfloor\) in the column factor. All within-row pairs have color \(d\); every cross-row pair uses the constant row because its columns differ. The column case exchanges the factors.
+
+This excludes every rule in this class as a construction for \(R(2k,2k)\) for \(k\ge6\). The random independent-edge obstruction is separate. These two results leave room for correlations that depend on more than the two projected colors.
