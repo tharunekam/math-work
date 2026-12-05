@@ -1,4 +1,4 @@
-import RamseyCellGrid
+import RamseyCellDensity
 import Mathlib.Data.Nat.Choose.Basic
 
 /-! Degree-weighted incidence bounds for arbitrary labels on individual Ramsey grid cells.
@@ -6,7 +6,7 @@ The finite neighborhood and cell-color interfaces come from the W16 RamseyCellGr
 
 namespace Erdos77WeightedCells
 
-open Finset Erdos77CellRules Erdos77Rules Erdos77Deletion
+open Finset Erdos77CellRules Erdos77Deletion
 
 theorem degree_times_choose_le (d L t : ℕ) (large : L + 1 ≤ d) :
     d * L.choose t ≤ (d.choose (t + 1)) * (t + 1) := by

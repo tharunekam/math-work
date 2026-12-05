@@ -1,4 +1,5 @@
 import RamseyWeightedIncidence
+import RamseyCellGrid
 
 /-! Weighted common columns for a monochromatic grid. The non-diagonal tables use the original W16 disjoint-fiber constructions. -/
 

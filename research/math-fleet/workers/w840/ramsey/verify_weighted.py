@@ -17,7 +17,7 @@ W840 = "research/math-fleet/workers/w840/ramsey/"
 OLDER = {"BinaryFibers", "RamseyTripleEnergy", "BinaryGraphCaps", "BinaryBent", "BinaryTripleException"}
 EXTERNAL = {"Mathlib", "Std", "Lean", "Init", "Batteries", "Aesop"}
 LOCAL = ["RamseyWeightedIncidence", "RamseyWeightedGrid", "RamseyWeightedOrder",
-         "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise"]
+         "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise", "RamseyWeightedDefects"]
 
 def git(checkout, *args):
     return subprocess.check_output(["git", "-C", str(HERE / checkout), *args])
@@ -89,7 +89,12 @@ def compile_modules():
                                         cwd=FORMAL, text=True).strip()
     env = dict(os.environ, LEAN_PATH=str(build) + os.pathsep + lake_path)
     checked = {}
+    blocked = {}
     for name, row in frozen["modules"].items():
+        missing = [n for n in row["imports"] if n not in checked or not checked[n]["accepted"]]
+        if missing:
+            blocked[name] = missing
+            continue
         source = STAGE / (name + ".lean")
         obj = build / (name + ".olean")
         assert sha256(source.read_bytes()).hexdigest() == row["sha256"]
@@ -128,8 +133,12 @@ def compile_modules():
         (RESULT / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
         print(name, "exit", run.returncode, "audits", len(audits), "accepted", okay, flush=True)
         if not okay:
-            print(data.decode(errors="replace")[-8000:], flush=True)
-            raise SystemExit(1)
+            print("ORIGINAL_LEAN_DIAGNOSTICS", name, json.dumps(diagnostics, ensure_ascii=True), flush=True)
+    receipt["blocked_dependencies"] = blocked
+    (RESULT / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    if not receipt["all_accepted"]:
+        print("BLOCKED_BY_IMPORTS", json.dumps(blocked), flush=True)
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     {"stage": stage, "check": compile_modules}[sys.argv[1]]()
