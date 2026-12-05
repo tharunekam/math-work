@@ -1,0 +1,165 @@
+name: Kernel replay of the entire width-45 progression-free support catalogue
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-full-catalogue.yml'
+      - 'research/math-fleet/workers/w382/segments/**'
+      - 'research/math-fleet/workers/w382/lean/ResolutionSegments.lean'
+      - 'research/math-fleet/workers/w382/lean/GeometrySegments.lean'
+      - 'research/math-fleet/workers/w382/search/catalogue-resolution/**'
+permissions:
+  contents: read
+concurrency:
+  group: w382-full-catalogue
+  cancel-in-progress: false
+env:
+  SCRIPTS: current/research/math-fleet/workers/w382/segments
+  PRIOR: prior/research/math-fleet/workers/w128
+jobs:
+  prepare:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - &read
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - &setup
+        uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Reproduce all 1,569 Lean source files and check the common soundness theorems
+        run: python3 "$SCRIPTS/hosted.py" prepare "$PRIOR" build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: geometry-base
+          path: geometry-base.tar.gz
+          retention-days: 10
+      - &diagnostics
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: diagnostics-${{ github.job }}-${{ strategy.job-index || 0 }}
+          path: |
+            build/*.log
+            build/*.jsonl
+            build/*.command
+          retention-days: 7
+  vectors:
+    needs: prepare
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - *read
+      - *setup
+      - &base
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: geometry-base
+      - &unpack-base
+        run: mkdir -p build && tar -xzf geometry-base.tar.gz -C build
+      - name: Compile a disjoint interval of the original and derived signed clauses
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python3 "$SCRIPTS/hosted.py" data "$PRIOR" build --lane "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: vectors-${{ matrix.lane }}
+          path: vector-*.tar.gz
+          retention-days: 10
+      - *diagnostics
+  preflight:
+    needs: vectors
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    outputs:
+      matrix: ${{ steps.profile.outputs.matrix }}
+      runner: ${{ steps.profile.outputs.runner }}
+      minutes: ${{ steps.profile.outputs.minutes }}
+    steps:
+      - *read
+      - *setup
+      - *base
+      - *unpack-base
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: vectors-*
+          merge-multiple: true
+      - id: profile
+        name: Check early, middle and terminal clauses against the complete shared table
+        run: |
+          set -euo pipefail
+          for x in vector-*.tar.gz; do tar -xzf "$x" -C build; done
+          python3 "$SCRIPTS/hosted.py" preflight "$PRIOR" build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: global-database
+          path: global-database.tar.gz
+          retention-days: 10
+      - *diagnostics
+  intervals:
+    needs: preflight
+    runs-on: ${{ needs.preflight.outputs.runner }}
+    timeout-minutes: ${{ fromJSON(needs.preflight.outputs.minutes) }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.preflight.outputs.matrix) }}
+    steps:
+      - *read
+      - *setup
+      - &database
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: global-database
+      - &unpack-db
+        run: mkdir -p build && tar -xzf global-database.tar.gz -C build
+      - name: Check each geometric origin and each directed resolution chain in the assigned intervals
+        env:
+          LANE: ${{ matrix.lane }}
+        run: python3 "$SCRIPTS/hosted.py" lane "$PRIOR" build --lane "$LANE"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: certified-interval-${{ matrix.lane }}
+          path: resolution-lane-*.tar.gz
+          retention-days: 10
+      - *diagnostics
+  join:
+    needs: intervals
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - *read
+      - *setup
+      - *database
+      - *unpack-db
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: certified-interval-*
+          merge-multiple: true
+      - name: Compose all intervals and check the width-45 coverage theorem against the exact public support list
+        run: |
+          set -euo pipefail
+          for x in resolution-lane-*.tar.gz; do tar -xzf "$x" -C build; done
+          python3 "$SCRIPTS/hosted.py" join "$PRIOR" build
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: width45-complete-${{ github.sha }}
+          path: |
+            build/Archive45Coverage.*
+            build/Archive45Sources900.*
+            build/Archive45Steps900.*
+            build/AuditCompleteCatalogue.*
+            build/preflight.json
+            build/composition-lane-*.json
+            build/manifest.json
+            build/compiler.txt
+            build/checker-result.json
+          retention-days: 30
+      - *diagnostics
