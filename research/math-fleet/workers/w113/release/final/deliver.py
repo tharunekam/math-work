@@ -2,6 +2,7 @@
 import base64,hashlib,json,os,shutil,subprocess,sys,tarfile,tempfile,time,zipfile
 from pathlib import Path
 from integrated import api,artifacts,get_zip,need,read,run,sha,write,TYPE,TARGET,ALLOWED,FORMAL_REV
+import official
 from official import WS,EVIDENCE,W,STAGE,ROOT,load_sources,check_tree,REPLACEMENT_RUN
 sys.path.insert(0,str(W/"search"))
 import endpoint_frontier as ep
@@ -55,13 +56,15 @@ def accepted(m,region):
                     rows[t]=dict(validate_lane(z,t,m),run=RUN,zip_id=a["id"],zip_sha256=a["digest"])
                     continue
                 r=prior[t];aid=r["zip_id"];original=r["original_archive"];q=rawdir/f"{aid}.zip"
-                need(r["run"]==original["run"]==REPLACEMENT_RUN and r["sha256"]==m["files"][t] and original["sha256"]==r["zip_sha256"],"wrong deferred source")
+                trusted=(official.authorized_prior(r["run"],t,m) if hasattr(official,"authorized_prior")
+                         else r["run"]==REPLACEMENT_RUN and t in m["current_physical_lint"])
+                need(r["run"]==original["run"] and trusted and r["sha256"]==m["files"][t] and original["sha256"]==r["zip_sha256"],"wrong deferred source")
                 with z.open(f"original-receipts/{aid}.zip") as inf,q.open("wb") as outf:shutil.copyfileobj(inf,outf)
                 need(q.stat().st_size==original["bytes"] and "sha256:"+sha(q)==r["zip_sha256"],"altered original deferred receipt")
                 with zipfile.ZipFile(q) as oz:
                     need(oz.testzip() is None and t in oz.read("targets.txt").decode().split() and json.loads(oz.read("manifest.json"))[t]==m["files"][t],"deferred target manifest mismatch")
                     checked=validate_lane(oz,t,m)
-                rows[t]=dict(checked,run=REPLACEMENT_RUN,zip_id=aid,zip_sha256=r["zip_sha256"])
+                rows[t]=dict(checked,run=r["run"],zip_id=aid,zip_sha256=r["zip_sha256"])
         fresh.append({"id":a["id"],"sha256":a["digest"],"bytes":a["size_in_bytes"],"targets":ts})
     need(set(rows)==set(m["files"]) and all(rows[t]["sha256"]==m["files"][t] for t in rows),"missing accepted official obligation")
     return rows,fresh
