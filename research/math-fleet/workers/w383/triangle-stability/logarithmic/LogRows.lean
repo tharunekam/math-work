@@ -82,8 +82,7 @@ theorem low_rows (x : Nat → Int → Bool)
     change q*W+8≤J at room
     have rep (i : Fin 7) : moving x (t+p) (a*W+i.val)=moving x t (a*W+i.val) := by
       rw [←coord,←coord]
-      apply pref (a*W+i.val+2) _ t time
-      omega
+      exact pref (a*W+i.val+2) (by omega) t time
     obtain ⟨i,hi,bb⟩:=defect_band (moving x) (moving_rule x law) t (a*W) p nz rep
     have md : p≤P := cap
     have length : i<W := by dsimp [W]; omega
