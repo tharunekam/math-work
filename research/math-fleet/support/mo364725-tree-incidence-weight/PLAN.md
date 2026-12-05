@@ -1,0 +1,5 @@
+# Finite signed tree incidence and a prescribed integral column
+
+Work on the actual source and target of each directed edge. In a connected finite graph, endpoint differences generate every zero-sum vertex vector by telescoping along paths. Give the augmented matrix the same physical edge columns and one additional vertex vector of total +1 or −1. This realizes every integral target. On a finite tree there are exactly one fewer edges than vertices; injectivity follows from surjectivity and equality of the finite coordinate cardinalities, using the Noetherian-module criterion. Recover the edge-incidence isomorphism on the zero-sum lattice by using a single unit vertex as the extra column and reading its coefficient by summing the rows. All results include the one-vertex zero-edge case.
+
+The parent proves the existence and counts of the actual selected sectors. This support supplies their remaining integral matrix equality, independently of the number of sectors or signs. Preserve both the exact source and the native checker stdout and axiom audit.
