@@ -89,7 +89,9 @@ theorem next {cs : List Nat} (known : CapsValid cs) (positive : 0<cs.length) :
   rw [count_translate] at shorter
   have one : cs.length = (cs.length-1)+1 := by omega
   have head : count s 0 cs.length = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := by
-    conv_lhs => rw [one,count]
+    calc
+      count s 0 cs.length = count s 0 ((cs.length-1)+1) := congrArg (count s 0) one
+      _ = (if s 0 then 1 else 0) + count s 1 (cs.length-1) := rfl
   cases chosen : s 0 <;> simp only [chosen,if_true,if_false,Nat.zero_add] at head <;> omega
 
 end FourTermInterval.Capped
