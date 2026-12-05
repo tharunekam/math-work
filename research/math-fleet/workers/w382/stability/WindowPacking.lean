@@ -21,17 +21,17 @@ def row (c : ℕ) : Finset ℕ :=
 
 def core (outside : Finset ℕ) (c : ℕ) : Finset ℕ := row c \ outside
 
-def Usable (outside ignored : Finset ℕ) (c : ℕ) : Prop :=
-  0 < c % 32 ∧ core outside c ⊆ original ∧ Disjoint (core outside c) ignored
+def Usable (outside ignored : Finset ℕ) (c : ℕ) (board : Finset ℕ := original) : Prop :=
+  0 < c % 32 ∧ core outside c ⊆ board ∧ Disjoint (core outside c) ignored
 
-instance (outside ignored : Finset ℕ) (c : ℕ) : Decidable (Usable outside ignored c) := by
+instance (outside ignored : Finset ℕ) (c : ℕ) (board : Finset ℕ) : Decidable (Usable outside ignored c board) := by
   unfold Usable
   infer_instance
 
 /-- Each usable row forces a fresh omission from the original example. -/
-private theorem missing {T outside ignored : Finset ℕ} (free : (T : Set ℕ).IsAPOfLengthFree 4)
-    (present : outside ⊆ T) {c : ℕ} (ok : Usable outside ignored c) :
-    ∃ x ∈ core outside c, x ∈ (original \ T) \ ignored := by
+private theorem missing {board T outside ignored : Finset ℕ} (free : (T : Set ℕ).IsAPOfLengthFree 4)
+    (present : outside ⊆ T) {c : ℕ} (ok : Usable outside ignored c board) :
+    ∃ x ∈ core outside c, x ∈ (board \ T) \ ignored := by
   obtain ⟨hd,within,fresh⟩ := ok
   have miss : ∃ x ∈ row c, x ∉ T := by
     by_contra! included
@@ -65,34 +65,34 @@ private theorem count_disjoint (parts : List (Finset ℕ)) (pool : Finset ℕ)
     simp only [List.length_cons]
     omega
 
-def Impossible (limit : ℕ) (outside ignored : Finset ℕ) : Prop :=
+def Impossible (limit : ℕ) (outside ignored : Finset ℕ) (board : Finset ℕ := original) : Prop :=
   ∀ T : Finset ℕ, (T : Set ℕ).IsAPOfLengthFree 4 → outside ⊆ T →
-    ((original \ T) \ ignored).card ≤ limit → False
+    ((board \ T) \ ignored).card ≤ limit → False
 
-theorem empty_row {k : ℕ} {o e : Finset ℕ} {c : ℕ}
-    (h : Usable o e c ∧ core o c = ∅) : Impossible k o e := by
+theorem empty_row {k : ℕ} {o e board : Finset ℕ} {c : ℕ}
+    (h : Usable o e c board ∧ core o c = ∅) : Impossible k o e board := by
   intro T free present _
   obtain ⟨x,hx,-⟩ := missing free present h.1
   rw [h.2] at hx
   exact Finset.notMem_empty _ hx
 
-theorem matching {k : ℕ} {o e : Finset ℕ} {rows : List ℕ}
-    (h : k < rows.length ∧ (rows.all (fun c => decide (Usable o e c)) = true) ∧ ((rows.map (core o)).Pairwise Disjoint)) :
-    Impossible k o e := by
+theorem matching {k : ℕ} {o e board : Finset ℕ} {rows : List ℕ}
+    (h : k < rows.length ∧ (rows.all (fun c => decide (Usable o e c board)) = true) ∧ ((rows.map (core o)).Pairwise Disjoint)) :
+    Impossible k o e board := by
   intro T free present limit
-  have enough := count_disjoint (rows.map (core o)) ((original \ T) \ e) h.2.2 (by
+  have enough := count_disjoint (rows.map (core o)) ((board \ T) \ e) h.2.2 (by
     intro s hs
     obtain ⟨c,hc,rfl⟩ := List.mem_map.mp hs
     exact missing free present (of_decide_eq_true (List.all_eq_true.mp h.2.1 c hc)))
   simp only [List.length_map] at enough
   omega
 
-theorem branch {k : ℕ} {o e : Finset ℕ} {c : ℕ} (ok : Usable o e c)
-    (next : ∀ x ∈ core o c, Impossible (k-1) o (insert x e)) : Impossible k o e := by
+theorem branch {k : ℕ} {o e board : Finset ℕ} {c : ℕ} (ok : Usable o e c board)
+    (next : ∀ x ∈ core o c, Impossible (k-1) o (insert x e) board) : Impossible k o e board := by
   intro T free present limit
   obtain ⟨x,hcore,hx⟩ := missing free present ok
   apply next x hcore T free present
-  have same : (original \ T) \ insert x e = ((original \ T) \ e).erase x := by
+  have same : (board \ T) \ insert x e = ((board \ T) \ e).erase x := by
     ext y
     simp only [Finset.mem_sdiff, Finset.mem_insert, Finset.mem_erase, not_or]
     tauto
@@ -100,16 +100,16 @@ theorem branch {k : ℕ} {o e : Finset ℕ} {c : ℕ} (ok : Usable o e c)
   omega
 
 /-- One, two or three eligible omissions exhaust the next branch. -/
-theorem one {k : ℕ} {o e : Finset ℕ} {c x : ℕ} (g : Usable o e c ∧ core o c ⊆ {x})
-    (hx : Impossible (k-1) o (insert x e)) : Impossible k o e := by
+theorem one {k : ℕ} {o e board : Finset ℕ} {c x : ℕ} (g : Usable o e c board ∧ core o c ⊆ {x})
+    (hx : Impossible (k-1) o (insert x e) board) : Impossible k o e board := by
   apply branch g.1
   intro t ht
   obtain rfl : t = x := Finset.mem_singleton.mp (g.2 ht)
   exact hx
 
-theorem two {k : ℕ} {o e : Finset ℕ} {c x y : ℕ} (g : Usable o e c ∧ core o c ⊆ {x,y})
-    (hx : Impossible (k-1) o (insert x e)) (hy : Impossible (k-1) o (insert y e)) :
-    Impossible k o e := by
+theorem two {k : ℕ} {o e board : Finset ℕ} {c x y : ℕ} (g : Usable o e c board ∧ core o c ⊆ {x,y})
+    (hx : Impossible (k-1) o (insert x e) board) (hy : Impossible (k-1) o (insert y e) board) :
+    Impossible k o e board := by
   apply branch g.1
   intro t ht
   have cases : t = x ∨ t = y := by simpa only [Finset.mem_insert,Finset.mem_singleton] using g.2 ht
@@ -117,9 +117,9 @@ theorem two {k : ℕ} {o e : Finset ℕ} {c x y : ℕ} (g : Usable o e c ∧ cor
   · exact hx
   · exact hy
 
-theorem three {k : ℕ} {o e : Finset ℕ} {c x y z : ℕ} (g : Usable o e c ∧ core o c ⊆ {x,y,z})
-    (hx : Impossible (k-1) o (insert x e)) (hy : Impossible (k-1) o (insert y e))
-    (hz : Impossible (k-1) o (insert z e)) : Impossible k o e := by
+theorem three {k : ℕ} {o e board : Finset ℕ} {c x y z : ℕ} (g : Usable o e c board ∧ core o c ⊆ {x,y,z})
+    (hx : Impossible (k-1) o (insert x e) board) (hy : Impossible (k-1) o (insert y e) board)
+    (hz : Impossible (k-1) o (insert z e) board) : Impossible k o e board := by
   apply branch g.1
   intro t ht
   have cases : t = x ∨ t = y ∨ t = z := by
@@ -128,5 +128,23 @@ theorem three {k : ℕ} {o e : Finset ℕ} {c x y z : ℕ} (g : Usable o e c ∧
   · exact hx
   · exact hy
   · exact hz
+
+/-- At a binary decision the omitted point consumes one unit of the
+remaining deletion budget, while a retained point joins the positive sites. -/
+theorem choose_board_site {k x : ℕ} {o e board : Finset ℕ} (site : x ∈ board ∧ x ∉ e)
+    (omitted : Impossible (k-1) o (insert x e) board)
+    (retained : Impossible k (insert x o) e board) : Impossible k o e board := by
+  intro T free present limit
+  by_cases chosen : x ∈ T
+  · exact retained T free (Finset.insert_subset_iff.mpr ⟨chosen,present⟩) limit
+  · have hx : x ∈ (board \ T) \ e :=
+      Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr ⟨site.1,chosen⟩,site.2⟩
+    apply omitted T free present
+    have same : (board \ T) \ insert x e = ((board \ T) \ e).erase x := by
+      ext y
+      simp only [Finset.mem_sdiff,Finset.mem_insert,Finset.mem_erase,not_or]
+      tauto
+    rw [same,Finset.card_erase_of_mem hx]
+    omega
 
 end Erdos142Interval90.Stability

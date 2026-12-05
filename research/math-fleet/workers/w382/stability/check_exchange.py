@@ -45,7 +45,7 @@ def checker(build,prior,last):
         compile(name)
     decls=[]
     exports=[]
-    for k in range(last+1):
+    for k in range(last+1 if last != 33 else 0):
         plan=json.loads((build/f"plan-{k}.json").read_bytes())
         pages=[n for n in plan["order"] if "Clauses" in n]
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -65,6 +65,13 @@ def checker(build,prior,last):
             compile("WitnessRadiusSix")
             exports.append("WitnessRadiusSix")
             decls+=["Erdos142Interval90.Stability.radius_six","Erdos142Interval90.Stability.overlap34"]
+    if last==33:
+        for module in json.loads((build/"outside-plan.json").read_bytes()):
+            compile(module)
+        shutil.copyfile(HERE/"OutsideWitness.lean",build/"OutsideWitness.lean")
+        compile("OutsideWitness")
+        exports.append("OutsideWitness")
+        decls+=["Erdos142Interval90.Stability."+n for n in ("omitted_seventeen","outside_le33","exact_complement")]
     audit="".join("import "+n+"\n" for n in exports)+"".join("#print axioms "+n+"\n" for n in decls)
     (build/"StabilityAudit.lean").write_text(audit)
     raw=run(["lean","--json","StabilityAudit.lean"],"StabilityAudit")
@@ -88,6 +95,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("prior",type=Path)
     p.add_argument("build",type=Path)
-    p.add_argument("last",type=int,choices=range(2,7))
+    p.add_argument("last",type=int,choices=[2,3,4,5,6,33])
     args=p.parse_args()
     checker(args.build.resolve(),args.prior.resolve(),args.last)
