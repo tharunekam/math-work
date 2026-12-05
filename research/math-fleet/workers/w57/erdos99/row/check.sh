@@ -21,7 +21,9 @@ for module in Interface ContactMinimal StrictStress SkeletonRelease SkeletonEHyp
 done
 cp "$source_dir/lean/W57Active.lean" W57Active.lean
 cp "$source_dir/row/W57LocalizedRows.lean" W57LocalizedRows.lean
-for module in W57Active W57LocalizedRows; do
+cp "$source_dir/lean/W57GraphBall.lean" W57GraphBall.lean
+cp "$source_dir/row/W57DegreeRows.lean" W57DegreeRows.lean
+for module in W57Active W57LocalizedRows W57GraphBall W57DegreeRows; do
   cp "$module.lean" "$out/"
   lean --root=. -o "$module.olean" "$module.lean"
   leanchecker "$module"
@@ -40,6 +42,7 @@ sources = {name: value for value, name in (line.split() for line in (out / "sour
 receipt = {
     "scope": "Hereditary row count for a dominated triangle-free Erdős 99 optimizer",
     "theorem": "W57.LocalRows.exists_dominated_row_count",
+    "degree_three_theorem": "W57.DegreeRows.diameter_le_twice_chords_add_three",
     "status": "passed", "exit_code": 0, "evidence_commit": os.environ["GITHUB_SHA"],
     "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
     "formal_commit": os.environ["FORMAL"], "mathlib_commit": os.environ["MATHLIB"],
