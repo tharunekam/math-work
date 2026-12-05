@@ -1,0 +1,5 @@
+import PellDoubleObstruction
+#check SadowskiDouble.no_integral_rational_double
+#print axioms SadowskiDouble.no_integral_rational_double
+#print axioms SadowskiDouble.parameter_residue
+#print axioms SadowskiDouble.no_double_squareclass

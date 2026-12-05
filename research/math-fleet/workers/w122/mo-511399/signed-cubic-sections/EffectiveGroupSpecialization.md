@@ -24,3 +24,10 @@ The independent reconstruction switches to monic coordinates U=bcx, V=bcy, uses 
 
     python pell_group_sections.py 5
     python verify_group_sections.py 5
+
+## Radius ten
+
+For |i|+|j|+|k|≤10 there are 3,124 words up to sign and including torsion translates. Ten give the identity or one of the known coordinates. All 3,114 remaining sections have no positive integral specialization at any positive Pell parameter. The original-coordinate algorithm checked 8,378 finite parameter and section pairs. The independent monic-coordinate algorithm checked 8,164 using independently computed interval bounds. The maximum abscissa degree was 304 in both methods. The independent report splits the enumeration by the first coefficient from 0 to 10. Each shard has the exact number of words dictated by the coefficient ball.
+
+    python pell_group_sections.py 10
+    for i in $(seq 0 10); do python verify_group_sections.py 10 "$i"; done

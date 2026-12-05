@@ -1,0 +1,43 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": {
+    "PellDoubleObstruction.lean": "b67ad6c5f5afe4f889719bc5d9249ff0473b6ed39736e0cd57eb2faf8f591a2d",
+    "ReimportPellDouble.lean": "151ce582feadc7f2d421d21be00e75de2da7c0d4851faae32a5467c87ffa3620",
+    "DenominatorPersistence.lean": "087ebdf52696b6e69741fc1528c593a08116d0bd5c010b4e6af2946c3cd7b4d9"
+  },
+  "stages": [
+    {
+      "command": "lean -j1 -o PellDoubleObstruction.olean PellDoubleObstruction.lean",
+      "exit_status": 0,
+      "stdout": [
+        "'SadowskiDouble.no_integral_rational_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiDouble.parameter_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiDouble.no_double_squareclass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "command": "LEAN_PATH=. lean -j1 ReimportPellDouble.lean",
+      "exit_status": 0,
+      "stdout": [
+        "SadowskiDouble.no_integral_rational_double (t s : Nat) (pell : s * s = 33 * t * t + 46 * t + 17) (x : Int) (X Y m : Rat)",
+        "  (hy : Y ≠ 0) :",
+        "  have b := 12 * ↑t + 7;",
+        "  have c := 12 * ↑t * ↑t + 19 * ↑t + 8;",
+        "  ¬(Y ^ 2 = (X + ↑b) * (X + ↑c) * (X + ↑(b * c)) ∧",
+        "      m * (2 * Y) = (X + ↑b) * (X + ↑c) + (X + ↑b) * (X + ↑(b * c)) + (X + ↑c) * (X + ↑(b * c)) ∧",
+        "        m ^ 2 - (↑b + ↑c + ↑(b * c)) - 2 * X = ↑(b * c * x))",
+        "'SadowskiDouble.no_integral_rational_double' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiDouble.parameter_residue' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'SadowskiDouble.no_double_squareclass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ]
+    },
+    {
+      "command": "lean -j1 DenominatorPersistence.lean",
+      "exit_status": 0,
+      "stdout": [
+        "'EllipticDenominators.no_integral_value' depends on axioms: [propext, Quot.sound]",
+        "'EllipticDenominators.power_coprimality_obstruction' depends on axioms: [propext, Quot.sound]"
+      ]
+    }
+  ]
+}
