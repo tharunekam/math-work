@@ -1,0 +1,3 @@
+import W19SubdivisionStep
+#print axioms W19SubdivisionStep.avoid_family
+#print axioms W19SubdivisionStep.full_extensions
