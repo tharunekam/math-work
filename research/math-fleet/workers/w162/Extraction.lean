@@ -67,6 +67,6 @@ theorem extract_gaussian_power {x y p : ℕ} (heq : x ^ 2 + 1 = 2 * y ^ p) :
   rw [← hu]
   apply Zsqrtd.ext
   all_goals simp [a, k]
-  all_goals ring
+  ring
 
 end Stormer
