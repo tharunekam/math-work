@@ -48,8 +48,12 @@ private theorem prefix_period (f : Nat → Nat) (L : Nat) :
   | 0, _, _ => rfl
   | D + 1, hd, m => by
     simp only [fixedPointPrefix]
-    rw [prefix_period f L D (fun j hj hjD => hd j hj (Nat.le_trans hjD (Nat.le_succ D))) m,
-      ← Nat.dvd_add_iff_left (m := m) (hd (D + 1) (Nat.zero_lt_succ _) (Nat.le_refl _))]
+    rw [prefix_period f L D (fun j hj hjD => hd j hj (Nat.le_trans hjD (Nat.le_succ D))) m]
+    have hdiv := Nat.dvd_add_iff_left (m := m) (hd (D + 1) (Nat.zero_lt_succ _) (Nat.le_refl _))
+    by_cases hm : D + 1 ∣ m
+    · simp only [if_pos hm, if_pos (hdiv.mp hm)]
+    · have hn : ¬ D + 1 ∣ m + L := fun h => hm (hdiv.mpr h)
+      simp only [if_neg hm, if_neg hn]
 
 private theorem prefix_stable_above_support (f : Nat → Nat) (D : Nat)
     (hs : ∀ j, D < j → f j = 0) (m : Nat) :
@@ -98,9 +102,13 @@ private theorem trace_eq_bounded_prefix (f : Nat → Nat) (D : Nat)
 theorem trace_period_of_bounded_support (f : Nat → Nat) (D L : Nat)
     (hs : ∀ j, D < j → f j = 0) (hL : ∀ j, 0 < j → j ≤ D → j ∣ L) (k : Nat) :
     fixedPointTrace f ((k + L) + 1) = fixedPointTrace f (k + 1) := by
-  rw [trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _),
-    trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _), Nat.add_right_comm k L 1]
-  exact prefix_period f L D hL (k + 1)
+  calc
+    fixedPointTrace f ((k + L) + 1) = fixedPointPrefix f ((k + L) + 1) D :=
+      trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _)
+    _ = fixedPointPrefix f ((k + 1) + L) D :=
+      congrArg (fun n => fixedPointPrefix f n D) (Nat.add_right_comm k L 1)
+    _ = fixedPointPrefix f (k + 1) D := prefix_period f L D hL (k + 1)
+    _ = fixedPointTrace f (k + 1) := (trace_eq_bounded_prefix f D hs _ (Nat.zero_lt_succ _)).symm
 
 private theorem period_add_multiple (f : Nat → Nat) (L : Nat)
     (h : ∀ m, f (m + L) = f m) (k : Nat) :
