@@ -20,6 +20,9 @@ on:
       - '**/PencilCapacity.lean'
       - '**/LobachevskyBound.lean'
       - '**/GlobalMorphism.lean'
+      - '**/BosePlane27.lean'
+      - '**/Pappus25.lean'
+      - '**/GridOrbit.lean'
       - '**/LocalPappus.lean'
       - '.github/workflows/*460505*.yml'
   workflow_dispatch:
@@ -77,7 +80,7 @@ jobs:
           import hashlib, json, os, subprocess
           files = subprocess.check_output(['git','-C','research','ls-files','-z']).decode().split('\0')
           inputs = {}
-          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','LocalPappus']:
+          for name in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','LocalPappus']:
               paths = [p for p in files if Path(p).name == name + '.lean']
               own = [p for p in paths if '/w102/' in '/' + p]
               selected = own or paths
@@ -117,7 +120,7 @@ jobs:
           out="$GITHUB_WORKSPACE/outputs"
           export LEAN_PATH="$stage${LEAN_PATH:+:$LEAN_PATH}"
           any_failed=0
-          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate Morphism SimpleSteiner TranslationPlane27 NettoJoins NettoDivisibility Order57Internal Order57Witnesses Order57Table PencilCapacity LobachevskyBound GlobalMorphism LocalPappus; do
+          for mod in OMAStatements/S_mo_460505 HullPlane ExternalPlane Complement OrbitHulls Order21 NettoCertificate Morphism SimpleSteiner TranslationPlane27 NettoJoins NettoDivisibility Order57Internal Order57Witnesses Order57Table PencilCapacity LobachevskyBound GlobalMorphism BosePlane27 Pappus25 GridOrbit LocalPappus; do
             log="$out/${mod##*/}.log"
             printf '%q ' lake env lean -j2 -R "$stage" -o "$stage/$mod.olean" "$stage/$mod.lean" >> "$out/commands.txt"
             printf '\n' >> "$out/commands.txt"
@@ -150,8 +153,11 @@ jobs:
               'LobachevskyCapacity':'pencil_bound unital_parameters_impossible hering_parameters_impossible',
               'OMA.S_mo_460505.LobachevskyBound':'plane_pencil_lower_bound plane_larger_than_square plane_morphism_dichotomy plane_endomorphism_dichotomy',
               'OMA.S_mo_460505.GlobalMorphism':'injective_or_constant constant_to_smaller_space faithful_product_has_injective_coordinate'}
+          groups['BosePlane27']='anchor_generates check_laws_0 check_laws_1 check_laws_2 check_laws_3 check_laws_4 check_laws_5 check_laws_6 check_laws_7 check_laws_8 check_laws_9 check_laws_10 check_laws_11 check_laws_12 check_laws_13 check_laws_14 check_laws_15 check_laws_16 check_laws_17 check_laws_18 check_laws_19 check_laws_20 check_laws_21 check_laws_22 check_laws_23 check_laws_24 check_laws_25 check_laws_26 check_triangle_row_0 check_triangle_row_3 check_triangle_row_6 check_triangle_row_9 check_triangle_row_12 check_triangle_row_15 check_triangle_row_18 check_triangle_row_21 check_triangle_row_24'
+          groups['Pappus25']='violates_of_witness violates_of_perspective design01 desargues01 design02 desargues02 design03 desargues03 design04 desargues04 design05 desargues05 design06 desargues06 design07 desargues07 design08 desargues08 design09 desargues09 design10 desargues10 design11 desargues11 design12 desargues12 design13 desargues13 design14 desargues14 design15 desargues15 design16 desargues16 design17 desargues17 design18 desargues18'
+          groups['TranslationGrid']='free_orbit_bound single_rectangle_obstruction many_double_grids'
           declarations=[f'{ns}.{n}' for ns,names in groups.items() for n in names.split()] + ['TranslationPlane27.pappus_join_values']
-          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','LocalPappus'])
+          audit=''.join(f'import {m}\n' for m in ['HullPlane','ExternalPlane','Complement','OrbitHulls','Order21','NettoCertificate','Morphism','SimpleSteiner','TranslationPlane27','NettoJoins','NettoDivisibility','Order57Internal','Order57Witnesses','Order57Table','PencilCapacity','LobachevskyBound','GlobalMorphism','BosePlane27','Pappus25','GridOrbit','LocalPappus'])
           audit+='\n'+''.join(f'#print axioms _root_.{d}\n' for d in declarations)
           (root/'stage/Audit.lean').write_text(audit)
           (root/'outputs/declarations.txt').write_text('\n'.join(declarations)+'\n')

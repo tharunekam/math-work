@@ -30,7 +30,9 @@ theorem plane_pencil_lower_bound [Finite S] (hL : IsLinearSpace L) (hh : IsLobac
   obtain ⟨m, hm, n, hn, hmn, hcm, hcn, hmOff, hnOff⟩ := hh P hP ℓ hℓ hℓP c ⟨hcP, hcℓ⟩
   have h2 : 2 ≤ k := by
     have hnt : ℓ.Nontrivial := ⟨a, haℓ, b, hbℓ, hab⟩
-    simpa only [hk ℓ hℓ] using (Set.one_lt_ncard_iff_nontrivial.mpr hnt)
+    have hc : 1 < ℓ.ncard := (Set.one_lt_ncard_iff_nontrivial (s := ℓ)).mpr hnt
+    rw [hk ℓ hℓ] at hc
+    omega
   have hct (t : ℓ) : c ≠ t.val := fun e => hcℓ (e.symm ▸ t.property)
   have exists_secant (t : ℓ) : ∃ E : Set S, E ∈ L ∧ c ∈ E ∧ t.val ∈ E :=
     (hL.2 c t.val (hct t)).exists
@@ -105,7 +107,10 @@ theorem plane_larger_than_square [Finite S] (hL : IsLinearSpace L) (hh : IsLobac
       ring
     simp only [Nat.succ_sub_one] at hbound
     rw [he] at hbound
-    omega
+    have hq : 0 < q := by omega
+    calc
+      q.succ ^ 2 < q.succ ^ 2 + q := Nat.lt_add_of_pos_right hq
+      _ ≤ P.ncard := hbound
 
 /-- No separate numerical size assumption is needed for a finite
 balanced Lobachevsky source. -/
