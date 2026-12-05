@@ -127,3 +127,21 @@ jobs:
           name: w99-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: warn
+      - name: Archive compiled pinned project prerequisites
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d formal/.lake/build/lib/lean && -f results/lean-version ]]; then
+            mkdir -p prereqs
+            cp results/formal-commit results/canonical-commit results/lean-version prereqs/
+            tar -C formal/.lake/build/lib -czf prereqs/lean.tar.gz lean
+            (cd prereqs && sha256sum lean.tar.gz > SHA256SUMS)
+          fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: prereqs-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: prereqs/
+          if-no-files-found: ignore
+          retention-days: 7

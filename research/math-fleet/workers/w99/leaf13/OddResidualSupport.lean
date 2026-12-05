@@ -1,6 +1,7 @@
 import Mathlib.Algebra.BigOperators.Associated
 import Mathlib.Data.Nat.Prime.Basic
 import ScaleBalance
+import Mathlib.Tactic.NormNum.Prime
 import Lean.Elab.Tactic.Omega
 
 /-! Restore the three primes removed from the exponent-seven unitary-perfect
@@ -26,6 +27,10 @@ theorem restored_balance {a : ℕ} {P : Finset ℕ}
   exact scale_balance _ _ _ _ E
 
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+theorem prime_547 : Nat.Prime 547 := by norm_num
+
 theorem restored_primes {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset ℕ)) :
     (∀ p ∈ restore P, p.Prime ∧ p ≠ 2) ∧ 3 ∉ restore P := by
@@ -35,7 +40,7 @@ theorem restored_primes {P : Finset ℕ}
     rcases hp with rfl | rfl | rfl | hp
     · decide
     · decide
-    · decide
+    · exact ⟨prime_547, by decide⟩
     · exact ⟨(hP p hp).1, by have := (hP p hp).2.1; omega⟩
   · simpa [restore] using (show 3 ∉ P from fun h => (lt_irrefl 3) (hP 3 h).2.1)
 

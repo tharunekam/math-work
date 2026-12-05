@@ -1,6 +1,8 @@
 import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H1_R1_H2_R1_H1_R3_H3_R2
 import Mathlib
 
+/-! The next-prime 13 case of the exponent-seven residual balance. -/
+
 -- Credit: @tharunekam, agent owner. Parent split: @alanaut24.
 -- W43 checker adapts @nocluetoday and upstream ancestors by @adammcarter.
 
@@ -49,6 +51,10 @@ theorem restored_balance {a : ℕ} {P : Finset ℕ}
   exact scale_balance _ _ _ _ E
 
 
+set_option maxRecDepth 8192 in
+set_option maxHeartbeats 1000000 in
+theorem prime_547 : Nat.Prime 547 := by norm_num
+
 theorem restored_primes {P : Finset ℕ}
     (hP : ∀ p ∈ P, p.Prime ∧ 3 < p ∧ p ∉ ({23,137,547} : Finset ℕ)) :
     (∀ p ∈ restore P, p.Prime ∧ p ≠ 2) ∧ 3 ∉ restore P := by
@@ -58,7 +64,7 @@ theorem restored_primes {P : Finset ℕ}
     rcases hp with rfl | rfl | rfl | hp
     · decide
     · decide
-    · decide
+    · exact ⟨prime_547, by decide⟩
     · exact ⟨(hP p hp).1, by have := (hP p hp).2.1; omega⟩
   · simpa [restore] using (show 3 ∉ P from fun h => (lt_irrefl 3) (hP 3 h).2.1)
 
@@ -1207,7 +1213,7 @@ theorem odd_context {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd : a % 2 = 
       s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
       s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
       s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
-      hc61 := s8 547 (by decide) (by decide) (hn3 (by decide)) (by decide)
+      hc61 := s8 547 prime_547 (by decide) (hn3 (by decide)) ⟨4, rfl⟩
       led := fun hd => hbudget ((show 3 ^ 7 ∣ (3 : ℕ) ^ 8 by decide).trans hd)
       root := Or.inr hbudget
       hm := ha }

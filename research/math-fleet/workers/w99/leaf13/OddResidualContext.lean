@@ -35,7 +35,7 @@ theorem odd_context {a : ℕ} {P : Finset ℕ} (ha : 256 ≤ a) (hodd : a % 2 = 
       s1 := fun c hc hc2 hc3 => s1 c hc hc2 (hn3 hc3)
       s3 := fun c hc hc2 hc3 => s3 c hc hc2 (hn3 hc3)
       s6 := fun c hc hc2 hc3 => s6 c hc hc2 (hn3 hc3)
-      hc61 := s8 547 (by decide) (by decide) (hn3 (by decide)) (by decide)
+      hc61 := s8 547 prime_547 (by decide) (hn3 (by decide)) ⟨4, rfl⟩
       led := fun hd => hbudget ((show 3 ^ 7 ∣ (3 : ℕ) ^ 8 by decide).trans hd)
       root := Or.inr hbudget
       hm := ha }

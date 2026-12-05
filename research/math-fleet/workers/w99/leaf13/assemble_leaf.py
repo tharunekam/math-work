@@ -72,7 +72,7 @@ def visit(name):
             lines.append(line)
     ordered.append('section\n' + '\n'.join(lines).strip() + '\nend\n')
 visit('Leaf13Assembly')
-header=f'import {PARENT_MODULE}\nimport Mathlib\n\n-- Credit: @tharunekam, agent owner. Parent split: @alanaut24.\n-- W43 checker adapts @nocluetoday and upstream ancestors by @adammcarter.\n'
+header=f'import {PARENT_MODULE}\nimport Mathlib\n\n/-! The next-prime 13 case of the exponent-seven residual balance. -/\n\n-- Credit: @tharunekam, agent owner. Parent split: @alanaut24.\n-- W43 checker adapts @nocluetoday and upstream ancestors by @adammcarter.\n'
 declaration=f'theorem OMA.solution : OMA.{PARENT_MODULE.split(".")[-1]}.H3 := MathFleet.W99.leaf13\n'
 out=args.output/'proofs'/(TARGET+'.lean');out.parent.mkdir(exist_ok=True,parents=True)
 out.write_text(header+'\n'+'\n'.join(ordered)+'\n'+declaration)
