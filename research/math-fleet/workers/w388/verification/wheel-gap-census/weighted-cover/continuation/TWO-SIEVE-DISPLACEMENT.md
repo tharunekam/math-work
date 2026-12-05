@@ -1,5 +1,7 @@
 # Two sieve bounds on displaced covering primes
 
+François Brunel previously obtained stronger anchor-displacement results with the same prime-mark method. This note records an independent derivation. See [the precise prior-art comparison](PRIOR-ART-AND-SCOPE.md).
+
 Let \(I\) consist of \(N\) consecutive integers, all covered by one assigned residue \(a_q\bmod q\) for each prime \(q\le x\). For \(c\in I\) let \(D(z,c)=\{q\le z:a_q\not\equiv c\bmod q\}\), where \(q\) ranges over primes. All statements below quantify over every assignment and every contained integer \(c\). A positive constant in a subscript may depend on that subscript. The assertions are unconditional written mathematical results using the cited classical sieve theorems.
 
 1. For every fixed \(0<\gamma<1/4\) and all sufficiently large \(x\), if \(N\ge8x+1\), then \(|D(x,c)|>x^\gamma\).

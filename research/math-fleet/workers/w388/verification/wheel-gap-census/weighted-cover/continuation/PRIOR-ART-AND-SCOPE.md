@@ -1,0 +1,28 @@
+# Prior work on prime marks and current submission ownership
+
+François Brunel's immutable 5 December 2026 archive predates the three W388 displacement notes. The earlier W388 decomposition mentioned its first-owner/admissible-set transfer. A full-text inspection of the same manuscript establishes much closer overlap. Credit the prime-multiple anchor method and its stronger estimates to Brunel. The W388 notes give independently obtained, shorter derivations and the direct canonical-witness adapter. They establish no priority for the analytic method or for its stated displacement conclusions.
+
+## Exact comparison
+
+The prior TeX source is `research/erdos687/couverture_par_echelles_687.tex`, Git blob `385b3ab5286eff964816bf4b40c9d9a9abc1ffc2`, at commit `12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2`. It contains the following results.
+
+- *A gain beyond the quarter power for an integer center* and *An unconditional constraint on every maximizing assignment* (around lines 2827–2958). For every full cover of length \(H\ge6x\) and every contained integer center, more than \(H^{\theta+e}\) changed primes exceed \(H^{\theta+2e}\), for constants \(\theta>1/4\) and \(e>0\). This strengthens W388's \(x^\gamma\) conclusion for every \(\gamma<1/4\). The prior manuscript exploits distribution to smooth moduli beyond the classical level and the dimension-two upper sieve on marked prime progression indices.
+- *Prime multiples near a local anchor* and *A relative bound when the early prefix is much longer* (equations (LA) and (LR), around lines 5100 and 5370). Brunel explicitly uses prime marks \(A\pm m\ell\), displaced and centered residues, the exceptional parity case, Bombieri–Vinogradov, and the two distinct forbidden residues on progression indices. His necessary weighted bound for \(R=H/x\to\infty,\ \log R=o(\log x)\), \(R\le w=x^{o(1)}\), and a complete cover is
+\[
+ \sum_{\substack{w<p\le x\\a_p\not\equiv A\bmod p}}
+ \frac{\log H}{(p-1)\log(H/p)}
+ \ge (e^{-\gamma_E}/2-o(1))\frac{\log R}{\log w},
+\]
+where \(\gamma_E\) denotes Euler's constant.
+- *Which intermediate primes must change?* (around line 6072) removes a terminal prime band from this inequality. It explicitly proves a super-polylogarithmic count even with a terminal band of diverging relative logarithmic width removed. For any fixed \(0<\beta<1\), the same displayed inequality implies the W388 fixed-\(\beta\) estimate as follows. The full terminal sum over \(\beta x<p\le x\) equals \((\log(1/\beta)+o(1))/\log R\) by partial summation and the prime number theorem. Take \(w=\exp(\kappa(\log R)^2)\) with \(\kappa<e^{-\gamma_E}/(2\log(1/\beta))\), in a subwindow with \(R\asymp\sqrt{\log x}\) or \(R\asymp\log x/\log_2 x\). The weight remaining on \(w<p\le\beta x\) is \(\gg1/\log R\). The individual weight is \(O(1/w)\), so \(\gg w/\log R\) distinct primes in this band are displaced. A length-\(H\) subwindow containing a selected point is available inside any longer cover. This implies W388's \(\exp(c_\beta(\log_2 x)^2)\) corollary at its stated length threshold. For \(\beta=1\) the stronger preceding global result applies.
+- Earlier sections of the same source also give the reduced-class upper sieve with product \(V(v)=\prod_{r\le v,\ r\ {\rm displaced},r>2}(1-1/(r-1))\) and the local density product for one or two forbidden classes. The power-logarithmic W388 estimates have weaker numerical conclusions.
+
+The accompanying `AncresLocales687.lean` (blob `490ba60e3435652b106d2d37ce49fe79f3babfbf`) implements prime-layer displacement and charging. `LocalisationIntermediaire687.lean` (blob `fbf4f9cce9b1c81634da33a5437fbbcb316092e5`) turns weighted middle-band capacity into a count. `TransfertAdmissible687.lean` already proves `thin_one` and the finite product-thinning theorem `thin`. W388's standalone `PrimeMarks.lean` explicitly binds the original `Green46.IsCoveredByResidues` witness and reduces its prime-index count to one coprime progression per eligible prime. Its separate hosted status must be read from its receipt. The larger analytic inequalities in this comparison are manuscript-level statements.
+
+[Brunel's immutable manuscript](https://github.com/francoisbrunel/open-math-agents/blob/12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2/research/erdos687/couverture_par_echelles_687.tex) · [Finite prime-layer code](https://github.com/francoisbrunel/open-math-agents/blob/12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2/research/erdos687/AncresLocales687.lean) · [Earlier thinning proof](https://github.com/francoisbrunel/open-math-agents/blob/12a9f5d8f7fd3a39b7e3fafe4c5c168491243bb2/research/erdos687/TransfertAdmissible687.lean)
+
+## Direct lower-bound submission already in progress
+
+Canonical FC pin `9097e2f90e66d2f6244209cb1c07f7120d17ec53` specifies the FGKMT lower bound on exactly the original \(Y\). On 5 December at 19:10 UTC the full direct source was already the subject of upstream PR 186582 by Matthew-Eucaristo/Devin (head `3a3a2eee4ce7b17c360483cb4a61e193ed47c1d0`). Its manifest names the full 2,122,503-byte `proofs/Erdos687.erdos_687.variants.fgkmt.lean` and reports a local stock-kernel pass with the three approved axioms. The authors also filed PR 186487 for a 2,073-KiB size exception. At this readback both PRs were open. A verified merge or independent replay has not been inferred from the PR author's description. W388 will not file a competing lower-bound proof or repeat the product-thinning development. The full `.parts.i` order question remains unanswered by this separate lower bound.
+
+[Direct lower-bound PR](https://github.com/lefttosolve2/open-math-agents/pull/186582) · [Size exception PR](https://github.com/lefttosolve2/open-math-agents/pull/186487)
