@@ -104,11 +104,11 @@ jobs:
               row=by_pr[pr].copy()
               del row['expected']
               data=git('cat-file','blob',blob)
-              assert hashlib.sha1(b'blob '+str(len(data)).encode()+b'\\0'+data).hexdigest()==blob
+              assert hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()==blob
               row.update(url=f'https://github.com/lefttosolve2/open-math-agents/pull/{pr}', first_parent=prior, first_parent_distance_to_snapshot=dist, first_parent_path_present=False, merged_head_and_current_blob=blob, bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
               landings.append(row)
           receipt={'scope':'GitHub PRs authored by tharunekam and merged into lefttosolve2/open-math-agents:main on 2026-12-05 UTC, as returned at 15:13 UTC. Signed site landings and other authors are outside this query.','status':'MERGED','snapshot':tip,'first_parent_commits_read':len(first),'full_roots':2,'registered_reduction_hypotheses':25,'previously_unrecorded':0,'prior_receipts_repo':'tharunekam/math-work','prior_receipts_commit':'af0633daceaa51c6d56d13d98c7c912310f3ea52','method':'Read the canonical first-parent chain and the merge, parents and review snapshot as Git objects. For each PR, its head is its landing second parent. Its destination is absent in its first parent, and has the same verified Git blob ID in its head, merge, review snapshot and previous landing receipt. SHA-256 values are computed from the full blob bytes.','verification_run':os.environ['GITHUB_SERVER_URL']+'/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'],'records':landings}
-          Path(os.environ['RECEIPT']).write_text(json.dumps(receipt,indent=2)+'\\n')
+          Path(os.environ['RECEIPT']).write_text(json.dumps(receipt,indent=2)+chr(10))
           print('VERIFIED',len(landings),'canonical PR landings in',tip,flush=True)
           PY
           git init --bare -q "$RUNNER_TEMP/canonical.git"
