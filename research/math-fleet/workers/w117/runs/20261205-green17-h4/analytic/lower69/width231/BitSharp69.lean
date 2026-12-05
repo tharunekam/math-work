@@ -55,10 +55,9 @@ theorem hit (red blue n : Nat) (covers : cover red blue n=true) (ok : cleared bl
   intro j lim
   have rowBound := Nat.mul_le_mul_right d lim
   have bit := List.all_eq_true.mp covers (a+j*d) (List.mem_range.mpr (by omega))
-  have result := Bool.or_eq_true.mp bit
-  rcases result with h|h
-  · exact False.elim (existsRed ⟨j,by omega,h⟩)
-  · exact h
+  cases e : red.testBit (a+j*d) with
+  | false => simpa [e] using bit
+  | true => exact False.elim (existsRed ⟨j,by omega,e⟩)
 
 #print axioms free
 #print axioms hit
