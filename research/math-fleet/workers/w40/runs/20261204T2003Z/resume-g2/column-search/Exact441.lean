@@ -1,0 +1,10 @@
+import NamedColumn
+namespace W40ExactColumn441
+open W40NamedColumn W40FullPairs W40PairData W40Rules W40Coloring W40Reflection
+def ids : List Nat := [3642,3736,5594,6552,9029,9937,11252,12884,14013,14958,16431,17146,17241,17641,17701,17723,17757,18017,18046,18138,18145,18255,18347,18817,18871,18891,18926,19607,19615,21938,21950,21958,22028,22067,22232,22324,23500,23526,23532,23756,26569,26960,26973,26980,29370,29386,29387,29392,29417,29418,31217,31220,31229,32630,32634,32651,32934,33008,33094,33633,33635,33646,33692,33708,33717,33721,33836,33837,33856,33873,33894,33938,34945,34978,34990,34996,35459,35463,35470,35744,35745,35746,35747]
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 50000000 in
+def closed : PLift (verified 441 ids = true) := ⟨by decide +kernel⟩
+theorem target {h : Coloring} (a : Holds h (cube (left (record 441)))) (b : Holds (mirror h) (cube (right (record 441)))) : Target h := geometric closed.down a b
+end W40ExactColumn441
+#print axioms W40ExactColumn441.target
