@@ -22,8 +22,8 @@ theorem relabel_eq_pack (m : ℕ) (p : List ℕ) :
 
 private theorem indices_in_range :
     triples.all (fun (a, b, c) => decide
-      ((a : Fin 6).val = a ∧ (b : Fin 6).val = b ∧ (c : Fin 6).val = c ∧
-        (a : Fin 6) ≠ (b : Fin 6) ∧ (a : Fin 6) ≠ (c : Fin 6) ∧ (b : Fin 6) ≠ (c : Fin 6))) = true := by
+      ((toVertex a).val = a ∧ (toVertex b).val = b ∧ (toVertex c).val = c ∧
+        (toVertex a) ≠ (toVertex b) ∧ (toVertex a) ≠ (toVertex c) ∧ (toVertex b) ≠ (toVertex c))) = true := by
   decide +kernel
 
 private theorem digit_permute {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n)
@@ -57,13 +57,13 @@ theorem encode_relabel {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fi
   rintro ⟨a, b, c⟩ ht
   obtain ⟨ha, hb, hc, hab, hac, hbc⟩ :=
     of_decide_eq_true (List.all_eq_true.mp indices_in_range (a, b, c) ht)
-  have va : (orderList σ)[a]! = (σ (a : Fin 6)).val := by
-    simpa only [ha] using orderList_get_fin σ (a : Fin 6)
-  have vb : (orderList σ)[b]! = (σ (b : Fin 6)).val := by
-    simpa only [hb] using orderList_get_fin σ (b : Fin 6)
-  have vc : (orderList σ)[c]! = (σ (c : Fin 6)).val := by
-    simpa only [hc] using orderList_get_fin σ (c : Fin 6)
-  change (if ({(a : Fin 6), (b : Fin 6), (c : Fin 6)} : Finset (Fin 6)) ∈
+  have va : (orderList σ)[a]! = (σ (toVertex a)).val := by
+    simpa only [ha] using orderList_get_fin σ (toVertex a)
+  have vb : (orderList σ)[b]! = (σ (toVertex b)).val := by
+    simpa only [hb] using orderList_get_fin σ (toVertex b)
+  have vc : (orderList σ)[c]! = (σ (toVertex c)).val := by
+    simpa only [hc] using orderList_get_fin σ (toVertex c)
+  change (if ({(toVertex a), (toVertex b), (toVertex c)} : Finset (Fin 6)) ∈
     pattern H (s ∘ σ) then 1 else 0) =
     edge (encode (pattern H s)) (orderList σ)[a]! (orderList σ)[b]! (orderList σ)[c]!
   rw [va, vb, vc]

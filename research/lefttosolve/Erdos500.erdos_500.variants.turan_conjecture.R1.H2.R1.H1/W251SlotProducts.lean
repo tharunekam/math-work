@@ -39,7 +39,7 @@ private def tripleEquiv (V : Type*) : (Fin 3 → V) ≃ V × (V × V) where
 
 theorem extensionAverage_eq_mean {k n : ℕ} (w : (Fin k → Fin n) → ℝ) :
     extensionAverage k n w = mean w := by
-  simp [extensionAverage, mean, Fintype.card_fun]
+  simp [extensionAverage, mean]
 
 private theorem mean_reindex {α β : Type*} [Fintype α] [Fintype β]
     (e : α ≃ β) (g : β → ℝ) : mean (fun x => g (e x)) = mean g := by
@@ -124,7 +124,7 @@ theorem rooted_edge_average (n : ℕ) (e : Fin n → Fin n → Fin n → ℝ) :
   let g : Fin n × (Fin n × Fin n) → ℝ := fun p => e p.1 p.2.1 p.2.2
   change _ = mean (fun s => g (tripleEquiv (Fin n) s))
   rw [mean_reindex, mean_product g]
-  <;> rfl
+  rfl
 
 private theorem mean_two_pairs {V : Type*} [Fintype V] [Nonempty V]
     (a b : V × V → ℝ) :
@@ -145,7 +145,7 @@ theorem one_root_edge_product (n : ℕ) (hn : 0 < n) (e : Fin n → Fin n → Fi
     extensionAverage 6 n (fun s =>
       (e (s 0) (s 1) (s 2) - 4 / 9) * (1 - e (s 0) (s 3) (s 4))) =
     mean (fun v => (rootedEdgeMean e v - 4 / 9) * (1 - rootedEdgeMean e v)) := by
-  letI : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
+  let : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
   rw [extensionAverage_eq_mean]
   let g : Fin n × (Fin n × Fin n) × (Fin n × Fin n) × Fin n → ℝ := fun p =>
     (e p.1 p.2.1.1 p.2.1.2 - 4 / 9) * (1 - e p.1 p.2.2.1.1 p.2.2.1.2)

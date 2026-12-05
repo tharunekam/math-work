@@ -20,18 +20,18 @@ private def relabelEmbedding {k n : ℕ} (σ : Equiv.Perm (Fin k)) :
   toFun f := σ.toEmbedding.trans f
   invFun f := σ.symm.toEmbedding.trans f
   left_inv f := by
-    ext i
-    change f (σ (σ.symm i)) = f i
-    simp
+    apply Function.Embedding.ext
+    intro i
+    exact congrArg f (σ.apply_symm_apply i)
   right_inv f := by
-    ext i
-    change f (σ.symm (σ i)) = f i
-    simp
+    apply Function.Embedding.ext
+    intro i
+    exact congrArg f (σ.symm_apply_apply i)
 
 /-- Relabeling positions preserves the total of any statistic on ordered samples. -/
 theorem sum_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ) (σ : Equiv.Perm (Fin k)) :
     (∑ f : Fin k → Fin n, w (f ∘ σ)) = ∑ f, w f :=
-  (relabel σ).sum_comp w
+  Equiv.sum_comp (relabel (n := n) σ) w
 
 private theorem sum_embeddings {k n : ℕ} (w : (Fin k → Fin n) → ℝ) :
     (∑ f ∈ injectiveMaps k n, w f) = ∑ e : Fin k ↪ Fin n, w e := by
@@ -43,7 +43,7 @@ theorem sum_injective_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     (σ : Equiv.Perm (Fin k)) :
     (∑ f ∈ injectiveMaps k n, w (f ∘ σ)) = ∑ f ∈ injectiveMaps k n, w f := by
   rw [sum_embeddings, sum_embeddings]
-  exact (relabelEmbedding σ).sum_comp (fun e => w e)
+  exact Equiv.sum_comp (relabelEmbedding (n := n) σ) (fun e : Fin k ↪ Fin n => w e)
 
 /-- Average the statistic on a labeled sample over every permutation of its slots. -/
 noncomputable def symmetrize {k n : ℕ} (w : (Fin k → Fin n) → ℝ) (f : Fin k → Fin n) : ℝ :=
@@ -56,7 +56,7 @@ theorem symmetrize_relabel {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     symmetrize w (f ∘ τ) = symmetrize w f := by
   unfold symmetrize
   congr 1
-  exact (Equiv.mulLeft τ).sum_comp (fun σ : Equiv.Perm (Fin k) => w (f ∘ σ))
+  exact Equiv.sum_comp (Equiv.mulLeft τ) (fun σ : Equiv.Perm (Fin k) => w (f ∘ σ))
 
 private theorem sum_symmetrize_of_invariant {k n : ℕ} (w : (Fin k → Fin n) → ℝ)
     (s : Finset (Fin k → Fin n))

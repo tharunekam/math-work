@@ -27,7 +27,7 @@ private theorem bit_succ (m i : ℕ) : bit m (i + 1) = bit (m / 2) i := by
 theorem bit_pack (l : List ℕ) (hl : ∀ b ∈ l, b ≤ 1) (i : ℕ) :
     bit (pack l) i = l[i]?.getD 0 := by
   induction l generalizing i with
-  | nil => simp [pack, bit]
+  | nil => simp [pack, bit, Nat.shiftRight_eq_div_pow]
   | cons a l ih =>
     have ha := hl a (by simp)
     have hr : ∀ b ∈ l, b ≤ 1 := fun b hb => hl b (List.mem_cons_of_mem _ hb)
@@ -41,8 +41,10 @@ theorem bit_pack (l : List ℕ) (hl : ∀ b ∈ l, b ≤ 1) (i : ℕ) :
       rw [bit_succ, show (a + 2 * pack l) / 2 = pack l by omega]
       exact ih hr i
 
+def toVertex (a : ℕ) : Fin 6 := ⟨a % 6, Nat.mod_lt _ (by decide)⟩
+
 def tripleSet (t : ℕ × ℕ × ℕ) : Finset (Fin 6) :=
-  {↑t.1, ↑t.2.1, ↑t.2.2}
+  {toVertex t.1, toVertex t.2.1, toVertex t.2.2}
 
 def edgeDigit (H : Finset (Finset (Fin 6))) (t : ℕ × ℕ × ℕ) : ℕ :=
   if tripleSet t ∈ H then 1 else 0
@@ -67,8 +69,8 @@ def faceAt (i : ℕ) : Finset (Fin 6) := tripleSet (triples[i]?.getD (0, 0, 0))
 theorem bit_encode (H : Finset (Finset (Fin 6))) (i : ℕ) (hi : i < triples.length) :
     bit (encode H) i = if faceAt i ∈ H then 1 else 0 := by
   rw [encode, bit_pack _ (digits_binary H)]
-  simp only [List.getElem?_map, getElem?_eq_getElem hi, Option.map_some, Option.getD_some,
-    edgeDigit, faceAt]
+  have hlookup : triples[i]? = some triples[i] := List.getElem?_eq_some_iff.mpr ⟨hi, rfl⟩
+  simp only [List.getElem?_map, hlookup, Option.map_some, Option.getD_some, edgeDigit, faceAt]
 
 private theorem coordinate_lookup :
     ∀ a b c : Fin 6, a ≠ b → a ≠ c → b ≠ c →
@@ -129,6 +131,6 @@ theorem admissible_encode (H : Finset (Finset (Fin 6)))
     simp [Nat.add_assoc]
   obtain ⟨hn0, hn3⟩ := ha _ hs
   rw [hsum] at hn0 hn3
-  simp [hn0, hn3]
+  simp [hn3] <;> omega
 
 end W251Encode
