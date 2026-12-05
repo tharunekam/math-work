@@ -3,6 +3,7 @@ import Mathlib
 /-! Twelve exclusions for the dyadic valuation of the exponent on 53. The modular
 power and Lucas soundness lemmas below are adapted from the canonical repeated-53
 reduction `...H2.R3.H4.R1.H1.R3`, Git blob 62df27658fd5c07e046fa9f7d20d6fa6e48c7708.
+The witnesses for levels 19 and 20 were published by @betaww in upstream PR 89869.
 The certificate depth is generalized to accommodate primes up to 63 bits. -/
 namespace Repeated53Levels
 

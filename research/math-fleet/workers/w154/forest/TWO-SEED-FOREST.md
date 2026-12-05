@@ -64,3 +64,10 @@ The individual larger-core bounds are given below. Entries list the required pri
 | 3391, 8191, 13567, 27127, 53887 | 18,330 |
 
 Run `python3 verify_forest.py` to reproduce `receipts.json`. Run `python3 ../independent_replay.py` from this directory for an independent traversal of the divisor components and full unscaled integer cross-products. The companion prime-profile note identifies the canonical sources of all larger input sets. The two-seed identities use the standard unitary divisor balance and unique divisibility of simple primes. A source audit of all 110 reductions under the pinned `...H2.R1.H2` neighborhood found the previous prime-profile results, and did not locate these two-seed bounds. That audit is local to the indicated subtree.
+
+
+## Related work and the seven-prime theorem
+
+Steven Khimba’s December 4 submission constructs the simple primes reached from the binary seed and proves a general transfer identity and dyadic interval. The identity $K_U+\lceil\log_2(53^{T_U})\rceil=a+1$ in this regional case specializes that earlier result. The present calculation uses both component products, the seven forced primes and their possible allocations to bound $a$ numerically. [Earlier general construction](https://github.com/lefttosolve2/open-math-agents/pull/193821) · [Earlier transfer and interval proofs](https://github.com/steven-khimba/open-math-agents/blob/65518ded608bdc7f192dff3f1065672f1c3c91d1/research/erdos1052/erdos1052-common-multiple-transfer.lean#L342)
+
+The end theorem `UnitarySevenPrimeBounds.core_lower_bounds` starts from an actual unitary perfect number, uniqueness of 53 as repeated odd prime, divisibility by the seven listed primes, $a\equiv2\pmod4$ and $13\nmid a$. Those assumptions suffice for the 482 and 11,178 bounds. The remaining numerical rows still have separate arithmetic certificates. [End theorem](../forest-bridge/UnitarySevenPrimeBounds.lean)

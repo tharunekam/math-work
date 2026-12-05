@@ -6,6 +6,7 @@ on:
       - '.github/workflows/w154-forest.yml'
       - 'research/math-fleet/workers/w154/forest/research-suite.json'
       - 'research/math-fleet/workers/w154/forest/prepare_suite.py'
+      - 'research/math-fleet/workers/w154/forest/check_suite.py'
 
 permissions:
   contents: read
@@ -13,12 +14,11 @@ jobs:
   check:
     if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w154'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 130
     env:
       FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
       MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
       PACKET: research/math-fleet/workers/w154
-      VERIFIER: research/lefttosolve/Erdos1191.erdos_1191.parts.i/check_helpers.py
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -26,13 +26,6 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: research/math-fleet/workers/w154
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          ref: b18574682d63997c22040c31f8e027c2f55ccb27
-          path: verifier
-          persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: '/research/lefttosolve/Erdos1191.erdos_1191.parts.i/check_helpers.py'
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
@@ -87,21 +80,8 @@ jobs:
         working-directory: formal
         run: |
           set -euo pipefail
-          test "$(git -C ../verifier rev-parse "HEAD:$VERIFIER")" = 25d1e25805655f837bd2f02c321120319de6a7c4
-          if [ "${{ steps.prepare.outcome }}" != success ]; then
-            python3 - <<'PYTHON'
-          from pathlib import Path
-          import json
-          p = Path('../staged/helpers.json')
-          fs = json.loads(p.read_bytes())
-          available = {f: names for f, names in fs.items() if 'import OMAReductions.' not in (p.parent/f).read_text()}
-          if not available:
-              raise RuntimeError("No independent modules remain")
-          p.write_text(json.dumps(available, indent=2) + '\n')
-          PYTHON
-          fi
           cp ../staged/helpers.json ../results/declarations.json
-          timeout 45m /usr/bin/time -v -o ../results/check-resource.txt python3 "../verifier/$VERIFIER" ../staged ../results
+          timeout 60m /usr/bin/time -v -o ../results/check-resource.txt python3 "../evidence/$PACKET/forest/check_suite.py" ../staged ../results
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

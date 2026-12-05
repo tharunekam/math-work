@@ -98,13 +98,57 @@ private theorem scan_sound {rows : List Window} {w : Window} {tMin costMin : ℕ
       simpa only [heq, Nat.succ_eq_add_one, Nat.add_assoc, Nat.add_left_comm,
         Nat.add_comm] using hnext
 
-set_option maxRecDepth 100000 in
-set_option maxHeartbeats 0 in
-private theorem check_all : scan allWindows 82 479 84 0 1 = true := by decide +kernel
+/-- Multiplication by 53 advances the binary exponent by five or six. This
+avoids re-evaluating `Nat.log2` on large integers inside every kernel test. -/
+private def nextExponent (x k : ℕ) : ℕ := if x*53 < 2^(k+6) then k+5 else k+6
+
+private theorem next_range {x k : ℕ} (low : 2^k ≤ x) (high : x < 2^(k+1)) :
+    2^(nextExponent x k) ≤ x*53 ∧ x*53 < 2^(nextExponent x k + 1) := by
+  rw [pow_succ] at high
+  unfold nextExponent
+  split
+  · rename_i h
+    constructor
+    · rw [pow_add]
+      norm_num
+      omega
+    · exact h
+  · rename_i h
+    constructor
+    · omega
+    · change x*53 < 2^(k+7)
+      rw [pow_add]
+      norm_num
+      omega
+
+private def scanFast (rows : List Window) (tMin costMin : ℕ) : ℕ → ℕ → ℕ → ℕ → Bool
+  | 0, _, _, _ => true
+  | n+1, t, x, k =>
+    (rows.all fun w => !decide (Fits w x (2^k)) ||
+      (decide (tMin ≤ t) && decide (costMin ≤ k+w.firstCost))) &&
+        scanFast rows tMin costMin n (t+1) (x*53) (nextExponent x k)
+
+private theorem scanFast_eq (rows : List Window) (tMin costMin n t x k : ℕ)
+    (low : 2^k ≤ x) (high : x < 2^(k+1)) :
+    scanFast rows tMin costMin n t x k = scan rows tMin costMin n t x := by
+  induction n generalizing t x k with
+  | zero => rfl
+  | succ n ih =>
+    have hk : x.log2 = k := Nat.log2_eq_log_two.trans (Nat.log_eq_of_pow_le_of_lt_pow low high)
+    obtain ⟨l,h⟩ := next_range low high
+    simp only [scanFast, scan, goodAt, hk, ih (t+1) (x*53) (nextExponent x k) l h]
 
 set_option maxRecDepth 100000 in
 set_option maxHeartbeats 0 in
-private theorem check_thirteen : scan withThirteen 1948 11167 1950 0 1 = true := by decide +kernel
+private theorem check_all : scan allWindows 82 479 84 0 1 = true := by
+  rw [← scanFast_eq allWindows 82 479 84 0 1 0 (by decide) (by decide)]
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 0 in
+private theorem check_thirteen : scan withThirteen 1948 11167 1950 0 1 = true := by
+  rw [← scanFast_eq withThirteen 1948 11167 1950 0 1 0 (by decide) (by decide)]
+  decide +kernel
 
 private theorem log2_lower {r t b : ℕ} (hrt : r ≤ t) (hc : 2^b ≤ (53:ℕ)^r) :
     b ≤ ((53:ℕ)^t).log2 := by

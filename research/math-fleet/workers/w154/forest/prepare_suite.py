@@ -23,7 +23,7 @@ externals = set()
 for item in request["modules"]:
     source = packet / item["file"]
     raw = source.read_bytes()
-    if source.resolve().parent not in [packet/"forest",packet/"valuation53",packet/"general"] or source.name in decls:
+    if source.resolve().parent not in [packet/"forest",packet/"forest-bridge",packet/"valuation53",packet/"general"] or source.name in decls:
         raise ValueError(f"Invalid or duplicate module {source}")
     if hashlib.sha256(raw).hexdigest() != item["sha256"]:
         raise ValueError(f"Source changed: {source.name}")
@@ -45,5 +45,5 @@ for lib in ["OMAStatements","OMAReductions"]:
     text += f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\n{options}\n'
 lakefile.write_text(text)
 for module in sorted(externals):
-    subprocess.run(["lean","--run",str(canonical/"tools/oma_stage.lean"),str(canonical),module,"--git"],cwd=formal,check=True)
-subprocess.run(["lake","build",*sorted(externals)],cwd=formal,check=True)
+    subprocess.run(["lean","--run",str(canonical/"tools/oma_stage.lean"),str(canonical),module,"--git"],cwd=formal,check=True,timeout=240)
+subprocess.run(["lake","build",*sorted(externals)],cwd=formal,check=True,timeout=1800)
