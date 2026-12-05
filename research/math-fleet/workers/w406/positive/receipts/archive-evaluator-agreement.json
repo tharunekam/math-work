@@ -1,0 +1,38 @@
+{
+  "purpose": "All-input proof relating the immutable numeric catalogue evaluator to the evaluator used by the pinned canonical W114 Derives bridge.",
+  "archive_source": {
+    "revision": "529b1226143edebb9519ae4192e35a5803e28f88",
+    "sha256": "061cefd6c148285409f4d8c49ff52e58fd47891c51a2f8343be012ef45c521ae"
+  },
+  "canonical_source": {
+    "revision": "3acc108c6501734b0e9397b4fbc3bc5d646fd3a2",
+    "sha256": "af98a373dd6b34b866255b53dacf324eafdd4fefc0a38fbfd7b55f651d69451e"
+  },
+  "theorem_source_sha256": "4f517e302f0e8a30eb477fa5152e9dc94169450c96fdb894b2318e31c6bc9966",
+  "staging": [
+    "Use the compact ProofSort from combined kernel receipt b35ebb8227a11126d619f305118f7d8b0bdb779e.",
+    "In canonical PositiveNat.lean, replace exactly the opening and closing namespace MathFleet.W406.PositiveNat by MathFleet.W406.CanonicalNat. Save it as MathFleet/W406/CanonicalNat.lean.",
+    "Create MathFleet/W406/PositiveNat.lean from the single line `import MathFleet.W406.CanonicalNat` followed by the complete original archive source, then ArchiveAgreement.lean.inc. The comparison is in the original module so Lean can check its private definitions directly."
+  ],
+  "compiler": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+  "commands": [
+    [
+      "LEAN_PATH=$PWD lean -j1 -M 760 -DwarningAsError=true -o MathFleet/W406/CanonicalNat.olean MathFleet/W406/CanonicalNat.lean",
+      0,
+      []
+    ],
+    [
+      "LEAN_PATH=$PWD lean -j1 -M 850 -DwarningAsError=true -o MathFleet/W406/PositiveNat.olean MathFleet/W406/PositiveNat.lean",
+      0,
+      [
+        "'MathFleet.W406.PositiveNat.Agreement.check_eq' depends on axioms: [propext, Quot.sound]",
+        "'MathFleet.W406.PositiveNat.Agreement.children_eq' depends on axioms: [propext]"
+      ]
+    ]
+  ],
+  "staged_sha256": {
+    "CanonicalNat": "a6afa6e5e4b93907c5a3958661fb522aef0ae928c04ff555376e4a14cfdc1db9",
+    "PositiveNat": "b974c3badeb82f41f8cd1a475cd0372097e132a8baab8338c4407d978ec4b3d2"
+  },
+  "scope": "Every classifier function, every natural state, every price tuple and every factor list. The separate bounded kernel invocation for each archived row supplies its truth value."
+}
