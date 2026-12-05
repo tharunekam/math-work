@@ -96,4 +96,34 @@ theorem registered_extension_of_bounded_cover {X R : Family m} (hn : 0<n)
         have order := removable_at_equality_of_nonprivate degree eq hr hs sr other
         exact extend_of_removable_small_cover hX hd ac a degree budget order unused cover
 
+/-- Counting bad physical cofaces instead of giving a ridge cover: choose one
+actually missing ridge in each coface. Equality in the codimension bound is allowed. -/
+theorem registered_extension_of_few_bad_cofaces {X : Family m} (hn : 0<n)
+    (hX : IsComplex X) (hd : HasDim X n) (verts : ∀ v : Fin m, {v} ∈ X)
+    (ac : Acyclic X)
+    (few : (Finset.univ.filter (fun t : Face m => t.card=n+1 ∧
+      3 ≤ (absent X n t).card)).card ≤ m-n) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=n → s ∈ Y := by
+  classical
+  let B := Finset.univ.filter (fun t : Face m => t.card=n+1 ∧ 3 ≤ (absent X n t).card)
+  have witness (t : Face m) (ht : t ∈ B) : (absent X n t).Nonempty := by
+    have big := (Finset.mem_filter.mp ht).2.2
+    exact Finset.card_pos.mp (by omega)
+  let pick (t : Face m) : Face m := if h : t ∈ B then (witness t h).choose else ∅
+  have present (t : Face m) (ht : t ∈ B) : pick t ∈ absent X n t := by
+    simpa only [pick,dif_pos ht] using (witness t ht).choose_spec
+  let R := B.image pick
+  have info (r : Face m) (hr : r ∈ R) : r.card=n ∧ r ∉ X := by
+    obtain ⟨t,ht,rfl⟩ := Finset.mem_image.mp hr
+    exact ⟨(Finset.mem_filter.mp (present t ht)).2.1,(Finset.mem_filter.mp (present t ht)).2.2.1⟩
+  apply registered_extension_of_bounded_cover hn hX hd verts ac (R:=R)
+    (fun r hr => (info r hr).1) ((Finset.card_image_le).trans few)
+  · intro r hr v _ old
+    obtain ⟨sz,missing⟩ := info r hr
+    exact missing (hX.2 _ old r (Finset.card_pos.mp (by omega)) (Finset.subset_insert _ _))
+  · intro t sz bad
+    have ht : t ∈ B := Finset.mem_filter.mpr ⟨Finset.mem_univ _,sz,bad⟩
+    exact ⟨pick t,Finset.mem_image.mpr ⟨t,ht,rfl⟩,(Finset.mem_filter.mp (present t ht)).2.2.2⟩
+
 end W112.CoverBound
