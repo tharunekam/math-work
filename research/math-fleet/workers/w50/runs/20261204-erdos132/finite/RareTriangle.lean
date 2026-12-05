@@ -12,7 +12,7 @@ open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 def HasTriangle {V : Type*} (G : SimpleGraph V) : Prop :=
   ∃ x y z, G.Adj x y ∧ G.Adj y z ∧ G.Adj x z
 
-theorem triangle_of_extremal {V : Type*} (G : SimpleGraph V) {m : ℕ} (hm : 1≤m)
+theorem triangle_of_extremal {V : Type*} (G : SimpleGraph V) {m : ℕ} (hm : 1 ≤ m)
     (iso : Nonempty (Gᶜ ≃g turanGraph (2*m+1) m)) : HasTriangle G := by
   classical
   obtain ⟨e⟩ := iso
@@ -76,9 +76,9 @@ theorem triangle_needs_three {A : Finset Plane} {T : Finset ℝ}
 
 /-- Two matching distance classes at the critical mass disappear simultaneously on
 more than half the original sites. -/
-theorem odd_two_matching_core {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm : 1≤m)
-    (size : A.card=2*m+1) (mass : (∑ d ∈ T,pairMultiplicity A d)≤m+2)
-    (two : T.card≤2) (matches : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d) :
+theorem odd_two_matching_core {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm : 1 ≤ m)
+    (size : A.card=2*m+1) (mass : (∑ d ∈ T,pairMultiplicity A d) ≤ m+2)
+    (two : T.card ≤ 2) (matches : ∀ d ∈ T, Erdos132.OddScarceCore.MatchingOn A d) :
     ∃ B ⊆ A, B.card=m+1 ∧ Disjoint (spectrum B) T := by
   classical
   rcases Erdos132.PaletteGraph.odd_palette_boundary T hm size mass with core|⟨_,iso⟩
@@ -89,9 +89,9 @@ theorem odd_two_matching_core {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm 
 /-- The thirteen-site obstruction has either a ten-site six-distance core, or a
 seven-site five-distance core on which both rare colours are absent. -/
 theorem thirteen_nested_core {A : Finset Plane} (sites : A.card=13)
-    (wide : 7≤(spectrum A).card) (few : (rareDistances A).card≤2) :
-    (∃ B ⊆ A, B.card=10 ∧ (spectrum B).card≤6) ∨
-    (∃ B ⊆ A, B.card=7 ∧ (spectrum B).card≤5 ∧ Disjoint (spectrum B) (rareDistances A)) := by
+    (wide : 7 ≤ (spectrum A).card) (few : (rareDistances A).card ≤ 2) :
+    (∃ B ⊆ A, B.card=10 ∧ (spectrum B).card ≤ 6) ∨
+    (∃ B ⊆ A, B.card=7 ∧ (spectrum B).card ≤ 5 ∧ Disjoint (spectrum B) (rareDistances A)) := by
   classical
   rcases Erdos132.OddScarceCore.thirteen_dichotomy sites wide few with ten|matching
   · exact Or.inl ten

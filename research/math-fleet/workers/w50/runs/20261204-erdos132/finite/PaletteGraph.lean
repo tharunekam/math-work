@@ -72,8 +72,8 @@ theorem core_from_clique {A : Finset Plane} {T : Finset ℝ} {n : Nat} {K : Fins
 
 /-- Any collection of distance classes of total multiplicity at most m+2 vanishes
 on m+1 original sites unless its graph is the complement of the balanced Turán graph. -/
-theorem odd_palette_boundary {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm : 1≤m)
-    (sites : A.card=2*m+1) (mass : (∑ d ∈ T,pairMultiplicity A d)≤m+2) :
+theorem odd_palette_boundary {A : Finset Plane} (T : Finset ℝ) {m : ℕ} (hm : 1 ≤ m)
+    (sites : A.card=2*m+1) (mass : (∑ d ∈ T,pairMultiplicity A d) ≤ m+2) :
     (∃ B ⊆ A, B.card=m+1 ∧ Disjoint (spectrum B) T) ∨
     ((∑ d ∈ T,pairMultiplicity A d)=m+2 ∧ Nonempty ((graph A T)ᶜ ≃g turanGraph (2*m+1) m)) := by
   classical
