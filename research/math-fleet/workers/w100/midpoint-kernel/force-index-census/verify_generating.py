@@ -12,6 +12,7 @@ from verify import PIN, run
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lean', type=Path, required=True)
+    parser.add_argument('--with-sharp-bound', action='store_true')
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
     lean = args.lean.resolve()
@@ -19,6 +20,8 @@ def main():
     assert PIN in version, version
     base = Path(__file__).resolve().parent
     modules = ['ForceIndexCensus', 'ForceGeneratingFunction']
+    if args.with_sharp_bound:
+        modules.append('ForceTailSharp')
     result = {'lean': version, 'modules': {}, 'root_axioms': {}}
     with tempfile.TemporaryDirectory(dir=base) as directory:
         tmp = Path(directory)
@@ -30,7 +33,7 @@ def main():
             result['modules'][mod] = {'sha256': hashlib.sha256(source).hexdigest(),
                                       'bytes': len(source), 'compile_seconds': seconds}
         roots = re.findall(r'^theorem (\w+)', source.decode(), re.M)
-        commands = 'import ForceGeneratingFunction\n' + ''.join(
+        commands = 'import '+modules[-1]+'\n' + ''.join(
             '#print axioms EuclideanMidpointRigidity.Jet.ForceCensus.' + name + '\n' for name in roots)
         seconds, logs = run(lean, ['--json', '--stdin'], tmp, env, commands)
         assert len(roots) == len(logs)
