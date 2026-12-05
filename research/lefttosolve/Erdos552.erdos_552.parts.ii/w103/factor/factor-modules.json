@@ -1,0 +1,100 @@
+{
+  "order": [
+    "RestoreComponent",
+    "RestoreCases",
+    "NormalizeCuts",
+    "FiniteRestore",
+    "AnchorRecode",
+    "StepDeficiency",
+    "CountInvariance",
+    "CanonicalCount",
+    "CountIsomorphism",
+    "GlobalNormalize",
+    "TerminalPairs",
+    "CloudContraction",
+    "CoreEmbedding",
+    "CoreParity",
+    "FullCoreCount",
+    "TerminalCounting",
+    "NormalizedClasses",
+    "NormalizedOdd",
+    "GadgetCardinality",
+    "FactorCuts",
+    "MateProjection",
+    "OriginalGraphFactor"
+  ],
+  "imports": {
+    "RestoreComponent": [],
+    "RestoreCases": [
+      "RestoreComponent"
+    ],
+    "NormalizeCuts": [
+      "RestoreCases"
+    ],
+    "FiniteRestore": [
+      "RestoreComponent"
+    ],
+    "AnchorRecode": [
+      "FiniteRestore"
+    ],
+    "StepDeficiency": [
+      "NormalizeCuts",
+      "AnchorRecode"
+    ],
+    "CountInvariance": [
+      "FiniteRestore"
+    ],
+    "CanonicalCount": [
+      "CountInvariance"
+    ],
+    "CountIsomorphism": [
+      "CanonicalCount"
+    ],
+    "GlobalNormalize": [
+      "StepDeficiency",
+      "CountIsomorphism"
+    ],
+    "TerminalPairs": [
+      "NormalizeCuts"
+    ],
+    "CloudContraction": [
+      "RestoreComponent"
+    ],
+    "CoreEmbedding": [
+      "TerminalPairs",
+      "CloudContraction"
+    ],
+    "CoreParity": [
+      "CloudContraction"
+    ],
+    "FullCoreCount": [
+      "CoreEmbedding",
+      "CoreParity"
+    ],
+    "TerminalCounting": [
+      "CountIsomorphism"
+    ],
+    "NormalizedClasses": [
+      "GlobalNormalize",
+      "FullCoreCount",
+      "TerminalCounting"
+    ],
+    "NormalizedOdd": [
+      "NormalizedClasses"
+    ],
+    "GadgetCardinality": [
+      "TerminalCounting"
+    ],
+    "FactorCuts": [
+      "NormalizedOdd",
+      "GadgetCardinality"
+    ],
+    "MateProjection": [
+      "GadgetCardinality",
+      "RestoreCases"
+    ],
+    "OriginalGraphFactor": [
+      "MateProjection"
+    ]
+  }
+}

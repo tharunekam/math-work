@@ -7,6 +7,9 @@ on:
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/Graph*.lean'
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/FactorCut.lean'
       - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/ExpansionThreshold.lean'
+concurrency:
+  group: w103-graph-validation
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
@@ -55,8 +58,8 @@ jobs:
           export LEAN_PATH="$GITHUB_WORKSPACE/build:$(lake env printenv LEAN_PATH)"
           folder="$GITHUB_WORKSPACE/evidence/$PACKET"
           failed=0
-          for m in CutIncidence ExpansionThreshold DegreeThreshold FactorArithmetic FactorCut GraphCut GraphDegree GraphExpansion GraphToughness GraphFactorCut; do
-            cp "$folder/$m.lean" "$m.lean"
+          for m in CutIncidence ExpansionThreshold DegreeThreshold FactorArithmetic FactorCut GraphCut GraphDegree GraphExpansion GraphToughness GraphFactorCut GraphFactorLocal RestoreComponent RestoreCases NormalizeCuts FiniteRestore AnchorRecode StepDeficiency CountInvariance CanonicalCount CountIsomorphism GlobalNormalize TerminalPairs CloudContraction CoreEmbedding CoreParity FullCoreCount TerminalCounting NormalizedClasses NormalizedOdd GadgetCardinality FactorCuts MateProjection OriginalGraphFactor GraphTutte GraphGadgetMate GraphIncidence; do
+            if [[ -f "$folder/factor/$m.lean" ]]; then cp "$folder/factor/$m.lean" "$m.lean"; else cp "$folder/$m.lean" "$m.lean"; fi
             sha256sum "$m.lean" >> ../result/source.sha256
             if lean -o "../build/$m.olean" "$m.lean" > "../result/$m.log" 2>&1; then rc=0; else rc=$?; fi
             cat "../result/$m.log"
