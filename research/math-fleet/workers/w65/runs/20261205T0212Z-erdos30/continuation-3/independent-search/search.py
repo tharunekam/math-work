@@ -40,20 +40,20 @@ def charts(q):
     D=bose(q)
     # Identify charts only if all translates and independent reflections
     # are literally equal. Preserve a translate for positive reconstruction.
-    seen=set();classes=[]
+    seen_units=set();seen_shapes=set();classes=[]
     for u in range(1,V):
-        if gcd(u,V)>1 or u in seen: continue
+        if gcd(u,V)>1 or u in seen_units: continue
         shape=tuple(sorted((u*x)%V for x in D))
         # A translated coalescence in this class must take its first point
         # from one of the q marks. Canonicalize over these anchors.
         def canonical(xs):
             return min(tuple(sorted((s*(x-y))%V for x in xs)) for y in xs for s in (-1,1))
         key=canonical(shape)
-        if key in seen:continue
-        seen.add(key)
+        if key in seen_shapes:continue
+        seen_shapes.add(key)
         classes.append((u,shape))
         # These four come from Frobenius and global reflection.
-        seen.update([u,(u*q)%V,-u%V,(-u*q)%V])
+        seen_units.update([u,(u*q)%V,-u%V,(-u*q)%V])
     return classes
 
 
