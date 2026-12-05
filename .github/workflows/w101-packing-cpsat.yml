@@ -1,0 +1,58 @@
+name: W101 N51 oblong packing CP-SAT
+on:
+  push:
+    branches:
+      - research/math-fleet/w101
+    paths:
+      - 'research/math-fleet/workers/w101/packing/n51-cpsat/**'
+      - '.github/workflows/w101-packing-cpsat.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w101-packing-cpsat
+  cancel-in-progress: true
+jobs:
+  search:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: boundary
+            seed: 51
+            flags: ''
+          - profile: striped
+            seed: 126176
+            flags: '--stripes'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w101/packing/n51-cpsat
+      - name: Install pinned solver
+        run: |
+          python3 -m venv "$RUNNER_TEMP/w101-ortools"
+          "$RUNNER_TEMP/w101-ortools/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: ortools==9.14.6206
+          echo "$RUNNER_TEMP/w101-ortools/bin" >> "$GITHUB_PATH"
+      - name: Test fixtures and search the exact two-board instance
+        working-directory: research/math-fleet/workers/w101/packing/n51-cpsat
+        env:
+          PROFILE: ${{ matrix.profile }}
+          SEED: ${{ matrix.seed }}
+          FLAGS: ${{ matrix.flags }}
+        run: |
+          set -euo pipefail
+          python3 search.py --seed "$SEED" --seconds 780 $FLAGS --output "$PROFILE.json" > "$PROFILE.log" 2>&1 || { tail -100 "$PROFILE.log"; exit 1; }
+          tail -22 "$PROFILE.log"
+      - name: Retain checked witnesses and bounded search receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w101-n51-cpsat-${{ matrix.profile }}-${{ github.sha }}
+          path: |
+            research/math-fleet/workers/w101/packing/n51-cpsat/*.json
+            research/math-fleet/workers/w101/packing/n51-cpsat/*.log
+          if-no-files-found: error
+          retention-days: 30
