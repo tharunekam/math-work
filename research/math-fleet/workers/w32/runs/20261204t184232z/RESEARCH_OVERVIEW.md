@@ -1,6 +1,6 @@
 # Erdos661 / w32: research and verification map
 
-Last updated 2026-12-05T00:38:00Z.
+Last updated 2026-12-05T00:49:50Z.
 Worker `research/math-fleet/w32` holds `Erdos661.erdos_661` with status `IN_PROGRESS` and one remaining hole in the canonical root.
 
 ## Exact unresolved objective
@@ -271,3 +271,7 @@ The [explicit uniform rate source](research/unequal-modules/19-uniform-analytic-
 Repair bounded prime proofs and check the uniform explicit geometric rate The new aggregate contains 373 audited declaration names and awaits its pinned result.
 
 Correct the represented-integer membership lemma in the quantitative plane theorem The new aggregate contains 373 audited declaration names and awaits its pinned result.
+
+## Common sign cubes and nonperiodic divisor covers
+
+The [common-cube proof](audit/multiquadratic-sign-cube-linear-palette.md) gives at least n/2 actual cross distances for arbitrary n-point subsets of a multiquadratic sign cube with independent positive rational square classes. The [distinct-cube addendum](audit/multiquadratic-distinct-sign-cubes-pinned-bound.md) recovers most signs from a mixed coefficient and restricts the remaining opposite points to a line. The [logarithmic prime-collision estimate](research/log-collision-bound-varying-gaussian-prime-divisors.md) constrains any balanced Gaussian construction whose proposed scalar palette is a union of divisible norms from a single dyadic split-prime block. Run 47456437911 found a single membership-lemma name needed correction in the explicit growth theorem, with one consequent elaboration error and no warnings. The corrected 373-declaration source is in [run 47457039329](https://github.com/tharunekam/math-work/actions/runs/47457039329).
