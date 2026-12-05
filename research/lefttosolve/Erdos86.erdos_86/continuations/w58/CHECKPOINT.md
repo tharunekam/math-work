@@ -2,6 +2,10 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## Two finite configurations forced by a hypothetical counterexample
+
+A super-half limiting maximum forces every maximizing sequence to have positive combined frequency of a marked negative six-rim and a twelve-cycle obtained by detouring the four sides of an empty square on four separate axes. If few of the latter occur, low-detour vacancies have positive density. Thinning the local direction graphs at even and odd vertices then forces rooted conflict cliques of every fixed size, including the negative six-rim. This proves equivalence to the existence of a maximizing sequence avoiding both patterns asymptotically. The proof is mathematical and its finite components have replay logs. See `fixed_negative_cycle_obstruction.md`, `.js`, and `.json`.
+
 ## Sharp simultaneous augmentation and marked adjacent conflicts
 
 A greedy coloring proves the sharp 1/n guarantee in all dimensions, attaining equality on a single isolated star. The parity repair strengthens random-face augmentation when adjacent-two conflicts are scarce. On any density-maximizing sequence, every positive-density set of sublinear-detour vacancies must itself have positive density of adjacent conflicts. The finite replay tested 494,944 marked square-free Q3 graphs and 989,888 marked restriction inequalities. See `free_edge_augmentation.md`, `.js`, and `.json`.
