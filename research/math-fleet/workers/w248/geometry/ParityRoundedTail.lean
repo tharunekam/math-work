@@ -38,13 +38,13 @@ theorem predecessor {a b i : Nat} (h : a = b+1) :
   omega
 
 theorem fork {p x y r s i : Nat}
-    (rewrite : x+1 ≤ p ∨ y+1 ≤ p ∨ r ≤ p ∨ s ≤ p)
+    (hcase : x+1 ≤ p ∨ y+1 ≤ p ∨ r ≤ p ∨ s ≤ p)
     (cx : height x (i+1) = height p i + 1)
     (cy : height y (i+1) = height p i + 1)
     (rx : height x (i+1) ≤ height r i+1)
     (sy : height y (i+1) ≤ height s i+1) :
     height r i = height p i ∨ height s i = height p i := by
-  rcases rewrite with hx|hy|hr|hs
+  rcases hcase with hx|hy|hr|hs
   · unfold height at *
     omega
   · unfold height at *
