@@ -1,0 +1,50 @@
+name: W106 original checker receipts
+on:
+  push:
+    branches: [research/math-fleet/w106]
+    paths: ['.github/workflows/w106-receipts.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RUNS: 47497466359 47500258555 47496694271
+    steps:
+      - name: Recover byte-exact outputs from the pinned checks
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          for run in $RUNS; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" > artifacts.json
+            id=$(jq -r '.artifacts[0].id // empty' artifacts.json)
+            if test -z "$id"; then echo "Run $run has no artifact yet"; continue; fi
+            digest=$(jq -er '.artifacts[0].digest | sub("^sha256:";"")' artifacts.json)
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > checks.zip
+            echo "$digest  checks.zip" | sha256sum --check
+            python3 - "$run" "$id" "$digest" <<'PY'
+          import base64, hashlib, json, sys, zipfile
+          run, artifact, digest = sys.argv[1:]
+          with zipfile.ZipFile('checks.zip') as z:
+              names = set(z.namelist())
+              for path in sorted(n for n in names if n.endswith('verdict.json')):
+                  raw = z.read(path)
+                  data = json.loads(raw)
+                  if data.get('ok') and data.get('verdict') == 'accepted':
+                      assert z.read(path.replace('verdict.json','exit.txt')).strip() == b'0'
+                      print('W106_ORIGINAL ' + json.dumps(dict(run=run, artifact=artifact,
+                            digest=digest, path=path, file=data['file'], length=len(raw),
+                            sha256=hashlib.sha256(raw).hexdigest(),
+                            base64=base64.b64encode(raw).decode('ascii'))))
+              if 'source.sha256' in names:
+                  print('W106_SOURCES ' + json.dumps(z.read('source.sha256').decode().splitlines()))
+              for name in sorted(n for n in names if n.endswith('.lean.exit')):
+                  text = z.read(name.replace('.exit','.log')).decode()
+                  print('W106_LEAN ' + json.dumps(dict(run=run, file=name[:-5],
+                        exit=int(z.read(name)), source=z.read(name.replace('.exit','.sha256')).decode().split()[0],
+                        clean='sorryAx' not in text and 'error:' not in text)))
+          PY
+          done
