@@ -109,6 +109,16 @@ def compress(payload):
     return bases,compact
 
 
+def render_compact(header,bases,compact,support="CompactLocal",decoder="decodeCompactLocalCell"):
+    src,_=render(header,compact)
+    array=",\n  ".join(hex(mask) for mask in bases)
+    src=src.replace("import PackedLocal","import "+support)
+    src=src.replace("private def entry",f"private def bases : Array ℕ := #[\n  {array}]\n\nprivate def entry")
+    src=src.replace(f"decodeLocalCell {header['bound']} i text",
+                    f"{decoder} {header['bound']} i (bases[k]?.getD 0) text")
+    return src
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive",type=Path)
@@ -116,13 +126,7 @@ def main():
     args=parser.parse_args()
     header,payload=read_payload(args.archive,local=True)
     bases,compact=compress(payload)
-    src,_=render(header,compact)
-    array=",\n  ".join(hex(mask) for mask in bases)
-    src=src.replace("import PackedLocal","import CompactLocal")
-    src=src.replace("private def entry",f"private def bases : Array ℕ := #[\n  {array}]\n\nprivate def entry")
-    src=src.replace(f"decodeLocalCell {header['bound']} i text",
-                    f"decodeCompactLocalCell {header['bound']} i (bases[k]?.getD 0) text")
-    raw=src.encode()
+    raw=render_compact(header,bases,compact).encode()
     if args.output.suffix==".gz":
         args.output.write_bytes(gzip.compress(raw,compresslevel=6,mtime=0))
     else:
