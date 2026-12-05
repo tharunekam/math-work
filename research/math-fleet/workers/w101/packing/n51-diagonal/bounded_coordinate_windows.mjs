@@ -136,13 +136,57 @@ export function boundedWindow(seed, side, catalog, radius, options={}) {
   }
   // Two occupied neighbors force the incident vertex of the covering rectangle.
   // Select a forced corner with the fewest legal covering placements.
+  // Alternating columns and rows give each k by k+1 tile charges (±e,0)
+  // or (0,±e), where e is its even side. Both the sum and the difference
+  // of the uncovered stripe charges must therefore be signed sums of e.
+  // On either diagonal modulo three, only k ≡ 1 contributes an imbalance.
+  // Its three charges (3*count-area) form a permutation of [1,1,-2].
+  const chargeCache=new Map();
+  const oddWidth=side%2?side:0;
+  const residue=(x,m)=>((x%m)+m)%m;
+  const board3=[Array(3).fill(0),Array(3).fill(0)];
+  for(let x=0;x<side%3;x++)for(let y=0;y<side%3;y++){
+    board3[0][residue(x+y,3)]++;board3[1][residue(x-y,3)]++;
+  }
+  for(let dir of board3)for(let i=0;i<3;i++)dir[i]=3*dir[i]-(side%3)**2;
+  let rejectedStripes=0,rejectedDiagonal=0;
+  function stripeData(mask) {
+    if(chargeCache.has(mask))return chargeCache.get(mask);
+    let bits=1n,total=0,special=0;
+    for(let b=mask;b;b&=b-1){
+      const k=labels[id(b&-b)],even=k+(k%2);
+      bits|=bits<<BigInt(even);total+=even;special+=Number(k%3===1);
+    }
+    const data={bits,total,special};if(chargeCache.size>10000)chargeCache.clear();
+    chargeCache.set(mask,data);return data;
+  }
+  function colorBounds(){
+    let sx=oddWidth,sy=oddWidth;
+    const diag=board3.map(v=>v.slice());
+    for(const [k,x,y,w,h] of active){
+      if(w%2)sx-=x%2?-h:h;
+      if(h%2)sy-=y%2?-w:w;
+      if(k%3!==1)continue;
+      const missing=[(x+y+2)%3,residue(x-y+(w%3===1?1:2),3)];
+      for(let j=0;j<2;j++)for(let i=0;i<3;i++)diag[j][i]-=i===missing[j]?-2:1;
+    }
+    const {bits,total,special}=stripeData(rem);
+    for(const target of [sx+sy,sx-sy]){
+      const value=(total+target)/2;
+      if(value<0||value>total||!Number.isInteger(value)||!(bits&(1n<<BigInt(value)))){
+        rejectedStripes++;return false;
+      }
+    }
+    if(diag.some(col=>col.some(v=>v>special))){rejectedDiagonal++;return false;}
+    return true;
+  }
   function interior(){
     if(++nodes>cap){budget=true;return true;}
     if(!rem){
       if(!grid.every(r=>r===full))throw Error("incomplete board");
       witness=place.map(t=>t.slice(0,5));return true;
     }
-    if(!componentsFit()||!eachFits())return false;
+    if(!colorBounds()||!componentsFit()||!eachFits())return false;
     let best=null;
     function corner(x,y,right,top){
       const found=[];
@@ -195,7 +239,7 @@ export function boundedWindow(seed, side, catalog, radius, options={}) {
     return false;
   }
   border(0);
-  return{status:witness?"solved":budget?"budget":"excluded",counts,perimeters,nodes,rejectedArea,rejectedColor,rejectedFit,...(witness?{witness}:{})};
+  return{status:witness?"solved":budget?"budget":"excluded",counts,perimeters,nodes,rejectedArea,rejectedColor,rejectedFit,rejectedStripes,rejectedDiagonal,...(witness?{witness}:{})};
 }
 function unpack(table) {
   const b=zlib.gunzipSync(Buffer.from(table.base64_gzip,"base64")),out=[];
