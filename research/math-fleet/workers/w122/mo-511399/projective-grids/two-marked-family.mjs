@@ -1,3 +1,4 @@
+import {pathToFileURL} from 'node:url';
 const Z=BigInt,abs=x=>x<0n?-x:x;
 function gcd(x,y){x=abs(x);y=abs(y);while(y){[x,y]=[y,x%y]}return x}
 function lcm(x,y){return x/gcd(x,y)*y}
@@ -20,5 +21,8 @@ function familyDirections(Pmax,Imax,Jmax){let n=0,good=0,multi=0,Zs=[];for(let P
 function midFamily(Pmax,cap,lo,hi){let passed=0,trials=0,bounds=0,good=[],fam=0;for(let q of [1,2])for(let m of(q===1?[1,2]:[1]))for(let p=Math.max(lo,q+1);p<=Math.min(hi,Pmax);p++){if(gcd(Z(p),Z(q))!==1n||((p+q)*m*q)%2)continue;let n=p-q,u=m*q*q,delta=2/(m*q),h=p+q,r0=0,step=0;for(let a=1;a<=2*n;a++){if((h*a+delta)%n)continue;if(!r0)r0=a;else {step=a-r0;break}}if(!r0||!step)continue;fam++;let A=Z(4*p),B=Z(m*q*(p+q)**2),C=Z(2*p),D=Z(m*p*p*(p+q));let row=mtables.map(([ell,sq])=>{let mod=Z(ell),a=Number((A+B*Z(r0))%mod),b=Number(B*Z(step)%mod),c=Number((C+D*Z(r0))%mod),d=Number(D*Z(step)%mod),valid=new Uint8Array(ell);for(let j=0;j<ell;j++)valid[j]=sq[2*((a+b*j)%ell)*((c+d*j)%ell)%ell];let words=new Uint32Array(ell);for(let w=0;w<ell;w++)for(let j=0;j<32;j++)if(valid[(w*32+j)%ell])words[w]|=1<<j;return{ell,words}});
 let pos=Array(row.length).fill(0),N=Math.floor((cap-r0)/step)+1;trials+=N;for(let w=0;32*w<N;w++){let bits=-1;for(let i=0;i<row.length;i++){bits&=row[i].words[pos[i]];if(++pos[i]===row[i].ell)pos[i]=0}while(bits){let low=bits&-bits,j=32*w+31-Math.clz32(low);bits=(bits^low)>>>0;if(j>=N)continue;let a=Z(r0+j*step),X=2n*(A+B*a)*(C+D*a);passed++;if(root(X)**2n!==X)continue;
 let b=(Z(h)*a+Z(delta))/Z(n),num=Z(h)*(1n+Z(p*m*q)*a)**2n-Z(n),den=Z(u*n);if(num%den)continue;let c=num/den,g=gcd(a,gcd(b,c)),abc=[a/g,b/g,c/g],base=[0n,Z(u)*g,Z(m*p*p)*g,Z((p+q)*m*q/2)*g],marks=pool(...abc,base,4);bounds++;good.push({p,q,m,a:String(a),abc:abc.map(String),marks})}}}return{fam,trials,passed,bounds,good}}
+export {pool};
+if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href){
 const [p=250, a=30000000] = process.argv.slice(2).map(Number);
 console.log(JSON.stringify(midFamily(p,a,2,p)));
+}
