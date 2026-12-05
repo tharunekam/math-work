@@ -1,0 +1,75 @@
+name: W116 finite packet hypothesis audit
+on:
+  push:
+    branches: [research/math-fleet/w116]
+    paths: [.github/workflows/w116-packet-assumptions.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SOURCE_REF: 193263c76f31fd5099a6ac3a64723bd3b9a77469
+      SOURCE_PATH: research/math-fleet/workers/w116/hypothesis-audit/CentralPacket.lean
+      TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.SOURCE_REF }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SOURCE_PATH }}
+      - name: Install pinned Lean
+        run: |
+          curl --fail --retry 3 --location --silent --show-error https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$TOOLCHAIN"
+      - name: Check five independent lemmas and record axioms
+        run: |
+          mkdir -p evidence
+          cp "$SOURCE_PATH" evidence/CentralPacket.lean
+          elan run "$TOOLCHAIN" lean --version | tee evidence/version.txt
+          git rev-parse HEAD | tee evidence/source-ref.txt
+          git hash-object "$SOURCE_PATH" | tee evidence/source-blob.txt
+          test "$(cat evidence/source-ref.txt)" = "$SOURCE_REF"
+          test "$(cat evidence/source-blob.txt)" = 89eef2db0972300d4632dd6edd7fa4566cd871b9
+          set +e
+          elan run "$TOOLCHAIN" lean --json "$SOURCE_PATH" > evidence/stdout.jsonl 2> evidence/stderr.txt
+          rc=$?
+          set -e
+          printf '%d\n' "$rc" > evidence/returncode
+          cat evidence/stdout.jsonl evidence/stderr.txt
+          python - <<'PY'
+          import hashlib, json, os, pathlib, re
+          p = pathlib.Path("evidence")
+          diagnostics = [json.loads(s) for s in (p / "stdout.jsonl").read_text().splitlines() if s.strip()]
+          names = ["packet_of_unequal_middles", "central_iff_middle", "replace_central_assumption", "outer_signs_allow_true_middles", "outer_signs_allow_false_middles"]
+          checks = {}
+          for name in names:
+              prefix = "'W116HypothesisAudit." + name + "'"
+              matching = [d["data"] for d in diagnostics if d.get("severity") == "information" and d.get("data", "").startswith(prefix)]
+              assert len(matching) == 1, (name, matching)
+              msg = matching[0]
+              if "does not depend on any axioms" in msg:
+                  checks[name] = []
+              else:
+                  match = re.search(r"depends on axioms:\s*\[([^\]]*)\]", msg)
+                  assert match, msg
+                  checks[name] = [s.strip() for s in match.group(1).split(",") if s.strip()]
+              assert set(checks[name]) <= {"propext", "Classical.choice", "Quot.sound"}, checks[name]
+          version = (p / "version.txt").read_text().strip()
+          assert "4.33.1" in version and "819816b2" in version, version
+          rc = int((p / "returncode").read_text())
+          assert rc == 0 and all(d.get("severity") != "error" for d in diagnostics)
+          receipt = {"scope": "Independent finite-16 packet research lemmas", "source_commit": os.environ["SOURCE_REF"], "source_blob": (p / "source-blob.txt").read_text().strip(), "sha256": hashlib.sha256((p / "CentralPacket.lean").read_bytes()).hexdigest(), "lean": version, "return_code": rc, "axioms": checks, "run": os.environ["GITHUB_RUN_ID"], "workflow_commit": os.environ["GITHUB_SHA"]}
+          (p / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("PACKET_RECEIPT=" + json.dumps(receipt))
+          PY
+      - name: Archive source, messages and receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-central-packet-${{ github.run_id }}
+          path: evidence/
