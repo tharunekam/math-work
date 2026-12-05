@@ -59,7 +59,8 @@ theorem physical_extensions (s : Nat → Int → Bool)
   let code (i : Nat) := i%p + p*row i
   have low (i : Nat) : code i%p=i%p := by simp only [code,Nat.add_mul_mod_self_left,Nat.mod_mod]
   have high (i : Nat) : code i/p=row i := by
-    rw [code,Nat.add_mul_div_left _ _ hp,Nat.div_eq_of_lt (Nat.mod_lt i hp),Nat.zero_add]
+    change (i%p+p*row i)/p=row i
+    rw [Nat.add_mul_div_left _ _ hp,Nat.div_eq_of_lt (Nat.mod_lt i hp),Nat.zero_add]
   have range (i : Nat) : code i<p*2^(d+1) := by
     have small : row i<2^(d+1) := pack_bound _ _
     have big := Nat.mul_le_mul_left p (show row i+1≤2^(d+1) by omega)
@@ -70,8 +71,11 @@ theorem physical_extensions (s : Nat → Int → Bool)
     induction k with
     | zero => simp
     | succ k ih =>
-      rw [Nat.mul_succ,←Nat.add_assoc,←Nat.add_assoc,center (N+r+p*k) (by omega)]
-      simpa only [Nat.add_assoc] using ih
+      have next : s (N+r+p*k+p) 0=s (N+r+p*k) 0 := center (N+r+p*k) (by omega)
+      calc
+        s (N+(r+p*(k+1))) 0 = s (N+r+p*k+p) 0 := congrArg (fun t => s t 0) (by rw [Nat.mul_succ]; omega)
+        _ = s (N+r+p*k) 0 := next
+        _ = s (N+r) 0 := by simpa only [Nat.add_assoc] using ih
   have phase (i : Nat) : s (N+i) 0=s (N+i%p) 0 := by
     have h := wrap (i%p) (i/p)
     rwa [Nat.mod_add_div] at h

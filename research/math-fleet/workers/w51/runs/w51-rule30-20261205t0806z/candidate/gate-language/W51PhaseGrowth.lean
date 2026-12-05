@@ -65,7 +65,7 @@ private theorem grow (n m : Nat) (x y : Nat → Nat) (bound : ∀ t, y t<m)
   · intro i j eq
     by_cases h : i.val<n <;> by_cases k : j.val<n
     · have e : f ⟨i.val,h⟩=f ⟨j.val,k⟩ := by simpa only [both,dif_pos h,dif_pos k] using eq
-      exact Fin.ext (congrArg Fin.val (distinct _ _ e))
+      exact Fin.ext (congrArg (fun u : Fin n => u.val) (distinct _ _ e))
     · exact False.elim (unused ⟨i.val,h⟩ (by simpa only [both,dif_pos h,dif_neg k] using eq))
     · exact False.elim (unused ⟨j.val,k⟩ (by simpa only [both,dif_neg h,dif_pos k] using eq.symm))
     · apply Fin.ext
@@ -73,10 +73,9 @@ private theorem grow (n m : Nat) (x y : Nat → Nat) (bound : ∀ t, y t<m)
       omega
   · intro i
     by_cases h : i.val<n
-    · rw [both,dif_pos h]
-      intro T
+    · intro T
       obtain ⟨j,hj,_,e⟩ := observes ⟨i.val,h⟩ T
-      exact ⟨j,hj,e⟩
+      exact ⟨j,hj,by simpa only [both,dif_pos h] using e⟩
     · simpa only [both,dif_neg h] using recurs
 
 /-- Every clock phase has at least k+1 different recurrent spatial words

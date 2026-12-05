@@ -16,9 +16,16 @@ private theorem phase_bound (a b n : Nat) : blockPhase a b n<15 := by
 private theorem emits (a b n : Nat) :
     centerBit (blockPhase a b n)=decide (n<a ∨ n=a+b) := by
   have parts : (blockPhase a b n<7 ∨ blockPhase a b n=13) ↔ (n<a ∨ n=a+b) := by
-    unfold blockPhase
-    simp only [Nat.min_def]
-    repeat' split <;> omega
+    by_cases first : n<a
+    · have bound : min n 6≤6 := Nat.min_le_right _ _
+      simp only [blockPhase,if_pos first]
+      omega
+    · by_cases middle : n<a+b
+      · simp only [blockPhase,if_neg first,if_pos middle,Nat.min_def]
+        by_cases low : 7+(n-a)≤12
+        · simp only [if_pos low] <;> omega
+        · simp only [if_neg low] <;> omega
+      · by_cases last : n=a+b <;> simp [blockPhase,first,middle,last]
   unfold centerBit
   by_cases yes : n<a ∨ n=a+b
   · rw [decide_eq_true (parts.mpr yes),decide_eq_true yes]

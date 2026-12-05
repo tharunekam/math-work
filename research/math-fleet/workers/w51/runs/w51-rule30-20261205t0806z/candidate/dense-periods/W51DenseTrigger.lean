@@ -43,7 +43,8 @@ theorem eight_black (phase row : Nat → Nat) (bound : ∀ t, phase t<15) (fits 
       have r' := row_step ⟨k,by omega⟩ ⟨row (A+k),fits _⟩ z r
       have p' := phase_step ⟨k,by omega⟩ ⟨phase (A+k),bound _⟩ w p h
       rw [h] at er
-      exact ⟨by simpa only [er] using r',by simpa only [ep] using p'⟩
+      rw [show A+(k+1)=A+k+1 by omega,er,ep]
+      exact ⟨r',p'⟩
   obtain ⟨r,p⟩ := reached 8 (by decide)
   obtain ⟨w,z,ep,er⟩ := path (A+8)
   have start := after_eight ⟨phase (A+8),bound _⟩ ⟨row (A+8),fits _⟩ w z r p

@@ -95,7 +95,9 @@ theorem budget (phase row : Nat → Nat) (bound : ∀ t, phase t<15) (fits : ∀
     | zero => exact start
     | succ t ih => have h := (one t ih).1; omega
   have extended : v 0+(m 0).toNat≤4 := by
-    cases h : m 0 <;> simp only [Bool.toNat] <;> omega
+    cases h : m 0 with
+    | false => change v 0+0≤4; omega
+    | true => change v 0+1≤4; omega
   have atBlock : phase 0=0 → v 0≤1 ∧ v 0+(m 0).toNat≤2 := by
     intro e
     simpa only [v,m,monitor,e] using block_start ⟨row 0,fits 0⟩
