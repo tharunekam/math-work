@@ -1,0 +1,16 @@
+import W51DiamondKernel
+
+/-! Calibrated 256-tick block of the exact nine-reading singleton scan. -/
+
+namespace W51.CausalDiamond.TrialEnd
+open W51.CausalDiamond
+
+private def first : Sample := ⟨0x881601bdec6411def25c23d0a95eac3b406b9c8089e55be5e60c80d27dff10e3f2f30db6f62db30d37d5c24c30c88135d829314f9c4d29a885227a2be5c9c9df,240,0x7fffffffffffffffffffffffffffdffdffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffff7fffff55fffff5ffdfffbfffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffbfffffaafffffaffefff⟩
+private def last : Sample := ⟨0x0,480,0x7fffffffffffffffffffffffffffdfffffffffffffffffffffffffffffffffffffffffff7fffffffffffffffffffffffffffffffffff7fffff55fffff5ffdfffbfffffffffffffffffffffffffffefffffffffffffffffffffffffffffffffffffffffffbfffffffffffffffffffffffffffffffffffbfffffaafffffaffefff⟩
+
+set_option maxRecDepth 30000 in
+set_option maxHeartbeats 200000000 in
+theorem block : run 228499 256 456742 first=last := by decide +kernel
+
+#print axioms block
+end W51.CausalDiamond.TrialEnd

@@ -90,6 +90,10 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
     targets=[]
     if 'seven-history' in groups:
         seven={Path(p).stem for p in changed if '/candidate/seven-history/' in p and p.endswith('.lean')}
+        if 'W51BlackTripleObservation' in seven:
+            targets.append('W51BlackTripleObservation')
+        if any(n.startswith('W51Diamond') or n=='W51CausalDiamond' for n in seven):
+            targets.extend(['W51CausalDiamond','W51DiamondTrialExpand','W51DiamondTrialShrink','W51DiamondTrialEnd'])
         if 'W51CausalLift' in seven:
             targets.append('W51CausalLift')
         if any(n.startswith('W51Memory') for n in seven):
@@ -103,7 +107,7 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
                 targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
-        elif any(n!='W51CausalLift' and not n.startswith(('W51Coverage','W51Memory')) for n in seven):
+        elif any(n not in {'W51CausalLift','W51CausalDiamond','W51BlackTripleObservation'} and not n.startswith(('W51Coverage','W51Memory','W51Diamond')) for n in seven):
             targets.append('W51SevenCatalogue')
     if 'dense-periods' in groups:
         dense={Path(p).stem for p in changed if '/candidate/dense-periods/' in p and p.endswith('.lean')}
@@ -187,4 +191,17 @@ if 'W51MemoryForcing' in seen:
             print(replay.stderr.decode(),file=sys.stderr)
             raise SystemExit(replay.returncode)
         (out/'short-memory.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
+if 'W51DiamondTrialEnd' in seen:
+    import tempfile
+    path='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/short-memory/center-first-ages.json'
+    with tempfile.TemporaryDirectory() as temporary:
+        ages=Path(temporary)/'ages.json'
+        ages.write_bytes(subprocess.check_output(['git','show','HEAD:'+path]))
+        location=base.parent/'seven-history'
+        replay=subprocess.run([sys.executable,location/'check_diamond.py',location,ages],capture_output=True)
+        (out/'nine-diamond.stderr').write_bytes(replay.stderr)
+        if replay.returncode:
+            print(replay.stderr.decode(),file=sys.stderr)
+            raise SystemExit(replay.returncode)
+        (out/'nine-diamond.json').write_text(json.dumps(json.loads(replay.stdout),sort_keys=True)+'\n')
 raise SystemExit(0 if receipt['passed'] else 1)

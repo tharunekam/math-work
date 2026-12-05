@@ -141,6 +141,19 @@ with zipfile.ZipFile(args.archive) as z:
             fresh=json.loads(subprocess.check_output([sys.executable,parent/'center-eight/verify.py',parent/'center-eight']))
             assert fresh==numerical
             independent['eight-center.json']=fresh
+    if 'nine-diamond.json' in z.namelist():
+        numeric=json.loads(z.read('nine-diamond.json'))
+        records='research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/research/short-memory/center-first-ages.json'
+        with tempfile.TemporaryDirectory() as temporary:
+            dest=Path(temporary)
+            material=[(scope+'/seven-history/'+n,n) for n in ('check_diamond.py','W51DiamondTrialExpand.lean','W51DiamondTrialShrink.lean','W51DiamondTrialEnd.lean')]
+            for p,n in material+[(records,'ages.json')]:
+                data=git('show',args.commit+':'+p)
+                assert oid(data)==git('rev-parse',args.commit+':'+p).decode().strip()
+                (dest/n).write_bytes(data)
+            fresh=json.loads(subprocess.check_output([sys.executable,dest/'check_diamond.py',dest,dest/'ages.json']))
+            assert fresh==numeric
+            independent['nine-diamond.json']=fresh
 record={'run':int(args.run),'job':int(args.job),'artifact':int(args.artifact),'digest':args.digest,'bytes':args.archive.stat().st_size,
         'source_commit':args.commit,'source_tree':git('rev-parse',args.commit+'^{tree}').decode().strip(),
         'version':r['lean'],'modules':results,'passed':r['passed'],'root_proved':False,'independent_numerical':independent}
