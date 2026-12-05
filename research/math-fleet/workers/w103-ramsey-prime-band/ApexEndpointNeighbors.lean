@@ -42,7 +42,7 @@ private theorem off_diagonal {p : Nat} (big : 2<p) (prime : PrimeRuler.PrimeDivi
   have divides : (p:Int) ∣ 2*(u.2.val:Int) := by
     rw [show 2*(u.2.val:Int)=(u.2.val:Int)+u.2.val by omega]
     simpa [Block,i0] using h
-  exact (prime _ _ divides).elim (not_dvd (⟨2,big⟩ : Fin p) (by decide))
+  exact (prime _ _ divides).elim (not_dvd (⟨2,big⟩ : Fin p) (by change (2:Nat)≠0;decide))
     (not_dvd u.2 x0)
 
 def HasNeighbors {p : Nat} (x : Full p) : Prop :=

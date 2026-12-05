@@ -51,7 +51,7 @@ private theorem unpack_pack {p : Nat} (pos : 0<p) (x : Survivor p) :
     unpack pos (pack pos x)=x := by
   rcases x with ⟨u,alive⟩
   apply Subtype.ext
-  cases u <;> simp [pack,unpack,up_down,decode_encode]
+  cases u <;> simp [pack,unpack,up_down,decode_encode] <;> exact up_down _ _ _
 
 private theorem pack_unpack {p : Nat} (pos : 0<p) (x : Slots p) :
     pack pos (unpack pos x)=x := by
