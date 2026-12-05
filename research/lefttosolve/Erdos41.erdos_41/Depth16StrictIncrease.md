@@ -50,12 +50,12 @@ The driver saves depth16-anchor-progress.json atomically after every seed. It ch
 
 ## Improved 16-point upper bound
 
-A fresh minimization with the five-point prefix 0,4,5,23,44 visited 68,153,848 nodes and yielded, in one-based order,
+Optimizing with the five-point prefix 0,4,5,23,44 yielded the earlier upper bound 2498/3375 in 68,153,848 visits, recorded in commit 786dc7272f943b63c246b8682cdfc9bf488ab51b. A search of the different five-point prefix 0,4,7,22,68 visited another 9,257,067 nodes and yielded, in one-based order,
 
-    0 4 5 23 44 77 147 233 365 563 732 1184 1502 2029 2498 3031
+    0 4 7 22 68 81 179 291 438 555 962 1210 1600 1799 2482 3004
 
-Its cost is attained at position fifteen, 2498/3375. All 816 sorted triples and all sixteen deadlines passed the pinned kernel in DepthSixteenImprovedUpper.lean. Combining this with the previous anchored lower computation gives
+Its cost is attained at position fifteen, 2482/3375. All 816 sorted triples and all sixteen deadlines passed the pinned kernel in DepthSixteenImprovedUpper.lean. Combining this with the previous anchored lower computation gives
 
-    1739/2744 ≤ d₁₆ ≤ 2498/3375.
+    1739/2744 ≤ d₁₆ ≤ 2482/3375.
 
 The new upper bound and exact command are in receipts/depth16-improved-upper.json. The finite-search lower bound continues to use native enumeration.
