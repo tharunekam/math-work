@@ -18,3 +18,7 @@ python3 large_inputs.py
 ```
 
 Every qualifying c through one trillion is included for 2≤a≤9, a<b≤60 and at least two inputs through 12. The direct small-coefficient audit independently reproduces 87 triples; the larger region gives 2,644. Each of those larger triples was tested at every positive integer through one million.
+
+All 2,644 Pell extensions completed through 10^60. They give 15 triples with four inputs, 835 with three and 1,794 with two. There are 272 additional marked inputs above one million and 6,153 marked inputs in total. Every reported mark was checked with an integer square root. The full compressed ledgers and their hashes accompany summary.json.
+
+As a check on the coefficient enumeration, crosscheck.py compares every anchor pair for these a,b against the independent triangle method on the full shared region c≤24,000. Run it after generating or decompressing the signature TSV. summarize.py regenerates the compressed tables and aggregate receipt from the inverse and Pell outputs.
