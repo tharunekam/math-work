@@ -1,0 +1,36 @@
+name: W49 read-only exact operations planner
+on:
+  push:
+    branches: [research/math-fleet/w49-planner-20261205t0027z]
+    paths: [.github/workflows/w49-operations-plan.yml]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e30cdf51a273b5b7ec80978265f74db3fc27fe40
+          persist-credentials: false
+      - name: Capture both exact current snapshots and execute unmodified planner
+        run: |
+          set -euo pipefail
+          mkdir -p plan
+          git fetch --no-tags --depth=1 https://github.com/tharunekam/math-work.git refs/heads/agent-operations:refs/remotes/origin/agent-operations refs/heads/math-fleet-control:refs/remotes/origin/math-fleet-control
+          head=$(git rev-parse refs/remotes/origin/agent-operations)
+          legacy=$(git rev-parse refs/remotes/origin/math-fleet-control)
+          blob=$(git rev-parse "$head:research/agent-operations/CONTROL.json")
+          legacyblob=$(git rev-parse "$legacy:research/math-fleet/CONTROL.json")
+          git show "$head:research/agent-operations/CONTROL.json" > plan/CONTROL.json
+          git show "$legacy:research/math-fleet/CONTROL.json" > plan/legacy.json
+          python3 -c 'import json,datetime; print(json.dumps(dict(op="claim",track="lefttosolve",task="Erdos647.erdos_647",run_id="w49-auto-20261205t0027z-g4",now=datetime.datetime.now(datetime.timezone.utc).isoformat())))' > plan/action.json
+          python3 tools/agent_claims.py --state plan/CONTROL.json --action plan/action.json --head "$head" --blob "$blob" --legacy-state plan/legacy.json --legacy-head "$legacy" --legacy-blob "$legacyblob" > plan/proposal.json
+          python3 -c 'import json; p=json.load(open("plan/proposal.json")); print({k:v for k,v in p.items() if k!="content"})'
+          sha256sum tools/agent_claims.py plan/*.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: exact-plan
+          path: plan/
+          retention-days: 7
