@@ -60,18 +60,19 @@ theorem direct : pairSumDirect U V := by
   obtain ⟨h₁,h₂⟩ := unique_digits (a+2*b) ha hb hc hd rfl he.symm
   exact ⟨h₁, congrArg (fun i : ℕ => 2*i) h₂⟩
 
-private theorem power_thin (k : ℕ) : Thin (4^k) := by
+theorem power_thin (k : ℕ) : Thin (4^k) := by
   induction k with
   | zero => exact Thin.digit Thin.zero 1 (by decide)
   | succ k ih =>
     simpa only [pow_succ, Nat.add_zero, Nat.mul_comm 4] using Thin.digit ih 0 (by decide)
 
-private theorem direct_shifts : pairSumDirect V shifts := by
+theorem direct_shifts : pairSumDirect V shifts := by
   rintro v _ w _ hv ⟨i,rfl⟩ hw ⟨j,rfl⟩ he
+  change v+4^i=w+4^j at he
   have h := direct (power_thin i) hv (power_thin j) hw (by omega : 4^i+v=4^j+w)
   exact ⟨h.2,h.1⟩
 
-private theorem zero_shift : pairSums U {0} = U := by
+theorem zero_shift : pairSums U {0} = U := by
   ext a
   constructor
   · rintro ⟨v,hv,b,hb,he⟩
@@ -82,11 +83,11 @@ private theorem zero_shift : pairSums U {0} = U := by
   · intro ha
     exact ⟨a,ha,0,rfl,Nat.add_zero _⟩
 
-private theorem shift_count {n : ℕ} (hn : 0 < n) :
+theorem shift_count {n : ℕ} (hn : 0 < n) :
     (((range (n+1)).product (range (n+1))).filter fun p =>
       p.1 ∈ ({0} : Set ℕ) ∧ p.2 ∈ shifts ∧ p.1+p.2 ≤ n).card = Nat.log 4 n + 1 := by
   classical
-  let f := fun k : ℕ => (0, 4^k : ℕ)
+  let f : ℕ → ℕ × ℕ := fun k => (0,4^k)
   have hinj : Function.Injective f := by
     intro i j h
     have he := congrArg (fun p : ℕ × ℕ => Nat.log 4 p.2) h
@@ -99,6 +100,8 @@ private theorem shift_count {n : ℕ} (hn : 0 < n) :
     · intro hp
       obtain ⟨_,ha,⟨i,hi⟩,hle⟩ := Finset.mem_filter.mp hp
       have ha' : a=0 := ha
+      change 4^i=b at hi
+      change a+b ≤ n at hle
       subst a
       subst b
       exact Finset.mem_image.mpr ⟨i,Finset.mem_range.mpr
@@ -107,6 +110,7 @@ private theorem shift_count {n : ℕ} (hn : 0 < n) :
       obtain ⟨i,hi,he⟩ := Finset.mem_image.mp hp
       have hle : 4^i ≤ n := (Nat.le_log_iff_pow_le (by decide : 1 < 4) hn.ne').mp
         (Nat.le_of_lt_succ (Finset.mem_range.mp hi))
+      change (0,4^i) = (a,b) at he
       obtain ⟨ha,hb⟩ := Prod.mk.inj he
       subst a
       subst b
@@ -114,6 +118,19 @@ private theorem shift_count {n : ℕ} (hn : 0 < n) :
         ⟨Finset.mem_range.mpr (by omega),Finset.mem_range.mpr (by omega)⟩,
         rfl, ⟨i,rfl⟩, by omega⟩
   rw [eq, Finset.card_image_of_injective _ hinj, Finset.card_range]
+
+/-- Keep the membership tests parametrized by sets as in the mixed-count lemma. -/
+theorem shift_count_for (D E : Set ℕ) (hD : D={0}) (hE : E=shifts) {n : ℕ} (hn : 0<n) :
+    (((range (n+1)).product (range (n+1))).filter fun p =>
+      p.1 ∈ D ∧ p.2 ∈ E ∧ p.1+p.2 ≤ n).card = Nat.log 4 n+1 := by
+  subst D
+  subst E
+  first
+  | exact shift_count hn
+  | rw [← shift_count hn]
+    apply congrArg Finset.card
+    ext p
+    simp only [Finset.mem_filter]
 
 /-- Every positive row outside the two self-sum supports has an exact count. -/
 theorem exact_off_self {n : ℕ} (hn : 0 < n)
@@ -126,7 +143,8 @@ theorem exact_off_self {n : ℕ} (hn : 0 < n)
     exact ⟨by omega, by omega⟩
   have h := sumRep_off_self_of_complements U V {0} shifts n cover direct hzero direct_shifts
     (by simpa only [zero_shift] using hU) hV
-  simpa only [zero_shift, shift_count hn, S] using h
+  rw [shift_count_for {0} shifts rfl rfl hn, zero_shift] at h
+  exact h
 
 end Erdos66Certificates.BaseFour
 
