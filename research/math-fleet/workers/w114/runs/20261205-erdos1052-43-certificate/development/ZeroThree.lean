@@ -1309,6 +1309,9 @@ abbrev successorList := genChildren
 /-- Boolean compositeness test used to reconstruct numerical witnesses. -/
 abbrev compositeTest := isComp
 
+theorem compositeTest_sound {q : ℕ} (h : compositeTest q = true) : ¬ q.Prime :=
+  not_prime_of_isComp h
+
 /-- Integer validation of one zero-three charge assignment. -/
 abbrev nodeTest := checkNode
 
