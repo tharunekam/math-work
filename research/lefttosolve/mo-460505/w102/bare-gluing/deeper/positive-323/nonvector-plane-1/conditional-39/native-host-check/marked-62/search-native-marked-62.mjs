@@ -3,6 +3,31 @@ import {pathToFileURL} from 'node:url';
 import {nativeSupportScreen} from './native-support-screen.mjs';
 import {prepare,supports} from './signed-native-marked-62.mjs';
 
+export function auditNativeTree(tree) {
+ const nodes=new Map(),keys=x=>JSON.stringify(x),candidates=[];
+ const insert=(path,children)=>{const k=keys(path);if(nodes.has(k))throw Error('Repeated node');nodes.set(k,children);};
+ for(const [path,status,...rest] of tree.records){
+  if(status==='SPLIT'){
+   const [kind,axis,options]=rest;
+   if(!['D','H'].includes(kind)||options.length<2||new Set(options).size!==options.length)throw Error('Invalid exhaustive split.');
+   insert(path,options.map(t=>[kind,axis,t]));
+  }else if(status==='EXCLUDED'||status==='CANDIDATE'){
+   insert(path,[]);if(status==='CANDIDATE')candidates.push(path);
+  }else throw Error('Unexpected leaf classification');
+ }
+ for(const path of tree.pending)insert(path,[]);
+ const stack=[[]];
+ while(stack.length){
+  const p=stack.pop(),k=keys(p);
+  if(!nodes.has(k))throw Error('Unaccounted child '+k);
+  const children=nodes.get(k);nodes.delete(k);
+  for(const c of children)stack.push([...p,c]);
+ }
+ if(nodes.size||keys(candidates)!==keys(tree.candidates))throw Error('Unattached tree records');
+ const status=tree.pending.length?'PENDING':candidates.length?'LOCAL_CANDIDATE':'EXCLUDED';
+ if(tree.status!==status)throw Error('Incorrect root status');
+}
+
 export function walkNative(context,t,mid,budget,prior) {
  const {E,allowed,banks,all,native}=context;
  const key=(kind,a,b)=>kind+':'+a+':'+b;
@@ -72,7 +97,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     throw Error('Expected TABLE D108 SUPPORT6_ID NODE_BUDGET OUTPUT [PRIOR].');
   const prior=previous?JSON.parse(readFileSync(previous)):undefined;
   if(prior && (prior.table!==id||prior.d108!==t||prior.support6!==mid))throw Error('Wrong prior.');
+  if(prior)auditNativeTree(prior);
   const result=run(id,t,mid,budget,prior);
+  auditNativeTree(result);
   writeFileSync(path,JSON.stringify(result)+'\n');
   console.log(JSON.stringify({id,t,mid,status:result.status,nodes:result.records.length,pending:result.pending.length}));
 }
