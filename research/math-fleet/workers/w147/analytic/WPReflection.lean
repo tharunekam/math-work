@@ -1,7 +1,9 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.LFunction
 import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Complex.CauchyIntegral
+import Mathlib.Analysis.Complex.HalfPlane
 import Mathlib.Analysis.Meromorphic.IsolatedZeros
+import Mathlib.Analysis.Meromorphic.RCLike
 import Mathlib.Analysis.Meromorphic.TrailingCoefficient
 import Mathlib.Tactic.NormNum
 
@@ -9,7 +11,9 @@ import Mathlib.Tactic.NormNum
 Conjugation and the leading Laurent coefficient in the number-field BSD formulation.
 The integer-coefficient symmetry follows @goncalomsdias's weakBSD R3.H1.R2.H2.R1.H1.
 That earlier work treats the analytic completed function and its normalized logarithmic
-derivative. The germ identity uses formal-conjectures' HasseWeil.HasMeromorphicContinuation.unique.
+derivative. The germ identity adapts formal-conjectures' HasseWeil.HasMeromorphicContinuation.unique,
+copyright 2026 The Formal Conjectures Authors, under the Apache License, Version 2.0
+(https://www.apache.org/licenses/LICENSE-2.0).
 -/
 
 open Complex Filter
@@ -82,7 +86,7 @@ theorem trailingCoeff_im_eq_zero (E : WeierstrassCurve K) {L : ℂ → ℂ} (hm 
       ((hm (x : ℂ)).tendsto_nhds_meromorphicTrailingCoeffAt.comp hι)
   have heq : (conj ∘ f) =ᶠ[𝓝[>] x] f := by
     filter_upwards [hreal] with t ht
-    simp [f, Function.comp_def, ht]
+    simp [f, ht]
   exact Complex.conj_eq_iff_im.mp (tendsto_nhds_unique
     (Complex.continuous_conj.continuousAt.tendsto.comp hf) (hf.congr' heq.symm))
 
