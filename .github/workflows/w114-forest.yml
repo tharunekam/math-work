@@ -1,0 +1,113 @@
+name: W114 numerical witness forests
+on:
+  push:
+    branches: [research/math-fleet/w114]
+    paths:
+      - research/math-fleet/workers/w114/checker/forest-request.json
+permissions:
+  contents: write
+jobs:
+  search:
+    strategy:
+      fail-fast: false
+      matrix:
+        subroot: [47, 61]
+    concurrency:
+      group: w114-positive-forest-${{ matrix.subroot }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SUBROOT: ${{ matrix.subroot }}
+      PACKET: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w114
+      - id: request
+        name: Resolve the immutable numerical source and exact search budget
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, pathlib, re
+          r=json.loads(pathlib.Path("worker/research/math-fleet/workers/w114/checker/forest-request.json").read_text())
+          assert re.fullmatch(r"[0-9a-f]{40}",r["source_commit"])
+          assert 1<=r["seconds"]<=1200 and 2<=r["maxZ"]<=2**47
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k in ["source_commit","seconds","maxZ"]: print(k+"="+str(r[k]),file=f)
+          PY
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ steps.request.outputs.source_commit }}
+          path: source
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/numerical
+      - name: Search the assigned subroot and replay every recorded numerical row
+        env:
+          SECONDS_BUDGET: ${{ steps.request.outputs.seconds }}
+          MAX_Z: ${{ steps.request.outputs.maxZ }}
+          SOURCE_SHA: ${{ steps.request.outputs.source_commit }}
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          file="$GITHUB_WORKSPACE/output/$SUBROOT.jsonl"
+          old="$GITHUB_WORKSPACE/worker/$PACKET/numerical/hosted-evidence/$SUBROOT.jsonl"
+          if test -f "$old"; then cp "$old" "$file"; else touch "$file"; fi
+          sha256sum "$file" | cut -d' ' -f1 > output/input.sha256
+          cd "source/$PACKET"
+          script=numerical/forest.cjs
+          base="$GITHUB_WORKSPACE/output"
+          node --version > "$base/node-version.txt"
+          rc=0
+          node "$script" run "$SUBROOT" "$file" "$SECONDS_BUDGET" "$MAX_Z" > "$base/search.json" 2> "$base/search.stderr" || rc=$?
+          test "$rc" -eq 0 || test "$rc" -eq 2
+          node "$script" verify "$SUBROOT" "$file" > "$base/verified.json" 2> "$base/verify.stderr"
+          python3 - "$base" <<'PY'
+          import hashlib,json,os,pathlib,sys
+          p=pathlib.Path(sys.argv[1]); n=os.environ["SUBROOT"]
+          search=json.loads((p/"search.json").read_bytes()); verified=json.loads((p/"verified.json").read_bytes())
+          for k in ["subroot","verified_records","reachable_records","missing","complete"]: assert search[k]==verified[k]
+          assert search["generated"]>=0 and verified["subroot"]==int(n)
+          data=(p/(n+".jsonl")).read_bytes()
+          meta={"source_commit":os.environ["SOURCE_SHA"],"request_commit":os.environ["GITHUB_SHA"],
+                "run":os.environ["GITHUB_RUN_ID"],"node":(p/"node-version.txt").read_text().strip(),
+                "seconds_budget":int(os.environ["SECONDS_BUDGET"]),"maxZ":int(os.environ["MAX_Z"]),
+                "input_sha256":(p/"input.sha256").read_text().strip(),"output_sha256":hashlib.sha256(data).hexdigest(),
+                "bytes":len(data),"official_lean_verdict":False,"search":search,"verified":verified}
+          (p/(n+".receipt.json")).write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")
+          print(json.dumps({"subroot":int(n),"records":verified["verified_records"],"missing":verified["missing"],"complete":verified["complete"]}))
+          PY
+      - name: Commit checked rows and their receipt if the forest advanced
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          out="$GITHUB_WORKSPACE/output"
+          test "$(jq -r .search.generated "$out/$SUBROOT.receipt.json")" -gt 0 || exit 0
+          dest="$PACKET/numerical/hosted-evidence"
+          git config user.name 'math-fleet numerical witness'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch --quiet --depth=1 origin refs/heads/research/math-fleet/w114
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p "$dest"
+            if test -f "$dest/$SUBROOT.jsonl"; then
+              sha256sum "$dest/$SUBROOT.jsonl" | cut -d' ' -f1 | cmp - "$out/input.sha256"
+            else
+              sha256sum /dev/null | cut -d' ' -f1 | cmp - "$out/input.sha256"
+            fi
+            cp "$out/$SUBROOT.jsonl" "$out/$SUBROOT.receipt.json" "$dest/"
+            git add -- "$dest/$SUBROOT.jsonl" "$dest/$SUBROOT.receipt.json"
+            count=$(jq -r .verified.verified_records "$out/$SUBROOT.receipt.json")
+            git commit -m "W114: replay and checkpoint $count numerical witness rows for subroot $SUBROOT; 1 target sorry"
+            if git push origin HEAD:refs/heads/research/math-fleet/w114; then exit 0; fi
+          done
+          exit 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w114-forest-${{ matrix.subroot }}-${{ github.sha }}
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
