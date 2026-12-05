@@ -6902,11 +6902,12 @@ lemma primorialSplitTag_cast {r i p : ℕ} (hd : p ∣ primorialSplitTag r i) :
   calc
     _ = Nat.castRingHom (ZMod p) (((primorial (2*r)) * (i+1))^2+1) := by
       rw [map_add, map_pow, map_mul, map_one]
+      rfl
     _ = 0 := (CharP.cast_eq_zero_iff (ZMod p) p (primorialSplitTag r i)).mpr hd
 
 lemma primorialSplitTag_large_prime {r i p : ℕ} (hp : Nat.Prime p)
     (hd : p ∣ primorialSplitTag r i) : 2*r < p := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hz := primorialSplitTag_cast hd
   by_contra! hle
   have hf := (ZMod.natCast_eq_zero_iff (primorial (2*r)) p).2 (hp.dvd_primorial_iff.mpr hle)
@@ -6915,7 +6916,7 @@ lemma primorialSplitTag_large_prime {r i p : ℕ} (hp : Nat.Prime p)
 
 lemma primorialSplitTag_prime_mod_four {r i p : ℕ} (hi : i < r) (hp : Nat.Prime p)
     (hd : p ∣ primorialSplitTag r i) : p % 4 = 1 := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   have hz := primorialSplitTag_cast hd
   have hneg : IsSquare (-1 : ZMod p) := by
     refine ⟨((primorial (2*r)) : ZMod p) * ((i+1 : ℕ) : ZMod p), ?_⟩
@@ -6929,7 +6930,7 @@ lemma primorialSplitTag_prime_mod_four {r i p : ℕ} (hi : i < r) (hp : Nat.Prim
 lemma primorialSplitTag_common_prime {r i j p : ℕ} (hi : i < r) (hj : j < r)
     (hp : Nat.Prime p) (hdi : p ∣ primorialSplitTag r i) (hdj : p ∣ primorialSplitTag r j) :
     i = j := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   let u : ZMod p := ((i+1 : ℕ) : ZMod p)
   let v : ZMod p := ((j+1 : ℕ) : ZMod p)
   let b : ZMod p := ((primorial (2*r)) : ZMod p)
@@ -6973,7 +6974,8 @@ theorem exists_bounded_splitPrime_family (r : ℕ) :
   have hprime (i : ℕ) : Nat.Prime (f i) := Nat.minFac_prime (ne_of_gt (htag i))
   have hdvd (i : ℕ) : f i ∣ primorialSplitTag r i := Nat.minFac_dvd _
   have hc : P.card = r := by
-    rw [P, Finset.card_image_of_injOn, Finset.card_range]
+    change ((Finset.range r).image f).card = r
+    rw [Finset.card_image_of_injOn, Finset.card_range]
     intro i hi j hj heq
     exact primorialSplitTag_common_prime (Finset.mem_range.mp hi) (Finset.mem_range.mp hj)
       (hprime i) (hdvd i) (by rw [heq]; exact hdvd j)
@@ -7031,15 +7033,229 @@ lemma large_split_factors_product_lower (P : Finset ℕ) (r : ℕ)
   rw [hcard] at hc
   have hr' : 0 < (r : ℝ) := by exact_mod_cast hr
   have hc' : 3*(∏ p ∈ P, (2*(p : ℝ))) ≤ 4*(∏ p ∈ P, (2*(p : ℝ)-1)) := by
-    apply (mul_le_mul_left hr').mp
-    nlinarith only [hc]
+    by_contra! hstrict
+    have hbad := mul_lt_mul_of_pos_left hstrict hr'
+    nlinarith only [hc, hbad]
   have hcast : (∏ p ∈ P, (2*(p : ℝ)-1)) = ∏ p ∈ P, ((2*p - 1 : ℕ) : ℝ) := by
     apply Finset.prod_congr rfl
     intro p hpP
     have hp0 := hp p hpP
     simp only [Nat.cast_sub (show 1 ≤ 2*p by omega), Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
   rw [Finset.prod_mul_distrib, Finset.prod_const, hcard, hcast] at hc'
-  have hnat : 3*(2^r*(∏ p ∈ P, p)) ≤ 4*(∏ p ∈ P, (2*p-1)) := by exact_mod_cast hc'
+  have hnat : 3*(2^r*(∏ p ∈ P, p)) ≤ 4*(∏ p ∈ P, (2*p-1)) := by
+    apply (Nat.cast_le (α := ℝ)).mp
+    simpa only [Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat, Nat.cast_prod] using hc'
   simpa only [mul_assoc] using hnat
+
+end Fleet661
+
+namespace Fleet661
+
+open scoped BigOperators
+
+/-- The bounded split-prime family yields a palette cutoff depending only on
+the large population n and the number r of selected split primes. -/
+theorem bounded_split_family_planar_masks (r : ℕ) (hr : 0 < r) :
+    ∃ H : ℕ, 0 < H ∧ H ≤ (2 * (((4^(2*r))*r)^2 + 1))^r ∧
+      ∀ n : ℕ, H^2 ≤ n →
+        ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+          A.card = n ∧ B.card = n/H ∧ Disjoint A B ∧
+          (Erdos661.crossDistanceSet A B).card ≤ (representedNatUpTo (16*n/2^r)).card := by
+  classical
+  obtain ⟨P,hcard,hspec,_⟩ := exists_bounded_splitPrime_family r
+  let M : ℕ := ∏ p ∈ P, p
+  let F : ℕ := ∏ p ∈ P, (2*p-1)
+  let H := F-1
+  let Q := ((4^(2*r))*r)^2+1
+  have hP : ∀ p ∈ P, p.Prime ∧ p%4=1 := fun p hp => ⟨(hspec p hp).1,(hspec p hp).2.1⟩
+  have hM : 0 < M := Finset.prod_pos fun p hp => (hP p hp).1.pos
+  let : NeZero M := ⟨hM.ne'⟩
+  obtain ⟨p₀,hp₀⟩ := Finset.card_pos.mp (show 0 < P.card by rwa [hcard])
+  have hMdvd : p₀ ∣ M := Finset.dvd_prod_of_mem (fun p : ℕ => p) hp₀
+  have hMtwo := (hP p₀ hp₀).1.two_le.trans (Nat.le_of_dvd hM hMdvd)
+  have hpow : 2 ≤ (2:ℕ)^r := by
+    cases r with
+    | zero => omega
+    | succ j =>
+      rw [pow_succ]
+      have : 0 < (2:ℕ)^j := by positivity
+      omega
+  have hfour : 4 ≤ 2^r*M := Nat.mul_le_mul hpow hMtwo
+  have hgain : 3*(2^r*M) ≤ 4*F := by
+    simpa only [mul_assoc] using large_split_factors_product_lower P r hr hcard
+      (fun p hp => (hspec p hp).2.2.1)
+  have hcredit : 2^r*M ≤ 2*H := by
+    dsimp only [H]
+    omega
+  have hH : 0 < H := by omega
+  have hFbound : F ≤ (2*Q)^r := by
+    calc
+      F ≤ ∏ _p ∈ P, (2*Q) := by
+        apply Finset.prod_le_prod'
+        intro p hp
+        have hh : p ≤ Q := (hspec p hp).2.2.2
+        omega
+      _ = (2*Q)^r := by rw [Finset.prod_const,hcard]
+  refine ⟨H,hH,(Nat.sub_le F 1).trans hFbound,?_⟩
+  intro n hn
+  let T := (n/H).sqrt+1
+  have hcap := interpolation_color_card_upper H n T hH hn rfl
+  have hlarge := interpolation_color_card_lower H n T hH rfl
+  have hsmall : n/H ≤ T^2 := (Nat.lt_succ_sqrt' (n/H)).le
+  have hcut : 2*M*T^2 ≤ 16*n/2^r := by
+    apply (Nat.le_div_iff_mul_le (by positivity : 0 < (2:ℕ)^r)).mpr
+    calc
+      (2*M*T^2)*2^r = 2*(2^r*M)*T^2 := by ring
+      _ ≤ 2*(2*H)*T^2 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_left 2 hcredit)
+      _ = 4*(H*T^2) := by ring
+      _ ≤ 4*(4*n) := Nat.mul_le_mul_left 4 hcap
+      _ = 16*n := by ring
+  obtain ⟨A,B,hA,hB,hd,hk⟩ := exists_splitPrimeProduct_plane_colors P M T rfl hP
+  have hnA : n ≤ A.card := by rw [hA]; exact hlarge
+  have hnB : n/H ≤ B.card := hB.symm ▸ hsmall
+  have hmono : representedNatUpTo (2*M*T^2) ⊆ representedNatUpTo (16*n/2^r) := by
+    intro s hs
+    obtain ⟨hs₁,hs₂⟩ := mem_representedNatUpTo_iff.mp hs
+    exact mem_representedNatUpTo_iff.mpr ⟨hs₁.trans hcut,hs₂⟩
+  have hmin := unequalCrossMinimum_le_of_large_masks hnA hnB hd
+  obtain ⟨U,V,hu,hv,huv,hcount⟩ := unequalCrossMinimum_attained n (n/H)
+  exact ⟨U,V,hu,hv,huv,hcount.trans_le (hmin.trans (hk.trans (Finset.card_le_card hmono)))⟩
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Elementary exponential cap for the height in the bounded split-prime family. -/
+theorem primorial_split_height_le_two_pow (r : ℕ) (hr : 0 < r) :
+    (2 * (((4^(2*r))*r)^2+1))^r ≤ 2^(10*r^2) := by
+  have hrp : 2*r ≤ (2:ℕ)^r := by
+    cases r with
+    | zero => omega
+    | succ j =>
+      have hj : j < (2:ℕ)^j := Nat.lt_two_pow_self
+      rw [pow_succ]
+      omega
+  let t : ℕ := 4^(2*r)*r
+  have ht : 0 < t := Nat.mul_pos (by positivity) hr
+  have hbase : 2*(t^2+1) ≤ (2*t)^2 := by
+    have hts : 0 < t^2 := by positivity
+    calc
+      2*(t^2+1) ≤ 2*(t^2+t^2) := Nat.mul_le_mul_left 2 (Nat.add_le_add_left hts (t^2))
+      _ = (2*t)^2 := by ring
+  have hsize : 2*t ≤ (2:ℕ)^(5*r) := by
+    calc
+      2*t = 4^(2*r)*(2*r) := by dsimp [t]; ring
+      _ ≤ 4^(2*r)*2^r := Nat.mul_le_mul_left _ hrp
+      _ = 2^(5*r) := by
+        rw [show (4:ℕ) = 2^2 by decide, ← pow_mul, ← pow_add]
+        congr 1
+        omega
+  have hsq := Nat.pow_le_pow_left hsize 2
+  calc
+    (2*(t^2+1))^r ≤ (((2:ℕ)^(5*r))^2)^r := Nat.pow_le_pow_left (hbase.trans hsq) r
+    _ = 2^(10*r^2) := by
+      rw [← pow_mul, ← pow_mul]
+      congr 1
+      ring
+
+/-- Explicit imbalance and palette cutoffs with no remaining existential
+arithmetic parameter. The larger color has exactly n points. -/
+theorem explicit_two_power_imbalance_planar_masks (r n : ℕ) (hr : 0 < r)
+    (hn : (2^(10*r^2) : ℕ)^2 ≤ n) :
+    ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+      A.card = n ∧ B.card = n/(2^(10*r^2)) ∧ Disjoint A B ∧
+      (Erdos661.crossDistanceSet A B).card ≤ (representedNatUpTo (16*n/2^r)).card := by
+  classical
+  obtain ⟨H,hH,hHb,hconfig⟩ := bounded_split_family_planar_masks r hr
+  have hh := hHb.trans (primorial_split_height_le_two_pow r hr)
+  obtain ⟨A,B,ha,hb,hd,hk⟩ := hconfig n ((Nat.pow_le_pow_left hh 2).trans hn)
+  have hs : n/2^(10*r^2) ≤ B.card := (Nat.div_le_div_left hh hH).trans hb.ge
+  have hmin := unequalCrossMinimum_le_of_large_masks ha.ge hs hd
+  obtain ⟨U,V,hu,hv,huv,hcount⟩ := unequalCrossMinimum_attained n (n/2^(10*r^2))
+  exact ⟨U,V,hu,hv,huv,hcount.trans_le (hmin.trans hk)⟩
+
+end Fleet661
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+/-- Uniformity in r and n for the explicit unequal planar masks, in the
+classical analytic scale of the larger population. -/
+theorem unequalCrossMinimum_uniform_two_power_rate :
+    ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, ∀ r n : ℕ, 0 < r → N ≤ n →
+      (2^(10*r^2) : ℕ)^2 ≤ n →
+      (unequalCrossMinimum n (n/2^(10*r^2)) : ℝ) ≤
+        (C/(2:ℝ)^r) * ((n:ℝ)/Real.sqrt (Real.log (n:ℝ))) := by
+  classical
+  obtain ⟨C₀,hC₀,hbound⟩ := representedNatUpTo_card_isBigO.exists_nonneg
+  obtain ⟨N₀,hN₀⟩ := eventually_atTop.mp hbound.bound
+  let C : ℝ := 32*(C₀+1)
+  have hC : 0 < C := by dsimp [C]; positivity
+  refine ⟨C,hC,max 4 (N₀^2),?_⟩
+  intro r n hr hN hpower
+  let q : ℕ := 2^r
+  let Y : ℕ := 16*n/q
+  have hq : 0 < q := by dsimp [q]; positivity
+  have hn4 : 4 ≤ n := (le_max_left _ _).trans hN
+  have hN0sq : N₀^2 ≤ n := (le_max_right _ _).trans hN
+  have hrex : r ≤ 10*r^2 := by
+    calc
+      r = r*1 := (mul_one r).symm
+      _ ≤ r*r := Nat.mul_le_mul_left r (show 1 ≤ r from hr)
+      _ = r^2 := (pow_two r).symm
+      _ ≤ 10*r^2 := by omega
+  have hqp : q ≤ 2^(10*r^2) := Nat.pow_le_pow_right (by decide : 0 < 2) hrex
+  have hq2 : q^2 ≤ n := (Nat.pow_le_pow_left hqp 2).trans hpower
+  have hqn : q ≤ n := by
+    calc
+      q = q*1 := (mul_one q).symm
+      _ ≤ q*q := Nat.mul_le_mul_left q (show 1 ≤ q from hq)
+      _ = q^2 := (pow_two q).symm
+      _ ≤ n := hq2
+  have hqY : q ≤ Y := by
+    apply (Nat.le_div_iff_mul_le hq).mpr
+    calc
+      q*q = q^2 := (pow_two q).symm
+      _ ≤ n := hq2
+      _ ≤ 16*n := by omega
+  have hsplit : q*Y + 16*n%q = 16*n := Nat.div_add_mod (16*n) q
+  have hrem := Nat.mod_lt (16*n) hq
+  have hnprod : n ≤ q*Y := by omega
+  have hYprod : q*Y ≤ 16*n := by omega
+  have hnY : n ≤ Y^2 := hnprod.trans (by
+    simpa only [pow_two] using Nat.mul_le_mul_right Y hqY)
+  have hY0 : N₀ ≤ Y := (Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)).mp (hN0sq.trans hnY)
+  have hY2 : 2 ≤ Y := (Nat.pow_le_pow_iff_left (by decide : 2 ≠ 0)).mp
+    ((show (2:ℕ)^2 ≤ n from hn4).trans hnY)
+  have hnroot : 0 < Real.sqrt (Real.log (n:ℝ)) :=
+    Real.sqrt_pos.mpr (Real.log_pos (by exact_mod_cast (show 1 < n by omega)))
+  have hYroot : 0 < Real.sqrt (Real.log (Y:ℝ)) :=
+    Real.sqrt_pos.mpr (Real.log_pos (by exact_mod_cast (show 1 < Y from hY2)))
+  have hlogs := sqrt_log_le_two_mul_sqrt_log_of_le_sq n Y (by omega) hnY
+  have hqr : 0 < (q:ℝ) := by exact_mod_cast hq
+  have hYreal : (q:ℝ)*(Y:ℝ) ≤ 8*(2:ℝ)*(n:ℝ) := by
+    calc
+      (q:ℝ)*(Y:ℝ) ≤ 16*(n:ℝ) := by exact_mod_cast hYprod
+      _ = _ := by ring
+  have hbudget : 16*(C₀+1)*2 ≤ (C/(q:ℝ))*(q:ℝ) := by
+    rw [div_mul_cancel₀ _ hqr.ne']
+    dsimp [C]
+    linarith
+  have hanalytic : ((representedNatUpTo Y).card : ℝ) ≤
+      C₀*((Y:ℝ)/Real.sqrt (Real.log (Y:ℝ))) := by
+    have hh := hN₀ Y hY0
+    simpa only [Real.norm_of_nonneg (Nat.cast_nonneg _),
+      Real.norm_of_nonneg (div_nonneg (Nat.cast_nonneg Y) hYroot.le)] using hh
+  obtain ⟨A,B,ha,hb,hd,hk⟩ := explicit_two_power_imbalance_planar_masks r n hr hpower
+  have hmin := (unequalCrossMinimum_le_of_large_masks ha.ge hb.ge hd).trans hk
+  have hminR : (unequalCrossMinimum n (n/2^(10*r^2)) : ℝ) ≤
+      ((representedNatUpTo Y).card : ℝ) := by exact_mod_cast hmin
+  have hgain := unequal_palette_interpolation_real hC₀ (div_pos hC hqr) hqr
+    (by norm_num : (0:ℝ) ≤ 2) (Nat.cast_nonneg n) (Nat.cast_nonneg Y)
+    hnroot hYroot hlogs hYreal hbudget
+  have hcast : (q : ℝ) = (2:ℝ)^r := by simp [q]
+  rw [← hcast]
+  exact hminR.trans (hanalytic.trans hgain)
 
 end Fleet661
