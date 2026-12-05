@@ -76,9 +76,9 @@ theorem rational_parameter {I : Type*} (s : Finset I)
     rw [factor]
     exact mul_pos (by dsimp [u]; linarith) gu
   obtain ⟨dl, hdl, hl⟩ := Metric.continuousAt_iff.mp
-    (hF.continuousAt (x := (a,l))) (-F (a,l)) (neg_pos.mpr fl)
+    (show ContinuousAt F (a,l) from hF.continuousAt) (-F (a,l)) (neg_pos.mpr fl)
   obtain ⟨du, hdu, hu⟩ := Metric.continuousAt_iff.mp
-    (hF.continuousAt (x := (a,u))) (F (a,u)) fu
+    (show ContinuousAt F (a,u) from hF.continuousAt) (F (a,u)) fu
   let t := min r (min dl du)
   have ht : 0 < t := lt_min hr (lt_min hdl hdu)
   obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show a-t < a+t by linarith)
@@ -107,8 +107,10 @@ theorem rational_parameter {I : Type*} (s : Finset I)
     (show 0 ∈ Icc (F ((q : ℝ),l)) (F ((q : ℝ),u)) from ⟨fql.le,fqu.le⟩)
   refine ⟨q,z,hzero, hball ((q : ℝ),z) ?_⟩
   change max (dist (q : ℝ) a) (dist z b) < r
-  rw [max_lt_iff, Real.dist_eq, abs_lt]
-  refine ⟨hq.trans_le (min_le_left r (min dl du)), ?_, ?_⟩
+  rw [max_lt_iff]
+  refine ⟨hq.trans_le (min_le_left r (min dl du)), ?_⟩
+  rw [Real.dist_eq, abs_lt]
+  constructor
   · have hh := hz.1
     dsimp [l] at hh
     linarith
