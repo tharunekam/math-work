@@ -19,7 +19,7 @@ jobs:
           paths = [
               ("problem", "/api/problems/" + problem),
               ("earliest", "/api/pending?" + urllib.parse.urlencode(dict(view="earliest", paths=path, by="tharunekam"))),
-              ("queue", "/api/pending?" + urllib.parse.urlencode(dict(paths=path))),
+              ("queue", "/api/pending?" + urllib.parse.urlencode(dict(handle="tharunekam"))),
               ("target", "/p/" + problem),
           ]
           def inspect(item):
@@ -47,7 +47,7 @@ jobs:
                                           else: yield from hits(v)
                                   elif isinstance(obj, list):
                                       for v in obj: yield from hits(v)
-                              out.update(keys=list(parsed)[:80] if isinstance(parsed, dict) else None, exact=list(hits(parsed))[:12])
+                              out.update(keys=list(parsed)[:80] if isinstance(parsed, dict) else None, count=(len(parsed.get("pending", parsed.get("items", []))) if isinstance(parsed, dict) else len(parsed)), exact=list(hits(parsed))[:12])
                       except ValueError:
                           out["excerpt"] = body[:240].decode("utf-8", errors="replace")
                           out["contains_exact_id"] = problem.encode() in body
