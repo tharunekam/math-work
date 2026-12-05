@@ -1,0 +1,51 @@
+{
+  "target": "mo-511399",
+  "kind": "bounded independent double census; partial research",
+  "commands": [
+    "g++ -std=c++17 -O3 -Wall -Wextra -Wconversion -Wshadow -o census census.cpp",
+    "g++ -std=c++17 -O3 -Wall -Wextra -Wconversion -Wshadow -o selftest selftest.cpp",
+    "./selftest",
+    "./census 24 20",
+    "python oracle.py 24 20 witnesses-small.tsv --counts census-small.tsv --small",
+    "./census 100000 20000",
+    "python oracle.py 100000 20000 witnesses-100000-20000.tsv --counts census-counts.tsv"
+  ],
+  "all_exit_codes": 0,
+  "environment": {
+    "compiler": "g++ (Debian 14.2.0-19) 14.2.0",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sympy": "1.14.0"
+  },
+  "H": 100000,
+  "M": 20000,
+  "excluded_rectangle_inclusive": {
+    "base": [
+      1,
+      95999998
+    ],
+    "input": [
+      1,
+      3333333333
+    ]
+  },
+  "total_positive_integral_square_branch_visits": 100653,
+  "total_primitive_pairs": 81061017,
+  "total_witness_rows": 0,
+  "sha256": {
+    "Census.md": "bee29e7a7539b602b4569241078267462b05376f33539b763afded4d9901539a",
+    "GapThree.md": "9ed612fde4b2640508d28f3a81ab51184ddf03117ff283930ca883e7b770dece",
+    "LocalConditions.lean": "8f983dc988e51133e3a11e5d6176d9e47bd9d918cd0da3e8a140f58733b89cc6",
+    "census.cpp": "e02cce30b0835ede0d5faab6e767750deccd3935d416c1181a45372dc8957eac",
+    "selftest.cpp": "a03b49be8091b3bd16ea92ad0f47f5634ee66d6dcec2ff354f23410aad362eef",
+    "oracle.py": "90e9bbb1325d59763b5862c33950d3331ddd3878b630f7b4dd8b1b18aa670909",
+    "verify.sh": "def6a0db6461554decbcf142bc6203cdc362aaf8813fd7a1b04f83c965e0b995",
+    "selftest.log": "ce1ef75e3c2573d4d1f3a852d38754f363a51d292520a1dfa613e88005cbc090",
+    "oracle-small.log": "34e38c04e21f098b705aaf010dcf9417ad1b4c034b484c1f52d1ccfec5e0fbc6",
+    "oracle-full.log": "bc4ea1b3e23e7a814c2473fea4fcec95f2efbf38786cb630f10bd89fab7a6174",
+    "census-counts.tsv": "36b516d3d72462f21b33890eebb59440bfa34a907e58887cce5fb8578297ba49",
+    "witnesses-100000-20000.tsv": "1beadb3868e236911f6ad4cf514f412e33dd020dd4840745ff6dd821db5d0433",
+    "local-conditions.log": "c76a58054a77bc1b621c25e58ec2a577d4a91fa7cd2c491d48950adca086c92e",
+    "local-conditions-receipt.json": "336ae00a5b020e0a8c9715ca3a6333417123ad0cae3ec18b95c62c9dccab82e2"
+  }
+}
