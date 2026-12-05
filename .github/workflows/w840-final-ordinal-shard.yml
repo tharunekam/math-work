@@ -1,0 +1,66 @@
+name: Finish the outstanding seventh shard of the frozen 51,754-PR roster
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-final-ordinal-shard.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: windows-2022
+    timeout-minutes: 240
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Read the exact path and native-object auditor
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Restore the completed all-author roster from its original job
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15953295293/zip > signed-roster.zip
+          python - <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          from zipfile import ZipFile
+          import gzip,json
+          src=Path("signed-roster.zip")
+          assert sha256(src.read_bytes()).hexdigest()=="3250c8535f3c53dae9807b2633709a63c574a487a2ee3ce75705cd634cb4adf0"
+          out=Path("roster");out.mkdir()
+          with ZipFile(src) as archive:
+              for name in ("roster.json","roster.jsonl.gz"):
+                  (out/name).write_bytes(archive.read(name))
+          data=gzip.decompress((out/"roster.jsonl.gz").read_bytes())
+          assert sha256(data).hexdigest()=="0ae8e9f75eda3e10dec667ff837048cfaf8481909165e2dd4fa43686668ac318"
+          assert len(data.splitlines())==51754
+          PY
+      - name: Verify all physical root solution, disproof, and reduction paths
+        env:
+          SHARD: '7'
+          GROUPS_TOTAL: '8'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import runpy,sys
+          path=Path("research/math-fleet/workers/w840/priority/erdos601-upstream.py")
+          original=path.read_text(encoding="utf-8")
+          assert original.count('typ!="40000"')==1 and original.count('mode=="40000"')==1
+          fixed=original.replace('typ!="40000"','typ not in {"40000","040000"}').replace('mode=="40000"','mode in {"40000","040000"}')
+          copy=Path("ordinal-seven.py")
+          copy.write_text(fixed,encoding="utf-8")
+          sys.argv=[str(copy),"physical"]
+          runpy.run_path(str(copy),run_name="__main__")
+          PY
+      - name: Archive the verified native objects and all root-specific matches
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prize-601-final-exact-root-7
+          path: prize-601-evidence/
+          retention-days: 30

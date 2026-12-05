@@ -1,0 +1,72 @@
+name: Preserve the accepted offline Erdős 107 composition and symmetry receipts
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['.github/workflows/w840-store-verified-symmetry.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w840
+          sparse-checkout: research/math-fleet/workers/w840/checks
+      - name: Bind each original compiler log and archive to its immutable source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONUTF8: '1'
+        run: |
+          set -euo pipefail
+          gh api repos/tharunekam/math-work/actions/artifacts/15956228018/zip > accepted.zip
+          python - <<'PY'
+          from hashlib import sha256
+          from pathlib import Path
+          from zipfile import ZipFile
+          import json,shutil
+          raw=Path("accepted.zip").read_bytes()
+          assert sha256(raw).hexdigest()=="7fbac84b15227856ee1401345f4c19b87791f633d06fb8620bd11ad1c9c065a9"
+          out=Path("research/math-fleet/workers/w840/checks/symmetry-47557972307")
+          out.mkdir(parents=True,exist_ok=True)
+          with ZipFile("accepted.zip") as z:
+              files={n:z.read(n) for n in z.namelist() if not n.endswith("/")}
+          for line in files["SHA256SUMS"].decode().splitlines():
+              digest,path=line.split("  ",1)
+              assert sha256(files[path.removeprefix("./")]).hexdigest()==digest,path
+          assert files["compiler.exit"].strip()==b"0" and files["job-state.txt"].strip()==b"success"
+          assert files["revisions.txt"].decode().splitlines()==["aea43bd210544914c18d683be6f5a83ca2930849","9097e2f90e66d2f6244209cb1c07f7120d17ec53","0df444a360eaa60ab8c11dca51a86af692955474","cd6d9aff9c9e4715685cb879d431329c6b12a15a"]
+          receipt=json.loads(files["integrated-receipt.json"])
+          module=receipt["modules"]
+          assert receipt["all_accepted"] and len(module)==12
+          extra={}
+          for name,row in module.items():
+              assert row["accepted"] and row["exit"]==0 and row["errors"]==[]
+              assert sha256(files[name+".log"]).hexdigest()==row["stdout_sha256"]
+              for th,ax in row["axioms"].items():
+                  assert set(ax)<={"propext","Classical.choice","Quot.sound"}
+              if name in ("Complete","OrderedTripleSymmetry"):
+                  assert row["warnings"]==[]
+                  assert sha256(files[name+".lean"]).hexdigest()==row["source_sha256"]
+                  extra[name]=list(row["axioms"])
+          assert len(extra["Complete"])==7 and len(extra["OrderedTripleSymmetry"])==16
+          (out/"original.zip").write_bytes(raw)
+          (out/"integrated-receipt.json").write_bytes(files["integrated-receipt.json"])
+          print("VERIFIED_NATIVE_SYMMETRY",json.dumps(extra),flush=True)
+          PY
+          git config user.name 'math-work verification'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse research/math-fleet/workers/w840/checks/symmetry-47557972307
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Erdos107: preserve original 12-module kernel receipt and 23 symmetry/composition audits (0 sorry)'
+          for attempt in 1 2 3 4; do
+            git fetch --deepen=32 origin research/math-fleet/w840
+            git rebase FETCH_HEAD
+            if git push origin HEAD:refs/heads/research/math-fleet/w840; then exit 0; fi
+          done
+          exit 1
