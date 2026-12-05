@@ -51,7 +51,7 @@ jobs:
           cp worker/research/math-fleet/workers/w147/sha-quotients/FiniteQuotientPeriod.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/degree/RegisteredSplittingDegree.lean kernel/BSDResearch/
           cp worker/research/math-fleet/workers/w147/descent/principal/RegisteredPrincipalSplittingDegree.lean kernel/BSDResearch/
-          cp worker/research/math-fleet/workers/w147/descent/index/{CocycleOrbitIndex,RegisteredPeriodIndex}.lean kernel/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/descent/index/{CocycleOrbitIndex,RegisteredPeriodIndex,RegisteredTwistedOrbits}.lean kernel/BSDResearch/
           git -C worker rev-parse HEAD > results/worker-commit
           git -C registry rev-parse HEAD > results/registry-commit
           sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
@@ -85,13 +85,13 @@ jobs:
               assert m and set(s.strip() for s in m[1].split(',')) <= {'propext','Classical.choice','Quot.sound'}, raw[-4000:]
           Path('../results/splitting-degree-passed').write_text('Canonical registered degree and equivalent-representative theorems passed their axiom checks.\n')
           PY
-          for module in RegisteredPrincipalSplittingDegree RegisteredPeriodIndex; do
+          for module in RegisteredPrincipalSplittingDegree RegisteredPeriodIndex RegisteredTwistedOrbits; do
             lean -j1 -o "BSDResearch/$module.olean" "BSDResearch/$module.lean" 2>&1 | tee "../results/$module.log"
           done
           python3 - <<'PY'
           import re
           from pathlib import Path
-          wanted = ['shaPeriod_dvd_degree_of_principal_restriction','sha_eq_zero_of_coprime_splitting_degrees','cocycleZeroSubgroup_index','cocycle_range_card_dvd_subgroup_index','representative_image_card_dvd_degree','shaPeriod_dvd_finite_splitting_degree','representative_image_realized_as_splitting_degree','shaSplittingIndex_dvd','dvd_shaSplittingIndex_iff','shaSplittingIndex_pos','shaPeriod_dvd_shaSplittingIndex','dvd_shaSplittingIndex_iff_dvd_images']
+          wanted = ['shaPeriod_dvd_degree_of_principal_restriction','sha_eq_zero_of_coprime_splitting_degrees','cocycleZeroSubgroup_index','cocycle_range_card_dvd_subgroup_index','representative_image_card_dvd_degree','shaPeriod_dvd_finite_splitting_degree','representative_image_realized_as_splitting_degree','shaSplittingIndex_dvd','dvd_shaSplittingIndex_iff','shaSplittingIndex_pos','shaPeriod_dvd_shaSplittingIndex','dvd_shaSplittingIndex_iff_dvd_images','twistedPointOrbit_card','twistedPointOrbit_realized_by_splitting_degree','dvd_shaSplittingIndex_iff_dvd_twistedPointOrbits']
           raw = '\n'.join(p.read_text() for p in Path('../results').glob('*.log'))
           for name in wanted:
               m = re.search(r"'BSDResearch\."+name+r"' depends on axioms:\s*\[([^\]]*)\]",raw,re.S)
