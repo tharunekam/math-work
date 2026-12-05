@@ -47,7 +47,7 @@ theorem coloring_property_iff (n k : ℕ) :
   · intro enough c sym
     let G:=ofColor c sym
     have large : SimpleGraph.classicalRamsey k k≤(Finset.univ:Finset (Fin n)).card := by
-      simpa only [Finset.card_univ,Fintype.card_fin] using enough
+      simpa only [Finset.card_univ,Fintype.card_fin,SimpleGraph.diagonalRamsey] using enough
     rcases Erdos77Bounds.clique_or_compl_of_classicalRamsey_le_card G k k Finset.univ large with
       ⟨S,_,hit⟩|⟨S,_,hit⟩
     · exact ⟨S,hit.card_eq,true,fun x hx y hy ne=>(hit.isClique hx hy ne).2⟩

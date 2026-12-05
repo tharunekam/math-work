@@ -81,7 +81,7 @@ theorem spencer_power (n k : ℕ) (big : 3≤k) (nk : k≤n) (fail : ¬criterion
       _ ≤ _ := Nat.mul_le_mul_left _ (Nat.descFactorial_le_pow _ _)
   have hcast : (t.factorial:ℝ)*(2:ℝ)^D≤12*(D:ℝ)*(n:ℝ)^t :=by exact_mod_cast factorial
   have hfact : (t:ℝ)^t≤(Real.exp 1)^t*(t.factorial:ℝ) :=by
-    have a:=Real.pow_div_factorial_le_exp (Nat.cast_nonneg t) t
+    have a:=Real.pow_div_factorial_le_exp (t:ℝ) (Nat.cast_nonneg t) t
     have b:=(div_le_iff₀ (by exact_mod_cast Nat.factorial_pos t : (0:ℝ)<t.factorial)).mp a
     rwa [Real.exp_one_pow]
   have combined : (t:ℝ)^t*(2:ℝ)^D≤12*(D:ℝ)*(Real.exp 1*(n:ℝ))^t :=by

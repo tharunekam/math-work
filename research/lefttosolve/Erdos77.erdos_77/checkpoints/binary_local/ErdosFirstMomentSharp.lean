@@ -21,7 +21,7 @@ private theorem pair_and_diagonal (k : ℕ) : k+2*k.choose 2=k*k := by
     omega
 
 theorem exp_factorial_power (k : ℕ) : (k:ℝ)^k≤(Real.exp 1)^k*(k.factorial:ℝ) := by
-  have a:=Real.pow_div_factorial_le_exp (Nat.cast_nonneg k) k
+  have a:=Real.pow_div_factorial_le_exp (k:ℝ) (Nat.cast_nonneg k) k
   have b := (div_le_iff₀ (by exact_mod_cast Nat.factorial_pos k : (0:ℝ)<k.factorial)).mp a
   rwa [Real.exp_one_pow]
 

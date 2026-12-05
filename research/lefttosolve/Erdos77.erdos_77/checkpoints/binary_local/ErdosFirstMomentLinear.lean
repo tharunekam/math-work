@@ -13,7 +13,7 @@ factorial bound. The counting argument below is the classical 1947 Erdős bound.
 theorem factorial_controls_power (k : ℕ) : k^k≤4^k*k.factorial := by
   have fpos:(0:ℝ)<k.factorial:=by exact_mod_cast Nat.factorial_pos k
   have term:((k:ℝ)^k)/(k.factorial:ℝ)≤Real.exp (k:ℝ) :=
-    Real.pow_div_factorial_le_exp (Nat.cast_nonneg k) k
+    Real.pow_div_factorial_le_exp (k:ℝ) (Nat.cast_nonneg k) k
   have exp_le:Real.exp (k:ℝ)≤(4:ℝ)^k := by
     calc
       Real.exp (k:ℝ)=(Real.exp 1)^k := by simpa only [mul_one] using Real.exp_nat_mul 1 k
