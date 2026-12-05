@@ -2,6 +2,7 @@
 """Replay exceptional-trace and boundary-inertia refinements to the W91 character sieve."""
 
 import argparse
+from fractions import Fraction
 from hashlib import sha256
 from json import dumps
 from pathlib import Path
@@ -93,7 +94,7 @@ def trace_loss(p, k):
     return 2 * total
 
 
-def passes(q, ps, data, k, genus, b, loss, inertia):
+def passes(q, ps, data, k, genus, b, loss, inertia, exact_boundary=False):
     e, theta_num, D, v, s = data
     if v <= 0:
         return False
@@ -108,6 +109,24 @@ def passes(q, ps, data, k, genus, b, loss, inertia):
             cubic = v if 3 in ps[:k] else 2 * D // 3
     assert 0 <= cubic <= plus <= mass - v
     left = theta_num * (v * (q + 1 - b) - b * plus) - loss * e * D
+    if exact_boundary:
+        assert inertia
+        def at_direction(order):
+            product = Fraction(1)
+            tail = Fraction(v, D)
+            for index, p0 in enumerate(ps):
+                if (q + 1) % p0:
+                    continue
+                ramanujan = p0 - 1 if (q + 1) % (order * p0) == 0 else -1
+                if index < k:
+                    product *= 1 - Fraction(ramanujan, p0 - 1)
+                else:
+                    tail -= Fraction(ramanujan, p0)
+            return product * tail
+        beta = at_direction(1 if q % 2 == 0 else 2)
+        if b == 3:
+            beta += 2 * at_direction(3)
+        left = theta_num * (v * (q + 1) - D * beta) - loss * e * D
     right = theta_num * ((2 * genus + 3) * mass - 3 * v - 3 * plus - 2 * cubic)
     assert right >= 0
     return left > 0 and left * left > q * right * right
@@ -123,7 +142,7 @@ def main():
         parser.error("the supplied residual rows do not match the signed baseline replay")
     old = [tuple(map(int, line.split())) for line in raw.splitlines()]
     spf = prime_factor_table(max(q for q, _ in old) + 1)
-    remaining = {mode: [] for mode in ("sharp_loss", "trace_degrees", "boundary", "boundary_sharp", "combined")}
+    remaining = {mode: [] for mode in ("sharp_loss", "trace_degrees", "boundary", "boundary_sharp", "combined", "signed", "genus", "signed_genus")}
     for q, a in old:
         p = spf[q]
         assert p**a == q
@@ -139,10 +158,16 @@ def main():
         for mode, (cap, inertia) in modes.items():
             if not any(passes(q, ps, v, k, genus, b, cap, inertia) for k, v in enumerate(pars)):
                 remaining[mode].append((q, a))
+        if remaining["combined"] and remaining["combined"][-1] == (q, a):
+            gsharp = 1 if p == 43 else 2 if p in (2, 3, 5) else 3
+            for mode, newg, signed in (("signed", genus, True), ("genus", gsharp, False),
+                                       ("signed_genus", gsharp, True)):
+                if not any(passes(q, ps, v, k, newg, b, loss, True, signed) for k, v in enumerate(pars)):
+                    remaining[mode].append((q, a))
     stats = {}
     for mode, rows in remaining.items():
         stats[mode], output = summary(rows)
-        if mode == "combined" and args.emit:
+        if mode == "signed_genus" and args.emit:
             args.emit.write_bytes(output)
     assert set(remaining["combined"]) <= set(remaining["boundary_sharp"]) <= set(remaining["boundary"])
     assert set(remaining["combined"]) <= set(remaining["trace_degrees"]) <= set(remaining["sharp_loss"])
