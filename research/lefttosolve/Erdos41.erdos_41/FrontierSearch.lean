@@ -16,7 +16,7 @@ def allBits (p : Nat → Bool) : Nat → Nat → Nat → Bool
         let half := 2^d
         allBits p d lo (m % 2^half) && allBits p d (lo+half) (m >>> half)
 
-private theorem at_bit (p : Nat → Bool) (d lo m i : Nat) (hi : i<2^d)
+theorem at_bit (p : Nat → Bool) (d lo m i : Nat) (hi : i<2^d)
     (hm : m.testBit i=true) (h : allBits p d lo m=true) : p (lo+i)=true := by
   have nz : m ≠ 0 := by rintro rfl; simp at hm
   induction d generalizing lo m i with
@@ -41,7 +41,7 @@ def available (block : List Nat → Nat) (cap : Nat) (r : List Nat) : Nat :=
   let all := 2^(cap+1)-1
   all ^^^ (all &&& (RootedFrontier.lowerMask r ||| block r))
 
-private theorem available_hit (block : List Nat → Nat) (cap : Nat) (r : List Nat) (x : Nat)
+theorem available_hit (block : List Nat → Nat) (cap : Nat) (r : List Nat) (x : Nat)
     (hcap : x ≤ cap) (above : ∀ a ∈ r, a<x) (hb : (block r).testBit x=false) :
     (available block cap r).testBit x=true := by
   have hlo : (RootedFrontier.lowerMask r).testBit x=false := by
