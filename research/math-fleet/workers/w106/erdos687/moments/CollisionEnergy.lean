@@ -53,7 +53,7 @@ theorem sum_mass_sq {α ι : Type*} [Fintype ι] [DecidableEq ι]
   apply Finset.sum_congr rfl
   intro j hj
   rw [Finset.sum_eq_single (row i)]
-  · by_cases h : row i = row j <;> simp [h, eq_comm]
+  · by_cases h : row i = row j <;> simp [h, eq_comm, mul_comm]
   · intro a _ h
     simp [Ne.symm h]
   · simp
