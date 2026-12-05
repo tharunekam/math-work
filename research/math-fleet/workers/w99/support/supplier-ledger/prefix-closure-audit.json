@@ -1,7 +1,7 @@
 {
   "status": "EXACT_TRIAL_DIVISION_RESEARCH_NOT_LEAN_VERIFIED",
-  "method": "Peel the kernel-checked HardPrefix states. For each candidate prime r, r+1 has only earlier prime factors. A factor outside {2,3} and the residual coefficient must itself be an admissible residual prime; absent factors propagate to all successors. Apply floor, fixed exclusions, at most two factors 3, and multiplicity one for odd coefficient primes other than 3. This is a necessary condition, not sufficient for global support.",
-  "credits": "HardPrefix W99 run 47496363052, W43 finite search, @nocluetoday PR 52334, @PianothShaveck PR 40581, @alanaut24 split.",
+  "method": "For each nonempty subset of outstanding coefficient primes, enumerate even multipliers k in increasing order; test r=d*k-1. For primes r, every prime factor of r+1 not in the coefficient or {2,3} must be an admissible earlier residual prime. Recursively test that factor (strictly smaller). Apply floor, excluded support primes, ternary budget 2, and exact multiplicity one for coefficient primes. Exclusions are necessary; minima do not assert existence. Composite witnesses by exact trial division.",
+  "credits": "W99 HardPrefix verified run 47496363052; W43 finite search; @nocluetoday PR 52334; @PianothShaveck PR 40581; @alanaut24 split.",
   "states": [
     {
       "name": "37-present",
@@ -16,351 +16,59 @@
         31,
         37
       ],
-      "K": 4428567,
       "shift": 22,
-      "max_scanned": 1968251,
-      "first_admissible": [
-        43,
-        47,
-        61,
-        71,
-        73,
-        103,
-        127,
-        131,
-        191,
-        197,
-        233,
-        257,
-        263,
-        281,
-        283,
-        311,
-        383,
-        443,
-        467,
-        487,
-        523,
-        557,
-        563,
-        571,
-        617,
-        743,
-        751,
-        761,
-        773,
-        787
-      ],
-      "first_excluded": [
-        {
-          "q": 41,
-          "successor_factors": [
-            2,
-            3,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 53,
-          "successor_factors": [
-            2,
-            3,
-            3,
-            3
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 59,
-          "successor_factors": [
-            2,
-            2,
-            3,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 67,
-          "successor_factors": [
-            2,
-            2,
-            17
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 79,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            2,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 83,
-          "successor_factors": [
-            2,
-            2,
-            3,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 89,
-          "successor_factors": [
-            2,
-            3,
-            3,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 97,
-          "successor_factors": [
-            2,
-            7,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 101,
-          "successor_factors": [
-            2,
-            3,
-            17
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 107,
-          "successor_factors": [
-            2,
-            2,
-            3,
-            3,
-            3
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 109,
-          "successor_factors": [
-            2,
-            5,
-            11
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 113,
-          "successor_factors": [
-            2,
-            3,
-            19
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 137,
-          "successor_factors": [
-            2,
-            3,
-            23
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 139,
-          "successor_factors": [
-            2,
-            2,
-            5,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 149,
-          "successor_factors": [
-            2,
-            3,
-            5,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 151,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            19
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 157,
-          "successor_factors": [
-            2,
-            79
-          ],
-          "reason": 79
-        },
-        {
-          "q": 163,
-          "successor_factors": [
-            2,
-            2,
-            41
-          ],
-          "reason": 41
-        },
-        {
-          "q": 167,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            3,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 173,
-          "successor_factors": [
-            2,
-            3,
-            29
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 179,
-          "successor_factors": [
-            2,
-            2,
-            3,
-            3,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 181,
-          "successor_factors": [
-            2,
-            7,
-            13
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 193,
-          "successor_factors": [
-            2,
-            97
-          ],
-          "reason": 97
-        },
-        {
-          "q": 199,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            5,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 211,
-          "successor_factors": [
-            2,
-            2,
-            53
-          ],
-          "reason": 53
-        },
-        {
-          "q": 223,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            2,
-            2,
-            7
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 227,
-          "successor_factors": [
-            2,
-            2,
-            3,
-            19
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 229,
-          "successor_factors": [
-            2,
-            5,
-            23
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 239,
-          "successor_factors": [
-            2,
-            2,
-            2,
-            2,
-            3,
-            5
-          ],
-          "reason": "local"
-        },
-        {
-          "q": 241,
-          "successor_factors": [
-            2,
-            11,
-            11
-          ],
-          "reason": "local"
-        }
-      ],
-      "supplier_bounds": [
+      "K": 4428567,
+      "bounds": [
         {
           "qs": [
             11
           ],
           "d": 11,
-          "firstLocal": 43,
-          "firstClosure": 43
+          "min": 43,
+          "multiplier": 4,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 21,
+              "why": "outside residual support"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            11
+          ]
         },
         {
           "qs": [
             13
           ],
           "d": 13,
-          "firstLocal": 103,
-          "firstClosure": 103
+          "min": 103,
+          "multiplier": 8,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 25,
+              "why": "outside residual support"
+            },
+            {
+              "k": 4,
+              "q": 51,
+              "why": "composite 3*17"
+            },
+            {
+              "k": 6,
+              "q": 77,
+              "why": "composite 7*11"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            13
+          ]
         },
         {
           "qs": [
@@ -368,16 +76,34 @@
             13
           ],
           "d": 143,
-          "firstLocal": 571,
-          "firstClosure": 571
+          "min": 571,
+          "multiplier": 4,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 285,
+              "why": "composite 3*5*19"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            11,
+            13
+          ]
         },
         {
           "qs": [
             31
           ],
           "d": 31,
-          "firstLocal": 61,
-          "firstClosure": 61
+          "min": 61,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            31
+          ]
         },
         {
           "qs": [
@@ -385,8 +111,42 @@
             31
           ],
           "d": 341,
-          "firstLocal": 4091,
-          "firstClosure": 4091
+          "min": 4091,
+          "multiplier": 12,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 681,
+              "why": "composite 3*227"
+            },
+            {
+              "k": 4,
+              "q": 1363,
+              "why": "composite 29*47"
+            },
+            {
+              "k": 6,
+              "q": 2045,
+              "why": "composite 5*409"
+            },
+            {
+              "k": 8,
+              "q": 2727,
+              "why": "composite 3*3*3*101"
+            },
+            {
+              "k": 10,
+              "q": 3409,
+              "why": "composite 7*487"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            11,
+            31
+          ]
         },
         {
           "qs": [
@@ -394,8 +154,26 @@
             31
           ],
           "d": 403,
-          "firstLocal": 2417,
-          "firstClosure": 2417
+          "min": 2417,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 805,
+              "why": "composite 5*7*23"
+            },
+            {
+              "k": 4,
+              "q": 1611,
+              "why": "composite 3*3*179"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            13,
+            31
+          ]
         },
         {
           "qs": [
@@ -404,16 +182,40 @@
             31
           ],
           "d": 4433,
-          "firstLocal": 26597,
-          "firstClosure": 26597
+          "min": 26597,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 8865,
+              "why": "composite 3*3*5*197"
+            },
+            {
+              "k": 4,
+              "q": 17731,
+              "why": "composite 7*17*149"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            11,
+            13,
+            31
+          ]
         },
         {
           "qs": [
             37
           ],
           "d": 37,
-          "firstLocal": 73,
-          "firstClosure": 73
+          "min": 73,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            37
+          ]
         },
         {
           "qs": [
@@ -421,8 +223,21 @@
             37
           ],
           "d": 407,
-          "firstLocal": 1627,
-          "firstClosure": 1627
+          "min": 1627,
+          "multiplier": 4,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 813,
+              "why": "composite 3*271"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            11,
+            37
+          ]
         },
         {
           "qs": [
@@ -430,8 +245,32 @@
             37
           ],
           "d": 481,
-          "firstLocal": 3847,
-          "firstClosure": 3847
+          "min": 3847,
+          "multiplier": 8,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 961,
+              "why": "composite 31*31"
+            },
+            {
+              "k": 4,
+              "q": 1923,
+              "why": "composite 3*641"
+            },
+            {
+              "k": 6,
+              "q": 2885,
+              "why": "composite 5*577"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            13,
+            37
+          ]
         },
         {
           "qs": [
@@ -440,8 +279,22 @@
             37
           ],
           "d": 5291,
-          "firstLocal": 21163,
-          "firstClosure": 21163
+          "min": 21163,
+          "multiplier": 4,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 10581,
+              "why": "composite 3*3527"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            11,
+            13,
+            37
+          ]
         },
         {
           "qs": [
@@ -449,8 +302,14 @@
             37
           ],
           "d": 1147,
-          "firstLocal": 2293,
-          "firstClosure": 2293
+          "min": 2293,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            31,
+            37
+          ]
         },
         {
           "qs": [
@@ -459,8 +318,104 @@
             37
           ],
           "d": 12617,
-          "firstLocal": 454211,
-          "firstClosure": 454211
+          "min": 454211,
+          "multiplier": 36,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 25233,
+              "why": "composite 3*13*647"
+            },
+            {
+              "k": 4,
+              "q": 50467,
+              "why": "composite 109*463"
+            },
+            {
+              "k": 6,
+              "q": 75701,
+              "why": "composite 17*61*73"
+            },
+            {
+              "k": 8,
+              "q": 100935,
+              "why": "composite 3*3*5*2243"
+            },
+            {
+              "k": 10,
+              "q": 126169,
+              "why": "composite 281*449"
+            },
+            {
+              "k": 12,
+              "q": 151403,
+              "why": "composite 7*43*503"
+            },
+            {
+              "k": 14,
+              "q": 176637,
+              "why": "composite 3*97*607"
+            },
+            {
+              "k": 16,
+              "q": 201871,
+              "why": "composite 23*67*131"
+            },
+            {
+              "k": 18,
+              "q": 227105,
+              "why": "composite 5*53*857"
+            },
+            {
+              "k": 20,
+              "q": 252339,
+              "why": "composite 3*19*19*233"
+            },
+            {
+              "k": 22,
+              "q": 277573,
+              "why": "composite 197*1409"
+            },
+            {
+              "k": 24,
+              "q": 302807,
+              "why": "composite 79*3833"
+            },
+            {
+              "k": 26,
+              "q": 328041,
+              "why": "composite 3*3*7*41*127"
+            },
+            {
+              "k": 28,
+              "q": 353275,
+              "why": "composite 5*5*13*1087"
+            },
+            {
+              "k": 30,
+              "q": 378509,
+              "why": "forbidden factor 5"
+            },
+            {
+              "k": 32,
+              "q": 403743,
+              "why": "composite 3*134581"
+            },
+            {
+              "k": 34,
+              "q": 428977,
+              "why": "forbidden factor 17"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            3,
+            11,
+            31,
+            37
+          ]
         },
         {
           "qs": [
@@ -469,8 +424,43 @@
             37
           ],
           "d": 14911,
-          "firstLocal": 178931,
-          "firstClosure": 178931
+          "min": 178931,
+          "multiplier": 12,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 29821,
+              "why": "composite 11*2711"
+            },
+            {
+              "k": 4,
+              "q": 59643,
+              "why": "composite 3*3*3*47*47"
+            },
+            {
+              "k": 6,
+              "q": 89465,
+              "why": "composite 5*29*617"
+            },
+            {
+              "k": 8,
+              "q": 119287,
+              "why": "composite 7*17041"
+            },
+            {
+              "k": 10,
+              "q": 149109,
+              "why": "composite 3*23*2161"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            13,
+            31,
+            37
+          ]
         },
         {
           "qs": [
@@ -480,8 +470,943 @@
             37
           ],
           "d": 164021,
-          "firstLocal": 1968251,
-          "firstClosure": 1968251
+          "min": 1968251,
+          "multiplier": 12,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 328041,
+              "why": "composite 3*3*7*41*127"
+            },
+            {
+              "k": 4,
+              "q": 656083,
+              "why": "composite 443*1481"
+            },
+            {
+              "k": 6,
+              "q": 984125,
+              "why": "composite 5*5*5*7873"
+            },
+            {
+              "k": 8,
+              "q": 1312167,
+              "why": "composite 3*437389"
+            },
+            {
+              "k": 10,
+              "q": 1640209,
+              "why": "composite 1063*1543"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            11,
+            13,
+            31,
+            37
+          ]
+        }
+      ]
+    },
+    {
+      "name": "43-present-37-absent",
+      "floor": 44,
+      "req": [
+        13,
+        19,
+        31,
+        43
+      ],
+      "prefix": [
+        31,
+        43
+      ],
+      "shift": 23,
+      "K": 8889777,
+      "bounds": [
+        {
+          "qs": [
+            13
+          ],
+          "d": 13,
+          "min": 103,
+          "multiplier": 8,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 25,
+              "why": "outside residual support"
+            },
+            {
+              "k": 4,
+              "q": 51,
+              "why": "composite 3*17"
+            },
+            {
+              "k": 6,
+              "q": 77,
+              "why": "composite 7*11"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            13
+          ]
+        },
+        {
+          "qs": [
+            19
+          ],
+          "d": 19,
+          "min": 113,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 37,
+              "why": "outside residual support"
+            },
+            {
+              "k": 4,
+              "q": 75,
+              "why": "composite 3*5*5"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            19
+          ]
+        },
+        {
+          "qs": [
+            13,
+            19
+          ],
+          "d": 247,
+          "min": 1481,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 493,
+              "why": "composite 17*29"
+            },
+            {
+              "k": 4,
+              "q": 987,
+              "why": "composite 3*7*47"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            13,
+            19
+          ]
+        },
+        {
+          "qs": [
+            31
+          ],
+          "d": 31,
+          "min": 61,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            31
+          ]
+        },
+        {
+          "qs": [
+            13,
+            31
+          ],
+          "d": 403,
+          "min": 2417,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 805,
+              "why": "composite 5*7*23"
+            },
+            {
+              "k": 4,
+              "q": 1611,
+              "why": "composite 3*3*179"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            13,
+            31
+          ]
+        },
+        {
+          "qs": [
+            19,
+            31
+          ],
+          "d": 589,
+          "min": 3533,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 1177,
+              "why": "composite 11*107"
+            },
+            {
+              "k": 4,
+              "q": 2355,
+              "why": "composite 3*5*157"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            19,
+            31
+          ]
+        },
+        {
+          "qs": [
+            13,
+            19,
+            31
+          ],
+          "d": 7657,
+          "min": 15313,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            13,
+            19,
+            31
+          ]
+        },
+        {
+          "qs": [
+            43
+          ],
+          "d": 43,
+          "min": 257,
+          "multiplier": 6,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 85,
+              "why": "composite 5*17"
+            },
+            {
+              "k": 4,
+              "q": 171,
+              "why": "composite 3*3*19"
+            }
+          ],
+          "successor_factors": [
+            2,
+            3,
+            43
+          ]
+        },
+        {
+          "qs": [
+            13,
+            43
+          ],
+          "d": 559,
+          "min": 1117,
+          "multiplier": 2,
+          "excluded": [],
+          "successor_factors": [
+            2,
+            13,
+            43
+          ]
+        },
+        {
+          "qs": [
+            19,
+            43
+          ],
+          "d": 817,
+          "min": 9803,
+          "multiplier": 12,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 1633,
+              "why": "composite 23*71"
+            },
+            {
+              "k": 4,
+              "q": 3267,
+              "why": "composite 3*3*3*11*11"
+            },
+            {
+              "k": 6,
+              "q": 4901,
+              "why": "composite 13*13*29"
+            },
+            {
+              "k": 8,
+              "q": 6535,
+              "why": "composite 5*1307"
+            },
+            {
+              "k": 10,
+              "q": 8169,
+              "why": "composite 3*7*389"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            19,
+            43
+          ]
+        },
+        {
+          "qs": [
+            13,
+            19,
+            43
+          ],
+          "d": 10621,
+          "min": 84967,
+          "multiplier": 8,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 21241,
+              "why": "composite 11*1931"
+            },
+            {
+              "k": 4,
+              "q": 42483,
+              "why": "composite 3*7*7*17*17"
+            },
+            {
+              "k": 6,
+              "q": 63725,
+              "why": "composite 5*5*2549"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            13,
+            19,
+            43
+          ]
+        },
+        {
+          "qs": [
+            31,
+            43
+          ],
+          "d": 1333,
+          "min": 10663,
+          "multiplier": 8,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 2665,
+              "why": "composite 5*13*41"
+            },
+            {
+              "k": 4,
+              "q": 5331,
+              "why": "composite 3*1777"
+            },
+            {
+              "k": 6,
+              "q": 7997,
+              "why": "composite 11*727"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            31,
+            43
+          ]
+        },
+        {
+          "qs": [
+            13,
+            31,
+            43
+          ],
+          "d": 17329,
+          "min": 207947,
+          "multiplier": 12,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 34657,
+              "why": "composite 7*4951"
+            },
+            {
+              "k": 4,
+              "q": 69315,
+              "why": "composite 3*5*4621"
+            },
+            {
+              "k": 6,
+              "q": 103973,
+              "why": "composite 173*601"
+            },
+            {
+              "k": 8,
+              "q": 138631,
+              "why": "composite 157*883"
+            },
+            {
+              "k": 10,
+              "q": 173289,
+              "why": "composite 3*47*1229"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            3,
+            13,
+            31,
+            43
+          ]
+        },
+        {
+          "qs": [
+            19,
+            31,
+            43
+          ],
+          "d": 25327,
+          "min": 1823543,
+          "multiplier": 72,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 50653,
+              "why": "composite 37*37*37"
+            },
+            {
+              "k": 4,
+              "q": 101307,
+              "why": "composite 3*33769"
+            },
+            {
+              "k": 6,
+              "q": 151961,
+              "why": "composite 23*6607"
+            },
+            {
+              "k": 8,
+              "q": 202615,
+              "why": "composite 5*7*7*827"
+            },
+            {
+              "k": 10,
+              "q": 253269,
+              "why": "composite 3*3*107*263"
+            },
+            {
+              "k": 12,
+              "q": 303923,
+              "why": "composite 313*971"
+            },
+            {
+              "k": 14,
+              "q": 354577,
+              "why": "composite 109*3253"
+            },
+            {
+              "k": 16,
+              "q": 405231,
+              "why": "composite 3*135077"
+            },
+            {
+              "k": 18,
+              "q": 455885,
+              "why": "composite 5*73*1249"
+            },
+            {
+              "k": 20,
+              "q": 506539,
+              "why": "composite 11*46049"
+            },
+            {
+              "k": 22,
+              "q": 557193,
+              "why": "composite 3*7*13*13*157"
+            },
+            {
+              "k": 24,
+              "q": 607847,
+              "why": "composite 139*4373"
+            },
+            {
+              "k": 26,
+              "q": 658501,
+              "why": "composite 41*16061"
+            },
+            {
+              "k": 28,
+              "q": 709155,
+              "why": "composite 3*3*3*3*5*17*103"
+            },
+            {
+              "k": 30,
+              "q": 759809,
+              "why": "composite 467*1627"
+            },
+            {
+              "k": 32,
+              "q": 810463,
+              "why": "composite 29*27947"
+            },
+            {
+              "k": 34,
+              "q": 861117,
+              "why": "composite 3*239*1201"
+            },
+            {
+              "k": 36,
+              "q": 911771,
+              "why": "composite 7*130253"
+            },
+            {
+              "k": 38,
+              "q": 962425,
+              "why": "composite 5*5*137*281"
+            },
+            {
+              "k": 40,
+              "q": 1013079,
+              "why": "composite 3*127*2659"
+            },
+            {
+              "k": 42,
+              "q": 1063733,
+              "why": "composite 11*96703"
+            },
+            {
+              "k": 44,
+              "q": 1114387,
+              "why": "composite 421*2647"
+            },
+            {
+              "k": 46,
+              "q": 1165041,
+              "why": "composite 3*3*129449"
+            },
+            {
+              "k": 48,
+              "q": 1215695,
+              "why": "composite 5*13*59*317"
+            },
+            {
+              "k": 50,
+              "q": 1266349,
+              "why": "composite 7*180907"
+            },
+            {
+              "k": 52,
+              "q": 1317003,
+              "why": "composite 3*23*19087"
+            },
+            {
+              "k": 54,
+              "q": 1367657,
+              "why": "composite 503*2719"
+            },
+            {
+              "k": 56,
+              "q": 1418311,
+              "why": "composite 61*23251"
+            },
+            {
+              "k": 58,
+              "q": 1468965,
+              "why": "composite 3*5*97931"
+            },
+            {
+              "k": 60,
+              "q": 1519619,
+              "why": "forbidden factor 5"
+            },
+            {
+              "k": 62,
+              "q": 1570273,
+              "why": "composite 17*92369"
+            },
+            {
+              "k": 64,
+              "q": 1620927,
+              "why": "composite 3*3*7*11*2339"
+            },
+            {
+              "k": 66,
+              "q": 1671581,
+              "why": "forbidden factor 11"
+            },
+            {
+              "k": 68,
+              "q": 1722235,
+              "why": "composite 5*53*67*97"
+            },
+            {
+              "k": 70,
+              "q": 1772889,
+              "why": "composite 3*590963"
+            }
+          ],
+          "successor_factors": [
+            2,
+            2,
+            2,
+            3,
+            3,
+            19,
+            31,
+            43
+          ]
+        },
+        {
+          "qs": [
+            13,
+            19,
+            31,
+            43
+          ],
+          "d": 329251,
+          "min": 40168621,
+          "multiplier": 122,
+          "excluded": [
+            {
+              "k": 2,
+              "q": 658501,
+              "why": "composite 41*16061"
+            },
+            {
+              "k": 4,
+              "q": 1317003,
+              "why": "composite 3*23*19087"
+            },
+            {
+              "k": 6,
+              "q": 1975505,
+              "why": "composite 5*7*56443"
+            },
+            {
+              "k": 8,
+              "q": 2634007,
+              "why": "composite 463*5689"
+            },
+            {
+              "k": 10,
+              "q": 3292509,
+              "why": "composite 3*11*17*5869"
+            },
+            {
+              "k": 12,
+              "q": 3951011,
+              "why": "composite 751*5261"
+            },
+            {
+              "k": 14,
+              "q": 4609513,
+              "why": "forbidden factor 7"
+            },
+            {
+              "k": 16,
+              "q": 5268015,
+              "why": "composite 3*3*5*167*701"
+            },
+            {
+              "k": 18,
+              "q": 5926517,
+              "why": "composite 103*163*353"
+            },
+            {
+              "k": 20,
+              "q": 6585019,
+              "why": "composite 7*347*2711"
+            },
+            {
+              "k": 22,
+              "q": 7243521,
+              "why": "composite 3*2414507"
+            },
+            {
+              "k": 24,
+              "q": 7902023,
+              "why": "composite 137*57679"
+            },
+            {
+              "k": 26,
+              "q": 8560525,
+              "why": "composite 5*5*342421"
+            },
+            {
+              "k": 28,
+              "q": 9219027,
+              "why": "composite 3*1753*1753"
+            },
+            {
+              "k": 30,
+              "q": 9877529,
+              "why": "forbidden factor 5"
+            },
+            {
+              "k": 32,
+              "q": 10536031,
+              "why": "composite 11*957821"
+            },
+            {
+              "k": 34,
+              "q": 11194533,
+              "why": "composite 3*3*7*177691"
+            },
+            {
+              "k": 36,
+              "q": 11853035,
+              "why": "composite 5*2370607"
+            },
+            {
+              "k": 38,
+              "q": 12511537,
+              "why": "coefficient multiplicity 19"
+            },
+            {
+              "k": 40,
+              "q": 13170039,
+              "why": "composite 3*37*59*2011"
+            },
+            {
+              "k": 42,
+              "q": 13828541,
+              "why": "composite 149*92809"
+            },
+            {
+              "k": 44,
+              "q": 14487043,
+              "why": "composite 17*852179"
+            },
+            {
+              "k": 46,
+              "q": 15145545,
+              "why": "composite 3*5*53*19051"
+            },
+            {
+              "k": 48,
+              "q": 15804047,
+              "why": "composite 7*2257721"
+            },
+            {
+              "k": 50,
+              "q": 16462549,
+              "why": "composite 23*47*97*157"
+            },
+            {
+              "k": 52,
+              "q": 17121051,
+              "why": "composite 3*3*3*3*3*70457"
+            },
+            {
+              "k": 54,
+              "q": 17779553,
+              "why": "composite 11*811*1993"
+            },
+            {
+              "k": 56,
+              "q": 18438055,
+              "why": "composite 5*29*101*1259"
+            },
+            {
+              "k": 58,
+              "q": 19096557,
+              "why": "composite 3*83*271*283"
+            },
+            {
+              "k": 60,
+              "q": 19755059,
+              "why": "composite 1481*13339"
+            },
+            {
+              "k": 62,
+              "q": 20413561,
+              "why": "composite 7*797*3659"
+            },
+            {
+              "k": 64,
+              "q": 21072063,
+              "why": "composite 3*7024021"
+            },
+            {
+              "k": 66,
+              "q": 21730565,
+              "why": "composite 5*139*31267"
+            },
+            {
+              "k": 68,
+              "q": 22389067,
+              "why": "composite 677*33071"
+            },
+            {
+              "k": 70,
+              "q": 23047569,
+              "why": "composite 3*3*61*41981"
+            },
+            {
+              "k": 72,
+              "q": 23706071,
+              "why": "composite 379*62549"
+            },
+            {
+              "k": 74,
+              "q": 24364573,
+              "why": "composite 71*343163"
+            },
+            {
+              "k": 76,
+              "q": 25023075,
+              "why": "composite 3*5*5*7*7*11*619"
+            },
+            {
+              "k": 78,
+              "q": 25681577,
+              "why": "composite 17*1510681"
+            },
+            {
+              "k": 80,
+              "q": 26340079,
+              "why": "composite 73*360823"
+            },
+            {
+              "k": 82,
+              "q": 26998581,
+              "why": "composite 3*8999527"
+            },
+            {
+              "k": 84,
+              "q": 27657083,
+              "why": "composite 41*674563"
+            },
+            {
+              "k": 86,
+              "q": 28315585,
+              "why": "composite 5*757*7481"
+            },
+            {
+              "k": 88,
+              "q": 28974087,
+              "why": "composite 3*3*3219343"
+            },
+            {
+              "k": 90,
+              "q": 29632589,
+              "why": "composite 7*1489*2843"
+            },
+            {
+              "k": 92,
+              "q": 30291091,
+              "why": "forbidden factor 23"
+            },
+            {
+              "k": 94,
+              "q": 30949593,
+              "why": "composite 3*79*130589"
+            },
+            {
+              "k": 96,
+              "q": 31608095,
+              "why": "composite 5*23*274853"
+            },
+            {
+              "k": 98,
+              "q": 32266597,
+              "why": "composite 11*67*43781"
+            },
+            {
+              "k": 100,
+              "q": 32925099,
+              "why": "composite 3*1181*9293"
+            },
+            {
+              "k": 102,
+              "q": 33583601,
+              "why": "composite 2399*13999"
+            },
+            {
+              "k": 104,
+              "q": 34242103,
+              "why": "composite 7*4891729"
+            },
+            {
+              "k": 106,
+              "q": 34900605,
+              "why": "composite 3*3*3*5*419*617"
+            },
+            {
+              "k": 108,
+              "q": 35559107,
+              "why": "composite 2621*13567"
+            },
+            {
+              "k": 110,
+              "q": 36217609,
+              "why": "forbidden factor 5"
+            },
+            {
+              "k": 112,
+              "q": 36876111,
+              "why": "composite 3*17*17*42533"
+            },
+            {
+              "k": 114,
+              "q": 37534613,
+              "why": "composite 29*37*34981"
+            },
+            {
+              "k": 116,
+              "q": 38193115,
+              "why": "composite 5*107*71389"
+            },
+            {
+              "k": 118,
+              "q": 38851617,
+              "why": "composite 3*7*673*2749"
+            },
+            {
+              "k": 120,
+              "q": 39510119,
+              "why": "composite 11*367*9787"
+            }
+          ],
+          "successor_factors": [
+            2,
+            13,
+            19,
+            31,
+            43,
+            61
+          ]
         }
       ]
     }
