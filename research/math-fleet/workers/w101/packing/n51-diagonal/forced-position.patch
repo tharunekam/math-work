@@ -1,0 +1,127 @@
+--- a/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
++++ b/research/math-fleet/workers/w101/packing/n51-skyline/skyline.cpp
+@@ -256,7 +256,7 @@
+   std::vector<int> path, restart, next, fixedPrefix;
+   std::uint64_t nodes = 0, budget;
+   int first;
+-  std::uint64_t fitChecks=0, fitCuts=0, lineChecks=0, lineCuts=0, sizeCuts=0, cornerCuts=0;
++  std::uint64_t fitChecks=0, fitCuts=0, lineChecks=0, lineCuts=0, sizeCuts=0, cornerCuts=0, mandatoryChecks=0, mandatoryCuts=0;
+   bool found = false, stopped = false, harvest = false;
+   std::unordered_set<Mask> harvested;
+ 
+@@ -272,6 +272,98 @@
+       bits |= (bits << k) | (bits << (k+1));
+     }
+     return bits;
++  }
++  bool mandatoryPositions(Mask left,Mask sums) const {
++    std::array<Mask,64> forced{};
++    Mask relevant=0;
++    for (Mask bits=left;bits;bits&=bits-1) {
++      const Mask bit=bits & -bits;
++      Mask lost=sums & ~shortSums(left ^ bit);
++      relevant|=lost;
++      while (lost) {
++        forced[std::countr_zero(lost)] |= bit;
++        lost &= lost-1;
++      }
++    }
++    if (!relevant) return true;
++    struct Ranges { int loX,hiX,loY,hiY; };
++    struct Required { int board=-1; std::array<Ranges,2> range{}; };
++    std::array<Required,52> required{};
++    Mask compulsory=0;
++    for (std::size_t id=0;id<boards.size();++id) {
++      const auto& board=boards[id];
++      const int s=board.side;
++      auto record=[&](bool horizontal,int l,int r,int bottom,int top) {
++        const int length=horizontal?r-l:top-bottom;
++        if(length>=64) return true;
++        Mask bits=forced[length];
++        compulsory|=bits;
++        while(bits) {
++          const int k=std::countr_zero(bits)+1;
++          bits &= bits-1;
++          auto& req=required[k];
++          if(req.board<0) {
++            req.board=static_cast<int>(id);
++            for(int j=0;j<2;++j) req.range[j]={0,s-(k+j),0,s-(k+1-j)};
++          }
++          if(req.board!=static_cast<int>(id)) return false;
++          bool viable=false;
++          for(int j=0;j<2;++j) {
++            const int w=k+j,h=k+1-j;
++            auto& a=req.range[j];
++            a.loX=std::max(a.loX,horizontal?l:r-w);
++            a.hiX=std::min(a.hiX,horizontal?r-w:l);
++            a.loY=std::max(a.loY,horizontal?top-h:bottom);
++            a.hiY=std::min(a.hiY,horizontal?bottom:top-h);
++            viable|=(a.loX<=a.hiX && a.loY<=a.hiY);
++          }
++          if(!viable) return false;
++        }
++        return true;
++      };
++      std::array<int,maxSide> starts{},depths{};
++      int used=0;
++      for(int x=0;x<=s;++x) {
++        const int depth=x<s?s-board.height[x]:0;
++        int start=x;
++        while(used && depths[used-1]>depth) {
++          --used;
++          start=starts[used];
++          const int roof=std::min(start?board.height[start-1]:s,x<s?board.height[x]:s);
++          if(!record(true,start,x,s-depths[used],roof)) return false;
++        }
++        if(depth && (!used || depths[used-1]<depth)) {
++          starts[used]=start;
++          depths[used++]=depth;
++        }
++      }
++      for(int x=0;x<s;) {
++        int r=x+1;
++        const int y=board.height[x];
++        while(r<s && board.height[r]==y) ++r;
++        if(y<s && !record(false,x,r,y,s)) return false;
++        x=r;
++      }
++    }
++    while(compulsory) {
++      const int k=std::countr_zero(compulsory)+1;
++      compulsory&=compulsory-1;
++      const auto& req=required[k];
++      const auto& board=boards[req.board];
++      bool fits=false;
++      for(int j=0;j<2 && !fits;++j) {
++        const int w=k+j;
++        const auto& a=req.range[j];
++        if(a.loX>a.hiX || a.loY>a.hiY) continue;
++        int run=0;
++        for(int x=a.loX;x<a.hiX+w;++x) {
++          run=board.height[x]<=a.hiY?run+1:0;
++          if(run==w) { fits=true;break; }
++        }
++      }
++      if(!fits) return false;
++    }
++    return true;
+   }
+   static bool possibly(int distance, std::uint64_t sums) {
+     return distance >= 64 || ((sums >> distance) & 1);
+@@ -329,6 +421,8 @@
+     }
+     ++lineChecks;
+     if (!all_lines_possible(boards,left,sums)) { ++lineCuts; return; }
++    ++mandatoryChecks;
++    if (!mandatoryPositions(left,sums)) { ++mandatoryCuts; return; }
+     if (boards.size() == 1 || placed.size() >= 7) {
+       ++fitChecks;
+       if (!fit_area_possible(boards,left)) { ++fitCuts; return; }
+@@ -422,6 +516,7 @@
+   s.harvest=harvest;
+   s.dfs(mask,!s.restart.empty());
+   std::cout<<"nodes="<<s.nodes<<"\nstatus="<<(s.found?"witness":s.stopped?"partial":"exhausted")<<"\n";
++  std::cout<<"mandatory_checks="<<s.mandatoryChecks<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\n";
+   std::cout<<"fit_checks="<<s.fitChecks<<"\nfit_cuts="<<s.fitCuts<<"\n";
+   std::cout<<"line_checks="<<s.lineChecks<<"\nline_cuts="<<s.lineCuts<<"\n";
+   std::cout<<"size_cuts="<<s.sizeCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
