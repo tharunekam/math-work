@@ -1,10 +1,18 @@
+import Mathlib.Algebra.BigOperators.ModEq
 import Mathlib.Data.Nat.Digits.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 import Mathlib.NumberTheory.Divisors
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
-import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Data.Nat.Digits.Lemmas
+import Mathlib.Algebra.Order.BigOperators.Group.List
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Init
+import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.BigOperators.Intervals
+import Mathlib.Order.Interval.Finset.SuccPred
+import Mathlib.Data.Finset.NatDivisors
+import Mathlib.Data.Nat.Prime.Basic
 
 namespace OMA.A093811Packed
 open Finset
@@ -68,6 +76,89 @@ private theorem generated_eq (k x : ℕ) :
   | succ k ih =>
     rw [generated, pow_succ, weightedPrefix_scale x (10^k) (Nat.pow_pos (by decide) _), ih (x^10)]
 
+
+/-- Retain just the first cap+1 unsigned lanes. -/
+def clipWord (bits cap a : ℕ) : ℕ :=
+  a &&& ((1 <<< (bits*(cap+1))) - 1)
+
+private theorem clipWord_eq (bits cap a : ℕ) :
+    clipWord bits cap a = a % ((2^bits)^(cap+1)) := by
+  simp only [clipWord, Nat.shiftLeft_eq, one_mul, Nat.and_two_pow_sub_one_eq_mod, pow_mul]
+
+/-- A shift beyond the end of the packed vector contributes zero. -/
+private def shiftWord (bits cap e a : ℕ) : ℕ :=
+  if e ≤ cap then clipWord bits cap (a <<< (bits*e)) else 0
+
+private theorem shiftWord_spec (bits cap e a : ℕ) :
+    shiftWord bits cap e a ≡ a * (2^bits)^e [MOD (2^bits)^(cap+1)] := by
+  by_cases h : e ≤ cap
+  · rw [shiftWord, if_pos h, clipWord_eq, Nat.shiftLeft_eq, pow_mul]
+    exact Nat.mod_modEq _ _
+  · rw [shiftWord, if_neg h]
+    exact (Nat.modEq_zero_iff_dvd.mpr (dvd_mul_of_dvd_right
+      (pow_dvd_pow (2^bits) (by omega : cap+1 ≤ e)) a)).symm
+
+private def placeTerms (bits cap stride a : ℕ) : ℕ → ℕ
+  | 0 => 0
+  | j+1 => placeTerms bits cap stride a j + j * shiftWord bits cap (stride*j) a
+
+private theorem placeTerms_spec (bits cap stride a k : ℕ) :
+    placeTerms bits cap stride a k ≡
+       a * (∑ j ∈ range k, j * ((2^bits)^stride)^j) [MOD (2^bits)^(cap+1)] := by
+  induction k with
+  | zero => simp [placeTerms, Nat.ModEq.refl]
+  | succ k ih =>
+    rw [placeTerms, sum_range_succ, Nat.mul_add]
+    apply ih.add
+    have h := (shiftWord_spec bits cap (stride*k) a).mul_left k
+    rw [pow_mul] at h
+    simpa only [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm] using h
+
+/-- Horner evaluation, appending the least significant decimal place. -/
+def evalDigits (bits cap : ℕ) : ℕ → ℕ → ℕ
+  | 0, _ => 0
+  | k+1, q => clipWord bits cap (placeTerms bits cap q (1+evalDigits bits cap k (q*10)) 10)
+
+private theorem evalDigits_spec (bits cap k q : ℕ) :
+    evalDigits bits cap k q ≡ generated k ((2^bits)^q) [MOD (2^bits)^(cap+1)] := by
+  induction k generalizing q with
+  | zero => exact Nat.ModEq.refl _
+  | succ k ih =>
+    rw [evalDigits, clipWord_eq, generated]
+    refine (Nat.mod_modEq _ _).trans ((placeTerms_spec bits cap q _ 10).trans ?_)
+    have h := (ih (q*10)).add_left 1
+    rw [pow_mul] at h
+    exact h.mul_right (place ((2^bits)^q))
+
+theorem evalRow_spec (bits cap q : ℕ) (hq : 0 < q) (hcap : cap < 100000) :
+    evalDigits bits cap 5 q ≡
+      ∑ d ∈ Icc 1 (cap/q), (Nat.digits 10 d).prod * (2^bits)^(q*d)
+          [MOD (2^bits)^(cap+1)] := by
+  refine (evalDigits_spec bits cap 5 q).trans ?_
+  rw [generated_eq]
+  change (∑ d ∈ range 100000, weight d * ((2^bits)^q)^d) ≡ _ [MOD _]
+  let keep := fun d : ℕ => 1 ≤ d ∧ d ≤ cap/q
+  have hI : (range 100000).filter keep = Icc 1 (cap/q) := by
+    ext d
+    simp only [mem_filter, mem_range, mem_Icc, keep]
+    have := Nat.div_le_self cap q
+    omega
+  rw [← hI, sum_filter]
+  apply Nat.ModEq.sum
+  intro d _
+  by_cases h0 : d = 0
+  · subst d
+    simp [keep, weight, Nat.ModEq.refl]
+  · by_cases hk : keep d
+    · rw [if_pos hk, weight, if_neg h0, pow_mul]
+    · rw [if_neg hk, weight, if_neg h0, ← pow_mul]
+      have hbig : cap < q*d := by
+        by_contra! h
+        apply hk
+        exact ⟨by omega, (Nat.le_div_iff_mul_le hq).mpr (by simpa [Nat.mul_comm] using h)⟩
+      exact Nat.modEq_zero_iff_dvd.mpr
+        (dvd_mul_of_dvd_right (pow_dvd_pow (2^bits) (by omega : cap+1 ≤ q*d)) _)
+
 end OMA.A093811Packed
 
 namespace OMA.A093811Packed
@@ -86,7 +177,8 @@ private theorem pairs_fiber {N n : ℕ} (hn : n ∈ Icc 1 N) :
     exact ⟨h, by omega⟩
   · rintro ⟨hm, _⟩
     have pos : 0 < q*d := hm.symm ▸ hn1
-    obtain ⟨hq,hd⟩ := Nat.mul_pos_iff.mp pos
+    have hq := Nat.pos_of_mul_pos_right pos
+    have hd := Nat.pos_of_mul_pos_left pos
     have hqd : q ≤ q*d := by simpa using Nat.mul_le_mul_left q hd
     have hdq : d ≤ q*d := by simpa using Nat.mul_le_mul_right d hq
     exact ⟨⟨⟨⟨hq, by omega⟩, ⟨hd, by omega⟩⟩, by omega⟩, hm⟩
@@ -111,7 +203,7 @@ private theorem accumulation (w : ℕ → ℕ) (B N : ℕ) :
           dsimp [f]
           rw [(Nat.mem_divisorsAntidiagonal.mp hz).1]
     _ = ∑ z ∈ pairs N, f z := sum_fiberwise_of_maps_to hm f
-    _ = _ := by rw [pairs, sum_filter, sum_product]; rfl
+    _ = _ := by rw [pairs, sum_filter, sum_product]
 
 private theorem trimDiv (lo N q : ℕ) (hq : 0 < q) :
     (Icc lo N).filter (fun d => d*q ≤ N) = Icc lo (N/q) := by
@@ -162,25 +254,36 @@ private theorem split_hyperbola (w : ℕ → ℕ) (B N R : ℕ) (hR : R ≤ N)
             · intro d hN hn
               have hlo := (mem_Icc.mp hN).1
               have hbig : R+1 ≤ d := by
-                by_contra! h
-                exact hn (mem_Icc.mpr ⟨hlo, by omega⟩)
+                have hno : ¬ (1 ≤ d ∧ d ≤ R) := fun h => hn (mem_Icc.mpr h)
+                omega
               have low := Nat.mul_le_mul_left (R+1) hbig
               have hdiv : N/d < R+1 :=
                 (Nat.div_lt_iff_lt_mul hlo).mpr (hcross.trans_le low)
-              rw [Icc_eq_empty (by omega), sum_empty]
+              rw [Icc_eq_empty_of_lt hdiv, sum_empty]
 
 end OMA.A093811Packed
 
 namespace OMA.A093811Packed
 open Finset
 
-def periodicQ (bits stride length : ℕ) : ℕ :=
-  ((1 <<< (bits * stride * length)) - 1) / ((1 <<< (bits * stride)) - 1)
-
-theorem periodicQ_eq (bits stride length : ℕ) (h : 0 < bits * stride) :
-    periodicQ bits stride length = ∑ j ∈ range length, (2^(bits * stride))^j := by
-  rw [periodicQ, Nat.one_shiftLeft, Nat.one_shiftLeft, Nat.pow_mul]
-  exact (Nat.geomSum_eq (Nat.one_lt_two_pow h) length).symm
+theorem score_small {n : ℕ} (hn : n < 100000) :
+    (∑ d ∈ n.divisors, (Nat.digits 10 d).prod) < 2^39 := by
+  have hc : n.divisors.card ≤ 100000 := by
+    apply (card_le_card (t := range 100000) ?_).trans_eq (card_range 100000)
+    exact fun d hd => mem_range.mpr ((Nat.divisor_le hd).trans_lt hn)
+  have hlen : (Nat.digits 10 99999).length = 5 := by decide +kernel
+  calc
+    _ ≤ n.divisors.card • (9^5) := by
+      apply Finset.sum_le_card_nsmul
+      intro d hd
+      have hd99 : d ≤ 99999 := (Nat.divisor_le hd).trans (by omega)
+      calc
+        _ ≤ 9^(Nat.digits 10 d).length := List.prod_le_pow_card _ _ _ fun i hi =>
+          Nat.le_of_lt_succ (Nat.digits_lt_base (by decide : 1 < 10) hi)
+        _ ≤ 9^5 := Nat.pow_le_pow_right (by decide)
+          ((Nat.le_length_digits_le 10 d 99999 hd99).trans_eq hlen)
+    _ ≤ 100000 * 9^5 := by simpa only [nsmul_eq_mul] using Nat.mul_le_mul_right (9^5) hc
+    _ < 2^39 := by decide
 
 end OMA.A093811Packed
 
@@ -238,9 +341,105 @@ theorem allBelow_fromMask (n limit : Nat) (f : Nat → Nat) (hlim : limit ≤ 2^
   rw [lanePack_testBit _ _ _ near hi (by decide),
       lanePack_testBit _ _ _ (fun _ _ => by decide) hi (by decide),
       Nat.testBit_two_pow_self, Bool.and_true] at hm
-  by_contra h
+  apply Nat.lt_of_not_ge
+  intro h
   have high : 2^39 ≤ f i + (2^39 - limit) := by omega
   have highBit := Nat.testBit_of_two_pow_le_and_two_pow_add_one_gt high (near i hi)
   simp [highBit] at hm
+
+theorem lanePack_lt (w n : Nat) (f : Nat → Nat) (hf : ∀ i < n, f i < 2^w) :
+    lanePack w n f < (2^w)^n := by
+  induction n generalizing f with
+  | zero => simp [lanePack]
+  | succ n ih =>
+    have head := hf 0 (by omega)
+    have tail := ih (fun i => f (i+1)) (fun i hi => hf (i+1) (by omega))
+    have step := Nat.mul_le_mul_left (2^w) (Nat.succ_le_of_lt tail)
+    rw [Nat.mul_succ] at step
+    rw [lanePack, Nat.pow_succ, Nat.mul_comm _ (2^w)]
+    omega
+
+end OMA.A093811Packed
+
+namespace OMA.A093811Packed
+open Finset
+
+def periodicQ (bits stride length : ℕ) : ℕ :=
+  ((1 <<< (bits * stride * length)) - 1) / ((1 <<< (bits * stride)) - 1)
+
+theorem periodicQ_eq (bits stride length : ℕ) (h : 0 < bits * stride) :
+    periodicQ bits stride length = ∑ j ∈ range length, (2^(bits * stride))^j := by
+  rw [periodicQ, Nat.one_shiftLeft, Nat.one_shiftLeft, Nat.pow_mul]
+  exact (Nat.geomSum_eq (Nat.one_lt_two_pow h) length).symm
+
+end OMA.A093811Packed
+
+namespace OMA.A093811Packed
+open Finset
+
+theorem lanePack_eq_sum (w n : ℕ) (f : ℕ → ℕ) :
+    lanePack w n f = ∑ j ∈ range n, f j * (2^w)^j := by
+  induction n generalizing f with
+  | zero => simp [lanePack]
+  | succ n ih =>
+    rw [lanePack, ih, mul_sum, sum_range_succ']
+    simp only [pow_zero, mul_one, pow_succ]
+    congr 1
+    exact sum_congr rfl fun _ _ => by ac_rfl
+
+theorem lanePack_eq_Icc (w N : ℕ) (f : ℕ → ℕ) (h₀ : f 0 = 0) :
+    lanePack w (N+1) f = ∑ j ∈ Icc 1 N, f j * (2^w)^j := by
+  rw [lanePack_eq_sum]
+  have h : range (N+1) = insert 0 (Icc 1 N) := by
+    ext j
+    simp only [mem_range, mem_insert, mem_Icc]
+    omega
+  rw [h, sum_insert (by simp), h₀]
+  simp
+
+theorem periodicQ_ones (w n : ℕ) (hw : 0 < w) :
+    periodicQ w 1 n = lanePack w n (fun _ => 1) := by
+  rw [periodicQ_eq _ _ _ (by simpa using hw), lanePack_eq_sum]
+  simp
+
+def tailRow (bits R N d coefficient : ℕ) : ℕ :=
+  if R < N/d then
+    coefficient * ((periodicQ bits d (N/d-R)) <<< (bits*d*(R+1)))
+  else 0
+
+theorem tailRow_eq (bits R N d coefficient : ℕ) (hb : 0 < bits) (hd : 0 < d) :
+    tailRow bits R N d coefficient =
+      ∑ j ∈ Icc (R+1) (N/d), coefficient * (2^bits)^(j*d) := by
+  by_cases h : R < N/d
+  · rw [tailRow, if_pos h, Nat.shiftLeft_eq, periodicQ_eq _ _ _ (Nat.mul_pos hb hd),
+      ← mul_sum, ← Finset.Ico_succ_right_eq_Icc, sum_Ico_eq_sum_range]
+    rw [show N/d + 1 - (R+1) = N/d - R by omega, sum_mul]
+    apply congrArg (coefficient * ·)
+    apply sum_congr rfl
+    intro j _
+    rw [← pow_mul, ← pow_add, ← pow_mul]
+    congr 1
+    ring
+  · rw [tailRow, if_neg h, Icc_eq_empty_of_lt (by omega), sum_empty]
+
+end OMA.A093811Packed
+
+namespace OMA.A093811Packed
+open Finset
+open scoped Pointwise
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+theorem score_99998 :
+    (∑ d ∈ Nat.divisors 99998, (Nat.digits 10 d).prod) = 78735 := by
+  have h₂ : Nat.Prime 2 := by decide
+  have hp : Nat.Prime 49999 := by decide +kernel
+  have hdiv : Nat.divisors 99998 = ({1, 2} : Finset ℕ) * {1, 49999} := by
+    rw [show (99998 : ℕ) = ([2, 49999] : List ℕ).prod by decide,
+      List.nat_divisors_prod]
+    simp only [List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
+      h₂.divisors, hp.divisors]
+  rw [hdiv]
+  decide +kernel
 
 end OMA.A093811Packed
