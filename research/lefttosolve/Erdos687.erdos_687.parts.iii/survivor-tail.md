@@ -37,3 +37,15 @@ For each d>1, expanding c_d(n)=∑_{r|gcd(d,n)} r μ(d/r) bounds the absolute va
 The last inequality uses ∑_{n≥2}1/(n(n−1))=1. This provides a uniform error bound for all frequencies with d≤D. For example, if D≤κL/(2e²), a uniform lower bound of −(1−κ)L on the remaining signed sum would imply X_L(b) ≥ κLV/2 for every b. Here 0<κ<1 may depend on ε. The remaining sum contains squarefree products of small primes whose product exceeds D. Separate absolute bounds on their contributions do not give this one-sided estimate.
 
 For comparison, Parseval gives a full-period variance bound. For each d, summing the squared exponential sum of [1,L] over *all nonzero* frequencies mod d gives r(d−r), where r=L mod d. This is at most Ld and bounds the sum over primitive frequencies. Hence Var(X_L) ≤ L V² ∏_{p≤x}(1+p/(p−1)²) ≤ eLV. Chebyshev's inequality then bounds the proportion of empty intervals by e/(LV). This controls typical translations while permitting the exceptional translations in the problem.
+
+## Exact variance over all translates
+
+There is also an elementary bound with constant 1. With P squarefree, put
+
+    t_d = ∏_{p|d} (1/p) ∏_{p|P/d} (1−2/p)       (d divides P).
+
+For b uniform modulo P, the probability that b and b+h are both units is ∑_{d|P, d|h} t_d. At a prime p the local probability is 1−2/p plus (1/p) times the indicator of p|h, which proves the formula by multiplication. For d|P write r_d = L mod d. Counting ordered pairs in [1,L] that agree modulo d gives L²/d + r_d(1−r_d/d), by squaring the occupancies of the d residue classes. The product identities ∑ t_d/d = V² and ∑ t_d = V then yield
+
+    Var(X_L) = ∑_{d|P} t_d r_d (1−r_d/d) ≤ LV.
+
+For L>0 this gives Pr(X_L=0) ≤ 1/(1+LV) by the one-sided variance inequality. The exact formula treats all choices of residues. Its probability bound still permits individual covered intervals at the lengths in the conjecture.
