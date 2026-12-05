@@ -1,0 +1,38 @@
+{
+  "scope": "Local W19 private-fan extension and adapter, conditional on a finite witness; no solution of Erdos592 claimed.",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "working_directory": "ordinalwork (parent of chain and fan directories)",
+  "artifact_directory": "../runtime/worker-olean (create this empty directory before running the commands)",
+  "source_reference": {
+    "repo": "tharunekam/math-work",
+    "worker_base": "7303d82acc75f331a6d3dc1cbd799ba312f70c2f",
+    "file": "research/math-fleet/workers/w19/runs/20261204T0609Z-erdos592/drafts/W19SubdivisionStep.lean",
+    "declaration": "W19SubdivisionStep.full_extensions"
+  },
+  "inputs": [
+    {
+      "file": "chain/W19SubdivisionChain.lean",
+      "sha256": "94f4ebf4adf4582e67e5dade2818648fb383f23bef787ce82418d72b498aeb4c",
+      "git_blob": "e17802c1ecab60fe0f78cb88dc757e042f1b9f36"
+    },
+    {
+      "file": "fan/W97PrivateFan.lean",
+      "sha256": "5c7e599b2e8522f37c671a75ed2883c22ef8ea8320bbd467dc8971d38629f887",
+      "git_blob": "7b159f8902749a34c1a22d8cadddf3db900022de"
+    }
+  ],
+  "checks": [
+    {
+      "command": "lean +leanprover/lean4:v4.33.1 -o ../runtime/worker-olean/W19SubdivisionChain.olean chain/W19SubdivisionChain.lean",
+      "exit_status": 0,
+      "stdout": "'W19SubdivisionChain.good_append_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W19SubdivisionChain.coherent_limit' depends on axioms: [propext, Quot.sound]\n'W19SubdivisionChain.induced_of_viable_extensions' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": "env LEAN_PATH=../runtime/worker-olean lean +leanprover/lean4:v4.33.1 -o ../runtime/worker-olean/W97PrivateFan.olean fan/W97PrivateFan.lean",
+      "exit_status": 0,
+      "stdout": "'W97PrivateFan.append_private_fan' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W97PrivateFan.of_full_extension_witness' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
