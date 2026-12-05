@@ -1,0 +1,58 @@
+name: Recover the accepted W116 primary archive
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths:
+      - 'verification/w116-current-base-20261205/recovery/accepted-47555494428.json'
+
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w116-artifact-recovery-47555494428-1
+  cancel-in-progress: false
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the recovery code and its completion marker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: trigger
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w116-current-base-20261205/recovery/recover.py
+            /verification/w116-current-base-20261205/recovery/accepted-47555494428.json
+      - name: Check out the immutable five-file validator
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: validator
+          ref: b866390f726234d5f8585b712b1e89fcfed3c17e
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /verification/w116-current-base-20261205/prepare_receipt.py
+            /verification/w116-current-base-20261205/validate_results.py
+            /verification/w116-current-base-20261205/verify.py
+            /verification/w116-current-base-20261205/manifest.json
+            /verification/w116-current-base-20261205/binding.json
+            /verification/w116-current-base-20261205/native-smoke.json
+      - name: Validate all raw evidence and read back the archive and receipt blobs
+        env:
+          RECOVERY_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          script=trigger/verification/w116-current-base-20261205/recovery/recover.py
+          test "$(git hash-object "$script")" = 39a4071888e3a8d7285396a73b6740dce80e6dcf
+          python3 -IB "$script"
+      - name: Save the small recovery index
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-recovery-index-47555494428-1
+          path: recovered/recovery-index.json
+          if-no-files-found: error
+          retention-days: 14
