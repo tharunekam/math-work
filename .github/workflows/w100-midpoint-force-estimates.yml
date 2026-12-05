@@ -1,0 +1,98 @@
+name: W100 verify the two force estimates in Lean 4.33.1
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-force-estimates.yml'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/force-estimates-f8.patch'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 85
+    env:
+      PROBLEM: arxiv-2609.07551
+      SOURCE: research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+      PATCH_FILE: research/math-fleet/workers/w100/midpoint-packaging/compact-f7/force-estimates-f8.patch
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/force-estimates-f8.patch
+            /research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Reproduce the self-contained source and isolate the force-remainder prefix
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          cd work
+          echo "d9e1a10605d4cb0739713ec60be6aec48caf1e33eadf636eadd1cc26ca6e99a8  $SOURCE" | sha256sum -c -
+          git apply --check "$PATCH_FILE"
+          git apply "$PATCH_FILE"
+          echo "c29c2174544d56fa8fb61ad3f4cc1824458c762ec181838cec82083728129dcc  $SOURCE" | sha256sum -c -
+          head -n 6021 "$SOURCE" > ../formal/ForceEstimates.lean
+          echo '#print axioms EuclideanMidpointRigidity.Jet.model_residual' >> ../formal/ForceEstimates.lean
+          echo '#print axioms EuclideanMidpointRigidity.Jet.actual_residual' >> ../formal/ForceEstimates.lean
+          echo "0f52e623178b7a16fde9e8d498b108a109f5cdddd18bd18a175c045f544f7e59  ../formal/ForceEstimates.lean" | sha256sum -c -
+          sha256sum "$SOURCE" ../formal/ForceEstimates.lean > ../results/sources.sha256
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile and reimport the two force-remainder estimates
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p OMAStatements .lake/build/lib/lean/OMAStatements
+          cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
+          lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
+          /usr/bin/time -v -o ../results/resources.txt lake env lean -o .lake/build/lib/lean/ForceEstimates.olean ForceEstimates.lean |& tee ../results/compile.log
+          printf '%s\n' 'import ForceEstimates' '#print axioms EuclideanMidpointRigidity.Jet.model_residual' '#print axioms EuclideanMidpointRigidity.Jet.actual_residual' > ForceReimport.lean
+          lake env lean ForceReimport.lean |& tee ../results/axioms.log
+          test "$(grep -c 'depends on axioms:' ../results/axioms.log)" -eq 2
+          if grep -E 'sorryAx|admitAx' ../results/axioms.log; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-force-estimates-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14

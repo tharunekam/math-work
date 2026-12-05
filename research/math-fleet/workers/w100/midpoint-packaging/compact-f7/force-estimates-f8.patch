@@ -1,0 +1,145 @@
+diff --git a/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean b/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+--- a/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
++++ b/research/math-fleet/workers/w100/midpoint-kernel/candidate/abstract-trajectory/arxiv-2609.07551.lean
+@@ -4908,8 +4908,9 @@
+ variable {d : ℕ}
+ 
+-def forceIndexEnumeration (m arity : ℕ) :
+-    {xs : List (ℕ × List ℕ) // xs =
+-      (List.range (arity+1)).flatMap fun s ↦ (boundedChoices m (s+2)).map (s,·)} := ⟨_,rfl⟩
+-
++def forceIndexEnumeration (m arity : ℕ) :
++    {xs : List (ℕ × List ℕ) // xs =
++      (List.range (arity+1)).flatMap fun s ↦ (boundedChoices m (s+2)).map (s,·)} := 
++  Classical.choice ⟨⟨_,rfl⟩⟩
++
+ def forceIndices (m arity : ℕ) : List (ℕ × List ℕ) := (forceIndexEnumeration m arity).1
+ 
+@@ -5891,28 +5892,44 @@
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
+-theorem model_residual (σ : ℚ) (D : Derivatives d) (z : (Space d)) :
+-    let f := Tree.realize D z
+-    ∃ T : ℝ, 0≤ T ∧ ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
+-      ‖acceleration σ f ε t + (σ:ℝ) • K (taylorModel D 4 (displacement σ f ε t))
+-        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*|ε|^7 := by
+-  let f := Tree.realize D z
+-  let paths := signedPaths σ
+-  let F := fun (a : ℕ × List ℕ) (t : ℝ) ↦
+-    forceValue σ D (positionCoefficient paths f t) (velocityCoefficient paths f t) a
+-  refine uniform_sixth_force_residual (forceIndices 6 4) forceDegree F
+-    (isCompact_Icc (a := (-1:ℝ)) (b := 1))
+-    (fun _ ha ↦ (continuous_forceValue σ paths D z ha).continuousOn) (σ:ℝ)
+-    (acceleration σ f)
+-    (fun ε t ↦ K (taylorModel D 4 (displacement σ f ε t))
+-      (velocity σ f ε t) (velocity σ f ε t)) ?_ ?_
+-  · intro ε t
+-    dsimp only [displacement,velocity,F,paths]
+-    exact full_force_expansion σ D _ _ 6 4 ε
+-  · intro ε t
+-    rw [acceleration,amplitudeSum_eq_range _ _ _ (show value (forcing σ paths 0) f t=0 from rfl)]
+-    apply Finset.sum_congr rfl
+-    intro k hk
+-    rw [forcing_value σ paths k (by have := Finset.mem_range.mp hk; omega) D z t]
+-
++private theorem model_residual_on_paths (σ : ℚ) (D : Derivatives d) (z : Space d)
++    (paths : List TimePolynomial) :
++    let f := Tree.realize D z
++    ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t) +
++        (σ:ℝ) • K (taylorModel D 4 (amplitudeSum 6 ε (positionCoefficient paths f t)))
++          (amplitudeSum 6 ε (velocityCoefficient paths f t))
++          (amplitudeSum 6 ε (velocityCoefficient paths f t))‖ ≤ T*|ε|^7 := by
++  let f := Tree.realize D z
++  let X := fun t : ℝ ↦ positionCoefficient paths f t
++  let V := fun t : ℝ ↦ velocityCoefficient paths f t
++  have low (ε t : ℝ) :
++      (∑ k ∈ Finset.range 7, ε^k • degreeCoefficient (forceIndices 6 4) forceDegree
++        (forceValue σ D (X t) (V t)) k) =
++          amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t) := by
++    refine Eq.trans ?_ (amplitudeSum_eq_range 6 ε (fun k ↦ value (forcing σ paths k) f t) ?_).symm
++    · apply Finset.sum_congr rfl
++      intro k hk
++      have hk' : k ≤ 6 := by have := Finset.mem_range.mp hk; omega
++      exact congrArg (fun u : Space d ↦ ε^k • u) (forcing_value σ paths k hk' D z t).symm
++    · rfl
++  exact uniform_sixth_force_residual (forceIndices 6 4) forceDegree
++    (fun a t ↦ forceValue σ D (X t) (V t) a) (isCompact_Icc (a := (-1:ℝ)) (b := 1))
++    (fun _ ha ↦ (continuous_forceValue σ paths D z ha).continuousOn) (σ:ℝ)
++    (fun ε t ↦ amplitudeSum 6 ε (fun k ↦ value (forcing σ paths k) f t))
++    (fun ε t ↦ K (taylorModel D 4 (amplitudeSum 6 ε (X t)))
++      (amplitudeSum 6 ε (V t)) (amplitudeSum 6 ε (V t)))
++    (fun ε t ↦ full_force_expansion σ D (X t) (V t) 6 4 ε) low
++
++set_option maxHeartbeats 2000000 in
++set_option maxRecDepth 16000 in
++set_option synthInstance.maxHeartbeats 180000 in
++theorem model_residual (σ : ℚ) (D : Derivatives d) (z : (Space d)) :
++    let f := Tree.realize D z
++    ∃ T : ℝ, 0≤ T ∧ ∀ ε t : ℝ, |ε|≤1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖acceleration σ f ε t + (σ:ℝ) • K (taylorModel D 4 (displacement σ f ε t))
++        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*|ε|^7 := by
++  unfold acceleration displacement velocity
++  exact model_residual_on_paths σ D z (signedPaths σ)
++
+ set_option maxHeartbeats 2000000 in
+ set_option maxRecDepth 16000 in
+@@ -5963,22 +5980,40 @@
+ set_option maxRecDepth 16000 in
+ set_option synthInstance.maxHeartbeats 180000 in
+-theorem actual_residual {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
+-    {p : (Space d)} (hp : p ∈ Ω) {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (z : (Space d)) :
+-    let f := Tree.realize (fieldDerivatives C p) z
+-    ∃ δ T : ℝ, 0<δ ∧ 0≤ T ∧ ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
+-      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p+displacement σ f ε t))
+-        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7 := by
+-  let D := fieldDerivatives C p
+-  let f := Tree.realize D z
+-  obtain ⟨ρ,η,hρ,hη,hTaylor⟩ := exists_spatialTaylor_bound hΩ hC hp 4
+-  obtain ⟨B,hB,hsize⟩ := trajectory_size σ f
+-  obtain ⟨T,hT,hmodel⟩ := model_residual σ D z
+-  have hq : |(σ:ℝ)|=1 := by rcases hσ with rfl|rfl <;> norm_num
+-  have hTaylorModel (x : (Space d)) (hx : ‖x‖<ρ) : ‖C (p+x)-taylorModel D 4 x‖ ≤ η*‖x‖^5 := by
+-    rw [show taylorModel D 4 x = spatialTaylor C 4 p x from taylorModel_field C p 4 x]
+-    exact hTaylor x hx
+-  exact actual_residual_for_paths C p (taylorModel D 4) (σ:ℝ)
+-    (displacement σ f) (velocity σ f) (acceleration σ f) ρ η B T hρ hη hB hT hq hTaylorModel hsize hmodel
+-
++private theorem actual_residual_of_estimates (C : Space d → Cubic d) (p : Space d)
++    (model spatial : Space d → Cubic d) (q : ℝ) (X V A : ℝ → ℝ → Space d)
++    (agree : ∀ x, model x = spatial x) (hq : |q| = 1)
++    (spatialBound : ∃ ρ η : ℝ, 0 < ρ ∧ 0 ≤ η ∧ ∀ x : Space d, ‖x‖ < ρ →
++      ‖C (p+x) - spatial x‖ ≤ η*‖x‖^5)
++    (sizeBound : ∃ B : ℝ, 1 ≤ B ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖X ε t‖ ≤ B*|ε| ∧ ‖V ε t‖ ≤ B*|ε|)
++    (modelBound : ∃ T : ℝ, 0 ≤ T ∧ ∀ ε t : ℝ, |ε| ≤ 1 → t ∈ Icc (-1:ℝ) 1 →
++      ‖A ε t + q • K (model (X ε t)) (V ε t) (V ε t)‖ ≤ T*|ε|^7) :
++    ∃ δ S : ℝ, 0 < δ ∧ 0 ≤ S ∧ ∀ ε t : ℝ, 0 ≤ ε → ε < δ → t ∈ Icc (-1:ℝ) 1 →
++      ‖A ε t + q • K (C (p + X ε t)) (V ε t) (V ε t)‖ ≤ S*ε^7 := by
++  obtain ⟨ρ,η,hρ,hη,ht⟩ := spatialBound
++  obtain ⟨B,hB,hs⟩ := sizeBound
++  obtain ⟨T,hT,hm⟩ := modelBound
++  exact actual_residual_for_paths C p model q X V A ρ η B T hρ hη hB hT hq
++    (fun x hx ↦ by rw [agree x]; exact ht x hx) hs hm
++
++private theorem cast_sign_abs_one {σ : ℚ} (hσ : σ = 1 ∨ σ = -1) : |(σ : ℝ)| = 1 := by
++  rcases hσ with rfl | rfl <;> norm_num
++
++set_option maxHeartbeats 2000000 in
++set_option maxRecDepth 16000 in
++set_option synthInstance.maxHeartbeats 180000 in
++theorem actual_residual {Ω : Set (Space d)} {C : (Space d) → (Cubic d)} (hΩ : IsOpen Ω) (hC : ContDiffOn ℝ ∞ C Ω)
++    {p : (Space d)} (hp : p ∈ Ω) {σ : ℚ} (hσ : σ=1 ∨ σ= -1) (z : (Space d)) :
++    let f := Tree.realize (fieldDerivatives C p) z
++    ∃ δ T : ℝ, 0<δ ∧ 0≤ T ∧ ∀ ε t : ℝ, 0≤ε → ε<δ → t ∈ Icc (-1:ℝ) 1 →
++      ‖acceleration σ f ε t + (σ:ℝ) • K (C (p+displacement σ f ε t))
++        (velocity σ f ε t) (velocity σ f ε t)‖ ≤ T*ε^7 := by
++  let D : Derivatives d := fieldDerivatives C p
++  let f : Tree → Space d := Tree.realize D z
++  exact actual_residual_of_estimates C p (taylorModel D 4) (spatialTaylor C 4 p)
++    (σ : ℝ) (displacement σ f) (velocity σ f) (acceleration σ f)
++    (taylorModel_field C p 4) (cast_sign_abs_one hσ)
++    (exists_spatialTaylor_bound hΩ hC hp 4) (trajectory_size σ f) (model_residual σ D z)
++
+ end EuclideanMidpointRigidity.Jet
+ end
