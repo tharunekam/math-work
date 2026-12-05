@@ -9,8 +9,16 @@ for m,offset in [(2,0),(16,38642)]:
 codes.extend(range(43646,43788));assert len(codes)==len(rows);lookup=dict(zip(codes,rows))
 for f in sys.argv[1:]:
  folder=Path(f);s=json.loads((folder/'selection.json').read_bytes());blob=(folder/'tree.json').read_bytes();assert sha(blob)==s['tree_sha256'];tree=json.loads(blob)
- original=R/'strengthened'/('rTTTTT-delete--275' if folder.name=='F6Strength16' else 'rFTTTT-delete--274/complement-15')
- source=json.loads((original/'hinted-independent.json').read_bytes());assert source['guard']==s['guard']
+ if 'native_proof' in s:
+  import gzip
+  parent=folder.parent
+  anchor=json.loads((parent/'repair-summary.json').read_bytes());native=gzip.decompress((parent/'verified.ptree.gz').read_bytes())
+  assert anchor['verified_original']['verified'] and sha(native)==anchor['raw_sha256']==s['native_proof']
+  source={'guard':anchor['guard'],'original_tree_sha256':sha(native)}
+ else:
+  original=R/'strengthened'/('rTTTTT-delete--275' if folder.name=='F6Strength16' else 'rFTTTT-delete--274/complement-15')
+  source=json.loads((original/'hinted-independent.json').read_bytes())
+ assert source['guard']==s['guard']
  stats=dict(original_rows=0,interior_units=0,terminal_units=0,source_contradictions=0,forks=0,literal_contradictions=0);recovered=[]
  def step(words,known,terminal):
   known=set(known)
