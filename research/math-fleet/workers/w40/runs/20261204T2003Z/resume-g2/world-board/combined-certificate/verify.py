@@ -98,11 +98,21 @@ def main : IO Unit := do
     throw (IO.userError "unresolved terminal worlds")
   IO.println "2080 initial columns, 52664 row visits, 17329 terminal conflicts"
 """
+    expected_visits=int(sys.argv[4]) if len(sys.argv)>4 else 52664
+    engine=sys.argv[5] if len(sys.argv)>5 else "original"
+    if expected_visits<1 or expected_visits>52664 or engine not in {"original","specialized"}:
+        raise ValueError("Unexpected proof replay configuration")
+    native=native.replace("52664",str(expected_visits))
+    if engine=="specialized":
+        anchor="=> sweep (ranks.map read)"
+        if native.count(anchor)!=1 or "W40TrieFastSweep.sweepFast ((W40RiceTape.span" not in src:
+            raise ValueError("Specialized propagation absent from the physical candidate")
+        native=native.replace(anchor,"=> W40TrieFastSweep.sweepFast (ranks.map read)")
     (stage/"CombinedReplay.lean").write_text(native)
-    check("executable_replay", ["--run","CombinedReplay.lean"],"2080 initial columns, 52664 row visits, 17329 terminal conflicts")
+    check("executable_replay", ["--run","CombinedReplay.lean"],f"2080 initial columns, {expected_visits} row visits, 17329 terminal conflicts")
     manifest = {"source_sha256":digest(physical), "source_bytes":len(physical), "original_artifact":ARCHIVE_ID,
                 "original_run":ORIGINAL_RUN,"run":os.environ["GITHUB_RUN_ID"], "head":os.environ["GITHUB_SHA"],
-                "records":records, "official_single_file_verdict":False}
+                "records":records, "row_visits":expected_visits, "engine":engine, "official_single_file_verdict":False}
     (stage/"combined-verification.json").write_text(json.dumps(manifest,indent=2)+"\n")
     print("W40_COMBINED_VERIFICATION="+json.dumps(manifest,separators=(",",":")),flush=True)
 
