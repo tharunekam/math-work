@@ -1,0 +1,57 @@
+name: Archive the verified W40 native Lake cache
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-native-archive.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/archive_native_cache.py
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      BRANCH: research/math-fleet/w40
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - name: Verify the original artifact, six sources and all native products
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/actions"
+          gh api "$api/artifacts/15902734795" > "$RUNNER_TEMP/artifact.json"
+          gh api "$api/jobs/145456256246" > "$RUNNER_TEMP/job.json"
+          gh api "$api/artifacts/15902734795/zip" > "$RUNNER_TEMP/native.zip"
+          python3 "$PACKET/hosted/archive_native_cache.py" "$RUNNER_TEMP/native.zip" "$RUNNER_TEMP/artifact.json" "$RUNNER_TEMP/job.json" "$RUNNER_TEMP/authenticated"
+      - name: Add only verified files to the current worker branch tip
+        run: |
+          set -euo pipefail
+          target="$PACKET/hosted/native-lake/complete"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4 5 6; do
+            git fetch -q --no-tags --depth=1 origin "refs/heads/$BRANCH"
+            git checkout --quiet --detach FETCH_HEAD
+            mkdir -p "$target"
+            for file in "$RUNNER_TEMP/authenticated"/*; do
+              dest="$target/$(basename "$file")"
+              if git cat-file -e "HEAD:$dest" 2>/dev/null; then
+                git show "HEAD:$dest" | cmp - "$file" || { echo "Existing file differs: $dest"; exit 1; }
+              else
+                cp -- "$file" "$dest"
+                git add -- "$dest"
+              fi
+            done
+            if git diff --cached --quiet; then echo 'Verified native cache already tracked'; exit 0; fi
+            git commit -m 'Erdos107: archive genuine six-module Lake cache and passing native receipts; 0 proof sorry'
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+            sleep "$attempt"
+          done
+          exit 1

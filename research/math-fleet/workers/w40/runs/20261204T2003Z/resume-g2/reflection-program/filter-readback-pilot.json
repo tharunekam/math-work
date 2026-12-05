@@ -1,0 +1,47 @@
+{
+  "pairs": 1899,
+  "groups": 64,
+  "source_bytes": 400000,
+  "source_sha256": "c454d9e1fcbb562a727e4ea22635d25ee448d3e453b0e4cc18fe263db8887327",
+  "archive_sha256": "4917f06131f1f0cd115ad972ede551fb45631b91a2148b7672886eb12b4dbb35",
+  "selected_u16_stream_bytes": 2947496,
+  "selected_u16_stream_sha256": "dbfbac23f3e0cc594cf61ecabe31f3a805b838aeaf697edac02b1bf3fc38980a",
+  "native_full_readback": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-s",
+      "131072",
+      "--run",
+      "FilterReadback.lean"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "",
+    "seconds": 18.554
+  },
+  "kernel_pilot": {
+    "command": [
+      "/workspace/scratch/2f9ad24c3535/checker_env/lean-4.33.1-linux/bin/lean",
+      "-j1",
+      "-DElab.async=false",
+      "-s",
+      "131072",
+      "-o",
+      "FilteredPilot.olean",
+      "FilteredPilot.lean"
+    ],
+    "exit": 0,
+    "stdout": "'W40FilteredPilot.verified' depends on axioms: [propext, Quot.sound]\n'W40FilteredPilot.pair26_263' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "stderr": "",
+    "seconds": 8.69
+  },
+  "pilot_pair": [
+    26,
+    263
+  ],
+  "pilot_group": 36,
+  "filtered_clause_count": 663,
+  "pilot_source_sha256": "89e460278964cd191244c7ea4547daaf01d7f0834c3a6d6ef32c5ff292360e8f",
+  "object_sha256": "657616ce52b7fa9f10c8afe9ad3682acd118460e59c55ed621a75d98bbca4e12"
+}

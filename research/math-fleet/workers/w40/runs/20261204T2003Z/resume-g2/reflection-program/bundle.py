@@ -77,7 +77,7 @@ def main():
         lines+=['def trees := #['+','.join('trees'+str(j//24) for j in range(0,len(rows),24))+']',f'end W40Bundles{k}']
         src=('\n'.join(lines)+'\n').encode();(work/f'Bundle{k}.lean').write_bytes(src)
         rec=dict(groups=k,shared_clauses=sum(x[2] for x in bases),smallest=min(x[2] for x in bases),largest=max(x[2] for x in bases),
-                 assignment_probe_upper_bound=sum(x[1]*x[2] for x in bases),lean_data_bytes=len(src),
+                 one_sweep_clause_visits=sum(x[1]*x[2] for x in bases),lean_data_bytes=len(src),
                  lean_data_sha256=sha256(src).hexdigest(),seconds=round(monotonic()-begin,3))
         print(rec,flush=True);report.append(rec)
     (HERE/'bundle-size.json').write_text(json.dumps(report,indent=2)+'\n')
