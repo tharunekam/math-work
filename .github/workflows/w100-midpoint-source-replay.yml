@@ -71,6 +71,7 @@ jobs:
           cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
           cp generated/source-reachability.json results/
           echo "65f0cf524a52706331ca0497c579407a96669ea6ccd527a18a0e82a20cb81a33  formal/CatalogSolution.lean" | sha256sum -c -
+          cmp "work/$GRAPH/candidate/arxiv-2609.07551.lean" formal/CatalogSolution.lean
           sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
           wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
           (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)
@@ -100,10 +101,7 @@ jobs:
         run: |
           set -euo pipefail
           cd formal
-          cp CatalogSolution.lean CatalogAxiomAudit.lean
-          printf '\n#print axioms OMA.solution\n' >> CatalogAxiomAudit.lean
-          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; timeout 2400 lean --json CatalogAxiomAudit.lean' > ../results/combined.jsonl || { head -c 25000 ../results/combined.jsonl; exit 1; }
-          tail -c 4000 ../results/combined.jsonl
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; python "../work/$GRAPH/catalog_rooted_audit.py" CatalogSolution.lean ../results'
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
