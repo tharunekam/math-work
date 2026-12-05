@@ -151,8 +151,8 @@ theorem registered_of_component_columns {X : Family m} (label : Face m → Fin b
             by_contra diff
             exact out (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,deg,diff⟩))
           have ki : k=i := sk.symm.trans same
-          subst k
-          simp [g,hk]
+          have ihit : insert j s∈P i := ki ▸ hk
+          simp only [g,if_pos ihit]
       intro t hit
       have val := injective_at_mark (v i) (basis i) hg gf t
       simpa [g,hit] using val
