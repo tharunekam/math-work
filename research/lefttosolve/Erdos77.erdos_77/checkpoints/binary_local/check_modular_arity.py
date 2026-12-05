@@ -59,6 +59,10 @@ def check(args):
             print(name, "BLOCKED", blocked, flush=True)
             continue
         declarations = re.findall(r"^#print axioms (\S+)\s*$", module, re.M)
+        if name == "RamseyBounds":
+            if digest(data) != "355fa2e3893b64436b071f82b222f5b50ab000afcf47703f6ed3fbc2894353f1":
+                raise ValueError("Unexpected RamseyBounds source")
+            declarations = ["Erdos77Bounds." + declaration for declaration in declarations]
         if len(set(declarations)) != expected or len(declarations) != expected:
             raise ValueError(f"{name}: incorrect number of declarations")
         obj = build / (name + ".olean")
