@@ -74,6 +74,8 @@ def audit(seed):
         with zipfile.ZipFile(io.BytesIO(archive)) as zf:
             row["archive_members"] = [{"name": f.filename, "bytes": f.file_size, "sha256": sha(zf.read(f))} for f in zf.infolist()]
             assert zf.namelist().count("verdict.json") == 1, "missing or ambiguous verdict.json"
+            row["archived_pr_number"] = int(zf.read("pr.txt").decode("ascii").strip())
+            assert row["archived_pr_number"] == number, "archived PR number mismatch"
             member = zf.read("verdict.json")
         verdict = json.loads(member)
         row.update({"archive_zip_base64": base64.b64encode(archive).decode(), "archive_bytes": len(archive),
