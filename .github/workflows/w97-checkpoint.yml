@@ -55,14 +55,29 @@ jobs:
           state = json.loads(pathlib.Path(path).read_text())
           operation = state.get("registry_action", "heartbeat")
           assert operation in {"claim", "heartbeat", "release"}
-          assert state["generation"] == 18 and state["run_id"] == "w97-row-rank-20261205"
+          assert type(state["generation"]) is int and state["generation"] >= 18
+          assert state["worker"] == "w97" and state["branch"] == "research/math-fleet/w97"
+          assert state["run_id"].startswith("w97-")
           target = "Erdos592.erdos_592"
           assert state["problem_id"] == target
           action = dict(op=operation, task=target, track="lefttosolve", run_id=state["run_id"],
-                        generation=18, now=datetime.datetime.now(datetime.UTC).isoformat(),
+                        generation=state["generation"], now=datetime.datetime.now(datetime.UTC).isoformat(),
                         checkpoint=dict(commit=os.environ["GITHUB_SHA"], path=path))
+          before = json.loads((directory/"modern.json").read_text())["tasks"]["lefttosolve:"+target]
+          same = before["generation"] == state["generation"] and before["run_id"] == state["run_id"]
+          expiry = before.get("expires_at")
+          active = bool(expiry and datetime.datetime.fromisoformat(expiry.replace("Z", "+00:00")) > datetime.datetime.now(datetime.UTC))
+          applied = same and ((operation == "claim" and active) or
+                      (before.get("checkpoint") == action["checkpoint"] and
+                       ((operation == "release" and expiry is None) or (operation == "heartbeat" and active))))
+          if applied:
+              (directory/"already-applied").touch()
+          elif operation == "claim":
+              assert state["generation"] == before["generation"] + 1
+              assert state["run_id"] != before["run_id"]
           (directory/"action.json").write_text(json.dumps(action))
           PYTHON
+            if test -f "$run_dir/already-applied"; then exit 0; fi
             python3 "$run_dir/planner.py" --state "$run_dir/modern.json" --legacy-state "$run_dir/legacy.json" \
               --action "$run_dir/action.json" --head "$modern" --blob "$(git rev-parse "$modern:$modern_path")" \
               --legacy-head "$legacy" --legacy-blob "$(git rev-parse "$legacy:$legacy_path")" > "$run_dir/proposal.json"
@@ -72,7 +87,8 @@ jobs:
           proposal = json.loads((directory/"proposal.json").read_text())
           assert proposal["changed"] and proposal["task"] == "lefttosolve:Erdos592.erdos_592"
           row = json.loads(proposal["content"])["tasks"][proposal["task"]]
-          assert row["generation"] == 18 and row["run_id"] == "w97-row-rank-20261205"
+          action = json.loads((directory/"action.json").read_text())
+          assert row["generation"] == action["generation"] and row["run_id"] == action["run_id"]
           (directory/"new.json").write_bytes(proposal["content"].encode())
           print(proposal["new_blob"])
           PYTHON
