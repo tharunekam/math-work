@@ -1,0 +1,29 @@
+name: W104 degree 60 independent exhaustive replay
+on:
+  push:
+    branches: ['research/math-fleet/w104']
+    paths:
+      - '.github/workflows/w104-degree60.yml'
+      - 'research/math-fleet/workers/w104/runs/degree60/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  classify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regenerate and independently verify both classifications
+        shell: bash
+        run: |
+          set -o pipefail
+          bash research/math-fleet/workers/w104/runs/degree60/run.sh "$RUNNER_TEMP/w104-degree60" 2>&1 | tee "$RUNNER_TEMP/w104-degree60.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w104-degree60-certificates
+          path: |
+            ${{ runner.temp }}/w104-degree60/evidence/
+            ${{ runner.temp }}/w104-degree60.log
+          retention-days: 30
