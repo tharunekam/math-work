@@ -42,9 +42,11 @@ function checkColoring(colors) {
     }
   }
   function endpointBudget(vertices, span) {
-    const n = vertices + 3;
-    const chooseFour = n * (n - 1) * (n - 2) * (n - 3) / 24;
-    return 3 * vertices * span - 2 * (chooseFour - vertices);
+    let loss = 0;
+    for (let j = 1; j <= vertices; j++) {
+      loss += j + j * (j * (j - 1) / 2) - 1;
+    }
+    return 3 * vertices * span - 2 * loss;
   }
   let positiveCorrections = 0;
   for (const [displacement, counts] of records) {
@@ -60,8 +62,8 @@ function checkColoring(colors) {
     const t = BigInt(displacement);
     const size = BigInt(m);
     const denominator = 2n * d + t;
-    if (12n * BigInt(total) * denominator ** 5n
-        > (36n * d + 1n) * size * denominator ** 4n - size ** 4n * t ** 4n) {
+    if (4n * BigInt(total) * denominator ** 5n
+        > (12n * d + 1n) * size * denominator ** 4n - size ** 4n * t ** 4n) {
       throw new Error("Normalized critical-density inequality fails");
     }
     if (size ** 3n * t ** 4n > denominator ** 4n) positiveCorrections++;
