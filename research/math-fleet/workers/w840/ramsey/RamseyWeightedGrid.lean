@@ -6,7 +6,7 @@ namespace Erdos77WeightedCells
 
 open Finset Erdos77CellRules Erdos77Rules
 
-theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq W]
+theorem weighted_rectangle_in_label {V W A : Type*} [DecidableEq V] [DecidableEq W]
     (G : SimpleGraph V) (H : SimpleGraph W) (lab : V×W→A)
     (f : A→A→Bool→Bool→Bool) (a : A) (c : Bool) (fixed : f a a c c=c)
     (X : Finset V) (Y : Finset W) (nbr : W→Finset V)
@@ -16,7 +16,7 @@ theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq
     (inside : ∀w∈Y,nbr w⊆X) (same : ∀w∈Y,∀v∈nbr w,lab (v,w)=a)
     (large : ∀w∈Y,C≤(nbr w).card)
     (mass : (B-1)*(X.card.choose t)*(C.choose t)<∑w∈Y,(nbr w).card.choose t) :
-    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e ∧ (∀ z, lab (e z) = a) :=by
   classical
   obtain ⟨E,_,eg,many⟩:=clique_with_weighted_columns (shade G c) X Y nbr ht rowR
     (opposite_free G gr gb c) inside large mass
@@ -31,7 +31,7 @@ theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq
       exact same (q j) z.1 (p i) (z.2 (points_mem E eg.card_eq i))
     have pg:=points_color G c eg
     have qh:=points_color H c dh
-    refine ⟨e,?_⟩
+    refine ⟨e,?_,fun z => fill z.1 z.2⟩
     rintro ⟨i,j⟩ ⟨i',j'⟩ ne
     change gridRule (colorOf G) (colorOf H) (f (lab (p i,q j)) (lab (p i',q j'))) (p i,q j) (p i',q j')=c
     rw [fill,fill]
@@ -47,7 +47,22 @@ theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq
       · rw [if_neg (fun z=>second (q.injective z)),pg i i' first,qh j j' second,fixed]
   · exact ((opposite_free H hr hb c) D bad).elim
 
-theorem arbitrary_cell_atom_weighted {Label : Type*} [DecidableEq Label] (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
+theorem diagonal_rectangle_weighted {V W A : Type*} [DecidableEq V] [DecidableEq W]
+    (G : SimpleGraph V) (H : SimpleGraph W) (lab : V×W→A)
+    (f : A→A→Bool→Bool→Bool) (a : A) (c : Bool) (fixed : f a a c c=c)
+    (X : Finset V) (Y : Finset W) (nbr : W→Finset V)
+    {t s k C B : ℕ} (ht : t≤C) (rowR : SimpleGraph.classicalRamsey t k≤C)
+    (colR : SimpleGraph.classicalRamsey s k≤B)
+    (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k) (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (inside : ∀w∈Y,nbr w⊆X) (same : ∀w∈Y,∀v∈nbr w,lab (v,w)=a)
+    (large : ∀w∈Y,C≤(nbr w).card)
+    (mass : (B-1)*(X.card.choose t)*(C.choose t)<∑w∈Y,(nbr w).card.choose t) :
+    ∃e : Fin t×Fin s↪V×W,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+  obtain ⟨e, hit, _⟩ := weighted_rectangle_in_label G H lab f a c fixed X Y nbr ht rowR colR
+    gr gb hr hb inside same large mass
+  exact ⟨e, hit⟩
+
+theorem weighted_grid_in_label {Label : Type*} [DecidableEq Label] (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
     (small : 2*q*L≤N) (ht : t+1≤A) (hA : A≤L)
     (rowR : SimpleGraph.classicalRamsey (t+1) k≤A) (colR : SimpleGraph.classicalRamsey s k≤B)
     (disjoint : B+((t+1)-1)*s≤L)
@@ -56,7 +71,7 @@ theorem arbitrary_cell_atom_weighted {Label : Type*} [DecidableEq Label] (N q k 
     (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
     (lab : Fin N×Fin N→Label) (f : Label→Label→Bool→Bool→Bool) (a : Label)
     (density : N*N ≤ q*(∑ w : Fin N, (univ.filter (fun v : Fin N => lab (v,w)=a)).card)) :
-    ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+    ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e ∧ (∀ z, lab (e z) = a) :=by
   classical
   let col (a : Label) (w : Fin N):=univ.filter (fun v=>lab (v,w)=a)
   let row (a : Label) (v : Fin N):=univ.filter (fun w=>lab (v,w)=a)
@@ -77,18 +92,32 @@ theorem arbitrary_cell_atom_weighted {Label : Type*} [DecidableEq Label] (N q k 
     have weight := density_forces_binomial_sum N q L t
       ((B-1)*(N.choose (t+1))*(A.choose (t+1))) (fun w => (col a w).card)
       small frequent mass
-    refine ⟨c, diagonal_rectangle_weighted G H lab f a c fixed univ heavy (col a)
+    refine ⟨c, weighted_rectangle_in_label G H lab f a c fixed univ heavy (col a)
       ht rowR colR gr gb hr hb (fun _ _ => subset_univ _)
       (fun _ _ _ hv => (mem_filter.mp hv).2) ?_ ?_⟩
     · intro w hw
       exact hA.trans (Nat.le_trans (Nat.le_succ L) (mem_filter.mp hw).2)
     · simpa only [card_univ, Fintype.card_fin] using weight
-  · exact ⟨d,row_book G H lab f a c d constant X (row a) (rowR.trans (hA.trans manyX))
+  · exact ⟨d,row_book_on_atom G H lab f a c d constant X (row a) (rowR.trans (hA.trans manyX))
       (fun v hv=>(Nat.add_le_add_right colR _).trans (roomX v hv)) gr gb hr hb
       (fun _ _ _ hw=>(mem_filter.mp hw).2)⟩
-  · exact ⟨d,column_book G H lab f a c d constant Y (col a) (rowR.trans (hA.trans manyY))
+  · exact ⟨d,column_book_on_atom G H lab f a c d constant Y (col a) (rowR.trans (hA.trans manyY))
       (fun w hw=>(Nat.add_le_add_right colR _).trans (roomY w hw)) gr gb hr hb
       (fun _ _ _ hv=>(mem_filter.mp hv).2)⟩
+
+theorem arbitrary_cell_atom_weighted {Label : Type*} [DecidableEq Label] (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
+    (small : 2*q*L≤N) (ht : t+1≤A) (hA : A≤L)
+    (rowR : SimpleGraph.classicalRamsey (t+1) k≤A) (colR : SimpleGraph.classicalRamsey s k≤B)
+    (disjoint : B+((t+1)-1)*s≤L)
+    (mass : 2*q*((B-1)*(N.choose (t+1))*(A.choose (t+1)))*(t+1)<(N*N)*L.choose t)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N×Fin N→Label) (f : Label→Label→Bool→Bool→Bool) (a : Label)
+    (density : N*N ≤ q*(∑ w : Fin N, (univ.filter (fun v : Fin N => lab (v,w)=a)).card)) :
+    ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
+  obtain ⟨c,e,hit,_⟩ := weighted_grid_in_label N q k t s A B L pos qp small ht hA rowR colR
+    disjoint mass G H gr gb hr hb lab f a density
+  exact ⟨c,e,hit⟩
 
 theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0<q)
     (small : 2*q*L≤N) (ht : t+1≤A) (hA : A≤L)
@@ -101,7 +130,6 @@ theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0
     ∃c,∃e : Fin (t+1)×Fin s↪Fin N×Fin N,mono (cellRule (colorOf G) (colorOf H) lab f) c e :=by
   classical
   let col (a : Fin q) (w : Fin N):=univ.filter (fun v=>lab (v,w)=a)
-  let row (a : Fin q) (v : Fin N):=univ.filter (fun w=>lab (v,w)=a)
   let freq (a : Fin q):=∑w,(col a w).card
   have partition (w : Fin N) : N=∑a,(col a w).card :=by
     simpa only [col,card_univ,Fintype.card_fin] using
@@ -116,7 +144,7 @@ theorem arbitrary_cell_grid_weighted (N q k t s A B L : ℕ) (pos : 0<N) (qp : 0
   obtain ⟨a,_,maximal⟩:=exists_max_image univ freq populated
   have frequent : N*N≤q*(freq a) :=by
     rw [total]
-    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul] using
+    simpa only [sum_const,card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_id] using
       sum_le_sum (s:=univ) (fun b hb=>maximal b hb)
   exact arbitrary_cell_atom_weighted N q k t s A B L pos qp small ht hA rowR colR disjoint mass
     G H gr gb hr hb lab f a frequent
@@ -126,3 +154,5 @@ end Erdos77WeightedCells
 #print axioms Erdos77WeightedCells.diagonal_rectangle_weighted
 #print axioms Erdos77WeightedCells.arbitrary_cell_grid_weighted
 #print axioms Erdos77WeightedCells.arbitrary_cell_atom_weighted
+#print axioms Erdos77WeightedCells.weighted_rectangle_in_label
+#print axioms Erdos77WeightedCells.weighted_grid_in_label

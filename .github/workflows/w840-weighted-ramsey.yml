@@ -2,13 +2,16 @@ name: Verify the degree-weighted Ramsey cell obstruction at the 191 threshold
 on:
   push:
     branches: [research/math-fleet/w840]
-    paths: ['.github/workflows/w840-weighted-ramsey.yml', 'research/math-fleet/workers/w840/ramsey/*.lean', 'research/math-fleet/workers/w840/ramsey/verify_weighted.py']
+    paths: ['.github/workflows/w840-weighted-ramsey.yml', 'research/math-fleet/workers/w840/ramsey/*.lean', 'research/math-fleet/workers/w840/ramsey/dependencies/*.lean', 'research/math-fleet/workers/w840/ramsey/verify_weighted.py']
 permissions:
   contents: read
 jobs:
   verify:
     runs-on: windows-2022
     timeout-minutes: 230
+    env:
+      PYTHONUTF8: '1'
+      PYTHONIOENCODING: utf-8
     defaults:
       run:
         shell: bash

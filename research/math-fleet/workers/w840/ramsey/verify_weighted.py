@@ -17,7 +17,7 @@ W840 = "research/math-fleet/workers/w840/ramsey/"
 OLDER = {"BinaryFibers", "RamseyTripleEnergy", "BinaryGraphCaps", "BinaryBent", "BinaryTripleException"}
 EXTERNAL = {"Mathlib", "Std", "Lean", "Init", "Batteries", "Aesop"}
 LOCAL = ["RamseyWeightedIncidence", "RamseyWeightedGrid", "RamseyWeightedOrder",
-         "RamseyWeightedFortyOne", "RamseyWeightedExponent"]
+         "RamseyWeightedFortyOne", "RamseyWeightedExponent", "RamseyWeightedNoise"]
 
 def git(checkout, *args):
     return subprocess.check_output(["git", "-C", str(HERE / checkout), *args])
@@ -25,6 +25,8 @@ def git(checkout, *args):
 def locate(name):
     if name in LOCAL:
         return "patch", W840 + name + ".lean"
+    if name in {"RamseyCellDensity", "RamseyCellGrid"}:
+        return "patch", W840 + "dependencies/" + name + ".lean"
     if name == "Support":
         return "pre", BASE + "Support.lean"
     if name in OLDER:
@@ -53,6 +55,10 @@ def stage():
         data = git(folder, "show", "HEAD:" + path)
         oid = git(folder, "rev-parse", "HEAD:" + path).decode().strip()
         assert sha1(f"blob {len(data)}\0".encode() + data).hexdigest() == oid
+        corrected = {"RamseyCellDensity": "129127d666d6f7cae9060a770e7873cc5e4e1a78",
+                     "RamseyCellGrid": "e46c554497c57e6ca0d3d666b3b1e05e8145dfcb"}
+        if name in corrected:
+            assert oid == corrected[name]
         source = data.decode()
         dependencies = [n for n in re.findall(r"(?m)^import (\w+)\s*$", source) if n not in EXTERNAL]
         for dependency in dependencies:

@@ -84,6 +84,20 @@ theorem order_forces_weighted_grid (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < 
   exact arbitrary_cell_grid_weighted N q k t s A B L pos qp small ht hA rowR colR disjoint mass
     G H gr gb hr hb lab f
 
+theorem order_forces_grid_in_label {Label : Type*} [DecidableEq Label] (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
+    (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
+    (colR : SimpleGraph.classicalRamsey s k ≤ B)
+    (size : (4*q)^(t+1) * (A.choose (t+1)) * (B+t*s+A+2*(t+1)) ≤ N)
+    (G H : SimpleGraph (Fin N)) (gr : G.CliqueFree k) (gb : Gᶜ.CliqueFree k)
+    (hr : H.CliqueFree k) (hb : Hᶜ.CliqueFree k)
+    (lab : Fin N × Fin N → Label) (f : Label → Label → Bool → Bool → Bool) (a : Label)
+    (density : N*N ≤ q*(∑ w : Fin N, (Finset.univ.filter (fun v : Fin N => lab (v,w)=a)).card)) :
+    ∃ c, ∃ e : Fin (t+1) × Fin s ↪ Fin N × Fin N,
+      mono (cellRule (colorOf G) (colorOf H) lab f) c e ∧ (∀ z, lab (e z) = a) := by
+  obtain ⟨L, pos, small, hA, disjoint, mass⟩ := weighted_size_supplies N q t s A B qp Bp ht size
+  exact weighted_grid_in_label N q k t s A B L pos qp small ht hA rowR colR disjoint mass
+    G H gr gb hr hb lab f a density
+
 theorem order_forces_weighted_atom {Label : Type*} [DecidableEq Label] (N q k t s A B : ℕ) (qp : 0 < q) (Bp : 0 < B)
     (ht : t + 1 ≤ A) (rowR : SimpleGraph.classicalRamsey (t + 1) k ≤ A)
     (colR : SimpleGraph.classicalRamsey s k ≤ B)
@@ -103,3 +117,4 @@ end Erdos77WeightedCells
 #print axioms Erdos77WeightedCells.order_forces_weighted_grid
 #print axioms Erdos77WeightedCells.weighted_size_supplies
 #print axioms Erdos77WeightedCells.order_forces_weighted_atom
+#print axioms Erdos77WeightedCells.order_forces_grid_in_label

@@ -37,7 +37,7 @@ theorem retained_degree_mass (N q L : ℕ) (d : Fin N → ℕ)
       card_le_card (filter_subset (fun w : Fin N => ¬ L + 1 ≤ d w) univ)
   have sum_bound : (∑ w ∈ light, d w) ≤ N * L := by
     exact (show (∑ w ∈ light, d w) ≤ light.card * L by
-      simpa only [sum_const, nsmul_eq_mul] using sum_le_sum each).trans (Nat.mul_le_mul_right L size)
+      simpa only [sum_const, nsmul_eq_mul, Nat.cast_id] using sum_le_sum each).trans (Nat.mul_le_mul_right L size)
   have light_bound := Nat.mul_le_mul_left q sum_bound
   have budget := Nat.mul_le_mul_right N threshold
   rw [← split] at density
