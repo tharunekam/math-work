@@ -2037,7 +2037,7 @@ private theorem moves_valid : moves.all (fun v => decide
 
 private theorem relabel_bound (m : ℕ) (p : List ℕ) : relabel m p < 2^p.length := by
   induction p with
-  | nil => decide
+  | nil => exact Nat.zero_lt_one
   | cons i tail ih =>
     simp only [relabel, List.length_cons, pow_succ]
     split <;> omega
@@ -2055,7 +2055,7 @@ private theorem relabel_high (m : ℕ) (p : List ℕ) :
   induction p with
   | nil => rfl
   | cons i tail ih =>
-    simp only [List.map_cons, relabel, ih, high, Nat.testBit_shiftRight, Nat.add_comm]
+    simp only [List.map_cons, relabel, ih, high, Nat.testBit_shiftRight]
 
 private def highAccepted (q : ℕ) : Bool :=
   !(highQuads.all (goodQuad q)) || !(moves.all (fun v => decide (q ≤ relabel q v.highBits))) ||
