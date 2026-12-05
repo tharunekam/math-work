@@ -1,5 +1,8 @@
-import RetainedRootGeometry
-import RetainedSixClassification
+module
+public import RetainedRootGeometry
+public import RetainedSixPublicClassification
+
+public section
 
 namespace Erdos132.RetainedJoinedGeometry
 
@@ -7,7 +10,7 @@ open Erdos132.PlanarGram Erdos132.Coverage
 open OMA.S_erdos_132 (rareDistances)
 
 theorem checked_joins : RetainedRootGeometry.RetainedJoins :=
-  RetainedSixClassification.classify
+  RetainedSixPublicClassification.classify
 
 theorem classify (roots : ProfileGeometry.RootCoverage) (exclude : TenCatalogueConclusion.Exclusions)
     (reject : RetainedRootGeometry.ImpossibleRoots) : TenDeletionGeometry.NineClassification :=

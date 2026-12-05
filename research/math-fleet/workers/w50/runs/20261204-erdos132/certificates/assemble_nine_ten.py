@@ -177,7 +177,9 @@ def main(path, dest, packet, retained_join=False):
     env = os.environ.copy()
     mathlib = [str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
     env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), *mathlib])
-    modules = ("RetainedJoinedGeometry",) if retained_join else ("RetainedRootAssembly", "NineTenComplete")
+    public_modules = ("RetainedSixPublicClassification", "RetainedSixPublicIsolated")
+    geometry = ("RetainedJoinedGeometry",) if retained_join else ("RetainedRootAssembly", "NineTenComplete")
+    modules = public_modules + geometry
     for name in modules:
         source = dest/(name+".lean")
         shutil.copyfile(packet/"certificates/integration"/source.name, source)
