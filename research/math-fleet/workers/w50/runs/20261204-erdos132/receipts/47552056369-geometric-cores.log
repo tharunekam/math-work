@@ -1,0 +1,759 @@
+﻿2026-12-05T18:48:42.4045014Z Current runner version: '2.338.2'
+2026-12-05T18:48:42.4071448Z ##[group]Runner Image Provisioner
+2026-12-05T18:48:42.4072341Z Hosted Compute Agent
+2026-12-05T18:48:42.4073103Z Version: 20261111.635
+2026-12-05T18:48:42.4073765Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T18:48:42.4074494Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T18:48:42.4075315Z Worker ID: {b8a4d10c-bfa8-4074-a4d0-b462239883e9}
+2026-12-05T18:48:42.4076047Z Region: eastus
+2026-12-05T18:48:42.4076657Z Cloud: Azure
+2026-12-05T18:48:42.4077239Z ##[endgroup]
+2026-12-05T18:48:42.4078861Z ##[group]Operating System
+2026-12-05T18:48:42.4079623Z Ubuntu
+2026-12-05T18:48:42.4080173Z 22.04.5
+2026-12-05T18:48:42.4081311Z LTS
+2026-12-05T18:48:42.4082026Z ##[endgroup]
+2026-12-05T18:48:42.4082628Z ##[group]Runner Image
+2026-12-05T18:48:42.4083321Z Image: ubuntu-22.04
+2026-12-05T18:48:42.4083928Z Version: 20261129.378.1
+2026-12-05T18:48:42.4085309Z Included Software: https://github.com/actions/runner-images/blob/ubuntu22/20261129.378/images/ubuntu/Ubuntu2204-Readme.md
+2026-12-05T18:48:42.4086914Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu22%2F20261129.378
+2026-12-05T18:48:42.4087980Z ##[endgroup]
+2026-12-05T18:48:42.4089151Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T18:48:42.4091745Z Contents: read
+2026-12-05T18:48:42.4092376Z Metadata: read
+2026-12-05T18:48:42.4093054Z ##[endgroup]
+2026-12-05T18:48:42.4095206Z Secret source: Actions
+2026-12-05T18:48:42.4096384Z Cache mode: write
+2026-12-05T18:48:42.4097352Z Prepare workflow directory
+2026-12-05T18:48:42.4432067Z Prepare all required actions
+2026-12-05T18:48:42.4501976Z Getting action download info
+2026-12-05T18:48:42.6596554Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T18:48:42.8973721Z Complete job name: lean
+2026-12-05T18:48:42.9938001Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T18:48:42.9939076Z with:
+2026-12-05T18:48:42.9939550Z   path: evidence
+2026-12-05T18:48:42.9940021Z   persist-credentials: false
+2026-12-05T18:48:42.9944153Z   sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+research/math-fleet/workers/w50/runs/20261204-erdos132/six
+research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+cleanup/issue84-divisor-density-proof-review/checker
+
+2026-12-05T18:48:42.9948299Z   repository: tharunekam/math-work
+2026-12-05T18:48:42.9952343Z   token: ***
+2026-12-05T18:48:42.9952819Z   ssh-strict: true
+2026-12-05T18:48:42.9953267Z   ssh-user: git
+2026-12-05T18:48:42.9953704Z   clean: true
+2026-12-05T18:48:42.9954164Z   sparse-checkout-cone-mode: true
+2026-12-05T18:48:42.9954695Z   fetch-depth: 1
+2026-12-05T18:48:42.9955134Z   fetch-tags: false
+2026-12-05T18:48:42.9955579Z   show-progress: true
+2026-12-05T18:48:42.9956028Z   lfs: false
+2026-12-05T18:48:42.9956445Z   submodules: false
+2026-12-05T18:48:42.9956902Z   set-safe-directory: true
+2026-12-05T18:48:42.9957433Z   allow-unsafe-pr-checkout: false
+2026-12-05T18:48:42.9958246Z ##[endgroup]
+2026-12-05T18:48:43.2157262Z Syncing repository: tharunekam/math-work
+2026-12-05T18:48:43.2159720Z ##[group]Getting Git version info
+2026-12-05T18:48:43.2160602Z Working directory is '/home/runner/work/math-work/math-work/evidence'
+2026-12-05T18:48:43.2162288Z [command]/usr/bin/git version
+2026-12-05T18:48:43.2221264Z git version 2.56.1
+2026-12-05T18:48:43.2241823Z ##[endgroup]
+2026-12-05T18:48:43.2255977Z Temporarily overriding HOME='/home/runner/work/_temp/6063130e-30f8-4bed-abb9-088308ed29a5' before making global git config changes
+2026-12-05T18:48:43.2257545Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:48:43.2260633Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-05T18:48:43.2329295Z ##[group]Initializing the repository
+2026-12-05T18:48:43.2334219Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/evidence
+2026-12-05T18:48:43.2437714Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T18:48:43.2439366Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T18:48:43.2440656Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T18:48:43.2441938Z hint: call:
+2026-12-05T18:48:43.2442500Z hint:
+2026-12-05T18:48:43.2443208Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T18:48:43.2444078Z hint:
+2026-12-05T18:48:43.2444868Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T18:48:43.2446147Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T18:48:43.2447185Z hint:
+2026-12-05T18:48:43.2447738Z hint: 	git branch -m <name>
+2026-12-05T18:48:43.2448379Z hint:
+2026-12-05T18:48:43.2449235Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T18:48:43.2455777Z Initialized empty Git repository in /home/runner/work/math-work/math-work/evidence/.git/
+2026-12-05T18:48:43.2465945Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T18:48:43.2506014Z ##[endgroup]
+2026-12-05T18:48:43.2506873Z ##[group]Disabling automatic garbage collection
+2026-12-05T18:48:43.2509532Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T18:48:43.2542679Z ##[endgroup]
+2026-12-05T18:48:43.2543535Z ##[group]Setting up auth
+2026-12-05T18:48:43.2548950Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:48:43.2582229Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:48:43.2951191Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:48:43.2987207Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:48:43.3243253Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:48:43.3280366Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:48:43.3536220Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T18:48:43.3578761Z ##[endgroup]
+2026-12-05T18:48:43.3580435Z ##[group]Fetching the repository
+2026-12-05T18:48:43.3590640Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +3e87267a31b51d8ca743f39dba9d2c19f587c802:refs/remotes/origin/research/math-fleet/w50
+2026-12-05T18:48:43.5689129Z From https://github.com/tharunekam/math-work
+2026-12-05T18:48:43.5691110Z  * [new ref]         3e87267a31b51d8ca743f39dba9d2c19f587c802 -> origin/research/math-fleet/w50
+2026-12-05T18:48:43.5697999Z ##[endgroup]
+2026-12-05T18:48:43.5699139Z ##[group]Determining the checkout info
+2026-12-05T18:48:43.5700578Z ##[endgroup]
+2026-12-05T18:48:43.5701723Z ##[group]Setting up sparse checkout
+2026-12-05T18:48:43.5710009Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w50/runs/20261204-erdos132/finite research/math-fleet/workers/w50/runs/20261204-erdos132/certificates research/math-fleet/workers/w50/runs/20261204-erdos132/diameter research/math-fleet/workers/w50/runs/20261204-erdos132/lines research/math-fleet/workers/w50/runs/20261204-erdos132/incidence research/math-fleet/workers/w50/runs/20261204-erdos132/seven research/math-fleet/workers/w50/runs/20261204-erdos132/eight research/math-fleet/workers/w50/runs/20261204-erdos132/six research/math-fleet/workers/w50/runs/20261204-erdos132/checks cleanup/issue84-divisor-density-proof-review/checker
+2026-12-05T18:48:43.5749132Z ##[endgroup]
+2026-12-05T18:48:43.5749933Z ##[group]Checking out the ref
+2026-12-05T18:48:43.5754055Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w50 refs/remotes/origin/research/math-fleet/w50
+2026-12-05T18:48:44.7110642Z Updating files:   0% (1/677)
+2026-12-05T18:48:44.7116529Z Updating files:   1% (7/677)
+2026-12-05T18:48:44.7126185Z Updating files:   2% (14/677)
+2026-12-05T18:48:44.7131315Z Updating files:   3% (21/677)
+2026-12-05T18:48:44.7143740Z Updating files:   4% (28/677)
+2026-12-05T18:48:44.7148504Z Updating files:   5% (34/677)
+2026-12-05T18:48:44.7157456Z Updating files:   6% (41/677)
+2026-12-05T18:48:44.7162566Z Updating files:   7% (48/677)
+2026-12-05T18:48:44.7166002Z Updating files:   8% (55/677)
+2026-12-05T18:48:44.7169636Z Updating files:   9% (61/677)
+2026-12-05T18:48:44.7173928Z Updating files:  10% (68/677)
+2026-12-05T18:48:44.7375436Z Updating files:  11% (75/677)
+2026-12-05T18:48:44.7575955Z Updating files:  12% (82/677)
+2026-12-05T18:48:44.7678986Z Updating files:  13% (89/677)
+2026-12-05T18:48:44.7684126Z Updating files:  14% (95/677)
+2026-12-05T18:48:44.7688567Z Updating files:  15% (102/677)
+2026-12-05T18:48:44.7693616Z Updating files:  16% (109/677)
+2026-12-05T18:48:44.7703121Z Updating files:  17% (116/677)
+2026-12-05T18:48:44.7709827Z Updating files:  18% (122/677)
+2026-12-05T18:48:44.7723469Z Updating files:  19% (129/677)
+2026-12-05T18:48:44.7728286Z Updating files:  20% (136/677)
+2026-12-05T18:48:44.7731930Z Updating files:  21% (143/677)
+2026-12-05T18:48:44.7737570Z Updating files:  22% (149/677)
+2026-12-05T18:48:44.7767511Z Updating files:  23% (156/677)
+2026-12-05T18:48:44.7785534Z Updating files:  24% (163/677)
+2026-12-05T18:48:44.7815637Z Updating files:  25% (170/677)
+2026-12-05T18:48:44.7826032Z Updating files:  26% (177/677)
+2026-12-05T18:48:44.7834674Z Updating files:  27% (183/677)
+2026-12-05T18:48:44.7856832Z Updating files:  28% (190/677)
+2026-12-05T18:48:44.7867603Z Updating files:  29% (197/677)
+2026-12-05T18:48:44.7871590Z Updating files:  30% (204/677)
+2026-12-05T18:48:44.7878612Z Updating files:  31% (210/677)
+2026-12-05T18:48:44.7894800Z Updating files:  32% (217/677)
+2026-12-05T18:48:44.7900105Z Updating files:  33% (224/677)
+2026-12-05T18:48:44.7905958Z Updating files:  34% (231/677)
+2026-12-05T18:48:44.7910031Z Updating files:  35% (237/677)
+2026-12-05T18:48:44.7914901Z Updating files:  36% (244/677)
+2026-12-05T18:48:44.7921453Z Updating files:  37% (251/677)
+2026-12-05T18:48:44.7927763Z Updating files:  38% (258/677)
+2026-12-05T18:48:44.7943625Z Updating files:  39% (265/677)
+2026-12-05T18:48:44.7947502Z Updating files:  40% (271/677)
+2026-12-05T18:48:44.7956343Z Updating files:  41% (278/677)
+2026-12-05T18:48:44.7960566Z Updating files:  42% (285/677)
+2026-12-05T18:48:44.7965238Z Updating files:  43% (292/677)
+2026-12-05T18:48:44.7969491Z Updating files:  44% (298/677)
+2026-12-05T18:48:44.7975179Z Updating files:  45% (305/677)
+2026-12-05T18:48:44.7979398Z Updating files:  46% (312/677)
+2026-12-05T18:48:44.7983212Z Updating files:  47% (319/677)
+2026-12-05T18:48:44.7987470Z Updating files:  48% (325/677)
+2026-12-05T18:48:44.7991955Z Updating files:  49% (332/677)
+2026-12-05T18:48:44.7995985Z Updating files:  50% (339/677)
+2026-12-05T18:48:44.7999598Z Updating files:  51% (346/677)
+2026-12-05T18:48:44.8003999Z Updating files:  52% (353/677)
+2026-12-05T18:48:44.8007882Z Updating files:  53% (359/677)
+2026-12-05T18:48:44.8011925Z Updating files:  54% (366/677)
+2026-12-05T18:48:44.8015727Z Updating files:  55% (373/677)
+2026-12-05T18:48:44.8019390Z Updating files:  56% (380/677)
+2026-12-05T18:48:44.8024011Z Updating files:  57% (386/677)
+2026-12-05T18:48:44.8027429Z Updating files:  58% (393/677)
+2026-12-05T18:48:44.8031798Z Updating files:  59% (400/677)
+2026-12-05T18:48:44.8036104Z Updating files:  60% (407/677)
+2026-12-05T18:48:44.8039955Z Updating files:  61% (413/677)
+2026-12-05T18:48:44.8044047Z Updating files:  62% (420/677)
+2026-12-05T18:48:44.8048121Z Updating files:  63% (427/677)
+2026-12-05T18:48:44.8052594Z Updating files:  64% (434/677)
+2026-12-05T18:48:44.8056414Z Updating files:  65% (441/677)
+2026-12-05T18:48:44.8060369Z Updating files:  66% (447/677)
+2026-12-05T18:48:44.8064898Z Updating files:  67% (454/677)
+2026-12-05T18:48:44.8069530Z Updating files:  68% (461/677)
+2026-12-05T18:48:44.8073514Z Updating files:  69% (468/677)
+2026-12-05T18:48:44.8077247Z Updating files:  70% (474/677)
+2026-12-05T18:48:44.8081146Z Updating files:  71% (481/677)
+2026-12-05T18:48:44.8085801Z Updating files:  72% (488/677)
+2026-12-05T18:48:44.8089055Z Updating files:  73% (495/677)
+2026-12-05T18:48:44.8092893Z Updating files:  74% (501/677)
+2026-12-05T18:48:44.8097207Z Updating files:  75% (508/677)
+2026-12-05T18:48:44.8101167Z Updating files:  76% (515/677)
+2026-12-05T18:48:44.8105536Z Updating files:  77% (522/677)
+2026-12-05T18:48:44.8109230Z Updating files:  78% (529/677)
+2026-12-05T18:48:44.8114065Z Updating files:  79% (535/677)
+2026-12-05T18:48:44.8118789Z Updating files:  80% (542/677)
+2026-12-05T18:48:44.8123541Z Updating files:  81% (549/677)
+2026-12-05T18:48:44.8128496Z Updating files:  82% (556/677)
+2026-12-05T18:48:44.8133146Z Updating files:  83% (562/677)
+2026-12-05T18:48:44.8138606Z Updating files:  84% (569/677)
+2026-12-05T18:48:44.8142721Z Updating files:  85% (576/677)
+2026-12-05T18:48:44.8148459Z Updating files:  86% (583/677)
+2026-12-05T18:48:44.8151365Z Updating files:  87% (589/677)
+2026-12-05T18:48:44.8156231Z Updating files:  88% (596/677)
+2026-12-05T18:48:44.8160517Z Updating files:  89% (603/677)
+2026-12-05T18:48:44.8164888Z Updating files:  90% (610/677)
+2026-12-05T18:48:44.8170543Z Updating files:  91% (617/677)
+2026-12-05T18:48:44.8176191Z Updating files:  92% (623/677)
+2026-12-05T18:48:44.8180520Z Updating files:  93% (630/677)
+2026-12-05T18:48:44.8184682Z Updating files:  94% (637/677)
+2026-12-05T18:48:44.8187786Z Updating files:  95% (644/677)
+2026-12-05T18:48:44.8192688Z Updating files:  96% (650/677)
+2026-12-05T18:48:44.8196900Z Updating files:  97% (657/677)
+2026-12-05T18:48:44.8200517Z Updating files:  98% (664/677)
+2026-12-05T18:48:44.8205587Z Updating files:  99% (671/677)
+2026-12-05T18:48:44.8207591Z Updating files: 100% (677/677)
+2026-12-05T18:48:44.8209321Z Updating files: 100% (677/677), done.
+2026-12-05T18:48:44.8274224Z Switched to a new branch 'research/math-fleet/w50'
+2026-12-05T18:48:44.8278185Z branch 'research/math-fleet/w50' set up to track 'origin/research/math-fleet/w50'.
+2026-12-05T18:48:44.8298534Z ##[endgroup]
+2026-12-05T18:48:44.8339460Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T18:48:44.8367789Z 3e87267a31b51d8ca743f39dba9d2c19f587c802
+2026-12-05T18:48:44.8377940Z ##[group]Removing auth
+2026-12-05T18:48:44.8383012Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:48:44.8418046Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:48:44.8681317Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:48:44.8705862Z http.https://github.com/.extraheader
+2026-12-05T18:48:44.8714904Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T18:48:44.8750204Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:48:44.9010761Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:48:44.9046157Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:48:44.9303930Z ##[endgroup]
+2026-12-05T18:48:44.9811586Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T18:48:44.9813229Z with:
+2026-12-05T18:48:44.9814201Z   repository: lefttosolve2/open-math-agents
+2026-12-05T18:48:44.9815596Z   ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+2026-12-05T18:48:44.9816893Z   path: upstream
+2026-12-05T18:48:44.9817874Z   persist-credentials: false
+2026-12-05T18:48:44.9819043Z   sparse-checkout-cone-mode: false
+2026-12-05T18:48:44.9820332Z   sparse-checkout: /statements/erdos-132.lean
+2026-12-05T18:48:44.9831709Z   token: ***
+2026-12-05T18:48:44.9832647Z   ssh-strict: true
+2026-12-05T18:48:44.9833586Z   ssh-user: git
+2026-12-05T18:48:44.9834491Z   clean: true
+2026-12-05T18:48:44.9835386Z   fetch-depth: 1
+2026-12-05T18:48:44.9836331Z   fetch-tags: false
+2026-12-05T18:48:44.9837316Z   show-progress: true
+2026-12-05T18:48:44.9838287Z   lfs: false
+2026-12-05T18:48:44.9839184Z   submodules: false
+2026-12-05T18:48:44.9840194Z   set-safe-directory: true
+2026-12-05T18:48:44.9841463Z   allow-unsafe-pr-checkout: false
+2026-12-05T18:48:44.9842617Z ##[endgroup]
+2026-12-05T18:48:45.0749921Z Syncing repository: lefttosolve2/open-math-agents
+2026-12-05T18:48:45.0756157Z ##[group]Getting Git version info
+2026-12-05T18:48:45.0757837Z Working directory is '/home/runner/work/math-work/math-work/upstream'
+2026-12-05T18:48:45.0791388Z [command]/usr/bin/git version
+2026-12-05T18:48:45.0831939Z git version 2.56.1
+2026-12-05T18:48:45.0860727Z ##[endgroup]
+2026-12-05T18:48:45.0867569Z Temporarily overriding HOME='/home/runner/work/_temp/f228a1ce-9254-421b-bd85-5dcfefdab42d' before making global git config changes
+2026-12-05T18:48:45.0871653Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:48:45.0875351Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/upstream
+2026-12-05T18:48:45.0908499Z ##[group]Initializing the repository
+2026-12-05T18:48:45.0913575Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/upstream
+2026-12-05T18:48:45.0958067Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T18:48:45.0962107Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T18:48:45.0965964Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T18:48:45.0968958Z hint: call:
+2026-12-05T18:48:45.0970482Z hint:
+2026-12-05T18:48:45.0972745Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T18:48:45.0975104Z hint:
+2026-12-05T18:48:45.0977269Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T18:48:45.0980626Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T18:48:45.0982592Z hint:
+2026-12-05T18:48:45.0983503Z hint: 	git branch -m <name>
+2026-12-05T18:48:45.0984530Z hint:
+2026-12-05T18:48:45.0986216Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T18:48:45.0989839Z Initialized empty Git repository in /home/runner/work/math-work/math-work/upstream/.git/
+2026-12-05T18:48:45.0993943Z [command]/usr/bin/git remote add origin https://github.com/lefttosolve2/open-math-agents
+2026-12-05T18:48:45.1018294Z ##[endgroup]
+2026-12-05T18:48:45.1021251Z ##[group]Disabling automatic garbage collection
+2026-12-05T18:48:45.1022829Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T18:48:45.1059441Z ##[endgroup]
+2026-12-05T18:48:45.1062365Z ##[group]Setting up auth
+2026-12-05T18:48:45.1065800Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:48:45.1100563Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:48:45.1425322Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:48:45.1460015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:48:45.1715395Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:48:45.1751267Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:48:45.2005996Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T18:48:45.2047305Z ##[endgroup]
+2026-12-05T18:48:45.2049010Z ##[group]Fetching the repository
+2026-12-05T18:48:45.2057452Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin b23e288fd2c864868bba6ea8c86c6627b1c3b482
+2026-12-05T18:48:55.2656296Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-05T18:48:55.2657401Z  * branch            b23e288fd2c864868bba6ea8c86c6627b1c3b482 -> FETCH_HEAD
+2026-12-05T18:48:55.2669195Z ##[endgroup]
+2026-12-05T18:48:55.2669792Z ##[group]Determining the checkout info
+2026-12-05T18:48:55.2670419Z ##[endgroup]
+2026-12-05T18:48:55.2671212Z ##[group]Setting up sparse checkout
+2026-12-05T18:48:55.2671775Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-05T18:48:55.2707097Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-05T18:48:55.2730428Z .git/info/sparse-checkout
+2026-12-05T18:48:55.2776371Z ##[endgroup]
+2026-12-05T18:48:55.2777026Z ##[group]Checking out the ref
+2026-12-05T18:48:55.2782078Z [command]/usr/bin/git checkout --progress --force b23e288fd2c864868bba6ea8c86c6627b1c3b482
+2026-12-05T18:49:53.1282799Z Updating files: 100% (1/1)
+2026-12-05T18:49:53.1283136Z Updating files: 100% (1/1), done.
+2026-12-05T18:49:53.2047280Z Note: switching to 'b23e288fd2c864868bba6ea8c86c6627b1c3b482'.
+2026-12-05T18:49:53.2047828Z 
+2026-12-05T18:49:53.2048186Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T18:49:53.2048986Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T18:49:53.2049766Z state without impacting any branches by switching back to a branch.
+2026-12-05T18:49:53.2050234Z 
+2026-12-05T18:49:53.2050540Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T18:49:53.2051523Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T18:49:53.2051961Z 
+2026-12-05T18:49:53.2052167Z   git switch -c <new-branch-name>
+2026-12-05T18:49:53.2052451Z 
+2026-12-05T18:49:53.2052611Z Or undo this operation with:
+2026-12-05T18:49:53.2052856Z 
+2026-12-05T18:49:53.2052999Z   git switch -
+2026-12-05T18:49:53.2053191Z 
+2026-12-05T18:49:53.2053519Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T18:49:53.2054095Z 
+2026-12-05T18:49:53.2054349Z HEAD is now at b23e288 OeisA234246.conjecture_1.R1.H2.R1 (#167988)
+2026-12-05T18:49:53.2072891Z ##[endgroup]
+2026-12-05T18:49:53.2121418Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T18:49:53.2148482Z b23e288fd2c864868bba6ea8c86c6627b1c3b482
+2026-12-05T18:49:53.2158302Z ##[group]Removing auth
+2026-12-05T18:49:53.2162087Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:49:53.2198215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:49:53.2585410Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:49:53.2612617Z http.https://github.com/.extraheader
+2026-12-05T18:49:53.2622286Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T18:49:53.2657809Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:49:53.3042587Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:49:53.3079637Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:49:53.3467618Z ##[endgroup]
+2026-12-05T18:49:53.3672902Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T18:49:53.3673288Z with:
+2026-12-05T18:49:53.3673541Z   repository: google-deepmind/formal-conjectures
+2026-12-05T18:49:53.3673873Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T18:49:53.3674153Z   path: formal
+2026-12-05T18:49:53.3674364Z   persist-credentials: false
+2026-12-05T18:49:53.3677160Z   token: ***
+2026-12-05T18:49:53.3677366Z   ssh-strict: true
+2026-12-05T18:49:53.3677570Z   ssh-user: git
+2026-12-05T18:49:53.3677760Z   clean: true
+2026-12-05T18:49:53.3677991Z   sparse-checkout-cone-mode: true
+2026-12-05T18:49:53.3678244Z   fetch-depth: 1
+2026-12-05T18:49:53.3678442Z   fetch-tags: false
+2026-12-05T18:49:53.3678646Z   show-progress: true
+2026-12-05T18:49:53.3678855Z   lfs: false
+2026-12-05T18:49:53.3679041Z   submodules: false
+2026-12-05T18:49:53.3679247Z   set-safe-directory: true
+2026-12-05T18:49:53.3679490Z   allow-unsafe-pr-checkout: false
+2026-12-05T18:49:53.3679777Z ##[endgroup]
+2026-12-05T18:49:53.4557383Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-05T18:49:53.4564231Z ##[group]Getting Git version info
+2026-12-05T18:49:53.4564946Z Working directory is '/home/runner/work/math-work/math-work/formal'
+2026-12-05T18:49:53.4599072Z [command]/usr/bin/git version
+2026-12-05T18:49:53.4669137Z git version 2.56.1
+2026-12-05T18:49:53.4691316Z ##[endgroup]
+2026-12-05T18:49:53.4704364Z Temporarily overriding HOME='/home/runner/work/_temp/7202cb36-19dd-4983-b042-d0a5700ac587' before making global git config changes
+2026-12-05T18:49:53.4705558Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:49:53.4708714Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T18:49:53.4743720Z ##[group]Initializing the repository
+2026-12-05T18:49:53.4748508Z [command]/usr/bin/git init /home/runner/work/math-work/math-work/formal
+2026-12-05T18:49:53.4792124Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T18:49:53.4793106Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T18:49:53.4794180Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T18:49:53.4794904Z hint: call:
+2026-12-05T18:49:53.4795259Z hint:
+2026-12-05T18:49:53.4795706Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T18:49:53.4796272Z hint:
+2026-12-05T18:49:53.4796682Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T18:49:53.4797293Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T18:49:53.4797794Z hint:
+2026-12-05T18:49:53.4798097Z hint: 	git branch -m <name>
+2026-12-05T18:49:53.4798431Z hint:
+2026-12-05T18:49:53.4798850Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T18:49:53.4799677Z Initialized empty Git repository in /home/runner/work/math-work/math-work/formal/.git/
+2026-12-05T18:49:53.4805949Z [command]/usr/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-05T18:49:53.4840682Z ##[endgroup]
+2026-12-05T18:49:53.4841416Z ##[group]Disabling automatic garbage collection
+2026-12-05T18:49:53.4844834Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T18:49:53.4879949Z ##[endgroup]
+2026-12-05T18:49:53.4880602Z ##[group]Setting up auth
+2026-12-05T18:49:53.4887085Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:49:53.4921503Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:49:53.5176776Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:49:53.5212736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:49:53.5464951Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:49:53.5501494Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:49:53.5753051Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T18:49:53.5794232Z ##[endgroup]
+2026-12-05T18:49:53.5794937Z ##[group]Fetching the repository
+2026-12-05T18:49:53.5804147Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T18:49:53.8321437Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-05T18:49:53.8322789Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-05T18:49:53.8343230Z ##[endgroup]
+2026-12-05T18:49:53.8344133Z ##[group]Determining the checkout info
+2026-12-05T18:49:53.8345096Z ##[endgroup]
+2026-12-05T18:49:53.8345707Z [command]/usr/bin/git sparse-checkout disable
+2026-12-05T18:49:53.8388346Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T18:49:53.8424019Z ##[group]Checking out the ref
+2026-12-05T18:49:53.8429657Z [command]/usr/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T18:49:53.9948908Z Note: switching to '9097e2f90e66d2f6244209cb1c07f7120d17ec53'.
+2026-12-05T18:49:53.9949671Z 
+2026-12-05T18:49:53.9950228Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-05T18:49:53.9951465Z changes and commit them, and you can discard any commits you make in this
+2026-12-05T18:49:53.9952444Z state without impacting any branches by switching back to a branch.
+2026-12-05T18:49:53.9953062Z 
+2026-12-05T18:49:53.9953513Z If you want to create a new branch to retain commits you create, you may
+2026-12-05T18:49:53.9954448Z do so (now or later) by using -c with the switch command. Example:
+2026-12-05T18:49:53.9955040Z 
+2026-12-05T18:49:53.9955353Z   git switch -c <new-branch-name>
+2026-12-05T18:49:53.9955797Z 
+2026-12-05T18:49:53.9956119Z Or undo this operation with:
+2026-12-05T18:49:53.9956545Z 
+2026-12-05T18:49:53.9956759Z   git switch -
+2026-12-05T18:49:53.9956999Z 
+2026-12-05T18:49:53.9957341Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-05T18:49:53.9957771Z 
+2026-12-05T18:49:53.9958248Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-05T18:49:53.9961954Z ##[endgroup]
+2026-12-05T18:49:54.0016694Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T18:49:54.0047961Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T18:49:54.0059976Z ##[group]Removing auth
+2026-12-05T18:49:54.0065168Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:49:54.0104201Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:49:54.0386038Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:49:54.0411650Z http.https://github.com/.extraheader
+2026-12-05T18:49:54.0419504Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T18:49:54.0456179Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:49:54.0715049Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:49:54.0750517Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:49:54.1004381Z ##[endgroup]
+2026-12-05T18:49:54.1148661Z ##[group]Run set -euo pipefail
+2026-12-05T18:49:54.1149066Z [36;1mset -euo pipefail[0m
+2026-12-05T18:49:54.1149534Z [36;1minstaller=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh[0m
+2026-12-05T18:49:54.1150265Z [36;1mecho "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c[0m
+2026-12-05T18:49:54.1151075Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-05T18:49:54.1151489Z [36;1mecho "$HOME/.elan/bin" >> "$GITHUB_PATH"[0m
+2026-12-05T18:49:54.1151829Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T18:49:54.1152115Z [36;1mcd formal[0m
+2026-12-05T18:49:54.1152400Z [36;1mtest "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-05T18:49:54.1152737Z [36;1mlean --version[0m
+2026-12-05T18:49:54.1152962Z [36;1mlake exe cache get[0m
+2026-12-05T18:49:54.1364432Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:49:54.1364931Z ##[endgroup]
+2026-12-05T18:49:54.1864298Z evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh: OK
+2026-12-05T18:49:54.2016038Z info: downloading installer
+2026-12-05T18:49:54.7699848Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T18:49:59.6280312Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T18:50:06.8086252Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T18:50:06.8525339Z info: mathlib: cloning https://github.com/leanprover-community/mathlib4
+2026-12-05T18:50:34.3489335Z info: mathlib: checking out revision '0df444a360eaa60ab8c11dca51a86af692955474'
+2026-12-05T18:50:36.7036016Z info: plausible: cloning https://github.com/leanprover-community/plausible
+2026-12-05T18:50:36.8640198Z info: plausible: checking out revision 'b7eb3304aeae834b12dda98993a37f6a41f6f0bb'
+2026-12-05T18:50:36.8799481Z info: LeanSearchClient: cloning https://github.com/leanprover-community/LeanSearchClient
+2026-12-05T18:50:37.0164681Z info: LeanSearchClient: checking out revision '5f4d51b81cbd3f6b32b156bfad9056621a040404'
+2026-12-05T18:50:37.0319738Z info: importGraph: cloning https://github.com/leanprover-community/import-graph
+2026-12-05T18:50:37.1903089Z info: importGraph: checking out revision '16f02aa7642864af59f1ff0e384a015994db9118'
+2026-12-05T18:50:37.2153789Z info: proofwidgets: cloning https://github.com/leanprover-community/ProofWidgets4
+2026-12-05T18:50:37.5338178Z info: proofwidgets: checking out revision '4be2e3d5087eeb272cf5a8853b8f9dd025ef5957'
+2026-12-05T18:50:38.1975531Z info: aesop: cloning https://github.com/leanprover-community/aesop
+2026-12-05T18:50:38.5575543Z info: aesop: checking out revision '3448c0bcc5ce01b2d1546e483ec3620e32df3d0e'
+2026-12-05T18:50:38.5800382Z info: Qq: cloning https://github.com/leanprover-community/quote4
+2026-12-05T18:50:38.7498503Z info: Qq: checking out revision '92c15be17b7caf78c2ad767ec40f89052d908d81'
+2026-12-05T18:50:38.7663694Z info: batteries: cloning https://github.com/leanprover-community/batteries
+2026-12-05T18:50:41.8268314Z info: batteries: checking out revision '4488d40d070b9700d4d5a6aa342f0d40c31b2a2d'
+2026-12-05T18:50:41.8707994Z info: Cli: cloning https://github.com/leanprover/lean4-cli
+2026-12-05T18:50:42.0580991Z info: Cli: checking out revision '6130a47896ce867c6a4a55373441e59e565bad0f'
+2026-12-05T18:50:42.6784124Z ✔ [5/27] Built Cache.Cli (404ms)
+2026-12-05T18:50:42.8787286Z ✔ [6/27] Built Cache.Lean (555ms)
+2026-12-05T18:50:42.8791356Z ✔ [7/27] Built Cache.Cli:c.o (216ms)
+2026-12-05T18:50:43.0789917Z ✔ [8/27] Built Cache.Infra (578ms)
+2026-12-05T18:50:43.0821753Z ✔ [9/27] Built Cache.Lean:c.o (217ms)
+2026-12-05T18:50:43.2785518Z ✔ [10/27] Built Cache.Infra:c.o (249ms)
+2026-12-05T18:50:43.5788881Z ✔ [11/27] Built Batteries.Tactic.OpenPrivate (1.1s)
+2026-12-05T18:50:44.8802763Z ✔ [12/27] Built Batteries.Tactic.OpenPrivate:c.o (1.4s)
+2026-12-05T18:50:45.0795218Z ✔ [13/27] Built Cache.IO (1.5s)
+2026-12-05T18:50:45.8824448Z ✔ [14/27] Built Cache.Hashing (840ms)
+2026-12-05T18:50:46.2828148Z ✔ [15/27] Built Cache.Hashing:c.o (453ms)
+2026-12-05T18:50:46.8835342Z ✔ [16/27] Built Cache.IO:c.o (1.8s)
+2026-12-05T18:50:48.0847371Z ✔ [17/27] Built Cache.Requests (2.2s)
+2026-12-05T18:50:48.6854907Z ✔ [18/27] Built Cache.Marker (632ms)
+2026-12-05T18:50:48.7856598Z ✔ [19/27] Built Cache.Marker:c.o (132ms)
+2026-12-05T18:50:49.4870474Z ✔ [20/27] Built Cache.Query (829ms)
+2026-12-05T18:50:49.9876480Z ✔ [21/27] Built Cache.Query:c.o (487ms)
+2026-12-05T18:50:50.4882979Z ✔ [22/27] Built Cache.Warning (932ms)
+2026-12-05T18:50:50.6877401Z ✔ [23/27] Built Cache.Warning:c.o (277ms)
+2026-12-05T18:50:51.1882871Z ✔ [24/27] Built Cache.Requests:c.o (3.1s)
+2026-12-05T18:50:51.7879386Z ✔ [25/27] Built Cache.Main (1.3s)
+2026-12-05T18:50:52.7880394Z ✔ [26/27] Built Cache.Main:c.o (984ms)
+2026-12-05T18:50:53.5909998Z ✔ [27/27] Built cache:exe (802ms)
+2026-12-05T18:50:56.7457893Z Current branch: HEAD
+2026-12-05T18:50:56.7458467Z Using cache from origin: (some leanprover-community/mathlib4)
+2026-12-05T18:50:56.7459586Z Attempting to download 8690 file(s) from leanprover-community/mathlib4 cache at https://lakecache.blob.core.windows.net/mathlib4-master
+2026-12-05T18:50:58.1504612Z 
+2026-12-05T18:50:58.2554570Z Downloaded: 1 file(s) [attempted 1/8690 = 0%, 12 KB/s], Decompressed: 0
+2026-12-05T18:50:58.3558795Z Downloaded: 103 file(s) [attempted 103/8690 = 1%, 1179 KB/s], Decompressed: 1
+2026-12-05T18:50:58.4585062Z Downloaded: 223 file(s) [attempted 223/8690 = 2%, 329 KB/s], Decompressed: 28
+2026-12-05T18:50:58.5575586Z Downloaded: 352 file(s) [attempted 352/8690 = 4%, 168 KB/s], Decompressed: 28
+2026-12-05T18:50:58.6596959Z Downloaded: 482 file(s) [attempted 482/8690 = 5%, 121 KB/s], Decompressed: 28
+2026-12-05T18:50:58.7602040Z Downloaded: 626 file(s) [attempted 626/8690 = 7%, 386 KB/s], Decompressed: 113
+2026-12-05T18:50:58.8594716Z Downloaded: 772 file(s) [attempted 772/8690 = 8%, 193 KB/s], Decompressed: 113
+2026-12-05T18:50:58.9620127Z Downloaded: 868 file(s) [attempted 868/8690 = 9%, 1674 KB/s], Decompressed: 113
+2026-12-05T18:50:59.0632085Z Downloaded: 998 file(s) [attempted 998/8690 = 11%, 1967 KB/s], Decompressed: 113
+2026-12-05T18:50:59.1641202Z Downloaded: 1124 file(s) [attempted 1124/8690 = 12%, 1117 KB/s], Decompressed: 113
+2026-12-05T18:50:59.2642183Z Downloaded: 1247 file(s) [attempted 1247/8690 = 14%, 85 KB/s], Decompressed: 113
+2026-12-05T18:50:59.3637319Z Downloaded: 1390 file(s) [attempted 1390/8690 = 15%, 511 KB/s], Decompressed: 113
+2026-12-05T18:50:59.4659245Z Downloaded: 1520 file(s) [attempted 1520/8690 = 17%, 486 KB/s], Decompressed: 113
+2026-12-05T18:50:59.5683108Z Downloaded: 1670 file(s) [attempted 1670/8690 = 19%, 838 KB/s], Decompressed: 113
+2026-12-05T18:50:59.6712246Z Downloaded: 1810 file(s) [attempted 1810/8690 = 20%, 1857 KB/s], Decompressed: 113
+2026-12-05T18:50:59.7693240Z Downloaded: 1943 file(s) [attempted 1943/8690 = 22%, 498 KB/s], Decompressed: 113
+2026-12-05T18:50:59.8697269Z Downloaded: 2082 file(s) [attempted 2082/8690 = 23%, 578 KB/s], Decompressed: 113
+2026-12-05T18:50:59.9760595Z Downloaded: 2219 file(s) [attempted 2219/8690 = 25%, 1138 KB/s], Decompressed: 113
+2026-12-05T18:51:00.0722078Z Downloaded: 2349 file(s) [attempted 2349/8690 = 27%, 1619 KB/s], Decompressed: 113
+2026-12-05T18:51:00.1703883Z Downloaded: 2489 file(s) [attempted 2489/8690 = 28%, 3881 KB/s], Decompressed: 113
+2026-12-05T18:51:00.2742098Z Downloaded: 2629 file(s) [attempted 2629/8690 = 30%, 465 KB/s], Decompressed: 113
+2026-12-05T18:51:00.3906574Z Downloaded: 2772 file(s) [attempted 2772/8690 = 31%, 947 KB/s], Decompressed: 113
+2026-12-05T18:51:00.4905656Z Downloaded: 2874 file(s) [attempted 2874/8690 = 33%, 347 KB/s], Decompressed: 113
+2026-12-05T18:51:00.5903454Z Downloaded: 3018 file(s) [attempted 3018/8690 = 34%, 214 KB/s], Decompressed: 113
+2026-12-05T18:51:00.6926397Z Downloaded: 3146 file(s) [attempted 3146/8690 = 36%, 326 KB/s], Decompressed: 113
+2026-12-05T18:51:00.7933956Z Downloaded: 3284 file(s) [attempted 3284/8690 = 37%, 1712 KB/s], Decompressed: 582
+2026-12-05T18:51:00.8959216Z Downloaded: 3420 file(s) [attempted 3420/8690 = 39%, 992 KB/s], Decompressed: 582
+2026-12-05T18:51:00.9954076Z Downloaded: 3567 file(s) [attempted 3567/8690 = 41%, 2972 KB/s], Decompressed: 582
+2026-12-05T18:51:01.0963281Z Downloaded: 3700 file(s) [attempted 3700/8690 = 42%, 2069 KB/s], Decompressed: 582
+2026-12-05T18:51:01.1966028Z Downloaded: 3850 file(s) [attempted 3850/8690 = 44%, 245 KB/s], Decompressed: 582
+2026-12-05T18:51:01.3007953Z Downloaded: 3983 file(s) [attempted 3983/8690 = 45%, 4062 KB/s], Decompressed: 582
+2026-12-05T18:51:01.4038338Z Downloaded: 4127 file(s) [attempted 4127/8690 = 47%, 582 KB/s], Decompressed: 582
+2026-12-05T18:51:01.5098524Z Downloaded: 4267 file(s) [attempted 4267/8690 = 49%, 147 KB/s], Decompressed: 582
+2026-12-05T18:51:01.6065174Z Downloaded: 4407 file(s) [attempted 4407/8690 = 50%, 3894 KB/s], Decompressed: 582
+2026-12-05T18:51:01.7082479Z Downloaded: 4550 file(s) [attempted 4550/8690 = 52%, 1166 KB/s], Decompressed: 582
+2026-12-05T18:51:01.8112102Z Downloaded: 4693 file(s) [attempted 4693/8690 = 54%, 1273 KB/s], Decompressed: 582
+2026-12-05T18:51:01.9087789Z Downloaded: 4836 file(s) [attempted 4836/8690 = 55%, 960 KB/s], Decompressed: 582
+2026-12-05T18:51:02.0095903Z Downloaded: 4980 file(s) [attempted 4980/8690 = 57%, 374 KB/s], Decompressed: 582
+2026-12-05T18:51:02.1122129Z Downloaded: 5120 file(s) [attempted 5120/8690 = 58%, 536 KB/s], Decompressed: 582
+2026-12-05T18:51:02.2105163Z Downloaded: 5260 file(s) [attempted 5260/8690 = 60%, 334 KB/s], Decompressed: 582
+2026-12-05T18:51:02.3118151Z Downloaded: 5396 file(s) [attempted 5396/8690 = 62%, 354 KB/s], Decompressed: 582
+2026-12-05T18:51:02.4151775Z Downloaded: 5529 file(s) [attempted 5529/8690 = 63%, 2165 KB/s], Decompressed: 582
+2026-12-05T18:51:02.5186927Z Downloaded: 5666 file(s) [attempted 5666/8690 = 65%, 596 KB/s], Decompressed: 582
+2026-12-05T18:51:02.6183184Z Downloaded: 5805 file(s) [attempted 5805/8690 = 66%, 1050 KB/s], Decompressed: 582
+2026-12-05T18:51:02.7185344Z Downloaded: 5946 file(s) [attempted 5946/8690 = 68%, 521 KB/s], Decompressed: 582
+2026-12-05T18:51:02.8251401Z Downloaded: 6078 file(s) [attempted 6078/8690 = 69%, 878 KB/s], Decompressed: 582
+2026-12-05T18:51:02.9265324Z Downloaded: 6222 file(s) [attempted 6222/8690 = 71%, 3567 KB/s], Decompressed: 582
+2026-12-05T18:51:03.0228039Z Downloaded: 6345 file(s) [attempted 6345/8690 = 73%, 1277 KB/s], Decompressed: 582
+2026-12-05T18:51:03.1232118Z Downloaded: 6467 file(s) [attempted 6467/8690 = 74%, 1242 KB/s], Decompressed: 582
+2026-12-05T18:51:03.2222068Z Downloaded: 6604 file(s) [attempted 6604/8690 = 75%, 649 KB/s], Decompressed: 582
+2026-12-05T18:51:03.3252329Z Downloaded: 6744 file(s) [attempted 6744/8690 = 77%, 599 KB/s], Decompressed: 582
+2026-12-05T18:51:03.4262080Z Downloaded: 6880 file(s) [attempted 6880/8690 = 79%, 592 KB/s], Decompressed: 582
+2026-12-05T18:51:03.5233979Z Downloaded: 7007 file(s) [attempted 7007/8690 = 80%, 2363 KB/s], Decompressed: 582
+2026-12-05T18:51:03.6245636Z Downloaded: 7146 file(s) [attempted 7146/8690 = 82%, 1415 KB/s], Decompressed: 582
+2026-12-05T18:51:03.7310547Z Downloaded: 7286 file(s) [attempted 7286/8690 = 83%, 381 KB/s], Decompressed: 582
+2026-12-05T18:51:03.8332973Z Downloaded: 7426 file(s) [attempted 7426/8690 = 85%, 420 KB/s], Decompressed: 582
+2026-12-05T18:51:03.9353962Z Downloaded: 7576 file(s) [attempted 7576/8690 = 87%, 1544 KB/s], Decompressed: 582
+2026-12-05T18:51:04.0381937Z Downloaded: 7713 file(s) [attempted 7713/8690 = 88%, 1762 KB/s], Decompressed: 582
+2026-12-05T18:51:04.1391777Z Downloaded: 7853 file(s) [attempted 7853/8690 = 90%, 1543 KB/s], Decompressed: 582
+2026-12-05T18:51:04.2412196Z Downloaded: 7993 file(s) [attempted 7993/8690 = 91%, 563 KB/s], Decompressed: 582
+2026-12-05T18:51:04.3443862Z Downloaded: 8132 file(s) [attempted 8132/8690 = 93%, 427 KB/s], Decompressed: 582
+2026-12-05T18:51:04.4457023Z Downloaded: 8266 file(s) [attempted 8266/8690 = 95%, 6562 KB/s], Decompressed: 582
+2026-12-05T18:51:04.5512585Z Downloaded: 8412 file(s) [attempted 8412/8690 = 96%, 149 KB/s], Decompressed: 582
+2026-12-05T18:51:04.6502071Z Downloaded: 8552 file(s) [attempted 8552/8690 = 98%, 156 KB/s], Decompressed: 582
+2026-12-05T18:51:04.7073397Z Downloaded: 8682 file(s) [attempted 8682/8690 = 99%, 284 KB/s], Decompressed: 582
+2026-12-05T18:51:04.7101226Z Downloaded: 8690 file(s) [attempted 8690/8690 = 100%, 284 KB/s], Decompressed: 582
+2026-12-05T18:51:28.4724285Z Decompressed 8690 file(s)
+2026-12-05T18:51:28.4725051Z Already decompressed 8690 file(s)
+2026-12-05T18:51:28.5636690Z ##[group]Run set +e
+2026-12-05T18:51:28.5637056Z [36;1mset +e[0m
+2026-12-05T18:51:28.5637497Z [36;1mset -uo pipefail[0m
+2026-12-05T18:51:28.5637954Z [36;1mcd formal[0m
+2026-12-05T18:51:28.5638526Z [36;1mexport LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"[0m
+2026-12-05T18:51:28.5639641Z [36;1mpacket="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"[0m
+2026-12-05T18:51:28.5640594Z [36;1mmkdir -p OMAStatements[0m
+2026-12-05T18:51:28.5641474Z [36;1mcp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean[0m
+2026-12-05T18:51:28.5642411Z [36;1mlean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1[0m
+2026-12-05T18:51:28.5643158Z [36;1mgit -C ../evidence rev-parse HEAD[0m
+2026-12-05T18:51:28.5643610Z [36;1mfailed=0[0m
+2026-12-05T18:51:28.5646221Z [36;1mfor module in finite/ThirteenMatchingsCore finite/ThirteenMaskGeometry finite/ScarceColourCover finite/ThirteenMaskPlacement lines/CollinearRare finite/FrequencyBudget finite/OddRareMass finite/OddScarceCore finite/ThirteenFrequency finite/MatchingLabels finite/MatchingNormalization finite/ThirteenEdgeCodes finite/ThirteenSecondColour finite/ThirteenGeometricCores; do[0m
+2026-12-05T18:51:28.5648967Z [36;1m  name="${module##*/}"[0m
+2026-12-05T18:51:28.5649462Z [36;1m  cp "$packet/$module.lean" "$name.lean" || exit 1[0m
+2026-12-05T18:51:28.5649999Z [36;1m  echo "::group::$name"[0m
+2026-12-05T18:51:28.5650428Z [36;1m  sha256sum "$name.lean"[0m
+2026-12-05T18:51:28.5651103Z [36;1m  echo "+ lean -o $name.olean $name.lean"[0m
+2026-12-05T18:51:28.5651719Z [36;1m  lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"[0m
+2026-12-05T18:51:28.5652302Z [36;1m  status=("${PIPESTATUS[@]}")[0m
+2026-12-05T18:51:28.5652771Z [36;1m  echo "Lean exit ${status[0]}"[0m
+2026-12-05T18:51:28.5653328Z [36;1m  if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi[0m
+2026-12-05T18:51:28.5654101Z [36;1m  python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1[0m
+2026-12-05T18:51:28.5654548Z [36;1m  echo "::endgroup::"[0m
+2026-12-05T18:51:28.5654868Z [36;1mdone[0m
+2026-12-05T18:51:28.5655205Z [36;1mexit "$failed"[0m
+2026-12-05T18:51:28.5728697Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T18:51:28.5729048Z ##[endgroup]
+2026-12-05T18:51:34.6484012Z OMAStatements/S_erdos_132.lean:55:8: warning: declaration uses `sorry`
+2026-12-05T18:51:34.9929444Z 3e87267a31b51d8ca743f39dba9d2c19f587c802
+2026-12-05T18:51:34.9952251Z ##[group]ThirteenMatchingsCore
+2026-12-05T18:51:35.0023085Z d97fd0645d6edd76a40d3bcf2c9c3d8cf75ceb24ddc8a346a9adf03c91ad3ed0  ThirteenMatchingsCore.lean
+2026-12-05T18:51:35.0024975Z + lean -o ThirteenMatchingsCore.olean ThirteenMatchingsCore.lean
+2026-12-05T18:51:35.4060205Z 'Erdos132.ThirteenMatchings.extract' depends on axioms: [propext, Quot.sound]
+2026-12-05T18:51:35.4281923Z Lean exit 0
+2026-12-05T18:51:35.4494202Z Axiom audit passed for ThirteenMatchingsCore.lean
+2026-12-05T18:51:35.4523737Z ##[endgroup]
+2026-12-05T18:51:35.4542765Z ##[group]ThirteenMaskGeometry
+2026-12-05T18:51:35.4553459Z ef81ec9e7501c04996b49416bafeeebd7ddb87587b819aa9195c8257f8928806  ThirteenMaskGeometry.lean
+2026-12-05T18:51:35.4554867Z + lean -o ThirteenMaskGeometry.olean ThirteenMaskGeometry.lean
+2026-12-05T18:51:39.1027057Z 'Erdos132.ThirteenMatchings.mask_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:39.1028000Z 'Erdos132.ThirteenMatchings.base_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:39.1028709Z 'Erdos132.ThirteenMatchings.restrict_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:39.1029431Z 'Erdos132.ThirteenMatchings.directed_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:39.1835184Z Lean exit 0
+2026-12-05T18:51:39.2058256Z Axiom audit passed for ThirteenMaskGeometry.lean
+2026-12-05T18:51:39.2087005Z ##[endgroup]
+2026-12-05T18:51:39.2104742Z ##[group]ScarceColourCover
+2026-12-05T18:51:39.2115343Z a2947f9fdebcd748226aca978dfde23328a450aa125fcaa069528a6ed54421bc  ScarceColourCover.lean
+2026-12-05T18:51:39.2116698Z + lean -o ScarceColourCover.olean ScarceColourCover.lean
+2026-12-05T18:51:44.8665635Z 'Erdos132.ScarceColourCover.orient' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:44.8667175Z 'Erdos132.ScarceColourCover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:44.8668405Z 'Erdos132.ScarceColourCover.ten_core_of_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:44.8669618Z 'Erdos132.ScarceColourCover.ten_core_of_scarce' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:44.8671039Z 'Erdos132.ScarceColourCover.ten_core_of_incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:45.2093995Z Lean exit 0
+2026-12-05T18:51:45.2293712Z Axiom audit passed for ScarceColourCover.lean
+2026-12-05T18:51:45.2322750Z ##[endgroup]
+2026-12-05T18:51:45.2339712Z ##[group]ThirteenMaskPlacement
+2026-12-05T18:51:45.2350074Z 0eaff7027b1929a3e58f1581ad7c3b7b0d5a5bb2d2de84ee34302195d7e96bc9  ThirteenMaskPlacement.lean
+2026-12-05T18:51:45.2352039Z + lean -o ThirteenMaskPlacement.olean ThirteenMaskPlacement.lean
+2026-12-05T18:51:50.2241733Z 'Erdos132.ThirteenMaskPlacement.four_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:50.2243307Z 'Erdos132.ThirteenMaskPlacement.normalized_nine_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:50.5725730Z Lean exit 0
+2026-12-05T18:51:50.5931986Z Axiom audit passed for ThirteenMaskPlacement.lean
+2026-12-05T18:51:50.5963443Z ##[endgroup]
+2026-12-05T18:51:50.5981712Z ##[group]CollinearRare
+2026-12-05T18:51:50.5992546Z 94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971  CollinearRare.lean
+2026-12-05T18:51:50.5993893Z + lean -o CollinearRare.olean CollinearRare.lean
+2026-12-05T18:51:55.8160998Z 'Erdos132.CollinearRare.line_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:55.8162207Z 'Erdos132.CollinearRare.ordered_edges_le_twice_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:55.8163277Z 'Erdos132.CollinearRare.multiplicity_le_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:55.8164272Z 'Erdos132.CollinearRare.rare_eq_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:55.8165236Z 'Erdos132.CollinearRare.pred_card_le_rare' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:51:56.1751575Z Lean exit 0
+2026-12-05T18:51:56.1950936Z Axiom audit passed for CollinearRare.lean
+2026-12-05T18:51:56.1980088Z ##[endgroup]
+2026-12-05T18:51:56.1997092Z ##[group]FrequencyBudget
+2026-12-05T18:51:56.2007287Z 18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b  FrequencyBudget.lean
+2026-12-05T18:51:56.2008628Z + lean -o FrequencyBudget.olean FrequencyBudget.lean
+2026-12-05T18:52:01.2002480Z 'Erdos132.FrequencyBudget.frequent_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:01.2012015Z 'Erdos132.FrequencyBudget.distinct_lt_rare_add_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:01.5517962Z Lean exit 0
+2026-12-05T18:52:01.5773326Z Axiom audit passed for FrequencyBudget.lean
+2026-12-05T18:52:01.5805777Z ##[endgroup]
+2026-12-05T18:52:01.5826926Z ##[group]OddRareMass
+2026-12-05T18:52:01.5837255Z b6c0de2e9732c3957bb99886859371b15deb8aa1d97244272c1b26d8abc3c9f9  OddRareMass.lean
+2026-12-05T18:52:01.5838960Z + lean -o OddRareMass.olean OddRareMass.lean
+2026-12-05T18:52:06.6908131Z 'Erdos132.FrequencyBudget.weighted_rare_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:06.6909085Z 'Erdos132.FrequencyBudget.odd_rare_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:06.6910217Z 'Erdos132.FrequencyBudget.odd_sparse_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:07.0324318Z Lean exit 0
+2026-12-05T18:52:07.0571358Z Axiom audit passed for OddRareMass.lean
+2026-12-05T18:52:07.0604380Z ##[endgroup]
+2026-12-05T18:52:07.0622117Z ##[group]OddScarceCore
+2026-12-05T18:52:07.0632247Z d4ebb6771ac14cbbb5f2a6648fd6bfb8fd36dd9fd71e92f8240f707fd7466430  OddScarceCore.lean
+2026-12-05T18:52:07.0634387Z + lean -o OddScarceCore.olean OddScarceCore.lean
+2026-12-05T18:52:12.0767817Z 'Erdos132.OddScarceCore.erase_sparse_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:12.0769217Z 'Erdos132.OddScarceCore.odd_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:12.0770511Z 'Erdos132.OddScarceCore.thirteen_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:12.4214769Z Lean exit 0
+2026-12-05T18:52:12.4500248Z Axiom audit passed for OddScarceCore.lean
+2026-12-05T18:52:12.4529970Z ##[endgroup]
+2026-12-05T18:52:12.4547309Z ##[group]ThirteenFrequency
+2026-12-05T18:52:12.4557704Z f4c5905bee6db9c31eefdac462d07f60c5a8fbe1051e4131efa67781ec233c15  ThirteenFrequency.lean
+2026-12-05T18:52:12.4559067Z + lean -o ThirteenFrequency.olean ThirteenFrequency.lean
+2026-12-05T18:52:17.3842397Z ThirteenFrequency.lean:59:38: warning: This simp argument is unused:
+2026-12-05T18:52:17.3842847Z   nsmul_eq_mul
+2026-12-05T18:52:17.3842969Z 
+2026-12-05T18:52:17.3843085Z Hint: Omit it from the simp argument list.
+2026-12-05T18:52:17.3843381Z   [apply] simp [card_erase_of_mem hd, five]
+2026-12-05T18:52:17.3843571Z 
+2026-12-05T18:52:17.3843819Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+2026-12-05T18:52:17.3844453Z 'Erdos132.ThirteenFrequency.twice_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:17.3845127Z 'Erdos132.ThirteenFrequency.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:17.3845818Z 'Erdos132.ThirteenFrequency.heavy_fourteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:17.7248237Z Lean exit 0
+2026-12-05T18:52:17.7454832Z Axiom audit passed for ThirteenFrequency.lean
+2026-12-05T18:52:17.7485603Z ##[endgroup]
+2026-12-05T18:52:17.7503993Z ##[group]MatchingLabels
+2026-12-05T18:52:17.7514782Z 700fe78571e5139f918d196b8c57ef18a369ae98faf74cd5ab0fbbcdafe6b5f7  MatchingLabels.lean
+2026-12-05T18:52:17.7516223Z + lean -o MatchingLabels.olean MatchingLabels.lean
+2026-12-05T18:52:22.6659150Z 'Erdos132.MatchingLabels.number_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:23.0111770Z Lean exit 0
+2026-12-05T18:52:23.0310240Z Axiom audit passed for MatchingLabels.lean
+2026-12-05T18:52:23.0340299Z ##[endgroup]
+2026-12-05T18:52:23.0357672Z ##[group]MatchingNormalization
+2026-12-05T18:52:23.0368342Z fa6bd5f381aeaf7168a85b55a090b0e055fe60e12a429f7632f3e1461f4fc252  MatchingNormalization.lean
+2026-12-05T18:52:23.0369794Z + lean -o MatchingNormalization.olean MatchingNormalization.lean
+2026-12-05T18:52:28.2891204Z 'Erdos132.MatchingNormalization.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:28.2893279Z 'Erdos132.MatchingNormalization.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:28.6377663Z Lean exit 0
+2026-12-05T18:52:28.6589320Z Axiom audit passed for MatchingNormalization.lean
+2026-12-05T18:52:28.6622562Z ##[endgroup]
+2026-12-05T18:52:28.6640523Z ##[group]ThirteenEdgeCodes
+2026-12-05T18:52:28.6651594Z 42791cf9cd4520976837ece9f5b81b4873e57135d58179c614b34fd5b2966eb5  ThirteenEdgeCodes.lean
+2026-12-05T18:52:28.6652934Z + lean -o ThirteenEdgeCodes.olean ThirteenEdgeCodes.lean
+2026-12-05T18:52:46.9738169Z 'Erdos132.ThirteenMatchings.pair_laws' depends on axioms: [propext, Quot.sound]
+2026-12-05T18:52:46.9738803Z 'Erdos132.ThirteenMatchings.allowed' depends on axioms: [propext, Quot.sound]
+2026-12-05T18:52:47.0194950Z Lean exit 0
+2026-12-05T18:52:47.0395788Z Axiom audit passed for ThirteenEdgeCodes.lean
+2026-12-05T18:52:47.0425082Z ##[endgroup]
+2026-12-05T18:52:47.0443001Z ##[group]ThirteenSecondColour
+2026-12-05T18:52:47.0453364Z 1cf2f13d4119b22f20fedf12a192a38684a437e015e4d472edbf22a12076b17d  ThirteenSecondColour.lean
+2026-12-05T18:52:47.0454784Z + lean -o ThirteenSecondColour.olean ThirteenSecondColour.lean
+2026-12-05T18:52:52.0163839Z 'Erdos132.MatchingNormalization.number_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:52.0238135Z Lean exit 0
+2026-12-05T18:52:52.0442765Z Axiom audit passed for ThirteenSecondColour.lean
+2026-12-05T18:52:52.0472366Z ##[endgroup]
+2026-12-05T18:52:52.0492854Z ##[group]ThirteenGeometricCores
+2026-12-05T18:52:52.0504530Z d24967856476fdc7b7bda674cb64b838144493be6355b9bc4995faa7e9703f07  ThirteenGeometricCores.lean
+2026-12-05T18:52:52.0506394Z + lean -o ThirteenGeometricCores.olean ThirteenGeometricCores.lean
+2026-12-05T18:52:57.5636123Z 'Erdos132.ThirteenGeometricCores.geometric_cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T18:52:57.9097425Z Lean exit 0
+2026-12-05T18:52:57.9301472Z Axiom audit passed for ThirteenGeometricCores.lean
+2026-12-05T18:52:57.9331375Z ##[endgroup]
+2026-12-05T18:52:57.9431025Z Post job cleanup.
+2026-12-05T18:52:58.0311529Z [command]/usr/bin/git version
+2026-12-05T18:52:58.0349914Z git version 2.56.1
+2026-12-05T18:52:58.0387205Z Temporarily overriding HOME='/home/runner/work/_temp/c88cf8ac-4731-4b72-aead-0d2e6fad1b92' before making global git config changes
+2026-12-05T18:52:58.0388817Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:52:58.0392527Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/formal
+2026-12-05T18:52:58.0432379Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:52:58.0470107Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:52:58.0732541Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:52:58.0769812Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:52:58.1030225Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:52:58.1065568Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:52:58.1575892Z Post job cleanup.
+2026-12-05T18:52:58.2527747Z [command]/usr/bin/git version
+2026-12-05T18:52:58.2567846Z git version 2.56.1
+2026-12-05T18:52:58.2617060Z Temporarily overriding HOME='/home/runner/work/_temp/dc9cbec3-fd6e-4dc4-93b5-297b0abca51d' before making global git config changes
+2026-12-05T18:52:58.2618528Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:52:58.2624789Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/upstream
+2026-12-05T18:52:58.2667553Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:52:58.2707951Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:52:58.3111851Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:52:58.3152706Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:52:58.3556834Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:52:58.3615315Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:52:58.4202272Z Post job cleanup.
+2026-12-05T18:52:58.5108090Z [command]/usr/bin/git version
+2026-12-05T18:52:58.5147781Z git version 2.56.1
+2026-12-05T18:52:58.5186165Z Temporarily overriding HOME='/home/runner/work/_temp/1df1e2a3-bb8e-4e53-bbcc-f04dc9a2f828' before making global git config changes
+2026-12-05T18:52:58.5187185Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T18:52:58.5193175Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work/evidence
+2026-12-05T18:52:58.5233967Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T18:52:58.5272116Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T18:52:58.5546725Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T18:52:58.5585388Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T18:52:58.5858046Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T18:52:58.5897860Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T18:52:58.6329570Z Cleaning up orphan processes
+2026-12-05T18:52:58.6834783Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

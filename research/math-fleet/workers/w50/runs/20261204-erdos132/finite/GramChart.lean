@@ -39,7 +39,7 @@ theorem vector_solve (u v w : K × K) (h : gramDet (form u v)≠0) :
 theorem metric_identity (u v p q : K × K) :
     distance (form u v) p q =
       dot (difference (vector u v p) (vector u v q)) (difference (vector u v p) (vector u v q)) := by
-  simp only [distance,norm,form,dot,difference,vector]
+  simp only [distance,FieldTrilateration.norm,form,dot,difference,vector]
   ring
 
 theorem map_solve (f : K →+* L) (g : Form K) (U V : K) :
