@@ -13,10 +13,13 @@ on:
 permissions:
   contents: read
 env:
+  W113_DYNAMIC_LANES: '1'
   W113_EVIDENCE_SHA: ${{ inputs.proof_commit }}
   CHECK: evidence/research/math-fleet/workers/w113/bridge/kernel/kernel.py
 jobs:
   prepare:
+    outputs:
+      lane_ids: ${{ steps.capacity.outputs.lane_ids }}
     name: Verify sources and build shared Lean imports
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -34,6 +37,18 @@ jobs:
             /research/math-fleet/workers/w113/search/endpoint-c00-export/whole-cell-export.json
       - name: Authenticate the registered C00 archive and derive its exact kernel target
         run: python3 -I evidence/research/math-fleet/workers/w113/bridge/kernel/whole_request.py
+      - id: capacity
+        name: Select the byte-balanced lane matrix from the registered proof
+        run: |
+          python3 - "$GITHUB_OUTPUT" <<'PY'
+          import json,sys
+          from pathlib import Path
+          plan=json.loads(Path('support/capacity.json').read_bytes())
+          count=plan['selected_lanes']
+          assert count in (8,16,32,64,128,256) and len(plan['selected_layout'])==count
+          with open(sys.argv[1],'a') as out:out.write('lane_ids='+json.dumps(list(range(count)),separators=(',',':'))+'\n')
+          print('selected lanes:',count,'model peak minutes:',round(plan['estimated_peak_ms_by_lane_count'][str(count)]/60000,2))
+          PY
       - uses: ./evidence/.github/actions/w113-modular-lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -88,7 +103,7 @@ jobs:
       fail-fast: false
       max-parallel: 6
       matrix:
-        lane: [0, 1, 2, 3, 4, 5, 6, 7]
+        lane: ${{ fromJSON(needs.prepare.outputs.lane_ids) }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -161,8 +176,7 @@ jobs:
           df -h .
           tar --zstd -xf artifacts/kernel-shared.tar.zst
           rm artifacts/kernel-shared.tar.zst
-          for k in {0..7}; do
-            archive="artifacts/kernel-lane-$k.tar.zst"
+          for archive in artifacts/kernel-lane-*.tar.zst; do
             tar --zstd -xf "$archive"
             rm "$archive"
           done

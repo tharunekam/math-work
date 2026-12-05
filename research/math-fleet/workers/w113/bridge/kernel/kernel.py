@@ -156,13 +156,14 @@ def compile_one(name,trace=False):
         raise ValueError(f'{name} failed: '+log.read_text()[-3500:])
     print(name,record['seconds'],'seconds',flush=True)
     return record
-def division(manifest):
-    loads=[0]*LANES;groups=[[] for _ in loads]
+def division(manifest, lane_count=LANES):
+    assert type(lane_count) is int and 1<=lane_count<=256
+    loads=[0]*lane_count;groups=[[] for _ in loads]
     for name,info in sorted(manifest['modules'].items(),key=lambda a:(-a[1]['bytes'],a[0])):
-        k=min(range(LANES),key=loads.__getitem__);groups[k].append(name);loads[k]+=info['bytes']
+        k=min(range(lane_count),key=loads.__getitem__);groups[k].append(name);loads[k]+=info['bytes']
     return groups
 def leaf(lane):
-    man=read(STAGE/'manifest.json');probe=read(SH/'probe.json')['name'];names=division(man)[lane]
+    man=read(STAGE/'manifest.json');probe=read(SH/'probe.json')['name'];names=division(man,read(SH/'request.json').get('lane_count',LANES))[lane]
     def comp(n):
         assert digest(FORMAL/(n+'.lean'))==man['file_sha256'][n+'.lean']
         if n==probe:
@@ -206,7 +207,7 @@ def export_region(man,req,verdict):
 
 def join():
     man=read(STAGE/'manifest.json');req=read(SH/'request.json');allnames=[]
-    for lane,names in enumerate(division(man)):
+    for lane,names in enumerate(division(man,req.get('lane_count',LANES))):
         p=read(RECEIPTS/f'lane{lane}.json');assert p['modules']==names and p['github_sha']==proof_revision();allnames+=names
     assert len(set(allnames))==len(allnames)==man['leaf_modules'] and set(allnames)==set(man['modules'])
     for n in allnames:
@@ -233,6 +234,8 @@ def join():
     if man['namespace'] in REGIONS:
         result['wrapper_sha256']=req['wrapper_sha256']
         result['wire_target']=man['namespace']+'.solve0'
+    result['kernel_lanes']=req.get('lane_count',LANES)
+    if (SH/'capacity.json').is_file():result['capacity']=read(SH/'capacity.json')
     result['regional_olean_export']=export_region(man,req,result)
     write(RECEIPTS/'verdict.json',result);print(json.dumps(result),flush=True)
 if __name__=='__main__':
