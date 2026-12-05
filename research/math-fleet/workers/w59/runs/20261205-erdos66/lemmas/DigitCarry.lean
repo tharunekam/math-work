@@ -48,7 +48,10 @@ retaining the ordinary integer carry, including at the initial boundary m=0. -/
 def representationEquiv {q m s : ℕ} (hs : s < q) (A D : Set ℕ) :
     Reps (digitLift q A D) (q*m+s) ≃ CarryRows q m s A D where
   toFun := by
-    rintro ⟨⟨x,y⟩, hx, hy, hsum⟩
+    rintro ⟨⟨x,y⟩, h⟩
+    have hx := h.1
+    have hy := h.2.1
+    have hsum : x+y=q*m+s := h.2.2
     have hq : 0 < q := by omega
     refine ⟨((x/q,y/q),⟨x%q,Nat.mod_lt _ hq⟩,⟨y%q,Nat.mod_lt _ hq⟩),
       hx.1, hy.1, hx.2, hy.2, ?_⟩
@@ -59,9 +62,14 @@ def representationEquiv {q m s : ℕ} (hs : s < q) (A D : Set ℕ) :
     have hy' := Nat.div_add_mod y q
     omega
   invFun := by
-    rintro ⟨⟨⟨u,v⟩,i,j⟩, hu,hv,hi,hj,h⟩
+    rintro ⟨⟨⟨u,v⟩,i,j⟩, hh⟩
+    have hu := hh.1
+    have hv := hh.2.1
+    have hi := hh.2.2.1
+    have hj := hh.2.2.2.1
+    have h := hh.2.2.2.2
     have hq : 0 < q := by omega
-    have hr := (split_carry i.isLt j.isLt hs).mpr h
+    have hr : q*(u+v)+(i.val+j.val)=q*m+s := (split_carry i.isLt j.isLt hs).mpr h
     refine ⟨(i.val + q*u, j.val + q*v), ?_, ?_, ?_⟩
     · change (i.val + q*u)/q ∈ A ∧ (i.val + q*u)%q ∈ D
       simpa [Nat.add_mul_div_left _ _ hq, Nat.div_eq_of_lt i.isLt, Nat.mod_eq_of_lt i.isLt] using And.intro hu hi
@@ -78,8 +86,17 @@ def representationEquiv {q m s : ℕ} (hs : s < q) (A D : Set ℕ) :
     rintro ⟨⟨⟨u,v⟩,i,j⟩,h⟩
     have hq : 0 < q := by omega
     apply Subtype.ext
-    simp [Nat.add_mul_div_left _ _ hq, Nat.div_eq_of_lt i.isLt, Nat.div_eq_of_lt j.isLt,
-      Nat.mod_eq_of_lt i.isLt, Nat.mod_eq_of_lt j.isLt]
+    apply Prod.ext
+    · apply Prod.ext
+      · change (i.val+q*u)/q = u
+        rw [Nat.add_mul_div_left _ _ hq, Nat.div_eq_of_lt i.isLt, Nat.zero_add]
+      · change (j.val+q*v)/q = v
+        rw [Nat.add_mul_div_left _ _ hq, Nat.div_eq_of_lt j.isLt, Nat.zero_add]
+    · apply Prod.ext
+      · apply Fin.ext
+        exact (Nat.add_mul_mod_self_left i.val q u).trans (Nat.mod_eq_of_lt i.isLt)
+      · apply Fin.ext
+        exact (Nat.add_mul_mod_self_left j.val q v).trans (Nat.mod_eq_of_lt j.isLt)
 
 end Erdos66Digits
 
