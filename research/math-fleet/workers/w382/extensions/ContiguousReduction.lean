@@ -45,16 +45,16 @@ theorem count_adjacent (s : Nat → Bool) (i a b : Nat) :
     omega
 
 theorem both_halves_and_upper
-    (prefix : ∀ {v : Nat → Bool}, Free v 90 → 41 ≤ count v 0 90 → count v 0 45 ≤ 22)
+    (initialBound : ∀ {v : Nat → Bool}, Free v 90 → 41 ≤ count v 0 90 → count v 0 45 ≤ 22)
     {s : Nat → Bool} (free : Free s 90) :
     (41 ≤ count s 0 90 → count s 0 45 ≤ 22 ∧ count s 45 45 ≤ 22) ∧ count s 0 90 ≤ 44 := by
   have halves (large : 41 ≤ count s 0 90) : count s 0 45 ≤ 22 ∧ count s 45 45 ≤ 22 := by
     have whole := count_reflect s 90 0 90 (by decide)
     change count (reflect 90 s) 0 90 = count s 0 90 at whole
-    have right := prefix (free_reflect free) (by omega)
+    have right := initialBound (free_reflect free) (by omega)
     have tail := count_reflect s 90 0 45 (by decide)
     change count (reflect 90 s) 0 45 = count s 45 45 at tail
-    exact ⟨prefix free large, by omega⟩
+    exact ⟨initialBound free large, by omega⟩
   refine ⟨halves,?_⟩
   by_cases large : 41 ≤ count s 0 90
   · obtain ⟨left,right⟩ := halves large

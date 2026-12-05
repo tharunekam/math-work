@@ -41,7 +41,7 @@ theorem clear {w left full t : Nat} {col : Nat → Nat} {s : Nat → Bool}
     obtain ⟨⟨⟨a,b⟩,c⟩,e⟩ := hit
     exact free _ _ h.1 h.2 (selected_at first last a) (selected_at first last b)
       (selected_at first last c) (selected_at first last e)
-  · simp [obstructed,h] at hit
+  · simp only [obstructed,if_neg h] at hit <;> simp at hit
 
 def unions (f : Nat → Nat) : List Nat → Nat
   | [] => 0
