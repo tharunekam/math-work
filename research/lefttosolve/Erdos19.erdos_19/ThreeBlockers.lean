@@ -4,6 +4,12 @@ open Finset
 
 namespace W64.PairPalette
 
+private theorem majority_complement (p q r : Prop) :
+    ((¬ p ∧ ¬ q) ∨ (¬ p ∧ ¬ r) ∨ (¬ q ∧ ¬ r)) ↔
+      ¬ ((p ∧ q) ∨ (p ∧ r) ∨ (q ∧ r)) := by
+  classical
+  by_cases hp : p <;> by_cases hq : q <;> by_cases hr : r <;> simp [hp, hq, hr]
+
 /-- Three linear heavy supports hit each two-point edge in exactly one
 point. Its endpoint lying in at most one blocker determines the other
 endpoint. At least three points are unavailable as such endpoints. -/
@@ -34,10 +40,18 @@ theorem three_heavy_blockers_bound {n : ℕ} (F : Finset (Finset (Fin n)))
     have xa := opposite A (hitsA e.val e.property)
     have xb := opposite B (hitsB e.val e.property)
     have xc := opposite C (hitsC e.val e.property)
-    have flip : high x ↔ ¬ high y := by dsimp only [high]; tauto
+    have flip : high x ↔ ¬ high y := by
+      dsimp only [high]
+      rw [xa, xb, xc]
+      exact majority_complement _ _ _
     by_cases hx : high x
     · exact ⟨y,x,shape.trans (pair_comm x y),flip.mp hx,hx,xa,xb,xc⟩
-    · exact ⟨x,y,shape,hx,by tauto,by tauto,by tauto,by tauto⟩
+    · have hy : high y := by
+        by_contra h
+        exact hx (flip.mpr h)
+      exact ⟨x,y,shape,hx,hy,by simpa only [not_not] using (not_congr xa).symm,
+        by simpa only [not_not] using (not_congr xb).symm,
+        by simpa only [not_not] using (not_congr xc).symm⟩
   choose low upper shape outside inside flagA flagB flagC using orient
   have injective : Function.Injective low := by
     intro e f eqn
@@ -71,15 +85,11 @@ theorem three_heavy_blockers_bound {n : ℕ} (F : Finset (Finset (Fin n)))
   obtain ⟨a, au, aA⟩ := not_subset.mp subA
   obtain ⟨b, bu, bB⟩ := not_subset.mp subB
   obtain ⟨c, cu, cC⟩ := not_subset.mp subC
-  have ha : high a := (mem_filter.mp au).2
-  have hb : high b := (mem_filter.mp bu).2
-  dsimp only [high] at ha hb
-  have aB : a ∈ B := by tauto
-  have aC : a ∈ C := by tauto
-  have bC : b ∈ C := by tauto
-  have nAB : a ≠ b := fun eqn => bB (eqn ▸ aB)
-  have nAC : a ≠ c := fun eqn => cC (eqn ▸ aC)
-  have nBC : b ≠ c := fun eqn => cC (eqn ▸ bC)
+  have ha : a ∈ B ∧ a ∈ C := by simpa [high, aA] using (mem_filter.mp au).2
+  have hb : b ∈ A ∧ b ∈ C := by simpa [high, bB] using (mem_filter.mp bu).2
+  have nAB : a ≠ b := fun eqn => bB (eqn ▸ ha.1)
+  have nAC : a ≠ c := fun eqn => cC (eqn ▸ ha.2)
+  have nBC : b ≠ c := fun eqn => cC (eqn ▸ hb.2)
   have trio : ({a,b,c} : Finset (Fin n)) ⊆ U := by
     rw [insert_subset_iff, insert_subset_iff, singleton_subset_iff]
     exact ⟨au,bu,cu⟩
