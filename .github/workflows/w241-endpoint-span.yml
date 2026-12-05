@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w241-endpoint-span.yml'
       - 'research/math-fleet/workers/w241/sharpness/EndpointWitness.lean'
+      - 'research/math-fleet/workers/w241/sharpness/BoundedRules.lean'
 permissions:
   contents: read
 jobs:
@@ -59,4 +60,39 @@ jobs:
         with:
           name: w241-endpoint-witness-${{ github.sha }}
           path: result/
+          retention-days: 30
+      - name: Check the bounded geometric clauses against the seven H2 signs
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          mkdir bounded-result
+          source=research/math-fleet/workers/w241/sharpness/BoundedRules.lean
+          sha256sum "$source" > bounded-result/source.sha256
+          git rev-parse HEAD > bounded-result/worker-commit.txt
+          elan run leanprover/lean4:v4.33.1 lean --version > bounded-result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 bounded-result/lean-version.txt
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean $source" > bounded-result/command.txt
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean "$source" >bounded-result/lean.log 2>&1 || rc=$?
+          cat bounded-result/lean.log
+          printf '%s\n' "$rc" >bounded-result/lean.exit
+          test "$rc" = 0
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          log = Path("bounded-result/lean.log").read_text()
+          for short in ("W40Coloring.joined44_forbidden", "W40Coloring.joined35_forbidden", "W40Rules.clause_sound", "geometric_clause_of_counterexample"):
+              name = "'W241Bounds." + short + "'"
+              if name + " does not depend on any axioms" in log:
+                  continue
+              match = re.search(re.escape(name) + r" depends on axioms: \[([^\]]*)\]", log)
+              if not match or set(map(str.strip, match.group(1).split(","))) - {"propext", "Classical.choice", "Quot.sound"}:
+                  raise ValueError("unexpected axiom record for " + name)
+          PYTHON
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-bounded-geometric-clauses-${{ github.sha }}
+          path: bounded-result/
           retention-days: 30
