@@ -89,7 +89,11 @@ def main():
             else:
                 ids=set(w["ids"])
                 for v in data["items"]:
-                    if not low<=v["updated_at"]<=high:raise ValueError("record outside its update interval")
+                    if not low<=v["updated_at"]<=high:
+                        # The search index may have matched an older timestamp while the returned
+                        # object already contains its later state. Keep the real ID and refresh it.
+                        cfg.setdefault("timestamp_drift",{})[str(v["number"])]=[low,high,v["updated_at"]]
+
                     n=str(v["number"]);old=s["records"][owner].get(n)
                     if old and old[4] and old[4]!=v["node_id"]:raise ValueError("PR identity changed")
                     status="MERGED" if v["merged_at"] else v["state"].upper()
