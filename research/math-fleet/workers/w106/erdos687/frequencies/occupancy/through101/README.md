@@ -50,3 +50,12 @@ python3 -I from_spans.py ../diagonal-occupancy.csv histograms < "$out/spans.csv"
 python3 -I from_spans.py ../diagonal-occupancy.csv steps < "$out/spans.csv" | cmp - prime-steps.csv
 python3 -I ../../diagonal.py | cmp - ../../diagonal.csv
 ~~~
+
+The independent [wheel enumerator](wheel_subsets.cpp) starts with each entire window as it occurs in every phase of the 30- or 210-wheel. It counts subsets of those sites in two halves, then the [table verifier](verify_table.py) applies the remaining primes and reconstructs the bins. Its output matches all 743 entries byte for byte, with SHA-256 `5cf3f0e0bacdc64ffb042c3586b8c7339bb54e8141201d8751906ec7f2576e62`. As an additional check, the two wheel sizes give identical histograms at all eight new prime insertions. The [low-order checker](check_span_moments.py) evaluates the diameter formula directly, comparing 1,269 moment changes with full-period gcd enumeration at small general moduli, 45 with historical primorial distributions, and 24 with the new moment table.
+
+~~~sh
+c++ -std=c++20 -O3 wheel_subsets.cpp -o "$out/wheel"
+python3 -I verify_table.py "$out/wheel" diagonal-occupancy.csv --output "$out/independent.csv"
+cmp "$out/independent.csv" diagonal-occupancy.csv
+python3 -I check_span_moments.py
+~~~
