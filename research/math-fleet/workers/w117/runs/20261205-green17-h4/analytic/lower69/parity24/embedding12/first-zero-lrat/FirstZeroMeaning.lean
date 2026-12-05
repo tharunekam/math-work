@@ -50,7 +50,7 @@ private theorem rules (a b z x : Bool) (eq : z=(a || (x && b))) :
     ((!a)||z)=true ∧ ((!x)||(!b)||z)=true ∧ ((!z)||a||x)=true ∧ ((!z)||a||b)=true := by
   cases a <;> cases b <;> cases z <;> cases x <;> simp_all
 
-private theorem transition_meets (g : Nat → Bool) {i k : Nat}
+theorem transition_meets (g : Nat → Bool) {i k : Nat}
     (ip : 0<i) (ib : i≤139) (kp : 0<k) (kb : k≤13) {c : Clause}
     (member : c∈transition i k) : meets g c := by
   let a := read g (address (.count (i-1) k))
