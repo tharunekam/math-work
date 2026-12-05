@@ -6,7 +6,7 @@ Write L=log log n. If L≥14 log 2, there exist disjoint planar sets with n and 
 
 7373 exp(−[log(9/5)/√(14 log 2)] √L) n/√log n.
 
-If L≥256 the same minimum also satisfies the stronger bound
+If L≥256 the same minimum also satisfies the following asymptotically stronger bound
 
 7373 exp(−[log(9/5)/34] L/log(2L)) n/√log n.
 
@@ -20,9 +20,9 @@ For an odd such prime the congruence z²=−1 modulo p^a has at most two roots. 
 
 v_p(P_N) log₂p ≤ 2N log₂p/(p−1)+2 log₂(N²+1).                                      (1)
 
-For k≥1 take N=2^(4k+2). Independently p≤2^(p−1) and N²+1≤2^N, so (1) is at most 4N. If K is the number of distinct odd divisors of P_N, then N(log₂N−1)≤N+4NK. Hence K≥k, and each chosen p is at most N²+1≤2^(8k+5).
+For k≥1 take N=2^(4k+2). Independently p≤2^(p−1) and N²+1≤2^N, so (1) is at most 4N. If K is the number of distinct odd prime divisors of P_N, then N(log₂N−1)≤N+4NK. Hence K≥k, and each chosen p is at most N²+1≤2^(8k+5).
 
-A second elementary argument makes the cutoff polynomial in k. Put Y=2k and N=Y^16. Suppose there are fewer than k odd divisors. For p≤Y, one has v_p(Y!)≥floor(Y/p)≥Y/(2p), hence
+A second elementary argument makes the cutoff polynomial in k. Put Y=2k and N=Y^16. Suppose there are fewer than k distinct odd prime divisors. For p≤Y, one has v_p(Y!)≥floor(Y/p)≥Y/(2p), hence
 
 Σ_{p≤Y} log₂p/(p−1) ≤ 2 Σ_{p≤Y} log₂p/p ≤ (4/Y)log₂(Y!) ≤ 4 log₂Y.
 
