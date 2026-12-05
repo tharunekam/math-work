@@ -1,0 +1,280 @@
+{
+  "worker-commit": "af7da697ff62b858dc8fc95bc7ce2e8fb3539057",
+  "upstream-commit": "f97ead2fcafe1e6643ad7760676cbe567e7fb1a4",
+  "formal-commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib-commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean-version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "artifact": 15933153707,
+  "run": 47522209033,
+  "request_sha256": "303a7194210c5961a64585d1672800e0bc6f1581119da151b9a7bd8cc8a3f5c8",
+  "artifact_digest": "sha256:49efde12870f830afa4f825bbdbdb2d8a86fae1344f3ded885a67b366c4267d1",
+  "compiled": [
+    {
+      "command": [
+        "timeout",
+        "3000",
+        "lake",
+        "build",
+        "FormalConjectures/ErdosProblems/712.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/CyclicPattern.olean",
+        "FleetHelpers/CyclicPattern.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/SixVertex.olean",
+        "FleetHelpers/SixVertex.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/CertificateBridge.olean",
+        "FleetHelpers/CertificateBridge.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"Tactic `apply` failed: could not unify the conclusion of `@Finset.sup_le`\\n  Finset.sup ?s ?f ≤ ?a\\nwith the goal\\n  Hypergraph.cliqueExtremalNumber n 3 4 ≤ M\\n\\nNote: The full type of `@Finset.sup_le` is\\n  ∀ {α : Type ?u.44} {β : Type ?u.43} [inst : SemilatticeSup α] [inst_1 : OrderBot α] {s : Finset β} {f : β → α}\\n    {a : α}, (∀ b ∈ s, f b ≤ a) → s.sup f ≤ a\\n\\ncase a\\nn M : ℕ\\nG : Type u_1\\nedges : G → Finset (Finset (Fin n))\\nuniform : ∀ (g : G), (edges g).IsUniform 3\\nrealize : ∀ (E : Finset (Finset (Fin n))), E.IsUniform 3 → ∃ g, edges g = E\\nupper : ∀ (g : G), ¬spansTetrahedron (edges g) → (edges g).card ≤ M\\na"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Density.olean",
+        "FleetHelpers/Density.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.instDivInvMonoid', which is 'noncomputable'\",\"endPos\":{\"column\":18,\"line\":10},\"fileName\":\"FleetHelpers/Density.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"lean.dependsOnNoncomputable._namedError\",\"pos\":{\"column\":7,\"line\":10},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/MissingDensity.olean",
+        "FleetHelpers/MissingDensity.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"object file '/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Density.olean' of module FleetHelpers.Density does not exist\",\"endPos\":null,\"fileName\":\"FleetHelpers/MissingDensity.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/DensityError.olean",
+        "FleetHelpers/DensityError.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"object file '/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/MissingDensity.olean' of module FleetHelpers.MissingDensity does not exist\",\"endPos\":null,\"fileName\":\"FleetHelpers/DensityError.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/LargeClique.olean",
+        "FleetHelpers/LargeClique.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"object file '/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/DensityError.olean' of module FleetHelpers.DensityError does not exist\",\"endPos\":null,\"fileName\":\"FleetHelpers/LargeClique.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/OneMoreDensity.olean",
+        "FleetHelpers/OneMoreDensity.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"object file '/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/MissingDensity.olean' of module FleetHelpers.MissingDensity does not exist\",\"endPos\":null,\"fileName\":\"FleetHelpers/OneMoreDensity.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":1},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Tripartite.olean",
+        "FleetHelpers/Tripartite.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"Tactic `apply` failed: could not unify the conclusion of `Finset.le_sup`\\n  Finset.card ?m.21 ≤ Finset.sup ?m.19 Finset.card\\nwith the goal\\n  (cyclicEdges χ).card ≤ Hypergraph.cliqueExtremalNumber n 3 4\\n\\nNote: The full type of `Finset.le_sup` is\\n  ?m.21 ∈ ?m.19 → Finset.card ?m.21 ≤ Finset.sup ?m.19 Finset.card\\n\\nn : ℕ\\nχ : Fin n → Fin 3\\n⊢ (cyclicEdges χ).card ≤ Hypergraph.cliqueExtremalNumber n 3 4\",\"endPos\":{\"column\":40,\"line\":89},\"fileName\":\"FleetHelpers/Tripartite.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":2,\"line\":89},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Codegree.olean",
+        "FleetHelpers/Codegree.lean"
+      ],
+      "exit": 1,
+      "first_diagnostic": "{\"caption\":\"\",\"data\":\"This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\\n\\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`\",\"endPos\":{\"column\":31,\"line\":4},\"fileName\":\"FleetHelpers/Codegree.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"linter.style.moduleDocstring\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"error\"}"
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/SixVertexSets.olean",
+        "FleetHelpers/SixVertexSets.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/FiniteClique.olean",
+        "FleetHelpers/FiniteClique.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Blowup.olean",
+        "FleetHelpers/Blowup.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/BlowupCount.olean",
+        "FleetHelpers/BlowupCount.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/BlowupDensity.olean",
+        "FleetHelpers/BlowupDensity.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/PartiteDensity.olean",
+        "FleetHelpers/PartiteDensity.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/Multicolour.olean",
+        "FleetHelpers/Multicolour.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    },
+    {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean/FleetHelpers/OneMore.olean",
+        "FleetHelpers/OneMore.lean"
+      ],
+      "exit": 0,
+      "first_diagnostic": null
+    }
+  ],
+  "job": 145680837474,
+  "overall": "failure",
+  "job_error": "The source screening pass rejected a local proof identifier named constant before reaching the final audit. The archived run also records independent Lean diagnostics in older source blobs.",
+  "source_fixes": "New source hashes are pinned by independent kernel receipts; check.py now permits a local variable named constant while rejecting constant declarations."
+}

@@ -1,3 +1,4 @@
+import Mathlib.Order.Filter.AtTopBot.Archimedean
 import FleetHelpers.DensityError
 
 open Filter
@@ -24,8 +25,13 @@ theorem density_tends_to_one_in_clique_order {r : ℕ} (hr : 2 ≤ r) (d : ℕ �
     (hd : ∀ k, r < k → HasDensity k r (d k)) : Tendsto d atTop (𝓝 1) := by
   rw [← tendsto_add_atTop_iff_nat 1]
   have hl : Tendsto (fun m : ℕ => 1 - (r.choose 2 : ℝ)/(m : ℝ)) atTop (𝓝 1) := by
-    simpa using ((tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).sub
-      (tendsto_const_div_atTop_nhds_zero_nat (r.choose 2 : ℝ)))
+    have hrec : Tendsto (fun m : ℕ ↦ (m : ℝ)⁻¹) atTop (𝓝 0) :=
+      tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
+    have hconst : Tendsto (fun _ : ℕ ↦ (r.choose 2 : ℝ)) atTop (𝓝 (r.choose 2 : ℝ)) :=
+      tendsto_const_nhds
+    simpa [div_eq_mul_inv] using
+      (tendsto_const_nhds : Tendsto (fun _ : ℕ ↦ (1 : ℝ)) atTop (𝓝 1)).sub
+        (hconst.mul hrec)
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' hl tendsto_const_nhds
   · filter_upwards [eventually_ge_atTop r] with m hm
     exact (density_near_one_of_large_clique hr hm (hd (m+1) (by omega))).1

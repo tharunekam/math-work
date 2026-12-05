@@ -53,7 +53,10 @@ def no_placeholders(source):
         word = token.group()
         if word == "/-":
             depth = 1
-        require(word not in {"sorry", "admit", "sorryAx", "axiom", "constant", "native_decide"},
+        # Lean also accepts `constant` as a local identifier in a proof.
+        line_prefix = source[source.rfind("\n", 0, i) + 1:i].strip()
+        declaration = word == "constant" and line_prefix in {"", "private", "protected"}
+        require(not declaration and word not in {"sorry", "admit", "sorryAx", "axiom", "native_decide"},
                 f"Forbidden proof placeholder, axiom or tactic: {word}")
         i = token.end()
 
@@ -103,7 +106,7 @@ def check_helpers(request, source_dir, upstream, formal, out):
         compiled.parent.mkdir(parents=True, exist_ok=True)
         try:
             run(out, f"helper-{i}", formal,
-                ["lake", "env", "lean", "-DwarningAsError=true", "--json", "-o", compiled, filename])
+                ["lake", "env", "lean", "-j1", "-DElab.async=false", "-DwarningAsError=true", "--json", "-o", compiled, filename])
         except ValueError as exc:
             failures.append({"module": module, "diagnostic": str(exc)})
             continue
