@@ -86,7 +86,7 @@ def main():
     archive = WORKER + "/publication/raw/" + args.representation
     for path, row in records.items():
         stem = Path(path).stem
-        raw_path = f"{archive}/{stem}.json"
+        raw_path = f"{archive}/{row['record']['workflow_run']}/{stem}.json"
         row["raw_path"] = raw_path
         expected = PARENT if path == paths[0] else paths[0]
         assert row["verdict"]["prerequisite"] == expected
@@ -115,8 +115,8 @@ def main():
         prereq = row["verdict"]["prerequisite"]
         prereq_blob = PARENT_BLOB if prereq == PARENT else records[prereq]["blob"]
         assert git(args.fork_repo, "rev-parse", clean + ":" + prereq).decode().strip() == prereq_blob
-        if len(paths) == 1:
-            assert row["checked"] == clean or row["record"]["base"] == git(args.fork_repo, "rev-parse", clean + "^").decode().strip()
+        assert row["checked"] == clean
+        assert row["record"]["base"] == git(args.fork_repo, "rev-parse", clean + "^").decode().strip()
         source = ROOT + "/" + path
         receipt = ROOT + "/receipts/" + Path(path).stem + ".json"
         write_exact(intake / source, row["source"])
