@@ -1,0 +1,90 @@
+name: W100 verify scalar amplitude in catalog tensor notation
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-raw-scalar-amplitude.yml'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarAmplitude.lean'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 140
+    env:
+      PROBLEM: arxiv-2609.07551
+      W100: research/math-fleet/workers/w100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/RawScalarAmplitude.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the pinned catalog statement and the scalar amplitude proof
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAStatements
+          cp "work/$W100/midpoint-packaging/compact-f7/RawScalarAmplitude.lean" formal/
+          cp "canonical/statements/$PROBLEM.lean" formal/OMAStatements/S_arxiv_2609_07551.lean
+          cd formal
+          test "$(wc -c < RawScalarAmplitude.lean)" -le 524288
+          echo "4619c9a6243323f881fab8dfa356612b57960af9dab546344a18f18b0174722a  RawScalarAmplitude.lean" | sha256sum -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  OMAStatements/S_arxiv_2609_07551.lean" | sha256sum -c -
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the scalar amplitude proof and reimport both catalog theorems
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean/OMAStatements
+          lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
+          lake env lean -o .lake/build/lib/lean/RawScalarAmplitude.olean RawScalarAmplitude.lean |& tee ../results/compile.log
+          printf '%s\n' 'import RawScalarAmplitude' '#print axioms MidpointCatalogJets.raw_scalar_law_of_native' '#print axioms MidpointCatalogJets.raw_scalar_amplitude_of_midpoint_jets' > VerifyRawAmplitude.lean
+          lake env lean VerifyRawAmplitude.lean |& tee ../results/axioms.log
+          test "$(grep -Fc 'depends on axioms:' ../results/axioms.log)" -eq 2
+          if grep -E 'sorryAx|admitAx' ../results/axioms.log; then exit 1; fi
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-raw-scalar-amplitude-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
