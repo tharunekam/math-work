@@ -54,7 +54,8 @@ theorem exchange_capacity {A S Q : Finset ℝ²} (hA : Erdos99.HasMinDist1 A)
     Finset.mem_filter.mp hp
   have hdis : Disjoint R Q := Finset.disjoint_left.mpr (by
     intro p hp hq
-    simpa using (hR hp).2 p hq)
+    have bad : (1 : ℝ) ≤ 0 := by simpa using (hR hp).2 p hq
+    linarith)
   rw [← Finset.card_union_of_disjoint hdis]
   apply smaller_card hA hmin
   · intro p hp q hq hne

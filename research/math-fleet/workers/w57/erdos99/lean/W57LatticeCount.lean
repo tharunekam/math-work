@@ -1,7 +1,9 @@
 import FormalConjectures.ErdosProblems.«99»
+import Mathlib.Analysis.SpecialFunctions.PolarCoord
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 /-!
-The cell cover and area estimate below extract the lattice-index count from
+The cell cover and area estimate below extract @Stratkoss's lattice-index count from
 `OMA.R_Erdos99_erdos_99_R3.circular_hex_packing_exists` (canonical R3).
 Exposing the indices permits finite translation averages on finer meshes.
 -/
@@ -41,7 +43,7 @@ theorem centered_count (n : ℕ) :
         have habs1 : |(φ z) 1| = Real.sqrt 3 / 2 * |(z.2 : ℝ)| := by
           rw [hφ1, abs_mul, abs_of_pos (half_pos hs3_pos)]
         linarith
-      nlinarith
+      nlinarith [mul_nonneg (sub_nonneg.mpr hs3_gt1.le) (abs_nonneg (z.2 : ℝ))]
     have hu_abs : |(z.1 : ℝ)| ≤ 2 * r := by
       have h0 : |(z.1 : ℝ) + (z.2 : ℝ) / 2| ≤ r := by rw [← hφ0]; exact hc0.trans hnr
       have htri : |(z.1 : ℝ)| ≤ |(z.1 : ℝ) + (z.2 : ℝ) / 2| + |(z.2 : ℝ)| / 2 := by

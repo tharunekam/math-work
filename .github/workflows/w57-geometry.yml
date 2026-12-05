@@ -82,9 +82,28 @@ jobs:
           work="$RUNNER_TEMP/w57-lean"
           mkdir -p "$work"
           export W57_OUT="$out"
-          shopt -s nullglob
-          files=("$src"/*.lean)
-          (( ${#files[@]} > 0 )) || { echo 'No helper sources found'; exit 1; }
+          python3 - "$src" > "$out/compile-order.txt" <<'PYTHON'
+          from graphlib import TopologicalSorter
+          from pathlib import Path
+          import sys
+          root = Path(sys.argv[1])
+          modules = {p.stem: p for p in sorted(root.glob("*.lean"))}
+          if not modules:
+              sys.exit("No helper sources found")
+          dependencies = {}
+          for name, path in modules.items():
+              imports = {
+                  token for line in path.read_text().splitlines()
+                  if line.startswith("import ")
+                  for token in line.split()[1:] if token.startswith("W57")
+              }
+              if missing := imports.difference(modules):
+                  sys.exit(f"{name} has missing worker dependencies {sorted(missing)}")
+              dependencies[name] = sorted(imports)
+          for name in TopologicalSorter(dependencies).static_order():
+              print(modules[name])
+          PYTHON
+          mapfile -t files < "$out/compile-order.txt"
           lake env python3 -c 'import os; print(os.pathsep.join(os.path.abspath(p) for p in os.environ["LEAN_PATH"].split(os.pathsep)))' > "$out/lake-lean-path.txt"
           export LEAN_PATH="$work:$(cat "$out/lake-lean-path.txt")"
           cd "$work"

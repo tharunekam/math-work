@@ -50,10 +50,14 @@ theorem contact_iff {c : ℝ} (hc : 0 ≤ c) (hc' : c < 1 / 2) (i j : ℤ) :
       (i = 0 ∧ (j = 1 ∨ j = -1)) ∨ ((i = 1 ∨ i = -1) ∧ j = 0) := by
   by_cases hi : i = 0
   · subst i
-    simp [lengthSq, sq_one]
+    have hneg : ((j : ℝ) = -1) ↔ j = -1 := by
+      constructor <;> intro h <;> exact_mod_cast h
+    simp [lengthSq, sq_one, hneg]
   by_cases hj : j = 0
   · subst j
-    simp [lengthSq, sq_one, hi]
+    have hneg : ((i : ℝ) = -1) ↔ i = -1 := by
+      constructor <;> intro h <;> exact_mod_cast h
+    simp [lengthSq, sq_one, hi, hneg]
   have hh := mixed_gt_one hc hc' hi hj
   simp [hi, hj, ne_of_gt hh]
 
