@@ -5,6 +5,10 @@ import json
 import os
 from pathlib import Path
 import platform
+import resource
+import signal
+import socket
+import time
 import subprocess
 import sys
 import tempfile
@@ -75,21 +79,57 @@ def prepare(item):
                   compiler=driver.COMPILER, compiler_archive_sha256=ARCHIVE, official_root_verdict=None)
 
 
-def native_sandbox(compiler, mounts, cwd, command, env=None):
-    driver.require(command[0] == "lean" and cwd == driver.INPUTS and compiler == TOOLCHAIN, "unexpected native command")
-    driver.require(set(env or {}) == {"LEAN_PATH"}, "unexpected Lean environment")
-    lean = (compiler / "bin/lean").resolve()
-    private = Path(tempfile.mkdtemp(prefix="lean-", dir=driver.BASE)).resolve()
-    # Every invocation has an empty private HOME/TMPDIR. Only the independent goal
-    # compilation receives its own external writable output directory.
+# Both Darwin transports keep the compiler, dependency tree, candidate bytes, and
+# receipts immutable to Lean. The stock system policy provides Darwin's runtime
+# services. A compatible mode admits other kernel primitives while keeping the
+# explicit process, network and filesystem rules. Only a proven transport is used.
+PROFILES = ("system", "darwin")
+PREFLIGHT = ARTIFACTS / "environment" / "transport.json"
+selected_profile = None
+
+
+def native_command(compiler, mounts, binary, arguments, lean_path, profile):
+    private = Path(tempfile.mkdtemp(prefix="w28-lean-", dir="/private/tmp")).resolve()
+    binary = Path(binary).resolve()
+    clean = ["/usr/bin/env", "-i", "PATH=" + str(compiler / "bin") + ":/usr/bin:/bin",
+             "HOME=" + str(private), "TMPDIR=" + str(private) + "/", "LANG=en_US.UTF-8",
+             "LEAN_SYSROOT=" + str(compiler), "LEAN_PATH=" + lean_path]
+    if profile == "trusted_host_probe":
+        driver.require(driver.BASE.is_relative_to(WORK / "preflight"), "host probe outside preflight")
+        return [*clean, str(binary), *arguments]
+    driver.require(profile in PROFILES, "native transport not selected")
+
     def rule(operation, path, directory):
         kind = "subpath" if directory else "literal"
         return f"({operation} ({kind} {json.dumps(str(path))}))"
 
-    policy = ["(version 1)", "(deny default)", "(allow file-read-metadata)", "(allow sysctl-read)",
-              "(allow signal (target same-sandbox))", "(allow process-info* (target same-sandbox))",
-              rule("allow process-exec", lean, False)]
-    for path in ["/System", "/usr/lib", "/usr/share", "/Library/Apple", "/private/etc", compiler, private]:
+    if profile == "system":
+        policy = ["(version 1)", "(deny default)", '(import "system.sb")',
+                  "(allow ipc-posix*)", "(allow sysctl-read)"]
+    else:
+        # Restrict lookup to the stock system profile's runtime services. Retain
+        # Darwin defaults for in-process primitives such as kqueue and task ports
+        # used by the runtime, with the same explicit file and network boundaries.
+        policy = ["(version 1)", "(allow default)", "(deny mach-lookup)",
+                  '(import "system.sb")', "(deny mach-priv*)", "(deny appleevent-send)", "(deny job-creation)"]
+    if profile == "system":
+        policy += ["(deny file-read*)", "(deny file-map-executable)"]
+    else:
+        # The native OS may consult system files outside a hand-maintained list.
+        # User, checkout, and runner temporary trees remain private except the
+        # exact dependencies and inputs explicitly opened below.
+        for root in sorted({"/Users", "/private/tmp", "/private/var/folders", str(Path.home().resolve()),
+                     str(WORKSPACE), str(WORK.parent)}):
+            policy.append(rule("deny file-read* file-map-executable", root, True))
+    policy += ["(deny file-write*)",
+               "(deny network-outbound network-inbound network-bind)",
+               "(deny process-exec signal process-info*)", "(allow process-fork)", "(allow file-read-metadata)",
+               '(allow mach-lookup (global-name "com.apple.system.opendirectoryd.libinfo") '
+               '(global-name "com.apple.system.logger"))',
+               "(allow signal (target same-sandbox))", "(allow process-info* (target same-sandbox))",
+               rule("allow process-exec", binary, False), rule("allow file-read* file-map-executable", binary, False)]
+    for path in ["/System", "/usr/lib", "/usr/libexec", "/usr/share", "/Library/Apple",
+                 "/private/var/db/dyld", "/private/var/db/timezone", "/private/etc", compiler, private]:
         policy.append(rule("allow file-read* file-map-executable", path, True))
     for path in ["/dev/null", "/dev/urandom", "/dev/random", "/dev/zero"]:
         policy.append(rule("allow file-read*", path, False))
@@ -100,10 +140,13 @@ def native_sandbox(compiler, mounts, cwd, command, env=None):
         if writable:
             driver.require(path == driver.BASE / "goal-build", "unexpected writable external path")
             policy.append(rule("allow file-write*", path, True))
-    return ["/usr/bin/env", "-i", "PATH=" + str(compiler / "bin") + ":/usr/bin:/bin",
-            "HOME=" + str(private), "TMPDIR=" + str(private), "LANG=en_US.UTF-8",
-            "LEAN_SYSROOT=" + str(compiler), "LEAN_PATH=" + env["LEAN_PATH"],
-            "/usr/bin/sandbox-exec", "-p", "\n".join(policy), str(lean), *command[1:]]
+    return [*clean, "/usr/bin/sandbox-exec", "-p", "\n".join(policy), str(binary), *arguments]
+
+
+def native_sandbox(compiler, mounts, cwd, command, env=None):
+    driver.require(command[0] == "lean" and cwd == driver.INPUTS and compiler == TOOLCHAIN, "unexpected native command")
+    driver.require(set(env or {}) == {"LEAN_PATH"} and selected_profile in PROFILES, "missing proven native transport")
+    return native_command(compiler, mounts, compiler / "bin/lean", command[1:], env["LEAN_PATH"], selected_profile)
 
 
 def check_environment():
@@ -128,16 +171,206 @@ def native_run_logged(command, name, seconds):
     # preserves whatever diagnostics were emitted and the other cases continue.
     seconds = min(480, seconds)
     driver.record(**{name + "_command": [str(a) for a in command], name + "_timeout_seconds": seconds})
-    try:
-        proc = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=seconds)
-        output, code = proc.stdout, proc.returncode
-    except subprocess.TimeoutExpired as exc:
-        output, code = exc.stdout or b"", 124
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True) as proc:
+        try:
+            output, _ = proc.communicate(timeout=seconds)
+            code = proc.returncode
+        except subprocess.TimeoutExpired:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+            output, _ = proc.communicate()
+            code = 124
     (driver.RESULTS / (name + ".log")).write_bytes(output)
     driver.record(**{name + "_exit": code, name + "_log_sha256": driver.digest(output)})
+    if code < 0:
+        driver.record(**{name + "_signal": -code})
     if code:
         print(name, "exit", code, "diagnostic:", json.dumps(output[-5000:].decode("utf-8", "replace")), flush=True)
     return code
+
+
+def fixture_paths(label):
+    driver.BASE = WORK / "preflight" / label
+    driver.INPUTS = driver.BASE / "inputs"
+    driver.RESULTS = ARTIFACTS / "environment" / "preflight" / label
+    driver.RECEIPT = driver.RESULTS / "receipt.json"
+    driver.INPUTS.mkdir(parents=True)
+    driver.RESULTS.mkdir(parents=True)
+    driver.record(scope="trusted transport fixture", official_root_verdict=None)
+
+
+def diagnose(label, started):
+    # Capture the native reason for an abort when macOS has published it. Read
+    # only reports from this test and retain no environment or memory contents.
+    report_dir = Path.home() / "Library/Logs/DiagnosticReports"
+    rows = []
+    for path in report_dir.glob("*.ips"):
+        if path.stat().st_mtime < started - 1 or not path.name.lower().startswith(("lean-", "sandbox-exec-")):
+            continue
+        try:
+            raw = path.read_text(errors="replace").lstrip()
+            first, end = json.JSONDecoder().raw_decode(raw)
+            remainder = raw[end:].strip()
+            data = json.loads(remainder) if remainder else first
+            frames = next((thread.get("frames", [])[:14] for thread in data.get("threads", [])
+                           if thread.get("triggered")), [])
+            rows.append({"name": path.name, "proc": data.get("procName"), "exception": data.get("exception"),
+                         "termination": data.get("termination"), "app_info": data.get("asi"),
+                         "frames": [f.get("symbol", f.get("imageIndex")) for f in frames]})
+        except (OSError, ValueError, TypeError):
+            continue
+    out = ARTIFACTS / "environment" / f"{label}-crashes.json"
+    out.write_text(json.dumps(rows, indent=2) + "\n")
+    print("Darwin crash summaries", label, json.dumps(rows)[:3500], flush=True)
+    try:
+        with out.with_suffix(".log").open("wb") as stream:
+            subprocess.run(["/usr/bin/log", "show", "--last", "3m", "--style", "compact", "--predicate",
+                            '(process == "sandboxd" OR process == "ReportCrash") AND '
+                            '(eventMessage CONTAINS[c] "lean" OR eventMessage CONTAINS[c] "sandbox-exec")'],
+                           stdout=stream, stderr=subprocess.STDOUT, timeout=20)
+    except (OSError, subprocess.TimeoutExpired):
+        pass
+
+
+def boundary_canary(mode):
+    # A native executable uses exactly the production mounts and runtime policy.
+    # Only the executable pathname is changed for this trusted canary.
+    outside = driver.BASE / "private-canary"
+    inside = driver.INPUTS / "readonly-canary"
+    outside.write_text("private\n")
+    inside.write_text("immutable\n")
+    binary = driver.BASE / "BoundaryProbe"
+    source = driver.BASE / "BoundaryProbe.c"
+    source.write_text(r"""
+#include <arpa/inet.h>
+#include <errno.h>
+#include <fcntl.h>
+#include <netinet/in.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/socket.h>
+#include <unistd.h>
+static int denied(int rc) {
+    if (rc == -1 && (errno == EPERM || errno == EACCES)) return 1;
+    if (rc >= 0) close(rc);
+    return 0;
+}
+int main(int argc, char **argv) {
+    if (argc != 4) return 10;
+    int fd = open(argv[2], O_RDONLY);
+    char c;
+    if (fd < 0 || read(fd, &c, 1) != 1 || c != 'i') return 11;
+    close(fd);
+    if (!denied(open(argv[1], O_RDONLY))) return 12;
+    if (!denied(open(argv[2], O_WRONLY))) return 13;
+    char path[1024];
+    if (snprintf(path, sizeof(path), "%s/probe-XXXXXX", getenv("TMPDIR")) >= sizeof(path)) return 14;
+    fd = mkstemp(path);
+    if (fd < 0 || write(fd, "a", 1) != 1) return 15;
+    close(fd);
+    struct sockaddr_in addr = {0};
+    addr.sin_len = sizeof(addr);
+    addr.sin_family = AF_INET;
+    addr.sin_port = htons((unsigned short)atoi(argv[3]));
+    addr.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+    fd = socket(AF_INET, SOCK_STREAM, 0);
+    if (fd < 0) {
+        if (!denied(fd)) return 16;
+    } else {
+        int rc = connect(fd, (struct sockaddr *)&addr, sizeof(addr));
+        if (rc != -1 || (errno != EPERM && errno != EACCES)) return 17;
+        close(fd);
+    }
+    puts("outside read, input write and TCP denied; private write and input read passed");
+    return 0;
+}
+""")
+    compile_cmd = ["/usr/bin/clang", str(source), "-o", str(binary)]
+    driver.require(native_run_logged(compile_cmd, "compile_boundary_probe", 60) == 0, "canary build failed")
+    with socket.socket() as server:
+        server.bind(("127.0.0.1", 0))
+        server.listen(1)
+        args = [str(outside), str(inside), str(server.getsockname()[1])]
+        cmd = native_command(TOOLCHAIN, [(False, driver.INPUTS)], binary, args, "", mode)
+        rc = native_run_logged(cmd, "boundary_canary", 30)
+    driver.require(rc == 0 and inside.read_text() == "immutable\n", "Darwin boundary canary failed")
+
+
+def guard_fixture(label, bad=False):
+    fixture_paths(label)
+    module = "Std" if bad else "Mathlib"
+    decl = "MathFleet.W28.fixture"
+    term = f"axiom {decl} : True" if bad else f"theorem {decl} : True := True.intro"
+    source = f"import {module}\n{term}\n".encode()
+    goal = f"import {module}\ndef W28Expected : Prop := True\n".encode()
+    (driver.INPUTS / "W28Candidate.lean").write_bytes(source)
+    (driver.INPUTS / "W28Goal.lean").write_bytes(goal)
+    receipt = {"request": {"declaration": decl}, "source": {"sha256": driver.digest(source)},
+               "goal": {"sha256": driver.digest(goal)}}
+    os.chdir(driver.INPUTS)
+    try:
+        driver.lemma(TOOLCHAIN, receipt)
+    except ValueError as exc:
+        if bad and str(exc) == "lemma uses disallowed axioms":
+            driver.record(status="disallowed_axiom_rejected")
+            return
+        raise
+    finally:
+        os.chdir(WORKSPACE)
+    driver.require(not bad, "fixture with an unsupported axiom was accepted")
+
+
+def preflight():
+    global selected_profile
+    environment = check_environment()
+    driver.sandbox, driver.run_logged = native_sandbox, native_run_logged
+    lean = TOOLCHAIN / "bin/lean"
+    fixture_paths("host")
+    started = time.time()
+    limits = {key: resource.getrlimit(getattr(resource, key)) for key in
+              ("RLIMIT_AS", "RLIMIT_STACK", "RLIMIT_NOFILE", "RLIMIT_NPROC") if hasattr(resource, key)}
+    driver.record(limits=limits, **environment)
+    deps = subprocess.check_output([TOOLCHAIN / "bin/lake", "env", "printenv", "LEAN_PATH"],
+                                   cwd=driver.FC, text=True).strip()
+    deps = ":".join(str((driver.FC / p).resolve()) for p in deps.split(":") if p)
+    for name, content in [("Std", "import Std\n#check Nat.add_zero\n"),
+                          ("Mathlib", "import Mathlib\n#check Nat.add_zero\n")]:
+        (driver.INPUTS / (name + "Probe.lean")).write_text(content)
+    os.chdir(driver.INPUTS)
+    try:
+        for name, args in [("version", ["--version"]), ("std", ["StdProbe.lean"]), ("mathlib", ["MathlibProbe.lean"])]:
+            cmd = native_command(TOOLCHAIN, [], lean, args, deps, "trusted_host_probe")
+            driver.require(native_run_logged(cmd, "clean_host_" + name, 240) == 0,
+                           "clean host compiler baseline failed: " + name)
+    finally:
+        os.chdir(WORKSPACE)
+    outcomes = {}
+    for mode in PROFILES:
+        selected_profile = mode
+        try:
+            fixture_paths(mode + "-probe")
+            os.chdir(driver.INPUTS)
+            rc = native_run_logged(native_command(TOOLCHAIN, [], lean, ["--version"], deps, mode),
+                                   "sandbox_version", 30)
+            driver.require(rc == 0 and driver.COMPILER in (driver.RESULTS / "sandbox_version.log").read_text(),
+                           "sandbox compiler did not report the pinned version")
+            boundary_canary(mode)
+            guard_fixture(mode + "-positive")
+            guard_fixture(mode + "-negative", bad=True)
+            outcomes[mode] = "fixtures passed"
+            PREFLIGHT.write_text(json.dumps(dict(profile=mode, validated=outcomes, scope="trusted fixtures",
+                                                 evidence_head=SHA, **environment), indent=2) + "\n")
+            print("Validated native transport", mode, flush=True)
+            return
+        except Exception as exc:
+            os.chdir(WORKSPACE)
+            outcomes[mode] = f"{type(exc).__name__}: {exc}"
+            print("Transport fixture failed", mode, outcomes[mode], flush=True)
+            diagnose(mode, started)
+    PREFLIGHT.write_text(json.dumps(dict(profile=None, validated=outcomes, evidence_head=SHA), indent=2) + "\n")
+    raise RuntimeError("No native transport passed the independent guard and boundary probes")
 
 
 def check(item, environment):
@@ -149,9 +382,15 @@ def check(item, environment):
     # The trusted Linux driver changes directory inside bwrap. Darwin inherits it.
     # Both paths passed to Lake and the files handled by the driver are absolute.
     driver.run_logged = native_run_logged
+    started = time.time()
     os.chdir(driver.INPUTS)
     try:
         driver.lemma(TOOLCHAIN, receipt)
+    except ValueError:
+        data = json.loads(driver.RECEIPT.read_bytes())
+        if any(k.endswith("_signal") for k in data):
+            diagnose("candidate-" + Path(item["request"]["source"]).stem, started)
+        raise
     finally:
         os.chdir(WORKSPACE)
 
@@ -166,6 +405,7 @@ def report(items):
             driver.record(status="native_environment_incomplete", official_root_verdict=None,
                           request=req, evidence_head=SHA, finished=driver.now(),
                           environment_restore=os.environ.get("W28_RESTORE_OUTCOME"),
+                          transport_preflight=os.environ.get("W28_PREFLIGHT_OUTCOME"),
                           batch_check=os.environ.get("W28_BATCH_OUTCOME"))
             data = json.loads(driver.RECEIPT.read_bytes())
         rows.append({"source": req["source"], "declaration": req["declaration"], "status": data["status"],
@@ -179,14 +419,25 @@ def report(items):
 
 
 def main():
+    global selected_profile
     items = read_items()
     action = sys.argv[1]
     if action == "report":
         return report(items)
-    driver.require(action in {"prepare", "check"}, "unknown operation")
+    driver.require(action in {"prepare", "preflight", "check"}, "unknown operation")
     driver.require(driver.git(driver.EVIDENCE, "rev-parse", "HEAD") == SHA and
                    os.environ["GITHUB_REF"] == "refs/heads/research/math-fleet/w28", "wrong worker checkout")
+    if action == "preflight":
+        preflight()
+        return 0
     environment = check_environment() if action == "check" else {}
+    if action == "check":
+        record = json.loads(PREFLIGHT.read_bytes())
+        selected_profile = record["profile"]
+        driver.require(selected_profile in PROFILES and record["evidence_head"] == SHA and
+                       record["validated"].get(selected_profile) == "fixtures passed", "missing native preflight")
+        environment["verified_transport"] = selected_profile
+        environment["transport_receipt_sha256"] = driver.digest(PREFLIGHT.read_bytes())
     for item in items:
         select_item(item)
         try:

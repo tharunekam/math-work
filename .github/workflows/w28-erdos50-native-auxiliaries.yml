@@ -65,6 +65,9 @@ jobs:
           (cd formal && lean --version) | tee native-results/environment/lean-version.txt
           grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 native-results/environment/lean-version.txt
           (cd formal && lake exe cache get) > native-results/environment/cache.log 2>&1 || (cd formal && lake exe cache get) >> native-results/environment/cache.log 2>&1
+      - name: Check the native transport with trusted positive and negative fixtures
+        id: preflight
+        run: python3 -I "$VERIFIER/native_auxiliary.py" preflight
       - name: Compile each original source, independent goal and guarded axiom audit
         id: batch
         run: python3 -I "$VERIFIER/native_auxiliary.py" check
@@ -72,6 +75,7 @@ jobs:
         if: always()
         env:
           W28_RESTORE_OUTCOME: ${{ steps.restore.outcome }}
+          W28_PREFLIGHT_OUTCOME: ${{ steps.preflight.outcome }}
           W28_BATCH_OUTCOME: ${{ steps.batch.outcome }}
         run: python3 -I "$VERIFIER/native_auxiliary.py" report
       - name: Archive the batch result and toolchain logs
