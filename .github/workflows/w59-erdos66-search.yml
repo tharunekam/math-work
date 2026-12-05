@@ -1,0 +1,42 @@
+name: Erdős 66 finite certificate search
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos66/search/experiment.json'
+permissions:
+  contents: write
+concurrency:
+  group: w59-erdos66-finite-search
+  cancel-in-progress: false
+jobs:
+  extend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 205
+    env:
+      SEARCH: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      BRANCH: research/math-fleet/w59
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: computation
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search
+      - name: Install numerical search dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install 'numpy==2.3.5' 'scipy==1.17.0'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w59
+          path: checkpoints
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search/certificates
+      - name: Extend finite witnesses and commit independently verified improvements
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C checkpoints config user.name 'github-actions[bot]'
+          git -C checkpoints config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          "$RUNNER_TEMP/venv/bin/python" "computation/$SEARCH/experiment.py"
