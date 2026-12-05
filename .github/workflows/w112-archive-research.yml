@@ -1,0 +1,107 @@
+name: W112 retain pinned Lean receipts
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths:
+      - .github/workflows/w112-archive-research.yml
+      - .github/workflows/w112-pinned-research.yml
+      - research/math-fleet/workers/w112/VertexExtension.lean
+      - research/math-fleet/workers/w112/VertexLink.lean
+      - research/math-fleet/workers/w112/SparseParity.lean
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w112'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 76
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w112
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w112/receipts/
+      - name: Verify the artifact against the exact Lean run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,os,re,stat,subprocess,time,zipfile
+          repo="tharunekam/math-work"; branch="research/math-fleet/w112"
+          check=".github/workflows/w112-pinned-research.yml"
+          conf=".github/workflows/w112-archive-research.yml"
+          event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
+          changed={p for c in event.get("commits",[]) for which in ("added","modified") for p in c.get(which,[])}
+          src="c098190851a6bfa960a05f973383def0dc96b3b0" if changed=={conf} else event["after"]
+          assert re.fullmatch("[a-f0-9]{40}",src)
+          def api(path):
+              return json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/actions/"+path]))
+          for attempt in range(40):
+              found=[x for x in api("runs?event=push&head_sha="+src)["workflow_runs"] if x["path"]==check and x["head_branch"]==branch]
+              if found:break
+              time.sleep(5)
+          assert len(found)==1, "no unique matching verifier on this commit"
+          run=found[0]["id"]
+          while True:
+              v=api(f"runs/{run}")
+              if v["status"]=="completed":break
+              time.sleep(20)
+          assert v["head_sha"]==src and v["path"]==check and v["head_branch"]==branch
+          label=f'w112-research-{run}-{v["run_attempt"]}'
+          dest=Path(os.environ["RUNNER_TEMP"],"w112-payload");dest.mkdir()
+          meta=dict(run_id=run,attempt=v["run_attempt"],source_commit=src,workflow=check,conclusion=v["conclusion"])
+          arts=[a for a in api(f"runs/{run}/artifacts")["artifacts"] if a["name"]==label]
+          if arts:
+              assert len(arts)==1
+              a=arts[0];assert a["workflow_run"]["head_sha"]==src and a["size_in_bytes"]<64_000_000
+              zfile=dest/"checker.zip"
+              with zfile.open("wb") as out:subprocess.run(["gh","api",f"repos/{repo}/actions/artifacts/{a['id']}/zip"],stdout=out,check=True)
+              assert zfile.stat().st_size==a["size_in_bytes"]
+              h=lambda b:hashlib.sha256(b).hexdigest()
+              digest=h(zfile.read_bytes());assert "sha256:"+digest==a["digest"]
+              files={};allowed={"sources.json","lean-version.txt","cache.log","results.json"}
+              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms"):
+                  allowed.update((stage+".json",stage+".log"))
+              forbidden=re.compile(rb"(?:gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|[?&]sig=[A-Za-z0-9%+/]{25,})")
+              with zipfile.ZipFile(zfile) as z:
+                  assert len(z.infolist())<=len(allowed) and sum(i.file_size for i in z.infolist())<120_000_000
+                  for info in z.infolist():
+                      name=info.filename
+                      assert name in allowed and name not in files and stat.S_IFMT(info.external_attr>>16) in (0,stat.S_IFREG)
+                      data=z.read(info);assert not forbidden.search(data), f"potential credential in {name}"
+                      files[name]=h(data)
+                      if name!="cache.log":(dest/name).write_bytes(data)
+              meta.update(artifact_id=a["id"],archive_sha256=digest,entries=files)
+          else:
+              assert v["conclusion"]!="success"
+              js=api(f"runs/{run}/jobs")["jobs"]
+              meta["missing_artifact"]=True
+              meta["jobs"]=[{k:j.get(k) for k in ("id","name","status","conclusion","steps")} for j in js]
+          (dest/"receipt.json").write_text(json.dumps(meta,indent=2,sort_keys=True)+"\n")
+          with open(os.environ["GITHUB_ENV"],"a") as f:f.write(f"RECEIPT_ID={run}-{v['run_attempt']}\n")
+          PY
+      - name: Commit only the checked receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w112
+          dest="research/math-fleet/workers/w112/receipts/$RECEIPT_ID"
+          source="$RUNNER_TEMP/w112-payload"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in $(seq 1 12); do
+            git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            if test -d "$dest"; then diff -qr -- "$source" "$dest"; exit 0; fi
+            mkdir -p "$(dirname "$dest")"
+            cp -a "$source" "$dest"
+            git add -f -- "$dest"
+            git commit -m "MO364725: retain pinned W112 Lean results $RECEIPT_ID"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+            sleep "$((attempt * 2))"
+          done
+          exit 1
