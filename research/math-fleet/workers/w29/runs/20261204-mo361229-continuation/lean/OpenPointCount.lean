@@ -48,7 +48,7 @@ noncomputable def principalOpenPoints (a : A) :
   have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
     apply AlgHom.ext
     intro x
-    exact IsLocalization.Away.lift_eq a _ x
+    exact IsLocalization.Away.lift_eq a (g := f.1.toRingHom) (isUnit_iff_ne_zero.mpr f.2) x
   exact
     { toFun := restrict
       invFun := extend
