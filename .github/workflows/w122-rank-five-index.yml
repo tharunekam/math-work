@@ -1,0 +1,43 @@
+name: Rank-five Sadowski saturation bound
+on:
+  push:
+    branches: [research/math-fleet/w122]
+    paths:
+      - .github/workflows/w122-rank-five-index.yml
+      - research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/rank_five_index.cc
+      - research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/rank_five_input.py
+permissions:
+  contents: read
+jobs:
+  index:
+    runs-on: ubuntu-24.04
+    container: debian:trixie-slim
+    timeout-minutes: 40
+    steps:
+      - name: Install the distribution's signed eclib release
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends git ca-certificates g++ python3 libec-dev=20250122-2 libntl-dev libpari-dev
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+      - name: Compute the canonical height bound and the remaining index primes
+        shell: bash
+        working-directory: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/rank-five-index"
+          out="$RUNNER_TEMP/rank-five-index"
+          dpkg-query -W libec-dev libntl-dev libpari-dev > "$out/versions.txt"
+          sha256sum rank_five_index.cc rank_five_input.py rank-five-certificate.json > "$out/sources.sha256"
+          python3 rank_five_input.py > "$out/points.txt"
+          g++ -std=c++17 -O2 rank_five_index.cc -lec -lntl -lgmp -o "$RUNNER_TEMP/rank-five"
+          "$RUNNER_TEMP/rank-five" 180 < "$out/points.txt" | tee "$out/bound-180.log"
+          "$RUNNER_TEMP/rank-five" 300 < "$out/points.txt" | tee "$out/bound-300.log"
+          diff <(grep '^EGR_INDEX_BOUND' "$out/bound-180.log") <(grep '^EGR_INDEX_BOUND' "$out/bound-300.log")
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rank-five-sadowski-index
+          path: ${{ runner.temp }}/rank-five-index
