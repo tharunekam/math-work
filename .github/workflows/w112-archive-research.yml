@@ -12,6 +12,8 @@ on:
       - research/math-fleet/workers/w112/OddCofaceCount.lean
       - research/math-fleet/workers/w112/QuantitativeExtension.lean
       - research/math-fleet/workers/w112/RelativeChains.lean
+      - research/math-fleet/workers/w112/MinimalPresentation.lean
+      - research/math-fleet/workers/w112/EightVertexWitness.lean
       - research/math-fleet/workers/w112/IntegralBasisLifting.lean
       - research/math-fleet/workers/w112/CoverChains.lean
       - research/math-fleet/workers/w112/CompletionBasis.lean
@@ -41,13 +43,8 @@ jobs:
           import hashlib,json,os,re,stat,subprocess,time,zipfile
           repo="tharunekam/math-work"; branch="research/math-fleet/w112"
           check=".github/workflows/w112-pinned-research.yml"
-          conf=".github/workflows/w112-archive-research.yml"
           event=json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_text())
-          changed={p for c in event.get("commits",[]) for which in ("added","modified") for p in c.get(which,[])}
-          if not changed:
-              commit=json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/commits/{event['after']}"]))
-              changed={f["filename"] for f in commit["files"]}
-          src="c098190851a6bfa960a05f973383def0dc96b3b0" if changed=={conf} else event["after"]
+          src=event["after"]
           assert re.fullmatch("[a-f0-9]{40}",src)
           def api(path):
               return json.loads(subprocess.check_output(["gh","api",f"repos/{repo}/actions/"+path]))
@@ -75,7 +72,7 @@ jobs:
               h=lambda b:hashlib.sha256(b).hexdigest()
               digest=h(zfile.read_bytes());assert "sha256:"+digest==a["digest"]
               files={};allowed={"sources.json","lean-version.txt","cache.log","results.json"}
-              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms","OddCofaceCount","OddCofaceCount-axioms","QuantitativeExtension","QuantitativeExtension-axioms","RelativeChains","RelativeChains-axioms","IntegralBasisLifting","IntegralBasisLifting-axioms","CoverChains","CoverChains-axioms","CompletionBasis","CompletionBasis-axioms","SelectFacets","SelectFacets-axioms"):
+              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms","OddCofaceCount","OddCofaceCount-axioms","QuantitativeExtension","QuantitativeExtension-axioms","RelativeChains","RelativeChains-axioms","IntegralBasisLifting","IntegralBasisLifting-axioms","CoverChains","CoverChains-axioms","CompletionBasis","CompletionBasis-axioms","SelectFacets","SelectFacets-axioms","MinimalPresentation","MinimalPresentation-axioms","EightVertexWitness","EightVertexWitness-axioms"):
                   allowed.update((stage+".json",stage+".log"))
               forbidden=re.compile(rb"(?:gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|[?&]sig=[A-Za-z0-9%+/]{25,})")
               with zipfile.ZipFile(zfile) as z:
