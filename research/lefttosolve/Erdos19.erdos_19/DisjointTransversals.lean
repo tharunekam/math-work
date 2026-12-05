@@ -37,7 +37,10 @@ theorem two_disjoint_transversals {n : ℕ} (U : Finset (Finset (Fin n)))
     have b : select B C.val (hitsB C.val C.property) ∈ C.val ∩ D.val :=
       mem_inter.mpr ⟨bc.2, bEq.symm ▸ bd.2⟩
     have same := bound _ a _ b
-    exact disjoint_left.mp hd ac.1 (same.symm ▸ bc.1)
+    have inB : select A C.val (hitsA C.val C.property) ∈ B := by
+      rw [same]
+      exact bc.1
+    exact disjoint_left.mp hd ac.1 inB
   simpa only [Fintype.card_coe, card_product] using Fintype.card_le_of_injective f injective
 
 /-- At the high-rank cutoff two disjoint rank-r transversals rule out exactly
