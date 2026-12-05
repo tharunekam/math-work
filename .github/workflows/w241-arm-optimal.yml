@@ -1,0 +1,131 @@
+name: ARM64 reconstruction of the H2 kernel join and unconditional optimal geometry
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-arm-optimal.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  complete:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    env:
+      WORKER: evidence/research/math-fleet/workers/w241
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ env.MATHLIB }}
+          path: mathlib
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169
+          run-id: 47529491823
+          github-token: ${{ github.token }}
+          path: build
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w241-sliced-*-bd674d63b4770eff70d0c19ec3d57fe1218c60e8
+          run-id: 47548895234
+          github-token: ${{ github.token }}
+          path: build
+          merge-multiple: true
+      - name: Verify immutable dependencies and recompile every geometric bridge
+        run: |
+          set -euo pipefail
+          mkdir -p verified
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C mathlib rev-parse HEAD)" = "$MATHLIB"
+          installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          (cd mathlib && lake exe cache get Mathlib/Data/Finset/Card.lean Mathlib/Data/Fintype/Card.lean Mathlib/Data/Finset/Sort.lean Mathlib/Data/List/Sort.lean Mathlib/Data/List/Basic.lean) >verified/cache.log 2>&1
+          LEAN_BIN=$(cd mathlib && elan which lean)
+          paths=$(cd mathlib && lake env printenv LEAN_PATH)
+          MATHLIB_PATH=$(cd mathlib && python3 -c 'import os,sys; print(os.pathsep.join(os.path.abspath(p) for p in sys.argv[1].split(os.pathsep) if p))' "$paths")
+          export LEAN_BIN MATHLIB_PATH
+          python3 "$WORKER/sharpness/check_sliced_bounds.py" SlicedConclusion
+          cp out/records/SlicedConclusion.json build/records/SlicedConclusion.json
+          cp out/records/SlicedConclusion.json verified/arm64-kernel-join.json
+          cp out/reconstructed-sources.json verified/arm64-reconstructed-sources.json
+          python3 "$WORKER/sharpness/assemble_optimal.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-arm-unconditional-optimal-${{ github.sha }}
+          path: verified/
+          if-no-files-found: warn
+          retention-days: 30
