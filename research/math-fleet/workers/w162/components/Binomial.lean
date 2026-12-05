@@ -36,8 +36,7 @@ private lemma direction_div (s : ℤ) (hs : s = 1 ∨ s = -1) (j : ℕ) :
   exact dvd_mul_right _ _
 
 private lemma choose_two_order (j : ℕ) (hj : 2 ≤ j) :
-    padicValNat 2 (j.choose 2) < j / 2 := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    (j.choose 2).factorization 2 < j / 2 := by
   obtain ⟨k, hk | hk⟩ : ∃ k, j = 2*k ∨ j = 2*k+1 := ⟨j / 2, by omega⟩
   · subst j
     have hk0 : k ≠ 0 := by omega
@@ -47,8 +46,8 @@ private lemma choose_two_order (j : ℕ) (hj : 2 ≤ j) :
       calc
         2*k*(2*k-1)/2 = (k*(2*k-1)*2)/2 := by congr 1; ring
         _ = _ := Nat.mul_div_cancel _ (by decide)
-    rw [heq, padicValNat.mul hk0 hodd, padicValNat.eq_zero_of_not_dvd (by omega : ¬ 2 ∣ 2*k-1), add_zero]
-    exact (padicValNat_le_nat_log k).trans_lt ((Nat.log_lt_self 2 hk0).trans_le (by omega))
+    rw [heq, Nat.factorization_mul hk0 hodd, Finsupp.add_apply, Nat.factorization_eq_zero_of_not_dvd (by omega : ¬ 2 ∣ 2*k-1), add_zero]
+    exact (Nat.factorization_lt 2 hk0).trans_le (by omega)
   · subst j
     have hk0 : k ≠ 0 := by omega
     have heq : (2*k+1).choose 2 = k * (2*k+1) := by
@@ -56,23 +55,21 @@ private lemma choose_two_order (j : ℕ) (hj : 2 ≤ j) :
       calc
         (2*k+1)*(2*k)/2 = (k*(2*k+1)*2)/2 := by congr 1; ring
         _ = _ := Nat.mul_div_cancel _ (by decide)
-    rw [heq, padicValNat.mul hk0 (by omega),
-      padicValNat.eq_zero_of_not_dvd (by omega : ¬ 2 ∣ 2*k+1), add_zero]
-    exact (padicValNat_le_nat_log k).trans_lt ((Nat.log_lt_self 2 hk0).trans_le (by omega))
+    rw [heq, Nat.factorization_mul hk0 (by omega), Finsupp.add_apply,
+      Nat.factorization_eq_zero_of_not_dvd (by omega : ¬ 2 ∣ 2*k+1), add_zero]
+    exact (Nat.factorization_lt 2 hk0).trans_le (by omega)
 
 private lemma choose_tail_dvd (p j : ℕ) (hj : 2 ≤ j) (hjp : j ≤ p) :
-    2 ^ (padicValNat 2 (p.choose 2) + 1) ∣ p.choose j * 2 ^ (j / 2) := by
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+    2 ^ ((p.choose 2).factorization 2 + 1) ∣ p.choose j * 2 ^ (j / 2) := by
   have hc := Nat.choose_ne_zero hjp
   have htwo := Nat.choose_ne_zero (hj.trans hjp)
   have htail : (p-2).choose (j-2) ≠ 0 := Nat.choose_ne_zero (by omega)
   have hjtwo := Nat.choose_ne_zero hj
-  have h := congrArg (padicValNat 2) (Nat.choose_mul (n := p) (k := j) (s := 2) hj)
-  rw [padicValNat.mul hc hjtwo, padicValNat.mul htwo htail] at h
-  apply (padicValNat_dvd_iff_le (mul_ne_zero hc (pow_ne_zero _ (by decide : 2 ≠ 0)))).2
-  rw [padicValNat.mul hc (pow_ne_zero _ (by decide : 2 ≠ 0)), padicValNat.pow]
-  have hself : padicValNat 2 2 = 1 := by decide
-  rw [hself, mul_one]
+  have h := congrArg (fun n : ℕ => n.factorization 2) (Nat.choose_mul (n := p) (k := j) (s := 2) hj)
+  dsimp only at h
+  rw [Nat.factorization_mul hc hjtwo, Nat.factorization_mul htwo htail, Finsupp.add_apply, Finsupp.add_apply] at h
+  apply (Nat.prime_two.pow_dvd_iff_le_factorization (mul_ne_zero hc (pow_ne_zero _ (by decide : 2 ≠ 0)))).2
+  rw [Nat.factorization_mul hc (pow_ne_zero _ (by decide : 2 ≠ 0)), Finsupp.add_apply, Nat.factorization_pow_self Nat.prime_two]
   have := choose_two_order j hj
   omega
 
@@ -133,8 +130,7 @@ private lemma plus_obstruction (p : ℕ) (hp : Odd p) (b : ℤ) (hb : Even b)
 private lemma minus_obstruction (p : ℕ) (b : ℤ) (hb : Even b) (hp3 : 3 ≤ p)
     (h : (∑ j ∈ Finset.range (p+1), binTerm p (-1) b j) = 1) : b = 0 := by
   by_contra hb0
-  letI : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  let t := padicValNat 2 (p.choose 2) + 1
+  let t := (p.choose 2).factorization 2 + 1
   obtain ⟨v, hv⟩ := even_iff_two_dvd.mp hb
   have dterm (j : ℕ) (hj : 3+j ≤ p) : (2:ℤ)^t * 2 * b^2 ∣ binTerm p (-1) b (3+j) := by
     have hcoeffNat := choose_tail_dvd p (3+j) (by omega) hj
@@ -165,7 +161,9 @@ private lemma minus_obstruction (p : ℕ) (b : ℤ) (hb : Even b) (hp3 : 3 ≤ p
   have hh := (mul_eq_zero.mp hz).resolve_left (pow_ne_zero _ hb0)
   have hd : (2:ℤ)^t ∣ (p.choose 2 :ℤ) := ⟨q, sub_eq_zero.mp hh⟩
   have hnat : (2:ℕ)^t ∣ p.choose 2 := by exact_mod_cast hd
-  exact (pow_succ_padicValNat_not_dvd (p := 2) (Nat.choose_ne_zero (by omega : 2 ≤ p))) hnat
+  have hle := (Nat.prime_two.pow_dvd_iff_le_factorization (Nat.choose_ne_zero (by omega : 2 ≤ p))).mp hnat
+  change (p.choose 2).factorization 2 + 1 ≤ (p.choose 2).factorization 2 at hle
+  omega
 
 theorem binomial_rigidity (p : ℕ) (hp : p.Prime) (hp2 : p ≠ 2) (a b : ℤ) (hb : Even b)
     (hd : a + (if p % 4 = 1 then (1 : ℤ) else -1) * b = 1)
