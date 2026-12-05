@@ -1,0 +1,52 @@
+name: Prove that opposite chains have only their two endpoints in common
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-endpoint-intersection.yml'
+      - 'research/math-fleet/workers/w241/sharpness/OrderedRun.lean'
+      - 'research/math-fleet/workers/w241/sharpness/SeparatedInteriors.lean'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  bridge:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      WORKER: research/math-fleet/workers/w241
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/lefttosolve/oeis-a271648/checker
+      - name: Check all triples and rule out every shared interior point
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir independent result
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee result/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          git rev-parse HEAD >result/worker-commit.txt
+          cp "$WORKER/sharpness/BoundedRules.lean" "$WORKER/sharpness/OrderedRun.lean" "$WORKER/sharpness/SeparatedInteriors.lean" independent/
+          sha256sum independent/*.lean >result/independent.sha256
+          (cd independent && export LEAN_PATH="$PWD" && for unit in BoundedRules OrderedRun SeparatedInteriors; do
+            printf 'elan run leanprover/lean4:v4.33.1 lean -o %s.olean %s.lean\n' "$unit" "$unit"
+            elan run leanprover/lean4:v4.33.1 lean -o "$unit.olean" "$unit.lean"
+          done) 2>&1 | tee result/ordered.log
+          echo 0 > result/ordered.exit
+          python3 "$WORKER/sharpness/audit_joined.py" result/ordered.log W241Bounds.OrderedRun.allTriples_of_adjacent W241Bounds.OrderedRun.joined_of_outcome W241Bounds.OrderedRun.opposite_interiors_disjoint W241Bounds.OrderedRun.shared_entry_is_common_endpoint
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-endpoint-intersection-${{ github.sha }}
+          path: result/
+          retention-days: 30
