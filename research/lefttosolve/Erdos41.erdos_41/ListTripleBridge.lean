@@ -61,6 +61,42 @@ theorem quotient_iff {β : Type} (P : Nat → Prop)
       ((count_mk l).trans hcl) ((count_mk r).trans hcr)
       ((value_mk l).trans (hs.trans (value_mk r).symm))
 
+/-- Mathlib's multiset carrier is definitionally this canonical quotient. The
+actual membership, cardinality and sum need only their equations on representatives. -/
+theorem permutation_quotient_iff (P : Nat → Prop)
+    (member : Nat → Quotient (List.isSetoid Nat) → Prop)
+    (count value : Quotient (List.isSetoid Nat) → Nat)
+    (member_mk : ∀ (x : Nat) (l : List Nat), member x (Quotient.mk (List.isSetoid Nat) l) ↔ x ∈ l)
+    (count_mk : ∀ l : List Nat, count (Quotient.mk (List.isSetoid Nat) l) = l.length)
+    (value_mk : ∀ l : List Nat, value (Quotient.mk (List.isSetoid Nat) l) = l.sum) :
+    Unique P ↔ ∀ a b, (∀ x, member x a → P x) → (∀ x, member x b → P x) →
+      count a = 3 → count b = 3 → value a = value b → a = b :=
+  quotient_iff P (fun l : List Nat => (Quotient.mk (List.isSetoid Nat) l)) member count value
+    (fun m => Quot.inductionOn m (fun l => ⟨l,rfl⟩))
+    (fun _ _ => ⟨Quotient.exact (s := List.isSetoid Nat), Quotient.sound (s := List.isSetoid Nat)⟩) member_mk count_mk value_mk
+
+/-- Quotient realization of natural multiset membership, size and sum. The
+pointwise definitions unfold to the same lifts used in Mathlib. -/
+def quotient_member (x : Nat) (a : Quotient (List.isSetoid Nat)) : Prop :=
+  Quot.liftOn a (fun l : List Nat => x ∈ l) (fun _ _ (h : List.Perm _ _) => propext h.mem_iff)
+
+def quotient_count : Quotient (List.isSetoid Nat) → Nat :=
+  Quot.lift List.length (fun _ _ (h : List.Perm _ _) => h.length_eq)
+
+def quotient_sum (a : Quotient (List.isSetoid Nat)) : Nat :=
+  Quot.liftOn a (fun l : List Nat => l.sum) (fun _ _ (h : List.Perm _ _) => h.sum_nat)
+
+/-- Up to definitional equality this is the natural-number multiset B₃
+condition. It takes no extra assumptions about the quotient representation. -/
+theorem list_iff_multiset_quotient (P : Nat → Prop) :
+    Unique P ↔ ∀ a b : Quotient (List.isSetoid Nat),
+      (∀ x, quotient_member x a → P x) → (∀ x, quotient_member x b → P x) →
+      quotient_count a = 3 → quotient_count b = 3 → quotient_sum a = quotient_sum b → a = b :=
+  permutation_quotient_iff P quotient_member quotient_count quotient_sum
+    (fun _ _ => Iff.rfl) (fun _ => rfl) (fun _ => rfl)
+
 end Erdos41.ListTripleBridge
 #print axioms Erdos41.ListTripleBridge.rectangle
 #print axioms Erdos41.ListTripleBridge.quotient_iff
+#print axioms Erdos41.ListTripleBridge.permutation_quotient_iff
+#print axioms Erdos41.ListTripleBridge.list_iff_multiset_quotient
