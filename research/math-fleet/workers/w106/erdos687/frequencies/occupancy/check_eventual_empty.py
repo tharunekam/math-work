@@ -62,6 +62,16 @@ def verify_hinge_identities(width):
             assert actual == max(k - t, 0)
 
 
+def verify_obstruction():
+    old = direct_histogram(42, range(22), 23)
+    new = direct_histogram(966, range(23), 23)
+    assert old[4:9] == [0, 4, 24, 12, 2]
+    assert new[4:9] == [10, 138, 429, 344, 45]
+    differences = [b - 23 * a
+                   for a, b in zip(binomial_totals(old), binomial_totals(new))]
+    assert differences == [0, 0, 75, 364, 705, 680, 325, 60, -1] + [0] * 15
+
+
 def verify_sparse_step():
     old = direct_histogram(21, range(10), 11)
     new = direct_histogram(231, range(11), 11)
@@ -98,6 +108,7 @@ def verify_sparse_step():
 
 
 if __name__ == "__main__":
+    verify_obstruction()
     verify_hinge_identities(32)
     print(f"{verify_shapes()} shape/modulus/prime-set histograms verified by gcd")
     gaps, hinges = verify_sparse_step()
