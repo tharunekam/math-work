@@ -64,6 +64,14 @@ def generate(jones, output):
                       f'#print axioms {field}_minimal']
             lines.extend(proof)
             (output/f'PathCase{n}_{field}.lean').write_text('\n'.join(header+proof+['end '+namespace])+'\n')
+            positive={'aSign':3,'cSign':6,'detSign':9}[field]
+            exact = [f'import W100Proof{n}_verified_{positive}', f'import PathCase{n}_{field}', 'import ExactDepth',
+                     f'namespace {namespace}', 'open SpectralAudit.IntervalPolynomial SpectralAudit.Depth',
+                     f'theorem {field}_valid_iff (k : Nat) :',
+                     f'    check k {poly} = true ↔ published.{field}.depth ≤ k :=',
+                     f'  first_valid_depth verified_{positive} {field}_minimal k',
+                     f'#print axioms {field}_valid_iff','end '+namespace]
+            (output/f'ExactCase{n}_{field}.lean').write_text('\n'.join(exact)+'\n')
             all_paths.append({'interval':int(n),'witness':field,'first_valid_depth':d,'left_right_path':''.join('R' if b else 'L' for b in moves)})
         lines.append('end '+namespace)
         (output/f'PathCase{n}.lean').write_text('\n'.join(lines)+'\n')
