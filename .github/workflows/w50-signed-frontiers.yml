@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w50-signed-frontiers.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/Signed*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RealShape.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/ConjugationField.lean
 permissions:
   contents: read
 concurrency:
@@ -84,7 +86,7 @@ jobs:
                   if m and m.group(1) not in {"Mathlib","Init","Lean","Std"}:
                       visit(m.group(1))
               print(files[0].relative_to(root).with_suffix(""))
-          visit("SignedCoordinates")
+          visit("RealShape")
           PY
           order_status=$?
           (( order_status == 0 )) || exit "$order_status"

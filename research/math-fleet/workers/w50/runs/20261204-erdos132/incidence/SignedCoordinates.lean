@@ -30,10 +30,10 @@ def Model.reflect (M : Model A) : Model A where
     unfold area
     ring
 
-private noncomputable def forward (M : Model A) (d : ℝ) : Finset (Plane × Plane) :=
+noncomputable def forward (M : Model A) (d : ℝ) : Finset (Plane × Plane) :=
   A.offDiag.filter fun e => dist e.1 e.2 = d ∧ M.u e.1 < M.u e.2
 
-private theorem multiplicity_le_forward (M : Model A) (d : ℝ) :
+theorem multiplicity_le_forward (M : Model A) (d : ℝ) :
     pairMultiplicity A d ≤ (forward M d).card := by
   classical
   let E := forward M d
@@ -54,7 +54,7 @@ private theorem multiplicity_le_forward (M : Model A) (d : ℝ) :
   change F.card / 2 ≤ E.card
   omega
 
-private theorem increasing_at_of_pos (M : Model A) {x y : Plane} (hx : x ∈ A) (hy : y ∈ A)
+theorem increasing_at_of_pos (M : Model A) {x y : Plane} (hx : x ∈ A) (hy : y ∈ A)
     (lt : M.u x < M.u y) (pos : 0 < M.value (dist x y)) : M.v x < M.v y := by
   have ne : x ≠ y := fun h => (lt_irrefl _) (h ▸ lt)
   rw [←M.represents x hx y hy ne] at pos
