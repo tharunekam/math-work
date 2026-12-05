@@ -31,6 +31,7 @@ theorem apart_of_unique {A s x y r} (pos : ∀ k ∈ A, 0 < k) (fit : Fit A s x 
     (cover : ∀ i < s, ∀ j < s, ∃! k, Cell A x y r i j k) : Apart A x y r := by
   intro a ha b hb hab
   by_contra! h
+  obtain ⟨h1, h2, h3, h4⟩ := h
   obtain ⟨hwA, hhA⟩ := extents_pos (pos a ha) (r a)
   obtain ⟨hwB, hhB⟩ := extents_pos (pos b hb) (r b)
   obtain ⟨hxa, hya⟩ := fit a ha
