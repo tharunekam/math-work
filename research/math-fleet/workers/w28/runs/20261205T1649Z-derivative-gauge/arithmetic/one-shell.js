@@ -1,6 +1,6 @@
 "use strict";
 
-// Exact signed harmonic sums in the linear-cutoff criterion.
+// Exact signed harmonic sums with exact rational-power prime cutoffs.
 function primesThrough(limit) {
   const composite = Array(limit + 1).fill(false);
   const primes = [];
@@ -24,15 +24,22 @@ function toDecimal(numerator, denominator) {
   return Number(numerator >> BigInt(a)) / Number(denominator >> BigInt(b)) * 2 ** (a - b);
 }
 
-function shell(scale, a, b) {
+function shell(scale, a, b, exponentNumerator = 1n, exponentDenominator = 1n) {
+  if (exponentNumerator <= 0n || exponentNumerator > exponentDenominator) {
+    throw new Error("The rational prime exponent must be in (0,1].");
+  }
   const h = BigInt(scale);
-  const primes = primesThrough(2 * scale);
+  const minShellPower = h ** exponentNumerator;
+  const maxShellPower = (2n * h) ** exponentNumerator;
+  const primes = primesThrough(2 * scale).filter(p => p ** exponentDenominator <= maxShellPower);
   const primorial = primes.reduce((acc, p) => acc * p, 1n);
   const totals = { positive: 0n, negative: 0n };
   const counts = { positive: 0n, negative: 0n };
 
   for (let top = -1; top < primes.length; top++) {
     const p = top < 0 ? 1n : primes[top];
+    const primePower = p ** exponentDenominator;
+    const clipped = primePower > minShellPower;
     const numerator = top < 0 ? 1n : p - 1n;
     const rest = primes.slice(0, Math.max(0, top));
     const product = Array(rest.length + 1).fill(1n);
@@ -48,7 +55,8 @@ function shell(scale, a, b) {
         const e = sign * (b * num - a * den);
         const bd = b * den;
         if (2n * h * e < bd) return -1;
-        if (h * e >= bd || p * e > bd) return 1;
+        if (h * e >= bd) return 1;
+        if (clipped && primePower * e ** exponentNumerator > bd ** exponentNumerator) return 1;
         return 0;
       }
       function visit(i, num, den) {
@@ -71,6 +79,9 @@ function shell(scale, a, b) {
   }
 
   const result = { H: scale, centre: [String(a), String(b)], primes: primes.length };
+  if (exponentNumerator !== 1n || exponentDenominator !== 1n) {
+    result.prime_exponent = [String(exponentNumerator), String(exponentDenominator)];
+  }
   for (const key of ["positive", "negative"]) {
     const common = gcd(totals[key], primorial);
     result[key] = {
@@ -86,11 +97,20 @@ function shell(scale, a, b) {
 if (typeof module !== "undefined") module.exports = { shell };
 
 if (typeof module !== "undefined" && require.main === module) {
-  const [a, b, ...scales] = process.argv.slice(2);
+  const args = process.argv.slice(2);
+  let exponent = [1n, 1n];
+  if (args[0] === "--exponent") {
+    if (!/^[1-9][0-9]*\/[1-9][0-9]*$/.test(args[1] ?? "")) {
+      throw new Error("The exponent must be a fraction of positive integers.");
+    }
+    exponent = args[1].split("/").map(BigInt);
+    args.splice(0, 2);
+  }
+  const [a, b, ...scales] = args;
   if (!/^[1-9][0-9]*$/.test(a) || !/^[1-9][0-9]*$/.test(b) || BigInt(a) >= BigInt(b) ||
       scales.length === 0 || scales.some(s => !/^[1-9][0-9]*$/.test(s) || Number(s) < 2 ||
         !Number.isSafeInteger(2 * Number(s)))) {
-    throw new Error("Usage: node one-shell.js <positive numerator> <larger denominator> <H≥2> ...");
+    throw new Error("Usage: node one-shell.js [--exponent n/d] <positive numerator> <larger denominator> <H≥2> ...");
   }
-  for (const h of scales) console.log(JSON.stringify(shell(Number(h), BigInt(a), BigInt(b))));
+  for (const h of scales) console.log(JSON.stringify(shell(Number(h), BigInt(a), BigInt(b), ...exponent)));
 }

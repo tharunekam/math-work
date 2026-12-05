@@ -2,7 +2,7 @@
 
 const { shell } = require("./one-shell.js");
 
-function verify(H, a, b) {
+function verify(H, a, b, numerator, denominator) {
   const primes = [];
   for (let p = 2; p <= 2 * H; p++) {
     if (Array.from({ length: Math.floor(Math.sqrt(p)) - 1 }, (_, k) => k + 2)
@@ -27,12 +27,12 @@ function verify(H, a, b) {
     const side = e > 0n ? 0 : 1;
     const magnitude = e > 0n ? e : -e;
     if (scale * magnitude < b * m && b * m <= 2n * scale * magnitude &&
-        largest * magnitude <= b * m) {
+        largest ** denominator * magnitude ** numerator <= (b * m) ** numerator) {
       weights[side] += commonDenominator / m;
       counts[side]++;
     }
   }
-  const actual = shell(H, a, b);
+  const actual = shell(H, a, b, numerator, denominator);
   for (const [i, name] of ["positive", "negative"].entries()) {
     const row = actual[name];
     if (BigInt(row.count) !== counts[i] ||
@@ -43,6 +43,24 @@ function verify(H, a, b) {
 }
 
 for (const [a, b] of [[3n, 4n], [5n, 8n], [2n, 3n], [1n, 2n]]) {
-  for (const H of [4, 8, 12, 16]) verify(H, a, b);
+  for (const H of [4, 8, 12, 16]) {
+    for (const [n, d] of [[1n, 1n], [3n, 4n], [7n, 10n], [1n, 2n]]) {
+      verify(H, a, b, n, d);
+    }
+  }
 }
-console.log("All 16 exhaustive two-sided counts and rational comparisons passed.");
+console.log("All 64 exhaustive two-sided counts and rational comparisons passed.");
+
+const prior = require("./one-shell-3-4.json").samples;
+for (const p of prior) {
+  const q = shell(p.H, 3n, 4n);
+  for (const sign of ["positive", "negative"]) {
+    for (const key of ["count", "sum_numerator", "sum_denominator"]) {
+      if (p[sign][key] !== q[sign][key]) throw new Error("Prior exact result changed.");
+    }
+    if (Math.abs(p[sign].H_times_sum_over_log_H - q[sign].H_times_sum_over_log_H) > 1e-14) {
+      throw new Error("Prior displayed approximation changed.");
+    }
+  }
+}
+console.log("All 10 previous exact linear-cutoff samples are preserved.");
