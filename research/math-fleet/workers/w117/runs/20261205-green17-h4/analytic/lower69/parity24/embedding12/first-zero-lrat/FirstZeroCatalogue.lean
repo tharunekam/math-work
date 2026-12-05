@@ -39,7 +39,7 @@ private theorem width_bound {g : Nat → Bool} (loc : Local g) (s w b : Nat)
   · exact Green17Affine138.count_packet _ _ _ _ (Green17Affine138.six g loc.free loc.hit s fit)
   · exact Green17Affine138.eight g loc.free loc.hit s fit
 
-private theorem windows_real {g : Nat → Bool} (loc : Local g) (cap : population g 139≤12)
+theorem windows_real {g : Nat → Bool} (loc : Local g) (cap : population g 139≤12)
     {c : Clause} (member : c∈intervals) : meets g c := by
   obtain ⟨⟨w,b⟩,rule,h⟩:=List.mem_flatMap.mp member
   obtain ⟨s,sm,h⟩:=List.mem_flatMap.mp h
@@ -58,16 +58,16 @@ private theorem windows_real {g : Nat → Bool} (loc : Local g) (cap : populatio
     simp [meets,window,pos,neg,lim,target,z]
   · simp [meets,window,pos,neg,a,left]
 
-private theorem free_red {g : Nat → Bool} (loc : Local g) : Free g 2 true := by
+theorem free_red {g : Nat → Bool} (loc : Local g) : Free g 2 true := by
   intro a d dp room all
   exact loc.free a d dp room (by simpa using all 0) (by simpa using all 1) (by simpa using all 2)
 
-private theorem free_blue {g : Nat → Bool} (loc : Local g) : Free g 16 false := by
+theorem free_blue {g : Nat → Bool} (loc : Local g) : Free g 16 false := by
   intro a d dp room all
   obtain ⟨j,hj,hit⟩:=loc.hit a d dp room
   exact Bool.noConfusion (hit.symm.trans (all ⟨j,hj⟩))
 
-private theorem block_real {g : Nat → Bool} {p : List Nat}
+theorem block_real {g : Nat → Bool} {p : List Nat}
     (fit : ∀i∈p,i<139) (bad : ¬∀i∈p,g i=true) : meets g (block p) := by
   push_neg at bad
   obtain ⟨i,mem,miss⟩:=bad
@@ -145,7 +145,7 @@ theorem catalogue_red_sets (numeric : ∀j : Nat,1≤j → j≤17 → (source j 
     · exact context_real one bound cap left last red prior b16 b17 c he)
   exact Bool.noConfusion (((numeric second one bound) _).symm.trans good)
 
-private theorem identify {g : Nat → Bool} {p : List Nat} (cap : population g 139≤12)
+theorem identify {g : Nat → Bool} {p : List Nat} (cap : population g 139≤12)
     (size : p.length=12) (distinct : p.Nodup) (fit : ∀i∈p,i<139)
     (red : ∀i∈p,g i=true) : Identifies g p := by
   intro i bound
