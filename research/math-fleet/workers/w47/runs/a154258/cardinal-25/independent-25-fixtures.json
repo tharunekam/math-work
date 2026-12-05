@@ -1,0 +1,36 @@
+"""Compare the unrestricted bitset directory solver with explicit small enumeration."""
+from functools import lru_cache
+from random import Random
+import json
+from independent_cover import solve
+
+
+def main():
+    rnd=Random(4713)
+    positive=negative=0
+    for _ in range(1800):
+        n=rnd.randrange(5,26)
+        k=rnd.randrange(5)
+        rows=[]
+        for p in [7,11,13,17,19,23][:rnd.randrange(7)]:
+            colors=rnd.randint(1,6)
+            groups=[0]*colors
+            for i in range(n):
+                groups[rnd.randrange(colors)] |= 1<<i
+            choices=sorted(((g.bit_count(),g) for g in groups if g.bit_count()>4),reverse=True)
+            rows.append((p,choices))
+        @lru_cache(None)
+        def brute(i,available,uncovered):
+            if uncovered.bit_count()<=4*available:return True
+            if not available or i==len(rows):return False
+            if brute(i+1,available,uncovered):return True
+            return any(brute(i+1,available-1,uncovered & ~c) for _,c in rows[i][1])
+        ground=brute(0,k,(1<<n)-1)
+        got=solve(rows,n,k,{})['feasible']
+        assert got==ground,(n,k,rows,ground,got)
+        positive+=int(ground)
+        negative+=int(not ground)
+    print(json.dumps(dict(seed=4713,fixtures=positive+negative,positive=positive,negative=negative)))
+
+if __name__=='__main__':
+    main()

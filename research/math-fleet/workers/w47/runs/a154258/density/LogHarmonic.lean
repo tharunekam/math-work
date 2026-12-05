@@ -29,7 +29,7 @@ theorem not_summable_logMass_of_shift {M a c B : ℕ} (hM : 0 < M)
     (hs : ∀ p : ℕ, B ≤ p → p.Prime → p ≡ a [MOD M] → p + c ∈ S) :
     ¬ Summable (logMass S) := by
   classical
-  letI : NeZero M := ⟨hM.ne'⟩
+  let _ : NeZero M := ⟨hM.ne'⟩
   intro h
   have hshift : Summable (fun p : ℕ => logMass S (p + c)) :=
     h.comp_injective (fun _ _ he => Nat.add_right_cancel he)
@@ -48,8 +48,8 @@ theorem not_summable_logMass_of_shift {M a c B : ℕ} (hM : 0 < M)
       have hsumpos : 0 < (p : ℝ) + c := by positivity
       have hcr : (c : ℝ) ≤ p := by exact_mod_cast hpc
       have hl : 0 ≤ Real.log p := Real.log_nonneg (by exact_mod_cast (show 1 ≤ p by omega))
-      have hl' : Real.log p ≤ Real.log ((p : ℝ)+c) := Real.log_le_log hpos (by positivity)
-      simp only [if_pos hp, vonMangoldt.residueClass, Set.indicator, Set.mem_setOf_eq,
+      have hl' : Real.log p ≤ Real.log ((p : ℝ)+c) := Real.log_le_log hpos (le_add_of_nonneg_right (Nat.cast_nonneg c))
+      simp only [if_pos hp, vonMangoldt.residueClass, Set.indicator, Set.mem_ofPred_eq,
         he, if_true, vonMangoldt_apply_prime hp, logMass, hmem, Real.norm_eq_abs,
         abs_of_nonneg (div_nonneg hl hpos.le), Nat.cast_add]
       rw [← mul_div_assoc, div_le_div_iff₀ hpos hsumpos]

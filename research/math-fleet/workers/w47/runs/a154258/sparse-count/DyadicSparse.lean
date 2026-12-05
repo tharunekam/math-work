@@ -26,7 +26,9 @@ theorem dyadic_of_log_main_term {f : ℕ → ℝ} {A E : ℝ} {N : ℕ}
   have hL : 0 ≤ L := Real.log_nonneg h1
   have hz : 0 ≤ z := Real.log_nonneg (by norm_num)
   have hz' : z ≤ 1 := by
-    simpa [z] using Real.log_le_sub_one_of_pos (by norm_num : (0 : ℝ) < 2)
+    calc
+      z ≤ (2 : ℝ) - 1 := Real.log_le_sub_one_of_pos (by norm_num)
+      _ = 1 := by norm_num
   have hzsq : z^2 ≤ 1 := pow_le_one₀ hz hz'
   have hlog : Real.log ((2*X : ℕ) : ℝ) = z+L := by
     rw [Nat.cast_mul, Nat.cast_ofNat, Real.log_mul (by norm_num) hpos.ne']
