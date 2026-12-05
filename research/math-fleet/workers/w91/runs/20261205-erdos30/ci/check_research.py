@@ -33,7 +33,7 @@ actual_mathlib = subprocess.check_output(
     ['git', '-C', str(fc / '.lake/packages/mathlib'), 'rev-parse', 'HEAD'], text=True).strip()
 if actual_mathlib != mathlib_pin:
     raise SystemExit('Mathlib pin mismatch')
-source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean']
+source_paths = ['upper/CubicPsdTools.lean', 'upper/FiniteSidonChecks.lean', 'lower/SingerCompression.lean', 'lower/InvolutionCubicOrbit.lean', 'lower/DisplacementPlateau.lean', 'upper/SpatialGramIdentity.lean', 'lower/WindowCorrelation.lean', 'upper/MissingDifferenceLocalizer.lean', 'lower/SingerBoundary.lean', 'lower/CyclicBoundary.lean', 'lower/BoseChowlaField.lean', 'lower/CyclicWindowLower.lean', 'lower/PrimePowerIntervals.lean', 'lower/CyclicWindowSurplus.lean', 'lower/PrimePowerSurplus.lean', 'lower/BoseRelativeDifference.lean', 'lower/WindowOscillation.lean', 'lower/IntervalCharacter.lean', 'lower/BoseFourierRuler.lean', 'lower/WindowApplication.lean', 'lower/PrimePowerFourierWindows.lean', 'lower/BoseSevenCompression.lean', 'lower/CyclicCropVariance.lean', 'lower/CyclicCropBound.lean', 'lower/EmptyArcLift.lean', 'lower/GridPuncture.lean', 'lower/BoseEmptyWindow.lean', 'lower/PrimePowerEmptyArc.lean', 'lower/GridSharpness.lean', 'lower/EmptyArcExtension.lean', 'lower/QuarticResultant.lean', 'lower/TwoSiteLoci.lean', 'lower/BoseMomentArithmetic.lean', 'lower/PhaseCount.lean', 'lower/FiniteRingCertificate.lean', 'lower/BinaryRingCertificate.lean', 'lower/QuadraticRingCertificate.lean', 'lower/CertifiedBoseLine.lean', 'lower/CertifiedTraceNorm.lean', 'lower/BoseQuarticBridge.lean', 'lower/BoseQuarticInterval.lean', 'lower/SmallQuarticRulers.lean', 'lower/BoseQuarticField.lean', 'lower/BoseQuarticRelative.lean', 'lower/OneOmissionScalar.lean', 'lower/HermiteNodes.lean', 'lower/HermitePolynomial.lean', 'lower/HermiteTail.lean', 'lower/BoseThreeWeights.lean', 'lower/BoseCriticalMoment.lean', 'lower/BoseOneOmission.lean', 'lower/BoseOmittedSite.lean', 'lower/BoseOmittedCycle.lean', 'lower/BosePrimitiveCycle.lean', 'lower/BoseQuarticCriterion.lean', 'lower/BoseQuarticConstruction.lean', 'lower/BoseChosenGenerator.lean']
 source_text = '\n'.join((root / path).read_text() for path in source_paths)
 if re.search(r'\b(?:sorry|admit|axiom|unsafe|partial|native_decide|sorryAx)\b', source_text):
     raise SystemExit('Forbidden source token')
@@ -136,6 +136,20 @@ modules = [
     (root / 'lower/BoseQuarticInterval.lean', root / 'lower', 'BoseQuarticInterval'),
     (root / 'lower/SmallQuarticRulers.lean', root / 'lower', 'SmallQuarticRulers'),
     (root / 'lower/BoseQuarticField.lean', root / 'lower', 'BoseQuarticField'),
+    (root / 'lower/BoseQuarticRelative.lean', root / 'lower', 'BoseQuarticRelative'),
+    (root / 'lower/OneOmissionScalar.lean', root / 'lower', 'OneOmissionScalar'),
+    (root / 'lower/HermiteNodes.lean', root / 'lower', 'HermiteNodes'),
+    (root / 'lower/HermitePolynomial.lean', root / 'lower', 'HermitePolynomial'),
+    (root / 'lower/HermiteTail.lean', root / 'lower', 'HermiteTail'),
+    (root / 'lower/BoseThreeWeights.lean', root / 'lower', 'BoseThreeWeights'),
+    (root / 'lower/BoseCriticalMoment.lean', root / 'lower', 'BoseCriticalMoment'),
+    (root / 'lower/BoseOneOmission.lean', root / 'lower', 'BoseOneOmission'),
+    (root / 'lower/BoseOmittedSite.lean', root / 'lower', 'BoseOmittedSite'),
+    (root / 'lower/BoseOmittedCycle.lean', root / 'lower', 'BoseOmittedCycle'),
+    (root / 'lower/BosePrimitiveCycle.lean', root / 'lower', 'BosePrimitiveCycle'),
+    (root / 'lower/BoseQuarticCriterion.lean', root / 'lower', 'BoseQuarticCriterion'),
+    (root / 'lower/BoseQuarticConstruction.lean', root / 'lower', 'BoseQuarticConstruction'),
+    (root / 'lower/BoseChosenGenerator.lean', root / 'lower', 'BoseChosenGenerator'),
     (root / 'ci/ResearchGuard.lean', root / 'ci', 'ResearchGuard'),
 ]
 
