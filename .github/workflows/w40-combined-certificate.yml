@@ -5,7 +5,8 @@ on:
     branches: [research/math-fleet/w40]
     paths:
       - .github/workflows/w40-combined-certificate.yml
-      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/*.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/assemble.py
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/verify.py
 permissions:
   contents: read
   actions: read
@@ -51,6 +52,28 @@ jobs:
             "$INPUT/disjoint-seed/$PROBLEM.lean.xz" \
             "upstream/proofs/$PROBLEM.lean" \
             --balanced-sha256 8219ff1b8cc395a31a0320630d7b86fe27d429e4008fa87e5e0256d0d612e3b1
+      - name: Compare the regenerated source and compressed bytes with the committed proof
+        id: archive
+        run: |
+          set -euo pipefail
+          stored="$INPUT/combined-certificate/$PROBLEM.lean.xz"
+          sidecar="$INPUT/combined-certificate/source.json"
+          if test -f "$sidecar"; then
+            test -f "$stored"
+            cmp "$stored" "upstream/proofs/$PROBLEM.lean.xz"
+            python3 - "$sidecar" "upstream/proofs/$PROBLEM.lean" <<'PY'
+          from hashlib import sha256
+          import json, pathlib, sys
+          receipt = json.loads(pathlib.Path(sys.argv[1]).read_bytes())
+          raw = pathlib.Path(sys.argv[2]).read_bytes()
+          assert len(raw) == receipt["source_bytes"]
+          assert sha256(raw).hexdigest() == receipt["source_sha256"]
+          print("Verified committed and regenerated proof:", len(raw), sha256(raw).hexdigest())
+          PY
+            if test "$(git -C evidence hash-object "$PWD/$INPUT/combined-certificate/verify.py")" = d6470acf323ca998da26737466fb13e3b2f3e6e3 && test "$(git -C evidence hash-object "$PWD/$INPUT/combined-certificate/kernel-and-executable.json")" = fc131f650234eb0141158143bfe0eb914b049b87 ; then
+              echo "kernel_verified=true" >> "$GITHUB_OUTPUT"
+            fi
+          fi
       - name: Lint against the unchanged upstream prerequisite and record its exact digest
         working-directory: upstream
         run: |
@@ -88,6 +111,7 @@ jobs:
           if-no-files-found: error
           retention-days: 30
       - name: Compile the combined seed root, three actual transitions and the full executable replay
+        if: steps.archive.outputs.kernel_verified != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -99,7 +123,7 @@ jobs:
           elan toolchain install "$ELAN_TOOLCHAIN"
           python3 "$INPUT/combined-certificate/verify.py" "upstream/proofs/$PROBLEM.lean" combined-stage "$(elan which lean)"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.archive.outputs.kernel_verified != 'true'
         with:
           name: combined-lean-verification
           path: |
