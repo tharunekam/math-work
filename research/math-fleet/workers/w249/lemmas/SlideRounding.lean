@@ -67,6 +67,8 @@ theorem forward_signed_bands {shape : YoungDiagram} {k : ℕ} (e : HCTraceEquiv 
   rw [fine] at hooks bands
   obtain ⟨K, hK⟩ := npsForward_packed s r ⟨L,rfl⟩
   refine ⟨K, Prod.ext hK.symm hooks, fun i hi => ?_⟩
+  change i ∈ s at hi
+  change InBand M (D + forwardCost s) (paddedRank s K i) (hcTableauGrid (e.equiv content).1 i)
   simpa only [← hK, gridPadState, gridPad, if_pos hi] using bands i
 
 theorem backward_signed_bands {shape : YoungDiagram} {k : ℕ} (e : HCTraceEquiv shape k)
@@ -90,8 +92,14 @@ theorem backward_signed_bands {shape : YoungDiagram} {k : ℕ} (e : HCTraceEquiv
     (paddedRank_injective s K) (gridPad_bands r _ hd h) ok
   obtain ⟨L,hL⟩ := npsExtract_fold_packed s (hcColumnOrder s) (r,hcHookGrid H)
     (q,fun _ => 0) ⟨K,rfl⟩ hq
+  change paddedRank s L = q at hL
   refine ⟨L, ?_, fun i hi => ?_⟩
-  · simpa only [hL] using hq
-  · simpa only [hL, gridPad, if_pos hi, content] using bands i
+  · change npsBackward s r (hcHookGrid H) = some (paddedRank s L, fun _ => 0)
+    rw [hL]
+    exact hq
+  · change i ∈ s at hi
+    change InBand M (D + backwardCost s) (paddedRank s L i) (content i)
+    rw [hL]
+    simpa only [gridPad, if_pos hi] using bands i
 
 end TableauFleet
