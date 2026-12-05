@@ -138,3 +138,8 @@ Read singular-cubic-interior-parity.md. The divisor argument extends to the rati
 ### Circular acnode at the metric point: all-step rigidity
 
 Read circular-acnode-all-steps.md. The metric normal form is [cos θ:sin θ:cos 3θ] with z=e^(2iθ) and triple product -1. Although all odd divisor support is on the fixed boundary, the three families have distinct characters a,b,ab. The exact modular rational witness at rotation (3+4i)/5 verifies 96/96 signed family sums nonzero, rank 18 and all nondegeneracies. The sample maps have total exponent degree 250, hence at most 1,596,750 step exceptions. Dilation removes these from admissible full grids at m>=104,383,068,239,165. This is ordinary mathematics pending independent review/Lean. The square-q nonflex nodal case b²=4a remains, alongside unrestricted density/scale. 104 helpers unchanged, no root official check. Generation 13 was acquired by unchanged planner run 47475119934 and CAS readback after two stale snapshots. At the execution boundary release this exact checkpoint. Existing independent checker preserved; browser and local Lean unavailable.
+
+
+### Split nodal square-radical family (2026-12-05)
+
+Read split-nodal-generic-full-stress.md and its exact certificate. All 81,920 full signed sums are nonzero at five real rational parameters; generic all-step rigidity outside a finite residual parameter set, conditional on prior local lemmas. Eliminate or classify finite residual v parameters of split nodal square-radical family; use full signed numerators and a rigorous characteristic-zero gcd or universal degeneration; pursue unrestricted density/scale extraction and formalize/review prior local chain. Existing 104 formal helpers unchanged; no official root check.
