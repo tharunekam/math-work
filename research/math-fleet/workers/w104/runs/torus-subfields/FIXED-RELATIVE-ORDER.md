@@ -1,0 +1,27 @@
+# Eventual periodicity along every fixed ratio of Frobenius indices
+
+Fix integers p≥2 and 0<h<p. For t≥1 put Q=2^t, m=pt, q=2^m and j=ht. In L=GF(q²) consider the power permutation with base residue −1 modulo q−1 and torus residue −2^j modulo q+1. The set of t for which its differential uniformity exceeds four is eventually periodic. This includes the high-index families j=m/3, m/5 and 2m/5 even though their rational-map degrees in the usual binary-coordinate representation grow exponentially with m.
+
+The assertion leaves the eventual period, residue classes and finite exceptions unspecified. It is an ordinary structural theorem that puts these remaining classification questions into a finite geometric problem for each individual pair (p,h).
+
+## Split equations of bounded degree
+
+After squaring the output, the exponent is (2^j−1)q−(2^j+1) modulo q²−1. The map at nonzero x can therefore be written as (x^q/x)^(2^j)/(x x^q). Squaring preserves all derivative multiplicities. Write x_i=x^(Q^i) for i modulo 2p. The i-th coordinate of the power is
+
+    F_i(x)=x_(i+p+h)/(x_(i+h) x_i x_(i+p)).
+
+These are rational functions in a fixed set of 2p coordinates. No exponent in these functions grows with t. To impose a derivative output y, write F_i(x+1)+F_i(x)=y_i and multiply by the two cubic denominators. Each equation has total degree at most seven including its output coordinate. The coefficient field is GF(2). The row for x=0 or x=1 is handled separately and gives the output tuple (1,…,1). The direct check compares the split coordinates with scalar power evaluation in 36 triples (p,h,t), including t not coprime to 2p. [Independent arithmetic test](check-relative-model.py) · [Replay](relative-model-replay.txt)
+
+Let X be the constructible set for three input pairs with a common output. Use three copies of these equations on their open sets and require the pairs to be disjoint. For genuine field tuples it suffices to require all coordinate differences of two representatives to be outside {0,1}; this cyclically invariant open condition tests disjointness in every embedding. Add the branch containing the boundary pair {0,1}, where the other two pairs lie on the open set and the output is one. One may fix the representative of the boundary pair to zero and its position first. This finite union has bounded complexity depending only on p,h. The simultaneous shift γ of all input and output coordinates by one place acts on X, as does absolute binary Frobenius F; they commute.
+
+For each t, solutions belonging to GF(2^(2pt)) are *exactly* the points of X satisfying F^t x=γx. Each first coordinate determines the other 2p−1, and going around the cycle makes it a point of GF(2^(2pt)). Both statements apply also when p divides t or t is even. Even-dimensional unit powers attain four on GF(4), and their derivative fibres have even cardinality by x↦x+1. Hence these twisted points exist exactly when the uniformity exceeds four.
+
+## The finite periodicity argument
+
+Partition X over the algebraic closure into finitely many disjoint geometrically irreducible locally closed strata such that F and γ permute the strata. One construction takes the irreducible components of each invariant closure, removes all their pairwise intersections and lower-dimensional boundaries, and repeats on the remainder. The finite Boolean splitting needed for a constructible union can first be made invariant under both operations. Frobenius has finite orbits on this finite partition, since every coefficient of every defining polynomial belongs to a finite field.
+
+A twisted fixed point must be on a stratum S with F^t S=γ S. Conversely, for sufficiently large t, every such stratum supplies a twisted fixed point. In each block of 2p coordinates choose a GF(Q)-basis α_j of GF(Q^(2p)). The matrix with entries α_j^(Q^i) is invertible by linear independence of the embeddings. Its Q-power is its one-place row shift. This linear coordinate change conjugates γ⁻¹F^t to ordinary Q-Frobenius. The transformed stratum is defined over GF(Q), geometrically irreducible, and has the same degree bounds as the original. A zero-dimensional stratum is then a rational point. Otherwise uniform Lang–Weil gives Q^dim(S)+O(Q^(dim(S)−1/2)) points on its closure. Its boundary contributes O(Q^(dim(S)−1)). The constants can be taken uniform across t since the ambient dimension and degrees of the finitely many strata and their boundaries are bounded, and the changes of coordinates are linear. [Uniform Lang–Weil estimate, Proposition A.3](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/769EDE0E80A47B0B8C05F7447E8AA9F8/S2050509413000029a.pdf/mixing_for_progressions_in_nonabelian_groups.pdf#page=28)
+
+Consequently, past a finite threshold, a six-input fibre exists precisely when the permutation γ⁻¹F^t on the finite set of strata fixes a stratum. This depends only on t modulo the order of the Frobenius permutation. The same criterion gives an explicit sufficient progression from any one witness: if F^t x=γx and u≡1 mod 2p, then F^(ut)x=γ^u x=γx.
+
+This fixed-order model complements the [W23 small-index bound](../../../w23/runs/20261204-a401119/inverse-index/FROBENIUS-SLOPES-GEOMETRIC-OBSTRUCTION.md), which applies when the smaller of the two reciprocal indices is sufficiently small compared with m. Determining which strata carry the cyclic shift is the remaining geometric question in this argument.
