@@ -1,0 +1,9 @@
+# Cubic-character Gold twists through degree 126 and for fourteen indices in every degree
+
+For every even $12\le n\le126$, every Gold index $1\le s<n$ with $\gcd(s,n)=2$, and either nontrivial cubic character, **every unit twisted exponent** has at least six inputs at one derivative output. Across all even $n\ge12$, the same conclusion holds whenever $\min(s,n-s)\le28$. This exhausts fourteen short Gold indices $2,4,\ldots,28$. The result also applies to reciprocal permutations and Frobenius rotations.
+
+For $4\mid n$, five divides the proposed exponent, as shown in the [first range proof](../CUBIC-RANGE.md). In the other degrees the indices $s$ and $n-s$ give Frobenius-equivalent twists: multiply the exponent by $2^{n-s}$ modulo $2^n-1$. The numerator of the cubic character is unchanged modulo three because $n-s$ is even. The certificate therefore handles the short representative for each index pair. It includes every unit exponent for both character numerators in all 29 eligible degrees from 14 to 126, even when the effective large-field bound already applies.
+
+A second program verified all 517 records. It independently certified each field polynomial by a full Frobenius and polynomial-gcd irreducibility test, recomputed each exact field power, checked six distinct inputs and compared the row inventory with the full admissible index list. At the next eligible degree 130 the [effective cubic bound](../GOLD-CHARACTER.md) is strictly positive for every short index through 28. It remains positive as the degree grows by monotonicity past the positive root of the same quadratic.
+
+The raw newline-delimited certificate has 128,287 bytes and SHA256 `901ec7ca8c7b89f18e36ac46c91f176e299e55961fe6c5e0a323b4df6a3c8f16`. Run `python check.py verify outputs.jsonl` from this directory. [Full certificate](outputs.jsonl) · [Verifier](check.py) · [Witness search](search.cpp) · [Replay](replay.txt)
