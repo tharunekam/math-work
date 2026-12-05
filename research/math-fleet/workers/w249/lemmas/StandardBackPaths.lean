@@ -92,12 +92,12 @@ theorem npsUndoPath_bands (M : ℤ) :
       let δ : ℤ := if b.1 = c.1 then 1 else -1
       let next : HCGrid := fun i => if i = b then fine c else if i = c then fine b - δ else fine i
       have hs : -1 ≤ δ ∧ δ ≤ 1 := by unfold δ; split <;> decide
-      have rec := npsUndoPath_bands M (b :: tail) (swapEntries b c rank) next (D + 1)
+      have tailResult := npsUndoPath_bands M (b :: tail) (swapEntries b c rank) next (D + 1)
         (swapEntries_injective b c inj) (inverseEdge_bands b c rank fine hs h)
       have radius : D + ((c :: b :: tail).length : ℤ) = (D+1) + ((b :: tail).length : ℤ) := by
         simp only [List.length_cons, Nat.cast_add, Nat.cast_one]
         omega
       rw [radius]
-      exact rec
+      exact tailResult
 
 end TableauFleet
