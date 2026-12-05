@@ -1,8 +1,11 @@
-import OMAReductions.R_Erdos41_erdos_41_R2
-import FrontierCanonicalCounterexample
-import CubicLimitCounterexample
-import ListTripleBridge
+module
 
+public import OMAReductions.R_Erdos41_erdos_41_R2
+public import FrontierCanonicalCounterexample
+public import CubicLimitCounterexample
+public import StructuralUpstream
+
+@[expose] public section
 namespace Erdos41.CanonicalCubicRoot
 
 open Filter Set OMA.R_Erdos41_erdos_41_R2
@@ -24,7 +27,7 @@ theorem root_iff_frontier :
       | true => exact False.elim (no ⟨n,bit⟩)
     obtain ⟨f,ordered,limits,b3⟩ := (FrontierCanonicalCounterexample.exact _).mp live
     have hf : StrictMono f := fun i j lt => ordered i j lt
-    have hB : Erdos41.NtupleCondition (range f) 3 := (ListTripleBridge.list_iff_multiset_quotient _).mp b3
+    have hB : Erdos41.NtupleCondition (range f) 3 := (Erdos41.list_B3_iff_upstream _).mp b3
     have hi : (range f).Infinite := Set.infinite_range_of_injective hf.injective
     have hD : D≤(D+1)^3 := by nlinarith [Nat.zero_le (D^2), Nat.zero_le (D^3)]
     have hb : ∀ᶠ i : Nat in atTop, f i≤((D+1)*(i+1))^3 := by
@@ -52,7 +55,7 @@ theorem root_iff_frontier :
     have rangeEq : range f=A := Nat.range_nth_of_infinite hi
     have multiset : Erdos41.NtupleCondition (range f) 3 := rangeEq.symm ▸ hB
     have listB : PrefixTransplant.B3 (fun a => ∃i,f i=a) :=
-      (ListTripleBridge.list_iff_multiset_quotient _).mpr multiset
+      (Erdos41.list_B3_iff_upstream _).mpr multiset
     have live := (FrontierCanonicalCounterexample.exact (fun i => D*i^3)).mpr
       ⟨f,fun _ _ lt => hf lt,limit,listB⟩
     obtain ⟨n,dead⟩ := obstruction D
