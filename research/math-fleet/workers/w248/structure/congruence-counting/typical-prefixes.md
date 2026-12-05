@@ -6,7 +6,7 @@ For the registered signed growth layers of SL₂(Z/n), one has gₙ(d+1)>gₙ(d)
     μ = [Σ_{k≥1} φ^(−k−1) asinh(k/2)] / [Σ_{k≥1}(k+1)φ^(−k−1)]
       = 0.2681957427… .
 
-Here φ=(1+√5)/2. The series expression is exact. This result strengthens the 4.2043 threshold in strict-growing-prefix.md. It also gives a power-saving relative approximation of all the projective spheres in the same range by their exact infinite modular group sizes. The proof works for every sufficiently large integer modulus, including nonsquarefree ones.
+Here φ=(1+√5)/2. The series expression is exact. This result strengthens the 4.2043 threshold in strict-growing-prefix.md. The product-matrix refinement in [geometry/lyapunov-prefix.md](../../geometry/lyapunov-prefix.md) gives strict growth for every c up to 5.3374 using a certified Lyapunov exponent bound. Its proof and integer enclosure are recorded in commits 59de2f44ca3c76f0bc1eb1c77922797126afeaf0 and cc3357f7442dd7f88ce505ad4551c2bdb141dffc. It also gives a power-saving relative approximation of all the projective spheres in the same range by their exact infinite modular group sizes. The proof works for every sufficiently large integer modulus, including nonsquarefree ones.
 
 ## A typical bound on the norm of integral elements
 
