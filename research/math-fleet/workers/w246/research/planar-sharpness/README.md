@@ -1,6 +1,6 @@
 # Exact sharpness for the eight-sign Erdős 107 step
 
-Three ordered planar point configurations cover all sixteen ways to delete one label from Paulo Geyer’s registered H2 in PR 168663. Each configuration has fifteen integer points. Assign the surviving labels to the points from left to right. The first configuration covers holes 0 through 6, the second covers hole 7, and the third covers holes 8 through 15.
+Three ordered planar point configurations cover all sixteen ways to delete one label from Paulo Geyer’s registered H2 in PR 168663. Each configuration has fifteen integer points. The first two lie in the square [0,130] × [0,130], and the third lies in [0,356] × [0,356]. Assign the surviving labels to the points from left to right. The first configuration covers holes 0 through 6, the second covers hole 7, and the third covers holes 8 through 15.
 
 Every configuration is in general position and satisfies the packet rule. Each avoids a positive five, contains a negative five, and avoids both a negative six and either pair of joined chains in the conclusion. For all 5,005 six-point subsets of each configuration, one point lies strictly inside a triangle of the other five. The three negative-five counts are 39, 50 and 22.
 
@@ -8,4 +8,4 @@ Three configurations are necessary. A configuration covering hole 0 would make t
 
 The first two integer configurations were obtained from projective views of the classical Kalbfleisch–Stanton 16-point construction. The third was found by varying heights and then rounding to integers while checking every triple. These are deletion witnesses for this finite step. The exact 16-label proof and its official checker submissions are recorded separately on this worker.
 
-Run `python3 verify.py` beside `three-families.json` for the integer-coordinate verification. The original search and witness generation were heuristic. The supplied check enumerates all required cases with integer arithmetic.
+Run `python3 verify.py` beside `three-families.json` for the integer-coordinate verification. The original search and witness generation were heuristic. The supplied check enumerates all required cases with integer arithmetic. Coordinate compression preserved all 455 determinant signs in each configuration, as recorded in the order-type comparison.

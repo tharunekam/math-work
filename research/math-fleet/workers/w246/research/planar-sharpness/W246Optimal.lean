@@ -15,11 +15,19 @@ private def chosen (h : Fin 16) : Points :=
 private theorem allPins : (List.finRange 16).all (fun h => pinned (chosen h) h) = true := by
   decide +kernel
 
+def InGrid (p : Points) (bound : Int) : Prop :=
+  ∀ i : Fin 15, 0 ≤ (p i).1 ∧ (p i).1 ≤ bound ∧ 0 ≤ (p i).2 ∧ (p i).2 ≤ bound
+
+private theorem smallCoordinates : InGrid points0 130 ∧ InGrid points1 130 ∧ InGrid points2 356 := by
+  unfold InGrid
+  decide +kernel
+
 theorem exactlyThreeFamilies :
-    (∃ p q r : Points, ∀ h : Fin 16, Fits p h ∨ Fits q h ∨ Fits r h) ∧
+    (∃ p q r : Points, InGrid p 130 ∧ InGrid q 130 ∧ InGrid r 356 ∧
+      ∀ h : Fin 16, Fits p h ∨ Fits q h ∨ Fits r h) ∧
     (∀ p q : Points, ¬ ∀ h : Fin 16, Fits p h ∨ Fits q h) := by
   constructor
-  · refine ⟨points0, points1, points2, ?_⟩
+  · refine ⟨points0, points1, points2, smallCoordinates.1, smallCoordinates.2.1, smallCoordinates.2.2, ?_⟩
     intro h
     have pinsOK := List.all_eq_true.mp allPins h (List.mem_finRange h)
     change pinned (chosen h) h = true at pinsOK
