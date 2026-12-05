@@ -1,0 +1,54 @@
+name: Verify the direct 847-state prime-43 certificate
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-direct-847.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9d7f6b5c25927be192eca87906bb0de6d3118f47
+          sparse-checkout: |
+            research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development
+            research/math-fleet/workers/w406/zero/direct
+            cleanup/issue84-divisor-density-proof-review/checker
+          persist-credentials: false
+      - name: Assemble the original Valid judgment and explicit constructor proofs
+        run: |
+          set -euo pipefail
+          mkdir results
+          prefix=research/math-fleet/workers/w406/zero/direct
+          python3 "$prefix/assemble_847.py" . direct "$prefix/FirstCut847.lean"
+          sha256sum "$prefix/FirstCut847.lean" direct/*.lean > results/sources.sha256
+          git rev-parse HEAD > results/source-commit
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+      - name: Verify the 618 price bounds, 846 successor edges, and 229 terminal cases
+        run: |
+          set -euo pipefail
+          export PATH="$HOME/.elan/bin:$PATH"
+          tc=leanprover/lean4:v4.33.1
+          lean +"$tc" --version | tee results/lean-version.txt
+          cd direct
+          export LEAN_PATH="$PWD"
+          for file in Shared.lean Steps*.lean; do
+            mod=${file%.lean}
+            echo "lean +$tc -j1 -M 1550 -DwarningAsError=true -o $mod.olean $file" | tee "../results/$mod.command"
+            result=0
+            lean +"$tc" -j1 -M 1550 -DwarningAsError=true -o "$mod.olean" "$file" > "../results/$mod.stdout" 2> "../results/$mod.stderr" || result=$?
+            echo "$result" > "../results/$mod.exit"
+            cat "../results/$mod.stdout" "../results/$mod.stderr"
+            test "$result" = 0
+          done
+          grep -F 'firstCut_valid' ../results/Steps17.stdout
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: direct-first-cut-847
+          path: results/
