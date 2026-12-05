@@ -13,9 +13,15 @@ REPO = "tharunekam/math-work"
 BRANCH = "research/math-fleet/w112"
 CHECK = ".github/workflows/w112-arm-warm-second-weight.yml"
 RUNS = {
-    47510061835: "094b14616d6fa14d675dd58772a245b96901b6c9",
-    47510644910: "169608f2eb503dba605d8dec02cf34f765414e84",
-    47512061412: "2c9f5020d241ad1da00f48b8d8023334fe4c6378",
+    47514557364: "2e6672e921ec94ac2008c2c5deb2337dbe255764",
+    47515891005: "36faa60e016fed7fe4922c91fa96a15a95618d88",
+    47516122640: "6d3268ebba4bce75862a6784c3d79c1687cf3596",
+    47516395842: "af7af9eade55ab4793f982641e43a300125c2010",
+    47516943760: "d618cfb437579a3dc96069b437a7123856859790",
+    47517244502: "1e8a299339e07f80b973eaf472604b30d5d1b7dd",
+    47517954663: "0a19e24ef590fae9afca76550053d68997a0a277",
+    47518565976: "9a0f3aace78eee764064e13e2abb822a27ec77a7",
+    47518722874: "2ca902f3cdf06bb93af4148a8d05c22b4bdf6656",
 }
 BASE = "research/math-fleet/workers/w112/warm-cover-receipts"
 CANONICAL = {
@@ -109,15 +115,16 @@ def archive(run, item):
             if c["exit_code"]:
                 failures.append({"command": label, "exit_code": c["exit_code"], "stdout": logs[0], "stderr": logs[1]})
             if label.endswith("-axioms"):
-                for decl, items in re.findall(r"'([^']+)' depends on axioms: \[([^\]]*)\]", logs[0]):
+                pattern = r"'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])"
+                for decl, items in re.findall(pattern, logs[0]):
                     assert decl not in axioms
-                    axioms[decl] = [a.strip() for a in items.split(",")]
+                    axioms[decl] = [a.strip() for a in items.split(",") if a.strip()]
         assert set(names)-{"sources/","sources/worker/","sources/canonical/"} == allow
         for entry in allow:
             assert not re.search(rb"gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----", z.read(entry))
         if receipt["accepted"]:
             assert not failures and set(axioms) == set(receipt["declarations"])
-            assert all(a==STD for a in axioms.values())
+            assert all(set(a) <= set(STD) for a in axioms.values())
     metadata = dict(id=item["id"],run=run,attempt=attempt,round=number,source=sha,workflow=RUNS[run],bytes=len(blob),digest=item["digest"])
     summary = dict(source_commit=sha,accepted=receipt["accepted"],commands=len(receipt["commands"]),
         sources=len(receipt["sources"]),declared=len(receipt["declarations"]),audited=len(axioms),
@@ -131,12 +138,16 @@ def archive(run, item):
 assert os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == f"refs/heads/{BRANCH}"
 git("config", "user.name", "github-actions[bot]")
 git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
-deadline = time.monotonic()+62*60
+deadline = time.monotonic()+115*60
+terminal = set()
 while True:
-    terminal = []
     for run, pin in RUNS.items():
+        if run in terminal:
+            continue
         info = api(f"runs/{run}")
         assert (info["head_sha"], info["head_branch"], info["path"]) == (pin,BRANCH,CHECK)
+        if info["status"] == "queued":
+            continue
         items = api(f"runs/{run}/artifacts")["artifacts"]
         for item in items:
             if item["id"] not in seen:
@@ -144,9 +155,9 @@ while True:
                 seen.add(item["id"])
         if info["status"] == "completed":
             assert items or info["conclusion"] != "success"
-            terminal.append(run)
+            terminal.add(run)
     if len(terminal) == len(RUNS):
         break
     if time.monotonic() > deadline:
         raise RuntimeError(f"source runs still pending after bounded collection: {set(RUNS)-set(terminal)}")
-    time.sleep(25)
+    time.sleep(55)
