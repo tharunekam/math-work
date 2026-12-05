@@ -154,13 +154,15 @@ def child(q,J,K,w,r):
         counts,surv=audit.verify(J,K,w,r);q.put({"counts":dict(counts),"survivors":surv,"path_crosscheck":True})
     except BaseException:q.put({"error":traceback.format_exc()})
 def word(J,K,w,r):
-    q=mp.Queue();p=mp.Process(target=child,args=(q,J,K,w,r));p.start()
+    ctx=mp.get_context("fork");q=ctx.Queue();p=ctx.Process(target=child,args=(q,J,K,w,r));p.start()
     try:
         z=q.get(timeout=65);p.join(5)
         if p.is_alive():p.terminate();p.join()
+        z["process_exit_code"]=p.exitcode
+        if p.exitcode!=0:z["error"]="word process did not exit cleanly"
         return z
     except Exception:
-        p.terminate();p.join();return {"timeout":True,"unresolved":True}
+        p.terminate();p.join();return {"timeout":True,"unresolved":True,"process_exit_code":p.exitcode}
 def research():
     # Exact archived independent rank enumeration is regenerated; its pinned hash
     # is a prerequisite, not new progress.
@@ -177,7 +179,7 @@ def research():
     assert hashlib.sha256(raw).hexdigest()=="c33ff14990d041d973ae27f76389901d0cbf69fb6a960076744fc0ededc7e81e"
     (OUT/"pair256_rank_output.txt").write_bytes(raw)
     old={((0,1,2,3,5),38),((0,1,2,4,5),19),((0,1,2,4,5),38),((0,1,2,4,5),50)}
-    selected=sorted(((k,v) for k,v in blocks.items() if k not in old and all(len(set(w)-{"0"})<=2 for w,r in v)),key=lambda a:(len(a[1]),a[0]))
+    selected=sorted(((k,v) for k,v in blocks.items() if k not in old and v and all(len(set(w)-{"0"})<=2 for w,r in v)),key=lambda a:(len(a[1]),a[0]))
     results=[];complete=[];last=time.monotonic()
     for (J,K),words in selected:
         start=len(results);done=True
