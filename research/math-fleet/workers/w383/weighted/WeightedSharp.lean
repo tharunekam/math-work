@@ -17,11 +17,41 @@ def mask (t : Nat) : Nat :=
 def cell (t i : Nat) : Bool := (mask t).testBit (i % 155)
 def lattice (t : Nat) (i : Int) : Bool := cell t (i % 155).toNat
 
-set_option maxRecDepth 20000 in
-set_option maxHeartbeats 12000000 in
-theorem finite_update : ∀ p : Fin 10, ∀ j : Fin 155,
+def left (m : Nat) := ((m <<< 1) % 2^155) ||| ((m >>> 154) % 2^1)
+def right (m : Nat) := (m >>> 1) ||| ((m % 2^1) <<< 154)
+def next (m : Nat) := left m ^^^ (m ||| right m)
+
+theorem phase_masks : ∀ p : Fin 10, mask (p.val+1) = next (mask p.val) := by decide
+theorem high_zero : ∀ p : Fin 10, (mask p.val).testBit 155 = false := by decide
+
+theorem left_bit (m i : Nat) (hi : i < 155) :
+    (left m).testBit i = m.testBit ((i+154)%155) := by
+  simp only [left, Nat.testBit_or, Nat.testBit_mod_two_pow,
+    Nat.testBit_shiftLeft, Nat.testBit_shiftRight, hi, decide_true, Bool.true_and]
+  by_cases hz : i = 0
+  · subst i
+    rfl
+  · have h1 : i ≥ 1 := by omega
+    have h2 : ¬i < 1 := by omega
+    have he : (i+154)%155 = i-1 := by omega
+    simp [h1, h2, he]
+
+theorem right_bit (m i : Nat) (hi : i < 155) (hm : m.testBit 155 = false) :
+    (right m).testBit i = m.testBit ((i+1)%155) := by
+  simp only [right, Nat.testBit_or, Nat.testBit_shiftLeft,
+    Nat.testBit_shiftRight, Nat.testBit_mod_two_pow]
+  by_cases he : i = 154
+  · subst i
+    simp [hm]
+  · have h0 : ¬ i ≥ 154 := by omega
+    have h1 : (i+1)%155 = 1+i := by omega
+    simp [h0, h1]
+
+theorem finite_update (p : Fin 10) (j : Fin 155) :
     cell (p.val+1) j.val =
-      xor (cell p.val (j.val+154)) (cell p.val j.val || cell p.val (j.val+1)) := by decide
+      xor (cell p.val (j.val+154)) (cell p.val j.val || cell p.val (j.val+1)) := by
+  simp only [cell, Nat.mod_eq_of_lt j.isLt, phase_masks p, next, Nat.testBit_xor,
+    Nat.testBit_or, left_bit _ _ j.isLt, right_bit _ _ j.isLt (high_zero p)]
 
 theorem cell_congr {t s i j : Nat} (ht : t % 10 = s % 10) (hi : i % 155 = j % 155) :
     cell t i = cell s j := by simp only [cell, mask, ht, hi]
@@ -45,7 +75,8 @@ theorem tally_add (f : Nat → Nat) (n m : Nat) :
   induction m with
   | zero => simp [tally]
   | succ m ih =>
-    simp only [Nat.add_succ, tally, ih, Nat.add_assoc]
+    change tally f (n+m)+f (n+m) = tally f n + (tally (fun k => f (n+k)) m + f (n+m))
+    rw [ih, Nat.add_assoc]
 
 theorem tally_ten (f : Nat → Nat) (h : ∀ m r, f (10*m+r) = f r) (m : Nat) :
     tally f (10*m) = m * tally f 10 := by
@@ -70,7 +101,7 @@ theorem period_counts : tally leftWhite 10 = 1 ∧ tally rightBlack 10 = 5 := by
 
 theorem sharp_counts (m : Nat) : tally leftWhite (10*m) = m ∧ tally rightBlack (10*m) = 5*m := by
   rw [tally_ten leftWhite left_periodic, tally_ten rightBlack right_periodic, period_counts.1, period_counts.2]
-  omega
+  constructor <;> omega
 
 /-- For this explicit lattice orbit every integral uniform coefficient is at least five,
 even with an arbitrary additive constant. -/
@@ -78,10 +109,10 @@ theorem coefficient_optimal (a C : Nat) (h : ∀ n, tally rightBlack n ≤ a*tal
     5 ≤ a := by
   have z := h (10*(C+1))
   rw [(sharp_counts _).1, (sharp_counts _).2] at z
-  by_contra hn
-  have ha : a ≤ 4 := by omega
-  have hm := Nat.mul_le_mul_right (C+1) ha
-  omega
+  by_cases ha : a ≤ 4
+  · have hm := Nat.mul_le_mul_right (C+1) ha
+    omega
+  · omega
 
 /-- During phases 4 through 12 the left column stays black and the right
 column is black five times. This forces a boundary allowance of at least five. -/
