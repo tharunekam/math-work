@@ -783,8 +783,16 @@ theorem OMA.solution : OMA.R_oeis_a401119_R1_H4_R1.H1 := by
     (EuclideanDomain.gcd V (h.comp ((Polynomial.X+1)^d+Polynomial.X^d))).natDegree ≤ h.natDegree*B
   change (_ ↔ bd d 4) ∧ (_ ↔ ¬ bd d 3)
   have bridge (B : ℕ) : diffUnif n d ≤ B ↔ bd d B := by
-    simpa only [bd, V, arithmeticBound, obstructionPoly, normalizedPolynomial] using
-      diffUnif_le_iff_binary_gcd n d B hn
+    let criterion (dec : DecidableEq (Polynomial (ZMod 2))) : Prop :=
+      ∀ h : Polynomial (ZMod 2), h.Monic → Irreducible h → h ∣ V →
+        (@EuclideanDomain.gcd _ _ dec V (h.comp ((Polynomial.X+1)^d+Polynomial.X^d))).natDegree ≤ h.natDegree*B
+    let i : DecidableEq (Polynomial (ZMod 2)) :=
+      @Polynomial.instDecidableEq (ZMod 2) _ (fun x y => Classical.propDecidable (x=y))
+    let j : DecidableEq (Polynomial (ZMod 2)) :=
+      @Polynomial.instDecidableEq (ZMod 2) _ (ZMod.decidableEq 2)
+    have hij : i = j := Subsingleton.elim _ _
+    have same : criterion i ↔ criterion j := by rw [hij]
+    exact (diffUnif_le_iff_binary_gcd n d B hn).trans same
   rw [← bridge 4, ← bridge 3]
   constructor
   · constructor
@@ -798,7 +806,7 @@ theorem OMA.solution : OMA.R_oeis_a401119_R1_H4_R1.H1 := by
   · constructor
     · rintro ⟨a, ha, b, hb⟩ hsmall
       have h := (ncard_differenceFiber_le_diffUnif n d a b ha).trans hsmall
-      omega
+      exact (by decide : ¬ (4 : ℕ) ≤ 3) (hb.trans h)
     · intro hn3
       by_contra hnone
       apply hn3
