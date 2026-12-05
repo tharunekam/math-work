@@ -2602,7 +2602,7 @@ private def IntermediateField.ringEquivOfMemIff {F F' E : Type*} [Field F] [Fiel
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
-private theorem IntermediateField.coe_ringEquivOfMemIff {F F' E : Type*} [Field F] [Field F']
+@[local simp] private theorem IntermediateField.coe_ringEquivOfMemIff {F F' E : Type*} [Field F] [Field F']
     [Field E] [Algebra F E] [Algebra F' E] (S : IntermediateField F E)
     (T : IntermediateField F' E) (h : ∀ y : E, y ∈ S ↔ y ∈ T) (z : ↥S) :
     ((IntermediateField.ringEquivOfMemIff S T h z : ↥T) : E) = (z : E) :=
