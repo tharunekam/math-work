@@ -1,0 +1,166 @@
+{
+  "run": "47506827502",
+  "research_commit": "cc6d3f8f422cc7da610eb9b51da22b48a54f5514",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "statement_git_blob": "0ec1853d52ffe5390d61cb3945f2c1a89d3907ef",
+  "target_type_sha256": "b671c6fe6e953dfb1940905fa1d75289cb277d9f0374d65fbf50393b326d3ba1",
+  "source_sha256": "dbfac62e0929c01418dd724cc912cbd2ae83319676bf78e3e5f670f62e11cec5",
+  "built_modules": [
+    "W29MonicCount",
+    "W29Bertini",
+    "W29AffineChart",
+    "W29AffinePoints",
+    "W29PeriodicPoints",
+    "W29PrimeComponents",
+    "W29ArithmeticMass",
+    "W29ArithmeticModels"
+  ],
+  "axioms": {
+    "ProfiniteDomain.TwoComponentMass.uniform_arithmetic_domain_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ProfiniteDomain.profinite_completion_domain_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "errors": [],
+  "compiler_exit_code": 0,
+  "full_theorem_verified": true,
+  "receipt_sha256": "1c2686feccc698de827fd5d65f0a2770ac0dc7dc688366e242d659b96110eaef",
+  "raw_original_archive_commit": "fde81ccdba791e7bd9bd2c35e4610ddc0bdbf853",
+  "upstream_statement": "statements/mo-361229.lean",
+  "proof_source_files": {
+    "probe.lean": {
+      "bytes": 23721,
+      "sha256": "dbfac62e0929c01418dd724cc912cbd2ae83319676bf78e3e5f670f62e11cec5"
+    },
+    "W29MonicCount.lean": {
+      "bytes": 294368,
+      "sha256": "acc52156378c5f32deef4fc2fce226868e3eb6b24803680d99b2765705b45f4b"
+    },
+    "W29Bertini.lean": {
+      "bytes": 312307,
+      "sha256": "6429baa34290926278c474e047d3b47dacac08a0e71aa70c7c007172207b58cb"
+    },
+    "W29AffineChart.lean": {
+      "bytes": 68166,
+      "sha256": "e4876663850d70e84cf4fe2496d29e72cac441bbe895763e3b1a760eae0a8d13"
+    },
+    "W29AffinePoints.lean": {
+      "bytes": 3925,
+      "sha256": "ad794171100e75dc5da9620a0527b1dddfcb84dcc7b65d8122422df3e4bc1941"
+    },
+    "W29PeriodicPoints.lean": {
+      "bytes": 31522,
+      "sha256": "ef01923cc6b1d276699f4b72d7beb0f84f2f035eedc87b60422ff9ebd8c109a3"
+    },
+    "W29PrimeComponents.lean": {
+      "bytes": 49631,
+      "sha256": "0c5d67353a39c16cafeb61a9500fdaa5d9c0de4474aba364845818ae54542397"
+    },
+    "W29ArithmeticMass.lean": {
+      "bytes": 288266,
+      "sha256": "75b1a0d88c2e388fea4123127d69657af8826019d75269e7a2cf5ddcba751355"
+    },
+    "W29ArithmeticModels.lean": {
+      "bytes": 76643,
+      "sha256": "e8b3cabccc5e473b5cdb40923009478cffeb838e8c37420fccc67c27764506a8"
+    }
+  },
+  "source_scan": {
+    "files": 9,
+    "bytes": 1148549,
+    "zero_occurrences": [
+      "sorry",
+      "admit",
+      "sorryAx",
+      "axiom",
+      "unsafe",
+      "native_decide"
+    ]
+  },
+  "actual_command": {
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--read-only",
+      "--cap-drop",
+      "ALL",
+      "--security-opt",
+      "no-new-privileges",
+      "--pids-limit",
+      "512",
+      "--memory",
+      "6g",
+      "--user",
+      "1001:1001",
+      "--tmpfs",
+      "/tmp:rw,nosuid,nodev,size=1g,mode=1777",
+      "-v",
+      "/usr:/usr:ro",
+      "-v",
+      "/etc/ld.so.cache:/etc/ld.so.cache:ro",
+      "-v",
+      "/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/formal:/home/runner/work/math-work/math-work/formal:ro",
+      "-v",
+      "/home/runner/work/math-work/math-work/evidence/research/math-fleet/workers/w29/interface-closure-input:/probe:ro",
+      "-v",
+      "/home/runner/work/_temp/w29-lean-probe/out:/out:rw",
+      "-e",
+      "LANG=C.UTF-8",
+      "-e",
+      "HOME=/tmp",
+      "-e",
+      "PATH=/home/runner/.elan/toolchains/leanprover--lean4---v4.33.1/bin:/usr/bin:/bin",
+      "-w",
+      "/home/runner/work/math-work/math-work/formal",
+      "w29-lean-probe-rootfs:local",
+      "lake",
+      "env",
+      "stdbuf",
+      "-oL",
+      "-eL",
+      "sh",
+      "-c",
+      "\nset -eu\nexport LEAN_PATH=\"/out:${LEAN_PATH:-}\"\nfor name in \"$@\"; do\n    lean -j1 --json --root=/probe -o \"/out/$name.olean\" \"/probe/$name.lean\"\ndone\nexec lean -j1 --json --root=/probe /probe/probe.lean\n",
+      "w29-modules",
+      "W29MonicCount",
+      "W29Bertini",
+      "W29AffineChart",
+      "W29AffinePoints",
+      "W29PeriodicPoints",
+      "W29PrimeComponents",
+      "W29ArithmeticMass",
+      "W29ArithmeticModels"
+    ],
+    "cwd": "/home/runner/work/math-work/math-work/formal",
+    "elapsed_seconds": 817.422,
+    "exit_code": 0,
+    "finished_at": "2026-12-05T11:15:11.877474+00:00",
+    "started_at": "2026-12-05T11:01:34.455893+00:00",
+    "timed_out": false
+  },
+  "github_run_url": "https://github.com/tharunekam/math-work/actions/runs/47506827502",
+  "github_artifact_sha256": "00c55a1264c94cf6bd4ba4ea495e541fa6ccc7c95f551aedddabf274ff678ba8",
+  "github_artifact_id": 15930555490,
+  "original_archive_verification": "Pinned runtime, compiler, packages, unchanged original statement, all eight compiled modules, original final compiler exit, exact final declaration type, complete final and analytic axiom reports.",
+  "compiled_olean_sha256": {
+    "W29MonicCount.lean": "82e90624f8280edfc3b92a22fa028f2a9b94205ba564eb64bcaba504b7e8dd25",
+    "W29Bertini.lean": "d96fc331f7e92bb4ffec63450f16c92bbc9d916520333e2c170c764734a79690",
+    "W29AffineChart.lean": "9db1ccd5ba40cc8b9c10f3d6f84e66d966ed63f56ff8c1d7b07360a69948a8a7",
+    "W29AffinePoints.lean": "e5817fe8988c4f8fc708c16c82594b35bfbfc123eb300cee6d290b9759cd063e",
+    "W29PeriodicPoints.lean": "db1c55ca1bd70cdaca24d71d2596cb530426f377b8b7b9ec536fdad28bf9fa12",
+    "W29PrimeComponents.lean": "f87ab6b942e2e47a0f12454735b8c96e5a5c8dac1ac06c40adf706ed6e5868b1",
+    "W29ArithmeticMass.lean": "97b9fbdfdf2298fd6084ac07f0eea126ac250c7bdc6da8cff2f137d4b5f7bcee",
+    "W29ArithmeticModels.lean": "71f99e351e166df1949d5b871d1b18c8f58fbc54b1d88b0d1cf79a560580132d"
+  }
+}
