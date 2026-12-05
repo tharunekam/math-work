@@ -1,0 +1,38 @@
+name: W67 final 24 order-12 signed extension trees
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/order12-remaining/request.json]
+permissions:
+  contents: read
+jobs:
+  produce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        parent: [2740, 2749, 2750, 2751, 2752, 2753, 2754, 2755, 2756, 2757, 2758, 2759, 2760, 2761, 2762, 2763, 2764, 2765, 2766, 2767, 2768, 2769, 2770, 2771]
+    env:
+      OPENBLAS_NUM_THREADS: 1
+      OMP_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/order12-remaining
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install numpy==2.3.5 scipy==1.17.0 sympy==1.14.0
+          task=research/math-fleet/workers/w67/order12-remaining
+          python "$task/run.py" "$task" saved ${{ matrix.parent }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order12-parent-${{ matrix.parent }}
+          path: saved/
+          retention-days: 30
