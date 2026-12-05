@@ -59,5 +59,38 @@
   "typed_compatibility_sha256": "a956554b82e1b63449b77eb69b7f9a5e15a886ac2c19306e67e9082fa811ce98",
   "source_sha256": "c325ae8d73208020cdaedadd2868d121f7d290304145a17d4bbe690cb3af55f8",
   "lean": "4.33.1 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
-  "status": "Source checkpoint. Current Cut.lean is under pinned kernel checking. The first core-only draft failed because beq_false_iff was a Mathlib-only simplification; current source supplies the elementary equality locally. Full prior-body run and typed application are unverified in this checkpoint."
+  "status": "Both core checks passed. The local Mathlib compatibility run was killed with signal 9 before a verdict. EarlyComplete.lean retains and applies the real earlier finite certificate. Its complete linked check and the canonical modulo-two corollary are running separately on GitHub.",
+  "core_cut": {
+    "source": "Cut.lean",
+    "source_sha256": "c325ae8d73208020cdaedadd2868d121f7d290304145a17d4bbe690cb3af55f8",
+    "command": "lean -j1 Cut.lean",
+    "exit": 0,
+    "stdout": "cut.stdout",
+    "stdout_sha256": "8fde0662b09655f67244edde857d78ca8864fe72b3bbcf54bdc700874a321c87",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ]
+  },
+  "complete_arithmetic_interface": {
+    "source": "KernelTransfer.lean",
+    "source_sha256": "a4311473c3241a26683a125c71f1262108776743055cead50a0392d8b9db9491",
+    "command": "lean -j1 KernelTransfer.lean",
+    "exit": 0,
+    "stdout": "transfer.stdout",
+    "stdout_sha256": "e0beb7569480fd91a6c86b0fa3862280833ce4666debfc90ce7003ef149162f0",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "verified": "Concrete signed state conditions, every mustKill predicate for arbitrary future cutoffs and actual list products, and all eleven hypotheses of the historical theorem. This core test universally quantifies prime, exponent parity, and balance to isolate the interface."
+  },
+  "hosted": {
+    "workflow": ".github/workflows/w99-prior-460845.yml",
+    "commit": "9a4fa6d44f792626770a95ecdebe112bd2ff216f",
+    "workflow_sha256": "26b11b859dc53081c8d0764eef7b0b3a35513ea3b3a4d99ba7848a2ae10852a4",
+    "run": 47504300298,
+    "job": 145625009520,
+    "status_at_record": "queued"
+  }
 }
