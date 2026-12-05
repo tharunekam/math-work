@@ -74,7 +74,8 @@ lemma layer_free (b : ℕ) : ¬ cycleGraph 4 ⊑ layerGraph n b := by
   rintro v i j hij ⟨ha, _, hc, _⟩
   have h₁ := (layer_adj b v i).mp ha
   have h₂ : (layerGraph n b).Adj (flip v j) (flip (flip v j) i) := by
-    rw [← flip_comm v hij]
+    have hcomm : flip (flip v i) j = flip (flip v j) i := flip_comm v hij
+    rw [← hcomm]
     exact hc.symm
   exact color_cross v hij (((layer_adj b (flip v j) i).mp h₂).trans h₁.symm)
 
@@ -91,7 +92,8 @@ lemma layer_no_empty (b : ℕ) (hb : b < 2) :
     intro h
     apply hempty.2.1
     change (layerGraph n b).Adj (flip v j) (flip (flip v i) j)
-    rw [flip_comm v hij]
+    have hcomm : flip (flip v i) j = flip (flip v j) i := flip_comm v hij
+    rw [hcomm]
     exact (layer_adj b (flip v j) i).mpr h
   have hdiff := color_cross v hij
   have h₁ : color v i < 2 := Nat.mod_lt _ (by decide)
