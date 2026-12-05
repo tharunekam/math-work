@@ -37,8 +37,7 @@ theorem step_of_rooted_ranges {n k : Nat} {keep : Nat → Nat → Prop}
   rcases splitModel id accepted with excluded | ⟨size, retained⟩
   · exact (excluded (restrict_realization embedding actual)).elim
   · refine ⟨codes id, retained, ?_⟩
-    simpa only [size] using
-      (show Nonempty (Embedding (packed (sites id) (codes id)) _) from ⟨embedding⟩)
+    exact reindex_site_count size embedding
 
 end Erdos132.Coverage
 

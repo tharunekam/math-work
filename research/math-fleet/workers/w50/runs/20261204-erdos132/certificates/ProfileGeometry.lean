@@ -1,4 +1,4 @@
-import CoverageExtension
+import CoverageInduction
 import ProfileReindex
 import ProfileOrbit
 
@@ -86,7 +86,7 @@ theorem nine (roots : RootCoverage) (join : JoinCoverage)
   rcases status with bad | ⟨kept', size⟩
   · exact (exclude j bad (restrict_realization result realized)).elim
   · refine ⟨j, kept', size, ?_⟩
-    simpa only [size] using (show Nonempty (Embedding (packed (sites j) (codes j)) d) from ⟨result⟩)
+    exact reindex_site_count size result
 
 end Erdos132.Coverage.ProfileGeometry
 

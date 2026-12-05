@@ -49,8 +49,7 @@ theorem next {n : Nat} (parentIsStrict : n ≠ 6) (exclude : Exclusions)
   rcases answer id ok small with marked | ⟨size, retained⟩
   · exact (exclude id marked (restrict_realization embed actual)).elim
   · refine ⟨codes id, ⟨id, size, rfl, retained⟩, ?_⟩
-    simpa only [size] using
-      (show Nonempty (Embedding (packed (sites id) (codes id)) _) from ⟨embed⟩)
+    exact reindex_site_count size embed
 
 theorem five (exclude : Exclusions) (first : Ranges 4)
     (d : Colouring 5 4) (realized : Realizable d) : HasRepresentative Keep d :=
