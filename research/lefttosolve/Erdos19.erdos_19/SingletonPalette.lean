@@ -116,7 +116,7 @@ theorem extend_singleton_deletion_coloring {n r : ℕ}
       rw [← union] at h
       rcases mem_union.mp h with hp | hq
       · exact ⟨c y, by simpa only [C, if_pos rfl] using hp⟩
-      · exact ⟨j, by simpa only [C, if_neg different, if_pos rfl] using hq⟩
+      · exact ⟨j, by simpa [C, different] using hq⟩
     by_cases ax : A = x
     · apply coverSpecial
       simp [ax]
