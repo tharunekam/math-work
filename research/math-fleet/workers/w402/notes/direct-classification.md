@@ -2,31 +2,56 @@
 
 The target quantifies over every finite simple graph on 3 through 21 vertices and every marked set of at most two vertices. Every vertex has degree at least two, and every unmarked vertex has degree at least three. The conclusion asks for a subgraph copy of a cycle of length $2^k$ for some $k\ge 2$.
 
+## Structural reduction
+
 The main reduction inducts on the number of vertices. It passes to smaller graphs for disconnected cases, adjacent degree-two vertices and degree-two vertices with a neighbor of degree at least four. After handling zero or one degree-two vertex, the remaining graph is connected and has two distinct, nonadjacent degree-two vertices. Their neighbors are cubic. Fix a shortest path between the two vertices and denote its length by $d$.
 
-In a square-free graph, exterior neighbors at even positions of this path are pairwise distinct. Counting the path and those neighbors gives $d+1+\lfloor d/2\rfloor+1\le 21$, hence $d\le13$. The long-distance file covers $d\ge10$. For each shorter distance, the starting subgraph includes the labeled edges of the fixed shortest path.
+In a square-free graph, exterior neighbors at even positions of this path are pairwise distinct. Counting the path and those neighbors gives $d+1+\lfloor d/2\rfloor+1\le21$, hence $d\le13$. The long-distance theorem covers $d\ge10$. For each shorter distance, the starting subgraph includes the labeled edges of the fixed shortest path.
+
+## Positive graph certificates
 
 A row prescribes an injectively labeled positive subgraph, chooses a pivot and excludes fewer names than the lower bound on its degree. Some actual neighbor therefore supplies an extension. The extension either uses a previously labeled vertex or introduces one new vertex. Every permitted extension supplies one of five witnesses.
 
 - A degree-two vertex would have three distinct neighbors.
-- A cubic neighbor of one of the two exceptional vertices would have four distinct neighbors.
+- A cubic neighbor of an exceptional vertex would have four distinct neighbors.
 - A listed walk joins the exceptional vertices in fewer than $d$ edges.
 - A list of distinct vertices forms a cycle of length 4, 8 or 16.
 - An injection preserving both exceptional vertices embeds an earlier row in the extension.
 
-Induction on the row index discharges the fifth case. The Lean checker tests injectivity, each required edge and each cycle or contradiction. In the compact version, a bounded depth-first search reconstructs certain cycles of lengths 8 and 16 from the stored positive edges. It propagates exact-length walk bounds to avoid searching continuations that cannot reach the intended endpoint. Its result is passed to the same cycle validator.
+Induction on the row index discharges the fifth case. The Lean checker tests injectivity, each required edge and each cycle or contradiction. A bounded path search reconstructs certain cycles of lengths 8 and 16 from the stored positive edges. It propagates exact-length walk reachability to avoid continuations that cannot reach the intended endpoint. The result goes through the cycle validator.
 
-| Distance | Rows | Extension witnesses | Standalone bytes |
-| ---: | ---: | ---: | ---: |
-| 2 | 14,091 | 240,464 | 418,417 |
-| 3 | 14,735 | 253,166 | 428,102 |
-| 4 | 18,937 | 328,409 | 502,760 |
-| 5 | 15,900 | 276,462 | 428,442 |
-| 6 | 5,142 | 89,584 | 314,748 |
-| 7 | 1,425 | 24,740 | 137,271 |
-| 8 | 653 | 11,457 | 100,415 |
-| 9 | 251 | 4,305 | 52,676 |
+| Distance | Rows | Extension witnesses |
+| ---: | ---: | ---: |
+| 2 | 14,091 | 240,464 |
+| 3 | 14,735 | 253,166 |
+| 4 | 18,937 | 328,409 |
+| 5 | 15,900 | 276,462 |
+| 6 | 5,142 | 89,584 |
+| 7 | 1,425 | 24,740 |
+| 8 | 653 | 11,457 |
+| 9 | 251 | 4,305 |
+| Total | 71,134 | 1,228,587 |
 
-An independent replay of the emitted source checked 71,134 rows and 1,228,587 extension witnesses across these eight distances. The direct packet contains 13 files, all below the 512 KiB source limit. The stock run is [47564437079](https://github.com/tharunekam/math-work/actions/runs/47564437079). Its verdicts check the files separately. The original-signature join provides a second way to check their composition.
+The independent replay decodes the actual emitted Lean numbers, reconstructs every graph, and checks every permitted extension. Its complete results are recorded in `checker/seven-natural-replay.json` and `checker/subset-source-audit.json`.
 
-The exact source paths and hashes are in `checker/direct-packet.json`. `checker/stage_direct.py` validates those hashes and runs the upstream static checks. `search/extract_direct_modules.py` extracts the finite modules from those exact source files, and `lean/CompleteDirect.lean` joins the eight short-distance theorems to the long-distance and structural reductions. `search/audit_saturated_source.mjs` checks the literals independently.
+## Upstream-format candidates
+
+The seven-file packet consists of two exact reductions and five complete proof candidates. The leaves handle distances 2, 3, 4, 5, and at least 6. Each candidate uses ordinary Lean mathematical data and fits the 512 KiB file limit. All seven statements compose to the original registered auxiliary target through `lean/SevenComposition.lean`.
+
+The first numerical packet uses finite natural-number blocks. Its source manifest is `checker/seven-packet.json`; its complete stock run is [47567614393](https://github.com/tharunekam/math-work/actions/runs/47567614393). The authoritative verdict remains pending.
+
+The direct-access packet encodes the changed edge positions by their rank among subsets of a fixed cardinality. Bit lengths provide direct access to each of sixteen rows. Its source manifest is `checker/subset-packet.json`. The independently decoded rows and all branch witnesses agree with the first packet. The complete distance-eight theorem has a focused kernel replay [47571342654](https://github.com/tharunekam/math-work/actions/runs/47571342654). The reproduction and original source-lint run is [47571825804](https://github.com/tharunekam/math-work/actions/runs/47571825804).
+
+The edge-mask packet uses the same rows and witnesses with direct adjacency tests. Identity embeddings use one bitwise subset test. Arbitrary embeddings visit the selected edge bits, while ordinary Lean lemmas derive the original row validator from these tests. The independent audit checked 73,614 identity embeddings and all 1,445,948 mapped edges in 72,209 arbitrary embeddings. The report is `checker/sparse-copy-audit.json`. The seven exact byte sizes and source digests appear in `checker/masked-packet.json`.
+
+The focused edge-mask kernel run [47573274678](https://github.com/tharunekam/math-work/actions/runs/47573274678) uses the two independently hashed modules in `mask-seven/`. It checks the generic semantic bridge and the complete 1,425-row distance-seven theorem. `search/masked_packet.py` and `search/masked_seven.py` regenerate the same modules and check every full-file digest against the manifest. Both regenerated and fixed-source inputs are retained in the worker branch.
+
+A further independent experiment reverses the cycle search toward the fixed pivot so every candidate neighbor shares the same reachability layers. Across the same 1,228,587 positive witnesses, the layer-construction vertex visits decrease from 83,706,414 to 19,209,356. These are exact algorithmic operation counts. Lean timing remains pending. This experiment is recorded in `checker/shared-layer-audit.json`.
+
+## Actual kernel verification
+
+Run [47545210764](https://github.com/tharunekam/math-work/actions/runs/47545210764) proved the unchanged graph statement through order 14. Its original receipt is `checker/bound-fourteen-47545210764.json`.
+
+Run [47556510177](https://github.com/tharunekam/math-work/actions/runs/47556510177) accepted `full_neighbor_impossible`, `local_search_conclude`, `long_mark_distance`, `ears_of_geodesic`, `connected_path_ears`, `ear_search_conclude`, and `EarCases2.split`. Their axiom reports use only `propext`, `Classical.choice`, and `Quot.sound`. The same run diagnosed other helper modules, whose repairs are queued for replay. The original diagnostics and accepted command outputs are preserved in `checker/semantic-47556510177.json` and its adjacent log.
+
+The full 3–21 statement remains an `IN_PROGRESS` worker target. Its complete numerical audit is independent computational evidence, and each official Lean verdict must be collected before signed publication.
