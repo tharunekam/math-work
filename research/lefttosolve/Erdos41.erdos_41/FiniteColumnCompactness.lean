@@ -7,7 +7,7 @@ namespace Erdos41.FiniteColumnCompactness
 
 def Often (P : Nat → Prop) : Prop := ∀N,∃t,N≤t ∧ P t
 
-private theorem pigeon {P : Nat → Prop} (frequent : Often P) (f : Nat → Nat) (B : Nat)
+theorem pigeon {P : Nat → Prop} (frequent : Often P) (f : Nat → Nat) (B : Nat)
     (bound : ∀t,f t≤B) : ∃v,Often (fun t => P t ∧ f t=v) := by
   apply Classical.byContradiction
   intro no
@@ -19,7 +19,9 @@ private theorem pigeon {P : Nat → Prop} (frequent : Often P) (f : Nat → Nat)
     induction b with
     | zero =>
       obtain ⟨N,hn⟩ := avoid 0
-      exact ⟨N,fun x hx => by obtain rfl : x=0 := by omega; exact hn⟩
+      refine ⟨N,fun x hx => ?_⟩
+      obtain rfl : x=0 := by omega
+      exact hn
     | succ b ih =>
       obtain ⟨M,old⟩ := ih
       obtain ⟨K,last⟩ := avoid (b+1)
