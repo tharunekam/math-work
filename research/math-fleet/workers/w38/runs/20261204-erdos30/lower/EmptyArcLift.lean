@@ -16,6 +16,7 @@ theorem full_ruler_from_empty_arc {M : ℕ} [NeZero M]
   apply le_trans _ (W38.WindowOscillation.window_count_le_extremum S hs (M-L) (by omega) (t+L))
   apply Finset.card_le_card_of_injOn (fun z : ZMod M => (z-t).val-L)
   · intro z hz
+    change z ∈ S at hz
     have h₁ := hlow z hz
     have h₂ := (z-t).val_lt
     have hi : (z-t).val-L < M-L := by omega
@@ -24,7 +25,7 @@ theorem full_ruler_from_empty_arc {M : ℕ} [NeZero M]
       calc
         _ = t+((L+((z-t).val-L) : ℕ) : ZMod M) := by rw [Nat.cast_add,add_assoc]
         _ = z := by rw [he,ZMod.natCast_zmod_val]; abel
-    exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hi, by simpa only [hz'] using hz⟩
+    exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr hi, hz'.symm ▸ hz⟩
   · intro z hz y hy he
     have h₁ := hlow z hz
     have h₂ := hlow y hy
