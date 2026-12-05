@@ -1,0 +1,53 @@
+{
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "source_sha256": {
+    "Trace.lean": "9fcbdc06985610952136d71e48cbdb1342dbc5559a8e3dc99e1e76d2747e68e4",
+    "Gaps.lean": "832f27bfe181a8b2bb1a5bb2d7487d64bdcab64ee62c18e01da8b596e1060f44",
+    "Eleven.lean": "3d824c51c037bb3a1289e1a5cc60322aad0ba1f5b619935989b179fed91d7225",
+    "NegativePellEleven.lean": "540b3cf5620398c7914c678325d33118248281536935ceb5cdc1affd4a40a68a",
+    "Import.lean": "f1ac8534d9f567324f445e23ae876ddea76deb19e1ee6b2935d551f96ef4c458"
+  },
+  "runs": [
+    {
+      "arguments": [
+        "-o",
+        "Trace.olean",
+        "Trace.lean"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "arguments": [
+        "-o",
+        "Gaps.olean",
+        "Gaps.lean"
+      ],
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "arguments": [
+        "-o",
+        "Eleven.olean",
+        "Eleven.lean"
+      ],
+      "exit": 0,
+      "output": "'NegativePell.elevenfold' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "arguments": [
+        "Import.lean"
+      ],
+      "exit": 0,
+      "output": "'NegativePell.elevenfold' depends on axioms: [propext, Classical.choice, Quot.sound]\nNegativePell.elevenfold (a : Int) (ha : 1 \u2264 a) (i j : Nat) (oi : i % 2 = 1) (oj : j % 2 = 1) (lt : i < j)\n  (le : j \u2264 11 * i) (w : Nat) : 1 + NegativePell.T a i * NegativePell.T a j \u2260 \u2191w ^ 2\n"
+    },
+    {
+      "arguments": [
+        "NegativePellEleven.lean"
+      ],
+      "exit": 0,
+      "output": "'NegativePell.elevenfold' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}
