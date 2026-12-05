@@ -30,7 +30,7 @@
   },
   "credit": "The donor methods are W22's 13-vertex affine selectors and W17's research on the light case. This worker owns the distinct heavy 16-vertex case.",
   "progress": {
-    "as_of": "2026-12-05T15:44:00Z",
+    "as_of": "2026-12-05 16:10:34 UTC",
     "support_patterns": 25500,
     "wagner_homomorphic": 22920,
     "additional_nine_homomorphic": 893,
@@ -74,12 +74,18 @@
             "sha256": "sha256:76bf7f5850a3f67c8bf47c340e02e58c3c39bea92e957cd9f0737e51c19407c0"
           }
         ]
-      }
+      },
+      "partitions_passed_as_of": [
+        0,
+        1,
+        2,
+        3
+      ]
     },
     "ten_vertex": {
       "conditional_additional_supports": 920,
       "simplices": 1006,
-      "complete_roots": 836,
+      "complete_roots": 897,
       "receipt": "f07fc1a841af0b1b5e99c5d4dfe8354215195aab",
       "precise_sources": [
         "c4da1818f8ddd00d07b064adc59fef9a3b1a9eee",
@@ -87,7 +93,7 @@
         "daa8087246c0df7fa3a6363f081199d9bd0fef9b",
         "6e82c6975a0969c0e8011abbf11dd4f45035bfd3"
       ],
-      "count_note": "Disjoint whole simplices comprise the original banks, numbered subdivision receipts and recovered-depth-four.json (roots 672 and 809). Every terminal simplex has 55 exact polarization checks. The new set of depth-six recoveries is disjoint from the numbered subdivision banks. Counts are lower bounds as further regions finish. At least 836 distinct simplices were certified by 15:43Z, including nineteen recovered by alternative bisection (eleven thousand integer bounds). Two disjoint hosted shards cover the other 104 assigned difficult roots.",
+      "count_note": "The union contains 897 distinct whole simplices. The remaining 109 are fully assigned to two disjoint hosted searches. Mathematical coverage uses exact integer certificates for the entire real simplex.",
       "latest_subdivision": "f5ddd8708e10b16f1fcc0f9a388d6f7115420ce7",
       "whole_root_lean": {
         "roots": [
@@ -95,10 +101,54 @@
           361,
           902
         ],
-        "commit": "b0570b286c362c5538f72634549f3f4d1f52e479",
-        "run": 47529728210
+        "status": "kernel checked",
+        "source": "b0570b286c362c5538f72634549f3f4d1f52e479",
+        "receipt": "d9c056d480ac26c7fa6e80268c464209811e0e55",
+        "run": 47529728210,
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
       },
-      "latest_depth_six": "14e06275913a16b05787ec5bdbd16384af03591f"
+      "latest_depth_six": "14e06275913a16b05787ec5bdbd16384af03591f",
+      "exact_completed_ids": {
+        "commit": "d848093e6ba4e452925004c7f1005f39bcabdbe0",
+        "path": "research/math-fleet/workers/w160/vega16/ten/coverage-897.json"
+      },
+      "open_sets": [
+        {
+          "count": 104,
+          "run": 47537311778
+        },
+        {
+          "ids": [
+            134,
+            205,
+            295,
+            332,
+            516
+          ],
+          "run": 47539831172
+        }
+      ],
+      "full_lean_replays": [
+        {
+          "scope": "532 distinct complete subdivision simplices",
+          "source": "75334328cadca96b3c1e92d3e3c91b78f3cbf13f",
+          "run": 47539882189
+        },
+        {
+          "scope": "348 original full cells and 2 facet mixtures",
+          "source": "a05ede6cc5106889c5552dbfd6b722a695273b76",
+          "run": 47539986136
+        },
+        {
+          "scope": "15 graph-symmetry transfers, 22 exact integer barycentric containments",
+          "source": "9de7e0d3dc60eb5207fda183eaa7b6201697fa83",
+          "run": 47540361565
+        }
+      ]
     },
     "canonical_submission": "IN_PROGRESS; no upstream submission or exact H2 checker receipt.",
     "circular": {
@@ -150,7 +200,8 @@
       "fixed_crown": 367,
       "exact_census": "06bdfaa7ac03b37852539668f290e3936cfb2254",
       "weighted_transfer_check": 47527561564,
-      "precondition": "A sparse target half in the folded capacities. The source contains an explicit specialization using the independently kernel-checked W110 heavy theorem and its sorted, pentagon-heavy hypotheses."
+      "precondition": "A sparse target half in the folded capacities. The source contains an explicit specialization using the independently kernel-checked W110 heavy theorem and its sorted, pentagon-heavy hypotheses.",
+      "latest_repair": "15608b16d84060a7b43cabb3fd82a9c8d3b3dccb"
     },
     "two_weight": {
       "theorem": "Exact four-piece minimum of sparse-half energy across all two-weight real blow-ups of the registered graph. The large-core formula is a²+3b² in unordered energy when all core weights are a and all crown weights b, a≥b.",
@@ -206,7 +257,16 @@
       "kernel_and_native": 47535710687,
       "independent_simple_bound": "239/1000",
       "exact_vertex_pair_comparisons": 193818516,
-      "first_failed_grid": "438/1000 for this correlated eight-mask certificate"
+      "first_failed_grid": "438/1000 for this correlated eight-mask certificate",
+      "selector_on_finite_convex_hulls": {
+        "source": "3b6ec1614c6ee482d93bf674aebaa869cadf4987",
+        "pinned_replay": 47539107737
+      },
+      "membership_inequalities": {
+        "count": 48,
+        "source": "80bf1b840b272eaf5b237460a8067b4b9be17773",
+        "independent_python": "b54e4b709f28ff0ec8f98e5392a502486e54e03e"
+      }
     }
   }
 }
