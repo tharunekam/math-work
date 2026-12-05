@@ -58,3 +58,7 @@ The top coefficient can exceed R because it is the most significant digit. The t
     |w_n−αn³| ≤ (8H+1)R²+(p−1)(R+1) = O_α(N²).
 
 The original iteration now proves the conclusion under the improved coefficient condition.
+
+## Related extension theorem
+
+Guoqing Wang and Wenkai Yang construct positive-upper-density, zero-lower-density B_h extensions through every prescribed finite B_h set using positional encodings of the finite-field moment curve. The rank-by-rank cubic approximation and the folding of requests across residue periods are additional requirements in the construction above. [Wang and Yang, November 2026, abstract and Theorem 1.1](https://arxiv.org/abs/2611.01871).
