@@ -94,7 +94,7 @@ private theorem separated_int (a : ℤ) (all : ∀ k : Nat, (2:ℤ)^k ∣ a) : a
   rw [Int.natAbs_mul, Int.natAbs_pow] at d
   change a.natAbs = 2^a.natAbs*b.natAbs at d
   have le := Nat.le_of_dvd (Int.natAbs_pos.mpr ne) (show 2^a.natAbs ∣ a.natAbs from ⟨_,d⟩)
-  exact (Nat.not_le_of_lt (Nat.lt_two_pow_self a.natAbs)) le
+  exact (Nat.not_le_of_lt (Nat.lt_two_pow_self (n := a.natAbs))) le
 
 theorem separated (z : O) (all : ∀ k : Nat, (2:O)^k ∣ z) : z=0 := by
   have both (k : Nat) : (2:ℤ)^k ∣ z.re ∧ (2:ℤ)^k ∣ z.im := by

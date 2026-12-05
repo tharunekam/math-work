@@ -12,6 +12,7 @@ Padding by zero gives one common codomain for all levels. -/
 private def initial (digit : Nat → Plane → F) (k : Nat) (x : Plane) (i : Nat) : F :=
   if i < k then digit i x else 0
 
+omit [CharP F 2] [LinearOrder F] in
 private theorem initial_iff (digit : Nat → Plane → F) (k : Nat) (x y : Plane) :
     initial digit k x = initial digit k y ↔ ∀ i < k, digit i x = digit i y := by
   constructor
@@ -59,7 +60,7 @@ theorem card_le (A : Finset Plane) (digit : Nat → Plane → F)
     let u : T := (k, ⟨digit k y - digit k x, sub_ne_zero.mpr diff.symm⟩)
     have hu : valid (dist x y) u := leading x hx y hy k prev diff
     have eq : u = t := (identifies _ u hu).symm.trans same
-    subst t
+    rw [← eq]
     refine ⟨(initial_iff digit k x y).2 prev, ?_⟩
     change digit k x + (digit k y - digit k x) = digit k y
     abel
