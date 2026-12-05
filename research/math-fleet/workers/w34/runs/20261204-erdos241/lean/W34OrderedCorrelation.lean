@@ -39,7 +39,7 @@ private theorem last_sum {A : Finset ℕ} (hA : IsB3 A) {a b : ℕ}
       obtain ⟨hf, hr⟩ := ordered_counts hA ha hbA hcA hba.symm hcb.symm hca.symm
       simp only [contribution, hf, hr]
     _ = (A.card - 2) * (A.card - 1) := by
-      simp [Finset.sum_const, nsmul_eq_mul, hs]
+      simp [Finset.sum_const, hs]
 
 theorem total_eq {A : Finset ℕ} (hA : IsB3 A) :
     total A = A.card * (A.card - 1) ^ 2 * (A.card - 2) := by
@@ -54,8 +54,8 @@ theorem total_eq {A : Finset ℕ} (hA : IsB3 A) :
           intro b hb
           exact last_sum hA ha hb
         _ = (A.card - 1) * ((A.card - 2) * (A.card - 1)) := by
-          simp [Finset.sum_const, nsmul_eq_mul, Finset.card_erase_of_mem ha]
+          simp [Finset.sum_const, Finset.card_erase_of_mem ha]
     _ = A.card * (A.card - 1) ^ 2 * (A.card - 2) := by
-      simp [Finset.sum_const, nsmul_eq_mul, pow_two, mul_comm, mul_left_comm, mul_assoc]
+      simp [Finset.sum_const, pow_two, mul_comm, mul_assoc]
 
 end W34OrderedCorrelation
