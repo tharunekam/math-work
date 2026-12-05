@@ -21,6 +21,10 @@ body = body.replace(unused, "")
 parts = ["import Mathlib\nimport SharpHeads\n", body]
 for name in ("UniformBound.lean", "ResidualByCard.lean", "SharpAnalytic.lean", "SharpFinal.lean"):
     parts.append((args.components / name).read_text())
+cutoff = (args.components / "DecimalCutoff.lean").read_text()
+parts.extend([cutoff[cutoff.index("namespace A093811.DecimalCutoff"):],
+              (args.components / "UniformCutoff.lean").read_text(),
+              (args.components / "SharpCutoff.lean").read_text()])
 assembled = "\n".join(parts)
 assert assembled.count("theorem sharp_earlier ") == 1
 assert assembled.count("theorem uniform_earlier ") == 1
