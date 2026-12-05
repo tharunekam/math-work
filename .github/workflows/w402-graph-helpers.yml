@@ -1,44 +1,16 @@
-name: Verify W402 graph extension lemmas
+name: Verify W402 shortest-path exclusions and ear matchings
 on:
   push:
     branches: [research/math-fleet/w402]
     paths:
       - '.github/workflows/w402-graph-helpers.yml'
-      - 'research/math-fleet/workers/w402/lean/DegreeGrowth.lean'
-      - 'research/math-fleet/workers/w402/lean/RootAndDefects.lean'
-      - 'research/math-fleet/workers/w402/lean/SquareCounting.lean'
-      - 'research/math-fleet/workers/w402/lean/CycleWitness.lean'
-      - 'research/math-fleet/workers/w402/lean/NamedSearch.lean'
-      - 'research/math-fleet/workers/w402/lean/MarkedCopy.lean'
-      - 'research/math-fleet/workers/w402/lean/RowCertificate.lean'
-      - 'research/math-fleet/workers/w402/lean/RootBall.lean'
-      - 'research/math-fleet/workers/w402/lean/PackedRows.lean'
-      - 'research/math-fleet/workers/w402/lean/FastEdges.lean'
-      - 'research/math-fleet/workers/w402/lean/ConnectedReduction.lean'
-      - 'research/math-fleet/workers/w402/lean/BoundaryReduction.lean'
-      - 'research/math-fleet/workers/w402/lean/Geodesic.lean'
-      - 'research/math-fleet/workers/w402/lean/DistanceBound.lean'
-      - 'research/math-fleet/workers/w402/lean/AdjacentLow.lean'
-      - 'research/math-fleet/workers/w402/lean/PendantTriangle.lean'
-      - 'research/math-fleet/workers/w402/lean/LowClassification.lean'
-      - 'research/math-fleet/workers/w402/lean/Shortcuts.lean'
-      - 'research/math-fleet/workers/w402/lean/GeodesicSeed.lean'
-      - 'research/math-fleet/workers/w402/lean/SingleDefect.lean'
-      - 'research/math-fleet/workers/w402/lean/GuardedRows.lean'
-      - 'research/math-fleet/workers/w402/lean/GeodesicPlacement.lean'
-      - 'research/math-fleet/workers/w402/lean/DisconnectedReduction.lean'
-      - 'research/math-fleet/workers/w402/lean/NoDefects.lean'
-      - 'research/math-fleet/workers/w402/lean/NearDefect.lean'
-      - 'research/math-fleet/workers/w402/lean/MinimalTwo.lean'
-      - 'research/math-fleet/workers/w402/lean/ExactGuards.lean'
-      - 'research/math-fleet/workers/w402/lean/BridgeReduction.lean'
-      - 'research/math-fleet/workers/w402/lean/MarkedRing.lean'
-      - 'research/math-fleet/workers/w402/lean/PackedRing.lean'
-      - 'research/math-fleet/workers/w402/lean/Ring5Arc2.lean'
-      - 'research/math-fleet/workers/w402/lean/Distance10.lean'
-      - 'research/math-fleet/workers/w402/lean/Distance11.lean'
-      - 'research/math-fleet/workers/w402/lean/Distance12.lean'
-      - 'research/math-fleet/workers/w402/lean/Distance13.lean'
+      - 'research/math-fleet/workers/w402/lean/PathEars.lean'
+      - 'research/math-fleet/workers/w402/lean/EarSeed.lean'
+      - 'research/math-fleet/workers/w402/lean/EarCases2.lean'
+      - 'research/math-fleet/workers/w402/lean/EightDistances.lean'
+      - 'research/math-fleet/workers/w402/lean/LocalDegree.lean'
+      - 'research/math-fleet/workers/w402/lean/BypassRing.lean'
+      - 'research/math-fleet/workers/w402/lean/CompactLocal.lean'
 permissions:
   contents: read
 jobs:
@@ -70,7 +42,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           source=evidence/research/math-fleet/workers/w402/lean
-          modules=(DegreeGrowth RootAndDefects SquareCounting CycleWitness NamedSearch MarkedCopy RowCertificate RootBall FastEdges ConnectedReduction BoundaryReduction Geodesic DistanceBound AdjacentLow PendantTriangle LowClassification Shortcuts GeodesicSeed SingleDefect GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 DisconnectedReduction NoDefects NearDefect MinimalTwo ExactGuards BridgeReduction MarkedRing PackedRows PackedRing Ring5Arc2)
+          modules=(DegreeGrowth NamedSearch MarkedCopy SquareCounting CycleWitness RowCertificate ConnectedReduction DisconnectedReduction AdjacentLow BoundaryReduction PendantTriangle LowClassification SingleDefect NoDefects NearDefect MinimalTwo Geodesic DistanceBound GeodesicSeed Shortcuts GuardedRows GeodesicPlacement Distance10 Distance11 Distance12 Distance13 LongDistance EightDistances PathEars ExactGuards LocalDegree EarSeed EarCases2 MarkedRing PackedRows PackedRing PackedLocal CompactLocal NamedRingPlacement BridgeReduction CutSeparation BypassRing)
           for module in "${modules[@]}"; do cp "$source/$module.lean" mathlib; done
           cd mathlib
           lean --version
@@ -78,116 +50,54 @@ jobs:
           mapfile -t dependencies < <(sed -n 's/^import \(Mathlib\..*\)/\1/p' "${modules[@]/%/.lean}" | sort -u)
           lake exe cache get "${dependencies[@]}" > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
           mkdir -p .lake/build/lib/lean
+          mkdir -p ../receipts
+          git -C ../evidence rev-parse HEAD > ../receipts/worker-commit.txt
+          git rev-parse HEAD > ../receipts/mathlib-commit.txt
+          lean --version > ../receipts/lean-version.txt
           errors=0
           for module in "${modules[@]}"; do
-            if ! lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"; then errors=1; fi
+            sha256sum "$module.lean" >> ../receipts/source-sha256.txt
+            printf 'lake env lean -j1 -o .lake/build/lib/lean/%s.olean %s.lean\n' "$module" "$module" > "../receipts/$module.command"
+            if lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" > "../receipts/$module.log" 2>&1; then
+              code=0
+              sha256sum ".lake/build/lib/lean/$module.olean" >> ../receipts/olean-sha256.txt
+            else
+              code=$?
+              errors=1
+            fi
+            printf '%s\n' "$code" > "../receipts/$module.exit"
+            cat "../receipts/$module.log"
           done
-          cat > CoreAudit.lean <<'LEAN'
-          import LowClassification
-          import SingleDefect
-          import DistanceBound
-          import GuardedRows
-          import GeodesicPlacement
-          import Distance10
-          import Distance11
-          import Distance12
-          import Distance13
-          import NoDefects
-          import NearDefect
-          #print axioms W402.geodesic_placement
-          #print axioms W402.Distance10.complete
-          #print axioms W402.Distance11.complete
-          #print axioms W402.Distance12.complete
-          #print axioms W402.Distance13.complete
-          #print axioms W402.reduce_no_defects
-          #print axioms W402.delete_defect_at_large_neighbor
-          #print axioms W402.connected_reduction
-          #print axioms W402.one_boundary_reduction
-          #print axioms W402.order_of_marked_distance
-          #print axioms W402.distance_at_most_thirteen
-          #print axioms W402.delete_adjacent_pair
-          #print axioms W402.delete_pendant_triangle_high
-          #print axioms W402.delete_pendant_triangle_low
-          #print axioms W402.adjacent_defects_force_cycle
-          #print axioms W402.delete_single_defect
-          #print axioms W402.delete_from_min_four
-          #print axioms W402.shortcut_impossible
-          #print axioms W402.guarded_row_sound
-          LEAN
-          lake env lean -j1 CoreAudit.lean
+          audit () {
+            local module=$1
+            shift
+            if test ! -f ".lake/build/lib/lean/$module.olean"; then return; fi
+            { printf 'import %s\n' "$module"; printf '#print axioms W402.%s\n' "$@"; } > "Audit$module.lean"
+            cp "Audit$module.lean" ../receipts/
+            if lake env lean -j1 "Audit$module.lean" > "../receipts/Audit$module.log" 2>&1; then
+              code=0
+            else
+              code=$?
+              errors=1
+            fi
+            printf '%s\n' "$code" > "../receipts/Audit$module.exit"
+            cat "../receipts/Audit$module.log"
+          }
+          audit LocalDegree full_neighbor_impossible local_search_conclude
+          audit LongDistance long_mark_distance
+          audit EightDistances suffice_eight_distances
+          audit PathEars ears_of_geodesic connected_path_ears
+          audit EarSeed ear_search_conclude
+          audit EarCases2 EarCases2.split
+          audit CutSeparation separated_marks_reduce
+          audit NamedRingPlacement named_ring_placement cycle_of_successors dyadic_or_named_ring
+          audit BypassRing bypass_common_neighbor common_neighbor_dyadic_or_ring
           test "$errors" = 0
-          cat > AuditW402.lean <<'LEAN'
-          import RootAndDefects
-          import CycleWitness
-          import RootBall
-          import FastEdges
-          import BoundaryReduction
-          import DistanceBound
-          import LowClassification
-          import Shortcuts
-          import GeodesicSeed
-          import SingleDefect
-          import Distance10
-          import Distance11
-          import Distance12
-          import Distance13
-          import MinimalTwo
-          import ExactGuards
-          import BridgeReduction
-          import MarkedRing
-          import PackedRing
-          import Ring5Arc2
-          #print axioms W402.delete_small_defect
-          #print axioms W402.one_bridge_side
-          #print axioms W402.cut_side_reduce
-          #print axioms W402.longest_ring_cases
-          #print axioms W402.ring_guard_sound
-          #print axioms W402.ring_search_conclude
-          #print axioms W402.Ring5Arc2.complete
-          #print axioms W402.mark_two
-          #print axioms W402.missing_neighbor
-          #print axioms W402.grow_one
-          #print axioms W402.root_star
-          #print axioms W402.classify_vertex
-          #print axioms W402.second_step_bound
-          #print axioms W402.weighted_degree_sum
-          #print axioms W402.small_orders_have_square
-          #print axioms W402.resolve_row
-          #print axioms W402.placement_copy
-          #print axioms W402.checkedCopy_sound
-          #print axioms W402.row_sound
-          #print axioms W402.good_center
-          #print axioms W402.child_pair
-          #print axioms W402.disjoint_children
-          #print axioms W402.no_adjacent_siblings
-          #print axioms W402.bitAdj_edges
-          #print axioms W402.augmented_edges
-          #print axioms W402.connected_reduction
-          #print axioms W402.one_boundary_reduction
-          #print axioms W402.outside_positions
-          #print axioms W402.order_of_marked_distance
-          #print axioms W402.distance_at_most_thirteen
-          #print axioms W402.loss_at_most_one
-          #print axioms W402.reduce_disconnected
-          #print axioms W402.reduce_no_defects
-          #print axioms W402.delete_defect_at_large_neighbor
-          #print axioms W402.suffice_two_nonadjacent
-          #print axioms W402.metric_conclude
-          #print axioms W402.Distance10.complete
-          #print axioms W402.Distance11.complete
-          #print axioms W402.Distance12.complete
-          #print axioms W402.Distance13.complete
-          #print axioms W402.guarded_row_sound
-          #print axioms W402.geodesic_placement
-          #print axioms W402.delete_single_defect
-          #print axioms W402.delete_from_min_four
-          #print axioms W402.shortcut_impossible
-          #print axioms W402.named_path_embedding
-          #print axioms W402.named_path_adj
-          #print axioms W402.loss_at_most_two
-          #print axioms W402.delete_pendant_triangle_high
-          #print axioms W402.delete_pendant_triangle_low
-          #print axioms W402.adjacent_defects_force_cycle
-          #print axioms W402.delete_adjacent_pair
-          LEAN
-          lake env lean -j1 AuditW402.lean
+      - name: Preserve each command, source, and kernel result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w402-graph-semantics-${{ github.run_id }}
+          path: receipts/
+          if-no-files-found: warn
+          retention-days: 30
