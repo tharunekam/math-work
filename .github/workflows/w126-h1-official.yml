@@ -111,7 +111,7 @@ jobs:
           fi
           test "$(git -C canonical hash-object "$file")" = "$worker_blob"
           sha256sum "canonical/$file" > result/proof.sha256
-          printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
+          printf 'lean_num_threads=1\ncanonical=%s\nmathlib=%s\nworker_commit=%s\nclean_fork=%s\nproof_blob=%s\n' \
             "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$FORK_HEAD" "$worker_blob" > result/revisions.txt
           jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
           code=0
@@ -169,7 +169,17 @@ jobs:
             -v "$toolchain:$toolchain:ro" -v "$PWD/canonical:/repo:ro" \
             -v "$PWD/formal:$PWD/formal:rw" -v "$out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -e OMA_FC="$PWD/formal" \
-            -w /repo w126-h1-official:local "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+            -e LEAN_NUM_THREADS=1 -w /repo w126-h1-official:local bash -c '
+              cat /sys/fs/cgroup/memory.events > /out/memory-before.txt || :
+              /usr/bin/time -v -o /out/resource-usage.txt "$@"
+              rc=$?
+              cat /sys/fs/cgroup/memory.events > /out/memory-after.txt || :
+              cat /sys/fs/cgroup/memory.peak > /out/memory-peak.txt || :
+              exit "$rc"
+            ' bash "${cmd[@]}" >result/checker.stdout 2>result/checker.stderr || rc=$?
+          for measurement in resource-usage memory-before memory-after memory-peak; do
+            if [[ -f "$out/$measurement.txt" ]]; then cp "$out/$measurement.txt" "result/$measurement.txt"; fi
+          done
           printf '%s\n' "$rc" >result/checker.exit
           if [[ -f "$out/verdict.json" ]]; then cp "$out/verdict.json" result/verdict.json; fi
           cat result/checker.stdout
@@ -262,6 +272,7 @@ jobs:
           root = pathlib.Path("original")
           required = {"SHA256SUMS", "cache.log", "checker.exit", "checker.stderr", "checker.stdout",
                       "command.txt", "lean-version.txt", "lint.exit", "lint.json", "lint.stderr",
+                      "resource-usage.txt", "memory-before.txt", "memory-after.txt", "memory-peak.txt",
                       "proof.sha256", "revisions.txt", "verdict.json"}
           if {p.name for p in root.iterdir()} != required or any(
               not p.is_file() or p.is_symlink() for p in root.iterdir()
