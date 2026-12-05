@@ -1,0 +1,66 @@
+name: W100 spectral arithmetic kernel
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-spectral-arithmetic.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    env:
+      PACK: research/math-fleet/workers/w100/midpoint-intervals
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-intervals/
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: JD-Jones-ASES/EuclideanMidpointRigidity
+          ref: 4929a3c843e8b8c2905581575d9d5644694e0c79
+          path: jones
+          persist-credentials: false
+      - name: Regenerate Jones's interval arithmetic and exact substitutions
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          git -C jones rev-parse HEAD | tee results/jones.sha
+          git -C work rev-parse HEAD | tee results/work.sha
+          python "work/$PACK/build.py" jones/EuclideanMidpointRigidity generated
+          python "work/$PACK/combine.py" generated proofs
+          python "work/$PACK/split_determinant.py" generated proofs
+          sha256sum proofs/*.lean > results/terms.sha256
+      - name: Install the catalog kernel
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          echo "W100_LEAN=$("$HOME/.elan/bin/elan" which lean)" >> "$GITHUB_ENV"
+      - name: Check nine compact verification conclusions
+        run: |
+          set -euo pipefail
+          "$W100_LEAN" --version | tee results/lean-version.txt
+          python -u "work/$PACK/replay_compact.py" "$W100_LEAN" proofs | tee results/verification.log
+          cp proofs/compact-verifier-receipt.json results/
+          python - <<'PY'
+          import json
+          cases = json.load(open('results/compact-verifier-receipt.json'))['cases']
+          assert [record['case'] for record in cases] == list(range(1,10))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: midpoint-spectral-kernel-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
