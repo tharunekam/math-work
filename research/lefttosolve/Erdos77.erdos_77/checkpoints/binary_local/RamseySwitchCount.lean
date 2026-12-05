@@ -24,6 +24,7 @@ private theorem twin_mass (n : Nat) (P : Cube n → Prop) : mass (n+2) (twin n P
   change (mass n (fun x => false=false ∧ P x)+mass n (fun x => false=true ∧ P x))+
     (mass n (fun x => true=false ∧ P x)+mass n (fun x => true=true ∧ P x))=_
   simp only [true_and,Bool.false_eq_true,Bool.true_eq_false,false_and,empty_mass]
+  change (mass n P+0)+(0+mass n P)=2*mass n P
   omega
 
 private theorem raw_count (m : Nat) (w : Cube m) (nw : w≠origin m) :
@@ -113,6 +114,7 @@ theorem switch_forces_internal_four (m : Nat) (f : Cube (m+5) → Bool) (B : Int
   have ex : (2:Int)^(m+5)=32*(2:Int)^m := by simp only [Int.pow_succ]; omega
   have cut : count (m+5) f e<(2:Int)^m-1 := by omega
   obtain ⟨w,nw,clean⟩:=find_plane m f e cut
+  have sq0:=Int.mul_nonneg (show 0≤B+2 by omega) (show 0≤B+2 by omega)
   have h:=blue_lower f e w nw clean
   exact ⟨w,nw,matching_blue_clique f e w nw clean,by omega⟩
 
