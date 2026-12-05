@@ -43,7 +43,7 @@ lemma agreement_of_exchange (H : SimpleGraph (Cube n)) {i j : Fin n} (hij : i �
       simp [exchange, flip, hij, hij.symm, h]
     · by_cases hl : k = j
       · subst k
-        simp [exchange, flip, hij, hij.symm, h]
+        simp [exchange, flip, hij.symm, h]
       · simp [exchange, flip, hk, hl]
   have hs' := hs v (flip v i)
   rw [hv, hn] at hs'
@@ -81,17 +81,19 @@ private lemma paired_face_bits (a b c d : Prop) (hn : ¬ (a ∧ b ∧ c ∧ d))
   by_cases ha : a <;> by_cases hb : b <;> by_cases hc : c <;> by_cases hd : d <;>
     simp_all [bit]
 
-theorem face_bound (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
-    {i j : Fin n} (hij : i ≠ j) (hs : DiagonalAgreement H i j) (v : Cube n) :
+private theorem local_pairing (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
+    {i j : Fin n} (hij : i ≠ j) (v : Cube n)
+    (hs : ∀ w ∈ ({v, flip v i, flip v j, flip (flip v i) j} : Finset (Cube n)),
+      w i = w j → (edgeAt H w i ↔ edgeAt H w j)) :
     bit (edgeAt H v i) + bit (edgeAt H v j) +
       bit (edgeAt H (flip v i) j) + bit (edgeAt H (flip v j) i) ≤ 2 := by
   apply paired_face_bits _ _ _ _ (hfree v i j hij)
   by_cases heq : v i = v j
   · left
-    refine ⟨hs v heq, ?_⟩
+    refine ⟨hs v (by simp) heq, ?_⟩
     have hdiag : flip (flip v i) j i = flip (flip v i) j j := by
-      simp [flip, hij, heq]
-    have ho := hs (flip (flip v i) j) hdiag
+      simp [flip, hij, hij.symm, heq]
+    have ho := hs (flip (flip v i) j) (by simp) hdiag
     have h₁ : edgeAt H (flip (flip v i) j) i ↔ edgeAt H (flip v j) i := by
       rw [flips_commute v hij]
       exact reverse_edge H (flip v j) i
@@ -104,8 +106,14 @@ theorem face_bound (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
       cases hi : v i <;> cases hj : v j <;> simp_all
     have hai : flip v i i = flip v i j := by simp [flip, hij.symm, hb]
     have haj : flip v j i = flip v j j := by simp [flip, hij, hc]
-    exact ⟨(reverse_edge H v i).symm.trans (hs (flip v i) hai),
-      (reverse_edge H v j).symm.trans (hs (flip v j) haj).symm⟩
+    exact ⟨(reverse_edge H v i).symm.trans (hs (flip v i) (by simp) hai),
+      (reverse_edge H v j).symm.trans (hs (flip v j) (by simp) haj).symm⟩
+
+theorem face_bound (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
+    {i j : Fin n} (hij : i ≠ j) (hs : DiagonalAgreement H i j) (v : Cube n) :
+    bit (edgeAt H v i) + bit (edgeAt H v j) +
+      bit (edgeAt H (flip v i) j) + bit (edgeAt H (flip v j) i) ≤ 2 :=
+  local_pairing H hfree hij v (fun w _ => hs w)
 
 noncomputable def dirTotal (H : SimpleGraph (Cube n)) (i : Fin n) : ℕ :=
   ∑ v : Cube n, bit (edgeAt H v i)
@@ -117,7 +125,7 @@ private lemma sum_flip (i : Fin n) (f : Cube n → ℕ) :
       invFun := fun v => flip v i
       left_inv := fun v => flip_twice v i
       right_inv := fun v => flip_twice v i }
-  exact e.sum_comp f
+  exact Equiv.sum_comp e f
 
 theorem pair_bound (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
     {i j : Fin n} (hij : i ≠ j) (hs : DiagonalAgreement H i j) :
@@ -127,7 +135,7 @@ theorem pair_bound (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
   simp only [Finset.sum_add_distrib] at h
   rw [sum_flip i (fun v => bit (edgeAt H v j)),
     sum_flip j (fun v => bit (edgeAt H v i))] at h
-  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at h
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id] at h
   unfold dirTotal
   omega
 
@@ -139,10 +147,10 @@ theorem incidence_count_le_half (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
     2 * (∑ i : Fin n, dirTotal H i) ≤ n * 2 ^ n := by
   have h := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin n)))
     (fun i _ => pair_bound H hfree (hne i) (hs i))
-  rw [Finset.sum_add_distrib, σ.sum_comp (dirTotal H)] at h
+  rw [Finset.sum_add_distrib, Equiv.sum_comp σ (dirTotal H)] at h
   have hcard : Fintype.card (Cube n) = 2 ^ n := by
     simp [Cube, Fintype.card_pi, Fintype.card_bool]
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, hcard] at h
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id, hcard] at h
   omega
 
 theorem exchange_invariant_half (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
@@ -164,7 +172,62 @@ theorem surplus_forces_mismatch (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
   intro i v hv
   exact h i v hv
 
+noncomputable def bad (H : SimpleGraph (Cube n)) (i j : Fin n) (v : Cube n) : ℕ :=
+  bit (v i = v j ∧ ¬ (edgeAt H v i ↔ edgeAt H v j))
+
+private lemma face_le_three (a b c d : Prop) (h : ¬ (a ∧ b ∧ c ∧ d)) :
+    bit a + bit b + bit c + bit d ≤ 3 := by
+  by_cases ha : a <;> by_cases hb : b <;> by_cases hc : c <;> by_cases hd : d <;>
+    simp_all [bit]
+
+theorem face_budget (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
+    {i j : Fin n} (hij : i ≠ j) (v : Cube n) :
+    bit (edgeAt H v i) + bit (edgeAt H v j) + bit (edgeAt H (flip v i) j) +
+      bit (edgeAt H (flip v j) i) ≤
+      2 + bad H i j v + bad H i j (flip v i) + bad H i j (flip v j) +
+        bad H i j (flip (flip v i) j) := by
+  by_cases h : ∀ w ∈ ({v, flip v i, flip v j, flip (flip v i) j} : Finset (Cube n)),
+    w i = w j → (edgeAt H w i ↔ edgeAt H w j)
+  · have hle := local_pairing H hfree hij v h
+    omega
+  · push_neg at h
+    obtain ⟨w, hw, heq, hdiff⟩ := h
+    have hone : bad H i j w = 1 := by simp [bad, bit, heq, hdiff]
+    have hle := face_le_three _ _ _ _ (hfree v i j hij)
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hw
+    rcases hw with rfl | rfl | rfl | rfl <;> omega
+
+theorem pair_budget (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
+    {i j : Fin n} (hij : i ≠ j) :
+    dirTotal H i + dirTotal H j ≤ Fintype.card (Cube n) + 2 * ∑ v, bad H i j v := by
+  have h := Finset.sum_le_sum (s := (Finset.univ : Finset (Cube n)))
+    (fun v _ => face_budget H hfree hij v)
+  simp only [Finset.sum_add_distrib] at h
+  rw [sum_flip i (fun v => bit (edgeAt H v j)),
+      sum_flip j (fun v => bit (edgeAt H v i)),
+      sum_flip i (fun v => bad H i j v),
+      sum_flip j (fun v => bad H i j v),
+      sum_flip i (fun v => bad H i j (flip v j)),
+      sum_flip j (fun v => bad H i j v)] at h
+  simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, Nat.cast_id] at h
+  unfold dirTotal
+  omega
+
+theorem total_budget (H : SimpleGraph (Cube n)) (hfree : NoSquare H)
+    (σ : Equiv.Perm (Fin n)) (hne : ∀ i, i ≠ σ i) :
+    2 * (∑ i : Fin n, dirTotal H i) ≤
+      n * 2 ^ n + 2 * ∑ i : Fin n, ∑ v : Cube n, bad H i (σ i) v := by
+  have h := Finset.sum_le_sum (s := (Finset.univ : Finset (Fin n)))
+    (fun i _ => pair_budget H hfree (hne i))
+  rw [Finset.sum_add_distrib, Equiv.sum_comp σ (dirTotal H), Finset.sum_add_distrib,
+      ← Finset.mul_sum] at h
+  have hcard : Fintype.card (Cube n) = 2 ^ n := by simp [Cube, Fintype.card_pi, Fintype.card_bool]
+  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, Nat.cast_id, hcard] at h
+  omega
+
 end MathFleet.W58.Transposition
 
 #print axioms MathFleet.W58.Transposition.exchange_invariant_half
 #print axioms MathFleet.W58.Transposition.surplus_forces_mismatch
+
+#print axioms MathFleet.W58.Transposition.total_budget
