@@ -1,4 +1,4 @@
-name: W112 registered initial Johnson-component column-basis theorem
+name: W112 registered initial top relations and private-ridge selection
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"RelativeChains":[],"InitialMarkedExact":["RelativeChains"],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"InitialColumnBasis":["InitialMarkedExact","SelectFacets"],"ComponentColumnBasis":["InitialColumnBasis"],"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"MissingCoboundary":["StoppingIncidence"],"MarkedVertex":["MissingCoboundary"],"InitialMarkedRank":["MarkedVertex"]}
-          under_gen2={"ComponentColumnBasis","InitialColumnBasis","InitialMarkedExact","SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","MissingCoboundary","MarkedVertex","InitialMarkedRank"}
-          exports={"ComponentColumnBasis":["registered_of_component_columns","registered_of_component_lattice_bases"],"InitialColumnBasis":["cone_contraction","registered_of_initial_columns"],"InitialMarkedExact":["cone_boundary_of_cycle","marked_exact_iff"],"InitialMarkedRank":["full_of_complete","complete_of_cover","cover_iff_previous_complete"]}
+          dependencies={"RelativeChains":[],"InitialMarkedExact":["RelativeChains"],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"InitialColumnBasis":["InitialMarkedExact","SelectFacets"],"InitialTopRelations":["InitialColumnBasis"],"InitialTopPeeling":["InitialTopRelations"]}
+          under_gen2={"InitialMarkedExact","InitialColumnBasis","InitialTopRelations","InitialTopPeeling"}
+          exports={"InitialTopRelations":["old_kernel_iff","registered_if_all_tops_meet","registered_of_top_coordinates","top_injective","top_saturated","top_coordinate_divisibility"],"InitialTopPeeling":["registered_of_private_top_ridges","peelable_of_top_degree_two","registered_of_top_degree_two","registered_if_ridges_have_degree_two"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
