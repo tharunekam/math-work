@@ -1,4 +1,4 @@
-name: W16 Ramsey conference bound checks
+name: W16 asymmetric Ramsey bound checks
 on:
   push:
     branches: [research/math-fleet/w16]
@@ -6,10 +6,11 @@ on:
       - '.github/workflows/w16-asymmetric-ramsey-check.yml'
       - 'research/lefttosolve/Erdos77.erdos_77/Support.lean'
       - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/asymmetric/*.lean'
+      - 'research/lefttosolve/Erdos77.erdos_77/checkpoints/conference/ConferenceBound.lean'
 permissions:
   contents: read
 concurrency:
-  group: w16-ramsey-conference
+  group: w16-asymmetric-ramsey
   cancel-in-progress: false
 jobs:
   verify:
