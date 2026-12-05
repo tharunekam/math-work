@@ -169,7 +169,7 @@ def prune_module(source, intervals, used, keep_all):
                 # include/omit, open and set_option wrappers extend a single
                 # command. Lean associates their ranges with the nested declaration.
                 prefix = source[:start]
-                wrappers = re.search(r"(?m)(?:^(?:include|omit|open|set_option) [^\n]+ in[ \t]*\n)+\Z", prefix)
+                wrappers = re.search(r"(?m)(?:^(?:include|omit|open|set_option|variable) [^\n]+ in[ \t]*\n)+\Z", prefix)
                 if wrappers:
                     start = wrappers.start()
                 discarded.append((start,end))
