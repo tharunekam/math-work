@@ -26,7 +26,7 @@ theorem dilate {A : Set ℕ} {c : ℝ} (h : CubeLimit A c) (d : ℕ) (hd : 0<d) 
   have rd : (d:ℝ)≠0 := by exact_mod_cast Nat.ne_of_gt hd
   have rn : (n:ℝ)≠0 := by exact_mod_cast (show n≠0 by omega)
   push_cast
-  field_simp
+  field_simp [rd,rn] <;> ring
 
 def CubeTangent (A : Set ℕ) (c : ℝ) (F : Filter ℕ) :=
   ∀ d : ℕ, 0<d →
@@ -62,7 +62,7 @@ theorem eventually_many {A : Set ℕ} {c : ℝ} (lim : CubeLimit A c)
     ∀ᶠ v : ℕ in atTop, v*h≤(block A ((u*P*v)^3) (((u+h)*P*v)^3)).card :=
   eventually_many_of_tangent le_rfl (dilate lim) P u h p u0 h0 cp
 
-private theorem uniform_eventual {F : Filter ℕ} (N : ℕ) (Q : ℕ→ℕ→Prop)
+theorem uniform_eventual {F : Filter ℕ} (N : ℕ) (Q : ℕ→ℕ→Prop)
     (h : ∀i<N,∀ᶠ v : ℕ in F, Q i v) :
     ∀ᶠ v : ℕ in F, ∀i<N,Q i v := by
   induction N with
