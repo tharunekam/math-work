@@ -3,8 +3,10 @@ import W51Word13Physical
 
 /-! Long black runs exclude center periods through a staggered strip.
 The masked adjacent-column argument and the four-tick horizon for each
-already-formed pair are due to the Rule30PrizeKit. Here the pairs form
-successively, which replaces the nine-tick cost by seven after the first. -/
+already-formed pair are due to the Rule30PrizeKit. The seven-tick family is already published as Rule30PulseRelay.black_period
+with seven and nineBuilds, and in Rule30SparseWhitePeriods. This
+local formulation also exposes its agreement premise for subsequent
+numerical improvements. -/
 
 namespace W51.WavePeriod
 open W51.SevenHistory W51.BlackWave W51.WaveHorizon

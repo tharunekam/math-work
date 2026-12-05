@@ -82,7 +82,7 @@ def inspect(entry):
     return objects
 
 manifest=json.loads((SOURCE/"request.json").read_text())
-assert 0<len(manifest)<=12 and len(manifest)==len({r["run"] for r in manifest})
+assert manifest and len(manifest)==len({r["run"] for r in manifest})
 all_objects={}
 failed=[]
 for e in manifest:

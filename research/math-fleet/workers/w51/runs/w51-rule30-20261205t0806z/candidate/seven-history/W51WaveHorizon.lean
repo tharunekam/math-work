@@ -2,7 +2,10 @@ import W51BlackWave
 
 /-! Row agreement expands by two cells every two ticks along the moving
 white endpoints. The resulting matched row gives a second interval by
-the usual right-to-left causal cone argument. -/
+the usual right-to-left causal cone argument. This is a core-Lean
+formulation of published mathematics in Rule30PulseRelay.EchoGeometry
+and Rule30SparseWhitePeriods.stair/determined. Their stated attribution
+is preserved in research/black-shield/precedence.json. -/
 
 namespace W51.WaveHorizon
 open W51.SevenHistory W51.BlackWave

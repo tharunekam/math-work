@@ -36,7 +36,7 @@ jobs:
           curl --fail --silent --show-error --location --retry 3 --max-time 600 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst
           shasum -a 256 "$archive" > spatial-results/release.sha256
           test "$(cut -d ' ' -f 1 spatial-results/release.sha256)" = "$LEAN_RELEASE_SHA256"
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
+          zstd -dc "$archive" | tar -xf - -C "$RUNNER_TEMP" --exclude="*.a" --exclude="*.bc" --exclude="*/src/*" --exclude="*/include/*"
           rm "$archive"
           echo "$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin" >> "$GITHUB_PATH"
       - name: Check declared physical proofs and all prerequisites

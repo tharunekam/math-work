@@ -114,7 +114,7 @@ with zipfile.ZipFile(args.archive) as z:
                 (folder/name).write_bytes(raw)
             collection='gate-language' if script in ('check_recognition.py','check_fork_schedule.py') else 'seven-history' if script in ('check_history.py','check_sync.py','check_witness_data.py','all_columns.py','check_last_driver.py') else 'dense-periods'
             (folder/script).write_bytes(git('show',args.commit+':'+scope+'/'+collection+'/'+script))
-            fresh=json.loads(subprocess.check_output(['python',folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
+            fresh=json.loads(subprocess.check_output([sys.executable,folder/script,*(['--verify-banks',folder] if script=='all_columns.py' else [] if script=='check_last_driver.py' else ['--verify',folder/argument if argument else folder])]))
             assert fresh==numerical
             independent[filename]=fresh
     if 'black-wave.json' in z.namelist():

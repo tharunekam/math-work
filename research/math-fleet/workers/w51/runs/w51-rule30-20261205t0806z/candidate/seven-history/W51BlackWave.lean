@@ -2,8 +2,12 @@ import W51SevenHistory
 
 /-! A black run ending in white releases a moving white endpoint. The
 two-site nine-tick reset is due to Rule30PrizeKit's Rule30BlackRuns and
-Rule30FiniteBlackRuns. The two ticks following release extend the eastern
-black run, so each advance by two sites costs seven ticks of run length. -/
+Rule30FiniteBlackRuns. The complete seven-tick relay and its repetition are published in
+Rule30PulseRelay, sponsor PR393, submission R30-20261122-a963b5.
+This module supplies an independent core-Lean formulation of those
+results for the local Evolves predicate. The source credits Renaud
+Bosdure's moving-wall geometry, and Rule30SparseWhitePeriods credits
+Andy Norris and Jesse for the iterated cascade. -/
 
 namespace W51.BlackWave
 open W51.SevenHistory
