@@ -35,7 +35,7 @@ private lemma angle_split {u x v : Plane} (hx : x ≠ 0) (h : x ∈ OpenCone u v
   obtain ⟨s, t, hs, ht, h⟩ := h
   apply angle_eq_angle_add_add_angle_add_of_mem_span hx
   rw [Submodule.mem_span_pair]
-  exact ⟨⟨s, hs.le⟩, ⟨t, ht.le⟩, by simpa only [NNReal.smul_def] using h.symm⟩
+  exact ⟨⟨s, hs.le⟩, ⟨t, ht.le⟩, by change s • u + t • v = x; exact h.symm⟩
 
 private lemma opposite_mem {x a b : Plane} (hab : 0 < det a b)
     (hbx : 0 < det b x) (hxa : 0 < det x a) : -x ∈ OpenCone a b := by
@@ -43,7 +43,8 @@ private lemma opposite_mem {x a b : Plane} (hab : 0 < det a b)
   ext i
   change -x i = det b x / det a b * a i + det x a / det a b * b i
   field_simp [ne_of_gt hab]
-  fin_cases i <;> unfold det <;> ring
+  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> decide
+  rcases hi with rfl | rfl <;> unfold det <;> ring
 
 private lemma angle_pos_of_det_pos {u v : Plane} (h : 0 < det u v) : 0 < angle u v := by
   apply lt_of_le_of_ne (angle_nonneg u v)
@@ -74,7 +75,7 @@ theorem openCone_disjoint_of_angle_sum (l a b r : Plane)
   have hx : x ≠ 0 := by
     intro h
     rw [h] at hlx
-    simpa [det] using hlx
+    simp [det] at hlx
   have h₁ := angle_split hx (show x ∈ OpenCone l a from ⟨s, t, hs, ht, heq⟩)
   have h₂ := angle_split (neg_ne_zero.mpr hx) (opposite_mem hab hbx hxa)
   have h₃ := angle_split hx (show x ∈ OpenCone b r from ⟨p, q, hp, hq, hfr⟩)
