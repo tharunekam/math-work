@@ -1,0 +1,33 @@
+# Turning ordinary pair-shift rows into balanced rainbow triple correlations
+
+Let F be a finite integer B₃ set with |F|=3m and t∉F−F. Let r₄(t) count the ordered pair-sum records at t in which both pairs consist of distinct vertices. Then all four vertices of such a record are distinct. For any partition into three classes of size m, let B(t) count ordered pairs of rainbow triple sums differing by t whose two triples share a vertex. Maximizing over those partitions gives
+
+    m·max(0,r₄(t)−14) ≤ max B(t) ≤ m·r₄(t).
+
+The partition can depend on t. For several shifts, the separate maximizers need not agree. The proof also gives three classes of prescribed sizes differing by at most one when 3 does not divide |F|. The finite combinatorial constant 14 is an upper bound on the number of lost rows.
+
+## A bipartite graph for the four distinct vertices
+
+The signed matching theorem in [PairSumShiftGap.lean](PairSumShiftGap.lean) shows that any vertex occurs on the positive side of at most one row and on the negative side of at most one row. This follows by cancelling a common vertex and applying B₃ to the resulting equality of triples, using t∉F−F to rule out the crossed case. Having one common vertex on opposite sides of a single row would itself make t a vertex difference.
+
+Make two copies of the row labels, one at each side of a bipartite graph. For each original vertex put one marked edge joining its positive row copy to its negative row copy. At a missing occurrence use a new private endpoint on the appropriate side. Join the positive and negative copies of each row by one unmarked edge. Every row copy now has degree three, with two marked edges and one linking edge. The maximum degree is three, and parallel edges are allowed.
+
+By König's bipartite edge coloring theorem, the graph has a proper three-edge-coloring. Equivalently, pad the two vertex parts to equal size, complete to a cubic bipartite multigraph by pairing unused degree slots, then remove three perfect matchings successively using Hall's theorem. The three colors of the marked edges are colors of the actual set F. At any correctly colored row copy, the colors of its two marked endpoints are the complement of the color on its linking edge. If both copies of a row are correct, the two sides use the same two distinct colors.
+
+## Balancing the marked edges with at most 14 row failures
+
+For a properly colored graph and two colors i,j, their edges form disjoint alternating paths and even cycles. Let N_i,N_j be the counts of *marked* edges of those colors. For every integer 0≤d≤N_i−N_j, one can transfer exactly d marked edges from color i to color j, counted as a net change, introducing defects at at most two graph vertices. To do this, assign each alternating component its marked-i count minus its marked-j count. The positive component surpluses sum to at least d. Swap colors on entire positive-surplus components until one would overshoot. In that component order the edges consecutively, starting at the end of a path or cutting a cycle. The prefix surplus moves in steps of 0 or ±1 from 0 to the full surplus, so it attains the remaining target. Swap that prefix. Only its two boundary vertices can lose properness. This proof also applies to any proper subgraph formed by discarding frozen edges.
+
+Let t_i be the prescribed three class sizes differing by at most one. Transfer from a surplus color i to a deficient color j an amount d=min(N_i−t_i,t_j−N_j). There is enough marked surplus N_i−N_j for this operation: N_i−N_j≥2d−1≥d. It settles at least one of the colors. If two colors still differ from target, write d for their remaining surplus and deficit; their actual count difference is ≥2d−1. The first transfer has at most two defective vertices. Freeze all edges incident to either of them, at most six edges; the remaining graph is proper.
+
+For d≥7, the marked surplus in the remaining graph is at least 2d−1−6≥d, so the same alternating transfer attains exactly the desired class sizes. A final defect is either at one of at most twelve endpoints incident to the frozen edges or at one of the two new boundaries. For d<7, simply recolor d surplus marked edges: the first two defects and at most 2d new endpoints suffice. Thus in all cases at most fourteen graph vertices can be defective. A failed row consumes at least one defective row-copy vertex, and row copies of different rows are disjoint. All except at most fourteen ordinary rows retain the matching color pair.
+
+Each retained row has exactly m choices of a shared vertex of the remaining color. B₃ identifies every triple-sum site with its unique unordered triple, and t∉F−F excludes a second shared vertex. Thus the lifted ordered triple pairs are distinct. Conversely any such sharing rainbow triple pair gives one of the ordinary rows by removing the shared vertex, which proves the upper bound.
+
+## Finite-field consequences
+
+For a generic shift of the full moment curve or a separable nonscalar off-difference shift of a cubic Bose–Chowla cloud, there are q/4+O(√q) cyclic pair rows. At all but O(1) of them both pairs have distinct vertices. For the moment curve a repeated pair corresponds to a zero of one of the two discriminants (or one of two fixed square values in the a=0,b≠0 case). For a separable Bose pencil each of the two degree-two maps has at most two branch values. Thus, after deleting at most two vertices to make the cardinality divisible by three if necessary, the optimized shared rainbow count for an individual such cyclic shift is (3/4+o(1))m² when 3m=q+O(1). A deleted vertex destroys at most one positive and one negative ordinary row. The same combinatorial argument applies in the finite abelian group, since it uses only triple cancellation.
+
+In characteristic two the exceptional cyclic Bose shifts have q/2 rows, but each has a repeated pair on one side, giving zero rainbow shared records for every partition. For every ordinary integer lift of these complete finite families obeying the reduction hypotheses, the colored *upper* ceiling 3/4+o(1) still applies to off-difference shifts when 3m=q+O(1). The simultaneous integer lower example remains [CriticalPaleyShiftProfile.md](CriticalPaleyShiftProfile.md). See [MomentCurveShiftSpectrum.md](MomentCurveShiftSpectrum.md) and [BoseChowlaShiftSpectrum.md](BoseChowlaShiftSpectrum.md) for the separate field calculations.
+
+[verify_balanced_ordinary_rows.js](verify_balanced_ordinary_rows.js) constructs the balancing coloring for 640 deterministic matching inputs with 13,416 rows in total. It verifies exact target class sizes and directly counts failed rows; the largest observed loss was 13. These finite comparisons leave unrestricted Erdős 41 open.
