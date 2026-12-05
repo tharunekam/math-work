@@ -1,4 +1,4 @@
-import StoppingFamilies
+import StoppingComponents
 
 /-! Local incidence obstructions for the complete-lower-layer extension problem.
 Every nonempty family of missing ridges has a physical coface of odd incidence.
@@ -150,5 +150,61 @@ theorem stopping_obstruction {m n : ℕ} {Y C : Family m} (hn : 2 ≤ n)
   obtain ⟨T,dt,odd⟩ := odd_in_subfamily hn ha hl sub nonempty
   obtain ⟨cost,sharp⟩ := cost_of_stopping_subfamily hn hu ha hl sub stop dt odd
   exact ⟨cost,T,dt,odd,sharp⟩
+
+
+/-- The registered conclusion under separate three-density bounds on the
+isolated initial blocks. Blocks up through 3k+1 are also allowed when they
+contain no stopping subfamily with precisely three facets in a coface. -/
+theorem extend_of_local_costs {m n : ℕ} {X : Family m} (hn : 2 ≤ n)
+    (hu : 2 ≤ m-n) (hX : IsComplex X) (hd : HasDim X n) (ha : Acyclic X)
+    (lower : ∀ s : Face m, s.card=n-1 → s∈X)
+    (blocks : ∀ e∈missing X n, ∃ C : Family m, e∈C ∧
+      W112.StoppingComponents.Isolated C X n ∧
+      (C.card < 3*(m-n) ∨ (C.card ≤ 3*(m-n)+1 ∧
+        ∀ D : Family m, D ⊆ C → D.Nonempty → Stopping D →
+          ∀ T : Face m, T.card=n+1 → occupancy D T≠3))) :
+    ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y ∧
+      ∀ e : Face m, e.card=n → e∈Y := by
+  classical
+  let F := Finset.univ.filter (fun Y : Family m => X ⊆ Y ∧ IsComplex Y ∧ HasDim Y n ∧ Acyclic Y)
+  have start : X∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,Finset.Subset.rfl,hX,hd,ha⟩
+  obtain ⟨Y,hy,best⟩ := Finset.exists_max_image F Finset.card ⟨X,start⟩
+  obtain ⟨grow,hY,dy,ay⟩ := (Finset.mem_filter.mp hy).2
+  have maximal (Z : Family m) (strict : Y ⊂ Z) (cz : IsComplex Z) (dz : HasDim Z n) (az : Acyclic Z) : False := by
+    have hz : Z∈F := Finset.mem_filter.mpr ⟨Finset.mem_univ _,grow.trans (Finset.ssubset_iff_subset_ne.mp strict).1,cz,dz,az⟩
+    exact (not_le_of_gt (Finset.card_lt_card strict)) (best Z hz)
+  refine ⟨Y,grow,hY,dy,ay,?_⟩
+  intro e de
+  by_contra miss
+  have current : e∈missing Y n := Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,miss⟩
+  have inc : missing Y n ⊆ missing X n := by
+    intro t ht
+    obtain ⟨dt,out⟩ := (Finset.mem_filter.mp ht).2
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,dt,fun h => out (grow h)⟩
+  obtain ⟨C,ec,closed,admissible⟩ := blocks e (inc current)
+  let D := C ∩ missing Y n
+  have keep : Isolated D Y n := by
+    refine ⟨Finset.inter_subset_right,?_⟩
+    intro f hf q hq near
+    exact Finset.mem_inter.mpr ⟨closed.2 f (Finset.mem_inter.mp hf).1 q (inc hq) near,hq⟩
+  have shift : n-1+1=n := by omega
+  have allstop : Stopping (missing Y n) := by
+    have result := W112.StoppingFamilies.missing_stops (d:=n-1) hY dy ay (by omega) maximal
+    rwa [shift] at result
+  have stop : Stopping D := by
+    intro t ht j off
+    obtain ⟨q,hq,jq,sub⟩ := allstop t (keep.1 ht) j off
+    have cap := Finset.card_le_card (Finset.union_subset (Finset.subset_insert j t) sub)
+    rw [Finset.card_insert_of_notMem off,(Finset.mem_filter.mp (keep.1 ht)).2.1] at cap
+    exact ⟨q,keep.2 t ht q hq cap,jq,sub⟩
+  have ne : D.Nonempty := ⟨e,Finset.mem_inter.mpr ⟨ec,current⟩⟩
+  have complete (s : Face m) (ds : s.card=n-1) := grow (lower s ds)
+  obtain ⟨cost,T,dt,_,sharp⟩ := stopping_obstruction hn hu ay complete keep.1 stop ne
+  have cap : D.card ≤ C.card := Finset.card_le_card Finset.inter_subset_left
+  rcases admissible with small | ⟨few,noTriple⟩
+  · omega
+  · rcases sharp with triple | large
+    · exact noTriple D Finset.inter_subset_left ne stop T dt triple
+    · omega
 
 end W112.StoppingIncidence
