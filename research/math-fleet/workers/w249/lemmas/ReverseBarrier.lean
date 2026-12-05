@@ -1,4 +1,5 @@
-import HookContentPathSupport
+import HookContentAlgorithm
+import Mathlib.Data.Finset.Prod
 
 namespace TableauFleet
 
@@ -33,15 +34,15 @@ theorem hcBackDir_left {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .right) : p.2 < c.2 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
-  cases (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none) <;>
-    simp [hcBackwardChoice] at h
+  cases he : (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none) <;>
+    simp [he, hcBackwardChoice] at h
 
 theorem hcBackDir_up {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .down) : 0 < c.1 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
-  cases (if p.2 < c.2 then hcRead s t (c.1,c.2-1) else none) <;>
-    simp [hcBackwardChoice] at h
+  cases he : (if p.2 < c.2 then hcRead s t (c.1,c.2-1) else none) <;>
+    simp [he, hcBackwardChoice] at h
 
 private theorem hcBackDir_advances {μ : YoungDiagram} {t : HCGrid} {p c : Cell}
     (hc : c ∈ μ) (hj : p.2 ≤ c.2) (hi : p.1 ≤ c.1) (hne : c ≠ p) :
