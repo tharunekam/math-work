@@ -59,13 +59,13 @@ theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
   · subst col
     change -(hcArm shape.cells (r,j) : ℤ) ≤ (if j = j then _ else _) ∧
       (if j = j then _ else _) ≤ (hcLeg shape.cells (r,j) : ℤ)
-    simp only [if_pos rfl]
+    rw [if_pos (rfl : j = j)]
     by_cases hin : i ≤ r ∧ r ≤ u
     · by_cases he : r = u
       · subst r
         have wide : v < shape.rowLen u := YoungDiagram.mem_iff_lt_rowLen.mp huv
         rw [hcArm_rowLen, hcLeg_colLen]
-        simp only [hcRecord, if_pos hin, if_pos rfl]
+        rw [hcRecord, if_pos hin, if_pos (rfl : u = u)]
         constructor <;> omega
       · have hm : (r+1,j) ∈ shape := shape.up_left_mem (by omega) hjv huv
         have more := hbound (r+1,j) hm
@@ -73,11 +73,12 @@ theorem hcRecord_admissible (shape : YoungDiagram) (h : HCGrid)
         have colLen : r+1 < shape.colLen j := YoungDiagram.mem_iff_lt_colLen.mp hm
         have rowLen : j < shape.rowLen (r+1) := YoungDiagram.mem_iff_lt_rowLen.mp hm
         rw [hcArm_rowLen, hcLeg_colLen] at more ⊢
-        simp only [hcRecord, if_pos hin, if_neg he]
+        rw [hcRecord, if_pos hin, if_neg he]
         change -(↑(shape.rowLen r - (j+1)) : ℤ) ≤ h (r+1,j) + 1 ∧
           h (r+1,j) + 1 ≤ (↑(shape.colLen j - (r+1)) : ℤ)
         constructor <;> omega
-    · simpa only [hcRecord, hin, if_false] using hbound (r,j) hcell
+    · rw [hcRecord, if_neg hin]
+      exact hbound (r,j) hcell
   · simpa only [hj, if_false] using hbound (r,col) hcell
 
 /-- Every individual HC insertion preserves the true hook intervals. -/
