@@ -1,0 +1,51 @@
+{
+  "baseline_commit": "c16770fe708a85c48463380f6ef9245f1995b133",
+  "checker_source_sha256": "488a300cb6e97c200c9fbb5f70eb92c3cae70e40d39899704c9b951d7c509d91",
+  "replay_driver_sha256": "db2a48ef2a1f8a19b28c93afdf7550c72eb0716eaa4c8d39c3151373fe3a032c",
+  "additional_orders": [
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      8
+    ],
+    [
+      4,
+      12
+    ],
+    [
+      6,
+      12
+    ],
+    [
+      8,
+      12
+    ]
+  ],
+  "additional_partitions": 753,
+  "additional_instances": 599560332,
+  "combined_instances": 613490148,
+  "combined_partitions": 1410,
+  "size_range": "8 through the full polygon pair plus its optional center; maximum 21",
+  "hits": 0,
+  "commands": [
+    {
+      "command": "python replay.py --baseline receipt.json --checker ./subsets 3,4 3,8 4,12 6,12 8,12",
+      "stdout": "additional.jsonl",
+      "stdout_sha256": "60b5dd908ef0a3fd5d5398150d67e04706410a915067b48d2cd1db4526fd70de",
+      "stderr": "",
+      "exit": 0
+    },
+    {
+      "command": "python mixed.py 6,9",
+      "stdout": "original-6-9.jsonl",
+      "stdout_sha256": "8f6d388e30b687cb2553646db3bd7a2a3bd46327e98b565e80cdd3e6af2ec0a4",
+      "stderr": "",
+      "exit": 0
+    }
+  ],
+  "independent_check": "The original Python Counter counted each unordered edge directly on 5,235,516 (6,9) subsets at sizes 8–10. Counts, minima [3,4,4] and palette digest match the C++ Gray-code count.",
+  "scope": "Exact symbolic palette over-cover, no claim of a Lean certificate or a resolution for unrestricted planar configurations."
+}
