@@ -3,17 +3,17 @@
 Let k distinct odd primes be given, with an arbitrary forbidden residue a_p for each prime. Fix one of the two A154258 input parities. If some admissible pair escapes all these residue classes, then **every two index intervals of length B(k) = 6·3^k, starting at indices at least 2, contain an escaping pair**, with its first index in the first interval and its second in the second. A pair escapes if F_s+F_t² differs from a_p modulo every specified prime. The bound is independent of the primes, their Fibonacci periods, the chosen residues, and the interval origins.
 
 For k=35 the two-parity exclusion at `dfe281c4333859ddb4b6d28e053fa31eab26d9ed` supplies the initial escaping pair for every choice of residues. Write B=300189270593998242. Any two B-term index intervals now suffice. In particular, every integer
-$
+$$
 n\ge F_{B+1}+F_{B+1}^2+3
-$
+$$
 has at least **36 distinct least prime factors** among admissible odd residuals, already using indices in [2,B+1]. Any selection of one divisor prime per residual has the same cardinality lower bound. This is an explicit threshold obtained directly from the generic argument, independent of the earlier finite hitting-set compactness proof.
 
 ## One coordinate has at most two forbidden classes per prime
 
 Extend the Fibonacci recurrence to integer indices. Fix s≡s₀ and t≡t₀ modulo 6 at an escaping pair. These congruences preserve the parity of each Fibonacci number and the parity of each index. In the field with p elements put x=F_i and y=F_{i+1}. Cassini's identity is
-$
+$$
 y^2-xy-x^2=(-1)^i.
-$
+$$
 As i runs through a fixed phase modulo 6, the Fibonacci pair runs around a single finite cycle under six repetitions of (x,y)↦(y,x+y). For fixed x, the displayed quadratic allows at most two y. Therefore a fixed value of F_i occurs on at most two residue classes of the phase parameter, of a common modulus (the length of that cycle).
 
 For F_i², identify (x,y) and (−x,−y). The six-step map and its inverse commute with simultaneous negation, so the sign classes also trace a single cycle. For a fixed nonzero value x² there are at most two choices of x, opposite in sign. Each state class has a representative with the same chosen x, and then at most two y are possible. For x²=0 there is just x=0 and again at most two states even before the quotient. Thus F_i² assumes each value on at most two parameter classes modulo the length of its sign-quotient cycle. These arguments include p=5.
@@ -21,9 +21,9 @@ For F_i², identify (x,y) and (−x,−y). The six-step map and its inverse comm
 ## A nonempty one-dimensional complement meets every 3^k consecutive terms
 
 For each prime let d_p be the relevant cycle length and C_p its list of forbidden residues in the phase parameter, of size at most two. Let z_p=exp(2πi/d_p). The complex-valued sequence
-$
+$$
 G(j)=\prod_p\prod_{r\in C_p}(z_p^j-z_p^r)
-$
+$$
 is nonzero precisely at the escaping indices. Each prime contributes a polynomial of degree at most two in z_p^j. Multiplication gives at most ∏_p(1+|C_p|)≤3^k exponential terms. After collecting equal bases and deleting zero coefficients write G(j)=Σ_{h=1}^m c_h λ_h^j with nonzero distinct λ_h. If it vanished at m consecutive indices beginning at j₀, the Vandermonde matrix (λ_h^i) for 0≤i<m would annihilate (c_h λ_h^{j₀})_h. Its determinant is nonzero. Hence a sequence with an escape cannot vanish on 3^k consecutive indices. This also covers k=0. The shared period of the two residues contributed by one prime is what permits the factor 3.
 
 ## Passing to rectangles, positive proportions and matchings
