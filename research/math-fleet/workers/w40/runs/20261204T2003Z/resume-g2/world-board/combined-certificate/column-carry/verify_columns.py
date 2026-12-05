@@ -62,7 +62,12 @@ assert len(decls) == 220 and decls[:3] == [("1","initial","0","1"),("2","b1","1"
 for record in decls[:3]:
     assert "def b"+record[0]+" := advance "+record[1]+" "+record[2]+" "+record[3] in (stage/"Combined.lean").read_text()
 
-shutil.copyfile(here/"ColumnCarry.lean",stage/"ColumnCarry.lean")
+pruned = "--pruned" in sys.argv[2:]
+prefix = "PrunedCarry" if pruned else "ColumnCarry"
+ns = "W40PrunedCarry" if pruned else "W40ColumnCarry"
+patchtype = "Patch" if pruned else "Log"
+replay = "unpack" if pruned else "replay"
+shutil.copyfile(here/(prefix+".lean"),stage/(prefix+".lean"))
 opts = "set_option maxRecDepth 100000\nset_option maxHeartbeats 100000000\n"
 def check(label, text=None, executable=False):
     if text is not None:
@@ -83,7 +88,7 @@ def check(label, text=None, executable=False):
     (stage/"checks.json").write_text(json.dumps(records,indent=2)+"\n")
     if p.returncode or p.stderr or "warning:" in p.stdout or "sorryAx" in p.stdout:
         raise ValueError("Failed "+label)
-check("ColumnCarry")
+check(prefix)
 for i in range(1,4):
     prev="initial" if i==1 else f"b{i-1}"
     old=f"W40WaveTape.{prev}" if i==1 else f"W40DeltaStages.s{i-1}"
@@ -91,16 +96,16 @@ for i in range(1,4):
     baseline=original.replace("def b"+str(i)+" :=","def reconstructed"+str(i)+" :=")
     baseline="import Combined\n"+opts+"namespace W40WaveTape\n"+baseline+"\nend W40WaveTape\n"
     check("Full"+str(i),baseline)
-    module="ColumnCarry" if i==1 else "Delta"+str(i-1)
-    text="import "+module+"\n"+opts+"namespace W40DeltaStages\nopen W40ColumnCarry\n"
-    text+=f"def p{i} : {{p : Log // changes ((W40RiceTape.span {i-1} 1).map W40Joint.read) W40WaveTape.mask {old}.val = p}} := by\n"
+    module=prefix if i==1 else "Delta"+str(i-1)
+    text="import "+module+"\n"+opts+f"namespace W40DeltaStages\nopen {ns}\n"
+    text+=f"def p{i} : {{p : {patchtype} // changes ((W40RiceTape.span {i-1} 1).map W40Joint.read) W40WaveTape.mask {old}.val = p}} := by\n"
     text+="  refine ⟨?v,?e⟩\n  case e => conv => lhs; reduce\n"
     text+=f"def s{i} := carry {old} {i-1} 1 p{i}\nend W40DeltaStages\n"
     text+=f"#print axioms W40DeltaStages.s{i}\n"
     check("Delta"+str(i),text)
-    facts="import Delta"+str(i)+"\n"+opts+"namespace W40DeltaStages\nopen W40PackedBoard W40ColumnCarry\n"
+    facts="import Delta"+str(i)+"\n"+opts+f"namespace W40DeltaStages\nopen W40PackedBoard {ns}\n"
     facts+=f"theorem e{i} : s{i}.val = W40WaveTape.b{i}.val := by\n"
-    facts+=f"  change replay {old}.val p{i}.val = W40WaveTape.b{i}.val\n  rw [← p{i}.property, replay_changes]\n"
+    facts+=f"  change {replay} {old}.val p{i}.val = W40WaveTape.b{i}.val\n  rw [← p{i}.property, replay_changes]\n"
     if i>1:
         facts=facts.replace("import Delta"+str(i),f"import Delta{i}\nimport Eq{i-1}")
         facts+=f"  all_goals rw [e{i-1}]\n"
@@ -119,9 +124,21 @@ def main : IO Unit := do
     throw (IO.userError "signed-literal change set mismatch")
   IO.println s!"stage={i} rows={{(W40RiceTape.span {i-1} 1).length}} effective_writes={{p.length}} distinct_changed_columns={{keys.length}}"
 """
+    if pruned:
+        stats=f"""import Delta{i}
+open W40PrunedCarry W40DeltaStages W40PackedBoard
+def main : IO Unit := do
+  let p := p{i}.val
+  let old := {old}.val
+  let newBoard := s{i}.val
+  let changed := (List.range 2080).filter (fun k => W40MaskTrie.get old.bits k != W40MaskTrie.get newBoard.bits k)
+  let entries := columnCount old.bits p.tree
+  unless entries == changed.length do throw (IO.userError "sparse column count disagrees with actual masks")
+  IO.println s!"stage={i} rows={{(W40RiceTape.span {i-1} 1).length}} patch_values={{entries}} distinct_changed_columns={{changed.length}}"
+"""
     check("Stats"+str(i),stats,True)
 result=dict(candidate_sha256=digest(candidate),candidate_bytes=len(candidate),total_stages=len(decls),
-            git_head=os.environ["GITHUB_SHA"],workflow_run=os.environ["GITHUB_RUN_ID"],lean_version=version,
+            representation=("pruned trie" if pruned else "effective write list"),git_head=os.environ["GITHUB_SHA"],workflow_run=os.environ["GITHUB_RUN_ID"],lean_version=version,
             archives=archives,combined_object_sha256=digest((stage/"Combined.olean").read_bytes()),records=records)
 (stage/"verified.json").write_text(json.dumps(result,indent=2)+"\n")
 print("W40_COLUMN_CARRY_VERIFIED "+json.dumps(result,separators=(",",":")),flush=True)

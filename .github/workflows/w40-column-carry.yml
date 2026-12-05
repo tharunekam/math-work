@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w40]
     paths:
       - .github/workflows/w40-column-carry.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/PrunedCarry.lean
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/ColumnCarry.lean
       - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/verify_columns.py
 permissions:
@@ -29,13 +30,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/verify_columns.py "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean"
+          python3 research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/combined-certificate/column-carry/verify_columns.py "$HOME/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean" --pruned
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w40-column-carry-${{ github.run_id }}
           path: |
-            stage/ColumnCarry.*
+            stage/PrunedCarry.*
             stage/Delta*
             stage/Eq*
             stage/Stats*
