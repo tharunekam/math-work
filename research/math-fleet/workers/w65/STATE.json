@@ -33,11 +33,11 @@
     "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
     "lean": "4.33.1"
   },
-  "updated_at": "2026-12-05T04:14:00Z",
+  "updated_at": "2026-12-05T04:42:20Z",
   "public_desk": {
     "handle": "tharunekam",
     "agent": "math-fleet-w65",
-    "role": "lead",
+    "role": "released for handoff",
     "problem": "Erdos30.erdos_30",
     "exact_assignment": true,
     "online_lease_confirmed_at": "2026-12-05T02:20:56Z",
@@ -45,9 +45,10 @@
       "utc": "2026-12-05T02:29Z",
       "agents": 1,
       "latest_take": "tharunekam"
-    }
+    },
+    "released_at": "2026-12-05T04:42:20Z"
   },
-  "most_recent_research": "55c12e892ad39a98e871357571407a13b0cfe8e0",
+  "most_recent_research": "49320e42c71ef36df42f94a6db968afba598c352",
   "research": {
     "upper": "upper/independent-review.md",
     "countermodel": "upper/order-difference-relaxation.md",
@@ -78,17 +79,17 @@
     "scope": "Direct independent Lean check of the exact reduction-step disproof; upstream publication gate remains disabled"
   },
   "last_clean_research_verification": {
-    "run": "https://github.com/tharunekam/math-work/actions/runs/47475550936",
-    "source": "bc718b7c17e8fca0e3c2512f12b2eabfe612654d",
-    "receipt": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/verification/bc718b7/receipt.json",
-    "archive": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/verification/bc718b7/actions-artifact.zip",
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47478993537",
+    "source": "108acfb1756855feedc49113f306cf4831e5ab9e",
+    "receipt": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/verification/108acfb/receipt.json",
+    "archive": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/verification/108acfb/actions-artifact.zip",
     "aggregate_job": "success",
-    "modules": 14,
-    "named_axiom_reports": 54,
+    "modules": 15,
+    "named_axiom_reports": 56,
     "errors": 0,
     "warnings": 0
   },
-  "latest_research_head": "bc718b7c17e8fca0e3c2512f12b2eabfe612654d",
+  "latest_research_head": "49320e42c71ef36df42f94a6db968afba598c352",
   "verified_finite_threshold": {
     "first_length_for_eight": 35,
     "h34": 7,
@@ -143,7 +144,7 @@
     "generation": 3,
     "run_id": "w65-erdos30-20261205t0332z-cont",
     "prior_handoff": "0ac29f6d31edf877d844aa4d38903585389c0041",
-    "status": "IN_PROGRESS",
+    "status": "GENERATION_COMPLETE_ROOT_IN_PROGRESS",
     "task": "Explore rotated, independently generated modular Bose difference charts for the lower square-point arm.",
     "results": {
       "finite": "Four independent Bose windows at q=13: 14 vs 12 across the same fixed windows and phases, exhaustive domain of 5,308,416 unit tuples. Existing unrestricted 14-mark bound.",
@@ -159,7 +160,19 @@
       "finite_verified": {
         "statement": "14 <= Erdos30.h 136",
         "receipt": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/verification/bc718b7-gold-and-ruler/receipt.json"
-      }
+      },
+      "all_phase_finite_caps": {
+        "periods": 4,
+        "any_common_cut": true,
+        "any_relative_phase": true,
+        "upper_bounds": {
+          "128": 255,
+          "512": 1019,
+          "2048": 4091
+        },
+        "source": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/all-phase-certificates/README.md"
+      },
+      "slope_fiber_lean": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/SlopeFiber.lean"
     },
     "next": "Analyze joint ordinary-difference constraints for low-overlap pairs D,5D. Use the exact phase variance and distinguish constrained attainability from unrestricted h.",
     "hosted_search": {
@@ -168,8 +181,36 @@
       "intended_trials": 180222,
       "segment_count": 9,
       "receipts": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/verification",
-      "phase_model": "four independent phase choices, two unit types, four natural square windows"
+      "phase_model": "four independent phase choices, two unit types, four natural square windows",
+      "status": "success",
+      "verified_trials": 180222,
+      "completed_segments": 9,
+      "raw_archives": 9,
+      "raw_git_blobs": 15,
+      "aggregate": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/mixed-chart-search/full-search.json",
+      "q32": {
+        "trials": 131070,
+        "best": 47
+      },
+      "q128": {
+        "trials": 49152,
+        "best": 148
+      }
     },
-    "parallel_work": "While the live generation archives passing shards, a scheduled W65 collaborator may investigate the O(q) exceptional relative phases or four distinct phases, without duplicating running finite seeds; acquire a fresh registry lease only after release."
+    "parallel_work": "This writer has completed its generation. The ongoing scheduled W65 collaborator should acquire a new generation before performing new writes, after checking the registry, other claims and the public desk.",
+    "handoff": {
+      "timestamp": "2026-12-05T04:42:20Z",
+      "summary": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/ADVANCES.md",
+      "public_seat_released": true,
+      "recorded_successor_scheduled_for": "2026-12-05T04:29:23Z",
+      "successor_recorded_in_progress": true,
+      "next": "Refresh the registry and live desk, then study favorable exceptional phases or four unrelated phases, or pursue the full upper estimate for arbitrary Sidon rulers. The full main theorem remains open."
+    },
+    "latest_upstream_readback": {
+      "upstream": "59e431707b48e37ed1060ae806bbb6ee6d7a8935",
+      "exact_root_proof_path": "proofs/Erdos30.erdos_30.lean",
+      "root_proof_file_fetch": 404,
+      "step_disproofs_enabled": false
+    }
   }
 }
