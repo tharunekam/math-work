@@ -29,8 +29,35 @@
     "details": "Exact and ancestor lookups clear. PR 107615 added the prerequisite; PRs 92947, 141938 and 107946 concern other paths. W23 handled a distinct R3 branch of the variant."
   },
   "progress": {
-    "encoding": "cardbound.py deterministically emits clauses for every nontrivial four-term AP and an exact cardinality threshold.",
-    "certificate": "No upper-bound certificate for 90 yet.",
-    "next": "Prove smaller exact interval constraints in Lean and use them to prune the certified 90-point search."
+    "constructive_sharpness": {
+      "file": "SharpWitness90.lean",
+      "source_sha256": "e4850f3bb5815eed4fb0eb8928c3541d88682c831b8b7a1e38cc5fb72dd1666b",
+      "proof_commit": "235265501e2b664456f70fe952f6cdd263e1c3eb",
+      "kernel_axioms": [
+        "propext",
+        "Quot.sound"
+      ],
+      "audit_commit": "6322c067dc20a28aa7f0e8af92587153ec843163",
+      "witness_source": "https://oeis.org/A003003/a003003_1.txt",
+      "size": 40,
+      "positive_step_progressions_cross_checked": 1305
+    },
+    "upper_search": {
+      "last_archived_length": 72,
+      "last_archived_bound": 34,
+      "commit": "f5b1f1b5102b2a5322a4a1b159839ac773a2ff35",
+      "partitioned_search_checked_locally_through": 32,
+      "condition": "The optimized C++ enumeration and its checks are computational evidence. A formal bridge and an independently kernel-verified upper bound are required for acceptance."
+    },
+    "formal_jobs": {
+      "smaller_block_lemmas": "https://github.com/tharunekam/math-work/actions/runs/47498024260",
+      "canonical_finset_bridge_and_witness": "https://github.com/tharunekam/math-work/actions/runs/47498529910"
+    },
+    "exhaustive_job": "https://github.com/tharunekam/math-work/actions/runs/47498806835",
+    "next": "Complete the upper-bound induction through 90, verify its certificate or an equivalent formally checked search in Lean, compose with the canonical Finset target and run the upstream checker."
+  },
+  "central_claim": {
+    "commit": "25dc07566b2f99396ebe68d91acc603fa4c91397",
+    "generation": 1
   }
 }
