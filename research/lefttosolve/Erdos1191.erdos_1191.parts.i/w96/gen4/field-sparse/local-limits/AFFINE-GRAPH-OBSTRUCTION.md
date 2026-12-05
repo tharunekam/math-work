@@ -149,6 +149,33 @@ component selects at most one integer lift per nonzero field label.
 The local four-point inequality and the H15 small-window exclusion hold
 even without this global lift restriction.
 
+The same bound controls every arithmetic progression with positive step u.
+Write four marks as x₀+u j and translate the least index to zero. Their
+multiplicative coordinates are an exponential with base Gᵘ, and their
+additive coordinates form an affine function of j with slope multiplied
+by u. Dividing by the common nonzero label at the first hit gives the same
+normalized equations. When p does not divide u, the slope remains nonzero,
+so four hits in an index interval of diameter L force p≤(6L³)^(2L).
+When p divides u, all the additive labels coincide and a component
+with at most one lift per label has at most one hit. Thus the component
+obstruction also applies to windows whose location and step vary with
+the horizon. The one-lift assumption is necessary in the second case:
+a period p(p−1) repeats a given graph label at arbitrarily many integers.
+
+An explicit version bounds the horizon from the number of components.
+Fix D≥1, r components and at most K additional marks. Put N₀=K+3r+2.
+For 0≤i<r take jᵢ to be the least j with 2ʲ≥Nᵢ, put
+Lᵢ=D(jᵢ+1)4^jᵢ and set Nᵢ₊₁=Nᵢ+(6Lᵢ³)^(2Lᵢ). Suppose every
+level k≤H admits a progression of index diameter at most D(k+1)4ᵏ
+containing 2ᵏ+1 distinct marks. Then 2ᴴ<Nᵣ. Indeed, if H<jᵢ at
+any stage, minimality of jᵢ gives 2ᴴ<Nᵢ. Otherwise the window at
+level jᵢ contains at least Nᵢ+1 marks. At most Nᵢ−3r−2 marks are
+outliers or belong to components already removed, so some remaining
+component contributes four hits. Its global size is bounded by
+(6Lᵢ³)^(2Lᵢ). Removing it preserves the bookkeeping for the next
+stage. After r removals even the total number of marks is less than Nᵣ.
+The progressions at different levels can be chosen independently.
+
 The field equation is classical. Work on modular exponential curves
 in short boxes provides related concentration estimates; the
 four-point argument here specializes to integer offsets on the same
