@@ -795,23 +795,28 @@ private theorem init_one (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [20,21,22,23,24,25]
   let t := follow tour w o limit pcs s
   refine ⟨t,follow_sound tour w o limit pcs s (by decide) (by
-    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter]),?_⟩
+    simp (disch := omega) [pcs,aligned,advance,Function.update,old.pc,hb,hm,hu,old.counter] <;> omega),?_⟩
   constructor
   · simp (disch := omega) [t,pcs,follow,advance]
-  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu]
+  · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,hu] <;> omega
   · simp (disch := omega) [t,pcs,follow,advance,Function.update,old.realCount,hr]
   · intro a ha h7 h9
     have h := old.controls a ha h7 h9
-    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h]
+    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,h7,h9,h] <;> omega
   · intro k hk
     by_cases eq : k=i
     · subst k
-      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb]
+      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb] <;> omega
     · have prior := old.labels k (by omega)
-      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior]
+      have n7 : base+k ≠ 7 := by omega
+      have n9 : base+k ≠ 9 := by omega
+      simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior,n7,n9,eq]
   · intro a high
     have prior := old.output a high
-    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior]
+    have n7 : a ≠ 7 := by omega
+    have n9 : a ≠ 9 := by omega
+    have fresh : a ≠ base+i := by omega
+    simp (disch := omega) [t,pcs,follow,advance,Function.update,old.counter,hb,prior,n7,n9,fresh]
   · intro a h
     simp [t,pcs,follow,advance,Function.update,h,old.realControls a h]
   · exact old.query
@@ -1025,10 +1030,10 @@ private theorem bound_row (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ)
   let t := follow tour (inputWeight n w) o limit finishPCs v
   have hsize := (hv.natReg 0 (by decide) (by decide)).trans size
   have hu := (hv.natReg 2 (by decide) (by decide)).trans unit
-  have lastBranch : v.natReg 0 ≤ v.natReg 8 := by rw [hsize,hv.col]
+  have lastBranch : v.natReg 0 ≤ v.natReg 8 := by simpa only [hsize,hv.col] using Nat.le_refl n
   have finishStep : W254.Exec (program tour) (inputWeight n w) o limit 3 v t :=
     follow_sound tour _ o limit finishPCs v (by decide) (by
-      simp [finishPCs,aligned,advance,Function.update,hv.pc,lastBranch])
+      simp [finishPCs,aligned,advance,hv.pc,lastBranch])
   refine ⟨t,?_,?_⟩
   · have eq : 2+6*n+3=5+6*n := by omega
     exact eq ▸ (beginStep.trans cs).trans finishStep
@@ -1081,12 +1086,12 @@ theorem bound_scan (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOr
   let finishPCs : List Nat := [27,37,38]
   let t := follow tour (inputWeight n w) o limit finishPCs v
   have hsize := (hv.natReg 0 (by decide) (by decide)).trans size
-  have lastBranch : v.natReg 0 ≤ v.natReg 7 := by rw [hsize,hv.row]
+  have lastBranch : v.natReg 0 ≤ v.natReg 7 := by simpa only [hsize,hv.row] using Nat.le_refl n
   have h₁ := (hv.realReg 1 (by decide) (by decide) (by decide)).trans one
   have h₃ := (hv.realReg 2 (by decide) (by decide) (by decide)).trans three
   have finishStep : W254.Exec (program tour) (inputWeight n w) o limit 3 v t :=
     follow_sound tour _ o limit finishPCs v (by decide) (by
-      simp [finishPCs,aligned,advance,Function.update,hv.pc,lastBranch])
+      simp [finishPCs,aligned,advance,hv.pc,lastBranch])
   refine ⟨t,?_,⟨?_,?_,?_⟩,?_,?_,?_⟩
   · have eq : 1+n*(5+6*n)+3=n*(5+6*n)+4 := by omega
     exact eq ▸ (beginStep.trans rs).trans finishStep
@@ -1722,8 +1727,9 @@ theorem outer_final (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (li
   let pcs : List Nat := [39]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=109} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem outer_more (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=39) (g : ¬ s.natReg 6 ≤ s.natReg 2) :
@@ -1732,19 +1738,22 @@ theorem outer_more (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (lim
   let pcs : List Nat := [39]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=40} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem matrix_start (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=40)  :
     W254.Exec (program tour) w o limit 4 s
-      {s with pc:=44, natReg:=Function.update s.natReg 7 0,
-       realReg:=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)} := by
+      {s with pc:=44, natReg:=Function.update s.natReg 7 0, realReg :=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)} := by
   let pcs : List Nat := [40,41,42,43]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=44, natReg:=Function.update s.natReg 7 0, realReg :=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)} := by
+    simp_all [pcs]
+    funext r
+    by_cases eq : r=6 <;> simp [Function.update,eq]
+  exact done ▸ h
 
 theorem matrix_rows_done (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=44) (g : s.natReg 6 ≤ s.natReg 7) :
@@ -1753,20 +1762,21 @@ theorem matrix_rows_done (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [44]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=83} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem matrix_row_begin (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=44) (g : ¬ s.natReg 6 ≤ s.natReg 7) (base : 32 ≤ s.natReg 4) :
     W254.Exec (program tour) w o limit 4 s
-      {s with pc:=48,
-       natReg:=Function.update (Function.update (Function.update s.natReg 9 (s.natReg 4+s.natReg 7)) 10 (s.natReg (s.natReg 4+s.natReg 7))) 8 0} := by
+      {s with pc:=48, natReg :=Function.update (Function.update (Function.update s.natReg 9 (s.natReg 4+s.natReg 7)) 10 (s.natReg (s.natReg 4+s.natReg 7))) 8 0} := by
   have addr : s.natReg 4+s.natReg 7 ≠ 9 := by omega
   let pcs : List Nat := [44,45,46,47]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=48, natReg :=Function.update (Function.update (Function.update s.natReg 9 (s.natReg 4+s.natReg 7)) 10 (s.natReg (s.natReg 4+s.natReg 7))) 8 0} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem matrix_cols_done (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=48) (g : s.natReg 6 ≤ s.natReg 8) :
@@ -1775,8 +1785,9 @@ theorem matrix_cols_done (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [48]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=81} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem matrix_col_begin (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=48) (g : ¬ s.natReg 6 ≤ s.natReg 8) :
@@ -1785,8 +1796,9 @@ theorem matrix_col_begin (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle
   let pcs : List Nat := [48]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=49} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 theorem matrix_row_next (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (limit : Nat)
     (s : Registers) (pc : s.pc=81)  :
@@ -1795,8 +1807,9 @@ theorem matrix_row_next (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle)
   let pcs : List Nat := [81,82]
   have h := follow_sound tour w o limit pcs s (boundedList pcs (by decide))
     (by simp_all [pcs])
-  convert h using 1
-  simp_all [pcs]
+  have done : follow tour w o limit pcs s = {s with pc:=44, natReg:=Function.update s.natReg 7 (s.natReg 7+s.natReg 2)} := by
+    simp_all [pcs]
+  exact done ▸ h
 
 end OMA.TspRecovery
 
@@ -2547,7 +2560,8 @@ theorem fill_columns (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
   have upper := inv.column_bound
   have first := matrix_col_begin tour w o limit z inv.pc (by omega)
   let u := {z with pc:=49}
-  have correct := cell_value_eq w (s:=u) (start:=start) inv.frame large row (z.natReg 8) inv.value rfl
+  have toU : MatrixFrame start u := ⟨inv.frame.nat,inv.frame.real⟩
+  have correct := cell_value_eq w (s:=u) (start:=start) toU large row (z.natReg 8) inv.value rfl
   obtain ⟨p,hp,t,trace,atpc,inc,write,preserve,rr⟩ :=
     matrix_cell tour w o limit u rfl (show 32 ≤ z.natReg 4 by omega)
   change t.natReg 8=z.natReg 8+z.natReg 2 at inc
@@ -3085,9 +3099,8 @@ theorem prepare_query (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : Edg
   have more := outer_more tour (inputWeight n w) o limit s pc (by rw [reg.n6,reg.n2]; omega)
   let v := {s with pc:=40}
   have setup := matrix_start tour (inputWeight n w) o limit v rfl
-  let z : Registers := {s with pc:=44, natReg:=Function.update s.natReg 7 0,
-    realReg:=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)}
-  have nz (i : Nat) (ne : i≠7) : z.natReg i=s.natReg i := Function.update_of_ne ne .. 
+  let z : Registers := {s with pc:=44, natReg:=Function.update s.natReg 7 0, realReg:=Function.update s.realReg 6 ((s.realReg 7*s.realReg 3+s.realReg 1)*s.realReg 4)}
+  have nz (i : Nat) (ne : i≠7) : z.natReg i=s.natReg i := Function.update_of_ne ne ..
   have rz (i : Nat) (ne : i≠6) : z.realReg i=s.realReg i := Function.update_of_ne ne ..
   have zreg : RoundRegs tour n w first a b U out z :=
     reg.transfer (fun i hi => nz i (by omega)) (fun i hi => rz i (by omega))
@@ -3940,8 +3953,7 @@ theorem final_output (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
   by_cases eq : i=s.natReg 18
   · subst i
     simp
-  · have diff : s.natReg 5+i ≠ s.natReg 5+s.natReg 18 := by omega
-    simp [eq,diff]
+  · simp [eq]
 
 end OMA.TspRecovery
 
@@ -4127,7 +4139,7 @@ theorem admissibleTour_congr {k : Nat} (w w' : Nat → Nat → ℝ) (t : List Na
 theorem effectiveWeight_agree (n : Nat) (w : Nat → Nat → ℝ) (i j : Nat) (hi : i < n) (hj : j < n) :
     effectiveWeight n w i j = undirected w i j :=
   undirected_agree_on_range (inputWeight n w) w
-    (fun a b ha hb => if_pos ⟨ha,hb⟩) i j hi hj
+    (fun _ _ ha hb => if_pos ⟨ha,hb⟩) i j hi hj
 
 theorem effectivePath_iff (n : Nat) (w : Nat → Nat → ℝ) (t : List Nat) :
     admissiblePath n (effectiveWeight n w) t ↔ admissiblePath n (undirected w) t :=
@@ -4150,7 +4162,7 @@ def outputOrder (n : Nat) (s : Registers) : List Nat := (List.range n).map s.nat
 /-- The physical machine obligation uses the clipped input supplied by the statement and the
 exact output order at the first halt address. The same cap restricts every oracle call. -/
 def FinishedTrace (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (o : EdgeOracle) : Prop :=
-  ∃ ticks (done : Registers),
+  ∃ (ticks : Nat) (done : Registers),
     W254.Exec (program tour) (inputWeight n w) o ((n+1)^7) ticks (initialRegisters n) done ∧
     ticks ≤ W254.programBound n ∧ done.pc=217 ∧
     goalFor tour n (effectiveWeight n w) (outputOrder n done)
@@ -4169,7 +4181,7 @@ theorem recovery_of_finished (tour : Bool) (allDone : AllFinished tour) :
   refine ⟨program tour,7,?_⟩
   intro o valid n hn w
   obtain ⟨ticks,done,trace,budget,pc,result⟩ := allDone o valid n hn w
-  have beyond : (program tour).length ≤ done.pc := by rw [program_length,pc]
+  have beyond : (program tour).length ≤ done.pc := by rw [program_length,pc] <;> decide
   have raw := W254.exec_run_at_end trace (Nat.le_trans budget (W254.programBound_le_cap n hn)) beyond
   change (program tour)[(run (program tour) (inputWeight n w) o ((n+1)^7) ((n+1)^7)
     (initialRegisters n)).pc]?=none ∧ goalFor tour n (undirected w) (outputOrder n
