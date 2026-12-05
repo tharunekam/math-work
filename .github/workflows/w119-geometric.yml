@@ -4,6 +4,7 @@ on:
     branches: [research/math-fleet/w119]
     paths:
       - research/math-fleet/workers/w119/a093811-tail/Geometric.lean
+      - research/math-fleet/workers/w119/a093811-tail/GeometricNat.lean
       - .github/workflows/w119-geometric.yml
 permissions:
   contents: read
@@ -50,15 +51,26 @@ jobs:
           mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
           echo "Mathlib $mathlib"
           test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
-      - name: Verify the two rational geometric estimates for the registered steps
+      - name: Check the rational argument and independent integer telescope
         shell: bash
         run: |
           set -euo pipefail
-          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/probe.exit"' EXIT
-          probe="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail/Geometric.lean"
-          sha256sum "$probe" | tee results/input.sha256
+          evidence="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w119/a093811-tail"
+          results="$GITHUB_WORKSPACE/results"
           cd formal
-          lake env lean -DwarningAsError=true "$probe" 2>&1 | tee "$GITHUB_WORKSPACE/results/probe.log"
+          failed=0
+          for source in Geometric GeometricNat; do
+            sha256sum "$evidence/$source.lean" | tee "$results/$source.sha256"
+            if lake env lean -DwarningAsError=true "$evidence/$source.lean" > "$results/$source.log" 2>&1; then
+              code=0
+            else
+              code=$?
+              failed=1
+            fi
+            echo "$code" > "$results/$source.exit"
+            cat "$results/$source.log"
+          done
+          exit "$failed"
       - name: Preserve source hashes, diagnostics and verdict
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
