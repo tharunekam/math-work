@@ -25,7 +25,7 @@ theorem restrict {N n m : Nat} (G : SimpleGraph (Fin N)) (small : n≤N)
     (red : (cycleGraph 4).Free G) (blue : (Star m).Free Gᶜ) :
     ∃ C : SimpleGraph (Fin n), (cycleGraph 4).Free C ∧ (Star m).Free Cᶜ := by
   let inc : Fin n ↪ Fin N := ⟨fun x=>⟨x.val,Nat.lt_of_lt_of_le x.isLt small⟩,
-    fun _ _ eq => Fin.ext (congrArg Fin.val eq)⟩
+    fun _ _ eq => Fin.ext (congrArg (fun z : Fin N => z.val) eq)⟩
   let C := G.comap inc
   let emb : C ↪g G := SimpleGraph.Embedding.comap inc G
   exact ⟨C,fun h => red (h.trans ⟨emb.toCopy⟩),

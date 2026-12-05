@@ -1,10 +1,11 @@
-name: W103 prime-square Ramsey verification
+name: W103 Ramsey and regular Turán verification
 on:
   push:
     branches: [research/math-fleet/w103-ramsey-prime-band]
     paths:
       - 'research/math-fleet/workers/w103-ramsey-prime-band/**'
       - '.github/workflows/w103-prime-square-ramsey.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/turan/Ramsey*.lean'
   workflow_dispatch:
 permissions:
   contents: read
@@ -75,3 +76,123 @@ jobs:
           name: w103-prime-square-ramsey-${{ github.sha }}-${{ github.run_attempt }}
           path: receipt/
           if-no-files-found: error
+
+  verify-pnt:
+    name: Check graphs on ${{ matrix.pin }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - pin: prime-number-theorem
+            toolchain: leanprover/lean4:v4.37.0-rc2
+            mathlib: e465da23299d8d4561ea6d0f4d56728c46ece88f
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PIN: ${{ matrix.pin }}
+      EVIDENCE: ${{ github.workspace }}/evidence
+      BUILD: ${{ github.workspace }}/build
+      RESULT: ${{ github.workspace }}/result
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+      PACKET: research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
+    steps:
+      - name: Check out research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
+            /research/math-fleet/workers/w103-ramsey-prime-band/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out the selected mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: ${{ matrix.mathlib }}
+          path: mathlib
+          persist-credentials: false
+      - name: Read the exact platform definition of the Ramsey number
+        if: matrix.pin == 'platform'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: platform
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Ramsey.lean
+            /FormalConjecturesForMathlib/Combinatorics/SimpleGraph/EdgeColouring.lean
+            /lean-toolchain
+      - name: Restore the pinned toolchain and the imported mathlib files
+        run: |
+          set -euo pipefail
+          mkdir -p result build
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd mathlib
+          test "$(git rev-parse HEAD)" = "${{ matrix.mathlib }}"
+          test "$(cat lean-toolchain)" = "${{ matrix.toolchain }}"
+          python3 "$EVIDENCE/$PACKET/factor-h2/turan/check.py" --imports > ../result/cache-roots.txt
+          if [[ "$PIN" == platform ]]; then
+            test "$(git -C ../platform rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+            cmp lean-toolchain ../platform/lean-toolchain
+            awk '/^public import Mathlib\./ { gsub(/\./, "/", $3); print $3 ".lean" }' ../platform/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/*.lean >> ../result/cache-roots.txt
+            sort -u -o ../result/cache-roots.txt ../result/cache-roots.txt
+          fi
+          mapfile -t libraries < ../result/cache-roots.txt
+          test "${#libraries[@]}" -gt 0
+          for attempt in 1 2 3; do
+            lake exe cache get "${libraries[@]}" && break
+            test "$attempt" -lt 3
+            sleep 15
+          done
+          git rev-parse HEAD > ../result/mathlib-commit.txt
+          git -C ../evidence rev-parse HEAD > ../result/source-commit.txt
+          lean --version | tee ../result/lean-version.txt
+          cp lake-manifest.json ../result/lake-manifest.json
+      - name: Check the prime theorem and graph estimates
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          export EVIDENCE="$GITHUB_WORKSPACE/evidence" RESULT="$GITHUB_WORKSPACE/result" BUILD="$GITHUB_WORKSPACE/build"
+          export LEAN_PATH="$BUILD:$(lake env printenv LEAN_PATH)"
+          python3 "$EVIDENCE/$PACKET/factor-h2/turan/check.py"
+      - name: Check the result on the platform Ramsey number
+        if: success() && matrix.pin == 'platform'
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$BUILD:$(lake env printenv LEAN_PATH)"
+          export FORMAL="$GITHUB_WORKSPACE/platform"
+          d=FormalConjecturesForMathlib/Combinatorics/SimpleGraph
+          mkdir -p "$d" "$BUILD/$d"
+          for name in EdgeColouring Ramsey; do
+            cp "$FORMAL/$d/$name.lean" "$d/$name.lean"
+            sha256sum "$d/$name.lean" >> "$RESULT/formal-source.sha256"
+            lean -j1 -o "$BUILD/$d/$name.olean" "$d/$name.lean" 2>&1 | tee "$RESULT/formal-$name.log"
+          done
+          cp "$EVIDENCE/$PACKET/factor-h2/turan/PlatformRamsey.lean" PlatformRamsey.lean
+          sha256sum PlatformRamsey.lean >> "$RESULT/formal-source.sha256"
+          lean -j1 -o "$BUILD/PlatformRamsey.olean" PlatformRamsey.lean 2>&1 | tee "$RESULT/PlatformRamsey.log"
+          grep -F "'Ramsey552.PlatformRamsey.prime_bound' depends on axioms: [propext, Classical.choice, Quot.sound]" "$RESULT/PlatformRamsey.log"
+      - name: Independently reimport the regular Turán theorem and audit its dependencies
+        if: always()
+        working-directory: mathlib
+        run: |
+          set -euo pipefail
+          export LEAN_PATH="$BUILD:$(lake env printenv LEAN_PATH)"
+          python3 "$EVIDENCE/research/math-fleet/workers/w103-ramsey-prime-band/turan_verdict.py" "$EVIDENCE" "$RESULT" "$PWD" "$BUILD"
+      - name: Archive exact source digests and compiler results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: regular-turan-${{ matrix.pin }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30

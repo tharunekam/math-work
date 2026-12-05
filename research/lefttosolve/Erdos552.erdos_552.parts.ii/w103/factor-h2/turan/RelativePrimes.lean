@@ -17,7 +17,7 @@ theorem intervals (d : Nat) (positive : 0<d) :
   refine ⟨p,prime,by exact_mod_cast left,?_⟩
   have bound : (d:ℝ)*(p:ℝ)≤((d:ℝ)+1)*s := calc
     _ ≤ (d:ℝ)*((1+1/(d:ℝ))*(s:ℝ)) := mul_le_mul_of_nonneg_left right realpos.le
-    _ = _ := by field_simp [ne_of_gt realpos] <;> ring
+    _ = _ := by field_simp [ne_of_gt realpos]
   exact_mod_cast bound
 
 #print axioms intervals

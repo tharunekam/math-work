@@ -6,7 +6,7 @@ namespace Ramsey552.RamseyThreshold
 open SimpleGraph RamseyColorings
 
 /-- A center of large degree supplies distinct leaves of the required star. -/
-private theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
+theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableRel G.Adj]
     (u : Fin N) (large : m≤G.degree u) : (Star m).IsContained G := by
   classical
   let e := Fintype.equivFinOfCardEq (G.card_neighborSet_eq_degree u)
@@ -14,7 +14,7 @@ private theorem blue_of_degree {N m : Nat} (G : SimpleGraph (Fin N)) [DecidableR
   let leaf (i : Fin m) : Fin N := (e.symm (ix i)).val
   have edge (i : Fin m) : G.Adj u (leaf i) := (e.symm (ix i)).property
   have distinct {i j : Fin m} (eq : leaf i=leaf j) : i=j :=
-    Fin.ext (congrArg Fin.val (e.symm.injective (Subtype.ext eq)))
+    Fin.ext (congrArg (fun z : Fin (G.degree u) => z.val) (e.symm.injective (Subtype.ext eq)))
   let f : Fin 1 ⊕ Fin m → Fin N := Sum.elim (fun _ => u) leaf
   refine ⟨⟨⟨f,?_⟩,?_⟩⟩
   · intro a b adj

@@ -73,15 +73,17 @@ def collect(name):
         texts={rel:subprocess.check_output(['git','show',wf_base+':'+rel],cwd=repo) for rel in choices}
         if len(set(texts.values()))!=1:raise ValueError('Ambiguous local module '+name+': '+str(choices))
         provenance,raw=next(iter(texts.items()))
+        if name in {'RamseyColorings','RamseyThreshold'}:
+            raw=(repo/provenance).read_bytes()
+            assert sha256(raw).hexdigest()==binding[name],name
     original=sha256(raw).hexdigest()
-    if name=='RamseyThreshold':
-        before=b'private theorem blue_of_degree '
-        assert raw.count(before)==1,(name,original)
-        raw=raw.replace(before,b'theorem blue_of_degree ')
     (sources/(name+'.lean')).write_bytes(raw)
     report['direct_sources'][name]={'path':provenance,'original_sha256':original,'staged_sha256':sha256(raw).hexdigest()}
     for dep in import_re.findall(raw.decode()):collect(dep)
     stage_order.append(name)
+analytic={'RelativePrimes','PrimeDensity','TuranLimit','RegularTuran','RamseyDensity'}
+for name in known:
+    if name not in analytic: collect(name)
 for name in target:collect(name)
 report['order']=stage_order
 seen=set()
@@ -141,6 +143,9 @@ for name in stage_order:
     action(name,[native,'-j1','-o',str(objects/(name+'.olean')),name+'.lean'],sources,env)
     log=(logs/(name+'.txt')).read_text()
     if 'declaration uses \'sorry\'' in log:raise ValueError('unexpected sorry in '+name)
+    axiom_reports=re.findall(r'depends on axioms:\s*\[([^\]]*)\]',log)
+    unexpected={a.strip() for line in axiom_reports for a in line.split(',') if a.strip() not in allowed}
+    assert not unexpected and 'sorryAx' not in log,(name,unexpected)
     report['direct_sources'][name]['object_sha256']=hashfile(objects/(name+'.olean'))
 symbols=['Ramsey552.'+name+'.'+th for name,ths in target.items() for th in ths]
 probe=''.join('import '+name+'\n' for name in target)+''.join('#print axioms '+s+'\n' for s in symbols)

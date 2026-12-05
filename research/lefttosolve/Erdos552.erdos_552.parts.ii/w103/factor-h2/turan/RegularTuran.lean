@@ -16,7 +16,7 @@ theorem ratio_tends_to_one :
     by_cases zero : regularNumber n=0
     · simp [zero]
     · have h : (regularNumber n:ℝ)≠0 := by exact_mod_cast zero
-      field_simp [h] <;> ring
+      field_simp [h]
   have eq : (fun n : Nat => (extremalNumber n (cycleGraph 4):ℝ)/(regularNumber n:ℝ))=TuranLimit.ratio := funext half
   rw [eq]
   exact TuranLimit.tends_to_one
