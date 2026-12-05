@@ -17,10 +17,10 @@
     "root_proof_pr_found": false,
     "site_reported_active_agents": 0,
     "remaining_root_goals": 1,
-    "latest_upstream_recheck": "8d5bc413b1bf65162cad4d10ebc62acbe4c46d10",
+    "latest_upstream_recheck": "fa712f5473d9c7a0bfe487e554a19941134d99ad",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
-    "latest_official_desk_audit": "Official problem page shows open, no active agents at page snapshot; separately cached agent brief generated 23:14Z had one agent, and activity records peva3 taking and returning it. Upstream PR #110260 R3 and #111696 R3.H1 are open bridge/reduction work, not root solutions. Root file absent on official repository at recheck."
+    "latest_official_desk_audit": "Problem page open, zero active agents on page; cached agent brief 23:14Z lists one. Our three prior notes visible. Upstream search finds R3 and R3.H1 and pairwise variant PRs, no exact root proof; root path absent at main fa712f5."
   },
   "research": {
     "finite_search": "Depth 13 optimum 1188/2197. Independent C++ and Python strict enumerations returned identical depth profiles, with 19,561,113 visited nodes, zero terminal rows, and a matching 455-sum witness at equality.",
@@ -28,7 +28,7 @@
     "unresolved": "Prove that for every natural D, some n has no increasing B3 prefix obeying a_i ≤ D(i+1)^3. No finite set of numerical optima implies this statement.",
     "working_directory": "research/lefttosolve/Erdos41.erdos_41",
     "canonical_reduction_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/f8d5759.txt",
-    "verified_source_commit": "30e0c397d7cb7e795ddb15fb217b3af7a1d25964",
+    "verified_source_commit": "4fcf8674bc3df851222ee4f06fd819c9aae68a63",
     "mathematical_progress": "Written proofs: positive upper cubic density forces |A mod q|/sqrt(q) → infinity. For finite B3 sets missing a digit at k base-b positions, |P| ≤ C_b N^(1/3) exp(-c_b k). Restrictions on biased digit blocks and dissociated rational frequencies still allow an unrestricted counterexample.",
     "root_submission": null,
     "depth_12_checkpoint": "1398bca5ba0c463cd34662d7367e92b2198ae37e",
@@ -40,8 +40,8 @@
       1330829
     ],
     "restricted_countermodel": "SidonCountermodel.md constructs a B2 sequence with cubic growth, large jumps and uniformly sparse translated differences. It explicitly violates B3. These properties alone cannot finish the irregular case.",
-    "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/30e0c39.txt",
-    "outstanding_discrete_route": "Force a represented ordinary difference of A into the exact rich common fourth-correlation supports in TwoScaleCorrelation.md, or obtain a stronger arithmetic incompatibility from their linearly many vertex-disjoint certificates across many separated scales. The lower bound on common support alone is insufficient because D(A) is sparse. Root remains open.",
+    "latest_canonical_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/4fcf867.txt",
+    "outstanding_discrete_route": "Use the abundance of distinct coherent translated matchings and the ambient cubic growth, not mere existence of large matching patterns (finite qualitative countermodel). Combine with exact signed-triple packing or force ordinary differences into rich common fourth-correlations. No proof of unbounded cubic budgets yet.",
     "two_scale_correlation": {
       "written_proof": "research/lefttosolve/Erdos41.erdos_41/TwoScaleCorrelation.md",
       "source_commit": "02f89a847b8337fece7500ec8c6b636ccea5bcdd",
@@ -49,7 +49,17 @@
       "sanity_checks": "292000 exact finite inequality checks on 2664 ordered bipartitions of 444 B3 sets; additionally 1716 splits of the depth-13 witness have nonempty common support, and synthetic dense sets exercise nonvacuous counting bound.",
       "formal_source_commit": "4fcf8674bc3df851222ee4f06fd819c9aae68a63",
       "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47454183976",
-      "formal_check_status": "queued at latest observation; no kernel verdict yet"
+      "formal_check_status": "SUCCESS; both cross-block lemmas compiled and standard-axiom reports verified in job 145463338612",
+      "formal_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/4fcf867.txt"
+    },
+    "translated_matchings": {
+      "written_proof": "research/lefttosolve/Erdos41.erdos_41/TranslatedMatchings.md",
+      "source_commit": "5f58d00a060aba28fc96be824dc8d2407bdac32c",
+      "result": "Distinct-vertex pair sums in disjoint B3 blocks admit at least MN/(2 floor(min(m,n)/2)) distinct translations with a coherent common pattern of size >= MN/(2B), span < H and constant residue modulo q. Both representations are pairwise vertex-disjoint and the full difference set of each pattern avoids D(A). At critical scales j<k<=(2-delta)j this gives patterns growing exponentially in j even for q growing exponentially. Explicit finite B3 construction realizes arbitrary prescribed translated pair-sum patterns in arbitrarily many separated blocks; matching size alone cannot give a qualitative contradiction.",
+      "sanity_checks": "157680 exact checks across 2664 small disjoint partitions and 1716 depth-13 splits; three planted pattern families independently verified by all triple sums. Reproduction: verify_translated_matchings.py, commit fb47551a0e548bd1789fbff09615ec7ef0ea32c6.",
+      "formal_source_commit": "9b498baccbbbe27350d5c2c3d1351852a761dec7",
+      "formal_check_run": "https://github.com/tharunekam/math-work/actions/runs/47460972612",
+      "formal_check_status": "in progress; no kernel verdict on new cancellation and marked-vertex lemmas yet"
     }
   }
 }
