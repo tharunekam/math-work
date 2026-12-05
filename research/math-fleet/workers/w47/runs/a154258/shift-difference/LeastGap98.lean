@@ -1,3 +1,4 @@
+import Mathlib.Data.Nat.Prime.Defs
 import FiniteGap98
 import GapWitnesses
 
@@ -26,6 +27,25 @@ theorem least_missing : IsLeast {d : Nat | 0<d ∧ ¬Attained d} 98 := by
   by_contra! small
   exact missing (all_below98 pos small)
 
+/-- Two admissible triples at inputs separated by d can use the same odd prime. -/
+def SharesOddPrime (d : Nat) : Prop :=
+  ∃ n p s t b u, p.Prime ∧ Odd p ∧ Eligible s t ∧ Eligible b u ∧
+    p+shift s t=n ∧ p+shift b u=n+d
+
+theorem shares_iff_attained (d : Nat) : SharesOddPrime d ↔ Attained d := by
+  constructor
+  · rintro ⟨n,p,s,t,b,u,_,_,hs,hb,hx,hy⟩
+    exact ⟨s,t,b,u,hs,hb,Or.inl (by omega)⟩
+  · rintro ⟨s,t,b,u,hs,hb,h|h⟩
+    · exact ⟨3+shift s t,3,s,t,b,u,by decide,⟨1,rfl⟩,hs,hb,rfl,by omega⟩
+    · exact ⟨3+shift b u,3,b,u,s,t,by decide,⟨1,rfl⟩,hb,hs,rfl,by omega⟩
+
+/-- Every smaller positive distance admits a pair of triples sharing the prime 3. -/
+theorem least_disjoint_prime_distance : IsLeast {d : Nat | 0<d ∧ ¬SharesOddPrime d} 98 := by
+  simpa only [shares_iff_attained] using least_missing
+
+#print axioms shares_iff_attained
+#print axioms least_disjoint_prime_distance
 #print axioms all_below98
 #print axioms missing98
 #print axioms least_missing

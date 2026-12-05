@@ -4,11 +4,14 @@ packet=$1
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build:${LEAN_PATH:-}"
-for name in NearDifference FiniteGap98 GapWitnesses LeastGap98; do
+result=0
+for name in NearDifference FiniteGap98 GapWitnesses LeastGap98 ModularDifference98; do
   cp "$packet/$name.lean" "$build/$name.lean" || exit 1
   sha256sum "$build/$name.lean"
   lean -j1 --root="$build" -o "$build/$name.olean" -DautoImplicit=false "$build/$name.lean" 2>&1 | tee "$build/$name.log"
   code=${PIPESTATUS[0]}
   echo "lean_exit=$code path=$name.lean"
-  if [ "$code" -ne 0 ] || grep -Eq "(warning:|sorryAx|Lean.ofReduceBool)" "$build/$name.log"; then exit 1; fi
+  if [ "$code" -ne 0 ] || grep -Eq "(warning:|sorryAx|Lean.ofReduceBool)" "$build/$name.log"; then result=1; fi
 done
+
+exit "$result"
