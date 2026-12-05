@@ -33,7 +33,7 @@ private theorem floor_sum : (∑ i ∈ range 198, 1000000/(202+i))=684331 := by
 integer amount of the same dyadic energy. The reciprocal sum uses floors. -/
 theorem harmonic_charge (f : ℕ → ℕ) {u j K : ℕ} (hu : 0<u) (hj : j=200*u)
     (hK : K=199*u)
-    (thick : ∀ i, u≤i → i<K →
+    (thick : ∀ i, u ≤ i → i<K →
       4999*512*2^(j+(i+1)) ≤ 5000*60*(j+(i+1))*f (i+1)^2) :
     (4999*512*684331)*(2^j*2^K) ≤ (5000*60*1000000)*energy f K := by
   let W (i : ℕ) := 2^(K-(i+1))*f (i+1)^2
@@ -121,7 +121,9 @@ theorem scale_sixty {S : Finset ℕ} (sid : IsSidon (S:Set ℕ)) (pos : 0∉S)
   have hH : 0<H := by dsimp [H]; positivity
   have hT : 0<T := by dsimp [T]; positivity
   have hh : 0<h := by dsimp [h]; positivity
-  have size : 65536≤(2:ℕ)^n := Nat.pow_le_pow_right (by decide) hn
+  have size : 65536 ≤ (2 : ℕ)^n := by
+    change (2 : ℕ)^16 ≤ 2^n
+    exact Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) hn
   have cutoff : j+K=1596*n := by dsimp [j,K]; omega
   have base : m^2≤4*H := by simpa [m,H,marks] using count_sq sid pos hH
   have terminal : M≤2*(2:ℕ)^(798*n) := by
@@ -146,7 +148,7 @@ theorem scale_sixty {S : Finset ℕ} (sid : IsSidon (S:Set ℕ)) (pos : 0∉S)
     nlinarith only [v,Nat.mul_le_mul_left 32768 terminal]
   have budget : 100*E≤583*T*H := excess_cap hh hw hm (cumulative_rational sid pos j K h hh)
   by_contra! fail
-  have cost (i : ℕ) (il : 4*n≤i) (iu : i<K) :
+  have cost (i : ℕ) (il : 4*n ≤ i) (iu : i<K) :
       4999*512*2^(j+(i+1)) ≤ 5000*60*(j+(i+1))*(excess S j (i+1))^2 := by
     let c := marks S j (i+1)
     let b := excess S j (i+1)
@@ -158,7 +160,7 @@ theorem scale_sixty {S : Finset ℕ} (sid : IsSidon (S:Set ℕ)) (pos : 0∉S)
     have big : 10000*m<c := by
       by_contra! low
       have sq : c^2≤400000000*H := by nlinarith only [Nat.pow_le_pow_left low 2,base]
-      have pw := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) (show 4*n≤i+1 by omega)
+      have pw := Nat.pow_le_pow_right (by decide : 0<(2:ℕ)) (show 4*n ≤ i+1 by omega)
       have lower := Nat.mul_le_mul_left H ((mark_growth hn).trans pw)
       nlinarith only [thick,Nat.mul_le_mul (Nat.mul_le_mul_left 60 sq) js,lower,Nat.zero_le (H*n)]
     have eq : b+m=c := Nat.sub_add_cancel (show m≤c by omega)
