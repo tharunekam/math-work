@@ -110,7 +110,9 @@ theorem matching_blue_clique {m : Nat} (f : Cube (m+5) → Bool) (e : Bool) (w :
   rw [pin_dot]
   have h:=clean a b
   have k:=clean c d
-  cases e <;> cases f (planePin m w a b) <;> cases f (planePin m w c d) <;> simp_all
+  have same (x y z : Bool) (hx : x≠z) (hy : y≠z) : x=y := by cases x <;> cases y <;> cases z <;> simp_all
+  rw [same _ _ e h k]
+  cases f (planePin m w c d) <;> rfl
 
 end Erdos77SwitchRigidity
 
