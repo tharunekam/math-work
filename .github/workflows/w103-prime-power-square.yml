@@ -1,0 +1,68 @@
+name: W103 finite-field prime-power square Ramsey formula
+on:
+  push:
+    branches: [verification/w103-prime-power-square]
+    paths:
+      - 'research/math-fleet/workers/w103-field-square/**'
+      - '.github/workflows/w103-prime-power-square.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w103-prime-power-square-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the precise research source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: research
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w103-field-square/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out pinned Mathlib
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=research/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Audit original sources and compile the finite-field extension
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I research/research/math-fleet/workers/w103-field-square/check.py "$PWD/research" "$PWD/mathlib" "$PWD/receipt"
+      - name: Archive exact source and complete diagnostic
+        if: always()
+        run: |
+          mkdir -p receipt
+          cp -a research/research/math-fleet/workers/w103-field-square receipt/research-inputs
+          if [ -d receipt/objects ]; then rm -r receipt/objects; fi
+          cd receipt
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          files=sorted(p for p in Path('.').rglob('*') if p.is_file() and p.name!='SHA256SUMS')
+          Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in files))
+          PY
+      - name: Upload full proof receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w103-prime-power-square-${{ github.sha }}-${{ github.run_attempt }}
+          path: receipt/
+          if-no-files-found: error
