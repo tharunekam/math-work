@@ -1,0 +1,35 @@
+name: MO316208 guarded p-adic pruned primitive cap search
+on:
+  push:
+    branches: ['research/mo316208-cap-host-20261205t1549z']
+    paths: ['research/mo316208-cap-host-20261205t1549z/guarded-runner.py']
+permissions:
+  contents: write
+jobs:
+  exact-search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Read committed guarded runner
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+          REQUEST_COMMIT: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, hashlib, urllib.request, pathlib
+          u="https://api.github.com/repos/tharunekam/math-work/contents/research/mo316208-cap-host-20261205t1549z/guarded-runner.py?ref="+os.environ["REQUEST_COMMIT"]
+          req=urllib.request.Request(u,headers={"Authorization":"Bearer "+os.environ["GH_AUTH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"guarded-cap-host"})
+          with urllib.request.urlopen(req,timeout=30) as f: j=json.load(f)
+          raw=base64.b64decode(j["content"])
+          assert hashlib.sha1(("blob %d\0"%len(raw)).encode()+raw).hexdigest()==j["sha"]
+          pathlib.Path("guarded-runner.py").write_bytes(raw)
+          compile(raw,"guarded-runner.py","exec")
+          PY
+      - name: Prepare numeric dependencies
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install numpy scipy
+      - name: Claim exact scope, search, commit and release
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+        run: .venv/bin/python guarded-runner.py
