@@ -54,6 +54,36 @@ uniformly in every sufficiently large starting exponent J. Taking K large and th
 
 In particular this applies to a putative counterexample to Erdős 41. Its one-based enumeration f satisfies an eventual upper bound f(n)≤D₀n³, and has an eventual lower bound f(n)≥n³/20 by packing the binomial(n+2,3) distinct triple sums from its first n entries into [3f(1),3f(n)]. Hence any coefficient achieving even relative accuracy δN³ at all but N/4096 ranks is bounded above and below on all sufficiently large windows for sufficiently small absolute δ: evaluate at any nonexceptional n∈[N/2,N] and use N³/n³≤8. For instance [1/40,D₀+1] works if δ≤1/320. The theorem now applies to the best freely selected coefficient on each window. Fixing δ so that the last displayed upper density bound is less than 1/2 shows that a positive lower density of dyadic scales have **more than N/4096 macroscopic deviations from every local cubic coefficient**. The sign of each deviation may differ; no monotonicity of the normalized enumeration is assumed. This leaves sequences with rough behavior on such windows available to H2.
 
+## Uniformly Lipschitz profiles with additive growth
+
+The same packing gives a profile-independent test. Fix b,g,L>0. On a good dyadic scale assume a continuous nondecreasing function F_N on [1/2,1] satisfies F_N(1/2)≥b, F_N(1)−2F_N(1/2)≥g and Lipschitz constant ≤L, and that
+
+    |f(n)−N³ F_N(n/N)| ≤ E_N       for N/2≤n≤N.
+
+No relationship between the functions on different scales is required. The same O(log log X) upper bound holds on windows with E_N≤C N^(3−ε) and zero upper Banach density holds when E_N=o(N³). The constants now depend on b,g,L,C,ε as appropriate. A lower Lipschitz assumption is unnecessary for uniform error.
+
+Choose r>0 no larger than min(1/40,b/(16L),g/(16L)). Choose independent integer ranks with i/N in [1/2,1/2+r] and j/N in [1/2+2r,1/2+3r]. The target s=F_N(i/N)+F_N(j/N) lies at least b above F_N(j/N) and at least 3g/4 below F_N(1). The intermediate value theorem gives u with F_N(u)=s. The Lipschitz bound gives u≥1/2+b/L and 1−u≥3g/(4L). For
+
+    max(8LN²,4E_N,1) ≤ H ≤ gN³,
+
+let h=H/(4LN²)≥2. All integer k in [Nu,Nu+h] have j<k<N and |N³F_N(k/N)−N³s|≤H/4. Thus they supply at least h/2 witnesses per pair i,j. For all large N there are at least rN/2 choices in each positive range, so each admissible window supplies at least r²H/(32L) distinct integer signed values in [−H,H]. The i-ranges separate different dyadic windows. Common capacity therefore bounds the overlap by 96L/r², and the previous integrals apply.
+
+If in addition F_N(v)−F_N(u)≥l(v−u) for v≥u and fixed l>0, the statement survives deletion of up to ηN completely exceptional ranks for some η(b,g,L,l)>0. For a fixed k and i, the possible j-values satisfy F_N(j/N)∈[F_N(k/N)−F_N(i/N)−Lh/N,F_N(k/N)−F_N(i/N)]. Their number is at most (L/l)h+1. Each i or j occurs in at most 2Nh witnesses, and the three role ranges are separate. This bounds each deleted rank's losses by max(2,1+L/l)Nh, whereas the original number of witnesses is at least r²N²h/8. Taking η≤r²/(16 max(2,1+L/l)) retains half the witnesses.
+
+## Consequence for actual steep intervals in a cubic-bounded enumeration
+
+Assume eventually a₀n³≤f(n)≤D₀n³ with a₀,D₀>0. The scales satisfying f(N)/f(N/2)≥4 have positive lower Banach density in the dyadic exponent. To see this, over any consecutive K sufficiently late dyadic steps, the sum of the log ratios is at least 3K log 2−log(D₀/a₀). A single ratio is at most 8D₀/a₀. If all but J ratios are below 4, the sum is at most K log 4+J log(8D₀/a₀). Thus a positive fraction are at least 4 uniformly over long bands. On those growth scales f(N)−2f(N/2)≥(a₀/4)N³ and f(N/2)≥(a₀/8)N³.
+
+Fix any L>0. There are δ=δ(a₀,D₀,L)>0 and d=d(a₀,D₀)>0 such that a family of dyadic exponents of lower Banach density at least d admits two actual ranks N/2≤i<j≤N with
+
+    f(j)−f(i) > L N² (j−i) + δ N³.
+
+Indeed, on a growth scale where every pair obeys the reverse weak inequality, write h_n=f(n)/N³ and use the envelope
+
+    F_N(x)=min_{N/2≤n≤N} [h_n+L max(x−n/N,0)].
+
+It is nondecreasing and L-Lipschitz. At every sampled k, h_k−δ≤F_N(k/N)≤h_k: earlier n use the pair inequality and later n use monotonicity. The endpoint conditions above supply uniform b=a₀/16,g=a₀/8 if δ is small enough. The fixed-δ bounded-overlap estimate for these Lipschitz profiles has upper Banach density O_(b,g,L)(1/log(g/(4δ))). Choose δ sufficiently small compared with the positive lower Banach density of growth scales. Subtracting gives the asserted positive lower Banach density of actual steep intervals. This restricts an unrestricted H2 candidate without assuming convergence, differentiability, or a polynomial law.
+
 ## Quadratic-error construction giving the matching order
 
 Use the folded construction in [NearCubicSubsequenceWindows.md](NearCubicSubsequenceWindows.md), with θ=1/2 and α=2²⁴. One may prescribe the dyadic rank N first and choose a prime p∈[16N,32N] by Bertrand's postulate. The smallest slope in the proof is now at least αθ²/(144·32²)>8, while N/p≤1/16 and y(N)/p≤α/(144·16³). Thus the same fixed integer bin width and the same matching proof give E(N)≤C N² for an absolute C, as long as p>2M for the largest old value M and N/2 exceeds the number of old ranks.
