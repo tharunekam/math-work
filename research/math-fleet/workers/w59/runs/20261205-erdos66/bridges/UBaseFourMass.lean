@@ -1,4 +1,5 @@
 import TernaryWitness
+import TernaryUniversal
 
 /-! Exact counting function of the explicit base-four set at powers of four. -/
 
@@ -51,6 +52,7 @@ theorem size_on_powers (m : ℕ) :
     rw [inside_mem]
     constructor
     · rintro ⟨hlt,j,rfl⟩
+      change (4:ℕ)^j < 4^m at hlt
       exact Finset.mem_image.mpr ⟨j,Finset.mem_range.mpr
         (by by_contra! hh; have := Nat.pow_le_pow_right (by decide : 0 < 4) hh; omega),rfl⟩
     · intro hn
@@ -63,6 +65,8 @@ theorem size_on_powers (m : ℕ) :
     rw [inside_mem]
     constructor
     · rintro ⟨hlt,_,⟨a,ha,rfl⟩,_,⟨j,rfl⟩,he⟩
+      change 2*a+4^j=n at he
+      have hp₀ : 0 ≤ (4:ℕ)^j := Nat.zero_le _
       have hj : j<m := by
         by_contra! hh
         have := Nat.pow_le_pow_right (by decide : 0 < 4) hh
@@ -88,7 +92,8 @@ theorem size_on_powers (m : ℕ) :
     have hv := ((thin_window m b).mp hb).1
     have h := direct_shifts (show 2*a ∈ V from ⟨a,hu,rfl⟩) (show 4^i ∈ shifts from ⟨i,rfl⟩)
       (show 2*b ∈ V from ⟨b,hv,rfl⟩) (show 4^j ∈ shifts from ⟨j,rfl⟩) he
-    exact Prod.ext (by omega) (pinj h.2)
+    have hd : 2*a=2*b := h.1
+    exact Prod.ext (by change a=b; omega) (pinj h.2)
   have hunion : inside U ∪ inside (pairSums V shifts) = inside S := by
     ext n
     simp only [Finset.mem_union,inside_mem,S,Set.mem_union]
@@ -101,8 +106,9 @@ theorem size_on_powers (m : ℕ) :
   have h := Finset.card_union_add_card_inter (inside U) (inside (pairSums V shifts))
   rw [hunion,hinter,powers,Finset.card_image_of_injective _ pinj,Finset.card_range,
     shifted, Finset.card_image_of_injOn injective, hU] at h
+  have hdomain : domain.card = (binaryWords m).card*(range m).card := Finset.card_product _ _
   calc
-    _ = 2^m+2^m*m := by simpa only [domain,Finset.card_product,binary_card,Finset.card_range] using h
+    _ = 2^m+2^m*m := by simpa only [hdomain,binary_card,Finset.card_range] using h
     _ = _ := by ring
 
 end Erdos66Certificates.BaseFour

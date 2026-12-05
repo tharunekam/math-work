@@ -1,5 +1,5 @@
-import TernaryTail
-import TernaryUniversal
+import TernarySupport
+import Mathlib.Analysis.SpecificLimits.Normed
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 
 /-! Statistical logarithmic convergence and unbounded exceptional subsequences

@@ -36,7 +36,8 @@ private theorem larger_power (i j : ℕ) (hle : i ≤ j) :
     Nat.log 4 (4^i+4^j) = j := by
   have hpow := Nat.pow_le_pow_right (by decide : 0 < 4) hle
   have hpos : 0 < (4:ℕ)^j := pow_pos (by decide) _
-  exact Nat.log_eq_of_pow_le_of_lt_pow (by omega) (by rw [pow_succ]; omega)
+  exact Nat.log_eq_of_pow_le_of_lt_pow (le_add_of_nonneg_left (Nat.zero_le _))
+    (by rw [pow_succ]; omega)
 
 /-- For a fixed sum of two powers of four, the larger summand is determined by the row. -/
 theorem shifts_row_le_two (n : ℕ) : sumRep shifts n ≤ 2 := by
@@ -57,13 +58,15 @@ theorem shifts_row_le_two (n : ℕ) : sumRep shifts n ≤ 2 := by
   rcases le_total i j with h | h
   · have hl : Nat.log 4 n = j := hs' ▸ larger_power i j h
     have hd : d = 4^j := by simp only [d,hl]
-    have hp' : (4^i,4^j) = (n-d,d) := Prod.ext (by change 4^i=n-d; omega) hd.symm
+    have hsub : 4^i = n-4^j := by simp [← hs']
+    have hp' : (4^i,4^j) = (n-d,d) := Prod.ext (hsub.trans (congrArg (fun t : ℕ => n-t) hd.symm)) hd.symm
     simp only [possible, Finset.mem_insert, Finset.mem_singleton]
     exact Or.inr hp'
   · have hs'' : 4^j+4^i=n := by omega
     have hl : Nat.log 4 n = i := hs'' ▸ larger_power j i h
     have hd : d = 4^i := by simp only [d,hl]
-    have hp' : (4^i,4^j) = (d,n-d) := Prod.ext hd.symm (by change 4^j=n-d; omega)
+    have hsub : 4^j = n-4^i := by simp [← hs'']
+    have hp' : (4^i,4^j) = (d,n-d) := Prod.ext hd.symm (hsub.trans (congrArg (fun t : ℕ => n-t) hd.symm))
     simp only [possible, Finset.mem_insert, Finset.mem_singleton]
     exact Or.inl hp'
 

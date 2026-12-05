@@ -1,4 +1,5 @@
 import UBaseFourMass
+import TernaryTail
 
 /-! A sharp-order lower bound on the exceptional count for the base-four example. -/
 
@@ -40,7 +41,10 @@ private theorem append_cards (s t : Finset ℕ) :
     change 4*a+i=4*b+j at he
     exact Prod.ext (by change a=b; omega) (by change i=j; omega)
   have ho : (ordinaryAppend s).card = s.card*3 := by
-    rw [ordinaryAppend,Finset.card_image_of_injOn hi,Finset.card_product,Finset.card_range]
+    rw [ordinaryAppend,Finset.card_image_of_injOn hi]
+    calc
+      (s.product (range 3)).card = s.card*(range 3).card := Finset.card_product _ _
+      _ = s.card*3 := by rw [Finset.card_range]
   have hinj : Function.Injective (fun x : ℕ => 4*x+3) := by
     intro x y he
     change 4*x+3=4*y+3 at he

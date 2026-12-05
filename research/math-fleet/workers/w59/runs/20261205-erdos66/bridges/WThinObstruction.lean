@@ -24,7 +24,7 @@ theorem square_le_rows_mul_cap (F T : Finset ℕ) (A : Set ℕ) (K : ℕ)
     obtain ⟨ha,hb⟩ := Finset.mem_product.mp hab
     exact Finset.mem_filter.mpr ⟨Finset.HasAntidiagonal.mem_antidiagonal.mpr he,hA a ha,hA b hb⟩
   calc
-    _ = (F.product F).card := by rw [Finset.card_product,pow_two]
+    _ = (F.product F).card := by rw [explicit_product_card,pow_two]
     _ = ∑ n ∈ T, ((F.product F).filter fun p => row p=n).card := by
       apply Finset.card_eq_sum_card_fiberwise
       rintro ⟨a,b⟩ hp

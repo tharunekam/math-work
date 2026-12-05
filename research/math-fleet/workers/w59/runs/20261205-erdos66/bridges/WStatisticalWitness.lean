@@ -1,4 +1,5 @@
-import UBaseFourMass
+import TernaryWitness
+import TernaryTail
 
 /-! Statistical convergence of the registered logarithmic quotient in terms of
 the natural density of every metric deviation set. -/

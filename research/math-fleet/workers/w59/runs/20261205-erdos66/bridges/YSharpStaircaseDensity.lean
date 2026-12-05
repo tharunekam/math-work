@@ -1,4 +1,5 @@
 import YSharpStaircase
+import TernaryTail
 
 /-! The one-element repair preserves density-one exactness of the staircase. -/
 

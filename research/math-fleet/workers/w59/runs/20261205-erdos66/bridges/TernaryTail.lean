@@ -14,13 +14,16 @@ def words : ℕ → Finset ℕ
   | 0 => {0}
   | m+1 => ((words m).product (range 3)).image fun p => 4*p.1+p.2
 
+theorem explicit_product_card {α β : Type*} (s : Finset α) (t : Finset β) :
+    (s.product t).card = s.card * t.card := Finset.card_product s t
+
 theorem words_card (m : ℕ) : (words m).card ≤ 3^m := by
   induction m with
   | zero => simp [words]
   | succ m ih =>
     calc
       (words (m+1)).card ≤ ((words m).product (range 3)).card := Finset.card_image_le
-      _ = (words m).card * 3 := by rw [Finset.card_product, Finset.card_range]
+      _ = (words m).card * 3 := by rw [explicit_product_card, Finset.card_range]
       _ ≤ 3^(m+1) := by rw [pow_succ]; exact Nat.mul_le_mul_right _ ih
 
 theorem sum_word (m : ℕ) {a b : ℕ} (ha : Thin a) (hb : Thin b)
@@ -53,7 +56,7 @@ theorem cover_card (m : ℕ) :
       Finset.card_union_le _ _
     _ ≤ W.card + (W.product I).card := Nat.add_le_add_left Finset.card_image_le _
     _ = W.card * (1+m*m) := by
-      simp only [I, Finset.card_product, Finset.card_range, Nat.mul_add, Nat.mul_one]
+      simp only [I, explicit_product_card, Finset.card_range, Nat.mul_add, Nat.mul_one]
     _ ≤ 3^m * (1+m*m) := Nat.mul_le_mul_right _ (words_card m)
 
 private theorem positive_row {A : Set ℕ} {n : ℕ} (h : sumRep A n ≠ 0) :
@@ -67,7 +70,11 @@ private theorem positive_row {A : Set ℕ} {n : ℕ} (h : sumRep A n ≠ 0) :
 /-- The cover includes every self-sum of two shifted words within the window. -/
 theorem shifted_sum_in_cover (m a b i j : ℕ) {n : ℕ} (hlt : n < 4^m)
     (ha : Thin a) (hb : Thin b) (he : 2*a+4^i+(2*b+4^j)=n) : n ∈ exceptionalCover m := by
-  have hsum : a+b < 4^m := by omega
+  have ha' : a ≤ 2*a+4^i := (show a ≤ 2*a by omega).trans (Nat.le_add_right _ _)
+  have hb' : b ≤ 2*b+4^j := (show b ≤ 2*b by omega).trans (Nat.le_add_right _ _)
+  have hsum : a+b < 4^m := (Nat.add_le_add ha' hb').trans_lt (he.trans_lt hlt)
+  have hleft : 2*a+4^i ≤ n := (Nat.le_add_right _ _).trans_eq he
+  have hright : 2*b+4^j ≤ n := (Nat.le_add_left _ _).trans_eq he
   have small (k : ℕ) (hk : 4^k ≤ n) : k < m := by
     by_contra! hmk
     have := Nat.pow_le_pow_right (by decide : 0 < 4) hmk
@@ -75,8 +82,8 @@ theorem shifted_sum_in_cover (m a b i j : ℕ) {n : ℕ} (hlt : n < 4^m)
   apply Finset.mem_union_right
   apply Finset.mem_image.mpr
   refine ⟨(a+b,i,j),Finset.mem_product.mpr ⟨sum_word m ha hb hsum,
-    Finset.mem_product.mpr ⟨Finset.mem_range.mpr (small i (by omega)),
-      Finset.mem_range.mpr (small j (by omega))⟩⟩, ?_⟩
+    Finset.mem_product.mpr ⟨Finset.mem_range.mpr (small i ((Nat.le_add_left _ _).trans hleft)),
+      Finset.mem_range.mpr (small j ((Nat.le_add_left _ _).trans hright))⟩⟩, ?_⟩
   change 2*(a+b)+4^i+4^j=n
   omega
 
@@ -151,8 +158,8 @@ theorem exceptional_density_zero :
         exact mul_le_mul_of_nonneg_right hpoly (by positivity)
       _ = _ := by ring
   have hsmall : 15*((k:ℝ)^2 * ((3:ℝ)/4)^k) < ε := by
-    simpa only [Function.comp_apply, Real.dist_eq, sub_zero, abs_of_nonneg (by positivity :
-      0 ≤ 15*((k:ℝ)^2 * ((3:ℝ)/4)^k))] using hεN
+    apply (le_abs_self _).trans_lt
+    simpa only [k, Function.comp_apply, Real.dist_eq, sub_zero] using hεN
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (by positivity)]
   exact hbound.trans_lt hsmall
 
