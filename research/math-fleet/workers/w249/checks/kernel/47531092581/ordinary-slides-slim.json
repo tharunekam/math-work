@@ -1,0 +1,150 @@
+{
+  "run": "47531092581",
+  "worker_revision": "f1c56e8bcd59e2dd14bb6824270c1ee6aba84a74",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "kernel": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "scope": "ordinary rank forward/backward recursion and its seven dependencies",
+  "original_sha256": {
+    "HookModel": "0aed0fcff43c7f13d8a39d354710b4fb07e6a6c2e86a3fd83e12b18319e52352",
+    "HookContent": "dca615d3deaadf6af1293e1d95d608ae9e8c5c58d704ac61def8264bbdb1213a",
+    "HookContentSlides": "c93654cc924effabc6e41f14cda4167a98814040a08555b241acc29db977f26d",
+    "HookContentAlgorithm": "6461ddc63ccb4986e31b8a91aeaaae558bc01276481ba93402b501d18d023bb5",
+    "StandardSlide": "3f2975bee6aaded120e924348464beb1cb17ac9bc9d3dc0204e28527bc2dc213",
+    "StandardMoves": "02ba0dced499c82dfa5364d2a6347be538e09bc47653daec656632173cca0664",
+    "StandardPaths": "5598ca2cd3587f0b902fe4d9dc5c4e92b95f380f5248255032c40b5030369d43",
+    "StandardBackPaths": "c9ec530d5162982762689332f6d60c0f06fb9e12fd1387a0a81d9fc5266268b9"
+  },
+  "changed_headers_only": [
+    "OMAStatements.S_mo_270482",
+    "StandardSlide"
+  ],
+  "replacement_imports": [
+    "Mathlib.Combinatorics.Young.SemistandardTableau",
+    "Mathlib.Data.Finset.Powerset",
+    "Mathlib.Data.Finset.Prod",
+    "Mathlib.Data.Finset.Sort",
+    "Mathlib.Data.Prod.Lex",
+    "Mathlib.Data.Fintype.EquivFin",
+    "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+    "Mathlib.Order.Interval.Finset.Nat",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "status": {
+    "OMAStatements.S_mo_270482": "pass",
+    "HookModel": "pass",
+    "HookContent": "pass",
+    "HookContentSlides": "pass",
+    "HookContentAlgorithm": "pass",
+    "StandardSlide": "pass",
+    "StandardMoves": "pass",
+    "StandardPaths": "failed",
+    "StandardBackPaths": "blocked"
+  },
+  "logs": {
+    "OMAStatements.S_mo_270482": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/OMAStatements/S_mo_270482.olean",
+        "OMAStatements/S_mo_270482.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "OMAStatements/S_mo_270482.lean:45:8: warning: declaration uses `sorry`\n"
+    },
+    "HookModel": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/HookModel.olean",
+        "HookModel.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "HookContent": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/HookContent.olean",
+        "HookContent.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "HookContentSlides": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/HookContentSlides.olean",
+        "HookContentSlides.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "HookContentAlgorithm": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/HookContentAlgorithm.olean",
+        "HookContentAlgorithm.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "StandardSlide": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/StandardSlide.olean",
+        "StandardSlide.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "StandardMoves": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/StandardMoves.olean",
+        "StandardMoves.lean"
+      ],
+      "exit_code": 0,
+      "stdout": ""
+    },
+    "StandardPaths": {
+      "command": [
+        "lake",
+        "env",
+        "lean",
+        "-j1",
+        "-o",
+        ".lake/build/lib/lean/StandardPaths.olean",
+        "StandardPaths.lean"
+      ],
+      "exit_code": 1,
+      "stdout": "StandardPaths.lean:69:7: error: unknown tactic\nStandardPaths.lean:67:67: error: unsolved goals\ns : Finset Cell\nM : \u2124\nfuel : \u2115\nih :\n  \u2200 (c : Cell) (rank fine : HCGrid) {D : \u2124},\n    2 * (D + \u2191fuel) + 1 < M \u2192\n      0 \u2264 D \u2192\n        Function.Injective rank \u2192\n          (\u2200 (i : Cell), InBand M D (rank i) (fine i)) \u2192\n            (hcForwardWalk s fuel fine c).2 = (npsForwardWalk s fuel rank c).2 \u2227\n              Function.Injective (npsForwardWalk s fuel rank c).1 \u2227\n                \u2200 (i : Cell),\n                  InBand M (D + \u2191fuel) ((npsForwardWalk s fuel rank c).1 i) ((hcForwardWalk s fuel fine c).1 i)\nc : Cell\nrank fine : HCGrid\nD : \u2124\nhM : 2 * (D + \u2191(fuel + 1)) + 1 < M\nhD : 0 \u2264 D\nhi : Function.Injective rank\nh : \u2200 (i : Cell), InBand M D (rank i) (fine i)\ncEq :\n  hcForwardChoice (fine c) (hcRead s fine (hcRight c)) (hcRead s fine (hcDown c)) =\n    npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c))\n\u22a2 D + (\u2191fuel + 1) = D + 1 + \u2191fuel\nStandardPaths.lean:65:17: error: unsolved goals\ncase succ\ns : Finset Cell\nM : \u2124\nfuel : \u2115\nih :\n  \u2200 (c : Cell) (rank fine : HCGrid) {D : \u2124},\n    2 * (D + \u2191fuel) + 1 < M \u2192\n      0 \u2264 D \u2192\n        Function.Injective rank \u2192\n          (\u2200 (i : Cell), InBand M D (rank i) (fine i)) \u2192\n            (hcForwardWalk s fuel fine c).2 = (npsForwardWalk s fuel rank c).2 \u2227\n              Function.Injective (npsForwardWalk s fuel rank c).1 \u2227\n                \u2200 (i : Cell),\n                  InBand M (D + \u2191fuel) ((npsForwardWalk s fuel rank c).1 i) ((hcForwardWalk s fuel fine c).1 i)\nc : Cell\nrank fine : HCGrid\nD : \u2124\nhM : 2 * (D + \u2191(fuel + 1)) + 1 < M\nhD : 0 \u2264 D\nhi : Function.Injective rank\nh : \u2200 (i : Cell), InBand M D (rank i) (fine i)\ncEq :\n  hcForwardChoice (fine c) (hcRead s fine (hcRight c)) (hcRead s fine (hcDown c)) =\n    npsForwardChoice (rank c) (hcRead s rank (hcRight c)) (hcRead s rank (hcDown c))\nradius : D + \u2191(fuel + 1) = D + 1 + \u2191fuel\n\u22a2 (hcForwardWalk s (fuel + 1) fine c).2 = (npsForwardWalk s (fuel + 1) rank c).2 \u2227\n    Function.Injective (npsForwardWalk s (fuel + 1) rank c).1 \u2227\n      \u2200 (i : Cell),\n        InBand M (D + \u2191(fuel + 1)) ((npsForwardWalk s (fuel + 1) rank c).1 i) ((hcForwardWalk s (fuel + 1) fine c).1 i)\n"
+    }
+  },
+  "axioms": {}
+}
