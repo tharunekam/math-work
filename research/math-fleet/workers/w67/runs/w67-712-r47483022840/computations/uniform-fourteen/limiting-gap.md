@@ -1,0 +1,3 @@
+# Missing nonfork triples at limiting density at least 5/9
+
+Let d, δ and η denote limiting densities of ordinary accepted triples, blank pairs and missing nonfork triples. Cauchy–Schwarz on the outdegrees gives d+η+(3/4)(1−δ)²≤1. The preceding pseudoforest sampling inequality at k=14 gives 91δ≤14+4368η. At d≥5/9, these two bounds imply η≥134/82719>1/618. To see this, use the tangent to x² at 10/13 with x=1−δ. Then 6(10/13)(1−δ)−3(10/13)²+4η≤16/9, and substitution of the sampling inequality gives the fraction. All counting assumptions, including the definition of nonfork triples, are as in exception-sampling.md. The scalar consequences are in FleetHelpers.ExceptionDensity.

@@ -1,0 +1,17 @@
+# The common twelve points form a saturated 133-edge core
+
+Assume the preceding order-19 configuration: H is a tetrahedron-free 3-graph on 19 vertices with 574 edges, 17 of its points have degree 90, and pairs of those 17 points have codegree at most 10. Suppose the two exceptional points have exactly twelve common low neighbours R, leaving five other low points O. Let F=H[R], c(e) the pair codegree in F, and delta(e)=10-codegree_H(e) for each pair e in R. Write I_e=1 if neither high point completes e and zero otherwise. At most one high point completes e, since adding both would make a tetrahedron with that pair. Thus the number t(e) of outsiders completing e satisfies
+`t(e)=9+I_e-c(e)-delta(e)`.
+Consequently delta(e)≥b(e)=max(0,4-c(e)) and t(e)≥9-c(e)-delta(e).
+
+For a subset S of R, let m(S) be the largest number of edges of a graph on S having no triangle whose three vertices form an edge of F[S]. For each o in O the restriction of its link to S has this property, by tetrahedron-freeness. Hence sum(t(e): e in pairs(S))≤5m(S). Summing the basic pair inequality over the subset proves
+`sum(delta(e): e in pairs(S)) ≥ sum(9-c(e): e in pairs(S))-5m(S)`.
+For any collection W of subsets whose sets of pairs are mutually disjoint, the total RR deficit D therefore satisfies
+`D ≥ sum(b(e): all RR pairs) + sum( sum(9-c(e)-b(e): e in pairs(S))-5m(S) : S in W )`.
+This remains valid with a negative residual term. The verifier enumerates every graph on each selected S to compute its maximum m(S). All witnesses have at most five vertices, giving at most 1,024 graphs per pattern.
+
+The earlier conservation identities give E=|F|=134+K-D-F3 and 2D≤K-2-I, with F3≤7 and I≥0. Substituting K=E-134+D+F3 gives D≤E-136+F3-I≤E-129. Thus the upper budgets for E=133,134,135,136 are 4,5,6,7 respectively. The preceding s=12 finite checks excluded E≤132, and the established ex(12)=136 excludes larger E.
+
+The frozen finite catalogue contains all 4,881 families at 134, 89 at 135, and four at 136, each up to relabelling. The certificate verifies one disjoint family W with lower bound exceeding the relevant budget on every one of these 4,974 catalogue rows. It then checks every one of the 654,054 labelled single-edge deletions of the 134-edge rows. In the rare cases where the parent witness no longer suffices it reads a separate replacement witness and rechecks the exact graph capacity against the modified core. Every child requires RR deficit at least five. Any extendible 133-edge tetrahedron-free core is a deletion from a 134-edge family, and its image under a vertex permutation has the same pair and subset bounds. Therefore only a saturated core at exactly 133 edges can occur. This argument depends on the stated finite catalogue completeness. The catalogue and the disjoint inequalities may be checked independently. The calculation gives a necessary condition and does not establish that such a saturated core exists.
+
+The input `order12.json.gz` is Git blob `a130e4c2d3ad8a460bc8e7f9000e299c83ea7cb4` on the W67 branch under `computations/fourteen/`. Run `node verify.cjs order12.json.gz E133-repairs.json E134-*.json E135-*.json E136-*.json`. To regenerate every explicit witness from that input alone, run `node generate.cjs order12.json.gz output`. The independent checker uses exhaustive enumeration of link graphs on sets of size at most five. The generator uses a minimum triangle-cover recurrence and greedy selection of disjoint supports.
