@@ -7,6 +7,7 @@ on:
       - 'research/math-fleet/workers/w106/erdos687/amplification/TailArithmetic.lean'
       - 'research/math-fleet/workers/w106/erdos687/amplification/TailCounting.lean'
       - 'research/math-fleet/workers/w106/erdos687/frequencies/occupancy/LatePrime*.lean'
+      - 'research/math-fleet/workers/w106/erdos687/frequencies/occupancy/check_window_lifts.py'
   workflow_dispatch:
   workflow_call:
 permissions:
@@ -89,6 +90,8 @@ jobs:
                   sys.exit(f'{theorem} uses additional axioms: {extra}')
           PY
 
+      - name: Check every small window shape against direct gcd counts
+        run: python3 -I "evidence/$OCCUPANCY/check_window_lifts.py"
       - name: Kernel-check the integer sieve and its threshold recurrence
         run: |
           set -euo pipefail
