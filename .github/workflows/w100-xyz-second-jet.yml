@@ -1,0 +1,20 @@
+name: W100 verify ternary second-jet determinants
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-xyz-second-jet.yml'
+      - 'research/math-fleet/workers/w100/second-jet/**'
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w100/second-jet
+      - name: Check integer null vectors and the five prolonged minors
+        run: python3 research/math-fleet/workers/w100/second-jet/verify_xyz.py
