@@ -1,0 +1,39 @@
+name: JSP801 generation 19 merged milestone handoff
+on: [push]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init /tmp/jsp801-plan
+          cd /tmp/jsp801-plan
+          git remote add origin https://github.com/tharunekam/math-work.git
+          git fetch --depth=1 --no-tags origin e682f02dc2f116f85382d07461056b02b01904b4
+          git show FETCH_HEAD:tools/agent_claims.py > /tmp/agent_claims.py
+          git fetch --depth=1 --no-tags origin 0ce2c193b43a54197c533bf7359062fa569b1c59
+          git show FETCH_HEAD:research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-three-113/RECEIPT.json >/tmp/receipt.json
+          python3 -c 'import json; r=json.load(open("/tmp/receipt.json")); assert r["patterns"]==29571 and r["survivors"]==0 and r["newly_excluded"]==21338 and not r["whole_problem_solved"]'
+          for attempt in $(seq 1 12); do
+            git fetch --depth=1 --no-tags origin agent-operations
+            head=$(git rev-parse FETCH_HEAD)
+            path=research/agent-operations/CONTROL.json
+            blob=$(git rev-parse "$head:$path")
+            git show "$head:$path" > /tmp/CONTROL.json
+            python3 -c 'import json,datetime as d; r=json.load(open("/tmp/CONTROL.json"))["tasks"]["justin-sun:jsp-000801"]; assert r["generation"]==19 and r["run_id"]=="jsp801-auto-20261205t0656z" and r["checkpoint"]["commit"]=="bbe8bb85d0e9de3f7e4ae7c60dcfe12a26016911",r; print(json.dumps(dict(op="release",track="justin-sun",task="jsp-000801",run_id="jsp801-auto-20261205t0656z",generation=19,now=d.datetime.now(d.UTC).isoformat(),checkpoint=dict(commit="0ce2c193b43a54197c533bf7359062fa569b1c59",path="research/justin-sun/jsp-000801/theorem128-rank3-pair-mixed-three-113/RECEIPT.json"))))' > /tmp/action.json
+            python3 /tmp/agent_claims.py --state /tmp/CONTROL.json --action /tmp/action.json --head "$head" --blob "$blob" > /tmp/proposal.json
+            python3 -c 'import json; p=json.load(open("/tmp/proposal.json")); print({k:v for k,v in p.items() if k!="content"}); assert p["changed"] and p["status"]=="release" and p["generation"]==19; open("/tmp/next.json","w").write(p["content"])'
+            git checkout --detach "$head"
+            cp /tmp/next.json "$path"
+            git add "$path"
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Release JSP-000801 generation 19 at merged PR230 checkpoint"
+            if git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin HEAD:refs/heads/agent-operations; then
+              git rev-parse HEAD
+              exit 0
+            fi
+          done
+          exit 1
