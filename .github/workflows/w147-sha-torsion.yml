@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/w147-sha-torsion.yml'
       - 'research/math-fleet/workers/w147/sha/*.lean'
+      - 'research/math-fleet/workers/w147/sha-layers/*.lean'
 permissions:
   contents: read
 concurrency:
@@ -18,7 +19,9 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: worker
-          sparse-checkout: research/math-fleet/workers/w147/sha
+          sparse-checkout: |
+            research/math-fleet/workers/w147/sha
+            research/math-fleet/workers/w147/sha-layers
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -41,7 +44,7 @@ jobs:
           mkdir -p results kernel/OMAStatements kernel/BSDResearch
           cp registry/statements/wp-birch-and-swinnerton-dyer-conjecture.lean kernel/OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean
           test "$(git hash-object kernel/OMAStatements/*.lean)" = d777574fd753d6e66a17c66e6fd16fdb36b5276b
-          cp worker/research/math-fleet/workers/w147/sha/*.lean kernel/BSDResearch/
+          cp worker/research/math-fleet/workers/w147/{sha,sha-layers}/*.lean kernel/BSDResearch/
           git -C worker rev-parse HEAD > results/worker-commit
           git -C registry rev-parse HEAD > results/registry-commit
           sha256sum kernel/OMAStatements/*.lean kernel/BSDResearch/*.lean > results/source-sha256
@@ -58,14 +61,19 @@ jobs:
           export ELAN_TOOLCHAIN=leanprover/lean4:v4.33.1
           cd ../kernel
           lean -o OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.lean 2>&1 | tee ../results/statement.log
+          cp OMAStatements/S_wp_birch_and_swinnerton_dyer_conjecture.olean ../results/
+          lean -o BSDResearch/FiniteTorsionLayers.olean BSDResearch/FiniteTorsionLayers.lean 2>&1 | tee ../results/layers.log
+          lean -o BSDResearch/FinitePrimeKernels.olean BSDResearch/FinitePrimeKernels.lean 2>&1 | tee ../results/finite-primes.log
           lean -o BSDResearch/FiniteCocycleOrbit.olean BSDResearch/FiniteCocycleOrbit.lean 2>&1 | tee ../results/orbit.log
           lean -o BSDResearch/RegisteredShaTorsion.olean BSDResearch/RegisteredShaTorsion.lean 2>&1 | tee ../results/sha.log
           lean -o BSDResearch/OrbitPeriod.olean BSDResearch/OrbitPeriod.lean 2>&1 | tee ../results/period.log
-          lean BSDResearch/RegisteredPeriod.lean 2>&1 | tee ../results/registered-period.log
+          lean -o BSDResearch/RegisteredPeriod.olean BSDResearch/RegisteredPeriod.lean 2>&1 | tee ../results/registered-period.log
+          lean BSDResearch/RegisteredUniform.lean 2>&1 | tee ../results/registered-uniform.log
           python3 - <<'PY'
           import re
           from pathlib import Path
           checks = {'sha.log': ['sha_class_has_positive_annihilator'], 'period.log': ['period_dvd_equivalent_image', 'principal_of_coprime_annihilators'], 'registered-period.log': ['shaPeriod_dvd_iff', 'shaPeriod_pos', 'shaPeriod_dvd_representative_image', 'shaPeriod_eq_one_iff']}
+          checks.update({'layers.log': ['finite_killed_mul', 'finite_killed_pow'], 'finite-primes.log': ['finite_killed_of_prime_kernels', 'finite_iff_uniform_annihilator'], 'registered-uniform.log': ['finite_registered_integer_kernel', 'finite_registered_sha_iff_uniform']})
           allowed = {'propext', 'Classical.choice', 'Quot.sound'}
           for file, decls in checks.items():
               raw = (Path('../results') / file).read_text()
