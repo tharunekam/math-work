@@ -1,0 +1,155 @@
+{
+  "status": "KERNEL_VERIFIED_CONDITIONAL_ASSEMBLY",
+  "problem": "erdos-132.R2.H1.R1.H1",
+  "scope": "The deletion/induction reduction and the exact canonical conclusion conditional on the explicit geometric max-four, two-neighbors, inner-degree, and chord-order inputs. This run deliberately does not verify the unconditional OuterDegrees or OMA.solution.",
+  "canonical_upstream": "lefttosolve2/open-math-agents@b23e288fd2c864868bba6ea8c86c6627b1c3b482",
+  "geometry_base": "3a88e88218af7f12eca27c7a0ff41b62b04b0bc7",
+  "rank_zero_repair": "62a930c67de904d37ea663769d8cb24893f28179",
+  "conditional_source": "b01cffd587ad31c55b3c0231b0d508999b04e816",
+  "architecture": "aarch64-unknown-linux-gnu",
+  "workflow": ".github/workflows/w50-conditional-second-distance-repair.yml",
+  "independent_previously_verified_research_helpers": [
+    {
+      "declaration": "Erdos132.OrientedChord.chords",
+      "arm64_receipt": "a86bd6c917e779f7ce9faf1a4dbbc44f7ba53e35",
+      "x86_64_additional_check": 145675226920
+    },
+    {
+      "declaration": "Erdos132.DegreeFourCharge.ordered_bound",
+      "arm64_receipt": "a86bd6c917e779f7ce9faf1a4dbbc44f7ba53e35",
+      "x86_64_additional_check": 145671381566
+    }
+  ],
+  "checker_commit": "78e08b25b219f9fb19a5b72f17c67526402a48c9",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean_version": "2026-12-05T13:42:09.2938371Z Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "run": 47523408952,
+  "job": 145684501795,
+  "url": "https://github.com/tharunekam/math-work/actions/runs/47523408952/job/145684501795",
+  "accepted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "modules": [
+    {
+      "module": "DegreeFourCharge",
+      "source_sha256": "6b95f9b3034508398a57d7b23023acd6b97368ded8fb7b7c1c032659c032937b",
+      "command": "lean -o DegreeFourCharge.olean DegreeFourCharge.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:43:48.1633247Z ##[group]DegreeFourCharge",
+        "2026-12-05T13:43:48.1644435Z 6b95f9b3034508398a57d7b23023acd6b97368ded8fb7b7c1c032659c032937b  DegreeFourCharge.lean",
+        "2026-12-05T13:43:48.1645938Z + lean -o DegreeFourCharge.olean DegreeFourCharge.lean",
+        "2026-12-05T13:43:49.3561063Z 'Erdos132.DegreeFourCharge.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:49.4213614Z Lean exit 0",
+        "2026-12-05T13:43:49.4415564Z Axiom audit passed for DegreeFourCharge.lean",
+        "2026-12-05T13:43:49.4457332Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "SecondDistanceCore",
+      "source_sha256": "7d15cdb78786412829bcd95b3c34aac06a1d8435b83ba8dd1a4871ae2008001c",
+      "command": "lean -o SecondDistanceCore.olean SecondDistanceCore.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:43:49.4473117Z ##[group]SecondDistanceCore",
+        "2026-12-05T13:43:49.4484205Z 7d15cdb78786412829bcd95b3c34aac06a1d8435b83ba8dd1a4871ae2008001c  SecondDistanceCore.lean",
+        "2026-12-05T13:43:49.4485800Z + lean -o SecondDistanceCore.olean SecondDistanceCore.lean",
+        "2026-12-05T13:43:50.4923075Z 'Erdos132.SecondDistanceCore.bound_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:50.5545572Z Lean exit 0",
+        "2026-12-05T13:43:50.5739900Z Axiom audit passed for SecondDistanceCore.lean",
+        "2026-12-05T13:43:50.5779650Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "SecondDistanceReduction",
+      "source_sha256": "6ba242dcf850fd1a59cb688b39c3c23591fa87277ced85fcae08209dd8a4659b",
+      "command": "lean -o SecondDistanceReduction.olean SecondDistanceReduction.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:43:50.5796898Z ##[group]SecondDistanceReduction",
+        "2026-12-05T13:43:50.5806057Z 6ba242dcf850fd1a59cb688b39c3c23591fa87277ced85fcae08209dd8a4659b  SecondDistanceReduction.lean",
+        "2026-12-05T13:43:50.5807324Z + lean -o SecondDistanceReduction.olean SecondDistanceReduction.lean",
+        "2026-12-05T13:43:54.2782785Z SecondDistanceReduction.lean:30:39: warning: This simp argument is unused:",
+        "2026-12-05T13:43:54.2783604Z   and_assoc",
+        "2026-12-05T13:43:54.2783959Z ",
+        "2026-12-05T13:43:54.2784150Z Hint: Omit it from the simp argument list.",
+        "2026-12-05T13:43:54.2784602Z   [apply] simp [E, arcs, Finset.mem_offDiag, and_left_comm, and_comm]",
+        "2026-12-05T13:43:54.2784935Z ",
+        "2026-12-05T13:43:54.2785194Z Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+        "2026-12-05T13:43:54.2785857Z 'Erdos132.SecondDistanceCore.second_distance_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:54.5061628Z Lean exit 0",
+        "2026-12-05T13:43:54.5259208Z Axiom audit passed for SecondDistanceReduction.lean",
+        "2026-12-05T13:43:54.5299513Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "RankOneInner",
+      "source_sha256": "7f598971b2df4fa08fb3c3c6a4cfa9745ef85a954b803e8ddf0ee643a8372bd4",
+      "command": "lean -o RankOneInner.olean RankOneInner.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:43:54.5312659Z ##[group]RankOneInner",
+        "2026-12-05T13:43:54.5323387Z 7f598971b2df4fa08fb3c3c6a4cfa9745ef85a954b803e8ddf0ee643a8372bd4  RankOneInner.lean",
+        "2026-12-05T13:43:54.5325453Z + lean -o RankOneInner.olean RankOneInner.lean",
+        "2026-12-05T13:43:58.1142217Z RankOneInner.lean:37:5: warning: Variable name `hx` is not explicitly referenced.",
+        "2026-12-05T13:43:58.1142655Z ",
+        "2026-12-05T13:43:58.1143346Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+        "2026-12-05T13:43:58.1144381Z   [apply] _hx",
+        "2026-12-05T13:43:58.1144518Z ",
+        "2026-12-05T13:43:58.1144766Z Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+        "2026-12-05T13:43:58.1145701Z RankOneInner.lean:56:32: warning: Variable name `h₂` is not explicitly referenced.",
+        "2026-12-05T13:43:58.1146128Z ",
+        "2026-12-05T13:43:58.1146536Z Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:",
+        "2026-12-05T13:43:58.1147180Z   [apply] _h₂",
+        "2026-12-05T13:43:58.1147313Z ",
+        "2026-12-05T13:43:58.1147633Z Note: This linter can be disabled with `set_option linter.unusedVariables false`",
+        "2026-12-05T13:43:58.1148286Z 'Erdos132.RankOneInner.realized_upper' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1148982Z 'Erdos132.RankOneInner.inner_dist_le' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1149721Z 'Erdos132.RankOneInner.edge_has_outer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1150390Z 'Erdos132.RankOneInner.sandwich_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1151122Z 'Erdos132.RankOneInner.exists_leaf_of_three_inner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1151860Z 'Erdos132.RankOneInner.inner_degree_le_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.1152598Z 'Erdos132.RankOneInner.middle_no_other_inner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:43:58.3400760Z Lean exit 0",
+        "2026-12-05T13:43:58.3606381Z Axiom audit passed for RankOneInner.lean",
+        "2026-12-05T13:43:58.3645420Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "RankOneMiddle",
+      "source_sha256": "3c2bdbbd963a2edb0540dcfb217f9ec00d36bc604e6c982a149b2899c2a45a2b",
+      "command": "lean -o RankOneMiddle.olean RankOneMiddle.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:43:58.3660169Z ##[group]RankOneMiddle",
+        "2026-12-05T13:43:58.3671471Z 3c2bdbbd963a2edb0540dcfb217f9ec00d36bc604e6c982a149b2899c2a45a2b  RankOneMiddle.lean",
+        "2026-12-05T13:43:58.3672906Z + lean -o RankOneMiddle.olean RankOneMiddle.lean",
+        "2026-12-05T13:44:02.0127358Z 'Erdos132.RankOneMiddle.degree_le_sent_add_two' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:44:02.0128213Z 'Erdos132.RankOneMiddle.receiving_inner_degree' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "2026-12-05T13:44:02.2495942Z Lean exit 0",
+        "2026-12-05T13:44:02.2695331Z Axiom audit passed for RankOneMiddle.lean",
+        "2026-12-05T13:44:02.2737545Z ##[endgroup]"
+      ]
+    },
+    {
+      "module": "SecondDistanceAssemblyConditional",
+      "source_sha256": "d979fc2a092ce9ae86be5fff63d4ee9e9c5b9994136878f256e96298da94eeea",
+      "command": "lean -o SecondDistanceAssemblyConditional.olean SecondDistanceAssemblyConditional.lean",
+      "exit": 0,
+      "stdout_and_audit": [
+        "2026-12-05T13:44:02.2752641Z ##[group]SecondDistanceAssemblyConditional",
+        "2026-12-05T13:44:02.2764029Z d979fc2a092ce9ae86be5fff63d4ee9e9c5b9994136878f256e96298da94eeea  SecondDistanceAssemblyConditional.lean",
+        "2026-12-05T13:44:02.2765927Z + lean -o SecondDistanceAssemblyConditional.olean SecondDistanceAssemblyConditional.lean",
+        "2026-12-05T13:44:06.0824439Z 'Erdos132.SecondDistanceAssemblyConditional.of_inner_and_chords' depends on axioms: [propext,",
+        "2026-12-05T13:44:06.0825270Z  Classical.choice,",
+        "2026-12-05T13:44:06.0825518Z  Quot.sound]",
+        "2026-12-05T13:44:06.3169586Z Lean exit 0",
+        "2026-12-05T13:44:06.3376069Z Axiom audit passed for SecondDistanceAssemblyConditional.lean",
+        "2026-12-05T13:44:06.3417803Z ##[endgroup]"
+      ]
+    }
+  ]
+}

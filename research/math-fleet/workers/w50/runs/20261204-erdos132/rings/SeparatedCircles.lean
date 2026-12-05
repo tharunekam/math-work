@@ -74,7 +74,7 @@ theorem cluster (A S : Finset Plane) (o : Plane) (H : Finset ℝ) (gap : ℝ)
   let T := S.erase p
   have reached (x : Plane) (hx : x ∈ T) : dist x p ∈ rareDistances A := by
     obtain ⟨ne,mem⟩ := mem_erase.mp hx
-    apply short_rare A (dist x p) (partners A o H gap _ levels apart (small x mem p hp))
+    apply short_rare A (dist x p) (fun y hy => partners A o H gap _ levels apart (small x mem p hp) (x := y) hy)
     exact mem_image.mpr ⟨(x,p),mem_offDiag.mpr ⟨inside mem,inside hp,ne⟩,rfl⟩
   have num : T.card ≤ (rareDistances A).card*2 := calc
     _ = ∑ d ∈ rareDistances A, (T.filter fun x => dist x p = d).card :=
