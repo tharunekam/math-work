@@ -1,0 +1,141 @@
+name: W100 check the remaining six registered midpoint candidates
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-continuation-stock.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 260
+    env:
+      PROBLEM: arxiv-2609.07551
+      PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H1.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H1.R1.H2.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H2.R1.H2.R1.H1.R1.H2.R1.H2.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/continuation-stock-package.json
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage and verify the research prerequisites and each separate candidate
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/{proofs,reductions}
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, subprocess
+          source = pathlib.Path("work") / os.environ["PACK"]
+          canonical, results = pathlib.Path("canonical"), pathlib.Path("results")
+          package = json.loads((source / "continuation-stock-package.json").read_text())
+          for entry in package["prerequisites"] + package["targets"]:
+              rel = pathlib.Path(entry["path"])
+              data = (source / rel.name).read_bytes()
+              assert hashlib.sha256(data).hexdigest() == entry["sha256"], rel
+              assert len(data) <= 512*1024, rel
+              if "utf8_bytes" in entry:
+                  assert len(data) == entry["utf8_bytes"], rel
+              (canonical / rel).write_bytes(data)
+          for entry in package["targets"]:
+              rel = entry["path"]
+              check = subprocess.run(["python3", "-I", "tools/lint.py", rel, "data/catalog.json"],
+                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=canonical)
+              (results / (pathlib.Path(rel).name + "-lint.json")).write_bytes(check.stdout)
+              print(check.stdout.decode())
+          (results / "targets.txt").write_text("".join(f'{row["path"]}\n' for row in package["targets"]))
+          PY
+          cd canonical
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          test -z "$(git diff --name-only -- tools)"
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Check six distinct registered reductions and component proofs
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          errors=0
+          failed_reductions=()
+          while IFS= read -r rel; do
+            kind="${rel##*/}"
+            skip=false
+            for failed in "${failed_reductions[@]}"; do
+              if [[ "$kind" == "$failed".H* ]]; then skip=true; break; fi
+            done
+            if "$skip"; then continue; fi
+            set +e
+            /usr/bin/time -v -o "../results/$kind-resources.txt" bash tools/check.sh "$rel" "../results/$kind-verdict.json" > "../results/$kind-check.log" 2>&1
+            rc=$?
+            set -e
+            cat "../results/$kind-verdict.json"
+            if [ "$rc" -ne 0 ]; then
+              tail -40 "../results/$kind-check.log"
+              errors=$((errors + 1))
+              if [[ "$rel" == reductions/* ]]; then failed_reductions+=("${kind%.lean}"); fi
+            else
+              python3 -I - "$rel" "../results/$kind-verdict.json" <<'PY'
+          import json, pathlib, sys
+          rel, loc = sys.argv[1:]
+          verdict = json.loads(pathlib.Path(loc).read_text())
+          assert verdict["file"] == rel and verdict["ok"] and verdict["verdict"] == "accepted", verdict
+          assert verdict["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", verdict
+          PY
+            fi
+          done < ../results/targets.txt
+          test "$errors" -eq 0
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-continuation-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
