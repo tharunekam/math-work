@@ -20,13 +20,17 @@ theorem factorial_mem_commonProducts (n : ℕ) (hn : 2 ≤ n) :
 theorem squareMinimum_isLeast (n : ℕ) : IsLeast (squareRoots n) (b n) := by
   change IsLeast (squareRoots n) (sInf (squareRoots n))
   exact ⟨Nat.sInf_mem ⟨(2 * n).factorial, A354457Attainment.factorial_square_witness n⟩,
-    fun _ hm => Nat.sInf_le hm⟩
+    by
+      intro m hm
+      exact Nat.sInf_le hm⟩
 
 theorem commonMinimum_isLeast (n : ℕ) (hn : 2 ≤ n) :
     IsLeast (commonProducts n) (a n) := by
   change IsLeast (commonProducts n) (sInf (commonProducts n))
   exact ⟨Nat.sInf_mem ⟨(2 * n).factorial, factorial_mem_commonProducts n hn⟩,
-    fun _ hm => Nat.sInf_le hm⟩
+    by
+      intro m hm
+      exact Nat.sInf_le hm⟩
 
 theorem squareMinimum_attained (n : ℕ) :
     ∃ U : Finset ℕ, 0 ∉ U ∧ U.card = 2 * n ∧ U.prod id = b n ^ 2 :=

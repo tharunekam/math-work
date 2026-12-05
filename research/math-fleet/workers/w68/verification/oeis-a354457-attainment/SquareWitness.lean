@@ -5,14 +5,10 @@ namespace A354457Attainment
 private def squareSucc (i : ℕ) : ℕ := (i + 1) ^ 2
 
 private theorem squareSucc_injective : Function.Injective squareSucc := by
-  have increasing {a b : ℕ} (h : a < b) : squareSucc a < squareSucc b := by
-    unfold squareSucc
-    gcongr <;> omega
   intro a b hab
-  rcases lt_trichotomy a b with h | h | h
-  · exact ((ne_of_lt (increasing h)) hab).elim
-  · exact h
-  · exact ((ne_of_gt (increasing h)) hab).elim
+  apply Nat.succ.inj
+  apply Nat.mul_self_inj.mp
+  simpa only [squareSucc, pow_two] using hab
 
 private theorem rangeSquareProduct (k : ℕ) :
     (Finset.range k).prod squareSucc = k.factorial ^ 2 := by
