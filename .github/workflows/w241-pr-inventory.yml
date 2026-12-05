@@ -14,7 +14,9 @@ jobs:
     uses: ./.github/workflows/w241-pr-inventory-part.yml
     with:
       slot: 0
-      previous: -1
+      previous: 0
+      source_run: 47540340916
+      source_commit: f532200362953fa93ceb19225fc48772cfc77e6b
   part1:
     needs: part0
     if: needs.part0.result == 'success' && needs.part0.outputs.complete == 'false' && needs.part0.outputs.progress == 'true'

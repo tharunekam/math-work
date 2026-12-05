@@ -1,6 +1,7 @@
 """Inventory actual GitHub PR identities independently of per-PR file collection."""
 from datetime import datetime, timedelta, timezone
 import gzip
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -62,32 +63,55 @@ def main():
             owner,phase=SCOPES[st["stage"]];key=owner+"-"+phase
             cur=st["scopes"].setdefault(key,{"pages":0,"rows":0,"since":"2008-01-01T00:00:00Z",
                  "ceiling":iso(began) if phase!="updated" else iso(clock()),"tie":1,"lead":[]})
-            data=search(owner,phase,cur["since"],cur["ceiling"],cur["tie"],began,cur["ceiling"])
-            cur.setdefault("observed_initial_total",data["total_count"])
-            rows=data["items"]
-            if any(x["created_at"]>y["created_at"] for x,y in zip(rows,rows[1:])):raise ValueError("creation order is not monotone")
-            seen=set(cur["lead"])
-            for row in rows:
-                if row["number"] in seen:continue
-                n=str(row["number"]);compact_row=compact(row)
-                old=st["records"][owner].get(n)
-                if old and old[0]!=compact_row[0]:raise ValueError("GitHub PR node identity changed")
-                st["records"][owner][n]=compact_row
-                cur["rows"]+=1
+            if "windows" not in cur:
+                # A paginated, small date range is checked by its entire ID set. This does not
+                # depend on GitHub returning a page in monotone creation-time order.
+                low=datetime.fromisoformat("2008-01-01T00:00:00+00:00")
+                high=datetime.fromisoformat(cur["ceiling"].replace("Z","+00:00"))
+                recent=high-timedelta(days=28)
+                cur["windows"]=[[iso(recent),iso(high)],[iso(low),iso(recent-timedelta(seconds=1))]]
+                cur["window_proofs"]=[]
+            low,high=cur["windows"][-1]
+            pending=cur.setdefault("current_window",{"page":1,"numbers":[]})
+            data=search(owner,phase,low,high,pending["page"],began,cur["ceiling"])
+            total=data["total_count"]
+            cur.setdefault("observed_initial_total",total)
+            left=datetime.fromisoformat(low.replace("Z","+00:00"))
+            right=datetime.fromisoformat(high.replace("Z","+00:00"))
+            def split():
+                if right<=left:raise ValueError("more than 1000 distinct PRs in a single creation second")
+                middle=left+timedelta(seconds=int((right-left).total_seconds())//2)
+                cur["windows"].pop()
+                cur["windows"].extend([[iso(middle+timedelta(seconds=1)),high],[low,iso(middle)]])
+                cur.pop("current_window",None)
             cur["pages"]+=1;st["pages"]+=1
-            if len(rows)<100:
-                cur["completed_at"]=iso(clock());st["stage"]+=1
+            if total>800:
+                split()
             else:
-                boundary=rows[-1]["created_at"]
-                at_boundary={v["number"] for v in rows if v["created_at"]==boundary}
-                if boundary==cur["since"]:
-                    cur["tie"]+=1
-                    if cur["tie"]>10:raise ValueError("over 1000 PRs created in one second")
-                    at_boundary|=seen
-                else:cur["tie"]=1
-                cur["lead"]=sorted(at_boundary);cur["since"]=boundary
-            if st["pages"]%5==0 or len(rows)<100:
-                save(st); print(key,cur["pages"],cur["rows"],"latest",cur["since"],flush=True)
+                ids=set(pending["numbers"])
+                for row in data["items"]:
+                    if not low<=row["created_at"]<=high:raise ValueError("outside requested closed date interval")
+                    n=str(row["number"]);record=compact(row);old=st["records"][owner].get(n)
+                    if old and old[0]!=record[0]:raise ValueError("GitHub PR node identity changed")
+                    # A follow-up query can overlap an older stage. Keep the freshest actual state.
+                    if old is None or record[2]>=old[2]:st["records"][owner][n]=record
+                    ids.add(row["number"])
+                pending["numbers"]=sorted(ids)
+                if len(ids)==total and (len(data["items"])<100 or pending["page"]>=max(1,(total+99)//100)):
+                    cur["window_proofs"].append({"from":low,"through":high,"count":total,"checked_at":iso(clock()),
+                       "pr_number_sha256":hashlib.sha256(("".join(str(n)+"\n" for n in sorted(ids))).encode()).hexdigest()})
+                    cur["windows"].pop()
+                    cur.pop("current_window",None)
+                    cur["rows"]=sum(v["count"] for v in cur["window_proofs"])
+                    if not cur["windows"]:
+                        cur["completed_at"]=iso(clock());st["stage"]+=1
+                elif len(data["items"])<100 or pending["page"]>=8:
+                    if right==left:raise TimeoutError("mutable one-second search range; recheck at the next pass")
+                    split()
+                else:pending["page"]+=1
+            save(st)
+            if st["pages"]%5==0 or not cur["windows"]:
+                print(key,cur["pages"],cur["rows"],"window",low,high,flush=True)
             time.sleep(4)
     except (TimeoutError,subprocess.TimeoutExpired) as exc:stop=str(exc)[:270]
     finally:
