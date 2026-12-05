@@ -1,4 +1,4 @@
-import FourColourEncoding
+import PaletteEncoding
 import ProfileGeometry
 import NineLookup
 import NineCatalogueEmbedding
@@ -20,8 +20,7 @@ theorem few (roots : ProfileGeometry.RootCoverage) (join : ProfileGeometry.JoinC
       ((∀ u ∈ NineTenReduction.spectrum A, pairMultiplicity A u ≤ 11) →
         ∀ z ∈ A, ∀ u ∈ NineTenReduction.spectrum A, (A.filter (fun w => dist z w = u)).card = 2) := by
   classical
-  let p : Fin 9 ≃ A := (Fintype.equivFinOfCardEq (by simpa using size)).symm
-  obtain ⟨d, x, inject, edge⟩ := FourColourEncoding.encode A p spectrum
+  obtain ⟨p, x, d, inject, edge, _⟩ := PaletteEncoding.exists_encoding A size (by decide : 0 < 4) spectrum
   have actual : Realizable d :=
     ⟨fun i => (p i).val, x, Subtype.val_injective.comp p.injective, inject, edge⟩
   obtain ⟨i, _, nine, ⟨e⟩⟩ := ProfileGeometry.nine roots join exclude d actual

@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T09:08:00Z",
+  "updated_at": "2026-12-05T09:48:00Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -30,7 +30,7 @@
   "upstream_pr": null,
   "continuation": "Scheduled W50 research may resume under the same guarded logical ownership. Confirm branch head and registry before writing.",
   "next_research": [
-    "Reconcile the existing signed seven-site intake and track #196887 for the four-site false-step review.",
+    "Monitor signed receipt 36282 and upstream main for the verified seven-site child, and track independent review of false-step issue #196887.",
     "Check for canonical acceptance of the reduction in PR #125812, then deconflict its proposed finite child before publishing the 5–8 theorem against its exact signature.",
     "Prove exhaustive nine- and ten-site geometric coverage. Check the intrinsic three-anchor, weighted quadratic-lattice, and two-field-plane extensions of the rational-plane theorem."
   ],
@@ -48,7 +48,7 @@
   "upstream_child": {
     "problem_id": "erdos-132.R1.H1.R2.H3.R1.H1",
     "target": "OMA.R_erdos_132_R1_H1_R2_H3_R1.H1",
-    "status": "READY_FOR_PUBLISH",
+    "status": "SUBMITTED",
     "submission": "submission/proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean",
     "sha256": "c585a407a66dbb8896c9ce0660fbead8a6eabcfbabc918ae588cfc00f92588e8",
     "lint": "receipts/seven-child-lint.json",
@@ -63,10 +63,15 @@
     "fork_verdict": "receipts/47489699575-fork-verdict.json",
     "raw_verdict": "receipts/erdos-132.R1.H1.R2.H3.R1.H1.json",
     "fork_check": "https://github.com/tharunekam/math-work/actions/runs/47489699575/job/145579369258",
-    "publish_route": "Existing signed CLI publisher. The integration returned HTTP 403 on upstream PR creation, GitHub compare returned HTTP 502, and exact-head lookup found no upstream PR.",
+    "publish_route": "Signed live submission via the standard project publisher.",
     "signed_publisher_intake": "https://github.com/tharunekam/math-work/pull/226",
     "intake_merge": "f53cfdaa658bfc5a80af325a048541c3c3e5e3e6",
-    "independent_review": "receipts/seven-child-review.json"
+    "independent_review": "receipts/seven-child-review.json",
+    "signed_receipt": "https://lefttosolve.com/r/36282",
+    "signed_submission": "https://lefttosolve.com/api/submissions/f33e8b473e6d4780e48d40d8",
+    "observed_file_state": "queued",
+    "receipt_file": "receipts/seven-signed-publication.json",
+    "canonical_landing": "unconfirmed"
   },
   "eight_site": {
     "target": "Erdos132.DiameterSeparation.two_rare_of_card_eight",
@@ -106,9 +111,12 @@
       1,
       2,
       3,
-      4
+      4,
+      5,
+      6,
+      7
     ],
-    "checked_six_theorems": 3023,
+    "checked_six_theorems": 4835,
     "terminals_job": "https://github.com/tharunekam/math-work/actions/runs/47500099635",
     "positive_terminal_maps": {
       "status": "KERNEL_VERIFIED",
@@ -123,17 +131,21 @@
       "excluded": 54,
       "retained": 54,
       "receipt": "receipts/joined5359-kernel.log"
-    }
+    },
+    "profile_reconstruction": "receipts/profile-reindex-kernel.json",
+    "ten_extension_budget": "All 880 candidate count vectors and all 1,048,576 direct edge assignments exclude ten-site extensions of the four nine-site models in independent enumeration. Kernel and geometric composition in progress."
   },
   "claim_expires_at": "2026-12-05T10:30:19Z",
   "claim_checkpoint_commit": "c889ca4f09087967b8f90919047e76318456bd22",
   "number_field_research": "dyadic-bichromatic-diameters.md gives the mathematical log2(n) bound for rational planar coordinates, up to similarity. Formal proof and unrestricted real-coordinate cases remain open.",
   "four_colour_kernel": {
-    "status": "235_KERNEL_VERIFIED",
+    "status": "5070_KERNEL_VERIFIED",
     "source_commit": "0b2d8c6dcb92aab9053d932fb61f0fd1c58177f1",
     "receipt": "receipts/four-colour-235-verified.json",
     "run": "https://github.com/tharunekam/math-work/actions/runs/47493440714",
-    "coverage": "All 233 five-site exclusions, the four-site monochromatic base, and the seven-site exclusion verified. The six-site set of 4835 identities has an independent job."
+    "coverage": "235 four-, five- and seven-site exclusions and all 4,835 six-site obstruction identities kernel-verified. The exact name set matches all 4,835 forbidden six-site catalogue entries.",
+    "six_site_source": "5a14e34a7c2991e0cd0415d7e8148738502bbf57",
+    "six_site_receipt": "receipts/four-colour-six-complete.json"
   },
   "followup_runs": {
     "six_site_identities": 47494505121,
@@ -200,5 +212,19 @@
     "receipt": "receipts/direction-incidence-kernel.json",
     "status": "KERNEL_VERIFIED",
     "scope": "Abstract bound |A| ≤ (D−1)^2. The concrete Euclidean application is being checked separately."
+  },
+  "eisenstein_family": {
+    "status": "KERNEL_VERIFIED",
+    "size": "3 * 2^m",
+    "rare_distances": "at least m+1",
+    "sparser_distances": "at least m distances have unordered multiplicity at most 2^m",
+    "receipt": "receipts/eisenstein-euclidean-profile.json",
+    "job": "https://github.com/tharunekam/math-work/actions/runs/47505013358/job/145627206073"
+  },
+  "two_ring_evidence": {
+    "commit": "6ccc5f0f883ae25de8978fbf1b6d3a56cdf3abd7",
+    "replayed_exact_palette_cases": 6240,
+    "additional_subset_instances": 118428596,
+    "status": "EXACT_COMPUTATIONAL_EVIDENCE"
   }
 }
