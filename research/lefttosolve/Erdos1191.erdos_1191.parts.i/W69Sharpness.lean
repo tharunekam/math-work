@@ -66,6 +66,7 @@ theorem digitsOf_isContextFree :
       rw [mark_eq]
       positivity
     · change w = (Nat.digits 3 x).reverse.map ternaryDigit
+      change (Nat.digits 3 x).reverse = List.map Fin.val w at he
       rw [he, map_val_ternaryDigit]
   · rintro ⟨x,hx,_,rfl⟩
     have hw : (Nat.digits 3 x).reverse ∈ W69Grammar.grammar.language := by

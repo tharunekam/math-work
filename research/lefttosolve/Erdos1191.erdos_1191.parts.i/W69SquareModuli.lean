@@ -45,6 +45,7 @@ theorem squareResidues_card_mul {m q : ℕ} (hm : 0 < m) (hq : 0 < q) (hc : m.Co
   · intro z hz
     obtain ⟨r,_,rfl⟩ := Finset.mem_image.mp hz
     apply Finset.mem_product.mpr
+    change (r*r%(m*q))%m ∈ squareResidues m ∧ (r*r%(m*q))%q ∈ squareResidues q
     rw [Nat.mod_mod_of_dvd _ (Nat.dvd_mul_right m q), Nat.mod_mod_of_dvd _ (Nat.dvd_mul_left q m)]
     exact ⟨square_mod_mem hm r, square_mod_mem hq r⟩
   · intro x hx y hy he
