@@ -21,7 +21,7 @@ set_option maxRecDepth 100000
 blocks=[hex(sum(v<<(22*j) for j,v in enumerate(negative[i:i+64]))) for i in range(0,len(negative),64)]
 common=pre+f'\ndef positives : List Nat := {seq(positive)}\ndef keyBlocks : Array Nat := #{seq(blocks)}\n'+'''
 def readKey (i : Nat) : Nat :=
-  (((keyBlocks[i/64]?.getD 0) >>> (22*(i%64))) % 4194304
+  ((keyBlocks[i/64]?.getD 0) >>> (22*(i%64))) % 4194304
 
 def keyAt (i : Nat) : Nat := readKey (i%10561)
 
