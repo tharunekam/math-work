@@ -174,7 +174,7 @@ theorem pair_decimal (k x : Nat) (h : 2*x < 10^(k+2)-2) :
 #print axioms pair_decimal
 
 include w0 step in
-private theorem prefix_envelopes (k y : Nat) (h : y ≤ peak k) :
+theorem prefix_envelopes (k y : Nat) (h : y ≤ peak k) :
     w y ≤ 4*9^k ∧ w (2*y) ≤ 8*9^k ∧ w (2*y+1) ≤ 9*9^k := by
   induction k generalizing y with
   | zero =>
