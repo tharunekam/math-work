@@ -1,0 +1,66 @@
+name: W113 Vega13 helper checks
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - .github/workflows/w113-vega13-helpers.yml
+      - research/math-fleet/workers/w113/**/*.lean
+permissions:
+  contents: read
+jobs:
+  lean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w113
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          curl -fL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$RUNNER_TEMP/lean.tar.zst"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $RUNNER_TEMP/lean.tar.zst" | sha256sum --check
+          tar --zstd -xf "$RUNNER_TEMP/lean.tar.zst" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/lean.tar.zst"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Restore exact Mathlib artifacts
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile individual research lemmas and retain each verdict
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          mkdir -p ../results
+          lean --version > ../results/toolchain.txt
+          git -C ../evidence rev-parse HEAD > ../results/evidence.txt
+          git rev-parse HEAD > ../results/formal.txt
+          git -C .lake/packages/mathlib rev-parse HEAD > ../results/mathlib.txt
+          status=0
+          for src in "$GITHUB_WORKSPACE"/evidence/research/math-fleet/workers/w113/*/*.lean; do
+            name=$(basename "$src" .lean)
+            sha256sum "$src" >> ../results/inputs.txt
+            rc=0
+            lake env lean "$src" > "../results/$name.log" 2>&1 || rc=$?
+            printf '%s\n' "$rc" > "../results/$name.exit"
+            cat "../results/$name.log"
+            if test "$rc" != 0; then status=1; fi
+          done
+          exit "$status"
+      - name: Preserve individual helper receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-helper-receipts-${{ github.sha }}
+          path: results/
+          if-no-files-found: error
