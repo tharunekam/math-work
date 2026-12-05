@@ -5,7 +5,6 @@ on:
     paths:
       - 'research/math-fleet/workers/w99/assembly/Erdos1052*.lean'
       - 'research/math-fleet/workers/w99/leaf13/candidate/*.lean'
-      - '.github/workflows/w99-exponent-seven.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -90,6 +89,20 @@ jobs:
           set -euo pipefail
           export OMA_FC="$GITHUB_WORKSPACE/formal"
           out="$GITHUB_WORKSPACE/results"
+          export W99_LAKE="$(command -v lake)"
+          export W99_COMPILER_LOG="$out/compiler.jsonl"
+          mkdir -p "$RUNNER_TEMP/w99-log"
+          cat > "$RUNNER_TEMP/w99-log/lake" <<'CAPTURE'
+          #!/usr/bin/env bash
+          set -o pipefail
+          if [[ ${1:-} == env && ${2:-} == lean && ${3:-} == --json ]]; then
+            "$W99_LAKE" "$@" | tee "$W99_COMPILER_LOG"
+            exit $?
+          fi
+          exec "$W99_LAKE" "$@"
+          CAPTURE
+          chmod +x "$RUNNER_TEMP/w99-log/lake"
+          export PATH="$RUNNER_TEMP/w99-log:$PATH"
           rc=0
           bash tools/check.sh "proofs/$ID.lean" "$out/verdict.json" > "$out/stdout" 2> "$out/stderr" || rc=$?
           echo "$rc" > "$out/exit"
