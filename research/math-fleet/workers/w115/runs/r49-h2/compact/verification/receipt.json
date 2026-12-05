@@ -1,0 +1,78 @@
+{
+  "status": "passed",
+  "scope": "Independent pinned Lean kernel replay of the small and large finite exclusions",
+  "source_commit": "70345c8d4d0694364bf19bd260be4017b064827d",
+  "lean_version": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "inputs": [
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/model/Phantom.lean",
+      "sha256": "ea36da02388b85bae35d127f2b7aad4b3e94cddf793373a93f8cd86e1e77c04f"
+    },
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/search/WitnessTable.lean",
+      "sha256": "7f24acdec095cab502c874eed2d0cf70131e44fd98e200b4ed226357a7d2ffd1"
+    },
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/compact/WindowDefs.lean",
+      "sha256": "e81a56e9980965e9ddde03ad0191c0c6fca6c7cf4bd244c103909d4e83e25ed2"
+    },
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/compact/Traversal.lean",
+      "sha256": "e772243f4eb6fd7ce6f6f49acc6afb2571d714f71d109418e8cfa9e00309b41e"
+    },
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/compact/Small.lean",
+      "sha256": "b441f505a3d976d03d679702f0154bd11960c10e0e5efee09b4cba1bcf885e22"
+    },
+    {
+      "path": "research/math-fleet/workers/w115/runs/r49-h2/compact/Large.lean",
+      "sha256": "8cef5e7c282ce5452dd251b31baf139ab0f5a540b7bbedbec898b4ecc2df64d0"
+    }
+  ],
+  "small": {
+    "prefixes": 183,
+    "regions": 9,
+    "root": "W115Phantom.smallImpossible0",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 2.28,
+    "peak_rss_kib": 1825280
+  },
+  "large": {
+    "prefixes": 10351,
+    "regions": 147,
+    "modules": 37,
+    "regions_per_module": 4,
+    "regions_in_final_module": 3,
+    "exited_successfully": 37,
+    "root": "W115Phantom.largeImpossible0",
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "elapsed_seconds_sum": 1215.9,
+    "peak_rss_kib": 2950196
+  },
+  "recorded_commands": [
+    "lean -j1 -o Small.olean Small.lean",
+    "lean -j1 -o LargeShardNNN.olean LargeShardNNN.lean (one invocation per generated module in order 000 through 036)"
+  ],
+  "reproduction": "Within the pinned Mathlib environment use lake env python3 /absolute/path/to/replay.py /path/to/math-work /empty/work/directory. Keep receipt.json beside replay.py.",
+  "raw_logs": {
+    "small.log": "095026e6fcada3c4c894fe72565a322d62cf4f4c3ed44fb0b23acc1362bf39d4",
+    "large-shards.log": "5ad09c81d73fd25c7ee9aafcb5ac0df14c3dde2e03b3b7a8cad5593da72b5deb",
+    "large-root.log": "9a06456ec8dd811d0ecaebd68ced1b71703f90f66f60d7ef70e5cda6a4d4c9f0"
+  },
+  "large_log_columns": [
+    "source",
+    "exit",
+    "elapsed_seconds",
+    "running_max_child_peak_rss_kib"
+  ],
+  "large_compiler_stdout_stderr": "The first 36 modules emitted no output. large-root.log reproduces the final module output."
+}
