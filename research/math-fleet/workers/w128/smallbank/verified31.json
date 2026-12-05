@@ -1,0 +1,241 @@
+{
+  "verification": "Local replay with Lean 4.33.1 kernel, one process per module",
+  "scope": "Four-term-arithmetic-progression-free subsets of intervals. The table gives exact maximum cardinalities for every length from 1 through 31.",
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "command": "lean -j1 -o build/<module>.olean <module>.lean, with LEAN_PATH containing compiled transitive imports listed below",
+  "rows": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      10,
+      8
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      12,
+      8
+    ],
+    [
+      13,
+      9
+    ],
+    [
+      14,
+      9
+    ],
+    [
+      15,
+      10
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      17,
+      11
+    ],
+    [
+      18,
+      11
+    ],
+    [
+      19,
+      12
+    ],
+    [
+      20,
+      12
+    ],
+    [
+      21,
+      13
+    ],
+    [
+      22,
+      13
+    ],
+    [
+      23,
+      14
+    ],
+    [
+      24,
+      14
+    ],
+    [
+      25,
+      15
+    ],
+    [
+      26,
+      15
+    ],
+    [
+      27,
+      16
+    ],
+    [
+      28,
+      17
+    ],
+    [
+      29,
+      17
+    ],
+    [
+      30,
+      18
+    ],
+    [
+      31,
+      18
+    ]
+  ],
+  "coverage": "FourTermInterval.SmallBank.covers31 proves that the ordered keys of rows31 are exactly List.range' 1 31.",
+  "theorem": "FourTermInterval.SmallBank.exact31 proves both an upper bound for every selector and a matching progression-free witness at every row.",
+  "length31_derivation": "FourTermInterval.Endpoint.shorter transfers FourTermInterval.AffineCover.Compact32.upperBound from 32 to 31. SmallBank.attained31 matches that cap.",
+  "witnesses": "https://oeis.org/A003003/a003003_1.txt",
+  "anchor_search_tree_counts": {
+    "7": {
+      "split": 2,
+      "packing": 3
+    },
+    "14": {
+      "split": 12,
+      "packing": 13
+    },
+    "16": {
+      "split": 35,
+      "conflict": 6,
+      "packing": 30
+    },
+    "20": {
+      "split": 123,
+      "conflict": 23,
+      "packing": 101
+    },
+    "22": {
+      "split": 217,
+      "conflict": 51,
+      "packing": 167
+    },
+    "26": {
+      "split": 519,
+      "conflict": 108,
+      "packing": 412
+    },
+    "29": {
+      "split": 536,
+      "conflict": 125,
+      "packing": 412
+    }
+  },
+  "axiom_output": [
+    "'FourTermInterval.SmallBank.Certified26.upper26' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified29.upper29' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified7.upper7' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified14.upper14' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified16.upper16' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified20.upper20' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.Certified22.upper22' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.sound25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.exact25' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.sound30' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.exact30' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.upper31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.sound31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.exact31' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'FourTermInterval.SmallBank.attained30' depends on axioms: [propext, Quot.sound]",
+    "'FourTermInterval.SmallBank.attained31' depends on axioms: [propext, Quot.sound]"
+  ],
+  "sha256_by_worker_relative_path": {
+    "EndpointReduction.lean": "8b3f33be6b7193805d701fb7fd4db9509e31c1a51681b4560f06568a3d355579",
+    "IntervalMonotone.lean": "65b242c536cf2b27f894ef593b7583a0fe9c21fbabce4ee951ff03d2c6d81cad",
+    "IntervalSearch.lean": "6066b642d33231eb77bc2e019f324bfe55d0a68ef4f9f44e88a8a1c6f47dce9f",
+    "SpanBounds.lean": "f0a76c469740f89d6ea3cb03ddb043b1b86e77ded9164d5994c0f11a96e7b19c",
+    "Verified18.lean": "66494d0a3dbb95186dd2891e52f3f08561ce4cc9bde04d29c4800c78c6cfb568",
+    "adaptive/AffineCover.lean": "25264bb9b6a038d7f2ea9fa72044578066466ffe7e873596cf4d3b5796d89448",
+    "adaptive/Compact32/Compact32.lean": "45671291d82a237ec9a1ce0fdc18ea68d36932901c758f340ae302f209ac63cb",
+    "adaptive/Compact32/Compact32Part000.lean": "a8ba7c226eb562e82f4375a34c87b31739ecd4be08bb22a8d6a2c67446ebf99a",
+    "adaptive/Compact32/Compact32Part001.lean": "4985768574d46905947acf509e562b84b08460c2f919e593d4bdc61c3db548a2",
+    "adaptive/Compact32/Compact32Part002.lean": "52d2b361bd9eeacc87ef8eed9836fb50f9ce597649968121345563516324dafc",
+    "adaptive/Compact32/Compact32Part003.lean": "143f0aad187e4131eaa2212bc5698031308f58ec35170c5b13ac2a31d335016e",
+    "adaptive/Compact32/Compact32Part004.lean": "edb0f82771c6f0b7733011a4643062a76ea0706c15277b532d99a3cb201499b2",
+    "adaptive/Compact32/Compact32Part005.lean": "bd7bde857ac77490486c69deb2b3a58ed24cf38191a6c82c1556b5eef58fa36e",
+    "adaptive/Compact32/Compact32Part006.lean": "89baa2c1ce0c3ef610f070d2fda5fe49cf84ea65f8c533249771acbbfddf84bf",
+    "adaptive/Compact32/Compact32Part007.lean": "5f388660e55cb9d0a702883fce8313679913f2b07b4c9cb0b5bd537bedeb7244",
+    "adaptive/Compact32/Compact32Part008.lean": "8279513a725de6ec280b9e7dd6f214d2f52605cac581ed85a27ecce9295f7815",
+    "adaptive/Compact32/Compact32Part009.lean": "4c97781cac55f3bbd1a7d2e640b98a281588bf3a14feba4dd654f0a645893bc5",
+    "adaptive/Compact32/Compact32Part010.lean": "b316df2d0cbc1a5c064accf421be5fbe667b86cf54478447f5011e80c1d8db75",
+    "adaptive/Compact32/Compact32Part011.lean": "5daa775a062ce532025f89a7635d146c8f5896f06a8fc7b294ec3cd0b7bfd58a",
+    "adaptive/FastCover.lean": "96fe52864be1957018ff8f638eb72799a91492c94d1b19de54b8ea6d766014d1",
+    "adaptive/ShardedCover.lean": "e3e32cd55bdd0e3f532208f54c4bf80790a4296a7b92876f7f8360057dada299",
+    "adaptive/VerifiedBank.lean": "90191c07bdba05d7a93b758e3f2d0c1ae86be253b3c7b501966e904f0f27cb2c",
+    "cert/Certified24.lean": "1fe8cd10b1477837900c44b0b266b81561264fb950c8e817f094756c72362b6b",
+    "cert/Certified30.lean": "6adc054d42ea77628988b220dfdb317cb5214bf2bac0b136054f17a8f28df219",
+    "cert/PackingCheck.lean": "7cad0a8f52f27178ca0091a7691298eaaee6a87d239b634442128810f49f96a9",
+    "smallbank/SmallAnchor26.lean": "4ff3d99d253746c516f84d36ef09edd574967eec2d2a36358988b3ff31d77f3b",
+    "smallbank/SmallAnchor26Part00.lean": "11a262177191f256fbc2a51b1fd766bd893b95cab1d073b07c7805d67e8e9a93",
+    "smallbank/SmallAnchor26Part01.lean": "0dacd8c2790a18d9b608bc260b7c5995d2390d3b87dbfdb1b9620fa50d2c9f8e",
+    "smallbank/SmallAnchor26Part02.lean": "c62c706b77ad95a3cdf75f53e76ac75b2f3cbd1d523d7c8438f2f0c937e957f0",
+    "smallbank/SmallAnchor26Part03.lean": "974582b4f08b6b169c5367700f5e546791e76919f175fa80545495f9338d9795",
+    "smallbank/SmallAnchor26Part04.lean": "8a79a624b24f6f7564847331686b11a0407cbd7d73af383049f8bd4632867e8f",
+    "smallbank/SmallAnchor26Part05.lean": "00de2fd3acfa806ea1122921651d8213b7cdbf1aa0b95afe42dd7dec8b6f9113",
+    "smallbank/SmallAnchor29.lean": "1880d659901319c2feff07b2830216a2dc5cd9c437e7e5f82105f53a3db5121c",
+    "smallbank/SmallAnchor29Part00.lean": "d13fe3b8a483fb50797bf3181279f8864c02f986bd007dfe0655f27705072376",
+    "smallbank/SmallAnchor29Part01.lean": "2e1bac21de55bbe261829dd1d1e84e974423634c4d0cd2409e331be90138c092",
+    "smallbank/SmallAnchor29Part02.lean": "61000ec5217cbb53f6b4b50fca35d0a6550644663c9bad7498cf0a1183b7d7ba",
+    "smallbank/SmallAnchor29Part03.lean": "9dd711b13d04926be6e107a399e9aacd7f9e17574b9fcd5833216ef45cf1e51c",
+    "smallbank/SmallAnchor29Part04.lean": "cdde06b3fac38cd873101026d9f3d615bf32c2258f3de3968bfeed6ad8a5f479",
+    "smallbank/SmallAnchor29Part05.lean": "48961bfa8f15a6287dee7e6a94562b5139ad6cd02bb351e99dd1d3b02b1bc1ea",
+    "smallbank/SmallAnchor29Part06.lean": "68e657d6c9dd3494f4b98d6ea9324909a9d996f9649f82a9af404802b5ffc4e5",
+    "smallbank/SmallAnchors22.lean": "3310b3c5a6820e52ddecb461862f7f0627b16d7084b2cda56c0bbdd630ebcdfc",
+    "smallbank/SmallBank25.lean": "48f193ec4417c40224ff4e44b4244a2f1b79889025a21949f7cd77879adfca83",
+    "smallbank/SmallBank30.lean": "dfa664d830103e2b9f349816ddd460e4f814fc988fffd4356c644cd1cea02047",
+    "smallbank/SmallBank31.lean": "bd5edc94cd2a0b38a5074898b2ec55ac892c7f48e932325e37c298d2892ae8cd",
+    "smallbank/SmallBankBranches.lean": "b36f77fc3813cd79a30cd920dc91c67df4b8f7e30e475c3f43c0ad86e86a92ae",
+    "smallbank/SmallBankData.lean": "7eb253bbec42cfeaad48c011c30c4804f1e27a2f395b030889b3d5279c478d76"
+  },
+  "generator_sha256": {
+    "smallbank/generate_anchors.py": "d71df7c8d81ad1dff076f84148a0b3359cf46718970d64d93a908c2c30b8b0f8",
+    "cert/generate.py": "c7a66eff4562b1c0da2d70761f1ae0b0e7df0bf01a034bee884724011e7654a3"
+  }
+}
