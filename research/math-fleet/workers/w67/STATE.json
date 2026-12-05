@@ -401,7 +401,7 @@
     "old_sha": "36d66cd0e5a7eb060e859763f07dc4a046d1c18c",
     "readback_sha": "a9231a88cf5b497d02feb8c5de7419bd8d430865"
   },
-  "updated_at": "2026-12-05T19:46:50.283Z",
+  "updated_at": "2026-12-05T20:15:17.779Z",
   "worker": "w67",
   "new_problem_cleanup": {
     "installed_prior_receipts": 3,
@@ -447,10 +447,10 @@
       47523657642
     ],
     "latest_math_checkpoint": {
-      "commit": "7a557757c8f1e4646e84c7e714b213cce454afdb",
-      "file": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/README.md",
+      "commit": "9ab83ec1b72f9ebc6d88fcd06df230f56eb10540",
+      "file": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/regular-case/README.md",
       "status": "IN_PROGRESS",
-      "latest_formal_source": "3aef872d7a82b0ada3baacde98e983cd120a8bd6"
+      "latest_formal_source": "3145dd5c953f8a6190d5d5d4459a460c5be8a74b"
     },
     "independent_continuation": {
       "most_recent_commit": "48688ca1e72286768dec82d13467b84d7efc2c71",
@@ -606,10 +606,12 @@
         "max_codegree_proved_before_s13_cohort": 13,
         "s13_full_core_replay": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/n19/marked-high-degree/s13-full-independent.json",
         "s13_172_source_cohort": "Audited in full, including 224 labelled 172-edge cases. No admissible extension.",
-        "s12": "131-edge internal case excluded. Higher internal counts remain.",
+        "s12": "131 and 132 internal edges both excluded. All 196 remaining maximum-six boundary classes at 132 closed by independently replayed exact integer inequalities. The internal size is at least 133.",
         "maximum_codegree": 12,
         "s13_manifest": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/seventeen-low/s13/manifest.json",
-        "s12_131": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/seventeen-low/s12/internal131-receipt.json"
+        "s12_131": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/seventeen-low/s12/internal131-receipt.json",
+        "s12_132": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/seventeen-low/s12/s12-132-stars-manifest.json",
+        "s12_133_job": 47564218632
       }
     },
     "active_verification": {
@@ -698,6 +700,7 @@
       "11": "732/1331",
       "12": "960/1728 = 5/9",
       "13": "1212/2197",
+      "15": "1875/3375 = 5/9",
       "method": "independent native censuses and orientation algorithms",
       "weighted_seven_uniform_winners": "All 173 direction assignments over three fixed ordinary representatives have supremum attained at 5/9 for arbitrary weights.",
       "weighted_receipt": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/verification/seven-uniform-winners-and-row8984.json",
@@ -741,11 +744,26 @@
         }
       },
       "fourteen": {
-        "status": "All 219-edge cases at score 506 excluded. Direct 220-edge test excludes every supplied 286 representative. Universal 220 coverage and low-degree cut for E218,A70 under study.",
         "lower": "1515/2744",
-        "remaining_218": "70 arcs, minimum ordinary degree ≥46",
-        "data": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/results.json",
-        "commit": "7a557757c8f1e4646e84c7e714b213cce454afdb"
+        "upper": "1518/2744",
+        "census": "The 286 supplied 220-edge ordinary types are distinguished by deletion-degree sequences; completeness attributed to Markström.",
+        "residual": "Only E218,A70 with all ordinary degrees ≥46 and h≥3 additional missing triples can exceed balanced.",
+        "sparse_cuts": "Every induced 12-set has ≤133 and every induced 11-set ≤100 ordinary triples.",
+        "regular_case": "Six nonfork holes: 146 possible hypergraph shapes, 86 excluded, 60 remain.",
+        "proof": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/blank-pseudoforest.md",
+        "additional": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fourteen/sparse-induced-subsets",
+        "candidate_kernel": 47563675340
+      },
+      "fifteen": {
+        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-fifteen/RESULT.md",
+        "scope": "Finite mathematical proof using the attributed historical ordinary census; all 50,625 construction quadruples checked.",
+        "conditional_lean_run": 47562560483
+      },
+      "sixteen": {
+        "balanced": "2265/4096",
+        "upper_5_9_open_only": "E=334,A≥91",
+        "excluded_335": 958,
+        "source": "research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/uniform-sixteen/RESULT.md"
       }
     },
     "multipartite_fdf": {
@@ -769,6 +787,14 @@
       "merge": "5ea28e5196b39c157baee507774d88d6b9fc726a",
       "path": "cleanup/historical-fleet-landing-receipts-20261205/verified-seven-176712-to-178562.json",
       "count": 7
+    },
+    "independent_latest_five_clique": {
+      "n": 11,
+      "r": 3,
+      "k": 5,
+      "ordinary_extremal": 136,
+      "scope": "Exhaustive native proof and matching witness. Catalogued root remains open.",
+      "commit": "c74fec1582bf976d36c139beb784e4f4993337ca"
     }
   }
 }
