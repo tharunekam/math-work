@@ -4,12 +4,20 @@ on:
     branches: [research/math-fleet/w104]
     paths:
       - '.github/workflows/w104-degree22-complete.yml'
-      - 'research/math-fleet/workers/w104/runs/degree22-census/**'
-      - 'research/math-fleet/workers/w104/runs/degree22-kernel/**'
-      - 'research/math-fleet/workers/w104/runs/gold-character/formal/**'
+      - 'research/math-fleet/workers/w104/runs/degree22-census/*.lean'
+      - 'research/math-fleet/workers/w104/runs/degree22-census/*.py'
+      - 'research/math-fleet/workers/w104/runs/degree22-kernel/generate.py'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/PackedWitness.lean'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/PackedArithmetic.lean'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/base11/BaseEleven.lean'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/base11/base11.csv'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/degree22/primitive.csv.gz'
+      - 'research/math-fleet/workers/w104/runs/degree44/base22.csv'
+      - 'research/math-fleet/workers/w23/runs/20261204-a401119/formal/*.lean'
+      - 'research/math-fleet/workers/w23/runs/20261204-a401119/staged/115/*.lean'
 concurrency:
   group: w104-degree22-complete
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:

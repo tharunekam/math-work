@@ -5,10 +5,16 @@ on:
     paths:
       - '.github/workflows/w104-degree46-kernel.yml'
       - 'research/math-fleet/workers/w104/runs/degree46-kernel/check.py'
-      - 'research/math-fleet/workers/w104/runs/degree46-finished/witnesses-*.csv'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/witnesses-0.csv'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/witnesses-1.csv'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/survivors-0.csv'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/survivors-1.csv'
+      - 'research/math-fleet/workers/w104/runs/degree46-finished/verify_finished.py'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/PackedWitness.lean'
+      - 'research/math-fleet/workers/w104/runs/gold-character/formal/PackedArithmetic.lean'
 concurrency:
   group: w104-degree46-original-witnesses
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
