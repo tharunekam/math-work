@@ -1,0 +1,26 @@
+# A sharp lower bound on the top deficit from missing faces
+
+Write k=m−n and r=binom(m−1,n)−f_n(X) for an acyclic n-dimensional input. Work over F₂. If q distinct (n−d)-element sets are absent, with 1≤q≤k and 0≤d<n, then
+
+    r ≥ Σ_{i=0}^{q−1} binom(k+d−1−i,d)
+      = binom(k+d,d+1) − binom(k+d−q,d+1).
+
+Here all binomial coefficients outside the ordinary range are zero. This is an estimate in literal simplex coordinates. It is sharp simultaneously for every q≤k when k≥2 and 2≤n−d. Missing singletons are excluded by the registered full-vertex hypothesis. The d=0 result includes the elementary independence of up to k missing physical ridge coordinates. The d=1 case reads r≥qk−binom(q,2).
+
+## A rank witness at each new missing face
+
+In the complete (n−1)-skeleton the binary cycle space Z has dimension binom(m−1,n), by the cone basis. The f_n(X) independent boundaries of the old top faces span a subspace of codimension r. Every coordinate functional on an n-ridge containing a missing face vanishes on this subspace. The span of all such evaluations on Z has dimension at most r.
+
+Order the selected missing faces s_0,…,s_(q−1). At step i, choose a vertex x_j∈s_j minus s_i for each j<i, possible since the missing faces are distinct and equally large. Let U be the set of vertices outside s_i other than all these chosen vertices. Its size is at least k+d−i. Test on boundaries of the literal (n+1)-simplices s_i∪T, where T ranges over (d+1)-sets in U. Every earlier evaluation vanishes on all these test cycles, since the earlier missing face contains an excluded vertex. The evaluations at n-sets s_i∪D for d-sets D⊆U, on these same cycles, form the ordinary augmented simplex incidence matrix between d-sets and (d+1)-sets on U. Its rank is binom(|U|−1,d): for any fixed u∈U the boundaries with u in T span by coning and are independent on the rows avoiding u. This includes d=0, when the augmentation has rank one. The new group of functionals therefore adds at least binom(k+d−1−i,d) dimensions, regardless of earlier intersections. Summation proves the estimate.
+
+## Extremizers on the original vertices
+
+Fix an apex a, a common (n−d−1)-set E not using it, and q distinct ordinary vertices outside E and a. On the nonapex ground take the full (n−1)-skeleton with all cofaces of the q minimal nonfaces E∪{i} removed; form its cone from a. This is acyclic, has all m vertices, and for k≥2, E nonempty contains surviving n-dimensional facets by taking a base n-set avoiding one member of E. Exactly q of its (n−d)-sets are absent. The number of removed old cone columns is the number of (d+1)-subsets of the k+d available vertices outside E and a which meet the distinguished q vertices. This is exactly the displayed difference. In particular one absent (n−2)-set can occur at deficit binom(k+1,2) when n≥4. The thresholds below concern a sufficient construction on every input, not failure of completion at equality.
+
+## A quadratic range for completing the lower skeleton
+
+If r<binom(k+1,2), every (n−2)-element set is present (the case d=2,q=1), and at most k−1 (n−1)-sets are missing (d=1,q=k). Where these degrees are below the registered nonempty-face convention the corresponding lower condition is immediate. Any such missing (n−1)-set e has k+1 possible n-set cofaces. Every other missing (n−1)-set blocks at most one, since the union of two distinct sets of that size can lie in at most one n-set. Thus there is a coface containing e and no other missing facet. Its lower faces are present, and the coface itself is absent. Add this literal elementary pair. Repeating eventually gives the complete (n−2)-skeleton by elementary expansions, preserves every old top face, and does not add n-dimensional faces.
+
+If also r≤4k−4 and k≥3, the entire registered extension follows by **single-ridge elementary expansions**. After the lower preparation the number of missing n-ridges is exactly r by relative exactness or Euler. Their complementary k-set boundary columns are binary independent: the boundary of each missing n-ridge can be filled on the old (n−2)-skeleton by acyclicity, hence each missing coordinate can be read independently on a full integral cycle. The table of these readings on boundaries of all actual top facets is the transpose of the binary physical boundary of the complementary k-sets. By [ClosedUniformLayers.md](ClosedUniformLayers.md), every nonempty subfamily has a free (k−1)-ridge when r≤4k−4. Dualizing its single incidence gives exactly one missing n-ridge in a real (n+1)-face. Continue these elementary pairs until the skeleton is complete. In particular k≥6 guarantees this elementary method throughout r≤4k−4. Earlier work obtained a general physical completion in that range by selecting a dual minor; this strengthens the construction there.
+
+The accompanying replay builds full binary cone coordinates, ranks every missing n-ridge evaluation, and checks 70 explicit extremal instances on eight through eleven vertices. The broader relation between face vectors and homology is classical; see Björner and Kalai, *An extended Euler–Poincaré theorem*, Acta Mathematica 161 (1988), [article](https://doi.org/10.1007/BF02392300). The calculation above gives physical test cycles and an elementary route to the registered lower skeleton. The unrestricted problem remains open.
