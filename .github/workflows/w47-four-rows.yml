@@ -18,7 +18,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 87b4706f12fa9fb8fb00bd2b03e471ce466eeab8
+          ref: 925a416bc2b12ae9ac2255be2530abf7a9fdc097
           path: research-checkout
           persist-credentials: false
           sparse-checkout: |
@@ -26,10 +26,11 @@ jobs:
       - name: Check the two independent covering searches and stage the Lean declarations
         run: |
           set -euo pipefail
-          test "$(git -C research-checkout rev-parse HEAD)" = 87b4706f12fa9fb8fb00bd2b03e471ce466eeab8
+          test "$(git -C research-checkout rev-parse HEAD)" = 925a416bc2b12ae9ac2255be2530abf7a9fdc097
           mkdir -p packet results
           base=research-checkout/research/math-fleet/workers/w47/runs/a154258
           node "$base/index-obstructions/two-ordinary-rows/verify-four-rows.mjs" | tee results/four-rows.log
+          node "$base/index-obstructions/two-ordinary-rows/verify-odd-four-eleven.mjs" | tee results/odd-four-eleven.log
           node "$base/index-obstructions/two-ordinary-rows/verify-ten-triples.mjs" | tee results/ten-triples.log
           cp "$base"/index-obstructions/two-ordinary-rows/{FirstSquareIndex,TwoOrdinaryRows,ThreeOrdinaryRows,FourOrdinaryRows}.lean packet/
           sha256sum packet/*.lean > results/source-sha256
