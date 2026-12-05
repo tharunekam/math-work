@@ -33,10 +33,15 @@ For the second line the final factor is $(m+1)(n-3)+4$. In the third line the fi
 
 For fixed $x\in(0,1/2)$, the ratio in (1) increases strictly in each of $m,n$. Its unique crossing $r_{m,n}$ therefore increases strictly in each dimension. The best uniform normalized zero-free open disk has radius $3r_{3,3}$, attained only at the $3\times3$ board. Here $r_{3,3}$ is the unique root in $(0,1/2)$ of $9r^3-16r^2+10r-2=0$. At $x=7/18$, the ratio is $2(11m-18)(11n-18)/441\ge 50/49$. Hence every board is zero-free on the **closed** normalized disk $|s|\le 7/6$. At $x=5/12$, the ratio is $(7m-12)(7n-12)/150$, at least $128/75$ when $m,n\ge4$. This sharper bound is the one used in the independent all-rectangles cumulant proof.
 
-If $m,n\to\infty$, then $r_{m,n}\to1/2$, since the ratio in (1) diverges at every fixed $x<1/2$. Writing $\delta=1/2-r_{m,n}$, equation (1) gives
+In fact the position of that zero has an explicit error bound for every rectangle. Set $a=1/2-1/m$, $b=1/2-1/n$, $\delta=1/2-r_{m,n}$, $D=mn\delta$, and $D_0=mn/[2(m-2)(n-2)]$. Rearranging (1) gives
 $$
- mn\delta=\frac{(1/2-\delta)^2}{2(1/2+\delta-1/m)(1/2+\delta-1/n)}\longrightarrow \frac12 .
+ \frac D{D_0}=(1-2\delta)^2\frac a{a+\delta}\frac b{b+\delta}.
 $$
-Consequently the first actual zero in unscaled physical coordinates is $mn/2-1/2+o(1)$, with no restriction on the aspect ratio provided both dimensions tend to infinity.
+These three factors belong to $(0,1)$. Their individual deficits from 1 are at most $4\delta$, $\delta/a$, and $\delta/b$. Since $a,b\ge1/6$, the deficit of their product is at most $16\delta$. Also $D_0\le9/2$ and $0<\delta<D_0/(mn)$. Thus the first zero in physical coordinates is
+$$
+ mn r_{m,n}=\frac{mn}{2}-\frac{mn}{2(m-2)(n-2)}+E_{m,n},
+ \qquad 0<E_{m,n}\le\frac{324}{mn}.
+$$
+When both dimensions tend to infinity this gives $mn/2-1/2+o(1)$. When $n\ge3$ is fixed and $m\to\infty$ it gives $mn/2-n/[2(n-2)]+O_n(1/m)$. The finite error estimate also covers rectangles with arbitrarily varying aspect ratio.
 
 Johan Wästlund, *Moment generating functions in combinatorial optimization: Bipartite matching*, §§4.1, 4.3–4.4, equations (36)–(39), (41), and Proposition 15, [arXiv:2602.07563](https://arxiv.org/abs/2602.07563). The independent all-rectangles cumulant argument in this research record uses the same published factor comparison.
