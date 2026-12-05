@@ -7,7 +7,7 @@
   "status": "IN_PROGRESS",
   "active_target": "mo-361229",
   "current_run_path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation",
-  "updated_at": "2026-12-05T08:20:13.299164+00:00",
+  "updated_at": "2026-12-05T08:39:45Z",
   "claim_path": "research/math-fleet/claims/w29.json",
   "prior_checkpoint": {
     "commit": "1bc0eec4c0c6a6f6218e1c68bdb83f166a466446",
@@ -2390,16 +2390,61 @@
       }
     },
     "registered_proof_layout": {
-      "source_commit": "f7ec2e2e407052a9ff3f801967361b423ee78db0",
+      "source_commit": "f8b2f1ce0eb497e0293201a359ef73123e9808c8",
       "files": 14,
       "levels": 4,
       "all_stock_lint_accepted": true,
-      "largest_file_bytes": 460449,
+      "largest_file_bytes": 460639,
       "prepublication_local_ancestor_fixtures": true,
       "upstream_stock_checker_initial_matrix": 47495891691,
       "unrestricted_research_compiler_run": 47495980427,
       "all_sources_compiled_together": false,
-      "proof_specific_stock_verdicts": {},
+      "proof_specific_stock_verdicts": {
+        "reductions/mo-361229.R1.lean": {
+          "run": 47496982369,
+          "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496982369",
+          "source_sha256": "5f0bedd8f1e60e793ecd2bc8941e350e437ba5ca8626f0be7751a4154189bdc3",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.json"
+        },
+        "proofs/mo-361229.R1.H1.lean": {
+          "run": 47496982369,
+          "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496982369",
+          "source_sha256": "d7d47f4abcd01836d1a0c0121f23323055198694dc6dc518d5f49f9751760935",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H1.json"
+        },
+        "reductions/mo-361229.R1.H2.R1.lean": {
+          "run": 47496982369,
+          "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496982369",
+          "source_sha256": "3bd5263d1f29b407c607645dfd260d187408a16d98fee02dd8722b660ae0a05a",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H2.R1.json"
+        },
+        "reductions/mo-361229.R1.H3.R1.lean": {
+          "run": 47496982369,
+          "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496982369",
+          "source_sha256": "d658223d3b4c2f6d5f10d036e5a1bf2b44d459e3138ec1a9f48d0efbe74971ad",
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "receipt": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/receipts/official-registration/47496982369/mo-361229.R1.H3.R1.json"
+        }
+      },
       "stock_checker_run": 47496982369,
       "root_type_sha256": "b671c6fe6e953dfb1940905fa1d75289cb277d9f0374d65fbf50393b326d3ba1",
       "native_research_ancestor_comparisons": {
@@ -2407,11 +2452,17 @@
         "charzero_reduction_and_component_comparison": 47495306301
       },
       "initial_stock_setup": "Two received packages exposed missing Lake hash files in frozen dependency trees. The current matrix builds the original canonical statement and dependencies before freezing them.",
-      "filing_layout_commit": "5e054fe39c03052893e6196fa3564034b7e7110f",
-      "static_lint_commit": "5a99ecb27541cbc08741c50db94f23f9a34932ac",
-      "deepest_exact_geometric_leaf_run": 47498286813,
-      "ancestor_reductions_native_run": 47495898663
+      "filing_layout_commit": "7ca5dd440cc954dba5a7685406bebbcc5b4813e7",
+      "static_lint_commit": "78b454d8edb51e3d35666f66888d075edd95be8e",
+      "deepest_exact_geometric_leaf_run": 47498825400,
+      "ancestor_reductions_native_run": 47495898663,
+      "stock_subset_runs": [
+        47498610210,
+        47499062252
+      ],
+      "filing_rehearsal_commit": "2a7fa7da0db78c02e556d996bd6d9cc7f4863c4c",
+      "first_batch_pr_draft_commit": "290fb0f51141da4aef9d2d03937f7137d17b6e12"
     }
   },
-  "next_action": "Inspect the eight-module unrestricted run 47495980427 and the fourteen official checker inputs with the exact specialized arithmetic parent. Correct remaining elaboration errors and verify the complete theorem before publishing the four dependent batches."
+  "next_action": "Read the running unconditional eight-module compiler, reconcile every current official parent and leaf receipt, and finish resolving the remaining formal obligations. The first wave has both official receipts. File the four Lean-only batches after complete proof verification and deconfliction."
 }
