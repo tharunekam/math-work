@@ -127,12 +127,12 @@ class FirstPass:
                 peaks[p] = peak
             self.fixed[presence].append((live.bit_count(), peaks))
 
-    def classify(self, period, state_gcd, fib, primes, large_powers):
+    def classify(self, period, state_gcd, fib, primes, large_powers, wildcards):
         pool = self.pools[period]
         presence = tuple(p in pool for p in SMALL)
         row_slacks = [count - sum(peaks[p] for p in pool if p not in SMALL)
                       for count, peaks in self.fixed[presence]]
-        minimum = min(row_slacks)
+        minimum = min(row_slacks) - wildcards
         remainder = strip(state_gcd, 2)
         for p in pool:
             assert remainder % p == 0
@@ -161,7 +161,7 @@ class FirstPass:
         return "wide", minimum, slots
 
 
-def bulk(period_table, limit=10000):
+def bulk(period_table, limit=10000, wildcards=0):
     table = json.loads(Path(period_table).read_text())
     fib = sequence(limit + 1)
     primes = sieve(TRIAL_LIMIT)
@@ -173,7 +173,7 @@ def bulk(period_table, limit=10000):
         if normalized_weight(period // gcd(period, 6)) <= 11 or 10080 % period == 0:
             continue
         state_gcd = gcd(fib[period], fib[period + 1] - 1)
-        outcomes = [s.classify(period, state_gcd, fib, primes, large_powers)
+        outcomes = [s.classify(period, state_gcd, fib, primes, large_powers, wildcards)
                     for s in sides]
         result.append((period, outcomes))
     return result
@@ -342,7 +342,7 @@ def exact_cover(size, rows, free):
     return {"relaxed_cover": feasible, "nodes": nodes, "capacity_cuts": cuts}
 
 
-def wide(periods):
+def wide(periods, wildcards=0, clipped=False):
     fib = sequence(max(periods) + 1)
     primes = sieve(TRIAL_LIMIT)
     powers = power_table(TRIAL_LIMIT + 1, fib[-1])
@@ -354,15 +354,15 @@ def wide(periods):
             remainder = strip(remainder, p)
         supports[d] = small, remainder
     for side in (0, 1):
-        values = samples(side, enlarged=True)
+        values = samples(side, enlarged=not clipped)
         edges = collision_edges(values, [r for _, r in supports.values()])
         for d, (small, remainder) in supports.items():
             rows, free, groups = grouped_rows(values, small, remainder, edges, d, fib, powers)
-            result = exact_cover(len(values), rows, free)
+            result = exact_cover(len(values), rows, free + wildcards)
             yield {"period": d, "parity": side, "shifts": len(values),
                    "largest_shift": str(values[-1]), "trial_primes": small,
                    "cofactor": str(remainder), "collision_groups": groups,
-                   "singleton_allowance": free, **result}
+                   "singleton_allowance": free, "extra_wildcards": wildcards, **result}
 
 
 if __name__ == "__main__":
@@ -371,15 +371,20 @@ if __name__ == "__main__":
     parser.add_argument("--limit", type=int, default=10000)
     parser.add_argument("--wide-only", type=int, nargs="+")
     parser.add_argument("--bulk-only", action="store_true")
+    parser.add_argument("--wildcards", type=int, default=0)
+    parser.add_argument("--clipped", action="store_true",
+                        help="Use only admissible shifts of size at most 9e18 in the direct pass.")
     options = parser.parse_args()
+    if options.wildcards < 0:
+        parser.error("The number of wildcards must be nonnegative.")
     if options.wide_only:
         periods = sorted(set(options.wide_only))
     else:
-        initial = bulk(options.period_table, options.limit)
+        initial = bulk(options.period_table, options.limit, options.wildcards)
         print(json.dumps({"bulk": initial}), flush=True)
         periods = [d for d, sides in initial if any(s[0] == "wide" for s in sides)]
     if not options.bulk_only and periods:
-        for result in wide(periods):
+        for result in wide(periods, options.wildcards, options.clipped):
             print(json.dumps(result), flush=True)
             if result["relaxed_cover"]:
                 raise RuntimeError("Unresolved cover relaxation")
