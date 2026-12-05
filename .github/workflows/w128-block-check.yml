@@ -1,0 +1,44 @@
+name: W128 finite progression certificates
+on:
+  push:
+    branches: ["research/math-fleet/w128"]
+    paths:
+      - ".github/workflows/w128-block-check.yml"
+      - "research/math-fleet/workers/w128/FourTermBlock*.lean"
+      - "research/math-fleet/workers/w128/SharpWitness90.lean"
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w128
+      - name: Check finite block bounds and 90-point sharpness witness with pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          pin=leanprover/lean4:v4.33.1
+          elan toolchain install "$pin"
+          lean +"$pin" --version | tee results/version.txt
+          for file in research/math-fleet/workers/w128/FourTermBlock*.lean research/math-fleet/workers/w128/SharpWitness90.lean; do
+            test -s "$file"
+            short=$(basename "$file" .lean)
+            sha256sum "$file" >> results/sources.sha256
+            lean +"$pin" "$file" 2>&1 | tee "results/$short.log"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: interval-blocks-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results
