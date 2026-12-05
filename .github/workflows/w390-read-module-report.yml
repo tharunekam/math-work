@@ -1,0 +1,55 @@
+name: Extract the bound registered diagnostics from the completed W390 repair
+'on':
+  push:
+    branches: ['research/math-fleet/w390']
+    paths: ['.github/workflows/w390-read-module-report.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  read:
+    runs-on: macos-15
+    timeout-minutes: 8
+    env:
+      SOURCE: research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2
+      CHECKED: 25c26866239313069de351829f92316bc63b094d
+      ARTIFACT: '15952651635'
+      DIGEST: e1f05ad0b718fc86ef9181a86db27459a39f8393220e98bb33cbdaf59ac2c13f
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CHECKED }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H2/candidate-binding.json'
+      - name: Read the actual per-module compiler and axiom outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CHECKED"
+          gh api "repos/tharunekam/math-work/actions/artifacts/$ARTIFACT" > metadata.json
+          jq -e --arg digest "sha256:$DIGEST" --arg head "$CHECKED" '.id == 15952651635 and .workflow_run.id == 47549192087 and .digest == $digest and .name == ("w390-repair-" + $head + "-1-1")' metadata.json
+          gh api "repos/tharunekam/math-work/actions/artifacts/$ARTIFACT/zip" > source.zip
+          echo "$DIGEST  source.zip" | shasum -a 256 -c -
+          python3 -I - <<'PY'
+          import json, os, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile("source.zip") as arch:
+              members = [p for p in arch.namelist() if p.rsplit("/",1)[-1] == "helper-receipt.json"]
+              if len(members) != 1:
+                  raise ValueError("Ambiguous module receipt")
+              receipt = json.loads(arch.read(members[0]))
+          if receipt["commit"] != os.environ["CHECKED"]:
+              raise ValueError("Wrong checked source revision")
+          binding = json.loads((Path(os.environ["SOURCE"])/"candidate-binding.json").read_text())
+          if binding["sha256"] != "8aff46d8c0e7852bb176bfb3776e22f45fed773852b7e4b230ec6bf3a8c74a53" or len(binding["modules"]) != 32:
+              raise ValueError("Wrong registered source")
+          print("W390_RECEIPT_START")
+          for module, sha in binding["modules"].items():
+              rec = receipt["files"][module+".lean"]
+              if rec["sha256"] != sha:
+                  raise ValueError("Module digest differs for " + module)
+              print(json.dumps({"module":module, **rec}, ensure_ascii=False, separators=(",",":")))
+          print("W390_RECEIPT_END")
+          PY
