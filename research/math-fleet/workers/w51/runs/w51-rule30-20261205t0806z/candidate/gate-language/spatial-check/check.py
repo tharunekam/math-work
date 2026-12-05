@@ -95,7 +95,10 @@ elif os.environ.get('W51_SCOPED_CHANGES')=='1':
         if any(n.startswith('W51Coverage') for n in seven):
             targets.extend(['W51CoveragePhysical','W51CoverageTrial'])
         if any(n.startswith('W51Three') for n in seven):
-            targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
+            if (base.parent/'seven-history'/'W51ThreePages.lean').is_file():
+                targets.extend(['W51ThreePhysical','W51ThreeDeadline'])
+            else:
+                targets.append('W51ThreeResult' if (base.parent/'seven-history'/'W51ThreeResult.lean').is_file() else 'W51ThreeCalibration')
         elif seven & {'W51EasternSynchronization','W51NineWitness'}:
             targets.append('W51NineWitness')
         elif any(not n.startswith(('W51Coverage','W51Memory')) for n in seven):

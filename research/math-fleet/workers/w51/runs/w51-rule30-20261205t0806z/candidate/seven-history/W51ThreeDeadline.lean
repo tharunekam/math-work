@@ -1,4 +1,4 @@
-import W51ThreePhysical
+import W51ThreeLower
 
 /-! Before age 3934, every singleton occurrence of history 8198
 has eastern triple white, white, black. Row-wide bit masks test every
