@@ -20,4 +20,4 @@ The pointwise pair-deletion and cover argument in score760/RESULT.md excludes 92
 
 The remaining 91-direction case has between five and eleven nonfork exceptional triples. Every point misses at least two of them. A separate finite check exhausts the seven possible four-triple types after the cover reductions. See residual-91-holes.md.
 
-The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the separate size-173 provenance check.
+The global conclusions use the explicit ordinary input coverage assumptions recorded in ../uniform-fourteen/RESULT.md, including the 4,974-parent generation of all 13,577 size-173 classes.
