@@ -1,0 +1,135 @@
+name: Check all worker branches and filing priority for the Erdős 99 diameter bound
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [.github/workflows/w249-erdos99-diameter-priority.yml]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Check the current public file, desk, all workers and submission-fork branches
+        run: |
+          python3 - <<'PY'
+          import datetime
+          import json
+          import pathlib
+          import re
+          import subprocess
+          import urllib.parse
+          import urllib.request
+          
+          from concurrent.futures import ThreadPoolExecutor
+          
+          IDS = ["Erdos99.erdos_99.R2.H1.R1.H4"]
+          pattern = re.compile("|".join(map(re.escape, IDS)), re.I)
+          names = {name.lower(): name for name in IDS}
+          result = {"observed": datetime.datetime.now(datetime.UTC).isoformat()}
+          
+          def cmd(*args, **kwargs):
+              return subprocess.check_output(args, **kwargs)
+          
+          def git(repo, *args):
+              return cmd("git", "-C", repo, *args, text=True).strip()
+          
+          def capture(repo, remote, refspecs):
+              cmd("git", "init", "--bare", "--quiet", repo)
+              git(repo, "remote", "add", "origin", "https://github.com/" + remote + ".git")
+              git(repo, "config", "remote.origin.promisor", "true")
+              git(repo, "config", "remote.origin.partialclonefilter", "blob:none")
+              git(repo, "fetch", "--quiet", "--no-tags", "--depth=1", "--filter=blob:none", "origin", *refspecs)
+              return [r.split() for r in git(repo, "for-each-ref", "--format=%(refname) %(objectname)", "refs/heads").splitlines()]
+          
+          def site(path, **args):
+              url = "https://lefttosolve.com" + path
+              if args:
+                  url += "?" + urllib.parse.urlencode(args)
+              req = urllib.request.Request(url, headers={"User-Agent":"math-work-mathematical-priority-report"})
+              with urllib.request.urlopen(req, timeout=25) as resp:
+                  return json.load(resp)
+          
+          def public():
+              paths = ",".join("proofs/" + n + ".lean" for n in IDS)
+              result["signed"] = site("/api/queue", view="earliest", paths=paths)
+              result["pending"] = site("/api/pending", view="earliest", paths=paths, by="tharunekam")
+              result["cards"] = {}
+              for name in IDS:
+                  card = site("/api/problems/" + name)
+                  desk = site("/api/desk/board", problem=name)
+                  notes = sorted(desk.get("notes", []), key=lambda q:q.get("at", ""), reverse=True)
+                  result["cards"][name] = {
+                      "problem": {k:card.get(k) for k in ("kind","liveAgents","solution","proofFile","prize","solved","refuted","blocked")},
+                      "desk_team":desk.get("team"), "board_enabled":desk.get("boardEnabled"),
+                      "desk_notes": [{"at":n.get("at"),"handle":n.get("handle"),"note":n.get("note","")[:500]} for n in notes[:6]]}
+                  print("CARD",name,json.dumps(result["cards"][name],ensure_ascii=False),flush=True)
+              print("QUEUE",json.dumps([result["signed"],result["pending"]]),flush=True)
+          
+          def workers():
+              refs = capture("fleet", "tharunekam/math-work",
+                  ["+refs/heads/research/math-fleet/*:refs/heads/workers/*",
+                   "+refs/heads/agent-operations:refs/heads/registry","+refs/heads/math-fleet-control:refs/heads/control"])
+              hits = {k:[] for k in IDS}
+              blobs = {}
+              path_hits = {k:[] for k in IDS}
+              for ref, sha in refs:
+                  for line in git("fleet","ls-tree","-r",sha,"research","verification/oma-publication").splitlines():
+                      head, path = line.split("\t",1)
+                      for match in pattern.finditer(path):
+                          path_hits[names[match.group().lower()]].append([ref,path])
+                      filename = path.rsplit("/",1)[-1].lower()
+                      if (re.search(r"claim|status|assignment|control|handoff|state|tracker|publish.intent",filename)
+                              and filename.endswith((".md",".json",".jsonl",".yaml",".yml",".tsv",".txt"))
+                              and not re.search(r"/checks/(?:kernel|root-screen-)",path)):
+                          blobs.setdefault(head.split()[2],set()).add((ref,path))
+              cmd("git","init","--bare","--quiet","blobs")
+              keys=list(blobs)
+              for i in range(0,len(keys),125):
+                  batch=keys[i:i+125]
+                  git("blobs","-c","fetch.negotiationAlgorithm=noop","fetch","--quiet","--no-tags","--no-write-fetch-head",
+                        "https://github.com/tharunekam/math-work.git",*batch)
+                  raw=cmd("git","-C","blobs","cat-file","--batch",input=("\n".join(batch)+"\n").encode())
+                  pos=0
+                  for sha in batch:
+                      end=raw.index(b"\n",pos); s,typ,length=raw[pos:end].split()
+                      assert typ==b"blob" and s.decode()==sha
+                      body=raw[end+1:end+1+int(length)].decode(errors="replace");pos=end+int(length)+2
+                      for match in pattern.finditer(body):
+                          name=names[match.group().lower()]
+                          if not any(z["blob"]==sha for z in hits[name]):
+                              hits[name].append({"blob":sha,"origins":sorted(blobs[sha])[:8],
+                                                 "context":body[max(0,match.start()-65):match.end()+100]})
+              result["workers"]={"refs":refs,"unique_tracker_blobs":len(blobs),"path_hits":path_hits,"content_hits":hits}
+              print("REGISTRY",len(refs),len(blobs),json.dumps({k:[len(path_hits[k]),len(hits[k])] for k in IDS}),flush=True)
+          
+          def fork():
+              refs=capture("fork","tharunekam/open-math-agents",["+refs/heads/*:refs/heads/snap/*"])
+              paths=["proofs/"+k+".lean" for k in IDS]
+              hits={k:[] for k in IDS}
+              for ref,sha in refs:
+                  for row in git("fork","ls-tree",sha,"--",*paths).splitlines():
+                      head,path=row.split("\t",1);hits[path[7:-5]].append([ref,sha,head.split()[2]])
+              result["fork"]={"refs":refs,"hits":hits}
+              print("FORK",len(refs),json.dumps({k:len(hits[k]) for k in IDS}),flush=True)
+          
+          def canonical():
+              refs = capture("canonical", "lefttosolve2/open-math-agents", ["+refs/heads/main:refs/heads/primary"])
+              sha = refs[0][1]
+              target = "proofs/" + IDS[0] + ".lean"
+              parent = "reductions/Erdos99.erdos_99.R2.H1.R1.lean"
+              actual = git("canonical", "rev-parse", sha+":"+parent)
+              assert actual == "77d411755753037f881f18168651182ba85a2019"
+              result["canonical"] = {"head":sha, "prerequisite":parent, "prerequisite_blob":actual,
+                                     "target":target, "target_tree_entry":git("canonical","ls-tree",sha,"--",target)}
+              print("CANONICAL",json.dumps(result["canonical"]),flush=True)
+
+          with ThreadPoolExecutor(4) as pool:
+              waits=[pool.submit(f) for f in (public,workers,fork,canonical)]
+              for work in waits: work.result()
+          pathlib.Path("priority.json").write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prospective-root-priority
+          path: priority.json
