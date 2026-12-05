@@ -1,0 +1,149 @@
+name: Official recheck of the Erdős 687 diagonal reduction and phase lift
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - '.github/workflows/w59-erdos687-pubcheck.yml'
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos687-pair/reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean'
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos687-pair/proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean'
+permissions:
+  contents: read
+concurrency:
+  group: w59-erdos687-pubcheck
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 125
+    env:
+      BASE: c1440a4e5b08a375d595e89f5d9a70391b4fb175
+      FC_PIN: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ML_PIN: 0df444a360eaa60ab8c11dca51a86af692955474
+      EVIDENCE: research/math-fleet/workers/w59/runs/20261205-erdos687-pair
+      TARGET: reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean
+      CHILD: proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean
+    steps:
+      - name: Check out the paired evidence at the triggering commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w59/runs/20261205-erdos687-pair/reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean
+            /research/math-fleet/workers/w59/runs/20261205-erdos687-pair/proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean
+      - name: Check out the canonical checker, catalogue and import chain
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.BASE }}
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos687.erdos_687.parts.iii.R5.lean
+            /reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.lean
+      - name: Check out the pinned Formal Conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_PIN }}
+          path: formal
+          persist-credentials: false
+      - name: Bind the original source bytes and lint both files
+        run: |
+          set -euo pipefail
+          mkdir -p results/{reduction,proof} upstream/proofs
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C upstream rev-parse HEAD)" = "$BASE"
+          test "$(git -C formal rev-parse HEAD)" = "$FC_PIN"
+          test -z "$(git -C upstream status --porcelain)"
+          test "$(jq -r .meta.upstreamCommit upstream/data/catalog.json)" = "$FC_PIN"
+          test "$(jq -r '.packages[] | select(.name=="mathlib").rev' formal/lake-manifest.json)" = "$ML_PIN"
+          test "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1
+          for file in "$TARGET" "$CHILD"; do
+            test -z "$(git -C upstream ls-tree HEAD -- "$file")"
+            git -C evidence show "$GITHUB_SHA:$EVIDENCE/$file" > "upstream/$file"
+            cmp "evidence/$EVIDENCE/$file" "upstream/$file"
+          done
+          cd upstream
+          test "$(git hash-object "$TARGET")" = d3ef3b6561cb3117be9c842035c94cd217c74c03
+          test "$(git hash-object "$CHILD")" = bb75f780021b47b04a1c230683d4e547b68c30af
+          printf '%s  %s\n' 3b53af3ef86ec38557076b8f8a4e375cdbd205e2b9e2f34c5db4823ee2054703 "$TARGET" \
+            fdbe73eb630b02ab7d1a63c6f070abafe7d7bb1141195884e8a8af2f55718151 "$CHILD" > ../results/submissions.sha256
+          sha256sum --check ../results/submissions.sha256
+          ancestor=reductions/Erdos687.erdos_687.parts.iii.R5.lean
+          parent=reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.lean
+          test "$(git hash-object "$ancestor")" = d97a7546d1125d8c0c458b0ac2f8b6e2cc7e4f91
+          test "$(git hash-object "$parent")" = 41c52f918a70ed9bc42200fe5ce0d9d346d8ff3b
+          sha256sum tools/check.sh tools/lint.py data/catalog.json "$ancestor" "$parent" > ../results/canonical-inputs.sha256
+          printf 'worker=%s\nupstream=%s\nformal=%s\nmathlib=%s\n' "$GITHUB_SHA" "$BASE" "$FC_PIN" "$ML_PIN" > ../results/pins.txt
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../results/reduction/lint.json
+          python3 -I tools/lint.py "$CHILD" data/catalog.json | tee ../results/proof/lint.json
+      - name: Install the pinned Lean release and Mathlib cache
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          cache_ok=0
+          for attempt in 1 2 3; do
+            if lake exe cache get >> ../results/cache.log 2>&1; then cache_ok=1; break; fi
+            sleep 10
+          done
+          test "$cache_ok" = 1 || { tail -100 ../results/cache.log; exit 1; }
+          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
+          while IFS=$'\t' read -r package revision; do
+            test "$(git -C ".lake/packages/$package" rev-parse HEAD)" = "$revision"
+          done < ../results/packages.tsv
+      - name: Check the reduction before checking its first child
+        run: |
+          set -euo pipefail
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          export OMA_FC="$PWD/formal"
+          cd upstream
+          for label in reduction proof; do
+            if test "$label" = reduction; then
+              file="$TARGET"
+              theorem=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.main
+              target=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2
+            else
+              file="$CHILD"
+              theorem=OMA.solution
+              target=OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1.H1
+            fi
+            output="$GITHUB_WORKSPACE/results/$label"
+            printf 'OMA_FC=%q bash tools/check.sh %q %q\n' "$OMA_FC" "$file" "$output/verdict.json" > "$output/command.txt"
+            code=0
+            bash tools/check.sh "$file" "$output/verdict.json" >"$output/stdout.log" 2>"$output/stderr.log" || code=$?
+            printf '%s\n' "$code" > "$output/exit.txt"
+            cat "$output/stdout.log" "$output/stderr.log"
+            test ! -f "$output/verdict.json" || cat "$output/verdict.json"
+            test "$code" = 0
+            jq -e --arg file "$file" --arg theorem "$theorem" --arg target "$target" \
+              '.ok and .file == $file and .target == $target and .theorem == $theorem and .verdict == "accepted" and .errors == [] and (.log | contains("warning:") | not)' \
+              "$output/verdict.json"
+          done
+          sha256sum --check ../results/submissions.sha256
+      - name: Signpost and hash the complete checker receipts
+        if: always()
+        run: |
+          mkdir -p results
+          printf '%s/%s/actions/runs/%s/attempts/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > results/run-url.txt
+          (cd results && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - name: Archive checks, versions, commands and full output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w59-erdos687-official-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 30
