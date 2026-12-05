@@ -1,0 +1,56 @@
+Ramsey552.BoundedFactors.prescribed {V : Type} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+  (free : ¬(SimpleGraph.cycleGraph 4).IsContained G) {d c b : ℕ} (lower : ∀ (v : V), d ≤ G.degree v)
+  (near : Fintype.card V ≤ (d + c) ^ 2) (scale : 45 * c + 240 < d)
+  (mix : 4 * b + 2 + (3 * (2 * b + 1) + 1) * (c + (4 * b + 2)) ≤ d) (f : V → ℕ) (lo : ∀ (v : V), 1 ≤ f v)
+  (hi : ∀ (v : V), f v ≤ b) (even : (∑ v, f v) % 2 = 0) :
+  ∃ F ≤ G, ∀ [inst : DecidableRel F.Adj] (v : V), F.degree v = f v
+'Ramsey552.BoundedFactors.prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundedFactors.eventual_prescribed (c b : ℕ) :
+  ∃ B,
+    ∀ d ≥ B,
+      ∀ (V : Type) [inst : Fintype V] [DecidableEq V] (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+        ¬(SimpleGraph.cycleGraph 4).IsContained G →
+          Fintype.card V ≤ (d + c) ^ 2 →
+            (∀ (v : V), d ≤ G.degree v) →
+              ∀ (f : V → ℕ),
+                (∀ (v : V), 1 ≤ f v) →
+                  (∀ (v : V), f v ≤ b) →
+                    (∑ v, f v) % 2 = 0 → ∃ F ≤ G, ∀ [inst_3 : DecidableRel F.Adj] (v : V), F.degree v = f v
+'Ramsey552.BoundedFactors.eventual_prescribed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.BoundedFactors.near_minimum (c loss : ℕ) :
+  ∃ B,
+    ∀ d ≥ B,
+      ∀ (V : Type) [inst : Fintype V] [DecidableEq V],
+        ∀ k < d,
+          d ≤ k + loss →
+            Fintype.card V * k % 2 = 0 →
+              ∀ (G : SimpleGraph V) [inst_2 : DecidableRel G.Adj],
+                ¬(SimpleGraph.cycleGraph 4).IsContained G →
+                  Fintype.card V ≤ (d + c) ^ 2 →
+                    (∀ (v : V), d ≤ G.degree v) → ∃ H ≤ G, ∀ [inst_3 : DecidableRel H.Adj] (v : V), H.degree v = k
+'Ramsey552.BoundedFactors.near_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.PackingBudget.iff_capacity (c d j : ℕ) :
+  Ramsey552.PackingBudget.permits c d j ↔ j ≤ Ramsey552.PackingBudget.capacity c d
+'Ramsey552.PackingBudget.iff_capacity' depends on axioms: [propext, Quot.sound]
+Ramsey552.PackingBudget.step {c d j : ℕ} (h : Ramsey552.PackingBudget.permits c d (j + 1)) :
+  45 * c + 240 < d ∧ Ramsey552.PackingBudget.permits (c + 1) (d - 1) j
+'Ramsey552.PackingBudget.step' depends on axioms: [propext, Quot.sound]
+Ramsey552.PackingBudget.maximal (c d : ℕ) :
+  Ramsey552.PackingBudget.permits c d (Ramsey552.PackingBudget.capacity c d) ∧
+    ¬Ramsey552.PackingBudget.permits c d (Ramsey552.PackingBudget.capacity c d + 1)
+'Ramsey552.PackingBudget.maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FactorPacking.packing {V : Type} [Fintype V] [DecidableEq V] (order : Fintype.card V % 2 = 0) (j : ℕ)
+  {c d : ℕ} (budget : Ramsey552.PackingBudget.permits c d j) (G : SimpleGraph V) [DecidableRel G.Adj]
+  (free : ¬(SimpleGraph.cycleGraph 4).IsContained G) (near : Fintype.card V ≤ (d + c) ^ 2)
+  (lower : ∀ (v : V), d ≤ G.degree v) :
+  ∃ factors,
+    factors.length = j ∧
+      (∀ F ∈ factors, F ≤ G ∧ ∀ [inst : DecidableRel F.Adj] (v : V), F.degree v = 1) ∧ List.Pairwise Disjoint factors
+'Ramsey552.FactorPacking.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramsey552.FactorPacking.count {V : Type} [Fintype V] [DecidableEq V] (order : Fintype.card V % 2 = 0) {c d : ℕ}
+  (G : SimpleGraph V) [DecidableRel G.Adj] (free : ¬(SimpleGraph.cycleGraph 4).IsContained G)
+  (near : Fintype.card V ≤ (d + c) ^ 2) (lower : ∀ (v : V), d ≤ G.degree v) :
+  ∃ factors,
+    factors.length = (d + 45 - 45 * c - 240) / 46 ∧
+      (∀ F ∈ factors, F ≤ G ∧ ∀ [inst : DecidableRel F.Adj] (v : V), F.degree v = 1) ∧ List.Pairwise Disjoint factors
+'Ramsey552.FactorPacking.count' depends on axioms: [propext, Classical.choice, Quot.sound]
