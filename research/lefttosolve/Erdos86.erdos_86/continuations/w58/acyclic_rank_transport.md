@@ -65,3 +65,19 @@ There is also a dimension-local conclusion. Fix \(2\le m\le n\) and let \(B_m\) 
  p\le B_m+(3/4-B_m)\gamma_m .
 \]
 In particular a sequence with limiting density exceeding \(2-\sqrt2\) has a positive fraction of fixed-dimensional faces containing alternating directed cycles. The dimension and fraction can be chosen from the density gap alone. This is a necessary condition on arbitrary square-free graphs.
+
+## Restricting the scalar criterion to faces
+
+The scalar rank inequalities are closed under uniform face sampling. This limits attempts to improve the relaxation by imposing the same inequalities at every smaller dimension. In dimension \(n\), let \(D\) be any integer-valued probability law on \(\{0,\ldots,n\}\) satisfying the finite threshold inequalities above. Given \(D=d\), draw \(Y\) hypergeometrically by sampling \(m\le n\) coordinates without replacement from \(d\) marked axes. Then \(Y\) satisfies the same inequalities in dimension \(m\).
+
+Indeed fix \(1\le s\le m\), and for \(1\le r\le n\) put \(f(r)=\Pr(\operatorname{Hyp}(n-1,r-1,m-1)\ge s-1)\). This is nondecreasing by coupling the marked sets as nested prefixes. Marking each sampled success in turn gives
+\[
+ \mathbb E[Y{\boldsymbol 1}_{Y\ge s}\mid D=d]=\frac mn\,d f(d),
+\]
+where the right side is zero at \(d=0\). If the \(d\) marked ranks are the largest \(d\) of \(1,\ldots,n\), the number of sampled marked ranks of sample rank at least \(s\) is exactly \(\min(Y,m-s+1)\). Conditioning each such rank to be sampled yields
+\[
+ \mathbb E[\min(Y,m-s+1)\mid D=d]=\frac mn\sum_{r=n-d+1}^nf(r).
+\]
+The original rank tests apply to every nondecreasing weight by positive combinations of threshold indicators. They therefore give the assertion. In particular even the optimizing finite LP probability laws pass the complete family of these smaller-dimensional scalar tests.
+
+Likewise for a probability law \(X\) on \([0,1]\) satisfying the continuous threshold inequalities, draw \(Y\mid X=x\sim\operatorname{Bin}(m,x)\). The finite test is precisely the continuous test \(f(x)=\Pr(\operatorname{Bin}(m-1,x)\ge s-1)\). Pointing a successful trial gives the first identity above with \(mxf(x)\); integrating the derivative of \(\mathbb E\min\{\operatorname{Bin}(m,x),m-s+1\}\), or conditioning on the rank of a uniform point in \(m\) samples on \([0,1]\), gives \(m\int_{1-x}^1 f(t)\,dt\) for the second. Improving the scalar relaxation requires more information about the graph than these aggregated tests.
