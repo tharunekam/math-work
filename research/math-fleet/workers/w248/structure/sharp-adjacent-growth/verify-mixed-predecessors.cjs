@@ -27,11 +27,14 @@ function checkPhysical(D,n){
  }
  return out;
 }
-const fs=require('node:fs'),path=require('node:path');
-const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'mixed-predecessor-cuts.json'),'utf8'));
-const integral=checkPhysical(16,0);
-for(const z of integral)if(!z.def||z.small[0]!==z.child-2||z.small[1]!==z.previous-2)throw Error('integral '+z.d);
-const finite=[];
-for(let n=3;n<=32;n++){const bad=checkPhysical(70,n).filter(z=>z.def);finite.push([n,bad.length,bad.map(z=>z.d),bad.at(-1)?.small||null]);}
-if(JSON.stringify(expected)!==JSON.stringify(finite))throw Error('finite cut mismatch');
-console.log('verified integral radii 4..16 and 30 complete signed groups');
+if(require.main===module){
+  const fs=require('node:fs'),path=require('node:path');
+  const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'mixed-predecessor-cuts.json'),'utf8'));
+  const integral=checkPhysical(16,0);
+  for(const z of integral)if(!z.def||z.small[0]!==z.child-2||z.small[1]!==z.previous-2)throw Error('integral '+z.d);
+  const finite=[];
+  for(let n=3;n<=32;n++){const bad=checkPhysical(70,n).filter(z=>z.def);finite.push([n,bad.length,bad.map(z=>z.d),bad.at(-1)?.small||null]);}
+  if(JSON.stringify(expected)!==JSON.stringify(finite))throw Error('finite cut mismatch');
+  console.log('verified integral radii 4..16 and 30 complete signed groups');
+}
+module.exports={physicalRows,flowCap};
