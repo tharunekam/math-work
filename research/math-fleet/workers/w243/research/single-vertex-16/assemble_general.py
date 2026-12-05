@@ -4,12 +4,12 @@ from hashlib import sha1, sha256
 from pathlib import Path
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument('bridge', type=Path, help='W243 bounded triangle source at b963a20e4a708e203fc59701d51aff35e93f7af0')
+parser.add_argument('bridge', type=Path, help='W243 bounded triangle source at Git blob fa5e6ee4c2fa8bfeec99b016cf36d8e9fad5e0e1')
 parser.add_argument('rows', type=Path, help='single-vertex-16/Rows.lean.inc from b8e98703e55e15b958897fb3e72fff6d610495d1')
 parser.add_argument('out', type=Path)
 a = parser.parse_args()
 bridge = a.bridge.read_bytes()
-if sha1(b'blob ' + str(len(bridge)).encode() + b'\0' + bridge).hexdigest() != 'a686b0fda3903c60ddb6287d2a75677e0b1c0006':
+if sha1(b'blob ' + str(len(bridge)).encode() + b'\0' + bridge).hexdigest() != 'fa5e6ee4c2fa8bfeec99b016cf36d8e9fad5e0e1':
     raise ValueError('W243 graph-bridge input changed')
 rows = a.rows.read_bytes()
 if sha256(rows).hexdigest() != '5041b08e20213ad39d746d3ec41385c806c9754aa90c59929df756f0d55b695a':

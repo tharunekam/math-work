@@ -61,7 +61,7 @@ jobs:
           assert "4.33.1" in version and "819816b" in version, version
           source = formal/"SingleVertex16.lean"
           digest = hashlib.sha256(source.read_bytes()).hexdigest()
-          assert digest == "88d41c233d68a241c41aba587d767b25ed0a4a8e7e20eb58a11da68806b93cc2"
+          assert digest == "1c14b8411a98da165145e40b2621c43a97e4c6be4845aa05eec73eb931f3f4c0"
           theorem = "W243Singleton.degree_three_small_order_has_eight_cycle"
           audit = formal/"SingletonAudit.lean"
           audit.write_text("import SingleVertex16\n\n/-! Audit the finished graph theorem. -/\n#print axioms " + theorem + "\n")

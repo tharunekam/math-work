@@ -180,7 +180,7 @@ theorem neighbors_sub {W : Type*} {G : SimpleGraph W} [DecidableRel G.Adj]
   exact (oldNeighborIds_spec _ _ _ _ _).mpr ⟨h.length_eq.symm ▸ mem_range.mp hj, linked_sound h edge⟩
 
 /-- Bounding every codegree by one rules out a copy of the four-cycle. -/
-theorem noFour {W : Type*} [Fintype W] (G : SimpleGraph W) [DecidableRel G.Adj]
+theorem noFour {W : Type*} [Fintype W] [DecidableEq W] (G : SimpleGraph W) [DecidableRel G.Adj]
     (codeg : ∀ a b, a ≠ b → (G.neighborFinset a ∩ G.neighborFinset b).card ≤ 1) :
     ¬ cycleGraph 4 ⊑ G := by
   rintro ⟨f⟩
