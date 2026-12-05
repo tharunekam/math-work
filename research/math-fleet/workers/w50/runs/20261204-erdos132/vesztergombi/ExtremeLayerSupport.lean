@@ -117,9 +117,9 @@ private theorem top_two_count {S T : Finset Plane} {d D : ℝ}
     intro x xt out
     exact (card_le_card (degree_two_sub d x)).trans
       (outer_nonleaf_degree top (sub xt) (mem_filter.mp out).2)
-  have edges := Erdos132.WeightedNeighbors.card_arcs T O N E suppE sym two four
   change E.card / 2 ≤ T.card + ((T.filter (fun x => 2 ≤ (N x).card)) ∩ O).card
-  omega
+  apply Nat.div_le_of_le_mul
+  exact Erdos132.WeightedNeighbors.card_arcs T O N E suppE sym two four
 
 private theorem support_multiplicity_le {S T : Finset Plane} {d : ℝ}
     (supp : Supports S T d) : pairMultiplicity S d ≤ pairMultiplicity T d := by

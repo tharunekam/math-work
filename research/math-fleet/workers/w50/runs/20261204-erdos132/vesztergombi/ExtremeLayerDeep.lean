@@ -84,10 +84,12 @@ theorem two_rare_of_outer_le_deep (A : Finset Plane)
 
 private theorem two_lengths_of_five (A : Finset Plane) (size : 5 ≤ A.card) :
     2 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card := by
-  have hsq := card_sub_two_le_two_mul_sq A (by omega)
+  let D := A.offDiag.image (fun p => dist p.1 p.2)
+  change 2 ≤ D.card
+  have hsq : A.card - 2 ≤ 2 * D.card^2 := card_sub_two_le_two_mul_sq A (by omega)
   by_contra! small
-  have one : (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ 1 := by omega
-  have oneSq : (A.offDiag.image (fun p => dist p.1 p.2)).card^2 ≤ 1 := by nlinarith
+  have one : D.card ≤ 1 := by omega
+  have oneSq : D.card^2 ≤ 1 := by nlinarith
   omega
 
 theorem two_rare_from_five (A : Finset Plane) (size : 5 ≤ A.card)
