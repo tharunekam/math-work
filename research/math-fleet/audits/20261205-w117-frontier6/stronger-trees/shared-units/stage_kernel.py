@@ -26,6 +26,14 @@ def run(n,per=6):
     stage=Path('/tmp/w117-frontier6-shared-formal');stage.mkdir(exist_ok=True)
     output=where/'staged-check';output.mkdir(exist_ok=True)
     lea=os.pathsep.join(map(str,[stage,D,BASE,BASE/'row-mask']))
+    env=dict(os.environ)
+    if env.get('W117_AUTHENTICATED_RESIDENT')=='1':
+        audited=json.loads((D/'local-resident-toolchain.json').read_bytes())
+        shared=Path(audited['read_only_prefix'])/'lib/lean'
+        assert audited['original']==str(Path(LEAN).parents[1]) and all((shared/f).is_file() for f in ['Init.olean','libleanshared.so'])
+        lea+=os.pathsep+str(shared)
+        env['LD_PRELOAD']=str(shared/'libleanshared.so')
+    env['LEAN_PATH']=lea
     version=subprocess.check_output([LEAN,'--version'],text=True).strip();allrec=[]
     for mod,src in files.items():
         fp=stage/(mod+'.lean');fp.write_text(src);ob=stage/(mod+'.olean');receipt=output/(mod+'.json')
@@ -40,14 +48,14 @@ def run(n,per=6):
             if z['source_sha256']==sha(fp) and z['exit']==0 and sha(ob)==z['object_sha256']:allrec.append(z);continue
         log=stage/(mod+'.stdout');cmd=[LEAN,'-j1','-o',mod+'.olean',mod+'.lean'];st=time.monotonic();peak=0;stop=None
         with log.open('wb') as out:
-            pr=subprocess.Popen(cmd,env=dict(os.environ,LEAN_PATH=lea),cwd=stage,stdout=out,stderr=subprocess.STDOUT)
+            pr=subprocess.Popen(cmd,env=env,cwd=stage,stdout=out,stderr=subprocess.STDOUT)
             while pr.poll() is None:
                 try:
                     rss=int(next(x for x in Path('/proc/'+str(pr.pid)+'/status').read_text().splitlines() if x.startswith('VmRSS:')).split()[1]);peak=max(peak,rss);elapsed=time.monotonic()-st
                     if rss>1350000 or elapsed>210:stop='local capacity';pr.terminate()
                 except (OSError,StopIteration):pass
                 time.sleep(.18)
-        result=dict(source=mod,source_sha256=sha(fp),input_whole_sha256=sha(source),environment=lea,lean=version,cmd=cmd,exit=pr.returncode,seconds=round(time.monotonic()-st,4),sampled_peak_kib=peak,local_stop=stop,stdout=log.read_text())
+        result=dict(source=mod,source_sha256=sha(fp),input_whole_sha256=sha(source),environment=lea,preload=env.get('LD_PRELOAD'),lean=version,cmd=cmd,exit=pr.returncode,seconds=round(time.monotonic()-st,4),sampled_peak_kib=peak,local_stop=stop,stdout=log.read_text())
         if pr.returncode==0:result['object_sha256']=sha(ob)
         receipt.write_text(json.dumps(result,indent=2)+'\n')
         if pr.returncode or 'warning:' in result['stdout'] or 'sorryAx' in result['stdout']:raise RuntimeError(result)
