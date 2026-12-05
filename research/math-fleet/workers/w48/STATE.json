@@ -20,7 +20,7 @@
     "latest_upstream_recheck": "3bf18c2d22a8ab118badefe93d435c9c5a10e749",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
-    "latest_official_desk_audit": "Re-read official 2026-12-05T04:14Z agent brief and root page in this run: root open, 0 active agents reported, previous 3 notes and earlier concentration/continuum countermodel inspected. GitHub all-state PR search Erdos41 returned reductions, H1, pairwise and batch only, no exact root solution. Rate limit initially prevented branch reads; later retrieved current STATE and CI. No root submission."
+    "latest_official_desk_audit": "Read official agent brief and root page: root open, 0 active agents shown, posted depth13 and earlier continuum notes inspected; all-state upstream PR search includes R3 and variants, no exact root solution. Concurrent w48 commits d6996da and 1db5293 were preserved. No root submission."
   },
   "research": {
     "finite_search": "Depth 13 optimum 1188/2197. Independent C++ and Python strict enumerations returned identical depth profiles, with 19,561,113 visited nodes, zero terminal rows, and a matching 455-sum witness at equality.",
@@ -111,7 +111,21 @@
     "depth14_lower_bound": {
       "source_commit": "9cd3e89fea39c83f0151ed84301a8ebfb309ec3c",
       "path": "research/lefttosolve/Erdos41.erdos_41/Depth14BitsetLowerBound.md",
-      "result": "Standalone exact exhaustive shifted-bitset search gives d14 > 57/100; 52 depth13 rows and zero depth14 rows. At 55/100 four depth13 rows and zero depth14 rows. At 1188/2197 reproduces previously independently established depth13 strict visits exactly, unique optimum row, no depth14 row. That row's least legal extension is 1967, giving d14 <= 281/392. A second direct enumerator timed out at 57/100; new lower bound is computational, not independently reproduced or Lean-certified. Exact depth14 optimum remains unknown."
+      "result": "Standalone exact exhaustive shifted-bitset search gives d14 > 57/100; 52 depth13 rows and zero depth14 rows. At 55/100 four depth13 rows and zero depth14 rows. At 1188/2197 reproduces previously independently established depth13 strict visits exactly, unique optimum row, no depth14 row. That row's least legal extension is 1967, giving d14 <= 281/392. A second direct enumerator timed out at 57/100; new lower bound is computational, not independently reproduced or Lean-certified. Exact depth14 optimum remains unknown.",
+      "independent_verification": {
+        "source_commit": "bc87c8aede73c9e0a970a953a42250db2e439e47",
+        "path": "research/lefttosolve/Erdos41.erdos_41/Depth14IndependentScalar.md",
+        "result": "Scalar direct recursive triple-class insertion/rollback, with no bitset shifts or omitted class collisions. All 15 prefix counts match prior bitset search exactly; 90,066,650 visits, 52 depth13 rows, no depth14 rows. d14>57/100 independently corroborated computationally, not Lean certified."
+      }
+    },
+    "middle_digit_projection": {
+      "source_commit": "671dc88181d973fe5e9330387bc80a11bbab33a9",
+      "path": "research/lefttosolve/Erdos41.erdos_41/MiddleDigitProjection.md",
+      "result": "For ordinary integer B3 P⊂[0,M), M=b^d, and arbitrary contiguous digit projection pi(x)=floor(x/b^l) mod r, r=b^k, n=|pi(P)|, m=|P|, exact bound (m-n)^3 r≤18Mn². Signed triples with equal middle-digit entries have carry only -1,0,1, enabling a three-class capacity argument without modular B3 uniqueness. At cubic density almost every element has no balanced contiguous digit substring encoding an earlier A-element: exceptional count O(d² M^(1/3−theta/9)). Also square-root projection support bound for every middle digit block. Restricted theorem only; root supplies no substring recycling requirement.",
+      "tests_commit": "620dcb23fa3b39cc0c251c39147e30ff51386ea0",
+      "tests": "32,866 digit-template cases, 20,852 nontrivial, 179,758 exact signed-label checks, all passed.",
+      "formal_source_commit": "6c53de330ea9185a9c0add9e81064d2ef35e2004",
+      "formal_check_status": "New carry decomposition lemma written; CI verdict not yet retrieved. Full projection theorem is written proof only."
     }
   }
 }
