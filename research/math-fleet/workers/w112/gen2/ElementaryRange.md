@@ -6,7 +6,7 @@ Consider the registered original under its complete \((n-2)\)-skeleton reduction
 \]
 In each remaining parameter pair there is an actual integral-acyclic original with missing ridges, a same-vertex integral-acyclic completion, and no possible first elementary step. This characterizes one procedure. The unrestricted MO-364725 assertion permits every completion.
 
-The related general dimension range for an anticollapsible complex with no free faces was established by Lofano and Newman. Here the required full dual lower skeleton, exact original dimension and integral extension are checked in the displayed constructions. No priority is asserted for the abstract dimension threshold. [Lofano–Newman, The worst way to collapse a simplex, Theorem 1](https://doi.org/10.1007/s11856-021-2184-3)
+Lofano and Newman established the precise corresponding range for an anticollapsible complex with no free faces. Their Definition 3.2 and Lemmas 3.3 and 3.7 use the simplicial one-point suspension in the construction. Here the required full dual lower skeleton, exact original dimension and integral extension are checked in the displayed constructions. No priority is asserted for the abstract dimension threshold. [Lofano–Newman, The worst way to collapse a simplex, Theorem 1](https://doi.org/10.1007/s11856-021-2184-3)
 
 ## The positive range
 
