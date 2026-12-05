@@ -1,0 +1,60 @@
+-- Uses the checked R2 floor bridge and dyadic small-prime lemmas in the verification packet.
+namespace W92.FloorPrime
+
+/-- A composite floor partner always yields a sum of distinct proper divisors. -/
+theorem pseudoperfect_of_composite_floor {k s u p j b : ℕ}
+    (hp : p.Prime) (hs : s + 1 = 2 ^ (k + 1))
+    (hu : 0 < u) (hsp : s + u = p) (hj : j + b = s)
+    (hb : 2 ≤ b) (hwide : (b + 1) * u ≤ j)
+    (heu : u % 2 = 0) (hoj : j % 2 = 1) (hop : p % 2 = 1)
+    (hc : ¬ (j * p / u).Prime) : (2 ^ k * p * (j * p / u)).Pseudoperfect := by
+  let q := j * p / u
+  change (2 ^ k * p * q).Pseudoperfect
+  have hqbig : s + 1 < q :=
+    (W92.R2Arithmetic.evenFloorPartner hu hsp hj hb hwide heu hoj hop).2.1
+  have hqpos : 0 < q := by omega
+  by_cases heven : 2 ∣ q
+  · have hus : u ≤ s := by
+      have hl := Nat.mul_le_mul_right u (show 1 ≤ b + 1 by omega)
+      simp only [one_mul] at hl
+      omega
+    have hp_ne : p ≠ 2 := by omega
+    have hp_bound : p < 2 ^ ((k + 1) + 1) := by
+      rw [pow_succ 2 (k + 1), ← hs]
+      omega
+    have hdiv : 2 ^ (k + 1) * p ∣ 2 ^ k * p * q := by
+      obtain ⟨v, hv⟩ := heven
+      refine ⟨v, ?_⟩
+      calc
+        2 ^ k * p * q = 2 ^ k * p * (2 * v) := congrArg (fun t : ℕ => 2 ^ k * p * t) hv
+        _ = 2 ^ (k + 1) * p * v := by rw [pow_succ]; ring
+    exact W92.Pseudoperfect.positive_multiple
+      (W92.Pseudoperfect.twoPow_mul_small_prime hp hp_ne hp_bound) hdiv
+      (Nat.mul_pos (Nat.mul_pos (Nat.two_pow_pos k) hp.pos) hqpos)
+  · have hsquare : q < (s + 1) ^ 2 := by
+      change j * p / u < (s + 1) ^ 2
+      apply (Nat.div_lt_iff_lt_mul hu).2
+      have hmono : s * s ≤ u * (s * s) := by
+        simpa only [one_mul] using Nat.mul_le_mul_right (s * s) (show 1 ≤ u by omega)
+      calc
+        j * p ≤ s * p := Nat.mul_le_mul_right p (by omega)
+        _ = s * s + u * s := by rw [← hsp]; ring
+        _ < (s + 1) ^ 2 * u := by nlinarith only [hmono, Nat.zero_le (u * s), hu]
+    exact W92.Pseudoperfect.composite_cofactor hp.pos (by omega) heven hc (by simpa only [← hs] using hsquare)
+
+/-- Within the floor family, primality of the second entry is necessary and sufficient. -/
+theorem primitiveWeird_iff_prime_floor {k s u p j b : ℕ}
+    (hp : p.Prime) (hs : s + 1 = 2 ^ (k + 1))
+    (hu : 0 < u) (hsp : s + u = p) (hj : j + b = s)
+    (hb : 2 ≤ b) (hwide : (b + 1) * u ≤ j)
+    (heu : u % 2 = 0) (hoj : j % 2 = 1) (hop : p % 2 = 1) :
+    Erdos470.PrimitiveWeird (2 ^ k * p * (j * p / u)) ↔ (j * p / u).Prime := by
+  constructor
+  · intro h
+    by_contra hc
+    exact h.1.2 (pseudoperfect_of_composite_floor hp hs hu hsp hj hb hwide heu hoj hop hc)
+  · intro hq
+    exact primitiveWeird_of_primePair
+      ⟨hp, hq, s, u, j, b, hs, hu, hsp, hj, hb, hwide, heu, hoj, hop, rfl⟩
+
+end W92.FloorPrime
