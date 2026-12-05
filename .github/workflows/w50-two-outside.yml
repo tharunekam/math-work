@@ -1,0 +1,122 @@
+name: Verify Erdős 132 for two extra sites outside a convex core
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-two-outside.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/lines/CollinearRare.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/FrequencyBudget.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/SaturatedEven.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/AntipodalRadii.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/AntipodalGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/CentralAntipodalParity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/CentralSaturation.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/RareIsometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/CentralAbout.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/TwoOutside.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/symmetry/CentralTwoOutside.lean
+permissions:
+  contents: read
+concurrency:
+  group: w50-two-outside
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: c65b9385b8be7e1ca05afadda6b70613c6066057
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R1.lean
+            /reductions/erdos-132.R1.H1.R1.lean
+            /proofs/erdos-132.R1.H1.R1.H1.lean
+            /proofs/erdos-132.R1.H1.R1.H3.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check the canonical definitions and research lemmas
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
+          mkdir -p OMAReductions
+          cp ../upstream/reductions/erdos-132.R1.lean OMAReductions/R_erdos_132_R1.lean || exit 1
+          cp ../upstream/reductions/erdos-132.R1.H1.R1.lean OMAReductions/R_erdos_132_R1_H1_R1.lean || exit 1
+          lean -o OMAReductions/R_erdos_132_R1.olean OMAReductions/R_erdos_132_R1.lean || exit 1
+          lean -o OMAReductions/R_erdos_132_R1_H1_R1.olean OMAReductions/R_erdos_132_R1_H1_R1.lean || exit 1
+          python - <<'PY' || exit 1
+          from pathlib import Path
+          import subprocess
+          data = [
+            ("erdos-132.R1.H1.R1.H1", "99247001612d66bd9b5ffd66090f1f4e8cea38e8", "CanonicalAltman", "canonicalAltman"),
+            ("erdos-132.R1.H1.R1.H3", "f8098743077b7d29be36e7c1849d5346c70a351a", "CanonicalRigidity", "canonicalRigidity"),
+          ]
+          for problem, blob, module, name in data:
+              raw = Path("../upstream/proofs", problem+".lean").read_bytes()
+              assert subprocess.check_output(["git","hash-object","--stdin"], input=raw).decode().strip() == blob
+              assert raw.count(b"theorem OMA.solution :") == 1
+              adapted = raw.replace(b"theorem OMA.solution :", ("theorem OMA."+name+" :").encode())
+              Path(module+".lean").write_bytes(adapted+b"\n#print axioms OMA."+name.encode()+b"\n")
+          PY
+          for prior in CanonicalAltman CanonicalRigidity; do
+            lean -o "$prior.olean" "$prior.lean" 2>&1 | tee "$prior.log"
+            test "${PIPESTATUS[0]}" -eq 0 || exit 1
+            grep -F '[propext, Classical.choice, Quot.sound]' "$prior.log" || exit 1
+          done
+          git -C ../evidence rev-parse HEAD
+          failed=0
+          for module in finite/PlanarGram lines/CollinearRare finite/FrequencyBudget finite/SaturatedEven symmetry/AntipodalRadii symmetry/AntipodalGeometry incidence/CentralAntipodalParity symmetry/CentralSaturation incidence/RareIsometry symmetry/CentralAbout symmetry/TwoOutside symmetry/CentralTwoOutside; do
+            name="${module##*/}"
+            cp "$packet/$module.lean" "$name.lean" || exit 1
+            echo "::group::$name"
+            sha256sum "$name.lean"
+            echo "+ lean -o $name.olean $name.lean"
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            status=("${PIPESTATUS[@]}")
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            if [[ "$module" == symmetry/* ]] && grep -Eq "(warning:|error:)" "$name.log"; then failed=1; fi
+            echo "::endgroup::"
+          done
+          exit "$failed"
