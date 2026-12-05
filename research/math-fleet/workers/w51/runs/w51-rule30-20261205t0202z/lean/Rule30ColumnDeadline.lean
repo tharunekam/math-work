@@ -24,8 +24,13 @@ private theorem calibrated (k a : ℕ) : mirrorAge (2^k*(2*a+1)) = age k := by
   · obtain ⟨v, rfl⟩ := Nat.exists_eq_add_of_le (show 8 ≤ k by omega)
     have scale : 2^(8+v)*(2*a+1) = 256*(2^v*(2*a+1)) := by rw [pow_add]; ring
     rw [scale]
-    unfold mirrorAge age
-    split_ifs <;> omega
+    have lhs : mirrorAge (256*(2^v*(2*a+1)))=18 := by
+      unfold mirrorAge
+      repeat (rw [if_neg (by omega)])
+    have rhs : age (8+v)=18 := by
+      unfold age
+      repeat (rw [if_neg (by omega)])
+    exact lhs.trans rhs.symm
 
 private theorem mirror_record (m r : ℕ) (positive : 0 < m) (bound : r ≤ mirrorAge m) :
     (Rule30.state (m+r) (-(m : ℤ)) = Rule30.state (m+r) (m : ℤ) ↔ r < mirrorAge m) := by
@@ -38,7 +43,7 @@ private theorem white_before (t : ℕ) (p : ℤ) (early : t < p.natAbs) :
   cases p with
   | ofNat n =>
     change t < n at early
-    exact W51.TwoFronts.right_exterior t _ (by omega)
+    exact W51.TwoFronts.right_exterior t _ (by change (t : ℤ)<(n : ℤ); omega)
   | negSucc n =>
     change t < n+1 at early
     exact W51.Rule30Strip.left_exterior t _ (by omega)

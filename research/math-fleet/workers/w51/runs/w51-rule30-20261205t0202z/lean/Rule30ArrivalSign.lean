@@ -99,8 +99,15 @@ theorem eastern (d : ℕ) : readsWest (fun r => Rule30.state (d+r) (d : ℤ)) = 
 theorem sign (z : ℤ) :
     readsWest (fun r => Rule30.state (z.natAbs+r) z) = decide (z < 0) := by
   cases z with
-  | ofNat d => simpa using eastern d
-  | negSucc d => simpa using western (d+1) (by omega)
+  | ofNat d =>
+    change readsWest (fun r => Rule30.state (d+r) (d:ℤ)) = decide ((d:ℤ)<0)
+    rw [decide_eq_false (by omega : ¬(d:ℤ)<0)]
+    exact eastern d
+  | negSucc d =>
+    change readsWest (fun r => Rule30.state (d+1+r) (-((d+1:ℕ):ℤ))) =
+      decide (Int.negSucc d<0)
+    rw [decide_eq_true (by omega : Int.negSucc d<0)]
+    exact western (d+1) (by omega)
 
 /-- Every western and every nonnegative site disagree at one of seven
 specified ages after their respective first arrivals. -/
