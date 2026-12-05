@@ -23,7 +23,7 @@ private theorem integerRoots (k l : ℤ) (h : l^2+l=33*k^2+23*k+4) :
   · linear_combination (18*(24*k + 7)*(312*k^3 + 72*k^2*l + 415*k^2 + 57*k*l + 189*k + 12*l + 29)) * h
 
 private theorem parameters (B : ℕ) :
-    ∃ k l : ℕ, B≤k ∧ 2≤k ∧ 5*k+3≤l ∧ l≤6*k+1 ∧ l^2+l=33*k^2+23*k+4 := by
+    ∃ k l : ℕ, B ≤ k ∧ 2 ≤ k ∧ 5*k+3 ≤ l ∧ l ≤ 6*k+1 ∧ l^2+l=33*k^2+23*k+4 := by
   induction B with
   | zero => exact ⟨2,13,by decide,by decide,by decide,by decide,by decide⟩
   | succ B ih =>
@@ -34,13 +34,13 @@ private theorem parameters (B : ℕ) :
 /-- Arbitrarily large distinct coefficient triples in Sadowski's family have five positive inputs. -/
 theorem unbounded_five (B : ℕ) :
     ∃ t : ℕ, B ≤ t ∧ 1 < 12*t+7 ∧ 12*t+7 < 12*t^2+19*t+8 ∧
-      ∃ x : Fin 5 → ℕ, Function.Injective x ∧ ∀ i, 0<x i ∧ IsSquare (value t (x i)) := by
+      ∃ x : Fin 5 → ℕ, Function.Injective x ∧ ∀ i, 0 < x i ∧ IsSquare (value t (x i)) := by
   obtain ⟨k,l,hB,hk,hlo,hhi,h⟩ := parameters B
   let t := 2*k
   let m := 21*k+5-3*l
   let p := 21*k+8+3*l
   let z := (16*t^2+20*t+5)*(144*t^3+276*t^2+157*t+24)
-  have sub_ok : 3*l≤21*k+5 := by omega
+  have sub_ok : 3*l ≤ 21*k+5 := by omega
   have hZ : (l:ℤ)^2+l=33*(k:ℤ)^2+23*k+4 := by exact_mod_cast h
   obtain ⟨hm,hp⟩ := integerRoots (k:ℤ) (l:ℤ) hZ
   have sm : IsSquare (value t m) := by
@@ -55,11 +55,11 @@ theorem unbounded_five (B : ℕ) :
   have sz : IsSquare (value t z) :=
     ⟨(t+1)*(3*t+1)*(4*t+1)*(48*t^2+52*t+11)*(48*t^2+76*t+29)*(48*t^2+76*t+31),
       by dsimp [value,z]; ring⟩
-  have h₀ : 0<t := by dsimp [t]; omega
-  have h₁ : t<m := by dsimp [t,m]; omega
-  have h₂ : m<4*t+1 := by dsimp [t,m]; omega
-  have h₃ : 4*t+1<p := by dsimp [t,p]; omega
-  have h₄ : p<z := by dsimp [p,z,t]; ring_nf; omega
+  have h₀ : 0 < t := by dsimp [t]; omega
+  have h₁ : t < m := by dsimp [t,m]; omega
+  have h₂ : m < 4*t+1 := by dsimp [t,m]; omega
+  have h₃ : 4*t+1 < p := by dsimp [t,p]; omega
+  have h₄ : p < z := by dsimp [p,z,t]; ring_nf; omega
   let x : Fin 5 → ℕ := ![t,m,4*t+1,p,z]
   refine ⟨t,by dsimp [t]; omega,by omega,by omega,x,?_,?_⟩
   · intro i j hij

@@ -1,0 +1,72 @@
+/home/runner/work/math-work/math-work/formal/Five.lean:59:15: error: unexpected token ':='; expected term
+/home/runner/work/math-work/math-work/formal/Five.lean:59:12: error: Application type mismatch: The argument
+  t
+has type
+  ℕ
+but is expected to have type
+  Matroid ?m.1003
+in the application
+  Matroid.IsStrictMinor t
+/home/runner/work/math-work/math-work/formal/Five.lean:37:87: error: unsolved goals
+case h₁
+B k l : ℕ
+hB : B ≤ k
+hk : 2 ≤ k
+hlo : 5 * k + 3 ≤ l
+hhi : l ≤ 6 * k + 1
+h : l ^ 2 + l = 33 * k ^ 2 + 23 * k + 4
+t : ℕ := 2 * k
+m : ℕ := 21 * k + 5 - 3 * l
+p : ℕ := 21 * k + 8 + 3 * l
+z : ℕ := (16 * t ^ 2 + 20 * t + 5) * (144 * t ^ 3 + 276 * t ^ 2 + 157 * t + 24)
+sub_ok : 3 * l ≤ 21 * k + 5
+hZ : ↑l ^ 2 + ↑l = 33 * ↑k ^ 2 + 23 * ↑k + 4
+hm :
+  (21 * ↑k + 5 - 3 * ↑l + 1) * ((24 * ↑k + 7) * (21 * ↑k + 5 - 3 * ↑l) + 1) *
+      ((48 * ↑k ^ 2 + 38 * ↑k + 8) * (21 * ↑k + 5 - 3 * ↑l) + 1) =
+    (3888 * ↑k ^ 3 - 720 * ↑k ^ 2 * ↑l + 3726 * ↑k ^ 2 - 498 * ↑k * ↑l + 1209 * ↑k - 87 * ↑l + 132) ^ 2
+hp :
+  (21 * ↑k + 8 + 3 * ↑l + 1) * ((24 * ↑k + 7) * (21 * ↑k + 8 + 3 * ↑l) + 1) *
+      ((48 * ↑k ^ 2 + 38 * ↑k + 8) * (21 * ↑k + 8 + 3 * ↑l) + 1) =
+    (3888 * ↑k ^ 3 + 720 * ↑k ^ 2 * ↑l + 4446 * ↑k ^ 2 + 498 * ↑k * ↑l + 1707 * ↑k + 87 * ↑l + 219) ^ 2
+sm : IsSquare (value t m)
+sp : IsSquare (value t p)
+st : IsSquare (value t t)
+sq : IsSquare (value t (4 * t + 1))
+sz : IsSquare (value t z)
+h₀ : 0 < t
+⊢ sorry <m sorry
+
+B k l : ℕ
+hB : B ≤ k
+hk : 2 ≤ k
+hlo : 5 * k + 3 ≤ l
+hhi : l ≤ 6 * k + 1
+h : l ^ 2 + l = 33 * k ^ 2 + 23 * k + 4
+t : ℕ := 2 * k
+m : ℕ := 21 * k + 5 - 3 * l
+p : ℕ := 21 * k + 8 + 3 * l
+z : ℕ := (16 * t ^ 2 + 20 * t + 5) * (144 * t ^ 3 + 276 * t ^ 2 + 157 * t + 24)
+sub_ok : 3 * l ≤ 21 * k + 5
+hZ : ↑l ^ 2 + ↑l = 33 * ↑k ^ 2 + 23 * ↑k + 4
+hm :
+  (21 * ↑k + 5 - 3 * ↑l + 1) * ((24 * ↑k + 7) * (21 * ↑k + 5 - 3 * ↑l) + 1) *
+      ((48 * ↑k ^ 2 + 38 * ↑k + 8) * (21 * ↑k + 5 - 3 * ↑l) + 1) =
+    (3888 * ↑k ^ 3 - 720 * ↑k ^ 2 * ↑l + 3726 * ↑k ^ 2 - 498 * ↑k * ↑l + 1209 * ↑k - 87 * ↑l + 132) ^ 2
+hp :
+  (21 * ↑k + 8 + 3 * ↑l + 1) * ((24 * ↑k + 7) * (21 * ↑k + 8 + 3 * ↑l) + 1) *
+      ((48 * ↑k ^ 2 + 38 * ↑k + 8) * (21 * ↑k + 8 + 3 * ↑l) + 1) =
+    (3888 * ↑k ^ 3 + 720 * ↑k ^ 2 * ↑l + 4446 * ↑k ^ 2 + 498 * ↑k * ↑l + 1707 * ↑k + 87 * ↑l + 219) ^ 2
+sm : IsSquare (value t m)
+sp : IsSquare (value t p)
+st : IsSquare (value t t)
+sq : IsSquare (value t (4 * t + 1))
+sz : IsSquare (value t z)
+h₀ : 0 < t
+h₁ : sorry <m sorry
+⊢ ∃ t,
+    B ≤ t ∧
+      1 < 12 * t + 7 ∧
+        12 * t + 7 < 12 * t ^ 2 + 19 * t + 8 ∧
+          ∃ x, Function.Injective x ∧ ∀ (i : Fin 5), 0 < x i ∧ IsSquare (value t (x i))
+'MO511399.Sadowski.unbounded_five' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
