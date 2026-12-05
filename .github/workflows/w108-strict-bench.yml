@@ -1,0 +1,92 @@
+name: W108 propagation-state kernel comparison
+on:
+  push:
+    branches: [research/math-fleet/w108]
+    paths:
+      - .github/workflows/w108-strict-bench.yml
+      - research/math-fleet/workers/w108/verification/variants/strict-rup.lean
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: w108-research-strict-benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PROBLEM: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1
+  CHECKER_REF: 7426aa3819b95b23ad41b2f08ecc3f65b01fc9a8
+  FC_REF: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+  MATHLIB_REF: 0df444a360eaa60ab8c11dca51a86af692955474
+
+jobs:
+  bench:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w108/verification/variants
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FC_REF }}
+          path: formal
+          persist-credentials: false
+      - name: Select the same three blocks of 32 certificate decisions
+        run: |
+          set -euo pipefail
+          mkdir results
+          python - <<'PYEND'
+          import hashlib, re
+          from pathlib import Path
+          variants=Path('worker/research/math-fleet/workers/w108/verification/variants')
+          expected={'strict-rup':'57c1ec70d9f787fd9b4edbd95eab74429f012ae36eed50d931e06919f4fba92a','serial-rup':'39529efa31a2cf5a35442b0f466e950494dbf69361199c962060f5802401934c'}
+          for name, digest in expected.items():
+              data=(variants/(name+'.lean')).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==digest
+              src=data.decode()
+              pre=src.split('set_option maxRecDepth 20000 in\nset_option maxHeartbeats 64000000 in\nprivate theorem core_false')[0].split('\n',1)[1]
+              rows=re.findall(r'^  have row(\d+) : batch (\d+) (\d+) = true := by decide \+kernel$',src,re.M)
+              assert len(rows)==411 and all(i==j for i,_,j in rows)
+              selected=rows[0:32]+rows[190:222]+rows[-32:]
+              for n in [4,32,96]:
+                  checks=''.join('set_option maxRecDepth 10000 in\nset_option maxHeartbeats 8000000 in\nprivate theorem row{} : batch {} {} = true := by decide +kernel\n'.format(*row) for row in selected[:n])
+                  Path('formal',name+str(n)+'.lean').write_text(pre+checks+'\nend\nend OMA.E107Joined44W108\n')
+              print(name, digest, 'start rows:',selected[:2],selected[32:34],selected[64:66])
+          PYEND
+      - name: Install the pinned Lean toolchain and Mathlib cache
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o "$RUNNER_TEMP/elan-init.sh"
+          sh "$RUNNER_TEMP/elan-init.sh" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          lake exe cache get Mathlib.Data.Finset.Card Mathlib.Order.Fin.Basic
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB_REF"
+      - name: Compare identical certified decisions with one Lean worker
+        run: |
+          set -eu
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          rc=0
+          for n in 4 32 96; do
+            for variant in serial-rup strict-rup; do
+              trial="${variant}${n}"
+              set +e
+              /usr/bin/time -v -o "../results/$trial.memory" timeout 210 lake env lean -j1 "$trial.lean" > "../results/$trial.log" 2>&1
+              status=$?
+              set -e
+              echo "$trial $status" | tee -a ../results/status.log
+              if [ "$status" != 0 ]; then rc=1; fi
+            done
+          done
+          exit "$rc"
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w108-strict-benchmark-${{ github.run_id }}
+          path: results
