@@ -1,0 +1,4 @@
+Exact regeneration
+==================
+
+Use recover_states.py with the archived W04 original board to produce states.txt and paths.json. Run `node generate_compact.mjs states.txt paths.json regenerated 1146 1651 745 317 1656`. The generator learns clauses, selects their necessary predecessors, verifies their unit hints independently against the signed progression rows, and emits each original Lean source. It rejects an unproved state, an out-of-range hint and any promoted blue mark without a three-term progression from two original red pins. CHECKED-SOURCE-DIGESTS.json contains the published UTF-8 lengths and SHA-256 values. Executing the generator with Node on the recovered originals independently reproduced the published sources for 1146 and 1651 byte for byte. The separate CaDiCaL importer make_rup.py offers a second proof-generation method.
