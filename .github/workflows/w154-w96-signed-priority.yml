@@ -1,0 +1,47 @@
+name: Reconcile three signed filings and the newly checked Sidon proof
+on:
+  push:
+    branches: [research/math-fleet/w154]
+    paths:
+      - '.github/workflows/w154-w96-signed-priority.yml'
+      - 'research/math-fleet/workers/w154/valuation53/official-h4r3/check/reconcile_signed_paths.py'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w154/valuation53/official-h4r3/check
+      - name: Check all-author public priority with three known positive controls
+        run: python3 research/math-fleet/workers/w154/valuation53/official-h4r3/check/reconcile_signed_paths.py
+      - name: Reproduce the official Sidon proof verdict from the authenticated original ZIP
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p scope-receipts
+          gh api repos/tharunekam/math-work/actions/artifacts/15944220228/zip > "$RUNNER_TEMP/stock.zip"
+          echo "0cb4357f518fb49d4cfbb0cf4a45ddacda30fe9c599bc11848480bc43f57ed2a  $RUNNER_TEMP/stock.zip" | sha256sum --check
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, zipfile
+          with zipfile.ZipFile(pathlib.Path(os.environ["RUNNER_TEMP"]) / "stock.zip") as archive:
+              files = [k for k in archive.namelist() if k.split("/")[-1] == "official-proof.json"]
+              assert len(files) == 1, files
+              raw = archive.read(files[0])
+          assert hashlib.sha256(raw).hexdigest() == "b8fb994fc19f6a53a9493f45f8ec72bfde27508840a5fdd7aa30fff1a1d0f24a"
+          verdict = json.loads(raw)
+          assert verdict["verdict"] == "accepted", verdict
+          pathlib.Path("scope-receipts/official-proof.json").write_bytes(raw)
+          print(raw.decode())
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: 'signed-scope-audit-${{ github.sha }}'
+          path: scope-receipts
