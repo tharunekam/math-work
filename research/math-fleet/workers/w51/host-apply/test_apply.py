@@ -228,12 +228,40 @@ class Tests(unittest.TestCase):
                 data = json.loads(request.data)
                 inp = data["variables"]["input"]
                 assert inp["expectedHeadOid"] == parent
-                assert inp["branch"] == {"repositoryNameWithOwner": d.REPO, "refName": d.OPERATIONS[0]}
+                assert set(inp) == {"branch", "expectedHeadOid", "message", "fileChanges"}
+                assert inp["branch"] == {"repositoryNameWithOwner": d.REPO, "branchName": d.OPERATIONS[0]}
+                assert inp["message"] == {"headline": "fixture title"}
                 assert inp["fileChanges"] == {"additions": [
                     {"path": d.OPERATIONS[1], "contents": base64.b64encode(contents).decode()}]}
                 return io.BytesIO(json.dumps({"data": {"createCommitOnBranch": {
                     "commit": {"oid": oid, "parents": {"nodes": [{"oid": parent}]}}}}}).encode())
         self.assertEqual(a.commit(Wire(), d, parent, contents, "fixture title"), oid)
+
+    def test_large_variable_error_exposes_only_approved_paths(self):
+        secret = "private-variable-contents"
+        error = {"message": "Variable $input was provided invalid value", "extensions": {
+            "value": {"fileChanges": {"additions": [{"contents": secret * 8000}]}},
+            "problems": [{"path": ["branch", "refName"], "explanation": "Field is not defined on CommittableBranch"},
+                         {"path": [secret], "explanation": secret}]}}
+        data = json.dumps({"errors": [error]}).encode()
+        self.assertGreater(len(data), 160000)
+        parsed = a.read_reply(io.BytesIO(data), 200)
+        diagnostic = a.provider_error(200, parsed).provider
+        self.assertEqual(diagnostic["input_problems"], ["branch.refName (undefined field)"])
+        self.assertNotIn(secret, json.dumps(diagnostic))
+        self.assertLess(len(json.dumps(diagnostic)), 300)
+
+    def test_html_and_size_limits(self):
+        for status, body, reason in [(403,b"<!DOCTYPE html>private text","denied"),
+                                     (200,b"<html>private text","uncertain"),
+                                     (200,b"x"*(a.RESPONSE_LIMIT+5),"uncertain")]:
+            with self.assertRaises(a.GraphError) as f:
+                a.read_reply(io.BytesIO(body), status)
+            self.assertEqual(f.exception.reason, reason)
+            self.assertEqual(f.exception.provider["http_status"], status)
+            self.assertNotIn("private text", json.dumps(f.exception.provider))
+            if body.startswith(b"<"):
+                self.assertEqual(f.exception.provider["content_type"], "text/html")
 
 
 if __name__ == "__main__":

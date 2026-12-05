@@ -17,3 +17,5 @@ A verified stale parent permits up to four fresh evaluations in the same hosted 
 The offline transaction tests take the exact unmodified `tools/agent_claims.py` as their only argument and simulate GitHub's expected-head behavior. They can be run from this directory with `python3 test_apply.py /path/to/agent_claims.py`.
 
 Provider failures record the numeric HTTP status when available, a recognized GraphQL code, and a fixed diagnostic phrase. The receipt includes the observed operations head after an unsuccessful recovery. A provider-reported stale rejection permits a fresh evaluation only when this independent read confirms that the expected head moved.
+
+The reader accepts at most one MiB of response JSON. An input validation problem can record an allowlisted schema field path and a fixed cause. HTML responses record their media type. The mutation uses the `CommittableBranch` input fields `repositoryNameWithOwner` and `branchName`. [GitHub input field table](https://docs.github.com/en/graphql/reference/git#committablebranch)

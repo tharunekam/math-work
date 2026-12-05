@@ -14,6 +14,7 @@ from urllib.request import Request
 
 DRIVER_HASH = "f68275a3e5af2ed8b97900c8fe6a40101fc3ecd9c495e052df011d558c0af33d"
 REQUEST_PATH = "research/math-fleet/workers/w51/host-apply/request.json"
+RESPONSE_LIMIT = 1024 * 1024
 MUTATION = """mutation($input:CreateCommitOnBranchInput!) {
   createCommitOnBranch(input:$input) {commit {oid parents(first:1){nodes{oid}}}}
 }"""
@@ -35,6 +36,32 @@ class GraphError(Exception):
         self.provider = {"http_status": status, "graphql_code": code, "message": message}
 
 
+def public_problem(problem):
+    fields = {"input", "branch", "branchName", "refName", "repositoryNameWithOwner", "id",
+              "expectedHeadOid", "fileChanges", "additions", "contents", "path", "message", "headline"}
+    path = problem.get("path")
+    if not isinstance(path, list) or not 1 <= len(path) <= 8:
+        return None
+    safe = []
+    for item in path:
+        if isinstance(item, str) and item in fields:
+            safe.append(item)
+        elif type(item) is int and item >= 0:
+            safe.append("[]")
+        else:
+            return None
+    explanation = str(problem.get("explanation", ""))[:512].lower()
+    if "not defined" in explanation or "not a field" in explanation:
+        cause = "undefined field"
+    elif "null" in explanation or "required" in explanation:
+        cause = "required value missing"
+    elif "base64" in explanation:
+        cause = "invalid base64"
+    else:
+        cause = "invalid input value"
+    return ".".join(safe) + " (" + cause + ")"
+
+
 def provider_error(status, reply):
     """Classify provider diagnostics into fixed public phrases without echoing response text."""
     errors = reply.get("errors") if isinstance(reply, dict) else None
@@ -45,14 +72,18 @@ def provider_error(status, reply):
     known_codes = denied_codes | {"BAD_USER_INPUT", "CONFLICT", "UNPROCESSABLE", "STALE_DATA",
                                   "VALIDATION_FAILED", "GRAPHQL_VALIDATION_FAILED", "NOT_FOUND",
                                   "INTERNAL", "SERVICE_UNAVAILABLE", "UNDEFINEDFIELD"}
-    codes, summaries, stale = set(), [], []
+    codes, summaries, stale, problems = set(), [], [], set()
     denied = status in {401, 403, 429}
     for error in errors:
         extra = error.get("extensions") or {}
+        if isinstance(extra, dict) and isinstance(extra.get("problems"), list):
+            for item in extra["problems"][:8]:
+                if isinstance(item, dict) and (safe := public_problem(item)):
+                    problems.add(safe)
         code = str(error.get("type") or (extra.get("code") if isinstance(extra, dict) else "") or "").upper()
         if code:
             codes.add(code if code in known_codes else "OTHER")
-        msg = str(error.get("message", "")).lower()
+        msg = str(error.get("message", ""))[:2048].lower()
         denied_here = code in denied_codes or re.search(
             r"permission|forbidden|unauthori[sz]ed|not accessible|protected branch|branch protection|"
             r"protected ref|repository rule|ruleset|push restriction|required status check|required pull request|"
@@ -86,13 +117,34 @@ def provider_error(status, reply):
             summaries.append(summary)
     stale_rejection = stale and all(stale) and status is not None and status < 500
     reason = "denied" if denied else "head_rejected" if stale_rejection else "uncertain"
-    return GraphError(reason, status, ",".join(sorted(codes)) or None,
-                      ". ".join(summaries) or "Provider returned no structured diagnostic")
+    failure = GraphError(reason, status, ",".join(sorted(codes)) or None,
+                         ". ".join(summaries) or "Provider returned no structured diagnostic")
+    if problems:
+        failure.provider["input_problems"] = sorted(problems)[:8]
+    return failure
+
+
+def read_reply(response, status):
+    raw = response.read(RESPONSE_LIMIT + 1)
+    mime = (getattr(response, "headers", None) or {}).get("Content-Type", "").split(";")[0].strip().lower()
+    if mime == "text/html" or raw.lstrip()[:16].lower().startswith((b"<!doctype html", b"<html")):
+        failure = GraphError("denied" if status in {401, 403, 429} else "uncertain", status,
+                             message="Provider returned an HTML response")
+        failure.provider["content_type"] = "text/html"
+        raise failure
+    if len(raw) > RESPONSE_LIMIT:
+        raise GraphError("denied" if status in {401, 403, 429} else "uncertain", status,
+                         message="Response exceeded the one MiB limit")
+    try:
+        return json.loads(raw)
+    except (ValueError, RecursionError) as exc:
+        raise GraphError("denied" if status in {401, 403, 429} else "uncertain", status,
+                         message="Response was not readable bounded JSON") from exc
 
 
 def commit(reader, d, parent, raw, title):
     variables = {"input": {
-        "branch": {"repositoryNameWithOwner": d.REPO, "refName": d.OPERATIONS[0]},
+        "branch": {"repositoryNameWithOwner": d.REPO, "branchName": d.OPERATIONS[0]},
         "expectedHeadOid": parent, "message": {"headline": title},
         "fileChanges": {"additions": [{"path": d.OPERATIONS[1],
                                        "contents": base64.b64encode(raw).decode("ascii")}]}}}
@@ -104,17 +156,10 @@ def commit(reader, d, parent, raw, title):
     try:
         with reader.opener.open(req, timeout=25) as resp:
             status = getattr(resp, "status", 200)
-            raw_response = resp.read(65537)
-        if len(raw_response) > 65536:
-            raise GraphError("uncertain", status, message="Response exceeded the size limit")
-        reply = json.loads(raw_response)
+            reply = read_reply(resp, status)
     except HTTPError as exc:
-        try:
-            data = exc.read(65537)
-            body = json.loads(data) if len(data) <= 65536 else None
-        except (OSError, ValueError):
-            body = None
-        raise provider_error(exc.code, body) from exc
+        with exc:
+            raise provider_error(exc.code, read_reply(exc, exc.code)) from exc
     except (URLError, TimeoutError, OSError, ValueError) as exc:
         raise GraphError("uncertain", status, message="Transport error or unreadable JSON response") from exc
     if not isinstance(reply, dict) or reply.get("errors"):
