@@ -295,8 +295,8 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     (hd : ringKrullDim A = ((d+1)+1 : ℕ))
     (hu : ∀ m : MaximalSpectrum A, ringKrullDim (Stalk m) = ((d+1)+1 : ℕ)) :
     ∃ w : ℤ, w ≠ 0 ∧ Tendsto (normalizedMass (Localization.Away (w : A)) ((d+1)+1))
-      (𝓝[>] (0 : ℝ)) (𝓝 1) :=
-  EndpointTest.uniform_arithmetic_domain_mass
+      (𝓝[>] (0 : ℝ)) (𝓝 1) := by
+  exact EndpointTest.uniform_arithmetic_domain_mass
     (h_exists_numberRing_integer_open := @Spreading.exists_numberRing_integer_open)
     (h_principal_open_dimension_of_uniform_closed_stalks := @Components.principal_open_dimension_of_uniform_closed_stalks)
     (h_number_ring_monic_quotient_dimensions := @Components.number_ring_monic_quotient_dimensions)
@@ -322,8 +322,8 @@ set_option synthInstance.maxHeartbeats 400000 in
 /-- Domain transfer for finitely generated commutative rings. -/
 theorem profinite_completion_domain_transfer : ∀ (R₁ R₂ : Type) [CommRing R₁] [CommRing R₂],
     Algebra.FiniteType ℤ R₁ → Algebra.FiniteType ℤ R₂ →
-    Nonempty (profCompl R₁ ≃+* profCompl R₂) → IsDomain R₁ → IsDomain R₂ :=
-  EndpointTest.profinite_completion_domain_transfer
+    Nonempty (profCompl R₁ ≃+* profCompl R₂) → IsDomain R₁ → IsDomain R₂ := by
+  exact EndpointTest.profinite_completion_domain_transfer
     (h_exists_numberRing_integer_open := @Spreading.exists_numberRing_integer_open)
     (h_principal_open_dimension_of_uniform_closed_stalks := @Components.principal_open_dimension_of_uniform_closed_stalks)
     (h_number_ring_monic_quotient_dimensions := @Components.number_ring_monic_quotient_dimensions)
