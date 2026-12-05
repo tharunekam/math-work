@@ -17,9 +17,13 @@ def transform(folder, module, destination):
         for ref in reversed(refs):
             fold = f'(union_cons mask{ref} {fold})'
         pat = rf'^(theorem union{row} : .*? := by)\n(?:  .*\n)+'
-        text, count = re.subn(pat, rf'\1\n  exact {fold}.trans (by rfl)\n', text, flags=re.M)
+        text, count = re.subn(pat, '', text, flags=re.M)
         if count != 1:
             raise ValueError('missing union for row ' + row)
+        finishing = f'  rw [union{row}] <;> rfl'
+        if text.count(finishing) != 1:
+            raise ValueError('missing final coverage equation for row ' + row)
+        text = text.replace(finishing, f'  exact ProjectionMaskCache.cover {fold} (by rfl)')
         predicate = rf'^(theorem elig_row{row} : .+? := by)\n((?:  .*\n)+)'
         m = re.search(predicate, text, re.M)
         if not m:

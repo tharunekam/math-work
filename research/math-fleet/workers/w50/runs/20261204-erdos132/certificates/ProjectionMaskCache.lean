@@ -14,6 +14,11 @@ theorem union_cons {α : Type} {region : α → Nat} {a : α} {s : List α}
   change (region a ||| unionMask region s) = (v ||| unionMask id vs)
   rw [head, tail]
 
+/-- Substitute a proof of the geometric union into its closed arithmetic coverage equation. -/
+theorem cover {domain positive observed expected : Nat} (masks : observed = expected)
+    (covered : domain &&& (positive ||| expected) = domain) :
+    domain &&& (positive ||| observed) = domain := masks.symm ▸ covered
+
 /-- A Boolean eligibility test that computes directly from a placed slot's digits. -/
 @[expose] def applicableTo (signature : ProjectionGroup.Key)
     (layout : ProjectionRegions.Layout signature.k) (x : Nat) (c : Fin 4) : Bool :=
