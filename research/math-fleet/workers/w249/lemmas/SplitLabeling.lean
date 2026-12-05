@@ -27,8 +27,9 @@ private def imageChoice {R s : Finset Cell} (hs : s ⊆ R) (e : Equiv.Perm ↥R)
   let f : ↥s → Cell := fun x => (e ⟨x.val, hs x.property⟩).val
   have fi : Function.Injective f := by
     intro a b h
-    apply Subtype.ext
-    exact congrArg Subtype.val (e.injective (Subtype.ext h))
+    have same : (⟨a.val, hs a.property⟩ : ↥R) = ⟨b.val, hs b.property⟩ :=
+      e.injective (Subtype.ext h)
+    exact Subtype.ext (congrArg (fun c : ↥R => c.val) same)
   refine ⟨Finset.univ.image f, Finset.mem_powersetCard.mpr ⟨?_, ?_⟩⟩
   · intro c hc
     obtain ⟨x, _, rfl⟩ := Finset.mem_image.mp hc
