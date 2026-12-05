@@ -49,6 +49,10 @@ jobs:
             /data/
             /reductions/Erdos107.erdos_107*.lean
             /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H1.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H2.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H3.lean
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H2.R1.H4.lean
       - name: Obtain pinned Formal Conjectures
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -105,13 +109,15 @@ jobs:
           assert git("rev-parse","HEAD^{tree}").decode().strip()==meta["tree"]
           assert git("diff","--name-status","--no-renames",meta["base"],head).decode().splitlines()==["A\t"+p for p in paths]
           assert not git("status","--porcelain").strip()
+          for p in paths:
+              assert hashlib.sha256((root/p).read_bytes()).hexdigest()==meta["files"][p]["sha256"]
           pathlib.Path("result/clean-head.txt").write_text(head+"\n")
           pathlib.Path("result/clean-tree.txt").write_text(tree+"\n")
           pathlib.Path("result/clean-diff.txt").write_bytes(git("diff","--name-status","--no-renames",meta["base"],head))
           PYTHON
           if test "$GROUP" = 0; then
-            head=$(cat result/clean-head.txt)
-            printf '%s\n^%s\n' "$head" "$CANONICAL" | git -C canonical pack-objects --stdout --thin --revs --quiet >result/submission.pack
+            cp evidence/research/math-fleet/workers/w241/publication/submission.pack result/submission.pack
+            printf '%s  %s\n' 9d0a4344cb4eb8f9aa5dd30592ec4cfe3b6424cfadffdad8bb1950db47f85908 result/submission.pack | sha256sum --check
             sha256sum result/submission.pack >result/pack.sha256
           fi
       - name: Restore the exact Lean and Mathlib dependencies
