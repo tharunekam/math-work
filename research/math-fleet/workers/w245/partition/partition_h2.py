@@ -31,8 +31,8 @@ def validate_parent(path):
 
 def split_cases(parent, output, pivots):
     base, statement = validate_parent(parent)
-    if len(pivots) not in range(1, 5) or len(set(pivots)) != len(pivots):
-        raise ValueError("supply one to four distinct pivot triples")
+    if len(pivots) not in (1, 2) or len(set(pivots)) != len(pivots):
+        raise ValueError("supply one or two distinct pivot triples for two or four children")
     if any(not (len(t) == 3 and 0 <= t[0] < t[1] < t[2] < 16) or t in [a[:3] for a in PINS] for t in pivots):
         raise ValueError("each pivot must be a new strictly increasing triple")
     red = base["problem"] + ".R1"
