@@ -1,0 +1,1705 @@
+{
+  "kind": "candidate_ownership_recovery_preflight",
+  "target": "Green14.W_3_17.R1.H1.R1.H4",
+  "utc_range": "2026-12-05T06:41:17Z/2026-12-05T06:47:00Z",
+  "implication": "Only an expired W02 lease was observed. Recovery requires successful new guarded registry acquisition after current eligibility checks. No claim or proof work is included.",
+  "modern": {
+    "ref": "agent-operations",
+    "commit": "a1dbe119593a195b76f0e3c04115c6fdf8d9ceee",
+    "blob": "010a0fcdef1189894f5f97c4e83e25895852de0f",
+    "revision": 1696,
+    "record": {
+      "checkpoint": {
+        "commit": "9cfa3f4cbc42e8423093957b7e927deb4cb5cafb",
+        "path": "research/math-fleet/workers/w02/STATE.json"
+      },
+      "expires_at": null,
+      "generation": 0,
+      "opened_at": "2026-12-03T23:06:09Z",
+      "phase": "work",
+      "run_id": null
+    }
+  },
+  "legacy": {
+    "ref": "math-fleet-control",
+    "commit": "5ebab36e04ee1a511d97f8045c9c28a6a6874af3",
+    "blob": "a6171023d892a96a1250c58afbb58a0ea68ddc7f",
+    "revision": 1726,
+    "record": {
+      "generation": 1,
+      "lease": {
+        "expires_at": "2026-12-04T01:52:12Z",
+        "heartbeat_at": "2026-12-04T00:22:12Z",
+        "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
+        "started_at": "2026-12-03T21:59:44Z",
+        "target": "Green14.W_3_17.R1.H1.R1.H4",
+        "target_generation": 1,
+        "worker": "w02",
+        "worker_generation": 24
+      },
+      "publish_intent": null,
+      "record": {
+        "evidence": {
+          "artifact": {
+            "head_sha": "c1274c38d26f96e6ab7e7bcde99976707b7d5d17",
+            "kind": "helper",
+            "path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelBridge.lean",
+            "proof_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+            "target_id": "Green14.W_3_17.R1.H1.R1.H4"
+          },
+          "canonical_accepted": false,
+          "complete_certificate": false,
+          "conditional_lemma_checks": {
+            "axioms": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "exit_code": 0,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/formal/KernelAudit-receipt.json"
+          },
+          "full_target_proved": false,
+          "independent_review": {
+            "proof_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/root-review.json",
+            "reviewer_id": "root-independent-of-formal-bridge-author",
+            "verdict": "pass_conditional_helper_only"
+          },
+          "next_action": "A new search/decomposition or reusable complete certificate is required. Preserve tested encodings and checked bridge; do not repeat unchanged short searches or publish an incomplete trace.",
+          "official_checked": false,
+          "scope": "Kernel-checked conditional H4-to-CNF implication and soundness of a pure RUP verifier; complete contradiction certificate remains missing. Not an H4 proof or reduction submission.",
+          "solver_observation": {
+            "conflicts": 6657149,
+            "report_ref": "https://github.com/tharunekam/math-work/blob/c1274c38d26f96e6ab7e7bcde99976707b7d5d17/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/certificate/manifest.json",
+            "result": "UNKNOWN",
+            "seconds": 300
+          },
+          "source_parent_sha256": "724f26a689303613886fd859be9a1555d74c1d49d33bac39f34623edb129bce2"
+        },
+        "owner": "w02",
+        "stage": "research",
+        "updated_at": "2026-12-03T23:06:09Z"
+      }
+    },
+    "worker": {
+      "generation": 24,
+      "lease": {
+        "expires_at": "2026-12-04T01:52:12Z",
+        "heartbeat_at": "2026-12-04T00:22:12Z",
+        "run_id": "manual-w02-05e0b90a0d8e-20261203T2158-publisher",
+        "started_at": "2026-12-03T21:59:44Z",
+        "target": "Green14.W_3_17.R1.H1.R1.H4",
+        "worker_generation": 24
+      }
+    },
+    "policy_path": "research/math-fleet/docs/OPERATING_PROTOCOL.md",
+    "policy_blob": "084ebd3a3b623120d62893396ccd364496cf5a94",
+    "lease_recovery_rule": "A lease may be recovered only after expiration and a successful guarded registry update. A recovered generation invalidates all actions from the old generation."
+  },
+  "old_worker": {
+    "ref": "research/math-fleet/w02",
+    "commit": "45189b33ef86e3cff307f2d750d328e6d536655b",
+    "tip_date_utc": "2026-12-04T00:28:12Z",
+    "state_blob": "168a7eb8f65111a6dec2c80e9bf86ec1069e7eb3",
+    "last_run_kept_lease": true,
+    "exact_evidence": {
+      "target": "Green14.W_3_17.R1.H1.R1.H4",
+      "phase": "research_missing_complete_certificate",
+      "path": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4",
+      "internal_claim_commit": "0aeda007e54700f7fa192611618f7d8fef14882a",
+      "worker_generation": 24,
+      "target_generation": 1,
+      "public_admitted_at": "2026-12-03T22:47:43Z",
+      "public_role": "lead",
+      "others_working_at_admission": 0,
+      "plan_note_id": 1153849,
+      "latest_heartbeat": "f6374068025efaa8a57d244e3890848447c1e76c",
+      "source_sha256": "724f26a689303613886fd859be9a1555d74c1d49d33bac39f34623edb129bce2",
+      "bridge_sha256": "daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a",
+      "audit_sha256": "de36b92bfa50549bdaa0968bbc34cb9628ceb74a4a8585fad70f6e408859a094",
+      "kernel_verifier_sound": true,
+      "exact_cnf_binding": true,
+      "complete_certificate": false,
+      "official_checked": false,
+      "canonical_accepted": false,
+      "submissions": 0,
+      "solver_last_result": "UNKNOWN; external resumable search frontier preserved",
+      "latest_checkpoint": "research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-0030",
+      "latest_public_beat": "2026-12-04T00:24:52Z",
+      "latest_taking_note": 1155771,
+      "six_red_motif_sources": {
+        "forward": "369c0196d4b5219e993f14a53d7504621e59d24b17e2c2cb7bb5061aad7406c6",
+        "reflected": "efea513d191b4e8dbf2848312f5c0d3a522571e71c791b2a85849dbf27d1eb56"
+      },
+      "kernel_checked_six_motif_placements": 715,
+      "independently_checked_six_motif_placements": 1699,
+      "full_target_kernel_checked": false,
+      "claim_retained": true,
+      "latest_done_note": 1160693,
+      "endpoint_five_source_sha256": "1091d81b8d66e6026bf97747a5fea121669a1236a1bd5414b872ce643f15bd4b",
+      "endpoint_five_kernel_checked": true,
+      "conditional_eight_kernel_verified": false,
+      "conditional_eight_single_file_result": {
+        "exit": 137,
+        "axiom_report": null,
+        "source_sha256": "e6e7b74fb6ed720a8ceba5b0e8fe2860eb4241524c6e9f44f97c79d9ecbb4474",
+        "elapsed_seconds": 350.69
+      },
+      "conditional_eight_modular_result": "6 of221 exact chunks kernel checked; chunk6 timeout; final theorem not yet checked",
+      "parallel_search": "two disjoint lanes, one atomic writer; both assigned to outer276 at the next bounded handoff; full target UNKNOWN",
+      "conditional_eight_modular_chunks_checked": 6,
+      "outer_276_frozen_ledger": {
+        "external_obligations": 488,
+        "original_RUP_discharged": 18,
+        "original_geometric_refutations_replayed": 118,
+        "undischarged_obligations": 352,
+        "open_cubes": 2,
+        "kernel_verified": false
+      },
+      "search_snapshot": {
+        "captured_utc": "2026-12-04T00:24:20.493883+00:00",
+        "baseline_2352_committed_iterations": 377,
+        "frozen_committed_iterations": 1131,
+        "externally_completed_runs": 1098,
+        "committed_observed_nodes": 1324526173,
+        "outer_276_observed_nodes": 452420226,
+        "pending_including_active": 53,
+        "outer_276_pending": 20,
+        "in_flight_at_capture": [
+          "parallel-0000866/run.log",
+          "parallel-0000880/run.log"
+        ],
+        "state_uncompressed": {
+          "bytes": 964666,
+          "sha256": "3f15604b434f2ebb3e668e20292d4850ea36c57a13d99a1498794e77bd17741a",
+          "git_blob": "8a1f21a394ff851f2043723456d59217f43fe543"
+        },
+        "restoration": "Restore earlier 23:25 and 23:52 snapshots. Extract all new committed log members into hitting/continue-six. Decompress state.json.gz into its state.json. All in-flight cubes remain pending and can safely restart after acquiring writer.lock.",
+        "full_target_status": "UNKNOWN",
+        "full_Lean_or_SAT_certificate": false
+      }
+    }
+  },
+  "adjacent_worker": {
+    "ref": "research/math-fleet/w42",
+    "commit": "f314741f89bae33e08682eec5ad6ee60401882e9",
+    "state_blob": "d045d7da3cd2675829b7803a1ab4654c2c11027c",
+    "actual_target": "Green14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H2",
+    "pr": 193849
+  },
+  "enabled_recurring_checks": {
+    "count": 20,
+    "dedicated_other_owner_of_exact_target": 0,
+    "worker_02_mentioned_in_schedule_for": "oeis-a261177.R1.H2",
+    "current_session_own_preflight_is_not_a_claim": true
+  },
+  "fleet_refresh": {
+    "old_ref_count": 88,
+    "old_distinct_coordination_blobs": 1293,
+    "current_ref_count": 116,
+    "changed_and_new_refs": 52,
+    "newly_encountered_coordination_blobs_directly_read": 58,
+    "no_exact_matches_in_changed_files": true,
+    "current_refs": [
+      {
+        "branch": "research/math-fleet/audit-w40-author-prs-20261205T0329Z",
+        "head": "6d053b079a5591102a5afe0e84641ffd2dc6c999",
+        "prior": "59ae55f3fd3832295b56f27a17ded437773764b6"
+      },
+      {
+        "branch": "research/math-fleet/cube-square-20261204",
+        "head": "0d08dcccf4b4721a3670b2826f37c680d1314607",
+        "prior": "0d08dcccf4b4721a3670b2826f37c680d1314607"
+      },
+      {
+        "branch": "research/math-fleet/w01",
+        "head": "cd97f75976c0a8368f0ecf97e35b75cd25c3a37f",
+        "prior": "cd97f75976c0a8368f0ecf97e35b75cd25c3a37f"
+      },
+      {
+        "branch": "research/math-fleet/w02",
+        "head": "45189b33ef86e3cff307f2d750d328e6d536655b",
+        "prior": "45189b33ef86e3cff307f2d750d328e6d536655b"
+      },
+      {
+        "branch": "research/math-fleet/w03",
+        "head": "cca9aa9d375a525ff328352cd354278e44b1c695",
+        "prior": "cca9aa9d375a525ff328352cd354278e44b1c695"
+      },
+      {
+        "branch": "research/math-fleet/w04",
+        "head": "8f5b6503f8af31609951af0518e069a684882a9a",
+        "prior": "8f5b6503f8af31609951af0518e069a684882a9a"
+      },
+      {
+        "branch": "research/math-fleet/w05",
+        "head": "20c13daa33d776e9c71bda157be392d4c6b76a37",
+        "prior": "20c13daa33d776e9c71bda157be392d4c6b76a37"
+      },
+      {
+        "branch": "research/math-fleet/w05-justin-review-20261203",
+        "head": "78341248f17dcc77bd455aadea95ebfe1b845c97",
+        "prior": "78341248f17dcc77bd455aadea95ebfe1b845c97"
+      },
+      {
+        "branch": "research/math-fleet/w06",
+        "head": "851335f56d78650ed78d5cb93aca5b8215d36769",
+        "prior": "851335f56d78650ed78d5cb93aca5b8215d36769"
+      },
+      {
+        "branch": "research/math-fleet/w07",
+        "head": "c816cb4779cee1e3c8118c0a0344f982e83b4f64",
+        "prior": "c816cb4779cee1e3c8118c0a0344f982e83b4f64"
+      },
+      {
+        "branch": "research/math-fleet/w08",
+        "head": "79d546b1d301b481b62f3e12572d0b596cf3f404",
+        "prior": "79d546b1d301b481b62f3e12572d0b596cf3f404"
+      },
+      {
+        "branch": "research/math-fleet/w08-h2-publication-intake-20261203",
+        "head": "b393af8b641d955a0d6832d462152d0a289f23dd",
+        "prior": "b393af8b641d955a0d6832d462152d0a289f23dd"
+      },
+      {
+        "branch": "research/math-fleet/w09",
+        "head": "a3289b66ed180d4eceab5be226c11a175bdf00ac",
+        "prior": "cc6975e4e3a91f591489d3454e8a5cd8cc2fdfbf"
+      },
+      {
+        "branch": "research/math-fleet/w10",
+        "head": "4006fbef9b3b2cfe6867751df3c3c524f650a2a8",
+        "prior": "4006fbef9b3b2cfe6867751df3c3c524f650a2a8"
+      },
+      {
+        "branch": "research/math-fleet/w10-ops-planner-20261204t0940z",
+        "head": "112b473376708c0673c392e934f0cd068045f861",
+        "prior": "112b473376708c0673c392e934f0cd068045f861"
+      },
+      {
+        "branch": "research/math-fleet/w100",
+        "head": "9ce576f0fd98dc2a5f0974efcb9584176ec304ba",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w101",
+        "head": "1121e67c47460e944239ea5300c1d622f5f37d46",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w102",
+        "head": "72c349669c6a0bfb06fa178775e8c5317960356a",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w103",
+        "head": "0d48a68b33ade24ef38b20ca7c6eed2e866a549f",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w104",
+        "head": "d1a20a82df6243884858627382080ffe5710cb87",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w105",
+        "head": "757a03129f5aae1f788ee5e2979d4940f141a4a6",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w106",
+        "head": "603a8e830971abaa23de29d2081b01b911357796",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w107",
+        "head": "7b63a83d234c6d1e5492228a32ceb9861265d448",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w108",
+        "head": "45c03db1cc82afc5e1a795dc981906d9db351d4b",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w109",
+        "head": "5fec212d26fda0cc74c3d467604df13d121f7177",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w11",
+        "head": "ae6da8d8c49204c0c242f37580a8c60605400ad2",
+        "prior": "ae6da8d8c49204c0c242f37580a8c60605400ad2"
+      },
+      {
+        "branch": "research/math-fleet/w110",
+        "head": "486c7eed4b98c20701ef67c929054417a8e6427c",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w111",
+        "head": "0289f26c904ff4ad6c694e86f3f528dd9d83dad2",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w112",
+        "head": "9890251242ca3eb52ffba431d8ce51b9b5b29163",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w113",
+        "head": "3149ff212a253e141e2362579e9653558fbe3bee",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w114",
+        "head": "e97d942d31bcd863b7b760c7c9ae1153675df9ff",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w12-justin-20261204",
+        "head": "bc552d7a09a4cc7eeab04c8802c9e4bd7843b8d7",
+        "prior": "bc552d7a09a4cc7eeab04c8802c9e4bd7843b8d7"
+      },
+      {
+        "branch": "research/math-fleet/w13",
+        "head": "79f24703d16d88d8705b0a641f11df443dce4941",
+        "prior": "79f24703d16d88d8705b0a641f11df443dce4941"
+      },
+      {
+        "branch": "research/math-fleet/w14",
+        "head": "56d2d6a3282c14fd92d9d980f9a962a5e0762ccd",
+        "prior": "55aba194f7ac76b82c5f94f397f2889a60e001cd"
+      },
+      {
+        "branch": "research/math-fleet/w15",
+        "head": "4c0bace286fcd8c93f5f9c75982e7d7ded73ac6d",
+        "prior": "4c0bace286fcd8c93f5f9c75982e7d7ded73ac6d"
+      },
+      {
+        "branch": "research/math-fleet/w15-ops-planner-20261204t1145z",
+        "head": "6da3644fae87a3b40e45ae727d56f96a35d0ef87",
+        "prior": "e6a56974037d153a799d85023fbbfef9eca0897d"
+      },
+      {
+        "branch": "research/math-fleet/w16",
+        "head": "0b4ad78e7dec1caa94e09ad7280631d4102cd763",
+        "prior": "605579c4be76926ba08562ce9cc2ebfd9051ad78"
+      },
+      {
+        "branch": "research/math-fleet/w17",
+        "head": "94d5218f299316841d1cda8161add6824757354b",
+        "prior": "94d5218f299316841d1cda8161add6824757354b"
+      },
+      {
+        "branch": "research/math-fleet/w18",
+        "head": "a0088ed29d4370d0b2885feef83fa4ae3257f398",
+        "prior": "a0088ed29d4370d0b2885feef83fa4ae3257f398"
+      },
+      {
+        "branch": "research/math-fleet/w19",
+        "head": "7303d82acc75f331a6d3dc1cbd799ba312f70c2f",
+        "prior": "7303d82acc75f331a6d3dc1cbd799ba312f70c2f"
+      },
+      {
+        "branch": "research/math-fleet/w20",
+        "head": "0d80531ab925f2e98ed29b8a102865edff64a1df",
+        "prior": "0d80531ab925f2e98ed29b8a102865edff64a1df"
+      },
+      {
+        "branch": "research/math-fleet/w21",
+        "head": "3580ec1e53cf619923616c501c2a1db1d708020a",
+        "prior": "3580ec1e53cf619923616c501c2a1db1d708020a"
+      },
+      {
+        "branch": "research/math-fleet/w22",
+        "head": "c979113e0f1476893e7014fc7bf57536c768c782",
+        "prior": "c979113e0f1476893e7014fc7bf57536c768c782"
+      },
+      {
+        "branch": "research/math-fleet/w23",
+        "head": "42ffba824ab222d69075213e8075fc2541c52a96",
+        "prior": "42ffba824ab222d69075213e8075fc2541c52a96"
+      },
+      {
+        "branch": "research/math-fleet/w24",
+        "head": "3216db86c23b225a2970ef08bc70e183dd0dc317",
+        "prior": "f490d4ca9e1c7a08b3ea996b9d72257ac8f3c3d6"
+      },
+      {
+        "branch": "research/math-fleet/w25",
+        "head": "3edfc5fa0fd32a3a91737c693cbc435a32b6f35b",
+        "prior": "3edfc5fa0fd32a3a91737c693cbc435a32b6f35b"
+      },
+      {
+        "branch": "research/math-fleet/w26",
+        "head": "de6fe9e518ac900a627df719734742a2bba4d0e2",
+        "prior": "de6fe9e518ac900a627df719734742a2bba4d0e2"
+      },
+      {
+        "branch": "research/math-fleet/w27",
+        "head": "44a2128e8400d059941d54e7525e7e7d2d46b29c",
+        "prior": "44a2128e8400d059941d54e7525e7e7d2d46b29c"
+      },
+      {
+        "branch": "research/math-fleet/w28",
+        "head": "03de93544fdfe28890d5621bfa75a7fef8a603d5",
+        "prior": "b4d84cee6a581f7ded0a4e937ef6b9cc05405245"
+      },
+      {
+        "branch": "research/math-fleet/w29",
+        "head": "577d76235a92ad3ced5cd1167010bcdb1c7d6092",
+        "prior": "943c445416652ce6396794d9810ef948ae563bc4"
+      },
+      {
+        "branch": "research/math-fleet/w30",
+        "head": "653daca79f24d97494fdfa4151ad71777828b2f6",
+        "prior": "653daca79f24d97494fdfa4151ad71777828b2f6"
+      },
+      {
+        "branch": "research/math-fleet/w31",
+        "head": "3d459bb267f8c769fcea78dad0d8c07fa988f638",
+        "prior": "3d459bb267f8c769fcea78dad0d8c07fa988f638"
+      },
+      {
+        "branch": "research/math-fleet/w32",
+        "head": "a1388bb2e9ed96b8321175f9816c880f02829295",
+        "prior": "a1388bb2e9ed96b8321175f9816c880f02829295"
+      },
+      {
+        "branch": "research/math-fleet/w33",
+        "head": "375be0ac0a8fc5c08fb9f1f82389496f8fb5ef80",
+        "prior": "cd1f293d01a1c2378429b1c7baa2d34e2f1356a9"
+      },
+      {
+        "branch": "research/math-fleet/w34",
+        "head": "f949e797fee708a97a8eb5e9c0fbae8b32ebc26d",
+        "prior": "ea4485d183b983ecfa82d90c106b15e1e381c9c1"
+      },
+      {
+        "branch": "research/math-fleet/w35",
+        "head": "e2c254b8c8a2bee2847a349c6c9d9b541b97c0af",
+        "prior": "e2c254b8c8a2bee2847a349c6c9d9b541b97c0af"
+      },
+      {
+        "branch": "research/math-fleet/w35-successor-planner",
+        "head": "632286bf3f62f7bba44f98abd651ac212445a7e0",
+        "prior": "632286bf3f62f7bba44f98abd651ac212445a7e0"
+      },
+      {
+        "branch": "research/math-fleet/w36",
+        "head": "7cc1629a7cafa5081b80743422466811bb9e4538",
+        "prior": "7cc1629a7cafa5081b80743422466811bb9e4538"
+      },
+      {
+        "branch": "research/math-fleet/w37",
+        "head": "74881aa86bfdef6a92a00e12a9a6344de71d5f88",
+        "prior": "74881aa86bfdef6a92a00e12a9a6344de71d5f88"
+      },
+      {
+        "branch": "research/math-fleet/w38",
+        "head": "f1e88cc446e43a621b01682565dfdbe8eb97506f",
+        "prior": "f1e88cc446e43a621b01682565dfdbe8eb97506f"
+      },
+      {
+        "branch": "research/math-fleet/w39",
+        "head": "ce7666eee76d4421d2c281af2e82c813affa1969",
+        "prior": "ce7666eee76d4421d2c281af2e82c813affa1969"
+      },
+      {
+        "branch": "research/math-fleet/w40",
+        "head": "4b387c9b6e9f31e8aabd9cf639ae73ae5b7423ac",
+        "prior": "a9428e6c007e925a9eebafb06d20821322db6348"
+      },
+      {
+        "branch": "research/math-fleet/w40-continuation-3a5d",
+        "head": "fdb47449f858615b5544ede060e26f4dc9cd1a6e",
+        "prior": "eca1f216ac9aab9737c69e4d3e0fb93d55dd3877"
+      },
+      {
+        "branch": "research/math-fleet/w40-independent-review-10b96f1",
+        "head": "8cb61bd28f45c4b48fd57455471109e09f6b2468",
+        "prior": "8cb61bd28f45c4b48fd57455471109e09f6b2468"
+      },
+      {
+        "branch": "research/math-fleet/w40-peer-prefix-tape-20261205",
+        "head": "6abfebefe5d3a9f05fc7840d9b07c721edc1bce6",
+        "prior": "6abfebefe5d3a9f05fc7840d9b07c721edc1bce6"
+      },
+      {
+        "branch": "research/math-fleet/w40-reflection-independent-20261205",
+        "head": "d0598f315cb3adaf7b77ef11eb8dc84d0c0de830",
+        "prior": "d0598f315cb3adaf7b77ef11eb8dc84d0c0de830"
+      },
+      {
+        "branch": "research/math-fleet/w40-review-cones-20261205",
+        "head": "947052a83da6645ca2a01aa1581506c5088e7cc8",
+        "prior": "947052a83da6645ca2a01aa1581506c5088e7cc8"
+      },
+      {
+        "branch": "research/math-fleet/w41",
+        "head": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff",
+        "prior": "8bdc064929d9b567fc1f95277e38734faa044f01"
+      },
+      {
+        "branch": "research/math-fleet/w42",
+        "head": "f314741f89bae33e08682eec5ad6ee60401882e9",
+        "prior": "f314741f89bae33e08682eec5ad6ee60401882e9"
+      },
+      {
+        "branch": "research/math-fleet/w43",
+        "head": "95984cf19e2e7654163d313ff5c97a2a0fbfc29e",
+        "prior": "95984cf19e2e7654163d313ff5c97a2a0fbfc29e"
+      },
+      {
+        "branch": "research/math-fleet/w44",
+        "head": "589ea1ed8c92d92c4c6a9d1bc7110d669fff2971",
+        "prior": "589ea1ed8c92d92c4c6a9d1bc7110d669fff2971"
+      },
+      {
+        "branch": "research/math-fleet/w45",
+        "head": "8b0de9a97df80d115c7bb0a083dd35530d7c03ef",
+        "prior": "8b0de9a97df80d115c7bb0a083dd35530d7c03ef"
+      },
+      {
+        "branch": "research/math-fleet/w46",
+        "head": "e7f06e5ef08e5ef6094c34e8b5d6590cf14f010c",
+        "prior": "e7f06e5ef08e5ef6094c34e8b5d6590cf14f010c"
+      },
+      {
+        "branch": "research/math-fleet/w47",
+        "head": "cfeaf0c896732dbf09eec450c7a038bf73e89329",
+        "prior": "c959248950eb6dff56880118d950989d90712aa4"
+      },
+      {
+        "branch": "research/math-fleet/w48",
+        "head": "4403df6513c029d21cf3b74c3adbf26b45c67bbd",
+        "prior": "1c2f7647577bdf47c5b7a0b60247d70bbad9cd38"
+      },
+      {
+        "branch": "research/math-fleet/w49",
+        "head": "7d633d4400190a4e2d897e6bd56b64093ec8a652",
+        "prior": "7d633d4400190a4e2d897e6bd56b64093ec8a652"
+      },
+      {
+        "branch": "research/math-fleet/w49-planner-20261205t0027z",
+        "head": "a84adb19032bfc7f821d845f1372f532ec600405",
+        "prior": "a84adb19032bfc7f821d845f1372f532ec600405"
+      },
+      {
+        "branch": "research/math-fleet/w50",
+        "head": "68571c6c4b809ab513ffa76d2bd7ff0e64cf14d4",
+        "prior": "b5e90c4bab5e0686d4affc0377b67b050e1647f2"
+      },
+      {
+        "branch": "research/math-fleet/w51",
+        "head": "51720aebbf26c88032b1c7717367777014370787",
+        "prior": "51720aebbf26c88032b1c7717367777014370787"
+      },
+      {
+        "branch": "research/math-fleet/w52",
+        "head": "2de6f4ced585f7a7fe8d13468807d3c29b1de458",
+        "prior": "2de6f4ced585f7a7fe8d13468807d3c29b1de458"
+      },
+      {
+        "branch": "research/math-fleet/w53",
+        "head": "e707a3b88ac51052a0e0d687261167b80a5f4feb",
+        "prior": "a3377b4b13937b66bb6c4090a53b11cc0305f2f5"
+      },
+      {
+        "branch": "research/math-fleet/w54",
+        "head": "31f16ff56c74bdececc750127b3bbfe36afb6d87",
+        "prior": "31f16ff56c74bdececc750127b3bbfe36afb6d87"
+      },
+      {
+        "branch": "research/math-fleet/w55",
+        "head": "c341b5e06751b0fc81c174ee437292918d5b9ee4",
+        "prior": "c341b5e06751b0fc81c174ee437292918d5b9ee4"
+      },
+      {
+        "branch": "research/math-fleet/w56",
+        "head": "439ddf5ed7c379472b8370a6c6afdf89d31c55bf",
+        "prior": "439ddf5ed7c379472b8370a6c6afdf89d31c55bf"
+      },
+      {
+        "branch": "research/math-fleet/w57",
+        "head": "289d67d612e8123d1172843e46673abe826fc9b3",
+        "prior": "289d67d612e8123d1172843e46673abe826fc9b3"
+      },
+      {
+        "branch": "research/math-fleet/w58",
+        "head": "a05b67e0110a28f1f18e05d3a8f9edfffc38cef7",
+        "prior": "0fe0a5c2cc181d8eddae40b948d2a99025bb59da"
+      },
+      {
+        "branch": "research/math-fleet/w59",
+        "head": "ce614cae636650d569bfd0890844100803aee7c6",
+        "prior": "ce614cae636650d569bfd0890844100803aee7c6"
+      },
+      {
+        "branch": "research/math-fleet/w60",
+        "head": "5c4942453bbdd104025d3a4adad8fad1522b76e0",
+        "prior": "f29dabab31ec8a6a9649a9ce6f098d3b3dc06768"
+      },
+      {
+        "branch": "research/math-fleet/w61",
+        "head": "00e794b92249c9198a48e22ddd026dadd2fc443a",
+        "prior": "00e794b92249c9198a48e22ddd026dadd2fc443a"
+      },
+      {
+        "branch": "research/math-fleet/w62",
+        "head": "91296e99c6020d7cb5eefd7a63aa1e0f940a5bad",
+        "prior": "91296e99c6020d7cb5eefd7a63aa1e0f940a5bad"
+      },
+      {
+        "branch": "research/math-fleet/w63",
+        "head": "4d285178d329b2c2791c2c98f636404c38c3df23",
+        "prior": "4d285178d329b2c2791c2c98f636404c38c3df23"
+      },
+      {
+        "branch": "research/math-fleet/w64",
+        "head": "94fb636f28fd1e9e3c1ad23e5115e78c4fd1b53b",
+        "prior": "94fb636f28fd1e9e3c1ad23e5115e78c4fd1b53b"
+      },
+      {
+        "branch": "research/math-fleet/w65",
+        "head": "b24d7742eb56a0ff4e71db120115d39a6a74ee3f",
+        "prior": "b24d7742eb56a0ff4e71db120115d39a6a74ee3f"
+      },
+      {
+        "branch": "research/math-fleet/w65-parity-energy-20261205t0433z",
+        "head": "a43c1a1da678e885897268a49b90e15415341509",
+        "prior": "a43c1a1da678e885897268a49b90e15415341509"
+      },
+      {
+        "branch": "research/math-fleet/w65-short-parity-cuts-20261205t0525z",
+        "head": "0305ae876cde27cdd54708131ce04c4c43a89fd7",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w66",
+        "head": "9a4dc396f435311e42be45d1cbabbc602f394cd3",
+        "prior": "8d31392239860c746b09dae9cefe68107a4f911d"
+      },
+      {
+        "branch": "research/math-fleet/w67",
+        "head": "7b672a03cb3641b87eccc6bfcc12c2fd6a69993a",
+        "prior": "3e5b234d67c4c5f24bd0a994b23d56977054e407"
+      },
+      {
+        "branch": "research/math-fleet/w68",
+        "head": "c689b1f2462efe883ff81d58a1ea2f3774dd80b0",
+        "prior": "05a18c2113aff8c0ee2b6e3e3fc3abcfd83767b4"
+      },
+      {
+        "branch": "research/math-fleet/w69",
+        "head": "8aeafc4bb0cb3e678ee9348449db5f217da91201",
+        "prior": "8aeafc4bb0cb3e678ee9348449db5f217da91201"
+      },
+      {
+        "branch": "research/math-fleet/w70",
+        "head": "dd97a5b1c78a849085eb9ab594623f820cdf5f25",
+        "prior": "dd97a5b1c78a849085eb9ab594623f820cdf5f25"
+      },
+      {
+        "branch": "research/math-fleet/w71",
+        "head": "b97d39d584f9ac04541c25c88cf00f7fae1a1911",
+        "prior": "8f511672ced307afd1d6c50d3b977ef1209df9cd"
+      },
+      {
+        "branch": "research/math-fleet/w72",
+        "head": "bbd30800539b1cbf9295ca7b16918c1ffffbd4fc",
+        "prior": "471929c3969042dfe037d3b22bc05210bc09cc1a"
+      },
+      {
+        "branch": "research/math-fleet/w73",
+        "head": "e4e04bc2551ea156eed512f74aa8c7d72f3bcbcd",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w89",
+        "head": "5f43d5bd58b05dc72429f45c4216e4d0f2d28230",
+        "prior": "5f43d5bd58b05dc72429f45c4216e4d0f2d28230"
+      },
+      {
+        "branch": "research/math-fleet/w90",
+        "head": "19ac72bbda1a960933803e17c7a101232ef7420a",
+        "prior": "19ac72bbda1a960933803e17c7a101232ef7420a"
+      },
+      {
+        "branch": "research/math-fleet/w91",
+        "head": "6efdd19baebfd79e9af20fd7e8b97ce313dde572",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w91-registry-planner",
+        "head": "379344e157a2b65aac0d8ea352b73500c08e1afb",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w92",
+        "head": "419688d8a4fed4a8961224561da854ebf4c0be9c",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w93",
+        "head": "d3cffaf895e56f4a83b7e9acce23544fde6ae18f",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w93-audit-packed",
+        "head": "3b50fc803bf0f357d9f0d9e3f5c844570712a758",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w94",
+        "head": "85076c0a4695376e25f434633f9c2c2edc7e890a",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w95",
+        "head": "5a5ce2a58f1c69c87fc92f4dfb66f8ab965bff3d",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w96",
+        "head": "84dbd60014fcdae950ea89ce82b68ff80d99975b",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w97",
+        "head": "6506e74474e164f1eeba32975da9a3a82a682a65",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w98",
+        "head": "cfc1a23a0ae77903824781d1d0e699d5c2bf7848",
+        "prior": null
+      },
+      {
+        "branch": "research/math-fleet/w99",
+        "head": "0d9d84bf77cd5f74dfad22e4ee09d5e616d7bca8",
+        "prior": null
+      }
+    ],
+    "changed_tree_scan": {
+      "research/math-fleet/audit-w40-author-prs-20261205T0329Z": {
+        "head": "6d053b079a5591102a5afe0e84641ffd2dc6c999",
+        "tree_entries": 6441,
+        "metadata": []
+      },
+      "research/math-fleet/w09": {
+        "head": "a3289b66ed180d4eceab5be226c11a175bdf00ac",
+        "tree_entries": 4843,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w09/STATE.json",
+            "blob": "39136a9a8a7cbd29f0647b5af1f1bbe428b749a3",
+            "bytes": 68445
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261130T032442Z/CONTINUATION.md",
+            "blob": "3cce7e0d597d580dddafde9658124afd598a2056",
+            "bytes": 5615
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261130T032442Z/finite-groups-review/HANDOFF.md",
+            "blob": "4e223fe3b481fc45b4f4eb071b91dd8546a691c0",
+            "bytes": 17569
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0746Z/structural/STATUS.md",
+            "blob": "bd196a373d21c4c86743ae3d60b16a3f42705e25",
+            "bytes": 5431
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0807Z/structural/STATUS.md",
+            "blob": "724327144e12746930cb08f3a4b7779654102d5e",
+            "bytes": 5564
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0827Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0841Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0901Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-0939Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1011Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1045Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/checkpoint-1121Z/structural/STATUS.md",
+            "blob": "7fa44c07dd3f8891a5709efd0931f82af61667d0",
+            "bytes": 6962
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/HANDOFF.md",
+            "blob": "0d8cfd5f51a3f02e36938182601e5a3ad55a0c91",
+            "bytes": 7076
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T070403Z/handoff-verification/STATUS.md",
+            "blob": "785a012311a6f9982fb0b6e8dea60ef01a6fda2c",
+            "bytes": 3318
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T135522Z-rule30/progress-1435Z/public-audit/STATUS.md",
+            "blob": "49a122d3d555fec7c3558f19d81cf216000b327f",
+            "bytes": 3296
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T2153Z-rule30-resume/coordination/CLAIM.json",
+            "blob": "5e9e5894c2349518721725e805e92b6781f6a244",
+            "bytes": 401
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T2217Z-a154258/sun/CLAIM.json",
+            "blob": "f5d1cdd37f1829b2f75146437c3f489ec87fd858",
+            "bytes": 342
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0055/STATE.json",
+            "blob": "4b32fd7995908c29dfefdc2778e6f0adfe60c598",
+            "bytes": 51716
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0128/STATE.json",
+            "blob": "01e97db7e85a3c8d65622702a73f5ea4c403d473",
+            "bytes": 54838
+          },
+          {
+            "path": "research/math-fleet/workers/w09/runs/20261203T2325Z-continuation/mo316208/checkpoint-0210/STATE.json",
+            "blob": "c5575720c39fc90970087c45daf27f272413f136",
+            "bytes": 56632
+          }
+        ]
+      },
+      "research/math-fleet/w100": {
+        "head": "9ce576f0fd98dc2a5f0974efcb9584176ec304ba",
+        "tree_entries": 5251,
+        "metadata": []
+      },
+      "research/math-fleet/w101": {
+        "head": "1121e67c47460e944239ea5300c1d622f5f37d46",
+        "tree_entries": 5298,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w101/STATE.json",
+            "blob": "42aa365a6838b03b7c21a64ad0284c991e9ede2b",
+            "bytes": 601
+          }
+        ]
+      },
+      "research/math-fleet/w102": {
+        "head": "72c349669c6a0bfb06fa178775e8c5317960356a",
+        "tree_entries": 1943,
+        "metadata": [
+          {
+            "path": "research/math-fleet/claims/w102.json",
+            "blob": "1dc3d617b2d76beb709aeb14382f05fa5b164263",
+            "bytes": 594
+          },
+          {
+            "path": "research/math-fleet/workers/w102/STATE.json",
+            "blob": "a0b65d03bad6da93c9f8b0939e2ee0665ee2f915",
+            "bytes": 1913
+          }
+        ]
+      },
+      "research/math-fleet/w103": {
+        "head": "0d48a68b33ade24ef38b20ca7c6eed2e866a549f",
+        "tree_entries": 5258,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w103/STATE.json",
+            "blob": "33ce5ed703de3d960cc967076fe74c9672e2c065",
+            "bytes": 1707
+          }
+        ]
+      },
+      "research/math-fleet/w104": {
+        "head": "d1a20a82df6243884858627382080ffe5710cb87",
+        "tree_entries": 5338,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w104/STATE.json",
+            "blob": "5eafc3ba05f75e0f2477cfaaec82804960c1d8d4",
+            "bytes": 2046
+          }
+        ]
+      },
+      "research/math-fleet/w105": {
+        "head": "757a03129f5aae1f788ee5e2979d4940f141a4a6",
+        "tree_entries": 5310,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w105/CLAIM.json",
+            "blob": "5e3fb4be7fd00e0b2233828e2391474497015838",
+            "bytes": 815
+          },
+          {
+            "path": "research/math-fleet/workers/w105/STATE.json",
+            "blob": "d45b40c22a7bb7b24f2fddfaa04177be0d4db7bb",
+            "bytes": 5014
+          }
+        ]
+      },
+      "research/math-fleet/w106": {
+        "head": "603a8e830971abaa23de29d2081b01b911357796",
+        "tree_entries": 5266,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w106/STATE.json",
+            "blob": "35ba0b092cee1798e1e5e743ae81a5abaaba2de6",
+            "bytes": 2019
+          }
+        ]
+      },
+      "research/math-fleet/w107": {
+        "head": "7b63a83d234c6d1e5492228a32ceb9861265d448",
+        "tree_entries": 5422,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w107/STATE.json",
+            "blob": "1effa5a03eea826f2ba73155940be98fd8cac06d",
+            "bytes": 2432
+          }
+        ]
+      },
+      "research/math-fleet/w108": {
+        "head": "45c03db1cc82afc5e1a795dc981906d9db351d4b",
+        "tree_entries": 5307,
+        "metadata": [
+          {
+            "path": "research/math-fleet/claims/w108.json",
+            "blob": "a63a211ba26a4bb2455364e52a14c5d31ed9e598",
+            "bytes": 1003
+          },
+          {
+            "path": "research/math-fleet/workers/w108/STATE.json",
+            "blob": "dbad3863934e42516ffdbf952c12c4f8626a6bb0",
+            "bytes": 3376
+          }
+        ]
+      },
+      "research/math-fleet/w109": {
+        "head": "5fec212d26fda0cc74c3d467604df13d121f7177",
+        "tree_entries": 4960,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w109/STATE.json",
+            "blob": "5b041f63912ac853eea370475b3eb2181921bbde",
+            "bytes": 1402
+          }
+        ]
+      },
+      "research/math-fleet/w110": {
+        "head": "486c7eed4b98c20701ef67c929054417a8e6427c",
+        "tree_entries": 2629,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w110/STATE.json",
+            "blob": "ec6d315ff23ed34d2e22196a5de293d42cf72997",
+            "bytes": 1890
+          }
+        ]
+      },
+      "research/math-fleet/w111": {
+        "head": "0289f26c904ff4ad6c694e86f3f528dd9d83dad2",
+        "tree_entries": 5279,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w111/STATE.json",
+            "blob": "f7ede4eb7c4e73593a3fe0648ec7457608cb67cd",
+            "bytes": 1719
+          }
+        ]
+      },
+      "research/math-fleet/w112": {
+        "head": "9890251242ca3eb52ffba431d8ce51b9b5b29163",
+        "tree_entries": 5501,
+        "metadata": [
+          {
+            "path": "research/math-fleet/claims/w112.json",
+            "blob": "a5c628330d61b8a88d2ef67c4fe0baa012e1e42f",
+            "bytes": 1463
+          },
+          {
+            "path": "research/math-fleet/workers/w112/STATE.json",
+            "blob": "b267842bb5aaa29b53387c935ac0176a860be7c6",
+            "bytes": 3844
+          }
+        ]
+      },
+      "research/math-fleet/w113": {
+        "head": "3149ff212a253e141e2362579e9653558fbe3bee",
+        "tree_entries": 2675,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w113/STATE.json",
+            "blob": "488bb3082107637fb447782750ac0ef268c9ba5e",
+            "bytes": 1197
+          }
+        ]
+      },
+      "research/math-fleet/w114": {
+        "head": "e97d942d31bcd863b7b760c7c9ae1153675df9ff",
+        "tree_entries": 5309,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w114/CLAIM.json",
+            "blob": "024ef05a9be6398fde6725e7acf32e341d26882f",
+            "bytes": 1192
+          },
+          {
+            "path": "research/math-fleet/workers/w114/STATE.json",
+            "blob": "de88e879ccf1568bf45a5578366cec36e5485e73",
+            "bytes": 1433
+          }
+        ]
+      },
+      "research/math-fleet/w14": {
+        "head": "56d2d6a3282c14fd92d9d980f9a962a5e0762ccd",
+        "tree_entries": 2876,
+        "metadata": [
+          {
+            "path": "research/math-fleet/claims/w14.json",
+            "blob": "5d6c77b34dfab9a045f12f6827e9c0ac46c5102c",
+            "bytes": 1835
+          },
+          {
+            "path": "research/math-fleet/workers/w14/STATE.json",
+            "blob": "2f25ca80579dea71db9ba37ed31e2af0314bf9a0",
+            "bytes": 4303
+          },
+          {
+            "path": "research/math-fleet/workers/w14/runs/20261204T0602Z-cube-square/CLAIM.json",
+            "blob": "6d88d832fc1f44c0dce6ae4b049f6d1f923a6652",
+            "bytes": 2193
+          },
+          {
+            "path": "research/math-fleet/workers/w14/runs/20261204T0920Z-coupled/CLAIM.json",
+            "blob": "c9cce95e4c00f576bc0c9953ce72406f166368e3",
+            "bytes": 1468
+          }
+        ]
+      },
+      "research/math-fleet/w15-ops-planner-20261204t1145z": {
+        "head": "6da3644fae87a3b40e45ae727d56f96a35d0ef87",
+        "tree_entries": 3102,
+        "metadata": []
+      },
+      "research/math-fleet/w16": {
+        "head": "0b4ad78e7dec1caa94e09ad7280631d4102cd763",
+        "tree_entries": 2162,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w16/CLAIM.json",
+            "blob": "17506477ef0f957d5fdeecdc1b0ee53fcad590b8",
+            "bytes": 2083
+          },
+          {
+            "path": "research/math-fleet/workers/w16/STATE.json",
+            "blob": "b4d7476cf12cfbd0eee26b14c678e94351e633eb",
+            "bytes": 33380
+          }
+        ]
+      },
+      "research/math-fleet/w24": {
+        "head": "3216db86c23b225a2970ef08bc70e183dd0dc317",
+        "tree_entries": 3614,
+        "metadata": []
+      },
+      "research/math-fleet/w28": {
+        "head": "03de93544fdfe28890d5621bfa75a7fef8a603d5",
+        "tree_entries": 2692,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w28/CLAIM.json",
+            "blob": "f6e5b4d914dc4aba077f0d1759b38f7d31e2a1b3",
+            "bytes": 1662
+          },
+          {
+            "path": "research/math-fleet/workers/w28/CONTINUATION.md",
+            "blob": "94518b0c1b9aae814f37d71c2205c0b10c0139c9",
+            "bytes": 51787
+          },
+          {
+            "path": "research/math-fleet/workers/w28/STATE.json",
+            "blob": "c41abe70afc58b668d9d1a7a686fc2fb5cc7caab",
+            "bytes": 25977
+          },
+          {
+            "path": "research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/CLAIM.json",
+            "blob": "83f22e7a4eced3c9751f228868096e84d348eebc",
+            "bytes": 2865
+          },
+          {
+            "path": "research/math-fleet/workers/w28/runs/20261204T1907Z-mo259626/STATE.json",
+            "blob": "3487a6cd6e0fac06a1162735588b131be9b780f8",
+            "bytes": 6696
+          },
+          {
+            "path": "research/math-fleet/workers/w28/runs/20261204T2026Z-three-quarters-defects/STATE.json",
+            "blob": "038e04b18073de56caf674eda2b3728f007c01b8",
+            "bytes": 6953
+          },
+          {
+            "path": "research/math-fleet/workers/w28/runs/20261204T2122Z-pure-fermat/STATE.json",
+            "blob": "15c16762ee06d317febbe6ada015aff31f15e809",
+            "bytes": 7204
+          }
+        ]
+      },
+      "research/math-fleet/w29": {
+        "head": "577d76235a92ad3ced5cd1167010bcdb1c7d6092",
+        "tree_entries": 4582,
+        "metadata": [
+          {
+            "path": "research/math-fleet/claims/w29.json",
+            "blob": "51a3f26264124350354c898aa058cb3ca08f9751",
+            "bytes": 1968
+          },
+          {
+            "path": "research/math-fleet/workers/w29/STATE.json",
+            "blob": "7cf0eb4d88052fd8a7fcff50caa7876ca1427a1a",
+            "bytes": 97823
+          },
+          {
+            "path": "research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/inherited/STATUS.json",
+            "blob": "83f1d5c51c23f7c7e1848309b66c0d7264077352",
+            "bytes": 1499
+          }
+        ]
+      },
+      "research/math-fleet/w33": {
+        "head": "375be0ac0a8fc5c08fb9f1f82389496f8fb5ef80",
+        "tree_entries": 4839,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w33/CLAIM.json",
+            "blob": "1f32315f3d41a04c27c620ef406a5bfe77bc25b7",
+            "bytes": 1300
+          },
+          {
+            "path": "research/math-fleet/workers/w33/STATE.json",
+            "blob": "35b65091dff930a4a206ff4be612b1d274f707cd",
+            "bytes": 3553
+          },
+          {
+            "path": "research/math-fleet/workers/w33/runs/20261204T1844Z/research/STATUS.json",
+            "blob": "c641ba948d054c7e14cbe6e0161b381eefc835f2",
+            "bytes": 49045
+          }
+        ]
+      },
+      "research/math-fleet/w40": {
+        "head": "4b387c9b6e9f31e8aabd9cf639ae73ae5b7423ac",
+        "tree_entries": 6481,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w40/STATE.json",
+            "blob": "68a0edeac0f387a1c4ef92f3cbe7c515ea83549b",
+            "bytes": 18759
+          },
+          {
+            "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/CLAIM.json",
+            "blob": "b40d22d6850cc45dfe4529e5aa1ef1ef5617fee7",
+            "bytes": 1372
+          },
+          {
+            "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/CONTINUATION.md",
+            "blob": "28c4da7eada321090549f55e1977854c4ba985c9",
+            "bytes": 27240
+          }
+        ]
+      },
+      "research/math-fleet/w40-continuation-3a5d": {
+        "head": "fdb47449f858615b5544ede060e26f4dc9cd1a6e",
+        "tree_entries": 6373,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w40/STATE.json",
+            "blob": "2d715dd556b53578614c544a0ee500a7ea3239a9",
+            "bytes": 11382
+          },
+          {
+            "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/CLAIM.json",
+            "blob": "b40d22d6850cc45dfe4529e5aa1ef1ef5617fee7",
+            "bytes": 1372
+          },
+          {
+            "path": "research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/CONTINUATION.md",
+            "blob": "f8ce38cd5ae7d3c69536db83d0daba9ff9b82abd",
+            "bytes": 23629
+          }
+        ]
+      },
+      "research/math-fleet/w41": {
+        "head": "1f7bfb82a03dff3b7088fd9f03f7867f47ef61ff",
+        "tree_entries": 6244,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w41/CLAIM.json",
+            "blob": "c5a6edf05345ccce7409ac3dc86210e7730f9468",
+            "bytes": 1348
+          },
+          {
+            "path": "research/math-fleet/workers/w41/STATE.json",
+            "blob": "4d5981f3885aacd8e2a1e8fb44f839fa294c5819",
+            "bytes": 16722
+          }
+        ]
+      },
+      "research/math-fleet/w47": {
+        "head": "cfeaf0c896732dbf09eec450c7a038bf73e89329",
+        "tree_entries": 4519,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w47/STATE.json",
+            "blob": "7d844d5e57e04aeb09b64f4a827dc69738d83063",
+            "bytes": 6226
+          }
+        ]
+      },
+      "research/math-fleet/w48": {
+        "head": "4403df6513c029d21cf3b74c3adbf26b45c67bbd",
+        "tree_entries": 4361,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w48/STATE.json",
+            "blob": "e8a2c971d2ba927604205e6e2ebb827700b59660",
+            "bytes": 15134
+          }
+        ]
+      },
+      "research/math-fleet/w50": {
+        "head": "68571c6c4b809ab513ffa76d2bd7ff0e64cf14d4",
+        "tree_entries": 4607,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w50/STATE.json",
+            "blob": "260a167b63c65bc16ea83e6dbd6ad90a2826d15c",
+            "bytes": 3998
+          },
+          {
+            "path": "research/math-fleet/workers/w50/runs/20261204-erdos132/continuation.md",
+            "blob": "b4b6af700fd7547ef379a7537bfda87527abbf6b",
+            "bytes": 4294
+          }
+        ]
+      },
+      "research/math-fleet/w53": {
+        "head": "e707a3b88ac51052a0e0d687261167b80a5f4feb",
+        "tree_entries": 4806,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w53/CONTINUATION.md",
+            "blob": "ce847ab5e6c1389adaaeecb7e84dc0c45ff4ef57",
+            "bytes": 1119
+          },
+          {
+            "path": "research/math-fleet/workers/w53/STATE.json",
+            "blob": "35c6f0adc7fcd2ac749a9b0f95da85ab62c6d0af",
+            "bytes": 1628
+          },
+          {
+            "path": "research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/CLAIM.json",
+            "blob": "9817be498276d81147bc3c3356e01c88ab9edd86",
+            "bytes": 1174
+          }
+        ]
+      },
+      "research/math-fleet/w58": {
+        "head": "a05b67e0110a28f1f18e05d3a8f9edfffc38cef7",
+        "tree_entries": 5285,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w58/STATE.json",
+            "blob": "0294fc1c78cd223f0a11cc160c3b9948e92dd7a8",
+            "bytes": 4957
+          }
+        ]
+      },
+      "research/math-fleet/w60": {
+        "head": "5c4942453bbdd104025d3a4adad8fad1522b76e0",
+        "tree_entries": 5212,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w60/CLAIM.json",
+            "blob": "8b7c21454a57783cac6c802274f1a8cc15afc8a4",
+            "bytes": 1549
+          }
+        ]
+      },
+      "research/math-fleet/w65-short-parity-cuts-20261205t0525z": {
+        "head": "0305ae876cde27cdd54708131ce04c4c43a89fd7",
+        "tree_entries": 5509,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w65/STATE.json",
+            "blob": "33cda446c35d0ad162d6f6ab48726bee6847ab5d",
+            "bytes": 10392
+          },
+          {
+            "path": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/CLAIM.json",
+            "blob": "a8b43208b4760ba429ffc195ceae67c2b1944d4d",
+            "bytes": 1324
+          },
+          {
+            "path": "research/math-fleet/workers/w65/runs/20261205T0212Z-erdos30/continuation-3/CLAIM.json",
+            "blob": "4283f12d54021a9f363cc38658b9446156355dbb",
+            "bytes": 615
+          }
+        ]
+      },
+      "research/math-fleet/w66": {
+        "head": "9a4dc396f435311e42be45d1cbabbc602f394cd3",
+        "tree_entries": 5217,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w66/CLAIM.json",
+            "blob": "a6d813f30bb75d0a2b44dac8d36421ed5a6276c5",
+            "bytes": 760
+          }
+        ]
+      },
+      "research/math-fleet/w67": {
+        "head": "7b672a03cb3641b87eccc6bfcc12c2fd6a69993a",
+        "tree_entries": 5270,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w67/STATE.json",
+            "blob": "43b2f18531c8c31d4f4da3e9af128b831929fc1f",
+            "bytes": 6079
+          }
+        ]
+      },
+      "research/math-fleet/w68": {
+        "head": "c689b1f2462efe883ff81d58a1ea2f3774dd80b0",
+        "tree_entries": 5214,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w68/STATE.json",
+            "blob": "ea9d2ea244cf0e9d1be01b6905da3ee6ea7060a2",
+            "bytes": 5603
+          }
+        ]
+      },
+      "research/math-fleet/w71": {
+        "head": "b97d39d584f9ac04541c25c88cf00f7fae1a1911",
+        "tree_entries": 5345,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w71/CLAIM.json",
+            "blob": "6dd3c434f9b2b726c2d1337654312d15c15041b9",
+            "bytes": 864
+          },
+          {
+            "path": "research/math-fleet/workers/w71/STATE.json",
+            "blob": "c0bee071b8f548e8283b4ce32582b122c4640632",
+            "bytes": 7035
+          }
+        ]
+      },
+      "research/math-fleet/w72": {
+        "head": "bbd30800539b1cbf9295ca7b16918c1ffffbd4fc",
+        "tree_entries": 5265,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w72/STATE.json",
+            "blob": "717f42cb2d768cd79eb674783a3af1276c5cf049",
+            "bytes": 2512
+          }
+        ]
+      },
+      "research/math-fleet/w73": {
+        "head": "e4e04bc2551ea156eed512f74aa8c7d72f3bcbcd",
+        "tree_entries": 5243,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w73/STATE.json",
+            "blob": "d2a489f7f07437c3cae12f71b7b0ef310178d205",
+            "bytes": 3142
+          },
+          {
+            "path": "research/math-fleet/workers/w73/runs/20261205-solitary-abundancy/claim.json",
+            "blob": "709c2ab773a0d6b6c01d32d7ab8316f4b06fea1e",
+            "bytes": 1066
+          }
+        ]
+      },
+      "research/math-fleet/w91": {
+        "head": "6efdd19baebfd79e9af20fd7e8b97ce313dde572",
+        "tree_entries": 4540,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w91/CLAIM.json",
+            "blob": "9404282192536bb74d2f82a3ab71196b0472689e",
+            "bytes": 616
+          },
+          {
+            "path": "research/math-fleet/workers/w91/STATE.json",
+            "blob": "55259548f2d146fb08545a3cdda62114ad3d18cf",
+            "bytes": 26887
+          },
+          {
+            "path": "research/math-fleet/workers/w91/runs/20261205-erdos30/HANDOFF.md",
+            "blob": "74506669c326a186e34761d46fb066b75dd48528",
+            "bytes": 2170
+          },
+          {
+            "path": "research/math-fleet/workers/w91/runs/20261205-erdos30/STATE.json",
+            "blob": "55259548f2d146fb08545a3cdda62114ad3d18cf",
+            "bytes": 26887
+          }
+        ]
+      },
+      "research/math-fleet/w91-registry-planner": {
+        "head": "379344e157a2b65aac0d8ea352b73500c08e1afb",
+        "tree_entries": 4406,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w91/CLAIM.json",
+            "blob": "9404282192536bb74d2f82a3ab71196b0472689e",
+            "bytes": 616
+          },
+          {
+            "path": "research/math-fleet/workers/w91/STATE.json",
+            "blob": "e8d190e45d3d137acdf5e3338bf46023d7787eb0",
+            "bytes": 20139
+          },
+          {
+            "path": "research/math-fleet/workers/w91/runs/20261205-erdos30/STATE.json",
+            "blob": "e8d190e45d3d137acdf5e3338bf46023d7787eb0",
+            "bytes": 20139
+          }
+        ]
+      },
+      "research/math-fleet/w92": {
+        "head": "419688d8a4fed4a8961224561da854ebf4c0be9c",
+        "tree_entries": 5417,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w92/STATE.json",
+            "blob": "5fc176fdd56b61fc6f53050d103d95c6e3dce847",
+            "bytes": 24302
+          },
+          {
+            "path": "research/math-fleet/workers/w92/runs/20261205T0534Z/CLAIM.json",
+            "blob": "1e048d02182cabc40c732bd9a57a0d79720d9de0",
+            "bytes": 699
+          }
+        ]
+      },
+      "research/math-fleet/w93": {
+        "head": "d3cffaf895e56f4a83b7e9acce23544fde6ae18f",
+        "tree_entries": 5266,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w93/STATE.json",
+            "blob": "25bcf27a0a83757a444e6666acc744ff1dc4aea7",
+            "bytes": 2488
+          }
+        ]
+      },
+      "research/math-fleet/w93-audit-packed": {
+        "head": "3b50fc803bf0f357d9f0d9e3f5c844570712a758",
+        "tree_entries": 5265,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w93/STATE.json",
+            "blob": "25bcf27a0a83757a444e6666acc744ff1dc4aea7",
+            "bytes": 2488
+          }
+        ]
+      },
+      "research/math-fleet/w94": {
+        "head": "85076c0a4695376e25f434633f9c2c2edc7e890a",
+        "tree_entries": 4321,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w94/STATE.json",
+            "blob": "2bcc3e1345d441357bea838c9f9bf231925b8349",
+            "bytes": 5733
+          }
+        ]
+      },
+      "research/math-fleet/w95": {
+        "head": "5a5ce2a58f1c69c87fc92f4dfb66f8ab965bff3d",
+        "tree_entries": 5365,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w95/runs/r49-h3/CLAIM.json",
+            "blob": "81588a8e882bdaba1bf96128525b913150f7c386",
+            "bytes": 753
+          },
+          {
+            "path": "research/math-fleet/workers/w95/runs/w95-1052-checked-step-20261205/CLAIM.json",
+            "blob": "761ad3353d3d0eeea362c99144476399f0bc55d7",
+            "bytes": 1084
+          }
+        ]
+      },
+      "research/math-fleet/w96": {
+        "head": "84dbd60014fcdae950ea89ce82b68ff80d99975b",
+        "tree_entries": 5241,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w96/STATE.json",
+            "blob": "d2f977019b6463f4a91672351d62cf68a3648573",
+            "bytes": 1356
+          }
+        ]
+      },
+      "research/math-fleet/w97": {
+        "head": "6506e74474e164f1eeba32975da9a3a82a682a65",
+        "tree_entries": 5267,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w97/CLAIM.json",
+            "blob": "d8a66dc067ec6b5e6bd4e88b8724f680cac59422",
+            "bytes": 1162
+          },
+          {
+            "path": "research/math-fleet/workers/w97/STATE.json",
+            "blob": "ed203211a88d6116ef26b8d64847f065a468bca6",
+            "bytes": 5265
+          }
+        ]
+      },
+      "research/math-fleet/w98": {
+        "head": "cfc1a23a0ae77903824781d1d0e699d5c2bf7848",
+        "tree_entries": 5253,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w98/STATE.json",
+            "blob": "20efc2d71fc91dcdfd9925d0b10ee09fb147bca7",
+            "bytes": 974
+          }
+        ]
+      },
+      "research/math-fleet/w99": {
+        "head": "0d9d84bf77cd5f74dfad22e4ee09d5e616d7bca8",
+        "tree_entries": 5352,
+        "metadata": [
+          {
+            "path": "research/math-fleet/workers/w99/STATE.json",
+            "blob": "f8a389f297482dc54fe96332cb92380f53701a16",
+            "bytes": 1538
+          }
+        ]
+      }
+    },
+    "large_w34_fallback": {
+      "whole_tree_decoding_failed": true,
+      "own_claim_blob": "0811c07ad0f1c9f12982c530f2e5746a8e6cf512",
+      "own_state_blob": "d04eb851bcd09bb396d0ad2df8b04bf4ea3057d6",
+      "current_problem": "Erdos241.erdos_241"
+    },
+    "branch_only_records": [
+      [
+        "w34.state",
+        "f949e797fee708a97a8eb5e9c0fbae8b32ebc26d",
+        "d04eb851bcd09bb396d0ad2df8b04bf4ea3057d6",
+        "Erdos241.erdos_241",
+        false
+      ],
+      [
+        "w100",
+        "9ce576f0fd98dc2a5f0974efcb9584176ec304ba",
+        [
+          [
+            "9ce576f0fd98dc2a5f0974efcb9584176ec304ba",
+            "Archive merged Erdős 1052 H1 proof and upstream checker verdict for #176578"
+          ],
+          [
+            "3257b636129f0d179ab171692465e9e3c425a6b9",
+            "Claim reconciliation of the Erdős 1052 child proof in #176578"
+          ],
+          [
+            "4417936b328d296f858f31dc1da5453eaacb22d8",
+            "Merge pull request #217 from tharunekam/cleanup/site-certificates-175984-175994"
+          ]
+        ]
+      ],
+      [
+        "w24",
+        "3216db86c23b225a2970ef08bc70e183dd0dc317",
+        [
+          [
+            "3216db86c23b225a2970ef08bc70e183dd0dc317",
+            "arxiv-2602.07563: prove square and balanced boundary theorems and a physical-cumulant disk criterion"
+          ],
+          [
+            "e35900cccebc8b83f8e80329001c2174f48a7c98",
+            "arxiv-2602.07563: verify both corrected source hashes in the pinned Lean checker (0 sorry)"
+          ],
+          [
+            "e3d363a5fb13dcd5af88bf556e335c033ff7816f",
+            "arxiv-2602.07563: express rank-two log-series identities explicitly (0 sorry) [skip ci]"
+          ]
+        ]
+      ]
+    ]
+  },
+  "canonical_path_reads": {
+    "commit": "7c6c8686d01a27dda1b6734c048d231cad5a6285",
+    "probes": [
+      [
+        "proofs/Green14.W_3_17.R1.H1.R1.H4.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.H4.R1.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.H4.R2.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.H4.R3.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.H4.R4.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.H4.R5.lean",
+        404
+      ],
+      [
+        "reductions/Green14.W_3_17.R1.H1.R1.lean",
+        200,
+        "dd49c05b3afc32e386c348a6f35401b48b15ed43"
+      ]
+    ],
+    "scope": "These are individual path checks for the exact proof, five lowest immediate split indices, and parent reduction."
+  },
+  "other_checks_pending_at_time_of_ownership_receipt": [
+    "Complete all-open-PR changed-file census at retained candidate path",
+    "Fresh guarded operations acquisition and exact site claim by a sole writer"
+  ]
+}
