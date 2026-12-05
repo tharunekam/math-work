@@ -1,0 +1,69 @@
+name: W67 enumerate and pin upstream filings
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths: [research/math-fleet/workers/w67/preflight/parallel/members-request.json]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: w67-pr-census-members
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w67/preflight/parallel
+          persist-credentials: false
+      - name: Enumerate upstream windows and pin every observed head
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -I - <<'PY'
+          from hashlib import file_digest
+          from pathlib import Path
+          import json
+          import os
+          import subprocess
+          import sys
+          base = Path("research/math-fleet/workers/w67/preflight/parallel")
+          req = json.loads((base / "members-request.json").read_text())
+          state = Path("members")
+          if "resume" in req:
+              previous = req["resume"]
+              run, attempt = previous["run"], previous["attempt"]
+              if not all(type(n) is int and n > 0 for n in (run, attempt)):
+                  raise ValueError("Invalid checkpoint run or attempt")
+              subprocess.run(["gh","run","download",str(run),"-R",os.environ["GITHUB_REPOSITORY"],"-n",
+                              f"w67-census-members-{run}-{attempt}","-D",str(state)],check=True)
+          subprocess.run([sys.executable,"-I",str(base / "pr_census_fast.py"),"--state",str(state),
+                          "--until",req["until"],"--minutes","120","--aliases","6","--parallel","2",
+                          "--requests-per-minute","22","--retry-blocked"],check=True)
+          report = state / "summary.json"
+          data = json.loads(report.read_text())
+          heads = state / "heads.tsv"
+          with heads.open("rb") as f:
+              digest = file_digest(f, "sha256").hexdigest()
+          with heads.open() as f:
+              count = sum(1 for line in f)
+          if not data["coverage_complete"] or count != data["unique_pr_head_pairs"]:
+              raise ValueError("Head manifest disagrees with the completed search evidence")
+          data.update(heads_sha256=digest,producer_run_id=int(os.environ["GITHUB_RUN_ID"]),
+                      producer_run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
+          report.write_text(json.dumps(data,indent=2)+"\n")
+          print(f"{count} pinned PR/head pairs, SHA256 {digest}")
+          PY
+      - name: Preserve certified windows, immutable pins and unresolved evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-census-members-${{ github.run_id }}-${{ github.run_attempt }}
+          path: members/
+          if-no-files-found: error
+          retention-days: 30
