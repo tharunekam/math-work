@@ -47,27 +47,83 @@ theorem attained10 : GlobalCubicCertificate.Attains (GlobalRankUpper.row10++[806
 theorem attained11 : GlobalCubicCertificate.Attains (GlobalRankUpper.row11++[1090]) 12 1090 1728 11 :=
   ⟨by decide,by decide,SortedTripleMask.b3_of_pass _ (by decide +kernel),by decide,by decide,by decide⟩
 
-/-- For any eleven-term row, preserving the globally sharp ten-term bound
-forces its eleventh entry to jump to at least 806. -/
-theorem rank10_jump (f : Fin 11 → Nat) (strict : ∀i j,i<j → f i<f j)
+/-- A unique sharp prefix and its least possible continuation give a
+universal jump for every row that preserves the sharp prefix bound. -/
+theorem jump_of_unique (n p q M : Nat) (r : List Nat)
+    (unique : ∀g : Fin n → Nat, (∀i j,i<j → g i<g j) →
+      PrefixTransplant.B3 (fun a => ∃i,g i=a) →
+      (∀i,q*g i≤p*(i.val+1)^3) → List.ofFn g=r)
+    (next : ∀{P : Nat → Prop},PrefixTransplant.B3 P → ∀x,PrefixTransplant.Supported P r →
+      (∀a∈r,a<x) → P x → M≤x)
+    (f : Fin (n+1) → Nat) (strict : ∀i j,i<j → f i<f j)
     (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))
-    (firstTen : ∀i : Fin 10,512*f i.castSucc≤215*(i.val+1)^3) : 806≤f ⟨10,by decide⟩ := by
-  let g := fun i : Fin 10 => f i.castSucc
-  have grows (i j : Fin 10) (h : i<j) : g i<g j := strict i.castSucc j.castSucc h
+    (prefixBound : ∀i : Fin n,q*f i.castSucc≤p*(i.val+1)^3) : M≤f (Fin.last n) := by
+  let g := fun i : Fin n => f i.castSucc
+  have grows (i j : Fin n) (h : i<j) : g i<g j := strict i.castSucc j.castSucc h
   have sub (a : Nat) (ha : ∃i,g i=a) : ∃j,f j=a := by
     obtain ⟨i,rfl⟩ := ha
     exact ⟨i.castSucc,rfl⟩
   have b3 : PrefixTransplant.B3 (fun a => ∃i,g i=a) := by
     intro u v hu hv
     exact valid u v (fun a ha => sub a (hu a ha)) (fun a ha => sub a (hv a ha))
-  have shape : List.ofFn g=GlobalRankUpper.row10 := GlobalRank10.unique g grows b3 firstTen
-  have old (a : Nat) (ha : a∈GlobalRankUpper.row10) : ∃i,g i=a := by
+  have shape := unique g grows b3 prefixBound
+  have old (a : Nat) (ha : a∈r) : ∃i,g i=a := by
     rw [← shape] at ha
     exact List.mem_ofFn.mp ha
-  apply low10 valid _ (fun a ha => sub a (old a ha)) _ ⟨_,rfl⟩
+  apply next valid _ (fun a ha => sub a (old a ha)) _ ⟨_,rfl⟩
   intro a ha
   obtain ⟨i,rfl⟩ := old a ha
-  exact strict i.castSucc ⟨10,by decide⟩ i.isLt
+  exact strict i.castSucc (Fin.last n) i.isLt
+
+theorem rank9_jump (f : Fin 10 → Nat) (strict : ∀i j,i<j → f i<f j)
+    (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (prefixBound : ∀i : Fin 9,729*f i.castSucc≤278*(i.val+1)^3) : 525≤f ⟨9,by decide⟩ :=
+  jump_of_unique 9 278 729 525 GlobalRankUpper.row9 GlobalRank9.unique low9 f strict valid prefixBound
+
+/-- For any eleven-term row, preserving the globally sharp ten-term bound
+forces its eleventh entry to jump to at least 806. -/
+theorem rank10_jump (f : Fin 11 → Nat) (strict : ∀i j,i<j → f i<f j)
+    (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (firstTen : ∀i : Fin 10,512*f i.castSucc≤215*(i.val+1)^3) : 806≤f ⟨10,by decide⟩ :=
+  jump_of_unique 10 215 512 806 GlobalRankUpper.row10 GlobalRank10.unique low10 f strict valid firstTen
+
+/-- The first representable ratio above the old prefix bound forces a
+strict gap as soon as the last term falls below its forced extension. -/
+theorem prefix_gap_of_jump (n p q a b M : Nat) (positive : 0<b) (f : Fin (n+1) → Nat)
+    (convert : ∀i : Fin n,q*((a*(i.val+1)^3-1)/b)≤p*(i.val+1)^3)
+    (jump : (∀i : Fin n,q*f i.castSucc≤p*(i.val+1)^3) → M≤f (Fin.last n))
+    (small : f (Fin.last n)<M) :
+    ∃i : Fin n,a*(i.val+1)^3≤b*f i.castSucc := by
+  apply Classical.byContradiction
+  intro no
+  apply Nat.not_le_of_lt small (jump ?_)
+  intro i
+  have lt := Nat.lt_of_not_ge (fun h => no ⟨i,h⟩)
+  have point : f i.castSucc≤(a*(i.val+1)^3-1)/b := by
+    apply (Nat.le_div_iff_mul_le positive).mpr
+    rw [Nat.mul_comm]
+    omega
+  exact Nat.le_trans (Nat.mul_le_mul_left _ point) (convert i)
+
+/-- An optimal ten-term row already exceeds the best nine-term ratio on
+one of its first nine coordinates. -/
+theorem rank10_prefix_gap (f : Fin 10 → Nat) (strict : ∀i j,i<j → f i<f j)
+    (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (fast : ∀i,512*f i≤215*(i.val+1)^3) :
+    ∃i : Fin 9,131*(i.val+1)^3≤343*f i.castSucc := by
+  apply prefix_gap_of_jump 9 278 729 131 343 525 (by decide) f (by decide) (rank9_jump f strict valid)
+  have cap : 512*f (Fin.last 9)≤215000 := by exact fast (Fin.last 9)
+  omega
+
+/-- Every row with the known attainable eleven-term upper bound must
+already have ratio at least 21/50 among its first ten coordinates. -/
+theorem rank11_prefix_gap (f : Fin 11 → Nat) (strict : ∀i j,i<j → f i<f j)
+    (valid : PrefixTransplant.B3 (fun a => ∃i,f i=a))
+    (fast : ∀i,256*f i≤119*(i.val+1)^3) :
+    ∃i : Fin 10,21*(i.val+1)^3≤50*f i.castSucc := by
+  apply prefix_gap_of_jump 10 215 512 21 50 806 (by decide) f (by decide) (rank10_jump f strict valid)
+  have cap : 256*f (Fin.last 10)≤158389 := by exact fast (Fin.last 10)
+  omega
 
 /-- A global eleven-term lower bound from rank-ten uniqueness alone. -/
 theorem rank11_gap (f : Fin 11 → Nat) (strict : ∀i j,i<j → f i<f j)
@@ -95,3 +151,6 @@ end Erdos41.GlobalNextCoordinate
 #print axioms Erdos41.GlobalNextCoordinate.attained11
 #print axioms Erdos41.GlobalNextCoordinate.rank10_jump
 #print axioms Erdos41.GlobalNextCoordinate.rank11_gap
+#print axioms Erdos41.GlobalNextCoordinate.rank10_prefix_gap
+#print axioms Erdos41.GlobalNextCoordinate.rank11_prefix_gap
+
