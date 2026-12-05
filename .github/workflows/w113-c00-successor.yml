@@ -3,7 +3,7 @@ on:
   push:
     branches: [research/math-fleet/w113]
     paths:
-      - research/math-fleet/workers/w113/search/endpoint-c00-transfer.json
+      - research/math-fleet/workers/w113/search/endpoint-c00-handoff-47492099404.json
 permissions:
   contents: read
   actions: read
@@ -16,13 +16,48 @@ env:
   OPENBLAS_NUM_THREADS: '1'
   MKL_NUM_THREADS: '1'
 jobs:
-  verify:
+  capture:
     if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 305
+    permissions:
+      contents: write
+      actions: read
+    outputs:
+      active: ${{ steps.seal.outputs.active }}
+      revision: ${{ steps.seal.outputs.revision }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/search/endpoint*.py
+            /research/math-fleet/workers/w113/search/endpoint-base-065437.tar.xz
+            /research/math-fleet/workers/w113/search/endpoint-c00-handoff-47492099404.json
+            /research/math-fleet/workers/w22/runs/20261204T0708Z/vega13-h2/search-checkpoints/vega13-pareto-20261204T102409Z.tar.gz
+      - id: seal
+        name: Await terminal artifacts or an exact complete original cover
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 "$SOURCE/endpoint_c00_handoff.py" --output handoff
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: c00-one-time-handoff-${{ github.run_attempt }}
+          path: handoff/
+          if-no-files-found: warn
+  verify:
+    needs: capture
+    if: needs.capture.outputs.active == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with: &source
+          ref: ${{ needs.capture.outputs.revision }}
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w113/search/endpoint_c00_*.py
@@ -37,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python3 "$SOURCE/endpoint_c00_capture.py" validate-live
   search:
-    needs: verify
+    needs: [capture, verify]
     runs-on: ubuntu-24.04
     timeout-minutes: 190
     permissions:
@@ -66,7 +101,7 @@ jobs:
           path: artifacts/
           if-no-files-found: error
   replay:
-    needs: [verify, search]
+    needs: [capture, verify, search]
     if: always() && needs.verify.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 60

@@ -97,6 +97,50 @@ class TransferTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             capture.terminal_jobs(run,jobs)
 
+class HandoffTest(unittest.TestCase):
+    def test_single_publication_and_alternative(self):
+        import os
+        import subprocess
+        from unittest.mock import patch
+        import endpoint_c00_handoff as hand
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory); repo=path/"checkout"; remote=path/"remote.git"
+            subprocess.run(["git","init","--quiet","--bare",str(remote)], check=True)
+            subprocess.run(["git","init","--quiet","-b","research/math-fleet/w113",str(repo)], check=True)
+            candidate=path/"candidate";candidate.mkdir();out=path/"receipts";out.mkdir()
+            ep.atomic(candidate/su.TRANSFER,b'{"schema":1}')
+            ep.atomic(candidate/"endpoint-c00-seeds"/"example.xz",b"fixture")
+            cwd=os.getcwd()
+            try:
+                os.chdir(repo)
+                ep.git("config","user.name","C00 test");ep.git("config","user.email","test@example.invalid")
+                ep.git("remote","add","origin",remote)
+                ep.git("commit","--allow-empty","-m","base")
+                ep.git("push","--quiet","origin","HEAD:"+ep.WORKER_REF)
+                with patch.dict(os.environ,{"GITHUB_RUN_ID":"19"}):
+                    with patch.object(hand,"original_complete",return_value=True):
+                        self.assertIsNone(hand.publish_candidate(candidate,out))
+                        self.assertIsNone(ep.load_at(ep.remote_head(),hand.OUTDIR/su.TRANSFER))
+                    with patch.object(hand,"original_complete",return_value=False):
+                        commit=hand.publish_candidate(candidate,out)
+                        self.assertEqual(commit,ep.remote_head())
+                        self.assertEqual(ep.load_at(commit,hand.OUTDIR/"endpoint-c00-seeds/example.xz"),b"fixture")
+                        self.assertEqual(commit,hand.publish_candidate(candidate,out))
+                with patch.dict(os.environ,{"GITHUB_RUN_ID":"20"}):
+                    self.assertIsNone(hand.publish_candidate(candidate,out))
+                    self.assertEqual(commit,ep.remote_head())
+            finally:
+                os.chdir(cwd)
+
+    def test_live_source_waits_and_completed_alternative_suppresses(self):
+        import endpoint_c00_handoff as hand
+        from unittest.mock import patch
+        js={"jobs":[{"id":i,"name":f"search (0, {k})","status":"in_progress"} for k,i in su.PREDECESSORS.items()]}
+        alt={"jobs":[{"name":f"Cell 0 original node {n}","status":"completed"} for n in hand.TERMINALS]}
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(capture,"get",side_effect=(js,alt)),patch.object(ep,"remote_head",return_value="a"),patch.object(hand,"original_sources",return_value={}),patch.object(hand,"original_complete",return_value=True):
+                self.assertEqual(hand.wait_until_quiescent(Path(temp)),(None,None))
+
 
 if __name__=="__main__":
     unittest.main()

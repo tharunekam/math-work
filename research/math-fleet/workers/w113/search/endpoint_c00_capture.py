@@ -127,7 +127,9 @@ def collect(args):
             ("cell","packet_sha256","closed_leaves","open_leaves","whole_cell","exact_endpoint_policies","coefficient_equalities")}
         ep.atomic(output/"baseline-replay.json",ep.encode(report))
         if report["whole_cell"]:
-            # An empty transfer must not trigger another calculation.
+            import shutil
+            with (directory/'replay-cell00.json').open('rb') as src,lzma.open(output/'cell00.json.xz','wb',preset=3) as dst:
+                shutil.copyfileobj(src,dst)
             print("All four C00 producers closed; no activation manifest created.", flush=True)
             return
         ep.atomic(output/successor.TRANSFER,json.dumps(manifest,indent=2).encode()+b"\n")
