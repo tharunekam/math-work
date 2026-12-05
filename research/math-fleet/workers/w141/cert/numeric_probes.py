@@ -65,7 +65,8 @@ def main():
     goal('complete_row',f'quotientOK rowRef {idx} = true')
     j=max(range(len(types)),key=lambda i:len(types[i][4]))
     goal('largest_row',f'quotientOK rowRef {j} = true')
-    group = ['import W141Numeric','import Mathlib.Tactic.FinCases','open W141Probe','']
+    group = ['import W141Numeric','import Mathlib.Data.Fintype.Basic','import Mathlib.Tactic.FinCases',
+             'open W141Probe','']
     for i in range(len(row_names)):
         group.extend(['set_option maxRecDepth 100000 in', 'set_option maxHeartbeats 0 in',
                       f'private theorem checked{i} : quotientOK rowRef {i} = true := by decide +kernel', ''])
@@ -82,7 +83,7 @@ def main():
             'set_option maxHeartbeats 0 in\n'
             f'theorem {module}.verified : quotientOK rowRef {i} = true := by decide +kernel\n')
     combined = [f'import W141Row{i:02d}' for i in range(len(row_names))]
-    combined += ['import Mathlib.Tactic.FinCases', 'open W141Probe',
+    combined += ['import Mathlib.Data.Fintype.Basic','import Mathlib.Tactic.FinCases', 'open W141Probe',
                  f'theorem allSplitRows (i : Fin {len(row_names)}) : quotientOK rowRef i = true := by',
                  '  fin_cases i', *[f'  · exact W141Row{i:02d}.verified' for i in range(len(row_names))],
                  '#print axioms allSplitRows', '']

@@ -1,23 +1,17 @@
-name: Check every W141 representative and compare bounded binary lookup
+name: Verify the complete W141 canonical statement in separate kernel processes
 on:
   push:
     branches: [research/math-fleet/w141]
     paths:
       - '.github/workflows/w141-numeric.yml'
-      - 'research/math-fleet/workers/w141/cert/numeric_probes.py'
-      - 'research/math-fleet/workers/w141/cert/binary_lookup.py'
+      - 'research/math-fleet/workers/w141/cert/split_submission.py'
+      - 'research/math-fleet/workers/w141/subgraph/proofs/Erdos64.erdos_64.R4.H1.R1.H1.R1.H1.lean'
 permissions:
   contents: read
 jobs:
-  numeric:
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [separate, binary]
-    env:
-      VARIANT: ${{ matrix.variant }}
+  split:
     runs-on: ubuntu-slim
-    timeout-minutes: 14
+    timeout-minutes: 15
     steps:
       - name: Read the exact problem data and diagnostic program
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -25,9 +19,22 @@ jobs:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
+            research/math-fleet/workers/w141/lean
+            research/math-fleet/workers/w141/quotient/proofs
             research/math-fleet/workers/w141/subgraph/proofs
             research/math-fleet/workers/w141/cert
             research/lefttosolve/oeis-a271648/checker
+      - name: Read the immutable canonical ring construction
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 91fb9c2dc8174c34f345dc48e8310df4a6f527dc
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /reductions/Erdos64.erdos_64.R4.lean
+            /reductions/Erdos64.erdos_64.R4.H1.R1.H1.R1.lean
       - name: Obtain pinned Mathlib
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -35,7 +42,7 @@ jobs:
           ref: 0df444a360eaa60ab8c11dca51a86af692955474
           path: mathlib
           persist-credentials: false
-      - name: Prepare the numeric portion of the pinned Lean project
+      - name: Prepare the graph lemmas and pinned Mathlib modules
         run: |
           set -euo pipefail
           installer=evidence/research/lefttosolve/oeis-a271648/checker/elan-init.sh
@@ -44,40 +51,36 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           elan toolchain install leanprover/lean4:v4.33.1
           worker=evidence/research/math-fleet/workers/w141
-          sha256sum "$worker"/subgraph/proofs/*.lean
-          sources=("$worker"/subgraph/proofs/*.lean)
-          if [ "$VARIANT" = binary ]; then
-            python3 "$worker/cert/binary_lookup.py" "${sources[0]}" --render binary.lean
-            sources=(binary.lean)
-          fi
-          sha256sum "${sources[0]}"
-          python3 "$worker/cert/numeric_probes.py" "${sources[0]}" mathlib
+          python3 "$worker/cert/split_submission.py" canonical/reductions/Erdos64.erdos_64.R4.lean "$worker" mathlib
           cd mathlib
           lean --version
-          lake exe cache get Mathlib.Data.Finset.Powerset Mathlib.Data.Finset.Range Mathlib.Data.Finset.SDiff Mathlib.Data.List.Chain Mathlib.Tactic.FinCases > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
-      - name: Check the closed operations one at a time
+          read -r -a modules < w141-modules.txt
+          lake exe cache get "${modules[@]}" Mathlib.Data.Fintype.Basic Mathlib.Tactic.FinCases > ../cache.log 2>&1 || { tail -c 5000 ../cache.log; exit 1; }
+      - name: Check the exact canonical statement, generic proof, finite rows and final theorem
         run: |
           set -euo pipefail
           export PATH="$HOME/.elan/bin:$PATH"
           cd mathlib
           mkdir -p .lake/build/lib/lean
-          timeout -k 5 80 lake env lean -j1 -o .lake/build/lib/lean/W141Numeric.olean W141Numeric.lean
-          if [ "$VARIANT" = binary ]; then
-            for f in check08_largest_row.lean check09_all_rows.lean; do
-              status=0
-              timeout -k 5 420 lake env lean -j1 "$f" || status=$?
-              printf 'W141_BINARY_RESULT %s %s\n' "$f" "$status"
-              if [ "$status" != 0 ]; then exit "$status"; fi
-            done
-          else
-            rc=0
-            for f in W141Row*.lean; do
-              module=${f%.lean}
-              status=0
-              timeout -k 5 100 lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$f" || status=$?
-              printf 'W141_ROW_RESULT %s %s\n' "$module" "$status"
-              if [ "$status" != 0 ]; then rc=1; fi
-            done
-            if [ "$rc" != 0 ]; then exit "$rc"; fi
-            lake env lean -j1 W141Split.lean
-          fi
+          for module in W141CanonicalRing W141CanonicalStatement W141Generic W141Database; do
+            lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean"
+            printf 'W141_MODULE_RESULT %s 0\n' "$module"
+          done
+          rc=0
+          for f in W141CertRow*.lean; do
+            module=${f%.lean}
+            status=0
+            timeout -k 5 125 lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$f" || status=$?
+            printf 'W141_ROW_RESULT %s %s\n' "$module" "$status"
+            if [ "$status" != 0 ]; then rc=1; fi
+          done
+          if [ "$rc" != 0 ]; then exit "$rc"; fi
+          lake env lean -j1 W141Solution.lean | tee ../solution.txt
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          text = Path('../solution.txt').read_text()
+          ax = re.findall(r"'OMA\.solution' depends on axioms: \[([^\]]*)\]", text)
+          assert len(ax) == 1 and set(ax[0].split(', ')) <= {'propext','Classical.choice','Quot.sound'}, text
+          print('W141_COMPLETE_SPLIT_KERNEL_ACCEPTED')
+          PYTHON
