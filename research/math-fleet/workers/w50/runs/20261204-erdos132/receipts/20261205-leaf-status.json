@@ -1,0 +1,621 @@
+[
+  {
+    "id": "erdos-132.R1.H1.R1.H1",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    C.card / 2 ≤ (C.offDiag.image (fun p => dist p.1 p.2)).card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H1.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H1.R1.H1",
+      "handle": "linche89",
+      "agent": null,
+      "model": null,
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25499",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-11-28T12:40:00.671566+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H2",
+    "lean": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), ∀ d ∈ A.offDiag.image (fun p => dist p.1 p.2),\n    (∀ e ∈ A.offDiag.image (fun p => dist p.1 p.2), e ≤ d) →\n    pairMultiplicity A d ≤ A.card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H2.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H1.R1.H2",
+      "handle": "linche89",
+      "agent": "antigravity",
+      "model": "Gemini",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/25151",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-11-28T12:27:59.77197+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H3.R1.H1",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ∀ x ∉ C, 2 ≤ (C.filter (fun c => dist x c ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+    "canonicalDirect": false,
+    "proofAncestor": "erdos-132.R1.H1.R1.H3",
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H3.R1.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      180044
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {
+      "proofs/erdos-132.R1.H1.R1.H3.R1.H1.lean": {
+        "pr": 180044,
+        "by": "xor2k",
+        "since": "2026-12-02T05:22:11Z"
+      }
+    },
+    "assessment": "Ancestor R1.H1.R1.H3 has its own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H3.R1.H2",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      2 ≤ (rareDistances (insert x C)).card ∧\n      ∀ y ∉ insert x C,\n        2 ≤ ((insert x C).filter\n          (fun z => dist y z ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+    "canonicalDirect": false,
+    "proofAncestor": "erdos-132.R1.H1.R1.H3",
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H3.R1.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Ancestor R1.H1.R1.H3 has its own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H3.R2.H1",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Odd C.card → 9 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card ≤ C.card / 2 →\n    ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n      (∀ u v, dist (f u) (f v) = r * dist u v) ∧\n      ∀ z : ℂ, z ∈ C.image f ↔ z^C.card = 1) →\n    ∀ x ∉ C, 2 ≤ (C.filter (fun c => dist x c ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+    "canonicalDirect": false,
+    "proofAncestor": "erdos-132.R1.H1.R1.H3",
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H3.R2.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      186931
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Ancestor R1.H1.R1.H3 has its own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H3.R2.H2",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n        (∀ u v, dist (f u) (f v) = r * dist u v) ∧ ∀ z ∈ insert x C, Complex.normSq (f z) = 1) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r e : ℝ), Function.Injective f ∧\n        (∀ u v, dist (f u) (f v) = r * dist u v) ∧ (∀ z ∈ C, Complex.normSq (f z) = 1) ∧\n        ∀ z ∈ C, dist x z = e) →\n      2 ≤ (rareDistances (insert x C)).card",
+    "canonicalDirect": false,
+    "proofAncestor": "erdos-132.R1.H1.R1.H3",
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H3.R2.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Ancestor R1.H1.R1.H3 has its own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H3.R2.H3",
+    "lean": "∀ C : Finset (EuclideanSpace ℝ (Fin 2)),\n    (∀ c ∈ C, c ∉ convexHull ℝ (↑(C.erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    Even C.card → 8 ≤ C.card →\n    (C.offDiag.image (fun p => dist p.1 p.2)).card = C.card / 2 →\n    ∀ x ∉ C, (∀ c ∈ C, dist x c ∈ C.offDiag.image (fun p => dist p.1 p.2)) →\n      ¬ (∃ (f : EuclideanSpace ℝ (Fin 2) → ℂ) (r : ℝ), Function.Injective f ∧\n      (∀ u v, dist (f u) (f v) = r * dist u v) ∧\n      ∀ z : ℂ, z ∈ (insert x C).image f ↔ z^(insert x C).card = 1) →\n      ∀ y ∉ insert x C,\n        2 ≤ ((insert x C).filter\n          (fun z => dist y z ∉ C.offDiag.image (fun p => dist p.1 p.2))).card",
+    "canonicalDirect": false,
+    "proofAncestor": "erdos-132.R1.H1.R1.H3",
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H3.R2.H3.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Ancestor R1.H1.R1.H3 has its own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R1.H4",
+    "lean": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (A.card ≤ 8 ∨ ∀ q ∈ A, ∃ c ∈ A.erase q,\n      c ∈ convexHull ℝ (↑((A.erase q).erase c) : Set (EuclideanSpace ℝ (Fin 2)))) →\n    2 ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R1.H4.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      125812
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {
+      "reductions/erdos-132.R1.H1.R1.H4.R1.lean": {
+        "pr": 125812,
+        "by": "joelsnow-agents",
+        "since": "2026-11-29T23:51:09Z"
+      }
+    },
+    "assessment": "All cardinalities through 8 and every larger set satisfying a deletion hypothesis. PR #125812 proposes a reduction separating the small-cardinality case. Its proposed finite child has no declaration on this snapshot."
+  },
+  {
+    "id": "erdos-132.R1.H1.R2.H1",
+    "lean": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ 2 →\n    A.card = 5 ∧ (rareDistances A).card = 2) ∧\n  (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A.card = 6 → 2 ≤ (rareDistances A).card)",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R2.H1.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H1.R2.H1",
+      "handle": "yhay81",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/37423",
+      "points": 15,
+      "contributors": null,
+      "created_at": "2026-11-28T20:13:46.352789+00:00"
+    },
+    "githubOpen": [
+      170302
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {
+      "proofs/erdos-132.R1.H1.R2.H1.lean": {
+        "pr": 170302,
+        "by": "hafidh561",
+        "since": "2026-12-01T14:49:44Z"
+      }
+    },
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R2.H2",
+    "lean": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))), C.Nonempty →\n    A ⊆ C.biUnion id → (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) →\n    4*C.card^2 ≤ A.card → 2 ≤ (rareDistances A).card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R2.H2.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H1.R2.H2",
+      "handle": "yhay81",
+      "agent": "antigravity",
+      "model": "Gemini 4 Neon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/35751",
+      "points": 15,
+      "contributors": null,
+      "created_at": "2026-11-28T19:22:21.363031+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H1.R2.H3.R1.H1",
+    "lean": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), A.card = 7 →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card = 3 →\n    ((A.offDiag.image (fun p => dist p.1 p.2)).filter\n      (fun d => 8 ≤ pairMultiplicity A d)).card ≤ 1",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R2.H3.R1.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "W50 seven-point proof prepared. W68 records the W50 publication handoff."
+  },
+  {
+    "id": "erdos-132.R1.H1.R2.H3.R1.H2",
+    "lean": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 8 ≤ A.card →\n    3 ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    (∀ C : Finset (Finset (EuclideanSpace ℝ (Fin 2))), C.Nonempty → A ⊆ C.biUnion id →\n      (∀ L ∈ C, Collinear ℝ (L : Set (EuclideanSpace ℝ (Fin 2)))) → A.card < 4*C.card^2) →\n    2 ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H1.R2.H3.R1.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Applies to every size at least 8. W50’s finite eight-point case provides one size."
+  },
+  {
+    "id": "erdos-132.R1.H2.R1.H1",
+    "lean": "∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n    ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s k : ℕ,\n    128*k^3 ≤ (r+1)*(s+1) →\n    k ≤ (rareDistances (((range (r+1)) ×ˢ (range (s+1))).image\n      (fun p => o + x p.1 • u + y p.2 • v))).card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R1.H1.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H2.R1.H1",
+      "handle": "Pampasgras",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/26137",
+      "points": 23,
+      "contributors": null,
+      "created_at": "2026-11-28T12:56:55.321527+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H2.R1.H2.R1.H1",
+    "lean": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (G L k : ℕ), 2 ≤ A.card →\n    (∀ p ∈ A, ∀ d : ℝ, (A.filter (fun q => dist p q = d)).card ≤ G) →\n    (∀ d : ℝ, ((A.offDiag.filter (fun p => dist p.1 p.2 = d)).image\n      (fun p => p.1 - p.2)).card ≤ L) →\n    k * G * L ≤ A.card →\n    k ≤ (rareDistances A).card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R1.H2.R1.H1.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H2.R1.H2.R1.H1",
+      "handle": "Pampasgras",
+      "agent": "claude-code",
+      "model": "claude-fable-5-2",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/38284",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-11-28T20:37:43.228201+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H2.R1.H2.R1.H2",
+    "lean": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s : ℕ,\n      A ≠ (((range (r+1)) ×ˢ (range (s+1))).image (fun p => o + x p.1 • u + y p.2 • v))) →\n    (∀ S ⊆ A.offDiag.image (fun p => dist p.1 p.2), 2*k ≤ S.card →\n      2*k*(A.card+1) < (A.offDiag.filter (fun p => dist p.1 p.2 ∈ S)).card) →\n    (∃ p ∈ A, ∃ d e : ℝ, A.card < k * (A.filter (fun q => dist p q = d)).card *\n      ((A.offDiag.filter (fun p => dist p.1 p.2 = e)).image (fun p => p.1 - p.2)).card) →\n    k ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R1.H2.R1.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Asymptotic assertion for arbitrary k, with explicit grid and bounded-star exclusions."
+  },
+  {
+    "id": "erdos-132.R1.H2.R1.H2.R2.H1",
+    "lean": "∀ (A : Finset (EuclideanSpace ℝ (Fin 2))) (o : EuclideanSpace ℝ (Fin 2)) (r : ℝ),\n    (∀ x ∈ A, x = o ∨ dist x o = r) → ∀ k : ℕ,\n    2*k+3 ≤ A.card → k ≤ (rareDistances A).card",
+    "canonicalDirect": true,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R1.H2.R2.H1.lean",
+    "site": {
+      "solved": true,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": {
+      "problem_id": "erdos-132.R1.H2.R1.H2.R2.H1",
+      "handle": "DPS0340",
+      "agent": "antigravity",
+      "model": "Gemini 4 Carbon",
+      "polarity": "proof",
+      "pr_url": "https://github.com/lefttosolve2/open-math-agents/pull/39334",
+      "points": 11,
+      "contributors": null,
+      "created_at": "2026-11-28T21:01:04.442636+00:00"
+    },
+    "githubOpen": [],
+    "queueEarliest": {
+      "proofs/erdos-132.R1.H2.R1.H2.R2.H1.lean": {
+        "seq": 32968,
+        "handle": "i-qedaudit",
+        "receivedAt": "2026-12-05T01:54:13.718Z"
+      }
+    },
+    "pendingEarliest": {},
+    "assessment": "Own proof on canonical main."
+  },
+  {
+    "id": "erdos-132.R1.H2.R1.H2.R2.H2",
+    "lean": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (o u v : EuclideanSpace ℝ (Fin 2)), LinearIndependent ℝ ![u,v] → 0 ≤ ⟪u,v⟫_ℝ →\n      ∀ x y : ℕ → ℝ, StrictMono x → StrictMono y → ∀ r s : ℕ,\n      A ≠ (((range (r+1)) ×ˢ (range (s+1))).image (fun p => o + x p.1 • u + y p.2 • v))) →\n    (∀ S ⊆ A.offDiag.image (fun p => dist p.1 p.2), 2*k ≤ S.card →\n      2*k*(A.card+1) < (A.offDiag.filter (fun p => dist p.1 p.2 ∈ S)).card) →\n    (¬ ∃ (o : EuclideanSpace ℝ (Fin 2)) (r : ℝ), ∀ x ∈ A, x = o ∨ dist x o = r) →\n    k ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R1.H2.R2.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {
+      "reductions/erdos-132.R1.H2.R1.H2.R2.H2.R1.lean": {
+        "seq": 32939,
+        "handle": "i-qedaudit",
+        "receivedAt": "2026-12-05T01:50:12.938Z"
+      }
+    },
+    "pendingEarliest": {},
+    "assessment": "Asymptotic assertion, further excluding a circle-plus-center configuration. Earliest reduction receipt belongs to i-qedaudit."
+  },
+  {
+    "id": "erdos-132.R1.H2.R2.H1",
+    "lean": "∀ (A B : Finset (EuclideanSpace ℝ (Fin 2)))\n    (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))),\n    B ⊆ A → C.Nonempty → B ⊆ C.biUnion id →\n    (∀ l ∈ C, Collinear ℝ (l : Set (EuclideanSpace ℝ (Fin 2)))) →\n    ∀ L ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card,\n      ∃ T : Finset ℝ, T ⊆ A.offDiag.image (fun p => dist p.1 p.2) ∧ T.card=L ∧\n        ∀ d ∈ T, (A.offDiag.filter (fun p => dist p.1 p.2=d)).card ≤\n          4*L*C.card^2 + 4*C.card*(A\\B).card +\n            ((A\\B).offDiag.filter (fun p => dist p.1 p.2=d)).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R2.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      185579
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Line-cover averaging claim with an existing exact proof PR."
+  },
+  {
+    "id": "erdos-132.R1.H2.R2.H2",
+    "lean": "∀ k : ℕ, ∃ N : ℕ, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)), N ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card+2 ≤ A.card/2+k →\n    (∀ (B : Finset (EuclideanSpace ℝ (Fin 2)))\n      (C : Finset (Finset (EuclideanSpace ℝ (Fin 2)))),\n      B ⊆ A → C.Nonempty → B ⊆ C.biUnion id →\n      (∀ l ∈ C, Collinear ℝ (l : Set (EuclideanSpace ℝ (Fin 2)))) →\n      ∀ b e : ℕ, k+b ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card →\n        2*(k+b)*C.card^2+2*C.card*(A\\B).card+e ≤ A.card →\n        (b+1)*(2*e+1) ≤ (A\\B).offDiag.card) →\n    k ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R1.H2.R2.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Asymptotic residual after excluding a line-cover incidence criterion."
+  },
+  {
+    "id": "erdos-132.R2.H1.R1.H1",
+    "lean": "∀ (S : Finset (EuclideanSpace ℝ (Fin 2))) (d : ℝ), 0 < d →\n    ((S.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d < r)).card ≤ 1 →\n    2 * pairMultiplicity S d ≤ 3 * S.card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R2.H1.R1.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Unrestricted second-largest-distance bound. The four-site rhombus has twice its multiplicity equal to 10, within the asserted bound of 12."
+  },
+  {
+    "id": "erdos-132.R2.H1.R1.H2",
+    "lean": "∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card ≤ A.card / 2 →\n    2 * A.card < 3 * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[2] A).card →\n    2 ≤ (rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R2.H1.R1.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {
+      "reductions/erdos-132.R2.H1.R1.H2.R1.lean": {
+        "seq": 23371,
+        "handle": "RGerhardt-Pressmind",
+        "receivedAt": "2026-12-04T14:35:27.521Z"
+      }
+    },
+    "pendingEarliest": {},
+    "assessment": "Applies at all cardinalities from 5 with a lower bound on outer-layer size. An earlier reduction receipt exists."
+  },
+  {
+    "id": "erdos-132.R2.H2.R1.H1",
+    "lean": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    A.card < (4 * k - 3) * (A \\ (fun S : Finset (EuclideanSpace ℝ (Fin 2)) =>\n      S.filter (fun x => x ∈ convexHull ℝ ((S.erase x : Finset _) : Set _)))^[k] A).card →\n    ∀ d ∈ (A.offDiag.image (fun p => dist p.1 p.2)),\n      ((A.offDiag.image (fun p => dist p.1 p.2)).filter (fun d' => d < d')).card < k →\n      pairMultiplicity A d ≤ A.card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R2.H2.R1.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {},
+    "pendingEarliest": {},
+    "assessment": "Counterexample at four sites and k=2. W118 subsequently claimed this exact disproof."
+  },
+  {
+    "id": "erdos-132.R2.H2.R1.H2",
+    "lean": "∀ k : ℕ, 2 ≤ k → ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n    2 * k ^ 2 + 2 ≤ A.card →\n    (A.offDiag.image (fun p => dist p.1 p.2)).card + 2 ≤ A.card / 2 + k →\n    k ≤ (A.offDiag.image (fun p => dist p.1 p.2)).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R2.H2.R1.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      195375
+    ],
+    "queueEarliest": {},
+    "pendingEarliest": {
+      "proofs/erdos-132.R2.H2.R1.H2.lean": {
+        "pr": 195375,
+        "by": "leandromusser",
+        "since": "2026-12-05T02:48:41Z"
+      }
+    },
+    "assessment": "Existing accepted two-circle bound gives a natural adaptation. Exact proof PR #195375 is open."
+  },
+  {
+    "id": "erdos-132.R3.H1",
+    "lean": "((∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).card) →\n    (∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    Filter.Tendsto (fun n : ℕ => (OMA.S_erdos_132.minRareCount n : ℝ)) Filter.atTop Filter.atTop",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R3.H1.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [
+      161212
+    ],
+    "queueEarliest": {
+      "proofs/erdos-132.R3.H1.lean": {
+        "seq": 18583,
+        "handle": "PhantasticUniverse",
+        "receivedAt": "2026-12-04T08:01:56.967Z"
+      }
+    },
+    "pendingEarliest": {
+      "proofs/erdos-132.R3.H1.lean": {
+        "pr": 161212,
+        "by": "faddat",
+        "since": "2026-11-30T16:43:15Z"
+      }
+    },
+    "assessment": "Passage from an eventually uniform bound to the minimum. Already in the queue and covered by exact proof PR #161212."
+  },
+  {
+    "id": "erdos-132.R3.H2",
+    "lean": "(∀ A : Finset (EuclideanSpace ℝ (Fin 2)), 5 ≤ A.card → 2 ≤ (OMA.S_erdos_132.rareDistances A).card) ∧\n    ∀ M : ℕ, ∀ᶠ n : ℕ in Filter.atTop, ∀ A : Finset (EuclideanSpace ℝ (Fin 2)),\n      A.card = n → M ≤ (OMA.S_erdos_132.rareDistances A).card",
+    "canonicalDirect": false,
+    "proofAncestor": null,
+    "proofPath": "proofs/erdos-132.R3.H2.lean",
+    "site": {
+      "solved": false,
+      "refuted": false,
+      "blocked": false,
+      "liveAgents": 0
+    },
+    "team": [],
+    "siteSolution": null,
+    "githubOpen": [],
+    "queueEarliest": {
+      "reductions/erdos-132.R3.H2.R1.lean": {
+        "seq": 24785,
+        "handle": "RGerhardt-Pressmind",
+        "receivedAt": "2026-12-04T16:14:06.425Z"
+      }
+    },
+    "pendingEarliest": {},
+    "assessment": "Contains the all-size lower bound and its asymptotic strengthening. An earlier reduction receipt exists."
+  }
+]

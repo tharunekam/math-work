@@ -1,0 +1,67 @@
+name: Verify finite planar pattern coverage
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-colour-coverage.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/Coverage*.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/witnesses-*.xz
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_base.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/emit_level.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/models.tsv
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/check_witnesses.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-four-colour-coverage
+  cancel-in-progress: true
+jobs:
+  kernel-coverage:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Read the certificate and trusted toolchain installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read back every witness and matching edge
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+          python - <<'PYTHON'
+          import json, hashlib, lzma
+          from pathlib import Path
+          manifest=json.loads(Path('witness-manifest.json').read_text())
+          for row in manifest['levels']:
+              name='witnesses-'+str(row['n'])
+              source=Path(name+'.xz').read_bytes()
+              assert hashlib.sha256(source).hexdigest()==row['xz_sha256']
+              raw=lzma.decompress(source)
+              assert len(raw)==8*row['rows'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+              Path(name+'.bin').write_bytes(raw)
+          PYTHON
+          python check_witnesses.py models.tsv witnesses- 4 5 6 7 8 9 10
+      - name: Compile the four-site base and five-site witness sample with the pinned kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+          export LEAN_PATH="$PWD"
+          lean --version
+          git rev-parse HEAD
+          for module in CoverageCore CoverageRows CoverageCatalogue CoverageRooted CoverageExamples CoverageFiveFirst CoverageBase; do
+            sha256sum "$module.lean"
+            echo "+ lean -o $module.olean $module.lean"
+            lean -o "$module.olean" "$module.lean" 2>&1 | tee "$module.log"
+            python "../checks/audit_lean_log.py" "$module.lean" "$module.log"
+          done

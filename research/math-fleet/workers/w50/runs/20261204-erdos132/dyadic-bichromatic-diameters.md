@@ -46,3 +46,37 @@ The valued criterion also covers a real number field K whenever K(i) has a conju
 ## Verification scope
 
 The deductions here are mathematical proofs, with the planar two-color diameter theorem cited from Dumitrescu–Guha. This note is not a Lean checker receipt. The dyadic logarithmic argument is separate from the earlier finite-field and bounded-height approach.
+
+## A positive proportion in a rational similarity image
+
+Normalize a fixed similarity image of the rational plane to Q², set B=A∩Q², b=|B|, k=n−b, and let ℓ be the maximum number of B sites on a line. Assume k>0 and 2k<n+1. Then
+
+$$
+ R\ \ge\ {b-\ell\over2}-{k(k-1)\over2(n+1-2k)} .
+$$
+
+Choose one q outside B. Any three distinct B sites on a circle centered at q would be noncollinear, and their two independent rational perpendicular bisectors would force q to have rational coordinates. Thus each radius at q reaches at most two B sites. If three noncollinear B sites had rational squared distance to q, subtracting the three squared-distance identities would again give two independent rational linear equations for q. Therefore all B sites at rational squared distance from q lie on a single line. The remaining at least b−ℓ sites supply at least (b−ℓ)/2 distinct distances whose squares are irrational.
+
+There are no B–B edges for any of these labels. The preceding two-neighbor argument holds at every one of the k outside sites, so each label has at most 2k cross edges. Every label of multiplicity greater than n must therefore use at least n+1−2k pairs entirely outside B. Different distance labels use disjoint pairs, and only k(k−1)/2 such pairs are available. Subtracting their maximum possible number gives the displayed bound.
+
+For a sequence with k>0 and liminf b/n≥β>(√5−1)/2, it follows that
+
+$$
+ \liminf R/n\ \ge\ {\beta^2+\beta-1\over 2(2\beta-1)} .
+$$
+
+Indeed, on any subsequence where ℓ/n tends to zero the finite inequality gives this estimate directly. If instead ℓ/n stays above some fixed ε>0 on a further subsequence, the W50 estimate in line-gap-count.md gives R≥n/2−O_ε(n^(2/3)) there. The displayed constant is increasing on (1/2,1] and is at most 1/2. Passing to further subsequences covers all cases. If some terms have k=0, the dyadic logarithmic theorem ensures divergence on those terms. The linear estimate above is asserted only for the subsequence with k>0. The same argument applies to other normalized real subfields whenever the complemented case of a set entirely in the subfield is known.
+
+## An inverse bound for arbitrary real configurations
+
+Regard the complex plane as a vector space over the Gaussian rationals Q(i). For each one-dimensional Q(i)-subspace H spanned by an actual displacement, let m_H be the maximum number of A sites in an affine coset of H. For each positive realized real distance d let t(d) count the subspaces H carrying a length-d segment. Then, unconditionally,
+
+$$
+ R+2\sum_d (t(d)-1)\ \ge\ \sum_H\lceil\log_2 m_H\rceil.
+$$
+
+For each such H choose a generator z_H. Normalize every displacement in H by dividing by z_H and record the valuation k at 1+i in Q(i); negative k are allowed. Distinct affine H-cosets are disjoint. Within each occupied coset and fixed k, first group sites modulo displacements of valuation at least k; each resulting parent has at most two classes modulo displacements of valuation strictly larger than k. Pairs of exact grade k are exactly the cross pairs in these two-color blocks. For any real d carried by H, the norm of the normalized displacement is d²/|z_H|², so all length-d segments in that direction have the same k. An affine H-coset with m_H sites realizes at least ceil(log₂ m_H) distinct grades.
+
+For each occurring tag (H,k), take the largest real distance that occurs there. All its realizations inside this tag are cross diameters in disjoint blocks, so they number at most n. A selected d with t(d)=1 is therefore rare. Any d can be selected by at most t(d) tags in total. If t(d)≥2, then t(d)≤2(t(d)−1). Counting the tags proves the bound. More sharply, the error term may count t(d)−1 for rare ambiguous labels and t(d) for abundant ambiguous labels.
+
+In particular, if equally long nonzero displacements always have Gaussian rational ratio, then R≥Σ_H ceil(log₂ m_H). The universal inequality gives information even when the sites do not lie in a single copy of Q². For instance each H contributes at least one, and at any site x the sum of the counts of the other sites in x+H is n−1.
