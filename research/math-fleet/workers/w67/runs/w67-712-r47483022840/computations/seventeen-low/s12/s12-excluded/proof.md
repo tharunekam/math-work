@@ -1,0 +1,19 @@
+# Excluding twelve common degree-90 points
+
+Suppose a tetrahedron-free 3-graph on 19 vertices has 574 edges, exactly 17 vertices of degree 90, and deleting any pair of these degree-90 vertices leaves at most 404 edges. This pair-deletion premise is equivalent to each such pair having codegree at most 10. Let R consist of the common low neighbours of the two other vertices. Prior finite receipts exclude |R|≥13. The new calculation excludes |R|=12.
+
+If |R|=12, denote its induced family by F. The 131/132-edge reductions prove |F|≥133 (15894fc41ceea6e451c39c5900e36e4b6e280750). The known ordinary maximum at 12 is 136. The subset-packing calculation on all 4,974 classes at sizes 134..136 and every 134-to-133 single-edge deletion forces F to be saturated and |F|=133 (bea82c54115837e07f5410b73c945394713502a4). The total RR deficit D is at most four.
+
+Take a minimum-degree x in R and put U=R−x. The maximal deletion has size 100,101, or 102 by averaging and the ordinary order-11 maximum. A first full census (24d4fae9f3998105087600dfb9660a34ae50c05d) eliminated 101 and 102, leaving |U|=100. The complete 100-edge U roster consists of 161,567 independently canonicalized families with old-order maps (43214f9e5be2d6c8032983e64cbd689ed91675a0). For each old pair of U there are now six possible low neighbours outside U, namely the five outsiders and x. The same pair-disjoint or fractional small-subset inequalities remove 160,784 of these remaining U. An integer checker enumerating every graph on each selected subset confirms all source certificates and identifies 783 residual row IDs (3658b1b2980a7e8158273a107032d80d9e327fab).
+
+For a residual U, x requires a 33-edge link on its 11 vertices. The link contains no complete triangle on an old edge, and each retained degree satisfies deg_U(i)+deg_link(i)≥33. If a missing old triple is addable inside U, all its three pairs must lie in the link to block it with x. If ij is absent from the link, some common link neighbour k must have ijk in U. These conditions express precisely the relevant old and new saturation constraints. The two separate neighbourhood searches, described in the 101/102 proof, chose all unassigned neighbours of each processed vertex, with valid remaining edge/degree bounds and no canonical-augmentation pruning. The first search pruned unblocked potential nonedges early; it visited 133,420 nodes on all 783 rows and found 63 saturated labelled children. The alternative visited 131,736 nodes, obtaining 71 link candidates before its final saturation test and 63 afterwards. Every sorted 55-bit link mask agrees between implementations for every source, including rows without an extension. For each positive label the packet contains small subsets whose pair-deficit inequality requires at least five, contradicting D≤4. The registered alternative runner compares the sets member by member. There are no residual sources or children.
+
+This closes the s=12 branch. Combined with the s≥13 exclusions it gives s≤11 under the stated 19-vertex hypotheses. It is a catalogue-dependent native finite implication. The complete order-19 value and the infinite Erdős 712 theorem remain open in this work.
+
+To replay, concatenate the three catalogue mask gzip shards listed in 43214f9e5be2d6c8032983e64cbd689ed91675a0 into order11-E100.gz. From the directory containing the source and local certificate files run:
+```
+node check-cuts.cjs order11-E100.gz E100-cut-*.json > cut-results.json
+node check-links.cjs order11-E100.gz cut-results.json links-*.json
+node check-alternative.cjs order11-E100.gz cut-results.json alternative-trace.json links-*.json
+```
+The checkers validate the compressed and decompressed catalogue digests. A pending array from the first step is its complete list of surviving source rows, and the latter two steps require exactly those rows.

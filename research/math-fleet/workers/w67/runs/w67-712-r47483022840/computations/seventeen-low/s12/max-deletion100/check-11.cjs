@@ -1,0 +1,14 @@
+'use strict';
+function confirm11(cat,packets){const p=[],t=[],sCache=new Map(),result={excluded:0,pending:[],rows:0},seen=new Set,cache=new Map;
+for(let i=0;i<11;i++)for(let j=i+1;j<11;j++){p.push((1<<i)|(1<<j));for(let k=j+1;k<11;k++)t.push((1<<i)|(1<<j)|(1<<k));}
+function shape(mask){if(sCache.has(mask))return sCache.get(mask);if(!Number.isInteger(mask)||mask<=0||mask>=2048)throw Error('mask bounds');let ps=p.map((a,i)=>(a&mask)===a?i:-1).filter(i=>i>=0),ts=t.map((a,i)=>(a&mask)===a?i:-1).filter(i=>i>=0);
+if(![3,6,10,15].includes(ps.length))throw Error('subset size');let tri=ts.map(i=>ps.reduce((v,e,j)=>(p[e]&t[i])===p[e]?v|(1<<j):v,0)),s={ps,ts,tri};sCache.set(mask,s);return s;}
+function opt(s,mask){const key=s.ps.length+'/'+mask;if(cache.has(key))return cache.get(key);let best=0;for(let q=0;q<1<<s.ps.length;q++){let k=0;for(let j=q;j;j&=j-1)k++;if(k<=best)continue;let ok=true;for(let t=0;t<s.ts.length;t++)if((mask>>t&1)&&(q&s.tri[t])===s.tri[t]){ok=false;break;}if(ok)best=k;}cache.set(key,best);return best;}
+for(let packet of packets){const n=packet.e===101?2732:packet.e===102?40:0,bits=cat['s11e'+packet.e];if(packet.schema!=='w67-s12-core133-max-deletion-duals-v1'||packet.input!=='1be94bd44a2c213b441ecca0fce9752245056c2d'||bits.length!==n||packet.first<0||packet.stop>n||packet.stop-packet.first!==packet.rows.length)throw Error('packet');
+for(let i=packet.first;i<packet.stop;i++){const id=packet.e+'/'+i;if(seen.has(id))throw Error('duplicate');seen.add(id);result.rows++;let q=packet.rows[i-packet.first];if(q===null){result.pending.push(id);continue;}const b=Array.from(bits[i],Number);if(b.length!==165||b.reduce((a,b)=>a+b,0)!==packet.e)throw Error('core edge count');
+const c=p.map(e=>b.reduce((a,z,j)=>a+(((t[j]&e)===e)?z:0),0)),floor=c.map(z=>Math.max(0,3-z)),base=floor.reduce((a,b)=>a+b,0),used=new Uint32Array(55),den=q.sets?1:q.den;
+if(!Number.isSafeInteger(den)||den<=0)throw Error('denominator');let additional=0;
+for(let [mask,wt] of (q.sets?q.sets.map(m=>[m,1]):q.weights)){if(!Number.isSafeInteger(wt)||wt<=0||wt>den)throw Error('weight');let s=shape(mask),code=0;for(let j=0;j<s.ts.length;j++)code|=b[s.ts[j]]<<j;let d=-6*opt(s,code);for(let e of s.ps){used[e]+=wt;if(used[e]>den)throw Error('overpacked');d+=9-c[e]-floor[e];}additional+=wt*d;}
+if(base*den+additional<=4*den)throw Error('insufficient lower bound');result.excluded++;}}
+if(seen.size!==2772)throw Error('incomplete catalogue');return result;}
+if(require.main===module){const fs=require('node:fs'),zlib=require('node:zlib'),crypto=require('node:crypto');let a=fs.readFileSync(process.argv[2]);if(crypto.createHash('sha1').update('blob '+a.length+'\0').update(a).digest('hex')!=='1be94bd44a2c213b441ecca0fce9752245056c2d')throw Error('catalogue');console.log(JSON.stringify(confirm11(JSON.parse(zlib.gunzipSync(a)),process.argv.slice(3).map(x=>JSON.parse(fs.readFileSync(x,'utf8')))),null,2));}
