@@ -10,14 +10,14 @@ const tableHashes = new Map([
   [2748,'850e87f1c36d70d22d14adfdd5b825e1f54a8df1e4179cb49d1a4b4edc41c72f'],
 ]);
 const digest = obj => createHash('sha256').update(JSON.stringify(obj)).digest('hex');
-function loadModel(id) {
+function loadModel(id, strong=false) {
   const {root,physical,arrows,model,mask}=loadCaseInputs(id);
   const receipt=JSON.parse(readFileSync(new URL('point-domain-'+id+'.json',import.meta.url)));
   const points=receipt.rounds.at(-1).remaining;
   if (receipt.native_id!==id || digest(points)!==tableHashes.get(id)) throw Error('Wrong optional-point domain.');
   const allowed=new Uint8Array(2187);
   for(const x of points) allowed[x]=1;
-  return {E:engine(root,physical,arrows,model,mask,{periods:true,partition:true}),allowed};
+  return {E:engine(root,physical,arrows,model,mask,{periods:true,partition:true,exactTail:strong,exterior:strong}),allowed};
 }
 
 export function buildPartition(loadModel) {
@@ -96,22 +96,22 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const [mode,...args]=process.argv.slice(2);
   if(mode==='partition' && args.length===1) {
     writeFileSync(args[0],JSON.stringify(buildPartition(loadModel),null,2)+'\n');
-  } else if(mode==='tree' && (args.length===4 || args.length===5)) {
+  } else if((mode==='tree' || mode==='tree-strong') && (args.length===4 || args.length===5)) {
     const [id,s,budget]=args.slice(0,3).map(Number),path=[[108,s]];
     if(!tableHashes.has(id)||!Number.isSafeInteger(s)||!Number.isSafeInteger(budget)||budget<=0)throw Error('Invalid numeric arguments.');
-    const {E,allowed}=loadModel(id);
+    const {E,allowed}=loadModel(id,mode==='tree-strong');
     const root=E.check(null,allowed);
     if(root.terminal||root.best?.[0]!==108||!root.best[1].includes(s))throw Error('Outside registered partition.');
     let prior;
     if(args[4]) {
       const saved=JSON.parse(readFileSync(args[4]));
-      if(saved.table_id!==id||saved.d108!==s||saved.state_sha256!==digest(saved.state))throw Error('Wrong checkpoint.');
+      if((saved.mode||'tree')!==mode||saved.table_id!==id||saved.d108!==s||saved.state_sha256!==digest(saved.state))throw Error('Wrong checkpoint.');
       auditTree(saved.state,path);
       prior=saved.state;
     }
     const state=searchRoot(E,allowed,path,budget,prior);
     auditTree(state,path);
-    writeFileSync(args[3],JSON.stringify({table_id:id,d108:s,state_sha256:digest(state),state})+'\n');
+    writeFileSync(args[3],JSON.stringify({...((mode==='tree-strong')?{mode}:{}),table_id:id,d108:s,state_sha256:digest(state),state})+'\n');
     console.log(JSON.stringify({table_id:id,d108:s,status:state.status,processed:state.processed,pending:state.pending.length}));
-  } else throw Error('Expected partition OUTPUT or tree NATIVE_ID D108 NODE_BUDGET OUTPUT [CHECKPOINT].');
+  } else throw Error('Expected partition OUTPUT or tree / tree-strong NATIVE_ID D108 NODE_BUDGET OUTPUT [CHECKPOINT].');
 }
