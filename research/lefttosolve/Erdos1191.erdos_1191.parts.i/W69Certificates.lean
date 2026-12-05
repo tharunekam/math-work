@@ -29,7 +29,8 @@ theorem zero_coefficient_obstruction :
       (fun k => 0 * (k + 1) * (2 ^ k) ^ 2) 0 := by
   rintro ⟨p, increasing, _, _⟩
   have h := increasing 0 1 (by decide)
-  have he : p 0 = p 1 := Subsingleton.elim _ _
-  exact h.ne (congrArg Fin.val he)
+  have last := (p 1).isLt
+  change (p 1).val < 1 at last
+  omega
 
 end W69Certificates
