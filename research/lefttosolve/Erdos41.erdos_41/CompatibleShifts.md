@@ -14,6 +14,15 @@ Indeed f(j)=n(j)+n(j+s)+n(j+s+t) has mass 3q, is supported on at most J+s+t inte
 
 If δ≤2−ε, 0<ε≤1, and (s+t)/J≤ε/6, then 9J/(J+s+t)≥9−3ε/2 by 1/(1+x)≥1−x. Consequently the sum of the three correlations is at least 3εq²/(4J). For fixed h the general positivity threshold approaches δ<h−1 as H/J→0. At h=3 the constant 2 is asymptotically sharp among arbitrary histograms: the indicator of a single class modulo 3 on 3k bins has δ=2, C(1)=C(2)=0, and s=t=1. This example concerns the histogram inequality alone.
 
+## Stability for two lags in ratio two
+
+Pad the length-J histogram by 2s terminal zeros, giving a cyclic vector v on L=J+2s sites. At distances s and 2s its cyclic correlations agree exactly with the ordinary C(s), C(2s), since every wrap pair hits the zero padding. Let f(i)=v(i)+v(i+s)+v(i+2s), and a=3q/L. Then
+
+    Σ_i (f(i)−a)² = 3Q+4C(s)+2C(2s)−9q²/L,
+    Σ_i (v(i+3s)−v(i))² ≤ 4[3Q+4C(s)+2C(2s)−9q²/L].
+
+For the second line, telescope f(i+s)−f(i)=v(i+3s)−v(i) and use (u−w)²≤2u²+2w² on the two centered terms f(i+s)−a and f(i)−a. In particular if s/J→0, δ→2, and both correlations are o(q²/J), the distance from period 3s has squared norm o(q²/J). This necessity remains meaningful at the sharp threshold, where the scalar correlation lower bound degenerates.
+
 ## Consequence for exact signed packing
 
 Associate an anchor x∈A, x<T, with a positive lag d if |x−dW|≤W. For endpoints b,c in bins j,j+d, one has x<b<c and |x+b−c|<2W. For the B₃ set, all signed values are distinct across distinct ordered triples (x,b,c).

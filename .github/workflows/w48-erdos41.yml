@@ -69,7 +69,7 @@ jobs:
           leanbin=$(elan which lean)
           cd "$stage"
           result=0
-          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale; do
+          for module in OMAReductions/R_Erdos41_erdos_41_R2 PrefixCompactness DecidablePrefixes CubicObstruction DepthFive GreedyRecursionFailure FrequencySeparation SignedPacking ResidueCollisions ResidueMoments ResidueEnergy IntervalPacking Multiscale HistogramVariance CompatibleShifts DigitProjections SumsetCircuits; do
             echo "Compiling $module"
             sha256sum "$module.lean"
             "$leanbin" -o "$module.olean" "$module.lean" || result=1
@@ -86,6 +86,14 @@ jobs:
           echo 'import SignedPacking' >> Audit.lean
           echo 'import Multiscale' >> Audit.lean
           echo '/-! Kernel axiom report for the Erdős 41 research lemmas. -/' >> Audit.lean
+          echo 'import HistogramVariance' >> Audit.lean
+          echo 'import CompatibleShifts' >> Audit.lean
+          echo 'import DigitProjections' >> Audit.lean
+          echo 'import SumsetCircuits' >> Audit.lean
+          echo '#print axioms Erdos41.Histogram.shifted_bins_lower' >> Audit.lean
+          echo '#print axioms Erdos41.Histogram.three_translate_overlap' >> Audit.lean
+          echo '#print axioms Erdos41.DigitProjections.reconstruct' >> Audit.lean
+          echo '#print axioms Erdos41.SumsetCircuits.union_gate_bound' >> Audit.lean
           echo '#print axioms Erdos41.DigitOmissions.equal_coefficients_of_congruent' >> Audit.lean
           echo '#print axioms Erdos41.PrefixSearch.infinite_iff_all_prefixes' >> Audit.lean
           echo '#print axioms Erdos41.OptimalParent.unique_five' >> Audit.lean
