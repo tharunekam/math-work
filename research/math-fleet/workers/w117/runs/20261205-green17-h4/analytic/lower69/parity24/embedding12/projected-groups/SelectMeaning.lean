@@ -34,7 +34,7 @@ private theorem geometry_satisfied {f : Nat → Bool} {m : Nat} {p : Bool} (j : 
 theorem original_exclusions (xs : List (List Int)) (closed : (source xs).Unsat)
     (f : Nat → Bool) (m : Green17Embed12.Coloring f) (j : Nat) (fit : j<xs.length)
     (legal : Physical (xs[j]?.getD [])) : ¬Matches f (xs[j]?.getD []) := by
-  intro matches
+  intro hm
   have every : ∀c∈rows xs,satRow (val f j) c := by
     intro c hc
     simp only [rows,List.mem_append,List.mem_cons,List.not_mem_nil,or_false] at hc
@@ -49,7 +49,7 @@ theorem original_exclusions (xs : List (List Int)) (closed : (source xs).Unsat)
       obtain ⟨l,mem,rfl⟩:=List.mem_map.mp group
       by_cases eqn : i=j
       · subst i
-        simp [satRow,val,legal l mem,matches l mem]
+        simp [satRow,val,legal l mem,hm l mem]
       · simp [satRow,val,eqn]
   have yes : (source xs).eval (val f j)=true := by
     apply Array.all_eq_true_iff_forall_mem.mpr
