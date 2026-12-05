@@ -1131,9 +1131,17 @@
     "acceptance": true,
     "audits": 9
   },
-  "switching_criterion_draft": {
-    "file": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/BinaryTriangleSwitch.lean",
-    "claim": "An injective family of tails lifts to a clique of color c in the punctured antipodal graph exactly when every triangle through one anchor has dot-product parity c.",
-    "checker": "pending"
+  "switching_criterion": {
+    "scope": "For any injectively indexed family of binary tails, picking one sheet per tail gives a monochromatic clique after deleting the zero vertex if and only if every anchored triangle has the given dot-product parity. All sheet choices differ by a common flip; if the zero tail is in the family there is a unique surviving choice.",
+    "audits": 4,
+    "source_sha256": [
+      "1d6a3822969d4f1a8ca56602ee8a28bd62ad3fae04fd5fea4b1edf797ab40502",
+      "06698aaf11a3c1b820a4c59981d2fe97989e550574e9ef1fd4f7882d1b6973ed"
+    ],
+    "checker": "passed locally under strict pinned Lean 4.33.1",
+    "new_modules": [
+      "BinaryTriangleSwitch",
+      "BinarySwitchUniqueness"
+    ]
   }
 }

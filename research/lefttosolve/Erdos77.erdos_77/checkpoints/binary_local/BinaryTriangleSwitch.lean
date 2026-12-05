@@ -10,10 +10,10 @@ private theorem cancel_switch (p q t : Bool) :
     ((p ^^ t) ^^ (q ^^ t)) = (p ^^ q) := by
   cases p <;> cases q <;> cases t <;> rfl
 
-private theorem anchor_pair (c p : Bool) : (false ^^ (c ^^ p)) ^^ p = c := by
+private theorem anchor_pair (c p : Bool) : ((false ^^ (c ^^ p)) ^^ p) = c := by
   cases c <;> cases p <;> rfl
 
-private theorem two_other (c p q : Bool) : (c ^^ p) ^^ (c ^^ q) = p ^^ q := by
+private theorem two_other (c p q : Bool) : ((c ^^ p) ^^ (c ^^ q)) = (p ^^ q) := by
   cases c <;> cases p <;> cases q <;> rfl
 
 /-- The three sheet choices each occur twice in the parity of the three edge colors. -/
@@ -71,8 +71,7 @@ theorem lift_clique_iff_triangle_parity {I : Type} [DecidableEq I] (n : Nat) (a 
         exact atAnchor (Ne.symm hij)
       by_cases hj : j=a
       · subst j
-        rw [shade_comm]
-        exact atAnchor hi
+        exact (shade_comm n (d i,x i) (d a,x a)).trans (atAnchor hi)
       simp only [shade,d,if_neg hi,if_neg hj,two_other]
       exact tri i j hi hj hij
     obtain ⟨e,surv,same⟩ := choose_surviving_sheets n x inj d

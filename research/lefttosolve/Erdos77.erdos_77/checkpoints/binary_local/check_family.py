@@ -20,7 +20,7 @@ MODULES = {
     "RamseySwitchedMatrix": 5,
     "RamseyInducedBias": 4, "BinaryInducedBias": 3,
     "BinaryAntipodal": 7, "BinaryAntipodalCaps": 5, "BinaryAntipodalCliques": 6,
-    "BinaryTriangleSwitch": 2,
+    "BinaryTriangleSwitch": 2, "BinarySwitchUniqueness": 2,
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
