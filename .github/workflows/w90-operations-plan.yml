@@ -2,15 +2,15 @@ name: W90 exact guarded operations transition
 on:
   push:
     branches: ['research/agent-claims-host-w90-20261205t0503z']
-    paths: ['research/agent-claims-host-w90/request.json']
+    paths: ['research/agent-claims-host-w90/request.json', '.github/workflows/w90-operations-plan.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   plan:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Pinned planner with normal nonforced fast-forward and readback
+      - name: Pinned planner read-only exact proposal
         env:
           GH_AUTH_TOKEN: ${{ github.token }}
           REQUEST_COMMIT: ${{ github.sha }}
@@ -98,30 +98,11 @@ jobs:
               before.pop("revision");after.pop("revision")
               before["tasks"].pop(key);after["tasks"].pop(key)
               assert before==after
-              git("fetch","--no-tags","--depth=1","origin","refs/heads/agent-operations")
-              if git("rev-parse","FETCH_HEAD").stdout.strip()!=ops:
-                  print("Registry moved during fetch; replan")
-                  continue
-              git("checkout","--detach","-f",ops)
-              assert (root/"checkout"/path).read_bytes()==(root/"ops.json").read_bytes()
-              (root/"checkout"/path).write_bytes(content)
-              git("add","--",path)
-              git("commit","-q","-m","W90 guarded "+request["op"]+" for oeis-a214294")
-              commit=git("rev-parse","HEAD").stdout.strip()
-              assert git("rev-parse","HEAD^").stdout.strip()==ops
-              if head("math-fleet-control")!=legacy or head("agent-operations")!=ops:
-                  print("Snapshot moved before push; replan")
-                  continue
-              pushed=git("push","origin","HEAD:refs/heads/agent-operations",check=False)
-              observed=head("agent-operations")
-              read(path,observed,"observed.json")
-              record=json.loads((root/"observed.json").read_bytes())["tasks"][key]
-              if record==new:
-                  assert get("git/commits/"+commit)["parents"][0]["sha"]==ops
-                  print("W90_RECEIPT="+json.dumps({"op":request["op"],"commit":commit,"observed_head":observed,"new_blob":p["new_blob"],"previous_head":ops,"legacy_head":legacy,"proposal_sha256":hashlib.sha256(raw).hexdigest(),"record":record},sort_keys=True))
-                  break
-              if pushed.returncode==0 or observed==ops:
-                  raise SystemExit("Push readback failed; stop without retry")
-              print("CAS conflict or ambiguous push not applied; readback complete, replan")
-          else: raise SystemExit("All exact snapshot attempts conflicted")
+              encoded=base64.b64encode(raw).decode()
+              print("W90_PROPOSAL_SHA="+hashlib.sha256(raw).hexdigest())
+              for i in range(0,len(encoded),6000):
+                  print("W90_PROPOSAL_CHUNK=%d:%s" % (i//6000,encoded[i:i+6000]))
+              print("W90_PROPOSAL_COUNT="+str((len(encoded)+5999)//6000))
+              break
+          else: raise SystemExit("Planner failed")
           PY
