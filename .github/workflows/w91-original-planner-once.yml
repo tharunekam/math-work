@@ -38,7 +38,7 @@ jobs:
           assert action['track']=='lefttosolve'
           rules={
               'Erdos30.erdos_30': ('w91-erdos30-20261205t0526z', {'heartbeat','release'}, '508ec6a61bd3214273b69aa4d5d28b4eb053d0d5', '64238cfd456f6017c3e78dbf0747b44ac0cb435d'),
-              'Erdos1052.erdos_1052.R48.H1': ('w111-publish-goto-20261205t0650z', {'claim','submit','release'}, 'd3913b3b8d3c026ad39bb16233640a14a6f8433b', '03eace2012e8420453fafd4702a0f93d5927b545'),
+              'Erdos1052.erdos_1052.R48.H1': ('w111-publish-goto-20261205t0650z', {'claim','heartbeat','submit','release'}, 'd3913b3b8d3c026ad39bb16233640a14a6f8433b', '03eace2012e8420453fafd4702a0f93d5927b545'),
           }
           owner, operations, planner_commit, planner_sha = rules[action['task']]
           assert action['run_id']==owner and action['op'] in operations
