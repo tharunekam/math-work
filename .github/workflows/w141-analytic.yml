@@ -7,6 +7,7 @@ on:
       - 'research/math-fleet/workers/w141/cert/analytic_probes.py'
       - 'research/math-fleet/workers/w141/lean/TriangleDetour.lean'
       - 'research/math-fleet/workers/w141/lean/LeafPaths.lean'
+      - 'research/math-fleet/workers/w141/lean/LeafCore.lean'
       - 'research/math-fleet/workers/w141/lean/TriangleForestSizes.lean'
 permissions:
   contents: read
@@ -63,10 +64,10 @@ jobs:
           mkdir -p .lake/build/lib/lean
           lake env lean -j1 -o .lake/build/lib/lean/W141CanonicalRing.olean W141CanonicalRing.lean
           rc=0
-          for module in TriangleDetour LeafPaths TriangleForestSizes; do
+          for module in TriangleDetour LeafPaths LeafCore TriangleForestSizes; do
             printf 'W141_ANALYTIC_MODULE %s\n' "$module"
             status=0
-            lake env lean -j1 "$module.lean" || status=$?
+            lake env lean -j1 -o ".lake/build/lib/lean/$module.olean" "$module.lean" || status=$?
             printf 'W141_ANALYTIC_EXIT %s %s\n' "$module" "$status"
             if [ "$status" != 0 ]; then rc=1; fi
           done

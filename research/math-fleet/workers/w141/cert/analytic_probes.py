@@ -7,6 +7,7 @@ from pathlib import Path
 IMPORTS = [
     'Mathlib.Combinatorics.SimpleGraph.Copy',
     'Mathlib.Combinatorics.SimpleGraph.CycleGraph',
+    'Mathlib.Combinatorics.SimpleGraph.Finite',
     'Mathlib.Data.Finset.Card',
     'Mathlib.Data.List.Chain',
     'Mathlib.Data.List.Nodup',
@@ -27,17 +28,19 @@ def render(canonical, helpers, project):
     (project/'W141CanonicalRing.lean').write_text(base)
     print('Canonical reduction SHA-256:', sha256(canonical.read_bytes()).hexdigest())
     print('Canonical ring and square theorem text SHA-256:', sha256(piece.encode()).hexdigest())
-    for name, namespace, thm in [('TriangleDetour','Erdos64C8.TrianglePath','two_routes'),
+    for name, namespace, thm in [('TriangleDetour','Erdos64C8.TrianglePath','no_short_fan'),
                                  ('LeafPaths','W141.LeafPaths','exterior_path_closes'),
+                                 ('LeafCore','W141.LeafPaths','no_propagating_leaf_degrees'),
                                  ('TriangleForestSizes','Erdos64C8','triangle_forest_excluded')]:
         path = helpers/(name + '.lean')
         contents = path.read_text()
         lines = contents.splitlines(keepends=True)
         while lines and (lines[0].startswith('import ') or not lines[0].strip()):
             lines.pop(0)
-        if name != 'TriangleForestSizes':
+        if name not in ('TriangleForestSizes','LeafCore'):
             assert 'import ' + MODULE in contents.splitlines()
-        (project/(name+'.lean')).write_text('import W141CanonicalRing\n\n' + ''.join(lines) +
+        dependencies = 'LeafPaths' if name == 'LeafCore' else 'W141CanonicalRing'
+        (project/(name+'.lean')).write_text('import '+dependencies+'\n\n' + ''.join(lines) +
                                             '\n#print axioms '+namespace+'.'+thm+'\n')
         print(name, sha256(path.read_bytes()).hexdigest())
     (project/'w141-modules.txt').write_text(' '.join(IMPORTS) + '\n')

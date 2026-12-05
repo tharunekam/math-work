@@ -100,4 +100,32 @@ theorem TrianglePath.two_routes {V : Type*} {G : SimpleGraph V}
       exact close)
   rwa [size] at ring
 
+/-- If the two disjoint paths together cross between three and six triangles,
+detours can be allocated between them to obtain eight vertices exactly. -/
+theorem TrianglePath.eight_of_two_routes {V : Type*} {G : SimpleGraph V}
+    {n m : ℕ} {u v a b : V} {full₁ full₂ : List V}
+    (p : TrianglePath G.Adj n u v full₁) (q : TrianglePath G.Adj m a b full₂)
+    (distinct : (full₁ ++ full₂).Nodup) (bridge : G.Adj v a) (close : G.Adj b u)
+    (low : 3 ≤ n + m) (high : n + m ≤ 6) : cycleGraph 8 ⊑ G := by
+  let i := min n (6 - (n + m))
+  let j := 6 - (n + m) - i
+  have hi : i ≤ n := Nat.min_le_left _ _
+  have hj : j ≤ m := by unfold j i; omega
+  have size : n + i + (m + j) + 2 = 8 := by unfold j i; omega
+  have ring := p.two_routes q distinct bridge close i j hi hj (by omega)
+  exact size ▸ ring
+
+/-- When both outside edges have the same endpoint, regard that vertex as
+a second path crossing zero triangles. This also covers distance one. -/
+theorem TrianglePath.no_short_fan {V : Type*} {G : SimpleGraph V}
+    {n : ℕ} {a b v : V} {full : List V} (p : TrianglePath G.Adj n a b full)
+    (distinct : (full ++ [v]).Nodup) (fromEnd : G.Adj b v) (toStart : G.Adj v a)
+    (low : 2 ≤ n) (high : n ≤ 6) (noFour : ¬ cycleGraph 4 ⊑ G)
+    (noEight : ¬ cycleGraph 8 ⊑ G) : False := by
+  have q : TrianglePath G.Adj 0 v v [v] := .nil v
+  by_cases h : n = 2
+  · subst n
+    exact noFour (p.two_routes q distinct fromEnd toStart 0 0 (by decide) (by decide) (by decide))
+  · exact noEight (p.eight_of_two_routes q distinct fromEnd toStart (by omega) (by omega))
+
 end Erdos64C8
