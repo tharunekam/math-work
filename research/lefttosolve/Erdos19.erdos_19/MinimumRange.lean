@@ -10,9 +10,9 @@ satisfies the deletion bound. The family can contain lines of different sizes. -
 theorem minimum_rank_range {n : ℕ} (K : Finset (Finset (Fin n)))
     (rank : ∀ A ∈ K, 2 ≤ A.card)
     (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
-    (cutoff : ∀ x ∈ K, let t := x.card
-                         let M := (n - 1) / (t - 1) + (t - 1) * (t - 1)
-                         K.card + 2 * M + max M (t * t) ≤ 3 * n) :
+    (cutoff : ∀ x ∈ K,
+      let t := x.card
+      K.card + 2 * ((n - 1) / (t - 1) + (t - 1) * (t - 1)) + t * t ≤ 3 * n) :
     ∃ d : K → Fin n, ∀ A B : K, A ≠ B → (A.val ∩ B.val).Nonempty → d A ≠ d B := by
   classical
   by_cases empty : K = ∅
@@ -29,7 +29,6 @@ theorem minimum_rank_range {n : ℕ} (K : Finset (Finset (Fin n)))
   have cardBound := card_le_card sub
   apply extend_minimum_coloring F x c hx rfl (rank x (sub hx)) minimum
     (fun A ha B hb => linear A (sub ha) B (sub hb)) old
-  dsimp only at localBound ⊢
-  omega
+  exact (Nat.add_le_add_right (Nat.add_le_add_right cardBound _) _).trans localBound
 
 end Erdos19Packing
