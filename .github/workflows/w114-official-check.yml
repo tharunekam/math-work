@@ -41,6 +41,9 @@ jobs:
           sparse-checkout: |
             tools
             data
+      - name: Run the unmodified official static gate before toolchain installation
+        shell: bash
+        run: python3 evidence/research/math-fleet/workers/w114/checker/run_official.py lint "$GITHUB_WORKSPACE"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures

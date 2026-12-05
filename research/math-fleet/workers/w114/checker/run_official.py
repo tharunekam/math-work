@@ -35,7 +35,7 @@ def check(condition, description):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("phase", choices=["resolve", "check"])
+    ap.add_argument("phase", choices=["resolve", "lint", "check"])
     ap.add_argument("workspace", type=Path)
     ap.add_argument("verdict", type=Path, nargs="?")
     args = ap.parse_args()
@@ -61,6 +61,28 @@ def main():
         return
     repo, formal, results = workspace / "submission", workspace / "formal", workspace / "results"
     results.mkdir(exist_ok=True)
+    if args.phase == "lint":
+        check(git(repo,"rev-parse","HEAD")==checked, "wrong static-check checkout")
+        check(git(repo,"rev-parse",f"{base}:{REDUCTION}")==REDUCTION_BLOB, "wrong registered prerequisite")
+        if mode == "clean_fork":
+            check(git(repo,"rev-parse",f"{checked}:{TARGET}")==blob, "fork proof changed")
+        submitted=repo/TARGET
+        submitted.parent.mkdir(parents=True,exist_ok=True)
+        submitted.write_bytes(data)
+        expression=("import runpy,sys; api=runpy.run_path('tools/proof_checkout.py'); "
+                    "api['restore'](api['lint_prerequisites'](sys.argv[1]),sys.argv[2])")
+        subprocess.run(["python3","-I","-c",expression,TARGET,base],cwd=repo,check=True)
+        argv=["python3","-I","tools/lint.py",TARGET,"data/catalog.json"]
+        result=subprocess.run(argv,cwd=repo,capture_output=True)
+        (results/"lint.stdout").write_bytes(result.stdout)
+        (results/"lint.stderr").write_bytes(result.stderr)
+        verdict=json.loads(result.stdout)
+        info={"phase":"official_static_lint","canonical_base":base,"checkout":checked,"source_git_blob":blob,
+              "lint_git_blob":git(repo,"rev-parse",f"{base}:tools/lint.py"),"command":argv,
+              "exit_code":result.returncode,"verdict":verdict}
+        save(results/"lint-receipt.json",info)
+        print(json.dumps(info))
+        return 0 if result.returncode==0 and verdict.get("ok") and verdict.get("errors")==[] else 1
     target = repo / TARGET
     check(git(repo, "rev-parse", "HEAD") == checked, "wrong checkout")
     check(git(formal, "rev-parse", "HEAD") == FC, "wrong FormalConjectures pin")
