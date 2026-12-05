@@ -8,11 +8,30 @@ from pathlib import Path
 import subprocess
 import time
 
-from depth15_hosted import PROBLEM, RECEIPTS, fingerprint, head, push_file, read_at
+from depth15_hosted import PROBLEM, RECEIPTS, fingerprint, head, push_file as push_receipt, read_at
 from depth15_search import b3, cost
 from depth16_strict import FLAGS
 
 REQUEST = PROBLEM / 'Depth16OptimizeRequest.json'
+
+
+def push_file(path, obj, message):
+    """Check the live ref again after an ambiguous transient GitHub failure."""
+    transient = ('internal server error', 'bad gateway', 'service unavailable',
+                 'gateway timeout', 'http 500', 'http 502', 'http 503', 'http 504',
+                 'error: 500', 'error: 502', 'error: 503', 'error: 504',
+                 'connection reset', 'timed out', 'remote end hung up')
+    for attempt in range(5):
+        try:
+            # This reads the remote receipt before every push and accepts it
+            # immediately when the preceding attempt actually landed.
+            return push_receipt(path, obj, message)
+        except (RuntimeError, subprocess.CalledProcessError) as error:
+            detail = (str(error) + ' ' + (getattr(error, 'stderr', '') or '')).lower()
+            if attempt == 4 or not any(marker in detail for marker in transient):
+                raise
+            print(f'Transient receipt transport failure; checking remote again in {5*(attempt+1)}s', flush=True)
+            time.sleep(5*(attempt+1))
 
 
 def prepare():
