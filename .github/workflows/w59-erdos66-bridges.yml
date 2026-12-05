@@ -53,28 +53,13 @@ jobs:
           git rev-parse HEAD
           failed=0
           folder="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w59/runs/20261205-erdos66/bridges"
-          mapfile -t sources < <(printf '%s\n' "$folder"/*.lean | grep -vE '/(XPackedSquare|Numerical4096|ZFiniteWitness)\.lean
-            sha256sum "$file"
-            if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
-            audit="$RUNNER_TEMP/$(basename "$file").log"
-            name="$(basename "$file")"
-            cp "$file" "$name"
-            echo "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/${name%.lean}.olean $name"
-            if lake env lean -DwarningAsError=true -o ".lake/build/lib/lean/${name%.lean}.olean" "$name" 2>&1 | tee "$audit" && python - "$audit" <<'PY'
-          import pathlib, re, sys
-          output = pathlib.Path(sys.argv[1]).read_text()
-          reports = re.findall(r"depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms", output)
-          assert reports, "missing #print axioms report"
-          assert all(set(re.findall(r"[\w.]+", names)) <= {"propext", "Classical.choice", "Quot.sound"} for names in reports), reports
-          PY
-            then
-              echo "exit 0: $file"
-            else
-              failed=1
-            fi
+          sources=()
+          for path in "$folder"/*.lean; do
+            case "$(basename "$path")" in
+              XPackedSquare.lean|Numerical4096.lean|ZFiniteWitness.lean) continue ;;
+            esac
+            sources+=("$path")
           done
-          exit "$failed"
-)
           sources+=("$folder/XPackedSquare.lean" "$folder/Numerical4096.lean" "$folder/ZFiniteWitness.lean")
           for file in "${sources[@]}"; do
             sha256sum "$file"
