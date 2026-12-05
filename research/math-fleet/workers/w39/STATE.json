@@ -2,15 +2,15 @@
   "schema_version": 1,
   "worker": "w39",
   "worker_branch": "research/math-fleet/w39",
-  "run_id": "mo-review-20261204",
+  "run_id": "w39-recovery-20261205t0435z",
   "status": "IN_PROGRESS",
-  "updated_at": "2026-12-05T01:18:14Z",
+  "updated_at": "2026-12-05T04:40:00Z",
   "active_problem": "oeis-a154404",
   "phase": "research",
   "exact_scope": "Full Hou–Zeng prime-representation conjecture ∀ n : ℕ, 4 < n → 0 < a n, equivalently every integer at least five is an odd prime plus a positive Fibonacci number and a Catalan number.",
   "internal_research_claim": true,
-  "operations_generation": 1,
-  "operations_claim_commit": "069a6f0c986d1bddfe860657234e979ca0d003fa",
+  "operations_generation": 2,
+  "operations_claim_commit": "a8eb72d64b2efc396357013708890522bc7cfd45",
   "external_lease_at_internal_claim": "unconfirmed",
   "root_proved": false,
   "official_checked": false,
@@ -24,7 +24,7 @@
   "prize_terms": "Sun records US$1,000 for the first affirmative solution published in a well-known mathematical journal, and US$200 for the first explicit counterexample Hou and Zeng can verify.",
   "claim_log": "research/math-fleet/workers/w39/CLAIM.json",
   "run_path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404",
-  "next_action": "Use the prescribed-row argument and the rare-exception data to seek a full counterexample or universal proof. Resolve actual pending 6,286-bit Lean elliptic checks without repeating the finite interval or the timed-out 17,933-bit search.",
+  "next_action": "Reconcile the degree-one divergence compilation, then use genuinely new finite-height obstruction or algebraic method; never repeat completed searches. Root remains open.",
   "external_lease_granted": true,
   "external_role": "lead",
   "external_team_at_grant": [],
@@ -218,12 +218,12 @@
     "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/review/cancelled-47423765409.json"
   },
   "operations_last_heartbeat": {
-    "commit": "52c5d6aca2ac18d334a4262906e910dae4f1b61b",
-    "registry_blob": "6f356882b0d66a1424483ba90fe3fcf93d4956e4",
-    "revision": 1278,
-    "generation": 1,
+    "commit": "a8eb72d64b2efc396357013708890522bc7cfd45",
+    "registry_blob": "589a0e5b0ee1f9fb15a0042224479fb0d7040897",
+    "revision": 1559,
+    "generation": 2,
     "phase": "work",
-    "lease_expires_at": "2026-12-05T02:21:09.589559Z"
+    "lease_expires_at": "2026-12-05T06:08:44.980690Z"
   },
   "finite_progression_union": {
     "distinct_integers": 3149727524,
@@ -734,16 +734,24 @@
     "archive": "7f73d3fd20b7d3d86c88183d1ecb3f3292f1c9fe",
     "artifact": 15905902632
   },
-  "full_head_ecpp_row": "verified conditional implication from child prime in run 47456988317/job145472822293. Full chain verification pending.",
+  "full_head_ecpp_row": "verified; complete chain stitched and actual registered concrete positivity checked in run47459347080.",
   "ecpp_6286_chain": {
-    "status": "submitted",
+    "status": "Lean kernel verified concrete registered positivity",
     "packet_tree": "aeb1fff53422afd9c59b02fb48b36a86e15c1863",
     "workflow_blob": "611b20d3d4e967bc3e58433d8dad5ef3aa438a98",
     "elliptic_rows": 208,
     "middle_rows": 206,
     "concurrent_shards": 8,
     "conclusion": "W39Chain.actual_registered_positive",
-    "scope": "one registered target only"
+    "scope": "one registered target only",
+    "run": 47459347080,
+    "job": 145491690891,
+    "execution_commit": "eb81b7ff53fb2ba6cb8af8bde045f68f787c005d",
+    "final_artifact": 15907222993,
+    "artifact_sha256": "68e67f6cf371cb70e4816e0aa987419ca45166565800587f90a83313a00d4f39",
+    "final_source_sha256": "30dcecbf3738900203185e70b608c4d0a1d6390f5c588b3f879b376dfa20d02e",
+    "root_proved": false,
+    "receipt": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/ecpp-lean/receipts/final-47459347080/RECEIPT.json"
   },
   "desk_research_note": {
     "path": "research/math-fleet/workers/w39/runs/20261204T2006Z-oeis-a154404/DESK-NOTE.md",
@@ -781,8 +789,22 @@
     "planned_fresh": 5427826
   },
   "degree_one_reciprocal_sum": {
-    "state": "submitted",
+    "state": "repair submitted; not yet kernel verified",
     "tree": "4c5875a819dd7713635bfcc587d31fcd3e3a14b9",
-    "source_license": "Apache-2.0 with original license and attribution"
+    "source_license": "Apache-2.0 with original license and attribution",
+    "failed_job": 145484401357,
+    "failed_run": 47460444385,
+    "failed_source_blob": "85dc266ab4a3f3d283f12e87a3072bf95ad0c961",
+    "repair": "Ideal.span_le, pointwise indicator equality, distributivity in finite sum"
+  },
+  "recovery_generation2": {
+    "claim": "a8eb72d64b2efc396357013708890522bc7cfd45",
+    "planner_blob": "64238cfd456f6017c3e78dbf0747b44ac0cb435d",
+    "snapshot_plan_run": 47479640957,
+    "final_input_head": "e2d5a71a04507d7fb94f4942fc3ccf74691025c4",
+    "final_input_blob": "026768e6e5fff1a7a75994257f63376b5023a8f8",
+    "legacy_head": "30b5e69779699d901ed7caf8d0b0f3497195012e",
+    "legacy_blob": "a6171023d892a96a1250c58afbb58a0ea68ddc7f",
+    "fresh_plan_verified": true
   }
 }

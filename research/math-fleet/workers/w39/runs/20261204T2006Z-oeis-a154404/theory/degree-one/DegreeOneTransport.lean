@@ -27,7 +27,10 @@ theorem ideal_above_rational_prime (I : PrimeIdeal K) :
     ((Ideal.span_singleton_prime hnp).mpr (Nat.prime_iff_prime_int.mp hp)).isMaximal
       (by simpa [rationalIdeal, q] using hnp)
   have hle : rationalIdeal q ≤ I.val.under ℤ := by
-    apply Ideal.span_singleton_le_iff_mem.mpr
+    apply Ideal.span_le.mpr
+    intro x hx
+    have hxp : x = (p : ℤ) := Set.mem_singleton_iff.mp hx
+    subst x
     change algebraMap ℤ (𝓞 K) (p : ℤ) ∈ I.val
     simpa using hmem
   haveI : I.val.LiesOver (rationalIdeal q) :=
@@ -42,7 +45,9 @@ theorem ideal_reciprocals_summable_of_degree_one
   have hf : Summable first := by
     have h' : Summable ((fun p : Nat.Primes => 1/(p : ℝ)) ∘
         ((↑) : {p : Nat.Primes | HasDegreeOne K p} → Nat.Primes)) := h
-    simpa [Set.indicator, first] using summable_subtype_iff_indicator.mp h'
+    refine (summable_subtype_iff_indicator.mp h').congr ?_
+    intro p
+    by_cases hp : HasDegreeOne K p <;> simp [Set.indicator, Set.piecewise, first, hp]
   have hp2 : Summable (fun p : Nat.Primes => (1/(p : ℝ))^2) := by
     convert (Nat.Primes.summable_rpow (r := (-2 : ℝ))).mpr (by norm_num) using 1
     funext p
@@ -73,7 +78,7 @@ theorem ideal_reciprocals_summable_of_degree_one
       rw [tsum_fintype]
       calc
         _ ≤ ∑ _Q : Above K p, (first p + (1/(p : ℝ))^2) := Finset.sum_le_sum (fun Q _ => hq p Q)
-        _ = (Fintype.card (Above K p) : ℝ) * (first p + (1/(p : ℝ))^2) := by simp
+        _ = (Fintype.card (Above K p) : ℝ) * (first p + (1/(p : ℝ))^2) := by simp [mul_add]
         _ ≤ _ := mul_le_mul_of_nonneg_right (by exact_mod_cast above_card_le K p) (hn p)
   choose p Q hQ using ideal_above_rational_prime K
   let address (I : PrimeIdeal K) : Σ p : Nat.Primes, Above K p := ⟨p I,Q I⟩
