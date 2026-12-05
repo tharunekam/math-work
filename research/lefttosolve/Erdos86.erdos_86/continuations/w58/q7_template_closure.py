@@ -12,7 +12,7 @@ import argparse
 import gzip
 import json
 
-from q7_axis_closure import FACES, N, canonical, edge_id, indices, maximum_independent
+from q7_axis_closure import FACES, N, canonical, indices, maximum_independent
 
 FAMILIES = {'corner':(2,0x2), 'selector':(3,0x2e),
             'majority':(3,0x8e), 'four':(4,0x1bd8)}
@@ -26,10 +26,10 @@ class Template:
     constraints: list
 
 
-def prepare(mask):
+def prepare(mask, faces=FACES):
     pairs = []
     neighbors = {e:[] for e in indices(mask)}
-    for face in FACES:
+    for face in faces:
         touched = face & mask
         if touched:
             u,v = indices(touched)
@@ -61,8 +61,7 @@ def prepare(mask):
     return Template(mask,left,right,conditional)
 
 
-def all_templates(name):
-    d, truth = FAMILIES[name]
+def template_masks(d, truth, dimension):
     orderings = set()
     for p in permutations(range(d)):
         image = [sum(((v >> j) & 1) << k for k,j in enumerate(p)) for v in range(1 << d)]
@@ -70,15 +69,19 @@ def all_templates(name):
             s = sum(((truth >> (image[v] ^ t)) & 1) << v for v in range(1 << d))
             # Complementing a Boolean function leaves its boundary unchanged.
             orderings.add(min(s,s ^ ((1 << (1 << d)) - 1)))
-    masks = set()
-    for axes in combinations(range(N),d):
-        image = [sum(((v >> j) & 1) << k for k,j in enumerate(axes)) for v in range(128)]
-        for table in orderings:
-            mask = sum(1 << edge_id(v,j) for k,j in enumerate(axes) for v in range(128)
+    for axes in combinations(range(dimension),d):
+        image = [sum(((v >> j) & 1) << k for k,j in enumerate(axes)) for v in range(1 << dimension)]
+        for table in sorted(orderings):
+            mask = sum(1 << ((1 << (dimension - 1))*j + (v & ((1 << j)-1)) + ((v >> (j+1)) << j))
+                       for k,j in enumerate(axes) for v in range(1 << dimension)
                        if not (v & (1 << j)) and
                        (((table >> image[v]) ^ (table >> (image[v] ^ (1 << k)))) & 1))
-            assert mask not in masks
-            masks.add(mask)
+            yield mask
+
+
+def all_templates(name):
+    masks = list(template_masks(*FAMILIES[name], N))
+    assert len(masks) == len(set(masks))
     return [prepare(mask) for mask in sorted(masks)]
 
 
