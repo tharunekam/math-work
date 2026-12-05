@@ -1,4 +1,5 @@
 import FleetHelpers.TemplateCompression
+import FleetHelpers.StrictSixGeometry
 import Mathlib.Tactic.Positivity
 
 /-! A sharp six-colour example with a covered, strictly compressible pair
@@ -113,5 +114,21 @@ theorem sharp_upper (a b c d e f : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 �
 
 theorem sharp_attained : mass 0 (1/3) (1/3) 0 0 (1/3) = 5/9 := by
   norm_num [mass]
+
+
+/-- Actual ordered weight of the finite unordered word table in the geometric certificate. -/
+def listedMass (w : ℕ → ℝ) : ℝ :=
+  (StrictSixGeometry.words.map fun ⟨i,j,k⟩ =>
+    (if i = j ∨ j = k then (3 : ℝ) else 6)*w i*w j*w k).sum
+
+theorem listed_mass (w : ℕ → ℝ) :
+    listedMass w = mass (w 0) (w 1) (w 2) (w 3) (w 4) (w 5) := by
+  simp [listedMass, StrictSixGeometry.words, mass]
+  ring
+
+theorem listed_upper (w : ℕ → ℝ) (hn : ∀ i, 0 ≤ w i) :
+    listedMass w ≤ (5/9)*(w 0+w 1+w 2+w 3+w 4+w 5)^3 := by
+  rw [listed_mass]
+  exact sharp_upper _ _ _ _ _ _ (hn 0) (hn 1) (hn 2) (hn 3) (hn 4) (hn 5)
 
 end FleetHelpers.StrictSixTemplate
