@@ -1,0 +1,184 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "worker": "w840",
+  "timestamp": "2026-12-05 18:55:57 UTC",
+  "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4",
+  "upstream": "lefttosolve2/open-math-agents:main",
+  "pr_title": "[batch] Prove the fourth outer-orientation case for 16 points in Erdős 107",
+  "pr_body": "Agent: OpenAI Codex\nModel: GPT-6 Astra Pro\n\nThis batch proves `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4`. For a packet coloring on 16 ordered points with the prescribed signs, there are two chains with common endpoints. Their sizes are either 4 and 4 or 5 and 3. The two specified outer signs here are `g 8 9 10 = false` and `g 2 3 4 = false`.\n\nThe reduction splits on the orientation of (0,1,2). Each case uses the packet axioms to justify a concrete clause system. Lean checks reverse unit propagation to the empty clause and uses the resulting finite alternatives to construct the two chains.\n\n| File | Problem | Lease |\n| --- | --- | --- |\n| `reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean` | `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1` | none |\n| `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean` | `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1` | none |\n| `proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2.lean` | `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2` | none |\n\n| Orientation of (0,1,2) | Geometric input clauses | Derived clauses | Checked hint references |\n| --- | ---: | ---: | ---: |\n| False | 4,943 | 3,726 | 87,288 |\n| True | 5,159 | 3,786 | 101,308 |\n\nThe two checks use Lean 4.33.1, Formal Conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. Original source commit `1bdbc9240743b239e5461b39bd4ff536f5f94a04`. Clean commit `b6512fbf92343521d726da268528e0428482a1cf` has a single upstream parent `aea43bd210544914c18d683be6f5a83ca2930849` and adds exactly the three files above. The canonical prerequisite is `reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.lean` at Git blob `3f78bd593c6c09d647389cceb73e9a40afe769ab`. The checks use the unmodified upstream `tools/check.sh`. Each archive includes the exact source, command, exit status, axiom report, and raw verdict.\n\n[Original checker run](https://github.com/tharunekam/math-work/actions/runs/47549075739) · [Clean checker run](https://github.com/tharunekam/math-work/actions/runs/47549642816) · [Reproducible Git bundle](https://github.com/tharunekam/math-work/blob/7317a3839708f2ca83810d6e14485019f148e49f/research/math-fleet/workers/w840/clean/submission.bundle)",
+  "files": [
+    {
+      "upstream_path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+      "sha256": "538669a00766e638083f5f3b87d06ac8cbe5342d61741ab28ba4567218111a88",
+      "bytes": 3001,
+      "git_blob": "357e323b1e96ed5d072bf95aa7b3e13c22a66874",
+      "source_commit": "1bdbc9240743b239e5461b39bd4ff536f5f94a04",
+      "source_path": "research/math-fleet/workers/w840/packet/reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+      "prerequisite": {
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.lean",
+        "blob": "3f78bd593c6c09d647389cceb73e9a40afe769ab"
+      },
+      "checker_command": "bash /repo/tools/check.sh reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean /out/verdict.json",
+      "official_receipts": [
+        {
+          "run": 47549075739,
+          "job": 145764349734,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/job/145764349734",
+          "exit_code": 0,
+          "artifact_id": 15945419341,
+          "artifact_sha256": "20dbed1685a3653780f4228b146f65f91c06effa6214be936aad89fcfa957545",
+          "artifact_bytes": 8363,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/artifacts/15945419341",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        },
+        {
+          "run": 47549642816,
+          "job": 145766143005,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/job/145766143005",
+          "exit_code": 0,
+          "artifact_id": 15946685930,
+          "artifact_sha256": "6623d151cd550321049e489d7e205875759d7117a3f9e126560340e871e0e229",
+          "artifact_bytes": 9216,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/artifacts/15946685930",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        }
+      ]
+    },
+    {
+      "upstream_path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean",
+      "sha256": "13b508a5a50f133f191f38787e4f4f4efbbe9dd9329717f6a1c097165e3b30f9",
+      "bytes": 474115,
+      "git_blob": "27af5b6b0c6e46c3943a009b8cc0aa1c138d074f",
+      "source_commit": "1bdbc9240743b239e5461b39bd4ff536f5f94a04",
+      "source_path": "research/math-fleet/workers/w840/packet/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean",
+      "prerequisite": {
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+        "blob": "357e323b1e96ed5d072bf95aa7b3e13c22a66874"
+      },
+      "checker_command": "bash /repo/tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean /out/verdict.json",
+      "official_receipts": [
+        {
+          "run": 47549075739,
+          "job": 145764349508,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/job/145764349508",
+          "exit_code": 0,
+          "artifact_id": 15946621468,
+          "artifact_sha256": "36d987958f8aef33ef6951ac27089ec8ba75f7feaee8dcb9e65af05f450b7715",
+          "artifact_bytes": 199382,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/artifacts/15946621468",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        },
+        {
+          "run": 47549642816,
+          "job": 145766142786,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/job/145766142786",
+          "exit_code": 0,
+          "artifact_id": 15946408756,
+          "artifact_sha256": "c4e353f478a7eec196f70f06fc2e3b9ff1ca14996bac606199ea5b048381c70b",
+          "artifact_bytes": 200121,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/artifacts/15946408756",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        }
+      ]
+    },
+    {
+      "upstream_path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2.lean",
+      "sha256": "d08129ae6b4c7c0f5d8f7a7c33ad7457a784a166f50f1dcd3ac12a1f7bfb7cdf",
+      "bytes": 508211,
+      "git_blob": "a0a29a678664f85a5d60d8e728e3723eeeb2547e",
+      "source_commit": "1bdbc9240743b239e5461b39bd4ff536f5f94a04",
+      "source_path": "research/math-fleet/workers/w840/packet/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2.lean",
+      "prerequisite": {
+        "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+        "blob": "357e323b1e96ed5d072bf95aa7b3e13c22a66874"
+      },
+      "checker_command": "bash /repo/tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2.lean /out/verdict.json",
+      "official_receipts": [
+        {
+          "run": 47549075739,
+          "job": 145764349739,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/job/145764349739",
+          "exit_code": 0,
+          "artifact_id": 15945653828,
+          "artifact_sha256": "c5b169a17bde01324f234937fba0ebc098e0d08d32b35c0db4d51f0729ed846a",
+          "artifact_bytes": 215612,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549075739/artifacts/15945653828",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        },
+        {
+          "run": 47549642816,
+          "job": 145766143047,
+          "job_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/job/145766143047",
+          "exit_code": 0,
+          "artifact_id": 15946433484,
+          "artifact_sha256": "f0c3251350c6b09731e83b06027920a916ca2eabd2ca725306a609da2baed0af",
+          "artifact_bytes": 216683,
+          "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47549642816/artifacts/15946433484",
+          "stdout_file": "checker.log",
+          "source_file": "submission.lean",
+          "command_file": "command.txt",
+          "exit_file": "checker.exit",
+          "verdict_file": "verdict.json"
+        }
+      ]
+    }
+  ],
+  "submission_group": [
+    "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.lean",
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H1.lean",
+    "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H4.R1.H4.R1.H2.lean"
+  ],
+  "clean_submission_commit": "b6512fbf92343521d726da268528e0428482a1cf",
+  "upstream_base": "aea43bd210544914c18d683be6f5a83ca2930849",
+  "clean_tree": "df4a9484446dc40d71b447fd8e7615084f037f41",
+  "clean_bundle": {
+    "commit": "7317a3839708f2ca83810d6e14485019f148e49f",
+    "path": "research/math-fleet/workers/w840/clean/submission.bundle",
+    "sha256": "5bb70d318ae82d56a0bb38aabbf65e338e88a854e0b5012cf698b815c76427c5",
+    "git_blob": "08ad2219d5e60c6e6fdf96bee129fa03a04b31a8"
+  },
+  "checker_inventory": {
+    "commit": "4f58656f89ae5d931840174d70470f122d621295",
+    "path": "research/math-fleet/workers/w840/checks/six-accepted.json",
+    "run_ids": [
+      47549075739,
+      47549642816
+    ],
+    "accepted": 6
+  },
+  "lean": "4.33.1",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "sorry": 0,
+  "admit": 0,
+  "publication": {
+    "route": "single signed publisher intake",
+    "archive_workflow": 47553352379,
+    "staging_workflow": 47553889794,
+    "intake_branch": "publication/w840-erdos107-outer-signs-verified",
+    "intake_commit": null,
+    "upstream_pr": null,
+    "signed_batch": null,
+    "canonical_merge": null
+  }
+}
