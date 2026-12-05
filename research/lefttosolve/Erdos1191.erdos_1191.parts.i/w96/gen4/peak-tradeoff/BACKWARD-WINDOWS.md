@@ -108,8 +108,29 @@ $$
 $$
 This determines the order of deficit at which rigidity can fail. A classification of larger possible minima under this deficit bound is open here.
 
+## More than logarithmically many checkpoints
+
+Suppose $M_0/\log Y\to\infty$ and put $Q=\min(M_0,Y^{1/4})/\log Y$, so $Q\to\infty$. Every family of integer Sidon sets satisfies
+$$
+ G\le(2+o(1))\sqrt{\frac{\delta\log Y}{\log Q}}
+       +o\!\left(\frac1{\sqrt{\log Q}}\right).
+ \tag{9}
+$$
+In particular $G\to0$ whenever $\delta\log Y=o(\log Q)$. This includes every superlogarithmic grid at the deficit $\delta=O(1/\log Y)$ that permits a continuum of limits on a logarithmic grid.
+
+For the proof take $X=\max(N,Y^{3/4})$, $Z=Y/(\log Y\log Q)$ and $h=\lfloor Y^{2/3}\rfloor$. Now $Z/X=Q/\log Q\to\infty$. In (3), $h/X\le Y^{-1/12}$, $D-z\le\delta+O(Y^{-1/6})$ and $|S|\le2\sqrt Y$. Multiplying the right side of (3) by $\sqrt{\log Y}$, the two mean terms are $O(1/\sqrt{\log Q})$ and $O(Y^{-5/24}\sqrt{\log Y})$. The error from $h/X$ is $o(1)$ since $0\le\delta\le1$. Thus
+$$
+  \sqrt{\log Y\int_X^Z S(x)^2\,dx/x^2}\le 2\sqrt{\delta\log Y}+o(1).
+$$
+Write $a=\lceil X/N\rceil$, $b=\lfloor Z/N\rfloor$ and $g_\ell=S(\ell N)/f(\ell N)$. The complete cells in (6) yield
+$$
+ \left(\sum_{a\le\ell<b}\frac{g_\ell^2}{\ell+1}\right)^{1/2}
+ \le 2\sqrt{\delta\log Y}+o(1).
+$$
+Their harmonic weights sum to at least $\log((b+1)/(a+1))\ge\log(Z/X)-\log3$ because $X/N\ge1$. Since $\log(Z/X)=\log Q-\log\log Q$, this proves (9). If $\delta=O(1/\log Y)$, the harmonic weight of cells with $g_\ell\ge\epsilon$ stays bounded for every fixed $\epsilon>0$, while the total weight tends to infinity.
+
 ## Scope and precedents
 
-O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) bounds intermediate terminal densities. The fixed-grid and slowly growing grid classifications use classical finite distribution results and the CRT construction. Formula (8) covers logarithmic grid growth with a quantified terminal deficit. Other subpolynomial grids, the general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem remain open here. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, the fixed and sublogarithmic grid cases, and the logarithmic-grid rigidity and thinning argument. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of the weighted grid corollaries remains unverified.
+O'Bryant asks for the possible values of the minimum for various functions and parameters. Formula (2) specifies the critical function, a polynomial lower bound on the number of checkpoints and asymptotically optimal terminal cardinality. Formula (7) bounds intermediate terminal densities. The fixed-grid and slowly growing grid classifications use classical finite distribution results and the CRT construction. Formulas (8) and (9) treat logarithmic and superlogarithmic growth with a quantified terminal deficit. Larger deficits on subpolynomial grids, the general question for arbitrary functions and checkpoint spacings, and the unrestricted infinite Erdős problem remain open here. Cilleruelo established the underlying centered short-window identity and interval discrepancy estimates. The argument applies Hardy's inequality to that variance, and (5) also charges a separate progression in the same gap budget. An independent reader checked the centered Hardy step, endpoint correction, passage to an intermediate grid point, the fixed and sublogarithmic grid cases, and the logarithmic-grid rigidity and thinning argument. Exact rational controls verified the centered variance and shifted-count bounds for 6,156 small inputs and the grid-cell inequality for 684 inputs. Historical priority of the weighted grid corollaries remains unverified.
 
 [O'Bryant, Part I, §5](https://arxiv.org/html/2606.28651v3#S5) · [Cilleruelo, Gaps in Dense Sidon Sets, Lemmas 2.1–2.2](https://matematicas.uam.es/~franciscojavier.cilleruelo/Papers/gap.pdf) · [Ortega and Prendiville, §6 and Theorem 6.1](https://jtnb.centre-mersenne.org/item/10.5802/jtnb.1239.pdf) · [Finite shared difference and Hardy estimates](CONTINUOUS-WINDOW-MOMENT.md)
