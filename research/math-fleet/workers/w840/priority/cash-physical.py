@@ -23,6 +23,10 @@ def cmd(args,raw=None):
     raise RuntimeError((args[:6],r.stderr[-600:]))
 def git(db,*args,raw=None):
     return cmd(['git','-C',str(db),*args],raw)
+def commit_tree(db,oid):
+    line=git(db,"cat-file","commit",oid).split(b"\n",1)[0]
+    assert re.fullmatch(rb"tree [0-9a-f]{40}",line),line
+    return line[5:].decode()
 def list_refs(url,pat):
     return {l.split()[1].removeprefix('refs/heads/'):l.split()[0] for l in cmd(['git','ls-remote','--heads',url,pat]).decode().splitlines()}
 def has(db,h):
@@ -49,7 +53,7 @@ def root_of(stem):
     root=re.split(r"\.R[1-9]\d*(?:\.|$)|\.disproof$",stem,maxsplit=1)[0]
     return root if root in roots else None
 def source_roots(repo, url, heads):
-    trees={b:git(repo,"show","-s","--format=%T",h).decode().strip() for b,h in heads.items()}
+    trees={b:commit_tree(repo,h) for b,h in heads.items()}
     load_objects(repo,url,trees.values())
     folders={t:{name:oid for name,(_,oid) in entries(repo,t).items() if name in ("proofs","reductions")} for t in set(trees.values())}
     subtrees={oid for row in folders.values() for oid in row.values()}
@@ -109,7 +113,7 @@ with TemporaryDirectory() as tmp:
             row.append({"branch":branch,"head":forkheads[branch],"blob":oid,"canonical_blob":previous[1] if previous else None})
     math=top/"workers.git"
     workers=remote_head_objects(math,remote_math,list_refs(remote_math,"research/math-fleet/w*"),"tree:0")
-    current={b:git(math,"show","-s","--format=%T",h).decode().strip() for b,h in workers.items()}
+    current={b:commit_tree(math,h) for b,h in workers.items()}
     @lru_cache(maxsize=None)
     def listing(oid):return entries(math,oid)
     for name in ("research","math-fleet","workers"):
@@ -157,7 +161,7 @@ with TemporaryDirectory() as tmp:
     from importlib.util import module_from_spec,spec_from_file_location
     spec=spec_from_file_location("authored_pull_requests",roster_path.parent/"authored-pr-heads.py")
     audit=module_from_spec(spec);spec.loader.exec_module(audit)
-    prior=audit.compare_open_prs(up,fk,remote_up,remote_fork,uts["main"],forkheads,fts,(git,entries,load_objects))
+    prior=audit.compare_open_prs(up,fk,remote_up,remote_fork,uts["main"],forkheads,fts,(git,entries,load_objects,commit_tree))
     prior["canonical_main"]=upstream
     (output_path.parent/"authored-open-prs.json").write_text(json.dumps(prior,indent=2,sort_keys=True)+"\n")
     same={n:[p for p,q in entry["files"].items() if q["identical"]] for n,entry in prior["rows"].items()}

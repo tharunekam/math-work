@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 
 def compare_open_prs(up, fk, remote_up, remote_fork, canonical_tree, forkheads, fork_trees, functions):
-    git,entries,load_objects=functions
+    git,entries,load_objects,commit_tree=functions
     query="""query($cursor:String) {
       search(query:"repo:lefttosolve2/open-math-agents author:tharunekam is:pr is:open",type:ISSUE,first:30,after:$cursor) {
         issueCount pageInfo {hasNextPage endCursor}
@@ -56,7 +56,7 @@ def compare_open_prs(up, fk, remote_up, remote_fork, canonical_tree, forkheads, 
             source_tree=fork_trees[branch]
         else:
             load_objects(fk,remote_fork,[head])
-            source_tree=git(fk,"show","-s","--format=%T",head).decode().strip()
+            source_tree=commit_tree(fk,head)
         checks=row["commits"]["nodes"][0]["commit"]
         assert checks["oid"]==head
         checked=checks["statusCheckRollup"]
