@@ -49,7 +49,7 @@ TARGETS = {
                     'accepted-cycle-balls.json', 'VegaCycleBalls.all_original_balls',
                     '66 closed L1 neighborhoods on the registered graph indexed by all induced five-cycles'),
     'cycle-tubes': ('cycle-tube-request.json', 'cycle-tube-verdict', 'cycle-tube-source-bindings.json',
-                    'accepted-cycle-tubes.json', 'VegaCycleTubes.all_original_tubes',
+                    'accepted-cycle-tubes.json', 'VegaCycleTubes.every_induced_pentagon_tube',
                     'closed L1 neighborhoods along 66 complete paths on the original weighted graph')
 }
 
