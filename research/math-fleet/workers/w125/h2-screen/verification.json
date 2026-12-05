@@ -1,0 +1,46 @@
+{
+  "backward": {
+    "after_16_decimal_places": 184,
+    "after_32_decimal_places": 0,
+    "command": "python3 verify_backward.py 400 backward400.json",
+    "denominator_scale_pairs": 320,
+    "forward_cross_check": true,
+    "nonconstant_cyclic_input_residues": 5775222,
+    "unit_denominators": 160
+  },
+  "direct_width": {
+    "candidate_cyclic_blocks_counting_each_width_and_scale": 4800,
+    "command": "python3 replay_periods.py lucas100.json direct100.json",
+    "exit": 0,
+    "nonconstant_survivors": 0,
+    "prime_certificates": 883,
+    "unit_denominator_counts": {
+      "3": 82,
+      "9": 10,
+      "21": 2,
+      "27": 1,
+      "33": 4,
+      "39": 1
+    },
+    "widths": "every integer 1 through 100"
+  },
+  "forward": {
+    "command": "cc -Wall -Wextra -O2 -std=c17 denominators.c -o denominators && ./denominators 1500",
+    "complete_output_sha256": "54b3623d1f34b1e55ac3b6046abe904066b4a4d6d6f2997c213df4864df4b699",
+    "denominator_scale_pairs": 1200,
+    "exit": 0,
+    "nonconstant_cyclic_input_residues": 279834154,
+    "survivors": 0,
+    "unit_denominators": 600
+  },
+  "lean": {
+    "command": "lean -j1 -o ConstantUpper.olean ConstantUpper.lean",
+    "exit": 0,
+    "source_sha256": "b616f83701a898a6305066173815066c86afa69a6eb7bf6251670537a13ee171",
+    "stdout": [
+      "'A087597.W125.SquarePair.stripTen' depends on axioms: [propext, Quot.sound]",
+      "'A087597.W125.constant_upper_descent' depends on axioms: [propext, Quot.sound]"
+    ],
+    "version": "Lean 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release"
+  }
+}
