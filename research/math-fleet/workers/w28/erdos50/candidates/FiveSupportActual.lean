@@ -700,9 +700,10 @@ theorem five_support_actual (r T b c m : ℕ)
   have hmposQ : (0:ℚ) < (m:ℚ) := by exact_mod_cast hmpos
   have hh := mul_lt_mul_of_pos_right (hlow.trans_le hg) hmposQ
   rw [nat_euler m] at hh
-  have hm90 : m<90 := by
+  have hm90 : m < 90 := by
     by_contra hn
-    have h90 : (90:ℚ)≤(m:ℚ) := by exact_mod_cast (by omega : 90≤m)
+    have h90Nat : 90 ≤ m := by omega
+    have h90 : (90 : ℚ) ≤ (m : ℚ) := by exact_mod_cast h90Nat
     linarith only [h90,hrat,hh]
   exact small_by_five ⟨m,hm90⟩ ⟨heq,hFive⟩
 
