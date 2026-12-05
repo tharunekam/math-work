@@ -1,0 +1,59 @@
+name: W47 independent normalized-conductor certificates
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-independent-normalized11.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - {domain: compact, parity: 0, shard: 0, parts: 3}
+          - {domain: compact, parity: 0, shard: 1, parts: 3}
+          - {domain: compact, parity: 0, shard: 2, parts: 3}
+          - {domain: compact, parity: 1, shard: 0, parts: 3}
+          - {domain: compact, parity: 1, shard: 1, parts: 3}
+          - {domain: compact, parity: 1, shard: 2, parts: 3}
+          - {domain: extended, parity: 0, shard: 0, parts: 4}
+          - {domain: extended, parity: 0, shard: 1, parts: 4}
+          - {domain: extended, parity: 0, shard: 2, parts: 4}
+          - {domain: extended, parity: 0, shard: 3, parts: 4}
+          - {domain: extended, parity: 1, shard: 0, parts: 4}
+          - {domain: extended, parity: 1, shard: 1, parts: 4}
+          - {domain: extended, parity: 1, shard: 2, parts: 4}
+          - {domain: extended, parity: 1, shard: 3, parts: 4}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Independently construct each certificate and check its missed mass
+        working-directory: research/math-fleet/workers/w47/runs/a154258/weighted-cover/third-largest/joint-census/residue-covers
+        env:
+          DOMAIN: ${{ matrix.domain }}
+          PARITY: ${{ matrix.parity }}
+          SHARD: ${{ matrix.shard }}
+          PARTS: ${{ matrix.parts }}
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/receipt"
+          node --input-type=module <<'JS' > "$RUNNER_TEMP/cases"
+          import fs from "node:fs";
+          const env=process.env;
+          const file=env.DOMAIN==="compact"?"weight11-compact-audit-models.json":"weight11-hard-sector-input.json";
+          const models=Object.values(JSON.parse(fs.readFileSync(file,"utf8")));
+          const rows=models.filter(row=>row.p===Number(env.PARITY)).sort((a,b)=>a.M-b.M);
+          rows.forEach((row,i)=>{if(i%Number(env.PARTS)===Number(env.SHARD)) console.log(row.M);});
+          JS
+          while read -r conductor; do
+            node audit-independent-weight11.mjs "$DOMAIN" "$conductor" "$PARITY" > "$RUNNER_TEMP/receipt/$conductor.json"
+            node -e 'const v=require(process.argv[1]); console.log(JSON.stringify({p:v.p,M:v.M,nodes:v.nodes,leaves:v.leaves.length,min:v.min}))' "$RUNNER_TEMP/receipt/$conductor.json"
+          done < "$RUNNER_TEMP/cases"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: alternative-${{ matrix.domain }}-${{ matrix.parity }}-${{ matrix.shard }}
+          path: ${{ runner.temp }}/receipt/
