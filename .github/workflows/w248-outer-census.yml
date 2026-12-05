@@ -1,0 +1,89 @@
+name: W248 outer modulus Cayley census
+on:
+  push:
+    branches: [research/math-fleet/w248]
+    paths: ['.github/workflows/w248-outer-census.yml']
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        interval: ['631-690', '691-750', '751-810', '811-870', '871-920', '921-970', '971-1024']
+    steps:
+      - name: Fetch previous owner's immutable enumerator and large single-modulus checks
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/math-work
+          ref: 277cef904c4ba684cc930a297acf6683f4d8746f
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w03/runs/20261203T1025Z-mo515077/quotient
+      - name: Check complete full-group layers
+        shell: bash
+        env:
+          INTERVAL: ${{ matrix.interval }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          base=research/math-fleet/workers/w03/runs/20261203T1025Z-mo515077/quotient
+          cp "$base/quotient_layers.cpp" results/
+          sha256sum results/quotient_layers.cpp | tee results/source.sha256
+          git rev-parse HEAD | tee results/predecessor.commit
+          g++ --version | head -1 | tee results/compiler.txt
+          g++ -std=c++17 -O3 -Wall -Wextra -Werror results/quotient_layers.cpp -o "$RUNNER_TEMP/quotient_layers"
+          export HIST="$base/extension.jsonl"
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+          low, high = map(int,os.environ['INTERVAL'].split('-'))
+          known = {r['n']:r for r in map(json.loads,pathlib.Path(os.environ['HIST']).read_text().splitlines())}
+          binary = str(pathlib.Path(os.environ['RUNNER_TEMP'])/'quotient_layers')
+          failures = []
+          dst = pathlib.Path('results')/(os.environ['INTERVAL']+'.jsonl')
+          with dst.open('w',buffering=1) as log:
+              for n in range(low, high+1):
+                  if n in known:
+                      row = dict(known[n]); reused = True
+                  else:
+                      proc = subprocess.run([binary,str(n)],capture_output=True)
+                      if proc.returncode not in [0,2]:
+                          raise RuntimeError((n,proc.returncode,proc.stderr[-500:]))
+                      row = json.loads(proc.stdout); reused = False
+                  h=row['layers'];q=row['quotient_layers']
+                  assert row['n']==n and sum(h)==row['size']==2*sum(q)
+                  bad=next(((i,j) for i in range(len(h)-1) for j in range(i+1,len(h)-1) if h[i+1]<h[i] and h[j+1]>h[j]),None)
+                  assert bool(bad)==(row['violation'] is not None)
+                  row['prior_individual_modulus']=reused
+                  if bad:
+                      failures.append((n,bad))
+                      print('REGISTERED COUNTEREXAMPLE CANDIDATE',n,bad,flush=True)
+                  log.write(json.dumps(row,separators=(',',':'))+'\n')
+                  if n==low or n==high or n%10==0: print('verified all radii',n,row['size'],flush=True)
+          print('range',low,high,'candidates',failures)
+          sys.exit(2 if failures else 0)
+          PY
+      - name: Preserve original records in recoverable log frames
+        if: always()
+        shell: bash
+        env:
+          INTERVAL: ${{ matrix.interval }}
+        run: |
+          set -euo pipefail
+          tar -C results -czf "w248-${INTERVAL}.tar.gz" .
+          sha256sum "w248-${INTERVAL}.tar.gz"
+          python3 - <<'PY'
+          import os,gzip,base64,hashlib,pathlib
+          n=os.environ['INTERVAL'];data=pathlib.Path('w248-'+n+'.tar.gz').read_bytes();text=base64.b64encode(data).decode()
+          print('W248_HISTOGRAM_ARCHIVE',n,len(data),hashlib.sha256(data).hexdigest())
+          for k in range(0,len(text),3000):
+              print('W248_HISTOGRAM_CHUNK',n,k//3000,text[k:k+3000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w248-cayley-${{ matrix.interval }}-${{ github.sha }}
+          path: w248-*.tar.gz
+          retention-days: 30
