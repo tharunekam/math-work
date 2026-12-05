@@ -1,0 +1,51 @@
+{
+  "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4",
+  "role": "Source-bound handoff for the single publishing owner. This receipt covers independent finite replay. The Lean kernel verdict is separate.",
+  "candidate_sha256": "10dccb1cc18d51286129e95056e55d21eff4883bc8cb4d30a0778df7c4dcde41",
+  "candidate_git_blob": "22662cb08af3e64ed894c59d033b515ff477d2f0",
+  "bytes": 487885,
+  "canonical_main_commit": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
+  "w93_reference": {
+    "repository": "tharunekam/math-work",
+    "commit": "76b66dfd258c8629c4673b3772450c8239c3bfbd",
+    "path": "research/math-fleet/workers/w93/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean",
+    "git_blob": "a98d515f88361fc107d8488eb18a7c17e8300038",
+    "sha256": "a54f8f786691aebd4417c28b8680467b42e1a58cc816d94bf9c7769b0926530a"
+  },
+  "canonical_parent_reduction_blob": "f67bebbb89b4de94b4caa68a1aabf0163098b3e3",
+  "cnf_sha256": "bf14c875b4ee9dd4f8de03e0121c9e940731973774f5665ed1ec68f8a64ef46a",
+  "certificate_sha256": "0cd1a3ffc4dcd9d9f5bc843d78f00eba7cef0f20049523e3e4a982912bda1535",
+  "certificate_gzip_sha256": "9a0d8510416e399f236a3b33d6d7b1787b5add93d1c2573e71d0d02ee913cf5e",
+  "reference_certificate_receipt": "cert/seed23-receipt.json",
+  "source_components_sha256": {
+    "HintSearch.lean.in": "3a83cebf76178ae6a9852d1db40fa9e0fa89b7d212fa6ed09d79aaf3989b3a58",
+    "SemanticToH4.lean.in": "0704406339a495df69afd1024ddebe736d6179f50e22334354a1258b17af419a",
+    "assemble.py": "3aea6e2c26919eaa0fefcc5c6d5303b5d8b2598dc18b41365e1eeb79a02ef4b6",
+    "check_candidate.py": "b8b834f5e417a0d49fe286741c94a482892c6d30d17dbab1a27f3bd9a3157cac",
+    "compact.py": "6699b14d223d368ee91c9a72c1dd503f4366b26eb17da2f1694b11436c8a514b",
+    "propagation.py": "702c9afc28c2bc211c1c07662cb94dd869f0039f259e48d07672aee2c169c893"
+  },
+  "reproduction_from_worker_directory": [
+    "python3 lean/assemble.py \"$h3_reference\" cert/H4.lrat.gz /tmp/w129-expanded.lean",
+    "python3 lean/compact.py /tmp/w129-expanded.lean cert/H4.lrat.gz /tmp/w129-single.lean",
+    "cmp /tmp/w129-single.lean proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.lean"
+  ],
+  "checks": [
+    {
+      "command": "python w129/lean/check_candidate.py w129/proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H4.lean w129/cert/H4.lrat.gz",
+      "stdout": "{\"candidate_sha256\": \"10dccb1cc18d51286129e95056e55d21eff4883bc8cb4d30a0778df7c4dcde41\", \"explicit_lrat_hints\": 333692, \"geometric_atoms\": 672, \"learned_rows\": 11493, \"literal_rows\": 21051, \"max_literals_in_row\": 36, \"selected_geometric_inputs\": 9558}\n",
+      "exit": 0
+    },
+    {
+      "command": "python -u w129/lean/propagation.py w129/cert/H4.lrat.gz",
+      "stdout": "11493 2201370 430 271.5032701399996\n",
+      "exit": 0,
+      "learned_rows_verified": 11493,
+      "forced_assignments": 2201370,
+      "max_assignments_per_row": 430,
+      "fuel_in_lean_candidate": 1344,
+      "algorithm": "Highest-index unit and conflict. Earlier rows only. The Python bitplanes reconstruct unit propagations from decoded clauses independently of the LRAT hints."
+    }
+  ],
+  "lean_kernel_status": "No Lean verdict is asserted by this receipt."
+}
