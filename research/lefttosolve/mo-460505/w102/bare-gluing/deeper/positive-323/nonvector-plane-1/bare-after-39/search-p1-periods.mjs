@@ -111,19 +111,13 @@ function exactState(c,model){
 }
 function nativeStage(c,model,bs){
  const {E,allowed}=exactState(c,model),line=[[model.period,0]];
- const glue=translatedFragmentScreen(c.fragments,c.physical),stage=E.check(null,allowed,[],line,glue);
+ const glue=translatedFragmentScreen(c.fragments,c.physical),stage=E.check(null,allowed,[],line,glue,true);
  if(stage.terminal)return {record:{period:model.period,fragment_obstruction:stage.terminal}};
  const all=bs||nativeRows(supports),banks=[],counts=[],ids=[];
  for(const s of supports){
-  const rows=all.get(s),r=E.check(null,allowed,[],line,combineNativeAndFragments(nativeSupportScreen([rows],{withIds:true}),glue));
-  // In this stage only the host's point consequences are used; all 27 points are already fixed.
-  if(r.terminal){
-   if(r.terminal[0]!=='empty-native-support')return {record:{period:model.period,individual_geometric_conflict:s,obstruction:r.terminal}};
-   counts.push(0);ids.push([]);banks.push([]);
-  }else{
-   const picked=new Set(r.native.survivorIds[0]);
-   counts.push(picked.size);ids.push([...picked]);banks.push(rows.filter(m=>picked.has(m.id)));
-  }
+  const rows=all.get(s),r=nativeSupportScreen([rows],{withIds:true,propagateSigned:true})(stage.frame);
+  const picked=new Set(r.survivorIds[0]);
+  counts.push(picked.size);ids.push([...picked]);banks.push(rows.filter(m=>picked.has(m.id)));
  }
  if(counts.includes(0))return {record:{period:model.period,native_counts:counts,empty_support:supports[counts.indexOf(0)]}};
  const mk=(r,opts)=>combineNativeAndFragments(nativeSupportScreen(r,opts),glue);
