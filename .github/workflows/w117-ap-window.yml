@@ -1,0 +1,71 @@
+name: W117 independently check both AP-window orientations and the 46 signed rows
+on:
+  push:
+    branches: [research/math-fleet/w117-chunks]
+    paths: ['.github/workflows/w117-ap-window.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/ap-only-eight
+            research/math-fleet/workers/w117/chunk-verification/verified/linked-eight
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
+            research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-0030/hitting-formal/modular/checked-through-005
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install matching Lean and canonical Mathlib imports
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          mkdir -p ../derived
+          lean --version | tee ../derived/lean-version.txt
+          grep -F '4.33.1' ../derived/lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Kernel-check interval transport, every signed membership and projection from the exact original formula
+        run: |
+          set -euo pipefail
+          w02=evidence/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4
+          w117=evidence/research/math-fleet/workers/w117
+          p="$w117/ap-only-eight"
+          src="$w117/chunk-verification/verified/linked-eight"
+          python3 "$p/make_core.py" "$w02/progress-0030/hitting-formal/modular/checked-through-005/PureCut.lean" formal/APCore.lean
+          python3 "$p/placements.py" "$w02/progress-2330/lookahead/hitting/eight-proof/ap-only/translated/affine.json" formal/APPlacements.lean
+          cp "$p/"{APWindow.lean,APFromModel.lean,compile_module.py} formal/
+          cp "$src/original/terminal/"{OriginalBridge.olean,KernelBridge.olean} formal/
+          echo "c1af887febfca8d32cc60ca603e06960e08c4feb303a0950d6fef28f45faa755  $src/original/eight.zip" | sha256sum -c -
+          python3 - "$src/original/eight.zip" <<'PY'
+          import io, pathlib, sys, tarfile, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              name,=[n for n in z.namelist() if n.endswith("/linked-cut-objects.tar.xz")]
+              with tarfile.open(fileobj=io.BytesIO(z.read(name)),mode="r:xz") as t:
+                  pathlib.Path("formal/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
+          PY
+          cd formal
+          lake env python3 compile_module.py APCore APWindow APPlacements APFromModel
+          cp AP{Core,Window,Placements,FromModel}.{lean,olean,json,log} ../derived/
+          sha256sum AP{Core,Window,Placements,FromModel}.{lean,olean} > ../derived/objects.sha256
+          grep -F "'GreenAPWindow.all46_given_template' depends on axioms:" APPlacements.log
+          grep -F "'GreenAPWindow.model_APs' depends on axioms:" APFromModel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w117-ap-window-and-46-conditional-rows
+          path: derived/
