@@ -1,6 +1,6 @@
 import Mathlib.Data.Finset.Prod
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Data.Finset.Card
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
 namespace Erdos132.WeightedNeighbors
 open Finset
