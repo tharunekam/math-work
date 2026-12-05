@@ -1,0 +1,56 @@
+name: W112 sixteen-column rank-twelve physical census
+on:
+  push:
+    branches: [research/math-fleet/w112]
+    paths: ['.github/workflows/w112-sixteen-twenty-eight-once.yml']
+permissions:
+  contents: read
+jobs:
+  marked-boards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm the existing original owner
+        run: |
+          git fetch --depth=1 origin refs/heads/agent-operations
+          git show FETCH_HEAD:research/agent-operations/CONTROL.json > "$RUNNER_TEMP/control.json"
+          python3 - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          owner = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "control.json")))["tasks"]["lefttosolve:mo-364725"]
+          assert owner["generation"] == 2 and owner["run_id"] == "w112-mo364725-nonorientable-20261205t0706z" and owner["phase"] == "work"
+          assert datetime.fromisoformat(owner["expires_at"].replace("Z","+00:00")) > datetime.now(timezone.utc)
+          PY
+      - name: Check bounded marked families
+        working-directory: research/lefttosolve/mo-364725/sixteen-column-apex
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          set -euo pipefail
+          g++ -std=c++20 -O3 SixteenTwentyEightRows.cpp -o "$RUNNER_TEMP/marked"
+          awk -v s="$SHARD" '$1 >= 43 && ($1-43)%8 == s' sixteen-twenty-eight-input.txt > "$RUNNER_TEMP/marked-input.txt"
+          "$RUNNER_TEMP/marked" < "$RUNNER_TEMP/marked-input.txt" | tee "$RUNNER_TEMP/marked-output.txt"
+          python3 - <<'PY'
+          import os
+          p=os.environ["RUNNER_TEMP"]
+          inp=[list(map(int,x.split())) for x in open(p+"/marked-input.txt")]
+          reported=[x.split() for x in open(p+"/marked-output.txt") if x.startswith("id ")]
+          expected={(z[0],n) for z in inp for n in range(z[2],z[3]+1)}
+          assert {(int(z[1]),int(z[5])) for z in reported} == expected and len(reported)==len(expected)
+          assert all(z[-2:] == ["failed","0"] for z in reported)
+          PY
+      - name: Archive the exact inputs and physical decisions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: w112-sixteen-twenty-eight-${{ matrix.shard }}
+          path: |
+            ${{ runner.temp }}/marked-input.txt
+            ${{ runner.temp }}/marked-output.txt
+          retention-days: 30
