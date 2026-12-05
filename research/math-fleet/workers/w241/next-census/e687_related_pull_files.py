@@ -23,17 +23,17 @@ state={"seed":15943864444,"checked":now(),"known_control":{"merge":SEED,"path":C
 src=json.loads(gzip.decompress(Path("seed/state.json.gz").read_bytes()))
 terms=("erdos687","erdős 687","erdos 687","erdős687","jacobsthal")
 numbers=sorted(int(n) for n,v in src["records"]["lefttosolve2"].items() if v[0] in {"OPEN","MERGED"} and any(t in v[2].lower() for t in terms))
-for offset in range(0,len(numbers),8):
-    ids=numbers[offset:offset+8]
+for offset in range(0,len(numbers),4):
+    ids=numbers[offset:offset+4]
     try:
-        fields=" ".join("p"+str(n)+":pullRequest(number:"+str(n)+"){number state headRefOid files(first:100){totalCount nodes{path} pageInfo{hasNextPage endCursor}}}" for n in ids)
+        fields=" ".join("p"+str(n)+":pullRequest(number:"+str(n)+"){number state headRefOid files(first:10){totalCount nodes{path} pageInfo{hasNextPage endCursor}}}" for n in ids)
         response=gql('query{repository(owner:"lefttosolve2",name:"open-math-agents"){'+fields+'}}')
         for n in ids:
             pr=response["p"+str(n)]
             if pr["number"]!=n:raise ValueError("different PR identity")
             data=pr.pop("files");names=[r["path"] for r in data["nodes"]]
             while data["pageInfo"]["hasNextPage"]:
-                q='query($c:String!){repository(owner:"lefttosolve2",name:"open-math-agents"){pullRequest(number:'+str(n)+'){headRefOid files(first:100,after:$c){totalCount nodes{path}pageInfo{hasNextPage endCursor}}}}}'
+                q='query($c:String!){repository(owner:"lefttosolve2",name:"open-math-agents"){pullRequest(number:'+str(n)+'){headRefOid files(first:10,after:$c){totalCount nodes{path}pageInfo{hasNextPage endCursor}}}}}'
                 more=gql(q,c=data["pageInfo"]["endCursor"])["pullRequest"]
                 if more["headRefOid"]!=pr["headRefOid"]:raise ValueError("PR advanced during file pagination")
                 data=more["files"];names.extend(r["path"] for r in data["nodes"])
@@ -42,8 +42,31 @@ for offset in range(0,len(numbers),8):
             state["rows"][str(n)]=pr
             if pr["direct_paths"]:print("RELEVANT",n,pr["state"],pr["direct_paths"],flush=True)
         serialize(OUT/"related.json.gz",state)
-    except RuntimeError as exc:
-        state["diagnostic"]=str(exc);break
+    except (RuntimeError,subprocess.TimeoutExpired) as exc:
+        print("GraphQL batch deferred to individual public file lists",ids,str(exc)[:180],flush=True)
+        for n in ids:
+            if str(n) in state["rows"]:continue
+            try:
+                repo="repos/lefttosolve2/open-math-agents/pulls/"+str(n)
+                def api(route,params):
+                    out=subprocess.run(["gh","api",route,"--jq",params],capture_output=True,timeout=65)
+                    if out.returncode:raise RuntimeError(out.stderr.decode(errors="replace")[:250])
+                    return json.loads(out.stdout)
+                details=api(repo,"{number,state,merged_at,headRefOid:.head.sha,changed_files}")
+                names=[]
+                for pg in range(1,31):
+                    rows=api(repo+"/files?per_page=100&page="+str(pg),"map(.filename)")
+                    names.extend(rows)
+                    if len(rows)<100:break
+                if len(set(names))!=len(names) or len(names)!=details["changed_files"]:raise ValueError("unbounded or truncated file list")
+                pr={"number":n,"state":"MERGED" if details["merged_at"] else details["state"].upper(),"headRefOid":details["headRefOid"],
+                    "paths":names,"direct_paths":[p for p in names if direct(p)],"source":"REST fallback"}
+                state["rows"][str(n)]=pr
+                if pr["direct_paths"]:print("RELEVANT",n,pr["state"],pr["direct_paths"],flush=True)
+            except (RuntimeError,subprocess.TimeoutExpired,ValueError) as individual:
+                state.setdefault("unresolved",{})[str(n)]=str(individual)[:280]
+                print("UNRESOLVED",n,str(individual)[:180],flush=True)
+            serialize(OUT/"related.json.gz",state)
     time.sleep(1)
 state["complete"]=len(state["rows"])==len(numbers);state["finished"]=now()
 serialize(OUT/"related.json.gz",state)
