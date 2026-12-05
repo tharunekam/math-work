@@ -1,0 +1,101 @@
+name: W100 check the orthogonal factor proof as the canonical third reduction step
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-child-h3-stock.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      PROBLEM: arxiv-2609.07551
+      PACK: research/math-fleet/workers/w100/midpoint-packaging/compact-f7
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.lean
+            /research/math-fleet/workers/w100/midpoint-packaging/compact-f7/arxiv-2609.07551.R1.H3.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 02554452c026a5260138a37543de67b8a1b8b1ab
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /data/extra2.json
+            /data/extra3.json.gz
+            /data/placeholders.json
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the registered root, accepted prerequisite and exact child proof
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/{proofs,reductions}
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          cp "work/$PACK/$PROBLEM.R1.lean" "canonical/reductions/$PROBLEM.R1.lean"
+          cp "work/$PACK/$PROBLEM.R1.H3.lean" "canonical/proofs/$PROBLEM.R1.H3.lean"
+          cd canonical
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  statements/$PROBLEM.lean" | sha256sum -c -
+          echo "c431fe1d35ca80834c7915d1d11088d07353566a4c6870f2cdcd4dd2a6d8049c  reductions/$PROBLEM.R1.lean" | sha256sum -c -
+          echo "4ef34874eb3e0fc44f3590d5d9a431a080b2157182460a805f48c9d97f1e9b7c  proofs/$PROBLEM.R1.H3.lean" | sha256sum -c -
+          test -z "$(git diff --name-only -- tools)"
+          python3 -I tools/lint.py "proofs/$PROBLEM.R1.H3.lean" data/catalog.json > ../results/lint.json
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the ordinary canonical child checker
+        run: |
+          set -euo pipefail
+          export OMA_FC="$PWD/formal"
+          cd canonical
+          set +e
+          /usr/bin/time -v -o ../results/resources.txt bash tools/check.sh "proofs/$PROBLEM.R1.H3.lean" ../results/verdict.json > ../results/check.log 2>&1
+          rc=$?
+          set -e
+          cat ../results/verdict.json
+          test "$rc" -eq 0
+          python3 -I - <<'PY'
+          import json, pathlib
+          v = json.loads(pathlib.Path("../results/verdict.json").read_text())
+          assert v["verdict"] == "accepted" and v["ok"] and v["type"] == "step", v
+          assert v["problem"] == "arxiv-2609.07551.R1.H3" and v["theorem"] == "OMA.solution", v
+          assert v["target"] == "OMA.R_arxiv_2609_07551_R1.H3" and v["needsReduction"] == "arxiv-2609.07551.R1", v
+          assert v["reason"] == "kernel accepted; axioms within propext, Classical.choice, Quot.sound", v
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-orthogonal-factor-step-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
