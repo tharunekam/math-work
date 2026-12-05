@@ -1,0 +1,100 @@
+name: W99 exponent-seven proof checks
+on:
+  push:
+    branches: [research/math-fleet/w99]
+    paths:
+      - 'research/math-fleet/workers/w99/assembly/Erdos1052*.lean'
+      - 'research/math-fleet/workers/w99/leaf13/candidate/*.lean'
+      - '.github/workflows/w99-exponent-seven.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    name: Check ${{ matrix.case }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - case: exponent-seven
+            folder: assembly
+            id: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2
+          - case: next-prime-13
+            folder: leaf13/candidate
+            id: Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H1.R3.H3.R2.H3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    env:
+      CANONICAL: dd6ddf0a43d7f68e563e0c11941fe4f291a36b96
+      FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+      ID: ${{ matrix.id }}
+      FOLDER: ${{ matrix.folder }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w99
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: ${{ env.CANONICAL }}
+          path: canonical
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            data
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: ${{ env.FORMAL }}
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact input and pin its toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results canonical/proofs
+          cp "evidence/research/math-fleet/workers/w99/$FOLDER/$ID.lean" "canonical/proofs/$ID.lean"
+          sha256sum "canonical/proofs/$ID.lean" > results/input.sha256
+          git -C evidence rev-parse HEAD > results/evidence-commit
+          git -C canonical rev-parse HEAD > results/canonical-commit
+          git -C formal rev-parse HEAD > results/formal-commit
+          test "$(cat results/canonical-commit)" = "$CANONICAL"
+          test "$(cat results/formal-commit)" = "$FORMAL"
+          test "$(jq -r .meta.upstreamCommit canonical/data/catalog.json)" = "$FORMAL"
+          (cd canonical && python3 -I tools/proof_checkout.py "proofs/$ID.lean" && python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json) > results/lint.json
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Restore the pinned Mathlib dependency artifacts
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          lean --version | tee ../results/lean-version
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' ../results/lean-version
+          lake exe cache get
+      - name: Run the official checker
+        working-directory: canonical
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+        run: |
+          set -euo pipefail
+          export OMA_FC="$GITHUB_WORKSPACE/formal"
+          out="$GITHUB_WORKSPACE/results"
+          rc=0
+          bash tools/check.sh "proofs/$ID.lean" "$out/verdict.json" > "$out/stdout" 2> "$out/stderr" || rc=$?
+          echo "$rc" > "$out/exit"
+          cat "$out/verdict.json"
+          test "$rc" = 0
+          jq -e '.verdict == "accepted"' "$out/verdict.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w99-${{ matrix.case }}-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
