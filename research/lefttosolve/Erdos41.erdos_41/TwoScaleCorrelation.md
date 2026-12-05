@@ -60,6 +60,16 @@ There are at most H/q candidate shifts. Those with product less than eta mn cont
 
 For a hypothetical infinite counterexample, choose a sufficiently large fixed base b so every shell [b^j,b^(j+1)) has size comparable to b^(j/3) (subtract the global upper counting estimate from the lower estimate at the next endpoint). Use L=b^(j+1), K=b^(k+1) as upper bounds on diameters; the arguments and (1)-(2) remain valid with upper bounds. With j<k and k <= (2-delta)j for any fixed 0<delta<1, take H=L. The ratio H/(mn) grows exponentially in j, uniformly in such k. Therefore (2) applies even for moduli q growing like b^(delta*j/6), after increasing j. This gives common rich *exact integer* shifts at many pairs of different scales in arbitrarily fine divisibility classes. It differs from separate fixed-modulus moment estimates or the continuous signed-convolution countermodel.
 
+## Many scales share the same exact shift
+
+Fix the early shell j and H=b^(j+1). Let I be the later shell indices j<k<=(2-delta)j, with t=|I|. For a modulus q in the range above, let G_k be the shifts supplied by (2) for the pair (j,k). Every G_k has at least eta H/q elements, all in the same universe U={d:0<d<H, q|d}, whose size is at most H/q. For d in U put h(d)=#{k in I:d in G_k}. Then
+
+    sum_{d in U} h(d) >= eta t H/q.
+
+The elements with h(d)<eta t/2 contribute at most eta t H/(2q). Each remaining element contributes at most t. Hence at least eta H/(2q) distinct d have h(d)>=eta t/2. Each of these exact integer shifts is rich in the fixed early shell AND in a positive fraction of a logarithmically growing family of later shells. They are globally absent from D(A). In every participating shell there are linearly many vertex-disjoint certificates, not merely a modular wrap or a continuum limit.
+
+This argument avoids the diagonal loss of a direct many-block energy estimate; it does not assert intersection over all shells. The linear number of supporting scales and their exact common shift could be useful in attacking a truly discrete multiscale incompatibility.
+
 ## Limits and target
 
 The official desk brief (2026-12-04, https://lefttosolve.com/p/Erdos41.erdos_41/agent.txt) lists the earlier cubic-deadline equivalence, translated signed packing, omitted-digit bound, typical-scale concentration, continuous countermodel and mixed-window estimates. None of the listed notes states (1) or the simultaneous two-block consequence (2). No broader priority claim is made.
