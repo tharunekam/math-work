@@ -1,5 +1,6 @@
 module
 
+public import FibonacciBounds
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.Data.Finset.Card
 public import Mathlib.Data.Finset.Range
@@ -8,28 +9,11 @@ public section
 namespace A154258.Multiplicity
 
 theorem fib_odd_three_mul_add_one (i : ℕ) : Odd (Nat.fib (3*i+1)) := by
-  rw [Nat.odd_iff]
-  induction i with
-  | zero => decide
-  | succ i h =>
-    let a := 3*i+1
-    change Nat.fib a % 2 = 1 at h
-    rw [show 3*(i+1)+1 = a+3 by dsimp [a]; omega]
-    have h2 : Nat.fib (a+2) = Nat.fib a + Nat.fib (a+1) := Nat.fib_add_two
-    have h3 : Nat.fib (a+3) = Nat.fib (a+1) + Nat.fib (a+2) := Nat.fib_add_two
-    omega
+  exact Nat.odd_iff.mpr (Core.odd_at_three_mul_add_one Nat.fib Nat.fib_one
+    (fun _ => Nat.fib_add_two) i)
 
-theorem fib_le_two_pow (i : ℕ) : Nat.fib i ≤ 2^i := by
-  induction i with
-  | zero => decide
-  | succ i ih =>
-    cases i with
-    | zero => decide
-    | succ i =>
-      have h := @Nat.fib_le_fib_succ i
-      have hr := @Nat.fib_add_two i
-      rw [pow_succ]
-      omega
+theorem fib_le_two_pow (i : ℕ) : Nat.fib i ≤ 2^i :=
+  Core.le_two_pow Nat.fib Nat.fib_zero Nat.fib_one (fun _ => Nat.fib_add_two) i
 
 /-- Every member of the finite family is an exact witness of the Sun equation
 at its own sum. Its ordinary Fibonacci index has fixed odd-value parity. -/
