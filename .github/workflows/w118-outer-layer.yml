@@ -1,0 +1,131 @@
+name: Check Erdős 132 outer-layer counterexample
+on:
+  push:
+    branches: [research/math-fleet/w118]
+    paths:
+      - .github/workflows/w118-outer-layer.yml
+      - research/math-fleet/workers/w118/**/*.lean
+permissions:
+  contents: read
+concurrency:
+  group: w118-outer-layer
+  cancel-in-progress: true
+jobs:
+  exact-kernel:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      PACKET: research/math-fleet/workers/w118/runs/20261205-erdos-132-outer-layer
+      TARGET: proofs/erdos-132.R2.H2.R1.H1.lean
+    steps:
+      - name: Read worker sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w118
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read exact canonical target and official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: dc4043c94f1fec2b3f2185b64e057f87d1591f49
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/catalog.json
+            /data/extra.json
+            /statements/erdos-132.lean
+            /reductions/erdos-132.R2.lean
+            /reductions/erdos-132.R2.H2.R1.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Compile canonical prerequisites and the exact proposed disproof
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/$PACKET"
+          up="$GITHUB_WORKSPACE/upstream"
+          git -C "$up" rev-parse HEAD
+          git -C "$GITHUB_WORKSPACE/evidence" rev-parse HEAD
+          mkdir -p OMAStatements OMAReductions
+          cp "$up/statements/erdos-132.lean" OMAStatements/S_erdos_132.lean
+          cp "$up/reductions/erdos-132.R2.lean" OMAReductions/R_erdos_132_R2.lean
+          cp "$up/reductions/erdos-132.R2.H2.R1.lean" OMAReductions/R_erdos_132_R2_H2_R1.lean
+          for module in OMAStatements/S_erdos_132 OMAReductions/R_erdos_132_R2 OMAReductions/R_erdos_132_R2_H2_R1; do
+            echo "+ lean -o $module.olean $module.lean"
+            lean -o "$module.olean" "$module.lean"
+          done
+          cp "$packet/Outline.lean" Outline.lean
+          lean -o Outline.olean Outline.lean
+          if [[ ! -f "$packet/$TARGET" ]]; then
+            echo "Arithmetic outline passed. The exact disproof is pending."
+            exit 0
+          fi
+          cp "$packet/$TARGET" Counterexample.lean
+          sha256sum Counterexample.lean
+          if grep -nE '\b(sorry|admit|axiom|native_decide|unsafe|sorryAx)\b' Counterexample.lean; then exit 1; fi
+          echo '+ lean -o Counterexample.olean Counterexample.lean'
+          lean -o Counterexample.olean Counterexample.lean
+          cat > ExactAudit.lean <<'LEAN'
+          import Counterexample
+          example : ¬ (OMA.R_erdos_132_R2_H2_R1.H1) := OMA.disproof
+          #print axioms OMA.disproof
+          LEAN
+          echo '+ lean ExactAudit.lean'
+          lean ExactAudit.lean | tee exact-axioms.log
+          python - <<'PYTHON'
+          from pathlib import Path
+          import re
+          message=Path('exact-axioms.log').read_text()
+          match=re.search(r"'OMA.disproof' depends on axioms:\s*\[([^\]]*)\]",message)
+          if not match or set(map(str.strip,match[1].split(','))) - {'propext','Classical.choice','Quot.sound'}:
+              raise RuntimeError(message)
+          print('Exact declaration and permitted kernel axioms verified. Exit status 0.')
+          PYTHON
+      - name: Record the official submission verdict on the untouched upstream checker
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_path="evidence/$PACKET/$TARGET"
+          if [[ ! -f "$source_path" ]]; then echo "Outline stage"; exit 0; fi
+          mkdir -p upstream/proofs
+          cp "$source_path" "upstream/$TARGET"
+          cd upstream
+          if tools/check.sh "$TARGET" "$RUNNER_TEMP/outer-layer-verdict.json"; then code=0; else code=$?; fi
+          cat "$RUNNER_TEMP/outer-layer-verdict.json"
+          echo "Official checker exit $code"
+          python - "$RUNNER_TEMP/outer-layer-verdict.json" "$code" <<'PYTHON'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          if d.get('verdict')=='accepted' and sys.argv[2]=='0': sys.exit(0)
+          if d.get('verdict')=='rejected' and 'step disproof submissions are not enabled yet; file a false-step review report' in d.get('reason',''):
+              print('Official route at this upstream revision: false-step review report.')
+              sys.exit(0)
+          raise SystemExit('Unexpected official verdict')
+          PYTHON
