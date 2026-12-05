@@ -225,3 +225,21 @@ four-point argument here specializes to integer offsets on the same
 affine line. This is an obstruction to a certificate strategy rather
 than a resolution of Erdős 1191. [Modular exponential curves in
 short boxes](https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/online/113447/product-of-subsets-of-small-intervals-and-points-on-exponential-curves-modulo-a-prime)
+
+## A shorter characteristic bound from rank loss
+
+For four hits of index diameter L≥3 the same argument gives the stronger bound
+
+    p ≤ (√2 L)^(2L−3).
+
+Use the original three-term polynomials Fₑ and Fₙ above. Write h=gcd(d,e,n). Their common roots in characteristic zero are precisely the h-th roots of unity, each of common multiplicity two by the derivative calculation. Thus the polynomial gcd has degree 2h. The Sylvester matrix of these polynomials has e+n columns and rank r=e+n−2h over the rationals: the kernel of (A,B)↦AFₑ+BFₙ, with deg A<n and deg B<e, consists of the multiples of the primitive syzygy (Fₙ/gcd,−Fₑ/gcd) by arbitrary polynomials of degree <2h. At least one r-by-r minor is a nonzero integer.
+
+Suppose p>L. The leading coefficient d stays nonzero and the factor (Tʰ−1)² still divides both polynomials. The field element G is an additional common root because Gᵈ−1=sd is nonzero. The gcd degree over the field is at least 2h+1 and the Sylvester rank falls below r. Hence p divides each of its integer r-by-r minors, in particular a nonzero one. In the row orientation of the Sylvester matrix each row is a shift of the three coefficients d,−m,m−d for m=e or n. Its Euclidean length is at most √2 m, so Hadamard bounds the minor by (√2 L)^r. Finally e<n≤L and h≥1 imply r≤2L−3. The case p≤L is immediate. For instance at offsets (0,4,31,142) the gcd degree rises from two to three modulo 33287; at (0,6,44,47) it rises from two to three modulo 281.
+
+For a single unit-affine component of coefficient D, use the least mark as anchor, the next two marks at offsets d≤D and e≤8D, and the fourth at n≤48D. This gives p≤(48√2 D)^(56D−2). Since the horizon H requires p≥2ᴴ+2, asymptotically D≥(log 2/56−o(1))H/log H. If D≥H there is nothing to check; otherwise log(48√2D)≤log H+O(1). The one-lift condition used to bound the size of the component is as above.
+
+## Sources for the obstruction method
+
+Patrick White's *Erdős Problem a Day* report on problem 44, dated July 25, 2026, records earlier resultant and characteristic computations for specific normalized Ruzsa quadruples, including {0,1,3,11} and {0,1,4,11}, and finite seeds excluded from several classical families. After removing the common trivial square (T−1)² from our polynomials for these two samples, the residual resultants are 224=2⁵·7 and 5491=17²·19. These are consistent with the earlier larger elimination integers, 2016=3²·224 and 197676=6²·5491. That prior work establishes the use of finite-field elimination for fixed seeds. The W96 calculations above apply a uniform four-point interval bound and solve the finite rank optimization for the actual packet parameters. [Earlier finite-seed results](https://www.erdosproblemaday.com/day/44-sidon-density-completion)
+
+Cinna Davis, working with GPT-6.2 Astra, gives a separate obstruction from bounded-order linear recurrence models for fixed infinite prefixes and boundedly many exceptions. Her discussion includes affine Singer, Bose–Chowla and Ruzsa sets. It gives a logarithmic bound in order three and finiteness along unbounded characteristics. It also establishes a deletion barrier for near-origin translated classical blocks and credits the far-translation construction to Krückeberg and O'Bryant. This supplies earlier qualitative and structural context for W96's quantitative finite-packet and multiple-component statements. [Davis, *Erdős–Krückeberg conjecture*, source revision f80374b](https://itsdavis.com/solved-conjectures/docs/erdos-kruckeberg-research/)
