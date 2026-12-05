@@ -14,7 +14,7 @@ variable {G : Type*} [CommGroup G] {H K : Subgroup G} {u : G}
 private theorem ratio (p q : Fiber H K u) :
     (p.val.1 : G) / q.val.1 = (p.val.2 : G) / q.val.2 := by
   rw [p.property,q.property]
-  simp [div_eq_mul_inv,mul_comm,mul_left_comm,mul_assoc]
+  exact mul_div_mul_left_eq_div (p.val.2 : G) (q.val.2 : G) u
 
 /-- Translation by one pair identifies every nonempty fiber with the intersection. -/
 def fiberEquiv (base : Fiber H K u) : Fiber H K u ≃ ↥(H ⊓ K) where
@@ -46,7 +46,7 @@ theorem exact_fiber {n m : ℕ} [NeZero n] (u : ℂˣ)
     (inhabited : Nonempty (Fiber (rootsOfUnity n ℂ) (rootsOfUnity m ℂ) u)) :
     Nat.card (Fiber (rootsOfUnity n ℂ) (rootsOfUnity m ℂ) u)=n.gcd m := by
   obtain ⟨base⟩ := inhabited
-  haveI : NeZero (n.gcd m) := ⟨(Nat.gcd_pos_of_pos_left m (Nat.pos_of_ne_zero (NeZero.ne n))).ne'⟩
+  have : NeZero (n.gcd m) := ⟨(Nat.gcd_pos_of_pos_left m (Nat.pos_of_ne_zero (NeZero.ne n))).ne'⟩
   rw [Nat.card_congr (fiberEquiv base),rootsOfUnity_inf_rootsOfUnity,Complex.card_rootsOfUnity]
 
 theorem phase_bound {n m : ℕ} [NeZero n] (u : ℂˣ) :
@@ -54,7 +54,7 @@ theorem phase_bound {n m : ℕ} [NeZero n] (u : ℂˣ) :
   classical
   by_cases h : Nonempty (Fiber (rootsOfUnity n ℂ) (rootsOfUnity m ℂ) u)
   · exact (exact_fiber u h).le
-  · haveI : IsEmpty (Fiber (rootsOfUnity n ℂ) (rootsOfUnity m ℂ) u) := ⟨fun p => h ⟨p⟩⟩
+  · have : IsEmpty (Fiber (rootsOfUnity n ℂ) (rootsOfUnity m ℂ) u) := ⟨fun p => h ⟨p⟩⟩
     simp
 
 /-- Squared distance from (1,0) to the radius-r point in direction z. -/
