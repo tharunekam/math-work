@@ -1,0 +1,3 @@
+The original exact target passed the canonical linter. The stock Lean run reached its default 200,000-heartbeat limit in the declaration `W405.extraction`, while applying the terminal-network completion at line 456. Lean then reported the missing declaration in the final wrapper. The submitted target therefore received a rejected verdict.
+
+The revised source changes the extraction goal to the definitionally equal `Dyadic G ∨ Marked G r` and grants that declaration 4,000,000 heartbeats. The module docstring addresses the original linter warning. The existing stock workflow checks this proof using the three pinned reductions and the package revisions listed in the original receipt.

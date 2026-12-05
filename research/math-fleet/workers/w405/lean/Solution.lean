@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H2_R3
 
+/-! Suppress a degree-two root in a bridgeless near-cubic graph and lift paths from the resulting marked edge. -/
+
 namespace W405
 open SimpleGraph
 open scoped Classical
@@ -392,9 +394,11 @@ private theorem triangleLengths {V : Type} {G : SimpleGraph V} {a b r x y : V}
     have len : (q.concat br).length = p.length + 2 := by simp [q,Nat.add_assoc]
     exact ⟨a,c,hc,by omega⟩
 
+set_option maxHeartbeats 4000000 in
 theorem extraction : OMA.R_Erdos64_erdos_64_R1_H1_R1_H2_R3.H1 := by
   intro V G _ _ conn r rd cub safe
   classical
+  change Dyadic G ∨ Marked G r
   by_cases hasCycle : Dyadic G
   · exact Or.inl hasCycle
   have smaller (W : Set V) (hr : r ∉ W) : Fintype.card W < Fintype.card V := by

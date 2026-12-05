@@ -1,5 +1,7 @@
 import OMAReductions.R_Erdos64_erdos_64_R1_H1_R1_H2_R3
 
+/-! Suppress a degree-two root in a bridgeless near-cubic graph and lift paths from the resulting marked edge. -/
+
 namespace W405
 open SimpleGraph
 open scoped Classical
