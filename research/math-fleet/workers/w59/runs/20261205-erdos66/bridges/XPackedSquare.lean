@@ -60,10 +60,15 @@ theorem packed_square_digit (S : Finset ℕ) (B n : ℕ) (hB : S.card < B) :
       packedSupport S B ^ 2 = ∑ p ∈ S ×ˢ S, B ^ (p.1 + p.2) := by
         simp only [packedSupport, pow_two, Finset.sum_product, pow_add,
           Finset.sum_mul, Finset.mul_sum]
+        apply Finset.sum_congr rfl
+        intro x _
+        apply Finset.sum_congr rfl
+        intro y _
+        exact Nat.mul_comm _ _
       _ = _ := by
         have h := Finset.sum_fiberwise_of_maps_to' (g := fun p : ℕ × ℕ => p.1 + p.2)
           maps (fun i => B ^ i)
-        simpa only [Finset.sum_const, nsmul_eq_mul, fiber] using h.symm
+        simpa [Finset.sum_const, nsmul_eq_mul, fiber] using h.symm
   have hsmall (i : ℕ) : sumRep (S : Set ℕ) i < B := by
     rw [sumRep_finset_row]
     exact lt_of_le_of_lt (Finset.card_filter_le _ _) hB
