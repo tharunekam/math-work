@@ -43,14 +43,24 @@ theorem main : H1 → H2 → OMA.R_arxiv_2609_07551_R1.H2 := by
         obtain ⟨az, bz⟩ := hz y hy
         obtain ⟨aw, bw⟩ := hw y hy
         constructor
-        · rw [map_add, az, aw, zero_add]
+        · ext u v : 2
+          change ((fderiv ℝ B y) (z + w)) u v = 0
+          rw [map_add]
+          change ((fderiv ℝ B y) z) u v + ((fderiv ℝ B y) w) u v = 0
+          simpa only [az, aw, ContinuousLinearMap.zero_apply] using
+            (zero_add (0 : Space d))
         · intro l v
           rw [map_add, ContinuousLinearMap.add_apply, bz l v, bw l v, zero_add]
       smul_mem' := by
         intro c z hz y hy
         obtain ⟨az, bz⟩ := hz y hy
         constructor
-        · rw [map_smul, az, smul_zero]
+        · ext u v : 2
+          change ((fderiv ℝ B y) (c • z)) u v = 0
+          rw [map_smul]
+          change c • (((fderiv ℝ B y) z) u v) = 0
+          simpa only [az, ContinuousLinearMap.zero_apply] using
+            (smul_zero c : c • (0 : Space d) = 0)
         · intro l v
           rw [map_smul, ContinuousLinearMap.smul_apply, bz l v, smul_zero]
     }
