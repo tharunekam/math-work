@@ -8,7 +8,7 @@ namespace MathFleet.W104.AffineIntersection
 over a finite field of characteristic two. The Frobenius specialization
 identifies the right side as Q - 2^g. This is an auxiliary research theorem,
 not a solution of the registered universal problem. -/
-theorem kernel_excess_count (F : Type*) [Field F] [Fintype F]
+theorem kernel_excess_count (F : Type*) [Field F] [Fintype F] [DecidableEq F]
     (sigma : F → F) (hzero : sigma 0 = 0) (hone : sigma 1 = 1)
     (hchar : ∀ x : F, x + x = 0) :
     (∑ a : F, (Finset.univ.filter (fun u : F =>
@@ -54,7 +54,7 @@ theorem kernel_excess_count (F : Type*) [Field F] [Fintype F]
       let a0 : F := (u ^ 2 + sigma u) / (u + sigma u)
       have ha0 : a0 * (u + sigma u) = u ^ 2 + sigma u := by
         dsimp [a0]
-        field_simp
+        exact div_mul_cancel₀ _ hc
       have hp (a : F) : P a u ↔ a = a0 := by
         change (u ≠ 0 ∧ u ≠ 1 ∧ a * (u + sigma u) = u ^ 2 + sigma u) ↔ a = a0
         constructor
