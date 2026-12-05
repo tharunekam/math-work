@@ -131,7 +131,7 @@ private theorem word_value (k : Nat) :
   simp only [word,append_value,List.length_replicate,repeated_value,value,Nat.one_mul,hp]
   change 2*(R+(9*R+1)*(6+10*(5*R)))=(3+30*R)*(3+30*R+1)
   simp only [Nat.mul_add,Nat.add_mul,Nat.mul_one,Nat.one_mul]
-  simp only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+  simp only [Nat.mul_left_comm,Nat.mul_comm]
   omega
 
 private def gap (a b : Nat) : Nat := ((a:Int)-(b:Int)).natAbs
@@ -146,7 +146,7 @@ private theorem edges_rep (a k : Nat) (t : List Nat) :
   | succ k ih =>
     simp only [List.replicate_succ,List.cons_append,edgeSum,ih,Nat.pow_succ]
     simp only [gap,Int.sub_self,Int.natAbs_zero,Nat.zero_add]
-    simp only [Nat.mul_assoc,Nat.mul_left_comm,Nat.mul_comm]
+    simp only [Nat.mul_assoc,Nat.mul_comm]
 
 private theorem word_edges (k : Nat) :
     edgeSum 1 (List.replicate k 1 ++ (6::List.replicate (k+1) 5))=15*10^k := by
@@ -188,7 +188,9 @@ theorem sharp_word_output (k : Nat) :
     decimalDifference (n*(n+1)/2)=15*10^k := by
   dsimp only
   have hw:=word_value (k+1)
-  have hp : ((10^(k+2)-1)/3)*(((10^(k+2)-1)/3)+1)/2 = value (word (k+1)) := by omega
+  have hp : ((10^(k+2)-1)/3)*(((10^(k+2)-1)/3)+1)/2 = value (word (k+1)) := by
+    rw [← hw]
+    omega
   rw [hp]
   change decimalDifference (value (List.replicate (k+1) 1 ++ (6::List.replicate (k+1) 5)))=_
   rw [List.replicate_succ (n:=k) (a:=1),List.cons_append,decimal_word]
@@ -205,7 +207,7 @@ theorem classify_sharp_family (k : Nat) (hk : 0<k) :
   | zero => omega
   | succ k =>
     cases k with
-    | zero => exact iff_of_true ⟨0,by decide⟩ (Or.inl rfl)
+    | zero => exact iff_of_true ⟨0,by change decimalDifference 6=0; simp [decimalDifference]⟩ (Or.inl rfl)
     | succ k =>
       simp only
       rw [sharp_word_output k,triangular_fifteen_pow_ten]
