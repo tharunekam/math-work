@@ -64,7 +64,17 @@ def run(data,work,source,expected,template_path=None,generator=None,cosets=None,
     env=dict(os.environ)
     if template_path:env['W102_CANONICAL_TEMPLATE_BANK']=str(template_path)
     subprocess.run(['node','--max-semi-space-size=2',source,inputs/'labels.bin',result,data,generator,mask_dir or data,cosets,work,work],env=env,check=True)
-    if expected is not None and read(result)!=read(expected):raise ValueError('Full surviving tables or conditional projection differ')
+    def canonical(obj):
+        if isinstance(obj,list):return [canonical(x) for x in obj]
+        if not isinstance(obj,dict):return obj
+        normalized={k:canonical(v) for k,v in obj.items() if k!='bitmask_zlib_base64'}
+        if 'bitmask_zlib_base64' in obj:
+            content=decompress(b64decode(obj['bitmask_zlib_base64'],validate=True))
+            if len(content)!=597872 or sha256(content).hexdigest()!=obj['bitmask_sha256']:
+                raise ValueError('Invalid decompressed signed-cell bitmap')
+        return normalized
+    if expected is not None and canonical(read(result))!=canonical(read(expected)):
+        raise ValueError('Full surviving tables or conditional projection differ')
     r=read(result)['nonnative_and_native_projection']
     print(json.dumps({'signed_tables':[m['remaining_tables'] for m in read(result)['models']],'hole_850_totals':r['distinct_surviving_totals_D850'],'new_conditional_cells':r['common_delta']['cells'],'raw_delta_sha256':r['common_delta']['bitmask_sha256']}))
 
