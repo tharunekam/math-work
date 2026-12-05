@@ -1,0 +1,106 @@
+{
+  "scope": "The three modules listed below compiled and passed their individual axiom audits. The aggregate experimental job also tested other modules and had conclusion failure.",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47497604135",
+  "job_id": 145604134739,
+  "job_conclusion": "failure",
+  "commit": "636613892caf1579405dc9c044abe70bdf6a695f",
+  "lean": {
+    "command": [
+      "lean",
+      "--version"
+    ],
+    "exit": 0,
+    "output": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n"
+  },
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "files": {
+    "W69Projection.lean": {
+      "sha256": "dd642e81dcf88efc69b54aa7bb9957e9f46cf919b012a793db9889e10cfe06c1",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Projection.olean",
+          "W69Projection.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Projection.recover' depends on axioms: [propext, Quot.sound]\n"
+      },
+      "passed": true
+    },
+    "W69Circuit.lean": {
+      "sha256": "c81298011d07b752aef77724958cbfe17545a72bf3a44af739ee0cf9347cd4a1",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Circuit.olean",
+          "W69Circuit.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Circuit.ncard_le_wires' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    },
+    "W69Minkowski.lean": {
+      "sha256": "73b9ac85b31a16170880513c48bc44fe756d2297317b33cc68841b7ab0820e1f",
+      "compile": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean -o \"$1\" \"$2\"",
+          "check",
+          "W69Objects/W69Minkowski.olean",
+          "W69Minkowski.lean"
+        ],
+        "exit": 0,
+        "output": ""
+      },
+      "audit": {
+        "command": [
+          "lake",
+          "env",
+          "bash",
+          "-c",
+          "export LEAN_PATH=\"$PWD/W69Objects${LEAN_PATH:+:$LEAN_PATH}\"; exec lean W69Audit.lean"
+        ],
+        "exit": 0,
+        "output": "'W69Minkowski.ncard_le_alternatives' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "passed": true
+    }
+  }
+}
