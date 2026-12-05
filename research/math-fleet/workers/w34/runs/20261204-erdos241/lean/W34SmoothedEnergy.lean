@@ -55,7 +55,7 @@ theorem energy_budget {A : Finset G} (hB3 : IsB3 A) {w : G → ℝ}
       intro x hx
       ring
     _ = (2*S)*(∑ x : G, v x)+c*(∑ x : G, v x*v x) := by
-      rw [Finset.sum_add_distrib, Finset.mul_sum, Finset.mul_sum]
+      simp only [Finset.sum_add_distrib, ← Finset.mul_sum]
     _ = _ := by rw [hv,hd]; dsimp only [S,c]; ring
 
 theorem smoothed_energy_bound {A : Finset G} (hB3 : IsB3 A) (hne : A.Nonempty)

@@ -107,7 +107,9 @@ theorem signed_eq_fiber (A : Finset G) (x : G) :
       · intro hx
         rw [← hx]
         abel
-    simp only [heq]
+    by_cases hs : a+b-c=x
+    · rw [if_pos (heq.mpr hs),if_pos hs]
+    · rw [if_neg (fun h' => hs (heq.mp h')),if_neg hs]
   rw [h, ← Finset.sum_filter]
   simp [T,tripleFiber]
 

@@ -42,7 +42,7 @@ theorem density_numeric {k f θ R M : ℝ} (hk : 6 ≤ k) (hθ : 0 ≤ θ) (hR :
 theorem proper_four_two_count_bound {A : Finset ℕ} (hB3 : IsB3 A) (t : ℤ) :
     48 * ((blocks A t).card : ℝ) ≤ (72/37 : ℝ) * (A.card : ℝ)^3 := by
   by_cases h0 : (blocks A t).card = 0
-  · rw [h0]
+  · rw [h0, Nat.cast_zero, mul_zero]
     positivity
   have hnon : (blocks A t).Nonempty := Finset.card_pos.mp (by omega)
   obtain ⟨B₀, hB₀⟩ := hnon

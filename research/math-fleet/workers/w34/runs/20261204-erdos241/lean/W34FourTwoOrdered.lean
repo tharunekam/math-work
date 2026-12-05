@@ -73,7 +73,11 @@ theorem mem_goodSix_of_distinct {A : Finset ℕ} {t : ℤ} {p : Six}
     apply mem_blocks.mpr
     change P ⊆ A ∧ Q ⊆ A ∧ P.card = 4 ∧ Q.card = 2 ∧ Disjoint P Q ∧
       ((P.sum id : ℕ) : ℤ) - ((Q.sum id : ℕ) : ℤ) = t
-    refine ⟨by simp [P,ha,hb,hc,hd], by simp [Q,hu,hv], ?_, Finset.card_pair huv, ?_, ?_⟩
+    have hPsub : P ⊆ A := Finset.insert_subset_iff.mpr ⟨ha,
+      Finset.insert_subset_iff.mpr ⟨hb,Finset.insert_subset_iff.mpr ⟨hc,
+        Finset.singleton_subset_iff.mpr hd⟩⟩⟩
+    have hQsub : Q ⊆ A := Finset.insert_subset_iff.mpr ⟨hu,Finset.singleton_subset_iff.mpr hv⟩
+    refine ⟨hPsub, hQsub, ?_, Finset.card_pair huv, ?_, ?_⟩
     · simp [P,hab,hac,had,hbc,hbd,hcd]
     · apply Finset.disjoint_left.mpr
       intro x hx hy

@@ -18,7 +18,6 @@ theorem kernel_debit (m H T : ℝ) (d : ℤ) (hm : 0≤ m) (hH : 0<H)
   have hq : kernel m H d * (2*H+y) = 4*m*H := by
     exact div_mul_cancel₀ _ (ne_of_gt hden)
   have he := congrArg (fun w : ℝ => (3*H+T)*w) hq
-  dsimp only at he
   have hp := mul_nonneg (mul_nonneg hm hy) (sub_nonneg.mpr hd)
   change 2*m*y + (3*H+T)*kernel m H d ≤ 2*m*(3*H+T)
   apply (mul_le_mul_iff_of_pos_right hden).mp

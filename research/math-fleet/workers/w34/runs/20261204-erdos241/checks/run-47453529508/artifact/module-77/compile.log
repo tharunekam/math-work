@@ -1,0 +1,17 @@
+/home/runner/work/_temp/w34-lean-exdxxhap/W34SmoothedEnergy.lean:57:53: error: unsolved goals
+G : Type u_1
+inst✝² : AddCommGroup G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+A : Finset G
+hB3 : IsB3 A
+w : G → ℝ
+hw : ∀ (x : G), 0 ≤ w x
+v : G → ℝ := forward A w
+d : G → ℝ := diff A w
+S : ℝ := ∑ x, w x
+c : ℝ := 2 * ↑A.card - 2
+hc : ∀ (x : G), forward A d x ≤ 2 * S + c * v x
+hv : ∑ x, v x = ↑A.card * S
+hd : ∑ x, v x * v x = overlap A w
+⊢ ∑ x, (∑ i, 2 * w i) * v x + ∑ x, c * (v x * v x) = ∑ i, (∑ i, 2 * w i) * v i + c * ∑ x, v x * v x
