@@ -1,0 +1,90 @@
+name: Bind every realised nine-site extension of the 111 retained roots
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/kept-six-binding-release.json
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w50-kept-six-final-binding
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  bound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        first: [5359, 5377, 5396, 5415, 5434, 5452]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean 4.33.1 compiler
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify and archive every unconditional root and its arithmetic interval
+        env:
+          FIRST: ${{ matrix.first }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python "$CERTIFICATES/bind_retained_six.py" chunk "$CERTIFICATES/kept-six-binding-release.json" packet --first "$FIRST" | tee checked-kernel.log
+          cp checked-kernel.log "packet/checked/interval-$FIRST-kernel.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-retained-bound-${{ matrix.first }}
+          path: packet/checked/
+          retention-days: 21
+          if-no-files-found: error
+  classification:
+    needs: bound
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean 4.33.1 compiler
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-retained-bound-*
+          path: bound
+          merge-multiple: true
+      - name: Prove the inclusive classification for all 111 retained roots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python "$CERTIFICATES/bind_retained_six.py" aggregate "$CERTIFICATES/kept-six-binding-release.json" packet --bound-input bound | tee all-111-kernel.log
+          cp all-111-kernel.log packet/checked/all-111-kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kept-six-classification
+          path: packet/checked/
+          retention-days: 21
+          if-no-files-found: error
