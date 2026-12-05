@@ -34,6 +34,22 @@ Set $\alpha=1/20+\epsilon$ with $0<\epsilon<\delta$. For $u$ in the needed range
 
 Every prime in these translated windows is odd. Choosing a box family of the required shift parity for each of the two input parities therefore requires no prime progression theorem. The same sieve and incidence bounds give the stated $\gg H$ inputs and $\gg m$ matched primes for each parity.
 
+## Decimal classes at the ordinary-prime threshold
+
+The exponent $1/20+\delta$ also holds for all fixed binary–quinary moduli and all residues, with a restriction on one of the two index bands. Use an ordinary Fibonacci band with upper exponent strictly below $1/20+\delta$, and any separated larger squared-Fibonacci band with upper exponent strictly below one. Thus $F_s=o(H)$, while $F_t^2$ may be much larger than $H$. For prescribed $q=2^a5^b$ and the input parity lift $r\bmod M$, take squared indices $t$ with $F_t\equiv r\bmod2$. Such $t$ exist in every three consecutive indices, from the Fibonacci recurrence modulo 2. The [binary–quinary Fibonacci residue proof](DECIMAL-MATCHING.md) gives an index for every odd target modulo $M$; periodicity repeats that value within every block of $\pi_F(M)\le6M$ consecutive ordinary indices.
+
+For each candidate squared index $t$ and each dyadic subwindow of width $h\asymp H$, take a common bulk prime interval $(y-F_t^2,y-F_t^2+h/2]$. Jia's exceptional-set argument above supplies $\gg h/m$ primes there, simultaneously for all these $O(m)$ translations and $O(m)$ widths. All of them give inputs in the full window after adding $F_t^2$ and any allowed $F_s$, for $X$ sufficiently large. Choose a reduced class $a_t\bmod M$ containing at least a $1/\varphi(M)$ fraction of those primes. The choice may depend on $t$ and on the window. Since $a_t$ is odd and $F_t$ has the input parity, $r-a_t-F_t^2$ is odd. Every ordinary-index interval of length $6M$ therefore has some $s$ with $F_s\equiv r-a_t-F_t^2\bmod M$. This supplies $\gg H/(\varphi(M)m)$ primes for that selected pair in the needed congruence class of inputs. In particular, selecting one such pair per full product of two $6M$-term index intervals supplies the first moment of the concentration argument with box parameter $6M$.
+
+For every fixed binary–quinary modulus the result is $\gg_q H/q$ inputs per residue and compatible parity, each with $\gg_q\log X$ matched prime witnesses in every $H\ge X^{1/20+\delta}$ up to $X$, off $O_L(X/m^L)$ starting points. Arbitrarily large fixed sublinear deficit exponents are possible through the larger squared term. The common bulk restricts only the ordinary term. The same starting set works simultaneously across these moduli, since the applications of Jia involve no modulus.
+
+Quantitatively let any fixed $\eta>0$ be given and take all $q=2^a5^b\le m^{1/4-\eta}$. The relative singular-weight error for the selected family is then $O((6M)^4\log(2m)/m)=o(1)$. Also $M/\varphi(M)$ is bounded by $5/2$. The remaining argument of the [concentration proof](MATCHING-CONCENTRATION.md), using its unrestricted sieve upper bounds for the selected edges, gives uniformly
+\[
+ \gg {H\over M\log(2M)}
+ \quad\text{inputs with}\quad
+ \gg {M\over\varphi(M)}\,{m\over M^2}
+\]
+matched witnesses. Thus all prescribed terminal strings modulo $10^j\le m^{1/4-\eta}$ are included. The ordinary prime supply in each bulk and numerical constants remain independent of the modulus.
+
 ## An almost-all-moduli extension
 
 For fixed $\rho>0$ with $1/15+2\rho+\delta<1$, the progression transfer holds on $Q<q\le2Q$, $Q\le X^\rho$, for all $X^{1/15+2\rho+\delta}\le H\le X$. Union over shifts and widths while retaining the modulus coordinate. At most $O_T(QX/m^T)$ pairs $(q,y)$ fail the simultaneous prime supply; for odd $q$ also discard $(q,y)$ when $(2q,y)$ fails. The sieve still has $\log(H/q)\asymp_\delta m$. Intersect with the density-one good-modulus set from [the concentration theorem](MATCHING-CONCENTRATION.md). Off $o(Q)$ moduli, after discarding at most $O_L(X/m^L)$ starts for each retained modulus, the conclusion there holds with $K=\lceil(\log\log\log m)^2\rceil$ in place of the full prime-factor count. Markov applied to the pair exceptional count justifies this last separate-modulus formulation.
