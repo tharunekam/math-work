@@ -2,14 +2,14 @@ import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {inflateSync,deflateSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
-function coordinates(){
+export function coordinates(){
  const n=2187,add=new Int16Array(n*n),neg=new Int16Array(n),rep=new Int16Array(n);
  for(let x=0;x<n;x++)for(let y=0;y<n;y++)add[x*n+y]=(x+y)%3+3*add[Math.floor(x/3)*n+Math.floor(y/3)];
  const plus=(x,y)=>add[x*n+y];for(let x=0;x<n;x++){neg[x]=plus(x,x);rep[x]=Math.min(x,neg[x]);}
  const minus=(x,y)=>plus(x,neg[y]),axis=(x,y)=>rep[minus(x,y)];
  return {plus,minus,axis,rep,neg};
 }
-function originalSigns(catalogue,A){
+export function originalSigns(catalogue,A){
  const {plus,axis}=A,values=new Map([[1,0]]);
  const enc=v=>v.reduce((a,b)=>3*a+b,0);
  for(const [i,j,k] of catalogue.specification){
