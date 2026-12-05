@@ -1,7 +1,8 @@
 // Run with Node.js: node rooted_14_frontiers_20_22.mjs
-// The order of a row is its one-based rank order.
+// An optional JSON file supplies further cases. Rank is one-based.
+import { readFileSync } from 'node:fs';
 const root = [0, 1, 4, 26, 38, 83, 126, 300, 393, 546, 769, 1007, 1297, 1566];
-const cases = [
+const defaultCases = [
   { rank: 20, numerator: 7330, denominator: 6859, special: [],
     tail: [2704, 4347, 4979, 6088, 7330, 8483] },
   { rank: 21, numerator: 10704, denominator: 9261,
@@ -68,6 +69,7 @@ function search(deadlines, special = null) {
   return { levels, terminal };
 }
 
+const cases = process.argv[2] ? JSON.parse(readFileSync(process.argv[2], 'utf8')) : defaultCases;
 for (const item of cases) {
   const { rank, numerator, denominator, tail, special } = item;
   const deadline = (i, strict) => Math.floor((numerator * i**3 - Number(strict)) / denominator);
@@ -76,15 +78,15 @@ for (const item of cases) {
   const inclusive = ranks.map(i => deadline(i, false));
   const exactStrict = search(strict);
   const exactInclusive = search(inclusive);
-  const relaxedStrict = search(strict, new Set());
-  const sparseStrict = special.length ? search(strict, new Set(special)) : relaxedStrict;
-  if (exactStrict.terminal.length || sparseStrict.terminal.length) throw Error("Unexpected strict leaf");
+  const relaxedStrict = special === null ? null : search(strict, new Set());
+  const sparseStrict = special?.length ? search(strict, new Set(special)) : relaxedStrict;
+  if (exactStrict.terminal.length || sparseStrict?.terminal.length) throw Error("Unexpected strict leaf");
   if (JSON.stringify(exactInclusive.terminal) !== JSON.stringify([tail])) throw Error("Unexpected equality leaves");
   const row = [...root, ...tail];
   if (row.some((x, j) => x > deadline(j+1, false))) throw Error("Missed deadline");
   const triples = checkTriples(row);
   console.log(JSON.stringify({rank, numerator, denominator, strict, inclusive, triples,
     exactStrictLevels: exactStrict.levels, inclusiveLevels: exactInclusive.levels,
-    oneCopyStrictLevels: relaxedStrict.levels, sparseStrictLevels: sparseStrict.levels,
+    oneCopyStrictLevels: relaxedStrict?.levels, sparseStrictLevels: sparseStrict?.levels,
     sparseKeys: special, uniqueTail: tail}));
 }
