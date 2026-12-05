@@ -45,6 +45,6 @@ theorem critical_tendsto :
   calc
     _ ≤ ((t : ℝ)+3)^3 := by exact_mod_cast hncard
     _ ≤ ((2/L) * Real.log n)^3 := by gcongr
-    _ = _ := by norm_num [mul_pow] <;> ring
+    _ = _ := by norm_num [mul_pow]
 
 end W69Cubic

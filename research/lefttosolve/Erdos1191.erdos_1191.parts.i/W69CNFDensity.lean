@@ -58,6 +58,6 @@ theorem critical_tendsto_of_padded_grammar {V : Type*} [Fintype V] {b : ℕ}
   calc
     _ ≤ (K : ℝ)*((t : ℝ)+2)^3 := by exact_mod_cast ht3
     _ ≤ (K : ℝ)*((2/L)*Real.log x)^3 := by gcongr
-    _ = _ := by norm_num [mul_pow] <;> ring
+    _ = _ := by norm_num [mul_pow]; ring
 
 end W69CNF

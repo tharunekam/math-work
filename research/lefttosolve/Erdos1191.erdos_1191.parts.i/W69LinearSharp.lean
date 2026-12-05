@@ -10,11 +10,19 @@ open W69Cubic (mark)
 
 private inductive State where
   | start | outer | middle
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+private instance : Fintype State where
+  elems := {.start, .outer, .middle}
+  complete s := by cases s <;> decide
 
 private inductive Rule where
   | start | outerLoop | innerLoop | enter
-  deriving DecidableEq, Fintype
+  deriving DecidableEq
+
+private instance : Fintype Rule where
+  elems := {.start, .outerLoop, .innerLoop, .enter}
+  complete r := by cases r <;> decide
 
 private def encode (w : List ℕ) : List (Fin 3) :=
   w.map (fun d => ⟨d % 3, Nat.mod_lt _ (by decide)⟩)
@@ -108,6 +116,10 @@ private theorem canonical (a b : ℕ) :
   unfold W69Padded.canonical encode
   rw [W69Cubic.canonical_digits]
 
+private theorem mark_pos (a b : ℕ) : 0 < mark a b 0 := by
+  rw [W69Cubic.mark_eq]
+  positivity
+
 /-- The example is recognized by a finite linear grammar in canonical base three. -/
 theorem recognized : ∃ (V T R : Type) (_ : Fintype V) (_ : Fintype T) (_ : Fintype R)
     (G : W69Linear.Grammar V T R 3), ∀ w, W69Linear.Generates G G.start w ↔
@@ -116,10 +128,11 @@ theorem recognized : ∃ (V T R : Type) (_ : Fintype V) (_ : Fintype T) (_ : Fin
   constructor
   · intro h
     obtain ⟨a,b,rfl⟩ := sound h
-    exact ⟨mark a b 0, ⟨a,b,rfl⟩, by rw [W69Cubic.mark_eq]; positivity, (canonical _ _).symm⟩
-  · rintro ⟨_,⟨a,b,rfl⟩,_,rfl⟩
-    rw [canonical]
-    exact complete _ _
+    exact ⟨mark a b 0, ⟨a,b,rfl⟩, mark_pos a b, (canonical _ _).symm⟩
+  · rintro ⟨x,hx,_,hw⟩
+    obtain ⟨a,b,hab⟩ : ∃ a b, x = mark a b 0 := hx
+    rw [hw, hab, canonical]
+    exact complete a b
 
 /-- At these cutoffs the set contains an entire square of distinct marks. -/
 theorem quadratic_lower (t : ℕ) :
@@ -143,7 +156,7 @@ theorem quadratic_lower (t : ℕ) :
     have hlt := (W69Cubic.mark_lt_cutoff a b 0 (2*t)).mpr (by omega)
     rw [show 12*(2*t)+6 = 24*t+6 by omega] at hlt
     change mark a b 0 ∈ family ∧ 1 ≤ mark a b 0 ∧ mark a b 0 ≤ _
-    exact ⟨⟨a,b,rfl⟩,by rw [W69Cubic.mark_eq]; positivity,by omega⟩
+    exact ⟨⟨a,b,rfl⟩, Nat.succ_le_of_lt (mark_pos a b), by omega⟩
   rw [← card, ← Set.ncard_coe_finset]
   exact Set.ncard_le_ncard sub ((Set.finite_Icc _ _).subset Set.inter_subset_right)
 
