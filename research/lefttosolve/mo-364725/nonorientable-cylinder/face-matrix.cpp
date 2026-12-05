@@ -2,9 +2,11 @@
 #include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <fstream>
 #include <iostream>
 #include <map>
 #include <numeric>
+#include <random>
 #include <set>
 #include <string>
 #include <utility>
@@ -71,6 +73,7 @@ struct Poset {
 };
 struct Entry {Ridge row;int32_t column;};
 Ridge omit(const Top& t,int d){Ridge r{};for(int i=0,k=0;i<6;i++)if(i!=d)r[k++]=t[i];return r;}
+#ifndef W112_MODEL_ONLY
 struct SignedDSU {
  vector<int> parent,size,sgn;vector<bool> twisted;
  explicit SignedDSU(int n):parent(n),size(n,1),sgn(n,1),twisted(n){iota(parent.begin(),parent.end(),0);}
@@ -103,10 +106,15 @@ int main(int argc,char**argv){
  sort(all.begin(),all.end(),[](const Entry& x,const Entry& y){return x.row<y.row;});
  auto runs=[&](auto fn){for(size_t i=0;i<all.size();){size_t j=i+1;while(j<all.size()&&all[i].row==all[j].row)j++;fn(i,j);i=j;}};
  SignedDSU d(top.size());int64_t nrows=0,forest=0;map<int,int64_t> degrees;
+ vector<int> order;
  runs([&](size_t i,size_t j){
    nrows++;degrees[j-i]++;
-   if(j==i+2){int a=all[i].column,b=all[i+1].column;forest+=d.join(abs(a)-1,abs(b)-1,(a<0)==(b<0)?-1:1);}
+   if(j==i+2)order.push_back(i);
  });
+ const unsigned seed=argc>2?stoul(argv[2]):0;
+ if(seed){mt19937 rng(seed);for(size_t i=order.size();i>1;i--){const size_t j=uint64_t(rng())*i>>32;swap(order[i-1],order[j]);}}
+ vector<int> forestRows;
+ for(int i:order){int a=all[i].column,b=all[i+1].column;if(d.join(abs(a)-1,abs(b)-1,(a<0)==(b<0)?-1:1)){forest++;forestRows.push_back(i);}}
  map<int,int> id;vector<int> sizes;int twisted=0;
  for(unsigned j=0;j<top.size();j++){int q=d.find(j);if(!id.count(q)){id[q]=id.size();sizes.push_back(d.size[q]);twisted+=d.twisted[q];}}
  map<Sparse,Ridge> compressed;
@@ -117,13 +125,14 @@ int main(int argc,char**argv){
    for(auto [k,x]:v)if(x){if(!first)first=x>0?1:-1;z.push_back({k,first*x});}
    if(!z.empty())compressed.try_emplace(z,all[i].row);
  });
+ vector<Ridge> extras;
  vector<bool> fixed(sizes.size());unsigned units=0;bool changed;
  do {
    changed=false;
    for(const auto& [row,physical]:compressed){
      int count=0,key=-1,value=0;
      for(auto [c,x]:row)if(!fixed[c]){count++;key=c;value=x;}
-     if(count==1&&abs(value)==1){fixed[key]=true;units++;changed=true;}
+     if(count==1&&abs(value)==1){fixed[key]=true;units++;changed=true;extras.push_back(physical);}
    }
  }while(changed);
  map<Sparse,Ridge> remaining;
@@ -132,11 +141,25 @@ int main(int argc,char**argv){
    for(auto [c,x]:z)if(!fixed[c]){if(!s)s=x>0?1:-1;u.push_back({c,x*s});}
    if(!u.empty())remaining.try_emplace(u,face);
  }
- cout<<"{\"apex\":"<<apex<<",\"f\":";array_json(p.f);
+ cout<<"{\"seed\":"<<seed<<",\"apex\":"<<apex<<",\"f\":";array_json(p.f);
  cout<<",\"total_top\":"<<p.top.size()<<",\"apex_unit\":"<<reserved.size()<<",\"remaining_top\":"<<top.size()<<",\"incidences\":"<<all.size()<<",\"nonzero_rows\":"<<nrows;
  cout<<",\"degrees\":{";bool first=true;for(auto [k,n]:degrees){if(!first)cout<<",";cout<<'"'<<k<<"\":"<<n;first=false;}cout<<"}";
  cout<<",\"forest\":"<<forest<<",\"sheets\":"<<sizes.size()<<",\"twisted_sheets\":"<<twisted<<",\"distinct_compressed_rows\":"<<compressed.size()<<",\"unit_sheet_pivots\":"<<units<<",\"residual_rank_required\":"<<sizes.size()-units<<",\"residual_row_types\":"<<remaining.size();
  cout<<",\"remaining_components\":[";first=true;for(unsigned c=0;c<sizes.size();c++)if(!fixed[c]){if(!first)cout<<",";cout<<"["<<c<<","<<sizes[c]<<"]";first=false;}cout<<"]";
  cout<<",\"remaining_rows\":[";first=true;for(const auto& [row,face]:remaining){if(!first)cout<<",";cout<<"[";bool f=true;for(auto [c,x]:row){if(!f)cout<<",";cout<<"["<<c<<","<<x<<"]";f=false;}cout<<"]";first=false;}cout<<"]}\n";
  if(forest+sizes.size()!=top.size())abort();
+ if(argc>3) {
+   if(units!=sizes.size()||apex<0)return 3;
+   ofstream out(argv[3],ios::binary);if(!out)return 4;
+   auto little=[&](unsigned x,unsigned n){for(unsigned k=0;k<n;k++)out.put((x>>(8*k))&255);};
+   out.write("W112UNIT",8);little(apex,4);little(reserved.size(),4);little(forestRows.size(),4);little(extras.size(),4);
+   auto append=[&](const Ridge& r){for(auto v:r)little(v,2);};
+   for(const auto& r:reserved)append(r);
+   for(auto i:forestRows)append(all[i].row);
+   for(const auto& r:extras)append(r);
+   if(!out)return 5;
+ }
+ return 0;
 }
+
+#endif
