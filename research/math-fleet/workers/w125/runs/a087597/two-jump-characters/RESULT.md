@@ -33,8 +33,16 @@ The zero column can also be seen directly. Require `e` positive even and `u≡2 
 * At odd widths in this class, `w≡3 mod 6`. The residue `3ʷ−1≡5 mod 7` is a nonresidue, so reciprocity gives `(7/s)=+1`. All nine sizes now have character +1 modulo `s`.
 * At even widths in the class, either seven divides `s` (density `7/8` conditional on the other data), or seven is a unit with character +1 (conditional density `1/16`). In the first case an unequal pair involving seven fails the unit test. Every remaining size has character +1.
 
+This gives `(1/24)·(1/2)·(1+15/16)=31/768`. The previous equal-progression theorem excludes equal pairs at every width, and a single change of either sign is also impossible. [Equal changes](../cyclic-turns/EQUAL_PROGRESSION.md)
+
 In the one-pair column the unique surviving pair is either `{3,9}` or `{6,9}`, each on a set of density `31/256`. Suppose a registered H2 word at one of those widths had exactly two rises and exactly two falls. Every change would be divisible by three and the jump of nine would visit both zero and nine, so all its digits would lie in `{0,3,6,9}`. That entire alphabet is excluded by the independent forced-rotation theorem. Thus, over the union of the zero- and one-pair columns, of density **217/768**, every registered upper word must have at least five nonzero cyclic changes. This last step uses the H2 coefficient conditions in the forced-rotation theorem. [Forced four-digit alphabets](../upper-word-graph/SQUARE_RESIDUES.md)
 
-This gives `(1/24)·(1/2)·(1+15/16)=31/768`. The previous equal-progression theorem excludes equal pairs at every width, and a single change of either sign is also impossible. [Equal changes](../cyclic-turns/EQUAL_PROGRESSION.md)
+## A forced rotation when both signs have the same two sizes
+
+More generally, suppose the rises and falls both have the same two unequal sizes `a,b`. Label the two rising positions `i,j` by the sizes `a,b`, and label the falling positions `k,l` in the same order. Then **`j−i≡l−k mod w`**. Equivalently, the two labeled falling positions are a single cyclic translate of the two labeled rising positions.
+
+Indeed `s` divides both `a10ⁱ+b10ʲ` and `a10ᵏ+b10ˡ`. With the reduced modulus `t=s/gcd(s,gcd(a,b))` the two reduced coefficients are units. Dividing the two congruences gives `10^(j−i)≡10^(l−k) mod t`, where cyclic exponents may be interpreted in the group of units. Only the prime three can have been removed from `s`. Since ten has order one modulo three and order `w` modulo `s`, its order modulo `t` is still `w`. [Full-order theorem](../cyclic-turns/FULL_ORDER.md)
+
+In particular, at every width `w≡2 mod 3`, if there are exactly two rises and two falls then both pairs include seven. Their total amplitudes are equal because the signed changes telescope around the cycle, so their other magnitudes coincide as well. The rotation conclusion therefore applies at every such width, a set of density one third.
 
 Run `python3 -I replay.py` to recover the table, the 16 universal omissions and every underlying state. An independent Euclidean Jacobi implementation confirmed all 13,464 width–pair comparisons on the 374 certified widths from 3 through 376. To replay that check from this directory, run `python3 -I crosscheck.py ../../../h2-screen/lucas100.json ../periods101-200/certificates.json ../periods201-376/factors.json`. Passing the necessary test alone does not construct a word.
