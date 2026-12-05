@@ -88,6 +88,18 @@ def main():
             if all(edge_count(graph, q) in ALLOWED for q in check_quads):
                 direct[''.join(map(str, bits))] += 1
     assert direct == complete_patterns
+    # Every repair must change an inner triple and some exactly-one-heavy
+    # triple: changing each inner bit invalidates its own three-light quartet.
+    # The sole inner triple on that quartet is the bit that changed.
+    forcing = {'012': 6, '013': 4, '023': 4, '123': 5}
+    for t in INNER:
+        q = (*t, forcing[name(t)])
+        assert edge_count(EDGES ^ {t}, q) not in ALLOWED
+        assert tuple(combinations(tuple(v for v in q if v in LIGHT), 3)) == (t,)
+    repair_changes = {(0, 1, 2), (1, 2, 6), (1, 6, 8)}
+    repair = EDGES ^ repair_changes
+    assert all(edge_count(repair, q) in ALLOWED for q in QUARTETS)
+    assert sorted(sum(i in HEAVY for i in t) for t in repair_changes) == [0, 1, 2]
     result = {
         'vertices': list(VERTICES), 'light_vertices': list(LIGHT), 'heavy_vertices': list(HEAVY),
         'edges': [name(t) for t in sorted(EDGES)], 'edge_count': len(EDGES),
@@ -98,6 +110,8 @@ def main():
         'pair_assignments_with_no_inner_completion': rejected_pair_assignments,
         'inner_triple_order': [name(t) for t in INNER],
         'completions_clean_off_the_light_quartet': dict(sorted(complete_patterns.items())),
+        'inner_flip_forces_one_heavy_edit': {k: k + str(v) for k,v in forcing.items()},
+        'exact_repair_toggles': sorted(name(t) for t in repair_changes),
         'completely_clean_extensions': 0, 'independent_direct_assignments_tested': 108 * 16,
         'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
     }

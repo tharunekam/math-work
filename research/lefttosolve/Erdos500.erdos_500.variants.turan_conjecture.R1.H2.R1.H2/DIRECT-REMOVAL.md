@@ -52,7 +52,7 @@ Parameters can be chosen in this order. Decrease η to min(η,1) if necessary. T
 
 ## Verification and outstanding work
 
-The independent exhaustive six-vertex computation enumerates 1,048,576 hosts and obtains exact distances by multi-source breadth-first search from all 5,784 clean hosts. Of 477,965 tetrahedron-free hosts, six is the maximum distance to a clean graph (60 hosts attain it). The unrestricted six-vertex maximum is seven. These values validate the finite example and editing conventions.
+The exhaustive six-vertex computation enumerates 1,048,576 hosts and computes exact Hamming distances from the 5,784 clean hosts by a min-plus distance transform. It verifies the distance-decreasing neighbor and Lipschitz conditions on every host. Among the 477,965 tetrahedron-free hosts, the maximum distance is five, attained by 2,340 hosts. The unrestricted maximum is seven, attained by six hosts. The full histogram and the counts by number of one-edge quartets are recorded in `verification/six_vertex_distances.json`.
 
 The assembled Lean candidate includes the landmark estimate, the two finite link obstructions, the Ramsey and Sauer–Shelah arguments, the finite row-packing and tuple counts, the representative sampling identities, and the final parameter choice. Its root declaration is unconditional. The upstream static linter has recognized the exact registered target. Kernel diagnostics and the stock checker determine the publication status.
 
