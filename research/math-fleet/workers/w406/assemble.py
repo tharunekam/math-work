@@ -28,6 +28,7 @@ def build(workers, output):
             if not (development / path.name).is_file():
                 raise ValueError(f"unknown original zero module {path.name}")
             shutil.copyfile(path, staged / path.name)
+        shutil.copyfile(new / "zero/cuts/SplitFirstCut.lean", staged / "SplitFirstCut.lean")
         for name in ("PositiveCheck", "PositiveSelections"):
             path = staged / (name + ".lean")
             path.write_text(positive.patch_positive(path.read_text(), name == "PositiveSelections"))
