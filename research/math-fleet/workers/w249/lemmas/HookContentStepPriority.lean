@@ -42,7 +42,9 @@ theorem hcForward_candidate_priority (μ : YoungDiagram) (t h : HCGrid) (p : Cel
     have eq : b = hcDown (hcRight a) := shift
     have br : b.1 = a.1+1 := congrArg Prod.fst eq
     have bc : b.2 = a.2+1 := congrArg Prod.snd eq
-    have am : a ∈ μ.cells := μ.up_left_mem (by omega) (by omega) bm
+    have am : a ∈ μ.cells := μ.up_left_mem
+      (show a.1 ≤ b.1 from (Nat.le_succ a.1).trans_eq br.symm)
+      (show a.2 ≤ b.2 from (Nat.le_succ a.2).trans_eq bc.symm) bm
     obtain ⟨z,hz,east,row⟩ := hcShifted_east_witness μ t (hcDown p) p b e xs path
       old supp tr visits hp rfl rfl strict (by omega)
     have east' : a.2 < z.2 := by omega
@@ -77,7 +79,7 @@ theorem hcForward_candidate_priority (μ : YoungDiagram) (t h : HCGrid) (p : Cel
       obtain ⟨ys,hy,_⟩ := hcBackPath_in_barrier (hcBarrier_of_own_path ok) n x hx lo hi flo room
       exact ⟨ys,hy⟩
     have room := hcRank_succ_le_card (μ := μ) bm
-    obtain ⟨ys,hy,sep⟩ := hcFollow_lower (oldP := hcDown p) rfl ec er unchanged join
+    obtain ⟨ys,hy,sep⟩ := hcFollow_lower (oldP := hcDown p) (p := p) (e := e) rfl ec er unchanged join
       (μ.cells.card+1) a xs old bm (by omega) (by intro _; omega) beyond
     refine ⟨ys,⟨enroll,bm,hy⟩,hcPriority_of_sides ok hy ?_ ?_ ?_⟩
     · intro h; omega
