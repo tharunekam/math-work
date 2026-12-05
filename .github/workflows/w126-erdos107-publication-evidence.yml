@@ -1,0 +1,31 @@
+name: Read signed priority and canonical blobs before publishing verified Erdős 107 files
+on:
+  push:
+    branches: [research/math-fleet/w126]
+    paths:
+      - .github/workflows/w126-erdos107-publication-evidence.yml
+      - research/math-fleet/workers/w126/delivery/publication-evidence.py
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w126/delivery
+      - name: Resolve every path on the same main revision and read the live signed queue
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w126/delivery/publication-evidence.py
+      - name: Keep original public responses
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: erdos107-publisher-evidence-${{ github.sha }}
+          path: publication-receipt/
+          if-no-files-found: error
+          retention-days: 30
