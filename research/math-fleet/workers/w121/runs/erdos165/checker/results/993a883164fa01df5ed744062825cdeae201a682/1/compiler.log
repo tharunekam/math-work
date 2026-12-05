@@ -1,0 +1,67 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (628ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (654ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (704ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (842ms)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyNearExchange.olean RamseyNearExchange.lean
+RamseyNearExchange.lean:24:24: error: Application type mismatch: The argument
+  A
+has type
+  Finset ↥(I \ S)
+but is expected to have type
+  Finset V
+in the application
+  Finset.image (fun x => x) A
+RamseyNearExchange.lean:29:12: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  y
+has type `V` which does not have the necessary form.
+RamseyNearExchange.lean:38:43: error: Application type mismatch: The argument
+  y
+has type
+  V
+but is expected to have type
+  ↥(I \ S)
+in the application
+  Exists.intro y
+RamseyNearExchange.lean:87:27: error: Application type mismatch: The argument
+  y
+has type
+  V
+but is expected to have type
+  ↥(I \ S)
+in the application
+  f y
+RamseyNearExchange.lean:109:45: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Finset.univ.card
+in the target expression
+  (I \ S).attach.card = (I \ S).card
+
+V : Type u_1
+inst✝ : DecidableEq V
+E : V → V → Prop
+S I C : Finset V
+r : ℕ
+symm : ∀ (u v : V), E u v → E v u
+hS : Independent E S
+hI : Independent E I
+hmax : ∀ (J : Finset V), Independent E J → J.card ≤ S.card
+hnear : S.card ≤ I.card + r
+hclosed : ∀ (u x : V), NearActive E S r u x → (u ∈ C ↔ x ∈ C)
+hlarge : r < (S ∩ C).card
+hd : Disjoint I C
+f : ↥(I \ S) → V
+hf : Function.Injective f
+hmap : ∀ (x : ↥(I \ S)), f x ∈ S \ I ∧ E (↑x) (f x)
+M : Finset V := Finset.image f Finset.univ
+hM : M ⊆ S \ I
+⊢ (I \ S).attach.card = (I \ S).card
+'Erdos165.NearExchange.exchange_injection' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Erdos165.NearExchange.deficit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NearExchange.near_independent_meets_closed' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+Command '['lake', 'env', 'lean', '-o', '.lake/build/lib/lean/RamseyNearExchange.olean', 'RamseyNearExchange.lean']' returned non-zero exit status 1.
