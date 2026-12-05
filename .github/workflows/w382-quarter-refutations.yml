@@ -1,0 +1,46 @@
+name: Independently check all twelve maximal-quarter refutations on 90 positions
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-quarter-refutations.yml'
+      - 'research/math-fleet/workers/w382/substitution/quarter.py'
+permissions:
+  contents: read
+jobs:
+  proof_traces:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/substitution
+            research/math-fleet/workers/w382/search
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: arminbiere/cadical
+          ref: 3ff42f04384489916f017acd6d5e7cbfa7257be7
+          path: cadical
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: marijnheule/drat-trim
+          ref: 2e3b2dc0ecf938addbd779d42877b6ed69d9a985
+          path: drat-trim
+          persist-credentials: false
+      - name: Verify every original-coordinate SAT certificate
+        run: |
+          set -euo pipefail
+          (cd cadical && ./configure && make -j2)
+          make -C drat-trim lrat-check
+          python3 current/research/math-fleet/workers/w382/substitution/quarter.py cadical/build/cadical drat-trim/lrat-check result
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: quarter-refutations-${{ github.sha }}
+          path: result/
+          compression-level: 0
+          retention-days: 30
