@@ -24,7 +24,7 @@ private theorem shift_bounds {first x last width : Nat}
 theorem position_gap {S : Finset ℕ} {k m b : ℕ} (p : Fin k ↪o ℕ)
     (hmem : ∀ i, p i ∈ S) (hpos : ∀ i, 1 ≤ p i)
     (hfree : (S : Set ℕ).IsAPOfLengthFree 4) (hbound : IntervalBound m b)
-    {i j : Fin k} (hij : i ≤ j) (hcount : b < j.val + 1 - i.val) :
+    {i j : Fin k} (_hij : i ≤ j) (hcount : b < j.val + 1 - i.val) :
     p i + m ≤ p j := by
   classical
   by_contra! hshort
@@ -50,7 +50,8 @@ theorem position_gap {S : Finset ℕ} {k m b : ℕ} (p : Fin k ↪o ℕ)
 
 /-- A canonical progression-free set cannot contain all terms of a positive-step progression.
 The finite-image proof is the forward direction of mucoucah's canonical R40 apFree_iff. -/
-private theorem no_terms {S : Finset ℕ} {k a d : ℕ} (hfree : (S : Set ℕ).IsAPOfLengthFree k)
+/-- A nontrivial progression cannot lie in a progression-free set. -/
+theorem no_terms {S : Finset ℕ} {k a d : ℕ} (hfree : (S : Set ℕ).IsAPOfLengthFree k)
     (hk : 1 < k) (hd : 0 < d) : ¬ ∀ i < k, a + i*d ∈ S := by
   intro hterms
   let f (i : ℕ) := a + i*d
