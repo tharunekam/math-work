@@ -113,4 +113,51 @@ theorem variation_lower_bound (rows : Finset Ridge) (inc : Ridge → OrientedRid
   rw [variation_peeling rows inc z hz]
   exact add_le_add_right h _
 
+private theorem scalar_defect_le (x y m : ℤ) (hx : Odd x) (hy : Odd y)
+    (mx : m ≤ |x|) (my : m ≤ |y|) :
+    m * |signLayer x + signLayer y| ≤ |x + y| := by
+  have dx := odd_decomposition x hx
+  have dy := odd_decomposition y hy
+  rcases shape x hx with ⟨sx, rx⟩ | ⟨sx, rx⟩ <;>
+    rcases shape y hy with ⟨sy, ry⟩ | ⟨sy, ry⟩
+  all_goals simp only [sx, sy]
+  all_goals norm_num
+  all_goals simp only [abs_eq_max_neg, max_def] at mx my ⊢
+  all_goals split_ifs at * <;> omega
+
+/-- A frustrated incidence costs at least the minimum amplitude on its two facets. -/
+theorem oriented_row_defect_le (s t x y m : ℤ) (hs : s = 1 ∨ s = -1)
+    (ht : t = 1 ∨ t = -1) (hx : Odd x) (hy : Odd y)
+    (mx : m ≤ |x|) (my : m ≤ |y|) :
+    m * |s * signLayer x + t * signLayer y| ≤ |s * x + t * y| := by
+  have mx' : m ≤ |s * x| := by
+    rcases hs with h | h <;> simpa [h] using mx
+  have my' : m ≤ |t * y| := by
+    rcases ht with h | h <;> simpa [h] using my
+  simpa only [(unit_layers s x hs hx).1, (unit_layers t y ht hy).1] using
+    scalar_defect_le (s * x) (t * y) m (unit_odd s x hs hx) (unit_odd t y ht hy) mx' my'
+
+/-- Uniform minimum physical amplitude times the orientation variation bounds the total. -/
+theorem variation_defect_le (rows : Finset Ridge) (inc : Ridge → OrientedRidge Facet)
+    (z : Facet → ℤ) (hz : ∀ f, Odd (z f)) (m : ℤ) (hm : ∀ f, m ≤ |z f|) :
+    m * variation rows inc (fun f => signLayer (z f)) ≤ variation rows inc z := by
+  simp only [variation, Finset.mul_sum]
+  apply Finset.sum_le_sum
+  intro e _
+  exact oriented_row_defect_le _ _ _ _ _ (inc e).left_unit (inc e).right_unit
+    (hz _) (hz _) (hm _) (hm _)
+
+/-- Below three times the orientation variation some literal facet has coefficient ±1. -/
+theorem exists_unit_of_variation_lt (rows : Finset Ridge) (inc : Ridge → OrientedRidge Facet)
+    (z : Facet → ℤ) (hz : ∀ f, Odd (z f))
+    (small : variation rows inc z < 3 * variation rows inc (fun f => signLayer (z f))) :
+    ∃ f, z f = 1 ∨ z f = -1 := by
+  by_contra h
+  have amplitude (f : Facet) : 3 ≤ |z f| := by
+    have hn : ¬(z f = 1 ∨ z f = -1) := fun hf => h ⟨f, hf⟩
+    obtain ⟨k, hk⟩ := hz f
+    simp only [abs_eq_max_neg, max_def]
+    split_ifs <;> omega
+  exact (not_le_of_gt small) (variation_defect_le rows inc z hz 3 amplitude)
+
 end W112.BoundaryPeeling
