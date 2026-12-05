@@ -55,7 +55,7 @@
     "kernel_finite_example": "65 marks, coefficient 1, horizon 6"
   },
   "written_result": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/GROWING-RULERS.md",
-  "remaining": "Prove that the optimal finite coefficient diverges or bound it uniformly at every horizon. Finite optima are one through H=10. Native upper bounds are 352937/294912 at H=11 and 45055/28672 at H=12.",
+  "remaining": "Prove finite coefficients diverge or bound them uniformly over all horizons. Exact value one through H10. H11–14 have independently checked upper bounds in finite_best_by_horizon.",
   "finite_witnesses": [
     {
       "D": 1,
@@ -115,8 +115,8 @@
     "recurring_task": "Advance the claimed prize proof",
     "baseline": "797c6550e0436cbc1052c4262faff48b6a55d754"
   },
-  "updated_at": "2026-12-05T08:43:00Z",
-  "operations_heartbeat": "490084fe1646fab0ac9a69496bcab162f5dac1dc",
+  "updated_at": "2026-12-05T09:09:59Z",
+  "operations_heartbeat": "9c1a92fd909ca8f6bab68e67d01c1e1fd82e14e4",
   "finite_best_by_horizon": [
     {
       "H": 10,
@@ -143,6 +143,30 @@
       "last": 320565982,
       "source": "966cab395e8b774031aa92a85927578ced948f44",
       "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/H12-checks.json"
+    },
+    {
+      "H": 13,
+      "lower": "1",
+      "upper": "331759/147456",
+      "H_attained": 8,
+      "marks": 8193,
+      "last": 1501721978,
+      "source": "109a14d3e41a0ee468d003bc00ad7fbaab3a3064",
+      "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/H13/H13-checks.json",
+      "bit_receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/bit-replay/H13-bit-check.json",
+      "sha256": "76eac11d61181451aa420f61e934603534b93fe8624d9c496fb25b54021e71db"
+    },
+    {
+      "H": 14,
+      "lower": "1",
+      "upper": "34593209/11534336",
+      "H_attained": 10,
+      "marks": 16385,
+      "last": 9053348001,
+      "source": "4c5453d82ea1f249a2f1a5e549114f7677ca8b06",
+      "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/H14/H14-checks.json",
+      "bit_receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/finite/bit-replay/H14-bit-check.json",
+      "sha256": "6b8bd532736143e4b34f1e9853773b9dc5f0150dea2770c89aa838e979fa7582"
     }
   ],
   "generation_4": {
@@ -162,22 +186,45 @@
     ],
     "verification_in_flight": [
       {
-        "name": "finite H10 and integer optima",
-        "sha": "41dafc2ea6a4e7d4cac5d8d9e46ef6bbc059991c",
-        "run": 47499287234
+        "name": "prefix and quantitative counting",
+        "run": 47500625576,
+        "source": "abbe98743d8553c2ca41bf7f109948ca3edbfc37"
       },
       {
-        "name": "finite deletion, prefix, and counting theorems",
-        "sha": "41dafc2ea6a4e7d4cac5d8d9e46ef6bbc059991c",
-        "run": 47499287259
+        "name": "H10 bit certificate",
+        "run": 47500625609,
+        "source": "abbe98743d8553c2ca41bf7f109948ca3edbfc37"
       },
       {
-        "name": "one residue at each of H11 and H12, previous packets",
-        "sha": "e1bbf07470c16383a92a8bc5cf20bdd06f40366d",
-        "run": 47499325594
+        "name": "H11/H12 residue pilot for earlier packets",
+        "run": 47499325594,
+        "source": "e1bbf07470c16383a92a8bc5cf20bdd06f40366d"
+      },
+      {
+        "name": "perfect difference repairs and limiting theorems",
+        "run": 47501605634,
+        "source": "c4a2af8f0e83ff2118e806cf81f39512458ebc67"
+      },
+      {
+        "name": "H10 balanced product certificate",
+        "run": 47502486318,
+        "source": "1d82e1e256415279a8be410d771d4eb05529e661"
       }
     ],
     "finite_reproduction": "966cab395e8b774031aa92a85927578ced948f44",
-    "queue_verified": "The exact sparse-difference child already has official PR 88790, four child proof files have signed prior submissions, and the bounded-window refutation is already present in a replacement reduction."
+    "queue_verified": "The exact sparse-difference child already has official PR 88790, four child proof files have signed prior submissions, and the bounded-window refutation is already present in a replacement reduction.",
+    "bit_replay_commit": "ee19f720a7474317b058b3298ed0648883b5c4ee",
+    "partial_kernel_receipt": {
+      "source": "893993a89897408644bc9d4c401757a1a1126af1",
+      "run": 47497731163,
+      "source_matched_modules": 8,
+      "verified_declarations": 20,
+      "failed": [
+        "W96PrescribedPrefix.lean"
+      ],
+      "receipt_commit": "288ea66598bf58fecbbbb577af3a8ea8c81bfb49",
+      "receipt": "research/lefttosolve/Erdos1191.erdos_1191.parts.i/w96/gen4/receipts/prefix-initial-audit.json",
+      "corrective_source": "abbe98743d8553c2ca41bf7f109948ca3edbfc37"
+    }
   }
 }
