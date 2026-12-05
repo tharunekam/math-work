@@ -1,0 +1,57 @@
+name: Reconstruct original certificates for the remaining 27 first W02 solver claims
+on:
+  push:
+    branches: [research/math-fleet/w117]
+    paths: ['.github/workflows/w117-initial-historical.yml']
+permissions:
+  contents: write
+jobs:
+  search:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix:
+        indices: ['0 4 8 12 16 20 24','1 5 9 13 17 21 25','2 6 10 14 18 22 26','3 7 11 15 19 23']
+    env:
+      CASES: ${{ matrix.indices }}
+      HIST: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/frontier/historical-cover
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+      - name: Install the solver distributed with Lean 4.33.1
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          echo "797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  $RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/lean" --version
+          cadical="$(dirname "$("$HOME/.elan/bin/elan" which lean)")/cadical"
+          "$cadical" --version
+          echo "CADICAL=$cadical" >> "$GITHUB_ENV"
+      - name: Authenticate and promote independently replayed original-DIMACS certificates
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/initial-cubes"
+          mkdir -p "$out"
+          python3 -u "$HIST/solve_initial.py" --index $CASES --solver "$CADICAL" --out "$out" --scratch "$RUNNER_TEMP/traces" > "$RUNNER_TEMP/initial.log" 2>&1 &
+          pid=$!
+          while kill -0 "$pid" 2>/dev/null; do
+            sleep 25
+            bash "$HIST/save_initial.sh" "$out"
+          done
+          status=0
+          wait "$pid" || status=$?
+          cat "$RUNNER_TEMP/initial.log"
+          bash "$HIST/save_initial.sh" "$out"
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-initial-cubes-${{ strategy.job-index }}
+          path: |
+            ${{ runner.temp }}/initial-cubes/
+            ${{ runner.temp }}/initial.log
+          retention-days: 30
