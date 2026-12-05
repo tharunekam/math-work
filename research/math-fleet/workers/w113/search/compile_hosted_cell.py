@@ -220,6 +220,57 @@ def aff(n,rows,mapping):
  assert not any(res),'quadratic coefficient mismatch'
  terms.extend({'kind':'linear_product','indices':[i,j],'numerator':a} for (i,j),a in sorted(pairs.items()));return {'policies':ps,'nonnegative_terms':terms}
 
+class IndexedNodes:
+ """Index one registered JSON proof without retaining its large leaf objects."""
+ def __init__(self,path):
+  import mmap
+  self.handle=path.open('rb');self.data=mmap.mmap(self.handle.fileno(),0,access=mmap.ACCESS_READ)
+  self.offsets={};self.splits={};self.metadata={};self.buffer='';self.base=0;self.at=0;self.eof=False;self.decoder=json.JSONDecoder()
+  self.expect('{')
+  while self.peek()!='}':
+   name=self.read();assert type(name) is str and name not in self.metadata;self.expect(':')
+   if name=='nodes':
+    self.metadata[name]=self;self.expect('{')
+    while self.peek()!='}':
+     key=self.read();self.expect(':');self.peek();start=self.base+self.at;n=self.read();end=self.base+self.at
+     assert type(key) is str and all(k in '01' for k in key) and key not in self.offsets and n['kind'] in ('split','empty','endpoint_mixture')
+     self.offsets[key]=(start,end)
+     if n['kind']=='split':self.splits[key]=n
+     if self.peek()!='}':self.expect(',');assert self.peek()!='}'
+    self.expect('}')
+   else:self.metadata[name]=self.read()
+   if self.peek()!='}':self.expect(',');assert self.peek()!='}'
+  self.expect('}');assert not self.peek();self.buffer='';self.decoder=None
+ def fill(self):
+  self.base+=self.at;self.buffer=self.buffer[self.at:];self.at=0
+  b=self.handle.read(1<<16)
+  if b:self.buffer+=b.decode('ascii');return True
+  self.eof=True;return False
+ def peek(self):
+  while True:
+   while self.at<len(self.buffer) and self.buffer[self.at].isspace():self.at+=1
+   if self.at<len(self.buffer):return self.buffer[self.at]
+   if self.eof or not self.fill():return ''
+ def expect(self,s):
+  if self.peek()!=s:raise ValueError(f'expected {s!r} at {self.base+self.at}')
+  self.at+=1
+ def read(self):
+  self.peek()
+  while True:
+   try:value,end=self.decoder.raw_decode(self.buffer,self.at)
+   except json.JSONDecodeError:
+    if self.eof or not self.fill():raise
+    continue
+   if end==len(self.buffer) and not self.eof:
+    self.fill();continue
+   self.at=end;return value
+ def __len__(self):return len(self.offsets)
+ def __iter__(self):return iter(self.offsets)
+ def __getitem__(self,k):
+  if k in self.splits:return self.splits[k]
+  a,b=self.offsets[k];return json.loads(self.data[a:b])
+ def close(self):self.data.close();self.handle.close()
+
 class CanonicalSink:
  def __init__(self,path,compressed):
   import lzma
@@ -230,9 +281,10 @@ class CanonicalSink:
   data=text.encode();self.stream.write(data);self.sha.update(data);self.size+=len(data)
  def __exit__(self,*args):self.stream.close()
 
-def compile_packet(file,target,receipt=None,compress_canonical=False):
+def compile_packet(file,target,receipt=None,compress_canonical=False,mapped_input=False):
  if sys.flags.optimize:raise RuntimeError('exact certificate replay requires Python assertions enabled')
- d=json.loads(file.read_bytes());cs=d['cell'];assert d['pending']==[];raw=d['nodes'];base=tuple(map(tuple,getbase(cs)));assert d['base']==list(map(list,base));ns=f'W113Vega13.C{cs:02}';label=f'H1Cell{cs:02}';target.mkdir(parents=True,exist_ok=True)
+ indexed=IndexedNodes(file) if mapped_input else None
+ d=indexed.metadata if indexed is not None else json.loads(file.read_bytes());cs=d['cell'];assert d['pending']==[];raw=d['nodes'];base=tuple(map(tuple,getbase(cs)));assert d['base']==list(map(list,base));ns=f'W113Vega13.C{cs:02}';label=f'H1Cell{cs:02}';target.mkdir(parents=True,exist_ok=True)
  if receipt:
   auth=json.loads(receipt.read_bytes());assert auth['cell']==cs and auth['whole_cell']
   open_count=auth['open_leaves'] if 'open_leaves' in auth else auth['unresolved_paths']
@@ -241,9 +293,10 @@ def compile_packet(file,target,receipt=None,compress_canonical=False):
  else:auth=None
  total={}
  def size(p):
-  n=raw[p];total[p]=1+(size(p+'1')+size(p+'0') if n['kind']=='split' else 0);return total[p]
+  split=p in indexed.splits if indexed is not None else raw[p]['kind']=='split';total[p]=1+(size(p+'1')+size(p+'0') if split else 0);return total[p]
  assert size('')==len(raw) and set(total)==set(raw)
- largest=max(sum(map(abs,r)) for r in base+tuple(form(n) for n in raw.values() if n['kind']=='split'))
+ split_nodes=indexed.splits.values() if indexed is not None else (n for n in raw.values() if n['kind']=='split')
+ largest=max(sum(map(abs,r)) for r in base+tuple(form(n) for n in split_nodes))
  cf=target/(f'{label}-canonical.json'+('.xz' if compress_canonical else ''));lf=target/f'{label}.lean';registry={};stats=Counter();struct=target/'contexts.tmp';leaves=target/'leaves.tmp';joins=target/'joins.tmp';nodes=0
  with CanonicalSink(cf,compress_canonical) as canonical,struct.open('w') as ctx,leaves.open('w') as leavesout,joins.open('w') as proofs:
   head={'schema':'vega13-affine-cover-strong-v2','outer_cell':cs,'root':0,'base_forms':coefs(base[:38]),'cell_forms':coefs(base[38:])};canonical.write(json.dumps(head,separators=(',',':'))[:-1]+',"nodes":[')
@@ -286,6 +339,7 @@ def compile_packet(file,target,receipt=None,compress_canonical=False):
   policies=auth['exact_endpoint_policies'] if 'exact_endpoint_policies' in auth else auth['policies']
   assert closed==stats['endpoint_mixture']+stats['empty'] and policies==stats['policies']
   report['provenance']={'receipt_sha256':digest(receipt),'branch_head':auth.get('branch_head')}
+ if indexed is not None:indexed.close()
  (target/f'{label}-compilation-receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True);return report
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('packet',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--receipt',type=Path);ap.add_argument('--compress-canonical',action='store_true',help='write an XZ archive of canonical JSON while hashing its original bytes');a=ap.parse_args();compile_packet(a.packet,a.output,a.receipt,a.compress_canonical)
+ ap=argparse.ArgumentParser();ap.add_argument('packet',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--receipt',type=Path);ap.add_argument('--compress-canonical',action='store_true',help='write an XZ archive of canonical JSON while hashing its original bytes');ap.add_argument('--mapped-input',action='store_true',help='index source JSON offsets and decode each leaf on demand');a=ap.parse_args();compile_packet(a.packet,a.output,a.receipt,a.compress_canonical,a.mapped_input)
