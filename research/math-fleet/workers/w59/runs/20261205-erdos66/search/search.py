@@ -19,13 +19,13 @@ def interval(n):
     return 2 * level - radius, 2 * level + radius
 
 
-def verify(cert):
+def verify(cert, *, dyadic=True):
     if type(cert) is not dict or cert.get("schema") != 1 or cert.get("target") != TARGET:
         raise ValueError("unrecognized certificate")
     H = cert.get("horizon")
     a = cert.get("elements")
-    if type(H) is not int or H < 64 or H & (H - 1):
-        raise ValueError("horizon must be a power of two at least 64")
+    if type(H) is not int or H < 64 or (dyadic and H & (H - 1)):
+        raise ValueError("invalid certificate horizon")
     if type(a) is not list or any(type(i) is not int or i < 0 or i >= H for i in a):
         raise ValueError("elements must be integers in [0,horizon)")
     if a != sorted(set(a)):
@@ -48,17 +48,17 @@ def certificate(H, points):
     return {"schema": 1, "target": TARGET, "horizon": H, "elements": points}
 
 
-def read(path):
-    return verify(json.loads(path.read_text()))
+def read(path, *, dyadic=True):
+    return verify(json.loads(path.read_text()), dyadic=dyadic)
 
 
-def record(path, H, a):
+def record(path, H, a, *, dyadic=True):
     cert = certificate(H, a)
-    verify(cert)
+    verify(cert, dyadic=dyadic)
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.with_name(path.name + ".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if path.exists() and read(path)[0] >= H:
+        if path.exists() and read(path, dyadic=dyadic)[0] >= H:
             return
         tmp = None
         try:
@@ -303,7 +303,7 @@ if __name__ == "__main__":
     parser.add_argument("--max-horizon", type=int, default=4096)
     args = parser.parse_args()
     if args.verify:
-        H, a = read(args.verify)
+        H, a = read(args.verify, dyadic=False)
         print(f"Verified every row 64..{H-1} with {len(a)} elements.")
     else:
         if (not args.resume or not args.output or
