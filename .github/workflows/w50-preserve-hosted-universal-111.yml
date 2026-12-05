@@ -1,0 +1,38 @@
+name: Preserve the universal nine-site Lean proof and isolated kernel grades
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/hosted-universal-archive.json'
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w50-authenticated-universal-proof-archive
+  cancel-in-progress: false
+jobs:
+  seal:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+      - name: Verify both original kernel grades and the complete compiled import closure
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pin='research/math-fleet/workers/w50/runs/20261204-erdos132/certificates'
+          asset="$(python -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["artifact_id"]))' "$pin/hosted-universal-archive.json")"
+          gh api "repos/tharunekam/math-work/actions/artifacts/$asset/zip" > original-kernel.zip
+          python "$pin/seal_hosted_retained_universal.py" original-kernel.zip "$pin/hosted-universal-archive.json" compact --emit-compact | tee preserved-kernel.log
+          cp preserved-kernel.log compact/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-hosted-universal-proof-and-receipt
+          path: compact/
+          if-no-files-found: error
+          retention-days: 21
