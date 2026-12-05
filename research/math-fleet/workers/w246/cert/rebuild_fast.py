@@ -72,15 +72,29 @@ def main(a):
     put(root/'upstream-official-lint.py',fetch_blob(UPSTREAM,'1de1860775096b64aa201a05483e73a5b8309d61'))
     put(root/'w140-h4-r1-h1/opt/canonical-catalog.json.gz',gzip.compress(fetch_blob(UPSTREAM,'a9ce8999fa8f93813d0477e74a15f82f63133996'),mtime=0))
     (root/'geometry-h4/lrat-check').symlink_to(a.checker.resolve())
-    def run(args):
+    def run(args, receipt_path=None):
         print('Running',args[0],flush=True)
         result=subprocess.run([sys.executable,'w246/'+args[0],*args[1:]],cwd=root,capture_output=True,text=True)
         if result.returncode:raise RuntimeError(result.stderr+'\n'+result.stdout)
-        return json.loads(result.stdout)
+        if receipt_path is not None:
+            return json.loads((root / receipt_path).read_text())
+        # Some pinned dependencies write progress before the program's final JSON.
+        lines = result.stdout.splitlines(keepends=True)
+        for i, line in enumerate(lines):
+            if not line.startswith('{'):
+                continue
+            try:
+                obj = json.loads(''.join(lines[i:]))
+            except json.JSONDecodeError:
+                continue
+            if isinstance(obj, dict):
+                return obj
+        raise ValueError(f'{args[0]} did not produce a final JSON receipt: {result.stdout[-1500:]}')
     trace='seed2-core.lrat.gz'
     numerical=run(['prove.py','geometry-h1/geometric_cnf.py','deps/build_h1.py','deps/replay.py',
         str(a.solver.resolve()),str(a.checker.resolve()),trace,'--seed','2',
-        '--options=--plain,--stabilizeonly,--no-chrono,--elim','--core','w246/seed13.lrat.gz'])
+        '--options=--plain,--stabilizeonly,--no-chrono,--elim','--core','w246/seed13.lrat.gz'],
+        receipt_path=Path(trace).with_suffix('.json'))
     if sha256(gzip.decompress((root/trace).read_bytes())).hexdigest()!=TRACE:raise ValueError(numerical)
     direct=run(['render.py',trace,'direct.lean'])
     pooled=run(['compact.py',trace,'direct.lean','pool.lean','--group','2'])
