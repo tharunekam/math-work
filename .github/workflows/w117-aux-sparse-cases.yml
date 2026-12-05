@@ -1,0 +1,63 @@
+name: Verify W117 sparse original residual case 124
+on:
+  push:
+    branches: [research/math-fleet/aux-w117-sparse-cases]
+    paths: ['research/math-fleet/audits/20261205-w117-sparse-cases/SparseCases.lean','.github/workflows/w117-aux-sparse-cases.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/residual
+            research/math-fleet/audits/20261205-w117-sparse-cases
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          cd formal
+          test "$(git rev-parse HEAD)" = "9097e2f90e66d2f6244209cb1c07f7120d17ec53"
+          curl -fsSL --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          lean --version | tee ../lean-version.txt
+          grep -F '4.33.1' ../lean-version.txt
+          lake exe cache get Mathlib.Tactic
+      - name: Compile the original bridge and the compact geometric refutation
+        run: |
+          set -euo pipefail
+          mkdir -p receipts
+          cp evidence/research/math-fleet/workers/w117/runs/20261205-green17-h4/residual/{KernelBridge,ResidualCases}.lean formal/
+          cp evidence/research/math-fleet/audits/20261205-w117-sparse-cases/SparseCases.lean formal/
+          cd formal
+          printf '%s  %s\n' daa223a2482e4322965db46d8d1d45e60c103af6add3641444db49fa53a4098a KernelBridge.lean 97a6a3211f56031deaa55a34779c4d1467408a8359aa3bee74bde182fc4be564 ResidualCases.lean | sha256sum -c -
+          sha256sum {KernelBridge,ResidualCases,SparseCases}.lean > ../receipts/sources.sha256
+          cp ../lean-version.txt ../receipts/
+          git rev-parse HEAD > ../receipts/formal-base.txt
+          git -C ../evidence rev-parse HEAD > ../receipts/source-commit.txt
+          for module in KernelBridge ResidualCases SparseCases; do
+            echo "lake env lean -o ${module}.olean ${module}.lean" | tee -a ../receipts/commands.txt
+            LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)" /usr/bin/time -f 'seconds=%e max_rss_kb=%M exit=%x' -o "../receipts/${module}.time" lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; exec lean -o "$1.olean" "$1.lean"' bash "$module" 2>&1 | tee "../receipts/${module}.log"
+          done
+          grep -F 'Green17Bridge.Sparse.excludes124' ../receipts/SparseCases.log
+          if grep -E 'sorryAx|declaration uses .sorry.|warning:|error:' ../receipts/*.log; then exit 1; fi
+          sha256sum {KernelBridge,ResidualCases,SparseCases}.olean > ../receipts/oleans.sha256
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: W117-sparse-case124-kernel
+          path: receipts
