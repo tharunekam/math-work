@@ -10,6 +10,7 @@ variable {α : Type*} [DecidableEq α]
 
 def block (op : α → α → α) (x y : α) : Finset α := {x,y,op x y}
 
+omit [DecidableEq α] in
 theorem third_distinct (op : α → α → α) (idem : ∀ x, op x x = x)
     (sym : ∀ x y, op x y = op y x) (cancel : ∀ x y, op x (op x y) = y)
     {x y : α} (hne : x ≠ y) : op x y ≠ x ∧ op x y ≠ y := by

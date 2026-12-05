@@ -9,7 +9,9 @@ open Finset FleetHelpers.CoveringDuality
 def lines : Family 7 :=
   {{0,1,2}, {0,3,4}, {0,5,6}, {1,3,5}, {1,4,6}, {2,3,6}, {2,4,5}}
 
-private theorem lines_uniform : lines.IsUniform 3 := by decide +kernel
+private theorem lines_uniform : lines.IsUniform 3 := by
+  change ∀ B ∈ lines, B.card = 3
+  decide +kernel
 private theorem lines_count : lines.card = 7 := by decide +kernel
 private theorem pairs_on_one_line :
     ∀ T ∈ (univ : Finset (Fin 7)).powersetCard 2,

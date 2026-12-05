@@ -17,7 +17,7 @@ theorem classify_family (id : CaseID) (H : Finset (Finset (Fin ((stage id).verti
   obtain ⟨r,hr,σ,eq⟩ := labelled_extension id v (eraseVertex v H 3) (edgeLink v H) π base
     (link_uniform v H) card (fun _ he => no_complete_link v H hf he)
   have restore : extendAt v (eraseVertex v H 3) (edgeLink v H) = H := by
-    simpa only [extendAt, relabel, Finset.map_eq_image] using reconstruct v H hu
+    simpa only [extendAt, relabel, Finset.map_eq_image, Fin.coe_succAboveEmb] using reconstruct v H hu
   exact ⟨r,hr,σ,restore ▸ eq⟩
 
 #print axioms classify_family

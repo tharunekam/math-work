@@ -44,10 +44,10 @@ theorem lower_le_card {α : Type*} [DecidableEq α] (t : ℕ) (U : Finset α) (d
         have hp : B ∈ deg v := mem_filter.mpr ⟨hB,inside (mem_insert_self _ _)⟩
         exact ⟨B.erase v, mem_image.mpr ⟨B,hp,rfl⟩,
           fun x hx => mem_erase.mpr ⟨(mem_erase.mp (hTU hx)).1,inside (mem_insert_of_mem hx)⟩⟩
-      have rec := ih (U.erase v) (d-1) L (by omega) (by rw [card_erase_of_mem hv]; omega)
+      have inductBound := ih (U.erase v) (d-1) L (by omega) (by rw [card_erase_of_mem hv]; omega)
         localBlocks localCover
-      rw [card_erase_of_mem hv] at rec
-      exact rec.trans card_image_le
+      rw [card_erase_of_mem hv] at inductBound
+      exact inductBound.trans card_image_le
     have cols (v : α) : (deg v).card = ∑ B ∈ D, if v ∈ B then 1 else 0 := by
       simp only [deg, card_eq_sum_ones, sum_filter]
     have rows (B : Finset α) (hB : B ∈ D) :

@@ -19,6 +19,10 @@ The following results were checked with Lean 4.33.1 and the formal-conjectures r
 * [Six-vertex extremizers](verification/registered-six-and-cyclic-kernel.json). Every 14-edge tetrahedron-free family on six vertices is a relabeling of the same registered family. The receipt also verifies the exact size of the cyclic construction for three arbitrary class sizes.
 * [Order 10 lower bound](verification/ten-construction-kernel.json). A partition into classes of sizes 4, 3, and 3 gives 75 edges. The separate upper-bound calculation on arbitrary families is still being checked.
 
+* [Covering designs](verification/covering-duality-kernel.json). For `r ≤ k ≤ n`, the minimum number of blocks in an `(n,n−r,n−k)` covering is exactly `n.choose r − cliqueExtremalNumber n r k`.
+* [Iterated Schönheim bound](verification/schonheim-next-orders-kernel.json). Repeated integer ceilings give a lower bound for coverings at every order and an upper bound on the registered extremal number. The same receipt checks the finite lower bounds of 102 and 136 tetrahedron-free triples at orders 11 and 12. The corresponding upper bounds in this receipt assume the order-10 upper bound.
+* [Steiner designs and the Fano plane](verification/steiner-fano-kernel.json). A Steiner system attains the covering lower bound and determines the complementary extremal number. The seven lines of the Fano plane give `cliqueExtremalNumber 7 4 5 = 28`.
+
 ## Remaining theorem
 
 The registered problem requires matching general bounds or a different proof of an explicit value. The bounds above leave a gap already at (4,3). This run is IN_PROGRESS.
