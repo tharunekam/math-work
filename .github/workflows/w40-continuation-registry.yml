@@ -20,21 +20,20 @@ jobs:
           sparse-checkout: /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/auxiliary-operations-action.json
       - name: Run the unmodified planner on the two immutable registry inputs
         env:
-          GH_TOKEN: ${{ github.token }}
           ACTION_PATH: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/auxiliary-operations-action.json
         run: |
           python3 - <<'PY'
-          import base64, datetime, hashlib, json, os, pathlib, runpy, tempfile, urllib.request
-          root="https://api.github.com/repos/tharunekam/math-work/"
-          def request(path):
-              h={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"W40-registry-plan"}
-              with urllib.request.urlopen(urllib.request.Request(root+path,headers=h),timeout=20) as response: return json.load(response)
+          import datetime, hashlib, json, os, pathlib, runpy, subprocess, tempfile
+          branches=("main","agent-operations","math-fleet-control")
+          refspecs=["+refs/heads/"+branch+":refs/fleet-plan/"+branch for branch in branches]
+          subprocess.run(["git","fetch","--no-tags","--depth=1","--filter=blob:none","origin",*refspecs],check=True)
           def snap(branch,path):
-              head=request("git/ref/heads/"+branch)["object"]["sha"]
-              obj=request("contents/"+path+"?ref="+head)
-              raw=base64.b64decode(obj["content"])
-              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest()==obj["sha"]
-              return head,obj["sha"],raw
+              ref="refs/fleet-plan/"+branch
+              head=subprocess.check_output(["git","rev-parse",ref]).decode().strip()
+              blob=subprocess.check_output(["git","rev-parse",head+":"+path]).decode().strip()
+              raw=subprocess.check_output(["git","cat-file","blob",blob])
+              assert hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()==blob
+              return head,blob,raw
           _,pin,src=snap("main","tools/agent_claims.py")
           assert pin=="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
           head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
