@@ -23,10 +23,7 @@ jobs:
             live=$(gh api "repos/$repo/actions/runs/$id/jobs" --jq '[.jobs[]|select(.name=="check" and (.status=="queued" or .status=="in_progress" or .status=="waiting"))]|length')
             if test "$live" -eq 0; then printf 'Preserved completed check %s\n' "$id"; continue; fi
             gh api -X POST "repos/$repo/actions/runs/$id/cancel" >/dev/null
-            printf 'Cancelled %s on %s because SmallSubsets blob 233d3018 already failed in 47493385924; equal classifier retained in passing or corrected check.\n' "$id" "$sha"
+            printf 'Cancelled %s on %s because CompactPrices increaseAt syntax already failed in 47493387248; its prior positive components remain in 47495061370.\n' "$id" "$sha"
           done <<'RUNS'
-          47493778190 ebe0877f5034fa4dc861b5c8df3459ec6c573cc6
-          47493532047 3e3cf24485bceec2fa1700cf0ddc96d388c8b1f3
-          47494867283 49598dcc3e1990ac5d5a95c63a4a726060b1efe7
-          47494684622 40531c254c4b77728bcd64c06b1d50e7d97fff01
+          47495279588 1ce9e932720d901c53e945613d41c5ff78bb22e0
           RUNS
