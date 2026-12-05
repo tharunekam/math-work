@@ -90,6 +90,7 @@ jobs:
             test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
           done < ../results/packages.tsv
       - name: Verify the target and its axioms
+        id: stock
         env:
           OMA_FC: ${{ github.workspace }}/formal
         working-directory: checker
@@ -133,6 +134,48 @@ jobs:
           assert record["exit_code"] == 0 and record["verdict"].get("verdict") == "accepted"
           assert "warning:" not in json.dumps(record["verdict"]).lower()
           PY
+      - name: Retain full Lean diagnostics from a failed stock check
+        if: ${{ failure() && steps.stock.outcome == 'failure' }}
+        continue-on-error: true
+        env:
+          OMA_FC: ${{ github.workspace }}/formal
+        working-directory: checker
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          if ! jq -e '.exit_code | type == "number" and . != 0' "$results/receipt.json" >/dev/null; then
+            exit 0
+          fi
+          replay="$results/diagnostic-replay"
+          mkdir -p "$replay"
+          (cd "$GITHUB_WORKSPACE" && sha256sum --check results/candidate.sha256) > "$replay/source-check.txt"
+          hook="$RUNNER_TEMP/w390-stock-diagnostics.bash"
+          cat > "$hook" <<'BASH'
+          unset BASH_ENV
+          w390_replay_directory=$W390_DIAGNOSTIC_DIR
+          unset W390_DIAGNOSTIC_DIR
+          w390_retain_messages() {
+            local original_status=$1
+            trap - EXIT
+            if [[ -v MSGS ]]; then
+              printf '%s\n' "$MSGS" > "$w390_replay_directory/lean-messages.jsonl" || :
+            fi
+            if [[ -v LOG ]]; then
+              printf '%s\n' "$LOG" > "$w390_replay_directory/lean-diagnostics.log" || :
+            fi
+            exit "$original_status"
+          }
+          trap 'w390_retain_messages "$?"' EXIT
+          BASH
+          cap=()
+          if [[ $(cat "$results/memory-scope.txt") == 'MemoryMax=6G MemorySwapMax=0' ]]; then
+            cap=(sudo -n systemd-run --quiet --scope -p MemoryMax=6G -p MemorySwapMax=0 --uid="$(id -u)" --gid="$(id -g)" --)
+          fi
+          set +e
+          "${cap[@]}" env HOME="$HOME" PATH="$PATH" OMA_FC="$OMA_FC" LEAN_NUM_THREADS=2 BASH_ENV="$hook" W390_DIAGNOSTIC_DIR="$replay" bash tools/check.sh "$ITEM" "$replay/verdict.json" > "$replay/check.log" 2>&1
+          replay_status=$?
+          set -e
+          printf '%s\n' "$replay_status" > "$replay/exit-code.txt"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
