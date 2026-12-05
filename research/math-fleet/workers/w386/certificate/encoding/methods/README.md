@@ -1,0 +1,7 @@
+# Packed literals and propagation hints
+
+The two encoders select shorter representations for learned clauses and propagation hints. `learned_codec.py` compares an explicit clause with its reconstruction from the selected variable order. `span_codec.py` checks every lookup after packing groups with fixed or variable widths. `compact_atoms.py` derives the primitive variable coordinates from a short rank table. Run the Python modules beside the worker's existing encoding and certificate generation sources.
+
+The attached example uses the eight reflection comparisons on the true/true outer case. Lean 4.33.1 checked the geometric interpretation of all 4,446 ordinary clauses. The numerical checker accepted five sampled rows at each of widths one and two. The two smaller table searches gave 98,882 bytes for the learned clauses and 342,135 bytes for the ordered hints. Their receipts record the independent lookup checks. The examples establish neither full-file acceptance nor a new site submission.
+
+Bajisci's upstream PR #177692, opened on December 2, contains the exact direct H3 proof. Other contributors also filed descendant reductions on H1 and H2. The signed batches include all recognized child proof filenames for each. See `registered-priority.json` for the exact paths and blob IDs. The implementation and educational countermodel checks can be reused on other mathematical goals. The direct H3 path has been removed from the worker's publication plan.
