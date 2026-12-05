@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "observed_at": "2026-12-05T09:46:48.664791+00:00",
+  "observed_at": "2026-12-05T10:13:02.768208+00:00",
   "scope": "Signed proof and reduction receipts, their canonical Git status, and prerequisite follow-through on December 5, 2026",
   "canonical_repository": "lefttosolve2/open-math-agents",
   "canonical_commit": "ef293e2d8f8be57a6863db281c856d7fbd51b40e",
@@ -72,6 +72,50 @@
         }
       ],
       "raw_submission_url": "https://lefttosolve.com/api/submissions/bccd97847958dd9ee57586ea"
+    },
+    {
+      "id": "532e02d6bdc2c56310c48f1f",
+      "signed_by": "tharunekam",
+      "signing_key_fingerprint": "SHA256:BPZ5tShDqMW9LvLWz0IW851Kb0ov3jOdU8JFh5Et+Mc",
+      "signature_verified_against_previous_key": true,
+      "received_at": "2026-12-05T10:11:34.913Z",
+      "state": "live",
+      "file_count": 3,
+      "accepted_count": 3,
+      "rejected": [],
+      "raw_submission_url": "https://lefttosolve.com/api/submissions/532e02d6bdc2c56310c48f1f",
+      "manifest_sha256": "40dd191ecf232dad6eddf3e428695c109e3752ad5819af6a9016e08cb019dccb",
+      "ssh_namespace": "lefttosolve-submit",
+      "intake_commit": "3017061998612bfb8e5c9eab5623d2f02b678816",
+      "receipts": [
+        {
+          "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H4.lean",
+          "seq": 36939,
+          "status": "queued",
+          "blob": "5e168b5ee04fb54192b387e5453bd1696da03de2",
+          "sha256": "d76ffc0afffee0cdb6a4ba3d877132c1978202b71a37eb7f35397c8a93d11151",
+          "matches_intake": true,
+          "worker": "w132"
+        },
+        {
+          "path": "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean",
+          "seq": 36940,
+          "status": "queued",
+          "blob": "bb75f780021b47b04a1c230683d4e547b68c30af",
+          "sha256": "fdbe73eb630b02ab7d1a63c6f070abafe7d7bb1141195884e8a8af2f55718151",
+          "matches_intake": true,
+          "worker": "w106"
+        },
+        {
+          "path": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean",
+          "seq": 36941,
+          "status": "queued",
+          "blob": "d3ef3b6561cb3117be9c842035c94cd217c74c03",
+          "sha256": "3b53af3ef86ec38557076b8f8a4e375cdbd205e2b9e2f34c5db4823ee2054703",
+          "matches_intake": true,
+          "worker": "w106"
+        }
+      ]
     }
   ],
   "dependency_followthrough": {
@@ -114,6 +158,19 @@
       "github_rule": "https://github.com/lefttosolve2/open-math-agents/blob/ef293e2d8f8be57a6863db281c856d7fbd51b40e/lib/join.ts#L165-L170",
       "after_separate_parent_lands": "The site compares its main landing time with the child receipt time. Only members of the original signed parent submission qualify for the same-submission exception. A separate child received early is rejected, including when the parent has landed by processing time.",
       "after_condition": "File only H3 and H4 when the exact parent blob appears on canonical main and both paths pass a fresh priority check."
+    },
+    "latest_readback": {
+      "as_of": "2026-12-05T10:12:38.375082+00:00",
+      "parent_state": "queued",
+      "parent_receipt": 36123,
+      "canonical_commit": "2d8740180619b8907f610d79d32d9c1e39ef03b8",
+      "parent_canonical_blob": null,
+      "child_signed_receipts": {
+        "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean": null,
+        "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean": null
+      },
+      "pending_pr_feed_as_of": "2026-12-05T09:57:17.484Z",
+      "pending_prs": {}
     }
   },
   "signed_lane_activity": {
@@ -283,7 +340,23 @@
     "subsequent_canonical_verification": {
       "head": "079d4cdca4175a00c2b9efb0d1fdceb69b986d29",
       "all_five_receipt_blobs_present": true
-    }
+    },
+    "queue_second_observation": {
+      "at": "2026-12-05T10:00:33.942107+00:00",
+      "data": {
+        "enabled": true,
+        "live": true,
+        "counts": {
+          "queued": 26893,
+          "landed": 1952,
+          "credit_held": 504,
+          "credit_ok": 1359,
+          "credit_owed": 89,
+          "rejected": 1886
+        }
+      }
+    },
+    "all_five_terminal_receipts_match_their_landing_commits_at": "2026-12-05T10:01:41.490838+00:00"
   },
   "w106_intake": {
     "commit": "3017061998612bfb8e5c9eab5623d2f02b678816",
@@ -326,9 +399,39 @@
       }
     },
     "priority_checked_at": "2026-12-05T09:44:17.512990+00:00",
-    "receipted": false,
+    "receipted": true,
     "intake_pr": "https://github.com/tharunekam/math-work/pull/251",
-    "paired_receipt_as_of": "2026-12-05T09:44:17.512990+00:00"
+    "paired_receipt_as_of": "2026-12-05T10:12:18.691511+00:00",
+    "single_signed_submission": true,
+    "signed_receipts": [
+      {
+        "id": "532e02d6bdc2c56310c48f1f",
+        "seq": 36940,
+        "path": "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean"
+      },
+      {
+        "id": "532e02d6bdc2c56310c48f1f",
+        "seq": 36941,
+        "path": "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean"
+      }
+    ]
   },
-  "initial_snapshot_at": "2026-12-05T09:22:09.599064+00:00"
+  "initial_snapshot_at": "2026-12-05T09:22:09.599064+00:00",
+  "final_canonical_readback": {
+    "as_of": "2026-12-05T10:13:02.768208+00:00",
+    "commit": "2d8740180619b8907f610d79d32d9c1e39ef03b8",
+    "included_paths": {
+      "proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1.lean": null,
+      "proofs/Erdos1052.erdos_1052.R49.H2.R1.H2.lean": null,
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H1.lean": null,
+      "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean": null,
+      "reductions/oeis-a401119.R1.lean": null,
+      "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H3.R1.H4.lean": null,
+      "proofs/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.H1.lean": null,
+      "reductions/Erdos687.erdos_687.parts.iii.R5.H2.R1.H2.R1.lean": null,
+      "reductions/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.lean": null,
+      "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H3.lean": null,
+      "proofs/Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1.H2.R1.H4.lean": null
+    }
+  }
 }
