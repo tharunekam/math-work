@@ -1,0 +1,72 @@
+name: W102 support cycle and signed marked-plane certificates
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/kernel-requests/three-support-cycle-and-native-39.json']
+permissions:
+  contents: read
+jobs:
+  finite-geometry:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 351b7882e4f6986a8c2a2e781a9ed3b27b1f1814
+          persist-credentials: false
+          sparse-checkout: research/lefttosolve/mo-460505/w102
+      - name: Independently replay all 31 physical native host conditions
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          git rev-parse HEAD | tee receipt/source.txt
+          python research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/verify-conditional-table-roots.py | tee receipt/native-hosts.txt
+      - name: Get the exact official Lean version
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          if ! command -v elan >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -qq -y elan zstd
+          fi
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee receipt/lean-version.txt
+          test "$(elan run leanprover/lean4:v4.33.1 lean --githash)" = 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Kernel-check both support cycle declarations and audit their axioms
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p receipt
+          src=research/lefttosolve/mo-460505/w102/ThreeSupportCycle.lean
+          echo "3639607c0f8ba1f3d9f8f3d498855e5ae5d8fc1167bb4af2e2e2b404415b0aa4  $src" | sha256sum -c -
+          ! grep -E '(^|[^[:alnum:]_])(sorry|admit|axiom)([^[:alnum:]_]|$)' "$src"
+          printf '%s\n' "elan run leanprover/lean4:v4.33.1 lean --json -j2 -o receipt/ThreeSupportCycle.olean $src" > receipt/command.txt
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean --json -j2 -o receipt/ThreeSupportCycle.olean "$src" > receipt/lean.jsonl 2>&1 || rc=$?
+          cat receipt/lean.jsonl
+          echo "$rc" > receipt/exit.txt
+          test "$rc" = 0
+          python - <<'PY'
+          import json,re
+          from pathlib import Path
+          expected={'ThreeSupportCycle.cycle_of_incoming','ThreeSupportCycle.holes_form_cycle'}
+          seen={}
+          for line in Path('receipt/lean.jsonl').read_text().splitlines():
+              event=json.loads(line)
+              assert event['severity']!='error'
+              match=re.fullmatch(r"'([^']+)' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",event['data'].strip())
+              if match:
+                  name,names=match.groups()
+                  axes={v.strip() for v in (names or '').split(',') if v.strip()}
+                  assert axes<={'Classical.choice','propext','Quot.sound'}
+                  seen[name]=sorted(axes)
+          assert set(seen)==expected,seen
+          Path('receipt/axioms.json').write_text(json.dumps(seen,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w102-cycle-hosts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: receipt/
