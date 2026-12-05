@@ -1,0 +1,56 @@
+name: W389 explicit natural deduction for both orientation certificates
+on:
+  push:
+    branches: [research/math-fleet/w389]
+    paths: ['research/math-fleet/workers/w389/natural-deduction/**']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w389/natural-deduction/
+            /research/math-fleet/workers/w389/packet/
+      - name: Restore pinned Lean
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum -c -
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Prove each finite contradiction in the kernel
+        run: |
+          set -euo pipefail
+          d=research/math-fleet/workers/w389
+          export PROOF_LEAN="$(command -v lean)" PROOF_CORE="$(lean --print-prefix)/lib/lean"
+          mkdir -p result
+          lean --version | tee result/lean-version.txt
+          printf '%s\n' "$GITHUB_SHA" >result/commit.txt
+          for case in H1 H2; do
+            found=("$d"/packet/proofs/*."$case".lean)
+            test "${#found[@]}" -eq 1
+            path="${found[0]}"
+            sub="result/$case"
+            mkdir -p "$sub"
+            sha256sum "$path" >"$sub/source.sha256"
+            python "$d/natural-deduction/generate.py" "$path" "$sub/src" | tee "$sub/generate.log"
+            python "$d/natural-deduction/check.py" "$sub/src" "$RUNNER_TEMP/check-$case" | tee "$sub/check.log"
+            cp "$RUNNER_TEMP/check-$case/receipt.json" "$sub/receipt.json"
+            mkdir -p "$sub/logs"
+            cp "$RUNNER_TEMP/check-$case"/*.log "$sub/logs/"
+            jq -e '.accepted == true and .modules[-1].exit_code == 0 and (.modules[-1].axioms[0] | contains("does not depend on any axioms"))' "$sub/receipt.json"
+          done
+      - name: Retain all generated proofs and kernel diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w389-ordinary-proofs-${{ github.sha }}
+          path: result/
+          retention-days: 30
