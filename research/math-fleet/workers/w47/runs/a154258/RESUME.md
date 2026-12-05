@@ -1,3 +1,7 @@
+## December 5 — five-spoke exact conditional escape and method frontier
+
+[New proof](five-spoke-allocation/RESEARCH.md), [exact replay](five-spoke-allocation/verify_five.log) and [receipt](five-spoke-allocation/receipt.json): all 56 five-tuples on the eight-spoke pool escape at each parity-compatible fixed base if at most two support groups have size >=3, even with all pair groups and a disjoint full triple. New base (0,2), sharper unbounded Lucas cyclotomic rank budget, and shared affine recurrence for all 2^16 high-group choices. 44271 even / 46797 odd patterns certified by at least one base. Concrete three-overlapping-triple test obstruction preserved; all 280 full proper-support polynomials negative. Supporting mathematics and exact local Python checks only, no Lean root verdict or coverage promotion. No changes to other owners or filings.
+
 # A154258 research checkpoint
 
 ## December 5, 22:32 UTC
