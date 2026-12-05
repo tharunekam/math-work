@@ -7,7 +7,7 @@ open AdditiveCombinatorics Finset
 namespace Erdos66Certificates.Prefix2048
 
 /-- Elements of search/certificates/horizon-2048.json. -/
-def prefix : Finset ℕ := ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
+def frozenSet : Finset ℕ := ([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13,
     14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27,
     28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 43, 76,
     77, 83, 103, 105, 107, 124, 126, 128, 135, 154, 156, 162, 167, 176,
@@ -32,11 +32,11 @@ private def hits : Finset (ℕ × ℕ) :=
 private theorem hit_card : hits.card = 32 := by decide
 
 private theorem hit_data : ∀ p ∈ hits,
-    p.1 + p.2 = 2080 ∧ p.1 ∈ prefix ∧ p.2 ∈ prefix := by decide
+    p.1 + p.2 = 2080 ∧ p.1 ∈ frozenSet ∧ p.2 ∈ frozenSet := by decide
 
 /-- Every extension of this specific finite witness exceeds the upper bound
 on row 2080. At least one old membership must change. -/
-theorem cannot_extend (A : Set ℕ) (h : (prefix : Set ℕ) ⊆ A) :
+theorem cannot_extend (A : Set ℕ) (h : (frozenSet : Set ℕ) ⊆ A) :
     ¬ Erdos66Certificates.dyadicRow 2080 (sumRep A 2080) := by
   classical
   have hlow : 32 ≤ sumRep A 2080 := by
