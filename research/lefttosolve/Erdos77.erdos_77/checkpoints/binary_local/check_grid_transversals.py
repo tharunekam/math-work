@@ -13,7 +13,8 @@ MODULES = {
     "RamseyGridOverlap": 4,
     "RamseyGridDensity": 3,
     "RamseyGridVariance": 1,
-    "RamseyGridBound": 1
+    "RamseyGridBound": 1,
+    "RamseyGridRates": 3
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
