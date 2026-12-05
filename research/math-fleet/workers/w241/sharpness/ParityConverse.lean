@@ -71,7 +71,11 @@ private abbrev Exhaustive (b c d e : Bool) :=
       (neg.length = 4 ∧ pos.length = 4) ∨ (neg.length = 5 ∧ pos.length = 3))
 
 private theorem all_four_interior_colors (b c d e : Bool) : Exhaustive b c d e := by
-  cases b <;> cases c <;> cases d <;> cases e <;> decide +kernel
+  cases b <;> cases c <;> cases d <;> cases e
+  all_goals
+    dsimp [Exhaustive, IndexRun, side]
+    repeat' apply And.intro
+    all_goals first | decide +kernel | simp [Fin.forall_fin_succ, interiorColor]
 
 private theorem interior_color_agrees (col : Fin 6 → Bool) (i : Fin 6) (lo : 0 < i) (hi : i < 5) :
     interiorColor (col 1) (col 2) (col 3) (col 4) i = col i := by
@@ -128,7 +132,7 @@ theorem bounded_even_iff_joined {h : Coloring} (packet : Packet h)
     let col : Fin 6 → Bool := fun i => h (f 0) (f i) (f 5)
     let neg := side false (col 1) (col 2) (col 3) (col 4)
     let pos := side true (col 1) (col 2) (col 3) (col 4)
-    obtain ⟨nr,pr,prefix,nh,ph,nt,pt,sizes⟩ := all_four_interior_colors (col 1) (col 2) (col 3) (col 4)
+    obtain ⟨nr,pr,shortRun,nh,ph,nt,pt,sizes⟩ := all_four_interior_colors (col 1) (col 2) (col 3) (col 4)
     have wid : (f 5).val - (f 0).val ≤ bound := by
       have lower : lo.val ≤ (f 0).val := (range _ (mem 0)).1
       have upper : (f 5).val ≤ hi.val := (range _ (mem 5)).2
@@ -141,7 +145,7 @@ theorem bounded_even_iff_joined {h : Coloring} (packet : Packet h)
       · rw [List.getLast?_map, show neg.getLast? = some 5 from nt] <;> rfl
       · rw [List.getLast?_map, show pos.getLast? = some 5 from pt] <;> rfl
     rcases sizes with long | six | ⟨n,p⟩ | ⟨n,p⟩
-    · exact False.elim (noFive ((pos.take 5).map f) (by simpa using long) (map_run f mid _ prefix))
+    · exact False.elim (noFive ((pos.take 5).map f) (by simpa using long) (map_run f mid _ shortRun))
     · exact False.elim (noSix (neg.map f) (by simpa using six) (map_run f mid _ nr))
     · exact Or.inl (combine n p)
     · exact Or.inr (combine n p)
