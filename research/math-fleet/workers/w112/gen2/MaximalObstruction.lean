@@ -19,7 +19,9 @@ theorem odd_singleton_star (r : Face m) (dr : r.card=n) :
     obtain ⟨_,size,odd⟩ := Finset.mem_filter.mp ht
     have sub : r ⊆ t := by
       by_contra miss
-      simp [miss] at odd
+      change (({r} : Family m).filter (fun q => q ⊆ t)).card%2=1 at odd
+      rw [Finset.filter_singleton,if_neg miss] at odd
+      contradiction
     have room : 0<(t \ r).card := by rw [Finset.card_sdiff_of_subset sub,size,dr]; omega
     obtain ⟨v,hv⟩ := Finset.card_pos.mp room
     obtain ⟨vt,off⟩ := Finset.mem_sdiff.mp hv
@@ -31,7 +33,9 @@ theorem odd_singleton_star (r : Face m) (dr : r.card=n) :
     apply Finset.mem_filter.mpr
     refine ⟨Finset.mem_univ _,?_,?_⟩
     · rw [Finset.card_insert_of_notMem (Finset.mem_compl.mp hv),dr]
-    · simp [Finset.subset_insert v r]
+    · change (({r} : Family m).filter (fun q => q ⊆ insert v r)).card%2=1
+      rw [Finset.filter_singleton,if_pos (Finset.subset_insert v r)]
+      rfl
 
 private theorem maximal_no_single {Y : Family m} (hn : 2≤n)
     (hY : IsComplex Y) (hd : HasDim Y n) (ac : Acyclic Y)
@@ -81,7 +85,7 @@ theorem extension_or_odd_obstruction {X : Family m} (hn : 2≤n)
   · exact Or.inl ⟨Y,grow,hyc,hyd,hya,done_⟩
   right
   by_cases lower : ∀ e : Face m, e.card=n-1 → e ∈ Y
-  · push_neg at done_
+  · push Not at done_
     obtain ⟨e,de,miss⟩ := done_
     let W := Finset.univ.filter (fun r : Face m => r.card=n ∧ r ∉ Y)
     have inW : e ∈ W := Finset.mem_filter.mpr ⟨Finset.mem_univ _,de,miss⟩
@@ -99,7 +103,7 @@ theorem extension_or_odd_obstruction {X : Family m} (hn : 2≤n)
       change (absent Y n q).card%2=1 at parity
       have ne := maximal_no_single hn hyc hyd hya maximal q size
       exact monotone (Finset.mem_filter.mpr ⟨Finset.mem_univ _,size,by omega⟩)
-  · push_neg at lower
+  · push Not at lower
     obtain ⟨e,de,missing⟩ := lower
     obtain ⟨t,_,dt⟩ := hyd.1
     have room : n+1 ≤ m := by simpa [dt] using Finset.card_le_univ t

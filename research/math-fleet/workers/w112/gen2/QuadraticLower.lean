@@ -36,7 +36,7 @@ theorem all_exterior_pairs_bad {Y : Family m} (hn : 2≤n) (hY : IsComplex Y)
     Finset.mem_image.mpr ⟨v,Finset.mem_compl.mpr off,rfl⟩
   have eq : e ∪ {u,v}=insert v (insert u e) := by
     ext y
-    simp [or_left_comm,or_comm,or_assoc]
+    simp [or_left_comm]
   rw [eq]
   exact hit mem
 

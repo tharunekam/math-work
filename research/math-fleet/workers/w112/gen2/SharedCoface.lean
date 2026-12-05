@@ -92,9 +92,11 @@ theorem actual_shared_section {j r s : Face m} {v w a : Fin m}
     rw [←js]
     exact bd_unit_insert s ws
   have newR : bd (signedApex a r) r=1 := by
-    simpa only [signedApex,if_pos rfl] using apex_unit_section a ar ar
+    change bd (fun t : Face m => if t=insert a r then sgn (insert a r) a else 0) r=1
+    exact (apex_unit_section a ar ar).trans (if_pos rfl)
   have newS : bd (signedApex a r) s=0 := by
-    simpa only [signedApex,if_neg diff] using apex_unit_section a ar as_
+    change bd (fun t : Face m => if t=insert a r then sgn (insert a r) a else 0) s=0
+    exact (apex_unit_section a ar as_).trans (if_neg diff)
   simp only [orow,ocol,newR,newS,mul_one,mul_zero,add_zero]
   let k := sgn j w*z s
   have eval : k*sgn j w=z s := by
