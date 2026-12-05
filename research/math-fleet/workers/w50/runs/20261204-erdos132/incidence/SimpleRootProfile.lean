@@ -29,18 +29,39 @@ theorem positive_ball {X I : Type*} [PseudoMetricSpace X]
       linarith
     · exact hball y (hy.trans_le (min_le_left _ _)) j hj
 
+/-- Rational scalars are dense, with an explicit metric witness. -/
+theorem rational_dense : DenseRange (fun q : ℚ => (q : ℝ)) := by
+  apply Metric.denseRange_iff.mpr
+  intro x r hr
+  obtain ⟨q,hq1,hq2⟩ := exists_rat_btwn (show x-r < x+r by linarith)
+  refine ⟨q, ?_⟩
+  rw [Real.dist_eq, abs_lt]
+  constructor <;> linarith
+
+/-- Simultaneous rational specialization of any finite parameter tuple. -/
+theorem rational_tuple_dense (σ : Type*) [Fintype σ] :
+    DenseRange (fun q : σ → ℚ => fun i => (q i : ℝ)) := by
+  classical
+  apply Metric.denseRange_iff.mpr
+  intro x r hr
+  have h : ∀ i : σ, ∃ q : ℚ, dist (x i) (q : ℝ) < r :=
+    fun i => rational_dense.exists_dist_lt (x i) hr
+  choose q hq using h
+  exact ⟨q, (dist_pi_lt_iff hr).mpr hq⟩
+
 /-- The local factor of a simple zero may be assumed positive after changing
-the sign of the defining equation. A rational parameter then has a nearby
+the sign of the defining equation. A parameter in any dense range then has a nearby
 real zero retaining any prescribed finite family of strict inequalities. -/
-theorem rational_parameter {I : Type*} (s : Finset I)
-    (F : ℝ × ℝ → ℝ) (G : I → ℝ × ℝ → ℝ)
-    (a b : ℝ) (g : ℝ → ℝ)
+theorem dense_parameter {X T I : Type*} [PseudoMetricSpace X]
+    (φ : T → X) (dense : DenseRange φ) (s : Finset I)
+    (F : X × ℝ → ℝ) (G : I → X × ℝ → ℝ)
+    (a : X) (b : ℝ) (g : ℝ → ℝ)
     (hF : Continuous F) (hG : ∀ i ∈ s, Continuous (G i))
     (hp : ∀ i ∈ s, 0 < G i (a,b))
     (hg : ContinuousAt g b) (hgpos : 0 < g b)
     (factor : ∀ z, F (a,z) = (z-b)*g z) :
-    ∃ q : ℚ, ∃ z : ℝ, F ((q : ℝ),z) = 0 ∧
-      ∀ i ∈ s, 0 < G i ((q : ℝ),z) := by
+    ∃ q : T, ∃ z : ℝ, F (φ q,z) = 0 ∧
+      ∀ i ∈ s, 0 < G i (φ q,z) := by
   obtain ⟨r, hr, hball⟩ := positive_ball s G (a,b)
     (fun i hi => (hG i hi).continuousAt) hp
   obtain ⟨d, hd, hclose⟩ := Metric.continuousAt_iff.mp hg (g b) hgpos
@@ -81,32 +102,32 @@ theorem rational_parameter {I : Type*} (s : Finset I)
     (show ContinuousAt F (a,u) from hF.continuousAt) (F (a,u)) fu
   let t := min r (min dl du)
   have ht : 0 < t := lt_min hr (lt_min hdl hdu)
-  obtain ⟨q, hq1, hq2⟩ := exists_rat_btwn (show a-t < a+t by linarith)
-  have hq : dist (q : ℝ) a < t := by
-    rw [Real.dist_eq, abs_lt]
-    constructor <;> linarith
-  have leftClose : dist ((q : ℝ),l) (a,l) < dl := by
-    change max (dist (q : ℝ) a) (dist l l) < dl
+  obtain ⟨q, hq'⟩ := dense.exists_dist_lt a ht
+  have hq : dist (φ q) a < t := by
+    rw [dist_comm]
+    exact hq'
+  have leftClose : dist (φ q,l) (a,l) < dl := by
+    change max (dist (φ q) a) (dist l l) < dl
     rw [dist_self, max_lt_iff]
     exact ⟨hq.trans_le ((min_le_right r (min dl du)).trans (min_le_left dl du)), hdl⟩
-  have rightClose : dist ((q : ℝ),u) (a,u) < du := by
-    change max (dist (q : ℝ) a) (dist u u) < du
+  have rightClose : dist (φ q,u) (a,u) < du := by
+    change max (dist (φ q) a) (dist u u) < du
     rw [dist_self, max_lt_iff]
     exact ⟨hq.trans_le ((min_le_right r (min dl du)).trans (min_le_right dl du)), hdu⟩
-  have fql : F ((q : ℝ),l) < 0 := by
+  have fql : F (φ q,l) < 0 := by
     have hc := hl leftClose
     rw [Real.dist_eq] at hc
     linarith [(abs_lt.mp hc).2]
-  have fqu : 0 < F ((q : ℝ),u) := by
+  have fqu : 0 < F (φ q,u) := by
     have hc := hu rightClose
     rw [Real.dist_eq] at hc
     linarith [(abs_lt.mp hc).1]
-  have hc : Continuous (fun z : ℝ => F ((q : ℝ),z)) :=
+  have hc : Continuous (fun z : ℝ => F (φ q,z)) :=
     hF.comp (continuous_const.prodMk continuous_id)
   obtain ⟨z, hz, hzero⟩ := intermediate_value_Icc hlu.le hc.continuousOn
-    (show 0 ∈ Icc (F ((q : ℝ),l)) (F ((q : ℝ),u)) from ⟨fql.le,fqu.le⟩)
-  refine ⟨q,z,hzero, hball ((q : ℝ),z) ?_⟩
-  change max (dist (q : ℝ) a) (dist z b) < r
+    (show 0 ∈ Icc (F (φ q,l)) (F (φ q,u)) from ⟨fql.le,fqu.le⟩)
+  refine ⟨q,z,hzero, hball (φ q,z) ?_⟩
+  change max (dist (φ q) a) (dist z b) < r
   rw [max_lt_iff]
   refine ⟨hq.trans_le (min_le_left r (min dl du)), ?_⟩
   rw [Real.dist_eq, abs_lt]
@@ -117,6 +138,34 @@ theorem rational_parameter {I : Type*} (s : Finset I)
   · have hh := hz.2
     dsimp [u] at hh
     linarith
+
+/-- Either sign of the local simple-root factor is permitted. -/
+theorem dense_parameter_nonzero {X T I : Type*} [PseudoMetricSpace X]
+    (φ : T → X) (dense : DenseRange φ) (s : Finset I)
+    (F : X × ℝ → ℝ) (G : I → X × ℝ → ℝ) (a : X) (b : ℝ) (g : ℝ → ℝ)
+    (hF : Continuous F) (hG : ∀ i ∈ s, Continuous (G i))
+    (hp : ∀ i ∈ s, 0 < G i (a,b))
+    (hg : ContinuousAt g b) (hgnz : g b ≠ 0)
+    (factor : ∀ z, F (a,z) = (z-b)*g z) :
+    ∃ q : T, ∃ z : ℝ, F (φ q,z) = 0 ∧ ∀ i ∈ s, 0 < G i (φ q,z) := by
+  rcases lt_or_gt_of_ne hgnz with hneg | hpos
+  · obtain ⟨q,z,hroot,hstrict⟩ := dense_parameter φ dense s
+      (fun x => -F x) G a b (fun z => -g z) hF.neg hG hp hg.neg
+      (neg_pos.mpr hneg) (by intro z; rw [factor]; ring)
+    refine ⟨q,z,?_,hstrict⟩
+    linarith
+  · exact dense_parameter φ dense s F G a b g hF hG hp hg hpos factor
+
+theorem rational_parameter {I : Type*} (s : Finset I)
+    (F : ℝ × ℝ → ℝ) (G : I → ℝ × ℝ → ℝ)
+    (a b : ℝ) (g : ℝ → ℝ)
+    (hF : Continuous F) (hG : ∀ i ∈ s, Continuous (G i))
+    (hp : ∀ i ∈ s, 0 < G i (a,b))
+    (hg : ContinuousAt g b) (hgpos : 0 < g b)
+    (factor : ∀ z, F (a,z) = (z-b)*g z) :
+    ∃ q : ℚ, ∃ z : ℝ, F ((q : ℝ),z) = 0 ∧
+      ∀ i ∈ s, 0 < G i ((q : ℝ),z) :=
+  dense_parameter (fun q : ℚ => (q : ℝ)) rational_dense s F G a b g hF hG hp hg hgpos factor
 
 /-- Exact finite order and equality profile transfer. Equalities must be
 identities on the chosen root branch, not merely accidental at the initial
@@ -166,8 +215,97 @@ theorem exact_profile {E : Type*} [Fintype E]
     · exact heq
     · exact False.elim ((ne_of_lt (ltForward j i hgt)) h.symm)
 
+/-- Clearing denominators in a polynomial divisibility relation preserves the
+corresponding identity at every root at which the cleared factor is nonzero. -/
+theorem guarded_identity {X : Type*} (F U V H Q : X → ℝ) (x : X)
+    (relation : ∀ y, H y * (U y - V y) = Q y * F y)
+    (root : F x = 0) (guard : 0 < (H x)^2) : U x = V x := by
+  have hn : H x ≠ 0 := by
+    intro h
+    simp [h] at guard
+  have h := relation x
+  rw [root, mul_zero] at h
+  exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hn)
+
+/-- Finite-profile specialization with simultaneous strict denominator and
+leading-coefficient guards. In particular, take X to be a finite real
+coordinate tuple and T its rational tuples, using rational_tuple_dense. -/
+theorem exact_profile_guarded {X T J E : Type*} [PseudoMetricSpace X]
+    [Fintype J] [Fintype E] (φ : T → X) (dense : DenseRange φ)
+    (F : X × ℝ → ℝ) (D : E → X × ℝ → ℝ) (guard : J → X × ℝ → ℝ)
+    (a : X) (b : ℝ) (g : ℝ → ℝ)
+    (hF : Continuous F) (hD : ∀ i, Continuous (D i))
+    (hc : ∀ j, Continuous (guard j)) (hg0 : ∀ j, 0 < guard j (a,b))
+    (hg : ContinuousAt g b) (hgnz : g b ≠ 0)
+    (factor : ∀ z, F (a,z) = (z-b)*g z)
+    (identity : ∀ i j, D i (a,b) = D j (a,b) →
+      ∀ x, F x = 0 → (∀ k, 0 < guard k x) → D i x = D j x)
+    (polynomial : ∀ q : T, ∀ z : ℝ, (∀ k, 0 < guard k (φ q,z)) →
+      ∃ p : Polynomial ℚ, p ≠ 0 ∧
+      ∀ w, F (φ q,w) = Polynomial.eval₂ (algebraMap ℚ ℝ) w p) :
+    ∃ q : T, ∃ z : ℝ, ∃ p : Polynomial ℚ, p ≠ 0 ∧
+      Polynomial.eval₂ (algebraMap ℚ ℝ) z p = 0 ∧
+      F (φ q,z) = 0 ∧ (∀ k, 0 < guard k (φ q,z)) ∧
+      (∀ i j, (D i (φ q,z) < D j (φ q,z)) ↔ D i (a,b) < D j (a,b)) ∧
+      (∀ i j, (D i (φ q,z) = D j (φ q,z)) ↔ D i (a,b) = D j (a,b)) := by
+  classical
+  let select : Sum J (E × E) → Prop := fun i =>
+    match i with
+    | .inl _ => True
+    | .inr ij => D ij.1 (a,b) < D ij.2 (a,b)
+  let s : Finset (Sum J (E × E)) := Finset.univ.filter select
+  let G : Sum J (E × E) → X × ℝ → ℝ := fun i =>
+    match i with
+    | .inl j => guard j
+    | .inr ij => fun x => D ij.2 x - D ij.1 x
+  have hG : ∀ i ∈ s, Continuous (G i) := by
+    intro i hi
+    cases i with
+    | inl j => exact hc j
+    | inr ij => exact (hD ij.2).sub (hD ij.1)
+  have hp : ∀ i ∈ s, 0 < G i (a,b) := by
+    intro i hi
+    cases i with
+    | inl j => exact hg0 j
+    | inr ij =>
+      have h : D ij.1 (a,b) < D ij.2 (a,b) :=
+        (Finset.mem_filter.mp hi).2
+      exact sub_pos.mpr h
+  obtain ⟨q,z,hroot,hpos⟩ := dense_parameter_nonzero φ dense s F G a b g hF hG hp hg hgnz factor
+  have hguard : ∀ k, 0 < guard k (φ q,z) := by
+    intro k
+    exact hpos (.inl k) (by simp [s,select])
+  obtain ⟨p,hp0,hpEval⟩ := polynomial q z hguard
+  have ltForward (i j : E) (h : D i (a,b) < D j (a,b)) :
+      D i (φ q,z) < D j (φ q,z) :=
+    sub_pos.mp (hpos (.inr (i,j)) (by simpa [s,select] using h))
+  have eqForward (i j : E) (h : D i (a,b) = D j (a,b)) :
+      D i (φ q,z) = D j (φ q,z) := identity i j h _ hroot hguard
+  refine ⟨q,z,p,hp0,(hpEval z).symm.trans hroot,hroot,hguard,?_,?_⟩
+  · intro i j
+    refine ⟨?_,ltForward i j⟩
+    intro h
+    rcases lt_trichotomy (D i (a,b)) (D j (a,b)) with hlt | heq | hgt
+    · exact hlt
+    · exact False.elim ((ne_of_lt h) (eqForward i j heq))
+    · exact False.elim ((not_lt_of_ge (ltForward j i hgt).le) h)
+  · intro i j
+    refine ⟨?_,eqForward i j⟩
+    intro h
+    rcases lt_trichotomy (D i (a,b)) (D j (a,b)) with hlt | heq | hgt
+    · exact False.elim ((ne_of_lt (ltForward i j hlt)) h)
+    · exact heq
+    · exact False.elim ((ne_of_lt (ltForward j i hgt)) h.symm)
+
 end Erdos132.SimpleRootProfile
 
 #print axioms Erdos132.SimpleRootProfile.positive_ball
 #print axioms Erdos132.SimpleRootProfile.rational_parameter
 #print axioms Erdos132.SimpleRootProfile.exact_profile
+
+#print axioms Erdos132.SimpleRootProfile.rational_dense
+#print axioms Erdos132.SimpleRootProfile.rational_tuple_dense
+#print axioms Erdos132.SimpleRootProfile.dense_parameter
+#print axioms Erdos132.SimpleRootProfile.dense_parameter_nonzero
+#print axioms Erdos132.SimpleRootProfile.guarded_identity
+#print axioms Erdos132.SimpleRootProfile.exact_profile_guarded
