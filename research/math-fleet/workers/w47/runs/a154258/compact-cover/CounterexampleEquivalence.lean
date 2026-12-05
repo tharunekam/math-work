@@ -2,6 +2,7 @@ module
 
 public import FibonacciCriterion
 public import LocalCriterion
+import all Positive
 
 @[expose] public section
 namespace A154258.Compact
@@ -41,7 +42,8 @@ theorem bounded_frequently_iff_bad_progression {ε : Nat} (he : ε < 2) :
       apply unsupported
       refine ⟨n-x,s,t,cop,hs,ht,od,?_⟩
       have eqn : (n-x)+Nat.fib s+(Nat.fib t)^2=n := by omega
-      exact eqn ▸ nmod
+      rw [eqn]
+      exact nmod
     obtain ⟨p,hp,hg⟩ := Nat.exists_prime_and_dvd notunit
     have ha := hg.trans (Nat.gcd_dvd_left (n-x) d)
     have hm := hg.trans (Nat.gcd_dvd_right (n-x) d)
