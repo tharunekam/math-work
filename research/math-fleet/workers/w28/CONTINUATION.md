@@ -3,6 +3,16 @@
 **Full target:** `Erdos50.erdos_50` in `lefttosolve2/open-math-agents`. Status: `IN_PROGRESS`, no complete proof/disproof, no official root verdict, no publisher-ready root and no upstream root submission. Read the branch's latest `STATE.json`, `CLAIM.json`, this file, and the fleet guide. Research and the immutable receipts live under `runs/20261204T0657Z-erdos50/` relative to this worker directory. The authentic USD 250 offer and prize conditions are documented in the intake packet; no award or originality is claimed.
 
 
+## December 5, 21:24 UTC
+
+For every interior real centre x, a finite positive derivative d exists exactly when one explicitly defined sequence of harmonic sums on each side has the same finite positive limit. At scale H, sum 1/m over squarefree m whose Euler ratio has signed distance in [1/(2H),1/H) and whose largest prime factor is at most the reciprocal of that distance. The required normalized limit is exp(γ)xd/2 on each side. The converse includes a proof of the local mass bound needed to control the omitted prime factors. [Arithmetic characterization](runs/20261205T1649Z-derivative-gauge/one-shell-derivative-equivalence.md)
+
+For rational x=a/b the predicted reciprocal-defect sums have a specific leading constant in every fixed multiplicative accuracy interval, on both signs. This also forces contributions from at least a constant times log X distinct immediately preceding patterns per accuracy interval when the prime exponent is below one half. The exact one-shell sums at 3/4 have been computed through H=64. Finite data establish no limiting value. [Rational asymptotic](runs/20261205T1649Z-derivative-gauge/sharp-reciprocal-defect-law.md) · [Exact sums](runs/20261205T1649Z-derivative-gauge/arithmetic/one-shell-3-4.json) · [Reproduction](runs/20261205T1649Z-derivative-gauge/arithmetic/one-shell.js)
+
+The shorter official MO 259626 proof is now in the central publisher archive through math-work PR 343, merge 4ab07447. Readback reproduces both the proof and verdict SHA-256. The existing publisher retains responsibility. At canonical dd2872dc the upstream proof file was still absent; PR 193436 remained open at the 21:23 UTC search. [Central intake merge](https://github.com/tharunekam/math-work/pull/343) · [Readback and checked proof](runs/20261205T2053Z-mo259626-short)
+
+A single native job now tests the seven independent Erdős auxiliary sources, including the actual-totient specialization, with the pinned Lean compiler and per-file axiom audits. [Native auxiliary checker](https://github.com/tharunekam/math-work/actions/runs/47568668778)
+
 ## December 5, 20:55 UTC
 
 The shorter complete MO 259626 proof passed the unmodified official checker on native Git commit f740e8db. Lean's audit lists propext, Classical.choice and Quot.sound. Its only diagnostic is a style suggestion at line 317. Independent review covered the exact conjunction, its hypotheses and author credit. The publisher already owns this path and retains the earlier filing order. [Full proof, verdict and handoff](runs/20261205T2053Z-mo259626-short/) · [Official check](https://github.com/tharunekam/math-work/actions/runs/47566380597)

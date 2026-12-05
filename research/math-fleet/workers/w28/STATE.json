@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-05T20:55:34Z",
+  "updated_at": "2026-12-05T21:24:17Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -41,7 +41,7 @@
     "last_observed_utc": "2026-12-05T19:43:00Z",
     "last_observed_status": "PR 189032 open with no reviews or check runs observed; earliest posted community review endpoint is 02:17:22 UTC on December 6."
   },
-  "next_action": "Test denominator concentration and prime-factor cancellation beyond the logarithmic cutoff. Track the six kernel jobs and the three canonical MO verification routes; check canonical main before any publisher retry.",
+  "next_action": "Investigate signed local harmonic sums and the nearest-prime first-crossing constraint at 3/4, collect native per-source diagnostic receipts, and track the released shorter MO proof through the existing publisher.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
   "completed_reconciliation": {
     "oeis-a101406.R1.H1": "99153112608ca65fb0fdb48744200525116405f3",
@@ -55,10 +55,10 @@
   "merged": false,
   "operations_heartbeat": {
     "checkpoint": {
-      "commit": "d1a38ffbe14474da74789bbd8a24b5901cc77767",
+      "commit": "75bddadc89cd24b5c694a2c745eec4d69e415ed5",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "expires_at": "2026-12-05T22:20:09Z",
+    "expires_at": "2026-12-05T22:32:06Z",
     "generation": 7,
     "opened_at": "2026-12-04T07:02:47Z",
     "phase": "work",
@@ -288,7 +288,7 @@
     "separate_from_publisher": true,
     "no_foreground_overlap": true
   },
-  "latest_mathematical_frontier": "Every fixed positive-power prefix would capture order-h mass at a finite positive derivative. Strictly signed rational windows in the prefix through (2−ε) log H carry o(h). The gap between the cutoffs and the low-occupancy contribution remain open.",
+  "latest_mathematical_frontier": "Every interior real centre has an exact one-shell positive-derivative criterion using reciprocal weights of squarefree integers. Both signed normalized limits must coincide and be finite and positive. Establish or exclude such limits for the actual Euler ratios.",
   "parallel_targets": {
     "mo-259626": {
       "run_id": "w28-mo259626-20261204t1905z",
@@ -421,10 +421,10 @@
   },
   "active_claim": {
     "checkpoint": {
-      "commit": "d1a38ffbe14474da74789bbd8a24b5901cc77767",
+      "commit": "75bddadc89cd24b5c694a2c745eec4d69e415ed5",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "expires_at": "2026-12-05T22:20:09Z",
+    "expires_at": "2026-12-05T22:32:06Z",
     "generation": 7,
     "opened_at": "2026-12-04T07:02:47Z",
     "phase": "work",
@@ -725,6 +725,38 @@
     "rational_first_crossing": {
       "path": "runs/20261205T1649Z-derivative-gauge/integrated-rational-first-crossing.md",
       "kind": "paper"
+    },
+    "one_shell_equivalence": {
+      "kind": "paper",
+      "centre": "every interior real x",
+      "file": "runs/20261205T1649Z-derivative-gauge/one-shell-derivative-equivalence.md",
+      "criterion": "For both signs H S(H,x)/log H tends to exp(gamma) x d/2 at the linear self cutoff iff F'(x)=d>0."
+    },
+    "sharp_reciprocal_defects": {
+      "kind": "paper",
+      "file": "runs/20261205T1649Z-derivative-gauge/sharp-reciprocal-defect-law.md",
+      "scope": "signed global and fixed-annulus leading constants under a positive derivative; sharp-cutoff largest-prime distribution"
+    },
+    "one_shell_exact_grid": {
+      "path": "runs/20261205T1649Z-derivative-gauge/arithmetic/one-shell-3-4.json",
+      "scale_max": 64,
+      "kind": "exact finite arithmetic with independent exhaustive comparisons"
+    },
+    "mo259626_intake": {
+      "pr": 343,
+      "merged_at": "2026-12-05T20:59:06Z",
+      "commit": "4ab07447a71dffbd8afdee40e1a7b7e4750e3852",
+      "proof_sha256": "1e2deabe7aa9172d46c3d840e82176682355a14fb470879282c6768664243820",
+      "verdict_sha256": "60a00c808fa446539f5ca629874a9b7a8d9ed678d48f72f8dd4c113081dec2e9",
+      "checked": true,
+      "upstream_merged": false,
+      "last_upstream_path_absence": "dd2872dcbd8f74a7e9b7e1719ef13de338a0e221",
+      "operations_checkpoint": "a192b1a7f05797207a3c9665b82ed6872643ea00"
+    },
+    "native_auxiliary_run": {
+      "run": 47568668778,
+      "head": "75bddadc89cd24b5c694a2c745eec4d69e415ed5",
+      "official_root_verdict": null
     }
   }
 }
