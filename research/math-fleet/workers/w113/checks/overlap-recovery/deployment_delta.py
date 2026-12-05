@@ -8,6 +8,7 @@ import lzma
 import os
 from pathlib import Path
 import subprocess
+import tempfile
 import time
 import urllib.parse
 import urllib.request
@@ -113,15 +114,73 @@ def nearest_heads(expected, upper, read=read_api):
     return {**active,**recent},closed,page
 
 
-def tip(repository,ref):
-    if not SAFE_REPO.fullmatch(repository) or not ref.startswith("refs/heads/"):
+PLAN_FILES = "a8e9ec2b05174dc1a58927717bcbb1d5bd3cb68891aa8f1173027874e9af4b8d"
+PLAN_BATCHES = "ec46bf20729a7b456327e5d8852f3487e3c748ef438c5065506654cb72e271d6"
+
+
+def registered_plan(directory):
+    files=(directory/"files.json").read_bytes()
+    batches=(directory/"batches.json").read_bytes()
+    if hashlib.sha256(files).hexdigest()!=PLAN_FILES or hashlib.sha256(batches).hexdigest()!=PLAN_BATCHES:
+        raise ValueError("Release inventory differs from the registered W113 submission plan")
+    expected=json.loads(files)
+    batches=json.loads(batches)
+    if len(expected)!=654 or {p for batch in batches for p in batch["paths"]}!=expected.keys():
+        raise ValueError("The signed plan does not cover its release files")
+    return expected,["refs/heads/"+batch["branch"] for batch in batches]
+
+
+def deployment_refs(repository,refs):
+    if not SAFE_REPO.fullmatch(repository) or any(not ref.startswith("refs/heads/") or
+        any(c not in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/._-" for c in ref) for ref in refs):
         raise ValueError("Invalid signed deployment reference")
-    out=subprocess.check_output(["git","ls-remote","--refs","https://github.com/"+repository+".git",ref],timeout=90).decode().splitlines()
-    if not out:
-        return None
-    sha,full=out[0].split()
-    if len(out)!=1 or full!=ref or not SHA.fullmatch(sha):raise ValueError("Mismatched Git ref")
-    return sha
+    result={ref:None for ref in refs}
+    raw=subprocess.check_output(["git","ls-remote","--refs","https://github.com/"+repository+".git",*sorted(result)],timeout=90)
+    for line in raw.decode().splitlines():
+        sha,full=line.split()
+        if full not in result or result[full] is not None or not SHA.fullmatch(sha):
+            raise ValueError("Unexpected Git ref")
+        result[full]=sha
+    return result
+
+
+def match_bytes(repository,head,path,blob):
+    if not SHA.fullmatch(head) or not SHA.fullmatch(blob) or not SAFE_REPO.fullmatch(repository):
+        raise ValueError("Invalid source object")
+    url=f"https://raw.githubusercontent.com/{repository}/{head}/"+urllib.parse.quote(path,safe="/.")
+    with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"W113-release-source-comparison"}),timeout=35) as response:
+        digest=hashlib.sha256()
+        with tempfile.SpooledTemporaryFile(max_size=524288) as body:
+            while block:=response.read(262144):
+                digest.update(block);body.write(block)
+            size=body.tell();body.seek(0)
+            object_id=hashlib.sha1(f"blob {size}\0".encode())
+            while block:=body.read(262144):object_id.update(block)
+    if object_id.hexdigest()!=blob:raise ValueError("Raw file does not match its verified Git tree object")
+    return {"source_sha256":digest.hexdigest(),"source_bytes":size}
+
+
+def describe_matches(rows,expected):
+    bodies={}
+    for row in rows:
+        if not row.get("matches"):continue
+        details={}
+        for path,blob in row["matches"].items():
+            if blob not in bodies:
+                errors=[]
+                for repo in dict.fromkeys([row.get("repository"),REPO]):
+                    if not repo:continue
+                    try:
+                        bodies[blob]=match_bytes(repo,row["head"],path,blob);break
+                    except OSError as e:errors.append(str(e))
+                if blob not in bodies:
+                    raise ValueError("Matching Git object could not be read: "+blob+" "+str(errors))
+            actual=bodies[blob]
+            wanted=expected.get(path)
+            state="outside registered W113 releases" if wanted is None else (
+                "same registered source" if wanted==actual["source_sha256"] else "different source at registered path")
+            details[path]={"git_blob":blob,**actual,"registered_sha256":wanted,"comparison":state}
+        row["match_details"]=details
 
 
 def checked_head(record, baseline, cache, scratch):
@@ -157,7 +216,8 @@ def check_batched(records,baseline,cache,out):
     return sorted(solved,key=lambda r:r["pr"])
 
 
-def main(ledger,out,fork_refs):
+def main(ledger,out,fork_refs,plan_directory):
+    expected_sources,planned_refs=registered_plan(plan_directory)
     out.mkdir(exist_ok=True,parents=True)
     sealed=out/"deployment-delta.json"
     if sealed.exists():
@@ -182,29 +242,31 @@ def main(ledger,out,fork_refs):
                 "heads":list(active.values())}
         write(source,roster)
     if roster["baseline_sha256"]!=BASELINE or roster["since_inclusive"]!=START:raise ValueError("Wrong prior roster")
-    deployed=[]
-    for repo,ref in [(REPO,"refs/heads/main"),(FORK,"refs/heads/main")]+[(FORK,r) for r in fork_refs]:
-        h=tip(repo,ref)
-        if h is None:
-            deployed.append({"repository":repo,"ref":ref,"status":"reference absent"});continue
-        r=checked_head({"repository":repo,"ref":ref,"head":h},baseline,cache,out)
-        merge_cache(cache,[r]);deployed.append(r)
+    reference_sets={REPO:["refs/heads/main"],FORK:list(dict.fromkeys(["refs/heads/main",*planned_refs,*fork_refs]))}
+    initial_refs={}
+    for repo,refs in reference_sets.items():
+        for ref,head in deployment_refs(repo,refs).items():
+            if head is None:
+                initial_refs[repo,ref]={"repository":repo,"ref":ref,"status":"reference absent"}
+                continue
+            v=checked_head({"repository":repo,"ref":ref,"head":head},baseline,cache,out)
+            merge_cache(cache,[v]);initial_refs[repo,ref]=v
     rows=check_batched(roster["heads"],baseline,cache,out)
     assert {r["pr"] for r in rows}=={r["pr"] for r in roster["heads"]}
-    initial_deployment=deployed
     deployed=[]
-    for before in initial_deployment:
-        repo,ref=before["repository"],before["ref"]
-        current=tip(repo,ref)
-        if current==before.get("head"):
-            deployed.append(before)
-        elif current:
-            refreshed=checked_head({"repository":repo,"ref":ref,"head":current},baseline,cache,out)
-            merge_cache(cache,[refreshed])
-            refreshed["prior_observed_head"]=before.get("head")
-            deployed.append(refreshed)
-        else:
-            deployed.append({"repository":repo,"ref":ref,"status":"reference absent","prior_observed_head":before.get("head")})
+    for repo,refs in reference_sets.items():
+        for ref,head in deployment_refs(repo,refs).items():
+            before=initial_refs[repo,ref]
+            if head==before.get("head"):
+                deployed.append(before)
+            elif head:
+                refreshed=checked_head({"repository":repo,"ref":ref,"head":head},baseline,cache,out)
+                merge_cache(cache,[refreshed])
+                refreshed["prior_observed_head"]=before.get("head")
+                deployed.append(refreshed)
+            else:
+                deployed.append({"repository":repo,"ref":ref,"status":"reference absent","prior_observed_head":before.get("head")})
+    describe_matches(rows+deployed,expected_sources)
     for r in rows:
         oldrow=first.get(r["pr"])
         r["frozen_comparison"]=("new" if oldrow is None else "unchanged" if oldrow["head"]==r["head"] else "changed")
@@ -215,7 +277,8 @@ def main(ledger,out,fork_refs):
     searched_numbers={int(k) for k in roster["expected_at_search"]}
     results={"baseline_sha256":BASELINE,"baseline_count":6208,"prior_directory_trees":7788,"all_verified_directory_trees":len(cache),
              "lower_inclusive":START,"upper_inclusive":roster["bounded_at"],"finished":timestamp(),"numbers_inspected":len(rows),
-             "counts":counters,"matches":{str(r["pr"]):r["matches"] for r in rows if r["matches"]},
+             "registered_expected_source_count":len(expected_sources),"registered_source_inventory_sha256":PLAN_FILES,
+             "signed_batch_plan_sha256":PLAN_BATCHES,"counts":counters,"matches":{str(r["pr"]):r["match_details"] for r in rows if r["matches"]},
              "reference_results":deployed,"roster_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
              "compressed_ledger_sha256":hashlib.sha256(packet).hexdigest(),"late_updates_included":sum(r["updated"]>roster["bounded_at"] for r in rows),
              "recent_list_only":sum(r["pr"] not in searched_numbers for r in rows),
@@ -226,6 +289,7 @@ def main(ledger,out,fork_refs):
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     for arg in ("baseline","out"):ap.add_argument(arg,type=Path)
+    ap.add_argument("--plan-dir",type=Path,default=Path(__file__).resolve().parents[2]/"release/final/full-plan")
     ap.add_argument("--fork-ref",action="append",default=[],help="Actual signed submission ref, e.g. refs/heads/oma/... .")
     c=ap.parse_args()
-    print(json.dumps(main(c.baseline,c.out,c.fork_ref),sort_keys=True))
+    print(json.dumps(main(c.baseline,c.out,c.fork_ref,c.plan_dir),sort_keys=True))
