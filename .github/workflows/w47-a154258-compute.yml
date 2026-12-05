@@ -1,0 +1,62 @@
+name: W47 bounded numerical verification
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-a154258-compute.yml
+      - research/math-fleet/workers/w47/runs/a154258/interval/compute-request.json
+permissions:
+  contents: read
+env:
+  PACKET: research/math-fleet/workers/w47/runs/a154258
+jobs:
+  interval:
+    name: Complete interval shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Compile the checked prime sieve and exhaust both parities
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$PACKET/odd-search/odd_segments.cpp"
+          test "$(git hash-object "$src")" = 16b8301b12a4bbcfd5e02b197922d52fc70b9dd5
+          g++ --version
+          g++ -std=c++20 -O3 "$src" -o "$RUNNER_TEMP/verify-segment"
+          printf '```text\nsource=%s\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          python3 "$PACKET/interval/hosted_scan.py" "$RUNNER_TEMP/verify-segment" '${{ matrix.shard }}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+  covering:
+    name: Even covering modulus, residue ${{ matrix.r }} mod 3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        r: [0, 1, 2]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Exhaust five residue choices modulo 5
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$PACKET/pair-orbit"
+          core="$dir/weighted-3000/core.txt"
+          test "$(git hash-object "$core")" = 6bb09a26248a8ee6fc18f8d1357e68103ac7f15a
+          test "$(git hash-object "$dir/reservoir-core.cpp")" = f56991e19c6a02419814e8b28f087f5e14e638a8
+          g++ --version
+          g++ -std=c++17 -O3 "$dir/reservoir-core.cpp" -o "$RUNNER_TEMP/cover"
+          printf '```text\nsource=%s\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
+          for r5 in 0 1 2 3 4; do
+            "$RUNNER_TEMP/cover" 180000 0 47 "$core" 100000000 32 32768 "3=${{ matrix.r }},5=$r5" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
