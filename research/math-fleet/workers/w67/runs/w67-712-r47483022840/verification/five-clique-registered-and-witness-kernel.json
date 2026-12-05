@@ -1,0 +1,288 @@
+{
+  "scope": "Disjoint W67 generation 1 K5^3 and general pair-cover helper checks; not root verification.",
+  "date": "2026-12-05",
+  "upstream": "ddcec1dc226f213b248f851b08e1c305b81e7c17",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "actual_commands": {
+    "build": [
+      "timeout",
+      "3000",
+      "lake",
+      "build",
+      "FormalConjecturesForMathlib/Combinatorics/Hypergraph/Finite.lean"
+    ],
+    "helper": [
+      "lake",
+      "env",
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "--json",
+      "-o",
+      "<absolute module olean path>",
+      "<module source>"
+    ],
+    "audit": [
+      "lake",
+      "env",
+      "lean",
+      "--json",
+      "W67HelperAudit.lean"
+    ]
+  },
+  "runs": [
+    {
+      "run": 47534803723,
+      "artifact": 15941188673,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47534803723/artifacts/15941188673",
+      "artifact_sha256": "362fedeec02e08996e051a01a60c5f4b62f383dcf16b4e70daafe2088ff378f6",
+      "downloaded_sha256": "362fedeec02e08996e051a01a60c5f4b62f383dcf16b4e70daafe2088ff378f6",
+      "zip_crc_test": "all entries passed",
+      "worker_commit": "898fd9fad9ea3136ec56b1fa5793f3fb04fc5eea",
+      "archive_sha256_reported": "57cc9a318e1f443cabb72e33ed65563027ebff70140e7a0c583bc5ba0e9599be",
+      "build_exit": 0,
+      "helper_audit_exit": 0,
+      "helper_audit_stderr": "",
+      "modules": [
+        {
+          "module": "FleetHelpers.SixVertex",
+          "source_sha256": "6fdbf8796d58e28e0df90c08027fe009b3506600bf80d43a0640d5a6db7dc8e1",
+          "checked_git_blob": "e0b6bd6b9983aed801ac0ab91ed912ad7ce9aeed",
+          "current_git_blob": "e0b6bd6b9983aed801ac0ab91ed912ad7ce9aeed",
+          "current_matches": true,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.SixVertex.canCover_complete",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        },
+        {
+          "module": "FleetHelpers.Deletion",
+          "source_sha256": "c1f54b90bce6306114526923847270a925fc3f3b76401b6bd0dae81c621585ae",
+          "checked_git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
+          "current_git_blob": "ab9bb36c717fb172791070ff68fbed3b2e702849",
+          "current_matches": true,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.Deletion.deletion_count",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        },
+        {
+          "module": "FleetHelpers.SevenFiveCover",
+          "source_sha256": "784e7a10212d7450ed0248f447c2c7e6932eb5e8df0917a608f2797196518147",
+          "checked_git_blob": "f6a106c9c77dfe7b48a5c8669731f922fe3b892c",
+          "current_git_blob": "f6a106c9c77dfe7b48a5c8669731f922fe3b892c",
+          "current_matches": true,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.SevenFiveCover.encoding_correct",
+              "axioms": [
+                "propext"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveCover.no_four_cover",
+              "axioms": [
+                "propext"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveCover.minimum_cover_lower",
+              "axioms": [
+                "propext",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveCover.every_quint_contains_triple_needs_five",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveCover.five_witness_covers_every_quint",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        },
+        {
+          "module": "FleetHelpers.SevenFiveRegistered",
+          "source_sha256": "ff268c3f616a4057a30d89d9b8d19f197d6a2797d38683a690442f77bb772adc",
+          "checked_git_blob": "1c5de6ecd2c4d6fbe6e93620523418aa74783b0a",
+          "current_git_blob": "02ec7c548c2fc7f2e7a8ed6589ea46749f06494e",
+          "current_matches": false,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.SevenFiveRegistered.card_le_thirty",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveRegistered.upper_seven",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveRegistered.affine_lower",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.SevenFiveRegistered.exact_nine",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        },
+        {
+          "module": "FleetHelpers.TwoMorePairCover",
+          "source_sha256": "fe3b41968882b3b12e3f8396d96c477cf619adf0c0a711e17e7a7fa182517575",
+          "checked_git_blob": "9647f23ba3c83772f4494cd2128d61d3c8e135dd",
+          "current_git_blob": "45cb5085f19ff204eed77c15047c78346485694d",
+          "current_matches": false,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.TwoMorePairCover.pair_cover_incidence_bound",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TwoMorePairCover.cliqueExtremalNumber_two_more_le",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TwoMorePairCover.six_three_four_le",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TwoMorePairCover.seven_four_five_le",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        }
+      ]
+    },
+    {
+      "run": 47538311170,
+      "artifact": 15944260688,
+      "artifact_url": "https://github.com/tharunekam/math-work/actions/runs/47538311170/artifacts/15944260688",
+      "artifact_sha256": "651df6a1555b690eda2d5d9160263069e4a596f324b82968f56b1e7ada12cf26",
+      "downloaded_sha256": "651df6a1555b690eda2d5d9160263069e4a596f324b82968f56b1e7ada12cf26",
+      "zip_crc_test": "all entries passed",
+      "worker_commit": "67eef1e07416e519f6579c61b9ab5dfeec1589a5",
+      "archive_sha256_reported": "ab5d18fc4f7b99aa3757f3793de09abf98df434fc131ec8c614826df308f57ae",
+      "build_exit": 0,
+      "helper_audit_exit": 0,
+      "helper_audit_stderr": "",
+      "modules": [
+        {
+          "module": "FleetHelpers.TenFiveWitness",
+          "source_sha256": "3c60fceeaa9818c24948f07de362d0a6f64be9f6a214f5f8c151d580025cd6cb",
+          "checked_git_blob": "eb9b6c248183cdcd5ce561f8e937897831a27c91",
+          "current_git_blob": "eb9b6c248183cdcd5ce561f8e937897831a27c91",
+          "current_matches": true,
+          "compile_exit": 0,
+          "compile_stderr": "",
+          "audit": [
+            {
+              "name": "FleetHelpers.TenFiveWitness.missing_card",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TenFiveWitness.family_card",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TenFiveWitness.family_free",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            },
+            {
+              "name": "FleetHelpers.TenFiveWitness.ten_lower",
+              "axioms": [
+                "propext",
+                "Classical.choice",
+                "Quot.sound"
+              ]
+            }
+          ],
+          "forbidden_token_scan": "no sorry or admit tokens in current source"
+        }
+      ]
+    }
+  ],
+  "limitations": "Audit entries transcribed from original helper-axioms.stdout; original raw stdout, stderr, commands, exits, compiler hash, OLeans and request are in linked immutable artifacts. No upper bound of 100 at order ten is kernel-registered yet."
+}
