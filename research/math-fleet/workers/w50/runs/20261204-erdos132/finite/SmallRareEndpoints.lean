@@ -13,10 +13,10 @@ noncomputable def width (A : Finset Plane) : Nat :=
   (A.offDiag.image (fun p => dist p.1 p.2)).card
 
 def Narrow (n k r : Nat) : Prop :=
-  ∀ A : Finset Plane, A.card=n → width A≤k → r≤(rareDistances A).card
+  ∀ A : Finset Plane, A.card=n → width A ≤ k → r ≤ (rareDistances A).card
 
 private theorem individual (A : Finset Plane) {n : Nat} (size : A.card=n) :
-    minRareCount n≤(rareDistances A).card := by
+    minRareCount n ≤ (rareDistances A).card := by
   unfold minRareCount
   apply csInf_le
   · exact ⟨0,fun _ _ => Nat.zero_le _⟩
@@ -26,7 +26,7 @@ private theorem individual (A : Finset Plane) {n : Nat} (size : A.card=n) :
 the remaining exact minimum is equivalent to a restricted geometric statement. -/
 theorem exact_iff {n k r : Nat}
     (model : ∃ A : Finset Plane, A.card=n ∧ (rareDistances A).card=r)
-    (wide : ∀ A : Finset Plane, A.card=n → k<width A → r≤(rareDistances A).card) :
+    (wide : ∀ A : Finset Plane, A.card=n → k<width A → r ≤ (rareDistances A).card) :
     minRareCount n=r ↔ Narrow n k r := by
   obtain ⟨B,sites,labels⟩ := model
   constructor
@@ -40,13 +40,13 @@ theorem exact_iff {n k r : Nat}
       apply le_csInf
       · exact ⟨r,B,sites,labels⟩
       · rintro x ⟨A,size,rfl⟩
-        by_cases h : width A≤k
+        by_cases h : width A ≤ k
         · exact bounded A size h
         · exact wide A size (Nat.lt_of_not_ge h)
 
 /-- For odd cardinality the counting estimate gives the precise finite
 spectrum cutoff r+m−2 for proving r rare lengths. -/
-theorem odd_cutoff {m k r : Nat} (large : 1≤m) (room : r+m≤k+2)
+theorem odd_cutoff {m k r : Nat} (large : 1 ≤ m) (room : r+m ≤ k+2)
     (example_set : ∃ A : Finset Plane, A.card=2*m+1 ∧ (rareDistances A).card=r) :
     minRareCount (2*m+1)=r ↔ Narrow (2*m+1) k r := by
   apply exact_iff example_set
