@@ -31,8 +31,8 @@ theorem missedFraction_le {N M t : ℕ} (enough : 2≤t) (rN : t≤N) (rM : t≤
   apply (div_le_div_iff₀ (by positivity) (by positivity)).2
   nlinarith only [cast]
 
-private theorem even_error (k : ℕ) :
-    (errorBase (2*k):ℝ)=4*(k:ℝ)^2*(2:ℝ)^k := by
+theorem even_error (k : ℕ) :
+    (errorBase (2*k):ℝ)=8*(k:ℝ)*(2:ℝ)^k := by
   unfold errorBase
   rw [show (2*k+1)/2=k by omega]
   push_cast
@@ -53,11 +53,11 @@ theorem high_rate_square_completion {a : ℝ} (positive : 0<a) (rate : 2<a^2)
   have pb := (tendsto_pow_const_div_const_pow_of_one_lt 2 hb).comp escapes
   have smallA : ∀ᶠ n in atTop,((idx n:ℕ):ℝ)^2/a^(idx n)<1/8 :=
     pa.eventually (eventually_lt_nhds (by norm_num))
-  have smallB : ∀ᶠ n in atTop,((idx n:ℕ):ℝ)^2/b^(idx n)<1/8 :=
+  have smallB : ∀ᶠ n in atTop,((idx n:ℕ):ℝ)^2/b^(idx n)<1/16 :=
     pb.eventually (eventually_lt_nhds (by norm_num))
-  have top : Tendsto (fun n=>8*(4*(((idx n:ℕ):ℝ)^2/b^(idx n)))^2) atTop (𝓝 0) :=by
+  have top : Tendsto (fun n=>8*(8*(((idx n:ℕ):ℝ)^2/b^(idx n)))^2) atTop (𝓝 0) :=by
     simpa only [mul_zero,zero_pow (by decide : 2≠0)] using
-      (tendsto_const_nhds (x:=(8:ℝ))).mul (((tendsto_const_nhds (x:=(4:ℝ))).mul pb).pow 2)
+      (tendsto_const_nhds (x:=(8:ℝ))).mul (((tendsto_const_nhds (x:=(8:ℝ))).mul pb).pow 2)
   apply squeeze_zero' (Eventually.of_forall fun n=>missedFraction_nonneg _ _ _) _ top
   filter_upwards [large,smallA,smallB,escapes.eventually (eventually_ge_atTop 1)] with n hs hA hB hi
   let k:=idx n
@@ -69,18 +69,21 @@ theorem high_rate_square_completion {a : ℝ} (positive : 0<a) (rate : 2<a^2)
     have h:= (div_lt_iff₀ ap).mp hA
     linarith
   have natCap : 8*k^2≤N:=by exact_mod_cast aCap
-  have bCap : 8*(k:ℝ)^2≤b^k := by
+  have bCap : 16*(k:ℝ)^2≤b^k := by
     have h:= (div_lt_iff₀ bp).mp hB
     linarith
   have combined : b^k*(2:ℝ)^k=(a^k)^2 :=by
     rw [←mul_pow,show b*2=a^2 by dsimp only [b];ring]
     rw [←pow_mul,←pow_mul,Nat.mul_comm]
   have side2 : (a^k)^2≤(N:ℝ)^2 := pow_le_pow_left₀ ap.le hs 2
+  have kreal : (1:ℝ)≤(k:ℝ) := by exact_mod_cast (show 1≤k from hi)
+  have linear : (k:ℝ)≤(k:ℝ)^2 := by nlinarith [mul_nonneg (sub_nonneg.mpr kreal) (by positivity : 0≤(k:ℝ))]
+  have linPow:=mul_le_mul_of_nonneg_right linear (by positivity : 0≤(2:ℝ)^k)
   have scale : 2*(errorBase (2*k):ℝ)≤(N:ℝ)*(N:ℝ) :=by
     rw [even_error]
     have h:=mul_le_mul_of_nonneg_right bCap (by positivity : 0≤(2:ℝ)^k)
     rw [combined] at h
-    nlinarith only [h,side2]
+    nlinarith only [h,side2,linPow]
   have sc : 2*errorBase (2*k)≤N*N :=by exact_mod_cast scale
   have kpos : 1≤k:=hi
   have range : 2*k≤N :=by nlinarith only [natCap,kpos,Nat.mul_le_mul_left k kpos]
@@ -88,18 +91,19 @@ theorem high_rate_square_completion {a : ℝ} (positive : 0<a) (rate : 2<a^2)
     have h:=Nat.mul_le_mul_left 2 (Nat.choose_le_pow (2*k) 2)
     nlinarith only [h,natCap]
   have frac := missedFraction_le (by omega : 2≤2*k) range range size size sc
-  have ratio : (errorBase (2*k):ℝ)/((N:ℝ)*(N:ℝ)) ≤ 4*((k:ℝ)^2/b^k) :=by
-    rw [even_error,←mul_div_assoc 4 ((k:ℝ)^2) (b^k)]
+  have ratio : (errorBase (2*k):ℝ)/((N:ℝ)*(N:ℝ)) ≤ 8*((k:ℝ)^2/b^k) :=by
+    rw [even_error,←mul_div_assoc 8 ((k:ℝ)^2) (b^k)]
     apply (div_le_div_iff₀ (by positivity) bp).2
     calc
-      (4*(k:ℝ)^2*(2:ℝ)^k)*b^k=(4*(k:ℝ)^2)*(b^k*(2:ℝ)^k) := by ring
-      _ = (4*(k:ℝ)^2)*(a^k)^2 := by rw [combined]
-      _ ≤ (4*(k:ℝ)^2)*((N:ℝ)*(N:ℝ)) := by
-        simpa only [pow_two] using mul_le_mul_of_nonneg_left side2 (by positivity : 0≤4*(k:ℝ)^2)
+      (8*(k:ℝ)*(2:ℝ)^k)*b^k=(8*(k:ℝ))*(b^k*(2:ℝ)^k) := by ring
+      _ = (8*(k:ℝ))*(a^k)^2 := by rw [combined]
+      _ ≤ (8*(k:ℝ)^2)*((N:ℝ)*(N:ℝ)) := by
+        simpa only [pow_two] using mul_le_mul (mul_le_mul_of_nonneg_left linear (by norm_num : (0:ℝ)≤8)) side2 (sq_nonneg _) (by positivity)
   exact frac.trans (mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) ratio 2) (by norm_num))
 
 end Erdos77Grid
 
+#print axioms Erdos77Grid.even_error
 #print axioms Erdos77Grid.missedFraction_nonneg
 #print axioms Erdos77Grid.missedFraction_le
 #print axioms Erdos77Grid.high_rate_square_completion

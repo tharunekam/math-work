@@ -9,7 +9,7 @@ namespace Erdos77Grid
 
 open Finset
 
-def errorBase (t : ℕ) := (t*t)*2^((t+1)/2)
+def errorBase (t : ℕ) := t*(4*2^((t+1)/2))
 
 private theorem pair_power {j t : ℕ} (le : j≤t) :
     2^(j.choose 2)≤(2^((t+1)/2))^j := by
@@ -20,6 +20,36 @@ private theorem pair_power {j t : ℕ} (le : j≤t) :
   apply Nat.pow_le_pow_right (by decide)
   rw [Nat.choose_two_right]
   omega
+
+private theorem linear_exponential (t : ℕ) : t≤4*2^(t/4) := by
+  have grow (s : ℕ) : s+1≤2^s := by
+    induction s with
+    | zero => decide
+    | succ s ih => rw [Nat.pow_succ];omega
+  have h:=grow (t/4)
+  omega
+
+/-- Large overlaps cost at most four choices per shared site. For small
+overlaps the saved correlation exponent absorbs the binomial factor. -/
+theorem weighted_choose {j t : ℕ} (le : j≤t) :
+    t.choose j*2^(j.choose 2)≤(4*2^((t+1)/2))^j := by
+  by_cases big:t≤2*j
+  · have c : t.choose j≤4^j := by
+      calc
+        _ ≤ 2^t := Nat.choose_le_two_pow t j
+        _ ≤ 2^(2*j) := Nat.pow_le_pow_right (by decide) big
+        _ = 4^j := by rw [Nat.pow_mul]
+    simpa only [Nat.mul_pow] using Nat.mul_le_mul c (pair_power le)
+  · have ex : t/4+(j+1)/2≤(t+1)/2 := by omega
+    have cap : t*2^((j+1)/2)≤4*2^((t+1)/2) := by
+      calc
+        _ ≤ (4*2^(t/4))*2^((j+1)/2) := Nat.mul_le_mul_right _ (linear_exponential t)
+        _ = 4*2^(t/4+(j+1)/2) := by rw [Nat.pow_add,Nat.mul_assoc]
+        _ ≤ _ := Nat.mul_le_mul_left 4 (Nat.pow_le_pow_right (by decide) ex)
+    calc
+      _ ≤ t^j*(2^((j+1)/2))^j := Nat.mul_le_mul (Nat.choose_le_pow t j) (pair_power (Nat.le_refl j))
+      _ = (t*2^((j+1)/2))^j := (Nat.mul_pow _ _ _).symm
+      _ ≤ _ := Nat.pow_le_pow_left cap j
 
 private theorem geometric_upper (A L n : ℕ) (small : 2*A≤L) :
     (∑i∈range (n+1),A^i*L^(n-i))≤2*L^n := by
@@ -78,11 +108,13 @@ private theorem row_excess {N M t : ℕ} (P : Transversal N M t) (enough : 2≤t
         change i+2≤f Q
         omega
       have cap:F.card≤t.choose j*(t^j*(N*M)^(t-j)) := (card_le_card sub).trans (overlap_tail P t j)
-      have powcap : w i≤(2^((t+1)/2))^j := (Nat.sub_le _ _).trans (pair_power jt)
+      have weight : t.choose j*w i≤(4*2^((t+1)/2))^j :=
+        (Nat.mul_le_mul_left (t.choose j) (Nat.sub_le _ _)).trans (weighted_choose jt)
       calc
         (∑_Q∈F,w i)=F.card*w i := by simp
-        _ ≤ (t^j*(t^j*(N*M)^(t-j)))*(2^((t+1)/2))^j :=
-          Nat.mul_le_mul (cap.trans (Nat.mul_le_mul_right _ (Nat.choose_le_pow t j))) powcap
+        _ ≤ (t.choose j*(t^j*(N*M)^(t-j)))*w i := Nat.mul_le_mul_right _ cap
+        _ = (t^j*(N*M)^(t-j))*(t.choose j*w i) := by ring
+        _ ≤ (t^j*(N*M)^(t-j))*(4*2^((t+1)/2))^j := Nat.mul_le_mul_left _ weight
         _ = (errorBase t)^(i+2)*(N*M)^(t-2-i) := by
           rw [show t-j=t-2-i by dsimp only [j];omega]
           dsimp only [j,errorBase];simp only [Nat.mul_pow];ring
@@ -137,4 +169,5 @@ theorem missed_grid_bound (N M t : ℕ) (enough : 2≤t) (rN : t≤N) (rM : t≤
 
 end Erdos77Grid
 
+#print axioms Erdos77Grid.weighted_choose
 #print axioms Erdos77Grid.missed_grid_bound
