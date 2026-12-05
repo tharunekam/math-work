@@ -1,0 +1,9 @@
+# All twelve published five-input examples
+
+Dujella's December 3, 2026 *Open problems on Diophantine m-tuples and elliptic curves*, Problem 1.5, lists eleven specific coefficient triples and gives the next Sadowski specialization t=9932. The exact positive coefficients of that specialization are (1,119191,1183924204). Source: https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf .
+
+For the six additional coefficient triples beyond the old list of six five-mark examples, new_models.json records the three kernel derivatives and a prime where the 3-division polynomial has no root. These show that all twelve models, taken together with the earlier origin checks, have no nonisomorphic Q-isogenous model with three rational branch roots. The reason this suffices for arbitrary rational isogenies is in the sibling isogeny/PROOF.md. It includes the cyclic rational 4p-isogeny obstruction for odd p>3.
+
+The original research team's published/table.json supplies the five positive marks and ordinates on each of these twelve curves (SHA256 f849219be4fed6abbbd1acce7ef7c2229bff599128cdf996452d6712b3c4d7a3). We used this list as input and rechecked every stated ordinate by multiplication. The Chebyshev conclusions concern all positive exponents at each of these 60 anchors. They use 34 existing complete certificates for anchors already in the earlier 210-model data, 14 denominator bounds, 8 collections of modular quadratic-residue obstructions covering every exponent and 4 universal-mark obstructions from the nonsquareness of x. check.py independently reproduced these using fast-doubling residues, including complete modular period closures. All 60 failed to give another positive integer square mark by this formula.
+
+These are restrictions on two ways of trying to obtain a sixth input. The finite original-model search and its large bound are a separate computation, and neither restriction rules out a sixth input constructed in another way.
