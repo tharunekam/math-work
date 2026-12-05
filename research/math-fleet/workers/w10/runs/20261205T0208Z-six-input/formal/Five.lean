@@ -31,6 +31,7 @@ private theorem parameters (B : ℕ) :
     refine ⟨1057*k+184*l+460,6072*k+1057*l+2644,by omega,by omega,by omega,by omega,?_⟩
     linear_combination h
 
+set_option maxHeartbeats 600000 in
 /-- Arbitrarily large distinct coefficient triples in Sadowski's family have five positive inputs. -/
 theorem unbounded_five (B : ℕ) :
     ∃ t : ℕ, B ≤ t ∧ 1 < 12*t+7 ∧ 12*t+7 < 12*t^2+19*t+8 ∧
@@ -65,8 +66,12 @@ theorem unbounded_five (B : ℕ) :
   · intro i j hij
     fin_cases i <;> fin_cases j <;> dsimp [x] at hij ⊢ <;> first | rfl | omega
   · intro i
-    fin_cases i <;> dsimp [x] <;> first | exact ⟨by omega,st⟩ | exact ⟨by omega,sm⟩ |
-      exact ⟨by omega,sq⟩ | exact ⟨by omega,sp⟩ | exact ⟨by omega,sz⟩
+    fin_cases i
+    · exact ⟨h₀,st⟩
+    · exact ⟨by change 0 < m; omega,sm⟩
+    · exact ⟨by change 0 < 4*t+1; omega,sq⟩
+    · exact ⟨by change 0 < p; omega,sp⟩
+    · exact ⟨by change 0 < z; omega,sz⟩
 
 end MO511399.Sadowski
 
