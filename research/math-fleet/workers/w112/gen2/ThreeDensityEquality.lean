@@ -74,7 +74,7 @@ theorem strict_cost {m p : ℕ} {Y M : Family m} (hp : 2≤p) (room : 2≤m-p)
         (Finset.mem_compl.mp hz) (fun eq => vz (eq ▸ rfl)) (unlike v hv z hz vz) uniquePair dis (by omega)
     · push_neg at large
       have two (w : Fin m) (hw : w∈W) : (F w).card=2 := Nat.le_antisymm (large w hw) (minTwo w hw)
-      obtain ⟨allPairs,_⟩ := W112.TraceBudget.small_case ha hb bDiff.symm two
+      obtain ⟨allPairs,_⟩ := W112.TraceBudget.small_case ha hb (Ne.symm bDiff) two
         (fun w hw => small w hw (two w hw)) qCap notAll unlike budget
       obtain ⟨core,dx,common⟩ := W112.TraceSmall.common_core_of_small hp dt degrees stop three two allPairs few uniquePair
       exact W112.GraphCore.no_rank_two_core hp ac lower sub stop nonempty dx common
