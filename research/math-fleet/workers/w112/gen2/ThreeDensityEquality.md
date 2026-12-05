@@ -26,6 +26,12 @@ Let P₀ be the set of unlike pairs. The canonical two-label count gives |P₀|�
 
 All labels are two-edge subsets of the three pairs in A. Any two such labels intersect, while no pair is common to all labels. Thus at least three labels occur, so |P₀|≥h and the tally is exact with P=P₀. For an unlike pair, its two differing edges together cover A, so the unique physical face over that pair omits exactly A inside T. Every member of M contains the same (p−2)-face F. The graph-cut obstruction excludes such a nonempty stopping subfamily over a complete lower layer.
 
-These cases exclude |M|=3k. Thus the boundary value 3k, which is included in the hard H2 residual, should also permit completion. At present this argument uses Lean-checked upstream incidence lemmas together with additional written classification arguments. The new numerical claim has no complete strict kernel receipt yet.
+## The registered H2 boundary case
+
+**Theorem in ordinary mathematics.** Let n≥2 and k=m−n≥2. Suppose the original complex has dimension n, is integrally acyclic, and contains every (n−1)-face. If it is missing at most 3k of the n-faces, it has an acyclic extension on the same vertices, of the same dimension, that contains every n-face. In particular this settles the first cardinality value of the registered hard H2 statement, which begins at exactly 3k missing n-faces.
+
+Choose an inclusion-maximal dimension-n integral-acyclic extension Y. If Y is incomplete, its whole family M of missing n-faces is nonempty and stopping, and its lower layer remains complete. The upstream odd-coface cost gives |M|≥3k, while passing to an extension gives |M|≤3k. The preceding exhaustive classification excludes equality, so Y contains every n-face. The cases h=1 and p=2 need no omitted hypotheses. A varying-label case already requires h≥2, and a homogeneous three-edge graph with no unmarked vertex is impossible.
+
+The counting and original-chain arguments above have received an independent mathematical review. Formalization is in progress. The strict checker has not certified the complete equality classification or this unconditional boundary theorem. The remaining H2 cases have at least 3k+1 missing n-faces.
 
 [Canonical local-incidence extension](StoppingIncidence.lean) · [Graph-cut obstruction](GraphCore.lean) · [Three-density proofs](ThreeDensityAndGraphCores.md)
