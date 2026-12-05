@@ -1,0 +1,96 @@
+{
+  "worker": "w147",
+  "status": "VERIFIED_INDEPENDENT_HELPERS",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47511817062",
+  "worker_commit": "83066c60ddfe623024bcd45d8f62bda1ce6a181e",
+  "workflow": ".github/workflows/w147-orbit-period.yml",
+  "workflow_git_blob": "4bb996d5ae6354716a558af5692a8371f66b62bd",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "command": "In the pinned formal-conjectures checkout, lake env bash with LEAN_PATH=$PWD:$LEAN_PATH; lean -j1 -o BSDResearch/<module>.olean BSDResearch/<module>.lean for each of five modules.",
+  "artifact": {
+    "id": 15931330016,
+    "name": "w147-orbit-period-47511817062",
+    "size_in_bytes": 2717,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15931330016",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15931330016/zip",
+    "expired": false,
+    "created_at": "2026-12-05T11:39:31Z",
+    "expires_at": "2027-03-05T10:55:27Z",
+    "updated_at": "2026-12-05T11:39:31Z",
+    "digest": "sha256:d0fa8b86ca0a958a5d3636d59a2fee83ed8d8eed920949f630c7295ac2a3b705",
+    "workflow_run": {
+      "id": 47511817062,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w147",
+      "head_sha": "83066c60ddfe623024bcd45d8f62bda1ce6a181e"
+    }
+  },
+  "scope": "For an abelian group with finite prime kernels, multiplication by every positive n has finite kernel. Finiteness of the whole group is then equivalent to one positive uniform annihilator. The period of a cocycle inflated from a finite quotient divides the order of the quotient, subject to the theorem's stated intertwining and cocycle hypotheses. The registered elliptic-curve application and global uniform bound are separate.",
+  "warnings": "FinitePrimeKernels.lean lines 38 and 41 each emit a style warning about letI in a proposition. All five compiler exits and all eight kernel axiom audits passed.",
+  "source_sha256": [
+    "501cc7ca49f5300c44998605d468757400197d679110afebf6e0f9da51a713bd  formal/BSDResearch/FiniteCocycleOrbit.lean",
+    "f76e54749406ca3653a88ae7fe253bd6d40dd832c832fbd6bf7cf0725312547e  formal/BSDResearch/FinitePrimeKernels.lean",
+    "33fa88c41975ce999d01b0bdc8eebed7f2d3b1d9646fe763c6297e9a9017aabe  formal/BSDResearch/FiniteQuotientPeriod.lean",
+    "ce0c79c2c6421037deaac51c2a1a539744a2eb6df898d49072ee74fe46f64f0c  formal/BSDResearch/FiniteTorsionLayers.lean",
+    "5ea9db6aa80e8e21c264a225def5759503dece51194a729b9b2186e6ed392dfc  formal/BSDResearch/OrbitPeriod.lean"
+  ],
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "axioms": {
+    "BSDResearch.finite_killed_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.finite_killed_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.finiteRange_annihilator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.period_dvd_equivalent_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.principal_of_coprime_annihilators": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.finite_killed_of_prime_kernels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.finite_iff_uniform_annihilator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "BSDResearch.period_dvd_card_of_finite_quotient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "exit": {
+    "orbit": 0,
+    "layers": 0,
+    "primes": 0,
+    "period": 0,
+    "quotient": 0
+  },
+  "stdout": {
+    "layers": "'BSDResearch.finite_killed_mul' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BSDResearch.finite_killed_pow' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "orbit": "'BSDResearch.finiteRange_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "period": "'BSDResearch.period_dvd_equivalent_image' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BSDResearch.principal_of_coprime_annihilators' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "primes": "BSDResearch/FinitePrimeKernels.lean:38:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nBSDResearch/FinitePrimeKernels.lean:41:4: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\n'BSDResearch.finite_killed_of_prime_kernels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'BSDResearch.finite_iff_uniform_annihilator' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "quotient": "'BSDResearch.period_dvd_card_of_finite_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
