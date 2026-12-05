@@ -63,6 +63,7 @@ jobs:
         env:
           ARCHIVE_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
+          ACTIONS_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           root="$PWD"
@@ -86,10 +87,26 @@ jobs:
           grep -F "'Green17Original138.twenty_two' depends on axioms:" "$root/results/Final138.log"
           grep -F "'Green17Dyadic.h4_iff_range_22_to_96' depends on axioms:" "$root/results/Final138.log"
           cp Final138.lean Final138.olean "$root/results/"
+          upper="$RUNNER_TEMP/pure-upper"
+          bash "$code/upper/92/setup84.sh" "$code" "$upper" "$root/results/upper"
+          GITHUB_RUN_ID=47518231083 python3 -I "$code/upper/92/collect84.py" "$upper" "$root/results/upper"
+          cp "$upper"/*.olean .
+          cat "$code"/upper/92/canonical-final-archive/part-* > "$RUNNER_TEMP/cap84.zip"
+          printf '%s  %s\n' c9f7792110410ef6f1fde4dff4d6871bcaf470ba598d732a8a362dd2af88387d "$RUNNER_TEMP/cap84.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/cap84.zip" Final84.olean H4Range84.olean
+          printf '%s  %s\n' a5eeae46d75c4d46e43eeaabcc6bb700550f0abf3fada607a066e74e1c62cbf7 H4Range84.olean | sha256sum -c -
+          cp "$code/lower69/parity24/Floor84.lean" "$code/lower138/propositional/Final22To84.lean" .
+          for m in Floor84 Final22To84; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/hashes.txt"
+            cp "$m.lean" "$m.olean" "$root/results/"
+          done
+          grep -F "'Green17Dyadic.h4_iff_range_22_to_84' depends on axioms:" "$root/results/Final22To84.log"
           sha256sum Final138.lean Final138.olean >> "$root/results/hashes.txt"
           tar -cJf "$root/results/original-green14.tar.xz" .lake/build/lib/lean/FormalConjectures/GreensOpenProblems/14.olean*
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: green17-original-range-22-96
+          name: green17-original-range-22-84
           path: results

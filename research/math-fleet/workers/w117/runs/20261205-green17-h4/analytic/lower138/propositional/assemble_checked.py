@@ -66,9 +66,12 @@ with localzip((CODE/"upper/canonical-21-96-archive").glob("part-*"),"4499bbc261e
 pack=(CODE/"upper/pair/ordinary-upper96-local.tar.xz").read_bytes()
 assert datahash(pack)=="708fc532f17e8b40c0e573e00524fb3caaa26b12a2b5f2418182670fb617cc58"
 unpack(pack,"checked-upper96")
-num=artifacts(47521165645,"1703e81ce72de8eb94aba852d07b51387bc70d20")
+base=api(f"{API}/artifacts/15935712228")
+assert base["name"]=="green17-bool138-base" and base["digest"]=="sha256:a19edb34daa52e63f3f246e88dce3fa58a31595baa210cd3b4e3b30b2a3508f1"
+assert base["workflow_run"]["id"]==47521165645 and base["workflow_run"]["head_sha"]=="1703e81ce72de8eb94aba852d07b51387bc70d20"
+num=artifacts(47537208980,"360dc55f1e37eaf27c01cb23d29d31d4f53ea7f1")
 geom=artifacts(47521946863,"c920e36daf5fc4e29a33703e79811b8d6d69a6b7")
-staged("prepare-objects.tar.xz","numerical-base",num["green17-bool138-base"])
+staged("prepare-objects.tar.xz","numerical-base",base)
 for j in range(8):staged(f"shard{j}-objects.tar.xz",f"numerical-shard-{j}",num[f"green17-bool138-shard-{j}"])
 staged("link-objects.tar.xz","numerical-topology",num["green17-bool138-final-derivation"])
 staged("geometric-binding-objects.tar.xz","original-geometric-binders",geom["green17-138-original-inputs-and-h4"])

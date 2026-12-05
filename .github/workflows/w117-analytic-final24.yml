@@ -1,0 +1,121 @@
+name: Link every W117 even-parity deduction to the genuine H4 interval 24 to 84
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/final-selection.json']
+permissions:
+  contents: read
+  actions: read
+env:
+  CODE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24
+  BASE: research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower138/propositional
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'a0e9cfa2c4dd57f5466684a3145ab09b3adf90cb'
+          path: checker
+          persist-credentials: false
+          sparse-checkout: |
+            data
+            reductions/Green14.W_3_17.R1.lean
+            reductions/Green14.W_3_17.R1.H1.R1.lean
+          sparse-checkout-cone-mode: false
+      - run: mkdir results
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$pin" > ../results/revisions.txt
+      - name: Reconstruct both signed derivation streams and recheck the original registered interval
+        shell: bash
+        env:
+          ARCHIVE_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+          ACTIONS_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          code="$root/source/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic"
+          cd formal
+          lake build 'FormalConjectures.GreensOpenProblems.«14»'
+          export LEAN_PATH="$PWD/.lake/build/lib/lean:$(lake env printenv LEAN_PATH):$PWD"
+          curl -fLsS --retry 3 -H "Authorization: Bearer $ARCHIVE_TOKEN" https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15930132825/zip -o "$RUNNER_TEMP/lower21.zip"
+          printf '%s  %s\n' d0bba838bbfebb57ee30861072e7d08b6e210633b769e3fff8394e4fb705e7b6 "$RUNNER_TEMP/lower21.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/lower21.zip" canonical-objects.tar.xz LowerTwentyOne.olean H4TwentyOne.olean
+          printf '%s  %s\n' 7a3acf2d4bb5905906058dc3b290cdf4e01d7dcca50bdc22a0eadaeade5dac18 canonical-objects.tar.xz 78a49f45e6017495f4a4e2682bc2c985ad6199859bb07348c44d45d707038385 LowerTwentyOne.olean 8fe862141069b5fc2b0fe4eb9c71b4a21f7a35a1f190e074ebffe426939c157c H4TwentyOne.olean | sha256sum -c -
+          tar -xJf canonical-objects.tar.xz
+          git -C "$root/checker" ls-tree HEAD -- reductions/Green14.W_3_17.R1.lean reductions/Green14.W_3_17.R1.H1.R1.lean | tee "$root/results/reductions.txt"
+          tar -cJf "$root/results/original-green14.tar.xz" .lake/build/lib/lean/FormalConjectures/GreensOpenProblems/14.olean*
+          printf '%s  %s\n' 708fc532f17e8b40c0e573e00524fb3caaa26b12a2b5f2418182670fb617cc58 "$code/upper/pair/ordinary-upper96-local.tar.xz" | sha256sum -c -
+          tar -xJf "$code/upper/pair/ordinary-upper96-local.tar.xz"
+          cat "$code"/upper/canonical-21-96-archive/part-* > "$RUNNER_TEMP/H4Range96.zip"
+          printf '%s  %s\n' 4499bbc261e879dcb6d089081d2399bc2a0dc082c802f64212fca7d51b00557d "$RUNNER_TEMP/H4Range96.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/H4Range96.zip" H4Range96.olean
+          printf '%s  %s\n' 7a109c2f8d6ad6afff4a861d663fc3167ada07b38a5633290a0f57d713178571 H4Range96.olean | sha256sum -c -
+          cat "$code"/lower138/verified-interval-kernels/part-* > "$RUNNER_TEMP/intervals.tar.xz"
+          printf '%s  %s\n' b2dbd99d4d1dcb94d9b4cf6152ce4b9740e26cd999bdd924d4a7e9628ff62c81 "$RUNNER_TEMP/intervals.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/intervals.tar.xz"
+          cat "$code"/lower138/canonical-139-archive/part-* > "$RUNNER_TEMP/boundaries.zip"
+          printf '%s  %s\n' 1fa8fd449d9b7b82aeb88b348f912b2cdcef461af4323125f0bbf1f516440582 "$RUNNER_TEMP/boundaries.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/boundaries.zip" PrefixSemantics.olean TypedClauses.olean Formula204.olean Window204.olean H4Boundary139.lean
+
+          cat "$code"/lower69/verified-catalogue-objects/part-* > "$RUNNER_TEMP/four69.tar.xz"
+          printf '%s  %s\n' 5b632b1e702c08f842b02c0a00f139a83ed1ad8954966822ce6588343be9ebc4 "$RUNNER_TEMP/four69.tar.xz" | sha256sum -c -
+          tar -xJf "$RUNNER_TEMP/four69.tar.xz"
+          python3 -I "$code/lower69/parity24/assemble24.py" "$code" "$PWD" "$root/results"
+          upper="$RUNNER_TEMP/pure-upper"
+          bash "$code/upper/92/setup84.sh" "$code" "$upper" "$root/results/upper"
+          GITHUB_RUN_ID=47518231083 python3 -I "$code/upper/92/collect84.py" "$upper" "$root/results/upper"
+          cp "$upper"/*.olean .
+          cat "$code"/upper/92/canonical-final-archive/part-* > "$RUNNER_TEMP/cap84.zip"
+          printf '%s  %s\n' c9f7792110410ef6f1fde4dff4d6871bcaf470ba598d732a8a362dd2af88387d "$RUNNER_TEMP/cap84.zip" | sha256sum -c -
+          unzip -jo "$RUNNER_TEMP/cap84.zip" Final84.olean H4Range84.olean
+          printf '%s  %s\n' a5eeae46d75c4d46e43eeaabcc6bb700550f0abf3fada607a066e74e1c62cbf7 H4Range84.olean | sha256sum -c -
+          cp "$code"/lower69/parity24/{Canonical24,Floor84,Final24To84}.lean .
+          for m in Final24 Canonical24 Floor84 Final24To84; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log"; then exit 1; fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/module-checksums.txt"
+            cp "$m.lean" "$m.olean" "$root/results/"
+          done
+          grep -F "'Green17ParityCNF.true_twenty_four' depends on axioms:" "$root/results/Final24.log"
+          grep -F "'Green17Dyadic.h4_iff_range_24_to_84' depends on axioms:" "$root/results/Final24To84.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: green17-original-range-24-84
+          path: results
