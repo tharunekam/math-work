@@ -16,7 +16,7 @@ permissions:
   contents: write
 jobs:
   plan:
-    runs-on: ubuntu-26.04
+    runs-on: ${{ startsWith(matrix.proof, 'reductions/') && 'macos-15' || 'ubuntu-26.04' }}
     outputs:
       paths: ${{ steps.files.outputs.paths }}
     steps:
@@ -39,7 +39,10 @@ jobs:
           else:
               changed=subprocess.check_output(['git','diff','--name-only','HEAD^','HEAD'],text=True).splitlines()
               selected=[p for p in files if str(base/p) in changed]
-              if selected: files=selected
+              if selected:
+                  files=selected
+              elif os.environ.get("GITHUB_EVENT_NAME")=="push":
+                  files=[p for p in files if p.startswith("reductions/")]
           with open(os.environ['GITHUB_OUTPUT'],'a') as out: print('paths='+json.dumps(files),file=out)
           PY
   check:
@@ -57,6 +60,12 @@ jobs:
       WORKER: research/math-fleet/workers/w844
       PROOF: ${{ matrix.proof }}
     steps:
+      - name: Select GNU utilities for the portable stock checker
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          brew list --versions coreutils >/dev/null || brew install coreutils
+          echo "$(brew --prefix coreutils)/libexec/gnubin" >> "$GITHUB_PATH"
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: work
