@@ -1,0 +1,36 @@
+open Green17Bridge Green17Bridge.Historical
+set_option maxRecDepth 300000
+set_option maxHeartbeats 0
+
+def sourceGuard : List (Literal Nat) := GUARD
+
+theorem signedOriginal : ExcludesCube counterexampleCNF sourceGuard := by
+  intro f hf hm
+  have redIn : seed.all (fun x => decide (x < 278) && sourceGuard.contains (x,true)) = true := by decide +kernel
+  have blueIn : blueSeed.all (fun x => decide (x < 278) && sourceGuard.contains (x,false)) = true := by decide +kernel
+  have hr : ∀ x ∈ seed, extend f x = true := by
+    intro x hx
+    have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp redIn x hx)
+    have hlt : x < 278 := of_decide_eq_true h.1
+    have hmem : (x,true) ∈ sourceGuard := by simpa using h.2
+    have hval : f x = true := hm (x,true) hmem
+    simpa only [extend, if_pos hlt] using hval
+  obtain ⟨x,hx,hval⟩ := signedNumerical (noTriple_of_cnf hf) (edges_of_cnf hf) (initial_of_cnf hf) hr
+  have h := Bool.and_eq_true_iff.mp (List.all_eq_true.mp blueIn x hx)
+  have hlt : x < 278 := of_decide_eq_true h.1
+  have hmem : (x,false) ∈ sourceGuard := by simpa using h.2
+  have hblue : f x = false := hm (x,false) hmem
+  have hred : f x = true := by simpa only [extend, if_pos hlt] using hval
+  exact Bool.noConfusion (hblue.symm.trans hred)
+
+private theorem transfer (c : List (Literal Nat))
+    (cover : sourceGuard.all (fun l => c.contains l) = true) : ExcludesCube counterexampleCNF c := by
+  intro f hf hm
+  apply signedOriginal f hf
+  intro l hl
+  exact hm l (by simpa using List.all_eq_true.mp cover l hl)
+
+theorem canonical : ExcludesCube counterexampleCNF ((historicalTree.guards [])[CASEID]!) :=
+  transfer _ (by decide +kernel)
+end GreenHitting.CanonicalCaseCASEID
+#print axioms GreenHitting.CanonicalCaseCASEID.canonical
