@@ -31,7 +31,8 @@ MODULES = {
     "RamseyGridPacking": 6,
     "ErdosGridRulesNative": 5,
     "ErdosGridDensePacking": 4,
-    "ErdosGridTilings": 2
+    "ErdosGridTilings": 2,
+    "ErdosGridEdits": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
