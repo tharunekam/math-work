@@ -16,18 +16,30 @@ def run(t):
     for i,j in pairs:
         for p in factorint(abc[j]-abc[i]):
             if abc[i]%p:allowed.setdefault(p,[]).append((i,j))
-    cs=[]
+    primes=sorted(set(primerange(2,100))|set(allowed)|set(q for a in abc for q in factorint(a)))
+    signature={p:[0]+[1 if pow(v,(p-1)//2,p)==1 else -1 for v in range(1,p)] for p in primes if 2<p<=97}
+    @lru_cache(maxsize=6000)
+    def early(p,cs):
+        if p==2:return necessary(2,abc,cs)
+        return any(all((value:=signature[p][(1+a*x)%p])==0 or value==d for a,d in zip(abc,cs)) for x in range(p))
+    kept=[0]*len(primes);cs=[];total=prod(len(r)+1 for r in allowed.values());checked=0
     for v in product(*[[None]+rows for rows in allowed.values()]):
         d=[1,1,1]
         for p,pair in zip(allowed,v):
             if pair is not None:
                 for i in pair:d[i]*=p
-        cs.append(tuple(d))
-    assert len(set(cs))==len(cs)
-    stages=[['pair_support',len(cs)]]
-    for p in sorted(set(primerange(2,100))|set(allowed)|set(q for a in abc for q in factorint(a))):
-        cs=[d for d in cs if necessary(p,abc,d)]
-        stages.append([p,len(cs)])
+        checked+=1
+        for i,p in enumerate(primes):
+            if p==2:
+                key=tuple((z%8 if z%2 else z%16) for z in d)
+                ok=early(p,key)
+            elif p<=97:ok=early(p,tuple(signature[p][z%p] for z in d))
+            else:ok=necessary(p,abc,d)
+            if not ok:break
+            kept[i]+=1
+        else:cs.append(tuple(d))
+    assert checked==total and len(set(cs))==len(cs)
+    stages=[['pair_support',total]]+[[p,n] for p,n in zip(primes,kept)]
     for m in (9,25,49,121,169,289,361,529,729,2048):
         left=[]
         for d in cs:

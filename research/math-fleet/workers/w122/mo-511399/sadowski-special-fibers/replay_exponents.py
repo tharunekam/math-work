@@ -16,15 +16,22 @@ def matrix_power(A,n,p):
         v=matrix_product(v,v,p)
         if bit=='1':v=matrix_product(v,A,p)
     return v
-def verify(cert,abc,ds,leg,seed):
+def verify(cert,abc,ds,leg,seed,unit_modulus=None,period=None):
     D,E,F,a,b=leg;u,v=seed;h=2*a*b;g=a+b;k=b-a
-    assert u*u-D*v*v==k*k and E*E-D*F*F==1
-    assert u*u*2<=k*k*(E+1) and E>=3
+    assert u*u-D*v*v==k*k
+    if unit_modulus is None:
+        assert E*E-D*F*F==1 and u*u*2<=k*k*(E+1) and E>=3
+    else:
+        assert unit_modulus>1 and (E*E-D*F*F-1)%unit_modulus==0
+        # Every two positive partial quotients at least double the denominator.
+        assert period>=6 and u*u*2<k*k*(1<<min(2048,(period-2)//2))
     def form(p):
         assert p>1 and all(p%d for d in range(2,isqrt(p)+1))
         q=1
         while h%(p*q)==0:q*=p
-        m=p*q;T=(E%m,(D*F)%m,F%m,E%m)
+        m=p*q
+        if unit_modulus is not None:assert unit_modulus%m==0
+        T=(E%m,(D*F)%m,F%m,E%m)
         return q,m,T
     def possible(U,p,q):
         if (U-g)%q:return False

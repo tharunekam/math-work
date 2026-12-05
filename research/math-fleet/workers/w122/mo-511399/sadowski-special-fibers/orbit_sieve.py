@@ -32,13 +32,18 @@ def periodic(abc,ds,h,g,D,E,F,u,v,p):
     return None
 
 def eliminate(tables):
-    if any(not rr for p,k,rr in tables):return [next(p for p,k,rr in tables if not rr)],1
+    if any(not rs for p,k,rs in tables):
+        return [next(p for p,k,rs in tables if not rs)],1
+    select=sorted((len(rs)/k,p,k,tuple(rs)) for p,k,rs in tables if len(rs)<k)
     for L in (24,60,120,252,360,504,840,1260,2520,5040,7560,10080,27720,55440,83160,110880,360360,720720,1441440,2162160,4324320,6486480):
-        order=sorted((len(rr)/k,p,k,set(rr)) for p,k,rr in tables if L%k==0 and len(rr)<k)
         live=None;used=[]
-        for _,p,k,rr in order:
-            if live is None:live=[i for r in rr for i in range(r,L,k)]
-            else:live=[i for i in live if i%k in rr]
+        for _,p,k,rs in select:
+            if L%k:continue
+            field=sum(1<<r for r in rs);width=k
+            while width<L:
+                field|=field<<width;width*=2
+            if width!=L:field&=(1<<L)-1
+            live=field if live is None else (live&field)
             used.append(p)
             if not live:return used,L
     return None
