@@ -80,3 +80,22 @@ if(receipt.frontier_forest){
     assert(JSON.stringify(t.guard)===JSON.stringify(parent.guard.concat(parent.pending[i])),'incorrect child scope '+t.origin_path);
   }
 }
+
+if(receipt.conditional_resolutions){
+  const n=receipt.domain;
+  assert(receipt.trials.every(t=>t.n===n),'mixed domain in conditional proof');
+  for(const recipe of receipt.conditional_resolutions){
+    const target=recipe.guarded_red, seen=new Set(target);
+    assert(target.every(x=>x>0) && seen.size===target.length,'malformed all-red target');
+    const blues=[];
+    for(const premise of recipe.forced_blue){
+      const scope=new Set([...target,premise.variable]), certificate=verified.get(premise.witness);
+      assert(certificate && certificate.every(x=>scope.has(x)),'unjustified forced blue '+premise.variable);
+      blues.push(-premise.variable);
+    }
+    const rest=verified.get(recipe.residual), scope=new Set([...target,...blues]);
+    assert(rest && rest.every(x=>scope.has(x)),'unverified residual '+recipe.name);
+    verified.set(recipe.name,target);
+    console.log('DERIVED',recipe.name,target.join(','));
+  }
+}
