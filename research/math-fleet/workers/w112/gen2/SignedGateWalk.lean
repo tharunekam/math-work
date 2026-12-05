@@ -139,7 +139,8 @@ private theorem score_parity [Fintype G] (c : G → ℤ) (x : G → ℤ)
     rcases hx g with a | a
     · simp [a]
     · rw [a]
-      norm_num <;> ring
+      norm_num
+      ring
   unfold score
   simp only [id_eq,h,Finset.sum_add_distrib,Finset.mul_sum]
 
