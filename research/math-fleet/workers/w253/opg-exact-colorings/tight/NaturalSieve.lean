@@ -1,6 +1,7 @@
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Nat.Prime.Basic
 import Mathlib.Data.Nat.ModEq
+import Mathlib.Data.Int.GCD
 
 namespace OMA.EricksonBoundary
 
@@ -23,18 +24,21 @@ theorem avoid_candidates (k : Nat) (bad : Fin k → Fin (k+1) → Prop)
   simp only [Fintype.card_fin] at count
   omega
 
-/-- Invert an affine map on the finite residue set, using cancellation of a coprime multiplier. -/
+/-- Invert an affine map on the finite residue set, using the surjectivity of a coprime multiplier. -/
 theorem initial_residue {p M : Nat} (pos : 0<M) (cop : p.Coprime M) (r m : Nat) :
     ∃ h<M, Nat.ModEq M (r+p*h+2) m := by
-  let f (j : Fin M) : Fin M := ⟨(r+p*j.val+2)%M,Nat.mod_lt _ pos⟩
-  have inj : Function.Injective f := by
-    intro i j eq
-    have start : Nat.ModEq M (r+p*i.val+2) (r+p*j.val+2) := congrArg Fin.val eq
-    have stripped := Nat.ModEq.add_left_cancel' r (Nat.ModEq.add_right_cancel' 2 start)
-    have residues := Nat.ModEq.cancel_left_of_coprime cop.symm stripped
-    exact Fin.ext (residues.eq_of_lt_of_lt i.isLt j.isLt)
-  obtain ⟨i,same⟩ := Finite.surjective_of_injective inj ⟨m%M,Nat.mod_lt _ pos⟩
-  exact ⟨i.val,i.isLt,congrArg Fin.val same⟩
+  change ∃ h, h < M ∧ (r+p*h+2)%M = m%M
+  have onto (t : Nat) : ∃ h, h < M ∧ (p*h)%M=t%M :=
+    Nat.exists_mul_mod_eq_of_coprime t cop pos.ne'
+  let t := (r+2)%M
+  have small : t < M := Nat.mod_lt _ pos
+  obtain ⟨h,lt,hm⟩ := onto (m+M-t)
+  refine ⟨h,lt,?_⟩
+  have order : r+p*h+2=(r+2)+(p*h) := by omega
+  have finish : t+(m+M-t)=m+M := by omega
+  rw [order, Nat.add_mod]
+  change (t+(p*h)%M)%M=m%M
+  rw [hm, Nat.add_mod_mod, finish, Nat.add_mod_right]
 
 /-- Distinct indices below q give distinct residues modulo the auxiliary prime. -/
 theorem bad_unique {q p M r m h n : Nat} (prime : q.Prime) (size : n≤q)
