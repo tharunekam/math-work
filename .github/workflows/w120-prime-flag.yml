@@ -58,6 +58,16 @@ jobs:
           sha256sum "$probe" | tee results/input.sha256
           cd formal
           lake env lean -DwarningAsError=true "$probe" 2>&1 | tee "$GITHUB_WORKSPACE/results/probe.log"
+      - name: Verify the packed digit and convolution identities
+        if: success() || failure()
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w120/probes/Components.lean"
+          if [[ -f "$file" ]]; then
+            cd formal
+            lake env lean "$file" 2>&1 | tee "$GITHUB_WORKSPACE/results/semantics.log"
+          fi
       - name: Check the packed record arithmetic with the Lean kernel
         if: success() || failure()
         shell: bash
