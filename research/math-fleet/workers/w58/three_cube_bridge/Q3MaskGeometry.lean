@@ -18,17 +18,13 @@ theorem label_step (s : Frame n) (w : Fin 8) (i : Fin 3) :
   funext k
   by_cases hk : ∃ j : Fin 3, s.2 j = k
   · obtain ⟨a, rfl⟩ := hk
-    have hm (z : Fin 8) : s.2 a ∈ (localBits z).map s.2 ↔ a ∈ localBits z := by
-      constructor
-      · intro h
-        obtain ⟨b, hb, he⟩ := Finset.mem_map.mp h
-        simpa only [s.2.injective he] using hb
-      · intro h
-        exact Finset.mem_map.mpr ⟨a, h, rfl⟩
     have ht := nextBits w i a
-    by_cases hw : a ∈ localBits w <;> by_cases hi : a = i <;>
-      simp [hw, hi] at ht <;>
-      simp [label, toggle, hm, hw, hi, ht]
+    by_cases hi : a = i
+    · subst a
+      by_cases hw : i ∈ localBits w <;>
+        by_cases hnext : i ∈ localBits (stepWord w i) <;> simp_all [label, toggle]
+    · by_cases hw : a ∈ localBits w <;>
+        by_cases hnext : a ∈ localBits (stepWord w i) <;> simp_all [label, toggle]
   · have hm (z : Fin 8) : k ∉ (localBits z).map s.2 := by
       intro h
       obtain ⟨a, _, he⟩ := Finset.mem_map.mp h
@@ -66,6 +62,7 @@ theorem transverse_state (H : SimpleGraph (Cube n)) (s : Frame n) (g : Fin 4096)
     2 * (if H.Adj (label s w) (toggle {s.2 (p j)} (label s w)) then 1 else 0) +
     (if H.Adj (toggle {s.2 (p 0)} (label s w))
       (toggle {s.2 (p j)} (toggle {s.2 (p 0)} (label s w))) then 1 else 0) = _
+  unfold Realizes at hg
   simp only [← label_step, maskState, hg, firstAt]
   rw [step_interchange w (p j) (p 0)]
 

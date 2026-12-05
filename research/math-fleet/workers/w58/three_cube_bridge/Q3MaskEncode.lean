@@ -49,6 +49,7 @@ theorem noFullFace_frameMask (H : SimpleGraph (Cube n)) (s : Frame n)
   intro w i j hij
   rintro ⟨ha, hb, hc, hd⟩
   have hg := realizes_frameMask H s
+  unfold Realizes at hg
   rw [hg] at ha hb hc hd
   have hn := hf (label s w) (s.2 i) (s.2 j) (fun e => hij (s.2.injective e))
   simp only [← label_step] at hn
