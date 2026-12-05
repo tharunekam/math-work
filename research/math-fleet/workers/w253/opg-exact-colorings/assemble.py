@@ -20,7 +20,7 @@ odd order and use a short prime sieve to obtain effective bounds and complete
 the remaining finite color palettes in Lean.
 -/"""
 
-def assemble(worker: Path, destination: Path, packed: bool = False) -> dict:
+def assemble(worker: Path, destination: Path, packed: bool = False, tight: bool = False) -> dict:
     files = {}
     for path in worker.rglob('*.lean'):
         if 'proofs' in path.relative_to(worker).parts:
@@ -28,6 +28,9 @@ def assemble(worker: Path, destination: Path, packed: bool = False) -> dict:
         if path.stem in files:
             raise ValueError(f'duplicate module {path.stem}')
         files[path.stem] = path
+    if tight:
+        for name in ('FiniteTriangle', 'FiniteIntegration', 'SieveParameters', 'BoundaryMain'):
+            files[name] = files['Tight'+name]
     if packed:
         files['FiniteTriangle'] = files['PackedFiniteTriangle']
     sections = []
@@ -60,6 +63,8 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('worker', type=Path)
     parser.add_argument('destination', type=Path)
-    parser.add_argument('--packed', action='store_true')
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument('--packed', action='store_true')
+    variant.add_argument('--tight', action='store_true')
     args = parser.parse_args()
-    print(assemble(args.worker, args.destination, args.packed))
+    print(assemble(args.worker, args.destination, args.packed, args.tight))
