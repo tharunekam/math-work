@@ -73,9 +73,9 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
   let a := (c-1)/p
   have base : r+p*a=c-1 := Nat.mod_add_div _ _
   have le : h≤a := by
-    by_contra bad
-    have lt := Nat.mul_lt_mul_of_pos_left (show a<h by omega) pos
-    dsimp [d] at dm
+    apply Nat.le_of_not_lt
+    intro bad
+    have lt := Nat.mul_lt_mul_of_pos_left bad pos
     have dc : r+p*h<c := by dsimp [d] at dN; omega
     omega
   let b := a-h
@@ -83,7 +83,8 @@ theorem realize_sieved_marker {c m g p N h : Nat} (hp : 3 ≤ p)
   rw [decomp,Nat.mul_add] at base
   have palette : c=p*b+d+1 := by dsimp [d]; omega
   have b3 : 3≤b := by
-    by_contra bad
+    apply Nat.le_of_not_lt
+    intro bad
     have sm := Nat.mul_le_mul_left p (show b≤2 by omega)
     rw [Nat.mul_comm p 2] at sm
     omega
