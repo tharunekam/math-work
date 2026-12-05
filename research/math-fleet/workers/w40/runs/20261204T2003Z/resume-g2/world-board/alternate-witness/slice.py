@@ -14,6 +14,7 @@ HERE = Path(__file__).resolve().parent
 WORLD = HERE.parent
 sys.path.insert(0, str(WORLD/"row-cache"))
 import hosted
+from sharing import share_visits
 
 N = 17329
 FULL = (1 << N) - 1
@@ -216,19 +217,27 @@ def main : IO Unit := do
         initial_seed_columns_sha256=expected,input_extract_sha256=h((stage/'data.txt').read_bytes()),
         initial_rank_tape_sha256=h(encode(tape)),original_worlds=N,initial_visits=len(tape),variants=[])
     original=tape
-    for iteration,window in enumerate([1000,4000,1000]):
+    mask_raw=(HERE/'hosted-47474547520-keep-bits.xz').read_bytes()
+    assert h(mask_raw)=='e0c9e0924e4468185dfe150c9b5c9c069906f823c2fc5011bd0f0e0c0f31c97b'
+    kept=int.from_bytes(lzma.decompress(mask_raw),'little')
+    tape=[j for i,j in enumerate(original) if kept & (1<<i)]
+    assert h(encode(tape))=='2cb0dbb6c82a134ea3a5b3b15a13f7c3359f4b71a614afb6330aca0fa2fca084'
+    for iteration,window in enumerate([1500,5000,2500]):
         t=time.monotonic()
         history,witnesses,counts=pick_conflicts(rows,seed,tape,window)
+        coordinated,meta=share_visits(rows,seed,tape,history,witnesses,window)
+        witnesses['shared']=coordinated
         variants=[]
         for strategy,chosen in witnesses.items():
             reduced,seed_demands=trace(rows,seed,tape,history,chosen)
+            if strategy=='shared':assert meta['predicted']==len(reduced)
             closed=emit(strategy,reduced,rows,seed,out)
             r=dict(strategy=strategy,retained=len(reduced),closed=closed,seed_demands=seed_demands,
                 changed_witnesses=sum(a!=b for a,b in zip(chosen,witnesses['first'])),sha256=h(encode(reduced)))
             print('VARIANT',iteration,r,flush=True);variants.append((reduced,r))
         best,br=min(variants,key=lambda v:len(v[0]))
         report['variants'].append(dict(round=iteration,window=window,input=len(tape),history=len(history),
-            **counts,elapsed=round(time.monotonic()-t,3),outcomes=[r for _,r in variants],best=br))
+            **counts,sharing=meta,elapsed=round(time.monotonic()-t,3),outcomes=[r for _,r in variants],best=br))
         (out/'replay.json').write_text(json.dumps(report,indent=2)+'\n')
         # Window 4000 can expose an alternate even if the narrow window reaches a fixed point.
         tape=best
