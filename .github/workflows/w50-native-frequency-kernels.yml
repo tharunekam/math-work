@@ -1,4 +1,4 @@
-name: Verify finite-exception spectra for arbitrarily many rotating templates on native Windows x64
+name: Verify canonical rarity for arbitrarily many rotating templates on native Windows x64
 on:
   push:
     branches: [research/w50-rational-gram-anchors-20261205]
@@ -13,7 +13,7 @@ jobs:
   lean:
     if: github.repository == 'tharunekam/math-work'
     runs-on: windows-2022
-    timeout-minutes: 90
+    timeout-minutes: 170
     env:
       PYTHONUTF8: 1
     steps:
@@ -25,12 +25,29 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 53cc6682c60f16e33ce22929d8b22a1c75483a4b
+          ref: aae38165b094a207bfc730313a34f24c2b6f2dec
           path: evidence
           persist-credentials: false
           sparse-checkout: |
             research/math-fleet/workers/w50
             cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the accepted positivity theorem on the canonical planar distance multiplicity
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 0512957a8eaaafc162a20e81477490a9ad294b62
+          path: placement
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132
+      - name: Read the canonical Euclidean rare-distance statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -53,17 +70,17 @@ jobs:
           $native | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
           & "$native\lean.exe" --version
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Download only the pinned transitive Mathlib dependencies
-        working-directory: formal
+      - name: Download the canonical Mathlib import on the exact toolchain
         shell: pwsh
+        working-directory: formal
         run: |
           if ((Get-Content lean-toolchain).Trim() -ne "leanprover/lean4:v4.33.1") { throw "Wrong Lean pin" }
-          lean.exe --version
-          python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_frequencies.py" cache
+          lake.exe exe cache get Mathlib
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Run each stock kernel and axiom audit
-        working-directory: formal
+          if ((git -C .lake/packages/mathlib rev-parse HEAD).Trim() -ne "0df444a360eaa60ab8c11dca51a86af692955474") { throw "Wrong Mathlib pin" }
+      - name: Check frequencies, separated body pairs, matching and exact planar rarity
         shell: pwsh
+        working-directory: formal
         run: |
-          lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_frequencies.py" check
+          lake.exe env python "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/check_native_generic_shells.py" "../evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/native-frequency-family-sources.json"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
