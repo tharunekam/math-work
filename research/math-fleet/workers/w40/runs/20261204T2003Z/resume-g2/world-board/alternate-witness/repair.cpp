@@ -43,6 +43,7 @@ struct Search {
     std::vector<std::uint8_t> allowed;
     std::vector<std::vector<Index>> users;
     std::vector<int> uses;
+    std::vector<Index> blocking_world;
     std::array<Index,columns> source;
     std::array<int,columns> last_fact{};
     std::vector<int> last_pos;
@@ -72,6 +73,7 @@ struct Search {
         }
         assert(input.peek()==std::char_traits<char>::eof());
         allowed.assign(length,1);users.resize(length);uses.resize(length);last_pos.resize(length);
+        blocking_world.assign(length,absent);
     }
 
     void prefilter(World& w,int window) {
@@ -150,6 +152,38 @@ struct Search {
         std::sort(support.begin(),support.end());
     }
 
+    bool scalar_conflict_without(const World& w, Index omitted) const {
+        std::array<std::uint8_t,columns> facts{};
+        for(Index l:w.seed)facts[l]=1;
+        for(int p=0;p<int(visits.size());++p) {
+            if(!allowed[p] || p==omitted)continue;
+            const auto& clause=visits[p];
+            int missing=0,which=0;
+            for(int d=0;d<clause.size;++d)if(!facts[clause.lit[d]^1]) {++missing;which=d;}
+            if(missing==0)return true; // All literals of the row were false on this world.
+            if(missing==1)facts[clause.lit[which]]=1;
+        }
+        return false;
+    }
+
+    int verify_essential(const char* filename) const {
+        std::ofstream stream(filename,std::ios::binary);
+        std::vector<int> distinct(worlds.size());
+        int tested=0;
+        for(int p=0;p<int(visits.size());++p)if(allowed[p]) {
+            Index w=blocking_world[p];
+            if(w>=worlds.size())throw std::runtime_error("no candidate blocking world");
+            if(scalar_conflict_without(worlds[w],static_cast<Index>(p)))
+                throw std::runtime_error("blocked world still has a conflict in direct scalar replay");
+            stream.write(reinterpret_cast<const char*>(&w),sizeof(w));
+            ++distinct[w];++tested;
+        }
+        int witnesses=std::count_if(distinct.begin(),distinct.end(),[](int n){return n>0;});
+        std::cout<<"ESSENTIAL retained="<<tested<<" individual_deletions_verified="<<tested
+                 <<" distinct_blocking_worlds="<<witnesses<<std::endl;
+        return tested;
+    }
+
     int execute(int window,int salt) {
         for(int w=0;w<int(worlds.size());++w) {
             auto& s=worlds[w];prefilter(s,window);
@@ -179,7 +213,7 @@ struct Search {
                 auto& old=worlds[w].support;
                 if(!std::binary_search(old.begin(),old.end(),p))continue;
                 std::vector<Index> replacement;
-                if(!proof(worlds[w],replacement)) {good=false;break;}
+                if(!proof(worlds[w],replacement)) {blocking_world[p]=w;good=false;break;}
                 changed.emplace_back(w,std::move(replacement));
             }
             if(good) {
@@ -210,10 +244,14 @@ struct Search {
 };
 
 int main(int argc,char**argv) {
-    if(argc!=5)throw std::runtime_error("input output window seed");
+    if(argc!=5 && argc!=6)throw std::runtime_error("input output window seed [blocking worlds]");
     std::ifstream input(argv[1],std::ios::binary);
     Search s(input);
     int n=s.execute(std::stoi(argv[3]),std::stoi(argv[4]));
+    if(argc==6) {
+        if(std::stoi(argv[3])<int(s.visits.size()))throw std::runtime_error("full horizon required");
+        s.verify_essential(argv[5]);
+    }
     std::ofstream out(argv[2],std::ios::binary);
     out.write(reinterpret_cast<const char*>(s.allowed.data()),s.allowed.size());
     std::cout<<"DONE retained="<<s.allowed.size()-n<<" removed="<<n<<" worlds="<<s.worlds.size()
