@@ -1,11 +1,8 @@
-module
+import OMAReductions.R_Erdos41_erdos_41_R2
+import FrontierCanonicalCounterexample
+import CubicLimitCounterexample
+import StructuralUpstream
 
-public import OMAReductions.R_Erdos41_erdos_41_R2
-public import FrontierCanonicalCounterexample
-public import CubicLimitCounterexample
-public import StructuralUpstream
-
-@[expose] public section
 namespace Erdos41.CanonicalCubicRoot
 
 open Filter Set OMA.R_Erdos41_erdos_41_R2
