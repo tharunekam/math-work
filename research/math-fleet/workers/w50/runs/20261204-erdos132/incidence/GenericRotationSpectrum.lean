@@ -94,11 +94,10 @@ theorem edges_iff {A B : Finset ℂ} {u : ℂ} (unit : ‖u‖=1)
     apply (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp
     rw [value_signature u unit e,value_signature u unit f,eq]
 
-/-- Exact cardinality of the ordinary, unsquared cross spectrum of any two
-finite templates off a single explicit finite exceptional set. -/
-theorem exact_card (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1)
-    (outside : u∉exceptional (signatures A B)) :
-    (cross A B u).card=(signatures A B).card := by
+/-- Squaring all realized lengths identifies their finite set with the image
+of all distinct signatures at every unit phase, including exceptional phases. -/
+theorem card_value_image (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1) :
+    (cross A B u).card=((signatures A B).image (value u)).card := by
   classical
   have images : ((cross A B u).image (fun d => d^2))=(signatures A B).image (value u) := by
     unfold cross signatures
@@ -115,11 +114,18 @@ theorem exact_card (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1)
   calc
     _ = ((cross A B u).image (fun d => d^2)).card := (card_image_of_injOn inj).symm
     _ = ((signatures A B).image (value u)).card := congrArg card images
-    _ = _ := card_image_of_injOn (value_injective unit outside)
+
+/-- Exact cardinality of the ordinary, unsquared cross spectrum of any two
+finite templates off a single explicit finite exceptional set. -/
+theorem exact_card (A B : Finset ℂ) {u : ℂ} (unit : ‖u‖=1)
+    (outside : u∉exceptional (signatures A B)) :
+    (cross A B u).card=(signatures A B).card := by
+  exact (card_value_image A B unit).trans (card_image_of_injOn (value_injective unit outside))
 
 end Erdos132.GenericRotationSpectrum
 
 #print axioms Erdos132.GenericRotationSpectrum.mem_phases
 #print axioms Erdos132.GenericRotationSpectrum.exceptional_card
 #print axioms Erdos132.GenericRotationSpectrum.edges_iff
+#print axioms Erdos132.GenericRotationSpectrum.card_value_image
 #print axioms Erdos132.GenericRotationSpectrum.exact_card
