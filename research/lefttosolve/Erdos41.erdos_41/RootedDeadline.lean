@@ -1,6 +1,8 @@
 import CubicObstruction
 import StructuralUpstream
 
+/-! A prescribed finite B₃ prefix gives a root-equivalent obstruction. -/
+
 namespace Erdos41.PrefixSearch
 open Set
 
@@ -62,7 +64,7 @@ theorem root_iff_prescribed_prefix (P : Set ℕ) (M : ℕ) (hP : NtupleCondition
       have h₁ := Nat.mul_le_mul_left L (hc i)
       have h₂ : r ≤ r*(i+1)^3 := Nat.le_mul_of_pos_right _ (by positivity)
       rw [Nat.add_mul, Nat.mul_assoc]
-      omega
+      exact Nat.add_le_add h₂ h₁
 
 #print axioms root_iff_prescribed_prefix
 end Erdos41.PrefixSearch
