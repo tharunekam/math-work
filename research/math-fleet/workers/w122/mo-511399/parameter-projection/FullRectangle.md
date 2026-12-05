@@ -1,0 +1,7 @@
+# Both polynomial families through input 8,192 and parameter 10¹⁵⁰
+
+For every integer `3 ≤ k ≤ 10^150`, and for every integer `1 ≤ x ≤ 8192`, the only positive square inputs in either of the four-point polynomial families are the published inputs. There are 103 pairs `(k,x)` in Sadowski's family and 191 in Andrašek's. This result allows all square classes of all three factors.
+
+Sadowski's family required 64,547 square classes, giving 146,213 positive generalized Pell solutions before the parameter and divisibility filters. Andrašek's required 123,200 classes, giving 1,644,315 Pell solutions before filtering. Direct multiplication verified every surviving ordinate. The proof of the square-class reduction, its kernel-checked Bézout identities and the exhaustive continued-fraction enumeration are in GeneralProjection.md and Resultants.lean. The six-input existence question remains open outside these two family rectangles.
+
+The base64-encoded gzip contains the complete ordered ledger for the 16,384 input/family combinations. The decompressed SHA-256 is `c67218ef4b62426f72d965e233463dc29f0f2fc2c2f5485a908cf7de71ed9079`. The independent audit verifies all row keys, exact positive integer square roots for the known marks, and the expected parameter formulas. To reproduce, run all_classes.py over 1 to 8192 with exponent 150, save the output as all150-1-8192.jsonl and run audit_full.py.
