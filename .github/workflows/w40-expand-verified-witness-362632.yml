@@ -1,0 +1,40 @@
+name: Materialize the pinned W40 witness tape
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/w40-expand-verified-witness-362632.yml]
+permissions:
+  contents: read
+jobs:
+  expand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: da17feaf6c96321a13f27e87ce3d282f2da17519
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape/official-request.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify the compressed and uncompressed source bytes
+        env:
+          PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/witness-tape
+        run: |
+          python3 - <<'PY'
+          import base64, gzip, hashlib, json, lzma, os, pathlib
+          folder = pathlib.Path(os.environ["PACKET"])
+          request = json.loads((folder / "official-request.json").read_bytes())
+          packed = (folder / request["submission_xz"]).read_bytes()
+          assert len(packed) == request["submission_xz_bytes"] == 103796
+          assert hashlib.sha256(packed).hexdigest() == request["submission_xz_sha256"] == "2ab4458a51a8a9a722eebc6381d1da464c187c5ad3169b75ab2724a3fb8bc112"
+          lean = lzma.decompress(packed)
+          assert len(lean) == request["submission_bytes"] == 362632
+          assert hashlib.sha256(lean).hexdigest() == request["submission_sha256"] == "59ef422ee76f5c83e78728f62b228dd6057fde1ef73f868843706d25d8379391"
+          assert lean.decode("utf-8").encode("utf-8") == lean
+          payload = base64.b64encode(gzip.compress(lean, mtime=0)).decode()
+          for offset in range(0, len(payload), 6000):
+              print("W40_WITNESS_CHUNK",offset//6000,payload[offset:offset+6000])
+          print("W40_WITNESS_SOURCE",len(lean),hashlib.sha256(lean).hexdigest(),hashlib.sha1(b"blob "+str(len(lean)).encode()+b"\0"+lean).hexdigest())
+          PY
