@@ -20,3 +20,14 @@ The source fixes the arguments in the order n, r, k for the extremal number and 
 * [A formalized upper bound for the tetrahedron density](https://arxiv.org/abs/2609.27495)
 
 Full submission uses `proofs/Erdos712.erdos_712.lean` and the catalog's value-question interface. No explicit candidate function satisfying the entire contract is currently known to this worker.
+
+## Quantitative checkpoints
+
+The current sources include the candidate estimates below. They await full compilation and an audit of the exported declarations.
+
+* For every possible limit and every admissible parameter pair, the missing-edge and deletion arguments give an upper bound of `1 - 1 / k.choose r`.
+* The finite cyclic three-colour construction supplies the inequality `5 * n.choose 3 ≤ 9 * cliqueExtremalNumber n 3 4`. Averaging over all vertex colourings avoids a divisibility condition on n.
+* In a tetrahedron-free family each external vertex completes at most two pairs of any edge. Summing the three pair-codegrees over the edges and applying Cauchy–Schwarz gives the finite bound `9 * H.card ≤ n.choose 2 * (2*n - 3)`.
+* The balanced blow-up of an r-uniform clique-free family with m vertices and e edges gives at least `e * t^r` edges on `m*t` vertices. Every clique in the blow-up projects injectively onto a clique of the same order. The complete (k−1)-partite construction uses this to bound the density from below by `r! * (k−1).choose r / (k−1)^r`.
+
+The upper bounds in this checkpoint leave a gap even for the tetrahedron. None supplies a full value-question submission.
