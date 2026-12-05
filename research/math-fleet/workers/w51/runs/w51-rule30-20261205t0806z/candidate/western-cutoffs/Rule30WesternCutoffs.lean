@@ -155,4 +155,105 @@ theorem first_plateau (d : ℕ) :
   exact ⟨starts 2 4 28 20 (by decide) (by decide +kernel) (by decide +kernel) d,
     starts 104 8 399 367 (by decide) (by decide +kernel) (by decide +kernel) d⟩
 
+
+private theorem flip {a b R : ℕ} (h : Prefix a b R) : Prefix b a R :=
+  fun r hr => (h r hr).symm
+
+private theorem join {a b c R : ℕ} (ab : Prefix a b R) (bc : Prefix b c R) : Prefix a c R :=
+  fun r hr => (ab r hr).trans (bc r hr)
+
+private theorem orbit {d p R : ℕ} (h : Prefix d (d+p) R) (s k : ℕ) :
+    Prefix (d+s) (d+s+k*p) R := by
+  induction k with
+  | zero => intro r _; simp
+  | succ k ih =>
+    have next := farther h (s+k*p)
+    rw [Nat.succ_mul,← Nat.add_assoc]
+    apply join ih
+    rwa [show d+(s+k*p)=d+s+k*p by omega,
+      show d+p+(s+k*p)=d+s+k*p+p by omega] at next
+
+-- Once a record repeats at any positive spacing, every eventual period
+-- of this record process already applies at this starting distance.
+private theorem pullback {d p D P R : ℕ} (positive : 0<p)
+    (h : Prefix d (d+p) R) (eventual : Prefix D (D+P) R) : Prefix d (d+P) R := by
+  let k := D*p
+  have big : D≤k := Nat.le_mul_of_pos_right D positive
+  have left : Prefix d (d+k) R := by simpa [k] using orbit h 0 D
+  have right : Prefix (d+P) (d+k+P) R := by
+    simpa only [show d+P+D*p=d+k+P by dsimp [k]; omega] using orbit h P D
+  have middle := farther eventual (d+k-D)
+  rw [show D+(d+k-D)=d+k by omega,show D+P+(d+k-D)=d+k+P by omega] at middle
+  exact join (join left middle) (flip right)
+
+private theorem structure_of_onset (D P R : ℕ) (positive : 0<P)
+    (onset : ∀ d, Prefix d (d+P) R ↔ D≤d)
+    (apart : ∀ i j : Fin P, Prefix (D+i.val) (D+j.val) R → i=j) (d e : ℕ) :
+    Prefix d e R ↔ d=e ∨ D≤d ∧ D≤e ∧ (d-D)%P=(e-D)%P := by
+  have cycle := (onset D).mpr (Nat.le_refl _)
+  have lower {a b : ℕ} (lt : a<b) (h : Prefix a b R) : D≤a := by
+    have original : Prefix a (a+(b-a)) R := by rwa [show a+(b-a)=b by omega]
+    exact (onset a).mp (pullback (by omega : 0<b-a) original cycle)
+  have canonical (n : ℕ) (hn : D≤n) : Prefix (D+(n-D)%P) n R := by
+    have sum := Nat.mod_add_div (n-D) P
+    rw [Nat.mul_comm P ((n-D)/P)] at sum
+    have o := orbit cycle ((n-D)%P) ((n-D)/P)
+    rwa [show D+(n-D)%P+((n-D)/P)*P=n by omega] at o
+  constructor
+  · intro same
+    by_cases equal : d=e
+    · exact Or.inl equal
+    have bounds : D≤d ∧ D≤e := by
+      rcases lt_or_gt_of_ne equal with lt | lt
+      · have h := lower lt same
+        exact ⟨h,by omega⟩
+      · have h := lower lt (flip same)
+        exact ⟨by omega,h⟩
+    let i : Fin P := ⟨(d-D)%P,Nat.mod_lt _ positive⟩
+    let j : Fin P := ⟨(e-D)%P,Nat.mod_lt _ positive⟩
+    have samePhase := apart i j (join (canonical d bounds.1) (join same (flip (canonical e bounds.2))))
+    exact Or.inr ⟨bounds.1,bounds.2,congrArg Fin.val samePhase⟩
+  · rintro (rfl | ⟨hd,he,equal⟩)
+    · exact fun _ _ => rfl
+    · have from_d := flip (canonical d hd)
+      rw [equal] at from_d
+      exact join from_d (canonical e he)
+
+private def twoRead (d : ℕ) : Bool × Bool :=
+  ((row (d+3)).testBit 3,(row (d+8)).testBit 8)
+
+private def threeRead (d : ℕ) : (Bool × Bool) × Bool :=
+  (twoRead d,(row (d+29)).testBit 29)
+
+private theorem two_read_eq {d e R : ℕ} (bound : 8≤R) (h : Prefix d e R) :
+    twoRead d=twoRead e := by
+  apply Prod.ext
+  · exact (reading d 3).trans ((h 3 (by omega)).trans (reading e 3).symm)
+  · exact (reading d 8).trans ((h 8 bound).trans (reading e 8).symm)
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 6500000 in
+private theorem phases4 : ∀ i j : Fin 4, twoRead (3+i.val)=twoRead (3+j.val) → i=j := by
+  decide +kernel
+
+set_option maxRecDepth 24000 in
+set_option maxHeartbeats 6500000 in
+private theorem phases8 : ∀ i j : Fin 8, threeRead (105+i.val)=threeRead (105+j.val) → i=j := by
+  decide +kernel
+
+/-- Through age 28 there are three unrepeated western records followed by
+four cyclic records. Through age 399 there are 105 unrepeated records
+followed by eight cyclic records. These equivalences include the origin. -/
+theorem all_collisions (d e : ℕ) :
+    (Prefix d e 28 ↔ d=e ∨ 3≤d ∧ 3≤e ∧ d ≡ e [MOD 4]) ∧
+    (Prefix d e 399 ↔ d=e ∨ 105≤d ∧ 105≤e ∧ d ≡ e [MOD 8]) := by
+  have four := structure_of_onset 3 4 28 (by decide) (fun n => (first_plateau n).1)
+    (fun i j h => phases4 i j (two_read_eq (by decide) h)) d e
+  have eight := structure_of_onset 105 8 399 (by decide) (fun n => (first_plateau n).2)
+    (fun i j h => phases8 i j (Prod.ext (two_read_eq (by decide) h)
+      ((reading (105+i.val) 29).trans ((h 29 (by decide)).trans (reading (105+j.val) 29).symm)))) d e
+  rw [four,eight]
+  simp only [Nat.ModEq]
+  omega
+
 end W51.WesternCutoffs

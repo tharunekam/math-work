@@ -40,7 +40,28 @@ def main():
         assert first_actual==r+1
         starts.append({"spacing":p,"last_smaller_distance":d,"last_smaller_first_age":witness,
             "first_full_plateau_distance":d+1,"first_full_plateau_disagreement_age":first_actual})
-    return {"source_sha256":sha256(file.read_bytes()).hexdigest(),"physical_origin_bit":origin,
+    # Exhaust all pairs in a physical sample containing the transient and many full cycles.
+    sample=520
+    width=399
+    centre=sample+width+2
+    bits=1<<centre
+    records=[0]*(sample+1)
+    for t in range(sample+width+1):
+        for d in range(max(0,t-width),min(t,sample)+1):
+            records[d]|=((bits>>(centre-d))&1)<<(t-d)
+        bits=(bits<<1)^(bits|(bits>>1))
+    full=[]
+    for R,D,P,ages in [(28,3,4,[3,8]),(399,105,8,[3,8,29])]:
+        mask=(1<<(R+1))-1
+        ws=[w&mask for w in records]
+        for d in range(sample+1):
+            for e in range(d,sample+1):
+                assert (ws[d]==ws[e])==(d==e or min(d,e)>=D and d%P==e%P)
+        codes=[sum(((ws[d]>>a)&1)<<j for j,a in enumerate(ages)) for d in range(D,D+P)]
+        assert len(set(codes))==P and len(set(ws))==D+P
+        full.append({"last_age":R,"unique_initial_records":D,"cycle":P,"distinct_records":len(set(ws)),
+                     "sampled_pairs":(sample+1)*(sample+2)//2,"phase_samples":ages,"sample_codes":codes})
+    return {"all_pair_classifications":full,"source_sha256":sha256(file.read_bytes()).hexdigest(),"physical_origin_bit":origin,
             "physical_rows":len(rows),"kernel_certificate_rows":cycles,"first_plateaux":starts,"kernel_checked":False}
 if __name__=="__main__":
     print(json.dumps(main(),indent=2))
