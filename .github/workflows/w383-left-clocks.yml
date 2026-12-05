@@ -26,7 +26,7 @@ jobs:
           rootdir="$PWD"
           mkdir -p receipt
           worker=research/math-fleet/workers/w383
-          cp "$worker/left-edge/"{LeftClocks,LeftSpacing,PairSeparation,SeedPairSeparation,PeriodicPatch,SettledRun,TwoJumpMarks,ClockExtension,PrefixClocks}.lean "$rootdir/receipt/"
+          cp "$worker/left-edge/"{LeftClocks,LeftSpacing,PairSeparation,SeedPairSeparation,PeriodicPatch,SettledRun,TwoJumpMarks,ClockExtension,PrefixClocks,AdaptiveClocks,ClockSpacing,AdaptiveRun,LogRun}.lean "$rootdir/receipt/"
           cp "$worker/white-run/"{PackedOrbit,WhiteProfile,WhiteGap,EdgeMarkers,SeedWhite18,SeedBlack22}.lean "$rootdir/receipt/"
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
           curl -fLsS --retry 4 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
@@ -40,7 +40,7 @@ jobs:
           git -C "$rootdir" rev-parse HEAD > work-commit.txt
           sha256sum *.lean > source.sha256
           rc=0
-          for name in LeftClocks LeftSpacing PackedOrbit WhiteProfile WhiteGap EdgeMarkers SeedWhite18 SeedBlack22 PairSeparation SeedPairSeparation PeriodicPatch SettledRun TwoJumpMarks ClockExtension PrefixClocks; do
+          for name in LeftClocks LeftSpacing PackedOrbit WhiteProfile WhiteGap EdgeMarkers SeedWhite18 SeedBlack22 PairSeparation SeedPairSeparation PeriodicPatch SettledRun TwoJumpMarks ClockExtension PrefixClocks AdaptiveClocks ClockSpacing AdaptiveRun LogRun; do
             git hash-object "$name.lean" > "$name.blob"
             echo "lean -j1 -M2200 -DwarningAsError=true -o $name.olean $name.lean" > "$name.command"
             set +e
