@@ -10,8 +10,11 @@ theorem edge_partition {V : Type*} [Fintype V] (G : SimpleGraph V)
     [DecidableRel G.Adj] [DecidableEq V] :
     G.edgeFinset.card + Gᶜ.edgeFinset.card = (Fintype.card V).choose 2 := by
   classical
-  have dis : Disjoint G.edgeFinset Gᶜ.edgeFinset := disjoint_edgeFinset.mpr (by simp)
-  rw [← Finset.card_union_of_disjoint dis, ← edgeFinset_sup, sup_compl_eq_top,
+  have dis : Disjoint G.edgeFinset Gᶜ.edgeFinset :=
+    disjoint_edgeFinset.mpr isCompl_compl.disjoint
+  have full : (G ⊔ Gᶜ).edgeFinset = (⊤ : SimpleGraph V).edgeFinset :=
+    edgeFinset_inj.mpr sup_compl_eq_top
+  rw [← Finset.card_union_of_disjoint dis, ← edgeFinset_sup, full,
     card_edgeFinset_top_eq_card_choose_two]
 
 theorem doubled_choose (n : ℕ) : n.choose 2 * 2 = n*(n-1) := by
@@ -23,8 +26,10 @@ theorem odd_turan_cost {m : ℕ} (hm : 1 ≤ m) :
     (turanGraph (2*m+1) m).edgeFinset.card + (m+2) = (2*m+1).choose 2 := by
   classical
   have singleton : (turanGraph 1 m).edgeFinset.card = 0 := by
-    rw [turanGraph_eq_top.mpr (Or.inr hm), card_edgeFinset_top_eq_card_choose_two]
-    decide
+    have bound := (turanGraph 1 m).card_edgeFinset_le_card_choose_two
+    have noPair : (Fintype.card (Fin 1)).choose 2 = 0 := by decide
+    rw [noPair] at bound
+    exact Nat.eq_zero_of_le_zero bound
   have n : 2*m+1 = (1+m)+m := by omega
   conv_lhs => rw [n, card_edgeFinset_turanGraph_add, card_edgeFinset_turanGraph_add, singleton]
   have allPairs := doubled_choose (2*m+1)
@@ -62,10 +67,11 @@ theorem odd_boundary {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
       rw [eq]
       exact max_bound hJ
     refine ⟨by omega, ?_⟩
-    simpa only [size] using extremal.nonempty_iso_turanGraph
+    exact (congrArg (fun n : ℕ => Nonempty (G ≃g turanGraph n m)) size).mp
+      extremal.nonempty_iso_turanGraph
   · left
     unfold SimpleGraph.CliqueFree at free
-    push_neg at free
+    push Not at free
     exact free
 
 theorem odd_core_of_strict {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V)
