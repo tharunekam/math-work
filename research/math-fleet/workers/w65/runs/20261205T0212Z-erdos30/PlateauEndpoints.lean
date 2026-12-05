@@ -106,4 +106,87 @@ theorem normalized_error_le_endpoints {L N B : ℕ} (hL : 0 < L) (lo : L ≤ N) 
 #print axioms normalized_antitone
 #print axioms normalized_error_le_endpoints
 
+private theorem enough_marks (k : ℕ) : ∃ A : Finset ℕ, A.Nonempty ∧
+    (∀ a ∈ A, 0 < a) ∧ IsSidon (A : Set ℕ) ∧ A.card = k + 1 := by
+  classical
+  induction k with
+  | zero => exact ⟨{1}, by simp, by simp, by simp [IsSidon], by simp⟩
+  | succ k ih =>
+    obtain ⟨A, hn, hp, hs, hc⟩ := ih
+    obtain ⟨m, hm, fresh, extended⟩ := Finset.IsSidon.exists_insert_ge hn hs 1
+    refine ⟨insert m A, ⟨m, Finset.mem_insert_self _ _⟩, ?_, ?_, ?_⟩
+    · intro a ha
+      rcases Finset.mem_insert.mp ha with rfl | ha
+      · omega
+      · exact hp a ha
+    · simpa [Finset.union_comm] using extended
+    · simp [fresh, hc]
+
+private theorem reach_level (k : ℕ) : ∃ N, k ≤ h N := by
+  classical
+  obtain ⟨A, hn, hp, hs, hc⟩ := enough_marks k
+  have sub : A ⊆ Finset.Icc 1 (A.max' hn) := by
+    intro a ha
+    exact Finset.mem_Icc.mpr ⟨hp a ha, A.le_max' a ha⟩
+  have bound : A.card ≤ h (A.max' hn) := by
+    unfold Erdos30.h Finset.maxSidonSubsetCard
+    exact Finset.le_sup (f := Finset.card) (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr sub, hs⟩)
+  exact ⟨_, by omega⟩
+
+/-- The least interval length with a Sidon ruler of at least k marks. -/
+noncomputable def first (k : ℕ) : ℕ := by
+  classical
+  exact Nat.find (reach_level k)
+
+theorem first_le_iff {N k : ℕ} : first k ≤ N ↔ k ≤ h N := by
+  classical
+  constructor
+  · intro he
+    exact (Nat.find_spec (reach_level k)).trans (monotone_h he)
+  · exact Nat.find_min' (reach_level k)
+
+theorem first_plateau {N k : ℕ} : h N = k ↔ first k ≤ N ∧ N < first (k + 1) := by
+  have lower := @first_le_iff N k
+  have upper := @first_le_iff N (k+1)
+  omega
+
+/-- For a positive cutoff L, a uniform error bound on *all* N ≥ L is equivalent
+to testing just the actual first and last N of each plateau beyond the cutoff.
+The bound C is identical on both sides, for every exponent in [0,1/2]. -/
+theorem uniform_iff_plateau_endpoints {L : ℕ} (positive : 0 < L) {ε C : ℝ}
+    (he : 0 ≤ ε) (hhalf : ε ≤ 1/2) :
+    (∀ N ≥ L, |normalized (h N) N ε| ≤ C) ↔
+      ∀ k : ℕ,
+        (h (max L (first k)) = k → |normalized k (max L (first k)) ε| ≤ C) ∧
+        (L ≤ first (k+1) - 1 → h (first (k+1) - 1) = k →
+          |normalized k (first (k+1) - 1) ε| ≤ C) := by
+  constructor
+  · intro all k
+    constructor
+    · intro equality
+      simpa only [equality] using all (max L (first k)) (le_max_left _ _)
+    · intro inside equality
+      simpa only [equality] using all _ inside
+  · intro checked N lo
+    let k := h N
+    let a := max L (first k)
+    let b := first (k+1) - 1
+    have ⟨left,right⟩ := (first_plateau (N := N) (k := k)).mp rfl
+    have aN : a ≤ N := max_le lo left
+    have La : L ≤ a := le_max_left _ _
+    have Nb : N ≤ b := by dsimp [b]; omega
+    have before : b < first (k+1) := by dsimp [b]; omega
+    have ha : h a = k := first_plateau.mpr ⟨le_max_right _ _, aN.trans_lt right⟩
+    have hb : h b = k := first_plateau.mpr ⟨left.trans Nb, before⟩
+    obtain ⟨at_left, at_right⟩ := checked k
+    have up : |normalized k a ε| ≤ C := at_left ha
+    have down : |normalized k b ε| ≤ C := at_right (lo.trans Nb) hb
+    apply abs_le.mpr
+    exact ⟨(abs_le.mp down).1.trans (normalized_antitone k (positive.trans_le lo) Nb he hhalf),
+      (normalized_antitone k (positive.trans_le La) aN he hhalf).trans (abs_le.mp up).2⟩
+
+#print axioms first_le_iff
+#print axioms first_plateau
+#print axioms uniform_iff_plateau_endpoints
+
 end W65.PlateauEndpoints
