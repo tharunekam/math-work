@@ -23,16 +23,24 @@ def run(command, limit):
 
 
 def axioms_clean(output, names):
-    lines = output.strip().splitlines()
-    if len(lines) != len(names):
-        return False
-    for line, name in zip(lines, names):
-        if line == f"'{name}' does not depend on any axioms":
-            continue
-        m = re.fullmatch(re.escape(f"'{name}' depends on axioms: ") + r"\[([^\]]*)\]", line)
-        if not m or not set(m[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
+    allowed = {"propext", "Classical.choice", "Quot.sound"}
+    remaining = output.strip()
+    for name in names:
+        prefix = "'" + name + "'"
+        pattern = (
+            re.escape(prefix) +
+            r"(?: does not depend on any axioms| depends on axioms:\s*\[([^\]]*)\])"
+            r"(?=\n|$)"
+        )
+        line = re.match(pattern, remaining)
+        if line is None:
             return False
-    return True
+        if line.group(1) is not None:
+            entries = [entry.strip() for entry in line.group(1).split(",")]
+            if len(entries) != len(set(entries)) or not set(entries) <= allowed:
+                return False
+        remaining = remaining[line.end():].lstrip()
+    return not remaining
 
 
 def main():
@@ -84,7 +92,6 @@ def main():
         if row["compile"]["exit"] == 0:
             Path("FieldAudit.lean").write_text("import " + module +
                 "\n\n/-! Audit the declared field-certificate theorems. -/\n\n" +
-                "set_option pp.width 10000\n" +
                 "".join("#print axioms _root_." + n + "\n" for n in names))
             row["audit"] = run(["lean", "FieldAudit.lean"], 120)
             row["passed"] = (not row["compile"]["output"].strip() and row["audit"]["exit"] == 0

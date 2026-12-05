@@ -1,0 +1,66 @@
+{
+  "run_id": 47521736016,
+  "job_id": 145679390625,
+  "commit": "759955b6c23902e45b105c861f213bb5b8c04408",
+  "artifact_id": 15936561605,
+  "zip_sha256": "557d83bc7ccbf402106d3fdd1010f5b48bf38fbed0f2cf537864fa025c8c853c",
+  "field_receipt_sha256": "9b0f40dc1c7f410593bfbfd6a2d7ccda3970cd27f441f4bcb0f6a65f472373cf",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "overall": "failed: the generated audit used an unsupported pretty-print option",
+  "reproduction": "The control job regenerated the bound packet and checked its source before elaboration.",
+  "files": {
+    "W96FieldPairs.lean": {
+      "source_sha256": "cc1fed027ce1fe2764da452e1c0724da47b5f5ca93ad3de83cfc36855c0ab806",
+      "compile": {
+        "exit": 0,
+        "seconds": 4.69,
+        "output": ""
+      },
+      "audit": {
+        "exit": 1,
+        "seconds": 4.25,
+        "output": "FieldAudit.lean:5:0: error: Unknown option `pp.width`\n'W96FieldPairs.pair_of_sum_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96FieldPairs.sidon_of_sum_product_decoders' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W96AffineFieldGraph.lean": {
+      "source_sha256": "f77b96c700eee4a14228e909656dea87f5f3fd4d94a4162bd4cb6057917a022c",
+      "compile": {
+        "exit": 0,
+        "seconds": 4.8,
+        "output": ""
+      },
+      "audit": {
+        "exit": 1,
+        "seconds": 4.2,
+        "output": "FieldAudit.lean:5:0: error: Unknown option `pp.width`\n'W96AffineFieldGraph.pair_decoders' depends on axioms: [propext, Quot.sound]\n'W96AffineFieldGraph.sidon_regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AffineFieldGraph.decoders_checked_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AffineFieldGraph.sidon_checked_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96AffineFieldGraph.cover_of_owner' depends on axioms: [propext, Quot.sound]\n"
+      }
+    },
+    "W96FieldLookup.lean": {
+      "source_sha256": "cf2311599462a846302992a504b4ed1a53b8af362e4d3721bc14fc15dcb16317",
+      "compile": {
+        "exit": 0,
+        "seconds": 4.95,
+        "output": ""
+      },
+      "audit": {
+        "exit": 1,
+        "seconds": 4.12,
+        "output": "FieldAudit.lean:5:0: error: Unknown option `pp.width`\n'W96FieldLookup.roots_of_blocks' depends on axioms: [propext, Quot.sound]\n'W96FieldLookup.excludes_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    },
+    "W96ControlRegular.lean": {
+      "source_sha256": "97c77a25c9105590f456700f0dd2ad9e91460043253aa62910bd217d25fcd06d",
+      "compile": {
+        "exit": 0,
+        "seconds": 4.5,
+        "output": ""
+      },
+      "audit": {
+        "exit": 1,
+        "seconds": 4.17,
+        "output": "FieldAudit.lean:5:0: error: Unknown option `pp.width`\n'W96ControlRegular.regular_sidon' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W96ControlRegular.marks_covered' depends on axioms: [propext, Quot.sound]\n'W96ControlRegular.rejects_regular' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      }
+    }
+  }
+}
