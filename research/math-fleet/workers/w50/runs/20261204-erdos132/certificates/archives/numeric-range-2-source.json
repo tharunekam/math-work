@@ -1,0 +1,30 @@
+{
+  "source_job": 145668637154,
+  "checker_repository": "tharunekam/math-work",
+  "checker_commit": "560908bb90bc22e72dd59a7b272d79295f9552ee",
+  "verify_receipt_commit": "1ca5637622c4a24028cdfe8081052643799e9fa0",
+  "range": 2,
+  "first": 659,
+  "last": 723,
+  "roots": 65,
+  "rows": 7197,
+  "source_hashes_verified": 1223,
+  "lossless_source_archive": {
+    "path": "archives/numeric-range-2-literals.tar.xz",
+    "git_blob": "adbfbb410ac4576303f60cbfd9d962cd95edf53a",
+    "bytes": 2817224,
+    "sha256": "974dce184028310d4efbc1a4639a8f76a34b3830114093ab2cdb8cdd8414d87e",
+    "format": "Verified SHA-256 of every literal-restored ordinary .lean file. Numeric bitmap literals are encoded as binary magnitudes solely in transit."
+  },
+  "optional_plain_tar": {
+    "bytes": 17073360,
+    "sha256": "e92c6ecdb24591243b37b8049b7c13d8c5734fe82d5ec4507e52b4aecc5e7bd4"
+  },
+  "commands": [
+    "python pack_lean_literals.py verify archives/numeric-range-2-literals.tar.xz",
+    "python pack_lean_literals.py unpack archives/numeric-range-2-literals.tar.xz restored-range-2",
+    "python archive_numeric_range.py archives/root-projected-sets.tsv.xz receipts/numeric-range-2-145668637154.json numeric-range-2.tar.xz --first 659 --last 723",
+    "python pack_lean_literals.py pack numeric-range-2.tar.xz rebuilt-range-2-literals.tar.xz"
+  ],
+  "dependencies": "The 1,223 hosted numerical modules use the original shared Lean support and normalized group data; their complete matching generator tables and Lean imports are preserved by the immutable checker source and original geometry, join, and support release commits."
+}
