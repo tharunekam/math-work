@@ -1,0 +1,11 @@
+# Degree 44 has three four-uniform power-permutation orbits
+
+The three orbits are the inverse power, the Bracken–Leander power $1+2^{11}+2^{22}$ and its compositional inverse. The exact arithmetic count covers all 200,778,006,528 Frobenius orbits of units modulo $2^{44}-1$. The full positive-orbit lower bound is supplied by the standard families.
+
+The verified degree-22 and degree-four classifications leave exactly 17,563,392 normalized candidates. Seven disjoint hosted searches each independently replayed the six-input exclusions in their region. They retained 31 candidates, including the three standard orbits. Fourteen independently checked six-input certificates exclude the other 28 through reciprocity. The independent scalar checker used carryless polynomial multiplication on the two coordinates of the quadratic extension and accepted all 28.
+
+Each of the seven original hosted output archives is preserved under `shards`, along with its GitHub artifact ID and SHA-256. The compact result contains per-base counts, hashes of the full generated streams, replay diagnostics and final certificate hashes. The search modulo the base and torus subgroups enumerates candidates in increasing torus residue. For each base its cardinality is separately calculated by the Chinese remainder theorem and checked against the stream count.
+
+All fourteen final representatives rotate to the form $xN(x)^i$. For the final search, choose a nonzero imaginary output $t$. An input of relative trace $b$ and norm $N$ is reconstructed from a solution of $w^2+w=N/b^2+\eta$ in the base field. The search uses a subset of the norm parameters to find witnesses. Each displayed witness is then evaluated directly at six full-field inputs, and the independent final checker separately verifies that the displayed certificates cover the entire residual inventory. The full search is needed only for generating rejections; exact per-orbit positives come from the standard families.
+
+[Finite count and digests](RESULT.json) · [Hosted shard run](https://github.com/tharunekam/math-work/actions/runs/47496370652) · [Archived original outputs](shards/manifest.json) · [Final negative inventory](residual.tsv) · [Final certificates](final-independent.csv) · [Reproduce the final search](norm-sample.mjs) · [Scalar replay](independent-replay.log)

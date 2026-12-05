@@ -25,7 +25,10 @@ def absolute_trace(x):
         x = base_product(x, x)
     return total
 
-eta = next(x for x in range(1, mask + 1) if absolute_trace(x) == 1)
+# The trace is binary-linear. The least integer of trace one is the first
+# polynomial-basis vector of trace one, since every smaller integer is spanned
+# by earlier basis vectors of trace zero.
+eta = next(1 << i for i in range(m) if absolute_trace(1 << i) == 1)
 
 def tower_product(x, y):
     a, b, c, d = x & mask, x >> m, y & mask, y >> m
