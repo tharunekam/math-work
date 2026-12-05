@@ -54,6 +54,50 @@ def unpack_object_tar(archive, dest):
     subprocess.run(["sha256sum", "--strict", "--quiet", "-c", "SHA256SUMS"], cwd=dest, check=True)
 
 
+RETAINED_ORIGINAL = "w50-original-six-interval-universal-kernel"
+RETAINED_SLOT = "w50-kept-six-classification"
+RETAINED_SOURCES = {
+    "RetainedSixClassification": "acbc3890959a2d19766b64cb4519c3d2f07e67aeb5b1783b435ead3cce29d5d1",
+    "RetainedSixIsolated": "0a6c1f85b343caf152a7e79d3d05b8ef6f59ef09f0f34798b4984eeb2901f283",
+}
+
+
+def slot(name):
+    return RETAINED_SLOT if name == RETAINED_ORIGINAL else name
+
+
+def restore_original_retained(archive, dest):
+    if len(set(archive.namelist())) != len(archive.namelist()):
+        raise ValueError("duplicate member in compiled closure")
+    manifest = json.loads(archive.read("kernel-and-compiled-closure.json"))
+    if manifest["roots"] != list(range(5359, 5470)) or set(manifest["grades"]) != set(RETAINED_SOURCES):
+        raise ValueError("incomplete checked original retained intervals")
+    objects = manifest["imports"]
+    imports = dest / "imports"
+    imports.mkdir()
+    for filename, expected in objects.items():
+        if not re.fullmatch(r"[A-Z][A-Za-z0-9]*\.olean(?:\.(?:private|server))?", filename):
+            raise ValueError("invalid compiled module name: " + filename)
+        if not re.fullmatch(r"[0-9a-f]{64}", expected):
+            raise ValueError("invalid compiled module digest: " + filename)
+        target = imports / filename
+        with archive.open("imports/" + filename) as input_file, target.open("xb") as output:
+            shutil.copyfileobj(input_file, output)
+        if digest(target) != expected:
+            raise ValueError("compiled module digest mismatch: " + filename)
+    for module, expected in RETAINED_SOURCES.items():
+        filename = module + ".lean"
+        source = archive.read("source/" + filename)
+        grade = manifest["grades"][module]
+        if (hashlib.sha256(source).hexdigest() != expected or grade["source_sha256"] != expected
+                or grade["exit"] != 0 or grade["object_sha256"] != objects[module + ".olean"]):
+            raise ValueError("unverified retained declaration: " + module)
+        if grade != json.loads(archive.read("imports/" + module + ".checked.json")):
+            raise ValueError("conflicting retained grade: " + module)
+        (imports / filename).write_bytes(source)
+    return imports
+
+
 def restore(record, dest, temp):
     name = record["name"]
     ident = int(record["id"])
@@ -73,7 +117,9 @@ def restore(record, dest, temp):
         raise ValueError(f"downloaded ZIP bytes differ for {name}")
     dest.mkdir()
     with ZipFile(zipped) as archive:
-        if name == "w50-kept-six-classification":
+        if name == RETAINED_ORIGINAL:
+            location = restore_original_retained(archive, dest)
+        elif name == RETAINED_SLOT:
             for key in archive.namelist():
                 if key.endswith("/") or not (key.startswith("imports/") or
                      key in ("transitive-objects.json", "transitive-sha256sums.txt")):
@@ -96,21 +142,22 @@ def restore(record, dest, temp):
             packed.unlink()
             location = dest
     zipped.unlink()
-    if not (location/REQUIRED[name]).is_file():
+    if not (location/REQUIRED[slot(name)]).is_file():
         raise ValueError(f"missing checked root module for {name}")
     print(f"{name} run={record['run']} commit={record['source']} ZIP={sha}", flush=True)
     return location
 
 
-def main(path, dest, packet):
+def main(path, dest, packet, retained_join=False):
     release = json.loads(path.read_text())
-    records = {r["name"]: r for r in release["artifacts"]}
-    if set(records) != set(NAMES) or len(release["artifacts"]) != len(NAMES):
-        raise ValueError("all thirteen distinct artifact bundles are required")
+    names = ["w50-realized-six-geometry", RETAINED_SLOT] if retained_join else NAMES
+    records = {slot(r["name"]): r for r in release["artifacts"]}
+    if set(records) != set(names) or len(release["artifacts"]) != len(names):
+        raise ValueError(f"all {len(names)} distinct checked bundle slots are required")
     dest = dest.resolve()
     dest.mkdir()
     with TemporaryDirectory(dir=dest.parent) as tmp:
-        imports = [restore(records[name], dest/name, Path(tmp)) for name in NAMES]
+        imports = [restore(records[name], dest/name, Path(tmp)) for name in names]
     shared = {}
     for folder in imports:
         for source in folder.rglob("*.lean"):
@@ -119,16 +166,18 @@ def main(path, dest, packet):
             if module in shared and shared[module] != checksum:
                 raise ValueError(f"inconsistent checked source versions for module {module}")
             shared[module] = checksum
-    required_sources = json.loads((packet/"certificates/indexed-six-source-hashes.json").read_text())
-    if required_sources["patterns"] != 4835 or len(required_sources["source_sha256"]) != 617:
-        raise ValueError("incomplete independent source manifest")
-    for filename, sha in required_sources["source_sha256"].items():
-        if shared.get(filename) != sha:
-            raise ValueError(f"indexed obstruction source mismatch for {filename}")
+    if not retained_join:
+        required_sources = json.loads((packet/"certificates/indexed-six-source-hashes.json").read_text())
+        if required_sources["patterns"] != 4835 or len(required_sources["source_sha256"]) != 617:
+            raise ValueError("incomplete independent source manifest")
+        for filename, sha in required_sources["source_sha256"].items():
+            if shared.get(filename) != sha:
+                raise ValueError(f"indexed obstruction source mismatch for {filename}")
     env = os.environ.copy()
     mathlib = [str(Path(p).resolve()) for p in env["LEAN_PATH"].split(os.pathsep) if p]
     env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), *mathlib])
-    for name in ("RetainedRootAssembly", "NineTenComplete"):
+    modules = ("RetainedJoinedGeometry",) if retained_join else ("RetainedRootAssembly", "NineTenComplete")
+    for name in modules:
         source = dest/(name+".lean")
         shutil.copyfile(packet/"certificates/integration"/source.name, source)
         log = dest/(name+".log")
@@ -150,5 +199,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("release", "output", "packet"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--retained-join", action="store_true", help="compile the geometric specialization using exactly its two verified bundles")
     options = parser.parse_args()
-    main(options.release, options.output, options.packet.resolve())
+    main(options.release, options.output, options.packet.resolve(), options.retained_join)
