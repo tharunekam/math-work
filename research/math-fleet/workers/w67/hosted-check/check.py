@@ -97,7 +97,11 @@ def check_helpers(request, source_dir, upstream, formal, out):
         require(module not in seen and helper["exports"], f"Repeated or empty helper entry: {module}")
         seen.add(module)
         filename = module.replace(".", "/") + ".lean"
-        data = verified_source(source_dir, filename, out)
+        source = helper.get("source", filename)
+        data = verified_source(source_dir, source, out)
+        if "git_blob" in helper:
+            framed = b"blob " + str(len(data)).encode() + b"\0" + data
+            require(hashlib.sha1(framed).hexdigest() == helper["git_blob"], f"Source changed: {source}")
         no_placeholders(data.decode())
         path = formal / filename
         path.parent.mkdir(parents=True, exist_ok=True)

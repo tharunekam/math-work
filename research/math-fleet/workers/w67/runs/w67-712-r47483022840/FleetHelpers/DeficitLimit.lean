@@ -14,15 +14,15 @@ smaller multiple of a fixed order. The excess factor tends to one. -/
 private theorem block_bound {M p q n : ℕ} (D : ℕ → ℝ) (hM : 0 < M)
     (nonnegative : ∀ j, M ≤ j → 0 ≤ D j)
     (anti : ∀ i j, M ≤ i → i ≤ j → D j ≤ D i)
-    (join : ∀ i b, M ≤ i → 0 < b → (b : ℝ)^p * D (b*i) ≤ D i)
+    (join : ∀ i b : ℕ, M ≤ i → 0 < b → (b : ℝ)^p * D (b*i) ≤ D i)
     (hq : M ≤ q) (hn : q ≤ n) :
     (n : ℝ)^p * D n ≤ (1+((n/q : ℕ) : ℝ)⁻¹)^p*((q : ℝ)^p*D q) := by
   let b := n/q
   have hq' : 0 < q := hM.trans_le hq
   have hb : 0 < b := Nat.div_pos hn hq'
   have bpos : (0 : ℝ) < b := by exact_mod_cast hb
-  have past : M ≤ b*q := hq.trans (by simpa only [one_mul] using
-    Nat.mul_le_mul_right q (show 1 ≤ b by omega))
+  have mul_floor : 1*q ≤ b*q := Nat.mul_le_mul_right q hb
+  have past : M ≤ b*q := hq.trans (by simpa only [one_mul] using mul_floor)
   have before : b*q ≤ n := Nat.div_mul_le_self n q
   have scaled : (b : ℝ)^p*D n ≤ D q :=
     (mul_le_mul_of_nonneg_left (anti _ _ past before) (by positivity)).trans (join q b hq hb)
@@ -50,12 +50,12 @@ a scaled limit. Its value is the infimum over all admissible finite orders. -/
 theorem tendsto_scaled_inf {M p : ℕ} (D : ℕ → ℝ) (hM : 0 < M)
     (nonnegative : ∀ j, M ≤ j → 0 ≤ D j)
     (anti : ∀ i j, M ≤ i → i ≤ j → D j ≤ D i)
-    (join : ∀ i b, M ≤ i → 0 < b → (b : ℝ)^p * D (b*i) ≤ D i) :
+    (join : ∀ i b : ℕ, M ≤ i → 0 < b → (b : ℝ)^p * D (b*i) ≤ D i) :
     Tendsto (fun n : ℕ => (n : ℝ)^p*D n) atTop
       (𝓝 (sInf ((fun n : ℕ => (n : ℝ)^p*D n) '' Set.Ici M))) := by
   let f := fun n : ℕ => (n : ℝ)^p*D n
   let S := f '' Set.Ici M
-  have present : S.Nonempty := ⟨f M,M,le_rfl,rfl⟩
+  have present : S.Nonempty := ⟨f M,M,Set.mem_Ici.mpr le_rfl,rfl⟩
   have below : BddBelow S := by
     refine ⟨0,?_⟩
     rintro _ ⟨j,hj,rfl⟩
