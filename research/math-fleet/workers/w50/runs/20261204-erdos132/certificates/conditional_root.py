@@ -85,11 +85,17 @@ def main():
     (dest/(stem+'.order')).write_text('\n'.join([mod]+names)+'\n')
     canonical = src / f'ProjectionComplete{r}.lean'
     if canonical.is_file():
-        bound = canonical.read_text().replace(f'import {stem}', f'import {full}')
+        bound = canonical.read_text().replace(f'import {stem}', f'public import {mod}\nimport {full}')
         bound = bound.replace(f'Erdos132.Coverage.ProjectionComplete.R{r}',f'Erdos132.Coverage.ProjectionAudited{r}')
         bound = bound.replace('set_option maxHeartbeats 0',
                               f'set_option maxHeartbeats 0\nlocal instance : ProjectionLight.R{r}.Cert := ProjectionLight.R{r}.verified')
         (dest/f'ProjectionAudited{r}.lean').write_text(bound)
+        conditional = canonical.read_text().replace(f'import {stem}', f'public import {mod}\nimport {stem}')
+        conditional = conditional.replace(f'Erdos132.Coverage.ProjectionComplete.R{r}',
+                                          f'Erdos132.Coverage.ProjectionConditionalComplete{r}')
+        conditional = conditional.replace('set_option maxHeartbeats 0',
+                f'set_option maxHeartbeats 0\nvariable [hc : {lns}.Cert]\ninclude hc')
+        (dest/f'ProjectionConditionalComplete{r}.lean').write_text(conditional)
     print(len(used),'concrete group premises, all paired with their certified global discharge')
 
 
