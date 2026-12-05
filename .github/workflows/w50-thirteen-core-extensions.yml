@@ -1,0 +1,45 @@
+name: Enumerate thirteen sites over all 282 ten-site cores at seven lengths
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-thirteen-core-extensions.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/thirteen_over_six_distance_cores.py
+permissions:
+  contents: read
+concurrency:
+  group: w50-thirteen-seven-lengths
+  cancel-in-progress: true
+jobs:
+  exact:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: 2291ca086a40cbe91af37edcaaa608d5d0b4cab1
+          path: classification
+          persist-credentials: false
+          sparse-checkout: seven-distances
+      - name: Enumerate exact extensions, with independent direct edge counts
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C evidence rev-parse HEAD
+          git -C classification rev-parse HEAD
+          python -m venv "$RUNNER_TEMP/field"
+          "$RUNNER_TEMP/field/bin/pip" install sympy==1.14.0
+          check="evidence/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/thirteen_over_six_distance_cores.py"
+          sha256sum "$check"
+          "$RUNNER_TEMP/field/bin/python" "$check" classification/seven-distances thirteen-seventh-distance.json
+          sha256sum thirteen-seventh-distance.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w50-thirteen-seventh-distance
+          path: thirteen-seventh-distance.json
