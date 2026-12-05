@@ -45,17 +45,18 @@ def ranges(topology,side,n):
     highs=np.minimum(n,np.floor(mid+slack+1e-6)).astype(int)
     return list(zip(map(int,lows),map(int,highs)))
 
-def interval_match(bounds,n):
+def interval_match(bounds,n,labels=None):
     # Earliest-deadline matching of sorted interval domains to consecutive labels.
     from heapq import heappush,heappop
     seq=sorted(bounds);pos=0;active=[]
-    for k in range(1,n+1):
+    labels=list(range(1,n+1)) if labels is None else sorted(labels)
+    for k in labels:
         while pos<len(seq) and seq[pos][0]<=k:
             heappush(active,seq[pos][1]);pos+=1
         if not active or heappop(active)<k:return False
-    return pos==n
+    return pos==len(bounds)==len(labels)
 
-def formulate(boards,n,ms):
+def formulate(boards,n,ms,labels):
     expr=[f'(set-option :timeout {ms})','(set-logic QF_LIA)']
     names=[];all_k=[];coords=[]
     def integer(nm):
@@ -74,10 +75,12 @@ def formulate(boards,n,ms):
             expr.append(f'(assert (= (+ {w} {h}) (+ (* 2 {k}) 1)))')
             expr.append(f'(assert (or (= {w} {k}) (= {h} {k})))')
     expr.append('(assert (distinct '+' '.join(all_k)+'))')
-    expr.append('(assert (= (+ '+' '.join(all_k)+f') {n*(n+1)//2}))')
+    for k in set(range(1,n+1))-set(labels):
+        for name in all_k:expr.append(f'(assert (not (= {name} {k})))')
+    expr.append('(assert (= (+ '+' '.join(all_k)+f') {sum(labels)}))')
     return expr,names,coords
 
-def check_boards(boards,n,ms):
+def check_boards(boards,n,ms,labels=None):
     from balance import check_box
     # Call libz3 in two phases to avoid querying a model after unknown/unsat.
     lib=ctypes.CDLL('libz3.so.4')
@@ -86,7 +89,8 @@ def check_boards(boards,n,ms):
     lib.Z3_del_config.argtypes=[ctypes.c_void_p];lib.Z3_del_context.argtypes=[ctypes.c_void_p]
     lib.Z3_eval_smtlib2_string.argtypes=[ctypes.c_void_p,ctypes.c_char_p];lib.Z3_eval_smtlib2_string.restype=ctypes.c_char_p
     cfg=lib.Z3_mk_config();ctx=lib.Z3_mk_context(cfg);lib.Z3_del_config(cfg)
-    expr,names,coords=formulate(boards,n,ms)
+    labels=list(range(1,n+1)) if labels is None else sorted(labels)
+    expr,names,coords=formulate(boards,n,ms,labels)
     def evaluate(q):return lib.Z3_eval_smtlib2_string(ctx,q.encode()).decode().strip()
     try:
         status=evaluate('\n'.join(expr+['(check-sat)']))
@@ -98,7 +102,7 @@ def check_boards(boards,n,ms):
     for j,(s,ribs,X,Y) in enumerate(coords):
         g=[(values[f'k{j}_{i}'],get(X[l]),get(Y[b]),get(X[r])-get(X[l]),get(Y[t])-get(Y[b])) for i,(l,r,b,t) in enumerate(ribs)]
         check_box(s,s,g);out.append((s,g))
-    assert sorted(p[0] for _,g in out for p in g)==list(range(1,n+1)) and len(out)>=2
+    assert sorted(p[0] for _,g in out for p in g)==labels
     return status,out
 
 def pair_sides(n):
@@ -114,6 +118,7 @@ if __name__=='__main__':
     from bouwkamp import CODES,DIGEST,decode
     opts=argparse.ArgumentParser()
     opts.add_argument('--milliseconds',type=int,default=5000)
+    opts.add_argument('--max-models',type=int,default=300)
     args=opts.parse_args()
     raw=urlopen(CODES).read();assert sha256(raw).hexdigest()==DIGEST
     prefixes=json.loads(Path(__file__).with_name('prefix-dissection-data.json').read_text())['prefixes']
@@ -130,6 +135,7 @@ if __name__=='__main__':
             counts['checked']+=1
             if not interval_match(ranges(P,s,n)+ranges(T,t,n),n):continue
             counts['matching']+=1
+            if counts['matching']>args.max_models:continue
             status,witness=check_boards([(P,s),(T,t)],n,args.milliseconds)
             counts[status]+=1
             if witness:print(json.dumps({'n':n,'squares':witness}),flush=True)
