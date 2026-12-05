@@ -1,0 +1,158 @@
+import { readFileSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
+import { createHash } from "node:crypto";
+import { pathToFileURL } from "node:url";
+
+// Replay the witnesses directly from the literals of a SaturatedLocal certificate.
+// No Python row, search routine, reference decoding, or Lean evaluator is shared.
+export function auditLean(source) {
+  const required=(ok,why)=>{ if(!ok) throw Error(why); };
+  const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const banks=[];
+  for (const match of source.matchAll(/private def bank(\d+) : Array String := #\[([^\]]*)\]/g)) {
+    required(+match[1]===banks.length,"nonconsecutive data banks");
+    const cells=[...match[2].matchAll(/"([A-Za-z0-9+/]+)"/g)].map(x=>x[1]);
+    required(cells.length>0 && cells.length<=32,"unexpected bank extent");
+    banks.push(cells);
+  }
+  const basesText=source.match(/private def bases : Array [^:]+ := #\[([\s\S]*?)\]/);
+  required(basesText,"missing graph basis array");
+  const bases=[...basesText[1].matchAll(/0x[0-9a-f]+/g)].map(x=>BigInt(x[0]));
+  const tag=source.match(/namespace W402\.(?:LocalDistance(\d+)|EarDistance(\d+)Mask(\d+))/);
+  required(tag, "missing certificate namespace");
+  const d=+(tag[1]??tag[2]), ear=tag[3]===undefined?null:+tag[3];
+  const conclusion=source.match(/(?:local|ear)_search_conclude \(total := (\d+)\) \(root := (\d+)\)/);
+  required(conclusion, "missing certificate conclusion");
+  const total=+conclusion[1], root=+conclusion[2];
+  const rootNames=JSON.parse(source.match(/(?:near|near seed) db witness (\[[,\d]+\])/)[1]);
+  required(source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
+  required(banks.length===bases.length&&banks.flat().length===total,"cell count");
+  const rows=[], tally={};
+  const add=k=>{tally[k]=(tally[k]||0)+1;};
+  const nat=(x,lo,hi)=>Number.isInteger(x)&&lo<=x&&x<hi;
+  const sequence=(x,n)=>Array.from({length:n},(_,i)=>i).filter(i=>(x>>i)&1);
+  function verifyCopy(host,labels,child,limit,identity) {
+    required(nat(child,0,limit),"reference must decrease");
+    const target=rows[child];
+    if(identity) required(host.length===target.order,"identity order");
+    required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
+    required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
+    for(const [u,v] of target.edges) required((host[labels[u]]>>labels[v])&1,"subgraph edge");
+    if (limit === total) add("root_embedding");
+    else add(identity ? "identity" : "embedding");
+  }
+  for(let i=0;i<total;i++) {
+    const bank=Math.floor(i/32),text=banks[bank][i%32];
+    let word=0n;
+    for(const c of text) word=64n*word+BigInt(alpha.indexOf(c));
+    const take=k=>{const big=BigInt(k),v=word&((1n<<big)-1n);word>>=big;return v;};
+    const small=k=>Number(take(k));
+    const unary=()=>{let n=0;while(n<64&&!small(1))n++;required(n<64,"unterminated field");return n;};
+    const gamma=()=>{const n=unary();return (1n<<BigInt(n))+take(n)-1n;};
+    const n=small(5),p=small(5),z=small(2),seen=Array.from({length:z},()=>small(5));
+    required(nat(n,2,22)&&nat(p,0,n)&&z<(p<2?2:3),"invalid pivot");
+    required(new Set(seen).size===z&&seen.every(s=>nat(s,0,n)&&s!==p),"excluded names");
+    const width=n*(n-1)/2;
+    let graph;
+    if(small(1)===0) graph=take(width);
+    else {
+      const count=small(6),shift=small(2);
+      let changed=0n,lower=0;
+      for(let j=0;j<count;j++){const bit=lower+(1<<shift)*unary()+small(shift);required(bit<width,"graph delta position");changed|=1n<<BigInt(bit);lower=bit+1;}
+      graph=(bases[bank]&((1n<<BigInt(width))-1n))^changed;
+    }
+    const old=Array(n).fill(0), edges=[];
+    for(let v=0;v<n;v++) for(let u=0;u<v;u++) if(((graph>>BigInt(v*(v-1)/2+u))&1n)!==0n) {
+      old[u]|=1<<v;old[v]|=1<<u;edges.push([u,v]);
+    }
+    function recoverPath(host,start,finish,len,rank) {
+      const used=[start];
+      while(used.length<len-1) {
+        const last=used.at(-1);
+        const opts=sequence(host[last],host.length).filter(x=>x!==finish&&!used.includes(x));
+        required(opts.length>0,"empty path radix");
+        const k=BigInt(opts.length);
+        used.push(opts[Number(rank%k)]);rank/=k;
+      }
+      return [...used,finish];
+    }
+    const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>(host[path[k]]>>v)&1);
+    for(let j=0;j<n+(n<21?1:0);j++) {
+      if(j===p||seen.includes(j))continue;
+      const host=old.slice();
+      if(j===n) host.push(0);
+      host[p]|=1<<j;host[j]|=1<<p;
+      const np=sequence(host[p],host.length),nj=sequence(host[j],host.length);
+      let forced=false;
+      for(const [center,neighbors] of [[p,np],[j,nj]]) if(center<2&&neighbors.length>=3) {
+        required(neighbors.slice(0,3).every(v=>(host[center]>>v)&1),"mark crowd");
+        add("degree_overflow");forced=true;break;
+      }
+      if(forced)continue;
+      for(const [center,neighbors] of [[p,np],[j,nj]]) if(neighbors.length>=4&&neighbors[0]<2) {
+        required((host[neighbors[0]]>>center)&1,"cubic center");
+        required(neighbors.slice(0,4).every((v,k,a)=>(k===0||a[k-1]<v)&&((host[center]>>v)&1)),"cubic overflow");
+        add("full_neighbor");forced=true;break;
+      }
+      if(forced)continue;
+      let ring=null;
+      for(const a of sequence(old[p],n)) {
+        if(a===j)continue;
+        const b=sequence(old[j]||0,n).find(b=>b!==p&&((old[a]>>b)&1));
+        if(b!==undefined){ring=[p,a,b,j];break;}
+      }
+      if(!ring) {
+        if(small(1)===0) ring=recoverPath(old,p,j,8,gamma());
+        else {
+          const kind=small(2);
+          if(kind===1) ring=recoverPath(old,p,j,16,gamma());
+          else if(kind===3) {
+            const len=small(5),path=recoverPath(host,0,1,len,gamma());
+            required(path.length-1<d&&validWalk(host,path),"shorter route");
+            add("shorter_walk");continue;
+          } else {
+            const child=i-1-Number(gamma());
+            if(kind===2) {
+              const labels=Array.from({length:host.length},(_,k)=>k);
+              verifyCopy(host,labels,child,i,true);
+            } else {
+              const k=small(5),changed=take(k);
+              const labels=Array.from({length:k},(_,v)=>(changed&(1n<<BigInt(v)))!==0n?small(5):v);
+              verifyCopy(host,labels,child,i,false);
+            }
+            continue;
+          }
+        }
+      }
+      required([4,8,16].includes(ring.length)&&new Set(ring).size===ring.length,"simple dyadic cycle");
+      required(ring[0]===p&&ring.at(-1)===j&&validWalk(host,[...ring,p]),"cycle edges");
+      add("cycle_"+ring.length);
+    }
+    required(word===0n,"trailing row data");
+    rows.push({order:n,edges});
+  }
+  const path=[0,...Array.from({length:d-1},(_,i)=>i+2),1], start=Array(d+1).fill(0);
+  const connect=(u,v)=>{start[u]|=1<<v;start[v]|=1<<u;};
+  for(let i=0;i<d;i++)connect(path[i],path[i+1]);
+  if(ear!==null) {
+    required(nat(ear,0,1<<d)&&(ear&(2*ear))===0,"invalid matching");
+    let label=d;
+    for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
+  }
+  verifyCopy(start,rootNames,root,total,false);
+  return {distance:d,ear_mask:ear,rows:total,root,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const [, , file] = process.argv;
+  if (!file) throw Error("usage: node audit_saturated_source.mjs <candidate.lean[.gz]>");
+  const artifact = readFileSync(file);
+  const bytes = artifact[0] === 31 && artifact[1] === 139 ? gunzipSync(artifact) : artifact;
+  const source = new TextDecoder("utf-8", {fatal: true}).decode(bytes);
+  const verdict = auditLean(source);
+  process.stdout.write(JSON.stringify({
+    expanded_source_bytes: bytes.length,
+    expanded_source_sha256: createHash("sha256").update(bytes).digest("hex"),
+    ...verdict,
+  }, null, 2) + "\n");
+}

@@ -1,0 +1,180 @@
+{
+  "input_sha256": "211192fa9e6fe940a2c4d3200008deb617c30800df4a5d4001d757a59c29c935",
+  "original_rows": 9740,
+  "root": 9739,
+  "root_positive_order": 10,
+  "root_edges": [
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      8,
+      4
+    ],
+    [
+      9,
+      1
+    ]
+  ],
+  "root_pivot": 5,
+  "root_excluded": [
+    0,
+    7
+  ],
+  "branches": [
+    {
+      "neighbor": 0,
+      "action": null
+    },
+    {
+      "neighbor": 1,
+      "action": {
+        "crowd": [
+          1,
+          4,
+          9,
+          5
+        ]
+      }
+    },
+    {
+      "neighbor": 2,
+      "action": {
+        "full_neighbor": [
+          0,
+          2,
+          0,
+          3,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "neighbor": 3,
+      "action": [
+        5,
+        0,
+        2,
+        3
+      ]
+    },
+    {
+      "neighbor": 4,
+      "action": {
+        "route": [
+          0,
+          5,
+          4,
+          1
+        ]
+      }
+    },
+    {
+      "neighbor": 5,
+      "action": null
+    },
+    {
+      "neighbor": 6,
+      "action": [
+        5,
+        0,
+        2,
+        6
+      ]
+    },
+    {
+      "neighbor": 7,
+      "action": null
+    },
+    {
+      "neighbor": 8,
+      "action": 1187,
+      "descendant_rows": 1188
+    },
+    {
+      "neighbor": 9,
+      "action": {
+        "route": [
+          0,
+          5,
+          9,
+          1
+        ]
+      }
+    },
+    {
+      "neighbor": 10,
+      "action": 9738,
+      "descendant_rows": 9739
+    }
+  ],
+  "positive_frontier_depths": [
+    {
+      "limit": 1800,
+      "depth": 2,
+      "expanded": 2,
+      "leaves": 3,
+      "max": 8550,
+      "total": 11933
+    },
+    {
+      "limit": 1800,
+      "depth": 4,
+      "expanded": 7,
+      "leaves": 7,
+      "max": 7895,
+      "total": 22343
+    },
+    {
+      "limit": 1800,
+      "depth": 6,
+      "expanded": 21,
+      "leaves": 24,
+      "max": 7893,
+      "total": 90771
+    },
+    {
+      "limit": 1800,
+      "depth": 8,
+      "expanded": 85,
+      "leaves": 73,
+      "max": 7891,
+      "total": 313718
+    },
+    {
+      "limit": 1800,
+      "depth": 10,
+      "expanded": 251,
+      "leaves": 155,
+      "max": 7889,
+      "total": 672855
+    }
+  ],
+  "interpretation": "Counting the union of each positive child’s reachable rows separately after cutting this existing search DAG duplicates shared rows. A depth-ten split still leaves a 7,889-row child. Treat this as a conditional optimization experiment."
+}
