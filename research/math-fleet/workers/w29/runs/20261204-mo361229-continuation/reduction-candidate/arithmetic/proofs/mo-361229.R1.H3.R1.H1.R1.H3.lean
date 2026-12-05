@@ -4798,6 +4798,8 @@ noncomputable def quotientPointResidue (A : Type) [CommRing A] (I : Ideal A)
   RingEquiv.ofBijective (Ideal.quotientMap m.asIdeal (Ideal.Quotient.mk I) le_rfl)
     ⟨Ideal.quotientMap_injective, Ideal.quotientMap_surjective Ideal.Quotient.mk_surjective⟩
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 /-- A component and the part of a second component away from an element
 vanishing on the first inject disjointly into the closed points. Both maps
 preserve the actual residue fields and hence the Dirichlet weight. -/
@@ -4810,10 +4812,10 @@ theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
   let B := A ⧸ Q
   let b := Ideal.Quotient.mk Q a
   let C := Localization.Away b
-  letI : Algebra.FiniteType ℤ B :=
+  letI hftB : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) :=
     Algebra.FiniteType.of_surjective (Ideal.Quotient.mk Q).toIntAlgHom Ideal.Quotient.mk_surjective
   let l := fun m : MaximalSpectrum (A ⧸ P) => (quotientClosedPointsEquiv A P m).1
-  let u := closedPointsLocalizedEquiv B b
+  let u := @closedPointsLocalizedEquiv B _ hftB b
   let r := fun m : MaximalSpectrum C => (quotientClosedPointsEquiv A Q (u m).1).1
   have hl : Function.Injective l := Subtype.val_injective.comp (quotientClosedPointsEquiv A P).injective
   have hr : Function.Injective r :=
@@ -4841,7 +4843,7 @@ theorem two_component_sum_le (A : Type) [CommRing A] [Algebra.FiniteType ℤ A]
     rw [Nat.card_congr (quotientPointResidue A P x).toEquiv]
   have hrw (y : MaximalSpectrum C) : w (r y) = pointWeight C d t y := by
     unfold w pointWeight
-    rw [Nat.card_congr ((quotientPointResidue A Q (u y).1).trans (localizedResidueEquiv B b y)).toEquiv]
+    rw [Nat.card_congr ((quotientPointResidue A Q (u y).1).trans (@localizedResidueEquiv B _ hftB b y)).toEquiv]
   rw [tsum_congr hlw, tsum_congr hrw] at hsum
   exact hsum.symm.le.trans hle
 
