@@ -2,6 +2,13 @@ import Canonical73
 import WeightAll
 import WeightParity
 
+/-!
+# The finite covering value at 73
+
+The original residue-covering predicate and the weighted capacity certificate determine
+the exact cutoff between covers of length 189 and 190.
+-/
+
 namespace Wheel73Cover
 
 /-- The extremal lower covering together with the integer capacity certificate
