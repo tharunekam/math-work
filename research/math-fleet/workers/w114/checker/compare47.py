@@ -26,9 +26,14 @@ def compare(work, variants):
     origin = evidence / DIRECTORY / "development"
     numerical = evidence / DIRECTORY / "numerical"
     receipt = json.loads((results / "development-receipt.json").read_text())
-    assert receipt["modules"][-1]["name"] == "MathFleet.W114.Branch47Benchmark"
-    assert receipt["modules"][-1]["checked_declarations"] == [
-        "MathFleet.W114.Branch47Upper.benchmark_0", "MathFleet.W114.Branch47Upper.benchmark_19"]
+    endpoint = receipt["modules"][-1]["name"].split(".")[-1]
+    cases = {
+        "Branch47Benchmark": ([0, 19], [847, 471], [
+            "MathFleet.W114.Branch47Upper.benchmark_0", "MathFleet.W114.Branch47Upper.benchmark_19"]),
+        "ZeroCutKernel": ([0], [847], ["MathFleet.W114.ZeroCutKernel.firstCut_valid"]),
+    }
+    cuts, local_rows, guards = cases[endpoint]
+    assert receipt["modules"][-1]["checked_declarations"] == guards
     by_name = {m["name"].split(".")[-1]: m for m in receipt["modules"]}
     original = {name: (origin / (name+".lean")).read_text() for name in by_name}
     for name, data in original.items():
@@ -37,7 +42,7 @@ def compare(work, variants):
     for name, data in original.items():
         if affected.intersection(IMPORT.findall(data)):
             affected.add(name)
-    assert "Branch47Benchmark" in affected
+    assert endpoint in affected
     patch_hint = runpy.run_path(str(numerical / "47-price-hint-apply.py"))["patchfiles"]
     patch_alignment = runpy.run_path(str(numerical / "47-align-apply.py"))["patch"]
     step_three = runpy.run_path(str(numerical / "47-step-three-apply.py"))["build"]
@@ -48,8 +53,8 @@ def compare(work, variants):
     def save():
         meta = {"worker_commit": os.environ["GITHUB_SHA"], "run": os.environ["GITHUB_RUN_ID"],
                 "canonical": receipt["canonical"], "formal_conjectures": receipt["formal_conjectures"],
-                "lean": receipt["lean"], "patch_sha256": provenance, "cuts": [0, 19],
-                "local_rows": [847, 471], "runs": runs}
+                "lean": receipt["lean"], "patch_sha256": provenance, "cuts": cuts,
+                "local_rows": local_rows, "guard_declarations": guards, "runs": runs}
         output.write_text(json.dumps(meta, sort_keys=True, indent=2)+"\n")
     def measured(label, args):
         timefile = results / (label+".time")
@@ -70,7 +75,7 @@ def compare(work, variants):
         record = {"modules": {}, "modified_sources": {}}
         runs[variant] = record
         for name, source in changed.items():
-            if variant == "baseline" and name != "Branch47Benchmark":
+            if variant == "baseline" and name != endpoint:
                 continue
             if name not in affected:
                 assert source == original[name]
@@ -89,11 +94,11 @@ def compare(work, variants):
                 record["failed_module"] = name
                 break
         else:
-            # Re-run the two public declaration guards against this variant's freshly built object.
+            # Re-run the public declaration guards against this variant's freshly built object.
             ax = formal / ("W114Axioms"+str(len(by_name)-1)+".lean")
             guard = measured("comparison-"+variant+"-axioms", ["lake", "env", "lean", str(ax)])
             output_text = (results / ("comparison-"+variant+"-axioms.stdout")).read_text()
-            for theorem in by_name["Branch47Benchmark"]["checked_declarations"]:
+            for theorem in guards:
                 match = re.search(re.escape("'"+theorem+"'")+r" (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", output_text)
                 if not match or (match[1] and set(x.strip() for x in match[1].split(",")) - {"Classical.choice","Quot.sound","propext"}):
                     guard["unexpected_axioms"] = True
