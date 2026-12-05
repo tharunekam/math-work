@@ -1,0 +1,55 @@
+name: Collect exact support for the 111 retained root classifications
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/kept-six-support-release.json
+permissions:
+  actions: read
+  contents: read
+concurrency:
+  group: w50-kept-six-geometry-support
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  assemble:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 230
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {mode: fixed, index: 0}
+          - {mode: fallback, index: 0}
+          - {mode: fallback, index: 1}
+          - {mode: fallback, index: 2}
+          - {mode: fallback, index: 3}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Restore checked pages and check any missing original shards
+        env:
+          MODE: ${{ matrix.mode }}
+          INDEX: ${{ matrix.index }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          mkdir -p support
+          python "$CERTIFICATES/prepare_kept_support.py" "$MODE" support --index "$INDEX" | tee "support/$MODE-$INDEX-raw.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-kept-support-${{ matrix.mode }}-${{ matrix.index }}
+          path: support/
+          retention-days: 21
+          if-no-files-found: error
