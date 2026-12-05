@@ -41,7 +41,7 @@ def stage():
     revisions = {folder: git(folder, "rev-parse", "HEAD").decode().strip()
                  for folder in ("patch", "evidence", "pre", "formal")}
     assert revisions == {"patch": os.environ["GITHUB_SHA"],
-                         "evidence": "17994f532e4bfa25d26ef893851c8157e702c20f",
+                         "evidence": "dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652",
                          "pre": "afe518111ea702c7d57beedf2217add50a3b6f80",
                          "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53"}
     modules = {}
@@ -56,6 +56,7 @@ def stage():
         oid = git(folder, "rev-parse", "HEAD:" + path).decode().strip()
         assert sha1(f"blob {len(data)}\0".encode() + data).hexdigest() == oid
         corrected = {"RamseyCellDensity": "129127d666d6f7cae9060a770e7873cc5e4e1a78",
+                     "RamseyGridPacking": "88f90992f23fc0db394abacbb6e70aea0f91eb44",
                      "RamseyGridRules": "01e6c42bbe401a65b3f30d925696832bac2e1d54",
                      "RamseyCellGrid": "e46c554497c57e6ca0d3d666b3b1e05e8145dfcb"}
         if name in corrected:

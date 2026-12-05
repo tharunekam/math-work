@@ -7,6 +7,10 @@ import Mathlib.Tactic
 Dividing only the column exponent into 191-blocks bounds the remainder by
 twelve bits per column. This permits the cutoff 2^26 for denominator 191. -/
 
+set_option maxRecDepth 16384
+set_option maxHeartbeats 4000000
+set_option exponentiation.threshold 4096
+
 namespace Erdos77WeightedCells
 
 open Finset
@@ -83,19 +87,28 @@ theorem weighted_exponential_certificate_26 {k q : ℕ} (big : 2^26 ≤ k) (few 
       _ ≤ (P^40)^41 := Nat.pow_le_pow_left ab _
       _ = P^1640 := (pow_mul P 40 41).symm
   have extra : 40*(2*l)+83 ≤ P^2 := by
-    have z := Nat.mul_le_mul_right P pp
-    dsimp only [P] at z ⊢
-    nlinarith only [lp,z]
+    have linear : 40*(2*l)+83 ≤ 100*P := by dsimp only [P]; omega
+    exact linear.trans (by simpa only [pow_two] using Nat.mul_le_mul_right P pp)
   have sq : P^2 ≤ P^40 := Nat.pow_le_pow_right ppos (by decide)
   have two : 2*P^40 ≤ P^41 := by
     rw [show (41:ℕ)=40+1 by decide, pow_succ, Nat.mul_comm 2]
-    exact Nat.mul_le_mul_left _ (by omega)
-  have additive : 1+40*(2*l)+A+82 ≤ P^41 := by omega
+    exact Nat.mul_le_mul_left _ ((by decide : 2≤100).trans pp)
+  have additive : 1+40*(2*l)+A+82 ≤ P^41 := by
+    calc
+      _ = (40*(2*l)+83)+A := by omega
+      _ ≤ P^40+P^40 := Nat.add_le_add (extra.trans sq) ab
+      _ = 2*P^40 := (two_mul _).symm
+      _ ≤ _ := two
   have positive : 0 < (3258:ℕ)^l := Nat.pow_pos (by decide)
   have allF : 3258^l+40*(2*l)+A+82 ≤ 3258^l*P^41 := by
-    have h := Nat.mul_le_mul_right (40*(2*l)+A+82) (show 1≤(3258:ℕ)^l from positive)
-    have u := Nat.mul_le_mul_left ((3258:ℕ)^l) additive
-    nlinarith only [h,u]
+    let rest := 40*(2*l)+A+82
+    have grow : rest ≤ (3258:ℕ)^l*rest := by
+      simpa only [one_mul] using Nat.mul_le_mul_right rest (show 1≤(3258:ℕ)^l from positive)
+    calc
+      _ = 3258^l+rest := by dsimp only [rest]; omega
+      _ ≤ 3258^l+3258^l*rest := Nat.add_le_add_left grow _
+      _ = 3258^l*(1+rest) := by rw [mul_add,mul_one]
+      _ ≤ _ := Nat.mul_le_mul_left _ (by simpa only [rest,Nat.add_assoc] using additive)
   have cap : (4*q)^41*(A.choose 41)*(3258^l+40*(2*l)+A+82) ≤ (4*q)^41*3258^l*P^1681 := by
     calc
       _ ≤ (4*q)^41*P^1640*(3258^l*P^41) :=

@@ -5,6 +5,9 @@ on:
     paths: ['.github/workflows/w840-weighted-ramsey.yml', 'research/math-fleet/workers/w840/ramsey/*.lean', 'research/math-fleet/workers/w840/ramsey/dependencies/*.lean', 'research/math-fleet/workers/w840/ramsey/verify_weighted.py']
 permissions:
   contents: read
+concurrency:
+  group: w840-weighted-ramsey-proof
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: windows-2022
@@ -28,7 +31,7 @@ jobs:
           sparse-checkout: research/math-fleet/workers/w840/ramsey/
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 17994f532e4bfa25d26ef893851c8157e702c20f
+          ref: dabd65b62e9c01bb7c8a9b49cbeb9e45ec7d1652
           path: evidence
           persist-credentials: false
           sparse-checkout: research/lefttosolve/Erdos77.erdos_77/
