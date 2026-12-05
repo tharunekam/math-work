@@ -1,0 +1,65 @@
+{
+  "run_id": 47509894997,
+  "job_id": 145642530995,
+  "artifact_id": 15931336618,
+  "zip_sha256": "983eba9fc2c2b4f1f85ce089ef43716217608af8dc5eb8a44aee56f414d0213e",
+  "verified_members": 35,
+  "research": {
+    "kind": "research_kernel_only",
+    "kernel": "accepted",
+    "official_submission_verdict": "rejected",
+    "official_reason": "file larger than 512 KiB",
+    "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H4_R1.H1",
+    "theorem": "OMA.solution",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "compile_warnings": 0,
+    "audit_warnings": 0
+  },
+  "official": {
+    "file": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.lean",
+    "type": "step",
+    "problem": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1",
+    "ok": false,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.solution",
+    "imports": "OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H4_R1",
+    "errors": [
+      "file larger than 512 KiB"
+    ],
+    "target": "OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H4_R1.H1",
+    "prerequisite": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.lean",
+    "needsReduction": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1",
+    "verdict": "rejected",
+    "reason": "lint: file larger than 512 KiB",
+    "log": ""
+  },
+  "commands": {
+    "compile": "timeout 4800 lake env lean --json -o W140Research.olean W140Research.lean",
+    "audit": "timeout 600 lake env lean --json W140Audit.lean",
+    "official-check": "bash /repo/tools/check.sh proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H1.lean /out/official-verdict.json"
+  },
+  "exits": {
+    "driver": 0,
+    "compile": 0,
+    "audit": 0,
+    "official-check": 1
+  },
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "compiled_hashes": [
+    "a21551997219fbf3644aa11b685322166a00ff8e8426bbb7ea307bd16d60372f  W140Research.lean",
+    "b466e7510dffef675adf2842f9758dae877419f62fbdcfe89ba12dc1e3320961  W140Research.olean"
+  ],
+  "audit_stdout": "{\"caption\":\"\",\"data\":\"'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]\",\"endPos\":{\"column\":6,\"line\":4},\"fileName\":\"W140Audit.lean\",\"isSilent\":false,\"keepFullRange\":false,\"kind\":\"[anonymous]\",\"pos\":{\"column\":0,\"line\":4},\"severity\":\"information\"}\n",
+  "revision_bindings": [
+    "canonical=8330384cd83ca5be080c03e828b5a708eccb2d17",
+    "formal=9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib=0df444a360eaa60ab8c11dca51a86af692955474",
+    "worker_commit=581f22c64d214aee90d8d915b8e9fc4331ddd636",
+    "proof_blob=2fb4312f691c3c608e1182683d127c3ee1dd56a8"
+  ]
+}
