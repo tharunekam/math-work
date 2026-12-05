@@ -63,7 +63,8 @@ theorem HCBackTrace.at_ownFloor {p a : Cell} {xs : List Cell} (tr : HCBackTrace 
         simpa [hcOwnFloor,hcRight,last]
       · exact ih _ hmem
     · rcases List.mem_cons.mp hz with rfl | hmem
-      · have hb := ih b tail.start_mem
+      · have bmem : b ∈ ys := by obtain ⟨rest,rfl⟩ := tail.head; simp
+        have hb := ih b bmem
         simpa [hcOwnFloor,hcColumnFloor_step_eq tail,hcDown] using
           (show hcOwnFloor p ys b.2 ≤ b.1+1 by omega)
       · have hzcol := (tail.le_start z hmem).2
