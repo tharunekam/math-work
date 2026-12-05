@@ -67,6 +67,9 @@ function formatCompactCuts(source, stride=4){
   return {source:lines.join("\n"),retained:q.retained,powers};
 }
 const original = fs.readFileSync(process.argv[2], "utf8");
-const {source} = formatCompactCuts(original, 4);
+const before = "  · intro j U hu\n    dsimp only\n    intro hj hlo hhi hmod";
+const after = "  · intro j U hu hj hlo hhi hmod";
+if (original.split(before).length !== 2) throw Error("unexpected reflection residue lemma");
+const {source} = formatCompactCuts(original.replace(before, after), 4);
 const credit = "-- Credit: @tharunekam integrated and checked the finite certificate.\n-- TheBarLab supplied the registered reduction, Julian Ibarz the zero-three\n-- checker, and the W43, W36 and W114 contributors the numerical certificate.\n";
 process.stdout.write(source.split("\n").map(x => x.trimEnd()).join("\n").replace("import Mathlib\n","import Mathlib\n\n"+credit));

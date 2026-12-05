@@ -1,4 +1,4 @@
-name: Check the complete 520127-byte Erdős 1052 finite case
+name: Check the complete size-compliant Erdős 1052 finite case
 on:
   push:
     branches: [research/math-fleet/w406]
@@ -7,6 +7,7 @@ on:
       - research/math-fleet/workers/w406/positive/compact-release/proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
 permissions:
   contents: write
+  actions: write
 jobs:
   check:
     runs-on: ubuntu-26.04
@@ -18,6 +19,16 @@ jobs:
       WORKER: research/math-fleet/workers/w406/positive/compact-release
       PROOF: proofs/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.H2.lean
     steps:
+      - name: Retire the diagnosed earlier source if its check is still waiting
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          previous=47566593000
+          status=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$previous")
+          if jq -e '.head_sha=="8574163fb5c4aa786aac898bb9ec0903b9580c6c" and .head_branch=="research/math-fleet/w406" and .path==".github/workflows/w406-compact-under-cap.yml" and .status=="queued"' <<< "$status" >/dev/null; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/actions/runs/$previous/cancel"
+          fi
       - name: Read the claimed worker source
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -83,7 +94,7 @@ jobs:
           test "$(git hash-object canonical/reductions/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R3.H4.R1.H1.R1.H1.R1.H2.R1.lean)" = bd7372a47655ec889d6718a5e4da5d66dc341ad2
           test -z "$(git -C canonical ls-tree HEAD "$PROOF")"
           source_blob=$(git -C work hash-object "$WORKER/$PROOF")
-          test "$source_blob" = 8a0464a00a9e825efd27ac67ed50655283a35f6d
+          test "$source_blob" = f0e1f6027feeedb064f8ce5d76940cdb123f3910
           cp "work/$WORKER/$PROOF" "canonical/$PROOF"
           cd canonical
           git config user.name "github-actions[bot]"
