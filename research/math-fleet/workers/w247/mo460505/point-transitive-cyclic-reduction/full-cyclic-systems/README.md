@@ -12,11 +12,17 @@ The first plane representative is {0,11,21,22,38,49,52,57,64,76,96,115,121}. The
 | Second representative, first 2 completions | 0 | 34,580 | 345,800 | 133 |
 | Second representative, last 2 completions | 3,724 | 34,580 | 342,076 | 133 |
 
-The last two systems each have exactly 133 Fano subsystems, in one translation orbit. The names in the table refer to labeled difference systems. No isomorphism classification of the eight is used.
+The last two systems each have exactly 133 Fano subsystems, in one translation orbit. All eight systems are pairwise nonisomorphic. The first four have full automorphism group C133, acting regularly. The four systems of the second family have group C133⋊C3, where the stabilizer of zero acts by multiplication by 1, 11, and 121 modulo 133.
 
 For the first six systems, the only proper nontrivial closed subsystems are the 2,926 lines and the 133 indicated planes. Indeed, a proper closed set with s points has s≤66: multiplication by an outside point takes its s members injectively to other outside points. If s>13, then every noncollinear triple in it generates a 13-plane by the checked spectrum. Through any one of its lines the remaining points must split into sets of ten, so s is 3 modulo 10. The Steiner pair count gives s congruent to 1 or 3 modulo 6. The only candidates between 14 and 66 are 33,43,63. Counting noncollinear triples makes the number of local 13-planes s(s−1)(s−3)/1560, which is nonintegral in all three cases because 13 divides none of the three products. A closed set of size 4 through 12 would itself contain a noncollinear triple without room for the 13 points it generates.
 
 In these six examples 1/11 of all noncollinear triples generate the required 13-point subsystem. The remaining 10/11 generate the entire space. Their exact behaviour provides positive cyclic examples and a concrete boundary for the full (133,3,13) question.
+
+## Isomorphism and automorphism test
+
+Each system has a noncollinear generating triple {0,a,b}. After composing with a translation in the target, any isomorphism fixes zero. The verifier tries every ordered pair of distinct nonzero images of a and b. It propagates the resulting map along every Steiner product, rejecting both inconsistent images and collisions. A surviving map is checked on every pair of the 133 points and is uniquely determined by the three chosen images. The 36 comparisons on the upper triangle give zero pointed isomorphisms across distinct systems. The eight diagonal counts are 1,1,1,1,3,3,3,3. In the latter four the three scalar maps already account for the whole point stabilizer.
+
+Run `node verify-isomorphisms.cjs` to reproduce `isomorphisms.json`.
 
 ## Regeneration
 
