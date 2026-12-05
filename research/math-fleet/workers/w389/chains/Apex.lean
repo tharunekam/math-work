@@ -30,13 +30,15 @@ theorem constant_insert_apex {n : Nat} {g : Coloring n} {v : Fin n}
     (apex : ∀ b c, v < b → b < c → g v b c = t)
     (constant : ConstantOn g U t) : ConstantOn g (insert v U) t := by
   intro a ha b hb c hc ab bc
-  rcases Finset.mem_insert.mp ha with rfl | ha
-  · exact apex b c ab bc
-  rcases Finset.mem_insert.mp hb with rfl | hb
-  · exact (lt_asymm ab (below a ha)).elim
-  rcases Finset.mem_insert.mp hc with rfl | hc
-  · exact (lt_asymm bc (below b hb)).elim
-  exact constant a ha b hb c hc ab bc
+  by_cases av : a = v
+  · subst a
+    exact apex b c ab bc
+  · have haU : a ∈ U := (Finset.mem_insert.mp ha).resolve_left av
+    have vb : v < b := (below a haU).trans ab
+    have vc : v < c := vb.trans bc
+    have hbU : b ∈ U := (Finset.mem_insert.mp hb).resolve_left vb.ne'
+    have hcU : c ∈ U := (Finset.mem_insert.mp hc).resolve_left vc.ne'
+    exact constant a haU b hbU c hcU ab bc
 
 theorem convex_six_of_apex_and_outcomes {m n : Nat} (e : Fin m ↪o Fin n)
     {g : Coloring n} (hp : Packet g) {v : Fin n} (below : ∀ i, v < e i)
