@@ -25,11 +25,9 @@ theorem conflicting_four_cycle
     (hq46 : g46 = lbl q4 q6 false)
     (hq60 : g60 = lbl q6 q0 false) : False := by
   have hp : quad g03 g34 g46 g60 = true := by
-    rw [hp03, hp34, hp46, hp60, quad_coboundary]
-    decide
+    rw [hp03, hp34, hp46, hp60, quad_coboundary] <;> decide
   have hq : quad g03 g34 g46 g60 = false := by
-    rw [hq03, hq34, hq46, hq60, quad_coboundary]
-    decide
+    rw [hq03, hq34, hq46, hq60, quad_coboundary] <;> decide
   rw [hp] at hq
   cases hq
 
