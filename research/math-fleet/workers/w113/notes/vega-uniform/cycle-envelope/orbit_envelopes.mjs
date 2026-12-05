@@ -55,6 +55,6 @@ if(process.argv[1] && resolve(process.argv[1])===fileURLToPath(import.meta.url))
   if(cycles.length!==66)throw Error('incorrect induced-cycle census');
   const selected=args.length?args:cycles;
   if(!selected.every(m=>cycles.includes(m)))throw Error('input must be an induced five-cycle mask');
-  const result=selected.map(orbitEnvelope);
+  const result=selected.map(support => orbitEnvelope(support));
   process.stdout.write(JSON.stringify(result,null,2)+'\n');
 }
