@@ -129,12 +129,12 @@ def Coherent (X : Family m) (p : ℕ) (row : Face m → ι) : Prop :=
   ∀ r s : Face m, r∉X → s∉X → r.card=p+1 → s.card=p+1 →
     (r ∪ s).card≤p+2 → row r=row s
 
-noncomputable def column [Inhabited ι] (X : Family m) (p : ℕ) (row : Face m → ι)
+noncomputable def column (X : Family m) (p : ℕ) (row : Face m → ι)
     (t : Face m) : ι := by
   classical
-  exact if h : ∃ r : Face m, r∉X ∧ r.card=p+1 ∧ r⊆t then row h.choose else default
+  exact if h : ∃ r : Face m, r∉X ∧ r.card=p+1 ∧ r⊆t then row h.choose else row ∅
 
-private theorem physical_column [Inhabited ι] {X J : Family m} {row : Face m → ι}
+private theorem physical_column {X J : Family m} {row : Face m → ι}
     (coherent : Coherent X p row) (grades : ∀ t∈J, t.card=p+2) :
     Physical X J p row (column X p row) := by
   classical
@@ -148,7 +148,7 @@ private theorem physical_column [Inhabited ι] {X J : Family m} {row : Face m �
 /-- The complete original-skeleton extension is equivalent to independent
 selection of actual new top simplices on each group of adjacent absent ridges.
 The local specifications test the same globally realizable cycles. -/
-theorem extension_iff_each_block [Inhabited ι] {X : Family m} (hX : IsComplex X)
+theorem extension_iff_each_block {X : Family m} (hX : IsComplex X)
     (dimX : HasDim X (p+1)) (ac : Acyclic X) (row : Face m → ι)
     (coherent : Coherent X p row) :
     (∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
