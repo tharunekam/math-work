@@ -36,12 +36,12 @@ def secondVector (x : Second) : Fin 5 → ℝ := ![(x.g1 : ℝ), x.g2, x.g3, x.g
 theorem first_cross_cast (x y : First) :
     (firstCross x y : ℝ) = bilinear firstMatrix (firstVector x) (firstVector y) := by
   simp [firstCross, bilinear, firstMatrix, firstVector, Fin.sum_univ_succ]
-  <;> ring
+  ring
 
 theorem second_cross_cast (x y : Second) :
     (secondCross x y : ℝ) = bilinear secondMatrix (secondVector x) (secondVector y) := by
   simp [secondCross, bilinear, secondMatrix, secondVector, Fin.sum_univ_succ]
-  <;> ring
+  ring
 
 private theorem correction_other {r x y : ℕ} (h1 : r ≠ 1) (h3 : r ≠ 3) :
     correction r x y = 0 := by

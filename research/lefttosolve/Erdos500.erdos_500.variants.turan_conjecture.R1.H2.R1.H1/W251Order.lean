@@ -10,13 +10,13 @@ def orderList (σ : Equiv.Perm (Fin 6)) : List ℕ :=
 theorem orderList_get (σ : Equiv.Perm (Fin 6)) (i : ℕ) (hi : i < 6) :
     (orderList σ)[i]! = (σ ⟨i,hi⟩).val := by
   have h : i < (orderList σ).length := by simpa [orderList] using hi
-  rw [getElem!_pos _ _ h]
+  rw [getElem!_pos (orderList σ) i h]
   simp [orderList]
 
 theorem orderList_injective : Function.Injective orderList := by
   intro σ τ h
   ext i
-  exact Fin.ext (congrFun (List.ofFn_injective h) i)
+  exact congrFun (List.ofFn_injective h) i
 
 theorem orderList_perm (σ : Equiv.Perm (Fin 6)) : (orderList σ).Perm (List.range 6) := by
   have h := σ.ofFn_comp_perm (fun i : Fin 6 => i.val)
@@ -31,7 +31,7 @@ theorem all_orderings :
     exact List.mem_toFinset.mpr (List.mem_permutations.mpr (orderList_perm σ))
   · rw [Finset.card_image_of_injective _ orderList_injective, Finset.card_univ,
       Fintype.card_perm, Fintype.card_fin,
-      List.toFinset_card_of_nodup (List.nodup_permutations _ (List.nodup_range _)),
+      List.toFinset_card_of_nodup (List.nodup_permutations _ List.nodup_range),
       List.length_permutations, List.length_range]
 
 theorem exists_orderList {p : List ℕ} (hp : p.Perm (List.range 6)) :
@@ -45,7 +45,7 @@ theorem exists_orderList {p : List ℕ} (hp : p.Perm (List.range 6)) :
 theorem sum_orderList {A : Type*} [AddCommMonoid A] (w : List ℕ → A) :
     (∑ σ : Equiv.Perm (Fin 6), w (orderList σ)) = ((List.range 6).permutations.map w).sum := by
   classical
-  rw [← List.sum_toFinset w (List.nodup_permutations _ (List.nodup_range _)),
+  rw [← List.sum_toFinset w (List.nodup_permutations _ List.nodup_range),
     ← all_orderings, Finset.sum_image (orderList_injective.injOn)]
 
 def pattern {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fin n) :
@@ -68,6 +68,7 @@ theorem pattern_avoids {n : ℕ} (H : Finset (Finset (Fin n))) (s : Fin 6 → Fi
   have heq : pattern H s = W251Pullback.pullback f H := by
     ext t
     rw [mem_pattern, W251Pullback.mem_pullback, Finset.map_eq_image]
+    rfl
   rw [heq]
   exact W251Pullback.avoids_pullback f H hH ha
 

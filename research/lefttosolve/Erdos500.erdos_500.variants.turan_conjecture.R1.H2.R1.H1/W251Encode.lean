@@ -131,6 +131,7 @@ theorem admissible_encode (H : Finset (Finset (Fin 6)))
     simp [Nat.add_assoc]
   obtain ⟨hn0, hn3⟩ := ha _ hs
   rw [hsum] at hn0 hn3
-  simp [hn3] <;> omega
+  simp [hn3]
+  omega
 
 end W251Encode

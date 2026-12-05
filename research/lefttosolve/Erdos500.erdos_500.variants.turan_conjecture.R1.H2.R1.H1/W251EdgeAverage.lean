@@ -43,7 +43,12 @@ theorem card_maps_with_image {V : Type*} [Fintype V] [DecidableEq V]
        fun _ _ hh => hinj (congrArg Subtype.val hh)⟩
     exact ⟨g, Subtype.ext rfl⟩
   have h := (Fintype.card_congr (Equiv.ofBijective toFiber ⟨hI, hS⟩)).symm
-  simpa [F, Fintype.card_embedding_eq, he, Nat.descFactorial_self] using h
+  change F.card = k.factorial
+  calc
+    F.card = Fintype.card ↥F := (Fintype.card_coe F).symm
+    _ = Fintype.card (Fin k ↪ ↥e) := h
+    _ = k.factorial := by
+      rw [Fintype.card_embedding_eq, Fintype.card_coe, Fintype.card_fin, he, Nat.descFactorial_self]
 
 /-- An ordered triple is accepted exactly when its image is an edge. -/
 def edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n))) (f : Fin 3 → Fin n) : ℝ :=
@@ -78,7 +83,7 @@ theorem average_edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n)))
     (hH : H ⊆ Finset.univ.powersetCard 3) :
     (∑ f : Fin 3 → Fin n, edgeIndicator H f) / (n : ℝ) ^ 3 =
       W251Limit.orderedEdgeProbability H := by
+  unfold W251Limit.orderedEdgeProbability
   rw [sum_edgeIndicator H hH]
-  rfl
 
 end W251EdgeAverage
