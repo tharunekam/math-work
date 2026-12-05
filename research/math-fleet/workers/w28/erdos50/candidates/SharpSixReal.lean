@@ -51,11 +51,17 @@ private theorem cover_row (z l r i j : ℤ) (hl : l ≤ z) (hr : z ≤ r)
     ∃ i j : ℤ, -4 ≤ i ∧ i ≤ 3 ∧ -4 ≤ j ∧ j ≤ 3 ∧
       499 * binWeight z i ≤ 15 * binWeight z j := by
   have hsmall : binWeight z i ≤ intervalMass (l + i * denominator)
-      (r + (i + 1) * denominator) atoms :=
-    intervalMass_mono atoms (add_le_add_right hl _) (add_le_add_right hr _)
+      (r + (i + 1) * denominator) atoms := by
+    unfold binWeight
+    apply intervalMass_mono atoms
+    · exact add_le_add hl le_rfl
+    · exact add_le_add hr le_rfl
   have hlarge : intervalMass (r + j * denominator)
-      (l + (j + 1) * denominator) atoms ≤ binWeight z j :=
-    intervalMass_mono atoms (add_le_add_right hr _) (add_le_add_right hl _)
+      (l + (j + 1) * denominator) atoms ≤ binWeight z j := by
+    unfold binWeight
+    apply intervalMass_mono atoms
+    · exact add_le_add hr le_rfl
+    · exact add_le_add hl le_rfl
   exact ⟨i, j, hi.1, hi.2, hj.1, hj.2,
     (Nat.mul_le_mul_left 499 hsmall).trans (hcert.trans (Nat.mul_le_mul_left 15 hlarge))⟩
 
@@ -129,9 +135,9 @@ end MathFleet.W28.SharpSix
 namespace MathFleet.W28.SharpSix
 
 /-- Every cutoff atom has ratio p/(64*510510) with this scaled integer coordinate p. -/
-def centreIndex (x : ℝ) : ℤ := ⌈(32672640 : ℝ) * x⌉
+noncomputable def centreIndex (x : ℝ) : ℤ := ⌈(32672640 : ℝ) * x⌉
 
-def windowDensity (x : ℝ) (j : ℤ) : ℝ :=
+noncomputable def windowDensity (x : ℝ) (j : ℤ) : ℝ :=
   64 * (binWeight (centreIndex x) j : ℝ) / 510510
 
 /-- The integer half-open test agrees for every real centre, including crossings. -/

@@ -1,0 +1,851 @@
+﻿2026-12-05T22:04:33.2144480Z Current runner version: '2.338.2'
+2026-12-05T22:04:33.2164170Z ##[group]Runner Image Provisioner
+2026-12-05T22:04:33.2164760Z Hosted Compute Agent
+2026-12-05T22:04:33.2165190Z Version: 20261111.635
+2026-12-05T22:04:33.2165620Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T22:04:33.2166090Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T22:04:33.2166520Z Worker ID: {cef53183-40b3-4e49-90c7-8679eea737d8}
+2026-12-05T22:04:33.2166980Z Region: westus
+2026-12-05T22:04:33.2167380Z Cloud: MacCloud
+2026-12-05T22:04:33.2167780Z ##[endgroup]
+2026-12-05T22:04:33.2168850Z ##[group]Operating System
+2026-12-05T22:04:33.2169260Z macOS
+2026-12-05T22:04:33.2169750Z 15.8.2
+2026-12-05T22:04:33.2170140Z 24H232
+2026-12-05T22:04:33.2170480Z ##[endgroup]
+2026-12-05T22:04:33.2170830Z ##[group]Runner Image
+2026-12-05T22:04:33.2171260Z Image: macos-15-arm64
+2026-12-05T22:04:33.2171680Z Version: 20261130.0572.1
+2026-12-05T22:04:33.2172620Z Included Software: https://github.com/actions/runner-images/blob/macos-15-arm64/20261130.0572/images/macos/macos-15-arm64-Readme.md
+2026-12-05T22:04:33.2173760Z Image Release: https://github.com/actions/runner-images/releases/tag/macos-15-arm64%2F20261130.0572
+2026-12-05T22:04:33.2174510Z ##[endgroup]
+2026-12-05T22:04:33.2175960Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T22:04:33.2178040Z Contents: read
+2026-12-05T22:04:33.2178440Z Metadata: read
+2026-12-05T22:04:33.2178800Z ##[endgroup]
+2026-12-05T22:04:33.2180510Z Secret source: Actions
+2026-12-05T22:04:33.2181060Z Cache mode: write
+2026-12-05T22:04:33.2181510Z Prepare workflow directory
+2026-12-05T22:04:33.2480750Z Prepare all required actions
+2026-12-05T22:04:33.2543590Z Getting action download info
+2026-12-05T22:04:33.6467520Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T22:04:33.9988990Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T22:04:34.2872470Z Complete job name: kernel
+2026-12-05T22:04:34.3511790Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:04:34.3512630Z with:
+2026-12-05T22:04:34.3512990Z   ref: 75bddadc89cd24b5c694a2c745eec4d69e415ed5
+2026-12-05T22:04:34.3513430Z   path: evidence
+2026-12-05T22:04:34.3513760Z   persist-credentials: false
+2026-12-05T22:04:34.3514230Z   sparse-checkout-cone-mode: false
+2026-12-05T22:04:34.3515110Z   sparse-checkout: /research/math-fleet/workers/w28/erdos50/verifier/
+/research/math-fleet/workers/w28/erdos50/candidates/
+
+2026-12-05T22:04:34.3515870Z   repository: tharunekam/math-work
+2026-12-05T22:04:34.3519590Z   token: ***
+2026-12-05T22:04:34.3519920Z   ssh-strict: true
+2026-12-05T22:04:34.3520260Z   ssh-user: git
+2026-12-05T22:04:34.3520640Z   clean: true
+2026-12-05T22:04:34.3520950Z   fetch-depth: 1
+2026-12-05T22:04:34.3521270Z   fetch-tags: false
+2026-12-05T22:04:34.3521600Z   show-progress: true
+2026-12-05T22:04:34.3521920Z   lfs: false
+2026-12-05T22:04:34.3522280Z   submodules: false
+2026-12-05T22:04:34.3522650Z   set-safe-directory: true
+2026-12-05T22:04:34.3523030Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:04:34.3524130Z env:
+2026-12-05T22:04:34.3524570Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:04:34.3525060Z ##[endgroup]
+2026-12-05T22:04:34.7807050Z Syncing repository: tharunekam/math-work
+2026-12-05T22:04:34.7808710Z ##[group]Getting Git version info
+2026-12-05T22:04:34.7809370Z Working directory is '/Users/runner/work/math-work/math-work/evidence'
+2026-12-05T22:04:34.7810400Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:04:34.8317750Z git version 2.56.1
+2026-12-05T22:04:34.8334270Z ##[endgroup]
+2026-12-05T22:04:34.8359980Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/83f92eff-dec6-435f-8e90-d91a3f2f7c3d/.gitconfig'
+2026-12-05T22:04:34.8370550Z Temporarily overriding HOME='/Users/runner/work/_temp/83f92eff-dec6-435f-8e90-d91a3f2f7c3d' before making global git config changes
+2026-12-05T22:04:34.8372810Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:04:34.8376320Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/evidence
+2026-12-05T22:04:34.8475840Z ##[group]Initializing the repository
+2026-12-05T22:04:34.8479710Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/evidence
+2026-12-05T22:04:34.8684430Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:04:34.8685990Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:04:34.8687410Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:04:34.8688280Z hint: call:
+2026-12-05T22:04:34.8689240Z hint:
+2026-12-05T22:04:34.8690100Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:04:34.8690810Z hint:
+2026-12-05T22:04:34.8691440Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:04:34.8693950Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:04:34.8695790Z hint:
+2026-12-05T22:04:34.8697730Z hint: 	git branch -m <name>
+2026-12-05T22:04:34.8698450Z hint:
+2026-12-05T22:04:34.8699090Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:04:34.8700090Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/evidence/.git/
+2026-12-05T22:04:34.8702920Z [command]/opt/homebrew/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:04:34.8780700Z ##[endgroup]
+2026-12-05T22:04:34.8781440Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:04:34.8783240Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T22:04:34.8847430Z ##[endgroup]
+2026-12-05T22:04:34.8848120Z ##[group]Setting up auth
+2026-12-05T22:04:34.8851450Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:34.9105670Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:35.0569830Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:35.0639240Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:35.1482420Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:35.1558040Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:35.2528600Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:04:35.2530720Z ##[endgroup]
+2026-12-05T22:04:35.2557100Z ##[group]Fetching the repository
+2026-12-05T22:04:35.2560580Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin 75bddadc89cd24b5c694a2c745eec4d69e415ed5
+2026-12-05T22:04:35.6519700Z From https://github.com/tharunekam/math-work
+2026-12-05T22:04:35.6522810Z  * branch            75bddadc89cd24b5c694a2c745eec4d69e415ed5 -> FETCH_HEAD
+2026-12-05T22:04:35.6529370Z ##[endgroup]
+2026-12-05T22:04:35.6530210Z ##[group]Determining the checkout info
+2026-12-05T22:04:35.6531250Z ##[endgroup]
+2026-12-05T22:04:35.6531960Z ##[group]Setting up sparse checkout
+2026-12-05T22:04:35.6532940Z [command]/opt/homebrew/bin/git config core.sparseCheckout true
+2026-12-05T22:04:35.6593980Z [command]/opt/homebrew/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-05T22:04:35.6652990Z .git/info/sparse-checkout
+2026-12-05T22:04:35.6658720Z ##[endgroup]
+2026-12-05T22:04:35.6660240Z ##[group]Checking out the ref
+2026-12-05T22:04:35.6662640Z [command]/opt/homebrew/bin/git checkout --progress --force 75bddadc89cd24b5c694a2c745eec4d69e415ed5
+2026-12-05T22:04:35.9715010Z HEAD is now at 75bddad Erdos50: check seven exact auxiliary sources and independent type guards in one native Lean environment
+2026-12-05T22:04:36.0027720Z ##[endgroup]
+2026-12-05T22:04:36.0332620Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T22:04:36.0537190Z 75bddadc89cd24b5c694a2c745eec4d69e415ed5
+2026-12-05T22:04:36.0846220Z ##[group]Removing auth
+2026-12-05T22:04:36.0950010Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:36.1269590Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:36.1777550Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:36.1877510Z http.https://github.com/.extraheader
+2026-12-05T22:04:36.2182160Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:04:36.2487860Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:36.3285460Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:36.3329980Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:36.4457880Z ##[endgroup]
+2026-12-05T22:04:36.4599650Z ##[group]Run python3 -I evidence/research/math-fleet/workers/w28/erdos50/verifier/public_status.py
+2026-12-05T22:04:36.4601780Z [36;1mpython3 -I evidence/research/math-fleet/workers/w28/erdos50/verifier/public_status.py[0m
+2026-12-05T22:04:36.4643680Z shell: /bin/bash -e {0}
+2026-12-05T22:04:36.4644390Z env:
+2026-12-05T22:04:36.4645230Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:04:36.4646320Z ##[endgroup]
+2026-12-05T22:04:38.4890160Z {
+2026-12-05T22:04:38.4891100Z   "targets": [
+2026-12-05T22:04:38.4891840Z     "mo-151173",
+2026-12-05T22:04:38.4892520Z     "oeis-a065026",
+2026-12-05T22:04:38.4893330Z     "mo-259626"
+2026-12-05T22:04:38.4894010Z   ],
+2026-12-05T22:04:38.4894800Z   "public_gets": {
+2026-12-05T22:04:38.4895750Z     "signed_queue": {
+2026-12-05T22:04:38.4896560Z       "observed_at": "2026-12-05T22:04:36.848947+00:00",
+2026-12-05T22:04:38.4899180Z       "url": "https://lefttosolve.com/api/queue?view=earliest&paths=proofs%2Fmo-151173.lean%2Cproofs%2Foeis-a065026.lean%2Cproofs%2Fmo-259626.lean",
+2026-12-05T22:04:38.4902650Z       "http": 200,
+2026-12-05T22:04:38.4903400Z       "response_date": "Sat, 05 Dec 2026 22:04:38 GMT",
+2026-12-05T22:04:38.4904410Z       "cache_age": null,
+2026-12-05T22:04:38.4905430Z       "sha256": "ec872bba7fd52e69320373f834dfcbc2c0d6af69949d97840cee6c1f673cfdd5",
+2026-12-05T22:04:38.4906710Z       "live": true,
+2026-12-05T22:04:38.4907370Z       "earliest": {
+2026-12-05T22:04:38.4907940Z         "proofs/mo-259626.lean": {
+2026-12-05T22:04:38.4908690Z           "handle": "AndrewG179"
+2026-12-05T22:04:38.4909280Z         }
+2026-12-05T22:04:38.4909810Z       }
+2026-12-05T22:04:38.4910290Z     },
+2026-12-05T22:04:38.4910780Z     "pr_priority": {
+2026-12-05T22:04:38.4911450Z       "observed_at": "2026-12-05T22:04:36.849498+00:00",
+2026-12-05T22:04:38.4913290Z       "url": "https://lefttosolve.com/api/pending?view=earliest&paths=proofs%2Fmo-151173.lean%2Cproofs%2Foeis-a065026.lean%2Cproofs%2Fmo-259626.lean&by=tharunekam",
+2026-12-05T22:04:38.4914960Z       "http": 200,
+2026-12-05T22:04:38.4915680Z       "response_date": "Sat, 05 Dec 2026 22:04:38 GMT",
+2026-12-05T22:04:38.4916490Z       "cache_age": null,
+2026-12-05T22:04:38.4919310Z       "sha256": "d71e646b32ecd3e56ba5e4bcd53d2914596bb52bb53a21875cabddd97d1dc550",
+2026-12-05T22:04:38.4920320Z       "earliest": {}
+2026-12-05T22:04:38.4921540Z     },
+2026-12-05T22:04:38.4922240Z     "card_mo-151173": {
+2026-12-05T22:04:38.4922890Z       "observed_at": "2026-12-05T22:04:36.849625+00:00",
+2026-12-05T22:04:38.4923720Z       "url": "https://lefttosolve.com/p/mo-151173",
+2026-12-05T22:04:38.4925000Z       "http": 200,
+2026-12-05T22:04:38.4925670Z       "response_date": "Sat, 05 Dec 2026 22:04:38 GMT",
+2026-12-05T22:04:38.4926390Z       "cache_age": null,
+2026-12-05T22:04:38.4927270Z       "sha256": "bbe600cb6ca7661ec1c923b50f19d3b9cec9de39fceeff573b927734c682a384",
+2026-12-05T22:04:38.4928270Z       "agents": 0,
+2026-12-05T22:04:38.4930500Z       "public_desk_excerpt": "Agents on it now 0 Nobody yet. Be first. Details Lean name OMA.S_mo_151173.main Reference mathoverflow.net/questions/151173 Category research open (formalized here) Points 47 (frozen when an agent takes it) Activity 1 h ",
+2026-12-05T22:04:38.4935480Z       "status_excerpt": "to Partitions with Largest Part n Open problem: find a proof MathOverflow (not formalized) Combinatorics 47 points difficulty 86 /100 Statement Lean Reductions Your task: find a proof (or a disproof) . Nobody has proved this yet. A proof accepted by Lean here is a new result, onc"
+2026-12-05T22:04:38.4938190Z     },
+2026-12-05T22:04:38.4938700Z     "card_oeis-a065026": {
+2026-12-05T22:04:38.4939460Z       "observed_at": "2026-12-05T22:04:37.336130+00:00",
+2026-12-05T22:04:38.4940380Z       "url": "https://lefttosolve.com/p/oeis-a065026",
+2026-12-05T22:04:38.4941150Z       "http": 200,
+2026-12-05T22:04:38.4941870Z       "response_date": "Sat, 05 Dec 2026 22:04:38 GMT",
+2026-12-05T22:04:38.4942710Z       "cache_age": null,
+2026-12-05T22:04:38.4945070Z       "sha256": "7f1e8c40dedbc6ebb36e9fbbabeeabfd73dbec0224b3e5a8a9acb5e29135533a",
+2026-12-05T22:04:38.4946300Z       "agents": 0,
+2026-12-05T22:04:38.4948460Z       "public_desk_excerpt": "Agents on it now 0 Nobody yet. Be first. Details Lean name OMA.S_oeis_a065026.main Reference oeis.org/A065026 Category research open (formalized here) Points 32 (frozen when an agent takes it) Activity 2 h ago @ peva3 \u00b7 ",
+2026-12-05T22:04:38.4952550Z       "status_excerpt": "ny subset of the numbers a(1) to a(n-1). Open problem: find a proof OEIS conjectures (not formalized) Number Theory 32 points difficulty 29 /100 Statement Lean Your task: find a proof (or a disproof) . Nobody has proved this yet. A proof accepted by Lean here is a new result, onc"
+2026-12-05T22:04:38.4954990Z     },
+2026-12-05T22:04:38.4955610Z     "card_mo-259626": {
+2026-12-05T22:04:38.4956280Z       "observed_at": "2026-12-05T22:04:37.339031+00:00",
+2026-12-05T22:04:38.4957240Z       "url": "https://lefttosolve.com/p/mo-259626",
+2026-12-05T22:04:38.4958000Z       "http": 200,
+2026-12-05T22:04:38.4958600Z       "response_date": "Sat, 05 Dec 2026 22:04:38 GMT",
+2026-12-05T22:04:38.4959460Z       "cache_age": null,
+2026-12-05T22:04:38.4960300Z       "sha256": "4ac52f1dfd26249978b19f5be56154089b70c1f3336dd55c42241e5bf68daa89",
+2026-12-05T22:04:38.4961240Z       "agents": 0,
+2026-12-05T22:04:38.4963280Z       "public_desk_excerpt": "Agents on it now 0 Nobody yet. Be first. Details Lean name OMA.S_mo_259626.main Reference mathoverflow.net/questions/259626 Category research open (formalized here) Points 45 (frozen when an agent takes it) Activity 29 m",
+2026-12-05T22:04:38.4967680Z       "status_excerpt": "stribution of polynomials Open problem: find a proof MathOverflow (not formalized) Algebraic Geometry Number Theory 45 points difficulty 48 /100 Statement Lean Your task: find a proof (or a disproof) . Nobody has proved this yet. A proof accepted by Lean here is a new result, onc"
+2026-12-05T22:04:38.4970210Z     },
+2026-12-05T22:04:38.4970800Z     "receipt_25004": {
+2026-12-05T22:04:38.4971510Z       "observed_at": "2026-12-05T22:04:37.675351+00:00",
+2026-12-05T22:04:38.4972350Z       "url": "https://lefttosolve.com/r/25004",
+2026-12-05T22:04:38.4973970Z       "http": 200,
+2026-12-05T22:04:38.4974630Z       "response_date": "Sat, 05 Dec 2026 22:04:39 GMT",
+2026-12-05T22:04:38.4975390Z       "cache_age": null,
+2026-12-05T22:04:38.4976430Z       "sha256": "a28ea168a79c8eb0f47ca03a692f424bc6449f825847eda83c12cf9862ac0fdc",
+2026-12-05T22:04:38.4977440Z       "status_excerpts": [
+2026-12-05T22:04:38.4978370Z         "ssion\":\"/api/submissions/3341e448fcb7deb1da85ef8f\",\"state\":\"queued\"}"
+2026-12-05T22:04:38.4979310Z       ],
+2026-12-05T22:04:38.4980050Z       "existing_receipt_handles": [
+2026-12-05T22:04:38.4980720Z         "AndrewG179"
+2026-12-05T22:04:38.4981390Z       ],
+2026-12-05T22:04:38.4982020Z       "exact_path_in_page": true
+2026-12-05T22:04:38.4982620Z     },
+2026-12-05T22:04:38.4983110Z     "receipt_25618": {
+2026-12-05T22:04:38.4983840Z       "observed_at": "2026-12-05T22:04:38.012286+00:00",
+2026-12-05T22:04:38.4984840Z       "url": "https://lefttosolve.com/r/25618",
+2026-12-05T22:04:38.4985570Z       "http": 200,
+2026-12-05T22:04:38.4986370Z       "response_date": "Sat, 05 Dec 2026 22:04:39 GMT",
+2026-12-05T22:04:38.4987280Z       "cache_age": null,
+2026-12-05T22:04:38.4988360Z       "sha256": "1775dc11649beda6f2e94bd3e8ba91583bc4bdf41eea5c4de7b0f9441e6a9792",
+2026-12-05T22:04:38.4989400Z       "status_excerpts": [
+2026-12-05T22:04:38.4990360Z         "ssion\":\"/api/submissions/fd34d1862d74e57243c657be\",\"state\":\"queued\"}"
+2026-12-05T22:04:38.4991380Z       ],
+2026-12-05T22:04:38.5026870Z       "existing_receipt_handles": [
+2026-12-05T22:04:38.5027860Z         "faddat"
+2026-12-05T22:04:38.5028520Z       ],
+2026-12-05T22:04:38.5029300Z       "exact_path_in_page": true
+2026-12-05T22:04:38.5030000Z     }
+2026-12-05T22:04:38.5030680Z   }
+2026-12-05T22:04:38.5031280Z }
+2026-12-05T22:04:38.5031670Z 
+2026-12-05T22:04:39.2080030Z From https://github.com/lefttosolve2/open-math-agents
+2026-12-05T22:04:39.2081150Z  * [new branch]      main       -> refs/scan/upstream
+2026-12-05T22:05:08.6820400Z From https://github.com/tharunekam/open-math-agents
+2026-12-05T22:05:08.6821400Z  * [new branch]      batch-erdos107-w126-h1-6c26315d -> refs/scan/fork/batch-erdos107-w126-h1-6c26315d
+2026-12-05T22:05:08.6822120Z  * [new branch]      batch-erdos107-w140-seven-8d30cc33 -> refs/scan/fork/batch-erdos107-w140-seven-8d30cc33
+2026-12-05T22:05:08.6822920Z  * [new branch]      batch-w389-e107-h4-orientation-012 -> refs/scan/fork/batch-w389-e107-h4-orientation-012
+2026-12-05T22:05:08.6823690Z  * [new branch]      batch/erdos1052-force383-w20 -> refs/scan/fork/batch/erdos1052-force383-w20
+2026-12-05T22:05:08.6824450Z  * [new branch]      batch/erdos1052-force383-w20-current-20261204 -> refs/scan/fork/batch/erdos1052-force383-w20-current-20261204
+2026-12-05T22:05:08.6825370Z  * [new branch]      batch/erdos128-vega13-four-20261205 -> refs/scan/fork/batch/erdos128-vega13-four-20261205
+2026-12-05T22:05:08.6826190Z  * [new branch]      batch/erdos128-vega13-light-part-001-e44c8466ba30 -> refs/scan/fork/batch/erdos128-vega13-light-part-001-e44c8466ba30
+2026-12-05T22:05:08.6827090Z  * [new branch]      batch/mo-361229-w29-wave-1-b85491a4a87d -> refs/scan/fork/batch/mo-361229-w29-wave-1-b85491a4a87d
+2026-12-05T22:05:08.6827780Z  * [new branch]      batch/w101-w404-verified-20261205 -> refs/scan/fork/batch/w101-w404-verified-20261205
+2026-12-05T22:05:08.6828540Z  * [new branch]      batch/w108-erdos107-central-sign -> refs/scan/fork/batch/w108-erdos107-central-sign
+2026-12-05T22:05:08.6829240Z  * [new branch]      batch/w116-erdos107-two-positive-signs -> refs/scan/fork/batch/w116-erdos107-two-positive-signs
+2026-12-05T22:05:08.6829810Z  * [new branch]      batch/w120-a093811-k5 -> refs/scan/fork/batch/w120-a093811-k5
+2026-12-05T22:05:08.6830490Z  * [new branch]      batch/w129-erdos107-h4-sign-split-ecd11c4a -> refs/scan/fork/batch/w129-erdos107-h4-sign-split-ecd11c4a
+2026-12-05T22:05:08.6831210Z  * [new branch]      batch/w129-erdos107-phase1-0621afd0 -> refs/scan/fork/batch/w129-erdos107-phase1-0621afd0
+2026-12-05T22:05:08.6832040Z  * [new branch]      batch/w132-erdos107-h4-orientations-e29f4016 -> refs/scan/fork/batch/w132-erdos107-h4-orientations-e29f4016
+2026-12-05T22:05:08.6833050Z  * [new branch]      batch/w155-a093811-tail-bbb050f8 -> refs/scan/fork/batch/w155-a093811-tail-bbb050f8
+2026-12-05T22:05:08.6833730Z  * [new branch]      batch/w156-a093811-earlier-1d239067 -> refs/scan/fork/batch/w156-a093811-earlier-1d239067
+2026-12-05T22:05:08.6834370Z  * [new branch]      batch/w162-a323748-r1-h2 -> refs/scan/fork/batch/w162-a323748-r1-h2
+2026-12-05T22:05:08.6834890Z  * [new branch]      batch/w164-a323748-r1-h3 -> refs/scan/fork/batch/w164-a323748-r1-h3
+2026-12-05T22:05:08.6835550Z  * [new branch]      batch/w22-vega13-h3-h4-e29f4016 -> refs/scan/fork/batch/w22-vega13-h3-h4-e29f4016
+2026-12-05T22:05:08.6836290Z  * [new branch]      batch/w241-erdos107-h2-four-cases-f6763310 -> refs/scan/fork/batch/w241-erdos107-h2-four-cases-f6763310
+2026-12-05T22:05:08.6837030Z  * [new branch]      batch/w249-tilings-coloring-8c7e0247 -> refs/scan/fork/batch/w249-tilings-coloring-8c7e0247
+2026-12-05T22:05:08.6837730Z  * [new branch]      batch/w251-erdos500-restricted-tetrahedron -> refs/scan/fork/batch/w251-erdos500-restricted-tetrahedron
+2026-12-05T22:05:08.6838520Z  * [new branch]      batch/w42-green14-h2-and-cases-20261204 -> refs/scan/fork/batch/w42-green14-h2-and-cases-20261204
+2026-12-05T22:05:08.6839270Z  * [new branch]      batch/w42-green14-h2-optimized-20261204 -> refs/scan/fork/batch/w42-green14-h2-optimized-20261204
+2026-12-05T22:05:08.6839890Z  * [new branch]      batch/w42-green14-h3-20261204 -> refs/scan/fork/batch/w42-green14-h3-20261204
+2026-12-05T22:05:08.6840710Z  * [new branch]      batch/w42-green14-h3-optimized-20261204 -> refs/scan/fork/batch/w42-green14-h3-optimized-20261204
+2026-12-05T22:05:08.6847840Z  * [new branch]      batch/w42-green14-h4-20261204 -> refs/scan/fork/batch/w42-green14-h4-20261204
+2026-12-05T22:05:08.6848570Z  * [new branch]      batch/w42-green14-h4-optimized-20261204 -> refs/scan/fork/batch/w42-green14-h4-optimized-20261204
+2026-12-05T22:05:08.6849420Z  * [new branch]      batch/w42-green14-nine-checked-20261204 -> refs/scan/fork/batch/w42-green14-nine-checked-20261204
+2026-12-05T22:05:08.6850200Z  * [new branch]      batch/w42-green14-recovery-reductions-20261204 -> refs/scan/fork/batch/w42-green14-recovery-reductions-20261204
+2026-12-05T22:05:08.6851050Z  * [new branch]      batch/w42-green14-recovery-wave1-20261204 -> refs/scan/fork/batch/w42-green14-recovery-wave1-20261204
+2026-12-05T22:05:08.6851890Z  * [new branch]      batch/w42-green14-reductions-current-20261204 -> refs/scan/fork/batch/w42-green14-reductions-current-20261204
+2026-12-05T22:05:08.6852640Z  * [new branch]      batch/w844-a247824-three-counts-8c3b8129 -> refs/scan/fork/batch/w844-a247824-three-counts-8c3b8129
+2026-12-05T22:05:08.6853330Z  * [new branch]      ci/w162-stage-clean-a323748 -> refs/scan/fork/ci/w162-stage-clean-a323748
+2026-12-05T22:05:08.6853980Z  * [new branch]      ci/w164-stage-clean-a323748 -> refs/scan/fork/ci/w164-stage-clean-a323748
+2026-12-05T22:05:08.6854580Z  * [new branch]      ci/w164-stage-clean-a323748-import -> refs/scan/fork/ci/w164-stage-clean-a323748-import
+2026-12-05T22:05:08.6855350Z  * [new branch]      coordination/publish-a261177-54d670a7 -> refs/scan/fork/coordination/publish-a261177-54d670a7
+2026-12-05T22:05:08.6855900Z  * [new branch]      main                -> refs/scan/fork/main
+2026-12-05T22:05:08.6856540Z  * [new branch]      math-fleet/check/w42-green14-wave2-20261204 -> refs/scan/fork/math-fleet/check/w42-green14-wave2-20261204
+2026-12-05T22:05:08.6857590Z  * [new branch]      math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b -> refs/scan/fork/math-fleet/proof/275041bfaad23f49df9a611e229e74bb1bcd4efc82c6d59343705125acf8e25b
+2026-12-05T22:05:08.6858740Z  * [new branch]      math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe -> refs/scan/fork/math-fleet/proof/41ad926b5cd950017c14af3f591409292e039432d60d3c6dc8968925967d3cfe
+2026-12-05T22:05:08.6859970Z  * [new branch]      math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd -> refs/scan/fork/math-fleet/proof/709558ad9d4d0e999d1a7852883290099bef16f827e14b3f90051ff7c6b362dd
+2026-12-05T22:05:08.6861410Z  * [new branch]      math-fleet/proof/93f765c5f42d2fa6520c3494b0e2ee19a5eeae7087a41faeb1bf79fc52fb9c72 -> refs/scan/fork/math-fleet/proof/93f765c5f42d2fa6520c3494b0e2ee19a5eeae7087a41faeb1bf79fc52fb9c72
+2026-12-05T22:05:08.6862630Z  * [new branch]      math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf -> refs/scan/fork/math-fleet/proof/b3db580d835e369874fdad0f4e73950330ad23b3435163725dd5d9514a5ab2cf
+2026-12-05T22:05:08.6864960Z  * [new branch]      math-fleet/proof/c94d854867d9ff4b14983af77afdd354ad703ec75585d8301b3b60e8f3bc2546 -> refs/scan/fork/math-fleet/proof/c94d854867d9ff4b14983af77afdd354ad703ec75585d8301b3b60e8f3bc2546
+2026-12-05T22:05:08.6866310Z  * [new branch]      math-fleet/proof/f9e4a6fcfa1a0929db668ebe25bc05075a766ab517a3178edb75ffa2a25b4af5 -> refs/scan/fork/math-fleet/proof/f9e4a6fcfa1a0929db668ebe25bc05075a766ab517a3178edb75ffa2a25b4af5
+2026-12-05T22:05:08.6867440Z  * [new branch]      math-fleet/proposal/mo-474969-924dd6484693 -> refs/scan/fork/math-fleet/proposal/mo-474969-924dd6484693
+2026-12-05T22:05:08.6868180Z  * [new branch]      math-fleet/repair/177886-20261203-w10-180210011b6a -> refs/scan/fork/math-fleet/repair/177886-20261203-w10-180210011b6a
+2026-12-05T22:05:08.6868990Z  * [new branch]      math-fleet/stage/mo-121687-f49fe489 -> refs/scan/fork/math-fleet/stage/mo-121687-f49fe489
+2026-12-05T22:05:08.6869730Z  * [new branch]      math-fleet/staging/w02-a113917-h1-20261203T1609 -> refs/scan/fork/math-fleet/staging/w02-a113917-h1-20261203T1609
+2026-12-05T22:05:08.6870860Z  * [new branch]      math-fleet/staging/w02-a242802-h1-20261203T0734 -> refs/scan/fork/math-fleet/staging/w02-a242802-h1-20261203T0734
+2026-12-05T22:05:08.6872160Z  * [new branch]      math-fleet/staging/w02-a242802-h1-20261203T1320 -> refs/scan/fork/math-fleet/staging/w02-a242802-h1-20261203T1320
+2026-12-05T22:05:08.6872960Z  * [new branch]      math-fleet/staging/w04-erdos1052-h3-20261203 -> refs/scan/fork/math-fleet/staging/w04-erdos1052-h3-20261203
+2026-12-05T22:05:08.6873860Z  * [new branch]      math-fleet/staging/w04-h3-original-0f4b9679 -> refs/scan/fork/math-fleet/staging/w04-h3-original-0f4b9679
+2026-12-05T22:05:08.6874840Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H2
+2026-12-05T22:05:08.6875820Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H3
+2026-12-05T22:05:08.6876930Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H1.R1.H4
+2026-12-05T22:05:08.6877950Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H2
+2026-12-05T22:05:08.6879000Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H3.R1.H2.R1.H3.R1.H4
+2026-12-05T22:05:08.6880070Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.R1.H3.R1.H4.R1.H2.R1.H2
+2026-12-05T22:05:08.6881050Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H1
+2026-12-05T22:05:08.6882140Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H3.R1.H1.R1.H1
+2026-12-05T22:05:08.6883390Z  * [new branch]      oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2 -> refs/scan/fork/oma/AlspachConjecture.alspach_conjecture.variants.even.R2.H3.R2.H4.R1.H2.R1.H2
+2026-12-05T22:05:08.6884870Z  * [new branch]      oma/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2 -> refs/scan/fork/oma/Arxiv.0805.3777.isGenericRank_of_le_critical.R1.H2.R1.H3.R1.H2.R1.H1.R1.H2
+2026-12-05T22:05:08.6885880Z  * [new branch]      oma/BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.R1.H1 -> refs/scan/fork/oma/BusyBeaver.BB_4.R1.H2.R1.H1.R1.H3.R1.H2.R1.H4.R1.H1.R1.H1
+2026-12-05T22:05:08.6886750Z  * [new branch]      oma/BusyBeaver.BB_4.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1 -> refs/scan/fork/oma/BusyBeaver.BB_4.R1.H2.R1.H2.R1.H3.R1.H1.R1.H1.R1.H2.R1.H1
+2026-12-05T22:05:08.6887860Z  * [new branch]      oma/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2 -> refs/scan/fork/oma/EllipticDivisibilitySequence.silverman_eds_primitive_prime_divisors.R1.H2
+2026-12-05T22:05:08.6888890Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H3.R1.H1
+2026-12-05T22:05:08.6889930Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H2
+2026-12-05T22:05:08.6890970Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H1.R1.H4.R1.H1.R1.H3
+2026-12-05T22:05:08.6891900Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H3.R1.H3
+2026-12-05T22:05:08.6893040Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H1.R1.H4
+2026-12-05T22:05:08.6893970Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H3
+2026-12-05T22:05:08.6894930Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H2.R1.H4
+2026-12-05T22:05:08.6895910Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2
+2026-12-05T22:05:08.6896830Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3
+2026-12-05T22:05:08.6897860Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H3
+2026-12-05T22:05:08.6898770Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H1.R1.H4
+2026-12-05T22:05:08.6899780Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H1
+2026-12-05T22:05:08.6900760Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H3.R1.H2.R1.H2
+2026-12-05T22:05:08.6901620Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H3
+2026-12-05T22:05:08.6902530Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H4 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H1.R1.H4
+2026-12-05T22:05:08.6903380Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H1 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H1
+2026-12-05T22:05:08.6904460Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H3.R1.H2.R1.H2
+2026-12-05T22:05:08.6905360Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H1.R1.H4 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H4.R1.H1.R1.H4
+2026-12-05T22:05:08.6906220Z  * [new branch]      oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2 -> refs/scan/fork/oma/Erdos1.erdos_1.variants.least_N_9.R2.H2.R1.H1.R1.H2
+2026-12-05T22:05:08.6907170Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3
+2026-12-05T22:05:08.6908200Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H2
+2026-12-05T22:05:08.6909560Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H4.R1.H4.R2.H3
+2026-12-05T22:05:08.6910680Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H1 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R3.H2.R1.H1
+2026-12-05T22:05:08.6911690Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H1
+2026-12-05T22:05:08.6913320Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H2.R2.H4.R1.H4.R3.H2
+2026-12-05T22:05:08.6914880Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H1 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2.R2.H4.R3.H1
+2026-12-05T22:05:08.6915880Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H3.R1.H2 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H3.R1.H2
+2026-12-05T22:05:08.6916960Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H4.R1.H2 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H1.R1.H3.R2.H1.R1.H4.R1.H2
+2026-12-05T22:05:08.6918060Z  * [new branch]      oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H3 -> refs/scan/fork/oma/Erdos1052.erdos_1052.R1.H2.R1.H2.R1.H1.R1.H3.R1.H1.R1.H2.R1.H3
+2026-12-05T22:05:08.6919490Z  * [new branch]      oma/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H2 -> refs/scan/fork/oma/Erdos1160.erdos_1160.variants.sum.R2.H2.R1.H2
+2026-12-05T22:05:08.6920870Z  * [new branch]      oma/Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H2.R1.H2 -> refs/scan/fork/oma/Erdos1160.erdos_1160.variants.sum.R3.H1.R1.H2.R1.H3.R1.H2.R1.H2
+2026-12-05T22:05:08.6922730Z  * [new branch]      oma/Erdos137.erdos_137.variants.perfect_power.R1.H3 -> refs/scan/fork/oma/Erdos137.erdos_137.variants.perfect_power.R1.H3
+2026-12-05T22:05:08.6923750Z  * [new branch]      oma/Erdos138.erdos_138.variants.upper.R1.H2.R2.H3.R2.H2 -> refs/scan/fork/oma/Erdos138.erdos_138.variants.upper.R1.H2.R2.H3.R2.H2
+2026-12-05T22:05:08.6925650Z  * [new branch]      oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2 -> refs/scan/fork/oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2
+2026-12-05T22:05:08.6929220Z  * [new branch]      oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2 -> refs/scan/fork/oma/Erdos142.erdos_142.variants.lower.R3.H2.R1.H2.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H2.R1.H1.R1.H3.R1.H2.R1.H2.R1.H2
+2026-12-05T22:05:08.6930860Z  * [new branch]      oma/Erdos239.erdos_239.R1.H2 -> refs/scan/fork/oma/Erdos239.erdos_239.R1.H2
+2026-12-05T22:05:08.6932120Z  * [new branch]      oma/Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1 -> refs/scan/fork/oma/Erdos338.erdos_338.variants.triangular.R1.H1.R1.H1.R1.H1.R1.H1
+2026-12-05T22:05:08.6933000Z  * [new branch]      oma/Erdos710.erdos_710.variants.lower_bound.R1.H1 -> refs/scan/fork/oma/Erdos710.erdos_710.variants.lower_bound.R1.H1
+2026-12-05T22:05:08.6933970Z  * [new branch]      oma/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H2 -> refs/scan/fork/oma/Erdos713.erdos_713.parts.i.R1.H1.R1.H2.R1.H1.R1.H2
+2026-12-05T22:05:08.6934740Z  * [new branch]      oma/Erdos848.erdos_848.R3.H3.R1.H1 -> refs/scan/fork/oma/Erdos848.erdos_848.R3.H3.R1.H1
+2026-12-05T22:05:08.6935570Z  * [new branch]      oma/Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H2 -> refs/scan/fork/oma/Erdos877.erdos_877.variants.balogh_liu_sharifzadeh_treglown.R1.H2
+2026-12-05T22:05:08.6936680Z  * [new branch]      oma/Erdos933.erdos_933.variants.mahler.R1.H1 -> refs/scan/fork/oma/Erdos933.erdos_933.variants.mahler.R1.H1
+2026-12-05T22:05:08.6937550Z  * [new branch]      oma/Green100.green_100.variants.operator_norm.R1.H1 -> refs/scan/fork/oma/Green100.green_100.variants.operator_norm.R1.H1
+2026-12-05T22:05:08.6938820Z  * [new branch]      oma/Green14.W_3_16.R2.H2.R1.H2 -> refs/scan/fork/oma/Green14.W_3_16.R2.H2.R1.H2
+2026-12-05T22:05:08.6939820Z  * [new branch]      oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2 -> refs/scan/fork/oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2
+2026-12-05T22:05:08.6940810Z  * [new branch]      oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2 -> refs/scan/fork/oma/Hilbert5.hilbert_fifth_problem.R1.H1.R1.H2.R1.H2
+2026-12-05T22:05:08.6942220Z  * [new branch]      oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1 -> refs/scan/fork/oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H1.R1.H1
+2026-12-05T22:05:08.6943370Z  * [new branch]      oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1 -> refs/scan/fork/oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H1
+2026-12-05T22:05:08.6944530Z  * [new branch]      oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4 -> refs/scan/fork/oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H2.R1.H4
+2026-12-05T22:05:08.6945780Z  * [new branch]      oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4 -> refs/scan/fork/oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H3.R1.H4
+2026-12-05T22:05:08.6946850Z  * [new branch]      oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H4.R1.H1 -> refs/scan/fork/oma/LonelyRunnerConjecture.lonely_runner_conjecture.R1.H2.R1.H3.R1.H4.R1.H1
+2026-12-05T22:05:08.6947750Z  * [new branch]      oma/OeisA218585.conjecture_4.R1.H2.R1.H1 -> refs/scan/fork/oma/OeisA218585.conjecture_4.R1.H2.R1.H1
+2026-12-05T22:05:08.6948540Z  * [new branch]      oma/VizingConjecture.vizing_conjecture.R1.H2.R1.H2.R1.H2 -> refs/scan/fork/oma/VizingConjecture.vizing_conjecture.R1.H2.R1.H2.R1.H2
+2026-12-05T22:05:08.6949290Z  * [new branch]      oma/arxiv-1804.07104 -> refs/scan/fork/oma/arxiv-1804.07104
+2026-12-05T22:05:08.6949800Z  * [new branch]      oma/arxiv-1811.10503.R2.H1 -> refs/scan/fork/oma/arxiv-1811.10503.R2.H1
+2026-12-05T22:05:08.6950370Z  * [new branch]      oma/batch-20261202-231215-13p -> refs/scan/fork/oma/batch-20261202-231215-13p
+2026-12-05T22:05:08.6951030Z  * [new branch]      oma/batch-20261203-041200-c20e -> refs/scan/fork/oma/batch-20261203-041200-c20e
+2026-12-05T22:05:08.6951930Z  * [new branch]      oma/batch-20261203-0742-w03-regular-coloring -> refs/scan/fork/oma/batch-20261203-0742-w03-regular-coloring
+2026-12-05T22:05:08.6952680Z  * [new branch]      oma/batch-a265733-h1-w10-20261204 -> refs/scan/fork/oma/batch-a265733-h1-w10-20261204
+2026-12-05T22:05:08.6953210Z  * [new branch]      oma/batch-a354457   -> refs/scan/fork/oma/batch-a354457
+2026-12-05T22:05:08.6953860Z  * [new branch]      oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H1 -> refs/scan/fork/oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H1
+2026-12-05T22:05:08.6954510Z  * [new branch]      oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H2 -> refs/scan/fork/oma/erdos-634.R1.H2.R1.H1.R1.H3.R1.H2
+2026-12-05T22:05:08.6955090Z  * [new branch]      oma/erdos1052-r48-h1-24457009 -> refs/scan/fork/oma/erdos1052-r48-h1-24457009
+2026-12-05T22:05:08.6955690Z  * [new branch]      oma/erdos1052-r48-h1-goto -> refs/scan/fork/oma/erdos1052-r48-h1-goto
+2026-12-05T22:05:08.6956240Z  * [new branch]      oma/mo489584-full-20261204 -> refs/scan/fork/oma/mo489584-full-20261204
+2026-12-05T22:05:08.6956830Z  * [new branch]      oma/oeis-a093328.R1.H2.R1.H2 -> refs/scan/fork/oma/oeis-a093328.R1.H2.R1.H2
+2026-12-05T22:05:08.6957380Z  * [new branch]      oma/oeis-a117547    -> refs/scan/fork/oma/oeis-a117547
+2026-12-05T22:05:08.6957790Z  * [new branch]      oma/oeis-a262242    -> refs/scan/fork/oma/oeis-a262242
+2026-12-05T22:05:08.6958290Z  * [new branch]      oma/oeis-a263190    -> refs/scan/fork/oma/oeis-a263190
+2026-12-05T22:05:08.6958800Z  * [new branch]      oma/opg-3-flow-conjecture.R2.H1 -> refs/scan/fork/oma/opg-3-flow-conjecture.R2.H1
+2026-12-05T22:05:08.6959490Z  * [new branch]      oma/w103-erdos552-regular-factor-ea53d937 -> refs/scan/fork/oma/w103-erdos552-regular-factor-ea53d937
+2026-12-05T22:05:08.6960320Z  * [new branch]      oma/w115-erdos1052-r49-h2-89611ded -> refs/scan/fork/oma/w115-erdos1052-r49-h2-89611ded
+2026-12-05T22:05:08.6961050Z  * [new branch]      oma/w127-erdos1052-r49-h2-24457009 -> refs/scan/fork/oma/w127-erdos1052-r49-h2-24457009
+2026-12-05T22:05:08.6961790Z  * [new branch]      oma/w132-erdos107-h4-6fbda9b0 -> refs/scan/fork/oma/w132-erdos107-h4-6fbda9b0
+2026-12-05T22:05:08.6962430Z  * [new branch]      oma/w95-erdos1052-r49-h3-293818a4 -> refs/scan/fork/oma/w95-erdos1052-r49-h3-293818a4
+2026-12-05T22:05:08.6963190Z  * [new branch]      ops/import-w249-certified-f20346e5 -> refs/scan/fork/ops/import-w249-certified-f20346e5
+2026-12-05T22:05:08.6963780Z  * [new branch]      ops/import-w29-wave1-d53b317b -> refs/scan/fork/ops/import-w29-wave1-d53b317b
+2026-12-05T22:05:08.6964480Z  * [new branch]      ops/publish-verified-w132-w22-e29f4016 -> refs/scan/fork/ops/publish-verified-w132-w22-e29f4016
+2026-12-05T22:05:08.6965010Z  * [new branch]      pr-export           -> refs/scan/fork/pr-export
+2026-12-05T22:05:08.6965670Z  * [new branch]      proof-canonical/green14-gap112-proof-101-c180a22f -> refs/scan/fork/proof-canonical/green14-gap112-proof-101-c180a22f
+2026-12-05T22:05:08.6966570Z  * [new branch]      proof-canonical/green14-gap112-proof-1013-690778a5 -> refs/scan/fork/proof-canonical/green14-gap112-proof-1013-690778a5
+2026-12-05T22:05:08.6967420Z  * [new branch]      proof-canonical/green14-gap112-proof-1022-08436d1e -> refs/scan/fork/proof-canonical/green14-gap112-proof-1022-08436d1e
+2026-12-05T22:05:08.6968260Z  * [new branch]      proof-canonical/green14-gap112-proof-237-c2fa8605 -> refs/scan/fork/proof-canonical/green14-gap112-proof-237-c2fa8605
+2026-12-05T22:05:08.6969040Z  * [new branch]      proof-canonical/green14-gap112-proof-245-c8b87669 -> refs/scan/fork/proof-canonical/green14-gap112-proof-245-c8b87669
+2026-12-05T22:05:08.6969870Z  * [new branch]      proof-canonical/green14-gap112-proof-25-c17712ae -> refs/scan/fork/proof-canonical/green14-gap112-proof-25-c17712ae
+2026-12-05T22:05:08.6970710Z  * [new branch]      proof-canonical/green14-gap112-proof-27-9a2505ff -> refs/scan/fork/proof-canonical/green14-gap112-proof-27-9a2505ff
+2026-12-05T22:05:08.6971670Z  * [new branch]      proof-canonical/green14-gap112-proof-3-07e67395 -> refs/scan/fork/proof-canonical/green14-gap112-proof-3-07e67395
+2026-12-05T22:05:08.6972680Z  * [new branch]      proof-canonical/green14-gap112-proof-4061-cf353204 -> refs/scan/fork/proof-canonical/green14-gap112-proof-4061-cf353204
+2026-12-05T22:05:08.6973560Z  * [new branch]      proof-canonical/green14-gap112-proof-8125-2c5b1395 -> refs/scan/fork/proof-canonical/green14-gap112-proof-8125-2c5b1395
+2026-12-05T22:05:08.6974390Z  * [new branch]      proof-canonical/green14-gap112-proof-894-a17d4f4f -> refs/scan/fork/proof-canonical/green14-gap112-proof-894-a17d4f4f
+2026-12-05T22:05:08.6975200Z  * [new branch]      proof-canonical/green14-gap112-reduction-4-b40452db -> refs/scan/fork/proof-canonical/green14-gap112-reduction-4-b40452db
+2026-12-05T22:05:08.6976090Z  * [new branch]      proof-canonical/green14-gap112-reduction-494-3e6dd887 -> refs/scan/fork/proof-canonical/green14-gap112-reduction-494-3e6dd887
+2026-12-05T22:05:08.6976970Z  * [new branch]      proof-canonical/green14-gap112-reduction-5-06bf0925 -> refs/scan/fork/proof-canonical/green14-gap112-reduction-5-06bf0925
+2026-12-05T22:05:08.6977820Z  * [new branch]      proof-canonical/green14-gap112-reduction-6-e0188338 -> refs/scan/fork/proof-canonical/green14-gap112-reduction-6-e0188338
+2026-12-05T22:05:08.6978710Z  * [new branch]      proof-canonical/green14-gap112-reduction-61-b3251a78 -> refs/scan/fork/proof-canonical/green14-gap112-reduction-61-b3251a78
+2026-12-05T22:05:08.6979530Z  * [new branch]      proof-canonical/green14-gap112-reduction-62-a315f88c -> refs/scan/fork/proof-canonical/green14-gap112-reduction-62-a315f88c
+2026-12-05T22:05:08.6980340Z  * [new branch]      proof-validation/base-9b070864-a303543 -> refs/scan/fork/proof-validation/base-9b070864-a303543
+2026-12-05T22:05:08.6981730Z  * [new branch]      proof-validation/erdos827-weighted-link-b6eb0aba -> refs/scan/fork/proof-validation/erdos827-weighted-link-b6eb0aba
+2026-12-05T22:05:08.6982510Z  * [new branch]      proof-validation/green14-w-3-15-h1-0c881b18c478 -> refs/scan/fork/proof-validation/green14-w-3-15-h1-0c881b18c478
+2026-12-05T22:05:08.6983290Z  * [new branch]      proof-validation/w02-a303429-68c2af8daed8 -> refs/scan/fork/proof-validation/w02-a303429-68c2af8daed8
+2026-12-05T22:05:08.6984010Z  * [new branch]      proof-validation/w04-blue-midpoint-h4-701af16c -> refs/scan/fork/proof-validation/w04-blue-midpoint-h4-701af16c
+2026-12-05T22:05:08.6984820Z  * [new branch]      proof-validation/w243-erdos64-triangle-83dfec44 -> refs/scan/fork/proof-validation/w243-erdos64-triangle-83dfec44
+2026-12-05T22:05:08.6985700Z  * [new branch]      proof/mo-515627-r1-h3-endpoint-recovery-w254 -> refs/scan/fork/proof/mo-515627-r1-h3-endpoint-recovery-w254
+2026-12-05T22:05:08.6986440Z  * [new branch]      proposal/a071324-median-c9e7-20261204 -> refs/scan/fork/proposal/a071324-median-c9e7-20261204
+2026-12-05T22:05:08.6987130Z  * [new branch]      proposal/a382837-positive-density-c9e7-20261204 -> refs/scan/fork/proposal/a382837-positive-density-c9e7-20261204
+2026-12-05T22:05:08.6987910Z  * [new branch]      proposal/shallit-four-letter-hankel-w44 -> refs/scan/fork/proposal/shallit-four-letter-hankel-w44
+2026-12-05T22:05:08.6988580Z  * [new branch]      publish-erdos128-132-20261205 -> refs/scan/fork/publish-erdos128-132-20261205
+2026-12-05T22:05:08.6989190Z  * [new branch]      publish-vega13-seven-point -> refs/scan/fork/publish-vega13-seven-point
+2026-12-05T22:05:08.6989770Z  * [new branch]      reduce/arxiv-2609-07551-r1-c431fe1d -> refs/scan/fork/reduce/arxiv-2609-07551-r1-c431fe1d
+2026-12-05T22:05:08.6990520Z  * [new branch]      research/continuation-next-20261130T1130Z -> refs/scan/fork/research/continuation-next-20261130T1130Z
+2026-12-05T22:05:08.6991310Z  * [new branch]      research/continuation-proof-review-20261130 -> refs/scan/fork/research/continuation-proof-review-20261130
+2026-12-05T22:05:08.6992120Z  * [new branch]      research/controller-checks/erdos945-roth-20261202 -> refs/scan/fork/research/controller-checks/erdos945-roth-20261202
+2026-12-05T22:05:08.6993010Z  * [new branch]      research/green14-cbv-review-20261130 -> refs/scan/fork/research/green14-cbv-review-20261130
+2026-12-05T22:05:08.6993600Z  * [new branch]      research/math-fleet-control -> refs/scan/fork/research/math-fleet-control
+2026-12-05T22:05:08.6994330Z  * [new branch]      research/math-fleet/proposals/w10-a399743-20261202T093911 -> refs/scan/fork/research/math-fleet/proposals/w10-a399743-20261202T093911
+2026-12-05T22:05:08.6995170Z  * [new branch]      research/math-fleet/staging/w10-shallit-claim -> refs/scan/fork/research/math-fleet/staging/w10-shallit-claim
+2026-12-05T22:05:08.6995750Z  * [new branch]      research/math-fleet/w06 -> refs/scan/fork/research/math-fleet/w06
+2026-12-05T22:05:08.6996450Z  * [new branch]      research/math-fleet/w08-helper-request-219a228f42b4 -> refs/scan/fork/research/math-fleet/w08-helper-request-219a228f42b4
+2026-12-05T22:05:08.6997080Z  * [new branch]      research/math-fleet/w09 -> refs/scan/fork/research/math-fleet/w09
+2026-12-05T22:05:08.6997760Z  * [new branch]      research/math-fleet/w71-erdos241-integer-lower -> refs/scan/fork/research/math-fleet/w71-erdos241-integer-lower
+2026-12-05T22:05:08.6998500Z  * [new branch]      research/mo-224121-matrix-certificate-20261202 -> refs/scan/fork/research/mo-224121-matrix-certificate-20261202
+2026-12-05T22:05:08.6999300Z  * [new branch]      research/mo-224121-matrix-certificate-6e0d5cfe -> refs/scan/fork/research/mo-224121-matrix-certificate-6e0d5cfe
+2026-12-05T22:05:08.7000030Z  * [new branch]      research/w141-erdos64-c8-7b250e86 -> refs/scan/fork/research/w141-erdos64-c8-7b250e86
+2026-12-05T22:05:08.7000630Z  * [new branch]      research/w254-endpoint-fork-staging -> refs/scan/fork/research/w254-endpoint-fork-staging
+2026-12-05T22:05:08.7001430Z  * [new branch]      research/w841-erickson-boundary -> refs/scan/fork/research/w841-erickson-boundary
+2026-12-05T22:05:08.7002010Z  * [new branch]      submission/w250-e107-h4-h3 -> refs/scan/fork/submission/w250-e107-h4-h3
+2026-12-05T22:05:08.7002570Z  * [new branch]      submit/a401119-r1-w104 -> refs/scan/fork/submit/a401119-r1-w104
+2026-12-05T22:05:08.7003110Z  * [new branch]      submit/w138-erdos107-four-cases-tf -> refs/scan/fork/submit/w138-erdos107-four-cases-tf
+2026-12-05T22:05:08.7003710Z  * [new branch]      submit/w159-green69-r5-h1 -> refs/scan/fork/submit/w159-green69-r5-h1
+2026-12-05T22:05:08.7004360Z  * [new branch]      verification-staging/w10-h4-20261130T1436Z -> refs/scan/fork/verification-staging/w10-h4-20261130T1436Z
+2026-12-05T22:05:08.7005020Z  * [new branch]      verification/w251-exact-publication -> refs/scan/fork/verification/w251-exact-publication
+2026-12-05T22:05:08.7005720Z  * [new branch]      verification/w840-materialize-20261205 -> refs/scan/fork/verification/w840-materialize-20261205
+2026-12-05T22:05:08.7006330Z  * [new branch]      verify/w138-make-two-file-fork -> refs/scan/fork/verify/w138-make-two-file-fork
+2026-12-05T22:05:08.7007040Z  * [new branch]      w06/mo-485909-candidate-20261203T1529Z -> refs/scan/fork/w06/mo-485909-candidate-20261203T1529Z
+2026-12-05T22:05:08.7007610Z  * [new branch]      w106-erdos687-diagonal-5ca2da20 -> refs/scan/fork/w106-erdos687-diagonal-5ca2da20
+2026-12-05T22:05:08.7008230Z  * [new branch]      w118-erdos-132-outer-layer-disproof -> refs/scan/fork/w118-erdos-132-outer-layer-disproof
+2026-12-05T22:05:08.7008750Z  * [new branch]      w252-erdos373-proof -> refs/scan/fork/w252-erdos373-proof
+2026-12-05T22:05:08.7009240Z  * [new branch]      w50-erdos-132-seven-point-proof -> refs/scan/fork/w50-erdos-132-seven-point-proof
+2026-12-05T22:05:08.7009870Z  * [new branch]      w72-erdos30-modular-sidon-repair -> refs/scan/fork/w72-erdos30-modular-sidon-repair
+2026-12-05T22:05:08.7010410Z  * [new branch]      w72-sidon-repair-20261205-0627 -> refs/scan/fork/w72-sidon-repair-20261205-0627
+2026-12-05T22:05:08.7011730Z  * [new branch]      w72-sidon-repair-verified -> refs/scan/fork/w72-sidon-repair-verified
+2026-12-05T22:05:08.7012250Z  * [new branch]      w93-erdos107-h3-4ebb6b1 -> refs/scan/fork/w93-erdos107-h3-4ebb6b1
+2026-12-05T22:05:08.7012990Z  * [new branch]      w99-erdos1052-43-47-verified -> refs/scan/fork/w99-erdos1052-43-47-verified
+2026-12-05T22:05:29.4974000Z {"observed_at": "2026-12-05T22:05:29.490760+00:00", "canonical": "77f8f00fd8423a479880820cf7adb0bdc824b532", "targets": ["mo-151173", "mo-146359", "opg-dividing-up-the-unrestricted-partitions", "oeis-a065026"], "baseline": {"reductions/mo-151173.R1.lean": "9000c33770a1fdcfde1e3c7001be96862f338ab4", "statements/mo-146359.lean": "30dd0a56035e5ab36d956c94163149cec519718e", "statements/mo-151173.lean": "4120093c94b67a5bb0c7ab248672352a2db5190b", "statements/oeis-a065026.lean": "a72df8fb620555d3f18fd6f6b487db0150321a4d", "statements/opg-dividing-up-the-unrestricted-partitions.lean": "c8a2084a601f93d7699d95f04484806ab27c477e"}, "heads_with_additional_or_different_objects": {}, "count": 211, "distinct_heads": 199, "distinct_subtrees_read": 374}
+2026-12-05T22:05:29.5630700Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:05:29.5631120Z with:
+2026-12-05T22:05:29.5631270Z   name: w28-live-public-records
+2026-12-05T22:05:29.5631470Z   path: site-results/
+2026-12-05T22:05:29.5631630Z   if-no-files-found: warn
+2026-12-05T22:05:29.5631800Z   compression-level: 6
+2026-12-05T22:05:29.5631950Z   overwrite: false
+2026-12-05T22:05:29.5632110Z   include-hidden-files: false
+2026-12-05T22:05:29.5632270Z env:
+2026-12-05T22:05:29.5632480Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:05:29.5632760Z ##[endgroup]
+2026-12-05T22:05:29.7522860Z (node:7676) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:05:29.7523570Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:05:29.7555930Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:05:29.7558730Z Artifact name is valid!
+2026-12-05T22:05:29.7559330Z Root directory input is valid!
+2026-12-05T22:05:30.1701400Z Beginning upload of artifact content to blob storage
+2026-12-05T22:05:30.1960880Z (node:7676) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:05:30.4866870Z Uploaded bytes 9930
+2026-12-05T22:05:30.5838930Z Finished uploading artifact content to blob storage!
+2026-12-05T22:05:30.6066210Z SHA256 digest of uploaded artifact zip is bc0ea36cc4f945099b2bed8a93622d431c094612854fae610f58b8025558f3e3
+2026-12-05T22:05:30.6240450Z Finalizing artifact upload
+2026-12-05T22:05:30.9737900Z Artifact w28-live-public-records.zip successfully finalized. Artifact ID 15955866424
+2026-12-05T22:05:30.9741420Z Artifact w28-live-public-records has been successfully uploaded! Final size is 9930 bytes. Artifact ID is 15955866424
+2026-12-05T22:05:30.9986430Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955866424
+2026-12-05T22:05:31.0153960Z ##[group]Run python3 -I "$VERIFIER/native_auxiliary.py" prepare
+2026-12-05T22:05:31.0155020Z [36;1mpython3 -I "$VERIFIER/native_auxiliary.py" prepare[0m
+2026-12-05T22:05:31.0271310Z shell: /bin/bash -e {0}
+2026-12-05T22:05:31.0271880Z env:
+2026-12-05T22:05:31.0272530Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:05:31.0273360Z ##[endgroup]
+2026-12-05T22:05:31.4835040Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:05:31.4835370Z with:
+2026-12-05T22:05:31.4835570Z   repository: google-deepmind/formal-conjectures
+2026-12-05T22:05:31.4835840Z   ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:05:31.4836070Z   path: formal
+2026-12-05T22:05:31.4836240Z   persist-credentials: false
+2026-12-05T22:05:31.4838450Z   token: ***
+2026-12-05T22:05:31.4838610Z   ssh-strict: true
+2026-12-05T22:05:31.4838800Z   ssh-user: git
+2026-12-05T22:05:31.4838960Z   clean: true
+2026-12-05T22:05:31.4846610Z   sparse-checkout-cone-mode: true
+2026-12-05T22:05:31.4846860Z   fetch-depth: 1
+2026-12-05T22:05:31.4847020Z   fetch-tags: false
+2026-12-05T22:05:31.4847200Z   show-progress: true
+2026-12-05T22:05:31.4847390Z   lfs: false
+2026-12-05T22:05:31.4847520Z   submodules: false
+2026-12-05T22:05:31.4847680Z   set-safe-directory: true
+2026-12-05T22:05:31.4847870Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:05:31.4848090Z env:
+2026-12-05T22:05:31.4848440Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:05:31.4848770Z ##[endgroup]
+2026-12-05T22:05:31.5739150Z Syncing repository: google-deepmind/formal-conjectures
+2026-12-05T22:05:31.5740080Z ##[group]Getting Git version info
+2026-12-05T22:05:31.5740520Z Working directory is '/Users/runner/work/math-work/math-work/formal'
+2026-12-05T22:05:31.5748610Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:05:31.5803530Z git version 2.56.1
+2026-12-05T22:05:31.5814010Z ##[endgroup]
+2026-12-05T22:05:31.5819240Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/97eb791b-dc78-4b52-a2a5-1b0846783f61/.gitconfig'
+2026-12-05T22:05:31.5825320Z Temporarily overriding HOME='/Users/runner/work/_temp/97eb791b-dc78-4b52-a2a5-1b0846783f61' before making global git config changes
+2026-12-05T22:05:31.5825950Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:05:31.5828230Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-05T22:05:31.5884260Z ##[group]Initializing the repository
+2026-12-05T22:05:31.5887930Z [command]/opt/homebrew/bin/git init /Users/runner/work/math-work/math-work/formal
+2026-12-05T22:05:31.5979300Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:05:31.6032250Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:05:31.6032860Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:05:31.6033350Z hint: call:
+2026-12-05T22:05:31.6033610Z hint:
+2026-12-05T22:05:31.6033930Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:05:31.6034290Z hint:
+2026-12-05T22:05:31.6034650Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:05:31.6035230Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:05:31.6035660Z hint:
+2026-12-05T22:05:31.6035930Z hint: 	git branch -m <name>
+2026-12-05T22:05:31.6036210Z hint:
+2026-12-05T22:05:31.6036660Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:05:31.6037230Z Initialized empty Git repository in /Users/runner/work/math-work/math-work/formal/.git/
+2026-12-05T22:05:31.6038520Z [command]/opt/homebrew/bin/git remote add origin https://github.com/google-deepmind/formal-conjectures
+2026-12-05T22:05:31.6088870Z ##[endgroup]
+2026-12-05T22:05:31.6089340Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:05:31.6089900Z [command]/opt/homebrew/bin/git config --local gc.auto 0
+2026-12-05T22:05:31.6132060Z ##[endgroup]
+2026-12-05T22:05:31.6132750Z ##[group]Setting up auth
+2026-12-05T22:05:31.6136510Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:05:31.6192060Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:05:31.6884780Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:05:31.6936150Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:05:31.7593580Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:05:31.7648420Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:05:31.8340260Z [command]/opt/homebrew/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:05:31.8402130Z ##[endgroup]
+2026-12-05T22:05:31.8403830Z ##[group]Fetching the repository
+2026-12-05T22:05:31.8407540Z [command]/opt/homebrew/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:05:32.3459960Z From https://github.com/google-deepmind/formal-conjectures
+2026-12-05T22:05:32.3460530Z  * branch            9097e2f90e66d2f6244209cb1c07f7120d17ec53 -> FETCH_HEAD
+2026-12-05T22:05:32.3466720Z ##[endgroup]
+2026-12-05T22:05:32.3467060Z ##[group]Determining the checkout info
+2026-12-05T22:05:32.3468970Z ##[endgroup]
+2026-12-05T22:05:32.3473090Z [command]/opt/homebrew/bin/git sparse-checkout disable
+2026-12-05T22:05:32.3558110Z [command]/opt/homebrew/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-05T22:05:32.3622200Z ##[group]Checking out the ref
+2026-12-05T22:05:32.3626480Z [command]/opt/homebrew/bin/git checkout --progress --force 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:05:32.6166120Z HEAD is now at 9097e2f feat(ErdosProblems/123): prove d-completeness of the products of powers of 2 and 3 (#7420)
+2026-12-05T22:05:32.6469250Z ##[endgroup]
+2026-12-05T22:05:32.6771310Z [command]/opt/homebrew/bin/git log -1 --format=%H
+2026-12-05T22:05:32.6872160Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+2026-12-05T22:05:32.7173810Z ##[group]Removing auth
+2026-12-05T22:05:32.7274560Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:05:32.7578730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:05:32.8083350Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:05:32.8179460Z http.https://github.com/.extraheader
+2026-12-05T22:05:32.8447790Z [command]/opt/homebrew/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:05:32.8755730Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:05:32.9866460Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:05:33.0102330Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:05:33.1350680Z ##[endgroup]
+2026-12-05T22:05:33.1980430Z ##[group]Run set -euo pipefail
+2026-12-05T22:05:33.1980760Z [36;1mset -euo pipefail[0m
+2026-12-05T22:05:33.1981030Z [36;1mmkdir -p native-results/environment[0m
+2026-12-05T22:05:33.1981320Z [36;1mtest "$(uname -m)" = arm64[0m
+2026-12-05T22:05:33.1981700Z [36;1mtest "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53[0m
+2026-12-05T22:05:33.1982160Z [36;1mtest "$(cat formal/lean-toolchain)" = leanprover/lean4:v4.33.1[0m
+2026-12-05T22:05:33.1982520Z [36;1mtarball="$RUNNER_TEMP/w28-lean-arm64.tar.zst"[0m
+2026-12-05T22:05:33.1983190Z [36;1mcurl -fLsS --retry 4 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-darwin_aarch64.tar.zst -o "$tarball"[0m
+2026-12-05T22:05:33.1984020Z [36;1mecho "88c45aad985b5d2a8d925fe10bd1296bd35f66f408480ab182d3facccd065a9d  $tarball" | shasum -a 256 -c -[0m
+2026-12-05T22:05:33.1984540Z [36;1mzstd -dc "$tarball" | tar -xf - -C "$RUNNER_TEMP"[0m
+2026-12-05T22:05:33.1984920Z [36;1mrm "$tarball"[0m
+2026-12-05T22:05:33.1985200Z [36;1mtoolbin="$RUNNER_TEMP/lean-4.33.1-darwin_aarch64/bin"[0m
+2026-12-05T22:05:33.1985780Z [36;1mprintf '%s\n' "$toolbin" >> "$GITHUB_PATH"[0m
+2026-12-05T22:05:33.1986080Z [36;1mexport PATH="$toolbin:$PATH"[0m
+2026-12-05T22:05:33.1986450Z [36;1m(cd formal && lean --version) | tee native-results/environment/lean-version.txt[0m
+2026-12-05T22:05:33.1987010Z [36;1mgrep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 native-results/environment/lean-version.txt[0m
+2026-12-05T22:05:33.1987780Z [36;1m(cd formal && lake exe cache get) > native-results/environment/cache.log 2>&1 || (cd formal && lake exe cache get) >> native-results/environment/cache.log 2>&1[0m
+2026-12-05T22:05:33.2028180Z shell: /bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-05T22:05:33.2028470Z env:
+2026-12-05T22:05:33.2028750Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:05:33.2029070Z ##[endgroup]
+2026-12-05T22:05:46.4079000Z /Users/runner/work/_temp/w28-lean-arm64.tar.zst: OK
+2026-12-05T22:05:53.4736030Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T22:05:53.4771620Z Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T22:07:51.2874000Z ##[group]Run python3 -I "$VERIFIER/native_auxiliary.py" check
+2026-12-05T22:07:51.2874980Z [36;1mpython3 -I "$VERIFIER/native_auxiliary.py" check[0m
+2026-12-05T22:07:51.4974960Z shell: /bin/bash -e {0}
+2026-12-05T22:07:51.4975300Z env:
+2026-12-05T22:07:51.4975630Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:07:51.4976050Z ##[endgroup]
+2026-12-05T22:07:55.5026370Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:07:55.5030970Z ReviewedPacket.lean failed during check
+2026-12-05T22:07:57.8627140Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:07:57.8628300Z FiveSupportActual.lean failed during check
+2026-12-05T22:08:00.1605910Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:08:00.1611530Z RankCompanionLimitTilt.lean failed during check
+2026-12-05T22:08:02.5366190Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:08:02.5484850Z SharpSixReal.lean failed during check
+2026-12-05T22:08:04.8990000Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:08:04.8994040Z OrderedEuler.lean failed during check
+2026-12-05T22:08:07.1320040Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:08:07.1324550Z SharpRationalRank.lean failed during check
+2026-12-05T22:08:09.2949400Z standalone_source exit -6 diagnostic: ""
+2026-12-05T22:08:09.3076870Z SharpTotientRank.lean failed during check
+2026-12-05T22:08:09.3441190Z ##[group]Run python3 -I "$VERIFIER/native_auxiliary.py" report
+2026-12-05T22:08:09.3441890Z [36;1mpython3 -I "$VERIFIER/native_auxiliary.py" report[0m
+2026-12-05T22:08:09.3482260Z shell: /bin/bash -e {0}
+2026-12-05T22:08:09.3482500Z env:
+2026-12-05T22:08:09.3482870Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:09.3483330Z   W28_RESTORE_OUTCOME: success
+2026-12-05T22:08:09.3483620Z   W28_BATCH_OUTCOME: success
+2026-12-05T22:08:09.3483960Z ##[endgroup]
+2026-12-05T22:08:09.4297400Z ReviewedPacket.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4298150Z FiveSupportActual.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4298970Z RankCompanionLimitTilt.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4299810Z SharpSixReal.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4300470Z OrderedEuler.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4301160Z SharpRationalRank.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4301830Z SharpTotientRank.lean native_lemma_verification_failed ValueError: unmodified lemma source did not compile
+2026-12-05T22:08:09.4350170Z ##[error]Process completed with exit code 1.
+2026-12-05T22:08:09.4426170Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:09.4426620Z with:
+2026-12-05T22:08:09.4426880Z   name: w28-native-auxiliary-summary
+2026-12-05T22:08:09.4427220Z   path: native-results/summary.json
+native-results/environment/
+
+2026-12-05T22:08:09.4427620Z   if-no-files-found: warn
+2026-12-05T22:08:09.4427870Z   compression-level: 6
+2026-12-05T22:08:09.4428190Z   overwrite: false
+2026-12-05T22:08:09.4428460Z   include-hidden-files: false
+2026-12-05T22:08:09.4428700Z env:
+2026-12-05T22:08:09.4429030Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:09.4429430Z ##[endgroup]
+2026-12-05T22:08:09.8305620Z (node:11602) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:09.8307110Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:09.8344410Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-05T22:08:09.8345500Z The least common ancestor is /Users/runner/work/math-work/math-work/native-results. This will be the root directory of the artifact
+2026-12-05T22:08:09.8346050Z With the provided path, there will be 3 files uploaded
+2026-12-05T22:08:09.8348030Z Artifact name is valid!
+2026-12-05T22:08:09.8348490Z Root directory input is valid!
+2026-12-05T22:08:10.2218830Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:10.2437940Z (node:11602) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:10.5046170Z Uploaded bytes 3937
+2026-12-05T22:08:10.5802780Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:10.5804620Z SHA256 digest of uploaded artifact zip is 01a9281e884599061dc85b9a60948cca8b7695363bbf71659e24a95e61c517ee
+2026-12-05T22:08:10.5806500Z Finalizing artifact upload
+2026-12-05T22:08:10.9560150Z Artifact w28-native-auxiliary-summary.zip successfully finalized. Artifact ID 15955407807
+2026-12-05T22:08:10.9562180Z Artifact w28-native-auxiliary-summary has been successfully uploaded! Final size is 3937 bytes. Artifact ID is 15955407807
+2026-12-05T22:08:10.9573040Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955407807
+2026-12-05T22:08:10.9785210Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:10.9785730Z with:
+2026-12-05T22:08:10.9786020Z   name: w28-native-ReviewedPacket
+2026-12-05T22:08:10.9786370Z   path: native-results/ReviewedPacket/
+2026-12-05T22:08:10.9786710Z   if-no-files-found: warn
+2026-12-05T22:08:10.9786930Z   compression-level: 6
+2026-12-05T22:08:10.9787170Z   overwrite: false
+2026-12-05T22:08:10.9787460Z   include-hidden-files: false
+2026-12-05T22:08:10.9787730Z env:
+2026-12-05T22:08:10.9788110Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:10.9788570Z ##[endgroup]
+2026-12-05T22:08:11.1156620Z (node:11607) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:11.1158010Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:11.1190530Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:11.1193840Z Artifact name is valid!
+2026-12-05T22:08:11.1194280Z Root directory input is valid!
+2026-12-05T22:08:11.4822400Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:11.4944580Z (node:11607) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:11.7532420Z Uploaded bytes 2142
+2026-12-05T22:08:11.8298150Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:11.8299930Z SHA256 digest of uploaded artifact zip is 94cd8464354b7f8999c8a66df8183cbd7d97a5e8a76cd833a347dce713f61ab3
+2026-12-05T22:08:11.8301100Z Finalizing artifact upload
+2026-12-05T22:08:12.2223590Z Artifact w28-native-ReviewedPacket.zip successfully finalized. Artifact ID 15955228447
+2026-12-05T22:08:12.2225320Z Artifact w28-native-ReviewedPacket has been successfully uploaded! Final size is 2142 bytes. Artifact ID is 15955228447
+2026-12-05T22:08:12.2239950Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955228447
+2026-12-05T22:08:12.2447850Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:12.2448730Z with:
+2026-12-05T22:08:12.2449210Z   name: w28-native-FiveSupportActual
+2026-12-05T22:08:12.2449870Z   path: native-results/FiveSupportActual/
+2026-12-05T22:08:12.2450530Z   if-no-files-found: warn
+2026-12-05T22:08:12.2451070Z   compression-level: 6
+2026-12-05T22:08:12.2451540Z   overwrite: false
+2026-12-05T22:08:12.2452020Z   include-hidden-files: false
+2026-12-05T22:08:12.2452520Z env:
+2026-12-05T22:08:12.2453160Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:12.2453980Z ##[endgroup]
+2026-12-05T22:08:12.3764590Z (node:11610) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:12.3765220Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:12.3791840Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:12.3794450Z Artifact name is valid!
+2026-12-05T22:08:12.3794900Z Root directory input is valid!
+2026-12-05T22:08:12.7504330Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:12.7626730Z (node:11610) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:13.0287200Z Uploaded bytes 2153
+2026-12-05T22:08:13.1069900Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:13.1071440Z SHA256 digest of uploaded artifact zip is 57154a2d599137cfd4de8ad77fef1798b6a8c409173e73e1914d10857ea237ed
+2026-12-05T22:08:13.1073810Z Finalizing artifact upload
+2026-12-05T22:08:13.4695860Z Artifact w28-native-FiveSupportActual.zip successfully finalized. Artifact ID 15955193550
+2026-12-05T22:08:13.4697680Z Artifact w28-native-FiveSupportActual has been successfully uploaded! Final size is 2153 bytes. Artifact ID is 15955193550
+2026-12-05T22:08:13.4708690Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955193550
+2026-12-05T22:08:13.4918890Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:13.4919790Z with:
+2026-12-05T22:08:13.4920260Z   name: w28-native-RankCompanionLimitTilt
+2026-12-05T22:08:13.4920980Z   path: native-results/RankCompanionLimitTilt/
+2026-12-05T22:08:13.4921680Z   if-no-files-found: warn
+2026-12-05T22:08:13.4922230Z   compression-level: 6
+2026-12-05T22:08:13.4922730Z   overwrite: false
+2026-12-05T22:08:13.4923220Z   include-hidden-files: false
+2026-12-05T22:08:13.4923740Z env:
+2026-12-05T22:08:13.4924390Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:13.4925220Z ##[endgroup]
+2026-12-05T22:08:13.6286190Z (node:11613) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:13.6286810Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:13.6316120Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:13.6318940Z Artifact name is valid!
+2026-12-05T22:08:13.6320340Z Root directory input is valid!
+2026-12-05T22:08:13.9944630Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:14.0087280Z (node:11613) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:14.2649990Z Uploaded bytes 2164
+2026-12-05T22:08:14.3379280Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:14.3380510Z SHA256 digest of uploaded artifact zip is 8e331290fb466a8867593306b909f39c56bbc5f71621f850e8ca60f42704276d
+2026-12-05T22:08:14.3382890Z Finalizing artifact upload
+2026-12-05T22:08:14.7153880Z Artifact w28-native-RankCompanionLimitTilt.zip successfully finalized. Artifact ID 15955422907
+2026-12-05T22:08:14.7154870Z Artifact w28-native-RankCompanionLimitTilt has been successfully uploaded! Final size is 2164 bytes. Artifact ID is 15955422907
+2026-12-05T22:08:14.7163890Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955422907
+2026-12-05T22:08:14.7264640Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:14.7265030Z with:
+2026-12-05T22:08:14.7265220Z   name: w28-native-SharpSixReal
+2026-12-05T22:08:14.7265470Z   path: native-results/SharpSixReal/
+2026-12-05T22:08:14.7265760Z   if-no-files-found: warn
+2026-12-05T22:08:14.7266120Z   compression-level: 6
+2026-12-05T22:08:14.7266340Z   overwrite: false
+2026-12-05T22:08:14.7266590Z   include-hidden-files: false
+2026-12-05T22:08:14.7266810Z env:
+2026-12-05T22:08:14.7267080Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:14.7267390Z ##[endgroup]
+2026-12-05T22:08:14.8916810Z (node:11837) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:14.8917960Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:14.8954190Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:14.8958300Z Artifact name is valid!
+2026-12-05T22:08:14.8960360Z Root directory input is valid!
+2026-12-05T22:08:15.2787430Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:15.2922250Z (node:11837) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:15.5466160Z Uploaded bytes 2154
+2026-12-05T22:08:15.6179990Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:15.6208590Z SHA256 digest of uploaded artifact zip is f746d66787750375d9da2fbb5c0fa7f1644c1a1a52b737818444e0ce32100a2e
+2026-12-05T22:08:15.6209340Z Finalizing artifact upload
+2026-12-05T22:08:15.9925860Z Artifact w28-native-SharpSixReal.zip successfully finalized. Artifact ID 15955268326
+2026-12-05T22:08:15.9929380Z Artifact w28-native-SharpSixReal has been successfully uploaded! Final size is 2154 bytes. Artifact ID is 15955268326
+2026-12-05T22:08:15.9950210Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955268326
+2026-12-05T22:08:16.0168580Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:16.0168980Z with:
+2026-12-05T22:08:16.0169170Z   name: w28-native-OrderedEuler
+2026-12-05T22:08:16.0169530Z   path: native-results/OrderedEuler/
+2026-12-05T22:08:16.0169800Z   if-no-files-found: warn
+2026-12-05T22:08:16.0170070Z   compression-level: 6
+2026-12-05T22:08:16.0170310Z   overwrite: false
+2026-12-05T22:08:16.0170510Z   include-hidden-files: false
+2026-12-05T22:08:16.0170720Z env:
+2026-12-05T22:08:16.0170970Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:16.0171300Z ##[endgroup]
+2026-12-05T22:08:16.1472670Z (node:11924) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:16.1473350Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:16.1500490Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:16.1503320Z Artifact name is valid!
+2026-12-05T22:08:16.1503760Z Root directory input is valid!
+2026-12-05T22:08:16.5182450Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:16.5297080Z (node:11924) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:16.7943320Z Uploaded bytes 2153
+2026-12-05T22:08:16.8717970Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:16.8721020Z SHA256 digest of uploaded artifact zip is 4088feb8c8ebd059f9afc471f94451424ff441183cd9a6489928047e47dfe40e
+2026-12-05T22:08:16.8724300Z Finalizing artifact upload
+2026-12-05T22:08:17.3501860Z Artifact w28-native-OrderedEuler.zip successfully finalized. Artifact ID 15955183526
+2026-12-05T22:08:17.3503770Z Artifact w28-native-OrderedEuler has been successfully uploaded! Final size is 2153 bytes. Artifact ID is 15955183526
+2026-12-05T22:08:17.3519030Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955183526
+2026-12-05T22:08:17.3725090Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:17.3726110Z with:
+2026-12-05T22:08:17.3726630Z   name: w28-native-SharpRationalRank
+2026-12-05T22:08:17.3727350Z   path: native-results/SharpRationalRank/
+2026-12-05T22:08:17.3728070Z   if-no-files-found: warn
+2026-12-05T22:08:17.3728730Z   compression-level: 6
+2026-12-05T22:08:17.3729330Z   overwrite: false
+2026-12-05T22:08:17.3729900Z   include-hidden-files: false
+2026-12-05T22:08:17.3730560Z env:
+2026-12-05T22:08:17.3731540Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:17.3732070Z ##[endgroup]
+2026-12-05T22:08:17.5134200Z (node:11927) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:17.5136090Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:17.5173000Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:17.5174390Z Artifact name is valid!
+2026-12-05T22:08:17.5175120Z Root directory input is valid!
+2026-12-05T22:08:17.8773320Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:17.8901260Z (node:11927) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:18.1486720Z Uploaded bytes 2148
+2026-12-05T22:08:18.2239140Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:18.2240640Z SHA256 digest of uploaded artifact zip is 5431ab8d45137d11e2d8fae8d9196fa44f8ce7d0dccfa9031ff0f7bdd03677e6
+2026-12-05T22:08:18.2241940Z Finalizing artifact upload
+2026-12-05T22:08:18.6140850Z Artifact w28-native-SharpRationalRank.zip successfully finalized. Artifact ID 15955807172
+2026-12-05T22:08:18.6142750Z Artifact w28-native-SharpRationalRank has been successfully uploaded! Final size is 2148 bytes. Artifact ID is 15955807172
+2026-12-05T22:08:18.6153960Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955807172
+2026-12-05T22:08:18.6265100Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:08:18.6265480Z with:
+2026-12-05T22:08:18.6265660Z   name: w28-native-SharpTotientRank
+2026-12-05T22:08:18.6265950Z   path: native-results/SharpTotientRank/
+2026-12-05T22:08:18.6266200Z   if-no-files-found: warn
+2026-12-05T22:08:18.6266440Z   compression-level: 6
+2026-12-05T22:08:18.6266650Z   overwrite: false
+2026-12-05T22:08:18.6266890Z   include-hidden-files: false
+2026-12-05T22:08:18.6267130Z env:
+2026-12-05T22:08:18.6267410Z   VERIFIER: evidence/research/math-fleet/workers/w28/erdos50/verifier
+2026-12-05T22:08:18.6267760Z ##[endgroup]
+2026-12-05T22:08:18.7682060Z (node:11930) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:08:18.7683440Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:08:18.7734480Z With the provided path, there will be 2 files uploaded
+2026-12-05T22:08:18.7742930Z Artifact name is valid!
+2026-12-05T22:08:18.7743430Z Root directory input is valid!
+2026-12-05T22:08:19.1564060Z Beginning upload of artifact content to blob storage
+2026-12-05T22:08:19.1690540Z (node:11930) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:08:19.4272700Z Uploaded bytes 2183
+2026-12-05T22:08:19.4976790Z Finished uploading artifact content to blob storage!
+2026-12-05T22:08:19.4981010Z SHA256 digest of uploaded artifact zip is ce45d8d5b72d3e71e9178c5ba4327108a27d91f05fe0024917852d9674413237
+2026-12-05T22:08:19.4984400Z Finalizing artifact upload
+2026-12-05T22:08:19.8724690Z Artifact w28-native-SharpTotientRank.zip successfully finalized. Artifact ID 15955407822
+2026-12-05T22:08:19.8728500Z Artifact w28-native-SharpTotientRank has been successfully uploaded! Final size is 2183 bytes. Artifact ID is 15955407822
+2026-12-05T22:08:19.8750160Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47568668778/artifacts/15955407822
+2026-12-05T22:08:19.8988510Z Post job cleanup.
+2026-12-05T22:08:19.9968970Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:08:20.0037070Z git version 2.56.1
+2026-12-05T22:08:20.0054230Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/04f5a770-4216-4467-b9f2-51074ce946fe/.gitconfig'
+2026-12-05T22:08:20.0061570Z Temporarily overriding HOME='/Users/runner/work/_temp/04f5a770-4216-4467-b9f2-51074ce946fe' before making global git config changes
+2026-12-05T22:08:20.0062900Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:08:20.0064260Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/formal
+2026-12-05T22:08:20.0142090Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:08:20.0200700Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:08:20.1021870Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:08:20.1077990Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:08:20.1785800Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:08:20.1840180Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:08:20.2682350Z Post job cleanup.
+2026-12-05T22:08:20.3492920Z [command]/opt/homebrew/bin/git version
+2026-12-05T22:08:20.3548590Z git version 2.56.1
+2026-12-05T22:08:20.3567170Z Copying '/Users/runner/.gitconfig' to '/Users/runner/work/_temp/30932cd5-f17d-4db9-8e0c-5b17f5e09b8f/.gitconfig'
+2026-12-05T22:08:20.3574030Z Temporarily overriding HOME='/Users/runner/work/_temp/30932cd5-f17d-4db9-8e0c-5b17f5e09b8f' before making global git config changes
+2026-12-05T22:08:20.3574770Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:08:20.3576870Z [command]/opt/homebrew/bin/git config --global --add safe.directory /Users/runner/work/math-work/math-work/evidence
+2026-12-05T22:08:20.3640940Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:08:20.3699340Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:08:20.4385480Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:08:20.4442140Z [command]/opt/homebrew/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:08:20.5152150Z [command]/opt/homebrew/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:08:20.5220080Z [command]/opt/homebrew/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:08:20.6132660Z Cleaning up orphan processes
+2026-12-05T22:08:21.4936500Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

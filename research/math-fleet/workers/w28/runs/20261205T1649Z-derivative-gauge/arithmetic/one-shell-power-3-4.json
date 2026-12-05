@@ -3,9 +3,9 @@
   "centre": "3/4",
   "prime_exponent": "3/4",
   "scope": "Exact finite shell sums; their asymptotic behavior remains unresolved.",
-  "method": "BigInt exact integer eligibility p^4 |e|^3≤(4m)^3 and 2H bounds, with monotone subtree aggregation",
-  "command": "node one-shell.js --exponent 3/4 3 4 16 32 64 96 128 192 256",
-  "crosscheck": "64 exhaustive rational-cutoff two-sided tests plus the 10 existing exact linear-cutoff samples",
+  "method": "Exact integer inequalities, exhaustive half-support enumeration, sorted rational Euler ratios, exact certified interval boundaries and rational prefix sums",
+  "command": "node one-shell-mitm.js --exponent 3/4 3 4 16 32 64 96 128 192 256 384 448 512",
+  "crosscheck": "64 independent exhaustive two-sided tests; all 10 prior exact linear-cutoff sums; original monotone enumeration through H=256; full integer-binary-search version agrees at H=384 and H=448",
   "samples": [
     {
       "H": 16,
@@ -174,8 +174,80 @@
         "sum_denominator": "427729352932499902413266302556678608065745",
         "H_times_sum_over_log_H": 0.057425222743787536
       }
+    },
+    {
+      "H": 384,
+      "centre": [
+        "3",
+        "4"
+      ],
+      "primes": 34,
+      "prime_exponent": [
+        "3",
+        "4"
+      ],
+      "positive": {
+        "count": "755665",
+        "sum_numerator": "304893021039782066476636178481789619276273858628401",
+        "sum_denominator": "333821555019973002250307771054998001912211155106681103",
+        "H_times_sum_over_log_H": 0.058938688606207476
+      },
+      "negative": {
+        "count": "784502",
+        "sum_numerator": "1444915980355378422427338328634296713521149187939448",
+        "sum_denominator": "1669107775099865011251538855274990009561055775533405515",
+        "H_times_sum_over_log_H": 0.05586316980157239
+      }
+    },
+    {
+      "H": 448,
+      "centre": [
+        "3",
+        "4"
+      ],
+      "primes": 38,
+      "prime_exponent": [
+        "3",
+        "4"
+      ],
+      "positive": {
+        "count": "4749683",
+        "sum_numerator": "58647240811886597190457424689623506491351998501973439969979",
+        "sum_denominator": "137289338570855991881515000841336531108699619419192055234668305",
+        "H_times_sum_over_log_H": 0.03134857664128225
+      },
+      "negative": {
+        "count": "4915875",
+        "sum_numerator": "12598012536379817556552513403177991481934709055782806503867",
+        "sum_denominator": "31000818386967482037761451802882442508416043094656270536860585",
+        "H_times_sum_over_log_H": 0.029821942754135716
+      }
+    },
+    {
+      "H": 512,
+      "centre": [
+        "3",
+        "4"
+      ],
+      "primes": 42,
+      "prime_exponent": [
+        "3",
+        "4"
+      ],
+      "positive": {
+        "count": "32239288",
+        "sum_numerator": "9398246076299562351999574474263909276061027928004565061180347958066",
+        "sum_denominator": "20919946871339340243101604952223596148354719109939343625812060463498505",
+        "H_times_sum_over_log_H": 0.036871280911672466
+      },
+      "negative": {
+        "count": "33320922",
+        "sum_numerator": "5542005732055229542778606036182323077371414348162178179794907680548",
+        "sum_denominator": "9469028583869385583719673820480154046097399176077808167472827367688797",
+        "H_times_sum_over_log_H": 0.04803563471377876
+      }
     }
   ],
-  "reference_command": "node one-shell-reference.js",
+  "reference_command": "node one-shell-reference.js --mitm",
   "reference_stdout": "All 64 exhaustive two-sided counts and rational comparisons passed.\nAll 10 previous exact linear-cutoff samples are preserved.\n"
 }

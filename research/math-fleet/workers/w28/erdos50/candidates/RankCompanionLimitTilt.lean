@@ -12,7 +12,7 @@ def denominator (p : ℕ → ℕ) : ℕ → ℕ
   | 0 => 1
   | n + 1 => denominator p n * p n
 
-def ratio (p : ℕ → ℕ) (n : ℕ) : ℝ :=
+noncomputable def ratio (p : ℕ → ℕ) (n : ℕ) : ℝ :=
   (numerator p n : ℝ) / (denominator p n : ℝ)
 
 private theorem den_pos {p : ℕ → ℕ} (hp : ∀ i, 2 ≤ p i) (n : ℕ) :
@@ -90,7 +90,8 @@ private theorem bound_closed (c n : ℕ) : bound c n = c^(2^n-1) := by
   | succ n ih =>
     have hpos : 0 < 2^n := by positivity
     have he : 2^(n+1)-1 = (1+(2^n-1))+(2^n-1) := by rw [pow_succ]; omega
-    rw [show Nat.succ n = n+1 by rfl, bound, ih, he, pow_add, pow_add, pow_one]
+    change c * bound c n * bound c n = c ^ (2 ^ (n + 1) - 1)
+    rw [ih, he, pow_add, pow_add, pow_one]
 
 /-- Every sorted finite list of prime bases is covered: extend it constantly
     after the final entry. The proof in fact allows all integer bases ≥ 2,
@@ -116,7 +117,7 @@ theorem gap_of_nonzero_prefixes (p : ℕ → ℕ) (hp : ∀ i, 2 ≤ p i) (hs : 
   suffices final : 1 ≤ delta * ((2*(b : ℝ))*bound c r) by
     simpa [delta, bound_closed, c, mul_assoc] using final
   by_contra! small
-  have prefix : ∀ i, i ≤ r → denominator p i ≤ bound c i := by
+  have denominator_le_bound : ∀ i, i ≤ r → denominator p i ≤ bound c i := by
     intro i
     induction i with
     | zero => simp [denominator, bound]
@@ -156,7 +157,7 @@ theorem gap_of_nonzero_prefixes (p : ℕ → ℕ) (hp : ∀ i, 2 ≤ p i) (hs : 
         _ ≤ denominator p i * (c*denominator p i) := Nat.mul_le_mul_left _ pn
         _ = c*denominator p i*denominator p i := by ring
         _ ≤ c*bound c i*bound c i := Nat.mul_le_mul (Nat.mul_le_mul_left _ hd) hd
-  have dr : (denominator p r : ℝ) ≤ bound c r := by exact_mod_cast prefix r le_rfl
+  have dr : (denominator p r : ℝ) ≤ bound c r := by exact_mod_cast denominator_le_bound r le_rfl
   have pg := prefix_gap hp hb r (hne r le_rfl)
   change 1 ≤ delta*((b : ℝ)*denominator p r) at pg
   have end_le : (b : ℝ)*denominator p r ≤ (2*(b : ℝ))*bound c r := by

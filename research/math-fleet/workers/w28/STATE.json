@@ -3,7 +3,7 @@
   "worker": "w28",
   "worker_branch": "research/math-fleet/w28",
   "run_id": "w28-interactive-20261205t1605z",
-  "updated_at": "2026-12-05T22:05:00Z",
+  "updated_at": "2026-12-05T22:45:12Z",
   "role": "lefttosolve",
   "status": "IN_PROGRESS",
   "active_reconciliation": null,
@@ -46,10 +46,19 @@
       "upstream": "0c63641318ad3fd3be36316dd8f72454913f322a",
       "outcome": "The current batch worktree omits proposal JSON needed by stock lint to recognize a newly voted ID; verify the actual post-admission inputs before delivery.",
       "native_comparator_run": 47571677262,
-      "run_status": "queued"
+      "run_status": "completed_success"
+    },
+    "projected_qualification": {
+      "status": "passed_in_isolated_projection",
+      "completed_at": "2026-12-05T22:15:44Z",
+      "receipts": "mo474969/qualification/20261205T2215Z-native/",
+      "statement_compile": true,
+      "proof_kernel": true,
+      "upstream_admission_or_proof_verdict": null,
+      "artifact": 15956242353
     }
   },
-  "next_action": "Investigate signed local harmonic sums and the nearest-prime first-crossing constraint at 3/4, collect native per-source diagnostic receipts, and track the released shorter MO proof through the existing publisher.",
+  "next_action": "Run the repaired seven-source native checker, continue the rational short-successor averaged prime estimate, and track existing MO submissions through their original publisher.",
   "claim_policy": "Current explicit user allocation uses next unused wNN branch, with exact target ownership separately fenced. Other workers' branches and active claims remain untouched.",
   "completed_reconciliation": {
     "oeis-a101406.R1.H1": "99153112608ca65fb0fdb48744200525116405f3",
@@ -63,10 +72,10 @@
   "merged": false,
   "operations_heartbeat": {
     "checkpoint": {
-      "commit": "75bddadc89cd24b5c694a2c745eec4d69e415ed5",
+      "commit": "dd524fc9b90eb79e95267ac5f1ff780dba96845c",
       "path": "research/math-fleet/workers/w28/STATE.json"
     },
-    "expires_at": "2026-12-05T22:32:06Z",
+    "expires_at": "2026-12-06T00:06:28Z",
     "generation": 7,
     "opened_at": "2026-12-04T07:02:47Z",
     "phase": "work",
@@ -785,7 +794,14 @@
     "native_auxiliary_run": {
       "run": 47568668778,
       "head": "75bddadc89cd24b5c694a2c745eec4d69e415ed5",
-      "official_root_verdict": null
+      "official_root_verdict": null,
+      "status": "infrastructure_failure",
+      "job": 145826208050,
+      "source_verdicts": 0,
+      "process_exit": -6,
+      "decoded_job_log_sha256": "7841e44167e10cf204da7caf0d3640ee74545a5a9b3769c605d774f3c7481ba4",
+      "receipt": "runs/20261205T2208Z-native-auxiliary/receipt.json",
+      "repair": "Trusted host baseline and two native transports with permission and axiom canaries; retry manifest will include the independently observed Linux source fixes."
     },
     "prize_family_conflicts": {
       "path": "runs/20261205T2139Z-prize-families/audit.json",
@@ -826,11 +842,34 @@
     "rational_power_exact": {
       "centre": "3/4",
       "prime_exponent": "3/4",
-      "scale_max": 256,
+      "scale_max": 512,
       "file": "runs/20261205T1649Z-derivative-gauge/arithmetic/one-shell-power-3-4.json",
       "kind": "exact finite arithmetic",
       "checked_exhaustive": 64,
-      "checked_prior_exact_samples": 10
+      "checked_prior_exact_samples": 10,
+      "algorithm": "meet in the middle with exact ordered-rational boundary certification"
+    },
+    "rational_successor_prime_excess": {
+      "path": "runs/20261205T1649Z-derivative-gauge/rational-successor-prime-excess.md",
+      "sha256": "9e69b04440a7e59832ae126db34481effdf445f4bba6ef480ea41a0c221e9e10",
+      "kind": "paper",
+      "independent_review": "Root checked the finite-transition identities and the exact discriminant -963/128000; the averaged short-prime upper bound remains open.",
+      "formal_lean_status": "not formalized"
+    },
+    "denominator_mass_countermodel": {
+      "path": "runs/20261205T1649Z-derivative-gauge/denominator-mass-at-zero.md",
+      "sha256": "ce9b81fe6b709e39aee6de47fa05290cd4005497be667e702870dee3aebb7239",
+      "kind": "paper countermodel to an auxiliary implication",
+      "scope": "Conditional ordinary prime-exponent marks together with denominator growth do not alone force an obstruction to a finite positive derivative."
+    },
+    "parallel_full_root": {
+      "worker": "w845",
+      "branch": "research/math-fleet/w845",
+      "target": "mo-151173",
+      "claim_commit": "81e840672e5624ebea16e11aafd32cf2019e29c5",
+      "operations_commit": "a9f356a5309da78f26a827ac5102b316d7915402",
+      "status": "IN_PROGRESS",
+      "official_checked": false
     }
   }
 }

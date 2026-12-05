@@ -1,6 +1,7 @@
 "use strict";
 
-const { shell } = require("./one-shell.js");
+const implementation = process.argv.includes("--mitm") ? "./one-shell-mitm.js" : "./one-shell.js";
+const { shell } = require(implementation);
 
 function verify(H, a, b, numerator, denominator) {
   const primes = [];

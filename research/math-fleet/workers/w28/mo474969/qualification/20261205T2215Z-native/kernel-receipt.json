@@ -1,0 +1,168 @@
+{
+  "kind": "local projected pre-admission replay",
+  "catalog_admitted": false,
+  "official_oma_verdict": null,
+  "base": "88894af0bf41552080378ced3bdf2035894c0296",
+  "packet": "f8c48f00f8a2bf987d57770f508fb36366f513ee",
+  "mode": "kernel",
+  "stages": [
+    {
+      "exact_inputs": {
+        "content/proposals/mo-474969.json": {
+          "bytes": 1669,
+          "git_blob": "9bfd340fae10eb604d805fb451a63544a02d019d",
+          "sha256": "924dd6484693ad0347e0d2f1e9a81eee4eae3d88c9254d75b3b599e9814cdac9"
+        },
+        "statements/mo-474969.lean": {
+          "bytes": 979,
+          "git_blob": "95a1dcfc546f5d6a3cd9e2be112ae5bad4473b27",
+          "sha256": "1baf643fad4c12a6c016aa0b14e56e11940be43a61c59263a03467b180b827ac"
+        },
+        "proofs/mo-474969.lean": {
+          "bytes": 8265,
+          "git_blob": "8c8e8d12c3773e0ef2486f0712e366ba03a565e1",
+          "sha256": "ba9fa537ce5e3b22962dbe714b6d5c6bfe72512a4bfdea3a09b3deba9f0465e8"
+        },
+        "tools/proposal_check.py": {
+          "bytes": 6797,
+          "git_blob": "4b7ee3eb3e81689b81e9865899fd61fd0c2947db",
+          "sha256": "204458f61c5514d4e192661aa80bc0aa479a51cf46ffdf3cf29f43a6f366789f"
+        },
+        "tools/lint.py": {
+          "bytes": 36509,
+          "git_blob": "1de1860775096b64aa201a05483e73a5b8309d61",
+          "sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f"
+        },
+        "tools/check.sh": {
+          "bytes": 15988,
+          "git_blob": "86418813a1ec40ac6f59c89920c7201c5788af1a",
+          "sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf"
+        },
+        "data/catalog.json": {
+          "bytes": 3585891,
+          "git_blob": "9c9b1d20803851094031450fef9edfa7c1ff393a",
+          "sha256": "c7302b2a3c6110f884b380a4d9b26743a9e88dd47e6b8e3829fd575f4083e015"
+        }
+      }
+    },
+    {
+      "canonical_unadmitted_statement_lint": {
+        "file": "statements/mo-474969.lean",
+        "type": "statement",
+        "problem": "mo-474969",
+        "ok": false,
+        "errors": [
+          "mo-474969 is not a problem waiting for a statement"
+        ]
+      }
+    },
+    {
+      "stock_proposal_check": {
+        "author": "tharunekam",
+        "errors": []
+      }
+    },
+    {
+      "projected_proposal_only_proof_lint": {
+        "file": "proofs/mo-474969.lean",
+        "missingPrerequisite": "statements/mo-474969.lean",
+        "type": "proof",
+        "problem": "mo-474969",
+        "ok": false,
+        "errors": [
+          "mo-474969 has no Lean statement yet: send statements/mo-474969.lean first (it must be reviewed and merged)"
+        ]
+      }
+    },
+    {
+      "projected_lint_statement": {
+        "file": "statements/mo-474969.lean",
+        "type": "statement",
+        "problem": "mo-474969",
+        "module": "OMAStatements.S_mo_474969",
+        "ok": true,
+        "kind": "statement",
+        "polarity": "proof",
+        "theorem": "OMA.S_mo_474969.main",
+        "imports": "Mathlib",
+        "errors": [],
+        "target": ""
+      }
+    },
+    {
+      "projected_stock_kernel_statement": {
+        "file": "statements/mo-474969.lean",
+        "type": "statement",
+        "problem": "mo-474969",
+        "module": "OMAStatements.S_mo_474969",
+        "ok": true,
+        "kind": "statement",
+        "polarity": "proof",
+        "theorem": "OMA.S_mo_474969.main",
+        "imports": "Mathlib",
+        "errors": [],
+        "target": "",
+        "verdict": "accepted",
+        "reason": "the statement compiles; it now needs a human review of the translation",
+        "log": "OMASubmission_8176.lean:16:8: warning: declaration uses `sorry`\nOMA_AUDIT_5c70186e28d0b603d07ee011dd67c745\n'OMA.S_mo_474969.main' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "projected_lint_proof": {
+        "file": "proofs/mo-474969.lean",
+        "type": "proof",
+        "problem": "mo-474969",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAStatements.S_mo_474969",
+        "errors": [],
+        "target": "type_of% @OMA.S_mo_474969.main",
+        "decl": "OMA.S_mo_474969.main",
+        "prerequisite": "statements/mo-474969.lean"
+      }
+    },
+    {
+      "projected_stock_kernel_proof": {
+        "file": "proofs/mo-474969.lean",
+        "type": "proof",
+        "problem": "mo-474969",
+        "ok": true,
+        "kind": "open",
+        "polarity": "proof",
+        "theorem": "OMA.solution",
+        "imports": "OMAStatements.S_mo_474969",
+        "errors": [],
+        "target": "type_of% @OMA.S_mo_474969.main",
+        "decl": "OMA.S_mo_474969.main",
+        "prerequisite": "statements/mo-474969.lean",
+        "verdict": "accepted",
+        "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+        "log": "OMA_AUDIT_e0ce672d47571bca24c68ab6b647592b\n'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      }
+    },
+    {
+      "completed": {
+        "at_utc": "2026-12-05T22:15:33.251501+00:00",
+        "admission_projected_locally": true,
+        "official_verdict": null
+      }
+    }
+  ],
+  "started_at": "2026-12-05T22:14:18.205243+00:00",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "formal_manifest_sha256": "c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9",
+  "packages": {
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "plausible": "b7eb3304aeae834b12dda98993a37f6a41f6f0bb",
+    "LeanSearchClient": "5f4d51b81cbd3f6b32b156bfad9056621a040404",
+    "importGraph": "16f02aa7642864af59f1ff0e384a015994db9118",
+    "proofwidgets": "4be2e3d5087eeb272cf5a8853b8f9dd025ef5957",
+    "aesop": "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e",
+    "Qq": "92c15be17b7caf78c2ad767ec40f89052d908d81",
+    "batteries": "4488d40d070b9700d4d5a6aa342f0d40c31b2a2d",
+    "Cli": "6130a47896ce867c6a4a55373441e59e565bad0f"
+  }
+}

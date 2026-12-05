@@ -94,7 +94,7 @@ function shell(scale, a, b, exponentNumerator = 1n, exponentDenominator = 1n) {
   return result;
 }
 
-if (typeof module !== "undefined") module.exports = { shell };
+if (typeof module !== "undefined") module.exports = { shell, primesThrough, gcd, toDecimal };
 
 if (typeof module !== "undefined" && require.main === module) {
   const args = process.argv.slice(2);
