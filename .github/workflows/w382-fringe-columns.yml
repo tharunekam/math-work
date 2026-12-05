@@ -1,0 +1,33 @@
+name: Check physical crossing rows by transposed columns at widths 33, 34 and 35
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-fringe-columns.yml'
+      - 'research/math-fleet/workers/w382/span/FringeColumns.lean'
+      - 'research/math-fleet/workers/w382/span/column_proofs.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382/span
+            research/math-fleet/workers/w382/lean
+            research/math-fleet/workers/w382/extrema
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Check physical witnesses and exact columns for the three complete pair tables
+        run: python3 current/research/math-fleet/workers/w382/span/column_proofs.py prior/research/math-fleet/workers/w128 build
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crossing-columns-${{ github.sha }}
+          path: build/
+          retention-days: 30
