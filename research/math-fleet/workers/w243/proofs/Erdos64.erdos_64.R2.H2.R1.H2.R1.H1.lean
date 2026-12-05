@@ -351,6 +351,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W) [Decidab
       have hmem : j ∈ blocks.map Prod.fst := by simpa [blockedIds] using hb
       obtain ⟨b, hb, he⟩ := List.mem_map.mp hmem
       exact witnessed_sound h h4 h8 (verified b hb) (he.symm ▸ adj)
+  have hKB : K ⊆ B := retain
   have hs : B \ K ⊆ allowed k i blocks \ K := sdiff_subset_sdiff hallow (Subset.rfl)
   have decomp : K ∪ (B \ K) = B := by ext a; simp only [mem_union, mem_sdiff]; grind
   exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, atMost, capacity⟩
@@ -492,7 +493,11 @@ theorem quotient_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel
   obtain ⟨⟨⟨hp, few⟩, blockers⟩, choices⟩ := ok
   obtain ⟨B, ys, retain, actual, small, grown, capacity⟩ := realize_growth G minimum limit state hp few
   have checked := choices B (oldChoices_complete G h4 h8 state r.blocks blockers B retain actual small capacity)
-  unfold actionOK at checked
+  let action := ((r.transitions.find? (fun a => a.1 == stateKey B)).map Prod.snd).getD (1,0)
+  let nextOrder := r.order + (3 - B.card)
+  let nextEdges := growEdges r.edges r.pivot r.order B
+  change (if action.1 % 2 = 1 then cycleWitness nextOrder nextEdges (action.1 / 2)
+    else decide (action.1 / 2 < idx) && copyOK nextOrder nextEdges (db (action.1 / 2)) action.2) = true at checked
   split at checked
   · simp only [cycleWitness, Bool.and_eq_true] at checked
     exact witnessed_sound grown h4 h8 checked.1 (linked_sound grown checked.2)
