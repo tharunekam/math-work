@@ -10,7 +10,16 @@ structure Key where
   base : Nat
   first : Nat
   shade : Fin 4
-  deriving DecidableEq
+
+/-- Fieldwise equality keeps all Boolean reductions visible to importing modules. -/
+@[expose] def sameKey (a b : Key) : Bool :=
+  decide (a.k=b.k) && decide (a.pair=b.pair) && decide (a.base=b.base) &&
+    decide (a.first=b.first) && decide (a.shade=b.shade)
+
+theorem sameKey_iff (a b : Key) : sameKey a b = true ↔ a=b := by
+  cases a
+  cases b
+  simp [sameKey,Key.mk.injEq,and_assoc]
 
 @[expose] def key (c : Cell) : Key :=
   ⟨c.k,c.pair,c.base,if c.pair then c.first else 0,if c.pair then c.shade else 0⟩
@@ -23,7 +32,7 @@ structure Group where
   cells : List Cell
 
 @[expose] def good (g : Group) : Bool :=
-  g.cells.all (fun c => check c && decide (key c = g.signature)) &&
+  g.cells.all (fun c => check c && sameKey (key c) g.signature) &&
     decide (unionMask (fun c => 2^value c) g.cells = g.bits)
 
 /-- A set bit yields a checked geometric obstruction with precisely the
@@ -35,7 +44,7 @@ theorem bit_sound (g : Group) (h : good g = true) (y : Nat) (bit : g.bits.testBi
   rw [←correct] at bit
   obtain ⟨c,mem,hit⟩ := hit_of_union (fun c : Cell => 2^value c) g.cells y bit
   obtain ⟨checked,signature⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp hc c mem)
-  exact ⟨c,mem,checked,of_decide_eq_true signature,of_decide_eq_true (by simpa only [Nat.testBit_two_pow] using hit)⟩
+  exact ⟨c,mem,checked,(sameKey_iff _ _).mp signature,of_decide_eq_true (by simpa only [Nat.testBit_two_pow] using hit)⟩
 
 theorem checked_flatten (pages : List (List Group))
     (h : pages.all (fun p => p.all good) = true) : pages.flatten.all good = true := by

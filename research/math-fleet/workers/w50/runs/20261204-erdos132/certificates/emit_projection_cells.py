@@ -42,7 +42,7 @@ def emit_group(key,values,gno):
         a,b = (x,y) if pair else (y,0)
         code.extend([
             f'@[expose] def c{gno}_{i} : Cell := ⟨{k},{boolean},{base},{a},{b},{c},{w}⟩',
-            f'theorem ok{gno}_{i} : (check c{gno}_{i} && decide (key c{gno}_{i} = ({prefix} : Key))) = true := by decide',
+            f'theorem ok{gno}_{i} : (check c{gno}_{i} && sameKey (key c{gno}_{i}) ({prefix} : Key)) = true := by decide',
         ])
     code.extend([
         f'@[expose] def g{gno} : Group := ⟨{prefix},{bits},[' +
