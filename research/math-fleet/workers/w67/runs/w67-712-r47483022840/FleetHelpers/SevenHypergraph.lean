@@ -73,12 +73,37 @@ theorem card_le_twenty_three (H : Finset (Finset (Fin 7))) (hu : H.IsUniform 3)
   omega
 
 theorem extremal_seven_le : Hypergraph.cliqueExtremalNumber 7 3 4 ≤ 23 := by
+  unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
   apply Finset.sup_le
   intro H hH
-  obtain ⟨hm,hfree⟩ := Finset.mem_filter.mp hH
+  simp only [Finset.mem_filter] at hH
+  obtain ⟨hm,hfree⟩ := hH
   apply card_le_twenty_three H _ hfree
   intro e he
   exact (Finset.mem_powersetCard.mp ((Finset.mem_powerset.mp hm) he)).2
 
+/-- The cyclic three-part construction, with class sizes 3, 2, and 2. -/
+def witness : Finset (Finset (Fin 7)) := {{0,1,3}, {0,1,4}, {0,2,3}, {0,2,4}, {0,3,5}, {0,3,6}, {0,4,5}, {0,4,6}, {0,5,6}, {1,2,3}, {1,2,4}, {1,3,5}, {1,3,6}, {1,4,5}, {1,4,6}, {1,5,6}, {2,3,5}, {2,3,6}, {2,4,5}, {2,4,6}, {2,5,6}, {3,4,5}, {3,4,6}}
+
+private theorem witness_uniform :
+    witness ⊆ (Finset.univ : Finset (Fin 7)).powersetCard 3 := by decide +kernel
+
+private theorem witness_free : ¬ witness.ContainsCompleteHypergraph 3 4 := by
+  have finite_check : ∀ Q ∈ (Finset.univ : Finset (Fin 7)).powersetCard 4,
+      ¬ Q.powersetCard 3 ⊆ witness := by decide +kernel
+  rintro ⟨Q,hQ,hsub⟩
+  exact finite_check Q (Finset.mem_powersetCard.mpr ⟨Finset.subset_univ _,hQ⟩) hsub
+
+theorem extremal_seven : Hypergraph.cliqueExtremalNumber 7 3 4 = 23 := by
+  apply Nat.le_antisymm extremal_seven_le
+  calc
+    23 = witness.card := by decide +kernel
+    _ ≤ _ := by
+      unfold Hypergraph.cliqueExtremalNumber Hypergraph.extremalNumber
+      apply Finset.le_sup
+      simp only [Finset.mem_filter]
+      exact ⟨Finset.mem_powerset.mpr witness_uniform, witness_free⟩
+
 #print axioms extremal_seven_le
+#print axioms extremal_seven
 end FleetHelpers.SevenHypergraph
