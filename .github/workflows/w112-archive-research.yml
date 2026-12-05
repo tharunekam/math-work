@@ -3,13 +3,14 @@ on:
   push:
     branches: [research/math-fleet/w112]
     paths:
-      - .github/workflows/w112-archive-research.yml
       - .github/workflows/w112-pinned-research.yml
       - research/math-fleet/workers/w112/VertexExtension.lean
       - research/math-fleet/workers/w112/VertexLink.lean
       - research/math-fleet/workers/w112/SparseParity.lean
       - research/math-fleet/workers/w112/TwoMissingRidges.lean
       - research/math-fleet/workers/w112/QuantitativeLower.lean
+      - research/math-fleet/workers/w112/OddCofaceCount.lean
+      - research/math-fleet/workers/w112/QuantitativeExtension.lean
 permissions:
   actions: read
   contents: write
@@ -69,7 +70,7 @@ jobs:
               h=lambda b:hashlib.sha256(b).hexdigest()
               digest=h(zfile.read_bytes());assert "sha256:"+digest==a["digest"]
               files={};allowed={"sources.json","lean-version.txt","cache.log","results.json"}
-              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms"):
+              for stage in ("canonical","Gluing","VertexExtension","VertexLink","SparseParity","VertexExtension-axioms","VertexLink-axioms","SparseParity-axioms","TwoMissingRidges","TwoMissingRidges-axioms","QuantitativeLower","QuantitativeLower-axioms","OddCofaceCount","OddCofaceCount-axioms","QuantitativeExtension","QuantitativeExtension-axioms"):
                   allowed.update((stage+".json",stage+".log"))
               forbidden=re.compile(rb"(?:gh[pousr]_[A-Za-z0-9_]{26,}|github_pat_[A-Za-z0-9_]{22,}|-----BEGIN (?:[A-Z0-9]+ )?PRIVATE KEY-----|[?&]sig=[A-Za-z0-9%+/]{25,})")
               with zipfile.ZipFile(zfile) as z:
