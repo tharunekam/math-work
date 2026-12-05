@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "problem_id": "oeis-a323748.R1.H2",
+  "status": "AWAITING_PINNED_CHECK",
+  "worker": "research/math-fleet/w162",
+  "title": "[batch] Prove oeis-a323748.R1.H2 (Størmer–Ljunggren)",
+  "body": "Proves `OMA.R_oeis_a323748_R1.H2`, the registered Størmer–Ljunggren step of OEIS A323748. For natural numbers satisfying `x ^ 2 + 1 = 2 * y ^ m` with `3 ≤ m`, the conclusion is `x = 1 ∨ x = 239`. The reduction is by @7fff-zip in #179876.\n\nThe proof reduces the exponent to four or an odd prime. In the odd-prime case, coprime factorization in the Gaussian integers gives a normalized Gaussian power. A comparison of the powers of two in its binomial expansion forces the imaginary coordinate to vanish and gives `x = 1`. The quartic case uses the existing formalization from #3031 by @MrSeizy, retaining the credits to Pantelis Papageorgiou, Sky (ChironTheCentaur), and Luo–Lin.\n\nThe submission adds `proofs/oeis-a323748.R1.H2.lean`. Its SHA-256 is `4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58`.\n\nThe canonical checker uses Lean 4.33.1, formal-conjectures `9097e2f90e66d2f6244209cb1c07f7120d17ec53`, and `bash tools/check.sh` on the submitted proof. [Canonical checker and receipt](https://github.com/tharunekam/math-work/actions/runs/47508625851/job/145638537853).\n\nAn independent Lean 4.36.0 replay of the complete proof against the verbatim target compiled with zero errors and warnings. The transitive axioms were `propext`, `Classical.choice`, and `Quot.sound`. [Independent replay receipt](https://github.com/tharunekam/math-work/blob/87dc166a42d7661c6ed9317e552c94b389fa3812/research/math-fleet/workers/w162/receipts/complete-stable-kernel.json).",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "158a4c9f4dbf470d479a9ff2081ea42f34a2a7fa",
+    "path": "research/math-fleet/workers/w162/proofs/oeis-a323748.R1.H2.lean",
+    "bytes": 54872,
+    "git_blob": "dd6a494237771d755bcb16ff41ae6e4260fb5184",
+    "sha256": "4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58"
+  },
+  "submission": {
+    "fork": "tharunekam/open-math-agents",
+    "branch": "batch/w162-a323748-r1-h2",
+    "target": "lefttosolve2/open-math-agents",
+    "base_branch": "main",
+    "base_commit": "68abba4927296d3420959e39c4adab04c134eecb",
+    "clean_commit": "db89d91efa7ea92cddcf4603add8d60704ccdd84",
+    "clean_tree": "3ba908eefa7087e5c4fdcc299cb9d9b1812428c6",
+    "path": "proofs/oeis-a323748.R1.H2.lean",
+    "prerequisite": {
+      "path": "reductions/oeis-a323748.R1.lean",
+      "blob": "91f256ca2326bb4735f7501aed39b0bf155b4243",
+      "pull_request": 179876
+    },
+    "statement": {
+      "path": "statements/oeis-a323748.lean",
+      "blob": "cfc7d68281e5daa4c1da6dee7da769242fd8c378"
+    }
+  },
+  "bundle": {
+    "immutable_metadata_url": "https://raw.githubusercontent.com/tharunekam/math-work/18eca57b29688c88820cefabfbc881b28d02f458/research/math-fleet/workers/w162/publisher/clean-submission-bundle.json",
+    "sha256": "963d5be53ad010bcf9c7acf9e50192fb7d76b01e37e7bc17e4a22913dd6d2909",
+    "bytes": 15934,
+    "verified_in_independent_bare_repository": true
+  },
+  "checker": {
+    "repository": "tharunekam/math-work",
+    "run_id": 47508625851,
+    "job_id": 145638537853,
+    "status_observed": "queued",
+    "canonical_checker_base": "ecd11c4acf562aceeae4a14a0a8af77ff66e0ecb",
+    "comparability": "The complete tools/ and data/ trees, root statement and prerequisite reduction are identical at the checker and submission bases.",
+    "lean_version": "4.33.1",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "recheck_command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/oeis-a323748.R1.H2.lean",
+      "../results/verdict.json"
+    ],
+    "independent_receipt": "https://github.com/tharunekam/math-work/blob/87dc166a42d7661c6ed9317e552c94b389fa3812/research/math-fleet/workers/w162/receipts/complete-stable-kernel.json"
+  },
+  "publisher_steps": [
+    "Confirm the canonical verifier accepted this exact proof digest. Archive its original artifact with the job ID, checked commit, Lean version, stdout, exit code and axiom verdict. A queued job does not release the filing.",
+    "Check the canonical proof path, the all-author signed earliest path and pending upstream pull requests, including the same fork head. If a timely exact filing exists, coordinate with its owner.",
+    "Read the existing clean fork ref. If it already has the exact sole added proof, parent and tree, verify that commit and reuse it. If it still equals the specified base, restore the portable Git bundle in a repository containing that base, verify the file and push the direct child with a lease for the observed base. A changed unrelated head requires fresh review.",
+    "Check the clean detached submission commit with the required repository checker. Require exit zero, accepted exact signature, and only the allowed axioms. Use the original source bytes and keep the upstream diff to its single proofs/ path.",
+    "Use the title and body fields in this file. After any HTTP 502 or timeout, re-query open upstream PRs by exact head, then by exact path, before retrying. Save the resulting URL, monitor checks and verify upstream landing."
+  ],
+  "restore_commands": [
+    "set -euo pipefail",
+    "base=68abba4927296d3420959e39c4adab04c134eecb",
+    "commit=db89d91efa7ea92cddcf4603add8d60704ccdd84",
+    "target=refs/heads/batch/w162-a323748-r1-h2",
+    "proof=proofs/oeis-a323748.R1.H2.lean",
+    "curl --fail --location --output bundle.json https://raw.githubusercontent.com/tharunekam/math-work/18eca57b29688c88820cefabfbc881b28d02f458/research/math-fleet/workers/w162/publisher/clean-submission-bundle.json",
+    "jq -er .data bundle.json | base64 --decode > proof.bundle",
+    "printf '%s  %s\\n' 963d5be53ad010bcf9c7acf9e50192fb7d76b01e37e7bc17e4a22913dd6d2909 proof.bundle | sha256sum --check",
+    "git init --bare staging.git",
+    "git -C staging.git fetch --no-tags --depth=1 --filter=blob:none https://github.com/lefttosolve2/open-math-agents.git \"$base:refs/heads/canonical-prerequisite\"",
+    "git -C staging.git bundle verify ../proof.bundle",
+    "git -C staging.git bundle unbundle ../proof.bundle",
+    "test \"$(git -C staging.git show -s --format=%P \"$commit\")\" = \"$base\"",
+    "test \"$(git -C staging.git rev-parse \"$commit^{tree}\")\" = 3ba908eefa7087e5c4fdcc299cb9d9b1812428c6",
+    "test \"$(git -C staging.git rev-parse \"$commit:$proof\")\" = dd6a494237771d755bcb16ff41ae6e4260fb5184",
+    "test \"$(git -C staging.git diff --no-renames --name-status \"$base\" \"$commit\")\" = \"$(printf 'A\\t%s' \"$proof\")\"",
+    "git -C staging.git show \"$commit:$proof\" > proof.lean",
+    "printf '%s  %s\\n' 4c501e4a5b956618f20bd7cb327f73998a18a47435270143726cb81524de4a58 proof.lean | sha256sum --check",
+    "git -C staging.git merge-base --is-ancestor \"$base\" \"$commit\""
+  ],
+  "fork_push_after_preflight": [
+    "fork=https://github.com/tharunekam/open-math-agents.git",
+    "test \"$(git ls-remote --exit-code \"$fork\" \"$target\" | cut -f1)\" = \"$base\"",
+    "git -C staging.git push --atomic --force-with-lease=\"$target:$base\" \"$fork\" \"$commit:$target\"",
+    "test \"$(git ls-remote --exit-code \"$fork\" \"$target\" | cut -f1)\" = \"$commit\""
+  ],
+  "pr_commands_after_pinned_and_clean_verification": [
+    "gh api --method GET repos/lefttosolve2/open-math-agents/pulls -f state=all -f base=main -f head=tharunekam:batch/w162-a323748-r1-h2",
+    "jq -er .body handoff.json > pr-body.md",
+    "gh pr create --repo lefttosolve2/open-math-agents --base main --head tharunekam:batch/w162-a323748-r1-h2 --title \"$(jq -er .title handoff.json)\" --body-file pr-body.md"
+  ],
+  "live_checks": {
+    "signed_earliest": "https://www.lefttosolve.com/api/queue?view=earliest&paths=proofs%2Foeis-a323748.R1.H2.lean",
+    "pending_pr": "https://www.lefttosolve.com/api/pending?view=earliest&by=tharunekam&paths=proofs%2Foeis-a323748.R1.H2.lean",
+    "desk": "https://www.lefttosolve.com/api/desk/board?problem=oeis-a323748.R1.H2",
+    "fork_head": "https://github.com/tharunekam/open-math-agents/tree/batch/w162-a323748-r1-h2"
+  },
+  "publisher_notes": "Save this file as handoff.json. Run the restore commands from a new empty temporary directory. Use the lease-protected push only after the direct-parent, tree and file-hash checks in restore_commands have passed. A successful fork write may use a different commit ID with the same parent, tree, and byte-identical only change; in that situation reuse and test the existing head."
+}
