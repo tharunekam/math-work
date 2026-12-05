@@ -180,7 +180,9 @@ def native(exclusions):
         print("census", len(numbers), "advertised", len(refs), "new heads", len(heads), flush=True)
         for off in range(0, len(heads), 100):
             group = heads[off:off + 100]
-            fetch = "".join(f"+refs/pull/{unseen[h]}/head:refs/audit/pr/{unseen[h]}\n" for h in group)
+            # Fetch the object actually advertised. A pull ref can advance or be
+            # force-updated during a 5,000-head sweep.
+            fetch = "".join(f"+{h}:refs/audit/oid/{h}\n" for h in group)
             git("fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--filter=blob:none",
                 "--depth=1", "--stdin", UP_GIT, stdin=fetch.encode(), timeout=330)
             with objects() as read:
@@ -235,10 +237,11 @@ def main():
     after = live_snapshot(packet)
     save("after.json", after)
     print(json.dumps({"mode": mode, "result": outcome, "after": after}, sort_keys=True))
-    if (outcome["overlaps"] or not after["owner_unchanged"] or not after["exact_fork"]
+    held = bool(outcome["overlaps"] or not after["owner_unchanged"] or not after["exact_fork"]
             or after["own_prs"] or after["canonical_overlaps"] or after["prerequisite_changes"]
-            or after["pending_prs"] or after["signed_paths"]):
-        raise SystemExit("Filing held by the observed live conditions")
+            or after["pending_prs"] or after["signed_paths"])
+    save("filing-decision.json", {"eligible": not held, "owner": after["owner"], "read_only": True})
+    print("Audit complete. Filing " + ("held by the observed live conditions." if held else "eligible; read-only audit."))
 
 
 if __name__ == "__main__":
