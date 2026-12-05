@@ -131,13 +131,35 @@ def fork_tip(repo, branch):
 
 
 def existing_pr(branch):
-    result = gh_json("--method", "GET", f"repos/{UPSTREAM}/pulls",
-                     "-f", "state=all", "-f", "base=main", "-f", f"head={OWNER}:{branch}")
-    if not isinstance(result, list) or len(result) > 1:
+    query = """query($branch: String!) {
+      repository(owner: "lefttosolve2", name: "open-math-agents") {
+        pullRequests(first: 10, baseRefName: "main", headRefName: $branch) {
+          totalCount pageInfo { hasNextPage }
+          nodes { number url state headRefName headRefOid baseRefName author { login }
+                  headRepository { nameWithOwner } baseRepository { nameWithOwner } }
+        }
+      }
+    }"""
+    page = publisher_graphql(query, branch=branch)["repository"]["pullRequests"]
+    nodes = page["nodes"]
+    if page["pageInfo"]["hasNextPage"] is not False or page["totalCount"] != len(nodes):
+        raise Unavailable("GitHub returned an incomplete PR lookup")
+    result = [row for row in nodes if (row.get("headRepository") or {}).get("nameWithOwner", "").lower() == FORK]
+    if any(row.get("headRepository") is None and (row.get("author") or {}).get("login", "").lower() == OWNER
+           for row in nodes):
+        raise Unavailable("GitHub omitted the fork for an existing PR")
+    if len(result) > 1:
         raise Unavailable("upstream returned an ambiguous PR list")
     if not result:
         return None
-    return validate_pr(result[0], branch)
+    pr = result[0]
+    if pr["state"] not in {"OPEN", "CLOSED", "MERGED"} or not GIT_SHA.fullmatch(pr["headRefOid"] or ""):
+        raise Unavailable("GitHub omitted the state or head of the existing PR")
+    return validate_pr({"number": pr["number"], "html_url": pr["url"],
+                        "state": "open" if pr["state"] == "OPEN" else "closed", "user": pr["author"],
+                        "head": {"ref": pr["headRefName"], "sha": pr["headRefOid"], "repo": {"full_name": FORK}},
+                        "base": {"ref": pr["baseRefName"], "repo": {"full_name": pr["baseRepository"]["nameWithOwner"]}}},
+                       branch)
 
 
 def validate_pr(pr, branch):
@@ -542,7 +564,7 @@ def make_checker(oma, canonical, folder):
     # Write a tar file once when there is eligible new work. Background checks
     # never switch a working tree or execute code from a worker branch.
     archive = folder / "canonical.tar"
-    run("git", "-C", str(oma), "archive", "--format=tar", f"--output={archive}", canonical, *paths, timeout=75)
+    run("git", "-C", str(oma), "archive", "--format=tar", f"--output={archive}", canonical, *paths, timeout=240)
     project = folder / "checker"
     project.mkdir()
     with tarfile.open(archive) as data:
@@ -954,6 +976,18 @@ def rest_batch_files(pr):
     return paths
 
 
+def graphql_pr_paths(pr, files):
+    if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
+            or type(files["pageInfo"]["hasNextPage"]) is not bool):
+        raise Unavailable("inconsistent open PR changed-file count")
+    if files["pageInfo"]["hasNextPage"] or any(row["changeType"] == "RENAMED" for row in files["nodes"]):
+        return rest_batch_files(pr)
+    paths = {row["path"] for row in files["nodes"]}
+    if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
+        raise Unavailable("GitHub returned an incomplete open PR file list")
+    return paths
+
+
 def competing_batch_paths(state):
     try:
         return collect_competing_batch_paths(state)
@@ -977,16 +1011,7 @@ def collect_competing_batch_paths(state):
         for i, pr in enumerate(group):
             row = result[f"p{i}"]
             same_open_batch(pr, row)
-            files = row["files"]
-            if (files["totalCount"] != pr["changedFiles"] or not isinstance(files["nodes"], list)
-                    or type(files["pageInfo"]["hasNextPage"]) is not bool):
-                raise Unavailable("inconsistent open-batch changed-file count")
-            if files["pageInfo"]["hasNextPage"] or any(f["changeType"] == "RENAMED" for f in files["nodes"]):
-                paths = rest_batch_files(pr)
-            else:
-                paths = {f["path"] for f in files["nodes"]}
-                if len(paths) != pr["changedFiles"] or len(files["nodes"]) != len(paths):
-                    raise Unavailable("GitHub returned an incomplete open-batch file list")
+            paths = graphql_pr_paths(pr, row["files"])
             cache[str(pr["number"])] = {
                 "identity": batch_identity(pr), "paths": sorted(path for path in paths if SOURCE_PATH.fullmatch(path)),
             }
@@ -1057,36 +1082,97 @@ build_open_paths "$queue" "$output" || exit
         return self.paths.copy()
 
 
-def own_open_paths(math_work, archive_ref, state, active_batches):
-    result = gh_json("--method", "GET", "search/issues", "-f",
-                     f"q=repo:{UPSTREAM} is:pr is:open author:{OWNER} base:main",
-                     "-F", "per_page=100")
-    if result.get("incomplete_results") or result["total_count"] != len(result["items"]):
+def owner_pull_requests():
+    search = f"repo:{UPSTREAM} is:pr is:open author:{OWNER} base:main sort:created-asc"
+    cursor = None
+    opened = {}
+    count = None
+    while True:
+        page = publisher_graphql(BATCH_SEARCH.replace(" changedFiles", ""), filter=search, cursor=cursor)["search"]
+        if count is None:
+            count = page["issueCount"]
+        if count != page["issueCount"] or type(count) is not int or not 0 <= count <= 1000:
+            raise Unavailable("the upstream list of the owner's open PRs is incomplete")
+        for row in page["nodes"]:
+            if (row["number"] in opened or row["state"] != "OPEN" or row["baseRefName"] != "main"
+                    or row["repository"]["nameWithOwner"].lower() != UPSTREAM
+                    or row["author"]["login"].lower() != OWNER or not row.get("updatedAt")
+                    or not all(GIT_SHA.fullmatch(row.get(key) or "") for key in ("baseRefOid", "headRefOid"))):
+                raise Unavailable("GitHub returned an unexpected open PR")
+            opened[row["number"]] = row
+        if page["pageInfo"]["hasNextPage"] is False:
+            break
+        next_cursor = page["pageInfo"]["endCursor"]
+        if not next_cursor or next_cursor == cursor or len(opened) >= count:
+            raise Unavailable("GitHub returned incomplete open PR pagination")
+        cursor = next_cursor
+    if len(opened) != count:
         raise Unavailable("the upstream list of the owner's open PRs is incomplete")
-    opened = {row["number"]: row["updated_at"] for row in result["items"]}
+    return opened
+
+
+def local_pr_merge_base(oma, base, head):
+    if not local_commit(oma, head) or not local_commit(oma, base):
+        return None
+    common = run("git", "-C", str(oma), "merge-base", "--all", base, head, required=False).stdout.decode().split()
+    if common == [base] or common == [head]:
+        return common[0]
+    # With a shallow checkout a discovered older ancestor can mask a closer
+    # one. The sole direct parent is definitive when it is on the observed base.
+    parents = git_text(oma, "show", "-s", "--format=%P", head).split()
+    return common[0] if len(common) == 1 and common == parents else None
+
+
+def own_open_paths(math_work, archive_ref, state, active_batches, signed_oma=None):
+    opened = owner_pull_requests()
     tracked = {int(batch["pr"].rsplit("/", 1)[1]) for batch in active_batches if batch.get("pr")}
     paths = set()
     archive_paths = {}
+    archived_heads = {row["number"]: row["head"] for row in
+                      repo_json(math_work, archive_ref, "archive_open_prs_20261202/manifest.json")}
     for entry in tree(math_work, archive_ref, ["archive_open_prs_20261202"]):
         match = re.fullmatch(r"archive_open_prs_20261202/pr_([0-9]+)/(.*)", entry)
         if match and SOURCE_PATH.fullmatch(match[2]):
             archive_paths.setdefault(int(match[1]), set()).add(match[2])
-    for pr, modified in opened.items():
+    missing = []
+    for pr, row in opened.items():
         if pr in tracked:
             continue
-        if pr in archive_paths:
+        if pr in archive_paths and archived_heads.get(pr) == row["headRefOid"]:
             paths.update(archive_paths[pr])
             continue
         cache = state["external_prs"].get(str(pr))
-        if not cache or cache["updated_at"] != modified:
-            entries = gh_json("--paginate", "--slurp", "--method", "GET",
-                              f"repos/{UPSTREAM}/pulls/{pr}/files", "-F", "per_page=100")
-            entries = [row for page in entries for row in page]
-            if not entries or len(entries) >= 3000:
-                raise Unavailable(f"upstream did not return a complete file list for PR {pr}")
-            cache = {"updated_at": modified, "files": [row["filename"] for row in entries]}
-            state["external_prs"][str(pr)] = cache
-        paths.update(cache["files"])
+        identity = [row["baseRefOid"], row["headRefOid"], row["updatedAt"]]
+        if not cache or cache.get("identity") != identity:
+            missing.append(row)
+        else:
+            paths.update(cache["files"])
+    if signed_oma is not None:
+        refs = [f"refs/pull/{row['number']}/head" for row in missing if not local_commit(signed_oma, row["headRefOid"])]
+        if refs:
+            try:
+                git(signed_oma, "-c", "http.version=HTTP/1.1", "fetch", "--no-tags", "--no-write-fetch-head",
+                    "--depth=2", "--filter=blob:none", "upstream", *refs, timeout=55)
+            except Unavailable:
+                pass  # The exact GitHub file lookup below still has to succeed.
+    for row in missing:
+        base, head = row["baseRefOid"], row["headRefOid"]
+        common = local_pr_merge_base(signed_oma, base, head) if signed_oma is not None else None
+        if common:
+            files = git_text(signed_oma, "diff", "--name-only", "--no-renames", common, head).splitlines()
+        else:
+            query = ("query($id: ID!) { node(id: $id) { ... on PullRequest { %s"
+                     " files(first:100) { totalCount pageInfo { hasNextPage } nodes { path changeType } } } } }"
+                     % BATCH_FIELDS)
+            try:
+                exact = publisher_graphql(query, id=row["id"])["node"]
+                expected = row | {"changedFiles": exact["changedFiles"]}
+                same_open_batch(expected, exact)
+                files = sorted(graphql_pr_paths(expected, exact["files"]))
+            except (Unavailable, ValueError, KeyError, TypeError) as error:
+                raise Unavailable(f"could not verify paths of upstream PR {row['number']}: {error}") from error
+        state["external_prs"][str(row["number"])] = {"identity": [base, head, row["updatedAt"]], "files": files}
+        paths.update(files)
     state["open_pr_count"] = len(opened)
     return paths
 
@@ -1120,12 +1206,26 @@ def known_open_batch_paths(math_work, main):
 def github_tree(oid):
     if not isinstance(oid, str) or not GIT_SHA.fullmatch(oid):
         raise Unavailable("GitHub returned an invalid tree identity")
-    result = gh_json(f"repos/{UPSTREAM}/git/trees/{oid}")
-    if result.get("sha") != oid or result.get("truncated") is not False:
+    query = """query($oid: String!) {
+      repository(owner: "lefttosolve2", name: "open-math-agents") {
+        object(expression: $oid) { ... on Tree { oid entries { name type mode oid } } }
+      }
+    }"""
+    result = publisher_graphql(query, oid=oid)["repository"]["object"]
+    if not result or result.get("oid") != oid or not isinstance(result.get("entries"), list):
         raise Unavailable("GitHub did not return a complete canonical tree")
-    entries = {entry["path"]: entry for entry in result["tree"]}
-    if len(entries) != len(result["tree"]) or any(not GIT_SHA.fullmatch(row["sha"]) for row in entries.values()):
-        raise Unavailable("GitHub returned ambiguous canonical tree entries")
+    entries = {}
+    for row in result["entries"]:
+        name, mode, kind, sha = row["name"], row["mode"], row["type"], row["oid"]
+        if (not name or "/" in name or "\0" in name or name in entries
+                or not GIT_SHA.fullmatch(sha or "") or type(mode) is not int or mode < 0):
+            raise Unavailable("GitHub returned ambiguous canonical tree entries")
+        entries[name] = {"sha": sha, "mode": f"{mode:o}".zfill(6), "type": kind}
+    names = sorted(entries, key=lambda name: name.encode() + (b"/" if entries[name]["type"] == "tree" else b""))
+    payload = b"".join(f"{int(entries[name]['mode'], 8):o} {name}\0".encode() + bytes.fromhex(entries[name]["sha"])
+                       for name in names)
+    if hashlib.sha1(f"tree {len(payload)}\0".encode() + payload).hexdigest() != oid:
+        raise Unavailable("GitHub tree entries do not reconstruct the canonical object")
     return entries
 
 
@@ -1133,10 +1233,15 @@ def upstream_tree_snapshot(oma, canonical):
     # A signed submission sends only Lean files. An immutable remote tree can
     # establish their current occupancy without a new local Git commit.
     checked = checkout_commit(oma, f"{STATE_REF}/upstream")
-    commit = gh_json(f"repos/{UPSTREAM}/git/commits/{canonical}")
-    if commit.get("sha") != canonical:
+    query = """query($oid: String!) {
+      repository(owner: "lefttosolve2", name: "open-math-agents") {
+        object(expression: $oid) { ... on Commit { oid tree { oid } } }
+      }
+    }"""
+    commit = publisher_graphql(query, oid=canonical)["repository"]["object"]
+    if not commit or commit.get("oid") != canonical:
         raise Unavailable("GitHub returned a different canonical commit")
-    root = github_tree(commit["tree"]["sha"])
+    root = github_tree(commit["tree"]["oid"])
     cached_dirs = {}
     for line in git_text(oma, "ls-tree", checked).splitlines():
         meta, path = line.split("\t", 1)
@@ -1170,19 +1275,62 @@ def upstream_tree_snapshot(oma, canonical):
             "unavailable_directories": unavailable_dirs}
 
 
+def github_main(repository):
+    query = """query($owner: String!, $name: String!) {
+      repository(owner: $owner, name: $name) { nameWithOwner ref(qualifiedName: "refs/heads/main") {
+        name target { oid }
+      } }
+    }"""
+    owner, name = repository.split("/")
+    repo = publisher_graphql(query, owner=owner, name=name)["repository"]
+    if (not repo or repo["nameWithOwner"].lower() != repository or not repo["ref"]
+            or repo["ref"]["name"] != "main" or not GIT_SHA.fullmatch(repo["ref"]["target"]["oid"] or "")):
+        raise Unavailable(f"GitHub did not confirm the main ref for {repository}")
+    return repo["ref"]["target"]["oid"]
+
+
+def signed_checkout(oma, state_dir):
+    """Use a shallow canonical checkout without changing the owner's fork history."""
+    checkout = state_dir / "signed-checkout.git"
+    if checkout.is_dir():
+        return checkout
+    origin = git_text(oma, "remote", "get-url", "origin")
+    if origin.removesuffix(".git") != f"https://github.com/{FORK}":
+        raise Unavailable("unexpected origin for the publication checkout")
+    objects = git_text(oma, "rev-parse", "--path-format=absolute", "--git-path", "objects")
+    with tempfile.TemporaryDirectory(dir=state_dir, prefix="signed-git-") as temporary:
+        repo = Path(temporary) / "checkout.git"
+        run("git", "init", "--bare", "--quiet", str(repo))
+        (repo / "objects/info/alternates").write_text(objects + "\n")
+        git(repo, "remote", "add", "origin", origin)
+        git(repo, "remote", "add", "upstream", f"https://github.com/{UPSTREAM}.git")
+        git(repo, "config", "remote.upstream.promisor", "true")
+        git(repo, "config", "remote.upstream.partialclonefilter", "blob:none")
+        os.replace(repo, checkout)
+    return checkout
+
+
+def local_commit(oma, head):
+    env = dict(os.environ, GIT_NO_LAZY_FETCH="1")
+    return run("git", "-C", str(oma), "cat-file", "-e", f"{head}^{{commit}}",
+               required=False, env=env).returncode == 0
+
+
 def fetch_upstream(oma, allow_tree_snapshot=False):
-    head = gh_json(f"repos/{UPSTREAM}/git/ref/heads/main")["object"]["sha"]
-    if not GIT_SHA.fullmatch(head):
-        raise Unavailable("GitHub did not return the official main commit")
-    local = dict(os.environ, GIT_NO_LAZY_FETCH="1")
-    if run("git", "-C", str(oma), "cat-file", "-e", f"{head}^{{commit}}", required=False, env=local).returncode:
+    head = github_main(UPSTREAM)
+    if not local_commit(oma, head):
         ref = f"{STATE_REF}/upstream"
         known = run("git", "-C", str(oma), "show-ref", "--verify", "--quiet", ref, required=False)
         options = ("--no-tags", "--no-write-fetch-head", "--filter=blob:none")
-        if known.returncode == 0:
+        remote = f"https://github.com/{UPSTREAM}.git"
+        if allow_tree_snapshot:
+            options += ("--depth=1",)
+            remote = "upstream"
+        elif known.returncode == 0:
             options += (f"--negotiation-tip={ref}",)
         try:
-            git(oma, "fetch", *options, f"https://github.com/{UPSTREAM}.git", head, timeout=55)
+            git(oma, "-c", "http.version=HTTP/1.1", "-c", "fetch.negotiationAlgorithm=skipping",
+                "fetch", *options, remote, head, timeout=55)
         except Unavailable:
             env = dict(os.environ, GIT_SSH_COMMAND="ssh -o BatchMode=yes -o ConnectTimeout=10 "
                                                   "-o ServerAliveInterval=10 -o ServerAliveCountMax=3")
@@ -1203,7 +1351,7 @@ def fetch_context(args, allow_tree_snapshot=False):
         actual = git_text(checkout, "remote", "get-url", "origin")
         if actual.removesuffix(".git") != f"https://github.com/{expected}":
             raise Unavailable(f"unexpected origin in {checkout}")
-    if gh_json("user")["login"].lower() != OWNER:
+    if publisher_graphql("query { viewer { login } }")["viewer"]["login"].lower() != OWNER:
         raise Unavailable(f"GitHub CLI must be signed in as {OWNER}")
     git(math, "fetch", "--no-tags", "--no-write-fetch-head", "origin",
         f"+refs/heads/main:{STATE_REF}/main", f"+refs/heads/math-fleet-control:{STATE_REF}/control",
@@ -1235,9 +1383,7 @@ def summarize(state):
 
 def fork_main_tip(oma):
     try:
-        ref = gh_json(f"repos/{FORK}/git/ref/heads/main")
-        if ref["ref"] == "refs/heads/main" and GIT_SHA.fullmatch(ref["object"]["sha"]):
-            return ref["object"]["sha"]
+        return github_main(FORK)
     except (Unavailable, ValueError, KeyError):
         pass
     return fork_tip(oma, "main")
@@ -1478,7 +1624,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
                      and batch.get("status") not in {"retired", "closed", "landed", "dependency_recovery_hold"}
                      for path in batch["files"]}
     # Passing no tracked batches ensures their open PRs are checked as well.
-    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
+    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [], args.oma)
     occupied.update(known_open_batch_paths(args.math_work, main))
     occupied.update(other_batches)
     occupied.update(site_active)
@@ -1511,7 +1657,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
     current = fetch_upstream(args.oma, True)
     # Checking can take minutes. Refresh every authority before preparing a send.
     active, _ = site_submissions(args.state_dir, state, False)
-    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [])
+    occupied = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, [], args.oma)
     occupied.update(known_open_batch_paths(args.math_work, main))
     occupied.update(active)
     occupied.update(record_dependency_coverage(report, plan, state, current))
@@ -1559,6 +1705,7 @@ def recover_dependencies(args, main, control, upstream, state_file, state, plan,
 
 def publish(args, state_file, state, priority_paths=None):
     site, site_active, site_history = None, set(), set()
+    fork_checkout = args.oma
     if getattr(args, "site_key", None) is not None:
         site_active, site_history = site_submissions(args.state_dir, state, args.dry_run)
         if not args.dry_run:
@@ -1570,6 +1717,7 @@ def publish(args, state_file, state, priority_paths=None):
             if not settings.get("enabled") or not settings.get("receipts", {}).get("open"):
                 raise Unavailable("Left to Solve's live submission queue is closed")
             site = {"key": args.site_key, "limits": settings["limits"], "directory": args.state_dir}
+            args = argparse.Namespace(**(vars(args) | {"oma": signed_checkout(fork_checkout, args.state_dir)}))
     main, control, upstream = fetch_context(args, site is not None)
     load_starter_batches(args.math_work, args.oma, main, state["batches"])
     dependency_plan = load_dependency_recovery(args.math_work, main)
@@ -1583,9 +1731,11 @@ def publish(args, state_file, state, priority_paths=None):
                                   "unavailable_directories": unavailable_dirs}
     if canonical != upstream["head"]:
         state["fork_main"] = {"status": "waiting for Git fetch", "upstream": canonical}
+    elif site is not None and not local_commit(fork_checkout, canonical):
+        state["fork_main"] = {"status": "waiting for full Git history", "upstream": canonical}
     else:
         try:
-            state["fork_main"] = sync_fork_main(args.oma, upstream["head"], args.dry_run)
+            state["fork_main"] = sync_fork_main(fork_checkout, upstream["head"], args.dry_run)
         except Unavailable as error:
             state["fork_main"] = {"status": "retry", "error": str(error)}
     try:
@@ -1598,7 +1748,8 @@ def publish(args, state_file, state, priority_paths=None):
         state.setdefault("dependency_recovery", {}).update(status="waiting", error=str(error))
     for batch in state["batches"].values():
         batch.setdefault("status", "ready")
-    batches = [batch for batch in state["batches"].values() if batch["status"] != "retired"]
+    batches = [batch for batch in state["batches"].values()
+               if batch["status"] != "retired" and (site is not None or not batch.get("signed_checkout"))]
     if not priority_paths:
         if site is None:
             priority_paths = GitBatchPriority(args.oma, upstream["head"], args.state_dir).open_paths
@@ -1606,7 +1757,8 @@ def publish(args, state_file, state, priority_paths=None):
             # The live receipt checker evaluates earlier upstream batches
             # before landing, including batches whose diffs are unavailable.
             priority_paths = lambda _: known_open_batch_paths(args.math_work, main)
-    open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches)
+    open_paths = own_open_paths(args.math_work, f"{STATE_REF}/archived-prs", state, batches,
+                                args.oma if site is not None else None)
     try:
         open_paths.update(priority_paths(state))
     except Unavailable:
@@ -1702,6 +1854,8 @@ def publish(args, state_file, state, priority_paths=None):
     accepted = fresh_checks(args.oma, upstream, args.state_dir, args.formal_conjectures, checkable, state["receipts"])
     if accepted:
         batch = prepare_batch(args.oma, upstream["head"], accepted, args.state_dir)
+        if site is not None:
+            batch["signed_checkout"] = True
         state["batches"][batch["branch"]] = batch
         write_json(state_file, state)
         try:

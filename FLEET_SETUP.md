@@ -49,7 +49,7 @@ The shared repository accepts connector writes. Use the published handoff when a
 
 The publisher checks upstream, live ownership, and filing order, and re-runs the official checker on new handoffs. In live mode it signs with the GitHub-registered key available to the local SSH agent and reads back the public receipt. The site checks earlier filings before merging. In shadow mode the publisher verifies the fork head and opens a batch PR. The local status tracks receipts, PRs, and exact files found on canonical main.
 
-If upstream Git times out in live mode, the publisher can read the exact canonical Git tree to show which handoffs are blocked. It can use the last fetched checkout for checking when the trusted inputs and the applicable proof files have identical contents. Work with changed checker inputs waits for a fresh checkout. The filing-order lookup includes signed receipts from other sessions using the same GitHub account.
+In live mode the publisher uses a separate shallow Git checkout of the exact canonical commit. The signed queue can advance while the fork catches up on full history. If the shallow fetch times out, the publisher can verify the canonical tree from GitHub and reuse the last checkout when its trusted inputs and the applicable proof files match. The filing-order lookup includes signed receipts from other sessions using the same GitHub account.
 
 When an archived proof depends on an accompanying statement, the publisher checks the statement first and sends both together while the statement is absent from upstream main.
 

@@ -312,6 +312,8 @@ class DependencyRecovery(TestCase):
             patch("submit_site_batch", side_effect=signed)
             post_pr = patch("create_pr")
             if replay:
+                patch("signed_checkout", return_value=root)
+                patch("local_commit", return_value=True)
                 patch("load_dependency_recovery", return_value=plan)
                 patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
                 patch("load_starter_batches")
@@ -504,6 +506,8 @@ class DependencyRecovery(TestCase):
                 self.assertEqual(path, "/api/submit")
                 return 200, {"mode": "live", "enabled": True, "receipts": {"open": True}, "limits": {}}
             patch("site_request", side_effect=api)
+            patch("signed_checkout", return_value=root)
+            patch("local_commit", return_value=True)
             patch("load_dependency_recovery", return_value=plan)
             patch("fetch_context", return_value=(CURRENT, {"targets": {}}, canonical()))
             patch("load_starter_batches")
