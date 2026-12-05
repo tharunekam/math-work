@@ -5,7 +5,7 @@ build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 export LEAN_PATH="$build:${LEAN_PATH:-}"
 result=0
-for name in NearDifference GapRectangle98 FiniteGap98 GapWitnesses LeastGap98 ModularDifference98 SparseDistances; do
+for name in NearDifference GapRectangle98 FiniteGap98 GapWitnesses LeastGap98 ModularDifference98 SparseDistances ParityGapReduction ParityGapData ParityGaps; do
   cp "$packet/$name.lean" "$build/$name.lean" || exit 1
   sha256sum "$build/$name.lean"
   lean -j1 --root="$build" -o "$build/$name.olean" -DautoImplicit=false "$build/$name.lean" 2>&1 | tee "$build/$name.log"
