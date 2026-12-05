@@ -2,16 +2,18 @@ import OMAReductions.R_Erdos687_erdos_687_parts_iii_R5_H2_R1
 import Mathlib
 
 /-!
-# Long gaps and the frequency of shorter empty intervals
-For a primorial Q and length u, E(u) counts phases b modulo Q for which every
-offset 1 through u agrees with b at some prime. CRT turns each ordinary
-residue covering into a common phase. The two hypotheses compare the actual
-frequency at length approximately x log x / (8 k (j+2) log 2) with a fixed
-exponential rate. The lower comparison only concerns x admitting a gap at the
-longer dyadic length. The upper comparison uses the shorter length alone.
-The longer length is between fixed positive multiples of x^(1+1/k) for x≥1.
-The integer comparisons include the endpoint and use no real roots or divisions
-by a probability. The subquadratic covering problem remains conditional.
+# A diagonal empty-interval frequency criterion for the primorial sieve
+
+Write E(N) for the number of phases modulo the N-primorial at which the
+integers from 1 through N are all covered. H1 counts the lifts of a covering
+at a smaller prime cutoff. H2 asks for a bound on E(N) at the single scale
+where the interval length equals the prime cutoff. Its denominator is the
+primorial through x, where N is a dyadic rounding of x^(1+1/k).
+
+Chinese remaindering and the rounding inequality below turn the
+finite-to-probabilistic comparison back into the original subquadratic
+power bound. No fixed positive exponential rate at length x log x is needed.
+The underlying distributional estimate remains open.
 -/
 
 open scoped BigOperators Classical
@@ -19,34 +21,34 @@ open Finset Filter
 
 namespace OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1
 
-/-- Quantitative transfer from one long gap to many shorter empty phases. -/
+/-- A covering at the smaller cutoff supplies an entire family of empty phases. -/
 def H1 : Prop :=
-  ∀ k : ℕ, 2 ≤ k → ∀ j : ℕ, ∀ᶠ x : ℕ in atTop,
-    let P := (Finset.range (x + 1)).filter Nat.Prime
-    let Q := ∏ p ∈ P, p
-    let h := x * Nat.log 2 x / (8*k*(j+2))
-    let E := fun u : ℕ => ((Finset.range Q).filter fun b =>
-      ∀ m ∈ Finset.Icc 1 u, ∃ p ∈ P, m % p = b % p).card
-    0 < E (x * 2 ^ (Nat.log 2 x / k)) →
-      Q ^ (2 ^ j) < 2 ^ x * E h ^ (2 ^ j)
+  ∀ x X : ℕ, x ≤ X →
+    let P := (Finset.range (x+1)).filter Nat.Prime
+    let Q := (Finset.range (X+1)).filter Nat.Prime
+    let px := ∏ p ∈ P, p
+    let pq := ∏ p ∈ Q, p
+    (∃ b < px, ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ P, m % p = b % p) →
+      pq ≤ px * ((Finset.range pq).filter fun t =>
+        ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card
 
-/-- Exponential short-window frequency at a coefficient allowed to depend on k. -/
+/-- The diagonal empty-window probability is below the reciprocal small primorial. -/
 def H2 : Prop :=
-  ∀ k : ℕ, 2 ≤ k → ∃ j : ℕ, ∀ᶠ x : ℕ in atTop,
-    let P := (Finset.range (x + 1)).filter Nat.Prime
-    let Q := ∏ p ∈ P, p
-    let h := x * Nat.log 2 x / (8*k*(j+2))
-    let E := fun u : ℕ => ((Finset.range Q).filter fun b =>
-      ∀ m ∈ Finset.Icc 1 u, ∃ p ∈ P, m % p = b % p).card
-    2 ^ x * E h ^ (2 ^ j) ≤ Q ^ (2 ^ j)
+  ∀ k : ℕ, 2 ≤ k → ∀ᶠ x : ℕ in Filter.atTop,
+    let X := x * 2 ^ (Nat.log 2 x / k)
+    let P := (Finset.range (x+1)).filter Nat.Prime
+    let Q := (Finset.range (X+1)).filter Nat.Prime
+    let px := ∏ p ∈ P, p
+    let pq := ∏ p ∈ Q, p
+    px * ((Finset.range pq).filter fun t =>
+      ∀ m ∈ Finset.Icc 1 X, ∃ p ∈ Q, m % p = t % p).card < pq
 
 /-- An interval is coverable exactly when it has a phase modulo the primorial. -/
-lemma phase_iff (x u : ℕ) :
+lemma common_phase_iff (x u : ℕ) :
     let P := (Finset.range (x + 1)).filter Nat.Prime
     let Q := ∏ p ∈ P, p
     (∃ a : ℕ → ℕ, ∀ m ∈ Icc 1 u, ∃ p ≤ x, p.Prime ∧ m % p = a p % p) ↔
-      0 < ((range Q).filter fun b =>
-        ∀ m ∈ Icc 1 u, ∃ p ∈ P, m % p = b % p).card := by
+      (∃ b < Q, ∀ m ∈ Icc 1 u, ∃ p ∈ P, m % p = b % p) := by
   classical
   let P := (range (x + 1)).filter Nat.Prime
   let Q := ∏ p ∈ P, p
@@ -58,17 +60,16 @@ lemma phase_iff (x u : ℕ) :
       fun p h q h' hne => (Nat.coprime_primes (hp p h) (hp q h')).mpr hne
     let b := Nat.chineseRemainderOfFinset a (fun q => q) P hn cop
     have hb : (b : ℕ) < Q := Nat.chineseRemainderOfFinset_lt_prod _ _ hn cop
-    apply Finset.card_pos.mpr
-    refine ⟨(b : ℕ), mem_filter.mpr ⟨mem_range.mpr hb, ?_⟩⟩
+    refine ⟨(b : ℕ), hb, ?_⟩
     intro m hm
     obtain ⟨p, hpx, hprime, hmatch⟩ := ha m hm
     have hP : p ∈ P := mem_filter.mpr ⟨mem_range.mpr (by omega), hprime⟩
     exact ⟨p, hP, hmatch.trans (b.2 p hP).symm⟩
   · intro h
-    obtain ⟨b, hb⟩ := Finset.card_pos.mp h
+    obtain ⟨b, _, hb⟩ := h
     refine ⟨fun _ => b, ?_⟩
     intro m hm
-    obtain ⟨p, hp, he⟩ := (mem_filter.mp hb).2 m hm
+    obtain ⟨p, hp, he⟩ := hb m hm
     obtain ⟨hpx, hprime⟩ := mem_filter.mp hp
     exact ⟨p, Nat.le_of_lt_succ (mem_range.mp hpx), hprime, he⟩
 
@@ -81,23 +82,22 @@ lemma rounded_pow_le {k x : ℕ} (hx : 0 < x) :
     (Nat.pow_log_le_self 2 hx.ne')
 
 theorem main : H1 → H2 → OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1.H2 := by
-  intro transfer rate k hk
-  obtain ⟨j, hj⟩ := rate k hk
-  obtain ⟨X, hX⟩ := eventually_atTop.mp ((transfer k hk j).and hj)
-  refine ⟨X, ?_⟩
-  intro x hx hxX y _ witness
+  intro lift rate k hk
+  obtain ⟨x₀, h₀⟩ := eventually_atTop.mp (rate k hk)
+  refine ⟨x₀, ?_⟩
+  intro x hx hx₀ y _ witness
   obtain ⟨a, _, ha, _⟩ := witness
   by_contra! bad
-  let H := x * 2 ^ (Nat.log 2 x / k)
-  have hHy : H ≤ y := by
+  let X := x * 2 ^ (Nat.log 2 x / k)
+  have hXy : X ≤ y := by
     by_contra! h
-    have hpow := Nat.pow_le_pow_left h.le k
-    exact bad.not_ge (hpow.trans (rounded_pow_le (k := k) (x := x) (by omega)))
-  have cover : ∃ a : ℕ → ℕ, ∀ m ∈ Icc 1 H, ∃ p ≤ x, p.Prime ∧ m % p = a p % p := by
+    exact bad.not_ge ((Nat.pow_le_pow_left h.le k).trans (rounded_pow_le (k := k) (x := x) (by omega)))
+  have hxX : x ≤ X := by
+    exact Nat.le_mul_of_pos_right _ (Nat.pow_pos (by decide) _)
+  have cover : ∃ a : ℕ → ℕ, ∀ m ∈ Icc 1 X, ∃ p ≤ x, p.Prime ∧ m % p = a p % p := by
     refine ⟨a, fun m hm => ha m ?_⟩
-    exact mem_Icc.mpr ⟨(mem_Icc.mp hm).1, (mem_Icc.mp hm).2.trans hHy⟩
-  have hpositive := (phase_iff x H).mp cover
-  obtain ⟨lo, hi⟩ := hX x hxX
-  exact (lo hpositive).not_ge hi
+    exact mem_Icc.mpr ⟨(mem_Icc.mp hm).1, (mem_Icc.mp hm).2.trans hXy⟩
+  have lower := lift x X hxX ((common_phase_iff x X).mp cover)
+  exact (h₀ x hx₀).not_ge lower
 
 end OMA.R_Erdos687_erdos_687_parts_iii_R5_H2_R1_H2_R1
