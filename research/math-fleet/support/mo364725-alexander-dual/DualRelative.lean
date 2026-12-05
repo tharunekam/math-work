@@ -24,10 +24,8 @@ abbrev DualBasis (K : Family m) (q : ℕ) :=
 /-- A primal q-vertex simplex corresponds to a dual (m-q)-vertex simplex. -/
 theorem dual_cardinality {K : Family m} {q : ℕ} (t : DualBasis K q) :
     t.val.card = m-q := by
-  have h := t.property.1
-  have hb : t.valᶜ.card = m-t.val.card := by simp
-  have le : t.val.card ≤ m := by
-    simpa using Finset.card_le_card (Finset.subset_univ t.val)
+  have h := Finset.card_add_card_compl t.val
+  rw [Fintype.card_fin, t.property.1] at h
   omega
 
 private def dualOf (K : Family m) {q : ℕ} (s : Basis m q) (h : s.val ∉ augmented K) :
@@ -120,8 +118,9 @@ private theorem aug_down {K : Family m} (hK : IsComplex K)
   rcases Finset.eq_empty_or_nonempty t with rfl | ne
   · exact Finset.mem_insert_self _ _
   rcases Finset.mem_insert.mp hs with eq | hm
-  · have e : t = ∅ := Finset.eq_empty_of_subset_empty (eq ▸ sub)
-    exact (ne.ne_empty e).elim
+  · obtain ⟨v,hv⟩ := ne
+    have impossible : False := by simpa [eq] using sub hv
+    exact impossible.elim
   · exact Finset.mem_insert_of_mem (hK.2 s hm t ne sub)
 
 def extendGrade {q : ℕ} (c : Basis m q → ℤ) (s : Face m) : ℤ :=
