@@ -1,0 +1,11 @@
+# Proper-divisor screen for the fixed 257 branch
+
+The six natural constants in `FactorGroups.lean` let the fixed 257 checker discard composites using the original `SevenArith.comp` followed by proper greatest common divisors. For each constant `C` the additional test is `1 < gcd(p,C) < p`. The gcd divides `p`, so this test excludes only composite numbers. `GcdSound.lean` states this property for the six-group union. The constants are untrusted numerical inputs.
+
+The full 105,041-node cutoff tape retained 48,662 leaves and the same child primes at every state. The scalar model called the combined screen on 105,292 distinct inputs and used zero Fermat primality tests. A separate direct reconstruction from the original compressed cutoff tape also checks the original complete-tree SHA-256. The deterministic shared boundary search closes the arm in 103,976 nodes without overrides, with maximum depth 40.
+
+The witness extraction identified 6,770 distinct composite inputs required to replay the recorded cutoffs without Fermat tests. Factoring them produced 2,444 distinct smallest factors. For 726 inputs, the gcd with the product of every smallest factor equals the entire input. Assigning different groups to two of the factors for each affected squarefree input makes a proper divisor available. The six groups have bit lengths 30,227, 4,289, 371, 16, 8, and 5. The Lean declarations occupy 9,207 bytes.
+
+The numeric examples in `GcdLeaves.lean` cover five zero-hole leaves whose upper-bound tests fail with `SevenArith.comp` alone. They also cover the complete four-node subtree starting at `[7,11,43,257,23,137,547]`. The full numerical reconstruction uses the W43 `SevenFixedStrong` model pinned to commit `95984cf19e2e7654163d313ff5c97a2a0fbfc29e` and its credited adaptation of @nocluetoday PR 52334. Each kernel receipt gives the scope and axiom list of the corresponding declaration.
+
+From a checkout holding the W43 commit and the fixed 257 cutoff packet, run `python3 replay_gcd_standalone.py` in the fixed257 directory. The standalone script reads the constants directly from `result/FactorGroups.lean` and exclusively uses Python standard-library modules. Use Lean 4.33.1 with the pinned Mathlib environment to recheck the standalone Lean sources.
