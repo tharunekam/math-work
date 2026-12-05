@@ -105,11 +105,11 @@ def root(name,subset,others):
         s+=f'def {nm} : List Nat := '+nums(range(j,min(1899,j+32)))+'\n'
         s+=f'set_option maxRecDepth 16384 in\nset_option maxHeartbeats 100000000 in\ndef {pn} : PLift ({nm}.all present = true) := ⟨by decide +kernel⟩\n'
     s+='theorem join {p : Nat → Bool} {a b : List Nat} (x : a.all p = true) (y : b.all p = true) : (a++b).all p = true := by rw [List.all_append,x,y]; rfl\n'
-    s+='def universe := '+merge(rnames,'list')+'\nset_option maxRecDepth 16384 in\ntheorem canonical : universe = List.range 1899 := by decide +kernel\n'
-    s+='theorem complete : universe.all present = true := '+merge([n+'.down' for n in enames],'proof').replace('(merge ','(join ')+'\n'
+    s+='def caseIndices := '+merge(rnames,'list')+'\nset_option maxRecDepth 16384 in\ntheorem canonical : caseIndices = List.range 1899 := by decide +kernel\n'
+    s+='theorem complete : caseIndices.all present = true := '+merge([n+'.down' for n in enames],'proof').replace('(merge ','(join ')+'\n'
     s+='''theorem sufficient (unfinished : ∀ i ∈ pending,Claim i) : W40FullPairs.Passed := by
   intro i hi
-  have h := List.all_eq_true.mp complete i (canonical ▸ List.mem_range.mpr hi)
+  have h := List.all_eq_true.mp complete i (by rw [canonical]; exact List.mem_range.mpr hi)
   rcases Bool.or_eq_true_iff.mp h with a|b
   · exact @known_ok i (List.contains_iff_mem.mp a)
   · exact @unfinished i (List.contains_iff_mem.mp b)
