@@ -77,6 +77,7 @@ theorem hcReverseAdvance_right {shape : YoungDiagram} {A : Set Cell} {p b : Cell
       have h1 := hcEdge_rank xb
       have h2 := hcEdge_rank edge
       change x = a at eq
+      rw [eq] at h1
       omega)
     rcases xb with horiz | vert
     · have row := congrArg Prod.fst horiz
