@@ -42,7 +42,8 @@ jobs:
             python3 -I "$work/planner.py" --state "$work/modern" --action "$work/action" --head "$base" --blob "$(git rev-parse "$base:$state")" --legacy-state "$work/legacy" --legacy-head "$old" --legacy-blob "$(git rev-parse "$old:$oldstate")" > "$work/plan"
             jq 'del(.content,.earlier_tasks)' "$work/plan"
             if ! jq -e .changed "$work/plan" >/dev/null; then
-              exit 1
+              jq -e --arg k "$key" --arg p "$point" --arg f "$path" '.status=="support_exists" and .support.parent==$k and .support.scope=="codim-one-tree-lean" and .support.input.commit==$p and .support.input.path==$f' "$work/plan" >/dev/null
+              exit 0
             fi
             jq -e --arg k "$key" '.status=="offer_support" and .generation==0 and .run_id==null and .support.parent==$k and .support.scope=="codim-one-tree-lean"' "$work/plan" >/dev/null
             support_key=$(jq -r .task "$work/plan")
