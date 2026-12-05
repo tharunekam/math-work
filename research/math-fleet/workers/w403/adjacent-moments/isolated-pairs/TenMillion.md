@@ -1,0 +1,7 @@
+# Ten million exceptional exponents
+
+Every adjacent exceptional triple drawn from weight exponents 1 through 10,000,000 has a third rising-factorial moment different from the ordinary moment of every finite support. There are 99,999,960,000,004 distinct triples. The ordinary support has unrestricted size and exponents. The quadratic all-index proofs and all exact computation rules appear in AdjacentTriples.md.
+
+With H=10,000,000, the lower-pair run covers R=1 through 1,689 computationally and all larger R analytically. The upper-pair run covers R=1 through 2,827 computationally and all larger R analytically. The two inverse scans visited 3,948,106 and 9,761,150 prefixes or terminal endpoints. The lower run compared 1,690 residuals exactly; the upper run considered 5,666 nontrivial gaps and made 32,662 direct comparisons. Every reported match list is empty. all-triples-10000000.json uses the same compact row format as the one-million receipt. The independent complete evaluated-jet replay is in progress at this checkpoint.
+
+MovingClusters.md gives the new all-cardinality moving-cluster results. MovingMark.lean kernel-checks the one-moving-mark exponent-doubling assertion over every base and arbitrary independent ordinary supports on both sides. PrefixTransfer, AffineSpacing, NoHighMark and UniversalSpacing supply its fully checked intermediate lemmas. Their audit logs record only the standard axioms propext, Classical.choice and Quot.sound.
