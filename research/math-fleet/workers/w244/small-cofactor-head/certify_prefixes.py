@@ -87,7 +87,7 @@ def check_summary(lines, caps, width, upper_decade):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('executable', type=Path)
-    parser.add_argument('width', type=int, choices=range(3, 9))
+    parser.add_argument('width', type=int, choices=range(3, 10))
     parser.add_argument('upper_decade', type=int, choices=range(2, 7))
     args = parser.parse_args()
     caps = integer_caps(args.width, args.upper_decade)
