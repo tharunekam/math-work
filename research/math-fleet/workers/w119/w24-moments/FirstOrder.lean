@@ -122,7 +122,7 @@ theorem six_offset_mass (s : Nat) :
         _ = _ := by rw [W24.Recovery.partial_row_count]
     rw [h]
     calc
-      _ = (s+3) * ((s+1)*(s+2)) := by rw [Nat.add_mul]; ac_rfl
+      _ = (s+3) * ((s+1)*(s+2)) := by rw [Nat.add_mul s 3 ((s+1)*(s+2))]; ac_rfl
       _ = _ := by ac_rfl
 
 theorem triangular_linear (k c u v : Nat) :
@@ -167,11 +167,70 @@ theorem rectangular_mean_lower (s m n D : Nat) (w : Nat → Nat → Nat)
   rw [triangular_mul, triangular_linear, triangular_mul] at h
   calc
     _ = 6*(D*(m*n*rows (s+1) + (n+m)*offsetMass (s+1))) := by
-      rw [← six_linear]
+      rw [← six_linear s (m*n) n m]
       ac_rfl
     _ ≤ _ := Nat.mul_le_mul_left 6 h
 
 #print axioms cell_identity
 #print axioms six_offset_mass
 #print axioms rectangular_mean_lower
+
+def commonFactor : Nat → Nat
+  | 0 => 1
+  | i+1 => (i+1)*commonFactor i
+
+def omitFactor (a : Nat) : Nat → Nat
+  | 0 => 1
+  | i+1 => if a = i+1 then omitFactor a i else (i+1)*omitFactor a i
+
+theorem commonFactor_pos (m : Nat) : 0 < commonFactor m := by
+  induction m with
+  | zero => exact Nat.zero_lt_one
+  | succ m ih => exact Nat.mul_pos (Nat.succ_pos _) ih
+
+theorem omit_larger (a m : Nat) (h : m < a) : omitFactor a m = commonFactor m := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+    rw [omitFactor, if_neg (Nat.ne_of_gt h), commonFactor,
+      ih (Nat.lt_trans (Nat.lt_succ_self m) h)]
+
+theorem restore_factor (a m : Nat) (ha : 0 < a) (h : a ≤ m) :
+    a*omitFactor a m = commonFactor m := by
+  induction m with
+  | zero => exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_lt_of_le ha h))
+  | succ m ih =>
+    by_cases e : a = m+1
+    · subst a
+      rw [omitFactor, if_pos rfl, commonFactor, omit_larger _ _ (Nat.lt_succ_self _)]
+    · have hle : a ≤ m := Nat.le_of_lt_succ (Nat.lt_of_le_of_ne h e)
+      rw [omitFactor, if_neg e, commonFactor, ← ih hle]
+      ac_rfl
+
+def reciprocalWeight (m n a b : Nat) :=
+  omitFactor (m-a) m * omitFactor (n-b) n
+
+theorem common_denominator (s m n : Nat) (hm : s+1 ≤ m) (hn : s+1 ≤ n)
+    (a b : Nat) (h : a+b < s+1) :
+    ((m-a)*(n-b))*reciprocalWeight m n a b = commonFactor m * commonFactor n := by
+  have ha := Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.le_add_right a b) h) hm
+  have hb := Nat.lt_of_lt_of_le (Nat.lt_of_le_of_lt (Nat.le_add_left b a) h) hn
+  calc
+    _ = ((m-a)*omitFactor (m-a) m)*((n-b)*omitFactor (n-b) n) := by
+      dsimp [reciprocalWeight]
+      ac_rfl
+    _ = _ := by
+      rw [restore_factor _ _ (Nat.sub_pos_of_lt ha) (Nat.sub_le _ _),
+        restore_factor _ _ (Nat.sub_pos_of_lt hb) (Nat.sub_le _ _)]
+
+/-- The factorial common denominator removes all divisibility assumptions.
+For each board this is a statement about only its dimensions and its rank. -/
+theorem rectangular_mean_lower_all (s m n : Nat) (hm : s+1 ≤ m) (hn : s+1 ≤ n) :
+    (commonFactor m*commonFactor n) *
+      (3*(m*n)*((s+1)*(s+2)) + (n+m)*(s*(s+1)*(s+2))) ≤
+      6*((m*n)*(m*n)*triangular (s+1) (reciprocalWeight m n)) :=
+  rectangular_mean_lower s m n _ _ hm hn (common_denominator s m n hm hn)
+
+#print axioms common_denominator
+#print axioms rectangular_mean_lower_all
 end W24.FirstOrder
