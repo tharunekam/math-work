@@ -6,6 +6,8 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import subprocess
+import sys
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
@@ -109,7 +111,9 @@ def main():
     out.mkdir(exist_ok=True)
     report = json.dumps({"targets": TARGETS, "public_gets": observations}, indent=2) + "\n"
     (out / "observations.json").write_text(report, encoding="utf-8")
-    print(report)
+    print(report, flush=True)
+    checker = Path(__file__).with_name("fork_paths.py")
+    subprocess.run([sys.executable, "-I", str(checker)], check=True)
 
 
 if __name__ == "__main__":
