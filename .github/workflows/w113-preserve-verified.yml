@@ -1,0 +1,58 @@
+name: W113 preserve freshly verified fork submissions
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/release/clean-batches/verified-requests/part-*.json
+permissions:
+  contents: read
+  actions: read
+env:
+  TOOL: control/research/math-fleet/workers/w113/release/clean-batches/preserve_verified.py
+jobs:
+  requests:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.requests.outputs.matrix }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        fetch-depth: 2
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
+    - id: requests
+      env:
+        BEFORE: ${{ github.event.before }}
+        HEAD: ${{ github.sha }}
+      run: |
+        git -C control fetch --no-tags --depth=1 origin "$BEFORE"
+        python3 -S "$TOOL" discover control "$BEFORE" "$HEAD"
+  archive:
+    needs: requests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix: ${{ fromJSON(needs.requests.outputs.matrix) }}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        fetch-depth: 1
+        sparse-checkout: research/math-fleet/workers/w113/release/clean-batches
+    - name: Recheck native receipts and archive the complete publishable packet
+      env:
+        GH_TOKEN: ${{ github.token }}
+        REQUEST: control/${{ matrix.file }}
+      run: python3 -S "$TOOL" run "$REQUEST" fork inputs output control
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-ready-for-publish-${{ matrix.part }}-${{ github.sha }}
+        path: output/
+        if-no-files-found: error
+        retention-days: 30
