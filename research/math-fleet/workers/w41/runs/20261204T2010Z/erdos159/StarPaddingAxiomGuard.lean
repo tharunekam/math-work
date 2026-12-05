@@ -1,5 +1,7 @@
 import C4StarPadding
 
+/-! Signature and axiom checks for C4StarPadding. -/
+
 open SimpleGraph
 open scoped Classical
 

@@ -1,5 +1,7 @@
 import C4DegreeNormalization
 
+/-! Signature and axiom checks for C4DegreeNormalization. -/
+
 open scoped Classical
 open Finset SimpleGraph Erdos159DegreeNormalization
 

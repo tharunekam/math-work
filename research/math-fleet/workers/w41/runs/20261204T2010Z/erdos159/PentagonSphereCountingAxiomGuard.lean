@@ -1,5 +1,7 @@
 import C4PentagonSphereCounting
 
+/-! Signature and axiom checks for C4PentagonSphereCounting. -/
+
 open Erdos159Research SimpleGraph Finset
 
 namespace PentagonSphereCountingGuard

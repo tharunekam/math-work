@@ -1,4 +1,6 @@
 import C4GirthSixOrder
+
+/-! Signature and axiom checks for C4GirthSixOrder. -/
 open SimpleGraph Finset Erdos159Research
 universe u
 variable {V : Type u}

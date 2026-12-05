@@ -1,5 +1,7 @@
 import C4PentagonSphereGeometry
 
+/-! Signature and axiom checks for C4PentagonSphereGeometry. -/
+
 open SimpleGraph Finset Erdos159Research
 
 example {V : Type} (G : SimpleGraph V) (S : Finset V) (v : V)

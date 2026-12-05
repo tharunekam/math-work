@@ -60,7 +60,7 @@ private theorem independent_card_lt {V : Type} {G : SimpleGraph V} {n : ℕ}
   apply hcomp
   apply ((Gᶜ).not_cliqueFree_iff_top_isContained n).mp
   intro hfree
-  exact hfree T (SimpleGraph.isNClique_compl.mpr ⟨hI, hTcard⟩)
+  exact hfree T ((SimpleGraph.isNClique_compl (G := G)).mpr ⟨hI, hTcard⟩)
 
 private theorem pad_independent_card {V : Type} (G : SimpleGraph V) (n : ℕ)
     (hcomp : ¬ (completeGraph (Fin n)).IsContained Gᶜ)
@@ -95,7 +95,7 @@ private theorem pad_no_large_complement {V : Type} (G : SimpleGraph V) (n : ℕ)
     have hbound := pad_independent_card G n hcomp S hS.isIndepSet
     have heq := hS.card_eq
     omega
-  exact fun h => h.not_cliqueFree (SimpleGraph.cliqueFree_compl.mpr hfree)
+  exact fun h => h.not_cliqueFree ((SimpleGraph.cliqueFree_compl (G := G ⊕g Star n)).mpr hfree)
 
 /-- Adjoin a star with n+1 leaves and relabel its disjoint union with G by Fin M.
 The resulting threshold is 2n+1 and the center has more than half that many neighbors. -/
@@ -138,11 +138,11 @@ theorem exists_high_degree_padding (n m : ℕ) (G : SimpleGraph (Fin m))
       n+1 = (Finset.univ.image leaf).card := by
         rw [Finset.card_image_of_injective _ hinj, Finset.card_univ, Fintype.card_fin]
       _ ≤ _ := Finset.card_le_card (by
-      intro x hx
-      obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
-      apply Finset.mem_filter.mpr
-      refine ⟨Finset.mem_univ _,?_⟩
-      change P.Adj (e (e.symm center)) (e (e.symm (Sum.inr (Sum.inr i))))
-      simp [P,center,SimpleGraph.sum,Star,completeBipartiteGraph])
+        intro x hx
+        obtain ⟨i,_,rfl⟩ := Finset.mem_image.mp hx
+        apply Finset.mem_filter.mpr
+        refine ⟨Finset.mem_univ _,?_⟩
+        change P.Adj (e (e.symm center)) (e (e.symm (Sum.inr (Sum.inr i))))
+        simp [P,center,SimpleGraph.sum,Star,completeBipartiteGraph])
 
 end Erdos159StarPadding

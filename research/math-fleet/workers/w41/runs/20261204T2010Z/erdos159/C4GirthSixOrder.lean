@@ -39,13 +39,15 @@ theorem independent_subset_of_hereditary_degree
       (Finset.mem_insert_of_mem ((mem_neighborsInFinset G).mpr ⟨hRS (hIR hw), h⟩))
   have hnew : G.IsIndepSet (insert v I : Finset V) := by
     intro a ha c hc' hac
-    rcases Finset.mem_insert.mp ha with rfl | ha
-    · rcases Finset.mem_insert.mp hc' with rfl | hc'
-      · exact (hac rfl).elim
-      · exact hanti _ hc'
-    · rcases Finset.mem_insert.mp hc' with rfl | hc'
-      · exact fun h => hanti _ ha h.symm
-      · exact hi ha hc' hac
+    rcases Finset.mem_insert.mp ha with hav | haI
+    · rcases Finset.mem_insert.mp hc' with hcv | hcI
+      · exact (hac (hav.trans hcv.symm)).elim
+      · rw [hav]
+        exact hanti c hcI
+    · rcases Finset.mem_insert.mp hc' with hcv | hcI
+      · rw [hcv]
+        exact fun h => hanti a haI h.symm
+      · exact hi haI hcI hac
   refine ⟨insert v I, Finset.insert_subset hv (hIR.trans hRS), hnew, ?_⟩
   have hB : B.card ≤ D+1 := (Finset.card_insert_le _ _).trans (by omega)
   have hsplit : S.card ≤ R.card + B.card := Finset.card_le_card_sdiff_add_card
@@ -77,7 +79,8 @@ theorem square_le_nine_cube_of_sqrt_bound {m a : ℕ}
     simp [hm]
   have hs : Nat.sqrt a ≤ a := Nat.sqrt_le_self _
   have hs2 := Nat.sqrt_le a
-  have hb : (Nat.sqrt a + 2)^2 ≤ 9*a := by nlinarith
+  have ha1 : 1 ≤ a := by omega
+  have hb : (Nat.sqrt a + 2)^2 ≤ 9*a := by nlinarith only [hs2, hs, ha1]
   calc
     m^2 ≤ (a*(Nat.sqrt a+2))^2 := Nat.pow_le_pow_left h 2
     _ = a^2*(Nat.sqrt a+2)^2 := by ring
