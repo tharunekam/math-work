@@ -129,3 +129,29 @@ An integer choice gives the same coefficient directly, without differentiating. 
 \]
 
 The final inequality follows by expanding and using $0\le5/m\le1$. As $\eta$ decreases to zero, $m$ exceeds every fixed integer. The research theorem `W390ObstructionScale.quartic_threshold` states the resulting uniform bound with an explicit positive radius for each slack $\varepsilon>0$.
+
+## Unequal class sizes and the smallest heavy boundary
+
+Give the light labels in order $0,1,2,3$ the multiplicities $q(564,1081,1081,690)$ and the heavy labels in order $4,5,6,7,8$ the multiplicities $M(237,237,395,120,288)$. The order of the host is $3416q+1277M$. Its only one-edge quartets select one vertex in each light class, giving $454757198760q^4$.
+
+Fix the original values on all ten triples of heavy labels. Each light label can have 28 neighborhoods on the heavy pairs compatible with the quartets containing that label and three heavy labels. For a choice of four neighborhoods, sum the products of the three displayed integer weights on the changed triples with one light label and two heavy labels. Of the $28^4=614656$ choices, 12 cost strictly less than $A=122974560$. None extends to a clean graph. Eight choices cost exactly $A$. Seven of these extend, giving 105 clean graphs. A changed triple with three heavy labels costs at least $6740280M^3$, which exceeds $AqM^2$ whenever $M\ge19q>0$. Averaging the weighted counts over all transversals therefore gives a lower bound of $AqM^2$ on every clean repair, including repairs which differ between vertices of a class.
+
+For $M\ge319q>0$ the exact edit distance is
+
+\[
+122974560qM^2+353551860q^2M+420681960q^3.
+\]
+
+Toggling $023,134,234,345,346,347$ in the labeled graph attains this distance. Replacing $023$ by $013$ gives the other minimizer of the coefficient vector in lexicographic order. Among neighborhood choices of cost above $A$, the next possible cost is $124089408$. At primary cost $A$, the smallest higher coefficient on $q^2M$ exceeds the minimum by $67986252$. Put $x=M/q$. The three ways to exceed one of the minimizing coefficients have costs at least $6740280x^3$, $124089408x^2$, or $Ax^2+(353551860+67986252)x$ in units of $q^3$. At $x=319$, all three exceed the displayed polynomial in the same units. Dividing each comparison by its first excess power of $x$ shows that it persists for larger $x$. When the first two coefficients equal their minima, enumeration gives the last coefficient directly. Every transversal obeys this lower bound. A blowup of either exhibited repair attains it.
+
+For $r=q/M$, let $N(r)=1277+3416r$, $E(r)=6Ar/N(r)^3$ and $P(r)=24\cdot454757198760r^4/N(r)^4$. Multiplying all classes by the same arbitrarily large integer shows that $\eta<E(r)$ implies $\delta(\eta)\le P(r)$ on positive rational $r\le1/19$. The function $E$ increases strictly near zero. For each sufficiently small positive $\eta$, approximate the solution of $E(r)=\eta$ by rationals from above. The estimate applies to each $\eta$ independently, giving
+
+\[
+\limsup_{\eta\downarrow0}\frac{\delta(\eta)}{\eta^4}
+\le\frac{454757198760\cdot1277^8}{54\cdot122974560^4}
+=\frac{7071754542691821417816481}{27156593190933725184000}<260.41.
+\]
+
+Five heavy labels are necessary for an obstruction with four light labels, a unique exceptional one-edge quartet on those labels, and no clean extension fixing every triple with at least two heavy labels. If two light labels have the same neighborhood on all heavy pairs, remove one and clone the other. The remaining graph is clean, and cloning it preserves every fixed triple. It therefore suffices to check four distinct neighborhoods. With at most two heavy labels there are fewer than four possible neighborhoods. With three heavy labels the heavy triple can be absent or present, giving respectively 5 and 15 sets of four distinct admissible neighborhoods. With four heavy labels the induced graph has 0, 2 or 3 edges up to relabeling, giving respectively 1365, 1365 and 2380 sets. Each of these 5130 sets that admits the exceptional quartet also admits a clean completion. The nine-vertex graph above shows that five heavy labels suffice.
+
+The standard-library certificates are `verification/weighted_boundary.py` and `verification/small_anchors.py`. Their results are recorded next to the programs. The supplementary `verification/verify_anchor_cnf.py` uses the local Z3 shared library and independently checks the strict cost inequality and all smaller cases by Boolean satisfiability. The H2 submission requires a separate stock Lean verdict.
