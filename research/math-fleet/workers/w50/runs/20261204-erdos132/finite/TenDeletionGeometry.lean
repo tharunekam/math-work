@@ -60,11 +60,10 @@ noncomputable def replacementEmbedding {m : Colour} {d : Colouring 10 4}
     by_cases ha : a = i
     · subst a
       have hb : b ≠ i := ab.symm
-      simp only [replacementSite, replaced, if_pos rfl, if_neg hb, newColour, Equiv.apply_symm_apply]
-      exact symmLabel d _ _
+      simpa [replacementSite, replaced, hb, newColour] using symmLabel d (Fin.last 9) (e.site b).castSucc
     · by_cases hb : b = i
       · subst b
-        simp only [replacementSite, replaced, if_pos rfl, if_neg ha, newColour, Equiv.apply_symm_apply]
+        simp [replacementSite, replaced, ha, newColour]
       · simp only [replacementSite, replaced, if_neg ha, if_neg hb]
         exact (first_label d (e.site a) (e.site b)).symm.trans (e.edges a b ab)
 
