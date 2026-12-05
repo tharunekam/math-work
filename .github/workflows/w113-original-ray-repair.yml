@@ -71,6 +71,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /research/math-fleet/workers/w113/notes/vega-uniform/*.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/cycle-envelope/tubes/TubeEveryCycle.lean
             /research/math-fleet/workers/w113/notes/c00-sharpness/C00PrimitiveGuard.lean
             /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
             /research/math-fleet/workers/w113/transport/box/
@@ -117,6 +118,12 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -S recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/check_retry.py
+      - name: Check the repaired quantified tube wrapper with its 25 original native objects
+        if: always() && steps.sources.outcome == 'success'
+        run: |
+          script=recipe/research/math-fleet/workers/w113/notes/vega-uniform/original-ray-retry/check_tube_wrapper.py
+          python3 -m py_compile "$script"
+          python3 -S "$script"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

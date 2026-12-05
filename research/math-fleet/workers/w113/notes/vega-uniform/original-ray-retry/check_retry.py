@@ -112,6 +112,7 @@ def main():
     reg=bind_source(audit,plan,marker,prior,read(orig_reg))
     packet=obtain_archive(it,plan)
     env=native.restore_runtime(it)
+    record('native-search-paths.json',{k:env.get(k,'') for k in ('LEAN_PATH','LD_LIBRARY_PATH')})
     original=ROOT/'original'
     assert rev(original,'HEAD')==reg['original_runtime']['upstream_commit']
     graph=audit.audit(reg,lambda p:(NEW/p).read_bytes(),(NEW/reg['registered_bridge']['encoded']['source']).read_bytes(),
