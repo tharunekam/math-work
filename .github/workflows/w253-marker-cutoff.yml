@@ -1,0 +1,66 @@
+name: Check the sharp graph threshold and its two obstructed endpoints
+on:
+  push:
+    branches: [verification/w253-boundary-certificates]
+    paths: [.github/workflows/w253-marker-cutoff.yml]
+permissions:
+  contents: read
+jobs:
+  arithmetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: c08ba8512d40fbefbda50426076cd5609a26872c
+          path: worker
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w253/opg-exact-colorings
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install the stock pinned dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          installer=worker/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version | tee ../results/compiler.txt
+          lake exe cache get
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Reproduce the exact finite counts and check both endpoint and upper-bound theorems
+        shell: bash
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          src=../worker/research/math-fleet/workers/w253/opg-exact-colorings/cutoff-check
+          python "$src/audit_cutoffs.py" > ../results/numerical.json
+          jq -e '.pairs_checked==1246 and .total_finite_pairs==1484 and .geometric_parameter_choices==103706 and .witnesses_at_maximum_odd_layer_size==16733 and .finite_pairs_beyond_512==1026 and (.sufficient_criterion_failures|length)==70' ../results/numerical.json
+          python "$src/prepare_focus.py" MarkerUpper.lean
+          cp "$src/MarkerEndpoints.lean" MarkerEndpoints.lean
+          sha256sum MarkerUpper.lean MarkerEndpoints.lean > ../results/source.sha256
+          status=0
+          for module in MarkerEndpoints MarkerUpper; do
+            code=0
+            lake env lean -j1 -DwarningAsError=true "$module.lean" > "../results/$module.log" 2>&1 || code=$?
+            echo "$code" > "../results/$module.exit"
+            cat "../results/$module.log"
+            if [ "$code" != 0 ] || grep -Fq sorryAx "../results/$module.log"; then status=1; fi
+          done
+          exit "$status"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w253-sharp-triangle-cutoff
+          path: results/
