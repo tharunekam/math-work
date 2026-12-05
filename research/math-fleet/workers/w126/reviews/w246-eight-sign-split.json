@@ -1,0 +1,70 @@
+{
+  "review": "Independent byte and proposition comparison of the eight-sign W246 reduction and both certificate proofs",
+  "worker_commit": "47e13e813ea757ffc1652128c93e27157bb00552",
+  "canonical": "f97ead2fcafe1e6643ad7760676cbe567e7fb1a4",
+  "canonical_parent": {
+    "pr": 168663,
+    "bytes": 5887,
+    "sha256": "83291dec9c3bb7811454de9964081453136d22225ee328d756e32ef680e0a885",
+    "git_blob": "cd54fd00d3bd3436a560df5b6d2f69d7e9cbec06",
+    "fetched_from": [
+      "lefttosolve2/open-math-agents",
+      "tharunekam/open-math-agents"
+    ],
+    "definition": "H2"
+  },
+  "files": [
+    {
+      "path": "reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.lean",
+      "bytes": 3565,
+      "sha256": "c737b4462b5331e587750ce6a175e1d0953f02a970ffbbb32df561976827fc0b",
+      "git_blob": "3ffc99f822be52d70e521b1d589c31aa659a1789",
+      "imports": [
+        "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1"
+      ],
+      "exported_declaration": "theorem main : H1 → H2 → OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1.H2 := by",
+      "forbidden_tokens": []
+    },
+    {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H1.lean",
+      "bytes": 424180,
+      "sha256": "e9876dce814afee83c7ce59478218346479aa9eade92e7fe004da535ecd68eae",
+      "git_blob": "f97201234cc92b865d21da6c63d58c466611c2bc",
+      "imports": [
+        "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "exported_declaration": "theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1_H2_R1.H1 := by",
+      "forbidden_tokens": []
+    },
+    {
+      "path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.R1.H2.lean",
+      "bytes": 470283,
+      "sha256": "642e0ea3534ff7d44805d675c446ef70b899d3c7ee067d84ed629a8d91f08542",
+      "git_blob": "c36c2dd395bb54230cd5f9393883d7945e8ce957",
+      "imports": [
+        "import OMAReductions.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1_H2_R1",
+        "import Mathlib"
+      ],
+      "exported_declaration": "theorem OMA.solution : OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H4_R1_H3_R1_H2_R1.H2 := by",
+      "forbidden_tokens": []
+    }
+  ],
+  "geometric_definitions": {
+    "match": "All bytes from the Fin 16 binder through the final line of the joined-chain definition agree in both child hypotheses and the canonical parent.",
+    "sha256": "0d9a0334db98147b7b83c1fa96164571ab52b3e181725fc84c8bc1faad9f86ad",
+    "pins": [
+      "(g 6 7 8 = true ∧ g 6 7 9 = true ∧ g 6 8 9 = false ∧ g 7 8 9 = false) →",
+      "(g 4 5 6 = true ∧ g 9 10 11 = false) →",
+      "(g 11 12 13 = true ∧ g 2 3 4 = false) →"
+    ],
+    "pin_block_sha256": "3328a577d7aca680d66ce58e87c11be274ba1d70b4c054df888bff17dafcba07"
+  },
+  "proof_structure": [
+    "In the absence of a positive five-set, a negative six-set, or either allowed joined pair, H1 forces positive orientation at (6,8,10).",
+    "H2 constructs one of those four configurations under positive orientation at (6,8,10).",
+    "The reduction eliminates the two homogeneous alternatives using the parent's exclusions and derives one of the exact joined pairs. The additional canonical negative-five premise is unnecessary for this stronger argument.",
+    "Both Lean wrappers use the exact canonical child type and a nine-unit numerical certificate with opposite ninth orientations, followed by the geometric conversion originating with W40 and W93."
+  ],
+  "formal_status_at_review": "Official reduction accepted in 47518172137 job 145668302251. Both proof files require their own completed official jobs."
+}
