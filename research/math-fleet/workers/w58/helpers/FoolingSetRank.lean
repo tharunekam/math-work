@@ -39,7 +39,7 @@ theorem card_le_factor_width_sq {I K : Type*} [Fintype I] [Fintype K]
     by_cases h : i = j
     · subst j
       simp [diag]
-    · simp [Matrix.one_apply, h, off i j h]
+    · simp [h, off i j h]
   calc
     Fintype.card I = (1 : Matrix I I ℝ).rank := Matrix.rank_one.symm
     _ = (P * Q).rank := congrArg Matrix.rank identity.symm

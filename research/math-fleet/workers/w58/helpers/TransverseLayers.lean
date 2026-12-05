@@ -22,7 +22,7 @@ theorem rectangle_contains_four_cycle (H : SimpleGraph (Bool × V)) {a b : V}
   classical
   have hba : b ≠ a := by
     rintro rfl
-    exact H.irrefl _ hlo
+    exact H.irrefl hlo
   let vertex : Fin 4 → Bool × V := ![(false, a), (false, b), (true, b), (true, a)]
   let index : Bool × V → Fin 4 := fun p =>
     if p.1 then (if p.2 = a then 3 else 2) else (if p.2 = a then 0 else 1)
