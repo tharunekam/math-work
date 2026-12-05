@@ -1,7 +1,7 @@
 """Verify the binomial-moment formula and the sparse 21-to-231 comparison."""
 
 from itertools import combinations
-from math import comb, gcd, prod
+from math import comb, gcd, isqrt, prod
 
 
 def direct_histogram(modulus, sites, width):
@@ -49,6 +49,19 @@ def verify_shapes():
     return checked
 
 
+def verify_hinge_identities(width):
+    # Point masses span all histograms, so this tests both basis changes.
+    for k in range(width + 1):
+        for j in range(2, width + 1):
+            actual = sum(comb(t - 1, j - 2) * max(k - t, 0)
+                         for t in range(j - 1, width))
+            assert actual == comb(k, j)
+        for t in range(1, width + 1):
+            actual = sum((-1) ** (j - t - 1) * comb(j - 2, t - 1) * comb(k, j)
+                         for j in range(t + 1, width + 1))
+            assert actual == max(k - t, 0)
+
+
 def verify_sparse_step():
     old = direct_histogram(21, range(10), 11)
     new = direct_histogram(231, range(11), 11)
@@ -68,6 +81,12 @@ def verify_sparse_step():
         assert old == moment_lift(original_old, primes[:n])
         assert new == moment_lift(original_new, primes[:n])
         gaps.append(new[0] - 11 * old[0])
+    assert all(3779 % divisor for divisor in range(2, isqrt(3779) + 1))
+    for q in (31, 3769, 3779, 3793):
+        selected = primes[:5] + (q,)
+        left = moment_lift(original_old, selected)[0]
+        right = moment_lift(original_new, selected)[0]
+        assert right - 11 * left == 24 * (3779 - q)
     assert gaps == [0, 0, 0, 0, -24, -24, 89952]
     assert (sum(old), old[0], sum(new), new[0]) == (
         1823277183, 234048, 20056049013, 2664480)
@@ -79,6 +98,7 @@ def verify_sparse_step():
 
 
 if __name__ == "__main__":
+    verify_hinge_identities(32)
     print(f"{verify_shapes()} shape/modulus/prime-set histograms verified by gcd")
     gaps, hinges = verify_sparse_step()
     print("Scaled empty differences:", gaps)
