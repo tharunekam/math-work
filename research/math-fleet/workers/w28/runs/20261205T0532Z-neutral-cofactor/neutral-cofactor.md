@@ -27,3 +27,7 @@ In the dyadic fixed-support sectors of the signed shell count, log(m) is compara
 For all negative integers in the sector, the remaining tail is an explicit family. Its weight on a pair (d,p) is exactly 1/(ad log²(2(p−1))). Here rad(d)=D, p>d is prime, and all restrictions on N=ad(p−1) and k=−ad must still be imposed. In particular a bound on a shifted-smooth-prime series would address a different question from the strict crossing estimate. The identity Σ_{rad(d)=D}1/d=1/φ(D) follows by multiplying the finite collection of geometric series Σ_{j≥1}q^{-j}=1/(q−1) for q|D. No binding of the restrictions on d and p is discarded when describing the actual residual series.
 
 The separate Lean packet checks the divisor-gap primality equivalence, the exact neutral multiple identity and the strict square threshold in the coprime decomposition. The ratio uniqueness and the application of the previously reviewed incidence count are paper deductions. The unrestricted pointwise derivative question remains open.
+
+## Prior Lean result
+
+The square bound for the cototient of a composite also appears in the existing proof of oeis-a053194.R1.H1 by @ehsanmok (proof blob b6450dc8d5a2ab1ddf32169608552677592e3cbb). The coprime neutral-core identity and the crossing application above use this elementary bound. [Upstream proof](https://github.com/lefttosolve2/open-math-agents/blob/96afaee5bdb1beee8496319c0513faccc76625ed/proofs/oeis-a053194.R1.H1.lean)

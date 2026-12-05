@@ -9,9 +9,15 @@ private theorem proper_factor_le_totient_gap {u t : ℕ}
   have hsum : u.divisors.sum Nat.totient ≤ t.properDivisors.sum Nat.totient :=
     Finset.sum_le_sum_of_subset_of_nonneg hsub (by intros; exact Nat.zero_le _)
   rw [Nat.sum_totient] at hsum
-  have htot := Nat.sum_totient t
-  rw [← Nat.insert_self_properDivisors ht,
-    Finset.sum_insert Nat.self_notMem_properDivisors] at htot
+  have heq : t.totient + t.properDivisors.sum Nat.totient = t := by
+    calc
+      t.totient + t.properDivisors.sum Nat.totient =
+          (insert t t.properDivisors).sum Nat.totient :=
+        (Finset.sum_insert Nat.self_notMem_properDivisors).symm
+      _ = t.divisors.sum Nat.totient := by rw [Nat.insert_self_properDivisors ht]
+      _ = t := Nat.sum_totient t
+  have hub : t.totient + u ≤ t :=
+    (Nat.add_le_add_left hsum t.totient).trans_eq heq
   omega
 
 private theorem prime_iff_small_totient_gap (t : ℕ) (ht : 2 ≤ t) :

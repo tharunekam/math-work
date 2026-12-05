@@ -244,3 +244,6 @@ The unrestricted small negative-defect classification at attained rational centr
 
 
 For any solution of 4φ(m)=3m+1 with 5 dividing 4φ(m), that number has at least four distinct prime divisors. The [paper and exact certificate](runs/20261205T0536Z-fermat-support) exclude all exponent sizes and all choices of the third prime. The independent computation gives the smallest lower bound in the 2,5,7 case. The [neutral-cofactor argument](runs/20261205T0532Z-neutral-cofactor/neutral-cofactor.md) now proves every strict negative crossing misses the neutral core for every rational centre in (0,1), at every defect size.
+
+
+The first neutral-cofactor check localized its failure to the proper-divisor sum at line 15. The repair gives the sum identity and monotonicity step explicitly. The guarded expected type is byte-identical. The cototient square bound also occurs in the upstream step oeis-a053194.R1.H1 by @ehsanmok. The neutral-core decomposition and its application to rational crossings are the present subject.
