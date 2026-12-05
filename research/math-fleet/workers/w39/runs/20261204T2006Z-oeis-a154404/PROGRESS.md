@@ -302,3 +302,6 @@ For every fixed 1≤m≤T, a positive fraction of every sufficiently high dyadic
 
 
 An elementary digit count and prime-factor sieve give # {v≤X:v=p+C_t} ≪ X/√(log log X). Consequently a density-one set of n excludes every Fibonacci index up to any K(X)=o(√(log log X)). Combined with the prescribed-row theorem, the positive-density families can have their entire Fibonacci prefix excluded as well. This quantitatively distinguishes fixed Fibonacci rows from fixed Catalan rows.
+
+
+Submit two exact finite-field arguments to the ordinary pinned Lean compiler. Audit full-period fibers, forbidden quadratic translates, and the simultaneous shift-image bound at a split prime. Each module reports independently. The universal representation conjecture remains open. The first 6,286-bit ECPP curve conditional implication passed 31 kernel commands in run 47456988317.
