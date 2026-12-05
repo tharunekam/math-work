@@ -1,6 +1,6 @@
 # The binary exponent has at most five distinct odd prime factors when v₅₃(n) = 262144
 
-Let n be unitary perfect, let 53 be its unique repeated odd prime, and write a = v₂(n) = 2m with m odd. Put e = v₅₃(n). **If e = 262144, then m has at most five distinct prime factors.** The prime factors and their multiplicities remain individually unbounded by this statement.
+Let n be unitary perfect, let 53 be its unique repeated odd prime, and write a = v₂(n) = 2m with m odd. Put e = v₅₃(n). **If e = 262144, then m has at most five distinct prime factors.** The joint argument in [JOINT-CYCLOTOMIC-BOUND.md](JOINT-CYCLOTOMIC-BOUND.md) sharpens this to three distinct prime factors, with additional bounds on their multiplicities.
 
 More generally, whenever 4096 ∣ e, a ≥ 64 and k = ω(m) ≥ 1, the following inequality holds:
 
