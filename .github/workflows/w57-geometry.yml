@@ -52,7 +52,9 @@ jobs:
           repository: factory-ahmet-demirbas/erdos99-reduction
           ref: ${{ env.PRIOR }}
           path: prior
-          sparse-checkout: SRC/SkeletonChain
+          sparse-checkout: |
+            SRC/SkeletonChain
+            SRC/Reduction
           persist-credentials: false
 
       - name: Restore pinned Lean and Mathlib and compile the source statement module
@@ -141,6 +143,11 @@ jobs:
               lean --root=. -o "SkeletonChain/$module.olean" "SkeletonChain/$module.lean"
               leanchecker "SkeletonChain.$module"
             done
+            mkdir -p Reduction
+            cp "$prior/SRC/Reduction/DensityBound.lean" Reduction/DensityBound.lean
+            sha256sum Reduction/DensityBound.lean >> "$out/prior-sources.sha256"
+            lean --root=. -o Reduction/DensityBound.olean Reduction/DensityBound.lean
+            leanchecker Reduction.DensityBound
           ) 2>&1 | tee "$out/prior-release.log"
           cat > AxiomAudit.template <<'LEAN'
           import Lean
