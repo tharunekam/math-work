@@ -1,0 +1,46 @@
+{
+  "status": "VERIFIED",
+  "scope": "Warning-free variant of the W104 reduction; original publication packet #250 is a separate exact blob.",
+  "workflow_run": "https://github.com/tharunekam/math-work/actions/runs/47501423767",
+  "job_id": 145616096438,
+  "artifact": {
+    "id": 15926536412,
+    "sha256": "699722d7e90b145b6af8cb65a68be53387203994cd5c77b47993a6b01ca9bff7"
+  },
+  "candidate_git_blob": "4975538c12b0b4e45c9adf8f3cefcbe20c85167c",
+  "source_sha256": "d8496f3267fb7581bc8420dd19fb73a7c836650c73d6f573e4e3c89e8992589a",
+  "prerequisite": "statements/oeis-a401119.lean",
+  "prerequisite_git_blob": "31bd532a378d07d1900cf213d0fac125832db78f",
+  "command": "OMA_FC=/home/runner/work/math-work/math-work/formal bash tools/check.sh reductions/oeis-a401119.R1.lean ../results/verdict.json",
+  "exit": 0,
+  "stdout": "",
+  "stderr": "",
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "original_revisions": "work=ea17881401d7132fe18736776243c78455d82dd8\nbase=bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5\nfork=6f83431622f06c0ca8947b9a1d42d8bc66ff294e\nformal=9097e2f90e66d2f6244209cb1c07f7120d17ec53\nmathlib=0df444a360eaa60ab8c11dca51a86af692955474\n",
+  "source_revision": "source_repository=tharunekam/math-work\nsource_commit=ea17881401d7132fe18736776243c78455d82dd8\nsource_path=verification/oma-publication/fleet-ready-20261205T0756Z/clean/reductions/oeis-a401119.R1.lean\n",
+  "raw_verdict_sha256": "3a28515edc4b041a2733534cce26ff7422f9d06633199d6bd333a22fab2a9bbd",
+  "verdict": {
+    "file": "reductions/oeis-a401119.R1.lean",
+    "type": "reduction",
+    "problem": "oeis-a401119.R1",
+    "hypotheses": [
+      "\u2200 (K : Type) [Field K] [CharP K 2] [Fintype K] (d : \u2115)\n    (a : K) (_ : a \u2260 0),\n    (let m : K \u2192 \u2124 := fun b => (Set.ncard {x : K | (x+a)^d+x^d=b} : \u2124);\n    (\u2211 b, (m b)^3) + 8*(\u2211 b, m b) = 6*(\u2211 b, (m b)^2)) \u2194\n      \u2200 b : K, Set.ncard {x : K | (x+a)^d+x^d=b} \u2264 4",
+      "\u2200 n : \u2115, 12 \u2264 n \u2192 Even n \u2192\n    let inv := fun d : \u2115 => ((d : ZMod (2^n-1))\u207b\u00b9).val\n    let I := (Finset.range n).filter (fun k => Nat.gcd n k=2)\n    let G := I.image (fun k => orbit n (2^k+1))\n    let T := I.image (fun k => orbit n (2^(2*k)-2^k+1))\n    let b := 2^(2*(n/4))+2^(n/4)+1\n    let S : Finset (Finset \u2115) := if n%4=2 then\n        insert (orbit n (2^n-2)) ((G \u222a G.image (fun s => s.image inv)) \u222a (T \u222a T.image (fun s => s.image inv)))\n      else if n%8=4 then {orbit n b, orbit n (inv b), orbit n (2^n-2)} else {orbit n (2^n-2)}\n    S.card = (if n%4=2 then 2*Nat.totient (n/2)+1 else if n%8=4 then 3 else 1)",
+      "\u2200 n : \u2115, 12 \u2264 n \u2192 Even n \u2192\n    letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _\n    let inv := fun d : \u2115 => ((d : ZMod (2^n-1))\u207b\u00b9).val\n    let I := (Finset.range n).filter (fun k => Nat.gcd n k=2)\n    let G := I.image (fun k => orbit n (2^k+1))\n    let T := I.image (fun k => orbit n (2^(2*k)-2^k+1))\n    let b := 2^(2*(n/4))+2^(n/4)+1\n    let S : Finset (Finset \u2115) := if n%4=2 then\n        insert (orbit n (2^n-2)) ((G \u222a G.image (fun s => s.image inv)) \u222a (T \u222a T.image (fun s => s.image inv)))\n      else if n%8=4 then {orbit n b, orbit n (inv b), orbit n (2^n-2)} else {orbit n (2^n-2)}\n    \u2200 s \u2208 S, \u2203 d \u2208 Finset.Icc 1 (2^n-2), Nat.gcd d (2^n-1)=1 \u2227 orbit n d=s \u2227\n      (\u2203 a : GaloisField 2 n, a \u2260 0 \u2227 \u2203 b : GaloisField 2 n,\n        4 \u2264 Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b}) \u2227\n      \u2200 a : GaloisField 2 n, a \u2260 0 \u2192 (let m : GaloisField 2 n \u2192 \u2124 := fun b => (Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} : \u2124);\n        (\u2211 b, (m b)^3) + 8*(\u2211 b, m b) = 6*(\u2211 b, (m b)^2))",
+      "\u2200 n : \u2115, 12 \u2264 n \u2192 Even n \u2192\n    letI : Fintype (GaloisField 2 n) := Fintype.ofFinite _\n    let inv := fun d : \u2115 => ((d : ZMod (2^n-1))\u207b\u00b9).val\n    let I := (Finset.range n).filter (fun k => Nat.gcd n k=2)\n    let G := I.image (fun k => orbit n (2^k+1))\n    let T := I.image (fun k => orbit n (2^(2*k)-2^k+1))\n    let b := 2^(2*(n/4))+2^(n/4)+1\n    let S : Finset (Finset \u2115) := if n%4=2 then\n        insert (orbit n (2^n-2)) ((G \u222a G.image (fun s => s.image inv)) \u222a (T \u222a T.image (fun s => s.image inv)))\n      else if n%8=4 then {orbit n b, orbit n (inv b), orbit n (2^n-2)} else {orbit n (2^n-2)}\n    \u2200 d \u2208 Finset.Icc 1 (2^n-2), Nat.gcd d (2^n-1)=1 \u2192 orbit n d \u2209 S \u2192\n      (\u2203 a : GaloisField 2 n, a \u2260 0 \u2227 \u2203 b : GaloisField 2 n,\n        4 \u2264 Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b}) \u2192\n      \u2203 a : GaloisField 2 n, a \u2260 0 \u2227 \u00ac(let m : GaloisField 2 n \u2192 \u2124 := fun b => (Set.ncard {x : GaloisField 2 n | (x+a)^d+x^d=b} : \u2124);\n        (\u2211 b, (m b)^3) + 8*(\u2211 b, m b) = 6*(\u2211 b, (m b)^2))"
+    ],
+    "module": "OMAReductions.R_oeis_a401119_R1",
+    "ok": true,
+    "kind": "open",
+    "polarity": "proof",
+    "theorem": "OMA.R_oeis_a401119_R1.main",
+    "imports": "OMAStatements.S_oeis_a401119",
+    "errors": [],
+    "target": "type_of% @OMA.S_oeis_a401119.main",
+    "decl": "OMA.S_oeis_a401119.main",
+    "prerequisite": "statements/oeis-a401119.lean",
+    "verdict": "accepted",
+    "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+    "log": "OMA_AUDIT_62f80464789c4180d0df9561479b489f\n'OMA.R_oeis_a401119_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+}
