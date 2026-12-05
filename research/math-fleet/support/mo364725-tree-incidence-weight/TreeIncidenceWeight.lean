@@ -74,9 +74,11 @@ private theorem differences [DecidableEq V] (s t : E → V) (conn : EdgeConnecte
   change atom (t e)-atom (s e)∈S at diff
   constructor
   · intro old
-    convert S.add_mem diff old using 1 <;> abel
+    convert S.add_mem diff old using 1
+    abel
   · intro old
-    convert S.sub_mem old diff using 1 <;> abel
+    convert S.sub_mem old diff using 1
+    abel
 
 private theorem zero_sum_mem [Fintype V] [DecidableEq V] (s t : E → V) (conn : EdgeConnected s t) (r : V)
     (S : Submodule ℤ (V → ℤ)) (has : ∀ e,incidenceColumn s t e∈S)
