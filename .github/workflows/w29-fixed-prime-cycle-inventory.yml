@@ -1,0 +1,73 @@
+name: W29 fixed-prime Frobenius cycle inventory
+on:
+  push:
+    branches: [research/math-fleet/w29]
+    paths:
+      - .github/workflows/w29-fixed-prime-cycle-inventory.yml
+      - research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/lean/FixedPrimeCycleInventory.lean
+permissions:
+  contents: read
+concurrency:
+  group: w29-fixed-prime-cycle-inventory
+  cancel-in-progress: true
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w29'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read the exact mathematical source and pinned installer
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/lean/FixedPrimeCycleInventory.lean
+            /research/math-fleet/workers/w29/verification-zero-dimension/elan-init.sh
+      - name: Install and identify the stock Lean 4.33.1 kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=research/math-fleet/workers/w29/verification-zero-dimension/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          "$HOME/.elan/bin/elan" toolchain install leanprover/lean4:v4.33.1
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --version | tee compiler-version.txt
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 compiler-version.txt
+      - name: Build the native proof and verify all four axiom reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=research/math-fleet/workers/w29/runs/20261204-mo361229-continuation/lean
+          mkdir -p results
+          cp "$dir/FixedPrimeCycleInventory.lean" compiler-version.txt results/
+          cd results
+          "$HOME/.elan/bin/elan" run leanprover/lean4:v4.33.1 lean --json -o FixedPrimeCycleInventory.olean FixedPrimeCycleInventory.lean | tee kernel.ndjson
+          python3 - <<'PY'
+          import json, re
+          from pathlib import Path
+          rows = [json.loads(x) for x in Path("kernel.ndjson").read_text().splitlines() if x.strip()]
+          assert not [r for r in rows if r["severity"] == "error"]
+          required = ("multiplicity_eq_of_trace_eq", "periodic_eq_of_eventual_eq",
+                      "multiplicity_eq_of_common_observations", "trace_period_of_bounded_support")
+          for name in required:
+              qualified = "ProfiniteDomain.FrobeniusSplitting." + name
+              messages = [r["data"] for r in rows if r["severity"] == "information" and "'" + qualified + "'" in r["data"]]
+              assert len(messages) == 1, (name, messages)
+              msg = messages[0]
+              if "does not depend on any axioms" not in msg:
+                  assert "depends on axioms:" in msg
+                  axs = {a.strip() for a in re.search(r"\[([^\]]+)\]", msg, re.S)[1].split(",")}
+                  assert axs <= {"propext", "Classical.choice", "Quot.sound"}, axs
+              print(msg)
+          PY
+          sha256sum FixedPrimeCycleInventory.lean FixedPrimeCycleInventory.olean kernel.ndjson compiler-version.txt | tee SHA256SUMS
+      - name: Retain the source, native object and original diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w29-fixed-prime-cycle-inventory-${{ github.sha }}
+          path: results/
+          if-no-files-found: ignore
+          retention-days: 30
