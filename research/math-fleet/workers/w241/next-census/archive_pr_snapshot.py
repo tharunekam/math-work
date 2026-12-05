@@ -31,9 +31,20 @@ for owner,count in [("lefttosolve2",45656),("tharunekam",0)]:
     assert sum(row[0]=="OPEN" for row in records.values())==count and not population["missing_oids"]
     assert not s["direct_todo"][owner] and not s["open_scans"][owner]["repeat_ids"]
     assert all(row[1] and len(row[1])==40 for row in records.values() if row[0] in ("OPEN","MERGED"))
+windows={}
+for key,scope in s["scopes"].items():
+    if scope["todo"] or not scope.get("completed"):raise ValueError("an initial or final update window did not close")
+    ranges=sorted(scope["complete_windows"])
+    if not ranges or ranges[0][0]!=scope["from"] or ranges[-1][1]!=scope["through"]:raise ValueError("incomplete update domain")
+    from datetime import datetime,timedelta
+    for left,right in zip(ranges,ranges[1:]):
+        if datetime.fromisoformat(left[1])+timedelta(seconds=1)!=datetime.fromisoformat(right[0]):
+            raise ValueError("gap or overlap between independent closed timestamp windows")
+    if any(len(row[3])!=64 or row[2]<0 for row in ranges):raise ValueError("unverified interval record")
+    windows[key]={"count":len(ranges),"from":scope["from"],"through":scope["through"],"sum_of_window_results":sum(row[2] for row in ranges)}
 out={"artifact":AID,"run":RUN,"job":JOB,"worker":HEAD,"archive_sha256":DIGEST,"bytes":len(raw),
      "state_gzip_sha256":sha(packed),"baseline":s["baseline_commit"],"merged_baseline_since":s["baseline_merged_since"],
-     "complete":True,"populations":s["direct_population"],"record_counts":{o:dict(Counter(r[0] for r in rs.values())) for o,rs in s["records"].items()},
+     "complete":True,"validated_update_windows":windows,"populations":s["direct_population"],"record_counts":{o:dict(Counter(r[0] for r in rs.values())) for o,rs in s["records"].items()},
      "checked":s["open_last"],"confirmed_gone":s.get("no_longer_public",{}),
      "scope":"Public fork and upstream OPEN population, original recent-merge baseline and every subsequent complete update window. All active head OIDs resolved. Prior unavailable PR retained with independent issue and pull 404s."}
 files={PREFIX+"global-1748-official.zip":raw,PREFIX+"global-1748.json":(json.dumps(out,indent=2)+"\n").encode()}
