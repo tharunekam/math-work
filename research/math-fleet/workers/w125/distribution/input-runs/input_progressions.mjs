@@ -13,6 +13,13 @@ for(const [i,entry] of expected.entries()){
     return Number.isInteger(Math.sqrt(8*digitDiff(String(T(n)))+1));
   });
   assert.equal(states.filter(Boolean).length,entry.accepted_classes);
+  for(const length of [8,9,10]){
+    const residues=new Set();
+    for(let a=0;a<M;a++){
+      if(Array.from({length},(_,s)=>states[(a+s)%M]).every(Boolean)) residues.add(a%200);
+    }
+    assert.deepEqual([...residues].sort((a,b)=>a-b),entry.start_classes_modulo_200[length]);
+  }
   let best=0;
   for(let d=1;d<M;d+=2){
     if(d%5===0) continue;

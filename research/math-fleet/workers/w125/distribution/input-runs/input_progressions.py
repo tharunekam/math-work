@@ -29,7 +29,6 @@ def check(k):
         n+=1
     permitted=[padded(n) or n in exceptions for n in range(period)]
     best=ordinary=0
-    example=None
     for d in range(1,period,2):
         if gcd(d,10)!=1: continue
         cycle=[permitted[i*d%period] for i in range(period)]
@@ -37,7 +36,10 @@ def check(k):
         maximum=max(sum(1 for _ in group) for value,group in groupby(cycle*2) if value)
         if d==1: ordinary=maximum
         if maximum>best: best=maximum
-    return {'output_modulus':p,'period':period,'exception_classes_added':exceptions,
+    eligible={str(length):sorted({a%200 for a in range(period)
+              if all(permitted[(a+s)%period] for s in range(length))})
+              for length in (8,9,10)}
+    return {'start_classes_modulo_200':eligible,'output_modulus':p,'period':period,'exception_classes_added':exceptions,
             'accepted_classes':sum(permitted),'maximum_unit_stride_run':best,
             'maximum_ordinary_run':ordinary}
 results=[check(1),check(2)]

@@ -11,6 +11,8 @@ For $k=1,2$, let $p=5^k$, $q=10^{k+1}$ and $M=2q$. The triangle $T(n)$ modulo $q
 | 5 | 200 | 134 | 10 | 18 |
 | 25 | 2000 | 1025 | 10 | 12 |
 
+There are only three possible starting residues modulo 200 for eight consecutive hits: 195, 196, and 197. Nine hits require 195 or 196, and ten hits require 195. These lie immediately before an index divisible by 200. Both programs check every starting index modulo 2000 for these refinements.
+
 For any stride coprime to ten, repeated addition of the stride cycles through every residue modulo the corresponding period. Checking one full cycle together with its wraparound finds the maximum over every starting position. The complete certificate has two implementations. The first enumerates triangular residues and scans doubled cycles. The second uses the equivalent condition that $8z+1$ be a square modulo the odd modulus, and starts each scan just beyond a rejection. Both verify the displayed table. Thus every actual solution run satisfies the claimed bounds.
 
 ~~~sh
