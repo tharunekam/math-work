@@ -1,0 +1,24 @@
+name: Audit the legal filing paths for existing cash-prize handoffs
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-cash-filing-paths.yml'
+      - 'research/math-fleet/workers/w241/next-census/cash_paths.py'
+permissions:
+  contents: read
+jobs:
+  paths:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w241/next-census
+          persist-credentials: false
+      - run: python3 research/math-fleet/workers/w241/next-census/cash_paths.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w241-cash-filing-paths-${{ github.sha }}
+          path: result/cash-submission-paths.json
+          retention-days: 30
