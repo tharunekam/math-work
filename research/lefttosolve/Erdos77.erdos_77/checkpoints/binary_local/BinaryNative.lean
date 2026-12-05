@@ -8,7 +8,7 @@ namespace Erdos77BinaryNative
 open Erdos77Binary Erdos77BinaryScale
 open scoped BigOperators
 
-private noncomputable def cubeFintype : (n : ℕ) → Fintype (Cube n)
+@[instance_reducible] noncomputable def cubeFintype : (n : ℕ) → Fintype (Cube n)
   | 0 => inferInstanceAs (Fintype Unit)
   | n+1 =>
     letI := cubeFintype n
@@ -51,7 +51,6 @@ private theorem total_eq_sum (n : ℕ) (f : Cube n → ℤ) : total n f = ∑ u,
 theorem mass_eq_card (n : ℕ) (P : Cube n → Prop) [Fintype {u : Cube n // P u}] :
     mass n P = (Fintype.card {u : Cube n // P u} : ℤ) := by
   classical
-  letI : DecidablePred P := fun u => Classical.propDecidable (P u)
   have hmem (x : Cube n) : x ∈ Finset.univ.filter P ↔ P x := by simp
   have hc := Fintype.card_of_subtype (Finset.univ.filter P) hmem
   change total n (fun u => if P u then (1:ℤ) else 0) = _
