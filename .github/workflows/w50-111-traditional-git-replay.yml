@@ -1,0 +1,93 @@
+name: W50 traditional import of all 111 geometric root classifications
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/retained-111-public-release.json'
+permissions:
+  contents: read
+concurrency:
+  group: w50-111-private-arithmetic-git-reconstruction
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { first: 5359, last: 5367 }
+          - { first: 5368, last: 5376 }
+          - { first: 5377, last: 5385 }
+          - { first: 5386, last: 5395 }
+          - { first: 5396, last: 5404 }
+          - { first: 5405, last: 5414 }
+          - { first: 5415, last: 5423 }
+          - { first: 5424, last: 5433 }
+          - { first: 5434, last: 5442 }
+          - { first: 5443, last: 5451 }
+          - { first: 5452, last: 5460 }
+          - { first: 5461, last: 5469 }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Replay private arithmetic implementations from their archived ordinary source
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/restore_retained_private_from_git.py' private work --first ${{ matrix.first }} --last ${{ matrix.last }} | tee private.log
+          cp private.log work/private/kernel-${{ matrix.first }}.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-git-private-${{ matrix.first }}
+          path: work/private/
+          retention-days: 21
+          if-no-files-found: error
+  traditional:
+    needs: rebuild
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Install the pinned Lean toolchain
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-git-private-*
+          path: shards
+      - name: Recompile the theorem and verify its isolated traditional import
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD
+          python 'research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/restore_retained_private_from_git.py' join verified --shards shards | tee actual.log
+          cp actual.log verified/traditional-kernel.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-git-111-traditional-and-modular
+          path: verified/
+          retention-days: 21
+          if-no-files-found: error
