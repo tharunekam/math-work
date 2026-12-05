@@ -151,7 +151,7 @@ theorem augmentation_surjective {X : Family m} (a : Fin m) (present : {a} ∈ X)
     · simp [c,extend,eq,Ne.symm eq]
   have one : boundary (insert ∅ X) 0 c e=1 := by
     change bd (extend c) ∅ = 1
-    rw [ec,bd_unit_insert _ (Finset.notMem_empty a)]
+    rw [ec,bd_unit_insert _ (Finset.notMem_empty a),sgn_self_insert]
     simp [sgn]
   refine ⟨(y e) • c,?_⟩
   funext t
