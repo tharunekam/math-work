@@ -1,0 +1,13 @@
+# The fourteen-site minimum is three
+
+For a set of fourteen points with at least eight lengths, five or fewer common lengths would already leave at least three rare among eight. Six common lengths need ninety pairs because a common length has multiplicity at least fifteen. Two further realized lengths would need at least another two pairs, while only 91 pairs are available. This proves the three-rare lower bound for at least eight lengths.
+
+The complete classification at seven or fewer lengths has 81 triangular-lattice models and three other shapes. In each of the 81 integer models, the squared lengths 9, 12 and 13 all occur at least once and at most fourteen times. Of the models, 49 have precisely these three rare lengths, 30 have four rare lengths, and two have five. The pure Lean source `FourteenLatticeCensus.lean` recomputes these three witnesses from the integer points; its theorem also bounds the unit-distance multiplicity below by 21. The actual geometric scaling preserves frequency.
+
+Two of the three other shapes are concyclic fourteen-point sets (the regular 14-gon, and the regular 15-gon minus a vertex). Any chord length has at most two partners at a given site, so all its lengths are rare. Fixing one site shows there are at least seven such lengths. In the third shape, the regular 13-gon with its centre, the six polygon chord lengths each occur thirteen times. Adding the centre changes the count of at most one of those lengths. Thus at least five of them remain rare.
+
+The first triangular-lattice example, up to overall scaling, has the squared-length histogram 1:27, 3:20, 4:16, 7:16, 9:7, 12:3, 13:2. It reaches the lower bound. The ordinary mathematical conclusion is minRareCount(14)=3 using the published classification. The upstream geometric classification is not included in the Lean kernel statements.
+
+For fifteen sites the same input data list fifteen triangular configurations and one regular polygon at seven or fewer distances. Every triangular model has at least 27 unit edges and the same three rare lengths of squared values 9, 12 and 13. Twelve of the fifteen have exactly three rare lengths. The regular 15-gon has degree two in each of its seven chord classes. These properties also supply the small-spectrum inputs of the endpoint-deletion reduction for sixteen sites. The exact Euclidean upper-bound witnesses for 14, 15 and 16 sites are in `MidteenRareExamples.lean`.
+
+Source data are `seven-distances/fourteen/result.json`, `seven-distances/fifteen/result.json` and their classification texts from `alonamit1729/planar-distance-sets@2291ca086a40cbe91af37edcaaa608d5d0b4cab1`. Every individual published histogram agrees with the independently recomputed 91 or 105 squared distances.
