@@ -82,9 +82,9 @@ if __name__ == "__main__":
         raw = gzip.decompress(archive.read("roster.jsonl.gz"))
     assert sha256(raw).hexdigest() == "0ae8e9f75eda3e10dec667ff837048cfaf8481909165e2dd4fa43686668ac318"
     frozen = {r["headRefOid"] for r in map(json.loads, raw.splitlines())}
+    anchor = scan.now()
     current, pages = updated(scan, "2026-12-05T20:43:06Z")
     named = {str(n): r["headRefOid"] for n, r in current.items() if r["headRefOid"] not in frozen}
-    anchor = scan.now()
     upstream = "lefttosolve2/open-math-agents"
     origin = "tharunekam/open-math-agents"
     initial = physical(scan, upstream, named)
