@@ -56,18 +56,33 @@
     "site_exact_path_present": false
   },
   "verified_helpers": {
-    "unique_declarations": 9,
+    "unique_declarations": 11,
     "source_commits": [
       "ef73485f77b5a1149d997273f6fab459d566fec1",
-      "e117a964ab564ead93998bcdbd8fe26fc29d9be1"
+      "e117a964ab564ead93998bcdbd8fe26fc29d9be1",
+      "e29617a010353f68f03f1b093dc5ea87ed187b62"
     ],
     "runs": [
       "https://github.com/tharunekam/math-work/actions/runs/47485576722",
-      "https://github.com/tharunekam/math-work/actions/runs/47487592101"
+      "https://github.com/tharunekam/math-work/actions/runs/47487592101",
+      "https://github.com/tharunekam/math-work/actions/runs/47489908222"
     ],
     "receipt": "research/math-fleet/workers/w92/STATE.json#checker_receipts",
-    "latest_warnings": 0,
-    "axioms": "propext, Quot.sound, Classical.choice only"
+    "latest_warnings": 1,
+    "axioms": "propext, Quot.sound, Classical.choice only",
+    "declarations": [
+      "W92.FiniteExclusion.avoid_finite_weird_of_infinite",
+      "W92.FiniteExclusion.exists_primitiveWeird_dvd",
+      "W92.FiniteExclusion.infinite_iff_finite_exclusion",
+      "W92.FiniteExclusion.weird_divisor_eq_of_primitive",
+      "W92.FloorPrime.infinitude_of_unbounded_primePairs",
+      "W92.FloorPrime.primitiveWeird_of_primePair",
+      "W92.R2Arithmetic.evenFloorPartner",
+      "W92.R2Arithmetic.excessComplement",
+      "W92.R2Arithmetic.floorFamilyCutoff",
+      "W92.R2Arithmetic.floorFamilyExcess",
+      "W92.R2Arithmetic.residueIffOpenMultiple"
+    ]
   },
   "remaining_goal": "Construct prime floor partners at unbounded exponents, or prove infinitude by another unrestricted method. The independently reviewed almost-prime estimate is informal and gives at most eight prime factors. Every odd composite partner in the window yields a pseudoperfect integer.",
   "checker_receipts": {
@@ -669,14 +684,154 @@
           }
         ],
         "join_to_raw_stdout": "The exact byte logs and invocation files are in the original GitHub Actions artifact."
+      },
+      {
+        "run": 47489908222,
+        "job": 145580029914,
+        "artifact_id": 15920013358,
+        "artifact_zip_sha256": "e5775bf69c62af673e2c7d5cbbd831658fc72fcc58a99b1ad7c26a3fa78e52a2",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47489908222",
+        "checker_result": {
+          "axiom_audits": [
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.primitiveWeird_of_primePair",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.FloorPrime.infinitude_of_unbounded_primePairs",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "checker_commit": "ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc",
+          "compile_exit_codes": [
+            0
+          ],
+          "evidence_commit": "e29617a010353f68f03f1b093dc5ea87ed187b62",
+          "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "github_run_attempt": "1",
+          "github_run_id": "47489908222",
+          "github_sha": "e29617a010353f68f03f1b093dc5ea87ed187b62",
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "mode": "explore",
+          "official_checked": false,
+          "schema_version": 1,
+          "status": "exploratory_compile_passed",
+          "upstream_merged": false
+        },
+        "displayed_lean_diagnostics": [
+          {
+            "caption": "",
+            "data": "This file has no module docstring (`/-! ... -/`). Add one after the imports to document the file.\n\nNote: This linter can be disabled with `set_option linter.style.moduleDocstring false`",
+            "endPos": {
+              "column": 11,
+              "line": 11
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "linter.style.moduleDocstring",
+            "pos": {
+              "column": 0,
+              "line": 11
+            },
+            "severity": "warning"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_53b599b994695169bfc2d26b9094de87",
+            "endPos": {
+              "column": 6,
+              "line": 330
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 330
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.primitiveWeird_of_primePair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 331
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 331
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_45c91a482ea7f21d974ffa880508bfab",
+            "endPos": {
+              "column": 6,
+              "line": 332
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 332
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.FloorPrime.infinitude_of_unbounded_primePairs' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 333
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 333
+            },
+            "severity": "information"
+          }
+        ],
+        "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47489908222/explore-0.stdout.log",
+        "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47489908222"
       }
     ]
   },
   "raw_checker_receipts": {
     "index": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/original-replay-index.json",
     "replay_run_id": 47489369948,
-    "artifacts": 4,
-    "verified_raw_checksum_rows": 124,
-    "official_checked": false
+    "artifacts": 5,
+    "verified_raw_checksum_rows": 153,
+    "official_checked": false,
+    "latest_replay_run_id": 47490360557,
+    "replay_run_ids": [
+      47489369948,
+      47490360557
+    ]
   }
 }
