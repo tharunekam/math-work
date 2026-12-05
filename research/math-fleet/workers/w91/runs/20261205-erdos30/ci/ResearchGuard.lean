@@ -130,6 +130,7 @@ import BoseAllOrders
 import EmptyArcSpacing
 import BoseCoveredSpacing
 import PrimePowerRayDrops
+import BoseIntegerCoverage
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -622,3 +623,9 @@ import PrimePowerRayDrops
 #print axioms W91.PrimePowerRayDrops.drop_from_surplus
 #print axioms W91.PrimePowerRayDrops.prime_power_ray_drop
 #print axioms W91.PrimePowerRayDrops.arbitrarily_late_on_one_ray
+#print axioms W91.BoseIntegerCoverage.start_unique
+#print axioms W91.BoseIntegerCoverage.crop_short_distances
+#print axioms W91.BoseIntegerCoverage.base_of_index_dvd
+#print axioms W91.BoseIntegerCoverage.fixed_interval
+#print axioms W91.BoseIntegerCoverage.prime_power_interval
+#print axioms W91.BoseIntegerCoverage.order_three_interval

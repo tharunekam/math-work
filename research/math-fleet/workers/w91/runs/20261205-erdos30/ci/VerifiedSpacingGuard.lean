@@ -21,6 +21,7 @@ import BoseShortCoverage
 import BoseAllOrders
 import EmptyArcSpacing
 import BoseCoveredSpacing
+import BoseIntegerCoverage
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -119,3 +120,9 @@ import BoseCoveredSpacing
 #print axioms W91.BoseCoveredSpacing.window_on_image
 #print axioms W91.BoseCoveredSpacing.fixed_ruler
 #print axioms W91.BoseCoveredSpacing.prime_power_gap
+#print axioms W91.BoseIntegerCoverage.start_unique
+#print axioms W91.BoseIntegerCoverage.crop_short_distances
+#print axioms W91.BoseIntegerCoverage.base_of_index_dvd
+#print axioms W91.BoseIntegerCoverage.fixed_interval
+#print axioms W91.BoseIntegerCoverage.prime_power_interval
+#print axioms W91.BoseIntegerCoverage.order_three_interval
