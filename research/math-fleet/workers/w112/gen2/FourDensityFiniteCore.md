@@ -30,3 +30,11 @@ The sharper class-size analysis in [TwinStopping.md](TwinStopping.md) reduces th
 | 6 | 24 | 136,142 | 124,107 | Excluded |
 
 All eight runs completed with `excluded` and exit status zero. The revised column source `62a8ea7c7f204f72f9ac466cba88e846f87fa798` has SHA-256 `2a09a88101b58d3fa4132dd07df37024c90d9785ac8a6c1da66ec9e0b66a3d4a`; the revised row source `85750967f276311d1705497f5e1ae9fe1dc32e15` has SHA-256 `4d9f361ef36bad2c4fdbc3909a68943ec6150e50e3063922a4e9160cd7f910e1`. The same C++20 release and optimization flags were used, with node budgets exceeding all displayed counts. In particular the resulting computer-assisted original theorem now includes **at most 4(m−n) missing n-ridges**. In the hard parameter regime 4k<(k+1)² still supplies the prerequisite lower layer. The unrestricted original remains open.
+
+## Positive control at seventeen triangles
+
+On the next rank-three input, both programs actually find an independent family with no free ridge. The row checker reached its first witness after 96,212 nodes with facet masks
+
+`7, 11, 19, 22, 28, 49, 56, 42, 76, 73, 37, 100, 98, 194, 193, 162, 161`.
+
+Bit i is vertex i, numbered 0 through 7. The seventeen triangles use 24 edges. Exactly 21 of those edges have degree two, and the remaining three have degree three. For a direct arithmetic check retain the seventeen rows indexed by used edges avoiding vertex 0, in increasing lexicographic order, and use the displayed order of increasingly oriented triangle columns. Exact rational Gaussian elimination returns determinant +1. Hence this is a positive instance of the *abstract* independence and stopping test while having an actual signed unit minor. The separate column checker found a witness after 490,128 nodes. Both returned exit status zero.
