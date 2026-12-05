@@ -1,0 +1,95 @@
+import Std
+
+/-!
+# Finite replay for the 16-vertex minimum-degree-three search
+
+A list of already named neighbors may be extended by any subset of admissible old
+names, up to the remaining degree quota. The other names are fresh. A closing
+cycle or a subgraph copy of an earlier row must cover each such choice.
+-/
+
+namespace W243SingleVertex
+
+abbrev Edges := List (Nat × Nat)
+
+structure QuotientRow where
+  order : Nat
+  edges : Edges
+  pivot : Nat
+  denials : List Nat
+  transitions : List (Nat × Nat × Nat)
+  deriving Inhabited
+
+def linked (edges : Edges) (i j : Nat) : Bool :=
+  edges.contains (i, j) || edges.contains (j, i)
+
+def wordAt (code i : Nat) : Nat := (code >>> (5 * i)) % 32
+
+def decode (code : Nat) : List Nat :=
+  (List.range (if 2^40 ≤ code then 8 else 4)).map (wordAt code)
+
+def chain (edges : Edges) : List Nat → Bool
+  | [] | [_] => true
+  | u :: v :: rest => linked edges u v && chain edges (v :: rest)
+
+def path (n : Nat) (edges : Edges) (word : List Nat) : Bool :=
+  decide word.Nodup && word.all (· < n) && chain edges word
+
+def cycle (n : Nat) (edges : Edges) (code : Nat) : Bool :=
+  let word := decode code
+  path n edges word && linked edges (word.headD n) (word.getLastD n)
+
+def selections : List Nat → Nat → List (List Nat)
+  | [], _ => [[]]
+  | _ :: xs, 0 => selections xs 0
+  | x :: xs, n + 1 =>
+    selections xs (n + 1) ++ (selections xs n).map (x :: ·)
+
+theorem selections_complete {chosen pool : List Nat} (h : chosen.Sublist pool) :
+    ∀ {fuel : Nat}, chosen.length ≤ fuel → chosen ∈ selections pool fuel := by
+  induction h with
+  | slnil => simp [selections]
+  | @cons a ys zs h ih =>
+    intro fuel bound
+    cases fuel with
+    | zero => exact ih bound
+    | succ fuel => exact List.mem_append_left _ (ih bound)
+  | @cons_cons a ys zs h ih =>
+    intro fuel bound
+    cases fuel with
+    | zero => simp at bound
+    | succ fuel =>
+      apply List.mem_append_right
+      exact List.mem_map.mpr ⟨_, ih (by simpa using bound), rfl⟩
+
+def copy (n : Nat) (edges : Edges) (row : QuotientRow) (code : Nat) : Bool :=
+  let names := if code = 0 then List.range row.order else (List.range row.order).map (wordAt code)
+  decide names.Nodup && names.all (· < n) && row.edges.all (fun (i, j) =>
+    i < row.order && j < row.order && linked edges (names[i]?.getD n) (names[j]?.getD n))
+
+def action (db : Nat → QuotientRow) (idx : Nat) (r : QuotientRow) (old : List Nat) : Bool :=
+  let fresh := 3 - old.length
+  let n := r.order + fresh
+  if 16 < n then true else
+    let key := old.foldl (fun a i => a + 2^i) 0
+    match r.transitions.find? (fun t => t.1 == key) with
+    | none => false
+    | some (_, tag, relabel) =>
+      let edges := r.edges ++ old.map (r.pivot, ·) ++ (List.range fresh).map (r.pivot, r.order + ·)
+      if tag % 2 = 1 then cycle n edges (tag / 2)
+      else tag / 2 < idx && copy n edges (db (tag / 2)) relabel
+
+noncomputable def rowOK (db : Nat → QuotientRow) (idx : Nat) : Bool :=
+  let r := db idx
+  let names := List.range r.order
+  let known := names.filter (linked r.edges r.pivot)
+  let paths := r.denials.map decode
+  let forbidden := paths.map (·.getLastD r.order)
+  let available := names.filter (fun i => i != r.pivot && !known.contains i && !forbidden.contains i)
+  r.pivot < r.order && r.order ≤ 16 && known.length ≤ 3 &&
+    paths.all (fun w => w.head? == some r.pivot && path r.order r.edges w) &&
+    (selections available (3 - known.length)).all (fun free => action db idx r (known ++ free))
+
+example : !path 3 [(0,1),(1,2)] [0,1,0,2] := by decide
+
+example : !cycle 5 [(0,1),(1,2),(2,3)] (0 + 32 + 2*32^2 + 3*32^3) := by decide
