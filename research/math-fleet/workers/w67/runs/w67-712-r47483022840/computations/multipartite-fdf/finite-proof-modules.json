@@ -1,0 +1,187 @@
+{
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "roots": [
+    "FleetHelpers.ExactMultipartite.upper",
+    "FleetHelpers.AllResiduesScalar.charge"
+  ],
+  "files": [
+    {
+      "path": "FleetHelpers/IncompleteTournament.lean",
+      "source": "6f754b98120712a95e745db9d6e983df91d5cec8",
+      "requires": []
+    },
+    {
+      "path": "FleetHelpers/BlockDeficit.lean",
+      "source": "857ce6029107ddd5f80d8e88a572b0d159802b39",
+      "requires": [
+        "IncompleteTournament"
+      ]
+    },
+    {
+      "path": "FleetHelpers/TournamentWeights.lean",
+      "source": "84fe9242523d2440c9c21775410d69f0e022987e",
+      "requires": []
+    },
+    {
+      "path": "FleetHelpers/TournamentPattern.lean",
+      "source": "8945ab198723218669a7211aadfe443b9a4e650e",
+      "requires": [
+        "TournamentWeights"
+      ]
+    },
+    {
+      "path": "FleetHelpers/BlockOrientation.lean",
+      "source": "d7061af48872f6a2e3f6b46e713cf7e2aee544a0",
+      "requires": [
+        "BlockDeficit",
+        "TournamentPattern"
+      ]
+    },
+    {
+      "path": "FleetHelpers/ThreeBlockOrientation.lean",
+      "source": "4033198e1888bbafb28d50389d170fe74b2530a6",
+      "requires": [
+        "BlockOrientation"
+      ]
+    },
+    {
+      "path": "FleetHelpers/SinkOrder.lean",
+      "source": "d0f4443a3f443b7db4a663908973977aa107d317",
+      "requires": [
+        "ThreeBlockOrientation"
+      ]
+    },
+    {
+      "path": "FleetHelpers/MultipartiteOrder.lean",
+      "source": "71a16ad796fc594c3a0f34ddd2dc397b5f14c320",
+      "requires": [
+        "SinkOrder"
+      ]
+    },
+    {
+      "path": "FleetHelpers/SmallBlockMass.lean",
+      "source": "5e0a6345016b6155d360bcda9f73a96788f52ab2",
+      "requires": []
+    },
+    {
+      "path": "FleetHelpers/MultipartiteDeficit.lean",
+      "source": "4a914285dc27e824a313b716607fbde32cce0fa1",
+      "requires": [
+        "SmallBlockMass",
+        "BlockOrientation"
+      ]
+    },
+    {
+      "path": "FleetHelpers/MultipartiteOrientation.lean",
+      "source": "062a145548ccf1ed6bbfb66bb751a4137ad3624f",
+      "requires": [
+        "MultipartiteOrder",
+        "MultipartiteDeficit"
+      ]
+    },
+    {
+      "path": "FleetHelpers/OrderedTripleCount.lean",
+      "source": "0f93d96a09053e7ec75510b7c47d21096e3a2893",
+      "requires": []
+    },
+    {
+      "path": "FleetHelpers/FiniteMultipartite.lean",
+      "source": "9acc391ac5b704852bc908c6c9e56fef510960ce",
+      "requires": [
+        "MultipartiteOrientation",
+        "OrderedTripleCount"
+      ]
+    },
+    {
+      "path": "FleetHelpers/MultipartiteAdmissible.lean",
+      "source": "650ede19106f1e3aeb34b6d0837fc7eae50b27e2",
+      "requires": [
+        "MultipartiteOrientation"
+      ]
+    },
+    {
+      "path": "FleetHelpers/MultipartiteStability.lean",
+      "source": "bfb5044e00bcff166e6d2b1087d93592b5a0d97c",
+      "requires": [
+        "MultipartiteAdmissible"
+      ]
+    },
+    {
+      "path": "FleetHelpers/RepeatedWords.lean",
+      "source": "c01ce9b6e754a56db18de2c26b5c5ca7379748d8",
+      "requires": [
+        "OrderedTripleCount"
+      ]
+    },
+    {
+      "path": "FleetHelpers/FiniteMultipartiteError.lean",
+      "source": "dfdb793f798b558559682c63fa5b8346043213d9",
+      "requires": [
+        "FiniteMultipartite",
+        "MultipartiteStability",
+        "RepeatedWords"
+      ]
+    },
+    {
+      "path": "FleetHelpers/IntegerSink.lean",
+      "source": "44d7d6c94ee86a58b01edc6d001f444cc7527214",
+      "requires": [
+        "MultipartiteOrder"
+      ]
+    },
+    {
+      "path": "FleetHelpers/IntegerAccounting.lean",
+      "source": "b7cbbdb2c3dadb62bad378aa8c3fe7850757a5e5",
+      "requires": [
+        "FiniteMultipartiteError",
+        "IntegerSink"
+      ]
+    },
+    {
+      "path": "FleetHelpers/IntegerBlocks.lean",
+      "source": "382f49c02984b18c76740fa22de86241ce601fa9",
+      "requires": [
+        "MultipartiteDeficit",
+        "IntegerSink"
+      ]
+    },
+    {
+      "path": "FleetHelpers/ExactMultipartite.lean",
+      "source": "706e399425aa0cb74dd19aed26e0d32206760fee",
+      "requires": [
+        "IntegerAccounting",
+        "IntegerBlocks"
+      ]
+    },
+    {
+      "path": "FleetHelpers/AllResiduesScalar.lean",
+      "source": "79e9717449fe3c29abe5d2a9f4e53cddfb437f10",
+      "requires": [
+        "IntegerBlocks"
+      ]
+    },
+    {
+      "path": "FleetHelpers/ExactMultipartiteAll.lean",
+      "source": "d94e67d5d49bce1a1089b8137724c4fa916d0a19",
+      "requires": [
+        "FleetHelpers.ExactMultipartite",
+        "FleetHelpers.AllResiduesScalar"
+      ]
+    },
+    {
+      "path": "FleetHelpers/ExactOrderedWords.lean",
+      "source": "bb2f4f2be315824f90b806e4090eed8ce5afd071",
+      "requires": [
+        "FleetHelpers.RepeatedWords"
+      ]
+    },
+    {
+      "path": "FleetHelpers/BalancedOrdinary.lean",
+      "source": "137dfe06af320944175627b90d35247ee7c075bf",
+      "requires": [
+        "FleetHelpers.ExactOrderedWords"
+      ]
+    }
+  ]
+}
