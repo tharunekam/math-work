@@ -10,9 +10,11 @@ for k,sign in [(3,-1),(17,1)]:
   for a in range(280-(k-1)*d):
    raw.append(tuple(dict.fromkeys(sign*cell(a+j*d) for j in range(k))))
 assert len(raw)==21772
+authenticated=json.loads((here/'selection.json').read_text())['certificates']
 for i in range(9):
  data=(out/f'Pure280Case{i}.lrat').read_bytes()
  doc=json.loads((out/f'Pure280Case{i}.json').read_text())
+ assert doc==authenticated[i]
  assert hashlib.sha256(data).hexdigest()==doc['rawLratSHA256']
  hint_count=0;steps=0;db=[None,*raw,(132+i,)]
  for line in data.splitlines():
