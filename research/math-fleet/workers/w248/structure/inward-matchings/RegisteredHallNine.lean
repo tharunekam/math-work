@@ -47,8 +47,19 @@ private theorem all_gens {x : G} (h : x ∈ generators 9) : ∃ j, x = gen j := 
 private def mulCoords (p q : Mat) : Mat :=
   ⟨p.a*q.a+p.b*q.c,p.a*q.b+p.b*q.d,p.c*q.a+p.d*q.c,p.c*q.b+p.d*q.d⟩
 
+private def residue (a : ZMod 9) : Fin 9 := a
+
+private theorem residue_add : ∀ a b : ZMod 9, residue (a+b) = residue a + residue b := by
+  decide
+
+private theorem residue_mul : ∀ a b : ZMod 9, residue (a*b) = residue a * residue b := by
+  decide
+
 private theorem coords_mul (g h : G) : coords (g*h) = mulCoords (coords g) (coords h) := by
-  simp [coords,mulCoords,Matrix.SpecialLinearGroup.coe_mul,Matrix.mul_apply,Fin.sum_univ_two]
+  let read (x : G) : Mat := ⟨residue (x 0 0), residue (x 0 1), residue (x 1 0), residue (x 1 1)⟩
+  change read (g*h) = mulCoords (read g) (read h)
+  simp only [read, mulCoords, Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply,
+    Fin.sum_univ_two, residue_add, residue_mul] <;> rfl'
 
 private def genCoords : Letter → Mat
   | .s => ⟨0,8,1,0⟩
