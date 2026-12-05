@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T22:32:41Z",
+  "updated_at": "2026-12-05T22:44:26Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -1802,5 +1802,98 @@
     "archivist_job": 145853031708,
     "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/fixed-seed-7-modules-24-audits-run-47558066266.zip",
     "classification": "Original checker stdout for all seven modules and 24 approved-axiom audits. The accepted separation applies at 2^m+1 when m≥4n; canonical parent remains open."
+  },
+  "native_width_partial_145853305691": {
+    "run": 47577249302,
+    "job": 145853305691,
+    "suite": "width",
+    "commit": "5c45da2e517a1ef34e933a94aacbe9851d196aec",
+    "git_blob": "d7b6913fb2c456011d50aa6e9a5b747cf1d26680",
+    "sha256": "d5252b1ed53d357782be02ac658e616d6856cf8691a6fe01434a1a943bb06304",
+    "bytes": 13125,
+    "receipt_sha256": "dcc204acf6fd6d3eed27a81c2b2f3b095822711b8e3e4ef42e52c2b19bcf92df",
+    "modules": 21,
+    "verified_axiom_audits": 38,
+    "accepted_modules": [
+      "RamseyWidthMomentTail",
+      "ErdosFirstMomentExternal",
+      "RamseyBounds",
+      "RamseyTwinTree",
+      "RamseyTwinRefine",
+      "RamseyTwinForest",
+      "RamseyWidthMoment",
+      "RamseyWidthPieces",
+      "RamseyWidthGraph",
+      "RamseyWidthFinset",
+      "RamseyWidthQuantile"
+    ],
+    "failed": [
+      {
+        "name": "ErdosFirstMomentFinite",
+        "diagnostics": [
+          "Type mismatch: After simplification, term\n  large\n has type\n  n ≥ SimpleGraph.diagonalRamsey k\nbut is expected to have type\n  SimpleGraph.classicalRamsey k k ≤ n"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentAnalytic",
+        "blocked": [
+          "ErdosFirstMomentFinite"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentLinear",
+        "blocked": [
+          "ErdosFirstMomentFinite"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentSharp",
+        "blocked": [
+          "ErdosFirstMomentFinite"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentModular",
+        "blocked": [
+          "ErdosFirstMomentFinite"
+        ]
+      },
+      {
+        "name": "RamseyWidthDyadic",
+        "diagnostics": [
+          "Type mismatch: After simplification, term\n  unitBound\n has type\n  1 ≤\n    maxSize\n        { V := Unit, edge := fun x x_1 => false, mass := fun s => if s () = true then 1 else 0,\n          empty := singleton._proof_1, bounded := singleton._proof_2 }\n        true *\n      maxSize\n        { V := Unit, edge := fun x x_1 => false, mass := fun s => if s () = true then 1 else 0,\n          empty := singleton._proof_1, bounded := singleton._proof_2 }\n        false\nbut is expected to have type\n  0 <\n      maxSize\n        { V := Unit, edge := fun x x_1 => false, mass := fun s => if s () = true then 1 else 0,\n          empty := singleton._proof_1, bounded := singleton._proof_2 }\n        true ∧\n    0 <\n      maxSize\n        { V := Unit, edge := fun x x_1 => false, mass := fun s => if s () = true then 1 else 0,\n          empty := singleton._proof_1, bounded := singleton._proof_2 }\n        false"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentNativeWidth",
+        "blocked": [
+          "ErdosFirstMomentModular"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentWidthMinimum",
+        "blocked": [
+          "ErdosFirstMomentNativeWidth"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentExponentialWidth",
+        "blocked": [
+          "ErdosFirstMomentWidthMinimum",
+          "RamseyWidthDyadic"
+        ]
+      },
+      {
+        "name": "ErdosFirstMomentAllWidths",
+        "blocked": [
+          "ErdosFirstMomentExponentialWidth"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47577249302/job/145853305691",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/windows-modular-width-partial-run-47577249302-job-145853305691.zip",
+    "classification": "11 accepted modules and 38 verified audits. The positive-moment, dyadic graph, and analytic joint suite did not pass in full. The exact initial compiler errors are preserved in the archive; canonical limit remains open."
   }
 }
