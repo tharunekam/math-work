@@ -76,8 +76,8 @@ theorem extension_iff_omitted {m n p : ℕ} {X : Family m} (dim : m=n+(p+1)+2)
     (ambient_matrix_surjective dim a cx dx vx ax) (ambient_relations dim a cx dx vx ax)
   constructor
   · rintro ⟨k,h|h⟩
-    · exact ⟨k,(criterion k).mp (h ▸ isUnit_one)⟩
-    · exact ⟨k,(criterion k).mp (h ▸ isUnit_one.neg)⟩
+    · exact ⟨k,(criterion k).mp (by rw [h]; exact isUnit_one)⟩
+    · exact ⟨k,(criterion k).mp (by rw [h]; exact isUnit_one.neg)⟩
   · rintro ⟨k,ok⟩
     exact ⟨k,Int.isUnit_eq_one_or ((criterion k).mpr ok)⟩
 
