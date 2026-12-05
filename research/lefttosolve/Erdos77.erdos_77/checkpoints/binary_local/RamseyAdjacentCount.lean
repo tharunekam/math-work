@@ -63,19 +63,17 @@ private theorem flag_row (n r b : Nat) (g : Table) (x : Erdos77Binary.Cube n) :
   unfold avoidingFlag bit admissible
   split <;> rfl
 
-/-- At the final possible order, the counts of labeled Ramsey avoiders at
-adjacent graph sizes obey a sharpened one-vertex insertion bound. -/
-theorem adjacent_avoider_count (n r b : Nat) (positive : 0<r+b) (range : r+b≤n+1)
-    (threshold : ∀G : Table, Has (n+2) G true (r+2) ∨ Has (n+2) G false (b+2)) :
-    ((n+n:Nat):Int)*avoidingCount (n+1) (r+2) (b+2) ≤
-      (((n:Int)+1-((r+b:Nat):Int))*(2:Int)^n)*avoidingCount n (r+2) (b+2) := by
-  let mult : Int:=((n:Int)+1-((r+b:Nat):Int))*(2:Int)^n
+/-- A pointwise bound for admissible attachment words yields a comparison
+of the complete labeled avoider counts at consecutive vertex orders. -/
+theorem adjacent_count_of_row_bound (n r b : Nat) (weight mult : Int)
+    (per : ∀g : Table, weight*total n (fun x => bit (admissible n r b g x))≤mult) :
+    weight*avoidingCount (n+1) (r+2) (b+2)≤mult*avoidingCount n (r+2) (b+2) := by
   let row (g : Table) := total n (fun x => avoidingFlag (n+1) (r+2) (b+2) (extend g n (wordRow n x)))
-  have bound (g : Table) : ((n+n:Nat):Int)*row g≤mult*avoidingFlag n (r+2) (b+2) g := by
+  have bound (g : Table) : weight*row g≤mult*avoidingFlag n (r+2) (b+2) g := by
     by_cases ok : Avoid n g (r+2) (b+2)
-    · have h:=critical_density n r b g positive range threshold
+    · have h:=per g
       rw [show avoidingFlag n (r+2) (b+2) g=1 by simp [avoidingFlag,ok],Int.mul_one]
-      simpa only [row,flag_row,mult] using h
+      simpa only [row,flag_row] using h
     · have zero (x : Erdos77Binary.Cube n) :
           avoidingFlag (n+1) (r+2) (b+2) (extend g n (wordRow n x))=0 := by
         apply if_neg
@@ -88,11 +86,21 @@ theorem adjacent_avoider_count (n r b : Nat) (positive : 0<r+b) (range : r+b≤n
         simpa only [Int.zero_mul] using h
       rw [old,z,Int.mul_zero,Int.mul_zero]
       exact Int.le_refl _
-  change ((n+n:Nat):Int)*tableSum n row ≤ mult*tableSum n (avoidingFlag n (r+2) (b+2))
+  change weight*tableSum n row ≤ mult*tableSum n (avoidingFlag n (r+2) (b+2))
   rw [←table_scale,←table_scale]
   exact table_mono n _ _ bound
+
+/-- At the final possible order, the counts of labeled Ramsey avoiders at
+adjacent graph sizes obey a sharpened one-vertex insertion bound. -/
+theorem adjacent_avoider_count (n r b : Nat) (positive : 0<r+b) (range : r+b≤n+1)
+    (threshold : ∀G : Table, Has (n+2) G true (r+2) ∨ Has (n+2) G false (b+2)) :
+    ((n+n:Nat):Int)*avoidingCount (n+1) (r+2) (b+2) ≤
+      (((n:Int)+1-((r+b:Nat):Int))*(2:Int)^n)*avoidingCount n (r+2) (b+2) :=
+  adjacent_count_of_row_bound n r b _ _ (fun g => critical_density n r b g positive range threshold)
 
 end Erdos77ExtensionRows
 
 #print axioms Erdos77ExtensionRows.avoid_old_of_extend
 #print axioms Erdos77ExtensionRows.adjacent_avoider_count
+
+#print axioms Erdos77ExtensionRows.adjacent_count_of_row_bound
