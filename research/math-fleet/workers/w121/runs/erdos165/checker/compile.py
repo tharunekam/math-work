@@ -96,7 +96,24 @@ def main():
             data = subprocess.check_output(["git", "-C", "archive", "show", "HEAD:" + m["path"]])
             require(sha256(data) == m["sha256"], "digest mismatch: " + m["path"])
             receipt["modules"].append(dict(m, bytes=len(data)))
+            start = log.stat().st_size
             compile_source(m["module"], data)
+            # Lean can compile declarations using sorryAx; a successful exit alone
+            # is not a kernel-axiom audit. Check the exact printed declarations.
+            output = log.read_bytes()[start:].decode("utf-8", errors="replace")
+            names = re.findall(r"(?m)^#print axioms ([^\s]+)\s*$", data.decode("utf-8"))
+            audit = {}
+            allowed = {"propext", "Classical.choice", "Quot.sound"}
+            require("sorryAx" not in output and "declaration uses `sorry`" not in output,
+                    "forbidden sorry in " + m["module"])
+            for name in names:
+                match = re.search(r"'" + re.escape(name) +
+                                  r"' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", output)
+                require(match is not None, "missing axiom printout for " + name)
+                axioms = {x.strip() for x in (match.group(1) or "").split(",") if x.strip()}
+                require(axioms <= allowed, "forbidden axioms for " + name + ": " + str(sorted(axioms - allowed)))
+                audit[name] = sorted(axioms)
+            receipt["modules"][-1]["axiom_audit"] = audit
         rc = 0
     except (ValueError, OSError, subprocess.CalledProcessError) as e:
         rc = e.returncode if isinstance(e, subprocess.CalledProcessError) else 1
