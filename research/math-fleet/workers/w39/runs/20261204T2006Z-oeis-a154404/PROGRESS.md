@@ -278,3 +278,6 @@ Exact rational weighting of Fibonacci index classes modulo 840 rules out any who
 
 
 For every fixed odd-target progression with at most 17 distinct odd prime factors and each even-target progression with at most 25, a positive fraction of each sufficiently high dyadic interval has at least c_M log log X distinct odd prime witnesses. The weighted certificate supplies a fixed index with at most two hits. The support constructions give logarithmically many favorable Catalan indices by index height. Fixed-modulus prime distribution and Lee's second moment then count actual registered representations.
+
+
+A control and three adjacent scalar segments from the real certificate successfully kernel-checked in 3.01–3.20 seconds each on the 6,286-bit modulus. The bounded next run compiles all 197 segments of the root row and assembles primality conditional on the next certificate node. It uses 25 generated Lean files and authenticates the 9,403 supplied inverses.
