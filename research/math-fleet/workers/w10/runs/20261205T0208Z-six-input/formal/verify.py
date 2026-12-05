@@ -8,7 +8,7 @@ import subprocess
 import sys
 
 ALLOWED = {'propext', 'Quot.sound', 'Classical.choice'}
-DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares', 'Infinite.lean': 'MO511399.Three.unbounded', 'Five.lean': 'MO511399.Sadowski.registered_lower_bound', 'Contact.lean': 'MO511399.Contact.no_triple_contact'}
+DECLS = {'Period.lean': 'MO511399.Period.period', 'Three.lean': 'MO511399.Three.positive_example', 'Witness.lean': 'MO511399.Witness.six', 'Shape.lean': 'MO511399.Shape.noThreeSquares', 'Infinite.lean': 'MO511399.Three.unbounded', 'Five.lean': 'MO511399.Sadowski.registered_lower_bound', 'Contact.lean': 'MO511399.Contact.no_triple_contact', 'Orbit.lean': 'MO511399.Orbit.no_three_marks'}
 
 def main():
     project, out = map(Path, sys.argv[1:])
@@ -18,7 +18,7 @@ def main():
         dest = project / filename
         dest.write_bytes(src)
         cmd = ['lake', 'env', 'lean']
-        if filename in {'Period.lean', 'Three.lean'}:
+        if filename in {'Period.lean', 'Three.lean', 'Contact.lean'}:
             cmd += ['-o', str(project/'.lake/build/lib/lean'/dest.with_suffix('.olean').name)]
         cmd.append(str(dest))
         ran = subprocess.run(cmd, cwd=project, capture_output=True, timeout=900)
@@ -34,7 +34,7 @@ def main():
                         'stdout_stderr_sha256': hashlib.sha256(log).hexdigest(), 'passed': passed})
     receipt = dict(research_commit=os.environ['GITHUB_SHA'], run=os.environ['GITHUB_RUN_ID'],
                    lean=(out/'lean-version.txt').read_text().strip(),
-                   scope='MO511399 unbounded five-input family and five-input lower bound, unbounded three-input family, all-height shape exclusion and six-witness sufficiency, all-positive-slope curvature and triple-contact exclusion; six-input root open',
+                   scope='MO511399 unbounded five-input family and five-input lower bound, unbounded three-input family, all-height shape exclusion and six-witness sufficiency, all-positive-slope curvature and triple-contact exclusion plus three-translate orbit obstruction; six-input root open',
                    files=results, passed=all(r['passed'] for r in results))
     (out/'receipt.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print('MO511399_AUX_RECEIPT', json.dumps(receipt), flush=True)
