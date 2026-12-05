@@ -83,7 +83,7 @@ private theorem fold_minimum (first : List Cell) (tail : List (List Cell)) :
     tail.foldl hcEarlierPath first ∈ first :: tail ∧
       ∀ q ∈ first :: tail, atMost (tail.foldl hcEarlierPath first) q := by
   induction tail generalizing first with
-  | nil => exact ⟨by simp, by simpa using atMost_refl first⟩
+  | nil => exact ⟨by simp, by simp [atMost_refl]⟩
   | cons a tail ih =>
     let picked := hcEarlierPath first a
     obtain ⟨member, minimal⟩ := ih picked
