@@ -1,0 +1,62 @@
+name: Read the canonical paths for four candidate problems
+on:
+  push:
+    branches: [verification/w40-row-cache/ranks-20261205]
+    paths:
+      - .github/workflows/previous-fleet-canonical-problem-paths.yml
+permissions:
+  contents: read
+jobs:
+  enumerate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch only the immutable canonical history and tree objects
+        env:
+          CANONICAL_HEAD: 50828f906b92a5547bcbb42834c2bb29277620ce
+        run: |
+          set -euo pipefail
+          git init -q target
+          git -C target remote add origin https://github.com/lefttosolve2/open-math-agents.git
+          git -C target -c protocol.version=2 fetch --quiet --depth=1 --filter=blob:none origin "$CANONICAL_HEAD"
+          test "$(git -C target rev-parse FETCH_HEAD)" = "$CANONICAL_HEAD"
+      - name: Enumerate complete proof, reduction, and statement path inventories
+        env:
+          CANONICAL_HEAD: 50828f906b92a5547bcbb42834c2bb29277620ce
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+
+          commit = os.environ["CANONICAL_HEAD"]
+          keys = ["mo-460505", "Erdos114.erdos_114", "Erdos564.erdos_564", "Erdos713.erdos_713.parts.ii"]
+          answer = {"head": commit, "directories": {}, "targets": {k: {} for k in keys}}
+          for directory in ["proofs", "reductions", "statements"]:
+              obj = subprocess.check_output(["git", "-C", "target", "rev-parse", f"{commit}:{directory}"], text=True).strip()
+              listed = subprocess.check_output(["git", "-C", "target", "ls-tree", "-r", "-z", obj])
+              rows = []
+              for row in listed.split(b"\0"):
+                  if not row:
+                      continue
+                  meta, name = row.split(b"\t", 1)
+                  mode, kind, sha = meta.decode().split()
+                  if kind == "blob":
+                      rows.append((name.decode(), sha))
+              answer["directories"][directory] = {"tree": obj, "blobs": len(rows), "listing_sha256": hashlib.sha256(listed).hexdigest()}
+              for key in keys:
+                  matches = [(name, sha) for name, sha in rows if name.removesuffix(".lean") == key or name.startswith(key + ".")]
+                  direct = [(name, sha) for name, sha in matches if name == key + ".lean" or re.fullmatch(re.escape(key) + r"\.R[0-9]+\.lean", name)]
+                  answer["targets"][key][directory] = {"family_match_count": len(matches), "first_family_paths": matches[:6], "all_direct_outputs": direct}
+          with open("canonical-paths.json", "w") as stream:
+              json.dump(answer, stream, indent=2)
+          print("VERIFIED_CANONICAL_PATHS "+json.dumps(answer, separators=(",",":")))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: immutable-canonical-paths
+          path: canonical-paths.json
+          if-no-files-found: error
+          retention-days: 30
