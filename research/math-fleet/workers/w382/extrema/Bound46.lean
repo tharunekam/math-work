@@ -11,7 +11,7 @@ private theorem covers_of_mask {s : Nat → Bool} {m : Nat} {xs : List Nat}
     (verified : xs.all (fun i => decide (i < 45) && m.testBit i) = true) :
     Classification46.Covered s xs := by
   intro i hi
-  have both := Bool.and_eq_true.mp (List.all_eq_true.mp verified i hi)
+  have both := Bool.and_eq_true_iff.mp (List.all_eq_true.mp verified i hi)
   have relation := mask_testBit s 0 45 i (of_decide_eq_true both.1)
   simpa only [hm, Nat.zero_add, both.2] using relation.symm
 
