@@ -1,0 +1,49 @@
+{
+  "id": "Erdos1052.erdos_1052.R49.H2.R1.H2",
+  "status": "READY_FOR_PUBLISH",
+  "title": "[batch] Erdős 1052 R49.H2.R1.H2 — exclude the exceptional prime 65537",
+  "body": "This batch proves `Erdos1052.erdos_1052.R49.H2.R1.H2`. It excludes a unitary perfect number whose only repeated odd prime is 65537 and for which (v₂(v₂(n)) = 4).\n\nThis formalizes the 65537 case of Mason Hargrave’s Theorem 5.7. Hargrave’s v6 Lean package lists both exceptional searches as assumptions. We derive (16 ∣ e) for the 65537 exponent and rule out (a = 48) for the exponent of 2. This leaves (a = 16) and (a ≥ 80). A rational tail estimate and an explicit proper-divisor table certify the 183 and 10,351 prime prefixes in these two searches. [Hargrave’s release](https://zenodo.org/records/24734755) · [Parent reduction](https://github.com/lefttosolve2/open-math-agents/pull/173872)\n\nThe pinned Lean 4.33.1 checker accepted `OMA.solution : OMA.R_Erdos1052_erdos_1052_R49_H2_R1.H2` and reported only `propext`, `Classical.choice`, and `Quot.sound`. The file SHA-256 is `8691a62ef3dd97b803f5fe7b8d447a25525ed9675f971605677cd4320ccee2bf`. [Official checker run](https://github.com/tharunekam/math-work/actions/runs/47492965060) · [Immutable receipt](https://github.com/tharunekam/math-work/blob/bf0c4ba7bee5d5fa701f5c7960cb160fadea84f7/research/math-fleet/workers/w115/runs/r49-h2/official/receipts/a46b40a19dd157bdde1da6a028e4aa118fb8c115/1/receipt.json)",
+  "source": {
+    "repository": "tharunekam/math-work",
+    "commit": "c9735937f9a2651a1cae596016d3f447fdf5514f",
+    "path": "research/math-fleet/workers/w115/runs/r49-h2/candidates/8691a62e/Erdos1052.erdos_1052.R49.H2.R1.H2.lean",
+    "sha256": "8691a62ef3dd97b803f5fe7b8d447a25525ed9675f971605677cd4320ccee2bf",
+    "blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+    "bytes": 186958
+  },
+  "target": "proofs/Erdos1052.erdos_1052.R49.H2.R1.H2.lean",
+  "prerequisite": {
+    "path": "reductions/Erdos1052.erdos_1052.R49.H2.R1.lean",
+    "blob": "2fbe02a2588d83bd840b092671c0ca2815c3e1ef"
+  },
+  "initial_verification": {
+    "base": "89f89bf523b696c0acb695a0682ac64e37689236",
+    "commit": "ba9dd1f983642ad5b1257a150aeb6b51e0f75767",
+    "tree": "41f1850df8d5334b39529e797b9bb79ad0bce3f5",
+    "diff": "A\tproofs/Erdos1052.erdos_1052.R49.H2.R1.H2.lean",
+    "checker_exit": 0,
+    "verdict": "accepted",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "command": [
+      "bash",
+      "tools/check.sh",
+      "proofs/Erdos1052.erdos_1052.R49.H2.R1.H2.lean",
+      "/home/runner/work/math-work/math-work/results/verdict.json"
+    ],
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47492965060",
+    "receipt": "https://github.com/tharunekam/math-work/blob/bf0c4ba7bee5d5fa701f5c7960cb160fadea84f7/research/math-fleet/workers/w115/runs/r49-h2/official/receipts/a46b40a19dd157bdde1da6a028e4aa118fb8c115/1/receipt.json",
+    "raw_verdict": "https://github.com/tharunekam/math-work/blob/bf0c4ba7bee5d5fa701f5c7960cb160fadea84f7/research/math-fleet/workers/w115/runs/r49-h2/official/receipts/a46b40a19dd157bdde1da6a028e4aa118fb8c115/1/verdict.json",
+    "raw_verdict_sha256": "914dfe91444995fe2fa01fd9509565ac909af229bf25984c0e6ad42f687cf90f"
+  },
+  "base_repository": "lefttosolve2/open-math-agents",
+  "base_branch": "main",
+  "submission_repository": "tharunekam/open-math-agents",
+  "submission_branch": "oma/w115-erdos1052-r49-h2-89611ded",
+  "fork_base": "89611dedd17d43172ecfee92b402d93b3d0cbdcb",
+  "publication_state": "The exact one-file test commit passed the official checker. Fork creation has returned intermittent upstream infrastructure errors. W115 is reconciling the fork ref and retains the active publication lease. No upstream submission has been observed."
+}
