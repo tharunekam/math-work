@@ -1,0 +1,57 @@
+name: Check all four original embeddings for the first-zero exact-twelve shapes
+on:
+  push:
+    branches: ['research/math-fleet/w117-analytic']
+    paths: ['research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/embeddings-selection.json']
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Catalogue26.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/Embed12Rules.lean
+            research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat/
+          sparse-checkout-cone-mode: false
+      - name: Install the pinned standard checker
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results work
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Recheck the exact public hypotheses and four genuine 278-cell exclusions
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          project="$root/research/math-fleet/workers/w117/runs/20261205-green17-h4/analytic/lower69/parity24/embedding12/first-zero-lrat"
+          node "$project/emit-four-shapes.cjs" | tee results/source-replay.txt
+          cp "$project/../Embed12Rules.lean" "$project/../Catalogue26.lean" "$project/embeddings/"*.lean work/
+          cd work
+          export LEAN_PATH="$PWD"
+          lean --version | tee "$root/results/lean-version.txt"
+          modules=(Embed12Rules Catalogue26)
+          for j in {0..3}; do for src in ZeroShape${j}P*.lean; do modules+=("${src%.lean}");done;modules+=("ZeroShape${j}Root");done
+          modules+=(ZeroCatalogue)
+          for m in "${modules[@]}"; do
+            /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" >"$root/results/$m.log" 2>&1 || { cat "$root/results/$m.log";exit 1; }
+            if grep -E '(^|[[:space:]])(warning:|error:)|sorryAx|Lean.ofReduceBool' "$root/results/$m.log";then exit 1;fi
+            sha256sum "$m.lean" "$m.olean" >> "$root/results/module-sha256.txt"
+          done
+          grep -F "'Green17ZeroCatalogue.both_original_orientations' depends on axioms:" "$root/results/ZeroCatalogue.log"
+          tar -cJf "$root/results/four-original-embeddings.tar.xz" *.lean *.olean
+          sha256sum "$root/results/four-original-embeddings.tar.xz" > "$root/results/archive-sha256.txt"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: first-zero-four-original-embeddings
+          path: results
