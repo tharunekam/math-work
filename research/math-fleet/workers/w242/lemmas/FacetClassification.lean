@@ -84,7 +84,7 @@ theorem exposed_vertexHull [FiniteDimensional ℝ E] (b : AffineBasis ι ℝ E)
   let F := L.toExposed P
   have hL (x : E) : L x = (∑ i ∈ t, b.coord i x) - ∑ i ∈ t, b.coord i 0 := by
     rw [← Finset.sum_sub_distrib]
-    simp only [L, ContinuousLinearMap.sum_apply]
+    simp only [L, _root_.sum_apply]
     apply Finset.sum_congr rfl
     intro i hi
     simpa only [vsub_eq_sub, sub_zero] using (b.coord i).linearMap_vsub x (0 : E)
@@ -155,8 +155,7 @@ def tetraFacet (b : AffineBasis (Fin 4) ℝ E) (i : Fin 4) : Set E :=
   vertexHull b (Finset.univ.erase i)
 
 private lemma three_vertices (i : Fin 4) : (Finset.univ.erase i).card = 3 := by
-  rw [Finset.card_erase_of_mem (Finset.mem_univ i)]
-  decide
+  simp [Finset.card_erase_of_mem (Finset.mem_univ i)]
 
 theorem mem_tetraFacet_vertex [FiniteDimensional ℝ E] (b : AffineBasis (Fin 4) ℝ E)
     (i j : Fin 4) : b j ∈ tetraFacet b i ↔ j ≠ i := by
