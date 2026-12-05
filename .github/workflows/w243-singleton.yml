@@ -1,0 +1,88 @@
+name: Check the complete 444-state singleton graph theorem
+on:
+  push:
+    branches: [research/math-fleet/w243]
+    paths:
+      - research/math-fleet/workers/w243/research/single-vertex-16/SingleVertex16.lean
+      - .github/workflows/w243-singleton.yml
+concurrency:
+  group: w243-singleton
+  cancel-in-progress: false
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: worker
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w243
+      - name: Regenerate the source and independently replay every graph transition
+        run: |
+          set -euo pipefail
+          mkdir result
+          src="$PWD/worker/research/math-fleet/workers/w243"
+          cd "$src/research/single-vertex-16"
+          python assemble_general.py "$src/proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean" Rows.lean.inc "$RUNNER_TEMP/assembled.lean"
+          cmp SingleVertex16.lean "$RUNNER_TEMP/assembled.lean"
+          node build.cjs --read-lean SingleVertex16.lean | tee "$GITHUB_WORKSPACE/result/replay.log"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 4f7aa61500306d3e59f561a2d277ad9c34fc962e
+          path: runtime
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /.github/actions/w113-modular-lean/
+      - uses: ./runtime/.github/actions/w113-modular-lean
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w113-kernel-shared
+          path: common
+          run-id: 47496871673
+          github-token: ${{ github.token }}
+      - name: Compile the exact standalone source and inspect its theorem axioms
+        run: |
+          set -euo pipefail
+          tar --zstd -xf common/kernel-shared.tar.zst
+          cp worker/research/math-fleet/workers/w243/research/single-vertex-16/SingleVertex16.lean formal/
+          python - <<'PY'
+          import hashlib, json, os, pathlib, re, subprocess
+          root = pathlib.Path.cwd()
+          result = root / "result"
+          formal = root / "formal"
+          env = os.environ.copy()
+          for k, v in json.loads((root/"support/runtime.json").read_text())["vars"].items():
+              env[k] = v.replace("@WORK@", str(root)).replace("@TEMP@", os.environ["RUNNER_TEMP"])
+          version = subprocess.check_output(["lean", "--version"], env=env, text=True).strip()
+          assert "4.33.1" in version and "819816b" in version, version
+          source = formal/"SingleVertex16.lean"
+          digest = hashlib.sha256(source.read_bytes()).hexdigest()
+          assert digest == "88d41c233d68a241c41aba587d767b25ed0a4a8e7e20eb58a11da68806b93cc2"
+          theorem = "W243Singleton.degree_three_small_order_has_eight_cycle"
+          audit = formal/"SingletonAudit.lean"
+          audit.write_text("import SingleVertex16\n\n/-! Audit the finished graph theorem. -/\n#print axioms " + theorem + "\n")
+          records = []
+          for name in ("SingleVertex16","SingletonAudit"):
+              cmd = ["lean","-j1","-o",name+".olean",name+".lean"]
+              log = result/(name+".log")
+              with log.open("w") as stream:
+                  p = subprocess.run(cmd, cwd=formal, env=env, stdout=stream, stderr=subprocess.STDOUT)
+              output = log.read_text()
+              print(name, p.returncode, output[-16000:], flush=True)
+              records.append({"command":cmd,"exit":p.returncode,"stdout_sha256":hashlib.sha256(log.read_bytes()).hexdigest()})
+              (result/"receipt.json").write_text(json.dumps({"source_commit":os.environ["GITHUB_SHA"],"source_sha256":digest,"lean":version,"theorem":theorem,"checks":records},indent=2)+"\n")
+              if p.returncode or "sorryAx" in output or "declaration uses 'sorry'" in output:
+                  raise SystemExit("failed " + name)
+          match = re.search(re.escape(theorem) + r"' depends on axioms:\s*\[([^\]]*)\]",output)
+          assert match and set(map(str.strip,match[1].split(","))) <= {"propext","Quot.sound","Classical.choice"}
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w243-singleton-source-and-verdict
+          path: result
+          if-no-files-found: error
