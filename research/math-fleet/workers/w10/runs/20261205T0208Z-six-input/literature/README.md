@@ -1,0 +1,23 @@
+# D(n) sources and exact MO511399 tests
+
+Andrej Dujella's [Open problems on Diophantine m-tuples and elliptic curves](https://web.math.pmf.unizg.hr/~duje/pdf/open2.pdf), Problems 5.12–5.13, pp. 15–16, credits the 17 triples in `recover_offsets.py` to Adžaga, Dujella, Kreso and Tadić, Dujella and ChatGPT, Sadowski, and Wojewoda. Dujella also credits Sadowski's six-offset example in the [book addenda](https://dujella.github.io/diophell-errata.html), p. 308, Example 5.4.3. The inputs in the six-offset example are integral offsets for a D(n) triple, a different condition from the three integral slopes and six positive integral inputs in MO511399.
+
+For each source triple let A=ab, B=ac, C=bc. An offset n gives the point with coordinates n and the product of the three integer square roots of n+A,n+B,n+C on the monic split cubic with roots −A,−B,−C. Both signed n and the point x=0 are relevant. Take the closest two of A,B,C, say L<H. If n+L=u² and n+H=v² with 0≤u<v, (v−u)(v+u)=H−L. Thus positive factor pairs of H−L of equal parity give *all* n; the third square is then checked directly. Root coordinates (zero factors) are excluded from the point pool. The 17 published models have, respectively, twelve sets of 4 offsets and one each of 6,7,8,9,10. Equivalent scaled curves appear among the 17 published models. Counts below are model-wise.
+
+Every recovered point P can be halved rationally: choose signed roots i,h,f with ihf=−y(P), set T=ih+if+hf, Q=(x(P)+T,−y(P)−(i+h+f)T). The program verifies Q is on the cubic and 2Q=P by the chord-and-tangent law. For each model, take the origin point (0,abc) and one half per input, all signed coefficient words with positive first nonzero coefficient and total absolute value at most 3, and every translation by the four rational points of order dividing two. This gives 8,456 distinct nonbranch x coordinates summed over the 17 models. Apply the earlier exact W10 four-branch-pole, two-orientation normalization to each pool. The sum is 284 candidate pair edges and zero six-cliques. For (30,1056,65520) alone, radius 5 gives 3,591 words, 2,600 coordinates and four edges, with no six-clique. Neither search covers arbitrary rational points or arbitrary changes of branch locus.
+
+The second test sought a fourth rational shift p=h/k for which k n_i−h has the same signed nonzero square class for at least six published offsets n_i. Each of the five source models with six to ten offsets was checked for all coprime h,k with 1≤k≤96 and arbitrary h. For s offsets choose s−5 disjoint anchor pairs. Every six-subset contains both members of at least one pair. For an anchor a<b and matching signed class ±d with positive squarefree d, coprimality of h and k gives gcd(d,k)=1 and d|(b−a). The absolute roots differ in square by k(b−a)/d. Enumerate each equal-parity factor pair of this positive integer, both signs, reconstruct h, test gcd(h,k)=1 and directly check the other offsets. No fourth shift passes; on every curve the three original negative pair-products are recovered. The 1,510,062 primitive pair trials include repeats across anchors. This is a denominator-bounded test on the specified finite input sets.
+
+The new branch-replacement test follows a different principle. Given a split cubic and six rational coordinates at which its values have the same nonzero square class, one may replace a root r by p if all six ratios (x_i−p)/(x_i−r) have the same nonzero square class. The new cubic carries the six marked points after a constant quadratic twist. One can next test all four rational branch-pole charts for a normalization with distinct positive integer slopes and inputs; a candidate requires direct evaluation of all six products. When the original marks are not all in a single Kummer class, retaining (x_i−r) in the denominator is essential. This is a proposed construction and does not assert the existence of an eligible p.
+
+Reproduce the completed tables with Python 3 and SymPy, and Node.js:
+
+```sh
+python -B recover_offsets.py > all-published-dn.json
+node published-dn.cjs published-dn.json 3 > radius3.jsonl
+node published-dn.cjs published-dn.json 5 > radius5.jsonl
+node published-dn.cjs all-published-dn.json 3 > all-radius3.jsonl
+python -B new_poles.py all-published-dn.json 96 > extra-poles-q96.jsonl
+```
+
+The group/normalization functions were copied unchanged from W10 commit 87fd680abe29f4977d5368c69b77446f91fce917, file `research/math-fleet/workers/w10/runs/20261204T2010Z-high-rank/exact-search-optimized.js`, blob 167c6e1c44c4814e2511478437186bd7d9c76a4f. All six source ordinates, their individual roots, rational halves, and the numerical scope of each test appear in the JSONL receipts. No solution of MO511399 is claimed.
