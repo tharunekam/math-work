@@ -132,7 +132,7 @@ jobs:
           mkdir -p "$dest"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ART_ID/zip" > "$RUNNER_TEMP/verified.zip"
           echo "$ART_SHA  $RUNNER_TEMP/verified.zip" | sha256sum -c -
-          unzip -q "$RUNNER_TEMP/verified.zip" -d "$dest"
+          unzip -oq "$RUNNER_TEMP/verified.zip" -d "$dest"
           git add -f -- "$dest"
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "W117: archive all 46 AP-only geometric exclusions on the original CNF and the 45-clause model equivalence"
