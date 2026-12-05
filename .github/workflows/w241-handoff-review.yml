@@ -1,0 +1,52 @@
+name: Reconcile the fleet's cash handoff census with current public filings
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths: ['.github/workflows/w241-handoff-review.yml', 'research/math-fleet/workers/w241/next-census/review_cash.py']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/next-census
+            research/math-fleet/workers/w241/publication/release/clean.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47544891795
+          github-token: ${{ github.token }}
+          name: w241-all-heads-0-5a806886be89859c4e63299cb756127adaeee240
+          path: heads
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47544709432
+          github-token: ${{ github.token }}
+          name: w241-cash-handoffs-workers-fb5767890f6b8609f7f6e6072103c45dd3568d14
+          path: workers
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47544709432
+          github-token: ${{ github.token }}
+          name: w241-cash-handoffs-fork-fb5767890f6b8609f7f6e6072103c45dd3568d14
+          path: fork
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: 47544991694
+          github-token: ${{ github.token }}
+          name: w241-cash-filing-paths-37b82f78235eba7132e3b3b2b06c29cfe168f7de
+          path: paths
+      - run: python3 research/math-fleet/workers/w241/next-census/review_cash.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w241-handoff-review-${{ github.sha }}
+          path: review/
+          if-no-files-found: warn
+          retention-days: 30
