@@ -1,0 +1,99 @@
+name: W249 exact Lean finite tags and label restrictions
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: ['.github/workflows/w249-finite-labels.yml']
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ee7cb540826961aa1402fcd80f46a0644f80ea9
+          persist-credentials: false
+          path: work
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w249/lemmas/
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          persist-credentials: false
+          path: formal
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          persist-credentials: false
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/mo-270482.lean
+      - name: Compile the registered statement and worker mathematics
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          mkdir results
+          git -C work rev-parse HEAD | tee results/work.sha
+          test "$(git -C work rev-parse HEAD)" = 9ee7cb540826961aa1402fcd80f46a0644f80ea9
+          test "$(git -C upstream rev-parse HEAD)" = 1a6e8d6854414ca4d7e83180524c68d3c143bbcf
+          test "$(git -C upstream rev-parse HEAD:statements/mo-270482.lean)" = 21affd4c5117ef605fa333e630a47c90f37c15d9
+          src="$root/work/research/math-fleet/workers/w249/lemmas"
+          test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          cd formal
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
+          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          mods="$RUNNER_TEMP/w249modules"
+          mkdir -p "$mods/OMAStatements"
+          cp "$root/upstream/statements/mo-270482.lean" "$mods/OMAStatements/S_mo_270482.lean"
+          export LEAN_PATH="$mods:$(lake env printenv LEAN_PATH)"
+          lean --root="$mods" -o "$mods/OMAStatements/S_mo_270482.olean" "$mods/OMAStatements/S_mo_270482.lean" > ../results/registered.log
+          bad=0
+          for name in HookModel CancelTag FiniteTableaux RowMajorTableau AlignedPerm SplitLabeling; do
+            cp "$src/$name.lean" "$mods/$name.lean"
+            sha256sum "$mods/$name.lean" >> ../results/source.sha256
+            printf 'lean --root=%s -o %s/%s.olean %s/%s.lean\n' "$mods" "$mods" "$name" "$mods" "$name" >> ../results/commands.txt
+            rc=0
+            lean --root="$mods" -o "$mods/$name.olean" "$mods/$name.lean" > "../results/$name.stdout" 2>&1 || rc=$?
+            cat "../results/$name.stdout"
+            echo "$rc" > "../results/$name.exit"
+            if test "$rc" -ne 0 || grep -Eq 'warning:|sorryAx' "../results/$name.stdout"; then bad=1; fi
+          done
+          cat > "$mods/VerifyAxioms.lean" <<'LEAN'
+          import CancelTag
+          import FiniteTableaux
+          import RowMajorTableau
+          import AlignedPerm
+          import SplitLabeling
+          #print axioms TableauFleet.cancelTag
+          #print axioms TableauFleet.finiteBoundedTableau
+          #print axioms TableauFleet.finiteStandardTableau
+          #print axioms TableauFleet.nonemptyBoundedTableau
+          #print axioms TableauFleet.nonemptyHookTabloid
+          #print axioms TableauFleet.nonemptyContentTabloid
+          #print axioms TableauFleet.rowMajorTableau
+          #print axioms TableauFleet.nonemptyStandardTableau
+          #print axioms TableauFleet.alignedPermEquiv
+          #print axioms TableauFleet.splitLabeling
+          LEAN
+          if test "$bad" -eq 0; then
+            lean --root="$mods" "$mods/VerifyAxioms.lean" | tee ../results/axioms.txt
+            ! grep -Eq 'warning:|sorryAx' ../results/axioms.txt
+          fi
+          echo "$bad" > ../results/exit
+          exit "$bad"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w249-finite-labels
+          path: results/
+          retention-days: 30
