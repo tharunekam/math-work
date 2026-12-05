@@ -8,7 +8,7 @@ import subprocess
 import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 
 OUT = Path("scouting")
 OUT.mkdir(exist_ok=True)
@@ -42,8 +42,12 @@ def get(url, payload=None):
                 return json.load(r)
         except HTTPError as err:
             if err.code not in (429,500,502,503,504) or attempt==2:
-                raise
+                reason = err.read().decode(errors="replace")[:300]
+                raise ValueError(f"{url.split('?')[0]} HTTP {err.code}: {reason}") from err
             time.sleep(int(err.headers.get("Retry-After","0")) or 3*(attempt+1))
+        except (URLError, TimeoutError):
+            if attempt == 2: raise
+            time.sleep(3*(attempt+1))
 
 def tree(repo, ref, *paths):
     rows={}
@@ -52,6 +56,24 @@ def tree(repo, ref, *paths):
             meta,path=raw.decode().split("\t",1)
             rows[path]=meta.split()[2]
     return rows
+
+TREE_CACHE={}
+def related_files(repo, ref):
+    found={}
+    for raw in git(repo,"ls-tree","-z",ref,"--","proofs","reductions").split(b"\0"):
+        if not raw:continue
+        meta,folder=raw.decode().split("\t",1)
+        tree_id=meta.split()[2]; key=(repo,folder,tree_id)
+        if key not in TREE_CACHE:
+            relevant={}
+            for line in git(repo,"ls-tree","-z",tree_id).split(b"\0"):
+                if not line:continue
+                desc,base=line.decode().split("\t",1)
+                path=folder+"/"+base
+                if possible_path(path):relevant[path]=desc.split()[2]
+            TREE_CACHE[key]=relevant
+        found.update(TREE_CACHE[key])
+    return found
 
 def refs(repo, prefix):
     raw=git(repo,"for-each-ref","--format=%(refname) %(objectname)",prefix).decode()
@@ -63,14 +85,17 @@ def site():
         data[service]={}
         for off in range(0,len(PATHS),15):
             batch=PATHS[off:off+15]
-            response=get("https://lefttosolve.com/api/"+service+"?"+urlencode({"view":"earliest","paths":",".join(batch)}))
+            params={"view":"earliest","paths":",".join(batch)}
+            if service=="pending":
+                params["by"]="tharunekam"
+            response=get("https://lefttosolve.com/api/"+service+"?"+urlencode(params))
             if not isinstance(response.get("earliest"),dict):
                 raise ValueError("missing live exact priority response")
             data[service].update(response["earliest"])
         put("priority-"+service,data[service])
     for target in TARGETS:
         detail=get("https://lefttosolve.com/api/problems/"+target)
-        board=get("https://lefttosolve.com/api/desk/board?"+urlencode({"problem":target}))
+        board=get("https://lefttosolve.com/api/desk/board?"+urlencode({"problem":target,"since":0}))
         put("desk-"+target,{"detail":detail,"board":board})
         print(target, "desk",json.dumps({"status":detail.get("status"),"team":board.get("team")}),flush=True)
     return data
@@ -106,7 +131,7 @@ def fork_refs():
     hits={}
     for ref,sha in b.items():
         if sha not in cache:
-            cache[sha]=tree("submission",sha,*PATHS)
+            cache[sha]=related_files("submission",sha)
         if cache[sha]:
             hits[ref]=cache[sha]
     put("fork-refs",{"heads":b,"hits":hits,"unique_tips":len(cache)})
@@ -118,12 +143,12 @@ def gql(query,variables):
         raise ValueError(str(answer["errors"])[:500])
     return answer["data"]
 
-def pull_files(owner, name):
+def pull_graphql(owner, name):
     now=dt.datetime.now(dt.timezone.utc)
     since=(now-dt.timedelta(hours=24)).isoformat().replace("+00:00","Z")
     all_matches=[]; totals={}
     query="""query($owner:String!,$repo:String!,$states:[PullRequestState!],$cursor:String){
-      repository(owner:$owner,name:$repo){pullRequests(states:$states,first:75,after:$cursor,
+      repository(owner:$owner,name:$repo){pullRequests(states:$states,first:15,after:$cursor,
       orderBy:{field:UPDATED_AT,direction:DESC}){pageInfo{hasNextPage endCursor}
       nodes{number url updatedAt mergedAt changedFiles files(first:8){
       totalCount pageInfo{hasNextPage endCursor} nodes{path changeType}}}}}}"""
@@ -146,7 +171,7 @@ def pull_files(owner, name):
                     files.extend(group["nodes"])
                 if len(files)!=pr["changedFiles"]:
                     raise ValueError("Incomplete changed-file listing for "+pr["url"])
-                hits=[r for r in files if r["path"] in PATHS]
+                hits=[r for r in files if possible_path(r["path"])]
                 if hits: all_matches.append({"pr":pr["url"],"state":state,"files":hits})
                 checked+=1
             if old or not page["pageInfo"]["hasNextPage"]:break
@@ -155,10 +180,57 @@ def pull_files(owner, name):
         put("pulls-"+owner,{"since":since,"counts":totals,"matches":all_matches})
     print("Pull request counts",owner,totals,flush=True)
 
+def possible_path(path):
+    if path in PATHS: return True
+    if "/" not in path: return False
+    folder,name=path.split("/",1)
+    if folder not in ("proofs","reductions") or not name.endswith(".lean"): return False
+    stem=name[:-5]
+    return any(stem==t or stem.startswith(t+".R") for t in TARGETS)
+
+def scan_pull_pages(owner,name):
+    api=f"https://api.github.com/repos/{owner}/{name}/pulls"
+    since=(dt.datetime.now(dt.timezone.utc)-dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    totals={}; matches=[]
+    for state in ("open","closed"):
+        page=1; count=0
+        while True:
+            rows=get(api+"?"+urlencode({"state":state,"per_page":100,"page":page,
+                                          "sort":"updated","direction":"desc"}))
+            if not isinstance(rows,list): raise ValueError("incomplete pull list")
+            finished=False
+            for pr in rows:
+                if state=="closed" and pr["updated_at"]<since:
+                    finished=True; break
+                if state=="closed" and (pr["merged_at"] or "")<since: continue
+                number=pr["number"]; files=[]; fp=1
+                while True:
+                    chunk=get(f"{api}/{number}/files?per_page=100&page={fp}")
+                    if not isinstance(chunk,list): raise ValueError("incomplete REST file list")
+                    files.extend(chunk)
+                    if len(chunk)<100: break
+                    if len(files)>=3000: raise ValueError("REST changed-file cap for "+pr["html_url"])
+                    fp+=1
+                hits=[x["filename"] for x in files if possible_path(x["filename"])]
+                if hits: matches.append({"pr":pr["html_url"],"state":state,"files":hits})
+                count+=1
+            totals[state]=count
+            put("pulls-rest-"+owner,{"since":since,"counts":totals,"matches":matches,"last_page":page})
+            if finished or len(rows)<100:break
+            page+=1
+    print("REST pull counts",owner,totals,flush=True)
+
+def pull_files(owner,name):
+    try:
+        return pull_graphql(owner,name)
+    except (OSError,ValueError) as exc:
+        print("Switching from GraphQL to REST for",owner,str(exc)[:500],flush=True)
+        return scan_pull_pages(owner,name)
+
 if __name__=="__main__":
     if not (OUT/"canonical.json").exists():
         put("canonical",{"commit":git("canonical","rev-parse","HEAD").decode().strip(),
-                         "files":tree("canonical","HEAD",*PATHS),"targets":TARGETS})
+                         "files":related_files("canonical","HEAD"),"targets":TARGETS})
     errors={}
     for label,job in (("site",site),("claims",claims),("fork",fork_refs),
                        ("fork-prs",lambda:pull_files("tharunekam","open-math-agents")),
