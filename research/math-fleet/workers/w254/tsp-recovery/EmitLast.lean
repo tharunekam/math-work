@@ -55,7 +55,6 @@ theorem final_output (tour : Bool) (w : Nat → Nat → ℝ) (o : EdgeOracle) (l
   by_cases eq : i=s.natReg 18
   · subst i
     simp
-  · have diff : s.natReg 5+i ≠ s.natReg 5+s.natReg 18 := by omega
-    simp [eq,diff]
+  · simp [eq]
 
 end OMA.TspRecovery
