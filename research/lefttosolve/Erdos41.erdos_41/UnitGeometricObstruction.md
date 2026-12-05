@@ -65,3 +65,15 @@ Multiplying (4) by A¹⁶⁺²ᴱ gives an entirely integer inequality. Its left
 The left side exceeds the right side by more than seven percent. The reported ratio margin in parts per million is the integer floor of 10⁶ times their difference divided by the right side, namely 71759. The left side has 8113 binary digits. This contradicts (4).
 
 Run `node verify_unit_geometric_scalar.mjs` to check all 161 instances of (3), the safe exponent bounds, H's required base inequality, and the final strict comparison. `UnitGeometricScalar.lean` supplies the matching kernel-checkable scalar source, including the indexed soundness theorem for every d≤160. A pinned kernel receipt is pending for this source. The finite smoothing argument and bin-count identities above remain to be compiled together as a single all-row Lean theorem. The exact value of the last realizable unit-cubic rank is unknown.
+
+## A uniform rank shell and logarithmic frequency
+
+The same terminal comparison proves more: its exact sides satisfy 107·upper<100·lower. Fix any positive integer t and write p=107, s=100, N=stn. Use the scaled rank endpoints K′ⱼ=stKⱼ and value endpoints T′ⱼ=p s²t³Tⱼ=(p/s)(K′ⱼ)³, with H′=T′ⱼ at j=J. All endpoints remain integers and H′≥N²q⁴ᴶ. If all selected ranks obey s·aᵢ≤p·i³, the rank and pair lower counts in the preceding proof scale using N in place of n. The model test sum remains at least N²a²U. The second moment of g now equals (p/s)N³(Jc+2), while the bracket from (1) is at most N(8Ja+16). For every pair of selected ranks in bins j and j+d the integer bound aᵢ+aₗ≤T′ⱼ+T′ⱼ₊𝒹 follows by multiplication by s. Applying the same one-sided test directly to these integer bin caps would give 100·lower≤107·upper. The new scalar comparison excludes this.
+
+Therefore every B₃ row extending to rank 100t·65⁸¹⁹² contains a rank i in
+
+    100t·64⁸¹⁹² < i ≤ 100t·65⁸¹⁹²
+
+such that 100aᵢ>107i³. This is a finite shell statement with no hypotheses at the omitted small ranks. It proves limsup aᵢ/i³≥107/100 for every infinite B₃ sequence by sending t to infinity. The independent pair-dependent continuum argument gives a larger threshold.
+
+For all sufficiently large integer m, take t=ceil(m/(100·64⁸¹⁹²)) and λ=(65/64)⁸¹⁹². The witness falls between m and 2λm. Monotonicity of the row and the exact inequality 106·1001³≤107·1000³ imply that every rank j from i through floor(1001i/1000) satisfies 100aⱼ>106j³. Hence each multiplicative block [m,4λm] contains a run occupying asymptotic logarithmic length at least log(1001/1000). Consecutive such blocks give a lower logarithmic density at least log(1001/1000)/log(4λ) for ranks with 100aⱼ>106j³. This last deduction uses the usual logarithmic density normalized by log X.

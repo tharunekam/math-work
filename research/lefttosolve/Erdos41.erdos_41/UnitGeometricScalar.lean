@@ -50,8 +50,17 @@ theorem smoothing : A^3≤B^4 := by decide +kernel
 /-- Exact final contradiction for the geometric rank-bin parameters. -/
 theorem separated : upper<lower := by decide +kernel
 
+/-- The same integer comparison has room for a 107/100 cubic cap. -/
+theorem shell_separated : 107*upper<100*lower := by decide +kernel
+
+/-- After a 107/100 violation, monotonicity preserves the 106/100
+violation on the indicated rank interval. -/
+theorem persistence_scale : 106*1001^3≤107*1000^3 := by decide +kernel
+
 end Erdos41.UnitGeometricScalar
 #print axioms Erdos41.UnitGeometricScalar.safe_all
 #print axioms Erdos41.UnitGeometricScalar.safe_of_le
 #print axioms Erdos41.UnitGeometricScalar.smoothing
 #print axioms Erdos41.UnitGeometricScalar.separated
+#print axioms Erdos41.UnitGeometricScalar.shell_separated
+#print axioms Erdos41.UnitGeometricScalar.persistence_scale
