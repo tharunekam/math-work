@@ -35,6 +35,11 @@ def search(n,atlas,solver,unknown_budget,node_budget,packing_budget,case_budget)
         remaining=unknown_budget-unknown.bit_count()
         if remaining<0:return
         if not todo:
+            if not unknown and len(cover)>=2:
+                boards=[atlas[rows[i]] for i in cover]
+                for size,tiles in boards:check_box(size,size,tiles)
+                assert sorted(t[0] for _,g in boards for t in g)==list(range(1,n+1))
+                answer=boards;return
             if len(cover)==0 or area<256 or unknown in tested:return
             s=isqrt(area)
             if s*s!=area or s%2 or s<=unknown.bit_length() or s>256:return
@@ -59,7 +64,7 @@ def search(n,atlas,solver,unknown_budget,node_budget,packing_budget,case_budget)
             j=r.bit_length()-1;high+=weights[j];r^=1<<j
         side=max(16,unknown.bit_length()+1,isqrt(max(area-1,0))+1)
         side+=side%2
-        if side*side>high:return
+        if unknown and side*side>high:return
         opts=0;best=len(rows)+1;selected=0;r=todo
         while r:
             # High labels break ties first, since they have least room for a
