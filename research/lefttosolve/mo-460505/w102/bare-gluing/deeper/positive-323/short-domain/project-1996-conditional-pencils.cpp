@@ -4,6 +4,7 @@
 #include <array>
 #include <cassert>
 #include <cstdint>
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <map>
@@ -60,6 +61,11 @@ int main(int argc,char**argv){
  for(size_t i=1;i<owners.size();i++)for(size_t j=0;j<i;j++){auto [f,w,q]=owners[i];auto [h,v,p]=owners[j];if(pencil.root(q)!=pencil.root(p))merge(K[N*f+sub(p,w)],K[N*h+sub(q,v)]);}
  }
  if(count!=43)throw runtime_error("uncovered line types");
+ if(const char* target=getenv("W102_CONDITIONAL_GROUPS_PATH")){
+  vector<uint32_t> minima(V,V),labels(V);
+  for(int i=0;i<V;i++){int a=global.root(K[i]);minima[a]=min(minima[a],(uint32_t)i);}
+  for(int i=0;i<V;i++)labels[i]=minima[global.root(K[i])];save(target,labels);
+ }
  vector<uint8_t> flags(V),physical(V),delta(mask.size());for(int k=0;k<V;k++)if(prior[k]){int i=global.root(k);flags[i]|=prior[k];if(flags[i]==3)throw runtime_error("incidence contradiction");}
  array<long long,7> stats{};
  for(int f=0;f<F;f++){if(f==2)continue;int r=N*f;Vec pos,outside;for(int x=0;x<N;x++){int c=K[r+x],v=flags[global.root(c)];physical[r+x]=v;
