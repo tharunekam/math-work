@@ -41,6 +41,12 @@ For \(2\times2\), \(H_r=3-b^r\), strictly increasing in both \(r\) and \(x\). Fo
 
 At the original law \(x=0\), the complete order classification is especially simple. The square \(2\times2\) increases at every order. Every \(2\times n\) with \(n>2\) increases from order one to order two and decreases strictly thereafter. Every board with \(m,n\ge3\) decreases at every order. For the last claim, each positive term of the criterion at \(r=1,y=1\) is \(4d/(1+d)^2\ge3/4\) for \(1/3\le d<1\). The thin-board calculation follows from the next formula, which gives \(y_1=\sqrt d<1\) and \(y_2=d^{1/3}+d^{2/3}>1\), because \(d\ge1/3>(2/3)^3\).
 
+At fixed order and normalized tilt, \(H_r(x)\) decreases strictly when either board dimension increases. This follows directly because \(d_j\) increases and \(u_j\) decreases with \(j\). The sharp dimension-uniform bounds at that fixed \((r,x)\) are
+\[
+ 1+b^r < H_r(x)\le3-b^r.
+\]
+The lower endpoint is approached when both dimensions diverge. The upper endpoint is attained exactly on \(2\times2\). Over all orders and tilts on boards with both sides at least three, the largest possible value is the \(3\times3\) supremum \(1+\frac43\sqrt{2/3}\). Over every board except \(2\times2\), the largest possible value is the \(2\times3\) supremum \(2+2/(3\sqrt3)\). Neither global supremum is attained at any finite tilt and order.
+
 ## Thin rectangles
 
 For \(2\times n\), \(n>2\), let \(z=d^{1/(r+1)}\). Solving the threshold equation gives
