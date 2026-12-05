@@ -61,6 +61,13 @@ theorem sumWeight_energy_eq_gapWeight_energy (a : G → ℝ) :
     _ = _ := by
       simp only [gapWeight, pow_two, Fintype.sum_prod_type, term,
         Finset.sum_mul, Finset.mul_sum]
+      apply Finset.sum_congr rfl
+      intro h _
+      apply Finset.sum_congr rfl
+      intro x _
+      apply Finset.sum_congr rfl
+      intro y _
+      ring
 
 /-- An arbitrary family of lags gives a certified lower bound; no counting
 of elements outside the selected family is needed. -/
