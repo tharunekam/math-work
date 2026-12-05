@@ -81,6 +81,10 @@ The orders at the only possible primes are as follows.
 
 Discard primes 2 and 5, which are coprime to every admissible denominator. The table is closed under taking the remaining prime factors of orders. Every listed prime greater than 3 occurs to at most the first power in the denominator: for non-Wieferich primes the available `k` is at most 1, so `2a≤t+k≤2`. At 487 one has `k=0, t=2`. At 3 the exponent is at most 4 if 487 occurs and at most 2 otherwise. The exact finite enumeration of the necessary valuation bounds gives 336 patterns, with 84, 84, 84, 42, and 42 patterns for exponents 0, 1, 2, 3, and 4 of the prime 3 respectively. One is the excluded pure denominator. The 335 remaining patterns specify arithmetic candidates only. Their least member is `3P=169794939` and their greatest is `121219256891674574271639`. The script `mixed-patterns.mjs` calculates the orders and enumeration directly.
 
+## Related W53 work
+
+The use of base-ten Wieferich primes, the descent along prime factors of multiplicative orders, and the particular closure through 56,598,313 also appear in W53's earlier treatment of fixed rational-polynomial templates with prescribed suffix-difference parity. Here the phase grid comes from a square denominator shared by an input word and its unrestricted cyclic absolute-difference word. [W53 parity and lifting](https://github.com/tharunekam/math-work/blob/6409cbd5198da6b55915efc5a964dddcf1741651/research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/parity-lift-20261205T002831Z/CHECKPOINT.md) · [W53 unit-difference counting argument](https://github.com/tharunekam/math-work/blob/6409cbd5198da6b55915efc5a964dddcf1741651/research/math-fleet/workers/w53/runs/20261204T2236Z-a087597/entropy-20261205T012649Z/CHECKPOINT.md).
+
 ## Replay
 
 Use Node.js with native BigInt support. Each script exits with an exception if its expected certificate changes.
