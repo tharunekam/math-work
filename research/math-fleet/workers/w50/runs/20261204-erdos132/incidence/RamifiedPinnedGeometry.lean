@@ -7,6 +7,7 @@ open Erdos132.PlanarGram Erdos132.IntrinsicGramAnchors
 
 variable {p : ℕ} [Fact p.Prime]
 
+omit [Fact p.Prime] in
 private theorem nonzero_of_odd {d : ℚ} (odd : Odd (padicValRat p d)) : d ≠ 0 := by
   rintro rfl
   obtain ⟨j,hj⟩ := odd
@@ -36,7 +37,8 @@ private theorem normalized_gram_zero (x y z w : Plane) (L : ℝ) (r a b c : ℚ)
         (L*(a : ℝ)) (L*(b : ℝ)) (L*(c : ℝ)) := by
     unfold reducedGram gramPolynomial
     push_cast
-    field_simp [nr'] <;> ring
+    field_simp [nr']
+    ring
   have zero := (mul_eq_zero.mp (algebra.trans m)).resolve_left (pow_ne_zero 3 (mul_ne_zero pos.ne' nr'))
   exact_mod_cast zero
 

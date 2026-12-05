@@ -119,6 +119,12 @@ def main(path, dest, packet):
             if module in shared and shared[module] != checksum:
                 raise ValueError(f"inconsistent checked source versions for module {module}")
             shared[module] = checksum
+    required_sources = json.loads((packet/"certificates/indexed-six-source-hashes.json").read_text())
+    if required_sources["patterns"] != 4835 or len(required_sources["source_sha256"]) != 617:
+        raise ValueError("incomplete independent source manifest")
+    for filename, sha in required_sources["source_sha256"].items():
+        if shared.get(filename) != sha:
+            raise ValueError(f"indexed obstruction source mismatch for {filename}")
     env = os.environ.copy()
     env["LEAN_PATH"] = os.pathsep.join([str(dest), *map(str, imports), env["LEAN_PATH"]])
     for name in ("RetainedRootAssembly", "NineTenComplete"):
