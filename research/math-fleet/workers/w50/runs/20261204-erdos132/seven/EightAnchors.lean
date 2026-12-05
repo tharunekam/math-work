@@ -8,10 +8,10 @@ namespace Erdos132.Seven
 open Erdos132.PlanarGram
 open scoped Classical
 
-/-- No four distinct codes of the unit rhombus can have all distances
-bounded by the diameter. The two compatible triples are the two arms. -/
 set_option maxRecDepth 32768 in
 set_option maxHeartbeats 4000000 in
+/-- No four distinct codes of the unit rhombus can have all distances
+bounded by the diameter. The two compatible triples are the two arms. -/
 theorem rhombus_no_four_codes :
     ∀ i j k l : Fin 6, i≠j → i≠k → i≠l → j≠k → j≠l → k≠l →
       rhombusNumerator i j≤48 → rhombusNumerator i k≤48 →
@@ -72,7 +72,7 @@ theorem centered_anchor_unique (o u v z t : Plane) {a : ℝ}
   have h := pair_residual o u v z t
   rw [hou,hov,huv,h0,h1,h2] at h
   simp only [residual,ipCode,sub_self,zero_pow (by decide : (2:ℕ)≠0),mul_zero,
-    zero_mul,sub_zero,zero_sub,neg_eq_zero] at h
+    zero_mul,zero_add,add_zero,sub_zero,zero_sub,neg_eq_zero] at h
   have hp : 0<4*a*a-(a+a-3*a)^2 := by nlinarith
   have hz : sqDist z t=0 := (mul_eq_zero.mp h).resolve_left hp.ne'
   exact dist_eq_zero.mp ((sq_eq_zero_iff).mp hz)
@@ -130,7 +130,7 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
   have ei : Function.Injective e := by
     intro i j h
     apply Fin.ext
-    exact congrArg Fin.val h
+    exact congrArg (fun k : Fin 4 => k.val) h
   let P := p ∘ e
   have Pi : Function.Injective P := pi.comp ei
   let lab (i j : Fin 4) : Bool := decide (sqDist (q i) (q j) ≠ a)
@@ -158,7 +158,8 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
     let Q := q ∘ σ
     have codes (i j : Fin 4) : sqDist (Q j) (p i)/a=1 ∨
         sqDist (Q j) (p i)/a=3 ∨ sqDist (Q j) (p i)/a=y := by
-      change sqDist (q (σ j)) (p i)/a=1 ∨ _ ∨ _
+      change sqDist (q (σ j)) (p i)/a=1 ∨
+        sqDist (q (σ j)) (p i)/a=3 ∨ sqDist (q (σ j)) (p i)/a=y
       rcases crossing i (σ j) with h|h|h
       · exact Or.inl (by rw [h,div_self ha.ne'])
       · exact Or.inr (Or.inl (by rw [h,h3,mul_comm a 3,mul_div_cancel_right₀ _ ha.ne']))
@@ -174,9 +175,9 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
       apply unit_rhombus_eight_impossible (N (Q 0)) (N (Q 1)) (N (Q 2)) (N (Q 3))
         (N ∘ p) ((normalizePlane_injective ha).comp pi) hy3
         (unit h01) (unit h02) (unit h12) (unit h03) (unit h13)
-        (norm (by simpa only [mul_comm] using h23))
+        (norm (h23.trans (mul_comm 3 a)))
       · intro i z hz
-        simp only [List.mem_cons,List.mem_singleton] at hz
+        simp only [List.mem_cons,List.not_mem_nil,or_false] at hz
         obtain ⟨j,hj⟩ : ∃ j : Fin 4, N (Q j)=z := by
           rcases hz with h|h|h|h
           · exact ⟨0,h.symm⟩
@@ -184,7 +185,9 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
           · exact ⟨2,h.symm⟩
           · exact ⟨3,h.symm⟩
         rw [← hj]
-        change sqDist (normalizePlane a (Q j)) (normalizePlane a (p i))=1 ∨ _ ∨ _
+        change sqDist (normalizePlane a (Q j)) (normalizePlane a (p i))=1 ∨
+          sqDist (normalizePlane a (Q j)) (normalizePlane a (p i))=3 ∨
+          sqDist (normalizePlane a (Q j)) (normalizePlane a (p i))=y
         simp only [sqDist_normalize a ha.le]
         exact codes i j
       · intro i j ne
@@ -195,7 +198,7 @@ theorem four_anchor_eight_impossible (q p : Fin 4 → Plane)
     · apply centered_eight_impossible (Q 0) (Q 1) (Q 2) (Q 3) p pi ha hy3
         h01 h02 h03 h12 h13 h23
       intro i z hz
-      simp only [List.mem_cons,List.mem_singleton] at hz
+      simp only [List.mem_cons,List.not_mem_nil,or_false] at hz
       rcases hz with h|h|h|h
       · simpa only [h] using codes i 0
       · simpa only [h] using codes i 1
