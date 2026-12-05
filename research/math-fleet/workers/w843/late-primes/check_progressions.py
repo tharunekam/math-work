@@ -24,6 +24,7 @@ def main():
             "survivor_pair_at_four_times", "next_prime_bound_four_times"]),
         "WheelComponent": ("Fleet687.Progression", ["survivor_diameter_of_block", "survivor_diameter_six_times",
             "next_prime_bound_six_times"]),
+        "PacketTransfer": ("Fleet687.Progression", ["translate_sieve_packet", "next_prime_bound_of_packet"]),
     }
     for name, (namespace, theorems) in modules.items():
         source, artifact = src / (name+".lean"), report / (name+".olean")
