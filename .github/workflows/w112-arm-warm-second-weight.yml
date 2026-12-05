@@ -1,4 +1,4 @@
-name: W112 ARM pinned original-mesh graph cluster verifier
+name: W112 ARM bounded stopping-family verifier
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"GraphCore":["StoppingComponents"],"GraphCoreLayers":["GraphCore"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","GraphCore","GraphCoreLayers","ComponentBasis"}
-          exports={"GraphCoreLayers":["descend","extend_target_layer"],"GraphCore":["detect_old_ridge","no_rank_two_core","extend_of_graph_components"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"TwoBlockShadow":[],"TwoMissingRidges":[],"QuantitativeLower":["TwoMissingRidges"],"QuadraticLower":["QuantitativeLower"],"StoppingShadows":["StoppingFamilies","TwoBlockShadow","QuadraticLower"],"ThreeDensity":["StoppingFamilies"],"ThreeBlockShadow":[],"ThreeBlockH1":["ThreeDensity","ThreeBlockShadow","StoppingShadows"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","TwoBlockShadow","QuadraticLower","StoppingShadows","ThreeDensity","ThreeBlockShadow","ThreeBlockH1"}
+          exports={"ThreeDensity":["count_of_maximal"],"ThreeBlockShadow":["shadow_bound"],"ThreeBlockH1":["upper_bound","maximal_lower_counts","extend_lower_of_shadow_bounds"],"BinarySecondWeight":["classification"],"StoppingFamilies":["star_of_small","missing_count_of_maximal","extend_layer_of_few_missing"],"TwoBlockShadow":["shadow_bound"],"StoppingShadows":["upper_bound","maximal_lower_counts","extend_lower_of_shadow_bounds"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
