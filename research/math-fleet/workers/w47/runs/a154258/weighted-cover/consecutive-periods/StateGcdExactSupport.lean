@@ -71,10 +71,7 @@ theorem prime_dvd_stripSupport_iff {x y p : ℕ} (hx : 0 < x) (hp : p.Prime) :
     refine ⟨px, ?_⟩
     rintro ⟨z, hz⟩
     let v := x.factorization p
-    have vle : v ≤ x := by
-      calc
-        v ≤ p*v := Nat.le_mul_of_pos_left _ hp.pos
-        _ ≤ x := Nat.mul_factorization_le
+    have vle : v ≤ x := (Nat.factorization_lt p hx.ne').le
     have hpow : p^v ∣ y^x := by
       rw [hz, mul_pow]
       exact (pow_dvd_pow p vle).trans (dvd_mul_right _ _)
