@@ -7,10 +7,10 @@
   ],
   "worker": "w105",
   "status": "IN_PROGRESS",
-  "run_id": "sun-four-squares-continuation-20261205",
-  "operations_claim": "63720563d9f4dc197c38569c1e19d87f4c1f6526",
-  "generation": 13,
-  "prior_checkpoint": "3edfc5fa0fd32a3a91737c693cbc435a32b6f35b",
+  "run_id": "w105-sun-full-proof-20261205t0804z",
+  "operations_claim": "993ff4c3d8db2b985f75b6ef0283beba119a5fdf",
+  "generation": 14,
+  "prior_checkpoint": "757a03129f5aae1f788ee5e2979d4940f141a4a6",
   "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "lean": "4.33.1",
   "root_verified": false,
@@ -23,15 +23,28 @@
     "offset_height": "offset/large-offsets.md improves the lower bound on necessary offsets along a sequence of represented integers. This is a paper proof with independent mathematical review.",
     "rotation_height": "rotations/finite-rotations.md, rotations/rotation-height.md and rotations/comparable-coordinates.md analyze limitations of rational rotations starting from particular non-admissible representations of already represented numbers. The finite examples have independent enumeration checks.",
     "progression": "progression/lean/ProgressionResult.lean establishes the exact six-witness predicate for all 6,905 n in [2^49,2^50) congruent to 20,979,465,583 modulo 81,522,374,472. The Lean 4.33.1 kernel checked the 108 witness groups and the index coverage. progression/lean/lean-receipt.json records the commands, input hashes and the two standard axioms propext and Quot.sound. progression/verify.py independently verifies the complete witness table, the optimized five-prime sieve and the largest minimum restricted offset of 390,626.",
-    "dyadic": "rotations/DyadicRows.lean proves that a dyadic unit row giving an integral coordinate on a four-square shell of odd norm must be a signed coordinate axis. See rotations/dyadic-kernel-receipt.json."
+    "dyadic": "rotations/DyadicRows.lean proves that a dyadic unit row giving an integral coordinate on a four-square shell of odd norm must be a signed coordinate axis. See rotations/dyadic-kernel-receipt.json.",
+    "generation_14": {
+      "local": "Every positive input is representable modulo every modulus with at most 85 distinct primes p>3 congruent to 3 modulo 4 whose square divides the modulus. In particular all moduli below 2.37e429 work. Calculation-assisted paper proof with exact rational arithmetic and two independent enumeration algorithms.",
+      "density": "For every fixed modulus and every admissible residue class, exact Sun-represented integers in that class have positive lower density, even with the first restricted root and dyadic exponent of the second fixed from the local witness. For 6m sqrt(X) ≤ H ≤ X the number in [X,X+H] is at least a class-dependent positive constant times H²/X for all sufficiently large X. Independently reviewed paper proof.",
+      "uniform": "Lean 4.33.1 and leanchecker verified the construction and explicit error bound for all n≥2. The companion paper derives g(n) ≪ n^(1/4)/(log(2n))^0.31.",
+      "motion": "A represented integer 25000200000631000932000543 admits no exact representation with both free coordinates lying within 1000002 of their greedy centers. Two integer implementations, Lean and leanchecker verify the full finite instance. The accompanying uniform-gaps paper proves an infinite sequence of represented examples with necessary displacement at least c n^(1/4)/(log n)^2.",
+      "selector_failure": "At n=3486794951 the canonical selector with maximal k=1 and b=0 fails, including the exceptional pure slice. The whole n−1 has no ternary solution. Taking the first root 3 gives 3²+25²+8691²+58406²=n. A prime-valuation certificate and independent exhaustive scan agree.",
+      "split_five": "An all-input equivalence strips maximal powers of 25 and reduces each ternary case to its core or a pure dyadic slice. A constructive exact family covers every (2^a 3^b)^2+5^j(t²+5·4^c). A canonical-predicate audit and independent Lean replay check the equivalence and this family. The general quadratic orbits for both restricted primes compiled and passed independent kernel replay. The single-digit 5-adic parity reduction and exponent selection bound are paper corollaries."
+    }
   },
-  "remaining": "For every n>1, produce an allowed offset leaving a binary norm, or prove a genuine counterexample. The large-offset witness does have a representation, and the rotation obstructions constrain specific construction methods. There is no official root-checker verdict.",
-  "next_research": "In the residue-seven class use the three exact offset families and the 3-adic restrictions to study the lower tail of the number of binary-norm residuals on the full allowable exponent range. Any uniform height truncation or fixed-height rotation argument must respect the recorded obstructions.",
+  "remaining": "For each specific n>1 construct an allowed restricted offset whose residual is a nonnegative sum of two squares, or give one certified counterexample. The density and congruence theorems allow individual integer exceptions. The error bound allows positive error.",
+  "next_research": [
+    "Exploit the exact decomposition n−(2^a3^b)^2=25^k m. For inputs congruent to 1 or 4 modulo 5 use the selector to shrink a ternary target, then prove that at least one resulting core or pure dyadic slice works for each individual n. At n=3486794951 the entire chosen first-root branch fails. A selection rule must choose a different first root in such cases.",
+    "Try a genuinely pointwise lower bound for the number of binary-norm residuals across both unrestricted exponent ranges, particularly the 7 modulo 8 class. The existing progression second moment counts integers across an interval and cannot be directly specialized to a single n.",
+    "Before any root filing, check current claims and earlier signed or pending proof paths. Run the unmodified official checker on the exact upstream goal and file a verified complete proof or counterexample only."
+  ],
   "upstream_target_path": "proofs/OeisA308734.conjecture.lean",
   "verified_source_commits": {
     "helper_theorems_and_offset_witness": "441c0f068a4487b125f453ff7bc11c4ef8cb3aa5",
     "progression_witness_plaintext": "1b58645618fbaa2dcc390dba6a83c038f34dc88a",
-    "progression_proof_and_receipt": "9734ef72e23921ba97281c2c8477558925fe489b"
+    "progression_proof_and_receipt": "9734ef72e23921ba97281c2c8477558925fe489b",
+    "generation_14_sources": "af3c3ff0bab4e942b3672890efef3d67dbe0436d"
   },
   "verification": {
     "helpers": {
@@ -62,12 +75,19 @@
         0,
         0
       ]
+    },
+    "generation_14": {
+      "source_head": "af3c3ff0bab4e942b3672890efef3d67dbe0436d",
+      "manifest": "runs/20261205T0804Z/STATE.json",
+      "replay": "runs/20261205T0804Z/verification/published-replay.json",
+      "scope": "Partial results only. Root remains open."
     }
   },
   "claim_registry": {
     "branch": "agent-operations",
     "path": "research/agent-operations/CONTROL.json",
     "task": "lefttosolve:OeisA308734.conjecture",
-    "generation": 13
-  }
+    "generation": 14
+  },
+  "latest_continuation": "runs/20261205T0804Z/STATE.json"
 }
