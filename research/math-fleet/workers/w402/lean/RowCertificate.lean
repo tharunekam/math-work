@@ -117,7 +117,7 @@ theorem row_sound {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad
     have checkedOld := old j (List.mem_range.mpr hj)
     exact act next _ (checkedOld.resolve_left (by simp [diff, unused]))
   · intro room ys next
-    exact act next _ (fresh.resolve_left (by omega))
+    exact act next _ (fresh.resolve_left (Nat.not_le_of_lt room))
 
 theorem conclude {V : Type*} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj]
     {bound : ℕ} (M : Finset V) (many : 3 ≤ Fintype.card V) (cap : Fintype.card V ≤ bound)
