@@ -28,7 +28,7 @@ if __name__=='__main__':
     roster=a.source/'order18-485-masks.gz';raw=gzip.decompress(roster.read_bytes())
     assert len(raw)==823*102 and hashlib.sha256(raw).hexdigest()=='c8d03e2005eed1fcc5617f7c6305da317696f1e072eac743dc8cdcba59426257'
     a.out.mkdir(parents=True,exist_ok=True)
-    rows=list(range(128+a.shard,823,a.shards));records=[];unresolved=[]
+    rows=list(range(55+a.shard,823,a.shards));records=[];unresolved=[]
     for row in rows:
         try:records.append(run(row,a.source,roster,a.out,a.seconds))
         except (subprocess.SubprocessError,AssertionError,ValueError,OSError) as e:

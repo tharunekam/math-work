@@ -23,8 +23,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 220
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w67/order19-574-links/
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nineteen/order18-485-masks.gz
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nineteen/one_link_local_tree.py
+            /research/math-fleet/workers/w67/runs/w67-712-r47483022840/computations/nineteen/verify_one_link_tree.py
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
       - id: config
@@ -34,12 +42,12 @@ jobs:
           import os,json
           from pathlib import Path
           q=json.loads((Path(os.environ['TASK'])/'request.json').read_bytes())
-          assert q['scope']==[128,823] and q['shards']==24
+          assert q['scope']==[55,823] and q['shards']==24
           v=q['restore'];assert type(v) is int and v>=0
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:print(f'restore={v}',file=f)
           PY
       - if: steps.config.outputs.restore != '0'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           github-token: ${{ github.token }}
           run-id: ${{ steps.config.outputs.restore }}
@@ -50,7 +58,7 @@ jobs:
           python -m pip install --disable-pip-version-check numpy==2.3.5 scipy==1.17.0
           python "$TASK/replay_shard.py" "$ROOT" records --shard ${{ matrix.shard }}
       - if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w67-19-574-485-${{ matrix.shard }}
           path: records/
