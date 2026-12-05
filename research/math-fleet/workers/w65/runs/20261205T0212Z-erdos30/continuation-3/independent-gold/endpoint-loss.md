@@ -27,4 +27,14 @@ A specified omitted label can account for at most $2q-1$ distinct charged residu
 
 In particular the average mandatory omission is at least $(1/4608-o(1))q$. Since $B(a,b)\le V/16+1$, its mean implies that at least $1/400$ of the phase pairs satisfy $B(a,b)\ge V/5000$ for all sufficiently large $q$. For these phases the missing-label count is at least $V/[5000(2q-1)]\ge q/10000$. This proves the assertion.
 
-The result concerns a positive proportion of coherent phases and windows of exactly $V$ sites. Optimizing both phases could select a different pair. Allowing independently chosen phases for all four pieces or longer windows also changes the counting problem. The uniform Erdős 30 estimate remains open.
+## The natural square target and arbitrary physical placement
+
+The proof only used the two typed residue pools and the full physical diameter. In fact it bounds **every** Sidon subset of $[0,4V-1]$ with residues in $(b+D)\cup(b+a+E)$, irrespective of window assignments. To apply it when two types can represent the same mark, first assign that physical mark to just one available type. Choosing one occurrence per retained typed label then gives distinct physical points. If a directed difference of residue $r$ were $r-4V$, the two integer representatives would have period indices differing by at most three. Their base representatives would have to differ by $r-V$. This is exactly what the charged residue excludes.
+
+For the natural target $[0,4(q+2)^2-1]$, retain its first $4V$ sites. The discarded strip has $s=16q+20$ sites. If it contains $k$ marks, their $\binom{k}{2}$ positive differences must fit into $s-1$ integers, giving $k\le 1+\sqrt{2s}$. Therefore the same positive proportion of phase pairs imposes a total upper bound
+
+$$
+2q-q/10000+4+\sqrt{32q+40}\le 2q-q/20000
+$$
+
+for all sufficiently large $q$. This applies to four windows of $(q+2)^2$ sites or any other physical placement inside the target with the stated two residue pools. More generally, adding $o(q^2)$ sites at the end adds $o(q)$ possible marks. The phases excluded here have positive density. The existence of a good exceptional pair of phases, the use of four independent phases, and the uniform Erdős 30 estimate remain open.
