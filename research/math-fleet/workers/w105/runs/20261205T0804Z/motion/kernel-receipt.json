@@ -1,0 +1,51 @@
+{
+  "scope": "Fixed represented integer and inclusive box with no eligible representation, certified by core Lean.",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "LEAN_PATH": "cycle2/sun-motion",
+  "PATH_prefix": "lean-runtime/bin",
+  "sha256": {
+    "LargeMotion.lean": "6f27ac9260027bea338c02cad22af5d3efba877b3b56e6654893990bdde1dc25",
+    "LargeMotion.olean": "9c2a8b9f52ea18d3fef9c313a9649cc1bd22ddc192457643fc0b35db9be96b58",
+    "Replay.lean": "8350bfb6b39a164c3e9cfe6a31c2fadc39b61b2f482fa91e84663a681ac2e036",
+    "independent.py": "25f32c77699107ca776c064084869c129d79028a3cea224ff23e0d28cb818e04",
+    "receipt.json": "7633652a6470c54226265e0e5532382482e14d0eb3611d67df6d07d1fece86a7"
+  },
+  "runs": [
+    {
+      "command": [
+        "lean-runtime/bin/lean",
+        "-s",
+        "131072",
+        "-j",
+        "2",
+        "--json",
+        "-o",
+        "cycle2/sun-motion/LargeMotion.olean",
+        "cycle2/sun-motion/LargeMotion.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean-runtime/bin/lean",
+        "-j",
+        "1",
+        "cycle2/sun-motion/Replay.lean"
+      ],
+      "exit_code": 0,
+      "stdout": "'SunLargeMotion.no_representation_in_box' depends on axioms: [propext, Quot.sound]\n'SunLargeMotion.represented_large_case' does not depend on any axioms\n'SunLargeMotion.centers_large_case' does not depend on any axioms\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean-runtime/bin/leanchecker",
+        "LargeMotion"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}
