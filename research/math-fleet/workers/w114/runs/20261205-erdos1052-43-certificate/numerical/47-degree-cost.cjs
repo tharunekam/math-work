@@ -25,6 +25,7 @@ function classOf(q){
  qCache.set(q,ca);return ca;
 }
 const corpusPath=process.env.W114_HINT_CORPUS,keys=new Map();
+const leap=process.env.W114_SKIP_THREE==="1";
 const a={};function add(k,n=1){a[k]=(a[k]||0)+n;}
 function aligned(bound,v){
  if(v>=bound)return v;
@@ -81,7 +82,9 @@ function model(st,w,native,tag,mode){
  function subsets(i,p,mask,count,out,type){
    add(type+".tree");
    if(i===n){if(type==="recover"&&count===0)return;add(type+".groups");
-     const q=aligned(type==="recover"?z+1n:b+2n,2n*p)-1n;
+     let q=aligned(type==="recover"?z+1n:b+2n,2n*p)-1n;
+     if(leap&&q%3n===0n){q=2n*q+1n;add(type+".initial_three_skipped");}
+     if(leap&&q%3n!==1n)throw Error("Group containing a factor of three");
      if(q>H||(type==="recover"&&cap<=BigInt(count)*lo*(q-1n)))return;
      out.push({q,mask,count});return;
    }
@@ -92,8 +95,8 @@ function model(st,w,native,tag,mode){
    let s=[];subsets(0,1n,0,0,s,"seek");s.sort((x,y)=>x.q<y.q?-1:1);let base=0,qi=0,buf=[],deg=tag-2;
    while(deg>0){let q;
      if(qi>=buf.length||(base<s.length&&s[base].q<=buf[qi]))q=s[base++].q;else q=buf[qi++];
-     add("seek.pop");if(2n*q+1n<=H)buf.push(2n*q+1n);
-     if(!excluded.has(q)&&good(q,"seek"))deg--;
+     add("seek.pop");const following=leap?4n*q+3n:2n*q+1n;if(following<=H)buf.push(following);
+     if(!excluded.has(q)&&good(q,"seek")){deg--;if(!deg&&z!==q+1n)throw Error("Recovered degree cutoff differs");}
    }
    add("seek.nth_rows");
  }
@@ -105,7 +108,7 @@ function model(st,w,native,tag,mode){
      if(qi>=buf.length||(base<arr.length&&arr[base].q<=buf[qi].q))g=arr[base++];else g=buf[qi++];
      add("recover.pop");let sum=0n;for(let i=0;i<n;i++)if(g.mask&(1<<i))sum+=p[i];
      if(cap<=sum*(g.q-1n))continue;
-     if(!good(g.q,"recover")){const q=2n*g.q+1n;if(q<=H)buf.push({...g,q});}
+     if(!good(g.q,"recover")){const q=leap?4n*g.q+3n:2n*g.q+1n;if(q<=H)buf.push({...g,q});}
      else{
        const active=[];for(let i=0;i<n;i++)if(g.mask&(1<<i))active.push(i);
        const need=ceil(cap,g.q-1n),unit=ceil(need,BigInt(g.count));
