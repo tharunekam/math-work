@@ -98,9 +98,51 @@ theorem root_without_empty_faces :
   have hdim' := mul_lt_mul_of_pos_right hdim hp
   nlinarith only [hs, hsquare, hdim']
 
+/-- The remaining regime has a positive proportion of entirely empty squares. -/
+def DenseEmptyObligation : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in Filter.atTop, ∀ H : SimpleGraph (Fin n → Bool),
+    H ≤ hypercube n →
+    (1 / 2 + ε) * n * 2 ^ (n - 1 : ℕ) ≤ (H.edgeSet.ncard : ℝ) →
+    2 * ε ^ 2 * (n : ℝ) ^ 2 * (2 : ℝ) ^ n ≤ (emptyCount H : ℝ) →
+    cycleGraph 4 ⊑ H
+
+/-- This reduction has the exact original target. A fixed positive density excess
+in a square-free graph forces a quadratic-scale rooted empty-face count. -/
+theorem reduce_to_many_empty_faces (remaining : DenseEmptyObligation) :
+    type_of% @Erdos86.erdos_86 := by
+  intro ε hε
+  have heps : 0 < 2 * ε ^ 2 := by positivity
+  obtain ⟨N, hN⟩ := exists_nat_gt (1 / (2 * ε ^ 2))
+  filter_upwards [Filter.eventually_ge_atTop (N + 1), remaining ε hε] with n hn hcase
+  intro H hH he
+  by_contra hf
+  have hp : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+  have hd : (1 : ℝ) < (n : ℝ) * (2 * ε ^ 2) :=
+    (div_lt_iff₀ heps).mp (hN.trans_le (by exact_mod_cast (show N ≤ n by omega)))
+  have hn1 : n - 1 + 1 = n := by omega
+  have hpow : (2 : ℝ) ^ n = 2 ^ (n - 1) * 2 := by
+    conv_lhs => rw [← hn1]
+    rw [pow_succ]
+  have hdegree : (1 / 2 + ε) * (n : ℝ) ≤ meanDegree H := by
+    unfold meanDegree
+    apply (le_div_iff₀ (by positivity)).mpr
+    rw [hpow]
+    linarith only [he]
+  have hdiff : ε * n ≤ meanDegree H - (n : ℝ) / 2 := by linarith
+  have hsq := mul_self_le_mul_self (show 0 ≤ ε * (n : ℝ) by positivity) hdiff
+  have hsize := mul_lt_mul_of_pos_right hd hp
+  have hl : 2 * ε ^ 2 * (n : ℝ) ^ 2 + n ≤ 4 * (meanDegree H - (n : ℝ) / 2) ^ 2 := by
+    nlinarith only [hsize, hsq]
+  have hscaled := mul_le_mul_of_nonneg_right hl (show 0 ≤ (2 : ℝ) ^ n by positivity)
+  have hb := empty_square_bound H hH hf
+  apply hf (hcase H hH he ?_)
+  linarith only [hscaled, hb]
+
 end MathFleet.W58.EmptySquare
 
 #print axioms MathFleet.W58.EmptySquare.empty_square_bound
 #print axioms MathFleet.W58.EmptySquare.no_empty_square_bound
 
 #print axioms MathFleet.W58.EmptySquare.root_without_empty_faces
+
+#print axioms MathFleet.W58.EmptySquare.reduce_to_many_empty_faces
