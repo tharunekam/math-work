@@ -1,0 +1,61 @@
+name: Read the full current upstream roster and verify the ordinal-prize paths natively
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths:
+      - 'research/math-fleet/workers/w840/priority/erdos601-upstream.py'
+      - '.github/workflows/w840-cash-ordinal-paths.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  roster:
+    runs-on: macos-15
+    timeout-minutes: 110
+    steps:
+      - name: Read the candidate-specific evidence collector
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Read every open PR and each merge in the past twenty-four hours
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I -u research/math-fleet/workers/w840/priority/erdos601-upstream.py roster
+      - name: Preserve the immutable PR identities and complete chronological coverage
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prize-601-live-roster
+          path: prize-601-evidence/
+          retention-days: 30
+  inspect:
+    needs: roster
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    timeout-minutes: 240
+    steps:
+      - name: Read the audited tree traversal
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w840/priority
+      - name: Restore the exact roster of GitHub pull request heads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" -R "$GITHUB_REPOSITORY" -n prize-601-live-roster -D roster
+      - name: Verify commit objects and proofs, reductions, and statements trees
+        env:
+          SHARD: ${{ matrix.shard }}
+          GROUPS_TOTAL: '8'
+        run: python3 -I -u research/math-fleet/workers/w840/priority/erdos601-upstream.py physical
+      - name: Preserve verified native Git objects, physical matches and missing sets
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: prize-601-native-paths-${{ matrix.shard }}
+          path: prize-601-evidence/
+          retention-days: 30
