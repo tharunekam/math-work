@@ -1,0 +1,66 @@
+name: Perfect matching leave spectrum
+on:
+  push:
+    branches: [research/w103-matching-spectral-20261205]
+    paths:
+      - '.github/workflows/w103-matching-spectral.yml'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/MatchingSpectral.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/MatchingCubic.lean'
+      - 'research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/factor-h2/excess-spectral/check_matching_spectral.py'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PACKET_ROOT: ${{ github.workspace }}/evidence/research/lefttosolve/Erdos552.erdos_552.parts.ii/w103
+      RESULT: ${{ github.workspace }}/result
+      BUILD: ${{ github.workspace }}/build
+      ELAN_HOME: ${{ github.workspace }}/runtime/elan
+    steps:
+      - name: Check out research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Check out the selected mathlib revision
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: leanprover-community/mathlib4
+          ref: 0df444a360eaa60ab8c11dca51a86af692955474
+          path: mathlib
+          persist-credentials: false
+      - name: Check the finite theorem in the pinned Mathlib project
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RESULT" "$BUILD"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$ELAN_HOME/bin:$PATH"
+          cd mathlib
+          test "$(git rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          driver="$PACKET_ROOT/factor-h2/excess-spectral/check_matching_spectral.py"
+          python3 -I "$driver" --imports > "$RESULT/cache-roots.txt"
+          mapfile -t roots < "$RESULT/cache-roots.txt"
+          test "${#roots[@]}" -gt 0
+          lake exe cache get "${roots[@]}"
+          lean --version | tee "$RESULT/lean-version.txt"
+          lake env python3 -I "$driver"
+      - name: Preserve the complete compiler output
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: matching-spectral-${{ github.sha }}-${{ github.run_attempt }}
+          path: result/
+          retention-days: 30
+          if-no-files-found: error
