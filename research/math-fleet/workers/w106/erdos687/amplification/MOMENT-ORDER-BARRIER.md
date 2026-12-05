@@ -12,7 +12,11 @@ $$
  \qquad(0\le\ell\le d).
 $$
 
-Consequently any certificate that forces the strict R5 test using only the period, the occupancy ceiling and the initial sequence of aggregate binomial moments requires at least $(2s-o(1))x/\log x$ moments, in the sense of a lower limit. The competing histogram satisfies those numerical constraints. A sieve proof can also use the positions of survivors, their simultaneous congruences, or other arithmetic information. The strict inequality for the actual primorial windows remains open.
+Let $d_{\min}(x,s)$ be the least degree at which the period, the attained maximum and the initial binomial moments force the strict R5 test among nonnegative integer histograms. Set $d_{\min}(x,s)=+\infty$ if no degree does so. The theorem and the prime number theorem give
+$
+ \liminf_{x\to\infty}\frac{d_{\min}(x,s)}{\pi(x)}\ \ge\ 2s .
+$
+Here $\pi(x)$ counts primes up to $x$. For $s=2$ the lower limit is at least four. The same obstruction applies if the maximum is only supplied as a ceiling, or if the parities of all individual bins are also supplied. A sieve proof can also use the positions of survivors, their simultaneous congruences, or other arithmetic information. The strict inequality for the actual primorial windows remains open.
 
 The [finite moment census](../frequencies/occupancy/through101/MOMENT-DEPTH.md) solves the corresponding sufficiency question exactly for the passing tests through $X=101$. The theorem here is asymptotic and uses no entries from that census.
 
@@ -118,9 +122,20 @@ For the eventual even lengths $X$, reflection of a start $a$ to $-a-(X-1)$ (usin
 
 ### A smaller second-order term
 
-One can refine the cost to $\tfrac d2\log(X/d)+O(d+\log X)$ by choosing a more typical old count. Put $\rho=\varphi(N)/N$. At distance $t>0$ the probability that both sites survive is at most $\rho^2 t/\varphi(t)$. At primes dividing $t$ the ratio to the product of the single-site probabilities is $1/(1-1/p)$. At other primes it is at most one. The elementary divisor expansion gives
+One can refine the cost to $\tfrac d2\log(X/d)+O(d+\log X)$ by choosing a more typical old count. Put $\rho=\varphi(N)/N$. At distance $t>0$ the probability that both sites survive is at most $\rho^2 t/\varphi(t)$. At prime divisors of $N$ that divide $t$, the ratio to the product of the single-site probabilities is $1/(1-1/p)$. At other primes it is at most one. The elementary divisor expansion gives
 $
  \sum_{t\le X}\frac{t}{\varphi(t)}
  \le X\prod_p\left(1+\frac1{p(p-1)}\right)\le eX .
 $
 The last inequality uses $\sum_{n\ge2}1/[n(n-1)]=1$. Thus the old count $Y$ has $\mathbb E Y^2\le\mu+2e\mu^2$. By Cauchy–Schwarz, $\Pr(Y\ge\mu/2)\ge\mu^2/(4\mathbb E Y^2)$. Markov's inequality bounds $\Pr(Y>64\mu)$ by $1/64$. For $\mu\ge1$ the difference is a positive absolute constant. Some integer $k$ between $\mu/2$ and $64\mu$ therefore has old-bin mass $\gg1/\mu$. Use this bin in the same proof. Because $\tau\le1/4$, the old and full-sieve means differ by a bounded factor, giving $\mu\asymp X/\log X$. It follows that $kX/(Md)\ll X/d$, which gives the stated refinement.
+
+## Reproducing the finite checks
+
+Run both commands from this directory with Python 3.9 or later.
+
+```sh
+python3 -I check_r5_order.py
+python3 -I check_moment_blocks.py
+```
+
+The [finite-order checker](check_r5_order.py) verifies the four displayed degree bounds using exact integers. The [moment-block checker](check_moment_blocks.py) tests the integer interpolation identities on 6,000 lattices and compares 24,640 conditional deletion-pattern counts with direct enumeration of 3,652,092 CRT starts. In one example of period 870,870, the true count of empty starts is zero. Moving mass by the interpolation identity gives a histogram with 29 empty starts at the threshold 29 and the same first moment. The checker also uses exact polynomial arithmetic to verify the root counts in 66 conditional polynomials and 648 additional transformations. For three larger conditional laws it checks 246 individual bin-probability bounds. These finite checks accompany the asymptotic proof above.
