@@ -9,23 +9,25 @@ def crossesRow {g : ℕ} (row : ℕ → Entry g) (k y : ℕ) : Prop :=
 def crossesColumn {g : ℕ} (row : ℕ → Entry g) (k x : ℕ) : Prop :=
   (row k).x ≤ x ∧ x < (row k).x + wd k (row k).upright
 
+open scoped Classical in
 /-- When a recorded oblong covers the intersection of a row and a column,
 the other oblongs crossing these two scanlines form disjoint sets. -/
-open scoped Classical in
 theorem perpendicular_scan_sets_disjoint {N g x y : ℕ} {A : Finset ℕ}
     (row : ℕ → Entry g) (sep : Separated N A row) (old : Fin (N+1))
     (hold : (old : ℕ) ∈ A) (coverX : crossesColumn row old x) (coverY : crossesRow row old y)
     (remaining : Finset (Fin (N+1))) (excluded : old ∉ remaining)
     (inside : ∀ k ∈ remaining, (k : ℕ) ∈ A)
     (sameBoard : ∀ k ∈ remaining, (row old).group = (row k).group) :
-    Disjoint (remaining.filter (fun k => crossesRow row k y))
-      (remaining.filter (fun k => crossesColumn row k x)) := by
+    Disjoint (remaining.filter (fun k : Fin (N+1) => crossesRow row (k : ℕ) y))
+      (remaining.filter (fun k : Fin (N+1) => crossesColumn row (k : ℕ) x)) := by
   classical
   apply Finset.disjoint_left.mpr
   intro k hr hc
   obtain ⟨hk, kRow⟩ := Finset.mem_filter.mp hr
   have kCol := (Finset.mem_filter.mp hc).2
-  have ne : old ≠ k := fun e => excluded (e.symm ▸ hk)
+  have ne : old ≠ k := by
+    rintro rfl
+    exact excluded hk
   have dis := sep old k hold (inside k hk) ne (sameBoard k hk)
   obtain ⟨ax, bx⟩ := coverX
   obtain ⟨ay, by'⟩ := coverY
