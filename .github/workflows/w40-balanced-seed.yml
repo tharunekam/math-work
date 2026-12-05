@@ -1,0 +1,56 @@
+name: W40 balanced 398570-byte seed kernel
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-balanced-seed.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/hosted.py
+permissions:
+  contents: read
+jobs:
+  seed:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/reflection/rotated-pairs.txt
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/trie/SeedChunks.lean
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/disjoint-seed/
+      - name: Install and verify the pinned Lean compiler
+        run: |
+          set -euo pipefail
+          script="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum --check
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Kernel-check 60 disjoint seed intervals and all 59 joins
+        run: |
+          set -euo pipefail
+          mkdir -p stage
+          python3 "$PACKET/resume-g2/world-board/disjoint-seed/hosted.py" stage "$(elan which lean)" | tee stage/hosted.log
+      - name: Archive the complete kernel proof, regenerated source, and per-module receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-balanced-seed-${{ github.sha }}
+          path: |
+            stage/*.json
+            stage/*.lean
+            stage/*.olean
+            stage/*.log
+          if-no-files-found: warn
+          retention-days: 30
