@@ -95,7 +95,7 @@ def hcPickPath (s : Finset Cell) (t h : HCGrid) (pivot : Cell) : Option (List Ce
     decide (c.2 = pivot.2 ∧ pivot.1 ≤ c.1 ∧ h c ≤ 0)
   let paths ← candidates.mapM fun c =>
     let start := (c.1, pivot.2 + (-(h c)).toNat)
-    if start ∈ s then hcBackPath s t pivot (hcFuel s) start else none
+    if start ∈ s then hcBackPath s t pivot (s.card + 1) start else none
   match paths with
   | [] => none
   | p :: ps => return ps.foldl hcEarlierPath p
