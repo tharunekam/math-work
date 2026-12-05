@@ -32,6 +32,7 @@ jobs:
            before=raw(oh+":"+op);legacy=raw(lh+":"+leg);state=json.loads(before);rec=state["tasks"][key];now=datetime.datetime.now(datetime.timezone.utc)
            assert rec.get("run_id")==run and rec["generation"]==1 and rec["phase"]=="work"
            worker=json.loads(raw(wh+":"+path)); assert worker["problem_id"]==task and worker["run_id"]==run and worker["status"]=="IN_PROGRESS" and worker["remaining_sorry"]==0
+           print(json.dumps({"worker_checkpoint":wh,"official_check":worker.get("checkpoints",{}).get("current_official"),"observed_expiration":rec["expires_at"]},sort_keys=True))
            if dt(rec["expires_at"])-now>datetime.timedelta(minutes=35):print("Existing healthy renewal",rec);break
            assert dt(rec["expires_at"])>now,"lease no longer active; stop for ownership reconciliation"
            ctx={};exec(compile(raw(oh+":tools/agent_claims.py"),"tools/agent_claims.py","exec"),ctx)
