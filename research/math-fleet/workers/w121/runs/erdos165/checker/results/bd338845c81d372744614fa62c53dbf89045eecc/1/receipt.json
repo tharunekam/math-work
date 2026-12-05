@@ -1,0 +1,58 @@
+{
+  "purpose": "research module compilation",
+  "request_sha": "bd338845c81d372744614fa62c53dbf89045eecc",
+  "source_commit": "2e096642993c50d4df125af685c57617df514300",
+  "run_id": "47521699029",
+  "run_attempt": "1",
+  "formal_sha": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "modules": [
+    {
+      "module": "RamseyNearExchange",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/NearExchange.lean",
+      "sha256": "06189155f17148722cc7c73660b3394fae70e38c008508e9663eb2836446cace",
+      "bytes": 5775
+    },
+    {
+      "module": "RamseySupportConnectivity",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SupportConnectivity.lean",
+      "sha256": "2aa78c47fcb48f66b664829fa9e1ced410b7c9d602c29e03c41fac4611ad380d",
+      "bytes": 7934
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "lake",
+        "build",
+        "FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey",
+        "FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseyNearExchange.olean",
+        "RamseyNearExchange.lean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "lake",
+        "env",
+        "lean",
+        "-o",
+        ".lake/build/lib/lean/RamseySupportConnectivity.olean",
+        "RamseySupportConnectivity.lean"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "exit_code": 0,
+  "compiler_log_sha256": "13fae18bf84584b5ed5594ec141e364b4d07048059af61cea04573ec86b51e95"
+}

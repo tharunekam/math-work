@@ -1,0 +1,20 @@
+
+$ lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal
+✔ [1107/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.EdgeColouring (701ms)
+✔ [1108/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey (719ms)
+✔ [1109/1110] Built FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey (768ms)
+✔ [1110/1110] Built FormalConjecturesForMathlib.Combinatorics.Ramsey.Diagonal (1.1s)
+Build completed successfully (1110 jobs).
+
+$ lake env lean -o .lake/build/lib/lean/RamseyNearExchange.olean RamseyNearExchange.lean
+'Erdos165.NearExchange.exchange_injection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NearExchange.deficit_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.NearExchange.near_independent_meets_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+$ lake env lean -o .lake/build/lib/lean/RamseySupportConnectivity.olean RamseySupportConnectivity.lean
+'Erdos165.SupportConnectivity.active_has_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SupportConnectivity.activate_of_near_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos165.SupportConnectivity.deletion_bound_of_reference_anticomplete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Erdos165.SupportConnectivity.extension_from_deletion' depends on axioms: [propext, Classical.choice, Quot.sound]
