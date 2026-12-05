@@ -364,6 +364,47 @@ theorem cycleSupportLowerBound {m d : ℕ} {K : Type*} [AddCommMonoid K]
   have hpos := Finset.card_pos.mpr ⟨r, hr⟩
   omega
 
+/-- A marked ridge has an individually private top coface as long as the
+number of marked ridges is at most the number of vertices outside it. -/
+theorem exists_private_coface {m n : ℕ} (R : Family m)
+    (degree : ∀ s ∈ R, s.card = n) (budget : R.card ≤ m-n)
+    {r : Finset (Fin m)} (hr : r ∈ R) :
+    ∃ a : Fin m, a ∉ r ∧ ∀ s ∈ R, s ⊆ insert a r → s = r := by
+  classical
+  have outside_other (s : ↥(R.erase r)) : ((s : Finset (Fin m)) ∖ r).Nonempty := by
+    obtain ⟨hne, hs⟩ := Finset.mem_erase.mp s.property
+    have hn : ¬ (s : Finset (Fin m)) ⊆ r := by
+      intro sub
+      exact hne (Finset.eq_of_subset_of_card_le sub (by rw [degree r hr, degree s hs]))
+    obtain ⟨v, hv, hvr⟩ := Finset.not_subset.mp hn
+    exact ⟨v, Finset.mem_sdiff.mpr ⟨hv, hvr⟩⟩
+  let witness (s : ↥(R.erase r)) : Fin m := (outside_other s).choose
+  let bad := Finset.univ.image witness
+  let outside := (Finset.univ : Finset (Fin m)) ∖ r
+  have hbad : bad.card ≤ (R.erase r).card := by
+    calc
+      _ ≤ (Finset.univ : Finset ↥(R.erase r)).card := Finset.card_image_le
+      _ = _ := by simp
+  have hout : outside.card = m-n := by
+    rw [show outside = Finset.univ ∖ r from rfl,
+      Finset.card_sdiff_of_subset (Finset.subset_univ _), Finset.card_univ,
+      Fintype.card_fin, degree r hr]
+  have hnot : ¬ outside ⊆ bad := by
+    intro sub
+    have le := Finset.card_le_card sub
+    have pos := Finset.card_pos.mpr ⟨r, hr⟩
+    rw [Finset.card_erase_of_mem hr] at hbad
+    omega
+  obtain ⟨a, ha, hmiss⟩ := Finset.not_subset.mp hnot
+  refine ⟨a, (Finset.mem_sdiff.mp ha).2, ?_⟩
+  intro s hs sub
+  by_contra hsr
+  let t : ↥(R.erase r) := ⟨s, Finset.mem_erase.mpr ⟨hsr, hs⟩⟩
+  have hchosen : witness t ∈ (s ∖ r) := (outside_other t).choose_spec
+  obtain ⟨hm, houtside⟩ := Finset.mem_sdiff.mp hchosen
+  have eq : witness t = a := (Finset.mem_insert.mp (sub hm)).resolve_right houtside
+  exact hmiss (Finset.mem_image.mpr ⟨t, Finset.mem_univ _, eq⟩)
+
 end BoundaryCut
 
 end W112
