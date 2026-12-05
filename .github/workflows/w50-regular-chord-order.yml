@@ -17,7 +17,7 @@ jobs:
       - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: 81b102c8645f3feb7b2ce89480eda03c71664027
+          ref: 4025724ee84e5671abe627fada0835265f343b22
           path: evidence
           persist-credentials: false
           sparse-checkout: |
@@ -65,7 +65,7 @@ jobs:
             python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
             echo "::endgroup::"
           }
-          for name in RegularChordAngles RegularChordOrder; do
+          for name in RegularChordAngles RegularChordOrder RegularChordRealParts; do
             cp "$packet/rings/$name.lean" "$name.lean"
             check_module "$name"
           done
