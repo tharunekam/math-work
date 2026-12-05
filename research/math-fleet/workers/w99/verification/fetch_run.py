@@ -44,7 +44,7 @@ def fetch(run, commit, output):
     parser.feed(retrieve(url).decode())
     done = []
     for artifact_id, text in parser.rows:
-        name = re.search(r'w99-(exponent-seven|(?:clean-)?next-prime-13|six-budget-47(?:-after43)?)-' + re.escape(commit) + r'-(\d+)', text)
+        name = re.search(r'w99-(exponent-seven|(?:clean-)?next-prime-13|six-budget-47(?:-after43)?|six-budget-43-other)-' + re.escape(commit) + r'-(\d+)', text)
         sha = re.search(r'sha256:([0-9a-f]{64})', text)
         if not name or not sha:
             continue

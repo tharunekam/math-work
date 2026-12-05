@@ -8,6 +8,7 @@ parent = 'Erdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2'
 cases = [
     ('exponent-seven','assembly',parent),
     ('next-prime-13','leaf13/candidate',parent+'.R1.H1.R3.H3.R2.H3'),
+    ('six-budget-43-other','six43other/candidate',parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H4'),
     ('six-budget-47-after43','six47after43/candidate',parent+'.R1.H3.R3.H1.R1.H1.R1.H3.R2.H1.R1.H1'),
 ]
 before = os.environ.get('BEFORE')
