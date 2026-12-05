@@ -11,7 +11,7 @@ function fermat(b,e,n) {
 function comp(q) {
   if(cache.has(q))return cache.get(q);
   const c=q<=1n || (q>499n && smallPrimes.some(d=>q%BigInt(d)===0n)) ||
-    (q<2n**72n && ((q>2n&&fermat(2n,q-1n,q)!==1n)||(q>3n&&fermat(3n,q-1n,q)!==1n)));
+    (q<2n**128n && ((q>2n&&fermat(2n,q-1n,q)!==1n)||(q>3n&&fermat(3n,q-1n,q)!==1n)));
   cache.set(q,c);return c;
 }
 const sorted=xs=>[...xs].sort((a,b)=>BigInt(a)<BigInt(b)?-1:BigInt(a)>BigInt(b)?1:0);
@@ -153,3 +153,5 @@ if (require.main === module) {
   const output=emitZeroChunks(dict,roots);
   process.stdout.write(output.src);
 }
+
+module.exports = {decode, key, sorted, orderedChildren, comp};
