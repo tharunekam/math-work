@@ -6,9 +6,6 @@ import os
 from pathlib import Path
 import subprocess
 import sys
-import time
-import urllib.parse
-import urllib.request
 
 index = json.loads(Path(sys.argv[1]).resolve().read_text())
 audit = json.loads(Path(sys.argv[2]).resolve().read_text())
@@ -19,20 +16,6 @@ os.chdir(checkout)
 def git(*args):
     return subprocess.check_output(["git", *args])
 
-def request(url, authenticated=False):
-    headers = {"User-Agent": "math-work-previous-branch-verifier"}
-    if authenticated:
-        headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
-    failure = None
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
-                return response.read()
-        except OSError as ex:
-            failure = ex
-            time.sleep(2 ** attempt)
-    raise RuntimeError(str(failure))
-
 def materialize(path, data):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -42,22 +25,28 @@ base = git("rev-parse", "HEAD").decode().strip()
 if base != audit["upstream"]:
     raise ValueError("canonical base mismatch")
 entries = []
+items = index["pull_requests"]
+refs = ["+refs/pull/%d/head:refs/audit/pr-%d" % (x["pr"], x["pr"]) for x in items]
+git("fetch", "--no-tags", "--depth=1", "--filter=blob:none", "origin", *refs)
 for item in index["pull_requests"]:
     pr, head = item["pr"], item["submitted_head"]
     path, prerequisite = item["source_path"], item["prerequisite"]
     repo = item["observed_pr"]["repository"]
     evidence = {"pr": pr, "head": head, "path": path, "prerequisite": prerequisite}
     try:
-        source = request("https://raw.githubusercontent.com/" + repo + "/" + head + "/" + urllib.parse.quote(path))
+        ref = "refs/audit/pr-" + str(pr)
+        if git("rev-parse", ref).decode().strip() != head:
+            raise ValueError("current PR head changed after original acceptance")
+        source = git("show", ref + ":" + path)
         digest = hashlib.sha256(source).hexdigest()
         git_blob = hashlib.sha1(b"blob " + str(len(source)).encode() + bytes([0]) + source).hexdigest()
         if [len(source), digest, git_blob] != [item["source"]["bytes"], item["source"]["sha256"], item["source"]["git_blob"]]:
             raise ValueError("submitted source does not match original accepted source")
         evidence["source_sha256"] = digest
-        original_meta = json.loads(request("https://api.github.com/repos/" + repo + "/contents/" + urllib.parse.quote(prerequisite) + "?ref=" + head, True))
+        original_blob = git("rev-parse", ref + ":" + prerequisite).decode().strip()
         current_blob = git("rev-parse", "HEAD:" + prerequisite).decode().strip()
-        evidence.update(original_prerequisite_blob=original_meta["sha"], current_prerequisite_blob=current_blob,
-                        prerequisite_unchanged=current_blob == original_meta["sha"])
+        evidence.update(original_prerequisite_blob=original_blob, current_prerequisite_blob=current_blob,
+                        prerequisite_unchanged=current_blob == original_blob)
         if subprocess.run(["git", "cat-file", "-e", "HEAD:" + path], capture_output=True).returncode == 0:
             evidence["canonical_path_present"] = True
         else:
@@ -70,7 +59,7 @@ for item in index["pull_requests"]:
             result = json.loads(lint.stdout)
         except ValueError as ex:
             raise ValueError("linter emitted no JSON: " + (lint.stderr or lint.stdout)[-700:]) from ex
-        evidence.update(lint_exit=lint.returncode, lint=result, target_unchanged=result.get("theorem") == item["checked_target"])
+        evidence.update(lint_exit=lint.returncode, lint=result, target_unchanged=result.get("target") == item["checked_target"] and result.get("theorem") == item["checked_theorem"])
         evidence["policy_hold"] = next(row for row in audit["rows"] if row["pr"] == pr)
     except (OSError, ValueError, RuntimeError, subprocess.SubprocessError, KeyError) as ex:
         evidence["inspection_error"] = str(ex)[:800]
