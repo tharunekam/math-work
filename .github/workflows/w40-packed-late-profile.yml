@@ -1,0 +1,56 @@
+name: W40 packed propagation at middle and late physical states
+on:
+  workflow_dispatch:
+  push:
+    branches: [verification/w40-row-cache/ranks-20261205]
+    paths:
+      - .github/workflows/w40-packed-late-profile.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/packet-kernel/later_stages.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/verification/w40-row-cache/ranks-20261205'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      ELAN_TOOLCHAIN: leanprover/lean4:v4.33.1
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/checker/inputs/runtime/elan-init.sh
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/row-cache/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/alternate-witness/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/packet-kernel/
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/specialized-certificate/*.lean.xz
+            /research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/world-board/retimed-global/Native.lean
+      - name: Install and verify the pinned Lean compiler
+        run: |
+          set -euo pipefail
+          script="$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum --check
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$ELAN_TOOLCHAIN"
+          "$HOME/.elan/bin/lean" --version | grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6
+      - name: Measure identical physical rank windows and compare every final column
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 "$PACKET/resume-g2/world-board/packet-kernel/later_stages.py" "$RUNNER_TEMP/boards" results "$(elan which lean)"
+      - name: Preserve replay inputs and reduced physical tape
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-packed-late-profile-${{ github.sha }}
+          path: results/
+          if-no-files-found: warn
+          retention-days: 30
