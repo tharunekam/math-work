@@ -24,6 +24,16 @@ D(m,r) = n-q + q(h-1-r) + h*q*(q-1)/2.
 
 The codimension is n(n-1)/2 - D. For r=0 it is zero; for r=m the dimension is 2n-2-m. This quantifies the loss of entropy for enforcing all rectangle tests containing r specified directions. For one specified nonzero direction the codimension is n(n-2)/4, so a uniform random graph has any globally flat nonzero direction with probability at most (n-1)·2^(-n(n-2)/4). For larger r, apply the same union bound over ordered independent r-tuples (no subspace-count division is valid without further hypotheses, because flatness is not span-closed).
 
+## Strengthening: exact conditional law of flat directions inside the span
+
+In the normalized form write h_t(u)=g'(x,x+u) for x in U-coset t and u∈U. This is well-defined by U-invariance. For u∈U the rectangle defect with any v is exactly h_t(u)+h_{t+v}(u), because the two v-edges agree by U-invariance. Thus u is globally flat iff the q values h_t(u) are constant across all cosets. The specified basis directions have zero values. All other nonzero directions in U have q independent bits in the normalized space, independently across directions.
+
+Consequently, conditioning a uniform random graph on flatness of the r specified independent directions, the number of additional globally flat directions INSIDE U is exactly Binomial(h-1-r, 2^(1-q)). Requiring every direction of U to be globally flat imposes exactly (q-1)(h-1-r) additional independent linear constraints, so the dimension becomes
+
+D_all(m,r)=n-q+(h-1-r)+h*q*(q-1)/2.
+
+The normalized potential and between-coset orbit variables remain free. This stronger event is span-based, so its probability can be union-bounded over the Gaussian binomial number of r-subspaces, unlike the merely basis-flat event. It also gives a precise explanation of why span closure fails: nonbasis within-coset direction variables vary independently across cosets. The complete all-U rectangle matrix has been independently row-reduced for all 27 parameter pairs through m=6 and agrees with D_all; the explicit counterexample's flat-direction set is {0,1,2}.
+
 ## Exact mixed-clique formula for fully flat lift graphs
 
 When r=m, the normal form gives g'(x,y)=h0(x+y) with h0(0)=0 and h0(b_i)=0. Conversely every such direction labeling plus arbitrary cut has all rectangle defects zero. For any old direction signing s, set t(span(u,v))=h0(u)+h0(v)+h0(u+v), and let alpha0 be the largest size of a subset of V whose triples all have old sign s=t (equivalently zero sign in s+t). Let K be the largest old parity-compatible subset.
