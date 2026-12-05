@@ -26,7 +26,7 @@ Allow arbitrary leading zeros on the canonical positive words. The resulting lan
 
 There are $O_G(n^3)$ split and production choices, including the wires needed for binary unions. The start entry represents all positive members of $A$ below $b^n$, each with its unique padded length-$n$ expansion. The wire bound gives $A(b^n-1)=O_G(n^3)$. Taking $n=1+\lfloor\log_b x\rfloor$ proves the assertion.
 
-This argument uses a language of canonical words as its input. If $A$ is specified instead as the numerical image of a context-free language that may require leading zeros, take its left quotient by $0^*$ and intersect with the regular language of positive canonical words before padding. Membership of zero has no effect on the count of positive elements. The grammar and circuit argument is a written mathematical proof.
+This argument uses a language of canonical words as its input. If $A$ is specified instead as the numerical image of a context-free language that may require leading zeros, take its left quotient by $0^*$ and intersect with the regular language of positive canonical words before padding. Membership of zero has no effect on the count of positive elements. The Lean theorem applies to Mathlib’s context-free languages and proves both the cubic cutoff bound and convergence to zero. The explicit ternary family attains cubic growth. [General theorem](W69ContextFree.lean) · [Exact example populations](W69CubicDensity.lean) · [Clean-build receipt](receipts/digit-language-clean-build.json)
 
 ## Memory required by a one-pass digit recognizer
 
