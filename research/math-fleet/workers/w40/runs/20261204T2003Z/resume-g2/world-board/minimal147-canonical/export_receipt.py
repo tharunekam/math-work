@@ -23,11 +23,11 @@ def h(raw):return hashlib.sha256(raw).hexdigest()
 mode=sys.argv[1];run=int(sys.argv[2]);head=sys.argv[3];job=int(sys.argv[4]);sha=sys.argv[5]
 assert mode in ["archived","physical"]
 for _ in range(240):
-    j=json.loads(get("jobs/"+str(job)))
+    j=next(x for x in json.loads(get(f"runs/{run}/jobs?per_page=100"))["jobs"] if x["id"]==job)
     if j["status"]=="completed":break
     time.sleep(20)
 else: raise TimeoutError("proof job still pending")
-assert j["run_id"]==run and j["conclusion"]=="success" and j["name"]=="canonical ("+mode+")" and j["head_sha"]==head
+assert j["run_id"]==run and j["conclusion"]=="success" and j["name"]=="canonical ("+mode+")" and json.loads(get(f"runs/{run}"))["head_sha"]==head
 a=[x for x in json.loads(get(f"runs/{run}/artifacts?per_page=100"))["artifacts"] if x["name"]=="minimal147-canonical-"+mode]
 assert len(a)==1;a=a[0]
 data=get("artifacts/"+str(a["id"])+"/zip");assert len(data)==a["size_in_bytes"] and a["digest"]=="sha256:"+h(data)
