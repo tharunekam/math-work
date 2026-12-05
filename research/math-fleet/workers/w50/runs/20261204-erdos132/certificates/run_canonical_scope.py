@@ -11,7 +11,7 @@ from check_compiled_sources import compile_files
 
 
 FIXED = ["CoverageCore","CoverageRows","CoverageCatalogue","CoverageRooted","SignatureRows",
-         "SignatureStep","CanonicalRestriction","CanonicalMasks","CanonicalMaskTransfer",
+         "SignatureStep","CanonicalRestriction","CanonicalBlocks","CanonicalMasks","CanonicalMaskTransfer",
          "CanonicalOrderPlacement","CanonicalTable","CanonicalScope","CanonicalInterval"]
 
 
@@ -104,7 +104,7 @@ def index_main():
             lines += [f"private theorem {name} : Range {predicate} {i} {i} :=",f"  atom {predicate} {i} (by decide) {proved}"]
         lines += [f"theorem {genre} : Range {predicate} {lo} {hi} :=", "  "+join(leaves)]
     lines+=["end Erdos132.Coverage.CanonicalComplete"]+["#print axioms Erdos132.Coverage.CanonicalComplete."+s[0] for s in groups]
-    source=index/"CanonicalComplete.lean";source.write_text("\\n".join(lines)+"\\n")
+    source=index/"CanonicalComplete.lean";source.write_text("\n".join(lines)+"\n")
     obj=work/"aggregate"
     compile_files(shutil.which("lean"),index,[work/"common"]+packs,obj,{source.name:sha(source)},[source.stem])
     export=work/"export"; export.mkdir(exist_ok=True)
@@ -115,13 +115,13 @@ def index_main():
                 if not dest.exists():
                     shutil.copyfile(f,dest)
     smoke=index/"CanonicalImport.lean"
-    smoke.write_text("module\\nimport CanonicalComplete\\n"+"".join("#print axioms Erdos132.Coverage.CanonicalComplete."+g[0]+"\\n" for g in groups))
+    smoke.write_text("module\nimport CanonicalComplete\n"+"".join("#print axioms Erdos132.Coverage.CanonicalComplete."+g[0]+"\n" for g in groups))
     compile_files(shutil.which("lean"),index,[export],work/"clean",{smoke.name:sha(smoke)},[smoke.stem])
     output={"models":len(seen_models),"roots":len(seen_roots),"source_sha256":sha(source),
             "export_sha256":{f.name:sha(f) for f in sorted(export.iterdir())},
             "aggregate_receipt_sha256":sha(obj/"CanonicalComplete.checked.json"),
             "isolated_import_receipt_sha256":sha(work/"clean/CanonicalImport.checked.json")}
-    (work/"canonical-completion.json").write_text(json.dumps(output,indent=2)+"\\n")
+    (work/"canonical-completion.json").write_text(json.dumps(output,indent=2)+"\n")
     print("111 six-model placement proofs and 161 rooted extension classifiers certified; exit status 0",flush=True)
 
 

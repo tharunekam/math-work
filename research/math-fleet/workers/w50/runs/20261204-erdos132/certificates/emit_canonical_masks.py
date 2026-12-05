@@ -34,10 +34,27 @@ def lookup(items, depth=0):
     return f"if k < {items[split][0]} then" + space + left + space + "else" + space + right
 
 
+def model_blocks(code):
+    """24 ordered completions per closed decision; all 720 are covered by join twice."""
+    branches=[]
+    test=f"(test table {code})"
+    for first in range(6):
+        for second in range(6):
+            if first!=second:
+                branches.append(f"private theorem step{first}{second} : orders {test} 4 [{second}, {first}] = true := by decide")
+        terms=["(by decide)" if first==second else f"step{first}{second}" for second in range(6)]
+        branches.extend([f"private theorem first{first} : orders {test} 5 [{first}] = true :=",
+                         f"  CanonicalBlocks.join {test} 4 [{first}] " + " ".join(terms)])
+    branches.extend([f"theorem checked : orders {test} 6 [] = true :=",
+                     f"  CanonicalBlocks.join {test} 5 [] " + " ".join(f"first{i}" for i in range(6))])
+    return "\n".join(branches)
+
+
 def model_render(index, code):
     name = "CanonicalSix" + str(index)
     return f"""module
 public import CanonicalTable
+public import CanonicalBlocks
 public import CoverageCatalogue
 public section
 namespace Erdos132.Coverage.{name}
@@ -45,7 +62,7 @@ open CanonicalRestriction CanonicalMasks CanonicalTable Catalogue
 set_option maxRecDepth 32768
 set_option maxHeartbeats 0
 theorem code_eq : codes ({index} : Id) = {code} := by decide
-theorem checked : orders (test table {code}) 6 [] = true := by decide
+{model_blocks(code)}
 theorem permits_of_placement (base row : List Colour)
     (placed : Placement (codes ({index} : Id)) base row) : permits table base row = true := by
   rw [code_eq] at placed
