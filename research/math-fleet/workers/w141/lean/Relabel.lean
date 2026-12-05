@@ -20,7 +20,7 @@ theorem realizes_relabel {V : Type*} {G : SimpleGraph V} {xs : List V} {fb : V}
   have at_index (j : ℕ) (hj : j < names.length) :
       named (names.map f) fb j = f (named names 0 j) := by
     have hmap : j < (names.map f).length := by simpa using hj
-    simp [named, getElem?_eq_getElem hmap, getElem?_eq_getElem hj, List.getElem_map]
+    rw [named_of_lt (names.map f) fb hmap, named_of_lt names 0 hj, List.getElem_map]
   constructor
   · simp
   · apply List.pairwise_map.mpr

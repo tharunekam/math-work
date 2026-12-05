@@ -18,12 +18,13 @@ theorem oldNeighborIds_spec {W : Type*} (G : SimpleGraph W) [DecidableRel G.Adj]
 
 theorem named_mem {W : Type*} (xs : List W) (fallback : W) {i : ℕ}
     (hi : i < xs.length) : named xs fallback i ∈ xs := by
-  simpa [named, getElem?_eq_getElem hi] using List.getElem_mem hi
+  rw [named_of_lt xs fallback hi]
+  exact List.getElem_mem hi
 
 theorem exists_named {W : Type*} (xs : List W) (fallback : W) {w : W}
     (hw : w ∈ xs) : ∃ i < xs.length, named xs fallback i = w := by
   obtain ⟨i, hi, heq⟩ := List.getElem_of_mem hw
-  exact ⟨i, hi, by simpa [named, getElem?_eq_getElem hi] using heq⟩
+  exact ⟨i, hi, (named_of_lt xs fallback hi).trans heq⟩
 
 theorem oldNeighborIds_count {W : Type*} (G : SimpleGraph W) [DecidableRel G.Adj]
     (xs : List W) (hx : xs.Nodup) (fallback c : W) :

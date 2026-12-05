@@ -6,7 +6,12 @@ root = Path(__file__).resolve().parents[1]
 target = 'Erdos64.erdos_64.R4.H1.R1.H1.R1.H1'
 parent = 'OMA.R_Erdos64_erdos_64_R4_H1_R1_H1_R1.H1'
 rows = json.loads((root/'cert/cover.json').read_text())
-parts = ['import OMAReductions.R_Erdos64_erdos_64_R4_H1_R1_H1_R1\nimport Mathlib\n']
+parts = ['import OMAReductions.R_Erdos64_erdos_64_R4_H1_R1_H1_R1\nimport Mathlib\n',
+         '/-!\n# Eight-cycles in graphs of degree four and order at most twenty\n\n'
+         'Assume there are no squares or eight-cycles. Starting with one named vertex, '
+         'enumerate every possible way to expose the four neighbors of each pivot. '
+         'Certified paths rule out closing edges, and the remaining branches exceed '
+         'the vertex bound or contain a forbidden cycle.\n-/']
 for name in ['NewNeighbors','PathExclusion','ExactGrowth','Capacity','Transition','Cover','CheckTree']:
     lines=(root/'lean'/f'{name}.lean').read_text().splitlines()
     parts.append('\n'.join(line for line in lines if not line.startswith('import ')).strip())

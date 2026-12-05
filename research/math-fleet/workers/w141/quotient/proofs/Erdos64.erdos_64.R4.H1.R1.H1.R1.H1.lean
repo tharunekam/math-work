@@ -56,11 +56,16 @@ open SimpleGraph
 def named {V : Type*} (xs : List V) (fallback : V) (i : ℕ) : V :=
   (xs[i]?).getD fallback
 
+theorem named_of_lt {V : Type*} (xs : List V) (fallback : V) {i : ℕ} (hi : i < xs.length) :
+    named xs fallback i = xs[i] := by
+  have h : xs[i]? = some xs[i] := List.getElem?_eq_some_iff.mpr ⟨hi, rfl⟩
+  exact congrArg (fun x : Option V => x.getD fallback) h
+
 theorem named_injective_on_indices {V : Type*} {xs : List V} (hx : xs.Nodup)
     (fallback : V) {i j : ℕ} (hi : i < xs.length) (hj : j < xs.length)
     (h : named xs fallback i = named xs fallback j) : i = j := by
   have eq : xs.get ⟨i, hi⟩ = xs.get ⟨j, hj⟩ := by
-    simpa [named, getElem?_eq_getElem hi, getElem?_eq_getElem hj, List.get_eq_getElem] using h
+    simpa only [named_of_lt xs fallback hi, named_of_lt xs fallback hj, List.get_eq_getElem] using h
   exact congrArg Fin.val (hx.injective_get eq)
 
 /-- A simple path on four or eight named vertices forbids the closing edge in a graph
@@ -107,12 +112,13 @@ theorem oldNeighborIds_spec {W : Type*} (G : SimpleGraph W) [DecidableRel G.Adj]
 
 theorem named_mem {W : Type*} (xs : List W) (fallback : W) {i : ℕ}
     (hi : i < xs.length) : named xs fallback i ∈ xs := by
-  simpa [named, getElem?_eq_getElem hi] using List.getElem_mem hi
+  rw [named_of_lt xs fallback hi]
+  exact List.getElem_mem hi
 
 theorem exists_named {W : Type*} (xs : List W) (fallback : W) {w : W}
     (hw : w ∈ xs) : ∃ i < xs.length, named xs fallback i = w := by
   obtain ⟨i, hi, heq⟩ := List.getElem_of_mem hw
-  exact ⟨i, hi, by simpa [named, getElem?_eq_getElem hi] using heq⟩
+  exact ⟨i, hi, (named_of_lt xs fallback hi).trans heq⟩
 
 theorem oldNeighborIds_count {W : Type*} (G : SimpleGraph W) [DecidableRel G.Adj]
     (xs : List W) (hx : xs.Nodup) (fallback c : W) :
@@ -274,7 +280,7 @@ theorem linked_sound {W : Type*} {G : SimpleGraph W} {xs : List W} {fb : W}
   have alternatives : (i,j) ∈ E ∨ (j,i) ∈ E := by simpa [linked] using edge
   rcases alternatives with f | b
   · exact (h.edge _ f).2.2
-  · exact G.symm (h.edge _ b).2.2
+  · exact (h.edge _ b).2.2.symm
 
 theorem neighbors_sub {W : Type*} {G : SimpleGraph W} [DecidableRel G.Adj]
     {xs : List W} {fb : W} {k : ℕ} {E : Edges} (h : Realizes G xs fb k E) (i : ℕ) :
@@ -348,7 +354,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
         have eq := oldNeighborIds_eq_of_four G xs h.nodup fb (named xs fb j)
           (regular _) (neighbors_sub h j) full
         have mem := (oldNeighborIds_spec G xs fb (named xs fb j) i).mpr
-          ⟨h.length_eq.symm ▸ hi, G.symm adj⟩
+          ⟨h.length_eq.symm ▸ hi, adj.symm⟩
         rw [eq] at mem
         have back : linked E j i := (mem_filter.mp mem).2
         simpa [linked, Bool.or_comm] using back
@@ -358,7 +364,8 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
   obtain ⟨ys, _, _, hcard, hlen⟩ := exact_growth G regular limit xs h.nodup fb (named xs fb i)
   change B.card + ys.length = 4 at hcard
   rw [List.length_append, h.length_eq] at hlen
-  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, by omega, by omega⟩
+  have capacity : B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20 := by omega
+  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, capacity⟩
 
 end W141
 
@@ -411,7 +418,7 @@ theorem realizes_relabel {V : Type*} {G : SimpleGraph V} {xs : List V} {fb : V}
   have at_index (j : ℕ) (hj : j < names.length) :
       named (names.map f) fb j = f (named names 0 j) := by
     have hmap : j < (names.map f).length := by simpa using hj
-    simp [named, getElem?_eq_getElem hmap, getElem?_eq_getElem hj, List.getElem_map]
+    rw [named_of_lt (names.map f) fb hmap, named_of_lt names 0 hj, List.getElem_map]
   constructor
   · simp
   · apply List.pairwise_map.mpr

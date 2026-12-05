@@ -9,11 +9,16 @@ open SimpleGraph
 def named {V : Type*} (xs : List V) (fallback : V) (i : ℕ) : V :=
   (xs[i]?).getD fallback
 
+theorem named_of_lt {V : Type*} (xs : List V) (fallback : V) {i : ℕ} (hi : i < xs.length) :
+    named xs fallback i = xs[i] := by
+  have h : xs[i]? = some xs[i] := List.getElem?_eq_some_iff.mpr ⟨hi, rfl⟩
+  exact congrArg (fun x : Option V => x.getD fallback) h
+
 theorem named_injective_on_indices {V : Type*} {xs : List V} (hx : xs.Nodup)
     (fallback : V) {i j : ℕ} (hi : i < xs.length) (hj : j < xs.length)
     (h : named xs fallback i = named xs fallback j) : i = j := by
   have eq : xs.get ⟨i, hi⟩ = xs.get ⟨j, hj⟩ := by
-    simpa [named, getElem?_eq_getElem hi, getElem?_eq_getElem hj, List.get_eq_getElem] using h
+    simpa only [named_of_lt xs fallback hi, named_of_lt xs fallback hj, List.get_eq_getElem] using h
   exact congrArg Fin.val (hx.injective_get eq)
 
 /-- A simple path on four or eight named vertices forbids the closing edge in a graph

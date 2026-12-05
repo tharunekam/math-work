@@ -100,6 +100,26 @@ jobs:
           test ! -e result/verdict.json || cat result/verdict.json
           test "$rc" = 0
           jq -e '.status == "accepted" or .verdict == "accepted"' result/verdict.json
+      - name: Preserve full elaboration diagnostics after a stock rejection
+        if: failure()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          test -s result/verdict.json || exit 0
+          jq -e '.verdict == "rejected" and (.reason == "does not compile" or (.reason | startswith("timeout:")))' result/verdict.json >/dev/null || exit 0
+          lean_bin=$(cd formal && "$HOME/.elan/bin/elan" which lean)
+          toolchain=$(dirname "$(dirname "$lean_bin")")
+          cp "canonical/proofs/$TARGET.lean" formal/W141Diagnostic.lean
+          diag_rc=0
+          timeout -k 15 630 docker run --rm --network none --read-only --cap-drop ALL \
+            --security-opt no-new-privileges --pids-limit 512 --user "$(id -u):$(id -g)" \
+            --tmpfs /tmp:rw,nosuid,nodev,size=2g,mode=1777 \
+            -v /usr:/usr:ro -v /etc/ld.so.cache:/etc/ld.so.cache:ro \
+            -v "$toolchain:$toolchain:ro" -v "$PWD/formal:$PWD/formal:rw" \
+            -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" -w "$PWD/formal" \
+            w141-lts-rootfs:local timeout -k 10 600 lake env lean --json W141Diagnostic.lean \
+            > result/lean-diagnostics.jsonl 2> result/lean-diagnostics.stderr || diag_rc=$?
+          printf '%s\n' "$diag_rc" > result/lean-diagnostics.exit
       - name: Archive the exact checker outcome
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

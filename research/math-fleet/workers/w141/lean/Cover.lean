@@ -17,7 +17,7 @@ theorem linked_sound {W : Type*} {G : SimpleGraph W} {xs : List W} {fb : W}
   have alternatives : (i,j) ∈ E ∨ (j,i) ∈ E := by simpa [linked] using edge
   rcases alternatives with f | b
   · exact (h.edge _ f).2.2
-  · exact G.symm (h.edge _ b).2.2
+  · exact (h.edge _ b).2.2.symm
 
 theorem neighbors_sub {W : Type*} {G : SimpleGraph W} [DecidableRel G.Adj]
     {xs : List W} {fb : W} {k : ℕ} {E : Edges} (h : Realizes G xs fb k E) (i : ℕ) :
@@ -91,7 +91,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
         have eq := oldNeighborIds_eq_of_four G xs h.nodup fb (named xs fb j)
           (regular _) (neighbors_sub h j) full
         have mem := (oldNeighborIds_spec G xs fb (named xs fb j) i).mpr
-          ⟨h.length_eq.symm ▸ hi, G.symm adj⟩
+          ⟨h.length_eq.symm ▸ hi, adj.symm⟩
         rw [eq] at mem
         have back : linked E j i := (mem_filter.mp mem).2
         simpa [linked, Bool.or_comm] using back
@@ -101,6 +101,7 @@ theorem oldChoices_complete {W : Type*} [Fintype W] (G : SimpleGraph W)
   obtain ⟨ys, _, _, hcard, hlen⟩ := exact_growth G regular limit xs h.nodup fb (named xs fb i)
   change B.card + ys.length = 4 at hcard
   rw [List.length_append, h.length_eq] at hlen
-  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, by omega, by omega⟩
+  have capacity : B.card ≤ 4 ∧ k + (4 - B.card) ≤ 20 := by omega
+  exact mem_filter.mpr ⟨mem_image.mpr ⟨B \ K, mem_powerset.mpr hs, decomp⟩, capacity⟩
 
 end W141

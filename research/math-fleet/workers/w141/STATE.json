@@ -26,22 +26,34 @@
   },
   "evidence": {
     "full_tree": {
-      "sha256": "45d8c70bad5e53e9988d4738b4fa7e5dd414cc7b5a6391783ff36c1306e3155f",
-      "source_commit": "8212438d8992655fa33aebc19a656df450c4b6ee",
-      "source_bytes": 366832,
-      "independent_replay": "cert/cover-audit.json",
+      "sha256": "1fb2d4c25816ba930b8c18f28120760ce2bbdff78ef043983c131126646c542e",
+      "source_bytes": 367492,
+      "independent_replay": "cert/full-source-audit.json",
       "upstream_lint": "cert/lint.json",
-      "kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47502702988",
-      "standalone_source_replay": "cert/full-source-audit.json"
+      "official_status": "awaiting compiler after shared helper repair"
     },
     "quotient": {
-      "sha256": "54dd4b21015dbf5535c9efab21714250ce5890055ba775b2bc91b65c3ca4f116",
-      "source_commit": "9cabad504ff4138eccbf6cf16bb3f9f1add85282",
-      "source_bytes": 69531,
+      "sha256": "0b1b361c55ca4bc4de44f09f3362ab6581a7a0dce03481b73adf43a67ae626eb",
+      "source_bytes": 69846,
       "independent_replay": "quotient/source-audit.json",
       "upstream_lint": "quotient/lint.json",
-      "kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47502884600"
+      "official_status": "awaiting compiler after shared helper repair"
+    },
+    "subgraph": {
+      "sha256": "ee24a8830d3ab97351819afb618252bac35c62053358ec1d004bd466cd69c45c",
+      "source_bytes": 53889,
+      "independent_replay": "subgraph/source-audit.json",
+      "upstream_lint": "subgraph/lint.json",
+      "official_status": "locally audited reserve candidate"
     }
   },
-  "verification": "Both sources pass exact-target lint and independent finite certificate replay. The pinned Lean checker decides acceptance."
+  "verification": "The first complete-tree candidate failed Lean elaboration. The revised candidates repair the reported list, graph-symmetry and neighbor-count errors. Every revised source passes the stock linter and independent certificate replay. Kernel acceptance remains pending.",
+  "previous_official_run": {
+    "run": "https://github.com/tharunekam/math-work/actions/runs/47502702988",
+    "source_commit": "8212438d8992655fa33aebc19a656df450c4b6ee",
+    "artifact_sha256": "7613008e553e5b78c5364f530a4ff49813ff8b33404d2ff578259bdf1f079c2a",
+    "verdict": "rejected",
+    "reason": "does not compile",
+    "evidence": "checker/full-47502702988.zip"
+  }
 }
