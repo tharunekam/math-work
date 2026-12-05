@@ -1,0 +1,30 @@
+{
+  "compiler": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "formal_conjectures_pin": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "dependencies": "Lean Init only",
+  "source_scope": "reverse-digit uniqueness and the universal 100-pair weight inequality",
+  "checks": [
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "CenteredWeights.lean"
+      ],
+      "source_sha256": "f18210adab268c7ed8b3b77a3bc5d4f66938092e8678ea79c44abe6bca455a34",
+      "exit_code": 0,
+      "stdout": "'A087597.CenteredReverse.weight_bound' depends on axioms: [propext, Quot.sound]\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "lean",
+        "-j1",
+        "CenteredReverse.lean"
+      ],
+      "source_sha256": "d3d36e443b401f7611856baf7a1463c6478af25653abca75e45151d7804f11f0",
+      "exit_code": 0,
+      "stdout": "'A087597.CenteredReverse.physical_previous_digit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "stderr": ""
+    }
+  ]
+}
