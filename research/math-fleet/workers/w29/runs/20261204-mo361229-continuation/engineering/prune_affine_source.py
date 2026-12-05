@@ -11,7 +11,6 @@ from pathlib import Path
 import re
 from zipfile import ZipFile
 
-MODULES = ("W29MonicCount", "W29Bertini", "W29AffineChart", "probe")
 TOP = "ProfiniteDomain.PointBounds.exists_affine_point_threshold_of_transcendental"
 MARKER = "W29_DEPENDENCY_GRAPH "
 INSTRUMENTATION = "\nopen Lean Elab Command in\nrun_cmd do\n  -- The checker has just elaborated"
@@ -72,7 +71,10 @@ def extract(receipt):
     sources = {}
     request = json.loads(receipt.read("probe_request.json"))
     source_hashes = {**request["research_modules"], "probe.lean": request["source_sha256"]}
-    for m in MODULES:
+    modules = [Path(f).stem for f in source_hashes]
+    if modules[-1] != "probe" or len(set(modules)) != len(modules):
+        raise ValueError("Unexpected dependency source order")
+    for m in modules:
         file = m + ".lean"
         data = receipt.read(file)
         if sha256(data) != source_hashes[file]:
@@ -90,7 +92,7 @@ def extract(receipt):
             continue
         report = json.loads(data.removeprefix(MARKER))
         module = report["module"]
-        if module not in MODULES or module in by_module:
+        if module not in modules or module in by_module:
             raise ValueError("Unexpected/repeated module: " + module)
         by_module[module] = report["rows"]
         for row in report["rows"]:
@@ -98,7 +100,7 @@ def extract(receipt):
             if name in graph:
                 raise ValueError("Repeated Lean declaration: " + name)
             graph[name] = dict(module=module, **row)
-    if set(by_module) != set(MODULES):
+    if set(by_module) != set(modules):
         raise ValueError("Incomplete set of kernel dependency reports")
     return graph, sources
 
@@ -164,6 +166,12 @@ def prune_module(source, intervals, used, keep_all):
     if not keep_all:
         for start,end,live in clusters:
             if not live:
+                # include/omit, open and set_option wrappers extend a single
+                # command. Lean associates their ranges with the nested declaration.
+                prefix = source[:start]
+                wrappers = re.search(r"(?m)(?:^(?:include|omit|open|set_option) [^\n]+ in[ \t]*\n)+\Z", prefix)
+                if wrappers:
+                    start = wrappers.start()
                 discarded.append((start,end))
     fragments = []
     last = 0
@@ -173,13 +181,21 @@ def prune_module(source, intervals, used, keep_all):
         last = end
     fragments.append(source[last:])
     body = without_comments("".join(fragments))
-    lines = [line.rstrip() for line in body.splitlines()
-             if line.strip() and not line.startswith(("import ", "#print axioms "))]
+    removed = {n for group in intervals.values() if not group & used for n in group}
+    lines = []
+    for line in body.splitlines():
+        if not line.strip() or line.startswith(("import ", "#print axioms ")):
+            continue
+        directive = re.fullmatch(r"attribute \[local (?:simp|instance)\] (\S+)", line.strip())
+        if directive and any(n.endswith("." + directive[1]) for n in removed):
+            continue
+        lines.append(line.rstrip())
     return "\n".join(lines) + "\n", len(clusters), len(discarded)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", default=TOP, help="Fully-qualified statement whose kernel closure to measure")
     parser.add_argument("--compact-layout", action="store_true",
                         help="Use one space per two-space indentation level and omit the space after commas")
     parser.add_argument("receipt", type=Path)
@@ -193,15 +209,15 @@ def main():
         if result.get("compiler_exit_code") != 0:
             raise ValueError("Dependency run did not finish successfully")
         graph, sources = extract(z)
-    for name in args.keep:
+    for name in [args.root, *args.keep]:
         if name not in graph:
             raise ValueError("Unknown elaboration support declaration: " + name)
-    used, external = reachable(graph, [TOP, *args.keep])
+    used, external = reachable(graph, [args.root, *args.keep])
     ranges, unresolved = group_ranges(graph, used)
     records = {}
     pieces = ["import OMAStatements.S_mo_361229\n"
               "-- Portions adapted from AxiomMath/Stacks at 012108f61d7f92a6ffc35ec3f263b6da5d438125 (Apache-2.0).\n"]
-    for m in MODULES:
+    for m in sources:
         unmapped = [n for n in unresolved if graph[n]["module"] == m]
         body, groups, dropped = prune_module(sources[m], ranges[m], used, bool(unmapped))
         pieces.extend(("section", body, "end"))
@@ -214,17 +230,23 @@ def main():
             spaces = len(line) - len(line.lstrip(" "))
             if spaces % 2:
                 raise ValueError("Expected two-space indentation before compact layout")
-            compact.append(" " * (spaces // 2) + line[spaces:].replace(", ", ","))
+            body = line[spaces:].replace(", ", ",")
+            if body.startswith("· "):
+                # The first tactic on a focused line anchors all following tactics.
+                # Keep the bullet one column wide when each nesting level is one space.
+                body = "·" + body[2:]
+            compact.append(" " * (spaces // 2) + body)
         text = "\n".join(compact) + "\n"
     candidate = text.encode()
-    (args.out / "AffinePointThreshold.lean").write_bytes(candidate)
-    summary = dict(root=TOP, compact_layout=args.compact_layout, elaboration_support=args.keep, evidence_run=result["github_run_id"], evidence_sha=result["github_sha"],
+    basename = ("AffinePointThreshold" if args.root == TOP else "PositiveCharacteristicDomain")
+    (args.out / (basename + ".lean")).write_bytes(candidate)
+    summary = dict(root=args.root, compact_layout=args.compact_layout, elaboration_support=args.keep, evidence_run=result["github_run_id"], evidence_sha=result["github_sha"],
                    total_declarations=len(graph), reachable_declarations=len(used),
                    reachable_by_module=dict(Counter(graph[n]["module"] for n in used)),
                    unresolved_referenced_names=sorted(external), modules=records,
                    candidate_bytes=len(candidate), candidate_sha256=sha256(candidate),
                    candidate_compiled=False)
-    (args.out / "dependency_graph.json").write_text(json.dumps(dict(root=TOP,
+    (args.out / "dependency_graph.json").write_text(json.dumps(dict(root=args.root,
         declarations=graph, reachable=sorted(used)), ensure_ascii=False, separators=(",",":")) + "\n")
     (args.out / "pruning_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
     print(json.dumps({k:v for k,v in summary.items() if k != "modules"}, ensure_ascii=False))
