@@ -29,7 +29,7 @@ theorem least_missing : IsLeast {d : Nat | 0<d ∧ ¬Attained d} 98 := by
 
 /-- Two admissible triples at inputs separated by d can use the same odd prime. -/
 def SharesOddPrime (d : Nat) : Prop :=
-  ∃ n p s t b u, p.Prime ∧ Odd p ∧ Eligible s t ∧ Eligible b u ∧
+  ∃ n p s t b u : Nat, p.Prime ∧ Odd p ∧ Eligible s t ∧ Eligible b u ∧
     p+shift s t=n ∧ p+shift b u=n+d
 
 theorem shares_iff_attained (d : Nat) : SharesOddPrime d ↔ Attained d := by
