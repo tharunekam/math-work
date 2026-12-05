@@ -1,0 +1,32 @@
+name: W122 census artifact audit
+on:
+  push:
+    branches: [research/math-fleet/w122-census-audit-20261205t2251]
+    paths: [research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/audit_hosted_census.py]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/audit_hosted_census.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ee8210b117167a667cddcc05552c0fa2766f0652
+          path: source
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/wide-global
+            research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/forty-one-exceptions.json
+            research/math-fleet/workers/w122/mo-511399/prescribed-inputs/wide-complete.jsonl.gz
+          sparse-checkout-cone-mode: false
+      - name: Verify artifact bytes and canonical source keys
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONINTMAXSTRDIGITS: 0
+        run: python3 research/math-fleet/workers/w122/mo-511399/sadowski-special-fibers/audit_hosted_census.py
