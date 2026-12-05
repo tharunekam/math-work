@@ -29,14 +29,14 @@ def hcBackDir (s : Finset Cell) (t : HCGrid) (pivot c : Cell) : HCDirection :=
     (if pivot.2 < c.2 then hcRead s t (c.1,c.2-1) else none)
     (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none)
 
-private theorem hcBackDir_left {s : Finset Cell} {t : HCGrid} {p c : Cell}
+theorem hcBackDir_left {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .right) : p.2 < c.2 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
   cases (if 0 < c.1 then hcRead s t (c.1-1,c.2) else none) <;>
     simp [hcBackwardChoice] at h
 
-private theorem hcBackDir_up {s : Finset Cell} {t : HCGrid} {p c : Cell}
+theorem hcBackDir_up {s : Finset Cell} {t : HCGrid} {p c : Cell}
     (h : hcBackDir s t p c = .down) : 0 < c.1 := by
   by_contra hn
   simp only [hcBackDir, if_neg hn] at h
