@@ -108,7 +108,7 @@ theorem basis_iff_blocks {X J : Family m} {row col : Face m → ι}
     have eq := unique (glue col v) ⟨glue_chain chains,match_⟩
     funext t
     by_cases label : col t=i
-    · simpa only [glue,v,label,if_pos rfl,piece] using congrFun eq t
+    · simpa [glue,v,label,piece] using congrFun eq t
     · have zero : alt t=0 := by
         by_contra nz
         exact label (Finset.mem_filter.mp ((halt.1 t nz).1)).2
@@ -123,7 +123,7 @@ theorem basis_iff_blocks {X J : Family m} {row col : Face m → ι}
     have local_ := unique (col t) (piece col (col t) other)
       ⟨piece_chain _ old,fun s off label =>
         (piece_boundary physical _ old s off label).trans (values s off)⟩
-    simpa only [glue,piece,if_pos rfl] using congrFun local_ t
+    simpa [glue,piece] using congrFun local_ t
 
 def Coherent (X : Family m) (p : ℕ) (row : Face m → ι) : Prop :=
   ∀ r s : Face m, r∉X → s∉X → r.card=p+1 → s.card=p+1 →
@@ -134,6 +134,7 @@ noncomputable def column (X : Family m) (p : ℕ) (row : Face m → ι)
   classical
   exact if h : ∃ r : Face m, r∉X ∧ r.card=p+1 ∧ r⊆t then row h.choose else row ∅
 
+omit [DecidableEq ι] in
 private theorem physical_column {X J : Family m} {row : Face m → ι}
     (coherent : Coherent X p row) (grades : ∀ t∈J, t.card=p+2) :
     Physical X J p row (column X p row) := by
