@@ -106,6 +106,7 @@ def main():
     write_packets(OUT,plan,ROOT,RUN,m["upstream"],rows)
     shutil.copyfile(Path(__file__).with_name("resume_batches.py"),OUT/"resume_batches.py")
     shutil.copyfile(Path(__file__).with_name("publication.py"),OUT/"publication.py")
+    shutil.copyfile(Path(__file__).with_name("publisher_intake.py"),OUT/"publisher_intake.py")
     results={}
     for part in plan:
         name=part["id"]
@@ -136,5 +137,15 @@ def main():
     shutil.copyfile(WS/"integrated/full-H1-verdict.json",OUT/"full-H1-verdict.json")
     files={str(p.relative_to(OUT)):p for p in OUT.rglob("*") if p.is_file() and p.name!="registered-commit.json"}
     cs=register(files,manifest);write(OUT/"registered-commit.json",{"commit":cs,"status":status["status"]})
+    if status["status"]=="READY_FOR_PUBLISH":
+        from publisher_intake import stage_checkout,record_intake
+        try:
+            intake=stage_checkout(EVIDENCE,OUT,cs)
+        except (OSError,subprocess.TimeoutExpired,RuntimeError,ValueError,KeyError) as error:
+            intake={"status":"READY_FOR_PUBLISH","release":cs,"detail":str(error)[:400],
+                    "command":"python3 publisher_intake.py <math-work-checkout> . "+cs}
+        write(OUT/"publisher-intake.json",intake)
+        if intake.get("head") or intake.get("status")=="ALREADY_COVERED":
+            record_intake(EVIDENCE,cs,intake)
     print(status["status"],len(rows),"accepted",cs,flush=True)
 if __name__=="__main__":main()
