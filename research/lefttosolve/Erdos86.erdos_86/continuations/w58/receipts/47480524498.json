@@ -1,0 +1,105 @@
+{
+  "run_id": 47480524498,
+  "job_id": 145550101634,
+  "head_sha": "fb2c70644088512f896af41634b229fefef4fe09",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47480524498",
+  "workflow": {
+    "id": 47480524498,
+    "name": "W58 cofinal gap check",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 145550101634,
+    "name": "check",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Install the pinned toolchain",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Compile standalone helpers",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "Save helper receipts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 13
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15915529820,
+      "name": "w58-cofinal-gap-fb2c70644088512f896af41634b229fefef4fe09-1",
+      "size_in_bytes": 1595,
+      "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15915529820",
+      "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15915529820/zip",
+      "expired": false,
+      "created_at": "2026-12-05T04:49:22Z",
+      "expires_at": "2027-01-04T04:49:21Z",
+      "updated_at": "2026-12-05T04:49:22Z",
+      "digest": "sha256:5a9ed6cd71503ee54e56723aaa3e6d8c57882f590dab811ac1406c8e1fffe33e",
+      "workflow_run": {
+        "id": 47480524498,
+        "repository_id": 1481102258,
+        "head_repository_id": 1481102258,
+        "head_branch": "research/math-fleet/w58",
+        "head_sha": "fb2c70644088512f896af41634b229fefef4fe09"
+      }
+    }
+  ],
+  "verification_scope": "Standalone analytic helper only; not the root or the graph bridge",
+  "exit_status": 0,
+  "exact_check_log": "2026-12-05T04:49:16.6776335Z \u001b[36;1msources=(../evidence/research/math-fleet/workers/w58/helpers/CofinalGap.lean)\u001b[0m\n2026-12-05T04:49:16.6776698Z \u001b[36;1mfailed=0\u001b[0m\n2026-12-05T04:49:16.6776953Z \u001b[36;1mfor source in \"${sources[@]}\"; do\u001b[0m\n2026-12-05T04:49:16.6777253Z \u001b[36;1m  name=$(basename \"$source\" .lean)\u001b[0m\n2026-12-05T04:49:16.6777590Z \u001b[36;1m  sha256sum \"$source\" | tee -a \"$results/source-sha256.txt\"\u001b[0m\n2026-12-05T04:49:16.6778064Z \u001b[36;1m  args=(lake env lean -DwarningAsError=true \"$source\")\u001b[0m\n2026-12-05T04:49:16.6778375Z \u001b[36;1m  case \"$name\" in\u001b[0m\n2026-12-05T04:49:16.6778782Z \u001b[36;1m    Q3Certificate|Q3SamplingBridge|Q3GramBound|Q3MaskLayout|Q3EncodingTable|Q3MaskGeometry|Q3MaskEncode)\u001b[0m\n2026-12-05T04:49:16.6779250Z \u001b[36;1m      cp \"$source\" \"$name.lean\"\u001b[0m\n2026-12-05T04:49:16.6779547Z \u001b[36;1m      mkdir -p .lake/build/lib/lean\u001b[0m\n2026-12-05T04:49:16.6779941Z \u001b[36;1m      args=(lake env lean -DwarningAsError=true -o \".lake/build/lib/lean/$name.olean\" \"$name.lean\")\u001b[0m\n2026-12-05T04:49:16.6780330Z \u001b[36;1m      ;;\u001b[0m\n2026-12-05T04:49:16.6780541Z \u001b[36;1m  esac\u001b[0m\n2026-12-05T04:49:16.6780796Z \u001b[36;1m  printf '%q ' \"${args[@]}\" > \"$results/$name.command.txt\"\u001b[0m\n2026-12-05T04:49:16.6781169Z \u001b[36;1m  printf '\\n' >> \"$results/$name.command.txt\"\u001b[0m\n2026-12-05T04:49:16.6781446Z \u001b[36;1m  rc=0\u001b[0m\n2026-12-05T04:49:16.6781881Z \u001b[36;1m  \"${args[@]}\" > \"$results/$name.stdout.log\" 2> \"$results/$name.stderr.log\" || rc=$?\u001b[0m\n2026-12-05T04:49:16.6782380Z \u001b[36;1m  printf '%s\\n' \"$rc\" | tee \"$results/$name.exit-status.txt\"\u001b[0m\n2026-12-05T04:49:16.6782810Z \u001b[36;1m  cat \"$results/$name.stdout.log\"\u001b[0m\n2026-12-05T04:49:16.6783430Z \u001b[36;1m  cat \"$results/$name.stderr.log\" >&2\u001b[0m\n2026-12-05T04:49:16.6783817Z \u001b[36;1m  if (( rc != 0 )); then failed=1; fi\u001b[0m\n2026-12-05T04:49:16.6784176Z \u001b[36;1mdone\u001b[0m\n2026-12-05T04:49:16.6784487Z \u001b[36;1mexit \"$failed\"\u001b[0m\n2026-12-05T04:49:16.6817018Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-05T04:49:16.6817453Z ##[endgroup]\n2026-12-05T04:49:16.7023634Z fb2c70644088512f896af41634b229fefef4fe09\n2026-12-05T04:49:16.7035167Z 9097e2f90e66d2f6244209cb1c07f7120d17ec53\n2026-12-05T04:49:16.7331828Z Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)\n2026-12-05T04:49:16.7362936Z 4f6a17bda492f8e4f25fd50c05c2f5788f390a56a5efcb88b01a487cc4b4cefe  ../evidence/research/math-fleet/workers/w58/helpers/CofinalGap.lean\n2026-12-05T04:49:21.2960364Z 0\n2026-12-05T04:49:21.2967601Z 'MathFleet.W58.CofinalGap.cofinal_short_gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+  "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "source_sha256": "4f6a17bda492f8e4f25fd50c05c2f5788f390a56a5efcb88b01a487cc4b4cefe",
+  "command": "lake env lean -DwarningAsError=true ../evidence/research/math-fleet/workers/w58/helpers/CofinalGap.lean",
+  "axiom_readback": "MathFleet.W58.CofinalGap.cofinal_short_gap: [propext, Classical.choice, Quot.sound]"
+}

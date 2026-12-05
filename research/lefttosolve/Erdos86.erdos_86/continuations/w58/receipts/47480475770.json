@@ -1,0 +1,85 @@
+{
+  "run_id": 47480475770,
+  "job_id": 145549942428,
+  "head_sha": "2324148655a8c7529e82a7d071a3a21e037a878e",
+  "run_url": "https://github.com/tharunekam/math-work/actions/runs/47480475770",
+  "workflow": {
+    "id": 47480475770,
+    "name": "W58 facet stability replay",
+    "status": "completed",
+    "conclusion": "success"
+  },
+  "job": {
+    "id": 145549942428,
+    "name": "replay",
+    "status": "completed",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Exact replay",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "id": 15915767216,
+      "name": "w58-facet-stability-2324148655a8c7529e82a7d071a3a21e037a878e-1",
+      "size_in_bytes": 1311,
+      "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15915767216",
+      "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15915767216/zip",
+      "expired": false,
+      "created_at": "2026-12-05T04:47:32Z",
+      "expires_at": "2027-01-04T04:47:31Z",
+      "updated_at": "2026-12-05T04:47:32Z",
+      "digest": "sha256:4b5a6a1a02e8f97942274fdc0c70c7ce4dc20b6851ce619a78447da0e5beb985",
+      "workflow_run": {
+        "id": 47480475770,
+        "repository_id": 1481102258,
+        "head_repository_id": 1481102258,
+        "head_branch": "research/math-fleet/w58",
+        "head_sha": "2324148655a8c7529e82a7d071a3a21e037a878e"
+      }
+    }
+  ],
+  "verification_scope": "Finite integer replay of actual facet counts and Hall matching identities; not a Lean or root check",
+  "exit_status": 0,
+  "exact_check_log": "2026-12-05T04:47:27.1526637Z \u001b[36;1mnode --version | tee results/node-version.txt\u001b[0m\n2026-12-05T04:47:27.1526986Z \u001b[36;1mcd research/lefttosolve/Erdos86.erdos_86/continuations/w58/\u001b[0m\n2026-12-05T04:47:27.1527527Z \u001b[36;1msha256sum cofinal_facet_replay.js cofinal_facet_replay.json | tee \"$GITHUB_WORKSPACE/results/source-sha256.txt\"\u001b[0m\n2026-12-05T04:47:27.1528072Z \u001b[36;1mprintf '%s\\n' 'node cofinal_facet_replay.js' > \"$GITHUB_WORKSPACE/results/command.txt\"\u001b[0m\n2026-12-05T04:47:27.1528718Z \u001b[36;1mrc=0\u001b[0m\n2026-12-05T04:47:27.1529127Z \u001b[36;1mnode cofinal_facet_replay.js > \"$GITHUB_WORKSPACE/results/replay.json\" 2> \"$GITHUB_WORKSPACE/results/stderr.log\" || rc=$?\u001b[0m\n2026-12-05T04:47:27.1529747Z \u001b[36;1mprintf '%s\\n' \"$rc\" > \"$GITHUB_WORKSPACE/results/exit-status.txt\"\u001b[0m\n2026-12-05T04:47:27.1530112Z \u001b[36;1mcat \"$GITHUB_WORKSPACE/results/replay.json\"\u001b[0m\n2026-12-05T04:47:27.1530384Z \u001b[36;1mtest \"$rc\" = 0\u001b[0m\n2026-12-05T04:47:27.1530729Z \u001b[36;1mdiff -u cofinal_facet_replay.json \"$GITHUB_WORKSPACE/results/replay.json\"\u001b[0m\n2026-12-05T04:47:27.7940173Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}\n2026-12-05T04:47:27.7940753Z ##[endgroup]\n2026-12-05T04:47:27.8035072Z 2324148655a8c7529e82a7d071a3a21e037a878e\n2026-12-05T04:47:29.0285330Z v22.23.5\n2026-12-05T04:47:29.0654186Z c5d5c20810eb792690036b62c53d261583f9c728a44a155d3b13c4fe26dc04a4  cofinal_facet_replay.js\n2026-12-05T04:47:29.0654878Z f9e441a367662bf3de5778c7e664603e4bfebaef31a95a4e4d93a8dcd732bc69  cofinal_facet_replay.json\n2026-12-05T04:47:31.2106566Z {\n2026-12-05T04:47:31.2106993Z   \"Q3\": {\n2026-12-05T04:47:31.2107266Z     \"graphs\": 2902,\n2026-12-05T04:47:31.2107781Z     \"facet_assignments\": 55138,\n2026-12-05T04:47:31.2111775Z     \"conditional_direction_identities\": 78354,\n2026-12-05T04:47:31.2112330Z     \"matching_checks\": 78354,\n2026-12-05T04:47:31.2112854Z     \"zero_deficit_restricted_matching_checks\": 1149,\n2026-12-05T04:47:31.2113265Z     \"largest_deficit\": 9,\n2026-12-05T04:47:31.2113539Z     \"largest_gain\": 4,\n2026-12-05T04:47:31.2113841Z     \"largest_cross_matching_shortfall\": 4\n2026-12-05T04:47:31.2114169Z   },\n2026-12-05T04:47:31.2114443Z   \"Q4\": {\n2026-12-05T04:47:31.2114682Z     \"graphs\": 8,\n2026-12-05T04:47:31.2114930Z     \"facet_assignments\": 520,\n2026-12-05T04:47:31.2115261Z     \"conditional_direction_identities\": 864,\n2026-12-05T04:47:31.2115536Z     \"matching_checks\": 864,\n2026-12-05T04:47:31.2115842Z     \"zero_deficit_restricted_matching_checks\": 224,\n2026-12-05T04:47:31.2116148Z     \"largest_deficit\": 2,\n2026-12-05T04:47:31.2116378Z     \"largest_gain\": 1,\n2026-12-05T04:47:31.2116622Z     \"largest_cross_matching_shortfall\": 1\n2026-12-05T04:47:31.2116903Z   },\n2026-12-05T04:47:31.2117091Z   \"Q5\": {\n2026-12-05T04:47:31.2117314Z     \"graphs\": 3,\n2026-12-05T04:47:31.2117547Z     \"facet_assignments\": 633,\n2026-12-05T04:47:31.2117808Z     \"conditional_direction_identities\": 1215,\n2026-12-05T04:47:31.2118370Z     \"matching_checks\": 1215,\n2026-12-05T04:47:31.2118644Z     \"zero_deficit_restricted_matching_checks\": 25,\n2026-12-05T04:47:31.2118955Z     \"largest_deficit\": 7,\n2026-12-05T04:47:31.2119190Z     \"largest_gain\": 2,\n2026-12-05T04:47:31.2119417Z     \"largest_cross_matching_shortfall\": 3\n2026-12-05T04:47:31.2119694Z   }\n2026-12-05T04:47:31.2119872Z }",
+  "node": "v22.23.5",
+  "command": "node cofinal_facet_replay.js",
+  "source_sha256": "c5d5c20810eb792690036b62c53d261583f9c728a44a155d3b13c4fe26dc04a4",
+  "expected_and_actual_sha256": "f9e441a367662bf3de5778c7e664603e4bfebaef31a95a4e4d93a8dcd732bc69",
+  "byte_exact_diff": "success"
+}
