@@ -43,7 +43,7 @@ assert sum(map(len,expected.values())) == 3*k == spec["pairCount"]
 actual = spec["realization"]
 lo,hi = actual["interval"]
 assert (lo,hi) == (min(points),max(points))
-flags = bytearray(b"\\x01")*(hi-lo+1)
+flags = bytearray([1])*(hi-lo+1)
 for r in small:
     start = (-lo)%r
     flags[start::r] = bytes(len(flags[start::r]))
@@ -51,7 +51,7 @@ assert sum(flags) == actual["survivors_after_small_zero_rows"]
 need = sum(flags)-len(points)
 assert need == actual["other_survivors_to_remove"]
 cut = actual["cutoff"]
-prime_flags = bytearray(b"\\x01")*(cut+1)
+prime_flags = bytearray([1])*(cut+1)
 prime_flags[:2] = bytes(2)
 for q in range(2,isqrt(cut)+1):
     if prime_flags[q]:
