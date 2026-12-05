@@ -2,7 +2,7 @@
 
 Fix 0 < ε < 1/2 and ε < α < 1. Let H = ⌊x^(1+ε)⌋, z = ⌊x^α⌋, Q the product of primes through z, and V = φ(Q)/Q. After choosing one forbidden residue for each prime through z, let S be the remaining sites in [1,H], N its size and cᵣ the counts of S in residue r modulo a remaining prime p.
 
-For each p let Bₚ be the largest integer 0 ≤ m ≤ N that passes the **minimum-energy upper-bound test**: its observed energy Eₚ = ∑ cᵣ² is at least the minimum possible sum of squared counts in an integer histogram of total N with one specified entry m. This test does not check other information such as which integer energies above the minimum are realizable. Bₚ is exactly the quantity computed in the finite benchmark. For all sufficiently large x, there is a small-prime profile for which
+For each p let Bₚ be the largest integer 0 ≤ m ≤ N that passes the **minimum-energy upper-bound test**: its observed energy Eₚ = ∑ cᵣ² is at least the minimum possible sum of squared counts in an integer histogram of total N with one specified entry m. This test does not check other information such as which integer energies above the minimum are realizable. Bₚ is the *uncapped* integer bound reported in the finite benchmark. It may exceed the geometric upper bound ⌈H/p⌉ on the size of any single row. For all sufficiently large x, there is a small-prime profile for which
 `∑_{x/2<p≤x} Bₚ > N`.
 Consequently, the deterministic bound based on summing these individual integer collision capacities cannot prove the conjectured estimate uniformly for these cutoffs. This is a limitation of this specific certificate, not a construction of a covering system.
 
@@ -29,3 +29,7 @@ Every cᵣ ≤ ⌈H/p⌉, so 0 ≤ Dₚ ≤ Eₚ ≤ 2H²/p for sufficiently lar
 whereas E[N]=HV. Their ratio tends to infinity for each fixed ε<1/2. Some actual profile therefore has strict inequality as claimed.
 
 This is a paper argument. The companion Lean file verifies the histogram inequalities and the covering criterion. It does not formalize the probabilistic limit or the cited prime-distribution estimates. No restriction on simultaneous row intersections or higher histogram moments is used in this barrier.
+
+The argument does not cover a certificate that sums min(Bₚ,⌈H/p⌉). In particular its expected lower bound for Bₚ on the upper half of the prime range can exceed the room in any single residue class. Incorporating this readily available cap changes the method; the finite benchmark separately records this case.
+
+In the earlier shallow range α<1/e, the existing W66 first-moment obstruction still applies even with genuine upper caps: any valid bound for the maximum row is at least the average N/p, and ∑_{z<p≤x}1/p→log(1/α)>1. The new uncapped calculation extends past this shallow range without giving a capped obstruction there.
