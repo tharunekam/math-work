@@ -20,7 +20,13 @@ The strict integer caps are
 0 5 17 40 79 136 217 324 461 633 843 1095 1392 1738 2138
 ```
 
-For each index i the cap equals floor((154i³−1)/243). A separate direct enumeration of unordered triple sums supplies the 28,289 legal strict five-term prefixes in lexicographic order. The independent checker passes six small full-level calibrations and twelve sampled seed subtrees. The first 48 seeds are recorded in shard zero with 8,917,591 visits at depths five through fifteen, five depth-fourteen rows and no full row. The other hosted ranges resume from the stored next seed. Completion requires contiguous coverage of all four ranges and a zero final level.
+For each index i the cap equals floor((154i³−1)/243). A separate direct enumeration of unordered triple sums supplies the 28,289 legal strict five-term prefixes in lexicographic order. The independent checker passes six small full-level calibrations and twelve sampled seed subtrees. All four disjoint hosted ranges completed, including the opening 48 local seeds in shard zero. The independent replay visited 2,884,996,279 prefixes at depths 5–15, or **2,884,997,469** when counting the root and levels 1–4. It found 1,975 depth-14 rows and zero depth-15 rows. The 15-point row above passes the pinned upstream NtupleCondition signature check, hence the exact finite optimum is 154/243. The exhaustive lower bound uses two independently implemented native methods.
+
+The exact level sizes at depths 0–15 are
+
+    1, 1, 5, 58, 1125, 28289, 692224, 13208241, 149126095, 747254770, 1285189815, 625212934, 63296056, 985880, 1975, 0
+
+The checked aggregate is receipts/depth15-independent-complete.json. The original tally code was also replayed locally on immutable source/checkpoint snapshot c50ee3a100c1a5d40b7f13f1c7c78b5d0621940f, with repository I/O redirected to those exact snapshot files, independently reconstructing the pool hash, checking all four continuity boundaries and repeating the upper-witness test. The core insertion rule used by the optimizer has an independent pinned-kernel proof in FrontierInsertionIff.lean (commit 04c96f80225def287f1e87cef3951e108aa150ca). The billions of search visits were executed natively.
 
 ## Reproduction
 
@@ -35,4 +41,4 @@ python "$p/depth15_strict_hosted.py" --calibrate
 
 The five trailing arguments fix a normalized prefix. Omitting them selects the whole search. The plan file fixes the four ranges and the SHA-256 hashes of the native verifier and the orchestration sources.
 
-The optimizer run is https://github.com/tharunekam/math-work/actions/runs/47496292885. Its aggregated receipt is receipts/depth15-exhaustive.json at 9372f517e100f3dc4c0a0e407debdbbe3418e196. The separate strict verifier runs at https://github.com/tharunekam/math-work/actions/runs/47499924933. Both lower-bound computations use native code. A separate pinned Lean run checks the finite attaining row, its 15 cubic inequalities and the original NtupleCondition signature at https://github.com/tharunekam/math-work/actions/runs/47500277025. The infinite conjecture remains open.
+The optimizer run is https://github.com/tharunekam/math-work/actions/runs/47496292885. Its aggregated receipt is receipts/depth15-exhaustive.json at 9372f517e100f3dc4c0a0e407debdbbe3418e196. The separate strict verifier runs at https://github.com/tharunekam/math-work/actions/runs/47499924933. Both lower-bound computations use native code. A separate pinned Lean run checks the finite attaining row, its 15 cubic inequalities and the original NtupleCondition signature at https://github.com/tharunekam/math-work/actions/runs/47501726016. The infinite conjecture remains open.
