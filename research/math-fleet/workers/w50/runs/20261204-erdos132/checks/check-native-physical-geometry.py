@@ -50,7 +50,9 @@ groups = {
         "HorizontalRuler",
         "ReciprocalSampling",
         "RingPhase",
-        "RingCrossCount"
+        "RingCrossCount",
+        "RingChordSpectrum",
+        "RingRarityBudget"
       ]
     ],
     [
@@ -117,7 +119,10 @@ groups = {
         "ExactRingPairCount",
         "RingDirectionWeights",
         "WeightedRingSpectrum",
-        "PhysicalChordSpectra"
+        "PhysicalChordSpectra",
+        "RegularRingNormalization",
+        "RegularRingRarity",
+        "RegularRingDifference"
       ]
     ],
     [
