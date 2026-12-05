@@ -4,7 +4,7 @@ For every 0<ε,ρ≤1 there is an explicit integer n₀(ε,ρ) with this propert
 
 ## Parameters
 
-Set p=ε/4, J=ceil((100/p²)²), d₀=0. For j=0,…,J−1 choose integers
+Set p=ε/4, J=ceil(200 log(2/p)), d₀=0. For j=0,…,J−1 choose integers
 
     l_j = d_j + ceil(log₂(100/p²)) + 5,
     B_j = ceil(10J(l_j+1)/ρ),              D_j = l_j+B_j,
@@ -21,13 +21,13 @@ Fix a remaining k, set b=2^k, R=8b³. The actual outer vertices in [b³,(2b)³) 
 
 ## A clean dyadic frequency range via a finite L² identity
 
-Let F_d be the average of f on each dyadic subinterval of [0,1] of length 2^(−d), extended by zero. Increment vectors for a nested sequence of such partitions are orthogonal, since each new-minus-old average has zero integral on every old bin. Consequently ∑_j ||F_(d_(j+1))−F_(d_j)||²₂ ≤ ||f||²₂≤1. Some j satisfies ||G₁−G₀||₂≤p²/100, where G₀=F_(d_j), G₁=F_(d_(j+1)). This uses only finite sums of bin averages.
+Let F_d be the average of f on each dyadic subinterval of [0,1] of length 2^(−d), extended by zero. Increment vectors for a nested sequence of such partitions are orthogonal, since each new-minus-old average has zero integral on every old bin. Let v=∫f and E_j=||F_(d_j)||²₂. We have E₀=v², E_J≤v, and ||F_(d_(j+1))−F_(d_j)||²₂=E_(j+1)−E_j. Some j has E_(j+1)≤1.01 E_j, since otherwise (1.01)^J E₀>E₀/p≥v. Write G₀=F_(d_j), G₁=F_(d_(j+1)). Then ||G₁−G₀||₂≤0.1 sqrt(E_j). The required number of nested refinements is only O(log(1/ε)). This uses finite sums of bin averages.
 
 Write s=2^(−d_j). The old step function has ||G₀||²₂≥p². Translation by v can change it only within |v| of a bin boundary, of total measure ≤(1/s+1)|v|. Thus when |v|≤s p²/10,
 
-    ∫ G₀(y)G₀(y+v) dy ≥ p²−2|v|/s ≥ 4p²/5.
+    ∫ G₀(y)G₀(y+v) dy ≥ E_j−2|v|/s ≥ 4E_j/5.
 
-Cauchy–Schwarz and the two L² norms ≤1 show that replacing G₀ by G₁ in both factors changes this integral by at most 2p²/100. We may use the lower bound p²/2 uniformly in all those v.
+Cauchy–Schwarz shows that replacing G₀ by G₁ in both factors costs at most (1+sqrt(1.01)) sqrt(E_j) ||G₁−G₀||₂<0.21 E_j. We may thus use the lower bound p²/2 uniformly in all those v.
 
 For this j use an earlier rich k′ with l_j≤k−k′≤D_j. Its chosen old vertices, divided by R, have locations x in [2^(−3(D_j+1)), 2^(−3l_j)] and total mass at least m_j when each has mass R^(−1/3). For each integer t between t_j and d_(j+1)−4 set θ=2^(−t). The choices ensure θ≤x/16, |x±θ/2|≤s p²/10 and 2^(−d_(j+1))≤θ/16. Integrating the autocorrelation lower bound over [x−θ/2,x+θ/2] gives
 
