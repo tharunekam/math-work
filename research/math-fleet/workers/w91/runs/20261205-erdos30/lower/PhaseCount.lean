@@ -78,7 +78,9 @@ theorem empty_starts_le_triangle {M : ℕ} [NeZero M] (S T : Finset (ZMod M))
   let U : Finset (Σ _ : ℕ, ℕ) := (Finset.range K).sigma (fun i => Finset.range (i+1))
   let encode (t : ↥T) : ↥U :=
     ⟨⟨a t+b t,a t⟩, Finset.mem_sigma.mpr
-      ⟨Finset.mem_range.mpr (hab t),Finset.mem_range.mpr (by omega)⟩⟩
+      ⟨Finset.mem_range.mpr (hab t), Finset.mem_range.mpr (by
+        change a t < a t + b t + 1
+        omega)⟩⟩
   have inj : Function.Injective encode := by
     intro t s he
     have hpair := congrArg Subtype.val he

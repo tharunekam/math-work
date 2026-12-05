@@ -6,7 +6,7 @@ open W91.EmptyArcExtension
 
 noncomputable section
 
-variable {M : ℕ} [NeZero M] {E : Type*} [Field E]
+variable {M : ℕ} {E : Type*} [Field E]
 
 /-- The multiplicative field element at a cyclic exponent. -/
 def phase (e : ZMod M ≃+ Additive Eˣ) (a : ZMod M) : E :=
@@ -15,12 +15,14 @@ def phase (e : ZMod M ≃+ Additive Eˣ) (a : ZMod M) : E :=
 theorem phase_add (e : ZMod M ≃+ Additive Eˣ) (a b : ZMod M) :
     phase e (a+b) = phase e a * phase e b := by
   simp only [phase, map_add]
+  rfl
 
 theorem phase_nat (e : ZMod M ≃+ Additive Eˣ) (i : ℕ) :
     phase e (i : ZMod M) = (phase e 1)^i := by
   induction i with
   | zero =>
     simp only [Nat.cast_zero, pow_zero, phase, map_zero]
+    rfl
   | succ n ih =>
     rw [Nat.cast_succ, phase_add, ih, pow_succ]
 
@@ -31,7 +33,9 @@ theorem phase_injective (e : ZMod M ≃+ Additive Eˣ) :
   change Additive.toMul (e a) = Additive.toMul (e b)
   exact Units.ext h
 
-theorem phase_pow_ne_one (e : ZMod M ≃+ Additive Eˣ) (i : ℕ) (hi : 0<i) (hm : i<M) :
+variable [NeZero M]
+
+theorem phase_pow_ne_one (e : ZMod M ≃+ Additive Eˣ) (i : ℕ) (hi : 0 < i) (hm : i < M) :
     (phase e 1)^i ≠ 1 := by
   intro he
   have hz : phase e (0 : ZMod M) = 1 := by simpa only [Nat.cast_zero, pow_zero] using phase_nat e 0
@@ -95,7 +99,7 @@ theorem trace_hit_of_determinant (σ : E ≃+* E) (z A B : E) (hA : A ≠ 1)
 /-- Either there is a marked endpoint pair and its interior mark forces
 extension, or the endpoint difference itself is missing. -/
 private theorem extend_of_forced_hit (S : Finset (ZMod M)) (hs : IsSidon (S : Set (ZMod M)))
-    (L j : ℕ) (hL : L+1<M) (hj : 0<j) (hjL : j≤L)
+    (L j : ℕ) (hL : L+1 < M) (hj : 0 < j) (hjL : j≤L)
     (hforce : ∀ w ∈ S, w+((L+1 : ℕ) : ZMod M) ∈ S → w+(j : ZMod M) ∈ S)
     (hstart : ∃ t, avoids S L t) : ∃ t, avoids S (L+1) t := by
   classical
@@ -108,14 +112,14 @@ private theorem extend_of_forced_hit (S : Finset (ZMod M)) (hs : IsSidon (S : Se
 /-- For an actual cyclic generator x and its conjugate y=x^q, the quartic
 condition alone upgrades a 2q−1-site empty arc to 2q+2 sites. -/
 theorem quartic_extends_trace_ruler (e : ZMod M ≃+ Additive Eˣ) (σ : E ≃+* E)
-    (q : ℕ) (hq : 3 ≤ q) (hM : 2*q+2<M)
+    (q : ℕ) (hq : 3 ≤ q) (hM : 2*q+2 < M)
     (x y : E) (hx : x=phase e 1) (hy : x^q=y) (hσx : σ x=y) (hσy : σ y=x)
     (hF : (x*y)*(x+y)^2-(x*y)^2-x*y-(x+y)=0)
     (hstart : ∃ t, avoids (ruler e σ) (2*q-1) t) :
     ∃ t, avoids (ruler e σ) (2*q+2) t := by
   let S := ruler e σ
   have hs := trace_ruler_sidon e σ
-  have hg (i : ℕ) (hi : 0<i) (him : i<M) : x^i ≠ 1 := by
+  have hg (i : ℕ) (hi : 0 < i) (him : i < M) : x^i ≠ 1 := by
     simpa only [hx] using phase_pow_ne_one e i hi him
   have hp : x^(2*q)=y^2 := by rw [Nat.mul_comm, pow_mul, hy]
   have hp₁ : x^(q+2)=y*x^2 := by rw [pow_add,hy]

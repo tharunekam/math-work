@@ -1,0 +1,51 @@
+{
+  "run": 47488681795,
+  "head": "da8fc68e46e264def394405bb05da212082f3341",
+  "job": 145576233793,
+  "outcome": "failure",
+  "focus_errors": {
+    "BoseQuarticBridge": [
+      "BoseQuarticBridge.lean:16:45: error: unsolved goals\nM : ℕ\ninst✝¹ : NeZero M\nE : Type u_1\ninst✝ : Field E\ne : ZMod M ≃+ Additive Eˣ\na b : ZMod M\n⊢ ↑(Additive.toMul (e a + e b)) = ↑(Additive.toMul (e a)) * ↑(Additive.toMul (e b))",
+      "BoseQuarticBridge.lean:22:9: error: unsolved goals\ncase zero\nM : ℕ\ninst✝¹ : NeZero M\nE : Type u_1\ninst✝ : Field E\ne : ZMod M ≃+ Additive Eˣ\n⊢ ↑(Additive.toMul 0) = 1",
+      "BoseQuarticBridge.lean:34:70: error: unexpected token ')'; expected term",
+      "BoseQuarticBridge.lean:118:27: error: unexpected token ')'; expected term",
+      "BoseQuarticBridge.lean:118:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class\n  OfNat (Type ?u.131) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Type ?u.131\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+      "BoseQuarticBridge.lean:118:7: error: Missing cases:",
+      "BoseQuarticBridge.lean:115:41: error: unsolved goals\nM : ℕ\ninst✝¹ : NeZero M\nE : Type u_1\ninst✝ : Field E\ne : ZMod M ≃+ Additive Eˣ\nσ : E ≃+* E\nq : ℕ\nhq : 3 ≤ q\nhM : 2 * q + 2 < M\nx y : E\nhx : x = phase e 1\nhy : x ^ q = y\nhσx : σ x = y\nhσy : σ y = x\nhF : x * y * (x + y) ^ 2 - (x * y) ^ 2 - x * y - (x + y) = 0\nhstart : ∃ t, avoids (ruler e σ) (2 * q - 1) t\nS : Finset (ZMod M) := ruler e σ\nhs : IsSidon ↑(ruler e σ)\n⊢ ∃ t, avoids (ruler e σ) (2 * q + 2) t\n"
+    ],
+    "PhaseCount": [
+      "PhaseCount.lean:81:61: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  g ≥ 0\n  f ≥ 0\n  f - g ≥ 1\n  e ≥ 0\n  d ≥ 0\n  c ≥ 0\n  c - d - e ≥ 1\nwhere\n c := ↑M\n d := ↑L\n e := ↑K\n f := ↑⟨a t + b t, a t⟩.snd\n g := ↑⟨a t + b t, a t⟩.fst\n"
+    ],
+    "FiniteRingCertificate": [
+      "FiniteRingCertificate.lean:16:44: error: Application type mismatch: The argument\n  hc.left\nhas type\n  x ^ m = 1\nbut is expected to have type\n  0 < m\nin the application\n  orderOf_eq_of_pow_and_pow_div_prime hc.left\n"
+    ],
+    "OneOmissionScalar": [
+      "OneOmissionScalar.lean:46:47: error: unsolved goals\nK : Type u_1\ninst✝ : Field K\nx y : K\nhx : x ≠ 0\nhy : y ≠ 0\nhsep : x - y ≠ 0\nhtrace : x + y ≠ 0\n⊢ ¬-(x * y) + (-(x * y) ^ 2 + (5 * (x * y) * (x + y) - (x + y) ^ 3)) = 0 ↔\n    ¬(x + y) ^ 3 - 5 * (x * y) * (x + y) + (x * y) ^ 2 + x * y = 0\n"
+    ],
+    "SmallQuarticRulers": [
+      "SmallQuarticRulers.lean:1:0: error: unknown module prefix 'FormalConjectures'\n\nNo directory 'FormalConjectures' or file 'FormalConjectures.olean' in the search path entries:\n/home/runner/work/math-work/math-work/results/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Cli/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/LeanSearchClient/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/Qq/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/aesop/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/batteries/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/importGraph/.lake/build/lib/lean\n/home/runner/work/math-work/math-work/formal/.lake/packages/mathlib/.lake/build/lib/lean\n/home/runner/work/math-work/"
+    ]
+  },
+  "corrections": [
+    [
+      "PhaseCount",
+      "9453500af720390a1eed561673e7b8d513c6fd14"
+    ],
+    [
+      "BoseQuarticBridge",
+      "ca4d8322724cb0a9817f08ad71ba48642ee8907f"
+    ],
+    [
+      "FiniteRingCertificate",
+      "d61ca5c9338d7cf31d8323df63160424c67f0b04"
+    ],
+    [
+      "OneOmissionScalar",
+      "dd8f17184946a62195a57c2c78e88531c242301e"
+    ],
+    [
+      "SmallQuarticRulers",
+      "7b4577e3fcee0d407d68246c38d61952ffefe322"
+    ]
+  ]
+}

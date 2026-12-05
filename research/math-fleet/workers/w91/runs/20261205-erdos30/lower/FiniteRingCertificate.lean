@@ -13,7 +13,7 @@ def checks {R : Type*} [Monoid R] (x : R) (m : ℕ) : Prop :=
 
 theorem order_eq_of_checks {R : Type*} [Monoid R] (x : R) (m : ℕ) (hm : 0 < m)
     (hc : checks x m) : orderOf x = m := by
-  apply orderOf_eq_of_pow_and_pow_div_prime hc.1
+  apply orderOf_eq_of_pow_and_pow_div_prime hm hc.1
   intro p hp hd
   exact hc.2 p (Nat.mem_primeFactors.mpr ⟨hp, hd, hm.ne'⟩)
 
