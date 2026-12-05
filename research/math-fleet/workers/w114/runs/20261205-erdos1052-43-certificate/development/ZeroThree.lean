@@ -28,8 +28,8 @@ private def PRIM : ℕ :=
 private def P100 : ℕ :=
   1267650600228229401496703205376
 
-private def BOUND72 : ℕ :=
-  4722366482869645213696
+private def BOUND128 : ℕ :=
+  340282366920938463463374607431768211456
 
 private def MGREEDY : ℕ :=
   18446744073709551616
@@ -46,9 +46,10 @@ private def powMod (m : ℕ) : ℕ → ℕ → ℕ → ℕ
 private def isComp (q : ℕ) : Bool :=
   cond (Nat.blt 1 q)
     (or (and (Nat.blt 499 q) (not (Nat.beq (Nat.gcd q PRIM) 1)))
-      (and (Nat.blt q BOUND72)
-        (or (and (Nat.blt 2 q) (not (Nat.beq (powMod q 9 2 (Nat.sub q 1)) 1)))
-          (and (Nat.blt 3 q) (not (Nat.beq (powMod q 9 3 (Nat.sub q 1)) 1))))))
+      (and (Nat.blt q BOUND128)
+        (and (or (Nat.ble q 499) (Nat.blt 249001 q))
+        (or (and (Nat.blt 2 q) (not (Nat.beq (powMod q 16 2 (Nat.sub q 1)) 1)))
+          (and (Nat.blt 3 q) (not (Nat.beq (powMod q 16 3 (Nat.sub q 1)) 1)))))))
     true
 
 private def eFor (z : ℕ) : ℕ :=
@@ -56,14 +57,15 @@ private def eFor (z : ℕ) : ℕ :=
     (cond (Nat.ble z 8191) 13
       (cond (Nat.ble z 131071) 17
         (cond (Nat.ble z 524287) 19
-          (cond (Nat.ble z 2147483647) 31 61))))
+          (cond (Nat.ble z 2147483647) 31 (cond (Nat.ble z 2305843009213693951) 61 89)))))
 
 private def eDen (z : ℕ) : ℕ :=
   cond (Nat.ble z 127) 378
     (cond (Nat.ble z 8191) 24570
       (cond (Nat.ble z 131071) 393210
         (cond (Nat.ble z 524287) 1572858
-          (cond (Nat.ble z 2147483647) 6442450938 6917529027641081850))))
+          (cond (Nat.ble z 2147483647) 6442450938
+            (cond (Nat.ble z 2305843009213693951) 6917529027641081850 1856910058928070412348686330)))))
 
 private def isExcluded (y : ℕ) : Bool :=
   or (Nat.beq y 23) (or (Nat.beq y 137) (Nat.beq y 547))
@@ -83,7 +85,7 @@ private def checkChargeLoop (z H M2 s : ℕ) : ℕ → ℕ → Bool
 
 private def checkChargesRec (z H M2 : ℕ) : List ℕ → List ℕ → ℕ → ℕ → Bool
   | [], [], p, s =>
-    cond (Nat.blt 1 p) (checkChargeLoop z H M2 s 72 (Nat.mul 2 p)) true
+    cond (Nat.blt 1 p) (checkChargeLoop z H M2 s 128 (Nat.mul 2 p)) true
   | f :: xs, cf :: a, p, s =>
     and (checkChargesRec z H M2 xs a p s)
       (let fp := Nat.mul f p
@@ -134,7 +136,7 @@ private def checkNode (b D : ℕ) (xs : List ℕ) (z H M : ℕ) (a : List ℕ) :
     (Nat.mul (Nat.mul (Nat.mul cap E) M) K2)
   let rhs := Nat.mul (Nat.mul (Nat.mul (Nat.mul A cap) E) M) P100
   and (Nat.ble 44 z)
-  (and (Nat.blt z BOUND72)
+  (and (Nat.blt z BOUND128)
   (and (Nat.ble 2 H)
   (and (Nat.blt 0 M)
   (and (Nat.beq xs.length a.length)
@@ -159,7 +161,7 @@ private def genChildrenLoop (b z : ℕ) (vs : List ℕ) : ℕ → ℕ → ℕ �
 
 private def genChildrenRec (b D z : ℕ) : List ℕ → ℕ → List ℕ → List (ℕ × ℕ × List ℕ) → List (ℕ × ℕ × List ℕ)
   | [], p, vs, acc =>
-    genChildrenLoop b z vs 72 (Nat.mul 2 D) (Nat.mul 2 p) acc
+    genChildrenLoop b z vs 128 (Nat.mul 2 D) (Nat.mul 2 p) acc
   | f :: xs, p, vs, acc =>
     let acc1 := genChildrenRec b D z xs p (f :: vs) acc
     let fp := Nat.mul f p
@@ -201,7 +203,7 @@ private def greedyLoop (z H mask lastIdx : ℕ) : ℕ → ℕ → List ℕ → L
 
 private def greedyRec (z H : ℕ) : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → List ℕ → List ℕ
   | [], _, _, p, mask, lastIdx, a =>
-    cond (Nat.blt 1 p) (greedyLoop z H mask lastIdx 72 (Nat.mul 2 p) a) a
+    cond (Nat.blt 1 p) (greedyLoop z H mask lastIdx 128 (Nat.mul 2 p) a) a
   | f :: xs, idx, bit, p, mask, lastIdx, a =>
     let a1 := greedyRec z H xs (Nat.add idx 1) (Nat.mul 2 bit) p mask lastIdx a
     let fp := Nat.mul f p
@@ -523,8 +525,8 @@ private lemma pow_mod_prime {q a : ℕ} (hq : q.Prime) (ha : a < q) (ha0 : a ≠
   change a ^ (q - 1) % q = 1 % q at hh
   simpa [Nat.mod_eq_of_lt hq.one_lt] using hh
 
-private lemma bound72_eq : BOUND72 = 256 ^ 9 := by decide +kernel
-private lemma bound72_pow2 : BOUND72 = 2 ^ 72 := by decide +kernel
+private lemma bound128_eq : BOUND128 = 256 ^ 16 := by decide +kernel
+private lemma bound128_pow2 : BOUND128 = 2 ^ 128 := by decide +kernel
 private lemma p100_eq : P100 = 2 ^ 100 := by decide +kernel
 
 private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime := by
@@ -533,14 +535,14 @@ private lemma not_prime_of_isComp {q : ℕ} (h : isComp q = true) : ¬ q.Prime :
   · rw [(nblt_t 1 q).mpr h1, cond_true] at h
     simp only [Bool.or_eq_true, Bool.and_eq_true, Bool.not_eq_true',
       nblt_t, nbeq_f, nsub] at h
-    rcases h with ⟨h499, hgcd⟩ | ⟨hqb, hpow⟩
+    rcases h with ⟨h499, hgcd⟩ | ⟨hqb, _, hpow⟩
     · exact not_prime_of_gcd_prim h499 hgcd
     · intro hp
-      have hq1 : q - 1 < 256 ^ 9 := by rw [← bound72_eq]; omega
+      have hq1 : q - 1 < 256 ^ 16 := by rw [← bound128_eq]; omega
       rcases hpow with ⟨h2, hne⟩ | ⟨h3, hne⟩
-      · rw [powMod_eq q 9 2 (q - 1) hq1] at hne
+      · rw [powMod_eq q 16 2 (q - 1) hq1] at hne
         exact hne (pow_mod_prime hp h2 (by decide))
-      · rw [powMod_eq q 9 3 (q - 1) hq1] at hne
+      · rw [powMod_eq q 16 3 (q - 1) hq1] at hne
         exact hne (pow_mod_prime hp h3 (by decide))
   · intro hp
     exact h1 hp.one_lt
@@ -551,22 +553,24 @@ private def factor (k : ℕ) : ℕ :=
   else if k == 11 then 23 else if k == 23 then 47 else if k == 29 then 233
   else if k == 37 then 223 else if k == 41 then 13367 else if k == 43 then 431
   else if k == 47 then 2351 else if k == 53 then 6361 else if k == 59 then 179951
-  else 1
+  else if k == 67 then 193707721 else if k == 71 then 228479 else if k == 73 then 439
+  else if k == 79 then 2687 else if k == 83 then 167 else 1
 
-private lemma mersenne_table (k : Fin 61) :
+private lemma mersenne_table (k : Fin 89) :
     let q := 2 ^ k.val - 1
-    q < 44 ∨ k.val ∈ ([7, 13, 17, 19, 31] : List ℕ) ∨
+    q < 44 ∨ k.val ∈ ([7, 13, 17, 19, 31, 61] : List ℕ) ∨
       (1 < factor k.val ∧ factor k.val < q ∧ factor k.val ∣ q) := by
   revert k
   decide +kernel
 
-private lemma eFor_le_61 (z : ℕ) : eFor z ≤ 61 := by
+private lemma eFor_le_89 (z : ℕ) : eFor z ≤ 89 := by
   unfold eFor
   cases Nat.ble z 127 <;> simp
   cases Nat.ble z 8191 <;> simp
   cases Nat.ble z 131071 <;> simp
   cases Nat.ble z 524287 <;> simp
   cases Nat.ble z 2147483647 <;> simp
+  cases Nat.ble z 2305843009213693951 <;> simp
 
 private lemma two_le_eFor (z : ℕ) : 2 ≤ eFor z := by
   unfold eFor
@@ -575,6 +579,7 @@ private lemma two_le_eFor (z : ℕ) : 2 ≤ eFor z := by
   cases Nat.ble z 131071 <;> simp
   cases Nat.ble z 524287 <;> simp
   cases Nat.ble z 2147483647 <;> simp
+  cases Nat.ble z 2305843009213693951 <;> simp
 
 private lemma eDen_eq (z : ℕ) : (eDen z : ℚ) = 3 * ((2 : ℚ) ^ (eFor z) - 2) := by
   unfold eDen eFor
@@ -582,7 +587,8 @@ private lemma eDen_eq (z : ℕ) : (eDen z : ℚ) = 3 * ((2 : ℚ) ^ (eFor z) - 2
   cases Nat.ble z 8191 <;> simp <;> try norm_num
   cases Nat.ble z 131071 <;> simp <;> try norm_num
   cases Nat.ble z 524287 <;> simp <;> try norm_num
-  cases Nat.ble z 2147483647 <;> simp <;> norm_num
+  cases Nat.ble z 2147483647 <;> simp <;> try norm_num
+  cases Nat.ble z 2305843009213693951 <;> simp <;> norm_num
 
 private lemma eDen_pos (z : ℕ) : 0 < eDen z := by
   unfold eDen
@@ -591,18 +597,19 @@ private lemma eDen_pos (z : ℕ) : 0 < eDen z := by
   cases Nat.ble z 131071 <;> simp
   cases Nat.ble z 524287 <;> simp
   cases Nat.ble z 2147483647 <;> simp
+  cases Nat.ble z 2305843009213693951 <;> simp
 
 private lemma eFor_sound {z : ℕ} (hz : 44 ≤ z) (k : Fin (eFor z)) :
     let q := 2 ^ k.val - 1
     q < z ∨ ¬ q.Prime := by
-  have h61 := eFor_le_61 z
+  have h89 := eFor_le_89 z
   have hk := k.isLt
   change 2 ^ k.val - 1 < z ∨ ¬ Nat.Prime (2 ^ k.val - 1)
   rcases mersenne_table ⟨k.val, by omega⟩ with h | h | ⟨ha, hb, hd⟩
   · exact Or.inl (lt_of_lt_of_le h hz)
-  · change k.val ∈ ([7, 13, 17, 19, 31] : List ℕ) at h
+  · change k.val ∈ ([7, 13, 17, 19, 31, 61] : List ℕ) at h
     simp only [List.mem_cons, List.not_mem_nil, or_false] at h
-    rcases h with h | h | h | h | h
+    rcases h with h | h | h | h | h | h
     · left; rw [h] at hk ⊢; unfold eFor at hk
       cases c1 : Nat.ble z 127 <;> simp [c1] at hk ⊢
       have := (nble_f z 127).mp c1; omega
@@ -628,6 +635,14 @@ private lemma eFor_sound {z : ℕ} (hz : 44 ≤ z) (k : Fin (eFor z)) :
       cases c4 : Nat.ble z 524287 <;> simp [c4] at hk
       cases c5 : Nat.ble z 2147483647 <;> simp [c5] at hk
       have := (nble_f z 2147483647).mp c5; omega
+    · left; rw [h] at hk ⊢; unfold eFor at hk
+      cases c1 : Nat.ble z 127 <;> simp [c1] at hk
+      cases c2 : Nat.ble z 8191 <;> simp [c2] at hk
+      cases c3 : Nat.ble z 131071 <;> simp [c3] at hk
+      cases c4 : Nat.ble z 524287 <;> simp [c4] at hk
+      cases c5 : Nat.ble z 2147483647 <;> simp [c5] at hk
+      cases c6 : Nat.ble z 2305843009213693951 <;> simp [c6] at hk
+      have := (nble_f z 2305843009213693951).mp c6; omega
   · right
     intro hp
     have ht := (Nat.dvd_prime hp).mp hd
@@ -973,7 +988,7 @@ private lemma mem_genChildrenRec_of_mem {b D z : ℕ} :
     · rw [(nble_f z (2 * (f * p) - 1)).mpr hpr, cond_false]
       exact mem_genChildrenRec_of_mem (b := b) (D := D) (z := z) h1
 
-private lemma genChildrenRec_complete {b D z : ℕ} (hz : z < BOUND72) :
+private lemma genChildrenRec_complete {b D z : ℕ} (hz : z < BOUND128) :
     ∀ {xs : List ℕ} {p : ℕ} {vs : List ℕ} {acc : List (ℕ × ℕ × List ℕ)},
       xs.Nodup → vs.Nodup → (∀ x ∈ xs, x ∉ vs) → (∀ x ∈ xs, 1 < x) → 1 ≤ p →
       ∀ {U : Finset ℕ}, U ⊆ xs.toFinset →
@@ -992,23 +1007,23 @@ private lemma genChildrenRec_complete {b D z : ℕ} (hz : z < BOUND72) :
     unfold genChildrenRec
     simp only [nmul]
     obtain ⟨j, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
-    have hj72 : j < 72 := by
+    have hj128 : j < 128 := by
       by_contra hge
-      have h72 : 72 ≤ j := by omega
-      have hpow : 2 ^ 72 ≤ 2 ^ j := Nat.pow_le_pow_right (by decide) h72
-      have hbig : 2 ^ 72 ≤ 2 ^ (j + 1) * p - 1 := by
+      have h128 : 128 ≤ j := by omega
+      have hpow : 2 ^ 128 ≤ 2 ^ j := Nat.pow_le_pow_right (by decide) h128
+      have hbig : 2 ^ 128 ≤ 2 ^ (j + 1) * p - 1 := by
         have h1 : 2 ^ (j + 1) * p = 2 * (2 ^ j * p) := by ring
         rw [h1]
-        have h2 : 2 ^ 72 ≤ 2 ^ j * p := hpow.trans (Nat.le_mul_of_pos_right _ hp)
+        have h2 : 2 ^ 128 ≤ 2 ^ j * p := hpow.trans (Nat.le_mul_of_pos_right _ hp)
         omega
       change 2 ^ (j + 1) * p - 1 < z at hyz
-      rw [bound72_pow2] at hz
+      rw [bound128_pow2] at hz
       omega
     have heq1 : 2 ^ (j + 1) * p = 2 ^ j * (2 * p) := by ring
     have heq2 : D * 2 ^ (j + 1) = 2 ^ j * (2 * D) := by ring
     rw [heq2, heq1]
     rw [heq1] at hby hyz hyp hyex
-    exact genChildrenLoop_complete hj72 hby hyz hyp hyex
+    exact genChildrenLoop_complete hj128 hby hyz hyp hyex
   | f :: xs, p, vs, acc, hnx, hnv, hdisj, hgt, hp, U, hU, k, hk => by
     rw [List.nodup_cons] at hnx
     have hgt_f : 1 < f := hgt f List.mem_cons_self
