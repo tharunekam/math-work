@@ -1,0 +1,84 @@
+name: Compare W116 stock lint results across the catalog update
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: ['.github/workflows/w47-w116-catalog-lint.yml']
+permissions:
+  contents: read
+jobs:
+  lint:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out the five accepted files and original checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: 37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8
+          path: submission
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/lint.py
+            /tools/check.sh
+            /data/
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H*.lean
+            /reductions/Erdos107*.lean
+          persist-credentials: false
+      - name: Read the immutable worker packet
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          path: packet
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json
+          persist-credentials: false
+      - name: Read the catalog update
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 79bfc86733458e76377122e3b0f814b5098e6554
+          path: upstream
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /data/catalog.json
+          persist-credentials: false
+      - name: Run 10 official lints and compare every output byte
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib, json, subprocess, sys
+          root = Path.cwd()
+          submission = root / "submission"
+          packet = json.loads((root / "packet/research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json").read_bytes())
+          assert len(packet["files"]) == 5
+          receipt = {"files": {}, "catalogs": {}, "lint": "1de1860775096b64aa201a05483e73a5b8309d61"}
+          def blob(path):
+              return subprocess.check_output(["git", "hash-object", str(path)], text=True).strip()
+          assert blob(submission / "tools/lint.py") == receipt["lint"]
+          assert blob(submission / "tools/check.sh") == "86418813a1ec40ac6f59c89920c7201c5788af1a"
+          for tag, expected in [("original", "a9ce8999fa8f93813d0477e74a15f82f63133996"),
+                                ("current", "9c9b1d20803851094031450fef9edfa7c1ff393a")]:
+              catalog = submission / "data/catalog.json"
+              if tag == "current":
+                  catalog.write_bytes((root / "upstream/data/catalog.json").read_bytes())
+              assert blob(catalog) == expected
+              receipt["catalogs"][tag] = expected
+              for path, info in packet["files"].items():
+                  raw = (submission / path).read_bytes()
+                  assert hashlib.sha256(raw).hexdigest() == info["sha256"]
+                  command = [sys.executable, "-I", "tools/lint.py", path, "data/catalog.json"]
+                  run = subprocess.run(command, cwd=submission, capture_output=True, timeout=120)
+                  assert run.returncode == 0 and not run.stderr, (path, run.returncode, run.stderr, run.stdout)
+                  assert json.loads(run.stdout)["ok"] is True
+                  result = receipt["files"].setdefault(path, {"source": info["sha256"]})
+                  result[tag] = {"sha256": hashlib.sha256(run.stdout).hexdigest(), "exit": run.returncode,
+                                 "stdout": run.stdout.decode()}
+                  print(tag, path, result[tag]["sha256"], flush=True)
+          assert all(row["original"] == row["current"] for row in receipt["files"].values())
+          (root / "official-double-lint.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-official-double-lint-${{ github.run_id }}
+          path: official-double-lint.json
+          if-no-files-found: error
