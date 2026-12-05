@@ -6,26 +6,39 @@
   "problem_id": "Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3",
   "url": "https://www.lefttosolve.com/p/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3",
   "timestamp": "2026-12-05T05:36:21Z",
-  "status": "IN_PROGRESS",
+  "status": "READY_FOR_PUBLICATION",
   "upstream_path": "proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean",
   "target_kind": "One finite reduction hypothesis for the $500 Erdős–Szekeres problem 107; this step does not earn the parent prize.",
   "parent_reduction": "https://github.com/lefttosolve2/open-math-agents/pull/168678",
   "canonical_base": "50828f906b92a5547bcbb42834c2bb29277620ce",
   "root_proved": false,
-  "step_proved": false,
-  "official_checked": false,
+  "step_proved": true,
+  "official_checked": true,
   "upstream_merged": false,
   "scope": "Only H3 of Paulo Geyer's registered R2-subtree split. Worker w40 owns a different R1 subtree. Limit the search and any publication to this exact target.",
-  "last_updated_at": "2026-12-05T06:31:26Z",
+  "last_updated_at": "2026-12-05T07:10:16Z",
   "candidate_verification": {
-    "candidate_commit": "4ebb6b1edd4138a8c9e49b8595b5accac4fa69f3",
-    "preflight_run": "https://github.com/tharunekam/math-work/actions/runs/47489207627",
+    "candidate_commit": "d3cffaf895e56f4a83b7e9acce23544fde6ae18f",
+    "blob": "a98d515f88361fc107d8488eb18a7c17e8300038",
+    "proof_sha256": "a54f8f786691aebd4417c28b8680467b42e1a58cc816d94bf9c7769b0926530a",
+    "proof_bytes": 517826,
+    "official_run": "https://github.com/tharunekam/math-work/actions/runs/47490213537",
     "lint": "passed",
-    "kernel_check": "pending"
+    "kernel_check": "accepted",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_verdict_commit": "aa703da227bbdceabce381b1e254a9a57f852cc6",
+    "raw_verdict_path": "research/math-fleet/workers/w93/verification/47490213537/verdict.json",
+    "raw_verdict_sha256": "6d79649acaf985785036f2da0b727e7b5eb642a61d82e9804ee8b31f01aecc2c",
+    "independent_review_commit": "3b97f9fd05c13a531a93661a6936308a03216962",
+    "independent_kernel_run": "https://github.com/tharunekam/math-work/actions/runs/47490176484"
   },
   "certificate": {
-    "archive_commit": "34da6a5f561ac569c53c16341df51e3aea9ce4ee",
-    "archive_path": "research/math-fleet/workers/w93/cert/H3.lrat.gz.b64",
+    "archive_commit": "813b4329733a6dca5c8e28626b8cc019d1352d52",
+    "archive_path": "research/math-fleet/workers/w93/cert/H3.lrat.gz",
     "compressed_blob_sha": "5d0024723f1151e6b2e20d507fc50c6d2727336d",
     "lrat_sha256": "ce1761ce58e4a617f0786d5e21baa8de8ae5cc034140d11960e3422d403e92f8",
     "cnf_variables": 1040,
@@ -36,11 +49,15 @@
     "result": "Verified with lrat-check and an independent Python replay. The certificate was reproduced byte for byte."
   },
   "upstream_submission": {
-    "state": "not_submitted",
+    "state": "eligible_in_signed_publisher_intake",
+    "intake_pull_request": "https://github.com/tharunekam/math-work/pull/228",
+    "intake_merge": "aa0f6ea3d250ce16dc6327e1571a3e53c5029d56",
+    "fork_head": "tharunekam:w93-erdos107-h3-4ebb6b1",
+    "fork_commit": "107c30791b6e3a393b2cc0bff4b2c8699a2f4ad5",
     "pull_request": null,
-    "queue_position": null
+    "signed_receipt": null
   },
-  "next": "Wait for the exact Lean checker result on the lint-clean numeric candidate. Integrate any needed corrections before publishing upstream.",
+  "next": "Observe the signed publisher receipt or upstream PR, record submit, then verify the exact proof digest on canonical main before recording complete.",
   "previous_preflight": {
     "candidate_commit": "afa62ea03b0556ffa517d73315a04252790f3ea3",
     "preflight_run": "https://github.com/tharunekam/math-work/actions/runs/47488207309",
