@@ -1,0 +1,45 @@
+namespace W140PureReplay
+
+open W134Resolution
+
+/-- Bound-checked prior-row access. An invalid index returns a tautology. -/
+def entry (cache : Array Clause) (i : Nat) : Clause :=
+  if h : i < cache.size then cache[i] else taut
+
+theorem entry_sat {v : Valuation} {cache : Array Clause} (h : Good v cache) (i : Nat) :
+    Sat v (entry cache i) := by
+  unfold entry
+  split
+  · exact h _ (Array.getElem_mem _)
+  · exact taut_sat _
+
+def build (count : Nat) (source : Nat → Clause) (parents : Nat → List Nat) :
+    Nat → Array Clause
+  | 0 => #[]
+  | j+1 =>
+    let old := build count source parents j
+    old.push (if j < count then source j else derive (entry old) (parents j).reverse)
+
+theorem build_good {v : Valuation} {count : Nat} {source : Nat → Clause}
+    (hs : ∀ i, i < count → Sat v (source i)) (parents : Nat → List Nat) (k : Nat) :
+    Good v (build count source parents k) := by
+  induction k with
+  | zero => simp [Good, build]
+  | succ k ih =>
+    intro c hc
+    rw [build] at hc
+    rcases Array.mem_push.mp hc with hp | he
+    · exact ih _ hp
+    · subst c
+      by_cases hk : k < count
+      · simpa only [if_pos hk] using hs k hk
+      · simpa only [if_neg hk] using derive_sat (entry_sat ih) (parents k).reverse
+
+theorem contradiction {v : Valuation} {count : Nat} {source : Nat → Clause}
+    {parents : Nat → List Nat} {k j : Nat} (hs : ∀ i, i < count → Sat v (source i))
+    (he : entry (build count source parents k) j = (0,0)) : False := by
+  have h := entry_sat (build_good hs parents k) j
+  rw [he] at h
+  exact empty_unsat _ h
+
+end W140PureReplay
