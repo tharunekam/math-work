@@ -9,6 +9,15 @@ nonpositive candidate in its column, including after offsets are unrecorded. -/
 def HCHookUpper (μ : YoungDiagram) (h : HCGrid) : Prop :=
   ∀ c ∈ μ.cells, h c ≤ (hcLeg μ.cells c : ℤ)
 
+/-- Evaluation on the pivot column with both product projections reduced. -/
+theorem hcUnrecordGrid_on_col (p a : Cell) (h : HCGrid) (i : ℕ) :
+    hcUnrecordGrid p a h (i,p.2) =
+      (if p.1 ≤ i ∧ i ≤ a.1 then
+        if i = p.1 then 0 else h (i-1,p.2) - 1
+       else h (i,p.2)) := by
+  change (if p.2 = p.2 then _ else _) = _
+  exact if_pos rfl
+
 theorem hcUnrecord_upper {μ : YoungDiagram} {p a : Cell} {h : HCGrid}
     (upper : HCHookUpper μ h) : HCHookUpper μ (hcUnrecordGrid p a h) := by
   rintro ⟨i,j⟩ hc
@@ -16,14 +25,16 @@ theorem hcUnrecord_upper {μ : YoungDiagram} {p a : Cell} {h : HCGrid}
   · subst j
     by_cases hi : p.1 ≤ i ∧ i ≤ a.1
     · by_cases eq : i = p.1
-      · simp [hcUnrecordGrid,hcUnrecord,hi,eq]
+      · rw [hcUnrecordGrid_on_col, if_pos hi, if_pos eq]
+        exact_mod_cast Nat.zero_le (hcLeg μ.cells (i,p.2))
       · have old : (i-1,p.2) ∈ μ := μ.up_left_mem (Nat.sub_le _ _) le_rfl hc
         have hb := upper _ old
         have len : i < μ.colLen p.2 := YoungDiagram.mem_iff_lt_colLen.mp hc
         rw [hcLeg_colLen] at hb ⊢
-        simp only [hcUnrecordGrid,if_pos rfl,hcUnrecord,if_pos hi,if_neg eq]
+        rw [hcUnrecordGrid_on_col, if_pos hi, if_neg eq]
         omega
-    · simpa [hcUnrecordGrid,hcUnrecord,hi] using upper (i,p.2) hc
+    · rw [hcUnrecordGrid_on_col, if_neg hi]
+      exact upper (i,p.2) hc
   · simpa [hcUnrecordGrid,hj] using upper (i,j) hc
 
 theorem hcEnrolled_exists_of_upper {μ : YoungDiagram} {h : HCGrid} {p : Cell}
