@@ -49,3 +49,5 @@ The same reasoning isolates any first unequal threshold. If $D_1,\dots,D_{s-1}$ 
 The [Lean arithmetic](LatePrime.lean) expresses the one-prime transition pointwise and sums it over a histogram of old phase counts. The [Python verification](check_late_primes.py) compares the resulting transitions with the original data and checks the explicit reverse example by direct gcd scans. Run `lean LatePrime.lean` with Lean 4.33.1 and `python3 -I check_late_primes.py` from this directory.
 
 [Verifier for the threshold recurrence and full-period counterexample](check_late_primes.py) · [Initial convex-order checks](SHAPE-VARIANCE.md)
+
+[Eventual signs, binomial moments, and the sharp six-prime reversal](EVENTUAL-EMPTY.md)
