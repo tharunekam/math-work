@@ -1,0 +1,65 @@
+name: W249 assemble and lint the repaired proof
+on:
+  push:
+    branches: [research/math-fleet/w249]
+    paths: [".github/workflows/w249-assemble-lint.yml"]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          sparse-checkout: research/math-fleet/workers/w249
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cb25c278f8ceed14e7db07860111e339a0204381
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /data/
+            /tools/
+            /statements/mo-270482.lean
+      - name: Assemble the proof, run the original linter, and preserve the exact source
+        env:
+          WORKER: research/math-fleet/workers/w249
+        run: |
+          set -euo pipefail
+          git -C work config user.name 'github-actions[bot]'
+          git -C work config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p checker/proofs
+          for attempt in 1 2 3 4 5; do
+            git -C work fetch --no-tags --depth=1 origin research/math-fleet/w249
+            git -C work checkout --quiet --force --detach FETCH_HEAD
+            EVIDENCE=$(git -C work rev-parse HEAD)
+            export EVIDENCE
+            dest="work/$WORKER/checks/kernel/$GITHUB_RUN_ID"
+            mkdir -p "$dest"
+            python3 "work/$WORKER/checks/assemble.py" --lines > "$dest/module-lines.txt"
+            python3 "work/$WORKER/checks/assemble.py" --check
+            cp "work/$WORKER/proofs/mo-270482.lean" checker/proofs/
+            set +e
+            (cd checker && python3 -I tools/lint.py proofs/mo-270482.lean data/catalog.json) > "$dest/official-lint.json"
+            code=$?
+            set -e
+            CODE=$code DEST="$dest" python3 - <<'PY'
+          import hashlib,json,os,subprocess
+          from pathlib import Path
+          d=Path(os.environ["DEST"])
+          f=Path("checker/proofs/mo-270482.lean")
+          v=json.loads((d/"official-lint.json").read_text())
+          out={"evidence":os.environ["EVIDENCE"],"canonical":subprocess.check_output(["git","-C","checker","rev-parse","HEAD"],text=True).strip(),"run":int(os.environ["GITHUB_RUN_ID"]),"proof_sha256":hashlib.sha256(f.read_bytes()).hexdigest(),"proof_blob":subprocess.check_output(["git","hash-object",str(f)],text=True).strip(),"command":"python3 -I tools/lint.py proofs/mo-270482.lean data/catalog.json","exit":int(os.environ["CODE"]),"official_ok":v.get("ok"),"theorem":v.get("theorem"),"target":v.get("target"),"lines":len(f.read_bytes().splitlines())}
+          (d/"receipt.json").write_text(json.dumps(out,indent=2)+"\n")
+          print(out,flush=True)
+          PY
+            git -C work add -- "$WORKER/proofs/mo-270482.lean" "$WORKER/checks/kernel/$GITHUB_RUN_ID"
+            git -C work commit -m "MO270482: assemble the active 95-module source and preserve its exact stock lexical result"
+            if git -C work push origin HEAD:refs/heads/research/math-fleet/w249; then exit "$code"; fi
+            sleep 3
+          done
+          exit 1
