@@ -5967,6 +5967,48 @@ theorem exists_integer_irreducible_specializations_of_away
 
 end ProfiniteDomain.ArithmeticSpecialization
 
+namespace ProfiniteDomain.ArithmeticSpecialization
+
+open NumberField
+
+/-- Every nonzero coefficient in a principal open of a number ring stays nonzero
+under all field specializations away from one rational integer. -/
+theorem preserve_nonzero_localized_coefficient (K : Type*) [Field K] [NumberField K]
+    (s : RingOfIntegers K) (c : Localization.Away s) (hc : c ≠ 0) :
+    ∃ z : ℤ, z ≠ 0 ∧ ∀ (F : Type*) [Field F] (φ : Localization.Away s →+* F),
+      (z : F) ≠ 0 → φ c ≠ 0 := by
+  let O := RingOfIntegers K
+  let L := Localization.Away s
+  obtain ⟨⟨a, u⟩, ha⟩ := IsLocalization.surj (Submonoid.powers s) c
+  have ha0 : a ≠ 0 := by
+    intro h
+    have hu := IsLocalization.map_units L u
+    apply hc
+    exact hu.mul_left_inj.mp (by simpa only [h, map_zero, zero_mul] using ha)
+  obtain ⟨z, hz, hd⟩ := exists_nonzero_integer_multiple K a ha0
+  refine ⟨z, hz, fun F _ φ hF hcF => ?_⟩
+  have h := congrArg φ ha
+  apply map_ne_zero_of_dvd_integer K a z hd F (φ.comp (algebraMap O L)) hF
+  change φ (algebraMap O L a) = 0
+  simpa only [map_mul, hcF, zero_mul] using h.symm
+
+/-- Clearing one nonzero coefficient keeps the whole exceptional-locus polynomial
+nonzero over every remaining finite residue field, uniformly in the chosen map. -/
+theorem preserve_nonzero_localized_polynomial (K : Type*) [Field K] [NumberField K]
+    (s : RingOfIntegers K) {ι : Type*} (B : MvPolynomial ι (Localization.Away s)) (hB : B ≠ 0) :
+    ∃ z : ℤ, z ≠ 0 ∧ ∀ (F : Type*) [Field F] (φ : Localization.Away s →+* F),
+      (z : F) ≠ 0 → B.map φ ≠ 0 := by
+  classical
+  obtain ⟨m,hm⟩ : ∃ m, B.coeff m ≠ 0 := by
+    by_contra! h
+    exact hB (MvPolynomial.ext B 0 fun m => by simpa only [MvPolynomial.coeff_zero] using h m)
+  obtain ⟨z,hz,hkeep⟩ := preserve_nonzero_localized_coefficient K s (B.coeff m) hm
+  refine ⟨z,hz, fun F _ φ hf hzero => ?_⟩
+  apply hkeep F φ hf
+  simpa only [MvPolynomial.coeff_map, MvPolynomial.coeff_zero] using congrArg (MvPolynomial.coeff m) hzero
+
+end ProfiniteDomain.ArithmeticSpecialization
+
 namespace ProfiniteDomain.PointBounds
 
 open Polynomial NumberField ProfiniteDomain.GenericLine
@@ -5984,32 +6026,31 @@ theorem aeval_comp_scalar_map {O F T σ : Type*} [CommRing O] [Field F] [CommRin
   change MvPolynomial.aeval v (MvPolynomial.map (algebraMap O F) x) = MvPolynomial.aeval v x
   simp only [MvPolynomial.aeval_def, MvPolynomial.eval₂_map, ← IsScalarTower.algebraMap_eq O F T]
 
-/-- A fixed integral monic hypersurface with an absolutely irreducible generic plane
-has a uniform square-root point estimate in every finite residue field away from one
-nonzero rational integer. -/
-theorem number_field_monic_model_sqrt_bound
-    (K : Type) [Field K] [NumberField K] {n : ℕ}
-    (P : Polynomial (MvPolynomial (Fin (n+1)) (RingOfIntegers K))) (hP : P.Monic)
-    (E : Type) [Field E] [Algebra (RingOfIntegers K) E]
-    [Algebra (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
-    [IsScalarTower (RingOfIntegers K) (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
-    [IsFractionRing (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
+/-- A monic model over a domain admitting integer control of specialization has uniform square-root point error. -/
+theorem monic_model_sqrt_bound_of_specialization
+    (O : Type) [CommRing O] [IsDomain O] {n : ℕ}
+    (keep : ∀ (B : MvPolynomial (Fin n × Fin 3) O), B ≠ 0 → ∃ z : ℤ, z ≠ 0 ∧
+      ∀ (F : Type) [Field F] (φ : O →+* F), (z : F) ≠ 0 → B.map φ ≠ 0)
+    (P : Polynomial (MvPolynomial (Fin (n+1)) O)) (hP : P.Monic)
+    (E : Type) [Field E] [Algebra O E]
+    [Algebra (MvPolynomial (Fin n × Fin 3) O) E]
+    [IsScalarTower O (MvPolynomial (Fin n × Fin 3) O) E]
+    [IsFractionRing (MvPolynomial (Fin n × Fin 3) O) E]
     (habs : Irreducible ((Bivariate.equivMvPolynomial E
       (P.map (MvPolynomial.aeval (genericLinePolynomialCoordinates
-        (fun i j => algebraMap (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E
+        (fun i j => algebraMap (MvPolynomial (Fin n × Fin 3) O) E
           (MvPolynomial.X (i,j))))).toRingHom)).map (algebraMap E (AlgebraicClosure E)))) :
     ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (F : Type) [Field F] [Fintype F] [Algebra (RingOfIntegers K) F], (z : F) ≠ 0 →
-      let P' := P.map (MvPolynomial.map (algebraMap (RingOfIntegers K) F))
+      ∀ (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) ≠ 0 →
+      let P' := P.map (MvPolynomial.map (algebraMap O F))
       |(Nat.card ((Polynomial (MvPolynomial (Fin (n+1)) F) ⧸ Ideal.span {P'}) →ₐ[F] F) : ℝ) /
         (Nat.card F : ℝ)^(n+1) - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ)) := by
   classical
-  let O := RingOfIntegers K
   let D := MvPolynomial (Fin n × Fin 3) O
   let Xp (i : Fin n) (j : Fin 3) : D := MvPolynomial.X (i,j)
   obtain ⟨B, hB, d, hs⟩ := exists_away_genericLine_absolutelyIrreducible (E := E) Xp
     (fun i => MvPolynomial.X_ne_zero (i,0)) P habs
-  obtain ⟨z, hz, hred⟩ := ArithmeticSpecialization.exists_integer_preserving_polynomial_nonzero K B hB
+  obtain ⟨z, hz, hred⟩ := keep B hB
   let H : ℝ := (P.natDegree + 1 : ℕ) * (∑ _i : Fin n × Fin 3, (B.totalDegree : ℝ))
   have hH : 0 ≤ H := by dsimp [H]; positivity
   obtain ⟨C, hC, hcount⟩ := uniform_monic_incidence_sqrt_error d H hH
@@ -6032,7 +6073,8 @@ theorem number_field_monic_model_sqrt_bound
       rw [heval]
       simpa [v, scaledParameterVector] using (c i).ne_zero
     have hnonzero : ev B ≠ 0 := by
-      simpa [ev, v, B', φ, MvPolynomial.aeval_def] using hgood
+      change MvPolynomial.eval₂ (algebraMap O F) v B ≠ 0
+      simpa [v, B', φ, MvPolynomial.eval₂_map] using hgood
     have h := hs F ev hnonzero hden
     simp only [heval] at h
     let coords := genericLinePolynomialCoordinates (fun i j => v (i,j))
@@ -6044,6 +6086,48 @@ theorem number_field_monic_model_sqrt_bound
     rw [eqn]
     exact h
 
+/-- Quantitative point estimate for an integral model over a number ring. -/
+theorem number_field_monic_model_sqrt_bound
+    (K : Type) [Field K] [NumberField K] {n : ℕ}
+    (P : Polynomial (MvPolynomial (Fin (n+1)) (RingOfIntegers K))) (hP : P.Monic)
+    (E : Type) [Field E] [Algebra (RingOfIntegers K) E]
+    [Algebra (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
+    [IsScalarTower (RingOfIntegers K) (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
+    [IsFractionRing (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E]
+    (habs : Irreducible ((Bivariate.equivMvPolynomial E
+      (P.map (MvPolynomial.aeval (genericLinePolynomialCoordinates
+        (fun i j => algebraMap (MvPolynomial (Fin n × Fin 3) (RingOfIntegers K)) E
+          (MvPolynomial.X (i,j))))).toRingHom)).map (algebraMap E (AlgebraicClosure E)))) :
+    ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (F : Type) [Field F] [Fintype F] [Algebra (RingOfIntegers K) F], (z : F) ≠ 0 →
+      let P' := P.map (MvPolynomial.map (algebraMap (RingOfIntegers K) F))
+      |(Nat.card ((Polynomial (MvPolynomial (Fin (n+1)) F) ⧸ Ideal.span {P'}) →ₐ[F] F) : ℝ) /
+        (Nat.card F : ℝ)^(n+1) - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ)) := by
+  exact monic_model_sqrt_bound_of_specialization (RingOfIntegers K)
+    (fun B hB => ArithmeticSpecialization.exists_integer_preserving_polynomial_nonzero K B hB) P hP E habs
+
+/-- Quantitative point estimate after choosing a principal open of the number ring for coefficients. -/
+theorem localized_number_field_monic_sqrt_bound
+    (K : Type) [Field K] [NumberField K] (s : RingOfIntegers K) (hs : s ≠ 0) {n : ℕ}
+    (P : Polynomial (MvPolynomial (Fin (n+1)) (Localization.Away s))) (hP : P.Monic)
+    (E : Type) [Field E] [Algebra (Localization.Away s) E]
+    [Algebra (MvPolynomial (Fin n × Fin 3) (Localization.Away s)) E]
+    [IsScalarTower (Localization.Away s) (MvPolynomial (Fin n × Fin 3) (Localization.Away s)) E]
+    [IsFractionRing (MvPolynomial (Fin n × Fin 3) (Localization.Away s)) E]
+    (habs : Irreducible ((Bivariate.equivMvPolynomial E
+      (P.map (MvPolynomial.aeval (genericLinePolynomialCoordinates
+        (fun i j => algebraMap (MvPolynomial (Fin n × Fin 3) (Localization.Away s)) E
+          (MvPolynomial.X (i,j))))).toRingHom)).map (algebraMap E (AlgebraicClosure E)))) :
+    ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (F : Type) [Field F] [Fintype F] [Algebra (Localization.Away s) F], (z : F) ≠ 0 →
+      let P' := P.map (MvPolynomial.map (algebraMap (Localization.Away s) F))
+      |(Nat.card ((Polynomial (MvPolynomial (Fin (n+1)) F) ⧸ Ideal.span {P'}) →ₐ[F] F) : ℝ) /
+        (Nat.card F : ℝ)^(n+1) - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ)) := by
+  letI : IsDomain (Localization.Away s) := IsLocalization.Away.isDomain _ hs
+  exact monic_model_sqrt_bound_of_specialization (Localization.Away s)
+    (fun B hB => ArithmeticSpecialization.preserve_nonzero_localized_polynomial K s B hB) P hP E habs
+
 end ProfiniteDomain.PointBounds
-#print axioms ProfiniteDomain.PointBounds.aeval_comp_scalar_map
+#print axioms ProfiniteDomain.PointBounds.monic_model_sqrt_bound_of_specialization
 #print axioms ProfiniteDomain.PointBounds.number_field_monic_model_sqrt_bound
+#print axioms ProfiniteDomain.PointBounds.localized_number_field_monic_sqrt_bound
