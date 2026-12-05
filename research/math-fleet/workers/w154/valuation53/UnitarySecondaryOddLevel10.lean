@@ -273,66 +273,52 @@ theorem exclusions {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
   intro d member
   simp only [List.mem_cons, List.not_mem_nil, or_false] at member
   rcases member with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · apply meeting_paths h qn cover ordinary (q := 12289) (p := 12289) (s := 1229) (r := 5)
+  · exact meeting_paths_cert h qn cover ordinary (m := 1024*3) (fuel := 3) (q := 12289) (p := 12289) (s := 1229) (r := 5)
       [] [1229] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (by decide) (by decide) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*3) 12289 3
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 765953) (p := 765953) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*17) (fuel := 4) (q := 765953) (p := 765953) (r := 3)
       [] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*17) 765953 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 147251201) (p := 199) (r := 5)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*25) (fuel := 4) (q := 147251201) (p := 199) (r := 5)
       [3505981, 199] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*25) 147251201 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 59393) (p := 521) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*29) (fuel := 4) (q := 59393) (p := 521) (r := 3)
       [521] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*29) 59393 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply meeting_paths h qn cover ordinary (q := 151553) (p := 151553) (s := 29) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact meeting_paths_cert h qn cover ordinary (m := 1024*37) (fuel := 4) (q := 151553) (p := 151553) (s := 29) (r := 3)
       [] [29] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (by decide) (by decide) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*37) 151553 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply meeting_paths h qn cover ordinary (q := 154132481) (p := 154132481) (s := 60161) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact meeting_paths_cert h qn cover ordinary (m := 1024*53) (fuel := 4) (q := 154132481) (p := 154132481) (s := 60161) (r := 3)
       [] [60161] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (by decide) (by decide) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*53) 154132481 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply meeting_paths h qn cover ordinary (q := 6307841) (p := 6307841) (s := 23) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact meeting_paths_cert h qn cover ordinary (m := 1024*55) (fuel := 4) (q := 6307841) (p := 6307841) (s := 23) (r := 3)
       [] [23] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (by decide) (by decide) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*55) 6307841 4
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 211587073) (p := 2087) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*67) (fuel := 5) (q := 211587073) (p := 2087) (r := 3)
       [158611, 2087] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*67) 211587073 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 3926017) (p := 251) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*71) (fuel := 5) (q := 3926017) (p := 251) (r := 3)
       [12043, 3011, 251] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*71) 3926017 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 778241) (p := 129707) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*95) (fuel := 5) (q := 778241) (p := 129707) (r := 3)
       [129707] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*95) 778241 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 63987713) (p := 63987713) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*107) (fuel := 5) (q := 63987713) (p := 63987713) (r := 3)
       [] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*107) 63987713 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply meeting_paths h qn cover ordinary (q := 569997313) (p := 239) (s := 5) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact meeting_paths_cert h qn cover ordinary (m := 1024*113) (fuel := 5) (q := 569997313) (p := 239) (s := 5) (r := 3)
       [239] [239, 5] (by decide) (by decide) (by decide +kernel) (by decide +kernel)
       (by decide) (by decide) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*113) 569997313 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 471041) (p := 471041) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*115) (fuel := 5) (q := 471041) (p := 471041) (r := 3)
       [] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*115) 471041 5
-      (by norm_num) (by norm_num) (by decide +kernel)
-  · apply square_path h qn cover ordinary (q := 495617) (p := 17) (r := 3)
+      (by decide +kernel) (by decide) (by decide +kernel)
+  · exact square_path_cert h qn cover ordinary (m := 1024*121) (fuel := 5) (q := 495617) (p := 17) (r := 3)
       [17] (by decide) (by decide) (by decide +kernel) (by decide)
-    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 (1024*121) 495617 5
-      (by norm_num) (by norm_num) (by decide +kernel)
+      (by decide +kernel) (by decide) (by decide +kernel)
 
 end UnitarySecondaryOddLevel10

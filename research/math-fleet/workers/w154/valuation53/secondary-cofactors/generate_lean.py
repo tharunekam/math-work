@@ -65,20 +65,20 @@ def emit_level(certificate, level, output):
     for row in rows:
         q, d, r = row["seed"], row["d"], row["terminal"]
         power = 2**row["k"]
+        exponent = f"2^{row['k']}" if level is None else f"{power}*{d}"
+        fuel = len(format(power*d, "x"))
         paths = row["paths"]
         p = paths[0][-1]
         if len(paths) == 1:
-            lines.extend([f"  · apply square_path h qn cover ordinary (q := {q}) (p := {p}) (r := {r})",
+            lines.extend([f"  · exact square_path_cert h qn cover ordinary (m := {exponent}) (fuel := {fuel}) (q := {q}) (p := {p}) (r := {r})",
                           f"      {literal(paths[0][1:])} (by decide) (by decide) (by decide +kernel) (by decide)"])
         else:
             s = paths[1][-1]
-            lines.extend([f"  · apply meeting_paths h qn cover ordinary (q := {q}) (p := {p}) (s := {s}) (r := {r})",
+            lines.extend([f"  · exact meeting_paths_cert h qn cover ordinary (m := {exponent}) (fuel := {fuel}) (q := {q}) (p := {p}) (s := {s}) (r := {r})",
                           f"      {literal(paths[0][1:])} {literal(paths[1][1:])}"
                           " (by decide) (by decide) (by decide +kernel) (by decide +kernel)",
                           "      (by decide) (by decide) (by decide)"])
-        fuel = len(format(power*d, "x"))
-        lines.extend([f"    exact Repeated53Levels.dvd_pow_add_one_of_powMod 970157363036161 ({power}*{d}) {q} {fuel}",
-                      "      (by norm_num) (by norm_num) (by decide +kernel)"])
+        lines.append("      (by decide +kernel) (by decide) (by decide +kernel)")
     lines.extend(["", f"end {namespace}", ""])
     (output / f"{namespace}.lean").write_text("\n".join(lines))
 
