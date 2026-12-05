@@ -187,4 +187,113 @@ theorem shape_of_near_star {m n : ℕ} (hk : 3 ≤ m-n) (W : Family m)
   rw [only,Finset.card_singleton] at count
   exact Or.inr ⟨r,s,hr,hs,hrs,by rw [hu,htc],by omega,cancel⟩
 
+private def marked {m : ℕ} (O : Family m) (r : Face m) : Finset (Fin m) :=
+  rᶜ.filter (fun i => insert i r ∈ O)
+
+private theorem star_occupied {m n : ℕ} (O : Family m) (r : Face m) (hr : r.card=n) :
+    (O ∩ star n r).card = (marked O r).card := by
+  classical
+  let A := marked O r
+  have e : O ∩ star n r = A.image (fun i => insert i r) := by
+    ext t
+    constructor
+    · intro h
+      obtain ⟨htO,hts⟩ := Finset.mem_inter.mp h
+      obtain ⟨ht,hrt⟩ := (Finset.mem_filter.mp hts).2
+      have hn : ¬ t ⊆ r := by
+        intro htr
+        have := Finset.card_le_card htr
+        omega
+      obtain ⟨i,hit,hir⟩ := Finset.not_subset.mp hn
+      have hi : insert i r=t := Finset.eq_of_subset_of_card_le (Finset.insert_subset hit hrt)
+        (by rw [Finset.card_insert_of_notMem hir,hr,ht])
+      exact Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr hir,hi ▸ htO⟩,hi⟩
+    · intro h
+      obtain ⟨i,hi,rfl⟩ := Finset.mem_image.mp h
+      obtain ⟨hir,hiO⟩ := Finset.mem_filter.mp hi
+      exact Finset.mem_inter.mpr ⟨hiO,Finset.mem_filter.mpr ⟨Finset.mem_univ _,
+        by rw [Finset.card_insert_of_notMem (Finset.mem_compl.mp hir),hr],Finset.subset_insert _ _⟩⟩
+  rw [e,Finset.card_image_of_injOn]
+  intro a ha b _ h
+  have hb : a ∈ insert b r := h ▸ Finset.mem_insert_self _ _
+  exact (Finset.mem_insert.mp hb).resolve_right (Finset.mem_compl.mp (Finset.mem_filter.mp ha).1)
+
+/-- For a marked and an unmarked apex, odd parity forces a face whose new
+vertices are exactly this pair. -/
+private theorem mixed_pair {m n : ℕ} (W : Family m) (deg : ∀ s ∈ W, s.card=n)
+    {r : Face m} {i j : Fin m} (hi : i ∈ marked (W112.oddCofaces n W) r)
+    (hj : j ∈ rᶜ \ marked (W112.oddCofaces n W) r) :
+    ∃ t ∈ W112.oddCofaces n W, t \ r = {i,j} := by
+  classical
+  obtain ⟨hir,hio⟩ := Finset.mem_filter.mp hi
+  obtain ⟨hjr,hjno⟩ := Finset.mem_sdiff.mp hj
+  have hij : i ≠ j := fun e => hjno (e ▸ hi)
+  have hn : insert j r ∉ W112.oddCofaces n W :=
+    fun h => hjno (Finset.mem_filter.mpr ⟨hjr,h⟩)
+  have hiout := Finset.mem_compl.mp hir
+  have hjout := Finset.mem_compl.mp hjr
+  have hjnot : j ∉ insert i r := by simpa only [Finset.mem_insert,not_or] using And.intro hij.symm hjout
+  obtain ⟨t,hto,hjt,sub⟩ := W112.oddNeighbor W deg hio j hjnot
+  have hit : i ∈ t := by
+    by_contra h
+    have sub' : t ⊆ insert j r := by
+      intro x hx
+      rcases Finset.mem_insert.mp (sub hx) with eq | rest
+      · exact Finset.mem_insert.mpr (Or.inl eq)
+      · rcases Finset.mem_insert.mp rest with rfl | old
+        · exact False.elim (h hx)
+        · exact Finset.mem_insert_of_mem old
+    have he : t=insert j r := Finset.eq_of_subset_of_card_le sub' (by
+      have a := (Finset.mem_filter.mp hto).2.1
+      have b := (Finset.mem_filter.mp hio).2.1
+      rw [Finset.card_insert_of_notMem hiout] at b
+      rw [Finset.card_insert_of_notMem hjout];omega)
+    exact hn (he ▸ hto)
+  refine ⟨t,hto,?_⟩
+  ext x
+  simp only [Finset.mem_sdiff,Finset.mem_insert,Finset.mem_singleton]
+  constructor
+  · rintro ⟨hx,hrx⟩
+    have h := sub hx
+    simp only [Finset.mem_insert] at h
+    tauto
+  · rintro (rfl | rfl)
+    · exact ⟨hit,hiout⟩
+    · exact ⟨hjt,hjout⟩
+
+private theorem initial_pair {m n : ℕ} (hk : 3≤m-n) (W : Family m)
+    (deg : ∀ s ∈ W, s.card=n) (hn : (W112.oddCofaces n W).Nonempty) :
+    ∃ r : Face m, r.card=n ∧ 2 ≤ (marked (W112.oddCofaces n W) r).card := by
+  classical
+  obtain ⟨t,ht⟩ := hn
+  have htc := (Finset.mem_filter.mp ht).2.1
+  have hp : 0<tᶜ.card := by rw [Finset.card_compl, Fintype.card_fin];omega
+  obtain ⟨j,hj'⟩ := Finset.card_pos.mp hp
+  have hj := Finset.mem_compl.mp hj'
+  obtain ⟨q,hq,hjq,sub⟩ := W112.oddNeighbor W deg ht j hj
+  let r := q.erase j
+  have hqc := (Finset.mem_filter.mp hq).2.1
+  have hrc : r.card=n := by dsimp [r];rw [Finset.card_erase_of_mem hjq,hqc];omega
+  have hrt : r ⊆ t := by
+    intro x hx
+    exact (Finset.mem_insert.mp (sub (Finset.mem_erase.mp hx).2)).resolve_left (Finset.mem_erase.mp hx).1
+  have hns : ¬ t ⊆ r := by intro h;have := Finset.card_le_card h;omega
+  obtain ⟨i,hit,hir⟩ := Finset.not_subset.mp hns
+  have hi : insert i r=t := Finset.eq_of_subset_of_card_le (Finset.insert_subset hit hrt)
+    (by rw [Finset.card_insert_of_notMem hir,hrc,htc])
+  have mi : i ∈ marked (W112.oddCofaces n W) r :=
+    Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr hir,by rw [hi];exact ht⟩
+  have mj : j ∈ marked (W112.oddCofaces n W) r :=
+    Finset.mem_filter.mpr ⟨Finset.mem_compl.mpr (Finset.notMem_erase _ _),by
+      change insert j (q.erase j) ∈ _
+      rw [Finset.insert_erase hjq];exact hq⟩
+  have ne : i ≠ j := fun eq => hj (eq ▸ hit)
+  have sel : ({i,j} : Finset (Fin m)) ⊆ marked (W112.oddCofaces n W) r := by
+    intro x hx
+    simp only [Finset.mem_insert,Finset.mem_singleton] at hx
+    rcases hx with rfl | rfl
+    · exact mi
+    · exact mj
+  exact ⟨r,hrc,by simpa [ne] using Finset.card_le_card sel⟩
+
 end W112.BinarySecondWeight
