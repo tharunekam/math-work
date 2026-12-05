@@ -1,0 +1,90 @@
+name: Check W107 Erdős 19 order ten
+on:
+  push:
+    branches: [research/math-fleet/w107]
+    paths:
+      - .github/workflows/w107-n10.yml
+      - research/math-fleet/workers/w107/n10/check.py
+      - research/math-fleet/workers/w107/n10/Probe.lean
+      - research/math-fleet/workers/w107/n10/proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H2.lean
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - name: Check out the worker commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w107/n10
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Check out the official checker
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: cad8c3f8ec2d63e4ec3afcaf9b23ff2daf129462
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+            /reductions/Erdos19.erdos_19.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.lean
+            /reductions/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.lean
+      - name: Check out Formal Conjectures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Stage the exact accepted parent and worker source
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          trap 'echo "$?" > results/stage.exit' EXIT
+          python3 -I -u evidence/research/math-fleet/workers/w107/n10/check.py stage 2>&1 | tee results/stage.log
+      - name: Install and verify the pinned environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          exec > >(tee results/setup.log) 2>&1
+          trap 'echo "$?" > "$GITHUB_WORKSPACE/results/setup.exit"' EXIT
+          for repo in evidence canonical formal; do echo "$repo $(git -C "$repo" rev-parse HEAD)"; done
+          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(jq -r '.meta.upstreamCommit' canonical/data/catalog.json)" = "$(git -C formal rev-parse HEAD)"
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+          mathlib=$(git -C .lake/packages/mathlib rev-parse HEAD)
+          echo "Mathlib $mathlib"
+          test "$mathlib" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Run the official checker or the prelude probe
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'echo "$?" > results/check.exit' EXIT
+          python3 -I -u evidence/research/math-fleet/workers/w107/n10/check.py check 2>&1 | tee results/check.log
+      - name: Preserve source hashes, diagnostics and verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w107-n10-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: warn
