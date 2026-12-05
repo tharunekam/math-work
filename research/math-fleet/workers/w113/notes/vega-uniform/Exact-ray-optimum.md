@@ -22,3 +22,13 @@ The 13·2¹²=53,248 policies yield 24,458 nonempty feasible intervals and 1,597
 The run made 22,370 closed-interval comparisons on the first piece and 20,918 on the second. It also checked 59 and 93 interior stationary points, respectively. The minimum difference was nonnegative for every candidate. The two attaining policies above were independently required to have exactly the displayed coefficients and to be feasible across their entire claimed intervals.
 
 Run `python c00_ray_optimum.py` to reproduce the certificate, including the digest of every candidate record, in fixed order. The full rational-arithmetic output is stored in c00-ray-exact-optimum.json. The independent C5Polynomial.lean proof addresses the sharp endpoint at t=0; the table’s exhaustive continuous-parameter check is currently a Python certificate.
+
+## Independent integer Bernstein certificate
+
+A second verifier enumerates each pivot first, then its 4,096 possible full sets. It evaluates the original full and pivot edge sums at −1, 0 and 1 and reconstructs each quadratic by interpolation. The value −1 serves only as a polynomial evaluation. The 53,248 resulting policy records match the first proof’s SHA-256 byte-for-byte.
+
+On an overlap [l,r], let q be the candidate polynomial minus the claimed optimal one. The lower bound follows from three coefficients: q(l), q(r), and 2a+b(l+r)+2clr for q(t)=a+bt+ct². All three are nonnegative on all 2,594 distinct overlaps. Only 11 mixed coefficients vanish. Thus no square-root or derivative calculation is needed in the second proof. For l<t<r the identity is
+
+    (r−l)²q(t) = (r−t)²q(l) + (r−t)(t−l)(2a+b(l+r)+2clr) + (t−l)²q(r).
+
+The endpoint checks cover l=r. Run `python ray_bernstein.py` to regenerate the complete 116,690-byte integer table. Its SHA-256 is `9f862e442344004407c0769f8ecdfe681ca3d3fd926c25eae093fd5e555524dc`. The accompanying RayBernstein.lean states the interval soundness lemma over the reals.
