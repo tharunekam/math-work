@@ -1,0 +1,19 @@
+# Circle counts with two structured contacts and an arbitrary third point
+
+The arithmetic model in bounded-parameter-rich-circle-bound.md bounds the number of **chord displacements**, hence also the degree at each fixed labelled pin. This yields the following extension to arbitrary outlier locations.
+
+Suppose n point positions are given. Partition any selected subset S into k pieces. Each piece can lie in its own real generalized arithmetic progression of bounded rank, with integer coefficients bounded by n^C. The generators, scales and translations may be unrelated. For each ε>0 at most
+
+    O_{r,C,ε}(k² n^(1+ε))
+
+distinct rich unit circles have two distinct contacts in S and a third distinct contact anywhere in P. In particular, if k≤n^(1/2−η) with fixed η>0, these circles number o(n²), even when a positive fraction of P lies outside all the progressions. By the torsion-free Freiman theorem the same holds for pieces of uniformly bounded doubling.
+
+To prove it, fix any one labelled point p of P and any two piece indices i,j (possibly equal). The union of those pieces and {p} fits in one progression of bounded rank: choose the generators of the two pieces and two translation offsets measured from p, with the offsets each used zero or one time. Its coefficients are bounded by n^C or 1. Preserve the site labels, the chosen circles through p, and distinct centers under the joint sign-condition specialization. The two arithmetic norm equations of the earlier note bound the number of displacements from the specialized p to another contact on any chosen circle by O_ε(n^ε). For a pin and a second point there are at most two unit circles. Every counted circle has such a second contact, so this is an O_ε(n^ε) bound for the number of distinct circles through p that have two further contacts in the two pieces. The denominator and conjugate bounds depend on n, the coefficient bound, and the fixed total rank; they are uniform in the actual pin and the choice of pieces. We can choose a different specialized field for each such triple of choices. Given a rich circle with two contacts in S, nominate those two and choose any third contact as the pin. Summing over n pins and k² choices proves the result. This is stronger than considering only circles whose every selected witness lies in the cover.
+
+Write R=P without S. Every remaining rich circle contains at least two points in R, hence their total is at most 2 binom(|R|,2). Thus
+
+    U(P) ≤ O_{r,C,ε}(k² n^(1+ε)) + |R|(|R|−1).
+
+A hypothetical δn²-circle sequence forces |R|≥(sqrt(δ)−o(1))n for every such cover with subquadratic first term. Apart from o(n²) exceptions, every one of the assumed circles has at least two contacts in this residual point set. In particular, a fixed-rank progression covering all but O(sqrt(n)) sites still gives U(P)≤n^(1+o(1)), allowing arbitrary coordinates of the exceptional sites. This last bound is stronger than the general deletion estimate in this structured setting.
+
+There is also a hereditary energy consequence. Fix K and keep peeling any residual R of size at least sqrt(δ)n/3 whose additive energy is ≥|R|³/K. The Balog–Szemerédi–Gowers theorem produces a uniformly bounded-doubling subset of size at least c(K)|R|. Remove it and continue. Only O_{K,δ}(1) pieces can be removed, and the displayed estimate prevents the residual from becoming smaller than the stopping threshold for large n. Thus some residual of size Ω_δ(n) has normalized additive energy <1/K, and all but o(n²) rich circles have at least two contacts there. Taking K slowly increasing by a diagonal argument proves that the normalized energy can tend to zero. This conclusion does not ensure that the three contacts all lie in the residual. The existence of a small-doubling cover for an arbitrary dense circle configuration is still unknown.
