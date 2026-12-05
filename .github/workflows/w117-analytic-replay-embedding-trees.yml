@@ -36,7 +36,7 @@ jobs:
           cp "$code"/{Embed12Rules,Embed12Tree}.lean work/
           python3 -I "$code/collect-tree-pilots.py" "$code" work/pilots.json
           cd work
-          for k in 22 5767 0; do node "$code/compact.js" pilots.json "$k" "Tree12N$k.lean"; done
+          for k in 22 5767 0; do node "$code/compact.js" pilots.json "$k" "Tree12N$k.lean"; cmp "$code/Tree12N$k.lean" "Tree12N$k.lean"; done
           export LEAN_PATH="$PWD"
           for m in Embed12Rules Embed12Tree Tree12N22 Tree12N5767 Tree12N0; do
             /usr/bin/time -f 'elapsed=%e peak_kib=%M' lean -j1 -DElab.async=false -o "$m.olean" "$m.lean" 2>&1 | tee "$root/results/$m.log"
