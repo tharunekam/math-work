@@ -1,5 +1,5 @@
 import ReverseBeyondEndpoint
-import ReverseColumnFloor
+import ReverseHistory
 
 namespace TableauFleet
 
@@ -76,12 +76,14 @@ theorem hcNext_outside {s : Finset Cell} {t : HCGrid} {p a c : Cell} {xs : List 
 are untouched by its slide. Follow the old trace to the first column
 inside the barrier, then switch to the barrier totality theorem. -/
 private theorem hcFollow_lower {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs : List Cell}
-    (tr : HCBackTrace p a xs)
+    {f : ℕ → ℕ} (tr : HCBackTrace p a xs) (selected_floor : HCAboveFloor f xs)
     (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j))
     (fuel : ℕ) (c : Cell) {k : ℕ} {ys : List Cell} (hy : hcBackPath μ.cells t p k c = some ys)
     (hc : c ∈ μ) (lower : a.1 < c.1)
-    (outside : ∀ z ∈ ys, a.2 < z.2 → a.1 < z.1) (room : hcRank c ≤ fuel) :
-    ∃ path, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) fuel c = some path := by
+    (outside : ∀ z ∈ ys, a.2 < z.2 → a.1 < z.1) (prior : HCAboveFloor f ys)
+    (room : hcRank c ≤ fuel) :
+    ∃ path, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) fuel c = some path ∧
+      HCAboveFloor (hcAdvanceFloor f p xs) path := by
   induction fuel generalizing c k ys with
   | zero =>
     change c.1+c.2 ≤ 0 at room
@@ -92,9 +94,12 @@ private theorem hcFollow_lower {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs
     by_cases inside : c.2 ≤ a.2
     · have last := (hcColumnFloor_cuts tr).2.1 (a.2+1) (Nat.lt_succ_self _)
       have mono := hcColumnFloor_mono p xs (show c.2 ≤ a.2+1 by omega)
-      obtain ⟨path,hpath,_⟩ := hcBackPath_in_barrier (hcBarrier_after_path tr t strict)
+      obtain ⟨path,hpath,wall⟩ := hcBackPath_in_barrier (hcBarrier_after_path tr t strict)
         (n+1) c hc pc.2 inside (by omega) room
-      exact ⟨path,hpath⟩
+      refine ⟨path,hpath,?_⟩
+      intro z hz
+      obtain ⟨_,lo,hi,row⟩ := wall z hz
+      exact hcAdvance_inside tr selected_floor lo hi row
     have east : a.2 < c.2 := by omega
     have oldne : c≠p := by intro e; have h := congrArg Prod.snd e; omega
     have newne : c≠hcDown p := by
@@ -109,7 +114,7 @@ private theorem hcFollow_lower {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs
       · exact μ.up_left_mem le_rfl (Nat.le_succ _) hc
       · exact μ.up_left_mem (Nat.le_succ _) le_rfl hc
     have below : ∀ z ∈ tail, a.2 < z.2 → a.1 < z.1 :=
-      fun z hz => outside z (he ▸ List.mem_cons_of_mem c hz)
+      fun z hz => outside z (by simpa only [he] using List.mem_cons_of_mem c hz)
     have lb : a.1 < b.1 := by
       by_cases hb : a.2 < b.2
       · have hhead : b ∈ tail := by
@@ -124,14 +129,35 @@ private theorem hcFollow_lower {μ : YoungDiagram} {t : HCGrid} {p a : Cell} {xs
     have rnew : hcRank b ≤ n := by
       change c.1+c.2 ≤ n+1 at room
       rcases edge with e | e <;> simp [e,hcRight,hcDown] at room <;> unfold hcRank <;> omega
-    obtain ⟨out,done⟩ := ih b next inShape lb below rnew
-    refine ⟨c::out,?_⟩
-    rw [hcBackPath_succ,if_neg newne,hcNext_outside tr east lower,move]
-    simp [done]
+    have past : HCAboveFloor f tail := fun z hz => prior z (by rw [he]; exact List.mem_cons_of_mem c hz)
+    obtain ⟨out,done,safe⟩ := ih b next inShape lb below past rnew
+    refine ⟨c::out,?_,?_⟩
+    · rw [hcBackPath_succ,if_neg newne,hcNext_outside tr east lower,move]
+      simp [done]
+    · intro z hz
+      rcases List.mem_cons.mp hz with hz | hz
+      · subst z
+        have old := prior c (by rw [he]; exact List.mem_cons_self)
+        have last := (hcColumnFloor_cuts tr).2.1 c.2 east
+        unfold hcAdvanceFloor
+        exact max_le old (by omega)
+      · exact safe z hz
 
 /-- Every unchanged candidate strictly below the selected endpoint reaches
 the next pivot, even when its original column exceeds the entire former
 path's column range. -/
+theorem hcUnshiftedCandidate_history {μ : YoungDiagram} {t : HCGrid} {p a b : Cell} {n k : ℕ}
+    {xs ys : List Cell} (hx : hcBackPath μ.cells t p n a = some xs)
+    (hy : hcBackPath μ.cells t p k b = some ys)
+    (order : compare (hcPathKey xs) (hcPathKey ys) ≠ .gt) (height : a.1 < b.1)
+    (hb : b ∈ μ) {f : ℕ → ℕ} (selected_floor : HCAboveFloor f xs) (old : HCAboveFloor f ys)
+    (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j)) :
+    ∃ path, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) (μ.cells.card+1) b = some path ∧
+      HCAboveFloor (hcAdvanceFloor f p xs) path := by
+  have bound := hcRank_succ_le_card hb
+  exact hcFollow_lower (hcBackPath_trace _ _ _ _ _ _ hx) selected_floor strict (μ.cells.card+1) b
+    hy hb height (fun _ hz hcol => hcOther_beyond_endpoint hx hy order hz hcol) old (by omega)
+
 theorem hcUnshiftedCandidate_reaches {μ : YoungDiagram} {t : HCGrid} {p a b : Cell} {n k : ℕ}
     {xs ys : List Cell} (hx : hcBackPath μ.cells t p n a = some xs)
     (hy : hcBackPath μ.cells t p k b = some ys)
@@ -139,8 +165,8 @@ theorem hcUnshiftedCandidate_reaches {μ : YoungDiagram} {t : HCGrid} {p a b : C
     (hb : b ∈ μ)
     (strict : ∀ i j, HCWestIn i j xs → (i+1,j) ∈ μ → t (i,j) < t (i+1,j)) :
     ∃ path, hcBackPath μ.cells (hcUndoPath xs t) (hcDown p) (μ.cells.card+1) b = some path := by
-  have bound := hcRank_succ_le_card hb
-  exact hcFollow_lower (hcBackPath_trace _ _ _ _ _ _ hx) strict (μ.cells.card+1) b hy hb height
-    (fun _ hz hcol => hcOther_beyond_endpoint hx hy order hz hcol) (by omega)
+  obtain ⟨out,done,_⟩ := hcUnshiftedCandidate_history hx hy order height hb (f := fun _ => 0)
+    (fun z _ => Nat.zero_le z.1) (fun z _ => Nat.zero_le z.1) strict
+  exact ⟨out,done⟩
 
 end TableauFleet
