@@ -1,9 +1,10 @@
-name: W101 equal-slope obstruction
+name: W101 oblong packing lemmas
 on:
   push:
     branches: [research/math-fleet/w101]
     paths:
       - 'research/math-fleet/workers/w101/packing/r121/CommonSlope.lean'
+      - 'research/math-fleet/workers/w101/packing/r121/StripBound.lean'
       - '.github/workflows/w101-common-slope.yml'
 permissions:
   contents: read
@@ -17,20 +18,22 @@ jobs:
           path: work
           persist-credentials: false
           sparse-checkout-cone-mode: false
-          sparse-checkout: /research/math-fleet/workers/w101/packing/r121/CommonSlope.lean
+          sparse-checkout: |
+            /research/math-fleet/workers/w101/packing/r121/CommonSlope.lean
+            /research/math-fleet/workers/w101/packing/r121/StripBound.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
-      - name: Check the equal-slope obstruction and print its axiom dependencies
+      - name: Check the equal-slope obstruction and the weighted strip lemmas
         run: |
           set -euo pipefail
-          src="$PWD/work/research/math-fleet/workers/w101/packing/r121/CommonSlope.lean"
+          inputs="$PWD/work/research/math-fleet/workers/w101/packing/r121"
           mkdir results
           git -C work rev-parse HEAD | tee results/work.sha
-          sha256sum "$src" | tee results/source.sha256
+          sha256sum "$inputs/CommonSlope.lean" "$inputs/StripBound.lean" | tee results/source.sha256
           test "$(git -C formal rev-parse HEAD)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           test "$(jq -r '.packages[]|select(.name=="mathlib").rev' formal/lake-manifest.json)" = 0df444a360eaa60ab8c11dca51a86af692955474
           archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
@@ -43,13 +46,16 @@ jobs:
           lean --version | tee ../results/lean-version.txt
           lake exe cache get > "$RUNNER_TEMP/cache.log" 2>&1 || { tail -100 "$RUNNER_TEMP/cache.log"; exit 1; }
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
-          printf 'lake env lean %s\n' "$src" | tee ../results/command.txt
-          rc=0
-          lake env lean "$src" > ../results/stdout 2>&1 || rc=$?
-          cat ../results/stdout
-          echo "$rc" | tee ../results/exit
-          test "$rc" = 0
-          ! grep -Eq 'warning:|sorryAx' ../results/stdout
+          for name in CommonSlope StripBound; do
+            src="$inputs/$name.lean"
+            printf 'lake env lean %s\n' "$src" | tee "../results/$name.command"
+            rc=0
+            lake env lean "$src" > "../results/$name.stdout" 2>&1 || rc=$?
+            cat "../results/$name.stdout"
+            echo "$rc" | tee "../results/$name.exit"
+            test "$rc" = 0
+            ! grep -Eq 'warning:|sorryAx' "../results/$name.stdout"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
