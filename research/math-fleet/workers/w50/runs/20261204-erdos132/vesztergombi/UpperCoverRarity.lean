@@ -6,7 +6,7 @@ open OMA.R_erdos_132_R2 (multiplicity_pos)
 open scoped Classical
 
 private theorem two_internal_classes {C : Finset Plane} {r s : ℝ} (lt : r<s) :
-    2*(pairMultiplicity C r+pairMultiplicity C s)≤C.offDiag.card := by
+    2*(pairMultiplicity C r+pairMultiplicity C s)≤ C.offDiag.card := by
   classical
   let F (t : ℝ) := C.offDiag.filter (fun p => dist p.1 p.2=t)
   have separate : Disjoint (F r) (F s) := by
@@ -20,13 +20,13 @@ private theorem two_internal_classes {C : Finset Plane} {r s : ℝ} (lt : r<s) :
     · exact (mem_filter.mp hs).1
   have bound := card_le_card sub
   rw [card_union_of_disjoint separate] at bound
-  change 2*((F r).card/2+(F s).card/2)≤C.offDiag.card
+  change 2*((F r).card/2+(F s).card/2)≤ C.offDiag.card
   omega
 
 /-- Two popular lengths at or above the diameter after deletion require a
 quadratic number of ordered pairs among the exceptional sites. -/
 theorem two_popular_cover_size {A C : Finset Plane} {r s : ℝ} (hr : 0<r) (lt : r<s)
-    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤r)
+    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤ r)
     (popularR : A.card < pairMultiplicity A r) (popularS : A.card < pairMultiplicity A s) :
     2*A.card+4 ≤ 6*C.card+9*C.offDiag.card := by
   have bound := two_radii_cover hr lt sub diam
@@ -36,10 +36,10 @@ theorem two_popular_cover_size {A C : Finset Plane} {r s : ℝ} (hr : 0<r) (lt :
 /-- With a sufficiently small cover, among the realized lengths at or
 above the remaining diameter at most one exceeds the rarity threshold. -/
 theorem at_most_one_popular_upper {A C : Finset Plane} {d : ℝ} (hd : 0<d)
-    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤d)
+    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤ d)
     (small : 6*C.card+9*C.offDiag.card<2*A.card+4) :
     ((A.offDiag.image (fun p => dist p.1 p.2)).filter
-      (fun r => d≤r ∧ A.card<pairMultiplicity A r)).card≤1 := by
+      (fun r => d≤ r ∧ A.card<pairMultiplicity A r)).card≤1 := by
   apply card_le_one.mpr
   intro r hr s hs
   obtain ⟨dr,pr⟩ := (mem_filter.mp hr).2
@@ -54,14 +54,14 @@ theorem at_most_one_popular_upper {A C : Finset Plane} {d : ℝ} (hd : 0<d)
 /-- The number of rare lengths is at least the number of distinct realized
 lengths at or above the cutoff, less one. -/
 theorem upper_spectrum_le_rare_add_one {A C : Finset Plane} {d : ℝ} (hd : 0<d)
-    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤d)
+    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤ d)
     (small : 6*C.card+9*C.offDiag.card<2*A.card+4) :
-    ((A.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d≤r)).card ≤
+    ((A.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d≤ r)).card ≤
       (rareDistances A).card+1 := by
   classical
-  let L := (A.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d≤r)
+  let L := (A.offDiag.image (fun p => dist p.1 p.2)).filter (fun r => d≤ r)
   let H := (A.offDiag.image (fun p => dist p.1 p.2)).filter
-    (fun r => d≤r ∧ A.card<pairMultiplicity A r)
+    (fun r => d≤ r ∧ A.card<pairMultiplicity A r)
   have high : H.card≤1 := at_most_one_popular_upper hd sub diam small
   have hsub : H⊆L := by
     intro r hr

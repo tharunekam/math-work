@@ -13,7 +13,7 @@ open scoped Classical
 /-- A circle of any radius D>d contains at most two internally d-active
 points of a configuration whose diameter is at most d. -/
 theorem larger_contacts_nonisolates {X : Finset Plane} {c : Plane} {d D : ℝ}
-    (hd : 0<d) (lt : d<D) (diam : ∀ x∈X, ∀ y∈X, dist x y≤d) :
+    (hd : 0<d) (lt : d<D) (diam : ∀ x∈X, ∀ y∈X, dist x y≤ d) :
     (X.filter (fun x => dist x c=D ∧ (neighbors X d x).Nonempty)).card ≤ 2 := by
   classical
   let F := X.filter (fun x => dist x c=D ∧ (neighbors X d x).Nonempty)
@@ -82,7 +82,7 @@ private theorem two_radii_attachments (I C : Finset Plane) {d D : ℝ} (lt : d<D
     · decide
     rcases m with _|m
     · decide
-    have nonneg : 0≤m*m := Nat.zero_le _
+    have nonneg : 0≤ m*m := Nat.zero_le _
     simp only [Nat.succ_eq_add_one,Nat.add_mul,Nat.mul_add,Nat.one_mul,Nat.mul_one]
     omega
   calc
@@ -100,7 +100,7 @@ any D>d the combined multiplicity is at most |A| + 3k + 4k(k-1) plus
 the two multiplicities inside C. In particular two popular upper distances
 force a cover of order at least the square root of the number of sites. -/
 theorem two_radii_cover {A C : Finset Plane} {d D : ℝ} (hd : 0<d) (lt : d<D)
-    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤d) :
+    (sub : C ⊆ A) (diam : ∀ x∈A\C, ∀ y∈A\C, dist x y≤ d) :
     pairMultiplicity A d + pairMultiplicity A D ≤
       A.card + 3*C.card + 4*C.offDiag.card + pairMultiplicity C d + pairMultiplicity C D := by
   classical
@@ -165,7 +165,10 @@ theorem two_radii_cover {A C : Finset Plane} {d D : ℝ} (hd : 0<d) (lt : d<D)
   have total : X.card+C.card=A.card := card_sdiff_add_card_eq_card sub
   rw [incidences_self A hd,incidences_self C hd] at b1
   rw [incidences_self A (hd.trans lt),incidences_self C (hd.trans lt)] at b2
-  unfold pairMultiplicity
+  change (A.offDiag.filter (fun p => dist p.1 p.2=d)).card/2 +
+    (A.offDiag.filter (fun p => dist p.1 p.2=D)).card/2 ≤ A.card + 3*C.card +
+    4*C.offDiag.card + (C.offDiag.filter (fun p => dist p.1 p.2=d)).card/2 +
+    (C.offDiag.filter (fun p => dist p.1 p.2=D)).card/2
   omega
 
 end Erdos132.ExtremeLayerSupport
