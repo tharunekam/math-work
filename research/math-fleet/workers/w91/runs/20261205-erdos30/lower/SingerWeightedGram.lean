@@ -47,7 +47,8 @@ private theorem ten_lag_counts (c : ℕ → ℝ) :
       (tenWeight i:ℝ)*(tenWeight j:ℝ)*c (i.val-j.val+(j.val-i.val))) =
     446*c 0+2*(427*c 1+378*c 2+312*c 3+238*c 4+165*c 5+
       102*c 6+53*c 7+20*c 8+4*c 9) := by
-  norm_num [Fin.sum_univ_succ,tenWeight] <;> ring
+  norm_num [Fin.sum_univ_succ,tenWeight]
+  ring
 
 theorem ten_stationary_lags {Ω : Type*} [Fintype Ω]
     (mass : Ω → ℝ) (hm : ∀ a, 0≤mass a)

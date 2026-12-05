@@ -9,6 +9,10 @@ import UniformSpacingBridge
 import CyclicSpacingDefect
 import SingerCyclicLags
 import SingerSmoothedLags
+import SingerFourierPair
+import SingerUniformFourier
+import CanonicalLindstrom
+import ExactDoublingObstruction
 import EisensteinGapConstruction
 import EisensteinUnboundedDefect
 import SingerLagGram
@@ -414,3 +418,18 @@ import CyclicBoundary
 #print axioms W91.SingerSmoothedLags.lag_first_moment
 #print axioms W91.SingerSmoothedLags.sum_lagDensity_le_one
 #print axioms W91.SingerLagExact.ten_effective_upper_negative
+#print axioms W91.SingerFourierPair.paired_sine_le
+#print axioms W91.SingerFourierPair.test_error_le
+#print axioms W91.SingerFourierPair.paired_cosine_error
+#print axioms W91.SingerUniformFourier.box_test
+#print axioms W91.SingerUniformFourier.density_test
+#print axioms W91.SingerUniformFourier.box_cosine
+#print axioms W91.SingerUniformFourier.lag_cosine
+#print axioms W91.SingerUniformFourier.sinc_damping
+#print axioms W91.CanonicalLindstrom.upper
+#print axioms W91.CanonicalLindstrom.square_upper
+#print axioms W91.ExactDoublingObstruction.drop_on_dyadic_block
+#print axioms W91.ExactDoublingObstruction.drop_between_predecessor_and_product
+#print axioms W91.ExactDoublingObstruction.arbitrarily_late_strict_doubling_drop
+#print axioms W91.ExactDoublingObstruction.not_eventual_exact_doubling
+#print axioms W91.ExactDoublingObstruction.drop_on_first_block
