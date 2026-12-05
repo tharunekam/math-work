@@ -16,7 +16,6 @@ theorem residual_mod (p z : Nat) :
     rw [← Nat.mod_add_mod z 966]
     have hz' : z%966+(966-z%966)=966 := by omega
     rw [hz']
-    decide
   rw [Nat.add_sub_assoc hz, Nat.mod_add_mod, Nat.add_assoc,
     ← Nat.add_mod_mod p, zero, Nat.add_zero]
 
