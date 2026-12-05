@@ -45,7 +45,7 @@ struct Tile {int k,x,y,w,h;};
 struct Corner {int x=0,y=0,dx=0,dy=0,n=1000;M orient[2]{};};
 struct Search {
   int side,first,order;
-  std::uint64_t budget,nodes=0,lineCuts=0,cornerCuts=0,mandatoryCuts=0,capacityCuts=0;
+  std::uint64_t budget,nodes=0,lineCuts=0,cornerCuts=0,mandatoryCuts=0,capacityCuts=0,jointCuts=0;
   bool partial=false,found=false;
   std::array<Row,cap> rows{},cols{};
   std::array<int,cap+1> edgeX{},edgeY{};
@@ -69,6 +69,63 @@ struct Search {
     const Row starts=row.ends(1);
     for(int i=0;i<3;++i)for(M b=starts.a[i];b;b&=b-1){
       int x=64*i+std::countr_zero(b);if(!spans[row.extent(x,1)])return false;
+    }
+    return true;
+  }
+  bool jointScanPossible(M labels,const std::vector<int>& yc,const std::vector<int>& xc) const {
+    struct Line {bool horizontal;int low,high,length;std::vector<int> gaps;};
+    std::vector<Line> lines;
+    std::bitset<2*cap+1> sums(1);
+    for(M v=labels;v;v&=v-1){int k=std::countr_zero(v)+1;sums|=(sums<<k)|(sums<<(k+1));}
+    auto gather=[&](bool hor,const auto& cuts,const auto& shape){
+      for(std::size_t n=0;n+1<cuts.size();++n){
+        const int pos=cuts[n];const Row& row=shape[pos];Row starts=row.ends(1);
+        Line current{hor,pos,cuts[n+1],0,{}};
+        for(int z=0;z<3;++z)for(M v=starts.a[z];v;v&=v-1){
+          int x=z*64+std::countr_zero(v),len=row.extent(x,1);
+          current.length+=len;current.gaps.push_back(len);
+        }
+        if(current.length>0){
+          if(!sums[current.length])return false;
+          lines.push_back(std::move(current));
+        }
+      }
+      return true;
+    };
+    if(!gather(true,yc,rows)||!gather(false,xc,cols))return false;
+    std::array<std::bitset<cap+1>,43> known{},has{};
+    auto pairOK=[&](int aa,int bb){
+      int a=std::min(aa,bb),b=std::max(aa,bb);
+      if(!sums[a+b])return false;
+      if(a>42)return true;
+      if(known[a][b])return bool(has[a][b]);
+      int visits=0;
+      auto subset=[&](auto&& recur,M chosen,M avail,int value,int count)->bool{
+        if(++visits>160)return true;
+        if(value+count>=a && lengths(labels^chosen)[b])return true;
+        while(avail){
+          int k=std::countr_zero(avail)+1;M bit=avail&-avail;
+          if(value+k>a)break;
+          avail^=bit;if(recur(recur,chosen|bit,avail,value+k,count+1))return true;
+        }
+        return false;
+      };
+      bool ok=subset(subset,0,labels,0,0);
+      known[a].set(b);has[a][b]=ok;return ok;
+    };
+    const int maxWidth=std::bit_width(labels)+1;
+    for(std::size_t i=0;i<lines.size();++i){
+      const auto& a=lines[i];
+      for(std::size_t u=0;u<a.gaps.size();++u)for(std::size_t v=0;v<u;++v)
+        if(!pairOK(a.gaps[u],a.gaps[v]))return false;
+      for(std::size_t j=0;j<i;++j){
+        const auto& b=lines[j];bool distinct;
+        if(a.horizontal==b.horizontal)distinct=std::max(a.high-1-b.low,b.high-1-a.low)>=maxWidth;
+        else {int x=a.horizontal?b.low:a.low,y=a.horizontal?a.low:b.low;distinct=!rows[y].bit(x);}
+        if(!distinct)continue;
+        if(!pairOK(a.length,b.length))return false;
+        if(a.gaps.size()>1||b.gaps.size()>1)for(int l:a.gaps)for(int k:b.gaps)if(!pairOK(l,k))return false;
+      }
     }
     return true;
   }
@@ -257,6 +314,7 @@ struct Search {
     ycuts.push_back(side);xcuts.push_back(side);
     if(!mandatory(left,lens,ycuts,xcuts)){++mandatoryCuts;return;}
     if(!cellCapacity(left,ycuts,xcuts)){++capacityCuts;return;}
+    if(!jointScanPossible(left,ycuts,xcuts)){++jointCuts;return;}
     const Corner c=choose(left,ycuts);
     if(!c.n||c.n==1000){++cornerCuts;return;}
     M options=c.orient[0]|c.orient[1];
@@ -281,7 +339,7 @@ int main(int argc,char**argv){
  int area=0;for(M v=mask;v;v&=v-1){int j=std::countr_zero(v)+1;area+=j*(j+1);}
  if(area!=side*side)return 2;
  Search s(side,k,ord,std::stoull(argv[4]));Tile first{k,0,0,k+1,k};s.place(first,1);s.fixed.push_back(first);s.dfs(mask^(M{1}<<(k-1)));
- std::cout<<"status="<<(s.found?"witness":s.partial?"partial":"exhausted")<<"\nnodes="<<s.nodes<<"\nline_cuts="<<s.lineCuts<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\ncapacity_cuts="<<s.capacityCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
+ std::cout<<"status="<<(s.found?"witness":s.partial?"partial":"exhausted")<<"\nnodes="<<s.nodes<<"\nline_cuts="<<s.lineCuts<<"\nmandatory_cuts="<<s.mandatoryCuts<<"\ncapacity_cuts="<<s.capacityCuts<<"\njoint_cuts="<<s.jointCuts<<"\ncorner_cuts="<<s.cornerCuts<<"\n";
  if(s.found)for(auto t:s.proof)std::cout<<"tile "<<t.k<<" "<<t.x<<" "<<t.y<<" "<<t.w<<" "<<t.h<<"\n";
  return 0;
 }
