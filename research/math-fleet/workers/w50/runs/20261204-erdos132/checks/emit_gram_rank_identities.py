@@ -15,11 +15,19 @@ def emit(source,frames_path,dest):
     if len(residuals)!=379 or len(frames)!=65:
         raise ValueError("unexpected certificate count")
     rows=[(True,row) for row in residuals]+[(False,row) for row in frames]
+    emit_tables(rows, dest)
+
+
+def emit_tables(rows, dest, label_mode=False):
+    prefix = "LabelSeparationBlock" if label_mode else "GramIdentityBlock"
+    tables = "labelTables" if label_mode else "tables"
+    theorem = "labels_certified" if label_mode else "certified"
+    target = "AllLabelSeparations" if label_mode else "AllGramIdentities"
     dest.mkdir(parents=True,exist_ok=True)
     blocks=[]
     for lo in range(0,len(rows),16):
         group=rows[lo:lo+16]
-        mod=f"GramIdentityBlock{lo//16:02d}"
+        mod=f"{prefix}{lo//16:02d}"
         blocks.append(mod)
         out=["import GramIdentityCore","namespace Erdos132.GramIdentities","namespace "+mod,
              "set_option maxHeartbeats 5000000","set_option maxRecDepth 16000",""]
@@ -50,14 +58,14 @@ def emit(source,frames_path,dest):
         out += ["end "+mod,"end Erdos132.GramIdentities","#print axioms Erdos132.GramIdentities."+mod+".valid",""]
         (dest/(mod+".lean")).write_text("\n".join(out))
     out=["import "+mod for mod in blocks]+["namespace Erdos132.GramIdentities",
-          "noncomputable def tables : List (List Test) := ["+",".join(mod+".entries" for mod in blocks)+"]",
-          "theorem certified {e : Test} (mem : ∃ b∈tables, e∈b) : Good e := by",
+          f"noncomputable def {tables} : List (List Test) := ["+",".join(mod+".entries" for mod in blocks)+"]",
+          "theorem "+theorem+" {e : Test} (mem : ∃ b∈"+tables+", e∈b) : Good e := by",
           "  obtain ⟨b,hb,he⟩ := mem",
-          "  simp only [tables,List.mem_cons,List.not_mem_nil,or_false] at hb",
+          f"  simp only [{tables},List.mem_cons,List.not_mem_nil,or_false] at hb",
           "  rcases hb with "+"|".join("rfl" for _ in blocks)]
     out += ["  · exact "+m+".valid he" for m in blocks]
-    out += ["end Erdos132.GramIdentities","#print axioms Erdos132.GramIdentities.certified",""]
-    (dest/"AllGramIdentities.lean").write_text("\n".join(out))
+    out += ["end Erdos132.GramIdentities","#print axioms Erdos132.GramIdentities."+theorem,""]
+    (dest/(target+".lean")).write_text("\n".join(out))
     (dest/"blocks.txt").write_text("\n".join(blocks)+"\n")
 
 

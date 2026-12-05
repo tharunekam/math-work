@@ -1,0 +1,157 @@
+name: Construct positive Euclidean frames and certify 14343 labelled distance differences
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-positive-gram-labels.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PositiveGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/PlanarGram.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/GramIdentityCore.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/label_separations.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/verify_separations.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_gram_rank_identities.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/emit_anchor_areas.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/anchor_heron_bezout.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/frame_sturm.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/frame_sympy.py
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-gram/gram-orbits.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-gram/gram-frames.json
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/receipts/thirteen-gram/frame-signs.json
+permissions:
+  contents: read
+concurrency:
+  group: w50-positive-gram-labels
+  cancel-in-progress: true
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 180
+    steps:
+      - name: Read the exact research sources
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+            research/math-fleet/workers/w50/runs/20261204-erdos132/six
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            research/math-fleet/workers/w50/runs/20261204-erdos132/receipts
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the pinned algebraic solution tables
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: alonamit1729/planar-distance-sets
+          ref: 2291ca086a40cbe91af37edcaaa608d5d0b4cab1
+          path: classification
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /seven-distances/fifteen/solutions9.json
+            /seven-distances/data/solutions.json
+      - name: Reproduce the frame signs and every labelled distance difference
+        shell: bash
+        run: |
+          set -euo pipefail
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          p="$RUNNER_TEMP/labeled"
+          mkdir -p "$p"
+          cp "$packet/receipts/thirteen-gram/gram-orbits.json" "$p/"
+          cp classification/seven-distances/fifteen/solutions9.json "$p/solutions9.json"
+          cp classification/seven-distances/data/solutions.json "$p/solutions10.json"
+          python -m pip install 'sympy==1.14.0'
+          python "$packet/checks/frame_sturm.py" "$packet/receipts/thirteen-gram/gram-frames.json" "$p/frame-signs.json"
+          python "$packet/checks/frame_sympy.py" "$packet/receipts/thirteen-gram/gram-frames.json" "$p/frame-signs.json"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))==json.load(open(sys.argv[2]))' "$p/frame-signs.json" "$packet/receipts/thirteen-gram/frame-signs.json"
+          python "$packet/checks/label_separations.py" "$p"
+          python "$packet/checks/verify_separations.py" "$p"
+          PYTHONPATH="$packet/checks" python - "$p" "$RUNNER_TEMP/rank-checks" <<'PY'
+          import json, sys
+          from pathlib import Path
+          from emit_gram_rank_identities import emit_tables
+          data=json.loads((Path(sys.argv[1])/"label-separations.json").read_text())
+          assert data["unique"] == 462
+          emit_tables([(False,v) for v in data["identities"]],Path(sys.argv[2]),label_mode=True)
+          PY
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
+      - name: Read the pinned formal-conjectures project
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Load the pinned Lean and Mathlib versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=evidence/cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          lean --version
+          lake exe cache get
+      - name: Check the canonical definitions and research lemmas
+        shell: bash
+        run: |
+          set +e
+          set -uo pipefail
+          cd formal
+          export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
+          git -C ../evidence rev-parse HEAD
+          set -e
+          cp "$packet/finite/AnchorAreaCore.lean" "$packet/finite/GramIdentityCore.lean" .
+          cp "$packet/finite/PlanarGram.lean" "$packet/finite/PositiveGram.lean" "$RUNNER_TEMP/rank-checks/"*.lean .
+          export packet
+          grade() {
+            local name="$1"
+            sha256sum "$name.lean"
+            echo "+ lean -j1 -o $name.olean $name.lean"
+            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }
+            cat "$name.log"
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log"
+          }
+          export -f grade
+          grade AnchorAreaCore
+          grade GramIdentityCore
+          xargs -P 2 -n 1 bash -ec 'grade "$1"' _ <"$RUNNER_TEMP/rank-checks/blocks.txt"
+          grade AllLabelSeparations
+          grade PlanarGram
+          grade PositiveGram
+          mkdir "$RUNNER_TEMP/checked-gram"
+          for obj in LabelSeparation*.olean GramIdentityCore.olean AnchorAreaCore.olean AllLabelSeparations.olean PlanarGram.olean PositiveGram.olean; do
+            mod=${obj%.olean}
+            cp "$mod.lean" "$mod.log" "$mod".olean* "$RUNNER_TEMP/checked-gram/"
+          done
+          cp "$RUNNER_TEMP/rank-checks/blocks.txt" "$RUNNER_TEMP/checked-gram/"
+          cp "$RUNNER_TEMP/labeled/label-separations.json" "$RUNNER_TEMP/labeled/frame-signs.json" "$RUNNER_TEMP/checked-gram/"
+          cd "$RUNNER_TEMP/checked-gram"
+          sha256sum * > "$RUNNER_TEMP/cut-checksums"
+          mv "$RUNNER_TEMP/cut-checksums" SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-positive-gram-labels
+          path: ${{ runner.temp }}/checked-gram
+          if-no-files-found: error
