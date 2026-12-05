@@ -1,0 +1,103 @@
+name: W116 complete public filing-order census
+on:
+  push:
+    branches: [research/math-fleet/w242]
+    paths: ['.github/workflows/w242-w116-census.yml']
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+jobs:
+  census:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 86970395ade1bac107b6b5cdfb0fe04f33d80cdd
+          path: publisher
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /tools/oma_publish.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          path: packet
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json
+      - name: Check every open batch and reconcile both public filing routes
+        shell: bash
+        working-directory: publisher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 86970395ade1bac107b6b5cdfb0fe04f33d80cdd
+          test "$(git -C ../packet rev-parse HEAD)" = 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          python3 - <<'PY'
+          """Run W116's exact whole-batch prefiling checks with the production reader."""
+          import datetime as dt
+          import json
+          import os
+          import pathlib
+          import time
+          
+          from tools import oma_publish as publisher
+          
+          root = pathlib.Path(os.environ["GITHUB_WORKSPACE"])
+          out = root / "w116-result"
+          out.mkdir(exist_ok=True)
+          manifest = json.loads((root / "packet/research/math-fleet/workers/w116/delivery/READY_FOR_PUBLISH.json").read_text())
+          paths = set(manifest["exclusion_paths"])
+          assert len(paths) == 13 and len(manifest["files"]) == 5
+          assert manifest["fork_head"] == "37d2b9048521ac00ac77a6b6ef202e8cb89cb3e8"
+          state = {}
+          summary = {
+              "status": "incomplete", "run_id": os.environ["GITHUB_RUN_ID"],
+              "publisher": "86970395ade1bac107b6b5cdfb0fe04f33d80cdd",
+              "packet": "9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589",
+              "fork_head": manifest["fork_head"], "branch": manifest["fork_branch"],
+              "exclusions": sorted(paths), "attempts": []
+          }
+          def save():
+              (out / "census.json").write_text(json.dumps(summary, sort_keys=True, indent=2) + "\n")
+              (out / "public-pr-file-cache.json").write_text(json.dumps(state, sort_keys=True) + "\n")
+          def stamp():
+              return dt.datetime.now(dt.UTC).isoformat()
+          for attempt in range(1, 5):
+              summary["attempts"].append({"number": attempt, "started": stamp()})
+              save()
+              try:
+                  first = publisher.competing_batch_paths(state)
+                  # Reuse the verified public identities and refresh PRs which changed during the census.
+                  final = publisher.competing_batch_paths(state)
+                  cache = state["competing_batch_files"]
+                  relevant = paths & final
+                  exact = publisher.existing_pr(manifest["fork_branch"])
+                  pending = publisher.earlier_paths(paths, include_owner=True)
+                  signed = publisher.site_earliest(paths)
+                  summary.update(
+                      status="occupied" if relevant or exact or pending or signed else "clear",
+                      finished=stamp(), distinct_open_lean_paths=len(final), initial_distinct_open_lean_paths=len(first),
+                      cached_public_pr_heads=len(cache), matching_paths=sorted(relevant),
+                      matching_public_prs={n: sorted(relevant & set(v["paths"])) for n,v in cache.items()
+                                          if relevant & set(v["paths"])},
+                      exact_head_pr=exact, earlier_github=pending, earlier_signed=sorted(signed))
+                  save()
+                  print(json.dumps({k:v for k,v in summary.items() if k not in ("exclusions","attempts")}))
+                  break
+              except (publisher.Unavailable, ValueError, KeyError) as error:
+                  summary["attempts"][-1].update(finished=stamp(), error=str(error))
+                  save()
+                  if attempt == 4:
+                      raise
+                  time.sleep(30)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w116-public-filing-census-${{ github.run_id }}
+          path: w116-result/
+          if-no-files-found: error
+          retention-days: 7
