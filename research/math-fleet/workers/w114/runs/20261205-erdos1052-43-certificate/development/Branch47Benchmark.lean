@@ -59,7 +59,7 @@ private def decode (i : ℕ) : Spec :=
   ⟨⟨l,xs.foldl max 0,c,2^e,xs⟩,prior,mkPos b o t nx,mkPos (b+db) (o+doff) (t+dt) dn⟩
 
 private structure Z where
-  root : State
+  root : ZeroThree.State
   cuts : List ZeroCut
   prior : ℕ
   before : Position

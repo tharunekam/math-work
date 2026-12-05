@@ -84,7 +84,12 @@ def assemble(directory, entry, streaming=False):
         raise ValueError("the exact canonical parent reduction is absent")
     ordered = [REQUIRED, *(imp for imp in imports if imp != REQUIRED)]
     header = "".join(f"import {name}\n" for name in ordered)
-    return header + "\n" + "\n".join(modules.values()), list(modules)
+    body = "\n".join(modules.values())
+    module_doc = re.compile(r"(?m)^([ \t]*)/-!(?=\s)")
+    first = module_doc.search(body)
+    if first:
+        body = body[:first.end()] + module_doc.sub(r"\1/-", body[first.end():])
+    return header + "\n" + body, list(modules)
 
 
 def main():
