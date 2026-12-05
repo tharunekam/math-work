@@ -36,13 +36,17 @@ def load_archives(work):
             url = f"https://api.github.com/repos/tharunekam/math-work/actions/artifacts/{identifier}/zip"
             auth = os.environ.get("GITHUB_TOKEN")
             if auth:
-                request = urllib.request.Request(url)
-                request.add_unredirected_header("Authorization", "Bearer " + auth)
+                # The GitHub CLI follows the artifact redirect without forwarding
+                # API authorization to the separately signed storage endpoint.
+                endpoint = f"repos/tharunekam/math-work/actions/artifacts/{identifier}/zip"
+                with output.open("wb") as target:
+                    subprocess.run(["gh", "api", endpoint], stdout=target, check=True,
+                                   timeout=150, env={**os.environ, "GH_TOKEN": auth})
             else:
                 url = f"https://nightly.link/tharunekam/math-work/actions/artifacts/{identifier}.zip"
                 request = urllib.request.Request(url, headers={"User-Agent": "math-fleet-audit"})
-            with urllib.request.urlopen(request, timeout=90) as response, output.open("wb") as target:
-                shutil.copyfileobj(response, target)
+                with urllib.request.urlopen(request, timeout=90) as response, output.open("wb") as target:
+                    shutil.copyfileobj(response, target)
         if hashlib.sha256(output.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Archive digest mismatch for {label}")
         with zipfile.ZipFile(output) as archive:
@@ -86,7 +90,8 @@ def matches(raw, kind):
 
 def fetch(repo, owner, group):
     url = f"https://github.com/{owner}/open-math-agents.git"
-    result = run(["git", "-c", "protocol.version=2", "-c", "fetch.negotiationAlgorithm=noop",
+    result = run(["git", "-c", "pack.threads=1", "-c", "core.deltaBaseCacheLimit=32m",
+                  "-c", "protocol.version=2", "-c", "fetch.negotiationAlgorithm=noop",
                   "fetch", "-q", "--no-tags", "--no-write-fetch-head", "--no-auto-maintenance",
                   "--recurse-submodules=no", "--filter=tree:0", "--stdin", url],
                  stdin=("\n".join(group) + "\n").encode(), cwd=repo, check=False)
@@ -106,7 +111,7 @@ def inspect_group(kind, group):
             run(["git", "config", "remote.origin.partialclonefilter", "tree:0"], cwd=temp)
             fetch(temp, owner, remaining)
             environment = {**os.environ, "GIT_NO_LAZY_FETCH": "1"}
-            with subprocess.Popen(["git", "cat-file", "--batch"], cwd=temp, env=environment,
+            with subprocess.Popen(["git", "-c", "core.deltaBaseCacheLimit=24m", "cat-file", "--batch"], cwd=temp, env=environment,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE) as reader:
                 for oid in remaining:
                     reader.stdin.write(oid.encode() + b"\n")
