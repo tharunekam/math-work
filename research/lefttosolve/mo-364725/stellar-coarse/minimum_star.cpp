@@ -12,7 +12,7 @@ using Mask = unsigned;
 using Bits = std::array<uint64_t, 16>;
 
 struct StarSearch {
-    const int ambient, cap, minimum_degree;
+    const int ambient, cap, minimum_degree, shard, shard_count;
     std::vector<Mask> triangles, tetrahedra;
     std::vector<int> triangle_id, tetrahedron_id, degrees, vertex_degree, edge_degree;
     std::vector<std::array<int, 4>> boundary;
@@ -23,8 +23,8 @@ struct StarSearch {
     int open = 0, vertex_deficit = 0, edge_deficit = 0;
     uint64_t visits = 0, dependencies = 0, closed = 0;
 
-    StarSearch(int n, int limit, int degree)
-        : ambient(n), cap(limit), minimum_degree(degree), triangle_id(1u << n),
+    StarSearch(int n, int limit, int degree, int piece=0, int total=1)
+        : ambient(n), cap(limit), minimum_degree(degree), shard(piece), shard_count(total), triangle_id(1u << n),
           tetrahedron_id(1u << n), vertex_degree(n), edge_degree(1u << n) {
         if (n < 4 || n > 19) std::abort();
         for (Mask mask=1; mask < (1u << n); ++mask) {
@@ -115,10 +115,23 @@ struct StarSearch {
         basis[pivot] = {};
     }
 
+    bool owns_prefix() const {
+        // The four coface decisions are canonical for this fixed input link. A final
+        // hash avalanche distributes even vertex bitmasks across power-of-two shards.
+        uint64_t h = 0x243f6a8885a308d3ULL;
+        for (int j=minimum_degree; j<minimum_degree+4; ++j)
+            h ^= tetrahedra[history[j]] + 0x9e3779b97f4a7c15ULL + (h<<6) + (h>>2);
+        h = (h^(h>>30))*0xbf58476d1ce4e5b9ULL;
+        h = (h^(h>>27))*0x94d049bb133111ebULL;
+        return (h^(h>>31)) % shard_count == static_cast<unsigned>(shard);
+    }
+
     void visit(int used_vertices) {
+        if (shard_count>1 && int(history.size())==minimum_degree+4 && !owns_prefix())
+            return;
         ++visits;
         if (!open) {
-            if (!vertex_deficit) {
+            if (!vertex_deficit && (shard==0 || int(history.size())>=minimum_degree+4)) {
                 ++closed;
                 std::cerr << "core ";
                 for (int top : history) std::cerr << tetrahedra[top] << ',';
@@ -189,8 +202,11 @@ struct StarSearch {
 };
 
 int main(int argc, char** argv) {
-    if (argc != 2) return 2;
+    if (argc != 2 && argc != 4) return 2;
     int cap = std::atoi(argv[1]), degree;
+    int shard = argc==4 ? std::atoi(argv[2]) : 0;
+    int total = argc==4 ? std::atoi(argv[3]) : 1;
+    if (total<1 || shard<0 || shard>=total) return 2;
     while (std::cin >> degree) {
         std::vector<Mask> link(degree);
         int vertices = 0;
@@ -200,7 +216,7 @@ int main(int argc, char** argv) {
         }
         int ambient = 4*cap/degree;
         if (ambient < 8 || vertices+1 > ambient) continue;
-        StarSearch search(ambient,cap,degree);
+        StarSearch search(ambient,cap,degree,shard,total);
         search.run(link);
         std::cout << "d=" << degree << " cap=" << ambient << " link=";
         for (Mask facet : link) std::cout << facet << ',';
