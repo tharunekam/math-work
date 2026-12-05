@@ -220,18 +220,32 @@ def aff(n,rows,mapping):
  assert not any(res),'quadratic coefficient mismatch'
  terms.extend({'kind':'linear_product','indices':[i,j],'numerator':a} for (i,j),a in sorted(pairs.items()));return {'policies':ps,'nonnegative_terms':terms}
 
-def compile_packet(file,target,receipt=None):
+class CanonicalSink:
+ def __init__(self,path,compressed):
+  import lzma
+  self.stream=lzma.open(path,'wb',preset=2) if compressed else path.open('wb')
+  self.sha=hashlib.sha256();self.size=0
+ def __enter__(self):return self
+ def write(self,text):
+  data=text.encode();self.stream.write(data);self.sha.update(data);self.size+=len(data)
+ def __exit__(self,*args):self.stream.close()
+
+def compile_packet(file,target,receipt=None,compress_canonical=False):
+ if sys.flags.optimize:raise RuntimeError('exact certificate replay requires Python assertions enabled')
  d=json.loads(file.read_bytes());cs=d['cell'];assert d['pending']==[];raw=d['nodes'];base=tuple(map(tuple,getbase(cs)));assert d['base']==list(map(list,base));ns=f'W113Vega13.C{cs:02}';label=f'H1Cell{cs:02}';target.mkdir(parents=True,exist_ok=True)
  if receipt:
-  auth=json.loads(receipt.read_bytes());assert auth['whole_cell'] and auth['open_leaves']==0
+  auth=json.loads(receipt.read_bytes());assert auth['cell']==cs and auth['whole_cell']
+  open_count=auth['open_leaves'] if 'open_leaves' in auth else auth['unresolved_paths']
+  expected=auth['packet_sha256'] if 'packet_sha256' in auth else auth['sha256']
+  assert open_count==0 and expected==digest(file),'receipt does not verify this exact complete packet'
  else:auth=None
  total={}
  def size(p):
   n=raw[p];total[p]=1+(size(p+'1')+size(p+'0') if n['kind']=='split' else 0);return total[p]
  assert size('')==len(raw) and set(total)==set(raw)
  largest=max(sum(map(abs,r)) for r in base+tuple(form(n) for n in raw.values() if n['kind']=='split'))
- cf=target/f'{label}-canonical.json';lf=target/f'{label}.lean';registry={};stats=Counter();struct=target/'contexts.tmp';leaves=target/'leaves.tmp';joins=target/'joins.tmp';nodes=0
- with cf.open('w') as canonical,struct.open('w') as ctx,leaves.open('w') as leavesout,joins.open('w') as proofs:
+ cf=target/(f'{label}-canonical.json'+('.xz' if compress_canonical else ''));lf=target/f'{label}.lean';registry={};stats=Counter();struct=target/'contexts.tmp';leaves=target/'leaves.tmp';joins=target/'joins.tmp';nodes=0
+ with CanonicalSink(cf,compress_canonical) as canonical,struct.open('w') as ctx,leaves.open('w') as leavesout,joins.open('w') as proofs:
   head={'schema':'vega13-affine-cover-strong-v2','outer_cell':cs,'root':0,'base_forms':coefs(base[:38]),'cell_forms':coefs(base[38:])};canonical.write(json.dumps(head,separators=(',',':'))[:-1]+',"nodes":[')
   ctx.write(f'namespace {ns}\nopen QuadraticCertificate FlatCases\ndef t0 := roots {cs} true\n');proofs.write(f'namespace {ns}\nopen FlatCases\n')
   def canonical_node(e):
@@ -265,9 +279,13 @@ def compile_packet(file,target,receipt=None):
   for tmp in [struct,leaves,joins]:
    with tmp.open('rb') as part:shutil.copyfileobj(part,ff)
    tmp.unlink()
- report={'cell':cs,'input_sha256':digest(file),'source_commit_receipt':str(receipt) if receipt else None,'whole_cell':True,'open_leaves':0,'reachable_nodes':nodes,'exact':dict(stats),'canonical_sha256':digest(cf),'lean_sha256':digest(lf),'canonical_bytes':cf.stat().st_size,'lean_bytes':lf.stat().st_size}
+ report={'cell':cs,'input_sha256':digest(file),'source_commit_receipt':str(receipt) if receipt else None,'whole_cell':True,'open_leaves':0,'reachable_nodes':nodes,'exact':dict(stats),'canonical_sha256':canonical.sha.hexdigest(),'lean_sha256':digest(lf),'canonical_bytes':canonical.size,'lean_bytes':lf.stat().st_size}
+ if compress_canonical:report['canonical_xz']={'bytes':cf.stat().st_size,'sha256':digest(cf)}
  if auth:
-  assert auth['closed_leaves']==stats['endpoint_mixture']+stats['empty'] and auth['exact_endpoint_policies']==stats['policies']
+  closed=auth['closed_leaves'] if 'closed_leaves' in auth else auth['verified_endpoint_leaves']+auth['verified_empty_leaves']
+  policies=auth['exact_endpoint_policies'] if 'exact_endpoint_policies' in auth else auth['policies']
+  assert closed==stats['endpoint_mixture']+stats['empty'] and policies==stats['policies']
+  report['provenance']={'receipt_sha256':digest(receipt),'branch_head':auth.get('branch_head')}
  (target/f'{label}-compilation-receipt.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report),flush=True);return report
 if __name__=='__main__':
- ap=argparse.ArgumentParser();ap.add_argument('packet',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--receipt',type=Path);a=ap.parse_args();compile_packet(a.packet,a.output,a.receipt)
+ ap=argparse.ArgumentParser();ap.add_argument('packet',type=Path);ap.add_argument('output',type=Path);ap.add_argument('--receipt',type=Path);ap.add_argument('--compress-canonical',action='store_true',help='write an XZ archive of canonical JSON while hashing its original bytes');a=ap.parse_args();compile_packet(a.packet,a.output,a.receipt,a.compress_canonical)
