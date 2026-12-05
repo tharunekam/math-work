@@ -47,7 +47,7 @@ class PublicText(HTMLParser):
 
 def filing_rows(data):
     result = {}
-    for key in ("live", "generatedAt", "updatedAt"):
+    for key in ("live", "generatedAt", "updatedAt", "asOf", "listedFrom"):
         if key in data:
             result[key] = data[key]
     rows = data.get("earliest")

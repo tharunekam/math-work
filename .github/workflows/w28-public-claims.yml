@@ -1,0 +1,31 @@
+name: W28 public filing and target deconfliction
+on:
+  push:
+    branches: [research/math-fleet/w28]
+    paths:
+      - '.github/workflows/w28-public-claims.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    steps:
+      - name: Read the exact public-audit scripts
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w28/erdos50/verifier/public_status.py
+            /research/math-fleet/workers/w28/erdos50/verifier/fork_paths.py
+      - name: Read live public queues and compare all submission-fork heads
+        run: python3 -I research/math-fleet/workers/w28/erdos50/verifier/public_status.py
+      - name: Archive public deconfliction receipts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w28-public-claims
+          path: site-results/
+          if-no-files-found: error
