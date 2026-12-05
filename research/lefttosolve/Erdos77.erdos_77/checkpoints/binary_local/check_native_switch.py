@@ -17,14 +17,15 @@ MODULES = {
     "RamseyHadamardSwitch": 3,
     "RamseyHadamardOrbit": 3,
     "RamseySwitchOddDegree": 2,
+    "RamseySwitchParity": 2,
     "AsymmetricAlgebra": 4,
     "Support": 4,
     "ConferenceBound": 4,
     "AsymmetricRamsey": 4,
     "RamseyCertificate": 4,
     "RamseyDegreeWindow": 6,
-    "RamseyNativeSwitch": 1,
-    "RamseySaturatedSwitch": 2
+    "RamseyNativeSwitch": 2,
+    "RamseySaturatedSwitch": 4
 }
 ALLOWED = {"Classical.choice", "propext", "Quot.sound"}
 def digest(data):
