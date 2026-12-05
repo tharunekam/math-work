@@ -20,7 +20,7 @@ export function gatherSmallRectangles(T,maxLabel=48,maxSide=140){
  }return out;
 }
 
-export function joinRectangles(side,initial,donors,subrectangles,cap=300000){
+export function joinRectangles(side,initial,donors,subrectangles,cap=300000,includePool=false){
  const shapes=new Set(),compatible=new Map(),states=[],found=new Map(),buckets=new Map(),seen=new Map(),mask=T=>T.reduce((m,t)=>m|1n<<BigInt(t[0]-1),0n),full=(1n<<48n)-1n;
  let cursor=0,joins=0,capped=false;const key=(w,h)=>Math.min(w,h)+"/"+Math.max(w,h);
  function target(w,h,m){const s=key(w,h);if(!compatible.has(s))compatible.set(s,new Set());compatible.get(s).add(m);}
@@ -49,7 +49,9 @@ export function joinRectangles(side,initial,donors,subrectangles,cap=300000){
   const T=layout(i),id=s+"/"+p.m.toString(16);found.set(id,{w:p.w,h:p.h,T});
   if(p.w===side&&p.h===side)direct.push({mask:p.m.toString(16),tiles:T});
  }
- return {states:states.length,closed:!capped,joins,donors:[...found.values()],direct};
+ const result={states:states.length,closed:!capped,joins,donors:[...found.values()],direct};
+ if(includePool)result.pool=states.map(o=>({...o,m:o.m.toString(16)}));
+ return result;
 }
 
 function moduleClosure(side,initial,cut,canonicalKey,options={}){
