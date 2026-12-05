@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           ref: research/math-fleet/w249
           fetch-depth: 1
@@ -120,7 +120,7 @@ jobs:
           git -c fetch.writeCommitGraph=false fetch --no-tags --filter=tree:0 origin 72b0f97d0723ed9afd3ead352e4435c33091d7d7:refs/audit/main
           python3 "$RUNNER_TEMP/audit.py"
       - name: Archive the verified receipt
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: verified-27-landings
           path: ${{ runner.temp }}/receipt.json
