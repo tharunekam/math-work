@@ -185,4 +185,50 @@ theorem leader_incidence_bound {n r : ℕ} (U V : Finset (Finset (Fin n)))
   have pooled := sum_le_sum (s := (univ : Finset (Fin n))) (fun v _ => each v)
   simpa [sum_add_distrib, nsmul_eq_mul, ← incidences, Nat.mul_add] using pooled
 
+
+/-- A large family of minimum-rank mobile lines through the neighborhood of
+X either contains a disjoint pair or lies in one pencil with X. Lines of K
+outside this family may have arbitrary rank. -/
+theorem disjoint_or_common_pencil {n t : ℕ} (K U : Finset (Finset (Fin n)))
+    {X : Finset (Fin n)} (hX : X ∈ K) (rankX : X.card = t) (ht : 0 < t)
+    (sub : U ⊆ K.erase X) (rankU : ∀ Y ∈ U, Y.card = t)
+    (hits : ∀ Y ∈ U, (X ∩ Y).Nonempty)
+    (linear : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1)
+    (large : t * t ≤ U.card) :
+    (∃ A ∈ U, ∃ B ∈ U, A ≠ B ∧ Disjoint A B) ∨
+      ∃ p ∈ X, ∀ Y ∈ U, p ∈ Y := by
+  classical
+  by_cases pair : ∃ A ∈ U, ∃ B ∈ U, A ≠ B ∧ Disjoint A B
+  · exact Or.inl pair
+  right
+  by_contra! noCenter
+  have inK (A : Finset (Fin n)) (hA : A ∈ insert X U) : A ∈ K := by
+    rcases mem_insert.mp hA with rfl | hA
+    · exact hX
+    · exact mem_of_mem_erase (sub hA)
+  have uniform (A : Finset (Fin n)) (hA : A ∈ insert X U) : A.card = t := by
+    rcases mem_insert.mp hA with rfl | hA
+    · exact rankX
+    · exact rankU A hA
+  have intersect (A : Finset (Fin n)) (hA : A ∈ insert X U)
+      (B : Finset (Fin n)) (hB : B ∈ insert X U) (ne : A ≠ B) : (A ∩ B).Nonempty := by
+    rcases mem_insert.mp hA with rfl | hA
+    · rcases mem_insert.mp hB with rfl | hB
+      · exact (ne rfl).elim
+      · exact hits B hB
+    · rcases mem_insert.mp hB with rfl | hB
+      · simpa only [inter_comm A X] using hits A hA
+      · exact not_disjoint_iff_nonempty_inter.mp (fun hd => pair ⟨A,hA,B,hB,ne,hd⟩)
+  have miss (p : Fin n) : ∃ A ∈ insert X U, p ∉ A := by
+    by_cases hp : p ∈ X
+    · obtain ⟨Y,hY,hpY⟩ := noCenter p hp
+      exact ⟨Y, mem_insert_of_mem hY, hpY⟩
+    · exact ⟨X, mem_insert_self _ _, hp⟩
+  have bound := nonpencil_bound (insert X U) uniform
+    (fun A hA B hB => linear A (inK A hA) B (inK B hB)) intersect miss
+  have fresh : X ∉ U := fun h => notMem_erase X K (sub h)
+  rw [card_insert_of_notMem fresh, Nat.mul_sub, Nat.mul_one] at bound
+  have pos := Nat.mul_pos ht ht
+  omega
+
 end Erdos19Packing
