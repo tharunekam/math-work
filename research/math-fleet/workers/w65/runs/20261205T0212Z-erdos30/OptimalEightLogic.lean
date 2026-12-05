@@ -71,7 +71,7 @@ theorem extract_gaps (cap fuel last : Nat) (earlier used : List Nat)
   | succ n ih =>
     rw [completes, List.any_eq_true] at hc
     obtain ⟨x, hx, hgood⟩ := hc
-    obtain ⟨ok, rec⟩ := Bool.and_eq_true_iff.mp hgood
+    obtain ⟨ok, nextAccepted⟩ := Bool.and_eq_true_iff.mp hgood
     obtain ⟨i,hi,he⟩ := List.mem_range'.mp hx
     simp only [Nat.one_mul] at he
     have hlt : last < x := by omega
@@ -92,14 +92,14 @@ theorem extract_gaps (cap fuel last : Nat) (earlier used : List Nat)
       dsimp [Function.comp,g]
       omega
     obtain ⟨w,hlen,hpos,hnd,havoid,hsum,haccept⟩ :=
-      ih x A (fresh++used) hcap nextBound rec
+      ih x A (fresh++used) hcap nextBound nextAccepted
     have hg : g ∈ fresh := List.mem_map.mpr ⟨last, by simp [A], rfl⟩
     have hgu : g ∉ used := by
       intro h
       have hf := List.all_eq_true.mp ok last (by simp)
       change (!used.contains g) = true at hf
       have hflag := List.contains_iff_mem.mpr h
-      simp [hflag] at hf
+      exact Bool.false_ne_true ((congrArg Bool.not hflag).symm.trans hf)
     refine ⟨g::w, by simp [hlen], ?_, ?_, ?_, ?_, ?_⟩
     · intro a ha
       rcases List.mem_cons.mp ha with rfl | ha
@@ -187,9 +187,9 @@ theorem no_completion_of_no_shape
     simp only [Nat.one_mul] at hv
     have xcap : x ≤ 34 := by omega
     have xpos : 0 < x := by omega
-    have rec : completes 34 7 (x+1) [x] [] = true := by simpa using ha
+    have nextAccepted : completes 34 7 (x+1) [x] [] = true := (Bool.and_eq_true_iff.mp ha).2
     obtain ⟨w,hlen,hpos,hnd,_,hsum,haccept⟩ :=
-      extract_gaps 34 7 x [] [] xcap (by simp) rec
+      extract_gaps 34 7 x [] [] xcap (by simp) nextAccepted
     let sorted := w.mergeSort (fun a b => decide (a ≤ b))
     have perm : sorted.Perm w := List.mergeSort_perm _ _
     have ord : sorted.Pairwise (· ≤ ·) := List.pairwise_mergeSort' (· ≤ ·) _
@@ -204,8 +204,7 @@ theorem no_completion_of_no_shape
     rw [hlen] at ht
     have found : (gapShapes 1 7 33).any (tryGaps [0] [] 7) = true :=
       List.any_eq_true.mpr ⟨sorted,hshape,ht⟩
-    rw [no_admissible_gap_shape] at found
-    contradiction
+    exact Bool.false_ne_true (no_admissible_gap_shape.symm.trans found)
 
 #print axioms packed_agrees
 #print axioms no_completion_of_no_shape
@@ -278,6 +277,7 @@ theorem completes_of_sidon (S : Finset Nat) (hS : IsSidon (S : Set Nat))
         exact ⟨hs, hsmall a h, htop⟩
       · exact hrest
 
+set_option maxHeartbeats 1600000 in
 theorem h34_le_seven_of_no_completion
     (no_completion_34 : completes 34 8 1 [] [] = false) : Erdos30.h 34 ≤ 7 := by
   classical
@@ -286,11 +286,11 @@ theorem h34_le_seven_of_no_completion
   intro S h
   obtain ⟨hi, hs⟩ := Finset.mem_filter.mp h
   have hsub := Finset.mem_powerset.mp hi
-  by_contra! hc
+  apply Nat.le_of_not_gt
+  intro hc
   have ht := completes_of_sidon S hs 34 8 1 [] [] S (by simp) (by simp)
     (by intro a ha; exact ⟨ha, Finset.mem_Icc.mp (hsub ha)⟩) (by omega)
-  rw [no_completion_34] at ht
-  contradiction
+  exact Bool.false_ne_true (no_completion_34.symm.trans ht)
 
 def sevenMarks : Finset Nat := {1,2,5,10,16,23,33}
 def eightMarks : Finset Nat := {1,2,5,10,16,23,33,35}

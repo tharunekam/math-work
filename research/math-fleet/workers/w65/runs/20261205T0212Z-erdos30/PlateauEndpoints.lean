@@ -274,3 +274,70 @@ theorem h_first (k : ℕ) : h (first k) = k := by
 #print axioms h_first
 
 end W65.PlateauEndpoints
+
+namespace W65.PlateauEndpoints
+
+open Erdos30
+
+private theorem normalized_succ_level (k N : ℕ) (ε : ℝ) :
+    normalized (k + 1) N ε = normalized k N ε + (N : ℝ) ^ (-ε) := by
+  simp only [normalized, Nat.cast_add, Nat.cast_one]
+  ring
+
+/-- Bounds at first entries alone control the two-sided error throughout the
+tail. Passing from the next first entry back to the old level costs at most one. -/
+theorem uniform_of_first_entries {L N : ℕ} {ε C : ℝ}
+    (he : 0 ≤ ε) (hhalf : ε ≤ 1 / 2)
+    (checked : ∀ k : ℕ, L ≤ first k → |normalized k (first k) ε| ≤ C)
+    (late : first (h L + 1) ≤ N) :
+    |normalized (h N) N ε| ≤ C + 1 := by
+  have cutoff : L < first (h L + 1) := ((first_plateau (N := L) (k := h L)).mp rfl).2
+  have grew : h L + 1 ≤ h N := first_le_iff.mp late
+  have afterCut : first (h L + 1) ≤ first (h N) :=
+    first_le_iff.mpr (by simpa only [h_first] using grew)
+  have leftCut : L < first (h N) := cutoff.trans_le afterCut
+  obtain ⟨left, right⟩ := (first_plateau (N := N) (k := h N)).mp rfl
+  have posLeft : 0 < first (h N) := (Nat.zero_le L).trans_lt leftCut
+  have posN : 0 < N := posLeft.trans_le left
+  have posNext : 0 < first (h N + 1) := posN.trans right
+  have one : (1 : ℝ) ≤ (first (h N + 1) : ℝ) := by exact_mod_cast posNext
+  have cost : (first (h N + 1) : ℝ) ^ (-ε) ≤ 1 := by
+    calc
+      _ ≤ (first (h N + 1) : ℝ) ^ (0 : ℝ) :=
+        Real.rpow_le_rpow_of_exponent_le one (by linarith)
+      _ = 1 := Real.rpow_zero _
+  have upper := (abs_le.mp (checked (h N) leftCut.le)).2
+  have lower := (abs_le.mp (checked (h N + 1) (leftCut.le.trans (left.trans right.le)))).1
+  rw [normalized_succ_level] at lower
+  have leftMono := normalized_antitone (h N) posLeft left he hhalf
+  have rightMono := normalized_antitone (h N) posN right.le he hhalf
+  exact abs_le.mpr ⟨by linarith, by linarith⟩
+
+/-- The full Erdős 30 assertion is equivalent to subpower two-sided error
+evaluated only at the first interval length that accommodates each cardinality. -/
+theorem root_iff_first_entries :
+    (type_of% @Erdos30.erdos_30) ↔
+      ∀ ε : ℝ, 0 < ε → ε ≤ 1 / 2 → ∃ (C : ℝ) (L : ℕ), 0 ≤ C ∧ 0 < L ∧
+        ∀ k : ℕ, L ≤ first k → |normalized k (first k) ε| ≤ C := by
+  constructor
+  · intro root ε pos small
+    obtain ⟨C, L, nonneg, positive, endpoints⟩ := root_iff_endpoints.mp root ε pos small
+    have uniform := (uniform_iff_plateau_endpoints positive pos.le small).mpr endpoints
+    refine ⟨C, L, nonneg, positive, ?_⟩
+    intro k hk
+    simpa only [h_first] using uniform (first k) hk
+  · intro entries
+    apply root_iff_endpoints.mpr
+    intro ε pos small
+    obtain ⟨C, L, nonneg, positive, checked⟩ := entries ε pos small
+    have cutoff : L < first (h L + 1) := ((first_plateau (N := L) (k := h L)).mp rfl).2
+    have positiveCut : 0 < first (h L + 1) := positive.trans cutoff
+    refine ⟨C + 1, first (h L + 1), by linarith, positiveCut, ?_⟩
+    apply (uniform_iff_plateau_endpoints positiveCut pos.le small).mp
+    intro N late
+    exact uniform_of_first_entries pos.le small checked late
+
+#print axioms uniform_of_first_entries
+#print axioms root_iff_first_entries
+
+end W65.PlateauEndpoints
