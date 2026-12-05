@@ -5,13 +5,49 @@ on:
     paths:
       - '.github/workflows/w101-n48-sixteen-module-lean.yml'
 permissions:
+  actions: write
   contents: read
 jobs:
   kernel:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
+      - name: Supersede the recorded queued predecessor
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          url = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47572371762"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28"}
+          def request(method, suffix=""):
+              req = urllib.request.Request(url + suffix, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  raw = response.read()
+              return json.loads(raw) if raw else {}
+          state = request("GET")
+          assert state["head_sha"] == "e3e858778f929d331f2d917cc9ad20d8ddda1f04", state
+          if state["status"] == "queued":
+              try:
+                  request("POST", "/cancel")
+                  print("Cancellation requested for queued predecessor", state["id"])
+              except urllib.error.HTTPError as error:
+                  if error.code != 409:
+                      raise
+                  state = request("GET")
+          proceed = state["status"] == "queued" or (
+              state["status"] == "completed" and state["conclusion"] != "success")
+          print(json.dumps({"predecessor": state["id"], "status": state["status"],
+                            "conclusion": state["conclusion"], "proceed": proceed}))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("proceed=" + str(proceed).lower() + "\n")
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           ref: 6a1cdbe85ddd92147c13ee3b51ed46fb3bcda295
           path: work
@@ -21,12 +57,14 @@ jobs:
             /research/math-fleet/workers/w101/packing/certificate/Bridge.lean
             /research/math-fleet/workers/w101/packing/n51-diagonal/RectangleExchange140.lean
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: google-deepmind/formal-conjectures
           ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
           path: formal
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           repository: lefttosolve2/open-math-agents
           ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
@@ -39,6 +77,7 @@ jobs:
             /reductions/mo-314229.R1.lean
             /proofs/mo-314229.R1.H1.lean
       - name: Check the sixteen new registered tiling theorems
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           src="$PWD/work/research/math-fleet/workers/w101/packing/certificate"
@@ -85,7 +124,7 @@ jobs:
           assert len(output) == 16 and set(output) == expected, output
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.predecessor.outputs.proceed == 'true'
         with:
           name: w101-sixteen-module140-${{ github.sha }}
           path: results/

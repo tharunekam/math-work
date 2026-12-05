@@ -5,16 +5,51 @@ on:
     paths:
       - '.github/workflows/w101-resume-joined-prefix.yml'
 permissions:
-  actions: read
+  actions: write
   contents: write
 jobs:
   resume:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      - name: Supersede the recorded queued predecessor
+        id: predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os, urllib.error, urllib.request
+          url = "https://api.github.com/repos/tharunekam/math-work/actions/runs/47560911015"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                     "Accept": "application/vnd.github+json",
+                     "X-GitHub-Api-Version": "2022-11-28"}
+          def request(method, suffix=""):
+              req = urllib.request.Request(url + suffix, headers=headers, method=method)
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  raw = response.read()
+              return json.loads(raw) if raw else {}
+          state = request("GET")
+          assert state["head_sha"] == "5a641ed8c9b7a835f86a115905a770a7916041e5", state
+          if state["status"] == "queued":
+              try:
+                  request("POST", "/cancel")
+                  print("Cancellation requested for queued predecessor", state["id"])
+              except urllib.error.HTTPError as error:
+                  if error.code != 409:
+                      raise
+                  state = request("GET")
+          proceed = state["status"] == "queued" or (
+              state["status"] == "completed" and state["conclusion"] != "success")
+          print(json.dumps({"predecessor": state["id"], "status": state["status"],
+                            "conclusion": state["conclusion"], "proceed": proceed}))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              output.write("proceed=" + str(proceed).lower() + "\n")
+          PY
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: steps.predecessor.outputs.proceed == 'true'
         with:
           ref: 5ba50c00f39d59e5dbb01038559dff8757c4c929
           persist-credentials: false
@@ -26,6 +61,7 @@ jobs:
             /research/math-fleet/workers/w101/packing/n51-diagonal/fresh_square_complements.cpp
             /research/math-fleet/workers/w101/packing/n51-diagonal/axis_sweep.cpp
       - name: Recover the exact prior mask stream and partial receipts
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           mkdir results previous
@@ -44,6 +80,7 @@ jobs:
           PY
           cat previous/prefix-cover.log | tee results/previous-prefixes.txt
       - name: Preserve the recovered data on the worker branch
+        if: steps.predecessor.outputs.proceed == 'true'
         continue-on-error: true
         run: |
           set -euo pipefail
@@ -60,6 +97,7 @@ jobs:
           gh api --method PUT "repos/tharunekam/math-work/contents/$path" --input preserve.json --jq '.commit.sha,.content.sha' | tee results/branch-archive.txt
           test "$(tail -1 results/branch-archive.txt)" = "$blob"
       - name: Check sparse and dense controls, then resume every remaining prefix
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           d=research/math-fleet/workers/w101/packing/n51-diagonal
@@ -67,6 +105,7 @@ jobs:
           python "$d/test_indexed_catalogue_cover.py" "$PWD/indexed" | tee results/control.txt
           ./indexed combined.delta 39 126 12 previous/prefix-cover.log | tee results/new-prefixes.txt
       - name: Search small complementary inventories across distinct new boards
+        if: steps.predecessor.outputs.proceed == 'true'
         run: |
           set -euo pipefail
           d=research/math-fleet/workers/w101/packing/n51-diagonal
@@ -118,7 +157,7 @@ jobs:
           print("Small inventory candidates",len(rows),"tested",count,"seconds",time.monotonic()-started,flush=True)
           PY
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
+        if: always() && steps.predecessor.outputs.proceed == 'true'
         with:
           name: w101-resumed-prefix-1047721
           path: results
