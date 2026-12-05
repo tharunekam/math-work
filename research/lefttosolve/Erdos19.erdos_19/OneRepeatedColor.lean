@@ -62,7 +62,8 @@ theorem repeat_on_disjoint_pair {V C : Type*} [DecidableEq V] [DecidableEq C]
   refine ⟨color, ?_, ?_⟩
   · intro e he
     by_cases live : e ∈ S
-    · exact (dif_pos live : color e = _).symm ▸ (listed ⟨e,live⟩).1
+    · rw [show color e = g ⟨e,live⟩ from dif_pos live]
+      exact (listed ⟨e,live⟩).1
     · rw [show color e = k from dif_neg live]
       rcases removed e he live with h | h
       · exact h ▸ ka
