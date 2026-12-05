@@ -1,0 +1,90 @@
+namespace W140PureReplay
+
+open W134Resolution
+
+/-- Add literals to a sound resolvent. -/
+def weaken (a b : Clause) : Clause := (a.1 ||| b.1, a.2 ||| b.2)
+
+theorem weaken_sat {v : Valuation} {a : Clause} (b : Clause) (h : Sat v a) :
+    Sat v (weaken a b) := by
+  rcases h with ⟨i,hi,hv⟩ | ⟨i,hi,hv⟩
+  · exact Or.inl ⟨i, by simp [weaken, hi], hv⟩
+  · exact Or.inr ⟨i, by simp [weaken, hi], hv⟩
+
+/-- Inspect only unresolved clauses in subsequent sweeps. An empty result means
+that propagation did not derive a conflict. Returned row numbers are untrusted. -/
+def sweep (p n : Nat) (used : List Nat) (remain : List (Nat × Clause)) :
+    List (Nat × Clause) → Nat × Nat × List Nat × List (Nat × Clause) × Bool
+  | [] => (p,n,used,remain.reverse,false)
+  | (j,(a,b)) :: rows =>
+    let x := a - (a &&& p)
+    let y := b - (b &&& n)
+    if x = 0 ∧ y = 0 then (p,n,j::used,[],true)
+    else if y = 0 ∧ x &&& (x-1) = 0 then
+      if n &&& x = 0 then sweep p (n ||| x) (j::used) remain rows
+      else sweep p n used remain rows
+    else if x = 0 ∧ y &&& (y-1) = 0 then
+      if p &&& y = 0 then sweep (p ||| y) n (j::used) remain rows
+      else sweep p n used remain rows
+    else sweep p n used ((j,(a,b))::remain) rows
+
+def close : Nat → Nat → Nat → List Nat → List (Nat × Clause) → List Nat
+  | 0, _, _, _, _ => []
+  | f+1, p, n, used, rows =>
+    let (p',n',refs,remaining,done) := sweep p n used [] rows
+    if done then refs
+    else if p' = p ∧ n' = n then [] else close f p' n' refs remaining
+
+def consequence (get : Nat → Clause) (row : List Nat) : Clause :=
+  let terms := row.map fun j => (j, get j)
+  let total := terms.foldl (fun x e => weaken x e.2) (0,0)
+  let both := total.1 &&& total.2
+  let bound := (total.1 ^^^ both, total.2 ^^^ both)
+  let chain := close (row.length + 1) bound.1 bound.2 [] terms
+  weaken (derive get chain) bound
+
+theorem consequence_sat {v : Valuation} {get : Nat → Clause}
+    (hg : ∀ j, Sat v (get j)) (ids : List Nat) : Sat v (consequence get ids) := by
+  exact weaken_sat _ (derive_sat hg _)
+
+/-- Bound-checked prior-row access. An invalid index returns a tautology. -/
+def entry (cache : Array Clause) (i : Nat) : Clause :=
+  if h : i < cache.size then cache[i] else taut
+
+theorem entry_sat {v : Valuation} {cache : Array Clause} (h : Good v cache) (i : Nat) :
+    Sat v (entry cache i) := by
+  unfold entry
+  split
+  · exact h _ (Array.getElem_mem _)
+  · exact taut_sat _
+
+def build (count : Nat) (source : Nat → Clause) (parents : Nat → List Nat) :
+    Nat → Array Clause
+  | 0 => #[]
+  | j+1 =>
+    let old := build count source parents j
+    old.push (if j < count then source j else consequence (entry old) (parents j))
+
+theorem build_good {v : Valuation} {count : Nat} {source : Nat → Clause}
+    (hs : ∀ i, i < count → Sat v (source i)) (parents : Nat → List Nat) (k : Nat) :
+    Good v (build count source parents k) := by
+  induction k with
+  | zero => simp [Good, build]
+  | succ k ih =>
+    intro c hc
+    rw [build] at hc
+    rcases Array.mem_push.mp hc with hp | he
+    · exact ih _ hp
+    · subst c
+      by_cases hk : k < count
+      · simpa only [if_pos hk] using hs k hk
+      · simpa only [if_neg hk] using consequence_sat (entry_sat ih) (parents k)
+
+theorem contradiction {v : Valuation} {count : Nat} {source : Nat → Clause}
+    {parents : Nat → List Nat} {k j : Nat} (hs : ∀ i, i < count → Sat v (source i))
+    (he : entry (build count source parents k) j = (0,0)) : False := by
+  have h := entry_sat (build_good hs parents k) j
+  rw [he] at h
+  exact empty_unsat _ h
+
+end W140PureReplay

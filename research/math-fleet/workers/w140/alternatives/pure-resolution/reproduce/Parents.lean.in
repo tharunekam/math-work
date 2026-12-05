@@ -1,0 +1,36 @@
+
+def readUnion (width : Nat) : Nat → Nat → Nat → List Nat
+  | 0, _, _ => []
+  | fuel+1, x, start =>
+    if x ≤ 1 then [] else
+    let y := x >>> width
+    let z := (y - (y &&& (y-1))).log2
+    let rest := y >>> (z+1)
+    let gap := ((((1 <<< z) + rest % (1 <<< z)) - 1) <<< width) + x % (1 <<< width)
+    let j := start + gap
+    j :: readUnion width fuel (rest >>> z) (j+1)
+
+def maskBook : Nat := MASKTREE
+
+def membershipDigit : Nat → Nat → Nat → Nat × Nat
+  | 0, _, x => (0,x)
+  | fuel+1, atNode, x =>
+    let slot := (maskBook >>> (10 * atNode)) % 1024
+    if slot ≥ 512 then (slot-512,x) else
+    membershipDigit fuel (atNode+1 + (if x % 2 = 1 then slot else 0)) (x >>> 1)
+
+def exactParents (which : Nat) : List Nat → Nat → Nat → List Nat
+  | [], _, _ => []
+  | j :: rest, x, previous =>
+    let (m,y) := membershipDigit LEVELS 0 x
+    let rotate := (previous - (previous &&& (previous-1))).log2
+    let mask := ((m <<< rotate) % MASKMOD) ||| (m >>> (GROUP-rotate))
+    let tail := exactParents which rest y mask
+    if mask.testBit which then j :: tail else tail
+
+def parents (j : Nat) : List Nat :=
+  if j < BASEROWS then [] else
+  let i := j - BASEROWS
+  let g := i / GROUP
+  let word := setUnionsRead g
+  exactParents (i % GROUP) (readUnion (word % 16) MAXRICE (word >>> 4) 0) (membershipsRead g) 0
