@@ -56,14 +56,15 @@
     "site_exact_path_present": false
   },
   "verified_helpers": {
-    "unique_declarations": 16,
+    "unique_declarations": 19,
     "source_commits": [
       "ef73485f77b5a1149d997273f6fab459d566fec1",
       "e117a964ab564ead93998bcdbd8fe26fc29d9be1",
       "e29617a010353f68f03f1b093dc5ea87ed187b62",
       "88bc184cf1a008542c3e6f38defc4fac58fe8b98",
       "aaf6888b14e3da433f42d5f96c9ebcc1b7b3c76b",
-      "b5d5bcae4bb106b341e7b06cebcb46526515ef7f"
+      "b5d5bcae4bb106b341e7b06cebcb46526515ef7f",
+      "94118fe047cf5442204d9d4acbd40da27823edbf"
     ],
     "runs": [
       "https://github.com/tharunekam/math-work/actions/runs/47485576722",
@@ -71,7 +72,8 @@
       "https://github.com/tharunekam/math-work/actions/runs/47489908222",
       "https://github.com/tharunekam/math-work/actions/runs/47490332160",
       "https://github.com/tharunekam/math-work/actions/runs/47490715883",
-      "https://github.com/tharunekam/math-work/actions/runs/47491114770"
+      "https://github.com/tharunekam/math-work/actions/runs/47491114770",
+      "https://github.com/tharunekam/math-work/actions/runs/47499374232"
     ],
     "receipt": "research/math-fleet/workers/w92/STATE.json#checker_receipts",
     "latest_warnings": 0,
@@ -85,6 +87,9 @@
       "W92.FloorPrime.primitiveWeird_iff_prime_floor",
       "W92.FloorPrime.primitiveWeird_of_primePair",
       "W92.FloorPrime.pseudoperfect_of_composite_floor",
+      "W92.HighDyadic.infinitude_of_unbounded_twoPow_dvd_weird",
+      "W92.HighDyadic.odd_prime_lower_bound",
+      "W92.HighDyadic.weird_divisor_lower_bound",
       "W92.Pseudoperfect.composite_cofactor",
       "W92.Pseudoperfect.positive_multiple",
       "W92.Pseudoperfect.twoPow_mul_small_prime",
@@ -1702,14 +1707,176 @@
         ],
         "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47491114770/explore-0.stdout.log",
         "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47491114770"
+      },
+      {
+        "run": 47499374232,
+        "job": 145609712547,
+        "artifact_id": 15924479594,
+        "artifact_zip_sha256": "83d7d84e0140f9c3d30a4c5b6b24a0034f9fbf71393b98fd475e4854e433c9a5",
+        "url": "https://github.com/tharunekam/math-work/actions/runs/47499374232",
+        "checker_result": {
+          "axiom_audits": [
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.HighDyadic.odd_prime_lower_bound",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.HighDyadic.odd_prime_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.HighDyadic.weird_divisor_lower_bound",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.HighDyadic.weird_divisor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            },
+            {
+              "axioms": [
+                "Classical.choice",
+                "Quot.sound",
+                "propext"
+              ],
+              "declaration": "W92.HighDyadic.infinitude_of_unbounded_twoPow_dvd_weird",
+              "file": "FleetExplore_0.lean",
+              "report": "'W92.HighDyadic.infinitude_of_unbounded_twoPow_dvd_weird' depends on axioms: [propext, Classical.choice, Quot.sound]"
+            }
+          ],
+          "checker_commit": "ab2cc0806bb982e6b8a0704a38fea3a2556dd2dc",
+          "compile_exit_codes": [
+            0
+          ],
+          "evidence_commit": "94118fe047cf5442204d9d4acbd40da27823edbf",
+          "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+          "github_run_attempt": "1",
+          "github_run_id": "47499374232",
+          "github_sha": "94118fe047cf5442204d9d4acbd40da27823edbf",
+          "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+          "mode": "explore",
+          "official_checked": false,
+          "schema_version": 1,
+          "status": "exploratory_compile_passed",
+          "upstream_merged": false
+        },
+        "displayed_lean_diagnostics": [
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_36bbfb10f6c78e497dcbeaf245e0328b",
+            "endPos": {
+              "column": 6,
+              "line": 220
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 220
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.HighDyadic.odd_prime_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 221
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 221
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_bee9480e83008fdd4ab5edc0d3590a6a",
+            "endPos": {
+              "column": 6,
+              "line": 222
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 222
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.HighDyadic.weird_divisor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 223
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 223
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "FLEET_AUDIT_0a67137d0755109c9474d8df966aeee0",
+            "endPos": {
+              "column": 6,
+              "line": 224
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 224
+            },
+            "severity": "information"
+          },
+          {
+            "caption": "",
+            "data": "'W92.HighDyadic.infinitude_of_unbounded_twoPow_dvd_weird' depends on axioms: [propext, Classical.choice, Quot.sound]",
+            "endPos": {
+              "column": 6,
+              "line": 225
+            },
+            "fileName": "FleetExplore_0.lean",
+            "isSilent": false,
+            "keepFullRange": false,
+            "kind": "[anonymous]",
+            "pos": {
+              "column": 0,
+              "line": 225
+            },
+            "severity": "information"
+          }
+        ],
+        "join_to_raw_stdout": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47499374232/explore-0.stdout.log",
+        "archived_receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47499374232"
       }
     ]
   },
   "raw_checker_receipts": {
     "index": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/original-replay-index.json",
     "replay_run_id": 47489369948,
-    "artifacts": 9,
-    "verified_raw_checksum_rows": 260,
+    "artifacts": 10,
+    "verified_raw_checksum_rows": 286,
     "official_checked": false,
     "latest_replay_run_id": 47491485076,
     "replay_run_ids": [
@@ -1719,7 +1886,7 @@
       47491180028,
       47491485076
     ],
-    "last_locally_verified_original_run": 47497204913
+    "last_locally_verified_original_run": 47499374232
   },
   "unattended_continuation": {
     "checked_at": "2026-12-05 06:59:25 UTC",
@@ -1728,5 +1895,12 @@
     "active_count": 20,
     "plan_limit": 20,
     "continuation": "Resume from the latest branch and registry owner. The complete classification, raw checker receipts, and alternate dyadic-valuation argument are durable on W92."
+  },
+  "other_infinitude_criterion": {
+    "theorem": "W92.HighDyadic.infinitude_of_unbounded_twoPow_dvd_weird",
+    "premise": "∀ k : ℕ, ∃ n : ℕ, n.Weird ∧ 2 ^ k ∣ n",
+    "conditional": true,
+    "premise_established": false,
+    "receipt": "research/math-fleet/workers/w92/runs/20261205T0534Z/receipts/run-47499374232"
   }
 }
