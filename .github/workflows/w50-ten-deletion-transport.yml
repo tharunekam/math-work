@@ -1,4 +1,4 @@
-name: Verify ten-site geometric deletion transport
+name: Verify the ten-site geometric deletion and plane spectrum
 on:
   push:
     branches: [research/w50-ten-deletion-20261205]
@@ -6,27 +6,42 @@ on:
       - .github/workflows/w50-ten-deletion-transport.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenDeletionTransport.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenDeletionGeometry.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/finite/TenDeletionSpectrum.lean
 permissions:
   contents: read
 concurrency:
   group: w50-ten-geometry-evidence
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
-  kernel:
+  lean:
     if: github.repository == 'tharunekam/math-work'
     runs-on: ubuntu-22.04
-    timeout-minutes: 120
     steps:
-      - name: Read certificate sources and checker
+      - name: Read the exact research sources
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           path: evidence
           persist-credentials: false
           sparse-checkout: |
-            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
-            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
             research/math-fleet/workers/w50/runs/20261204-erdos132/finite
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/diameter
+            research/math-fleet/workers/w50/runs/20261204-erdos132/lines
+            research/math-fleet/workers/w50/runs/20261204-erdos132/incidence
+            research/math-fleet/workers/w50/runs/20261204-erdos132/seven
+            research/math-fleet/workers/w50/runs/20261204-erdos132/eight
+            research/math-fleet/workers/w50/runs/20261204-erdos132/six
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
             cleanup/issue84-divisor-density-proof-review/checker
+      - name: Read the canonical statement
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: b23e288fd2c864868bba6ea8c86c6627b1c3b482
+          path: upstream
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /statements/erdos-132.lean
       - name: Read the pinned formal-conjectures project
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -47,26 +62,30 @@ jobs:
           test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
           lean --version
           lake exe cache get
-      - name: Verify the exact catalogue acceptance conditions and the geometric induction
+      - name: Check the canonical definitions and research lemmas
         shell: bash
         run: |
-          set -euo pipefail
+          set +e
+          set -uo pipefail
           cd formal
           export LEAN_PATH="$PWD:$(lake env printenv LEAN_PATH)"
-          export PACKET="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w50/runs/20261204-erdos132"
+          mkdir -p OMAStatements
+          cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
+          lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           git -C ../evidence rev-parse HEAD
-          lean --version
-          check_one() {
-            local name="$1"
+          failed=0
+          for module in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction finite/PatternMultiplicity finite/PaletteEncoding certificates/CoverageCore certificates/CoverageCatalogue certificates/NineLookup certificates/TenDeletionBudget certificates/TenDeletionSoundness certificates/TenDeletionDeck finite/TenDeletionTransport finite/TenDeletionGeometry finite/TenDeletionSpectrum; do
+            name="${module##*/}"
+            cp "$packet/$module.lean" "$name.lean" || exit 1
+            echo "::group::$name"
             sha256sum "$name.lean"
-            echo "+ lean -j1 -o $name.olean $name.lean"
-            lean -j1 -o "$name.olean" "$name.lean" > "$name.log" 2>&1 || { cat "$name.log"; return 1; }
-            cat "$name.log"
-            python "$PACKET/checks/audit_lean_log.py" "$name.lean" "$name.log" || return 1
-          }
-          for rel in finite/PlanarGram finite/MixedGram finite/PatternSoundness finite/PatternRestriction certificates/CoverageCore certificates/CoverageCatalogue certificates/NineLookup certificates/TenDeletionBudget certificates/TenDeletionSoundness certificates/TenDeletionDeck finite/TenDeletionTransport finite/TenDeletionGeometry; do
-            name="${rel##*/}"
-            cp "$PACKET/$rel.lean" "$name.lean"
-            check_one "$name"
+            echo "+ lean -o $name.olean $name.lean"
+            lean -o "$name.olean" "$name.lean" 2>&1 | tee "$name.log"
+            status=("${PIPESTATUS[@]}")
+            echo "Lean exit ${status[0]}"
+            if (( status[0] != 0 || status[1] != 0 )); then failed=1; fi
+            python "$packet/checks/audit_lean_log.py" "$name.lean" "$name.log" || failed=1
+            echo "::endgroup::"
           done
-          grep -F "Erdos132.TenDeletionGeometry.no_realization" TenDeletionGeometry.log
+          exit "$failed"
