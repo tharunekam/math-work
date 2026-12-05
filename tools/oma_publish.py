@@ -631,11 +631,16 @@ def archived_ready(math_work, main):
     manifest = repo_json(math_work, main, READY)
     paths = {entry["path"] for entry in manifest["files"]}
     paired = {}
-    for group in manifest.get("paired_submissions", []):
-        if len(group) != 2 or len(set(group)) != 2 or set(group) - paths or set(group) & paired.keys():
-            raise ValueError("invalid paired submission in the proof archive")
-        for path in group:
-            paired[path] = group
+    for field, limit in (("paired_submissions", 2), ("submission_groups", CHECKS_PER_RUN)):
+        for group in manifest.get(field, []):
+            if (not isinstance(group, list) or not 2 <= len(group) <= limit
+                    or not all(isinstance(path, str) for path in group)):
+                raise ValueError(f"invalid {field} in the proof archive")
+            members = set(group)
+            if len(members) != len(group) or not members <= paths or members.intersection(paired):
+                raise ValueError(f"invalid {field} in the proof archive")
+            for path in group:
+                paired[path] = group
     for entry in manifest["files"]:
         path = entry["path"]
         row = archive_candidate(math_work, main, str(Path(READY).parent), path, entry["source"],
