@@ -58,6 +58,17 @@ In the last inequality $M/\varphi(M)\le k+2$ by bounding the product over the at
  \sum_n\nu_n\gg {Hm\over\varphi(M)B^2}.
 \]
 
+### Isolated witnesses
+
+One can require that each counted edge is isolated at its input inside the entire selected family: no other represented selected pair uses its ordinary index or its squared index. Only off-diagonal collisions matter. An edge with a shared endpoint belongs to at least one unordered collision, and an unordered collision involves two edges. For any fixed $r>3$, the $r$th-moment version of the preceding argument gives
+\[
+ \sum_n \#\{\text{nonisolated edges of }G_n\}
+   \ll_r {HMm\over\varphi(M)^2 B^{3-3/r}}.
+\]
+Its ratio to $\sum_nE_n$ is $O_r((M/\varphi(M))B^{-1+3/r})$, which tends uniformly to zero as $k$ tends to infinity.
+
+For any prescribed $\epsilon>0$ this ratio can be made at most $\epsilon$ uniformly for **all** $k$. Partition the bands into boxes of integer side $b=\lceil C_\epsilon B\rceil$ and choose one admissible pair in each. Such a pair exists because the larger square contains a $B\times B$ square. Then $|D|\asymp m^2/b^2$, the maximum candidate degree is $O(m/b)$, and the new ratio is $O_r((M/\varphi(M))b^{-1+3/r})$. Choose $C_\epsilon$ large using the boundedness of $(k+2)B^{-1+3/r}$. The isolated edges at an input form a matching without making any choices between colliding witnesses. Their total is at least $(1-\epsilon)\sum_n E_n$; the arbitrary-edge second moment below therefore proves the same input and witness bounds for **isolated** edges, with constants depending on $\epsilon$.
+
 ## Pairs of arbitrary edges and the input count
 
 It remains to control the concentration of $\nu_n$ across the progression. For distinct $e,e'\in D$, put $h=d_e-d_{e'}$, which is nonzero and at most $e^{Cm}$ in absolute value. For small-prime squarefree $d$ as above, fix the squared index of $e$ and both indices of $e'$. The condition $d\mid h$ forces the ordinary index of $e$ into a fixed Fibonacci residue modulo a prime attaining $T(d)$. Enlarging to the full bands gives
