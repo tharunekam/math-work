@@ -1,0 +1,60 @@
+name: Recover original upstream batch verdicts for seven existing PRs
+on:
+  push:
+    branches: [research/math-fleet/audit-w40-author-prs-20261205T0329Z]
+    paths: [.github/workflows/inspect-seven-queued-upstream-verdicts.yml]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Authenticate upstream batch shards and original exact-head verdict records
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64, concurrent.futures as cf, gzip, hashlib, io, json, os, pathlib, subprocess, time, zipfile, zlib
+          targets=[[177886,"67a0d8a2ad041598284671e9e815b16821185c24","proofs/mo-341854.lean",47299375264],[179310,"093ea227def3252497f8b434ccbda53c6dfd5006","proofs/mo-387302.lean",46812959272],[179759,"f403620bf1a20a99985b45b44eb518d46e63532a","proofs/mo-503885.lean",46820639501],[180582,"b156e3b195eda11a5f7d9091e42e4cf0f6b890d8","proofs/OeisA218585.conjecture_4.R1.H2.R1.H1.lean",46829342003],[180684,"20e16204dcf9957632b435b9fd55f072d95430c7","proofs/erdos-634.R1.H2.R1.H1.R1.H3.R1.H1.lean",47301658858],[182070,"0463276ce2c0c68ffdd5c40ea12a4e678d6cfbf4","proofs/Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.lean",46855074762],[193210,"ac8742eb708f67f8e05ff58bf0fbba3fb0b9f9c8","proofs/mo-489584.lean",47393128631]]
+          def fetch(route):
+              for n in range(3):
+                  p=subprocess.run(["gh","api","repos/lefttosolve2/open-math-agents/"+route],capture_output=True,timeout=75)
+                  if p.returncode==0:return p.stdout
+                  if n==2:raise RuntimeError("API fetch unavailable")
+                  time.sleep(n+1)
+          def one(t):
+              pr,head,path,run=t
+              state={"pr":pr,"head":head,"path":path,"run":run}
+              try:
+                  wr=json.loads(fetch("actions/runs/"+str(run)))
+                  assert wr["path"]==".github/workflows/batch-check.yml" and wr["head_branch"]=="main" and wr["event"] in ("workflow_dispatch","schedule","push") and wr["repository"]["full_name"]==wr["head_repository"]["full_name"]=="lefttosolve2/open-math-agents"
+                  state["workflow"]={k:wr[k] for k in ("id","head_sha","path","event","created_at","conclusion")}
+                  arts=json.loads(fetch("actions/runs/"+str(run)+"/artifacts?per_page=100"))["artifacts"]
+                  shards=[a for a in arts if a["name"].startswith("bv-") and not a["expired"]]
+                  count=max(int(a["name"][3:]) for a in shards)+1
+                  seq=[zlib.crc32(path.encode())%count,pr%count,zlib.crc32(path.split("/")[-1].encode())%count]
+                  shards.sort(key=lambda a:seq.index(int(a["name"][3:])) if int(a["name"][3:]) in seq else len(seq))
+                  for a in shards:
+                      archive=fetch("actions/artifacts/"+str(a["id"])+"/zip")
+                      assert len(archive)==a["size_in_bytes"] and "sha256:"+hashlib.sha256(archive).hexdigest()==a["digest"]
+                      with zipfile.ZipFile(io.BytesIO(archive)) as z: lines=z.read("verdicts.jsonl").splitlines()
+                      hits=[json.loads(l) for l in lines if head.encode() in l and str(pr).encode() in l]
+                      if hits:
+                          state.update(artifact={k:a[k] for k in ("id","name","size_in_bytes","digest","created_at","workflow_run")},records=hits)
+                          break
+              except Exception as ex:state["gap"]=str(ex)
+              print("HISTORY_STATUS",pr,state.get("records",[])[:1],flush=True)
+              return state
+          with cf.ThreadPoolExecutor(max_workers=7) as pool: rows=list(pool.map(one,targets))
+          raw=(json.dumps(rows,sort_keys=True,indent=2,ensure_ascii=True)+"\n").encode()
+          pathlib.Path("seven-upstream-batch-verdicts.json").write_bytes(raw)
+          print("W40_SEVEN_SHA",hashlib.sha256(raw).hexdigest())
+          payload=base64.b64encode(gzip.compress(raw,mtime=0)).decode()
+          for i in range(0,len(payload),6000):print("W40_SEVEN_CHUNK",i//6000,payload[i:i+6000])
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: seven-original-upstream-outcomes
+          path: seven-upstream-batch-verdicts.json
