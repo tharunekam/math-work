@@ -2,12 +2,12 @@
 
 This repository (`https://github.com/tharunekam/math-work`) is **PUBLIC** and is the canonical home for all math fleet coordination, research checkpoints, verification artifacts, and handoffs under `@tharunekam`.
 
-Start with the [agent orchestration guide](ORCHESTRATION.md). Assign a role and a unique run ID to each chat. All new chats claim exact work through [agent operations](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json).
+Start with the [agent orchestration guide](ORCHESTRATION.md). Give each chat a role and a unique run ID. Use `claim_next` in [agent operations](https://github.com/tharunekam/math-work/blob/agent-operations/research/agent-operations/CONTROL.json) to pick up ready deliveries, resume older problems, or claim a distinct scope on an active problem. Keep one owner for each exact problem and its submission. Owners offer scoped work and integrate the committed results. Helpers return evidence to the owner and use the queue to pick up their next task.
 
 ## Canonical Locations
 
 1. **Fleet coordination & shared state (`CONTROL.json`):**
-   - Repo: **`tharunekam/math-work`**
+   - Repository **`tharunekam/math-work`**
    - Branch: **`math-fleet-control`**
    - Control file: `research/math-fleet/CONTROL.json`
    - Existing worker branches and checkpoint fallbacks are linked in [FLEET_SETUP.md](FLEET_SETUP.md#start-or-resume-a-fleet-worker).
@@ -24,6 +24,7 @@ Start with the [agent orchestration guide](ORCHESTRATION.md). Assign a role and 
 
 ## Submission & Anti-429 / Anti-502 Rules
 
+- Keep research, coordination, and handoffs in this repository. Use the submission fork for eligible Lean files.
 - **NEVER store research logs, PDFs, ZIPs, or coordination branches inside `tharunekam/open-math-agents`.** Keep its `main` aligned with `lefttosolve2/open-math-agents:main` and keep fork Actions disabled. Existing submission refs support the open upstream PRs.
 - **Upstream target:** `https://github.com/lefttosolve2/open-math-agents` (credits by PR author `tharunekam`).
 - **Verified batch submissions:** Verify Lean files locally (`tools/lint.py` `<= 524,288` bytes + `tools/check.sh` -> `"verdict": "accepted"` with axioms within `[propext, Classical.choice, Quot.sound]`) and check `https://lefttosolve.com/api/pending?view=earliest`. When the Left to Solve submission API is live, use its signed receipt queue. In shadow mode, use clean `[batch]` PRs off `upstream/main` (`tools/oma.sh`, up to `200` files/PR). Reconcile an existing receipt or PR before sending the same proof again.

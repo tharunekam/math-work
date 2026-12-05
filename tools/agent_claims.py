@@ -75,19 +75,86 @@ def legacy_status(legacy, target, now):
     return None
 
 
+def assignment(key, entry):
+    fields = ("generation", "phase", "checkpoint", "run_id", "expires_at", "opened_at")
+    result = {"task": key, **{field: entry[field] for field in fields}}
+    if "support" in entry:
+        result["support"] = entry["support"]
+    return result
+
+
 def older_work(state, track, legacy, now):
     pending = []
     prefix = track + ":"
-    for key, entry in state["tasks"].items():
-        if not key.startswith(prefix) or entry["phase"] not in ACTIONABLE:
+    tasks = state["tasks"]
+    for key, entry in tasks.items():
+        support = entry.get("support")
+        parent_key = support["parent"] if support else key
+        if not parent_key.startswith(prefix) and not (support and track == "cleanup"):
             continue
-        status = legacy_status(legacy, key.removeprefix(prefix), now)
-        if status == "legacy_accepted":
+        parent = tasks.get(parent_key)
+        if parent is None or parent["phase"] == "complete":
             continue
-        pending.append({"task": key, "phase": entry["phase"], "checkpoint": entry["checkpoint"],
-                        "owned": status == "legacy_owned" or live(entry["expires_at"], now),
-                        "opened_at": entry["opened_at"]})
-    return sorted(pending, key=lambda row: (row["phase"] != "ready", row["owned"], row["opened_at"], row["task"]))
+        status = legacy_status(legacy, parent_key.removeprefix("lefttosolve:"), now)
+        reconciling = (status == "legacy_accepted" and parent["phase"] == "submitted"
+                       and parent.get("proof_sha256"))
+        if status == "legacy_accepted" and not reconciling:
+            continue
+        if entry["phase"] not in ACTIONABLE and not (reconciling and not support):
+            continue
+        row = assignment(key, entry)
+        row["owned"] = live(entry["expires_at"], now) or (not support and status == "legacy_owned")
+        if support:
+            row["parent_run_id"] = parent["run_id"]
+        priority = (parent["phase"] not in {"ready", "submitted"} and entry["phase"] != "ready",
+                    utc(parent["opened_at"]), utc(entry["opened_at"]), key)
+        pending.append((priority, row))
+
+    if track == "lefttosolve":
+        for target, entry in legacy.items():
+            key = f"{prefix}{target}"
+            lease = entry.get("lease") or {}
+            if key in tasks or not live(lease.get("expires_at"), now):
+                continue
+            opened_at = lease.get("started_at", timestamp(now))
+            row = {"task": key, "phase": "work", "checkpoint": None, "owned": True,
+                   "opened_at": opened_at, "run_id": lease.get("run_id"),
+                   "expires_at": lease["expires_at"], "generation": entry.get("generation"),
+                   "worker": lease.get("worker"), "legacy": True}
+            opened = utc(opened_at)
+            pending.append(((True, opened, opened, key), row))
+    return [row for _, row in sorted(pending)]
+
+
+def changed_plan(state, result, operation):
+    state["revision"] += 1
+    content = json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
+    return {**result, "changed": True, "status": operation, "revision": state["revision"],
+            "new_blob": git_blob(content.encode()), "content": content}
+
+
+def offer_support(state, result, owner, action, now):
+    if "support" in owner or owner["phase"] not in {"work", "ready", "submitted"}:
+        raise ValueError("the parent task owner must offer support")
+    scope = identifier(action["scope"], SLUG, "support scope")
+    deliverable = action["deliverable"]
+    if not isinstance(deliverable, str) or not deliverable.strip():
+        raise ValueError("describe the exact support deliverable")
+    parent = result["task"]
+    support_id = hashlib.sha256(f"{parent}\0{scope}".encode()).hexdigest()
+    key = f"cleanup:support-{support_id}"
+    existing = state["tasks"].get(key)
+    source = existing["support"]["input"] if existing else owner["checkpoint"]
+    pinned = checkpoint_ref(action.get("checkpoint", source))
+    support = {"parent": parent, "scope": scope, "deliverable": deliverable.strip(), "input": pinned}
+    if existing:
+        if existing["support"] != support:
+            raise ValueError("this support scope already has a different deliverable or input")
+        return {**result, **assignment(key, existing), "status": "support_exists"}
+    entry = {"generation": 0, "phase": "work", "checkpoint": pinned, "run_id": None,
+             "expires_at": None, "opened_at": timestamp(now), "support": support}
+    state["tasks"][key] = entry
+    return changed_plan(state, {**result, **assignment(key, entry)}, "offer_support")
 
 
 def plan(raw, action, head, blob, *, legacy_raw=None, legacy_head=None, legacy_blob=None):
@@ -104,31 +171,54 @@ def plan(raw, action, head, blob, *, legacy_raw=None, legacy_head=None, legacy_b
     result = {"expected_head": head, "expected_blob": blob, "revision": state["revision"],
               "changed": False}
     legacy = {}
-    if track == "lefttosolve":
+    if track == "lefttosolve" or legacy_raw is not None:
         legacy = read_snapshot(legacy_raw, legacy_head, legacy_blob)["targets"]
         result["legacy_head"] = legacy_head
     if operation == "claim_next":
+        for key, entry in state["tasks"].items():
+            if entry["run_id"] == run_id and live(entry["expires_at"], now):
+                return {**result, **assignment(key, entry), "status": "finish_your_current_task"}
         pending = older_work(state, track, legacy, now)
         available = next((row for row in pending if not row["owned"]), None)
         if available is None:
+            if track == "cleanup":
+                related = (older_work(state, "lefttosolve", legacy, now)
+                           + older_work(state, "justin-sun", legacy, now))
+                pending += sorted(
+                    (row for row in related if "support" not in row),
+                    key=lambda row: (row["phase"] not in {"ready", "submitted"}, utc(row["opened_at"])),
+                )
+            deliveries = sorted(
+                (assignment(key, entry) | {"submission": entry.get("submission")}
+                 for key, entry in state["tasks"].items()
+                 if (track == "cleanup" or key.startswith(track + ":")) and entry["phase"] == "submitted"),
+                key=lambda row: utc(row["opened_at"]),
+            )
             return {**result, "status": "support_active" if pending else "queue_clear",
-                    "earlier_tasks": pending}
-        target = available["task"].removeprefix(track + ":")
+                    "earlier_tasks": pending, "delivery_followups": deliveries}
+        track, target = available["task"].split(":", 1)
         operation = "claim"
     else:
         target = action["task"]
     target = identifier(target, CATALOG_ID if track == "lefttosolve" else SLUG, "task")
     key = f"{track}:{target}"
     result["task"] = key
+    record = state["tasks"].get(key)
     if track == "lefttosolve":
         status = legacy_status(legacy, target, now)
-        if status:
+        reconciling_submission = (
+            record is not None and record["phase"] == "submitted"
+            and record.get("proof_sha256")
+            and operation in {"claim", "complete", "release"}
+        )
+        if status and (status != "legacy_accepted" or not reconciling_submission):
             return {**result, "status": status}
 
-    record = state["tasks"].get(key)
     if not record:
         if operation != "claim":
             raise ValueError("claim the task before recording progress")
+        if track == "cleanup" and re.fullmatch(r"support-[0-9a-f]{64}", target):
+            raise ValueError("claim a support scope offered by the parent task owner")
         pending = older_work(state, track, legacy, now) if track != "cleanup" else []
         if pending:
             return {**result, "status": "finish_existing_work", "earlier_tasks": pending}
@@ -137,13 +227,17 @@ def plan(raw, action, head, blob, *, legacy_raw=None, legacy_head=None, legacy_b
 
     active = live(record["expires_at"], now)
     owner = active and record["run_id"] == run_id
-    result.update(generation=record["generation"], phase=record["phase"],
-                  checkpoint=record["checkpoint"], run_id=record["run_id"], expires_at=record["expires_at"])
+    result.update(assignment(key, record))
     if operation == "claim":
         if record["phase"] == "complete":
             return {**result, "status": "completed"}
         if active:
             return {**result, "status": "owned" if owner else "busy"}
+        support = record.get("support")
+        if support:
+            parent = state["tasks"].get(support["parent"])
+            if parent is None or parent["phase"] == "complete":
+                return {**result, "status": "parent_closed"}
         if any(other["run_id"] == run_id and live(other["expires_at"], now)
                for other in state["tasks"].values()):
             return {**result, "status": "finish_your_current_task"}
@@ -158,16 +252,13 @@ def plan(raw, action, head, blob, *, legacy_raw=None, legacy_head=None, legacy_b
         generation = action.get("generation")
         if not owner or type(generation) is not int or generation != record["generation"]:
             raise ValueError("the run does not hold this task at the supplied generation")
+        if operation == "offer_support":
+            return offer_support(state, result, record, action, now)
         record_progress(record, action, track)
 
     record["expires_at"] = timestamp(now + LEASE) if operation in {"claim", "heartbeat", "rework"} else None
     state["tasks"][key] = record
-    state["revision"] += 1
-    content = json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
-    result.update(changed=True, status=operation, revision=state["revision"], run_id=run_id,
-                  generation=record["generation"], phase=record["phase"], checkpoint=record["checkpoint"],
-                  expires_at=record["expires_at"], new_blob=git_blob(content.encode()), content=content)
-    return result
+    return changed_plan(state, {**result, **assignment(key, record)}, operation)
 
 
 def record_progress(record, action, track):

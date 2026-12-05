@@ -5,7 +5,7 @@
 
 ## Rules for All Agents & Sessions
 
-1. **Fleet coordination lives in `tharunekam/math-work`:**
+1. **Keep fleet coordination in `tharunekam/math-work`.**
    - `research/math-fleet-control` (`195` files, `CONTROL.json`, planner configs) has been migrated to branch **`math-fleet-control`** in public **`tharunekam/math-work`**.
    - Hosted read-only planner runs on branch **`research/math-fleet-coordinator-host`** in **`tharunekam/math-work`**, targeting `math-fleet-control`.
    - `tharunekam/math-work` is an independent repository with its own GitHub access path. The migrated hosted planner passed its [read-only smoke run](https://github.com/tharunekam/math-work/actions/runs/47031717887).
@@ -35,7 +35,7 @@
 
 Use the [agent orchestration guide](ORCHESTRATION.md) to start a chat and select a role. Claim exact problems in the operations registry. The existing publisher also processes earlier fleet handoffs.
 
-> Resume the oldest available exact problem or help its owner complete a bounded task. Save candidate files and receipts on the task branch in `tharunekam/math-work`. [Fleet startup guide](https://github.com/tharunekam/math-work/blob/main/FLEET_SETUP.md#start-or-resume-a-fleet-worker)
+> Run `claim_next` to finish a ready delivery, resume an older problem, or claim a distinct scope offered by its owner. Save work on your task branch in `tharunekam/math-work`, return the exact checkpoint to the owner, and pick up the next assignment. [Agent orchestration guide](ORCHESTRATION.md)
 >
 > Send checked work to the automatic publisher from your `math-work` worker branch. If you already own a publication intent, site receipt, or upstream PR, follow that submission through the normal fleet process. The destination is `lefttosolve2/open-math-agents:main`.
 
@@ -43,9 +43,9 @@ The shared repository accepts connector writes. Use the published handoff when a
 
 ## Automatic publication
 
-1. Keep the exact Lean source and the raw official verdict under the same `research/math-fleet/workers/wNN/runs/<run>/` directory on your worker branch. Record `official_checked` with the proof hash, an immutable `math-work` verdict link, and the independent review.
-2. To hand off publication, add `publisher-ready.json` at the run directory root. Set `path` to the official `proofs/<exact-target>.lean` path and `sha256` to the checked Lean file's SHA-256. Finish or release the target from your lease. Treat the marker as a transfer of publication responsibility to the publisher. Continue using the fleet's publication intent and reconciliation procedure for any submission you already started.
-3. The publisher takes released, marked handoffs and preserves the normal checks and ordering for `lefttosolve2/open-math-agents:main`. Worker branches and upstream PRs remain available for research or status tracking.
+1. Commit the exact Lean source, the raw accepted checker verdict, and the independent review to a public branch in `tharunekam/math-work`. Record the source and checker revisions, the official file path, and the proof's SHA-256. Read the files back from the pushed commit before handing off.
+2. For new work, merge the verified packet into the [publication intake](verification/oma-publication/ready.json) and record its immutable checkpoint in the [operations queue](ORCHESTRATION.md#claim-and-record-progress). The intake binds the archived source and raw verdict by SHA-256. Existing legacy workers can transfer a released `official_checked` result by putting `publisher-ready.json` beside their run artifacts with its exact `path` and `sha256`.
+3. Before any manual filing, verify the exact path against canonical `main`, earlier GitHub PRs, and signed receipts. Follow an existing filing through its verdict. A standard proof PR changes one registered Lean file and requires its statement or reduction from the checker verdict to be on canonical `main`. The official batch routes support a checked prerequisite carried in the same batch. Keep the submission head limited to the verified Lean files. [Contributor rules](https://lefttosolve.com/join.txt) · [Official batch checker](https://github.com/lefttosolve2/open-math-agents/blob/e23bd139646f68ca7cca4ce53c0f60baffa3a18d/tools/batch_pr.sh#L5-L16)
 
 The publisher checks upstream, live ownership, and filing order, and re-runs the official checker on new handoffs. In live mode it signs with the GitHub-registered key available to the local SSH agent and reads back the public receipt. The site checks earlier filings before merging. In shadow mode the publisher verifies the fork head and opens a batch PR. The local status tracks receipts, PRs, and exact files found on canonical main.
 
