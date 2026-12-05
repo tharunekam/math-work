@@ -61,3 +61,24 @@ for example the long-time average of the transition probabilities between those 
     L Λ((s,t)) = E ∫_0^L 1_{s<Z(u)<t} du ≥ 3q log(t/s).
 
 Thus on [α,β] the occupation law dominates (3q/L) dz/z. Its reverse absolute continuity and lack of endpoint atoms were proved above; in particular it cannot be concentrated at a single positive value. This yields the claimed local lower bound and equivalence. Nonergodic occupation laws can mix components with different intervals.
+
+## An explicit positive variance bound in a positive-liminf candidate
+
+Suppose c>0 is a lower bound for C(n)/n^(1/3) at all sufficiently large n. Take an integer J with J c³>72·17^(2/3), and put
+
+    A=log(1+1/(51·8^J)),    h=A/4,    L=log(17·8^J)+1.
+
+The finite extremum alternative in [Multiscale.md](Multiscale.md) implies that every sufficiently late natural window [H,17·8^J H] contains two points whose log quotients differ by more than A: the other inequality J c³≤24·17^(2/3)(2+1/H) is impossible. It follows that on every sufficiently late real log interval of length L, the oscillation of W(t)=log u(e^t) exceeds 4h. Use H=ceil(exp(start)); the extra 1 in L absorbs this endpoint rounding.
+
+For every real center z, any interval of length L+6h contains log-time of length at least 3h on which |W(t)−z|>h. Choose a point in its middle length-L interval where |W(t)−z|>2h, possible by the oscillation. At a high point the inequality W(s)≥W(t)−(s−t)/3 for s≥t keeps W above z+h for the next 3h. At a low point the same inequality backward keeps W below z−h for the preceding 3h. Both segments stay inside the enlarged interval. Partitioning long log bands into such blocks shows that their limiting fraction outside (z−h,z+h) is at least 3h/(L+6h), uniformly in z. In particular the lower limit of the variance of log u on any growing bands is at least
+
+    3h³/(L+6h).
+
+The same lower bound holds for the 1/n-weighted natural cutoff log quotients: under positive lower density these log values stay in a fixed compact interval, and their variation on [n,n+1) is at most 1/(3n). The transfer identity above also gives it for the logarithmic rank laws of log v_n. This is a quantitative dispersion statement for actual occupation mass, beyond existence of exceptional high and low cutoffs.
+
+For an exact finite check of the transfer formula, the cubic power test gives the rational identity
+
+    ∫_U^V C(X)³ dX/X²
+      = Σ_(U<f(n)≤V) [n³−(n−1)³]/f(n) + C(U)³/U−C(V)³/V.
+
+It follows by telescoping C(X)³/X on each constant-count stretch and including each jump explicitly.
