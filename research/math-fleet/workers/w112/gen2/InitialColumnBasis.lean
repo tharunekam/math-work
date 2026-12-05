@@ -162,7 +162,7 @@ theorem injective_at_mark {X J : Family m} (v : Fin m) (basis : ChartBasis X J v
   have closed (r : Face m) (off : v∉r) (missing : insert v r∉X) : bd f r=0 := by
     have h := cone_contraction v f (insert v r)
     rw [recover,zero _ missing] at h
-    simp only [cone,Finset.mem_insert_self,ite_true,Finset.erase_insert off,zero_add,f,if_pos] at h
+    simp only [cone,Finset.mem_insert_self,Finset.erase_insert off,zero_add,f,if_pos] at h
     have hs : sgn (insert v r) v≠0 := by
       intro he
       have sq := sgn_square (insert v r) v
