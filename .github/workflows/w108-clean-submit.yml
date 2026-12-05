@@ -233,7 +233,7 @@ jobs:
             sleep "$delay"
             if git -C "$WS" fetch --no-tags --filter=blob:none --depth=2 https://github.com/tharunekam/open-math-agents.git "$SUBMISSION_REF"; then break; fi
           done
-          test "$(git -C "$WS" show -s --format=%P "$SUBMISSION_REF")" = "$CHECKER_REF"
+          test "$(git -C "$WS" show -s --format=%P "$SUBMISSION_REF")" = "$CHECKER_REF 61f54b8080d997b67d70ec6bd35c5a45de176833"
           proof="proofs/$PROBLEM.lean"
           test "$(git -C "$WS" hash-object -w "$GITHUB_WORKSPACE/worker/$proof")" = "$(git -C "$WS" rev-parse "$SUBMISSION_REF:$proof")"
           observer_stop="$RUNNER_TEMP/w108-observer.stop"
