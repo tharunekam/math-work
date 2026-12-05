@@ -21,3 +21,17 @@ W₂(S) y = (W₃(T)−W₁(S))/2^g + 3W₄(T) x   (mod 2^h).
 This follows from HighTailExpansion.lean in ../mask-distribution: contributions from two new factors vanish modulo 2^(g+h). The odd multiplier W₂(S) is a unit. The block enumerates every x and the forced y, including the empty words when eligible. Actual prefix moments are computed modulo 2^(last+2), sufficient for all blocks reached before the declared cutoff. An undetermined continuation at the final exponent is explicitly open.
 
 If a word has bit-reversed integer z, its known new reciprocals sum to z/2^(e+h). Their contributions to the normalized moment at order q are at least z/[q·2^(e+h)], by the positive first derivative. The combined known and future contribution is at most (q−1)(z+1)/[q(q−2)2^(e+h)]. The higher prefix terms omitted from the lower approximation have the preceding uniform tail bound. Cross-multiplying the resulting two intervals against the exact K/P required by SparseCensus.md can remove an entire block. All other words are taken recursively. The local independent spot check (j=37, short exceptional, R=3) closes in 870 block nodes, highest scanned exponent 205, agreeing with the direct and Python certificates. The public runner records all bounds and intermediate attempts; only an attempt reporting open=0 establishes completion.
+
+## Completed quadratic cardinality census
+
+The hosted six-bit verifier closed the last three cases. For positive odd cardinalities \(s,t\) with \(s=t\) or \(s=t+4\) and \(\min(s,t+2)\le 2^{1001}\), the ordinary and exceptional moments always differ. The statement covers arbitrary distinct positive exponents on each side, including supports with adjacent exponents.
+
+| Binary scale \(j\) | Smaller order | Least exponent | Final visited nodes | Largest visited exponent | Open branches |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 201 | Ordinary | 1 | 12,003 | 1,363 | 0 |
+| 382 | Exceptional | 3 | 10,429 | 1,015 | 0 |
+| 643 | Ordinary | 1 | 337,501 | 2,857 | 0 |
+
+The range through \(j=100\) was established in [SparseCensus.md](SparseCensus.md). Of 1,238 cases for \(101\le j\le1000\), the first stage left 15, the second stage left three, and the hosted verifier exhausted each of the three. For \(j\ge1001\), the candidate smaller order \(\lfloor 2^j\sqrt{2}\rfloor-1\) already exceeds \(2^{1001}\).
+
+The verifier extends each possible exceptional bit word by its forced ordinary word, including the all-zero continuation. Every finite solution would survive indefinitely after its largest exponent by extending both supports with zeros. All three traversals ended with `open=0` before reaching a computational limit. The `zero_residue` field is unused by this implementation. Source revision, exact caps, all attempts, job and archive identifiers are in [quadratic-complete.json](quadratic-complete.json). [Hosted run](https://github.com/tharunekam/math-work/actions/runs/47550761319)
