@@ -1,0 +1,59 @@
+name: Verify W249 public fork objects, canonical paths and signed release priority
+on:
+  push:
+    branches: [verification/w47-w249-public-release]
+    paths: ['.github/workflows/w47-w249-public-release.yml']
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-slim
+    timeout-minutes: 6
+    steps:
+      - name: Read and bind the three public proof objects and live release registries
+        uses: actions/github-script@ed597411d8f924073f98dfc5c65a23a2325f34cd
+        with:
+          script: |
+            const crypto = require('node:crypto');
+            const fs = require('node:fs');
+            const expected = [{"path":"reductions/mo-314229.R2.lean","blob":"6c9bbde803f012d4fdc7bd56e9e48ec90a8ff3c0","bytes":4415,"sha256":"9cdb84fe6f7001e226f52533fd4bb3a761b431ae05f825ba0783fc50c8c74c25"},{"path":"proofs/mo-314229.R2.H1.lean","blob":"1312154b5f19491452d9589efdab7e427bb53245","bytes":12885,"sha256":"cc9f114e29dd561de6b051038501a0a5f6a29b71f7624c0c045d53ad04a3652d"},{"path":"proofs/Erdos19.erdos_19.R1.H1.R1.H1.R1.H1.R1.H3.lean","blob":"a89c85a20bab0c50925fa7217f90b8f30d8058b7","bytes":483326,"sha256":"5feaeb9a06afecae35fb2e4f9e374239caa9c95bca095e317c6ebee677463c7b"}];
+            const forkHead = 'a9a1a308ccf4a665a3d7eb28c0e971a9fc56ebc3';
+            const parent = '8c7e0247fc1d343d3dbe799d2db1d8a9ac080af2';
+            const branch = 'batch/w249-tilings-coloring-8c7e0247';
+            const api = github.rest;
+            const repo = 'open-math-agents';
+            const head = (await api.repos.getCommit({owner:'tharunekam',repo,ref:branch})).data;
+            if(head.sha!==forkHead || head.parents.length!==1 || head.parents[0].sha!==parent || head.commit.tree.sha!=='e8088af8a50ba66fea056734ea29bae7dfc4a98f') throw Error('fork head, parent or tree changed');
+            const changed = head.files.map(f=>f.filename).sort();
+            if(JSON.stringify(changed)!==JSON.stringify(expected.map(f=>f.path).sort())) throw Error('unexpected release paths');
+            for(const row of expected){
+              const f=(await api.git.getBlob({owner:'tharunekam',repo,file_sha:row.blob})).data;
+              const body=Buffer.from(f.content,'base64');
+              if(body.length!==row.bytes || crypto.createHash('sha256').update(body).digest('hex')!==row.sha256) throw Error('fork proof bytes changed');
+            }
+            const upstream=(await api.repos.getBranch({owner:'lefttosolve2',repo,branch:'main'})).data.commit.sha;
+            const canonical = {};
+            for(const row of expected){
+              try {
+                const result=await api.repos.getContent({owner:'lefttosolve2',repo,path:row.path,ref:upstream});
+                canonical[row.path]=result.data.sha;
+              }catch(e){if(e.status!==404) throw e;canonical[row.path]=null;}
+            }
+            const fetchQueue=async() => {
+              const u=new URL('https://lefttosolve.com/api/queue');
+              u.searchParams.set('view','earliest');
+              u.searchParams.set('paths',expected.map(r=>r.path).join(','));
+              const response=await fetch(u,{signal:AbortSignal.timeout(20000)});
+              if(!response.ok) throw Error('signed queue HTTP '+response.status);
+              const json=await response.json();
+              if(json.live!==true || !json.earliest || typeof json.earliest!=='object' || Array.isArray(json.earliest) || Object.keys(json.earliest).some(k=>!expected.some(r=>r.path===k))) throw Error('signed queue schema');
+              return json.earliest;
+            };
+            const earliest=await fetchQueue();
+            const prs=(await api.pulls.list({owner:'lefttosolve2',repo,state:'all',head:'tharunekam:'+branch,per_page:100})).data;
+            const receipt={observed:new Date().toISOString(),fork:forkHead,parent,tree:head.commit.tree.sha,files:expected,upstream,canonical,earliest,existing_exact_head_prs:prs.map(p=>({number:p.number,state:p.state,head:p.head.sha,url:p.html_url}))};
+            core.info(JSON.stringify(receipt));fs.writeFileSync('w249-public-release.json',JSON.stringify(receipt,null,2)+'\n');
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w249-public-release
+          path: w249-public-release.json
