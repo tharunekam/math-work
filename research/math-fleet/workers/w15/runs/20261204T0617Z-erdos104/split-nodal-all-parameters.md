@@ -1,0 +1,40 @@
+# Full signed stress for every real split nodal parameter
+
+For every real member of the square-radical split nodal family in `split-nodal-generic-full-stress.md`, the full sign product is nonzero as a rational function of two basepoints and the step. The earlier finite set of possible parameter exceptions is empty. The implication from this nonvanishing to local grid rigidity uses the preceding W15 local rigidity, propagation and fiber-count lemmas. It gives no unrestricted density or scale extraction for Erdős 104. The new certificate is ordinary characteristic-zero mathematics with an exact Python/SymPy verification. It has not been formalized in Lean.
+
+## Fixed projective labels and positive metric denominators
+
+Write the earlier family parameter as v=c³ with c>0 and put x=c². Rescale the group coordinate by z=c⁴t. Triple incidence is then the fixed equation abd=1. For arbitrary positive rational or real A,B,r, use labels Aᵢ=A rⁱ, Bⱼ=B rʲ (0≤i,j≤4), Dₖ=(AB rᵏ)⁻¹ (2≤k≤6). A cell has k=i+j. The reference dual point is H(t)=(1−t³,t,t²). The physical line coefficient vector N(t)=(nₓ,nᵧ,h) is G(c)H(t), using the signed square-radical parametrization of the previous note with u=c(x+t), w=1−c⁴t. The physical line equation is nₓX+nᵧY=h. Coefficient comparison gives det G=−8c³(1+x³)⁵ and the signed normal length d=2c(1+x³)(x+t)(1+xt²). The certificate verifies these identities symbolically. In the positive parameter domain d is positive, giving a consistent choice of square root across both samples.
+
+For one cell of distinct labels a,b,d, put e₁=a+b+d, e₂=ab+bd+da. The homogeneous center at the reference model is Y=(1,−e₂,e₁), since H(t)·Y=−(t−a)(t−b)(t−d) when abd=1. The labeled cofactors of its determinant are H(b)×H(d)=βₐY and cyclic permutations, where βₐ=bd(d−b). Form the 45-by-19 transposed Jacobian by placing βₗY in the three coordinate rows of label l for each cell e. At both exact samples its rank is 18 and its kernel generator λ has nonzero omitted-cell entry (4,2). The construction checks the rank and the entire rational annihilation identity. For generic A,B,r these properties persist. The cofactor or maximal-minor formulas give rational local normalizations of λ, unique up to a common scalar. At the two samples a common rational normalization can equivalently use the omitted entry equal to one, since this entry is nonzero there. An equality of rational stresses therefore specializes at both rank-18 samples.
+
+Under G, each determinant gradient transforms by the same invertible cofactor matrix cof(G), so λ remains the dependence among the physical gradients. Let R=cof(G)Y/[2(1+x³)²]. Direct calculation gives
+
+```
+R₁=c U, R₂=V, R₃=4c³ L,
+L=1+x e₂+x² e₁+x³=(x+a)(x+b)(x+d),
+U=−4x(x³+1)−e₂x²(x³−1)+e₁(x³−1),
+V=1−x⁶+e₂x(3x³−1)+e₁x²(x³−3).
+```
+
+Consequently R₃>0. The affine center is (−R₁/R₃,−R₂/R₃), and its squared norm is (xU²+V²)/(16c⁶L²). For label l in this cell its physical normal determinant αₑₗ is proportional to βₑₗR₃, with the omitted scalar independent of e and l. Indeed the third coordinate of the physical cross product is exactly the determinant of the two other normal vectors. The remaining two coordinates encode multiplication by the affine center. Thus the static dependency for both angular and offset columns is the same λ. At distinct adjacent finite lines the two line-parameter variations span the tangent space of a projective line covector modulo scaling, so the rank also agrees with the local concurrency Jacobian. Alternatively all formulas for the physical signed coefficients follow directly from the ambient homogeneous cross products and their two-dimensional tangent restriction.
+
+The full metric coefficient of label l is dₗ Σₑ λₑ αₑₗ |centerₑ|². Clearing the single positive common denominator ∏ₘ(x+tₘ) and a scalar depending only on c yields the polynomial
+
+```
+Fₗ(x)=(x+tₗ)(1+xtₗ²) Σ_{e∋l} λₑ βₑₗ (x Uₑ²+Vₑ²) ∏_{m∉e}(x+tₘ).
+```
+
+This formula retains every physical metric term. No family sign separation or absolute-value approximation enters it.
+
+## The two-grid certificate
+
+Use the reference samples (A,B,r)=(2,3,2) and (5,7,3). Each has exactly fifteen distinct positive rational labels. The certificate computes both rational Jacobian kernels, then all fifteen polynomials at each grid. Their monic common content is exactly x(1+x³)⁴, positive for all x>0. Divide by this content and one common rational scalar per grid to obtain integer coefficient vectors of degree at most 12. This scaling leaves all signed zeros unchanged for x>0.
+
+For each of the 2¹⁴ sign words with the first sign fixed at +, let P,Q be the two matching signed polynomials. The explicit Euclidean algorithm modulo the prime 1,000,000,007 finds gcd(P,Q)=1 on 16,383 words. For the remaining all-plus word the monic modular gcd is x³, and both exact integer polynomials are divisible by x³. The first polynomial retains its exact degree modulo the prime for every word. Hence a primitive common divisor over Q retains its degree on reduction (by Gauss's lemma its integer leading coefficient divides that of P). The modular gcd bounds the rational gcd degree. For the exceptional word the verified exact factor exhausts that bound. No matching pair has a common positive real root. The program verifies primality, all signs through a simple Gray-code enumeration, and the coordinate identities. There is no comparison between signed sums belonging to different words.
+
+Fix arbitrary positive x. If every generic (A,B,r) made at least one signed stress zero, the product of the finitely many signed rational functions on the irreducible parameter space would vanish identically. A factor with a single fixed word would then vanish identically. Specialization to the two grids would force P(x)=Q(x)=0 for that same word, which is impossible. Equivalently, each factor is nonzero in the rational function field, so their product is nonzero. Thus some nondegenerate positive grid has all signed stresses nonzero, and this property holds on a nonempty Zariski open subset of the parameters. The two special grids are tests of every factor, and the proof does not require one of the two special grids individually to work for all signs at every x. Distinct labels and centers and nonparallel lines can be required at a generic witness: at fixed c the normal-direction map is a nonconstant degree-two map, the lines are a non-linear integral cubic, and the bad equalities are proper algebraic conditions as the two basepoints and step vary. For positive labels, the two preimages of a repeated normal direction under the degree-two stereographic normal parametrization require real slope variables with product −1. They cannot occur here, since with q(t)=(1−x²t)/(c(x+t)), one has 1+q(t)q(s)=(1+x³)(1+xts)/[x(x+t)(x+s)]>0; q is injective on positive t. Distinct triples cannot share a center, since this would place four distinct marks on a line in the dual cubic.
+
+## Consequence for earlier grid estimates
+
+For each c choose a positive good witness, fix its two basepoints and vary r. Choose eighteen independent rank-minor columns at that good witness. The same cofactor degree bound d₀=2,179,072 of the earlier work is uniform across these choices. The sum of the absolute exponents of r in the fifteen marks is 10+10+20=40. Each projective normalization has degree three. A common pole divisor for the raw coordinates in the chosen affine charts on this curve has degree at most 120. Thus the number of bad steps is at most B=120(d₀+1)=261,488,760, including chart exceptions. The previous looser bound B=1,634,304,750 remains valid if preferred. The prior two-fiber count uses ten varying degree-one marks per basepoint and threshold L=65,372,165. The dilation argument from `smooth-cubic-all-steps-by-dilation.md` then covers every step of a sufficiently large nondegenerate real grid, with threshold (B+1)(L−1)+1. These conclusions concern the restricted local configuration and depend on the preceding geometric arguments. Reducible families and the unrestricted density-to-geometry and scale arguments remain separate open tasks.
