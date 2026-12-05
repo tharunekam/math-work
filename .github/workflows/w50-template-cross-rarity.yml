@@ -5,6 +5,7 @@ on:
     paths:
       - .github/workflows/w50-template-cross-rarity.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TemplateCrossRarity.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/rings/TwoRingGeometry.lean
 permissions:
   contents: read
 jobs:
@@ -17,7 +18,7 @@ jobs:
     timeout-minutes: 90
     concurrency:
       group: w50-template-cross-rarity-${{ matrix.runner }}
-      cancel-in-progress: false
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
