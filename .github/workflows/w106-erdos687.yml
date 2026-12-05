@@ -62,9 +62,14 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           python3 -I "evidence/$PACKET/exact29/verify_exact29.py"
           python3 -I "evidence/$PACKET/exact31/verify_exact31.py"
+          c++ -O3 -std=c++17 -Wall -Wextra -pedantic "evidence/$PACKET/exact31/check_minimum.cpp" -o "$RUNNER_TEMP/w106-check-minimum"
+          "$RUNNER_TEMP/w106-check-minimum" | tee results/exact31-minimum.log
+          diff -u "evidence/$PACKET/exact31/check_minimum.log" results/exact31-minimum.log
+          python3 -I "evidence/$PACKET/frequencies/diagonal.py" | diff -u "evidence/$PACKET/frequencies/diagonal.csv" -
           python3 -I "evidence/$PACKET/frontier/verify.py"
           python3 -I "evidence/$PACKET/amplification/check_integer_engine.py"
           python3 -I "evidence/$PACKET/amplification/check_diagonal_tail.py"
+          python3 -I "evidence/$PACKET/amplification/check_rational_tail.py" | diff -u "evidence/$PACKET/amplification/rational-tail.log" -
           cd formal
           lake env lean --version | tee ../results/lean-version.txt
           failures=0

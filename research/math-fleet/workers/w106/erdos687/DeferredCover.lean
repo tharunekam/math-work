@@ -126,4 +126,47 @@ theorem search_zero_iff (ps : List ℕ) (distinct : ps.Nodup) (S : Finset ℕ) :
 #print axioms search_iff
 #print axioms search_zero_iff
 
+
+/-- Reserving at least one distinct row per remaining site guarantees a cover. -/
+private theorem skip_suffices (ps : List ℕ) (S : Finset ℕ) (b : ℕ)
+    (h : S.card ≤ b + ps.length) : search ps S b = true := by
+  induction ps generalizing b with
+  | nil => simpa [search] using h
+  | cons p ps ih =>
+    simp only [search, Bool.or_eq_true]
+    left
+    apply ih
+    simp only [List.length_cons] at h
+    omega
+
+theorem cover_with_reserved_rows (ps : List ℕ) (distinct : ps.Nodup) (S : Finset ℕ)
+    (h : S.card ≤ ps.length) :
+    ∃ a : ℕ → ℕ, ∀ n ∈ S, ∃ p ∈ ps, n % p = a p % p :=
+  (search_zero_iff ps distinct S).mp (skip_suffices ps S 0 (by simpa using h))
+
+/-- For a fixed early residue assignment, every site missed by it can be allocated
+a different reserved modulus. The resulting assignment agrees with every frozen row. -/
+theorem extend_frozen_cover (early : Finset ℕ) (reserve : List ℕ)
+    (distinct : reserve.Nodup) (apart : ∀ p ∈ reserve, p ∉ early)
+    (sites : Finset ℕ) (frozen : ℕ → ℕ) :
+    let U := sites.filter fun n => ∀ p ∈ early, n % p ≠ frozen p % p
+    U.card ≤ reserve.length →
+      ∃ a : ℕ → ℕ, (∀ p ∈ early, a p = frozen p) ∧
+        ∀ n ∈ sites, ∃ p, (p ∈ early ∨ p ∈ reserve) ∧ n % p = a p % p := by
+  classical
+  intro U hU
+  obtain ⟨later, hlater⟩ := cover_with_reserved_rows reserve distinct U hU
+  let a : ℕ → ℕ := fun p => if p ∈ early then frozen p else later p
+  refine ⟨a, fun p hp => by simp [a, hp], ?_⟩
+  intro n hn
+  by_cases he : ∃ p ∈ early, n % p = frozen p % p
+  · obtain ⟨p, hp, hit⟩ := he
+    exact ⟨p, Or.inl hp, by simpa [a, hp] using hit⟩
+  · have havoid : ∀ p ∈ early, n % p ≠ frozen p % p := fun p hp hit => he ⟨p, hp, hit⟩
+    obtain ⟨p, hp, hit⟩ := hlater n (Finset.mem_filter.mpr ⟨hn, havoid⟩)
+    exact ⟨p, Or.inr hp, by simpa [a, apart p hp] using hit⟩
+
+#print axioms cover_with_reserved_rows
+#print axioms extend_frozen_cover
+
 end Fleet687.Deferred

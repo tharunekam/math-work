@@ -1,44 +1,55 @@
-# An unconditional diagonal probability estimate at the square-root scale
+# Unconditional upper bounds for empty diagonal intervals
 
-Let $P_X$ be the product of the primes through $X$ and $E_X(X)$ the number of residue phases that cover the first $X$ sites. For an absolute $c>0$ and all sufficiently large integers $X$,
-
-$$
-  E_X(X)/P_X \le \exp\left(-c\,\frac{\sqrt X\,\log\log X}{(\log X)^{3/2}}\right).
-$$
-
-In particular, the exponent exceeds $X^{1/2-\eta}$ for each fixed $\eta>0$ and all sufficiently large $X$. The [diagonal equivalence](RATE-STRENGTH.md) asks for every exponent $1-\eta$. This square-root estimate is a corollary of established sieve bounds and independent residue choices. Banks, Ford and Tao's multistage estimates use the same random-residue model. [Banks, Ford and Tao, Sections 5–6](https://doi.org/10.1007/s00222-023-01199-0)
-
-## Freeze the early residue classes
-
-Set $z=\lfloor\sqrt{X/\log X}\rfloor$, freeze any assignment at primes through $z$, and write $S$ for its surviving sites in $[1,X]$, with $m=|S|$. The lower bound for the interval sieve in Banks, Ford and Tao, equation (1.12), gives
+Let $P_X$ be the product of the primes through $X$, and let $F_X=E_X(X)/P_X$ be the probability that a uniformly chosen start modulo $P_X$ gives a length-$X$ interval without a unit. A direct application of **Banks–Ford–Tao, Corollary 6.2**, gives, for every fixed $K>0$ and all sufficiently large integers $X$,
 
 $$
-  m\gg X\log\log X/(\log X)^2
+ F_X\le \exp\!\left[-K\sqrt{X\,\log\log X/\log X}\right].
 $$
 
-uniformly. Their interval $[0,X]$ includes one extra endpoint. Removing it loses at most one site. Their real cutoff selects exactly the same primes as its floor. [Banks, Ford and Tao, equation (1.12)](https://doi.org/10.1007/s00222-023-01199-0)
+Their published corollary controls survivors after sieving through a much larger cutoff. The deduction below specifies the choice of its auxiliary parameter and transfers that result to the exact diagonal. The second argument gives a weaker logarithmic factor using a single application of the exponential Markov inequality. Both estimates imply a decay exponent of at least $1/2$ in [the quantitative relation between gap growth and frequency](GROWTH-AND-DECAY.md). [Banks, Ford and Tao, *Large prime gaps and probabilistic models*, equations (1.12), (5.2) and Corollary 6.2](https://doi.org/10.1007/s00222-023-01199-0)
 
-For $z<p\le X$ every residue class modulo $p$ meets $S$ in at most
+## Deduction from the published corollary
 
-$$
-  C\,\frac{X/p}{\log(2X/p)}
-  \ll \frac{\sqrt X}{\sqrt{\log X}}
-$$
+Put $y=X-1$. Translating $[1,X]$ to the integer interval $[0,y]$ preserves the joint law of the forbidden residue at every prime. The uniform primorial phase gives independent uniform residues by CRT, so the two probability spaces agree on primes through $X$. Extend this law by independent uniform residues at the primes above $X$. Write $S_w$ for the number of surviving sites of $[0,y]$ after sieving through $w$.
 
-sites. The progression indices form an interval of length at most $X/p+1$, and each earlier prime excludes one class of indices. This is the upper-bound sieve for progressions used in Section 2.3 of the same paper. For bounded $X/p$, the elementary row-size estimate suffices. The maximum of $u/\log(2u)$ on $1\le u\le X/z$ is $O((X/z)/\log(X/z))$. Choose an integer $L$ at least as large as all these row sizes with $L\ll\sqrt{X/\log X}$. [Banks, Ford and Tao, Section 2.3](https://ford126.web.illinois.edu/wwwpapers/gaps-model.pdf#page=10)
+In Banks–Ford–Tao's notation, $w_1=\sqrt{y/\log y}$ and $W_y$ is the minimum of $S_{w_1}$ over assignments at the early primes. Set $D_y=\sqrt{W_y\log y}$. For any fixed $A>0$ choose the paper's auxiliary **real** parameter $x_0=\exp(A D_y)$. Its hypothesis (5.2) is satisfied identically with the fixed positive constants $\alpha=1/(2A^2)$ and $\beta=2/A^2$. Both $x_0$ and $y$ tend to infinity. The implied constants and eventual thresholds in the corollary may depend on $A$. [Parameter range, equations (5.2)–(5.3)](https://doi.org/10.1007/s00222-023-01199-0)
 
-## Bound the chance of a complete cover
-
-The remaining prime residues are independent under a uniform phase, by the Chinese remainder theorem. If $H_p$ counts the hits of prime $p$ in $S$, then $0\le H_p\le L$ and $\mathbb E H_p=m/p$. An empty final interval implies $\sum H_p\ge m$, counting multiple hits with multiplicity. For each fixed $t>0$, convexity on $[0,1]$ gives
+Conditional on any early assignment, their Corollary 6.2 states that, except with probability $O_A(x_0^{-100})$,
 
 $$
- \mathbb E e^{t H_p/L}\le 1+(e^t-1)\frac{m}{pL}.
+ \left|S_{y^8}-\frac{S_{w_1}}{16}\right|
+ \ll_A \frac{\log_4 x_0}{\log_3 x_0}\,S_{w_1}.
 $$
 
-The exponential Markov inequality, independence, and $1+v\le e^v$ give the conditional upper bound
+Here $\log_j$ denotes the $j$-fold iterated natural logarithm. For fixed $A$, the coefficient on the right eventually falls below $1/32$. Also $S_{w_1}\ge W_y>0$ eventually by (1.12). Hence $S_{y^8}>0$ off the exceptional event. For sufficiently large $X$ one has $X\le y^8$. Emptiness at cutoff $X$ forces emptiness at cutoff $y^8$, because adding more primes only removes sites. Averaging the uniform conditional bound therefore gives
 
 $$
- \exp\left(-\frac mL\left[t-(e^t-1)\sum_{z<p\le X}\frac1p\right]\right).
+ F_X \le O_A\!\left(\exp[-100 A D_y]\right).
 $$
 
-The reciprocal-prime sum tends to $\log 2<1$ by Mertens' theorem. Choosing a small fixed positive $t$ makes the bracket bounded below by a positive absolute constant. Substituting the bounds on $m$ and $L$ and averaging over the early residues proves the estimate. Using only the elementary cap $L\le X/z+1$ gives the same square-root exponent with $(\log X)^{5/2}$ in the denominator.
+Finally (1.12) gives $W_y\ge (4+o(1))y\log\log y/(\log y)^2$. Taking $A$ to be a sufficiently large **fixed** constant for each requested $K$ and absorbing the multiplicative constant proves the displayed bound. This also gives $-\log F_X /D_y\to\infty$, with $-\log 0=+\infty$. No uniform estimate in a growing $A=A(X)$ is used. [Author PDF, Corollary 6.2](https://ford126.web.illinois.edu/wwwpapers/gaps-model.pdf#page=30)
+
+The same monotonicity works at every cutoff $w\le(h-1)^8$ for length $h$. In particular, for $h\sim\alpha x\log x$ with fixed $\alpha>0$, one gets $E_x(h)/P_x\le\exp[-K\sqrt{x\log\log x}]$ for every fixed $K>0$ eventually. This falls short of the fixed linear exponent $Tx$ used in the short-window R5 condition.\n\n## An independent one-stage estimate
+
+Freeze any assignment through $z=\lfloor\sqrt{X/\log X}\rfloor$. Let $S$ be the surviving sites of $[1,X]$ and $m=|S|$. Applying (1.12) to $[0,X]$ and then deleting the endpoint $0$ gives $m\gg X\log\log X/(\log X)^2$ uniformly in the assignment.
+
+For $z<p\le X$, each individual residue class modulo $p$ meets $S$ in at most $C(X/p)/\log(2X/p)$ sites. This is the progression upper-bound sieve used in Banks–Ford–Tao §2.3; bounded $X/p$ is covered by the elementary occupancy bound. Since $X/z\asymp\sqrt{X\log X}$, choose an integer $L\ll\sqrt{X/\log X}$ bounding every row. [Progression estimate in §2.3](https://ford126.web.illinois.edu/wwwpapers/gaps-model.pdf#page=10)
+
+Let $H_p$ count the sites of $S$ hit by the random residue at $p$. These variables are conditionally independent with $0\le H_p\le L$ and $\mathbb E H_p=m/p$. A complete cover requires $\sum H_p\ge m$. Convexity on $[0,1]$ gives $\mathbb E e^{tH_p/L}\le 1+(e^t-1)m/(pL)$. The exponential Markov inequality consequently bounds the conditional cover probability by
+
+$$
+ \exp\!\left[-\frac mL
+ \left(t-(e^t-1)\sum_{z<p\le X}\frac1p\right)\right].
+$$
+
+Mertens' theorem gives $\sum_{z<p\le X}1/p\to\log2<1$, so a sufficiently small fixed $t>0$ makes the bracket positive and bounded away from zero. After averaging, this proves $F_X\le\exp[-c\sqrt X\,\log\log X/(\log X)^{3/2}]$. With the elementary cap $L\le X/z+1$, the denominator is $(\log X)^{5/2}$. These elementary estimates explain the square-root power, whereas the published multistage analysis gives the larger exponent in the first display.
+
+## A lower bound on the same probability
+
+Write $\log_j$ for the $j$th iterated natural logarithm. For all sufficiently large $X$ there is an absolute $C>0$ such that
+$$
+ F_X\ge\exp\!\left[-C\frac{X\log_2 X}{\log X\,\log_3 X}\right].
+$$
+Indeed, equation (1.1) of Ford, Green, Konyagin, Maynard and Tao gives $Y(w)\ge c w\log w\,\log_3 w/\log_2 w$ for some absolute $c>0$. Take $w$ to be the ceiling of $A X\log_2 X/(\log X\,\log_3 X)$ with $A>2/c$. Then $w<X$ eventually, $\log w\sim\log X$, and both subsequent iterated logarithms are asymptotic to those at $X$. Hence $Y(w)\ge X$. The $P_X/P_w$ lifts of one covering phase at cutoff $w$ are distinct covering phases at cutoff $X$. Therefore $F_X\ge 1/P_w$, and $\log P_w\ll w$ proves the bound. [Ford, Green, Konyagin, Maynard and Tao, *Long gaps between primes*, equation (1.1)](https://www.ford126.web.illinois.edu/wwwpapers/primegaps2.pdf#page=3)
+
+In particular $-\log F_X=o(X)$ unconditionally, so for every fixed $c>0$ one has $F_X>e^{-cX}$ for all sufficiently large $X$. The diagonal reformulation retains a positive exponent loss $\eta$ even when the original conjecture is assumed.

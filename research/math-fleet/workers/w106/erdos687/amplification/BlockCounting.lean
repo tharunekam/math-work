@@ -63,7 +63,7 @@ noncomputable def coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
   classical
   exact univ.filter (fun a => ∀ t, ∃ i, a i = row i t)
 
-@[simp] theorem mem_coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
+theorem mem_coveringAssignments {m : ℕ} {Colour : Fin m → Type*}
     [∀ i, Fintype (Colour i)] (row : (i : Fin m) → Fin m → Colour i)
     (a : (i : Fin m) → Colour i) :
     a ∈ coveringAssignments row ↔ ∀ t, ∃ i, a i = row i t := by

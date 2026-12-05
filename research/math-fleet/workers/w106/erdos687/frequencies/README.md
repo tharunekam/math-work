@@ -57,6 +57,10 @@ The rate at α=1/2 is infinite at 29 and finite at 31. A single zero at a finite
 
 The separate integer test evaluates h=floor(x floor(log₂x)/(8k(j+2))) and the exact inequality 2^x E_x(h)^(2^j) ≤ P^(2^j) at all 30 integer cutoffs 2≤x≤31, k in {2,3,4}, and 0≤j≤4. None of these 450 entries passes. At x=31 and k=2, for example, the five h values are 3, 2, 1, 1 and 1. The proposed criterion quantifies eventual validity for each k and permits j outside this grid. These finite failures are consistent with that formulation.
 
+## Exact tests for the diagonal R5 reduction
+
+The [diagonal table](diagonal.csv) evaluates the separate R5 inequality $P_x E_X(X)<P_X$ with $X=x2^{\lfloor(\log_2 x)/k\rfloor}$. It covers every positive integer $x$ and every $k\ge2$ for which $X<37$. The counts from the 31-primorial still apply at cutoffs 32 through 36. Rows group the consecutive values of $k$ giving the same $X$. There are 51 distinct comparisons, of which 17 satisfy the strict inequality. For $x=10$ and either $k=2$ or $k=3$, one gets $X=20$ and $210\cdot11{,}444<9{,}699{,}690$. At $x=13$ with the same values of $k$, one gets $X=26$ and $30{,}030\cdot22{,}752>223{,}092{,}870$. The mathematical condition concerns eventual validity separately for each fixed $k$. The [integer-only replay](diagonal.py) recomputes the counts both from the spacings and from the empty-window arrays.
+
 ## Reproduction and file conventions
 
 The Python replay requires Python 3.11+ and NumPy. To run both algorithms independently, use the following commands from this directory.
@@ -65,6 +69,7 @@ The Python replay requires Python 3.11+ and NumPy. To run both algorithms indepe
 c++ -std=c++20 -O3 direct_scan.cpp -o /tmp/w106-primorial-gaps
 /tmp/w106-primorial-gaps > /tmp/w106-direct-gaps.csv
 python replay.py --direct /tmp/w106-direct-gaps.csv --out /tmp/w106-frequency-replay
+python3 -I diagonal.py | diff - diagonal.csv
 ~~~
 
 - **distribution.json** contains each distinct primorial through 31, including the 1-period base case. The gap histograms map a spacing to its multiplicity. The empty-window arrays use h as the zero-based index and end with two zero entries. Every later entry is also zero. Adjacent sums are recorded through 29 and triple sums through 23.

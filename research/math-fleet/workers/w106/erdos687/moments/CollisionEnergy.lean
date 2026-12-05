@@ -159,3 +159,32 @@ end Fleet687.CollisionEnergy
 #print axioms Fleet687.CollisionEnergy.consecutive_nonneg
 #print axioms Fleet687.CollisionEnergy.integer_histogram_bound
 #print axioms Fleet687.CollisionEnergy.integer_row_lt
+
+namespace Fleet687.CollisionEnergy
+
+/-- After fixing one residue at every modulus in F, a positive mass gap on any sample
+avoiding those residues excludes every covering extension to F ∪ P. The capacities may
+be any upper bounds for the individual classes of each remaining modulus. -/
+theorem weighted_frozen_obstruction {α κ : Type*} {ι : κ → Type*} [DecidableEq κ]
+    [∀ p, DecidableEq (ι p)] (S : Finset α) (F P : Finset κ)
+    (w : α → ℝ) (row : (p : κ) → α → ι p) (f : (p : κ) → ι p) (cap : κ → ℝ)
+    (hw : ∀ i ∈ S, 0 ≤ w i)
+    (havoid : ∀ i ∈ S, ∀ p ∈ F, row p i ≠ f p)
+    (hcap : ∀ p ∈ P, ∀ r, mass S w (row p) r ≤ cap p)
+    (hgap : (∑ p ∈ P, cap p) < ∑ i ∈ S, w i) :
+    ∀ a : (p : κ) → ι p, (∀ p ∈ F, a p = f p) →
+      ¬ ∀ i ∈ S, ∃ p ∈ F ∪ P, row p i = a p := by
+  intro a hfixed hcover
+  have hrest : ∀ i ∈ S, ∃ p ∈ P, row p i = a p := by
+    intro i hi
+    obtain ⟨p, hp, hit⟩ := hcover i hi
+    rcases Finset.mem_union.mp hp with hf | hp
+    · exact ((havoid i hi p hf) (hit.trans (hfixed p hf))).elim
+    · exact ⟨p, hp, hit⟩
+  have h₁ := weighted_cover S P w row a hw hrest
+  have h₂ := Finset.sum_le_sum (s := P) (fun p hp => hcap p hp (a p))
+  exact (not_lt_of_ge (h₁.trans h₂)) hgap
+
+end Fleet687.CollisionEnergy
+
+#print axioms Fleet687.CollisionEnergy.weighted_frozen_obstruction
