@@ -9,7 +9,7 @@ lean=Path(sys.argv[1]).resolve()
 version=subprocess.check_output([str(lean),'--version'],text=True).strip()
 assert '4.33.1' in version and '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' in version
 modules=['BoundaryData','BoundaryTypes','BoundaryDepthData','BoundaryMask2','BoundaryMask3',
-    'BoundaryMask4','BoundaryMask5','BoundaryMask6','BoundarySound','BoundaryWitness','BoundaryComplete']
+    'BoundaryMask4',*[f'BoundaryFive{i}' for i in range(5)],'BoundaryMask5','BoundaryMask6','BoundarySound','BoundaryWitness','BoundaryComplete']
 report={'compiler':version,'compiler_sha256':sha256(lean.read_bytes()).hexdigest(),'models':48,'vertices':15,'modules':{}}
 with TemporaryDirectory(dir=here) as temp:
     build=Path(temp);env=dict(os.environ,LEAN_PATH=str(build))

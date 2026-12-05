@@ -44,13 +44,21 @@ def pack(values, width):
     assert all(0<=x<=mask and ((word>>(width*i))&mask)==x for i,x in enumerate(values))
     return hex(word)
 
+def lookup(values, index):
+    chunks=[values[i:i+16] for i in range(0,len(values),16)]
+    def tree(lo,hi):
+        if hi-lo==1: return pack(chunks[lo],48)
+        mid=(lo+hi)//2
+        return f'(if q < {mid} then {tree(lo,mid)} else {tree(mid,hi)})'
+    return f'  let j := {index}\n  let q := j >>> 4\n  let word : Nat := {tree(0,len(chunks))}\n  (word >>> (48*(j &&& 15))) &&& 0xffffffffffff\n'
+
 data='import Init\nnamespace W386Boundary.Data\n\n'
 for name,values in tables.items():
-    data+=f'private def {name}Word : Nat := {pack(values,48)}\n\ndef {name} (index : Nat) : Nat := ({name}Word >>> (48*index)) &&& 0xffffffffffff\n\n'
+    data+=f'def {name} (index : Nat) : Nat :=\n'+lookup(values,'index')+'\n'
 for i in range(5):
     data+=f'def witness{i} (index : Nat) : Nat := ({pack([s[i] for s in witnesses],4)} >>> (4*index)) &&& 15\n'
 (here/'BoundaryData.lean').write_text(data+'\nend W386Boundary.Data\n')
 data='import BoundaryTypes\nnamespace W386Boundary\n'
 for k,values in depths.items():
-    data+=f'\nprivate def depth{k}Word : Nat := {pack(values,48)}\ndef depth{k} (a b : Point) : Nat := (depth{k}Word >>> (48*pair a b)) &&& 0xffffffffffff\n'
+    data+=f'\ndef depth{k} (a b : Point) : Nat :=\n'+lookup(values,'pair a b')
 (here/'BoundaryDepthData.lean').write_text(data+'\nend W386Boundary\n')
