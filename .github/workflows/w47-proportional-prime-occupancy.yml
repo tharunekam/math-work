@@ -44,7 +44,7 @@ jobs:
           out=$(mktemp -d)
           printf 'source=%s\npnt=%s\nmathlib=%s\n' "$GITHUB_SHA" "$(git rev-parse HEAD)" "$(git -C .lake/packages/mathlib rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
           lake env lean --version | tee -a "$GITHUB_STEP_SUMMARY"
-          for name in APSource; do
+          for name in APSource ResidueData OccupancyWeights PrimeAPWindow SeedWindow ExactSeedOccupancy; do
             cp "$d/$name.lean" "$out/$name.lean"
             printf 'module=%s git_blob=%s\n' "$name" "$(git hash-object "$out/$name.lean")" | tee -a "$GITHUB_STEP_SUMMARY"
             if grep -Ew 'sorry|admit|axiom|native_decide' "$out/$name.lean"; then exit 1; fi
@@ -59,7 +59,8 @@ jobs:
           text = pathlib.Path(sys.argv[1]).read_text()
           assert not re.search(r'sorryAx|error(?:\([^)]*\))?:|warning:', text), text
           reports = re.findall(r'depends on axioms: \[([^\]]*)\]', text)
-          assert reports and all(set(s.split(', ')) <= {'propext', 'Classical.choice', 'Quot.sound'} for s in reports), text
+          assert reports or 'does not depend on any axioms' in text, text
+          assert all(set(s.split(', ')) <= {'propext', 'Classical.choice', 'Quot.sound'} for s in reports), text
           PY
           done
           echo 'checker_exit=0' | tee -a "$GITHUB_STEP_SUMMARY"
