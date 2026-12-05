@@ -1,0 +1,37 @@
+name: Check the verified sibling archive groups
+on:
+  push:
+    branches: [research/math-fleet/w129]
+    paths:
+      - '.github/workflows/w129-publication-groups.yml'
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 12
+    env:
+      CANDIDATE: f88d6039b83e5efe336e040339df22675bd82eff
+      BASE: ce95a6b29a4cb9e811acc4844ef76a9012b7025d
+    steps:
+      - name: Read the clean repair and complete test fixtures
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ env.CANDIDATE }}
+          fetch-depth: 2
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            tests
+            verification/oma-recovery-20261203
+            verification/oma-publication
+      - name: Verify the exact changed files and run all repository tests
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$CANDIDATE"
+          test "$(git show -s --format=%P HEAD)" = "$BASE"
+          printf '%s\n' tests/test_oma_publish_batch_priority.py tools/oma_publish.py > "$RUNNER_TEMP/expected"
+          git diff --name-only "$BASE" HEAD | diff - "$RUNNER_TEMP/expected"
+          test "$(git hash-object tools/oma_publish.py)" = 7fc09483008572c4a4628764e93cfaf87868454a
+          test "$(git hash-object tests/test_oma_publish_batch_priority.py)" = e621f84e08417ac98899981068a67806b5b6fdab
+          python3 -m unittest discover -s tests -v
