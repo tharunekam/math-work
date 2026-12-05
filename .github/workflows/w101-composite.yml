@@ -26,13 +26,27 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          fetch-depth: 2
           sparse-checkout: research/math-fleet/workers/w101/packing/r121
+      - name: Select affected construction
+        id: select
+        env:
+          TASK: ${{ matrix.task }}
+        run: |
+          set -euo pipefail
+          case "$TASK" in
+            pair-networks) target=joint_networks.py;;
+            fixed-anchors) target=prefix_complements.py;;
+            composite-recipes) target=composite_balance.py;;
+            half-squares) target=half_squares.py;;
+          esac
+          changed=$(git diff-tree --no-commit-id --name-only -r HEAD)
+          enabled=false
+          if grep -Fxq "research/math-fleet/workers/w101/packing/r121/$target" <<< "$changed"; then enabled=true; fi
+          if test "$TASK" = half-squares && grep -Fxq '.github/workflows/w101-composite.yml' <<< "$changed"; then enabled=true; fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
       - name: Run exact geometry search
-        if: >-
-          (matrix.task == 'pair-networks' && contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/joint_networks.py')) ||
-          (matrix.task == 'half-squares' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/half_squares.py') || contains(github.event.head_commit.modified, '.github/workflows/w101-composite.yml'))) ||
-          (matrix.task == 'fixed-anchors' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/prefix_complements.py'))) ||
-          (matrix.task == 'composite-recipes' && (contains(github.event.head_commit.modified, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py') || contains(github.event.head_commit.added, 'research/math-fleet/workers/w101/packing/r121/composite_balance.py')))
+        if: steps.select.outputs.enabled == 'true'
         env:
           TASK: ${{ matrix.task }}
         run: |
