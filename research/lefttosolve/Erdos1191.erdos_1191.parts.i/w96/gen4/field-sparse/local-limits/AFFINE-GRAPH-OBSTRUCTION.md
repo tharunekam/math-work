@@ -49,6 +49,34 @@ regularity exception, or a different construction, is needed at this
 prime and coefficient. They do not determine the minimum number of
 exceptions in the full H15 witness.
 
+## The sharp horizon-2 coefficients at p=33287
+
+The least integer coefficient is 14 for the enlarged normalized-line
+class and **17 for a genuine regular unit-affine Ruzsa graph**. Both
+programs accept `--sharp` to replay the lower bounds at the immediately
+preceding coefficients. The rank tests increase monotonically in D.
+
+| Class and coefficient tested | Nonzero parameter pairs passing the first two ranks | Pairs also passing the third |
+| --- | ---: | ---: |
+| All nonzero bases and slopes, D=13 | 1,256 | 0 |
+| Primitive bases and nonzero slopes, D=16 | 842 | 0 |
+
+At D=14 the line G=32526, s=15531 contains the five offsets
+0,7,98,584,627. For the actual Ruzsa class take g=5, G=30034=5^10437,
+s=30033. The five offsets 0,1,100,105,776 meet D=17. To certify that
+this is an actual regular graph, the direct program verifies that g
+generates the nonzero field, gcd(10437,p−1)=1, and the inverse
+multiplier v=455729063 is a unit modulo p(p−1). The rotation is
+t=803923472. Each offset has its own nonzero label, and the decoded
+values d=v(x+t) satisfy d≡5^d mod p. The program checks all 15
+unordered sums as well. This optimality is for horizon 2 at the
+specified H15 prime; it makes no assertion of H15 feasibility at D=17.
+
+For one arithmetic check of the following resultant mechanism, the
+four earlier offsets 0,4,31,142 have residual polynomial degrees 29
+and 138. Their 223-digit integer resultant is zero modulo 33287 and
+is 229846735 modulo 33287², so its 33287-adic valuation is exactly one.
+
 ## A uniform short-interval obstruction
 
 Let L≥3 be an integer. If four integer marks of any normalized exponential
@@ -116,7 +144,10 @@ then contains at least four of the marks through L. Its prime is
 Remove that component and increase K by the size bound. Iterating
 at most r times reduces to a finite total number of marks. This
 allows different primes, affine parameters and lifts in every
-component and every candidate horizon.
+component and every candidate horizon. As in the verified packet, each
+component selects at most one integer lift per nonzero field label.
+The local four-point inequality and the H15 small-window exclusion hold
+even without this global lift restriction.
 
 The field equation is classical. Work on modular exponential curves
 in short boxes provides related concentration estimates; the
