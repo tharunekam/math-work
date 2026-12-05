@@ -44,14 +44,36 @@ def propagate (snapshot : Board) (mask directions : Nat) (c : List Lit) : Board 
 theorem propagate_good {v : Nat → Bool} {r : Nat} (s : Board) (mask directions : Nat) (c : List Lit)
     (ok : Good v r s) (model : modelsClause v c) : Good v r (propagate s mask directions c) := by
   rcases c with _ | ⟨x, _ | ⟨y, _ | ⟨z, _ | ⟨w, _ | ⟨t,rest⟩⟩⟩⟩⟩
-  all_goals first | exact W40DirectedWorlds.visit_good ok [] _ _ _ ok model | skip
-  all_goals simp only [propagate]
-  all_goals repeat first | apply choose_good | assumption
-  all_goals first
-    | apply force s ok _ [] (by simpa [modelsClause] using model)
-    | apply force s ok _ [_] (by simpa [modelsClause,List.mem_cons,or_comm,or_assoc] using model)
-    | apply force s ok _ [_,_] (by simpa [modelsClause,List.mem_cons,or_comm,or_left_comm,or_assoc] using model)
-    | apply force s ok _ [_,_,_] (by simpa [modelsClause,List.mem_cons,or_comm,or_left_comm,or_assoc] using model)
+  · exact W40DirectedWorlds.visit_good ok [] _ _ _ ok model
+  · simp only [propagate]
+    apply choose_good
+    · exact ok
+    · exact force (u := mask) s ok x [] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+  · simp only [propagate]
+    apply choose_good
+    · apply choose_good
+      · exact ok
+      · exact force (u := mask) s ok x [y] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+    · exact force (u := mask) s ok y [x] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+  · simp only [propagate]
+    apply choose_good
+    · apply choose_good
+      · apply choose_good
+        · exact ok
+        · exact force (u := mask) s ok x [y,z] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+      · exact force (u := mask) s ok y [x,z] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+    · exact force (u := mask) s ok z [x,y] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+  · simp only [propagate]
+    apply choose_good
+    · apply choose_good
+      · apply choose_good
+        · apply choose_good
+          · exact ok
+          · exact force (u := mask) s ok x [y,z,w] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+        · exact force (u := mask) s ok y [x,z,w] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+      · exact force (u := mask) s ok z [x,y,w] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+    · exact force (u := mask) s ok w [x,y,z] (by simpa [modelsClause,List.mem_cons,or_left_comm,or_comm,or_assoc] using model)
+  · exact W40DirectedWorlds.visit_good ok [] _ _ _ ok model
 
 def applyFast (mask : Nat) (b : Board) (rows : List (Nat × Nat)) :=
   rows.foldl (fun s row => propagate s mask row.2 (W40Joint.read row.1)) b

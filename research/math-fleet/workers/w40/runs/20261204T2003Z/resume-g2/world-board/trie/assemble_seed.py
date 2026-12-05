@@ -25,12 +25,21 @@ def main():
     head+='\n'+source_body((HERE/'GlobalInitial.lean').read_text())+'\nnamespace W40Joint\n'
     head+='open W40PackedBoard W40SharedWorlds W40SharedGeometry W40Coloring W40Reflection W40PairData W40FullPairs\n'
     tail=s[cut:]
-    tail=tail.replace('def closed := checkRegions members (List.range waveMasks.size)','''def normalizedWorldMask : Nat := (1 <<< 17329)-1
-def closed := (conflicts (applyWaves normalizedWorldMask W40TrieGlobalInitial.normalized.val (List.range waveMasks.size)) 1040 &&& normalizedWorldMask) == normalizedWorldMask
+    tail=tail.replace('def closed := checkRegions members (List.range waveMasks.size)','''def cachedCheck (n : Nat) (b : Board) (ws : List Nat) : Bool :=
+  let m := (1 <<< n)-1
+  (conflicts (applyWaves m b ws) 1040 &&& m) == m
 
-theorem closed_eq : closed = checkRegions members (List.range waveMasks.size) := by
-  unfold closed checkRegions normalizedWorldMask
-  rw [← W40TrieGlobalInitial.normalized.property, W40TrieGlobalInitial.width, Nat.one_shiftLeft]
+def closed := cachedCheck 17329 W40TrieGlobalInitial.normalized.val (List.range waveMasks.size)
+
+theorem checked_cache_eq (rs : List Region) (n : Nat) (width : W40SharedWorlds.size rs = n)
+    (cache : {b : Board // W40SharedWorlds.populate rs 0 ⟨W40SharedWorlds.size rs,.empty⟩ = b}) (ws : List Nat) :
+    cachedCheck n cache.val ws = checkRegions rs ws := by
+  unfold cachedCheck checkRegions
+  rw [← cache.property, ← width, Nat.one_shiftLeft]
+
+set_option maxRecDepth 16384 in
+theorem closed_eq : closed = checkRegions members (List.range waveMasks.size) :=
+  checked_cache_eq members 17329 W40TrieGlobalInitial.width W40TrieGlobalInitial.normalized (List.range waveMasks.size)
 ''',1)
     old='exact bindRegion members _ verified.1 verified.2 (treeAt i) mem hp hq'
     assert tail.count(old)==1

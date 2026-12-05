@@ -3,10 +3,20 @@ namespace W40DirectedPilot
 open W40PackedBoard W40SharedWorlds W40DirectedWorlds W40Coloring W40Reflection W40PairData W40FullPairs W40Joint
 def selectPage (wave page : Nat) (selected : List Nat) :=
   (directedBlock wave page).filter fun row => selected.contains row.1
-def program := selectPage 0 5 [1336] ++ selectPage 0 20 [5138] ++ selectPage 0 29 [7654] ++ selectPage 0 34 [8774,8775,8776,8777,8778] ++ selectPage 1 3 [1022] ++ selectPage 1 9 [2512,2516] ++ selectPage 1 19 [4893] ++ selectPage 1 20 [5138,5282] ++ selectPage 1 29 [7608,7654,7676] ++ selectPage 1 34 [8754,8767,8774] ++ selectPage 2 3 [1021] ++ selectPage 2 4 [1071] ++ selectPage 2 9 [2522] ++ selectPage 2 19 [5096] ++ selectPage 2 29 [7608,7676] ++ selectPage 2 34 [8754,8767] ++ selectPage 3 4 [1071] ++ selectPage 3 7 [1825] ++ selectPage 3 9 [2352] ++ selectPage 3 14 [3656] ++ selectPage 3 16 [4262] ++ selectPage 3 17 [4482] ++ selectPage 3 18 [4815] ++ selectPage 3 19 [5096] ++ selectPage 4 1 [308,309] ++ selectPage 4 4 [1149] ++ selectPage 4 7 [2041] ++ selectPage 4 9 [2352]
+def program : List (Nat×Nat) := [(1336,7),(5138,1),(7654,2),(8774,8),(8775,1),(8776,1),(8777,1),(8778,1),(1022,7),(2512,7),(2516,7),(4893,9),(5138,1),(5282,2),(7608,3),(7654,3),(7676,12),(8754,3),(8767,1),(8774,8),(1021,6),(1071,2),(2522,7),(5096,10),(7608,3),(7676,13),(8754,3),(8767,1),(1071,3),(1825,5),(2352,7),(3656,11),(4262,10),(4482,9),(4815,2),(5096,7),(308,3),(309,2),(1149,3),(2041,3),(2352,3)]
 def regions := [0,141,142,191].map W40Joint.regionAt
 def start := populate regions 0 ⟨size regions,W40MaskTrie.Trie.empty⟩
-def finalBoard := applyRows W40Joint.read (2^(size regions)-1) program start
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 200000000 in
+def initial : {b : Board // start = b} := by
+  refine ⟨?value,?eq⟩
+  case eq => conv => lhs; reduce
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 200000000 in
+def calculated : {b : Board // applyRows W40Joint.read 127 program initial.val = b} := by
+  refine ⟨?value,?eq⟩
+  case eq => conv => lhs; reduce
+def finalBoard := calculated.val
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 200000000 in
 def checked : PLift (((conflicts finalBoard 1040) &&& 127) = 127) := ⟨by decide +kernel⟩
@@ -14,10 +24,16 @@ theorem impossible {v : Nat → Bool} (modeled : ∀ i,modelsClause v (W40Joint.
     (c : Region) (hc : c ∈ regions) (fit : holds v c) : False := by
   obtain ⟨r,_,hi,legal⟩ := select_world regions hc fit 0
   have clean : Good v r start := populate_good regions v r 0 _ (W40MaskTrie.empty_good v r) legal
-  have good : Good v r finalBoard := apply_good W40Joint.read modeled _ program start clean
+  have initialGood : Good v r initial.val := initial.property ▸ clean
+  have good : Good v r finalBoard := by
+    unfold finalBoard
+    rw [←calculated.property]
+    exact apply_good W40Joint.read modeled 127 program initial.val initialGood
   have within : (127:Nat).testBit r = true := by
     have n : size regions = 7 := by decide +kernel
-    simpa [n] using hi
+    have inside : r < 7 := n ▸ hi
+    change ((2^7-1 : Nat)).testBit r = true
+    simpa only [Nat.testBit_two_pow_sub_one,decide_eq_true_eq] using inside
   have atBit := congrArg (fun bits : Nat => bits.testBit r) checked.down
   simp [Nat.testBit_and,conflicts_clear good _,within] at atBit
 theorem geometric {i : Nat} (member : i ∈ [0,141,142,191]) (audited : W40Joint.Audited)

@@ -50,10 +50,21 @@ open W40PackedBoard W40SharedWorlds W40DirectedWorlds W40Coloring W40Reflection 
 def selectPage (wave page : Nat) (selected : List Nat) :=
   (directedBlock wave page).filter fun row => selected.contains row.1
 '''
-s+='def program := '+' ++ '.join(f'selectPage {w} {p} {lst(xs)}' for (w,p),xs in groups.items())+'\n'
+program=[(ranks[j],m) for wi,w in enumerate(directions) for j,m in w if (wi,j) in keep]
+s+='def program : List (Nat×Nat) := ['+','.join(f'({j},{m})' for j,m in program)+']\n'
 s+='def regions := '+lst(cases)+'.map W40Joint.regionAt\n'
 s+='''def start := populate regions 0 ⟨size regions,W40MaskTrie.Trie.empty⟩
-def finalBoard := applyRows W40Joint.read (2^(size regions)-1) program start
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 200000000 in
+def initial : {b : Board // start = b} := by
+  refine ⟨?value,?eq⟩
+  case eq => conv => lhs; reduce
+set_option maxRecDepth 131072 in
+set_option maxHeartbeats 200000000 in
+def calculated : {b : Board // applyRows W40Joint.read 127 program initial.val = b} := by
+  refine ⟨?value,?eq⟩
+  case eq => conv => lhs; reduce
+def finalBoard := calculated.val
 set_option maxRecDepth 131072 in
 set_option maxHeartbeats 200000000 in
 def checked : PLift (((conflicts finalBoard 1040) &&& 127) = 127) := ⟨by decide +kernel⟩
@@ -61,10 +72,16 @@ theorem impossible {v : Nat → Bool} (modeled : ∀ i,modelsClause v (W40Joint.
     (c : Region) (hc : c ∈ regions) (fit : holds v c) : False := by
   obtain ⟨r,_,hi,legal⟩ := select_world regions hc fit 0
   have clean : Good v r start := populate_good regions v r 0 _ (W40MaskTrie.empty_good v r) legal
-  have good : Good v r finalBoard := apply_good W40Joint.read modeled _ program start clean
+  have initialGood : Good v r initial.val := initial.property ▸ clean
+  have good : Good v r finalBoard := by
+    unfold finalBoard
+    rw [←calculated.property]
+    exact apply_good W40Joint.read modeled 127 program initial.val initialGood
   have within : (127:Nat).testBit r = true := by
     have n : size regions = 7 := by decide +kernel
-    simpa [n] using hi
+    have inside : r < 7 := n ▸ hi
+    change ((2^7-1 : Nat)).testBit r = true
+    simpa only [Nat.testBit_two_pow_sub_one,decide_eq_true_eq] using inside
   have atBit := congrArg (fun bits : Nat => bits.testBit r) checked.down
   simp [Nat.testBit_and,conflicts_clear good _,within] at atBit
 theorem geometric {i : Nat} (member : i ∈ '''+lst(cases)+''') (audited : W40Joint.Audited)
