@@ -28,9 +28,8 @@ theorem empty_count_le {n : ℕ} (H : SimpleGraph (Cube n)) (s : Finset (Fin n))
     (h : EmptyDirectionsIn H s) :
     EmptySquare.emptyCount H ≤ 2 ^ n * (s.card * (s.card - 1)) := by
   classical
-  let P : Finset (Fin n × Fin n) := (univ ×ˢ univ).filter (fun p => p.1 ≠ p.2)
   let Q : Finset (Fin n × Fin n) := (s ×ˢ s).filter (fun p => p.1 ≠ p.2)
-  change ((univ ×ˢ P).filter (fun q => emptyAt H q.1 q.2.1 q.2.2)).card ≤ _
+  unfold EmptySquare.emptyCount
   calc
     _ ≤ ((univ : Finset (Cube n)) ×ˢ Q).card := by
       apply card_le_card
