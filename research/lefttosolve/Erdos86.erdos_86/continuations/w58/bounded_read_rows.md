@@ -48,3 +48,5 @@ It suffices to consider \(0<\varepsilon<1/2\). Choose \(L\) so \(E_{k,L}\le\vare
 In this new graph every row has degree at most \(D\). The bounded-degree theorem bounds its density by \(1/2+\varepsilon/2+K(D,\varepsilon/2)/(2m)<1/2+3\varepsilon/4\), a contradiction. This proves the row-count bound. If only \(o(n)\) rows fail the formula restriction, they contribute \(o(1)\) to total density. Then let \(\varepsilon\) decrease to zero.
 
 For read-once formulas \(q=2\), the explicit approximation has degree at most \(6L+8\) and misses at most \(3(3/4)^L\) of the row. Multiple uses of a given variable are governed by the dependency bound above.
+
+The finite replay runs with `node read_once_rows.js` and produces *read_once_rows.json*. It exhausts all planar binary tree shapes on two through six leaves and tests 222,414 orders and row positions. Among the passing orders it checks the chain and branch bounds. The Boolean part tests pointwise containment, missed input mass and multilinear degree on 1,877,396 assignments, including shared-variable transitions and examples attaining the single-path missed-mass bound.
