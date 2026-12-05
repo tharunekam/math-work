@@ -11,8 +11,8 @@ import urllib.request
 REPO="tharunekam/math-work"
 TARGET="lefttosolve:mo-511399"
 FOLDER="research/math-fleet/workers/w122/proposal-host"
-PIN="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
-CHECKSUM="9afc5a4da293ce4d7ab1b859d05991da5ae164ac2262a898f2a2242767d0d03c"
+PIN="542477b7681c3b2c082689038e4fd6d59bc5a66b"
+CHECKSUM="553edba88110f4e28feb4c7ada79ddaecb80ef83a627436b2394984aa6c4b776"
 OWNER_DIGEST="433ba23bc8f052270f892839724b36aa897a3929"
 
 def get(url):
