@@ -14,3 +14,6 @@ Updated 2026-12-05T00:50:00Z. **The full Erdős 50 prize problem remains open in
 The fixed-third-exponent result concerns genuine solutions to 4φ(m)−3m=1 with 3m+1=2^Tℓ^b r^c, where ℓ and r are fixed odd primes. For fixed c their count in J≤max(T,b)<2J is O(J^(5/3)log²(2J)). Multiplying by the O(J⁻²) weight and summing dyadic J proves convergence. All candidate exponent triples are not solutions. The unrestricted three-exponent estimate is only O(J^(8/3)log²J), so it cannot be used to claim even this entire defect-one series converges.
 
 For the full root the problem is pointwise: singularity almost everywhere does not rule out a finite positive derivative at a specific point. The work on 3/4 addresses part of a necessary-series calculation at one rational centre. The branch's [continuation](CONTINUATION.md) and [state](STATE.json) distinguish that calculation from the original problem and preserve ownership and the separate publisher handoff.
+
+
+New paper estimate, 2026-12-05: [thin third-exponent boxes](runs/20261205T0055Z-quotient-incidence/thin-third-exponent-box.md), summable below exponent 1/4; independent review pending. The separately guarded quotient-order helper is submitted, not yet checked.
