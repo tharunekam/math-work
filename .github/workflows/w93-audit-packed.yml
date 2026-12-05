@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 32
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           sparse-checkout: research/math-fleet/workers/w93/audit
       - name: Rebuild the alternate candidate and check the RUP data
@@ -69,7 +69,7 @@ jobs:
           for index in 0 82 164; do
             /usr/bin/time -f "SPOT $index elapsed=%e maxrss_kib=%M" timeout 360 lean -j1 "Spot$index.lean" 2>&1 | tee "Spot$index.log"
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: packed-kernel-benchmark
