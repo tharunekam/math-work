@@ -295,3 +295,324 @@ end
 
 #print axioms EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero
 #print axioms EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero
+
+noncomputable section
+
+open scoped InnerProductSpace
+
+namespace EuclideanMidpointRigidity.OperatorRigidity
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+
+/-- A symmetric family of skew operators vanishes. -/
+theorem symmetric_skew_family_eq_zero (D : E → E → E)
+    (symmetric : ∀ x y, D x y = D y x)
+    (skew : ∀ x y z, ⟪D x y, z⟫_ℝ + ⟪y, D x z⟫_ℝ = 0) :
+    ∀ x y, D x y = 0 := by
+  intro x y
+  apply ext_inner_right ℝ
+  intro z
+  simp only [zero_inner]
+  have first := skew x y z
+  have second := skew y z x
+  have third := skew z x y
+  rw [real_inner_comm y (D x z), symmetric x z] at first
+  rw [real_inner_comm z (D y x), symmetric y x] at second
+  rw [real_inner_comm x (D z y), symmetric z y] at third
+  linarith only [first, second, third]
+
+/-- A skew operator whose square is skew vanishes. -/
+theorem skew_map_eq_zero_of_skew_square (D : E →L[ℝ] E)
+    (skew : ∀ x y, ⟪D x, y⟫_ℝ + ⟪x, D y⟫_ℝ = 0)
+    (square : ∀ x y, ⟪D (D x), y⟫_ℝ + ⟪x, D (D y)⟫_ℝ = 0) :
+    D = 0 := by
+  apply ContinuousLinearMap.ext
+  intro x
+  change D x = 0
+  have squareDiagonal := square x x
+  rw [real_inner_comm x (D (D x))] at squareDiagonal
+  have normIdentity := skew (D x) x
+  rw [real_inner_self_eq_norm_sq] at normIdentity
+  apply norm_eq_zero.mp
+  nlinarith only [squareDiagonal, normIdentity, norm_nonneg (D x)]
+
+/-- The skew negative-square relation in the pure-trace prolongation forces its
+first-derivative operator to vanish. -/
+theorem skew_map_eq_zero_of_skew_negative_square (D Q : E →L[ℝ] E)
+    (skewD : ∀ x y, ⟪D x, y⟫_ℝ + ⟪x, D y⟫_ℝ = 0)
+    (skewQ : ∀ x y, ⟪Q x, y⟫_ℝ + ⟪x, Q y⟫_ℝ = 0)
+    (negativeSquare : ∀ x, Q x = -D (D x)) : D = 0 := by
+  apply skew_map_eq_zero_of_skew_square D skewD
+  intro x y
+  have equation := skewQ x y
+  rw [negativeSquare x, negativeSquare y, inner_neg_left, inner_neg_right] at equation
+  linarith only [equation]
+
+end EuclideanMidpointRigidity.OperatorRigidity
+end
+
+#print axioms EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero
+#print axioms EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square
+
+noncomputable section
+
+open Set Filter
+open scoped InnerProductSpace Topology
+
+namespace EuclideanMidpointRigidity.LinearField
+
+variable {d : ℕ}
+
+private theorem cubic_smul_product (r : ℝ) (c : Cubic d) (u v : Space d) :
+    K (r • c) u v = r • K c u v := rfl
+
+/-- The two contracted pairings vanish for a linear cubic field satisfying the
+quartic obstruction at every pair of base and test directions. -/
+theorem universal_quartic_pairings_eq_zero
+    (J : Space d →L[ℝ] Cubic d)
+    (quartic : ∀ w v : Space d, obstruction (J w) J v = 0)
+    (v : Space d) :
+    let G := K (J v) v v
+    let T := K (J G) v v
+    ⟪K (J T) v v, v⟫_ℝ = 0 ∧ ⟪G, T⟫_ℝ = 0 := by
+  let F : Space d → Space d := fun x ↦ K (J x) x x
+  let G := F v
+  let T := K (J G) v v
+  change ⟪K (J T) v v, v⟫_ℝ = 0 ∧ ⟪G, T⟫_ℝ = 0
+  let γ : ℝ → Space d := fun t ↦ v + t • G
+  have atZero : γ 0 = v := by simp [γ]
+  have dγ : HasDerivAt γ G 0 := affine_direction_derivative v G
+  have balance :
+      K (J G) v v + K (J v) G v + K (J v) v G = (6 : ℝ) • T := by
+    have equation := quartic v v
+    simp only [obstruction, ← Nat.cast_smul_eq_nsmul ℝ] at equation
+    change (2 : ℝ) • K (J v) v G + (5 : ℝ) • T -
+      (4 : ℝ) • K (J v) v G = 0 at equation
+    rw [K_symm (J v) G v]
+    change T + K (J v) v G + K (J v) v G = (6 : ℝ) • T
+    linear_combination (norm := module) -equation
+  have dG : HasDerivAt (F ∘ γ) ((6 : ℝ) • T) 0 := by
+    have derivative :=
+      hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dγ) dγ dγ
+    convert derivative using 1
+    simp only [atZero, Function.comp_apply]
+    exact balance.symm
+  let H : ℝ → Space d := fun t ↦ K (J (F (γ t))) (γ t) (γ t)
+  have dH : HasDerivAt H
+      ((6 : ℝ) • K (J T) v v + K (J G) G v + K (J G) v G) 0 := by
+    have derivative :=
+      hasDerivAt_K (J.hasFDerivAt.comp_hasDerivAt 0 dG) dγ dγ
+    convert derivative using 1
+    simp only [atZero, Function.comp_apply, map_smul, cubic_smul_product]
+  have atGZero : (F ∘ γ) 0 = G := by
+    change F (γ 0) = G
+    rw [atZero]
+  have atHZero : H 0 = T := by
+    change K (J (F (γ 0))) (γ 0) (γ 0) = T
+    rw [atZero]
+  have zeroScalar (t : ℝ) :
+      5 * ⟪H t, γ t⟫_ℝ - 2 * ⟪(F ∘ γ) t, (F ∘ γ) t⟫_ℝ = 0 := by
+    have equation := contract_obstruction (J (γ t)) J (γ t)
+    rw [quartic (γ t) (γ t), zero_inner] at equation
+    exact equation.symm
+  have scalarDerivative :=
+    ((dH.inner ℝ dγ).const_mul 5).sub ((dG.inner ℝ dG).const_mul 2)
+  have constantDerivative :
+      HasDerivAt
+        (fun t ↦ 5 * ⟪H t, γ t⟫_ℝ -
+          2 * ⟪(F ∘ γ) t, (F ∘ γ) t⟫_ℝ) 0 0 :=
+    (hasDerivAt_const 0 (0 : ℝ)).congr_of_eventuallyEq
+      (Filter.Eventually.of_forall zeroScalar)
+  have differentiated := scalarDerivative.unique constantDerivative
+  simp only [atZero, atHZero, atGZero, inner_add_left,
+    real_inner_smul_left, real_inner_smul_right,
+    K_symm (J G) G v, mixed_inner (J G) v G, real_inner_comm T G] at differentiated
+  have first : 30 * ⟪K (J T) v v, v⟫_ℝ = 9 * ⟪G, T⟫_ℝ := by
+    change 5 * (6 * ⟪K (J T) v v, v⟫_ℝ +
+      ⟪G, T⟫_ℝ + ⟪G, T⟫_ℝ + ⟪G, T⟫_ℝ) -
+      2 * (6 * ⟪G, T⟫_ℝ + 6 * ⟪G, T⟫_ℝ) = 0 at differentiated
+    linarith only [differentiated]
+  have second : 5 * ⟪K (J T) v v, v⟫_ℝ = 2 * ⟪G, T⟫_ℝ := by
+    have equation := contract_obstruction (J G) J v
+    rw [quartic G v, zero_inner] at equation
+    change 0 = 5 * ⟪K (J T) v v, v⟫_ℝ - 2 * ⟪T, G⟫_ℝ at equation
+    rw [real_inner_comm T G] at equation
+    linarith only [equation]
+  exact pairings_eq_zero _ _ first second
+
+end EuclideanMidpointRigidity.LinearField
+end
+
+#print axioms EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero
+
+noncomputable section
+
+open scoped InnerProductSpace
+
+namespace EuclideanMidpointRigidity.LinearField
+
+variable {d : ℕ}
+
+/-- A weighted stationary equation for the quartic diagonal forces its value
+to vanish under the universal linear-field obstruction. -/
+theorem diagonal_eq_zero_of_weighted_stationarity
+    (J : Space d →L[ℝ] Cubic d)
+    (quartic : ∀ w v : Space d, obstruction (J w) J v = 0)
+    (v : Space d) (a b : ℝ) (nonzero : b ≠ 0)
+    (stationary : ∀ w : Space d,
+      a * (⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ) =
+        b * ⟪K (J v) v v, v⟫_ℝ * ⟪v, w⟫_ℝ) :
+    ⟪K (J v) v v, v⟫_ℝ = 0 := by
+  let G := K (J v) v v
+  let T := K (J G) v v
+  let p := ⟪G, v⟫_ℝ
+  change p = 0
+  have pairings := universal_quartic_pairings_eq_zero J quartic v
+  change ⟪K (J T) v v, v⟫_ℝ = 0 ∧ ⟪G, T⟫_ℝ = 0 at pairings
+  have atT := stationary T
+  change a * (⟪K (J T) v v, v⟫_ℝ + 3 * ⟪G, T⟫_ℝ) =
+    b * p * ⟪v, T⟫_ℝ at atT
+  simp only [pairings.1, pairings.2, mul_zero, zero_add] at atT
+  have zeroProduct : p * ⟪v, T⟫_ℝ = 0 := by
+    have multiplied : b * (p * ⟪v, T⟫_ℝ) = 0 := by
+      simpa only [mul_assoc] using atT.symm
+    exact (mul_eq_zero.mp multiplied).resolve_left nonzero
+  have radial : 5 * ⟪v, T⟫_ℝ = 2 * ‖G‖ ^ 2 := by
+    have equation := contract_obstruction (J v) J v
+    rw [quartic v v, zero_inner, real_inner_self_eq_norm_sq] at equation
+    change 0 = 5 * ⟪T, v⟫_ℝ - 2 * ‖G‖ ^ 2 at equation
+    rw [real_inner_comm T v] at equation
+    linarith only [equation]
+  have product : p * ‖G‖ ^ 2 = 0 := by
+    have multiplied := congrArg (fun t : ℝ ↦ p * t) radial
+    nlinarith only [multiplied, zeroProduct]
+  rcases mul_eq_zero.mp product with zeroP | zeroNorm
+  · exact zeroP
+  · have zeroG : G = 0 := by
+      apply norm_eq_zero.mp
+      nlinarith only [zeroNorm, norm_nonneg G]
+    change ⟪G, v⟫_ℝ = 0
+    simp only [zeroG, zero_inner]
+
+/-- Every constrained stationary value of the quartic diagonal vanishes. -/
+theorem critical_diagonal_eq_zero
+    (J : Space d →L[ℝ] Cubic d)
+    (quartic : ∀ w v : Space d, obstruction (J w) J v = 0)
+    (v : Space d)
+    (stationary : ∀ w : Space d,
+      ⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ =
+        4 * ⟪K (J v) v v, v⟫_ℝ * ⟪v, w⟫_ℝ) :
+    ⟪K (J v) v v, v⟫_ℝ = 0 :=
+  diagonal_eq_zero_of_weighted_stationarity J quartic v 1 4 (by norm_num)
+    (fun w ↦ by simpa only [one_mul] using stationary w)
+
+end EuclideanMidpointRigidity.LinearField
+end
+
+#print axioms EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity
+
+noncomputable section
+
+open Set Filter Metric
+open scoped InnerProductSpace Topology
+
+namespace EuclideanMidpointRigidity.LinearField
+
+variable {d : ℕ}
+
+/-- Every linear cubic field satisfying the quartic midpoint obstruction
+at every base and test direction vanishes. -/
+theorem linear_field_eq_zero
+    (J : Space d →L[ℝ] Cubic d)
+    (quartic : ∀ w v : Space d, obstruction (J w) J v = 0) : J = 0 := by
+  refine linear_field_eq_zero_of_quartic_diagonal_zero J ?_ (fun v ↦ quartic v v)
+  intro x
+  by_contra nonzero
+  let φ : Space d → ℝ := fun v ↦ ⟪K (J v) v v, v⟫_ℝ
+  let R : ℝ := ‖x‖ + 1
+  let Ψ : Space d → ℝ := fun v ↦ (R ^ 2 - ⟪v, v⟫_ℝ) * φ v
+  have positiveR : 0 < R := by
+    dsimp [R]
+    linarith only [norm_nonneg x]
+  have continuousφ : Continuous φ := by
+    let inc : Cubic d →L[ℝ] (Space d →L[ℝ] Space d →L[ℝ] Space d) :=
+      (cubicSubspace d).subtypeL
+    have continuousJ : Continuous (fun v : Space d ↦ inc (J v)) :=
+      inc.continuous.comp J.continuous
+    exact ((continuousJ.clm_apply continuous_id).clm_apply continuous_id).inner continuous_id
+  have continuousΨ : Continuous Ψ :=
+    (continuous_const.sub (continuous_id.inner continuous_id)).mul continuousφ
+  have insideX : x ∈ closedBall (0 : Space d) R := by
+    simp only [mem_closedBall, dist_zero_right]
+    dsimp [R]
+    linarith
+  have nonzeroAtX : Ψ x ≠ 0 := by
+    apply mul_ne_zero _ nonzero
+    apply ne_of_gt
+    rw [real_inner_self_eq_norm_sq]
+    dsimp [R]
+    nlinarith only [norm_nonneg x]
+  obtain ⟨v, closed, _, maximum⟩ :=
+    (isCompact_closedBall (0 : Space d) R).exists_sSup_image_eq_and_ge
+      ⟨0, mem_closedBall_self positiveR.le⟩ (continuousΨ.pow 2).continuousOn
+  have positiveMaximum : 0 < Ψ v ^ 2 :=
+    (sq_pos_of_ne_zero nonzeroAtX).trans_le (maximum x insideX)
+  have nonzeroAtV : Ψ v ≠ 0 := by
+    intro zero
+    simp [zero] at positiveMaximum
+  have inside : v ∈ ball (0 : Space d) R := by
+    have normBound : ‖v‖ ≤ R := by
+      simpa only [mem_closedBall, dist_zero_right] using closed
+    simp only [mem_ball, dist_zero_right]
+    by_contra outside
+    have boundary : ‖v‖ = R := le_antisymm normBound (not_lt.mp outside)
+    apply nonzeroAtV
+    dsimp only [Ψ]
+    rw [real_inner_self_eq_norm_sq, boundary]
+    simp only [sub_self, zero_mul]
+  have stationary (w : Space d) :
+      (R ^ 2 - ⟪v, v⟫_ℝ) *
+        (⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ) =
+      2 * φ v * ⟪v, w⟫_ℝ := by
+    let γ : ℝ → Space d := fun t ↦ v + t • w
+    have atZero : γ 0 = v := by simp [γ]
+    have dγ : HasDerivAt γ w 0 := affine_direction_derivative v w
+    have near : ∀ᶠ t in 𝓝 (0 : ℝ), γ t ∈ ball (0 : Space d) R := by
+      have neighborhood : ball (0 : Space d) R ∈ 𝓝 (γ 0) := by
+        simpa only [atZero] using isOpen_ball.mem_nhds inside
+      exact dγ.continuousAt neighborhood
+    have localMaximum : IsLocalMax (fun t : ℝ ↦ Ψ (γ t) ^ 2) 0 :=
+      near.mono fun t ht ↦ by
+        simpa only [atZero] using maximum (γ t) (ball_subset_closedBall ht)
+    have dφ : HasDerivAt (φ ∘ γ)
+        (⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ) 0 :=
+      quartic_diagonal_hasDerivAt J v w
+    let δ : ℝ := (R ^ 2 - ⟪v, v⟫_ℝ) *
+      (⟪K (J w) v v, v⟫_ℝ + 3 * ⟪K (J v) v v, w⟫_ℝ) -
+      2 * φ v * ⟪v, w⟫_ℝ
+    have dΨ : HasDerivAt (Ψ ∘ γ) δ 0 := by
+      have derivative :=
+        ((hasDerivAt_const 0 (R ^ 2)).sub (dγ.inner ℝ dγ)).mul dφ
+      convert derivative using 1
+      dsimp only [δ]
+      simp only [atZero, Function.comp_apply, real_inner_comm w v]
+      ring
+    have dSquared : HasDerivAt (fun t : ℝ ↦ Ψ (γ t) ^ 2)
+        (2 * Ψ v * δ) 0 := by
+      simpa only [Function.comp_apply, atZero, pow_one, Nat.cast_ofNat] using dΨ.pow 2
+    have derivativeZero : δ = 0 :=
+      (mul_eq_zero.mp (localMaximum.hasDerivAt_eq_zero dSquared)).resolve_left
+        (mul_ne_zero (by norm_num) nonzeroAtV)
+    exact sub_eq_zero.mp derivativeZero
+  have zeroDiagonal :=
+    diagonal_eq_zero_of_weighted_stationarity J quartic v
+      (R ^ 2 - ⟪v, v⟫_ℝ) 2 (by norm_num) stationary
+  change φ v = 0 at zeroDiagonal
+  apply nonzeroAtV
+  change (R ^ 2 - ⟪v, v⟫_ℝ) * φ v = 0
+  simp only [zeroDiagonal, mul_zero]
+
+end EuclideanMidpointRigidity.LinearField
+end
+
+#print axioms EuclideanMidpointRigidity.LinearField.linear_field_eq_zero

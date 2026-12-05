@@ -1,0 +1,127 @@
+name: W100 verify the all-dimensional linear-field quartic theorem
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-linear-field-native-kernel.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 40
+    steps:
+      - name: Read the exact native proof
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 9def5c1001c7316a3b3df59f6ed1259c15b8e12a
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/arxiv-2609.07551.lean
+      - name: Verify and stage the proof and its exact catalog import
+        run: |
+          set -euo pipefail
+          mkdir -p results formal/OMAStatements
+          echo "725aad1f1749ee69e338ef9e2734d357fb916663eb6a69660cf3e0dcce3b037f  work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" | sha256sum -c -
+          echo "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a  canonical/statements/arxiv-2609.07551.lean" | sha256sum -c -
+          cp "work/research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean" formal/LinearFieldCore.lean
+          cp canonical/statements/arxiv-2609.07551.lean formal/OMAStatements/S_arxiv_2609_07551.lean
+          cp formal/LinearFieldCore.lean results/LinearFieldCore.lean
+          for tree in work formal canonical; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+      - name: Install the catalog Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          grep -Fq 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -50 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+      - name: Compile the exact catalog statement and native theorem
+        run: |
+          set -euo pipefail
+          cd formal
+          mkdir -p .lake/build/lib/lean/OMAStatements
+          lake env lean -o .lake/build/lib/lean/OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean 2>&1 | tee ../results/catalog-import.log
+          lake env lean -o .lake/build/lib/lean/LinearFieldCore.olean LinearFieldCore.lean 2>&1 | tee ../results/native-compile.log
+      - name: Reimport the compiled theorem and verify every reported axiom
+        run: |
+          set -euo pipefail
+          cd formal
+          python3 -I - <<'PY'
+          import json, pathlib
+          names = ["EuclideanMidpointRigidity.LinearField.pairings_eq_zero","EuclideanMidpointRigidity.LinearField.critical_quartic_value_eq_zero","EuclideanMidpointRigidity.LinearField.vectors_eq_zero_of_gradient_eq_zero","EuclideanMidpointRigidity.LinearField.cubic_eq_zero_of_diagonal_zero","EuclideanMidpointRigidity.LinearField.quartic_diagonal_hasDerivAt","EuclideanMidpointRigidity.LinearField.linear_field_eq_zero_of_quartic_diagonal_zero","EuclideanMidpointRigidity.LinearField.universal_quartic_pairings_eq_zero","EuclideanMidpointRigidity.LinearField.diagonal_eq_zero_of_weighted_stationarity","EuclideanMidpointRigidity.LinearField.critical_diagonal_eq_zero","EuclideanMidpointRigidity.LinearField.linear_field_eq_zero","EuclideanMidpointRigidity.OperatorRigidity.symmetric_skew_family_eq_zero","EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_square","EuclideanMidpointRigidity.OperatorRigidity.skew_map_eq_zero_of_skew_negative_square"]
+          pathlib.Path("VerifyLinearFieldCore.lean").write_text(
+              "import LinearFieldCore\n" + "".join("#print axioms " + name + "\n" for name in names))
+          pathlib.Path("../results/expected-theorems.json").write_text(json.dumps(names, indent=2) + "\n")
+          PY
+          lake env lean VerifyLinearFieldCore.lean 2>&1 | tee ../results/kernel-reimport.log
+          python3 -I - <<'PY'
+          import hashlib, json, os, pathlib, re
+          from datetime import datetime, timezone
+          results = pathlib.Path("../results")
+          source = pathlib.Path("LinearFieldCore.lean").read_bytes()
+          assert len(source) == 25494
+          assert hashlib.sha256(source).hexdigest() == "725aad1f1749ee69e338ef9e2734d357fb916663eb6a69660cf3e0dcce3b037f"
+          log = (results / "kernel-reimport.log").read_text()
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          checked = {}
+          for name in json.loads((results / "expected-theorems.json").read_text()):
+              prefix = re.escape(name) + r"['`]?\s+"
+              match = re.search(prefix + r"depends on axioms:\s*\[([^\]]*)\]", log)
+              if match:
+                  axioms = {item.strip() for item in match.group(1).split(",") if item.strip()}
+              else:
+                  assert re.search(prefix + r"does not depend on any axioms", log), name
+                  axioms = set()
+              assert axioms <= allowed, (name, sorted(axioms))
+              checked[name] = sorted(axioms)
+          receipt = {
+              "status": "kernel accepted and reimported",
+              "scope": "native research theorem",
+              "verified_at": datetime.now(timezone.utc).isoformat(),
+              "source_commit": os.environ["GITHUB_SHA"],
+              "workflow_run": os.environ["GITHUB_RUN_ID"],
+              "source_path": "research/math-fleet/workers/w100/second-jet/LinearFieldCore.lean",
+              "source_bytes": len(source),
+              "source_sha256": hashlib.sha256(source).hexdigest(),
+              "catalog_statement_sha256": "6ff69146b8232d6ce33ae69660e924161939da1538c892e91a657b3f6ff2db5a",
+              "formal_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+              "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+              "theorem_axioms": checked,
+          }
+          (results / "verification.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print(json.dumps(receipt))
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: midpoint-linear-field-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14
