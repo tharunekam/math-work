@@ -1,0 +1,53 @@
+name: W58 fixed edge count witnesses
+on:
+  push:
+    branches: [research/math-fleet/w58]
+    paths:
+      - .github/workflows/w58-fixed-edge-count.yml
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/fixed_edge_balance.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/fixed_edge_balance.txt
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/near_regular_intervals.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/near_regular_intervals.json
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/signed_square_prices.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/square_price_extrema.py
+      - research/lefttosolve/Erdos86.erdos_86/continuations/w58/square_price_extrema.txt
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+          persist-credentials: false
+      - name: Replay every graph and compare complete results
+        working-directory: research/lefttosolve/Erdos86.erdos_86/continuations/w58
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/w58-fixed-edge-count"
+          mkdir -p "$out"
+          git rev-parse HEAD | tee "$out/commit"
+          python3 --version | tee "$out/python"
+          for stem in fixed_edge_balance near_regular_intervals square_price_extrema; do
+            suffix=txt
+            if [[ "$stem" == near_regular_intervals ]]; then suffix=json; fi
+            printf 'python3 -B %s.py\n' "$stem" > "$out/$stem.command"
+            status=0
+            python3 -B "$stem.py" > "$out/$stem.stdout" 2> "$out/$stem.stderr" || status=$?
+            printf '%s\n' "$status" > "$out/$stem.exit"
+            cat "$out/$stem.stderr" >&2
+            if [[ "$status" != 0 ]]; then exit "$status"; fi
+            cmp "$stem.$suffix" "$out/$stem.stdout"
+            sha256sum "$stem.py" "$stem.$suffix" >> "$out/source-sha256"
+          done
+      - name: Archive exact replay outputs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w58-fixed-edge-count-${{ github.sha }}
+          path: ${{ runner.temp }}/w58-fixed-edge-count/
+          retention-days: 30
