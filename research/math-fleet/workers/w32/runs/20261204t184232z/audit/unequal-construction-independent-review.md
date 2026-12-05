@@ -1,0 +1,5 @@
+# Independent review of the unequal planar construction
+
+Reviewed staged source blob 6001ff27e3156f095bb6dbe36a2e7e17c0603106. The four compiler corrections inherited from the first sieve run preserve the mathematical definitions and theorem statements. With H fixed by the chosen tolerance, T = floor(sqrt(floor(n/H)))+1 satisfies n ≤ HT² ≤ 4n once n ≥ H². Setting X = 2MT² gives HX ≤ 8Mn and n ≤ X². Together these inequalities control the logarithms and scale by 16(C+1)M ≤ εH. Thinning the colors preserves the complete palette bound and disjointness. The second size equals floor(n/h(n)). The nonempty near-balanced case includes every divergent h=o(n).
+
+The credited analytic source was compared directly against upstream blob e3643a3841e3d1fffa952c48cdda28d0eda72ade at commit 108b117b9cbc88fc4c76dbcf7fcb56b7370989c3. All 523 nonblank retained analytic lines occur in their original order with only the documented visibility change to count_asymptotic. This is the mathematical and provenance review from the independent worker. The compiler receipt is tracked separately.

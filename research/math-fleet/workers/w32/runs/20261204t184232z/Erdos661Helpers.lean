@@ -18,6 +18,16 @@ import Mathlib.NumberTheory.LSeries.PrimesInAP
 import Mathlib.Analysis.Normed.Group.Tannery
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Tactic
+import Mathlib.Data.PNat.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Analysis.Real.Sqrt
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import Mathlib.NumberTheory.LSeries.DirichletContinuation
+import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+import Mathlib.NumberTheory.Chebyshev
+import Mathlib.NumberTheory.LegendreSymbol.Basic
+import Mathlib.Data.Fintype.Card
 
 /-!
 # Finite-field constraints for Erdős 661 research
@@ -5390,5 +5400,1311 @@ theorem minimalCrossDistances_isLittleO_linear :
         =o[atTop] (fun n : ℕ => (n : ℝ)) :=
   minimalCrossDistances_isLittleO_linear_of_residue_covers
     (fun _ hδ => exists_arbitrarily_sparse_sum_two_squares_cover hδ)
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The residue pairs whose sum of two squares is zero in a finite ring. -/
+noncomputable def normZeroResidues (R : Type*) [CommRing R] [Fintype R] :
+    Finset (R × R) := by
+  classical
+  exact Finset.univ.filter fun z : R × R => z.1 ^ 2 + z.2 ^ 2 = 0
+
+@[simp] lemma mem_normZeroResidues {R : Type*} [CommRing R] [Fintype R] {z : R × R} :
+    z ∈ normZeroResidues R ↔ z.1 ^ 2 + z.2 ^ 2 = 0 := by
+  classical
+  simp [normZeroResidues]
+
+lemma natCast_mem_normZeroResidues_iff (m : ℕ) [NeZero m] (x y : ℕ) :
+    ((x : ZMod m), (y : ZMod m)) ∈ normZeroResidues (ZMod m) ↔ m ∣ x ^ 2 + y ^ 2 := by
+  rw [mem_normZeroResidues]
+  simpa only [Nat.cast_add, Nat.cast_pow] using (ZMod.natCast_eq_zero_iff (x ^ 2 + y ^ 2) m)
+
+/-- At a split prime the two isotropic lines meet only at the origin. -/
+theorem split_prime_normZeroResidues_card {p : ℕ} [Fact p.Prime] (hp4 : p % 4 = 1) :
+    (normZeroResidues (ZMod p)).card = 2 * p - 1 := by
+  classical
+  have hp2 : p ≠ 2 := by
+    intro he
+    subst p
+    norm_num at hp4
+  obtain ⟨r, hr⟩ := (ZMod.exists_sq_eq_neg_one_iff (p := p)).mpr (by omega : p % 4 ≠ 3)
+  have hr2 : r ^ 2 = -1 := by
+    rw [pow_two]
+    exact hr.symm
+  let V : Finset (ZMod p × ZMod p) :=
+    ({0} : Finset (ZMod p)) ×ˢ (Finset.univ : Finset (ZMod p))
+  let H : Finset (ZMod p × ZMod p) :=
+    ((Finset.univ : Finset (ZMod p)).erase 0) ×ˢ ({0} : Finset (ZMod p))
+  have hVH : Disjoint V H := by
+    apply Finset.disjoint_left.mpr
+    rintro ⟨x, y⟩ hx hy
+    have hx0 : x = 0 := by simpa [V] using hx
+    simpa [H, hx0] using hy
+  have haxes (w : ZMod p × ZMod p) : w ∈ V ∪ H ↔ w.1 * w.2 = 0 := by
+    rcases w with ⟨x, y⟩
+    by_cases hx : x = 0 <;> simp [V, H, hx, mul_eq_zero]
+  have hprod (a : ZMod p × ZMod p) :
+      (splitCoordinates r a).1 * (splitCoordinates r a).2 = a.1 ^ 2 + a.2 ^ 2 := by
+    simpa [splitCoordinates] using (splitCoordinates_cross_product r hr2 a (0, 0))
+  have hi := splitCoordinates_injective hp2 r hr2
+  have hs := Finite.surjective_of_injective hi
+  have he : (normZeroResidues (ZMod p)).image (splitCoordinates r) = V ∪ H := by
+    ext w
+    constructor
+    · intro hw
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hw
+      exact (haxes _).mpr ((hprod a).trans (mem_normZeroResidues.mp ha))
+    · intro hw
+      obtain ⟨a, rfl⟩ := hs w
+      exact Finset.mem_image.mpr ⟨a, mem_normZeroResidues.mpr
+        ((hprod a).symm.trans ((haxes _).mp hw)), rfl⟩
+  have hV : V.card = p := by simp [V, ZMod.card]
+  have hH : H.card = p - 1 := by
+    simp [H, Finset.card_erase_of_mem, ZMod.card]
+  calc
+    (normZeroResidues (ZMod p)).card =
+        ((normZeroResidues (ZMod p)).image (splitCoordinates r)).card :=
+      (Finset.card_image_of_injective _ hi).symm
+    _ = 2 * p - 1 := by
+      rw [he, Finset.card_union_of_disjoint hVH, hV, hH]
+      have hp : Nat.Prime p := Fact.out
+      have hp0 := hp.pos
+      omega
+
+end Fleet661
+
+namespace Fleet661
+
+lemma normZeroResidues_card_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
+    [Fintype R] [Fintype S] (e : R ≃+* S) :
+    (normZeroResidues R).card = (normZeroResidues S).card := by
+  classical
+  refine Finset.card_bij (fun z _ => (e z.1, e z.2)) ?_ ?_ ?_
+  · intro z hz
+    apply mem_normZeroResidues.mpr
+    simpa only [map_add, map_pow, map_zero] using congrArg (e : R → S) (mem_normZeroResidues.mp hz)
+  · intro a ha b hb he
+    apply Prod.ext
+    · exact e.injective (congrArg (Prod.fst : S × S → S) he)
+    · exact e.injective (congrArg (Prod.snd : S × S → S) he)
+  · intro z hz
+    refine ⟨(e.symm z.1, e.symm z.2), mem_normZeroResidues.mpr ?_, ?_⟩
+    · simpa only [map_add, map_pow, map_zero] using
+        congrArg (e.symm : S → R) (mem_normZeroResidues.mp hz)
+    · exact Prod.ext (e.apply_symm_apply _) (e.apply_symm_apply _)
+
+lemma normZeroResidues_card_prod (R S : Type*) [CommRing R] [CommRing S]
+    [Fintype R] [Fintype S] :
+    (normZeroResidues (R × S)).card = (normZeroResidues R).card * (normZeroResidues S).card := by
+  classical
+  let e := ringPointProductEquiv R S
+  have hm (z : (R × S) × (R × S)) :
+      z ∈ normZeroResidues (R × S) ↔ e z ∈ normZeroResidues R ×ˢ normZeroResidues S := by
+    rcases z with ⟨⟨a, b⟩, ⟨c, d⟩⟩
+    rw [Finset.mem_product]
+    simp only [mem_normZeroResidues]
+    change ((a ^ 2 + c ^ 2, b ^ 2 + d ^ 2) : R × S) = (0, 0) ↔
+      a ^ 2 + c ^ 2 = 0 ∧ b ^ 2 + d ^ 2 = 0
+    constructor
+    · intro h
+      exact ⟨congrArg (Prod.fst : R × S → R) h, congrArg (Prod.snd : R × S → S) h⟩
+    · rintro ⟨hr, hs⟩
+      exact Prod.ext hr hs
+  rw [← Finset.card_product]
+  refine Finset.card_bij (fun z _ => e z) (fun z hz => (hm z).mp hz) ?_ ?_
+  · intro a ha b hb he
+    exact e.injective he
+  · intro z hz
+    exact ⟨e.symm z, (hm _).mpr (by simpa only [e.apply_symm_apply] using hz),
+      e.apply_symm_apply z⟩
+
+theorem zmod_normZeroResidues_card_coprime (m n : ℕ) [NeZero m] [NeZero n]
+    (hc : m.Coprime n) :
+    (normZeroResidues (ZMod (m * n))).card =
+      (normZeroResidues (ZMod m)).card * (normZeroResidues (ZMod n)).card :=
+  (normZeroResidues_card_ringEquiv (ZMod.chineseRemainder hc)).trans
+    (normZeroResidues_card_prod (ZMod m) (ZMod n))
+
+lemma normZeroResidues_zmod_one_card : (normZeroResidues (ZMod 1)).card = 1 := by
+  classical
+  have hfull : normZeroResidues (ZMod 1) = Finset.univ := by
+    ext z
+    simp only [mem_normZeroResidues, Finset.mem_univ, iff_true]
+    exact Subsingleton.elim _ _
+  rw [hfull, Finset.card_univ, Fintype.card_prod, ZMod.card, one_mul]
+
+/-- Exact count of the lattice residue pairs of norm divisible by a product
+of distinct split primes. -/
+theorem splitPrimeProduct_normZeroResidues_card (P : Finset ℕ) (M : ℕ) [NeZero M]
+    (hM : M = ∏ p ∈ P, p) (hP : ∀ p ∈ P, Nat.Prime p ∧ p % 4 = 1) :
+    (normZeroResidues (ZMod M)).card = ∏ p ∈ P, (2 * p - 1) := by
+  classical
+  have result (S : Finset ℕ) : ∀ (m : ℕ) [NeZero m], m = (∏ p ∈ S, p) →
+      (∀ p ∈ S, Nat.Prime p ∧ p % 4 = 1) →
+      (normZeroResidues (ZMod m)).card = ∏ p ∈ S, (2 * p - 1) := by
+    induction S using Finset.induction_on with
+    | empty =>
+      intro m _ hm _
+      have hm1 : m = 1 := by simpa only [Finset.prod_empty] using hm
+      subst m
+      simpa only [Finset.prod_empty] using normZeroResidues_zmod_one_card
+    | @insert p S hps ih =>
+      intro m _ hm hall
+      let d : ℕ := ∏ q ∈ S, q
+      have hp := hall p (Finset.mem_insert_self p S)
+      have hS : ∀ q ∈ S, Nat.Prime q ∧ q % 4 = 1 :=
+        fun q hq => hall q (Finset.mem_insert_of_mem hq)
+      have hd : 0 < d := Finset.prod_pos fun q hq => (hS q hq).1.pos
+      let : NeZero d := ⟨hd.ne'⟩
+      let : Fact p.Prime := ⟨hp.1⟩
+      have hmd : m = p * d := by simpa only [Finset.prod_insert hps, d] using hm
+      have hcop : p.Coprime d := by
+        apply Nat.coprime_prod_right_iff.mpr
+        intro q hq
+        apply (Nat.coprime_primes hp.1 (hS q hq).1).mpr
+        intro he
+        subst q
+        exact hps hq
+      calc
+        (normZeroResidues (ZMod m)).card = (normZeroResidues (ZMod (p * d))).card :=
+          normZeroResidues_card_ringEquiv (ZMod.ringEquivCongr hmd)
+        _ = (normZeroResidues (ZMod p)).card * (normZeroResidues (ZMod d)).card :=
+          zmod_normZeroResidues_card_coprime p d hcop
+        _ = ∏ q ∈ insert p S, (2 * q - 1) := by
+          rw [split_prime_normZeroResidues_card hp.2, ih d rfl hS, Finset.prod_insert hps]
+  exact result P M hM hP
+
+end Fleet661
+
+namespace Fleet661
+
+open scoped BigOperators
+
+theorem exists_prime_one_mod_four_finset_card (k : ℕ) :
+    ∃ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ p % 4 = 1) ∧ S.card = k := by
+  have hinf := Nat.infinite_setOfPred_prime_and_modEq
+    (q := 4) (a := 1) (by decide) (by decide)
+  obtain ⟨S, hS, hk⟩ := hinf.exists_subset_card_eq k
+  exact ⟨S, fun _ hp => hS hp, hk⟩
+
+theorem exists_prime_one_mod_four_split_product_gt (C : ℝ) :
+    ∃ S : Finset ℕ, (∀ p ∈ S, p.Prime ∧ p % 4 = 1) ∧
+      C < ∏ p ∈ S, (2 - 1 / (p : ℝ)) := by
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt C (show (1 : ℝ) < 3 / 2 by norm_num)
+  obtain ⟨S, hS, hcard⟩ := exists_prime_one_mod_four_finset_card k
+  refine ⟨S, hS, hk.trans_le ?_⟩
+  calc
+    (3 / 2 : ℝ) ^ k = ∏ _p ∈ S, (3 / 2 : ℝ) := by simp [hcard]
+    _ ≤ ∏ p ∈ S, (2 - 1 / (p : ℝ)) := by
+      apply Finset.prod_le_prod (fun _ _ => by norm_num)
+      intro p hp
+      have htwo : (2 : ℝ) ≤ p := by exact_mod_cast (hS p hp).1.two_le
+      have hpos : 0 < (p : ℝ) := by linarith
+      have hfrac : 1 / (p : ℝ) ≤ 1 / 2 := (div_le_iff₀ hpos).mpr (by linarith)
+      linarith
+
+end Fleet661
+
+namespace Fleet661
+
+open scoped BigOperators
+
+theorem splitPrimeProduct_squarefree (P : Finset ℕ)
+    (hP : ∀ p ∈ P, p.Prime ∧ p % 4 = 1) : Squarefree (∏ p ∈ P, p) := by
+  apply Finset.squarefree_prod_of_pairwise_isCoprime
+  · intro p hp q hq hpq
+    exact Nat.coprime_iff_isRelPrime.mp
+      ((Nat.coprime_primes (hP p hp).1 (hP q hq).1).mpr hpq)
+  · intro p hp
+    exact (hP p hp).1.prime.squarefree
+
+theorem splitPrimeProduct_eq_sq_add_sq (P : Finset ℕ)
+    (hP : ∀ p ∈ P, p.Prime ∧ p % 4 = 1) :
+    ∃ a b : ℕ, (∏ p ∈ P, p) = a^2 + b^2 := by
+  apply Nat.eq_sq_add_sq_iff.mpr
+  intro p hp hthree
+  rw [Nat.primeFactors_prod (fun p hp => (hP p hp).1)] at hp
+  have hone := (hP p hp).2
+  omega
+
+theorem splitPrimeProduct_ratio_eq (P : Finset ℕ)
+    (hP : ∀ p ∈ P, p.Prime ∧ p % 4 = 1) :
+    ((∏ p ∈ P, (2 * p - 1) : ℕ) : ℝ) / ((∏ p ∈ P, p : ℕ) : ℝ) =
+      ∏ p ∈ P, (2 - 1 / (p : ℝ)) := by
+  simp only [Nat.cast_prod, ← Finset.prod_div_distrib]
+  apply Finset.prod_congr rfl
+  intro p hp
+  have hpos := (hP p hp).1.pos
+  have hsub : 1 ≤ 2 * p := by omega
+  have hne : (p : ℝ) ≠ 0 := by exact_mod_cast hpos.ne'
+  rw [Nat.cast_sub hsub, Nat.cast_mul, Nat.cast_ofNat, Nat.cast_one]
+  field_simp
+
+theorem exists_split_squarefree_normZeroResidues_ratio_gt (C : ℝ) :
+    ∃ M : ℕ+, Squarefree (M : ℕ) ∧
+      (∀ p ∈ (M : ℕ).primeFactors, p % 4 = 1) ∧
+      (∃ a b : ℕ, (M : ℕ) = a^2 + b^2) ∧
+      C < (((normZeroResidues (ZMod (M : ℕ))).card - 1 : ℕ) : ℝ) / ((M : ℕ) : ℝ) := by
+  classical
+  obtain ⟨P, hP, hlarge⟩ := exists_prime_one_mod_four_split_product_gt (C + 1)
+  let M : ℕ := ∏ p ∈ P, p
+  let N : ℕ := ∏ p ∈ P, (2 * p - 1)
+  have hM : 0 < M := Finset.prod_pos fun p hp => (hP p hp).1.pos
+  have hN : 0 < N := by
+    apply Finset.prod_pos
+    intro p hp
+    have := (hP p hp).1.pos
+    omega
+  let M' : ℕ+ := ⟨M, hM⟩
+  let : NeZero M := ⟨hM.ne'⟩
+  refine ⟨M', splitPrimeProduct_squarefree P hP, ?_, splitPrimeProduct_eq_sq_add_sq P hP, ?_⟩
+  · intro p hp
+    change p ∈ (∏ q ∈ P, q).primeFactors at hp
+    rw [Nat.primeFactors_prod (fun q hq => (hP q hq).1)] at hp
+    exact (hP p hp).2
+  · change C < (((normZeroResidues (ZMod M)).card - 1 : ℕ) : ℝ) / (M : ℝ)
+    have hcard : (normZeroResidues (ZMod M)).card = N :=
+      splitPrimeProduct_normZeroResidues_card P M rfl hP
+    have hr : (N : ℝ) / (M : ℝ) = ∏ p ∈ P, (2 - 1 / (p : ℝ)) :=
+      splitPrimeProduct_ratio_eq P hP
+    have hmpos : 0 < (M : ℝ) := by exact_mod_cast hM
+    have hmone : (1 : ℝ) ≤ M := by exact_mod_cast (show 1 ≤ M from hM)
+    have hdebit : 1 / (M : ℝ) ≤ 1 := (div_le_iff₀ hmpos).mpr (by simpa using hmone)
+    rw [hcard, Nat.cast_sub (show 1 ≤ N from hN), Nat.cast_one, sub_div]
+    linarith
+
+end Fleet661
+
+namespace Fleet661
+
+/-- An integer coordinate in a translated copy of the standard residue box. -/
+def residueTileCoord (M u : ℕ) (r : ZMod M) : ℤ :=
+  (M : ℤ) * (u : ℤ) + (r.val : ℤ)
+
+lemma residueTileCoord_cast (M u : ℕ) [NeZero M] (r : ZMod M) :
+    ((residueTileCoord M u r : ℤ) : ZMod M) = r := by
+  simp only [residueTileCoord, Int.cast_add, Int.cast_mul, Int.cast_natCast,
+    ZMod.natCast_self, zero_mul, zero_add, ZMod.natCast_zmod_val]
+
+lemma residueTileCoord_eq_iff (M : ℕ) [NeZero M] {u v : ℕ} {r s : ZMod M} :
+    residueTileCoord M u r = residueTileCoord M v s ↔ u = v ∧ r = s := by
+  constructor
+  · intro h
+    have hrs : r = s := by
+      simpa only [residueTileCoord_cast] using congrArg (fun z : ℤ => (z : ZMod M)) h
+    subst s
+    have hmul : (M : ℤ) * (u : ℤ) = (M : ℤ) * (v : ℤ) := add_right_cancel h
+    have hM : (M : ℤ) ≠ 0 := by exact_mod_cast (NeZero.ne M)
+    have huv : (u : ℤ) = (v : ℤ) := mul_left_cancel₀ hM hmul
+    exact ⟨by exact_mod_cast huv, rfl⟩
+  · rintro ⟨rfl, rfl⟩
+    rfl
+
+def residueTilePoint (M : ℕ) (z : (ZMod M × ZMod M) × (ℕ × ℕ)) : ℤ × ℤ :=
+  (residueTileCoord M z.2.1 z.1.1, residueTileCoord M z.2.2 z.1.2)
+
+lemma residueTilePoint_injective (M : ℕ) [NeZero M] :
+    Function.Injective (residueTilePoint M) := by
+  rintro ⟨⟨r,s⟩,u,v⟩ ⟨⟨r',s'⟩,u',v'⟩ he
+  have h1 := (residueTileCoord_eq_iff M).mp
+    (show residueTileCoord M u r = residueTileCoord M u' r' from congrArg Prod.fst he)
+  have h2 := (residueTileCoord_eq_iff M).mp
+    (show residueTileCoord M v s = residueTileCoord M v' s' from congrArg Prod.snd he)
+  exact Prod.ext (Prod.ext h1.2 h2.2) (Prod.ext h1.1 h2.1)
+
+def residueTileSet (M T : ℕ) (S : Finset (ZMod M × ZMod M)) : Finset (ℤ × ℤ) :=
+  (S ×ˢ ((Finset.range T) ×ˢ (Finset.range T))).image (residueTilePoint M)
+
+theorem residueTileSet_card (M T : ℕ) [NeZero M] (S : Finset (ZMod M × ZMod M)) :
+    (residueTileSet M T S).card = S.card * T ^ 2 := by
+  rw [residueTileSet, Finset.card_image_of_injective _ (residueTilePoint_injective M)]
+  simp only [Finset.card_product, Finset.card_range, pow_two]
+
+lemma residueTileSet_mem_residue {M T : ℕ} [NeZero M] {S : Finset (ZMod M × ZMod M)}
+    {z : ℤ × ℤ} (hz : z ∈ residueTileSet M T S) :
+    ((z.1 : ZMod M), (z.2 : ZMod M)) ∈ S := by
+  obtain ⟨⟨⟨r,s⟩,u,v⟩, h, rfl⟩ := Finset.mem_image.mp hz
+  simpa only [residueTilePoint, residueTileCoord_cast] using (Finset.mem_product.mp h).1
+
+lemma residueTileCoord_bounds (M T u : ℕ) [NeZero M] (r : ZMod M) (hu : u < T) :
+    0 ≤ residueTileCoord M u r ∧ residueTileCoord M u r ≤ (M : ℤ) * T := by
+  have hr : (r.val : ℤ) < (M : ℤ) := by exact_mod_cast r.val_lt
+  have hu' : (u : ℤ) + 1 ≤ (T : ℤ) := by exact_mod_cast (Nat.succ_le_of_lt hu)
+  have hm := mul_le_mul_of_nonneg_left hu' (show (0 : ℤ) ≤ (M : ℤ) by positivity)
+  unfold residueTileCoord
+  constructor
+  · positivity
+  · nlinarith
+
+lemma residueTileSet_bounds {M T : ℕ} [NeZero M] {S : Finset (ZMod M × ZMod M)}
+    {z : ℤ × ℤ} (hz : z ∈ residueTileSet M T S) :
+    (0 ≤ z.1 ∧ z.1 ≤ (M : ℤ) * T) ∧ (0 ≤ z.2 ∧ z.2 ≤ (M : ℤ) * T) := by
+  obtain ⟨⟨⟨r,s⟩,u,v⟩, h, rfl⟩ := Finset.mem_image.mp hz
+  obtain ⟨hu, hv⟩ := Finset.mem_product.mp (Finset.mem_product.mp h).2
+  exact ⟨residueTileCoord_bounds M T u r (Finset.mem_range.mp hu),
+    residueTileCoord_bounds M T v s (Finset.mem_range.mp hv)⟩
+
+lemma residueTileSet_squaredDelta_le {M T : ℕ} [NeZero M]
+    {S U : Finset (ZMod M × ZMod M)} {a b : ℤ × ℤ}
+    (ha : a ∈ residueTileSet M T S) (hb : b ∈ residueTileSet M T U) :
+    integerSquaredDelta a b ≤ (M : ℤ) * ((2 * M * T^2 : ℕ) : ℤ) := by
+  obtain ⟨ha1, ha2⟩ := residueTileSet_bounds ha
+  obtain ⟨hb1, hb2⟩ := residueTileSet_bounds hb
+  have hsq {x y L : ℤ} (hx : 0 ≤ x ∧ x ≤ L) (hy : 0 ≤ y ∧ y ≤ L) :
+      (x - y)^2 ≤ L^2 := by
+    have hprod := mul_nonneg (show 0 ≤ L - (x - y) by omega)
+      (show 0 ≤ L + (x - y) by omega)
+    nlinarith
+  calc
+    integerSquaredDelta a b ≤ ((M : ℤ) * T)^2 + ((M : ℤ) * T)^2 :=
+      add_le_add (hsq ha1 hb1) (hsq ha2 hb2)
+    _ = (M : ℤ) * ((2 * M * T^2 : ℕ) : ℤ) := by push_cast; ring
+
+/-- Any set of nonzero isotropic residues gives a full mask of tiles opposite
+the zero class, with exact Euclidean cardinalities and a represented quotient palette. -/
+theorem exists_residueTile_plane_colors (M T : ℕ) [NeZero M]
+    (S : Finset (ZMod M × ZMod M))
+    (hzero : (0, 0) ∉ S) (hnorm : ∀ r ∈ S, r.1^2 + r.2^2 = 0)
+    (hRepM : ∃ x y : ℕ, M = x^2 + y^2) :
+    ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+      A.card = S.card * T^2 ∧ B.card = T^2 ∧ Disjoint A B ∧
+      (Erdos661.crossDistanceSet A B).card ≤ (representedNatUpTo (2 * M * T^2)).card := by
+  classical
+  let U : Finset (ZMod M × ZMod M) := {(0,0)}
+  let A := residueTileSet M T S
+  let B := residueTileSet M T U
+  have hzB (b : ℤ × ℤ) (hb : b ∈ B) : ((b.1 : ZMod M), (b.2 : ZMod M)) = (0,0) :=
+    Finset.mem_singleton.mp (residueTileSet_mem_residue hb)
+  have hd : Disjoint (A.image integerPlanePoint) (B.image integerPlanePoint) := by
+    apply Finset.disjoint_left.mpr
+    intro z hz hz'
+    obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hz
+    obtain ⟨b, hb, heq⟩ := Finset.mem_image.mp hz'
+    have hba := integerPlanePoint_injective heq
+    subst b
+    have hra := residueTileSet_mem_residue ha
+    rw [hzB a hb] at hra
+    exact hzero hra
+  refine ⟨A.image integerPlanePoint, B.image integerPlanePoint, ?_, ?_, hd, ?_⟩
+  · rw [Finset.card_image_of_injective _ integerPlanePoint_injective]
+    exact residueTileSet_card M T S
+  · rw [Finset.card_image_of_injective _ integerPlanePoint_injective]
+    simpa [B, U] using residueTileSet_card M T U
+  · apply integer_crossDistanceSet_card_le_represented_quotients A B M _
+      (Nat.pos_of_ne_zero (NeZero.ne M)) hRepM
+    · intro a ha
+      apply (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp
+      simpa only [Int.cast_add, Int.cast_pow] using hnorm _ (residueTileSet_mem_residue ha)
+    · intro b hb
+      have h := hzB b hb
+      exact ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (congrArg Prod.fst h),
+        (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (congrArg Prod.snd h)⟩
+    · intro a ha b hb
+      exact residueTileSet_squaredDelta_le ha hb
+
+/-- All nonzero isotropic residues versus the zero residue. -/
+theorem exists_unequal_normZero_plane_colors (M T : ℕ) [NeZero M]
+    (hRepM : ∃ x y : ℕ, M = x^2 + y^2) :
+    ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+      A.card = ((normZeroResidues (ZMod M)).card - 1) * T^2 ∧
+      B.card = T^2 ∧ Disjoint A B ∧
+      (Erdos661.crossDistanceSet A B).card ≤ (representedNatUpTo (2 * M * T^2)).card := by
+  classical
+  let S := (normZeroResidues (ZMod M)).erase (0,0)
+  have hmem : ((0,0) : ZMod M × ZMod M) ∈ normZeroResidues (ZMod M) := by
+    simp [mem_normZeroResidues]
+  have hc : S.card = (normZeroResidues (ZMod M)).card - 1 :=
+    Finset.card_erase_of_mem hmem
+  obtain ⟨A, B, ha, hb, hd, hk⟩ := exists_residueTile_plane_colors M T S
+    (Finset.notMem_erase _ _) (fun r hr => mem_normZeroResidues.mp (Finset.mem_of_mem_erase hr))
+    hRepM
+  exact ⟨A, B, ha.trans (congrArg (fun n : ℕ => n * T^2) hc), hb, hd, hk⟩
+
+end Fleet661
+
+namespace Fleet661
+
+lemma splitPrimeProduct_sum_two_squares (P : Finset ℕ)
+    (hall : ∀ p ∈ P, Nat.Prime p ∧ p % 4 = 1) :
+    ∃ x y : ℕ, (∏ p ∈ P, p) = x^2 + y^2 := by
+  classical
+  induction P using Finset.induction_on with
+  | empty => exact ⟨1, 0, by simp⟩
+  | @insert p S hps ih =>
+    have hp := hall p (Finset.mem_insert_self p S)
+    have hS : ∀ q ∈ S, Nat.Prime q ∧ q % 4 = 1 :=
+      fun q hq => hall q (Finset.mem_insert_of_mem hq)
+    let : Fact p.Prime := ⟨hp.1⟩
+    have hp4 := hp.2
+    obtain ⟨u,v,huv⟩ := Nat.Prime.sq_add_sq (p := p) (by omega : p % 4 ≠ 3)
+    obtain ⟨x,y,hxy⟩ := ih hS
+    rw [Finset.prod_insert hps]
+    exact Nat.sq_add_sq_mul huv.symm hxy
+
+/-- Complete tile colors for a squarefree product of split rational primes. -/
+theorem exists_splitPrimeProduct_plane_colors (P : Finset ℕ) (M T : ℕ) [NeZero M]
+    (hM : M = ∏ p ∈ P, p) (hP : ∀ p ∈ P, Nat.Prime p ∧ p % 4 = 1) :
+    ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+      A.card = ((∏ p ∈ P, (2*p - 1)) - 1) * T^2 ∧ B.card = T^2 ∧ Disjoint A B ∧
+      (Erdos661.crossDistanceSet A B).card ≤ (representedNatUpTo (2*M*T^2)).card := by
+  have hrep : ∃ x y : ℕ, M = x^2 + y^2 := by
+    rw [hM]
+    exact splitPrimeProduct_sum_two_squares P hP
+  obtain ⟨A,B,ha,hb,hd,hk⟩ := exists_unequal_normZero_plane_colors M T hrep
+  rw [splitPrimeProduct_normZeroResidues_card P M hM hP] at ha
+  exact ⟨A,B,ha,hb,hd,hk⟩
+
+end Fleet661
+
+namespace Fleet661
+
+/-- The four finite construction estimates imply the rescaled analytic bound. -/
+theorem unequal_palette_interpolation_real
+    {C ε H M n X lognRoot logXRoot : ℝ}
+    (hC : 0 ≤ C) (hε : 0 < ε) (hH : 0 < H)
+    (hM : 0 ≤ M) (hn : 0 ≤ n) (hX : 0 ≤ X)
+    (hlogn : 0 < lognRoot) (hlogX : 0 < logXRoot)
+    (hlogs : lognRoot ≤ 2 * logXRoot)
+    (hsize : H * X ≤ 8 * M * n)
+    (hratio : 16 * (C + 1) * M ≤ ε * H) :
+    C * (X / logXRoot) ≤ ε * (n / lognRoot) := by
+  have hsize' := mul_le_mul_of_nonneg_left hsize
+    (show 0 ≤ 2 * C by positivity)
+  have hratio' := mul_le_mul_of_nonneg_right hratio hn
+  have hCX : 2 * C * X ≤ ε * n := by
+    by_contra! hbad
+    have hstrict := mul_lt_mul_of_pos_left hbad hH
+    have hMn := mul_nonneg hM hn
+    have hεn := mul_nonneg hε.le hn
+    nlinarith only [hsize', hratio', hstrict, hMn, hεn]
+  rw [← mul_div_assoc, ← mul_div_assoc]
+  apply (div_le_div_iff₀ hlogX hlogn).mpr
+  calc
+    C * X * lognRoot ≤ C * X * (2 * logXRoot) :=
+      mul_le_mul_of_nonneg_left hlogs (mul_nonneg hC hX)
+    _ = (2 * C * X) * logXRoot := by ring
+    _ ≤ (ε * n) * logXRoot := mul_le_mul_of_nonneg_right hCX hlogX.le
+
+lemma unequal_palette_real_ratio_budget {C ε H M : ℝ}
+    (hε : 0 < ε) (hM : 0 < M) (hratio : 16 * (C + 1) / ε < H / M) :
+    16 * (C + 1) * M ≤ ε * H := by
+  have h := (div_lt_div_iff₀ hε hM).mp hratio
+  simpa only [mul_comm H ε] using h.le
+
+end Fleet661
+
+namespace Fleet661
+
+theorem interpolation_color_card_lower (H n T : ℕ) (hH : 1 ≤ H)
+    (hT : T = (n / H).sqrt + 1) : n ≤ H * T^2 := by
+  have hq : n / H < T^2 := by
+    simpa only [hT, Nat.succ_eq_add_one] using Nat.lt_succ_sqrt' (n / H)
+  have hb := (Nat.div_lt_iff_lt_mul (show 0 < H from hH)).mp hq
+  simpa only [Nat.mul_comm] using hb.le
+
+theorem interpolation_color_card_upper (H n T : ℕ) (hH : 1 ≤ H) (hHn : H^2 ≤ n)
+    (hT : T = (n / H).sqrt + 1) : H * T^2 ≤ 4*n := by
+  have hq : H ≤ n / H := (Nat.le_div_iff_mul_le (show 0 < H from hH)).mpr
+    (by simpa only [pow_two] using hHn)
+  have hs : 0 < (n / H).sqrt := Nat.sqrt_pos.mpr (by omega)
+  have ht : T ≤ 2*(n / H).sqrt := by omega
+  have hsquare := Nat.sqrt_le' (n / H)
+  have hprod := Nat.mul_le_mul_left H hsquare
+  have hdiv : H * (n / H) ≤ n := by
+    simpa only [Nat.mul_comm] using Nat.div_mul_le_self n H
+  calc
+    H*T^2 ≤ H*(2*(n/H).sqrt)^2 :=
+      Nat.mul_le_mul_left H (Nat.pow_le_pow_left ht 2)
+    _ = 4*(H*((n/H).sqrt)^2) := by ring
+    _ ≤ 4*(H*(n/H)) := Nat.mul_le_mul_left 4 hprod
+    _ ≤ 4*n := Nat.mul_le_mul_left 4 hdiv
+
+theorem interpolation_count_threshold (H M n T X N₀ : ℕ)
+    (hH : 1 ≤ H) (hM : 1 ≤ M) (hN : H*N₀ ≤ n)
+    (hT : T = (n / H).sqrt + 1) (hX : X = 2*M*T^2) : N₀ ≤ X := by
+  have hq : N₀ ≤ n/H := (Nat.le_div_iff_mul_le (show 0 < H from hH)).mpr
+    (by simpa only [Nat.mul_comm] using hN)
+  have hs : n/H < T^2 := by
+    simpa only [hT, Nat.succ_eq_add_one] using Nat.lt_succ_sqrt' (n/H)
+  have hx : T^2 ≤ X := by
+    simpa only [hX, one_mul] using
+      Nat.mul_le_mul_right (T^2) (show 1 ≤ 2*M by omega)
+  exact hq.trans (hs.le.trans hx)
+
+theorem interpolation_n_le_X_sq (H M n T X : ℕ)
+    (hH : 1 ≤ H) (hM : 1 ≤ M) (hHn : H^2 ≤ n)
+    (hT : T = (n / H).sqrt + 1) (hX : X = 2*M*T^2) : n ≤ X^2 := by
+  have hHsq : H ≤ n/H := (Nat.le_div_iff_mul_le (show 0 < H from hH)).mpr
+    (by simpa only [pow_two] using hHn)
+  have hq : n/H < T^2 := by
+    simpa only [hT, Nat.succ_eq_add_one] using Nat.lt_succ_sqrt' (n/H)
+  have hx : T^2 ≤ X := by
+    simpa only [hX, one_mul] using
+      Nat.mul_le_mul_right (T^2) (show 1 ≤ 2*M by omega)
+  calc
+    n ≤ H*T^2 := interpolation_color_card_lower H n T hH hT
+    _ ≤ (T^2)*(T^2) := Nat.mul_le_mul_right _ (hHsq.trans hq.le)
+    _ ≤ X^2 := by simpa only [pow_two] using Nat.mul_le_mul hx hx
+
+theorem sqrt_log_le_two_mul_sqrt_log_of_le_sq (n X : ℕ) (hn : 2 ≤ n) (hnX : n ≤ X^2) :
+    Real.sqrt (Real.log (n : ℝ)) ≤ 2 * Real.sqrt (Real.log (X : ℝ)) := by
+  have hX : 1 ≤ X := by
+    by_contra! hz
+    have : X = 0 := by omega
+    simp [this] at hnX
+    omega
+  have hXreal : (1 : ℝ) ≤ X := by exact_mod_cast hX
+  have hnreal : 0 < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
+  have hnXreal : (n : ℝ) ≤ (X : ℝ)^2 := by exact_mod_cast hnX
+  have hlog := Real.log_le_log hnreal hnXreal
+  rw [Real.log_pow] at hlog
+  have hnon : 0 ≤ Real.log (X : ℝ) := Real.log_nonneg hXreal
+  apply (Real.sqrt_le_left (by positivity)).mpr
+  nlinarith [Real.sq_sqrt hnon]
+
+end Fleet661
+
+namespace Fleet661
+
+/-- Thin two disjoint plane configurations independently to exact cardinalities. -/
+theorem exists_plane_colors_of_card_le
+    {A B : Finset (EuclideanSpace ℝ (Fin 2))} {n m : ℕ} {z : ℝ}
+    (hA : n ≤ A.card) (hB : m ≤ B.card) (hAB : Disjoint A B)
+    (hz : ((Erdos661.crossDistanceSet A B).card : ℝ) ≤ z) :
+    ∃ U V : Finset (EuclideanSpace ℝ (Fin 2)),
+      U.card = n ∧ V.card = m ∧ Disjoint U V ∧
+      ((Erdos661.crossDistanceSet U V).card : ℝ) ≤ z := by
+  classical
+  obtain ⟨U, hUA, hU⟩ := Finset.exists_subset_card_eq hA
+  obtain ⟨V, hVB, hV⟩ := Finset.exists_subset_card_eq hB
+  have hUV : Disjoint U V := Finset.disjoint_left.mpr fun _ hu hv =>
+    Finset.disjoint_left.mp hAB (hUA hu) (hVB hv)
+  have hc : (Erdos661.crossDistanceSet U V).card ≤ (Erdos661.crossDistanceSet A B).card :=
+    Finset.card_le_card (crossDistanceSet_mono hUA hVB)
+  exact ⟨U,V,hU,hV,hUV,(show ((Erdos661.crossDistanceSet U V).card : ℝ) ≤
+    ((Erdos661.crossDistanceSet A B).card : ℝ) by exact_mod_cast hc).trans hz⟩
+
+open Filter in
+/-- A fixed admissible divisor for each accuracy suffices for every prescribed
+divisor tending to infinity, with the same bound on actual cross distances. -/
+theorem exists_plane_colors_variable_imbalance
+    (scale : ℕ → ℝ) (h : ℕ → ℕ) (hlim : Tendsto h atTop atTop)
+    (hfixed : ∀ ε : ℝ, 0 < ε → ∃ H : ℕ, 0 < H ∧ ∀ᶠ n : ℕ in atTop,
+      ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+        A.card = n ∧ B.card = n / H ∧ Disjoint A B ∧
+        ((Erdos661.crossDistanceSet A B).card : ℝ) ≤ ε * scale n) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+      ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)),
+        A.card = n ∧ B.card = n / h n ∧ Disjoint A B ∧
+        ((Erdos661.crossDistanceSet A B).card : ℝ) ≤ ε * scale n := by
+  intro ε hε
+  obtain ⟨H, hH, hgood⟩ := hfixed ε hε
+  have hlarge : ∀ᶠ n : ℕ in atTop, H ≤ h n := (tendsto_atTop.mp hlim) H
+  filter_upwards [hgood, hlarge] with n hn hh
+  obtain ⟨A,B,ha,hb,hd,hk⟩ := hn
+  exact exists_plane_colors_of_card_le ha.ge
+    ((Nat.div_le_div_left hh hH).trans hb.ge) hd hk
+
+end Fleet661
+
+/-
+Analytic estimates adapted from lefttosolve2/open-math-agents, credited to @JaviSoto.
+Upstream commit 108b117b9cbc88fc4c76dbcf7fcb56b7370989c3, source file
+proofs/Erdos661.erdos_661.variants.grid_upper_bound.lean, blob e3643a3841e3d1fffa952c48cdda28d0eda72ade.
+Copyright 2026 Guillaume Baud and the Left to Solve contributors. Apache-2.0.
+Changes for this module: retained the analytic count, exposed count_asymptotic, and
+omitted the grid geometry and submission wrapper. License and notice accompany the worker packet.
+-/
+namespace OMA.Grid89
+
+open Filter
+open scoped BigOperators
+
+/-- The reciprocal sum over numbers whose inert prime exponents are even. The term at zero
+is zero by the convention for the reciprocal in ℝ. -/
+def H1 : Prop :=
+  ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+    (∑ m ∈ ((Finset.range (N + 1)).filter fun m =>
+      ∀ q ∈ m.primeFactors, q % 4 = 3 → Even (padicValNat q m)), (m : ℝ)⁻¹) ≤
+      C * Real.sqrt (Real.log N)
+
+/-- Chebyshev's weighted counting estimate on the same multiplicative set. -/
+def H2 : Prop :=
+  ∃ D : ℝ, 0 < D ∧ ∀ᶠ N : ℕ in atTop,
+    let S := ((Finset.range (N + 1)).filter fun m =>
+      ∀ q ∈ m.primeFactors, q % 4 = 3 → Even (padicValNat q m))
+    (∑ m ∈ S, Real.log m) ≤ D * N * ∑ m ∈ S, (m : ℝ)⁻¹
+
+open Asymptotics
+
+/-- Separate the integers at √N. Above the cutoff each term contributes at least log(N)/2. -/
+private lemma count_from_log_sum (S : Finset ℕ) {N : ℕ} (hN : 2 ≤ N) :
+    (S.card : ℝ) ≤ (Nat.sqrt N + 1 : ℕ) +
+      2 * (∑ m ∈ S, Real.log m) / Real.log N := by
+  let small := S.filter fun m => m ≤ Nat.sqrt N
+  let large := S.filter fun m => ¬ m ≤ Nat.sqrt N
+  have hsplit : small.card + large.card = S.card :=
+    Finset.card_filter_add_card_filter_not _
+  have hs : small.card ≤ Nat.sqrt N + 1 := by
+    rw [← Finset.card_range (Nat.sqrt N + 1)]
+    apply Finset.card_le_card
+    intro m hm
+    exact Finset.mem_range.mpr (Nat.lt_succ_of_le (Finset.mem_filter.mp hm).2)
+  have hl : (large.card : ℝ) * Real.log N ≤ 2 * ∑ m ∈ S, Real.log m := calc
+    _ = ∑ _m ∈ large, Real.log N := by simp
+    _ ≤ ∑ m ∈ large, 2 * Real.log m := by
+      apply Finset.sum_le_sum
+      intro m hm
+      have hsq := Nat.sqrt_lt.mp (lt_of_not_ge (Finset.mem_filter.mp hm).2)
+      have hreal : (N : ℝ) ≤ (m : ℝ) ^ 2 := by
+        exact_mod_cast (show N ≤ m ^ 2 by simpa [sq] using hsq.le)
+      have hnpos : 0 < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
+      simpa only [Real.log_pow, Nat.cast_ofNat] using Real.log_le_log hnpos hreal
+    _ = 2 * ∑ m ∈ large, Real.log m := (Finset.mul_sum ..).symm
+    _ ≤ _ := by
+      apply mul_le_mul_of_nonneg_left _ (by norm_num)
+      exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.filter_subset _ _) fun i _ _ =>
+        Real.log_natCast_nonneg i
+  have hlog : 0 < Real.log N := Real.log_pos (by exact_mod_cast (by omega : 1 < N))
+  have hl' := (le_div_iff₀ hlog).mpr hl
+  rw [← hsplit, Nat.cast_add]
+  exact add_le_add (by exact_mod_cast hs) hl'
+
+/-- The two estimates for the multiplicative set imply the required counting bound. -/
+theorem count_asymptotic (harmonic : H1) (weighted : H2) :
+    (fun N : ℕ => (((Finset.range (N + 1)).filter fun m =>
+      ∀ q ∈ m.primeFactors, q % 4 = 3 → Even (padicValNat q m)).card : ℝ)) =O[atTop]
+      (fun N : ℕ => (N : ℝ) / (Real.log N).sqrt) := by
+  obtain ⟨C, hC, hh⟩ := harmonic
+  obtain ⟨D, hD, hw⟩ := weighted
+  refine Asymptotics.isBigO_iff.mpr ⟨2 + 2 * D * C, ?_⟩
+  filter_upwards [hh, hw, eventually_ge_atTop 2] with N hH hW hN
+  let S := ((Finset.range (N + 1)).filter fun m =>
+      ∀ q ∈ m.primeFactors, q % 4 = 3 → Even (padicValNat q m))
+  change (∑ m ∈ S, Real.log m) ≤ D * N * ∑ m ∈ S, (m : ℝ)⁻¹ at hW
+  change (∑ m ∈ S, (m : ℝ)⁻¹) ≤ C * (Real.log N).sqrt at hH
+  have hn : 1 < (N : ℝ) := by exact_mod_cast (by omega : 1 < N)
+  have hn' : (0 : ℝ) ≤ N := by positivity
+  have hlog := Real.log_pos hn
+  have hroot := Real.sqrt_pos.2 hlog
+  have hroot2 := Real.sq_sqrt hlog.le
+  have hW' : (∑ m ∈ S, Real.log m) ≤ (D * N) * (C * (Real.log N).sqrt) :=
+    hW.trans (mul_le_mul_of_nonneg_left hH (by positivity))
+  have hsmall : ((Nat.sqrt N + 1 : ℕ) : ℝ) * (Real.log N).sqrt ≤ 2 * N := by
+    have hlogN : (Real.log N).sqrt ≤ Real.sqrt N :=
+      Real.sqrt_le_sqrt (Real.log_le_self hn')
+    have hOne : 1 ≤ Real.sqrt N := by simpa using Real.sqrt_le_sqrt hn.le
+    calc
+      _ ≤ (Real.sqrt N + Real.sqrt N) * Real.sqrt N := by
+        push_cast
+        exact mul_le_mul (add_le_add Real.nat_sqrt_le_real_sqrt hOne) hlogN
+          hroot.le (by positivity)
+      _ = _ := by nlinarith [Real.sq_sqrt hn']
+  have hlarge : (2 * (∑ m ∈ S, Real.log m) / Real.log N) * (Real.log N).sqrt
+        ≤ 2 * D * C * N := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ hlog]
+    calc
+      _ ≤ (2 * ((D * N) * (C * (Real.log N).sqrt))) * (Real.log N).sqrt := by gcongr
+      _ = _ := by linear_combination 2 * D * C * (N : ℝ) * hroot2
+  simp only [Real.norm_eq_abs, Nat.abs_cast, abs_of_nonneg (div_nonneg hn' hroot.le)]
+  rw [← mul_div_assoc, le_div_iff₀ hroot]
+  calc
+    (S.card : ℝ) * _ ≤ _ :=
+      mul_le_mul_of_nonneg_right (count_from_log_sum S hN) hroot.le
+    _ ≤ _ := by rw [add_mul]; linarith
+
+end OMA.Grid89
+
+/- Rankin's bound for harmonic sums of integers selected by an arithmetic condition. -/
+
+open Filter
+open scoped Topology BigOperators
+
+namespace Grid604Harmonic
+
+noncomputable def series (S : ℕ → Prop) [DecidablePred S] (s : ℝ) : ℝ :=
+  ∑' m : ℕ, if S m then 1 / (m : ℝ) ^ s else 0
+
+lemma rankin (S : ℕ → Prop) [DecidablePred S] (N : ℕ) (hN : 2 ≤ N) :
+    ∑ m ∈ ((Finset.range (N + 1)).filter S), (m : ℝ)⁻¹ ≤
+      Real.exp 1 * series S (1 + 1 / Real.log N) := by
+  let t := 1 / Real.log N
+  have hn : (1 : ℝ) < N := by exact_mod_cast (show 1 < N by omega)
+  have hlog : 0 < Real.log N := Real.log_pos hn
+  have ht : 0 < t := one_div_pos.mpr hlog
+  let f (m : ℕ) := if S m then 1 / (m : ℝ) ^ (1 + t) else 0
+  have hf (m : ℕ) : 0 ≤ f m := by dsimp [f]; split <;> positivity
+  have hsum : Summable f := by
+    apply Summable.of_nonneg_of_le hf _ (Real.summable_one_div_nat_rpow.mpr (by linarith : 1 < 1+t))
+    intro m
+    dsimp [f]
+    split <;> first | exact le_rfl | positivity
+  calc
+    _ ≤ ∑ m ∈ ((Finset.range (N + 1)).filter S), Real.exp 1 * f m := by
+      apply Finset.sum_le_sum
+      intro m hm
+      rw [Finset.mem_filter] at hm
+      dsimp only [f]
+      rw [if_pos hm.2]
+      by_cases hm0 : m = 0
+      · subst m
+        simp [Real.zero_rpow (by linarith : 1 + t ≠ 0)]
+      have hmp : 0 < (m : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero hm0
+      have hmN : (m : ℝ) ≤ N := by exact_mod_cast (Nat.lt_succ_iff.mp (Finset.mem_range.mp hm.1))
+      have hpow : (m : ℝ) ^ t ≤ Real.exp 1 := by
+        rw [Real.rpow_def_of_pos hmp, Real.exp_le_exp]
+        dsimp [t]
+        rw [mul_one_div, div_le_iff₀ hlog, one_mul]
+        exact Real.log_le_log hmp hmN
+      rw [Real.rpow_add hmp, Real.rpow_one, ← mul_div_assoc, mul_one,
+        le_div_iff₀ (mul_pos hmp (Real.rpow_pos_of_pos hmp _))]
+      simpa [← mul_assoc, hmp.ne'] using hpow
+    _ = Real.exp 1 * ∑ m ∈ ((Finset.range (N + 1)).filter S), f m := (Finset.mul_sum ..).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left (hsum.sum_le_tsum _ fun i _ => hf i) (Real.exp_pos _).le
+
+lemma harmonicOfEulerComparison (S : ℕ → Prop) [DecidablePred S]
+    {K : ℝ} (hK : 0 < K)
+    (hEuler : ∀ᶠ s : ℝ in 𝓝[>] 1,
+      series S s ^ 2 ≤ K * ∑' m : ℕ, 1 / (m : ℝ) ^ s) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      ∑ m ∈ ((Finset.range (N + 1)).filter S), (m : ℝ)⁻¹ ≤ C * Real.sqrt (Real.log N) := by
+  let s (N : ℕ) : ℝ := 1 + 1 / Real.log N
+  have hl : Tendsto (fun N : ℕ => Real.log N) atTop atTop :=
+    Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  have hs : Tendsto s atTop (𝓝[>] 1) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    constructor
+    · simpa [s, one_div] using
+        (tendsto_const_nhds (x := (1 : ℝ))).add (tendsto_inv_atTop_zero.comp hl)
+    · filter_upwards [hl.eventually_gt_atTop 0] with N hN
+      exact lt_add_of_pos_right _ (one_div_pos.mpr hN)
+  have hz := tendsto_sub_mul_tsum_nat_rpow.eventually_lt_const (show (1:ℝ) < 2 by norm_num)
+  refine ⟨Real.exp 1 * Real.sqrt (2*K), by positivity, ?_⟩
+  filter_upwards [hs.eventually hEuler, hs.eventually hz, eventually_ge_atTop 2] with N he hzN hn
+  have hlog : 0 < Real.log N := Real.log_pos (by exact_mod_cast (show 1 < N by omega))
+  have hz' : (∑' m : ℕ, 1 / (m : ℝ) ^ s N) ≤ 2 * Real.log N := by
+    change (s N - 1) * (∑' m : ℕ, 1 / (m : ℝ) ^ s N) < 2 at hzN
+    dsimp only [s] at hzN ⊢
+    rw [add_sub_cancel_left, one_div, inv_mul_eq_div] at hzN
+    simpa only [one_div] using ((div_lt_iff₀ hlog).mp hzN).le
+  have hsq := he.trans (mul_le_mul_of_nonneg_left hz' hK.le)
+  have hroot : series S (s N) ≤ Real.sqrt (2*K) * Real.sqrt (Real.log N) := by
+    nlinarith [sq_nonneg (series S (s N) - Real.sqrt (2*K) * Real.sqrt (Real.log N)),
+      Real.sq_sqrt (show 0 ≤ 2*K by positivity), Real.sq_sqrt hlog.le,
+      mul_nonneg (Real.sqrt_nonneg (2*K)) (Real.sqrt_nonneg (Real.log N)),
+      mul_pow (Real.sqrt (2*K)) (Real.sqrt (Real.log N)) 2]
+  simpa [mul_assoc] using (rankin S N hn).trans
+    (mul_le_mul_of_nonneg_left hroot (Real.exp_pos _).le)
+
+
+noncomputable def chi4 : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)
+
+lemma chi4_ne_one : chi4 ≠ 1 := by
+  intro h
+  have hv := congrArg (fun χ : DirichletCharacter ℂ 4 => χ (-1)) h
+  have hh : ZMod.χ₄ (-1) = -1 := by decide
+  simp [chi4, MulChar.ringHomComp_apply, hh, MulChar.one_apply isUnit_one.neg] at hv
+  norm_num at hv
+
+lemma eventually_bounded_chi4 :
+    ∀ᶠ s : ℝ in 𝓝[>] 1, ‖chi4.LFunction (s : ℂ)‖ ≤ ‖chi4.LFunction 1‖ + 1 := by
+  have hc : ContinuousAt (fun s : ℝ => ‖chi4.LFunction (s : ℂ)‖) 1 :=
+    ((chi4.differentiable_LFunction chi4_ne_one).continuous.comp Complex.continuous_ofReal).norm.continuousAt
+  have hh := hc.continuousWithinAt (s := Set.Ioi 1)
+  apply (hh.tendsto.eventually_lt_const _).mono fun _ hs => hs.le
+  simp
+
+lemma correction_le_zeta_two {s : ℝ} (hs : 1 < s) :
+    (∑' m : ℕ, 1 / (m : ℝ) ^ (2 * s)) ≤ ∑' m : ℕ, 1 / (m : ℝ) ^ (2 : ℝ) := by
+  apply Summable.tsum_le_tsum _ (Real.summable_one_div_nat_rpow.mpr (by linarith))
+    (Real.summable_one_div_nat_rpow.mpr (by norm_num))
+  intro m
+  rcases m with _ | m
+  · simp [Real.zero_rpow (show 2*s ≠ 0 by linarith)]
+  · apply one_div_le_one_div_of_le (by positivity)
+    apply Real.rpow_le_rpow_of_exponent_le
+    · exact_mod_cast (show 1 ≤ m+1 by omega)
+    · linarith
+
+lemma localEulerMajorant (p : ℕ) (hp : p.Prime) {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
+    (if p % 4 = 3 then (1 - x^2)⁻¹ else (1 - x)⁻¹)^2 ≤
+    (if p = 2 then 2 else 1) * (1-x)⁻¹ *
+      (1 - (ZMod.χ₄ p : ℝ)*x)⁻¹ * (1-x^2)⁻¹ := by
+  have ha : 0 < 1 - x := by linarith
+  have hb : 0 < 1 + x := by linarith
+  have hc : 0 < 1 - x^2 := by nlinarith [mul_pos ha hb]
+  rw [ZMod.χ₄_nat_eq_if_mod_four]
+  by_cases hp2 : p = 2
+  · subst p
+    norm_num
+    field_simp
+    nlinarith [mul_nonneg ha.le ha.le]
+  · have hodd := hp.eq_two_or_odd.resolve_left hp2
+    have his : p % 4 = 1 ∨ p % 4 = 3 := by omega
+    rcases his with h | h
+    · simp [h, hp2, show ¬ p % 2 = 0 by omega]
+      field_simp
+      nlinarith [mul_nonneg (sq_nonneg x) (sq_nonneg (1-x))]
+    · simp [h, hp2, show ¬ p % 2 = 0 by omega]
+      field_simp
+      ring_nf
+      exact le_rfl
+
+
+lemma harmonicOfFourFactors (S : ℕ → Prop) [DecidablePred S]
+    (hprod : ∀ᶠ s : ℝ in 𝓝[>] 1,
+      series S s ^ 2 ≤ 2 * (∑' m : ℕ, 1 / (m : ℝ) ^ (2*s)) *
+        ‖chi4.LFunction (s : ℂ)‖ * ∑' m : ℕ, 1 / (m : ℝ) ^ s) :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      ∑ m ∈ ((Finset.range (N + 1)).filter S), (m : ℝ)⁻¹ ≤ C * Real.sqrt (Real.log N) := by
+  let M := (∑' m : ℕ, 1 / (m : ℝ) ^ (2 : ℝ)) + 1
+  have hZ : 0 ≤ ∑' m : ℕ, 1 / (m : ℝ) ^ (2 : ℝ) := tsum_nonneg (fun _ => by positivity)
+  have hM : 0 < M := by dsimp [M]; positivity
+  apply harmonicOfEulerComparison S (K := 2 * M * (‖chi4.LFunction 1‖ + 1)) (by positivity)
+  filter_upwards [hprod, eventually_bounded_chi4, self_mem_nhdsWithin] with s hp hL hs
+  have hs' : 1 < s := hs
+  have hcor : (∑' m : ℕ, 1 / (m : ℝ) ^ (2*s)) ≤ M :=
+    (correction_le_zeta_two hs').trans (by dsimp [M]; linarith)
+  exact hp.trans (by gcongr)
+
+
+abbrev admissible (n : ℕ) := ∀ q ∈ n.primeFactors, q % 4 = 3 → Even (padicValNat q n)
+
+lemma admissible_iff (n : ℕ) : admissible n ↔ ∀ q, q % 4 = 3 → Even (n.factorization q) := by
+  constructor
+  · intro h q hq
+    by_cases hm : q ∈ n.primeFactors
+    · rw [Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm)]
+      exact h q hm hq
+    · rw [Finsupp.notMem_support_iff.mp (show q ∉ n.factorization.support from hm)]
+      simp
+  · intro h q hm hq
+    rw [← Nat.factorization_def _ (Nat.prime_of_mem_primeFactors hm)]
+    exact h q hq
+
+lemma admissible_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) (hab : a.Coprime b) :
+    admissible (a*b) ↔ admissible a ∧ admissible b := by
+  simp only [admissible_iff, Nat.factorization_mul ha hb, Finsupp.add_apply]
+  refine ⟨fun h => ⟨?_, ?_⟩, fun ⟨h₁,h₂⟩ q hq => (h₁ q hq).add (h₂ q hq)⟩
+  · intro q hq
+    by_cases hqa : q ∈ a.primeFactors
+    · have hqb := Finset.disjoint_left.mp hab.disjoint_primeFactors hqa
+      simpa [Finsupp.notMem_support_iff.mp (show q ∉ b.factorization.support from hqb)] using h q hq
+    · simp [Finsupp.notMem_support_iff.mp (show q ∉ a.factorization.support from hqa)]
+  · intro q hq
+    by_cases hqb : q ∈ b.primeFactors
+    · have hqa := Finset.disjoint_left.mp hab.disjoint_primeFactors.symm hqb
+      simpa [Finsupp.notMem_support_iff.mp (show q ∉ a.factorization.support from hqa)] using h q hq
+    · simp [Finsupp.notMem_support_iff.mp (show q ∉ b.factorization.support from hqb)]
+
+lemma admissible_prime_pow {p : ℕ} (hp : p.Prime) (k : ℕ) :
+    admissible (p^k) ↔ (p % 4 = 3 → Even k) := by
+  rcases eq_or_ne k 0 with rfl | hk
+  · simp [admissible]
+  simp [admissible, Nat.primeFactors_prime_pow hk hp, ← Nat.factorization_def _ hp,
+    hp.factorization_self]
+
+noncomputable def weight (s : ℝ) (n : ℕ) : ℝ := 1 / (n : ℝ)^s
+
+lemma weight_mul (s : ℝ) (a b : ℕ) : weight s (a*b) = weight s a * weight s b := by
+  simp [weight, Real.mul_rpow, Nat.cast_nonneg, mul_comm]
+
+lemma weight_pow (s : ℝ) (p k : ℕ) : weight s (p^k) = (weight s p)^k := by
+  induction k with
+  | zero => simp [weight]
+  | succ k ih => rw [pow_succ, weight_mul, ih, pow_succ]
+
+lemma weight_lt_one {s : ℝ} (hs : 1 < s) {p : ℕ} (hp : p.Prime) :
+    weight s p < 1 := by
+  apply (div_lt_one (Real.rpow_pos_of_pos (by exact_mod_cast hp.pos) _)).mpr
+  exact Real.one_lt_rpow (by exact_mod_cast hp.one_lt) (by linarith)
+
+lemma evenGeom {x : ℝ} (hx : 0 ≤ x) (hx1 : x < 1) :
+    (∑' k : ℕ, if Even k then x^k else 0) = (1-x^2)⁻¹ := by
+  let f (k : ℕ) := if Even k then x^k else 0
+  have hsum : HasSum (fun k : ℕ => f (2*k)) (1-x^2)⁻¹ := by
+    simpa [f, pow_mul] using hasSum_geometric_of_lt_one (sq_nonneg x)
+      (show x^2 < 1 by nlinarith [mul_pos (show 0 < 1-x by linarith) (show 0 < 1+x by linarith)])
+  have hod : HasSum (fun k : ℕ => f (2*k+1)) 0 := by
+    simp [f]
+  simpa using (hsum.even_add_odd hod).tsum_eq
+
+lemma admissibleEuler {s : ℝ} (hs : 1 < s) :
+    HasProd (fun p : Nat.Primes => if p.val % 4 = 3 then (1-(weight s p)^2)⁻¹ else (1-weight s p)⁻¹)
+      (series admissible s) := by
+  let f (n : ℕ) := if admissible n then weight s n else 0
+  have hsn : s ≠ 0 := by linarith
+  have hz : f 0 = 0 := by simp [f, weight, Real.zero_rpow hsn]
+  have h1 : f 1 = 1 := by simp [f, weight, admissible]
+  have hm {a b : ℕ} (hab : a.Coprime b) : f (a*b) = f a * f b := by
+    rcases eq_or_ne a 0 with rfl | ha
+    · simp [hz]
+    rcases eq_or_ne b 0 with rfl | hb
+    · simp [hz]
+    simp only [f, admissible_mul ha hb hab, weight_mul]
+    split_ifs <;> simp_all
+  have hsum : Summable (fun n : ℕ => ‖f n‖) := by
+    apply Summable.of_nonneg_of_le (fun _ => norm_nonneg _) _ (Real.summable_one_div_nat_rpow.mpr hs)
+    intro n
+    by_cases h : admissible n
+    · change ‖if admissible n then weight s n else 0‖ ≤ 1/(n:ℝ)^s
+      rw [if_pos h, weight, Real.norm_eq_abs, abs_of_nonneg (by positivity)]
+    · change ‖if admissible n then weight s n else 0‖ ≤ 1/(n:ℝ)^s
+      rw [if_neg h, norm_zero]; positivity
+  have hp := EulerProduct.eulerProduct_hasProd h1 @hm hsum hz
+  apply hp.congr_fun
+  intro p
+  have hnon : 0 ≤ weight s p := by dsimp [weight]; positivity
+  simp only [f, admissible_prime_pow p.prop, weight_pow]
+  by_cases h : p.val % 4 = 3
+  · simp [h, evenGeom hnon (weight_lt_one hs p.prop)]
+  · simp [h, tsum_geometric_of_lt_one hnon (weight_lt_one hs p.prop)]
+
+
+lemma zetaProdWeight {s : ℝ} (hs : 1 < s) :
+    HasProd (fun p : Nat.Primes => (1-weight s p)⁻¹) (∑' m : ℕ, 1/(m:ℝ)^s) := by
+  have hsn : s ≠ 0 := by linarith
+  have hsum : Summable (fun n : ℕ => ‖weight s n‖) := by
+    simpa only [weight, Real.norm_eq_abs, abs_of_nonneg (div_nonneg zero_le_one (Real.rpow_nonneg (Nat.cast_nonneg _) _))] using
+      (show Summable (fun n : ℕ => 1/(n:ℝ)^s) from Real.summable_one_div_nat_rpow.mpr hs)
+  apply (EulerProduct.eulerProduct_hasProd (f := weight s) (by simp [weight])
+    (fun {a b} _ => weight_mul s a b) hsum (by simp [weight, Real.zero_rpow hsn])).congr_fun
+  intro p
+  rw [show (fun k : ℕ => weight s (p.val ^ k)) = (fun k : ℕ => (weight s p)^k) by
+    funext k; exact weight_pow s p k]
+  exact (tsum_geometric_of_lt_one (by dsimp [weight]; positivity) (weight_lt_one hs p.prop)).symm
+
+lemma weight_double (s : ℝ) (p : Nat.Primes) : weight (2*s) p = (weight s p)^2 := by
+  have hpos : 0 < (p.val : ℝ) := by exact_mod_cast p.prop.pos
+  simp [weight, two_mul, Real.rpow_add hpos, sq]
+
+lemma chi4ProdWeight {s : ℝ} (hs : 1 < s) :
+    HasProd (fun p : Nat.Primes => |(1 - (ZMod.χ₄ p : ℝ) * weight s p)⁻¹|)
+      ‖chi4.LFunction (s : ℂ)‖ := by
+  have hre : 1 < (s : ℂ).re := hs
+  rw [DirichletCharacter.LFunction_eq_LSeries chi4 hre]
+  apply (chi4.LSeries_eulerProduct_hasProd hre).norm.congr_fun
+  intro p
+  have hx : ((weight s p : ℝ) : ℂ) = (p.val : ℂ) ^ (-(s : ℂ)) := by
+    rw [← Complex.ofReal_neg, ← Complex.ofReal_natCast,
+      ← Complex.ofReal_cpow (Nat.cast_nonneg _), Real.rpow_neg (Nat.cast_nonneg _)]
+    simp [weight]
+  have hχ : (((ZMod.χ₄ p : ℤ) : ℝ) : ℂ) = chi4 p := by simp [chi4, MulChar.ringHomComp_apply]
+  have hv : (((1 - (ZMod.χ₄ p : ℝ) * weight s p)⁻¹ : ℝ) : ℂ) =
+      (1 - chi4 p * (p.val : ℂ)^(-(s : ℂ)))⁻¹ := by
+    rw [Complex.ofReal_inv, Complex.ofReal_sub, Complex.ofReal_mul, Complex.ofReal_one, hχ, hx]
+  rw [← hv, Complex.norm_real, Real.norm_eq_abs]
+
+lemma actualEulerComparison {s : ℝ} (hs : 1 < s) :
+    series admissible s ^ 2 ≤ 2 * (∑' m : ℕ, 1 / (m : ℝ) ^ (2*s)) *
+      ‖chi4.LFunction (s : ℂ)‖ * ∑' m : ℕ, 1 / (m : ℝ) ^ s := by
+  let l (p : Nat.Primes) := if p.val % 4 = 3 then (1-(weight s p)^2)⁻¹ else (1-weight s p)⁻¹
+  let b (p : Nat.Primes) : ℝ := if p.val = 2 then 2 else 1
+  have htwo : HasProd b 2 := by
+    apply (hasProd_ite_eq (⟨2, Nat.prime_two⟩ : Nat.Primes) (2:ℝ)).congr_fun
+    intro p
+    simp [b, Subtype.ext_iff]
+  have he : HasProd l (series admissible s) := admissibleEuler hs
+  have hright := ((htwo.mul (zetaProdWeight (s := 2*s) (by linarith))).mul
+    (chi4ProdWeight hs)).mul (zetaProdWeight hs)
+  rw [sq]
+  apply le_of_tendsto_of_tendsto' (he.mul he) hright
+  intro d
+  apply Finset.prod_le_prod
+  · intro p _
+    exact mul_self_nonneg (l p)
+  · intro p _
+    let x := weight s p
+    have hx : 0 ≤ x := by dsimp [x,weight]; positivity
+    have hx1 : x < 1 := weight_lt_one hs p.prop
+    have hb : 0 ≤ b p := by dsimp [b]; split <;> norm_num
+    have hx2 : 0 < 1-x^2 := by nlinarith [mul_pos (show 0 < 1-x by linarith) (show 0 < 1+x by linarith)]
+    change l p * l p ≤ b p * (1-weight (2*s) p)⁻¹ * |(1-(ZMod.χ₄ p : ℝ)*x)⁻¹| * (1-x)⁻¹
+    rw [weight_double]
+    calc
+      _ ≤ b p * (1-x)⁻¹ * (1-(ZMod.χ₄ p : ℝ)*x)⁻¹ * (1-x^2)⁻¹ := by
+        simpa only [l, b, x, sq] using localEulerMajorant p.val p.prop hx hx1
+      _ ≤ b p * (1-x)⁻¹ * |(1-(ZMod.χ₄ p : ℝ)*x)⁻¹| * (1-x^2)⁻¹ := by
+        gcongr
+        exact le_abs_self _
+      _ = _ := by ring
+
+lemma harmonicActual :
+    ∃ C : ℝ, 0 < C ∧ ∀ᶠ N : ℕ in atTop,
+      ∑ m ∈ ((Finset.range (N + 1)).filter admissible), (m : ℝ)⁻¹ ≤
+        C * Real.sqrt (Real.log N) := by
+  apply harmonicOfFourFactors
+  filter_upwards [self_mem_nhdsWithin] with s hs using actualEulerComparison hs
+
+end Grid604Harmonic
+
+/- The sum of the full logarithms of prime powers up to X is O(X). -/
+
+open Finset Chebyshev ArithmeticFunction
+
+namespace OMA.Grid604
+
+theorem prime_power_log_sum_linear :
+    ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ,
+      (∑ d ∈ Ioc 0 X with IsPrimePow d, Real.log (d : ℝ)) ≤ C * X := by
+  obtain ⟨B, hB⟩ := Chebyshev.psi_sub_theta_le_mul_sqrt
+  have htwo : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  refine ⟨Real.log 4 + 2 * |B| / Real.log 2, by positivity, ?_⟩
+  intro X
+  let A := Real.log X / Real.log 2
+  have hA : 0 ≤ A := div_nonneg (Real.log_natCast_nonneg _) htwo.le
+  let primeLog (d : ℕ) : ℝ := if d.Prime then Real.log d else 0
+  have hcmp (d : ℕ) (hd : d ∈ Ioc 0 X) :
+      (if IsPrimePow d then Real.log d else 0) ≤
+        primeLog d + A * (vonMangoldt d - primeLog d) := by
+    by_cases hp : d.Prime
+    · simp [primeLog, hp, hp.isPrimePow, vonMangoldt_apply_prime hp]
+    by_cases hq : IsPrimePow d
+    · simp only [hq, if_true, primeLog, hp, if_false, sub_zero, zero_add]
+      have hmin : Real.log 2 ≤ vonMangoldt d := by
+        rw [vonMangoldt_apply, if_pos hq]
+        apply Real.log_le_log (by norm_num)
+        exact_mod_cast (Nat.minFac_prime hq.ne_one).two_le
+      calc Real.log d ≤ Real.log X := Real.log_le_log (by exact_mod_cast (mem_Ioc.mp hd).1)
+            (by exact_mod_cast (mem_Ioc.mp hd).2)
+           _ = A * Real.log 2 := by dsimp [A]; field_simp
+           _ ≤ _ := mul_le_mul_of_nonneg_left hmin hA
+    · simp [primeLog, hp, hq, vonMangoldt_eq_zero_iff.mpr hq]
+  have htheta : (∑ d ∈ Ioc 0 X, primeLog d) = theta X := by
+    simp [Chebyshev.theta, sum_filter, primeLog]
+  have hpsi : (∑ d ∈ Ioc 0 X, vonMangoldt d) = psi X := by simp [Chebyshev.psi]
+  have hsum : (∑ d ∈ Ioc 0 X with IsPrimePow d, Real.log (d : ℝ)) ≤
+      theta X + A * (psi X - theta X) := by
+    rw [sum_filter, ← htheta, ← hpsi, ← sum_sub_distrib, mul_sum, ← sum_add_distrib]
+    exact sum_le_sum hcmp
+  have hx : 0 ≤ (X : ℝ) := Nat.cast_nonneg _
+  have hlog : Real.log X ≤ 2 * Real.sqrt X := by
+    linarith [Real.log_le_self (Real.sqrt_nonneg X), Real.log_sqrt hx]
+  have habs : psi X - theta X ≤ |B| * Real.sqrt X :=
+    (hB X).trans (mul_le_mul_of_nonneg_right (le_abs_self _) (Real.sqrt_nonneg _))
+  calc
+    _ ≤ theta X + A * (psi X - theta X) := hsum
+    _ ≤ Real.log 4 * X + (2 * Real.sqrt X / Real.log 2) * (|B| * Real.sqrt X) := by
+      refine add_le_add (theta_le_log4_mul_x hx) ?_
+      exact (mul_le_mul_of_nonneg_left habs hA).trans
+        (mul_le_mul_of_nonneg_right (div_le_div_of_nonneg_right hlog htwo.le) (by positivity))
+    _ = _ := by
+      ring_nf
+      rw [Real.sq_sqrt hx]
+
+end OMA.Grid604
+
+/- Strip the entire prime-power component from a sum of two squares, then sum over its complement. -/
+
+namespace OMA.Grid604Weighted
+
+open Finset Filter
+
+private abbrev admissible (n : ℕ) :=
+  ∀ q ∈ n.primeFactors, q % 4 = 3 → Even (padicValNat q n)
+
+private theorem admissible_ordCompl {n : ℕ} (hn : admissible n) (p : ℕ) :
+    admissible (ordCompl[p] n) := by
+  intro q hq hmod
+  have hpq := Nat.prime_of_mem_primeFactors hq
+  rw [← Nat.factorization_def _ hpq, Nat.factorization_ordCompl]
+  by_cases he : q = p
+  · simp [he]
+  · rw [Finsupp.erase_ne he]
+    have hqn : q ∈ n.primeFactors := by
+      have hne : n ≠ 0 := by rintro rfl; simp at hq
+      exact Nat.mem_primeFactors.mpr ⟨hpq,
+        (Nat.dvd_of_mem_primeFactors hq).trans (Nat.ordCompl_dvd n p), hne⟩
+    rw [Nat.factorization_def _ hpq]
+    exact hn q hqn hmod
+
+private theorem component_sum (n : ℕ) :
+    Real.log n = ∑ p ∈ n.primeFactors, Real.log (ordProj[p] n : ℕ) := by
+  rw [Real.log_nat_eq_sum_factorization]
+  simp [Finsupp.sum, Real.log_pow]
+
+private abbrev Index := Σ _ : ℕ, ℕ
+
+private def strip (x : Index) : Index := ⟨ordCompl[x.2] x.1, ordProj[x.2] x.1⟩
+
+private theorem strip_injective {S : Finset ℕ} :
+    Set.InjOn strip (S.sigma Nat.primeFactors) := by
+  intro ⟨m,p⟩ hmp ⟨n,q⟩ hnq he
+  have hp := (mem_sigma.mp hmp).2
+  have hq := (mem_sigma.mp hnq).2
+  have hc : ordCompl[p] m = ordCompl[q] n := congrArg (fun z : Index => z.1) he
+  have hd : ordProj[p] m = ordProj[q] n := congrArg (fun z : Index => z.2) he
+  have hmn : m = n := by
+    rw [← Nat.ordProj_mul_ordCompl_eq_self m p, hc, hd, Nat.ordProj_mul_ordCompl_eq_self]
+  have hpow {v r : ℕ} (h : r ∈ v.primeFactors) : (ordProj[r] v).minFac = r :=
+    (Nat.prime_of_mem_primeFactors h).pow_minFac (Finsupp.mem_support_iff.mp h)
+  have hpq := (hpow hp).symm.trans ((congrArg Nat.minFac hd).trans (hpow hq))
+  subst n q
+  rfl
+
+private noncomputable def admissibleSet (N : ℕ) := (range (N+1)).filter admissible
+
+private theorem component_bound (N : ℕ) :
+    ∑ n ∈ admissibleSet N, Real.log n ≤
+      ∑ m ∈ admissibleSet N, ∑ d ∈ (Ioc 0 (N/m)).filter IsPrimePow, Real.log d := by
+  classical
+  let S := admissibleSet N
+  let A : Finset Index := S.sigma Nat.primeFactors
+  let B : Finset Index := S.sigma (fun m => (Ioc 0 (N/m)).filter IsPrimePow)
+  have hsub : A.image strip ⊆ B := by
+    intro z hz
+    obtain ⟨⟨n,p⟩, hnp, rfl⟩ := mem_image.mp hz
+    obtain ⟨hn, hp⟩ := mem_sigma.mp hnp
+    obtain ⟨hN, ha⟩ := mem_filter.mp hn
+    have hle : n ≤ N := by simpa using hN
+    have hn0 := (Nat.mem_primeFactors.mp hp).2.2
+    have hcp := Nat.ordCompl_pos p hn0
+    apply mem_sigma.mpr
+    refine ⟨mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le ((Nat.ordCompl_le n p).trans hle)),
+      admissible_ordCompl ha p⟩, mem_filter.mpr ⟨mem_Ioc.mpr ⟨Nat.ordProj_pos n p, ?_⟩, ?_⟩⟩
+    · exact (Nat.le_div_iff_mul_le hcp).mpr ((Nat.ordProj_mul_ordCompl_eq_self n p).le.trans hle)
+    · exact ⟨p, n.factorization p, Nat.prime_iff.mp (Nat.prime_of_mem_primeFactors hp),
+        Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hp), rfl⟩
+  calc
+    _ = ∑ x ∈ A, Real.log (strip x).2 := by
+      rw [Finset.sum_sigma]
+      exact sum_congr rfl (fun n _ => component_sum n)
+    _ = ∑ y ∈ A.image strip, Real.log y.2 :=
+      (sum_image (f := fun y : Index => Real.log y.2) (strip_injective (S := S))).symm
+    _ ≤ ∑ y ∈ B, Real.log y.2 := sum_le_sum_of_subset_of_nonneg hsub
+      (fun y _ _ => Real.log_natCast_nonneg y.2)
+    _ = _ := Finset.sum_sigma ..
+
+theorem weighted_of_primePowers
+    (hprime : ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ,
+      (∑ d ∈ (Ioc 0 X).filter IsPrimePow, Real.log (d : ℝ)) ≤ C * X) :
+    ∃ D : ℝ, 0 < D ∧ ∀ᶠ N : ℕ in atTop,
+      let S := ((range (N + 1)).filter fun m =>
+        ∀ q ∈ m.primeFactors, q % 4 = 3 → Even (padicValNat q m))
+      (∑ m ∈ S, Real.log m) ≤ D * N * ∑ m ∈ S, (m : ℝ)⁻¹ := by
+  obtain ⟨C, hC, h⟩ := hprime
+  refine ⟨C, hC, Eventually.of_forall fun N => ?_⟩
+  change _ ≤ _ * ∑ m ∈ admissibleSet N, (m : ℝ)⁻¹
+  rw [Finset.mul_sum]
+  apply (component_bound N).trans
+  apply sum_le_sum
+  intro m _
+  calc
+    _ ≤ _ := h (N/m)
+    _ ≤ C * ((N:ℝ)/m) := mul_le_mul_of_nonneg_left Nat.cast_div_le hC.le
+    _ = _ := by ring
+
+end OMA.Grid604Weighted
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+/-- Analytic upper bound for the finite norm index in the verified quotient theorem. -/
+theorem representedNatUpTo_card_isBigO :
+    (fun N : ℕ => ((representedNatUpTo N).card : ℝ)) =O[atTop]
+      (fun N : ℕ => (N : ℝ) / (Real.log N).sqrt) := by
+  have hb := OMA.Grid89.count_asymptotic Grid604Harmonic.harmonicActual
+    (OMA.Grid604Weighted.weighted_of_primePowers OMA.Grid604.prime_power_log_sum_linear)
+  obtain ⟨C,hC⟩ := Asymptotics.isBigO_iff.mp hb
+  apply Asymptotics.isBigO_iff.mpr
+  refine ⟨C, ?_⟩
+  filter_upwards [hC] with N hN
+  have hsub : representedNatUpTo N ⊆
+      (Finset.range (N+1)).filter (fun m => ∀ q ∈ m.primeFactors,
+        q % 4 = 3 → Even (padicValNat q m)) := by
+    intro t ht
+    obtain ⟨htN,htsq⟩ := mem_representedNatUpTo.mp ht
+    exact Finset.mem_filter.mpr ⟨Finset.mem_range.mpr (by omega), Nat.eq_sq_add_sq_iff.mp htsq⟩
+  have hle : ((representedNatUpTo N).card : ℝ) ≤
+      (((Finset.range (N+1)).filter (fun m => ∀ q ∈ m.primeFactors,
+        q % 4 = 3 → Even (padicValNat q m))).card : ℝ) := by
+    exact_mod_cast Finset.card_le_card hsub
+  change ‖((representedNatUpTo N).card : ℝ)‖ ≤ C * ‖(N:ℝ)/(Real.log N).sqrt‖
+  rw [Real.norm_of_nonneg (Nat.cast_nonneg _)]
+  exact hle.trans (by simpa only [Real.norm_of_nonneg (Nat.cast_nonneg _)] using hN)
+
+end Fleet661
+
+
+namespace Fleet661
+
+open Filter Asymptotics
+
+/-- A fixed modulus depending on the desired accuracy gives exact planar masks
+of cardinalities n and floor(n/H) for every sufficiently large n. -/
+theorem unequal_planar_masks_fixed_imbalance :
+    ∀ ε : ℝ, 0 < ε → ∃ H : ℕ, 0 < H ∧ ∀ᶠ n : ℕ in atTop,
+      ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)), A.card = n ∧ B.card = n/H ∧
+        Disjoint A B ∧ ((Erdos661.crossDistanceSet A B).card : ℝ) ≤
+          ε*((n:ℝ)/(Real.log (n:ℝ)).sqrt) := by
+  classical
+  obtain ⟨C,hC,bound⟩ := representedNatUpTo_card_isBigO.exists_nonneg
+  obtain ⟨N,hN⟩ := eventually_atTop.mp bound.bound
+  intro ε hε
+  obtain ⟨mp,_,_,hRep,hRatio⟩ := exists_split_squarefree_normZeroResidues_ratio_gt
+    (16*(C+1)/ε)
+  let M : ℕ := mp
+  have hM : 0 < M := mp.property
+  let : NeZero M := ⟨hM.ne'⟩
+  let H : ℕ := (normZeroResidues (ZMod M)).card-1
+  have hRatio' : 16*(C+1)/ε < (H:ℝ)/(M:ℝ) := hRatio
+  have hMR : (0:ℝ) < M := by exact_mod_cast hM
+  have hbudget := unequal_palette_real_ratio_budget hε hMR hRatio'
+  have hHR : (0:ℝ) < H := by
+    by_contra! hneg
+    have hz := div_nonpos_of_nonpos_of_nonneg hneg hMR.le
+    have hpos : 0 < 16*(C+1)/ε := by positivity
+    linarith
+  have hH : 0 < H := by exact_mod_cast hHR
+  refine ⟨H,hH,?_⟩
+  filter_upwards [eventually_ge_atTop (H^2),eventually_ge_atTop (H*N),
+    eventually_ge_atTop (H*2),eventually_ge_atTop (2:ℕ)] with n hHn hHN hH2 hn
+  let T := (n/H).sqrt+1
+  let X := 2*M*T^2
+  have hlarge := interpolation_color_card_lower H n T hH rfl
+  have hsmall : n/H ≤ T^2 := (Nat.lt_succ_sqrt' (n/H)).le
+  have hcap := interpolation_color_card_upper H n T hH hHn rfl
+  have hNX := interpolation_count_threshold H M n T X N hH hM hHN rfl rfl
+  have h2X := interpolation_count_threshold H M n T X 2 hH hM hH2 rfl rfl
+  have hXX := interpolation_n_le_X_sq H M n T X hH hM hHn rfl rfl
+  have hlogs := sqrt_log_le_two_mul_sqrt_log_of_le_sq n X hn hXX
+  have hsn : 0 < Real.sqrt (Real.log (n:ℝ)) :=
+    Real.sqrt_pos.mpr (Real.log_pos (by exact_mod_cast (show 1 < n by omega)))
+  have hsX : 0 < Real.sqrt (Real.log (X:ℝ)) :=
+    Real.sqrt_pos.mpr (Real.log_pos (by exact_mod_cast (show 1 < X by omega)))
+  have hSXN : H*X ≤ 8*M*n := by
+    calc
+      H*X = 2*M*(H*T^2) := by dsimp [X]; ring
+      _ ≤ 2*M*(4*n) := Nat.mul_le_mul_left _ hcap
+      _ = _ := by ring
+  have hSXR : (H:ℝ)*(X:ℝ) ≤ 8*(M:ℝ)*(n:ℝ) := by exact_mod_cast hSXN
+  have hanalytic : ((representedNatUpTo X).card : ℝ) ≤ C*((X:ℝ)/(Real.log (X:ℝ)).sqrt) := by
+    have hx := hN X hNX
+    simpa only [Real.norm_of_nonneg (Nat.cast_nonneg _),
+      Real.norm_of_nonneg (div_nonneg (Nat.cast_nonneg X) hsX.le)] using hx
+  obtain ⟨A,B,ha,hb,hd,hpal⟩ := exists_unequal_normZero_plane_colors M T hRep
+  apply exists_plane_colors_of_card_le (A:=A) (B:=B) (n:=n) (m:=n/H)
+  · exact ha.symm ▸ hlarge
+  · exact hb.symm ▸ hsmall
+  · exact hd
+  · have hpalR : ((Erdos661.crossDistanceSet A B).card : ℝ) ≤
+        ((representedNatUpTo X).card : ℝ) := by exact_mod_cast hpal
+    exact hpalR.trans (hanalytic.trans (unequal_palette_interpolation_real hC hε hHR hMR.le
+      (Nat.cast_nonneg n) (Nat.cast_nonneg X) hsn hsX hlogs hSXR hbudget))
+
+/-- Given any prescribed divergence h(n) to infinity, there are, for every
+large n at every fixed positive accuracy, disjoint n- and floor(n/h(n))-point
+planar sets beating the classical scale of the larger color. -/
+theorem unequal_planar_masks_any_divergent_imbalance (h : ℕ → ℕ)
+    (hh : Tendsto h atTop atTop) :
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n : ℕ in atTop,
+      ∃ A B : Finset (EuclideanSpace ℝ (Fin 2)), A.card = n ∧ B.card = n/(h n) ∧
+        Disjoint A B ∧ ((Erdos661.crossDistanceSet A B).card : ℝ) ≤
+          ε*((n:ℝ)/(Real.log (n:ℝ)).sqrt) :=
+  exists_plane_colors_variable_imbalance (fun n : ℕ => (n:ℝ)/(Real.log (n:ℝ)).sqrt)
+    h hh unequal_planar_masks_fixed_imbalance
 
 end Fleet661
