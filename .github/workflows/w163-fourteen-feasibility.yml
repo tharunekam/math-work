@@ -1,0 +1,76 @@
+name: W163 fourteen-point near-direction rigidity
+on:
+  push:
+    branches: [research/math-fleet/w163-support-fourteen-feasibility]
+    paths:
+      - '.github/workflows/w163-fourteen-feasibility.yml'
+      - 'research/math-fleet/workers/w163/affine/fourteen-feasibility/**'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163/affine/fourteen-feasibility
+            research/lefttosolve/mo-455291/solution/checker
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Verify research arithmetic and exact audits
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          root=research/math-fleet/workers/w163/affine/fourteen-feasibility
+          git rev-parse HEAD > results/research-commit.txt
+          elan toolchain install leanprover/lean4:v4.33.1
+          elan run leanprover/lean4:v4.33.1 lean --version | tee results/lean-version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' results/lean-version.txt
+          sha256sum "$root/TwoOutliers.lean" "$root/audit.mjs" "$root/structured.mjs" "$root/FOURTEEN.md" "$root/UNIQUE_DIRECTION.md" > results/sources.sha256
+          rc=0
+          elan run leanprover/lean4:v4.33.1 lean -j1 "$root/TwoOutliers.lean" > results/lean.stdout 2> results/lean.stderr || rc=$?
+          echo "$rc" > results/lean.exit
+          cat results/lean.stdout results/lean.stderr
+          rc=0
+          node "$root/audit.mjs" > results/audit.stdout 2> results/audit.stderr || rc=$?
+          echo "$rc" > results/audit.exit
+          cat results/audit.stdout results/audit.stderr
+          rc=0
+          node "$root/structured.mjs" > results/structured.stdout 2> results/structured.stderr || rc=$?
+          echo "$rc" > results/structured.exit
+          cat results/structured.stdout results/structured.stderr
+          python3 - <<'PY'
+          from pathlib import Path
+          import re,json
+          p=Path("results")
+          allowed={"propext","Classical.choice","Quot.sound"}
+          for name in ("lean","audit","structured"):
+              assert (p/(name+".exit")).read_text().strip()=="0",name
+          seen=[]
+          for line in (p/"lean.stdout").read_text().splitlines():
+              if "does not depend on any axioms" in line:
+                  seen.append(line)
+              elif "depends on axioms:" in line:
+                  m=re.search(r"depends on axioms: \[([^\]]*)\]$",line)
+                  assert m and set(m.group(1).split(", "))<=allowed,line
+                  seen.append(line)
+          assert len(seen)==6,seen
+          assert json.loads((p/"audit.stdout").read_text())=={"sets":2370,"rigidityPairs":0,"fullDependencies":40,"rankChecks":2370,"nontrivialCircuitSets":40}
+          assert json.loads((p/"structured.stdout").read_text())=={"tests":240,"positive":120,"excluded":120,"rigidity":581}
+          print("Research arithmetic and independent rank audits passed; not a root checker.")
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-fourteen-feasibility-research
+          path: results/
+          if-no-files-found: warn
