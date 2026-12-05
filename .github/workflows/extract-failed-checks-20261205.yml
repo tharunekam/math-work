@@ -1,0 +1,49 @@
+name: Extract original W405 and W386 failed checker diagnostics
+on:
+  push:
+    branches: [verification/failed-checks-20261205]
+    paths:
+      - 'research/math-fleet/receipt-tools/failed-checks-20261205/**'
+      - '.github/workflows/extract-failed-checks-20261205.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: extract-failed-checks-20261205
+  cancel-in-progress: false
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Read the exact diagnostic source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/receipt-tools/failed-checks-20261205
+      - name: Verify and extract the three original failed archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/receipt-tools/failed-checks-20261205/extract.py "$PWD/diagnostics"
+      - name: Record source and result digests
+        if: always()
+        run: |
+          mkdir -p diagnostics
+          cp -a research/math-fleet/receipt-tools/failed-checks-20261205 diagnostics/diagnostic-source
+          printf '%s\n' "${{ github.sha }}" > diagnostics/diagnostic-source-commit.txt
+          cd diagnostics
+          python3 - <<'PY'
+          import hashlib
+          from pathlib import Path
+          paths=sorted(p for p in Path('.').rglob('*') if p.is_file() and p.name!='SHA256SUMS')
+          Path('SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+str(p)+'\n' for p in paths))
+          PY
+      - name: Retain the originals and full extracted diagnostics
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: original-failure-diagnostics-${{ github.sha }}-${{ github.run_attempt }}
+          path: diagnostics/
+          retention-days: 30
+          if-no-files-found: error
