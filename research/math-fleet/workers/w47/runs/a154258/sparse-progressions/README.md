@@ -1,0 +1,9 @@
+# Direct search along three large residue classes
+
+Tested 9,219 distinct inputs in three finite progressions, each with step 6,469,693,230 and 3,073 consecutive indices. The first progression is centered on 36,930,553,345,551, McNeil's counterexample to the related prime–Fibonacci–even-Lucas conjecture A154421. The other two lift the two minimum-count residues from the earlier 1.14 million-input wheel search into the neighborhood of 100 trillion. None of these 9,219 inputs refutes A154258. Each has an explicit pair of admissible indices and an odd prime whose full recursive Lucas primality certificate is included here.
+
+The three minimum counts of distinct prime summands were 35, 16 and 24. The minima occurred at 31,709,510,908,941, 95,368,406,741,622 and 93,494,308,313,363. The Lucas counterexample itself has 70 distinct A154258 prime summands across 73 admissible index pairs. Independent trial division of every eligible residual at each minimum and anchor reproduced their exact counts. No minimum over intervening integers is asserted.
+
+Run `node verify.mjs` to check all 29,430 primality nodes and 9,219 exact representations from the committed data. For each certified n>2 and each prime q dividing n−1, the checker verifies a base a with a^(n−1)=1 modulo n and gcd(a^((n−1)/q)−1,n)=1, together with the complete factorization of n−1 into previously proved primes. For any prime divisor l of n this forces every prime power in n−1 to divide l−1, by orders modulo l. Thus l≥n. The program uses exact integer modular arithmetic. Run `node search.mjs` to repeat the screening, counts and independent minimum checks.
+
+The sibling statement and its separate refutation are recorded at https://www.lefttosolve.com/p/oeis-a154421 . The earlier wheel minima are in the W47 height-beam directory.
