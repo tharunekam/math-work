@@ -196,8 +196,8 @@ theorem oddCofaceMinimumStar {n m : ℕ} (M : Finset (Finset (Fin m)))
       apply Finset.card_le_card
       intro x hx
       obtain ⟨hxo, hrx⟩ := Finset.mem_filter.mp hx
-      exact Finset.mem_erase.mpr ⟨fun h => hrx (h ▸ hrq),
-        Finset.mem_erase.mpr ⟨fun h => hrx (h ▸ hrt), hxo⟩⟩
+      exact Finset.mem_erase.mpr ⟨fun h => hrx (h.symm ▸ hrq),
+        Finset.mem_erase.mpr ⟨fun h => hrx (h.symm ▸ hrt), hxo⟩⟩
     have hq' : q ∈ O.erase t := Finset.mem_erase.mpr ⟨hqt, hq⟩
     rw [Finset.card_erase_of_mem hq', Finset.card_erase_of_mem ht] at hupper
     change (oddCofaces n M).card - 1 - 1 ≥ outside.card at hupper
@@ -206,7 +206,7 @@ theorem oddCofaceMinimumStar {n m : ℕ} (M : Finset (Finset (Fin m)))
   · intro u hu
     exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, (Finset.mem_filter.mp hu).2.1, hall u hu⟩
   · let extVerts := (Finset.univ : Finset (Fin m)) \ r
-    have hsub : Finset.univ.filter (fun t => t.card = n + 1 ∧ r ⊆ t) ⊆
+    have hsub : Finset.univ.filter (fun t : Finset (Fin m) => t.card = n + 1 ∧ r ⊆ t) ⊆
         extVerts.image (fun v => insert v r) := by
       intro u hu
       obtain ⟨huc, hru⟩ := (Finset.mem_filter.mp hu).2
