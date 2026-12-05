@@ -55,9 +55,9 @@ def literal(value):
     return left + ','.join(map(literal,value)) + right
 
 
-def render(packet, source, receipt):
+def render(packet, source, receipt, *, prepared=None):
     root = Path(__file__).resolve().parents[1]
-    rootid, database = build(packet)
+    rootid, database = build(packet) if prepared is None else prepared
     parts = ['import OMAReductions.R_Erdos64_erdos_64_R4_H1_R1_H1_R1\nimport Mathlib',
         '/-!\n# Eight-cycles in square-free four-regular graphs of order at most twenty\n\n'
         'Start from one named vertex and saturate a chosen vertex in each partial graph. '
