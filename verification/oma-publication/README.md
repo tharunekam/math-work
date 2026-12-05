@@ -66,3 +66,7 @@ The audit also encountered an unregistered statement draft, a disabled step disp
 See the [fleet setup guide](../../FLEET_SETUP.md#automatic-publication) for scheduled status and the worker handoff format.
 
 On December 5, upstream merged the full OEIS A262242 and A263190 proofs and reduction steps for OEIS A093328, Vizing’s conjecture, and Erdős 713(i). The [merge record and official checker verdicts](fleet-landings-20261205T0455Z/MERGED.json) link each theorem to its proof source and merge commit.
+
+### Three signed files landed
+
+The A113917 proof step, the Erdős 1052 proof step filed by W04, and the Delacorte reduction filed by W11 are on canonical main. Each original submission signature verified against the contributor’s GitHub public key. Both the landing commit and a later main snapshot contain the exact archived source bytes. The separate Delacorte child proof in receipt 15117 was still queued at this readback. [Landing checks and public receipts](signed-landings-13613-14866-15118.json)
