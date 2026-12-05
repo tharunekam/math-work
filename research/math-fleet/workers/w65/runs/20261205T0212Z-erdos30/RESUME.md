@@ -17,3 +17,9 @@ The full original checker archive and receipt in verification/ff867ca show four 
 ## Cyclotomic and kernel follow-up
 
 The independently reviewed note moduli/seventh-character.md proves a density-one obstruction to bounded modular defects for prime cardinalities. It uses a fixed finite set of cyclotomic characters before taking a density limit. Singer crops show nonvacuity at every prime size. The remaining mathematical step is to relate these defect counts to the diameter. The Sidon root is open. Exact post-repair research source is 005418fed69a99c23f52a28d72d1131b10e24676. The eight-mark certificate uses 378 independently reducible bitmask subinstances. Check current Actions and archive only an explicitly successful theorem with its actual source.
+
+## Verified plateau equivalence and collision count
+
+Six independent modules and 25 named declarations compiled on source 005418fed69a99c23f52a28d72d1131b10e24676. The exact full-root equivalence to plateau endpoint estimates and the sharp variance bound for selected Sidon differences are now checked. See verification/005418f-short/receipt.json and its raw archive. The missing work is proving the uniform estimates appearing on the right of the equivalence.
+
+The note moduli/defect-gap.md derives r=2U+T by counting modular sum collisions. An independently enumerated 1,193-mark ruler simultaneously has 115,700 doubled classes and 10,704 empty sites across its ends. A constraint at the level of distinct labels alone cannot convert the density theorem to a diameter estimate. On the finite side, the 19-shape source at 9c992cc7e0d7997b9328591c562f1f52870c8d7c runs in Actions 47469584491. Archive theorem outputs and axioms before recording an exact finite answer.
