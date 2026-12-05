@@ -1,0 +1,13 @@
+# The critical grid bound is sharp with a prescribed multiplicity pattern
+
+Write \(q=|F|\). The verified grid theorem gives a nonzero point where every prescribed linear form avoids \(1\) when there are \(2(q-1)\) forms and their kernels cover the plane. One additional form can cover the punctured plane, even when its coefficient directions have the multiplicities of the first \(2q-1\) powers of a primitive quadratic-field element.
+
+Take \(B=\{(1,t):t\in F\}\cup\{(t,1):t\in F\}\). Its two lines meet only at \((1,1)\), so \(|B|=2q-1\). For a nonzero \((x,y)\) and any \(c\in F\), the equation \(z_1x+z_2y=c\) has a solution in \(B\). When \(x\ne0\) one can use \(((c-y)/x,1)\), and when \(y\ne0\) one can use \((1,(c-x)/y)\). This proves both the cover by level-one sets and the cover by kernels, with the origin included in all kernels.
+
+For a nonzero direction \((x,y)\), a scalar \(t\) places \((tx,ty)\) in \(B\) precisely when it equals the reciprocal of one of the nonzero coordinates. Thus each coordinate axis and the diagonal give one vector, and the other \(q-2\) projective directions give two. In a quadratic extension the powers of a primitive element cycle through \(q+1\) projective directions. The first \(2q-1\) powers also have three singleton directions and \(q-2\) double directions. An invertible linear change of coordinates can match any two ordered triples of distinct directions: use the first two directions as a basis and rescale the basis vectors to put the third on the diagonal.
+
+This example identifies the information lost when one records just the projective directions and their multiplicities. Consecutive powers impose the further condition that the two vectors on every repeated direction differ by the same scalar \(g^{q+1}\), fixing the order along the powers. The example supplies no upper bound on the gap in a Bose ruler.
+
+## Earlier polynomial-method result
+
+George Shakan proved a gap of length at least \(2p/|A|-2\) in some dilation of every set \(A\subset\mathbb F_p\) with \(|A|>1\). His paper asks about an arbitrarily large constant factor when \(|A|\) is of order \(\sqrt p\). In a separate discussion he identifies the analogous Bose–Chowla bound and a polynomial proof. Substituting \(q^2-1\) for the cyclic order and \(q\) for the number of marks gives a rounded bound of \(2q-2\) when \(q>2\). The grid calculation gives this bound for every quadratic Bose generator. Shakan's discussion does not specify whether the generator is fixed. [Published paper](https://doi.org/10.1137/20M1335030) · [Author's preprint](https://arxiv.org/abs/2004.14828) · [Author's discussion](https://blog.georgeshakan.com/a-large-gap-in-a-dilate-of-a-set/)

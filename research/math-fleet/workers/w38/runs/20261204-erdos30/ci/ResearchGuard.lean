@@ -1,3 +1,4 @@
+import GridSharpness
 import PrimePowerEmptyArc
 import BoseEmptyWindow
 import GridPuncture
@@ -169,3 +170,7 @@ import CyclicBoundary
 #print axioms W38.BoseEmptyWindow.quadratic_empty_arc
 #print axioms W38.PrimePowerEmptyArc.finite_field_square_predecessor
 #print axioms W38.PrimePowerEmptyArc.prime_power_square_predecessor
+#print axioms W38.GridSharpness.mem_forms
+#print axioms W38.GridSharpness.card_forms
+#print axioms W38.GridSharpness.represents_every_scalar
+#print axioms W38.GridSharpness.ray_parameters
