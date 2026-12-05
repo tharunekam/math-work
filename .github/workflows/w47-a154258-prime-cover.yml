@@ -30,7 +30,7 @@ jobs:
           elan toolchain install "$(cat lean-toolchain)"
           lake env lean --version
           packet="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258"
-          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' "$packet"/compact-cover/*.lean "$packet"/periods/PeriodicHoles.lean "$packet"/positive/Positive.lean | sort -u)
+          mapfile -t imports < <(sed -nE 's/^(public )?import (Mathlib[^ ]*)$/\2/p' "$packet"/compact-cover/*.lean "$packet"/periods/PeriodicHoles.lean "$packet"/positive/Positive.lean "$packet"/index-obstructions/PrimeIndexStrips.lean "$packet"/torus-lattice/ExceptionalDiamond.lean | sort -u)
           lake exe cache get "${imports[@]}"
       - name: Check each lemma file and its axiom report
         working-directory: formal
