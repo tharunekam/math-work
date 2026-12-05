@@ -1,5 +1,6 @@
 import FormalConjecturesForMathlib.Combinatorics.Basic
 import Mathlib.Data.List.Nodup
+import Mathlib.Data.Nat.Bitwise
 import Mathlib.Data.Finset.Card
 
 namespace W91.SortedSidonCertificate
@@ -51,11 +52,8 @@ def pairSum (p : ℕ × ℕ) : ℕ := p.1 + p.2
 def check (xs : List ℕ) : Bool :=
   increasing (((orderedPairs xs).map pairSum).mergeSort (fun a b => decide (a ≤ b)))
 
-theorem sidon_of_check {xs : List ℕ} (h : check xs = true) :
+private theorem sidon_of_pair_nodup {xs : List ℕ} (hs' : ((orderedPairs xs).map pairSum).Nodup) :
     IsSidon (xs.toFinset : Set ℕ) := by
-  have hs : (((orderedPairs xs).map pairSum).mergeSort (fun a b => decide (a ≤ b))).Nodup :=
-    nodup_of_increasing h
-  have hs' : ((orderedPairs xs).map pairSum).Nodup := List.nodup_mergeSort.mp hs
   rw [Set.isSidon_iff_le]
   intro a ha b hb c hc d hd hab hcd he
   have hp : (a,b) ∈ orderedPairs xs := ordered_mem (by simpa using ha) (by simpa using hb) hab
@@ -63,10 +61,54 @@ theorem sidon_of_check {xs : List ℕ} (h : check xs = true) :
   have heq : (a,b) = (c,d) := List.inj_on_of_nodup_map hs' hp hq he
   exact ⟨congrArg Prod.fst heq, congrArg Prod.snd heq⟩
 
-theorem interval_of_checks (xs : List ℕ) (N : ℕ)
+theorem sidon_of_check {xs : List ℕ} (h : check xs = true) :
+    IsSidon (xs.toFinset : Set ℕ) := by
+  have hs : (((orderedPairs xs).map pairSum).mergeSort (fun a b => decide (a ≤ b))).Nodup :=
+    nodup_of_increasing h
+  exact sidon_of_pair_nodup (List.nodup_mergeSort.mp hs)
+
+/-- A set bit records a previously seen unordered pair sum. All recursive calls
+consume one list cell, and the kernel directly reduces the Nat bit operations. -/
+def fresh (seen : ℕ) : List ℕ → Bool
+  | [] => true
+  | a :: rest =>
+    if seen.testBit a then false else fresh (seen ||| (1 <<< a)) rest
+
+private theorem fresh_spec (xs : List ℕ) (seen : ℕ) (h : fresh seen xs = true) :
+    xs.Nodup ∧ ∀ n ∈ xs, seen.testBit n = false := by
+  induction xs generalizing seen with
+  | nil => simp
+  | cons a rest ih =>
+    cases ha : seen.testBit a with
+    | true => simp [fresh, ha] at h
+    | false =>
+      have tail : fresh (seen ||| (1 <<< a)) rest = true := by simpa [fresh, ha] using h
+      obtain ⟨hn, off⟩ := ih _ tail
+      have bits {j : ℕ} (hj : j ∈ rest) :
+          seen.testBit j = false ∧ (1 <<< a : ℕ).testBit j = false := by
+        apply Bool.or_eq_false_iff.mp
+        simpa only [Nat.testBit_or] using off j hj
+      refine ⟨List.nodup_cons.mpr ⟨?_, hn⟩, ?_⟩
+      · intro hm
+        have positive : (1 <<< a : ℕ).testBit a = true := by
+          rw [Nat.one_shiftLeft, Nat.testBit_two_pow_self]
+        have impossible : true = false := positive.symm.trans (bits hm).2
+        cases impossible
+      · intro j hj
+        rcases List.mem_cons.mp hj with rfl | hj
+        · exact ha
+        · exact (bits hj).1
+
+def bitmapCheck (xs : List ℕ) : Bool := fresh 0 ((orderedPairs xs).map pairSum)
+
+theorem sidon_of_bitmap {xs : List ℕ} (h : bitmapCheck xs = true) :
+    IsSidon (xs.toFinset : Set ℕ) :=
+  sidon_of_pair_nodup (fresh_spec _ 0 h).1
+
+private theorem interval_of_sidon (xs : List ℕ) (N : ℕ)
     (hi : increasing xs = true)
     (hb : xs.all (fun a => decide (1 ≤ a ∧ a ≤ N)) = true)
-    (hs : check xs = true) :
+    (hs : IsSidon (xs.toFinset : Set ℕ)) :
     xs.length ≤ (Finset.Icc 1 N : Finset ℕ).maxSidonSubsetCard := by
   have sub : xs.toFinset ⊆ Finset.Icc 1 N := by
     intro a ha
@@ -75,6 +117,20 @@ theorem interval_of_checks (xs : List ℕ) (N : ℕ)
   rw [← List.toFinset_card_of_nodup (nodup_of_increasing hi)]
   unfold Finset.maxSidonSubsetCard
   exact Finset.le_sup (f := Finset.card)
-    (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr sub, sidon_of_check hs⟩)
+    (Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr sub, hs⟩)
+
+theorem interval_of_checks (xs : List ℕ) (N : ℕ)
+    (hi : increasing xs = true)
+    (hb : xs.all (fun a => decide (1 ≤ a ∧ a ≤ N)) = true)
+    (hs : check xs = true) :
+    xs.length ≤ (Finset.Icc 1 N : Finset ℕ).maxSidonSubsetCard :=
+  interval_of_sidon xs N hi hb (sidon_of_check hs)
+
+theorem interval_of_bitmap (xs : List ℕ) (N : ℕ)
+    (hi : increasing xs = true)
+    (hb : xs.all (fun a => decide (1 ≤ a ∧ a ≤ N)) = true)
+    (hs : bitmapCheck xs = true) :
+    xs.length ≤ (Finset.Icc 1 N : Finset ℕ).maxSidonSubsetCard :=
+  interval_of_sidon xs N hi hb (sidon_of_bitmap hs)
 
 end W91.SortedSidonCertificate
