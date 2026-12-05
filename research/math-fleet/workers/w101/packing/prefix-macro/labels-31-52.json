@@ -1,0 +1,61 @@
+{
+  "problem": "mo-314229.R1.H2",
+  "scope": "Every square tiled by distinct oblong labels at most 52 must contain a label at most 30. The earlier interval certificate exhausts all inventories with minimum at least 32. The new scan and geometry replay exhausts every remaining inventory with minimum exactly 31.",
+  "source": "301df737780962044d9ccbeca365f2b953848aef",
+  "previous_exclusion": "61a9b1ef28c30605b35f4c56c3b05af581e7dc0a",
+  "arithmetic_lean": "13e5a29e4ed85f2617fc1c297d7075b525b18d2e",
+  "arithmetic_checker": "e8e1ae048caf672054796252052afdda24aa3636",
+  "runtime": {
+    "python": "3.12.16",
+    "scipy": "1.17.0",
+    "compiler": "GCC 14.2.0"
+  },
+  "replay": [
+    "cd research/math-fleet/workers/w101/packing/prefix-macro",
+    "g++ -std=c++20 -O3 -pipe fixed_square.cpp -o fixed_square",
+    "OPENBLAS_NUM_THREADS=1 python3 scan_interval.py 31 52 ./fixed_square --budgets 75000 500000 3500000 --certificates scan-certificates.json"
+  ],
+  "scope_of_weights": "LP finds candidate separating weights. An independent exact integer knapsack over every legal scan verifies the upper bound, and an integer dot product verifies strict separation.",
+  "interval": [
+    31,
+    52
+  ],
+  "minimum_required": 31,
+  "scan_counts": {
+    "square_area": 7458,
+    "full_lines_fit": 5162,
+    "fewer_than_two_counts": 2637,
+    "strip_total_out_of_range": 113,
+    "passes": 2412
+  },
+  "separation_results": {
+    "impossible": 2336,
+    "no_separator_found": 76
+  },
+  "exact_certificates_sha256": "05e07e5b8ed9f6008d93e926c95134c072bcf4e72333c1f3d88cbad6247026e5",
+  "geometry": [
+    {
+      "budget": 75000,
+      "tested": 76,
+      "visits": 4611616,
+      "unresolved": 60,
+      "remaining_sha256": "34a0e73438e64cc873d05caf6dfebb19b73d8d1b30ec96edf56ff43d9e0306a7"
+    },
+    {
+      "budget": 500000,
+      "tested": 60,
+      "visits": 25898042,
+      "unresolved": 20,
+      "remaining_sha256": "6bdf1f7eb131b44d76755e950f91b9db971089e28e70a53d16c4f0e00d261931"
+    },
+    {
+      "budget": 3500000,
+      "tested": 20,
+      "visits": 16704705,
+      "unresolved": 0,
+      "remaining_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  ],
+  "witnesses": [],
+  "unresolved": []
+}
