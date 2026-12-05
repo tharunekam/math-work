@@ -10,6 +10,8 @@ open OMA.S_erdos_132 (pairMultiplicity rareDistances)
 
 def sites : Finset Site := ([(0,0),(1,-1),(-2,-1),(1,0),(-1,0),(-2,-2),(0,-2),(-1,-3),(-2,-3),(-1,-2)] : List Site).toFinset
 
+set_option maxRecDepth 100000 in
+set_option maxHeartbeats 12000000 in
 theorem count_table : sites.card=10 ∧ labels sites={1,3,4,7,9} ∧ rareLabels sites={3,4,9} ∧
     frequency sites 1=13 ∧ frequency sites 3=9 ∧ frequency sites 4=8 ∧
     frequency sites 7=12 ∧ frequency sites 9=3 := by decide
@@ -22,7 +24,7 @@ theorem exact_profile :
     pairMultiplicity (physical sites) (lengthOf 9)=3 := by
   obtain ⟨n,l,r,_,_,_,p,q⟩ := count_table
   rw [physical_lengths,physical_rare,physical_frequency,physical_frequency,l,r,p,q]
-  simpa [physical,n]
+  simp [physical,n]
 
 /-- Among the five actual distances only the diameter exceeds √7. The √7 class has
 twelve unordered pairs on ten sites. -/

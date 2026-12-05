@@ -53,7 +53,7 @@ theorem core {A : Finset Plane} {m c : Nat} (hm : 1 ≤ m)
     (sites : A.card=2*m+1) (wide : m+c ≤ (spectrum A).card)
     (few : (rareDistances A).card ≤ c+1) :
     ∃ d ∈ rareDistances A, ∃ B ⊆ A,
-      B.card=2*m+1-(m+2)/(c+1) ∧ d∉spectrum B ∧ (spectrum B).card<m+c := by
+      B.card=2*m+1-(m+2)/(c+1) ∧ d∉spectrum B ∧ (spectrum B).card < m + c := by
   classical
   obtain ⟨width,number,mass⟩ := boundary_mass hm sites wide few
   have inhabited : (rareDistances A).Nonempty := card_pos.mp (by omega)
