@@ -1,0 +1,9 @@
+# Integer planar witnesses for the 48 deletion cases
+
+For each case H1, H2 or H3 and each omitted index 0 through 15, `points.json` gives fifteen integer points, ordered by increasing abscissa. Every surviving prescribed turn has the required sign. Each list has a negative five-chain, and hence a five-point cap. It avoids a positive five-chain, a negative six-chain, and opposite chains sharing endpoints of lengths 4 and 4 or 3 and 5, respectively.
+
+The construction joins two sets with a connecting slope above or below all slopes internal to either set. With a high connecting slope the longest cup crossing the cut has the length of the longest cup on the left plus one, and the longest cap has the length of the longest cap on the right plus one. A low connecting slope interchanges the roles of the sides. This gives a short recurrence for generating candidate templates. The computation retains one representative per pair of extremal lengths and word of consecutive turns. An exact determinant check verifies each retained final witness independently of the search recurrence.
+
+With equally spaced abscissas the search finds representatives for 39 of the 48 labelled restrictions. Projecting the templates along directions between successive pairwise tie directions and reordering by the new abscissa also realizes the other nine. The resulting 48 records use 14 distinct lists of coordinates.
+
+Run `python construction/planar.py`, then `python construction/project_planar.py` to regenerate the coordinates. Only the Python standard library is required. All determinant comparisons and all projection directions use exact arithmetic. These are witnesses to the specified fifteen-point restrictions of the exact six-sign cases in canonical reduction blob `6ee7e934cee53abdc36a93a639a413d5b4a1d15b`.
