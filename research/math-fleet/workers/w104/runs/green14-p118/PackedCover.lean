@@ -45,7 +45,8 @@ theorem cover_sound {w r b : Nat} {c : Nat → Bool} (tree : CubeCover) (known :
   induction tree generalizing known with
   | leaf l => exact ⟨l, leaf_sound ok real⟩
   | split p red blue ihr ihb =>
-    obtain ⟨tr,fa⟩ := Bool.and_eq_true.mp ok
+    rw [covers, Bool.and_eq_true] at ok
+    obtain ⟨tr,fa⟩ := ok
     have next := paint_realizes (w := 1) (l := 0) (by decide) real p
     cases he : c p.val with
     | true =>
