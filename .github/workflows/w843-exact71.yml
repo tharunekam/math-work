@@ -70,6 +70,8 @@ jobs:
           report="$PWD/results/progressions"
           node "$src/four-times-prime.mjs" | cmp - "$src/four-times-prime.json"
           node "$src/wheel-components.mjs" | cmp - "$src/wheel-components.json"
+          node "$src/packet-transfer.mjs" | cmp - "$src/packet-transfer.json"
+          node "$src/admissible-components/verify.mjs" | cmp - "$src/admissible-components/upper-replay.json"
           cd formal
           lake env python3 -I "$src/check_progressions.py" "$src" "$report"
       - name: Replay integer evidence, generate exact Lean, and compile every dependency

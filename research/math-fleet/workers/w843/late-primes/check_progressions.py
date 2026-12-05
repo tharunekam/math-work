@@ -24,7 +24,9 @@ def main():
             "survivor_pair_at_four_times", "next_prime_bound_four_times"]),
         "WheelComponent": ("Fleet687.Progression", ["survivor_diameter_of_block", "survivor_diameter_six_times",
             "next_prime_bound_six_times"]),
-        "PacketTransfer": ("Fleet687.Progression", ["translate_sieve_packet", "next_prime_bound_of_packet"]),
+        "PacketTransfer": ("Fleet687.Progression", ["affine_row_surjective", "translate_sieve_packet", "next_prime_bound_of_packet"]),
+        "WheelBounds": ("Fleet687.Progression", ["wheel_block_in_sieve", "next_prime_bound_of_wheel",
+            "width_three", "width_four", "next_prime_bound_eight_times", "next_prime_bound_ten_times"]),
     }
     for name, (namespace, theorems) in modules.items():
         source, artifact = src / (name+".lean"), report / (name+".olean")

@@ -6,7 +6,7 @@ import Mathlib.Data.Nat.ChineseRemainder
 namespace Fleet687.Progression
 
 /-- A full period with coprime stride reaches every target residue, from every offset. -/
-private theorem affine_row_surjective {M step : ℕ} (positive : 0 < M) (cop : M.Coprime step)
+theorem affine_row_surjective {M step : ℕ} (positive : 0 < M) (cop : M.Coprime step)
     (u target shift : ℕ) :
     ∃ j : ℕ, 1 ≤ j ∧ j ≤ M ∧ u+step*(j+shift) ≡ target [MOD M] := by
   let row (i : Fin M) : Fin M := ⟨(u+(i.val+shift)*step)%M, Nat.mod_lt _ positive⟩
@@ -107,6 +107,7 @@ theorem next_prime_bound_of_packet {x z p width : ℕ} {S : Finset ℕ} (two : 2
     (show 0 < 2*p by omega) gap aligned wall u v hu hv (by omega)
   omega
 
+#print axioms affine_row_surjective
 #print axioms translate_sieve_packet
 #print axioms next_prime_bound_of_packet
 
