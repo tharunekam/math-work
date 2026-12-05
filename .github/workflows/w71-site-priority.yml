@@ -16,7 +16,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p priority
-          query='view=earliest&paths=proofs%2FErdos552.erdos_552.parts.ii.lean,proofs%2FErdos647.erdos_647.lean,proofs%2FErdos1052.erdos_1052.lean,proofs%2Fmo-364725.lean,proofs%2Fmo-372427.lean,proofs%2Fmo-460505.lean,proofs%2Foeis-a401119.lean,proofs%2FErdos241.erdos_241.lean,proofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H2.R1.H2.R1.H1.R1.H2.R3.H1.R1.H2.R1.H1.lean,proofs%2FGreen14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.R1.H2.lean,proofs%2FGreen14.W_3_17.R1.H1.R1.H4.lean,proofs%2FErdos1052.erdos_1052.R1.H2.R1.H1.R1.H1.R1.H1.R1.H2.lean,proofs%2FOeisA69191.conjecture_2.lean,proofs%2FGreen14.W_3_15.R1.H1.R1.H3.R1.H3.R1.H4.lean,proofs%2FErdos128.erdos_128.R2.H2.R2.H2.R1.H2.R1.H1.R1.H1.lean,proofs%2FGreen14.W_3_15.R1.H1.R1.H2.R1.H2.R1.H1.R2.H4.R1.H4.R1.H4.R1.H2.lean'
+          query='view=earliest&paths=proofs%2Fmse-69180.lean,statements%2Fmse-69180.lean'
           for kind in pending pending_other_author queue; do
             case "$kind" in
               pending) url="https://lefttosolve.com/api/pending?$query&by=tharunekam" ;;
@@ -27,6 +27,10 @@ jobs:
             date -u +%Y-%m-%dT%H:%M:%SZ > "priority/$kind.requested-at"
             curl --silent --show-error --location --proto '=https' --max-time 30 --output "priority/$kind.response" --write-out '%{http_code}\n%{url_effective}\n' "$url" > "priority/$kind.status"
           done
+          url="https://lefttosolve.com/api/submissions/3d9e2b1472b5d5d9ed2d132e"
+          printf '%s\n' "$url" > priority/signed.url
+          date -u +%Y-%m-%dT%H:%M:%SZ > priority/signed.requested-at
+          curl --silent --show-error --location --proto '=https' --max-time 30 --output priority/signed.response --write-out '%{http_code}\n%{url_effective}\n' "$url" > priority/signed.status
           sha256sum priority/*.response
       - name: Preserve query, HTTP status and original response bytes
         if: always()
