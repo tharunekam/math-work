@@ -1,0 +1,55 @@
+{
+  "lean": "4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "result": "All eight listed modules built on pinned Linux Lean with only distribution imports. The geometry module had two unused simp-argument warnings in this initial pilot. The concrete residual is separately tracked; this receipt covers generic modules only.",
+  "command": "LEAN_PATH=<core build> lean -M 850 -j1 -o MODULE.olean MODULE.lean",
+  "modules": {
+    "BitWindowSound": {
+      "input_sha256": "62a51bec663da8430345951121aeb731e7a7e8a9dc090ef21b36e75bbe5da56f",
+      "actual_compiled_sha256": "5258b1b0abf7ca519c597d57475d8b0657ed11da7a95d5f0571bee4d83c8131a",
+      "output": "",
+      "olean_bytes": 328888
+    },
+    "LaneGeometry": {
+      "input_sha256": "ae62af59ac38ae7424496516cbb14bb325519436ab8121755e07e8046e391bca",
+      "actual_compiled_sha256": "100d7f00a1948fef9be8da88938ce74839def819b9fd8a23375373648d6535f5",
+      "output": "LaneGeometry.lean:44:55: warning: This simp argument is unused:\n  Nat.add_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.add_assoc, Nat.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nLaneGeometry.lean:69:70: warning: This simp argument is unused:\n  Nat.add_left_comm\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [Nat.add_mul, Nat.mul_assoc, Nat.add_assoc, Nat.add_comm]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+      "olean_bytes": 117720
+    },
+    "PropagationSound": {
+      "input_sha256": "d540a3aa5a0cf4d4dc945f7e1c582c2c2581d101f4ebfd66a12a6673c7015a18",
+      "actual_compiled_sha256": "1584c01ff56e9a428afd73d5bc444e4d31ad6bf6d414de4fe41261a0d2fa6644",
+      "output": "",
+      "olean_bytes": 578544
+    },
+    "LaneIteration": {
+      "input_sha256": "76d7cae5ace151791c0be32c437605525daac34e5499e45a7ee2842f9b576158",
+      "actual_compiled_sha256": "76d7cae5ace151791c0be32c437605525daac34e5499e45a7ee2842f9b576158",
+      "output": "",
+      "olean_bytes": 147736
+    },
+    "BranchCover": {
+      "input_sha256": "beb2d08285cd2bdc53d75be972bd069b6325e8e8164c469f82b7f7b770d91a94",
+      "actual_compiled_sha256": "beb2d08285cd2bdc53d75be972bd069b6325e8e8164c469f82b7f7b770d91a94",
+      "output": "'Green14Packed.Sweep.Iteration.rejects_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "olean_bytes": 201360
+    },
+    "PackedCover": {
+      "input_sha256": "d47ef96c73cd5588ce5705a09213a2c8d8554a76667b279a89304f92aeb73eaa",
+      "actual_compiled_sha256": "d47ef96c73cd5588ce5705a09213a2c8d8554a76667b279a89304f92aeb73eaa",
+      "output": "'Green14Packed.Sweep.Iteration.covered_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "olean_bytes": 209912
+    },
+    "PinnedStart": {
+      "input_sha256": "64dd18380b89cf583e46b6c63c7e2a15d76f1cf7ff89c44918b148df1782f6cd",
+      "actual_compiled_sha256": "64dd18380b89cf583e46b6c63c7e2a15d76f1cf7ff89c44918b148df1782f6cd",
+      "output": "",
+      "olean_bytes": 43584
+    },
+    "StagedSweep": {
+      "input_sha256": "8dbb7605211daa6ba2ec1b27ff74f676fceb24ad3a2ce55a2df75f8352a80dca",
+      "actual_compiled_sha256": "8dbb7605211daa6ba2ec1b27ff74f676fceb24ad3a2ce55a2df75f8352a80dca",
+      "output": "'Green14Packed.Sweep.Iteration.killed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "olean_bytes": 127080
+    }
+  }
+}
