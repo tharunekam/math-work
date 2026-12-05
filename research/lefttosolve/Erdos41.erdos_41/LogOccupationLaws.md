@@ -1,0 +1,45 @@
+# Logarithmic occupation laws for the exact counting and rank quotients
+
+For any infinite B₃ set A of positive integers write C(X)=#(A∩[1,X]) and let f(n) be its increasing enumeration, starting at n=1. Define
+
+    u(X)=C(X)/X^(1/3),     v_n=n/f(n)^(1/3).
+
+Average u(X) on any intervals [U,V] of logarithmic lengths log(V/U)→∞, with probability dx/(x log(V/U)). Average v_n on any integer rank intervals [m,M] with log(M/m)→∞, giving each rank probability proportional to 1/n. Every weak limit of either family of probability distributions is of the form
+
+    w δ₀ + ν,    0≤w≤1,    ν absolutely continuous on (0,∞).
+
+The B₃ triple count bounds both quotients above uniformly. Thus, for a hypothetical positive lower cubic density counterexample, every such law is wholly absolutely continuous on a compact subinterval of (0,∞). The corresponding logarithmic rank laws for f(n)/n³ are also absolutely continuous in this case by the smooth transformation z↦z^(−3). Without positive lower density this transformation on the compactified range may give an atom at infinity.
+
+In particular let E⊂(0,∞) be a fixed compact Lebesgue-null set. For every η>0 there are a width δ>0 and a logarithmic length L such that any value band of log length ≥L has weighted fraction at most η with dist(u(X),E)≤δ. The same holds on rank bands for v_n. These statements allow the bands to drift and do not assume a limiting quotient or a unique tangent law. A nonzero periodic or irregular logarithmic occupation distribution concentrated on a Cantor null set is excluded.
+
+## The value parameter
+
+Consider μ_X=X^(−1/3)Σ_(x∈A)δ_(x/X) in the compact closure of its dilation orbit for X≥1 (the bounds from finite B₃ triple counting give compactness). The laws obtained by averaging μ_X on the same logarithmic bands have subsequential weak limits Π concentrated on the tangent family. Every such Π is invariant under every fixed normalized dilation S_r μ(G)=r^(−1/3) μ(rG): translating a logarithmic interval by log r changes the average of a bounded continuous function by at most 2||g||∞ |log r|/log(V/U). If a backward shift reaches X<1, its finite initial part can be discarded. Every tangent is atomless by the signed triple capacity. Consequently μ↦μ([0,1]) is continuous at every tangent in the orbit closure, so the limiting distribution of u(X) is the law of μ([0,1]) under Π.
+
+By [UnconditionalStationaryTangents.md](UnconditionalStationaryTangents.md), almost every nonzero μ under Π is singular with positive mass in every neighborhood of zero. The cumulative function C_μ(r)=μ([0,r]) has derivative zero at Lebesgue-almost every r>0, by the differentiation theorem for singular measures. For each such μ, put z_μ(r)=r^(−1/3) C_μ(r). On 1≤r≤2 it is differentiable almost everywhere, with
+
+    z'_μ(r) = −C_μ(r)/(3r^(4/3)) < 0     almost everywhere.
+
+For completeness, a function having nonzero derivative almost everywhere on an interval sends the uniform source law to an absolutely continuous measure. Indeed, for every point x with nonzero derivative there is a positive integer j such that |z(y)−z(x)|≥|y−x|/j whenever 0<|y−x|<1/j. Group those points by j and partition the domain into intervals shorter than 1/j. On each resulting subset the inverse of the restricted function is j-Lipschitz, and Lipschitz maps send sets of zero length to sets of zero length, also in the outer-measure sense. Thus the inverse image of each target null set is null. This applies equally to dr/r sampling on [1,2].
+
+Full dilation invariance makes the distribution of z_μ(r) identical to that of μ([0,1]) for each fixed r. Average in r on [1,2] and use Tonelli: nonzero tangents contribute only an absolutely continuous law, and zero tangents contribute δ₀. This proves the first assertion.
+
+## A deterministic transfer between rank and value
+
+This transfer holds for every strictly increasing sequence of positive integers. For any smooth function ψ compactly supported on (0,∞), there is a finite constant C_ψ such that, for all f(1)≤U≤V,
+
+    |Σ_(U<f(n)≤V) ψ(v_n)/n − (1/3) ∫_U^V ψ(u(X)) dX/X| ≤ C_ψ.
+
+Use right-continuous counting, put t=log X and w(t)=log u(e^t). Between consecutive jumps w has slope −1/3. At f(n) for n≥2 it jumps by δ_n=log(n/(n−1)), ending at log v_n. Take a bounded primitive Φ of s↦ψ(e^s). Integrating the smooth stretches and accounting for jumps in Φ(w) gives the stated integral with jump terms ∫_(log v_n−δ_n)^(log v_n) ψ(e^s)ds, up to the uniformly bounded endpoint difference of Φ. Each jump term differs from ψ(v_n)/n by O_ψ(δ_n²+|δ_n−1/n|), and the sum over all n≥2 of these errors is finite. This proves the estimate with no assumptions on the size of f(M) relative to f(m).
+
+To transfer to arbitrary rank bands, first take a subsequence giving a rank law Λ. Fix any 0<a<b. For each band retain the interval from the first to the last rank whose v_n lies in [a,b]. If there are no such ranks its contribution inside (a,b) is zero. Call the two endpoints i,j. Tests ψ supported compactly inside (a,b) vanish outside [i,j] in the original band. Pass to a subsequence so log(j/i)/log(M/m) tends to θ∈[0,1], treating intervals with fewer than two qualifying ranks as length zero. If θ=0, the total normalized weight on the retained span tends to zero. Otherwise log(j/i)→∞ and, since v_i,v_j∈[a,b],
+
+    log(f(j)/f(i)) = 3 log(j/i) + O_(a,b)(1).
+
+Use U=f(i), V=f(j), discarding or including rank i at a cost O(1) before normalization. Along a further subsequence the corresponding value laws have a weak limit Λ_value. The transfer shows
+
+    ∫ψ dΛ = θ ∫ψ dΛ_value
+
+for all smooth ψ compactly supported in (a,b), since Σ_(m≤n≤M)1/n=log(M/m)+O(1). Hence Λ restricted to (a,b) is absolutely continuous. A countable cover proves the rank conclusion. When both counting quotients are bounded away from zero, one can compare the full corresponding value and rank bands directly.
+
+Finally, if the uniform compact-null-set exclusion failed, there would be logarithmically growing bands with a fixed positive fraction in successively shrinking closed neighborhoods of E. Take a weak limit of their quotient laws. The closed-set inequality on every fixed neighborhood, then continuity from above, would give that limit positive mass on E, a contradiction. The result restricts the distribution of any positive-liminf example but permits absolutely continuous, nonconstant occupation laws.
