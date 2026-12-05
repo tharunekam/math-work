@@ -31,7 +31,7 @@ theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : C
       simpa [u,hcStepSign,hcRight] using hcApplyEdge_undo (hc_ne_right b) t
     rw [hcUndoPath_peel tail.trace]
     refine ⟨finalOrd,fun n => ?_⟩
-    have len : (hcRight b :: ys).length + n = ys.length+(n+1) := by simp; omega
+    have len : (hcRight b :: ys).length + n = ys.length+(n+1) := by simp only [List.length_cons]; omega
     rw [len,replay (n+1)]
     simpa only [hcForwardWalk,next,undo]
   | @north b ys staticDir tail ih =>
@@ -50,7 +50,7 @@ theorem hcUndoPath_forward_replay {shape : YoungDiagram} {A : Set Cell} {p a : C
       simpa [u,hcStepSign,hcDown] using hcApplyEdge_undo (hc_ne_down b) t
     rw [hcUndoPath_peel tail.trace]
     refine ⟨finalOrd,fun n => ?_⟩
-    have len : (hcDown b :: ys).length + n = ys.length+(n+1) := by simp; omega
+    have len : (hcDown b :: ys).length + n = ys.length+(n+1) := by simp only [List.length_cons]; omega
     rw [len,replay (n+1)]
     simpa only [hcForwardWalk,next,undo]
 
