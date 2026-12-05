@@ -14,3 +14,10 @@ The expected compressed output has SHA-256 `b40a36cc11c9f45efed5d185251247233f39
 A separate hosted implementation built a SQLite inventory directly from the same 12 archives. The completed GitHub Actions run is [47520778792](https://github.com/tharunekam/math-work/actions/runs/47520778792). Its archive ID is 15935467578, size 1,194,024,988 bytes, and reported SHA-256 is `0660883f50cb944eb0128412f1b5e4f27eef3c6a074924f1589906e9231fa64e`. GitHub lists expiry on 2027-03-05.
 
 `live_compact.py` supports supplemental checks against a caller-supplied manifest of advertised immutable heads. It records the exact baseline and source trees per batch to support new comparisons. Use the union of all observed heads before interpreting an empty result.
+
+
+## Later immutable revisions
+
+`supplemental-paths.json.xz` uses the same query format. It contains 1,681 immutable PR revisions from 1,674 distinct pull requests and one baseline control, observed through December 5, 2026 at 14:08:40 UTC. Each set bit in a path/blob entry identifies a row in its own head table. The baseline control is listed as `main`. Run `python verify_supplemental.py supplemental-paths.json.xz supplemental-receipt.json` to validate the digest and all internal references. The historical file has 5,983 archived head records. A PR number can occur in both snapshots. Query them independently and deduplicate by the pair of PR number and commit.
+
+The Actions check rebuilds the historical index from all 12 input archives, compares every output byte against the committed file and validates the supplemental index. The committed copies are also available directly when an Actions runner is unavailable.

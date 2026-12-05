@@ -4,32 +4,26 @@ on:
     branches: [research/formal-math-pr-paths-20261205]
     paths:
       - 'research/math-fleet/workers/w119/path-index/portable/*.py'
-      - 'research/math-fleet/workers/w119/path-index/portable/source-shards.json'
+      - 'research/math-fleet/workers/w119/path-index/portable/*.json'
+      - 'research/math-fleet/workers/w119/path-index/portable/*.xz'
       - '.github/workflows/compact-historical-oma-paths.yml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   reproduce:
     if: github.ref == 'refs/heads/research/formal-math-pr-paths-20261205'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Rebuild and bind the portable index to its digest
         working-directory: research/math-fleet/workers/w119/path-index/portable
         run: |
           python pack_index.py source-shards.json "$RUNNER_TEMP/path-shards"
-          python combine.py source-shards.json "$RUNNER_TEMP/path-shards" actual-paths.json.xz > "$RUNNER_TEMP/receipt.json"
+          python combine.py source-shards.json "$RUNNER_TEMP/path-shards" "$RUNNER_TEMP/rebuilt-paths.json.xz" > "$RUNNER_TEMP/receipt.json"
           python -c "import json,os; assert json.load(open('combined-receipt.json')) == json.load(open(os.environ['RUNNER_TEMP']+'/receipt.json'))"
+          cmp actual-paths.json.xz "$RUNNER_TEMP/rebuilt-paths.json.xz"
+          python verify_supplemental.py supplemental-paths.json.xz supplemental-receipt.json
           python query.py actual-paths.json.xz oeis-a332242.R1.H1 --exact
           python query.py actual-paths.json.xz oeis-a332242
-      - name: Archive the byte-identical result on this research branch
-        run: |
-          git add -- 'research/math-fleet/workers/w119/path-index/portable/actual-paths.json.xz'
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Archive digest-verified 5,983-head Lean path index'
-            git push origin HEAD:refs/heads/research/formal-math-pr-paths-20261205
-          fi
