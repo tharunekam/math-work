@@ -1,0 +1,11 @@
+# Reverse resolution for the finite H2 step
+
+W93's checked positive-hint proof of H3 supplies the geometry and packet semantics. The W134 baseline refutation uses all seven H2 signs. The stand-alone C checker accepted its 12,517 learned clauses. The W134 bitset calculus in Resolution.lean represents a clause by its positive and negative variable masks and implements each binary resolution step directly.
+
+For any satisfying valuation of two input clauses, removing the positive literal at one index from the first and the negative literal at that index from the second leaves a satisfied union. The value assigned at the chosen index determines which parent retains its satisfying literal. The implementation uses XOR with a singleton, which also preserves this argument when either literal was absent. The bit mask intersection selects the pivot, so the input data only specifies earlier clauses. The immutable database folds these steps in reverse LRAT order. Out-of-range inputs and empty derivation lists produce a tautology. An empty final result therefore certifies inconsistency of the initial geometry.
+
+On the original H2 certificate, backward resolution reproduced all 12,517 learned clauses exactly. No weakening was necessary. A separate check formed the unions U and V of the positive and negative masks of each row's antecedents, ignoring order. The pure-literal boundary (U XOR (U AND V), V XOR (U AND V)) equals the target of every baseline row and every row of the later 9,701-clause candidate. This second computation reconstructs a target. It requires a separate logical derivation or propagation check before it can certify that target.
+
+The ordered reverse-only candidate generated from the 9,701-clause trace occupies 883,117 UTF-8 bytes, of which 784,205 are antecedent data. The ordinary upstream cap is 524,288 bytes. The separate bitplane proof indexed by commit ca6638b0 uses a different antecedent-recovery algorithm and fits inside the cap. The artifact for the W134 binary resolution core remains an exploratory verification.
+
+The induced 15-point formula obtained by removing each of the 16 coordinates individually is satisfiable in all sixteen trials. Dropping any one vertex therefore fails to refute the original CNF by that restriction alone.
