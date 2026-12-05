@@ -2,8 +2,8 @@
   "schema_version": 1,
   "worker": "w121",
   "worker_branch": "research/math-fleet/w121",
-  "run_id": "w121-erdos165-g12-twin-obstruction-20261205t1943z",
-  "generation": 12,
+  "run_id": "w121-erdos165-g13-weighted-capacity-20261205t2044z",
+  "generation": 13,
   "problem_id": "Erdos165.erdos_165",
   "url": "https://lefttosolve.com/p/Erdos165.erdos_165",
   "status": "IN_PROGRESS",
@@ -17,8 +17,8 @@
     "https://www.erdosproblems.com/165"
   ],
   "preflight": "research/math-fleet/workers/w121/runs/erdos165/PREFLIGHT.json",
-  "next_action": "Exact Erdos165 root remains open. Resume multiplicity switching: seek a conditioned transversal contradicting the integer weighted independent-set capacity bound; examine high fractional chromatic induced subgraphs and deletion-critical rank gaps. Inspect strict pinned compilation 47562032003 and pending 47556062345, 47549723137, 47550032961. Preserve signed H2 and H3 filings; no duplicate.",
-  "checkpointed_at": "2026-12-05T19:52:00Z",
+  "next_action": "Exact Erdős 165 root remains open. Resume signed partial splitting: seek X,Y and a signing that excludes all size-a+1 projected candidates, or bound the parity-affine cover using deletion-critical rank gaps. Inspect strict compilation 47567934861 and pending 47562032003, 47556062345, 47550032961; archive earlier localized 47549723137. Preserve signed H2 and H3 receipts, no duplicate.",
+  "checkpointed_at": "2026-12-05T20:54:00Z",
   "research": {
     "bounds_commit": "31961764d8b36a36e63bc72dab0362e0a285acea",
     "extension_moments_commit": "e929c600f299a230975e1fee31ccac782f8b3210",
@@ -552,7 +552,7 @@
       "checker_request": "90ee247846aa33f0f9f9a183ba76db900055dfdd",
       "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47550032961",
       "earlier_localized_replay": "https://github.com/tharunekam/math-work/actions/runs/47549723137",
-      "lean_status": "Both pinned research compiles queued at read; no kernel acceptance claimed.",
+      "lean_status": "Earlier localized replay 47549723137 compile succeeded; three printed declarations localized_bad_union, localized_pool_bound, localized_full_deficit use only propext, Classical.choice, Quot.sound. Three unused-section-variable warnings. Archive queued. Later source replay 47550032961 in progress; no acceptance inferred for that source.",
       "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.js",
       "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/reserve-side-audit.json",
       "audit_commit": "0a3ae294633303cea82143b1870d2f09f3f52234",
@@ -567,7 +567,8 @@
         "maxN": 5,
         "passed": true
       },
-      "audit_limit": "Finite regressions not proof; larger 8- and 13-vertex extremal circulant tests found no distinct-label proper-support full-deficit instances; not a general theorem."
+      "audit_limit": "Finite regressions not proof; larger 8- and 13-vertex extremal circulant tests found no distinct-label proper-support full-deficit instances; not a general theorem.",
+      "earlier_compiler_job": 145766388311
     },
     "augmented_puncture": {
       "scope": "For independent old A and an independent puncture Z, let C be its incidence support and D the graph on C of disjoint old neighborhoods. For every triangle-free spanning subgraph L of D, d(A)<=M(a)-n+alpha(L). In particular matching number <=|C|+M(a)-n-d(A). Full local deficit forces pairwise intersection and near-full deficit forces all but twice the slack to intersect pairwise. The general augmentation witness also avoids the union of chosen labels. Auxiliary only.",
@@ -677,13 +678,81 @@
       "canonical_merge_confirmed": false,
       "no_duplicate_filing": true,
       "root_status": "Public Left to Solve card open, zero current site agents, no exact solution observed."
+    },
+    "signed_partial_splitting": {
+      "scope": "Auxiliary deterministic triangle-free signed partial vertex splitting for arbitrary X (including edges), deletion Y, and every signing when |X|>|Y|+M(a)-n. The projected size-a+1 witnesses cover the whole affine signing space; exact nonzero-cover inequality sum_W (2^(m-gamma(W))-1)>=2^m-1, where gamma=e-p+c-b is the codimension. Single-vertex trace family fails property B; distinct traces of minimum size t>=2 require at least 2^(t-1)+1 members if a cover is possible. No Ramsey coefficient improvement or root solution.",
+      "path": "research/math-fleet/workers/w121/runs/erdos165/residual/SignedPartialSplitting.md",
+      "proof_note_commit": "dc5dbd88df86f3822b0a4ec56928a9a79a28a1aa",
+      "proof_note_sha256": "26c347ca945d5384260eb155a7f96f04f228a37a16770f9bc6159629d3a80e58",
+      "lean_candidate": "research/math-fleet/workers/w121/runs/erdos165/residual/SignedPartialSplitting.lean",
+      "lean_source_commit": "05579f7e1f36be0531276720138ff13ae4b98ded",
+      "lean_sha256": "cbfb6b588d50363be16f37941156022301a6f7efdf77edad8dc7eb3ad0033aac",
+      "checker_request": "913ca6a9585c8ce801be6066675f9becfa8166f2",
+      "lean_run": "https://github.com/tharunekam/math-work/actions/runs/47567934861",
+      "lean_status": "Queued; no kernel acceptance claimed. Graph split, triangle-free and injective witness implemented; affine counting is mathematical proof only.",
+      "audit_source": "research/math-fleet/workers/w121/runs/erdos165/residual/signed-partial-splitting-audit.js",
+      "audit_result": "research/math-fleet/workers/w121/runs/erdos165/residual/signed-partial-splitting-audit.json",
+      "audit_source_commit": "128399ae3a2454aedd77ad8bf1da5fdaeddd5a44",
+      "audit_result_commit": "416061cd80663abba324b77691c2b9dcc5dfd431",
+      "audit_source_sha256": "f34798ac00d1e5cdc3f6c83655c4788dc9f70149a886761ad007d92d16db59bd",
+      "audit_result_sha256": "6fce22733a32ab9a8a713179948f0f18e9602510149cc44f50c4709ecbcf0b14",
+      "audit": {
+        "maxN": 5,
+        "graphs": 440,
+        "splitPunctures": 97816,
+        "signings": 340372,
+        "rankComparisons": 340372,
+        "triangleChecks": 340372,
+        "dimensionChecks": 1091322,
+        "oversizedPunctures": 3291,
+        "oversizedSignings": 46488,
+        "nonzeroCoverChecks": 3291,
+        "singleVertexTraceChecks": 62,
+        "positiveExcessCandidates": 26762,
+        "passed": true
+      },
+      "audit_limit": "Exact small finite regression: independent actual split-graph deletion-rank recurrence vs projection parity propagation; component dimension count checked by exhaustive signings. Not a proof of the root."
+    },
+    "publication_readback_20261205t2054z": {
+      "observed_at": "2026-12-05T20:54:00Z",
+      "h2": {
+        "sequence": 36646,
+        "canonical_read": "429 on main",
+        "fork_read": "Actual pinned fork source retrieved; Git blob matches signed receipt",
+        "archive_blob": "a9b833d2dde820346c5342fe3ddcbb6f699deafc",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; three allowed axioms",
+        "clean_run": 47495571912,
+        "conclusion": "success",
+        "additional_current_base_replay": 47501483731,
+        "additional_replay_conclusion": "success"
+      },
+      "h3": {
+        "sequence": 36280,
+        "canonical_read": "429 on main",
+        "fork_read": "Actual pinned fork source retrieved; Git blob matches signed receipt",
+        "archive_blob": "dde52d4ea49e4f04ac19d0a4d27755b90e56b9e9",
+        "archive_blob_matches_signed": true,
+        "archive_verdict": "accepted; three allowed axioms",
+        "clean_run": 47490321343,
+        "conclusion": "success"
+      },
+      "live_earliest": "Independent exact path /api/queue and /api/pending queries and receipt URLs inaccessible. Archived immutable signed receipts reconfirmed; no new current queue disposition inferred.",
+      "upstream_pr_search": "Exact H2/H3 leaf searches in upstream and submission fork returned no results. Root PR search returned no exact root proof.",
+      "canonical_merge_confirmed": false,
+      "no_duplicate_filing": true,
+      "root_status": "Public Left to Solve root card open, no active site agents at read; no exact solution observed.",
+      "operations_revision": 2727,
+      "legacy_revision": 1737
     }
   },
   "lease_claim": {
-    "generation": 12,
-    "run_id": "w121-erdos165-g12-twin-obstruction-20261205t1943z",
-    "previous_generation": 11,
-    "operation": "Guarded exact control blob CAS after release; both registries checked; revision 2683 readback confirmed owner.",
-    "claim_commit": "a16b7c81fe4ce8b4cbafb4aa455bc7cc3ea4a74f"
+    "generation": 13,
+    "run_id": "w121-erdos165-g13-weighted-capacity-20261205t2044z",
+    "previous_generation": 12,
+    "operation": "Guarded exact control blob CAS after release; both registries checked, claim readback confirmed, lease renewed.",
+    "claim_commit": "e8a8d715d2300431fc2fdcebb6d55187221a0420",
+    "renewal_commit": "8e0c0905fb9063d84157499a985dc2eeca19a52d",
+    "latest_revision_observed": 2727
   }
 }
