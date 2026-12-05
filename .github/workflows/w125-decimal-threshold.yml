@@ -1,0 +1,49 @@
+name: W125 decimal threshold lemmas
+on:
+  push:
+    branches: [verify/w125-small-digits]
+    paths:
+      - .github/workflows/w125-decimal-threshold.yml
+      - research/math-fleet/workers/w125/growth/SmallDigits.lean
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w125/growth
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 9d5189ed44b9f253aad8357b15bcaef7de1d9dfe
+          path: bootstrap
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime
+      - name: Check source and exact kernel axiom output
+        run: |
+          set -euo pipefail
+          installer=bootstrap/research/math-fleet/workers/w10/runs/20261203-publication-recovery/pending-proof-check/inputs/runtime/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c -
+          sh "$installer" -y --no-modify-path --default-toolchain none
+          elan="$HOME/.elan/bin/elan"
+          version=leanprover/lean4:v4.33.1
+          "$elan" toolchain install "$version"
+          "$elan" run "$version" lean --version | tee version.txt
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' version.txt
+          src=research/math-fleet/workers/w125/growth/SmallDigits.lean
+          sha256sum "$src"
+          "$elan" run "$version" lean -j1 "$src" | tee kernel.txt
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          lines=Path("kernel.txt").read_text().splitlines()
+          names=set()
+          for line in lines:
+              m=re.fullmatch(r"'A087597\.SmallDigits\.(\w+)' depends on axioms: \[(.*)\]",line)
+              assert m and set(m[2].split(", ")) <= {"propext","Classical.choice","Quot.sound"}, line
+              names.add(m[1])
+          assert len(lines)==3 and names=={"below_power","transform_zero","telescoping"}
+          PY
