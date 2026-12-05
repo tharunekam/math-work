@@ -82,7 +82,7 @@ jobs:
           w02=evidence/research/math-fleet/workers/w02/runs/20261203T2245Z-green17-h4/progress-2330/lookahead/hitting/eight-proof/ap-only/translated
           p="$w117/ap-only-eight"
           src="$w117/chunk-verification/verified/linked-eight"
-          cp "$p/"{APWindow.lean,APTrue.lean,APFromModel.lean,APOnOriginal.lean,APStrengthen.lean,compile_module.py} formal/
+          cp "$p/"{APWindow.lean,APTrue.lean,APFromModel.lean,APOnOriginal.lean,APAppend.lean,APStrengthen.lean,compile_module.py} formal/
           python3 "$p/placements.py" "$w02/affine.json" formal/APPlacements.lean
           cp "$src/original/terminal/"{OriginalBridge.olean,KernelBridge.olean} imports/
           cp "$src/learned/NegativeClause.lean" formal/
@@ -95,9 +95,9 @@ jobs:
                   pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
           PY
           cd formal
-          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APWindow APPlacements APTrue APFromModel NegativeClause APOnOriginal APStrengthen'
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APWindow APPlacements APTrue APFromModel NegativeClause APOnOriginal APAppend APStrengthen'
           mkdir -p ../results/checked
-          cp {APWindow,APPlacements,APTrue,APFromModel,NegativeClause,APOnOriginal,APStrengthen}.{lean,olean,log,json} ../results/checked/
+          cp {APWindow,APPlacements,APTrue,APFromModel,NegativeClause,APOnOriginal,APAppend,APStrengthen}.{lean,olean,log,json} ../results/checked/
           cp ../derived/lean-version.txt ../results/
           grep -F "'GreenAPWindow.originalModel_signed_clause' depends on axioms:" APOnOriginal.log
           grep -F "'GreenAPWindow.original_unsat_of_fresh45' depends on axioms:" APStrengthen.log
