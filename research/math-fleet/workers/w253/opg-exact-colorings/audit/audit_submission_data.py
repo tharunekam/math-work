@@ -60,6 +60,11 @@ for index, (p,N) in enumerate(zip(primes,caps)):
     stride = prod(primes[:index])
     bound = 4*p*p*(N+1)
     length = 3*((bound + stride-1)//stride)
+    theorem = re.search(rf"theorem small_prime_{p} : ∀ i : Fin (\d+),\s*finiteRow (\d+) (\d+) i.val", text)
+    assert theorem and tuple(map(int,theorem.groups())) == (length,p,stride)
+    if f"private def rows{p} " in text:
+        assert re.search(rf"private def rows{p} \(i : Nat\) := finiteRow {p} {stride} i \(codes{p} i\)",text)
+    assert "undefined" not in text
     array = re.search(rf'def codes{p} : Array Nat := #\[(.*?)\]', text,re.S)
     if array:
         codes = list(map(int,re.findall(r'\d+',array[1])))
