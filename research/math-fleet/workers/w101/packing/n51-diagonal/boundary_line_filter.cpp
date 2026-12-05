@@ -56,7 +56,7 @@ struct BoardChecks {
       for(const Line& a:lines){
         if(!(a.tiles&k)||a.extras==a.count)continue;
         for(const Line& b:lines){
-          if((a.tiles&b)==k && b.extras>0){found=true;break;}
+          if((a.tiles&b.tiles)==k && b.extras>0){found=true;break;}
         }
         if(found)break;
       }
@@ -110,4 +110,5 @@ int main(){
     else if(!test.boundary(budget))std::cout<<"border\n";
     else std::cout<<"passed\n";
   }
+  return 0;
 }
