@@ -10,6 +10,39 @@
    have h := List.all_eq_true.mp twenty_normalization_table u (List.mem_range.mpr hu)
    simp only [twentyNormalizeCheck,hrestrict,if_true,decide_eq_true_eq] at h
    let k := c%20
+--- a/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/inputs/FleetResearch/W23/A401119/TwentyCensusExact.lean
++++ b/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/inputs/FleetResearch/W23/A401119/TwentyCensusExact.lean
+@@ -619,13 +619,14 @@
+ 
+ open OMA.S_oeis_a401119
+ 
+-theorem twenty_agreement_tail_excluded {i : ℕ} (h0 : 1288≤i) (h1 : i<1298) :
+-    diffUnif 20 (twentyRefExponent i)≠4 := by
+-  let j : Fin 10 := ⟨i-1288,by omega⟩
+-  have he : 1288+j.val=i := by dsimp [j]; omega
+-  have h := twenty_agreement_numeric_inputs j
+-  rw [he] at h
+-  exact frobenius_agreement_exclusion (by decide) h.1 (twentyAgreementShift j.val) h.2
++theorem twenty_agreement_tail_excluded {i : ℕ} (h0 : 1288 ≤ i) (h1 : i < 1298) :
++    diffUnif 20 (twentyRefExponent i) ≠ 4 := by
++  let j : Fin 10 := ⟨i - 1288, by omega⟩
++  have he : 1288 + j.val = i := by dsimp [j]; omega
++  have h := frobenius_agreement_exclusion (n := 20) (d := twentyRefExponent (1288 + j.val))
++    (by decide) (twenty_agreement_numeric_inputs j).1 (twentyAgreementShift j.val)
++    (twenty_agreement_numeric_inputs j).2
++  simpa only [he] using h
+ 
+ end
+ 
+@@ -672,7 +673,7 @@
+   by_cases h0 : i<1288
+   · exact twenty_first_1288_excluded h0
+   by_cases h1 : i<1298
+-  · exact twenty_agreement_tail_excluded (by omega) h1
++  · exact twenty_agreement_tail_excluded (i := i) (Nat.le_of_not_gt h0) h1
+   have he : i=1298 := by omega
+   subst i
+   rw [show twentyRefExponent 1298=25559 by decide +kernel]
 --- a/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/request.json
 +++ b/research/math-fleet/workers/w23/runs/20261204-a401119-helper-137/request.json
 @@ -5,7 +5,7 @@
@@ -34,3 +67,16 @@
        "guard_declarations": [
          "MathFleet.W23.A401119.twentyFullLogBlock03",
          "MathFleet.W23.A401119.twenty_full_log_block_03",
+@@ -236,9 +236,9 @@
+     {
+       "module": "FleetResearch.W23.A401119.TwentyCensusExact",
+       "input_path": "inputs/FleetResearch/W23/A401119/TwentyCensusExact.lean",
+-      "bytes": 37290,
+-      "git_blob": "7523fc6b7600779582464cfc692407a2e857cef6",
+-      "sha256": "69fd104555abaa3228142682776667544776f15aedd8521a2039954857b5f4fd",
++      "bytes": 37418,
++      "git_blob": "a263b23d37ac7abe75a794bda1b6d36442782db5",
++      "sha256": "8b9341ed8eb6ae50acd66f0fef0533f65cd4f7e4adeb153a11698e0269dde039",
+       "guard_declarations": [
+         "MathFleet.W23.A401119.twentyFullLogBlock09",
+         "MathFleet.W23.A401119.twenty_full_log_block_09",
