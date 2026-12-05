@@ -1,5 +1,15 @@
 # Erdős 107 finite coloring proof
 
+## Staged single-file proof and independent wave checks
+
+The exact finite H1 remains `IN_PROGRESS` for upstream publication. The modular proofs of the exact original theorem are complete. Latest observed upstream main is `7665f8a124fd4882682304c29038b9806944750d`. The exact proof path was absent and the nearest open PRs addressed other paths. See `world-board/staged-global/publication-readback.json`.
+
+The 503,452-byte standalone submission has SHA-256 `1837fb98288861769159542083ac3e81adcc858b4d6eadcf203fe4bb774dc68c`. Its actual one-file run is [47466344470](https://github.com/tharunekam/math-work/actions/runs/47466344470) at W40 commit `2697583c7da9449684938a8250ddaa0be8777404`. An initial attempt, 47466185440, encountered a stale input directory before the Lean checker started. The corrected workflow passed that step. The prior 381,314-byte and 522,430-byte files exhausted the enforced six-GiB zero-swap cgroup in 211.201 and 1,506.148 seconds. Each has a recorded fault and no proof verdict. See the named official receipts in STATE.json.
+
+The 378 cutpoints in `world-board/staged-global` operate on the exact geometric seed. The seed represents 1,899 original regions and 17,329 terminal cases. All 8,779 physical row interpretations passed the Lean kernel as `W40Joint.audited`. All 2,080 starting columns matched the independently reconstructed original geometry. `Carry.json` checks the propagation invariant and geometric transfer. `StageSample.json` checks the actual first two staged intervals. The complete executable replay checked 74,055 visits and all terminal cases in 7.137 seconds. The complete standalone artifact still needs its official checker verdict.
+
+A complementary [22-wave Lean matrix](https://github.com/tharunekam/math-work/actions/runs/47466344567) verifies every transfer between 23 ordinary Lean values, including the true initial state and final conflicts. The outer cover, the 349-case residual, and the prior unconditional compact proof are under the same worker. Authenticate the actual hosted fragments before composing them. Retrieve genuine official artifacts using `hosted/verify_scoped_artifact.py` and `hosted/audit_scoped_result.py`. Keep a modular matrix result distinct from a clean single-file verification.
+
 The exact target is `Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1`. It concerns triples on 16 points, under a packet condition and four fixed colors. The proof obtains the disjunction of four specified configurations.
 
 ## Completed modular theorem
