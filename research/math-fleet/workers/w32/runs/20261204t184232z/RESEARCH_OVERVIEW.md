@@ -347,3 +347,8 @@ The anchored shell equivalence, translation lemma and finite witness are staged 
 ## Clean 426-declaration receipt
 
 [Run 47512059468](checks/run-47512059468/README.md) passed all 426 research declarations with zero Lean errors/warnings, including the canonical Euclidean F(12) <= 6 witness. The full raw receipt and log are archived. This is not a root verdict.
+
+
+## Generation 12: majority-ideal masks and norm second-moment obstruction
+
+[Construction, elementary proof and review](research/continuations/lts-w32-20261205t125548z/MAJORITY-IDEALS.md): 240 complete actual palette counts, all reproduced by independent BigInt expanded norm arithmetic; 140 primitive spectra and no improvement over ordinary parity grid reference. For macroscopic mixed tags with residual product P<=n the actual palette is at least c n P/log(2nP), obtained via Gaussian-gcd second moment of r_2. This excludes P/sqrt(log n) tending to infinity in that regime. Growing tag alphabets without macroscopic block remain open. Seven previous standalone and three new elementary declarations staged in the 436-declaration source; pending checker, 426 clean baseline. No root proof.
