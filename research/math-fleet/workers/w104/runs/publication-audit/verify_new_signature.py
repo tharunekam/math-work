@@ -14,7 +14,9 @@ def verify(submission,bindings,dir):
     raw=fetch(target)
     receipt=json.loads(raw)
     assert receipt["id"]==submission and receipt["handle"]==handle and receipt["state"]=="live"
-    sources={r["path"]:r for r in json.loads(bindings.read_bytes())}
+    archive=json.loads(bindings.read_bytes())
+    records=archive.get("rows",archive.get("sources")) if isinstance(archive,dict) else archive
+    sources={r["path"]:r for r in records}
     keys=subprocess.check_output(["curl","-fsSL","--retry","2","--max-time","25",
                                   "https://github.com/"+handle+".keys"]).decode().splitlines()
     manifest=receipt["manifest"].encode()
@@ -28,12 +30,19 @@ def verify(submission,bindings,dir):
         checked=subprocess.run(["ssh-keygen","-Y","verify","-f",str(root/"permitted"),"-I",handle,
                        "-n","lefttosolve-submit","-s",str(root/"signature")],input=manifest,
                        capture_output=True,check=True)
+    signed_rows=[line.split(" ") for line in receipt["manifest"].splitlines() if line.startswith("file ")]
+    if not all(len(row)==4 for row in signed_rows):
+        raise ValueError("unexpected signed file-record format")
+    signed={path:(blob,sha) for _,path,blob,sha in signed_rows}
+    if len(signed)!=len(signed_rows):
+        raise ValueError("duplicate signed file path")
     bound=[]
     for item in receipt["receipts"]:
         row=sources[item["path"]]
         assert row["sha256"]==item["sha256"] and row["blob"]==item["gitBlob"]
-        assert row["path"].encode() in manifest and row["sha256"].encode() in manifest
-        bound.append({"worker":row["worker"],"path":row["path"],"receipt":item["seq"],
+        assert signed[row["path"]]==(row["blob"],row["sha256"])
+        worker=row.get("worker") or row["source_branch"].rsplit("/",1)[-1]
+        bound.append({"worker":worker,"path":row["path"],"receipt":item["seq"],
                       "git_blob":row["blob"],"sha256":row["sha256"],"state":item["state"],
                       "entry_hash":item["entryHash"],"signed_manifest_digest":item["sigDigest"]})
     out={"as_of":datetime.now(timezone.utc).isoformat(),"id":submission,"handle":handle,

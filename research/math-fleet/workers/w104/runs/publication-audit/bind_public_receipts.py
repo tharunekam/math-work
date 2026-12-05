@@ -28,7 +28,11 @@ def main():
     parser.add_argument("--bindings", type=Path, nargs="+", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    candidates = {row["path"]: row for p in args.bindings for row in json.loads(p.read_bytes())}
+    candidates = {}
+    for path in args.bindings:
+        packet = json.loads(path.read_bytes())
+        rows = packet.get("rows", packet.get("sources")) if isinstance(packet, dict) else packet
+        candidates.update({row["path"]: row for row in rows})
     head = get_page(0, 1)["head"]
     count = 0
     previous = "0" * 64
