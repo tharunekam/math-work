@@ -32,14 +32,17 @@ for(const t of receipt.trials){
     console.log(t.tag,'SAT',red.size);
     continue;
   }
-  if(t.capped){ console.log(t.tag,'bounded'); continue; }
+  if(t.capped && !t.retained_prefix){ console.log(t.tag,'bounded'); continue; }
   const bytes=packed.subarray(t.byte_offset,t.byte_offset+t.bytes);
   assert(hash(bytes)===t.sha256,'damaged tape '+t.tag);
   const counted=audit(source,guard,bytes),results=t.audit||t.replay;
-  assert(counted.open.length===0,'incomplete tree '+t.tag);
+  if(t.retained_prefix){
+    assert(JSON.stringify(counted.open)===JSON.stringify(t.pending),'incorrect exact pending suffixes '+t.tag);
+    assert(t.completed===(counted.open.length===0),'incorrect completion '+t.tag);
+  }else assert(counted.open.length===0,'incomplete tree '+t.tag);
   for(const key of ['nodes','conflicts','forced','branch'])assert(counted[key]===results[key],'wrong '+key);
-  verified.set(t.tag,guard);
-  console.log(t.tag,'UNSAT',counted.nodes,hash(bytes));
+  if(counted.open.length===0)verified.set(t.tag,guard);
+  console.log(t.tag,counted.open.length?'retained incomplete prefix':'UNSAT',counted.nodes,hash(bytes));
 }
 if(receipt.resolution){
   const r=receipt.resolution,target=r.all_red.slice().sort((a,b)=>a-b);
@@ -66,4 +69,14 @@ if(receipt.placements){
   }
   assert(forward.size===receipt.translation_count && all.size===receipt.translation_and_reflection_count,'incorrect transported count');
   console.log('verified',all.size,'distinct transported exclusions');
+}
+
+if(receipt.frontier_forest){
+  const trials=new Map(receipt.trials.map(t=>[t.origin_path,t]));
+  for(const t of receipt.trials){
+    if(!t.origin_path.includes('.'))continue;
+    const k=t.origin_path.lastIndexOf('.'),parent=trials.get(t.origin_path.slice(0,k)),i=Number(t.origin_path.slice(k+1));
+    if(!parent)continue;
+    assert(JSON.stringify(t.guard)===JSON.stringify(parent.guard.concat(parent.pending[i])),'incorrect child scope '+t.origin_path);
+  }
 }
