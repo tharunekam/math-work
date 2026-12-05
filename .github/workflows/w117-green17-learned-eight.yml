@@ -3,11 +3,50 @@ on:
   push:
     branches: [research/math-fleet/w117-chunks]
     paths: ['.github/workflows/w117-green17-learned-eight.yml']
+  workflow_dispatch:
+    inputs:
+      full_replay:
+        type: boolean
+        description: Replay the original-proof binding before archiving
+        default: false
 permissions:
   contents: read
   actions: read
 jobs:
+  saved-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w117/chunk-verification
+      - name: Compare every saved byte with both original hosted archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          p=research/math-fleet/workers/w117/chunk-verification/verified/linked-eight
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15924826827/zip" > "$RUNNER_TEMP/original.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15924308399/zip" > "$RUNNER_TEMP/learned.zip"
+          echo "fddb94d0ebd20f8a18cd58015ed259170d39dd870dfde53d886229e9c066ec8a  $RUNNER_TEMP/original.zip" | sha256sum -c -
+          echo "34beb26da5dfd72fffec7672b31fee0d0ab6b8a4e71a9d5d4b8e6d7df136e2c9  $RUNNER_TEMP/learned.zip" | sha256sum -c -
+          python3 - "$p" "$RUNNER_TEMP" <<'PY'
+          import hashlib, pathlib, sys, zipfile
+          dst, src = map(pathlib.Path,sys.argv[1:])
+          n = 0
+          for name in ["original","learned"]:
+              with zipfile.ZipFile(src/(name+".zip")) as z:
+                  for entry in z.infolist():
+                      if entry.is_dir(): continue
+                      data=z.read(entry); saved=(dst/name/entry.filename).read_bytes()
+                      if data != saved:raise ValueError(name+"/"+entry.filename)
+                      print(hashlib.sha256(saved).hexdigest(),name+"/"+entry.filename)
+                      n+=1
+          assert n==30
+          PY
   verify:
+    if: github.event_name == 'workflow_dispatch' && inputs.full_replay
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     outputs:
@@ -92,11 +131,11 @@ jobs:
           dst="research/math-fleet/workers/w117/chunk-verification/verified/linked-eight"
           mkdir -p "$dst/original"
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ROOT_ARTIFACT/zip" > "$RUNNER_TEMP/original.zip"
-          unzip -q "$RUNNER_TEMP/original.zip" -d "$dst/original"
+          unzip -oq "$RUNNER_TEMP/original.zip" -d "$dst/original"
           if [[ -n "$CLAUSE_ARTIFACT" ]]; then
             mkdir -p "$dst/learned"
             gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$CLAUSE_ARTIFACT/zip" > "$RUNNER_TEMP/derived.zip"
-            unzip -q "$RUNNER_TEMP/derived.zip" -d "$dst/learned"
+            unzip -oq "$RUNNER_TEMP/derived.zip" -d "$dst/learned"
           fi
           git add -- "$dst"
           if git diff --cached --quiet; then exit 0; fi
