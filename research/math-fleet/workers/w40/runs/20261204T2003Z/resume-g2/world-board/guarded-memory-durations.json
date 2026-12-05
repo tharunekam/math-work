@@ -1,0 +1,44 @@
+{
+  "method": "Sum the overlap of each interval [sample UTC, next sample UTC) with [first guarded observation, last guarded observation], attributing that interval to its left endpoint's memory.current. Millisecond timestamp resolution. This estimates occupancy between samples; it does not reconstruct unsampled fluctuations.",
+  "authenticated_input_check": "Independently restored the original scope-samples.jsonl member from its archived base64/gzip, verified gzip CRC and uncompressed length, then SHA-256 against the source Actions artifact member receipt.",
+  "units": "seconds except where specified",
+  "cpu": "The original observers did not record process CPU time or cgroup cpu.stat.",
+  "runs": [
+    {
+      "source_bytes": 402827,
+      "run": 47467805479,
+      "raw_sample_bytes": 731801,
+      "raw_sample_sha256": "ff14f9a503346bff826d4e5f3661265638376bddad7fbb1db03cbc49926a8240",
+      "original_scope_samples": 859,
+      "maximum_interval_seconds": 2.117,
+      "guarded_span_seconds": 1796.725,
+      "duration_at_or_above_percent_of_6_GiB": {
+        "50": 1344.726,
+        "80": 463.801,
+        "90": 191.272,
+        "95": 26.986,
+        "99": 4.522
+      },
+      "decision": "rejected: timeout: over 30 minutes",
+      "oom_kills": 0
+    },
+    {
+      "source_bytes": 503452,
+      "run": 47466344470,
+      "raw_sample_bytes": 735178,
+      "raw_sample_sha256": "806d4d7f532c873cce52242279f266b6e00cf90037c3965b087f386945aa13f6",
+      "original_scope_samples": 863,
+      "maximum_interval_seconds": 2.116,
+      "guarded_span_seconds": 1565.848,
+      "duration_at_or_above_percent_of_6_GiB": {
+        "50": 1131.215,
+        "80": 502.351,
+        "90": 202.755,
+        "95": 145.779,
+        "99": 55.505
+      },
+      "decision": "fault: checker produced no verdict (exit 124); guarded Lean killed by memory cgroup",
+      "oom_kills": 1
+    }
+  ]
+}
