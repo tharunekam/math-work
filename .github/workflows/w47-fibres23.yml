@@ -1,0 +1,112 @@
+name: Certify all exceptional order-23 Fibonacci fibres
+on:
+  push:
+    branches: [verification/w47-k35-structural]
+    paths: ['.github/workflows/w47-fibres23.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      PART: ${{ matrix.part }}
+    steps:
+      - name: Recover exact phase enumerator and checked audit scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --quiet sympy==1.13.3
+          while read -r name blob; do
+            gh api "repos/tharunekam/math-work/git/blobs/$blob" --jq '.content' | base64 -d > "$name"
+            test "$(git hash-object "$name")" = "$blob"
+          done <<'BLOBS'
+          exceptional-fibres.py 1153a82191b652771ab5938676c10f75f712034a
+          shard.py f86a000d54ad3ef23eb8d29106f1aaf2d30e5bdb
+          direct-fibonacci-fibres.py ce264e276b35cd9ae6aa6bced197cf2541b8b6c2
+          grid-capacities.py f5777177fc11e7b78794e864f67129481947eaf3
+          BLOBS
+      - name: Enumerate normalized four-point orbits and verify the assigned norm factors
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import os, subprocess, sys, shard
+          folder=Path("q23");folder.mkdir()
+          inventory=folder/"canonical-orbits.bin"
+          shard.enumerate_orbits(23,inventory)
+          total=inventory.stat().st_size//6
+          part=int(os.environ["PART"]);size=512
+          for number,start in enumerate(range(0,total,size)):
+              if number%8==part:
+                  stop=min(total,start+size)
+                  subprocess.run([sys.executable,"shard.py","one","23",str(folder),str(start),str(stop)],check=True)
+                  print(start,stop,total,flush=True)
+          if part:inventory.unlink()
+          PY
+      - name: Archive independently certified orbit partitions
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order23-part-${{ matrix.part }}
+          path: q23/
+  combine:
+    needs: classify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Recover exact phase enumerator and checked audit scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check --quiet sympy==1.13.3
+          while read -r name blob; do
+            gh api "repos/tharunekam/math-work/git/blobs/$blob" --jq '.content' | base64 -d > "$name"
+            test "$(git hash-object "$name")" = "$blob"
+          done <<'BLOBS'
+          exceptional-fibres.py 1153a82191b652771ab5938676c10f75f712034a
+          shard.py f86a000d54ad3ef23eb8d29106f1aaf2d30e5bdb
+          direct-fibonacci-fibres.py ce264e276b35cd9ae6aa6bced197cf2541b8b6c2
+          grid-capacities.py f5777177fc11e7b78794e864f67129481947eaf3
+          BLOBS
+      - name: Verify complete orbit coverage, merge maxima, and replay direct Fibonacci recurrence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir q23
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts" --jq '.artifacts[] | select(.name | startswith("order23-part-")) | .id' > artifact-ids
+          test "$(wc -l < artifact-ids)" -eq 8
+          while read -r id; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$id.zip"
+            unzip -nq "$id.zip" -d q23
+          done < artifact-ids
+          python - <<'PY'
+          from pathlib import Path
+          d=Path('q23');inv=d/'canonical-orbits.bin'
+          assert inv.stat().st_size%6==0
+          n=inv.stat().st_size//6
+          target={f'{i}-{min(i+512,n)}.json' for i in range(0,n,512)}
+          assert {f.name for f in d.glob('*.json')}==target
+          PY
+          python shard.py run 23 q23 512
+          python direct-fibonacci-fibres.py q23/merged.json 1100 q23/direct-audit.json
+          python grid-capacities.py q23/merged.json --output q23/grid-capacities.json
+          sha256sum q23/{canonical-orbits.bin,merged.json,direct-audit.json,grid-capacities.json} > inventory-sha256
+      - name: Archive the complete spectrum and independent checks
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: order23-complete
+          path: |
+            q23/merged.json
+            q23/direct-audit.json
+            q23/grid-capacities.json
+            inventory-sha256
