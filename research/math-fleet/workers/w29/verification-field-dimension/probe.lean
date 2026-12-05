@@ -129,7 +129,7 @@ theorem ringKrullDim_away_eq_of_affine_domain
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (α := T)
   letI : m.IsMaximal := hm
   letI : (m.under A).IsMaximal :=
-    ((IsLocalization.isMaximal_iff_isMaximal_disjoint a T m).mp hm).1
+    ((IsLocalization.isMaximal_iff_isMaximal_disjoint T a m).mp hm).1
   calc
     ringKrullDim T = ringKrullDim (Localization.AtPrime m) :=
       (Components.localDimension_eq_global_of_finiteType_field k T m).symm
