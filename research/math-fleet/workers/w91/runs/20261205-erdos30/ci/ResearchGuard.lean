@@ -125,6 +125,8 @@ import SingerTriangularBlocks
 import SingerFiniteMargin
 import SingerAllOrders
 import BoseFiniteMargin
+import BoseShortCoverage
+import BoseAllOrders
 
 #print axioms W38.CubicPsd.squareEnergy_nonneg
 #print axioms W38.CubicPsd.abs_mul_le_mean_square
@@ -599,3 +601,9 @@ import BoseFiniteMargin
 #print axioms W91.SingerFiniteMargin.prime_power_interval_finite
 #print axioms W91.SingerAllOrders.prime_power_interval
 #print axioms W91.BoseFiniteMargin.bose_finite
+#print axioms W91.BoseShortCoverage.index_dvd_of_base
+#print axioms W91.BoseShortCoverage.shifted_ruler
+#print axioms W91.BoseShortCoverage.finite_field_ruler
+#print axioms W91.BoseShortCoverage.prime_power_ruler
+#print axioms W91.BoseShortCoverage.ordered_rep
+#print axioms W91.BoseAllOrders.prime_power_gap

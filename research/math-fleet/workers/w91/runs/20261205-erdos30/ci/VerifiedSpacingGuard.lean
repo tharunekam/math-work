@@ -17,6 +17,8 @@ import SingerTriangularBlocks
 import SingerFiniteMargin
 import SingerAllOrders
 import BoseFiniteMargin
+import BoseShortCoverage
+import BoseAllOrders
 
 #print axioms W91.SingerCyclicLags.exists_ordered_labels
 #print axioms W91.SingerCyclicLags.sum_distance
@@ -100,3 +102,9 @@ import BoseFiniteMargin
 #print axioms W91.SingerFiniteMargin.prime_power_interval_finite
 #print axioms W91.SingerAllOrders.prime_power_interval
 #print axioms W91.BoseFiniteMargin.bose_finite
+#print axioms W91.BoseShortCoverage.index_dvd_of_base
+#print axioms W91.BoseShortCoverage.shifted_ruler
+#print axioms W91.BoseShortCoverage.finite_field_ruler
+#print axioms W91.BoseShortCoverage.prime_power_ruler
+#print axioms W91.BoseShortCoverage.ordered_rep
+#print axioms W91.BoseAllOrders.prime_power_gap
