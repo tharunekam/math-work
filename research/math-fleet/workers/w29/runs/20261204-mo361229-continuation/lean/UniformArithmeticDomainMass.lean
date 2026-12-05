@@ -52,8 +52,10 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     (A := L) inferInstance inferInstance
   have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) ftL inferInstance
   have ftB : Algebra.FiniteType ℤ B := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := B) ftV inferInstance
-  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := by
-    exact (Subsingleton.elim (inferInstance : Algebra ℤ B) (Ring.toIntAlgebra B)) ▸ ftB
+  have rebase (β γ : Algebra ℤ B) (h : @Algebra.FiniteType ℤ B _ _ β) : @Algebra.FiniteType ℤ B _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := rebase _ _ ftB
   obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_principal_open_of_same_fraction_field ℤ A B K
   obtain ⟨hcl,hdB,_⟩ := number_ring_monic_quotient_dimensions k s hs (n+1) Q hQ
   have heq := dimension_eq_of_common_principal_open a ha b hb e.toRingEquiv
