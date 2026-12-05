@@ -164,7 +164,68 @@ theorem staircase_all_repaired (n : ℕ) (hn : 0<n) :
     · exact Finset.mem_filter.mpr ⟨Finset.HasAntidiagonal.mem_antidiagonal.mpr rfl,h5,h3⟩
   exact (staircase_away_from_two_eight n hn hs2 hs8).trans (row_mono hsub n)
 
+private def smallPoints : Finset ℕ := {0,1,3,4,5,6}
+
+private theorem small_mem (x : ℕ) (hx : x≤8) : x ∈ S ↔ x ∈ smallPoints := by
+  constructor
+  · rintro (hu | ⟨_,⟨u,hu,rfl⟩,_,⟨j,rfl⟩,he⟩)
+    · have hd := (thin_quarter hu).2
+      have hd' := (thin_quarter (thin_quarter hu).1).2
+      simp only [smallPoints,Finset.mem_insert,Finset.mem_singleton]
+      omega
+    · have hj : j<2 := by
+        by_contra! hj
+        have hp := Nat.pow_le_pow_right (by decide : 0 < 4) hj
+        norm_num at hp
+        omega
+      have hd := (thin_quarter hu).2
+      simp only [smallPoints,Finset.mem_insert,Finset.mem_singleton]
+      interval_cases j <;> norm_num at he <;> omega
+  · simp only [smallPoints,Finset.mem_insert,Finset.mem_singleton]
+    rintro (rfl | rfl | rfl | rfl | rfl | rfl)
+    · exact Or.inl Thin.zero
+    · exact Or.inl (power_thin 0)
+    · exact Or.inr ⟨2,⟨1,power_thin 0,rfl⟩,1,⟨0,rfl⟩,rfl⟩
+    · exact Or.inl (power_thin 1)
+    · exact Or.inl five_thin
+    · exact Or.inr six_exclusive.1
+
+private theorem sumRep_small (n : ℕ) (hn : n≤8) : sumRep S n =
+    ((Finset.HasAntidiagonal.antidiagonal n).filter fun p =>
+      p.1 ∈ smallPoints ∧ p.2 ∈ smallPoints).card := by
+  rw [sumRep_def]
+  apply congrArg Finset.card
+  ext ⟨a,b⟩
+  simp only [Finset.mem_filter, Finset.HasAntidiagonal.mem_antidiagonal]
+  constructor
+  · rintro ⟨hs,ha,hb⟩
+    exact ⟨hs,(small_mem a (by omega)).mp ha,(small_mem b (by omega)).mp hb⟩
+  · rintro ⟨hs,ha,hb⟩
+    exact ⟨hs,(small_mem a (by omega)).mpr ha,(small_mem b (by omega)).mpr hb⟩
+
+/-- The two deficient rows each miss the staircase by exactly one. -/
+theorem sharp_small_counts : sumRep S 2 = 1 ∧ sumRep S 8 = 3 := by
+  constructor
+  · rw [sumRep_small 2 (by decide)]
+    decide
+  · rw [sumRep_small 8 (by decide)]
+    decide
+
+theorem below_staircase_iff (n : ℕ) (hn : 0<n) :
+    sumRep S n < 2*(Nat.log 4 n+1) ↔ n=2 ∨ n=8 := by
+  constructor
+  · intro h
+    by_contra! hbad
+    have hle := staircase_away_from_two_eight n hn hbad.1 hbad.2
+    omega
+  · rintro (rfl | rfl)
+    · rw [sharp_small_counts.1]
+      decide
+    · rw [sharp_small_counts.2]
+      decide
+
 end Erdos66Certificates.BaseFour
 
 #print axioms Erdos66Certificates.BaseFour.staircase_away_from_two_eight
 #print axioms Erdos66Certificates.BaseFour.staircase_all_repaired
+#print axioms Erdos66Certificates.BaseFour.below_staircase_iff

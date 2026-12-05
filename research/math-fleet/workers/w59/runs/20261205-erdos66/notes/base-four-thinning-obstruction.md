@@ -63,4 +63,4 @@ constituent gives overlap at most \(N^{1/4}2^{O(\sqrt{\log N})}\).
 The required hypothesis here is the explicit cover of *all* constituent
 self-sums. A bound for rows failing a target formula alone can omit some
 self-sums and would not justify the argument. The square-block case is
-also recorded in the earlier [construction](sparse-exceptions.md).
+also recorded in the earlier [construction](../sparse-exceptions.md).
