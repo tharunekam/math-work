@@ -1,0 +1,35 @@
+name: Kernel proof of the two sharp H2 endpoint bounds
+on:
+  push:
+    branches: [research/math-fleet/w241]
+    paths:
+      - '.github/workflows/w241-bounded-kernel.yml'
+      - '.github/workflows/w241-bounded-job.yml'
+      - 'research/math-fleet/workers/w241/sharpness/BoundedRules.lean'
+      - 'research/math-fleet/workers/w241/sharpness/bounded/**'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w241-bounded-kernel
+  cancel-in-progress: true
+jobs:
+  base:
+    uses: ./.github/workflows/w241-bounded-job.yml
+    with:
+      phase: base
+  block:
+    needs: base
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        number: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    uses: ./.github/workflows/w241-bounded-job.yml
+    with:
+      phase: ${{ format('{0}', matrix.number) }}
+  conclude:
+    needs: block
+    uses: ./.github/workflows/w241-bounded-job.yml
+    with:
+      phase: final

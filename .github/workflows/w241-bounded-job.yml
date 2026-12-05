@@ -1,0 +1,78 @@
+name: Check a reproducible H2 certificate module in Lean
+on:
+  workflow_call:
+    inputs:
+      phase:
+        type: string
+        required: true
+permissions:
+  contents: read
+  actions: read
+jobs:
+  check:
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    env:
+      PHASE: ${{ inputs.phase }}
+      WORKER: research/math-fleet/workers/w241
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w241/sharpness
+            research/math-fleet/workers/w241/lean
+            research/math-fleet/workers/w241/cert
+            research/math-fleet/workers/w241/split/ready/proofs
+            research/lefttosolve/oeis-a271648/checker
+      - name: Generate the Lean declarations and independently replay the certificate
+        if: inputs.phase == 'base'
+        run: |
+          set -euo pipefail
+          python3 "$WORKER/sharpness/bounded/generate.py" "$WORKER" "$WORKER/sharpness/BoundedRules.lean" "$WORKER/sharpness/separate-spans.lrat.gz" --output build > generation.json
+          cmp build/manifest.json "$WORKER/sharpness/bounded/modules.json"
+      - name: Restore the checked base modules
+        if: inputs.phase != 'base'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w241-bounded-base-${{ github.sha }}
+          path: build
+      - name: Restore every separately checked certificate module
+        if: inputs.phase == 'final'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w241-bounded-block-*-${{ github.sha }}
+          merge-multiple: true
+          path: build
+      - name: Run the pinned Lean kernel and audit compiled imports
+        shell: bash
+        run: |
+          set -euo pipefail
+          installer=research/lefttosolve/oeis-a271648/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          elan toolchain install leanprover/lean4:v4.33.1
+          cmp build/manifest.json "$WORKER/sharpness/bounded/modules.json"
+          mkdir -p outcome
+          git rev-parse HEAD >outcome/worker-commit.txt
+          python3 "$WORKER/sharpness/bounded/compile.py" build "$PHASE" outcome
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: success() && inputs.phase == 'base'
+        with:
+          name: w241-bounded-base-${{ github.sha }}
+          path: build/
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && inputs.phase != 'base' && inputs.phase != 'final'
+        with:
+          name: w241-bounded-block-${{ inputs.phase }}-${{ github.sha }}
+          path: outcome/
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always() && (inputs.phase == 'base' || inputs.phase == 'final')
+        with:
+          name: w241-bounded-${{ inputs.phase }}-receipt-${{ github.sha }}
+          path: outcome/
+          retention-days: 30
