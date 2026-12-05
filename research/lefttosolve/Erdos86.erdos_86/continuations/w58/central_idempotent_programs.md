@@ -34,3 +34,7 @@ There are only finitely many registers, depending on $M$. Their direct product i
 For $r$-bit instructions, fix all coordinates outside any proposed growing set of individually high axes on a slice preserving at least their mean density. In dimension $h$ each remaining row now has at most $\sum_{j\le r}\binom hj |M|^{2^j}$ distinct possible local instructions, uniformly polynomial in $h$ for fixed $M,r$. Their letter tests have constant size. The preceding theorem rules out a sequence of such slices of unbounded dimension and density at least $1/2+\varepsilon$. This proves the high-axis bound without a length assumption.
 
 The statement concerns the indicated representations of the rows. No restriction of this kind is known for unrestricted cube extremizers.
+
+## Finite replay
+
+The companion JavaScript checker uses an 18-element noncommutative monoid. Its first two layers carry dihedral labels, and saturation at layer two projects to reflection parity. Its maximal groups have orders eight and two. The checker verifies the multiplication laws, support criterion, frequent-letter recovery, and deduplicated prefix tests. Run `node central_idempotent_programs.js` and compare standard output with `central_idempotent_programs.json`.
