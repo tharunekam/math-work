@@ -96,10 +96,10 @@ theorem no_four43 {r : Fin 4 → Nat} (a b c d : Fin 4)
   prune h positive (screen43_4 a b c d) target
 
 /-- The exact residual balance implies the weaker ratio threshold for
-t = 2^a ≥ 256.  This calculation has no division or rounding. -/
-theorem threshold37 {t : Nat} (ht : 256 ≤ t) :
+t = 2^a ≥ 2048.  This calculation has no division or rounding. -/
+theorem threshold37 {t : Nat} (ht : 2048 ≤ t) :
     1055 * 4194304 * (t+1) ≤ 1000 * 4428567 * t := by omega
-theorem threshold43 {t : Nat} (ht : 256 ≤ t) :
+theorem threshold43 {t : Nat} (ht : 2048 ≤ t) :
     1059 * 8388608 * (t+1) ≤ 1000 * 8889777 * t := by omega
 
 #print axioms ratio_mono
