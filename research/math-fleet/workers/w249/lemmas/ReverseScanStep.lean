@@ -56,8 +56,11 @@ theorem hcReverseState_step {μ : YoungDiagram} {k : ℕ} {p : Cell} {tail : Lis
     unfold hcBefore at early
     omega
   refine ⟨t',h',?_,hcRecord_after_selected candidate.1 replay,?_⟩
-  · simp only [hcExtract,picked,hhead,Option.bind_some]
-    all_goals rfl
+  · change (hcPickPath μ.cells t h p).bind (fun ys => ys.head?.bind (fun last =>
+        some (hcUndoPath ys t, hcUnrecordGrid p last h))) = some (t',h')
+    rw [picked]
+    change xs.head?.bind (fun last => some (hcUndoPath xs t, hcUnrecordGrid p last h)) = _
+    rw [hhead]
   · refine ⟨?_,admissible,?_,?_,?_,?_⟩
     · intro u hu v hv edge
       exact newOrder u (List.mem_cons_of_mem p hu) v (List.mem_cons_of_mem p hv) edge (nohead u hu)
