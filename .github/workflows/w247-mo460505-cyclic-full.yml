@@ -1,10 +1,11 @@
-name: W247 cyclic Steiner system and 133 closed translates
+name: W247 cyclic Steiner table and multiplier exclusions
 on:
   push:
     branches: [research/math-fleet/w247]
     paths:
       - '.github/workflows/w247-mo460505-cyclic-full.yml'
       - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/full-cyclic-systems/kernel/**'
+      - 'research/math-fleet/workers/w247/mo460505/point-transitive-cyclic-reduction/multiplier-kernel/**'
 permissions:
   contents: read
 concurrency:
@@ -26,19 +27,20 @@ jobs:
           echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $release" | sha256sum -c -
           tar --zstd -xf "$release"
           echo "e8baaa71855a616dc351028f3ad2200051b0671f423a1696a100e809302d5550  lean-4.33.1-linux/bin/lean" | sha256sum -c -
-      - name: Check the complete cyclic Steiner table and its 133 closed translates
+      - name: Check the full cyclic table and both universal multiplier exclusions
         shell: bash
         run: |
           set -euo pipefail
           base=research/math-fleet/workers/w247/mo460505
           mkdir -p packet
           cp "$base"/point-transitive-cyclic-reduction/full-cyclic-systems/kernel/*.lean packet/
+          cp "$base"/point-transitive-cyclic-reduction/multiplier-kernel/*.lean packet/
           cd packet
           export LEAN_PATH="$PWD"
           lean="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
           "$lean" --version | tee lean-version.txt
           sha256sum *.lean > source-sha256.txt
-          for m in CyclicFull; do
+          for m in CyclicFull MultiplierCover Multiplier11 Multiplier30; do
             echo "checking $m"
             set +e
             "$lean" -j1 -DwarningAsError=true -o "$m.olean" "$m.lean" > "$m.stdout" 2> "$m.stderr"
@@ -51,7 +53,7 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import re
-          expected = {'CyclicFull': ['checkedOperation', 'checkedClosedTranslates', 'checkedTranslateSeparation']}
+          expected = {'CyclicFull': ['checkedOperation', 'checkedClosedTranslates', 'checkedTranslateSeparation'], 'Multiplier11': ['certificate11','everyChoiceFails11'], 'Multiplier30': ['certificate30','everyChoiceFails30']}
           for module, declarations in expected.items():
               output = Path(module+'.stdout').read_text()
               for name in declarations:
