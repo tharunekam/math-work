@@ -1,4 +1,4 @@
-name: W112 ARM pinned graph-core H2 verifier
+name: W112 ARM pinned original-mesh graph cluster verifier
 on:
   push:
     branches: [research/math-fleet/w112]
@@ -136,9 +136,9 @@ jobs:
           with Path("formal/lakefile.toml").open("a") as f:
               for lib in ["OMAStatements","OMAReductions"]:
                   f.write(f'\n[[lean_lib]]\nname = "{lib}"\nglobs = ["{lib}.+"]\nleanOptions = {{ autoImplicit = true, relaxedAutoImplicit = true }}\n')
-          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"GraphCore":["StoppingComponents"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
-          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","GraphCore","ComponentBasis"}
-          exports={"GraphCore":["detect_old_ridge","no_rank_two_core","extend_of_graph_components"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
+          dependencies={"OddCofaceCount":[],"SecondWeightInterface":["OddCofaceCount"],"BinarySecondWeight":["SecondWeightInterface"],"StoppingFamilies":["BinarySecondWeight"],"StoppingComponents":["StoppingFamilies"],"StoppingIncidence":["StoppingComponents"],"GraphCore":["StoppingComponents"],"GraphCoreLayers":["GraphCore"],"RelativeChains":[],"CompletionBasis":["RelativeChains"],"SelectFacets":["CompletionBasis"],"ComponentBasis":["SelectFacets"]}
+          under_gen2={"SecondWeightInterface","BinarySecondWeight","StoppingFamilies","StoppingComponents","StoppingIncidence","GraphCore","GraphCoreLayers","ComponentBasis"}
+          exports={"GraphCoreLayers":["descend","extend_target_layer"],"GraphCore":["detect_old_ridge","no_rank_two_core","extend_of_graph_components"],"StoppingIncidence":["odd_in_subfamily","cost_of_stopping_subfamily","stopping_obstruction","extend_of_local_costs"],"ComponentBasis":["extension_iff_johnson_components"]}
           for m in dependencies:
               sub="gen2/" if m in under_gen2 else ""
               stage("worker","research/math-fleet/workers/w112/"+sub+m+".lean",m)
