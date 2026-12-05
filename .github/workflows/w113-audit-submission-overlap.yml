@@ -1,0 +1,30 @@
+name: W113 compare the active Vega13 claims with open mathematical submissions
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/release/final/whole-open-batches/resume-request.json
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        persist-credentials: false
+        sparse-checkout: research/math-fleet/workers/w113/release/final
+    - name: Audit saved pull request numbers at their immutable Git heads
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GIT_TERMINAL_PROMPT: '0'
+      run: python3 -S research/math-fleet/workers/w113/release/final/resume_coverage.py "$RUNNER_TEMP/overlap"
+    - name: Retain all inspected Git heads and exact matches
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-verified-pr-trees-${{ github.sha }}
+        path: ${{ runner.temp }}/overlap/verified/
+        retention-days: 30
+        if-no-files-found: error

@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import urllib.request
 
-from audit_open_batch_trees import NEEDLES, contents, git, tree, write
+from audit_open_batch_trees import NEEDLES, contents, fetch_trees, git, tree, write
 
 API = "https://api.github.com/repos/lefttosolve2/open-math-agents/pulls/"
 
@@ -33,19 +33,22 @@ def inspect_group(repository, rows, scratch):
         git(repo, "init", "--bare", "--quiet")
         git(repo, "remote", "add", "fork", "https://github.com/" + repository + ".git")
         git(repo, "fetch", "--quiet", "--no-tags", "--no-write-fetch-head", "--depth=1",
-            "--filter=blob:none", "fork", *heads)
+            "--filter=tree:0", "fork", *heads)
         roots = {}
         for head, kind, data in contents(repo, heads):
             if kind != b"commit" or not data.startswith(b"tree "):
                 raise ValueError("fork returned a different Git object")
             roots[head] = data.splitlines()[0][5:].decode()
+        fetch_trees(repo, "fork", roots.values())
         folders = {}
         for root, kind, data in contents(repo, roots.values()):
             if kind != b"tree":
                 raise ValueError("invalid fork root")
             folders[root] = {p.decode(): oid for p, oid in tree(data) if p in (b"proofs", b"reductions")}
         hits = {}
-        for oid, kind, data in contents(repo, {o for dirs in folders.values() for o in dirs.values()}):
+        unique = {o for dirs in folders.values() for o in dirs.values()}
+        fetch_trees(repo, "fork", unique)
+        for oid, kind, data in contents(repo, unique):
             if kind != b"tree":
                 raise ValueError("invalid source directory")
             hits[oid] = {p.decode(): h for p, h in tree(data) if any(p.startswith(n) for n in NEEDLES)}

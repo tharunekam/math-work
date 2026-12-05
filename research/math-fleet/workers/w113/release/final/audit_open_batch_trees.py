@@ -5,7 +5,15 @@ ROOT='Erdos128.erdos_128.R2.H2.R2.H2.R1.H1.R1'
 NEEDLES=[(ROOT+'.H1.').encode(),(ROOT+'.H2.').encode()]
 UP='https://github.com/lefttosolve2/open-math-agents.git'
 def git(repo,*args,data=None):
-    return subprocess.check_output(['git','-c','gc.auto=0','-C',str(repo),*args],input=data,timeout=360)
+    return subprocess.check_output(['git','-c','gc.auto=0','-c','pack.threads=1','-c','index.threads=1','-C',str(repo),*args],input=data,timeout=360)
+def fetch_trees(repo,remote,objects):
+    # A depth-limited fetch applies to commits. An explicitly requested tree
+    # must instead be fetched without a depth constraint. GitHub's tree:0
+    # filter keeps arbitrary descendants and proof source blobs out of the pack.
+    remaining=sorted(set(objects))
+    for off in range(0,len(remaining),64):
+        git(repo,'-c','fetch.negotiationAlgorithm=noop','fetch','--quiet','--no-tags',
+            '--no-write-fetch-head','--recurse-submodules=no','--filter=tree:0',remote,*remaining[off:off+64])
 def contents(repo,oids):
     keys=sorted(set(oids))
     if not keys:return
@@ -39,19 +47,21 @@ def inspect(work,ids,scanned):
         missing=sorted(set(ids)-set(advertised))
         specs=['refs/pull/'+str(i)+'/head:refs/audit/'+str(i) for i in ids if i in advertised]
         if not specs:return {},missing
-        git(repo,'fetch','--quiet','--no-tags','--no-write-fetch-head','--depth=1','--filter=blob:none','upstream',*specs)
+        git(repo,'fetch','--quiet','--no-tags','--no-write-fetch-head','--depth=1','--filter=tree:0','upstream',*specs)
         refs=git(repo,'for-each-ref','--format=%(refname) %(objectname)','refs/audit/').decode().splitlines()
         commits={int(line.split()[0].rsplit('/',1)[1]):line.split()[1] for line in refs}
-        if set(commits)!=set(advertised):raise ValueError('partial pull head fetch')
+        if commits!=advertised:raise ValueError('pull heads changed during fetch')
         roots={}
         for key,typ,data in contents(repo,commits.values()):
             if typ!=b'commit' or not data.startswith(b'tree '):raise ValueError('not a Git commit')
             roots[key]=data.split(b'\n',1)[0][5:].decode()
         dirs={}
+        fetch_trees(repo,"upstream",roots.values())
         for oid,typ,data in contents(repo,roots.values()):
             if typ!=b'tree':raise ValueError('invalid root tree')
             dirs[oid]={kind.decode():n for kind,n in tree(data) if kind in (b'proofs',b'reductions')}
         fresh={v for d in dirs.values() for v in d.values()}-scanned.keys()
+        fetch_trees(repo,"upstream",fresh)
         for oid,typ,data in contents(repo,fresh):
             if typ!=b'tree':raise ValueError('invalid directory tree')
             present=any(b' '+n in data for n in NEEDLES)
@@ -83,13 +93,19 @@ def main(census,work,out,size):
     absent=out/'missing-refs.json'
     missing_refs=set(json.loads(absent.read_bytes())) if absent.exists() else set()
     todo=[n for n in ids if n not in done and n not in missing_refs]
-    for off in range(0,len(todo),size):
-        group=todo[off:off+size]
-        for attempt in range(3):
-            try:rows,missing=inspect(work,group,verified);break
-            except (OSError,ValueError,subprocess.SubprocessError):
-                if attempt==2:raise
-                time.sleep(6)
+    groups=[todo[off:off+size] for off in range(0,len(todo),size)]
+    while groups:
+        group=groups.pop(0)
+        try:
+            rows,missing=inspect(work,group,verified)
+        except (OSError,ValueError,subprocess.SubprocessError):
+            if len(group)>1:
+                mid=len(group)//2
+                groups[0:0]=[group[:mid],group[mid:]]
+                print('retrying smaller Git fetches of',mid,'and',len(group)-mid,'pull heads',flush=True)
+                continue
+            time.sleep(6)
+            rows,missing=inspect(work,group,verified)
         missing_refs.update(missing);write(absent,sorted(missing_refs))
         with state.open('a') as f:
             for n,r in sorted(rows.items()):
