@@ -19,12 +19,18 @@ theorem encode_input (p : PairDigit) : encode (inputRows p)=p.val := by
 
 theorem physical_input (F : Family) (lo c : Nat) :
     inputRows (inputDigit F lo c)=inherited F lo c := by
-  ext r
+  apply Finset.ext
+  intro r
+  change r ∈ (Finset.range 2).filter (fun x => (inputDigit F lo c).val.testBit x=true) ↔
+    r ∈ (Finset.range 2).filter (fun x => lo+x∈actualMask F lo c)
+  simp only [Finset.mem_filter,Finset.mem_range]
   by_cases hr : r<2
-  · interval_cases r <;>
-      simp only [inputRows,Finset.mem_filter,Finset.mem_range,inputDigit,pair_low,pair_high,
-        decide_eq_true_eq,mem_inherited,Nat.add_zero] <;> omega
-  · simp [inputRows,inherited,hr]
+  · simp only [hr,true_and]
+    have small : r=0 ∨ r=1 := by omega
+    rcases small with rfl | rfl
+    · rw [inputDigit,pair_low,decide_eq_true_eq]
+    · rw [inputDigit,pair_high,decide_eq_true_eq]
+  · simp [hr]
 
 def clear (s : Carry) (g : Bits) (p : PairDigit) : Prop :=
   (s.x &&& g.x)=0 ∧ (s.y &&& g.y)=0 ∧ ((s.x ||| g.x) &&& p.val)=0
