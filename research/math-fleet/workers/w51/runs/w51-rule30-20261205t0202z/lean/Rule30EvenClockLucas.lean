@@ -96,7 +96,7 @@ theorem singleton_ray (A : ℤ) (N t m : ℕ) :
   | succ m ih =>
     have same : singleton A N (t+m) (2*m+2) =
         rightTrace ((N : ℤ)-A+2*(t : ℤ)-2) (N+t+m) := by
-      unfold singleton rightTrace
+      unfold W51.WestClockPivots.singleton rightTrace
       rw [show N+(t+m)=N+t+m by omega]
       congr 1
       omega
@@ -117,7 +117,7 @@ theorem singleton_dyadic_ray (A : ℤ) (N t h : ℕ) (positive : 0<h) :
 /-- If a finite moving-left collar has an eventual common period,
 any ray erasure contained in that collar persists at every
 nonnegative multiple of the common period. -/
-theorem parity_periodic (x : Rows) (B P s m : ℕ) (late : B≤s)
+theorem parity_periodic (x : Rows) (B P s m : ℕ) (late : B ≤ s)
     (per : ∀ t, B≤t → ∀ j, j≤2*m → x (t+P) j=x t j) :
     ∀ k, whiteParity x (s+P*k) m = whiteParity x s m := by
   have once (a : ℕ) (ha : B≤a) : ∀ h, h≤m →
