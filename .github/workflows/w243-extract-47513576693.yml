@@ -1,0 +1,69 @@
+name: Read the original W243 triangle-case checker verdict
+on:
+  workflow_dispatch:
+  push:
+    branches: ['research/math-fleet/w243']
+    paths: ['.github/workflows/w243-extract-47513576693.yml']
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: research/math-fleet/w243
+          sparse-checkout: research/math-fleet/workers/w243/verification
+      - name: Bind the official ZIP to the worker revision, verify it, and expose Lean diagnostics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          gh api "repos/$repo/actions/runs/47513576693" --jq '.head_sha' | grep -Fx 'e4a219bd380ec5b7d3f2054e42657ef30f079b64'
+          gh api "repos/$repo/actions/runs/47513576693/artifacts" --jq '.artifacts[] | select(.id == 15932307361) | .name' | grep -Fx 'w243-h1-official-e4a219bd380ec5b7d3f2054e42657ef30f079b64-1'
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/$repo/actions/artifacts/15932307361/zip" -o "$RUNNER_TEMP/receipt.zip"
+          printf '%s  %s\n' 023da46afbac46fd77321d98323eef7d3edbd4ec4cb23e32f66da6d4544eec07 "$RUNNER_TEMP/receipt.zip" | sha256sum -c -
+          python3 - <<'PY'
+          import hashlib,json,os,zipfile
+          from pathlib import Path
+          with zipfile.ZipFile(Path(os.environ['RUNNER_TEMP'])/'receipt.zip') as f:
+              names={Path(x).name:x for x in f.namelist() if not x.endswith('/')}
+              print('Original archive entries:', sorted(names))
+              for label in ('verdict.json','checker.stdout','checker.stderr','checker.log','lean.log','checker.exit','revisions.txt','measurements.txt'):
+                  if label in names:
+                      print('\n'+label+'\n'+f.read(names[label]).decode('utf-8','replace')[:120000])
+              for label,n in names.items():
+                  if 'lean' in label.lower() and label not in ('lean.log',) and not label.endswith('.lean'):
+                      print('\n'+label+'\n'+f.read(n).decode('utf-8','replace')[:120000])
+              raw=f.read(names['verdict.json'])
+              parsed=json.loads(raw)
+              assert parsed['file']=='proofs/Erdos64.erdos_64.R2.H2.R1.H2.R1.H1.lean',parsed
+              assert parsed['verdict']!='accepted',parsed
+              entries=[l.split() for l in f.read(names['SHA256SUMS']).decode().splitlines()]
+              assert any(h==hashlib.sha256(raw).hexdigest() and Path(name).name=='verdict.json' for h,name in entries)
+              dest=Path('research/math-fleet/workers/w243/verification/47513576693/verdict.json')
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              if dest.exists() and dest.read_bytes()!=raw:raise ValueError('Conflicting stored verdict')
+              dest.write_bytes(raw)
+          PY
+      - name: Retain only the original verdict on the research worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- research/math-fleet/workers/w243/verification/47513576693/verdict.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'W243 Erdős 64: retain original rejected triangle-case checker verdict from run 47513576693 (0 sorry)'
+          for attempt in 1 2 3; do
+            if git push origin HEAD:refs/heads/research/math-fleet/w243; then exit 0; fi
+            git fetch --depth=10 origin refs/heads/research/math-fleet/w243
+            git rebase FETCH_HEAD
+          done
+          exit 1
