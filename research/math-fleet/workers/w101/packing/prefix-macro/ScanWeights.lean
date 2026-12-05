@@ -1,4 +1,5 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.Ring.Int.Defs
 import Mathlib.Data.Finset.Card
 
@@ -43,10 +44,13 @@ theorem oblong_scan_weight_bound (labels : Finset ℕ) (side : ℕ)
   rw [sum_scan_weights labels side cols _ boundedCols] at hc
   have combined := add_nonpos hr hc
   rw [← Finset.sum_add_distrib] at combined
-  convert combined using 1
-  apply Finset.sum_congr rfl
-  intro k hk
-  rw [hrows k hk, hcols k hk]
-  cases wide k <;> simp [add_comm]
+  calc
+    _ = ∑ k ∈ labels, (((rows k).card : ℤ) * (if wide k then long k else short k) +
+        ((cols k).card : ℤ) * (if wide k then short k else long k)) := by
+      apply Finset.sum_congr rfl
+      intro k hk
+      rw [hrows k hk, hcols k hk]
+      cases wide k <;> simp [add_comm]
+    _ ≤ 0 := combined
 
 end OblongPacking
