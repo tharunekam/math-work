@@ -8,7 +8,7 @@ open W160NinePacket
 abbrev V := Fin 9
 
 def rel (x y : V) : Prop := (neighbors[x.val]!).testBit y.val = true
-instance (x y : V) : Decidable (rel x y) := inferInstanceAs (Decidable (_ = true))
+instance (x y : V) : Decidable (rel x y) := inferInstanceAs (Decidable ((neighbors[x.val]!).testBit y.val = true))
 
 theorem rel_symm : ∀ x y : V, rel x y ↔ rel y x := by decide +kernel
 
@@ -81,5 +81,64 @@ theorem fold_sum {A : Type*} (f : A → ℕ) (L : List A) (initial : ℕ) :
   induction L generalizing initial with
   | nil => simp
   | cons a l ih => simp [List.foldl, ih, Fin.sum_univ_succ, Nat.add_assoc]
+
+/-- A verified packet leaf gives an actual half at every barycentric combination of its capacities. -/
+theorem decoded_leaf (weights : Array ℕ) (policies : List (ℕ × ℕ))
+    (hb : ∀ k, k < bank.size → bankOK k = true) (h : leafOK weights policies = true)
+    (a : V → ℝ) (ha : ∀ i, 0 ≤ a i) (hasum : (∑ i, a i) = 1) :
+    ∃ t : V → ℝ, (∀ x, 0 ≤ t x ∧ t x ≤ W160Interpolation.mix a (mass weights) x) ∧
+      (∑ x, t x) = 1/2 ∧ W160Interpolation.edge rel t t ≤ 1/25 := by
+  let P := Fin policies.length
+  let n (p : P) := (policies.get p).1
+  let k (p : P) (i : V) := selected (policies.get p).2 i.val
+  let total : ℕ := ∑ p : P, n p
+  simp only [leafOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true, List.mem_range] at h
+  have htotal : 0 < total := by
+    simpa only [fold_sum, zero_add] using h.1.1
+  have hlen : 0 < policies.length := by
+    cases policies with
+    | nil => simp at h
+    | cons _ _ => simp
+  letI : Nonempty P := ⟨⟨0,hlen⟩⟩
+  have pf (p : P) := policy_facts weights (policies.get p) (h.1.2 _ (List.get_mem _ _))
+  have valid (p : P) (i : V) := hb (k p i) ((pf p).2 i).1
+  have ht : (0 : ℝ) < total := by exact_mod_cast htotal
+  have lower (i j : V) (hij : i.val ≤ j.val) :
+      25 * (∑ p : P, n p * cross (k p i) (k p j)) ≤ 230400 * total := by
+    have hoff : j.val - i.val < 9 - i.val := by omega
+    have raw := h.2 i.val i.isLt (j.val-i.val) hoff
+    have eqj : i.val + (j.val-i.val) = j.val := by omega
+    simpa only [eqj, fold_sum, zero_add] using raw
+  have costs (i j : V) :
+      25 * (∑ p : P, n p * cross (k p i) (k p j)) ≤ 230400 * total := by
+    rcases le_total i.val j.val with hij | hji
+    · exact lower i j hij
+    · have sw (p : P) := cross_symm (k p i) (k p j) (valid p i) (valid p j)
+      simp_rw [sw]
+      exact lower j i hji
+  let b (p : P) : ℝ := n p / (total : ℝ)
+  apply W160Interpolation.simplex_half rel (mass weights) (fun p i => half (k p i))
+    a ha hasum b
+  · intro p
+    exact div_pos (by exact_mod_cast (pf p).1) ht
+  · change (∑ p : P, (n p : ℝ) / (total : ℝ)) = 1
+    have he : (∑ p : P, (n p : ℝ)) = (total : ℝ) := by exact_mod_cast (rfl : (∑ p : P, n p) = total)
+    simp only [div_eq_mul_inv, ← Finset.sum_mul, he]
+    exact mul_inv_cancel₀ (ne_of_gt ht)
+  · intro p i x
+    exact ((pf p).2 i).2 x
+  · intro p i
+    exact half_mass _ (valid p i)
+  · intro i j
+    let u : ℕ := ∑ p : P, n p * cross (k p i) (k p j)
+    have hc : (25 : ℝ) * u ≤ 230400 * (total : ℝ) := by exact_mod_cast costs i j
+    calc
+      _ = (u : ℝ) / 230400 / (total : ℝ) := by
+        simp_rw [fun p => real_cross (k p i) (k p j) (valid p j)]
+        simp only [b, u, Nat.cast_sum, Nat.cast_mul, div_eq_mul_inv, Finset.sum_mul]
+        exact Finset.sum_congr rfl fun p _ => by ring
+      _ ≤ 1/25 := by
+        apply (div_le_iff₀ ht).2
+        linarith
 
 end W160NineMeaning
