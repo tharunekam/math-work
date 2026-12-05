@@ -1,4 +1,4 @@
-import PairTable
+import FastPair
 import UpperRollup
 
 /-! A 46-cell red cap from two 23-cell windows, with the order handled by reflection. -/
@@ -32,7 +32,7 @@ theorem reverse_tally (f : Nat → Bool) (i n : Nat) (inside : i+n ≤ 46) :
         show 46-(i+(n+1))+n=45-i by omega]
     simp [tally,Nat.add_comm]
 
-theorem sixteen_in_46 (nine : ShortBound) (f : Nat → Bool) (free : NoAP f 46) :
+theorem sixteen_in_46 (checked : Fast.front 8 23 0 0 9 = false) (nine : ShortBound) (f : Nat → Bool) (free : NoAP f 46) :
     tally f 0 46 ≤ 16 := by
   have band (s : Nat) (hs : s+23≤46) : tally f s 23 ≤ 9 := by
     have q := nine _ (shift free s 23 hs)
@@ -43,14 +43,14 @@ theorem sixteen_in_46 (nine : ShortBound) (f : Nat → Bool) (free : NoAP f 46) 
   apply Classical.byContradiction
   intro many
   by_cases left : 9 ≤ tally f 0 23
-  · exact Fast.eliminates_pair free Fast.no_nine_eight left (by omega)
-  · apply Fast.eliminates_pair (reverse_free free) Fast.no_nine_eight
+  · exact Fast.eliminates_pair free checked left (by omega)
+  · apply Fast.eliminates_pair (reverse_free free) checked
     · have t : tally (rev f) 0 23=tally f 23 23 := reverse_tally f 0 23 (by decide)
       omega
     · have t : tally (rev f) 23 23=tally f 0 23 := reverse_tally f 23 23 (by decide)
       omega
 
-theorem upper96 (nine : ShortBound) (r : Fin 278 → Bool) (hr : RedFree r)
+theorem upper96 (checked : Fast.front 8 23 0 0 9 = false) (nine : ShortBound) (r : Fin 278 → Bool) (hr : RedFree r)
     (last : r (Fin.ofNat 278 277) = false) (penult : r (Fin.ofNat 278 276) = false) :
     tally (color r) 0 278 ≤ 96 := by
   have center : NoAP (color r) 278 := by
@@ -64,7 +64,7 @@ theorem upper96 (nine : ShortBound) (r : Fin 278 → Bool) (hr : RedFree r)
     · simpa [h] using rb
     · simpa [h] using rc
   have one (s : Nat) (lim : s+46 ≤ 278) : tally (color r) s 46 ≤ 16 := by
-    have t := sixteen_in_46 nine _ (shift center s 46 lim)
+    have t := sixteen_in_46 checked nine _ (shift center s 46 lim)
     rwa [shift_tally,Nat.add_zero] at t
   have blocks (k : Nat) (hk : k ≤ 6) : tally (color r) 0 (46*k) ≤ 16*k := by
     induction k with
