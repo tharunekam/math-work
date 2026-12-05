@@ -6,6 +6,7 @@
 #include <bit>
 #include <bitset>
 #include <set>
+#include <tuple>
 #include <unordered_set>
 
 using SingleBits = std::bitset<4096>;
@@ -80,7 +81,7 @@ void make_tables(const std::string &path, SingleTable &singles, PairTable &pairs
 struct Recorded { std::vector<unsigned> singles; std::unordered_set<unsigned> pairs; };
 
 int main(int argc,char **argv) {
-    if(argc!=5) return 2;
+    if(argc!=5 && argc!=6) return 2;
     auto models=read_models(argv[1]);
     std::ifstream chosen(argv[2]), table(argv[3]);
     if(!chosen || !table) return 3;
@@ -92,14 +93,14 @@ int main(int argc,char **argv) {
         else if(kind=='P'){table>>y>>c;known.at(root).pairs.insert(edge_key(x,y,c));}
         else throw std::runtime_error("unexpected extension table tag");
     }
-    SingleTable singles; PairTable pairs;
+    SingleTable singles,usedSingle; PairTable pairs,usedPair;
     make_tables(argv[4],singles,pairs);
     const auto projections=make_projections();
     std::uint64_t roots=0,one=0,two=0,surviving=0,compatible=0;
     for(unsigned r=0;r<models.size();++r) {
         if(models[r].n!=6 || excluded.count(r))continue;
         ++roots;
-        std::vector<std::pair<unsigned,const SingleBits*>> unary;
+        std::vector<std::tuple<unsigned,Base,const SingleBits*>> unary;
         std::vector<std::pair<unsigned,Base>> binary;
         for(unsigned s=1;s<64;++s) {
             const auto &p=projections[s];
@@ -108,7 +109,7 @@ int main(int argc,char **argv) {
             auto base=old_code(models[r].edges,p.sites);
             if(k>=3){
                 auto it=singles.find(base);
-                if(it!=singles.end())unary.emplace_back(s,&it->second);
+                if(it!=singles.end())unary.emplace_back(s,base,&it->second);
             }
             if(k<=5)binary.emplace_back(s,base);
         }
@@ -116,19 +117,26 @@ int main(int argc,char **argv) {
         for(unsigned u:known[r].singles)positives.set(u);
         for(unsigned u=0;u<4096;++u) {
             bool forbidden=false;
-            for(auto [s,b]:unary)if((*b)[projections[s].profile[u]]){forbidden=true;break;}
+            for(auto [s,key,b]:unary) {
+                auto projected=projections[s].profile[u];
+                if((*b)[projected]){usedSingle[key].set(projected);forbidden=true;break;}
+            }
             if(forbidden==positives[u])throw std::runtime_error("single projection disagrees with table");
             ++one; surviving+=!forbidden;
         }
         for(unsigned u:known[r].singles) for(unsigned shade=0;shade<4;++shade) {
-            std::vector<std::pair<unsigned,const PairBits*>> active;
+            std::vector<std::tuple<unsigned,Base,const PairBits*>> active;
             for(auto [s,base]:binary) {
-                auto it=pairs.find(pair_key(base,projections[s].profile[u],shade));
-                if(it!=pairs.end())active.emplace_back(s,&it->second);
+                Base key=pair_key(base,projections[s].profile[u],shade);
+                auto it=pairs.find(key);
+                if(it!=pairs.end())active.emplace_back(s,key,&it->second);
             }
             for(unsigned v:known[r].singles) {
                 bool forbidden=false;
-                for(auto [s,b]:active)if((*b)[projections[s].profile[v]]){forbidden=true;break;}
+                for(auto [s,key,b]:active) {
+                    auto projected=projections[s].profile[v];
+                    if((*b)[projected]){usedPair[key].set(projected);forbidden=true;break;}
+                }
                 if(forbidden==bool(known[r].pairs.count(edge_key(u,v,shade))))
                     throw std::runtime_error("pair projection disagrees with table");
                 ++two; compatible+=!forbidden;
@@ -138,4 +146,31 @@ int main(int argc,char **argv) {
     std::cout<<"single local masks "<<singles.size()<<"; pair local masks "<<pairs.size()<<"\n"
              <<"roots "<<roots<<"; single assignments "<<one<<"; surviving "<<surviving<<"\n"
              <<"pair assignments "<<two<<"; compatible "<<compatible<<"\n";
+    std::uint64_t oneBits=0,twoBits=0;
+    for(const auto &[key,b]:usedSingle)oneBits+=b.count();
+    for(const auto &[key,b]:usedPair)twoBits+=b.count();
+    std::cout<<"selected single keys "<<usedSingle.size()<<"; selected positions "<<oneBits<<"\n"
+             <<"selected pair keys "<<usedPair.size()<<"; selected positions "<<twoBits<<"\n";
+    if(argc==6) {
+        std::ofstream out(argv[5]);
+        if(!out)return 4;
+        std::vector<Base> keys;
+        for(const auto &[key,_]:usedSingle)keys.push_back(key);
+        std::sort(keys.begin(),keys.end());
+        for(auto key:keys) {
+            auto k=key>>30;out<<"S "<<k<<" "<<(key&((Base(1)<<30)-1));
+            for(unsigned y=0;y<(1U<<(2*k));++y)if(usedSingle.at(key)[y])out<<" "<<y;
+            out<<"\n";
+        }
+        keys.clear();
+        for(const auto &[key,_]:usedPair)keys.push_back(key);
+        std::sort(keys.begin(),keys.end());
+        for(auto key:keys) {
+            auto base=key>>12, k=base>>30;
+            out<<"P "<<k<<" "<<(base&((Base(1)<<30)-1))<<" "<<((key>>2)&1023)<<" "<<(key&3);
+            for(unsigned y=0;y<(1U<<(2*k));++y)if(usedPair.at(key)[y])out<<" "<<y;
+            out<<"\n";
+        }
+        if(!out)return 5;
+    }
 }
