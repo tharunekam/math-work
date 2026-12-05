@@ -56,7 +56,7 @@ jobs:
           python3 - <<'PY'
           import hashlib,json,os,pathlib,re,subprocess
           root=pathlib.Path.cwd(); packet=root/'evidence'/os.environ['PACKET']; out=root/'result'; build=root/'build'
-          lean=subprocess.check_output([str(pathlib.Path.home()/'.elan/bin/elan'),'which','--toolchain',os.environ['LEAN_TOOLCHAIN'],'lean'],text=True).strip()
+          lean=subprocess.check_output([str(pathlib.Path.home()/'.elan/bin/elan'),'which','lean'],cwd=root/'formal',text=True).strip()
           records={}
           for module in ['RamseyTripleEnergy','RamseyPuncturedEnergy','RamseyExteriorTriple']:
               src=packet/(module+'.lean');result=build/(module+'.olean');data=src.read_bytes()
