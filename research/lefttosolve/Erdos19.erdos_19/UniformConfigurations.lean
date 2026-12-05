@@ -1,0 +1,71 @@
+import FormalConjectures.ErdosProblems.«19»
+import UniformRange
+
+open Finset
+
+namespace Erdos19Packing
+
+/-- The clique labels containing v, viewed as a line on the n labels. -/
+noncomputable def cliqueSupport {V : Type*} {n : ℕ} (C : Erdos19.EFLConfig V n)
+    (v : V) : Finset (Fin n) := by
+  classical
+  exact univ.filter fun i => v ∈ C.A i
+
+/-- Erdős 19 for configurations with uniform shared-vertex multiplicity and
+the displayed bound on the number of shared vertices. Private vertices have
+no extra multiplicity requirement. -/
+theorem uniform_configuration_chromaticNumber {V : Type*} {n r : ℕ}
+    (C : Erdos19.EFLConfig V n) (hr : 3 ≤ r) (high : 2 * r * r - r ≤ n)
+    (uniform : ∀ v ∈ C.sharedSet, (cliqueSupport C v).card = r)
+    (cutoff : C.sharedSet.card + (2 * ((n - 1) / (r - 1) + (r - 1) * (r - 1)) + r * r)
+        ≤ 3 * n) : C.graph.chromaticNumber = n := by
+  classical
+  let s := cliqueSupport C
+  let K := C.sharedSet.image s
+  have incidence {v : V} {i : Fin n} : i ∈ s v ↔ v ∈ C.A i := by simp [s, cliqueSupport]
+  have lin {u v : V} (ne : u ≠ v) : (s u ∩ s v).card ≤ 1 := by
+    apply card_le_one.mpr
+    intro i hi j hj
+    by_contra ij
+    have vi := mem_inter.mp hi
+    have vj := mem_inter.mp hj
+    apply ne
+    exact card_le_one.mp (C.inter_le i j ij) u
+      (mem_inter.mpr ⟨incidence.mp vi.1, incidence.mp vj.1⟩) v
+      (mem_inter.mpr ⟨incidence.mp vi.2, incidence.mp vj.2⟩)
+  have rankK : ∀ A ∈ K, A.card = r := by
+    intro A hA
+    obtain ⟨u, hu, rfl⟩ := mem_image.mp hA
+    exact uniform u hu
+  have linK : ∀ A ∈ K, ∀ B ∈ K, A ≠ B → (A ∩ B).card ≤ 1 := by
+    intro A hA B hB ne
+    obtain ⟨u, _, rfl⟩ := mem_image.mp hA
+    obtain ⟨v, _, rfl⟩ := mem_image.mp hB
+    exact lin (fun eqn => ne (congrArg s eqn))
+  have sizeK : K.card ≤ C.sharedSet.card := card_image_le
+  obtain ⟨color, good⟩ := uniform_range K hr high rankK linK (by omega)
+  let col (v : V) : Fin n := if h : v ∈ C.sharedSet then color ⟨s v, mem_image_of_mem s h⟩
+    else ⟨0, by
+      obtain ⟨i, hi⟩ := C.cover v
+      rw [← C.card_eq i]
+      exact card_pos.mpr ⟨v,hi⟩⟩
+  refine le_antisymm (SimpleGraph.Colorable.chromaticNumber_le (C.colorable_of_sharedColoring col ?_))
+    C.le_chromaticNumber
+  intro i u v hu hv su sv same
+  have inside (w : V) (hw : w ∈ C.A i) (sw : C.IsShared w) : w ∈ C.sharedSet :=
+    mem_filter.mpr ⟨mem_biUnion.mpr ⟨i, mem_univ i, hw⟩,sw⟩
+  have mu := inside u hu su
+  have mv := inside v hv sv
+  by_contra ne
+  have distinct : s u ≠ s v := by
+    intro eqn
+    have tiny := lin ne
+    rw [eqn, inter_self] at tiny
+    have rank : (s v).card = r := uniform v mv
+    omega
+  have hit : (s u ∩ s v).Nonempty := ⟨i, mem_inter.mpr ⟨incidence.mpr hu, incidence.mpr hv⟩⟩
+  apply good ⟨s u, mem_image_of_mem s mu⟩ ⟨s v, mem_image_of_mem s mv⟩
+    (fun eqn => distinct (congrArg Subtype.val eqn)) hit
+  simpa only [col, dif_pos mu, dif_pos mv] using same
+
+end Erdos19Packing
