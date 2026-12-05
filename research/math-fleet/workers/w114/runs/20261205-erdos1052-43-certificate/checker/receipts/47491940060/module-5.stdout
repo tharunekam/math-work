@@ -1,0 +1,1426 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:22:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {13, 19, 43, 61}, f;
+    2 ≤ 13 ∧
+      2 ≤ 21904 ∧
+        ↑33554432 / ↑K / 2 ≤ 1 ∧
+          2 / (↑21904 - 1) ≤ 2825637 / 268435456 ∧
+            (∀ f ∈ {13, 19, 43, 61},
+                2 / (↑21904 - 1) ≤
+                  (fun f =>
+                      (if f = 19 then 3579140 else if f = 43 then 97578 else if f = 61 then 1104673 else 383490) /
+                        268435456)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 128 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {13, 19, 43, 61}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (61 + 1) 128 ≤ q → q ≤ max (128 - 1) 21904 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((21904 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {13, 19, 43, 61}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          128 ≤ q →
+                            q ≤ 21904 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2825637 / 268435456) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 19 then 3579140
+                                              else if f = 43 then 97578 else if f = 61 then 1104673 else 383490) /
+                                              268435456)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 21904 (6 * 128 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (2825637 / 268435456) +
+                          ∑ f ∈ {13, 19, 43, 61},
+                            (fun f =>
+                                (if f = 19 then 3579140
+                                  else if f = 43 then 97578 else if f = 61 then 1104673 else 383490) /
+                                  268435456)
+                              f) <
+                      1 - ↑33554432 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:24:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((128 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {13, 19, 43, 61}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        61 < y →
+          y < 128 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 71, threes := 0, scale := 268435456, factors := {13, 19, 43, 61, 71} },
+                        { lower := 103, threes := 2, scale := 268435456, factors := {19, 43, 61, 103} },
+                        { lower := 113, threes := 1, scale := 67108864, factors := {13, 43, 61, 113} },
+                        { lower := 127, threes := 2, scale := 4294967296, factors := {13, 19, 43, 61, 127} }})
+                  y (2 - ↑j) (33554432 * 2 ^ ↑k) (insert y ({13, 19, 43, 61} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {13, 19, 43, 61}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          61 < y →
+            y < 128 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 71, threes := 0, scale := 268435456, factors := {13, 19, 43, 61, 71} },
+                          { lower := 103, threes := 2, scale := 268435456, factors := {19, 43, 61, 103} },
+                          { lower := 113, threes := 1, scale := 67108864, factors := {13, 43, 61, 113} },
+                          { lower := 127, threes := 2, scale := 4294967296, factors := {13, 19, 43, 61, 127} }})
+                    y (2 - ↑j) (33554432 * 2 ^ ↑k) (insert y ({13, 19, 43, 61} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨1, ⋯⟩,
+        scale := 33554432 * 2 ^ ↑⟨1, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩)
+            ({13, 19, 43, 61} \ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩) }
+      (List.insert { lower := 71, threes := 0, scale := 268435456, factors := {13, 19, 43, 61, 71} }
+        (List.insert { lower := 103, threes := 2, scale := 268435456, factors := {19, 43, 61, 103} }
+          (List.insert { lower := 113, threes := 1, scale := 67108864, factors := {13, 43, 61, 113} }
+            [{ lower := 127, threes := 2, scale := 4294967296, factors := {13, 19, 43, 61, 127} }]))),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:42:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {13, 19, 43, 61, 127}, f;
+    2 ≤ 13 ∧
+      2 ≤ 30701 ∧
+        ↑4294967296 / ↑K / 2 ≤ 1 ∧
+          2 / (↑30701 - 1) ≤ 2825637 / 268435456 ∧
+            (∀ f ∈ {13, 19, 43, 61, 127},
+                2 / (↑30701 - 1) ≤
+                  (fun f =>
+                      (if f = 19 then 885926
+                        else if f = 43 then 97578 else if f = 61 then 1104673 else if f = 127 then 17488 else 383490) /
+                        268435456)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 152 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {13, 19, 43, 61, 127}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (127 + 1) 152 ≤ q → q ≤ max (152 - 1) 30701 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((30701 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {13, 19, 43, 61, 127}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          152 ≤ q →
+                            q ≤ 30701 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2825637 / 268435456) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 19 then 885926
+                                              else
+                                                if f = 43 then 97578
+                                                else if f = 61 then 1104673 else if f = 127 then 17488 else 383490) /
+                                              268435456)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 30701 (6 * 152 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (2825637 / 268435456) +
+                          ∑ f ∈ {13, 19, 43, 61, 127},
+                            (fun f =>
+                                (if f = 19 then 885926
+                                  else
+                                    if f = 43 then 97578
+                                    else if f = 61 then 1104673 else if f = 127 then 17488 else 383490) /
+                                  268435456)
+                              f) <
+                      1 - ↑4294967296 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:44:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((152 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {13, 19, 43, 61, 127}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        127 < y →
+          y < 152 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 151, threes := 2, scale := 34359738368, factors := {13, 43, 61, 127, 151} }})
+                  y (2 - ↑j) (4294967296 * 2 ^ ↑k) (insert y ({13, 19, 43, 61, 127} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {13, 19, 43, 61, 127}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          127 < y →
+            y < 152 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 151, threes := 2, scale := 34359738368, factors := {13, 43, 61, 127, 151} }})
+                    y (2 - ↑j) (4294967296 * 2 ^ ↑k) (insert y ({13, 19, 43, 61, 127} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨3, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨0, ⋯⟩,
+        scale := 4294967296 * 2 ^ ↑⟨3, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨3, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩)
+            ({13, 19, 43, 61, 127} \ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 151, threes := 2, scale := 34359738368, factors := {13, 43, 61, 127, 151} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:46:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:59:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {13, 43, 61, 127, 151}, f;
+    2 ≤ 13 ∧
+      2 ≤ 37992 ∧
+        ↑34359738368 / ↑K / 2 ≤ 1 ∧
+          2 / (↑37992 - 1) ≤ 2817629 / 536870912 ∧
+            (∀ f ∈ {13, 43, 61, 127, 151},
+                2 / (↑37992 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 1376675
+                        else
+                          if f = 61 then 2209346 else if f = 127 then 28264 else if f = 151 then 222307 else 646055) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {13, 43, 61, 127, 151}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (151 + 1) 192 ≤ q → q ≤ max (192 - 1) 37992 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((37992 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {13, 43, 61, 127, 151}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 37992 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2817629 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 1376675
+                                              else
+                                                if f = 61 then 2209346
+                                                else if f = 127 then 28264 else if f = 151 then 222307 else 646055) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 37992 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (2817629 / 536870912) +
+                          ∑ f ∈ {13, 43, 61, 127, 151},
+                            (fun f =>
+                                (if f = 43 then 1376675
+                                  else
+                                    if f = 61 then 2209346
+                                    else if f = 127 then 28264 else if f = 151 then 222307 else 646055) /
+                                  536870912)
+                              f) <
+                      1 - ↑34359738368 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:61:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((192 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {13, 43, 61, 127, 151}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        151 < y →
+          y < 192 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 191, threes := 1, scale := 2199023255552, factors := {13, 43, 61, 127, 151, 191} }})
+                  y (2 - ↑j) (34359738368 * 2 ^ ↑k) (insert y ({13, 43, 61, 127, 151} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {13, 43, 61, 127, 151}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          151 < y →
+            y < 192 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 191, threes := 1, scale := 2199023255552, factors := {13, 43, 61, 127, 151, 191} }})
+                    y (2 - ↑j) (34359738368 * 2 ^ ↑k) (insert y ({13, 43, 61, 127, 151} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨1, ⋯⟩,
+        scale := 34359738368 * 2 ^ ↑⟨6, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩)
+            ({13, 43, 61, 127, 151} \ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 191, threes := 1, scale := 2199023255552, factors := {13, 43, 61, 127, 151, 191} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:63:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:75:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {13, 43, 61, 127, 151, 191}, f;
+    2 ≤ 13 ∧
+      2 ≤ 46847 ∧
+        ↑2199023255552 / ↑K / 2 ≤ 1 ∧
+          2 / (↑46847 - 1) ≤ 3878224 / 536870912 ∧
+            (∀ f ∈ {13, 43, 61, 127, 151, 191},
+                2 / (↑46847 - 1) ≤
+                  (fun f =>
+                      (if f = 13 then 646055
+                        else if f = 43 then 316080 else if f = 61 then 2209346 else if f = 151 then 222307 else 22921) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {13, 43, 61, 127, 151, 191}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (191 + 1) 192 ≤ q → q ≤ max (192 - 1) 46847 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((46847 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {13, 43, 61, 127, 151, 191}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 46847 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (3878224 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 13 then 646055
+                                              else
+                                                if f = 43 then 316080
+                                                else if f = 61 then 2209346 else if f = 151 then 222307 else 22921) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 46847 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (3878224 / 536870912) +
+                          ∑ f ∈ {13, 43, 61, 127, 151, 191},
+                            (fun f =>
+                                (if f = 13 then 646055
+                                  else
+                                    if f = 43 then 316080
+                                    else if f = 61 then 2209346 else if f = 151 then 222307 else 22921) /
+                                  536870912)
+                              f) <
+                      1 - ↑2199023255552 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:90:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {13, 43, 61, 113}, f;
+    2 ≤ 13 ∧
+      2 ≤ 23690 ∧
+        ↑67108864 / ↑K / 2 ≤ 1 ∧
+          2 / (↑23690 - 1) ≤ 2825637 / 268435456 ∧
+            (∀ f ∈ {13, 43, 61, 113},
+                2 / (↑23690 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 97578 else if f = 61 then 1104673 else if f = 113 then 22664 else 383490) /
+                        268435456)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 128 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {13, 43, 61, 113}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (113 + 1) 128 ≤ q → q ≤ max (128 - 1) 23690 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((23690 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {13, 43, 61, 113}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          128 ≤ q →
+                            q ≤ 23690 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2825637 / 268435456) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 97578
+                                              else if f = 61 then 1104673 else if f = 113 then 22664 else 383490) /
+                                              268435456)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 23690 (6 * 128 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (2825637 / 268435456) +
+                          ∑ f ∈ {13, 43, 61, 113},
+                            (fun f =>
+                                (if f = 43 then 97578
+                                  else if f = 61 then 1104673 else if f = 113 then 22664 else 383490) /
+                                  268435456)
+                              f) <
+                      1 - ↑67108864 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:92:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((128 + 1).log2 + 1)) (j : Fin (1 + 1)),
+    ∀ U ∈ {13, 43, 61, 113}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        113 < y →
+          y < 128 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 127, threes := 1, scale := 8589934592, factors := {13, 43, 61, 113, 127} }})
+                  y (1 - ↑j) (67108864 * 2 ^ ↑k) (insert y ({13, 43, 61, 113} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (1 + 1)),
+      ∀ U ∈ {13, 43, 61, 113}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          113 < y →
+            y < 128 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 127, threes := 1, scale := 8589934592, factors := {13, 43, 61, 113, 127} }})
+                    y (1 - ↑j) (67108864 * 2 ^ ↑k) (insert y ({13, 43, 61, 113} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨7, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩, threes := 1 - ↑⟨0, ⋯⟩,
+        scale := 67108864 * 2 ^ ↑⟨7, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨7, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩)
+            ({13, 43, 61, 113} \ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 127, threes := 1, scale := 8589934592, factors := {13, 43, 61, 113, 127} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:94:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:106:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {13, 43, 61, 113, 127}, f;
+    2 ≤ 13 ∧
+      2 ≤ 36129 ∧
+        ↑8589934592 / ↑K / 2 ≤ 1 ∧
+          2 / (↑36129 - 1) ≤ 5651273 / 536870912 ∧
+            (∀ f ∈ {13, 43, 61, 113, 127},
+                2 / (↑36129 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 195155
+                        else if f = 61 then 2209346 else if f = 113 then 37121 else if f = 127 then 29721 else 766980) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 128 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {13, 43, 61, 113, 127}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (127 + 1) 128 ≤ q → q ≤ max (128 - 1) 36129 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((36129 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {13, 43, 61, 113, 127}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          128 ≤ q →
+                            q ≤ 36129 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (5651273 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 195155
+                                              else
+                                                if f = 61 then 2209346
+                                                else if f = 113 then 37121 else if f = 127 then 29721 else 766980) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 36129 (6 * 128 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (5651273 / 536870912) +
+                          ∑ f ∈ {13, 43, 61, 113, 127},
+                            (fun f =>
+                                (if f = 43 then 195155
+                                  else
+                                    if f = 61 then 2209346
+                                    else if f = 113 then 37121 else if f = 127 then 29721 else 766980) /
+                                  536870912)
+                              f) <
+                      1 - ↑8589934592 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:123:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {19, 43, 61, 103}, f;
+    2 ≤ 13 ∧
+      2 ≤ 28359 ∧
+        ↑268435456 / ↑K / 2 ≤ 1 ∧
+          2 / (↑28359 - 1) ≤ 5651273 / 536870912 ∧
+            (∀ f ∈ {19, 43, 61, 103},
+                2 / (↑28359 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 195155 else if f = 61 then 2209346 else if f = 103 then 1306256 else 1771852) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 152 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {19, 43, 61, 103}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (103 + 1) 152 ≤ q → q ≤ max (152 - 1) 28359 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((28359 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {19, 43, 61, 103}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          152 ≤ q →
+                            q ≤ 28359 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (5651273 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 195155
+                                              else if f = 61 then 2209346 else if f = 103 then 1306256 else 1771852) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 28359 (6 * 152 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (5651273 / 536870912) +
+                          ∑ f ∈ {19, 43, 61, 103},
+                            (fun f =>
+                                (if f = 43 then 195155
+                                  else if f = 61 then 2209346 else if f = 103 then 1306256 else 1771852) /
+                                  536870912)
+                              f) <
+                      1 - ↑268435456 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:125:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((152 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {19, 43, 61, 103}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        103 < y →
+          y < 152 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 113, threes := 1, scale := 536870912, factors := {43, 61, 103, 113} },
+                        { lower := 127, threes := 2, scale := 34359738368, factors := {19, 43, 61, 103, 127} },
+                        { lower := 151, threes := 2, scale := 2147483648, factors := {43, 61, 103, 151} }})
+                  y (2 - ↑j) (268435456 * 2 ^ ↑k) (insert y ({19, 43, 61, 103} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {19, 43, 61, 103}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          103 < y →
+            y < 152 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 113, threes := 1, scale := 536870912, factors := {43, 61, 103, 113} },
+                          { lower := 127, threes := 2, scale := 34359738368, factors := {19, 43, 61, 103, 127} },
+                          { lower := 151, threes := 2, scale := 2147483648, factors := {43, 61, 103, 151} }})
+                    y (2 - ↑j) (268435456 * 2 ^ ↑k) (insert y ({19, 43, 61, 103} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨1, ⋯⟩,
+        scale := 268435456 * 2 ^ ↑⟨1, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩)
+            ({19, 43, 61, 103} \ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩) }
+      (List.insert { lower := 113, threes := 1, scale := 536870912, factors := {43, 61, 103, 113} }
+        (List.insert { lower := 127, threes := 2, scale := 34359738368, factors := {19, 43, 61, 103, 127} }
+          [{ lower := 151, threes := 2, scale := 2147483648, factors := {43, 61, 103, 151} }])),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:142:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {43, 61, 103, 151}, f;
+    2 ≤ 13 ∧
+      2 ≤ 35582 ∧
+        ↑2147483648 / ↑K / 2 ≤ 1 ∧
+          2 / (↑35582 - 1) ≤ 2810843 / 536870912 ∧
+            (∀ f ∈ {43, 61, 103, 151},
+                2 / (↑35582 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 2209346 else if f = 103 then 1306256 else if f = 151 then 222307 else 1383461) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {43, 61, 103, 151}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (151 + 1) 192 ≤ q → q ≤ max (192 - 1) 35582 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((35582 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {43, 61, 103, 151}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 35582 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2810843 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 2209346
+                                              else if f = 103 then 1306256 else if f = 151 then 222307 else 1383461) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 35582 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (2810843 / 536870912) +
+                          ∑ f ∈ {43, 61, 103, 151},
+                            (fun f =>
+                                (if f = 61 then 2209346
+                                  else if f = 103 then 1306256 else if f = 151 then 222307 else 1383461) /
+                                  536870912)
+                              f) <
+                      1 - ↑2147483648 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:144:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((192 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {43, 61, 103, 151}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        151 < y →
+          y < 192 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 191, threes := 1, scale := 137438953472, factors := {43, 61, 103, 151, 191} }})
+                  y (2 - ↑j) (2147483648 * 2 ^ ↑k) (insert y ({43, 61, 103, 151} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {43, 61, 103, 151}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          151 < y →
+            y < 192 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 191, threes := 1, scale := 137438953472, factors := {43, 61, 103, 151, 191} }})
+                    y (2 - ↑j) (2147483648 * 2 ^ ↑k) (insert y ({43, 61, 103, 151} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨1, ⋯⟩,
+        scale := 2147483648 * 2 ^ ↑⟨6, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩)
+            ({43, 61, 103, 151} \ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 191, threes := 1, scale := 137438953472, factors := {43, 61, 103, 151, 191} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:146:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:158:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {43, 61, 103, 151, 191}, f;
+    2 ≤ 13 ∧
+      2 ≤ 44626 ∧
+        ↑137438953472 / ↑K / 2 ≤ 1 ∧
+          2 / (↑44626 - 1) ≤ 3999149 / 536870912 ∧
+            (∀ f ∈ {43, 61, 103, 151, 191},
+                2 / (↑44626 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 2209346
+                        else
+                          if f = 103 then 1306256 else if f = 151 then 222307 else if f = 191 then 24062 else 195155) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {43, 61, 103, 151, 191}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (191 + 1) 192 ≤ q → q ≤ max (192 - 1) 44626 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((44626 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {43, 61, 103, 151, 191}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 44626 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (3999149 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 2209346
+                                              else
+                                                if f = 103 then 1306256
+                                                else if f = 151 then 222307 else if f = 191 then 24062 else 195155) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 44626 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (3999149 / 536870912) +
+                          ∑ f ∈ {43, 61, 103, 151, 191},
+                            (fun f =>
+                                (if f = 61 then 2209346
+                                  else
+                                    if f = 103 then 1306256
+                                    else if f = 151 then 222307 else if f = 191 then 24062 else 195155) /
+                                  536870912)
+                              f) <
+                      1 - ↑137438953472 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:174:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {19, 43, 61, 103, 127}, f;
+    2 ≤ 13 ∧
+      2 ≤ 42721 ∧
+        ↑34359738368 / ↑K / 2 ≤ 1 ∧
+          2 / (↑42721 - 1) ≤ 2979219 / 536870912 ∧
+            (∀ f ∈ {19, 43, 61, 103, 127},
+                2 / (↑42721 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 1215085
+                        else
+                          if f = 61 then 2209346 else if f = 103 then 1306256 else if f = 127 then 25135 else 1771852) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {19, 43, 61, 103, 127}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (127 + 1) 192 ≤ q → q ≤ max (192 - 1) 42721 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((42721 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {19, 43, 61, 103, 127}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 42721 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2979219 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 1215085
+                                              else
+                                                if f = 61 then 2209346
+                                                else if f = 103 then 1306256 else if f = 127 then 25135 else 1771852) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 42721 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (2979219 / 536870912) +
+                          ∑ f ∈ {19, 43, 61, 103, 127},
+                            (fun f =>
+                                (if f = 43 then 1215085
+                                  else
+                                    if f = 61 then 2209346
+                                    else if f = 103 then 1306256 else if f = 127 then 25135 else 1771852) /
+                                  536870912)
+                              f) <
+                      1 - ↑34359738368 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:176:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((192 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {19, 43, 61, 103, 127}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        127 < y →
+          y < 192 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 151, threes := 2, scale := 274877906944, factors := {43, 61, 103, 127, 151} },
+                        { lower := 191, threes := 1, scale := 2199023255552, factors := {19, 43, 61, 103, 127, 191} }})
+                  y (2 - ↑j) (34359738368 * 2 ^ ↑k) (insert y ({19, 43, 61, 103, 127} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {19, 43, 61, 103, 127}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          127 < y →
+            y < 192 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 151, threes := 2, scale := 274877906944, factors := {43, 61, 103, 127, 151} },
+                          { lower := 191, threes := 1, scale := 2199023255552,
+                            factors := {19, 43, 61, 103, 127, 191} }})
+                    y (2 - ↑j) (34359738368 * 2 ^ ↑k) (insert y ({19, 43, 61, 103, 127} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨3, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨0, ⋯⟩,
+        scale := 34359738368 * 2 ^ ↑⟨3, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨3, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩)
+            ({19, 43, 61, 103, 127} \ ↑⟨{ val := ↑[19], nodup := ⋯ }, ⋯⟩) }
+      (List.insert { lower := 151, threes := 2, scale := 274877906944, factors := {43, 61, 103, 127, 151} }
+        [{ lower := 191, threes := 1, scale := 2199023255552, factors := {19, 43, 61, 103, 127, 191} }]),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:191:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {19, 43, 61, 103, 127, 191}, f;
+    2 ≤ 13 ∧
+      2 ≤ 54296 ∧
+        ↑2199023255552 / ↑K / 2 ≤ 1 ∧
+          2 / (↑54296 - 1) ≤ 3999149 / 536870912 ∧
+            (∀ f ∈ {19, 43, 61, 103, 127, 191},
+                2 / (↑54296 - 1) ≤
+                  (fun f =>
+                      (if f = 19 then 1771852
+                        else
+                          if f = 43 then 195155 else if f = 61 then 2209346 else if f = 103 then 1306256 else 19777) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {19, 43, 61, 103, 127, 191}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (191 + 1) 192 ≤ q → q ≤ max (192 - 1) 54296 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((54296 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {19, 43, 61, 103, 127, 191}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 54296 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (3999149 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 19 then 1771852
+                                              else
+                                                if f = 43 then 195155
+                                                else if f = 61 then 2209346 else if f = 103 then 1306256 else 19777) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 54296 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (3999149 / 536870912) +
+                          ∑ f ∈ {19, 43, 61, 103, 127, 191},
+                            (fun f =>
+                                (if f = 19 then 1771852
+                                  else
+                                    if f = 43 then 195155
+                                    else if f = 61 then 2209346 else if f = 103 then 1306256 else 19777) /
+                                  536870912)
+                              f) <
+                      1 - ↑2199023255552 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:208:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (2 + 1) * ∏ f ∈ {43, 61, 103, 127, 151}, f;
+    2 ≤ 13 ∧
+      2 ≤ 58495 ∧
+        ↑274877906944 / ↑K / 2 ≤ 1 ∧
+          2 / (↑58495 - 1) ≤ 847313 / 536870912 ∧
+            (∀ f ∈ {43, 61, 103, 127, 151},
+                2 / (↑58495 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 2209346
+                        else
+                          if f = 103 then 1306256 else if f = 127 then 565506 else if f = 151 then 222307 else 195155) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 384 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (2 + 2)),
+                    ∀ U ∈ {43, 61, 103, 127, 151}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (151 + 1) 384 ≤ q → q ≤ max (384 - 1) 58495 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((58495 + 1).log2 + 1)) (j : Fin (2 + 1)),
+                      ∀ U ∈ {43, 61, 103, 127, 151}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          384 ≤ q →
+                            q ≤ 58495 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (847313 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 2209346
+                                              else
+                                                if f = 103 then 1306256
+                                                else if f = 127 then 565506 else if f = 151 then 222307 else 195155) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 58495 (6 * 384 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑2 * (847313 / 536870912) +
+                          ∑ f ∈ {43, 61, 103, 127, 151},
+                            (fun f =>
+                                (if f = 61 then 2209346
+                                  else
+                                    if f = 103 then 1306256
+                                    else if f = 127 then 565506 else if f = 151 then 222307 else 195155) /
+                                  536870912)
+                              f) <
+                      1 - ↑274877906944 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:210:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((384 + 1).log2 + 1)) (j : Fin (2 + 1)),
+    ∀ U ∈ {43, 61, 103, 127, 151}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        151 < y →
+          y < 384 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 191, threes := 1, scale := 17592186044416, factors := {43, 61, 103, 127, 151, 191} },
+                        { lower := 257, threes := 1, scale := 549755813888, factors := {61, 103, 127, 151, 257} },
+                        { lower := 383, threes := 1, scale := 35184372088832,
+                          factors := {43, 61, 103, 127, 151, 383} }})
+                  y (2 - ↑j) (274877906944 * 2 ^ ↑k) (insert y ({43, 61, 103, 127, 151} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (2 + 1)),
+      ∀ U ∈ {43, 61, 103, 127, 151}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          151 < y →
+            y < 384 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 191, threes := 1, scale := 17592186044416,
+                            factors := {43, 61, 103, 127, 151, 191} },
+                          { lower := 257, threes := 1, scale := 549755813888, factors := {61, 103, 127, 151, 257} },
+                          { lower := 383, threes := 1, scale := 35184372088832,
+                            factors := {43, 61, 103, 127, 151, 383} }})
+                    y (2 - ↑j) (274877906944 * 2 ^ ↑k) (insert y ({43, 61, 103, 127, 151} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩, threes := 2 - ↑⟨1, ⋯⟩,
+        scale := 274877906944 * 2 ^ ↑⟨1, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩)
+            ({43, 61, 103, 127, 151} \ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩) }
+      (List.insert { lower := 191, threes := 1, scale := 17592186044416, factors := {43, 61, 103, 127, 151, 191} }
+        (List.insert { lower := 257, threes := 1, scale := 549755813888, factors := {61, 103, 127, 151, 257} }
+          [{ lower := 383, threes := 1, scale := 35184372088832, factors := {43, 61, 103, 127, 151, 383} }])),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:226:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {43, 61, 103, 127, 151, 383}, f;
+    2 ≤ 13 ∧
+      2 ≤ 68538 ∧
+        ↑35184372088832 / ↑K / 2 ≤ 1 ∧
+          2 / (↑68538 - 1) ≤ 2794303 / 1073741824 ∧
+            (∀ f ∈ {43, 61, 103, 127, 151, 383},
+                2 / (↑68538 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 4418691
+                        else
+                          if f = 103 then 2612511
+                          else
+                            if f = 127 then 31334
+                            else if f = 151 then 444614 else if f = 383 then 1403585 else 390310) /
+                        1073741824)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 384 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {43, 61, 103, 127, 151, 383}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (383 + 1) 384 ≤ q → q ≤ max (384 - 1) 68538 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((68538 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {43, 61, 103, 127, 151, 383}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          384 ≤ q →
+                            q ≤ 68538 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2794303 / 1073741824) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 4418691
+                                              else
+                                                if f = 103 then 2612511
+                                                else
+                                                  if f = 127 then 31334
+                                                  else
+                                                    if f = 151 then 444614 else if f = 383 then 1403585 else 390310) /
+                                              1073741824)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 68538 (6 * 384 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (2794303 / 1073741824) +
+                          ∑ f ∈ {43, 61, 103, 127, 151, 383},
+                            (fun f =>
+                                (if f = 61 then 4418691
+                                  else
+                                    if f = 103 then 2612511
+                                    else
+                                      if f = 127 then 31334
+                                      else if f = 151 then 444614 else if f = 383 then 1403585 else 390310) /
+                                  1073741824)
+                              f) <
+                      1 - ↑35184372088832 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:240:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {61, 103, 127, 151, 257}, f;
+    2 ≤ 13 ∧
+      2 ≤ 65483 ∧
+        ↑549755813888 / ↑K / 2 ≤ 1 ∧
+          2 / (↑65483 - 1) ≤ 5621685 / 1073741824 ∧
+            (∀ f ∈ {61, 103, 127, 151, 257},
+                2 / (↑65483 - 1) ≤
+                  (fun f =>
+                      (if f = 103 then 2612511
+                        else
+                          if f = 127 then 32796 else if f = 151 then 444614 else if f = 257 then 522503 else 4418691) /
+                        1073741824)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 258 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {61, 103, 127, 151, 257}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (257 + 1) 258 ≤ q → q ≤ max (258 - 1) 65483 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((65483 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {61, 103, 127, 151, 257}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          258 ≤ q →
+                            q ≤ 65483 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (5621685 / 1073741824) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 103 then 2612511
+                                              else
+                                                if f = 127 then 32796
+                                                else if f = 151 then 444614 else if f = 257 then 522503 else 4418691) /
+                                              1073741824)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 65483 (6 * 258 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (5621685 / 1073741824) +
+                          ∑ f ∈ {61, 103, 127, 151, 257},
+                            (fun f =>
+                                (if f = 103 then 2612511
+                                  else
+                                    if f = 127 then 32796
+                                    else if f = 151 then 444614 else if f = 257 then 522503 else 4418691) /
+                                  1073741824)
+                              f) <
+                      1 - ↑549755813888 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:256:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {43, 61, 103, 127, 151, 191}, f;
+    2 ≤ 13 ∧
+      2 ≤ 82834 ∧
+        ↑17592186044416 / ↑K / 2 ≤ 1 ∧
+          2 / (↑82834 - 1) ≤ 2799711 / 1073741824 ∧
+            (∀ f ∈ {43, 61, 103, 127, 151, 191},
+                2 / (↑82834 - 1) ≤
+                  (fun f =>
+                      (if f = 43 then 390310
+                        else
+                          if f = 61 then 4418691 else if f = 103 then 2612511 else if f = 151 then 444614 else 25926) /
+                        1073741824)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 384 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {43, 61, 103, 127, 151, 191}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (191 + 1) 384 ≤ q → q ≤ max (384 - 1) 82834 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((82834 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {43, 61, 103, 127, 151, 191}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          384 ≤ q →
+                            q ≤ 82834 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (2799711 / 1073741824) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 43 then 390310
+                                              else
+                                                if f = 61 then 4418691
+                                                else if f = 103 then 2612511 else if f = 151 then 444614 else 25926) /
+                                              1073741824)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 82834 (6 * 384 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (2799711 / 1073741824) +
+                          ∑ f ∈ {43, 61, 103, 127, 151, 191},
+                            (fun f =>
+                                (if f = 43 then 390310
+                                  else
+                                    if f = 61 then 4418691
+                                    else if f = 103 then 2612511 else if f = 151 then 444614 else 25926) /
+                                  1073741824)
+                              f) <
+                      1 - ↑17592186044416 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:258:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((384 + 1).log2 + 1)) (j : Fin (1 + 1)),
+    ∀ U ∈ {43, 61, 103, 127, 151, 191}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        191 < y →
+          y < 384 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 257, threes := 0, scale := 35184372088832, factors := {61, 103, 127, 151, 191, 257} },
+                        { lower := 383, threes := 0, scale := 2251799813685248,
+                          factors := {43, 61, 103, 127, 151, 191, 383} }})
+                  y (1 - ↑j) (17592186044416 * 2 ^ ↑k) (insert y ({43, 61, 103, 127, 151, 191} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (1 + 1)),
+      ∀ U ∈ {43, 61, 103, 127, 151, 191}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          191 < y →
+            y < 384 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 257, threes := 0, scale := 35184372088832,
+                            factors := {61, 103, 127, 151, 191, 257} },
+                          { lower := 383, threes := 0, scale := 2251799813685248,
+                            factors := {43, 61, 103, 127, 151, 191, 383} }})
+                    y (1 - ↑j) (17592186044416 * 2 ^ ↑k) (insert y ({43, 61, 103, 127, 151, 191} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩, threes := 1 - ↑⟨1, ⋯⟩,
+        scale := 17592186044416 * 2 ^ ↑⟨1, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨1, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩)
+            ({43, 61, 103, 127, 151, 191} \ ↑⟨{ val := ↑[43], nodup := ⋯ }, ⋯⟩) }
+      (List.insert { lower := 257, threes := 0, scale := 35184372088832, factors := {61, 103, 127, 151, 191, 257} }
+        [{ lower := 383, threes := 0, scale := 2251799813685248, factors := {43, 61, 103, 127, 151, 191, 383} }]),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:274:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {43, 61, 103, 113}, f;
+    2 ≤ 13 ∧
+      2 ≤ 33355 ∧
+        ↑536870912 / ↑K / 2 ≤ 1 ∧
+          2 / (↑33355 - 1) ≤ 5651273 / 536870912 ∧
+            (∀ f ∈ {43, 61, 103, 113},
+                2 / (↑33355 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 2209346 else if f = 103 then 1306256 else if f = 113 then 37121 else 195155) /
+                        536870912)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 128 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {43, 61, 103, 113}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (113 + 1) 128 ≤ q → q ≤ max (128 - 1) 33355 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((33355 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {43, 61, 103, 113}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          128 ≤ q →
+                            q ≤ 33355 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (5651273 / 536870912) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 2209346
+                                              else if f = 103 then 1306256 else if f = 113 then 37121 else 195155) /
+                                              536870912)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 33355 (6 * 128 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (5651273 / 536870912) +
+                          ∑ f ∈ {43, 61, 103, 113},
+                            (fun f =>
+                                (if f = 61 then 2209346
+                                  else if f = 103 then 1306256 else if f = 113 then 37121 else 195155) /
+                                  536870912)
+                              f) <
+                      1 - ↑536870912 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:276:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((128 + 1).log2 + 1)) (j : Fin (1 + 1)),
+    ∀ U ∈ {43, 61, 103, 113}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        113 < y →
+          y < 128 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 127, threes := 1, scale := 68719476736, factors := {43, 61, 103, 113, 127} }})
+                  y (1 - ↑j) (536870912 * 2 ^ ↑k) (insert y ({43, 61, 103, 113} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (1 + 1)),
+      ∀ U ∈ {43, 61, 103, 113}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          113 < y →
+            y < 128 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 127, threes := 1, scale := 68719476736, factors := {43, 61, 103, 113, 127} }})
+                    y (1 - ↑j) (536870912 * 2 ^ ↑k) (insert y ({43, 61, 103, 113} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨7, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩, threes := 1 - ↑⟨0, ⋯⟩,
+        scale := 536870912 * 2 ^ ↑⟨7, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨7, ⋯⟩ ↑⟨0, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩)
+            ({43, 61, 103, 113} \ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 127, threes := 1, scale := 68719476736, factors := {43, 61, 103, 113, 127} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:278:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:291:4: error: failed to synthesize
+  Decidable
+    (have K := 3 ^ (1 + 1) * ∏ f ∈ {43, 61, 103, 113, 127}, f;
+    2 ≤ 13 ∧
+      2 ≤ 58439 ∧
+        ↑68719476736 / ↑K / 2 ≤ 1 ∧
+          2 / (↑58439 - 1) ≤ 7998298 / 1073741824 ∧
+            (∀ f ∈ {43, 61, 103, 113, 127},
+                2 / (↑58439 - 1) ≤
+                  (fun f =>
+                      (if f = 61 then 4418691
+                        else
+                          if f = 103 then 2612511 else if f = 113 then 74241 else if f = 127 then 36749 else 390310) /
+                        1073741824)
+                    f) ∧
+              (∀ (k : Fin 13),
+                  have q := 2 ^ ↑k - 1;
+                  q < 192 ∨ ¬Nat.Prime q ∨ q ∈ {23, 137, 547}) ∧
+                (∀ (j : Fin (1 + 2)),
+                    ∀ U ∈ {43, 61, 103, 113, 127}.powerset,
+                      have q := candidate 1 (↑j) U;
+                      1 ≤ ↑j → min (127 + 1) 192 ≤ q → q ≤ max (192 - 1) 58439 → q % 2097152 = 1 → ¬Nat.Prime q) ∧
+                  (∀ (k : Fin ((58439 + 1).log2 + 1)) (j : Fin (1 + 1)),
+                      ∀ U ∈ {43, 61, 103, 113, 127}.powerset,
+                        have q := candidate (↑k) (↑j) U;
+                        1 ≤ ↑k →
+                          192 ≤ q →
+                            q ≤ 58439 →
+                              Nat.Prime q →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤
+                                    ↑↑j * (7998298 / 1073741824) +
+                                      ∑ f ∈ U,
+                                        (fun f =>
+                                            (if f = 61 then 4418691
+                                              else
+                                                if f = 103 then 2612511
+                                                else if f = 113 then 74241 else if f = 127 then 36749 else 390310) /
+                                              1073741824)
+                                          f) ∧
+                    1 / ↑(max 2097153 (min 58439 (6 * 192 - 1))) + 8 / (3 * (2 ^ 13 - 2)) +
+                        (↑1 * (7998298 / 1073741824) +
+                          ∑ f ∈ {43, 61, 103, 113, 127},
+                            (fun f =>
+                                (if f = 61 then 4418691
+                                  else
+                                    if f = 103 then 2612511
+                                    else if f = 113 then 74241 else if f = 127 then 36749 else 390310) /
+                                  1073741824)
+                              f) <
+                      1 - ↑68719476736 / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:293:4: error: Tactic `decide` failed for proposition
+  ∀ (k : Fin ((192 + 1).log2 + 1)) (j : Fin (1 + 1)),
+    ∀ U ∈ {43, 61, 103, 113, 127}.powerset,
+      have y := candidate (↑k) (↑j) U;
+      1 ≤ ↑k →
+        127 < y →
+          y < 192 →
+            Nat.Prime y →
+              y ∉ {23, 137, 547} →
+                (fun b' c' D' X' =>
+                    { lower := b', threes := c', scale := D', factors := X' } ∈
+                      {{ lower := 191, threes := 0, scale := 4398046511104, factors := {43, 61, 103, 113, 127, 191} }})
+                  y (1 - ↑j) (68719476736 * 2 ^ ↑k) (insert y ({43, 61, 103, 113, 127} \ U))
+because its `Decidable` instance
+  Nat.decidableForallFin fun k =>
+    ∀ (j : Fin (1 + 1)),
+      ∀ U ∈ {43, 61, 103, 113, 127}.powerset,
+        have y := candidate (↑k) (↑j) U;
+        1 ≤ ↑k →
+          127 < y →
+            y < 192 →
+              Nat.Prime y →
+                y ∉ {23, 137, 547} →
+                  (fun b' c' D' X' =>
+                      { lower := b', threes := c', scale := D', factors := X' } ∈
+                        {{ lower := 191, threes := 0, scale := 4398046511104,
+                            factors := {43, 61, 103, 113, 127, 191} }})
+                    y (1 - ↑j) (68719476736 * 2 ^ ↑k) (insert y ({43, 61, 103, 113, 127} \ U))
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    List.elem
+      { lower := candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩, threes := 1 - ↑⟨1, ⋯⟩,
+        scale := 68719476736 * 2 ^ ↑⟨6, ⋯⟩,
+        factors :=
+          insert (candidate ↑⟨6, ⋯⟩ ↑⟨1, ⋯⟩ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩)
+            ({43, 61, 103, 113, 127} \ ↑⟨{ val := ↑[], nodup := ⋯ }, ⋯⟩) }
+      [{ lower := 191, threes := 0, scale := 4398046511104, factors := {43, 61, 103, 113, 127, 191} }],
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/Branch61Upper.lean:295:15: error: This simp argument is unused:
+  Finset.mem_insert
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.mem_singleton] at hs
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
