@@ -1,5 +1,5 @@
 prelude
-import RamseyCoherenceConference
+import RamseyHadamardOrbit
 
 namespace Erdos77HadamardSwitch
 
