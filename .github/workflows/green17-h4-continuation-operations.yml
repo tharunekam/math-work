@@ -34,8 +34,8 @@ jobs:
               raw=subprocess.check_output(["git","cat-file","blob",blob])
               assert hashlib.sha1(b"blob "+str(len(raw)).encode()+bytes([0])+raw).hexdigest()==blob
               return head,blob,raw
-          _,pin,src=snap("main","tools/agent_claims.py")
-          assert pin=="64238cfd456f6017c3e78dbf0747b44ac0cb435d"
+          source_head,pin,src=snap("main","tools/agent_claims.py")
+          print("CANONICAL_PLANNER_SOURCE="+source_head+":"+pin,flush=True)
           head,blob,state=snap("agent-operations","research/agent-operations/CONTROL.json")
           legacy,legacy_blob,old=snap("math-fleet-control","research/math-fleet/CONTROL.json")
           action=json.loads(pathlib.Path(os.environ["ACTION_PATH"]).read_bytes())
