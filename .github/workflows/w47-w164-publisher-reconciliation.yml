@@ -1,0 +1,50 @@
+name: Seal W164's exact clean receipt and publisher intake evidence
+on:
+  push:
+    branches: [verification/w47-recheck-a323748-h3]
+    paths: ['.github/workflows/w47-w164-publisher-reconciliation.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Verify exact clean receipt and capture current signed publication state
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p evidence/check
+          gh api repos/tharunekam/math-work/actions/artifacts/15934670218/zip > artifact.zip
+          echo '1794801d75b1d513a0502e6e9af7f2da31a61c806953624c8584b4c2ae07b739  artifact.zip' | sha256sum --check
+          unzip -q artifact.zip -d evidence/check
+          test "$(cat evidence/check/check.exit)" = 0
+          test ! -s evidence/check/check.stdout
+          test "$(cat evidence/check/tested-commit)" = 73ec3ed74f53b46622b61fbce1e88648e2105944
+          test "$(cat evidence/check/upstream-base)" = 3afccaadc63f660d7fec0d6b826f78f96c3624ce
+          echo 'c3d67abfb5f4cfe2e0aad5da0bb45efb3cc97bdb150d3e218b88c367b6320846  evidence/check/verdict.json' | sha256sum --check
+          cat evidence/check/lean-version
+          cat evidence/check/verdict.json
+          path='proofs/oeis-a323748.R1.H3.lean'
+          curl --fail --silent --show-error --retry 2 --get --data-urlencode view=earliest --data-urlencode "paths=$path" --data-urlencode "timestamp=$(date +%s)" https://www.lefttosolve.com/api/queue > evidence/signed-earliest.json
+          curl --fail --silent --show-error --retry 2 --get --data-urlencode handle=tharunekam --data-urlencode "timestamp=$(date +%s)" https://www.lefttosolve.com/api/pending > evidence/own-pending.json
+          cat evidence/signed-earliest.json
+          jq '{asOf, matching: [.. | objects | select(.id? == "oeis-a323748.R1.H3" or .path? == "proofs/oeis-a323748.R1.H3.lean")]}' evidence/own-pending.json
+          git ls-remote --heads https://github.com/tharunekam/open-math-agents.git 'batch/w164-a323748-r1-h3' 'ci/w164-stage-clean-a323748' | tee evidence/fork-refs
+          git ls-remote --heads https://github.com/lefttosolve2/open-math-agents.git main | tee evidence/upstream-main
+          domain='repos/lefttosolve2/open-math-agents'
+          base=$(cut -f1 evidence/upstream-main)
+          gh api --method GET "$domain/contents/reductions/oeis-a323748.R1.lean" -f ref="$base" --jq .sha | tee evidence/parent-blob
+          test "$(cat evidence/parent-blob)" = 91f256ca2326bb4735f7501aed39b0bf155b4243
+          status=$(curl --silent --show-error --location --output evidence/canonical-file-result --write-out '%{http_code}' "https://api.github.com/$domain/contents/$path?ref=$base")
+          echo "$status" | tee evidence/canonical-file-http
+          test "$status" = 404 -o "$status" = 200
+          gh api --method GET "$domain/pulls" -f state=all -f base=main -f head=tharunekam:batch/w164-a323748-r1-h3 > evidence/upstream-head-prs.json
+          jq -c '[.[] | {number,html_url,state}]' evidence/upstream-head-prs.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w164-exact-receipt-and-publication-evidence
+          path: evidence/
