@@ -1,0 +1,775 @@
+{
+  "scope": "Historical W58 actions verified from their immutable GitHub artifacts. Three jobs stopped before compiling a module after curl returned HTTP 429. The two others report their per-module verdicts below. All later repairs require their own pinned rechecks. No item proves the canonical root.",
+  "runs": {
+    "47542215734": {
+      "job": 145742827120,
+      "outcome": "failure",
+      "artifact": 15943559072,
+      "artifact_sha256": "d4bb30ee655d10ab97a48a0952abdc523fa4ebb8ccffd746255cc0452a25a125",
+      "operational_errors": [
+        "2026-12-05T17:17:26.6618019Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:17:27.6869358Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:22:31.6870301Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:22:38.7970258Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:22:38.8008680Z ##[error]Process completed with exit code 22."
+      ],
+      "source_commit": "b370bee113e77735e86a28db202d8ae0bca618aa",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_version": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "modules": {},
+      "source_manifest": {}
+    },
+    "47538477341": {
+      "job": 145731156140,
+      "outcome": "failure",
+      "artifact": 15945531913,
+      "artifact_sha256": "75dfd29d5c87ee99700eb40e3b1d2b6473dbed1d11068cadae147cb41c40166b",
+      "operational_errors": [],
+      "source_commit": "eef55c5ab7382d26b78842c1c05e26fc1463f6d3",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "modules": {
+        "AlternatingLayers": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean",
+          "exit_status": 0,
+          "source_sha256": "57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1",
+          "stdout_sha256": "d6d7b7a2b785a92d470f43f4f29c49c0687379cdebdc76392f51dabb10abbdc3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CanonicalTransposition": {
+          "command": "lake env lean -DwarningAsError=true CanonicalTransposition.lean",
+          "exit_status": 0,
+          "source_sha256": "9cecc8d5dcd65cc19e35820d69f4cdf3102b162c03c3220fca93b3198b72b5a0",
+          "stdout_sha256": "0d8307790448b516460629b06ae26f3a8c79324d195857d1287b53f07631fdbc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.Transposition.canonical_exchange_half": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalBalance": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalBalance.olean CofinalBalance.lean",
+          "exit_status": 0,
+          "source_sha256": "4aff30001a4e6f3b35e8f4d0fbcc6a09097ef271d9c6ee1003e7fc0d306fdf43",
+          "stdout_sha256": "ecfc6154e6d1ca87f058a0666efb0510bfaf2eecb1a7b7d10d73ae3226f54840",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.imbalance_degree_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.dense_forces_imbalance": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_iff_cofinal_balanced_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.signed_degree_moment": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.regular_square_imbalance": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalDimensions": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalDimensions.olean CofinalDimensions.lean",
+          "exit_status": 0,
+          "source_sha256": "483ddc5c6709d4320fd5abf5fc4f899bc4eee547653e28e161ca7b0928f86a34",
+          "stdout_sha256": "53532dbeb2ea9c9cef35e13bd65bdb15bc46c1f7de803da3fc99eb572fab16bd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.CofinalDimensions.root_of_one_dimension": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.CofinalDimensions.root_of_cofinal_bounds": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalSparse": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalSparse.olean CofinalSparse.lean",
+          "exit_status": 0,
+          "source_sha256": "2a11b91ed651e90fe818f34b4c8a1e413f8876b61bd6977e3c3de68161e33bcb",
+          "stdout_sha256": "4da6f1ef768ea17de3b82389c5ec4bd2964034869de43a1a924ed9805f507e1c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.root_of_cofinal_sparse_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "EmptySquare": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/EmptySquare.olean EmptySquare.lean",
+          "exit_status": 0,
+          "source_sha256": "ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc",
+          "stdout_sha256": "c3ceb8fe40550aab27ea17e458c910bd0092b4b02b73c9c1d340f2c96d38ef66",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.empty_square_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.no_empty_square_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_without_empty_faces": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.reduce_to_many_empty_faces": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.dense_forces_many_empty": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "MultilinearRounding": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/MultilinearRounding.olean MultilinearRounding.lean",
+          "exit_status": 0,
+          "source_sha256": "849fef1a327202deaea17762e594b0cb7b3ab60cb53c366d6719064f1ea99b93",
+          "stdout_sha256": "69f3f3c1203d555c256d4d768b5133a9ab7a2ac643683cb4ef8f12d2a33d7b3a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.MultilinearRounding.exists_binary_ge": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.MultilinearRounding.exists_subset_ge_constant": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.MultilinearRounding.monomial_interpolates": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.MultilinearRounding.weighted_sum_interpolates": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "OfficialStatement": {
+          "command": "lake build FormalConjectures.ErdosProblems.\u00ab86\u00bb",
+          "exit_status": 0,
+          "source_sha256": "52a1ddadf9f4d01759613a6f7c5378dada830b02899ca5a58792d07fd7d74558",
+          "stdout_sha256": "75769841c1bd03c20813e6104de2d194efc29d6e616232e56a62a5bc228bc603",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {},
+          "source_digest_basis": "pinned formal-conjectures source, outside archive manifest"
+        },
+        "PartialCoverage": {
+          "command": "lake env lean -DwarningAsError=true PartialCoverage.lean",
+          "exit_status": 0,
+          "source_sha256": "25dc564360c6ac23fdc6efa9e994b46e615e4640ec005bedbef68e30fbb56538",
+          "stdout_sha256": "417581f905256d197aec45455a35c0aae576a611940892d5546f7bb5d4764a97",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.PartialCoverage.empty_count_le": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.PartialCoverage.degree_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "PreviousCubeFaces": {
+          "command": "lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean",
+          "exit_status": 0,
+          "source_sha256": "fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891",
+          "stdout_sha256": "07373d8d6c17cce4189b72fe02556e82d4846c7a917b40a3e9f25ffd0cf5f7a4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "R1Reduction": {
+          "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean OMAReductions/R_Erdos86_erdos_86_R1.lean",
+          "exit_status": 0,
+          "source_sha256": "085e9e512ee42488b7fabe866b2307c126edeebad637e973837d25372765cb16",
+          "stdout_sha256": "b5ec845f9118be15a81a5957c08feb5de46244ccd12d2fdfa1be135d622b2a68",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "RegularPairs": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean",
+          "exit_status": 0,
+          "source_sha256": "eaf2206c1ea0ebe203ab0947b60a23119939f85c6647e687e722da0cd3e04a3e",
+          "stdout_sha256": "880ac471ed4d0ca7ee9573fba4b97f3d4b227b9e31df62582efbb5ab2a6bf23e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.RegularPairs.exists_regular": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "ReplacementBound": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementBound.olean ReplacementBound.lean",
+          "exit_status": 1,
+          "source_sha256": "f76bff8660c5596f31509b7e9da4b246bc05669be783f84680c91c17b0ceb9c5",
+          "stdout_sha256": "71a202a9ff5c2719843244b8692649b15389b90fd242f8211392f6300aec21aa",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "ReplacementEdgePolynomial": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementEdgePolynomial.olean ReplacementEdgePolynomial.lean",
+          "exit_status": 1,
+          "source_sha256": "ee6c09c1e933869c57eb1b90888afc841dc3a24cf638283f093a69d5567ae8ae",
+          "stdout_sha256": "822d84958ff8ed35e314c05b2ba10dbd8d14bfb2b73547176fde596bd7fcd964",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "ReplacementVacancies": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/ReplacementVacancies.olean ReplacementVacancies.lean",
+          "exit_status": 1,
+          "source_sha256": "754fd99751ac230a06bedd5002d30b190bba94906b35888dc1399fe55f0ba412",
+          "stdout_sha256": "94a238a918fb448270b1b0aec2109810cd9fe6de95c79b4b0a2ff059954f9aec",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "RowContraction": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowContraction.olean RowContraction.lean",
+          "exit_status": 1,
+          "source_sha256": "524734f1cc16e03a7e04fe11c242a182a1ace4f9157d41ad6fbabc63db90dcb8",
+          "stdout_sha256": "d64edba0a6dc9c01913ae6506a287242cb89de8e3afe48cacf4eed0f6f3c5b5d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "RowReplacement": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacement.olean RowReplacement.lean",
+          "exit_status": 1,
+          "source_sha256": "297b083acee1a87f93bdf18feaf02646fa5785df72fc90457e4c08fc92e09312",
+          "stdout_sha256": "97d6b7875ee0e6f170bad616640b581941d3d0c763d55f97cac7b92573d5800d",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.RowReplacement.graph_free": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.RowReplacement.emptyCount_graph": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.RowReplacement.oppositeCount_graph": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "RowReplacementEdges": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RowReplacementEdges.olean RowReplacementEdges.lean",
+          "exit_status": 1,
+          "source_sha256": "7a2b1d7e89212c68b1dba2f550b06759d4c6777f3b34b57145a4e455cebad9bd",
+          "stdout_sha256": "861dbeae49a177c7d8a95491dfb210e98bd7c72f8b4cfb317d777ad85b134e0e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "SparseEquivalence": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean",
+          "exit_status": 0,
+          "source_sha256": "e951bb88511258c2aa52c5d584c604b44dfb918cab50ea6fb06b0428bdf99f14",
+          "stdout_sha256": "92d4726d9b81fbe97a37525287d5a93d23b908937e7645657b35e2722c81abe1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.root_iff_sparse_near_maximizers": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_iff_cofinal_sparse_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "SquarePrices": {
+          "command": "lake env lean -DwarningAsError=true SquarePrices.lean",
+          "exit_status": 1,
+          "source_sha256": "6b4ec1ef67a5337f0185493c1e76c17292507097b6c279bbf8cbd289c8728336",
+          "stdout_sha256": "98c209cb58afd5c285dd6bc45dbc78e739e2e0cb8c36911b185d08bc32259666",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.SquarePrices.sum_vertexCost": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.SquarePrices.fixed_edge_slack": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.SquarePrices.secant_equality_iff": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.SquarePrices.exact_minimum": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "Transposition": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Transposition.olean Transposition.lean",
+          "exit_status": 0,
+          "source_sha256": "524e5dc0151dbe0648e4abedae337263ccf60d49df7e88b88cf71ade2d25d15c",
+          "stdout_sha256": "aec28f54f5b1bd0e3373361c6324f96baab1d3a45b849d6a49ef50ee3614ec85",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.Transposition.exchange_invariant_half": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.Transposition.surplus_forces_mismatch": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.Transposition.total_budget": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "UniformDirections": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/UniformDirections.olean UniformDirections.lean",
+          "exit_status": 1,
+          "source_sha256": "61a1a128ee66b080aec25f10a8334591e30e05b1ab5673aadab18fc47e70fc62",
+          "stdout_sha256": "53c87ca5982047eb2db853dcd69b9baf89245501c127a7d9c6326a8175c0db81",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.UniformDirections.averaged_budget": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.UniformDirections.weighted_incidence": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.UniformDirections.vertex_incidence": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.UniformDirections.pair_incidence": [
+              "propext",
+              "sorryAx",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "UpstreamReduction": {
+          "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean OMAReductions/R_Erdos86_erdos_86_R2.lean",
+          "exit_status": 0,
+          "source_sha256": "486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "VacancyPrice": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/VacancyPrice.olean VacancyPrice.lean",
+          "exit_status": 1,
+          "source_sha256": "e4b6aa99f3deed9aca96c132b029018306f50d5527bba720ebf58f2970f27e44",
+          "stdout_sha256": "92bb805ad580264d39e4d663a330d933c73c7e0131628cd15698694989daa741",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        }
+      },
+      "source_manifest": {
+        "OMAReductions/R_Erdos86_erdos_86_R2.lean": "486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be",
+        "OMAReductions/R_Erdos86_erdos_86_R1.lean": "085e9e512ee42488b7fabe866b2307c126edeebad637e973837d25372765cb16",
+        "CubeFaceBridge.lean": "fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891",
+        "Transposition.lean": "524e5dc0151dbe0648e4abedae337263ccf60d49df7e88b88cf71ade2d25d15c",
+        "EmptySquare.lean": "ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc",
+        "CanonicalTransposition.lean": "9cecc8d5dcd65cc19e35820d69f4cdf3102b162c03c3220fca93b3198b72b5a0",
+        "CofinalDimensions.lean": "483ddc5c6709d4320fd5abf5fc4f899bc4eee547653e28e161ca7b0928f86a34",
+        "CofinalSparse.lean": "2a11b91ed651e90fe818f34b4c8a1e413f8876b61bd6977e3c3de68161e33bcb",
+        "AlternatingLayers.lean": "57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1",
+        "SparseEquivalence.lean": "e951bb88511258c2aa52c5d584c604b44dfb918cab50ea6fb06b0428bdf99f14",
+        "CofinalBalance.lean": "4aff30001a4e6f3b35e8f4d0fbcc6a09097ef271d9c6ee1003e7fc0d306fdf43",
+        "RegularPairs.lean": "eaf2206c1ea0ebe203ab0947b60a23119939f85c6647e687e722da0cd3e04a3e",
+        "SquarePrices.lean": "6b4ec1ef67a5337f0185493c1e76c17292507097b6c279bbf8cbd289c8728336",
+        "RowContraction.lean": "524734f1cc16e03a7e04fe11c242a182a1ace4f9157d41ad6fbabc63db90dcb8",
+        "VacancyPrice.lean": "e4b6aa99f3deed9aca96c132b029018306f50d5527bba720ebf58f2970f27e44",
+        "RowReplacement.lean": "297b083acee1a87f93bdf18feaf02646fa5785df72fc90457e4c08fc92e09312",
+        "RowReplacementEdges.lean": "7a2b1d7e89212c68b1dba2f550b06759d4c6777f3b34b57145a4e455cebad9bd",
+        "ReplacementEdgePolynomial.lean": "ee6c09c1e933869c57eb1b90888afc841dc3a24cf638283f093a69d5567ae8ae",
+        "ReplacementVacancies.lean": "754fd99751ac230a06bedd5002d30b190bba94906b35888dc1399fe55f0ba412",
+        "ReplacementBound.lean": "f76bff8660c5596f31509b7e9da4b246bc05669be783f84680c91c17b0ceb9c5",
+        "MultilinearRounding.lean": "849fef1a327202deaea17762e594b0cb7b3ab60cb53c366d6719064f1ea99b93",
+        "UniformDirections.lean": "61a1a128ee66b080aec25f10a8334591e30e05b1ab5673aadab18fc47e70fc62",
+        "PartialCoverage.lean": "25dc564360c6ac23fdc6efa9e994b46e615e4640ec005bedbef68e30fbb56538"
+      }
+    },
+    "47537955514": {
+      "job": 145729537363,
+      "outcome": "failure",
+      "artifact": 15943927253,
+      "artifact_sha256": "b1cc95d3022d0c6cf73cc3475804a1cd5511c09c6ee1c5f5e5b71c71ad7085b0",
+      "operational_errors": [
+        "2026-12-05T17:26:08.9998738Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:26:12.0665173Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:26:16.1419829Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:26:22.2177394Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:26:22.2207112Z ##[error]Process completed with exit code 22."
+      ],
+      "source_commit": "f8eda4d6ce943d547abe604e7dac49aa11ab86b7",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "modules": {},
+      "source_manifest": {}
+    },
+    "47537817378": {
+      "job": 145729093486,
+      "outcome": "failure",
+      "artifact": 15944396061,
+      "artifact_sha256": "c94436660f96e7258ddc60535262e83bfb626eb2c13da1e223743e2ff38cb447",
+      "operational_errors": [
+        "2026-12-05T17:09:49.7783108Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:09:50.7852356Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:14:51.9038387Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:14:53.4754986Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:14:55.4922884Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:19:56.1294285Z curl: (22) The requested URL returned error: 429",
+        "2026-12-05T17:19:56.1328478Z ##[error]Process completed with exit code 22."
+      ],
+      "source_commit": "3266418a1c0b6ae4c7434fd0c36738bb24d098ed",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "modules": {},
+      "source_manifest": {}
+    },
+    "47535486618": {
+      "job": 145721836564,
+      "outcome": "success",
+      "artifact": 15942855970,
+      "artifact_sha256": "2d318787dc7770ea4d22eaafa5b72be8352c53a47f8dbc116f43160b5e60a75f",
+      "operational_errors": [],
+      "source_commit": "fd6d5329d1cfa47ede372175b893f7a83a6c3cc5",
+      "formal_conjectures_commit": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+      "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "modules": {
+        "AlternatingLayers": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/AlternatingLayers.olean AlternatingLayers.lean",
+          "exit_status": 0,
+          "source_sha256": "57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1",
+          "stdout_sha256": "d6d7b7a2b785a92d470f43f4f29c49c0687379cdebdc76392f51dabb10abbdc3",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.AlternatingLayers.exists_half_meeting_every_square": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CanonicalTransposition": {
+          "command": "lake env lean -DwarningAsError=true CanonicalTransposition.lean",
+          "exit_status": 0,
+          "source_sha256": "9cecc8d5dcd65cc19e35820d69f4cdf3102b162c03c3220fca93b3198b72b5a0",
+          "stdout_sha256": "0d8307790448b516460629b06ae26f3a8c79324d195857d1287b53f07631fdbc",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.Transposition.canonical_exchange_half": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalBalance": {
+          "command": "lake env lean -DwarningAsError=true CofinalBalance.lean",
+          "exit_status": 0,
+          "source_sha256": "4aff30001a4e6f3b35e8f4d0fbcc6a09097ef271d9c6ee1003e7fc0d306fdf43",
+          "stdout_sha256": "ecfc6154e6d1ca87f058a0666efb0510bfaf2eecb1a7b7d10d73ae3226f54840",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.imbalance_degree_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.dense_forces_imbalance": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_iff_cofinal_balanced_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.signed_degree_moment": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.regular_square_imbalance": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalDimensions": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalDimensions.olean CofinalDimensions.lean",
+          "exit_status": 0,
+          "source_sha256": "483ddc5c6709d4320fd5abf5fc4f899bc4eee547653e28e161ca7b0928f86a34",
+          "stdout_sha256": "53532dbeb2ea9c9cef35e13bd65bdb15bc46c1f7de803da3fc99eb572fab16bd",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.CofinalDimensions.root_of_one_dimension": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.CofinalDimensions.root_of_cofinal_bounds": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "CofinalSparse": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/CofinalSparse.olean CofinalSparse.lean",
+          "exit_status": 0,
+          "source_sha256": "2a11b91ed651e90fe818f34b4c8a1e413f8876b61bd6977e3c3de68161e33bcb",
+          "stdout_sha256": "4da6f1ef768ea17de3b82389c5ec4bd2964034869de43a1a924ed9805f507e1c",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.root_of_cofinal_sparse_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "EmptySquare": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/EmptySquare.olean EmptySquare.lean",
+          "exit_status": 0,
+          "source_sha256": "ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc",
+          "stdout_sha256": "c3ceb8fe40550aab27ea17e458c910bd0092b4b02b73c9c1d340f2c96d38ef66",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.empty_square_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.no_empty_square_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_without_empty_faces": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.reduce_to_many_empty_faces": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.dense_forces_many_empty": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_of_sparse_near_maximizers": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "OfficialStatement": {
+          "command": "lake build FormalConjectures.ErdosProblems.\u00ab86\u00bb",
+          "exit_status": 0,
+          "source_sha256": "52a1ddadf9f4d01759613a6f7c5378dada830b02899ca5a58792d07fd7d74558",
+          "stdout_sha256": "d74070ad3232fd9c38440b326148b0002bec8a57ab08e39f3f91f5dd06bff49b",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {},
+          "source_digest_basis": "pinned formal-conjectures source, outside archive manifest"
+        },
+        "PartialCoverage": {
+          "command": "lake env lean -DwarningAsError=true PartialCoverage.lean",
+          "exit_status": 0,
+          "source_sha256": "25dc564360c6ac23fdc6efa9e994b46e615e4640ec005bedbef68e30fbb56538",
+          "stdout_sha256": "417581f905256d197aec45455a35c0aae576a611940892d5546f7bb5d4764a97",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.PartialCoverage.empty_count_le": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.PartialCoverage.degree_bound": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "PreviousCubeFaces": {
+          "command": "lake env lean -o .lake/build/lib/lean/CubeFaceBridge.olean CubeFaceBridge.lean",
+          "exit_status": 0,
+          "source_sha256": "fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891",
+          "stdout_sha256": "07373d8d6c17cce4189b72fe02556e82d4846c7a917b40a3e9f25ffd0cf5f7a4",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "R1Reduction": {
+          "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R1.olean OMAReductions/R_Erdos86_erdos_86_R1.lean",
+          "exit_status": 0,
+          "source_sha256": "085e9e512ee42488b7fabe866b2307c126edeebad637e973837d25372765cb16",
+          "stdout_sha256": "b5ec845f9118be15a81a5957c08feb5de46244ccd12d2fdfa1be135d622b2a68",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        },
+        "RegularPairs": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/RegularPairs.olean RegularPairs.lean",
+          "exit_status": 0,
+          "source_sha256": "eaf2206c1ea0ebe203ab0947b60a23119939f85c6647e687e722da0cd3e04a3e",
+          "stdout_sha256": "880ac471ed4d0ca7ee9573fba4b97f3d4b227b9e31df62582efbb5ab2a6bf23e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.RegularPairs.exists_regular": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "SparseEquivalence": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/SparseEquivalence.olean SparseEquivalence.lean",
+          "exit_status": 0,
+          "source_sha256": "e951bb88511258c2aa52c5d584c604b44dfb918cab50ea6fb06b0428bdf99f14",
+          "stdout_sha256": "92d4726d9b81fbe97a37525287d5a93d23b908937e7645657b35e2722c81abe1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.EmptySquare.root_iff_sparse_near_maximizers": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.EmptySquare.root_iff_cofinal_sparse_witnesses": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "Transposition": {
+          "command": "lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Transposition.olean Transposition.lean",
+          "exit_status": 0,
+          "source_sha256": "524e5dc0151dbe0648e4abedae337263ccf60d49df7e88b88cf71ade2d25d15c",
+          "stdout_sha256": "aec28f54f5b1bd0e3373361c6324f96baab1d3a45b849d6a49ef50ee3614ec85",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {
+            "MathFleet.W58.Transposition.exchange_invariant_half": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.Transposition.surplus_forces_mismatch": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ],
+            "MathFleet.W58.Transposition.total_budget": [
+              "propext",
+              "Classical.choice",
+              "Quot.sound"
+            ]
+          }
+        },
+        "UpstreamReduction": {
+          "command": "lake env lean -o .lake/build/lib/lean/OMAReductions/R_Erdos86_erdos_86_R2.olean OMAReductions/R_Erdos86_erdos_86_R2.lean",
+          "exit_status": 0,
+          "source_sha256": "486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "declared_axioms": {}
+        }
+      },
+      "source_manifest": {
+        "OMAReductions/R_Erdos86_erdos_86_R2.lean": "486b289d974eada907a50bd7fd31a62cff4810325d5ed1be039a86cff4e3b9be",
+        "OMAReductions/R_Erdos86_erdos_86_R1.lean": "085e9e512ee42488b7fabe866b2307c126edeebad637e973837d25372765cb16",
+        "CubeFaceBridge.lean": "fb799648df6516c1671fdff398073781db79fd7d2cfcfdc43b1ecc6b022ae891",
+        "Transposition.lean": "524e5dc0151dbe0648e4abedae337263ccf60d49df7e88b88cf71ade2d25d15c",
+        "EmptySquare.lean": "ed7ddbc9e620de0e4ccf318fc695bd2529de7ad2b761a2fec7082ed9fb4cddcc",
+        "CanonicalTransposition.lean": "9cecc8d5dcd65cc19e35820d69f4cdf3102b162c03c3220fca93b3198b72b5a0",
+        "CofinalDimensions.lean": "483ddc5c6709d4320fd5abf5fc4f899bc4eee547653e28e161ca7b0928f86a34",
+        "CofinalSparse.lean": "2a11b91ed651e90fe818f34b4c8a1e413f8876b61bd6977e3c3de68161e33bcb",
+        "AlternatingLayers.lean": "57f5992a7da42989f34e8bfa7ddae457575f001a718df94384db5d3c4b3875e1",
+        "SparseEquivalence.lean": "e951bb88511258c2aa52c5d584c604b44dfb918cab50ea6fb06b0428bdf99f14",
+        "CofinalBalance.lean": "4aff30001a4e6f3b35e8f4d0fbcc6a09097ef271d9c6ee1003e7fc0d306fdf43",
+        "RegularPairs.lean": "eaf2206c1ea0ebe203ab0947b60a23119939f85c6647e687e722da0cd3e04a3e",
+        "PartialCoverage.lean": "25dc564360c6ac23fdc6efa9e994b46e615e4640ec005bedbef68e30fbb56538"
+      }
+    }
+  }
+}
