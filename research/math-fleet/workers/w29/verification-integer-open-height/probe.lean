@@ -88,6 +88,10 @@ theorem isField_integer_generic_of_dimension_one (A B : Type) [CommRing A] [IsDo
     rw [hz, Ideal.map_bot]
   exact Ring.isField_iff_maximal_bot.mpr (ht ▸ hM)
 
+private theorem finite_rat_module_of_finite (E : Type*) [AddCommGroup E]
+    {m n : Module ℚ E} (h : @Module.Finite ℚ E _ _ m) : @Module.Finite ℚ E _ _ n :=
+  (Subsingleton.elim m n) ▸ h
+
 open scoped TensorProduct
 attribute [local instance] Algebra.TensorProduct.rightAlgebra in
 /-- Each characteristic-zero, dimension-at-most-one affine integer domain has a number
@@ -106,9 +110,10 @@ theorem fraction_numberField_of_dimension_one (A : Type) [CommRing A] [IsDomain 
   letI : IsFractionRing A B := IsLocalization.of_le M (nonZeroDivisors A) hm fun a ha =>
     isUnit_iff_ne_zero.mpr (fun h => (mem_nonZeroDivisors_iff_ne_zero.mp ha)
       ((IsLocalization.injective B hm) (h.trans (map_zero _).symm)))
-  letI : FiniteDimensional ℚ B := finite_of_finite_type_of_isJacobsonRing ℚ B
+  have hf := finite_of_finite_type_of_isJacobsonRing ℚ B
   letI : CharZero B := charZero_of_injective_ringHom (algebraMap ℚ B).injective
-  letI : NumberField B := NumberField.of_module_finite ℚ B
+  letI : NumberField B := { to_charZero := inferInstance,
+    to_finiteDimensional := finite_rat_module_of_finite B hf }
   exact NumberField.of_ringEquiv B (FractionRing A) (FractionRing.algEquiv A B).symm.toRingEquiv
 
 end ProfiniteDomain.Spreading
