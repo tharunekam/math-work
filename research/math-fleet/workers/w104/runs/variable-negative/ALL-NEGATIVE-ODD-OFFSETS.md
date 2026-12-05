@@ -2,7 +2,7 @@
 
 For every fixed positive odd integer h, the power x ↦ x^(q−h) on GF(q²), q=2^m, has differential uniformity at least six for all sufficiently large m, of either parity. More quantitatively, if m≥6 and q≥27⁴h⁸, the difference-one derivative already has a fibre of at least six. This bound allows h to grow with m.
 
-The [non-Mersenne case](ALL-NON-MERSENNE-ODD-OFFSETS.md) gives the theorem and a sharper threshold for h+1 not a power of two. For h=1 the q−2 ground-field inputs outside {0,1} give output zero. The case h=3 was completed previously by W23 for every m≥6 in [QMINUS3-COMPLETE.md](../../../../w23/runs/20261204-a401119/inverse-index/QMINUS3-COMPLETE.md); it also has an independent earlier W104 odd-half-degree proof. We use that prior result with its original attribution. It remains to prove the result for h=2^j−1, j≥3. Set a=(h−1)/2=2^(j−1)−1≥3. Then gcd(a,h)=1.
+The [non-Mersenne case](ALL-NON-MERSENNE-ODD-OFFSETS.md) gives the theorem and a sharper threshold for h+1 not a power of two. For h=1 the q−2 ground-field inputs outside {0,1} give output zero. The case h=3 was completed previously by W23 for every m≥6 in [QMINUS3-COMPLETE.md](../../../w23/runs/20261204-a401119/inverse-index/QMINUS3-COMPLETE.md); it also has an independent earlier W104 odd-half-degree proof. We use that prior result with its original attribution. It remains to prove the result for h=2^j−1, j≥3. Set a=(h−1)/2=2^(j−1)−1≥3. Then gcd(a,h)=1.
 
 ## Two pairs in the ground field
 

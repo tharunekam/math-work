@@ -19,7 +19,7 @@ For even m and odd j the endpoint exponent gcd(m,j) is odd. The same fibre-size 
 ## The surviving indices
 
 * At j=1 the exponent is q−1; every nonzero ground element maps to one and the fibre at zero contains at least q−2 inputs. At j=m the exponent is one and its derivative is constant.
-* At j=2 the exponent is q−3. The prior [W23 all-degree certificate](../../../../w23/runs/20261204-a401119/inverse-index/QMINUS3-COMPLETE.md) supplies at least six inputs for every m≥6.
+* At j=2 the exponent is q−3. The prior [W23 all-degree certificate](../../../w23/runs/20261204-a401119/inverse-index/QMINUS3-COMPLETE.md) supplies at least six inputs for every m≥6.
 * At j=m−1 the exponent is 2^(m−1)+1. Its differential uniformity is 2^gcd(m−1,2m). For odd m this is four and the exponent is a unit since 2m/gcd(m−1,2m)=m is odd. For even m it is two and the exponent is divisible by three.
 * At j=(m+1)/2 for odd m, set A=2^j. Here A²=2q. Hence (q+1−A)(q+1+A)=q²+1≡2 modulo q²−1. Both powers are permutations. The negative-bit power is an inverse followed by binary Frobenius of the positive-bit power q+1+A. Xiong, Yan and Yuan determined the differential spectrum of that positive power; its exact maximum is eight in every odd m≥5. Inverting a permutation preserves its differential uniformity, as it interchanges input and output differences. Hence this last candidate is also settled without a finite search.
 
