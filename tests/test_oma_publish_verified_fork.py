@@ -94,6 +94,16 @@ class VerifiedForkTests(TestCase):
         self.assertFalse(publisher.verified_fork_current("math-work", "fork", entry, self.upstream, {}))
         self.assertEqual(list(publisher.recheck_candidates("fork", [entry])), [])
 
+    def test_released_fork_fetch_limits_depth_only_in_the_signed_checkout(self):
+        git = publisher.git
+        for shallow in (False, True):
+            with self.subTest(shallow=shallow), \
+                    mock.patch.object(publisher, "local_commit", side_effect=[False, True]), \
+                    mock.patch.object(publisher, "git", wraps=git) as calls:
+                publisher.load_verified_fork("math-work", "fork", "main", {}, shallow=shallow)
+            fetch, = (call.args for call in calls.call_args_list if call.args[1] == "fetch")
+            self.assertEqual("--depth=2" in fetch, shallow)
+
     def test_withdrawn_or_reclaimed_release_is_held(self):
         entry = self.enroll()
         self.assertTrue(publisher.verified_release_authorized("math-work", entry))
