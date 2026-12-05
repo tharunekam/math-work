@@ -17,7 +17,7 @@ check_owner() {
     jq -e --arg run "$owner" '.tasks["lefttosolve:mo-364725"] | select(.generation==2 and .run_id==$run and .phase=="work" and (.expires_at|fromdateiso8601)>now)' >/dev/null
 }
 latest() {
-  git fetch -q --depth=1 --filter=blob:none origin "refs/heads/$branch:refs/remotes/origin/search25-w112" >&2
+  git fetch -q --depth=1 --filter=blob:none origin "+refs/heads/$branch:refs/remotes/origin/search25-w112" >&2
   git rev-parse refs/remotes/origin/search25-w112
 }
 head=$(latest)
@@ -52,9 +52,17 @@ for attempt in 1 2 3 4 5 6; do
   done
   result=$(git commit-tree "$(git write-tree)" -p "$head" -m "MO364725: checkpoint verified 25-cell fixed-star piece $piece of 16; 0 new Lean holes")
   if git push -q origin "$result:refs/heads/$branch"; then
-    accepted=$(latest)
-    test "$(git rev-parse "$accepted:$prefix/receipt.json")" = "$(git hash-object "$work/receipt.json")"
-    exit 0
+    expected_receipt=$(git hash-object "$work/receipt.json")
+    for delay in 1 2 3 5 8 13; do
+      accepted=$(latest)
+      if found=$(git rev-parse --verify "$accepted:$prefix/receipt.json" 2>/dev/null); then
+        test "$found" = "$expected_receipt"
+        exit 0
+      fi
+      sleep "$delay"
+    done
+    echo "Pushed receipt was not yet visible from the remote read replica." >&2
+    exit 1
   fi
   sleep "$attempt"
 done
