@@ -1739,38 +1739,38 @@ theorem sum_order_le_rootMultiplicity_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic
  rw [hφres,PowerSeries.order_mul,PowerSeries.order_prod]
  exact le_self_add
 theorem sum_order_le_natDegree_resultant {Ψ g : K[X][X]} (hΨ : Ψ.Monic)
-  (S : Finset (K × K)) (β : K × K → PowerSeries K)
-  (hβ : ∀ P ∈ S,PowerSeries.constantCoeff (β P) = P.2 ∧
-   (Ψ.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval (β P) = 0)
-  (hres : resultant Ψ g ≠ 0) :
-  ∑ P ∈ S,((g.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval
-   (β P)).order ≤ ((resultant Ψ g).natDegree : ℕ∞) := by
- classical
- set A := S.image Prod.fst
- rw [← Finset.sum_fiberwise_of_maps_to (g := Prod.fst) (t := A)
-  (fun P hP => Finset.mem_image_of_mem _ hP)]
- calc ∑ a ∈ A,∑ P ∈ S with P.1 = a,
-    ((g.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval
-     (β P)).order
-   ≤ ∑ a ∈ A,((resultant Ψ g).rootMultiplicity a : ℕ∞) := by
-    refine Finset.sum_le_sum fun a _ => ?_
-    have hinj : Set.InjOn β (S.filter fun P => P.1 = a) := by
-     intro P hP P' hP' h
-     simp only [Finset.coe_filter,Set.mem_setOf_eq] at hP hP'
-     have h2 : P.2 = P'.2 := by rw [← (hβ P hP.1).1,← (hβ P' hP'.1).1,h]
-     exact Prod.ext (hP.2.trans hP'.2.symm) h2
-    rw [Finset.sum_congr rfl (g := fun P => ((g.map (aeval (R := K)
-     (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom).eval (β P)).order)
-     (fun P hP => by rw [(Finset.mem_filter.mp hP).2]),
-     ← Finset.sum_image (f := fun t => ((g.map (aeval (R := K)
-      (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom).eval t).order) hinj]
-    refine sum_order_le_rootMultiplicity_resultant hΨ hres a _ fun t ht => ?_
-    obtain ⟨P,hP,rfl⟩ := Finset.mem_image.mp ht
-    obtain ⟨hPS,rfl⟩ := Finset.mem_filter.mp hP
-    exact (hβ P hPS).2
-  _ = ((∑ a ∈ A,(resultant Ψ g).rootMultiplicity a : ℕ) : ℕ∞) := by push_cast; rfl
-  _ ≤ ((resultant Ψ g).natDegree : ℕ∞) := by
-    exact_mod_cast sum_rootMultiplicity_le_natDegree hres A
+    (S : Finset (K × K)) (β : K × K → PowerSeries K)
+    (hβ : ∀ P ∈ S, PowerSeries.constantCoeff (β P) = P.2 ∧
+      (Ψ.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval (β P) = 0)
+    (hres : resultant Ψ g ≠ 0) :
+    ∑ P ∈ S, ((g.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval
+      (β P)).order ≤ ((resultant Ψ g).natDegree : ℕ∞) := by
+  classical
+  set A := S.image Prod.fst
+  rw [← Finset.sum_fiberwise_of_maps_to (g := Prod.fst) (t := A)
+    (fun P hP => Finset.mem_image_of_mem _ hP)]
+  calc ∑ a ∈ A, ∑ P ∈ S with P.1 = a,
+        ((g.map (aeval (PowerSeries.C P.1 + PowerSeries.X : PowerSeries K)).toRingHom).eval
+          (β P)).order
+      ≤ ∑ a ∈ A, ((resultant Ψ g).rootMultiplicity a : ℕ∞) := by
+        refine Finset.sum_le_sum fun a _ => ?_
+        have hinj : Set.InjOn β (S.filter fun P => P.1 = a) := by
+          intro P hP P' hP' h
+          simp only [Finset.coe_filter, Set.mem_setOf_eq] at hP hP'
+          have h2 : P.2 = P'.2 := by rw [← (hβ P hP.1).1, ← (hβ P' hP'.1).1, h]
+          exact Prod.ext (hP.2.trans hP'.2.symm) h2
+        rw [Finset.sum_congr rfl (g := fun P => ((g.map (aeval (R := K)
+          (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom).eval (β P)).order)
+          (fun P hP => by rw [(Finset.mem_filter.mp hP).2]),
+          ← Finset.sum_image (f := fun t => ((g.map (aeval (R := K)
+            (PowerSeries.C a + PowerSeries.X : PowerSeries K)).toRingHom).eval t).order) hinj]
+        refine sum_order_le_rootMultiplicity_resultant hΨ hres a _ fun t ht => ?_
+        obtain ⟨P, hP, rfl⟩ := Finset.mem_image.mp ht
+        obtain ⟨hPS, rfl⟩ := Finset.mem_filter.mp hP
+        exact (hβ P hPS).2
+    _ = ((∑ a ∈ A, (resultant Ψ g).rootMultiplicity a : ℕ) : ℕ∞) := by push_cast; rfl
+    _ ≤ ((resultant Ψ g).natDegree : ℕ∞) := by
+        exact_mod_cast sum_rootMultiplicity_le_natDegree hres A
 end Polynomial
 end CurveSource08
 section CurveSource09
@@ -2429,88 +2429,88 @@ private theorem mul_div_bounds {m : ℕ} (hm : 0 < m) (n : ℕ) :
   m * (n / m) ≤ n ∧ n < m * (n / m) + m :=
  ⟨Nat.mul_div_le _ _,by simpa [mul_add_one] using Nat.lt_mul_div_succ n hm⟩
 theorem exists_stepanov_parameters (m w r : ℕ) (hm : 0 < m) :
-  ∃ σ₀ C₀ : ℕ,∀ ρ σ k : ℕ,1 ≤ k → 1 ≤ ρ → k ^ 2 * ρ ≤ σ → σ₀ ≤ σ → ∃ aV aW : ℕ,
-   m * (aV + w * (m - 1)) < σ ∧
-   k * (m * (ρ * (aV + w * (m - 1) + (k - 1) * (w * m)) + (aW + r * (m - 1)) + 1)) <
-    (m * (aW + 1)) * (m * (aV + 1)) ∧
-   m * (aV + w * (m - 1) + σ * (aW + w * (m - 1))) ≤ k * ρ * σ + σ * C₀ := by
- set A := m * (w * (m - 1) + 1)
- set c := A + w * m ^ 2 + 1
- set B := c + m * (r * m + 1)
- refine ⟨max (2 * (A * (c + 1)) + 1) (4 * B ^ 2),1 + c + m * (w * (m - 1)),?_⟩
- intro ρ σ k hk hρ1 hkρ hσ
- obtain ⟨hσ1,hσ2⟩ := max_le_iff.mp hσ
- have hk2 : k ^ 2 ≤ σ := le_trans (Nat.le_mul_of_pos_right _ hρ1) hkρ
- have hkk : k ≤ k ^ 2 := Nat.le_self_pow two_ne_zero k
- have hρ : k * ρ ≤ σ := le_trans (Nat.mul_le_mul_right _ hkk) hkρ
- have hAc : A ≤ A * (c + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
- obtain ⟨hmt1,hmt2⟩ := mul_div_bounds hm (σ - 1)
- set t := (σ - 1) / m
- have ht3 : w * (m - 1) + 1 ≤ t := (Nat.le_div_iff_mul_le hm).mpr (by
-  have : (w * (m - 1) + 1) * m = A := by
-   simp only [A]
-   ring
-  omega)
- obtain ⟨hmw1,hmw2⟩ := mul_div_bounds hm (k * ρ + c)
- set aW := (k * ρ + c) / m
- have htu : t - w * (m - 1) + w * (m - 1) = t := Nat.sub_add_cancel (by omega)
- refine ⟨t - w * (m - 1),aW,?_,?_,?_⟩
- ·rw [htu]
-  omega
- ·rw [htu]
-  have hkB : 2 * (k * B) ≤ σ := by
-   have : (2 * (k * B)) ^ 2 ≤ σ ^ 2 := by
-    calc (2 * (k * B)) ^ 2 = k ^ 2 * (4 * B ^ 2) := by ring
-     _ ≤ σ * σ := Nat.mul_le_mul hk2 hσ2
-     _ = σ ^ 2 := by ring
-   exact (Nat.pow_le_pow_iff_left (by norm_num)).mp this
-  set Yv := m * (t - w * (m - 1) + 1)
-  have hY : σ ≤ Yv + A := by
-   have hu : (t - w * (m - 1) + 1) + (w * (m - 1) + 1) = t + 2 := by omega
-   have h' : Yv + A = m * t + 2 * m := by
-    simp only [Yv,A]
-    rw [← mul_add,hu]
-    ring
-   omega
-  have hwm : (k - 1) * (w * m) * (k * m * ρ) ≤ σ * (w * m ^ 2) := by
-   calc (k - 1) * (w * m) * (k * m * ρ) ≤ k * (w * m) * (k * m * ρ) :=
-      Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.sub_le _ _))
-    _ = (k ^ 2 * ρ) * (w * m ^ 2) := by ring
-    _ ≤ σ * (w * m ^ 2) := Nat.mul_le_mul_right _ hkρ
-  have hrm : k * m * (r * (m - 1)) ≤ k * m * (r * m) :=
-   Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
-  have e1 : k * ρ * (m * t) + k * ρ ≤ k * ρ * σ := by
-   have := Nat.mul_le_mul_left (k * ρ) (show m * t + 1 ≤ σ by omega)
-   rwa [mul_add,mul_one] at this
-  have e2 : k * (m * aW) ≤ k * (k * ρ) + k * c := by
-   have := Nat.mul_le_mul_left k hmw1
-   rwa [mul_add] at this
-  have e3 : k * (k * ρ) ≤ σ := by
-   have : k * (k * ρ) = k ^ 2 * ρ := by ring
-   omega
-  have expand : k * (m * (ρ * (t + (k - 1) * (w * m)) + (aW + r * (m - 1)) + 1)) =
-    k * ρ * (m * t) + (k - 1) * (w * m) * (k * m * ρ) + k * (m * aW) +
-     k * m * (r * (m - 1)) + k * m := by ring
-  have hrhs : k * ρ * σ + c * σ + σ ≤ (k * ρ + c + 1) * Yv + (k * ρ * A + c * A + A) := by
-   have h := Nat.mul_le_mul_left (k * ρ + c + 1) hY
-   have e : (k * ρ + c + 1) * (Yv + A) = (k * ρ + c + 1) * Yv + (k * ρ * A + c * A + A) := by
-    ring
-   have e' : (k * ρ + c + 1) * σ = k * ρ * σ + c * σ + σ := by ring
-   omega
-  have h1 : k * ρ * A ≤ σ * A := Nat.mul_le_mul_right _ hρ
-  have hB : k * B = k * c + k * m * (r * m) + k * m := by simp only [B]; ring
-  have hcA : A * (c + 1) = c * A + A := by ring
-  have hcσ : c * σ = σ * A + σ * (w * m ^ 2) + σ := by simp only [c]; ring
-  rw [expand]
-  calc _ < (k * ρ + c + 1) * Yv := by omega
-   _ ≤ m * (aW + 1) * Yv := Nat.mul_le_mul_right _ hmw2
- ·rw [htu]
-  have hmt : m * t ≤ σ := by omega
-  calc m * (t + σ * (aW + w * (m - 1))) = m * t + σ * (m * aW) + σ * (m * (w * (m - 1))) := by
-     ring
-   _ ≤ σ + σ * (k * ρ + c) + σ * (m * (w * (m - 1))) := by
-     gcongr
-   _ = k * ρ * σ + σ * (1 + c + m * (w * (m - 1))) := by ring
+    ∃ σ₀ C₀ : ℕ, ∀ ρ σ k : ℕ, 1 ≤ k → 1 ≤ ρ → k ^ 2 * ρ ≤ σ → σ₀ ≤ σ → ∃ aV aW : ℕ,
+      m * (aV + w * (m - 1)) < σ ∧
+      k * (m * (ρ * (aV + w * (m - 1) + (k - 1) * (w * m)) + (aW + r * (m - 1)) + 1)) <
+        (m * (aW + 1)) * (m * (aV + 1)) ∧
+      m * (aV + w * (m - 1) + σ * (aW + w * (m - 1))) ≤ k * ρ * σ + σ * C₀ := by
+  set A := m * (w * (m - 1) + 1)
+  set c := A + w * m ^ 2 + 1
+  set B := c + m * (r * m + 1)
+  refine ⟨max (2 * (A * (c + 1)) + 1) (4 * B ^ 2), 1 + c + m * (w * (m - 1)), ?_⟩
+  intro ρ σ k hk hρ1 hkρ hσ
+  obtain ⟨hσ1, hσ2⟩ := max_le_iff.mp hσ
+  have hk2 : k ^ 2 ≤ σ := le_trans (Nat.le_mul_of_pos_right _ hρ1) hkρ
+  have hkk : k ≤ k ^ 2 := Nat.le_self_pow two_ne_zero k
+  have hρ : k * ρ ≤ σ := le_trans (Nat.mul_le_mul_right _ hkk) hkρ
+  have hAc : A ≤ A * (c + 1) := Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
+  obtain ⟨hmt1, hmt2⟩ := mul_div_bounds hm (σ - 1)
+  set t := (σ - 1) / m
+  have ht3 : w * (m - 1) + 1 ≤ t := (Nat.le_div_iff_mul_le hm).mpr (by
+    have : (w * (m - 1) + 1) * m = A := by
+      simp only [A]
+      ring
+    omega)
+  obtain ⟨hmw1, hmw2⟩ := mul_div_bounds hm (k * ρ + c)
+  set aW := (k * ρ + c) / m
+  have htu : t - w * (m - 1) + w * (m - 1) = t := Nat.sub_add_cancel (by omega)
+  refine ⟨t - w * (m - 1), aW, ?_, ?_, ?_⟩
+  · rw [htu]
+    omega
+  · rw [htu]
+    have hkB : 2 * (k * B) ≤ σ := by
+      have : (2 * (k * B)) ^ 2 ≤ σ ^ 2 := by
+        calc (2 * (k * B)) ^ 2 = k ^ 2 * (4 * B ^ 2) := by ring
+          _ ≤ σ * σ := Nat.mul_le_mul hk2 hσ2
+          _ = σ ^ 2 := by ring
+      exact (Nat.pow_le_pow_iff_left (by norm_num)).mp this
+    set Yv := m * (t - w * (m - 1) + 1)
+    have hY : σ ≤ Yv + A := by
+      have hu : (t - w * (m - 1) + 1) + (w * (m - 1) + 1) = t + 2 := by omega
+      have h' : Yv + A = m * t + 2 * m := by
+        simp only [Yv, A]
+        rw [← mul_add, hu]
+        ring
+      omega
+    have hwm : (k - 1) * (w * m) * (k * m * ρ) ≤ σ * (w * m ^ 2) := by
+      calc (k - 1) * (w * m) * (k * m * ρ) ≤ k * (w * m) * (k * m * ρ) :=
+            Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ (Nat.sub_le _ _))
+        _ = (k ^ 2 * ρ) * (w * m ^ 2) := by ring
+        _ ≤ σ * (w * m ^ 2) := Nat.mul_le_mul_right _ hkρ
+    have hrm : k * m * (r * (m - 1)) ≤ k * m * (r * m) :=
+      Nat.mul_le_mul_left _ (Nat.mul_le_mul_left _ (Nat.sub_le _ _))
+    have e1 : k * ρ * (m * t) + k * ρ ≤ k * ρ * σ := by
+      have := Nat.mul_le_mul_left (k * ρ) (show m * t + 1 ≤ σ by omega)
+      rwa [mul_add, mul_one] at this
+    have e2 : k * (m * aW) ≤ k * (k * ρ) + k * c := by
+      have := Nat.mul_le_mul_left k hmw1
+      rwa [mul_add] at this
+    have e3 : k * (k * ρ) ≤ σ := by
+      have : k * (k * ρ) = k ^ 2 * ρ := by ring
+      omega
+    have expand : k * (m * (ρ * (t + (k - 1) * (w * m)) + (aW + r * (m - 1)) + 1)) =
+        k * ρ * (m * t) + (k - 1) * (w * m) * (k * m * ρ) + k * (m * aW) +
+          k * m * (r * (m - 1)) + k * m := by ring
+    have hrhs : k * ρ * σ + c * σ + σ ≤ (k * ρ + c + 1) * Yv + (k * ρ * A + c * A + A) := by
+      have h := Nat.mul_le_mul_left (k * ρ + c + 1) hY
+      have e : (k * ρ + c + 1) * (Yv + A) = (k * ρ + c + 1) * Yv + (k * ρ * A + c * A + A) := by
+        ring
+      have e' : (k * ρ + c + 1) * σ = k * ρ * σ + c * σ + σ := by ring
+      omega
+    have h1 : k * ρ * A ≤ σ * A := Nat.mul_le_mul_right _ hρ
+    have hB : k * B = k * c + k * m * (r * m) + k * m := by simp only [B]; ring
+    have hcA : A * (c + 1) = c * A + A := by ring
+    have hcσ : c * σ = σ * A + σ * (w * m ^ 2) + σ := by simp only [c]; ring
+    rw [expand]
+    calc _ < (k * ρ + c + 1) * Yv := by omega
+      _ ≤ m * (aW + 1) * Yv := Nat.mul_le_mul_right _ hmw2
+  · rw [htu]
+    have hmt : m * t ≤ σ := by omega
+    calc m * (t + σ * (aW + w * (m - 1))) = m * t + σ * (m * aW) + σ * (m * (w * (m - 1))) := by
+          ring
+      _ ≤ σ + σ * (k * ρ + c) + σ * (m * (w * (m - 1))) := by
+          gcongr
+      _ = k * ρ * σ + σ * (1 + c + m * (w * (m - 1))) := by ring
 theorem exists_stepanov_k (p e : ℕ) (hp : p.Prime) :
   ∃ k : ℕ,1 ≤ k ∧ k ≤ p ∧ k ^ 2 * p ^ (e / 2) ≤ p ^ (e - e / 2) ∧
    p ^ (e - e / 2) ≤ 4 * k ^ 2 * p ^ (e / 2) := by
@@ -2648,52 +2648,52 @@ theorem le_of_twisted_counts {ι : Type*} (I : Finset ι) (s e f : ι → ℝ) {
  rw [hfs]
  nlinarith [mul_le_mul_of_nonneg_left hsumt hμ]
 theorem fiber_twisted_count {m : ℕ} {X : Type*} (𝒪 : Finset X)
-  (Z : X → Equiv.Perm (Fin m) → Prop) [∀ Ψ π,Decidable (Z Ψ π)]
-  (hZ : ∀ π,∃! Ψ,Ψ ∈ 𝒪 ∧ Z Ψ π) (α : Equiv.Perm (Fin m)) :
-  ∑ Ψ ∈ 𝒪,∑ τ : Equiv.Perm (Fin m),(univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card = m ! ∧
-  ∑ Ψ ∈ 𝒪,∑ τ : Equiv.Perm (Fin m),(univ.filter fun i => τ i = i).card *
-   (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card =
-   m ! * (univ.filter fun i => α i = i).card := by
- classical
- have hconj : ∀ π τ : Equiv.Perm (Fin m),α * π = π * τ ↔ τ = π⁻¹ * α * π := fun π τ => by
-  rw [mul_assoc,eq_inv_mul_iff_mul_eq,eq_comm]
- have hone : ∀ π : Equiv.Perm (Fin m),∑ Ψ ∈ 𝒪,(if Z Ψ π then 1 else 0 : ℕ) = 1 := by
-  intro π
-  obtain ⟨Ψ,⟨hΨ,hZΨ⟩,huniq⟩ := hZ π
-  rw [Finset.sum_eq_single Ψ (fun Ψ' hΨ' hne => if_neg fun h => hne (huniq Ψ' ⟨hΨ',h⟩))
-   (fun h => absurd hΨ h),if_pos hZΨ]
- have key : ∀ (w : Equiv.Perm (Fin m) → ℕ),
-   ∑ Ψ ∈ 𝒪,∑ τ : Equiv.Perm (Fin m),w τ *
-    (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card =
-   ∑ π : Equiv.Perm (Fin m),w (π⁻¹ * α * π) := by
-  intro w
-  calc ∑ Ψ ∈ 𝒪,∑ τ : Equiv.Perm (Fin m),w τ *
-     (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card
-    = ∑ Ψ ∈ 𝒪,∑ π : Equiv.Perm (Fin m),∑ τ : Equiv.Perm (Fin m),
-      w τ * (if Z Ψ π ∧ α * π = π * τ then 1 else 0) := by
-     refine Finset.sum_congr rfl fun Ψ _ => ?_
-     simp only [Finset.card_filter,Finset.mul_sum]
-     exact Finset.sum_comm
-   _ = ∑ π : Equiv.Perm (Fin m),∑ Ψ ∈ 𝒪,∑ τ : Equiv.Perm (Fin m),
-      w τ * (if Z Ψ π ∧ α * π = π * τ then 1 else 0) := Finset.sum_comm
-   _ = _ := ?_
-  refine Finset.sum_congr rfl fun π _ => ?_
-  simp only [hconj,mul_ite,mul_one,mul_zero]
-  have : ∀ Ψ ∈ 𝒪,(∑ τ : Equiv.Perm (Fin m),
-    if Z Ψ π ∧ τ = π⁻¹ * α * π then w τ else 0) = if Z Ψ π then w (π⁻¹ * α * π) else 0 := by
-   intro Ψ _
-   by_cases h : Z Ψ π <;> simp [h]
-  rw [Finset.sum_congr rfl this]
-  calc ∑ Ψ ∈ 𝒪,(if Z Ψ π then w (π⁻¹ * α * π) else 0)
-    = w (π⁻¹ * α * π) * ∑ Ψ ∈ 𝒪,(if Z Ψ π then 1 else 0 : ℕ) := by
-     rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun Ψ _ => by split_ifs <;> simp
-   _ = w (π⁻¹ * α * π) := by rw [hone,mul_one]
- refine ⟨?_,?_⟩
- ·simpa only [one_mul,Finset.sum_const,Finset.card_univ,Fintype.card_perm,Fintype.card_fin,
-   smul_eq_mul,mul_one] using key fun _ => 1
- ·rw [key fun τ => (univ.filter fun i => τ i = i).card]
-  simp only [GaloisResolventFactors.card_fixed_conj,Finset.sum_const,Finset.card_univ,
-   Fintype.card_perm,Fintype.card_fin,smul_eq_mul]
+    (Z : X → Equiv.Perm (Fin m) → Prop) [∀ Ψ π, Decidable (Z Ψ π)]
+    (hZ : ∀ π, ∃! Ψ, Ψ ∈ 𝒪 ∧ Z Ψ π) (α : Equiv.Perm (Fin m)) :
+    ∑ Ψ ∈ 𝒪, ∑ τ : Equiv.Perm (Fin m), (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card = m ! ∧
+    ∑ Ψ ∈ 𝒪, ∑ τ : Equiv.Perm (Fin m), (univ.filter fun i => τ i = i).card *
+      (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card =
+      m ! * (univ.filter fun i => α i = i).card := by
+  classical
+  have hconj : ∀ π τ : Equiv.Perm (Fin m), α * π = π * τ ↔ τ = π⁻¹ * α * π := fun π τ => by
+    rw [mul_assoc, eq_inv_mul_iff_mul_eq, eq_comm]
+  have hone : ∀ π : Equiv.Perm (Fin m), ∑ Ψ ∈ 𝒪, (if Z Ψ π then 1 else 0 : ℕ) = 1 := by
+    intro π
+    obtain ⟨Ψ, ⟨hΨ, hZΨ⟩, huniq⟩ := hZ π
+    rw [Finset.sum_eq_single Ψ (fun Ψ' hΨ' hne => if_neg fun h => hne (huniq Ψ' ⟨hΨ', h⟩))
+      (fun h => absurd hΨ h), if_pos hZΨ]
+  have key : ∀ (w : Equiv.Perm (Fin m) → ℕ),
+      ∑ Ψ ∈ 𝒪, ∑ τ : Equiv.Perm (Fin m), w τ *
+        (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card =
+      ∑ π : Equiv.Perm (Fin m), w (π⁻¹ * α * π) := by
+    intro w
+    calc ∑ Ψ ∈ 𝒪, ∑ τ : Equiv.Perm (Fin m), w τ *
+          (univ.filter fun π => Z Ψ π ∧ α * π = π * τ).card
+        = ∑ Ψ ∈ 𝒪, ∑ π : Equiv.Perm (Fin m), ∑ τ : Equiv.Perm (Fin m),
+            w τ * (if Z Ψ π ∧ α * π = π * τ then 1 else 0) := by
+          refine Finset.sum_congr rfl fun Ψ _ => ?_
+          simp only [Finset.card_filter, Finset.mul_sum]
+          exact Finset.sum_comm
+      _ = ∑ π : Equiv.Perm (Fin m), ∑ Ψ ∈ 𝒪, ∑ τ : Equiv.Perm (Fin m),
+            w τ * (if Z Ψ π ∧ α * π = π * τ then 1 else 0) := Finset.sum_comm
+      _ = _ := ?_
+    refine Finset.sum_congr rfl fun π _ => ?_
+    simp only [hconj, mul_ite, mul_one, mul_zero]
+    have : ∀ Ψ ∈ 𝒪, (∑ τ : Equiv.Perm (Fin m),
+        if Z Ψ π ∧ τ = π⁻¹ * α * π then w τ else 0) = if Z Ψ π then w (π⁻¹ * α * π) else 0 := by
+      intro Ψ _
+      by_cases h : Z Ψ π <;> simp [h]
+    rw [Finset.sum_congr rfl this]
+    calc ∑ Ψ ∈ 𝒪, (if Z Ψ π then w (π⁻¹ * α * π) else 0)
+        = w (π⁻¹ * α * π) * ∑ Ψ ∈ 𝒪, (if Z Ψ π then 1 else 0 : ℕ) := by
+          rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun Ψ _ => by split_ifs <;> simp
+      _ = w (π⁻¹ * α * π) := by rw [hone, mul_one]
+  refine ⟨?_, ?_⟩
+  · simpa only [one_mul, Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin,
+      smul_eq_mul, mul_one] using key fun _ => 1
+  · rw [key fun τ => (univ.filter fun i => τ i = i).card]
+    simp only [GaloisResolventFactors.card_fixed_conj, Finset.sum_const, Finset.card_univ,
+      Fintype.card_perm, Fintype.card_fin, smul_eq_mul]
 theorem exists_eq_prod_X_sub_C {K : Type*} [Field K] [IsAlgClosed K] :
   ∀ (n : ℕ) {p : K[X]},p.Monic → p.natDegree = n → ∃ b : Fin n → K,p = ∏ i,(X - C (b i)) := by
  intro n
@@ -3547,58 +3547,58 @@ namespace ProfiniteDomain.PointBounds
 open scoped Classical
 noncomputable section
 theorem schwartzZippel_fintype_card_lower_bound
-  {R ι : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
-  [Fintype ι] [DecidableEq ι] {p : MvPolynomial ι R} (hp : p ≠ 0)
-  (S : ι → Finset R) (q : ℕ) (hq : 0 < q)
-  (hS : ∀ i,q ≤ (S i).card) :
-  ((Fintype.piFinset S).filter (fun x => MvPolynomial.eval x p = 0)).card /
-   (∏ i,((S i).card : ℚ≥0)) ≤ (∑ i,(p.degreeOf i : ℚ≥0)) / q := by
- let e := Fintype.equivFin ι
- let p' := MvPolynomial.rename e p
- let S' : Fin (Fintype.card ι) → Finset R := fun j => S (e.symm j)
- let E : (ι → R) ≃ (Fin (Fintype.card ι) → R) :=
-  { toFun := fun x j => x (e.symm j)
-   invFun := fun y i => y (e i)
-   left_inv := by intro x; funext i; simp
-   right_inv := by intro y; funext j; simp }
- have hp' : p' ≠ 0 := by
-  intro h
-  apply hp
-  apply MvPolynomial.rename_injective e e.injective
-  simpa only [map_zero] using h
- have heval (x : ι → R) :
-   MvPolynomial.eval (E x) p' = MvPolynomial.eval x p := by
-  simp only [p',MvPolynomial.eval_rename]
-  have hx : E x ∘ e = x := by
-   funext i
-   exact congrArg x (e.symm_apply_apply i)
-  rw [hx]
- have hgrid (x : ι → R) :
-   x ∈ Fintype.piFinset S ↔ E x ∈ Fintype.piFinset S' := by
-  simp only [Fintype.mem_piFinset]
-  constructor
-  ·intro h j
-   exact h (e.symm j)
-  ·intro h i
-   have hi := h (e i)
-   change x (e.symm (e i)) ∈ S (e.symm (e i)) at hi
-   simpa only [Equiv.symm_apply_apply] using hi
- have hz :
-   ((Fintype.piFinset S).filter (fun x => MvPolynomial.eval x p = 0)).card =
-   ((Fintype.piFinset S').filter (fun x => MvPolynomial.eval x p' = 0)).card := by
-  apply Finset.card_equiv E
-  intro x
-  simp only [Finset.mem_filter,heval,← hgrid]
- have hprod : (∏ j,((S' j).card : ℚ≥0)) = ∏ i,((S i).card : ℚ≥0) := by
-  exact Fintype.prod_equiv e.symm _ _ (fun _ => rfl)
- have hdeg : (∑ j,(p'.degreeOf j : ℚ≥0)) = ∑ i,(p.degreeOf i : ℚ≥0) := by
-  refine Fintype.sum_equiv e.symm _ _ ?_
-  intro j
-  congr 1
-  simpa only [p',Equiv.apply_symm_apply] using
-   MvPolynomial.degreeOf_rename_of_injective (p := p) e.injective (e.symm j)
- have h := schwartzZippel_of_card_lower_bound hp' S' q hq (fun j => hS (e.symm j))
- rwa [← hz,hprod,hdeg] at h
+    {R ι : Type*} [CommRing R] [IsDomain R] [DecidableEq R]
+    [Fintype ι] [DecidableEq ι] {p : MvPolynomial ι R} (hp : p ≠ 0)
+    (S : ι → Finset R) (q : ℕ) (hq : 0 < q)
+    (hS : ∀ i, q ≤ (S i).card) :
+    ((Fintype.piFinset S).filter (fun x => MvPolynomial.eval x p = 0)).card /
+      (∏ i, ((S i).card : ℚ≥0)) ≤ (∑ i, (p.degreeOf i : ℚ≥0)) / q := by
+  let e := Fintype.equivFin ι
+  let p' := MvPolynomial.rename e p
+  let S' : Fin (Fintype.card ι) → Finset R := fun j => S (e.symm j)
+  let E : (ι → R) ≃ (Fin (Fintype.card ι) → R) :=
+    { toFun := fun x j => x (e.symm j)
+      invFun := fun y i => y (e i)
+      left_inv := by intro x; funext i; simp
+      right_inv := by intro y; funext j; simp }
+  have hp' : p' ≠ 0 := by
+    intro h
+    apply hp
+    apply MvPolynomial.rename_injective e e.injective
+    simpa only [map_zero] using h
+  have heval (x : ι → R) :
+      MvPolynomial.eval (E x) p' = MvPolynomial.eval x p := by
+    simp only [p', MvPolynomial.eval_rename]
+    have hx : E x ∘ e = x := by
+      funext i
+      exact congrArg x (e.symm_apply_apply i)
+    rw [hx]
+  have hgrid (x : ι → R) :
+      x ∈ Fintype.piFinset S ↔ E x ∈ Fintype.piFinset S' := by
+    simp only [Fintype.mem_piFinset]
+    constructor
+    · intro h j
+      exact h (e.symm j)
+    · intro h i
+      have hi := h (e i)
+      change x (e.symm (e i)) ∈ S (e.symm (e i)) at hi
+      simpa only [Equiv.symm_apply_apply] using hi
+  have hz :
+      ((Fintype.piFinset S).filter (fun x => MvPolynomial.eval x p = 0)).card =
+      ((Fintype.piFinset S').filter (fun x => MvPolynomial.eval x p' = 0)).card := by
+    apply Finset.card_equiv E
+    intro x
+    simp only [Finset.mem_filter, heval, ← hgrid]
+  have hprod : (∏ j, ((S' j).card : ℚ≥0)) = ∏ i, ((S i).card : ℚ≥0) := by
+    exact Fintype.prod_equiv e.symm _ _ (fun _ => rfl)
+  have hdeg : (∑ j, (p'.degreeOf j : ℚ≥0)) = ∑ i, (p.degreeOf i : ℚ≥0) := by
+    refine Fintype.sum_equiv e.symm _ _ ?_
+    intro j
+    congr 1
+    simpa only [p', Equiv.apply_symm_apply] using
+      MvPolynomial.degreeOf_rename_of_injective (p := p) e.injective (e.symm j)
+  have h := schwartzZippel_of_card_lower_bound hp' S' q hq (fun j => hS (e.symm j))
+  rwa [← hz, hprod, hdeg] at h
 abbrev ScaledLineParameters (F : Type*) [Field F] (n : ℕ) :=
  (Fin n → Fˣ) × ((Fin n → F) × (Fin n → F))
 def scaledParameterVector {F : Type*} [Field F] {n : ℕ}
@@ -4976,29 +4976,29 @@ theorem tensor_irreducible_of_fractionRing
  rw [← comap_nilradical_of_injective _ hlocinj]
  exact hET.comap (algebraMap R (TensorProduct B R E))
 theorem tensorField_irreducible_descent_of_algClosure
-  (Ls : Type*) [Field Ls] (E : Type*) [Field E] [Algebra Ls E]
-  (Ebar : Type*) [Field Ebar] [Algebra Ls Ebar] [Algebra E Ebar]
-  [IsScalarTower Ls E Ebar]
-  (L : Type*) [Field L] [Algebra Ls L]
-  (hEbar : IrreducibleSpace (PrimeSpectrum (Ebar ⊗[Ls] L))) :
-  IrreducibleSpace (PrimeSpectrum (E ⊗[Ls] L)) := by
- set R0 := E ⊗[Ls] L with hR0
- let eqv : (TensorProduct E R0 Ebar) ≃+* (Ebar ⊗[Ls] L) :=
-  (Algebra.TensorProduct.comm E R0 Ebar).toRingEquiv.trans
-   (Algebra.TensorProduct.cancelBaseChange Ls E Ebar Ebar L).toRingEquiv
- have hT : IrreducibleSpace (PrimeSpectrum (TensorProduct E R0 Ebar)) := by
-  let H : PrimeSpectrum (TensorProduct E R0 Ebar) ≃ₜ PrimeSpectrum (Ebar ⊗[Ls] L) :=
-  { toFun := PrimeSpectrum.comap eqv.symm.toRingHom
-   invFun := PrimeSpectrum.comap eqv.toRingHom
-   left_inv := by intro x; simp [← PrimeSpectrum.comap_comp_apply]
-   right_inv := by intro x; simp [← PrimeSpectrum.comap_comp_apply]
-   continuous_toFun := PrimeSpectrum.continuous_comap _
-   continuous_invFun := PrimeSpectrum.continuous_comap _ }
-  exact H.irreducibleSpace_iff.mpr hEbar
- have hsurj := PrimeSpectrum.comap_surjective_of_faithfullyFlat
-   (A := R0) (B := TensorProduct E R0 Ebar)
- exact Function.Surjective.irreducibleSpace
-   (PrimeSpectrum.continuous_comap _) hsurj
+    (Ls : Type*) [Field Ls] (E : Type*) [Field E] [Algebra Ls E]
+    (Ebar : Type*) [Field Ebar] [Algebra Ls Ebar] [Algebra E Ebar]
+    [IsScalarTower Ls E Ebar]
+    (L : Type*) [Field L] [Algebra Ls L]
+    (hEbar : IrreducibleSpace (PrimeSpectrum (Ebar ⊗[Ls] L))) :
+    IrreducibleSpace (PrimeSpectrum (E ⊗[Ls] L)) := by
+  set R0 := E ⊗[Ls] L with hR0
+  let eqv : (TensorProduct E R0 Ebar) ≃+* (Ebar ⊗[Ls] L) :=
+    (Algebra.TensorProduct.comm E R0 Ebar).toRingEquiv.trans
+      (Algebra.TensorProduct.cancelBaseChange Ls E Ebar Ebar L).toRingEquiv
+  have hT : IrreducibleSpace (PrimeSpectrum (TensorProduct E R0 Ebar)) := by
+    let H : PrimeSpectrum (TensorProduct E R0 Ebar) ≃ₜ PrimeSpectrum (Ebar ⊗[Ls] L) :=
+    { toFun := PrimeSpectrum.comap eqv.symm.toRingHom
+      invFun := PrimeSpectrum.comap eqv.toRingHom
+      left_inv := by intro x; simp [← PrimeSpectrum.comap_comp_apply]
+      right_inv := by intro x; simp [← PrimeSpectrum.comap_comp_apply]
+      continuous_toFun := PrimeSpectrum.continuous_comap _
+      continuous_invFun := PrimeSpectrum.continuous_comap _ }
+    exact H.irreducibleSpace_iff.mpr hEbar
+  have hsurj := PrimeSpectrum.comap_surjective_of_faithfullyFlat
+      (A := R0) (B := TensorProduct E R0 Ebar)
+  exact Function.Surjective.irreducibleSpace
+      (PrimeSpectrum.continuous_comap _) hsurj
 theorem irreducibleSpace_baseChange_purelyInseparable
   (Ls' : Type*) [Field Ls'] (B' : Type*) [CommRing B'] [IsDomain B'] [Algebra Ls' B']
   (L : Type*) [Field L] [Algebra Ls' L] [IsPurelyInseparable Ls' L] :
@@ -5768,60 +5768,60 @@ theorem algClosedBase_core
   exact (((e0.trans e1).trans e2).toRingEquiv).trans e3.toRingEquiv
  exact eglue.symm.toMulEquiv.isDomain (B ⊗[Kt] F')
 theorem algClosedBase_tensor_isDomain
-  (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
-  (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
-  (F' : Type*) [Field F'] [Algebra Ω F']
-  (hfg : (⊤ : IntermediateField Ω F').FG) :
-  IsDomain (Ebar ⊗[Ω] F') := by
- have : PerfectField Ω := inferInstance
- have hEFT : Algebra.EssFiniteType Ω F' := IntermediateField.fg_top_iff.mp hfg
- obtain ⟨s,htb,hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField Ω F'
- set K₀ := IntermediateField.adjoin Ω (↑s : Set F') with hK₀
- have h1 := htb.isAlgebraic
- have hsepI : Algebra.IsSeparable ↥K₀ F' := hsep
- have halg : Algebra.IsAlgebraic ↥K₀ F' := by
-  constructor; intro x
-  rw [hK₀,IntermediateField.isAlgebraic_adjoin_iff]
-  have hx := h1.isAlgebraic x
-  have heq : Set.range (Subtype.val : (↑s:Set F')→F') = (↑s : Set F') := Subtype.range_coe
-  exact heq ▸ hx
- have hEFTk : Algebra.EssFiniteType ↥K₀ F' := Algebra.EssFiniteType.of_comp Ω ↥K₀ F'
- have hfinK0 : Module.Finite ↥K₀ F' := Algebra.finite_of_essFiniteType_of_isAlgebraic
- have hai : AlgebraicIndependent Ω (Subtype.val : (↑s:Set F')→F') := htb.left
- have hadj : IntermediateField.adjoin Ω (Set.range (Subtype.val : (↑s:Set F')→F')) = K₀ := by
-  rw [hK₀,Subtype.range_coe]
- have efield : FractionRing (MvPolynomial (↑s:Set F') Ω) ≃ₐ[Ω] ↥K₀ :=
-  hai.aevalEquivField.trans (IntermediateField.equivOfEq hadj)
- set Kt := FractionRing (MvPolynomial (↑s:Set F') Ω) with hKt
- let algKtF' : Algebra Kt F' := RingHom.toAlgebra ((algebraMap ↥K₀ F').comp efield.toRingHom)
- have hKtmap : ∀ c : Kt,(algebraMap Kt F') c = (algebraMap ↥K₀ F') (efield c) := fun c => rfl
- have hstΩ : IsScalarTower Ω Kt F' := by
-  refine IsScalarTower.of_algebraMap_eq (fun x => ?_)
-  rw [hKtmap (algebraMap Ω Kt x),AlgEquiv.commutes,← IsScalarTower.algebraMap_apply Ω ↥K₀ F']
- have hsepKt : Algebra.IsSeparable Kt F' :=
-  Algebra.IsSeparable.of_equiv_equiv efield.symm.toRingEquiv (RingEquiv.refl F')
-   (by ext c; change (algebraMap Kt F') (efield.symm c) = (algebraMap ↥K₀ F') c
-     rw [hKtmap,AlgEquiv.apply_symm_apply])
- have hfinKt : FiniteDimensional Kt F' := by
-  show Module.Finite Kt F'
-  rw [Module.finite_def,Submodule.fg_def]
-  obtain ⟨b,hb⟩ : (⊤ : Submodule ↥K₀ F').FG := (Module.finite_def.mp hfinK0)
-  refine ⟨(b : Set F'),b.finite_toSet,?_⟩
-  rw [eq_top_iff]
-  intro x _
-  have hxK0 : x ∈ Submodule.span ↥K₀ (b : Set F') := by rw [hb]; trivial
-  refine Submodule.span_induction (p := fun y _ => y ∈ Submodule.span Kt (b : Set F'))
-   ?_ ?_ ?_ ?_ hxK0
-  ·intro y hy; exact Submodule.subset_span hy
-  ·exact Submodule.zero_mem _
-  ·intro y z _ _ hy hz; exact Submodule.add_mem _ hy hz
-  ·intro a y _ hy
-   have hrw : a • y = (efield.symm a) • y := by
-    rw [Algebra.smul_def,Algebra.smul_def,hKtmap,AlgEquiv.apply_symm_apply]
-   rw [hrw]; exact Submodule.smul_mem _ _ hy
- have hBdom : IsDomain (Ebar ⊗[Ω] Kt) :=
-  finite_separableClosure_kernel_aux_domain Ω (↑s:Set F') Ebar
- exact algClosedBase_core Ω Ebar Kt (↑s : Set F') (AlgEquiv.refl) F'
+    (Ω : Type*) [Field Ω] [IsAlgClosed Ω]
+    (Ebar : Type*) [Field Ebar] [Algebra Ω Ebar]
+    (F' : Type*) [Field F'] [Algebra Ω F']
+    (hfg : (⊤ : IntermediateField Ω F').FG) :
+    IsDomain (Ebar ⊗[Ω] F') := by
+  have : PerfectField Ω := inferInstance
+  have hEFT : Algebra.EssFiniteType Ω F' := IntermediateField.fg_top_iff.mp hfg
+  obtain ⟨s, htb, hsep⟩ := exists_isTranscendenceBasis_and_isSeparable_of_perfectField Ω F'
+  set K₀ := IntermediateField.adjoin Ω (↑s : Set F') with hK₀
+  have h1 := htb.isAlgebraic
+  have hsepI : Algebra.IsSeparable ↥K₀ F' := hsep
+  have halg : Algebra.IsAlgebraic ↥K₀ F' := by
+    constructor; intro x
+    rw [hK₀, IntermediateField.isAlgebraic_adjoin_iff]
+    have hx := h1.isAlgebraic x
+    have heq : Set.range (Subtype.val : (↑s:Set F')→F') = (↑s : Set F') := Subtype.range_coe
+    exact heq ▸ hx
+  have hEFTk : Algebra.EssFiniteType ↥K₀ F' := Algebra.EssFiniteType.of_comp Ω ↥K₀ F'
+  have hfinK0 : Module.Finite ↥K₀ F' := Algebra.finite_of_essFiniteType_of_isAlgebraic
+  have hai : AlgebraicIndependent Ω (Subtype.val : (↑s:Set F')→F') := htb.left
+  have hadj : IntermediateField.adjoin Ω (Set.range (Subtype.val : (↑s:Set F')→F')) = K₀ := by
+    rw [hK₀, Subtype.range_coe]
+  have efield : FractionRing (MvPolynomial (↑s:Set F') Ω) ≃ₐ[Ω] ↥K₀ :=
+    hai.aevalEquivField.trans (IntermediateField.equivOfEq hadj)
+  set Kt := FractionRing (MvPolynomial (↑s:Set F') Ω) with hKt
+  let algKtF' : Algebra Kt F' := RingHom.toAlgebra ((algebraMap ↥K₀ F').comp efield.toRingHom)
+  have hKtmap : ∀ c : Kt, (algebraMap Kt F') c = (algebraMap ↥K₀ F') (efield c) := fun c => rfl
+  have hstΩ : IsScalarTower Ω Kt F' := by
+    refine IsScalarTower.of_algebraMap_eq (fun x => ?_)
+    rw [hKtmap (algebraMap Ω Kt x), AlgEquiv.commutes, ← IsScalarTower.algebraMap_apply Ω ↥K₀ F']
+  have hsepKt : Algebra.IsSeparable Kt F' :=
+    Algebra.IsSeparable.of_equiv_equiv efield.symm.toRingEquiv (RingEquiv.refl F')
+      (by ext c; change (algebraMap Kt F') (efield.symm c) = (algebraMap ↥K₀ F') c
+          rw [hKtmap, AlgEquiv.apply_symm_apply])
+  have hfinKt : FiniteDimensional Kt F' := by
+    show Module.Finite Kt F'
+    rw [Module.finite_def, Submodule.fg_def]
+    obtain ⟨b, hb⟩ : (⊤ : Submodule ↥K₀ F').FG := (Module.finite_def.mp hfinK0)
+    refine ⟨(b : Set F'), b.finite_toSet, ?_⟩
+    rw [eq_top_iff]
+    intro x _
+    have hxK0 : x ∈ Submodule.span ↥K₀ (b : Set F') := by rw [hb]; trivial
+    refine Submodule.span_induction (p := fun y _ => y ∈ Submodule.span Kt (b : Set F'))
+      ?_ ?_ ?_ ?_ hxK0
+    · intro y hy; exact Submodule.subset_span hy
+    · exact Submodule.zero_mem _
+    · intro y z _ _ hy hz; exact Submodule.add_mem _ hy hz
+    · intro a y _ hy
+      have hrw : a • y = (efield.symm a) • y := by
+        rw [Algebra.smul_def, Algebra.smul_def, hKtmap, AlgEquiv.apply_symm_apply]
+      rw [hrw]; exact Submodule.smul_mem _ _ hy
+  have hBdom : IsDomain (Ebar ⊗[Ω] Kt) :=
+    finite_separableClosure_kernel_aux_domain Ω (↑s:Set F') Ebar
+  exact algClosedBase_core Ω Ebar Kt (↑s : Set F') (AlgEquiv.refl) F'
 theorem tensorAlgClosed_algClosedBase_isDomain
   (P : Type*) [Field P]
   (Ω : Type*) [Field Ω] [Algebra P Ω] [IsAlgClosed Ω]
@@ -6749,6 +6749,12 @@ private def IntermediateField.ringEquivOfMemIff {F F' E : Type*} [Field F] [Fiel
  right_inv _ := rfl
  map_mul' _ _ := rfl
  map_add' _ _ := rfl
+private theorem IntermediateField.coe_ringEquivOfMemIff {F F' E : Type*} [Field F] [Field F']
+  [Field E] [Algebra F E] [Algebra F' E] (S : IntermediateField F E)
+  (T : IntermediateField F' E) (h : ∀ y : E,y ∈ S ↔ y ∈ T) (z : ↥S) :
+  ((IntermediateField.ringEquivOfMemIff S T h z : ↥T) : E) = (z : E) :=
+ rfl
+attribute [local simp] IntermediateField.coe_ringEquivOfMemIff
 section RatFuncMap
 variable {M L : Type u} [Field M] [Field L] [Algebra M L]
 private theorem algebraMap_ratFunc_algebraMap (p : M[X]) :
@@ -6786,25 +6792,25 @@ private theorem mem_adjoin_range_algebraMap_iff (y : K) :
  rw [← mem_restrictScalars (K := M) (E := (L⟮x⟯ : IntermediateField L K)),
   ← mem_restrictScalars (K := M) (E := adjoin ↥M⟮x⟯ (Set.range (algebraMap L K))),h1,h2]
 private theorem algebraMap_algEquivOfTranscendental_comm (hxM : Transcendental M x)
-  (hx : Transcendental L x) (u : RatFunc M) :
-  algebraMap ↥M⟮x⟯ ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K)))
-    (RatFunc.algEquivOfTranscendental x hxM u)
-   = (RatFunc.algEquivOfTranscendental x hx).toRingEquiv.trans
-     (IntermediateField.ringEquivOfMemIff (L⟮x⟯ : IntermediateField L K) _
-      mem_adjoin_range_algebraMap_iff)
-     (algebraMap (RatFunc M) (RatFunc L) u) := by
- refine FaithfulSMul.algebraMap_injective _ K (RingHom.congr_fun (RatFunc.ringHom_ext
-  (φ := (algebraMap ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K))) K).comp
-   ((algebraMap ↥M⟮x⟯ ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K)))).comp
-    (RatFunc.algEquivOfTranscendental x hxM).toRingEquiv.toRingHom))
-  (ψ := (algebraMap ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K))) K).comp
-   (((RatFunc.algEquivOfTranscendental x hx).toRingEquiv.trans
-    (IntermediateField.ringEquivOfMemIff (L⟮x⟯ : IntermediateField L K) _
-     mem_adjoin_range_algebraMap_iff)).toRingHom.comp
-    (algebraMap (RatFunc M) (RatFunc L)))) (fun a ↦ ?_) ?_) u)
- ·simp [algebraMap_ratFunc_C,RatFunc.coe_algEquivOfTranscendental_C,
-   IsScalarTower.algebraMap_apply M L K]
- ·simp [algebraMap_ratFunc_X]
+    (hx : Transcendental L x) (u : RatFunc M) :
+    algebraMap ↥M⟮x⟯ ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K)))
+        (RatFunc.algEquivOfTranscendental x hxM u)
+      = (RatFunc.algEquivOfTranscendental x hx).toRingEquiv.trans
+          (IntermediateField.ringEquivOfMemIff (L⟮x⟯ : IntermediateField L K) _
+            mem_adjoin_range_algebraMap_iff)
+          (algebraMap (RatFunc M) (RatFunc L) u) := by
+  refine FaithfulSMul.algebraMap_injective _ K (RingHom.congr_fun (RatFunc.ringHom_ext
+    (φ := (algebraMap ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K))) K).comp
+      ((algebraMap ↥M⟮x⟯ ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K)))).comp
+        (RatFunc.algEquivOfTranscendental x hxM).toRingEquiv.toRingHom))
+    (ψ := (algebraMap ↥(adjoin ↥M⟮x⟯ (Set.range (algebraMap L K))) K).comp
+      (((RatFunc.algEquivOfTranscendental x hx).toRingEquiv.trans
+        (IntermediateField.ringEquivOfMemIff (L⟮x⟯ : IntermediateField L K) _
+          mem_adjoin_range_algebraMap_iff)).toRingHom.comp
+        (algebraMap (RatFunc M) (RatFunc L)))) (fun a ↦ ?_) ?_) u)
+  · simp [algebraMap_ratFunc_C, RatFunc.coe_algEquivOfTranscendental_C,
+      IsScalarTower.algebraMap_apply M L K]
+  · simp [algebraMap_ratFunc_X]
 end Tower
 theorem solution
   {M L K : Type u} [Field M] [Field L] [Field K] [Algebra M L] [Algebra M K] [Algebra L K]
@@ -8504,6 +8510,11 @@ noncomputable def localizationProdMap :
  RingHom.pi (fun p =>
   haveI : p.val.IsPrime := p.property.isPrime
   algebraMap R (Localization.AtPrime (p.val : Ideal R)))
+@[simp]
+theorem localizationProdMap_apply (x : R) (p : minimalPrimes R) :
+  haveI := p.2.isPrime
+  localizationProdMap R x p = algebraMap R (Localization.AtPrime p.1) x :=
+ rfl
 variable {R} in
 lemma nilradical_eq_sInf_minimalPrimes :
   nilradical R = sInf (minimalPrimes R) := by
@@ -8513,8 +8524,8 @@ lemma nilradical_eq_sInf_minimalPrimes :
  obtain ⟨q,hq,hqp⟩ := Ideal.exists_minimalPrimes_le (bot_le : ⊥ ≤ p)
  exact (sInf_le hq).trans hqp
 lemma sInf_minimalPrimes_eq_bot [IsReduced R] :
-  sInf (minimalPrimes R) = (⊥ : Ideal R) :=
- (nilradical_eq_sInf_minimalPrimes R).symm.trans (nilradical_eq_zero R)
+    sInf (minimalPrimes R) = (⊥ : Ideal R) :=
+  (nilradical_eq_sInf_minimalPrimes R).symm.trans (nilradical_eq_zero R)
 lemma eq_zero_iff_mem_all_minimalPrimes [IsReduced R] (x : R) :
   x = 0 ↔ ∀ p ∈ minimalPrimes R,x ∈ p := by
  refine ⟨fun hx p _ ↦ hx ▸ p.zero_mem,fun hx ↦ ?_⟩
@@ -8543,13 +8554,13 @@ lemma mem_prime_of_smul_eq_zero
   x ∈ p :=
  (hp.mem_or_mem (h ▸ p.zero_mem : s * x ∈ p)).resolve_left hs
 theorem localizationProdMap_injective (R : Type*) [CommRing R] [IsReduced R] :
-  Function.Injective (localizationProdMap R) := by
- rw [injective_iff_map_eq_zero]
- intro x hx
- refine (eq_zero_iff_mem_all_minimalPrimes R x).mpr fun p hp ↦ ?_
- have := hp.isPrime
- obtain ⟨s,hs⟩ := (algebraMap_eq_zero_iff_atPrime R p x).mp (by simpa using congrFun hx ⟨p,hp⟩)
- exact mem_prime_of_smul_eq_zero R p x s s.property hs
+    Function.Injective (localizationProdMap R) := by
+  rw [injective_iff_map_eq_zero]
+  intro x hx
+  refine (eq_zero_iff_mem_all_minimalPrimes R x).mpr fun p hp ↦ ?_
+  have := hp.isPrime
+  obtain ⟨s, hs⟩ := (algebraMap_eq_zero_iff_atPrime R p x).mp (by simpa using congrFun hx ⟨p, hp⟩)
+  exact mem_prime_of_smul_eq_zero R p x s s.property hs
 theorem minimal_prime_reduced_localization_isField
   (R : Type*) [CommRing R] [IsReduced R] (p : Ideal R) [p.IsPrime]
   (hp : p ∈ minimalPrimes R) :
@@ -8588,23 +8599,23 @@ theorem isReduced_tensorProduct_of_forall_fg_intermediateField
  rw [isReduced_tensorProduct_comm]
  exact H _ ⟨s,rfl⟩
 theorem isReduced_tensorProduct_of_isNoetherianRing_of_finiteDimensional
-  {F B C : Type*} [Field F] [Field B] [Algebra F B] [Algebra.IsSeparable F B]
-  [FiniteDimensional F B] [CommRing C] [Algebra F C] [IsReduced C] [IsNoetherianRing C] :
-  IsReduced (B ⊗[F] C) := by
- classical
- have : ∀ q : minimalPrimes C,(q : Ideal C).IsPrime := fun q ↦ q.2.1.1
- have : Fintype (minimalPrimes C) := (minimalPrimes.finite_of_isNoetherianRing C).fintype
- set L : minimalPrimes C → Type _ := fun q ↦ Localization.AtPrime (q : Ideal C)
- have hfac : ∀ q,IsReduced (B ⊗[F] L q) := fun q ↦ by
-  let _ : Field (L q) := (minimal_prime_reduced_localization_isField C _ q.2).toField
-  have : Algebra.FormallyUnramified F B := Algebra.FormallyUnramified.of_isSeparable F B
-  rw [isReduced_tensorProduct_comm]
-  exact Algebra.FormallyUnramified.isReduced_of_field (L q) _
- refine isReduced_tensorProduct_of_injective_right
-  ((Algebra.ofId C (∀ q,L q)).restrictScalars F)
-  (fun x y hxy ↦ localizationProdMap_injective C
-   (funext fun q ↦ by simpa using congrFun hxy q)) ?_
- exact (isReduced_congr (Algebra.TensorProduct.piRight F F B L).toRingEquiv).2 inferInstance
+    {F B C : Type*} [Field F] [Field B] [Algebra F B] [Algebra.IsSeparable F B]
+    [FiniteDimensional F B] [CommRing C] [Algebra F C] [IsReduced C] [IsNoetherianRing C] :
+    IsReduced (B ⊗[F] C) := by
+  classical
+  have : ∀ q : minimalPrimes C, (q : Ideal C).IsPrime := fun q ↦ q.2.1.1
+  have : Fintype (minimalPrimes C) := (minimalPrimes.finite_of_isNoetherianRing C).fintype
+  set L : minimalPrimes C → Type _ := fun q ↦ Localization.AtPrime (q : Ideal C)
+  have hfac : ∀ q, IsReduced (B ⊗[F] L q) := fun q ↦ by
+    let _ : Field (L q) := (minimal_prime_reduced_localization_isField C _ q.2).toField
+    have : Algebra.FormallyUnramified F B := Algebra.FormallyUnramified.of_isSeparable F B
+    rw [isReduced_tensorProduct_comm]
+    exact Algebra.FormallyUnramified.isReduced_of_field (L q) _
+  refine isReduced_tensorProduct_of_injective_right
+    ((Algebra.ofId C (∀ q, L q)).restrictScalars F)
+    (fun x y hxy ↦ localizationProdMap_injective C
+      (funext fun q ↦ by simpa using congrFun hxy q)) ?_
+  exact (isReduced_congr (Algebra.TensorProduct.piRight F F B L).toRingEquiv).2 inferInstance
 theorem isReduced_tensorProduct_of_finiteDimensional
   {F B T : Type*} [Field F] [Field B] [Algebra F B] [Algebra.IsSeparable F B]
   [FiniteDimensional F B] [CommRing T] [Algebra F T] [IsReduced T] :
@@ -8988,75 +8999,75 @@ theorem eval_genericLinePolynomialCoordinates
     div_eq_iff ((map_ne_zero_iff _ (algebraMap E L).injective).mpr (hp j)),hrel j]
  exact DFunLike.congr_fun key f
 theorem genericLine_wholePolynomial_irreducible
-  {k M E L : Type*} [Field k] [Field M] [Field E] [Field L]
-  [Algebra k M] [Algebra k E] [Algebra k L] [Algebra M L] [Algebra E L]
-  [IsScalarTower k M L] [IsScalarTower k E L]
-  {n : ℕ} (t : Fin (n + 1) → M) (p : Fin n → Fin 3 → E)
-  (htgen : IntermediateField.adjoin k (Set.range t) = ⊤)
-  (hpind : AlgebraicIndependent k (fun q : Fin n × Fin 3 => p q.1 q.2))
-  (hpgen : IntermediateField.adjoin k
-   (Set.range fun q : Fin n × Fin 3 => p q.1 q.2) = ⊤)
-  (hrind : AlgebraicIndependent M
-   (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc)))
-  (hrel : ∀ i,algebraMap M L (t i.succ) * algebraMap E L (p i 0) =
-   algebraMap E L (p i 2) + algebraMap E L (p i 1) * algebraMap M L (t 0))
-  (hτ : Transcendental E (algebraMap M L (t 0)))
-  (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hPm : P.Monic)
-  (hPi : Irreducible (P.map (MvPolynomial.aeval t).toRingHom)) :
-  Irreducible (P.map
-   (MvPolynomial.aeval (genericLinePolynomialCoordinates p)).toRingHom) := by
- classical
- let τ := algebraMap M L (t 0)
- let r : Fin n × Fin 2 → L := fun q => algebraMap E L (p q.1 q.2.castSucc)
- let N := IntermediateField.adjoin M (Set.range r)
- let S := IntermediateField.adjoin E {τ}
- have hN :
-   IntermediateField.adjoin k (Set.range (algebraMap M L ∘ t) ∪ Set.range r) =
-    N.restrictScalars k :=
-  adjoin_parameters_restrictScalars htgen (Set.range r)
- have hS : S.restrictScalars k =
-   IntermediateField.adjoin k (Set.range (algebraMap M L ∘ t) ∪ Set.range r) :=
-  coordinate_field_eq t p hpind hpgen hrel
- have hmem (z : L) : z ∈ N ↔ z ∈ S := by
-  change z ∈ N.restrictScalars k ↔ z ∈ S.restrictScalars k
-  rw [← hN,hS]
- let e : N ≃+* S :=
-  { toFun := fun z => ⟨z,(hmem z).mp z.property⟩
-   invFun := fun z => ⟨z,(hmem z).mpr z.property⟩
-   left_inv := fun _ => rfl
-   right_inv := fun _ => rfl
-   map_mul' := fun _ _ => rfl
-   map_add' := fun _ _ => rfl }
- let φ : E[X] →ₐ[E] S :=
-  aeval (⟨τ,IntermediateField.mem_adjoin_simple_self E τ⟩ : S)
- have hφ (f : E[X]) : algebraMap S L (φ f) = aeval τ f := by
-  rw [← aeval_algebraMap_apply]
-  rfl
- have hφinj : Function.Injective φ := by
-  intro a b hab
-  apply transcendental_iff_injective.mp hτ
-  have h := congrArg (algebraMap S L) hab
-  rwa [hφ,hφ] at h
- let Q := P.map (MvPolynomial.aeval (genericLinePolynomialCoordinates p)).toRingHom
- let f := P.map (MvPolynomial.aeval t).toRingHom
- have hi : Irreducible (f.map (algebraMap M N)) :=
-  Polynomial.irreducible_map_adjoin_of_algebraicIndependent hrind hPi
- have hmap : Q.map φ.toRingHom = (f.map (algebraMap M N)).map e.toRingHom := by
-  apply Polynomial.map_injective (algebraMap S L) (algebraMap S L).injective
-  simp only [Q,f,Polynomial.map_map]
-  congr 1
-  apply RingHom.ext
-  intro a
-  change algebraMap S L
-    (φ (MvPolynomial.aeval (genericLinePolynomialCoordinates p) a)) =
-   algebraMap S L (e (algebraMap M N (MvPolynomial.aeval t a)))
-  rw [hφ]
-  change aeval τ (MvPolynomial.aeval (genericLinePolynomialCoordinates p) a) =
-   algebraMap M L (MvPolynomial.aeval t a)
-  exact eval_genericLinePolynomialCoordinates (fun i => hpind.ne_zero (i,0)) hrel a
- apply (hPm.map _).isPrimitive.irreducible_of_irreducible_map_of_injective hφinj
- rw [hmap]
- exact hi.map (Polynomial.mapEquiv e)
+    {k M E L : Type*} [Field k] [Field M] [Field E] [Field L]
+    [Algebra k M] [Algebra k E] [Algebra k L] [Algebra M L] [Algebra E L]
+    [IsScalarTower k M L] [IsScalarTower k E L]
+    {n : ℕ} (t : Fin (n + 1) → M) (p : Fin n → Fin 3 → E)
+    (htgen : IntermediateField.adjoin k (Set.range t) = ⊤)
+    (hpind : AlgebraicIndependent k (fun q : Fin n × Fin 3 => p q.1 q.2))
+    (hpgen : IntermediateField.adjoin k
+      (Set.range fun q : Fin n × Fin 3 => p q.1 q.2) = ⊤)
+    (hrind : AlgebraicIndependent M
+      (fun q : Fin n × Fin 2 => algebraMap E L (p q.1 q.2.castSucc)))
+    (hrel : ∀ i, algebraMap M L (t i.succ) * algebraMap E L (p i 0) =
+      algebraMap E L (p i 2) + algebraMap E L (p i 1) * algebraMap M L (t 0))
+    (hτ : Transcendental E (algebraMap M L (t 0)))
+    (P : Polynomial (MvPolynomial (Fin (n + 1)) k)) (hPm : P.Monic)
+    (hPi : Irreducible (P.map (MvPolynomial.aeval t).toRingHom)) :
+    Irreducible (P.map
+      (MvPolynomial.aeval (genericLinePolynomialCoordinates p)).toRingHom) := by
+  classical
+  let τ := algebraMap M L (t 0)
+  let r : Fin n × Fin 2 → L := fun q => algebraMap E L (p q.1 q.2.castSucc)
+  let N := IntermediateField.adjoin M (Set.range r)
+  let S := IntermediateField.adjoin E {τ}
+  have hN :
+      IntermediateField.adjoin k (Set.range (algebraMap M L ∘ t) ∪ Set.range r) =
+        N.restrictScalars k :=
+    adjoin_parameters_restrictScalars htgen (Set.range r)
+  have hS : S.restrictScalars k =
+      IntermediateField.adjoin k (Set.range (algebraMap M L ∘ t) ∪ Set.range r) :=
+    coordinate_field_eq t p hpind hpgen hrel
+  have hmem (z : L) : z ∈ N ↔ z ∈ S := by
+    change z ∈ N.restrictScalars k ↔ z ∈ S.restrictScalars k
+    rw [← hN, hS]
+  let e : N ≃+* S :=
+    { toFun := fun z => ⟨z, (hmem z).mp z.property⟩
+      invFun := fun z => ⟨z, (hmem z).mpr z.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl
+      map_mul' := fun _ _ => rfl
+      map_add' := fun _ _ => rfl }
+  let φ : E[X] →ₐ[E] S :=
+    aeval (⟨τ, IntermediateField.mem_adjoin_simple_self E τ⟩ : S)
+  have hφ (f : E[X]) : algebraMap S L (φ f) = aeval τ f := by
+    rw [← aeval_algebraMap_apply]
+    rfl
+  have hφinj : Function.Injective φ := by
+    intro a b hab
+    apply transcendental_iff_injective.mp hτ
+    have h := congrArg (algebraMap S L) hab
+    rwa [hφ, hφ] at h
+  let Q := P.map (MvPolynomial.aeval (genericLinePolynomialCoordinates p)).toRingHom
+  let f := P.map (MvPolynomial.aeval t).toRingHom
+  have hi : Irreducible (f.map (algebraMap M N)) :=
+    Polynomial.irreducible_map_adjoin_of_algebraicIndependent hrind hPi
+  have hmap : Q.map φ.toRingHom = (f.map (algebraMap M N)).map e.toRingHom := by
+    apply Polynomial.map_injective (algebraMap S L) (algebraMap S L).injective
+    simp only [Q, f, Polynomial.map_map]
+    congr 1
+    apply RingHom.ext
+    intro a
+    change algebraMap S L
+        (φ (MvPolynomial.aeval (genericLinePolynomialCoordinates p) a)) =
+      algebraMap S L (e (algebraMap M N (MvPolynomial.aeval t a)))
+    rw [hφ]
+    change aeval τ (MvPolynomial.aeval (genericLinePolynomialCoordinates p) a) =
+      algebraMap M L (MvPolynomial.aeval t a)
+    exact eval_genericLinePolynomialCoordinates (fun i => hpind.ne_zero (i, 0)) hrel a
+  apply (hPm.map _).isPrimitive.irreducible_of_irreducible_map_of_injective hφinj
+  rw [hmap]
+  exact hi.map (Polynomial.mapEquiv e)
 end ProfiniteDomain.GenericLine
 namespace Polynomial
 universe u
@@ -9516,40 +9527,40 @@ theorem finite_algHom_points [Algebra.FiniteType k A] [Finite K] : Finite (A →
  intro x hx
  exact congrFun h ⟨x,hx⟩
 noncomputable def principalClosedPoints (a : A) :
-  ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a = 0} := by
- let I := Ideal.span ({a} : Set A)
- have kill (f : A →ₐ[k] K) (ha : f a = 0) : ∀ x ∈ I,f x = 0 := by
-  have hker : I ≤ RingHom.ker f.toRingHom := Ideal.span_le.mpr <| by
-   intro x hx
-   obtain rfl : x = a := hx
-   exact ha
-  exact fun x hx => hker hx
- let incl (f : (A ⧸ I) →ₐ[k] K) : {f : A →ₐ[k] K // f a = 0} :=
-  ⟨f.comp (Ideal.Quotient.mkₐ k I),by
-   change f (Ideal.Quotient.mk I a) = 0
-   rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton a)),map_zero]⟩
- exact
-  { toFun := incl
-   invFun := fun f => Ideal.Quotient.liftₐ I f.1 (kill f.1 f.2)
-   left_inv := fun f => Ideal.Quotient.algHom_ext k (Ideal.Quotient.liftₐ_comp _ _ _)
-   right_inv := fun f => Subtype.ext (Ideal.Quotient.liftₐ_comp _ _ _) }
+    ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a = 0} := by
+  let I := Ideal.span ({a} : Set A)
+  have kill (f : A →ₐ[k] K) (ha : f a = 0) : ∀ x ∈ I, f x = 0 := by
+    have hker : I ≤ RingHom.ker f.toRingHom := Ideal.span_le.mpr <| by
+      intro x hx
+      obtain rfl : x = a := hx
+      exact ha
+    exact fun x hx => hker hx
+  let incl (f : (A ⧸ I) →ₐ[k] K) : {f : A →ₐ[k] K // f a = 0} :=
+    ⟨f.comp (Ideal.Quotient.mkₐ k I), by
+      change f (Ideal.Quotient.mk I a) = 0
+      rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton a)), map_zero]⟩
+  exact
+    { toFun := incl
+      invFun := fun f => Ideal.Quotient.liftₐ I f.1 (kill f.1 f.2)
+      left_inv := fun f => Ideal.Quotient.algHom_ext k (Ideal.Quotient.liftₐ_comp _ _ _)
+      right_inv := fun f => Subtype.ext (Ideal.Quotient.liftₐ_comp _ _ _) }
 noncomputable def principalOpenPoints (a : A) :
-  (Localization.Away a →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a ≠ 0} := by
- let L := Localization.Away a
- let restrict (f : L →ₐ[k] K) : {f : A →ₐ[k] K // f a ≠ 0} :=
-  ⟨f.comp (Algebra.algHom k A L),((IsLocalization.Away.algebraMap_isUnit (S := L) a).map
-   f.toRingHom).ne_zero⟩
- let extend (f : {g : A →ₐ[k] K // g a ≠ 0}) : L →ₐ[k] K :=
-  IsLocalization.Away.liftAlgHom a (isUnit_iff_ne_zero.mpr f.2)
- have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
-  apply AlgHom.ext
-  intro x
-  exact IsLocalization.Away.lift_eq a (g := f.1.toRingHom) (isUnit_iff_ne_zero.mpr f.2) x
- exact
-  { toFun := restrict
-   invFun := extend
-   left_inv := fun f => IsLocalization.algHom_ext (Submonoid.powers a) (hr (restrict f))
-   right_inv := fun f => Subtype.ext (hr f) }
+    (Localization.Away a →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a ≠ 0} := by
+  let L := Localization.Away a
+  let restrict (f : L →ₐ[k] K) : {f : A →ₐ[k] K // f a ≠ 0} :=
+    ⟨f.comp (Algebra.algHom k A L), ((IsLocalization.Away.algebraMap_isUnit (S := L) a).map
+      f.toRingHom).ne_zero⟩
+  let extend (f : {g : A →ₐ[k] K // g a ≠ 0}) : L →ₐ[k] K :=
+    IsLocalization.Away.liftAlgHom a (isUnit_iff_ne_zero.mpr f.2)
+  have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
+    apply AlgHom.ext
+    intro x
+    exact IsLocalization.Away.lift_eq a (g := f.1.toRingHom) (isUnit_iff_ne_zero.mpr f.2) x
+  exact
+    { toFun := restrict
+      invFun := extend
+      left_inv := fun f => IsLocalization.algHom_ext (Submonoid.powers a) (hr (restrict f))
+      right_inv := fun f => Subtype.ext (hr f) }
 noncomputable def principalPointPartition (a : A) :
   (((A ⧸ Ideal.span {a}) →ₐ[k] K) ⊕ (Localization.Away a →ₐ[k] K)) ≃ (A →ₐ[k] K) := by
  classical
