@@ -32,7 +32,7 @@ private theorem right_hit (s : Nat) (row : List Nat) {a x : Nat} (ha : a∈row)
     · simp [Nat.testBit_shiftRight,hb]
     · simp [ih hr]
 
-private theorem triple_hit (row : List Nat) {c d e : Nat} (hc : c∈row) (hd : d∈row) (he : e∈row) :
+theorem triple_hit (row : List Nat) {c d e : Nat} (hc : c∈row) (hd : d∈row) (he : e∈row) :
     (old3 row).testBit (c+d+e)=true := by
   have first := left_hit 1 row hc (j:=0) (by decide : (1 : Nat).testBit 0=true)
   exact left_hit _ row he (left_hit _ row hd (by simpa using first))
