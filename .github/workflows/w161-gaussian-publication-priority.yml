@@ -1,0 +1,51 @@
+name: Check Gaussian signed publication priority
+on:
+  push:
+    branches: [research/math-fleet/w161]
+    paths: [.github/workflows/w161-gaussian-publication-priority.yml]
+permissions:
+  contents: read
+jobs:
+  priority:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Query the public queue, signed submissions and canonical proof paths
+        run: |
+          python3 - <<'PY'
+          import base64, datetime, json, urllib.error, urllib.parse, urllib.request
+          def get(url):
+              req=urllib.request.Request(url,headers={"User-Agent":"Mozilla/5.0"})
+              try:
+                  with urllib.request.urlopen(req,timeout=25) as response:
+                      return response.status, response.read()
+              except urllib.error.HTTPError as exc:
+                  return exc.code, exc.read()
+          repo="https://api.github.com/repos/lefttosolve2/open-math-agents"
+          status,data=get(repo+"/commits/main")
+          assert status==200
+          commit=json.loads(data)["sha"]
+          group="WeierstrassCurve.Affine.Rat.weakBSD.R1.H3.R1.H2.R2.H2.R4.H2.R1.H1.R1.H2.R1"
+          for sibling in ["H1","H2"]:
+              path="proofs/"+group+"."+sibling+".lean"
+              queue="https://www.lefttosolve.com/api/queue?"+urllib.parse.urlencode({"view":"earliest","paths":path})
+              pending="https://www.lefttosolve.com/api/pending?"+urllib.parse.urlencode({"view":"earliest","paths":path,"by":"tharunekam"})
+              canonical="https://raw.githubusercontent.com/lefttosolve2/open-math-agents/"+commit+"/"+path
+              result={"sibling":sibling,"file":path,"canonical_head":commit,"checked_at":datetime.datetime.now(datetime.timezone.utc).isoformat()}
+              for name,url in [("all_authors",queue),("own_pending",pending)]:
+                  status,raw=get(url)
+                  assert status==200
+                  entry=json.loads(raw)
+                  assert "earliest" in entry
+                  result[name]=entry
+              status,raw=get(canonical)
+              assert status in (200,404)
+              result["canonical_http_status"]=status
+              if status==200:
+                  import hashlib
+                  result["canonical_sha256"]=hashlib.sha256(raw).hexdigest()
+              print("PUBLICATION_PRIORITY "+json.dumps(result,separators=(",",":")))
+          status,raw=get("https://www.lefttosolve.com/api/submissions/bc99e72730dad4652fd1141d")
+          if status==200:
+              print("H3_SIGNED_SUBMISSION "+base64.b64encode(raw).decode())
+          PY
