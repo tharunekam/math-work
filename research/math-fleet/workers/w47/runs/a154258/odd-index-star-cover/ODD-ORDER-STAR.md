@@ -52,10 +52,12 @@ In particular, for every fixed modulus with odd prime divisors from one of these
 
 Run `python3 audit.py > audit.log && python3 replay.py > replay.log`. Both ran locally to exit 0 on 2026-12-05. Independent replay uses a recurrence and Eratosthenes sieve rather than the fast-doubling/trial division of the generator. It audited all 547 finite (B,q) rows over even B=2..48: 521 exclusions, 26 not excluded; additionally 668 odd primes through 5000 and 423726 values on odd-order index orbits. All checks passed. The 26 open rows are:
 24: 5,7; 28: 5; 32: 5; 36: 5,7,11; 40: 7,11,13; 42: 5; 44: 5,7,13; 46: 5,7,13; 48: 5,7,11,13,17,19,23,29,37. These include true large spoke counts and product-test resource limits; none constitutes a cover. The finite outputs can be regenerated from the scripts. SHA-256 from local exact execution:
-audit.py 2834e8160e60b81e07818bea317d47f5a1ccffa6baa600f9b587ef20cc2af431
-replay.py 8e750a4efb10361af69487905a43805a33bcc14b539c5c43dffff5d4357351a9
+audit.py 333cd1e475bf39ef3c47cafde2fb6f7256e779399933f5a624fbb1b82068ae79
+replay.py 156888b8a9ef2725c3d0ae2757846d79cfb8795d46e2cf20779b66e033f9e457
 audit.log 25a52dc2331d7a8a183ffb5dafed5bd1a1708b0b7b715fd2d81c8495bfd13e80
 replay.log 54813cae366da63483c63a5529d13a9d3d9990215fffacd1b1490b7c3450f486
 certificates.json e0d43e566e20a11170e15602f6bb6dbcdfb47dd44e48cd292ad043b36e7005eb
 
 No pinned Lean verdict for this new argument yet; the local environment has no Lean binary. This is a mathematical derivation with exact independently audited integer certificates. No root PR, proof/disproof or numerical coverage promotion. Next attack: allow q^2 spokes or two interacting large odd primes, or determine exact capacity for the unresolved q-spokes using the injective linear coordinate and square-coordinate intersections. Do not resample the already excluded 663-prime family.
+
+Exact remote blobs 5476dd062cf0128402ec825d7b6395fbad1bd8f6 and 9af7f1b3610ce7acf0d99adee0891c73b6b2d21d were reconstructed, both scripts rerun to exit zero, and the two stdout files and certificates.json matched the local originals byte-for-byte. The SHA-256 source digests above bind the replay to the actual committed sources.
