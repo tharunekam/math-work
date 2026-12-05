@@ -80,8 +80,10 @@ theorem cross_square {n m : ℕ} [NeZero n] [NeZero m] (P : Model) (p : Pair n m
 
 /-- The indexed roots and the physical ordered pairs have the same count
 at every fixed cross distance. -/
-theorem cross_fiber_bound (P : Model) (n m : ℕ) [NeZero n] [NeZero m] (d : ℝ) :
-    (cross (P.outer n) (P.inner m) d).card ≤ 2*n.gcd m := by
+theorem cross_fiber_transfer (P : Model) (n m cap : ℕ) [NeZero n] [NeZero m] (d : ℝ)
+    (indexed : ∀ S : Finset (Pair n m),
+      (∀ p ∈ S, chordSq P.ratio (direction P.phase p) = d^2 / ‖P.base‖^2) → S.card ≤ cap) :
+    (cross (P.outer n) (P.inner m) d).card ≤ cap := by
   classical
   let X := site n P.center P.outerScale P.outer_ne
   let Y := site m P.center P.base P.base_ne
@@ -100,8 +102,7 @@ theorem cross_fiber_bound (P : Model) (n m : ℕ) [NeZero n] [NeZero m] (d : ℝ
       obtain ⟨j,_,rfl⟩ := mem_map.mp hy
       exact ⟨(i,j),mem_filter.mpr ⟨mem_univ _,len⟩,rfl⟩
   rw [←counts]
-  apply Erdos132.RingCrossCount.two_directions S P.phase_unit P.ratio_pos.ne'
-    (d := d^2 / ‖P.base‖^2)
+  apply indexed S
   intro p hp
   have len : dist (site n P.center P.outerScale P.outer_ne p.1)
       (site m P.center P.base P.base_ne p.2) = d := (mem_filter.mp hp).2
@@ -110,6 +111,12 @@ theorem cross_fiber_bound (P : Model) (n m : ℕ) [NeZero n] [NeZero m] (d : ℝ
   apply (eq_div_iff (pow_ne_zero 2 (norm_ne_zero_iff.mpr P.base_ne))).mpr
   rw [mul_comm]
   exact sq.symm
+
+theorem cross_fiber_bound (P : Model) (n m : ℕ) [NeZero n] [NeZero m] (d : ℝ) :
+    (cross (P.outer n) (P.inner m) d).card ≤ 2*n.gcd m := by
+  apply P.cross_fiber_transfer n m (2*n.gcd m) d
+  intro S same
+  exact Erdos132.RingCrossCount.two_directions S P.phase_unit P.ratio_pos.ne' same
 
 /-- The physical count keeps the inner spectrum visible for the sharper
 bound from inversion. -/
@@ -140,6 +147,7 @@ end Erdos132.RegularRingCross
 
 #print axioms Erdos132.RegularRingCross.Model.disjoint
 #print axioms Erdos132.RegularRingCross.Model.cross_square
+#print axioms Erdos132.RegularRingCross.Model.cross_fiber_transfer
 #print axioms Erdos132.RegularRingCross.Model.cross_fiber_bound
 #print axioms Erdos132.RegularRingCross.Model.mass_bound_actual
 #print axioms Erdos132.RegularRingCross.Model.mass_bound
