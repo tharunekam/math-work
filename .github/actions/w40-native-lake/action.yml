@@ -1,0 +1,51 @@
+name: Stage W40 native Lake prerequisites
+description: Restore the pinned checker runtime and stage original sources through the official checker.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: lefttosolve2/open-math-agents
+        ref: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+        path: canonical
+        persist-credentials: false
+        sparse-checkout: |
+          tools
+          data
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: google-deepmind/formal-conjectures
+        ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+        path: formal
+        persist-credentials: false
+    - name: Verify the exact candidate and canonical files
+      run: |
+        set -euo pipefail
+        mkdir -p results canonical/proofs
+        cp "evidence/$PACKET/resume-g2/packed/sequential/$TARGET.lean" canonical/proofs/
+        cd canonical
+        echo "855c75d948b51ea3b74ab32398f0c26f2661db7598871d4ac609145f54e39555  proofs/$TARGET.lean" | sha256sum -c
+        echo '28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf  tools/check.sh' | sha256sum -c
+        test "$(wc -c < "proofs/$TARGET.lean")" -eq 236582
+        test "$(git rev-parse HEAD)" = "$UPSTREAM_COMMIT"
+        test "$(git rev-parse HEAD:reductions/${TARGET%.H1}.lean)" = bbf68921225f11cb14b6ef57171b2ef4841fdd2f
+        mapfile -t inputs < <(python3 -I tools/proof_checkout.py --prerequisites "proofs/$TARGET.lean")
+        git ls-tree -z --name-only HEAD -- "${inputs[@]}" | xargs -0 -r git restore --ignore-skip-worktree-bits --source=HEAD --worktree --
+        python3 -I tools/lint.py "proofs/$TARGET.lean" data/catalog.json > ../results/lint.json
+        git rev-parse HEAD > ../results/upstream.txt
+      shell: bash
+    - name: Install the pinned checker runtime
+      run: |
+        set -euo pipefail
+        script="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+        echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+        sh "$script" -y --no-modify-path --default-toolchain none
+        echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+        cd formal
+        "$HOME/.elan/bin/lean" --version | tee ../results/lean-version.txt
+        grep -F '819816b2' ../results/lean-version.txt
+        "$HOME/.elan/bin/lake" exe cache get > ../results/cache.log 2>&1 || "$HOME/.elan/bin/lake" exe cache get >> ../results/cache.log 2>&1
+      shell: bash
+    - name: Execute the pinned upstream staging prefix and verify the original source blobs
+      shell: bash
+      run: python3 "$DRIVER" stage

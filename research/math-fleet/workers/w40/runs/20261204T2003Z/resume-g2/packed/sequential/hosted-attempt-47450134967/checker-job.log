@@ -1,0 +1,89 @@
+2026-12-04T23:55:11.1186673Z ##[group]Run set -uo pipefail
+2026-12-04T23:55:11.1186873Z set -uo pipefail
+2026-12-04T23:55:11.1187032Z export OMA_FC="$GITHUB_WORKSPACE/formal"
+2026-12-04T23:55:11.1187205Z cd canonical
+2026-12-04T23:55:11.1187487Z bash tools/check.sh "proofs/$TARGET.lean" ../results/verdict.json > ../results/stdout.txt 2> ../results/stderr.txt &
+2026-12-04T23:55:11.1187789Z checker_pid=$!
+2026-12-04T23:55:11.1187916Z (
+2026-12-04T23:55:11.1188073Z   while kill -0 "$checker_pid" 2>/dev/null; do
+2026-12-04T23:55:11.1188405Z     { date -u; free -m; ps -eo pid,comm,nlwp,pcpu,rss,etimes --sort=-rss | sed -n '1,6p'; } | tee -a ../results/resources.txt
+2026-12-04T23:55:11.1188697Z     sleep 45
+2026-12-04T23:55:11.1188820Z   done
+2026-12-04T23:55:11.1188933Z ) &
+2026-12-04T23:55:11.1189047Z monitor_pid=$!
+2026-12-04T23:55:11.1189172Z status=0
+2026-12-04T23:55:11.1189320Z wait "$checker_pid" || status=$?
+2026-12-04T23:55:11.1189495Z kill "$monitor_pid" 2>/dev/null || true
+2026-12-04T23:55:11.1189674Z echo "$status" > ../results/exit.txt
+2026-12-04T23:55:11.1189910Z if test -f ../results/verdict.json; then cat ../results/verdict.json; fi
+2026-12-04T23:55:11.1190128Z exit "$status"
+2026-12-04T23:55:11.1225041Z shell: /usr/bin/bash -e {0}
+2026-12-04T23:55:11.1225183Z env:
+2026-12-04T23:55:11.1225346Z   PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+2026-12-04T23:55:11.1225579Z   TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+2026-12-04T23:55:11.1225798Z   UPSTREAM_COMMIT: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+2026-12-04T23:55:11.1225986Z   OMA_CHECK_GIT_SOURCE: 1
+2026-12-04T23:55:11.1226122Z ##[endgroup]
+2026-12-04T23:55:11.1362839Z Fri Dec  4 23:55:11 UTC 2026
+2026-12-04T23:55:11.1378374Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:55:11.1378811Z Mem:           15983        1179        2458          47       12739       14803
+2026-12-04T23:55:11.1379160Z Swap:           3071           0        3071
+2026-12-04T23:55:11.1474510Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:55:11.1474806Z    1956 Runner.Worker     18  1.6 143644    165
+2026-12-04T23:55:11.1475069Z    1938 Runner.Listener   16  0.5 99056     166
+2026-12-04T23:55:11.1475327Z    1901 provjobd2291676   11  2.3 82984     166
+2026-12-04T23:55:11.1475579Z    1143 dockerd           10  0.0 69948     169
+2026-12-04T23:55:11.1475835Z     827 php-fpm8.3         1  0.0 49764     169
+2026-12-04T23:55:56.1585461Z Fri Dec  4 23:55:56 UTC 2026
+2026-12-04T23:55:56.1634524Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:55:56.1644130Z Mem:           15983        2071        1451          47       12854       13912
+2026-12-04T23:55:56.1664024Z Swap:           3071           0        3071
+2026-12-04T23:55:56.1795002Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:55:56.1814017Z    4204 lean               5 96.3 1384648     1
+2026-12-04T23:55:56.1844969Z    3221 lake              14 24.2 998648     43
+2026-12-04T23:55:56.1873756Z    4189 lean               8  113 986020      1
+2026-12-04T23:55:56.1903926Z    4213 lean               5 83.9 766884      0
+2026-12-04T23:55:56.1913838Z    4225 lean               5 93.3 465512      0
+2026-12-04T23:56:41.1924611Z Fri Dec  4 23:56:41 UTC 2026
+2026-12-04T23:56:41.1974435Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:56:41.2034214Z Mem:           15983        1873        1535          48       12969       14110
+2026-12-04T23:56:41.2034538Z Swap:           3071           0        3071
+2026-12-04T23:56:41.2184217Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:56:41.2194272Z    5276 lean               5 89.3 1237696     0
+2026-12-04T23:56:41.2224005Z    3221 lake              14 17.9 1017032    88
+2026-12-04T23:56:41.2244579Z    5288 lean               5 94.1 926112      0
+2026-12-04T23:56:41.2253982Z    5298 lean               5  100 879764      0
+2026-12-04T23:56:41.2254243Z    5293 lean               5 95.6 708388      0
+2026-12-04T23:57:26.2267169Z Fri Dec  4 23:57:26 UTC 2026
+2026-12-04T23:57:26.2280782Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:57:26.2281337Z Mem:           15983        1724        1574          48       13079       14259
+2026-12-04T23:57:26.2281700Z Swap:           3071           0        3071
+2026-12-04T23:57:26.2361054Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:57:26.2361473Z    5963 lean               5  100 5511400     1
+2026-12-04T23:57:26.2361734Z    3221 lake              11 14.6 1035328   133
+2026-12-04T23:57:26.2361999Z    1956 Runner.Worker     16  1.0 144044    300
+2026-12-04T23:57:26.2362260Z    1938 Runner.Listener   16  0.3 101336    301
+2026-12-04T23:57:26.2362521Z    1901 provjobd2291676   11  2.6 82776     301
+2026-12-04T23:58:11.2416569Z Fri Dec  4 23:58:11 UTC 2026
+2026-12-04T23:58:11.2435618Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:58:11.2436035Z Mem:           15983        8347         469          47        7562        7636
+2026-12-04T23:58:11.2436371Z Swap:           3071           0        3071
+2026-12-04T23:58:11.2522452Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:58:11.2522898Z    6060 lean              10  109 13826720   32
+2026-12-04T23:58:11.2523272Z    6011 lake               4  1.0 419336     32
+2026-12-04T23:58:11.2523867Z    1956 Runner.Worker     15  0.9 96740     345
+2026-12-04T23:58:11.2524171Z    1938 Runner.Listener   17  0.3 64784     346
+2026-12-04T23:58:11.2524441Z    1901 provjobd2291676   11  3.7 55584     346
+2026-12-04T23:58:56.2595303Z Fri Dec  4 23:58:56 UTC 2026
+2026-12-04T23:58:56.2623257Z                total        used        free      shared  buff/cache   available
+2026-12-04T23:58:56.2625870Z Mem:           15983       15680         181          25         478         303
+2026-12-04T23:58:56.2642200Z Swap:           3071        1929        1142
+2026-12-04T23:58:56.2730921Z     PID COMMAND         NLWP %CPU   RSS ELAPSED
+2026-12-04T23:58:56.2732799Z    6060 lean              10 93.6 14958456   77
+2026-12-04T23:58:56.2733131Z    1901 provjobd2291676   11  5.3 60972     391
+2026-12-04T23:58:56.2733402Z     224 multipathd         7  0.0 43684     402
+2026-12-04T23:58:56.2733755Z    1938 Runner.Listener   16  0.2 42904     391
+2026-12-04T23:58:56.2733965Z    1956 Runner.Worker     16  0.8 40368     390
+2026-12-04T23:59:25.3362043Z ##[error]Process completed with exit code 143.
+2026-12-04T23:59:25.3371522Z ##[error]The runner has received a shutdown signal. This can happen when the runner service is stopped, or a manually started runner is canceled.
+2026-12-04T23:59:25.4414224Z Cleaning up orphan processes

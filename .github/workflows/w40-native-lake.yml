@@ -1,0 +1,131 @@
+name: W40 genuine Lake prerequisites and warm upstream checker
+'on':
+  push:
+    branches:
+      - research/math-fleet/w40
+    paths:
+      - .github/workflows/w40-native-lake.yml
+      - .github/actions/w40-native-lake/action.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native_lake.py
+permissions:
+  contents: read
+  actions: read
+env:
+  PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+  TARGET: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+  UPSTREAM_COMMIT: f29c9f5d6c9a47b6d440eb78150d0b1fcf526ecd
+  OMA_CHECK_GIT_SOURCE: '1'
+  DRIVER: evidence/research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/native_lake.py
+jobs:
+  prerequisites:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: 'false'
+          sparse-checkout: |-
+            .github/actions/w40-native-lake
+            research/math-fleet/workers/w40/runs/20261204T2003Z/checker
+            research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed/sequential
+            research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted
+      - uses: ./evidence/.github/actions/w40-native-lake
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-native-prepared-${{ github.sha }}
+          path: |-
+            results/stage-provenance.json
+            results/lint.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build native prerequisite pair 1
+        run: python3 "$DRIVER" build 1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-native-through-1-${{ github.sha }}
+          path: |-
+            results/lake-through-1*
+            results/stage-provenance.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build native prerequisite pair 2
+        run: python3 "$DRIVER" build 3
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-native-through-3-${{ github.sha }}
+          path: |-
+            results/lake-through-3*
+            results/stage-provenance.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build native prerequisite pair 3
+        run: python3 "$DRIVER" build 5
+      - name: Ask Lake to verify that the final module is current
+        run: python3 "$DRIVER" verify-cache
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-native-final-${{ github.sha }}
+          path: |-
+            results/lake-through-5*
+            results/lake-no-build-recheck*
+            results/stage-provenance.json
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-native-failure-${{ github.sha }}
+          path: |-
+            results/*.log
+            results/*.json
+            results/*.jsonl
+          if-no-files-found: error
+          retention-days: 30
+        if: failure()
+  warm-official:
+    needs: prerequisites
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: 'false'
+          sparse-checkout: |-
+            .github/actions/w40-native-lake
+            research/math-fleet/workers/w40/runs/20261204T2003Z/checker
+            research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/packed/sequential
+            research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted
+      - uses: ./evidence/.github/actions/w40-native-lake
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w40-native-final-${{ github.sha }}
+          path: native-cache
+      - name: Verify the native archive and restore genuine Lake products
+        run: python3 "$DRIVER" restore
+      - name: Confirm the rehydrated Lake target, rebuilding stale dependencies if necessary
+        run: python3 "$DRIVER" verify-cache || python3 "$DRIVER" repair-cache
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-restored-native-${{ github.sha }}
+          path: |-
+            results/stage-provenance.json
+            results/restored.json
+            results/lake-no-build-recheck*
+            results/fresh-runner*
+          if-no-files-found: error
+          retention-days: 30
+      - name: Run the unmodified upstream checker and identify the active Lean source
+        run: python3 "$DRIVER" check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-warm-official-${{ github.sha }}
+          path: |-
+            results/*.json
+            results/*.jsonl
+            results/*.log
+            results/*.txt
+          if-no-files-found: error
+          retention-days: 30
+        if: always()
