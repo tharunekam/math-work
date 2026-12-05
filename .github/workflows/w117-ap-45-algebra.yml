@@ -60,12 +60,12 @@ jobs:
               with tarfile.open(fileobj=io.BytesIO(z.read(name)),mode="r:xz") as t:
                   pathlib.Path("imports/PureCut.olean").write_bytes(t.extractfile("PureCut.olean").read())
           PY
-          cp "$p/"{APConditional.lean,compile_module.py} formal/
+          cp "$p/"{APAppend.lean,APDirectSubsumption.lean,APConditional.lean,compile_module.py} formal/
           cd formal
-          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APConditional'
+          lake env bash -c 'set -euo pipefail; export LEAN_PATH="$PWD/../imports:$LEAN_PATH"; python3 compile_module.py APAppend APDirectSubsumption APConditional'
           grep -F "'GreenAPWindow.original_unsat_of_fresh45_given' depends on axioms:" APConditional.log
           mkdir ../checked
-          cp APConditional.{lean,olean,json,log} ../checked/
+          cp {APAppend,APDirectSubsumption,APConditional}.{lean,olean,json,log} ../checked/
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w117-checked-ap-45-cnf-algebra
