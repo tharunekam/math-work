@@ -21,7 +21,12 @@ theorem impossible (p : Fin 5 → Plane) (hp : Function.Injective p)
   have sep : x 0 - x 3 ≠ 0 := sub_ne_zero.mpr (hx.ne (by decide : (0 : Fin 4) ≠ 3))
   apply excludes_pattern p colours x edge terms
     (mul_ne_zero (mul_ne_zero (by norm_num : (2 : ℝ) ≠ 0) pos) (pow_ne_zero 2 sep))
-  norm_num [terms, minorSum, tableMinor, det3, distanceTable, colours] <;> ring
+  change _ = ((-1)) * ((x 0 + x 0 - 0) * ((x 0 + x 0 - 0) * (x 1 + x 1 - 0) - (x 0 + x 1 - x 3) * (x 1 + x 0 - x 3)) -
+      (x 0 + x 0 - x 1) * ((x 0 + x 0 - x 1) * (x 1 + x 1 - 0) - (x 0 + x 1 - x 3) * (x 1 + x 0 - x 3)) +
+      (x 0 + x 1 - x 3) * ((x 0 + x 0 - x 1) * (x 1 + x 0 - x 3) - (x 0 + x 0 - 0) * (x 1 + x 0 - x 3))) + (((-4)) * ((x 0 + x 0 - 0) * ((x 0 + x 1 - x 3) * (x 1 + x 2 - x 2) - (x 0 + x 2 - x 2) * (x 1 + x 1 - 0)) -
+      (x 0 + x 1 - x 3) * ((x 0 + x 0 - x 1) * (x 1 + x 2 - x 2) - (x 0 + x 2 - x 2) * (x 1 + x 0 - x 3)) +
+      (x 0 + x 2 - x 2) * ((x 0 + x 0 - x 1) * (x 1 + x 1 - 0) - (x 0 + x 1 - x 3) * (x 1 + x 0 - x 3))) + (0))
+  ring
 
 end Erdos132.CompactFiveSiteCertificate
 

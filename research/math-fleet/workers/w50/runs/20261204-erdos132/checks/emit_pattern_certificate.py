@@ -156,8 +156,17 @@ def emit_compact(cert):
             a,b=ids
             out.append(f'  have nz{i} : x {a} - x {b} ≠ 0 := sub_ne_zero.mpr (hx.ne (by decide : ({a} : Fin {k}) ≠ {b}))')
         factor=f'nz{i}' if e==1 else f'(pow_ne_zero {e} nz{i})';proof=f'(mul_ne_zero {proof} {factor})'
+    # Definitional equality evaluates the concrete finite colour tables while
+    # x remains symbolic. Keeping the exact right-associated sum matches minorSum.
+    rhs = '0'
+    def distance(i, j):
+        return '0' if i == j else var(label(i, j))
+    for (base, rows, columns, _), weight in reversed(list(zip(cert['terms'], weights))):
+        cells = [f'({distance(base,i)} + {distance(base,j)} - {distance(i,j)})'
+                 for i in rows for j in columns]
+        rhs = f'({weight}) * ({determinant(cells)}) + ({rhs})'
     out.extend([f'  apply excludes_pattern p colours x edge {terms} {proof}',
-                '  norm_num [terms, minorSum, tableMinor, det3, distanceTable, colours] <;> ring','',
+                f'  change _ = {rhs}', '  ring','',
                 f'end Erdos132.CompactPattern.{name}','',f'#print axioms Erdos132.CompactPattern.{name}.impossible'])
     return '\n'.join(out)+'\n'
 

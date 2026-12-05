@@ -51,7 +51,7 @@ theorem ten_of_four_colour_cases (A : Finset Plane) (cardA : A.card = 10)
   have upper (x : Plane) (hx : x∈A) (y : Plane) (hy : y∈A) : dist x y ≤ D := by
     by_cases hxy : x=y
     · simpa only [hxy,dist_self] using posD.le
-    · exact le_max' _ _ (mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,hxy⟩,rfl⟩)
+    · exact le_max' (spectrum A) (dist x y) (mem_image.mpr ⟨(x,y),mem_offDiag.mpr ⟨hx,hy,hxy⟩,rfl⟩)
   have rareD : D∈rareDistances A := mem_filter.mpr
     ⟨hD,Erdos132.CollinearRare.realized_pos hD,
      Nat.div_le_of_le_mul (Erdos132.DiameterArc.diameter_edges A D posD upper)⟩
@@ -93,7 +93,7 @@ theorem ten_of_four_colour_cases (A : Finset Plane) (cardA : A.card = 10)
   have iU : insert u S = A.erase o := insert_erase um
   have iO : insert o S = A.erase u := by
     change insert o ((A.erase o).erase u)=A.erase u
-    rw [erase_comm,insert_erase om]
+    rw [erase_right_comm,insert_erase om]
   have oS : o∉S := fun hs => (mem_erase.mp (mem_of_mem_erase hs)).1 rfl
   have subO : S⊆A.erase o := erase_subset u _
   have subU : S⊆A.erase u := fun z hz => mem_erase.mpr
