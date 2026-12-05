@@ -5,6 +5,9 @@ D=Path(__file__).resolve().parent
 DATA=D.parent/'survey/ladder'
 NS='FourTermInterval.AffineCover.Plateaus'
 def wrap(imports,ns,body):return '\n\n'.join(['\n'.join('import '+n for n in imports),'namespace '+ns,'set_option maxHeartbeats 0\nset_option maxRecDepth 65536',*body,'end '+ns])+'\n'
+def store(path,body):
+ if not path.exists() or path.read_text()!=body:path.write_text(body)
+
 def generate(n,dest):
  m=json.loads((DATA/f'{n}.json').read_text());t=json.loads(gzip.decompress((DATA/f'{n}.json.gz').read_bytes()))
  keys={int(i):b for i,b in m['premises'].items()}
@@ -28,17 +31,18 @@ def generate(n,dest):
   if c+e<20:return expr,c+e
   name=f'j{len(joins)}';joins.append(f'private theorem {name} : {ty} := {expr}');return name,1
  root,_=walk(t,[n-1,0],[]);defs=[];parts=[]
- for j in range(0,len(proofs),5):
-  name=f'Plateau{n}Part{j//5:03d}'
-  (dest/(name+'.lean')).write_text(wrap([prev],ns,proofs[j:j+5]));parts.append(name)
+ per_file=5 if n<=36 else 1
+ for j in range(0,len(proofs),per_file):
+  name=f'Plateau{n}Part{j//per_file:03d}'
+  store(dest/(name+'.lean'),wrap([prev],ns,proofs[j:j+per_file]));parts.append(name)
  defs+=joins+[f'theorem endpoints : ConditionalBranch {bank} {n} {bound} [{n-1},0] [] := {root}']
- (dest/(f'Plateau{n}Inner.lean')).write_text(wrap(parts,ns,defs))
+ store(dest/(f'Plateau{n}Inner.lean'),wrap(parts,ns,defs))
  nexts={32:[33,34],35:[],36:[37],38:[],39:[40],41:[],42:[43],44:[45],46:[],47:[48]}[n]
  bs=[f'theorem upper{n} : Endpoint.Upper {n} {bound} :=\n  Endpoint.plateau upper{n-1} (fun s hf first last => W{n}.endpoints sound{prior} s hf (by simp [first,last]) (by simp))',
      f'def bank{n} := ({n},{bound}) :: {bank}',f'theorem sound{n} : BankSound bank{n} := extend upper{n} sound{prior}']
  for x in nexts:bs.append(f'theorem upper{x} : Endpoint.Upper {x} {bound+x-n} := Endpoint.deletion upper{x-1}')
  bs.append(f'#print axioms upper{n}')
- (dest/(f'Plateau{n}.lean')).write_text(wrap([f'Plateau{n}Inner'],NS,bs))
+ store(dest/(f'Plateau{n}.lean'),wrap([f'Plateau{n}Inner'],NS,bs))
  return [*parts,f'Plateau{n}Inner',f'Plateau{n}']
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('n',type=int);p.add_argument('--dest',type=Path,default=D);args=p.parse_args();args.dest.mkdir(exist_ok=True,parents=True)
