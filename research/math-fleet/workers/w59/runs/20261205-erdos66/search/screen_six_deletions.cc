@@ -1,238 +1,297 @@
-// Necessary floor test for all repairs with at most six original deletions.
-// A new point's individual ceiling violations must be hit by the removed donor points.
+// Enumerate necessary candidates for exactly six deletions from the H4382 donor.
+// stdout contains six sorted coordinates per surviving presentation.
+// stderr reports counts. Each test is necessary; a separate exact solver checks survivors.
 #include <algorithm>
 #include <array>
 #include <bit>
 #include <cstdint>
 #include <iostream>
+#include <limits>
+#include <stdexcept>
+#include <string>
 #include <vector>
 
-using Bits = std::uint64_t;
+using Mask = std::uint64_t;
 using std::vector;
-struct ClauseFamily {
-    Bits all{};
-    int largest{};
-    vector<Bits> donor;
-    vector<vector<Bits>> covering;
-    std::array<Bits,256> cache_key{};
-    std::array<bool,256> cache_value{};
-    bool two_cover(Bits missing) {
-        if (!missing) return true;
-        if (std::popcount(missing)>2*largest) return false;
-        unsigned slot = static_cast<unsigned>((missing*11400714819323198485ull)>>56);
-        if (cache_key[slot]==missing) return cache_value[slot];
-        bool yes=false;
-        for (Bits first : covering[std::countr_zero(missing)]) {
-            Bits rest = missing & ~first;
-            if (!rest) {yes=true; break;}
-            if (std::popcount(rest)>largest) continue;
-            for (Bits next : covering[std::countr_zero(rest)]) {
-                if (!(rest & ~next)) {yes=true; break;}
-            }
-            if (yes) break;
+using Core = std::array<int, 4>; // Donor indices, one per distinct seam pair.
+constexpr int first_row = 64;
+
+struct Candidate {
+    Mask clauses = 0;
+    int max_hits = 0;
+    vector<Mask> by_donor;
+    vector<vector<Mask>> at_clause;
+    std::array<Mask, 256> cache_keys{};
+    std::array<bool, 256> cache_values{};
+
+    Mask uncovered(const Core &core) const {
+        Mask remaining = clauses;
+        for (int i : core) remaining &= ~by_donor[i];
+        return remaining;
+    }
+
+    void prepare() {
+        vector<Mask> patterns = by_donor;
+        std::sort(patterns.begin(), patterns.end(), [](Mask a, Mask b) {
+            if (std::popcount(a) != std::popcount(b)) return std::popcount(a) > std::popcount(b);
+            return a < b;
+        });
+        patterns.erase(std::unique(patterns.begin(), patterns.end()), patterns.end());
+        vector<Mask> maximal;
+        for (Mask pattern : patterns) {
+            const bool dominated = std::any_of(maximal.begin(), maximal.end(),
+                [pattern](Mask other) { return (pattern & ~other) == 0; });
+            if (!pattern || dominated) continue;
+            maximal.push_back(pattern);
+            max_hits = std::max(max_hits, std::popcount(pattern));
+            for (Mask bits = pattern; bits; bits &= bits - 1)
+                at_clause[std::countr_zero(bits)].push_back(pattern);
         }
-        cache_key[slot]=missing;
-        cache_value[slot]=yes;
-        return yes;
+    }
+
+    bool cover_with_two(Mask missing) {
+        if (!missing) return true;
+        if (std::popcount(missing) > 2 * max_hits) return false;
+        const unsigned slot = static_cast<unsigned>((missing * 11400714819323198485ull) >> 56);
+        if (cache_keys[slot] == missing) return cache_values[slot];
+        bool found = false;
+        for (Mask first : at_clause[std::countr_zero(missing)]) {
+            const Mask rest = missing & ~first;
+            if (!rest) { found = true; break; }
+            if (std::popcount(rest) > max_hits) continue;
+            const auto &choices = at_clause[std::countr_zero(rest)];
+            found = std::any_of(choices.begin(), choices.end(),
+                [rest](Mask second) { return (rest & ~second) == 0; });
+            if (found) break;
+        }
+        cache_keys[slot] = missing;
+        cache_values[slot] = found;
+        return found;
     }
 };
 
-int main(int argc,char** argv) {
-    int begin=argc>1?std::stoi(argv[1]):0, end=argc>2?std::stoi(argv[2]):77520;
-    int H,K;
-    if (!(std::cin>>H>>K) || H<64 || K<1) return 2;
-    vector<int> points(K), index(H,-1), rows(H+1),lo(H+1),hi(H+1);
-    for(int i=0;i<K;++i) {
-        if(!(std::cin>>points[i])||points[i]<0||points[i]>=H||index[points[i]]!=-1)return 2;
-        index[points[i]]=i;
-    }
-    for(int x:points)for(int y:points)if(x+y<=H)++rows[x+y];
-    for(int n=64;n<=H;++n){
-        int k=std::bit_width(static_cast<unsigned>(n+1))-1,r=0;
-        while(r*r<k)++r;
-        lo[n]=2*(k-r);hi[n]=2*(k+r);
-        if(n<H && (rows[n]<lo[n]||rows[n]>hi[n])) return 2;
-    }
-    if(rows[H]!=hi[H]+8) return 2;
-    vector<std::array<int,2>> pairs;
-    for(int x:points)if(x>0 && 2*x<H && index[H-x]>=0)pairs.push_back({index[x],index[H-x]});
-    if(2*static_cast<int>(pairs.size())!=rows[H]) return 2;
-    vector<ClauseFamily> fam(H);
-    for(int x=0;x<H;++x)if(index[x]<0){
-        auto &f=fam[x];
-        f.donor.resize(K);
-        for(int n=64;n<H;++n){
-            int y=n-x;
-            int gain=2*(y>=0 && index[y]>=0)+(x==y);
-            if(rows[n]+gain<=hi[n])continue;
-            if(f.covering.size()>=63)return 2;
-            Bits b=Bits(1)<<f.covering.size();
-            f.covering.emplace_back();
-            for(int i=0;i<K;++i){
-                int z=n-points[i];
-                if(z==x || (z>=0 && index[z]>=0)) f.donor[i]|=b;
-            }
+struct Donor {
+    int horizon = 0;
+    vector<int> points, index, rows, lower, upper;
+    vector<std::array<int, 2>> seam;
+    vector<Candidate> candidates;
+
+    void read() {
+        int size = 0;
+        if (!(std::cin >> horizon >> size) || horizon < first_row || size < 1 || size > horizon)
+            throw std::runtime_error("invalid horizon or donor size");
+        index.assign(horizon, -1);
+        points.resize(size);
+        for (int i = 0; i < size; ++i) {
+            int &x = points[i];
+            if (!(std::cin >> x) || x < 0 || x >= horizon || index[x] >= 0)
+                throw std::runtime_error("invalid donor coordinate");
+            index[x] = i;
         }
-        f.all=(Bits(1)<<f.covering.size())-1;
-        auto masks=f.donor;
-        std::sort(masks.begin(),masks.end(),[](Bits a,Bits b){
-            int pa=std::popcount(a),pb=std::popcount(b);
-            return pa!=pb?pa>pb:a<b;
+        rows.resize(horizon + 1);
+        lower.resize(horizon + 1);
+        upper.resize(horizon + 1);
+        for (int x : points) for (int y : points)
+            if (x + y <= horizon) ++rows[x+y];
+        for (int n = first_row; n <= horizon; ++n) {
+            const int level = std::bit_width(static_cast<unsigned>(n+1)) - 1;
+            int radius = 0;
+            while (radius * radius < level) ++radius;
+            lower[n] = 2 * (level - radius);
+            upper[n] = 2 * (level + radius);
+            if (n < horizon && (rows[n] < lower[n] || rows[n] > upper[n]))
+                throw std::runtime_error("donor fails an earlier row");
+        }
+        for (int x : points)
+            if (x > 0 && 2*x < horizon && index[horizon-x] >= 0)
+                seam.push_back({index[x], index[horizon-x]});
+        if (rows[horizon] != upper[horizon] + 8 || rows[horizon] != 2 * int(seam.size()))
+            throw std::runtime_error("expected eight excess representations, all off diagonal");
+    }
+
+    void build_clauses() {
+        candidates.resize(horizon);
+        for (int x = 0; x < horizon; ++x) {
+            if (index[x] >= 0) continue;
+            Candidate &c = candidates[x];
+            c.by_donor.resize(points.size());
+            for (int n = first_row; n < horizon; ++n) {
+                const int y = n - x;
+                const int gain = 2 * (y >= 0 && index[y] >= 0) + (x == y);
+                if (rows[n] + gain <= upper[n]) continue;
+                if (c.at_clause.size() >= 63) throw std::runtime_error("clause mask capacity exceeded");
+                const Mask clause = Mask(1) << c.at_clause.size();
+                c.clauses |= clause;
+                c.at_clause.emplace_back();
+                for (int i = 0; i < int(points.size()); ++i) {
+                    const int partner = n - points[i];
+                    if (partner == x || (partner >= 0 && index[partner] >= 0)) c.by_donor[i] |= clause;
+                }
+            }
+            c.prepare();
+        }
+    }
+};
+
+struct Pair { int a, b; };
+struct Floor { int row; vector<Pair> options; };
+struct Stats {
+    std::uint64_t cores = 0, possible_cores = 0, rare_options = 0, tested = 0, printed = 0;
+};
+
+void screen(Donor &d, const Core &core, Stats &stats) {
+    ++stats.cores;
+    const int H = d.horizon, K = static_cast<int>(d.points.size());
+    vector<int> residual = d.rows;
+    vector<char> present(H);
+    for (int x : d.points) present[x] = true;
+    for (int id : core) {
+        const int x = d.points[id];
+        for (int y : d.points)
+            if (present[y] && x+y <= H) residual[x+y] -= (x == y ? 1 : 2);
+        present[x] = false;
+    }
+    vector<signed char> possible_cache(H, -1);
+    auto possible = [&](int x) {
+        if (d.index[x] >= 0) return bool(present[x]);
+        if (possible_cache[x] < 0) {
+            Candidate &c = d.candidates[x];
+            possible_cache[x] = c.cover_with_two(c.uncovered(core));
+        }
+        return bool(possible_cache[x]);
+    };
+    auto for_options = [&](int row, auto accept) {
+        for (int x = 0; 2*x <= row; ++x) {
+            const int y = row-x;
+            if (!(present[x] && present[y]) && possible(x) && possible(y))
+                if (!accept(Pair{x,y})) break;
+        }
+    };
+
+    // Reject a core as soon as even the union of individually possible points misses a floor.
+    int rarest = H;
+    vector<int> deficits;
+    for (int n = first_row; n < H; ++n) {
+        if (residual[n] >= d.lower[n]) continue;
+        deficits.push_back(n);
+        int options = 0, gain = 0;
+        for_options(n, [&](Pair o) {
+            ++options;
+            gain += o.a == o.b ? 1 : 2;
+            return options < rarest || residual[n] + gain < d.lower[n];
         });
-        masks.erase(std::unique(masks.begin(),masks.end()),masks.end());
-        vector<Bits> maximal;
-        for(Bits m:masks)if(m && std::none_of(maximal.begin(),maximal.end(),[m](Bits t){return !(m&~t);})){
-            maximal.push_back(m); f.largest=std::max(f.largest,std::popcount(m));
-            for(Bits b=m;b;b&=b-1)f.covering[std::countr_zero(b)].push_back(m);
+        if (residual[n] + gain < d.lower[n]) return;
+        rarest = std::min(rarest, options);
+    }
+    ++stats.possible_cores;
+    if (!deficits.empty()) stats.rare_options += rarest;
+
+    vector<vector<Pair>> option_cache(H);
+    vector<char> ready(H);
+    auto options_for = [&](int row) -> const vector<Pair>& {
+        if (!ready[row]) {
+            for_options(row, [&](Pair o) { option_cache[row].push_back(o); return true; });
+            ready[row] = true;
+        }
+        return option_cache[row];
+    };
+    for (int n : deficits) options_for(n);
+    std::sort(deficits.begin(), deficits.end(), [&](int a, int b) {
+        return option_cache[a].size() < option_cache[b].size();
+    });
+
+    vector<Mask> remaining(H);
+    for (int x = 0; x < H; ++x)
+        if (d.index[x] < 0) remaining[x] = d.candidates[x].uncovered(core);
+    auto allowed = [&](int x, int p, int q) {
+        if (d.index[x] >= 0) return present[x] && d.index[x] != p && d.index[x] != q;
+        const auto &hits = d.candidates[x].by_donor;
+        return (remaining[x] & ~(hits[p] | hits[q])) == 0;
+    };
+    // Two deletions can lower a row by at most four. Only rows with less slack can newly fail.
+    vector<vector<int>> endangered(K);
+    for (int t = 0; t < K; ++t) {
+        if (!present[d.points[t]]) continue;
+        for (int v : d.points) {
+            int n = d.points[t] + v;
+            if (present[v] && n >= first_row && n < H && residual[n] < d.lower[n]+4)
+                endangered[t].push_back(n);
+        }
+        std::sort(endangered[t].begin(), endangered[t].end(), [&](int a, int b) {
+            return residual[a]-d.lower[a] < residual[b]-d.lower[b];
+        });
+    }
+    auto can_reach_floor = [&](int n, int p, int q) {
+        const int a = d.points[p], b = d.points[q];
+        int count = residual[n];
+        if (a <= n && present[n-a]) count -= (a == n-a ? 1 : 2);
+        if (b <= n && present[n-b] && n-b != a) count -= (b == n-b ? 1 : 2);
+        if (count >= d.lower[n]) return true;
+        for (const Pair &o : options_for(n)) {
+            if (allowed(o.a,p,q) && allowed(o.b,p,q)) count += (o.a == o.b ? 1 : 2);
+            if (count >= d.lower[n]) return true;
+        }
+        return false;
+    };
+    vector<char> seen(K*K);
+    auto check_pair = [&](int p, int q) {
+        if (p == q || !present[d.points[p]] || !present[d.points[q]]) return;
+        if (q < p) std::swap(p,q);
+        if (seen[p*K+q]) return;
+        seen[p*K+q] = true;
+        ++stats.tested;
+        for (int n : deficits) if (!can_reach_floor(n,p,q)) return;
+        for (int t : {p,q})
+            for (int n : endangered[t]) if (!can_reach_floor(n,p,q)) return;
+        std::array<int,6> removed{d.points[core[0]],d.points[core[1]],d.points[core[2]],
+            d.points[core[3]],d.points[p],d.points[q]};
+        std::sort(removed.begin(), removed.end());
+        ++stats.printed;
+        for (int x : removed) std::cout << x << ' ';
+        std::cout << '\n';
+    };
+    if (deficits.empty()) {
+        for (int p = 0; p < K; ++p) for (int q = p+1; q < K; ++q) check_pair(p,q);
+        return;
+    }
+    // Every repair must realize a new pair on the chosen row. A still-unhit clause
+    // of either operand must be hit by p or q; let p denote one such endpoint.
+    for (const Pair &o : options_for(deficits.front())) {
+        const int x = remaining[o.a] ? o.a : o.b;
+        const Mask needed = remaining[x];
+        for (int p = 0; p < K; ++p) {
+            if (!present[d.points[p]]) continue;
+            if (needed && !(d.candidates[x].by_donor[p] & (needed & -needed))) continue;
+            for (int q = 0; q < K; ++q)
+                if (q != p && present[d.points[q]] && allowed(o.a,p,q) && allowed(o.b,p,q))
+                    check_pair(p,q);
         }
     }
-    std::uint64_t pair_tests=0,kept_pairs=0;
-    int serial=0, examined=0, maximal_survivors=0;
-    std::uint64_t total_options=0;
-    for(int i=0;i<int(pairs.size());++i) for(int j=i+1;j<int(pairs.size());++j)
-    for(int k=j+1;k<int(pairs.size());++k) for(int l=k+1;l<int(pairs.size());++l)
-    for(int mask=0;mask<16;++mask){
-        int root=serial++;
-        if(root<begin || root>=end)continue;
-        ++examined;
-        std::array<int,4> ids{pairs[i][mask&1],pairs[j][(mask>>1)&1],pairs[k][(mask>>2)&1],pairs[l][mask>>3]};
-        auto residual=rows;
-        vector<char> alive(H);
-        for(int p:points)alive[p]=1;
-        for(int id:ids){
-            int x=points[id];
-            for(int p:points)if(alive[p] && p+x<=H)residual[p+x]-=p==x?1:2;
-            alive[x]=0;
+}
+
+int main(int argc, char **argv) {
+    const int begin = argc > 1 ? std::stoi(argv[1]) : 0;
+    const int end = argc > 2 ? std::stoi(argv[2]) : std::numeric_limits<int>::max();
+    if (argc > 3 || begin < 0 || end < begin) return 2;
+    Donor d;
+    d.read();
+    d.build_clauses();
+    Stats stats;
+    int core = 0;
+    const int count = static_cast<int>(d.seam.size());
+    for (int i = 0; i < count; ++i) for (int j = i+1; j < count; ++j)
+    for (int k = j+1; k < count; ++k) for (int l = k+1; l < count; ++l)
+    for (int pattern = 0; pattern < 16; ++pattern) {
+        if (begin <= core && core < end) {
+            const Core ids{d.seam[i][pattern&1], d.seam[j][(pattern>>1)&1],
+                d.seam[k][(pattern>>2)&1], d.seam[l][pattern>>3]};
+            screen(d,ids,stats);
         }
-        vector<signed char> state(H,-1);
-        auto possible=[&](int x){
-            if(index[x]>=0)return bool(alive[x]);
-            if(state[x]<0){
-                auto &f=fam[x];
-                Bits rest=f.all & ~(f.donor[ids[0]]|f.donor[ids[1]]|f.donor[ids[2]]|f.donor[ids[3]]);
-                state[x]=f.two_cover(rest);
-            }
-            return bool(state[x]);
-        };
-        int best=H;
-        for(int n=64;n<H;++n)if(residual[n]<lo[n]){
-            int options=0,gain=0;
-            for(int x=0;2*x<=n && (options<best || residual[n]+gain<lo[n]);++x){
-                int y=n-x;
-                if(alive[x] && alive[y])continue;
-                if(possible(x) && possible(y)){++options;gain+=x==y?1:2;}
-            }
-            if(residual[n]+gain<lo[n]){best=0; break;}
-            if(options<best){best=options;}
-        }
-        if(best){
-            ++maximal_survivors;total_options+=best;
-            // Enumerate only elementary new pairs that can repair an existing floor.
-            struct Option {int a,b;};
-            struct Floor {int n; vector<Option> opt;};
-            vector<Floor> floors;
-            for(int n=64;n<H;++n)if(residual[n]<lo[n]){
-                Floor f{n,{}};
-                for(int x=0;2*x<=n;++x){
-                    int y=n-x;
-                    if(alive[x]&&alive[y])continue;
-                    if(possible(x)&&possible(y))f.opt.push_back({x,y});
-                }
-                floors.push_back(std::move(f));
-            }
-            std::sort(floors.begin(),floors.end(),[](const Floor &a,const Floor &b){
-                return a.opt.size()<b.opt.size();
-            });
-            vector<Bits> uncovered(H);
-            for(int x=0;x<H;++x)if(index[x]<0){
-                auto &f=fam[x];
-                uncovered[x]=f.all & ~(f.donor[ids[0]]|f.donor[ids[1]]|f.donor[ids[2]]|f.donor[ids[3]]);
-            }
-            // Any further deficient row must lose an ordered pair involving p or q.
-            // Record sparse lists of all rows within four of their floors.
-            vector<vector<int>> endangered(K);
-            for(int t=0;t<K;++t)if(alive[points[t]]){
-                for(int v:points)if(alive[v]){
-                    int n=points[t]+v;
-                    if(n>=64 && n<H && residual[n]<=lo[n]+3)endangered[t].push_back(n);
-                }
-                std::sort(endangered[t].begin(),endangered[t].end(),
-                    [&](int a,int b){return residual[a]-lo[a]<residual[b]-lo[b];});
-            }
-            vector<vector<Option>> row_options(H);
-            vector<char> ready(H);
-            auto options_for=[&](int n)->const vector<Option>&{
-                if(!ready[n]){
-                    for(int x=0;2*x<=n;++x){
-                        int y=n-x;
-                        if(!(alive[x]&&alive[y]) && possible(x) && possible(y))row_options[n].push_back({x,y});
-                    }
-                    ready[n]=1;
-                }
-                return row_options[n];
-            };
-            vector<char> seen(K*K);
-            auto allowed=[&](int x,int p,int q){
-                if(index[x]>=0) return alive[x] && index[x]!=p && index[x]!=q;
-                return !(uncovered[x] & ~(fam[x].donor[p]|fam[x].donor[q]));
-            };
-            auto check=[&](int p,int q){
-                if(p==q || !alive[points[p]] || !alive[points[q]])return;
-                if(p>q)std::swap(p,q);
-                if(seen[p*K+q])return;
-                seen[p*K+q]=1;
-                ++pair_tests;
-                for(const Floor &f:floors){
-                    int n=f.n;
-                    int left=residual[n];
-                    int a=points[p], b=points[q];
-                    if(a<=n && alive[n-a])left-=a==n-a?1:2;
-                    if(b<=n && alive[n-b] && n-b!=a)left-=b==n-b?1:2;
-                    for(const Option &o:f.opt){
-                        if(allowed(o.a,p,q)&&allowed(o.b,p,q)){
-                            left+=o.a==o.b?1:2;
-                            if(left>=lo[n])break;
-                        }
-                    }
-                    if(left<lo[n])return;
-                }
-                for(int i : {p,q}){
-                    for(int n:endangered[i]){
-                        int a=points[p], b=points[q], left=residual[n];
-                        if(a<=n && alive[n-a])left-=a==n-a?1:2;
-                        if(b<=n && alive[n-b] && n-b!=a)left-=b==n-b?1:2;
-                        if(left>=lo[n])continue;
-                        for(const Option &o:options_for(n))if(allowed(o.a,p,q)&&allowed(o.b,p,q)){
-                            left+=o.a==o.b?1:2;
-                            if(left>=lo[n])break;
-                        }
-                        if(left<lo[n])return;
-                    }
-                }
-                std::array<int,6> deleted{points[ids[0]],points[ids[1]],points[ids[2]],points[ids[3]],points[p],points[q]};
-                std::sort(deleted.begin(),deleted.end());++kept_pairs;
-                for(int x:deleted)std::cout<<x<<' ';
-                std::cout<<'\n';
-            };
-            auto emit=[&](const Option &o){
-                int x=o.a,y=o.b;
-                Bits rx=uncovered[x],ry=uncovered[y];
-                // At least one removed donor must hit the first uncovered clause.
-                int side=rx?x:y;
-                Bits req=rx?rx:ry;
-                for(int p=0;p<K;++p){
-                    if(!alive[points[p]])continue;
-                    if(req && !(fam[side].donor[p] & (req & -req)))continue;
-                    for(int q=0;q<K;++q)if(q!=p && alive[points[q]] && allowed(x,p,q) && allowed(y,p,q))check(p,q);
-                }
-            };
-            if(floors.empty()){
-                for(int p=0;p<K;++p)for(int q=p+1;q<K;++q)check(p,q);
-            }else{
-                for(const Option &o:floors.front().opt)emit(o);
-            }
-        }
+        ++core;
     }
-    std::cerr<<"cores "<<examined<<" eligible maximal survivors "<<maximal_survivors
-             <<" options on rarest floor "<<total_options<<" candidate pairs "<<pair_tests<<" surviving six presentations "<<kept_pairs<<'\n';
+    std::cerr << "cores " << stats.cores << ", nonempty maximal superset on critical floors "
+              << stats.possible_cores << ", options on rarest floor " << stats.rare_options
+              << ", extra deletion pairs tested " << stats.tested
+              << ", surviving six-deletion presentations " << stats.printed << '\n';
+    return std::cout && std::cerr ? 0 : 1;
 }

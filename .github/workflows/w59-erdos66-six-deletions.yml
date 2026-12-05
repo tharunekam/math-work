@@ -1,0 +1,79 @@
+name: Erdős 66 six-deletion exclusion
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - 'research/math-fleet/workers/w59/runs/20261205-erdos66/search/screen_six_deletions.cc'
+      - '.github/workflows/w59-erdos66-six-deletions.yml'
+permissions:
+  contents: read
+concurrency:
+  group: w59-six-deletions
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      ROOT: research/math-fleet/workers/w59/runs/20261205-erdos66
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 86cc13a1e6be11ce0e69b74e0b00f380db89d11a
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w59/runs/20261205-erdos66/search/screen_six_deletions.cc
+          sparse-checkout-cone-mode: false
+          path: reference-input
+      - name: Replay both screens and check every surviving pattern
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir result
+          git rev-parse HEAD | tee result/commit.txt
+          c++ --version | tee result/compiler.txt
+          cp "reference-input/$ROOT/search/screen_six_deletions.cc" result/reference.cc
+          sha256sum result/reference.cc "$ROOT"/search/{screen_six_deletions,verify_seed_extensions}.cc
+          python3 - "$ROOT/search/intermediate/horizon-4382.json" > result/donor.txt <<'PY'
+          import json, sys
+          from pathlib import Path
+          from hashlib import sha256
+          data = Path(sys.argv[1]).read_bytes()
+          assert sha256(data).hexdigest() == "db3db915742f778658770dbd13527932908fa90de2734c62a1fb78c179a7f447"
+          w = json.loads(data)
+          print(w["horizon"], len(w["elements"]), *w["elements"])
+          PY
+          flags=(-O3 -std=c++20 -Wall -Wextra -Werror -pedantic)
+          c++ "${flags[@]}" result/reference.cc -o /tmp/w59-reference
+          c++ "${flags[@]}" "$ROOT/search/screen_six_deletions.cc" -o /tmp/w59-screen
+          c++ "${flags[@]}" "$ROOT/search/verify_seed_extensions.cc" -o /tmp/w59-exact
+          /tmp/w59-reference < result/donor.txt > result/reference.tsv 2> result/reference.log
+          /tmp/w59-screen < result/donor.txt > result/screen.tsv 2> result/screen.log
+          cmp <(LC_ALL=C sort result/reference.tsv) <(LC_ALL=C sort result/screen.tsv)
+          /tmp/w59-exact result/screen.tsv result/maximal.tsv result/witnesses.tsv --patterns < result/donor.txt | tee result/exact.log
+          cat result/reference.log result/screen.log
+          test "$(wc -l < result/screen.tsv)" = 2382
+          test "$(LC_ALL=C sort -u result/screen.tsv | wc -l)" = 2036
+          test "$(wc -l < result/maximal.tsv)" = 1530
+          test ! -s result/witnesses.tsv
+          echo 'bc9bef0408c5b35f626aefdeb8e149a6e8a2ee21516d567d19697693dfbca542  result/exact.log' | sha256sum -c -
+          python3 - "$ROOT/receipts/six-maximal-survivors.tsv" <<'PY'
+          import sys
+          def patterns(path):
+              with open(path) as f:
+                  return {tuple(map(int, line.split()[:6])) for line in f if line[0].isdigit()}
+          scoped = patterns(sys.argv[1])
+          full = patterns("result/maximal.tsv")
+          assert len(scoped) == 767 and len(full) == 1530 and scoped <= full
+          print("All 767 previously verified seed survivors are among the 1530 exact maximal survivors.")
+          PY
+          (cd result && sha256sum *.tsv *.log *.txt > SHA256SUMS)
+      - name: Archive the full finite replay
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w59-six-deletion-replay
+          path: result/
