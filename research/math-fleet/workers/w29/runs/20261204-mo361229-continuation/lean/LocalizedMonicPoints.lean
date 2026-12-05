@@ -1,5 +1,8 @@
 namespace ProfiniteDomain.PointBounds
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 /-- A point commutes with all localized coefficients as soon as it commutes with
 the old coefficients, by uniqueness of homomorphisms out of a localization. -/
 noncomputable def localized_coefficient_hom_equiv
@@ -32,13 +35,10 @@ theorem monic_localized_model_points_le
     (O F : Type*) [CommRing O] [Field F] [Finite F] [Algebra O F] (s : O)
     (d : ℕ) (Q : Polynomial (MvPolynomial (Fin d) (Localization.Away s))) (hQ : Q.Monic) :
     let L := Localization.Away s
-    let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
-    letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
+    let A := AdjoinRoot Q
     Nat.card (A →ₐ[O] F) ≤ Q.natDegree * Nat.card F ^ d := by
   let L := Localization.Away s
-  let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
-  letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
-  letI : IsScalarTower O L A := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let A := AdjoinRoot Q
   by_cases h : algebraMap O F s = 0
   · letI := no_points_of_localized_coefficient_zero O L A F s h
     simp

@@ -4871,6 +4871,9 @@ end ProfiniteDomain.PointBounds
 
 namespace ProfiniteDomain.PointBounds
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 /-- A point commutes with all localized coefficients as soon as it commutes with
 the old coefficients, by uniqueness of homomorphisms out of a localization. -/
 noncomputable def localized_coefficient_hom_equiv
@@ -4903,13 +4906,10 @@ theorem monic_localized_model_points_le
     (O F : Type*) [CommRing O] [Field F] [Finite F] [Algebra O F] (s : O)
     (d : ℕ) (Q : Polynomial (MvPolynomial (Fin d) (Localization.Away s))) (hQ : Q.Monic) :
     let L := Localization.Away s
-    let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
-    letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
+    let A := AdjoinRoot Q
     Nat.card (A →ₐ[O] F) ≤ Q.natDegree * Nat.card F ^ d := by
   let L := Localization.Away s
-  let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
-  letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
-  letI : IsScalarTower O L A := IsScalarTower.of_algebraMap_eq fun _ => rfl
+  let A := AdjoinRoot Q
   by_cases h : algebraMap O F s = 0
   · letI := no_points_of_localized_coefficient_zero O L A F s h
     simp
@@ -4927,6 +4927,9 @@ namespace ProfiniteDomain.ArithmeticGlobalMass
 open NumberField IsDedekindDomain Filter Topology
 open ArithmeticCoefficientFibers PointBounds
 
+
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
 /-- A uniform geometric estimate over a number ring gives the arithmetic
 leading mass, with the integral algebra and its actual coefficient maps. -/
 theorem actual_model_mass_of_residue_estimate
@@ -4982,16 +4985,21 @@ theorem localized_monic_model_mass_one
       |(Nat.card ((Polynomial (MvPolynomial (Fin d) F) ⧸ Ideal.span {Q'}) →ₐ[F] F) : ℝ) /
         (Nat.card F : ℝ)^d - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ))) :
     let L := Localization.Away (s : RingOfIntegers K)
-    let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
+    let A := AdjoinRoot Q
     Tendsto (fun t : ℝ => (∑' m : MaximalSpectrum A, pointWeight A d t m) /
       Real.log (1/t)) (𝓝[>] 0) (𝓝 1) := by
   let O := RingOfIntegers K
   let L := Localization.Away (s : O)
   let A := AdjoinRoot Q
-  letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
-  letI : IsScalarTower O L A := IsScalarTower.of_algebraMap_eq fun _ => rfl
   letI : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := O) (A := L) inferInstance inferInstance
-  letI : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := A) inferInstance inferInstance
+  let V := MvPolynomial (Fin d) L
+  letI : Module.Finite V A := hQ.finite_adjoinRoot
+  have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) inferInstance inferInstance
+  have ftA : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := A) ftV inferInstance
+  have rebase (β γ : Algebra ℤ A) (h : @Algebra.FiniteType ℤ A _ _ β) : @Algebra.FiniteType ℤ A _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra _) := rebase _ _ ftA
   apply actual_model_mass_of_residue_estimate K A d Q.natDegree (s*z) (mul_ne_zero hs hz) C hC
   · intro F _ _ _
     exact monic_localized_model_points_le O F (s : O) d Q hQ
@@ -5073,6 +5081,9 @@ namespace ProfiniteDomain.ArithmeticGlobalMass
 
 open NumberField Filter Topology PointBounds
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 /-- Mass one persists on every nonempty integer open of the arithmetic model, using the same bounds on the remaining coefficient fibers. -/
 theorem actual_model_integer_open_mass_of_residue_estimate
     (K A : Type) [Field K] [NumberField K] [CommRing A] [Algebra (RingOfIntegers K) A]
@@ -5089,7 +5100,11 @@ theorem actual_model_integer_open_mass_of_residue_estimate
   intro w hw
   let O := RingOfIntegers K
   let T := Localization.Away (w : A)
-  letI : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans (R := ℤ) (S := A) (A := T) inferInstance inferInstance
+  have ftT : Algebra.FiniteType ℤ T := Algebra.FiniteType.trans (R := ℤ) (S := A) (A := T) inferInstance inferInstance
+  have rebase (β γ : Algebra ℤ T) (h : @Algebra.FiniteType ℤ T _ _ β) : @Algebra.FiniteType ℤ T _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ T _ _ (Ring.toIntAlgebra _) := rebase _ _ ftT
   have eq (F : Type) [Field F] [Algebra O F] (hne : (w : F) ≠ 0) :
       Nat.card (T →ₐ[O] F) = Nat.card (A →ₐ[O] F) := by
     let e := principalOpenPoints (k := O) (K := F) (w : A)
@@ -5120,7 +5135,7 @@ theorem localized_monic_model_all_open_mass_one
       |(Nat.card ((Polynomial (MvPolynomial (Fin d) F) ⧸ Ideal.span {Q'}) →ₐ[F] F) : ℝ) /
         (Nat.card F : ℝ)^d - 1| ≤ C * (Nat.card F : ℝ)^(-(1/2 : ℝ))) :
     let L := Localization.Away (s : RingOfIntegers K)
-    let A := Polynomial (MvPolynomial (Fin d) L) ⧸ Ideal.span {Q}
+    let A := AdjoinRoot Q
     ∀ w : ℤ, w ≠ 0 →
     Tendsto (fun t : ℝ => (∑' m : MaximalSpectrum (Localization.Away (w : A)),
       pointWeight (Localization.Away (w : A)) d t m) /
@@ -5128,10 +5143,15 @@ theorem localized_monic_model_all_open_mass_one
   let O := RingOfIntegers K
   let L := Localization.Away (s : O)
   let A := AdjoinRoot Q
-  letI : Algebra O A := ((algebraMap L A).comp (algebraMap O L)).toAlgebra
-  letI : IsScalarTower O L A := IsScalarTower.of_algebraMap_eq fun _ => rfl
   letI : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := O) (A := L) inferInstance inferInstance
-  letI : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := A) inferInstance inferInstance
+  let V := MvPolynomial (Fin d) L
+  letI : Module.Finite V A := hQ.finite_adjoinRoot
+  have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) inferInstance inferInstance
+  have ftA : Algebra.FiniteType ℤ A := Algebra.FiniteType.trans (R := ℤ) (S := V) (A := A) ftV inferInstance
+  have rebase (β γ : Algebra ℤ A) (h : @Algebra.FiniteType ℤ A _ _ β) : @Algebra.FiniteType ℤ A _ _ γ := by
+    cases Subsingleton.elim β γ
+    exact h
+  letI : @Algebra.FiniteType ℤ A _ _ (Ring.toIntAlgebra _) := rebase _ _ ftA
   apply actual_model_integer_open_mass_of_residue_estimate K A d Q.natDegree (s*z) (mul_ne_zero hs hz) C hC
   · intro F _ _ _
     exact monic_localized_model_points_le O F (s : O) d Q hQ

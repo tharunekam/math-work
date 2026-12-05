@@ -1,5 +1,8 @@
 namespace ProfiniteDomain.TwoComponentMass
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 open NumberField Polynomial Filter Topology
 open ProfiniteDomain Components Decomposition RealPointMass PointBounds
 
@@ -43,11 +46,11 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     exists_integral_bertini_model_of_primitive_data k K t y P hP hker hgen E p hind hpar habs
   let L := Localization.Away (s : RingOfIntegers k)
   let V := MvPolynomial (Fin (n+1)) L
-  let B := Polynomial V ⧸ Ideal.span {Q}
+  let B := AdjoinRoot Q
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
-  letI : Module.Finite V B := hQ.finite_quotient
+  letI : Module.Finite V B := hQ.finite_adjoinRoot
   have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
     (A := L) inferInstance inferInstance
   have ftV : Algebra.FiniteType ℤ V := Algebra.FiniteType.trans (R := ℤ) (S := L) (A := V) ftL inferInstance
