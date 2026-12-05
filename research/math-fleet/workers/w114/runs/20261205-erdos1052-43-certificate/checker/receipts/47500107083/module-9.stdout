@@ -1,0 +1,26 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveFast.lean:93:64: error: Tactic `decide` failed for proposition
+  rowCheck 47 1 268435456 [13, 19, 31, 43, 47]
+      { cutoff := 128, horizon := 1024, exponent := 13, denominator := 16777216, rateNum := 176603,
+        numerators := [32801, 223697, 33894, 32801, 44740] }
+      (children 47 1 268435456 [13, 19, 31, 43, 47] 128) =
+    true
+because its `Decidable` instance
+  instDecidableEqBool
+    (rowCheck 47 1 268435456 [13, 19, 31, 43, 47]
+      { cutoff := 128, horizon := 1024, exponent := 13, denominator := 16777216, rateNum := 176603,
+        numerators := [32801, 223697, 33894, 32801, 44740] }
+      (children 47 1 268435456 [13, 19, 31, 43, 47] 128))
+    true
+did not reduce to `isTrue` or `isFalse`.
+
+Reduction got stuck at the `Decidable` instance
+  match
+    rowCheck 47 1 268435456 [13, 19, 31, 43, 47]
+      { cutoff := 128, horizon := 1024, exponent := 13, denominator := 16777216, rateNum := 176603,
+        numerators := [32801, 223697, 33894, 32801, 44740] }
+      (children 47 1 268435456 [13, 19, 31, 43, 47] 128),
+    true with
+  | false, false => isTrue ⋯
+  | false, true => isFalse ⋯
+  | true, false => isFalse ⋯
+  | true, true => isTrue ⋯
