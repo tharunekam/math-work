@@ -1,0 +1,66 @@
+name: Audit the verified W116 packet against all open batches
+on:
+  push:
+    branches: [research/math-fleet/w50]
+    paths:
+      - .github/workflows/w50-w116-publication-audit.yml
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/checks/w116_publication_audit.py
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: w50-w116-publication-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Fetch the audit script
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: audit-code
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+      - name: Read the verified worker handoff
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 9ef242023f06b2b24ff11edfe3ab6a5e0d0a1589
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w116/delivery
+      - name: Read the fleet's all-author overlap verifier
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 86970395ade1bac107b6b5cdfb0fe04f33d80cdd
+          path: publisher
+          sparse-checkout: tools
+          persist-credentials: false
+      - name: Fetch the filed fork branch and its direct parent
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: batch/w116-erdos107-two-positive-signs
+          path: fork
+          fetch-depth: 2
+          sparse-checkout: /README.md
+          sparse-checkout-cone-mode: false
+      - name: Fetch the live canonical tree
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: main
+          path: canonical
+          sparse-checkout: /README.md
+          sparse-checkout-cone-mode: false
+      - name: Compare exact file hashes, prior submissions, and every author's batches
+        run: python3 audit-code/research/math-fleet/workers/w50/runs/20261204-erdos132/checks/w116_publication_audit.py
+      - name: Preserve the complete path verdict
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w116-publish-and-w50-second-distance-audit
+          path: audit.json
+          if-no-files-found: warn
