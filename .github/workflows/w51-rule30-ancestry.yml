@@ -30,6 +30,7 @@ jobs:
           sparse-checkout: |
             ${{ env.SOURCES }}
             ${{ env.NEW_SOURCES }}
+            research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -182,6 +183,13 @@ jobs:
           print(json.dumps(receipt,indent=2), flush=True)
           raise SystemExit(0 if receipt['passed'] else 1)
           PY
+      - name: Replay numerical audits from the same source tree
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python3 evidence/research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/replay_numerical_audits.py | tee results/numerical.json
       - name: Preserve exact sources and compiler output
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

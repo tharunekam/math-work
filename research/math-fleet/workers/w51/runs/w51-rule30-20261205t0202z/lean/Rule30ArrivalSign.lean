@@ -39,16 +39,16 @@ private theorem sample_bound {r : ℕ} (hr : r ∈ samples) : r < 19 := by
   simp only [samples, List.mem_cons, List.not_mem_nil, or_false] at hr
   omega
 
-private def leftRead (d r : ℕ) : Bool := (FirstDiscrepancy.front (d+r)).testBit r
-private def rightRead (d r : ℕ) : Bool := (MirrorFirst.front (d+r)).testBit r
+def leftRead (d r : ℕ) : Bool := (FirstDiscrepancy.front (d+r)).testBit r
+def rightRead (d r : ℕ) : Bool := (MirrorFirst.front (d+r)).testBit r
 
-private theorem left_physical (d r : ℕ) (hr : r < 19) :
+theorem left_physical (d r : ℕ) (hr : r < 19) :
     leftRead d r = Rule30.state (d+r) (-(d : ℤ)) := by
   rw [leftRead, FirstDiscrepancy.accurate _ _ hr]
   unfold FrozenCorrection.west
   exact congrArg (Rule30.state (d+r)) (by omega)
 
-private theorem right_physical (d r : ℕ) (hr : r < 19) :
+theorem right_physical (d r : ℕ) (hr : r < 19) :
     rightRead d r = Rule30.state (d+r) (d : ℤ) := by
   rw [rightRead, MirrorFirst.accurate _ _ hr]
   unfold DyadicAncestors.actual
@@ -166,13 +166,13 @@ private theorem witnesses_correct : witnesses.all correctWitness = true := by de
 
 /-- Choose a reading that distinguishes the first remaining pair. Each branch
 removes all pairs already distinguished by that choice. -/
-private def impossible : ℕ → List (List ℕ) → Bool
+def impossible : ℕ → List (List ℕ) → Bool
   | 0, sets => !sets.isEmpty
   | _+1, [] => false
   | k+1, first::rest =>
       first.all fun r => impossible k (rest.filter fun s => !s.contains r)
 
-private theorem more_than (k : ℕ) (sets : List (List ℕ)) (q : Finset ℕ)
+theorem more_than (k : ℕ) (sets : List (List ℕ)) (q : Finset ℕ)
     (test : impossible k sets = true) (hit : ∀ s ∈ sets, ∃ r ∈ q, r ∈ s) :
     k < q.card := by
   induction k generalizing sets q with

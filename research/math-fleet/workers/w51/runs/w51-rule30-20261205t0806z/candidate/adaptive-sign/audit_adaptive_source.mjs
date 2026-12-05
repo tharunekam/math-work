@@ -48,5 +48,5 @@ function check(source, parent, physical, sha256) {
 
 const read = name => readFileSync(new URL(name,import.meta.url),'utf8');
 const sha = text => createHash('sha256').update(text).digest('hex');
-const report=check(read('Rule30AdaptiveSign.lean'),read('Rule30ArrivalSign.lean'),JSON.parse(read('physical-replay.json')),sha);
+const report=check(read('../../../w51-rule30-20261205t0202z/lean/Rule30AdaptiveSign.lean'),read('../../../w51-rule30-20261205t0202z/lean/Rule30ArrivalSign.lean'),JSON.parse(read('physical-replay.json')),sha);
 console.log(JSON.stringify(report,null,2));

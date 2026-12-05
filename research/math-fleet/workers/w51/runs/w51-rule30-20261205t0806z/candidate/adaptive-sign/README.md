@@ -9,3 +9,5 @@ For the western site at radius four, any successful decision-tree path distingui
 An increasing five-query procedure would have to query 7 and then 12 on the western radius-four path. Western radii one and four both answer white at 7. The eastern radius 232 and western radius one agree at age 7 and at every age from 12 through 18. Thus the chronological procedure would classify this opposite-sign pair alike.
 
 The independent JavaScript replay evolves full physical rows at 1,025 signed sites, checks the two concrete decision trees, tests all 16,664 candidate subsets of at most five ages, and verifies the exact finite witnesses. Run `node audit_adaptive_physical.mjs` and compare its output with the supplied certificate. Lean verification of the adaptive bounds is pending. The result concerns finite observations and does not establish eventual nonperiodicity of the center.
+
+The Lean modules and manifest are now in the canonical W51 research source directory. The Python audit in the current run reproduces both decision trees, all eighteen witness rows and the sharp bounds from complete physical rows.

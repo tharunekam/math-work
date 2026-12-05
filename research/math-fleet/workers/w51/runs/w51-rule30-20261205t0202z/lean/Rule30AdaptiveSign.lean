@@ -39,7 +39,7 @@ theorem agrees (p : Plan) (f g : ℕ → Bool) (h : ∀ r ∈ p.path f, f r = g 
   induction p with
   | stop _ => rfl
   | read r a b ia ib =>
-    have same : f r = g r := h r (List.mem_cons_self ..)
+    have same : f r = g r := h r (by simp [path])
     cases c : f r
     · have cg : g r = false := same.symm.trans c
       simp only [answer,c,cg,Bool.false_eq_true,if_false]
@@ -270,7 +270,7 @@ theorem six_necessary (p : Plan) (correct : Correct p) (bounded : p.bounded)
   | stop _ => simp [Plan.path] at seven
   | read r a b =>
     have before := first_le r a b 0 timed _ 7 seven
-    have allowed := support r ((membership r).mp (List.mem_cons_self ..))
+    have allowed := support r ((membership r).mp (by simp [Plan.path]))
     have eq : r = 7 := by omega
     subst r
     have leftTwelve : 12 ∈ a.path (west 4) := by simpa [Plan.path,w4early] using twelve
