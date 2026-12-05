@@ -24,7 +24,7 @@ jobs:
           - {part: 4, degrees: '103 107 109 113 127'}
           - {part: 5, degrees: '131 137 139 149'}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: sudo apt-get update -qq && sudo apt-get install -y libntl-dev
       - name: Search finite fields
         working-directory: research/math-fleet/workers/w104/runs/high-weight/slope-eight
@@ -33,7 +33,7 @@ jobs:
           g++ -O3 -std=c++17 -Wall -Wextra -Werror search.cpp -lntl -lgmp -o search
           for m in ${{ matrix.degrees }}; do ./search "$m"; done | tee "$RUNNER_TEMP/part-${{ matrix.part }}.csv"
           python3 verify.py "$RUNNER_TEMP/part-${{ matrix.part }}.csv"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: slope-eight-part-${{ matrix.part }}
           path: ${{ runner.temp }}/part-${{ matrix.part }}.csv
@@ -41,8 +41,8 @@ jobs:
     needs: search
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: slope-eight-part-*
           path: rows
@@ -52,7 +52,7 @@ jobs:
           python3 research/math-fleet/workers/w104/runs/high-weight/slope-eight/verify.py witnesses.csv all
           sha256sum witnesses.csv
           cat witnesses.csv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: w104-slope-eight-complete
           path: witnesses.csv

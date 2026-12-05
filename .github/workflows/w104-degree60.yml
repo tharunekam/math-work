@@ -13,13 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 100
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - name: Regenerate and independently verify both classifications
         shell: bash
         run: |
           set -o pipefail
           bash research/math-fleet/workers/w104/runs/degree60/run.sh "$RUNNER_TEMP/w104-degree60" 2>&1 | tee "$RUNNER_TEMP/w104-degree60.log"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: w104-degree60-certificates
