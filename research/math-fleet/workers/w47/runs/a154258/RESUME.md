@@ -227,3 +227,7 @@ Immediate research priorities are to find a prime-cover obstruction or a concret
 - `NearDifference.lean`, `FiniteGap98.lean`, pinned two-file checker: source acb600b8db4fc5443ddfe71cf8460a90a3ddf06d; run 47543920413 awaiting actual kernel verdict. Python exact audit 982723 comparisons, 4653 near pairs, all checks passed. Local Lean unavailable.
 - Independently audited all 40 parity rows of completed numerical shard 8, 1700000000001..1800000000000, 100 billion inputs, zero uncovered; receipt `shift-difference/numeric-shard8-audit.json`. This is disjoint coverage, not a full second-trillion or Lean-prefix increase. Existing earlier checkpoints preserved.
 - Root PRs #193210 and #179759 still open; no new filing. W241 remaining leaves withheld pending canonical exact parent; canonical lookup rate-limited and signed ledger inaccessible. W47 same generation-three lease and W09 legacy handoff retained.
+
+## Four-spoke wheel and complementary supports
+
+See [four-spoke/FOUR-SPOKE.md](four-spoke/FOUR-SPOKE.md) and [fixed exact certificates](four-spoke/fixed_cert.log). Complete squarefree components of four distinct spoke primes are excluded if the least is >=199, or the second >=2^13, or the third >=2^46, or the fourth >=2^700000. Five- and six-vertex large-component bounds and a general lacunary extension are included. Two independent rank enumerations agree and all fixed exact certificates passed. No root proof, no Lean verdict yet. Existing submissions remain with their owners.
