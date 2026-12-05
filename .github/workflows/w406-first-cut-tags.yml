@@ -1,0 +1,74 @@
+name: Verify the 618 Huffman tags in the first prime-43 certificate cut
+on:
+  push:
+    branches: [research/math-fleet/w406]
+    paths: [.github/workflows/w406-first-cut-tags.yml]
+permissions:
+  contents: read
+jobs:
+  decode:
+    runs-on: ubuntu-slim
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ae26a607ad9117fa9caf2d409b07c16adf4646b4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w406/zero/FirstCutTags.lean
+            /research/math-fleet/workers/w406/zero/first-cut-huffman.json
+            /research/math-fleet/workers/w114/runs/20261205-erdos1052-43-certificate/development/Branch47Data.lean
+            /cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+      - name: Bind the bit word, canonical codebook, and every expected tag to the source
+        run: |
+          set -euo pipefail
+          mkdir results
+          python3 - <<'PY'
+          import json, pathlib, re
+          root = pathlib.Path('research/math-fleet/workers')
+          data = (root/'w114/runs/20261205-erdos1052-43-certificate/development/Branch47Data.lean').read_text()
+          proof = (root/'w406/zero/FirstCutTags.lean').read_text()
+          record = json.loads((root/'w406/zero/first-cut-huffman.json').read_text())
+          first_word = re.search(r'\(W (0x[0-9a-f]+)\)',data)[1]
+          codebook = re.search(r'⟨(\[[0-9,]+\]),(#\[[0-9,]+\])⟩⟩',data)
+          assert 'private def word : Nat := '+first_word in proof
+          assert '⟨'+codebook[1]+', '+codebook[2]+'⟩' in proof
+          blocks = re.findall(r'private def tags\d+ : List Nat := (\[[0-9, ]+\])',proof)
+          assert [tag for block in blocks for tag in json.loads(block)] == record['tag_sequence']
+          assert len(record['tag_sequence']) == 618 and record['end'] == 3685
+          PY
+          git rev-parse HEAD | tee results/source-commit
+          sha256sum research/math-fleet/workers/w406/zero/FirstCutTags.lean | tee results/source.sha256
+      - name: Check every block and the composed cursor in the pinned Lean kernel
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          toolchain=leanprover/lean4:v4.33.1
+          lean +"$toolchain" --version | tee results/lean-version.txt
+          cp research/math-fleet/workers/w406/zero/FirstCutTags.lean FirstCutTags.lean
+          echo 'lean +leanprover/lean4:v4.33.1 -DwarningAsError=true -o FirstCutTags.olean FirstCutTags.lean' | tee results/command.txt
+          lean +"$toolchain" -DwarningAsError=true -o FirstCutTags.olean FirstCutTags.lean 2>&1 | tee results/kernel.log
+          cat > Audit.lean <<'LEAN'
+          import FirstCutTags
+          #print axioms MathFleet.W406.FirstCut.packetByte_first
+          #print axioms MathFleet.W406.FirstCut.tag_count
+          #print axioms MathFleet.W406.FirstCut.end_cursor
+          LEAN
+          LEAN_PATH="$PWD" lean +"$toolchain" Audit.lean | tee results/axioms.txt
+          python3 - <<'PY'
+          import pathlib, re
+          audit=pathlib.Path('results/axioms.txt').read_text()
+          for name in ('packetByte_first','tag_count','end_cursor'):
+              assert 'MathFleet.W406.FirstCut.'+name in audit
+          for deps in re.findall(r'depends on axioms: \[([^\]]*)\]',audit):
+              assert set(map(str.strip,deps.split(','))) <= {'propext','Quot.sound','Classical.choice'}
+          PY
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w406-first-cut-tags
+          path: results/
