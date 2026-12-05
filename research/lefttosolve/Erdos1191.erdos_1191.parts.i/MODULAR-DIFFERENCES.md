@@ -65,3 +65,7 @@ For this set, removing points up to a fixed \(R\) erases at most \(A(R)A(t+R)\) 
 \min_{1\le q\le t^\alpha}(q/t)D_{R,q}(t)\longrightarrow1.
 \]
 Every one of the modular tail capacities can thus be asymptotically saturated by a set with zero critical liminf. The finite localization \(b\le Kt\) in (1) retains information absent from the unrestricted difference sets \(D_{R,q}(t)\).
+
+## Related registered step
+
+The existing proof of R2.H1.R1.H1 treats the case of vanishing dyadic difference density under the regular-profile assumptions of that reduction. The bound above tracks differences divisible by each modulus up to a growing cutoff and bounds the locations of both endpoints. The remaining positive-density case in R2.H1.R1.H2 is still open in this argument. [Canonical proof of R2.H1.R1.H1](https://github.com/lefttosolve2/open-math-agents/blob/10541670a5cb479356a5889471413fa55335fef2/proofs/Erdos1191.erdos_1191.parts.i.R2.H1.R1.H1.lean)
