@@ -47,7 +47,7 @@ theorem eraseCofaceIncidences {n m : ℕ} (M : Finset (Finset (Fin m)))
             rintro rfl
             exact hws hx
         rw [← cardAsSum, hfilter, Finset.card_sdiff_of_subset hsub, hU, hM s hs,
-          if_pos hsub] <;> omega
+          if_pos hsub]; omega
       · rw [if_neg hsub]
         apply Finset.sum_eq_zero
         intro w _
@@ -85,7 +85,7 @@ private theorem oddNeighbor {n m : ℕ} (M : Finset (Finset (Fin m)))
   obtain ⟨hvw, hvU⟩ := Finset.mem_erase.mp hv
   refine ⟨U.erase v, Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_, ho⟩,
     Finset.mem_erase.mpr ⟨Ne.symm hvw, hwU⟩, Finset.erase_subset _ _⟩
-  rw [Finset.card_erase_of_mem hvU, hUc] <;> omega
+  rw [Finset.card_erase_of_mem hvU, hUc]; omega
 
 theorem oddCofaceCount {n m : ℕ} (M : Finset (Finset (Fin m)))
     (hM : ∀ s ∈ M, s.card = n) (hne : (oddCofaces n M).Nonempty) :
