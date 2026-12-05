@@ -1,0 +1,227 @@
+{
+  "result": "VegaInvariantPlateau.original_extremizers",
+  "formal": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "original_bridge": "096b1d21e5e7c0601d6cfd7fba5edbc6f1dbf21c96bf431143051a6938cde9e5",
+  "original_ray": {
+    "id": 15951125555,
+    "run": 47545933837,
+    "head": "cfd1d1090335bebf8d912cffa04c62f58c99aeb6",
+    "name": "w113-original-ray-minimum-cfd1d1090335bebf8d912cffa04c62f58c99aeb6",
+    "bytes": 7214908,
+    "sha256": "e52f251e1429d2fba3d698a09a5e4731a8e07b176de3af453b86524a12c6158a",
+    "modules": [
+      {
+        "module": "C00PrimitiveGuard",
+        "source": "notes/c00-sharpness/C00PrimitiveGuard.lean",
+        "git_blob": "20f2dbfd006403e3fd71c13fd48b27d475f22b7e",
+        "bytes": 26823,
+        "imports": [
+          "Init.Prelude"
+        ],
+        "theorems": [
+          "VegaC00Primitive.original_adjacency_table",
+          "VegaC00Primitive.all_base_and_low_guards",
+          "VegaC00Primitive.endpoint_capacity",
+          "VegaC00Primitive.endpoint_masses",
+          "VegaC00Primitive.uniform_mass",
+          "VegaC00Primitive.first_half_mass",
+          "VegaC00Primitive.second_half_mass",
+          "VegaC00Primitive.full_cc",
+          "VegaC00Primitive.full_cu",
+          "VegaC00Primitive.full_uc",
+          "VegaC00Primitive.full_uu",
+          "VegaC00Primitive.half_cc",
+          "VegaC00Primitive.half_cu",
+          "VegaC00Primitive.half_uc",
+          "VegaC00Primitive.half_uu",
+          "VegaC00Primitive.count_independent",
+          "VegaC00Primitive.no_bad_independent"
+        ],
+        "sha256": "680f3e5fcf2698f80a6c54912f2a59456f084c0c6ee78410326302b82b34324b"
+      },
+      {
+        "module": "RayPolicyKernel",
+        "source": "notes/vega-uniform/RayPolicyKernel.lean",
+        "git_blob": "d31f2bd69b44ad794b8daa8f0f3aa7c489a57faa",
+        "bytes": 4040,
+        "imports": [
+          "Init.Notation",
+          "C00PrimitiveGuard"
+        ],
+        "theorems": [],
+        "sha256": "c410fa2ca19add7d2f7cbd57ff79e7a9371cea9800cd340ecef48f632c1dbc79"
+      },
+      {
+        "module": "RayMaskBits",
+        "source": "notes/vega-uniform/RayMaskBits.lean",
+        "git_blob": "ffce3ac53524774e63581fd760f7a540ddf6db3e",
+        "bytes": 2793,
+        "imports": [
+          "C00PrimitiveGuard",
+          "Init.Data.Nat.Bitwise.Lemmas",
+          "Init.Data.Nat.Dvd",
+          "Init.Data.Bool"
+        ],
+        "theorems": [
+          "VegaRayPolicies.MaskBits.represents",
+          "VegaRayPolicies.MaskBits.insert_bits",
+          "VegaRayPolicies.MaskBits.lower_bit_clear"
+        ],
+        "sha256": "5697a8b0ab3c7cb7f68298839e65ee045b329cfb2ba4651adab034b3b8c80ab4"
+      },
+      {
+        "module": "BoxEndpoint",
+        "source": "transport/box/BoxEndpoint.lean",
+        "git_blob": "58310fa2e04a78801dc6ab89ac31f05f1f4c55ed",
+        "bytes": 5524,
+        "imports": [
+          "OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1"
+        ],
+        "theorems": [
+          "VegaBox.exists_endpoint",
+          "VegaBox.lower_bound_of_endpoints"
+        ],
+        "sha256": "affe49c3263c4866e7852b81318d511d6169e61e51e19208f501b99280df2be0"
+      },
+      {
+        "module": "BoxPolicy",
+        "source": "transport/box/BoxPolicy.lean",
+        "git_blob": "bebe7606f60a66143e3dfd1577c1bcec6bd4d609",
+        "bytes": 3675,
+        "imports": [
+          "BoxEndpoint"
+        ],
+        "theorems": [
+          "VegaBox.endpoint_realization",
+          "VegaBox.exists_policy_no_larger"
+        ],
+        "sha256": "e9891ca2c6ed5d60f1a8dd32946dcc4d4a46ce569d5e69b0390f918d3e65762c"
+      },
+      {
+        "module": "Transport",
+        "source": "transport/Transport.lean",
+        "git_blob": "f657afb6fdc280928c9ab8fc2223de33e5aecbe1",
+        "bytes": 3728,
+        "imports": [
+          "Mathlib.Algebra.BigOperators.Field",
+          "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+          "Mathlib.Data.Real.Basic",
+          "Mathlib.Algebra.BigOperators.Ring.Finset",
+          "Mathlib.Tactic.Linarith",
+          "Mathlib.Tactic.Ring"
+        ],
+        "theorems": [
+          "VegaTransport.transfer"
+        ],
+        "sha256": "c551647ca899e6d2e89911b2c1fd73301c70fc53ef974f6f18830dcb1e585a63"
+      },
+      {
+        "module": "OriginalPolicyCounts",
+        "source": "notes/vega-uniform/OriginalPolicyCounts.lean",
+        "git_blob": "475ad5712b41ab3895882bc79d2a7673a6912d8d",
+        "bytes": 4743,
+        "imports": [
+          "H1Bridge",
+          "Transport",
+          "RayPolicyKernel",
+          "Mathlib.Tactic.NormNum",
+          "Mathlib.Tactic.Ring"
+        ],
+        "theorems": [
+          "VegaRayPolicies.GraphCounts.form_is_twice_upper",
+          "VegaRayPolicies.GraphCounts.full_mass",
+          "VegaRayPolicies.GraphCounts.original_half_energy"
+        ],
+        "sha256": "82102a4c4bc8dacb182d792831c77e56ad42a1f073fbedfbec3ece02a5006491"
+      }
+    ]
+  },
+  "integer_registry_sha256": "75f99caeca0c3c009b57f1085252f54df80c5fb51e11e840217fdcd0be410431",
+  "modules": {
+    "InvariantLinePolicies": {
+      "source": "notes/vega-uniform/invariant-weights/InvariantLinePolicies.lean",
+      "bytes": 7446,
+      "sha256": "cc15fd51e5b75426eca1d36668fbcd2cf33883df15cf276510bc966ad7a6d542",
+      "imports": [
+        "InvariantTwoPolicies",
+        "BoxPolicy",
+        "RayMaskBits"
+      ],
+      "targets": [
+        "VegaInvariantLinePolicies.original_half_to_mask",
+        "VegaInvariantLinePolicies.Endpoint.zero_capacity",
+        "VegaInvariantLinePolicies.original_lower_of_mask_checks",
+        "VegaInvariantLinePolicies.line_isLeast_of_30"
+      ]
+    },
+    "InvariantPlateauInteger": {
+      "source": "notes/vega-uniform/invariant-weights/plateau/InvariantPlateauInteger.lean",
+      "bytes": 2334,
+      "sha256": "1238f8157582df4012ac95a9865e25db7c161914d1ca547e4d4cd3d3357c2953",
+      "imports": [
+        "Init",
+        "C00PrimitiveGuard"
+      ],
+      "targets": []
+    },
+    "InvariantPlateauBounds": {
+      "source": "notes/vega-uniform/invariant-weights/plateau/InvariantPlateauBounds.lean",
+      "bytes": 6472,
+      "sha256": "55daae146c0618a3e92f374857ff43cd5f52dc545883b0bebedafe61fcf9ef5d",
+      "imports": [
+        "InvariantPlateauInteger",
+        "Mathlib.Data.Real.Basic",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.NormNum"
+      ],
+      "targets": [
+        "VegaPlateauInteger.verified_lower"
+      ]
+    },
+    "InvariantPlateauSpan": {
+      "source": "notes/vega-uniform/invariant-weights/plateau/InvariantPlateauSpan.lean",
+      "bytes": 1338,
+      "sha256": "709f165b8603143a7d4daf54d66fca2629be63c723047c575d9d69d987d1a0d3",
+      "imports": [
+        "InvariantPlateauInteger",
+        "Mathlib.Tactic.FinCases"
+      ],
+      "targets": []
+    },
+    "InvariantPlateauPhysical": {
+      "source": "notes/vega-uniform/invariant-weights/plateau/InvariantPlateauPhysical.lean",
+      "bytes": 7081,
+      "sha256": "a8bd3c57f9c8a5c89ba8beb9d754d12f0f6028e82802e7d011f490706098619e",
+      "imports": [
+        "InvariantLinePolicies",
+        "InvariantPlateauInteger",
+        "OriginalPolicyCounts"
+      ],
+      "targets": [
+        "VegaInvariantLineBinding.original_coefficients"
+      ]
+    },
+    "InvariantPlateauComplete": {
+      "source": "notes/vega-uniform/invariant-weights/plateau/InvariantPlateauComplete.lean",
+      "bytes": 4518,
+      "sha256": "b89cbb1876c7ece9be3a41fa02be3139d1f74c944d2085a909eb53bdaec7fdb1",
+      "imports": [
+        "InvariantPlateauOriginalChecks",
+        "InvariantPlateauPhysical",
+        "InvariantPlateauBounds",
+        "InvariantPhysicalUpper"
+      ],
+      "targets": [
+        "VegaInvariantPlateau.line_minimum",
+        "VegaInvariantPlateau.attainment",
+        "VegaInvariantPlateau.original_extremizers"
+      ]
+    }
+  },
+  "upper_prerequisite": "successfully authenticated native full invariant upper and necessary endpoint",
+  "initial_upper_run": 47578792998,
+  "driver_sha256": "80854e14126b1f39f0ab137e716eab49f6f14477a52498dbf2d2bb28ed9427be"
+}

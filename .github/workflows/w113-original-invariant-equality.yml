@@ -1,0 +1,52 @@
+name: W113 check the complete invariant extremizer classification
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/notes/vega-uniform/invariant-weights/plateau/extremizers-native-request.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w113-original-invariant-equality
+  cancel-in-progress: false
+jobs:
+  prove:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: control
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /research/math-fleet/workers/w113/notes/vega-uniform/
+          /research/math-fleet/workers/w113/notes/c00-sharpness/
+          /research/math-fleet/workers/w113/uniform/cycle-family/
+          /research/math-fleet/workers/w113/uniform/cycle-tubes/
+          /research/math-fleet/workers/w113/transport/Transport.lean
+          /research/math-fleet/workers/w113/transport/anchors/
+          /research/math-fleet/workers/w113/transport/box/
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        path: evidence
+        ref: 28b5bd311f2ac063f1be26300f7bf4eb21fafe95
+        persist-credentials: false
+        sparse-checkout-cone-mode: false
+        sparse-checkout: |
+          /.github/actions/w113-modular-lean/
+          /research/math-fleet/workers/w113/notes/vega-deletions/frontier/check_frontier.py
+          /research/math-fleet/workers/w113/release/final/integrated.py
+    - uses: ./evidence/.github/actions/w113-modular-lean
+    - name: Restore the actual upper and verify all literal original lower-bound policies
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: python3 -S control/research/math-fleet/workers/w113/notes/vega-uniform/invariant-weights/plateau/check_plateau_extremizers.py
+    - if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: w113-original-invariant-equality-${{ github.sha }}
+        path: invariant-extremizer-verdict/
+        if-no-files-found: warn
+        retention-days: 30
