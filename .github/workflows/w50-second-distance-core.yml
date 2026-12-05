@@ -5,6 +5,8 @@ on:
     paths:
       - .github/workflows/w50-second-distance-core.yml
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneCrossing.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneMiddle.lean
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/RankOneInner.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SecondDistanceCharge.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/vesztergombi/MiddleIncidences.lean
       - research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/SecondDistanceCore.lean
@@ -76,8 +78,13 @@ jobs:
           lean -o OMAReductions/R_erdos_132_R2.olean OMAReductions/R_erdos_132_R2.lean || exit 1
           lean -o OMAReductions/R_erdos_132_R2_H1_R1.olean OMAReductions/R_erdos_132_R2_H1_R1.lean || exit 1
           git -C ../evidence rev-parse HEAD
+          { echo 'import OMAReductions.R_erdos_132_R2'; cat "$packet/vesztergombi/RankOneInner.lean"; } > RankOneInner.lean
+          sha256sum "$packet/vesztergombi/RankOneInner.lean" RankOneInner.lean
+          lean -o RankOneInner.olean RankOneInner.lean 2>&1 | tee RankOneInner.log
+          prior_status=("${PIPESTATUS[@]}")
           failed=0
-          for module in vesztergombi/RankOneCrossing incidence/SecondDistanceCharge vesztergombi/MiddleIncidences incidence/SecondDistanceCore incidence/SecondDistanceReduction; do
+          if (( prior_status[0] != 0 || prior_status[1] != 0 )); then failed=1; fi
+          for module in vesztergombi/RankOneMiddle vesztergombi/RankOneCrossing incidence/SecondDistanceCharge vesztergombi/MiddleIncidences incidence/SecondDistanceCore incidence/SecondDistanceReduction; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
