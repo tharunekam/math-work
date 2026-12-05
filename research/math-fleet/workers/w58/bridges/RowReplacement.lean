@@ -62,11 +62,11 @@ theorem color_zero_flip (v : Cube n) {i j : Fin n} (hij : i ≠ j) :
   have hsame : (∑ k ∈ t.erase j, ((flip v j) k).toNat) = r := by
     apply Finset.sum_congr rfl
     intro k hk
-    simp [flip, (Finset.mem_erase.mp hk).1]
+    simp [AlternatingLayers.flip, (Finset.mem_erase.mp hk).1]
   have hnew : weight (flip v j) i = r + (!v j).toNat := by
     have h := (Finset.sum_erase_add (s := t) (fun k => ((flip v j) k).toNat) hj).symm
     rw [hsame] at h
-    exact h.trans (by simp [flip])
+    exact h.trans (by simp [AlternatingLayers.flip])
   unfold color
   rw [hnew, hold]
   cases h : v j <;> simp <;> omega
