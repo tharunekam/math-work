@@ -10,7 +10,7 @@ import time
 
 from depth15_hosted import PROBLEM, RECEIPTS, fingerprint, head, push_file, read_at
 from depth15_search import b3, cost
-from depth16_strict import compile_checker, FLAGS
+from depth16_strict import FLAGS
 
 REQUEST = PROBLEM / 'Depth16OptimizeRequest.json'
 
@@ -52,6 +52,22 @@ def prepare():
     return p,pool
 
 
+def compile_global(p,stage):
+    original=(PROBLEM/'depth15_seed.cpp').read_text()
+    assert sha256(original.encode()).hexdigest()==p['base_cpp_sha256']
+    changes={'constexpr int length = 15;':'constexpr int length = 16;',
+             'constexpr int maximum_value = 2800;':'constexpr int maximum_value = 3000;'}
+    for old,new in changes.items():
+        assert original.count(old)==1
+        original=original.replace(old,new)
+    assert sha256(original.encode()).hexdigest()==p['generated_cpp_sha256']
+    assert (Fraction(p['threshold'])*16**3).numerator//(Fraction(p['threshold'])*16**3).denominator<=3000
+    source,exe=stage/'depth16.cpp',stage/'depth16'
+    source.write_text(original)
+    subprocess.run(['c++',*FLAGS,str(source),'-o',str(exe)],check=True)
+    return exe
+
+
 def path_for(i):
     return RECEIPTS/f'depth16-global-395-576-shard-{i}.json'
 
@@ -78,7 +94,7 @@ def work(i,minutes):
     if st['complete']:
         print(f'shard {i} already complete',flush=True)
         return
-    exe=compile_checker(p,Path(os.environ['RUNNER_TEMP']))
+    exe=compile_global(p,Path(os.environ['RUNNER_TEMP']))
     st.update(binary_sha256=fingerprint(exe),flags=list(FLAGS),
               compiler=subprocess.check_output(['c++','--version'],text=True).splitlines()[0],
               workflow='https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/actions/runs/'+os.environ['GITHUB_RUN_ID'])
