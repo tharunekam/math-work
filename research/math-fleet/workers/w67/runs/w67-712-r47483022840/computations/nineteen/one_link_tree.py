@@ -66,6 +66,7 @@ def generate(base, target, cap18, node_limit, local_rule=None):
         for iteration in range(65):
             A = (np.bitwise_and.outer(indices,PAIR[available]) == PAIR[available]).astype(np.float64)
             fit = linprog(-np.ones(len(available)),A_ub=csr_matrix(A),b_ub=residual[indices],bounds=(0,1),method='highs')
+            del A
             if not fit.success: raise RuntimeError(fit.message)
             if -fit.fun < required - .00002:
                 weights = [(int(k),math.ceil(max(0.,-v)*DEN)) for k,v in zip(indices,fit.ineqlin.marginals) if v < -1e-10]
@@ -88,6 +89,9 @@ def generate(base, target, cap18, node_limit, local_rule=None):
                 raise RuntimeError('could not recover rounded optimum')
             choice = min(fractional,key=lambda i: (abs(fit.x[i]-.5),i))
             p = available[choice]
+            # The child constructs its own relaxation. Retaining parent matrices
+            # and 2^18-point separation tables multiplies memory by tree depth.
+            del fit, scores, violation, residual, placed, bad, indices
             left = dfs(ones,zeros+[p]);right = dfs(ones+[p],zeros)
             nodes[here]={'pair':p,'absent':left,'present':right};return here
         raise RuntimeError('separation budget')

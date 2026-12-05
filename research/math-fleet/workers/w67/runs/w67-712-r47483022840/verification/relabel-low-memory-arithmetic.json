@@ -1,0 +1,81 @@
+{
+  "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+  "prerequisite_olean_archive": "9b672df51db038fabdbbfd46ba94fd536761ab06",
+  "compile": {
+    "WordArithmetic": {
+      "source_blob": "469a9b8973cb67c616c145c9298b112c4229c448",
+      "source_sha256": "93c01a7f125e9c3e5f205d97201bd23f28d3728cec5519f528e21df8800d6c12",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/WordArithmetic.olean",
+        "FleetHelpers/WordArithmetic.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 3.198,
+      "user_cpu_s": 0.448673,
+      "system_cpu_s": 0.25154499999999996,
+      "peak_rss_kib": 495600,
+      "olean_sha256": "42568ebc6a9dcac3385d36035918141d836a81301d39ed637151c75128f5687a"
+    },
+    "WordArithmeticBridge": {
+      "source_blob": "2a81d6c36ae8d8dc070271bdac0b30b0df8432cd",
+      "source_sha256": "eeaa2d7336646d1e0ace0d87bd2209022d386beb6fc37e8847db481c74335782",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/WordArithmeticBridge.olean",
+        "FleetHelpers/WordArithmeticBridge.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.904,
+      "user_cpu_s": 0.388634,
+      "system_cpu_s": 0.189878,
+      "peak_rss_kib": 780812,
+      "olean_sha256": "40ff70e4e776635d9f8fd4f6f99ef5008700016fbdcf30ed3872040a0234f0cb"
+    },
+    "WordAtomicPilot": {
+      "source_blob": "24c9ed8473fb0954e98dfceef1e3d9cb77712ed0",
+      "source_sha256": "b7d1aaf5c6f4e975764a05094bc88c37f5a3f2a540715c3bb4348a06e3a08d59",
+      "command": [
+        "lean",
+        "-j1",
+        "-DElab.async=false",
+        "-DwarningAsError=true",
+        "--json",
+        "-o",
+        "build/FleetHelpers/WordAtomicPilot.olean",
+        "FleetHelpers/WordAtomicPilot.lean"
+      ],
+      "exit": 0,
+      "stdout_stderr": "",
+      "wall_s": 2.582,
+      "user_cpu_s": 0.753984,
+      "system_cpu_s": 0.166958,
+      "peak_rss_kib": 544588,
+      "olean_sha256": "8f8e3393095c94dabe0a2166d2412f5b58280f48a6fdbeeb0f97b1bb0cda0ba0"
+    }
+  },
+  "audit": {
+    "command": [
+      "lean",
+      "-j1",
+      "-DElab.async=false",
+      "-DwarningAsError=true",
+      "audit-WordAtomicPilot.lean"
+    ],
+    "source": "import FleetHelpers.WordArithmetic\nimport FleetHelpers.WordArithmeticBridge\nimport FleetHelpers.WordAtomicPilot\n#print axioms FleetHelpers.WordArithmeticBridge.bits_eq\n#print axioms FleetHelpers.WordArithmeticBridge.check_eq\n#print axioms FleetHelpers.WordArithmeticBridge.family_eq\n#print axioms FleetHelpers.WordArithmeticBridge.accepted\n#print axioms FleetHelpers.WordArithmeticBridge.cons\n#print axioms FleetHelpers.WordAtomicPilot.row0\n",
+    "exit": 0,
+    "stdout_stderr": "'FleetHelpers.WordArithmeticBridge.bits_eq' depends on axioms: [propext]\n'FleetHelpers.WordArithmeticBridge.check_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.WordArithmeticBridge.family_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.WordArithmeticBridge.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.WordArithmeticBridge.cons' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.WordAtomicPilot.row0' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+}
