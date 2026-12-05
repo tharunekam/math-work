@@ -630,43 +630,414 @@ theorem closedPointCount_eq (e : profCompl R ≃+* profCompl S) (q : ℕ) :
 
 end ProfiniteDomain.Decomposition
 
-namespace ProfiniteDomain.ArithmeticInvariants
 
-open OMA.S_mo_361229 ProfiniteDomain.Decomposition
 
-variable {R S : Type} [CommRing R] [CommRing S]
-  [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S]
+namespace ProfiniteDomain.PointBounds
 
-/-- A norm-preserving closed-point bijection reindexes any topological Euler product. -/
-theorem tprod_normFactors_eq {M : Type*} [CommMonoid M] [TopologicalSpace M] [T2Space M]
-    (e : profCompl R ≃+* profCompl S) (f : ℕ → M) :
-    (∏' m : MaximalSpectrum R, f (Nat.card (R ⧸ m.1))) =
-    ∏' n : MaximalSpectrum S, f (Nat.card (S ⧸ n.1)) := by
+open Module
+
+/-- Distinct algebra maps to a field remain linearly independent on a finite family
+that spans the source as a module. -/
+theorem independent_restrictions {B A K : Type*} [CommRing B] [CommRing A] [Field K]
+    [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
+    (ht : Submodule.span B (Set.range t) = ⊤) :
+    LinearIndependent K (fun f : A →ₐ[B] K => fun i => f (t i)) := by
   classical
-  obtain ⟨σ, hσ⟩ := exists_closedPointMatching e
-  have hc (m : MaximalSpectrum R) : Nat.card (R ⧸ m.1) = Nat.card (S ⧸ (σ m).1) := by
-    obtain ⟨g⟩ := (hσ m).2
-    exact Nat.card_congr g.toEquiv
+  let u : (A →ₐ[B] K) → (A →* K) := fun f => f.toRingHom.toMonoidHom
+  have hu : Function.Injective u := fun f g e => AlgHom.ext fun a => DFunLike.congr_fun e a
+  have chars : LinearIndependent K (fun f : A →ₐ[B] K => fun a => f a) :=
+    (linearIndependent_monoidHom A K).comp u hu
+  apply linearIndependent_iff'.mpr
+  intro s c h i hi
+  apply (linearIndependent_iff'.mp chars) s c _ i hi
+  let L : A →ₗ[B] K := ∑ f ∈ s, c f • f.toLinearMap
+  have hspan : Submodule.span B (Set.range t) ≤ LinearMap.ker L := by
+    apply Submodule.span_le.mpr
+    rintro _ ⟨j, rfl⟩
+    change L (t j) = 0
+    simpa [L, LinearMap.sum_apply, Finset.sum_apply] using congrFun h j
+  funext a
+  have ha : L a = 0 := hspan (by rw [ht]; trivial : a ∈ Submodule.span B (Set.range t))
+  simpa [L, LinearMap.sum_apply, Finset.sum_apply] using ha
+
+/-- A finite algebra map with m module generators has at most m points over
+each field-valued base point. This bound is uniform under all field extensions. -/
+theorem pointFiber_card_le {B A K : Type*} [CommRing B] [CommRing A] [Field K]
+    [Algebra B A] [Algebra B K] {m : ℕ} (t : Fin m → A)
+    (ht : Submodule.span B (Set.range t) = ⊤) : Nat.card (A →ₐ[B] K) ≤ m := by
+  classical
+  have h := independent_restrictions (K := K) t ht
+  let : Finite (A →ₐ[B] K) := h.finite
+  letI := Fintype.ofFinite (A →ₐ[B] K)
+  simpa [Nat.card_eq_fintype_card] using h.fintype_card_le_finrank
+
+end ProfiniteDomain.PointBounds
+
+
+namespace ProfiniteDomain.PointBounds
+
+/-- A finite map to affine n-space supplies a single constant controlling point
+counts over every finite extension field of the base. -/
+theorem finite_polynomial_map_bound {k A : Type*} [Field k] [CommRing A] [Algebra k A]
+    (d : ℕ) (g : MvPolynomial (Fin d) k →ₐ[k] A) (hg : g.Finite) :
+    ∃ m : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
+      Nat.card (A →ₐ[k] K) ≤ m * Nat.card K ^ d := by
+  classical
+  let B := MvPolynomial (Fin d) k
+  letI : Algebra B A := g.toRingHom.toAlgebra
+  let : Module.Finite B A := hg
+  obtain ⟨m, t, ht⟩ := Module.Finite.exists_fin (R := B) (M := A)
+  refine ⟨m, ?_⟩
+  intro K _ _ _
+  letI := Fintype.ofFinite K
+  let r : (A →ₐ[k] K) → (Fin d → K) := fun f i => f (g (MvPolynomial.X i))
+  let fiber (v : Fin d → K) := {f : A →ₐ[k] K // r f = v}
+  have hfiber (v : Fin d → K) : Finite (fiber v) ∧ Nat.card (fiber v) ≤ m := by
+    let p : B →ₐ[k] K := MvPolynomial.aeval v
+    letI : Algebra B K := p.toRingHom.toAlgebra
+    let lift : fiber v → (A →ₐ[B] K) := fun x =>
+      { x.1.toRingHom with
+        commutes' := fun b => by
+          have he : x.1.comp g = p := MvPolynomial.algHom_ext fun i => by
+            simpa [p, r] using congrFun x.2 i
+          exact DFunLike.congr_fun he b }
+    have hinj : Function.Injective lift := by
+      intro x y h
+      exact Subtype.ext (AlgHom.ext fun a => DFunLike.congr_fun h a)
+    let : Finite (A →ₐ[B] K) := (independent_restrictions (K := K) t ht).finite
+    exact ⟨Finite.of_injective lift hinj,
+      (Nat.card_le_card_of_injective lift hinj).trans (pointFiber_card_le (K := K) t ht)⟩
+  let (v : Fin d → K) : Finite (fiber v) := (hfiber v).1
   calc
-    _ = ∏' m : MaximalSpectrum R, f (Nat.card (S ⧸ (σ m).1)) :=
-      congrArg (fun g : MaximalSpectrum R → M => ∏' m, g m)
-        (funext fun m => congrArg f (hc m))
-    _ = _ := σ.tprod_eq (fun n : MaximalSpectrum S => f (Nat.card (S ⧸ n.1)))
+    Nat.card (A →ₐ[k] K) = Nat.card ((v : Fin d → K) × fiber v) :=
+      Nat.card_congr (Equiv.sigmaFiberEquiv r).symm
+    _ = ∑ v : Fin d → K, Nat.card (fiber v) := Nat.card_sigma
+    _ ≤ ∑ _v : Fin d → K, m := Finset.sum_le_sum fun v _ => (hfiber v).2
+    _ = m * Nat.card K ^ d := by simp [Nat.card_eq_fintype_card, Nat.mul_comm]
 
-/-- The closed-point Euler product. No convergence or continuation is built into this definition. -/
-noncomputable def arithmeticEulerProduct (A : Type) [CommRing A] (s : ℂ) : ℂ :=
-  ∏' m : MaximalSpectrum A, ((1 : ℂ) - (Nat.card (A ⧸ m.1) : ℂ) ^ (-s))⁻¹
+/-- The Noether normalization dimension and an extension-independent upper-bound
+constant exist for every nonzero finite-type algebra over a field. -/
+theorem finite_type_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial A]
+    [Algebra k A] [Algebra.FiniteType k A] :
+    ∃ (d m : ℕ) (g : MvPolynomial (Fin d) k →ₐ[k] A), Function.Injective g ∧ g.Finite ∧
+      ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
+      Nat.card (A →ₐ[k] K) ≤ m * Nat.card K ^ d := by
+  obtain ⟨d, g, hg, hfinite⟩ := exists_finite_inj_algHom_of_fg k A
+  obtain ⟨m, hm⟩ := finite_polynomial_map_bound d g hfinite
+  exact ⟨d, m, g, hg, hfinite, hm⟩
 
-/-- Abstractly isomorphic profinite completions induce identical closed-point Euler products. -/
-theorem arithmeticEulerProduct_eq (e : profCompl R ≃+* profCompl S) :
-    arithmeticEulerProduct R = arithmeticEulerProduct S := by
-  funext s
-  exact tprod_normFactors_eq e (fun n => ((1 : ℂ) - (n : ℂ) ^ (-s))⁻¹)
+end ProfiniteDomain.PointBounds
 
-end ProfiniteDomain.ArithmeticInvariants
 
-#print axioms ProfiniteDomain.Decomposition.exists_closedPointMatching
+namespace ProfiniteDomain.PointBounds
 
-#print axioms ProfiniteDomain.ArithmeticInvariants.tprod_normFactors_eq
+/-- An injective integral algebra map preserves absolute Krull dimension by
+incomparability, going up, and lying over. No domain hypothesis is needed. -/
+theorem ringKrullDim_eq_of_injective_integral (B A : Type*) [CommRing B] [CommRing A]
+    [Algebra B A] [Algebra.IsIntegral B A] (inj : Function.Injective (algebraMap B A)) :
+    ringKrullDim A = ringKrullDim B := by
+  let f := PrimeSpectrum.comap (algebraMap B A)
+  have hstrict : StrictMono f := fun _ _ h => Ideal.IsIntegral.comap_lt_comap h
+  have onto : Function.Surjective f := by
+    intro b
+    have hk : RingHom.ker (algebraMap B A) = ⊥ := (RingHom.injective_iff_ker_eq_bot _).mp inj
+    obtain ⟨Q, _, hQ, hcomap⟩ :=
+      Ideal.exists_ideal_over_prime_of_isIntegral b.asIdeal (⊥ : Ideal A)
+        (by rw [← RingHom.ker_eq_comap_bot, hk]; exact bot_le)
+    exact ⟨⟨Q, hQ⟩, PrimeSpectrum.ext_iff.mpr hcomap⟩
+  have lift : ∀ a : PrimeSpectrum A, ∀ b : PrimeSpectrum B,
+      f a < b → ∃ a' : PrimeSpectrum A, a < a' ∧ f a' = b := by
+    intro a b hab
+    obtain ⟨Q, haQ, hQ, hcomap⟩ :=
+      Ideal.exists_ideal_over_prime_of_isIntegral_of_isPrime b.asIdeal a.asIdeal hab.le
+    let q : PrimeSpectrum A := ⟨Q, hQ⟩
+    have hq : f q = b := PrimeSpectrum.ext_iff.mpr hcomap
+    refine ⟨q, lt_of_le_of_ne haQ ?_, hq⟩
+    exact fun heq => hab.ne ((congrArg f heq).trans hq)
+  change Order.krullDim (PrimeSpectrum A) = Order.krullDim (PrimeSpectrum B)
+  apply le_antisymm (Order.krullDim_le_of_strictMono f hstrict)
+  rw [Order.krullDim_eq_iSup_coheight (α := PrimeSpectrum B)]
+  apply iSup_le
+  intro b
+  obtain ⟨a, rfl⟩ := onto b
+  rw [← Order.coheight_eq_of_strictMono f hstrict lift a]
+  exact Order.coheight_le_krullDim a
 
-#print axioms ProfiniteDomain.ArithmeticInvariants.arithmeticEulerProduct_eq
+end ProfiniteDomain.PointBounds
+
+
+namespace ProfiniteDomain.PointBounds
+
+/-- A single constant bounds the rational points in every finite field extension
+by that constant times the field cardinality to the ring's absolute dimension. -/
+theorem intrinsic_point_bound (k A : Type*) [Field k] [CommRing A] [Nontrivial A]
+    [Algebra k A] [Algebra.FiniteType k A] :
+    ∃ d m : ℕ, ringKrullDim A = d ∧ ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
+      Nat.card (A →ₐ[k] K) ≤ m * Nat.card K ^ d := by
+  obtain ⟨d, m, g, hinj, hfinite, bound⟩ := finite_type_point_bound k A
+  let B := MvPolynomial (Fin d) k
+  letI : Algebra B A := g.toRingHom.toAlgebra
+  let : Module.Finite B A := hfinite
+  refine ⟨d, m, (ringKrullDim_eq_of_injective_integral B A hinj).trans ?_, bound⟩
+  change ringKrullDim (MvPolynomial (Fin d) k) = d
+  simp only [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field,
+    Nat.card_fin, zero_add]
+
+end ProfiniteDomain.PointBounds
+
+
+namespace ProfiniteDomain.PointBounds
+
+variable {k A K : Type*} [CommRing k] [CommRing A] [Field K] [Algebra k A] [Algebra k K]
+
+theorem finite_algHom_points [Algebra.FiniteType k A] [Finite K] : Finite (A →ₐ[k] K) := by
+  classical
+  obtain ⟨s, hs⟩ := (Algebra.FiniteType.out : (⊤ : Subalgebra k A).FG)
+  let values (f : A →ₐ[k] K) (i : s) := f i.1
+  apply Finite.of_injective values
+  intro f g h
+  apply AlgHom.ext_of_adjoin_eq_top hs
+  intro x hx
+  exact congrFun h ⟨x, hx⟩
+
+/-- Maps from a principal closed subscheme are exactly the points where its
+defining element vanishes. -/
+noncomputable def principalClosedPoints (a : A) :
+    ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a = 0} := by
+  let I := Ideal.span ({a} : Set A)
+  have kill (f : A →ₐ[k] K) (ha : f a = 0) : ∀ x ∈ I, f x = 0 := by
+    have hker : I ≤ RingHom.ker f.toRingHom := Ideal.span_le.mpr <| by
+      intro x hx
+      obtain rfl : x = a := hx
+      exact ha
+    exact fun x hx => hker hx
+  let incl (f : (A ⧸ I) →ₐ[k] K) : {f : A →ₐ[k] K // f a = 0} :=
+    ⟨f.comp (Ideal.Quotient.mkₐ k I), by
+      change f (Ideal.Quotient.mk I a) = 0
+      rw [Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton a)), map_zero]⟩
+  exact
+    { toFun := incl
+      invFun := fun f => Ideal.Quotient.liftₐ I f.1 (kill f.1 f.2)
+      left_inv := fun f => Ideal.Quotient.algHom_ext k (Ideal.Quotient.liftₐ_comp _ _ _)
+      right_inv := fun f => Subtype.ext (Ideal.Quotient.liftₐ_comp _ _ _) }
+
+/-- Maps from a principal open are exactly the field-valued points where its
+defining element is nonzero. -/
+noncomputable def principalOpenPoints (a : A) :
+    (Localization.Away a →ₐ[k] K) ≃ {f : A →ₐ[k] K // f a ≠ 0} := by
+  let L := Localization.Away a
+  let restrict (f : L →ₐ[k] K) : {f : A →ₐ[k] K // f a ≠ 0} :=
+    ⟨f.comp (Algebra.algHom k A L), ((IsLocalization.Away.algebraMap_isUnit (S := L) a).map
+      f.toRingHom).ne_zero⟩
+  let extend (f : {g : A →ₐ[k] K // g a ≠ 0}) : L →ₐ[k] K :=
+    IsLocalization.Away.liftAlgHom a (isUnit_iff_ne_zero.mpr f.2)
+  have hr (f : {g : A →ₐ[k] K // g a ≠ 0}) : (restrict (extend f)).1 = f.1 := by
+    apply AlgHom.ext
+    intro x
+    exact IsLocalization.Away.lift_eq a _ x
+  exact
+    { toFun := restrict
+      invFun := extend
+      left_inv := fun f => IsLocalization.algHom_ext (Submonoid.powers a) (hr (restrict f))
+      right_inv := fun f => Subtype.ext (hr f) }
+
+/-- The field-valued points split exactly into a principal closed part and its open complement. -/
+noncomputable def principalPointPartition (a : A) :
+    (((A ⧸ Ideal.span {a}) →ₐ[k] K) ⊕ (Localization.Away a →ₐ[k] K)) ≃ (A →ₐ[k] K) := by
+  classical
+  exact (Equiv.sumCongr (principalClosedPoints a) (principalOpenPoints a)).trans
+    (Equiv.sumCompl (fun f : A →ₐ[k] K => f a = 0))
+
+theorem point_count_open_add_closed (a : A) [Algebra.FiniteType k A] [Finite K] :
+    Nat.card (A →ₐ[k] K) =
+      Nat.card ((A ⧸ Ideal.span {a}) →ₐ[k] K) + Nat.card (Localization.Away a →ₐ[k] K) := by
+  let : Finite (A →ₐ[k] K) := finite_algHom_points
+  let : Finite ((A ⧸ Ideal.span {a}) →ₐ[k] K) :=
+    Finite.of_injective (principalClosedPoints a) (principalClosedPoints a).injective
+  let : Finite (Localization.Away a →ₐ[k] K) :=
+    Finite.of_injective (principalOpenPoints a) (principalOpenPoints a).injective
+  exact (Nat.card_congr (principalPointPartition a).symm).trans Nat.card_sum
+
+end ProfiniteDomain.PointBounds
+
+
+namespace ProfiniteDomain.PointBounds
+
+open scoped nonZeroDivisors
+
+/-- A principal boundary cut by a non-zero-divisor has a fixed point-count bound
+one power below the dimension of the ambient algebra. -/
+theorem principalBoundary_bound (k A : Type*) [Field k] [CommRing A] [Algebra k A]
+    [Algebra.FiniteType k A] (a : A) (ha : a ∈ A⁰) (d : ℕ)
+    (hd : ringKrullDim A = (d : WithBot ℕ∞) + 1) :
+    ∃ C : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
+      Nat.card ((A ⧸ Ideal.span {a}) →ₐ[k] K) ≤ C * Nat.card K ^ d := by
+  let D := A ⧸ Ideal.span {a}
+  rcases subsingleton_or_nontrivial D with htriv | hn
+  · let : Subsingleton D := htriv
+    refine ⟨0, ?_⟩
+    intro K _ _ _
+    let : IsEmpty (D →ₐ[k] K) := ⟨fun f => zero_ne_one
+      (by simpa only [map_zero, map_one] using
+        (congrArg f (Subsingleton.elim (0 : D) 1)) : (0 : K) = 1)⟩
+    change Nat.card (D →ₐ[k] K) ≤ 0 * Nat.card K ^ d
+    simp
+  · let : Nontrivial D := hn
+    obtain ⟨e, C, he, bound⟩ := intrinsic_point_bound k D
+    have hdrop := ringKrullDim_quotient_succ_le_of_nonZeroDivisor ha
+    change ringKrullDim D + 1 ≤ ringKrullDim A at hdrop
+    rw [he, hd] at hdrop
+    have hnat : e + 1 ≤ d + 1 := by exact_mod_cast hdrop
+    refine ⟨C, ?_⟩
+    intro K _ _ _
+    exact (bound K).trans (Nat.mul_le_mul_left C
+      (Nat.pow_le_pow_right Nat.card_pos (Nat.succ_le_succ_iff.mp hnat)))
+
+private def pointsCongr {k A B K : Type*} [CommRing k] [CommRing A] [CommRing B] [CommRing K]
+    [Algebra k A] [Algebra k B] [Algebra k K] (e : A ≃ₐ[k] B) :
+    (A →ₐ[k] K) ≃ (B →ₐ[k] K) where
+  toFun f := f.comp e.symm.toAlgHom
+  invFun f := f.comp e.toAlgHom
+  left_inv f := AlgHom.ext fun x => by simp
+  right_inv f := AlgHom.ext fun x => by simp
+
+/-- If two d+1 dimensional algebras have isomorphic principal opens with
+regular defining parameters, their point counts differ by O(q^d), with one
+constant for every finite extension of k. -/
+theorem common_principal_open_point_bound (k A B : Type*) [Field k] [CommRing A] [CommRing B]
+    [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]
+    (a : A) (b : B) (ha : a ∈ A⁰) (hb : b ∈ B⁰) (d : ℕ)
+    (da : ringKrullDim A = (d : WithBot ℕ∞) + 1)
+    (db : ringKrullDim B = (d : WithBot ℕ∞) + 1)
+    (e : Localization.Away a ≃ₐ[k] Localization.Away b) :
+    ∃ C : ℕ, ∀ (K : Type) [Field K] [Algebra k K] [Finite K],
+      Nat.card (A →ₐ[k] K) ≤ Nat.card (B →ₐ[k] K) + C * Nat.card K ^ d ∧
+      Nat.card (B →ₐ[k] K) ≤ Nat.card (A →ₐ[k] K) + C * Nat.card K ^ d := by
+  obtain ⟨c, hc⟩ := principalBoundary_bound k A a ha d da
+  obtain ⟨c', hc'⟩ := principalBoundary_bound k B b hb d db
+  refine ⟨max c c', ?_⟩
+  intro K _ _ _
+  have hopen := Nat.card_congr (pointsCongr (K := K) e)
+  have hleft := point_count_open_add_closed (K := K) a
+  have hright := point_count_open_add_closed (K := K) b
+  have lc := (hc K).trans (Nat.mul_le_mul_right _ (le_max_left c c'))
+  have rc := (hc' K).trans (Nat.mul_le_mul_right _ (le_max_right c c'))
+  exact ⟨by omega, by omega⟩
+
+end ProfiniteDomain.PointBounds
+
+
+open scoped TensorProduct
+
+namespace ProfiniteDomain.PointBounds
+
+/-- A finite algebra which is a domain after geometric base change has degree one. -/
+theorem finrank_one_of_geometrically_integral_finite
+    (k A : Type*) [Field k] [CommRing A] [Algebra k A] [Module.Finite k A]
+    [IsDomain (AlgebraicClosure k ⊗[k] A)] : Module.finrank k A = 1 := by
+  rw [← Module.finrank_baseChange (R := AlgebraicClosure k)]
+  apply Module.finrank_of_bijective_algebraMap
+  exact IsAlgClosed.algebraMap_bijective_of_isIntegral
+
+/-- A zero-dimensional geometrically integral affine variety is the base point,
+even before extension to an algebraic closure. -/
+noncomputable def zeroDimensionalGeometricPointEquiv
+    (k A : Type*) [Field k] [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
+    (hdim : Ring.KrullDimLE 0 A) [IsDomain (AlgebraicClosure k ⊗[k] A)] :
+    k ≃ₐ[k] A := by
+  letI : Module.Finite k A := (Module.finite_iff_krullDimLE_zero k A).mpr hdim
+  exact AlgEquiv.ofBijective (Algebra.ofId k A)
+    (Algebra.finrank_eq_one_iff_bijective_algebraMap.mp
+      (finrank_one_of_geometrically_integral_finite k A))
+
+/-- The point count in relative dimension zero is exactly one over every
+extension field. Its normalized error is consequently zero at every size. -/
+theorem natCard_points_of_geometrically_integral_dim_zero
+    (k A F : Type*) [Field k] [CommRing A] [Algebra k A] [Algebra.FiniteType k A]
+    (hdim : Ring.KrullDimLE 0 A) [IsDomain (AlgebraicClosure k ⊗[k] A)]
+    [Field F] [Algebra k F] : Nat.card (A →ₐ[k] F) = 1 := by
+  let e := zeroDimensionalGeometricPointEquiv k A hdim
+  apply Nat.card_eq_one_iff_unique.mpr
+  refine ⟨⟨fun f g => ?_⟩, ⟨(Algebra.ofId k F).comp e.symm.toAlgHom⟩⟩
+  ext x
+  obtain ⟨a, rfl⟩ := e.surjective x
+  change f (e a) = g (e a)
+  rw [show e a = algebraMap k A a by simpa using e.commutes a, f.commutes, g.commutes]
+
+/-- Over a finite field, the count on a zero-dimensional integral affine scheme
+is exactly periodic in the extension degree, including extensions with no points. -/
+theorem natCard_points_of_domain_dim_zero
+    (k A F : Type*) [Field k] [CommRing A] [IsDomain A] [Algebra k A]
+    [Algebra.FiniteType k A] (hdim : Ring.KrullDimLE 0 A) [Field F] [Finite F]
+    [Algebra k F] : Nat.card (A →ₐ[k] F) =
+      if Module.finrank k A ∣ Module.finrank k F then Module.finrank k A else 0 := by
+  classical
+  letI : Ring.KrullDimLE 0 A := hdim
+  letI : Field A := (Ring.KrullDimLE.isField_of_isDomain (R := A)).toField
+  by_cases h : Module.finrank k A ∣ Module.finrank k F
+  · rw [if_pos h]
+    exact FiniteField.natCard_algHom_of_finrank_dvd h
+  · rw [if_neg h]
+    letI : IsEmpty (A →ₐ[k] F) :=
+      ⟨fun f => h (FiniteField.nonempty_algHom_iff_finrank_dvd.mp ⟨f⟩)⟩
+    exact Nat.card_of_isEmpty
+
+end ProfiniteDomain.PointBounds
+
+namespace ProfiniteDomain.PointBounds
+
+open scoped nonZeroDivisors
+
+/-- A boundary count of order q^d changes a point count normalized by
+q^(d+1) by at most C/q. Both counts may vanish. -/
+theorem normalized_count_difference_le {x y q C d : ℕ} (hq : 0 < q)
+    (hxy : x ≤ y + C * q ^ d) (hyx : y ≤ x + C * q ^ d) :
+    |(x : ℝ) / (q : ℝ) ^ (d + 1) - (y : ℝ) / (q : ℝ) ^ (d + 1)| ≤
+      (C : ℝ) / (q : ℝ) := by
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
+  have hx : (x : ℝ) ≤ (y : ℝ) + (C : ℝ) * (q : ℝ) ^ d := by exact_mod_cast hxy
+  have hy : (y : ℝ) ≤ (x : ℝ) + (C : ℝ) * (q : ℝ) ^ d := by exact_mod_cast hyx
+  rw [← sub_div, abs_div, abs_of_pos (pow_pos hq' _), div_le_div_iff₀ (pow_pos hq' _) hq']
+  have hdiff : |(x : ℝ) - y| ≤ C * (q : ℝ) ^ d := abs_le.mpr ⟨by linarith, by linarith⟩
+  simpa only [pow_succ, mul_assoc] using mul_le_mul_of_nonneg_right hdiff hq'.le
+
+/-- A common principal open transports a uniform relative point-count estimate.
+The leading term can depend on the field; in particular, this applies to
+periodic multiplicities of embeddings of a constant field. -/
+theorem point_threshold_of_common_principal_open
+    {k A B : Type} [Field k] [CommRing A] [CommRing B]
+    [Algebra k A] [Algebra k B] [Algebra.FiniteType k A] [Algebra.FiniteType k B]
+    (a : A) (b : B) (ha : a ∈ A⁰) (hb : b ∈ B⁰) (d : ℕ)
+    (da : ringKrullDim A = (d : WithBot ℕ∞) + 1)
+    (db : ringKrullDim B = (d : WithBot ℕ∞) + 1)
+    (e : Localization.Away a ≃ₐ[k] Localization.Away b)
+    (L : (F : Type) → [Field F] → [Algebra k F] → ℝ)
+    (hB : ∀ δ : ℝ, 0 < δ → ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F],
+      M ≤ Nat.card F →
+      |(Nat.card (B →ₐ[k] F) : ℝ) / (Nat.card F : ℝ) ^ (d + 1) - L F| ≤ δ)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ M : ℕ, ∀ (F : Type) [Field F] [Algebra k F] [Finite F], M ≤ Nat.card F →
+      |(Nat.card (A →ₐ[k] F) : ℝ) / (Nat.card F : ℝ) ^ (d + 1) - L F| ≤ ε := by
+  obtain ⟨C, hC⟩ := common_principal_open_point_bound k A B a b ha hb d da db e
+  obtain ⟨M, hM⟩ := hB (ε / 2) (half_pos hε)
+  obtain ⟨N, hN⟩ := exists_nat_gt ((C : ℝ) / (ε / 2))
+  refine ⟨max M N, ?_⟩
+  intro F _ _ _ hq
+  have qpos : 0 < Nat.card F := Nat.card_pos
+  have qpos' : (0 : ℝ) < Nat.card F := by exact_mod_cast qpos
+  have large : (C : ℝ) / (ε / 2) ≤ Nat.card F :=
+    hN.le.trans (by exact_mod_cast (le_max_right M N).trans hq)
+  have small : (C : ℝ) / Nat.card F ≤ ε / 2 := by
+    exact (div_le_iff₀ qpos').mpr (by simpa [mul_comm] using (div_le_iff₀ (half_pos hε)).mp large)
+  have cmp := (normalized_count_difference_le qpos (hC F).1 (hC F).2).trans small
+  have model := hM F ((le_max_left M N).trans hq)
+  exact (abs_sub_le _ _ _).trans ((add_le_add cmp model).trans (by linarith))
+
+end ProfiniteDomain.PointBounds
+
+#print axioms ProfiniteDomain.PointBounds.finrank_one_of_geometrically_integral_finite
+#print axioms ProfiniteDomain.PointBounds.zeroDimensionalGeometricPointEquiv
+#print axioms ProfiniteDomain.PointBounds.natCard_points_of_geometrically_integral_dim_zero
+#print axioms ProfiniteDomain.PointBounds.natCard_points_of_domain_dim_zero
+#print axioms ProfiniteDomain.PointBounds.normalized_count_difference_le
+#print axioms ProfiniteDomain.PointBounds.point_threshold_of_common_principal_open
