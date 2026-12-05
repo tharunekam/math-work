@@ -1,0 +1,89 @@
+name: Preserve the three accepted W246 checker archives and isolate the rejected alternative
+on:
+  push:
+    branches: [research/math-fleet/w246]
+    paths: [.github/workflows/w246-original-checker-archives.yml]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: research/math-fleet/workers/w246
+      - name: Validate the four immutable archives against their published digests and task identities
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w246
+          mkdir -p immutable
+          while read -r label id sha; do
+            mkdir -p "immutable/$label"
+            curl -fsSL --retry 3 --max-time 90 -H "Authorization: Bearer $GH_TOKEN" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" -o "immutable/$label/original.zip"
+            printf '%s  %s\n' "$sha" "immutable/$label/original.zip" | sha256sum -c -
+            LABEL="$label" python3 - <<'PY'
+          import hashlib,json,os,pathlib,zipfile
+          label=os.environ["LABEL"]
+          worker=pathlib.Path("research/math-fleet/workers/w246")
+          out=pathlib.Path("immutable")/label
+          with zipfile.ZipFile(out/"original.zip") as archive:
+              names=archive.namelist()
+              assert len(names)==len(set(names))
+              checks={}
+              for line in archive.read("SHA256SUMS").decode().splitlines():
+                  digest,name=line.split(maxsplit=1)
+                  name=name.lstrip("*").removeprefix("./")
+                  assert name not in checks and hashlib.sha256(archive.read(name)).hexdigest()==digest
+                  checks[name]=digest
+              assert "verdict.json" in checks and "checker.exit" in checks
+              raw=archive.read("verdict.json")
+              verdict=json.loads(raw)
+              rc=int(archive.read("checker.exit"))
+              if label=="direct-failed":
+                  assert verdict["file"]=="proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H3.R1.H2.lean" and verdict["verdict"]!="accepted" and rc!=0
+                  (out/"verdict.json").write_bytes(raw)
+                  print("Rejected alternative diagnostics:",verdict.get("log",""), flush=True)
+              else:
+                  prior=worker/"verification"/"47518172137"/label
+                  expected=json.loads((prior/"receipt.json").read_bytes())
+                  assert raw==(prior/"verdict.json").read_bytes()
+                  assert verdict["ok"] and verdict["verdict"]=="accepted" and verdict["errors"]==[]
+                  assert verdict["file"]==expected["submission_path"] and rc==0
+                  assert archive.read("command.txt").decode().split()==expected["command"]
+                  assert expected["source_commit"] in archive.read("revisions.txt").decode()
+                  assert expected["source_sha256"] in archive.read("sources.sha256").decode()
+              meta={"members":checks,"verdict":verdict["verdict"],"file":verdict["file"],"exit":rc,
+                    "checker_stdout":archive.read("checker.stdout").decode(),
+                    "checker_stderr":archive.read("checker.stderr").decode()}
+              (out/"original-members.json").write_text(json.dumps(meta,indent=2)+"\n")
+          PY
+          done <<'ARCHIVES'
+          reduction 15932794570 77ddafb3019fe7fa8f81bd8fe0d5b00c8bf8ed4d2ec7f4552fd1a2995813618d
+          forced 15935110510 cd15140117ac1814c59c675e40f2f6f5973d84ae44ba0ed30b23d3a14725284a
+          positive 15934231867 a151e35ce57c9d85a4f935038a1fb1e1457f5a188ede9c568a2bcd8864320a84
+          direct-failed 15934483369 60fd4060e238fda5ce35b0bbc05689affebfda5c86c9c00c5eec6a3dd59da070
+          ARCHIVES
+      - name: Retain originals on the research worker
+        run: |
+          set -euo pipefail
+          branch=research/math-fleet/w246
+          dest=research/math-fleet/workers/w246/verification/official-originals
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch --depth=1 origin "refs/heads/$branch"
+            git reset --hard FETCH_HEAD
+            mkdir -p "$dest"
+            cp -R immutable/. "$dest/"
+            git add -- "$dest"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m 'Erdos107 W246: retain the three accepted original checker ZIPs and the rejected direct diagnostics'
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
