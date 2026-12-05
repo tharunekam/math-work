@@ -26,6 +26,7 @@ theorem mapped_nodup (n : Nat) (xs : List Nat) (h : xs.Nodup) (bounded : ∀ u�
       obtain ⟨y,hy,eq⟩ := List.mem_map.mp hx
       have h₁ := bounded x (by simp)
       have h₂ := bounded y (by simp [hy])
+      change n-y = n-x at eq
       have same : y=x := by omega
       exact notmem (same ▸ hy)
     · exact ih tail (fun y hy => bounded y (by simp [hy]))
@@ -60,7 +61,7 @@ theorem marked_fibonacci_shift {P B qs n u : Nat} {rows : List (Nat × Nat × Na
       have hor := fac 2 (p/2) he
       have two : p=2 := by omega
       simp [two,h2] at mark
-  exact ⟨hp2,fac,oddp,s,t,hs,ht,odd,by dsimp [p]; omega⟩
+  exact ⟨hp2,fac,oddp,s,t,hs,ht,odd,by omega⟩
 
 theorem prime_witnesses_of_layer {P B qs cap K n : Nat} {rows : List (Nat × Nat × Nat)}
     (h0 : P.testBit 0 = false) (h1 : P.testBit 1 = false) (h2 : P.testBit 2 = false)
