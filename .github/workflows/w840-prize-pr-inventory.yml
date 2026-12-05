@@ -1,0 +1,26 @@
+name: Identify existing upstream cash-prize submissions by exact changed paths
+on:
+  push:
+    branches: [research/math-fleet/w840]
+    paths: ['research/math-fleet/workers/w840/priority/prize-pr-inventory.py', '.github/workflows/w840-prize-pr-inventory.yml']
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  physical:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w840/priority
+          fetch-depth: 16
+      - name: Read the authenticated prior inventory and the latest completed census
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "math-work verification"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 -I -u research/math-fleet/workers/w840/priority/prize-pr-inventory.py
