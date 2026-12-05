@@ -1,6 +1,14 @@
 # Eight lifts over four directions cannot be pointwise transitive
 
-Fix a root O in a hypothetical (133,3,13) geometry. Four directions through O occur together in at most eight exterior planes. If eight occur, no group of automorphisms fixing O and each of the four directions can permute those eight planes transitively. The directions are fixed as sets of two nonroot endpoints, which may be interchanged. The assertion imposes no symmetry assumption on the original existence problem and leaves the asymmetric eight-plane case open.
+Fix a root O in a hypothetical (133,3,13) geometry. Four directions through O occur together in at most eight exterior planes. If eight occur, no group of automorphisms fixing O and each of the four directions can permute those eight planes transitively. The directions are fixed as sets of two nonroot endpoints, which may be interchanged. The upper bound of eight is attained by the asymmetric partial 133-point incidence geometry given below. Completing the full 133-point model is still open.
+
+## An asymmetric positive realization
+
+The labeled witness `eight-cap-witness.json` gives 106 root Steiner planes and all eight exterior Steiner planes on 133 points. All 66 directions occur among the root blocks, which cover 1590 of 2,145 direction pairs. The 114 prescribed physical STS(13) together have 2186 distinct physical lines and cover 6558 of 8,778 physical pairs. Every exterior line is already in a specified root plane. Every pair of prescribed planes meets in zero points, one point or an entire physical line.
+
+All eight exterior planes use directions 0–3, which form a cap. Their endpoint words are exactly 0000, 0011, 0101, 0110, 1001, 1010, 1100, and 1111 (viewed as the bit masks 0,3,5,6,9,10,12,15). Each of the six core pairs has four distinct third directions, one for each choice of physical endpoints. Each section uses six such third directions and three additional directions private to that section. This uses 52 directions across all eight exterior supports and 56 physical points. Among 28 pairs of exterior planes, the four pairs with complementary words are physically disjoint and share exactly four directions. The other 24 pairs meet on one physical line and share exactly five directions.
+
+The eight reference STS(13) templates here are chosen separately. Combining their projected triples first forces 118 root-block precursors. Compatible fusions and six-direction completions give 84 root blocks already supporting all eight signed sections. Additional compatible blocks give the displayed packing. Run `node verify-eight-cap.cjs` for the complete physical incidence check, or pass `--all-lines` to emit all 114 physical plane tables. This witness certifies local attainability of the eight-plane/four-direction upper bound without a transitivity assumption.
 
 ## The forced binary action
 
