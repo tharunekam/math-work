@@ -1,0 +1,3 @@
+import W19CountableExtension
+#print axioms W19CountableExtension.Good
+#print axioms W19CountableExtension.countable_of_extensions
