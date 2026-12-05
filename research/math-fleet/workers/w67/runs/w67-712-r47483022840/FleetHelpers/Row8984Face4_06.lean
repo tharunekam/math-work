@@ -1,0 +1,34 @@
+import FleetHelpers.Row8984BoundaryCore
+
+namespace FleetHelpers.Row8984.Face4_06
+set_option maxRecDepth 10000
+set_option maxHeartbeats 0
+
+def ray0 : I → I → ℤ :=
+  ![![0, 1, 0, 1, 0, 1], ![1, 0, 0, 1, 0, 1], ![1, 0, 1, 0, 0, 1], ![1, 0, 1, 1, 0, 0], ![1, 1, 0, 1, 0, 0], ![0, 0, 0, 0, 0, 0]]
+
+def ray1 : I → I → ℤ :=
+  ![![1, 1, 1, 2, 0, 1], ![1, 0, 0, 1, 0, 1], ![1, 0, 1, 0, 0, 1], ![1, 0, 1, 1, 0, 0], ![1, 1, 0, 1, 0, 0], ![0, 0, 0, 0, 0, 0]]
+
+theorem ok1 : Plain ray1 := plain_leaf _ (by decide +kernel)
+
+def ray2 : I → I → ℤ :=
+  ![![0, 1, 0, 1, 0, 1], ![1, 0, 0, 1, 0, 1], ![1, 0, 1, 0, 0, 1], ![1, 1, 1, 2, 0, 1], ![1, 1, 0, 1, 0, 0], ![0, 0, 0, 0, 0, 0]]
+
+def ray3 : I → I → ℤ :=
+  ![![1, 1, 1, 1, 0, 2], ![1, 0, 0, 1, 0, 1], ![1, 0, 1, 0, 0, 1], ![1, 1, 1, 2, 0, 1], ![1, 1, 0, 1, 0, 0], ![0, 0, 0, 0, 0, 0]]
+
+theorem ok3 : Plain ray3 := plain_leaf _ (by decide +kernel)
+
+def ray4 : I → I → ℤ :=
+  ![![0, 1, 0, 1, 0, 1], ![1, 0, 0, 1, 0, 1], ![1, 1, 1, 1, 0, 2], ![1, 1, 1, 2, 0, 1], ![1, 1, 0, 1, 0, 0], ![0, 0, 0, 0, 0, 0]]
+
+theorem ok4 : Plain ray4 := plain_leaf _ (by decide +kernel)
+
+theorem ok2 : Plain ray2 :=
+  plain_split ray2 ray3 ray4 0 2 (by decide) (by decide +kernel) (by decide +kernel) ok3 ok4
+
+theorem ok0 : Plain ray0 :=
+  plain_split ray0 ray1 ray2 0 3 (by decide) (by decide +kernel) (by decide +kernel) ok1 ok2
+
+end FleetHelpers.Row8984.Face4_06
