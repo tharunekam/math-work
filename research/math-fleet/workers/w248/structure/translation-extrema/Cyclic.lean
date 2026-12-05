@@ -143,4 +143,54 @@ theorem consecutive_layers {α : Type} (xs : List α) (height : α → Int)
 
 #print axioms crossings_sub_eq_extrema
 
+
+/-- Directed translation edges whose endpoints both have height d. -/
+def flat (d x y : Int) : Int := if x = d ∧ y = d then 1 else 0
+
+private theorem weak_flux (d x y : Int) (lower : x - 1 ≤ y) (upper : y ≤ x + 1) :
+    rise d x y - fall d x y = below d x - below d y := by
+  unfold rise fall below
+  repeat' split <;> omega
+
+private theorem weak_outgoing (d x y : Int) (lower : x - 1 ≤ y) (upper : y ≤ x + 1) :
+    atHeight d x = rise d x y + fall (d-1) x y + flat d x y := by
+  unfold atHeight rise fall flat
+  repeat' split <;> omega
+
+/-- A cyclic 1-Lipschitz height profile, including odd cycles with horizontal
+edges, has an exact layer decomposition into two crossing counts and one flat count. -/
+theorem histogram_with_flats {α : Type} (xs : List α) (height : α → Int)
+    (next : α → α) (order : (xs.map next).Perm xs)
+    (step : ∀ x, height x - 1 ≤ height (next x) ∧ height (next x) ≤ height x + 1)
+    (d : Int) :
+    (xs.map (fun x => atHeight d (height x))).sum =
+      (xs.map (fun x => rise (d-1) (height x) (height (next x)))).sum +
+      (xs.map (fun x => rise d (height x) (height (next x)))).sum +
+      (xs.map (fun x => flat d (height x) (height (next x)))).sum := by
+  let r := fun k x => rise k (height x) (height (next x))
+  let f := fun k x => fall k (height x) (height (next x))
+  let b := fun x => below (d-1) (height x)
+  let p := fun x => flat d (height x) (height (next x))
+  have shift : total xs (fun x => b (next x)) = total xs b := by
+    simpa [total, List.map_map, Function.comp_def] using total_perm order b
+  have same : total xs (r (d-1)) = total xs (f (d-1)) := by
+    have a := total_sub xs (r (d-1)) (f (d-1))
+    have c := total_sub xs b (fun x => b (next x))
+    have e : total xs (fun x => r (d-1) x - f (d-1) x) =
+        total xs (fun x => b x - b (next x)) := by
+      apply congrArg (total xs)
+      funext x
+      exact weak_flux _ _ _ (step x).1 (step x).2
+    omega
+  have boundary : total xs (fun x => atHeight d (height x)) =
+      total xs (fun x => (r d x + f (d-1) x) + p x) := by
+    apply congrArg (total xs)
+    funext x
+    exact weak_outgoing _ _ _ (step x).1 (step x).2
+  rw [total_add, total_add] at boundary
+  change total xs _ = total xs (r (d-1)) + total xs (r d) + total xs p
+  omega
+
+#print axioms histogram_with_flats
+
 end MO515077.TranslationCycles
