@@ -114,4 +114,32 @@ theorem crossing_list_ge_degrees {n : ℕ} (P H : Finset (Finset (Fin n)))
   rw [supportList_pair, pairList]
   apply max_le <;> omega
 
+/-- The available list covers the entire degree of a crossing edge in the line graph. -/
+theorem crossing_list_ge_degree_sum_sub_two {n : ℕ} (P H : Finset (Finset (Fin n)))
+    (c : Finset (Fin n) → Fin n)
+    (pair : ∀ a ∈ P, a.card = 2) (large : ∀ a ∈ H, 3 ≤ a.card)
+    (linear : ∀ a ∈ P ∪ H, ∀ b ∈ P ∪ H, a ≠ b → (a ∩ b).card ≤ 1)
+    {B C : Finset (Fin n)} (hB : B ∈ H) (hC : C ∈ H)
+    (meetsB : ∀ a ∈ P, (a ∩ B).Nonempty) (meetsC : ∀ a ∈ P, (a ∩ C).Nonempty)
+    {u v : Fin n} (edge : {u,v} ∈ P) (uB : u ∈ B) (uC : u ∉ C) (vC : v ∈ C) (vB : v ∉ B) :
+    (P.filter fun a => u ∈ a).card + (P.filter fun a => v ∈ a).card - 2 ≤
+      (supportList H c {u,v}).card := by
+  classical
+  have ux := heavy_pair_incidence_at_blocker P H pair large linear hB uB
+  have vx := heavy_pair_incidence_at_blocker P H pair large linear hC vC
+  have du := pair_pencil_le_blocker P pair C meetsC uC
+  have dv := pair_pencil_le_blocker P pair B meetsB vB
+  have pu : 0 < (P.filter fun a => u ∈ a).card :=
+    card_pos.mpr ⟨{u,v}, mem_filter.mpr ⟨edge, by simp⟩⟩
+  have pv : 0 < (P.filter fun a => v ∈ a).card :=
+    card_pos.mpr ⟨{u,v}, mem_filter.mpr ⟨edge, by simp⟩⟩
+  have cu : (heavyColors H c u).card ≤ (H.filter fun a => u ∈ a).card := card_image_le
+  have cw : (heavyColors H c v).card ≤ (H.filter fun a => v ∈ a).card := card_image_le
+  have union := card_union_le (heavyColors H c u) (heavyColors H c v)
+  have total := card_sdiff_add_card_eq_card (subset_univ (heavyColors H c u ∪ heavyColors H c v))
+  simp only [card_univ, Fintype.card_fin] at total
+  rw [supportList_pair, pairList]
+  omega
+
+
 end W64.PairPalette
