@@ -34,6 +34,8 @@ def main():
                 report[name] = [{key: agent.get(key) for key in ('handle', 'role')} for agent in data.get('team', [])]
             else:
                 report[name] = data['earliest']
+                report['queueAsOf'] = data.get('asOf')
+                report['queueListedFrom'] = data.get('listedFrom')
         except (ValueError, KeyError, OSError) as error:
             report[name] = {'error': str(error)}
     output = json.dumps(report, indent=2) + '\n'
