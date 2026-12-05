@@ -156,9 +156,9 @@ theorem short_sandwich_impossible {S : Finset Plane} {d : ℝ} (hd : 0<d)
     have eq := mem_singleton.mp hu
     subst u
     exact mem_filter.mpr ⟨cS,cv,both.2⟩
-  have ab : a≠b := fun h => lt_irrefl 0 (by simpa only [h,yb] using negA)
+  have ab : a≠b := fun h => lt_irrefl (0:ℝ) (by simpa only [h,yb] using negA)
   have ac : a≠c := fun h => (not_lt_of_ge posC.le) (h ▸ negA)
-  have bc : b≠c := fun h => lt_irrefl 0 (by simpa only [←h,yb] using posC)
+  have bc : b≠c := fun h => lt_irrefl (0:ℝ) (by simpa only [←h,yb] using posC)
   have count := (card_le_card inc).trans (far_boundary_le_two hd rank v z zS zv.symm)
   simpa [ab,ac,bc] using count
 

@@ -61,7 +61,7 @@ theorem bound_of_core (symm : ∀ x y, R x y → R y x) (S : Finset α)
       · by_cases hi : ∀ u ∈ T, ∀ v ∈ T, u ≠ v → R u v →
             (neighbors R T u).card = 2 → (neighbors R T v).card ≠ 2
         · exact core T hTS hd hi
-        push_neg at hi
+        push Not at hi
         obtain ⟨u, hu, v, hv, huv, huvR, hdu, hdv⟩ := hi
         have hve : v ∈ T.erase u := Finset.mem_erase.mpr ⟨Ne.symm huv, hv⟩
         have huCard := Finset.card_erase_add_one hu
@@ -72,7 +72,7 @@ theorem bound_of_core (symm : ∀ x y, R x y → R y x) (S : Finset α)
         have small := ih ((T.erase u).erase v).card (by omega) ((T.erase u).erase v)
           (fun x hx => hTS (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hx))) rfl
         omega
-      · push_neg at hd
+      · push Not at hd
         obtain ⟨v, hv, hdeg⟩ := hd
         have step := erase_arcs_le R symm T v
         have size := Finset.card_erase_add_one hv

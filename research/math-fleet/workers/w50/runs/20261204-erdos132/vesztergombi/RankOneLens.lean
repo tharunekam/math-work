@@ -2,11 +2,13 @@ import Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional
 import Mathlib.Geometry.Euclidean.PerpBisector
 import Mathlib.Geometry.Euclidean.Triangle
 import Mathlib.Analysis.InnerProductSpace.PiL2
-import Mathlib.Tactic
+import Mathlib.Analysis.Normed.Affine.Convex
+import Mathlib.Analysis.Convex.Between
+import Mathlib.Tactic.Linarith
 
 namespace Erdos132.RankOneLens
 open AffineSubspace EuclideanGeometry Module
-open scoped Classical
+open scoped Classical EuclideanSpace
 
 abbrev Plane := EuclideanSpace ℝ (Fin 2)
 
@@ -30,7 +32,7 @@ theorem centers_collinear {p a x y : Plane} (hxy : x ≠ y)
     dsimp [B]
     rw [direction_perpBisector]
     exact Submodule.finrank_orthogonal_span_singleton (n := 1) (vsub_ne_zero.mpr hxy.symm)
-  exact (collinear_iff_finrank_le_one ℝ).mpr (bound.trans one.le)
+  exact collinear_iff_finrank_le_one.mpr (bound.trans one.le)
 
 /-- If p sees two sites at the shorter radius d and a sees both at the longer
 radius D, the two short-diagonal bounds force p inside the triangle a,x,y. -/
