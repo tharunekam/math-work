@@ -1,35 +1,43 @@
 {
   "base": "google-deepmind/formal-conjectures@9097e2f90e66d2f6244209cb1c07f7120d17ec53",
   "upstream": "lefttosolve2/open-math-agents@b23e288fd2c864868bba6ea8c86c6627b1c3b482:statements/erdos-132.lean",
-  "lean": "Lean v4.33.1",
+  "lean": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
   "module_results": [
     {
       "module": "TwoFieldLoci",
       "sha256": "46bab37edeff76a603f2dbb1808128f419c869ae5fd6d308cb19f1fd53c47248",
       "command": "bash check.sh -o TwoFieldLoci.olean TwoFieldLoci.lean",
       "exit_code": 0,
-      "stdout": "'Erdos132.TwoFieldLoci.line_locus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldLoci.circle_locus' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "stdout": "'Erdos132.TwoFieldLoci.line_locus' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldLoci.circle_locus' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "40248a3e8c718f867589cb322bf702cb7ca2ab0d",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoFieldLoci.lean"
     },
     {
       "module": "IndependentFieldPins",
       "sha256": "48b14be13262db91a776edd95dfcffd7d912bade854c0865064ad10c0ffee551",
       "command": "bash check.sh -o IndependentFieldPins.olean IndependentFieldPins.lean",
       "exit_code": 0,
-      "stdout": "'Erdos132.IndependentFieldPins.pin_injective_mod_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.IndependentFieldPins.scaled_pin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "stdout": "'Erdos132.IndependentFieldPins.pin_injective_mod_field' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.IndependentFieldPins.scaled_pin_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "40248a3e8c718f867589cb322bf702cb7ca2ab0d",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/IndependentFieldPins.lean"
     },
     {
       "module": "TwoFieldRadii",
       "sha256": "c9bca986adcd3b3d46e2c234c42ee47c9e77d74bb67571fce45ee38e3f39b333",
       "command": "bash check.sh -o TwoFieldRadii.olean TwoFieldRadii.lean",
       "exit_code": 0,
-      "stdout": "TwoFieldRadii.lean:22:26: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nTwoFieldRadii.lean:22:26: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'Erdos132.TwoFieldRadii.external_rare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldRadii.good_pin_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "stdout": "TwoFieldRadii.lean:22:26: warning: Unused tactic linter: `ring` does nothing\n\nNote: This linter can be disabled with `set_option linter.unusedTactic false`\nTwoFieldRadii.lean:22:26: warning: this tactic is never executed\n\nNote: This linter can be disabled with `set_option linter.unreachableTactic false`\n'Erdos132.TwoFieldRadii.external_rare' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldRadii.good_pin_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "40248a3e8c718f867589cb322bf702cb7ca2ab0d",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoFieldRadii.lean"
     },
     {
       "module": "TwoFieldBound",
       "sha256": "5692f5d738480d946f725bf10606efc44eb0b3bb74abfe79222f74b6a11b7497",
       "command": "bash check.sh -o TwoFieldBound.olean TwoFieldBound.lean",
       "exit_code": 0,
-      "stdout": "'Erdos132.TwoFieldBound.two_copy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldBound.secondary_chords_of_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      "stdout": "'Erdos132.TwoFieldBound.two_copy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Erdos132.TwoFieldBound.secondary_chords_of_similarity' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+      "commit": "40248a3e8c718f867589cb322bf702cb7ca2ab0d",
+      "source_path": "research/math-fleet/workers/w50/runs/20261204-erdos132/incidence/TwoFieldBound.lean"
     }
   ],
   "local_statement": {
@@ -45,5 +53,9 @@
       "import Mathlib.Order.Filter.AtTopBot.Basic"
     ],
     "canonicalization": "Only the import header is narrowed for the local check. Full upstream imports are checked by the separately queued hosted gate."
-  }
+  },
+  "source_commit": "40248a3e8c718f867589cb322bf702cb7ca2ab0d",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "executable": "/workspace/scratch/09373218be96/lean-audit/installed-lean-4.33.1/bin/lean",
+  "command_pattern": "The check.sh wrapper executes <executable> -j1 -o <module>.olean <module>.lean from the source directory. LEAN_PATH starts with that directory followed by formal-conjectures/.lake/build/lib/lean and the .lake/build/lib/lean directory of each pinned package."
 }
