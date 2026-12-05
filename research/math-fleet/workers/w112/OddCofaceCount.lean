@@ -58,7 +58,7 @@ theorem eraseCofaceIncidences {n m : ℕ} (M : Finset (Finset (Fin m)))
       intro s _
       split <;> simp_all
 
-private theorem oddNeighbor {n m : ℕ} (M : Finset (Finset (Fin m)))
+theorem oddNeighbor {n m : ℕ} (M : Finset (Finset (Fin m)))
     (hM : ∀ s ∈ M, s.card = n) {t : Finset (Fin m)} (ht : t ∈ oddCofaces n M)
     (w : Fin m) (hw : w ∉ t) :
     ∃ q ∈ oddCofaces n M, w ∈ q ∧ q ⊆ insert w t := by

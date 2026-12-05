@@ -90,7 +90,7 @@ theorem card_star {m n : ℕ} (r : Face m) (hr : r.card=n) : (star n r).card=m-n
       obtain ⟨ht,hrt⟩ := (Finset.mem_filter.mp h).2
       have lone : (t \ r).card=1 := by rw [Finset.card_sdiff_of_subset hrt,ht,hr]; omega
       obtain ⟨v,hv⟩ := Finset.card_eq_one.mp lone
-      have hm : v ∈ t \ r := hv ▸ Finset.mem_singleton_self _
+      have hm : v ∈ t \ r := by rw [hv]; exact Finset.mem_singleton_self _
       obtain ⟨hvt,hvr⟩ := Finset.mem_sdiff.mp hm
       refine Finset.mem_image.mpr ⟨v,Finset.mem_sdiff.mpr ⟨Finset.mem_univ _,hvr⟩,?_⟩
       apply Finset.eq_of_subset_of_card_le (Finset.insert_subset hvt hrt)
@@ -106,5 +106,85 @@ theorem card_star {m n : ℕ} (r : Face m) (hr : r.card=n) : (star n r).card=m-n
   · intro a ha b _ h
     have hb : a ∈ insert b r := h ▸ Finset.mem_insert_self _ _
     exact (Finset.mem_insert.mp hb).resolve_right (Finset.mem_sdiff.mp ha).2
+
+
+private theorem xor_count {α : Type*} [DecidableEq α] (A B : Finset α) :
+    ((A \ B) ∪ (B \ A)).card + 2*(A ∩ B).card = A.card+B.card := by
+  have dis : Disjoint (A \ B) (B \ A) := Finset.disjoint_left.mpr fun _ h k =>
+    (Finset.mem_sdiff.mp h).2 (Finset.mem_sdiff.mp k).1
+  have ha := Finset.card_sdiff_add_card_inter A B
+  have hb := Finset.card_sdiff_add_card_inter B A
+  rw [Finset.inter_comm B A] at hb
+  rw [Finset.card_union_of_disjoint dis]
+  omega
+
+private theorem xor_cancel {α : Type*} [DecidableEq α] (A B : Finset α) :
+    let C := (A \ B) ∪ (B \ A)
+    A = (B \ C) ∪ (C \ B) := by
+  dsimp only
+  ext x
+  simp only [Finset.mem_union, Finset.mem_sdiff]
+  tauto
+
+/-- A ridge missing at most one of its odd cofaces determines the first or
+second support shape. The two-star case includes the exact weight. -/
+theorem shape_of_near_star {m n : ℕ} (hk : 3 ≤ m-n) (W : Family m)
+    (deg : ∀ s ∈ W, s.card=n) (hn : (W112.oddCofaces n W).Nonempty)
+    (small : (W112.oddCofaces n W).card ≤ 2*(m-n)-2)
+    (r : Face m) (hr : r.card=n)
+    (near : m-n-1 ≤ (W112.oddCofaces n W ∩ star n r).card) :
+    (∃ s : Face m, s.card=n ∧ W112.oddCofaces n W=star n s) ∨
+    ∃ s t : Face m, s.card=n ∧ t.card=n ∧ s≠t ∧ (s ∪ t).card=n+1 ∧
+      (W112.oddCofaces n W).card=2*(m-n)-2 ∧
+      W112.oddCofaces n W=((star n s \ star n t) ∪ (star n t \ star n s)) := by
+  classical
+  let O := W112.oddCofaces n W
+  let P := W112.oddCofaces n (toggle W r)
+  have cancel : O=(star n r \ P) ∪ (P \ star n r) := by
+    change O=(star n r \ W112.oddCofaces n (toggle W r)) ∪
+      (W112.oddCofaces n (toggle W r) \ star n r)
+    rw [toggle_cofaces]
+    exact xor_cancel O (star n r)
+  by_cases emp : P=∅
+  · left; refine ⟨r,hr,?_⟩; simpa only [emp,Finset.sdiff_empty,Finset.empty_sdiff,
+      Finset.union_empty] using cancel
+  have hxor : P.card+2*(O ∩ star n r).card=O.card+(m-n) := by
+    change (W112.oddCofaces n (toggle W r)).card+_= _
+    rw [toggle_cofaces,←card_star r hr]
+    exact xor_count O (star n r)
+  change m-n-1 ≤ (O ∩ star n r).card at near
+  change O.card ≤ 2*(m-n)-2 at small
+  have low := W112.oddCofaceCount (toggle W r) (toggle_degree W deg r hr)
+    (Finset.nonempty_iff_ne_empty.mpr emp)
+  change m-n ≤ P.card at low
+  have eq : P.card=m-n := by omega
+  obtain ⟨s,hs,hstar⟩ := W112.oddCofaceMinimumStar (toggle W r) (toggle_degree W deg r hr)
+    (by omega : 2 ≤ m-n) eq
+  change P=star n s at hstar
+  rw [hstar] at cancel
+  have hrs : r ≠ s := by
+    rintro rfl
+    have empty : O=∅ := by simpa using cancel
+    exact hn.ne_empty empty
+  have count := xor_count (star n r) (star n s)
+  rw [←cancel,card_star r hr,card_star s hs] at count
+  have pos : 0 < (star n r ∩ star n s).card := by omega
+  obtain ⟨t,ht⟩ := Finset.card_pos.mp pos
+  obtain ⟨htr,hts⟩ := Finset.mem_inter.mp ht
+  obtain ⟨htc,hrt⟩ := (Finset.mem_filter.mp htr).2
+  have hst := (Finset.mem_filter.mp hts).2.2
+  have hu := union_eq_common hr hs hrs htc hrt hst
+  have only : star n r ∩ star n s = {t} := by
+    ext u
+    constructor
+    · intro h
+      obtain ⟨hur,hus⟩ := Finset.mem_inter.mp h
+      obtain ⟨huc,hru⟩ := (Finset.mem_filter.mp hur).2
+      have hsu := (Finset.mem_filter.mp hus).2.2
+      exact Finset.mem_singleton.mpr ((union_eq_common hr hs hrs huc hru hsu).symm.trans hu)
+    · intro h
+      simpa only [Finset.mem_singleton.mp h] using ht
+  rw [only,Finset.card_singleton] at count
+  exact Or.inr ⟨r,s,hr,hs,hrs,by rw [hu,htc],by omega,cancel⟩
 
 end W112.BinarySecondWeight
