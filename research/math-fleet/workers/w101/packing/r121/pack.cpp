@@ -6,12 +6,14 @@
 #include <iostream>
 #include <numeric>
 #include <set>
+#include <string>
 #include <vector>
 
 struct Tile { int label, x, y, width, height; };
 class Solver {
     static constexpr int bound = 256;
     int side;
+    bool domino;
     std::vector<int> tiles;
     std::array<int, bound> floor{};
     std::vector<Tile> witness;
@@ -27,7 +29,8 @@ class Solver {
         std::bitset<bound + 1> attainable(1);
         for (auto mask=unused; mask; mask&=mask-1) {
             int k=tiles[__builtin_ctzll(mask)];
-            attainable |= (attainable<<k) | (attainable<<(k+1));
+            const int long_side = domino ? 2 * k : k + 1;
+            attainable |= (attainable<<k) | (attainable<<long_side);
         }
         std::bitset<bound+1> levels;
         int xbest=-1, wbest=side+1, hbest=-1;
@@ -55,7 +58,8 @@ class Solver {
         for(auto mask=unused;mask;mask&=mask-1) {
             int i=__builtin_ctzll(mask),k=tiles[i];
             for(int rot=0;rot<2;++rot) {
-                int w=k+rot,h=k+1-rot;
+                const int long_side = domino ? 2 * k : k + 1;
+                int w=rot?long_side:k,h=rot?k:long_side;
                 if (w>wbest || h>side-hbest || !attainable[wbest-w])continue;
                 // Transposition takes either orientation to the other at the initial corner.
                 if(witness.empty() && rot)continue;
@@ -70,12 +74,12 @@ class Solver {
         return false;
     }
 public:
-    Solver(int s, std::uint64_t b, std::vector<int> v): side(s), tiles(std::move(v)), budget(b) {}
+    Solver(int s, std::uint64_t b, std::vector<int> v, bool paired = false): side(s), domino(paired), tiles(std::move(v)), budget(b) {}
     int run() {
         if(side<1 || side>bound || tiles.empty() || tiles.size()>63) return 2;
         std::sort(tiles.begin(),tiles.end(),std::greater<int>());
         long long area=0;
-        for(int k:tiles){ if(k<=0 || k>=side)return 2;area+=1LL*k*(k+1); }
+        for(int k:tiles){ if(k<=0 || k>=side)return 2;area+=1LL*k*(domino?2*k:k+1); }
         if(std::adjacent_find(tiles.begin(),tiles.end())!=tiles.end() || area!=1LL*side*side)return 2;
         bool result=search((1ULL<<tiles.size())-1);
         std::cout<<(result?"WITNESS":capped?"UNKNOWN":"EXHAUSTED")<<" "<<nodes<<"\n";
@@ -84,8 +88,10 @@ public:
     }
 };
 int main(int argc,char** argv){
-    if(argc<4)return 2;
+    bool paired = argc>1 && std::string(argv[1])=="--domino";
+    const int pos = paired ? 2 : 1;
+    if(argc<pos+3)return 2;
     std::vector<int> labels;
-    for(int i=3;i<argc;++i)labels.push_back(std::atoi(argv[i]));
-    return Solver(std::atoi(argv[1]),std::strtoull(argv[2],nullptr,10),std::move(labels)).run();
+    for(int i=pos+2;i<argc;++i)labels.push_back(std::atoi(argv[i]));
+    return Solver(std::atoi(argv[pos]),std::strtoull(argv[pos+1],nullptr,10),std::move(labels),paired).run();
 }
