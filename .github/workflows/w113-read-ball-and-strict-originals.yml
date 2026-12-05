@@ -1,0 +1,84 @@
+name: W113 read the original four-selector and strict-ray diagnostic archives
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths: [.github/workflows/w113-read-ball-and-strict-originals.yml]
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: w113-native-diagnostics-15951869163-15951611399
+  cancel-in-progress: false
+jobs:
+  evidence:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: reader
+          ref: d3a59ff78a54137bc9a0ed6469f8772c728a6833
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/checks/original-readback/read_ball_strict.py
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: ball
+          ref: 24f1f76dd682a6d45218441122462e57680a317d
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/original-ball-request.json
+            /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/FourBallKernels.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/FourBallSelectors.lean
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+            /research/math-fleet/workers/w113/notes/vega-local-envelope/TransferPolytope.lean
+            /research/math-fleet/workers/w113/transport/convex/BilinearTransfer.lean
+            /research/math-fleet/workers/w113/transport/convex/GraphBilinearTransfer.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/BallRealBounds.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/BallTransport.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/UniformBallWhole.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/UniformBallRegistered.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: strict
+          ref: 7f36b792b8085838ebfe16231a2af46802cb8a72
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w113/notes/vega-uniform/registered-ray-request.json
+            /research/math-fleet/workers/w113/notes/vega-deletions/ThreeColors.lean
+            /research/math-fleet/workers/w113/transport/Transport.lean
+            /research/math-fleet/workers/w113/transport/anchors/AnchorRadius.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/ColumnEmbeddings.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/CoreIndependentArc.lean
+            /research/math-fleet/workers/w113/notes/vega-deletions/FullIndependenceNumber.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C5Polynomial.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/C00BoundaryLower.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00RayAdmissible.lean
+            /research/math-fleet/workers/w113/notes/c00-sharpness/C00RegisteredAdmission.lean
+            /research/math-fleet/workers/w113/uniform/ray-upper/RayUpper.lean
+            /research/math-fleet/workers/w113/notes/vega-uniform/RaySharpness.lean
+      - name: Verify each original module, object and complete diagnostic
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo 'da699cd979cb3d8241d51c74c4f0189b725f0041d5e423b4a467573e77af1f76  reader/research/math-fleet/workers/w113/checks/original-readback/read_ball_strict.py' | sha256sum --check -
+          python3 -S -m py_compile reader/research/math-fleet/workers/w113/checks/original-readback/read_ball_strict.py
+          python3 -S reader/research/math-fleet/workers/w113/checks/original-readback/read_ball_strict.py
+      - name: Retain exact archives, code, native logs, and member hashes
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-authenticated-ball-strict-originals-${{ github.sha }}
+          path: ${{ runner.temp }}/original-ball-strict/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Register the authenticated originals on W113
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -S reader/research/math-fleet/workers/w113/checks/original-readback/read_ball_strict.py publish
