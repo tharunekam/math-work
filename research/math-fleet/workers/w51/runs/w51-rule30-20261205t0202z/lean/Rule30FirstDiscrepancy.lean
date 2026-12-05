@@ -96,4 +96,49 @@ theorem first_discrepancy (h r : ℕ) (hh : 5 ≤ h) (hr : r < 19) :
   rw [lhs, rhs, ← accurate (2^h+r) r hr, ← accurate r r hr, at_dyadic h r hh]
   exact table ⟨r,hr⟩
 
+/-- The first differing age depends only on the western offset modulo four. -/
+def mismatchAge (d : ℕ) : ℕ :=
+  if d % 2 = 1 then 3 else if d % 4 = 2 then 8 else 18
+
+private theorem mismatch_bound (d : ℕ) : mismatchAge d < 19 := by
+  unfold mismatchAge
+  split <;> first | decide | split <;> decide
+
+private theorem small_displacements : ∀ d : Fin 24, 0 < d.val → ∀ r : Fin 19,
+    r.val ≤ mismatchAge d.val →
+    ((front (d.val+r.val)).testBit r.val = (front r.val).testBit r.val ↔
+      r.val < mismatchAge d.val) := by
+  decide +kernel
+
+/-- For every western site, exactly the ages preceding `mismatchAge d` agree
+with the origin before the first difference. This includes the first occupied
+time at the western site as age zero. -/
+theorem western_first_discrepancy (d r : ℕ) (hd : 0 < d) (hr : r ≤ mismatchAge d) :
+    (Rule30.state (d+r) (-(d : ℤ)) = Rule30.centerColumn r ↔ r < mismatchAge d) := by
+  have hwidth : r < 19 := lt_of_le_of_lt hr (mismatch_bound d)
+  have lhs : Rule30.state (d+r) (-(d : ℤ)) = west r (d+r) := by
+    unfold west
+    congr 1 <;> omega
+  have rhs : Rule30.centerColumn r = west r r := by simp [Rule30.centerColumn, west]
+  rw [lhs, rhs, ← accurate (d+r) r hwidth, ← accurate r r hwidth]
+  by_cases small : d < 24
+  · exact small_displacements ⟨d,small⟩ hd ⟨r,hwidth⟩ hr
+  · let e := 20+d%4
+    have he : 0 < e := by dsimp [e]; omega
+    have he' : e < 24 := by dsimp [e]; omega
+    have htwo : d%2 = e%2 := by dsimp [e]; omega
+    have hfour : d%4 = e%4 := by dsimp [e]; omega
+    have cut : mismatchAge d = mismatchAge e := by
+      unfold mismatchAge
+      rw [htwo, hfour]
+    have time : d+r = (e+r)+((d-20)/4)*4 := by dsimp [e]; omega
+    have ht : 20 ≤ e+r := by dsimp [e]; omega
+    rw [time, repeat_blocks (e+r) ((d-20)/4) ht, cut]
+    exact small_displacements ⟨e,he'⟩ he ⟨r,hwidth⟩ (cut ▸ hr)
+
+theorem every_western_trace_differs (d : ℕ) (hd : 0 < d) :
+    ∃ r < 19, Rule30.state (d+r) (-(d : ℤ)) ≠ Rule30.centerColumn r := by
+  refine ⟨mismatchAge d, mismatch_bound d, ?_⟩
+  exact fun h => (Nat.lt_irrefl _) ((western_first_discrepancy d _ hd (le_refl _)).mp h)
+
 end W51.FirstDiscrepancy
