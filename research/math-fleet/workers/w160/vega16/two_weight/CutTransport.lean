@@ -35,35 +35,44 @@ private theorem fill_between (lo hi : V → ℝ) (m : ℝ)
 private theorem increment_half (R : V → V → Prop) [DecidableRel R]
     (t f s : V → ℝ) (hf : ∀ x, 0 ≤ f x) (hft : ∀ x, f x ≤ t x)
     (hfs : ∀ x, f x ≤ s x) (hs : (∑ x, s x) = 1/2) :
-    energy R s ≤ energy R t + (1/2 - ∑ x, f x) := by
+    energy R s ≤ energy R t + (1/2 - ∑ x, f x) - (1/2 - ∑ x, f x)^2 := by
   have ha := energy_increment R hf hfs
   rw [hs] at ha
   have hb := energy_mono R hf hft
-  nlinarith [sq_nonneg (1/2 - ∑ x, f x)]
+  nlinarith
 
-/-- Trim each reference side separately. Fill the new first half between its
+/-- Trim the first reference side, then retain as much of the second as fits. Fill the new first half between its
 retained mass and the capacity left by the retained second half. This keeps
 all surviving reference mass on its original side. -/
 theorem transport (R : V → V → Prop) [DecidableRel R]
     (w u v : V → ℝ) (hw : ∀ x, 0 ≤ w x) (hu : ∀ x, 0 ≤ u x) (hv : ∀ x, 0 ≤ v x)
-    (hn : (∑ x, w x) = 1) (hum : (∑ x, u x) = 1/2) (hvm : (∑ x, v x) = 1/2)
-    (hdis : ∀ x, u x = 0 ∨ v x = 0) :
+    (hn : (∑ x, w x) = 1) (hum : (∑ x, u x) = 1/2) (hvm : (∑ x, v x) = 1/2) :
     ∃ s : V → ℝ, (∀ x, 0 ≤ s x ∧ s x ≤ w x) ∧ (∑ x, s x) = 1/2 ∧
       energy R s + energy R (fun x => w x - s x) ≤
-        energy R u + energy R v + (1 - ∑ x, min (u x + v x) (w x)) := by
+        energy R u + energy R v + (1 - ∑ x, min (u x + v x) (w x)) -
+          (1 - ∑ x, min (u x + v x) (w x))^2/2 := by
   let l (x : V) := min (u x) (w x)
-  let r (x : V) := min (v x) (w x)
+  let r (x : V) := min (v x) (w x - l x)
   have hl0 (x : V) : 0 ≤ l x := le_min (hu x) (hw x)
-  have hr0 (x : V) : 0 ≤ r x := le_min (hv x) (hw x)
+  have hr0 (x : V) : 0 ≤ r x := le_min (hv x) (sub_nonneg.mpr (min_le_right _ _))
   have retained (x : V) : l x + r x = min (u x + v x) (w x) := by
-    rcases hdis x with hz | hz <;> simp [l,r,hz,min_eq_left (hw x)]
+    by_cases h : u x ≤ w x
+    · by_cases h' : v x ≤ w x - u x
+      · have ha : u x + v x ≤ w x := by linarith
+        simp [r,l,min_eq_left h,min_eq_left h',min_eq_left ha]
+      · have ha : w x ≤ u x + v x := by linarith
+        have hv' : w x - u x ≤ v x := le_of_not_ge h'
+        simp [r,l,min_eq_left h,min_eq_right hv',min_eq_right ha] <;> ring
+    · have h' : w x ≤ u x := le_of_not_ge h
+      have ha : w x ≤ u x + v x := by linarith [hv x]
+      simp [r,l,min_eq_right h',min_eq_right (hv x),min_eq_right ha]
   have hle (x : V) : l x ≤ w x - r x := by
     have h := (retained x).le.trans (min_le_right _ _)
     linarith
   have hl : (∑ x, l x) ≤ 1/2 :=
     (Finset.sum_le_sum fun x _ => (min_le_left (u x) (w x))).trans hum.le
   have hr : (∑ x, r x) ≤ 1/2 :=
-    (Finset.sum_le_sum fun x _ => (min_le_left (v x) (w x))).trans hvm.le
+    (Finset.sum_le_sum fun x _ => (min_le_left (v x) (w x-l x))).trans hvm.le
   have hh : (1/2 : ℝ) ≤ ∑ x, (w x - r x) := by
     rw [Finset.sum_sub_distrib,hn]
     linarith
@@ -76,6 +85,7 @@ theorem transport (R : V → V → Prop) [DecidableRel R]
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl (fun x _ => retained x)
   refine ⟨s,fun x => ⟨(hl0 x).trans (hs x).1, ((hs x).2).trans (sub_le_self _ (hr0 x))⟩,hm,?_⟩
-  linarith
+  rw [← htotal]
+  nlinarith [sq_nonneg ((∑ x, l x) - ∑ x, r x)]
 
 end W160CutTransport
