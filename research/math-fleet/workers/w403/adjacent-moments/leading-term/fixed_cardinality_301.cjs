@@ -43,13 +43,17 @@ return {visited,max,open,hits,fallback,pending:work.map(([S,T,j])=>[S,T,j])}}
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
 const maximum=Number(process.argv[2]||301);
-if(![301,501,1001].includes(maximum))throw Error('Choose a published maximum.');
+if(!Number.isSafeInteger(maximum)||maximum<3||maximum>1001)throw Error('Maximum must be an integer from 3 to 1001.');
 const {eligible,cases}=leading(maximum);
+const receiptPath=__dirname+'/fixed-cardinality-'+maximum+'.json';
+const writeReceipt=process.argv.includes('--write');
 const rows=cases.map(([s,t,M,j])=>{
   let state=null;
   do { state=fast(s,t,M,j,10000,state); } while(state.pending.length);
+  if(state.open.length||state.hits.length)throw Error(JSON.stringify({s,t,M,j,open:state.open,hits:state.hits}));
   return [s,t,M,j,state.visited,state.max,state.fallback,state.open.length,state.hits.length];
 });
 const result={maximum_cardinality:maximum,eligible_cardinality_pairs:eligible,surviving_cardinality_pairs:new Set(cases.map(r=>r.slice(0,2).join(','))).size,nodes:rows.reduce((s,r)=>s+r[4],0),maximum_exponent_visited:Math.max(...rows.map(r=>r[5])),rows};
-assert.deepEqual(result,JSON.parse(fs.readFileSync(__dirname+'/fixed-cardinality-'+maximum+'.json','utf8')));
+if(writeReceipt)fs.writeFileSync(receiptPath,JSON.stringify(result)+'\n');
+else assert.deepEqual(result,JSON.parse(fs.readFileSync(receiptPath,'utf8')));
 console.log('Verified',rows.length,'cases and',result.nodes,'prefixes.');

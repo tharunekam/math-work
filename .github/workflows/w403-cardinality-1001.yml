@@ -1,0 +1,33 @@
+name: W403 exact cardinality proof through 1001
+on:
+  push:
+    branches: [research/math-fleet/w403]
+    paths: [.github/workflows/w403-cardinality-1001.yml]
+permissions:
+  contents: read
+concurrency:
+  group: w403-cardinality-1001
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    defaults:
+      run:
+        working-directory: research/math-fleet/workers/w403/adjacent-moments/leading-term
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: research/math-fleet/workers/w403/adjacent-moments/leading-term
+          persist-credentials: false
+      - name: Generate the bounded-cardinality proof
+        run: node fixed_cardinality_301.cjs 1001 --write
+      - name: Replay every prefix with full integer arithmetic
+        run: node direct_cardinality.cjs 1001 | tee direct-cardinality-1001.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w403-cardinality-1001
+          path: |
+            research/math-fleet/workers/w403/adjacent-moments/leading-term/fixed-cardinality-1001.json
+            research/math-fleet/workers/w403/adjacent-moments/leading-term/direct-cardinality-1001.log
