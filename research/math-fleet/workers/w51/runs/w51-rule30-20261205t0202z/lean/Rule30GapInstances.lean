@@ -12,6 +12,8 @@ agrees with the supplied reading.
 
 namespace W51.RankedMixture.Physical
 
+private theorem first_site (t : ℕ) : (take8 t).one = Rule30.state t 1 := rfl
+
 private def masked (t : ℕ) : Bool := Rule30.centerColumn t || (take8 t).one
 
 /-- Whether any of the first `n` physical observations disagreed with the mode. -/
@@ -81,6 +83,6 @@ theorem excludes_periodic_gaps (N p : ℕ) (gaps : ℕ → ℕ) (hp : 0 < p)
   have boundary : N + cut gaps (b+1) = (N + cut gaps b) + (6 + gaps b) := by
     change N + (cut gaps b + (6 + gaps b)) = (N + cut gaps b) + (6 + gaps b)
     omega
-  simpa only [row, boundary, masked] using block
+  simpa only [row, boundary, masked, first_site] using block
 
 end W51.RankedMixture.Physical

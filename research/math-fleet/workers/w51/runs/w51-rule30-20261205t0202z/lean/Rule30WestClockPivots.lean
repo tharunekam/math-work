@@ -86,4 +86,62 @@ theorem singleton_odd_pivot (a b : ℤ) (N M m : ℕ)
   odd_boundary_recovers_input (singleton_follows a N) (singleton_follows b M)
     0 m same boundary
 
+/-- Parity of white cells on the ray just beyond the propagating discrepancy. -/
+def whiteParity (x : Rows) (t : ℕ) : ℕ → Bool
+  | 0 => false
+  | k+1 => xor (whiteParity x t k) (!(x (t+k) (2*k+2)))
+
+private theorem changed_or {a b : Bool} (u v c : Bool) (h : a ≠ b) :
+    xor (xor u (a || c)) (xor v (b || c)) = xor (xor u v) (!c) := by
+  cases a <;> cases b <;> cases u <;> cases v <;> cases c <;> simp_all
+
+/-- One site inside the fastest discrepancy, the difference at an even boundary
+is exactly the parity of white cells on the adjacent ray. The left boundary
+starts equal and the initial disagreement is at site one. -/
+theorem even_boundary_parity {x y : Rows} (hx : Follows x) (hy : Follows y)
+    (t m : ℕ) (zero : x t 0 = y t 0) (one : x t 1 ≠ y t 1)
+    (same : ∀ j, 1 < j → j ≤ 2*m → x t j = y t j) :
+    xor (x (t+m) (2*m)) (y (t+m) (2*m)) = whiteParity x t m := by
+  have initial : Front x y t 1 (2*m) := ⟨one, same⟩
+  have all : ∀ k, 2*k ≤ 2*m →
+      xor (x (t+k) (2*k)) (y (t+k) (2*k)) = whiteParity x t k := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      change xor (x t 0) (y t 0) = false
+      rw [zero]
+      cases y t 0 <;> rfl
+    | succ k ih =>
+      intro limit
+      have edge := front_iter hx hy initial k (by omega)
+      have ne : x (t+k) (2*k+1) ≠ y (t+k) (2*k+1) := by
+        simpa only [Nat.add_comm 1 (2*k)] using edge.1
+      have eq : x (t+k) (2*k+2) = y (t+k) (2*k+2) :=
+        edge.2 _ (by omega) (by omega)
+      rw [show t+(k+1)=(t+k)+1 by omega, show 2*(k+1)=2*k+2 by omega,
+        hx (t+k) (2*k), hy (t+k) (2*k), ← eq, changed_or _ _ _ ne, ih (by omega)]
+  exact all m (Nat.le_refl _)
+
+private def interior8 (u j : ℕ) : Bool :=
+  if 1 ≤ j ∧ j < 8 then u.testBit (j-1) else false
+
+/-- An allowed move of a width-eight strip bounded by white cells at 0 and 8.
+The next bit at site one is the exterior input. -/
+def CompatibleEight (u v : ℕ) : Prop :=
+  ∀ j : Fin 7, interior8 v (j.val+2) =
+    xor (interior8 u j.val) (interior8 u (j.val+1) || interior8 u (j.val+2))
+
+instance (u v : ℕ) : Decidable (CompatibleEight u v) := by
+  unfold CompatibleEight
+  infer_instance
+
+/-- These two cycles start with the same word and choose opposite site-one
+bits at the next tick. The white boundary is preserved around both cycles. -/
+theorem width_eight_fork :
+    CompatibleEight 7 18 ∧ CompatibleEight 18 126 ∧ CompatibleEight 126 7 ∧
+    CompatibleEight 7 19 ∧ CompatibleEight 19 123 ∧ CompatibleEight 123 18 ∧
+    Nat.testBit 18 0 ≠ Nat.testBit 19 0 := by
+  decide
+
 end W51.WestClockPivots
