@@ -1,0 +1,54 @@
+{
+  "lean_source_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "reader_source_git_blob": "ea1c496adfecc77838bccf1e03165438df7ed4fc",
+  "reader_compile": "cc -std=c11 -O2 -I \"$LEAN_SYSROOT/include\" olean-axioms.c -L \"$LEAN_SYSROOT/lib/lean\" -Wl,-rpath,\"$LEAN_SYSROOT/lib/lean\" -lleanshared -o olean-axioms",
+  "reference_command": [
+    "lean-4.33.1-linux/bin/lean",
+    "-j1",
+    "-DElab.async=false",
+    "-DwarningAsError=true",
+    "AbiReference.lean"
+  ],
+  "reference_source": "import FleetHelpers.FourteenPilotLeaf00\n#print axioms FleetHelpers.FourteenPilot.v0\n#print axioms FleetHelpers.DegreeCertificate.degreeCount_eq_present\n#print axioms FleetHelpers.DegreeCertificate.degreeRow_eval\n#print axioms FleetHelpers.DegreeCertificate.holds_if_unlisted\n#print axioms FleetHelpers.DegreeCertificate.forced_link\n",
+  "reference_output": "'FleetHelpers.FourteenPilot.v0' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.DegreeCertificate.degreeCount_eq_present' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.DegreeCertificate.degreeRow_eval' depends on axioms: [propext, Quot.sound]\n'FleetHelpers.DegreeCertificate.holds_if_unlisted' depends on axioms: [propext, Classical.choice, Quot.sound]\n'FleetHelpers.DegreeCertificate.forced_link' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+  "reference_exit": 0,
+  "native_reads": [
+    {
+      "command": [
+        "./olean-axioms",
+        "build/FleetHelpers/DegreeCertificate.olean",
+        "FleetHelpers.DegreeCertificate.degreeCount_eq_present",
+        "FleetHelpers.DegreeCertificate.degreeRow_eval",
+        "FleetHelpers.DegreeCertificate.holds_if_unlisted",
+        "FleetHelpers.DegreeCertificate.forced_link"
+      ],
+      "output": "FleetHelpers.DegreeCertificate.degreeCount_eq_present #[propext, Quot.sound]\nFleetHelpers.DegreeCertificate.degreeRow_eval #[propext, Quot.sound]\nFleetHelpers.DegreeCertificate.holds_if_unlisted #[propext, Classical.choice, Quot.sound]\nFleetHelpers.DegreeCertificate.forced_link #[propext, Classical.choice, Quot.sound]\n",
+      "exit": 0,
+      "elapsed_s": 0.041,
+      "peak_rss_kib": 20436
+    },
+    {
+      "command": [
+        "./olean-axioms",
+        "build/FleetHelpers/FourteenPilotLeaf00.olean",
+        "FleetHelpers.FourteenPilot.v0"
+      ],
+      "output": "FleetHelpers.FourteenPilot.v0 #[propext, Quot.sound]\n",
+      "exit": 0,
+      "elapsed_s": 0.065,
+      "peak_rss_kib": 20020
+    }
+  ],
+  "absent_declaration_test": {
+    "command": [
+      "./olean-axioms",
+      "build/FleetHelpers/FourteenPilotLeaf00.olean",
+      "FleetHelpers.FourteenPilot.absent"
+    ],
+    "output": "",
+    "exit": 9,
+    "elapsed_s": 0.036,
+    "peak_rss_kib": 20040
+  },
+  "method": "The native reader loads only one OLean through the official 4.33.1 l_Lean_readModuleData and confirms the requested declarations are present. It reports the exported transitive axiom field. This is a metadata readback and does not run the proof checker."
+}
