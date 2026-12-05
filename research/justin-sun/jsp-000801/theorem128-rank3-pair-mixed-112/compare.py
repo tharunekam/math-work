@@ -1,11 +1,29 @@
-import re,sys,collections,hashlib
+import re,sys,collections,hashlib,math
 from pathlib import Path
-a,b=(Path(x).read_text().splitlines() for x in sys.argv[1:])
+from itertools import product
+K=int(sys.argv[1]); assert K in (2,4,6,8,10,12)
+a,b=(Path(x).read_text().splitlines() for x in sys.argv[2:])
 clean=lambda l: re.sub(r' nodes=\d+','',l)
-assert len(a)==len(b)==1041
 assert [clean(l) for l in a]==[clean(l) for l in b]
-assert len({tuple(l.split()[:4]) for l in a})==1041
-counts=collections.Counter(l.split()[-1] for l in a)
-assert counts=={'degenerate':41,'complement':88,'covered':25,'graph=excluded':865,'hit=0':22},counts
+rows={tuple(map(int,l.split()[:4])):l.split()[-1] for l in a}
+assert len(rows)==len(a)
+counts=collections.Counter(rows.values())
+assert set(counts)<= ({'degenerate','complement','covered','coveredEqual','covered111','graph=excluded','hit=0','hit=1'} | {f'covered{k}' for k in range(1,12,2)} | {f'covered13-{k}' for k in range(2,13,2)} | {f'covered23-{k}' for k in range(1,12,2)}),counts
+inventory=set(); complements=set()
+bounds=(12+3*K,6,9,3)
+for z in product(range(bounds[0]+1),range(-6,7),range(-9,10),range(4)):
+    if math.gcd(*z)!=1 or next(x for x in z if x)<0 or sum(z)%2: continue
+    gmax=min(m//abs(x) for x,m in zip(z,bounds) if x)
+    for g in range(1,gmax+1):
+        for u in range(-3,4):
+            t=g*z[0]+K*u; v=g*z[1]+u; w=g*z[2]+2*u
+            if abs(t)<=12 and abs(v)<=3 and abs(w)<=3:
+                inventory.add(z)
+                if t==0: complements.add(z)
+assert set(rows)==inventory,(len(rows),len(inventory))
+for z,verdict in rows.items():
+    if verdict!='degenerate': assert (verdict=='complement')==(z in complements),(z,verdict)
 print(dict(sorted(counts.items())))
-for x in sys.argv[1:]: print(hashlib.sha256(Path(x).read_bytes()).hexdigest(),x)
+print('Independent inventory and complementary classifications checked:',len(inventory),len(complements))
+for x in sys.argv[2:]: print(hashlib.sha256(Path(x).read_bytes()).hexdigest(),x)
+assert counts['hit=1']==0,counts
