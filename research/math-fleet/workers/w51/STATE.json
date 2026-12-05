@@ -10,7 +10,7 @@
   "root_pr": null,
   "publication_ready": false,
   "current_run_path": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z",
-  "as_of": "2026-12-05 11:37:07 UTC",
+  "as_of": "2026-12-05 11:44:57 UTC",
   "ownership": {
     "registry": "agent-operations",
     "generation": 5,
@@ -56,30 +56,31 @@
     "root_proved": false
   },
   "latest_compilation": {
-    "run": 47508876544,
-    "job": 145639311077,
-    "source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
-    "artifact": 15930607869,
-    "digest": "sha256:5b0bbdfe9f8d293c536969ae553d12faf092f76ca5231aacc1af4d9cb4c7f74b",
+    "run": 47510238497,
+    "job": 145643586608,
+    "artifact": 15930996149,
+    "source_commit": "fc11ee8dd79ab1cb516abe0f2bf0979b14e8e976",
+    "digest": "sha256:48d96ae79b9362e676355f2ac7c1ec410acf841bdb31f80e0d8aae002a749463",
     "passed": false,
     "verified_modules": 61,
     "declarations": 228,
-    "total_modules": 64,
+    "total_modules": 66,
     "errors": [
       "Rule30FactorialScales",
       "Rule30FirstDiscrepancy",
-      "Rule30EasternOddScales"
+      "Rule30EasternOddScales",
+      "Rule30TraceRecognition",
+      "Rule30MirrorFirst"
     ],
     "warnings": {
       "Rule30FirstDiscrepancy": 9
     },
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47508876544/receipt.json",
-    "receipt_source": "Exact original Actions artifact and independently byte-matched job output",
     "original_zip_replayed": true,
-    "original_zip_bytes": 322328,
-    "independently_matched_source_blobs": 64,
-    "root_proved": false,
-    "scope": "Fixed western anchors, frozen correction, four erasures, and the eastern first-arrival classification compile cleanly. Three later modules required repairs."
+    "original_zip_bytes": 333147,
+    "receipt_exact_byte_match": true,
+    "independently_matched_source_blobs": 66,
+    "scope": "This pre-repair run introduced the signed and mirror modules. Their imports were blocked by the same three compiler diagnostics fixed in 91a8520f; no direct diagnostic for either new module was produced.",
+    "root_proved": false
   },
   "open_obligation": "Given every onset N and period p>0, prove the existence of a nonzero reconstructed initial bit at some positive depth d≥N. Tested finite windows and a reduction to that condition do not discharge the universal goal.",
   "original_lane": "research/math-fleet/workers/w51/runs/w51-rule30-20261204t2218z",
@@ -146,30 +147,30 @@
     }
   },
   "previous_compilation": {
-    "run": 47506532049,
-    "job": 145631960879,
-    "source_commit": "e4569ccdca58942c7808a90c2bde0d43ed34b41d",
-    "artifact": 15928659629,
-    "digest": "sha256:0262df764f5c0e8f14fda659f8cd3ea94873e046510ea59c78a03a938251b448",
+    "run": 47508876544,
+    "job": 145639311077,
+    "source_commit": "c8893946349c9133ce85b4752872ab088d8e1515",
+    "artifact": 15930607869,
+    "digest": "sha256:5b0bbdfe9f8d293c536969ae553d12faf092f76ca5231aacc1af4d9cb4c7f74b",
     "passed": false,
-    "verified_modules": 57,
-    "declarations": 205,
-    "total_modules": 62,
+    "verified_modules": 61,
+    "declarations": 228,
+    "total_modules": 64,
     "errors": [
-      "Rule30FixedWestAnchors",
-      "Rule30FrozenCorrection",
-      "Rule30FourErasures",
       "Rule30FactorialScales",
-      "Rule30FirstDiscrepancy"
+      "Rule30FirstDiscrepancy",
+      "Rule30EasternOddScales"
     ],
     "warnings": {
-      "Rule30FrozenCorrection": 1
+      "Rule30FirstDiscrepancy": 9
     },
-    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47506532049/receipt.json",
-    "receipt_source": "Actions job log, with only per-line GitHub timestamps removed from the printed JSON",
-    "original_zip_replayed": false,
+    "receipt": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/verification/47508876544/receipt.json",
+    "receipt_source": "Exact original Actions artifact and independently byte-matched job output",
+    "original_zip_replayed": true,
+    "original_zip_bytes": 322328,
+    "independently_matched_source_blobs": 64,
     "root_proved": false,
-    "scope": "The two previously repaired primary diagnostics recurred. Only missing predecessor object files blocked FourErasures, FactorialScales, and FirstDiscrepancy."
+    "scope": "Fixed western anchors, frozen correction, four erasures, and the eastern first-arrival classification compile cleanly. Three later modules required repairs."
   },
   "new_verification_scope": {
     "kernel_verified": false,
@@ -205,7 +206,13 @@
     "problem_one": 443,
     "problem_one_partial_lean_verified": 441,
     "problem_one_partial_lean_unverified": 2,
-    "claimed_full_solutions": 0
+    "claimed_full_solutions": 0,
+    "prior_work_review": "research/math-fleet/workers/w51/runs/w51-rule30-20261205t0806z/PRIOR-WORK.md",
+    "registry_updated_at": "2026-12-05T11:38:40Z",
+    "exact_eastern_cube_precedent": "R30-20261103-84a42c",
+    "related_uniform_doubling": "R30-20261204-929a06",
+    "spatial_rigidity_precedent": "R30-20261201-8b4ba1",
+    "mirror_upper_bound_precedent": "R30-20261024-ad6cac"
   },
   "staged_candidate": {
     "status": "CANONICAL_RESEARCH_CHECK_PENDING",
