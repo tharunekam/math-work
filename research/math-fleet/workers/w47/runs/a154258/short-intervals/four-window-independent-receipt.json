@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-05T18:07:40Z",
+  "local_source_commit": "bc35cc64b48e1790d36625c0dd2cec3b4010eee5",
+  "kernel": {
+    "source": "FactorialBudget.lean",
+    "command": "lean --root=. -j1 -M 2500 -DautoImplicit=false -o FactorialBudget.olean FactorialBudget.lean",
+    "version": "Lean 4.33.1 (819816b2e0a3bf405af45ae5c7af2491d8f5bee6)",
+    "exit": 0,
+    "stdout": "'A154258.ShortIntervals.factorial_budget' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  "window_verification": {
+    "command": "OPENBLAS_NUM_THREADS=1 python3 verify-critical-census.py critical-census.json --missing-directory missing",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "exit": 0,
+    "stdout": "100000000 15849 6 all four cutoffs matched\n10000000000 177828 95 all four cutoffs matched\n1000000000000 1995263 1145 all four cutoffs matched\n100000000000000 22387212 12087 all four cutoffs matched\n",
+    "scope": "Both individual parities, four cutoffs, prime count, every factorial-moment total, occupancy, largest multiplicity and the first 50 missed inputs of each interval matched."
+  }
+}
