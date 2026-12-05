@@ -112,16 +112,26 @@ jobs:
           check H4Twenty
           check Local73
           check Local85
-          cp "$code/lower102/"{LowerRules,LowerPack,LowerLocal,LowerTwentyOne,H4TwentyOne,EightLocal}.lean .
+          cp "$code/lower102/"{LowerRules,LowerPack,LowerLocal,OuterCore,LowerTwentyOne,H4TwentyOne,EightLocal}.lean .
           cp "$code/lower102/"{certify_halves,gen_class,audit_tables,assemble_core}.py .
           python3 -I certify_halves.py | tee "$basedir/results/lower102-counts.txt"
           python3 -I -c 'import sys; sys.path.insert(0,"."); import gen_class'
           python3 -I audit_tables.py | tee "$basedir/results/lower102-physical-audit.txt"
           python3 -I assemble_core.py all
           cp native-physical-sources.json all-source-lines.json "$basedir/results/"
-          check allLocal102
+          status=0
+          for name in OuterCore allLocal102; do
+            if check "$name"; then
+              cp "$name.lean" "$name.olean" "$basedir/results/"
+            else
+              status=1
+            fi
+          done
+          tar -cJf "$basedir/results/canonical-objects.tar.xz" -- *.olean OMAReductions/*.olean
+          test "$status" -eq 0
           check LowerTwentyOne
           check H4TwentyOne
+          cp LowerTwentyOne.lean LowerTwentyOne.olean H4TwentyOne.lean H4TwentyOne.olean "$basedir/results/"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

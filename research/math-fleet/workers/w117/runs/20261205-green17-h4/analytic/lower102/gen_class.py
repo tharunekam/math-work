@@ -69,9 +69,11 @@ imports=[f'import HalfCase{i:02}' for i in range(38)]+[f'import ClassPart{i:02}'
 end=imports+['','namespace Green17Lower102','private theorem known : ∀ p ∈ patterns, Denied p p := by','  intro p hp','  simp only [patterns,List.mem_cons,List.not_mem_nil,or_false] at hp',
 '  rcases hp with '+' | '.join(['eq']*38)]
 for i in range(38):end+=[f'  · exact eq ▸ HalfCase{i:02}.contradiction']
-end+=['','theorem no_sparse (x y z : Nat) (hx : x<17) (hy : y<17) (hz : z<17) :',
-      '    Denied [x,17+y,34+z] [x,17+y,34+z] := by','  apply denied_of_entry _ _ _ _ _ known',
-      '  change entry x y z = true','  match x with']
+end+=['','private theorem classified (x y z : Nat) (hx : x<17) (hy : y<17) (hz : z<17) :',
+      '    entry x y z = true := by', '  match x with']
 end +=[f'  | {x} => exact class{x} y z hy hz' for x in range(17)]
-end+=['  | n+17 => omega','','#print axioms no_sparse','end Green17Lower102','']
+end+=['  | n+17 => omega','','theorem no_sparse (x y z : Nat) (hx : x<17) (hy : y<17) (hz : z<17) :',
+      '    Denied [x,17+y,34+z] [x,17+y,34+z] :=',
+      '  denied_of_entry x (17+y) (34+z) ((which x)[17*y+z]?.getD 0) (classified x y z hx hy hz) known',
+      '','#print axioms no_sparse','end Green17Lower102','']
 Path('NoSparse.lean').write_text('\n'.join(end))
