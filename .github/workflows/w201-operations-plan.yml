@@ -1,0 +1,83 @@
+name: W201 pinned operations planner
+on:
+  push:
+    branches: ['research/agent-claims-host-w201-20261205t0834z']
+    paths: ['research/agent-claims-host-w201/request.json', '.github/workflows/w201-operations-plan.yml']
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Run unchanged current planner on exact guarded snapshots
+        env:
+          GH_AUTH_TOKEN: ${{ github.token }}
+          REQUEST_COMMIT: ${{ github.sha }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import base64, datetime as dt, hashlib, json, os, pathlib, subprocess, sys, urllib.request
+          repo = "tharunekam/math-work"
+          token = os.environ["GH_AUTH_TOKEN"]
+          key = "lefttosolve:oeis-a214294"
+          run = "w201-20261205t0834z"
+          def get(path):
+              req=urllib.request.Request("https://api.github.com/repos/"+repo+"/"+path,headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","User-Agent":"w201-guarded-planner"})
+              with urllib.request.urlopen(req, timeout=30) as response: return json.load(response)
+          def head(branch): return get("git/ref/heads/"+branch)["object"]["sha"]
+          def blob(raw): return hashlib.sha1(("blob %d\0" % len(raw)).encode()+raw).hexdigest()
+          def read(path, commit, dest, expected=None):
+              d=get("contents/"+path+"?ref="+commit)
+              raw=base64.b64decode(d["content"])
+              sha=blob(raw)
+              assert sha==d["sha"] and (expected is None or sha==expected)
+              pathlib.Path(dest).write_bytes(raw)
+              return sha
+          read("tools/agent_claims.py","d4d830d86b512806bd63dbdd03026ac16c0fe121","agent_claims.py","03eace2012e8420453fafd4702a0f93d5927b545")
+          read("research/agent-claims-host-w201/request.json",os.environ["REQUEST_COMMIT"],"request.json")
+          request=json.loads(pathlib.Path("request.json").read_bytes())
+          assert request["run_id"]==run and request["track"]=="lefttosolve" and request["task"]=="oeis-a214294"
+          assert request["op"] in ("claim","release","heartbeat")
+          ops=head("agent-operations")
+          legacy=head("math-fleet-control")
+          a=read("research/agent-operations/CONTROL.json",ops,"ops.json")
+          b=read("research/math-fleet/CONTROL.json",legacy,"legacy.json")
+          before=json.loads(pathlib.Path("ops.json").read_bytes())
+          old=before["tasks"][key]
+          now=dt.datetime.now(dt.UTC)
+          if request["op"]=="claim":
+              assert old["generation"]==7 and old["run_id"]=="w74-20261205t0712z" and old["checkpoint"]["commit"]=="b05b5629679fa23a86f56e50bee1292071251030"
+              assert old["expires_at"] is None or dt.datetime.fromisoformat(old["expires_at"])<=now
+              assert dt.datetime.fromisoformat("2026-12-05T08:34:00+00:00")<=now<=dt.datetime.fromisoformat("2026-12-05T09:34:00+00:00")
+          else:
+              assert old["generation"]==request["generation"] and old["run_id"]==run
+              cp=request["checkpoint"]
+              read(cp["path"],cp["commit"],"checkpoint.txt")
+          action={**request,"now":now.isoformat()}
+          pathlib.Path("action.json").write_text(json.dumps(action))
+          env={k:v for k,v in os.environ.items() if k!="GH_AUTH_TOKEN"}
+          raw=subprocess.check_output([sys.executable,"agent_claims.py","--state","ops.json","--action","action.json","--head",ops,"--blob",a,"--legacy-state","legacy.json","--legacy-head",legacy,"--legacy-blob",b],env=env)
+          p=json.loads(raw)
+          if p["changed"]:
+              assert p["status"]==request["op"] and p["task"]==key and p["run_id"]==run and p["expected_head"]==ops and p["expected_blob"]==a and p["legacy_head"]==legacy
+              content=p["content"].encode()
+              assert blob(content)==p["new_blob"]
+              after=json.loads(content)
+              new=after["tasks"][key]
+              assert after["revision"]==before["revision"]+1
+              assert new["generation"]==p["generation"] and new["run_id"]==run and new["expires_at"]==p["expires_at"]
+              if request["op"]=="claim":
+                  assert new["generation"]==old["generation"]+1 and new["phase"]==old["phase"]=="work" and new["checkpoint"]==old["checkpoint"]
+              else:
+                  assert new["generation"]==request["generation"] and new["checkpoint"]==request["checkpoint"]
+              before.pop("revision");after.pop("revision")
+              before["tasks"].pop(key);after["tasks"].pop(key)
+              assert before==after
+          print("W201_ACTION_NOW="+now.isoformat())
+          print("W201_PROPOSAL_SHA="+hashlib.sha256(raw).hexdigest())
+          encoded=base64.b64encode(raw).decode()
+          for i in range(0,len(encoded),6000):
+              print("W201_PROPOSAL_CHUNK=%d:%s" % (i//6000,encoded[i:i+6000]))
+          print("W201_PROPOSAL_COUNT="+str((len(encoded)+5999)//6000))
+          PY

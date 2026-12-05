@@ -1,7 +1,0 @@
-# Physical matching and ghost-measure foundations
-
-[Lean run 47311855451](https://github.com/tharunekam/math-work/actions/runs/47311855451) completed successfully on commit `0f1d869e357cfbe3a6fe2c7788cc1a185d9d03f1`. Its 35 source modules compiled under Lean 4.33.1, and all 150 named declarations passed their individual axiom checks. The 23,765-byte raw receipt has SHA-256 `be1a968c1bc85f8dd7bbc92404d6b2bc799d43601cb82f048c35320734b09b99`. It lists every module, byte count, source hash, compiler exit and audited declaration.
-
-The checked developments include the exact one-variable ghost edge integration identity, a physical ordinary competitor on the complete and column-deleted board, the transformation law of hidden exponential clocks for any measurable observed choice, almost-sure uniqueness of the augmented physical optimum, and an explicit measurable ghost-count statistic. The latter has a checked fixed-board expansion on the finite-volume strata. These results support the proposed integral-to-recurrence step of open-math-agents PR 172896. The full step and the all-rank zero-free theorem remain open.
-
-The competitor construction uses W08's earlier sharp cyclic averaging argument from `79d546b`. The physical-support and finite-volume proofs build on the worker's earlier research archive and its independent reviews. The matching labels, witness hypotheses, dependence on the ordinary board and the observed weight in the race are recorded in the Lean statements.
