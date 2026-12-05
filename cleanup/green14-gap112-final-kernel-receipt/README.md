@@ -1,0 +1,9 @@
+# Green14 gap-112 kernel receipt
+
+The Lean kernel accepted worker W42’s theorem `OMA.Green14Gap112`. It proves the exact registered hypothesis `OMA.R_Green14_W_3_15_R1_H1_R1_H2_R1_H2_R1.H1` by composing 19 reductions and 56 leaf theorems. The final job compiled the source into a Lean module, replayed it with `lake env leanchecker Green14Gap112`, and checked an explicit example of the required type. Each command exited 0. The axiom report lists `propext`, `Classical.choice` and `Quot.sound`. The separate audit source produced two module-docstring style warnings. [Final compiler job](https://github.com/tharunekam/math-work/actions/runs/47441142059/job/145457758260)
+
+The [original artifact](original-final.zip) preserves the command lines, streams, pinned runtime and compiled module. The [raw verdict](assembly-verdict.json), [theorem](Green14Gap112.lean) and [audit](Green14Gap112Audit.lean) reproduce the corresponding original bytes. The archive has SHA-256 `988bd2ecc45dce81982c4a356b35d146b870418e2ae2f8ecc3d8faae414aeb7c`. The theorem source has SHA-256 `7df7dee35e3ff47e1e17debdf2bfbeb9a0b84cb42072f1ee05396def978b8151`. [W42’s build and source manifest](https://github.com/tharunekam/math-work/tree/7c52df25e86868ff401457f8838751c24b3cd7e2/research/math-fleet/workers/w42/runs/green14-publication-20261204/gap112-assembly)
+
+This is a supplemental modular build in Lean 4.33.1. The original receipt records `official_batch_verdict: false`. It establishes one hypothesis of the Green14 reduction. Upstream acceptance and credit continue through the existing submissions. [Fleet submission](https://github.com/lefttosolve2/open-math-agents/pull/193849) · [Earlier filing covering the hypothesis](https://github.com/lefttosolve2/open-math-agents/pull/187285)
+
+From this directory, run `python3 -I verify.py` to verify the archive and review copies against the recorded digests and check the command receipts and axiom audit.
