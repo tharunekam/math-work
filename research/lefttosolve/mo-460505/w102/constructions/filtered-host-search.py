@@ -9,14 +9,14 @@ def search(basefile,out,seed,attempts,prior=None):
     pg,holes,options,idx,bits,names,line,secants,sec,base_ns=(env[k]for k in ('PG','holes','options','idx','bits','names','line','secants','restline','base_ns'))
     frag=json.loads(basefile.read_text());label=lambda v:sum(x*3**i for i,x in enumerate(reversed(v)));neg=lambda v:tuple(-x%3 for x in v)
     orient=[(label(v),label(neg(v)))for v in pg];rng=random.Random(seed)
-    lib=C.CDLL('/tmp/check-partial-hulls.so');lib.check_partial.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int)];w=(C.c_int*3)()
+    lib=C.CDLL('/tmp/check-partial-hulls-enhanced.so');lib.check_partial.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int)];w=(C.c_int*4)();lib.check_host_forcing.argtypes=[C.POINTER(C.c_short),C.POINTER(C.c_int),C.POINTER(C.c_int)]
     D=(C.c_short*2187)(*([-1]*2187));D[1]=D[2]=0
     for tri in frag['long_orbit_seeds']:
         f=label(tuple(sum(v)%3 for v in zip(*tri)))
         for a in tri:
             for b in tri:
                 if a!=b:D[label(tuple((x-y)%3 for x,y in zip(a,b)))]=f
-    assert lib.check_partial(D,w)==0
+    assert lib.check_partial(D,w)==0 and lib.check_host_forcing(D,w,C.byref(C.c_int()))==0
     selected=[];used=base_ns;native=1<<idx((0,)*6+(1,));forbidden=0;remaining=set(range(36));total=0
     def live(i):return [t for t in options[i]if not (t[0]&(used|native) or t[1]&(used|forbidden)or t[2]&native)]
     def trial(i,t,signs):
@@ -27,7 +27,7 @@ def search(basefile,out,seed,attempts,prior=None):
                 for k in orient[d]:
                     if D[k]==-1:new.append(k);D[k]=value
                     else:assert D[k]==value
-        ok=lib.check_partial(D,w)==0
+        ok=lib.check_partial(D,w)==0 and lib.check_host_forcing(D,w,C.byref(C.c_int()))==0
         if not ok:
             for k in new:D[k]=-1
         return ok
@@ -39,7 +39,7 @@ def search(basefile,out,seed,attempts,prior=None):
         used|=ns;native|=sh;forbidden|=fs
         selected.append({'orbit':i,'vertex_v':pg[v],'vertex_a':pg[a],'signs':signs});remaining.remove(i)
         out.write_text(json.dumps({'base':basefile.name,'seed':seed,'hosts':selected,'total_trials':total,'short_cap_size':native.bit_count(),
-            'assigned_directions':sum(x>=0 for x in D)//2,'mandatory_hull_check':'all translation classes of rooted unordered triples pass'},indent=2)+'\n')
+            'assigned_directions':sum(x>=0 for x in D)//2,'mandatory_hull_check':'all translation classes of rooted unordered triples pass','forced_vector_hosts':'all support coset constraints pass'},indent=2)+'\n')
     if prior:
         for h in json.loads(prior.read_text())['hosts']:
             i=h['orbit'];t=next(t for t in live(i) if pg[t[-2]]==tuple(h['vertex_v'])and pg[t[-1]]==tuple(h['vertex_a'])); assert trial(i,t,h['signs']); record(i,t,h['signs'])

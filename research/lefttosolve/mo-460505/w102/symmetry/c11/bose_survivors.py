@@ -1,6 +1,6 @@
 """Classify the rooted K10 survivors as quasigroups and test their generated local planes."""
 from collections import Counter
-from itertools import combinations, product
+from itertools import combinations, permutations
 from pathlib import Path
 import json
 
@@ -25,7 +25,7 @@ def canonical(table):
     """Try every generating pair, or every generating triple if a pair is insufficient."""
     for size in (2,3,4):
         representatives = []
-        for seed in __import__('itertools').permutations(range(9),size):
+        for seed in permutations(range(9),size):
             ordered = list(seed)
             j = 0
             while j < len(ordered):
