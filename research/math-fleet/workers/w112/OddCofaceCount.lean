@@ -311,6 +311,59 @@ theorem oddRidgeCount {m d : ℕ} (hm : d+1 ≤ m) (A : Family m)
   have hbound := oddCofaceCount (dual A) homogeneous hex
   omega
 
+/-- The minimum simplicial cycle support works over every coefficient field.
+It uses only a vanishing boundary sum, locality, and nonzero contributions on
+each actual facet of every supporting simplex. -/
+theorem cycleSupportLowerBound {m d : ℕ} {K : Type*} [AddCommMonoid K]
+    (A : Family m) (hd : ∀ r ∈ A, r.card = d) (hn : A.Nonempty)
+    (term : Finset (Fin m) → Finset (Fin m) → K)
+    (closed : ∀ f, ∑ r ∈ A, term f r = 0)
+    (locality : ∀ f r, r ∈ A → term f r ≠ 0 → f ⊆ r)
+    (incident : ∀ r ∈ A, ∀ v ∈ r, term (r.erase v) r ≠ 0) :
+    d+1 ≤ A.card := by
+  classical
+  obtain ⟨r, hr⟩ := hn
+  have partner (v : Fin m) (hv : v ∈ r) :
+      ∃ s ∈ A.erase r, r.erase v ⊆ s ∧ v ∉ s := by
+    let f := r.erase v
+    have find : ∃ s ∈ A.erase r, term f s ≠ 0 := by
+      by_contra h
+      have hz : ∑ s ∈ A.erase r, term f s = 0 := by
+        apply Finset.sum_eq_zero
+        intro s hs
+        by_contra hne
+        exact h ⟨s, hs, hne⟩
+      have heq := Finset.sum_erase_add A (term f) hr
+      rw [hz, zero_add, closed f] at heq
+      exact incident r hr v hv heq
+    obtain ⟨s, hs, hterm⟩ := find
+    obtain ⟨hne, hsa⟩ := Finset.mem_erase.mp hs
+    have sub := locality f s hsa hterm
+    refine ⟨s, hs, sub, ?_⟩
+    intro hvs
+    have hrs : r ⊆ s := by
+      intro w hw
+      by_cases h : w = v
+      · exact h ▸ hvs
+      · exact sub (Finset.mem_erase.mpr ⟨h, hw⟩)
+    have he := Finset.eq_of_subset_of_card_le hrs (by rw [hd s hsa, hd r hr])
+    exact hne he.symm
+  let pick (v : Fin m) := if h : v ∈ r then (partner v h).choose else r
+  have hp (v : Fin m) (hv : v ∈ r) :
+      pick v ∈ A.erase r ∧ r.erase v ⊆ pick v ∧ v ∉ pick v := by
+    simpa only [pick, dif_pos hv] using (partner v hv).choose_spec
+  have hcard : r.card ≤ (A.erase r).card := by
+    apply Finset.card_le_card_of_injOn pick
+    · intro v hv
+      exact (hp v hv).1
+    · intro v hv w hw heq
+      by_contra h
+      have hmem : v ∈ pick w := (hp w hw).2.1 (Finset.mem_erase.mpr ⟨h, hv⟩)
+      exact (hp v hv).2.2 (heq ▸ hmem)
+  rw [hd r hr, Finset.card_erase_of_mem hr] at hcard
+  have hpos := Finset.card_pos.mpr ⟨r, hr⟩
+  omega
+
 end BoundaryCut
 
 end W112

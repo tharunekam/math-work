@@ -161,7 +161,7 @@ jobs:
               geo=pool.submit(geometry)
               sparse=pool.submit(parity)
               def odd():
-                  return compile_module("OddCofaceCount") and audit("OddCofaceCount",["W112.eraseCofaceIncidences","W112.oddCofaceCount","W112.oddCofaceCountAvoidingRidge","W112.oddCofaceMinimumStar","W112.BoundaryCut.oddRidgeCount"])
+                  return compile_module("OddCofaceCount") and audit("OddCofaceCount",["W112.eraseCofaceIncidences","W112.oddCofaceCount","W112.oddCofaceCountAvoidingRidge","W112.oddCofaceMinimumStar","W112.BoundaryCut.oddRidgeCount","W112.BoundaryCut.cycleSupportLowerBound"])
               incidence=pool.submit(odd)
               def basis():
                   return compile_module("IntegralBasisLifting") and audit("IntegralBasisLifting",["W112.splitIntegralBasisCoefficients"])
