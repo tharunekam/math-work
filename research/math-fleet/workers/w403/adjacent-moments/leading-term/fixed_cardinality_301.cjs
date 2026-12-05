@@ -42,7 +42,8 @@ return {visited,max,open,hits,fallback,pending:work.map(([S,T,j])=>[S,T,j])}}
 
 const fs=require('node:fs');
 const assert=require('node:assert/strict');
-const maximum=301;
+const maximum=Number(process.argv[2]||301);
+if(![301,501,1001].includes(maximum))throw Error('Choose a published maximum.');
 const {eligible,cases}=leading(maximum);
 const rows=cases.map(([s,t,M,j])=>{
   let state=null;
@@ -50,5 +51,5 @@ const rows=cases.map(([s,t,M,j])=>{
   return [s,t,M,j,state.visited,state.max,state.fallback,state.open.length,state.hits.length];
 });
 const result={maximum_cardinality:maximum,eligible_cardinality_pairs:eligible,surviving_cardinality_pairs:new Set(cases.map(r=>r.slice(0,2).join(','))).size,nodes:rows.reduce((s,r)=>s+r[4],0),maximum_exponent_visited:Math.max(...rows.map(r=>r[5])),rows};
-assert.deepEqual(result,JSON.parse(fs.readFileSync(__dirname+'/fixed-cardinality-301.json','utf8')));
+assert.deepEqual(result,JSON.parse(fs.readFileSync(__dirname+'/fixed-cardinality-'+maximum+'.json','utf8')));
 console.log('Verified',rows.length,'cases and',result.nodes,'prefixes.');
