@@ -72,7 +72,16 @@ jobs:
           packet=source/research/math-fleet/workers/w403/adjacent-moments
           cp "$packet"/isolated-pairs/{PrefixTransfer,AffineSpacing,NoHighMark,UniversalSpacing,MovingMark,ForcedMaskArithmetic,HighMask,HighProduct,HighBase,HighGrowth}.lean formal/
           cd formal
-          lake env bash -c 'set -eu; export LEAN_PATH="$PWD:$LEAN_PATH"; for module in PrefixTransfer AffineSpacing NoHighMark UniversalSpacing MovingMark ForcedMaskArithmetic HighMask HighProduct HighBase HighGrowth; do lean -o "$module.olean" "$module.lean"; done' | tee "$root/spacing-check.log"
+          python3 - <<'PY'
+          from pathlib import Path
+          names = ['ForcedMaskArithmetic','HighMask','HighProduct','HighBase','HighGrowth']
+          body = ['import MovingMark']
+          for name in names:
+              lines = Path(name+'.lean').read_text().splitlines()
+              body.extend(line for line in lines if not line.startswith('import '))
+          Path('HighWordDiagnostics.lean').write_text('\n'.join(body)+'\n')
+          PY
+          lake env bash -c 'set -eu; export LEAN_PATH="$PWD:$LEAN_PATH"; for module in PrefixTransfer AffineSpacing NoHighMark UniversalSpacing MovingMark; do lean -o "$module.olean" "$module.lean"; done; lean HighWordDiagnostics.lean; for module in ForcedMaskArithmetic HighMask HighProduct HighBase HighGrowth; do lean -o "$module.olean" "$module.lean"; done' | tee "$root/spacing-check.log"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

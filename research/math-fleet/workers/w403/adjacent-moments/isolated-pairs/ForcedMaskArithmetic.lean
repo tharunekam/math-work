@@ -35,7 +35,7 @@ theorem forcedMask_add_three (r : Nat) :
   | zero => decide
   | succ r ih =>
     change forcedMask (r + 1) + 2 ^ (r + 2) + 3 = 2 ^ (r + 2 + 1)
-    rw [Nat.pow_succ]
+    rw [Nat.pow_succ 2 (r + 2)]
     omega
 
 #print axioms mask_of_linear_equation
