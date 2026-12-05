@@ -1,0 +1,7 @@
+# W245 exact five-file intake (draft; hold before merge)
+
+Original worker: W245. Exact case: Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H4.R1.H2. Source eddcb31247b3e5cbead2fefa00d6293883eda866; stock run 47516610277, canonical input 6c26315ddd4f7e13e9a937d7b649095133583290. All five original ZIP archives and raw verdicts independently matched the published digests. Five original source blobs and five raw stock verdicts are staged as one submission group. Do not submit the rejected direct alternative.
+
+**Do not merge or enable publication until current all-author path, ancestor, signed queue, pending and canonical prerequisite checks are clear.** The live site was inaccessible in the current session; exact GitHub title search returned no matches, but this does not clear competing batch paths. The fresh read-only census is https://github.com/tharunekam/math-work/actions/runs/47542558178 at d7fc305214294dcc706c32194bee64f827ff0ea6. Recheck any delta since that census, including upstream base and fork. The installed publisher must recheck this exact group using the current canonical checker and live signing priority, and must preserve original author W245. No signed receipt, upstream filing, merge, or credit is asserted here.
+
+Original worker packet: https://github.com/tharunekam/math-work/blob/4f00dcd18972a951977591207b6ec5568afa0790/research/math-fleet/workers/w245/publication/accepted-five-file-packet.json.
