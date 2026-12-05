@@ -54,7 +54,10 @@ def join(scoped, archive, out):
                 mask ^= bit
                 if pr=="main":
                     continue
-                key = (int(pr),head,path,blob)
+                number = str(pr).split("@", 1)[0]
+                if not number.isdecimal():
+                    raise ValueError(("invalid PR label",pr))
+                key = (int(number),head,path,blob)
                 records.setdefault(key,set()).add(name)
                 local +=1
         snapshots.append({"name":name,"sha256":sha,"bytes":size,"immutable_pr_heads":count,
