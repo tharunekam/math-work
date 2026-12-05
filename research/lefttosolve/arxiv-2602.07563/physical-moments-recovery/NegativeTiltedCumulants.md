@@ -27,3 +27,18 @@ $$
 At $x=2\pi j/v$ and $x=(2j+1)\pi/v$ respectively, the signs are opposite for every sufficiently large integer $j$. The oscillation explains the failure of a positive Lévy density while the unweighted cumulants remain strictly positive.
 
 The physical numerator comes from Wästlund’s recurrence. The earliest rank-ten half-plane obstruction and its analytic status are cited in the companion classification. The source here computes the two new tangent-disk counts for the ninth square. [Tangent-disk program](rank_nine_tilt.py) · [Exact Routh sign columns](evidence/rank-nine-tilt.json) · [Wästlund, §4.2](https://arxiv.org/html/2602.07563v1#S4.SS2)
+
+## The first negative order at tilt 50
+
+At $L=50$ the first 1,969 cumulants are strictly positive and the cumulant of order 1,970 is strictly negative. Exact integer comparisons give
+$$
+-0.072318 \le 51^{1970}\frac{\kappa_{1970}^{(-50)}}{1969!} < -0.072317.
+$$
+The input generator forms $P(-50+51u)/P(-50)$ from the physical numerator and shifts all 45 denominator factors at the same scale. It clears the resulting fractions with a common positive integer $B$. The C++ program uses integer Newton sums at scale $B^p$, checks the sign at every order starting at one, rejects an intervening zero, and bounds the first negative value by integer floor division.
+
+```sh
+g++ -O2 -std=c++17 first_tilted_negative.cpp -lgmpxx -lgmp -o first_tilted_negative
+python tilted_cumulant_input.py 50 | ./first_tilted_negative
+```
+
+[Physical numerator input generator](tilted_cumulant_input.py) · [Integer recurrence](first_tilted_negative.cpp) · [Exact output](evidence/rank-nine-first-negative.txt)
