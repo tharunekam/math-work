@@ -14,9 +14,9 @@ open OMA.S_mo_270482
 def rectangleYoung (m n : ℕ) : YoungDiagram where
   cells := rectangle m n
   isLowerSet := by
-    intro a b hab hb
-    obtain ⟨hi, hj⟩ := (rect_mem_iff m n b).1 hb
-    exact (rect_mem_iff m n a).2 ⟨hab.1.trans_lt hi, hab.2.trans_lt hj⟩
+    intro a b hba ha
+    obtain ⟨hi, hj⟩ := (rect_mem_iff m n a).1 ha
+    exact (rect_mem_iff m n b).2 ⟨hba.1.trans_lt hi, hba.2.trans_lt hj⟩
 
 /-- Compose the signed and ordinary slide correspondences into the literal
 fixed-partition bijection. The cancellation matching only uses pairs actually
@@ -49,11 +49,12 @@ theorem fixedShape_of_slides
   let e := fixedShapeTagged (hcCoordinates rows hc₁.equiv) (hcCoordinates cols hc₂.equiv)
     rectangleSlide regular skew (rectangleHookArrays hs) (transposeHookTabloid shape)
     (splitLabeling R s hs)
-  letI : Nonempty (HookTabloid s) := nonemptyHookTabloid s
-  letI : Nonempty (HookTabloid t) := nonemptyHookTabloid t
-  letI : Nonempty (HookTabloid R) := nonemptyHookTabloid R
-  letI : Nonempty (HookTabloid μ) := nonemptyHookTabloid μ
-  obtain ⟨bijection, _⟩ := cancelTag e
+  let tag := HookTabloid s × HookTabloid t × HookTabloid (rectangleYoung m n).cells × HookTabloid μ
+  have occupied : Nonempty tag :=
+    ⟨(Classical.choice (nonemptyHookTabloid s), Classical.choice (nonemptyHookTabloid t),
+      Classical.choice (nonemptyHookTabloid (rectangleYoung m n).cells),
+      Classical.choice (nonemptyHookTabloid μ))⟩
+  obtain ⟨bijection, _⟩ := @cancelTag _ _ tag _ _ _ occupied e
   exact ⟨bijection⟩
 
 end TableauFleet
