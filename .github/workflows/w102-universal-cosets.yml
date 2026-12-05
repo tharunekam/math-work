@@ -1,0 +1,97 @@
+name: W102 universal vector-plane incidence census
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts/requests/coset-hosted-v1.json']
+permissions:
+  contents: write
+jobs:
+  incidence:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 140
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [0,1]
+    concurrency:
+      group: w102-universal-coset-v1-${{ matrix.lane }}
+      cancel-in-progress: false
+    env:
+      PIN: 71e5e8fc3ef851005245e98bb6fc7f1076bf3ffe
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/global-vector-hosts
+      SHORT: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/short-domain
+      WORKER: research/math-fleet/w102
+      LANE: ${{ matrix.lane }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 71e5e8fc3ef851005245e98bb6fc7f1076bf3ffe
+          fetch-depth: 1
+      - name: Select only unfinished ranges of this lane
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$PIN"
+          git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+          if test "$LANE" = 0; then lo=100000; stop=500000; else lo=500000; stop=925771; fi
+          : > "$RUNNER_TEMP/ranges"
+          while ((lo<stop)); do
+            hi=$((lo+25000)); if ((hi>stop)); then hi=$stop; fi
+            printf -v f 'r%06d-%06d.json' "$lo" "$hi"
+            path="$STUDY/coset-ranges/$f"
+            if git cat-file -e "FETCH_HEAD:$path" 2>/dev/null; then
+              git show "FETCH_HEAD:$path" > "$RUNNER_TEMP/previous.json"
+              python -c 'import json,zlib,base64,hashlib,sys; d=json.load(open(sys.argv[1])); b=zlib.decompress(base64.b64decode(d["bitmask_zlib_base64"],validate=True)); st=d["stats"]; assert d["engine_commit"]=="8b4617259dcd6057a8f8661248580bf458355e87" and int(sys.argv[2])==st["begin"] and int(sys.argv[3])==st["end"] and len(b)==597872 and hashlib.sha256(b).hexdigest()==d["bitmask_sha256"] and sum(c.bit_count() for c in b)==st["possible_cells"]' "$RUNNER_TEMP/previous.json" "$lo" "$hi"
+            else
+              printf '%d %d %s\n' "$lo" "$hi" "$f" >> "$RUNNER_TEMP/ranges"
+            fi
+            lo=$hi
+          done
+          if test -s "$RUNNER_TEMP/ranges"; then echo 'W102_MISSING=yes' >> "$GITHUB_ENV"; fi
+      - name: Rebuild signed inputs and independently derived membership classes
+        if: env.W102_MISSING == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/geometry"
+          mkdir -p "$work"
+          node "$STUDY/export-inputs.mjs" "$work/data"
+          (
+            cd "$SHORT"
+            python prepare-global-incidence.py --input "$work/physical.txt"
+            python audit-incidence-input.py --input "$work/physical.txt" --audit-input "$work/independent.txt"
+            python export-verified-groups.py --work "$work" --bin-dir "$work/bin"
+            python export-shared-pair-groups.py --original-groups "$work/export.groups" --output "$work/augmented.groups"
+          )
+          echo "af04632b58ff3bc9ce6e3101ae1f445db1650ce525e68c55a691f0c1f53760dc  $work/augmented.groups" | sha256sum -c -
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror "$STUDY/host-sweep.cpp" -o "$work/solver"
+      - name: Classify and publish each mathematical range
+        if: env.W102_MISSING == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'math-fleet-w102'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          stage="$RUNNER_TEMP/writer"
+          work="$RUNNER_TEMP/geometry"
+          git fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+          git worktree add --detach "$stage" FETCH_HEAD
+          while read -r lo hi f; do
+            path="$STUDY/coset-ranges/$f"
+            "$work/solver" "$work/data" "$lo" "$hi" "$work/result" "$work/augmented.groups"
+            python "$STUDY/pack-range.py" "$work/result" "$work/result.json" "$lo" "$hi"
+            published=no
+            for attempt in $(seq 1 24); do
+              git -C "$stage" fetch --no-tags --depth=1 origin "refs/heads/$WORKER"
+              git -C "$stage" reset --hard FETCH_HEAD > /dev/null
+              if test -e "$stage/$path"; then cmp "$stage/$path" "$work/result.json"; published=yes; break; fi
+              mkdir -p "$(dirname "$stage/$path")"
+              cp "$work/result.json" "$stage/$path"
+              git -C "$stage" add -- "$path"
+              git -C "$stage" commit -m "mo-460505 W102: universal incidence census [$lo,$hi)"
+              if git -C "$stage" push origin "HEAD:refs/heads/$WORKER"; then published=yes; break; fi
+              sleep "$attempt"
+            done
+            test "$published" = yes
+          done < "$RUNNER_TEMP/ranges"
