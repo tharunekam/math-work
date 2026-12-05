@@ -52,7 +52,11 @@ def coarseSlideEquiv {A B X Y : Type*} (e : X ≃ Y)
       decodeB (e (e.symm (liftB b)))) : A ≃ B where
   toFun a := decodeB (e (liftA a))
   invFun b := decodeA (e.symm (liftB b))
-  left_inv a := by rw [leftStable, e.symm_apply_apply, leftLift]
-  right_inv b := by rw [rightStable, e.apply_symm_apply, rightLift]
+  left_inv a := by
+    change decodeA (e.symm (liftB (decodeB (e (liftA a))))) = a
+    rw [leftStable, e.symm_apply_apply, leftLift]
+  right_inv b := by
+    change decodeB (e (liftA (decodeA (e.symm (liftB b))))) = b
+    rw [rightStable, e.apply_symm_apply, rightLift]
 
 end TableauFleet
