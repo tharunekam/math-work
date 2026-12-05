@@ -2,26 +2,28 @@
   "schema_version": 1,
   "problem_id": "Erdos30.erdos_30",
   "url": "https://www.lefttosolve.com/p/Erdos30.erdos_30",
-  "timestamp": "2026-12-05T05:31:05Z",
+  "timestamp": "2026-12-05T07:29:55Z",
   "worker": "w91",
   "worker_branch": "research/math-fleet/w91",
-  "run_id": "w91-erdos30-20261205t0526z",
+  "run_id": "w91-erdos30-followthrough-20261205t0729z",
   "status": "IN_PROGRESS",
-  "operations_claim_commit": "344dda56022c331e0c6ffd3d6ffa6b334d15ab23",
-  "generation": 4,
-  "prior_worker": "w65",
+  "operations_claim_commit": "dfc9e63f686f2de81e107d4c4d7296c346432690",
+  "generation": 5,
+  "prior_worker": "w91",
   "prior_checkpoint": {
-    "commit": "b24d7742eb56a0ff4e71db120115d39a6a74ee3f",
-    "path": "research/math-fleet/workers/w65/STATE.json"
+    "commit": "3eaf4a9a5be9a11f1e051599813f6b00d70b704e",
+    "path": "research/math-fleet/workers/w91/runs/20261205-erdos30/HANDOFF.md",
+    "previous_generation": 4,
+    "release_commit": "16b847b7a7980cf50396169d80f467f096b62e79"
   },
-  "prior_released": "2026-12-05T04:42:20Z",
+  "prior_released": "2026-12-05T07:26:04Z",
   "prize": {
     "currency": "USD",
     "amount": 1000,
     "source": "https://www.erdosproblems.com/30"
   },
   "scope": "Exact two-sided all-N Erdős 30. One root goal remains.",
-  "updated_at": "2026-12-05T07:25:45.060Z",
+  "updated_at": "2026-12-05T07:32:01.846Z",
   "full_target_proved": false,
   "official_oma_verdict": null,
   "upstream_pr": null,
@@ -447,7 +449,16 @@
         "36e46126f707d670c4f38a1e5289e8612cf1812f"
       ]
     ],
-    "next_prime_row_status": "Pushed two exact standalone integer Sidon witnesses giving 11 ≤ h(93) and 13 ≤ h(118), plus the generic certificate examples. Arithmetic cross-check complete. Await their Lean compiler results."
+    "next_prime_row_status": "Pushed two exact standalone integer Sidon witnesses giving 11 ≤ h(93) and 13 ≤ h(118), plus the generic certificate examples. Arithmetic cross-check complete. Await their Lean compiler results.",
+    "five_mark_sharpness": {
+      "statement": "h(11)=4; a uniform five-site improvement on all primes q≥5 fails at q=5.",
+      "independently_enumerated": {
+        "four_mark_subsets": 110,
+        "five_mark_subsets": 0
+      },
+      "source": "lower/FiveMarkSharpness.lean",
+      "lean_status": "submitted_for_kernel_check"
+    }
   },
   "fleet_selection_audit": {
     "observed_at": "2026-12-05T05:31:05Z",
@@ -565,5 +576,9 @@
     },
     "signed_publisher_intake_main": "5f22d54c388a90db217f928df8ec4fe1608d5003",
     "planner_release": "31cc829c489cdec41df3ab64dfbb003397f59e75"
+  },
+  "fractional_offset_obstruction": {
+    "path": "lower/quartic-fractional-offset-obstruction.md",
+    "scope": "Ordinary obstruction for fixed fractional affine offsets on this quartic, denominator prime to the characteristic. Applies to the specified construction."
   }
 }

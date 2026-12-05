@@ -1,3 +1,4 @@
+import FiveMarkSharpness
 import BoseChosenGenerator
 import CertifiedExactRulers
 import CertifiedQuarticInterval
@@ -308,3 +309,5 @@ import CyclicBoundary
 #print axioms W91.CertifiedQuarticExamples.order_certificate_thirteen
 #print axioms W91.CertifiedQuarticExamples.interval_eleven
 #print axioms W91.CertifiedQuarticExamples.interval_thirteen
+#print axioms W91.FiveMarkSharpness.h_eleven_eq_four
+#print axioms W91.FiveMarkSharpness.no_uniform_five_site_gain
