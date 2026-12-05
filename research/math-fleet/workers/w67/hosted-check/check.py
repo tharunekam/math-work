@@ -62,6 +62,27 @@ def no_placeholders(source):
         i = token.end()
 
 
+def archive_oleans(compiler, build, modules, out):
+    """Archive only compiled helper modules named in the immutable request."""
+    import tarfile
+    def digest(path):
+        with path.open("rb") as stream:
+            return hashlib.file_digest(stream, "sha256").hexdigest()
+
+    (out / "compiler.sha256").write_text(digest(Path(compiler).resolve()) + "\n")
+    archive = out / "oleans.tar.gz"
+    checksums = []
+    with tarfile.open(archive, "w:gz", compresslevel=3) as bundle:
+        for module in sorted(modules):
+            name = module.replace(".", "/") + ".olean"
+            path = under(build, name)
+            require(path.is_file(), f"Missing compiled module: {name}")
+            checksums.append(f"{digest(path)}  {name}")
+            bundle.add(path, arcname=name, recursive=False)
+    (out / "oleans.sha256").write_text("\n".join(checksums) + "\n")
+    (out / "archive.sha256").write_text(f"{digest(archive)}  {archive.name}\n")
+
+
 def check_helpers(request, source_dir, upstream, formal, out):
     modules = request["helpers"]
     require(modules and request["imports"], "List the helper modules and their pinned dependencies")
@@ -143,6 +164,8 @@ def check_helpers(request, source_dir, upstream, formal, out):
                "failed_modules": failures}
     (out / "helper-results.json").write_text(json.dumps(summary, indent=2) + "\n")
     require(not failures, f"{len(failures)} helper modules failed; see helper-results.json and per-module diagnostics")
+    if request.get("archive_oleans"):
+        archive_oleans(shutil.which("lean"), formal / ".lake/build/lib/lean", imports, out)
     return summary
 
 
