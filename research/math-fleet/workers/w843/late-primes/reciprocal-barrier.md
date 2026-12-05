@@ -1,0 +1,9 @@
+# A limit of the weighted-capacity certificate
+
+For a prime p still free at a search node, the p residue buckets partition the remaining sites. If their total weight is W, their maximum bucket has weight at least W/p. Thus a strict weighted-capacity certificate needs the sum of reciprocals of the free primes to be strictly less than one, for every choice of real or integer nonnegative weights. In particular, a weighted leaf cannot settle the asymptotic problem with a fixed finite set of initial residue choices.
+
+Fixing the k smallest primes removes the largest possible reciprocal sum among all choices of k distinct primes. Up to a cutoff x, let z be the k-th prime. The classical second theorem of Mertens gives a residual sum of log log x minus log log z plus a quantity tending to zero as z grows. Any branch establishing a strict leaf bound consequently has log z / log x at least 1/e up to a quantity tending to zero. This lower bound concerns the unrestricted maximum-per-prime test. Extra logical constraints on allowable residues can change its premise. Mertens' theorem is used only in this asymptotic explanation.
+
+The finite natural-number argument is in `ReciprocalBarrier.lean`. Exact interval arithmetic in `reciprocal-thresholds.mjs` certifies the smallest possible number of fixed primes for ten cutoffs. At x=1,000,000 at least 36 must be fixed for a strict certificate, even with optimally chosen site weights. The data uses a common scale of 10^12 and rounds every reciprocal independently both down and up. All sums are exactly representable by JavaScript integers below 2^53. Run `node reciprocal-thresholds.mjs` to reproduce the JSON.
+
+For the statement of the classical reciprocal-prime estimate see Mertens' second theorem, e.g. *Asymptotics of reciprocal supernorm partition statistics*, https://link.springer.com/article/10.1007/s11139-024-00893-8.
