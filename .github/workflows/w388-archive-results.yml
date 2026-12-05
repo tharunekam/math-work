@@ -1,0 +1,33 @@
+name: W388 archive authenticated Lean result ZIPs
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-archive-results.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/receipt-collector/*'
+permissions:
+  actions: read
+  contents: write
+concurrency:
+  group: w388-authenticated-result-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: config
+          persist-credentials: false
+          sparse-checkout: 'research/math-fleet/workers/w388/verification/wheel-gap-census/receipt-collector'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: research/math-fleet/w388
+          path: worker
+          sparse-checkout: research/math-fleet/workers/w388/verification
+      - name: Independently hash original result ZIPs and archive immutable evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 config/research/math-fleet/workers/w388/verification/wheel-gap-census/receipt-collector/collect.py config/research/math-fleet/workers/w388/verification/wheel-gap-census/receipt-collector/manifest.json
