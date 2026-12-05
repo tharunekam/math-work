@@ -1,5 +1,8 @@
 namespace ProfiniteDomain.PointBounds
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 open NumberField Polynomial ProfiniteDomain.GenericLine
 
 /-- A primitive Bertini equation for an arithmetic function field gives an
@@ -19,7 +22,7 @@ theorem exists_integral_bertini_model_of_primitive_data
     ∃ (s : ℤ), s ≠ 0 ∧
       ∃ Q : Polynomial (MvPolynomial (Fin (n+1)) (Localization.Away (s : RingOfIntegers k))),
       let O := Localization.Away (s : RingOfIntegers k)
-      let A := Polynomial (MvPolynomial (Fin (n+1)) O) ⧸ Ideal.span {Q}
+      let A := AdjoinRoot Q
       Q.Monic ∧ IsDomain A ∧ (∃ α : Algebra A K, @IsFractionRing A _ K _ α) ∧
       ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
         ∀ (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) ≠ 0 →

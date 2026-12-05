@@ -6217,7 +6217,8 @@ theorem sqrt_bound_of_integral_primitive_bertini_data
   have hparam : (fun i j => algebraMap D E (MvPolynomial.X (i,j))) = p := by
     funext i j
     change ev (MvPolynomial.map (algebraMap O k) (MvPolynomial.X (i,j))) = _
-    simp [ev]
+    rw [MvPolynomial.map_X]
+    exact MvPolynomial.aeval_X (fun i : Fin n × Fin 3 => p i.1 i.2) (i,j)
   apply monic_model_sqrt_bound_of_specialization O keep Q hQ E
   rw [hparam]
   have ePoly : IsScalarTower O k E[X] := IsScalarTower.of_algebraMap_eq fun x => by
@@ -6445,7 +6446,7 @@ end ProfiniteDomain.Spreading
 
 
 
-universe v
+
 
 namespace ProfiniteDomain.ArithmeticSpecialization
 
@@ -6586,6 +6587,9 @@ end ProfiniteDomain.Spreading
 
 namespace ProfiniteDomain.PointBounds
 
+set_option backward.isDefEq.respectTransparency false
+set_option backward.isDefEq.respectTransparency.types false
+
 open NumberField Polynomial ProfiniteDomain.GenericLine
 
 /-- A primitive Bertini equation for an arithmetic function field gives an
@@ -6605,7 +6609,7 @@ theorem exists_integral_bertini_model_of_primitive_data
     ∃ (s : ℤ), s ≠ 0 ∧
       ∃ Q : Polynomial (MvPolynomial (Fin (n+1)) (Localization.Away (s : RingOfIntegers k))),
       let O := Localization.Away (s : RingOfIntegers k)
-      let A := Polynomial (MvPolynomial (Fin (n+1)) O) ⧸ Ideal.span {Q}
+      let A := AdjoinRoot Q
       Q.Monic ∧ IsDomain A ∧ (∃ α : Algebra A K, @IsFractionRing A _ K _ α) ∧
       ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
         ∀ (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) ≠ 0 →

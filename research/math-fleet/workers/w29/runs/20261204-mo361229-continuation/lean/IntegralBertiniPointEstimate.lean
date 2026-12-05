@@ -44,7 +44,8 @@ theorem sqrt_bound_of_integral_primitive_bertini_data
   have hparam : (fun i j => algebraMap D E (MvPolynomial.X (i,j))) = p := by
     funext i j
     change ev (MvPolynomial.map (algebraMap O k) (MvPolynomial.X (i,j))) = _
-    simp [ev]
+    rw [MvPolynomial.map_X]
+    exact MvPolynomial.aeval_X (fun i : Fin n × Fin 3 => p i.1 i.2) (i,j)
   apply monic_model_sqrt_bound_of_specialization O keep Q hQ E
   rw [hparam]
   have ePoly : IsScalarTower O k E[X] := IsScalarTower.of_algebraMap_eq fun x => by
