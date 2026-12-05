@@ -41,6 +41,9 @@ def module(path, namespace, deps, required=()):
 
 module(packet / "regular/OrderDefinition.lean", "W68RegularOrder", [], ["HasOrder"])
 module(packet / "regular/OrderAddition.lean", "W68RegularOrder", ["OrderDefinition"])
+module(packet / "OddSidon.lean", "W68OddSidon", ["W18Sidon"])
+module(packet / "spectral/SixthMomentArithmetic.lean", "W68Erdos552.Spectral", [])
+module(packet / "spectral/LeaveCutArithmetic.lean", "W68Erdos552.Spectral", [])
 module(packet / "BinaryBands.lean", "W68BinaryBands", [])
 module(packet / "BinaryResidues.lean", "W68BinaryResidues", [])
 module(packet / "BipartiteMoore.lean", "W68BipartiteMoore", ["W18Counting"])
