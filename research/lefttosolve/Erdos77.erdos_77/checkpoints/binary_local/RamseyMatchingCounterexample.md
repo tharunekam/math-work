@@ -1,0 +1,7 @@
+# Matching and pin tests on a ten-vertex Ramsey avoider
+
+The vertex set consists of 0 through 9. The program lists the red edges and assigns blue to every remaining edge. Each of the sets 0–4 and 5–9 induces a red five-cycle whose complement is another five-cycle. Both classes avoid triangles in each edge color, and the graph avoids a five-clique in either color.
+
+There are 17 red triangles and 14 blue triangles. All 945 perfect matchings leave at least seven red triangles and six blue triangles containing no matched edge. These counts exceed the required lower bound of four. Every partial matching extends to a perfect one and keeps at least as many transversal triangles. The program verifies the triangle identity relating the number that survive to the sum of the triangle codegrees of matched edges.
+
+All 45 opposite two-pin codegree inequalities hold, with minimum margin 74. The program also checks all 59,049 partial colorings. At every assignment with at most four pinned vertices the two conditional means exceed one and the centered joint moment is strictly positive. With four pins, summing over the remaining 64 completions gives respective minimum margins 32, 32 and 56. Some five-pin assignments have negative centered joint moment or blue mean below one. Exactly two complementary completed colorings have zero witnesses from both families. They are the partition into the two five-cycles and its reversal.
