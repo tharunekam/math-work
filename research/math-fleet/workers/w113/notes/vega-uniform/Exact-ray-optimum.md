@@ -34,3 +34,20 @@ On an overlap [l,r], let q be the candidate polynomial minus the claimed optimal
 The endpoint checks cover l=r. Run `python ray_bernstein.py` to regenerate the complete 116,690-byte integer table. Its SHA-256 is `9f862e442344004407c0769f8ecdfe681ca3d3fd926c25eae093fd5e555524dc`. The accompanying RayBernstein.lean states the interval soundness lemma over the reals.
 
 The bootstrap Lean kernel independently recomputed all three signed coefficients and checked the claimed interval and side of the switch for all 2,594 rows. The declarations VegaRayControls.all_controls and VegaRayControls.row_count both have empty axiom lists. The generator preserves the table above exactly and adds 4,096 to both the endpoint and target coefficients, which cancels in every evaluation. Native compiler exit was zero on Lean 4.33.1. This receipt establishes the table arithmetic. The assignment of every graph endpoint to these rows is separately recorded by the two exhaustive enumerations.
+
+## The physical half at the unique minimizing parameter
+
+At *t* = 26/41, multiply all thirteen vertex weights by 82. In the original flat vertex order, the capacity and the attaining half are
+
+| Vertex | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Capacity numerator | 10 | 4 | 4 | 4 | 4 | 10 | 10 | 10 | 10 | 4 | 4 | 4 | 4 |
+| Half numerator | 10 | 4 | 0 | 0 | 4 | 0 | 10 | 1 | 0 | 4 | 4 | 4 | 0 |
+
+The respective numerator sums are 82 and 41. The seven original undirected edges of positive weight are (1,4), (4,7), (4,10), (6,7), (7,11), (9,10) and (9,11). Their numerator products are 16, 4, 16, 10, 4, 16 and 16. The resulting unordered energy is 82/82² = 1/82. At these capacities the original pentagon has mass 13/41. The largest independent-set mass is 16/41, attained precisely by masks 3139, 4268 and 4739. Its gap below 2/5 is 2/205. The original Lean kernel accepted these vertex, mass, edge and independent-set checks with empty axiom lists in `RayExplicitMinimum.lean` and `RayExplicitGuards.lean`. The source-bound native objects and transcripts are at commit `e56317f0d514037c23468a4c1ed382a4509c96a1`.
+
+On the first piece, subtracting 1/82 gives 328(t − 26/41)²/16900. On the second piece, subtracting the switch value 1/81 gives (t − 13/18)(260 + 40(t + 13/18))/16900. The switch value exceeds 1/82 by 1/6642. These identities give the unique minimizing parameter once the full envelope has been established.
+
+## Verification against the original real graph
+
+The registered input contains 23 Lean sources and the original H1Bridge source and object. It binds the four canonical reduction sources and their corresponding compiled objects. The discrete reconstruction of arbitrary Boolean vertex flags and the statistics along the graph traversal both passed the kernel. The first four pivot sectors account for 16,384 individually checked policies. Run [47545933837](https://github.com/tharunekam/math-work/actions/runs/47545933837) checks all thirteen sectors and the real statement `VegaRayPolicies.ExactPath.original_exact_minimum`, followed by `VegaRayPolicies.ExactPath.original_global_attained`. The complete real-graph verdict was pending when this note was updated.
