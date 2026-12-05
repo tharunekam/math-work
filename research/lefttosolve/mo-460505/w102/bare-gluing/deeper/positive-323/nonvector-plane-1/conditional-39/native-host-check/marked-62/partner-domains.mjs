@@ -26,7 +26,7 @@ export function engine(root, physical, implications, model, mask, {periods: useP
     for (let i = 1; i < 3; i++) for (let j = 0; j < i; j++) checkSet(signed, axis(p[i], p[j]), t);
   }
   for (const [d, t] of model.signed_native_table) checkSet(signed, d, t);
-  if (signed[1334] !== 62) throw Error('The present partition only treats D(1334)=62.');
+  if (physical.dir !== 1334 || signed[1334]!==physical.t) throw Error('The native table disagrees with the verified physical signed direction.');
   for (let d = 1; d < n; d++) if (signed[d] > 0) { nonshort[d] = 1; nonshort[rep[signed[d]]] = 1; }
   const base = physical.base.points.slice();
   const live = physical.records.filter(r => r.terminal === null);
