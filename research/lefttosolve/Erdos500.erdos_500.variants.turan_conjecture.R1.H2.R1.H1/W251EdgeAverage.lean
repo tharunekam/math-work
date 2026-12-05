@@ -49,6 +49,10 @@ theorem card_maps_with_image {V : Type*} [Fintype V] [DecidableEq V]
 def edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n))) (f : Fin 3 → Fin n) : ℝ :=
   if Finset.univ.image f ∈ H then 1 else 0
 
+theorem edgeIndicator_eq {n : ℕ} (H : Finset (Finset (Fin n))) (f : Fin 3 → Fin n) :
+    edgeIndicator H f = if ({f 0, f 1, f 2} : Finset (Fin n)) ∈ H then 1 else 0 := by
+  simp [edgeIndicator, show (Finset.univ : Finset (Fin 3)) = {0, 1, 2} by decide]
+
 theorem sum_edgeIndicator {n : ℕ} (H : Finset (Finset (Fin n)))
     (hH : H ⊆ Finset.univ.powersetCard 3) :
     (∑ f : Fin 3 → Fin n, edgeIndicator H f) = 6 * (H.card : ℝ) := by

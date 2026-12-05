@@ -7,6 +7,7 @@ name: Verify W251 finite certificates
       - '.github/workflows/w251-finite.yml'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1/W251Six*.lean'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1/W251Flag*.lean'
+      - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1/W251NormalForm.lean'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1/check_helpers.py'
       - 'research/lefttosolve/Erdos500.erdos_500.variants.turan_conjecture.R1.H2.R1.H1/finite-*.json'
 
@@ -23,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [classification, scores]
+        target: [normal-form, scores]
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:

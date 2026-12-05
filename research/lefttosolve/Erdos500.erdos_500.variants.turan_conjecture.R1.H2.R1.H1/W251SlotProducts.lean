@@ -1,7 +1,7 @@
 import W251Sampling
 import W251LocalEnergy
 
-/-! # Independent extensions of uniformly sampled roots -/
+/-! # Expected correction for the six-vertex integer flag score -/
 
 open scoped BigOperators
 
@@ -54,31 +54,36 @@ private theorem mean_product {α β : Type*} [Fintype α] [Fintype β] (g : α �
   rw [← Finset.sum_mul]
   ring
 
-private theorem mean_scale {α : Type*} [Fintype α] (c : ℝ) (w : α → ℝ) :
+theorem mean_scale {α : Type*} [Fintype α] (c : ℝ) (w : α → ℝ) :
     mean (fun x => c * w x) = c * mean w := by
   unfold mean
   rw [← Finset.mul_sum]
   ring
 
-private theorem mean_scale_right {α : Type*} [Fintype α] (w : α → ℝ) (c : ℝ) :
+theorem mean_scale_right {α : Type*} [Fintype α] (w : α → ℝ) (c : ℝ) :
     mean (fun x => w x * c) = mean w * c := by
   unfold mean
   rw [← Finset.sum_mul]
   ring
 
-private theorem mean_const {α : Type*} [Fintype α] [Nonempty α] (c : ℝ) :
+theorem mean_const {α : Type*} [Fintype α] [Nonempty α] (c : ℝ) :
     mean (fun _ : α => c) = c := by
   unfold mean
   simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have h : (0 : ℝ) < Fintype.card α := by exact_mod_cast Fintype.card_pos
   field_simp [ne_of_gt h]
 
-private theorem mean_sub {α : Type*} [Fintype α] (f g : α → ℝ) :
+theorem mean_add {α : Type*} [Fintype α] (f g : α → ℝ) :
+    mean (fun x => f x + g x) = mean f + mean g := by
+  unfold mean
+  rw [Finset.sum_add_distrib, add_div]
+
+theorem mean_sub {α : Type*} [Fintype α] (f g : α → ℝ) :
     mean (fun x => f x - g x) = mean f - mean g := by
   unfold mean
   rw [Finset.sum_sub_distrib, sub_div]
 
-private theorem mean_nonneg {α : Type*} [Fintype α] (g : α → ℝ) (h : ∀ x, 0 ≤ g x) :
+theorem mean_nonneg {α : Type*} [Fintype α] (g : α → ℝ) (h : ∀ x, 0 ≤ g x) :
     0 ≤ mean g :=
   div_nonneg (Finset.sum_nonneg fun x _ => h x) (Nat.cast_nonneg _)
 
