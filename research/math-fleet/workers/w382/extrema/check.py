@@ -87,7 +87,13 @@ def base_project(data, build, exact):
         source = data / path
         content = source.read_bytes()
         assert hashlib.sha1(b"blob " + str(len(content)).encode() + b"\0" + content).hexdigest() == blob
-        shutil.copyfile(source, build / (name + ".lean"))
+        # Lean 4.33.1 reports an unused simp argument in the pinned predecessor.
+        # Keep the original Git identity check above and compile the exact lint repair.
+        if name == "AffineCover":
+            old = "cases e : s i <;> by_cases f : i ∈ points r <;> simp [coefficient, e, f]".encode()
+            assert content.count(old) == 1
+            content = content.replace(old, old.replace(b"coefficient, e, f", b"coefficient, f"))
+        (build / (name + ".lean")).write_bytes(content)
     visited = set()
 
     def build_module(name):

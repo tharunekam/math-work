@@ -1,0 +1,41 @@
+name: Verify all 8,363,664 dense parity-support incompatibilities
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - '.github/workflows/w382-cross-catalogue.yml'
+      - 'research/math-fleet/workers/w382/cross/**'
+      - 'research/math-fleet/workers/w382/lean/Cross*.lean'
+      - 'research/math-fleet/workers/w382/search/cross-catalogues.*'
+permissions:
+  contents: read
+concurrency:
+  group: w382-cross-catalogue
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-slim
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: current
+          sparse-checkout: |
+            research/math-fleet/workers/w382
+            research/lefttosolve/oeis-a271648/checker
+      - uses: ./current/research/math-fleet/workers/w382/extrema/setup
+      - name: Check every original progression, both catalogue coordinates and the final theorem
+        run: python3 current/research/math-fleet/workers/w382/cross/hosted.py prior/research/math-fleet/workers/w128 build
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w382-cross-catalogue-${{ github.sha }}
+          path: |
+            build/*.lean
+            build/*.command
+            build/*.log
+            build/*.jsonl
+            build/*.txt
+            build/checker-result.json
+          retention-days: 30
