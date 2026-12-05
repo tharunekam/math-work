@@ -1,5 +1,4 @@
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.Omega
+import Mathlib
 
 namespace OMA.EricksonBoundary
 
