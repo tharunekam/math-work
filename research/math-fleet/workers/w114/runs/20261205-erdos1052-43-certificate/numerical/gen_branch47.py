@@ -218,23 +218,37 @@ def emit(cuts, roots, final=False):
 
 
 def apply_degree_cursors(cuts, degree):
-    if degree["format"] != "W114-degree-v1" or degree["root"] != cuts["root"]:
+    version = degree["format"]
+    if version not in ("W114-degree-v1", "W114-degree-v2") or degree["root"] != cuts["root"]:
         raise ValueError("the degree stream does not cover the same root")
     rows = cuts["chunks"]
     positions = degree["cut_start_end"]
     assert len(positions) == len(rows)
+    keys = ["bit", "byte", "index", "next"]
+    if version == "W114-degree-v2":
+        assert degree["columns"] == keys
     for row, (index, start, stop) in zip(rows, positions):
-        assert row["id"] == index and 0 <= start <= stop <= degree["cut_bits"]
-        row["begin"]["bit"] = start
-        row["end"]["bit"] = stop
+        assert row["id"] == index
+        if version == "W114-degree-v1":
+            row["begin"]["bit"], row["end"]["bit"] = start, stop
+        else:
+            for name, cursor in (("begin",start),("end",stop)):
+                assert len(cursor) == len(keys)
+                assert row[name]["index"] == cursor[2]
+                row[name] = dict(zip(keys, cursor))
+        for name in ("begin","end"):
+            q=row[name]
+            assert 0<=q["bit"]<=degree["cut_bits"] and 0<=q["byte"]<=degree["sparse_bytes"]
+            assert 0<=q["index"]<=degree["nonterminals"] and (q["next"]==-1 or q["next"]>=q["index"])
     for row in rows:
-        for dep in row["deps"]:
-            assert row["begin"]["bit"] <= rows[dep]["begin"]["bit"] <= rows[dep]["end"]["bit"] <= row["end"]["bit"]
+        for key in keys[:3]:
+            assert row["begin"][key] <= row["end"][key]
+            for dep in row["deps"]:
+                assert row["begin"][key] <= rows[dep]["begin"][key] <= rows[dep]["end"][key] <= row["end"][key]
     root = rows[cuts["root"]]
     assert root["begin"]["bit"] == 0 and root["end"]["bit"] == degree["cut_bits"]
     assert root["end"]["byte"] == degree["sparse_bytes"]
-    assert root["end"]["index"] == degree["nonterminals"]
-
+    assert root["end"]["index"] == degree["nonterminals"] and root["end"]["next"] == -1
 
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
