@@ -1,6 +1,6 @@
 namespace ProfiniteDomain.PointBounds
 
-open Polynomial ProfiniteDomain.GenericLine
+open Polynomial NumberField ProfiniteDomain.GenericLine
 open scoped Classical
 
 /-- Evaluating polynomial coordinates after coefficient reduction agrees with
