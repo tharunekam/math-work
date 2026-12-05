@@ -5,6 +5,9 @@ on:
     paths:
       - 'research/math-fleet/workers/w160/vega16/capacity-polytope/**'
       - '.github/workflows/w160-capacity-polytope.yml'
+concurrency:
+  group: w160-capacity-polytope-replay
+  cancel-in-progress: false
 permissions:
   contents: read
 jobs:
