@@ -72,7 +72,13 @@ jobs:
           while IFS= read -r module; do
             label="${module##*/}"
             /usr/bin/time -v -o "../results/$label.resources" lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee "../results/$label.log"
+            case "$module" in
+              RegisteredPrimeKernel) ;;
+              *) mkdir -p "../results/provider/$(dirname "$module")"
+                 cp "$module".olean* "../results/provider/$(dirname "$module")/" ;;
+            esac
           done < ../results/order.txt
+          (cd ../results/provider && find . -type f -print0 | sort -z | xargs -0 sha256sum) > ../results/provider-oleans.sha256
           python3 ../worker/research/math-fleet/workers/w147/sha-prior/check_axioms.py ../results
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()

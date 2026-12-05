@@ -1,0 +1,28 @@
+{
+  "sourceCommit": "26dbd367bb31b2602fc7f2acb4c439c0df9309f1",
+  "canonical": "0fc25ebec133404b0ba28ea80a6abadb7f1953ee",
+  "priorMerged": "e63999e58b372de2ae7a531f1473191543319f39",
+  "priorPR": "https://github.com/lefttosolve2/open-math-agents/pull/171492",
+  "priorGitBlob": "1776f2f61933cfe89b7158f2fe1620d56b8422d9",
+  "registeredStatementGitBlob": "d777574fd753d6e66a17c66e6fd16fdb36b5276b",
+  "formalConjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "lean": "4.33.1",
+  "universe": "K : Type",
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47507329361",
+  "job": "https://github.com/tharunekam/math-work/actions/runs/47507329361/job/145634489767",
+  "artifact": "https://github.com/tharunekam/math-work/actions/runs/47507329361/artifacts/15928439687",
+  "artifactSha256": "58f8ea5058e97ffb8f906bbe8693852789388a09c3847453e6a88107972a0ed0",
+  "partialVerdict": "Three kernels clean; final registered adapter failed. The raw prime-kernel theorem is fully kernel checked on the complete historical proof and its five reduction prerequisites.",
+  "verified": [
+    "2026-12-05T10:51:35.8449096Z 'OMA_B6_Core.W147Export.primeKernel' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T10:51:39.3316061Z 'W147PrimeKernel.raw_type_eq_registered' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-12-05T10:51:39.3316570Z 'W147PrimeKernel.raw_zero_eq_registered' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "failed": [
+    "2026-12-05T10:51:39.3305169Z RegisteredPrimeKernel.lean:38:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+    "2026-12-05T10:51:39.3317142Z 'W147PrimeKernel.raw_scale_eq_registered' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+    "2026-12-05T10:51:39.3317803Z 'W147PrimeKernel.finite_prime_kernel' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+  ],
+  "repair": "Replace rewriting the cocycle law under an unreduced lambda with congrArg of the pointwise nsmul on the instantiated cocycle law. A fresh hosted replay must remove sorryAx from the final two traces."
+}
