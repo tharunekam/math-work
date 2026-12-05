@@ -2741,7 +2741,7 @@ theorem lower_dimensional_mass_order_zero (d M : ℕ)
     2 * (M : ℝ) * (Ideal.absNorm p.asIdeal : ℝ) ^ (-2 : ℝ)
   have hb : Summable b := (primeSquareMajorant_summable K).mul_left (2 * (M : ℝ))
   have hf (t : ℝ) (ht : 0 < t) (p : HeightOneSpectrum (RingOfIntegers K)) :
-      Summable (pointWeight (coefficientQuotientRing K A p) d (1 + t)) ∧
+      Summable (fun m => pointWeight (coefficientQuotientRing K A p) d (1 + t) m) ∧
       0 ≤ primeFiberMass K A d (1 + t) p ∧ primeFiberMass K A d (1 + t) p ≤ b p := by
     letI : p.asIdeal.IsMaximal := p.isMaximal
     letI := Ideal.Quotient.field p.asIdeal
