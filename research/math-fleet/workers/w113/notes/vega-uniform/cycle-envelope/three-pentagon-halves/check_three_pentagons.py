@@ -34,8 +34,15 @@ def call(args, **kw):
 
 def restore_two(archive_path, spec, old_registry, generated_index):
     name_to_sha = {n: obj['sha256'] for n, obj in generated_index.items()}
+    repairs = spec['corrected_sources']
     for name, relative in old_registry['native_sources'].items():
-        name_to_sha[name] = sha((rt.SOURCE / relative).read_bytes())
+        expected = old_registry['files'][relative]['sha256']
+        if name in repairs:
+            correction = repairs[name]
+            assert correction['original_sha256'] == expected
+            expected = correction['corrected_sha256']
+            assert sha((rt.SOURCE / correction['path']).read_bytes()) == expected
+        name_to_sha[name] = expected
     with zipfile.ZipFile(archive_path) as source:
         names = source.namelist()
         assert len(names) == len(set(names)), 'Duplicate ZIP member'
@@ -46,6 +53,9 @@ def restore_two(archive_path, spec, old_registry, generated_index):
         assert root['source_registry_sha256'] == spec['registry_sha256']
         assert root['formal'] == spec['formal'] and root['mathlib'] == spec['mathlib']
         assert not by_module['errors'] and set(by_module['accepted']) == set(name_to_sha)
+        assert root['original_run'] == 47552568543 and root['recovered'] == 114
+        assert root['original_zip_sha256'] == 'd81edd6f7071aee4ec2286ab3b9f778ded8d214a65d7521a8613f3bec3723cb9'
+        assert root['corrections'] == repairs and set(repairs) <= set(root['rechecked'])
         assert root['native_root'] == by_module['accepted']['FaceHalfComplete']
         assert TWO_TARGET in root['native_root']['axioms']
         restored = {}
@@ -73,7 +83,7 @@ def request_zip(spec):
     meta = json.loads(subprocess.check_output(['gh','api',f"{base}/actions/artifacts/{spec['artifact_id']}"],env=env))
     assert meta['workflow_run']['id'] == spec['producer_run']
     assert meta['workflow_run']['head_sha'] == spec['producer_head']
-    assert meta['name'] == 'w113-original-pentagon-sparse-halves-' + spec['producer_head']
+    assert meta['name'] == 'w113-recovered-pentagon-sparse-halves-' + spec['producer_head']
     assert meta['digest'] == 'sha256:' + spec['zip_sha256'] and not meta['expired']
     path = rt.ROOT / 'accepted-two-pentagons.zip'
     with path.open('wb') as out:
@@ -96,7 +106,10 @@ def main():
     two_reg_path = FAMILY / 'face-halves/sparse-face-registry.json'
     assert sha(two_reg_path.read_bytes()) == spec['registry_sha256']
     two_registry = read(two_reg_path)
-    two.check_tree(two_registry['files'])
+    repairs = spec['corrected_sources']
+    assert 'BilinearTransfer' in repairs and set(repairs) <= set(two_registry['native_sources'])
+    changed = {two_registry['native_sources'][name] for name in repairs}
+    two.check_tree({p: data for p, data in two_registry['files'].items() if p not in changed})
     original_guard = rt.SOURCE / two_registry['original_sources']['C00PrimitiveGuard']
     exact = subprocess.check_output(['node', HERE/'verify_tetrahedra.mjs', original_guard])
     assert json.loads(exact) == read(HERE/'registry.json')['counts']
