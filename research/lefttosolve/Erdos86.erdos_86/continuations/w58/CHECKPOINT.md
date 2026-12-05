@@ -2,6 +2,12 @@
 
 The exact target is `type_of% @Erdos86.erdos_86`. The draft in `Root.lean` has one remaining proof placeholder. No official root checker verdict or upstream PR exists for this worker's submission.
 
+## December 5, 19:20 UTC — exact acyclic finite maxima and a sharp order class
+
+The safe-prefix dynamic program certifies 8, 20 and 48 retained edges as the acyclic square-free maxima in dimensions 3, 4 and 5. An independent one-shore clique recurrence gives the same bounds for arbitrary orders through five labels. The formula $2^{n-1}(n+1)/2$ has a proof in every dimension for recursive affine comparison orders, including the sharper nonnegative directional objective. All acyclic square-free graphs, without the comparison restriction, satisfy the sharp scalar transport relaxation with limiting density at most $2-\sqrt2$. At higher density, every unrestricted square-free graph has a positive proportion of bounded-dimensional rooted faces containing an alternating cycle on the first two Hamming shells. The scalar rank tests alone cannot establish the linear vacancy price for the unrestricted root. [Finite replay](acyclic_prefix_dp.md) · [Affine orders](affine_order_cliques.md) · [Rank LP](acyclic_rank_lp.md) · [Limitations](acyclic_rank_transport.md)
+
+The two canonical link-rank Lean modules at `40c235031ffaf30d481c7d702212a42356c4f7f6` are queued on the pinned verifier at `ee99be230ac65261d2f3c83ce1977ea5308ed7cc`. The full weighted graph proof and integrated checker jobs below remain queued. [Rank transport check](https://github.com/tharunekam/math-work/actions/runs/47558893811)
+
 ## December 5, 18:52 UTC — exact graph-level source assembled
 
 The 19 Lean source modules at 4e4bdde1286d99fdc522ba95c1899ea8ebee7051 reach `MathFleet.W58.SharpSinkGraphs.exact_maximum`, the exact edge count on actual cube graphs whose parity outmap has a unique sink on every face. They also contain `WeightedSinkAttainment.exists_weighted_max` for every real axis-weight vector. All source files passed the placeholder scan. The complete checker will elaborate the 19 files with warnings as errors and audit 62 declarations against the standard kernel-axiom allowlist. It is queued, so this remains a written proof and verification candidate. [Immutable manifest](receipts/20261205T1852Z-weighted-kernel-stage.json) · [Pinned full run](https://github.com/tharunekam/math-work/actions/runs/47556000432)

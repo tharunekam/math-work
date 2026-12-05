@@ -23,3 +23,21 @@ The cube case takes \(S=\{e_1,\ldots,e_n\}\). The terminal recursion may also us
 **Stability under order changes.** For any reference order \(\prec_0\) as in the theorem, count \(I_2\) unordered pairs at Hamming distance two with different relative order in a given order \(\prec\). Then \(\sum_v\omega(J_v^\prec)\le 2^{n-1}(n+1)/2+I_2\). Sort one order into the other by adjacent interchanges of inversions, each inverted pair interchanged once. At distance two exactly one of the two affected local graphs gains the coordinate-pair edge while the other loses it, so the sum increases by at most one. At other distances no local graph changes.
 
 This supplies an exact finite result for a class of orders in the acyclic square-free cube problem and a separate order-only inequality. The unqualified bound for arbitrary orders is only computationally established through five coordinate labels.
+
+## Exact nonnegative directional support
+
+Let \(w_i\ge0\) and write \(p_i\) for the fraction of direction-\(i\) edges retained. The same recursively split class satisfies the sharp inequality
+\[
+ \sum_i w_i(2p_i-1)\le \max_i w_i .
+\]
+Replace every clique number in the induction by its maximum weight. The two internal clique weights are at least the largest single label weights \(M_A,M_B\) in their respective parts. The earlier-half comparison saves at least \(\min(M_A,M_B)\). Each child contributes at most half its total weight plus half its largest label weight; averaging the saving gives the desired half of total weight plus half of \(\max(M_A,M_B)\) for the combined clique weight. Averaging on the odd shore gives the inequality. Taking the maximizing axis as the full direction in the explicit construction attains the bound for every nonnegative weight vector. In particular \(\sum_i(2p_i-1)_+\le1\) by choosing indicators of the positively biased directions.
+
+## Compatible orders on both shores
+
+There is a second sufficient assumption allowing arbitrary orders within each individual shore. Suppose the parity orientation of the square-free graph admits a topological order and there is an odd translation \(t\) for which the order of odd pairs at distance two agrees with the order of their translates on the even shore. At odd \(v\) put \(S\) equal to its retained directions and \(T\) equal to those at the even \(v+t\). A pair \(i,j\in S\) forces \(v+e_i+e_j\) earlier than \(v\), while a pair \(i,j\in T\) forces \(v+t+e_i+e_j\) later than \(v+t\). Therefore \(S\cap T\) has at most one label. The two weighted degrees sum to at most \(\sum_i w_i+\max_i w_i\). Averaging gives the same directional bound for any nonnegative \(w\). Arbitrary odd translations may be used, including translations in a single coordinate.
+
+More generally let \(I_t\) count the unordered odd pairs at distance two which disagree after translation. Each pair of labels in \(S\cap T\) forces a distinct disagreement, and the common pair cannot be counted at the other endpoint, where the odd comparison is reversed. Hence
+\[
+ \sum_{v\text{ odd}}\binom{\max(0,D(v)+D(v+t)-n)}{2}\ \le I_t .
+\]
+The piecewise linear interpolation of \(k\mapsto\binom{k}{2}\) on \(k=0,1,\ldots\), extended by zero to negative arguments, is convex and nondecreasing. Thus \(I_t/2^{n-1}\) is at least its value at \(n(2p-1)\). A sequence of acyclic counterexamples of density bounded above one half would require a positive proportion of reversed distance-two comparisons between its shores for every odd translation. This is a necessary condition and does not assert the existence of a compatible shift in general.
