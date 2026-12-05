@@ -1,6 +1,8 @@
 # Independent exact review of the square-board cumulant certificates
 
-I checked the claimed two-sided inequalities for all orders on the perfect $k$ by $k$ matching board using a second implementation. At ranks $2$ through $12$, the proposed rational radii and finite-order cutoffs pass the tests recorded in [the raw output](evidence/square-hurwitz-through12.txt). The additional computations use the same published physical law and independently reconstruct its rational numerator, certify its roots, and evaluate its logarithmic derivative.
+I checked the claimed two-sided inequalities for all orders on the perfect $k$ by $k$ matching board using a second implementation. At ranks $2$ through $12$, the proposed rational radii and finite-order cutoffs pass the tests recorded in [the raw output](evidence/square-hurwitz-through12.txt). The independent extension through $k=16$ verifies exactly 1,475, 1,771, 2,097, and 2,454 finite orders at sides 13, 14, 15, and 16 respectively, followed in each case by the all-order analytic estimate. [Independent rank 13–16 output](evidence/square-hurwitz-13-16.txt)
+
+The computations use the same published physical law and independently reconstruct its rational numerator, certify its roots, and evaluate its logarithmic derivative.
 
 ## Reconstructing the physical law
 
