@@ -1,0 +1,78 @@
+name: w93 packed-hint kernel benchmark
+on:
+  push:
+    branches:
+      - research/math-fleet/w93-audit-packed
+    paths:
+      - .github/workflows/w93-audit-packed.yml
+      - research/math-fleet/workers/w93/audit/pack_seed19.py
+      - research/math-fleet/workers/w93/audit/Seed19Packed.lean
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w93/audit
+      - name: Rebuild the alternate candidate and check the RUP data
+        shell: bash
+        run: |
+          set -euo pipefail
+          worker=research/math-fleet/workers/w93
+          leaf=Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H3.lean
+          git fetch --no-tags --depth 1 --filter=blob:none origin afa62ea03b0556ffa517d73315a04252790f3ea3
+          git show "FETCH_HEAD:$worker/proofs/$leaf" > "$RUNNER_TEMP/original.lean"
+          python3 "$worker/audit/pack_seed19.py" "$RUNNER_TEMP/original.lean" "$RUNNER_TEMP/packed.lean"
+          cmp "$worker/audit/Seed19Packed.lean" "$RUNNER_TEMP/packed.lean"
+      - name: Install pinned Lean
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst |
+            tar --zstd -xf - --exclude='*.a' --exclude='*.ilean' --exclude='*.bc' --exclude='*.c' --exclude='*/src/*'
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+      - name: Extract exact numeric data and three original proof declarations
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          s = Path('packed.lean').read_text()
+          a = s.index('namespace W93Rup')
+          b = s.index('set_option maxRecDepth', s.index('theorem joinSlices'))
+          Path('PackedData.lean').write_text('import Lean\n' + s[a:b] + '\nend W93Proof\n')
+          rows = re.findall(r'(set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ndef slice(\d+) : [^\n]+)', s[b:])
+          assert len(rows) == 165
+          for at in (0, len(rows)//2, len(rows)-1):
+              code, start = rows[at]
+              print(f'benchmarking actual RUP rows [{start}, {int(start)+24})')
+              witness = ('theorem checked' + start + ' : Slice ' + start + ' ' +
+                         str(int(start)+24) + ' := slice' + start + '.down')
+              Path('Spot'+str(at)+'.lean').write_text('import PackedData\nnamespace W93Proof\n' +
+                  code + '\n' + witness + '\n#print axioms checked' + start + '\nend W93Proof\n')
+          PY
+      - name: Compile data and check the beginning, middle, and end of the trace
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          export LEAN_PATH="$RUNNER_TEMP"
+          lean --version
+          /usr/bin/time -f 'DATA elapsed=%e maxrss_kib=%M' timeout 360 lean -j1 -o PackedData.olean PackedData.lean 2>&1 | tee Data.log
+          for index in 0 82 164; do
+            /usr/bin/time -f "SPOT $index elapsed=%e maxrss_kib=%M" timeout 360 lean -j1 "Spot$index.lean" 2>&1 | tee "Spot$index.log"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: packed-kernel-benchmark
+          path: |
+            ${{ runner.temp }}/Data.log
+            ${{ runner.temp }}/Spot*.log
