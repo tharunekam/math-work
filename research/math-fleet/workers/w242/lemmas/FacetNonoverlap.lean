@@ -51,6 +51,7 @@ theorem side_facet_interiors_disjoint {V : Type*} [NormedAddCommGroup V] [Normed
   apply Set.disjoint_left.mpr
   rintro z ⟨x, hx, rfl⟩ ⟨y, hy, hxy⟩
   apply Set.disjoint_left.mp hsec (facet_interior_mem_openCone f o p q x h₁.ne' hx)
-  convert facet_interior_mem_openCone g o s t y h₃.ne' hy using 1 <;> rw [hxy, ho]
+  convert facet_interior_mem_openCone g o s t y h₃.ne' hy using 1
+  rw [hxy, ho]
 
 end DurerFleet
