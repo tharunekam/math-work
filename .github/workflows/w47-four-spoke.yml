@@ -1,0 +1,55 @@
+name: W47 four-spoke exact wheel and pinned arithmetic
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - research/math-fleet/workers/w47/runs/a154258/four-spoke/**
+      - .github/workflows/w47-four-spoke.yml
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Exact wheel and certificate replay
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y python3-numpy g++ elan
+          cd "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/four-spoke/"
+          g++ -O3 -std=c++17 wheel.cpp -o /tmp/wheel
+          /tmp/wheel > /tmp/wheel.log
+          cmp wheel.log /tmp/wheel.log
+          /usr/bin/python3 wheel_independent.py > /tmp/independent.log
+          cmp wheel_independent.log /tmp/independent.log
+          python3 fixed_cert.py > /tmp/fixed.log
+          cmp fixed_cert.log /tmp/fixed.log
+          sha256sum -c SHA256SUMS
+          cat /tmp/fixed.log
+      - name: Install pinned Lean and Mathlib cache
+        working-directory: formal
+        run: |
+          set -eu
+          elan toolchain install "$(cat lean-toolchain)"
+          lake env lean --version
+          lake exe cache get Mathlib
+      - name: Check exact supporting arithmetic, not root
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          cp "$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w47/runs/a154258/four-spoke/FourSpokeBudget.lean" /tmp/FourSpokeBudget.lean
+          sha256sum /tmp/FourSpokeBudget.lean
+          echo "source_commit=$GITHUB_SHA"
+          lake env lean -j1 --root=/tmp -DautoImplicit=false -DmaxHeartbeats=0 /tmp/FourSpokeBudget.lean 2>&1 | tee /tmp/four-spoke.log
+          if grep -Eq '(warning:|sorryAx|Lean.ofReduceBool)' /tmp/four-spoke.log; then exit 1; fi
+          echo "Supporting arithmetic only: no root verdict."
