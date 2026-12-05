@@ -2,7 +2,7 @@
   "problem_id": "Erdos66.erdos_66",
   "worker_branch": "research/math-fleet/w59",
   "status": "IN_PROGRESS",
-  "as_of": "2026-12-05 08:10 UTC",
+  "as_of": "2026-12-05 08:30 UTC",
   "claim_commit": "bb23a85f8deddcb3ff3d7305224a036f083edcf1",
   "site_claim": {
     "role": "checker",
@@ -204,5 +204,40 @@
       "double_mem_forces_exception",
       "card_le_even_formula_exceptions"
     ]
+  },
+  "base_four_research": {
+    "construction": "S=U ∪ (2U+{4^j:j≥0}), where the base-four digits of U belong to {0,1}.",
+    "written_arguments": [
+      "notes/base-four-construction.md",
+      "notes/base-four-exception-order.md",
+      "notes/base-four-size-and-repair.md",
+      "notes/staircase-deficit.md",
+      "notes/base-four-thinning-obstruction.md",
+      "notes/base-four-moments.md"
+    ],
+    "finite_verification": {
+      "rows": [
+        0,
+        262143
+      ],
+      "receipt": "notes/base-four-rows.json",
+      "command": "python3 check_base_four.py",
+      "working_directory": "notes",
+      "representations_vector_sha256": "d1950da8f9961a3933cc1f466b046da4df3cea0d79b8183d7e856a42fcae66d8"
+    },
+    "formal_verification": "Checker pending for the full infinite construction; first checker reported elaboration errors. The repaired source is under verification.",
+    "result_scope": "Exact staircase on a density-one set. Global limit fails at explicit spikes. Every subset of this construction is excluded from solving the registered theorem."
+  },
+  "fluctuation_research": {
+    "kind": "written, independently reviewed arguments",
+    "references": [
+      "notes/fluctuation-density.md",
+      "notes/finite-critical-radius.md",
+      "notes/residue-distribution.md",
+      "notes/residue-stability-sharpness.md",
+      "notes/residue-distribution-on-average.md"
+    ],
+    "finite_lean_helpers": "pending pinned checker",
+    "registered_theorem": "IN_PROGRESS"
   }
 }

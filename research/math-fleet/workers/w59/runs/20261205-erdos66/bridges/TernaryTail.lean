@@ -14,7 +14,7 @@ def words : ℕ → Finset ℕ
   | 0 => {0}
   | m+1 => ((words m).product (range 3)).image fun p => 4*p.1+p.2
 
-private theorem words_card (m : ℕ) : (words m).card ≤ 3^m := by
+theorem words_card (m : ℕ) : (words m).card ≤ 3^m := by
   induction m with
   | zero => simp [words]
   | succ m ih =>
@@ -23,7 +23,7 @@ private theorem words_card (m : ℕ) : (words m).card ≤ 3^m := by
       _ = (words m).card * 3 := by rw [Finset.card_product, Finset.card_range]
       _ ≤ 3^(m+1) := by rw [pow_succ]; exact Nat.mul_le_mul_right _ ih
 
-private theorem sum_word (m : ℕ) {a b : ℕ} (ha : Thin a) (hb : Thin b)
+theorem sum_word (m : ℕ) {a b : ℕ} (ha : Thin a) (hb : Thin b)
     (hs : a+b < 4^m) : a+b ∈ words m := by
   induction m generalizing a b with
   | zero =>
@@ -39,11 +39,11 @@ private theorem sum_word (m : ℕ) {a b : ℕ} (ha : Thin a) (hb : Thin b)
     change 4*(a/4+b/4)+(a%4+b%4)=a+b
     omega
 
-private def exceptionalCover (m : ℕ) : Finset ℕ :=
+def exceptionalCover (m : ℕ) : Finset ℕ :=
   words m ∪ (((words m).product ((range m).product (range m))).image
     fun p => 2*p.1+4^p.2.1+4^p.2.2)
 
-private theorem cover_card (m : ℕ) :
+theorem cover_card (m : ℕ) :
     (exceptionalCover m).card ≤ 3^m * (1+m*m) := by
   let W := words m
   let I := (range m).product (range m)
@@ -64,6 +64,22 @@ private theorem positive_row {A : Set ℕ} {n : ℕ} (h : sumRep A n ≠ 0) :
   obtain ⟨hd,ha,hb⟩ := Finset.mem_filter.mp hp
   exact ⟨a,ha,b,hb,Finset.HasAntidiagonal.mem_antidiagonal.mp hd⟩
 
+/-- The cover includes every self-sum of two shifted words within the window. -/
+theorem shifted_sum_in_cover (m a b i j : ℕ) {n : ℕ} (hlt : n < 4^m)
+    (ha : Thin a) (hb : Thin b) (he : 2*a+4^i+(2*b+4^j)=n) : n ∈ exceptionalCover m := by
+  have hsum : a+b < 4^m := by omega
+  have small (k : ℕ) (hk : 4^k ≤ n) : k < m := by
+    by_contra! hmk
+    have := Nat.pow_le_pow_right (by decide : 0 < 4) hmk
+    omega
+  apply Finset.mem_union_right
+  apply Finset.mem_image.mpr
+  refine ⟨(a+b,i,j),Finset.mem_product.mpr ⟨sum_word m ha hb hsum,
+    Finset.mem_product.mpr ⟨Finset.mem_range.mpr (small i (by omega)),
+      Finset.mem_range.mpr (small j (by omega))⟩⟩, ?_⟩
+  change 2*(a+b)+4^i+4^j=n
+  omega
+
 private theorem bad_in_cover (n m : ℕ) (hlt : n < 4^m)
     (h : sumRep S n ≠ 2*(Nat.log 4 n+1)) : n ∈ exceptionalCover m := by
   by_cases hz : n=0
@@ -74,18 +90,9 @@ private theorem bad_in_cover (n m : ℕ) (hlt : n < 4^m)
       fun hzero => h (exact_off_self (Nat.pos_of_ne_zero hz) hu hzero)
     obtain ⟨x,⟨_,⟨a,ha,rfl⟩,_,⟨i,rfl⟩,hx⟩,y,⟨_,⟨b,hb,rfl⟩,_,⟨j,rfl⟩,hy⟩,hs⟩ :=
       positive_row hv
-    have hsum : a+b < 4^m := by omega
-    have small (k : ℕ) (hk : 4^k ≤ n) : k < m := by
-      by_contra! hmk
-      have := Nat.pow_le_pow_right (by decide : 0 < 4) hmk
-      omega
-    apply Finset.mem_union_right
-    apply Finset.mem_image.mpr
-    refine ⟨(a+b,i,j),Finset.mem_product.mpr ⟨sum_word m ha hb hsum,
-      Finset.mem_product.mpr ⟨Finset.mem_range.mpr (small i (by omega)),
-        Finset.mem_range.mpr (small j (by omega))⟩⟩, ?_⟩
-    change 2*(a+b)+4^i+4^j=n
-    omega
+    change 2*a+4^i=x at hx
+    change 2*b+4^j=y at hy
+    exact shifted_sum_in_cover m a b i j hlt ha hb (by omega)
   · obtain ⟨a,ha,b,hb,hs⟩ := positive_row hu
     rw [← hs]
     exact Finset.mem_union_left _ (sum_word m ha hb (hs.symm ▸ hlt))

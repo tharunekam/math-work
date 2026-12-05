@@ -56,11 +56,11 @@ jobs:
           sources=()
           for path in "$folder"/*.lean; do
             case "$(basename "$path")" in
-              XPackedSquare.lean|Numerical4096.lean|ZFiniteWitness.lean) continue ;;
+              XPackedSquare.lean|Numerical4096.lean|ZFiniteWitness.lean|ZZWitness4377.lean) continue ;;
             esac
             sources+=("$path")
           done
-          sources+=("$folder/XPackedSquare.lean" "$folder/Numerical4096.lean" "$folder/ZFiniteWitness.lean")
+          sources+=("$folder/XPackedSquare.lean" "$folder/Numerical4096.lean" "$folder/ZFiniteWitness.lean" "$folder/ZZWitness4377.lean")
           for file in "${sources[@]}"; do
             sha256sum "$file"
             if grep -nE '\b(sorry|admit|axiom|native_decide)\b' "$file"; then exit 1; fi
