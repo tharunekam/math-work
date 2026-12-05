@@ -58,7 +58,7 @@ const search = (D,K,thr,prefix,useWeights=false,limit=Infinity)=>{
  function weightedCut(a,n,k,x,live){
   const active=[];for(let i=0;i<D.n;i++)if((a[i>>>5]>>>(i%32))&1)active.push(i);
   const w=new Int32Array(D.n),load=new Int32Array(D.n);for(const i of active)w[i]=256;
-  for(let it=0;it<12;it++){
+  for(let it=0;it<(useWeights==='deep'?16:12);it++){
     const ranked=[],ordered=active.slice().sort((i,j)=>w[j]-w[i]), sums=[0];for(const i of ordered)sums.push(sums.at(-1)+w[i]);
     let total=sums.at(-1);
     for(const t of live){
@@ -82,7 +82,7 @@ const search = (D,K,thr,prefix,useWeights=false,limit=Infinity)=>{
    if(n<=k*F)return true;if(!k)return false;
    const live=[];for(const r of rows){if(!fits(r.b,x))continue;let cap=F;for(const c of r.css){if(c.sz<=cap)break;cap=Math.max(cap,hit(a,c))}
    if(cap>F)live.push({r,g:cap-F})}
-   if(useWeights && depth<=2 && live.length>0 && weightedCut(a,n,k,x,live)){cuts++;return false;}live.sort((a,b)=>b.g-a.g||a.r.q-b.r.q);
+   if(useWeights && depth<=(useWeights==='deep'?4:2) && live.length>0 && weightedCut(a,n,k,x,live)){cuts++;return false;}live.sort((a,b)=>b.g-a.g||a.r.q-b.r.q);
    for(let i=0;i<live.length;i++){
      if(bound(live,i,k,x)<n){cuts++;return false}
      const row=live[i].r,next=take(row.b,x);
@@ -116,14 +116,14 @@ if (require.main === module) {
         const three = Number(threeArg), five = Number(fiveArg);
         if (!Number.isInteger(budget) || budget < 3 || budget > 40 ||
             !Number.isInteger(three) || three < -1 || three > 2 ||
-            !Number.isInteger(five) || five < -1 || five > 4 || !['plain','weighted'].includes(method)) {
+            !Number.isInteger(five) || five < -1 || five > 4 || !['plain','weighted','weighted-deep'].includes(method)) {
             throw Error('Invalid cardinality, partition or solver method');
         }
         const data = generate(height,parity,fallback);
-        const result = search(data,budget,[157,503,2309],[[3,three],[5,five]],method==='weighted');
+        const result = search(data,budget,[157,503,2309],[[3,three],[5,five]],method==='weighted-deep'?'deep':method==='weighted');
         console.log(JSON.stringify({height,parity,budget,fallback,three,five,method,
             shifts:data.n,explicitPrimes:data.classes.length,...result}));
     } else {
-        throw Error('Use certify HEIGHT PARITY BUDGET FALLBACK or partition HEIGHT PARITY BUDGET FALLBACK THREE FIVE plain|weighted');
+        throw Error('Use certify HEIGHT PARITY BUDGET FALLBACK or partition HEIGHT PARITY BUDGET FALLBACK THREE FIVE plain|weighted|weighted-deep');
     }
 }
