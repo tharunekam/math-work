@@ -50,11 +50,9 @@ theorem cross_red_excluded (f : Nat → Bool) (m : Original278 f) (small : count
     (left : f (a+i)=true) (right : f (139+(b+j))=true) : False := by
   rcases empty_borders_of_twenty_one f m small with first | second
   · have blue := first a ha i hi
-    simp only [Nat.zero_add,left] at blue
-    contradiction
+    simpa [Nat.zero_add,left] using blue
   · have blue := second b hb j hj
-    simp only [right] at blue
-    contradiction
+    simpa [right] using blue
 
 #print axioms empty_borders_of_twenty_one
 #print axioms cross_red_excluded
