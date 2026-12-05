@@ -2,7 +2,7 @@
   "problem": "mo-364725",
   "worker": "w112",
   "scope": "Exact signed odd coefficient peeling, finite oriented boundary variation, and a physical unit-facet witness",
-  "status": "SOURCE_COMPILED_SIX_AXIOMS_RECORDED",
+  "status": "VERIFIED_NINE_EXPORTS",
   "worker_source": {
     "commit": "007c728f03d499e8a431a3b55a07bdf14c1ec51c",
     "path": "research/math-fleet/workers/w112/gen2/BoundaryPeeling.lean",
@@ -55,9 +55,50 @@
         "exit_code": 0,
         "stderr": "",
         "stdout": "'W112.BoundaryPeeling.odd_decomposition' depends on axioms: [propext, Quot.sound]\n'W112.BoundaryPeeling.scalar_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.oriented_row_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_peeling' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_sign_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "repository_archive": {
+        "commit": "6fde2ccc409c1bab8e6747a25d37a9b1af57df7b",
+        "path": "research/math-fleet/workers/w112/warm-cover-receipts/47527104446-1/r2-007c728f03d499e8a431a3b55a07bdf14c1ec51c/checker.zip"
+      }
+    },
+    {
+      "run": "https://github.com/tharunekam/math-work/actions/runs/47528132185",
+      "job": "145699138495",
+      "attempt": 1,
+      "round": 1,
+      "workflow_commit": "ce82e40838f2cc6ea61124f53d7fe3b9d0e1db93",
+      "worker_commit": "fc21e6e8c0379285d3e91e949dd8948d159e9a13",
+      "artifact_id": "15938063331",
+      "artifact_name": "w112-warm-47528132185-1-r1-fc21e6e8c0379285d3e91e949dd8948d159e9a13",
+      "artifact_sha256": "a0bcc5208901f8ec7d8cf85b5419660ee9642bb6823ff3ebad6e74b367e03f5e",
+      "archive_bytes": 63986,
+      "compile": {
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "-o",
+          ".lake/build/lib/lean/BoundaryPeeling.olean",
+          "BoundaryPeeling.lean"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "axioms": {
+        "argv": [
+          "lake",
+          "env",
+          "lean",
+          "-DwarningAsError=true",
+          "Audit.lean"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "'W112.BoundaryPeeling.oriented_row_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.variation_defect_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'W112.BoundaryPeeling.exists_unit_of_variation_lt' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
       }
     }
   ],
-  "pending_axiom_run": "https://github.com/tharunekam/math-work/actions/runs/47528132185",
-  "reason": "The complete nine-theorem source compiled. The second manifest separately prints the quantitative extension's three axiom lists."
+  "verification": "Both downloaded archives matched the official ZIP digest and contained identical SHA-256 and Git blob source snapshots. All nine public theorems were directly printed and all four commands exited zero."
 }
