@@ -1,138 +1,69 @@
-name: Check the five W116 files on the bound upstream base
+name: Verify W116's accepted owner bundle and publisher input
+
 'on':
   push:
     branches: ['research/math-fleet/w390']
     paths:
       - '.github/workflows/w116-current-base.yml'
-      - 'verification/w116-current-base-20261205/verify.py'
-      - 'verification/w116-current-base-20261205/binding.json'
-      - 'verification/w116-current-base-20261205/manifest.json'
-      - 'verification/w116-current-base-20261205/w116-five-files.bundle'
-  workflow_dispatch: {}
+      - 'cleanup/w116-erdos107-publication/owner-f1ea29bd/READY_FOR_PUBLISH.json'
+      - 'cleanup/w116-erdos107-publication/owner-f1ea29bd/verify-owner-bundle.py'
+      - 'cleanup/w116-erdos107-publication/owner-f1ea29bd/validate-production.py'
 permissions:
+  actions: read
   contents: read
 concurrency:
   group: w116-current-base-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 env:
-  PAYLOAD: verification/w116-current-base-20261205
-  BASE: cb151dc4c59778f93d1616d2876f36655f85e5d8
-  HEAD: 28a1b04b1be3d9cc6c2ded8ead842b3b31e2d7c6
-  FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
-  MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+  PACKET: cleanup/w116-erdos107-publication/owner-f1ea29bd
+  EVIDENCE: b491bd4d1dd22095ef52e4a96b8862dfb2d4ea68
 jobs:
-  verify:
+  inspect:
     runs-on: ubuntu-24.04
-    timeout-minutes: 330
-    defaults:
-      run:
-        shell: bash
+    timeout-minutes: 25
     steps:
-      - name: Check out the immutable workflow inputs
+      - name: Read the owner packet and its validation programs
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
+          path: packet
           ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: cleanup/w116-erdos107-publication/owner-f1ea29bd
+      - name: Read the immutable signed-publisher evidence inputs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
           path: evidence
+          ref: ${{ env.EVIDENCE }}
           persist-credentials: false
-          sparse-checkout: verification/w116-current-base-20261205
-      - name: Check out stock checker and all dependency inputs
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: lefttosolve2/open-math-agents
-          ref: ${{ env.BASE }}
-          path: checker
-          persist-credentials: false
-          fetch-depth: 1
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /tools/
-            /data/
-            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H1.lean
-            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H2.lean
-            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H3.lean
-            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.H4.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.H2.R1.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.H1.R1.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H4.R1.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.lean
-            /reductions/Erdos107.erdos_107.R1.H1.R1.lean
-            /reductions/Erdos107.erdos_107.R1.lean
-      - name: Bind the native bundle, the five additions and every prerequisite
+          sparse-checkout: cleanup/w116-erdos107-publication/owner-f1ea29bd
+      - name: Recover the source archive from the owner's five successful stock jobs
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          test "$(git -C evidence rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(jq -r .base "evidence/$PAYLOAD/binding.json")" = "$BASE"
-          test "$(jq -r .head "evidence/$PAYLOAD/binding.json")" = "$HEAD"
-          python3 -I "evidence/$PAYLOAD/verify.py" inputs
-      - name: Check out the catalog's pinned Formal Conjectures release
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-        with:
-          repository: google-deepmind/formal-conjectures
-          ref: ${{ env.FORMAL }}
-          path: formal
-          persist-credentials: false
-      - name: Restore and verify the pinned Lean and Mathlib toolchain once
-        working-directory: formal
+          mkdir results
+          test "$(git -C evidence rev-parse HEAD)" = "$EVIDENCE"
+          gh api repos/tharunekam/math-work/actions/artifacts/15949707196 > results/artifact.json
+          jq -e '.id == 15949707196 and .expired == false and .workflow_run.id == 47553121704 and .workflow_run.head_sha == "af6b85c3a7f513e13cf4e51ddf3eca7b65e40dab" and .digest == "sha256:60e4736d6afb6374c63881f25768bd9cdbc94a76c2c274f9f6668f5db1281f02"' results/artifact.json
+          gh api repos/tharunekam/math-work/actions/artifacts/15949707196/zip > owner.zip
+          echo '60e4736d6afb6374c63881f25768bd9cdbc94a76c2c274f9f6668f5db1281f02  owner.zip' | sha256sum --check
+          gh api repos/tharunekam/math-work/git/blobs/633e7521ecf0ee13716a34a1adc7514afb6b119a --jq '.content' | base64 --decode > pinned-publisher.py
+          test "$(git hash-object pinned-publisher.py)" = 633e7521ecf0ee13716a34a1adc7514afb6b119a
+      - name: Verify the native bundle and inspect the proposed fork ref
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$FORMAL"
-          test "$(cat lean-toolchain)" = leanprover/lean4:v4.33.1
-          echo 'c8ffc0d59f492007162fe54c68396e4b9f2f305fcf69210a7fbaf0b18fcd8cd9  lake-manifest.json' | sha256sum --check
-          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
-          curl -fsSL --retry 3 -o "$archive" https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst
-          echo "890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235  $archive" | sha256sum --check
-          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
-          rm -- "$archive"
-          bin="$RUNNER_TEMP/lean-4.33.1-linux/bin"
-          echo "$bin" >> "$GITHUB_PATH"
-          export PATH="$bin:$PATH"
-          lean --version | tee ../results/lean-version.txt
-          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 ../results/lean-version.txt
-          lake exe cache get > ../results/cache.log 2>&1
-          test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
-          jq -r '.packages[] | [.name,.rev] | @tsv' lake-manifest.json > ../results/packages.tsv
-          while read -r name revision; do
-            test "$(git -C ".lake/packages/$name" rev-parse HEAD)" = "$revision"
-          done < ../results/packages.tsv
-      - name: Run all five stock kernels and axiom audits
+          python3 -IB "packet/$PACKET/verify-owner-bundle.py" owner.zip "evidence/$PACKET/stock-receipt.json" --receiver "$RUNNER_TEMP/w116-owner.git" --output results/owner-transport.json
+          cat results/owner-transport.json
+      - name: Exercise the deployed publisher with the real tree and receipts in an isolated local repository
         run: |
           set -euo pipefail
-          outcome=0
-          for item in reduction H1 H2 H3 H4; do
-            if python3 -I "evidence/$PAYLOAD/verify.py" run "$item"; then
-              printf '%s\taccepted\n' "$item" >> results/summary.tsv
-            else
-              rc=$?
-              printf '%s\tfailed\t%s\n' "$item" "$rc" >> results/summary.tsv
-              printf '%s\n' "$item" >> results/replay-list.txt
-              outcome=1
-            fi
-          done
-          exit "$outcome"
-      - name: Archive each raw proof, checker stream and binding
+          python3 -IB "packet/$PACKET/validate-production.py" evidence "$RUNNER_TEMP/w116-owner.git" "packet/$PACKET/READY_FOR_PUBLISH.json" --publisher-file pinned-publisher.py > results/owner-schema.json
+          cat results/owner-schema.json
+      - name: Preserve the native checks and fork observation
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: w116-current-base-${{ env.HEAD }}-attempt-${{ github.run_attempt }}
+          name: w116-owner-native-readback-${{ github.sha }}-${{ github.run_attempt }}
           path: results/
-          if-no-files-found: error
-          retention-days: 14
-      - name: Retain extra diagnostics for incomplete or rejected stock outcomes
-        if: always() && hashFiles('results/replay-list.txt') != ''
-        run: |
-          set -euo pipefail
-          outcome=0
-          while read -r item; do
-            python3 -I "evidence/$PAYLOAD/verify.py" supplement "$item" || outcome=1
-          done < results/replay-list.txt
-          exit "$outcome"
-      - name: Archive supplementary diagnostic replays
-        if: always() && hashFiles('results/replay-list.txt') != ''
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w116-supplementary-${{ env.HEAD }}-attempt-${{ github.run_attempt }}
-          path: supplementary-results/
           if-no-files-found: error
           retention-days: 14
