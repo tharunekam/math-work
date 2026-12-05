@@ -74,7 +74,10 @@ for v in range(N):
             assert bit(words[kind[v]], phase) == (bit(WORD,(phase+1)%P) ^ (bit(WORD,phase)|(row&1)))
 def pack(values, width):
     return sum(x << (width*i) for i,x in enumerate(values))
-source = Path(__file__).resolve().parents[1]/'native-lean/W51Word13Certificate.lean'
+here=Path(__file__).resolve().parent
+source=here/'W51Word13Certificate.lean'
+if not source.exists():
+    source=here.parent/'native-lean/W51Word13Certificate.lean'
 text=source.read_text()
 for name, values, width in [('ranks',rank,5),('classes',kind,2)]:
     embedded = int(re.search(r'private def '+name+r' : Nat := (0x[0-9a-f]+)',text)[1],16)
