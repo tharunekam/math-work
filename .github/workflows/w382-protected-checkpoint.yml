@@ -1,0 +1,24 @@
+name: Apply W382's protected checkpoint using the official repository planner
+on:
+  push:
+    branches: [research/math-fleet/w382]
+    paths:
+      - 'research/math-fleet/workers/w382/span/checkpoint-plan.json'
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools/agent_claims.py
+            research/math-fleet/workers/w382/span
+          sparse-checkout-cone-mode: false
+      - name: Validate both registry snapshots and publish the guarded heartbeat
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 research/math-fleet/workers/w382/span/checkpoint.py
