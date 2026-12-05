@@ -6466,15 +6466,17 @@ theorem sqrt_bound_of_integral_primitive_bertini_data
 end ProfiniteDomain.PointBounds
 
 
+set_option maxHeartbeats 8000000 in
+set_option synthInstance.maxHeartbeats 200000 in
 theorem OMA.solution : OMA.R_mo_361229_R1_H3_R1_H1_R1_H1_R1.H2 := by
-  intro k _ _ s hs d Q hQ _ frac E _ _ p hi hg ha
+  intro k _ _ s hs L d Q hQ _ frac E _ _ p hi hg ha
   let O := NumberField.RingOfIntegers k
-  let L := Localization.Away (s : O)
   have hsO : (s : O) ≠ 0 := Int.cast_ne_zero.mpr hs
   letI : IsDomain L := Localization.Away.isDomain hsO
-  exact ProfiniteDomain.PointBounds.sqrt_bound_of_integral_primitive_bertini_data L k E
+  refine ProfiniteDomain.PointBounds.sqrt_bound_of_integral_primitive_bertini_data L k E (n := d)
     (fun B hB => ProfiniteDomain.ArithmeticSpecialization.preserve_nonzero_localized_polynomial k (s : O) B hB)
-    Q hQ p hi hg ha
+    Q hQ p hi hg ?_
+  simpa only [ProfiniteDomain.GenericLine.genericLinePolynomialCoordinates] using ha
 
 end
 
