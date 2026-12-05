@@ -55,6 +55,18 @@ Suppose the active tensor is an orthogonal direct sum \(c_1\oplus c_2\), each ha
 
 For \(f=f_4+x_5^3+\cdots+x_r^3\), apply this decomposition to get \(M=0\). The rank-four block is handled by the determinant above and any one-dimensional nonzero cubic forces the associated scalar \(M_{ii}=0\) in (1). With \(M=0\), taking the inner product of (2) with \(u\) yields \(\langle D(u,u),F(u)\rangle=0\). Differentiation gives \(c(u,D(u,u))+D(u,F)=0\). In combination with (2) this implies \(c(u,D(u,u))=0\). In the rank-four block \(c(e_z,\cdot)\) has determinant \(-4\). Taking all extra coordinates nonzero makes \(c(u,\cdot)\) invertible on the whole sum. Its nonzero determinant then gives a Zariski-open dense set of such \(u\), forcing \(D(u,u)=0\) there and everywhere. Polarization yields \(D=0\).
 
+## Vanishing of the normal map forces the whole intrinsic normal derivative to vanish
+
+Assume \(c\) has full support on its active space \(U\) and \(M=0\). Set \(G(u)=D(u,u)\). As above, contracting (2) with \(u\) and differentiating yields both
+\[
+ c(u,G(u))=0,\qquad D(u,F(u))=0 \qquad(u\in U).
+\]
+If \(D\ne 0\), its nonzero homogeneous cubic has a positive maximum on the unit sphere after choosing the sign of a maximizing vector. The Lagrange multiplier equation gives a unit vector \(v\) with \(G(v)=\mu v\), \(\mu\ne0\). Then \(F(v)=0\). Let \(A=c(v,\cdot)\) and \(E_v=D(v,\cdot)\). Differentiating the two displayed identities at \(v\) gives
+\[
+ \mu A+2AE_v=0,\qquad 2E_v A=0.
+\]
+Both operators are self-adjoint, so the second identity gives \(AE_v=0\). The first now gives \(A=0\). Symmetry implies that \(v\) is orthogonal to the span of all products \(c(a,b)\), contradicting that \(c\) has full active support. Therefore \(D=0\). This proof applies even when the Hessian determinant vanishes identically.
+
 ## Normal-direction projector derivatives
 
 Constant rank gives \(J_l(n_1,a,n_2)=\langle c((\partial_lP)n_1,a),n_2\rangle=0\) for any two normals. Pair the coefficient of \(s\) from \(h=u+s n_1\) with \(n_2\). The first quartic term has zero normal output. The term with coefficient \(5\) and one of the two terms with coefficient \(-4\) contain two normal slots and vanish. What remains is
@@ -63,4 +75,4 @@ Constant rank gives \(J_l(n_1,a,n_2)=\langle c((\partial_lP)n_1,a),n_2\rangle=0\
 \]
 Thus \(\|F\|^2\) has zero directional derivative along \(w=(\partial_{n_1}P)n_2\). Exactly as in the orthogonal-sum calculation, boundedness of \(F(u+sw)\) forces \(c(u,w)=0\) for every \(u\), whence \(w=0\). This holds in every rank. If (1) and (2) force \(M=0\) for every normal, then \((\partial_lP)n=0\) for all ambient directions \(l\) and normals \(n\). The derivative of an orthogonal projector is self-adjoint and exchanges its image and kernel. Hence \(\partial_lP=0\) for all \(l\). On a preconnected rank patch where the same coupled condition holds at every point, the support space is therefore constant.
 
-For each fixed \(r\), nonvanishing of a minor is an open condition on tensor coefficients. The above arguments prove these specific singular higher-rank cubics satisfy the coupled rigidity condition. They do not classify all singular cubics or all pointwise quartic jets. Parallel support on a regular patch still leaves intrinsic constancy on the active space and propagation across rank strata as separate arguments. No H2, H3 or original catalog closure follows from this certificate alone.
+For each fixed \(r\), nonvanishing of a minor is an open condition on tensor coefficients. The above arguments prove these specific singular higher-rank cubics satisfy the coupled rigidity condition. They do not classify all singular cubics or all pointwise quartic jets. In particular a fixed proper support on a regular patch yields exactly the local ideal required in the registered H2 reduction. Take its nonzero orthogonal complement as the ideal. Its inputs annihilate every pointwise product and differentiated slot. The preceding argument shows the full directional field derivative in each normal direction is zero as well. On a full-support patch this choice of ideal is unavailable. Intrinsic constancy on the active space and propagation across arbitrary strata remain separate questions. No H2, H3 or original catalog closure follows from this certificate alone.
