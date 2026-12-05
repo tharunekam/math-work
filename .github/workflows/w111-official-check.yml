@@ -1,0 +1,115 @@
+name: W111 Goto bound official checker
+on:
+  push:
+    branches: ["research/math-fleet/w111"]
+    paths: [".github/workflows/w111-official-check.yml"]
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      BASE: 'dd6ddf0a43d7f68e563e0c11941fe4f291a36b96'
+      EVIDENCE: 'fdaa735350cf56395b4aa80912167384b75e0535'
+      SOURCE: 'research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean'
+      EXPECTED: '58d7b9bbb57989149a5a8ab929b60b4f2c696225cbfac165527f30a74ef398c1'
+      TARGET: 'proofs/Erdos1052.erdos_1052.R48.H1.lean'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 'fdaa735350cf56395b4aa80912167384b75e0535'
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: '/research/math-fleet/workers/w111/Erdos1052.erdos_1052.R48.H1.lean'
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 'dd6ddf0a43d7f68e563e0c11941fe4f291a36b96'
+          path: checker
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /data/
+      - name: Bind the candidate and restore its prerequisites from the exact base
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir results
+          test "$(git -C evidence rev-parse HEAD)" = "$EVIDENCE"
+          test "$(git -C checker rev-parse HEAD)" = "$BASE"
+          printf '%s  %s\n' "$EXPECTED" "evidence/$SOURCE" | sha256sum -c -
+          cd checker
+          python3 -I - <<'PY'
+          import os, pathlib, re, runpy, subprocess
+          target = os.environ['TARGET']
+          assert re.fullmatch(r"(proofs|reductions)/[A-Za-z0-9_.'-]+\.lean", target)
+          assert not subprocess.check_output(['git','ls-tree','HEAD','--',target])
+          helper = runpy.run_path('tools/proof_checkout.py')
+          paths = helper['lint_prerequisites'](target)
+          helper['restore'](paths, 'HEAD')
+          entries = subprocess.check_output(['git','ls-tree','HEAD','--',*paths]) if paths else b''
+          pathlib.Path('../results/prerequisites.txt').write_bytes(entries)
+          PY
+          mkdir -p "$(dirname "$TARGET")"
+          cp "../evidence/$SOURCE" "$TARGET"
+          test "$(git status --porcelain --untracked-files=all)" = "?? $TARGET"
+          python3 -I tools/lint.py "$TARGET" data/catalog.json | tee ../results/lint.json
+      - name: Install the catalogue's Lean and Mathlib pins
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_dir="$PWD"
+          fc="$base_dir/formal"
+          pin=$(python3 -I -c 'import json; print(json.load(open("checker/data/catalog.json"))["meta"]["upstreamCommit"])')
+          mkdir -p "$fc"
+          git -C "$fc" init -q
+          git -C "$fc" fetch -q --depth=1 https://github.com/google-deepmind/formal-conjectures.git "$pin"
+          git -C "$fc" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$fc" rev-parse HEAD)" = "$pin"
+          curl -fLsS --retry 3 https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz -o "$RUNNER_TEMP/elan.tar.gz"
+          printf '%s  %s\n' 797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4 "$RUNNER_TEMP/elan.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/elan.tar.gz" -C "$RUNNER_TEMP" elan-init
+          "$RUNNER_TEMP/elan-init" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          cd "$fc"
+          lean --version | tee "$base_dir/results/lean-version.txt"
+          lake exe cache get > "$base_dir/results/cache.log" 2>&1
+          python3 -I - <<'PY' | tee ../results/dependencies.txt
+          import json, pathlib, subprocess
+          for p in json.loads(pathlib.Path('lake-manifest.json').read_text())['packages']:
+              tip = subprocess.check_output(['git','-C','.lake/packages/'+p['name'],'rev-parse','HEAD'], text=True).strip()
+              assert tip == p['rev'], (p['name'], tip, p['rev'])
+              print(p['name'], tip)
+          PY
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          echo "OMA_FC=$fc" >> "$GITHUB_ENV"
+          printf '%s\n' "$BASE" "$EVIDENCE" "$pin" "$EXPECTED" > ../results/revisions.txt
+      - name: Run the upstream checker on the exact source
+        working-directory: checker
+        shell: bash
+        env:
+          OMA_CHECK_GIT_SOURCE: '1'
+        run: |
+          set -euo pipefail
+          printf 'OMA_CHECK_GIT_SOURCE=1 OMA_FC=%q tools/check.sh %q ../results/verdict.json\n' "$OMA_FC" "$TARGET" > ../results/command.txt
+          set +e
+          tools/check.sh "$TARGET" ../results/verdict.json > ../results/check.log 2>&1
+          rc=$?
+          set -e
+          printf '%s\n' "$rc" > ../results/exit-status.txt
+          printf '%s  %s\n' "$EXPECTED" "$TARGET" | sha256sum -c -
+          test "$(git status --porcelain --untracked-files=all)" = "?? $TARGET"
+          cat ../results/verdict.json
+          tail -60 ../results/check.log
+          test "$rc" = 0
+          python3 -I -c 'import json; assert json.load(open("../results/verdict.json"))["verdict"] == "accepted"'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: official-check-${{ github.run_id }}-${{ github.run_attempt }}
+          path: results
+          if-no-files-found: error
