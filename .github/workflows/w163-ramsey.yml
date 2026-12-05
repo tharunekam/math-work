@@ -1,0 +1,67 @@
+name: W163 Ramsey research lemmas
+on:
+  push:
+    branches: [research/math-fleet/w163]
+    paths:
+      - '.github/workflows/w163-ramsey.yml'
+      - 'research/math-fleet/workers/w163/catalog/SignedTriples.lean'
+      - 'research/math-fleet/workers/w163/parity/ParitySwitch.lean'
+permissions:
+  contents: read
+jobs:
+  lean:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w163
+            research/lefttosolve/mo-455291/solution/checker
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          set -euo pipefail
+          installer=evidence/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum --check
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Check helper modules and record exact inputs
+        working-directory: formal
+        run: |
+          set -euo pipefail
+          results="$GITHUB_WORKSPACE/results"
+          src="$GITHUB_WORKSPACE/evidence/research/math-fleet/workers/w163"
+          mkdir -p "$results"
+          git rev-parse HEAD > "$results/formal-commit.txt"
+          git -C ../evidence rev-parse HEAD > "$results/research-commit.txt"
+          lean --version | tee "$results/lean-version.txt"
+          grep -F '819816b2e0a3bf405af45ae5c7af2491d8f5bee6' "$results/lean-version.txt"
+          lake exe cache get
+          git -C .lake/packages/mathlib rev-parse HEAD | tee "$results/mathlib-commit.txt"
+          grep -F '0df444a360eaa60ab8c11dca51a86af692955474' "$results/mathlib-commit.txt"
+          result=0
+          for relative in parity/ParitySwitch.lean catalog/SignedTriples.lean; do
+            module=$(basename "$relative" .lean)
+            sha256sum "$src/$relative" >> "$results/sources.sha256"
+            rc=0
+            timeout 900 lake env lean -j1 "$src/$relative" > "$results/$module.stdout" 2> "$results/$module.stderr" || rc=$?
+            echo "$rc" > "$results/$module.exit"
+            cat "$results/$module.stdout" "$results/$module.stderr"
+            if [ "$rc" -ne 0 ] || grep -q 'sorryAx' "$results/$module.stdout"; then result=1; fi
+          done
+          exit "$result"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w163-ramsey-lean-evidence
+          path: results/
+          if-no-files-found: warn
