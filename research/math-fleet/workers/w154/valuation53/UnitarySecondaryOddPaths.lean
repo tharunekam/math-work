@@ -48,7 +48,7 @@ theorem meeting_paths {m q p s r : ℕ} (xs ys : List ℕ) (qm : q ∈ good) (rm
 omit h present cover ordinary
 
 /-- A bounded residue certificate avoids constructing the full integer second^m at closed inputs. -/
-def residue (m q fuel : ℕ) : Prop :=
+abbrev residue (m q fuel : ℕ) : Prop :=
   @Nat.rec (fun _ => ℕ → ℕ) (fun _ => 1 % q)
     (fun _ ih k => (ih (k / 16)) ^ 16 * second ^ (k % 16) % q) fuel m = q - 1
 

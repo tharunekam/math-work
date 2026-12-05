@@ -67,13 +67,13 @@ theorem geometric_bound (T : Finset ℕ) (idx : ℕ → ℕ) (weight : ℕ → �
     Finset.sum_image inj
   have major : (∑ k ∈ T.image idx, (1/4 : ℚ)^k) ≤ ∑ k ∈ Finset.range N, (1/4 : ℚ)^k :=
     Finset.sum_le_sum_of_subset_of_nonneg within (fun k _ _ => by positivity)
-  have partial : (∑ k ∈ Finset.range N, (1/4 : ℚ)^k) ≤ 4/3 := by
+  have series_bound : (∑ k ∈ Finset.range N, (1/4 : ℚ)^k) ≤ 4/3 := by
     have h := geometric_identity N
     have pos : 0 ≤ (4/3 : ℚ)*(1/4 : ℚ)^N := by positivity
     linarith
   have total := Finset.sum_le_sum pointwise
   rw [← Finset.mul_sum, ← remap] at total
-  exact total.trans (mul_le_mul_of_nonneg_left (major.trans partial) hB)
+  exact total.trans (mul_le_mul_of_nonneg_left (major.trans series_bound) hB)
 
 /-- With X=2^(2s), the rational terminal estimate forces exactly one exponent.
 The upper premise is 189*(2^u-2)<512*(X+1), with terms moved to the right. -/
