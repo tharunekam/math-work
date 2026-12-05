@@ -55,7 +55,10 @@ def RoundState (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (first : Bool)
     (a b : Nat) (U out : List Nat) (s : Registers) : Prop :=
   s.pc=39 ∧ RoundRegs tour n w first a b U out s
 
-theorem RoundRegs.transfer {tour n w first a b U out s t}
+variable {tour first : Bool} {n a b : Nat} {w : Nat → Nat → ℝ}
+  {U out : List Nat} {s t : Registers}
+
+theorem RoundRegs.transfer
     (reg : RoundRegs tour n w first a b U out s)
     (nat : ∀ i : Nat, (i<7 ∨ i=15 ∨ i=16 ∨ i=18 ∨ i=19 ∨ i=20 ∨ 32≤i) →
        t.natReg i=s.natReg i)
@@ -83,13 +86,13 @@ theorem RoundRegs.transfer {tour n w first a b U out s t}
   · intro i hi
     exact (nat _ (by omega)).trans (reg.output i hi)
 
-theorem RoundRegs.matrixTransfer {tour n w first a b U out s t}
+theorem RoundRegs.matrixTransfer
     (reg : RoundRegs tour n w first a b U out s) (frame : MatrixFrame s t) :
     RoundRegs tour n w first a b U out t :=
   reg.transfer (fun i hi => frame.nat i (by omega) (by omega) (by omega) (by omega) (by omega))
     (fun i hi => frame.real i (by omega))
 
-theorem RoundRegs.effective {tour n w first a b U out s}
+theorem RoundRegs.effective
     (reg : RoundRegs tour n w first a b U out s) (x y : Nat) :
     machineEffective s (inputWeight n w) x y=logicalWeight tour n w x y := by
   cases tour <;> simp [machineEffective,logicalWeight,reg.n20,reg.n1,reg.n3,
@@ -100,7 +103,7 @@ def roundWeight (tour : Bool) (n : Nat) (w : Nat → Nat → ℝ) (first : Bool)
   let h := logicalWeight tour n w
   if first then h else shifted h (pin h a b ((6*(m:ℝ)+1)*(commonMagnitude n w+1)))
 
-theorem RoundRegs.matrixValue {tour n w first a b U out s}
+theorem RoundRegs.matrixValue
     (reg : RoundRegs tour n w first a b U out s)
     (penalty : s.realReg 6=(6*(U.length:ℝ)+1)*(commonMagnitude n w+1))
     (i j : Nat) (hi : i<U.length) (hj : j<U.length) :
