@@ -1,0 +1,37 @@
+name: Audit the general BSD formulation alias
+on:
+  push:
+    branches: [research/math-fleet/audit-687-bsd-20261205T0812Z]
+    paths:
+      - .github/workflows/audit-bsd-alias.yml
+      - research/math-fleet/audits/20261205T0812Z-687-bsd/bsd_alias.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  paths:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [site, ownership, fork]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/audits/20261205T0812Z-687-bsd
+      - name: Compare both general BSD names
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -I research/math-fleet/audits/20261205T0812Z-687-bsd/bsd_alias.py ${{ matrix.source }}
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bsd-alias-${{ matrix.source }}
+          path: alias-evidence/
+          if-no-files-found: warn
+          retention-days: 30
