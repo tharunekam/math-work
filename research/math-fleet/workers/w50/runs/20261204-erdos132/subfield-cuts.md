@@ -72,3 +72,33 @@ Fix a labelled equality pattern on the squared lengths of the unordered pairs, r
     h ≤ 1 + √(8J+4) ≤ 1 + √(8R+4n+4).
 
 This also restricts patterns containing rational realizations. It controls the number of independent continuous parameters available while preserving all coincidences and noncoincidences of distances.
+
+# First-order rigidity of every two-part decomposition
+
+There is also a purely linear necessary condition which applies to infinitesimal motions even when they do not extend to an actual deformation. Give each part an infinitesimal plane isometry. Suppose these velocities preserve all existing equal-distance relations to first order: every pair with squared length x has the same first derivative η(x) of its squared length. All internal derivatives vanish. Subtract the first infinitesimal isometry globally, so B is stationary and C moves by q↦t+ωJq, where J is rotation through π/2. For cross endpoints p∈B and q∈C,
+
+    η(|p−q|²) = 2(q−p)·(t+ωJq) = 2(q−p)·(t+ωJp).
+
+The equality uses (q−p)·J(q−p)=0. At a fixed p the expression on the right is affine linear in q; at a fixed q the first expression is affine linear in p. Thus if η(x)≠0, all its edges cross the partition, and the opposite neighbors of each site lie on one line and on its x-circle. The linear functional cannot vanish identically at a site incident to such an edge. Its degree is at most two, so this length is rare. If η(|p−q|²)≠0 for even one witness pair, then at p all zero-derivative cross neighbors lie on a single line, and analogous reasoning works at q. Counting the rest as for Proposition 2 gives
+
+    2R ≥ max(|B|−ℓ(B), |C|−ℓ(C)).
+
+Therefore in a bounded-R sequence, eventually for **every** bipartition and every such velocity assignment all squared-length derivatives vanish. The positive-density-line argument proves the same liminf R/n≥1/4 along any sequence violating this linear condition. To test the obstruction one needs only three unknowns (t₁,t₂,ω) and homogeneous linear equality constraints for equal length labels, followed by a test for a nonzero cross derivative. No assumption of generic coordinates, algebraic independence, or integrability of the velocities enters the argument.
+
+# Two independently moving similarities
+
+The preceding first-order result extends to independent infinitesimal **similarities** of the parts, allowing their dilation rates to differ, as long as the two velocity assignments on A do not come from a single infinitesimal similarity. As before assume that equal original squared lengths have equal first derivatives. Then liminf R/n≥1/4 along any sequence admitting such assignments.
+
+Subtract the similarity on B. Write the remaining velocity field on C as U(x)=t+ωJx+λx; B is stationary. Within B all derivatives of a squared length s are zero; within C they are 2λs. For a cross pair p∈B,q∈C, write w=q−p. The common derivative at its squared length is
+
+    η(|w|²) = 2w·U(q) = 2w·U(p) + 2λ|w|².
+
+Since the assignments on A do not form one global infinitesimal similarity, each part contains a site where U is nonzero. Indeed if U vanishes throughout B, the assignment on all A agrees with U, while if it vanishes throughout C the whole assignment is zero.
+
+Call s external when η(s) is different from both 0 and 2λs. Every edge of such a length crosses the partition. At a fixed site its opposite neighbors lie on a line (the value of the nonzero linear functional w↦w·U(p), or w↦w·U(q), is prescribed at fixed s) and on its circle. A site with U=0 cannot meet any external edge. Thus all external lengths are rare and their degree at every vertex is at most two.
+
+Choose a site p∈B where U(p)≠0. Cross endpoints q with η(|w|²)=2λ|w|² lie on a line through p. Those with η(|w|²)=0 satisfy λ|w|²+w·U(p)=0, giving a circle through p if λ≠0 and a line otherwise. At a site q∈C with U(q)≠0 the two roles are reversed. Writing M(D) for the maximum occupancy of D on a union of one line and one circle, it follows that
+
+    2R ≥ max(|B|−M(B),|C|−M(C)).
+
+If M(A)=o(n), this gives the claimed lower limit. If R/n≤1/4−ε infinitely often, the inequality would instead put at least 2εn sites on a union of one line and one circle. At least one of these curves contains εn sites. The established positive-density-line and positive-density-circle estimates in line-gap-count.md and positive-circle-sharp.md then give R/n≥1/2−o(1) on the offending subsequence. Thus every sufficiently large member of a bounded-R sequence has the following rigidity property: for every bipartition, any two infinitesimal similarities preserving all its equal-distance relations agree on A with one global infinitesimal similarity.

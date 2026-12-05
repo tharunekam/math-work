@@ -68,9 +68,19 @@ theorem rhombus_seven_slot_count :
         rhombusSevenNumerator i j k (SevenBridge.edge e).1 (SevenBridge.edge e).2=36)).card=6 := by
   decide
 
-/-- The ratio-three rhombus orbit cannot make its longer anchor distance
-frequent. The full twenty-one-slot count is exactly six. -/
-theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
+set_option maxRecDepth 32768 in
+set_option maxHeartbeats 4000000 in
+theorem rhombus_seven_unit_slot_count :
+    ∀ i j k : Fin 6, i≠j → i≠k → j≠k →
+      rhombusNumerator i j≤48 → rhombusNumerator i k≤48 →
+      rhombusNumerator j k≤48 →
+      (univ.filter (fun e : Fin 21 =>
+        rhombusSevenNumerator i j k (SevenBridge.edge e).1 (SevenBridge.edge e).2=12)).card=12 := by
+  decide
+
+/-- The shortest length occurs on twelve of the twenty-one pairs and the
+second length occurs on six. Both counts use the same integral chart. -/
+theorem rhombus_seven_counts (A : Finset Plane) (p : Fin 7 → Plane)
     (hp : Function.Injective p) (hr : ∀ z, z∈A ↔ ∃ i, p i=z)
     {a y : ℝ} (ha : 0<a) (hy : 3<y)
     (hou : sqDist (p 0) (p 1)=a) (hov : sqDist (p 0) (p 2)=a)
@@ -78,7 +88,7 @@ theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
     (huw : sqDist (p 1) (p 3)=a) (hvw : sqDist (p 2) (p 3)=3*a)
     (lengths : ∀ i j, i≠j → sqDist (p i) (p j)=a ∨
       sqDist (p i) (p j)=3*a ∨ sqDist (p i) (p j)=a*y) :
-    pairMultiplicity A (Real.sqrt (3*a))=6 := by
+    pairMultiplicity A (Real.sqrt a)=12 ∧ pairMultiplicity A (Real.sqrt (3*a))=6 := by
   classical
   let P := normalizePlane a ∘ p
   have Pi : Function.Injective P := (normalizePlane_injective ha).comp hp
@@ -163,36 +173,56 @@ theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
     simp only [rhombusSevenNumerator,Int.cast_add,Int.cast_mul,Int.cast_sub,Int.cast_pow,Int.cast_ofNat]
     rw [← (coords i).1,← (coords j).1,← (coords i).2,← (coords j).2]
     exact metric _ _
-  have iff' (i j : Fin 7) : dist (p i) (p j)=Real.sqrt (3*a) ↔
-      rhombusSevenNumerator (idx 0) (idx 1) (idx 2) i j=36 := by
+  have frequency (t : ℝ) (K : ℤ) (ht : 0≤t) (hK : (K : ℝ)=12*t) :
+      pairMultiplicity A (Real.sqrt (t*a)) =
+        (univ.filter (fun e : Fin 21 => rhombusSevenNumerator (idx 0) (idx 1) (idx 2)
+          (SevenBridge.edge e).1 (SevenBridge.edge e).2=K)).card := by
+    rw [SevenBridge.pairMultiplicity_eq_edge_count A p hp hr]
+    apply congrArg Finset.card
+    ext e
+    simp only [mem_filter,mem_univ,true_and]
+    let i := (SevenBridge.edge e).1
+    let j := (SevenBridge.edge e).2
+    change dist (p i) (p j)=Real.sqrt (t*a) ↔
+      rhombusSevenNumerator (idx 0) (idx 1) (idx 2) i j=K
     have hm := metric' i j
     change _ = 12*sqDist (normalizePlane a (p i)) (normalizePlane a (p j)) at hm
     rw [sqDist_normalize a ha.le] at hm
     constructor
     · intro h
-      have hs : sqDist (p i) (p j)=3*a := by
-        rw [sqDist,h,Real.sq_sqrt (by positivity)]
+      have hs : sqDist (p i) (p j)=t*a := by rw [sqDist,h,Real.sq_sqrt (mul_nonneg ht ha.le)]
       rw [hs,mul_div_cancel_right₀ _ ha.ne'] at hm
-      have h36 : (rhombusSevenNumerator (idx 0) (idx 1) (idx 2) i j : ℝ)=36 := by linarith
-      exact_mod_cast h36
+      exact_mod_cast hm.trans hK.symm
     · intro h
       rw [h] at hm
-      norm_num at hm
-      have h3 : sqDist (p i) (p j)/a=3 := by linarith
-      have hs := (div_eq_iff ha.ne').mp h3
+      have hs := (div_eq_iff ha.ne').mp (show sqDist (p i) (p j)/a=t by linarith only [hm,hK])
       simpa only [sqDist,Real.sqrt_sq dist_nonneg] using congrArg Real.sqrt hs
-  rw [SevenBridge.pairMultiplicity_eq_edge_count A p hp hr]
-  have eqF : (univ.filter (fun e : Fin 21 => dist (p (SevenBridge.edge e).1) (p (SevenBridge.edge e).2)=Real.sqrt (3*a))) =
-      (univ.filter (fun e : Fin 21 => rhombusSevenNumerator (idx 0) (idx 1) (idx 2)
-        (SevenBridge.edge e).1 (SevenBridge.edge e).2=36)) := by
-    ext e
-    simp only [mem_filter,mem_univ,true_and]
-    exact iff' _ _
-  rw [eqF]
-  exact rhombus_seven_slot_count _ _ _ (ii.ne (by decide)) (ii.ne (by decide)) (ii.ne (by decide))
-    (le4 0 1 (by decide)) (le4 0 2 (by decide)) (le4 1 2 (by decide))
+  have hf := frequency 1 12 (by norm_num) (by norm_num)
+  simp only [one_mul] at hf
+  constructor
+  · rw [hf]
+    exact rhombus_seven_unit_slot_count _ _ _ (ii.ne (by decide)) (ii.ne (by decide))
+      (ii.ne (by decide)) (le4 0 1 (by decide)) (le4 0 2 (by decide)) (le4 1 2 (by decide))
+  · rw [frequency 3 36 (by norm_num) (by norm_num)]
+    exact rhombus_seven_slot_count _ _ _ (ii.ne (by decide)) (ii.ne (by decide))
+      (ii.ne (by decide)) (le4 0 1 (by decide)) (le4 0 2 (by decide)) (le4 1 2 (by decide))
+
+/-- The ratio-three rhombus orbit cannot make its longer anchor distance
+frequent. The full twenty-one-slot count is exactly six. -/
+theorem rhombus_seven_bound (A : Finset Plane) (p : Fin 7 → Plane)
+    (hp : Function.Injective p) (hr : ∀ z, z∈A ↔ ∃ i, p i=z)
+    {a y : ℝ} (ha : 0<a) (hy : 3<y)
+    (hou : sqDist (p 0) (p 1)=a) (hov : sqDist (p 0) (p 2)=a)
+    (huv : sqDist (p 1) (p 2)=a) (how : sqDist (p 0) (p 3)=a)
+    (huw : sqDist (p 1) (p 3)=a) (hvw : sqDist (p 2) (p 3)=3*a)
+    (lengths : ∀ i j, i≠j → sqDist (p i) (p j)=a ∨
+      sqDist (p i) (p j)=3*a ∨ sqDist (p i) (p j)=a*y) :
+    pairMultiplicity A (Real.sqrt (3*a))=6 := by
+  exact (rhombus_seven_counts A p hp hr ha hy hou hov huv how huw hvw lengths).2
 
 end Erdos132.Seven
 #print axioms Erdos132.Seven.rhombus_code_chart
 #print axioms Erdos132.Seven.rhombus_seven_slot_count
 #print axioms Erdos132.Seven.rhombus_seven_bound
+
+#print axioms Erdos132.Seven.rhombus_seven_counts

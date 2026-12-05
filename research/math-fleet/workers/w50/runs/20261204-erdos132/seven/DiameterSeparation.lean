@@ -22,7 +22,7 @@ private theorem chart_metric (a b p q : Plane) :
 
 private theorem chart_center (a b : Plane) :
     X a b a=0 ∧ Y a b a=0 ∧ X a b b=sqDist a b ∧ Y a b b=0 := by
-  simp [X,Y,sqDist_coords] <;> ring
+  refine ⟨?_,?_,?_,?_⟩ <;> simp only [X,Y,sqDist_coords] <;> ring
 
 private theorem chart_projection (k : ℝ) (a b p : Plane) :
     sqDist a b * (projection k p - projection k a) =
@@ -76,7 +76,8 @@ private theorem same_side {r x y s t : ℝ} (hx : 0<x) (hxr : x<r) (hs : 0<s) (h
   rcases (mul_nonneg_iff.mp sign) with ⟨hy,ht⟩|⟨hy,ht⟩
   · exact pos_case hy ht lo hi lo' hi'
   · have e := pos_case (neg_nonneg.mpr hy) (neg_nonneg.mpr ht)
-      (by simpa using lo) (by simpa using hi) (by simpa using lo') (by simpa using hi')
+      (by simpa only [even_two.neg_pow] using lo) (by simpa only [even_two.neg_pow] using hi)
+      (by simpa only [even_two.neg_pow] using lo') (by simpa only [even_two.neg_pow] using hi')
     nlinarith only [e]
 
 private theorem lens_bounds (a b p : Plane) (ab : a≠b) (ap : a≠p) (bp : b≠p)

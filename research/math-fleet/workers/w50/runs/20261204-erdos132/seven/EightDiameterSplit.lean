@@ -14,7 +14,7 @@ theorem exists_injective_projection (A : Finset Plane) :
     ∃ k : ℝ, Set.InjOn (projection k) (A : Set Plane) := by
   classical
   let bad := (A ×ˢ A).image (fun t => (t.2 0-t.1 0)/(t.1 1-t.2 1))
-  obtain ⟨k,hk⟩ := exists_notMem_finset bad
+  obtain ⟨k,hk⟩ := Infinite.exists_notMem_finset bad
   refine ⟨k,?_⟩
   intro p hp q hq he
   change p 0+k*p 1 = q 0+k*q 1 at he

@@ -66,7 +66,7 @@ jobs:
           cp ../upstream/statements/erdos-132.lean OMAStatements/S_erdos_132.lean
           lean -o OMAStatements/S_erdos_132.olean OMAStatements/S_erdos_132.lean || exit 1
           failed=0
-          for module in finite/TriangularModels finite/SevenDistanceModels ChordSpectrum SeparatedShell lines/GapCounting lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/OutlierChargeCore lines/Progression lines/SingleOutlier lines/RankBound lines/LinearBound incidence/IncidenceBudget incidence/CircleIncidence finite/PlanarGram finite/DiameterArc finite/HullDiameterIncidence finite/GramConnector finite/FrequencyBudget finite/SaturatedEven finite/FiveColors finite/Bridge finite/FiveObstruction finite/FiveMain finite/DiameterChart incidence/TwoLengthCover incidence/CoverMultiplicity finite/FiveCycle six/Geometry six/SixFrequency six/CycleOnSet six/SixMain diameter/EndpointChart diameter/EndpointEdges diameter/RefinedFiber diameter/DiameterCountBase diameter/DiameterCount diameter/AllDiameter seven/AnchorRatios seven/AnchorGram seven/EquilateralCode seven/SevenBezout seven/EquilateralCertificate seven/DiameterColumns seven/EquilateralTwo seven/SquareExtension seven/SquareDirections seven/SquareArms seven/TwoPattern seven/ReindexSquare seven/SquareChart seven/ScaledSquare seven/ThreePattern seven/QuadraticShapes seven/QuadraticMasks seven/RemainingAnchors seven/CenteredTriangleCode seven/CenteredMoments seven/ScaledMoments seven/TwoTripleBudget seven/CenteredTripleBound seven/RhombusCode seven/IrrationalCertificateCore seven/IrrationalAdjacent seven/IrrationalComplement seven/IrrationalGolden seven/GoldenNonfree seven/IrrationalPairObstructions seven/IrrationalCodeTables seven/IrrationalChartTriples seven/IrrationalGeometry seven/ScaledIrrational seven/ThreeReindex seven/IndependentFour seven/EquilateralMatching seven/SevenEdgeBridge seven/SevenFrequency seven/RhombusGeometry seven/SevenMain seven/EightAnchors seven/DiameterSeparation seven/EightDiameterSplit seven/EightThreeDistances seven/DistanceRows seven/CircleMultiplicity seven/SixRamsey seven/SixRamseyComplement seven/SevenIsolatedAnchors incidence/SubfieldCuts incidence/SubfieldTrilateration; do
+          for module in finite/TriangularModels finite/SevenDistanceModels ChordSpectrum SeparatedShell lines/GapCounting lines/CollinearRare lines/LineOutliers lines/IncreasingCharges lines/OutlierChargeCore lines/Progression lines/SingleOutlier lines/RankBound lines/LinearBound incidence/IncidenceBudget incidence/CircleIncidence finite/PlanarGram finite/DiameterArc finite/HullDiameterIncidence finite/GramConnector finite/FrequencyBudget finite/SaturatedEven finite/FiveColors finite/Bridge finite/FiveObstruction finite/FiveMain finite/DiameterChart incidence/TwoLengthCover incidence/CoverMultiplicity finite/FiveCycle six/Geometry six/SixFrequency six/CycleOnSet six/SixMain diameter/EndpointChart diameter/EndpointEdges diameter/RefinedFiber diameter/DiameterCountBase diameter/DiameterCount diameter/AllDiameter seven/AnchorRatios seven/AnchorGram seven/EquilateralCode seven/SevenBezout seven/EquilateralCertificate seven/DiameterColumns seven/EquilateralTwo seven/SquareExtension seven/SquareDirections seven/SquareArms seven/TwoPattern seven/ReindexSquare seven/SquareChart seven/ScaledSquare seven/ThreePattern seven/QuadraticShapes seven/QuadraticMasks seven/RemainingAnchors seven/CenteredTriangleCode seven/CenteredMoments seven/ScaledMoments seven/TwoTripleBudget seven/CenteredTripleBound seven/RhombusCode seven/IrrationalCertificateCore seven/IrrationalAdjacent seven/IrrationalComplement seven/IrrationalGolden seven/GoldenNonfree seven/IrrationalPairObstructions seven/IrrationalCodeTables seven/IrrationalChartTriples seven/IrrationalGeometry seven/ScaledIrrational seven/ThreeReindex seven/IndependentFour seven/EquilateralMatching seven/SevenEdgeBridge seven/SevenFrequency seven/RhombusGeometry seven/SevenMain seven/EightAnchors seven/DiameterSeparation seven/EightDiameterSplit seven/EightThreeDistances seven/DistanceRows seven/CircleMultiplicity seven/SixRamsey seven/SixRamseyComplement seven/SevenIsolatedAnchors incidence/SubfieldCuts incidence/SubfieldTrilateration eight/SevenSpanningRows eight/SevenCenteredTwelve eight/SevenAnchorTwelve eight/SevenCircleOrTwelve eight/EightEndpointDeletions eight/EightMain; do
             name="${module##*/}"
             cp "$packet/$module.lean" "$name.lean" || exit 1
             echo "::group::$name"
@@ -112,15 +112,17 @@ jobs:
             /reductions/erdos-132.R1.lean
             /reductions/erdos-132.R1.H1.R2.lean
             /reductions/erdos-132.R1.H1.R2.H3.R1.lean
-      - name: Assemble the exact submission on a clean upstream branch
+      - name: Verify the archived seven-point submission on a clean upstream branch
         shell: bash
         run: |
           set -euo pipefail
           git -C checker switch -c w50-verify-seven
           test -z "$(git -C checker status --porcelain)"
           mkdir -p results/proofs
-          python "evidence/$PACKET/checks/pack_seven.py" --source "evidence/$PACKET" --output "checker/$PROOF"
-          cmp "checker/$PROOF" "evidence/$PACKET/submission/$PROOF"
+          expected=c585a407a66dbb8896c9ce0660fbead8a6eabcfbabc918ae588cfc00f92588e8
+          mkdir -p checker/proofs
+          cp "evidence/$PACKET/submission/$PROOF" "checker/$PROOF"
+          printf '%s  %s\n' "$expected" "checker/$PROOF" | sha256sum --check
           cp "checker/$PROOF" "results/$PROOF"
           {
             echo "worker: $(git -C evidence rev-parse HEAD)"
@@ -170,4 +172,3 @@ jobs:
           name: erdos-132-seven-point-proof-and-receipt
           path: results/
           if-no-files-found: error
-

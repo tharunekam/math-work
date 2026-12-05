@@ -86,6 +86,30 @@ theorem external_circle_le_two (K : Subfield ℝ) (B : Finset Plane) (o : Plane)
   exact hd (squaredCircumradius_mem K (internal a ha b hb) (internal a ha c hc)
     (internal b hb c hc))
 
+/-- Distances from a fixed site whose squares fall outside the internal
+field each account for at most two opposite sites. -/
+theorem external_pin_count (K : Subfield ℝ) (B : Finset Plane) (p : Plane)
+    (internal : ∀ x ∈ B, ∀ y ∈ B, sqDist x y ∈ K) :
+    (B.filter (fun z => sqDist p z ∉ K)).card ≤
+      ((B.filter (fun z => sqDist p z ∉ K)).image (fun z => sqDist p z)).card * 2 := by
+  classical
+  let E := B.filter (fun z => sqDist p z ∉ K)
+  let D := E.image (fun z => sqDist p z)
+  change E.card ≤ D.card * 2
+  calc
+    E.card = ∑ d ∈ D, (E.filter (fun z => sqDist p z = d)).card :=
+      card_eq_sum_card_fiberwise (fun z hz => mem_image_of_mem _ hz)
+    _ ≤ ∑ _d ∈ D, 2 := by
+      apply sum_le_sum
+      intro d hd
+      obtain ⟨z,hz,rfl⟩ := mem_image.mp hd
+      apply (card_le_card (t := B.filter (fun w => sqDist p w = sqDist p z)) ?_).trans
+        (external_circle_le_two K B p (sqDist p z) (mem_filter.mp hz).2 internal)
+      intro w hw
+      obtain ⟨hwE,hweq⟩ := mem_filter.mp hw
+      exact mem_filter.mpr ⟨(mem_filter.mp hwE).1,hweq⟩
+    _ = D.card * 2 := by simp
+
 /-- A squared distance absent from both monochromatic chords and monochromatic
 triangle circumradii has upstream unordered multiplicity at most the site count. -/
 theorem excluded_length_rare_bound (A : Finset Plane) (tag : Plane → Bool) (d : ℝ)
@@ -148,4 +172,5 @@ end Erdos132.SubfieldCuts
 #print axioms Erdos132.SubfieldCuts.squared_radius_mem
 #print axioms Erdos132.SubfieldCuts.excluded_length_rare_bound
 #print axioms Erdos132.SubfieldCuts.external_circle_le_two
+#print axioms Erdos132.SubfieldCuts.external_pin_count
 #print axioms Erdos132.SubfieldCuts.external_length_rare_bound

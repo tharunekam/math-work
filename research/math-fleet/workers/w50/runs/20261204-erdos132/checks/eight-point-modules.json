@@ -1,0 +1,711 @@
+{
+  "target": "Erdos132.DiameterSeparation.two_rare_of_card_eight",
+  "toolchain": "leanprover/lean4:v4.33.1",
+  "packet_root": "research/math-fleet/workers/w50/runs/20261204-erdos132",
+  "upstream_statement": {
+    "source": "statements/erdos-132.lean",
+    "module": "OMAStatements.S_erdos_132"
+  },
+  "checker_command": "lean -o MODULE.olean MODULE.lean",
+  "active_source_stage": "Pending kernel check of the full eight-point theorem.",
+  "modules": [
+    {
+      "module": "PlanarGram",
+      "packet_path": "finite/PlanarGram.lean",
+      "sha256": "9b2bdfaaf9df08fbcb1d3db7b0279e24d04c621359a88fc86f0f19c312f48cf9",
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "AnchorGram",
+      "packet_path": "seven/AnchorGram.lean",
+      "sha256": "4d652de0770b66bf6d4f3715dc62fcd47b602fcb5aa1be8867ccf29ae8dcee90",
+      "direct_imports": [
+        "PlanarGram",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "CenteredMoments",
+      "packet_path": "seven/CenteredMoments.lean",
+      "sha256": "e4ca6998b0626e36704237bc806ef5aace7707da7c18da2d19823618d14dde9e",
+      "direct_imports": [
+        "AnchorGram"
+      ]
+    },
+    {
+      "module": "ScaledMoments",
+      "packet_path": "seven/ScaledMoments.lean",
+      "sha256": "b2de9f3c356131f1c42c354a87b6cbc2bc52cdc3d32aab65f43df7396a180578",
+      "direct_imports": [
+        "CenteredMoments"
+      ]
+    },
+    {
+      "module": "RhombusCode",
+      "packet_path": "seven/RhombusCode.lean",
+      "sha256": "a1acd60be27300e32b4c0f4279656228ef5f46f63fdd86d34e78fdf5406d18ed",
+      "direct_imports": [
+        "ScaledMoments",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IrrationalPairObstructions",
+      "packet_path": "seven/IrrationalPairObstructions.lean",
+      "sha256": "06a5a14ed609a0a120783d625460d3777b697385076a54a1a7101dac0d16ec64",
+      "direct_imports": [
+        "AnchorGram",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IrrationalCertificateCore",
+      "packet_path": "seven/IrrationalCertificateCore.lean",
+      "sha256": "67e231670d8e515930f461842b98b86dff26e05b1dac1a2de4e2f0113176759b",
+      "direct_imports": [
+        "AnchorGram",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "IrrationalAdjacent",
+      "packet_path": "seven/IrrationalAdjacent.lean",
+      "sha256": "6967ccf132121d3171a96db8704d606c5e367dd64b5b28e3bacc26acacdb6c53",
+      "direct_imports": [
+        "IrrationalCertificateCore"
+      ]
+    },
+    {
+      "module": "IrrationalComplement",
+      "packet_path": "seven/IrrationalComplement.lean",
+      "sha256": "d9101c797d52e34eb674f0e2d06b9a5f493d19960d4e5ac0ecc741a71dec1d0a",
+      "direct_imports": [
+        "IrrationalCertificateCore"
+      ]
+    },
+    {
+      "module": "IrrationalGolden",
+      "packet_path": "seven/IrrationalGolden.lean",
+      "sha256": "33c9d550bca0ff8bd9e1e07cfccf1d121c539b87472ebdc0eea8138466d77f06",
+      "direct_imports": [
+        "IrrationalCertificateCore"
+      ]
+    },
+    {
+      "module": "GoldenNonfree",
+      "packet_path": "seven/GoldenNonfree.lean",
+      "sha256": "038e06928be63754e6b3caa115799c2033555b00d0c5bfc305226f92f4c8dfab",
+      "direct_imports": [
+        "IrrationalGolden"
+      ]
+    },
+    {
+      "module": "IrrationalCodeTables",
+      "packet_path": "seven/IrrationalCodeTables.lean",
+      "sha256": "aad38446ffd0812cc4fb101fdd2ba4f1276476f20f0ac2440319c214a08a38c7",
+      "direct_imports": [
+        "IrrationalAdjacent",
+        "IrrationalComplement",
+        "IrrationalGolden",
+        "GoldenNonfree"
+      ]
+    },
+    {
+      "module": "IrrationalChartTriples",
+      "packet_path": "seven/IrrationalChartTriples.lean",
+      "sha256": "86548d39947946713417fee33211b94257dcc39853198275b8e8ffcf13e6da85",
+      "direct_imports": [
+        "IrrationalPairObstructions",
+        "IrrationalCodeTables"
+      ]
+    },
+    {
+      "module": "IrrationalGeometry",
+      "packet_path": "seven/IrrationalGeometry.lean",
+      "sha256": "21420ec0faff3ef8721cd33d6b484490bd9853c981586d5f6dc4b43773766800",
+      "direct_imports": [
+        "IrrationalChartTriples",
+        "ScaledMoments"
+      ]
+    },
+    {
+      "module": "FiveColors",
+      "packet_path": "finite/FiveColors.lean",
+      "sha256": "4701cd9001e655d5d6279df7f11077f263555b5cd0eddcbf30c87865ba524ab6",
+      "direct_imports": [
+        "PlanarGram",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "QuadraticMasks",
+      "packet_path": "seven/QuadraticMasks.lean",
+      "sha256": "f6fe2712be8db71e162dda3e29204f2c97f08a7a924f675b9162cb6822cb7861",
+      "direct_imports": [
+        "FiveColors"
+      ]
+    },
+    {
+      "module": "QuadraticShapes",
+      "packet_path": "seven/QuadraticShapes.lean",
+      "sha256": "48207c727dee35fea460d62ee9f5d138c00d1d0ff217bc2b91b62998a033e348",
+      "direct_imports": [
+        "FiveColors"
+      ]
+    },
+    {
+      "module": "RemainingAnchors",
+      "packet_path": "seven/RemainingAnchors.lean",
+      "sha256": "d8248985136ed90a433d9965e6b05a5f576c577d50eedb605d1e0e9618a5be04",
+      "direct_imports": [
+        "QuadraticMasks",
+        "QuadraticShapes"
+      ]
+    },
+    {
+      "module": "GramConnector",
+      "packet_path": "finite/GramConnector.lean",
+      "sha256": "aea1caf4bae56968eeb5b3a43e066136a7e9ca11de7a20c03f493d210c438d0e",
+      "direct_imports": [
+        "PlanarGram",
+        "Mathlib.Geometry.Euclidean.Sphere.Basic"
+      ]
+    },
+    {
+      "module": "ScaledIrrational",
+      "packet_path": "seven/ScaledIrrational.lean",
+      "sha256": "584cd4b181a7e01e28f4e89ab31e935c4613bec250af61eb5d01dd47df5d4cac",
+      "direct_imports": [
+        "IrrationalGeometry",
+        "RemainingAnchors",
+        "GramConnector"
+      ]
+    },
+    {
+      "module": "CollinearRare",
+      "packet_path": "lines/CollinearRare.lean",
+      "sha256": "94bfdc2f4b1777aca25d0144baaa31bd4eea64f7943e38ecef601a04edb14971",
+      "direct_imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "module": "FrequencyBudget",
+      "packet_path": "finite/FrequencyBudget.lean",
+      "sha256": "18ba9f50aba6a8887ede113785e4654550cbc12c1fb7625246a340bdb9d08c6b",
+      "direct_imports": [
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "IndependentFour",
+      "packet_path": "seven/IndependentFour.lean",
+      "sha256": "cb623b60eff2b5655578a4609c997c3d964a6466b2326b5b8bc88084137d8151",
+      "direct_imports": [
+        "Mathlib.Tactic",
+        "Mathlib.Data.Fin.VecNotation"
+      ]
+    },
+    {
+      "module": "EquilateralMatching",
+      "packet_path": "seven/EquilateralMatching.lean",
+      "sha256": "66653126ff68f0324668da3bd972102b8a554449e68a62360e87d596bb19e328",
+      "direct_imports": [
+        "IrrationalGeometry",
+        "Mathlib.Tactic"
+      ]
+    },
+    {
+      "module": "SevenEdgeBridge",
+      "packet_path": "seven/SevenEdgeBridge.lean",
+      "sha256": "a3246ac50669dce7f0f0dedb0823ed8330d165c3d7864627ceb9e7d5c4a723e7",
+      "direct_imports": [
+        "FrequencyBudget",
+        "IndependentFour",
+        "EquilateralMatching",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fin.VecNotation"
+      ]
+    },
+    {
+      "module": "RhombusGeometry",
+      "packet_path": "seven/RhombusGeometry.lean",
+      "sha256": "3bdbe48778655ee4d706f872fcdeb9a10615088b7f76b3cd18d885c9cdfd5119",
+      "direct_imports": [
+        "RhombusCode",
+        "ScaledIrrational",
+        "SevenEdgeBridge"
+      ]
+    },
+    {
+      "module": "CenteredTriangleCode",
+      "packet_path": "seven/CenteredTriangleCode.lean",
+      "sha256": "803fda6887c8f41548b41ba62ed21655b2c91bbd7bacda5219e73fb58274abde",
+      "direct_imports": [
+        "AnchorGram"
+      ]
+    },
+    {
+      "module": "AnchorRatios",
+      "packet_path": "seven/AnchorRatios.lean",
+      "sha256": "6800422575bf300762a4b81db8ab3359b0574263dbd83d6798785fc0e6fe8bb2",
+      "direct_imports": [
+        "FiveColors",
+        "GramConnector"
+      ]
+    },
+    {
+      "module": "SquareExtension",
+      "packet_path": "seven/SquareExtension.lean",
+      "sha256": "f1844353ddd7120ac40aad9d73bfcaf77bd3e52c4e24098a2b9f8d05290e321f",
+      "direct_imports": [
+        "AnchorGram"
+      ]
+    },
+    {
+      "module": "SquareDirections",
+      "packet_path": "seven/SquareDirections.lean",
+      "sha256": "1ed7db8118a4ac8cc0db7bb33ce8f4c5b26e1ecccee4f65d36008de7a0813913",
+      "direct_imports": [
+        "PlanarGram",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "SquareArms",
+      "packet_path": "seven/SquareArms.lean",
+      "sha256": "01eca193f01e406428d57eaeba781ef0b679ca575e78aaadbfd3e305fc4a79f6",
+      "direct_imports": [
+        "SquareExtension",
+        "SquareDirections"
+      ]
+    },
+    {
+      "module": "SquareChart",
+      "packet_path": "seven/SquareChart.lean",
+      "sha256": "879f8ed1c58fdaebf604fc56536b2bb0f59a3243e5e6fcd4979570ca0b993e7e",
+      "direct_imports": [
+        "AnchorGram",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "TwoPattern",
+      "packet_path": "seven/TwoPattern.lean",
+      "sha256": "e113e062f12f8198e8195674b529554a4e6eed91678e7104c1942cb4ed9c7a33",
+      "direct_imports": [
+        "FiveColors",
+        "GramConnector"
+      ]
+    },
+    {
+      "module": "ReindexSquare",
+      "packet_path": "seven/ReindexSquare.lean",
+      "sha256": "4fa6e68a43952492a16c74441b53042ee0820f85e7782eda6dba8dc8945e189f",
+      "direct_imports": [
+        "TwoPattern",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "ScaledSquare",
+      "packet_path": "seven/ScaledSquare.lean",
+      "sha256": "a7b23aa7db9e698f07ee221e89ea073feb8f61b1a68f4d85be8316b146d892ec",
+      "direct_imports": [
+        "SquareArms",
+        "SquareChart",
+        "ReindexSquare"
+      ]
+    },
+    {
+      "module": "ThreePattern",
+      "packet_path": "seven/ThreePattern.lean",
+      "sha256": "9dc7391bf972b59cca4a6e108f9c2dbc6e3b990406fbe09393fe1367edcfb7a3",
+      "direct_imports": [
+        "FiveColors",
+        "GramConnector"
+      ]
+    },
+    {
+      "module": "ThreeReindex",
+      "packet_path": "seven/ThreeReindex.lean",
+      "sha256": "6045dc16f8b4e0b801d8ce241f3a9915dd5e18651f2972ac9a8cd62385f00716",
+      "direct_imports": [
+        "ThreePattern",
+        "QuadraticMasks",
+        "ScaledIrrational"
+      ]
+    },
+    {
+      "module": "EightAnchors",
+      "packet_path": "seven/EightAnchors.lean",
+      "sha256": "2487362bd8d28cb7836b9f596351505ad0e1b6304cf21d8e80628df15621850a",
+      "direct_imports": [
+        "RhombusGeometry",
+        "CenteredTriangleCode",
+        "AnchorRatios",
+        "ScaledSquare",
+        "ThreeReindex"
+      ]
+    },
+    {
+      "module": "DiameterSeparation",
+      "packet_path": "seven/DiameterSeparation.lean",
+      "sha256": "01a8ef739a47c31eec9aab5edda9c2ec6e3458a1a9bdb64e0440466fa968eb50",
+      "direct_imports": [
+        "PlanarGram",
+        "Mathlib.Tactic.Linarith"
+      ]
+    },
+    {
+      "module": "EightDiameterSplit",
+      "packet_path": "seven/EightDiameterSplit.lean",
+      "sha256": "8a0343cecbd9f4025ef2810aab67bc4d7be4e5eeceb6987ac739994600c74d5e",
+      "direct_imports": [
+        "DiameterSeparation",
+        "Mathlib.Data.Finset.Sort",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "EightThreeDistances",
+      "packet_path": "seven/EightThreeDistances.lean",
+      "sha256": "00fc1df0b648238df7b0a86cfd60284ed36dc9686b34ef64cfca88cc77e362ce",
+      "direct_imports": [
+        "EightAnchors",
+        "EightDiameterSplit"
+      ]
+    },
+    {
+      "module": "DiameterArc",
+      "packet_path": "finite/DiameterArc.lean",
+      "sha256": "91f94ca219981fff71c1c20028782e12a3e67f322ef9aa478e066e8652c9331d",
+      "direct_imports": [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "HullDiameterIncidence",
+      "packet_path": "finite/HullDiameterIncidence.lean",
+      "sha256": "cafdaddcd94619a53291dfb2fa12dcf7b07a92637a51400ddfc2e06f0bb6af07",
+      "direct_imports": [
+        "DiameterArc",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "DiameterChart",
+      "packet_path": "finite/DiameterChart.lean",
+      "sha256": "e3560854258d89c4ffe66567bc93dec479f8f3018c744a69522fd2cdad297d4e",
+      "direct_imports": [
+        "HullDiameterIncidence"
+      ]
+    },
+    {
+      "module": "RefinedFiber",
+      "packet_path": "diameter/RefinedFiber.lean",
+      "sha256": "ae073253ca294194289c7ab43407ec7f078ababd19c97ba6ffc35bcf27776fa8",
+      "direct_imports": [
+        "DiameterChart",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Tactic.FinCases"
+      ]
+    },
+    {
+      "module": "DiameterCountBase",
+      "packet_path": "diameter/DiameterCountBase.lean",
+      "sha256": "64d1112f28e69f944e01cde9d5e6ac70c14f025f08a49385d8992e133867fa49",
+      "direct_imports": [
+        "RefinedFiber",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "module": "EndpointChart",
+      "packet_path": "diameter/EndpointChart.lean",
+      "sha256": "6895e45b611c3ec53e54b8fe7a299dc2e693159385b72d19b6e5637ef4b06d49",
+      "direct_imports": [
+        "DiameterChart"
+      ]
+    },
+    {
+      "module": "DiameterCount",
+      "packet_path": "diameter/DiameterCount.lean",
+      "sha256": "43a4fca7505620cef7e94b305434ec0f182de08f60b3d551b5425e6a6928b4fa",
+      "direct_imports": [
+        "DiameterCountBase",
+        "EndpointChart"
+      ]
+    },
+    {
+      "module": "EndpointEdges",
+      "packet_path": "diameter/EndpointEdges.lean",
+      "sha256": "3034326a19c7b77ea75c10ead86cb4016e9536a1d63f27fe80a6faafffd65787",
+      "direct_imports": [
+        "DiameterChart",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic"
+      ]
+    },
+    {
+      "module": "AllDiameter",
+      "packet_path": "diameter/AllDiameter.lean",
+      "sha256": "4c326cbfe5279516c553e1e09883e7a78bb09689c6624a4b5e62f326ffd7f1d5",
+      "direct_imports": [
+        "DiameterCount",
+        "EndpointEdges",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "IncidenceBudget",
+      "packet_path": "incidence/IncidenceBudget.lean",
+      "sha256": "d3c47dc0e057f56c137f1783eccda58eced8e5c7706c59e4c0e734246e157d7b",
+      "direct_imports": [
+        "Mathlib.Algebra.BigOperators.Group.Finset.Basic",
+        "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+        "Mathlib.Data.Nat.Choose.Basic"
+      ]
+    },
+    {
+      "module": "CircleIncidence",
+      "packet_path": "incidence/CircleIncidence.lean",
+      "sha256": "2f9282e2ed6d16fec21e0676a37f97f1acbdd131a50d7af4610f0b4285ac4207",
+      "direct_imports": [
+        "IncidenceBudget",
+        "Mathlib.Geometry.Euclidean.Sphere.Basic",
+        "Mathlib.Analysis.InnerProductSpace.PiL2"
+      ]
+    },
+    {
+      "module": "DistanceRows",
+      "packet_path": "seven/DistanceRows.lean",
+      "sha256": "85922ac6a239fbf87d8c3601b9e37a39724a4a70dba84bde1410414c6817443a",
+      "direct_imports": [
+        "PlanarGram",
+        "CircleIncidence"
+      ]
+    },
+    {
+      "module": "SevenSpanningRows",
+      "packet_path": "eight/SevenSpanningRows.lean",
+      "sha256": "4b7b34f0f2c87591539b86f4f0248c98921e6961186561f1e4d37dad00fd8373",
+      "direct_imports": [
+        "AllDiameter",
+        "DistanceRows"
+      ]
+    },
+    {
+      "module": "Geometry",
+      "packet_path": "six/Geometry.lean",
+      "sha256": "7883fe051b6d6f6372197d2c63c40c9b7620c5a471a5cc3a895765a7105155c9",
+      "direct_imports": [
+        "CollinearRare",
+        "Mathlib.Geometry.Euclidean.PerpBisector",
+        "Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional"
+      ]
+    },
+    {
+      "module": "SixFrequency",
+      "packet_path": "six/SixFrequency.lean",
+      "sha256": "b2c1af6db97f2b6399ef86b1b342effe0f5a53566590ff1ee0c422037b24b97d",
+      "direct_imports": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "module": "Bridge",
+      "packet_path": "finite/Bridge.lean",
+      "sha256": "2565aeaf4cfbeca4f55878430c14545f936b7e5f974b22de7b68c9a159ff11da",
+      "direct_imports": [
+        "FrequencyBudget",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Data.Fin.VecNotation"
+      ]
+    },
+    {
+      "module": "CycleOnSet",
+      "packet_path": "six/CycleOnSet.lean",
+      "sha256": "fab4b514c9583f42c75e3a48bce17ab3134616250a37fd562917fec610aa8dba",
+      "direct_imports": [
+        "Bridge"
+      ]
+    },
+    {
+      "module": "FiveObstruction",
+      "packet_path": "finite/FiveObstruction.lean",
+      "sha256": "9a48e0752630e56d46124a503ccd88f411cc83ddcbc9c72acf21a5263f2968ca",
+      "direct_imports": [
+        "FiveColors",
+        "GramConnector",
+        "Mathlib.Tactic.FieldSimp"
+      ]
+    },
+    {
+      "module": "FiveCycle",
+      "packet_path": "finite/FiveCycle.lean",
+      "sha256": "61ddce6a0da9a4a691934d4f7fc585b20182eed9bbd76dfb053d2260fcfc3ace",
+      "direct_imports": [
+        "FiveObstruction"
+      ]
+    },
+    {
+      "module": "SixMain",
+      "packet_path": "six/SixMain.lean",
+      "sha256": "c62326393cee638d4527ec40d7b3301ea3d3e806b0c764f20eb3bbc890d6a86d",
+      "direct_imports": [
+        "Geometry",
+        "SixFrequency",
+        "CycleOnSet",
+        "FiveCycle"
+      ]
+    },
+    {
+      "module": "SevenFrequency",
+      "packet_path": "seven/SevenFrequency.lean",
+      "sha256": "7575cf8e820c604e3ce3e2eb6eb5a87ef31b91363d212c5834edf53630cae268",
+      "direct_imports": [
+        "SixMain",
+        "AllDiameter",
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "module": "TwoTripleBudget",
+      "packet_path": "seven/TwoTripleBudget.lean",
+      "sha256": "cd9847911c85669a4715f4adf3c181b3eef4b832c9e3e473bc4854572877ff31",
+      "direct_imports": [
+        "OMAStatements.S_erdos_132"
+      ]
+    },
+    {
+      "module": "CenteredTripleBound",
+      "packet_path": "seven/CenteredTripleBound.lean",
+      "sha256": "6e726df97fe8ee0b284953bcf5664bf89956ec976b4b85501bf69fd45d4d0546",
+      "direct_imports": [
+        "TwoTripleBudget",
+        "ScaledMoments",
+        "CenteredTriangleCode"
+      ]
+    },
+    {
+      "module": "SevenMain",
+      "packet_path": "seven/SevenMain.lean",
+      "sha256": "24df8a689060df2b6fbc3aba9608c3162f749faf9e56281439d616113c282a8b",
+      "direct_imports": [
+        "SevenFrequency",
+        "SevenEdgeBridge",
+        "AnchorRatios",
+        "ScaledSquare",
+        "ThreeReindex",
+        "CenteredTripleBound",
+        "RhombusGeometry",
+        "Mathlib.Data.Fin.Tuple.Basic"
+      ]
+    },
+    {
+      "module": "SevenCenteredTwelve",
+      "packet_path": "eight/SevenCenteredTwelve.lean",
+      "sha256": "e2bc735f90592482200657530bdc5406d40d29bc91067bf8f374a69071f28965",
+      "direct_imports": [
+        "SevenEdgeBridge",
+        "ScaledMoments",
+        "CenteredTriangleCode"
+      ]
+    },
+    {
+      "module": "SevenAnchorTwelve",
+      "packet_path": "eight/SevenAnchorTwelve.lean",
+      "sha256": "f823a5ddc62aa66d4bec55862783f56c9bcec77ebe40e60d8e860cf21e584c56",
+      "direct_imports": [
+        "SevenMain",
+        "SevenCenteredTwelve"
+      ]
+    },
+    {
+      "module": "SixRamsey",
+      "packet_path": "seven/SixRamsey.lean",
+      "sha256": "8cb443e781d1c925a16de49b4e4a3aa2dacfbfd29bc74b29989286713bda2e1a",
+      "direct_imports": [
+        "Init"
+      ]
+    },
+    {
+      "module": "SixRamseyComplement",
+      "packet_path": "seven/SixRamseyComplement.lean",
+      "sha256": "0de0ce414e307b5b9940af38c3bca2f50d6bbc481c29732b28067999ca5b7e93",
+      "direct_imports": [
+        "SixRamsey"
+      ]
+    },
+    {
+      "module": "SevenIsolatedAnchors",
+      "packet_path": "seven/SevenIsolatedAnchors.lean",
+      "sha256": "ec0f6a7dc1a93652be18b619f5d35967f26b0b7e3bd7c8620ffb8be4581369af",
+      "direct_imports": [
+        "DiameterSeparation",
+        "SixRamseyComplement",
+        "Mathlib.Data.Fintype.EquivFin",
+        "Mathlib.Tactic.FinCases",
+        "Mathlib.Data.Fin.VecNotation"
+      ]
+    },
+    {
+      "module": "SevenCircleOrTwelve",
+      "packet_path": "eight/SevenCircleOrTwelve.lean",
+      "sha256": "6f037ae0e92d6436e2d45a60d77e54c5cd4dfea2525e5134c2e08b8cd18b15da",
+      "direct_imports": [
+        "SevenSpanningRows",
+        "SevenAnchorTwelve",
+        "SevenIsolatedAnchors"
+      ]
+    },
+    {
+      "module": "CircleMultiplicity",
+      "packet_path": "seven/CircleMultiplicity.lean",
+      "sha256": "22cf1000079e23ccf2ceb0116fd9d8b0fc9ad1cd9102feb8746a8df424f04259",
+      "direct_imports": [
+        "CircleIncidence",
+        "CollinearRare"
+      ]
+    },
+    {
+      "module": "EightEndpointDeletions",
+      "packet_path": "eight/EightEndpointDeletions.lean",
+      "sha256": "32eb84e9f569e5266d73998a87083479d5ded585b5cdf9913479a504d33c1693",
+      "direct_imports": [
+        "SevenCircleOrTwelve",
+        "CircleMultiplicity"
+      ]
+    },
+    {
+      "module": "SaturatedEven",
+      "packet_path": "finite/SaturatedEven.lean",
+      "sha256": "19df4839383b1c6595dde8e2f52fcdf660248655ebdaaa977b94c81d8b09b359",
+      "direct_imports": [
+        "FrequencyBudget"
+      ]
+    },
+    {
+      "module": "EightMain",
+      "packet_path": "eight/EightMain.lean",
+      "sha256": "573b858235a289c1bb1a7e3d1e889d2747421f1d6351de51054fb951ebf5306b",
+      "direct_imports": [
+        "EightThreeDistances",
+        "EightEndpointDeletions",
+        "SaturatedEven"
+      ]
+    }
+  ]
+}
