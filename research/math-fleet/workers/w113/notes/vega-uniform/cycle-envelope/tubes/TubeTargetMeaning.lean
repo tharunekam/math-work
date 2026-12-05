@@ -65,14 +65,14 @@ theorem cap_normalized (mask j i : Nat) (hj : j ≤ 4) :
   cases hb : bit mask i <;> simp [cap,hb,Nat.cast_sub hn] <;> nlinarith only [hs]
 
 private theorem matched_integer_coefficients {k l r v : Nat}
-    (h : matches k l r v = true) :
+    (h : VegaCycleTubes.matches k l r v = true) :
     (v : ℝ) =
       2*((targetCoefficients k).1 : ℝ)*(denominator l : ℝ)*(denominator r : ℝ) +
       ((targetCoefficients k).2.1 : ℝ)*
         ((numerator l : ℝ)*(denominator r : ℝ) + (numerator r : ℝ)*(denominator l : ℝ)) +
       2*((targetCoefficients k).2.2 : ℝ)*(numerator l : ℝ)*(numerator r : ℝ) := by
   rcases k with _ | (_ | (_ | (_ | (_ | k))))
-  all_goals simp only [matches,Nat.beq_eq,Bool.false_eq_true] at h
+  all_goals simp only [VegaCycleTubes.matches,Nat.beq_eq,Bool.false_eq_true] at h
   all_goals
     have hc := congrArg (fun n : Nat => (n : ℝ)) h
     push_cast at hc
@@ -80,7 +80,7 @@ private theorem matched_integer_coefficients {k l r v : Nat}
 
 /-- A finite ordered mixed witness, divided by two and both vector scales, is
 the real polarization of the specified global unordered cost polynomial. -/
-theorem matches_polarizedTarget {k l r v : Nat} (h : matches k l r v = true) :
+theorem matches_polarizedTarget {k l r v : Nat} (h : VegaCycleTubes.matches k l r v = true) :
     (v : ℝ)/(2*(130*(denominator l : ℝ))*(130*(denominator r : ℝ))) =
       polarizedTarget k (slotValue l) (slotValue r) := by
   have hl := (real_denominator_positive l).ne'
