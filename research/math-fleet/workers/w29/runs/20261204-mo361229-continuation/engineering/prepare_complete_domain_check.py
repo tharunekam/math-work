@@ -55,7 +55,15 @@ spreading='namespace ProfiniteDomain.Spreading\n\n'+integer_equiv+'\n\nend Profi
 add('W29ArithmeticModels',codefiles[-1],spreading+'\n\n'+'\n\n'.join(extras).strip())
 body=clean(raw('PrimeCharacteristicDomain'))+'\n\n'+clean(raw('UniformArithmeticDomainMass'))+'\n\n'+clean(raw('AllDomainTransfer'))
 roots=['ProfiniteDomain.TwoComponentMass.uniform_arithmetic_domain_mass','ProfiniteDomain.profinite_completion_domain_transfer']
-main='import OMAStatements.S_mo_361229\nimport '+codefiles[-1]+'\n\n'+body+'\n'+'\n'.join('#print axioms '+r for r in roots)+'\n'
+canonical_type_guard='''-- Lean must identify the type of the compiled proof with the pinned original proposition.
+example :
+    (type_of% @_root_.ProfiniteDomain.profinite_completion_domain_transfer) =
+      (type_of% @_root_.OMA.S_mo_361229.main) := rfl
+
+-- The proof itself must inhabit that proposition using its fully qualified declaration name.
+example : type_of% @_root_.OMA.S_mo_361229.main :=
+  @_root_.ProfiniteDomain.profinite_completion_domain_transfer'''
+main='import OMAStatements.S_mo_361229\nimport '+codefiles[-1]+'\n\n'+body+'\n'+canonical_type_guard+'\n\n'+'\n'.join('#print axioms '+r for r in roots)+'\n'
 (v/'probe.lean').write_text(main)
 hashes={name+'.lean':hashlib.sha256((v/(name+'.lean')).read_bytes()).hexdigest() for name in codefiles}
 request=json.loads((prev/'probe_request.json').read_text());request.update(research_modules=hashes,source_sha256=hashlib.sha256(main.encode()).hexdigest(),requested_helper_axiom_reports=roots,purpose='Rebuild all algebraic, arithmetic, incidence and component dependencies from Lean sources and check the whole registered mathematical implication, on the pinned upstream toolchain. Research compilation is separate from official proof intake.',timeout_seconds=1800)
