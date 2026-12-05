@@ -30,8 +30,7 @@ private theorem count_ncard {S : Finset ℕ} (pos : 0 ∉ S) (x : ℕ) :
       exact ⟨ha,by omega,hi⟩
     · rintro ⟨ha,_,hi⟩
       exact ⟨ha,hi⟩
-  rw [← eq]
-  simp [count]
+  exact (Set.ncard_coe_finset (S.filter (· ≤ x))).symm.trans (congrArg Set.ncard eq)
 
 private theorem restricted_inter (S : Finset ℕ) {k K : ℕ} (hk : k ≤ K) :
     ((S.filter (· ≤ 2^K) : Finset ℕ) : Set ℕ) ∩ Icc 1 (2^k) =

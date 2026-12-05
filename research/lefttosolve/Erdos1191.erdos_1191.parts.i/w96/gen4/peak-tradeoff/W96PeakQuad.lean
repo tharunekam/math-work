@@ -27,7 +27,10 @@ theorem count_zero {S : Finset ℕ} (pos : 0 ∉ S) : count S 0=0 := by
 theorem count_sq {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
     {x : ℕ} (hx : 0<x) : count S x ^ 2 ≤ 4*x := by
   classical
-  have eqn : (Icc 1 x).filter (· ∈ (S : Set ℕ)) = S.filter (· ≤ x) := by
+  have eqn (dec : DecidablePred (fun a : ℕ => a ∈ (S : Set ℕ))) :
+      (@Finset.filter ℕ (fun a => a ∈ (S : Set ℕ)) dec (Icc 1 x)).card = count S x := by
+    unfold count
+    apply congrArg Finset.card
     ext a
     simp only [mem_filter, mem_Icc, mem_coe]
     constructor
@@ -37,8 +40,7 @@ theorem count_sq {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
       have ne : a ≠ 0 := fun e => pos (e ▸ ha)
       exact ⟨⟨by omega,hi⟩,ha⟩
   have bound := OMA.SidonQuantitative.sidonCount_mul_pred_le sid x
-  rw [eqn] at bound
-  change count S x * (count S x-1) ≤ 2*x at bound
+  simp only [eqn] at bound
   rcases lt_or_ge (count S x) 2 with h | h
   · have sq := Nat.pow_le_pow_left (show count S x ≤ 1 by omega) 2
     norm_num at sq
@@ -74,8 +76,9 @@ theorem increments_sum (S : Finset ℕ) (H K : ℕ) :
   induction K with
   | zero => simp
   | succ k ih =>
-    rw [sum_range_succ]
-    simp only [increment, Nat.add_one_sub_one]
+    have last : increment S H (k+1) = count S (H*4^(k+1)) - count S (H*4^k) := by
+      simp only [increment, Nat.add_one_sub_one]
+    rw [sum_range_succ,last]
     have he := step_mono S H k
     omega
 
@@ -100,7 +103,8 @@ theorem capacity {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
     have max : i≤K := by have := mem_range.mp hi; omega
     have hw : w i ≤ 4^K := Nat.pow_le_pow_right (by decide) (Nat.sub_le K i)
     have prod : w i * 4^i = 4^K := by
-      rw [w,←pow_add,Nat.sub_add_cancel max]
+      change (4:ℕ)^(K-i) * 4^i = 4^K
+      rw [←pow_add,Nat.sub_add_cancel max]
     have width : cut (i+1)-cut i + h-1 ≤ H*4^i+h := by
       change H*4^i-quadCut H i + h-1 ≤ _
       omega

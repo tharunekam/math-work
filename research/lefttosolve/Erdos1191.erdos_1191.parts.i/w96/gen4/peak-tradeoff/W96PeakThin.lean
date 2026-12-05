@@ -122,7 +122,7 @@ theorem near_peak_thin {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 �
   have base : c 0 = count S H := by simp [c]
   have le (k : ℕ) : count S H ≤ c k := by
     apply count_mono
-    have pw : 1 ≤ (4:ℕ)^k := by positivity
+    have pw : 1 ≤ (4:ℕ)^k := Nat.succ_le_of_lt (pow_pos (by decide : 0 < (4:ℕ)) k)
     simpa using Nat.mul_le_mul_left H pw
   have zero : b 0=0 := by simp [b,base]
   have step (k : ℕ) : b (k+1)=b k+increment S H (k+1) := by

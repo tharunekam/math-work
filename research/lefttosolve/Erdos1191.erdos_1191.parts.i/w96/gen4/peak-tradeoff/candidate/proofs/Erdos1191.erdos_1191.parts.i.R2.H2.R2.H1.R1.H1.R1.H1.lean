@@ -148,7 +148,7 @@ lemma annulus_population_reserve (E D : Finset ℕ) (u L r : ℕ)
 
 end CanonicalInput
 
-/-! # A common triangular gap budget for disjoint marked progressions
+/- # A common triangular gap budget for disjoint marked progressions
 
 The one-block input is the canonical CanonicalInput.annulus_population_reserve.
 The dyadic specialization uses the actual consecutive endpoint counts. -/
@@ -325,7 +325,7 @@ theorem dyadic_population_budget (S : Finset ℕ) (sid : IsSidon (S : Set ℕ))
 
 end W96PeakBudget
 
-/-! A fully discrete Hardy estimate for quadrupling cutoffs. -/
+/- A fully discrete Hardy estimate for quadrupling cutoffs. -/
 
 namespace W96PeakHardy
 
@@ -432,7 +432,7 @@ theorem late_lower {H m d n j k c : ℕ}
 
 end W96PeakHardy
 
-/-! Exact integer capacity for a prefix followed by quadrupling shells. -/
+/- Exact integer capacity for a prefix followed by quadrupling shells. -/
 
 namespace W96PeakQuad
 
@@ -458,7 +458,10 @@ theorem count_zero {S : Finset ℕ} (pos : 0 ∉ S) : count S 0=0 := by
 theorem count_sq {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
     {x : ℕ} (hx : 0<x) : count S x ^ 2 ≤ 4*x := by
   classical
-  have eqn : (Icc 1 x).filter (· ∈ (S : Set ℕ)) = S.filter (· ≤ x) := by
+  have eqn (dec : DecidablePred (fun a : ℕ => a ∈ (S : Set ℕ))) :
+      (@Finset.filter ℕ (fun a => a ∈ (S : Set ℕ)) dec (Icc 1 x)).card = count S x := by
+    unfold count
+    apply congrArg Finset.card
     ext a
     simp only [mem_filter, mem_Icc, mem_coe]
     constructor
@@ -468,8 +471,7 @@ theorem count_sq {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
       have ne : a ≠ 0 := fun e => pos (e ▸ ha)
       exact ⟨⟨by omega,hi⟩,ha⟩
   have bound := CanonicalInput.sidonCount_mul_pred_le sid x
-  rw [eqn] at bound
-  change count S x * (count S x-1) ≤ 2*x at bound
+  simp only [eqn] at bound
   rcases lt_or_ge (count S x) 2 with h | h
   · have sq := Nat.pow_le_pow_left (show count S x ≤ 1 by omega) 2
     norm_num at sq
@@ -505,8 +507,9 @@ theorem increments_sum (S : Finset ℕ) (H K : ℕ) :
   induction K with
   | zero => simp
   | succ k ih =>
-    rw [sum_range_succ]
-    simp only [increment, Nat.add_one_sub_one]
+    have last : increment S H (k+1) = count S (H*4^(k+1)) - count S (H*4^k) := by
+      simp only [increment, Nat.add_one_sub_one]
+    rw [sum_range_succ,last]
     have he := step_mono S H k
     omega
 
@@ -531,7 +534,8 @@ theorem capacity {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
     have max : i≤K := by have := mem_range.mp hi; omega
     have hw : w i ≤ 4^K := Nat.pow_le_pow_right (by decide) (Nat.sub_le K i)
     have prod : w i * 4^i = 4^K := by
-      rw [w,←pow_add,Nat.sub_add_cancel max]
+      change (4:ℕ)^(K-i) * 4^i = 4^K
+      rw [←pow_add,Nat.sub_add_cancel max]
     have width : cut (i+1)-cut i + h-1 ≤ H*4^i+h := by
       change H*4^i-quadCut H i + h-1 ≤ _
       omega
@@ -566,7 +570,7 @@ theorem capacity {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 ∉ S)
 
 end W96PeakQuad
 
-/-! A finite sufficient condition for a thin scale after a near-maximal prefix.
+/- A finite sufficient condition for a thin scale after a near-maximal prefix.
 All large numerical hypotheses are explicit natural-number inequalities. -/
 
 namespace W96PeakThin
@@ -688,7 +692,7 @@ theorem near_peak_thin {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos : 0 �
   have base : c 0 = count S H := by simp [c]
   have le (k : ℕ) : count S H ≤ c k := by
     apply count_mono
-    have pw : 1 ≤ (4:ℕ)^k := by positivity
+    have pw : 1 ≤ (4:ℕ)^k := Nat.succ_le_of_lt (pow_pos (by decide : 0 < (4:ℕ)) k)
     simpa using Nat.mul_le_mul_left H pw
   have zero : b 0=0 := by simp [b,base]
   have step (k : ℕ) : b (k+1)=b k+increment S H (k+1) := by
@@ -731,8 +735,7 @@ private theorem count_ncard {S : Finset ℕ} (pos : 0 ∉ S) (x : ℕ) :
       exact ⟨ha,by omega,hi⟩
     · rintro ⟨ha,_,hi⟩
       exact ⟨ha,hi⟩
-  rw [← eq]
-  simp [count]
+  exact (Set.ncard_coe_finset (S.filter (· ≤ x))).symm.trans (congrArg Set.ncard eq)
 
 end W96ExplicitPeak
 

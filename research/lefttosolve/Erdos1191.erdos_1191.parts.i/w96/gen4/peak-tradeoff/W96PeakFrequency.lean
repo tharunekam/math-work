@@ -241,7 +241,7 @@ theorem near_peak_few_thick {S : Finset ℕ} (sid : IsSidon (S : Set ℕ)) (pos 
       exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
     have lower : m ≤ c k := by
       apply count_mono
-      have pw : 1 ≤ (4:ℕ)^k := by positivity
+      have pw : 1 ≤ (4:ℕ)^k := Nat.succ_le_of_lt (pow_pos (by decide : 0 < (4:ℕ)) k)
       simpa using Nat.mul_le_mul_left H pw
     change c (k+1)-m=(c k-m)+(c (k+1)-c k)
     omega
