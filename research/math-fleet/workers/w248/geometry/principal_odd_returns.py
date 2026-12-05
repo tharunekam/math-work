@@ -4,15 +4,8 @@ from principal_trace_spectrum import admissible,alpha_bound_fourth,divisors,firs
 from weighted_integral_distance import weighted_distance
 
 
-def shortest_returns(n):
-    result=first_odd(n)
-    if result is None:
-        return None
-    ell=result['odd_girth']
+def minimum_hyperbolic_endpoints(n,ell):
     H=isqrt(isqrt(alpha_bound_fourth(ell+1)+1))
-    # At the parabolic tie, only T^n and T^-n realize their cyclic minimum.
-    projective=signed=2 if result['parabolic_tie'] else 0
-    matrices=0
     k=2
     while admissible(k*n*n-2,ell):
         for e in (-1,1):
@@ -38,10 +31,22 @@ def shortest_returns(n):
                         if dist!=ell:
                             continue
                         assert w%2==0 and dist%2==1
-                        projective+=p
-                        signed+=w//2
-                        matrices+=1
+                        yield M,e,p,w//2
         k+=2
+
+
+def shortest_returns(n):
+    result=first_odd(n)
+    if result is None:
+        return None
+    ell=result['odd_girth']
+    # At the parabolic tie, only T^n and T^-n realize their cyclic minimum.
+    projective=signed=2 if result['parabolic_tie'] else 0
+    matrices=0
+    for _,_,p,w in minimum_hyperbolic_endpoints(n,ell):
+        projective+=p
+        signed+=w
+        matrices+=1
     result.update(integer_hyperbolic_endpoints=matrices,projective_minimum_returns=projective,
                   signed_minimum_returns=signed,first_horizontal_radius=(ell-1)//2)
     return result
