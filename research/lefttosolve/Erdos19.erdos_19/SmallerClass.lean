@@ -58,4 +58,17 @@ theorem packing_deficit_smaller_class {n r : ℕ}
     simpa only [P, neg_lt_zero] using (uncovered_trade_bound K U (fun C => -w C)
       hr rank linear separate hits otherTotal otherBalance otherPositive)
 
+/-- At the order cutoff of the registered high-rank branches this rules
+out both the endpoint 2r and its successor. -/
+theorem high_rank_leader_cutoff {n k r : ℕ} (hr : 3 ≤ r)
+    (order : 2 * r * r - r ≤ n)
+    (bound : n < k + (k / 2) * (k / 2 - 1)) : 2 * r + 2 ≤ k := by
+  by_contra! h
+  have half : k / 2 ≤ r := by omega
+  have product := Nat.mul_le_mul half (Nat.sub_le_sub_right half 1)
+  have expand : r * (r - 1) = r * r - r := by rw [Nat.mul_sub_left_distrib, Nat.mul_one]
+  have rlarge : 3 * r ≤ r * r := Nat.mul_le_mul_right r hr
+  have twice : 2 * r * r = 2 * (r * r) := Nat.mul_assoc _ _ _
+  omega
+
 end EFLTrades
