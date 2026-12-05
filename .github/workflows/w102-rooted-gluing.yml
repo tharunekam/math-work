@@ -1,0 +1,36 @@
+name: W102 conditional gluing of bare rooted samples
+on:
+  push:
+    branches: [research/math-fleet/w102]
+    paths:
+      - '.github/workflows/w102-rooted-gluing.yml'
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/*.py'
+      - 'research/lefttosolve/mo-460505/w102/bare-gluing/*.mjs'
+permissions:
+  contents: read
+jobs:
+  rooted_geometry:
+    if: >-
+      github.repository == 'tharunekam/math-work' &&
+      github.ref == 'refs/heads/research/math-fleet/w102' &&
+      startsWith(github.event.head_commit.message, '[w102-bare-glue] ')
+    concurrency:
+      group: w102-37-bare-rooted-samples
+      cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    permissions:
+      contents: write
+    env:
+      PYTHONUNBUFFERED: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+      - name: Check conditional plane gluing and publish replayed certificates
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 research/lefttosolve/mo-460505/w102/bare-gluing/search.py
