@@ -26,8 +26,8 @@ def extend (states : List Nat) (i : Nat) : List Nat :=
 
 def packets : List Nat := (List.range 20).foldl extend [0]
 
-def matches (n : Nat) (m : Mask) : Bool := (n &&& m.1) == m.2
-def permits (conditions : List Mask) (n : Nat) : Bool := !(conditions.any (matches n))
+def matchesMask (n : Nat) (m : Mask) : Bool := (n &&& m.1) == m.2
+def permits (conditions : List Mask) (n : Nat) : Bool := !(conditions.any (matchesMask n))
 
 def true5 : List Mask := [(66561, 66561), (132097, 132097), (264193, 264193), (532482, 532482), (589840, 589840), (590848, 590848)]
 def false6 : List Mask := [(590849, 0)]
@@ -36,7 +36,7 @@ def joined : List Mask := [(10243, 2049), (10243, 8194), (20483, 4097), (20483, 
 def afterTrue := packets.filter (permits true5)
 def afterBoth := afterTrue.filter (permits false6)
 def avoiding := afterBoth.filter (permits joined)
-def containing := afterBoth.filter fun n => joined.any (matches n)
+def containing := afterBoth.filter fun n => joined.any (matchesMask n)
 
 def expected : List Nat := [15, 7280, 7295, 221568, 221583, 228848, 819712, 819727, 826992, 1041280]
 
