@@ -53,8 +53,8 @@ jobs:
           while read -r name rev; do test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"; done < results/package-pins.tsv
           test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = 0df444a360eaa60ab8c11dca51a86af692955474
           (cd formal && lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Ramsey) > results/ramsey-build.log 2>&1
-          cp "evidence/$RESEARCH/Support.lean" "evidence/$RESEARCH/JointWitnessHall.lean" "evidence/$RESEARCH/InterfaceCore.lean" "evidence/$RESEARCH/ShortCore.lean" "evidence/$RESEARCH/ShortDeficiency.lean" "evidence/$RESEARCH/MixedCoreCapacity.lean" "evidence/$RESEARCH/ForestShort.lean" stage/
-          for mod in BipartiteShort; do
+          cp "evidence/$RESEARCH/Support.lean" "evidence/$RESEARCH/JointWitnessHall.lean" "evidence/$RESEARCH/InterfaceCore.lean" "evidence/$RESEARCH/ShortCore.lean" "evidence/$RESEARCH/ShortDeficiency.lean" "evidence/$RESEARCH/MixedCoreCapacity.lean" "evidence/$RESEARCH/ForestShort.lean" "evidence/$RESEARCH/BipartiteShort.lean" stage/
+          for mod in HornClosure; do
             cp "evidence/$RESEARCH/drafts/$mod.lean" stage/
           done
           printf '%s  %s\n' 69eb6126db0a175f54b4f768bd8c413cd1119aaa4bff7de024d2cd0a5d53c1f6 stage/Support.lean | sha256sum --check
@@ -64,6 +64,7 @@ jobs:
           printf '%s  %s\n' 5ec6fcaa054c9edb6718a57b60181e3c31f7005fe5611bff5cfc86242cfa4366 stage/ShortDeficiency.lean | sha256sum --check
           printf '%s  %s\n' 9e55e1331e5fa27f9671eed64188006ff9f340250deed230c89ee3b37f779161 stage/MixedCoreCapacity.lean | sha256sum --check
           printf '%s  %s\n' 7a549ad1e756822081757573f4ff157e456a726b115b31c3a7662d4dced55b3b stage/ForestShort.lean | sha256sum --check
+          printf '%s  %s\n' fdda1a58fc77effd3da8bdcd04ae879bae8ea0fe7a8b44b22452c3b7ca9aaf65 stage/BipartiteShort.lean | sha256sum --check
           sha256sum stage/*.lean > results/source.sha256
           cat results/source.sha256
           printf '%s\n' "$GITHUB_SHA" > results/evidence-commit.txt
@@ -87,12 +88,12 @@ jobs:
             -v "$PWD/stage:/src:ro" -v "$RUNNER_TEMP/w16-ramsey-out:/out:rw" \
             -e LANG=C.UTF-8 -e PATH="$toolchain/bin:/usr/bin:/bin" \
             -e LEAN_PATH="/out:$lean_path" -w "$PWD/formal" w16-ramsey-rootfs:local \
-            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort; do
+            bash -c 'set +e; for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure; do
               lean -j1 -DwarningAsError=true --json --root=/src -o "/out/$mod.olean" "/src/$mod.lean" > "/out/$mod.log" 2>&1
               code=$?; printf "%s\n" "$code" > "/out/$mod.exit"
             done' > results/compile-console.log 2>&1 || rc=$?
           printf '%s\n' "$rc" > results/runner.exit
-          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort; do
+          for mod in Support JointWitnessHall InterfaceCore ShortCore ShortDeficiency MixedCoreCapacity ForestShort BipartiteShort HornClosure; do
             cp "$RUNNER_TEMP/w16-ramsey-out/$mod.log" "$RUNNER_TEMP/w16-ramsey-out/$mod.exit" results/ || true
           done
           python3 - <<'PY'
@@ -100,7 +101,7 @@ jobs:
           out=pathlib.Path('results')
           allowed={'propext','Classical.choice','Quot.sound'}
           result={'kind':'development_helper_check','parent_complete':False,'official_checker_run':False,'modules':{}}
-          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6)]:
+          for mod,count in [('Support',None),('JointWitnessHall',1),('InterfaceCore',6),('ShortCore',6),('ShortDeficiency',3),('MixedCoreCapacity',5),('ForestShort',3),('BipartiteShort',6),('HornClosure',7)]:
               src=pathlib.Path('stage',mod+'.lean')
               log=out/(mod+'.log')
               code=out/(mod+'.exit')
