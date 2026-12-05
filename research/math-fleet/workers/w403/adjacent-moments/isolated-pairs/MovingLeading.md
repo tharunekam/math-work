@@ -10,10 +10,10 @@ The direct integer program calculates U_n modulo 2^64 and aborts whenever the di
 
 | Number of moving marks up to | Largest surviving R | First (d,r) attaining it | Sizes excluding identities at every R | Admissible pairs checked |
 |---:|---:|---:|---:|---:|
-| 100 | 6 | (56,31) | 33 | 293 |
-| 1,000 | 13 | (360,15) | 326 | 5,130 |
-| 10,000 | 22 | (6,462,511) | 3,286 | 83,778 |
-| 100,000 | 22 | (6,462,511) | 33,384 | 1,101,863 |
-| 1,000,000 | 24 | (448,920,65,535) | 332,557 | 13,984,365 |
+| 100 | 6 | (56, 31) | 33 | 293 |
+| 1,000 | 13 | (360, 15) | 326 | 5,130 |
+| 10,000 | 22 | (6462, 511) | 3,286 | 83,778 |
+| 100,000 | 22 | (6462, 511) | 33,384 | 1,101,863 |
+| 1,000,000 | 24 | (448920, 65535) | 332,557 | 13,984,365 |
 
 The pairs displayed in the table only satisfy the leading necessary condition. The tests establish no polynomial identity or collision at the remaining small minima. The bound concerns an arbitrary fixed base and offset pattern; their high translation and ordinary supports are unbounded.
