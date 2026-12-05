@@ -28,6 +28,7 @@ private theorem odd_coprime_of_common_dvd_eight {a b : ℕ} (ha : Odd a)
     subst p
     omega
 
+set_option maxHeartbeats 2000000 in
 /-- Zhu Hui-lin, J. Xiamen University 47 (2008), Lemma 1, p. 465.
 A fourth power in the gap produces coprime square factors in two stages. -/
 theorem gap_fourth_of_descent
@@ -37,9 +38,10 @@ theorem gap_fourth_of_descent
   have hy : 0 < y := by by_contra! hh; interval_cases y; simp_all
   let a := 2 * y ^ 2 - 1
   let b := 2 * y ^ 2 + 1
-  have hay : a + 1 = 2 * y ^ 2 := by dsimp [a]; have : 0 < y ^ 2 := by positivity; omega
+  have hhpos : 0 < y ^ 2 := by positivity
+  have hay : a + 1 = 2 * y ^ 2 := by dsimp [a]; omega
   have hba : b = a + 2 := by dsimp [b]; omega
-  have hao : Odd a := ⟨y ^ 2 - 1, by have : 0 < y ^ 2 := by positivity; omega⟩
+  have hao : Odd a := ⟨y ^ 2 - 1, by omega⟩
   have hab : a.Coprime b := by
     apply odd_coprime_of_common_dvd_eight hao
     intro p hpa hpb
@@ -48,7 +50,7 @@ theorem gap_fourth_of_descent
     exact h2.trans (by decide)
   have hprod : a * b = 3 * (2 * s + 1) ^ 2 := by
     dsimp only [b]
-    nlinarith [congrArg (fun t : ℕ => t * (2 * y ^ 2 + 1)) hay, h]
+    nlinarith only [congrArg (fun t : ℕ => t * (2 * y ^ 2 + 1)) hay, h]
   have hb3 : 3 ∣ b := by
     have h3 : 3 ∣ a * b := ⟨(2 * s + 1) ^ 2, hprod⟩
     rcases Nat.prime_three.dvd_mul.mp h3 with hd | hd
@@ -56,14 +58,17 @@ theorem gap_fourth_of_descent
       have hy3 := congrArg (fun t : ℕ => t % 3) hay
       rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd hd] at hy3
       have red : 2 * y ^ 2 % 3 = 0 ∨ 2 * y ^ 2 % 3 = 2 := by
+        have hyrem := Nat.mod_lt y (by decide : 0 < 3)
         rw [Nat.mul_mod, Nat.pow_mod y 2 3]
         interval_cases y % 3 <;> decide
       omega
     · exact hd
   obtain ⟨u, v, hu, hv⟩ := three_square_right hab hprod hb3
   have hu1 : u ^ 2 + 1 = 2 * y ^ 2 := hu ▸ hay
-  have huodd : Odd u := by simpa [hu] using hao
-  have hule : u < 2 * y := by nlinarith
+  have huodd : Odd u := (Nat.odd_pow_iff (by decide : 2 ≠ 0)).mp (hu ▸ hao)
+  have hule : u < 2 * y := by
+    by_contra! too_large
+    nlinarith only [hu1, Nat.pow_le_pow_left too_large 2, Nat.zero_le (y ^ 2)]
   let l := 2 * y - u
   let r := 2 * y + u
   have hly : l + u = 2 * y := by dsimp [l]; omega
@@ -74,7 +79,7 @@ theorem gap_fourth_of_descent
   have hlo : Odd l := by obtain ⟨k, hk⟩ := huodd; exact ⟨y-k-1, by omega⟩
   have hro : Odd r := by obtain ⟨k, hk⟩ := huodd; exact ⟨y+k, by omega⟩
   have hrel : l ^ 2 + r ^ 2 + 8 = 6 * l * r := by
-    nlinarith [congrArg (fun t : ℕ => t ^ 2) hsum, congrArg (fun t : ℕ => t ^ 2) hdiff,
+    nlinarith only [hu1, congrArg (fun t : ℕ => t ^ 2) hsum, congrArg (fun t : ℕ => t ^ 2) hdiff,
       congrArg (fun t : ℕ => t * r) hdiff, congrArg (fun t : ℕ => t * l) hdiff]
   have hcop : l.Coprime r := by
     apply odd_coprime_of_common_dvd_eight hlo
@@ -82,11 +87,11 @@ theorem gap_fourth_of_descent
     have hpows : p ∣ l ^ 2 + r ^ 2 := dvd_add (hp.trans (dvd_pow_self l (by decide)))
       (hq.trans (dvd_pow_self r (by decide)))
     have htot : p ∣ l ^ 2 + r ^ 2 + 8 := hrel ▸ (hp.trans (by use 6 * r; ring))
-    exact (Nat.dvd_add_iff_right hpows).mp htot
+    exact (Nat.dvd_add_iff_right hpows).mpr htot
   have hlr : l * r = 3 * v ^ 2 := by
     change 2 * y ^ 2 + 1 = 3 * v ^ 2 at hv
     dsimp only [r]
-    nlinarith [congrArg (fun t : ℕ => t * (2 * y + u)) hly, hu1]
+    nlinarith only [congrArg (fun t : ℕ => t * (2 * y + u)) hly, hu1, hv]
   have h3 : 3 ∣ l * r := ⟨v ^ 2, hlr⟩
   obtain ⟨A, B, he⟩ : ∃ A B : ℕ,
       (l = A ^ 2 ∧ r = 3 * B ^ 2) ∨ (r = A ^ 2 ∧ l = 3 * B ^ 2) := by
@@ -100,8 +105,8 @@ theorem gap_fourth_of_descent
       (eq : x ^ 2 + z ^ 2 + 8 = 6 * x * z) (sum : x + z = 4 * y) : s = 0 := by
     have hA : 0 < A := by by_contra! h0; interval_cases A; simp_all
     have hB : 0 < B := by by_contra! h0; interval_cases B; simp_all
-    have hAo : Odd A := by simpa [ex] using hxo
-    have hBo : Odd B := by simpa [ez] using hzo
+    have hAo : Odd A := (Nat.odd_pow_iff (by decide : 2 ≠ 0)).mp (ex ▸ hxo)
+    have hBo : Odd B := (Nat.odd_pow_iff (by decide : 2 ≠ 0)).mp (Nat.odd_mul.mp (ez ▸ hzo)).2
     rw [ex, ez] at eq sum
     have eqZ := eq
     zify at eqZ
@@ -114,9 +119,13 @@ theorem gap_fourth_of_descent
     rw [aa, bb] at sum
     have yy : y = 1 := by omega
     rw [yy] at h
-    nlinarith
+    omega
   rcases he with ⟨ex,ez⟩ | ⟨ex,ez⟩
   · exact finish l r hlpos hrpos hlo hro ex ez hrel hsum
-  · exact finish r l hrpos hlpos hro hlo ex ez (by nlinarith [hrel]) (by omega)
+  · exact finish r l hrpos hlpos hro hlo ex ez (by nlinarith only [hrel]) (by omega)
+
+/-- The only fourth power of the form 3s²+3s+1 has s = 0. -/
+theorem gap_fourth {s y : ℕ} (h : 3 * s ^ 2 + 3 * s + 1 = y ^ 4) : s = 0 :=
+  gap_fourth_of_descent zhu_descent h
 
 end Nagell164
