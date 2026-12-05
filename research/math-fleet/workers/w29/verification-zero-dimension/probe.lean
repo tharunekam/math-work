@@ -96,7 +96,6 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
-  letI : IsScalarTower ℤ B K := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
   letI : Module.Finite V B := hQ.finite_adjoinRoot
   have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
     (A := L) inferInstance inferInstance
@@ -106,9 +105,9 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     cases Subsingleton.elim β γ
     exact h
   letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := rebase _ _ ftB
-  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_principal_open_of_same_fraction_field ℤ A B K
+  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := Spreading.common_integer_principal_open_of_same_fraction_field A B K
   obtain ⟨hcl,hdB,_⟩ := number_ring_monic_quotient_dimensions k s hs (n+1) Q hQ
-  have heq := dimension_eq_of_common_principal_open a ha b hb e.toRingEquiv
+  have heq := dimension_eq_of_common_principal_open a ha b hb e
     (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
   have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
   have mass : ∀ w : ℤ, w ≠ 0 → Tendsto (normalizedMass (Localization.Away (w : B)) ((n+1)+1))
@@ -119,7 +118,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
       Nat.cast_one] using h
   rw [hnat]
   exact exists_integer_open_mass_of_common_chart exists_negligible_integer_open_of_dimension_gap
-    mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm.toRingEquiv mass
+    mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm mass
 
 end ProfiniteDomain.TwoComponentMass
 

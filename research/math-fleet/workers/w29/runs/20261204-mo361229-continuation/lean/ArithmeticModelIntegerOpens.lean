@@ -88,7 +88,7 @@ theorem localized_monic_model_all_open_mass_one
     letI : IsScalarTower O L F := IsScalarTower.of_algebraMap_eq fun x =>
       (IsLocalization.Away.lift_eq (s : O) hu x).symm
     rw [Nat.card_congr (localized_coefficient_hom_equiv O L A F (s : O))]
-    rw [monic_model_specialization_points L F Q]
+    rw [adjoinRoot_specialization_points L F Q]
     exact good F (right_ne_zero_of_mul hsz)
 
 

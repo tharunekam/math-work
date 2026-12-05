@@ -164,6 +164,16 @@ variable (h_prime_characteristic_domain_transfer : ∀ (p : ℕ) [Fact p.Prime] 
     [Algebra.FiniteType ℤ R] [Algebra.FiniteType ℤ S] [CharP R p]
     (e : profCompl R ≃+* profCompl S) (domain : IsDomain R), IsDomain S)
 
+include h_common_principal_open_of_same_fraction_field in
+/-- Integral models of a common fraction field have isomorphic principal opens. -/
+theorem common_integer_principal_open_of_same_fraction_field
+    (A B K : Type) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B] [Field K]
+    [Algebra A K] [Algebra B K] [IsFractionRing A K] [IsFractionRing B K]
+    [Algebra.FiniteType ℤ A] [Algebra.FiniteType ℤ B] :
+    ∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b) := by
+  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := h_common_principal_open_of_same_fraction_field ℤ A B K
+  exact ⟨a,b,ha,hb,⟨e.toRingEquiv⟩⟩
+
 include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks in
 theorem not_number_field_of_uniform_dimension (A : Type) [CommRing A] [IsDomain A]
     [CharZero A] [Algebra.FiniteType ℤ A] (d : ℕ)
@@ -207,7 +217,6 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
   letI : IsDomain B := hdom
   letI : Algebra B K := α
   letI : IsFractionRing B K := hfrac
-  letI : IsScalarTower ℤ B K := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
   letI : Module.Finite V B := hQ.finite_adjoinRoot
   have ftL : Algebra.FiniteType ℤ L := Algebra.FiniteType.trans (R := ℤ) (S := RingOfIntegers k)
     (A := L) inferInstance inferInstance
@@ -217,9 +226,9 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
     cases Subsingleton.elim β γ
     exact h
   letI : @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra _) := rebase _ _ ftB
-  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := h_common_principal_open_of_same_fraction_field ℤ A B K
+  obtain ⟨a,b,ha,hb,⟨e⟩⟩ := common_integer_principal_open_of_same_fraction_field h_common_principal_open_of_same_fraction_field A B K
   obtain ⟨hcl,hdB,_⟩ := h_number_ring_monic_quotient_dimensions k s hs (n+1) Q hQ
-  have heq := h_dimension_eq_of_common_principal_open a ha b hb e.toRingEquiv
+  have heq := h_dimension_eq_of_common_principal_open a ha b hb e
     (fun m => (hu m).trans hd.symm) (((n+1)+1 : ℕ) : WithBot ℕ∞) hcl
   have hnat : ((d+1)+1 : ℕ) = (n+1)+1 := by exact_mod_cast (hd.symm.trans heq)
   have mass : ∀ w : ℤ, w ≠ 0 → Tendsto (normalizedMass (Localization.Away (w : B)) ((n+1)+1))
@@ -230,7 +239,7 @@ theorem uniform_arithmetic_domain_mass (A : Type) [CommRing A] [IsDomain A]
       Nat.cast_one] using h
   rw [hnat]
   exact h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap
-    h_mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm.toRingEquiv mass
+    h_mass_one_of_equiv_principal_opens ((n+1)+1) hdB heq b hb a ha e.symm mass
 
 
 include h_exists_numberRing_integer_open h_principal_open_dimension_of_uniform_closed_stalks h_number_ring_monic_quotient_dimensions h_dimension_eq_of_common_principal_open h_numberField_constants_of_finiteType_int h_exists_arithmetic_primitive_model_with_generic_plane h_exists_integral_bertini_model_of_primitive_data h_common_principal_open_of_same_fraction_field h_localized_monic_model_all_open_mass_one h_exists_integer_open_mass_of_common_chart h_exists_negligible_integer_open_of_dimension_gap h_mass_one_of_equiv_principal_opens h_charZero_domain_transfer_of_positive_uniform_mass h_prime_characteristic_domain_transfer in

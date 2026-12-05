@@ -48,7 +48,7 @@ def unique(text):return rx.sub(filter_block,clean(text))
 arith=git_source(ARITHMETIC_COMMIT,b/'verification-arithmetic-global-mass/probe.lean')
 arth=unique(arith)
 add('W29ArithmeticMass',codefiles[-1],arth)
-modelnames=['UniformArithmeticIncidence','ArithmeticSpecialization','LocalizedNumberRingSpecialization','ArithmeticMonicModelEstimate','NumberFieldPolynomialModel','IntegralMonicFractionField','FractionFieldOfIntegralParameters','IntegralBertiniPointEstimate','IntegralPrimitiveBertiniModel','ArithmeticFiberPointEquiv','MonicFiberUpperBound','LocalizedMonicPoints','LocalizedMonicMass','ArithmeticModelIntegerOpens','ArithmeticBoundaryBaseChange','BirationalIntegerOpenMass','CommonArithmeticPrincipalOpen','ArithmeticBertiniInputs','ArithmeticMonicDimension']
+modelnames=['UniformArithmeticIncidence','ArithmeticSpecialization','LocalizedNumberRingSpecialization','ArithmeticMonicModelEstimate','NumberFieldPolynomialModel','IntegralMonicFractionField','FractionFieldOfIntegralParameters','IntegralBertiniPointEstimate','IntegralPrimitiveBertiniModel','ArithmeticFiberPointEquiv','MonicFiberUpperBound','MonicModelAlgebra','LocalizedMonicPoints','LocalizedMonicMass','ArithmeticModelIntegerOpens','ArithmeticBoundaryBaseChange','BirationalIntegerOpenMass','CommonArithmeticPrincipalOpen','IntegerCommonChart','ArithmeticBertiniInputs','ArithmeticMonicDimension']
 extras=[unique(raw(n)) for n in modelnames]
 add('W29ArithmeticModels',codefiles[-1],'\n\n'.join(extras))
 body=clean(raw('PrimeCharacteristicDomain'))+'\n\n'+clean(raw('UniformArithmeticDomainMass'))+'\n\n'+clean(raw('AllDomainTransfer'))
