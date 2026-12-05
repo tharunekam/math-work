@@ -67,12 +67,13 @@ jobs:
           lean -j1 -o "$target.olean" "$target.lean" > "$top/results/canonical-import.log" 2>&1
           : > "$top/results/command.txt"
           status=0
-          for module in RayPerimeter RelativeInterior PlanarSectors FacetClassification FacetPlacement TriangleInterior Hinges; do
+          for module in RayPerimeter PlanarSectors RelativeInterior TriangleInterior FacetNonoverlap FacetClassification Hinges FacetPlacement BasePlacement CyclicSides NetDisjoint TetrahedronPlacements DualNet TetrahedronNet; do
             echo "lean -j1 -o $module.olean $module.lean" | tee -a "$top/results/command.txt"
             lean -j1 -o "$module.olean" "$module.lean" 2>&1 | tee -a "$top/results/stdout" || status=1
           done
           test "$status" -eq 0
           cat > Audit.lean <<'LEAN'
+          import TetrahedronNet
           import RayPerimeter
           import PlanarSectors
           import FacetPlacement
@@ -89,6 +90,9 @@ jobs:
           #print axioms DurerFleet.inter_vertexHull
           #print axioms DurerFleet.exists_facet_placement
           #print axioms DurerFleet.exposed_eq_hull_vertices
+          #print axioms DurerFleet.netMap_disjoint
+          #print axioms DurerFleet.unfolding_of_four_vertices
+          #print axioms DurerFleet.tetrahedron_unfolds
           #print axioms DurerFleet.three_ray_perimeter
           #print axioms DurerFleet.openCone_disjoint_of_angle_sum
           LEAN
