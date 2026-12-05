@@ -1,0 +1,118 @@
+name: W388 exact finite Y(73)
+on:
+  push:
+    branches: [verification/w388-wheel-residue-gaps-20261205]
+    paths:
+      - '.github/workflows/w388-canonical-exact73.yml'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/OrderedCollision.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/MaximalCollision.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/PrimeProductCover.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/canonical/Finite73.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/canonical/Canonical73.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/*.lean'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/*.py'
+      - 'research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover/weighted-73.json'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    env:
+      MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          path: sources
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w388/verification/wheel-gap-census
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Bind exact inputs
+        run: |
+          set -euo pipefail
+          mkdir result
+          git -C formal rev-parse HEAD | tee result/formal-commit.txt
+          test "$(cat result/formal-commit.txt)" = 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          git -C sources rev-parse HEAD >result/source-commit.txt
+          test "$(cat result/source-commit.txt)" = "$GITHUB_SHA"
+          jq -r '.packages[] | [.name, .rev] | @tsv' formal/lake-manifest.json >result/package-pins.tsv
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/{OrderedCollision,MaximalCollision,PrimeProductCover}.lean formal/
+          cp sources/research/math-fleet/workers/w388/verification/wheel-gap-census/canonical/{Finite73,Canonical73}.lean formal/
+          weighted="sources/research/math-fleet/workers/w388/verification/wheel-gap-census/weighted-cover"
+          (cd "$weighted" && python3 verify_weighted.py && python3 generate_lean.py) | tee result/weight-replay.log
+          cp "$weighted"/{WeightedCapacity,WeightParity,Exact73}.lean "$weighted"/generated/*.lean formal/
+          sha256sum "$weighted"/weighted-73.json "$weighted"/verify_weighted.py "$weighted"/generate_lean.py >result/certificate.sha256
+          (cd formal && sha256sum Weight*.lean Exact73.lean) >result/generated.sha256
+          (cd formal && sha256sum OrderedCollision.lean MaximalCollision.lean PrimeProductCover.lean Finite73.lean Canonical73.lean FormalConjectures/ErdosProblems/687.lean) >result/sources.sha256
+      - name: Restore the exact Lean and Mathlib dependencies
+        run: |
+          set -euo pipefail
+          archive="$RUNNER_TEMP/lean-4.33.1-linux.tar.zst"
+          curl -fsSL --retry 5 --retry-all-errors https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst -o "$archive"
+          printf '%s  %s\n' 890afd185370f85666025b883914ab4f4b339136f8c96167b69cfb62aecaf235 "$archive" | sha256sum --check
+          tar --zstd -xf "$archive" -C "$RUNNER_TEMP"
+          rm "$archive"
+          export PATH="$RUNNER_TEMP/lean-4.33.1-linux/bin:$PATH"
+          (cd formal && lean --version) | tee result/lean-version.txt
+          echo "$RUNNER_TEMP/lean-4.33.1-linux/bin" >> "$GITHUB_PATH"
+          grep -F 819816b2e0a3bf405af45ae5c7af2491d8f5bee6 result/lean-version.txt
+          good=0
+          for attempt in 1 2 3; do
+            if (cd formal && lake exe cache get) >>result/cache.log 2>&1; then good=1; break; fi
+            sleep 10
+          done
+          test "$good" = 1
+          while IFS=$'\t' read -r name rev; do
+            test "$(git -C "formal/.lake/packages/$name" rev-parse HEAD)" = "$rev"
+          done < result/package-pins.tsv
+          test "$(git -C formal/.lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
+      - name: Compile the exact canonical dependencies and audit all five modules
+        run: |
+          set -euo pipefail
+          cd formal
+          lake build 'FormalConjectures.ErdosProblems.«687»' >../result/prerequisite-build.log 2>&1
+          lib="$PWD/.lake/build/lib/lean"
+          modules=(OrderedCollision MaximalCollision PrimeProductCover Finite73 Canonical73 WeightedCapacity WeightDomain WeightParity)
+          for filename in WeightCase*.lean; do modules+=("${filename%.lean}"); done
+          modules+=(WeightAll Exact73)
+          for m in "${modules[@]}"; do
+            echo "lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o $lib/$m.olean $m.lean" >"../result/$m.command"
+            rc=0
+            lake env lean -j1 -DElab.async=false -DwarningAsError=true --json -o "$lib/$m.olean" "$m.lean" >"../result/$m.log" 2>&1 || rc=$?
+            echo "$rc" >"../result/$m.exit"
+            cat "../result/$m.log"
+            test "$rc" = 0
+          done
+          python3 - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+          result = Path('../result')
+          expected = {'OrderedCollision':9, 'MaximalCollision':4, 'PrimeProductCover':2,
+                      'Finite73':1, 'Canonical73':1, 'WeightedCapacity':2,
+                      'WeightParity':1, 'WeightAll':1, 'Exact73':1}
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          for name, count in expected.items():
+              records = [json.loads(line) for line in (result/(name+'.log')).read_text().splitlines()]
+              assert len(records) == count and all(r['severity'] == 'information' for r in records)
+              for r in records:
+                  line = r['data']
+                  found = re.search(r"depends on axioms: \[([^\]]*)\]$", line)
+                  assert ('does not depend on any axioms' in line or
+                          (found and set(found.group(1).split(', ')) <= allowed)), line
+          assert "'Wheel73Cover.canonical_exact_value'" in (result/'Exact73.log').read_text()
+          PY
+          for m in "${modules[@]}"; do sha256sum "$lib/$m.olean"; done >../result/outputs.sha256
+      - name: Archive checks and dependencies
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w388-canonical-exact73-${{ github.sha }}
+          path: result/
+          retention-days: 30
