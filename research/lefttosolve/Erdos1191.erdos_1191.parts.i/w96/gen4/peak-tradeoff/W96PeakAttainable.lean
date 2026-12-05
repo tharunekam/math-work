@@ -10,7 +10,8 @@ namespace W96PeakAttainable
 
 open Finset W96PeakQuad W96PeakDyadic
 
-private theorem block_sum (f : ℕ → ℕ) {u : ℕ} (hu : 0<u) (k : ℕ) :
+/-- Sum a function of the integer block index over equal-length blocks. -/
+theorem sum_constant_blocks (f : ℕ → ℕ) {u : ℕ} (hu : 0<u) (k : ℕ) :
     (∑ i ∈ range (k*u), f (i/u)) = u*∑ i ∈ range k, f i := by
   induction k with
   | zero => simp
@@ -66,7 +67,7 @@ theorem harmonic_charge (f : ℕ → ℕ) {u j K : ℕ} (hu : 0<u) (hj : j=200*u
   have total := sum_le_sum (s := range (198*u)) (fun k hk => point k (mem_range.mp hk))
   rw [←sum_mul,←mul_sum] at total
   have weight : (∑ k ∈ range (198*u), a k)=u*684331 := by
-    simpa only [a,floor_sum] using block_sum (fun i => 1000000/(202+i)) hu 198
+    simpa only [a,floor_sum] using sum_constant_blocks (fun i => 1000000/(202+i)) hu 198
   have sub : (∑ k ∈ range (198*u), W (u+k)) ≤ energy f K := by
     rw [energy_eq_sum]
     change _≤∑ i ∈ range K, W i

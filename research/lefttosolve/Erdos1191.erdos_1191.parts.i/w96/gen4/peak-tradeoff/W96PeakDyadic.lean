@@ -53,7 +53,7 @@ theorem hardy_sharp {b Δ : ℕ → ℕ} (zero : b 0=0)
       (6+4*Real.sqrt 2)*(energy Δ K:ℝ) := by
   let s := Real.sqrt 2
   have hs : s^2=2 := Real.sq_sqrt (by norm_num)
-  have nonneg : 0≤s := Real.sqrt_nonneg _
+  have nonneg : 0 ≤ s := Real.sqrt_nonneg _
   have convex (x y : ℝ) :
       (2+s)*(x+y)^2 ≤ 2*(1+s)*x^2+(6+4*s)*y^2 := by
     have id : 2*(1+s)*x^2+(6+4*s)*y^2-(2+s)*(x+y)^2 =

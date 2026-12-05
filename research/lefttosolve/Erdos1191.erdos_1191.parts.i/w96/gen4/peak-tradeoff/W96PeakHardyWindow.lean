@@ -19,13 +19,13 @@ private theorem one_step (n x y : ℝ) (hn : 1≤n) :
   have small : 0<2*n-1 := by linarith
   have weight : 2/n-(1/(n*(n+1))+4/(2*n+1))=1/(n*(n+1)*(2*n+1)) := by
     field_simp [ne_of_gt np,ne_of_gt plus,ne_of_gt large]
-    <;> ring
+    ring
   have bound : 1/(n*(n+1))+4/(2*n+1) ≤ 2/n := by
     linarith only [weight,show 0≤1/(n*(n+1)*(2*n+1)) by positivity]
   have remainder : 4*x^2/(2*n-1)+4*y^2-2/n*(x+y)^2 =
       2*(x-(2*n-1)*y)^2/(n*(2*n-1)) := by
     field_simp [ne_of_gt np,ne_of_gt small]
-    <;> ring
+    ring
   calc
     _ = (1/(n*(n+1))+4/(2*n+1))*(x+y)^2 := by ring
     _ ≤ 2/n*(x+y)^2 := mul_le_mul_of_nonneg_right bound (sq_nonneg _)
