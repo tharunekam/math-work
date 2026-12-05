@@ -1,0 +1,118 @@
+import Dense33Base
+import AdjacentBank
+import DigitCover
+import Orientation
+import IntervalMonotone
+
+namespace Erdos142Interval90.Wide
+open FourTermInterval FourTermInterval.Extrema FourTermInterval.Endpoint FourTermInterval.AffineCover
+open Erdos142Interval90.AdjacentHalves Erdos142Interval90.Orientation
+
+set_option maxHeartbeats 0
+set_option maxRecDepth 65536
+
+def caps (n : Nat) := (CAP_TABLE : List Nat)[n]?.getD n
+private def pieces (n : Nat) := (PIECE_TABLE : List (List Nat))[n]?.getD [n]
+
+private theorem count_join (s : Nat → Bool) (i a b : Nat) :
+    count s i (a+b) = count s i a + count s (i+a) b := by
+  induction b with
+  | zero => simp [count]
+  | succ b ih =>
+    rw [Nat.add_succ,count_snoc,ih,count_snoc,Nat.add_assoc i a b,Nat.add_assoc]
+
+private theorem tabulated : ∀ n : Fin 46, (pieces n.val).sum = n.val ∧
+    ((pieces n.val).map Dense33.caps).sum = caps n.val := by decide +kernel
+
+theorem caps_sound {w : Nat} (short : w ≤ 45) {s : Nat → Bool} (free : Free s w) (j n : Nat) (inside : j+n ≤ w) :
+    count s j n ≤ caps n := by
+  have byPieces (xs : List Nat) (start : Nat) (limit : start+xs.sum ≤ w) :
+      count s start xs.sum ≤ (xs.map Dense33.caps).sum := by
+    induction xs generalizing start with
+    | nil => simp [count]
+    | cons a xs ih =>
+      simp only [List.sum_cons] at limit
+      simp only [List.sum_cons,List.map_cons]
+      rw [count_join]
+      exact Nat.add_le_add (Dense33.caps_sound free start a (by omega)) (ih (start+a) (by omega))
+  obtain ⟨length,value⟩ := tabulated ⟨n,by omega⟩
+  have bound := byPieces (pieces n) j (by simpa only [length] using inside)
+  simpa only [length,value] using bound
+
+def sites (w m : Nat) (v : Bool) := (List.range w).filter (fun i => m.testBit i == v)
+
+theorem known_site {s : Nat → Bool} {w m : Nat} (hm : mask s 0 w = m) {b : Bool} {i : Nat}
+    (site : i ∈ sites w m b) : s i = b := by
+  obtain ⟨small,bit⟩ := List.mem_filter.mp site
+  have eq := mask_testBit s 0 w i (List.mem_range.mp small)
+  rw [hm,Nat.zero_add] at eq
+  exact eq.symm.trans (beq_iff_eq.mp bit)
+
+def Family (w : Nat) (xs : List Nat) : Prop :=
+  ∀ {s : Nat → Bool}, Free s (w+w) → mask s 0 w ∈ xs → count s 0 (w+w) ≤ 40
+
+/-- The mask equation combines the decided prefix with the remaining high bits. -/
+def Safe (w n i : Nat) (prior : List Nat) (code need : Nat) : Prop :=
+  ∀ s : Nat → Bool, Free s (w+w) → (∀ y ∈ prior, s y = true) → need ≤ count s i n →
+    mask s 0 w = code + 2^i * mask s i n → count s 0 (w+w) ≤ 40
+
+theorem close {w n i code need : Nat} {prior targets : List Nat} (short : w ≤ 45)
+    (inside : i+n ≤ w) (coverage : classify caps targets n i prior code need = true)
+    (certs : Family w targets) : Safe w n i prior code need := by
+  intro s free selected enough combined
+  have left : Free s w := fun a d hd hi => free a d hd (by omega)
+  have member := classify_sound left (caps_sound short left) n i prior code need inside selected enough coverage
+  exact certs free (combined.symm ▸ member)
+
+theorem fork {targets : List Nat} {i n need code : Nat} {p : List Nat}
+    (off : classify caps targets n (i+1) p code need = true)
+    (on : (!allowed p i || classify caps targets n (i+1) (i::p) (code+2^i) (need-1)) = true) :
+    classify caps targets (n+1) i p code need = true := by
+  change (_ || (_ && _)) = true
+  exact Bool.or_eq_true_iff.mpr (Or.inr (Bool.and_eq_true_iff.mpr ⟨off,on⟩))
+
+theorem step {w n i code need : Nat} {p : List Nat} (inside : i < w+w)
+    (off : Safe w n (i+1) p code need)
+    (on : allowed p i = false ∨ Safe w n (i+1) (i::p) (code+2^i) (need-1)) :
+    Safe w (n+1) i p code need := by
+  intro s free selected enough combined
+  cases chosen : s i with
+  | false =>
+    apply off s free selected
+    · simpa [count,chosen] using enough
+    · simpa [mask,chosen,Nat.pow_succ,Nat.mul_assoc] using combined
+  | true =>
+    have ok := allowed_of_free free inside chosen selected
+    rcases on with bad | good
+    · rw [bad] at ok
+      contradiction
+    · apply good s free (by simpa [chosen] using selected)
+      · simp [count,chosen] at enough
+        omega
+      · simpa [mask,chosen,Nat.pow_succ,Nat.mul_add,Nat.mul_assoc,Nat.add_assoc] using combined
+
+theorem empty_family (w : Nat) : Family w [] := by
+  intro s _ impossible
+  exact False.elim (List.not_mem_nil impossible)
+
+theorem upper {w : Nat} (root : Safe w w 0 [] 0 21) : Upper (w+w) 40 := by
+  have half {s : Nat → Bool} (free : Free s (w+w)) (dense : 21 ≤ count s 0 w) :
+      count s 0 (w+w) ≤ 40 := root s free (by simp) dense (by simp)
+  intro s free
+  apply Nat.le_of_not_lt
+  intro large
+  have sum := count_join s 0 w w
+  simp only [Nat.zero_add] at sum
+  by_cases dense : 21 ≤ count s 0 w
+  · exact (Nat.not_le_of_lt large) (half free dense)
+  · have flip := count_reflect s (w+w) 0 w (by omega)
+    have whole := count_reflect s (w+w) 0 (w+w) (by omega)
+    rw [show w+w-(0+w) = w by omega] at flip
+    rw [show w+w-(0+(w+w)) = 0 by omega] at whole
+    have result := half (free_reflect free) (by omega)
+    omega
+
+#print axioms close
+#print axioms step
+#print axioms upper
+end Erdos142Interval90.Wide
