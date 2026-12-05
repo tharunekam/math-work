@@ -14,7 +14,9 @@ on:
       - research/math-fleet/workers/w406/positive/PositiveReflectionRows.lean
       - research/math-fleet/workers/w406/positive/render_outer.py
       - research/math-fleet/workers/w406/positive/build_forest_facts.py
-      - research/math-fleet/workers/w406/positive/fallback/**
+      - research/math-fleet/workers/w406/positive/fallback/reductions/**
+      - research/math-fleet/workers/w406/positive/fallback/proofs/**
+      - research/math-fleet/workers/w406/positive/fallback/check_fallback.py
 permissions:
   contents: read
 jobs:
@@ -487,6 +489,8 @@ jobs:
           exit 1
 
   fallback:
+    permissions:
+      contents: write
     if: contains(github.event.head_commit.message, '[fallback]') && github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w406'
     concurrency:
       group: math-fleet-w406-fallback
