@@ -27,7 +27,6 @@ def one(task):
     marks=[x for x,y in d['marks']]
     assert len(marks)>=need>=3 and marks==sorted(set(marks))
     assert all(prod(1+q*x for q in d['abc'])==y*y for x,y in d['marks'])
-    squareclass=[kernel(old*x+1) for x in marks]
     tables=[]
     allc=set()
     for r,s in combinations(marks[:len(marks)-need+2],2):
@@ -37,11 +36,10 @@ def one(task):
     for c in sorted(allc):
         if c in (a,b):continue
         good=[]
-        for x,k in zip(marks,squareclass):
-            t,rem=divmod(1+c*x,k)
-            if rem==0 and (y:=isqrt(t))**2==t:
-                t=(1+a*x)*(1+b*x)*(1+c*x);Y=isqrt(t);assert Y*Y==t
-                good.append([x,Y])
+        for x in marks:
+            v=(1+a*x)*(1+b*x)*(1+c*x)
+            y=isqrt(v)
+            if y*y==v:good.append([x,y])
         if len(good)>=need:retained.append(dict(abc=sorted((a,b,c)),replacement=c,marks=good))
     return dict(source=d['abc'],removed=old,height=str(height),needed=need,pairs=tables,union=len(allc),retained=retained)
 

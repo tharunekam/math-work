@@ -11,3 +11,13 @@ python3 replace.py ../published/table.json published.jsonl 200
 python3 replace.py ../published/table.json keep3.jsonl 32 --need 3
 python3 audit.py > summary.json
 ```
+
+## All four-mark models in the two coefficient censuses
+
+The unit-slope and nonunit censuses supply 228 different triples that have exactly four inputs through 10^100 and at least three inputs through 32768. For each one, keep two coefficients and replace the third by any positive integer through 10^25 that preserves three or more of the four marks. Every three-subset intersects the smallest three inputs in at least two positions. The 2,052 resulting pair systems have nine alternate source-to-target rows. All nine alternatives received a full Pell projection through input 10^160. Seven have three marks and two have four. The sources and their raw content hashes are listed in four-sources.json; four-summary.json includes all alternate points.
+
+```sh
+python3 four_seeds.py
+python3 replace.py four-seeds.json four-keep3.jsonl 25 --need 3
+python3 four_follow.py > four-summary.json
+```
