@@ -1,0 +1,38 @@
+name: W47 reconcile released fleet packages and all contributor PR heads
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths:
+      - .github/workflows/w47-owner-landings.yml
+      - research/math-fleet/workers/w47/publication/landings/*.py
+      - research/math-fleet/workers/w47/publication/landings/open-contributor-prs.json
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/publication/landings
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 806513dcd09920f69ce2afce4c58c53e27dc255b
+          path: record
+          persist-credentials: false
+          sparse-checkout: verification/oma-publication/reconciliation/2026-12-05
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: d7fc305214294dcc706c32194bee64f827ff0ea6
+          path: baseline
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w245/publication
+      - name: Read exact Git identities and independently hash physical landings
+        run: python -I -u "evidence/research/math-fleet/workers/w47/publication/landings/audit.py"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: open-fleet-landing-readback-${{ github.run_id }}
+          path: fleet-landing-audit/receipt.json
