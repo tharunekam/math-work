@@ -212,14 +212,16 @@ theorem disjoint_or_common_pencil {n t : ℕ} (K U : Finset (Finset (Fin n)))
     · exact rankU A hA
   have intersect (A : Finset (Fin n)) (hA : A ∈ insert X U)
       (B : Finset (Fin n)) (hB : B ∈ insert X U) (ne : A ≠ B) : (A ∩ B).Nonempty := by
-    rcases mem_insert.mp hA with rfl | hA
-    · rcases mem_insert.mp hB with rfl | hB
-      · exact (ne rfl).elim
-      · exact hits B hB
-    · rcases mem_insert.mp hB with rfl | hB
-      · rw [inter_comm]
-        exact hits A hA
-      · exact not_disjoint_iff_nonempty_inter.mp (fun hd => pair ⟨A,hA,B,hB,ne,hd⟩)
+    by_cases aEq : A = X
+    · have bU := (mem_insert.mp hB).resolve_left (fun bEq => ne (aEq.trans bEq.symm))
+      rw [aEq]
+      exact hits B bU
+    have aU := (mem_insert.mp hA).resolve_left aEq
+    by_cases bEq : B = X
+    · rw [bEq, inter_comm]
+      exact hits A aU
+    have bU := (mem_insert.mp hB).resolve_left bEq
+    exact not_disjoint_iff_nonempty_inter.mp (fun hd => pair ⟨A,aU,B,bU,ne,hd⟩)
   have miss (p : Fin n) : ∃ A ∈ insert X U, p ∉ A := by
     by_cases hp : p ∈ X
     · obtain ⟨Y,hY,hpY⟩ := noCenter p hp
