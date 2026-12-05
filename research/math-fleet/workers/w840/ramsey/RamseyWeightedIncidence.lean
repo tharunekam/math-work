@@ -1,5 +1,6 @@
 import RamseyCellDensity
 import Mathlib.Data.Nat.Choose.Basic
+import Mathlib.Tactic.Linarith
 
 /-! Degree-weighted incidence bounds for arbitrary labels on individual Ramsey grid cells.
 The finite neighborhood and cell-color interfaces come from the W16 RamseyCellGrid development. -/
