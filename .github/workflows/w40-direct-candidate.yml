@@ -1,0 +1,62 @@
+name: W40 direct single-file evaluation with original imports
+on:
+  push:
+    branches: [research/math-fleet/w40]
+    paths:
+      - .github/workflows/w40-direct-candidate.yml
+      - research/math-fleet/workers/w40/runs/20261204T2003Z/resume-g2/hosted/direct_candidate.py
+permissions:
+  contents: read
+  actions: read
+jobs:
+  link:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w40'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      PACKET: research/math-fleet/workers/w40/runs/20261204T2003Z
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          path: evidence
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+      - name: Restore the pinned Lean and Mathlib runtime
+        run: |
+          set -euo pipefail
+          script="evidence/$PACKET/checker/inputs/runtime/elan-init.sh"
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $script" | sha256sum -c
+          sh "$script" -y --no-modify-path --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          "$HOME/.elan/bin/lean" --version | grep -F '819816b2'
+          "$HOME/.elan/bin/lake" exe cache get || "$HOME/.elan/bin/lake" exe cache get
+          "$HOME/.elan/bin/lake" build FormalConjecturesUtil
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47450994671
+          name: w40-hybrid-canonical-4e70572e620dbaf54c1b414f95a2a1df95c83d94
+          path: verified
+      - name: Verify every original object and the complete candidate source
+        run: python3 "evidence/$PACKET/resume-g2/hosted/direct_candidate.py" prepare
+      - name: Retain exact diagnostic input before evaluation
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w40-direct-inputs-${{ github.sha }}
+          path: results/
+          retention-days: 30
+      - name: Run pinned Lean on the submission and its canonical signature guard
+        run: python3 "evidence/$PACKET/resume-g2/hosted/direct_candidate.py" run
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w40-direct-evaluation-${{ github.sha }}
+          path: results/
+          retention-days: 30

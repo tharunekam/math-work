@@ -66,23 +66,32 @@ theorem need_d {P : Nat → Prop} {i : Nat} (h : Satisfied P i) (a : P i)
     (b : P (i+2)) (c : P (i+4)) : P (i+7) :=
   ((h.hasTrue.resolve_left (h.a a)).resolve_left (h.b b)).resolve_left (h.c c)
 
+structure Gates (P : Nat → Prop) (i : Nat) : Prop where
+  a : P (i+2) → P (i+4) → P (i+6) → P (i+1)
+  b : P i → P (i+4) → P (i+6) → P (i+3)
+  c : P i → P (i+2) → P (i+6) → P (i+5)
+  d : P i → P (i+2) → P (i+4) → P (i+7)
+
+theorem gates_of_model {P : Nat → Prop} {i : Nat} (h : Satisfied P i) : Gates P i :=
+  ⟨need_a h,need_b h,need_c h,need_d h⟩
+
 theorem force_valid {P : Nat → Prop} (k : Circuit) {raw : Nat} (valid : Valid P raw)
-    (model : ∀ j, k.starts.testBit j = true → Satisfied P j) : Valid P (forcePorts k raw) := by
+    (model : ∀ j, k.starts.testBit j = true → Gates P j) : Valid P (forcePorts k raw) := by
   intro i hi
   simp only [forcePorts, Nat.testBit_or, Nat.testBit_shiftLeft, Nat.testBit_and,
              Nat.testBit_shiftRight, Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hi
   rcases hi with ((⟨le, ⟨⟨⟨b, ok⟩, ⟨c, _⟩⟩, ⟨d, _⟩⟩⟩ | ⟨le, ⟨⟨⟨a, ok⟩, ⟨c, _⟩⟩, ⟨d, _⟩⟩⟩) |
       ⟨le, ⟨⟨⟨a, ok⟩, ⟨b, _⟩⟩, ⟨d, _⟩⟩⟩) | ⟨le, ⟨⟨⟨a, ok⟩, ⟨b, _⟩⟩, ⟨c, _⟩⟩⟩
-  · have h := need_a (model _ ok) (valid _ (by simpa only [Nat.add_comm] using b))
+  · have h := (model _ ok).a (valid _ (by simpa only [Nat.add_comm] using b))
         (valid _ (by simpa only [Nat.add_comm] using c)) (valid _ (by simpa only [Nat.add_comm] using d))
     simpa only [Nat.sub_add_cancel le] using h
-  · have h := need_b (model _ ok) (valid _ a) (valid _ (by simpa only [Nat.add_comm] using c))
+  · have h := (model _ ok).b (valid _ a) (valid _ (by simpa only [Nat.add_comm] using c))
         (valid _ (by simpa only [Nat.add_comm] using d))
     simpa only [Nat.sub_add_cancel le] using h
-  · have h := need_c (model _ ok) (valid _ a) (valid _ (by simpa only [Nat.add_comm] using b))
+  · have h := (model _ ok).c (valid _ a) (valid _ (by simpa only [Nat.add_comm] using b))
         (valid _ (by simpa only [Nat.add_comm] using d))
     simpa only [Nat.sub_add_cancel le] using h
-  · have h := need_d (model _ ok) (valid _ a) (valid _ (by simpa only [Nat.add_comm] using b))
+  · have h := (model _ ok).d (valid _ a) (valid _ (by simpa only [Nat.add_comm] using b))
         (valid _ (by simpa only [Nat.add_comm] using c))
     simpa only [Nat.sub_add_cancel le] using h
 
