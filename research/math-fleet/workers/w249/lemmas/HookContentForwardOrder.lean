@@ -137,6 +137,8 @@ theorem hcForward_ordered (shape : YoungDiagram) (t : HCGrid) :
     fun _ _ _ hb _ => hcColumnOrder_mem.mpr hb
   have sorted := hcScan_sortedSuffix shape t (fun _ => 0) cells
     (hcColumnOrder_pairwise _) incl closed
-  simpa only [hcForward, List.foldl_reverse, cells, hcColumnOrder_mem, Finset.mem_coe] using sorted
+  intro a ha b hb edge
+  have h := sorted a (hcColumnOrder_mem.mpr ha) b (hcColumnOrder_mem.mpr hb) edge
+  simpa only [hcForward, List.foldl_reverse, cells] using h
 
 end TableauFleet
