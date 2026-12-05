@@ -1,0 +1,231 @@
+name: Certify the 145929 root descents and restricted nine-site matrix
+on:
+  push:
+    branches: [evidence/w50-erdos132-triangle-join-20261205-0840]
+    paths:
+      - research/math-fleet/workers/w50/runs/20261204-erdos132/certificates/reduced-profile-release.json
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: w50-reduced-profile-matrix
+  cancel-in-progress: false
+env:
+  CERTIFICATES: research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+jobs:
+  support:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - name: Verify the exact checked arithmetic support
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/47514128308" --jq .head_sha)" = 560908bb90bc22e72dd59a7b272d79295f9552ee
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/145655744544" --jq '[.run_id,.name,.conclusion]|@tsv')" = "$(printf '47514128308\tsupport\tsuccess')"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15931642837" --jq .digest)" = sha256:f3335205fc646f15ad4e25035d095e2bdd0b9eb2d8f5b9c33dbae96ddd4ee11e
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47514128308
+          name: w50-arithmetic-support
+          path: support
+      - name: Install pinned Lean and run three distinct finite cases
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_reduced_projection.py" prepare support --support support
+          for root in 1397 5364 5375; do
+            python "$CERTIFICATES/run_reduced_projection.py" check "pilot-$root" --support support --first "$root" --last "$root"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-descending-support
+          path: |
+            support/*.olean*
+            support/*.log
+            support/root-projected-sets.tsv.xz
+            support/rerooted.tsv.xz
+            support/reduced-ranges.json
+          retention-days: 30
+          if-no-files-found: error
+  range:
+    needs: support
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-descending-support
+          path: support
+      - name: Kernel-check every original profile, retained pair and terminal in the range
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_reduced_projection.py" check rows --support support --range-index "$INDEX"
+          python "$CERTIFICATES/package_reduced_range.py" rows package "$INDEX"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-descending-range-${{ matrix.index }}
+          path: package/
+          retention-days: 30
+          if-no-files-found: error
+  geometry:
+    needs: range
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Wait for the pinned normalized geometry run to conclude successfully
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/47507672193"
+          for attempt in $(seq 1 110); do
+            row=$(gh api "$endpoint" --jq '[.head_sha,.status,(.conclusion // "pending")]|@tsv')
+            IFS=$'\t' read -r head state conclusion <<< "$row"
+            test "$head" = a7beafa866d47a60b9dd64cdfdf9c7a0060dafb1
+            if test "$state" = completed; then
+              test "$conclusion" = success
+              exit 0
+            fi
+            sleep 60
+          done
+          exit 1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47507672193
+          pattern: w50-mask-shard-*
+          path: geometry
+          merge-multiple: true
+      - name: Verify all 118 normalized geometry modules are present
+        run: |
+          set -euo pipefail
+          for page in $(seq 0 117); do test -s "geometry/ProjectionPage$page.olean"; done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-descending-geometry
+          path: geometry/*.olean*
+          retention-days: 30
+          if-no-files-found: error
+  bind:
+    needs: geometry
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-descending-support
+          path: support
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-descending-geometry
+          path: geometry
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-descending-range-${{ matrix.index }}
+          path: packet
+      - name: Discharge every geometric group and check each unconditional root step
+        env:
+          INDEX: ${{ matrix.index }}
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/bind_reduced_range.py" "$INDEX" packet support geometry bound
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-descending-bound-${{ matrix.index }}
+          path: |
+            bound/DescentComplete*.olean*
+            bound/DescentComplete*.log
+          retention-days: 30
+          if-no-files-found: error
+  exhaustive:
+    needs: bind
+    runs-on: ubuntu-24.04
+    timeout-minutes: 225
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w50/runs/20261204-erdos132/certificates
+            research/math-fleet/workers/w50/runs/20261204-erdos132/checks
+            cleanup/issue84-divisor-density-proof-review/checker
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: w50-descending-support
+          path: support
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: w50-descending-bound-*
+          path: roots
+          merge-multiple: true
+      - name: Verify all 4925 root steps and the 87 catalogue membership blocks
+        run: |
+          set -euo pipefail
+          installer=cleanup/issue84-divisor-density-proof-review/checker/elan-init.sh
+          echo "a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53  $installer" | sha256sum -c
+          bash "$installer" -y --no-modify-path --default-toolchain leanprover/lean4:v4.33.1
+          export PATH="$HOME/.elan/bin:$PATH"
+          git rev-parse HEAD
+          python "$CERTIFICATES/run_reduced_projection.py" aggregate aggregate --support support --packet roots
+          python "$CERTIFICATES/package_descent_global.py" aggregate source/global --support support
+          tar -cJf descending-global-source.tar.xz -C source/global .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w50-universal-descent-classification
+          path: |
+            aggregate/DescentExhaustive.lean
+            aggregate/DescentExhaustive.olean*
+            aggregate/DescentExhaustive.log
+            descending-global-source.tar.xz
+          retention-days: 30
+          if-no-files-found: error
