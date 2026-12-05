@@ -25,11 +25,19 @@ theorem sum_single (n : Nat) (u : Cube n) (c : Int) :
   | zero => cases u; exact if_pos rfl
   | succ n ih =>
     rcases u with ⟨p,u⟩
-    have same (e : Bool) (x : Cube n) : ((e,x)=(e,u)) ↔ x=u :=
-      ⟨fun h => congrArg Prod.snd h,fun h => congrArg (fun y => (e,y)) h⟩
-    have diff (e b : Bool) (h : e≠b) (x : Cube n) : (e,x)≠(b,u) := fun z => h (congrArg Prod.fst z)
-    cases p <;> simp only [total,same,diff true false (by decide),diff false true (by decide),
-      if_false,ih,sum_const,Int.mul_zero,Int.zero_add,Int.add_zero]
+    let delta (P : Prop) := @ite Int P (Classical.propDecidable _) c 0
+    have same (e : Bool) : (fun x : Cube n => delta ((e,x)=(e,u)))=(fun x => delta (x=u)) :=
+      funext fun x => congrArg delta (propext ⟨fun h => congrArg Prod.snd h,fun h => congrArg (fun y => (e,y)) h⟩)
+    have diff (e b : Bool) (h : e≠b) : (fun x : Cube n => delta ((e,x)=(b,u)))=(fun _ => 0) := by
+      funext x
+      exact if_neg (fun z => h (congrArg Prod.fst z))
+    cases p
+    · change total n (fun x => delta ((false,x)=(false,u)))+total n (fun x => delta ((true,x)=(false,u)))=c
+      rw [same,diff true false (by decide),sum_const,Int.mul_zero,Int.add_zero]
+      exact ih u
+    · change total n (fun x => delta ((false,x)=(true,u)))+total n (fun x => delta ((true,x)=(true,u)))=c
+      rw [diff false true (by decide),same,sum_const,Int.mul_zero,Int.zero_add]
+      exact ih u
 
 theorem dot_zero (n : Nat) (x : Cube n) : dot n (origin n) x=false := by
   induction n with
@@ -51,10 +59,13 @@ private theorem walsh1 (n : Nat) (f : Cube (n+1) → Int) (u : Cube n) :
       (-1)*(phase (dot n u x)*f (true,x)) := by
     simp only [dot,Bool.true_and]
     cases dot n u x <;> simp [phase]
+  have left (x : Cube n) : phase (dot (n+1) (true,u) (false,x))*f (false,x)=phase (dot n u x)*f (false,x) := by
+    simp only [dot,Bool.true_and,Bool.false_xor]
   unfold walsh
-  change total n (fun x => phase (dot n u x)*f (false,x))+
+  change total n (fun x => phase (dot (n+1) (true,u) (false,x))*f (false,x))+
     total n (fun x => phase (dot (n+1) (true,u) (true,x))*f (true,x))=_
-  rw [funext neg,sum_scale]
+  rw [funext left,funext neg,sum_scale]
+  dsimp only
   omega
 
 /-- Exact Parseval identity over the binary cube, with no spectral assumptions. -/
@@ -110,6 +121,7 @@ theorem sparse_switch (n : Nat) (f : Cube n → Bool) (B : Int) (B0 : 0≤B)
   have at0 : W (origin n)=p-m := by
     change total n _=_
     rw [funext point0,sum_diff]
+    rfl
   have ss (x : Cube n) : phase (f x)*phase (f x)=1 := by cases f x <;> rfl
   have en : total n (fun u => W u*W u)=Q*Q := by
     rw [show total n (fun u => W u*W u)=_ from walsh_energy n (fun x => phase (f x)),funext ss,total_one]
