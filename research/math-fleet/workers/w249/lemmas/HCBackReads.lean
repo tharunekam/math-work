@@ -1,6 +1,10 @@
-import HCReverseAdvance
+import ReverseTrace
 
 namespace TableauFleet
+
+theorem hcGridEdge_rank {a b : Cell} (h : b = hcRight a ∨ b = hcDown a) :
+    hcRank b = hcRank a + 1 := by
+  rcases h with rfl | rfl <;> simp [hcRank,hcRight,hcDown] <;> omega
 
 /-- A reverse path remembers which direction was actually selected on its
 static input grid at each of its vertices. -/
@@ -23,10 +27,10 @@ theorem HCBackReads.length_rank {s : Finset Cell} {t : HCGrid} {p a : Cell} {xs 
   induction h with
   | done => simp [Nat.add_comm]
   | @west b ys _ _ ih =>
-    have q := hcEdge_rank (a := b) (b := hcRight b) (Or.inl rfl)
+    have q := hcGridEdge_rank (a := b) (b := hcRight b) (Or.inl rfl)
     simp only [List.length_cons]; omega
   | @north b ys _ _ ih =>
-    have q := hcEdge_rank (a := b) (b := hcDown b) (Or.inr rfl)
+    have q := hcGridEdge_rank (a := b) (b := hcDown b) (Or.inr rfl)
     simp only [List.length_cons]; omega
 
 theorem hcBackPath_reads (s : Finset Cell) (t : HCGrid) (p : Cell) (fuel : ℕ)
@@ -78,9 +82,9 @@ theorem hcBackPath_reads (s : Finset Cell) (t : HCGrid) (p : Cell) (fuel : ℕ)
         have step := HCBackReads.north (b := b) (ab ▸ choice) (ih b ys ht)
         simpa only [← ab, out] using step
 
-theorem hcUndoEdge_lower {a b : Cell} (e : hcEdge b a) (t : HCGrid) (z : Cell)
+theorem hcUndoEdge_lower {a b : Cell} (e : a = hcRight b ∨ a = hcDown b) (t : HCGrid) (z : Cell)
     (hz : hcRank z < hcRank b) : hcUndoEdge a b t z = t z := by
-  have rk := hcEdge_rank e
+  have rk := hcGridEdge_rank e
   have zb : z ≠ b := fun h => by subst z; omega
   have za : z ≠ a := fun h => by subst z; omega
   simp [hcUndoEdge,zb,za]

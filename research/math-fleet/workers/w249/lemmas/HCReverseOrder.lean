@@ -1,9 +1,10 @@
 import HCReverseReplay
+import HCBackReads
 
 namespace TableauFleet
 
-theorem hcEdge_rank {a b : Cell} (h : hcEdge a b) : hcRank b = hcRank a + 1 := by
-  rcases h with rfl | rfl <;> simp [hcRank,hcRight,hcDown] <;> omega
+theorem hcEdge_rank {a b : Cell} (h : hcEdge a b) : hcRank b = hcRank a + 1 :=
+  hcGridEdge_rank h
 
 theorem hcReverse_order_move {A : Set Cell} {u : HCGrid} {a b : Cell}
     (edge : hcEdge b a) (hb : b ∈ A) (ord : HCOrderedExcept A u a)

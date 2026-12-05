@@ -1,4 +1,5 @@
-import StandardForward
+import HookContentAlgorithm
+import StandardMoves
 import Mathlib.Logic.Encodable.Basic
 
 namespace TableauFleet

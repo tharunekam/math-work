@@ -1,4 +1,5 @@
 import HCUndoSources
+import HookContentForwardOrder
 import HookContentTrace
 
 namespace TableauFleet

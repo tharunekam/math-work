@@ -1,4 +1,5 @@
-import HCInverseReciprocity
+import HCBackReads
+import ReverseColumnFloor
 
 namespace TableauFleet
 
@@ -21,11 +22,11 @@ theorem HCBackTrace.pivot_le_member {p a z : Cell} {xs : List Cell}
     · exact ih ht
 
 theorem hcUndo_source_untouched {p a b y z : Cell} {xs : List Cell}
-    (tr : HCBackTrace p b xs) (ab : hcEdge b a) (yz : hcEdge y z) (hz : z ∈ xs)
+    (tr : HCBackTrace p b xs) (ab : a = hcRight b ∨ a = hcDown b) (yz : z = hcRight y ∨ z = hcDown y) (hz : z ∈ xs)
     (t : HCGrid) : hcUndoEdge a b t y = t y := by
   have bnd := tr.le_start z hz
   have bz : hcRank z ≤ hcRank b := by unfold hcRank; omega
-  have yr := hcEdge_rank yz
+  have yr := hcGridEdge_rank yz
   exact hcUndoEdge_lower ab t y (by omega)
 
 /-- Exact possible origins of an output entry. A nonspecial entry shifts
@@ -42,9 +43,8 @@ theorem hcUndoPath_sources {p a : Cell} {xs : List Cell} (tr : HCBackTrace p a x
             · exact Or.inl ⟨h,by simp [hcUndoPath,h]⟩
             · exact Or.inr (Or.inl ⟨by simp [h],rfl⟩)
   | @step a b ys edge tail ih =>
-    have e : hcEdge b a := edge
+    have e : a = hcRight b ∨ a = hcDown b := edge
     have bmem := tail.start_mem
-    have ba := hcEdge_ne e
     let next := hcUndoEdge a b t
     rw [hcUndoPath_peel tail]
     rcases ih next with ⟨zp,h⟩ | ⟨free,h⟩ | ⟨c,hc,zc,w,h⟩ | ⟨c,hc,zh,zc,h⟩
