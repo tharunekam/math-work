@@ -1,0 +1,48 @@
+name: Exhaust the unrestricted 35-prime finite covering problem with exact three-point classes
+on:
+  push:
+    branches: [research/math-fleet/w47]
+    paths: [.github/workflows/w47-unrestricted-35-fallback-two.yml]
+permissions:
+  contents: read
+env:
+  CASES: research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
+      - name: Compare the two-stage decision with independent Cartesian enumeration
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -march=native "$CASES/TwoStage.cpp" -o "$RUNNER_TEMP/solver"
+          python3 "$CASES/RunTwoStage.py" "$RUNNER_TEMP/solver" --test
+  search:
+    needs: regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w47/runs/a154258/weighted-cover/pointwise36
+      - name: Check 16 split choices using the full small-class catalogue
+        run: |
+          set -euo pipefail
+          g++ -O3 -std=c++20 -march=native "$CASES/TwoStage.cpp" -o "$RUNNER_TEMP/solver"
+          python3 "$CASES/RunTwoStage.py" "$RUNNER_TEMP/solver" --shard ${{ matrix.shard }} --total 24 --output "$RUNNER_TEMP/receipts"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: three-hit-unrestricted-35-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/receipts
+          if-no-files-found: warn
