@@ -86,17 +86,19 @@ theorem no_four_five_order_sq_le_sixteen_cube [Fintype V] (G : SimpleGraph V)
   have h := no_four_five_finset_order_bound G Finset.univ G.indepNum h4 h5
     (fun K _ hK => (hI.maximum K hK).trans_eq hcard)
   rw [Finset.card_univ] at h
-  set a := G.indepNum at *
+  let a := G.indepNum
+  change Fintype.card V ≤ a * (Nat.sqrt (2*a-1) + 2) at h
+  change (Fintype.card V)^2 ≤ 16*a^3
   by_cases ha : a=0
   · rw [ha] at h ⊢
     have hcard0 : Fintype.card V = 0 := by simpa using h
     simp [hcard0]
   have ha1 : 1 ≤ a := by omega
-  have hr : Nat.sqrt (2*a-1) ≤ 2*a-1 := Nat.sqrt_le_self _
-  have hs := Nat.sqrt_le (2*a-1)
+  have hr : Nat.sqrt (2*a-1) ≤ 2*a := (Nat.sqrt_le_self _).trans (Nat.sub_le _ _)
+  have hs : Nat.sqrt (2*a-1) * Nat.sqrt (2*a-1) ≤ 2*a :=
+    (Nat.sqrt_le _).trans (Nat.sub_le _ _)
   have hb : (Nat.sqrt (2*a-1)+2)^2 ≤ 16*a := by
-    have hk : 2*a-1+1=2*a := by omega
-    nlinarith only [hr,hs,ha1,hk]
+    nlinarith only [hr,hs,ha1]
   calc
     (Fintype.card V)^2 ≤ (a*(Nat.sqrt (2*a-1)+2))^2 := Nat.pow_le_pow_left h 2
     _ = a^2*(Nat.sqrt (2*a-1)+2)^2 := by ring
