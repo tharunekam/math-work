@@ -26,7 +26,9 @@ BLOBS = {
 APPROVED = {"propext", "Classical.choice", "Quot.sound"}
 GATE = "step disproof submissions are not enabled yet; file a false-step review report"
 PROOF_PATH = "proofs/" + CHILD + ".H1.lean"
-AUDIT_SOURCE = ("import Evidence\nexample : ¬ (" + TARGET + ") := OMA.disproof\n"
+AUDIT_SOURCE = ("import Evidence\n"
+                "/-! Type and axiom audit for the exact-doubling reduction hypothesis. -/\n"
+                "example : ¬ (" + TARGET + ") := OMA.disproof\n"
                 "#print axioms OMA.disproof\n")
 INPUTS = {
     "R3": "OMAReductions/R_Erdos30_erdos_30_R3",
