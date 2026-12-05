@@ -1,0 +1,85 @@
+{
+  "run": "https://github.com/tharunekam/math-work/actions/runs/47509692824",
+  "artifact_id": 15930429386,
+  "artifact_sha256": "4834a7f831db2ebd26b8e5571d051d03f605afecbfec9e3b39bf5142344179db",
+  "inputs": {
+    "source_repository": "tharunekam/math-work",
+    "source_commit": "6cdb54afc0e9dc92f1e6b7b84e1c8fab63468890",
+    "canonical_base": "0a9b1f750b5f299185c5c0601b85855563983179",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "inputs": [
+      {
+        "path": "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean",
+        "source_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean",
+        "git_blob": "85dabc01ee22d333069987f3206526bf4604fbbd",
+        "sha256": "d3aa47f0dc4bc46a48109a32362bb0eb004c69df7abcb24a449fd9a634459b4b",
+        "bytes": 3582
+      },
+      {
+        "path": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+        "source_path": "research/lefttosolve/Erdos552.erdos_552.parts.ii/w103/official/proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+        "git_blob": "1971bc6dc3c05b67c96218cbd47b424f98179f7d",
+        "sha256": "e4c118342d881e1adfeabab902ef015d3a860edce7480ab0259ccdd301d19711",
+        "bytes": 192452
+      }
+    ],
+    "checker_sha256": "28dd2e8934f27c1029a5b8a24637c8c8082c22171a6688e9ca36c373f9854fcf",
+    "lint_sha256": "177a1cef5ed2f5dee19bd66cac0d1c0d11e73b1f4c05aa939248cfd7462f9d0f",
+    "trusted_subtrees": {
+      "tools": "ff744ae408df214f4bc01bdc9f7de86c2468d33c",
+      "data": "1460dfedbaa0ca9f67d022e6f603c0ee098aa4dc"
+    },
+    "staged_commit": "3f51e81426c6fc2490571c5eb540183505d14696",
+    "staged_tree": "c3d76f48037eb411258e740ebd69fda700d5aa95",
+    "diff": [
+      "A\tproofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+      "A\treductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean"
+    ],
+    "upstream_prerequisites": {
+      "reductions/Erdos552.erdos_552.parts.ii.R2.lean": "2b0d589a492fdd303c507e10629ad5267f821192",
+      "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.lean": "5cc5aa4ecfdf57489083f9c259be8f9d20d4db21"
+    }
+  },
+  "official_verdicts": [
+    {
+      "file": "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean",
+      "type": "reduction",
+      "problem": "Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1",
+      "hypotheses": [
+        "∀ c : ℕ, ∃ B : ℕ, ∀ N : ℕ, B ≤ N →\n    ∀ (G : SimpleGraph (Fin N)) [DecidableRel G.Adj], ¬ (cycleGraph 4).IsContained G →\n      (∀ v, N.sqrt ≤ G.degree v + c) →\n      ∃ F : SimpleGraph (Fin N), F ≤ G ∧\n        ∀ [DecidableRel F.Adj] (v : Fin N), F.degree v = 2 * ((N.sqrt - c - 1) / 2)",
+        "∀ c K : ℕ, ∃ k : ℕ, K ≤ k ∧ k % 2 = 0 ∧ ∃ N : ℕ,\n    (k + c + 1) ^ 2 ≤ N ∧ N < (k + c + 3) ^ 2 ∧\n      ∀ (F : SimpleGraph (Fin N)) [DecidableRel F.Adj],\n        (∀ v, F.degree v = k) → (cycleGraph 4).IsContained F"
+      ],
+      "module": "OMAReductions.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1.main",
+      "imports": "OMAReductions.R_Erdos552_erdos_552_parts_ii_R2_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1.H2",
+      "prerequisite": "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.lean",
+      "needsReduction": "Erdos552.erdos_552.parts.ii.R2.H2.R1",
+      "verdict": "accepted",
+      "reason": "kernel accepted; axioms within propext, Classical.choice, Quot.sound",
+      "log": "OMA_AUDIT_89ced232142c9a851f4108e6f18710bf\n'OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1.main' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    },
+    {
+      "file": "proofs/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1.lean",
+      "type": "step",
+      "problem": "Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1",
+      "ok": true,
+      "kind": "open",
+      "polarity": "proof",
+      "theorem": "OMA.solution",
+      "imports": "OMAReductions.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1",
+      "errors": [],
+      "target": "OMA.R_Erdos552_erdos_552_parts_ii_R2_H2_R1_H2_R1.H1",
+      "prerequisite": "reductions/Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.lean",
+      "needsReduction": "Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1",
+      "verdict": "rejected",
+      "reason": "does not compile",
+      "log": "pe\nOMASubmission_6252.lean:3433:54: error: Unknown identifier `s`\nOMASubmission_6252.lean:3431:57: error: unsolved goals\nV P Q : Type\nG : Gadget V P Q\ninst✝ : DecidableEq V\nvs : Enumeration V\nps : Enumeration P\nqs : Enumeration Q\nf : V → ℕ\ntag : sorry\nlaw : ∀ (v : V), pop G.atDummy v qs.elems + f v = pop G.atPort v ps.elems\n⊢ (num qs.elems fun q => sorry) + weighted vs.elems (fun v => sorry) f = num ps.elems fun p => sorry\nOMASubmission_6252.lean:3458:23: error: Application type mismatch: The argument\n  s\nhas type\n  Tok P Q → Prop\nbut is expected to have type\n  Enumeration V\nin the application\n  byClass G s\nOMASubmission_6252.lean:3448:60: error: unsolved goals\nV P Q : Type\nG : Gadget V P Q\ns : Tok P Q → Prop\ninst✝ : DecidableEq V\nvs : Enumeration V\nps : Enumeration P\nqs : Enumeration Q\nf : V → ℕ\nlaw : ∀ (v : V), pop G.atDummy v qs.elems + f v = pop G.atPort v ps.elems\nall : Enumeration (P ⊕ Q) := tokens ps qs\nxs : Enumeration (Live (target G s)) := liveEnum all (target G s)\noddN :\n  odd (AEdge G s) ⋯ xs =\n    ((num ps.elems fun p => kind G s (G.atPort p) = Class.t ∧ kind G s (G.atPort (G.opposite p)) = Class.s) +\n        num qs.elems fun q => kind G s (G.atDummy q) = Class.s) +\n      qOdd G s vs ps qs f\ndeleted :\n  (tokens ps qs).elems.length =\n    ((liveEnum (tokens ps qs) (target G s)).elems.length + num ps.elems fun p => kind G s (G.atPort p) = Class.s) +\n      num qs.elems fun q => kind G s (G.atDummy q) = Class.t\n⊢ deficiency G (tokens ps qs) (target G s) =\n    ↑(qOdd G s vs ps qs f) +\n            ↑(num ps.elems fun p => kind G s (G.atPort p) = Class.t ∧ kind G s (G.atPort (G.opposite p)) = Class.s) +\n          ↑(weighted vs.elems (fun v => kind G s v = Class.t) f) -\n        ↑(weighted vs.elems (fun v => kind G s v = Class.s) f) -\n      ↑(num ps.elems fun p => kind G s (G.atPort p) = Class.t)\nOMASubmission_6252.lean:3636:43: error: unsolved goals\ncase this\nV P Q : Type\nG : Gadget V P Q\nE : V → V → Prop\nR : Represents G E\nvs : Enumeration V\nps : Enumeration P\nf : V → ℕ\nF : OriginalFactor G ps f\nv : V\nkeep : P → Prop := fun p => G.atPort p = v ∧ F.selected p\nchosen : Enumeration { a // keep a } := subtypeEnum ps keep\n⊢ ?m.36\n\nV P Q : Type\nG : Gadget V P Q\nE : V → V → Prop\nR : Represents G E\nvs : Enumeration V\nps : Enumeration P\nf : V → ℕ\nF : OriginalFactor G ps f\nv : V\nkeep : P → Prop := fun p => G.atPort p = v ∧ F.selected p\nchosen : Enumeration { a // keep a } := subtypeEnum ps keep\nthis : ?m.36 := ?this\n⊢ num vs.elems (factorEdge G F v) = f v\nOMASubmission_6252.lean:3640:6: error: unexpected token 'to'; expected command\nOMASubmission_6252.lean:3790:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_6252.lean:3791:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_6252.lean:3819:6: warning: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`\nOMASubmission_6252.lean:3872:2: warning: Try this: \n  letI̵\n\nThe goal is a proposition, so `let` is preferred over `letI`.\nThe difference between `let` and `letI` is that `letI` inlines the value.\nBut this is not relevant for proofs because of proof irrelevance.\n\nNote: This linter can be disabled with `set_option linter.style.haveILetI false`\nOMASubmission_6252.lean:3904:4: error: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  f ≥ 0\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 0\n  d - f ≤ -1\n  c ≥ 0\n  c - d ≥ 0\n  a ≥ 0\nwhere\n a := ↑(CanonicalCount.odd (Residual G live) ⋯ (GraphTutte.enumeration X))\n c := ↑all.elems.length\n d := ↑(all.elems.length - enum.elems.length)\n e := ↑(CanonicalCount.odd adj ⋯ enum)\n f := ↑(CanonicalCount.odd adj ⋯ (GraphTutte.enumeration X))\nOMASubmission_6252.lean:4058:19: error: unexpected token 'to'; expected '_' or identifier\nOMASubmission_6252.lean:4106:8: error: Unknown identifier `capacity`\nOMASubmission_6252.lean:4107:2: error: No goals to be solved\nOMASubmission_6252.lean:4139:14: error: Unknown identifier `capacity`\nOMASubmission_6252.lean:4136:50: error: unsolved goals\nV : Type\nG : SimpleGraph V\nspare : V → ℕ\nlive : Tok (Port G) (Dummy spare) → Prop\ninst✝ : Fintype V\nvs : Enumeration V\nps : Enumeration (Port G)\nqs : Enumeration (Dummy spare)\nf : V → ℕ\nall : ∀ (v : V), kind (incidence G spare) live v = Class.u\nfew : Nat.card G.ConnectedComponent ≤ 1\neven : (∑ v, f v) % 2 = 0\ng : Gadget V (Port G) (Dummy spare) := incidence G spare\n⊢ qOdd (incidence G spare) live vs ps qs f = 0\nOMASubmission_6252.lean:4184:8: warning: automatically included section variable(s) unused in theorem `_private.OMASubmission_6252.0.Ramsey552.GraphOriginalCuts.weighted_finset`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMASubmission_6252.lean:4201:4: error: `simp` made no progress\nOMASubmission_6252.lean:4208:0: warning: automatically included section variable(s) unused in theorem `Ramsey552.GraphOriginalCuts.even_demands`:\n  [DecidableEq V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`\nOMA_AUDIT_70b4f1da5c14ebb3665e45bec94d77ab\n'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+    }
+  ]
+}

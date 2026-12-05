@@ -32,19 +32,19 @@ theorem base_adj (i j : U (incidence G spare) live) :
 Mathlib graph gives the corresponding bound by its number of components. -/
 private theorem capacity {W : Type} [Finite W] (H : SimpleGraph W)
     (vs : Enumeration V) (ps : Enumeration (Port G)) (qs : Enumeration (Dummy spare))
-    (f : V → Nat) (to : U (incidence G spare) live → W) (inj : Function.Injective to)
-    (onto : Function.Surjective to)
-    (edge : ∀ i j, BEdge (incidence G spare) live i j ↔ H.Adj (to i) (to j)) :
+    (f : V → Nat) (mapVertex : U (incidence G spare) live → W) (inj : Function.Injective mapVertex)
+    (onto : Function.Surjective mapVertex)
+    (edge : ∀ i j, BEdge (incidence G spare) live i j ↔ H.Adj (mapVertex i) (mapVertex j)) :
     qOdd (incidence G spare) live vs ps qs f ≤ Nat.card H.ConnectedComponent := by
   classical
   let g := incidence G spare
   let K := BC g live
   let labels := canonicalLabels (BEdge g live) (baseSymm g live) (uEnum g live vs)
   letI : Fintype K := Fintype.ofList labels.elems labels.covers
-  have walk (i j : U g live) : RestoreComponent.Walk (BEdge g live) i j ↔ H.Reachable (to i) (to j) :=
-    (mappedWalk to (fun _ _ h => inj h) onto edge i j).trans (GraphTutte.walk_iff H _ _)
+  have walk (i j : U g live) : RestoreComponent.Walk (BEdge g live) i j ↔ H.Reachable (mapVertex i) (mapVertex j) :=
+    (mappedWalk mapVertex (fun _ _ h => inj h) onto edge i j).trans (GraphTutte.walk_iff H _ _)
   let image : K → H.ConnectedComponent :=
-    Quotient.lift (fun i => H.connectedComponentMk (to i))
+    Quotient.lift (fun i => H.connectedComponentMk (mapVertex i))
       (fun _ _ w => SimpleGraph.ConnectedComponent.sound ((walk _ _).mp w))
   have unique : Function.Injective image := by
     intro x y
@@ -53,7 +53,7 @@ private theorem capacity {W : Type} [Finite W] (H : SimpleGraph W)
       induction y using Quotient.ind with
       | _ b =>
         intro e
-        have h : H.connectedComponentMk (to a)=H.connectedComponentMk (to b) := e
+        have h : H.connectedComponentMk (mapVertex a)=H.connectedComponentMk (mapVertex b) := e
         exact Quotient.sound (s:=pathSetoid (BEdge g live) (baseSymm g live))
           ((walk a b).mpr (SimpleGraph.ConnectedComponent.exact h))
   have size : labels.elems.length=Nat.card K :=

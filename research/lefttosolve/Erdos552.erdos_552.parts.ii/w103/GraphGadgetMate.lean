@@ -51,7 +51,10 @@ theorem mate_of_bounds [Finite P] [Finite Q] (all : Enumeration (Tok P Q))
     have total := enum_length all
     change CanonicalCount.odd adj _ enum ≤ all.elems.length-enum.elems.length at h
     change CanonicalCount.odd adj _ (GraphTutte.enumeration X) ≤ u.ncard
-    omega
+    calc
+      _ = CanonicalCount.odd adj (GlobalNormalize.symm G live) enum := same.symm
+      _ ≤ all.elems.length-enum.elems.length := h
+      _ ≤ u.ncard := by omega
   obtain ⟨M,hM⟩ := GraphTutte.matching_of_bounds (graph G) enough
   have existsOne := SimpleGraph.Subgraph.isPerfectMatching_iff.mp hM
   let mate (a : Tok P Q) := Classical.choose (existsOne a).exists

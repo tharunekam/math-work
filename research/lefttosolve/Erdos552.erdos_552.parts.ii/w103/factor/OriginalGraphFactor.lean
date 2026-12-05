@@ -39,20 +39,20 @@ theorem graphDegree {E : V → V → Prop} (R : Represents G E) (vs : Enumeratio
   classical
   let keep := fun p => G.atPort p=v ∧ F.selected p
   let chosen := subtypeEnum ps keep
-  let to := fun p : {p // keep p} => G.atPort (G.opposite p.val)
+  let endpoint := fun p : {p // keep p} => G.atPort (G.opposite p.val)
   let w := fun u => if factorEdge G F v u then 1 else 0
-  have inj (p q : {p // keep p}) (h : to p=to q) : p=q := by
+  have inj (p q : {p // keep p}) (h : endpoint p=endpoint q) : p=q := by
     exact Subtype.ext (R.unique p.val q.val (p.property.1.trans q.property.1.symm) h)
-  have support (u : V) (no : ¬∃p, to p=u) : w u=0 := by
+  have support (u : V) (no : ¬∃p, endpoint p=u) : w u=0 := by
     have ne : ¬factorEdge G F v u := by
       rintro ⟨p,hp,atv,hq⟩
       exact no ⟨⟨p,atv,hp⟩,hq⟩
     simp [w,ne]
-  have imageOne (p : {p // keep p}) : w (to p)=1 := by
-    have adj : factorEdge G F v (to p) := ⟨p.val,p.property.2,p.property.1,rfl⟩
+  have imageOne (p : {p // keep p}) : w (endpoint p)=1 := by
+    have adj : factorEdge G F v (endpoint p) := ⟨p.val,p.property.2,p.property.1,rfl⟩
     simp [w,adj]
   change sumOn vs.elems w = _
-  rw [sumImage chosen vs to inj w support,sumCongr chosen.elems _ _ (fun p _ => imageOne p),ones]
+  rw [sumImage chosen vs endpoint inj w support,sumCongr chosen.elems _ _ (fun p _ => imageOne p),ones]
   change (select keep ps.elems).length = _
   rw [selectLength]
   exact F.degree v

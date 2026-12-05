@@ -3423,8 +3423,8 @@ private theorem localDemand [DecidableEq V] (ps : Enumeration P) (qs : Enumerati
   rw [←popNum,←popNum]
   exact law i.val
 
-private theorem byClass [DecidableEq V] (vs : Enumeration V) (ps : Enumeration P)
-    (qs : Enumeration Q) (f : V → Nat) (tag : Class)
+private theorem byClass (s : Tok P Q → Prop) [DecidableEq V] (vs : Enumeration V) (ps : Enumeration P)
+    (qs : Enumeration Q) (f : V → Nat) (tag : NormalizeCuts.Class)
     (law : ∀ v, pop G.atDummy v qs.elems+f v=pop G.atPort v ps.elems) :
     num qs.elems (fun q => kind G s (G.atDummy q)=tag) +
       weighted vs.elems (fun v=>kind G s v=tag) f =
@@ -3637,20 +3637,20 @@ theorem graphDegree {E : V → V → Prop} (R : Represents G E) (vs : Enumeratio
   classical
   let keep := fun p => G.atPort p=v ∧ F.selected p
   let chosen := subtypeEnum ps keep
-  let to := fun p : {p // keep p} => G.atPort (G.opposite p.val)
+  let endpoint := fun p : {p // keep p} => G.atPort (G.opposite p.val)
   let w := fun u => if factorEdge G F v u then 1 else 0
-  have inj (p q : {p // keep p}) (h : to p=to q) : p=q := by
+  have inj (p q : {p // keep p}) (h : endpoint p=endpoint q) : p=q := by
     exact Subtype.ext (R.unique p.val q.val (p.property.1.trans q.property.1.symm) h)
-  have support (u : V) (no : ¬∃p, to p=u) : w u=0 := by
+  have support (u : V) (no : ¬∃p, endpoint p=u) : w u=0 := by
     have ne : ¬factorEdge G F v u := by
       rintro ⟨p,hp,atv,hq⟩
       exact no ⟨⟨p,atv,hp⟩,hq⟩
     simp [w,ne]
-  have imageOne (p : {p // keep p}) : w (to p)=1 := by
-    have adj : factorEdge G F v (to p) := ⟨p.val,p.property.2,p.property.1,rfl⟩
+  have imageOne (p : {p // keep p}) : w (endpoint p)=1 := by
+    have adj : factorEdge G F v (endpoint p) := ⟨p.val,p.property.2,p.property.1,rfl⟩
     simp [w,adj]
   change sumOn vs.elems w = _
-  rw [sumImage chosen vs to inj w support,sumCongr chosen.elems _ _ (fun p _ => imageOne p),ones]
+  rw [sumImage chosen vs endpoint inj w support,sumCongr chosen.elems _ _ (fun p _ => imageOne p),ones]
   change (select keep ps.elems).length = _
   rw [selectLength]
   exact F.degree v
@@ -3901,7 +3901,10 @@ theorem mate_of_bounds [Finite P] [Finite Q] (all : Enumeration (Tok P Q))
     have total := enum_length all
     change CanonicalCount.odd adj _ enum ≤ all.elems.length-enum.elems.length at h
     change CanonicalCount.odd adj _ (GraphTutte.enumeration X) ≤ u.ncard
-    omega
+    calc
+      _ = CanonicalCount.odd adj (GlobalNormalize.symm G live) enum := same.symm
+      _ ≤ all.elems.length-enum.elems.length := h
+      _ ≤ u.ncard := by omega
   obtain ⟨M,hM⟩ := GraphTutte.matching_of_bounds (graph G) enough
   have existsOne := SimpleGraph.Subgraph.isPerfectMatching_iff.mp hM
   let mate (a : Tok P Q) := Classical.choose (existsOne a).exists
@@ -4055,19 +4058,19 @@ theorem base_adj (i j : U (incidence G spare) live) :
 Mathlib graph gives the corresponding bound by its number of components. -/
 private theorem capacity {W : Type} [Finite W] (H : SimpleGraph W)
     (vs : Enumeration V) (ps : Enumeration (Port G)) (qs : Enumeration (Dummy spare))
-    (f : V → Nat) (to : U (incidence G spare) live → W) (inj : Function.Injective to)
-    (onto : Function.Surjective to)
-    (edge : ∀ i j, BEdge (incidence G spare) live i j ↔ H.Adj (to i) (to j)) :
+    (f : V → Nat) (mapVertex : U (incidence G spare) live → W) (inj : Function.Injective mapVertex)
+    (onto : Function.Surjective mapVertex)
+    (edge : ∀ i j, BEdge (incidence G spare) live i j ↔ H.Adj (mapVertex i) (mapVertex j)) :
     qOdd (incidence G spare) live vs ps qs f ≤ Nat.card H.ConnectedComponent := by
   classical
   let g := incidence G spare
   let K := BC g live
   let labels := canonicalLabels (BEdge g live) (baseSymm g live) (uEnum g live vs)
   letI : Fintype K := Fintype.ofList labels.elems labels.covers
-  have walk (i j : U g live) : RestoreComponent.Walk (BEdge g live) i j ↔ H.Reachable (to i) (to j) :=
-    (mappedWalk to (fun _ _ h => inj h) onto edge i j).trans (GraphTutte.walk_iff H _ _)
+  have walk (i j : U g live) : RestoreComponent.Walk (BEdge g live) i j ↔ H.Reachable (mapVertex i) (mapVertex j) :=
+    (mappedWalk mapVertex (fun _ _ h => inj h) onto edge i j).trans (GraphTutte.walk_iff H _ _)
   let image : K → H.ConnectedComponent :=
-    Quotient.lift (fun i => H.connectedComponentMk (to i))
+    Quotient.lift (fun i => H.connectedComponentMk (mapVertex i))
       (fun _ _ w => SimpleGraph.ConnectedComponent.sound ((walk _ _).mp w))
   have unique : Function.Injective image := by
     intro x y
@@ -4076,7 +4079,7 @@ private theorem capacity {W : Type} [Finite W] (H : SimpleGraph W)
       induction y using Quotient.ind with
       | _ b =>
         intro e
-        have h : H.connectedComponentMk (to a)=H.connectedComponentMk (to b) := e
+        have h : H.connectedComponentMk (mapVertex a)=H.connectedComponentMk (mapVertex b) := e
         exact Quotient.sound (s:=pathSetoid (BEdge g live) (baseSymm g live))
           ((walk a b).mpr (SimpleGraph.ConnectedComponent.exact h))
   have size : labels.elems.length=Nat.card K :=
@@ -4198,8 +4201,8 @@ theorem few_components (free : ¬ (cycleGraph 4).IsContained G) (d : Nat)
   have iso := Nat.card_congr (SimpleGraph.induceUnivIso G).connectedComponentEquiv
   by_contra! h
   have two : 2 ≤ Nat.card (G.induce (↑((∅ : Finset V)ᶜ) : Set V)).ConnectedComponent := by
-    simp only [Finset.compl_empty, Finset.coe_univ]
-    omega
+    have full : 2 ≤ Nat.card (G.induce (Set.univ : Set V)).ConnectedComponent := by omega
+    simpa only [Finset.compl_empty, Finset.coe_univ] using full
   have bad := GraphToughness.component_bound G free d lower ∅ scale two
   simp only [Finset.card_empty] at bad
   omega

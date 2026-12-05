@@ -83,7 +83,23 @@ jobs:
           done < ../results/package-pins.tsv
           test "$(git -C .lake/packages/mathlib rev-parse HEAD)" = "$MATHLIB"
       - name: Run the unmodified official checker
+        id: official
         run: python3 -I "evidence/$PACKET/verify.py" check
+      - name: Preserve full Lean diagnostics if the submitted child fails
+        if: failure() && steps.official.outcome == 'failure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          proof=Erdos552.erdos_552.parts.ii.R2.H2.R1.H2.R1.H1
+          verdict="$GITHUB_WORKSPACE/results/$proof/verdict.json"
+          if [[ ! -f "$verdict" ]] || ! jq -e '.reason == "does not compile" or .reason == "compiler reported errors"' "$verdict" >/dev/null; then exit 0; fi
+          cd "$OMA_FC"
+          cp "$GITHUB_WORKSPACE/canonical/proofs/$proof.lean" W103Diagnostic.lean
+          set +e
+          timeout 1800 lake env lean -j1 W103Diagnostic.lean > "$GITHUB_WORKSPACE/results/diagnostic.stdout" 2> "$GITHUB_WORKSPACE/results/diagnostic.stderr"
+          status=$?
+          set -e
+          printf '%s\n' "$status" > "$GITHUB_WORKSPACE/results/diagnostic-exit-code.txt"
       - name: Checksum the evidence and preserve the job state
         if: always()
         env:

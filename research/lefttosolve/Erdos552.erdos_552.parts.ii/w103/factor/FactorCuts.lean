@@ -87,8 +87,8 @@ private theorem localDemand [DecidableEq V] (ps : Enumeration P) (qs : Enumerati
   rw [←popNum,←popNum]
   exact law i.val
 
-private theorem byClass [DecidableEq V] (vs : Enumeration V) (ps : Enumeration P)
-    (qs : Enumeration Q) (f : V → Nat) (tag : Class)
+private theorem byClass (s : Tok P Q → Prop) [DecidableEq V] (vs : Enumeration V) (ps : Enumeration P)
+    (qs : Enumeration Q) (f : V → Nat) (tag : NormalizeCuts.Class)
     (law : ∀ v, pop G.atDummy v qs.elems+f v=pop G.atPort v ps.elems) :
     num qs.elems (fun q => kind G s (G.atDummy q)=tag) +
       weighted vs.elems (fun v=>kind G s v=tag) f =

@@ -54,8 +54,8 @@ theorem few_components (free : ¬ (cycleGraph 4).IsContained G) (d : Nat)
   have iso := Nat.card_congr (SimpleGraph.induceUnivIso G).connectedComponentEquiv
   by_contra! h
   have two : 2 ≤ Nat.card (G.induce (↑((∅ : Finset V)ᶜ) : Set V)).ConnectedComponent := by
-    simp only [Finset.compl_empty, Finset.coe_univ]
-    omega
+    have full : 2 ≤ Nat.card (G.induce (Set.univ : Set V)).ConnectedComponent := by omega
+    simpa only [Finset.compl_empty, Finset.coe_univ] using full
   have bad := GraphToughness.component_bound G free d lower ∅ scale two
   simp only [Finset.card_empty] at bad
   omega
