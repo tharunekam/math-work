@@ -5,6 +5,7 @@ on:
     paths:
       - research/math-fleet/workers/w119/a093811-tail/Geometric.lean
       - research/math-fleet/workers/w119/a093811-tail/GeometricNat.lean
+      - research/math-fleet/workers/w119/a093811-tail/GeometricList.lean
       - .github/workflows/w119-geometric.yml
 permissions:
   contents: read
@@ -59,7 +60,7 @@ jobs:
           results="$GITHUB_WORKSPACE/results"
           cd formal
           failed=0
-          for source in Geometric GeometricNat; do
+          for source in Geometric GeometricNat GeometricList; do
             sha256sum "$evidence/$source.lean" | tee "$results/$source.sha256"
             if lake env lean -DwarningAsError=true "$evidence/$source.lean" > "$results/$source.log" 2>&1; then
               code=0

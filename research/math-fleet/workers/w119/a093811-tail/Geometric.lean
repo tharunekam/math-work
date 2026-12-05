@@ -18,7 +18,7 @@ private theorem geometricBandBound (K first last : ℕ) (band : ℕ → ℕ)
         (le_div_iff₀ pos).2 (by simpa only [mul_comm (band d : ℚ)] using hb)
       _ = ((13 / 2 : ℚ) * 9^K) * (5/9)^d := by
         rw [div_pow]
-        field_simp <;> ring
+        field_simp
   have finiteGeom :
       ∑ d ∈ Icc first last, (5 / 9 : ℚ)^d ≤ (5 / 9 : ℚ)^first / (1 - 5/9) := by
     rw [← Finset.Ico_succ_right_eq_Icc]
@@ -40,6 +40,7 @@ theorem geometricAggregation (K R : ℕ) (band : ℕ → ℕ)
   have pos : (0 : ℚ) < 9^K := by positivity
   norm_num at hs
   have result : 1000 * (((∑ d ∈ Icc 9 (K - 5), band d : ℕ) : ℚ) + R) < 81 * (9 : ℚ)^K := by
+    rw [Nat.cast_sum]
     linarith only [hs, hr, pos]
   exact_mod_cast result
 
@@ -50,6 +51,7 @@ theorem geometricFromTwo (L : ℕ) (band : ℕ → ℕ)
   have pos : (0 : ℚ) < 9^L := by positivity
   norm_num at hs
   have result : ((∑ d ∈ Icc 2 (L - 5), band d : ℕ) : ℚ) ≤ 5 * (9 : ℚ)^L := by
+    rw [Nat.cast_sum]
     linarith only [hs, pos]
   exact_mod_cast result
 
