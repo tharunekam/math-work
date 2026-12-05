@@ -1,0 +1,26 @@
+--- a/local_index_descent.cpp
++++ b/local_index_descent.cpp
+@@ -72,16 +72,20 @@
+         int d=minors[m];
+         for(unsigned extra=(total-1)^m;extra;extra&=extra-1){
+             unsigned b=extra&-extra;
+-            int index=d,least=d;
++            int index=d,least=d,restricted_index=d;
+             for(unsigned remove=m;remove;remove&=remove-1){
+                 int x=minors[(m^(remove&-remove))|b];
+                 index=std::gcd(index,x);
+-                if(x)least=std::min(least,x);
++                if((remove&-remove)>unit_rows){
++                    restricted_index=std::gcd(restricted_index,x);
++                    if(x)least=std::min(least,x);
++                }
+             }
++            if(index!=restricted_index)throw std::logic_error("projection changed index");
+             ++pairs;
+             if(index==d)++unchanged;
+             else if(least<d){++lower;if(least==1)++unit;}
+-            else {++gaps;std::cout<<"gap "<<m<<" "<<b<<" "<<d<<" "<<index<<"\n";}
++            else {++gaps;if(gaps<=3)std::cout<<"gap "<<m<<" "<<b<<" "<<d<<" "<<index<<"\n";}
+         }
+     }
+     std::cout<<"rows";for(auto s:rows)std::cout<<" "<<s;
