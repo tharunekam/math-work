@@ -1,5 +1,33 @@
 # Four prime profiles and the last unit of 53-adic charge
 
+## The 2058-bit result
+
+Let n be unitary perfect, assume 53 is its unique repeated odd prime, and write a=v₂(n), e=v₅₃(n). If 4096 divides e and a≡2 mod 4, then **n has an odd prime factor greater than 2^2058**.
+
+Take M=2^2058. Replaying the entire 2048-to-2058 band requires 528 new base-two modular tests and gives 1287 coordinates. The initial ordinary and binary upper bound for e is 318183, below 524288, so the same dyadic argument below forces e=262144. Each ordinary component contributes at most 359 copies of 53; hence a≥ceil(262144/359)>63 and one of the four canonical prime profiles occurs.
+
+The primary supplier search uses radius 51. At each of the four profiles it excludes the same 19 terminal coordinates, with total charge 3364. The OpenSSL search identifies 990 additional large-terminal allocations for which the last nominal 53-adic unit cannot be spent. An independent breadth-first GMP search rejects every one after 1924 states and 305830 necessary primality tests. Exactly 974 of them are eligible for an additional one-unit subtraction in each profile. The overlap with previously removed terminals is counted only once.
+
+| Extra ordinary primes | Initial capacity | Core adjustment | Unreachable charge | Last units removed | Final upper bound |
+|---|---:|---:|---:|---:|---:|
+| 3301, 8191, 16381, 26407 | 265652 | −359 | 3364 | 974 | 260955 |
+| 3391, 6781, 13567, 53887 | 266011 | −2 | 3364 | 974 | 261671 |
+| 3391, 8191, 13567, 16381 | 266367 | 0 | 3364 | 974 | 262029 |
+| 3391, 8191, 13567, 27127 | 266367 | −1 | 3364 | 974 | 262028 |
+
+The largest permissible capacity, 262029, falls 115 below the required 262144. The independent verifier reconstructs each multiplier catalogue using a priority queue, tests the possible binary exponents by bounded discrete logarithms through a≤2134515, and checks every claimed unreachable terminal. The optional GMP filter in that run rejects only candidates certified composite by GMP. This is a mathematical bound with two separately implemented computations. The official reduction asks for a uniform upper bound on a and remains open.
+
+```sh
+python3 replay_terminal_band.py terminal-2048-pairs.txt terminal-4096-pairs.txt 2058
+python3 profile_supplier_reach.py terminal-4096-pairs.txt 2058 51 > generated-profiles-2058.jsonl
+g++ -O3 replay_last_charge.cpp -lgmpxx -lgmp -o replay-last-charge
+./replay-last-charge 2058 top-losses-2058.tsv
+g++ -O3 -shared -fPIC profile_primality.cpp -lgmp -o profile_primality.so
+python3 verify_profile_charge.py terminal-4096-pairs.txt generated-profiles-2058.jsonl top-losses-2058.tsv --gmp-filter profile_primality.so
+```
+
+## The 2054-bit checkpoint and common proof
+
 Suppose that n is unitary perfect and 53 is its unique repeated odd prime. Let a and e be the valuations of n at 2 and 53. If 4096 divides e and a is 2 modulo 4, the largest odd prime factor P of n exceeds 2^2054.
 
 Assume P ≤ 2^B, where B = 2054, and put M = 2^B. Since P is odd, P+1 ≤ M. The [terminal bound](TERMINAL-CAPACITY.md) gives e ≤ 316489. The [twenty dyadic obstructions](../official-h4r3/receipts/47522606176-verified.json) exclude valuations 12 through 17 of e. Hence 262144 divides e and e = 262144. The binary component supplies no 53, so e equals the sum of v₅₃(p+1) over the ordinary primes (odd prime factors other than 53). Each summand is at most 358, and each ordinary component contributes at least one to the sum a of their 2-adic valuations. Thus a > 63.

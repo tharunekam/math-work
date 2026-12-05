@@ -11,12 +11,14 @@ import json
 
 from verify_terminal_reachability import can_be_binary_root
 
-def coefficients(cap, core=None, spent=None):
+def coefficients(cap, core=None, spent=None, prime_test=None):
     """Generate possible even multipliers in increasing order after each new factor is found."""
     if core is None:
         core = {3,5,7,13,127,211,421}
     if spent is None:
         spent = {3,5,7,211}
+    if prime_test is None:
+        prime_test = probable
     freely_available=sorted(core-spent)
     product=prod(Fraction(p+1,p) for p in core)
     available=set()
@@ -37,7 +39,7 @@ def coefficients(cap, core=None, spent=None):
         p=x-1
         if p>cap//2 or p<=53 or p in core or p%3!=1 or p%5==4: continue
         if product*(p+1)>=2*p: continue
-        if not probable(p): continue
+        if not prime_test(p): continue
         limit=cap//p
         if limit<=x:
             xs=visited[:bisect_right(visited,limit)]

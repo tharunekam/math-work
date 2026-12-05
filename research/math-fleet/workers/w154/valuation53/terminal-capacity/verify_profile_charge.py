@@ -5,6 +5,8 @@ from functools import lru_cache
 from hashlib import sha256
 from math import gcd, prod
 from pathlib import Path
+from ctypes import CDLL, c_char_p, c_int
+import sys
 import argparse
 import json
 from check_terminal_bounds import read_pairs
@@ -34,7 +36,20 @@ def v53(x):
         d += 1
     return d
 
-def run(enclosing, profiles, losses):
+def gmp_filter(library):
+    test = CDLL(str(library.resolve())).profile_possible_prime
+    test.argtypes, test.restype = [c_char_p], c_int
+
+    def check(n):
+        value = test(str(n).encode("ascii"))
+        if value < 0:
+            raise ValueError("Invalid GMP input")
+        return value > 0
+
+    return check
+
+
+def run(enclosing, profiles, losses, prime_test=probable, progress=False):
     prof = [json.loads(s) for s in profiles.read_text().splitlines()]
     demand(len(prof)==4, "profile count")
     bits = prof[0]["bits"]
@@ -66,7 +81,7 @@ def run(enclosing, profiles, losses):
         core_paths = sum(c for k,c in capacities.items() if retained[k] in core)
         fixed = sum(v53(q+1) for q in core) + sum(extra_budget(q) for q in core-spent)
         cap = 1 << radius
-        co = coefficients(cap, core, spent)
+        co = coefficients(cap, core, spent, prime_test)
         trial = prod(q for q in range(2,900) if all(q%p for p in range(2,int(q**0.5)+1)))
         @lru_cache(None)
         def reaches(x):
@@ -74,7 +89,7 @@ def run(enclosing, profiles, losses):
                 return True
             for c in co[:bisect_right(co,M//x)]:
                 y = c*x-1
-                if y%3==1 and (y+1)%5 and gcd(y,trial)==1 and probable(y) and reaches(y):
+                if y%3==1 and (y+1)%5 and gcd(y,trial)==1 and prime_test(y) and reaches(y):
                     return True
             return False
         removed = {(u,v) for u,v,c in data["removed"]}
@@ -97,6 +112,8 @@ def run(enclosing, profiles, losses):
         results.append({"profile":sorted(extra),"initial":before,"core_substitution":fixed-core_paths,
                         "unreachable_charge":sum(capacities[k] for k in removed),
                         "last_units_removed":count,"remaining":partial-count})
+        if progress:
+            print(f"Profile {extra} checked; upper bound {partial-count}.", file=sys.stderr, flush=True)
     return {"bits":bits,"envelope":digest,"bits_candidates":len(within),
             "max_binary_exponent":A,"losses_sha256":sha256(losses.read_bytes()).hexdigest(),
             "profiles":results}
@@ -106,5 +123,8 @@ if __name__ == "__main__":
     ap.add_argument("pairs",type=Path)
     ap.add_argument("profiles",type=Path)
     ap.add_argument("losses",type=Path)
+    ap.add_argument("--gmp-filter", type=Path, help="Compiled GMP compositeness filter")
+    ap.add_argument("--progress", action="store_true")
     a=ap.parse_args()
-    print(json.dumps(run(a.pairs,a.profiles,a.losses),indent=2))
+    test = gmp_filter(a.gmp_filter) if a.gmp_filter else probable
+    print(json.dumps(run(a.pairs,a.profiles,a.losses,test,a.progress),indent=2))
