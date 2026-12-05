@@ -303,3 +303,7 @@ The [generation-3 experiment](research/continuations/lts-w32-20261205t024814z/RE
 ## Clean 387-declaration receipt
 
 [Run 47475993346](checks/run-47475993346/README.md) passed the finite F(6) <= 3 witness and clipped occupancy inequalities on the pinned toolchain. Complete research receipt and diagnostics archived. No root acceptance.
+
+## Sparse non-antipodal multiblock masks
+
+[Generation 6 experiments](research/continuations/lts-w32-20261205t065327z/README.md) remove the antipodal restriction and exhaust eight explicit finite graph scopes. A primitive four-per-color witness with exact spectrum {505,533,565} uses three separated split-prime blocks; an independent set-intersection recount confirms its restricted maximal population and all 15020 maximum bicliques. The five-per-color example has eight actual distances. Both exact spectrum certificates are staged for the 396-declaration research check, not the official root checker. No scalable construction yet.
