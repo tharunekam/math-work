@@ -1,0 +1,96 @@
+name: W100 compact midpoint proof replay
+on:
+  push:
+    branches: [research/math-fleet/w100]
+    paths:
+      - '.github/workflows/w100-midpoint-source-replay.yml'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/flatten.py'
+      - 'research/math-fleet/workers/w100/midpoint-packaging/source_graph.py'
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'tharunekam/math-work'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    env:
+      BRIDGE: research/math-fleet/workers/w100/midpoint-bridge
+      PACK: research/math-fleet/workers/w100/midpoint-packaging
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: work
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/math-fleet/workers/w100/midpoint-bridge/
+            /research/math-fleet/workers/w100/midpoint-packaging/
+            /research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: JD-Jones-ASES/EuclideanMidpointRigidity
+          ref: 4929a3c843e8b8c2905581575d9d5644694e0c79
+          path: jones
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: lefttosolve2/open-math-agents
+          ref: 0757ded1867a94faca17b0bde2c7aff6a32284aa
+          path: canonical
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /statements/arxiv-2609.07551.lean
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: google-deepmind/formal-conjectures
+          ref: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+          path: formal
+          persist-credentials: false
+      - name: Prepare exact catalog and source inputs
+        run: |
+          set -euo pipefail
+          mkdir results
+          for tree in work jones canonical formal; do git -C "$tree" rev-parse HEAD > "results/$tree.sha"; done
+          (cd jones && sha256sum -c "../work/$BRIDGE/port-originals.sha256" && git apply "../work/$BRIDGE/catalog-4.33.1.patch")
+          python "work/$PACK/flatten.py" jones "work/$BRIDGE" JonesAdapter formal/CatalogAdapter.lean
+          python "work/$PACK/source_graph.py" jones "work/$BRIDGE" generated broad
+          cp generated/arxiv-2609.07551.lean formal/CatalogSolution.lean
+          cp generated/source-reachability.json results/
+          sha256sum formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/files.sha256
+          wc -c formal/CatalogAdapter.lean formal/CatalogSolution.lean | tee results/sizes.txt
+          (cd formal && mkdir -p OMAStatements && cp ../canonical/statements/arxiv-2609.07551.lean OMAStatements/S_arxiv_2609_07551.lean)
+      - name: Restore pinned Lean and Mathlib
+        run: |
+          set -euo pipefail
+          installer=work/research/lefttosolve/mo-455291/solution/checker/elan-init.sh
+          printf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum -c -
+          bash "$installer" -y --no-modify-path --default-toolchain none
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          cd formal
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version | tee ../results/lean-version.txt
+          lake exe cache get > ../results/cache.log 2>&1 || { tail -40 ../results/cache.log; exit 1; }
+          git -C .lake/packages/mathlib rev-parse HEAD | tee ../results/mathlib.sha
+          test "$(cat ../results/mathlib.sha)" = 0df444a360eaa60ab8c11dca51a86af692955474
+          lake env lean -o OMAStatements/S_arxiv_2609_07551.olean OMAStatements/S_arxiv_2609_07551.lean
+      - name: Replay the standalone closed-endpoint interface
+        run: |
+          set -euo pipefail
+          cd formal
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; timeout 1200 lean --json CatalogAdapter.lean' > ../results/adapter.jsonl || { head -c 25000 ../results/adapter.jsonl; exit 1; }
+      - name: Replay the pruned unweakened conclusion and list axioms
+        run: |
+          set -euo pipefail
+          cd formal
+          cp CatalogSolution.lean CatalogAxiomAudit.lean
+          printf '\n#print axioms OMA.solution\n' >> CatalogAxiomAudit.lean
+          lake env bash -c 'export LEAN_PATH="$PWD:$LEAN_PATH"; timeout 2400 lean --json CatalogAxiomAudit.lean' > ../results/combined.jsonl || { head -c 25000 ../results/combined.jsonl; exit 1; }
+          tail -c 4000 ../results/combined.jsonl
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: compact-midpoint-catalog-${{ github.sha }}-${{ github.run_attempt }}
+          path: results/
+          retention-days: 14

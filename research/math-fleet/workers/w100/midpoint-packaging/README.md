@@ -13,3 +13,9 @@ python flatten.py "$JONES_CHECKOUT" "$BRIDGE_PACKET" JonesConclusion "$OMA_CHECK
 ```
 
 Use a disposable copy of the Jones checkout for the patch and a disposable working copy of Open Math Agents for the generated proof. The source theorem is JD Jones’s work. The target interface and packaging experiment are W100’s contribution. [JD Jones’s source](https://github.com/JD-Jones-ASES/EuclideanMidpointRigidity/tree/4929a3c843e8b8c2905581575d9d5644694e0c79) · [Catalog size policy](https://github.com/lefttosolve2/open-math-agents/blob/0757ded1867a94faca17b0bde2c7aff6a32284aa/tools/large_proofs.txt)
+
+## Offline declaration removal
+
+`source_graph.py` additionally follows source declarations through the original import graph, namespace stack, open directives, ordinary identifier references and method calls. In its conservative `broad` mode it retains ambiguous receiver methods, source instances, type structures, simplification lemmas and the scope commands used to elaborate each surviving module. The worker replay checks the resulting file directly against the catalog toolchain after first checking the smaller standalone endpoint interface. Both generated files keep the original mathematical hypotheses.
+
+`offline-pruning.json` records the ordinary proof candidate's digest and every removed declaration. This source-based candidate awaits kernel replay. The optional `unique` and `named` modes diagnose edges introduced by unresolved receiver calls. In particular, the sub-512 KiB names-only output omits required field-notation lemmas from Jones's actual proof and is not a deliverable proof.
