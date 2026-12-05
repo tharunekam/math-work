@@ -4,6 +4,8 @@ Let C be the minimum total cost of three pairwise vertex-disjoint edges in the c
 
 The proof sharpens Wästlund’s comparison with Janson’s cubic when m,n≥4, then uses the exact unit poles when a side equals three. Wästlund’s Conjecture 10 asks for positivity at all ranks. His Proposition 15 established rank-three zero-freeness. The result here establishes the rank-three cumulant assertion. [Original article, §4.2–4.3](https://arxiv.org/html/2602.07563v1)
 
+An earlier W08 research note in this project proves strictly positive cumulants at every order when the larger side is at least 1024k⁴, improved to 1024k³ if the smaller side equals k. The archived independent review reconstructed its estimates. This already implies fixed-rank finiteness of possible exceptions. The comparison here gives the stronger all-board conclusion at k=3, including smaller rectangles outside those cutoffs. [Original quantitative proof](https://github.com/tharunekam/math-work/blob/c553f8934821ffbee3e332ab45d1e6b2c5a12ac5/research/math-fleet/workers/w08/runs/20261203T2155Z-resume/wastlund/analytic/rectangular-positive-cumulants.md) · [Archived mathematical review](https://github.com/tharunekam/math-work/blob/94fb636f28fd1e9e3c1ad23e5115e78c4fd1b53b/research/lefttosolve/arxiv-2602.07563/reviews/20261204-46723-intake/wastlund-prior-review/rectangular-review.md)
+
 ## The cubic and six pole factors
 
 Write N=mn and let t denote the original transform variable. By equations (36)–(39), we can take the numerator, up to a nonzero constant, to be
