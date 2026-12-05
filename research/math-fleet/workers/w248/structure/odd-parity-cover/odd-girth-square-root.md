@@ -58,7 +58,7 @@ Here boundedness restricts the interval logarithmically. Put D_j=Z_(j+1)−Z_j, 
 
     D_(j+2)=119 D_(j+1)−D_j.
 
-For any scalar entry on indices 0,…,m, its value at i is the linear combination of its endpoint values with coefficients sinh((m−i)t)/sinh(mt) and sinh(it)/sinh(mt), t=log ρ. Both endpoints have absolute value at most 2H. At the midpoint the absolute value is therefore at most C₄ H ρ^(−⌊m/2⌋). The midpoint matrix is nonzero and integral, so some entry has absolute value at least one. This forces m=O(1+log(2+H))=O(u+C₂+1). The same bound applies to the entire clean interval, allowing the unsampled final seven letters and short intervals.
+The recurrence itself gives a short integral bound. Each entry of D is initially at most 2H in absolute value. If every entry on an interval is at most M, then on the interval with one sample removed at each end it is at most 2M/119, by the identity 119D_j=D_(j−1)+D_(j+1). Iterate toward the center. On indices 0,…,m its middle matrix has every entry at most 2H(2/119)^⌊m/2⌋. This matrix is nonzero and integral, so some entry has absolute value at least one. Hence m=O(1+log(2+H))=O(u+C₂+1). The same bound applies to the entire clean interval, allowing the unsampled final seven letters and short intervals.
 
 Summing over all intervals and the deleted letters yields L≤C₅(u+C₂+1)². Since u=L−2log_α n is bounded below, rearrangement gives u≥c√(log_α n)−C. The nonsingularity of B in its irreducible mod-two representation is precisely where oddness supplies an obstruction unavailable for ordinary even extremal relators.
 
