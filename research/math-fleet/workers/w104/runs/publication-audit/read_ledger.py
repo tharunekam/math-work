@@ -29,11 +29,13 @@ def main(output):
             received, handle, path, blob, sha256, submission = fields[2:8]
             if path in expected:
                 source = expected[path]
+                has_fingerprints = bool(source.get("blob") and source.get("sha256"))
                 receipts.append({"sequence": sequence, "received": received,
                                  "handle": handle, "path": path, "blob": blob,
                                  "sha256": sha256, "submission": submission,
-                                 "source_matches": blob == source["blob"] and
-                                                   sha256 == source["sha256"]})
+                                 "source_matches": (blob == source["blob"] and
+                                                    sha256 == source["sha256"])
+                                                   if has_fingerprints else None})
         if sequence == page["head"]["seq"]:
             if digest != page["head"]["hash"]:
                 raise ValueError("public ledger head does not match verified chain")
