@@ -1,5 +1,7 @@
 """Collect actual changed paths on live open [batch] PR versions, including both sides of renames."""
 import argparse
+import concurrent.futures
+import tempfile
 from collections import Counter, deque
 from contextlib import contextmanager
 import gzip
@@ -126,11 +128,13 @@ class Cache:
             pr INTEGER, base TEXT, head TEXT, changed INTEGER, paths TEXT, checked TEXT,
             PRIMARY KEY(pr,base,head))""")
 
+        self.db.execute("CREATE TABLE IF NOT EXISTS receipts_v1(pr INTEGER,base TEXT,head TEXT,method TEXT,merge_base TEXT,commits INTEGER, PRIMARY KEY(pr,base,head))")
+
     def get(self, pr):
         return self.db.execute("SELECT changed,paths,checked FROM files_v1 WHERE pr=? AND base=? AND head=?",
                                version(pr)).fetchone()
 
-    def put(self, pr, paths):
+    def put(self, pr, paths, method="github-files", merge_base=None, commits=None):
         values = sorted(paths)
         if not all(isinstance(path, str) and path and "\0" not in path for path in values):
             raise ValueError("invalid changed path")
@@ -141,6 +145,8 @@ class Cache:
         with self.db:
             self.db.execute("INSERT OR IGNORE INTO files_v1 VALUES (?,?,?,?,?,?)",
                             (*version(pr), pr["changedFiles"], serialized, stamp()))
+            self.db.execute("INSERT OR IGNORE INTO receipts_v1 VALUES(?,?,?,?,?,?)",
+                            (*version(pr),method,merge_base,commits))
 
 
 class ApiFailure(oma.Unavailable):
@@ -195,14 +201,159 @@ def stable(pr, row, count):
     return expected
 
 
+def commit_counts(group):
+    fields = META + " commits { totalCount }"
+    nodes = ['p%d: node(id:%s) { ... on PullRequest { %s } }' %
+             (i,json.dumps(pr["id"]),fields) for i,pr in enumerate(group)]
+    result = api_json(["graphql","--input","-"], {"query":"query { "+" ".join(nodes)+" }"})
+    data=result.get("data") or {}
+    counts={}
+    for i,pr in enumerate(group):
+        row=data.get(f"p{i}")
+        if not row:
+            continue
+        try:
+            stable(pr,row,0)
+            n=row["commits"]["totalCount"]
+            if type(n) is int and n>0:
+                counts[pr["number"]]=(n,None)
+        except ERRORS:
+            continue
+    return counts
+
+
+def rest_count(pr):
+    query = "{id:.node_id,number,title,state,updated:.updated_at,base:.base.sha,head:.head.sha,base_ref:.base.ref,repo:.base.repo.full_name,commits,changed_files}"
+    v=api_json(["--jq",query,f"repos/{oma.UPSTREAM}/pulls/{pr['number']}"],timeout=20)
+    identity=(v["id"],v["number"],v["state"],v["base_ref"],v["repo"].lower(),v["base"],v["head"],v["updated"])
+    if identity!=(pr["id"],pr["number"],"open","main",oma.UPSTREAM,pr["baseRefOid"],pr["headRefOid"],pr["updatedAt"]):
+        raise ValueError("REST metadata no longer matches the listed open version")
+    if not BATCH_TITLE.match(v["title"]) or type(v["commits"]) is not int or v["commits"]<1:
+        raise ValueError("invalid REST count or changed batch title")
+    return v["commits"],v["changed_files"]
+
+
+def git(repo,args,*,data=None,seconds=60,check=True):
+    cmd=["git","-C",str(repo),*args]
+    p=subprocess.run(cmd,input=data,capture_output=True,timeout=seconds,env={**os.environ,"GIT_NO_LAZY_FETCH":"1",
+                     "GIT_TERMINAL_PROMPT":"0","GIT_CONFIG_NOSYSTEM":"1"})
+    if check and p.returncode:
+        raise ValueError("git "+args[0]+": "+p.stderr.decode("utf-8","replace")[-200:])
+    return p.stdout
+
+
+def linear_paths(repo, pr, count):
+    # GitHub counts commits reachable from head but not base. Along a chain of N
+    # single-parent commits and exactly N commits ahead, the next parent is the
+    # merge base. Multi-parent histories without a directly reached base stay unresolved.
+    head=pr["headRefOid"]
+    current=head
+    for _ in range(count):
+        raw=git(repo,["cat-file","commit",current])
+        parents=[line[7:].decode() for line in raw.split(b"\n\n",1)[0].split(b"\n") if line.startswith(b"parent ")]
+        if len(parents)!=1 or not oma.GIT_SHA.fullmatch(parents[0]):
+            return None
+        current=parents[0]
+    diff=git(repo,["diff-tree","-r","--no-renames","--no-ext-diff","--no-commit-id",
+                   "--name-status","-z",current,head,"--"])
+    parts=diff.split(b"\0")
+    if parts[-1]!=b"" or len(parts)%2!=1:
+        raise ValueError("malformed Git changed-file listing")
+    names={}
+    for mode,raw in zip(parts[0:-1:2],parts[1:-1:2]):
+        name=raw.decode("utf-8","surrogateescape")
+        if mode not in (b"A",b"D",b"M",b"T") or not name or name in names:
+            raise ValueError("invalid Git changed file")
+        names[name]=mode
+    # Git without rename detection intentionally returns both names. If adds and
+    # deletes coexist, only the GitHub rename-aware changed_files count may differ.
+    unambiguous=not (b"A" in names.values() and b"D" in names.values())
+    return current, set(names), len(names) if unambiguous else None
+
+
+def audit_native(group, counts, cache, budget, errors):
+    buckets={}
+    for pr in group:
+        n=counts.get(pr["number"],(0,None))[0]
+        if 1<=n<=32:
+            bucket=1<<(n-1).bit_length()
+            buckets.setdefault(bucket,[]).append(pr)
+    for depth,prs in sorted(buckets.items()):
+        budget.check()
+        with tempfile.TemporaryDirectory() as tmp:
+            repo=Path(tmp)
+            git(repo,["init","-q","--bare"])
+            git(repo,["remote","add","origin",f"https://github.com/{oma.UPSTREAM}.git"])
+            git(repo,["config","remote.origin.promisor","true"])
+            git(repo,["config","remote.origin.partialclonefilter","blob:none"])
+            git(repo,["-c","protocol.version=2","-c","fetch.negotiationAlgorithm=noop","fetch","-q",
+                      "--no-tags","--no-write-fetch-head","--no-auto-maintenance","--recurse-submodules=no",
+                      "--filter=blob:none",f"--depth={depth+1}","--stdin","origin"],
+                data=("".join(p["headRefOid"]+"\n" for p in prs)).encode(),seconds=150,check=False)
+            for pr in prs:
+                number=pr["number"]
+                count,official=counts[number]
+                try:
+                    evidence=linear_paths(repo,pr,count)
+                    if evidence is None:
+                        errors[number]="nonlinear Git history requires actual GitHub changed-file pagination"
+                        continue
+                    base,paths,derived=evidence
+                    if official is not None and (official>len(paths) or (derived is not None and derived!=official)):
+                        raise ValueError("native changed-file count disagrees with GitHub")
+                    checked=dict(pr,changedFiles=official if official is not None else derived)
+                    cache.put(checked,paths,method="git-linear",merge_base=base,commits=count)
+                    errors.pop(number,None)
+                except (ValueError,subprocess.TimeoutExpired) as exc:
+                    errors[number]=str(exc)[:250]
+
+
+def native_stage(rows,cache,budget):
+    errors={}
+    pending=[p for _,p in sorted(rows.items()) if cache.get(p) is None]
+    for offset in range(0,len(pending),64):
+        budget.check()
+        group=pending[offset:offset+64]
+        try:
+            counts=commit_counts(group)
+        except ERRORS + (subprocess.TimeoutExpired,) as exc:
+            budget.failure(exc)
+            print("GitHub commit-count query: "+str(exc)[:230],flush=True)
+            counts={}
+        missing=[p for p in group if p["number"] not in counts]
+        # Metadata is a separate, smaller endpoint than the failing file service.
+        if missing:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+                tasks={executor.submit(rest_count,pr):pr for pr in missing}
+                for future in concurrent.futures.as_completed(tasks):
+                    pr=tasks[future]
+                    try: counts[pr["number"]]=future.result()
+                    except ERRORS + (subprocess.TimeoutExpired,) as exc:
+                        budget.failure(exc)
+                        errors[pr["number"]]=str(exc)[:250]
+        try:
+            audit_native(group,counts,cache,budget,errors)
+        except (ValueError,subprocess.TimeoutExpired) as exc:
+            for pr in group:
+                if cache.get(pr) is None: errors[pr["number"]]=str(exc)[:250]
+        print("native slice",offset+len(group),"of",len(pending),"verified",
+              sum(cache.get(pr) is not None for pr in group),"of",len(group),flush=True)
+    return errors
+
+
 def projected_files(pr):
     # gh follows all Link headers, then projects the paginated REST response inside
     # its own process. GitHub caps this endpoint at 3,000 changed files.
-    query = "map(map({filename,status,previous_filename}))"
-    pages = api_json(["--paginate","--slurp", "--jq",query,"--method","GET",
-                      f"repos/{oma.UPSTREAM}/pulls/{pr['number']}/files","-F","per_page=100"],timeout=75)
-    if not isinstance(pages,list) or any(not isinstance(page,list) for page in pages):
-        raise ValueError("invalid GitHub changed-file pagination")
+    query = "map({filename,status,previous_filename})"
+    pages=[]
+    for page in range(1,31):
+        route=f"repos/{oma.UPSTREAM}/pulls/{pr['number']}/files?per_page=100&page={page}"
+        part=api_json(["--jq",query,route],timeout=25)
+        if not isinstance(part,list) or len(part)>100:
+            raise ValueError("invalid GitHub changed-file page")
+        pages.append(part)
+        if len(part)<100:
+            break
     files={}
     for page in pages:
         for entry in page:
@@ -349,6 +500,10 @@ def emit(out, cache, inventories, errors, budget, pause):
     covered = 0
     counts = Counter()
     hashes = {}
+    with output_stream(out / "verification-methods.jsonl.gz") as write:
+        for n,base,head,method,merge_base,commits in cache.db.execute(
+                "SELECT pr,base,head,method,merge_base,commits FROM receipts_v1 ORDER BY pr,base,head"):
+            write({"pr":n,"base":base,"head":head,"method":method,"merge_base":merge_base,"ahead_commits":commits})
     with output_stream(out / "verified-versions.jsonl.gz") as write:
         for n, base, head, changed, values, checked in cache.db.execute(
                 "SELECT pr,base,head,changed,paths,checked FROM files_v1 ORDER BY pr,base,head"):
@@ -408,15 +563,15 @@ def restore_inventory(directory):
     if directory is None:
         return None
     info=json.loads((directory/"summary.json").read_text())
-    assert info["schema"]==SCHEMA and info["repository"]==oma.UPSTREAM and info["source"]=="ca38dc08c57707ff8c4d8a8b7ac1d1edbfb7057e"
-    assert str(info["run"])=="47493049940" and str(info["attempt"])=="1"
-    receipt=info["inventories"]["initial"]
+    assert info["schema"]==SCHEMA and info["repository"]==oma.UPSTREAM and info["source"]=="4cc2be833fa1bd1d631adbd4b7836ef50e6dc980"
+    assert str(info["run"])=="47494196156" and str(info["attempt"])=="1"
+    receipt=info["inventories"]["terminal"]
     if receipt["complete"] is not True:
         raise ValueError("the saved membership is partial")
-    path=directory/"initial-inventory.jsonl.gz"
+    path=directory/"terminal-inventory.jsonl.gz"
     with path.open("rb") as f:
         digest=hashlib.file_digest(f,"sha256").hexdigest()
-    if digest!=info["checksums"][path.name] or digest!="623643df6d17ebb26c89c9833ee0d151954cf4be5111a14625044a60292c25f7":
+    if digest!=info["checksums"][path.name] or digest!="40caa593ea0ad8c58154cc9cb2b78be121578452b11df6cf904b21ae47506c5a":
         raise ValueError("saved membership checksum changed")
     rows={}
     with gzip.open(path,"rt") as f:
@@ -426,24 +581,31 @@ def restore_inventory(directory):
             if n in rows or pr["state"]!="OPEN" or pr["baseRefName"]!="main" or not BATCH_TITLE.match(pr["title"]):
                 raise ValueError("invalid saved open batch")
             rows[n]=pr
-    if len(rows)!=receipt["observed"] or len(rows)!=6028:
+    if len(rows)!=receipt["observed"] or len(rows)!=6039:
         raise ValueError("saved membership incomplete")
-    return rows,{**receipt,"reused_from_run":47493049940}
+    return rows,{**receipt,"reused_from_run":47494196156}
 
 
-def run(out, minutes, prior=None):
+def run(out, minutes, prior=None, probe=False):
     out.mkdir(parents=True, exist_ok=True)
     cache = Cache(out / "cache.sqlite")
     budget = Budget(minutes)
     inventories, errors, pause = [], {}, None
     try:
-        for label in ("initial", "terminal"):
+        for label in (("initial",) if probe else ("initial","terminal")):
             saved = restore_inventory(prior) if label == "initial" else None
             rows, info = saved if saved is not None else inventory(budget)
+            if probe:
+                ordered=sorted(rows)
+                fixed=[n for n in (173219,184174,186582,196096) if n in rows]
+                sample=fixed+[ordered[i*(len(ordered)-1)//19] for i in range(20)] if ordered else []
+                rows={n:rows[n] for n in sorted(set(sample))}
+                info={**info, "complete":False, "probe":True, "observed":len(rows)}
             inventories.append((label, rows, info))
             print(f"{label} inventory: {info}", flush=True)
             if info["pause"]:
                 raise Paused(info["pause"])
+            errors.update(native_stage(rows,cache,budget))
             errors.update(hydrate(rows, cache, budget))
     except (Paused,) + ERRORS as exc:
         pause = str(exc)[:260]
@@ -458,5 +620,6 @@ if __name__ == "__main__":
     parser.add_argument("--out", type=Path, default=Path("open-batch-result"))
     parser.add_argument("--minutes", type=int, choices=range(1, 81), default=65)
     parser.add_argument("--prior", type=Path)
+    parser.add_argument("--probe", action="store_true")
     args = parser.parse_args()
-    run(args.out, args.minutes, args.prior)
+    run(args.out, args.minutes, args.prior, args.probe)

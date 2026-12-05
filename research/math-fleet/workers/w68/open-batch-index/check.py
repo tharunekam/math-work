@@ -90,7 +90,7 @@ class TestBatchIndex(TestCase):
         a,b=pr(1),pr(2)
         removed="proofs/root.lean"
         renamed="elsewhere/new\tname"
-        payload=[[{"filename":renamed,"status":"renamed","previous_filename":removed}]]
+        payload=[{"filename":renamed,"status":"renamed","previous_filename":removed}]
         with tempfile.TemporaryDirectory() as tmp:
             cache=audit.Cache(Path(tmp)/"db")
             with mock.patch.object(audit,"light_group",side_effect=[({"p0":node(a,["ok"])},{"p1":"timed out"}),
@@ -111,6 +111,36 @@ class TestBatchIndex(TestCase):
         self.assertIn("files(first:20)",query)
         with self.assertRaises(ValueError):
             audit.small_files(a,node(a,["same","same"]))
+
+    def test_native_linear_history_verifies_every_changed_path(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo=Path(folder)
+            audit.git(repo,["init","-q","--bare"])
+            one=audit.git(repo,["hash-object","-w","--stdin"],data=b"one").decode().strip()
+            def tree(name):
+                return audit.git(repo,["mktree"],data=f"100644 blob {one}\t{name}\n".encode()).decode().strip()
+            def commit(tree_id,parents=()):
+                command=["-c","user.name=Fixture","-c","user.email=fixture@example.org","commit-tree",tree_id]
+                for parent in parents: command.extend(["-p",parent])
+                return audit.git(repo,command,data=b"fixture\n").decode().strip()
+            base=commit(tree("old"))
+            head=commit(tree("new"),[base])
+            current={**pr(1),"headRefOid":head}
+            self.assertEqual(audit.linear_paths(repo,current,1),(base,{"old","new"},None))
+            other=commit(tree("third"),[base])
+            merge=commit(tree("merged"),[head,other])
+            self.assertIsNone(audit.linear_paths(repo,{**current,"headRefOid":merge},1))
+
+    def test_projected_pagination_uses_supported_cli_options(self):
+        items=[{"filename":f"file-{n}","status":"added","previous_filename":None} for n in range(100)]
+        with mock.patch.object(audit,"api_json",side_effect=[items,[{"filename":"other","status":"renamed",
+                "previous_filename":"prior"}]]) as call:
+            size,paths=audit.projected_files(pr(1))
+        self.assertEqual(size,101)
+        self.assertIn("prior",paths)
+        self.assertEqual(call.call_count,2)
+        self.assertNotIn("--slurp",call.call_args.args[0])
+        self.assertTrue(call.call_args.args[0][-1].endswith("&page=2"))
 
     def test_exact_watched_roots(self):
         match = audit.watch_function({"exact_paths":["proofs/leaf.lean"],"target_roots":["a.b"]})
