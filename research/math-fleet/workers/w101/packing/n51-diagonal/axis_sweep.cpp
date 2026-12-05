@@ -7,6 +7,8 @@
 // Each rotated mode optionally accepts shard, shard_count, and the number
 // of already exhausted first-row choices to skip within that exact shard.
 // The compact traversal uses its own stable ordering of first-row choices.
+// --legacy-stream keeps the --rotate root order while storing only small
+// internal rows and two half-inventories. It accepts the same shard/ordinal.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -15,6 +17,7 @@
 #include <iostream>
 #include <limits>
 #include <cstring>
+#include <stdexcept>
 #include <string_view>
 #include <string>
 #include <vector>
@@ -49,7 +52,8 @@ struct Solver {
     vector<int> base_width, base_height, minimum_height;
     vector<vector<RowChoice>> by_width;
     vector<vector<RowChoice>> half_options[2];
-    bool compact = false, memo = false;
+    bool compact = false, memo = false, legacy_stream = false;
+    vector<vector<size_t>> suffix_count;
     vector<EventKey> dead;
     long long cache_hits = 0;
     size_t available_first_rows = 0;
@@ -67,9 +71,9 @@ struct Solver {
         if (chosen && (sum<=96 || sum==side)) by_width[sum].push_back({chosen,flipped});
         for (int i = next; i < n; ++i) {
             Mask bit=Mask(1)<<i;
-            if (sum+base_width[i]<=side)
+            if (sum+base_width[i]<=(legacy_stream?std::min(48,side):side))
                 subsets(i+1,sum+base_width[i],chosen|bit,flipped);
-            if (rotate && i!=anchor && base_height[i]!=base_width[i] && sum+base_height[i]<=side)
+            if (rotate && i!=anchor && base_height[i]!=base_width[i] && sum+base_height[i]<=(legacy_stream?std::min(48,side):side))
                 subsets(i+1,sum+base_height[i],chosen|bit,flipped|bit);
         }
     }
@@ -110,7 +114,7 @@ struct Solver {
         if (side > max_cut_width) return true;
         std::uint32_t folded=static_cast<std::uint32_t>(unused ^ (unused>>32));
         std::uint32_t mixed = folded * 2654435761u;
-        CutCache& entry = cut_cache[mixed >> 16];
+        CutCache& entry = cut_cache[mixed >> (legacy_stream?23:16)];
         if (!entry.live || entry.key != unused) {
             entry.live = true;
             entry.key = unused;
@@ -201,7 +205,36 @@ struct Solver {
             if (row==0) ++first_rows_completed;
             return false;
         };
-        if (!compact && (need<=96 || need==side)) {
+        if (legacy_stream && row==0) {
+            // The legacy vector visits each increasing sequence of included labels,
+            // unturned before turned, in depth-first order. Counts of completions
+            // are independent of the selected prefix and let us skip full subtrees.
+            const size_t first=size_t(shard)+first_ordinal*size_t(shard_count);
+            size_t ordinal=0;
+            auto visit=[&](auto&& self,int next,int remaining,Mask used,Mask flipped)->bool{
+                if(remaining==0){
+                    const size_t rank=ordinal++;
+                    if(rank<first || (rank-first)%size_t(shard_count))return false;
+                    return attempt({used,flipped});
+                }
+                for(int i=next;i<n;++i){
+                    const Mask bit=Mask(1)<<i;
+                    const int orientations=(rotate && i!=anchor && base_width[i]!=base_height[i])?2:1;
+                    for(int turn=0;turn<orientations;++turn){
+                        const int w=turn?base_height[i]:base_width[i];
+                        if(w>remaining)continue;
+                        const size_t count=suffix_count[i+1][remaining-w];
+                        if(!count)continue;
+                        if(ordinal<first && count<=first-ordinal){ordinal+=count;continue;}
+                        if(self(self,i+1,remaining-w,used|bit,flipped|(turn?bit:0)))return true;
+                        if(reached_limit)return false;
+                    }
+                }
+                return false;
+            };
+            if(visit(visit,0,side,0,0))return true;
+            if(reached_limit)return false;
+        } else if ((legacy_stream && need<=48) || (!compact && (need<=96 || need==side))) {
             const auto& choices=by_width[need];
             size_t first=row==0 ? size_t(shard)+first_ordinal*size_t(shard_count) : 0;
             size_t stride=row==0 ? size_t(shard_count) : 1;
@@ -247,7 +280,7 @@ struct Solver {
     bool run() {
         if (memo) dead.resize(1u<<18);
         full=(Mask(1)<<n)-1;
-        cut_cache.resize(65536);
+        cut_cache.resize(legacy_stream?512:65536);
         base_width=width; base_height=height; minimum_height=height;
         for (int i=0;i<n;++i) {
             max_dimension=std::max({max_dimension,width[i],height[i]});
@@ -260,7 +293,23 @@ struct Solver {
             half_options[part].resize(side+1);
             half_subsets(part,part,0,0,0);
         }
-        if (compact) {
+        if (legacy_stream) {
+            suffix_count.assign(n+1,vector<size_t>(side+1));
+            suffix_count[n][0]=1;
+            for(int i=n-1;i>=0;--i)for(int t=0;t<=side;++t){
+                size_t total=suffix_count[i+1][t];
+                auto add=[&](size_t count){
+                    if(count>std::numeric_limits<size_t>::max()-total)throw std::overflow_error("too many root patterns");
+                    total+=count;
+                };
+                if(base_width[i]<=t)add(suffix_count[i+1][t-base_width[i]]);
+                if(rotate && i!=anchor && base_height[i]!=base_width[i] && base_height[i]<=t)
+                    add(suffix_count[i+1][t-base_height[i]]);
+                suffix_count[i][t]=total;
+            }
+            available_first_rows=suffix_count[0][side];
+            by_width.resize(side+1);subsets(0,0,0,0);
+        } else if (compact) {
             for(int w=0;w<=side;++w)
                 available_first_rows+=half_options[0][w].size()*half_options[1][side-w].size();
         } else {
@@ -274,7 +323,8 @@ struct Solver {
 };
 
 int main(int argc, char** argv) {
-    bool compact = argc>=2 && std::string_view(argv[1])=="--compact";
+    bool stream = argc>=2 && std::string_view(argv[1])=="--legacy-stream";
+    bool compact = stream || (argc>=2 && std::string_view(argv[1])=="--compact");
     bool memo = compact || (argc>=2 && std::string_view(argv[1])=="--memo");
     bool rotate = memo || (argc>=2 && std::string_view(argv[1])=="--rotate");
     if (argc!=1 && !(rotate && (argc==2 || argc==4 || argc==5))) return 2;
@@ -285,7 +335,7 @@ int main(int argc, char** argv) {
     long long limit;
     while(std::cin>>side>>n>>limit) {
         if(side<=0 || n<=0 || n>=64 || limit<=0) return 2;
-        Solver s{}; s.side=side; s.n=n; s.limit=limit; s.rotate=rotate; s.compact=compact; s.memo=memo; s.shard=shard; s.shard_count=nshard;
+        Solver s{}; s.side=side; s.n=n; s.limit=limit; s.rotate=rotate; s.compact=compact; s.memo=memo; s.legacy_stream=stream; s.shard=shard; s.shard_count=nshard;
         if (argc==5) s.first_ordinal=std::stoull(argv[4]);
         int area=0;
         for(int i=0;i<n;++i) {
