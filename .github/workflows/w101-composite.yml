@@ -11,6 +11,7 @@ on:
       - 'research/math-fleet/workers/w101/packing/r121/perfect_square_pairs.py'
       - 'research/math-fleet/workers/w101/packing/r121/residual_cpsat.py'
       - 'research/math-fleet/workers/w101/packing/r121/event_projection.py'
+      - 'research/math-fleet/workers/w101/packing/r121/asqas_networks.py'
       - 'research/math-fleet/workers/w101/packing/r121/composite_balance.py'
 permissions:
   contents: read
@@ -40,6 +41,7 @@ jobs:
               'deferred_square.py': ['deferred-a','deferred-b','deferred-c'],
               'perfect_square_pairs.py': ['equal-n48','near-n50','upper-n52'],
               'residual_cpsat.py': ['fixed-csp-0','fixed-csp-1','fixed-csp-2','fixed-csp-3'],
+              'asqas_networks.py': ['asqas-left','asqas-right'],
               'event_projection.py': ['mixed-anchor-0','mixed-anchor-1','mixed-anchor-2'],
           }
           tasks = sorted({job for path in changed for job in groups.get(PurePosixPath(path).name, [])})
@@ -88,6 +90,8 @@ jobs:
             deferred-a) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 60 --from-n 39 --to-n 57 --nodes 350000 --cases 140);;
             deferred-b) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 78 --from-n 58 --to-n 77 --nodes 230000 --cases 100);;
             deferred-c) args=(deferred_square.py "$RUNNER_TEMP/w101-pack" --cap 96 --from-n 78 --to-n 96 --nodes 150000 --cases 70);;
+            asqas-left) args=(asqas_networks.py --panel 0);;
+            asqas-right) args=(asqas_networks.py --panel 1);;
             mixed-anchor-*) args=(event_projection.py "$RUNNER_TEMP/w101-pack" --shard "${TASK##*-}" --seconds 200);;
             fixed-csp-*) args=(residual_cpsat.py "$RUNNER_TEMP/w101-pack" --shard "${TASK##*-}" --seconds 240 --workers 2);;
             equal-n48) args=(perfect_square_pairs.py --from-n 48 --to-n 48 --free --models-per-split 100 --ms 4000);;
