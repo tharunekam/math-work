@@ -1,0 +1,36 @@
+[
+  {
+    "predecessor_states": [
+      [
+        "success",
+        null
+      ]
+    ],
+    "expected_check": false,
+    "output": "trigger=false"
+  },
+  {
+    "predecessor_states": [
+      [
+        "failure",
+        "failure"
+      ]
+    ],
+    "expected_check": true,
+    "output": "trigger=true"
+  },
+  {
+    "predecessor_states": [
+      [
+        null,
+        "failure"
+      ],
+      [
+        "failure",
+        "success"
+      ]
+    ],
+    "expected_check": false,
+    "output": "trigger=false"
+  }
+]
