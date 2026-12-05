@@ -80,7 +80,7 @@ private theorem insert_section {P U : Family m} {r : Face m} {a : Fin m}
         simp [b,mask,notOld,atFace,F]
       · by_cases ht : t ∈ U
         · simp [b,mask,ht,atFace,hF]
-        · have u0 : u t=0 := su t (fun h => (Finset.mem_insert.mp h).elim hF.symm ht)
+        · have u0 : u t=0 := su t (fun h => (Finset.mem_insert.mp h).elim (fun eq => hF eq.symm) ht)
           simp [b,mask,ht,atFace,hF,u0]
     have eb : b=h := by
       apply only b
@@ -139,6 +139,7 @@ theorem extend_of_pivot_order {X R : Family m} (hX : IsComplex X)
     (cover : Covered X R (p+2)) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y (p+2) ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=p+2 → s ∈ Y := by
+  classical
   obtain ⟨U,tops,sec⟩ := section_of_order order degree unused
   apply W112.CoverAssembly.extend_of_cover_sections hX hd ac unused cover sec tops
   intro z gz closed zero

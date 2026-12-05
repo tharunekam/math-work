@@ -19,6 +19,7 @@ theorem extend_of_removable_small_cover {X R : Family m} (hX : IsComplex X)
     (cover : Covered X R (p+2)) :
     ∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y (p+2) ∧ Acyclic Y ∧
       ∀ s : Face m, s.card=p+2 → s ∈ Y := by
+  classical
   apply extend_of_small_cover_filling hX hd ac degree budget unused cover
   intro z gz closed zero
   obtain ⟨f,gf,away,fill⟩ := fill_avoiding_of_removable a order degree z gz closed zero
