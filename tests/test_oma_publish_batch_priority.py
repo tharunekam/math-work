@@ -237,6 +237,38 @@ build_open_paths() {{
         self.assertEqual(selected(available[:1], {statement: "a" * 40}), [proof])
         self.assertEqual(selected(older + available), [row["path"] for row in older])
 
+    def test_archive_keeps_four_leaves_with_their_reduction(self):
+        parent = "reductions/mo-1234.R1.lean"
+        children = [f"proofs/mo-1234.R1.H{i}.lean" for i in range(1, 5)]
+        group = [parent, *children]
+        manifest = {"files": [dict(path=p, source=p, sha256="x", receipt=p, receipt_sha256="y")
+                              for p in reversed(group)], "submission_groups": [group]}
+        def candidate(_, __, ___, path, *args):
+            return {"path": path, "prerequisite_path": parent if path in children else None}
+        with mock.patch.object(publisher, "tree", return_value={"present": True}), \
+                mock.patch.object(publisher, "repo_json", return_value=manifest), \
+                mock.patch.object(publisher, "archive_candidate", side_effect=candidate):
+            rows = list(publisher.archived_ready(None, "main"))
+        def selected(rows, upstream=None):
+            return [row["path"] for row in publisher.check_inputs(rows, upstream or {})]
+        self.assertEqual(selected(rows), group)
+        self.assertEqual(selected(rows[1:]), [])
+        self.assertEqual(selected(rows[:-1], {parent: "a" * 40}), children)
+        older = [{"path": A172125}, {"path": A354457}]
+        self.assertEqual(selected(older + rows), [A172125, A354457])
+
+    def test_archive_rejects_oversized_missing_duplicate_and_overlapping_groups(self):
+        paths = [f"proofs/mo-{n}.lean" for n in range(publisher.CHECKS_PER_RUN + 1)]
+        bad = [{"paired_submissions": [paths[:3]]}, {"submission_groups": [paths]},
+               {"submission_groups": [paths[:1]]}, {"submission_groups": [[paths[0], paths[0]]]},
+               {"submission_groups": [[paths[0], "proofs/missing.lean"]]},
+               {"paired_submissions": [paths[:2]], "submission_groups": [paths[1:4]]}]
+        for groups in bad:
+            with self.subTest(groups=groups), mock.patch.object(publisher, "tree", return_value={"present": True}), \
+                    mock.patch.object(publisher, "repo_json", return_value={"files": [{"path": p} for p in paths], **groups}):
+                with self.assertRaises(ValueError):
+                    list(publisher.archived_ready(None, "main"))
+
     def test_missing_reduction_waits_for_canonical_or_a_staged_prerequisite(self):
         reduction = "reductions/mo-1234.R1.lean"
         proof = "proofs/mo-1234.R1.H3.lean"
