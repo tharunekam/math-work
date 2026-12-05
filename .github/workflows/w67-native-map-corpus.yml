@@ -1,0 +1,297 @@
+name: W67 verify all 65,736 positive maps
+on:
+  push:
+    branches: [research/math-fleet/w67]
+    paths:
+      - '.github/workflows/w67-native-map-corpus.yml'
+      - 'research/math-fleet/workers/w67/hosted-check/wordmaps/driver.py'
+      - 'research/math-fleet/workers/w67/hosted-check/wordmaps/request.json'
+permissions:
+  contents: read
+env:
+  MAP_DRIVER: research/math-fleet/workers/w67/hosted-check/wordmaps/driver.py
+jobs:
+  prepare:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w67'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      payload_sha256: ${{ steps.run.outputs.payload_sha256 }}
+      artifact_id: ${{ steps.packet.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Verify immutable Git objects and the official Lean 4.33.1 release
+        id: run
+        run: python3 -I "$MAP_DRIVER" prepare
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-inputs
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-inputs-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  priority_leaves:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      INPUT_SHA: ${{ needs.prepare.outputs.payload_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Download the exact prepared SDK and source
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: prepared/
+      - name: Check the disjoint priority corpus members
+        id: run
+        env:
+          MAP_SHARD: ${{ matrix.shard }}
+        run: python3 -I "$MAP_DRIVER" leaf priority "$MAP_SHARD"
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-priority-leaf-${{ matrix.shard }}
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-priority-leaf-${{ matrix.shard }}-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  remaining_leaves:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    env:
+      INPUT_SHA: ${{ needs.prepare.outputs.payload_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Download the exact prepared SDK and source
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: prepared/
+      - name: Check the disjoint remaining corpus members
+        id: run
+        env:
+          MAP_SHARD: ${{ matrix.shard }}
+        run: python3 -I "$MAP_DRIVER" leaf remaining "$MAP_SHARD"
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-remaining-leaf-${{ matrix.shard }}
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-remaining-leaf-${{ matrix.shard }}-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  priority_join:
+    needs: [prepare, priority_leaves]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      payload_sha256: ${{ steps.run.outputs.payload_sha256 }}
+      artifact_id: ${{ steps.packet.outputs.artifact-id }}
+    env:
+      INPUT_SHA: ${{ needs.prepare.outputs.payload_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Download the exact prepared SDK and source
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: prepared/
+      - name: Download every priority shard from this run
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: w67-maps-${{ github.run_id }}-priority-leaf-*
+          path: incoming/
+      - name: Validate the exact shard union and audit each priority stage
+        id: run
+        run: python3 -I "$MAP_DRIVER" join priority
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-priority-joined
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-priority-joined-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  remaining_join:
+    needs: [prepare, remaining_leaves]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    outputs:
+      payload_sha256: ${{ steps.run.outputs.payload_sha256 }}
+      artifact_id: ${{ steps.packet.outputs.artifact-id }}
+    env:
+      INPUT_SHA: ${{ needs.prepare.outputs.payload_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Download the exact prepared SDK and source
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: prepared/
+      - name: Download every remaining shard from this run
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          pattern: w67-maps-${{ github.run_id }}-remaining-leaf-*
+          path: incoming/
+      - name: Validate the exact shard union and audit each remaining stage
+        id: run
+        run: python3 -I "$MAP_DRIVER" join remaining
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-remaining-joined
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-remaining-joined-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
+  full_join:
+    needs: [prepare, priority_join, remaining_join]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    env:
+      INPUT_SHA: ${{ needs.prepare.outputs.payload_sha256 }}
+      PRIORITY_SHA: ${{ needs.priority_join.outputs.payload_sha256 }}
+      REMAINING_SHA: ${{ needs.remaining_join.outputs.payload_sha256 }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: research/math-fleet/workers/w67/hosted-check/wordmaps
+      - name: Download the exact prepared SDK and source
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact_id }}
+          path: prepared/
+      - name: Download the independently audited order-13 result
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.priority_join.outputs.artifact_id }}
+          path: incoming/priority
+      - name: Download the independently audited orders 6 through 12
+        uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
+        with:
+          artifact-ids: ${{ needs.remaining_join.outputs.artifact_id }}
+          path: incoming/remaining
+      - name: Reconcile all source hashes, shard receipts and OLeans, then reimport every root
+        id: run
+        run: python3 -I "$MAP_DRIVER" combine
+      - name: Store immutable output packet
+        id: packet
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-complete
+          path: upload/
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error
+          overwrite: true
+      - name: Preserve kernel diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w67-maps-${{ github.run_id }}-${{ github.run_attempt }}-complete-diagnostics
+          path: |
+            work/kernel.log
+            work/result/failure.json
+          if-no-files-found: ignore
+          retention-days: 7
+          overwrite: true
