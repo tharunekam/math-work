@@ -19,6 +19,7 @@ env:
   EXPECTED: OMA.R_Erdos107_erdos_107_R1_H1_R1_H2_R1_H2_R2_H2_R1_H3_R1_H1_R1.H1
   CANONICAL: 6c26315ddd4f7e13e9a937d7b649095133583290
   VERIFIED_TREE: 663987552da0574bc4155fb3219e0cbd19d27cf5
+  FORK_HEAD: 08237e5f4c9aa370f8754c4ba883be11b562683c
   FORK_BRANCH: batch-erdos107-w126-h1-6c26315d
   FORMAL: 9097e2f90e66d2f6244209cb1c07f7120d17ec53
   MATHLIB: 0df444a360eaa60ab8c11dca51a86af692955474
@@ -42,6 +43,18 @@ jobs:
           sparse-checkout: |
             research/math-fleet/workers/w126/erdos107-h1/w93-ordered/proofs
             research/lefttosolve/oeis-a271648/checker
+
+      - name: Read the immutable one-file submission fork
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: tharunekam/open-math-agents
+          ref: ${{ env.FORK_HEAD }}
+          fetch-depth: 2
+          path: fork
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /proofs/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.H1.lean
 
       - name: Read trusted checker, catalogue and reduction ancestors
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -69,7 +82,12 @@ jobs:
           prereq='reductions/Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R2.H2.R1.H3.R1.H1.R1.lean'
           test "$(git -C canonical rev-parse "HEAD:$prereq")" = f67bebbb89b4de94b4caa68a1aabf0163098b3e3
           git -C canonical switch -c clean-h1
-          cp "$proof" "canonical/$file"
+          test "$(git -C fork rev-parse HEAD)" = "$FORK_HEAD"
+          test "$(git -C fork show -s --format=%P HEAD)" = "$CANONICAL"
+          test "$(git -C fork rev-parse 'HEAD^{tree}')" = "$VERIFIED_TREE"
+          test "$(git -C fork diff --no-renames --name-status HEAD^ HEAD)" = "$(printf 'A\t%s' "$file")"
+          cmp "$proof" "fork/$file"
+          cp "fork/$file" "canonical/$file"
           blob=$(git -C canonical hash-object -w "$file")
           test "$blob" = 3cb0499d26671f434619b7d4fb72907022031d3f
           git -C canonical update-index --add --cacheinfo "100644,$blob,$file"
@@ -83,6 +101,7 @@ jobs:
           sha256sum --check result/proof.sha256
           printf 'canonical=%s\nformal=%s\nmathlib=%s\nworker_commit=%s\nclean_local_commit=%s\nproof_blob=%s\ncandidate_tree=%s\nfork_branch=%s\n' \
             "$CANONICAL" "$FORMAL" "$MATHLIB" "$GITHUB_SHA" "$clean" "$blob" "$VERIFIED_TREE" "$FORK_BRANCH" >result/revisions.txt
+          printf 'clean_fork=%s\n' "$FORK_HEAD" >>result/revisions.txt
           jq -e --arg target "$FORMAL" '.meta.upstreamCommit == $target' canonical/data/catalog.json >/dev/null
           code=0
           (cd canonical && python3 -I tools/lint.py "$file" data/catalog.json) >result/lint.json 2>result/lint.stderr || code=$?
