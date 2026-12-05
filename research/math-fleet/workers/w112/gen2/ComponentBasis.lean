@@ -188,4 +188,29 @@ theorem extension_iff_each_block {X : Family m} (hX : IsComplex X)
     rw [eq]
     exact basis i
 
+/-- Two missing ridges joined by an edge of their Johnson adjacency graph. -/
+def JohnsonEdge (X : Family m) (p : ℕ) (r s : Face m) : Prop :=
+  r∉X ∧ s∉X ∧ r.card=p+1 ∧ s.card=p+1 ∧ (r ∪ s).card≤p+2
+
+/-- The quotient identifies precisely the equivalence closure of missing-ridge
+adjacency. Faces outside the missing layer give singleton classes. -/
+abbrev JohnsonComponent (X : Family m) (p : ℕ) := Quot (JohnsonEdge X p)
+
+def componentOf (X : Family m) (p : ℕ) (s : Face m) : JohnsonComponent X p :=
+  Quot.mk (JohnsonEdge X p) s
+
+/-- Canonical specialization to the actual Johnson components of the missing
+ridge family, without supplying labels, a partition, or a coherence proof. -/
+theorem extension_iff_johnson_components {X : Family m} (hX : IsComplex X)
+    (dimX : HasDim X (p+1)) (ac : Acyclic X) :
+    (∃ Y : Family m, X ⊆ Y ∧ IsComplex Y ∧ HasDim Y (p+1) ∧ Acyclic Y ∧
+      ∀ s : Face m, s.card=p+1 → s∈Y) ↔
+    ∀ i : JohnsonComponent X p, ∃ J : Family m,
+      (∀ t∈J, t.card=p+2 ∧ t∉X ∧ column X p (componentOf X p) t=i) ∧
+      BlockBasis X J p (componentOf X p) i := by
+  classical
+  apply extension_iff_each_block hX dimX ac (componentOf X p)
+  intro r s hr hs dr ds adjacent
+  exact Quot.sound ⟨hr,hs,dr,ds,adjacent⟩
+
 end W112.ComponentBasis
