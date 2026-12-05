@@ -55,6 +55,35 @@ def make(canonical, fork, digest):
     return replace_once(source, 'name: w141-official-', 'name: w141-clean-fork-')
 
 
+def make_packed(record):
+    """Restore the exact clean Git objects when the fork transport is unavailable."""
+    base, head = record['base'], record['head']
+    tree, pack = record['tree'], record['pack_sha256']
+    if not re.fullmatch('[0-9a-f]{40}', tree) or not re.fullmatch('[0-9a-f]{64}', pack):
+        raise ValueError('invalid pack or tree digest')
+    source = make(base, head, record['proof_sha256'])
+    source = replace_once(source,
+        '            research/lefttosolve/oeis-a271648/checker',
+        '            research/math-fleet/workers/w141/publication\n'
+        '            research/lefttosolve/oeis-a271648/checker')
+    source = replace_once(source,
+        '          repository: tharunekam/open-math-agents\n          ref: ${{ env.FORK_HEAD }}',
+        '          repository: lefttosolve2/open-math-agents\n          ref: ${{ env.CANONICAL }}')
+    check_head = '          test "$(git -C candidate rev-parse HEAD)" = "$FORK_HEAD"'
+    unpack = f"""          pack=evidence/research/math-fleet/workers/w141/publication/verified-source.pack
+          printf '%s  %s\\n' {pack} "$pack" | sha256sum --check
+          test "$(git -C candidate rev-parse HEAD)" = "$CANONICAL"
+          git -C candidate cat-file -e "$CANONICAL^{{tree}}"
+          git -C candidate cat-file -e "$CANONICAL:proofs"
+          git -C candidate index-pack --stdin --fix-thin < "$pack"
+          test "$(git -C candidate rev-parse "$FORK_HEAD^{{tree}}")" = {tree}
+          git -C candidate switch -c w141-clean-submission "$FORK_HEAD"
+          printf '%s\\n' {tree} > result/submission-tree.txt
+          printf '%s\\n' {pack} > result/submission-pack-sha256.txt
+"""
+    return replace_once(source, check_head, unpack+check_head)
+
+
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)
     for param in ['canonical', 'fork_head', 'source_sha256']:
