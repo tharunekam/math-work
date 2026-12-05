@@ -1,0 +1,82 @@
+name: W102 marked native projection
+on:
+  push:
+    branches: ['research/math-fleet/w102']
+    paths: ['research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check/requests/marked-629360-v1.json']
+permissions:
+  contents: write
+concurrency:
+  group: w102-marked-629360-v1
+  cancel-in-progress: false
+jobs:
+  signed:
+    if: github.repository == 'tharunekam/math-work' && github.ref == 'refs/heads/research/math-fleet/w102'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      PIN: f3fd2ed0997c056722bb75c28106fb99d3a72a57
+      STUDY: research/lefttosolve/mo-460505/w102/bare-gluing/deeper/positive-323/nonvector-plane-1/conditional-39/native-host-check
+      WORKER: research/math-fleet/w102
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            research/lefttosolve/mo-460505/w102
+      - name: Validate the frozen request and isolate the proof inputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$PIN"
+          git show "HEAD:$STUDY/requests/marked-629360-v1.json" > "$RUNNER_TEMP/request.json"
+          python - "$RUNNER_TEMP/request.json" "$RUNNER_TEMP/ids" "$PIN" <<'PY'
+          import json,sys
+          from pathlib import Path
+          q=json.loads(Path(sys.argv[1]).read_bytes())
+          possible={62:{1379,1380,2748},1233:{1158,2525,2526,3893,3894},1528:{531,532,1899,1900,3267,3268}}
+          assert q["input_commit"]==sys.argv[3] and q["mask"]=="347fc295247830386d0f0f3ea5e92a7f22cf297d8a99a918ce48070072e23c2e"
+          pairs=[tuple(r) for r in q["unreserved_native_tables"]]
+          assert pairs==sorted(set(pairs)) and pairs and all(t in possible and k in possible[t] for t,k in pairs)
+          Path(sys.argv[2]).write_text("".join(f"{t} {k}\n" for t,k in pairs))
+          PY
+          git checkout --detach "$PIN"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Independently replay and durably save each signed native table
+        shell: bash
+        run: |
+          set -euo pipefail
+          science="$RUNNER_TEMP/marked-native-v1"
+          python "$STUDY/refine-marked-sums.py" "$science"
+          while read -r t k; do
+            path="$STUDY/marked-629360/table-$t-$k.json"
+            git fetch --no-tags --depth=1 origin "$WORKER"
+            if git show "FETCH_HEAD:$path" > "$RUNNER_TEMP/prior.json" 2>/dev/null; then
+              python - "$RUNNER_TEMP/prior.json" "$t" "$k" <<'PY'
+          import json,sys
+          d=json.load(open(sys.argv[1]))
+          assert d["signed_sum"]==int(sys.argv[2]) and d["native_id"]==int(sys.argv[3]) and d["mask_sha256"]=="347fc295247830386d0f0f3ea5e92a7f22cf297d8a99a918ce48070072e23c2e" and d["physical_sha256"] and d["status"] in {"EXCLUDED","NODE_LIMIT","CANDIDATE"}
+          PY
+              continue
+            fi
+            git checkout --detach --quiet "$PIN"
+            result="$RUNNER_TEMP/result-$t-$k.json"
+            python "$STUDY/refine-marked-sums.py" "$science" --sum "$t" --id "$k" --nodes 1500000 --output "$result"
+            done_write=
+            for attempt in $(seq 1 20); do
+              git fetch --no-tags --depth=1 origin "$WORKER"
+              git checkout --detach --quiet FETCH_HEAD
+              if test -f "$path"; then
+                cmp "$path" "$result"
+                done_write=yes
+                break
+              fi
+              mkdir -p "$(dirname "$path")"
+              cp "$result" "$path"
+              git add -- "$path"
+              git commit -m "mo-460505 w102: replay marked native table $k for D(1334)=$t under 629360-cell mask"
+              if git push origin "HEAD:refs/heads/$WORKER"; then done_write=yes; break; fi
+              sleep "$((attempt + RANDOM % 4))"
+            done
+            test "$done_write" = yes
+          done < "$RUNNER_TEMP/ids"
