@@ -54,7 +54,7 @@ def emit(arcs,mask,tree,idx):
         f'theorem bound : SortedBound {m} := by','  intro a b c d hab hbc hcd hd','  have eval : score '+str(m)+' a b c d = '+raw+' := by']
     for i in range(16):lines.append(f'    have e{i} : coefficient {m} {i} = {int(bool(m>>i&1))} := by rfl')
     lines.append('    simp only [score,'+','.join(f'e{i}' for i in range(16))+']')
-    lines.append('    <;> ring')
+    lines.append('    all_goals ring')
     lines.append('  rw [eval]')
     triples=list(product(range(4),repeat=3))
     def cxyz(i,j,k):
