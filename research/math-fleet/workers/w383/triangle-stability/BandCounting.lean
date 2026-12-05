@@ -110,7 +110,7 @@ private theorem clipped_span (x : Nat → Int → Bool) (t H : Nat) :
     · rw [Nat.min_eq_right (by omega : 2*t≤H),Nat.min_eq_right (by omega : 2*t≤H+1)]
       simp [clipped,show ¬H+1≤2*t by omega]
 
-private theorem clipped_le (x : Nat → Int → Bool) (t H : Nat) :
+theorem clipped_le (x : Nat → Int → Bool) (t H : Nat) :
     win (clipped x t) 0 H≤badRow x t := by
   let n:=min H (2*t)
   let f:=rowBad (x t)
