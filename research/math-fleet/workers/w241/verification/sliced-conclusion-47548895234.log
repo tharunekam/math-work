@@ -1,0 +1,559 @@
+﻿2026-12-05T22:04:09.6017448Z Current runner version: '2.338.2'
+2026-12-05T22:04:09.6042751Z ##[group]Runner Image Provisioner
+2026-12-05T22:04:09.6043622Z Hosted Compute Agent
+2026-12-05T22:04:09.6045922Z Version: 20261111.635
+2026-12-05T22:04:09.6046688Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T22:04:09.6047413Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T22:04:09.6048498Z Worker ID: {2e87f6c4-77a3-413e-9468-c5843eb69207}
+2026-12-05T22:04:09.6049215Z Region: westus3
+2026-12-05T22:04:09.6049744Z Cloud: Azure
+2026-12-05T22:04:09.6050399Z ##[endgroup]
+2026-12-05T22:04:09.6052113Z ##[group]VM Image
+2026-12-05T22:04:09.6052787Z - OS: Linux (x64)
+2026-12-05T22:04:09.6053369Z - Source: Docker
+2026-12-05T22:04:09.6053900Z - Name: ubuntu:24.04
+2026-12-05T22:04:09.6054506Z - Version: 20261129.67.1
+2026-12-05T22:04:09.6055081Z ##[endgroup]
+2026-12-05T22:04:09.6056245Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T22:04:09.6058662Z Actions: read
+2026-12-05T22:04:09.6059451Z Contents: read
+2026-12-05T22:04:09.6060186Z Metadata: read
+2026-12-05T22:04:09.6060844Z ##[endgroup]
+2026-12-05T22:04:09.6063072Z Secret source: Actions
+2026-12-05T22:04:09.6064125Z Cache mode: write
+2026-12-05T22:04:09.6064829Z Prepare workflow directory
+2026-12-05T22:04:09.6598068Z Prepare all required actions
+2026-12-05T22:04:09.6671451Z Getting action download info
+2026-12-05T22:04:10.1569845Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T22:04:10.3683753Z Download action repository 'actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093' (SHA:d3f86a106a0bac45b974a628896c90dbdf5c8093)
+2026-12-05T22:04:10.9899714Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T22:04:11.4546992Z Complete job name: conclude
+2026-12-05T22:04:11.5583354Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T22:04:11.5584484Z with:
+2026-12-05T22:04:11.5584973Z   persist-credentials: false
+2026-12-05T22:04:11.5585876Z   sparse-checkout: research/math-fleet/workers/w241/sharpness
+research/lefttosolve/oeis-a271648/checker
+
+2026-12-05T22:04:11.5586834Z   repository: tharunekam/math-work
+2026-12-05T22:04:11.5591191Z   token: ***
+2026-12-05T22:04:11.5591637Z   ssh-strict: true
+2026-12-05T22:04:11.5592066Z   ssh-user: git
+2026-12-05T22:04:11.5592481Z   clean: true
+2026-12-05T22:04:11.5592922Z   sparse-checkout-cone-mode: true
+2026-12-05T22:04:11.5593451Z   fetch-depth: 1
+2026-12-05T22:04:11.5593873Z   fetch-tags: false
+2026-12-05T22:04:11.5594309Z   show-progress: true
+2026-12-05T22:04:11.5594746Z   lfs: false
+2026-12-05T22:04:11.5595149Z   submodules: false
+2026-12-05T22:04:11.5595584Z   set-safe-directory: true
+2026-12-05T22:04:11.5596081Z   allow-unsafe-pr-checkout: false
+2026-12-05T22:04:11.5596881Z env:
+2026-12-05T22:04:11.5597353Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:11.5598220Z   UNIT: SlicedConclusion
+2026-12-05T22:04:11.5598699Z ##[endgroup]
+2026-12-05T22:04:11.9109743Z Syncing repository: tharunekam/math-work
+2026-12-05T22:04:11.9111552Z ##[group]Getting Git version info
+2026-12-05T22:04:11.9112299Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T22:04:11.9113312Z [command]/usr/bin/git version
+2026-12-05T22:04:11.9399428Z git version 2.56.1
+2026-12-05T22:04:11.9401315Z ##[endgroup]
+2026-12-05T22:04:11.9415639Z Temporarily overriding HOME='/home/runner/work/_temp/55ae851f-b5a3-4683-ae4e-487d30a791bb' before making global git config changes
+2026-12-05T22:04:11.9418699Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:04:11.9426899Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T22:04:11.9554814Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T22:04:11.9555974Z ##[group]Initializing the repository
+2026-12-05T22:04:11.9556675Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T22:04:11.9759059Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T22:04:11.9760080Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T22:04:11.9761029Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T22:04:11.9761767Z hint: call:
+2026-12-05T22:04:11.9762169Z hint:
+2026-12-05T22:04:11.9762687Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T22:04:11.9763304Z hint:
+2026-12-05T22:04:11.9763882Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T22:04:11.9764793Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T22:04:11.9765519Z hint:
+2026-12-05T22:04:11.9765932Z hint: 	git branch -m <name>
+2026-12-05T22:04:11.9766408Z hint:
+2026-12-05T22:04:11.9767046Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T22:04:11.9806918Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T22:04:11.9809205Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T22:04:11.9859722Z ##[endgroup]
+2026-12-05T22:04:11.9860602Z ##[group]Disabling automatic garbage collection
+2026-12-05T22:04:11.9868084Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T22:04:11.9900310Z ##[endgroup]
+2026-12-05T22:04:11.9901250Z ##[group]Setting up auth
+2026-12-05T22:04:11.9907224Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:11.9940104Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:12.9142715Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:12.9145373Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:12.9148072Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:12.9149941Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:12.9151863Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T22:04:12.9153560Z ##[endgroup]
+2026-12-05T22:04:12.9154250Z ##[group]Fetching the repository
+2026-12-05T22:04:12.9155779Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +bd674d63b4770eff70d0c19ec3d57fe1218c60e8:refs/remotes/origin/research/math-fleet/w241
+2026-12-05T22:04:12.9157405Z From https://github.com/tharunekam/math-work
+2026-12-05T22:04:12.9158510Z  * [new ref]         bd674d63b4770eff70d0c19ec3d57fe1218c60e8 -> origin/research/math-fleet/w241
+2026-12-05T22:04:12.9160107Z ##[endgroup]
+2026-12-05T22:04:12.9160821Z ##[group]Determining the checkout info
+2026-12-05T22:04:12.9161601Z ##[endgroup]
+2026-12-05T22:04:12.9162384Z ##[group]Setting up sparse checkout
+2026-12-05T22:04:12.9163422Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w241/sharpness research/lefttosolve/oeis-a271648/checker
+2026-12-05T22:04:12.9165214Z ##[endgroup]
+2026-12-05T22:04:12.9165878Z ##[group]Checking out the ref
+2026-12-05T22:04:12.9166831Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w241 refs/remotes/origin/research/math-fleet/w241
+2026-12-05T22:04:13.5464525Z Switched to a new branch 'research/math-fleet/w241'
+2026-12-05T22:04:13.5465507Z branch 'research/math-fleet/w241' set up to track 'origin/research/math-fleet/w241'.
+2026-12-05T22:04:13.5467302Z ##[endgroup]
+2026-12-05T22:04:13.5468622Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T22:04:13.5469425Z bd674d63b4770eff70d0c19ec3d57fe1218c60e8
+2026-12-05T22:04:13.5470783Z ##[group]Removing auth
+2026-12-05T22:04:13.5471461Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:04:13.5473514Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:04:13.5475693Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:04:13.5476623Z http.https://github.com/.extraheader
+2026-12-05T22:04:13.5478241Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T22:04:13.5480798Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:04:13.5483081Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:04:13.5484857Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:04:13.5486646Z ##[endgroup]
+2026-12-05T22:04:13.5645470Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:13.5646308Z with:
+2026-12-05T22:04:13.5646870Z   name: w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:13.5647951Z   run-id: 47529491823
+2026-12-05T22:04:13.5653423Z   github-token: ***
+2026-12-05T22:04:13.5653911Z   path: build
+2026-12-05T22:04:13.5654332Z   merge-multiple: false
+2026-12-05T22:04:13.5654816Z   repository: tharunekam/math-work
+2026-12-05T22:04:13.5655324Z env:
+2026-12-05T22:04:13.5655757Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:13.5656326Z   UNIT: SlicedConclusion
+2026-12-05T22:04:13.5656807Z ##[endgroup]
+2026-12-05T22:04:14.0829816Z (node:489) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:14.0831109Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:14.0832265Z Downloading single artifact
+2026-12-05T22:04:14.8271147Z (node:489) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:14.8774142Z Preparing to download the following artifacts:
+2026-12-05T22:04:14.8777064Z - w241-bounded-base-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15937071074, Size: 9895822, Expected Digest: sha256:ad90338ff1e3c746043584606c28298ed5ec922730d0087d45ea0b25616ac192)
+2026-12-05T22:04:14.8829002Z Downloading artifact '15937071074' from 'tharunekam/math-work'
+2026-12-05T22:04:15.2963708Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-6e69f894-65dd-5274-99ce-078e2f18253a/artifacts/5bad1b9371f1898b2ce0413f637600ec57581155cac6c85b4095bfe04e664fba.zip
+2026-12-05T22:04:15.2967093Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:15.6003358Z (node:489) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:16.6411420Z SHA256 digest of downloaded artifact is ad90338ff1e3c746043584606c28298ed5ec922730d0087d45ea0b25616ac192
+2026-12-05T22:04:16.6415684Z Artifact download completed successfully.
+2026-12-05T22:04:16.6419268Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:16.6429013Z Download artifact has finished successfully
+2026-12-05T22:04:16.6591533Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:16.6592559Z with:
+2026-12-05T22:04:16.6593290Z   name: w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:16.6594210Z   run-id: 47529491823
+2026-12-05T22:04:16.6599205Z   github-token: ***
+2026-12-05T22:04:16.6599674Z   path: build
+2026-12-05T22:04:16.6600117Z   merge-multiple: false
+2026-12-05T22:04:16.6600621Z   repository: tharunekam/math-work
+2026-12-05T22:04:16.6601147Z env:
+2026-12-05T22:04:16.6601590Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:16.6602180Z   UNIT: SlicedConclusion
+2026-12-05T22:04:16.6602666Z ##[endgroup]
+2026-12-05T22:04:16.8756069Z Downloading single artifact
+2026-12-05T22:04:16.8877961Z (node:502) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:16.8880079Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:16.9251303Z (node:502) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:17.2572185Z Preparing to download the following artifacts:
+2026-12-05T22:04:17.2579125Z - w241-bounded-block-0-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15937955414, Size: 51672, Expected Digest: sha256:6e3bb3cba65741cfd4b8aa9422f2432de55a8901ed3397853fdd7b41baecaed7)
+2026-12-05T22:04:17.2633485Z Downloading artifact '15937955414' from 'tharunekam/math-work'
+2026-12-05T22:04:17.6330403Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-4b65dd86-3708-5216-aa31-3402cf599f2b/artifacts/d4cbd8702efce6cf0a166eccd51dd2b05df7f811abeb6c708d0a173c3d63cdb8.zip
+2026-12-05T22:04:17.6335983Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:17.8807259Z (node:502) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:17.9870942Z SHA256 digest of downloaded artifact is 6e3bb3cba65741cfd4b8aa9422f2432de55a8901ed3397853fdd7b41baecaed7
+2026-12-05T22:04:17.9876452Z Artifact download completed successfully.
+2026-12-05T22:04:17.9880770Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:17.9890643Z Download artifact has finished successfully
+2026-12-05T22:04:18.0132427Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:18.0134114Z with:
+2026-12-05T22:04:18.0135277Z   name: w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:18.0136797Z   run-id: 47529491823
+2026-12-05T22:04:18.0148053Z   github-token: ***
+2026-12-05T22:04:18.0148934Z   path: build
+2026-12-05T22:04:18.0149749Z   merge-multiple: false
+2026-12-05T22:04:18.0150696Z   repository: tharunekam/math-work
+2026-12-05T22:04:18.0151698Z env:
+2026-12-05T22:04:18.0152487Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:18.0153619Z   UNIT: SlicedConclusion
+2026-12-05T22:04:18.0154477Z ##[endgroup]
+2026-12-05T22:04:18.1970250Z Downloading single artifact
+2026-12-05T22:04:18.2247267Z (node:514) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:18.2250505Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:18.2450234Z (node:514) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:18.6189384Z Preparing to download the following artifacts:
+2026-12-05T22:04:18.6195710Z - w241-bounded-block-1-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939230274, Size: 51712, Expected Digest: sha256:85bf3e8fbabbe3802308f86038663ea6695769bebb5a8d69d68c6fb7c727db45)
+2026-12-05T22:04:18.6250029Z Downloading artifact '15939230274' from 'tharunekam/math-work'
+2026-12-05T22:04:18.9682064Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-2900bf36-3cae-562c-8948-f4de9df5c9d9/artifacts/16eed3f754ba4377f56478a511cfd1df56983bcea4a26f624470c2799d7cbdff.zip
+2026-12-05T22:04:18.9687036Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:19.2014756Z (node:514) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:19.2678508Z SHA256 digest of downloaded artifact is 85bf3e8fbabbe3802308f86038663ea6695769bebb5a8d69d68c6fb7c727db45
+2026-12-05T22:04:19.2683821Z Artifact download completed successfully.
+2026-12-05T22:04:19.2689311Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:19.2698601Z Download artifact has finished successfully
+2026-12-05T22:04:19.2901827Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:19.2903319Z with:
+2026-12-05T22:04:19.2904358Z   name: w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:19.2906250Z   run-id: 47529491823
+2026-12-05T22:04:19.2916080Z   github-token: ***
+2026-12-05T22:04:19.2916867Z   path: build
+2026-12-05T22:04:19.2917798Z   merge-multiple: false
+2026-12-05T22:04:19.2918660Z   repository: tharunekam/math-work
+2026-12-05T22:04:19.2919543Z env:
+2026-12-05T22:04:19.2920263Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:19.2921270Z   UNIT: SlicedConclusion
+2026-12-05T22:04:19.2922068Z ##[endgroup]
+2026-12-05T22:04:19.4713031Z Downloading single artifact
+2026-12-05T22:04:19.4807854Z (node:526) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:19.4810456Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:19.5036543Z (node:526) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:19.8498840Z Preparing to download the following artifacts:
+2026-12-05T22:04:19.8503508Z - w241-bounded-block-2-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939128112, Size: 41260, Expected Digest: sha256:dc19b5007db2904b3cdd1986f9fce66a3031a50d11494b25dc7dfc17018425e6)
+2026-12-05T22:04:19.8553169Z Downloading artifact '15939128112' from 'tharunekam/math-work'
+2026-12-05T22:04:20.2640068Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-d58763e5-9010-502b-81e7-1d2e264e5e02/artifacts/69af7541f785dffc48f5465f5915e28be1e3533a491d2375203ae8470f020f4a.zip
+2026-12-05T22:04:20.2641917Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:20.4854608Z (node:526) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:20.5483048Z SHA256 digest of downloaded artifact is dc19b5007db2904b3cdd1986f9fce66a3031a50d11494b25dc7dfc17018425e6
+2026-12-05T22:04:20.5485568Z Artifact download completed successfully.
+2026-12-05T22:04:20.5487203Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:20.5494346Z Download artifact has finished successfully
+2026-12-05T22:04:20.5645854Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:20.5646771Z with:
+2026-12-05T22:04:20.5647864Z   name: w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:20.5648717Z   run-id: 47529491823
+2026-12-05T22:04:20.5652186Z   github-token: ***
+2026-12-05T22:04:20.5652791Z   path: build
+2026-12-05T22:04:20.5653376Z   merge-multiple: false
+2026-12-05T22:04:20.5654010Z   repository: tharunekam/math-work
+2026-12-05T22:04:20.5654844Z env:
+2026-12-05T22:04:20.5655446Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:20.5656142Z   UNIT: SlicedConclusion
+2026-12-05T22:04:20.5656763Z ##[endgroup]
+2026-12-05T22:04:20.7607222Z Downloading single artifact
+2026-12-05T22:04:20.7773140Z (node:538) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:20.7774685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:20.7999630Z (node:538) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:21.2249737Z Preparing to download the following artifacts:
+2026-12-05T22:04:21.2254126Z - w241-bounded-block-3-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15939374701, Size: 33988, Expected Digest: sha256:41a6f1e194278a34a7c5c901bc50c29e978676f144be34b18084fb4c95452483)
+2026-12-05T22:04:21.2308012Z Downloading artifact '15939374701' from 'tharunekam/math-work'
+2026-12-05T22:04:21.5228753Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-14b734de-a0e2-5abb-acfc-47dc4fd703c5/artifacts/298768178cd7ace7175af70d11cc9a24c869786b6bdaba4529d085dfc79264ac.zip
+2026-12-05T22:04:21.5232245Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:21.7561800Z (node:538) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:21.8112030Z SHA256 digest of downloaded artifact is 41a6f1e194278a34a7c5c901bc50c29e978676f144be34b18084fb4c95452483
+2026-12-05T22:04:21.8116265Z Artifact download completed successfully.
+2026-12-05T22:04:21.8120025Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:21.8128753Z Download artifact has finished successfully
+2026-12-05T22:04:21.8284152Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:21.8285007Z with:
+2026-12-05T22:04:21.8285693Z   name: w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:21.8286482Z   run-id: 47529491823
+2026-12-05T22:04:21.8290229Z   github-token: ***
+2026-12-05T22:04:21.8290817Z   path: build
+2026-12-05T22:04:21.8291371Z   merge-multiple: false
+2026-12-05T22:04:21.8291982Z   repository: tharunekam/math-work
+2026-12-05T22:04:21.8292597Z env:
+2026-12-05T22:04:21.8293151Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:21.8300899Z   UNIT: SlicedConclusion
+2026-12-05T22:04:21.8301516Z ##[endgroup]
+2026-12-05T22:04:22.0266714Z Downloading single artifact
+2026-12-05T22:04:22.0371546Z (node:551) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:22.0373044Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:22.0609194Z (node:551) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:22.4056055Z Preparing to download the following artifacts:
+2026-12-05T22:04:22.4060783Z - w241-bounded-block-4-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15940112726, Size: 34088, Expected Digest: sha256:d09fc526708334cab3f97b9c81cee013a3f7f2370d1f6c86ac6cb8f86c2c0bc4)
+2026-12-05T22:04:22.4111887Z Downloading artifact '15940112726' from 'tharunekam/math-work'
+2026-12-05T22:04:22.8110888Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-ea255173-f3e9-548c-a403-baf89ff983d9/artifacts/3dc07e17195b99abe3eb071cce2d2175c357e098a1c0512058979eddde93cbab.zip
+2026-12-05T22:04:22.8113026Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:23.0390950Z (node:551) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:23.1026394Z SHA256 digest of downloaded artifact is d09fc526708334cab3f97b9c81cee013a3f7f2370d1f6c86ac6cb8f86c2c0bc4
+2026-12-05T22:04:23.1031146Z Artifact download completed successfully.
+2026-12-05T22:04:23.1034437Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:23.1043218Z Download artifact has finished successfully
+2026-12-05T22:04:23.1201519Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:23.1202357Z with:
+2026-12-05T22:04:23.1203640Z   name: w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:23.1204412Z   run-id: 47529491823
+2026-12-05T22:04:23.1209958Z   github-token: ***
+2026-12-05T22:04:23.1210557Z   path: build
+2026-12-05T22:04:23.1211129Z   merge-multiple: false
+2026-12-05T22:04:23.1211725Z   repository: tharunekam/math-work
+2026-12-05T22:04:23.1212314Z env:
+2026-12-05T22:04:23.1212880Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:23.1213512Z   UNIT: SlicedConclusion
+2026-12-05T22:04:23.1214071Z ##[endgroup]
+2026-12-05T22:04:23.3276069Z Downloading single artifact
+2026-12-05T22:04:23.3401633Z (node:564) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:23.3403121Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:23.3636600Z (node:564) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:23.7054631Z Preparing to download the following artifacts:
+2026-12-05T22:04:23.7059414Z - w241-bounded-block-5-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941301028, Size: 34120, Expected Digest: sha256:7748336c117e8301d0c6b126e643ebc683961c0e9b65cc4fb882d452cdef4a16)
+2026-12-05T22:04:23.7110466Z Downloading artifact '15941301028' from 'tharunekam/math-work'
+2026-12-05T22:04:24.0041310Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-e7786c0a-56b8-5908-8e37-36c13201df0e/artifacts/1a5bd699a4ab5d23c511500ea5d404c7def7f0a2d5e64259ba00efe9d6d69ca2.zip
+2026-12-05T22:04:24.0044380Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:24.2343297Z (node:564) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:24.2889130Z SHA256 digest of downloaded artifact is 7748336c117e8301d0c6b126e643ebc683961c0e9b65cc4fb882d452cdef4a16
+2026-12-05T22:04:24.2893266Z Artifact download completed successfully.
+2026-12-05T22:04:24.2896580Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:24.2905322Z Download artifact has finished successfully
+2026-12-05T22:04:24.3053968Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:24.3054776Z with:
+2026-12-05T22:04:24.3055426Z   name: w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:24.3056158Z   run-id: 47529491823
+2026-12-05T22:04:24.3059867Z   github-token: ***
+2026-12-05T22:04:24.3060412Z   path: build
+2026-12-05T22:04:24.3060944Z   merge-multiple: false
+2026-12-05T22:04:24.3061526Z   repository: tharunekam/math-work
+2026-12-05T22:04:24.3062094Z env:
+2026-12-05T22:04:24.3062610Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:24.3063224Z   UNIT: SlicedConclusion
+2026-12-05T22:04:24.3063767Z ##[endgroup]
+2026-12-05T22:04:24.4896480Z Downloading single artifact
+2026-12-05T22:04:24.5002830Z (node:576) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:24.5004691Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:24.5398537Z (node:576) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:24.8842534Z Preparing to download the following artifacts:
+2026-12-05T22:04:24.8846916Z - w241-bounded-block-6-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941422530, Size: 34073, Expected Digest: sha256:4de8c4a52dbb389c23eb3546143e981bbee5961bd4f72ade542b7544fea02d38)
+2026-12-05T22:04:24.8899066Z Downloading artifact '15941422530' from 'tharunekam/math-work'
+2026-12-05T22:04:25.2922725Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-20a18ad2-87c1-5073-9e86-80557705da2e/artifacts/843cad13282ae46caf0adecded19f33fff3ff606a6ac4fe7a334ebf2d4bd1daa.zip
+2026-12-05T22:04:25.2924780Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:25.5156202Z (node:576) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:25.5733581Z SHA256 digest of downloaded artifact is 4de8c4a52dbb389c23eb3546143e981bbee5961bd4f72ade542b7544fea02d38
+2026-12-05T22:04:25.5738249Z Artifact download completed successfully.
+2026-12-05T22:04:25.5741518Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:25.5750331Z Download artifact has finished successfully
+2026-12-05T22:04:25.5920178Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:25.5921069Z with:
+2026-12-05T22:04:25.5921760Z   name: w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:25.5922491Z   run-id: 47529491823
+2026-12-05T22:04:25.5925790Z   github-token: ***
+2026-12-05T22:04:25.5926325Z   path: build
+2026-12-05T22:04:25.5926847Z   merge-multiple: false
+2026-12-05T22:04:25.5927429Z   repository: tharunekam/math-work
+2026-12-05T22:04:25.5928323Z env:
+2026-12-05T22:04:25.5928872Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:25.5929494Z   UNIT: SlicedConclusion
+2026-12-05T22:04:25.5931024Z ##[endgroup]
+2026-12-05T22:04:25.7679594Z Downloading single artifact
+2026-12-05T22:04:25.7786111Z (node:588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:25.7787871Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:25.8009183Z (node:588) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:26.1528801Z Preparing to download the following artifacts:
+2026-12-05T22:04:26.1533315Z - w241-bounded-block-7-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15941823575, Size: 25768, Expected Digest: sha256:a4dff2d660a4e745755fa54a6c607d5a15f668509136464031dd8b700acbf0d5)
+2026-12-05T22:04:26.1608471Z Downloading artifact '15941823575' from 'tharunekam/math-work'
+2026-12-05T22:04:26.5498281Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-97a57502-6016-5757-8bf3-3bb0be87c7aa/artifacts/2d72431d4edd5d8cf002354322cf65bcf74e5c87ad1ffaac51648e5d6078e7e8.zip
+2026-12-05T22:04:26.5500396Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:26.7716168Z (node:588) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:26.8307363Z SHA256 digest of downloaded artifact is a4dff2d660a4e745755fa54a6c607d5a15f668509136464031dd8b700acbf0d5
+2026-12-05T22:04:26.8313681Z Artifact download completed successfully.
+2026-12-05T22:04:26.8318315Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:26.8337400Z Download artifact has finished successfully
+2026-12-05T22:04:26.8630597Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:26.8632217Z with:
+2026-12-05T22:04:26.8633574Z   name: w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:26.8635080Z   run-id: 47529491823
+2026-12-05T22:04:26.8643086Z   github-token: ***
+2026-12-05T22:04:26.8643786Z   path: build
+2026-12-05T22:04:26.8644401Z   merge-multiple: false
+2026-12-05T22:04:26.8645859Z   repository: tharunekam/math-work
+2026-12-05T22:04:26.8646536Z env:
+2026-12-05T22:04:26.8648057Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:26.8649446Z   UNIT: SlicedConclusion
+2026-12-05T22:04:26.8650041Z ##[endgroup]
+2026-12-05T22:04:27.0751316Z Downloading single artifact
+2026-12-05T22:04:27.0866976Z (node:600) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:27.0868787Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:27.1239050Z (node:600) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:27.4807951Z Preparing to download the following artifacts:
+2026-12-05T22:04:27.4812577Z - w241-bounded-block-9-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15944326803, Size: 17043, Expected Digest: sha256:bf11fc72ed504895d70d795cd75e3292f44c0a939fada7beb413100904acfccb)
+2026-12-05T22:04:27.4885044Z Downloading artifact '15944326803' from 'tharunekam/math-work'
+2026-12-05T22:04:27.8183680Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-ba6f2271-9989-558d-a453-4118a405fab3/artifacts/c1b7cb18bda219e327ce499507069f4ef15ab89912d90b18ef505f3d98c12f61.zip
+2026-12-05T22:04:27.8186800Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:28.0403842Z (node:600) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:28.0481027Z SHA256 digest of downloaded artifact is bf11fc72ed504895d70d795cd75e3292f44c0a939fada7beb413100904acfccb
+2026-12-05T22:04:28.0485084Z Artifact download completed successfully.
+2026-12-05T22:04:28.0488724Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:28.0496867Z Download artifact has finished successfully
+2026-12-05T22:04:28.0652750Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:28.0653542Z with:
+2026-12-05T22:04:28.0654191Z   name: w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169
+2026-12-05T22:04:28.0675499Z   run-id: 47529491823
+2026-12-05T22:04:28.0684482Z   github-token: ***
+2026-12-05T22:04:28.0685151Z   path: build
+2026-12-05T22:04:28.0685755Z   merge-multiple: false
+2026-12-05T22:04:28.0686406Z   repository: tharunekam/math-work
+2026-12-05T22:04:28.0687041Z env:
+2026-12-05T22:04:28.0687871Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:28.0688574Z   UNIT: SlicedConclusion
+2026-12-05T22:04:28.0689208Z ##[endgroup]
+2026-12-05T22:04:28.2905409Z Downloading single artifact
+2026-12-05T22:04:28.3058376Z (node:612) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:28.3059777Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:28.3455623Z (node:612) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:04:28.7050927Z Preparing to download the following artifacts:
+2026-12-05T22:04:28.7058802Z - w241-bounded-block-10-b7dde29f7319a7658c94ff7d8fe452402436f169 (ID: 15944985111, Size: 34797, Expected Digest: sha256:2c49c4ece5e302807ecd4f1dc438f4907c4119d0464e89fc51ad9a6dcf12bdcc)
+2026-12-05T22:04:28.7111493Z Downloading artifact '15944985111' from 'tharunekam/math-work'
+2026-12-05T22:04:29.0957048Z Redirecting to blob download url: https://productionresultssa1.blob.core.windows.net/actions-results/f90edbb2-98cf-8b7a-bfc3-b2f20f0c5301/workflow-job-run-af57b9bf-be11-519c-9aa7-92b3b1e12798/artifacts/a4681bb03b29ff998d081f854115e9fa78047098da0650de79b79ce7903f7256.zip
+2026-12-05T22:04:29.0959339Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:29.3189906Z (node:612) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:29.3735729Z SHA256 digest of downloaded artifact is 2c49c4ece5e302807ecd4f1dc438f4907c4119d0464e89fc51ad9a6dcf12bdcc
+2026-12-05T22:04:29.3740267Z Artifact download completed successfully.
+2026-12-05T22:04:29.3743424Z Total of 1 artifact(s) downloaded
+2026-12-05T22:04:29.3752000Z Download artifact has finished successfully
+2026-12-05T22:04:29.3926517Z ##[group]Run actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+2026-12-05T22:04:29.3927320Z with:
+2026-12-05T22:04:29.3928270Z   pattern: w241-sliced-*-bd674d63b4770eff70d0c19ec3d57fe1218c60e8
+2026-12-05T22:04:29.3928980Z   merge-multiple: true
+2026-12-05T22:04:29.3929505Z   path: build
+2026-12-05T22:04:29.3930054Z   repository: tharunekam/math-work
+2026-12-05T22:04:29.3930634Z   run-id: 47548895234
+2026-12-05T22:04:29.3931137Z env:
+2026-12-05T22:04:29.3931824Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:29.3996576Z   UNIT: SlicedConclusion
+2026-12-05T22:04:29.3997201Z ##[endgroup]
+2026-12-05T22:04:29.5971133Z (node:624) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:04:29.5972494Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:04:29.8575499Z Found 14 artifact(s)
+2026-12-05T22:04:29.8679550Z Filtering artifacts by pattern 'w241-sliced-*-bd674d63b4770eff70d0c19ec3d57fe1218c60e8'
+2026-12-05T22:04:29.8681345Z Preparing to download the following artifacts:
+2026-12-05T22:04:29.8682831Z - w241-sliced-GeometricBlock03Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15948631053, Size: 11087, Expected Digest: sha256:ca11d1a23d93f7fba3a34911c571e4ae5e3fa4e91cb19a44b17befa26af1cefb)
+2026-12-05T22:04:29.8684919Z - w241-sliced-GeometricBlock03Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15948299273, Size: 11093, Expected Digest: sha256:fd181cc755eaebaa626efc18aeb322dcaefcb2e2411bdda39adc9cf8e747752a)
+2026-12-05T22:04:29.8686951Z - w241-sliced-GeometricBlock01Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946868585, Size: 11090, Expected Digest: sha256:b4c32043b0e0e12f298feb1c4878c1f1f573633c2e7d774ce0177bcda12ed468)
+2026-12-05T22:04:29.8689206Z - w241-sliced-GeometricBlock00Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946252280, Size: 10996, Expected Digest: sha256:7dc1811056052f78fd6ad6969c8f378e251bd2fd1c8a426a6243b7a3dc1bf572)
+2026-12-05T22:04:29.8691373Z - w241-sliced-GeometricBlock00Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15946004491, Size: 11075, Expected Digest: sha256:e07aad9900d812ce217bae1aac32f6c1323b87b9ae25c77b8fbe94b2ef503ec1)
+2026-12-05T22:04:29.8712328Z - w241-sliced-PropagationBlock11Part2-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945975889, Size: 7258, Expected Digest: sha256:6680de11f77be0447aaebe54fe1675ae401bc1d2bb5630aa17b0b81c904e4de0)
+2026-12-05T22:04:29.8714432Z - w241-sliced-GeometricBlock01Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945854299, Size: 11054, Expected Digest: sha256:f6960901e665c8cf7f93c56b3e2257f4d7f49d346ef5e67d61122523a85cabc1)
+2026-12-05T22:04:29.8882437Z - w241-sliced-PropagationBlock11Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945495884, Size: 7269, Expected Digest: sha256:64ecdbf154073665a49122b392ed2958dad9d347efdd93722ba7d025d95bdd56)
+2026-12-05T22:04:29.8884630Z - w241-sliced-PropagationBlock08Part2-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945270544, Size: 7287, Expected Digest: sha256:25be9d2df9a92ca2d5f900633b81aee09f4882ea0376c9e1fbb00e8e3fdf8b84)
+2026-12-05T22:04:29.8886710Z - w241-sliced-PropagationBlock11Part3-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945203708, Size: 7263, Expected Digest: sha256:666afab941701073b3039c645569d2fd0a271ba371da6229f1bb18fc2b1522ba)
+2026-12-05T22:04:29.8889003Z - w241-sliced-PropagationBlock11Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945046020, Size: 7286, Expected Digest: sha256:908572c8afbac81e9761a94ebd7461f9d0242432badfc16c527bc4a55a8b358b)
+2026-12-05T22:04:29.8914912Z - w241-sliced-PropagationBlock08Part1-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15945016759, Size: 7285, Expected Digest: sha256:838ee6bda0cc1c2b72b0646f9d0770c42f17503823fe6f766979978995093842)
+2026-12-05T22:04:29.8924067Z - w241-sliced-PropagationBlock08Part0-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15944148781, Size: 7273, Expected Digest: sha256:1c277579820bb2d837a0abfa041f791f7ac4910ded6f572480312a16f6ebc379)
+2026-12-05T22:04:29.8926243Z - w241-sliced-PropagationBlock08Part3-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 (ID: 15944103818, Size: 7284, Expected Digest: sha256:1c2aded33e5ac9d15e1bd9b0358deb961110b46f1878ad091677709b01f98986)
+2026-12-05T22:04:30.1282956Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-ec8212b0-6725-58cc-994f-ffb24fbb136c/artifacts/812135da574a39230956f8484a0328d6973a68bd8c21be033e247236c8d61afa.zip
+2026-12-05T22:04:30.1288567Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.2831002Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-a26f141e-ccea-5600-84c2-0ee98923fb50/artifacts/4beb240bb5ea0174a77a87839a87e43e8d88951a043fc10f4325c8300adad726.zip
+2026-12-05T22:04:30.2835404Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.2902040Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-7714a3d8-8d9d-5363-a249-920084d5c8c9/artifacts/fa9d0b2c72072f8668c7e47e64a3f37ad1e36a1b80cd5afbbcd529f7a1ad9ec9.zip
+2026-12-05T22:04:30.2905793Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3035689Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-edb26893-afac-5c1e-8008-a9034b0ada15/artifacts/29debb673827207f1d4baaa7736ac104cd4aad5e017522290ca12262fc603523.zip
+2026-12-05T22:04:30.3039260Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3080635Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-73267366-50fc-57cf-b60f-48b7d5d760f8/artifacts/7e4d2ba3fad9de0f9c4ceadc77d9234af0126fbba20f13471d0f8b876865746c.zip
+2026-12-05T22:04:30.3083469Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3129982Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-6cd53fc9-a0fb-596c-8b51-f0d68db6a66a/artifacts/228b1183d1450f52286ae98e7b42c3993a2fd590671f442682ea7b8312fdfff5.zip
+2026-12-05T22:04:30.3132970Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3167864Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-6080e8d6-fa6b-514c-950a-ffb8424b055f/artifacts/4015732ce42fe97f4ccfb1a5a7450d3b20255f4ecfe37bc302592b3890fa94f6.zip
+2026-12-05T22:04:30.3170894Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3197012Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-ee08f2b9-bc57-59ff-902a-58d3a2c60f7d/artifacts/91b91b25566ac6cbace22e28216e2d425d0ca3709c6e2ef1906e4b26c7876738.zip
+2026-12-05T22:04:30.3200306Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3228856Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-2cea21cd-8a3a-5843-95f6-7350431f6223/artifacts/16628596038e04ec60ad48d835aac55964f690cb31169e56f47d256a32bdf82f.zip
+2026-12-05T22:04:30.3231900Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3258888Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-3c20ad91-4b49-5533-ae28-b571c428b23c/artifacts/ae2d8407d7d18a540044bbc73fedfeb54db9d48daaa7342a1a578bfb5fefd5fa.zip
+2026-12-05T22:04:30.3262036Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3289261Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-13080fa7-3dc5-5794-83c6-5ab33083729b/artifacts/8afc5a3ff83015ef411b933d295fa240eb5be2029693126a8e75ff3a556853db.zip
+2026-12-05T22:04:30.3293312Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3322293Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-176579a6-03cb-595b-9aba-9f300126bc09/artifacts/3b98eaf14cfccd7678acc7b23eef5f7c9723065c4965a2583f8592f4f2122a9e.zip
+2026-12-05T22:04:30.3326108Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3381149Z (node:624) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-05T22:04:30.3438393Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-3b4be382-686b-5376-a02a-a952ad6f5d53/artifacts/f9d33d6273a2bb538c9bba83a68b4c859dcb8ac76ea72edbfa586aec47cc57e9.zip
+2026-12-05T22:04:30.3443173Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3526532Z Redirecting to blob download url: https://productionresultssa9.blob.core.windows.net/actions-results/926d3ca9-ef2e-85f3-82e2-5496a763c213/workflow-job-run-0489e277-d094-5e5f-b278-d93dbd62cdc7/artifacts/b680092554196c669e1d437bc543853f9e90c07d053d472cec4d9ce2c80e8a7f.zip
+2026-12-05T22:04:30.3531595Z Starting download of artifact to: /home/runner/work/math-work/math-work/build
+2026-12-05T22:04:30.3576852Z SHA256 digest of downloaded artifact is ca11d1a23d93f7fba3a34911c571e4ae5e3fa4e91cb19a44b17befa26af1cefb
+2026-12-05T22:04:30.3581423Z Artifact download completed successfully.
+2026-12-05T22:04:30.4059431Z SHA256 digest of downloaded artifact is 1c277579820bb2d837a0abfa041f791f7ac4910ded6f572480312a16f6ebc379
+2026-12-05T22:04:30.4063634Z Artifact download completed successfully.
+2026-12-05T22:04:30.5054061Z SHA256 digest of downloaded artifact is 7dc1811056052f78fd6ad6969c8f378e251bd2fd1c8a426a6243b7a3dc1bf572
+2026-12-05T22:04:30.5058661Z Artifact download completed successfully.
+2026-12-05T22:04:30.5156196Z SHA256 digest of downloaded artifact is f6960901e665c8cf7f93c56b3e2257f4d7f49d346ef5e67d61122523a85cabc1
+2026-12-05T22:04:30.5160495Z Artifact download completed successfully.
+2026-12-05T22:04:30.5165164Z SHA256 digest of downloaded artifact is 6680de11f77be0447aaebe54fe1675ae401bc1d2bb5630aa17b0b81c904e4de0
+2026-12-05T22:04:30.5169397Z Artifact download completed successfully.
+2026-12-05T22:04:30.5240727Z SHA256 digest of downloaded artifact is e07aad9900d812ce217bae1aac32f6c1323b87b9ae25c77b8fbe94b2ef503ec1
+2026-12-05T22:04:30.5244594Z Artifact download completed successfully.
+2026-12-05T22:04:30.5329479Z SHA256 digest of downloaded artifact is 1c2aded33e5ac9d15e1bd9b0358deb961110b46f1878ad091677709b01f98986
+2026-12-05T22:04:30.5333691Z Artifact download completed successfully.
+2026-12-05T22:04:30.5338434Z SHA256 digest of downloaded artifact is 838ee6bda0cc1c2b72b0646f9d0770c42f17503823fe6f766979978995093842
+2026-12-05T22:04:30.5342169Z Artifact download completed successfully.
+2026-12-05T22:04:30.5387385Z SHA256 digest of downloaded artifact is 666afab941701073b3039c645569d2fd0a271ba371da6229f1bb18fc2b1522ba
+2026-12-05T22:04:30.5392248Z Artifact download completed successfully.
+2026-12-05T22:04:30.5400737Z SHA256 digest of downloaded artifact is 64ecdbf154073665a49122b392ed2958dad9d347efdd93722ba7d025d95bdd56
+2026-12-05T22:04:30.5404674Z Artifact download completed successfully.
+2026-12-05T22:04:30.5436183Z SHA256 digest of downloaded artifact is 25be9d2df9a92ca2d5f900633b81aee09f4882ea0376c9e1fbb00e8e3fdf8b84
+2026-12-05T22:04:30.5440440Z Artifact download completed successfully.
+2026-12-05T22:04:30.5464757Z SHA256 digest of downloaded artifact is fd181cc755eaebaa626efc18aeb322dcaefcb2e2411bdda39adc9cf8e747752a
+2026-12-05T22:04:30.5468932Z Artifact download completed successfully.
+2026-12-05T22:04:30.5473476Z SHA256 digest of downloaded artifact is b4c32043b0e0e12f298feb1c4878c1f1f573633c2e7d774ce0177bcda12ed468
+2026-12-05T22:04:30.5477164Z Artifact download completed successfully.
+2026-12-05T22:04:30.5622156Z SHA256 digest of downloaded artifact is 908572c8afbac81e9761a94ebd7461f9d0242432badfc16c527bc4a55a8b358b
+2026-12-05T22:04:30.5625839Z Artifact download completed successfully.
+2026-12-05T22:04:30.5629486Z Total of 14 artifact(s) downloaded
+2026-12-05T22:04:30.5638962Z Download artifact has finished successfully
+2026-12-05T22:04:30.5803937Z ##[group]Run set -euo pipefail
+2026-12-05T22:04:30.5804967Z [36;1mset -euo pipefail[0m
+2026-12-05T22:04:30.5806033Z [36;1minstaller=research/lefttosolve/oeis-a271648/checker/elan-init.sh[0m
+2026-12-05T22:04:30.5807477Z [36;1mprintf '%s  %s\n' a620ff1641616222c8d37c54845492004bb84d6877cdbc944dd65c1aa685bf53 "$installer" | sha256sum --check[0m
+2026-12-05T22:04:30.5809289Z [36;1mbash "$installer" -y --no-modify-path --default-toolchain none[0m
+2026-12-05T22:04:30.5810374Z [36;1mexport PATH="$HOME/.elan/bin:$PATH"[0m
+2026-12-05T22:04:30.5811386Z [36;1melan toolchain install leanprover/lean4:v4.33.1[0m
+2026-12-05T22:04:30.5812489Z [36;1mpython3 "$WORKER/sharpness/check_sliced_bounds.py" "$UNIT"[0m
+2026-12-05T22:04:30.5822333Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:04:30.5823173Z env:
+2026-12-05T22:04:30.5823927Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:04:30.5824817Z   UNIT: SlicedConclusion
+2026-12-05T22:04:30.5825608Z ##[endgroup]
+2026-12-05T22:04:30.5918589Z research/lefttosolve/oeis-a271648/checker/elan-init.sh: OK
+2026-12-05T22:04:30.6056588Z info: downloading installer
+2026-12-05T22:04:31.6983262Z info: downloading https://releases.lean-lang.org/lean4/v4.33.1/lean-4.33.1-linux.tar.zst
+2026-12-05T22:04:42.7741343Z info: installing /home/runner/.elan/toolchains/leanprover--lean4---v4.33.1
+2026-12-05T22:05:14.3143308Z 
+2026-12-05T22:05:14.3499582Z leanprover/lean4:v4.33.1 installed - Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+2026-12-05T22:05:14.3506568Z 
+2026-12-05T22:05:20.4721336Z SlicedConclusion exit 0 seconds 1.106
+2026-12-05T22:05:20.4722064Z 'W241Bounds.bounded_outcome_for_H2' depends on axioms: [propext, Classical.choice, Quot.sound]
+2026-12-05T22:05:20.4722784Z 
+2026-12-05T22:05:20.4878926Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:05:20.4879455Z with:
+2026-12-05T22:05:20.4879885Z   name: w241-sliced-SlicedConclusion-bd674d63b4770eff70d0c19ec3d57fe1218c60e8
+2026-12-05T22:05:20.4880371Z   path: out/
+2026-12-05T22:05:20.4880639Z   if-no-files-found: warn
+2026-12-05T22:05:20.4880947Z   retention-days: 30
+2026-12-05T22:05:20.4881238Z   compression-level: 6
+2026-12-05T22:05:20.4881525Z   overwrite: false
+2026-12-05T22:05:20.4881814Z   include-hidden-files: false
+2026-12-05T22:05:20.4882127Z env:
+2026-12-05T22:05:20.4882401Z   WORKER: research/math-fleet/workers/w241
+2026-12-05T22:05:20.4882762Z   UNIT: SlicedConclusion
+2026-12-05T22:05:20.4883054Z ##[endgroup]
+2026-12-05T22:05:20.6935387Z (node:707) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:05:20.6936442Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:05:20.7047982Z With the provided path, there will be 4 files uploaded
+2026-12-05T22:05:20.7057992Z Artifact name is valid!
+2026-12-05T22:05:20.7230310Z Root directory input is valid!
+2026-12-05T22:05:21.1620883Z Beginning upload of artifact content to blob storage
+2026-12-05T22:05:21.2123789Z (node:707) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:05:21.5519852Z Uploaded bytes 111158
+2026-12-05T22:05:21.6205948Z Finished uploading artifact content to blob storage!
+2026-12-05T22:05:21.6211477Z SHA256 digest of uploaded artifact zip is 20a35846e219687fcf2c7244dab9e5be2abe75bc932594caf469222290a9044d
+2026-12-05T22:05:21.6216694Z Finalizing artifact upload
+2026-12-05T22:05:21.9764226Z Artifact w241-sliced-SlicedConclusion-bd674d63b4770eff70d0c19ec3d57fe1218c60e8.zip successfully finalized. Artifact ID 15955283568
+2026-12-05T22:05:21.9769065Z Artifact w241-sliced-SlicedConclusion-bd674d63b4770eff70d0c19ec3d57fe1218c60e8 has been successfully uploaded! Final size is 111158 bytes. Artifact ID is 15955283568
+2026-12-05T22:05:21.9779681Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47548895234/artifacts/15955283568
+2026-12-05T22:05:22.0093891Z Post job cleanup.
+2026-12-05T22:05:22.1950618Z [command]/usr/bin/git version
+2026-12-05T22:05:22.2253175Z git version 2.56.1
+2026-12-05T22:05:22.2318262Z Temporarily overriding HOME='/home/runner/work/_temp/7b02e088-dd0c-43b0-b243-fb5ee61fe6ba' before making global git config changes
+2026-12-05T22:05:22.2321839Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:05:22.2334822Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T22:05:22.2383063Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:05:22.2458743Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:05:22.2734302Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:05:22.2782908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:05:22.3241465Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:05:22.3274984Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:05:22.3594058Z Cleaning up orphan processes
+2026-12-05T22:05:22.3701555Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
