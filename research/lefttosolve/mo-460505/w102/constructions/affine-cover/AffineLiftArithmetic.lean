@@ -87,6 +87,27 @@ theorem no_branched_quotient_2187 {q : Nat} (hcount : 2187 = 3+(q+1)*24)
     (hsize : q*q ≤ 2187) : False :=
   branched_base_size (expected := 90) (by decide) hcount hsize (by decide) (by decide)
 
+/-- In a bijective affine refinement with strip size q=m=k+M,
+the full-space residue M ∣ q²−k would force M ∣ k²−k. -/
+theorem no_bijective_plane_strips {k M : Nat} (hk : 1 < k) (hlarge : k*k < k+M)
+    (hspace : M ∣ (k+M)*(k+M)-k) : False := by
+  have hsq : k < k*k := by
+    simpa only [Nat.mul_one] using Nat.mul_lt_mul_of_pos_left hk (Nat.zero_lt_of_lt hk)
+  have hpos : 0 < k*k-k := Nat.sub_pos_of_lt hsq
+  have hsmall : k*k-k < M := Nat.lt_of_add_lt_add_left
+    (show k + (k*k-k) < k+M from (Nat.add_sub_of_le (Nat.le_of_lt hsq)).symm ▸ hlarge)
+  have hpoly : (k+M)*(k+M) = k*k + M*(k+k+M) := by
+    simp only [Nat.mul_add, Nat.add_mul]
+    ac_rfl
+  have he : (k+M)*(k+M)-k = (k*k-k) + M*(k+k+M) := by
+    calc
+      _ = (k + ((k*k-k) + M*(k+k+M))) - k := by
+        rw [hpoly, ← Nat.add_assoc, Nat.add_sub_of_le (Nat.le_of_lt hsq)]
+      _ = _ := Nat.add_sub_cancel_left _ _
+  rw [he] at hspace
+  have hdvd := (Nat.dvd_add_iff_left (Nat.dvd_mul_right M (k+k+M))).mpr hspace
+  exact Nat.not_lt_of_ge (Nat.le_of_dvd hpos hdvd) hsmall
+
 /-- The degree and strip constraints jointly exclude all affine base orders
 of a regular cover at (v,k,m) = (2187,3,27). -/
 theorem no_affine_quotient_2187 {q : Nat} (horder : 2 ≤ q) (hdegree : q*q ∣ 2187)
@@ -106,6 +127,7 @@ theorem no_affine_quotient_2187 {q : Nat} (horder : 2 ≤ q) (hdegree : q*q ∣ 
   rw [empty] at kept
   exact List.not_mem_nil kept
 
+#print axioms no_bijective_plane_strips
 #print axioms uniform_weight
 #print axioms branched_base_size
 #print axioms no_branched_quotient_133
