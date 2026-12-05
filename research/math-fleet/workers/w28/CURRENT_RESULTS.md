@@ -15,9 +15,13 @@ The same bound holds whenever the lower symmetric density is positive and the up
 
 For the entire set where the derivative fails to equal zero, a single disjoint packing over each block of scales gives zero Hausdorff measure for the gauges in the linked theorem. As a pointwise consequence, insert zero digits at positions 2^(2^j) into any Martin-Löf random fair binary sequence. At every resulting real the ordinary derivative of this distribution is exactly zero. The unrestricted question remains open. [Proof for all scales](runs/20261205T1649Z-derivative-gauge/full-exceptional-set-and-sparse-digits.md) · [Separate one-sided results](runs/20261205T1649Z-derivative-gauge/one-sided-density-cover.md)
 
+The block estimates also give computable individual examples. In any rational interval, one can construct a computable real where the derivative is zero, with a bound on the mass at every sufficiently small radius. A computable embedding in the same interval gives such a point of every Turing degree. The proof includes a uniform algorithm for a closed set and its measure, with an explicit error bound. [Construction and constants](runs/20261205T1649Z-derivative-gauge/computable-zero-derivatives.md) · [Pointwise rates for random inputs](runs/20261205T1649Z-derivative-gauge/quantitative-sparse-density.md)
+
 ## A two-count test for the derivative at every interior point
 
 For x between 0 and 1, put y=−log x. Take the random finite Euler product over primes up to h^(−30/43), with independent inclusion probabilities 1/p, and write Y for minus its logarithm. The full CDF has derivative d at x exactly when both Pr(y−h≤Y<y)/h and Pr(y≤Y≤y+h)/h tend to xd. The first count alone characterizes the right derivative. The proof derives boundedness of the full density and uses an explicit contraction for the discarded prime range. The existence of a finite positive common limit remains open. [Main derivation](runs/20261205T0610Z-fixed-power-prefix/fixed-power-prefix-derivative.md) · [Endpoint and half-window proof](runs/20261205T0610Z-fixed-power-prefix/fixed-power-half-window.md)
+
+A shorter prefix suffices for a necessary test. If the derivative is finite and positive, the prefix through primes ≤h^(−17/30) puts mass comparable to h in every fixed rescaled interval. The proof bounds the contribution of an entire range of primes by a short-interval sieve and sums that loss over the ranges. [Smaller cutoff and constants](runs/20261205T1649Z-derivative-gauge/smaller-cutoff-sieve.md)
 
 ## Reproducing the classical totient classifications
 
