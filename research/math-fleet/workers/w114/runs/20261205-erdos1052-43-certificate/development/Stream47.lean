@@ -31,8 +31,6 @@ structure Packet where
   sparse : Bytes
   sparseBytes : ℕ
   tagBook : Book
-  maskBook : Book
-  offsetBook : Book
 
 structure Position where
   bit : ℕ
@@ -42,10 +40,6 @@ structure Position where
   deriving DecidableEq
 
 def endIndex : ℕ := 2^128
-
-private def takeBits (s : Bytes) : ℕ → ℕ → ℕ → ℕ
-  | 0, _, acc => acc
-  | n+1, atBit, acc => takeBits s n (atBit+1) (2*acc+bitAt s atBit)
 
 private def readSymbol (s : Bytes) (book : Book) (p : ℕ) : ℕ × ℕ :=
   go book.counts p 0 0 0
@@ -96,31 +90,11 @@ private def extra (packet : Packet) (length : ℕ) (p : Position) : Extra × Pos
         (p.next+1+distance,k)
     (⟨op%4, op/4, v⟩, ⟨p.bit,k,p.index+1,next⟩)
 
-private def maskProd : List ℕ → ℕ → ℕ
-  | [], _ => 1
-  | f::fs, mask => (if mask%2=1 then f else 1) * maskProd fs (mask/2)
-
-private def decodeZ (p : Packet) (b c prior H twice gap : ℕ) (xs : List ℕ) (bit : ℕ) :
-    ℕ × ℕ :=
-  let (tag,i) := readSymbol p.cut p.tagBook bit
-  if p.maskBook.counts.isEmpty then
-    if tag=0 then (b+1,i) else if tag=1 then (H,i) else if tag=2 then (prior,i)
-    else (cutoffAfter b c H (tag-2) xs,i)
-  else if tag=0 then (b+1,i)
-  else if tag=1 then (H,i)
-  else if tag=2 then (prior,i)
-  else if tag=3 then
-    let (mask,j) := readSymbol p.cut p.maskBook i
-    let (offset,k) := readSymbol p.cut p.offsetBook j
-    let width := if c=0 then 0 else c.log2+1
-    let threes := takeBits p.cut width k 0
-    let factor := 3^threes * maskProd (xs.mergeSort Nat.ble) mask
-    let center := (ceilQuot twice (gap*factor)).log2+1
-    let power := if offset%2=1 then center-(offset+1)/2 else center+offset/2
-    (factor*2^power,k+width)
-  else
-    let (z,n) := varint (fun j => takeBits p.cut 8 (i+8*j) 0) 0
-    (z,i+8*n)
+private def decodeZ (p : Packet) (b c prior H : ℕ) (xs : List ℕ) (bit : ℕ) : ℕ × ℕ :=
+  let (tag,next) := readSymbol p.cut p.tagBook bit
+  let z := if tag=0 then b+1 else if tag=1 then H else if tag=2 then prior
+    else cutoffAfter b c H (tag-2) xs
+  (z,next)
 
 private def lookupPrice (f fallback : ℕ) : List ℕ → List ℕ → ℕ
   | x::xs, a::as => if f=x then a else lookupPrice f fallback xs as
@@ -149,7 +123,7 @@ def rowWith (positive : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
   let h0 := max 1024 (max (4*(b+1)) (ceilQuot (128*(xs.length+c+1)*twice) gap))
   let H := h0 * (if x.horizonCode=0 then 1 else if x.horizonCode=1 then 16 else 256)
   let scale := 2^(24+(ceilQuot twice gap).log2)
-  let (z,afterBit) := decodeZ packet b c parentZ H twice gap xs r.bit
+  let (z,afterBit) := decodeZ packet b c parentZ H xs r.bit
   let floor := ceilQuot (2*scale) (H-1)
   let (rate,a) := match x.literal with
     | some ds =>
