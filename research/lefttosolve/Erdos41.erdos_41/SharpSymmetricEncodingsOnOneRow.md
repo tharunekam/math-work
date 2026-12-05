@@ -1,0 +1,32 @@
+# One infinite B_h row witnesses the sharpness of all affine symmetric encodings
+
+For each h≥2 there exists a positive integer B_h set A with A(X)≍_h X^(1/(2h−1)) such that all the failures listed below occur infinitely far out on the *same* row.
+
+* For every m≥1 and integer r with m/gcd(m,2r)<h, the symmetric image ±(mA+r) fails P(h) even when A is replaced by any tail.
+* For every m≥1 and integer r with m/gcd(m,r)<2h−1, the symmetric image {0}∪±(mA+r) likewise fails P(h) on every tail.
+
+Negative shifts are interpreted after discarding finitely many initially nonpositive images. The corresponding sufficient conditions work on every B_h row by [SymmetricSpectrumEquivalence.md](SymmetricSpectrumEquivalence.md). Thus choosing the affine parameters after seeing a row cannot improve either threshold in general, even among rows with the standard all-prefix greedy counting rate.
+
+## Ratios large enough to plant without destroying B_h
+
+Enumerate the pairs of inadmissible affine parameters and zero conventions above, repeating each infinitely often. For each entry choose an integer R with h<R≤2h−1 and with (R−1)r divisible by m, as follows.
+
+Without zero let q=m/gcd(m,2r) and let L be the largest multiple of q not exceeding h−1. Since q≤h−1, this multiple is strictly greater than (h−1)/2: either q itself is already greater, or a further multiple can be added whenever the current one is at most half. Put R=1+2L. Then (L+1) copies of −u have the same sum as L copies of u and one −Ru, and their signed profiles differ. Pad by a common term to length h.
+
+With zero take q=m/gcd(m,r) and let L be its largest multiple not exceeding 2h−2; then L>h−1. Put R=1+L. Compare min(h,R) copies of u with one Ru and R−min(h,R) copies of −u, completing each side by zeros. These profiles again differ at Ru.
+
+Set C=(R−1)r/m. Plant the positive integer pair (a,Ra+C). Its image magnitudes are u=ma+r and Ru. Choose the successive a so large that a≥2^(2^j) at stage j, a dominates |C| and all previously planted numbers by at least a factor 100h², and u>0. Let P be the full union of these pairs.
+
+For any nonempty linear combination of distinct planted values with nonzero integer coefficients of magnitude ≤h and total absolute coefficient sum ≤2h, consider its last occupied pair. Its contribution is (i+Rj')a+j'C with coefficients i,j' of absolute value ≤h, not both zero. As R>h the integer i+Rj' is nonzero. The chosen scale separation makes the total magnitude at least a/2, hence at least a positive h-dependent multiple of its largest site. In particular P is B_h. Moreover if some planted sites occur in a reduced h-sum collision with other sites, then some other site must be comparable to the largest planted one. The count |P∩[1,Y]| is O_h(log log(e^e+Y)).
+
+## Completing the row to positive greedy-scale density
+
+Write α=1/(2h−1). Independently select each integer x≥1 outside P with probability d x^(α−1) for a small fixed d>0. Almost surely the number of such sites in each late dyadic shell [Y,2Y) is between positive absolute multiples (depending on h) of dY^α; the deterministic omissions in P cost only O(log log Y). Adjoin all planted sites. In every nontrivial h-term comparison cancel common sites across its two sides first, collect repetitions, and mark its largest *unplanted* site. The reduced coefficients are nonzero integers of magnitude ≤h with at most 2h distinct arguments. Both sides retain the same number of slots. No all-planted comparison can be marked. If the marked site is ≤2Y, every site of the reduced comparison is ≤C_hY by the comparison just proved. Thus counting marked sites only requires a bounded enlargement of the shell.
+
+When the comparison uses any planted vertex, assign its planted values through height C_hY. This costs at most O((1+log log Y)^(2h)) choices. The remaining v≤2h−1 distinct variables satisfy one affine equation with nonzero coefficients and fixed right side. On any nonempty subset J of the v columns the rank is one and α|J|−1≤0. The weighted dyadic pivot count of [BoundedSignedMultiplicitySubrows.md](BoundedSignedMultiplicitySubrows.md) bounds the expected number of assignments by a polylogarithm of Y, uniformly in the assigned right side. The identical estimate holds for all-unplanted comparisons with fewer than 2h distinct variables. All such costs are o(Y^α) almost surely on dyadic shells by Markov and Borel–Cantelli.
+
+For the remaining all-unplanted pattern there are 2h distinct sites, with h positive and h negative coefficients of magnitude one. Its defect α|J|−rank(J) is at most zero for every proper subset, and is α on the full set. The first moment up to height C_hY is at most C d^(2h)Y^α, without a log factor. Indeed, put all variables in dyadic shells and determine a maximal-scale pivot site from the others. The power of 2 in this weighted count is the sum, over scale levels, of the defect of the variables still above that level. This is bounded by α times the *minimum* dyadic exponent e, since only on levels up to e is the full set present. For a given e there are O_h((1+log₂(C_hY)−e)^(2h)) choices of all other exponents. The geometric sum of this polynomial times 2^(αe) is O_h(Y^α). All comparison orientations contribute only an h-dependent constant.
+
+Its variance is O_h(Y^α polylog Y). Disjoint configurations are independent. For a pair sharing at least one vertex, project the joint matrix to the first equality, then restrict to columns exclusively in the second equality. For any selected columns this bounds the joint defect by the sum of the first defect (≤α) and the second defect on a proper subset (≤0). The two-pattern dyadic count therefore bounds the total potentially nonzero covariances as asserted, including identical configurations. Chebyshev on dyadic shells controls the difference from the first moment by o(Y^α) almost surely. Choose d small enough that C d^(2h) is smaller than half the original shell lower coefficient. The unmarked set together with P has the stated growth, every reduced comparison is broken, and all cofinally planted obstructions remain.
+
+The [standalone finite regression](symmetric_spectrum_check.js) additionally checks 7,302 positive instances of the affine P(h) criterion on all B_h subsets of [1,7] for h=2,3,4, m≤9 and 0≤r<m. All 120 inadmissible parameter/zero-convention cases in that range admit the indicated two-site obstruction with h<R≤2h−1. [Exact native receipt](receipts/symmetric-spectrum-finite.json).
