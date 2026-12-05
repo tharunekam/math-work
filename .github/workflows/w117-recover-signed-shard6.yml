@@ -9,6 +9,7 @@ jobs:
   original:
     permissions:
       contents: write
+      actions: read
     runs-on: ubuntu-24.04
     timeout-minutes: 100
     strategy:
@@ -43,6 +44,8 @@ jobs:
           echo "0a9cd64aebf3f41ebac7ea461be333b9904ce6e94e133e7e526144273d3cd729  original.cnf" | sha256sum -c -
           echo "31ddc2388f82da684bd318eb6a72f0dea6234ed5b0713b3db427735db9c6a612  roots.json" | sha256sum -c -
       - name: Recover old archive and exercise the native bounded-output path
+        id: historical
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -72,3 +75,7 @@ jobs:
             out/block-*.zip
             out/complete.json
             diagnostic/boundary-and-archive.json
+
+      - name: Report any independent partial-archive verification failure
+        if: ${{ always() && steps.historical.outcome == 'failure' }}
+        run: exit 1
