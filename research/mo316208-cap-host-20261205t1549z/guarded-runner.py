@@ -6,7 +6,7 @@ PARENT="a3289b66ed180d4eceab5be226c11a175bdf00ac"
 OLD_CHECKPOINT={"commit":"ef4d14018d99a95d253bc55eb28d74826a0ded61","path":"cleanup/mo316208-upper-cap-support-998114cb/cap-search/successor-20261205t1419z/REPORT.md"}
 OLD_BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
 BRANCH="cleanup/mo316208-upper-cap-support-auto-20261205t0350z"
-RUN="mo316208-cap-auto-20261205t1549z-adic-pruning"
+RUN="mo316208-cap-auto-20261205t1806z-adic-width106"
 KEY="cleanup:mo316208-upper-cap-support-998114cb"
 OPS="research/agent-operations/CONTROL.json"
 LEGACY="research/math-fleet/CONTROL.json"
@@ -28,7 +28,11 @@ def live(rec,now):
     e=rec.get("expires_at")
     return e is not None and dt.datetime.fromisoformat(e)>now
 def git(cwd,*args,check=True):
-    return subprocess.run(["git",*args],cwd=cwd,env=gitenv,check=check,capture_output=True,text=True)
+    proc=subprocess.run(["git",*args],cwd=cwd,env=gitenv,check=False,capture_output=True,text=True)
+    if check and proc.returncode:
+        print("GIT_FAILURE="+json.dumps({"args":list(args),"status":proc.returncode,"stderr":proc.stderr[-12000:]}),flush=True)
+        proc.check_returncode()
+    return proc
 def init(cwd):
     cwd.mkdir()
     git(cwd,"init","-q")
@@ -160,9 +164,11 @@ with tempfile.TemporaryDirectory() as work:
     generation=None;checkpoint=OLD_CHECKPOINT
     try:
         claim=transition("claim")
-        out=root/"cap-search"/"successor-20261205t1549z"
+        out=root/"cap-search"/"successor-20261205t1806z"
         out.mkdir(exist_ok=False)
         (out/"claim.json").write_text(json.dumps(claim,indent=2)+"\n")
+        # Recover the observable result from the previous job log, not missing raw output.
+        (out/"previous-log-recovery.json").write_text(json.dumps({"run":47538656212,"job":145731706310,"source_commit":"71aa08806aaa0fe399b4ab222757310217090bf5","claim_commit":"22c83c6865497a0fe9620dc078110f6e1cae7fc1","release_commit":"215e0e6f83265ecbcd1a9c17c77675f401faa447","configuration":[98,14,24,3],"exit_code":0,"elapsed":191.219421059,"status":"BUDGET","rows":632884,"base_rows":2745,"all_poles_complete":False,"exact_upper_verified":False,"cap_full_replay":False,"formal_exclusion":False,"rows_by_arity":{"3":612,"4":2133,"5":4279,"6":8780,"7":15770,"8":26043,"9":38987,"10":55518,"11":73105,"12":87995,"13":93947,"14":86721,"15":67032,"16":41968,"17":20415,"18":7391,"19":1870,"20":296,"21":22},"raw_catalogue_available":False,"failure":"Git push returned status 1 without printing stderr; no artifact and previous checkpoint retained. Cause unconfirmed."},indent=2)+"\n")
         (out/"frozen-inputs.json").write_text(json.dumps(deps,indent=2)+"\n")
         original=root/"cap-search/row-dlx/primitive_pole_mitm.py";assert original.is_file() and sha(original.read_bytes())==deps[str(original.relative_to(research))]
         job=original.with_name("primitive_pole_mitm_adic.py")
@@ -172,7 +178,7 @@ with tempfile.TemporaryDirectory() as work:
         shutil.copyfile(job,out/"primitive_pole_mitm_adic.py")
         shutil.copyfile(__file__,out/"guarded-runner.py")
         results=[]
-        for C,s,z,core in [(98,14,24,3)]:
+        for C,s,z,core in [(106,20,30,5)]:
             oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
             assert head(BRANCH)==BASE
             # Verify all source inputs immediately before each execution.
@@ -204,14 +210,28 @@ with tempfile.TemporaryDirectory() as work:
                 break
             if row["exact_upper_verified"]:break
         (out/"results.json").write_text(json.dumps(results,indent=2)+"\n")
-        state["latest_pole_mitm_results"]="cap-search/successor-20261205t1549z/results.json"
+        state["latest_pole_mitm_results"]="cap-search/successor-20261205t1806z/results.json"
         state["upper_cap_found"]=any(r["exact_upper_verified"] for r in results)
-        state["next"]="C98 core3 was previously interrupted by the 150s external budget with no receipt. This rerun changes the algorithm using iterative exact unique-maximal p-adic pruning, incidence-indexed decomposition checks, per-pole durable progress, and a 420s wall budget. Check exact completeness flags and any actual witness; if incomplete, do not infer impossibility. If a cap is found, independently verify all 48 paths and the full original with the unchanged checker."
+        state["next"]="C106 core5 was previously interrupted before producing a receipt. This distinct configuration uses the p-adic pruning and longer budget, with deterministic lossless packing for oversized files and explicit git failure diagnostics. C98 core3 returned BUDGET with 632884 rows in the previous log; do not repeat it. Check actual completeness and any witness; no unrestricted impossibility follows from incomplete enumeration. If a cap is found, independently replay all 48 paths and the exact official checker."
         (root/"STATE.json").write_text(json.dumps(state,indent=2)+"\n")
         report=" # P-adic pruned primitive neutral-row candidate search\n\nFrozen scoped checkpoint "+BASE+"; parent "+PARENT+". Every neutral row partitions into inclusion-minimal neutral rows: if it is not minimal, remove a nonempty proper neutral subset, and the remainder is neutral; induction on cardinality gives the partition. Subsets preserve the original slot disjointness and forest property, so a complete primitive catalogue suffices for physical cap construction. Iterative unique-maximal p-adic pruning deletes only denominators excluded from every legal zero sum; multiplying by the common denominator and reducing modulo the prime proves the exclusion. The independent exact controls compare 67697 rational assignments in 400 synthetic domains, and the incidence-indexed subset lookup checks each decomposition. The expanded exact integer MITM enumerates both directions; on complete poles it retains only inclusion-minimal rows and checks exact decomposition of every raw neutral mask and of prior compatible rows. On truncated poles it retains all discovered compatible rows and the old library. Rational checks validate every retained row, and four independent rational Cartesian-product controls compare the primitive sets. The existing rollback DLX chooses the least-supported remaining slot and checks physical acyclicity. No formal exclusion follows from any solver status in this packet. Exact candidate and 48-case replay, if present, are retained; no canonical proof/checker acceptance or publication is asserted.\n\nResults: \n\n"+json.dumps(results,indent=2)+"\n\nNext: "+state["next"]+"\n"
         (out/"REPORT.md").write_text(report)
         oh,lh,a,ab,b,bb=current();guard(json.loads(a),json.loads(b),dt.datetime.now(dt.UTC),False)
         assert head(BRANCH)==BASE
+        # Avoid individual GitHub blob limits; preserve byte-identical source data.
+        import gzip
+        packed={}
+        for p in sorted(out.rglob("*")):
+            if not p.is_file() or p.stat().st_size<=32*1024*1024: continue
+            raw=p.read_bytes(); z=gzip.compress(raw,compresslevel=6,mtime=0)
+            parts=[]
+            for i in range(0,len(z),24*1024*1024):
+                part=p.with_name(p.name+".gz.part%03d"%(i//(24*1024*1024)))
+                part.write_bytes(z[i:i+24*1024*1024]);parts.append(str(part.relative_to(research)))
+            assert gzip.decompress(b"".join((research/q).read_bytes() for q in parts))==raw
+            packed[str(p.relative_to(research))]={"sha256":sha(raw),"bytes":len(raw),"gzip_sha256":sha(z),"parts":parts}
+            p.unlink()
+        (out/"PACKED.json").write_text(json.dumps(packed,indent=2,sort_keys=True)+"\n")
         manifest={str(p.relative_to(research)):sha(p.read_bytes()) for p in sorted(out.rglob("*")) if p.is_file()}
         (out/"MANIFEST.json").write_text(json.dumps(manifest,indent=2,sort_keys=True)+"\n")
         git(research,"add","--",str(out.relative_to(research)),DIR+"STATE.json")
@@ -224,6 +244,9 @@ with tempfile.TemporaryDirectory() as work:
         assert git(research,"rev-parse","FETCH_HEAD").stdout.strip()==c
         for rel,h in manifest.items():
             assert git(research,"rev-parse",c+":"+rel).stdout.strip()==blob((research/rel).read_bytes()) and sha((research/rel).read_bytes())==h
+        for rel,entry in packed.items():
+            z=b"".join(subprocess.check_output(["git","show",c+":"+q],cwd=research,env=gitenv) for q in entry["parts"])
+            assert sha(z)==entry["gzip_sha256"] and sha(gzip.decompress(z))==entry["sha256"]
         p=str((out/"REPORT.md").relative_to(research));got,_=read(p,c);assert got==(out/"REPORT.md").read_bytes()
         checkpoint={"commit":c,"path":p};print("CHECKPOINT="+json.dumps(checkpoint),flush=True)
     finally:
