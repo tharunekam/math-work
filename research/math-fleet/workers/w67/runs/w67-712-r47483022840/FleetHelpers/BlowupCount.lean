@@ -1,5 +1,6 @@
 import FleetHelpers.Blowup
-import Mathlib
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Logic.Equiv.Fin.Basic
 
 namespace FleetHelpers.Blowup
 

@@ -42,7 +42,7 @@ theorem canCover_complete {target : Nat} {chosen available : List Nat}
   | cons v h ih =>
     have htail := ih budget covered hlen hcover
     simp [canCover, htail]
-  | cons₂ v h ih =>
+  | cons_cons v h ih =>
     cases budget with
     | zero => simp at hlen
     | succ b =>
@@ -58,14 +58,14 @@ The all-ones mask has exactly the fifteen four-set positions from encoding_corre
 theorem minimum_cover_lower {chosen : List (List Nat)} (h : chosen.Sublist triples)
     (hall : (chosen.map hitMask).foldl (· ||| ·) 0 = 32767) :
     6 ≤ chosen.length := by
-  by_contra htoo
-  have hlen : (chosen.map hitMask).length ≤ 5 := by simp; omega
-  have hsub : (chosen.map hitMask).Sublist masks := by
-    rw [← encoding_correct.1]
-    exact h.map hitMask
-  have hyes := canCover_complete hsub 5 0 hlen hall
-  rw [no_five_cover] at hyes
-  contradiction
+  by_cases hshort : chosen.length ≤ 5
+  · have hlen : (chosen.map hitMask).length ≤ 5 := by simpa using hshort
+    have hsub : (chosen.map hitMask).Sublist masks := by
+      rw [← encoding_correct.1]
+      exact h.map hitMask
+    have hyes := canCover_complete hsub 5 0 hlen hall
+    simp [no_five_cover] at hyes
+  · omega
 
 def sixWitness : List (List Nat) :=
   [[0,1,2], [0,3,4], [0,4,5], [1,2,4], [1,3,5], [2,3,5]]
