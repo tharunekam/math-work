@@ -1,0 +1,49 @@
+name: W104 folded reciprocal coefficients
+on:
+  push:
+    branches: [research/math-fleet/w104]
+    paths:
+      - 'research/math-fleet/workers/w104/runs/variable-positive/formal/folded-reciprocity/FoldedReciprocity.lean'
+      - '.github/workflows/w104-folded-reciprocity.yml'
+permissions:
+  contents: read
+jobs:
+  kernel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: research/math-fleet/workers/w104/runs/variable-positive/formal/folded-reciprocity
+      - name: Install Lean 4.33.1
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --retry 3 -fsSL https://github.com/leanprover/lean4/releases/download/v4.33.1/lean-4.33.1-linux.tar.zst |
+            tar --zstd -xf - -C "$RUNNER_TEMP" --exclude='*.a' --exclude='*.ir' --exclude='*/src/*' --exclude='*/include/*'
+          "$RUNNER_TEMP/lean-4.33.1-linux/bin/lean" --version
+      - name: Compile and audit reflected coefficients
+        shell: bash
+        working-directory: research/math-fleet/workers/w104/runs/variable-positive/formal/folded-reciprocity
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          LEAN="$RUNNER_TEMP/lean-4.33.1-linux/bin/lean"
+          "$LEAN" --version > results/version.txt
+          "$LEAN" -j1 -DautoImplicit=false -DrelaxedAutoImplicit=false -o FoldedReciprocity.olean FoldedReciprocity.lean 2>&1 | tee results/kernel.log
+          export LEAN_PATH="$PWD"
+          cat > Audit.lean <<'LEAN'
+          import FoldedReciprocity
+          #print axioms MathFleet.W104.FoldedReciprocity.reflected_binomial_mismatch
+          #print axioms MathFleet.W104.FoldedReciprocity.folded_coefficient
+          #print axioms MathFleet.W104.FoldedReciprocity.not_reciprocal
+          LEAN
+          "$LEAN" -j1 Audit.lean 2>&1 | tee results/imported.log
+          test "$(grep -c 'depends on axioms:\|does not depend on any axioms' results/imported.log)" -eq 3
+          if grep -E 'sorryAx|warning:|error:' results/*.log; then exit 1; fi
+          sha256sum FoldedReciprocity.lean FoldedReciprocity.olean > results/sha256.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: w104-folded-reciprocity-${{ github.sha }}
+          path: research/math-fleet/workers/w104/runs/variable-positive/formal/folded-reciprocity/results/
