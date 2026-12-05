@@ -1,0 +1,118 @@
+name: W59 independent two-deletion envelope screen
+on:
+  push:
+    branches: [research/math-fleet/w59]
+    paths:
+      - .github/workflows/w59-exact-pair-envelopes.yml
+      - research/math-fleet/workers/w59/runs/20261205-erdos66/search/exact_pair_envelopes.cc
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      RUN_PATH: research/math-fleet/workers/w59/runs/20261205-erdos66
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build both independent methods and the donor input
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUN_PATH/search"
+          for src in exact_pair_envelopes screen_six_deletions verify_seed_extensions; do
+            c++ -std=c++20 -O3 -mpopcnt -Wall -Wextra -Werror "$src.cc" -o "$RUNNER_TEMP/$src"
+          done
+          python3 - <<'PY' > "$RUNNER_TEMP/donor.in"
+          import json
+          with open("intermediate/horizon-4382.json") as f:
+              donor = json.load(f)
+          print(donor["horizon"], len(donor["elements"]))
+          print(*donor["elements"])
+          PY
+      - name: Differential timing pilot on the first 256 cores
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          /usr/bin/time -f 'pilot seconds %e' -o pilot-time.txt ./exact_pair_envelopes 0 256 < donor.in > pilot.tsv
+          ./screen_six_deletions 0 256 < donor.in > pilot-parent.tsv
+          ./verify_seed_extensions pilot-parent.tsv pilot-gold.tsv pilot-witness.tsv --patterns < donor.in
+          diff -u <(LC_ALL=C sort -u pilot.tsv) <(LC_ALL=C sort -u pilot-gold.tsv)
+          cat pilot-time.txt
+      - name: Recompute the reference 1530 full maximal survivors
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          ./screen_six_deletions 0 77520 < donor.in > parent.tsv
+          ./verify_seed_extensions parent.tsv gold.tsv witness.tsv --patterns < donor.in
+          test ! -s witness.tsv
+          echo 'a6e67abb13026d5279ee1ede1dd2f2cdfea88d217d11dae59f90859737b7198b  gold.tsv' | sha256sum -c -
+      - name: Check 77520 independent exact row and envelope projections
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p projection-parts
+          for ((start=0; start<77520; start+=969)); do echo "$start"; done |
+            xargs -P "$(nproc)" -I '{}' bash -c '
+              set -euo pipefail
+              a=$1
+              b=$((a+969))
+              ./exact_pair_envelopes "$a" "$b" < donor.in > "projection-parts/$a.tsv" 2> "projection-parts/$a.log"
+            ' _ '{}'
+          cat projection-parts/*.tsv | LC_ALL=C sort -u > independent.tsv
+          LC_ALL=C sort -u gold.tsv > normalized-gold.tsv
+          diff -u normalized-gold.tsv independent.tsv
+          python3 - <<'PY' | tee independent-pair-envelope-receipt.txt
+          import hashlib, os, pathlib, re
+          from collections import Counter
+          parts = pathlib.Path("projection-parts")
+          logs = list(parts.glob("*.log"))
+          assert len(logs) == 80
+          totals = Counter()
+          for f in logs:
+              m = re.fullmatch(r"cores (\d+), deletion presentations (\d+), maximal survivor presentations (\d+)\n", f.read_text())
+              assert m
+              for k, v in zip(("cores", "deletion presentations", "surviving presentations"), m.groups()):
+                  totals[k] += int(v)
+          result = pathlib.Path("independent.tsv").read_bytes()
+          assert totals["cores"] == 77520 and totals["deletion presentations"] == 4520268720
+          assert len(result.splitlines()) == 1530
+          print("Source commit", os.environ["GITHUB_SHA"])
+          print("Command: exact_pair_envelopes 0 77520 < donor.in (80 disjoint intervals)")
+          print(pathlib.Path("pilot-time.txt").read_text().strip())
+          for k in sorted(totals):
+              print(k, totals[k])
+          print("1530 distinct maximal survivors. Every deletion tuple and eligible count equals the independent reference.")
+          print("SHA256 of the lexicographically sorted survivor table", hashlib.sha256(result).hexdigest())
+          print("Exit status 0")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exact-pair-envelope-replay
+          path: |
+            ${{ runner.temp }}/independent.tsv
+            ${{ runner.temp }}/independent-pair-envelope-receipt.txt
+      - name: Commit the independently verified global coverage receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch="research/math-fleet/w59"
+          out="$RUN_PATH/receipts/independent-pair-envelopes.txt"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            git fetch origin "$branch"
+            tip=$(git rev-parse FETCH_HEAD)
+            git checkout --detach --quiet "$tip"
+            git diff --quiet "$GITHUB_SHA" "$tip" -- "$RUN_PATH/search/exact_pair_envelopes.cc" "$RUN_PATH/search/screen_six_deletions.cc" "$RUN_PATH/search/verify_seed_extensions.cc" "$RUN_PATH/search/intermediate/horizon-4382.json"
+            cp "$RUNNER_TEMP/independent-pair-envelope-receipt.txt" "$out"
+            git add -- "$out"
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "Erdos66: independently check the full 4.52-billion-presentation six-deletion coverage (one root goal)"
+            if git push origin "HEAD:refs/heads/$branch"; then exit 0; fi
+          done
+          exit 1
