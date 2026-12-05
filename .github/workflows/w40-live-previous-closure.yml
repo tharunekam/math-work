@@ -1,0 +1,31 @@
+name: Read public solved records for earlier submitted problems and canonical reduction closure
+on:
+  push:
+    branches: [research/math-fleet/w40-continuation-3a5d]
+    paths: ['research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_live_solved.py', '.github/workflows/w40-live-previous-closure.yml']
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: current
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_live_solved.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: 2213a5e3d940de7a5015e09231bf3ab5aa54cc94
+          path: prior
+          sparse-checkout: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/confirmed-open-authored-47473730104.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - run: python3 current/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/read_live_solved.py prior/research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/confirmed-open-authored-47473730104.json Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H1 Erdos1.erdos_1.variants.least_N_9.R1.H2.R1.H2.R1.H2.R1.H3.R1.H3.R1.H2 Erdos107.erdos_107.R1.H1.R1.H2.R1.H2.R1.H1.R1.H1
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: previous-exact-id-site-solved-records
+          path: official-site-previous-closures.json
