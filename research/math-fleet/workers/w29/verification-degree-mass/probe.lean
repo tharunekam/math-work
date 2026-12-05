@@ -4874,6 +4874,7 @@ namespace ProfiniteDomain.ArithmeticGlobalMass
 open NumberField IsDedekindDomain Filter Topology
 open ArithmeticCoefficientFibers PointBounds
 
+set_option maxHeartbeats 1800000 in
 /-- A uniform square-root bound outside one integer on an integral monic model
 gives leading closed-point mass one. The exceptional fibers themselves may have
 many components; their monic upper bound suffices at every extension degree. -/
