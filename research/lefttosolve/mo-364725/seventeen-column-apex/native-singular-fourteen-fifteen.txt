@@ -1,0 +1,13 @@
+Reproducible C++20 optimization -O3 on each source separately, no stdin. On the native worker the C++ program was compiled to assembly using g++ -std=c++20 -O3 -S -x c++ - -o -, assembled with as --64 into a memory file, linked with g++, and run directly. Both processes exited 0. Portable equivalent: g++ -std=c++20 -O3 <source.cpp> -o singular && ./singular.
+
+Weight fourteen, 15babb77db60e4bb6ca2902cd739bf2694ff0dd3
+n 5 full 0 minimal 0 five 0 thin 0 solved 0 fail 0
+n 6 full 0 minimal 0 five 0 thin 0 solved 0 fail 0
+n 7 full 960 minimal 720 five 360 thin 720 solved 720 fail 0
+n 8 full 6720 minimal 4620 five 4620 thin 4620 solved 4620 fail 0
+
+Weight fifteen, 6bb15ebd3e8e6df4656cef3e2b5ee8d0e6abf7ac
+n 5 full 0 minimal 0 five 0 thin 0 solved 0 fail 0
+n 6 full 0 minimal 0 five 0 thin 0 solved 0 fail 0
+n 7 full 1167 minimal 1152 five 1152 thin 360 solved 1152 fail 0
+n 8 full 18837 minimal 16632 five 16632 thin 16632 solved 16632 fail 0
