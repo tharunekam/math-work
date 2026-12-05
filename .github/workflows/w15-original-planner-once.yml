@@ -19,7 +19,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import base64, datetime, hashlib, json, os, pathlib, subprocess, urllib.request
+          import base64, datetime, hashlib, json, os, pathlib, re, subprocess, urllib.request
           base = 'https://api.github.com/repos/tharunekam/math-work/'
           token = os.environ['GH_READ_TOKEN']
           def read(endpoint):
@@ -37,7 +37,7 @@ jobs:
           action=json.loads(action_raw)
           assert action['track']=='lefttosolve' and action['task']=='Erdos104.erdos_104'
           assert action['op'] in ['claim','heartbeat','release']
-          assert action['run_id']=='w15-resume-20261205t0050z-erdos104'
+          assert re.fullmatch(r'w15-resume-[0-9]{8}t[0-9]{4}z-erdos104', action['run_id'])
           assert 'now' not in action
           modern=read('git/ref/heads/agent-operations')['object']['sha']
           legacy=read('git/ref/heads/math-fleet-control')['object']['sha']
