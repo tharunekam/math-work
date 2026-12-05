@@ -31,7 +31,7 @@ theorem capacity (P : Nat → Prop) (valid : ListTripleBridge.Unique P) (f : Nat
 
 /-- Rank and value bounds on a first pair-sum crossing without a gap
 hypothesis. Consecutive crossing intervals are open on their lower side. -/
-theorem frame {f : Nat → Nat} {m a b : Nat} (inc : Increasing f) (mp : 0<m) (am : a<m) (bm : b<m)
+theorem frame {f : Nat → Nat} {m a b : Nat} (inc : Increasing f) (_mp : 0<m) (am : a<m) (bm : b<m)
     (horizon : 2*f (3*m)≤f (6*m)) :
     let i := m+a
     let j := 2*m+b

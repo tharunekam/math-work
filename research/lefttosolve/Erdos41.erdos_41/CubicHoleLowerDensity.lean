@@ -12,7 +12,10 @@ noncomputable def upTo (A : Nat → Prop) (h T : Nat) : List Nat :=
 theorem prefix_mem {A : Nat → Prop} {h T k : Nat} :
     k∈upTo A h T ↔ 1≤k ∧ k≤T ∧ empty A h k := by
   rw [upTo,pick_mem,List.mem_range]
-  omega
+  change (k<T+1 ∧ 1≤k ∧ empty A h k) ↔ _
+  constructor
+  · rintro ⟨top,lo,mem⟩; exact ⟨lo,by omega,mem⟩
+  · rintro ⟨lo,top,mem⟩; exact ⟨by omega,lo,mem⟩
 
 theorem factor_pos (h : Nat) : 0<factor h :=
   Nat.mul_pos (Nat.succ_pos _) (Nat.mul_pos (by decide : 0<7)
