@@ -23,7 +23,7 @@ noncomputable def polarizedTarget (k : Nat) (s t : ℝ) : ℝ :=
   ((d.1 : ℝ) + (d.2.1 : ℝ)*(s+t)/2 + (d.2.2 : ℝ)*s*t)/16900
 
 theorem denominator_positive (j : Nat) : 0 < denominator j := by
-  rcases j with _ | (_ | (_ | (_ | j))) <;> decide
+  rcases j with _ | (_ | (_ | (_ | j))) <;> exact Nat.zero_lt_succ _
 
 theorem real_denominator_positive (j : Nat) : 0 < (denominator j : ℝ) := by
   exact_mod_cast denominator_positive j
@@ -64,6 +64,12 @@ theorem cap_normalized (mask j i : Nat) (hj : j ≤ 4) :
   apply (div_eq_iff (mul_ne_zero (by norm_num) (real_denominator_positive j).ne')).2
   cases hb : bit mask i <;> simp [cap,hb,Nat.cast_sub hn] <;> nlinarith only [hs]
 
+private theorem cast_primitive_add (a b : Nat) : (Nat.add a b : ℝ) = (a : ℝ) + (b : ℝ) :=
+  Nat.cast_add a b
+
+private theorem cast_primitive_mul (a b : Nat) : (Nat.mul a b : ℝ) = (a : ℝ) * (b : ℝ) :=
+  Nat.cast_mul a b
+
 private theorem matched_integer_coefficients {k l r v : Nat}
     (h : VegaCycleTubes.matches k l r v = true) :
     (v : ℝ) =
@@ -75,7 +81,7 @@ private theorem matched_integer_coefficients {k l r v : Nat}
   all_goals simp only [VegaCycleTubes.matches,Nat.beq_eq,Bool.false_eq_true] at h
   all_goals
     have hc := congrArg (fun n : Nat => (n : ℝ)) h
-    push_cast at hc
+    simp only [cast_primitive_add, cast_primitive_mul, Nat.cast_ofNat] at hc
     norm_num [targetCoefficients] <;> nlinarith only [hc]
 
 /-- A finite ordered mixed witness, divided by two and both vector scales, is
