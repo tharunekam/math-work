@@ -1,0 +1,9 @@
+# Common residues of frequent squared distances
+
+For an n-site planar set let R count the distinct positive lengths represented by at most n unordered pairs. The graph of the remaining lengths omits at most nR edges. If this graph contains no four-clique, Turán gives n(n−1)/2 ≤ floor(n²/3)+nR, hence n ≤ 6R+3. For n ≥ 10 the conditional two-rare claim follows. For an arbitrary n > 6R+3 there must therefore be a quadruple all of whose distances are frequent.
+
+The doubled Gram determinant for the six squared lengths of a planar quadruple vanishes, and the diagonal evaluation of its cubic polynomial is 4t³. For any injective real presentation of the scaled squared lengths over a commutative ring, a second ring map taking all frequent labels to a single t with 4t³ nonzero makes a frequent clique impossible. This includes algebraically independent normalized ratios together with the reference ratio 1. It also includes integer labels having a common residue t modulo arbitrary m with m not dividing 4t³.
+
+There is a stronger two-adic conclusion. On substituting t+4aᵢ in the six slots, the Gram determinant is 4t³ modulo 8; every first partial derivative at the diagonal has value 2t². If the common residue modulo four is odd, this leaves 4 modulo eight. Thus the same linear lower bound applies when just the frequent squared lengths are common real multiples of integers in one odd residue class modulo four. In particular it holds when every frequent distance is an odd multiple of the same length unit.
+
+Exact replay used all 423,752 quadruples on two 49-site lattices, 9,746,296 modulus checks and 131,070 nonempty subsets of the two 16-site grids. The center of an equilateral triangle gives the primitive spectrum [1,1,1,3,3,3] of squared lengths, showing why a single parity class alone does not suffice. The Lean gate grades the constituent declarations and stores the full output. The unrestricted root remains in progress.
