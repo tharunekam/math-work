@@ -8,7 +8,7 @@ namespace MathFleet.W114.ZeroCutKernel
 
 open MathFleet.W114.Stream47 MathFleet.W114.ZeroThree
 
-private def root : State := (39, 6007, 35184372088832, [6007,113,103,43,1951])
+private def root : ZeroThree.State := (39, 6007, 35184372088832, [6007,113,103,43,1951])
 private def before : Position := ⟨2060,136,765,791⟩
 private def afterCut : Position := ⟨3685,200,1383,1408⟩
 
