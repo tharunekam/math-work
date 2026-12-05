@@ -140,4 +140,45 @@ theorem common_four_term_shift_notMem_positiveDifferences {A P Q : Set ℕ}
 #print axioms four_term_difference_forces_endpoints
 #print axioms common_four_term_shift_notMem_positiveDifferences
 
+/-- Equal four-term sums with a common marked summand have identical
+remaining triples. Thus distinct four-sum representations cannot share
+a summand (after permuting to put it first). -/
+theorem four_sum_cancel_common {A : Set ℕ} (hA : NtupleCondition A 3)
+    {a b c d e f g : ℕ} (hb : b ∈ A) (hc : c ∈ A) (hd : d ∈ A)
+    (he : e ∈ A) (hf : f ∈ A) (hg : g ∈ A)
+    (hs : a + b + c + d = a + e + f + g) :
+    (b ::ₘ c ::ₘ d ::ₘ 0 : Multiset ℕ) = e ::ₘ f ::ₘ g ::ₘ 0 := by
+  let I : Multiset ℕ := b ::ₘ c ::ₘ d ::ₘ 0
+  let J : Multiset ℕ := e ::ₘ f ::ₘ g ::ₘ 0
+  change I = J
+  apply hA I J
+  · simpa [I] using And.intro hb (And.intro hc hd)
+  · simpa [J] using And.intro he (And.intro hf hg)
+  · simp [I]
+  · simp [J]
+  · simp [I, J]
+    omega
+
+/-- With disjoint blocks, two distinct mixed four-sum representations
+cannot share the marked vertex on the first side. -/
+theorem mixed_four_sum_marked_injective {A P Q : Set ℕ}
+    (hA : NtupleCondition A 3) (hP : P ⊆ A) (hQ : Q ⊆ A)
+    (hPQ : Disjoint P Q)
+    {a b c d e f g : ℕ} (hb : b ∈ P) (he : e ∈ P)
+    (hc : c ∈ Q) (hd : d ∈ Q) (hf : f ∈ Q) (hg : g ∈ Q)
+    (hs : a + b + c + d = a + e + f + g) :
+    b = e := by
+  have h := four_sum_cancel_common hA (hP hb) (hQ hc) (hQ hd)
+    (hP he) (hQ hf) (hQ hg) hs
+  have hm : b ∈ (e ::ₘ f ::ₘ g ::ₘ 0 : Multiset ℕ) :=
+    h ▸ (by simp : b ∈ (b ::ₘ c ::ₘ d ::ₘ 0 : Multiset ℕ))
+  simp only [Multiset.mem_cons, Multiset.notMem_zero, or_false] at hm
+  rcases hm with hbe | hbf | hbg
+  · exact hbe
+  · exact (Set.disjoint_left.mp hPQ hb (hbf.symm ▸ hf)).elim
+  · exact (Set.disjoint_left.mp hPQ hb (hbg.symm ▸ hg)).elim
+
+#print axioms four_sum_cancel_common
+#print axioms mixed_four_sum_marked_injective
+
 end Erdos41
