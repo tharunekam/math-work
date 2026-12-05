@@ -1,4 +1,5 @@
 import MathFleet.W114.CompactPrices
+import MathFleet.W114.DegreeCutoff
 
 /-! Decode the Huffman cutoff stream and the sparse integer price exceptions for 43 to 47.
 The decoder supplies numerical witnesses to a separate proof checker. -/
@@ -51,8 +52,8 @@ private def readSymbol (s : Bytes) (book : Book) (p : ℕ) : ℕ × ℕ :=
 where
   go : List ℕ → ℕ → ℕ → ℕ → ℕ → ℕ × ℕ
     | [], bit, _, _, _ => (0,bit)
-    | count::rest, bit, prefix, first, start =>
-      let code := 2*prefix + bitAt s bit
+    | count::rest, bit, priorCode, first, start =>
+      let code := 2*priorCode + bitAt s bit
       if first ≤ code && code < first+count then
         ((book.symbols[start+code-first]?).getD 0,bit+1)
       else go rest (bit+1) code (2*(first+count)) (start+count)
@@ -102,7 +103,10 @@ private def maskProd : List ℕ → ℕ → ℕ
 private def decodeZ (p : Packet) (b c prior H twice gap : ℕ) (xs : List ℕ) (bit : ℕ) :
     ℕ × ℕ :=
   let (tag,i) := readSymbol p.cut p.tagBook bit
-  if tag=0 then (b+1,i)
+  if p.maskBook.counts.isEmpty then
+    if tag=0 then (b+1,i) else if tag=1 then (H,i) else if tag=2 then (prior,i)
+    else (cutoffAfter b c H (tag-2) xs,i)
+  else if tag=0 then (b+1,i)
   else if tag=1 then (H,i)
   else if tag=2 then (prior,i)
   else if tag=3 then
