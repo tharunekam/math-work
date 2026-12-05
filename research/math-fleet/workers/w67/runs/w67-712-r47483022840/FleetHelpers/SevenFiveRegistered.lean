@@ -1,5 +1,5 @@
 import FleetHelpers.SevenFiveCover
-import FleetHelpers.RoundedDeletion
+import FleetHelpers.Deletion
 
 /-! W67 same-generation scheduled helper, disjoint from the foreground
 tetrahedron orbit computations. Register the seven-vertex (5,3) upper
@@ -33,7 +33,8 @@ private theorem quint_table :
 theorem card_le_thirty (H : Finset (Finset (Fin 7))) (hu : H.IsUniform 3)
     (hf : ¬ H.ContainsCompleteHypergraph 3 5) : H.card ≤ 30 := by
   let chosen := triples.filter (fun t => decide (asSet t ∉ H))
-  have hs : chosen.Sublist triples := List.filter_sublist
+  have hs : chosen.Sublist triples :=
+    List.filter_sublist (p := fun t => decide (asSet t ∉ H)) (l := triples)
   have covers : ∀ q ∈ quints, ∃ e ∈ chosen, ∀ v ∈ e, v ∈ q := by
     intro q hq
     obtain ⟨hsize, htable⟩ := quint_table q hq
@@ -92,18 +93,13 @@ theorem affine_lower : 72 ≤ Hypergraph.cliqueExtremalNumber 9 3 5 := by
 
 theorem exact_nine : Hypergraph.cliqueExtremalNumber 9 3 5 = 72 := by
   apply Nat.le_antisymm _ affine_lower
-  have h := FleetHelpers.RoundedDeletion.bound_spec (by decide : 3 ≤ 7) upper_seven 2
-  exact h
-
-/-- Integral deletion improves the upper density bound beyond 6/7.
-The bound is not asserted to be optimal. -/
-theorem density_upper {d : ℝ} (hd : FleetHelpers.Erdos712.HasDensity 5 3 d) :
-    d ≤ (17369 : ℝ) / 20832 := by
-  have h := FleetHelpers.RoundedDeletion.density_le_rounded (by decide : 3 ≤ 7)
-    upper_seven hd 57
-  have hb : FleetHelpers.RoundedDeletion.bound 7 3 30 57 = 34738 := by decide +kernel
-  rw [hb, show 7+57=64 by rfl, show Nat.choose 64 3 = 41664 by decide +kernel] at h
-  norm_num at h ⊢
-  exact h
+  have h8 : Hypergraph.cliqueExtremalNumber 8 3 5 * 5 ≤
+      8 * Hypergraph.cliqueExtremalNumber 7 3 5 :=
+    FleetHelpers.Deletion.deletion_count 7 3 5 (by decide)
+  have h9 : Hypergraph.cliqueExtremalNumber 9 3 5 * 6 ≤
+      9 * Hypergraph.cliqueExtremalNumber 8 3 5 :=
+    FleetHelpers.Deletion.deletion_count 8 3 5 (by decide)
+  have h7 := upper_seven
+  omega
 
 end FleetHelpers.SevenFiveRegistered
