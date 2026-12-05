@@ -1,0 +1,31 @@
+/home/runner/work/math-work/math-work/formal/MathFleet/W114/PositiveCheck.lean:57:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable
+    (have X := xs.toFinset;
+    have z := p.cutoff;
+    have H := p.horizon;
+    have e := p.exponent;
+    have K := 3 ^ (c + 1) * ∏ f ∈ X, f;
+    (∀ x ∈ xs, 0 < x) ∧
+      2 ≤ e ∧
+        2 ≤ H ∧
+          ↑D / ↑K / 2 ≤ 1 ∧
+            2 / (↑H - 1) ≤ rate p ∧
+              (∀ f ∈ X, 2 / (↑H - 1) ≤ cost xs p f) ∧
+                (44 ≤ z ∧ e = ZeroThree.certExponent z) ∧
+                  (∀ (j : Fin (c + 2)),
+                      ∀ U ∈ smallSubsets (max (z - 1) H + 1) xs,
+                        have q := candidate 1 (↑j) U;
+                        1 ≤ ↑j → min (b + 1) z ≤ q → q ≤ max (z - 1) H → q % 2097152 = 1 → comp q = true) ∧
+                    (∀ (k : Fin ((H + 1).log2 + 1)) (j : Fin (c + 1)),
+                        ∀ U ∈ smallSubsets (H + 1) xs,
+                          have q := candidate (↑k) (↑j) U;
+                          1 ≤ ↑k →
+                            z ≤ q →
+                              q ≤ H →
+                                ↑j ≠ 0 ∨ U.Nonempty →
+                                  2 / (↑q - 1) ≤ ↑↑j * rate p + ∑ f ∈ U, cost xs p f ∨ comp q = true) ∧
+                      1 / ↑(max 2097153 (min H (6 * z - 1))) + 8 / (3 * (2 ^ e - 2)) +
+                          (↑c * rate p + ∑ f ∈ X, cost xs p f) <
+                        1 - ↑D / ↑K / 2 - 1 / 2 ^ 100)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
