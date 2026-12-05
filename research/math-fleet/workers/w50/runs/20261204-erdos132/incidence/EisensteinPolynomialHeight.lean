@@ -8,7 +8,7 @@ import Mathlib.Data.Real.Archimedean
 namespace Erdos132.EisensteinPolynomialHeight
 
 open Finset
-open Erdos132.PlanarGram (Plane)
+open Erdos132.DiameterArc (Plane)
 open Erdos132.EisensteinTernary (Site normSq)
 open Erdos132.PrimePowerHeight (exponent weight)
 open OMA.S_erdos_132 (rareDistances)
@@ -97,7 +97,7 @@ theorem of_similarity (D m : ℕ) : ∃ N : ℕ, ∀ A : Finset Plane, N≤A.car
     change dist x y=d at heq
     rw [heq] at val
     have positive : 0<s*d^2 := mul_pos pos (pow_pos (heq ▸ dist_pos.mpr ne) _)
-    have lo : (0:ℝ)<(normSq (site x) (site y):ℝ) := val.trans_gt positive
+    have lo : (0:ℝ)<(normSq (site x) (site y):ℝ) := by rw [val]; exact positive
     have up : (normSq (site x) (site y):ℝ)≤(A.card^D:ℕ) := val.le.trans (height d hd)
     rw [←val,Int.floor_intCast]
     exact ⟨by exact_mod_cast lo,by exact_mod_cast up⟩
