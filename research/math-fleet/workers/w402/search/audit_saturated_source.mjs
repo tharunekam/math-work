@@ -5,6 +5,53 @@ import { pathToFileURL } from "node:url";
 
 // Replay the witnesses directly from the literals of a SaturatedLocal certificate.
 // No Python row, search routine, reference decoding, or Lean evaluator is shared.
+function numericWords(source) {
+  const read = name => {
+    const pattern = new RegExp("private def "+name+" : Array \\(ℕ × ℕ\\) := #\\[([^\\]]+)\\]");
+    const match = source.match(pattern);
+    if (!match) throw Error("missing array "+name);
+    const pairs = [...match[1].matchAll(/\((\d+),(0x[0-9a-f]+|\d+)\)/g)];
+    if (match[1].replace(/\((\d+),(0x[0-9a-f]+|\d+)\)/g,"").replace(/[\s,]/g,"")) throw Error("invalid integer pair");
+    return pairs.map(m=>[Number(m[1]),BigInt(m[2])]);
+  };
+  const items = read("itemTree"), offsets = read("offsetTree"), blocks = read("digitBlocks");
+  const groupSize = Number(source.match(/let block := digitBlocks\[i\/(\d+)\]/)[1]);
+  const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+  const words = [];
+  for (const [block,[count,initial]] of blocks.entries()) {
+    let bits = initial;
+    function next(tree,alphabet) {
+      let node=0;
+      for(let i=0;i<32;i++) {
+        if(!tree[node])throw Error("missing prefix branch");
+        const target = Number(tree[node][Number(bits&1n)]);bits >>= 1n;
+        if(target < alphabet) return target;
+        node=target-alphabet;
+      }
+      throw Error("prefix too long");
+    }
+    const symbols=[];
+    for(let t=0;t<count;t++) {
+      const symbol=next(items,321);
+      if(symbol<65)symbols.push(symbol);
+      else {
+        const width=next(offsets,20),scale=1n<<BigInt(width);
+        const distance=Number(scale+(bits&(scale-1n)));bits >>= BigInt(width);
+        if(distance>symbols.length)throw Error("backreference exceeds history");
+        for(let k=0;k<symbol-62;k++)symbols.push(symbols[symbols.length-distance]);
+      }
+    }
+    if(bits!==0n)throw Error("unconsumed block bits");
+    let cell="", rowCount=0;
+    for(const s of symbols) {
+      if(s===64){if(!cell.length)throw Error("empty certificate row");words.push(cell);rowCount++;cell="";}
+      else cell+=alpha[s];
+    }
+    if(cell.length || rowCount>groupSize || (block+1<blocks.length&&rowCount!==groupSize))throw Error("invalid block extent");
+  }
+  return Array.from({length:Math.ceil(words.length/32)},(_,k)=>words.slice(32*k,32*k+32));
+}
+
 export function auditLean(source) {
   const required=(ok,why)=>{ if(!ok) throw Error(why); };
   const alpha="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
@@ -15,6 +62,7 @@ export function auditLean(source) {
     required(cells.length>0 && cells.length<=32,"unexpected bank extent");
     banks.push(cells);
   }
+  if (banks.length === 0 && source.includes('private def itemTree')) banks.push(...numericWords(source));
   if (banks.length === 0) {
     const joined=source.match(/private def cells : Array String := #\[([^\]]+)\]/);
     required(joined,"missing row banks");
@@ -32,7 +80,8 @@ export function auditLean(source) {
   required(conclusion, "missing certificate conclusion");
   const total=+conclusion[1], root=+conclusion[2];
   const rootNames=JSON.parse(source.match(/(?:near|near seed) db witness (\[[,\d]+\])/)[1]);
-  const rankless=source.includes("decodeRanklessCell 21 i (bases[k]?.getD 0) text");
+  const automatic=source.includes("decodeAutomaticBits 21 i");
+  const rankless=automatic || source.includes("decodeRanklessBits 21 i") || source.includes("decodeRanklessCell 21 i (bases[k]?.getD 0) text");
   required(rankless || source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
   const rows=[], tally={}; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
@@ -100,6 +149,7 @@ export function auditLean(source) {
       return [...used,finish];
     }
     function closeThrough(start,finish,length){
+      if (finish>=n || n<length || !old[finish]) return null;
       const layers=[1<<finish];
       for(let d=1;d<=length-2;d++) {
         let admitting=0;
@@ -115,7 +165,7 @@ export function auditLean(source) {
         }
         return false;
       }
-      required(find(start,length-2,1<<start),"encoded closing cycle is absent");
+      if (!find(start,length-2,1<<start)) return null;
       return [...path,finish];
     }
     const validWalk=(host,path)=>path.every(x=>nat(x,0,host.length))&&path.slice(1).every((v,k)=>(host[path[k]]>>v)&1);
@@ -143,10 +193,11 @@ export function auditLean(source) {
         const b=sequence(old[j]||0,n).find(b=>b!==p&&((old[a]>>b)&1));
         if(b!==undefined){ring=[p,a,b,j];break;}
       }
+      if(!ring && automatic) ring=closeThrough(p,j,8)||closeThrough(p,j,16);
       if(!ring) {
-        if(small(1)===0) ring=rankless?closeThrough(p,j,8):recoverPath(old,p,j,8,gamma());
+        if(!automatic && small(1)===0) ring=rankless?closeThrough(p,j,8):recoverPath(old,p,j,8,gamma());
         else {
-          const kind=small(2);
+          const kind=automatic ? (small(1)===0 ? 2 : (small(1)===0 ? 0 : 3)) : small(2);
           if(kind===1) ring=rankless?closeThrough(p,j,16):recoverPath(old,p,j,16,gamma());
           else if(kind===3) {
             const len=small(5),path=recoverPath(host,0,1,len,gamma(),j);
@@ -166,7 +217,7 @@ export function auditLean(source) {
           }
         }
       }
-      required([4,8,16].includes(ring.length)&&new Set(ring).size===ring.length,"simple dyadic cycle");
+      required(ring && [4,8,16].includes(ring.length)&&new Set(ring).size===ring.length,"simple dyadic cycle");
       required(ring[0]===p&&ring.at(-1)===j&&validWalk(host,[...ring,p]),"cycle edges");
       add("cycle_"+ring.length);
     }
