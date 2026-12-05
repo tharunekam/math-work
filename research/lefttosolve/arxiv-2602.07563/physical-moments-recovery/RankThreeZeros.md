@@ -1,0 +1,42 @@
+# The first zero and all possible cancellations at matching rank three
+
+Let $m,n\ge3$ be integers. Write $F(t)=\mathbb E\exp(tC_{3,m,n})$ in its domain of convergence and continue the rational function in $t$. Use $s=3t/(mn)$ for the scale on which the first pole is 1. This is a refinement of Wästlund's Proposition 15, which proves a zero-free unit disk. Section 4.1 of the same paper illustrates an unreduced common factor at a noninteger parameter. The facts below determine the smallest zero for every integer rank-three board and exclude all cancellations at this rank.
+
+## The nearest complex zero is real, positive, and simple
+
+Set $J(t)=(mn-2t)((m-1)n-t)(m(n-1)-t)$ and $P(t)=J(t)-t^2$. The denominator $Q(t)$ is the six-factor expression (36) in Wästlund. Recurrence (41) gives the exact identity
+$$
+ F(t)=mn(m-2)(m-1)(n-2)(n-1)P(t)/Q(t).
+$$
+The cubic coefficient of $J$ and $P$ is $-2$, as in the factored expression (38). The displayed expansions (37) and (38) print the opposite leading sign. The constant above restores $F(0)=1$. The accompanying symbolic calculation independently derives the identity from (41).
+
+There is exactly one $r=r_{m,n}\in(0,1/2)$ satisfying
+$$
+ (1-2r)[m(1-r)-1][n(1-r)-1]=r^2.                     \tag{1}
+$$
+In fact the ratio of the left side to $r^2$ decreases strictly from infinity to zero. All three factors in the numerator are positive and strictly decreasing there. Thus the equality is transverse and $mn r$ is a simple zero of $P$. When $|t|=mn x$ with $0<x<1/2$, the reverse triangle inequality applied to each of the three positive linear factors of $J$ gives $|J(t)|\ge J(mn x)$. For $x<r$, the right side strictly exceeds $|t|^2$. For $x=r$, equality in the first factor requires $t=mn r>0$. Consequently $mn r$ is the unique zero of $P$ having minimum modulus.
+
+## On integer boards every denominator factor survives
+
+The six possible denominator roots in (36) comprise four types under transposition. Evaluation of the same fixed numerator gives
+$$
+\begin{aligned}
+ P(mn/3)&=(mn/3)^2\left((2m-3)(2n-3)/3-1\right)>0,\\
+ P((m-1)n/2)&=\frac{(m-1)n^2}{4}\,((m+1)n-3m+1)>0,\\
+ P((m-2)n)&=2n^2((4-m)n-2)\ne0,\\
+ P((m-1)(n-1))&=(m-1)(n-1)(-2mn+3m+3n-3)<0 .
+\end{aligned}
+$$
+For the second line the final factor is $(m+1)(n-3)+4$. In the third line the final factor is at least 1 when $m=3$, and at most $-2$ when $m\ge4$. In the fourth line the final factor is $-3-3(m-3)-3(n-3)-2(m-3)(n-3)$. Transposition gives the other two evaluations. This includes repeated denominator factors on the thin and square boards. In particular the minimum-modulus numerator zero above is an actual zero of the rational continuation, and every root of $Q$ is an actual pole with its full listed multiplicity.
+
+## Sharp universal radius and a large-board limit
+
+For fixed $x\in(0,1/2)$, the ratio in (1) increases strictly in each of $m,n$. Its unique crossing $r_{m,n}$ therefore increases strictly in each dimension. The best uniform normalized zero-free open disk has radius $3r_{3,3}$, attained only at the $3\times3$ board. Here $r_{3,3}$ is the unique root in $(0,1/2)$ of $9r^3-16r^2+10r-2=0$. At $x=7/18$, the ratio is $2(11m-18)(11n-18)/441\ge 50/49$. Hence every board is zero-free on the **closed** normalized disk $|s|\le 7/6$. At $x=5/12$, the ratio is $(7m-12)(7n-12)/150$, at least $128/75$ when $m,n\ge4$. This sharper bound is the one used in the independent all-rectangles cumulant proof.
+
+If $m,n\to\infty$, then $r_{m,n}\to1/2$, since the ratio in (1) diverges at every fixed $x<1/2$. Writing $\delta=1/2-r_{m,n}$, equation (1) gives
+$$
+ mn\delta=\frac{(1/2-\delta)^2}{2(1/2+\delta-1/m)(1/2+\delta-1/n)}\longrightarrow \frac12 .
+$$
+Consequently the first actual zero in unscaled physical coordinates is $mn/2-1/2+o(1)$, with no restriction on the aspect ratio provided both dimensions tend to infinity.
+
+Johan Wästlund, *Moment generating functions in combinatorial optimization: Bipartite matching*, §§4.1, 4.3–4.4, equations (36)–(39), (41), and Proposition 15, [arXiv:2602.07563](https://arxiv.org/abs/2602.07563). The independent all-rectangles cumulant argument in this research record uses the same published factor comparison.
