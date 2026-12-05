@@ -1,0 +1,75 @@
+name: W113 retain checked regional Lean objects
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/bridge/kernel/export-c04.json
+permissions:
+  contents: read
+  actions: read
+jobs:
+  export:
+    name: Authenticate completed C04 modules and retain their importable objects
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: evidence
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/actions/w113-modular-lean/
+            /research/math-fleet/workers/w113/bridge/kernel/
+      - uses: ./evidence/.github/actions/w113-modular-lean
+      - name: Authenticate the source run
+        id: origin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          spec=evidence/research/math-fleet/workers/w113/bridge/kernel/export-c04.json
+          runid=$(jq -r '.run_id' "$spec")
+          commit=$(jq -r '.source_commit' "$spec")
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$runid" --jq '[.head_sha,.conclusion,.path,.head_branch] | @tsv' > origin.tsv
+          IFS=$'\t' read -r head status workflow branch < origin.tsv
+          test "$head" = "$commit"
+          test "$status" = success
+          test "$workflow" = .github/workflows/w113-modular-kernel.yml
+          test "$branch" = research/math-fleet/w113
+          echo "run=$runid" >> "$GITHUB_OUTPUT"
+          echo "sha=$commit" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: ${{ steps.origin.outputs.run }}
+          github-token: ${{ github.token }}
+          name: w113-kernel-shared
+          path: artifacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: ${{ steps.origin.outputs.run }}
+          github-token: ${{ github.token }}
+          pattern: w113-kernel-lane-*
+          merge-multiple: true
+          path: artifacts
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          run-id: ${{ steps.origin.outputs.run }}
+          github-token: ${{ github.token }}
+          name: w113-kernel-verdict-${{ steps.origin.outputs.sha }}
+          path: previous
+      - name: Reproduce the join and export the exact regional objects
+        run: |
+          set -euo pipefail
+          tar --zstd -xf artifacts/kernel-shared.tar.zst
+          for n in {0..7}; do tar --zstd -xf "artifacts/kernel-lane-$n.tar.zst"; done
+          python3 -I evidence/research/math-fleet/workers/w113/bridge/kernel/export_prior.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: w113-C04-regional-objects-${{ steps.origin.outputs.sha }}
+          path: |
+            receipts/W113Vega13-C04-olean.*
+            receipts/export-origin.json
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 30
