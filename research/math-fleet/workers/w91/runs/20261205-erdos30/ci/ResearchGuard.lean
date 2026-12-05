@@ -1,3 +1,17 @@
+import BoseChosenGenerator
+import BoseQuarticConstruction
+import BoseQuarticCriterion
+import BosePrimitiveCycle
+import BoseOmittedCycle
+import BoseOmittedSite
+import BoseOneOmission
+import BoseCriticalMoment
+import BoseThreeWeights
+import HermiteTail
+import HermitePolynomial
+import HermiteNodes
+import OneOmissionScalar
+import BoseQuarticRelative
 import BoseQuarticField
 import SmallQuarticRulers
 import BoseQuarticInterval
@@ -241,3 +255,41 @@ import CyclicBoundary
 #print axioms W91.BoseQuarticField.conjugation_apply
 #print axioms W91.BoseQuarticField.conjugation_base
 #print axioms W91.BoseQuarticField.quartic_interval_of_quadratic_field
+#print axioms W91.PhaseCount.longer_arc_of_many_starts
+#print axioms W91.PhaseCount.integer_bound_of_many_starts
+#print axioms W91.BoseQuarticRelative.difference_iff_not_fixed
+#print axioms W91.BoseQuarticRelative.quadratic_difference_iff
+#print axioms W91.OneOmissionScalar.threeWeights_eq
+#print axioms W91.OneOmissionScalar.oneOmissionCoeff_eq
+#print axioms W91.OneOmissionScalar.oneOmissionMoment_eq
+#print axioms W91.OneOmissionScalar.oneOmissionMoment_ne_zero_iff
+#print axioms W91.HermiteNodes.homogeneous_perm
+#print axioms W91.HermiteNodes.dividedStep
+#print axioms W91.HermiteNodes.four_distinct
+#print axioms W91.HermiteNodes.four_repeat
+#print axioms W91.HermitePolynomial.recover
+#print axioms W91.HermitePolynomial.homogeneous_neg
+#print axioms W91.HermitePolynomial.coeff_of_truncated_product
+#print axioms W91.HermitePolynomial.coeff_of_cycle_square
+#print axioms W91.HermiteTail.three_term_sum
+#print axioms W91.BoseThreeWeights.weighted_sum_eq
+#print axioms W91.BoseCriticalMoment.windowPoly_eval
+#print axioms W91.BoseCriticalMoment.windowPoly_degree
+#print axioms W91.BoseCriticalMoment.unit_moment
+#print axioms W91.BoseCriticalMoment.critical_coefficient_empty_arc
+#print axioms W91.BoseOneOmission.active_degree
+#print axioms W91.BoseOneOmission.active_expansion
+#print axioms W91.BoseOneOmission.unique_active_degree
+#print axioms W91.BoseOneOmission.critical_coefficient_one_omission
+#print axioms W91.BoseOmittedSite.sum_omitted_site
+#print axioms W91.BoseOmittedSite.active_normalize
+#print axioms W91.BoseOmittedSite.normalized_critical_coefficient
+#print axioms W91.BoseOmittedCycle.omitted_times_four
+#print axioms W91.BoseOmittedCycle.omitted_hermite
+#print axioms W91.BosePrimitiveCycle.primitive_cycle_binomial
+#print axioms W91.BosePrimitiveCycle.primitive_phase
+#print axioms W91.BosePrimitiveCycle.primitive_direction
+#print axioms W91.BoseQuarticCriterion.interval_of_critical_coefficient
+#print axioms W91.BoseQuarticConstruction.interval_of_nonexceptional_quartic
+#print axioms W91.BoseChosenGenerator.exists_phase_equiv
+#print axioms W91.BoseChosenGenerator.interval_of_primitive_point
