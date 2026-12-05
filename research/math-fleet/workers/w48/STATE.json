@@ -17,7 +17,7 @@
     "root_proof_pr_found": false,
     "site_reported_active_agents": 0,
     "remaining_root_goals": 1,
-    "latest_upstream_recheck": "fa859800816d3f5a8265d736c5c347aeea86adab",
+    "latest_upstream_recheck": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5",
     "latest_root_path_present": false,
     "pin_and_original_R2_unchanged": true,
     "latest_official_desk_audit": "Read official agent brief and root page: root open, 0 active agents shown, posted depth13 and earlier continuum notes inspected; all-state upstream PR search includes R3 and variants, no exact root solution. Concurrent w48 commits d6996da and 1db5293 were preserved. No root submission."
@@ -129,7 +129,12 @@
     },
     "depth14_exact": {
       "receipt": "research/lefttosolve/Erdos41.erdos_41/depth14.json",
-      "result": "d14 = 1297/2197 at one normalized row. Two independent exact searches agree at each of 15 levels, 247299054 visited prefixes apiece, zero depth-14 rows strictly below the threshold. A forced-coordinate search finds one equality row; first extension is 2704. Thus d15 >= 405/686. Exhaustive computational result; the depth-14 lower bound has no Lean kernel certificate."
+      "result": "d14 = 1297/2197 at one normalized row. Two independent exact searches agree at each of 15 levels, 247299054 visited prefixes apiece, zero depth-14 rows strictly below the threshold. A forced-coordinate search finds one equality row; first extension is 2704. Thus d15 >= 405/686. Exhaustive computational result; the depth-14 lower bound has no Lean kernel certificate.",
+      "kernel_attainment": {
+        "source_commit": "1e4d1e5a7c7a472f73ec97239c261e27b4ae360b",
+        "receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/depth14-witness-original.txt",
+        "status": "Passing pinned Lean 4.33.1 check of the 14-element witness, all cubic deadlines, and unique unordered triple sums. The lower bound over all rows remains a reproducible computational certificate."
+      }
     },
     "structural_results_20261205": {
       "source_commits": [
@@ -144,6 +149,31 @@
         "Lower cubic density forces recurrent finite translated patterns of unordered triple sums on common long intervals of shells. Existence of those patterns alone is compatible with arbitrary finite cube dimension."
       ],
       "status": "Written research and finite computations, with focused Lean sublemmas. No general root implication proved."
+    },
+    "depth15_search": {
+      "driver": "research/lefttosolve/Erdos41.erdos_41/depth15_search.py",
+      "progress": "research/lefttosolve/Erdos41.erdos_41/receipts/depth15-progress.json",
+      "result": "A verified 15-term row gives d15 <= 1468/2197 as of 2d8d51c. The exact 15-term optimum is pending. Read the newest search progress before scheduling any shards."
+    },
+    "prescribed_prefix": {
+      "sources": [
+        "research/lefttosolve/Erdos41.erdos_41/PrefixTransplantation.md",
+        "research/lefttosolve/Erdos41.erdos_41/SparsePrefixTransplantation.md",
+        "research/lefttosolve/Erdos41.erdos_41/PrefixTransplant.lean",
+        "research/lefttosolve/Erdos41.erdos_41/RootedDeadline.lean"
+      ],
+      "kernel_receipt": "research/lefttosolve/Erdos41.erdos_41/receipts/prefix-transplant-local.txt",
+      "result": "Lean kernel verifies that every bounded B3 prefix permits a no-carry graft of any B3 tail; ordinary exact integer triple sums with repetitions remain unique. The proposed root-equivalence bridge and the newer diameter-independent written refinements must be distinguished from this verified lemma."
+    },
+    "uniform_odd_cycle": {
+      "source": "research/lefttosolve/Erdos41.erdos_41/UniformOddCycleVariance.md",
+      "commit": "e20a9bb10714730462712f02d5a600e417516bd2",
+      "result": "Written seven/long odd-cycle argument improves the variance-one threshold to 1+gamma for critical shells and reaches exactly half-retained flat clouds. A general counterexample is not known to have suitable shell variance."
+    },
+    "marked_recurrence": {
+      "source": "research/lefttosolve/Erdos41.erdos_41/MarkedShellRecurrence.md",
+      "commit": "a8057dd397580967aaacc9556852aed9402b9152",
+      "result": "Positive lower critical density forces further marked recurrent translation patterns, with macroscopic label separation, on a positive upper density of shell windows. No global contradiction established."
     }
   }
 }
