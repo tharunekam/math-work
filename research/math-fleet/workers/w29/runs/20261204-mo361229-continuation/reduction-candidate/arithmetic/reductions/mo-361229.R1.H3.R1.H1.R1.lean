@@ -7,7 +7,10 @@ open NumberField Polynomial Filter Topology
 /-- An integral arithmetic domain of positive relative dimension and constant closed
 height has a birational monic model over a localized number ring. Its finite-field
 specializations satisfy the square-root point estimate away from finitely many primes. -/
-def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
+def H1 : Prop :=
+  let commonChart (X Y : Type) [CommRing X] [CommRing Y] : Prop :=
+    ∃ (x : X) (y : Y), x ≠ 0 ∧ y ≠ 0 ∧ Nonempty (Localization.Away x ≃+* Localization.Away y)
+  ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.FiniteType ℤ A]
     (k : ℕ), ringKrullDim A = ((k+1)+1 : ℕ) →
     (∀ m : MaximalSpectrum A, ringKrullDim (Localization.AtPrime m.asIdeal) = ((k+1)+1 : ℕ)) →
     ∃ (K : Type) (_ : Field K) (_ : NumberField K) (s : ℤ), s ≠ 0 ∧
@@ -16,7 +19,7 @@ def H1 : Prop := ∀ (A : Type) [CommRing A] [IsDomain A] [CharZero A] [Algebra.
       let B := AdjoinRoot Q
       Q.Monic ∧ IsDomain B ∧ @Algebra.FiniteType ℤ B _ _ (Ring.toIntAlgebra B) ∧
       ringKrullDim B = ((k+1)+1 : ℕ) ∧
-      (∃ (a : A) (b : B), a ≠ 0 ∧ b ≠ 0 ∧ Nonempty (Localization.Away a ≃+* Localization.Away b)) ∧
+      commonChart A B ∧
       ∃ z : ℤ, z ≠ 0 ∧ ∃ C : ℝ, 0 ≤ C ∧
         ∀ (F : Type) [Field F] [Fintype F] [Algebra O F], (z : F) ≠ 0 →
         let Q' := Q.map (MvPolynomial.map (algebraMap O F))
