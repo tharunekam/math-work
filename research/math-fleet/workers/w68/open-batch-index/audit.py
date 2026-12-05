@@ -254,8 +254,12 @@ def linear_paths(repo, pr, count):
         if len(parents)!=1 or not oma.GIT_SHA.fullmatch(parents[0]):
             return None
         current=parents[0]
+    return changed_paths(repo,current,head)
+
+
+def changed_paths(repo,merge_base,head):
     diff=git(repo,["diff-tree","-r","--no-renames","--no-ext-diff","--no-commit-id",
-                   "--name-status","-z",current,head,"--"])
+                   "--name-status","-z",merge_base,head,"--"])
     parts=diff.split(b"\0")
     if parts[-1]!=b"" or len(parts)%2!=1:
         raise ValueError("malformed Git changed-file listing")
@@ -268,7 +272,7 @@ def linear_paths(repo, pr, count):
     # Git without rename detection intentionally returns both names. If adds and
     # deletes coexist, only the GitHub rename-aware changed_files count may differ.
     unambiguous=not (b"A" in names.values() and b"D" in names.values())
-    return current, set(names), len(names) if unambiguous else None
+    return merge_base, set(names), len(names) if unambiguous else None
 
 
 def audit_native(group, counts, cache, budget, errors):
@@ -308,17 +312,118 @@ def audit_native(group, counts, cache, budget, errors):
                     errors[number]=str(exc)[:250]
 
 
+def certified_merge_base(repo, pr, ahead):
+    """Certify a comparison from pinned commits and the upstream PR ahead count, even in shallow history."""
+    head,base=pr["headRefOid"],pr["baseRefOid"]
+    def ancestor(a,b):
+        result=subprocess.run(["git","-C",str(repo),"merge-base","--is-ancestor",a,b],
+                              env={**os.environ,"GIT_NO_LAZY_FETCH":"1"},capture_output=True,timeout=20)
+        return result.returncode==0
+    if ancestor(base,head):
+        return base
+    if ahead is not None and (type(ahead) is not int or not 1<=ahead<=2048):
+        return None
+
+    def difference(tip,candidate,limit):
+        unique=set(git(repo,["rev-list",f"--max-count={limit+1}",tip,"^"+candidate]).decode().split())
+        if len(unique)>limit:
+            return None
+        # A shallow boundary may suppress parent edges from rev-list. Inspect
+        # the actual commit headers and require every outgoing edge to lead
+        # into the proved common history.
+        frontier=set()
+        for oid in unique:
+            header=git(repo,["cat-file","commit",oid]).split(b"\n\n",1)[0]
+            frontier.update(line[7:].decode() for line in header.splitlines() if line.startswith(b"parent "))
+        if any(not ancestor(parent,candidate) for parent in frontier-unique):
+            return None
+        return unique
+
+    merge_bases=git(repo,["merge-base","--all",base,head],check=False).decode().split()
+    for candidate in merge_bases:
+        if not ancestor(candidate,base):
+            continue
+        head_only=difference(head,candidate,ahead if ahead is not None else 512)
+        if head_only is None:
+            continue
+        if ahead is not None:
+            if len(head_only)==ahead:
+                return candidate
+            continue
+        # Without a provider count, close both sides of the comparison. If
+        # there is no shared commit outside candidate's history, candidate is
+        # the unique best common ancestor in the full source graph.
+        base_only=difference(base,candidate,512)
+        if base_only is not None and head_only.isdisjoint(base_only):
+            return candidate
+    return None
+
+
+def nonlinear_stage(group,counts,cache,budget,errors):
+    residual=[p for p in group if cache.get(p) is None]
+    if not residual:
+        return
+    with tempfile.TemporaryDirectory() as tmp:
+        repo=Path(tmp)
+        git(repo,["init","-q","--bare"])
+        git(repo,["remote","add","origin",f"https://github.com/{oma.UPSTREAM}.git"])
+        git(repo,["config","remote.origin.promisor","true"])
+        git(repo,["config","remote.origin.partialclonefilter","tree:0"])
+        found={}
+        for depth in (16,96,384):
+            budget.check()
+            todo=[p for p in residual if p["number"] not in found]
+            if not todo:break
+            refs=sorted({p[k] for p in todo for k in ("baseRefOid","headRefOid")})
+            git(repo,["-c","protocol.version=2","fetch","-q","--no-tags","--no-write-fetch-head",
+                      "--no-auto-maintenance","--filter=tree:0",f"--depth={depth}","--stdin","origin"],
+                data=("\n".join(refs)+"\n").encode(),seconds=120,check=False)
+            for p in todo:
+                n=p["number"]
+                try:
+                    mb=certified_merge_base(repo,p,counts.get(n,(None,None))[0])
+                    if mb:found[n]=mb
+                except (ValueError,subprocess.TimeoutExpired) as exc:
+                    errors[n]=str(exc)[:240]
+        if not found:return
+        trees=set()
+        for p in residual:
+            if p["number"] in found:
+                for oid in (found[p["number"]],p["headRefOid"]):
+                    header=git(repo,["cat-file","commit",oid]).split(b"\n",1)[0]
+                    if not header.startswith(b"tree ") or not oma.GIT_SHA.fullmatch(header[5:].decode()):
+                        raise ValueError("commit has no valid root tree")
+                    trees.add(header[5:].decode())
+        git(repo,["-c","protocol.version=2","fetch","-q","--no-tags","--no-write-fetch-head","--no-auto-maintenance",
+                  "--filter=blob:none","--stdin","origin"],data=("\n".join(sorted(trees))+"\n").encode(),
+            seconds=125,check=False)
+        for p in residual:
+            n=p["number"]
+            if n not in found:continue
+            try:
+                mb,paths,derived=changed_paths(repo,found[n],p["headRefOid"])
+                count,official=counts.get(n,(None,None))
+                if official is not None and (official>len(paths) or (derived is not None and derived!=official)):
+                    raise ValueError("certified merge-base diff disagrees with GitHub changed-file count")
+                cache.put(dict(p,changedFiles=official if official is not None else derived),paths,
+                          method="git-merge-base",merge_base=mb,commits=count)
+                errors.pop(n,None)
+            except (ValueError,subprocess.TimeoutExpired) as exc:
+                errors[n]=str(exc)[:240]
+
 def native_stage(rows,cache,budget):
     errors={}
     pending=[p for _,p in sorted(rows.items()) if cache.get(p) is None]
+    next_group_query=0
     for offset in range(0,len(pending),64):
         budget.check()
         group=pending[offset:offset+64]
         try:
-            counts=commit_counts(group)
+            counts=commit_counts(group) if time.monotonic()>=next_group_query else {}
         except ERRORS + (subprocess.TimeoutExpired,) as exc:
             budget.failure(exc)
             print("GitHub commit-count query: "+str(exc)[:230],flush=True)
+            next_group_query=time.monotonic()+300
             counts={}
         missing=[p for p in group if p["number"] not in counts]
         # Metadata is a separate, smaller endpoint than the failing file service.
@@ -333,6 +438,7 @@ def native_stage(rows,cache,budget):
                         errors[pr["number"]]=str(exc)[:250]
         try:
             audit_native(group,counts,cache,budget,errors)
+            nonlinear_stage(group,counts,cache,budget,errors)
         except (ValueError,subprocess.TimeoutExpired) as exc:
             for pr in group:
                 if cache.get(pr) is None: errors[pr["number"]]=str(exc)[:250]
@@ -586,6 +692,25 @@ def restore_inventory(directory):
     return rows,{**receipt,"reused_from_run":47494196156}
 
 
+class InitialBudget:
+    def __init__(self, budget):
+        self.budget=budget
+        remaining=budget.deadline-time.monotonic()
+        self.deadline=budget.deadline-min(5*60,remaining/5)
+
+    def check(self):
+        self.budget.check()
+        if time.monotonic()>=self.deadline:
+            raise InitialFinished()
+
+    def failure(self, exc):
+        self.budget.failure(exc)
+
+
+class InitialFinished(Exception):
+    pass
+
+
 def run(out, minutes, prior=None, probe=False):
     out.mkdir(parents=True, exist_ok=True)
     cache = Cache(out / "cache.sqlite")
@@ -605,8 +730,12 @@ def run(out, minutes, prior=None, probe=False):
             print(f"{label} inventory: {info}", flush=True)
             if info["pause"]:
                 raise Paused(info["pause"])
-            errors.update(native_stage(rows,cache,budget))
-            errors.update(hydrate(rows, cache, budget))
+            phase_budget=InitialBudget(budget) if label=="initial" and not probe else budget
+            try:
+                errors.update(native_stage(rows,cache,phase_budget))
+                errors.update(hydrate(rows,cache,phase_budget))
+            except InitialFinished:
+                print("Initial coverage checkpointed; refreshing terminal membership",flush=True)
     except (Paused,) + ERRORS as exc:
         pause = str(exc)[:260]
     finally:

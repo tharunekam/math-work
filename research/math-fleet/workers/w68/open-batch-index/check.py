@@ -130,6 +130,22 @@ class TestBatchIndex(TestCase):
             other=commit(tree("third"),[base])
             merge=commit(tree("merged"),[head,other])
             self.assertIsNone(audit.linear_paths(repo,{**current,"headRefOid":merge},1))
+            main_tip=commit(tree("main"),[base])
+            divergent={**current,"baseRefOid":main_tip,"headRefOid":merge}
+            self.assertEqual(audit.certified_merge_base(repo,divergent,3),base)
+            self.assertIsNone(audit.certified_merge_base(repo,divergent,2))
+            self.assertEqual(audit.certified_merge_base(repo,divergent,None),base)
+            # A shallow merge can expose a candidate while hiding an outgoing
+            # parent. The complete-edges test must reject that truncated graph.
+            shallow=repo/"shallow"
+            shallow.write_text(other+"\n")
+            self.assertEqual(audit.certified_merge_base(repo,divergent,None),base)
+            visible=commit(tree("visible"),[base])
+            hidden=commit(tree("hidden"),[other])
+            side=commit(tree("side"),[hidden])
+            unknown=commit(tree("unknown"),[visible,side])
+            shallow.write_text(side+"\n")
+            self.assertIsNone(audit.certified_merge_base(repo,{**divergent,"headRefOid":unknown},None))
 
     def test_projected_pagination_uses_supported_cli_options(self):
         items=[{"filename":f"file-{n}","status":"added","previous_filename":None} for n in range(100)]

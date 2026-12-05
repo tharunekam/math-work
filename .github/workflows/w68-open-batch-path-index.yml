@@ -29,33 +29,23 @@ jobs:
         run: |
           python3 -I tests/test_oma_publish_batch_priority.py
           python3 -I research/math-fleet/workers/w68/open-batch-index/check.py
-      - name: Restore previously verified PR revisions
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        with:
-          path: open-batch-result/cache.sqlite
-          key: w68-open-batch-paths-v1-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: w68-open-batch-paths-v1-
-      - name: Restore the certified initial inventory of 6,039 batches
+      - name: Restore the 4,085 verified path inventories from the previous run
         uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0
         with:
-          name: w68-open-batch-paths-47494196156-1
+          name: w68-open-batch-paths-47495522049-1
           github-token: ${{ github.token }}
-          run-id: 47494196156
-          path: prior-index
-      - name: Verify a stratified sample of native path inventories
+          run-id: 47495522049
+          path: previous-index
+      - name: Verify the immutable SQLite checkpoint
+        run: |
+          cd previous-index
+          echo '3c343562cef934e8b2637618f36bc023d1259efc62971caa8e58facc8930725f  cache.sqlite' | sha256sum -c -
+          mkdir -p ../open-batch-result
+          cp cache.sqlite ../open-batch-result/cache.sqlite
+      - name: Refresh open membership and verify only unobserved changes
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 5 --prior prior-index --probe
-      - name: Publish early native coverage and diagnostic evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: w68-open-batch-probe-${{ github.run_id }}-${{ github.run_attempt }}
-          path: open-batch-result/
-          retention-days: 7
-      - name: Read open batch membership and changed paths
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 65 --prior prior-index
+        run: python3 -I research/math-fleet/workers/w68/open-batch-index/audit.py --minutes 75
       - name: Preserve the coverage report and full path observations
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
