@@ -36,7 +36,7 @@ theorem side_agrees_on_hinge (b : AffineBasis (Fin 4) ℝ E3) (f : Fin 4 → E3 
   apply Set.EqOn.mono (convexHull_subset_affineSpan _)
   apply AffineMap.eqOn_affineSpan
   rintro x ⟨k, hk, rfl⟩
-  have h : k ≠ i ∧ k ≠ 3 := by simpa [t] using hk
+  have h : k ≠ i ∧ k ≠ 3 := by simpa [t, and_comm] using hk
   exact hv i hi k h.1 h.2
 
 /-- Four compatible indexed placements give the exact edge unfolding in the registered statement. -/
