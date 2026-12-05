@@ -123,7 +123,8 @@ private theorem table_sum : total period rows = limitPerPeriod := by
       (count period 34359738368 (row 34359738368 []).2 +
       (count period 68719476736 (row 68719476736 []).2 +
       (count period 274877906944 [] + 0))))))))))))))))))) = limitPerPeriod
-  simp only [count_18, count_24, count_25, count_26, count_27, count_28, count_30, count_31, count_33, count_35, count_37, count_39, count_41, count_42, count_44, count_46, count_47, count_48, count_tail] <;> decide +kernel
+  simp only [count_18, count_24, count_25, count_26, count_27, count_28, count_30, count_31, count_33, count_35, count_37, count_39, count_41, count_42, count_44, count_46, count_47, count_48, count_tail]
+  decide +kernel
 
 private theorem enter_row {N u e a : ℕ} {ds : List ℕ}
     (positive : 0 < u) (bound : u ≤ N) (he : e = 4096*u)

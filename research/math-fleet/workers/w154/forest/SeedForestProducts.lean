@@ -81,7 +81,7 @@ theorem normalized_products {D B H J U V : ℚ}
   have hu : U = D * H / (D * B + 1) := (eq_div_iff h₁).mpr ((mul_comm _ _).trans u)
   have hv : V = 2 * B * J / (H * J + 1) := (eq_div_iff h₂).mpr ((mul_comm _ _).trans v)
   rw [hu, hv]
-  constructor <;> field_simp [dpos.ne', bpos.ne', hpos.ne', jpos.ne', h₁, h₂] <;> ring
+  constructor <;> field_simp [dpos.ne', bpos.ne', hpos.ne', jpos.ne', h₁, h₂]
 
 /-- Known prime subproducts of the two components bound the normalized power
 strictly on both sides. -/

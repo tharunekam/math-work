@@ -84,12 +84,13 @@ theorem simple_product {P : Finset ℕ} (primes : ∀ p ∈ P, Nat.Prime p)
   rw [product_exponent (I := P) (f := fun p : ℕ => p) (fun p hp => (primes p hp).pos) q]
   change (∑ p ∈ P, p.factorization q) = 1
   calc
-    _ = q.factorization q := Finset.sum_eq_single q (by
-      intro p hp hne
-      apply Nat.factorization_eq_zero_of_not_dvd
-      intro hd
-      exact hne ((Nat.prime_dvd_prime_iff_eq (primes q hq) (primes p hp)).mp hd).symm)
-      (fun hn => (hn hq).elim)
+    (∑ p ∈ P, p.factorization q) = q.factorization q :=
+      Finset.sum_eq_single (f := fun p : ℕ => p.factorization q) q (by
+        intro p hp hne
+        apply Nat.factorization_eq_zero_of_not_dvd
+        intro hd
+        exact hne ((Nat.prime_dvd_prime_iff_eq (primes q hq) (primes p hp)).mp hd).symm)
+        (fun hn => (hn hq).elim)
     _ = 1 := (primes q hq).factorization_self
 
 /-- A balance with two explicit seeds and a cofactor avoiding the simple prime

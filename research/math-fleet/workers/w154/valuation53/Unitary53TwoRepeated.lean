@@ -55,6 +55,26 @@ theorem two_paths {n : ℕ} (h : Erdos1052.IsUnitaryPerfect n) (p7333 : 7333 ∣
     have p17 : 17 ∣ n := successor h prime_201064133 p201 s201 (by decide) (by decide)
     exact successor h (by norm_num) p17 s17 (by decide) (by decide)
 
+private theorem incompatible {n r : ℕ}
+    (cover : ∀ p : ℕ, p.Prime → p ≠ 2 → p^2 ∣ n → p = 53 ∨ p = r)
+    (first : 7333^2 ∣ n ∨ 193^2 ∣ n ∨ 97^2 ∣ n ∨ 7^2 ∣ n)
+    (second : 201064133^2 ∣ n ∨ 17^2 ∣ n ∨ 3^2 ∣ n) : False := by
+  have identify {p : ℕ} (hp : p.Prime) (p2 : p ≠ 2) (pz : p ≠ 53) (d : p^2 ∣ n) : r = p :=
+    ((cover p hp p2 d).resolve_left pz).symm
+  have inside : r ∈ ([7333,193,97,7] : List ℕ) := by
+    rcases first with d | d | d | d
+    · rw [identify (p := 7333) (by norm_num) (by decide) (by decide) d]; decide
+    · rw [identify (p := 193) (by norm_num) (by decide) (by decide) d]; decide
+    · rw [identify (p := 97) (by norm_num) (by decide) (by decide) d]; decide
+    · rw [identify (p := 7) (by norm_num) (by decide) (by decide) d]; decide
+  rcases second with d | d | d
+  · rw [identify (p := 201064133) prime_201064133 (by decide) (by decide) d] at inside
+    exact (by decide : 201064133 ∉ ([7333,193,97,7] : List ℕ)) inside
+  · rw [identify (p := 17) (by norm_num) (by decide) (by decide) d] at inside
+    exact (by decide : 17 ∉ ([7333,193,97,7] : List ℕ)) inside
+  · rw [identify (p := 3) (by norm_num) (by decide) (by decide) d] at inside
+    exact (by decide : 3 ∉ ([7333,193,97,7] : List ℕ)) inside
+
 /-- At level 23, any cover of the repeated odd primes by 53 and r forces r to
 be the seed, with positive even exponent. -/
 theorem second_prime_at_twenty_three {n r : ℕ} (h : Erdos1052.IsUnitaryPerfect n)
@@ -73,13 +93,7 @@ theorem second_prime_at_twenty_three {n r : ℕ} (h : Erdos1052.IsUnitaryPerfect
     have p7333 : 7333 ∣ n := odd_dvd (by decide) ((by decide : 7333 ∣ 1+970157363036161).trans form)
     have p201 : 201064133 ∣ n := odd_dvd (by decide) ((by decide : 201064133 ∣ 1+970157363036161).trans form)
     obtain ⟨left, right⟩ := two_paths h p7333 p201
-    have identify {p : ℕ} (hp : p.Prime) (p2 : p ≠ 2) (pz : p ≠ 53) (d : p^2 ∣ n) : p = r :=
-      (cover p hp p2 d).resolve_left pz
-    rcases left with d | d | d | d <;>
-      have hl := identify (by norm_num) (by decide) (by decide) d <;>
-      rcases right with f | f | f <;>
-      have hr := identify (by first | exact prime_201064133 | norm_num) (by decide) (by decide) f <;>
-      omega
+    exact incompatible cover left right
   have pos := (qp.dvd_iff_one_le_factorization hn).mp qn
   have sq : 970157363036161^2 ∣ n := (qp.pow_dvd_iff_le_factorization hn).mpr (by omega)
   exact ⟨((cover _ qp (by decide) sq).resolve_left (by decide)).symm, sq, evenExp⟩
