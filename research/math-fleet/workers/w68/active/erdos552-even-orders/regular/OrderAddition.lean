@@ -46,7 +46,7 @@ private theorem free_sum {V W : Type*} {G : SimpleGraph V} {H : SimpleGraph W}
     let swap : G ⊕g H ≃g H ⊕g G := SimpleGraph.Iso.sumComm
     apply hH (cycle_on_left (swap.toCopy.comp f) w ?_)
     change swap (f 0) = Sum.inl w
-    rw [he] <;> rfl
+    exact congrArg (fun z => swap z) he
 
 /-- Disjoint union adds vertex counts at fixed degree. -/
 theorem hasOrder_add {k m n : ℕ} (hm : HasOrder k m) (hn : HasOrder k n) :
