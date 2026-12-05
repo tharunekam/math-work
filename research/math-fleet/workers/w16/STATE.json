@@ -475,7 +475,7 @@
     "Use graph-specific structural estimates at separated scales to constrain possible oscillations."
   ],
   "site_lease_status": "Public site December 5 UTC: open, $250, zero active agents displayed; private desk lease refresh unavailable.",
-  "updated_at": "2026-12-05T23:09:14Z",
+  "updated_at": "2026-12-05T23:12:34Z",
   "operations_registry": {
     "commit": "8cb6e4f5db8d394a16d058a360d667281cb891c3",
     "generation": 20,
@@ -2171,5 +2171,72 @@
     ],
     "attribution": "Erdős, Some remarks on the theory of graphs, Bulletin of the American Mathematical Society 53 (1947), 292–294. External formalization by yidiq7/ProbMethodCombinatorics fixed at 12a1781f83ae71745f9bf2ca67afb717125508e5. The exact source and port provenance are in the native archive.",
     "classification": "Six modules including the finite classical first moment at the canonical diagonal threshold passed all strict checks. The sqrt(2) liminf printed only three standard axioms but its module had two redundant tactic diagnostics. It is pending strict readback; parent still open."
+  },
+  "verified_inverse_graph_order_47578869708": {
+    "run": 47578869708,
+    "job": 145858474348,
+    "suite": "inverse",
+    "commit": "ecf50e1acc9bdec7a07423b8d3e92c36d830e418",
+    "git_blob": "9d9b89de3cf49bd666abdae50907b6ae1a129e22",
+    "sha256": "c0c2f027d1b5bf172b26ea1b80c0cf4e8ca24ff2abd8aa1881dc9140b0e98855",
+    "bytes": 9213,
+    "receipt_sha256": "4b8c239a352aeac662fbb068f0de357cb8aeee4557a86627cd637332d5967ec2",
+    "modules": 7,
+    "verified_axiom_audits": 25,
+    "accepted_modules": [
+      "Support",
+      "RamseyDrift",
+      "ClusterInterval",
+      "RamseyOrderInverse"
+    ],
+    "failed": [
+      {
+        "name": "RamseyInverseLimits",
+        "diagnostics": [
+          "Application type mismatch: The argument\n  normalizedLog (guaranteed N)\nhas type\n  ℝ\nof sort `Type` but is expected to have type\n  Type ?u.9\nof sort `Type (?u.9 + 1)` in the application\n  @InitialSeg (normalizedLog (guaranteed N))",
+          "Function expected at\n  nverseLog\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  N\n\nHint: The identifier `nverseLog` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.",
+          "Type mismatch\n  Real.log ↑N / ↑h ≤ normalizedLog (h + 1) + Real.log 4 / ↑h\nhas type\n  Prop\nof sort `Type` but is expected to have type\n  Type (max u_2 u_3)\nof sort `Type (max (u_2 + 1) (u_3 + 1))`",
+          "Application type mismatch: The argument\n  normalizedLog k\nhas type\n  ℝ\nbut is expected to have type\n  Prop\nin the application\n  inverseLog (SimpleGraph.diagonalRamsey k) ≤ normalizedLog k ∧ normalizedLog k",
+          "failed to synthesize instance of type class\n  LT (?m.23 + Real.log 2 / ↑(guaranteed (SimpleGraph.diagonalRamsey k - 1)))\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+          "Function expected at\n  nverseLog\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  (SimpleGraph.diagonalRamsey k - 1)\n\nHint: The identifier `nverseLog` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.",
+          "mod_cast has type\n  k ≤ guaranteed r\nbut is expected to have type\n  ↑k ≤ ?m.187",
+          "Unknown identifier `backward_sandwich`",
+          "Unknown identifier `backward_sandwich`",
+          "Type mismatch: After simplification, term\n  inv\n has type\n  @Tendsto ℕ ℝ (fun x => ↑(guaranteed x) / Real.log ↑x) atTop (𝓝 (Real.log L)⁻¹)\nbut is expected to have type\n  @Tendsto ℕ ℝ homogeneousRate atTop (𝓝 (Real.log L)⁻¹)",
+          "Type mismatch: After simplification, term\n  inv\n has type\n  @Tendsto ℕ ℝ (fun x => Real.log ↑x / ↑(guaranteed x)) atTop (𝓝 (Real.log L))\nbut is expected to have type\n  @Tendsto ℕ ℝ inverseLog atTop (𝓝 (Real.log L))",
+          "Invalid field `exp`: The environment does not contain `Function.exp`, so it is not possible to project the field `exp` from an expression\n  actual\nof type\n  ∀ ⦃U : Set ℝ⦄, U ∈ 𝓝 (Real.log L) → U ∈ map normalizedLog atTop",
+          "failed to synthesize instance of type class\n  OfNat (Type ?u.5) 1\nnumerals are polymorphic in Lean, but the numeral `1` cannot be used in a context where the expected type is\n  Type ?u.5\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+          "Function expected at\n  nverseRoot\nbut this term has type\n  ?m.1\n\nNote: Expected a function because this term is being applied to the argument\n  N\n\nHint: The identifier `nverseRoot` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.",
+          "Invalid field `exp`: The environment does not contain `Function.exp`, so it is not possible to project the field `exp` from an expression\n  (log_limit_iff_inverse_log (Real.log L)).mp orig\nof type\n  ∀ ⦃U : Set ℝ⦄, U ∈ 𝓝 (Real.log L) → U ∈ map inverseLog atTop",
+          "Unknown identifier `inverseRoot_at_least_one`",
+          "Invalid field `exp`: The environment does not contain `Function.exp`, so it is not possible to project the field `exp` from an expression\n  (log_limit_iff_inverse_log (Real.log L)).mpr orig\nof type\n  ∀ ⦃U : Set ℝ⦄, U ∈ 𝓝 (Real.log L) → U ∈ map normalizedLog atTop",
+          "Unknown constant `Erdos77Inverse.backward_sandwich`"
+        ]
+      },
+      {
+        "name": "RamseyInverseSection",
+        "blocked": [
+          "RamseyInverseLimits"
+        ]
+      },
+      {
+        "name": "RamseyInverseCluster",
+        "blocked": [
+          "RamseyInverseSection"
+        ]
+      }
+    ],
+    "exit": 1,
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47578869708/job/145858474348",
+    "archive_format": "Original deterministic proof-and-stdout ZIP embedded in native workflow output, also carried in the original Actions artifact.",
+    "path": "research/lefttosolve/Erdos77.erdos_77/checkpoints/binary_local/receipts/ramsey-inverse-order-25-audits-run-47578869708.zip",
+    "accepted_statements": [
+      "Erdos77Inverse.index_le_guaranteed",
+      "Erdos77Inverse.guaranteed_le_graphScore",
+      "Erdos77Inverse.extremal_graph",
+      "Erdos77Inverse.isLeast_graphScore",
+      "Erdos77Inverse.guaranteed_tendsto"
+    ],
+    "classification": "The inverse Ramsey threshold is the exact minimum maximum monochromatic clique size over all native graphs on N vertices, including attainment at every natural N. Its exact finite adjunction and divergence were verified. Analytic inverse cluster and convergence equivalences are not accepted in this receipt."
   }
 }
