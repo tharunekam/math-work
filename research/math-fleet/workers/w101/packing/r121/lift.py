@@ -23,7 +23,7 @@ def families(side, geometry, limit):
     den=int(abs(B.det()))
     acc=np.array(B.inv()*den,dtype=np.int64)
     slope=-acc@b[piv]
-    if np.any(A@slope+b*den):return
+    fixed_side_coefficients=A@slope+b*den
     g,j=min((gcd(int(w),den),j) for j,w in enumerate(slope))
     period=den//g
     inv=pow(int(slope[j])//g,-1,period) if period>1 else 0
@@ -32,14 +32,22 @@ def families(side, geometry, limit):
     for start in range(0,1<<m,2048):
         signs=1-2*((np.arange(start,min(1<<m,start+2048))[:,None]>>orientation)&1)
         intercept=signs[:,piv]@acc.T
-        valid=((intercept@A.T==signs*den).all(axis=1)) & (intercept[:,j]%g==0)
-        intercept=intercept[valid]
-        if not len(intercept):continue
-        remainder=((-intercept[:,j]//g)*inv)%period
-        for shift in range(0,maxside+1,period):
-            sides=remainder+shift
+        residual=signs*den-intercept@A.T
+        if np.any(fixed_side_coefficients):
+            equation=np.flatnonzero(fixed_side_coefficients)[0]
+            divisor=fixed_side_coefficients[equation]
+            sides=residual[:,equation]//divisor
+            valid=(sides[:,None]*fixed_side_coefficients==residual).all(axis=1)
+            cases=[(sides[valid],intercept[valid])]
+        else:
+            valid=(residual==0).all(axis=1)&(intercept[:,j]%g==0)
+            intercept=intercept[valid]
+            if not len(intercept):continue
+            remainder=((-intercept[:,j]//g)*inv)%period
+            cases=((remainder+shift,intercept) for shift in range(0,maxside+1,period))
+        for sides,offsets in cases:
             keep=(sides>=2)&(sides<=maxside)&(sides%2==0)
-            intercepts=intercept[keep]
+            intercepts=offsets[keep]
             sizes=sides[keep]
             if not len(sizes):continue
             numerator=intercepts+sizes[:,None]*slope
@@ -141,6 +149,8 @@ def run_derived(solver, limit, cap, output, catalog=None):
                 rows[key]=('seed',seed,s)
                 added+=1
         stats[seed] = [log[0],added]
+    if not all(seed in rows for seed in geometries):
+        raise ArithmeticError('A lifted network failed to reproduce its verified seed')
     if catalog is not None:
         for (s,inv),(i,t) in r121_rows(catalog,limit).items():
             key = sum(1<<(k-1) for k in inv)
