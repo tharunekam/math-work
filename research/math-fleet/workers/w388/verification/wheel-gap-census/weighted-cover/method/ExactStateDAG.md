@@ -14,6 +14,19 @@ Now follow **only** outcomes deleting exactly one point. After \(j\) such deleti
 \]
 distinct labeled survivor sets. For \(t=k/8\) these are all nonterminal; for \(t=k/8+1\) they are states which can include terminals. In particular the former count is exponential in \(k\). Distinct sets with this fixed number of deletions remain distinct nodes even if some other trajectories reach them earlier.
 
+## Even unlabeled surviving vertices leave exponentially many prime profiles
+
+The previous count keeps all vertex identities. A second argument tolerates arbitrary permutations of the surviving vertices and of the residue classes at each prime. It suffices to retain the labels of **outer primes with doubleton classes**; singleton-only budgets can be anonymized for this count.
+
+Designate the first point of each four-vertex component. Restrict trajectories further: on each step delete the designated point of one component that has not previously lost a point. Every queried prime has all of its doubleton edges inside at most its own component. Therefore at step \(j\) at least \(k-j-1\) distinct components provide a unique such singleton reply. For \(t\le k/8+1\) there are at least \((k-1)_t\) ordered trajectories. A fixed ordered list of deleted components determines at most one trajectory for a deterministic strategy, even if it chooses a representative of an isomorphism class at each step.
+
+Consider the length-\(k\) vector of remaining numbers of doubleton classes for the labeled outer primes \(q_i\). A queried outer prime is recorded as zero. An unqueried \(q_i\) has two disjoint doubleton classes initially, and exactly one of them meets its component's designated point. Consequently a coordinate 0 means \(q_i\) has already been queried, 1 means its component has lost its point while \(q_i\) is unqueried, and 2 means an intact component with \(q_i\) unqueried. At most \(t\) coordinates are 0. Given this vector, the removed component set is known outside the zero coordinates, and even inside those coordinates its cardinality is fixed. There are at most \(\binom{t}{\lfloor t/2\rfloor}\le2^t\) possible removed component sets for one vector, and at most \(t!\) trajectories for each set. Thus the number of distinct **prime profiles alone** is at least
+\[
+ \frac{\binom{k-1}{t}}{\binom{t}{\lfloor t/2\rfloor}}\ge
+ \frac{\binom{k-1}{t}}{2^t}.
+\]
+For \(t=k/8\), \(\binom{k-1}{t}\ge((k-t)/t)^t=7^t\), so even this much coarser state description has at least \((7/2)^{k/8}\) distinct nonterminal profiles. The realization below therefore gives the same stretched-exponential consequence after color-preserving incidence isomorphisms or residue relabeling. For the 32-component sample, the formula gives at least \(\lceil\binom{31}{4}/6\rceil=5,245\) distinct four-step nonterminal doubleton-count vectors. A compression allowed to identify **different outer primes with each other** can erase this vector; the argument makes no lower-bound assertion for that further model.
+
 ## Polynomial primorial cutoff
 
 It matters how \(k\) relates to \(X\). We replace the old condition that all selected primes belong to one class modulo the product of every prime through \(4k\).
