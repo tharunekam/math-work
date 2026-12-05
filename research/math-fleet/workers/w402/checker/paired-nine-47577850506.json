@@ -1,0 +1,73 @@
+{
+  "run_id": 47577850506,
+  "job_id": 145855205773,
+  "source_commit": "0320a248c331a452ce664955379c91c83d452ca0",
+  "runner": "windows-2025",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "compiler_commit_prefix": "819816b2",
+  "toolchain_asset": "lean-4.33.1-windows.zip",
+  "toolchain_asset_sha256": "c39360867edfff6b090f20c16e18581c969ce839b71e813d76022ec04ec73e4d",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "source_regeneration": {
+    "exit": 0,
+    "files": 7,
+    "independent_file_and_fixed_pilot_hashes_match": true
+  },
+  "kernel": {
+    "module": "PairedCore",
+    "arguments": [
+      "D:\\a\\_temp\\w402-pinned-lean\\lean-4.33.1-windows\\bin\\lean.exe",
+      "-j1",
+      "-o",
+      "PairedCore.olean",
+      "PairedCore.lean"
+    ],
+    "exit": 1,
+    "command_logged_at": "2026-12-05T22:43:44.1424812Z",
+    "output_logged_at": "2026-12-05T22:43:59.1229822Z"
+  },
+  "diagnostics": [
+    {
+      "line": 1163,
+      "problem": "maskedRow remained folded during higher-order branch unification",
+      "repair": "Expose maskedRow in the checked hypothesis before applying rowSatisfied_mono"
+    },
+    {
+      "line": 1183,
+      "problem": "Boolean conjunction parsed with an embedded proposition",
+      "repair": "Simplify indexedAll and Bool.and_eq_true directly in the checked hypothesis"
+    },
+    {
+      "lines": [
+        1242,
+        1251
+      ],
+      "problem": "Unknown direct projection Bool.or_eq_true.mpr",
+      "repair": "Simplify the Boolean equality and supply the resulting propositional disjunction"
+    }
+  ],
+  "artifact": {
+    "id": 15957332682,
+    "name": "w402-paired-nine-windows-47577850506",
+    "size_in_bytes": 5320,
+    "url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15957332682",
+    "archive_download_url": "https://api.github.com/repos/tharunekam/math-work/actions/artifacts/15957332682/zip",
+    "expired": false,
+    "created_at": "2026-12-05T22:43:59Z",
+    "expires_at": "2027-01-04T22:43:59Z",
+    "updated_at": "2026-12-05T22:43:59Z",
+    "digest": "sha256:3bd2b0db3d038a0a020c7180aa492ddd391c55a3685bd9d117ebb7034c4947db",
+    "workflow_run": {
+      "id": 47577850506,
+      "repository_id": 1481102258,
+      "head_repository_id": 1481102258,
+      "head_branch": "research/math-fleet/w402",
+      "head_sha": "0320a248c331a452ce664955379c91c83d452ca0"
+    }
+  },
+  "decoded_job_log": "checker/paired-nine-47577850506.log",
+  "decoded_job_log_sha256": "3638bb8abe13f1bf8c24e5cafe492b1ba9d88cae170458d87ef1c27ae9b7ec77",
+  "raw_zip_in_worker": false,
+  "whole_distance_nine_kernel_checked": false,
+  "whole_registered_target_kernel_checked": false
+}

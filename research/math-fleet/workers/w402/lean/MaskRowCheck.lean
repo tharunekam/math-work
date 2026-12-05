@@ -64,6 +64,7 @@ theorem maskedRow_sound (db : ℕ → SearchRow) (masks : ℕ → ℕ) (witness 
   change rowSatisfied (db idx) bound (fun j k =>
     localOK distance k (((db idx).pivot,j)::(db idx).edges) (witness idx j) ||
       actionValid db idx k (((db idx).pivot,j)::(db idx).edges) ((db idx).action j)) = true
+  dsimp only [maskedRow] at checked
   refine rowSatisfied_mono _ _ ?_ checked
   intro j k
   rw [encoded idx]

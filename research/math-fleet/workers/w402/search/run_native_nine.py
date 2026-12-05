@@ -1,5 +1,6 @@
 """Run the exact pinned native kernel on the distance-nine graph certificate."""
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -11,6 +12,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
+import zipfile
 
 
 def write_json(path, value):
@@ -37,6 +39,35 @@ def run_command(command, directory, log, timeout, environment=None):
     return status
 
 
+def archive_original_receipts(receipts):
+    archives = (
+        (15957332682,"3bd2b0db3d038a0a020c7180aa492ddd391c55a3685bd9d117ebb7034c4947db"),
+        (15955552768,"4d87f65e5fd68148dd41df7aae99739c2a0a929b18c3c10e2d44a659f8606eff"),
+    )
+    for artifact, expected in archives:
+        target = receipts / ("original-" + str(artifact) + ".zip")
+        try:
+            with target.open("wb") as output:
+                subprocess.run(["gh","api",
+                    "repos/tharunekam/math-work/actions/artifacts/" + str(artifact) + "/zip"],
+                    stdout=output,stderr=subprocess.PIPE,check=True,timeout=120)
+            raw = target.read_bytes()
+            digest = hashlib.sha256(raw).hexdigest()
+            if digest != expected:
+                raise ValueError("original artifact digest mismatch")
+            print("W402_ARCHIVE_B64=" + str(artifact) + "," + digest + "," +
+                base64.b64encode(raw).decode("ascii"),flush=True)
+            with zipfile.ZipFile(target) as contents:
+                for name in contents.namelist():
+                    if Path(name).name in {"w141-observation.json","context.json",
+                        "PairedCore.command.json","regeneration.command.json"}:
+                        print("W402_ORIGINAL_RECEIPT " + str(artifact) + " " + name + " " +
+                            contents.read(name).decode("utf-8-sig"),flush=True)
+        except Exception as error:
+            write_json(receipts / ("original-" + str(artifact) + ".error.json"),
+                {"artifact":artifact,"error":str(error)})
+
+
 def observe_w141(receipts):
     evidence = {"observed_at_utc":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())}
     url = "https://www.lefttosolve.com/api/submissions/fe43ccb89e449221d4f9f600"
@@ -45,6 +76,8 @@ def observe_w141(receipts):
             raw = response.read()
         (receipts / "w141-live-submission.json").write_bytes(raw)
         evidence["submission_sha256"] = hashlib.sha256(raw).hexdigest()
+        if len(raw) <= 32768:
+            print("W141_SUBMISSION_PUBLIC " + raw.decode("utf-8"),flush=True)
     except Exception as error:
         evidence["submission_error"] = str(error)
     try:
@@ -69,12 +102,14 @@ def observe_w141(receipts):
     except Exception as error:
         evidence["canonical_error"] = str(error)
     write_json(receipts / "w141-observation.json",evidence)
+    print("W141_OBSERVATION " + json.dumps(evidence,sort_keys=True),flush=True)
 
 
 def main(worker, replay, mathlib, lean_bin):
     replay.mkdir(parents=True,exist_ok=True)
     receipts = replay / "receipts"
     receipts.mkdir(exist_ok=True)
+    archive_original_receipts(receipts)
     source_names = set()
     for line in (worker / "paired-nine/sources.sha256").read_text(encoding="utf-8").splitlines():
         expected, name = line.split("  ",1)

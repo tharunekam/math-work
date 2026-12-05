@@ -1,0 +1,656 @@
+﻿2026-12-05T19:33:08.4985863Z Current runner version: '2.338.2'
+2026-12-05T19:33:08.5011014Z ##[group]Runner Image Provisioner
+2026-12-05T19:33:08.5011874Z Hosted Compute Agent
+2026-12-05T19:33:08.5012428Z Version: 20261111.635
+2026-12-05T19:33:08.5013093Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-05T19:33:08.5013851Z Build Date: 2026-11-11T01:49:01Z
+2026-12-05T19:33:08.5015148Z Worker ID: {17974fe1-c21d-48e3-b925-55b8784c645c}
+2026-12-05T19:33:08.5015961Z Region: us-east-1
+2026-12-05T19:33:08.5016482Z Cloud: AWS
+2026-12-05T19:33:08.5017078Z ##[endgroup]
+2026-12-05T19:33:08.5018655Z ##[group]Operating System
+2026-12-05T19:33:08.5019357Z Ubuntu
+2026-12-05T19:33:08.5019843Z 24.04.5
+2026-12-05T19:33:08.5020340Z LTS
+2026-12-05T19:33:08.5020833Z ##[endgroup]
+2026-12-05T19:33:08.5021372Z ##[group]Runner Image
+2026-12-05T19:33:08.5021980Z Image: ubuntu-24.04
+2026-12-05T19:33:08.5022500Z Version: 20261129.29.1
+2026-12-05T19:33:08.5023786Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-05T19:33:08.5025661Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-05T19:33:08.5026668Z ##[endgroup]
+2026-12-05T19:33:08.5027822Z ##[group]GITHUB_TOKEN Permissions
+2026-12-05T19:33:08.5030546Z Contents: read
+2026-12-05T19:33:08.5031174Z Metadata: read
+2026-12-05T19:33:08.5031757Z ##[endgroup]
+2026-12-05T19:33:08.5033926Z Secret source: Actions
+2026-12-05T19:33:08.5035215Z Cache mode: write
+2026-12-05T19:33:08.5035977Z Prepare workflow directory
+2026-12-05T19:33:08.5367885Z Prepare all required actions
+2026-12-05T19:33:08.5440792Z Getting action download info
+2026-12-05T19:33:08.6758184Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-05T19:33:10.0251701Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-05T19:33:10.3850993Z Complete job name: generate
+2026-12-05T19:33:10.4459840Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+2026-12-05T19:33:10.4460407Z with:
+2026-12-05T19:33:10.4460734Z   persist-credentials: false
+2026-12-05T19:33:10.4461108Z   sparse-checkout: research/math-fleet/workers/w402/search
+2026-12-05T19:33:10.4461488Z   repository: tharunekam/math-work
+2026-12-05T19:33:10.4463750Z   token: ***
+2026-12-05T19:33:10.4464232Z   ssh-strict: true
+2026-12-05T19:33:10.4464513Z   ssh-user: git
+2026-12-05T19:33:10.4464787Z   clean: true
+2026-12-05T19:33:10.4465066Z   sparse-checkout-cone-mode: true
+2026-12-05T19:33:10.4465389Z   fetch-depth: 1
+2026-12-05T19:33:10.4465653Z   fetch-tags: false
+2026-12-05T19:33:10.4465942Z   show-progress: true
+2026-12-05T19:33:10.4466223Z   lfs: false
+2026-12-05T19:33:10.4466467Z   submodules: false
+2026-12-05T19:33:10.4466758Z   set-safe-directory: true
+2026-12-05T19:33:10.4467061Z   allow-unsafe-pr-checkout: false
+2026-12-05T19:33:10.4467493Z ##[endgroup]
+2026-12-05T19:33:13.7989138Z Syncing repository: tharunekam/math-work
+2026-12-05T19:33:13.7990547Z ##[group]Getting Git version info
+2026-12-05T19:33:13.7990946Z Working directory is '/home/runner/work/math-work/math-work'
+2026-12-05T19:33:13.7991518Z [command]/usr/bin/git version
+2026-12-05T19:33:14.1492918Z git version 2.56.1
+2026-12-05T19:33:14.1507854Z ##[endgroup]
+2026-12-05T19:33:14.1521376Z Temporarily overriding HOME='/home/runner/work/_temp/75af49ad-b7db-4446-ac8c-d3cb75cc02bc' before making global git config changes
+2026-12-05T19:33:14.1522601Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T19:33:14.1525018Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T19:33:14.1912637Z Deleting the contents of '/home/runner/work/math-work/math-work'
+2026-12-05T19:33:14.1915738Z ##[group]Initializing the repository
+2026-12-05T19:33:14.1918789Z [command]/usr/bin/git init /home/runner/work/math-work/math-work
+2026-12-05T19:33:14.2438784Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-05T19:33:14.2439458Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-05T19:33:14.2440104Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-05T19:33:14.2440465Z hint: call:
+2026-12-05T19:33:14.2440708Z hint:
+2026-12-05T19:33:14.2441013Z hint: 	git config --global init.defaultBranch <name>
+2026-12-05T19:33:14.2441302Z hint:
+2026-12-05T19:33:14.2441653Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-05T19:33:14.2442044Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-05T19:33:14.2442418Z hint:
+2026-12-05T19:33:14.2442660Z hint: 	git branch -m <name>
+2026-12-05T19:33:14.2442891Z hint:
+2026-12-05T19:33:14.2443208Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-05T19:33:14.2447464Z Initialized empty Git repository in /home/runner/work/math-work/math-work/.git/
+2026-12-05T19:33:14.2454909Z [command]/usr/bin/git remote add origin https://github.com/tharunekam/math-work
+2026-12-05T19:33:14.2494749Z ##[endgroup]
+2026-12-05T19:33:14.2495376Z ##[group]Disabling automatic garbage collection
+2026-12-05T19:33:14.2497858Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-05T19:33:14.2519152Z ##[endgroup]
+2026-12-05T19:33:14.2519603Z ##[group]Setting up auth
+2026-12-05T19:33:14.2523923Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T19:33:14.2548343Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T19:33:14.7079259Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T19:33:14.7104387Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T19:33:14.7250905Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T19:33:14.7272110Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T19:33:14.7419665Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-05T19:33:14.7446125Z ##[endgroup]
+2026-12-05T19:33:14.7446763Z ##[group]Fetching the repository
+2026-12-05T19:33:14.7458564Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=1 origin +53c6053b422dd28f618fb7904b77bb2044a9498b:refs/remotes/origin/research/math-fleet/w402
+2026-12-05T19:33:15.0152472Z From https://github.com/tharunekam/math-work
+2026-12-05T19:33:15.0153352Z  * [new ref]         53c6053b422dd28f618fb7904b77bb2044a9498b -> origin/research/math-fleet/w402
+2026-12-05T19:33:15.0168392Z ##[endgroup]
+2026-12-05T19:33:15.0169112Z ##[group]Determining the checkout info
+2026-12-05T19:33:15.0170248Z ##[endgroup]
+2026-12-05T19:33:15.0170945Z ##[group]Setting up sparse checkout
+2026-12-05T19:33:15.0171706Z [command]/usr/bin/git sparse-checkout set research/math-fleet/workers/w402/search
+2026-12-05T19:33:15.0218563Z ##[endgroup]
+2026-12-05T19:33:15.0219077Z ##[group]Checking out the ref
+2026-12-05T19:33:15.0222515Z [command]/usr/bin/git checkout --progress --force -B research/math-fleet/w402 refs/remotes/origin/research/math-fleet/w402
+2026-12-05T19:33:15.1611417Z Switched to a new branch 'research/math-fleet/w402'
+2026-12-05T19:33:15.1619439Z branch 'research/math-fleet/w402' set up to track 'origin/research/math-fleet/w402'.
+2026-12-05T19:33:15.1623725Z ##[endgroup]
+2026-12-05T19:33:15.1662963Z [command]/usr/bin/git log -1 --format=%H
+2026-12-05T19:33:15.1680016Z 53c6053b422dd28f618fb7904b77bb2044a9498b
+2026-12-05T19:33:15.1686682Z ##[group]Removing auth
+2026-12-05T19:33:15.1688462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T19:33:15.1708557Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T19:33:15.1868545Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T19:33:15.1888457Z http.https://github.com/.extraheader
+2026-12-05T19:33:15.1893387Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-05T19:33:15.1913456Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T19:33:15.2063335Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T19:33:15.2083272Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T19:33:15.2236388Z ##[endgroup]
+2026-12-05T19:33:15.2409793Z ##[group]Run set -euo pipefail
+2026-12-05T19:33:15.2410121Z [36;1mset -euo pipefail[0m
+2026-12-05T19:33:15.2410421Z [36;1msource=research/math-fleet/workers/w402/search[0m
+2026-12-05T19:33:15.2410951Z [36;1mc++ -std=c++20 -O3 -Wall -Wextra -Wpedantic -shared -fPIC "$source/marked_embedding.cpp" -o "$source/marked_embedding.so"[0m
+2026-12-05T19:33:15.2411527Z [36;1mpython -u "$source/build_primary.py" --bound 21 --minutes 300 --out result[0m
+2026-12-05T19:33:15.7837092Z shell: /usr/bin/bash -e {0}
+2026-12-05T19:33:15.7837424Z ##[endgroup]
+2026-12-05T19:33:18.5374714Z Starting with 0 completed rows
+2026-12-05T19:33:19.0051921Z 2026-12-05T19:33:19+00:00 completed search rows recorded: 256
+2026-12-05T19:33:19.7739696Z 2026-12-05T19:33:19+00:00 completed search rows recorded: 512
+2026-12-05T19:33:20.7602265Z 2026-12-05T19:33:20+00:00 completed search rows recorded: 768
+2026-12-05T19:33:22.2015903Z 2026-12-05T19:33:22+00:00 completed search rows recorded: 1024
+2026-12-05T19:33:23.5791759Z 2026-12-05T19:33:23+00:00 completed search rows recorded: 1280
+2026-12-05T19:33:24.1094959Z 2026-12-05T19:33:24+00:00 completed search rows recorded: 1536
+2026-12-05T19:33:24.7558271Z 2026-12-05T19:33:24+00:00 completed search rows recorded: 1792
+2026-12-05T19:33:25.4946100Z 2026-12-05T19:33:25+00:00 completed search rows recorded: 2048
+2026-12-05T19:33:26.3539068Z 2026-12-05T19:33:26+00:00 completed search rows recorded: 2304
+2026-12-05T19:33:27.8587735Z 2026-12-05T19:33:27+00:00 completed search rows recorded: 2560
+2026-12-05T19:33:29.6365021Z 2026-12-05T19:33:29+00:00 completed search rows recorded: 2816
+2026-12-05T19:33:32.0685049Z 2026-12-05T19:33:32+00:00 completed search rows recorded: 3072
+2026-12-05T19:33:33.3582278Z 2026-12-05T19:33:33+00:00 completed search rows recorded: 3328
+2026-12-05T19:33:36.2338845Z 2026-12-05T19:33:36+00:00 completed search rows recorded: 3584
+2026-12-05T19:33:38.5483719Z 2026-12-05T19:33:38+00:00 completed search rows recorded: 3840
+2026-12-05T19:33:40.5267544Z 2026-12-05T19:33:40+00:00 completed search rows recorded: 4096
+2026-12-05T19:33:42.8795445Z 2026-12-05T19:33:42+00:00 completed search rows recorded: 4352
+2026-12-05T19:33:45.3292407Z 2026-12-05T19:33:45+00:00 completed search rows recorded: 4608
+2026-12-05T19:33:46.9454626Z 2026-12-05T19:33:46+00:00 completed search rows recorded: 4864
+2026-12-05T19:33:49.0098812Z 2026-12-05T19:33:49+00:00 completed search rows recorded: 5120
+2026-12-05T19:33:52.8768596Z 2026-12-05T19:33:52+00:00 completed search rows recorded: 5376
+2026-12-05T19:33:56.7290464Z 2026-12-05T19:33:56+00:00 completed search rows recorded: 5632
+2026-12-05T19:33:59.4369915Z 2026-12-05T19:33:59+00:00 completed search rows recorded: 5888
+2026-12-05T19:34:02.0567922Z 2026-12-05T19:34:02+00:00 completed search rows recorded: 6144
+2026-12-05T19:34:04.5271307Z 2026-12-05T19:34:04+00:00 completed search rows recorded: 6400
+2026-12-05T19:34:13.7396061Z 2026-12-05T19:34:13+00:00 completed search rows recorded: 6656
+2026-12-05T19:34:21.6397343Z 2026-12-05T19:34:21+00:00 completed search rows recorded: 6912
+2026-12-05T19:34:26.2581748Z 2026-12-05T19:34:26+00:00 completed search rows recorded: 7168
+2026-12-05T19:34:30.7806207Z 2026-12-05T19:34:30+00:00 completed search rows recorded: 7424
+2026-12-05T19:34:33.6337991Z 2026-12-05T19:34:33+00:00 completed search rows recorded: 7680
+2026-12-05T19:34:35.6544959Z 2026-12-05T19:34:35+00:00 completed search rows recorded: 7936
+2026-12-05T19:34:37.8986001Z 2026-12-05T19:34:37+00:00 completed search rows recorded: 8192
+2026-12-05T19:34:40.0704895Z 2026-12-05T19:34:40+00:00 completed search rows recorded: 8448
+2026-12-05T19:34:42.1000925Z 2026-12-05T19:34:42+00:00 completed search rows recorded: 8704
+2026-12-05T19:34:44.4138311Z 2026-12-05T19:34:44+00:00 completed search rows recorded: 8960
+2026-12-05T19:34:48.0160053Z 2026-12-05T19:34:48+00:00 completed search rows recorded: 9216
+2026-12-05T19:34:51.3239811Z 2026-12-05T19:34:51+00:00 completed search rows recorded: 9472
+2026-12-05T19:34:55.2520246Z 2026-12-05T19:34:55+00:00 completed search rows recorded: 9728
+2026-12-05T19:34:59.5118219Z 2026-12-05T19:34:59+00:00 completed search rows recorded: 9984
+2026-12-05T19:35:04.1583662Z 2026-12-05T19:35:04+00:00 completed search rows recorded: 10240
+2026-12-05T19:35:07.7997152Z 2026-12-05T19:35:07+00:00 completed search rows recorded: 10496
+2026-12-05T19:35:11.1778709Z 2026-12-05T19:35:11+00:00 completed search rows recorded: 10752
+2026-12-05T19:35:16.3825742Z 2026-12-05T19:35:16+00:00 completed search rows recorded: 11008
+2026-12-05T19:35:21.8054485Z 2026-12-05T19:35:21+00:00 completed search rows recorded: 11264
+2026-12-05T19:35:28.9390602Z 2026-12-05T19:35:28+00:00 completed search rows recorded: 11520
+2026-12-05T19:35:34.0549077Z 2026-12-05T19:35:34+00:00 completed search rows recorded: 11776
+2026-12-05T19:35:38.4868862Z 2026-12-05T19:35:38+00:00 completed search rows recorded: 12032
+2026-12-05T19:35:42.4675591Z 2026-12-05T19:35:42+00:00 completed search rows recorded: 12288
+2026-12-05T19:35:46.2674816Z 2026-12-05T19:35:46+00:00 completed search rows recorded: 12544
+2026-12-05T19:35:50.6273141Z 2026-12-05T19:35:50+00:00 completed search rows recorded: 12800
+2026-12-05T19:35:54.9632508Z 2026-12-05T19:35:54+00:00 completed search rows recorded: 13056
+2026-12-05T19:36:00.0823571Z 2026-12-05T19:36:00+00:00 completed search rows recorded: 13312
+2026-12-05T19:36:05.4436843Z 2026-12-05T19:36:05+00:00 completed search rows recorded: 13568
+2026-12-05T19:36:10.4001815Z 2026-12-05T19:36:10+00:00 completed search rows recorded: 13824
+2026-12-05T19:36:13.9993456Z 2026-12-05T19:36:13+00:00 completed search rows recorded: 14080
+2026-12-05T19:36:18.9381899Z 2026-12-05T19:36:18+00:00 completed search rows recorded: 14336
+2026-12-05T19:36:26.2941994Z 2026-12-05T19:36:26+00:00 completed search rows recorded: 14592
+2026-12-05T19:36:31.8239680Z 2026-12-05T19:36:31+00:00 completed search rows recorded: 14848
+2026-12-05T19:36:37.2827938Z 2026-12-05T19:36:37+00:00 completed search rows recorded: 15104
+2026-12-05T19:36:43.2614831Z 2026-12-05T19:36:43+00:00 completed search rows recorded: 15360
+2026-12-05T19:36:48.5243270Z 2026-12-05T19:36:48+00:00 completed search rows recorded: 15616
+2026-12-05T19:36:53.3385027Z 2026-12-05T19:36:53+00:00 completed search rows recorded: 15872
+2026-12-05T19:37:00.4267094Z 2026-12-05T19:37:00+00:00 completed search rows recorded: 16128
+2026-12-05T19:37:05.8599883Z 2026-12-05T19:37:05+00:00 completed search rows recorded: 16384
+2026-12-05T19:37:13.8066153Z 2026-12-05T19:37:13+00:00 completed search rows recorded: 16640
+2026-12-05T19:37:24.2555607Z 2026-12-05T19:37:24+00:00 completed search rows recorded: 16896
+2026-12-05T19:37:31.7677151Z 2026-12-05T19:37:31+00:00 completed search rows recorded: 17152
+2026-12-05T19:37:37.9143014Z 2026-12-05T19:37:37+00:00 completed search rows recorded: 17408
+2026-12-05T19:37:43.5285370Z 2026-12-05T19:37:43+00:00 completed search rows recorded: 17664
+2026-12-05T19:37:48.9608931Z 2026-12-05T19:37:48+00:00 completed search rows recorded: 17920
+2026-12-05T19:37:54.6789420Z 2026-12-05T19:37:54+00:00 completed search rows recorded: 18176
+2026-12-05T19:38:00.5136024Z 2026-12-05T19:38:00+00:00 completed search rows recorded: 18432
+2026-12-05T19:38:06.3213885Z 2026-12-05T19:38:06+00:00 completed search rows recorded: 18688
+2026-12-05T19:38:12.0183868Z 2026-12-05T19:38:12+00:00 completed search rows recorded: 18944
+2026-12-05T19:38:18.5040156Z 2026-12-05T19:38:18+00:00 completed search rows recorded: 19200
+2026-12-05T19:38:25.6528653Z 2026-12-05T19:38:25+00:00 completed search rows recorded: 19456
+2026-12-05T19:38:31.7880472Z 2026-12-05T19:38:31+00:00 completed search rows recorded: 19712
+2026-12-05T19:38:37.3890065Z 2026-12-05T19:38:37+00:00 completed search rows recorded: 19968
+2026-12-05T19:38:44.8397951Z 2026-12-05T19:38:44+00:00 completed search rows recorded: 20224
+2026-12-05T19:38:53.9444935Z 2026-12-05T19:38:53+00:00 completed search rows recorded: 20480
+2026-12-05T19:39:01.2606790Z 2026-12-05T19:39:01+00:00 completed search rows recorded: 20736
+2026-12-05T19:39:07.0536263Z 2026-12-05T19:39:07+00:00 completed search rows recorded: 20992
+2026-12-05T19:39:15.4101388Z 2026-12-05T19:39:15+00:00 completed search rows recorded: 21248
+2026-12-05T19:39:23.8716728Z 2026-12-05T19:39:23+00:00 completed search rows recorded: 21504
+2026-12-05T19:39:31.9578840Z 2026-12-05T19:39:31+00:00 completed search rows recorded: 21760
+2026-12-05T19:39:43.7720724Z 2026-12-05T19:39:43+00:00 completed search rows recorded: 22016
+2026-12-05T19:40:09.8875936Z 2026-12-05T19:40:09+00:00 completed search rows recorded: 22272
+2026-12-05T19:40:35.9947257Z 2026-12-05T19:40:35+00:00 completed search rows recorded: 22528
+2026-12-05T19:40:58.5550358Z 2026-12-05T19:40:58+00:00 completed search rows recorded: 22784
+2026-12-05T19:41:13.3956746Z 2026-12-05T19:41:13+00:00 completed search rows recorded: 23040
+2026-12-05T19:41:30.8498609Z 2026-12-05T19:41:30+00:00 completed search rows recorded: 23296
+2026-12-05T19:41:54.6110135Z 2026-12-05T19:41:54+00:00 completed search rows recorded: 23552
+2026-12-05T19:42:15.4945694Z 2026-12-05T19:42:15+00:00 completed search rows recorded: 23808
+2026-12-05T19:42:37.1093802Z 2026-12-05T19:42:37+00:00 completed search rows recorded: 24064
+2026-12-05T19:43:01.7547313Z 2026-12-05T19:43:01+00:00 completed search rows recorded: 24320
+2026-12-05T19:43:23.0844730Z 2026-12-05T19:43:23+00:00 completed search rows recorded: 24576
+2026-12-05T19:43:41.6545461Z 2026-12-05T19:43:41+00:00 completed search rows recorded: 24832
+2026-12-05T19:43:54.3161648Z 2026-12-05T19:43:54+00:00 completed search rows recorded: 25088
+2026-12-05T19:44:09.8960317Z 2026-12-05T19:44:09+00:00 completed search rows recorded: 25344
+2026-12-05T19:44:32.5036208Z 2026-12-05T19:44:32+00:00 completed search rows recorded: 25600
+2026-12-05T19:44:52.4886964Z 2026-12-05T19:44:52+00:00 completed search rows recorded: 25856
+2026-12-05T19:45:18.2763231Z 2026-12-05T19:45:18+00:00 completed search rows recorded: 26112
+2026-12-05T19:45:43.8045190Z 2026-12-05T19:45:43+00:00 completed search rows recorded: 26368
+2026-12-05T19:46:10.6010873Z 2026-12-05T19:46:10+00:00 completed search rows recorded: 26624
+2026-12-05T19:46:31.9753326Z 2026-12-05T19:46:31+00:00 completed search rows recorded: 26880
+2026-12-05T19:46:51.9118603Z 2026-12-05T19:46:51+00:00 completed search rows recorded: 27136
+2026-12-05T19:47:10.0730634Z 2026-12-05T19:47:10+00:00 completed search rows recorded: 27392
+2026-12-05T19:47:23.9818335Z 2026-12-05T19:47:23+00:00 completed search rows recorded: 27648
+2026-12-05T19:47:37.9197175Z 2026-12-05T19:47:37+00:00 completed search rows recorded: 27904
+2026-12-05T19:48:06.6594370Z 2026-12-05T19:48:06+00:00 completed search rows recorded: 28160
+2026-12-05T19:48:27.3075986Z 2026-12-05T19:48:27+00:00 completed search rows recorded: 28416
+2026-12-05T19:48:45.9149851Z 2026-12-05T19:48:45+00:00 completed search rows recorded: 28672
+2026-12-05T19:49:05.5163225Z 2026-12-05T19:49:05+00:00 completed search rows recorded: 28928
+2026-12-05T19:49:29.2993508Z 2026-12-05T19:49:29+00:00 completed search rows recorded: 29184
+2026-12-05T19:49:52.9224796Z 2026-12-05T19:49:52+00:00 completed search rows recorded: 29440
+2026-12-05T19:50:12.1751956Z 2026-12-05T19:50:12+00:00 completed search rows recorded: 29696
+2026-12-05T19:50:36.9364984Z 2026-12-05T19:50:36+00:00 completed search rows recorded: 29952
+2026-12-05T19:51:00.9624410Z 2026-12-05T19:51:00+00:00 completed search rows recorded: 30208
+2026-12-05T19:51:16.2645565Z 2026-12-05T19:51:16+00:00 completed search rows recorded: 30464
+2026-12-05T19:51:38.3799989Z 2026-12-05T19:51:38+00:00 completed search rows recorded: 30720
+2026-12-05T19:51:57.4789763Z 2026-12-05T19:51:57+00:00 completed search rows recorded: 30976
+2026-12-05T19:52:20.0212121Z 2026-12-05T19:52:20+00:00 completed search rows recorded: 31232
+2026-12-05T19:52:32.6860670Z 2026-12-05T19:52:32+00:00 completed search rows recorded: 31488
+2026-12-05T19:52:47.8222886Z 2026-12-05T19:52:47+00:00 completed search rows recorded: 31744
+2026-12-05T19:53:03.7558307Z 2026-12-05T19:53:03+00:00 completed search rows recorded: 32000
+2026-12-05T19:53:23.1409597Z 2026-12-05T19:53:23+00:00 completed search rows recorded: 32256
+2026-12-05T19:53:36.9721338Z 2026-12-05T19:53:36+00:00 completed search rows recorded: 32512
+2026-12-05T19:53:54.4289852Z 2026-12-05T19:53:54+00:00 completed search rows recorded: 32768
+2026-12-05T19:54:13.8062571Z 2026-12-05T19:54:13+00:00 completed search rows recorded: 33024
+2026-12-05T19:54:33.6003046Z 2026-12-05T19:54:33+00:00 completed search rows recorded: 33280
+2026-12-05T19:54:52.2245997Z 2026-12-05T19:54:52+00:00 completed search rows recorded: 33536
+2026-12-05T19:55:13.5594846Z 2026-12-05T19:55:13+00:00 completed search rows recorded: 33792
+2026-12-05T19:55:35.2502259Z 2026-12-05T19:55:35+00:00 completed search rows recorded: 34048
+2026-12-05T19:55:57.0157489Z 2026-12-05T19:55:57+00:00 completed search rows recorded: 34304
+2026-12-05T19:56:15.7388136Z 2026-12-05T19:56:15+00:00 completed search rows recorded: 34560
+2026-12-05T19:56:34.5640888Z 2026-12-05T19:56:34+00:00 completed search rows recorded: 34816
+2026-12-05T19:56:59.8302534Z 2026-12-05T19:56:59+00:00 completed search rows recorded: 35072
+2026-12-05T19:57:21.4063612Z 2026-12-05T19:57:21+00:00 completed search rows recorded: 35328
+2026-12-05T19:57:39.8095054Z 2026-12-05T19:57:39+00:00 completed search rows recorded: 35584
+2026-12-05T19:57:56.4829379Z 2026-12-05T19:57:56+00:00 completed search rows recorded: 35840
+2026-12-05T19:58:15.5449741Z 2026-12-05T19:58:15+00:00 completed search rows recorded: 36096
+2026-12-05T19:58:35.0624343Z 2026-12-05T19:58:35+00:00 completed search rows recorded: 36352
+2026-12-05T19:58:54.6734418Z 2026-12-05T19:58:54+00:00 completed search rows recorded: 36608
+2026-12-05T19:59:12.1797703Z 2026-12-05T19:59:12+00:00 completed search rows recorded: 36864
+2026-12-05T19:59:29.8120489Z 2026-12-05T19:59:29+00:00 completed search rows recorded: 37120
+2026-12-05T19:59:47.4182793Z 2026-12-05T19:59:47+00:00 completed search rows recorded: 37376
+2026-12-05T20:00:05.1789453Z 2026-12-05T20:00:05+00:00 completed search rows recorded: 37632
+2026-12-05T20:00:24.3496857Z 2026-12-05T20:00:24+00:00 completed search rows recorded: 37888
+2026-12-05T20:00:42.4489021Z 2026-12-05T20:00:42+00:00 completed search rows recorded: 38144
+2026-12-05T20:01:00.6437916Z 2026-12-05T20:01:00+00:00 completed search rows recorded: 38400
+2026-12-05T20:01:19.6305075Z 2026-12-05T20:01:19+00:00 completed search rows recorded: 38656
+2026-12-05T20:01:35.1714824Z 2026-12-05T20:01:35+00:00 completed search rows recorded: 38912
+2026-12-05T20:01:49.6112364Z 2026-12-05T20:01:49+00:00 completed search rows recorded: 39168
+2026-12-05T20:02:03.2546371Z 2026-12-05T20:02:03+00:00 completed search rows recorded: 39424
+2026-12-05T20:02:17.1694695Z 2026-12-05T20:02:17+00:00 completed search rows recorded: 39680
+2026-12-05T20:02:29.4727412Z 2026-12-05T20:02:29+00:00 completed search rows recorded: 39936
+2026-12-05T20:02:43.8786316Z 2026-12-05T20:02:43+00:00 completed search rows recorded: 40192
+2026-12-05T20:03:02.7094456Z 2026-12-05T20:03:02+00:00 completed search rows recorded: 40448
+2026-12-05T20:03:10.7316371Z 2026-12-05T20:03:10+00:00 completed search rows recorded: 40704
+2026-12-05T20:03:19.0480445Z 2026-12-05T20:03:19+00:00 completed search rows recorded: 40960
+2026-12-05T20:03:27.7350191Z 2026-12-05T20:03:27+00:00 completed search rows recorded: 41216
+2026-12-05T20:03:37.0861501Z 2026-12-05T20:03:37+00:00 completed search rows recorded: 41472
+2026-12-05T20:03:45.9471109Z 2026-12-05T20:03:45+00:00 completed search rows recorded: 41728
+2026-12-05T20:03:56.9386375Z 2026-12-05T20:03:56+00:00 completed search rows recorded: 41984
+2026-12-05T20:04:08.9302435Z 2026-12-05T20:04:08+00:00 completed search rows recorded: 42240
+2026-12-05T20:04:17.7811521Z 2026-12-05T20:04:17+00:00 completed search rows recorded: 42496
+2026-12-05T20:04:26.8992277Z 2026-12-05T20:04:26+00:00 completed search rows recorded: 42752
+2026-12-05T20:04:39.2468709Z 2026-12-05T20:04:39+00:00 completed search rows recorded: 43008
+2026-12-05T20:04:50.8730485Z 2026-12-05T20:04:50+00:00 completed search rows recorded: 43264
+2026-12-05T20:05:03.2854581Z 2026-12-05T20:05:03+00:00 completed search rows recorded: 43520
+2026-12-05T20:05:15.4825095Z 2026-12-05T20:05:15+00:00 completed search rows recorded: 43776
+2026-12-05T20:05:24.3242969Z 2026-12-05T20:05:24+00:00 completed search rows recorded: 44032
+2026-12-05T20:05:37.3432996Z 2026-12-05T20:05:37+00:00 completed search rows recorded: 44288
+2026-12-05T20:05:49.3567255Z 2026-12-05T20:05:49+00:00 completed search rows recorded: 44544
+2026-12-05T20:06:02.4378403Z 2026-12-05T20:06:02+00:00 completed search rows recorded: 44800
+2026-12-05T20:06:13.8226734Z 2026-12-05T20:06:13+00:00 completed search rows recorded: 45056
+2026-12-05T20:06:24.1008638Z 2026-12-05T20:06:24+00:00 completed search rows recorded: 45312
+2026-12-05T20:06:36.3885335Z 2026-12-05T20:06:36+00:00 completed search rows recorded: 45568
+2026-12-05T20:06:50.2598417Z 2026-12-05T20:06:50+00:00 completed search rows recorded: 45824
+2026-12-05T20:07:02.8627109Z 2026-12-05T20:07:02+00:00 completed search rows recorded: 46080
+2026-12-05T20:07:16.2951472Z 2026-12-05T20:07:16+00:00 completed search rows recorded: 46336
+2026-12-05T20:07:26.9932276Z 2026-12-05T20:07:26+00:00 completed search rows recorded: 46592
+2026-12-05T20:07:38.8239855Z 2026-12-05T20:07:38+00:00 completed search rows recorded: 46848
+2026-12-05T20:07:48.8576639Z 2026-12-05T20:07:48+00:00 completed search rows recorded: 47104
+2026-12-05T20:07:59.1920984Z 2026-12-05T20:07:59+00:00 completed search rows recorded: 47360
+2026-12-05T20:08:11.6327605Z 2026-12-05T20:08:11+00:00 completed search rows recorded: 47616
+2026-12-05T20:08:25.2269372Z 2026-12-05T20:08:25+00:00 completed search rows recorded: 47872
+2026-12-05T20:08:37.3933829Z 2026-12-05T20:08:37+00:00 completed search rows recorded: 48128
+2026-12-05T20:08:51.7262724Z 2026-12-05T20:08:51+00:00 completed search rows recorded: 48384
+2026-12-05T20:09:05.6532957Z 2026-12-05T20:09:05+00:00 completed search rows recorded: 48640
+2026-12-05T20:09:18.6214707Z 2026-12-05T20:09:18+00:00 completed search rows recorded: 48896
+2026-12-05T20:09:32.8627915Z 2026-12-05T20:09:32+00:00 completed search rows recorded: 49152
+2026-12-05T20:09:48.4869714Z 2026-12-05T20:09:48+00:00 completed search rows recorded: 49408
+2026-12-05T20:10:01.6071274Z 2026-12-05T20:10:01+00:00 completed search rows recorded: 49664
+2026-12-05T20:10:15.9966513Z 2026-12-05T20:10:15+00:00 completed search rows recorded: 49920
+2026-12-05T20:10:29.0431824Z 2026-12-05T20:10:29+00:00 completed search rows recorded: 50176
+2026-12-05T20:10:42.6465260Z 2026-12-05T20:10:42+00:00 completed search rows recorded: 50432
+2026-12-05T20:10:57.5691465Z 2026-12-05T20:10:57+00:00 completed search rows recorded: 50688
+2026-12-05T20:11:12.7033829Z 2026-12-05T20:11:12+00:00 completed search rows recorded: 50944
+2026-12-05T20:11:27.8838600Z 2026-12-05T20:11:27+00:00 completed search rows recorded: 51200
+2026-12-05T20:11:42.3481401Z 2026-12-05T20:11:42+00:00 completed search rows recorded: 51456
+2026-12-05T20:11:59.3034880Z 2026-12-05T20:11:59+00:00 completed search rows recorded: 51712
+2026-12-05T20:12:16.1841142Z 2026-12-05T20:12:16+00:00 completed search rows recorded: 51968
+2026-12-05T20:12:29.1341673Z 2026-12-05T20:12:29+00:00 completed search rows recorded: 52224
+2026-12-05T20:12:43.2982847Z 2026-12-05T20:12:43+00:00 completed search rows recorded: 52480
+2026-12-05T20:12:58.3829775Z 2026-12-05T20:12:58+00:00 completed search rows recorded: 52736
+2026-12-05T20:13:14.3876653Z 2026-12-05T20:13:14+00:00 completed search rows recorded: 52992
+2026-12-05T20:13:34.2353606Z 2026-12-05T20:13:34+00:00 completed search rows recorded: 53248
+2026-12-05T20:13:50.6196121Z 2026-12-05T20:13:50+00:00 completed search rows recorded: 53504
+2026-12-05T20:14:06.3635209Z 2026-12-05T20:14:06+00:00 completed search rows recorded: 53760
+2026-12-05T20:14:23.8116827Z 2026-12-05T20:14:23+00:00 completed search rows recorded: 54016
+2026-12-05T20:14:42.6296060Z 2026-12-05T20:14:42+00:00 completed search rows recorded: 54272
+2026-12-05T20:14:59.3183226Z 2026-12-05T20:14:59+00:00 completed search rows recorded: 54528
+2026-12-05T20:15:17.7938845Z 2026-12-05T20:15:17+00:00 completed search rows recorded: 54784
+2026-12-05T20:15:33.7720420Z 2026-12-05T20:15:33+00:00 completed search rows recorded: 55040
+2026-12-05T20:15:51.5040639Z 2026-12-05T20:15:51+00:00 completed search rows recorded: 55296
+2026-12-05T20:16:09.7518146Z 2026-12-05T20:16:09+00:00 completed search rows recorded: 55552
+2026-12-05T20:16:30.3305174Z 2026-12-05T20:16:30+00:00 completed search rows recorded: 55808
+2026-12-05T20:16:45.9692046Z 2026-12-05T20:16:45+00:00 completed search rows recorded: 56064
+2026-12-05T20:17:02.1138564Z 2026-12-05T20:17:02+00:00 completed search rows recorded: 56320
+2026-12-05T20:17:17.9648857Z 2026-12-05T20:17:17+00:00 completed search rows recorded: 56576
+2026-12-05T20:17:38.9714780Z 2026-12-05T20:17:38+00:00 completed search rows recorded: 56832
+2026-12-05T20:17:57.3498347Z 2026-12-05T20:17:57+00:00 completed search rows recorded: 57088
+2026-12-05T20:18:17.3725742Z 2026-12-05T20:18:17+00:00 completed search rows recorded: 57344
+2026-12-05T20:18:32.8669113Z 2026-12-05T20:18:32+00:00 completed search rows recorded: 57600
+2026-12-05T20:18:54.1685385Z 2026-12-05T20:18:54+00:00 completed search rows recorded: 57856
+2026-12-05T20:19:11.8898324Z 2026-12-05T20:19:11+00:00 completed search rows recorded: 58112
+2026-12-05T20:19:30.3803732Z 2026-12-05T20:19:30+00:00 completed search rows recorded: 58368
+2026-12-05T20:19:46.6795820Z 2026-12-05T20:19:46+00:00 completed search rows recorded: 58624
+2026-12-05T20:20:03.6798822Z 2026-12-05T20:20:03+00:00 completed search rows recorded: 58880
+2026-12-05T20:20:27.3184473Z 2026-12-05T20:20:27+00:00 completed search rows recorded: 59136
+2026-12-05T20:21:05.7207163Z 2026-12-05T20:21:05+00:00 completed search rows recorded: 59392
+2026-12-05T20:21:45.1783488Z 2026-12-05T20:21:45+00:00 completed search rows recorded: 59648
+2026-12-05T20:22:14.1856364Z 2026-12-05T20:22:14+00:00 completed search rows recorded: 59904
+2026-12-05T20:22:47.2401633Z 2026-12-05T20:22:47+00:00 completed search rows recorded: 60160
+2026-12-05T20:23:10.2677212Z 2026-12-05T20:23:10+00:00 completed search rows recorded: 60416
+2026-12-05T20:23:30.5003487Z 2026-12-05T20:23:30+00:00 completed search rows recorded: 60672
+2026-12-05T20:23:50.5250601Z 2026-12-05T20:23:50+00:00 completed search rows recorded: 60928
+2026-12-05T20:24:15.2089643Z 2026-12-05T20:24:15+00:00 completed search rows recorded: 61184
+2026-12-05T20:24:37.3915198Z 2026-12-05T20:24:37+00:00 completed search rows recorded: 61440
+2026-12-05T20:25:12.2384558Z 2026-12-05T20:25:12+00:00 completed search rows recorded: 61696
+2026-12-05T20:25:40.9279321Z 2026-12-05T20:25:40+00:00 completed search rows recorded: 61952
+2026-12-05T20:26:09.8565498Z 2026-12-05T20:26:09+00:00 completed search rows recorded: 62208
+2026-12-05T20:26:40.0400622Z 2026-12-05T20:26:40+00:00 completed search rows recorded: 62464
+2026-12-05T20:27:08.5474397Z 2026-12-05T20:27:08+00:00 completed search rows recorded: 62720
+2026-12-05T20:27:36.5105003Z 2026-12-05T20:27:36+00:00 completed search rows recorded: 62976
+2026-12-05T20:28:00.4413203Z 2026-12-05T20:28:00+00:00 completed search rows recorded: 63232
+2026-12-05T20:28:23.1738924Z 2026-12-05T20:28:23+00:00 completed search rows recorded: 63488
+2026-12-05T20:28:48.8711370Z 2026-12-05T20:28:48+00:00 completed search rows recorded: 63744
+2026-12-05T20:29:14.8908486Z 2026-12-05T20:29:14+00:00 completed search rows recorded: 64000
+2026-12-05T20:29:40.5963478Z 2026-12-05T20:29:40+00:00 completed search rows recorded: 64256
+2026-12-05T20:30:07.9095077Z 2026-12-05T20:30:07+00:00 completed search rows recorded: 64512
+2026-12-05T20:30:34.5681395Z 2026-12-05T20:30:34+00:00 completed search rows recorded: 64768
+2026-12-05T20:31:04.0619355Z 2026-12-05T20:31:04+00:00 completed search rows recorded: 65024
+2026-12-05T20:31:28.3262365Z 2026-12-05T20:31:28+00:00 completed search rows recorded: 65280
+2026-12-05T20:31:47.1086988Z 2026-12-05T20:31:47+00:00 completed search rows recorded: 65536
+2026-12-05T20:32:07.2298842Z 2026-12-05T20:32:07+00:00 completed search rows recorded: 65792
+2026-12-05T20:32:25.9802150Z 2026-12-05T20:32:25+00:00 completed search rows recorded: 66048
+2026-12-05T20:32:43.7561359Z 2026-12-05T20:32:43+00:00 completed search rows recorded: 66304
+2026-12-05T20:33:02.8091011Z 2026-12-05T20:33:02+00:00 completed search rows recorded: 66560
+2026-12-05T20:33:26.5992700Z 2026-12-05T20:33:26+00:00 completed search rows recorded: 66816
+2026-12-05T20:34:09.5164319Z 2026-12-05T20:34:09+00:00 completed search rows recorded: 67072
+2026-12-05T20:34:45.2156973Z 2026-12-05T20:34:45+00:00 completed search rows recorded: 67328
+2026-12-05T20:35:12.8383793Z 2026-12-05T20:35:12+00:00 completed search rows recorded: 67584
+2026-12-05T20:35:49.4244630Z 2026-12-05T20:35:49+00:00 completed search rows recorded: 67840
+2026-12-05T20:36:20.8366811Z 2026-12-05T20:36:20+00:00 completed search rows recorded: 68096
+2026-12-05T20:36:50.1228084Z 2026-12-05T20:36:50+00:00 completed search rows recorded: 68352
+2026-12-05T20:37:21.8604441Z 2026-12-05T20:37:21+00:00 completed search rows recorded: 68608
+2026-12-05T20:37:54.9034505Z 2026-12-05T20:37:54+00:00 completed search rows recorded: 68864
+2026-12-05T20:38:23.9680358Z 2026-12-05T20:38:23+00:00 completed search rows recorded: 69120
+2026-12-05T20:38:55.6456784Z 2026-12-05T20:38:55+00:00 completed search rows recorded: 69376
+2026-12-05T20:39:25.7359127Z 2026-12-05T20:39:25+00:00 completed search rows recorded: 69632
+2026-12-05T20:39:55.3131609Z 2026-12-05T20:39:55+00:00 completed search rows recorded: 69888
+2026-12-05T20:40:24.4269894Z 2026-12-05T20:40:24+00:00 completed search rows recorded: 70144
+2026-12-05T20:40:50.6541175Z 2026-12-05T20:40:50+00:00 completed search rows recorded: 70400
+2026-12-05T20:41:17.5721569Z 2026-12-05T20:41:17+00:00 completed search rows recorded: 70656
+2026-12-05T20:41:43.2769827Z 2026-12-05T20:41:43+00:00 completed search rows recorded: 70912
+2026-12-05T20:42:06.3515167Z 2026-12-05T20:42:06+00:00 completed search rows recorded: 71168
+2026-12-05T20:42:37.3291762Z 2026-12-05T20:42:37+00:00 completed search rows recorded: 71424
+2026-12-05T20:43:10.2572562Z 2026-12-05T20:43:10+00:00 completed search rows recorded: 71680
+2026-12-05T20:43:38.6644750Z 2026-12-05T20:43:38+00:00 completed search rows recorded: 71936
+2026-12-05T20:44:13.8145797Z 2026-12-05T20:44:13+00:00 completed search rows recorded: 72192
+2026-12-05T20:44:45.5166950Z 2026-12-05T20:44:45+00:00 completed search rows recorded: 72448
+2026-12-05T20:45:15.8944720Z 2026-12-05T20:45:15+00:00 completed search rows recorded: 72704
+2026-12-05T20:45:43.9082413Z 2026-12-05T20:45:43+00:00 completed search rows recorded: 72960
+2026-12-05T20:46:10.6073387Z 2026-12-05T20:46:10+00:00 completed search rows recorded: 73216
+2026-12-05T20:46:41.7964960Z 2026-12-05T20:46:41+00:00 completed search rows recorded: 73472
+2026-12-05T20:47:07.4578196Z 2026-12-05T20:47:07+00:00 completed search rows recorded: 73728
+2026-12-05T20:47:33.2681513Z 2026-12-05T20:47:33+00:00 completed search rows recorded: 73984
+2026-12-05T20:48:02.5348971Z 2026-12-05T20:48:02+00:00 completed search rows recorded: 74240
+2026-12-05T20:48:34.8542791Z 2026-12-05T20:48:34+00:00 completed search rows recorded: 74496
+2026-12-05T20:49:06.9901684Z 2026-12-05T20:49:06+00:00 completed search rows recorded: 74752
+2026-12-05T20:49:38.4135188Z 2026-12-05T20:49:38+00:00 completed search rows recorded: 75008
+2026-12-05T20:50:12.8954619Z 2026-12-05T20:50:12+00:00 completed search rows recorded: 75264
+2026-12-05T20:50:38.9514742Z 2026-12-05T20:50:38+00:00 completed search rows recorded: 75520
+2026-12-05T20:51:17.4345872Z 2026-12-05T20:51:17+00:00 completed search rows recorded: 75776
+2026-12-05T20:51:51.3081380Z 2026-12-05T20:51:51+00:00 completed search rows recorded: 76032
+2026-12-05T20:52:30.3518141Z 2026-12-05T20:52:30+00:00 completed search rows recorded: 76288
+2026-12-05T20:52:58.2465477Z 2026-12-05T20:52:58+00:00 completed search rows recorded: 76544
+2026-12-05T20:53:21.0024948Z 2026-12-05T20:53:21+00:00 completed search rows recorded: 76800
+2026-12-05T20:53:45.3223336Z 2026-12-05T20:53:45+00:00 completed search rows recorded: 77056
+2026-12-05T20:54:53.3253054Z 2026-12-05T20:54:53+00:00 completed search rows recorded: 77312
+2026-12-05T20:55:31.5551020Z 2026-12-05T20:55:31+00:00 completed search rows recorded: 77568
+2026-12-05T20:56:46.2770583Z 2026-12-05T20:56:46+00:00 completed search rows recorded: 77824
+2026-12-05T20:57:24.6596337Z 2026-12-05T20:57:24+00:00 completed search rows recorded: 78080
+2026-12-05T20:58:05.1959544Z 2026-12-05T20:58:05+00:00 completed search rows recorded: 78336
+2026-12-05T20:58:50.5782508Z 2026-12-05T20:58:50+00:00 completed search rows recorded: 78592
+2026-12-05T20:59:37.7326264Z 2026-12-05T20:59:37+00:00 completed search rows recorded: 78848
+2026-12-05T21:00:14.2210157Z 2026-12-05T21:00:14+00:00 completed search rows recorded: 79104
+2026-12-05T21:00:49.7945605Z 2026-12-05T21:00:49+00:00 completed search rows recorded: 79360
+2026-12-05T21:01:25.4821723Z 2026-12-05T21:01:25+00:00 completed search rows recorded: 79616
+2026-12-05T21:03:42.8108231Z 2026-12-05T21:03:42+00:00 completed search rows recorded: 79872
+2026-12-05T21:05:37.3706147Z 2026-12-05T21:05:37+00:00 completed search rows recorded: 80128
+2026-12-05T21:07:10.3121065Z 2026-12-05T21:07:10+00:00 completed search rows recorded: 80384
+2026-12-05T21:07:47.7181310Z 2026-12-05T21:07:47+00:00 completed search rows recorded: 80640
+2026-12-05T21:08:32.6090608Z 2026-12-05T21:08:32+00:00 completed search rows recorded: 80896
+2026-12-05T21:09:54.5709568Z 2026-12-05T21:09:54+00:00 completed search rows recorded: 81152
+2026-12-05T21:10:35.6982469Z 2026-12-05T21:10:35+00:00 completed search rows recorded: 81408
+2026-12-05T21:11:54.2589269Z 2026-12-05T21:11:54+00:00 completed search rows recorded: 81664
+2026-12-05T21:13:34.8250838Z 2026-12-05T21:13:34+00:00 completed search rows recorded: 81920
+2026-12-05T21:14:58.4533658Z 2026-12-05T21:14:58+00:00 completed search rows recorded: 82176
+2026-12-05T21:16:33.4240379Z 2026-12-05T21:16:33+00:00 completed search rows recorded: 82432
+2026-12-05T21:17:27.2658023Z 2026-12-05T21:17:27+00:00 completed search rows recorded: 82688
+2026-12-05T21:18:10.2338241Z 2026-12-05T21:18:10+00:00 completed search rows recorded: 82944
+2026-12-05T21:18:46.4892711Z 2026-12-05T21:18:46+00:00 completed search rows recorded: 83200
+2026-12-05T21:19:16.8679954Z 2026-12-05T21:19:16+00:00 completed search rows recorded: 83456
+2026-12-05T21:19:48.8826844Z 2026-12-05T21:19:48+00:00 completed search rows recorded: 83712
+2026-12-05T21:20:39.9453757Z 2026-12-05T21:20:39+00:00 completed search rows recorded: 83968
+2026-12-05T21:21:11.6194743Z 2026-12-05T21:21:11+00:00 completed search rows recorded: 84224
+2026-12-05T21:21:44.5889468Z 2026-12-05T21:21:44+00:00 completed search rows recorded: 84480
+2026-12-05T21:22:23.9137603Z 2026-12-05T21:22:23+00:00 completed search rows recorded: 84736
+2026-12-05T21:23:04.3482111Z 2026-12-05T21:23:04+00:00 completed search rows recorded: 84992
+2026-12-05T21:23:52.6950904Z 2026-12-05T21:23:52+00:00 completed search rows recorded: 85248
+2026-12-05T21:25:23.4548467Z 2026-12-05T21:25:23+00:00 completed search rows recorded: 85504
+2026-12-05T21:26:38.1765922Z 2026-12-05T21:26:38+00:00 completed search rows recorded: 85760
+2026-12-05T21:27:56.6935379Z 2026-12-05T21:27:56+00:00 completed search rows recorded: 86016
+2026-12-05T21:29:23.7238255Z 2026-12-05T21:29:23+00:00 completed search rows recorded: 86272
+2026-12-05T21:30:07.8088074Z 2026-12-05T21:30:07+00:00 completed search rows recorded: 86528
+2026-12-05T21:31:03.7247890Z 2026-12-05T21:31:03+00:00 completed search rows recorded: 86784
+2026-12-05T21:31:32.8927563Z 2026-12-05T21:31:32+00:00 completed search rows recorded: 87040
+2026-12-05T21:31:55.3651579Z 2026-12-05T21:31:55+00:00 completed search rows recorded: 87296
+2026-12-05T21:32:20.6946596Z 2026-12-05T21:32:20+00:00 completed search rows recorded: 87552
+2026-12-05T21:32:54.9003670Z 2026-12-05T21:32:54+00:00 completed search rows recorded: 87808
+2026-12-05T21:33:20.3541035Z 2026-12-05T21:33:20+00:00 completed search rows recorded: 88064
+2026-12-05T21:33:46.3913184Z 2026-12-05T21:33:46+00:00 completed search rows recorded: 88320
+2026-12-05T21:34:12.1789190Z 2026-12-05T21:34:12+00:00 completed search rows recorded: 88576
+2026-12-05T21:34:36.4921562Z 2026-12-05T21:34:36+00:00 completed search rows recorded: 88832
+2026-12-05T21:35:01.6643180Z 2026-12-05T21:35:01+00:00 completed search rows recorded: 89088
+2026-12-05T21:35:25.2718506Z 2026-12-05T21:35:25+00:00 completed search rows recorded: 89344
+2026-12-05T21:36:06.4017249Z 2026-12-05T21:36:06+00:00 completed search rows recorded: 89600
+2026-12-05T21:36:34.2034805Z 2026-12-05T21:36:34+00:00 completed search rows recorded: 89856
+2026-12-05T21:36:56.7224430Z 2026-12-05T21:36:56+00:00 completed search rows recorded: 90112
+2026-12-05T21:37:22.9226646Z 2026-12-05T21:37:22+00:00 completed search rows recorded: 90368
+2026-12-05T21:37:44.2216807Z 2026-12-05T21:37:44+00:00 completed search rows recorded: 90624
+2026-12-05T21:38:06.2819758Z 2026-12-05T21:38:06+00:00 completed search rows recorded: 90880
+2026-12-05T21:38:31.1109522Z 2026-12-05T21:38:31+00:00 completed search rows recorded: 91136
+2026-12-05T21:38:56.0464825Z 2026-12-05T21:38:56+00:00 completed search rows recorded: 91392
+2026-12-05T21:39:16.5882452Z 2026-12-05T21:39:16+00:00 completed search rows recorded: 91648
+2026-12-05T21:39:42.8424798Z 2026-12-05T21:39:42+00:00 completed search rows recorded: 91904
+2026-12-05T21:40:12.4843146Z 2026-12-05T21:40:12+00:00 completed search rows recorded: 92160
+2026-12-05T21:40:34.2791036Z 2026-12-05T21:40:34+00:00 completed search rows recorded: 92416
+2026-12-05T21:40:56.4689107Z 2026-12-05T21:40:56+00:00 completed search rows recorded: 92672
+2026-12-05T21:41:21.1696022Z 2026-12-05T21:41:21+00:00 completed search rows recorded: 92928
+2026-12-05T21:41:49.8661213Z 2026-12-05T21:41:49+00:00 completed search rows recorded: 93184
+2026-12-05T21:42:15.6444842Z 2026-12-05T21:42:15+00:00 completed search rows recorded: 93440
+2026-12-05T21:42:41.8192336Z 2026-12-05T21:42:41+00:00 completed search rows recorded: 93696
+2026-12-05T21:43:07.0126469Z 2026-12-05T21:43:07+00:00 completed search rows recorded: 93952
+2026-12-05T21:43:33.3325323Z 2026-12-05T21:43:33+00:00 completed search rows recorded: 94208
+2026-12-05T21:43:55.6598959Z 2026-12-05T21:43:55+00:00 completed search rows recorded: 94464
+2026-12-05T21:44:20.8834472Z 2026-12-05T21:44:20+00:00 completed search rows recorded: 94720
+2026-12-05T21:44:48.0058180Z 2026-12-05T21:44:48+00:00 completed search rows recorded: 94976
+2026-12-05T21:45:12.0916302Z 2026-12-05T21:45:12+00:00 completed search rows recorded: 95232
+2026-12-05T21:45:35.1616412Z 2026-12-05T21:45:35+00:00 completed search rows recorded: 95488
+2026-12-05T21:46:00.1763530Z 2026-12-05T21:46:00+00:00 completed search rows recorded: 95744
+2026-12-05T21:46:25.7610016Z 2026-12-05T21:46:25+00:00 completed search rows recorded: 96000
+2026-12-05T21:46:49.9051778Z 2026-12-05T21:46:49+00:00 completed search rows recorded: 96256
+2026-12-05T21:47:21.3961532Z 2026-12-05T21:47:21+00:00 completed search rows recorded: 96512
+2026-12-05T21:47:47.4593547Z 2026-12-05T21:47:47+00:00 completed search rows recorded: 96768
+2026-12-05T21:48:12.3118372Z 2026-12-05T21:48:12+00:00 completed search rows recorded: 97024
+2026-12-05T21:48:42.1908623Z 2026-12-05T21:48:42+00:00 completed search rows recorded: 97280
+2026-12-05T21:49:16.3165153Z 2026-12-05T21:49:16+00:00 completed search rows recorded: 97536
+2026-12-05T21:49:38.2166705Z 2026-12-05T21:49:38+00:00 completed search rows recorded: 97792
+2026-12-05T21:50:14.5128318Z 2026-12-05T21:50:14+00:00 completed search rows recorded: 98048
+2026-12-05T21:50:45.3489211Z 2026-12-05T21:50:45+00:00 completed search rows recorded: 98304
+2026-12-05T21:51:15.8666008Z 2026-12-05T21:51:15+00:00 completed search rows recorded: 98560
+2026-12-05T21:51:42.0234396Z 2026-12-05T21:51:42+00:00 completed search rows recorded: 98816
+2026-12-05T21:52:15.6262214Z 2026-12-05T21:52:15+00:00 completed search rows recorded: 99072
+2026-12-05T21:52:49.6712119Z 2026-12-05T21:52:49+00:00 completed search rows recorded: 99328
+2026-12-05T21:53:27.5497453Z 2026-12-05T21:53:27+00:00 completed search rows recorded: 99584
+2026-12-05T21:54:08.5490767Z 2026-12-05T21:54:08+00:00 completed search rows recorded: 99840
+2026-12-05T21:54:33.6082231Z 2026-12-05T21:54:33+00:00 completed search rows recorded: 100096
+2026-12-05T21:55:01.1826931Z 2026-12-05T21:55:01+00:00 completed search rows recorded: 100352
+2026-12-05T21:55:27.4397644Z 2026-12-05T21:55:27+00:00 completed search rows recorded: 100608
+2026-12-05T21:55:58.5284551Z 2026-12-05T21:55:58+00:00 completed search rows recorded: 100864
+2026-12-05T21:56:45.5536556Z 2026-12-05T21:56:45+00:00 completed search rows recorded: 101120
+2026-12-05T21:57:17.6755856Z 2026-12-05T21:57:17+00:00 completed search rows recorded: 101376
+2026-12-05T21:57:48.4454460Z 2026-12-05T21:57:48+00:00 completed search rows recorded: 101632
+2026-12-05T21:58:19.6890406Z 2026-12-05T21:58:19+00:00 completed search rows recorded: 101888
+2026-12-05T21:58:48.8028522Z 2026-12-05T21:58:48+00:00 completed search rows recorded: 102144
+2026-12-05T21:59:12.7358691Z 2026-12-05T21:59:12+00:00 completed search rows recorded: 102400
+2026-12-05T21:59:37.6810045Z 2026-12-05T21:59:37+00:00 completed search rows recorded: 102656
+2026-12-05T22:00:02.5227877Z 2026-12-05T22:00:02+00:00 completed search rows recorded: 102912
+2026-12-05T22:00:29.0153483Z 2026-12-05T22:00:29+00:00 completed search rows recorded: 103168
+2026-12-05T22:00:54.4027438Z 2026-12-05T22:00:54+00:00 completed search rows recorded: 103424
+2026-12-05T22:01:20.4902861Z 2026-12-05T22:01:20+00:00 completed search rows recorded: 103680
+2026-12-05T22:01:51.6378747Z 2026-12-05T22:01:51+00:00 completed search rows recorded: 103936
+2026-12-05T22:02:25.8064276Z 2026-12-05T22:02:25+00:00 completed search rows recorded: 104192
+2026-12-05T22:03:01.1974858Z 2026-12-05T22:03:01+00:00 completed search rows recorded: 104448
+2026-12-05T22:03:28.8813747Z 2026-12-05T22:03:28+00:00 completed search rows recorded: 104704
+2026-12-05T22:03:50.8325287Z 2026-12-05T22:03:50+00:00 completed search rows recorded: 104960
+2026-12-05T22:04:17.5544824Z 2026-12-05T22:04:17+00:00 completed search rows recorded: 105216
+2026-12-05T22:04:41.8858350Z 2026-12-05T22:04:41+00:00 completed search rows recorded: 105472
+2026-12-05T22:05:08.2341510Z 2026-12-05T22:05:08+00:00 completed search rows recorded: 105728
+2026-12-05T22:05:35.1616818Z 2026-12-05T22:05:35+00:00 completed search rows recorded: 105984
+2026-12-05T22:06:03.0350029Z 2026-12-05T22:06:03+00:00 completed search rows recorded: 106240
+2026-12-05T22:06:42.2947323Z 2026-12-05T22:06:42+00:00 completed search rows recorded: 106496
+2026-12-05T22:07:19.4804496Z 2026-12-05T22:07:19+00:00 completed search rows recorded: 106752
+2026-12-05T22:08:04.4264393Z 2026-12-05T22:08:04+00:00 completed search rows recorded: 107008
+2026-12-05T22:08:44.0083283Z 2026-12-05T22:08:44+00:00 completed search rows recorded: 107264
+2026-12-05T22:09:24.1735451Z 2026-12-05T22:09:24+00:00 completed search rows recorded: 107520
+2026-12-05T22:10:03.3382890Z 2026-12-05T22:10:03+00:00 completed search rows recorded: 107776
+2026-12-05T22:10:45.0981933Z 2026-12-05T22:10:45+00:00 completed search rows recorded: 108032
+2026-12-05T22:11:17.4589163Z 2026-12-05T22:11:17+00:00 completed search rows recorded: 108288
+2026-12-05T22:11:52.9755144Z 2026-12-05T22:11:52+00:00 completed search rows recorded: 108544
+2026-12-05T22:12:30.9621910Z 2026-12-05T22:12:30+00:00 completed search rows recorded: 108800
+2026-12-05T22:13:11.9483293Z 2026-12-05T22:13:11+00:00 completed search rows recorded: 109056
+2026-12-05T22:14:12.2088602Z 2026-12-05T22:14:12+00:00 completed search rows recorded: 109312
+2026-12-05T22:15:05.6626880Z 2026-12-05T22:15:05+00:00 completed search rows recorded: 109568
+2026-12-05T22:16:07.8786922Z 2026-12-05T22:16:07+00:00 completed search rows recorded: 109824
+2026-12-05T22:16:58.8148623Z 2026-12-05T22:16:58+00:00 completed search rows recorded: 110080
+2026-12-05T22:17:42.8473787Z 2026-12-05T22:17:42+00:00 completed search rows recorded: 110336
+2026-12-05T22:18:23.5955247Z 2026-12-05T22:18:23+00:00 completed search rows recorded: 110592
+2026-12-05T22:19:02.4163922Z 2026-12-05T22:19:02+00:00 completed search rows recorded: 110848
+2026-12-05T22:19:38.1961401Z 2026-12-05T22:19:38+00:00 completed search rows recorded: 111104
+2026-12-05T22:20:17.0299840Z 2026-12-05T22:20:17+00:00 completed search rows recorded: 111360
+2026-12-05T22:20:51.5244847Z 2026-12-05T22:20:51+00:00 completed search rows recorded: 111616
+2026-12-05T22:21:30.7548536Z 2026-12-05T22:21:30+00:00 completed search rows recorded: 111872
+2026-12-05T22:22:14.0659649Z 2026-12-05T22:22:14+00:00 completed search rows recorded: 112128
+2026-12-05T22:22:51.4512706Z 2026-12-05T22:22:51+00:00 completed search rows recorded: 112384
+2026-12-05T22:23:23.2208329Z 2026-12-05T22:23:23+00:00 completed search rows recorded: 112640
+2026-12-05T22:23:54.0945940Z 2026-12-05T22:23:54+00:00 completed search rows recorded: 112896
+2026-12-05T22:24:23.5613004Z 2026-12-05T22:24:23+00:00 completed search rows recorded: 113152
+2026-12-05T22:24:52.6296379Z 2026-12-05T22:24:52+00:00 completed search rows recorded: 113408
+2026-12-05T22:25:21.1887715Z 2026-12-05T22:25:21+00:00 completed search rows recorded: 113664
+2026-12-05T22:25:54.2851286Z 2026-12-05T22:25:54+00:00 completed search rows recorded: 113920
+2026-12-05T22:26:29.5396308Z 2026-12-05T22:26:29+00:00 completed search rows recorded: 114176
+2026-12-05T22:27:06.5486310Z 2026-12-05T22:27:06+00:00 completed search rows recorded: 114432
+2026-12-05T22:27:41.5335487Z 2026-12-05T22:27:41+00:00 completed search rows recorded: 114688
+2026-12-05T22:28:18.7372988Z 2026-12-05T22:28:18+00:00 completed search rows recorded: 114944
+2026-12-05T22:28:55.1389591Z 2026-12-05T22:28:55+00:00 completed search rows recorded: 115200
+2026-12-05T22:29:30.3120180Z 2026-12-05T22:29:30+00:00 completed search rows recorded: 115456
+2026-12-05T22:30:06.6976911Z 2026-12-05T22:30:06+00:00 completed search rows recorded: 115712
+2026-12-05T22:30:44.7959116Z 2026-12-05T22:30:44+00:00 completed search rows recorded: 115968
+2026-12-05T22:31:22.8885068Z 2026-12-05T22:31:22+00:00 completed search rows recorded: 116224
+2026-12-05T22:31:58.4016089Z 2026-12-05T22:31:58+00:00 completed search rows recorded: 116480
+2026-12-05T22:32:32.5549909Z 2026-12-05T22:32:32+00:00 completed search rows recorded: 116736
+2026-12-05T22:33:07.5585536Z 2026-12-05T22:33:07+00:00 completed search rows recorded: 116992
+2026-12-05T22:33:40.9542876Z 2026-12-05T22:33:40+00:00 completed search rows recorded: 117248
+2026-12-05T22:34:16.3255363Z 2026-12-05T22:34:16+00:00 completed search rows recorded: 117504
+2026-12-05T22:34:47.0089722Z 2026-12-05T22:34:47+00:00 completed search rows recorded: 117760
+2026-12-05T22:35:19.2556599Z 2026-12-05T22:35:19+00:00 completed search rows recorded: 118016
+2026-12-05T22:35:53.6338221Z 2026-12-05T22:35:53+00:00 completed search rows recorded: 118272
+2026-12-05T22:36:51.2437200Z 2026-12-05T22:36:51+00:00 completed search rows recorded: 118528
+2026-12-05T22:37:35.4771410Z 2026-12-05T22:37:35+00:00 completed search rows recorded: 118784
+2026-12-05T22:38:27.5862620Z 2026-12-05T22:38:27+00:00 completed search rows recorded: 119040
+2026-12-05T22:39:17.3915105Z 2026-12-05T22:39:17+00:00 completed search rows recorded: 119296
+2026-12-05T22:40:00.3273007Z 2026-12-05T22:40:00+00:00 completed search rows recorded: 119552
+2026-12-05T22:40:43.8116684Z 2026-12-05T22:40:43+00:00 completed search rows recorded: 119808
+2026-12-05T22:41:40.9336371Z 2026-12-05T22:41:40+00:00 completed search rows recorded: 120064
+2026-12-05T22:42:29.5902071Z 2026-12-05T22:42:29+00:00 completed search rows recorded: 120320
+2026-12-05T22:43:07.5985114Z 2026-12-05T22:43:07+00:00 completed search rows recorded: 120576
+2026-12-05T22:43:45.5460428Z 2026-12-05T22:43:45+00:00 completed search rows recorded: 120832
+2026-12-05T22:44:18.4885837Z 2026-12-05T22:44:18+00:00 completed search rows recorded: 121088
+2026-12-05T22:44:43.1771482Z 2026-12-05T22:44:43+00:00 completed search rows recorded: 121344
+2026-12-05T22:45:17.2971729Z {"bound": 21, "generated_rows": 121350, "complete": true, "rows": 121348, "witnesses": {"cycle_8": 1093647, "cycle_4": 318041, "cycle_16": 175201, "identity": 136150, "embedding": 378318}}
+2026-12-05T22:45:17.8407241Z ##[group]Run set -euo pipefail
+2026-12-05T22:45:17.8407491Z [36;1mset -euo pipefail[0m
+2026-12-05T22:45:17.8407670Z [36;1mmkdir -p result[0m
+2026-12-05T22:45:17.8407894Z [36;1mprintf '%s\n' "$GITHUB_SHA" > result/worker-commit.txt[0m
+2026-12-05T22:45:17.8408176Z [36;1mif [[ -f result/BoundTwentyOne.lean ]]; then[0m
+2026-12-05T22:45:17.8408458Z [36;1m  sha256sum result/BoundTwentyOne.lean > result/lean.sha256[0m
+2026-12-05T22:45:17.8408731Z [36;1m  gzip -n result/BoundTwentyOne.lean[0m
+2026-12-05T22:45:17.8408954Z [36;1m  gzip -n result/certificate.json[0m
+2026-12-05T22:45:17.8409140Z [36;1mfi[0m
+2026-12-05T22:45:17.8409309Z [36;1mif [[ -f result/rows.ndjson.gz ]]; then[0m
+2026-12-05T22:45:17.8409526Z [36;1m  gzip -t result/rows.ndjson.gz[0m
+2026-12-05T22:45:17.8409731Z [36;1m  rm -f result/rows.ndjson[0m
+2026-12-05T22:45:17.8409906Z [36;1mfi[0m
+2026-12-05T22:45:17.8438180Z shell: /usr/bin/bash -e {0}
+2026-12-05T22:45:17.8438393Z ##[endgroup]
+2026-12-05T22:45:21.9320783Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-05T22:45:21.9321126Z with:
+2026-12-05T22:45:21.9321373Z   name: w402-primary-certificate-53c6053b422dd28f618fb7904b77bb2044a9498b
+2026-12-05T22:45:21.9321665Z   path: result/
+2026-12-05T22:45:21.9321823Z   retention-days: 30
+2026-12-05T22:45:21.9321994Z   if-no-files-found: warn
+2026-12-05T22:45:21.9322172Z   compression-level: 6
+2026-12-05T22:45:21.9322340Z   overwrite: false
+2026-12-05T22:45:21.9322506Z   include-hidden-files: false
+2026-12-05T22:45:21.9322690Z ##[endgroup]
+2026-12-05T22:45:22.0606501Z (node:3239) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-05T22:45:22.0607018Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-05T22:45:22.0649643Z With the provided path, there will be 6 files uploaded
+2026-12-05T22:45:22.0653148Z Artifact name is valid!
+2026-12-05T22:45:22.0653586Z Root directory input is valid!
+2026-12-05T22:45:22.3155445Z Beginning upload of artifact content to blob storage
+2026-12-05T22:45:22.6273017Z (node:3239) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-05T22:45:22.8084551Z Uploaded bytes 8388608
+2026-12-05T22:45:22.9969754Z Uploaded bytes 16777216
+2026-12-05T22:45:23.2341599Z Uploaded bytes 23814400
+2026-12-05T22:45:23.2497357Z Finished uploading artifact content to blob storage!
+2026-12-05T22:45:23.2497873Z SHA256 digest of uploaded artifact zip is 1cbefa03598fe728a1e3b70e3dcdfd27cb53a982880bdad58206dfab1694ec04
+2026-12-05T22:45:23.2498390Z Finalizing artifact upload
+2026-12-05T22:45:23.5552773Z Artifact w402-primary-certificate-53c6053b422dd28f618fb7904b77bb2044a9498b.zip successfully finalized. Artifact ID 15957262621
+2026-12-05T22:45:23.5554665Z Artifact w402-primary-certificate-53c6053b422dd28f618fb7904b77bb2044a9498b has been successfully uploaded! Final size is 23814400 bytes. Artifact ID is 15957262621
+2026-12-05T22:45:23.5558743Z Artifact download URL: https://github.com/tharunekam/math-work/actions/runs/47544209305/artifacts/15957262621
+2026-12-05T22:45:23.5741157Z Post job cleanup.
+2026-12-05T22:45:23.6388331Z [command]/usr/bin/git version
+2026-12-05T22:45:23.6414535Z git version 2.56.1
+2026-12-05T22:45:23.6438923Z Temporarily overriding HOME='/home/runner/work/_temp/bd491c63-d99c-4587-b690-cba8363745ff' before making global git config changes
+2026-12-05T22:45:23.6440051Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-05T22:45:23.6442731Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/math-work/math-work
+2026-12-05T22:45:23.6469824Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-05T22:45:23.6492567Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-05T22:45:23.6655561Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-05T22:45:23.6677091Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-05T22:45:23.6831671Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-05T22:45:23.6853511Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-05T22:45:23.7110069Z Cleaning up orphan processes
+2026-12-05T22:45:23.7340426Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

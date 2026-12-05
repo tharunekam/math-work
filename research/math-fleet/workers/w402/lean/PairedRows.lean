@@ -14,16 +14,15 @@ theorem indexedAll_get {α : Type*} (test : ℕ → α → Bool) (first : ℕ)
   induction values generalizing first j with
   | nil => simp at atIndex
   | cons head tail ih =>
-    change test first head && indexedAll test (first+1) tail = true at checked
-    have parts := Bool.and_eq_true.mp checked
+    simp only [indexedAll,Bool.and_eq_true] at checked
     cases j with
     | zero =>
       change some head = some value at atIndex
       have same : head = value := Option.some.inj atIndex
-      simpa only [Nat.add_zero,same] using parts.1
+      simpa only [Nat.add_zero,same] using checked.1
     | succ j =>
       change tail[j]? = some value at atIndex
-      have next := ih (first := first+1) (j := j) parts.2 atIndex
+      have next := ih (first := first+1) (j := j) checked.2 atIndex
       simpa only [Nat.add_assoc,Nat.add_comm 1 j] using next
 
 def pairedBranch (db : ℕ → SearchRow) (masks : ℕ → ℕ)
@@ -72,8 +71,9 @@ theorem pairedRow_sound (db : ℕ → SearchRow) (masks : ℕ → ℕ)
     have branch := indexedAll_get _ _ _ verified atIndex
     have equalities := components atIndex
     simpa only [Nat.zero_add,if_pos old,pairedBranch,equalities.1,equalities.2] using branch
-  · by_cases full : bound ≤ (db idx).order
-    · exact Bool.or_eq_true.mpr (Or.inl (by simpa only [decide_eq_true_eq] using full))
+  · simp only [Bool.or_eq_true,decide_eq_true_eq]
+    by_cases full : bound ≤ (db idx).order
+    · exact Or.inl full
     · have smaller : (db idx).order < bound := by omega
       have inside : (db idx).order < entries.length := by
         rw [if_pos smaller] at count
@@ -82,9 +82,8 @@ theorem pairedRow_sound (db : ℕ → SearchRow) (masks : ℕ → ℕ)
         List.getElem?_eq_some_iff.mpr ⟨inside,rfl⟩
       have branch := indexedAll_get _ _ _ verified atIndex
       have equalities := components atIndex
-      apply Bool.or_eq_true.mpr
       right
       simpa only [Nat.zero_add,if_neg (Nat.lt_irrefl _),if_pos rfl,pairedBranch,
-        equalities.1,equalities.2] using branch
+        equalities.1,equalities.2,Bool.or_eq_true] using branch
 
 end W402
