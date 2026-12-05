@@ -1,0 +1,85 @@
+{
+  "verification": "Independent Lean kernel replay",
+  "source": "research/math-fleet/workers/w143/receipts/EightCasesStable.lean",
+  "source_commit": "a52435cb1809285350da87fe4c06201e59f2d398",
+  "source_sha256": "bef95b6d02799c34773d66cc411062c1d829ae1bf0eeb141f7debd00355b0001",
+  "source_bytes": 44347,
+  "canonical_oma": "1c0dc481caf15fcb6713e694ecd98154685bf387",
+  "canonical_formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+  "compiler": "Lean 4.36.0 with Mathlib (stable web project)",
+  "interface": "https://live.lean-lang.org/",
+  "observed_diagnostics": {
+    "errors": 0,
+    "warnings": 0,
+    "information": 8
+  },
+  "axiom_commands": [
+    {
+      "command": "#print axioms OMA.check_w152",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w151",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w150",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w145",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w149",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w148",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w144",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    {
+      "command": "#print axioms OMA.check_w143",
+      "reported_axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    }
+  ],
+  "reproduction": "Open EightCasesStable.lean in the stable Lean 4.36.0 Mathlib project and elaborate the complete file. The eight #print axioms commands report each theorem's transitive kernel dependencies.",
+  "scope": "The file includes the canonical definitions of unitary perfection, the eight registered H1 propositions, the needed original ancestor proofs, and the eight research-branch proof bodies with distinct theorem names and file-local namespace scopes. The 4.36 replay uses Nat.padicValNat_def to bridge a Mathlib change in the earlier two_pow_add_one_dvd helper. The original proof files and the required 4.33.1 official checker runs are indexed separately in eight-case-attribution.json.",
+  "credit": "OjusSinghal proved the prime exclusions in upstream PR 81300; lettucrisp supplied the registered parent witness lemmas."
+}
