@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     env:
       GH_TOKEN: ${{ github.token }}
-      RUNS: 47497466359 47500258555 47496694271
+      RUNS: 47501674452
     steps:
       - name: Recover byte-exact outputs from the pinned checks
         shell: bash
@@ -30,6 +30,8 @@ jobs:
           run, artifact, digest = sys.argv[1:]
           with zipfile.ZipFile('checks.zip') as z:
               names = set(z.namelist())
+              if 'pins.txt' in names:
+                  print('W106_PINS ' + json.dumps(dict(run=run, text=z.read('pins.txt').decode())))
               for path in sorted(n for n in names if n.endswith('verdict.json')):
                   raw = z.read(path)
                   data = json.loads(raw)
