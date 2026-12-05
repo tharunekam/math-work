@@ -14,7 +14,7 @@
   "executor_state": "HANDOFF_READY",
   "logical_run_id": "w50-erdos132-20261204",
   "generation": 1,
-  "updated_at": "2026-12-05T16:34:35Z",
+  "updated_at": "2026-12-05T16:38:56Z",
   "packet": "research/math-fleet/workers/w50/runs/20261204-erdos132",
   "verification_upstream_base": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
   "latest_green": {
@@ -712,8 +712,25 @@
   "short_frequent": {
     "source": "26efaef21210546202288ebb283c83eb6325ba01",
     "run": 47529482564,
-    "status": "CHECKING",
-    "result": "Arbitrarily many short popular lengths at any fixed relative scale in a family of growing finite sets with bounded rare count."
+    "status": "THREE_DECLARATIONS_VERIFIED_AND_PIN_RECHECKING",
+    "result": "Arbitrarily many short popular lengths at any fixed relative scale in a family of growing finite sets with bounded rare count.",
+    "initial": {
+      "source": "26efaef21210546202288ebb283c83eb6325ba01",
+      "run": 47529482564,
+      "job": 145703243429,
+      "upstream": "b23e288fd2c864868bba6ea8c86c6627b1c3b482",
+      "version": "Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+      "command": "lean -o ShortPopular.olean ShortPopular.lean",
+      "approved_declarations": [
+        "'Erdos132.ShortPopular.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.ShortPopular.cardinal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+        "'Erdos132.ShortPopular.many_frequent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+      ],
+      "module_exit": 1,
+      "failed_member": "crowded_pin",
+      "diagnostic": "Equal-looking filters carry different decidability instances in omega. Use the quantified inequality directly and compare the filters extensionally if necessary.",
+      "full_log": "receipts/short-popular-initial.log"
+    }
   },
   "central_symmetry": {
     "source": "f9fc4a4feaa8e3f5dd93efa64fa3681a94906356",
@@ -880,6 +897,11 @@
       "status": "AWAITING_KERNEL",
       "file": "finite/ScarceColourCover.lean",
       "statement": "A colour of multiplicity at most three, or at most four with two incident edges, leaves a ten-site six-distance core in a thirteen-site seven-distance configuration."
+    },
+    "odd_scarce_core": {
+      "source": "finite/OddScarceCore.lean",
+      "status": "AWAITING_KERNEL",
+      "scope": "A 2m+1-site configuration at the critical spectrum with at most two rare distances has an m-distance subset of size 2m+1-floor((m+2)/2). For 13 sites and at least 7 distances, either there is a ten-point six-distance core, or the two rare distances are both four-edge matchings."
     }
   },
   "fourteen_site_exact": {

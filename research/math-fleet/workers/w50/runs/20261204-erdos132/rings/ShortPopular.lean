@@ -76,7 +76,9 @@ theorem crowded_pin {A : Finset Plane} {t d : ℝ} (member : d ∈ lengths A t) 
   obtain ⟨realized,_,often⟩ := mem_filter.mp member
   by_contra! sparse
   have rare := Erdos132.SeparatedCircles.short_rare A d
-    (fun x hx => by have h := sparse x hx; omega) realized
+    (fun x hx => by
+      apply Nat.le_of_lt_succ
+      convert sparse x hx using 1 <;> congr 1 <;> ext y <;> simp) realized
   exact (not_lt_of_ge (mem_filter.mp rare).2.2) often
 
 end Erdos132.ShortPopular
