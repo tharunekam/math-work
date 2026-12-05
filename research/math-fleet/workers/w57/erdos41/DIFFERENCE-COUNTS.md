@@ -34,6 +34,24 @@ Thus at least N/2 of these k-step gaps are at most H. Their endpoints have the r
 
 A further single-bin consequence is that there are many values with specified representation counts. If 1≤k≤K, this same shell contributes at least N/2 distinct values with r(d)=2k−2. It also contributes at least Nk/2 distinct values with r(d)≤2k−2. This uses the actual rank of a difference in the full A, including possible representations with endpoints outside the shell.
 
+## Concentration in remote intervals
+
+Fix \(0<\delta<1/2\). For every large H, there are at least \(c_{C,\delta}\log H\) distinct intervals in the aligned partition \([tH,(t+1)H)\), with their left endpoints at least \(H^{1+\delta}\) and at most \(27CH^{3/2}+H\), each containing at least \(c_{C,\delta}(\log H)^2\) points of A.
+
+Restrict the dyadic lower bound to \(N\ge 4H^{(1+\delta)/3}\). At least \((1/6-\delta/3)\log_2 H-O_C(1)\) shells remain. A set of m points in an integer interval of length L gives \(\binom{m+2}{3}\) distinct triple sums in an interval of length \(3L\), so \(m^3\le 18L+6\). Applied to the prefix ending at \(a_N\), this gives \(a_N\ge(N^3-6)/18\). Every endpoint contributing to the restricted lower bound therefore lies between \(2H^{1+\delta}\) and \(X=27CH^{3/2}\) for sufficiently large H.
+
+Let \(m_t\) count A in the indicated aligned bins, including both bins incident on any eligible pair of endpoints. A pair at distance at most H lies in one bin or in two consecutive bins. In a window of m points the sum of the reciprocal square roots of index separations over all pairs is at most
+$$
+ \sum_{k=1}^{m-1}(m-k)k^{-1/2}\le 2m^{3/2}.
+$$
+Assign the pair to the window consisting of the bin of its lower endpoint and the next bin. Summing this bound and using \((u+v)^{3/2}\le\sqrt2(u^{3/2}+v^{3/2})\) gives \(W_{\rm restricted}\le4\sqrt2\sum_t m_t^{3/2}\). Thus for some \(\gamma>0\) depending only on C and \(\delta\),
+$$
+ \sum_t m_t^{3/2}\ge\gamma\sqrt H\log H .
+$$
+The elementary triple count gives \(\sum_t m_t\le C_1\sqrt H\) because all bins are below \(X+2H\), and \(\max_t m_t^{3/2}\le C_2\sqrt H\) because each bin has length H. The bins with \(m_t<(\gamma\log H/(2C_1))^2\) together contribute at most half the displayed lower bound. Each remaining bin contributes at most \(C_2\sqrt H\), so there are at least \(\gamma\log H/(2C_2)\) such bins. Deleting any \(\gamma\log H/(4C_2)\) bins still leaves at least \(\gamma\log H/(4C_2)\) of these dense remote bins.
+
+The \(O(H^{2/3})\) count of close pairs in R2 also bounds \(\sum_t m_t(m_t-1)\). Together with the \(O(\sqrt H)\) mass bound this gives only an \(O(H^{7/12})\) upper bound on \(\sum_t m_t^{3/2}\) by Cauchy–Schwarz. That bound permits the required order \(\sqrt H\log H\).
+
 ## Where the upper bound fails without controlling endpoint locations
 
 Arbitrarily prescribed distinct integers g₁,…,g_m in (H/2,H] can be the entire set of differences at most H in a finite B₃ set. Set T_i=4H·4^i and take the two vertices T_i,T_i+g_i for every i≥1 in the prescribed finite index set. All differences between blocks exceed H. In a triple sum the total contribution of the small offsets is at most 3H, so equality first fixes this offset sum modulo 4H, and then fixes the sum of three distinct-label powers of four with repetitions allowed. Uniqueness of the base-four digits identifies the multiset of block labels. For each label i, subtract the counts of its upper vertices on the two sides, writing the result as c_i. The identity ∑c_i g_i=0 has ∑|c_i|≤3 because the common multiset has only three labels counted with multiplicity. On cancellation, a nontrivial equality could only be one gap equal to another or one gap equal to a sum of two. Distinctness and H/2<g_i≤H exclude both. The upper counts and hence the vertex multisets agree, proving B₃.
