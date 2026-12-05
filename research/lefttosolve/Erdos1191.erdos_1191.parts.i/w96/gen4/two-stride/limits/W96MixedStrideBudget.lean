@@ -104,7 +104,7 @@ theorem population_budget {ι : Type*} (I : Finset ι) (A : Set ℕ) (sid : IsSi
         subst c
         have zw : z = w := az.symm.trans cw
         subst w
-        rfl
+        rw [zw]
       · have same : step i*a = step i*b := Nat.add_left_cancel he.1
         have bad : Q*k = Q*l := Nat.add_left_cancel (by simpa only [same] using first)
         exact (Nat.ne_of_lt ordered bad).elim
