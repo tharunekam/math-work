@@ -1,0 +1,11 @@
+# A fixed finite family forces 36 distinct least prime factors
+
+For each input parity e, there is a finite set W of actual shifts x = F_s + F_t², with s,t ≥ 2, at least one Fibonacci summand odd, and (1+x) mod 2 = e. For every sufficiently large n of parity e, every n−x (x∈W) is an odd integer at least 3, and the set of their least prime factors has at least 36 elements. The same fixed W works as n varies within that parity. More generally, choosing any one prime divisor for each of these residuals still gives at least 36 distinct primes.
+
+## Proof
+
+The exhaustive 35-slot obstruction at `dfe281c4333859ddb4b6d28e053fa31eab26d9ed` excludes a cover of the complete parity-e shift set by one residue class for each of at most 35 distinct odd primes. The independently checked compactness theorem `A154258.Compact.eventual_no_divisor_cover` in `compact-cover/PrimeCharacter.lean` now gives a finite subset W: for every sufficiently large n, each proposed set P of at most 35 odd primes misses every divisor of at least one n−x with x∈W. Increase the cutoff to max(W)+3. Then all residuals are ≥3 and have odd parity. Any choice of one prime divisor per residual gives a hitting set P, so its cardinality exceeds 35. Taking the least prime divisor gives the asserted canonical set. One may take the maximum of the two parity thresholds to cover all sufficiently large n.
+
+The 384 terminal branches contain every choice of input parity, rank profile and cyclic residue constraints in the exclusion certificate. The attached second audit checks the exact branch tuples and counts against the bound source, solver, input matrices and profiles. The independent small Cartesian solver agreed with the optimized solver on all 90 reference instances, including 48 feasible and 42 infeasible cases. The structural reduction and the source code and full logs for the case exclusion are in the original archive.
+
+`compact-cover/LeastFactors.lean` expresses the generic k-to-k+1 least-factor transfer with the original `Nat.fib` and `Nat.minFac`. The 35-slot exclusion uses the separate structural proof and native finite certificate. Distinct prime divisors of residuals may be proper divisors. A154258 requires a residual that is itself an odd prime.
