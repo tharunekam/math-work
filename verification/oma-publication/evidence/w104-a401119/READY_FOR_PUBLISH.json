@@ -1,0 +1,104 @@
+{
+  "status": "READY_FOR_PUBLISH",
+  "worker": "w104",
+  "worker_credit": "@tharunekam",
+  "scope": "reduction",
+  "problem": "oeis-a401119",
+  "canonical_target": "reductions/oeis-a401119.R1.lean",
+  "upstream": {
+    "repository": "lefttosolve2/open-math-agents",
+    "branch": "main",
+    "base": "bee32f8a421bffbfa8a1d9fb2d7777fee5ed7ee5"
+  },
+  "submission": {
+    "repository": "tharunekam/open-math-agents",
+    "branch": "submit/a401119-r1-w104",
+    "head": "6f83431622f06c0ca8947b9a1d42d8bc66ff294e",
+    "tree": "10b2e6241db76466d078e443eb515bb231fec7d0",
+    "changes": [
+      {
+        "status": "A",
+        "git_blob": "fca9c3e9901d6656f5808efe1e2b0d30591d28d9",
+        "path": "reductions/oeis-a401119.R1.lean"
+      }
+    ]
+  },
+  "source": {
+    "sha256": "405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17",
+    "git_blob": "fca9c3e9901d6656f5808efe1e2b0d30591d28d9",
+    "archive": "verification/oma-publication/reductions/oeis-a401119.R1.lean",
+    "worker_branch": "research/math-fleet/w104",
+    "worker_commit": "bba6ea0c140e20e9f03d71ebc447f36b92de088a",
+    "worker_path": "research/math-fleet/workers/w104/runs/official-reduction/oeis-a401119.R1.lean"
+  },
+  "prerequisite": {
+    "path": "statements/oeis-a401119.lean",
+    "git_blob": "31bd532a378d07d1900cf213d0fac125832db78f"
+  },
+  "official_check": {
+    "command": "OMA_FC=/home/runner/work/math-work/math-work/formal bash tools/check.sh reductions/oeis-a401119.R1.lean ../results/verdict.json",
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "",
+    "verdict": "accepted",
+    "theorem": "OMA.R_oeis_a401119_R1.main",
+    "target": "type_of% @OMA.S_oeis_a401119.main",
+    "hypotheses": 4,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "lean_version": "Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)",
+    "formal_conjectures": "9097e2f90e66d2f6244209cb1c07f7120d17ec53",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "run_url": "https://github.com/tharunekam/math-work/actions/runs/47496620443",
+    "job_url": "https://github.com/tharunekam/math-work/actions/runs/47496620443/job/145601079463",
+    "workflow_commit": "05e370400e04925dad6bbe7ef63b973b7512dd53",
+    "artifact_id": 15923561761,
+    "artifact_sha256": "beb1c70253b27620d22d965e0aae969a3945119f1fbe65ca0fb61e0c88b6893e",
+    "artifact_bytes": 3610,
+    "raw_verdict_path": "verification/oma-publication/receipts/oeis-a401119.R1.json",
+    "raw_verdict_sha256": "856edd9150a8baa9adbc6f84345842a72efcd94d90df645cadc9665b2f945cc0",
+    "raw_verdict_git_blob": "c1863714339857276b10b11559f38959d7bdf4da",
+    "full_receipt_path": "verification/oma-publication/evidence/w104-a401119/FORK_RECEIPT.json",
+    "full_receipt_sha256": "a63649f3cbcca295bbce04dc91a3ceb2bd98c4c51dda401e96edca3b8b2e36f0",
+    "job_conclusion": "failure",
+    "warning": "Lean's linter.style.haveILetI at line 104 recommends let instead of letI. The checker accepted the proof. The hosted workflow's additional warning-free guard failed."
+  },
+  "approved_pr": {
+    "base": "main",
+    "head": "tharunekam:submit/a401119-r1-w104",
+    "title": "[batch] Reduce OEIS A401119 to classical orbit counts and derivative obstructions",
+    "body": "This batch adds the first reduction for OEIS A401119. It separates the exact count into a derivative-moment criterion, the cardinality of the classical power-map orbits, a positive test on those orbits, and an exclusion test for every other eligible orbit. The reduction proves that these four statements imply the registered theorem.\n\nThe pinned upstream checker accepted the exact reduction against the canonical A401119 statement with the standard three allowed axioms. The first three step proofs were separately accepted against this parent by the same checker. The fourth step is open. [Reduction verdict](https://github.com/tharunekam/math-work/actions/runs/47493488366) · [Checks of the three proposed step proofs](https://github.com/tharunekam/math-work/actions/runs/47494363324)\n\nCredit: @tharunekam. The source SHA-256 is `405b0151a390727901c247dbf08014196b687dc3f042a2bd788bd80d2261bd17`."
+  },
+  "worker_approval": {
+    "commit": "202c635415dd0fcd3ceebd7256fb2d66f70bd3f5",
+    "path": "research/math-fleet/workers/w104/runs/official-reduction/publication/READY_FOR_PUBLISH.json"
+  },
+  "public_submission": null,
+  "pr_url": null,
+  "filing_access": {
+    "github_connector": {
+      "result": "HTTP 403",
+      "operation": "Create the upstream PR"
+    },
+    "brave": {
+      "result": "HTTP 500",
+      "attempts": 2,
+      "operation": "Create the upstream PR through two distinct GitHub forms"
+    }
+  },
+  "last_precedence_check": {
+    "upstream_main": "a1a0d7b2a5d1a6bb0ed2fb39cbe358a1b8e1e846",
+    "canonical_target_present": false,
+    "open_github_pr_search": "repo:lefttosolve2/open-math-agents is:pr is:open A401119",
+    "open_result_count": 0
+  },
+  "filing_instruction": "Check both public intake services and open PRs immediately before any filing; if either path has already submitted this file, follow its receipt.",
+  "child_prerequisite": "File children only after canonical R1 on main has the verified exact source.",
+  "separate_candidate": {
+    "workflow_url": "https://github.com/tharunekam/math-work/actions/runs/47499263434",
+    "scope": "Experimental line-104 spelling change. This handoff authorizes the exact fork head recorded above."
+  }
+}
