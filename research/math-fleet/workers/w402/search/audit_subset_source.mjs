@@ -111,6 +111,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const source = new TextDecoder("utf-8", {fatal:true}).decode(bytes);
   const result = auditSubset(source, Number(distance), {
     sharedLayers:process.argv.includes("--shared-layers"),
+    checkMaskActions:process.argv.includes("--check-mask-actions"),
     countEdgeComparisons:process.argv.includes("--count-edge-comparisons"),
   });
   process.stdout.write(JSON.stringify({

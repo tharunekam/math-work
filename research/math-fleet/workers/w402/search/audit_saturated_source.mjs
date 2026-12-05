@@ -85,6 +85,10 @@ export function auditLean(source, supplied = {}) {
   required(rankless || source.includes("decodeSaturatedCell 21 i (bases[k]?.getD 0) text"),"unexpected checker call");
   required(banks.length===bases.length&&banks.flat().length===total,"cell count");
   const rows=[], tally={};
+  let hostMask=0n;
+  const maskWork={identity:0,embeddings:0,selected_image_edges:0};
+  const coordinates=[];
+  if (supplied.checkMaskActions) for (let v=1;v<21;v++) for(let u=0;u<v;u++) coordinates.push([v,u]);
   let checkedPairs = 0, comparisons = 0, measure = null; const effort={neighborhood_list_pair_comparisons:0,neighborhood_mask_bit_tests:0,rank_range_candidates:0,rank_neighbor_candidates:0,rank_steps:0};
   if (supplied.sharedLayers) Object.assign(effort, {
     original_reachability_vertex_visits: 0, shared_reachability_vertex_visits: 0, reversed_path_nodes: 0,
@@ -99,6 +103,22 @@ export function auditLean(source, supplied = {}) {
     required(labels.length===target.order&&labels[0]===0&&labels[1]===1,"marked image");
     required(new Set(labels).size===labels.length&&labels.every(v=>nat(v,0,host.length)),"injective image");
     for(const [u,v] of target.edges){ required((host[labels[u]]>>labels[v])&1,"subgraph edge"); if(measure)measure(labels[v],labels[u]); }
+    if (supplied.checkMaskActions && limit < total) {
+      if (identity) {
+        required((target.graphMask & hostMask) === target.graphMask, "identity edge subset");
+        maskWork.identity++;
+      } else {
+        let bits=target.graphMask;
+        while (bits) {
+          const high=bits.toString(2).length-1;
+          const [v,u]=coordinates[high];
+          required((host[labels[v]] >> labels[u]) & 1, "sparse image edge");
+          bits %= 1n << BigInt(high);
+          maskWork.selected_image_edges++;
+        }
+        maskWork.embeddings++;
+      }
+    }
     if (limit === total) add("root_embedding");
     else add(identity ? "identity" : "embedding");
   }
@@ -205,6 +225,10 @@ export function auditLean(source, supplied = {}) {
     for(let j=0;j<n+(n<21?1:0);j++) {
       if(j===p||seen.includes(j))continue;
       if(index) measure=(u,v)=>{const len=edges.length+1,forward=index[u]?.[v]??0,reverse=index[v]?.[u]??0;let count;if(u===p&&v===j)count=1;else if(forward)count=1+forward;else if(v===p&&u===j)count=len+1;else if(reverse)count=len+1+reverse;else throw Error("absent measured edge");checkedPairs++;comparisons+=count;};
+      if (supplied.checkMaskActions) {
+        const hi = Math.max(p,j), lo = Math.min(p,j);
+        hostMask = graph | (1n << BigInt(hi*(hi-1)/2+lo));
+      }
       const host=old.slice();
       if(j===n) host.push(0);
       host[p]|=1<<j;host[j]|=1<<p;
@@ -256,7 +280,7 @@ export function auditLean(source, supplied = {}) {
       add("cycle_"+ring.length);
     }
     required(word===0n,"trailing row data");
-    rows.push({order:n,edges});
+    rows.push({order:n,edges,graphMask:supplied.checkMaskActions ? graph : null});
   }
   const path=[0,...Array.from({length:d-1},(_,i)=>i+2),1], start=Array(d+1).fill(0);
   const connect=(u,v)=>{start[u]|=1<<v;start[v]|=1<<u;};
@@ -267,7 +291,7 @@ export function auditLean(source, supplied = {}) {
     for(let i=0;i<=d;i++){if(i===0||!(ear&(1<<(i-1)))){label++;start.push(0);}connect(path[i],label);}
   }
   measure=null;verifyCopy(start,rootNames,root,total,false);
-  return {distance:d,ear_mask:ear,rows:total,root,...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
+  return {distance:d,ear_mask:ear,rows:total,root,...(supplied.checkMaskActions?{maskWork}:{}),...(supplied.countEdgeComparisons?{checkedPairs,comparisons}:{}),effort,branch_witnesses:Object.values(tally).reduce((a,b)=>a+b,0)-1,witnesses:tally};
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
