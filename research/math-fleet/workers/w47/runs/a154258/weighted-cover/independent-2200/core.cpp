@@ -1,0 +1,13 @@
+#include <bits/stdc++.h>
+using namespace std; using I=int64_t; using U=uint64_t;
+vector<int> ps; vector<vector<uint16_t>> res; U nodes=0,cuts=0,dual=0,state; int depthmax=0,iters;
+U rng(){state+=0x9e3779b97f4a7c15ULL; U z=state;z=(z^(z>>30))*0xbf58476d1ce4e5b9ULL;z=(z^(z>>27))*0x94d049bb133111ebULL;return z^(z>>31);}
+bool search(const vector<int>& alive,const vector<int>& rem,int depth){
+ ++nodes; depthmax=max(depthmax,depth); if(nodes%10000==0)cerr<<nodes<<" "<<cuts<<" "<<dual<<"\n"; if(alive.empty())return true; if(rem.empty())return false;
+ int n=alive.size(),pivot=-1; I best=-1,sum=0,total=n; vector<int> w(n,1),load(n);vector<I> hist(8192),ph; bool optimize=depth>=2&&n>=100; int rounds=optimize?iters+1:1;
+ for(int it=0;it<rounds;it++){
+ best=-1;sum=0;fill(load.begin(),load.end(),0);
+ for(int k=0;k<(int)rem.size();k++){int j=rem[k],p=ps[j];fill(hist.begin(),hist.begin()+p,0);auto &r=res[j];for(int t=0;t<n;t++)hist[r[alive[t]]]+=w[t];int peak=max_element(hist.begin(),hist.begin()+p)-hist.begin();I cap=hist[peak];sum+=cap;if(optimize)for(int t=0;t<n;t++)load[t]+=(r[alive[t]]==peak);if(cap>best){best=cap;pivot=k;ph.assign(hist.begin(),hist.begin()+p);}}
+ if(sum<total){++cuts;dual+=(it>0);return false;}if(it+1==rounds||(!it&&sum>total*2))break;int hi=*max_element(w.begin(),w.end());total=0;for(int t=0;t<n;t++){int x=w[t];if(!it)x=256;if(load[t]==0)x+=max(1,x/5);if(load[t]>1)x=max(1,(x*5)/(4+load[t]));if(hi>9000)x=max(1,x/2);total+=w[t]=x;}}
+ int j=rem[pivot];auto next=rem;next.erase(next.begin()+pivot);I threshold=max<I>(1,total-(sum-best));vector<int> child;child.reserve(n);for(int r=0;r<ps[j];r++){if(ph[r]<threshold)continue;child.clear();for(int i:alive)if(res[j][i]!=r)child.push_back(i);if(search(child,next,depth+1))return true;}return false;}
+int main(int argc,char**argv){int n=stoi(argv[1]),par=stoi(argv[2]);state=stoull(argv[3]);U seed=state;ifstream in(argv[4]);int p;while(in>>p)ps.push_back(p);int span=stoi(argv[5]);iters=stoi(argv[6]);vector<pair<int,int>> pairs;while((int)pairs.size()<n){int s=2+rng()%span,t=2+rng()%span;bool os=s%3!=0,ot=t%3!=0;if(!(os||ot)||int(os!=ot)==par)continue;if(!par&&(s%6==2||s%6==4)&&t%6==0)continue;pairs.emplace_back(s,t);}for(int q:ps){vector<int> f;int x=0,y=1;do{f.push_back(x);int z=(x+y)%q;x=y;y=z;}while(x||y!=1);vector<uint16_t> v;for(auto [s,t]:pairs){int b=f[t%f.size()];v.push_back((f[s%f.size()]+b*b)%q);}res.push_back(move(v));}vector<int>a(n),r(ps.size());iota(a.begin(),a.end(),0);iota(r.begin(),r.end(),0);bool cover=search(a,r,0);cout<<"pairs="<<n<<" parity="<<par<<" seed="<<seed<<" span="<<span<<" primes="<<ps.size()<<" cover="<<cover<<" nodes="<<nodes<<" capacity_cuts="<<cuts<<" weighted_cuts="<<dual<<" depth="<<depthmax<<'\n';}
