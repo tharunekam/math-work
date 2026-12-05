@@ -1,0 +1,32 @@
+name: W113 recover unresolved registered PR head identities
+on:
+  push:
+    branches: [research/math-fleet/w113]
+    paths:
+      - research/math-fleet/workers/w113/checks/overlap-recovery/metadata-request.json
+permissions:
+  contents: read
+jobs:
+  immutable-heads:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            research/math-fleet/workers/w113/checks/overlap-recovery
+            research/math-fleet/workers/w113/release/final/full-plan
+      - name: Fetch only registered numbers whose source tree was absent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          w=research/math-fleet/workers/w113
+          python3 -S "$w/checks/overlap-recovery/remaining_metadata.py" "$w/release/final/full-plan/open-batches-snapshot.tsv.xz.b64" "$w/checks/overlap-recovery/metadata-seed.json" "$RUNNER_TEMP/w113-missing"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: w113-registered-head-identities-${{ github.sha }}
+          path: ${{ runner.temp }}/w113-missing/
+          retention-days: 30
+          if-no-files-found: error
