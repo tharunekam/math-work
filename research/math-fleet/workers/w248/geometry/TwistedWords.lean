@@ -30,7 +30,7 @@ theorem conjugate_spelling {A : G → Prop} {z y : G} {d : Nat}
     (closed : ∀ x, A x → A (z*x*z⁻¹)) (h : Spells A y d) :
     Spells A (z*y*z⁻¹) d := by
   obtain ⟨w,hw,ha,hy⟩ := h
-  refine ⟨w.map (fun x => z*x*z⁻¹),by simpa using hw,?_,?_⟩
+  refine ⟨w.map (fun x => z*x*z⁻¹),by simpa only [List.length_map] using hw,?_,?_⟩
   · intro x hx
     obtain ⟨v,hv,rfl⟩ := List.mem_map.mp hx
     exact closed v (ha v hv)
@@ -52,8 +52,7 @@ theorem delete_occurrence {A : G → Prop} {z a : G} {w : List G}
     rw [List.prod_append,conjugate_product,mul_assoc,left]
     group
   refine ⟨shifted.length, ?_, ⟨shifted,rfl,?_,?_⟩⟩
-  · simp [shifted]
-    omega
+  · simp [shifted] <;> omega
   · intro x hx
     change x ∈ q.map (fun y => z*y*z⁻¹) ++ p at hx
     rcases List.mem_append.mp hx with hq | hp
@@ -85,7 +84,8 @@ theorem neighbor_lower_bound {A : G → Prop} {z a : G} {d j : Nat}
     · intro x hx
       rcases List.mem_append.mp hx with h | h
       · exact letters x h
-      · simpa using (List.mem_singleton.mp h ▸ ha : A x)
+      · have hx : x=a := by simpa using h
+        simpa only [hx] using ha
     · rw [List.prod_append,hy]
       simp
   have hm := minimal (j+1) extended
