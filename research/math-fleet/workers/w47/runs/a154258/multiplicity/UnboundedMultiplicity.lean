@@ -19,6 +19,7 @@ def Witness (n : ℕ) (w : Triple) : Prop :=
   w.1.Prime ∧ Odd w.1 ∧ 1 < w.2.1 ∧ 1 < w.2.2 ∧
   (Odd (Nat.fib w.2.1) ∨ Odd (Nat.fib w.2.2)) ∧ total w = n
 
+set_option maxRecDepth 16000 in
 theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
     ∃ n > B, ∃ W : Finset Triple, K < W.card ∧
       (∀ w ∈ W, Witness n w ∧ B < w.2.1 ∧ B < w.2.2) ∧
@@ -62,14 +63,14 @@ theorem unbounded_multiplicity_distinct_primes (K B : ℕ) :
         _ ≤ X := Nat.pow_le_pow_right (by decide) (by dsimp [m]; omega)
     have hs2 := Nat.le_fib_self (show 5 ≤ w.2.1 by omega)
     simp only [Witness,total]
-    exact ⟨⟨hpp,hpp.odd_of_ne_two hn2,by omega,by omega,Or.inl hodd,rfl⟩,
+    exact ⟨⟨hpp,hpp.odd_of_ne_two hn2,by omega,by omega,Or.inl hodd,True.intro⟩,
       by omega,by omega,by omega,by omega⟩
   have cardS : S.card = P.card*(N*N) := by
     simp only [S,Finset.card_product,linear_card,square_card]
   have hscale : (3*X+1)*K < P.card*(N*N) :=
     fiber_box_dominates primeBound hP hN.1 (by dsimp [m]; omega)
   have maps (w : Triple) (hw : w ∈ S.toList) : total w < 3*X+1 := by
-    have hx := (point (Finset.mem_toList.mp hw)).2.2.2.2
+    have hx := (point (w := w) (Finset.mem_toList.mp hw)).2.2.2.2
     omega
   obtain ⟨n,_,hL⟩ := Core.exists_large_fiber total S.toList (3*X+1) K maps
     (by simpa only [Finset.length_toList,cardS] using hscale)

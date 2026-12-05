@@ -11,8 +11,8 @@ theorem exact_residue_prime_window {q a : ℕ} (hq : 0 < q) (ha : a.Coprime q)
     ∀ᶠ x : ℝ in atTop, (v-u)*x/(2*(q.totient:ℝ)) ≤
       (primeWindow q a (u*x) (v*x)).card*Real.log (v*x) := by
   apply prime_window_lower q a hq u v hu huv
-  simpa only [thetaAP,primesThrough,Finset.sum_filter] using
-    (chebyshev_asymptotic_pnt hq ha haq)
+  rw [thetaAP_eq_pnt_sum]
+  exact chebyshev_asymptotic_pnt hq ha haq
 
 end A154258.Occupancy
 

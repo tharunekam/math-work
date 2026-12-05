@@ -47,6 +47,14 @@ noncomputable def primesThrough (q a : ℕ) (x : ℝ) : Finset ℕ :=
 noncomputable def thetaAP (q a : ℕ) (x : ℝ) : ℝ :=
   ∑ p ∈ primesThrough q a x, Real.log p
 
+/-- The exact weighted sum occurring in the arithmetic-progression PNT,
+as a function equality so that it rewrites under asymptotic equivalence. -/
+theorem thetaAP_eq_pnt_sum (q a : ℕ) :
+    thetaAP q a = fun x : ℝ =>
+      ∑ p ∈ (Iic ⌊x⌋₊).filter Nat.Prime, if p % q = a then Real.log p else 0 := by
+  funext x
+  simp only [thetaAP, primesThrough, Finset.sum_filter]
+
 noncomputable def primeWindow (q a : ℕ) (lo hi : ℝ) : Finset ℕ :=
   primesThrough q a hi \ primesThrough q a lo
 
