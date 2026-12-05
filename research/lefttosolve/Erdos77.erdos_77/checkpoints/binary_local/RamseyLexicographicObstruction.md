@@ -14,7 +14,7 @@ Write V=B+W−1. First suppose all four indices are at least two. In each of the
 
 is a polynomial of degree at most two in each free coordinate. Write a free coordinate as 3+x with x≥0. Newton's finite-difference formula expresses this polynomial as a sum of products of binomial coefficients binom(x_i,j_i), where 0≤j_i≤2. Each coefficient is the mixed forward difference of the indicated order at the origin. These are exact integer operations.
 
-The companion 39-line certificate generator enumerates all 256 coefficients using only evaluations with each free x_i in {0,1,2}. All coefficients are positive. The minimum in each case, in bit order (a,b,c,d) with a as bit zero and a set bit denoting a free coordinate, is
+The companion certificate generator enumerates all 256 coefficients using only evaluations with each free x_i in {0,1,2}. All coefficients are positive. The minimum in each case, in bit order (a,b,c,d) with a as bit zero and a set bit denoting a free coordinate, is
 
     15, 12, 12, 11, 12, 6, 16, 8, 12, 16, 6, 8, 11, 8, 8, 3.
 
