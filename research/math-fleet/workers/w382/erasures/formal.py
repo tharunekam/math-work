@@ -64,7 +64,12 @@ def prepare(build):
     cases,masks=load_cases()
     used=set().union(*(entries(t) for t in cases.values()))
     known,_=mappings(build)
-    assert len(known)==950
+    expected=json.loads((HERE/'base-preflight.json').read_bytes())
+    assert len(known)==expected['old_atoms']
+    assert len(list(build.glob('AdjacentPackedAtoms*.lean')))==expected['old_atom_modules']
+    assert (len(used),len(used & known.keys()),len(used-known.keys()),len(masks))==(
+        expected['required'],expected['reused'],expected['new'],expected['source_profiles'])
+    assert hashlib.sha256((build.parent/'adjacent-base.tar.gz').read_bytes()).hexdigest()==expected['inner_sha256']
     _,pages=atoms(used-known.keys(),build,'Erasure')
     with ThreadPoolExecutor(2) as pool:list(pool.map(lambda name:kernel(build,name),pages))
     shutil.copyfile(HERE/'ErasureDomain.lean',build/'ErasureDomain.lean')
