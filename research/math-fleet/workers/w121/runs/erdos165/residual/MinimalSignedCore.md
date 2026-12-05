@@ -1,0 +1,27 @@
+# Minimal signed Hall deficiency cores and rainbow incidence trees
+
+Generation 15, continuation of SplitHallCapacity.md. This is a finite obstruction, not a solution of Erdős 165.
+
+Fix a maximum independent reference set S in a triangle-free graph H, split X⊆S into pairs, delete Y outside S, and fix the signs. For independent U outside S∪Y write A(U), B(U) for the unsplit and mixed split blockers from the previous note. Put C(U)=A(U)∪B(U). These sets are disjoint and C is monotone.
+
+If the split graph has rank greater than |S|, the exact Hall profile gives a deficient U with |C(U)|<|U|. Choose one inclusion-minimal. Then:
+
+1. |C(U)|=|U|−1, and C(U−u)=C(U) for every u∈U. Indeed each proper subset satisfies the Hall inequality, so |C(U−u)|≥|U|−1 while C(U−u)⊆C(U).
+2. Every unsplit blocker has at least two neighbors in U. Every mixed split blocker has at least two neighbors of EACH sign in U: otherwise deletion of its unique neighbor of one sign destroys that blocker. If |U|>1, each u∈U has an unsplit blocker neighbor, by the singleton Hall inequality. In particular a core with a mixed split blocker has at least four outside vertices.
+3. For every nonempty set J⊆C(U), the union T of its old neighborhoods inside U has |T|≥|J|+1. Indeed T≠∅ and no blocker of J is active on U−T. The proper-subset Hall bound gives |C(U−T)|≥|U|−|T|; monotonicity and disjointness with J give |U|−1≥|U|−|T|+|J|. The argument also covers T=U.
+
+For each blocker c, form a graph K_c on its trace in U. For an unsplit blocker use all pairs; for a split blocker use exactly opposite-sign pairs. Each K_c is connected by (2). The set family of supports of these connected graphs satisfies (3). Therefore one can choose one edge from each K_c so that the chosen edges form a rainbow spanning tree on U. The tree has |U|−1 edges with distinct blocker labels; in H it becomes a subdivision with internal vertices exactly C(U). Consequently the full bipartite incidence graph between U and C(U) is connected and has cycle rank at least 2|B(U)|: it has at least 2|A(U)|+4|B(U)| edges on |U|+|C(U)| vertices. When U is a singleton, the tree and all blocker sets are empty and the assertion still holds.
+
+## Connected-support selection lemma (elementary proof)
+
+Let a finite family of connected graphs K_i with nonempty vertex supports T_i satisfy |union_{i∈J} T_i|≥|J|+1 for all nonempty J. Then there is a choice of one edge per graph forming a forest. This criterion is necessary as well: any subfamily of forest edges on the support union has at most |union T_i|−1 edges. Prove sufficiency by induction on the number of colors, the empty case being immediate.
+
+If a proper nonempty subfamily J is tight, its chosen forest by induction has |J| edges on |J|+1 vertices, hence is a tree on T=union T_i. Contract T in all remaining graphs, removing loops and parallel copies (while retaining an original-edge representative). Quotients of connected graphs are connected. For any nonempty remaining subfamily L disjoint from T at support level the original inequality survives unchanged; otherwise its quotient support size is |T∪union_{i∈L}T_i|−|T|+1≥|L|+1, using the inequality for J∪L. Induction chooses a forest in the quotient. Lift each edge and add the tree on T; contracting a tree preserves acyclicity of the enlarged edge set. If there is no proper nonempty tight subfamily, choose an arbitrary edge of one color and contract its endpoints. Every nonempty subfamily of the remaining colors had at least |L|+2 support vertices and loses at most one. Induct and lift, adding the contracted edge. This proves the lemma. In the deficiency-core case, equality for the whole family gives a spanning tree (for zero colors the single vertex case is immediate).
+
+There is also an exact criterion for a specified edge uv of one color c to be extendible to such a forest: there must be no tight nonempty subfamily J of the other colors whose support union contains both u and v. Necessity: J uses |J| edges on |J|+1 vertices, hence spans its support with a tree, and uv would create a cycle. Sufficiency: contract uv and apply the selection lemma to the remaining colors. Only a tight subfamily containing both endpoints could lose its inequality. This pinpoints the obstruction to prescribed opposite-sign choices inside the core.
+
+## Consequence for extremal splitting
+
+For every oversized split of a rank-extremal graph, every signing produces such a minimal core. In particular, if all outside singletons have an unsplit support and the original signed incidence graph has no connected subgraph of this shape, the signing is rank-preserving. The old maximum-set Hall inequality implies that every minimal core has at least one additional, unblocked split reference vertex adjacent to it; all incidences from that vertex to the core have the same sign. This follows because |N_S(U)|≥|U| while |C(U)|=|U|−1 and every contacted unsplit reference vertex is blocked. These are structural constraints independent of occupancy. The tree bound alone does not yet rule out dense deletion-critical graphs or improve the asymptotic coefficient.
+
+The Lean candidate formalizes the abstract finite monotone-core cardinality and deletion-persistence lemmas, plus support-expansion inequality. The connected-support selection proof is mathematical only. The independent finite audit uses explicit subset enumeration and backtracking over admissible edges, testing the prescribed-edge criterion in addition to the core assertions. No root or literature-priority claim.
