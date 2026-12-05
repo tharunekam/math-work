@@ -1,0 +1,32 @@
+name: Inspect 27 archived upstream Lean verdicts
+on:
+  push:
+    branches: ["research/math-fleet/audit-w40-author-prs-20261205T0329Z"]
+    paths: [".github/workflows/w40-authored-27-archives.yml"]
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  checks: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          sparse-checkout: |
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/upstream-accepted-27-job-log-bindings.json
+            research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/audit_archived_27_verdicts.py
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Verify exact source, file, target, verdict, raw archive and SHA-256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          AUDIT_INPUT: research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/upstream-accepted-27-job-log-bindings.json
+        run: python3 research/math-fleet/workers/w40/runs/20261204T2003Z/previous-branches/audit_archived_27_verdicts.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: existing-upstream-pr-accepted-archives
+          path: archived-27-verdicts.json
+          if-no-files-found: error
