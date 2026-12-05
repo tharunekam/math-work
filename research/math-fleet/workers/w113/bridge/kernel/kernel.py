@@ -24,14 +24,22 @@ FORMAL_PIN='9097e2f90e66d2f6244209cb1c07f7120d17ec53'
 MATHLIB='0df444a360eaa60ab8c11dca51a86af692955474'
 ROOT='OMAReductions.R_Erdos128_erdos_128_R2_H2_R2_H2_R1_H1_R1'
 LANES=8
-NEGATIVE_NS='W113Vega13.C00Subtree2'
-NEGATIVE_WRAPPER='H1Cell00SevenVertices'
-NEGATIVE_TARGET='W113Vega13.OriginalSevenVertexHalf.sparse_of_seven_le'
-NEGATIVE_TYPE='''∀ (w : W113Vega13.Vertex → ℝ), W113Vega13.Admissible w →
-  W113Vega13.InStrongCell (W113Vega13.OuterForms.bits 0) w →
-  w (.inl 2) + w (.inl 3) + w (.inr 0) + w (.inr 2) +
-    w (.inr 3) + w (.inr 5) + w (.inr 6) ≤ 1 / 2 → W113Vega13.SparseHalf w'''
-
+REGIONS={
+    'W113Vega13.C00Subtree2':(
+        'H1Cell00SevenVertices','W113Vega13.OriginalSevenVertexHalf.sparse_of_seven_le',
+        '''∀ (w : W113Vega13.Vertex → ℝ), W113Vega13.Admissible w →
+          W113Vega13.InStrongCell (W113Vega13.OuterForms.bits 0) w →
+          w (.inl 2) + w (.inl 3) + w (.inr 0) + w (.inr 2) +
+            w (.inr 3) + w (.inr 5) + w (.inr 6) ≤ 1 / 2 → W113Vega13.SparseHalf w'''),
+    'W113Vega13.C00Subtree4':(
+        'H1Cell00FourthRegion','W113Vega13.OriginalFourthCone.sparse_of_fourth_region',
+        '''∀ (w : W113Vega13.Vertex → ℝ), W113Vega13.Admissible w →
+          W113Vega13.InStrongCell (W113Vega13.OuterForms.bits 0) w →
+          1 / 2 ≤ w (.inl 2) + w (.inl 3) + w (.inr 0) + w (.inr 2) +
+            w (.inr 3) + w (.inr 5) + w (.inr 6) →
+          w (.inl 2) + w (.inl 3) + w (.inr 0) + w (.inr 2) +
+            w (.inr 3) + w (.inr 5) + w (.inr 7) ≤ 1 / 2 → W113Vega13.SparseHalf w'''),
+}
 
 def digest(p):
     h=hashlib.sha256()
@@ -95,8 +103,8 @@ def setup():
     compile_one('H1Bridge');compile_one(manifest['context'])
     probe=max(manifest['modules'],key=lambda n:manifest['modules'][n]['bytes'])
     compile_one(probe,trace=True);write(SH/'probe.json',{'name':probe})
-    if request['namespace']==NEGATIVE_NS:
-        wrapper=bridge/(NEGATIVE_WRAPPER+'.lean')
+    if request['namespace'] in REGIONS:
+        wrapper=bridge/(REGIONS[request['namespace']][0]+'.lean')
         assert digest(wrapper)==request['wrapper_sha256']
         shutil.copyfile(wrapper,FORMAL/wrapper.name)
         imports=(FORMAL/'H1KernelWrapperImports.lean')
@@ -166,13 +174,14 @@ def leaf(lane):
     subprocess.run(['tar','-I','zstd -T2 -3','-cf',f'kernel-lane-{lane}.tar.zst',*map(str,nameset)],cwd=WS,check=True)
 def export_region(man,req,verdict):
     names=['H1Bridge',man['context'],*sorted(man['modules']),man['entry']]
-    if man['namespace']==NEGATIVE_NS:names.append(NEGATIVE_WRAPPER)
+    wrapper=REGIONS.get(man['namespace'],(None,))[0]
+    if wrapper:names.append(wrapper)
     files={}
     for name in names:
         receipt=read(RECEIPTS/(name+'.json'))
         expected=man['file_sha256'].get(name+'.lean')
         if name=='H1Bridge':expected=req['bridge_sha256']
-        if name==NEGATIVE_WRAPPER:expected=req['wrapper_sha256']
+        if name==wrapper:expected=req['wrapper_sha256']
         assert expected and receipt['exit']==0 and receipt['source_sha256']==expected
         assert name+'.olean' in receipt['outputs']
         for file,sha in receipt['outputs'].items():
@@ -201,10 +210,10 @@ def join():
         r=read(RECEIPTS/(n+'.json'));assert r['exit']==0 and r['source_sha256']==man['file_sha256'][n+'.lean']
         assert r['outputs'] and all(digest(FORMAL/f)==sha for f,sha in r['outputs'].items())
     e=man['entry'];compile_one(e)
-    if man['namespace']==NEGATIVE_NS:
-        assert digest(FORMAL/(NEGATIVE_WRAPPER+'.lean'))==req['wrapper_sha256']
-        compile_one(NEGATIVE_WRAPPER)
-        module,target,target_type=NEGATIVE_WRAPPER,NEGATIVE_TARGET,NEGATIVE_TYPE
+    if man['namespace'] in REGIONS:
+        module,target,target_type=REGIONS[man['namespace']]
+        assert digest(FORMAL/(module+'.lean'))==req['wrapper_sha256']
+        compile_one(module)
     else:
         code=int(man['namespace'].rsplit('.C',1)[1])
         module,target,target_type=e,man['namespace']+'.solved',f'W113Vega13.ChildRouter.SolvesCell {code}'
@@ -218,9 +227,9 @@ def join():
     result={'target':target,'type':target_type,'axioms':ax,'verified':True,'runtime':read(SH/'runtime.json'),
             'archive':req['archive_sha256'],'source':man['original_sha256'],'leaves':man['leaves'],'policies':req['policies'],
             'independent_modules':man['leaf_modules'],'module_seconds':sum(read(RECEIPTS/(n+'.json'))['seconds'] for n in allnames)}
-    if man['namespace']==NEGATIVE_NS:
+    if man['namespace'] in REGIONS:
         result['wrapper_sha256']=req['wrapper_sha256']
-        result['wire_target']=NEGATIVE_NS+'.solve0'
+        result['wire_target']=man['namespace']+'.solve0'
     result['regional_olean_export']=export_region(man,req,result)
     write(RECEIPTS/'verdict.json',result);print(json.dumps(result),flush=True)
 if __name__=='__main__':
