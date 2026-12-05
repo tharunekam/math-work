@@ -12,7 +12,7 @@ private theorem square_root (K : Subfield ℝ) {v : ℝ} (h : v^2 ∈ K) :
     v ∈ algebraicClosure K ℝ := by
   apply mem_algebraicClosure_iff'.mpr
   exact IsIntegral.of_pow (by decide : 0 < 2)
-    (isIntegral_algebraMap (R:=K) (A:=ℝ) (⟨v^2,h⟩ : K))
+    (isIntegral_algebraMap (R:=K) (A:=ℝ) (x:=(⟨v^2,h⟩ : K)))
 
 /-- Knowing the coordinates of a, the first coordinate of b, and the three
 squared side lengths makes both coordinates of x algebraic. No orientation,
