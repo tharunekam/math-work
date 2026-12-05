@@ -19,8 +19,8 @@ theorem hcRecorded_at (s : Finset Cell) (t h : HCGrid) (p c : Cell) (col : c.2 =
     (hcInsert s (t,h) p).2 c =
       hcRecord p.1 (hcForwardWalk s (hcFuel s) t p).2.1
         (((hcForwardWalk s (hcFuel s) t p).2.2 : ℤ)-p.2) (fun r => h (r,p.2)) c.1 := by
-  change (if c.2 = p.2 then _ else _) = _
-  rw [if_pos col]
+  cases walk : hcForwardWalk s (hcFuel s) t p with
+  | mk table endpoint => simp [hcInsert, walk, col]
 
 theorem hcNew_endpoint_candidate (μ : YoungDiagram) (t h : HCGrid) (p : Cell)
     (hp : p ∈ μ.cells) (path : List Cell)
@@ -36,7 +36,10 @@ theorem hcNew_endpoint_candidate (μ : YoungDiagram) (t h : HCGrid) (p : Cell)
   refine ⟨⟨hcColumnOrder_mem.mpr mem,rfl,row,mark⟩,?_,?_⟩
   · rw [eq]
     exact (hcWalk_preserves μ.cells (hcFuel μ.cells) t p hp).1
-  · simpa only [eq] using raw
+  · change hcBackPath μ.cells (hcInsert μ.cells (t,h) p).1 p (μ.cells.card+1)
+        (hcHookStart v p (e.1,p.2)) = some path
+    rw [eq]
+    exact raw
 
 /-- A mark strictly above the new endpoint is the northwest shift of a
 strictly negative old mark. Its exact old path is recovered from the
@@ -55,14 +58,17 @@ theorem hcUpper_oldCandidate (μ : YoungDiagram) (t h : HCGrid) (p c : Cell)
   let v := (hcInsert μ.cells (t,h) p).2
   let a := hcHookStart v p c
   let d : Cell := (c.1+1,p.2)
+  change c.1 < e.1 at above
   have he := hcWalk_preserves μ.cells (hcFuel μ.cells) t p hp
   have dm : d ∈ μ.cells := μ.up_left_mem (by change c.1+1 ≤ e.1; omega) he.2.2.1 he.1
   obtain ⟨cm,cc,cr,neg⟩ := enroll
   have recorded := hcRecorded_at μ.cells t h p c cc
   change v c = hcRecord p.1 e.1 ((e.2 : ℤ)-p.2) (fun r => h (r,p.2)) c.1 at recorded
-  have recNeg := recorded ▸ neg
+  change v c ≤ 0 at neg
+  rw [recorded] at neg
   obtain ⟨hneg,shift⟩ := hcCandidate_shift p.1 e.1 p.2 c.1 ((e.2 : ℤ)-p.2)
-    (fun r => h (r,p.2)) cr above recNeg
+    (fun r => h (r,p.2)) cr above neg
+  change h (c.1+1,p.2) < 0 at hneg
   have ed : hcEnrolled μ.cells h (hcDown p) d :=
     ⟨hcColumnOrder_mem.mpr dm,rfl,by change p.1+1≤c.1+1; omega,le_of_lt hneg⟩
   rcases prev with bot | all
@@ -103,6 +109,8 @@ theorem hcLower_oldCandidate (μ : YoungDiagram) (t h : HCGrid) (p c : Cell)
   · have ed : hcEnrolled μ.cells h (hcDown p) c :=
       ⟨cm,cc,by change p.1+1≤c.1; omega,by simpa only [← value] using neg⟩
     obtain ⟨xs,hxs⟩ := all c ed
-    exact ⟨xs,hxs,by simp only [hcHookStart,hcDown,value]⟩
+    refine ⟨xs,hxs,?_⟩
+    change (c.1,p.2+(-(h c)).toNat) = (c.1,p.2+(-(v c)).toNat)
+    rw [value]
 
 end TableauFleet
