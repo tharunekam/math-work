@@ -272,3 +272,6 @@ Lean 4.33.1 accepted the actual 70-bit prime at row 208 using the recursive 45-b
 
 
 Reserve the complete interval 50,000,000,000,001 through 50,004,294,967,296 inclusive for W39. The intended numerical test covers every integer in it. The earlier targeted progressions sampled sparse subsets. Also archive the accepted 70-bit terminal elliptic-row proof, all 12 axiom reports and the unmodified Actions log.
+
+
+Exact rational weighting of Fibonacci index classes modulo 840 rules out any whole-progression obstruction using ≤17 odd primes on odd targets or ≤25 on even targets. A new period-by-period bound handles every unenumerated prime. Separately, all five Lean modules for the universal, sharp double-decomposition bound passed cleanly, with 18 declaration audits.
